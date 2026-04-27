@@ -23,6 +23,9 @@
     "lint:code": "oxlint --deny-warnings .",
     "lint": "bun run enforce:shape && bun run enforce:boundaries && bun run format:check && bun run lint:code",
     "typecheck": "./bin/nx run-many -t typecheck --all",
+    "db:generate": "bun run --cwd packages/database migration:generate",
+    "db:migrate": "bun run --cwd packages/database migration:apply",
+    "db:check": "bun run --cwd packages/database migration:check",
     "format": "oxfmt --write .",
     "check": "./bin/check"
   },
