@@ -3,6 +3,7 @@ import { Effect } from "effect";
 
 import { requireAuthenticatedActor } from "@repo/auth/policies/require-authenticated-actor";
 import { requireClaim } from "@repo/auth/policies/require-claim";
+import { requireHouseholdContext } from "@repo/auth/policies/require-household-context";
 
 describe("auth policies", () => {
   test("requireAuthenticatedActor accepts authenticated non-anonymous actors", async () => {
@@ -73,6 +74,31 @@ describe("auth policies", () => {
         },
         "role",
       ),
+    );
+
+    expect(exit._tag).toBe("Failure");
+  });
+
+  test("requireHouseholdContext returns household when present", async () => {
+    const household = { householdId: "hh-1", role: "member" };
+
+    const result = await Effect.runPromise(
+      requireHouseholdContext({
+        authenticated: true,
+        claims: {},
+        household,
+      }),
+    );
+
+    expect(result).toEqual(household);
+  });
+
+  test("requireHouseholdContext fails when household is absent", async () => {
+    const exit = await Effect.runPromiseExit(
+      requireHouseholdContext({
+        authenticated: true,
+        claims: {},
+      }),
     );
 
     expect(exit._tag).toBe("Failure");

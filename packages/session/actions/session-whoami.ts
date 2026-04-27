@@ -20,6 +20,7 @@ export const sessionWhoami = defineAction({
         authenticated: context.auth.authenticated,
         actor: context.actor,
         claims: context.auth.claims,
+        ...(context.auth.household === undefined ? {} : { household: context.auth.household }),
         ...(context.auth.onBehalfOf === undefined ? {} : { onBehalfOf: context.auth.onBehalfOf }),
         ...(context.auth.session === undefined ? {} : { session: context.auth.session }),
         ...(context.auth.subject === undefined ? {} : { subject: context.auth.subject }),
