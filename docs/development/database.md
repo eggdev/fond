@@ -83,6 +83,54 @@ const { db, close } = createDatabaseClient({
 - No repository layer — domain queries belong in future task-specific modules.
 - No local session resolver — that is a separate task.
 
+## Database Governance
+
+Fond inherits database governance doctrine from the harness template (see `harness/docs/constitutions/2026-04-27-database-constitution.md`). This section captures how that doctrine applies concretely to Fond.
+
+### Drizzle schema is the source-linked representation
+
+`packages/database/schema.ts` defines Fond's database shape. Migrations are auto-generated from schema changes and committed to `packages/database/migrations/`. Review generated SQL before merge — destructive changes, backfills, and index additions need explicit PR review notes.
+
+### Household scope is mandatory for domain rows
+
+Every pantry, recipe, inventory, and domain-specific row belongs to a household. Tables that exist above the tenant boundary (e.g. `users`, `local_sessions`) are documented exceptions. The `household_memberships` join enforces the user-to-household relationship. Query APIs must accept household context and scope results accordingly.
+
+### Database constraints enforce invariants
+
+Unique constraints, foreign keys, and not-null columns are the last line of defense. TypeScript validation is not sufficient alone. Current examples: `users.external_id` unique-when-set, `household_memberships` unique on `(household_id, user_id)`.
+
+### All DB access through the database package seam
+
+Runtime code uses `createDatabaseClient()` from `packages/database/client.ts`. No ad hoc connection or pool creation in other packages. Domain packages receive the client through the runtime layer.
+
+### Real Postgres for database tests — no DB mocks
+
+Tests that exercise SQL semantics, constraints, joins, transactions, or migrations run against real Postgres (local Docker). Pure mappers and query-shape helpers can be unit-tested without a database connection.
+
+### OTEL-first database action evidence
+
+Database actions will be OTEL-instrumented with operation names, timings, and failure classification. Uninstrumented database calls are invisible calls. This aligns with the harness observability model documented in `docs/observability/otel.md`.
+
+### Transaction boundaries are declared
+
+Multi-write business actions declare transaction boundaries through the kernel action model. No implicit multi-statement commits.
+
+### Soft deletes for sync/pubsub/audit rows
+
+Soft deletes and tombstones are likely needed for Fond's future local sync, pub/sub, and offline reconciliation features. When introduced, they require: a marker/timestamp column, active-row query conventions, uniqueness strategy accounting for deleted rows, and an eventual retention policy. Do not add `deleted_at` columns without these semantics.
+
+### Indexes map to named queries
+
+Add indexes to serve named product queries, not as speculative optimization. Reference the query pattern or feature in the migration PR.
+
+### Projections earn their way in
+
+Start with direct queries. Add projections or read models only when a named product query's complexity earns the indirection.
+
+### RLS is opt-in only
+
+Row-Level Security is not used by default in Fond. Tenant safety comes from schema shape, query APIs, auth context, tests, and review gates.
+
 ## Production Postgres
 
 When production Supabase Postgres is introduced, treat Supabase as hosted Postgres. Migrations should run through Drizzle against the direct database connection, not through the Supabase SDK.
