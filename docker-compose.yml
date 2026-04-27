@@ -1,0 +1,19 @@
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: fond
+      POSTGRES_USER: fond
+      POSTGRES_PASSWORD: fond
+    ports:
+      - "5432:5432"
+    volumes:
+      - fond_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U fond -d fond"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  fond_postgres_data:
