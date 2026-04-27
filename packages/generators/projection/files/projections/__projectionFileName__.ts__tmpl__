@@ -1,0 +1,8 @@
+import type { <%= projectionClassName %>View } from "@repo/<%= domain %>/contracts/<%= projectionFileName %>-view";
+
+export const <%= projectionConstantName %> = (
+  current: <%= projectionClassName %>View | undefined,
+): <%= projectionClassName %>View =>
+  current ?? {
+    ok: true,
+  };

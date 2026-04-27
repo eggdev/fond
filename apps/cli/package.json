@@ -1,0 +1,18 @@
+{
+  "name": "@repo/cli",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "echo \"No build target configured for @repo/cli yet\"",
+    "dev": "echo \"apps/cli is an adapter scaffold; runtime wiring is not implemented yet\"",
+    "lint": "oxlint --deny-warnings . && oxfmt --check .",
+    "test": "bun test --pass-with-no-tests",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "nx": {
+    "tags": [
+      "kind:app",
+      "exposure:public"
+    ]
+  }
+}

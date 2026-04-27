@@ -1,0 +1,17 @@
+{
+  "name": "@repo/action-intent",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "echo \"No build target configured for @repo/action-intent yet\"",
+    "lint": "oxlint --deny-warnings . && oxfmt --check .",
+    "test": "bun test --pass-with-no-tests",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "nx": {
+    "tags": [
+      "kind:runtime",
+      "exposure:public"
+    ]
+  }
+}

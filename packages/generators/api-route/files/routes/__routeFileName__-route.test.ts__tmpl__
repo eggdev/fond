@@ -1,0 +1,22 @@
+import { describe, expect, test } from "bun:test";
+
+import { createHonoApiApp } from "@/http/create-hono-api-app";
+
+describe("<%= method %> <%= routePath %>", () => {
+  test("maps the route to the generated action", async () => {
+    const response = await createHonoApiApp().request(
+      "<%= routeTestPath %>",
+      {
+        method: "<%= method %>",
+        headers: {
+          "x-request-id": "request-<%= routeFileName %>-1",
+        },
+      },
+    );
+
+    expect(response.status).toBe(200);
+    expect(await response.json()).toEqual({
+      ok: true,
+    });
+  });
+});

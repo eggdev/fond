@@ -1,0 +1,158 @@
+name: harness-story-to-pr
+description: |
+  Harness default workflow for implementation-ready Linear/BMAD stories.
+
+  Use when a Harness story has clear authority: ticket/story, scope, non-goals,
+  expected proof, and acceptance criteria.
+
+  This workflow is intentionally repo-specific. Harness is a factory repo, so the
+  workflow must preserve repo doctrine: correctness > auditability > autonomy,
+  direct-to-file imports, no weakened gates, and evidence-backed PRs.
+
+provider: claude
+interactive: true
+
+nodes:
+  - id: load-authority
+    bash: |
+      echo "=== Harness authority files ==="
+      printf "cwd: " && pwd
+      printf "branch: " && git branch --show-current
+      echo ""
+      echo "=== User request ==="
+      echo "$ARGUMENTS"
+      echo ""
+      echo "=== Git status ==="
+      git status --short
+      echo ""
+      echo "=== Repo scripts ==="
+      node -e "const p=require('./package.json'); console.log(JSON.stringify(p.scripts,null,2))"
+      echo ""
+      echo "=== Harness operating model ==="
+      test -f docs/architecture/2026-04-27-archon-bmad-operating-model.md && sed -n '1,220p' docs/architecture/2026-04-27-archon-bmad-operating-model.md || true
+      echo ""
+      echo "=== Existing constitutions ==="
+      find docs/constitutions -maxdepth 1 -type f -name '*.md' -print 2>/dev/null | sort | while read f; do
+        echo "--- $f"
+        sed -n '1,120p' "$f"
+      done
+
+  - id: plan
+    depends_on: [load-authority]
+    context: fresh
+    prompt: |
+      You are planning a Harness implementation story.
+
+      User/ticket/story request:
+      $ARGUMENTS
+
+      Authority/context:
+      $load-authority.output
+
+      Create a concise implementation plan before coding. Include:
+      - scope and non-goals
+      - files likely to change
+      - risk classification: policy / preference / experimental / implementation-only
+      - exact validation commands
+      - expected proof
+      - escalation conditions
+
+      Harness doctrine:
+      - correctness > auditability > autonomy
+      - direct-to-file @repo/* imports only; no package-root barrels
+      - no weakened gates to make the task pass
+      - factory/governance changes need docs/examples/tests and human approval
+      - `bun run check` is the canonical final gate
+
+  - id: approve-plan
+    depends_on: [plan]
+    approval:
+      message: "Review the Harness implementation plan. Approve to allow implementation, or reject with required changes."
+      capture_response: true
+      on_reject:
+        prompt: |
+          The plan was rejected with this feedback:
+          $REJECTION_REASON
+
+          Revise the implementation plan. Do not implement yet.
+        max_attempts: 3
+
+  - id: implement
+    depends_on: [approve-plan]
+    context: fresh
+    prompt: |
+      Implement the approved Harness story.
+
+      User/ticket/story request:
+      $ARGUMENTS
+
+      Plan:
+      $plan.output
+
+      Approval comment:
+      $approve-plan.output
+
+      Rules:
+      - Make the smallest correct change.
+      - Do not change governance/rules/generators unless the plan explicitly authorized it.
+      - Do not weaken checks.
+      - Add or update tests when behavior changes.
+      - Keep docs/examples current when changing factory behavior.
+      - Use repo scripts and Nx targets; do not invent parallel tooling.
+
+  - id: validate
+    depends_on: [implement]
+    bash: |
+      bun run check
+    timeout: 600000
+
+  - id: review
+    depends_on: [validate]
+    context: fresh
+    prompt: |
+      Review the Harness changes against the request and repo doctrine.
+
+      User/ticket/story request:
+      $ARGUMENTS
+
+      Plan:
+      $plan.output
+
+      Validation output:
+      $validate.output
+
+      Inspect the diff. Report:
+      - spec compliance: pass/fail with reasons
+      - factory doctrine compliance: pass/fail with reasons
+      - test/proof adequacy
+      - risks or follow-up tickets needed
+      - whether this is ready for PR
+
+      If you find critical issues, fix them and rerun relevant validation.
+
+  - id: final-approval
+    depends_on: [review]
+    approval:
+      message: "Review the final Harness diff/review summary. Approve to create a PR or reject with fixes needed."
+      capture_response: true
+      on_reject:
+        prompt: |
+          Final approval was rejected with this feedback:
+          $REJECTION_REASON
+
+          Address the feedback, rerun relevant validation, and update the summary.
+        max_attempts: 3
+
+  - id: create-pr
+    depends_on: [final-approval]
+    context: fresh
+    prompt: |
+      Create a concise PR for the approved Harness story.
+
+      Include:
+      - what changed
+      - risk/action summary
+      - validation/proof summary, including `bun run check`
+      - any follow-up tickets or known limitations
+
+      Do not claim tests passed unless command output proves it.

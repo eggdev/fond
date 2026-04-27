@@ -1,0 +1,17 @@
+{
+  "name": "@repo/testing",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "echo \"No build target configured for @repo/testing yet\"",
+    "lint": "oxlint --deny-warnings . && oxfmt --check .",
+    "test": "bun test --pass-with-no-tests",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "nx": {
+    "tags": [
+      "kind:testing",
+      "exposure:public"
+    ]
+  }
+}

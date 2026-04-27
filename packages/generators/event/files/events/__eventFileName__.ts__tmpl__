@@ -1,0 +1,7 @@
+export const <%= eventConstantName %>Name = "<%= eventName %>" as const;
+
+export interface <%= eventClassName %> {
+  readonly name: typeof <%= eventConstantName %>Name;
+  readonly occurredAt: string;
+  readonly payload: Record<string, never>;
+}

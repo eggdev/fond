@@ -1,0 +1,11 @@
+import { describe, expect, test } from "bun:test";
+
+import { <%= projectionConstantName %> } from "@repo/<%= domain %>/projections/<%= projectionFileName %>";
+
+describe("<%= domain %>.<%= projectionFileName %>", () => {
+  test("creates a stable scaffolded projection view", () => {
+    expect(<%= projectionConstantName %>(undefined)).toEqual({
+      ok: true,
+    });
+  });
+});

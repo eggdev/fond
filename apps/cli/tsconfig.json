@@ -1,0 +1,12 @@
+{
+  "extends": "../../packages/typescript-config/bun.json",
+  "compilerOptions": {
+    "baseUrl": "../..",
+    "paths": {
+      "@/*": ["apps/cli/src/*"],
+      "@repo/*": ["packages/*"]
+    },
+    "rootDir": "."
+  },
+  "include": ["src/**/*.ts"]
+}

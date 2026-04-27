@@ -1,0 +1,13 @@
+import type { <%= inputClassName %> } from "@repo/<%= domain %>/contracts/<%= actionFileName %>-input";
+import type { InferTransportPathParams } from "@repo/transport/contracts/transport-path-params";
+import { createTransportPathParamsLoader } from "@repo/transport/services/transport-path-params";
+
+export const <%= paramsClassName %>Parsers = {};
+
+export type <%= paramsClassName %> = InferTransportPathParams<typeof <%= paramsClassName %>Parsers>;
+
+const load<%= paramsClassName %>Internal = createTransportPathParamsLoader(<%= paramsClassName %>Parsers);
+
+export const load<%= paramsClassName %> = (
+  pathParams: Record<string, string>,
+): Partial<<%= inputClassName %>> => load<%= paramsClassName %>Internal(pathParams);

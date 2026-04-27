@@ -1,0 +1,7 @@
+node_modules
+.nx
+dist
+build
+.DS_Store
+.env
+.env.*

@@ -1,0 +1,20 @@
+import type { <%= inputClassName %> } from "@repo/<%= domain %>/contracts/<%= actionFileName %>-input";
+import type { TransportRequest } from "@repo/transport/contracts/transport-request";
+import {
+  createTransportQueryLoader,
+  type InferTransportQuery,
+} from "@repo/transport/services/transport-query-params";
+
+export const <%= routeQueryConstantName %>Parsers = {};
+
+export type <%= queryClassName %> = InferTransportQuery<typeof <%= routeQueryConstantName %>Parsers>;
+
+const load<%= queryClassName %>Internal = createTransportQueryLoader(<%= routeQueryConstantName %>Parsers);
+
+export const load<%= queryClassName %> = (
+  request: TransportRequest,
+): Partial<<%= inputClassName %>> => {
+  const query: <%= queryClassName %> = load<%= queryClassName %>Internal(request);
+  const input: Partial<<%= inputClassName %>> = query;
+  return input;
+};

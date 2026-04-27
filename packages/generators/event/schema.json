@@ -1,0 +1,16 @@
+{
+  "$schema": "http://json-schema.org/schema",
+  "type": "object",
+  "properties": {
+    "domain": {
+      "type": "string",
+      "description": "Bounded-context package name."
+    },
+    "name": {
+      "type": "string",
+      "description": "Event file name."
+    }
+  },
+  "required": ["domain", "name"],
+  "additionalProperties": false
+}

@@ -1,0 +1,12 @@
+{
+  "extends": "../../packages/typescript-config/expo.json",
+  "compilerOptions": {
+    "baseUrl": "../..",
+    "paths": {
+      "@/*": ["apps/client/src/*"],
+      "@repo/*": ["packages/*"]
+    },
+    "rootDir": "."
+  },
+  "include": ["src/**/*.ts"]
+}

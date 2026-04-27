@@ -1,0 +1,30 @@
+{
+  "$schema": "http://json-schema.org/schema",
+  "type": "object",
+  "properties": {
+    "domain": {
+      "type": "string",
+      "description": "Bounded-context package name."
+    },
+    "name": {
+      "type": "string",
+      "description": "Action file name."
+    },
+    "kind": {
+      "type": "string",
+      "enum": ["atomic", "orchestrator", "reactive"],
+      "default": "atomic"
+    },
+    "visibility": {
+      "type": "string",
+      "enum": ["public", "internal"],
+      "default": "public"
+    },
+    "transactional": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "required": ["domain", "name"],
+  "additionalProperties": false
+}

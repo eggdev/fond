@@ -1,0 +1,18 @@
+import { Effect } from "effect";
+
+import { defineAction } from "@repo/runtime/actions/define-action";
+import type { <%= contractClassName %> } from "@repo/<%= domain %>/contracts/<%= actionFileName %>-result";
+
+export const <%= actionConstantName %> = defineAction({
+  name: "<%= actionName %>",
+  kind: "<%= kind %>",
+  visibility: "<%= visibility %>",
+  transactional: <%= transactional %>,
+  capabilities: [] as const,
+  input: {} as Record<string, never>,
+  output: {} as <%= contractClassName %>,
+  handler: () =>
+    Effect.succeed({
+      ok: true,
+    }),
+});

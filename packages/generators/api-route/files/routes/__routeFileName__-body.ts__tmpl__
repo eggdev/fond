@@ -1,0 +1,17 @@
+import type { <%= inputClassName %> } from "@repo/<%= domain %>/contracts/<%= actionFileName %>-input";
+import type { InferTransportBody } from "@repo/transport/contracts/transport-body";
+import type { TransportRequest } from "@repo/transport/contracts/transport-request";
+import { createTransportBodyLoader } from "@repo/transport/services/transport-body";
+
+export const <%= bodyClassName %>Parsers = {};
+
+export type <%= bodyClassName %> = InferTransportBody<typeof <%= bodyClassName %>Parsers>;
+
+const load<%= bodyClassName %>Internal = createTransportBodyLoader(<%= bodyClassName %>Parsers);
+
+export const load<%= bodyClassName %> = (
+  request: TransportRequest,
+): Partial<<%= inputClassName %>> => {
+  const body: <%= bodyClassName %> = load<%= bodyClassName %>Internal(request);
+  return body;
+};

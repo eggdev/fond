@@ -1,0 +1,18 @@
+{
+  "name": "@repo/api",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "echo \"No build target configured for @repo/api yet\"",
+    "dev": "portless api.harness bun run ./src/start.ts",
+    "lint": "oxlint --deny-warnings . && oxfmt --check .",
+    "test": "bun test --pass-with-no-tests",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "nx": {
+    "tags": [
+      "kind:app",
+      "exposure:public"
+    ]
+  }
+}
