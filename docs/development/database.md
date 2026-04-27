@@ -78,3 +78,27 @@ The identity schema provides the foundation for multi-household tenancy and loca
 - No pantry, recipe, or inventory tables.
 - No CLI commands — the CLI will consume `local_sessions` in a later task.
 - No action/event/outbox runtime tables.
+
+## Household Context Runtime Seam (EGG-92)
+
+The runtime carries an optional `HouseholdContext` in the auth layer so actions can require both actor and household selection. This is a contract-only seam — no database resolution or session commands are implemented yet.
+
+Key files:
+
+- `packages/auth/contracts/household-context.ts` — `HouseholdContext` type (`householdId`, `role`).
+- `packages/auth/contracts/auth-context.ts` — `AuthContext.household?` optional field.
+- `packages/auth/policies/require-household-context.ts` — Policy helper that fails if household context is absent.
+- `packages/session/contracts/session-whoami-result.ts` — `SessionWhoamiResult.household?` propagated to callers.
+
+### How to use
+
+Actions that require a selected household call `requireHouseholdContext(ctx.auth)`. It returns the `HouseholdContext` on success or fails with an `ApplicationProblemError` (code: `auth.missing_household_context`).
+
+Actions that work without a household (e.g. session selection flows) simply ignore the field — it remains optional at the `AuthContext` level.
+
+### Household context non-goals
+
+- No database client or query to resolve household from a session token.
+- No local session resolver implementation.
+- No CLI `session select` command.
+- No pantry actions consuming the household context yet.
