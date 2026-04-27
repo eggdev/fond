@@ -60,4 +60,21 @@ Segment migrations by one cohesive schema change. Do not mix unrelated bounded c
 
 Review generated SQL before applying it. Destructive changes, backfills, locks, indexes, and constraint changes need explicit review notes in the PR.
 
-Identity, household, pantry, and auth schema work is intentionally out of scope for EGG-89. Leave TODO notes for those requirements until their owning tasks implement them.
+Pantry and auth schema work is intentionally out of scope for EGG-89. Leave TODO notes for those requirements until their owning tasks implement them.
+
+## Identity Schema (EGG-91)
+
+The identity schema provides the foundation for multi-household tenancy and local CLI identity selection. It lives in `packages/database/schema.ts` and contains:
+
+- **households** — Top-level tenant. Every user-facing record belongs to exactly one household.
+- **users** — A person, independent of any household. Has a nullable `external_id` slot (unique when set) for a future auth provider subject.
+- **household_memberships** — Many-to-many join with a `role` text field. Unique on `(household_id, user_id)`.
+- **local_sessions** — CLI convenience record storing the currently-selected household + user context. Not a production auth session.
+
+### Identity non-goals
+
+- No OAuth, password, login, or auth provider integration. `external_id` is a reserved seam.
+- No Supabase SDK dependency.
+- No pantry, recipe, or inventory tables.
+- No CLI commands — the CLI will consume `local_sessions` in a later task.
+- No action/event/outbox runtime tables.
