@@ -48,6 +48,41 @@ bun run db:check
 DATABASE_URL=postgresql://fond:fond@localhost:5432/fond bun run db:migrate
 ```
 
+## Database Client (EGG-93)
+
+Runtime code uses a typed Drizzle client created by `packages/database/client.ts`. The client is a factory function — it does **not** connect at import time.
+
+```ts
+import { createDatabaseClient } from "@repo/database/client";
+
+const { db, close } = createDatabaseClient();
+// Uses DATABASE_URL from the environment by default.
+
+// Use the Drizzle query builder:
+// const rows = await db.select().from(households);
+
+// Shut down connections when done (CLI tools, tests, graceful shutdown):
+await close();
+```
+
+You can also pass an explicit connection string and pool options:
+
+```ts
+const { db, close } = createDatabaseClient({
+  connectionString: "postgresql://fond:fond@localhost:5432/fond",
+  maxConnections: 5,
+  idleTimeout: 30,
+  connectTimeout: 15,
+});
+```
+
+### Client non-goals
+
+- No singleton or global client instance — callers manage their own lifecycle.
+- No Supabase SDK dependency.
+- No repository layer — domain queries belong in future task-specific modules.
+- No local session resolver — that is a separate task.
+
 ## Production Postgres
 
 When production Supabase Postgres is introduced, treat Supabase as hosted Postgres. Migrations should run through Drizzle against the direct database connection, not through the Supabase SDK.
