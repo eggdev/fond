@@ -4,7 +4,7 @@ import { createOtelConfigFromEnv } from "@repo/observability/services/create-ote
 
 describe("otel config", () => {
   test("defaults to disabled traces with stable service metadata", () => {
-    expect(createOtelConfigFromEnv({}, { defaultServiceName: "harness-api" })).toEqual({
+    expect(createOtelConfigFromEnv({}, { defaultServiceName: "fond-api" })).toEqual({
       autoInstrumentationsEnabled: true,
       deploymentEnvironment: "development",
       metricExportIntervalMs: undefined,
@@ -15,7 +15,7 @@ describe("otel config", () => {
       otlpMetricsHeaders: {},
       otlpTracesEndpoint: undefined,
       resourceAttributes: {},
-      serviceName: "harness-api",
+      serviceName: "fond-api",
       serviceVersion: undefined,
       traceExporter: "none",
     });
@@ -28,10 +28,10 @@ describe("otel config", () => {
         OTEL_EXPORTER_OTLP_METRICS_ENDPOINT: "https://collector.example.test/v1/metrics",
         OTEL_EXPORTER_OTLP_METRICS_HEADERS: "x-metric=metric-token",
         OTEL_EXPORTER_OTLP_TRACES_ENDPOINT: "https://collector.example.test/v1/traces",
-        OTEL_EXPORTER_OTLP_HEADERS: "authorization=Bearer token,x-tenant=harness",
+        OTEL_EXPORTER_OTLP_HEADERS: "authorization=Bearer token,x-tenant=fond",
         OTEL_METRIC_EXPORT_INTERVAL: "30000",
         OTEL_METRICS_EXPORTER: "console",
-        OTEL_RESOURCE_ATTRIBUTES: "service.namespace=harness,host.name=local",
+        OTEL_RESOURCE_ATTRIBUTES: "service.namespace=fond,host.name=local",
         OTEL_SERVICE_NAME: "api",
         OTEL_SERVICE_VERSION: "2026.04.24",
         OTEL_TRACES_EXPORTER: "otlp",
@@ -44,7 +44,7 @@ describe("otel config", () => {
       metricExporter: "console",
       otlpHeaders: {
         authorization: "Bearer token",
-        "x-tenant": "harness",
+        "x-tenant": "fond",
       },
       otlpMetricsEndpoint: "https://collector.example.test/v1/metrics",
       otlpMetricsHeaders: {
@@ -53,7 +53,7 @@ describe("otel config", () => {
       otlpTracesEndpoint: "https://collector.example.test/v1/traces",
       resourceAttributes: {
         "host.name": "local",
-        "service.namespace": "harness",
+        "service.namespace": "fond",
       },
       serviceName: "api",
       serviceVersion: "2026.04.24",
@@ -72,7 +72,7 @@ describe("otel config", () => {
   test("supports disabling the SDK and auto-instrumentations", () => {
     expect(
       createOtelConfigFromEnv({
-        HARNESS_OTEL_AUTO_INSTRUMENTATIONS: "false",
+        FOND_OTEL_AUTO_INSTRUMENTATIONS: "false",
         OTEL_METRICS_EXPORTER: "console",
         OTEL_SDK_DISABLED: "true",
         OTEL_TRACES_EXPORTER: "console",

@@ -42,21 +42,21 @@ const getSubjectKind = (
 ): AuthSubject["kind"] | undefined => {
   const { headers } = input.request;
 
-  const explicitKind = headers["x-harness-subject-kind"];
+  const explicitKind = headers["x-fond-subject-kind"];
 
   if (explicitKind === "service" || explicitKind === "system" || explicitKind === "user") {
     return explicitKind;
   }
 
-  if (headers["x-harness-user-id"]) {
+  if (headers["x-fond-user-id"]) {
     return "user";
   }
 
-  if (headers["x-harness-service-id"]) {
+  if (headers["x-fond-service-id"]) {
     return "service";
   }
 
-  if (headers["x-harness-system-id"]) {
+  if (headers["x-fond-system-id"]) {
     return "system";
   }
 
@@ -67,17 +67,17 @@ const getSubjectId = (input: Pick<AuthResolutionInput, "request">): string | und
   const { headers } = input.request;
 
   return (
-    headers["x-harness-subject-id"] ??
-    headers["x-harness-user-id"] ??
-    headers["x-harness-service-id"] ??
-    headers["x-harness-system-id"]
+    headers["x-fond-subject-id"] ??
+    headers["x-fond-user-id"] ??
+    headers["x-fond-service-id"] ??
+    headers["x-fond-system-id"]
   );
 };
 
 const getOnBehalfOf = (input: Pick<AuthResolutionInput, "request">): AuthSubject | undefined => {
   const { headers } = input.request;
-  const id = headers["x-harness-on-behalf-of-subject-id"];
-  const kind = headers["x-harness-on-behalf-of-subject-kind"];
+  const id = headers["x-fond-on-behalf-of-subject-id"];
+  const kind = headers["x-fond-on-behalf-of-subject-kind"];
 
   if (!id || (kind !== "service" && kind !== "system" && kind !== "user")) {
     return undefined;
@@ -91,7 +91,7 @@ const getOnBehalfOf = (input: Pick<AuthResolutionInput, "request">): AuthSubject
 
 const getSession = (input: Pick<AuthResolutionInput, "request">): AuthContext["session"] => {
   const { headers, context } = input.request;
-  const sessionId = headers["x-harness-session-id"];
+  const sessionId = headers["x-fond-session-id"];
 
   if (!sessionId) {
     return undefined;
@@ -100,19 +100,19 @@ const getSession = (input: Pick<AuthResolutionInput, "request">): AuthContext["s
   return {
     id: sessionId,
     issuedAt: context.receivedAt ?? new Date().toISOString(),
-    ...(headers["x-harness-session-expires-at"] === undefined
+    ...(headers["x-fond-session-expires-at"] === undefined
       ? {}
-      : { expiresAt: headers["x-harness-session-expires-at"] }),
+      : { expiresAt: headers["x-fond-session-expires-at"] }),
   };
 };
 
 const resolveActor = (input: AuthResolutionInput): ResolvedAuth => {
   const { headers } = input.request;
-  const claims = parseClaims(headers["x-harness-auth-claims"]);
+  const claims = parseClaims(headers["x-fond-auth-claims"]);
   const subjectKind = getSubjectKind(input);
   const subjectId = getSubjectId(input);
-  const provider = headers["x-harness-auth-provider"] ?? "dev";
-  const authenticatedHeader = parseBoolean(headers["x-harness-authenticated"]);
+  const provider = headers["x-fond-auth-provider"] ?? "dev";
+  const authenticatedHeader = parseBoolean(headers["x-fond-authenticated"]);
   const onBehalfOf = getOnBehalfOf(input);
   const session = getSession(input);
 

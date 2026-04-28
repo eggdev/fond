@@ -14,7 +14,7 @@ export interface CreateOtelActionTracerOptions {
 export const createOtelActionTracer = (
   options: CreateOtelActionTracerOptions = {},
 ): ActionTracer => {
-  const tracer = trace.getTracer(options.instrumentationName ?? "harness.runtime.actions");
+  const tracer = trace.getTracer(options.instrumentationName ?? "fond.runtime.actions");
 
   return {
     span: <A, E, R>(
@@ -30,7 +30,7 @@ export const createOtelActionTracer = (
         const exit = yield* Effect.exit(effect);
         const durationMs = Math.max(0, performance.now() - startedAtMs);
 
-        span.setAttribute("harness.duration_ms", durationMs);
+        span.setAttribute("fond.duration_ms", durationMs);
 
         if (Exit.isSuccess(exit)) {
           span.setStatus({

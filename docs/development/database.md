@@ -84,7 +84,7 @@ const { db, close } = createDatabaseClient({
 
 ## Database Governance
 
-Fond inherits database governance doctrine from the harness template (see `harness/docs/constitutions/2026-04-27-database-constitution.md`). This section captures how that doctrine applies concretely to Fond.
+This section captures how the database governance doctrine applies concretely to Fond.
 
 ### Drizzle schema is the source-linked representation
 
@@ -108,7 +108,7 @@ Tests that exercise SQL semantics, constraints, joins, transactions, or migratio
 
 ### OTEL-first database action evidence
 
-Database actions will be OTEL-instrumented with operation names, timings, and failure classification. Uninstrumented database calls are invisible calls. This aligns with the harness observability model documented in `docs/observability/otel.md`.
+Database actions will be OTEL-instrumented with operation names, timings, and failure classification. Uninstrumented database calls are invisible calls. This aligns with the observability model documented in `docs/observability/otel.md`.
 
 ### Transaction boundaries are declared
 
@@ -218,7 +218,7 @@ await close();
 
 ### Integration test gap
 
-`findActiveLocalSession` exercises a 4-table join with ordering and filtering. These semantics should be validated against real Postgres. No integration DB harness exists yet. When one is added, cover:
+`findActiveLocalSession` exercises a 4-table join with ordering and filtering. These semantics should be validated against real Postgres. No integration test setup exists yet. When one is added, cover:
 
 - Active session with valid membership resolves the full row.
 - No active session (all `active_at` null) returns `undefined`.

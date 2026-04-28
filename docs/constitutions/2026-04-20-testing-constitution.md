@@ -1,11 +1,11 @@
-# Harness Template — Testing Constitution
+# Fond — Testing Constitution
 
 **Date:** 2026-04-20
 **Status:** Drafted and binding for implementation planning
 
 ## Purpose
 
-This document defines the concrete test expectations for the harness template. It is intentionally separate from the broader verification constitution so testing standards remain explicit and reviewable.
+This document defines the concrete test expectations for Fond. It is intentionally separate from the broader verification constitution so testing standards remain explicit and reviewable.
 
 ## Testing Philosophy
 

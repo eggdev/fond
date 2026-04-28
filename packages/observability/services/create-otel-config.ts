@@ -106,14 +106,14 @@ export const createOtelConfigFromEnv = (
   env: EnvLike,
   options: CreateOtelConfigFromEnvOptions = {},
 ): OtelConfig => {
-  const serviceName = env.OTEL_SERVICE_NAME?.trim() || options.defaultServiceName || "harness";
+  const serviceName = env.OTEL_SERVICE_NAME?.trim() || options.defaultServiceName || "fond";
   const sdkDisabled = parseBoolean(env.OTEL_SDK_DISABLED, false);
   const traceExporter = sdkDisabled ? "none" : parseTraceExporter(env.OTEL_TRACES_EXPORTER);
   const metricExporter = sdkDisabled ? "none" : parseMetricExporter(env.OTEL_METRICS_EXPORTER);
 
   return {
     autoInstrumentationsEnabled:
-      !sdkDisabled && parseBoolean(env.HARNESS_OTEL_AUTO_INSTRUMENTATIONS, true),
+      !sdkDisabled && parseBoolean(env.FOND_OTEL_AUTO_INSTRUMENTATIONS, true),
     deploymentEnvironment:
       env.OTEL_DEPLOYMENT_ENVIRONMENT?.trim() || env.NODE_ENV?.trim() || "development",
     metricExportIntervalMs: parsePositiveInteger(

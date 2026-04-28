@@ -7,7 +7,7 @@ export const createApiObservability = () => {
   const logger = createConsoleStructuredLogger();
   const otel = startOtel(
     createOtelConfigFromEnv(process.env, {
-      defaultServiceName: "harness-api",
+      defaultServiceName: "fond-api",
     }),
     { logger },
   );

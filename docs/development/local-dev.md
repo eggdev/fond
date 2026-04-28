@@ -1,6 +1,6 @@
 # Local Development
 
-Harness keeps plain port-based dev commands available, but also provides `portless`
+Fond keeps plain port-based dev commands available, but also provides `portless`
 for stable named local URLs.
 
 ## API
@@ -14,7 +14,7 @@ Run the API:
 The named URL is:
 
 ```text
-https://api.harness.localhost
+https://api.fond.localhost
 ```
 
 `portless` injects `PORT` into the child process, and the Bun/Hono API reads
@@ -34,12 +34,12 @@ maintenance commands:
 
 ```sh
 bunx portless list
-bunx portless get api.harness
+bunx portless get api.fond
 bunx portless proxy stop
 ```
 
 First use may prompt for local certificate trust and privileged proxy setup.
-That machine-level state is intentionally owned by `portless`, not by Harness
+That machine-level state is intentionally owned by `portless`, not by Fond
 application code. To bypass the proxy for one run, use:
 
 ```sh

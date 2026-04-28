@@ -1,8 +1,7 @@
-# Harness Template — Design
+# Fond — Architecture Reference
 
 **Date:** 2026-04-20
 **Status:** Architecture direction locked; constitutions drafted before implementation
-**Location:** `/Users/clyde/dev/harness`
 
 ## Decisions Locked In
 
@@ -24,7 +23,7 @@
 | Hosting (API + zero-cache) | Fly.io                                                                                     | —                           |
 | Hosting (Postgres)         | Neon (managed, wal_level=logical)                                                          | —                           |
 | Generators                 | NX generators (not Plop)                                                                   | —                           |
-| Import boundaries          | Nx project tags + repo-owned harness gate + Oxlint restrictions                            | —                           |
+| Import boundaries          | Nx project tags + repo-owned enforcement gate + Oxlint restrictions                        | —                           |
 | Runtime model              | Effect as the mandatory business runtime                                                   | —                           |
 | Business organization      | Business-module-first, not app-first                                                       | —                           |
 | Cross-module coordination  | Published actions first, events for reactions                                              | —                           |
@@ -76,7 +75,7 @@ services:
     environment:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
-      POSTGRES_DB: harness
+      POSTGRES_DB: fond
     command: ["postgres", "-c", "wal_level=logical"]
     ports:
       - "5432:5432"
@@ -99,13 +98,13 @@ export const keys = () =>
   });
 ```
 
-Local: `DATABASE_URL=postgresql://postgres:postgres@localhost:5432/harness`
+Local: `DATABASE_URL=postgresql://postgres:postgres@localhost:5432/fond`
 Deployed: `DATABASE_URL=postgresql://...@ep-xxx.neon.tech/neondb` (via fly secrets)
 
 ## Repository Structure
 
 ```
-harness/
+fond/
 ├── apps/
 │   ├── client/           # Expo 55 + expo-router (Node runtime)
 │   ├── cli/              # Bun CLI surface
@@ -158,12 +157,12 @@ harness/
 
 ## Constitution Set
 
-The harness now has a required constitution layer before implementation:
+Fond has a required constitution layer before implementation:
 
-- [2026-04-20-architecture-constitution.md](/Users/clyde/dev/harness/docs/constitutions/2026-04-20-architecture-constitution.md) — architecture law and runtime model
-- [2026-04-20-enforcement-constitution.md](/Users/clyde/dev/harness/docs/constitutions/2026-04-20-enforcement-constitution.md) — risk tiers, harness gate, lint/module-boundary enforcement
-- [2026-04-20-verification-constitution.md](/Users/clyde/dev/harness/docs/constitutions/2026-04-20-verification-constitution.md) — required proof by change type and risk tier
-- [2026-04-20-testing-constitution.md](/Users/clyde/dev/harness/docs/constitutions/2026-04-20-testing-constitution.md) — isolated testing constitution and mandatory test matrix
+- [2026-04-20-architecture-constitution.md](docs/constitutions/2026-04-20-architecture-constitution.md) — architecture law and runtime model
+- [2026-04-20-enforcement-constitution.md](docs/constitutions/2026-04-20-enforcement-constitution.md) — risk tiers, enforcement gate, lint/module-boundary enforcement
+- [2026-04-20-verification-constitution.md](docs/constitutions/2026-04-20-verification-constitution.md) — required proof by change type and risk tier
+- [2026-04-20-testing-constitution.md](docs/constitutions/2026-04-20-testing-constitution.md) — isolated testing constitution and mandatory test matrix
 
 ## Import Strategy
 
@@ -305,7 +304,7 @@ Zero is the sync engine. Supports React Native natively via expo-sqlite or op-sq
 - `enqueueAction(intent)` is the client mutation primitive; API and CLI use `invokeAction(intent)`
 - Optimistic handlers live in the client action/sync layer, not in UI components
 
-### Key Constraints (enforced mechanically via harness gate + Oxlint + Nx tags)
+### Key Constraints (enforced mechanically via enforcement gate + Oxlint + Nx tags)
 
 - Capability access inside actions happens through declared `capabilities`, not ad hoc imports
 - Event handlers that mutate must call actions
@@ -318,7 +317,7 @@ Zero is the sync engine. Supports React Native natively via expo-sqlite or op-sq
 - Modules may not import another module's internals
 - Cross-module coordination happens only through published actions and published domain events
 - No business mutation path exists outside an instrumented action boundary
-- Repo-owned harness-gate checks and Oxlint rules enforce the import and repo-shape subset of the above
+- Repo-owned enforcement-gate checks and Oxlint rules enforce the import and repo-shape subset of the above
 
 ## Enforcement Stack
 
@@ -327,8 +326,8 @@ Zero is the sync engine. Supports React Native natively via expo-sqlite or op-sq
 1. **Agent operating docs** (`AGENTS.md`, `CLAUDE.md`, canonical constitution docs)
 2. **preToolUse hooks** (.claude/hooks/) — block import violations before file is written
 3. **Pre-commit** (Oxfmt + Oxlint) — formatting + lint, typecheck on changed files
-4. **Nx tags + harness gate** — import rules enforced from project metadata and repo-owned checks
-5. **Harness gate** — fail prohibited repo shapes and mutation-path malpractice
+4. **Nx tags + enforcement gate** — import rules enforced from project metadata and repo-owned checks
+5. **Enforcement gate** — fail prohibited repo shapes and mutation-path malpractice
 6. **Risk policy + CI** (GitHub Actions) — verification depth scales by risk tier
 7. **Nightly** — mutation testing and drift detection on core action paths
 
@@ -339,7 +338,7 @@ CI fails any PR that regresses a metric.
 
 ### Risk Policy
 
-Risk policy determines verification depth. Harness gate determines legality.
+Risk policy determines verification depth. Enforcement gate determines legality.
 
 - `R0` — docs/comments/non-executable metadata
 - `R1` — localized presentation or isolated read-only changes
@@ -447,19 +446,8 @@ Agent files are adapter entrypoints, not competing sources of truth.
 11. Build canonical vertical slice in `apps/example/`
 12. Wire all three surfaces: client (Expo 55), CLI (Bun), API (Hono on Bun)
 13. Add canonical agent docs plus symlinked entrypoints (`AGENTS.md`, `CLAUDE.md`)
-14. Configure enforcement (Oxlint, Oxfmt, Nx tags, harness gate, preToolUse hooks)
+14. Configure enforcement (Oxlint, Oxfmt, Nx tags, enforcement gate, preToolUse hooks)
 15. Set up CI with risk-tiered verification and ratchet mode (GitHub Actions)
 16. Configure Fly.io deployment (API + zero-cache Machines, fly.toml)
 17. Snapshot baseline
 18. Begin feature tickets
-
-## GSTACK REVIEW REPORT
-
-| Review        | Trigger               | Why                             | Runs | Status | Findings                  |
-| ------------- | --------------------- | ------------------------------- | ---- | ------ | ------------------------- |
-| CEO Review    | `/plan-ceo-review`    | Scope & strategy                | 0    | —      | —                         |
-| Codex Review  | `/codex review`       | Independent 2nd opinion         | 0    | —      | —                         |
-| Eng Review    | `/plan-eng-review`    | Architecture & tests (required) | 2    | CLEAR  | 2 issues, 0 critical gaps |
-| Design Review | `/plan-design-review` | UI/UX gaps                      | 0    | —      | —                         |
-
-**VERDICT:** HISTORICAL SNAPSHOT ONLY — this review block predates the current runtime/package-taxonomy decisions and should not be treated as current architectural sign-off.

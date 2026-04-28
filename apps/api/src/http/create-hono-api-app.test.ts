@@ -82,9 +82,9 @@ describe("hono api adapter", () => {
     const response = await requestApi("/session/whoami", {
       headers: {
         "x-request-id": "request-user-1",
-        "x-harness-user-id": "user-55",
-        "x-harness-session-id": "session-55",
-        "x-harness-auth-claims": '{"role":"member"}',
+        "x-fond-user-id": "user-55",
+        "x-fond-session-id": "session-55",
+        "x-fond-auth-claims": '{"role":"member"}',
         "x-received-at": "2026-04-23T00:00:00.000Z",
       },
     });
@@ -119,7 +119,7 @@ describe("hono api adapter", () => {
 
     expect(response.status).toBe(404);
     expect(await response.json()).toEqual({
-      type: "urn:harness:problem:api.route_not_found",
+      type: "urn:fond:problem:api.route_not_found",
       title: "Route not found.",
       status: 404,
       category: "input",
@@ -151,7 +151,7 @@ describe("hono api adapter", () => {
 
     expect(response.status).toBe(404);
     expect(await response.json()).toMatchObject({
-      type: "urn:harness:problem:api.route_not_found",
+      type: "urn:fond:problem:api.route_not_found",
       code: "api.route_not_found",
       detail: "No API route matches POST /unknown.",
     });
@@ -193,7 +193,7 @@ describe("hono api adapter", () => {
     expect(response.status).toBe(400);
     expect(response.headers.get("content-type")).toBe("application/problem+json");
     expect(await response.json()).toMatchObject({
-      type: "urn:harness:problem:transport.body.malformed_json",
+      type: "urn:fond:problem:transport.body.malformed_json",
       title: "Malformed JSON request body.",
       status: 400,
       category: "input",
@@ -239,7 +239,7 @@ describe("hono api adapter", () => {
 
     expect(response.status).toBe(401);
     expect(await response.json()).toMatchObject({
-      type: "urn:harness:problem:auth.unauthenticated",
+      type: "urn:fond:problem:auth.unauthenticated",
       title: "Authentication required.",
       status: 401,
       category: "auth",

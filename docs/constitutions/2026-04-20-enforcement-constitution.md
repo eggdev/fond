@@ -1,11 +1,11 @@
-# Harness Template — Enforcement Constitution
+# Fond — Enforcement Constitution
 
 **Date:** 2026-04-20
 **Status:** Drafted and binding for implementation planning
 
 ## Purpose
 
-This document defines how the harness repository mechanically prevents architectural drift and malpractice.
+This document defines how the Fond repository mechanically prevents architectural drift and malpractice.
 
 ## Enforcement Layers
 
@@ -15,8 +15,8 @@ From weakest to strongest:
 2. generators and file-shape conventions
 3. local agent hooks
 4. lint and typecheck
-5. Nx tags + lint rules + harness gate checks
-6. harness gate
+5. Nx tags + lint rules + enforcement gate checks
+6. enforcement gate
 7. CI ratchet
 8. nightly deep verification
 
@@ -34,9 +34,9 @@ Risk policy determines verification depth. It does not relax legality.
 
 The highest matching tier wins.
 
-## Harness Gate
+## Enforcement Gate
 
-The harness gate fails changes that are architecturally illegal, regardless of risk tier.
+The enforcement gate fails changes that are architecturally illegal, regardless of risk tier.
 
 ### Hard Fail Conditions
 
@@ -71,7 +71,7 @@ NX tags should encode package kind and public/internal boundary metadata at mini
 
 The matrix is strict by default: forbidden unless explicitly allowed.
 
-The repository may enforce this matrix through repo-owned lint and harness-gate checks rather than relying on a single linter plugin. The enforcement mechanism can change; the matrix itself may not.
+The repository may enforce this matrix through repo-owned lint and enforcement-gate checks rather than relying on a single linter plugin. The enforcement mechanism can change; the matrix itself may not.
 
 Repository code uses direct TypeScript path aliases instead of package manifest export maps. Packages import other packages through `@repo/<package>/<file>`, apps import their own internals through `@/*`, and package-root imports remain illegal.
 

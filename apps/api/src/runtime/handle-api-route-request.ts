@@ -52,7 +52,7 @@ export const handleApiRouteRequest = async ({
     getSuccessAttributes: (response) => ({
       "http.response.status_code": response.status,
     }),
-    instrumentationName: "harness.api",
+    instrumentationName: "fond.api",
     isErrorResult: (response) => response.status >= 500,
     name: route === undefined ? "api.request.not_found" : "api.request",
     run: async () => {

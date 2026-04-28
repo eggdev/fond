@@ -5,7 +5,7 @@ import type {
 } from "@repo/transport/contracts/transport-problem";
 import type { TransportResponse } from "@repo/transport/contracts/transport-response";
 
-const defaultTypeBaseUrl = "urn:harness:problem:";
+const defaultTypeBaseUrl = "urn:fond:problem:";
 
 export const createTransportProblem = (input: CreateTransportProblemInput): TransportProblem => ({
   type: `${input.typeBaseUrl ?? defaultTypeBaseUrl}${input.problem.code}`,

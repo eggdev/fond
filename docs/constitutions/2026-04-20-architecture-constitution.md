@@ -1,11 +1,11 @@
-# Harness Template — Architecture Constitution
+# Fond — Architecture Constitution
 
 **Date:** 2026-04-20
 **Status:** Drafted and binding for implementation planning
 
 ## Purpose
 
-This document defines the architectural law of the harness template. It is the canonical source for repository shape, runtime model, mutation rules, and coordination rules.
+This document defines the architectural law of Fond. It is the canonical source for repository shape, runtime model, mutation rules, and coordination rules.
 
 ## Non-Negotiable Principles
 

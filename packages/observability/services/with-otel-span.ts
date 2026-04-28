@@ -18,7 +18,7 @@ export interface WithOtelSpanInput<T> {
 export const withOtelSpan = async <T>({
   attributes,
   getSuccessAttributes,
-  instrumentationName = "harness",
+  instrumentationName = "fond",
   isErrorResult,
   name,
   run,
@@ -51,7 +51,7 @@ export const withOtelSpan = async <T>({
       });
       throw error;
     } finally {
-      span.setAttribute("harness.duration_ms", Math.max(0, performance.now() - startedAtMs));
+      span.setAttribute("fond.duration_ms", Math.max(0, performance.now() - startedAtMs));
       span.end();
     }
   });

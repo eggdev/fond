@@ -45,7 +45,7 @@ export interface FindActiveLocalSessionOptions {
  * Pass `sessionId` or `label` to narrow to a specific session.
  *
  * **Integration test gap**: This query exercises joins and ordering that
- * should be validated against real Postgres. No integration DB harness exists
+ * should be validated against real Postgres. No integration test setup exists
  * yet — see `docs/development/database.md` for the testing policy.
  */
 export async function findActiveLocalSession(

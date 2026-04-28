@@ -1,11 +1,11 @@
-# Harness Template — Verification Constitution
+# Fond — Verification Constitution
 
 **Date:** 2026-04-20
 **Status:** Drafted and binding for implementation planning
 
 ## Purpose
 
-This document defines the minimum proof required before a change is considered complete in the harness repository.
+This document defines the minimum proof required before a change is considered complete in the Fond repository.
 
 ## Verification Principles
 
@@ -64,7 +64,7 @@ This document defines the minimum proof required before a change is considered c
 - projection: consistency tests
 - API/CLI/client adapter: at least one surface-level slice test for the changed path
 
-Tests should prefer real collaborators through public seams wherever feasible. Mocking internal repository modules weakens the harness and should be treated as a last resort requiring explicit justification.
+Tests should prefer real collaborators through public seams wherever feasible. Mocking internal repository modules weakens the test suite and should be treated as a last resort requiring explicit justification.
 
 ## Reporting Standard
 

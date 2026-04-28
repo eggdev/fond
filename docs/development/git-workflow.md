@@ -1,6 +1,6 @@
 # Git Workflow
 
-Harness uses Conventional Commits and Lefthook from the start so generated
+Fond uses Conventional Commits and Lefthook from the start so generated
 applications have consistent history, release notes, and branch names.
 
 ## Branches

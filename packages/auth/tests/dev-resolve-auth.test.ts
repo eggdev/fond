@@ -41,10 +41,10 @@ describe("dev auth adapter", () => {
       method: "GET",
       path: "/session/whoami",
       headers: {
-        "x-harness-user-id": "user-42",
-        "x-harness-session-id": "session-42",
-        "x-harness-auth-provider": "dev-header",
-        "x-harness-auth-claims": '{"role":"admin"}',
+        "x-fond-user-id": "user-42",
+        "x-fond-session-id": "session-42",
+        "x-fond-auth-provider": "dev-header",
+        "x-fond-auth-claims": '{"role":"admin"}',
       },
       context: {
         source: "apps/api/http",
@@ -92,9 +92,9 @@ describe("dev auth adapter", () => {
       method: "POST",
       path: "/session/whoami",
       headers: {
-        "x-harness-service-id": "svc-bot",
-        "x-harness-on-behalf-of-subject-id": "user-7",
-        "x-harness-on-behalf-of-subject-kind": "user",
+        "x-fond-service-id": "svc-bot",
+        "x-fond-on-behalf-of-subject-id": "user-7",
+        "x-fond-on-behalf-of-subject-kind": "user",
       },
       context: {
         source: "apps/api/http",
