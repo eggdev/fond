@@ -342,6 +342,12 @@ Dietary restrictions (allergies, intolerances, hard restrictions like dairy-free
 | 5   | Neon connection pooling: latency under sequential tool calls                         | J1         |
 | 6   | OTEL GenAI semconv: verify stability of gen_ai.\* attributes                         | J6         |
 
+### Resolved decisions
+
+1. **Shelf-life reference data (FR9):** Custom table populated from upstream sources (FDA/USDA). Requires research to identify and curate the data. This is a Slice 1 dependency.
+2. **Recipe coherence validation (FR22):** Prompt constraints to start. Founder validates output quality during dogfooding. No separate LLM validation call for MVP.
+3. **Session context loading (FR35):** Conversation history stored in database. Approach informed by Hermes memory patterns. Token budget and history window to be determined during architecture.
+
 ### Open schema decisions
 
 1. `ConversationalInferenceEvent` schema: `source`, `confidence`, `extractedEntities[]`, `rawUtterance`
