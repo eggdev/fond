@@ -142,6 +142,8 @@ Segment migrations by one cohesive schema change. Do not mix unrelated bounded c
 
 Review generated SQL before applying it. Destructive changes, backfills, locks, indexes, and constraint changes need explicit review notes in the PR.
 
+See the full [Migration Review Checklist](./migration-review-checklist.md) for the per-PR review gate.
+
 Pantry and auth schema work is intentionally out of scope for EGG-89. Leave TODO notes for those requirements until their owning tasks implement them.
 
 ## Identity Schema (EGG-91)
