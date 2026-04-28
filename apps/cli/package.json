@@ -4,10 +4,15 @@
   "type": "module",
   "scripts": {
     "build": "echo \"No build target configured for @repo/cli yet\"",
-    "dev": "echo \"apps/cli is an adapter scaffold; runtime wiring is not implemented yet\"",
+    "dev": "echo \"@repo/cli: use 'bun run cli' from repo root to invoke the CLI\"",
     "lint": "oxlint --deny-warnings . && oxfmt --check .",
     "test": "bun test --pass-with-no-tests",
     "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@repo/auth": "workspace:*",
+    "@repo/database": "workspace:*",
+    "@repo/session": "workspace:*"
   },
   "nx": {
     "tags": [

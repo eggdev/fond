@@ -5,8 +5,7 @@
     "paths": {
       "@/*": ["apps/cli/src/*"],
       "@repo/*": ["packages/*"]
-    },
-    "rootDir": "."
+    }
   },
   "include": ["src/**/*.ts"]
 }

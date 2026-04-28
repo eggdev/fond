@@ -39,6 +39,11 @@
     },
     "apps/cli": {
       "name": "@repo/cli",
+      "dependencies": {
+        "@repo/auth": "workspace:*",
+        "@repo/database": "workspace:*",
+        "@repo/session": "workspace:*",
+      },
     },
     "apps/client": {
       "name": "@repo/client",

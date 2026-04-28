@@ -11,6 +11,7 @@
     "prepare": "lefthook install",
     "dev": "./bin/nx run-many -t dev --projects=@repo/api,@repo/cli,@repo/client",
     "dev:api": "./bin/nx run @repo/api:dev",
+    "cli": "bun run --cwd apps/cli src/main.ts",
     "build": "./bin/nx run-many -t build --all",
     "test": "./bin/nx run-many -t test --all",
     "commitlint": "commitlint",
