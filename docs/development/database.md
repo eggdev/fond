@@ -81,7 +81,6 @@ const { db, close } = createDatabaseClient({
 - No singleton or global client instance — callers manage their own lifecycle.
 - No Supabase SDK dependency.
 - No repository layer — domain queries belong in future task-specific modules.
-- No local session resolver — that is a separate task.
 
 ## Database Governance
 
@@ -182,6 +181,45 @@ Actions that work without a household (e.g. session selection flows) simply igno
 ### Household context non-goals
 
 - No database client or query to resolve household from a session token.
-- No local session resolver implementation.
 - No CLI `session select` command.
 - No pantry actions consuming the household context yet.
+
+## Local Session Resolver (EGG-96)
+
+The local session resolver provides CLI auth by querying the `local_sessions` table for the active session context. It has two layers:
+
+### Database query: `packages/database/queries/find-active-local-session.ts`
+
+`findActiveLocalSession(db, options?)` queries `local_sessions` joined to `users`, `households`, and `household_memberships`. The membership join validates that the session's user actually belongs to the session's household (joined on both `user_id` and `household_id`).
+
+Default behavior: returns the row with the most recent non-null `active_at`, limit 1. Optional `sessionId` or `label` narrows the search.
+
+The function accepts the Drizzle `db` handle from `createDatabaseClient()` — it does not create its own connection.
+
+```ts
+import { createDatabaseClient } from "@repo/database/client";
+import { findActiveLocalSession } from "@repo/database/queries/find-active-local-session";
+
+const { db, close } = createDatabaseClient();
+const session = await findActiveLocalSession(db);
+// session is ActiveLocalSessionRow | undefined
+await close();
+```
+
+### Auth adapter: `packages/auth/adapters/create-local-session-resolve-auth.ts`
+
+`createLocalSessionResolveAuth(deps)` accepts an injected `findActiveSession` Effect and maps the result to a `ResolvedAuth`. The auth package does not depend on the database package — the wiring happens in the app layer.
+
+- No active session → anonymous (provider: `"local-session"`)
+- Valid session → authenticated user with household context
+- Database error → propagated (not hidden as anonymous)
+
+### Integration test gap
+
+`findActiveLocalSession` exercises a 4-table join with ordering and filtering. These semantics should be validated against real Postgres. No integration DB harness exists yet. When one is added, cover:
+
+- Active session with valid membership resolves the full row.
+- No active session (all `active_at` null) returns `undefined`.
+- Session with missing membership (user not in household) returns `undefined` (inner join excludes it).
+- Multiple active sessions returns the most recent.
+- `sessionId` and `label` options narrow correctly.
