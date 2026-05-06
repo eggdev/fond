@@ -242,6 +242,55 @@ describe("createPantryItem", () => {
       },
     ]);
   });
+
+  test("allows re-adding the same normalized name after a pantry item was marked out", async () => {
+    if (!testDatabase) {
+      throw new Error("Test database was not initialized.");
+    }
+
+    const [{ householdId }] = await testDatabase.sql<
+      [{ householdId: string }]
+    >`insert into households (name) values (${"Kitchen"}) returning id as "householdId"`;
+    const db = drizzle(testDatabase.sql, { schema });
+    const createdAt = new Date("2026-05-05T12:00:00.000Z");
+    const removedAt = new Date("2026-05-06T12:00:00.000Z");
+    const readdedAt = new Date("2026-05-07T12:00:00.000Z");
+
+    const first = await createPantryItem(db, {
+      householdId,
+      name: "Milk",
+      normalizedName: "milk",
+      confidence: 1,
+      source: "manual",
+      eventTime: createdAt,
+      correlationId: "corr-add-remove-add-first",
+    });
+    await removePantryItemByName(db, {
+      householdId,
+      normalizedName: "milk",
+      eventTime: removedAt,
+      correlationId: "corr-add-remove-add-remove",
+      source: "cli",
+    });
+
+    const second = await createPantryItem(db, {
+      householdId,
+      name: "Milk",
+      normalizedName: "milk",
+      confidence: 1,
+      source: "manual",
+      eventTime: readdedAt,
+      correlationId: "corr-add-remove-add-second",
+    });
+    const contents = await listPantryContents(db, { householdId });
+    const [{ count }] = await testDatabase.sql<[{ count: string }]>`
+      select count(*)::text as count from pantry_items where household_id = ${householdId}
+    `;
+
+    expect(second.id).not.toBe(first.id);
+    expect(contents.map((item) => item.id)).toEqual([second.id]);
+    expect(Number(count)).toBe(2);
+  });
 });
 
 describe("listPantryContents", () => {

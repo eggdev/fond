@@ -4,8 +4,10 @@ import { requireAuthenticatedActor } from "@repo/auth/policies/require-authentic
 import { requireHouseholdContext } from "@repo/auth/policies/require-household-context";
 import { createDatabaseClient } from "@repo/database/client";
 import {
-  removePantryItemByName,
-  type RemovePantryItemByNameInput as RemovePantryItemPersistenceInput,
+  removeIdempotentPantryItemByName,
+  RemoveIdempotencyFingerprintMismatchError,
+  type IdempotentRemovePantryItemByNameResult,
+  type RemoveIdempotentPantryItemByNameInput as RemovePantryItemPersistenceInput,
   type RemovePantryItemByNameResult as RemovePantryItemPersistenceResult,
 } from "@repo/database/queries/remove-pantry-item-by-name";
 import { defineAction } from "@repo/runtime/actions/define-action";
@@ -218,9 +220,9 @@ const persistPantryRemoval = (
   input: RemovePantryItemPersistenceInput,
 ) =>
   Effect.tryPromise({
-    try: async () => {
+    try: async (): Promise<IdempotentRemovePantryItemByNameResult> => {
       if (options.removeItem) {
-        return options.removeItem(input);
+        return { result: await options.removeItem(input), replayed: false };
       }
 
       const client = createDatabaseClient({
@@ -229,37 +231,64 @@ const persistPantryRemoval = (
       });
 
       try {
-        return await removePantryItemByName(client.db, input);
+        return await removeIdempotentPantryItemByName(client.db, input);
       } finally {
         await client.close();
       }
     },
-    catch: (cause) =>
-      createApplicationProblemError({
+    catch: (cause) => {
+      if (cause instanceof RemoveIdempotencyFingerprintMismatchError) {
+        return createApplicationProblemError({
+          category: "input",
+          code: "idempotency.fingerprint_mismatch",
+          title: "Idempotency key already used for a different request.",
+          detail: "Reuse an idempotency key only with the exact same pantry item remove payload.",
+          retryable: false,
+          cause,
+        });
+      }
+
+      return createApplicationProblemError({
         category: "infrastructure",
         code: "pantry.item_remove.persistence_failed",
         title: "Could not remove pantry item.",
         cause,
-      }),
+      });
+    },
   });
 
+const createRequestFingerprint = (input: PantryItemRemoveInput): string => {
+  const fingerprintInput = {
+    name: typeof input.name === "string" ? cleanText(input.name) : input.name,
+    source: typeof input.source === "string" ? cleanText(input.source) : input.source,
+    eventTime: input.eventTime ?? null,
+    interactionId:
+      typeof input.interactionId === "string"
+        ? cleanOptionalText(input.interactionId)
+        : (input.interactionId ?? null),
+  };
+
+  return JSON.stringify(fingerprintInput);
+};
+
 const toResult = (
-  persistence: RemovePantryItemPersistenceResult,
+  persistence: IdempotentRemovePantryItemByNameResult,
   context: {
     readonly actorId: string;
     readonly correlationId: string;
     readonly householdId: string;
+    readonly idempotencyKey: string;
   },
 ): PantryItemRemoveResult => ({
-  removed: persistence.removed,
-  item: persistence.item
+  removed: persistence.result.removed,
+  item: persistence.result.item
     ? {
-        id: persistence.item.id,
-        householdId: persistence.item.householdId,
-        name: persistence.item.name,
-        normalizedName: persistence.item.normalizedName,
-        removedAt: persistence.item.removedAt.toISOString(),
-        removedCorrelationId: persistence.item.removedCorrelationId,
+        id: persistence.result.item.id,
+        householdId: persistence.result.item.householdId,
+        name: persistence.result.item.name,
+        normalizedName: persistence.result.item.normalizedName,
+        removedAt: persistence.result.item.removedAt.toISOString(),
+        removedCorrelationId: persistence.result.item.removedCorrelationId,
       }
     : null,
   provenance: {
@@ -267,6 +296,16 @@ const toResult = (
     actorId: context.actorId,
     householdId: context.householdId,
     correlationId: context.correlationId,
+    idempotency: {
+      key: context.idempotencyKey,
+      replayed: persistence.replayed,
+      persistence: "runtime-local",
+      scope: {
+        actionName,
+        actorId: context.actorId,
+        householdId: context.householdId,
+      },
+    },
   },
 });
 
@@ -293,12 +332,17 @@ export const createPantryItemRemoveAction = (options: CreatePantryItemRemoveActi
           eventTime: validated.eventTime,
           correlationId: context.request.correlationId,
           interactionId: validated.interactionId,
+          actionName,
+          actorId: actor.id,
+          idempotencyKey: context.idempotency.key,
+          requestFingerprint: createRequestFingerprint(input),
         });
 
         return toResult(persistence, {
           actorId: actor.id,
           householdId: household.householdId,
           correlationId: context.request.correlationId,
+          idempotencyKey: context.idempotency.key,
         });
       }),
   });

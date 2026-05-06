@@ -118,10 +118,9 @@ export const pantryItems = pgTable(
     check("pantry_items_normalized_name_not_blank", sql`length(trim(${t.normalizedName})) > 0`),
     check("pantry_items_source_not_blank", sql`length(trim(${t.source})) > 0`),
     check("pantry_items_correlation_id_not_blank", sql`length(trim(${t.correlationId})) > 0`),
-    uniqueIndex("pantry_items_household_normalized_name_unique").on(
-      t.householdId,
-      t.normalizedName,
-    ),
+    uniqueIndex("pantry_items_household_normalized_name_unique")
+      .on(t.householdId, t.normalizedName)
+      .where(sql`${t.removedAt} is null`),
   ],
 );
 

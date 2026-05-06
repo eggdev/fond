@@ -15,5 +15,15 @@ export interface PantryItemRemoveResult {
     readonly actorId: string;
     readonly householdId: string;
     readonly correlationId: string;
+    readonly idempotency: {
+      readonly key: string;
+      readonly replayed: boolean;
+      readonly persistence: "runtime-local";
+      readonly scope: {
+        readonly actionName: "pantry.item.remove";
+        readonly actorId: string;
+        readonly householdId: string;
+      };
+    };
   };
 }

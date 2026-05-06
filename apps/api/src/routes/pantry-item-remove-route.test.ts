@@ -1,8 +1,11 @@
-import { describe, expect, test } from "bun:test";
+import { afterEach, describe, expect, test } from "bun:test";
 import { Effect } from "effect";
 
 import { createHonoApiApp } from "@/http/create-hono-api-app";
+import { createPantryItemCreateRoute } from "@/routes/pantry-item-create-route";
 import { createPantryItemRemoveRoute } from "@/routes/pantry-item-remove-route";
+import { createIsolatedMigratedTestDatabase } from "@repo/database/testing/create-isolated-test-database";
+import { createPantryItemCreateAction } from "@repo/pantry/actions/pantry-item-create";
 import { createPantryItemRemoveAction } from "@repo/pantry/actions/pantry-item-remove";
 import type { PantryItemRemoveInput } from "@repo/pantry/contracts/pantry-item-remove-input";
 import { defineAction } from "@repo/runtime/actions/define-action";
@@ -49,6 +52,15 @@ const createProblemResponseApp = () =>
       }),
     ],
   });
+
+let apiIntegrationDatabase:
+  | Awaited<ReturnType<typeof createIsolatedMigratedTestDatabase>>
+  | undefined;
+
+afterEach(async () => {
+  await apiIntegrationDatabase?.close();
+  apiIntegrationDatabase = undefined;
+});
 
 describe("POST /pantry/items/remove", () => {
   test("marks an item removed through the pantry action with dev actor and household headers", async () => {
@@ -107,6 +119,151 @@ describe("POST /pantry/items/remove", () => {
         correlationId: "corr-api-remove",
       },
     });
+  });
+
+  test("replays duplicate remove with the same scoped idempotency key without appending another event", async () => {
+    apiIntegrationDatabase = await createIsolatedMigratedTestDatabase();
+    const householdId = await apiIntegrationDatabase.insertHousehold("Idempotent Kitchen");
+    const app = createHonoApiApp({
+      allowDevAuth: true,
+      routes: [
+        createPantryItemCreateRoute({
+          action: createPantryItemCreateAction({
+            connectionString: apiIntegrationDatabase.databaseUrl,
+          }),
+        }),
+        createPantryItemRemoveRoute({
+          action: createPantryItemRemoveAction({
+            connectionString: apiIntegrationDatabase.databaseUrl,
+          }),
+        }),
+      ],
+    });
+    const baseHeaders = {
+      "content-type": "application/json",
+      "x-fond-household-id": householdId,
+      "x-fond-household-role": "owner",
+      "x-fond-user-id": "user-idempotency-remove",
+      "x-received-at": "2026-05-06T12:00:00.000Z",
+      "x-request-id": "request-idempotency-remove",
+    };
+
+    const create = await app.request("/pantry/items", {
+      method: "POST",
+      headers: {
+        ...baseHeaders,
+        "x-correlation-id": "corr-remove-replay-create",
+        "x-idempotency-key": "idem-remove-replay-create",
+      },
+      body: JSON.stringify({ name: "Milk", confidence: 1, source: "manual" }),
+    });
+    const first = await app.request("/pantry/items/remove", {
+      method: "POST",
+      headers: {
+        ...baseHeaders,
+        "x-correlation-id": "corr-remove-replay-first",
+        "x-idempotency-key": "idem-remove-replay",
+      },
+      body: JSON.stringify({ name: "Milk", source: "cli" }),
+    });
+    const second = await app.request("/pantry/items/remove", {
+      method: "POST",
+      headers: {
+        ...baseHeaders,
+        "x-correlation-id": "corr-remove-replay-second",
+        "x-idempotency-key": "idem-remove-replay",
+      },
+      body: JSON.stringify({ name: "Milk", source: "cli" }),
+    });
+
+    expect(create.status).toBe(201);
+    expect(first.status).toBe(200);
+    expect(second.status).toBe(200);
+    const firstBody = (await first.json()) as {
+      readonly item: { readonly id: string; readonly removedAt: string };
+    };
+    const secondBody = (await second.json()) as {
+      readonly item: { readonly id: string; readonly removedAt: string };
+      readonly provenance: { readonly idempotency: { readonly replayed: boolean } };
+    };
+    expect(secondBody.item.id).toBe(firstBody.item.id);
+    expect(secondBody.item.removedAt).toBe(firstBody.item.removedAt);
+    expect(secondBody.provenance.idempotency.replayed).toBe(true);
+    expect(await apiIntegrationDatabase.countPantryItemsForHousehold(householdId)).toBe(1);
+    expect(await apiIntegrationDatabase.countPantryItemEventsForHousehold(householdId)).toBe(2);
+  });
+
+  test("returns an idempotency conflict when the same remove key has a different payload", async () => {
+    apiIntegrationDatabase = await createIsolatedMigratedTestDatabase();
+    const householdId = await apiIntegrationDatabase.insertHousehold("Idempotent Kitchen");
+    const app = createHonoApiApp({
+      allowDevAuth: true,
+      routes: [
+        createPantryItemCreateRoute({
+          action: createPantryItemCreateAction({
+            connectionString: apiIntegrationDatabase.databaseUrl,
+          }),
+        }),
+        createPantryItemRemoveRoute({
+          action: createPantryItemRemoveAction({
+            connectionString: apiIntegrationDatabase.databaseUrl,
+          }),
+        }),
+      ],
+    });
+    const baseHeaders = {
+      "content-type": "application/json",
+      "x-fond-household-id": householdId,
+      "x-fond-household-role": "owner",
+      "x-fond-user-id": "user-idempotency-remove",
+      "x-received-at": "2026-05-06T12:00:00.000Z",
+      "x-request-id": "request-idempotency-remove-conflict",
+    };
+
+    await app.request("/pantry/items", {
+      method: "POST",
+      headers: {
+        ...baseHeaders,
+        "x-correlation-id": "corr-remove-conflict-create-milk",
+        "x-idempotency-key": "idem-remove-conflict-create-milk",
+      },
+      body: JSON.stringify({ name: "Milk", confidence: 1, source: "manual" }),
+    });
+    await app.request("/pantry/items", {
+      method: "POST",
+      headers: {
+        ...baseHeaders,
+        "x-correlation-id": "corr-remove-conflict-create-oats",
+        "x-idempotency-key": "idem-remove-conflict-create-oats",
+      },
+      body: JSON.stringify({ name: "Oats", confidence: 1, source: "manual" }),
+    });
+    const first = await app.request("/pantry/items/remove", {
+      method: "POST",
+      headers: {
+        ...baseHeaders,
+        "x-correlation-id": "corr-remove-conflict-first",
+        "x-idempotency-key": "idem-remove-conflict",
+      },
+      body: JSON.stringify({ name: "Milk", source: "cli" }),
+    });
+    const second = await app.request("/pantry/items/remove", {
+      method: "POST",
+      headers: {
+        ...baseHeaders,
+        "x-correlation-id": "corr-remove-conflict-second",
+        "x-idempotency-key": "idem-remove-conflict",
+      },
+      body: JSON.stringify({ name: "Oats", source: "cli" }),
+    });
+
+    expect(first.status).toBe(200);
+    expect(second.status).toBe(409);
+    expect(await second.json()).toMatchObject({
+      code: "idempotency.fingerprint_mismatch",
+      status: 409,
+    });
+    expect(await apiIntegrationDatabase.countPantryItemEventsForHousehold(householdId)).toBe(3);
   });
 
   test("maps request body and auth context through the runtime action", async () => {
