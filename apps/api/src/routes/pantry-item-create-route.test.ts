@@ -79,6 +79,10 @@ describe("POST /pantry/items", () => {
           insertedAt: new Date("2026-05-05T12:00:01.000Z"),
           correlationId: input.correlationId,
           interactionId: input.interactionId ?? null,
+          removedAt: null,
+          removedSource: null,
+          removedCorrelationId: null,
+          removedInteractionId: null,
         }),
       }),
     });

@@ -9,6 +9,7 @@ import postgres from "postgres";
 
 import { createPantryItem } from "@repo/database/queries/create-pantry-item";
 import { listPantryContents } from "@repo/database/queries/list-pantry-contents";
+import { removePantryItemByName } from "@repo/database/queries/remove-pantry-item-by-name";
 import * as schema from "@repo/database/schema";
 
 const maintenanceDatabaseUrl =
@@ -295,5 +296,76 @@ describe("listPantryContents", () => {
 
     expect(contents.map((item) => item.normalizedName)).toEqual(["apples", "milk"]);
     expect(contents.every((item) => item.householdId === households[0].householdId)).toBe(true);
+  });
+
+  test("does not return pantry items that were marked out", async () => {
+    if (!testDatabase) {
+      throw new Error("Test database was not initialized.");
+    }
+
+    const [{ householdId }] = await testDatabase.sql<
+      [{ householdId: string }]
+    >`insert into households (name) values (${"Kitchen"}) returning id as "householdId"`;
+    const db = drizzle(testDatabase.sql, { schema });
+    const eventTime = new Date("2026-05-05T12:00:00.000Z");
+    const removedAt = new Date("2026-05-06T12:00:00.000Z");
+
+    const item = await createPantryItem(db, {
+      householdId,
+      name: "Milk",
+      normalizedName: "milk",
+      category: "dairy",
+      quantityEstimate: "1 carton",
+      confidence: 0.82,
+      source: "manual",
+      eventTime,
+      correlationId: "corr-remove-create",
+    });
+
+    const removal = await removePantryItemByName(db, {
+      householdId,
+      normalizedName: "milk",
+      eventTime: removedAt,
+      correlationId: "corr-remove",
+      interactionId: "interaction-remove",
+      source: "cli",
+    });
+    const contents = await listPantryContents(db, { householdId });
+    const events = await db
+      .select({
+        itemId: schema.pantryItemEvents.itemId,
+        eventType: schema.pantryItemEvents.eventType,
+        name: schema.pantryItemEvents.name,
+        normalizedName: schema.pantryItemEvents.normalizedName,
+        source: schema.pantryItemEvents.source,
+        eventTime: schema.pantryItemEvents.eventTime,
+        correlationId: schema.pantryItemEvents.correlationId,
+        interactionId: schema.pantryItemEvents.interactionId,
+      })
+      .from(schema.pantryItemEvents)
+      .where(eq(schema.pantryItemEvents.itemId, item.id));
+
+    expect(removal).toMatchObject({
+      removed: true,
+      item: {
+        id: item.id,
+        removedAt,
+        removedCorrelationId: "corr-remove",
+      },
+    });
+    expect(contents).toEqual([]);
+    expect(events.map((event) => event.eventType)).toEqual([
+      "pantry.item.created",
+      "pantry.item.removed",
+    ]);
+    expect(events[1]).toMatchObject({
+      itemId: item.id,
+      name: "Milk",
+      normalizedName: "milk",
+      source: "cli",
+      eventTime: removedAt,
+      correlationId: "corr-remove",
+      interactionId: "interaction-remove",
+    });
   });
 });

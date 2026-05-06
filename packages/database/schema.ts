@@ -107,6 +107,10 @@ export const pantryItems = pgTable(
     insertedAt: timestamp("inserted_at", { withTimezone: true }).notNull().defaultNow(),
     correlationId: text("correlation_id").notNull(),
     interactionId: text("interaction_id"),
+    removedAt: timestamp("removed_at", { withTimezone: true }),
+    removedSource: text("removed_source"),
+    removedCorrelationId: text("removed_correlation_id"),
+    removedInteractionId: text("removed_interaction_id"),
   },
   (t) => [
     check("pantry_items_confidence_range", sql`${t.confidence} >= 0 and ${t.confidence} <= 1`),

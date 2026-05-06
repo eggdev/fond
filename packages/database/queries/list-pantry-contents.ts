@@ -1,4 +1,4 @@
-import { asc, eq } from "drizzle-orm";
+import { asc, and, eq, isNull } from "drizzle-orm";
 
 import type { DatabaseClient } from "@repo/database/client";
 import type { PantryItemPersistenceRow } from "@repo/database/queries/create-pantry-item";
@@ -26,8 +26,12 @@ export async function listPantryContents(
       insertedAt: pantryItems.insertedAt,
       correlationId: pantryItems.correlationId,
       interactionId: pantryItems.interactionId,
+      removedAt: pantryItems.removedAt,
+      removedSource: pantryItems.removedSource,
+      removedCorrelationId: pantryItems.removedCorrelationId,
+      removedInteractionId: pantryItems.removedInteractionId,
     })
     .from(pantryItems)
-    .where(eq(pantryItems.householdId, input.householdId))
+    .where(and(eq(pantryItems.householdId, input.householdId), isNull(pantryItems.removedAt)))
     .orderBy(asc(pantryItems.normalizedName));
 }

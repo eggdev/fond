@@ -61,6 +61,10 @@ const createInvocation = (
       insertedAt: new Date("2026-05-05T12:00:00.000Z"),
       correlationId: input.correlationId,
       interactionId: input.interactionId ?? null,
+      removedAt: null,
+      removedSource: null,
+      removedCorrelationId: null,
+      removedInteractionId: null,
     }),
   });
   const intent = createActionIntent({

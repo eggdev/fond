@@ -145,6 +145,89 @@ describe("fond pantry cli", () => {
     expect(stdout).toEqual(["Pantry is empty."]);
   });
 
+  test("fond pantry remove <name> calls the local API remove route and renders compact success", async () => {
+    const requests: Request[] = [];
+    const { exitCode, stdout, stderr } = await runCli({
+      argv: ["pantry", "remove", "Eggs"],
+      env: {
+        FOND_API_BASE_URL: "http://127.0.0.1:4317",
+      },
+      fetchImpl: async (request) => {
+        requests.push(request instanceof Request ? request : new Request(request));
+        return createJsonResponse({
+          removed: true,
+          item: {
+            id: "item-1",
+            name: "Eggs",
+          },
+          provenance: {
+            actionName: "pantry.item.remove",
+            correlationId: "corr-remove",
+          },
+        });
+      },
+    });
+
+    expect(exitCode).toBe(0);
+    expect(stderr).toEqual([]);
+    expect(stdout).toEqual(["Removed Eggs from pantry. (id: item-1)"]);
+    expect(requests).toHaveLength(1);
+    expect(requests[0].method).toBe("POST");
+    expect(requests[0].url).toBe("http://127.0.0.1:4317/pantry/items/remove");
+    expect(requests[0].headers.get("content-type")).toBe("application/json");
+    expect(requests[0].headers.get("x-idempotency-key")).toMatch(/^cli-pantry-remove-/);
+    expect(await requests[0].json()).toEqual({
+      name: "Eggs",
+      source: "cli",
+    });
+  });
+
+  test("fond pantry remove renders a clear not-found state", async () => {
+    const { exitCode, stdout, stderr } = await runCli({
+      argv: ["pantry", "remove", "Eggs"],
+      fetchImpl: async () =>
+        createJsonResponse({
+          removed: false,
+          item: null,
+          provenance: {
+            actionName: "pantry.item.remove",
+          },
+        }),
+    });
+
+    expect(exitCode).toBe(0);
+    expect(stderr).toEqual([]);
+    expect(stdout).toEqual(["Eggs was not in pantry."]);
+  });
+
+  test("fond pantry remove propagates typed API errors without hiding category and code", async () => {
+    const { exitCode, stdout, stderr } = await runCli({
+      argv: ["pantry", "remove", ""],
+      fetchImpl: async () =>
+        createJsonResponse(
+          {
+            title: "Household context required.",
+            status: 403,
+            category: "authorization",
+            code: "auth.missing_household_context",
+            detail: "Select a household before removing pantry items.",
+          },
+          {
+            status: 403,
+            headers: {
+              "content-type": "application/problem+json",
+            },
+          },
+        ),
+    });
+
+    expect(exitCode).toBe(1);
+    expect(stdout).toEqual([]);
+    expect(stderr).toEqual([
+      "API error authorization/auth.missing_household_context: Household context required. Select a household before removing pantry items.",
+    ]);
+  });
+
   test("fond pantry add propagates typed API errors without hiding category and code", async () => {
     const { exitCode, stdout, stderr } = await runCli({
       argv: ["pantry", "add", ""],
@@ -173,13 +256,14 @@ describe("fond pantry cli", () => {
     ]);
   });
 
-  test("fond pantry help documents only add and list commands", async () => {
+  test("fond pantry help documents add, list, and remove commands", async () => {
     const { exitCode, stdout, stderr } = await runCli({ argv: ["pantry", "--help"] });
 
     expect(exitCode).toBe(0);
     expect(stderr).toEqual([]);
     expect(stdout.join("\n")).toContain("fond pantry add <name>");
     expect(stdout.join("\n")).toContain("fond pantry list");
+    expect(stdout.join("\n")).toContain("fond pantry remove <name>");
     expect(stdout.join("\n")).not.toContain("tonight");
     expect(stdout.join("\n")).not.toContain("recipe");
   });

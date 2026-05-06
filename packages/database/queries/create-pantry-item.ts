@@ -29,6 +29,10 @@ export interface PantryItemPersistenceRow {
   readonly insertedAt: Date;
   readonly correlationId: string;
   readonly interactionId: string | null;
+  readonly removedAt: Date | null;
+  readonly removedSource: string | null;
+  readonly removedCorrelationId: string | null;
+  readonly removedInteractionId: string | null;
 }
 
 export interface CreateIdempotentPantryItemInput extends CreatePantryItemInput {
@@ -63,6 +67,10 @@ const pantryItemReturning = {
   insertedAt: pantryItems.insertedAt,
   correlationId: pantryItems.correlationId,
   interactionId: pantryItems.interactionId,
+  removedAt: pantryItems.removedAt,
+  removedSource: pantryItems.removedSource,
+  removedCorrelationId: pantryItems.removedCorrelationId,
+  removedInteractionId: pantryItems.removedInteractionId,
 };
 
 const insertPantryItem = async (

@@ -25,6 +25,14 @@ interface PantryCreateResponse {
   };
 }
 
+interface PantryRemoveResponse {
+  readonly removed?: boolean;
+  readonly item?: {
+    readonly id?: string;
+    readonly name?: string;
+  } | null;
+}
+
 interface PantryListItem {
   readonly id?: string;
   readonly name?: string;
@@ -58,6 +66,7 @@ const helpLines = [
   "  fond pantry              List pantry contents",
   "  fond pantry list         List pantry contents",
   "  fond pantry add <name>   Add a pantry item",
+  "  fond pantry remove <name> Remove a pantry item",
   "",
   "Config:",
   "  FOND_API_BASE_URL        Local API base URL (default: http://127.0.0.1:3000)",
@@ -100,7 +109,9 @@ const requestJson = async <T>(request: Request, fetchImpl: FetchLike) => {
   return body as T;
 };
 
-const createIdempotencyKey = () => `cli-pantry-add-${crypto.randomUUID()}`;
+const createAddIdempotencyKey = () => `cli-pantry-add-${crypto.randomUUID()}`;
+
+const createRemoveIdempotencyKey = () => `cli-pantry-remove-${crypto.randomUUID()}`;
 
 const addPantryItem = async (name: string, options: RunFondCliOptions) => {
   const body = JSON.stringify({
@@ -112,7 +123,7 @@ const addPantryItem = async (name: string, options: RunFondCliOptions) => {
       body,
       headers: {
         "content-type": "application/json",
-        "x-idempotency-key": createIdempotencyKey(),
+        "x-idempotency-key": createAddIdempotencyKey(),
       },
       method: "POST",
     }),
@@ -122,6 +133,34 @@ const addPantryItem = async (name: string, options: RunFondCliOptions) => {
   const suffix = response.item?.id ? ` (id: ${response.item.id})` : "";
 
   options.stdout(`Added ${itemName} to pantry.${suffix}`);
+};
+
+const removePantryItem = async (name: string, options: RunFondCliOptions) => {
+  const body = JSON.stringify({
+    name,
+    source: "cli",
+  });
+  const response = await requestJson<PantryRemoveResponse>(
+    new Request(`${apiBaseUrlFromEnv(options.env)}/pantry/items/remove`, {
+      body,
+      headers: {
+        "content-type": "application/json",
+        "x-idempotency-key": createRemoveIdempotencyKey(),
+      },
+      method: "POST",
+    }),
+    options.fetch,
+  );
+
+  if (response.removed === false || response.item === null) {
+    options.stdout(`${name} was not in pantry.`);
+    return;
+  }
+
+  const itemName = response.item?.name ?? name;
+  const suffix = response.item?.id ? ` (id: ${response.item.id})` : "";
+
+  options.stdout(`Removed ${itemName} from pantry.${suffix}`);
 };
 
 const itemFlags = (item: PantryListItem) => {
@@ -191,6 +230,12 @@ export const runFondCli = async (options: RunFondCliOptions) => {
     if (subcommand === "add") {
       const name = rest.join(" ");
       await addPantryItem(name, options);
+      return 0;
+    }
+
+    if (subcommand === "remove") {
+      const name = rest.join(" ");
+      await removePantryItem(name, options);
       return 0;
     }
 
