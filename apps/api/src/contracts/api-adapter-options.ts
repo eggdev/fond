@@ -3,6 +3,7 @@ import type { StructuredLogger } from "@repo/observability/contracts/structured-
 import type { ActionTracer } from "@repo/runtime/contracts/action-context";
 
 export interface ApiAdapterOptions {
+  readonly allowDevAuth?: boolean;
   readonly logger?: StructuredLogger;
   readonly resolveAuth?: ResolveAuth;
   readonly tracer?: ActionTracer;

@@ -102,9 +102,13 @@ Unique constraints, foreign keys, and not-null columns are the last line of defe
 
 Runtime code uses `createDatabaseClient()` from `packages/database/client.ts`. No ad hoc connection or pool creation in other packages. Domain packages receive the client through the runtime layer.
 
+`packages/pantry` is the first approved domain consumer of this seam: `pantry.item.create` enters through API/runtime, then the pantry action calls `@repo/database/client` and pantry query helpers. Other app/domain code still must not import database clients, drivers, schema, or ad hoc SQL.
+
 ### Real Postgres for database tests — no DB mocks
 
 Tests that exercise SQL semantics, constraints, joins, transactions, or migrations run against real Postgres (local Docker). Pure mappers and query-shape helpers can be unit-tested without a database connection.
+
+Tests outside `packages/database` may use database-owned helpers under `@repo/database/testing/*` to create isolated local Postgres databases. They must not import raw Postgres, Drizzle drivers, or schema directly.
 
 ### OTEL-first database action evidence
 
@@ -113,6 +117,10 @@ Database actions will be OTEL-instrumented with operation names, timings, and fa
 ### Transaction boundaries are declared
 
 Multi-write business actions declare transaction boundaries through the kernel action model. No implicit multi-statement commits.
+
+### Pantry item create idempotency boundary
+
+`pantry.item.create` records the runtime idempotency key in its action result with scope `{ actionName, actorId, householdId }` and `persistence: "runtime-local"`. The runtime currently enforces key presence and action-context key matching only. Persistent replay storage keyed by action/actor/household/idempotency key is deferred; duplicate process-level retries are not replayed from Postgres yet.
 
 ### Soft deletes for sync/pubsub/audit rows
 

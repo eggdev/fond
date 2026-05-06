@@ -75,6 +75,9 @@
     "packages/outbox": {
       "name": "@repo/outbox",
     },
+    "packages/pantry": {
+      "name": "@repo/pantry",
+    },
     "packages/payments": {
       "name": "@repo/payments",
     },
@@ -758,6 +761,8 @@
     "@repo/observability": ["@repo/observability@workspace:packages/observability"],
 
     "@repo/outbox": ["@repo/outbox@workspace:packages/outbox"],
+
+    "@repo/pantry": ["@repo/pantry@workspace:packages/pantry"],
 
     "@repo/payments": ["@repo/payments@workspace:packages/payments"],
 

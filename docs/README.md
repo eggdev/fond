@@ -14,3 +14,7 @@ These documents are the canonical architecture and constitution sources for this
 - [2026-04-20-enforcement-constitution.md](constitutions/2026-04-20-enforcement-constitution.md)
 - [2026-04-20-verification-constitution.md](constitutions/2026-04-20-verification-constitution.md)
 - [2026-04-20-testing-constitution.md](constitutions/2026-04-20-testing-constitution.md)
+
+## Development
+
+- [quality-gates.md](development/quality-gates.md)

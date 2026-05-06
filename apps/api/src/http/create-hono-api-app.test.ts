@@ -10,7 +10,7 @@ import { createTransportPathParamsLoader } from "@repo/transport/services/transp
 import { parseTransportString } from "@repo/transport/services/transport-typed-parser";
 
 const requestApi = (path: string, init?: RequestInit, options?: ApiAdapterOptions) =>
-  createHonoApiApp(options).request(path, init);
+  createHonoApiApp({ allowDevAuth: true, ...options }).request(path, init);
 
 describe("hono api adapter", () => {
   test("maps GET /session/whoami to the session action for anonymous requests", async () => {
@@ -32,7 +32,7 @@ describe("hono api adapter", () => {
   });
 
   test("serves through the Hono fetch surface", async () => {
-    const app = createHonoApiApp();
+    const app = createHonoApiApp({ allowDevAuth: true });
     const response = await app.fetch(
       new Request("http://localhost/session/whoami", {
         headers: {
@@ -57,6 +57,7 @@ describe("hono api adapter", () => {
       projectId: parseTransportString,
     });
     const app = createHonoApiApp({
+      allowDevAuth: true,
       routes: [
         {
           method: "GET",
@@ -166,6 +167,7 @@ describe("hono api adapter", () => {
       now: () => new Date("2026-04-24T00:00:00.000Z"),
     });
     const app = createHonoApiApp({
+      allowDevAuth: true,
       logger,
       routes: [
         {

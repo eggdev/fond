@@ -58,16 +58,16 @@ const statusForProblem = (problem: ApplicationProblem): number => {
     return 403;
   }
 
+  if (problem.code.endsWith(".conflict") || problem.code.includes("idempotency")) {
+    return 409;
+  }
+
   if (problem.category === "input") {
     return 422;
   }
 
   if (problem.code.endsWith(".not_found")) {
     return 404;
-  }
-
-  if (problem.code.endsWith(".conflict") || problem.code.includes("idempotency")) {
-    return 409;
   }
 
   if (problem.category === "infrastructure" && problem.retryable) {

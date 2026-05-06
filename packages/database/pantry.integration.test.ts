@@ -1,0 +1,299 @@
+import { afterEach, beforeEach, describe, expect, test } from "bun:test";
+import { readdirSync, readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+import { eq } from "drizzle-orm";
+import { drizzle } from "drizzle-orm/postgres-js";
+import postgres from "postgres";
+
+import { createPantryItem } from "@repo/database/queries/create-pantry-item";
+import { listPantryContents } from "@repo/database/queries/list-pantry-contents";
+import * as schema from "@repo/database/schema";
+
+const maintenanceDatabaseUrl =
+  process.env.FOND_TEST_MAINTENANCE_DATABASE_URL ??
+  "postgresql://fond:fond@127.0.0.1:5432/postgres";
+
+const migrationsDir = join(dirname(fileURLToPath(import.meta.url)), "migrations");
+
+interface TestDatabase {
+  readonly databaseName: string;
+  readonly databaseUrl: string;
+  readonly sql: postgres.Sql;
+}
+
+let adminSql: postgres.Sql | undefined;
+let testDatabase: TestDatabase | undefined;
+
+const assertLocalDatabaseUrl = (connectionString: string) => {
+  const url = new URL(connectionString);
+  const localHosts = new Set(["localhost", "127.0.0.1", "::1"]);
+
+  if (!localHosts.has(url.hostname)) {
+    throw new Error("Refusing to run pantry integration tests against a non-local Postgres host.");
+  }
+};
+
+const databaseUrlFor = (databaseName: string) => {
+  const url = new URL(maintenanceDatabaseUrl);
+  url.pathname = `/${databaseName}`;
+  return url.toString();
+};
+
+const createTestSql = (connectionString: string) =>
+  postgres(connectionString, { max: 1, connect_timeout: 3, idle_timeout: 1 });
+
+const connectionCleanupErrorCodes = new Set(["CONNECTION_DESTROYED", "ECONNREFUSED"]);
+
+const isConnectionCleanupError = (error: unknown) =>
+  typeof error === "object" &&
+  error !== null &&
+  "code" in error &&
+  connectionCleanupErrorCodes.has(String(error.code));
+
+const closeTestSql = async (sql: postgres.Sql) => {
+  try {
+    await sql.end({ timeout: 0 });
+  } catch (error) {
+    if (!isConnectionCleanupError(error)) {
+      throw error;
+    }
+  }
+};
+
+const createIsolatedDatabase = async (): Promise<TestDatabase> => {
+  assertLocalDatabaseUrl(maintenanceDatabaseUrl);
+
+  const databaseName = `fond_test_${crypto.randomUUID().replaceAll("-", "_")}`;
+  adminSql = createTestSql(maintenanceDatabaseUrl);
+
+  await adminSql`create database ${adminSql(databaseName)}`;
+
+  const databaseUrl = databaseUrlFor(databaseName);
+  const sql = createTestSql(databaseUrl);
+
+  return {
+    databaseName,
+    databaseUrl,
+    sql,
+  };
+};
+
+const applyMigrations = async (sql: postgres.Sql) => {
+  const migrationFiles = readdirSync(migrationsDir)
+    .filter((fileName) => fileName.endsWith(".sql"))
+    .sort();
+
+  for (const migrationFile of migrationFiles) {
+    const migrationSql = readFileSync(join(migrationsDir, migrationFile), "utf8");
+    const statements = migrationSql
+      .split("--> statement-breakpoint")
+      .map((statement) => statement.trim())
+      .filter(Boolean);
+
+    for (const statement of statements) {
+      await sql.unsafe(statement);
+    }
+  }
+};
+
+beforeEach(async () => {
+  testDatabase = await createIsolatedDatabase();
+  await applyMigrations(testDatabase.sql);
+});
+
+afterEach(async () => {
+  const database = testDatabase;
+  testDatabase = undefined;
+
+  if (database) {
+    await closeTestSql(database.sql);
+  }
+
+  if (adminSql) {
+    if (database) {
+      await adminSql`drop database if exists ${adminSql(database.databaseName)} with (force)`;
+    }
+
+    await closeTestSql(adminSql);
+    adminSql = undefined;
+  }
+});
+
+describe("pantry migrations", () => {
+  test("create pantry tables that require confidence between zero and one", async () => {
+    if (!testDatabase) {
+      throw new Error("Test database was not initialized.");
+    }
+
+    const [{ householdId }] = await testDatabase.sql<
+      [{ householdId: string }]
+    >`insert into households (name) values (${"Kitchen"}) returning id as "householdId"`;
+
+    let constraintError: unknown;
+
+    try {
+      await testDatabase.sql`
+        insert into pantry_items (
+          household_id,
+          name,
+          normalized_name,
+          confidence,
+          source,
+          event_time,
+          correlation_id
+        )
+        values (
+          ${householdId},
+          ${"Milk"},
+          ${"milk"},
+          ${1.01},
+          ${"manual"},
+          ${new Date("2026-05-05T12:00:00.000Z")},
+          ${"corr-schema"}
+        )
+      `;
+    } catch (error) {
+      constraintError = error;
+    }
+
+    expect(constraintError).toBeDefined();
+    expect((constraintError as { code?: string } | undefined)?.code).toBe("23514");
+    expect((constraintError as { constraint_name?: string } | undefined)?.constraint_name).toBe(
+      "pantry_items_confidence_range",
+    );
+  });
+});
+
+describe("createPantryItem", () => {
+  test("persists current item state and an audit event with provenance", async () => {
+    if (!testDatabase) {
+      throw new Error("Test database was not initialized.");
+    }
+
+    const [{ householdId }] = await testDatabase.sql<
+      [{ householdId: string }]
+    >`insert into households (name) values (${"Kitchen"}) returning id as "householdId"`;
+    const db = drizzle(testDatabase.sql, { schema });
+    const eventTime = new Date("2026-05-05T12:00:00.000Z");
+
+    const item = await createPantryItem(db, {
+      householdId,
+      name: "Milk",
+      normalizedName: "milk",
+      category: "dairy",
+      quantityEstimate: "1 carton",
+      confidence: 0.82,
+      source: "manual",
+      eventTime,
+      correlationId: "corr-create",
+      interactionId: "interaction-create",
+    });
+
+    expect(item).toMatchObject({
+      householdId,
+      name: "Milk",
+      normalizedName: "milk",
+      category: "dairy",
+      quantityEstimate: "1 carton",
+      confidence: 0.82,
+      source: "manual",
+      eventTime,
+      correlationId: "corr-create",
+      interactionId: "interaction-create",
+    });
+    expect(item.id).toBeString();
+    expect(item.insertedAt).toBeInstanceOf(Date);
+
+    const events = await db
+      .select({
+        householdId: schema.pantryItemEvents.householdId,
+        itemId: schema.pantryItemEvents.itemId,
+        eventType: schema.pantryItemEvents.eventType,
+        name: schema.pantryItemEvents.name,
+        normalizedName: schema.pantryItemEvents.normalizedName,
+        category: schema.pantryItemEvents.category,
+        quantityEstimate: schema.pantryItemEvents.quantityEstimate,
+        confidence: schema.pantryItemEvents.confidence,
+        source: schema.pantryItemEvents.source,
+        eventTime: schema.pantryItemEvents.eventTime,
+        correlationId: schema.pantryItemEvents.correlationId,
+        interactionId: schema.pantryItemEvents.interactionId,
+      })
+      .from(schema.pantryItemEvents)
+      .where(eq(schema.pantryItemEvents.itemId, item.id));
+
+    expect(events).toEqual([
+      {
+        householdId,
+        itemId: item.id,
+        eventType: "pantry.item.created",
+        name: "Milk",
+        normalizedName: "milk",
+        category: "dairy",
+        quantityEstimate: "1 carton",
+        confidence: 0.82,
+        source: "manual",
+        eventTime,
+        correlationId: "corr-create",
+        interactionId: "interaction-create",
+      },
+    ]);
+  });
+});
+
+describe("listPantryContents", () => {
+  test("returns pantry items only for the requested household", async () => {
+    if (!testDatabase) {
+      throw new Error("Test database was not initialized.");
+    }
+
+    const households = await testDatabase.sql<
+      [{ householdId: string }, { householdId: string }]
+    >`insert into households (name) values (${"Kitchen A"}), (${"Kitchen B"}) returning id as "householdId"`;
+    const db = drizzle(testDatabase.sql, { schema });
+    const eventTime = new Date("2026-05-05T12:00:00.000Z");
+
+    await createPantryItem(db, {
+      householdId: households[0].householdId,
+      name: "Milk",
+      normalizedName: "milk",
+      category: "dairy",
+      quantityEstimate: "1 carton",
+      confidence: 0.82,
+      source: "manual",
+      eventTime,
+      correlationId: "corr-list-a",
+    });
+    await createPantryItem(db, {
+      householdId: households[0].householdId,
+      name: "Apples",
+      normalizedName: "apples",
+      category: "produce",
+      quantityEstimate: "4",
+      confidence: 0.9,
+      source: "manual",
+      eventTime,
+      correlationId: "corr-list-b",
+    });
+    await createPantryItem(db, {
+      householdId: households[1].householdId,
+      name: "Milk",
+      normalizedName: "milk",
+      category: "dairy",
+      quantityEstimate: "2 cartons",
+      confidence: 0.77,
+      source: "manual",
+      eventTime,
+      correlationId: "corr-list-other",
+    });
+
+    const contents = await listPantryContents(db, {
+      householdId: households[0].householdId,
+    });
+
+    expect(contents.map((item) => item.normalizedName)).toEqual(["apples", "milk"]);
+    expect(contents.every((item) => item.householdId === households[0].householdId)).toBe(true);
+  });
+});

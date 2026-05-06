@@ -2,8 +2,10 @@
  * Database boundary enforcement — EGG-97
  *
  * Blocks direct database driver/client imports outside packages/database/.
- * Fond's database governance (docs/development/database.md) requires all
- * database access to flow through the @repo/database package seam.
+ * Also blocks @repo/database imports outside packages/database so app/domain
+ * code cannot bypass the approved action/persistence seams.
+ * Fond's database governance (docs/development/database.md) keeps direct
+ * database access isolated to the database package.
  *
  * Scope: Postgres-stack drivers and Drizzle driver adapters. Does not attempt
  * to ban every possible database library — only the obvious direct-connection
@@ -14,7 +16,9 @@ import { readFileSync, readdirSync } from "node:fs";
 import { join, relative, sep } from "node:path";
 import ts from "typescript";
 
-const rootDir = process.cwd();
+const rootDir = process.env.FOND_ENFORCE_ROOT
+  ? join(process.cwd(), process.env.FOND_ENFORCE_ROOT)
+  : process.cwd();
 const databasePackageRoot = join(rootDir, "packages", "database");
 
 const blockedImports = new Set([
@@ -32,6 +36,9 @@ const blockedImports = new Set([
   // Hosted DB client libraries that bypass the seam
   "@neondatabase/serverless",
   "@supabase/postgrest-js",
+
+  // Internal database package: only packages/database may import this directly.
+  "@repo/database",
 ]);
 
 /**
@@ -94,6 +101,26 @@ collectFiles(join(rootDir, "packages"), sourceFiles);
 
 const isInsideDatabasePackage = (filePath) => filePath.startsWith(databasePackageRoot + sep);
 
+const isTestFile = (filePath) => /\.(test|spec)\.[^.]+$/.test(filePath);
+
+const isInsidePantryPackage = (filePath) =>
+  relative(rootDir, filePath).startsWith(join("packages", "pantry") + sep);
+
+const isAllowedDatabasePackageImport = (filePath, importText) => {
+  if (!importText?.startsWith("@repo/database/")) {
+    return false;
+  }
+
+  if (
+    isInsidePantryPackage(filePath) &&
+    (importText === "@repo/database/client" || importText.startsWith("@repo/database/queries/"))
+  ) {
+    return true;
+  }
+
+  return isTestFile(filePath) && importText.startsWith("@repo/database/testing/");
+};
+
 const getLineAndColumn = (sourceFile, node) => {
   const { line, character } = sourceFile.getLineAndCharacterOfPosition(node.getStart(sourceFile));
   return `${line + 1}:${character + 1}`;
@@ -128,10 +155,14 @@ for (const filePath of sourceFiles) {
       return;
     }
 
+    if (isAllowedDatabasePackageImport(filePath, importText)) {
+      return;
+    }
+
     violations.push({
       filePath: relative(rootDir, filePath),
       location: getLineAndColumn(sourceFile, node),
-      message: `Direct import of "${importText}" is forbidden outside packages/database/. Use @repo/database instead. (see docs/development/database.md)`,
+      message: `Direct import of "${importText}" is forbidden outside packages/database/. Route database access through the approved action/persistence seam instead. (see docs/development/database.md)`,
     });
   };
 

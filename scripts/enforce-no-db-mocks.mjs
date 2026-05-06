@@ -17,7 +17,9 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { join, relative } from "node:path";
 
-const rootDir = process.cwd();
+const rootDir = process.env.FOND_ENFORCE_ROOT
+  ? join(process.cwd(), process.env.FOND_ENFORCE_ROOT)
+  : process.cwd();
 
 const relevantExtensions = new Set([".ts", ".tsx", ".mts", ".cts", ".js", ".jsx", ".mjs", ".cjs"]);
 
@@ -78,7 +80,7 @@ const mockPatterns = [
     description: "mocks Drizzle ORM",
   },
   {
-    regex: /\b(?:vi|jest|bun)\.mock\(\s*["']@repo\/database/,
+    regex: /\b(?:vi|jest|bun)\.mock\(\s*["']@repo\/database(?:\/[^"']*)?/,
     description: "mocks the @repo/database seam",
   },
   {

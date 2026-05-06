@@ -6,8 +6,17 @@ import type { ApiAdapterOptions, ResolvedApiAdapterOptions } from "@/contracts/a
 
 export const resolveApiAdapterOptions = (
   options: ApiAdapterOptions = {},
-): ResolvedApiAdapterOptions => ({
-  logger: options.logger ?? createMemoryStructuredLogger().logger,
-  resolveAuth: options.resolveAuth ?? createDevResolveAuth(),
-  tracer: options.tracer ?? createActionTracer().tracer,
-});
+): ResolvedApiAdapterOptions => {
+  if (options.resolveAuth === undefined && options.allowDevAuth !== true) {
+    throw new Error("API auth resolver is required.");
+  }
+
+  const resolveAuth =
+    options.resolveAuth === undefined ? createDevResolveAuth() : options.resolveAuth;
+
+  return {
+    logger: options.logger ?? createMemoryStructuredLogger().logger,
+    resolveAuth,
+    tracer: options.tracer ?? createActionTracer().tracer,
+  };
+};

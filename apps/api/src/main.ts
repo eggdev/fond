@@ -1,3 +1,5 @@
+import { createDevResolveAuth } from "@repo/auth/adapters/create-dev-resolve-auth";
+import type { ResolveAuth } from "@repo/auth/services/resolve-auth";
 import type { StartedOtel } from "@repo/observability/contracts/otel-config";
 import type { StructuredLogger } from "@repo/observability/contracts/structured-log";
 import { createConsoleStructuredLogger } from "@repo/observability/services/create-console-structured-logger";
@@ -9,32 +11,61 @@ import { createHonoApiApp } from "@/http/create-hono-api-app";
 export const appKind = "app" as const;
 
 export interface StartApiServerInput {
+  readonly allowLocalDevAuth?: boolean;
+  readonly host?: string;
   readonly logger: StructuredLogger;
   readonly otel?: StartedOtel;
   readonly port: number;
+  readonly resolveAuth?: ResolveAuth;
   readonly tracer: ActionTracer;
 }
 
-export const startApiServer = ({ logger, otel, port, tracer }: StartApiServerInput) => {
-  const app = createHonoApiApp({ logger, tracer });
+const localHosts = new Set(["localhost", "127.0.0.1", "::1"]);
+
+const resolveServerAuth = (input: StartApiServerInput): ResolveAuth => {
+  if (input.resolveAuth) {
+    return input.resolveAuth;
+  }
+
+  if (!input.allowLocalDevAuth) {
+    throw new Error("API auth resolver is required for reachable server starts.");
+  }
+
+  const host = input.host ?? "127.0.0.1";
+  if (!localHosts.has(host)) {
+    throw new Error("Dev API auth may only bind to a local host.");
+  }
+
+  return createDevResolveAuth();
+};
+
+export const startApiServer = (input: StartApiServerInput) => {
+  const host = input.host ?? "127.0.0.1";
+  const app = createHonoApiApp({
+    logger: input.logger,
+    resolveAuth: resolveServerAuth(input),
+    tracer: input.tracer,
+  });
   const server = Bun.serve({
-    port,
+    hostname: host,
+    port: input.port,
     fetch: app.fetch,
   });
 
-  logger.info("api.server.started", {
+  input.logger.info("api.server.started", {
+    host,
     port: server.port,
   });
 
   return {
     server,
     shutdown: async (signal: string) => {
-      logger.info("api.server.stopping", {
+      input.logger.info("api.server.stopping", {
         signal,
       });
 
       server.stop(true);
-      await otel?.shutdown();
+      await input.otel?.shutdown();
     },
   };
 };
@@ -42,6 +73,8 @@ export const startApiServer = ({ logger, otel, port, tracer }: StartApiServerInp
 if (import.meta.main) {
   const logger = createConsoleStructuredLogger();
   const apiServer = startApiServer({
+    allowLocalDevAuth: process.env.FOND_API_ALLOW_LOCAL_DEV_AUTH === "1",
+    host: process.env.HOST ?? "127.0.0.1",
     logger,
     port: Number(process.env.PORT ?? 3000),
     tracer: createActionTracer().tracer,

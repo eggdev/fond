@@ -221,6 +221,43 @@ describe("runtime kernel", () => {
     ]);
   });
 
+  test("invokeAction does not write raw idempotency keys to structured logs", async () => {
+    const { entries, logger } = createActionLogger();
+    const action = defineAction({
+      name: "projects.rename",
+      kind: "atomic",
+      visibility: "public",
+      transactional: false,
+      capabilities: [] as const,
+      input: { projectId: "project-1" },
+      output: { ok: true },
+      handler: (_input: { readonly projectId: string }) => Effect.succeed({ ok: true }),
+    });
+    const intent = createActionIntent({
+      name: "projects.rename",
+      input: { projectId: "project-1" },
+      mode: "invoke",
+      surface: "test",
+      source: "runtime-kernel.test",
+      idempotencyKey: "raw-secret-idempotency-key",
+    });
+
+    await Effect.runPromise(
+      provideActionContext(
+        invokeAction(action, intent),
+        makeBaseContext({
+          idempotency: {
+            key: "raw-secret-idempotency-key",
+            replayed: false,
+          },
+          logger,
+        }),
+      ),
+    );
+
+    expect(JSON.stringify(entries)).not.toContain("raw-secret-idempotency-key");
+  });
+
   test("invokeAction fails when a transactional action has no tx in context", async () => {
     const action = defineAction({
       name: "billing.charge",

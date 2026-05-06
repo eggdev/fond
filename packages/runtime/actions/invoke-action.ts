@@ -75,7 +75,7 @@ export const invokeAction = <
       actionName: definition.name,
       actionKind: definition.kind,
       correlationId: context.request.correlationId,
-      idempotencyKey: context.idempotency.key,
+      idempotencyKeyLength: context.idempotency.key.length,
       surface: context.request.surface,
       visibility: definition.visibility,
     });

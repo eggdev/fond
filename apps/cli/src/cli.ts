@@ -1,0 +1,204 @@
+type FetchLike = (request: Request) => Promise<Response>;
+
+type LineWriter = (line: string) => void;
+
+interface RunFondCliOptions {
+  readonly argv: readonly string[];
+  readonly env: Record<string, string | undefined>;
+  readonly fetch: FetchLike;
+  readonly stderr: LineWriter;
+  readonly stdout: LineWriter;
+}
+
+interface ApiProblem {
+  readonly title?: string;
+  readonly status?: number;
+  readonly category?: string;
+  readonly code?: string;
+  readonly detail?: string;
+}
+
+interface PantryCreateResponse {
+  readonly item?: {
+    readonly id?: string;
+    readonly name?: string;
+  };
+}
+
+interface PantryListItem {
+  readonly id?: string;
+  readonly name?: string;
+  readonly quantityEstimate?: string | null;
+  readonly signals?: {
+    readonly lowConfidence?: boolean;
+    readonly stale?: boolean;
+  };
+}
+
+interface PantryListResponse {
+  readonly items?: readonly PantryListItem[];
+  readonly summary?: {
+    readonly itemCount?: number;
+    readonly lowConfidenceCount?: number;
+    readonly staleCount?: number;
+  };
+}
+
+const defaultApiBaseUrl = "http://127.0.0.1:3000";
+
+const trimTrailingSlash = (value: string) => value.replace(/\/+$/, "");
+
+const apiBaseUrlFromEnv = (env: Record<string, string | undefined>) =>
+  trimTrailingSlash(env.FOND_API_BASE_URL?.trim() || defaultApiBaseUrl);
+
+const helpLines = [
+  "Fond CLI",
+  "",
+  "Commands:",
+  "  fond pantry              List pantry contents",
+  "  fond pantry list         List pantry contents",
+  "  fond pantry add <name>   Add a pantry item",
+  "",
+  "Config:",
+  "  FOND_API_BASE_URL        Local API base URL (default: http://127.0.0.1:3000)",
+];
+
+const writeHelp = (stdout: LineWriter) => {
+  for (const line of helpLines) {
+    stdout(line);
+  }
+};
+
+const readJson = async (response: Response): Promise<unknown> => {
+  const text = await response.text();
+
+  if (text.length === 0) {
+    return {};
+  }
+
+  return JSON.parse(text) as unknown;
+};
+
+const formatApiProblem = (body: unknown, fallbackStatus: number) => {
+  const problem = (typeof body === "object" && body !== null ? body : {}) as ApiProblem;
+  const category = problem.category ?? "api";
+  const code = problem.code ?? `http.${fallbackStatus}`;
+  const title = problem.title ?? "API request failed.";
+  const detail = problem.detail ? ` ${problem.detail}` : "";
+
+  return `API error ${category}/${code}: ${title}${detail}`;
+};
+
+const requestJson = async <T>(request: Request, fetchImpl: FetchLike) => {
+  const response = await fetchImpl(request);
+  const body = await readJson(response);
+
+  if (!response.ok) {
+    throw new Error(formatApiProblem(body, response.status));
+  }
+
+  return body as T;
+};
+
+const createIdempotencyKey = () => `cli-pantry-add-${crypto.randomUUID()}`;
+
+const addPantryItem = async (name: string, options: RunFondCliOptions) => {
+  const body = JSON.stringify({
+    name,
+    source: "cli",
+  });
+  const response = await requestJson<PantryCreateResponse>(
+    new Request(`${apiBaseUrlFromEnv(options.env)}/pantry/items`, {
+      body,
+      headers: {
+        "content-type": "application/json",
+        "x-idempotency-key": createIdempotencyKey(),
+      },
+      method: "POST",
+    }),
+    options.fetch,
+  );
+  const itemName = response.item?.name ?? name;
+  const suffix = response.item?.id ? ` (id: ${response.item.id})` : "";
+
+  options.stdout(`Added ${itemName} to pantry.${suffix}`);
+};
+
+const itemFlags = (item: PantryListItem) => {
+  const flags = [
+    item.signals?.lowConfidence ? "low confidence" : null,
+    item.signals?.stale ? "stale" : null,
+  ].filter((value): value is string => value !== null);
+
+  return flags.length > 0 ? ` [${flags.join(", ")}]` : "";
+};
+
+const renderPantryList = (response: PantryListResponse, stdout: LineWriter) => {
+  const items = response.items ?? [];
+
+  if (items.length === 0) {
+    stdout("Pantry is empty.");
+    return;
+  }
+
+  const summary = response.summary ?? {};
+  stdout(
+    `Pantry (${summary.itemCount ?? items.length} items, ${summary.lowConfidenceCount ?? 0} low confidence, ${summary.staleCount ?? 0} stale)`,
+  );
+
+  for (const item of items) {
+    const quantity = item.quantityEstimate ? ` — ${item.quantityEstimate}` : "";
+    stdout(`- ${item.name ?? "Unnamed item"}${quantity}${itemFlags(item)}`);
+  }
+};
+
+const listPantryContents = async (options: RunFondCliOptions) => {
+  const response = await requestJson<PantryListResponse>(
+    new Request(`${apiBaseUrlFromEnv(options.env)}/pantry/contents`, {
+      method: "GET",
+    }),
+    options.fetch,
+  );
+
+  renderPantryList(response, options.stdout);
+};
+
+export const runFondCli = async (options: RunFondCliOptions) => {
+  const [command, subcommand, ...rest] = options.argv;
+
+  try {
+    if (command === undefined || command === "--help" || command === "-h") {
+      writeHelp(options.stdout);
+      return 0;
+    }
+
+    if (command !== "pantry") {
+      options.stderr(`Unknown command: ${command}`);
+      writeHelp(options.stderr);
+      return 1;
+    }
+
+    if (subcommand === "--help" || subcommand === "-h") {
+      writeHelp(options.stdout);
+      return 0;
+    }
+
+    if (subcommand === undefined || subcommand === "list") {
+      await listPantryContents(options);
+      return 0;
+    }
+
+    if (subcommand === "add") {
+      const name = rest.join(" ");
+      await addPantryItem(name, options);
+      return 0;
+    }
+
+    options.stderr(`Unknown pantry command: ${subcommand}`);
+    writeHelp(options.stderr);
+    return 1;
+  } catch (error) {
+    options.stderr(error instanceof Error ? error.message : String(error));
+    return 1;
+  }
+};

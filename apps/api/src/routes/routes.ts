@@ -1,4 +1,10 @@
 import type { ApiRoute } from "@/contracts/api-route";
+import { pantryContentsListRoute } from "@/routes/pantry-contents-list-route";
+import { pantryItemCreateRoute } from "@/routes/pantry-item-create-route";
 import { sessionWhoamiRoute } from "@/routes/session-whoami-route";
 
-export const apiRoutes: readonly ApiRoute[] = [sessionWhoamiRoute];
+export const apiRoutes: readonly ApiRoute[] = [
+  sessionWhoamiRoute,
+  pantryItemCreateRoute,
+  pantryContentsListRoute,
+];

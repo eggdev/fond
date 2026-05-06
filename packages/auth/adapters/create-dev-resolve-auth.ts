@@ -106,6 +106,21 @@ const getSession = (input: Pick<AuthResolutionInput, "request">): AuthContext["s
   };
 };
 
+const getHousehold = (input: Pick<AuthResolutionInput, "request">): AuthContext["household"] => {
+  const { headers } = input.request;
+  const householdId = headers["x-fond-household-id"];
+  const role = headers["x-fond-household-role"];
+
+  if (!householdId || !role) {
+    return undefined;
+  }
+
+  return {
+    householdId,
+    role,
+  };
+};
+
 const resolveActor = (input: AuthResolutionInput): ResolvedAuth => {
   const { headers } = input.request;
   const claims = parseClaims(headers["x-fond-auth-claims"]);
@@ -115,6 +130,7 @@ const resolveActor = (input: AuthResolutionInput): ResolvedAuth => {
   const authenticatedHeader = parseBoolean(headers["x-fond-authenticated"]);
   const onBehalfOf = getOnBehalfOf(input);
   const session = getSession(input);
+  const household = getHousehold(input);
 
   if (!subjectKind || !subjectId) {
     return {
@@ -148,6 +164,7 @@ const resolveActor = (input: AuthResolutionInput): ResolvedAuth => {
     auth: {
       authenticated,
       claims,
+      household,
       onBehalfOf,
       provider,
       session,

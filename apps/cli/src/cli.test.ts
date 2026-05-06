@@ -1,0 +1,186 @@
+import { describe, expect, test } from "bun:test";
+
+import { runFondCli } from "@/cli";
+
+const createJsonResponse = (body: unknown, init: ResponseInit = {}) =>
+  new Response(JSON.stringify(body), {
+    headers: {
+      "content-type": "application/json",
+      ...init.headers,
+    },
+    status: init.status ?? 200,
+  });
+
+type FetchLike = (request: Request) => Promise<Response>;
+
+interface CliRunOptions {
+  readonly argv: readonly string[];
+  readonly env?: Record<string, string | undefined>;
+  readonly fetchImpl?: FetchLike;
+}
+
+const runCli = async ({ argv, env = {}, fetchImpl }: CliRunOptions) => {
+  const stdout: string[] = [];
+  const stderr: string[] = [];
+  const exitCode = await runFondCli({
+    argv,
+    env,
+    fetch: fetchImpl ?? (() => Promise.resolve(createJsonResponse({}))),
+    stderr: (line) => stderr.push(line),
+    stdout: (line) => stdout.push(line),
+  });
+
+  return { exitCode, stderr, stdout };
+};
+
+describe("fond pantry cli", () => {
+  test("fond pantry add <name> calls the local API create route and renders compact success", async () => {
+    const requests: Request[] = [];
+    const { exitCode, stdout, stderr } = await runCli({
+      argv: ["pantry", "add", "Eggs"],
+      env: {
+        FOND_API_BASE_URL: "http://127.0.0.1:4317",
+      },
+      fetchImpl: async (request) => {
+        requests.push(request instanceof Request ? request : new Request(request));
+        return createJsonResponse(
+          {
+            item: {
+              id: "item-1",
+              name: "Eggs",
+              quantityEstimate: null,
+            },
+            provenance: {
+              actionName: "pantry.item.create",
+              correlationId: "corr-1",
+            },
+          },
+          {
+            status: 201,
+          },
+        );
+      },
+    });
+
+    expect(exitCode).toBe(0);
+    expect(stderr).toEqual([]);
+    expect(stdout).toEqual(["Added Eggs to pantry. (id: item-1)"]);
+    expect(requests).toHaveLength(1);
+    expect(requests[0].method).toBe("POST");
+    expect(requests[0].url).toBe("http://127.0.0.1:4317/pantry/items");
+    expect(requests[0].headers.get("content-type")).toBe("application/json");
+    expect(requests[0].headers.get("x-idempotency-key")).toMatch(/^cli-pantry-add-/);
+    expect(await requests[0].json()).toEqual({
+      name: "Eggs",
+      source: "cli",
+    });
+  });
+
+  test("fond pantry and fond pantry list call the local API list route and render pantry contents", async () => {
+    const paths: string[] = [];
+    const fetchImpl: FetchLike = async (request) => {
+      const requestObject = request instanceof Request ? request : new Request(request);
+      paths.push(new URL(requestObject.url).pathname);
+      return createJsonResponse({
+        items: [
+          {
+            id: "item-1",
+            name: "Eggs",
+            quantityEstimate: "one dozen",
+            signals: {
+              lowConfidence: false,
+              stale: false,
+            },
+          },
+          {
+            id: "item-2",
+            name: "Spinach",
+            quantityEstimate: null,
+            signals: {
+              lowConfidence: true,
+              stale: true,
+            },
+          },
+        ],
+        summary: {
+          itemCount: 2,
+          lowConfidenceCount: 1,
+          staleCount: 1,
+          resultClass: "attention_needed",
+        },
+      });
+    };
+
+    const pantryResult = await runCli({ argv: ["pantry"], fetchImpl });
+    const listResult = await runCli({ argv: ["pantry", "list"], fetchImpl });
+
+    expect(paths).toEqual(["/pantry/contents", "/pantry/contents"]);
+    expect(pantryResult.exitCode).toBe(0);
+    expect(listResult.exitCode).toBe(0);
+    expect(pantryResult.stdout).toEqual([
+      "Pantry (2 items, 1 low confidence, 1 stale)",
+      "- Eggs — one dozen",
+      "- Spinach [low confidence, stale]",
+    ]);
+    expect(listResult.stdout).toEqual(pantryResult.stdout);
+  });
+
+  test("fond pantry list renders the empty pantry state clearly", async () => {
+    const { exitCode, stdout, stderr } = await runCli({
+      argv: ["pantry", "list"],
+      fetchImpl: async () =>
+        createJsonResponse({
+          items: [],
+          summary: {
+            itemCount: 0,
+            lowConfidenceCount: 0,
+            staleCount: 0,
+            resultClass: "empty",
+          },
+        }),
+    });
+
+    expect(exitCode).toBe(0);
+    expect(stderr).toEqual([]);
+    expect(stdout).toEqual(["Pantry is empty."]);
+  });
+
+  test("fond pantry add propagates typed API errors without hiding category and code", async () => {
+    const { exitCode, stdout, stderr } = await runCli({
+      argv: ["pantry", "add", ""],
+      fetchImpl: async () =>
+        createJsonResponse(
+          {
+            title: "Invalid pantry item.",
+            status: 400,
+            category: "input",
+            code: "pantry.item.invalid_name",
+            detail: "Name must not be empty.",
+          },
+          {
+            status: 400,
+            headers: {
+              "content-type": "application/problem+json",
+            },
+          },
+        ),
+    });
+
+    expect(exitCode).toBe(1);
+    expect(stdout).toEqual([]);
+    expect(stderr).toEqual([
+      "API error input/pantry.item.invalid_name: Invalid pantry item. Name must not be empty.",
+    ]);
+  });
+
+  test("fond pantry help documents only add and list commands", async () => {
+    const { exitCode, stdout, stderr } = await runCli({ argv: ["pantry", "--help"] });
+
+    expect(exitCode).toBe(0);
+    expect(stderr).toEqual([]);
+    expect(stdout.join("\n")).toContain("fond pantry add <name>");
+    expect(stdout.join("\n")).toContain("fond pantry list");
+    expect(stdout.join("\n")).not.toContain("tonight");
+    expect(stdout.join("\n")).not.toContain("recipe");
+  });
+});

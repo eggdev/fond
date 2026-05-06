@@ -86,6 +86,34 @@ describe("dev auth adapter", () => {
     });
   });
 
+  test("resolves household context from dev headers", async () => {
+    const resolver = createDevResolveAuth();
+    const request = createTransportRequest({
+      method: "POST",
+      path: "/pantry/items",
+      headers: {
+        "x-fond-user-id": "user-42",
+        "x-fond-household-id": "hh-42",
+        "x-fond-household-role": "member",
+      },
+      context: {
+        source: "apps/api/http",
+        surface: "api",
+      },
+    });
+
+    const result = await Effect.runPromise(
+      resolver.resolve({
+        request,
+      }),
+    );
+
+    expect(result.auth.household).toEqual({
+      householdId: "hh-42",
+      role: "member",
+    });
+  });
+
   test("resolves service actors and on-behalf-of metadata from dev headers", async () => {
     const resolver = createDevResolveAuth();
     const request = createTransportRequest({

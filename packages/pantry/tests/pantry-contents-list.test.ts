@@ -1,0 +1,256 @@
+import { describe, expect, test } from "bun:test";
+import { Cause, Effect, Option } from "effect";
+
+import { createActionIntent } from "@repo/action-intent/contracts/create-action-intent";
+import type { Actor } from "@repo/auth/contracts/actor";
+import type { AuthContext } from "@repo/auth/contracts/auth-context";
+import type { PantryItemPersistenceRow } from "@repo/database/queries/create-pantry-item";
+import { createActionContext } from "@repo/runtime/actions/create-action-context";
+import { provideActionContext } from "@repo/runtime/actions/get-action-context";
+import { invokeAction } from "@repo/runtime/actions/invoke-action";
+import { createActionEmitter } from "@repo/runtime/services/create-action-emitter";
+import { createActionLogger } from "@repo/runtime/services/create-action-logger";
+import { createActionRequest } from "@repo/runtime/services/create-action-request";
+import { createActionTracer } from "@repo/runtime/services/create-action-tracer";
+import { createPantryContentsListAction } from "@repo/pantry/actions/pantry-contents-list";
+
+const authenticatedAuth = (overrides: Partial<AuthContext> = {}): AuthContext => ({
+  authenticated: true,
+  claims: {},
+  household: {
+    householdId: "hh-1",
+    role: "member",
+  },
+  subject: {
+    id: "user-1",
+    kind: "user",
+  },
+  ...overrides,
+});
+
+const userActor: Actor = {
+  id: "user-1",
+  kind: "user",
+  subject: { id: "user-1", kind: "user" },
+};
+
+const pantryRow = (overrides: Partial<PantryItemPersistenceRow>): PantryItemPersistenceRow => ({
+  id: "item-1",
+  householdId: "hh-1",
+  name: "Milk",
+  normalizedName: "milk",
+  category: "dairy",
+  quantityEstimate: "1 carton",
+  confidence: 0.9,
+  source: "manual",
+  eventTime: new Date("2026-05-05T12:00:00.000Z"),
+  insertedAt: new Date("2026-05-05T12:00:01.000Z"),
+  correlationId: "corr-create",
+  interactionId: null,
+  ...overrides,
+});
+
+const createInvocation = (
+  auth: AuthContext,
+  rows: readonly PantryItemPersistenceRow[],
+  actor: Actor = userActor,
+) => {
+  const listedHouseholds: string[] = [];
+  const action = createPantryContentsListAction({
+    listContents: async (input) => {
+      listedHouseholds.push(input.householdId);
+      return [...rows];
+    },
+  });
+  const intent = createActionIntent({
+    name: "pantry.contents.list",
+    input: {},
+    mode: "invoke",
+    surface: "test",
+    source: "packages/pantry/tests/pantry-contents-list.test.ts",
+    idempotencyKey: "idem-list",
+    correlationId: "corr-list",
+    requestedAt: "2026-05-05T12:00:00.000Z",
+  });
+  const { emit } = createActionEmitter();
+  const { entries, logger } = createActionLogger();
+  const { spans, tracer } = createActionTracer();
+  const context = createActionContext({
+    actor,
+    auth,
+    clock: {
+      now: () => new Date("2026-05-05T12:00:00.000Z"),
+    },
+    emit,
+    intent,
+    logger,
+    request: createActionRequest(intent, {
+      receivedAt: "2026-05-05T12:00:00.000Z",
+    }),
+    tracer,
+  });
+
+  return {
+    entries,
+    listedHouseholds,
+    run: () => Effect.runPromise(provideActionContext(invokeAction(action, intent), context)),
+    runExit: () =>
+      Effect.runPromiseExit(provideActionContext(invokeAction(action, intent), context)),
+    spans,
+  };
+};
+
+describe("pantry.contents.list authorization", () => {
+  test("lists through the current household context only", async () => {
+    const invocation = createInvocation(authenticatedAuth(), [
+      pantryRow({ id: "milk", householdId: "hh-1", normalizedName: "milk" }),
+    ]);
+
+    const result = await invocation.run();
+
+    expect(invocation.listedHouseholds).toEqual(["hh-1"]);
+    expect(result.items.map((item) => item.householdId)).toEqual(["hh-1"]);
+    expect(result.provenance).toMatchObject({
+      actionName: "pantry.contents.list",
+      actorId: "user-1",
+      householdId: "hh-1",
+      correlationId: "corr-list",
+    });
+  });
+
+  test("fails closed when household context is absent", async () => {
+    const invocation = createInvocation(
+      authenticatedAuth({
+        household: undefined,
+      }),
+      [],
+    );
+
+    const exit = await invocation.runExit();
+
+    expect(exit._tag).toBe("Failure");
+    if (exit._tag === "Failure") {
+      expect(Option.getOrUndefined(Cause.failureOption(exit.cause))).toMatchObject({
+        problem: {
+          code: "auth.missing_household_context",
+        },
+      });
+    }
+  });
+
+  test("requires an authenticated actor", async () => {
+    const invocation = createInvocation(authenticatedAuth({ authenticated: false }), [], {
+      id: "anonymous",
+      kind: "anonymous",
+    });
+
+    const exit = await invocation.runExit();
+
+    expect(exit._tag).toBe("Failure");
+    if (exit._tag === "Failure") {
+      expect(Option.getOrUndefined(Cause.failureOption(exit.cause))).toMatchObject({
+        problem: {
+          code: "auth.unauthenticated",
+        },
+      });
+    }
+  });
+});
+
+describe("pantry.contents.list response", () => {
+  test("returns an empty pantry envelope", async () => {
+    const invocation = createInvocation(authenticatedAuth(), []);
+
+    const result = await invocation.run();
+
+    expect(result).toMatchObject({
+      items: [],
+      summary: {
+        itemCount: 0,
+        lowConfidenceCount: 0,
+        staleCount: 0,
+        resultClass: "empty",
+      },
+    });
+  });
+
+  test("marks low-confidence and stale items without dropping them", async () => {
+    const invocation = createInvocation(authenticatedAuth(), [
+      pantryRow({
+        id: "stale-low",
+        name: "Old oats",
+        normalizedName: "old oats",
+        confidence: 0.4,
+        eventTime: new Date("2026-03-01T12:00:00.000Z"),
+      }),
+      pantryRow({
+        id: "fresh-high",
+        name: "Milk",
+        normalizedName: "milk",
+        confidence: 0.9,
+        eventTime: new Date("2026-05-04T12:00:00.000Z"),
+      }),
+    ]);
+
+    const result = await invocation.run();
+
+    expect(result.items).toMatchObject([
+      {
+        id: "stale-low",
+        signals: {
+          lowConfidence: true,
+          stale: true,
+        },
+      },
+      {
+        id: "fresh-high",
+        signals: {
+          lowConfidence: false,
+          stale: false,
+        },
+      },
+    ]);
+    expect(result.items[0].signals.effectiveConfidence).toBeLessThan(0.4);
+    expect(result.summary).toMatchObject({
+      itemCount: 2,
+      lowConfidenceCount: 1,
+      staleCount: 1,
+      resultClass: "attention_needed",
+    });
+  });
+
+  test("records list telemetry with household scope and result class", async () => {
+    const invocation = createInvocation(authenticatedAuth(), [
+      pantryRow({
+        id: "low",
+        confidence: 0.5,
+      }),
+    ]);
+
+    await invocation.run();
+
+    expect(invocation.entries).toContainEqual(
+      expect.objectContaining({
+        level: "info",
+        message: "pantry.contents.list",
+        details: expect.objectContaining({
+          actionName: "pantry.contents.list",
+          correlationId: "corr-list",
+          householdId: "hh-1",
+          itemCount: 1,
+          lowConfidenceCount: 1,
+          resultClass: "attention_needed",
+          staleCount: 0,
+        }),
+      }),
+    );
+    expect(invocation.spans).toContainEqual(
+      expect.objectContaining({
+        name: "pantry.contents.list",
+        attributes: expect.objectContaining({
+          "request.correlation_id": "corr-list",
+        }),
+      }),
+    );
+  });
+});
