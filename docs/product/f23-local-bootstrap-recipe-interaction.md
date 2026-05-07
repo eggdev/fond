@@ -248,9 +248,9 @@ Required smoke evidence after GREEN:
 ```bash
 bun run db:migrate
 FOND_API_ALLOW_LOCAL_DEV_AUTH=1 DATABASE_URL="$DATABASE_URL" bun run dev:api
-FOND_API_BASE_URL=http://127.0.0.1:3000 bun --cwd apps/cli fond setup bootstrap --user-email brendan@eggers.dev --user-name "Brendan Eggers" --household "Eggers Household" --pantry "Home Pantry"
-FOND_API_BASE_URL=http://127.0.0.1:3000 bun --cwd apps/cli fond recipes create "Soy-Garlic Salmon Bowl" --description "Simple weeknight bowl for salmon, rice, and vegetables." --ingredient "salmon fillet" --ingredient "cooked rice" --ingredient "soy sauce" --step "Season salmon." --step "Cook salmon and serve over rice."
-FOND_API_BASE_URL=http://127.0.0.1:3000 bun --cwd apps/cli fond setup status
+FOND_API_BASE_URL=http://127.0.0.1:3000 bun apps/cli/src/main.ts setup bootstrap --user-email brendan@eggers.dev --user-name "Brendan Eggers" --household "Eggers Household" --pantry "Home Pantry"
+FOND_API_BASE_URL=http://127.0.0.1:3000 bun apps/cli/src/main.ts recipes create "Soy-Garlic Salmon Bowl" --description "Simple weeknight bowl for salmon, rice, and vegetables." --ingredient "salmon fillet" --ingredient "cooked rice" --ingredient "soy sauce" --step "Season salmon." --step "Cook salmon and serve over rice."
+FOND_API_BASE_URL=http://127.0.0.1:3000 bun apps/cli/src/main.ts setup status
 ```
 
 The exact launcher may change if the repo has a better local `fond` command by implementation time. The proof must still be CLI -> API -> local Postgres, not direct SQL and not mocked fetch.
