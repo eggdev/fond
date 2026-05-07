@@ -8,6 +8,7 @@ import { drizzle } from "drizzle-orm/postgres-js";
 import postgres from "postgres";
 
 import { createPantryItem } from "@repo/database/queries/create-pantry-item";
+import { ConsumeIdempotencyFingerprintMismatchError } from "@repo/database/queries/consume-pantry-item-by-name";
 import { listPantryContents } from "@repo/database/queries/list-pantry-contents";
 import { removePantryItemByName } from "@repo/database/queries/remove-pantry-item-by-name";
 import * as schema from "@repo/database/schema";
@@ -577,6 +578,125 @@ describe("consumePantryItemByName", () => {
     expect(second).toEqual({ consumed: false, item: null });
     expect(householdBContents.map((item) => item.id)).toEqual([other.id]);
     expect(discardedEvents).toEqual([{ eventType: "pantry.item.discarded" }]);
+  });
+
+  test("replays successful idempotent consume without appending another semantic event", async () => {
+    if (!testDatabase) {
+      throw new Error("Test database was not initialized.");
+    }
+
+    const [{ householdId }] = await testDatabase.sql<
+      [{ householdId: string }]
+    >`insert into households (name) values (${"Kitchen"}) returning id as "householdId"`;
+    const db = drizzle(testDatabase.sql, { schema });
+    await createPantryItem(db, {
+      householdId,
+      name: "Yogurt",
+      normalizedName: "yogurt",
+      confidence: 1,
+      source: "manual",
+      eventTime: new Date("2026-05-05T12:00:00.000Z"),
+      correlationId: "corr-consume-idem-create",
+    });
+    const { consumeIdempotentPantryItemByName } =
+      await import("@repo/database/queries/consume-pantry-item-by-name");
+    const input = {
+      actionName: "pantry.item.consume",
+      actorId: "user-1",
+      householdId,
+      idempotencyKey: "idem-consume-success",
+      requestFingerprint: JSON.stringify({
+        name: "yogurt",
+        reason: "used",
+        source: "cli",
+        eventTime: "2026-05-06T12:00:00.000Z",
+        interactionId: null,
+      }),
+      normalizedName: "yogurt",
+      reason: "used" as const,
+      source: "cli",
+      eventTime: new Date("2026-05-06T12:00:00.000Z"),
+      correlationId: "corr-consume-idem-first",
+    };
+
+    const first = await consumeIdempotentPantryItemByName(db, input);
+    const second = await consumeIdempotentPantryItemByName(db, input);
+    const [{ eventCount }] = await testDatabase.sql<[{ eventCount: string }]>`
+      select count(*)::text as "eventCount"
+      from pantry_item_events
+      where household_id = ${householdId}
+        and event_type = 'pantry.item.consumed'
+    `;
+
+    expect(first.replayed).toBe(false);
+    expect(second.replayed).toBe(true);
+    expect(second.result).toEqual(first.result);
+    expect(Number(eventCount)).toBe(1);
+  });
+
+  test("rejects changed payload for a used consume idempotency key without appending another semantic event", async () => {
+    if (!testDatabase) {
+      throw new Error("Test database was not initialized.");
+    }
+
+    const [{ householdId }] = await testDatabase.sql<
+      [{ householdId: string }]
+    >`insert into households (name) values (${"Kitchen"}) returning id as "householdId"`;
+    const db = drizzle(testDatabase.sql, { schema });
+    await createPantryItem(db, {
+      householdId,
+      name: "Yogurt",
+      normalizedName: "yogurt",
+      confidence: 1,
+      source: "manual",
+      eventTime: new Date("2026-05-05T12:00:00.000Z"),
+      correlationId: "corr-consume-conflict-create",
+    });
+    const { consumeIdempotentPantryItemByName } =
+      await import("@repo/database/queries/consume-pantry-item-by-name");
+    const input = {
+      actionName: "pantry.item.consume",
+      actorId: "user-1",
+      householdId,
+      idempotencyKey: "idem-consume-conflict",
+      requestFingerprint: JSON.stringify({
+        name: "yogurt",
+        reason: "used",
+        source: "cli",
+        eventTime: "2026-05-06T12:00:00.000Z",
+        interactionId: null,
+      }),
+      normalizedName: "yogurt",
+      reason: "used" as const,
+      source: "cli",
+      eventTime: new Date("2026-05-06T12:00:00.000Z"),
+      correlationId: "corr-consume-conflict-first",
+    };
+
+    const first = await consumeIdempotentPantryItemByName(db, input);
+    await expect(
+      consumeIdempotentPantryItemByName(db, {
+        ...input,
+        requestFingerprint: JSON.stringify({
+          name: "yogurt",
+          reason: "discarded",
+          source: "cli",
+          eventTime: "2026-05-06T12:00:00.000Z",
+          interactionId: null,
+        }),
+        reason: "discarded" as const,
+        correlationId: "corr-consume-conflict-second",
+      }),
+    ).rejects.toBeInstanceOf(ConsumeIdempotencyFingerprintMismatchError);
+    const [{ eventCount }] = await testDatabase.sql<[{ eventCount: string }]>`
+      select count(*)::text as "eventCount"
+      from pantry_item_events
+      where household_id = ${householdId}
+        and event_type in ('pantry.item.consumed', 'pantry.item.discarded')
+    `;
+
+    expect(first).toMatchObject({ result: { consumed: true }, replayed: false });
+    expect(Number(eventCount)).toBe(1);
   });
 
   test("missing item is a harmless idempotent no-op without semantic events", async () => {
