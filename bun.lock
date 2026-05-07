@@ -81,11 +81,17 @@
     "packages/payments": {
       "name": "@repo/payments",
     },
+    "packages/recipes": {
+      "name": "@repo/recipes",
+    },
     "packages/runtime": {
       "name": "@repo/runtime",
     },
     "packages/session": {
       "name": "@repo/session",
+    },
+    "packages/setup": {
+      "name": "@repo/setup",
     },
     "packages/sync-client": {
       "name": "@repo/sync-client",
@@ -766,9 +772,13 @@
 
     "@repo/payments": ["@repo/payments@workspace:packages/payments"],
 
+    "@repo/recipes": ["@repo/recipes@workspace:packages/recipes"],
+
     "@repo/runtime": ["@repo/runtime@workspace:packages/runtime"],
 
     "@repo/session": ["@repo/session@workspace:packages/session"],
+
+    "@repo/setup": ["@repo/setup@workspace:packages/setup"],
 
     "@repo/sync-client": ["@repo/sync-client@workspace:packages/sync-client"],
 

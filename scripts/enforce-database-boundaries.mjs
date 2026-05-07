@@ -103,8 +103,50 @@ const isInsideDatabasePackage = (filePath) => filePath.startsWith(databasePackag
 
 const isTestFile = (filePath) => /\.(test|spec)\.[^.]+$/.test(filePath);
 
-const isInsidePantryPackage = (filePath) =>
-  relative(rootDir, filePath).startsWith(join("packages", "pantry") + sep);
+const relativeFilePath = (filePath) => relative(rootDir, filePath);
+
+const isInsidePackage = (filePath, packageName) =>
+  relativeFilePath(filePath).startsWith(join("packages", packageName) + sep);
+
+const approvedDomainDatabaseConsumers = new Map([
+  ["pantry", new Set(["@repo/database/client", "@repo/database/queries/"])],
+  [
+    "setup",
+    new Set([
+      "@repo/database/client",
+      "@repo/database/queries/bootstrap-local-setup",
+      "@repo/database/queries/setup-status",
+    ]),
+  ],
+  ["recipes", new Set(["@repo/database/client", "@repo/database/queries/create-recipe"])],
+]);
+
+const isApprovedDomainDatabaseImport = (filePath, importText) => {
+  for (const [packageName, allowedImports] of approvedDomainDatabaseConsumers) {
+    if (!isInsidePackage(filePath, packageName)) {
+      continue;
+    }
+
+    for (const allowedImport of allowedImports) {
+      const isPrefix = allowedImport.endsWith("/");
+      if (importText === allowedImport || (isPrefix && importText.startsWith(allowedImport))) {
+        return true;
+      }
+    }
+  }
+
+  return false;
+};
+
+const isApprovedApiLocalSessionResolverImport = (filePath, importText) => {
+  const path = relativeFilePath(filePath);
+
+  return (
+    path === join("apps", "api", "src", "main.ts") &&
+    (importText === "@repo/database/client" ||
+      importText === "@repo/database/queries/find-active-local-session")
+  );
+};
 
 const isAllowedDatabasePackageImport = (filePath, importText) => {
   if (!importText?.startsWith("@repo/database/")) {
@@ -112,8 +154,8 @@ const isAllowedDatabasePackageImport = (filePath, importText) => {
   }
 
   if (
-    isInsidePantryPackage(filePath) &&
-    (importText === "@repo/database/client" || importText.startsWith("@repo/database/queries/"))
+    isApprovedDomainDatabaseImport(filePath, importText) ||
+    isApprovedApiLocalSessionResolverImport(filePath, importText)
   ) {
     return true;
   }

@@ -293,6 +293,82 @@ interface PantryCookableExplainResponse {
   readonly explanation?: string;
 }
 
+interface SetupBootstrapResponse {
+  readonly user?: { readonly id?: string; readonly email?: string; readonly displayName?: string };
+  readonly household?: { readonly id?: string; readonly name?: string; readonly role?: string };
+  readonly pantry?: { readonly id?: string; readonly name?: string };
+  readonly localSession?: { readonly id?: string; readonly active?: boolean };
+}
+
+interface SetupStatusResponse {
+  readonly bootstrapped?: boolean;
+  readonly user?: {
+    readonly id?: string;
+    readonly email?: string | null;
+    readonly displayName?: string;
+  };
+  readonly household?: { readonly id?: string; readonly name?: string; readonly role?: string };
+  readonly pantries?: readonly { readonly id?: string; readonly name?: string }[];
+  readonly recipes?: readonly { readonly id?: string; readonly name?: string }[];
+}
+
+interface RecipesListResponse {
+  readonly recipes?: readonly {
+    readonly id?: string;
+    readonly name?: string;
+    readonly ingredientCount?: number;
+    readonly stepCount?: number;
+  }[];
+}
+
+interface RecipesCreateResponse {
+  readonly recipe?: {
+    readonly id?: string;
+    readonly householdId?: string;
+    readonly name?: string;
+    readonly ingredientCount?: number;
+    readonly stepCount?: number;
+  };
+  readonly household?: { readonly id?: string; readonly name?: string };
+}
+
+interface RecipesShowResponse {
+  readonly recipe?: {
+    readonly id?: string;
+    readonly householdId?: string;
+    readonly name?: string;
+    readonly description?: string | null;
+    readonly ingredients?: readonly string[];
+    readonly steps?: readonly string[];
+    readonly source?: string;
+    readonly createdAt?: string;
+    readonly updatedAt?: string;
+  };
+}
+
+interface SetupBootstrapArgs {
+  readonly userEmail: string;
+  readonly userName: string;
+  readonly householdName: string;
+  readonly pantryName: string;
+}
+
+interface RecipesCreateArgs {
+  readonly name: string;
+  readonly description?: string;
+  readonly notes?: string;
+  readonly ingredients: readonly string[];
+  readonly steps: readonly string[];
+}
+
+interface RecipesListArgs {
+  readonly limit?: number;
+}
+
+interface RecipesShowArgs {
+  readonly name: string;
+}
+
 interface PantryAddArgs {
   readonly category?: string;
   readonly eventTime?: string;
@@ -322,6 +398,19 @@ const helpLines = [
   "Fond CLI",
   "",
   "Commands:",
+  "  fond setup bootstrap   Bootstrap local user, household, pantry, and session",
+  "    --user-email <email>  Local user email",
+  "    --user-name <name>    Local user display name",
+  "    --household <name>    Household name",
+  "    --pantry <name>       Pantry name",
+  "  fond setup status      Show selected local Fond context",
+  "  fond recipes create <name> Create a saved household recipe",
+  "    --description <text> Recipe description",
+  "    --ingredient <text>  Add an ordered ingredient string",
+  "    --step <text>        Add an ordered step string",
+  "  fond recipes list      List saved household recipes",
+  "    --limit <n>          Limit recipes shown (1-50)",
+  "  fond recipes show <name> Show a saved household recipe",
   "  fond pantry              List pantry contents",
   "  fond pantry list         List pantry contents",
   "    --use-soon             Show pantry items nearing expiration",
@@ -396,6 +485,8 @@ const requestJson = async <T>(request: Request, fetchImpl: FetchLike) => {
   return body as T;
 };
 
+const createRecipesIdempotencyKey = () => `cli-recipes-create-${crypto.randomUUID()}`;
+
 const createAddIdempotencyKey = () => `cli-pantry-add-${crypto.randomUUID()}`;
 
 const createRemoveIdempotencyKey = () => `cli-pantry-remove-${crypto.randomUUID()}`;
@@ -409,6 +500,109 @@ const parseDateFlag = (dateText: string): string => {
   }
 
   return `${dateText}T00:00:00.000Z`;
+};
+
+const parseSetupBootstrapArgs = (args: readonly string[]): SetupBootstrapArgs => {
+  const values: Partial<Record<keyof SetupBootstrapArgs, string>> = {};
+  const fields: Record<string, keyof SetupBootstrapArgs> = {
+    "--user-email": "userEmail",
+    "--user-name": "userName",
+    "--household": "householdName",
+    "--pantry": "pantryName",
+  };
+
+  for (let index = 0; index < args.length; index += 1) {
+    const part = args[index];
+    const field = fields[part];
+    if (!field) {
+      throw new Error(`Unknown setup bootstrap flag: ${part}`);
+    }
+    const value = args[index + 1];
+    if (!value) {
+      throw new Error(`${part} requires a value.`);
+    }
+    values[field] = value;
+    index += 1;
+  }
+
+  if (!values.userEmail || !values.userName || !values.householdName || !values.pantryName) {
+    throw new Error(
+      "fond setup bootstrap requires --user-email --user-name --household and --pantry.",
+    );
+  }
+
+  return values as SetupBootstrapArgs;
+};
+
+const parseRecipesCreateArgs = (args: readonly string[]): RecipesCreateArgs => {
+  const nameParts: string[] = [];
+  const ingredients: string[] = [];
+  const steps: string[] = [];
+  let description: string | undefined;
+  let notes: string | undefined;
+
+  for (let index = 0; index < args.length; index += 1) {
+    const part = args[index];
+    if (
+      part === "--description" ||
+      part === "--notes" ||
+      part === "--ingredient" ||
+      part === "--step"
+    ) {
+      const value = args[index + 1];
+      if (!value) {
+        throw new Error(`${part} requires a value.`);
+      }
+      if (part === "--description") description = value;
+      else if (part === "--notes") notes = value;
+      else if (part === "--ingredient") ingredients.push(value);
+      else steps.push(value);
+      index += 1;
+      continue;
+    }
+    nameParts.push(part);
+  }
+
+  const name = nameParts.join(" ").trim();
+  if (!name) {
+    throw new Error("fond recipes create requires a recipe name.");
+  }
+
+  return { name, description, notes, ingredients, steps };
+};
+
+const parseRecipesListArgs = (args: readonly string[]): RecipesListArgs => {
+  let limit: number | undefined;
+
+  for (let index = 0; index < args.length; index += 1) {
+    const part = args[index];
+    if (part !== "--limit") {
+      throw new Error(`Unknown recipes list flag: ${part}`);
+    }
+    const value = args[index + 1];
+    if (!value) {
+      throw new Error("--limit requires a value.");
+    }
+    if (!/^\d+$/.test(value)) {
+      throw new Error("--limit must be between 1 and 50.");
+    }
+    const parsed = Number(value);
+    if (!Number.isSafeInteger(parsed) || parsed < 1 || parsed > 50) {
+      throw new Error("--limit must be between 1 and 50.");
+    }
+    limit = parsed;
+    index += 1;
+  }
+
+  return { limit };
+};
+
+const parseRecipesShowArgs = (args: readonly string[]): RecipesShowArgs => {
+  const name = args.join(" ").trim();
+  if (!name) {
+    throw new Error("fond recipes show requires a recipe name.");
+  }
+  return { name };
 };
 
 const parsePantryAddArgs = (args: readonly string[]): PantryAddArgs => {
@@ -528,6 +722,150 @@ const parsePantryCookableArgs = (args: readonly string[]): PantryCookableArgs =>
   }
 
   return { includeRisky, limit };
+};
+
+const setupBootstrap = async (args: SetupBootstrapArgs, options: RunFondCliOptions) => {
+  const response = await requestJson<SetupBootstrapResponse>(
+    new Request(`${apiBaseUrlFromEnv(options.env)}/setup/bootstrap`, {
+      body: JSON.stringify({
+        userEmail: args.userEmail,
+        userName: args.userName,
+        householdName: args.householdName,
+        pantryName: args.pantryName,
+      }),
+      headers: { "content-type": "application/json" },
+      method: "POST",
+    }),
+    options.fetch,
+  );
+
+  const displayName = response.user?.displayName ?? args.userName;
+  const email = response.user?.email ?? args.userEmail;
+  options.stdout(`User: ${displayName} <${email}>`);
+  options.stdout(`Household: ${response.household?.name ?? args.householdName}`);
+  options.stdout(`Pantry: ${response.pantry?.name ?? args.pantryName}`);
+  options.stdout(
+    `Local session: ${response.localSession?.active === false ? "inactive" : "active"}`,
+  );
+  options.stdout('Next: fond recipes create "Soy-Garlic Salmon Bowl" ...');
+};
+
+const setupStatus = async (options: RunFondCliOptions) => {
+  const response = await requestJson<SetupStatusResponse>(
+    new Request(`${apiBaseUrlFromEnv(options.env)}/setup/status`, { method: "GET" }),
+    options.fetch,
+  );
+
+  if (response.bootstrapped === false) {
+    options.stdout("Fond local setup is not bootstrapped.");
+    options.stdout(
+      "Next: fond setup bootstrap --user-email <email> --user-name <name> --household <name> --pantry <name>",
+    );
+    return;
+  }
+
+  const userName = response.user?.displayName ?? response.user?.id ?? "Unknown user";
+  const email = response.user?.email ? ` <${response.user.email}>` : "";
+  const householdName = response.household?.name ?? response.household?.id ?? "Unknown household";
+  const role = response.household?.role ? ` (${response.household.role})` : "";
+  const pantries = response.pantries ?? [];
+  const recipes = response.recipes ?? [];
+  const pantryNames = pantries.map((pantry) => pantry.name ?? pantry.id ?? "Unnamed pantry");
+  const latestRecipe = recipes[0]?.name ?? recipes[0]?.id;
+
+  options.stdout(`User: ${userName}${email}`);
+  options.stdout(`Household: ${householdName}${role}`);
+  options.stdout(
+    `Pantries: ${pantries.length}${pantryNames.length > 0 ? ` — ${pantryNames.join(", ")}` : ""}`,
+  );
+  options.stdout(`Recipes: ${recipes.length}${latestRecipe ? ` — latest ${latestRecipe}` : ""}`);
+};
+
+const createRecipe = async (args: RecipesCreateArgs, options: RunFondCliOptions) => {
+  const response = await requestJson<RecipesCreateResponse>(
+    new Request(`${apiBaseUrlFromEnv(options.env)}/recipes`, {
+      body: JSON.stringify({
+        name: args.name,
+        ...(args.description ? { description: args.description } : {}),
+        ...(args.notes ? { notes: args.notes } : {}),
+        ingredients: args.ingredients,
+        steps: args.steps,
+      }),
+      headers: {
+        "content-type": "application/json",
+        "x-idempotency-key": createRecipesIdempotencyKey(),
+      },
+      method: "POST",
+    }),
+    options.fetch,
+  );
+
+  options.stdout(`Recipe created: ${response.recipe?.name ?? args.name}`);
+  options.stdout(
+    `Household: ${response.household?.name ?? response.recipe?.householdId ?? "unknown"}`,
+  );
+  options.stdout(`Ingredients: ${response.recipe?.ingredientCount ?? args.ingredients.length}`);
+  options.stdout(`Steps: ${response.recipe?.stepCount ?? args.steps.length}`);
+};
+
+const renderRecipeListCount = (count: number) => `Recipes: ${count}`;
+
+const renderRecipeLine = (recipe: NonNullable<RecipesListResponse["recipes"]>[number]) => {
+  const name = recipe.name ?? recipe.id ?? "Unnamed recipe";
+  const ingredientCount = recipe.ingredientCount ?? 0;
+  const stepCount = recipe.stepCount ?? 0;
+  const ingredientLabel = ingredientCount === 1 ? "ingredient" : "ingredients";
+  const stepLabel = stepCount === 1 ? "step" : "steps";
+  return `- ${name} — ${ingredientCount} ${ingredientLabel}, ${stepCount} ${stepLabel}`;
+};
+
+const listRecipes = async (args: RecipesListArgs, options: RunFondCliOptions) => {
+  const url = new URL(`${apiBaseUrlFromEnv(options.env)}/recipes`);
+  if (args.limit !== undefined) {
+    url.searchParams.set("limit", String(args.limit));
+  }
+
+  const response = await requestJson<RecipesListResponse>(
+    new Request(url.toString(), { method: "GET" }),
+    options.fetch,
+  );
+  const recipes = response.recipes ?? [];
+
+  if (recipes.length === 0) {
+    options.stdout("No saved recipes yet.");
+    options.stdout('Next: fond recipes create "Soy-Garlic Salmon Bowl" ...');
+    return;
+  }
+
+  options.stdout(renderRecipeListCount(recipes.length));
+  for (const recipe of recipes) {
+    options.stdout(renderRecipeLine(recipe));
+  }
+};
+
+const showRecipe = async (args: RecipesShowArgs, options: RunFondCliOptions) => {
+  const url = new URL(`${apiBaseUrlFromEnv(options.env)}/recipes/show`);
+  url.searchParams.set("name", args.name);
+  const response = await requestJson<RecipesShowResponse>(
+    new Request(url.toString(), { method: "GET" }),
+    options.fetch,
+  );
+  const recipe = response.recipe ?? {};
+
+  options.stdout(recipe.name ?? args.name);
+  if (recipe.description) {
+    options.stdout(recipe.description);
+  }
+  options.stdout("");
+  options.stdout("Ingredients:");
+  for (const ingredient of recipe.ingredients ?? []) {
+    options.stdout(`- ${ingredient}`);
+  }
+  options.stdout("");
+  options.stdout("Steps:");
+  (recipe.steps ?? []).forEach((step, index) => {
+    options.stdout(`${index + 1}. ${step}`);
+  });
 };
 
 const addPantryItem = async (args: PantryAddArgs, options: RunFondCliOptions) => {
@@ -1299,6 +1637,46 @@ export const runFondCli = async (options: RunFondCliOptions) => {
     if (command === undefined || command === "--help" || command === "-h") {
       writeHelp(options.stdout);
       return 0;
+    }
+
+    if (command === "setup") {
+      if (subcommand === "--help" || subcommand === "-h") {
+        writeHelp(options.stdout);
+        return 0;
+      }
+      if (subcommand === "bootstrap") {
+        await setupBootstrap(parseSetupBootstrapArgs(rest), options);
+        return 0;
+      }
+      if (subcommand === "status") {
+        await setupStatus(options);
+        return 0;
+      }
+      options.stderr(`Unknown setup command: ${subcommand ?? ""}`);
+      writeHelp(options.stderr);
+      return 1;
+    }
+
+    if (command === "recipes") {
+      if (subcommand === "--help" || subcommand === "-h") {
+        writeHelp(options.stdout);
+        return 0;
+      }
+      if (subcommand === "create") {
+        await createRecipe(parseRecipesCreateArgs(rest), options);
+        return 0;
+      }
+      if (subcommand === "list") {
+        await listRecipes(parseRecipesListArgs(rest), options);
+        return 0;
+      }
+      if (subcommand === "show") {
+        await showRecipe(parseRecipesShowArgs(rest), options);
+        return 0;
+      }
+      options.stderr(`Unknown recipes command: ${subcommand ?? ""}`);
+      writeHelp(options.stderr);
+      return 1;
     }
 
     if (command !== "pantry") {

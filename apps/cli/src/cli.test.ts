@@ -1556,6 +1556,191 @@ describe("fond pantry cli", () => {
     expect(requests[0].headers.get("x-idempotency-key")).toBeNull();
   });
 
+  test("fond setup bootstrap calls the API and renders local context", async () => {
+    const requests: Request[] = [];
+    const { exitCode, stdout, stderr } = await runCli({
+      argv: [
+        "setup",
+        "bootstrap",
+        "--user-email",
+        "brendan@eggers.dev",
+        "--user-name",
+        "Brendan Eggers",
+        "--household",
+        "Eggers Household",
+        "--pantry",
+        "Home Pantry",
+      ],
+      env: { FOND_API_BASE_URL: "http://127.0.0.1:4317" },
+      fetchImpl: async (request) => {
+        requests.push(request instanceof Request ? request : new Request(request));
+        return createJsonResponse({
+          user: { id: "user-1", email: "brendan@eggers.dev", displayName: "Brendan Eggers" },
+          household: { id: "household-1", name: "Eggers Household", role: "owner" },
+          pantry: { id: "pantry-1", name: "Home Pantry" },
+          localSession: { id: "session-1", active: true },
+        });
+      },
+    });
+
+    expect(exitCode).toBe(0);
+    expect(stderr).toEqual([]);
+    expect(stdout).toEqual([
+      "User: Brendan Eggers <brendan@eggers.dev>",
+      "Household: Eggers Household",
+      "Pantry: Home Pantry",
+      "Local session: active",
+      'Next: fond recipes create "Soy-Garlic Salmon Bowl" ...',
+    ]);
+    expect(requests[0].method).toBe("POST");
+    expect(requests[0].url).toBe("http://127.0.0.1:4317/setup/bootstrap");
+  });
+
+  test("fond recipes create calls the API with ordered ingredients and steps", async () => {
+    const requests: Request[] = [];
+    const { exitCode, stdout, stderr } = await runCli({
+      argv: [
+        "recipes",
+        "create",
+        "Soy-Garlic Salmon Bowl",
+        "--description",
+        "Simple weeknight bowl",
+        "--ingredient",
+        "salmon fillet",
+        "--ingredient",
+        "cooked rice",
+        "--step",
+        "Season salmon.",
+      ],
+      env: { FOND_API_BASE_URL: "http://127.0.0.1:4317" },
+      fetchImpl: async (request) => {
+        requests.push(request instanceof Request ? request : new Request(request));
+        return createJsonResponse({
+          recipe: {
+            id: "recipe-1",
+            name: "Soy-Garlic Salmon Bowl",
+            householdId: "household-1",
+            ingredientCount: 2,
+            stepCount: 1,
+          },
+          household: { id: "household-1", name: "Eggers Household" },
+        });
+      },
+    });
+
+    expect(exitCode).toBe(0);
+    expect(stderr).toEqual([]);
+    expect(stdout).toEqual([
+      "Recipe created: Soy-Garlic Salmon Bowl",
+      "Household: Eggers Household",
+      "Ingredients: 2",
+      "Steps: 1",
+    ]);
+    expect(requests[0].method).toBe("POST");
+    expect(requests[0].url).toBe("http://127.0.0.1:4317/recipes");
+    expect(requests[0].headers.get("x-idempotency-key")).toMatch(/^cli-recipes-create-/);
+    await expect(requests[0].json()).resolves.toMatchObject({
+      name: "Soy-Garlic Salmon Bowl",
+      description: "Simple weeknight bowl",
+      ingredients: ["salmon fillet", "cooked rice"],
+      steps: ["Season salmon."],
+    });
+  });
+
+  test("fond recipes list calls the API and renders compact saved recipes", async () => {
+    const requests: Request[] = [];
+    const { exitCode, stdout, stderr } = await runCli({
+      argv: ["recipes", "list"],
+      env: { FOND_API_BASE_URL: "http://127.0.0.1:4317" },
+      fetchImpl: async (request) => {
+        requests.push(request instanceof Request ? request : new Request(request));
+        return createJsonResponse({
+          recipes: [
+            {
+              id: "recipe-1",
+              name: "Soy-Garlic Salmon Bowl",
+              ingredientCount: 3,
+              stepCount: 2,
+            },
+          ],
+        });
+      },
+    });
+
+    expect(exitCode).toBe(0);
+    expect(stderr).toEqual([]);
+    expect(stdout).toEqual(["Recipes: 1", "- Soy-Garlic Salmon Bowl — 3 ingredients, 2 steps"]);
+    expect(requests[0].method).toBe("GET");
+    expect(requests[0].url).toBe("http://127.0.0.1:4317/recipes");
+  });
+
+  test("fond recipes list supports limit and renders a useful empty state", async () => {
+    const requests: Request[] = [];
+    const { exitCode, stdout, stderr } = await runCli({
+      argv: ["recipes", "list", "--limit", "5"],
+      env: { FOND_API_BASE_URL: "http://127.0.0.1:4317" },
+      fetchImpl: async (request) => {
+        requests.push(request instanceof Request ? request : new Request(request));
+        return createJsonResponse({ recipes: [] });
+      },
+    });
+
+    expect(exitCode).toBe(0);
+    expect(stderr).toEqual([]);
+    expect(stdout).toEqual([
+      "No saved recipes yet.",
+      'Next: fond recipes create "Soy-Garlic Salmon Bowl" ...',
+    ]);
+    expect(requests[0].method).toBe("GET");
+    expect(requests[0].url).toBe("http://127.0.0.1:4317/recipes?limit=5");
+  });
+
+  test("fond recipes list rejects invalid limit before calling the API", async () => {
+    const requests: Request[] = [];
+    const { exitCode, stdout, stderr } = await runCli({
+      argv: ["recipes", "list", "--limit", "0"],
+      env: { FOND_API_BASE_URL: "http://127.0.0.1:4317" },
+      fetchImpl: async (request) => {
+        requests.push(request instanceof Request ? request : new Request(request));
+        return createJsonResponse({ recipes: [] });
+      },
+    });
+
+    expect(exitCode).toBe(1);
+    expect(stdout).toEqual([]);
+    expect(stderr[0]).toContain("--limit must be between 1 and 50");
+    expect(requests).toEqual([]);
+  });
+
+  test("fond setup status calls the API and renders selected local state", async () => {
+    const requests: Request[] = [];
+    const { exitCode, stdout, stderr } = await runCli({
+      argv: ["setup", "status"],
+      env: { FOND_API_BASE_URL: "http://127.0.0.1:4317" },
+      fetchImpl: async (request) => {
+        requests.push(request instanceof Request ? request : new Request(request));
+        return createJsonResponse({
+          bootstrapped: true,
+          user: { id: "user-1", email: "brendan@eggers.dev", displayName: "Brendan Eggers" },
+          household: { id: "household-1", name: "Eggers Household", role: "owner" },
+          pantries: [{ id: "pantry-1", name: "Home Pantry" }],
+          recipes: [{ id: "recipe-1", name: "Soy-Garlic Salmon Bowl" }],
+        });
+      },
+    });
+
+    expect(exitCode).toBe(0);
+    expect(stderr).toEqual([]);
+    expect(stdout).toEqual([
+      "User: Brendan Eggers <brendan@eggers.dev>",
+      "Household: Eggers Household (owner)",
+      "Pantries: 1 — Home Pantry",
+      "Recipes: 1 — latest Soy-Garlic Salmon Bowl",
+    ]);
+    expect(requests[0].method).toBe("GET");
+    expect(requests[0].url).toBe("http://127.0.0.1:4317/setup/status");
+  });
+
   test("fond pantry help documents add, list, and remove commands", async () => {
     const { exitCode, stdout, stderr } = await runCli({ argv: ["pantry", "--help"] });
 
@@ -1572,6 +1757,74 @@ describe("fond pantry cli", () => {
     expect(help).toContain("fond pantry discard <name>");
     expect(help).toContain("fond pantry remove <name>");
     expect(help).not.toContain("tonight");
-    expect(help).not.toContain("recipe");
+    expect(help).toContain("fond recipes create <name>");
+  });
+
+  test("fond recipes show calls the API with an encoded exact name and renders full details", async () => {
+    const requests: Request[] = [];
+    const { exitCode, stdout, stderr } = await runCli({
+      argv: ["recipes", "show", "Soy-Garlic Salmon Bowl"],
+      env: { FOND_API_BASE_URL: "http://127.0.0.1:4317" },
+      fetchImpl: async (request) => {
+        requests.push(request instanceof Request ? request : new Request(request));
+        return createJsonResponse({
+          recipe: {
+            id: "recipe-1",
+            householdId: "hh-cli",
+            name: "Soy-Garlic Salmon Bowl",
+            description: "Simple weeknight bowl for salmon, rice, and vegetables.",
+            ingredients: ["salmon fillet", "cooked rice", "soy sauce"],
+            steps: ["Season salmon.", "Cook salmon and serve over rice."],
+            source: "cli",
+            createdAt: "2026-05-07T12:00:00.000Z",
+            updatedAt: "2026-05-07T12:30:00.000Z",
+          },
+          provenance: { actionName: "recipes.show", actorId: "user-cli", householdId: "hh-cli" },
+        });
+      },
+    });
+
+    expect(exitCode).toBe(0);
+    expect(stderr).toEqual([]);
+    expect(stdout).toEqual([
+      "Soy-Garlic Salmon Bowl",
+      "Simple weeknight bowl for salmon, rice, and vegetables.",
+      "",
+      "Ingredients:",
+      "- salmon fillet",
+      "- cooked rice",
+      "- soy sauce",
+      "",
+      "Steps:",
+      "1. Season salmon.",
+      "2. Cook salmon and serve over rice.",
+    ]);
+    expect(requests).toHaveLength(1);
+    expect(requests[0].method).toBe("GET");
+    expect(requests[0].url).toBe("http://127.0.0.1:4317/recipes/show?name=Soy-Garlic+Salmon+Bowl");
+  });
+
+  test("fond recipes show rejects a missing name before calling the API", async () => {
+    const requests: Request[] = [];
+    const { exitCode, stdout, stderr } = await runCli({
+      argv: ["recipes", "show"],
+      fetchImpl: async (request) => {
+        requests.push(request instanceof Request ? request : new Request(request));
+        return createJsonResponse({});
+      },
+    });
+
+    expect(exitCode).toBe(1);
+    expect(stdout).toEqual([]);
+    expect(stderr[0]).toBe("fond recipes show requires a recipe name.");
+    expect(requests).toEqual([]);
+  });
+
+  test("fond recipes show stays API-backed without database or action imports", async () => {
+    const source = await Bun.file(new URL("./cli.ts", import.meta.url)).text();
+
+    expect(source).not.toContain("@repo/database");
+    expect(source).not.toContain("@repo/recipes/actions");
+    expect(source).toContain("/recipes/show");
   });
 });

@@ -16,10 +16,20 @@ import { pantrySeedExplainRoute } from "@/routes/pantry-seed-explain-route";
 import { pantryItemCreateRoute } from "@/routes/pantry-item-create-route";
 import { pantryItemConsumeRoute } from "@/routes/pantry-item-consume-route";
 import { pantryItemRemoveRoute } from "@/routes/pantry-item-remove-route";
+import { recipesCreateRoute } from "@/routes/recipes-create-route";
+import { recipesListRoute } from "@/routes/recipes-list-route";
+import { recipesShowRoute } from "@/routes/recipes-show-route";
 import { sessionWhoamiRoute } from "@/routes/session-whoami-route";
+import { setupBootstrapRoute } from "@/routes/setup-bootstrap-route";
+import { setupStatusRoute } from "@/routes/setup-status-route";
 
 export const apiRoutes: readonly ApiRoute[] = [
   sessionWhoamiRoute,
+  setupBootstrapRoute,
+  setupStatusRoute,
+  recipesCreateRoute,
+  recipesListRoute,
+  recipesShowRoute,
   pantryItemCreateRoute,
   pantryItemConsumeRoute,
   pantryItemRemoveRoute,

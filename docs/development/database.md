@@ -102,7 +102,11 @@ Unique constraints, foreign keys, and not-null columns are the last line of defe
 
 Runtime code uses `createDatabaseClient()` from `packages/database/client.ts`. No ad hoc connection or pool creation in other packages. Domain packages receive the client through the runtime layer.
 
-`packages/pantry` is the first approved domain consumer of this seam: `pantry.item.create` enters through API/runtime, then the pantry action calls `@repo/database/client` and pantry query helpers. Other app/domain code still must not import database clients, drivers, schema, or ad hoc SQL.
+`packages/pantry` is the first approved domain consumer of this seam: `pantry.item.create` enters through API/runtime, then the pantry action calls `@repo/database/client` and pantry query helpers. F23 extends the same approved action seam narrowly to the local food bootstrap path: `packages/setup/actions/*` may call the named setup query helpers for local user/household/pantry/session status, and `packages/recipes/actions/*` may call the named recipe query helper. These are application actions over named database-package queries, not ad hoc SQL or driver construction.
+
+The API app has one local-dev session wiring exception: `apps/api/src/main.ts` may wire `createLocalSessionResolveAuth` to `findActiveLocalSession` using `createDatabaseClient` when `FOND_API_ALLOW_LOCAL_DEV_AUTH=1` and the API binds to a local host. This matches the Local Session Resolver architecture below: auth stays database-free, database query semantics stay in `packages/database`, and the app layer composes the two for local CLI development only.
+
+Other app/domain code still must not import database clients, drivers, schema, or ad hoc SQL.
 
 ### Real Postgres for database tests — no DB mocks
 

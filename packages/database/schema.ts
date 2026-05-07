@@ -85,6 +85,67 @@ export const localSessions = pgTable("local_sessions", {
 });
 
 // ---------------------------------------------------------------------------
+// Pantries
+// ---------------------------------------------------------------------------
+// Named household-scoped pantry product state. F23 deliberately does not move
+// existing pantry_items onto pantry IDs yet; item flows remain household-scoped.
+export const pantries = pgTable(
+  "pantries",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    householdId: uuid("household_id")
+      .notNull()
+      .references(() => households.id),
+    name: text("name").notNull(),
+    normalizedName: text("normalized_name").notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    check("pantries_name_not_blank", sql`length(trim(${t.name})) > 0`),
+    check("pantries_normalized_name_not_blank", sql`length(trim(${t.normalizedName})) > 0`),
+    uniqueIndex("pantries_household_normalized_name_unique").on(t.householdId, t.normalizedName),
+  ],
+);
+
+// ---------------------------------------------------------------------------
+// Recipes
+// ---------------------------------------------------------------------------
+// Minimal household-scoped structured recipe state for the local/dev food wedge.
+export const recipes = pgTable(
+  "recipes",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    householdId: uuid("household_id")
+      .notNull()
+      .references(() => households.id),
+    createdByUserId: uuid("created_by_user_id").references(() => users.id),
+    createdByActorId: text("created_by_actor_id").notNull(),
+    name: text("name").notNull(),
+    normalizedName: text("normalized_name").notNull(),
+    description: text("description"),
+    ingredients: jsonb("ingredients")
+      .$type<readonly string[]>()
+      .notNull()
+      .default(sql`'[]'::jsonb`),
+    steps: jsonb("steps")
+      .$type<readonly string[]>()
+      .notNull()
+      .default(sql`'[]'::jsonb`),
+    source: text("source").notNull().default("cli"),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    check("recipes_name_not_blank", sql`length(trim(${t.name})) > 0`),
+    check("recipes_normalized_name_not_blank", sql`length(trim(${t.normalizedName})) > 0`),
+    check("recipes_created_by_actor_id_not_blank", sql`length(trim(${t.createdByActorId})) > 0`),
+    check("recipes_source_not_blank", sql`length(trim(${t.source})) > 0`),
+    uniqueIndex("recipes_household_normalized_name_unique").on(t.householdId, t.normalizedName),
+  ],
+);
+
+// ---------------------------------------------------------------------------
 // Pantry items
 // ---------------------------------------------------------------------------
 // Current household-scoped pantry state for `pantry.contents.list`.

@@ -5,6 +5,7 @@ import { createApiObservability } from "@/observability/create-api-observability
 const observability = createApiObservability();
 const { startApiServer } = await import("@/main");
 const apiServer = startApiServer({
+  allowLocalDevAuth: process.env.FOND_API_ALLOW_LOCAL_DEV_AUTH === "1",
   logger: observability.logger,
   otel: observability.otel,
   port: Number(process.env.PORT ?? 3000),

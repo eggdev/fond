@@ -13,9 +13,11 @@ const migrationsDir = join(dirname(fileURLToPath(import.meta.url)), "..", "migra
 export interface IsolatedMigratedTestDatabase {
   readonly databaseName: string;
   readonly databaseUrl: string;
+  readonly sql: postgres.Sql;
   readonly close: () => Promise<void>;
   readonly countPantryItemEventsForHousehold: (householdId: string) => Promise<number>;
   readonly countPantryItemsForHousehold: (householdId: string) => Promise<number>;
+  readonly countRows: (tableName: string) => Promise<number>;
   readonly insertHousehold: (name: string) => Promise<string>;
 }
 
@@ -90,6 +92,7 @@ export const createIsolatedMigratedTestDatabase =
     return {
       databaseName,
       databaseUrl,
+      sql,
       close: async () => {
         if (closed) {
           return;
@@ -110,6 +113,16 @@ export const createIsolatedMigratedTestDatabase =
       countPantryItemsForHousehold: async (householdId: string) => {
         const [{ count }] = await sql<[{ count: string }]>`
           select count(*)::text as count from pantry_items where household_id = ${householdId}
+        `;
+
+        return Number(count);
+      },
+      countRows: async (tableName: string) => {
+        if (!/^[a-z_]+$/.test(tableName)) {
+          throw new Error("Invalid test table name.");
+        }
+        const [{ count }] = await sql<[{ count: string }]>`
+          select count(*)::text as count from ${sql(tableName)}
         `;
 
         return Number(count);
