@@ -71,11 +71,13 @@ From the repo root:
 cd /Users/clyde/dev/fond
 ```
 
-Start Postgres:
+Start Postgres on this Mac/Clyde environment:
 
 ```sh
-docker compose up -d postgres
+docker-compose up -d postgres
 ```
+
+If Docker Compose v2 is installed elsewhere, `docker compose up -d postgres` is equivalent; this machine currently uses the `docker-compose` binary.
 
 Set the local DB URL for this shell:
 
