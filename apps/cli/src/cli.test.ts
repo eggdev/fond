@@ -960,12 +960,16 @@ describe("fond pantry cli", () => {
     expect(stdout).toEqual(["No safe pantry candidates right now.", "Check first: Milk [expired]"]);
   });
 
-  test("fond pantry help documents cookable without promising recipe generation", async () => {
+  test("fond pantry help documents canonical cook commands without promising recipe generation", async () => {
     const { stdout } = await runCli({ argv: ["pantry", "--help"] });
     const help = stdout.join("\n");
 
-    expect(help).toContain("fond pantry cookable");
+    expect(help).toContain("fond pantry cook");
+    expect(help).toContain("fond pantry cook inspect");
+    expect(help).toContain("fond pantry cook handoff");
+    expect(help).toContain("fond pantry cook why <name>");
     expect(help).toContain("--include-risky");
+    expect(help).not.toContain("fond pantry cookable");
     expect(help).not.toContain("meal plan");
   });
 
@@ -1418,6 +1422,149 @@ describe("fond pantry cli", () => {
     expect(outputs[0]).toEqual(outputs[1]);
   });
 
+  test("fond pantry cook inspect is a canonical alias for the legacy readiness inspection command", async () => {
+    const paths: string[] = [];
+    const outputs: string[][] = [];
+    const responseBody = {
+      inspectionClass: "inspection_recommended",
+      readinessClass: "ready_to_cook",
+      handoffResultClass: "ready",
+      safeCount: 2,
+      checkFirstCount: 1,
+      safeHandoff: { anchorName: "Salmon", companionNames: ["Rice"] },
+      inspectionItems: [{ name: "Spinach", position: 1, instruction: "Check smell and texture." }],
+      checklist: ["Inspect Spinach: Check smell and texture."],
+      summary:
+        "Inspect 1 pantry item before cooking: Spinach. Safe handoff still available: Salmon with Rice. No recipe generated.",
+      readinessRoute: "/pantry/cookable/readiness",
+      detailRoute: "/pantry/cookable/handoff",
+      sourceActionName: "pantry.cooking.readiness",
+    };
+    const fetchImpl: FetchLike = async (request) => {
+      const requestObject = request instanceof Request ? request : new Request(request);
+      paths.push(
+        `${requestObject.method} ${new URL(requestObject.url).pathname}${new URL(requestObject.url).search}`,
+      );
+      return createJsonResponse(responseBody);
+    };
+
+    for (const argv of [
+      ["pantry", "cook", "inspect", "--limit", "3", "--include-risky"],
+      ["pantry", "cookable", "ready", "inspect", "--limit", "3", "--include-risky"],
+    ] as const) {
+      const { exitCode, stdout, stderr } = await runCli({
+        argv,
+        env: { FOND_API_BASE_URL: "http://127.0.0.1:4317" },
+        fetchImpl,
+      });
+      expect(exitCode).toBe(0);
+      expect(stderr).toEqual([]);
+      outputs.push(stdout);
+    }
+
+    expect(paths).toEqual([
+      "GET /pantry/cookable/readiness/inspection?limit=3&includeRisky=true",
+      "GET /pantry/cookable/readiness/inspection?limit=3&includeRisky=true",
+    ]);
+    expect(outputs[0]).toEqual(outputs[1]);
+  });
+
+  test("fond pantry cook handoff is a canonical alias for the legacy cookable handoff command", async () => {
+    const paths: string[] = [];
+    const outputs: string[][] = [];
+    const responseBody = {
+      resultClass: "ready",
+      seed: {
+        anchor: { id: "salmon", name: "Salmon" },
+        companions: [{ id: "rice", name: "Rice" }],
+      },
+      safeToUse: [
+        { id: "salmon", name: "Salmon" },
+        { id: "rice", name: "Rice" },
+      ],
+      checkFirst: [{ id: "spinach", name: "Spinach", reasons: ["unknown_freshness"] }],
+      handoff: "Use Salmon with Rice. Check Spinach first.",
+      packet: {
+        anchorName: "Salmon",
+        companionNames: ["Rice"],
+        avoidNames: ["Spinach"],
+        reasonSummary: "Safe handoff available after inspection.",
+        sourceActionName: "pantry.seed.explain",
+        noRecipeGenerated: true,
+      },
+    };
+    const fetchImpl: FetchLike = async (request) => {
+      const requestObject = request instanceof Request ? request : new Request(request);
+      paths.push(
+        `${requestObject.method} ${new URL(requestObject.url).pathname}${new URL(requestObject.url).search}`,
+      );
+      return createJsonResponse(responseBody);
+    };
+
+    for (const argv of [
+      ["pantry", "cook", "handoff", "--limit", "3", "--include-risky"],
+      ["pantry", "cookable", "handoff", "--limit", "3", "--include-risky"],
+    ] as const) {
+      const { exitCode, stdout, stderr } = await runCli({
+        argv,
+        env: { FOND_API_BASE_URL: "http://127.0.0.1:4317" },
+        fetchImpl,
+      });
+      expect(exitCode).toBe(0);
+      expect(stderr).toEqual([]);
+      outputs.push(stdout);
+    }
+
+    expect(paths).toEqual([
+      "GET /pantry/cookable/handoff?limit=3&includeRisky=true",
+      "GET /pantry/cookable/handoff?limit=3&includeRisky=true",
+    ]);
+    expect(outputs[0]).toEqual(outputs[1]);
+  });
+
+  test("fond pantry cook why is a canonical alias for the legacy cookable explanation command", async () => {
+    const paths: string[] = [];
+    const outputs: string[][] = [];
+    const responseBody = {
+      item: {
+        id: "salmon",
+        name: "Salmon",
+        freshnessStatus: "fresh",
+        effectiveConfidence: 0.92,
+        estimatedExpirationAt: "2026-05-10T00:00:00.000Z",
+      },
+      resultClass: "safe_primary",
+      reasons: ["fresh_primary_candidate"],
+    };
+    const fetchImpl: FetchLike = async (request) => {
+      const requestObject = request instanceof Request ? request : new Request(request);
+      paths.push(
+        `${requestObject.method} ${new URL(requestObject.url).pathname}${new URL(requestObject.url).search}`,
+      );
+      return createJsonResponse(responseBody);
+    };
+
+    for (const argv of [
+      ["pantry", "cook", "why", "Salmon"],
+      ["pantry", "cookable", "why", "Salmon"],
+    ] as const) {
+      const { exitCode, stdout, stderr } = await runCli({
+        argv,
+        env: { FOND_API_BASE_URL: "http://127.0.0.1:4317" },
+        fetchImpl,
+      });
+      expect(exitCode).toBe(0);
+      expect(stderr).toEqual([]);
+      outputs.push(stdout);
+    }
+
+    expect(paths).toEqual([
+      "GET /pantry/cookable/explain?name=Salmon",
+      "GET /pantry/cookable/explain?name=Salmon",
+    ]);
+    expect(outputs[0]).toEqual(outputs[1]);
+  });
+
   test("fond pantry cook preserves empty entry stop language from the entry response", async () => {
     const requests: Request[] = [];
     const { exitCode, stdout, stderr } = await runCli({
@@ -1479,14 +1626,35 @@ describe("fond pantry cli", () => {
     expect(requests).toEqual([]);
   });
 
-  test("fond help exposes pantry cook as a quick read-only pantry cooking entry command", async () => {
+  test("fond help exposes the canonical command surface and hides legacy cookable details", async () => {
     const { exitCode, stdout, stderr } = await runCli({ argv: ["--help"] });
 
     expect(exitCode).toBe(0);
     expect(stderr).toEqual([]);
     const help = stdout.join("\n");
-    expect(help).toContain("fond pantry cook");
-    expect(help).toContain("quick read-only pantry cooking entry");
+    for (const canonicalCommand of [
+      "fond setup bootstrap",
+      "fond setup status",
+      "fond pantry add <name>",
+      "fond pantry list",
+      "fond pantry use <name>",
+      "fond pantry discard <name>",
+      "fond pantry remove <name>",
+      "fond pantry cook",
+      "fond pantry cook inspect",
+      "fond pantry cook handoff",
+      "fond pantry cook why <name>",
+      "fond recipes create <name>",
+      "fond recipes list",
+      "fond recipes show <name>",
+      "fond recipes cook <name>",
+      "fond recipes check <name>",
+    ]) {
+      expect(help).toContain(canonicalCommand);
+    }
+    expect(help).not.toContain("fond pantry cookable");
+    expect(help).not.toContain("fond pantry cookable status");
+
     const pantryCookHelp = stdout
       .filter((line) => line.includes("fond pantry cook"))
       .join("\n")

@@ -18,3 +18,7 @@ These documents are the canonical architecture and constitution sources for this
 ## Development
 
 - [quality-gates.md](development/quality-gates.md)
+
+## Product
+
+- [canonical-cli-surface.md](product/canonical-cli-surface.md)

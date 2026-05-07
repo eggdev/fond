@@ -1,8 +1,10 @@
+import { routeFondCli, type FondCliCommandHandlers } from "@/cli-command-router";
+
 type FetchLike = (request: Request) => Promise<Response>;
 
 type LineWriter = (line: string) => void;
 
-interface RunFondCliOptions {
+export interface RunFondCliOptions {
   readonly argv: readonly string[];
   readonly env: Record<string, string | undefined>;
   readonly fetch: FetchLike;
@@ -448,68 +450,6 @@ const trimTrailingSlash = (value: string) => value.replace(/\/+$/, "");
 
 const apiBaseUrlFromEnv = (env: Record<string, string | undefined>) =>
   trimTrailingSlash(env.FOND_API_BASE_URL?.trim() || defaultApiBaseUrl);
-
-const helpLines = [
-  "Fond CLI",
-  "",
-  "Commands:",
-  "  fond setup bootstrap   Bootstrap local user, household, pantry, and session",
-  "    --user-email <email>  Local user email",
-  "    --user-name <name>    Local user display name",
-  "    --household <name>    Household name",
-  "    --pantry <name>       Pantry name",
-  "  fond setup status      Show selected local Fond context",
-  "  fond recipes create <name> Create a saved household recipe",
-  "    --description <text> Recipe description",
-  "    --ingredient <text>  Add an ordered ingredient string",
-  "    --step <text>        Add an ordered step string",
-  "  fond recipes list      List saved household recipes",
-  "    --limit <n>          Limit recipes shown (1-50)",
-  "  fond recipes show <name> Show a saved household recipe",
-  "  fond recipes cook <name> Show a compact cooking card for a saved recipe",
-  "  fond recipes check <name> Compare a saved recipe against active pantry items",
-  "  fond pantry              List pantry contents",
-  "  fond pantry list         List pantry contents",
-  "    --use-soon             Show pantry items nearing expiration",
-  "    --expired              Show expired pantry items",
-  "    --unknown-freshness    Show items without freshness estimates",
-  "    --low-confidence       Show low-confidence pantry items",
-  "    --stale                Show items with stale pantry evidence",
-  "    --category <category>  Filter listed items by category",
-  "    --query <text>         Filter listed items by name text",
-  "  fond pantry cook         Show quick read-only pantry cooking entry",
-  "  fond pantry cookable     Show safe pantry items to cook around",
-  "  fond pantry cookable brief Show safe focus/support/check-first cooking prep",
-  "  fond pantry cookable seed Show one safe pantry anchor with companions",
-  "  fond pantry cookable seed why Explain why the pantry seed was selected",
-  "  fond pantry cookable handoff Show pantry-to-cooking handoff packet",
-  "  fond pantry cookable ready Show pantry cooking readiness status",
-  "  fond pantry cookable ready inspect Show pantry cooking inspection checklist",
-  "  fond pantry cookable status Show read-only pantry cooking status card",
-  "  fond pantry cookable status why Explain the read-only pantry cooking status",
-  "  fond pantry cookable status next Show the single next read-only pantry cooking detail",
-  "  fond pantry cookable status guide Show a compact read-only pantry cooking guide card",
-  "  fond pantry cookable status entry Show the compact pantry cooking entry card",
-  "  fond pantry cookable why <name> Explain why an item is cookable or check-first",
-  "    --limit <n>            Limit safe cookable candidates",
-  "    --include-risky        Include unknown-freshness check-first items",
-  "  fond pantry add <name>   Add a pantry item",
-  "    --category <category>  Set a freshness category, e.g. produce.leafy",
-  "    --purchased <YYYY-MM-DD> Set the purchase date used for freshness",
-  "    --quantity <quantity>  Set the pantry quantity label",
-  "  fond pantry use <name>   Mark a whole pantry item as used",
-  "  fond pantry discard <name> Mark a whole pantry item as discarded",
-  "  fond pantry remove <name> Remove a pantry item",
-  "",
-  "Config:",
-  "  FOND_API_BASE_URL        Local API base URL (default: http://127.0.0.1:3000)",
-];
-
-const writeHelp = (stdout: LineWriter) => {
-  for (const line of helpLines) {
-    stdout(line);
-  }
-};
 
 const readJson = async (response: Response): Promise<unknown> => {
   const text = await response.text();
@@ -1783,144 +1723,50 @@ const explainPantryCookable = async (name: string, options: RunFondCliOptions) =
 };
 
 export const runFondCli = async (options: RunFondCliOptions) => {
-  const [command, subcommand, ...rest] = options.argv;
+  const handlers: FondCliCommandHandlers = {
+    setupBootstrap: async (args) => setupBootstrap(parseSetupBootstrapArgs(args), options),
+    setupStatus: async () => setupStatus(options),
+    recipesCreate: async (args) => createRecipe(parseRecipesCreateArgs(args), options),
+    recipesList: async (args) => listRecipes(parseRecipesListArgs(args), options),
+    recipesShow: async (args) => showRecipe(parseRecipesShowArgs(args), options),
+    recipesCook: async (args) => cookRecipe(parseRecipesCookArgs(args), options),
+    recipesCheck: async (args) => checkRecipe(parseRecipesCheckArgs(args), options),
+    pantryList: async (args) => listPantryContents(parsePantryListArgs(args), options),
+    pantryCookEntry: async (args) => getPantryCookingEntry(parsePantryCookableArgs(args), options),
+    pantryCookInspect: async (args) =>
+      getPantryCookingInspection(parsePantryCookableArgs(args), options),
+    pantryCookHandoff: async (args) =>
+      getPantryCookingHandoff(parsePantryCookableArgs(args), options),
+    pantryCookWhy: async (name) => explainPantryCookable(name, options),
+    pantryCookableList: async (args) => listPantryCookable(parsePantryCookableArgs(args), options),
+    pantryCookableBrief: async (args) =>
+      listPantryCookableBrief(parsePantryCookableArgs(args), options),
+    pantryCookableSeed: async (args) =>
+      listPantryCookableSeed(parsePantryCookableArgs(args), options),
+    pantryCookableSeedWhy: async (args) =>
+      explainPantryCookableSeed(parsePantryCookableArgs(args), options),
+    pantryCookableHandoff: async (args) =>
+      getPantryCookingHandoff(parsePantryCookableArgs(args), options),
+    pantryCookableReadiness: async (args) =>
+      getPantryCookingReadiness(parsePantryCookableArgs(args), options),
+    pantryCookableInspection: async (args) =>
+      getPantryCookingInspection(parsePantryCookableArgs(args), options),
+    pantryCookableStatus: async (args) =>
+      getPantryCookingStatus(parsePantryCookableArgs(args), options),
+    pantryCookableStatusWhy: async (args) =>
+      explainPantryCookingStatus(parsePantryCookableArgs(args), options),
+    pantryCookableStatusNext: async (args) =>
+      getPantryCookingNext(parsePantryCookableArgs(args), options),
+    pantryCookableStatusGuide: async (args) =>
+      getPantryCookingGuide(parsePantryCookableArgs(args), options),
+    pantryCookableStatusEntry: async (args) =>
+      getPantryCookingEntry(parsePantryCookableArgs(args), options),
+    pantryCookableWhy: async (name) => explainPantryCookable(name, options),
+    pantryAdd: async (args) => addPantryItem(parsePantryAddArgs(args), options),
+    pantryUse: async (name) => consumePantryItem(name, "used", options),
+    pantryDiscard: async (name) => consumePantryItem(name, "discarded", options),
+    pantryRemove: async (name) => removePantryItem(name, options),
+  };
 
-  try {
-    if (command === undefined || command === "--help" || command === "-h") {
-      writeHelp(options.stdout);
-      return 0;
-    }
-
-    if (command === "setup") {
-      if (subcommand === "--help" || subcommand === "-h") {
-        writeHelp(options.stdout);
-        return 0;
-      }
-      if (subcommand === "bootstrap") {
-        await setupBootstrap(parseSetupBootstrapArgs(rest), options);
-        return 0;
-      }
-      if (subcommand === "status") {
-        await setupStatus(options);
-        return 0;
-      }
-      options.stderr(`Unknown setup command: ${subcommand ?? ""}`);
-      writeHelp(options.stderr);
-      return 1;
-    }
-
-    if (command === "recipes") {
-      if (subcommand === "--help" || subcommand === "-h") {
-        writeHelp(options.stdout);
-        return 0;
-      }
-      if (subcommand === "create") {
-        await createRecipe(parseRecipesCreateArgs(rest), options);
-        return 0;
-      }
-      if (subcommand === "list") {
-        await listRecipes(parseRecipesListArgs(rest), options);
-        return 0;
-      }
-      if (subcommand === "show") {
-        await showRecipe(parseRecipesShowArgs(rest), options);
-        return 0;
-      }
-      if (subcommand === "cook") {
-        await cookRecipe(parseRecipesCookArgs(rest), options);
-        return 0;
-      }
-      if (subcommand === "check") {
-        await checkRecipe(parseRecipesCheckArgs(rest), options);
-        return 0;
-      }
-      options.stderr(`Unknown recipes command: ${subcommand ?? ""}`);
-      writeHelp(options.stderr);
-      return 1;
-    }
-
-    if (command !== "pantry") {
-      options.stderr(`Unknown command: ${command}`);
-      writeHelp(options.stderr);
-      return 1;
-    }
-
-    if (subcommand === "--help" || subcommand === "-h") {
-      writeHelp(options.stdout);
-      return 0;
-    }
-
-    if (subcommand === undefined || subcommand === "list" || subcommand.startsWith("--")) {
-      const listArgs =
-        subcommand === undefined ? rest : subcommand === "list" ? rest : [subcommand, ...rest];
-      await listPantryContents(parsePantryListArgs(listArgs), options);
-      return 0;
-    }
-
-    if (subcommand === "cook") {
-      await getPantryCookingEntry(parsePantryCookableArgs(rest), options);
-      return 0;
-    }
-
-    if (subcommand === "cookable") {
-      if (rest[0] === "why") {
-        await explainPantryCookable(rest.slice(1).join(" "), options);
-      } else if (rest[0] === "brief") {
-        await listPantryCookableBrief(parsePantryCookableArgs(rest.slice(1)), options);
-      } else if (rest[0] === "handoff") {
-        await getPantryCookingHandoff(parsePantryCookableArgs(rest.slice(1)), options);
-      } else if (rest[0] === "ready") {
-        if (rest[1] === "inspect") {
-          await getPantryCookingInspection(parsePantryCookableArgs(rest.slice(2)), options);
-        } else {
-          await getPantryCookingReadiness(parsePantryCookableArgs(rest.slice(1)), options);
-        }
-      } else if (rest[0] === "status") {
-        if (rest[1] === "why") {
-          await explainPantryCookingStatus(parsePantryCookableArgs(rest.slice(2)), options);
-        } else if (rest[1] === "next") {
-          await getPantryCookingNext(parsePantryCookableArgs(rest.slice(2)), options);
-        } else if (rest[1] === "guide") {
-          await getPantryCookingGuide(parsePantryCookableArgs(rest.slice(2)), options);
-        } else if (rest[1] === "entry") {
-          await getPantryCookingEntry(parsePantryCookableArgs(rest.slice(2)), options);
-        } else {
-          await getPantryCookingStatus(parsePantryCookableArgs(rest.slice(1)), options);
-        }
-      } else if (rest[0] === "seed") {
-        if (rest[1] === "why") {
-          await explainPantryCookableSeed(parsePantryCookableArgs(rest.slice(2)), options);
-        } else {
-          await listPantryCookableSeed(parsePantryCookableArgs(rest.slice(1)), options);
-        }
-      } else {
-        await listPantryCookable(parsePantryCookableArgs(rest), options);
-      }
-      return 0;
-    }
-
-    if (subcommand === "add") {
-      await addPantryItem(parsePantryAddArgs(rest), options);
-      return 0;
-    }
-
-    if (subcommand === "use" || subcommand === "discard") {
-      const name = rest.join(" ");
-      await consumePantryItem(name, subcommand === "use" ? "used" : "discarded", options);
-      return 0;
-    }
-
-    if (subcommand === "remove") {
-      const name = rest.join(" ");
-      await removePantryItem(name, options);
-      return 0;
-    }
-
-    options.stderr(`Unknown pantry command: ${subcommand}`);
-    writeHelp(options.stderr);
-    return 1;
-  } catch (error) {
-    options.stderr(error instanceof Error ? error.message : String(error));
-    return 1;
-  }
+  return routeFondCli(options, handlers);
 };
