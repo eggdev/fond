@@ -453,3 +453,164 @@ describe("listPantryContents", () => {
     });
   });
 });
+
+describe("consumePantryItemByName", () => {
+  test("marks a used item out and appends a semantic consumed event without changing quantity", async () => {
+    if (!testDatabase) {
+      throw new Error("Test database was not initialized.");
+    }
+
+    const [{ householdId }] = await testDatabase.sql<
+      [{ householdId: string }]
+    >`insert into households (name) values (${"Kitchen"}) returning id as "householdId"`;
+    const db = drizzle(testDatabase.sql, { schema });
+    const created = await createPantryItem(db, {
+      householdId,
+      name: "Chicken thighs",
+      normalizedName: "chicken thighs",
+      category: "protein",
+      quantityEstimate: "2 lb",
+      confidence: 1,
+      source: "manual",
+      eventTime: new Date("2026-05-05T12:00:00.000Z"),
+      correlationId: "corr-consume-create",
+    });
+
+    const { consumePantryItemByName } =
+      await import("@repo/database/queries/consume-pantry-item-by-name");
+    const result = await consumePantryItemByName(db, {
+      householdId,
+      normalizedName: "chicken thighs",
+      reason: "used",
+      source: "cli",
+      eventTime: new Date("2026-05-06T12:00:00.000Z"),
+      correlationId: "corr-consume-used",
+      interactionId: "interaction-used",
+    });
+    const contents = await listPantryContents(db, { householdId });
+    const events = await db
+      .select({
+        eventType: schema.pantryItemEvents.eventType,
+        quantityEstimate: schema.pantryItemEvents.quantityEstimate,
+        correlationId: schema.pantryItemEvents.correlationId,
+        interactionId: schema.pantryItemEvents.interactionId,
+      })
+      .from(schema.pantryItemEvents)
+      .where(eq(schema.pantryItemEvents.itemId, created.id));
+
+    expect(result).toMatchObject({
+      consumed: true,
+      item: { id: created.id, quantityEstimate: "2 lb", removedCorrelationId: "corr-consume-used" },
+    });
+    expect(contents).toEqual([]);
+    expect(events).toEqual([
+      {
+        eventType: "pantry.item.created",
+        quantityEstimate: "2 lb",
+        correlationId: "corr-consume-create",
+        interactionId: null,
+      },
+      {
+        eventType: "pantry.item.consumed",
+        quantityEstimate: "2 lb",
+        correlationId: "corr-consume-used",
+        interactionId: "interaction-used",
+      },
+    ]);
+  });
+
+  test("uses discarded semantics and does not match already removed rows", async () => {
+    if (!testDatabase) {
+      throw new Error("Test database was not initialized.");
+    }
+
+    const households = await testDatabase.sql<
+      [{ householdId: string }, { householdId: string }]
+    >`insert into households (name) values (${"Kitchen A"}), (${"Kitchen B"}) returning id as "householdId"`;
+    const db = drizzle(testDatabase.sql, { schema });
+    await createPantryItem(db, {
+      householdId: households[0].householdId,
+      name: "Spinach",
+      normalizedName: "spinach",
+      confidence: 1,
+      source: "manual",
+      eventTime: new Date("2026-05-05T12:00:00.000Z"),
+      correlationId: "corr-discard-a-create",
+    });
+    const other = await createPantryItem(db, {
+      householdId: households[1].householdId,
+      name: "Spinach",
+      normalizedName: "spinach",
+      confidence: 1,
+      source: "manual",
+      eventTime: new Date("2026-05-05T12:00:00.000Z"),
+      correlationId: "corr-discard-b-create",
+    });
+
+    const { consumePantryItemByName } =
+      await import("@repo/database/queries/consume-pantry-item-by-name");
+    const first = await consumePantryItemByName(db, {
+      householdId: households[0].householdId,
+      normalizedName: "spinach",
+      reason: "discarded",
+      source: "cli",
+      eventTime: new Date("2026-05-06T12:00:00.000Z"),
+      correlationId: "corr-discard-a",
+    });
+    const second = await consumePantryItemByName(db, {
+      householdId: households[0].householdId,
+      normalizedName: "spinach",
+      reason: "discarded",
+      source: "cli",
+      eventTime: new Date("2026-05-06T13:00:00.000Z"),
+      correlationId: "corr-discard-a-again",
+    });
+    const householdBContents = await listPantryContents(db, {
+      householdId: households[1].householdId,
+    });
+    const discardedEvents = await db
+      .select({ eventType: schema.pantryItemEvents.eventType })
+      .from(schema.pantryItemEvents)
+      .where(eq(schema.pantryItemEvents.correlationId, "corr-discard-a"));
+
+    expect(first.consumed).toBe(true);
+    expect(second).toEqual({ consumed: false, item: null });
+    expect(householdBContents.map((item) => item.id)).toEqual([other.id]);
+    expect(discardedEvents).toEqual([{ eventType: "pantry.item.discarded" }]);
+  });
+
+  test("missing item is a harmless idempotent no-op without semantic events", async () => {
+    if (!testDatabase) {
+      throw new Error("Test database was not initialized.");
+    }
+
+    const [{ householdId }] = await testDatabase.sql<
+      [{ householdId: string }]
+    >`insert into households (name) values (${"Kitchen"}) returning id as "householdId"`;
+    const db = drizzle(testDatabase.sql, { schema });
+    const { consumeIdempotentPantryItemByName } =
+      await import("@repo/database/queries/consume-pantry-item-by-name");
+    const input = {
+      actionName: "pantry.item.consume",
+      actorId: "user-1",
+      householdId,
+      idempotencyKey: "idem-missing-consume",
+      requestFingerprint: JSON.stringify({ name: "mystery sauce", reason: "used", source: "cli" }),
+      normalizedName: "mystery sauce",
+      reason: "used" as const,
+      source: "cli",
+      eventTime: new Date("2026-05-06T12:00:00.000Z"),
+      correlationId: "corr-missing-consume",
+    };
+
+    const first = await consumeIdempotentPantryItemByName(db, input);
+    const second = await consumeIdempotentPantryItemByName(db, input);
+    const [{ eventCount }] = await testDatabase.sql<[{ eventCount: string }]>`
+      select count(*)::text as "eventCount" from pantry_item_events where household_id = ${householdId}
+    `;
+
+    expect(first).toEqual({ result: { consumed: false, item: null }, replayed: false });
+    expect(second).toEqual({ result: { consumed: false, item: null }, replayed: true });
+    expect(Number(eventCount)).toBe(0);
+  });
+});

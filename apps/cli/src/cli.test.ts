@@ -285,6 +285,81 @@ describe("fond pantry cli", () => {
     });
   });
 
+  test("fond pantry use <name> calls the semantic consume route and renders compact success", async () => {
+    const requests: Request[] = [];
+    const { exitCode, stdout, stderr } = await runCli({
+      argv: ["pantry", "use", "chicken", "thighs"],
+      env: {
+        FOND_API_BASE_URL: "http://127.0.0.1:4317",
+      },
+      fetchImpl: async (request) => {
+        requests.push(request instanceof Request ? request : new Request(request));
+        return createJsonResponse({
+          consumed: true,
+          item: { id: "item-chicken", name: "chicken thighs" },
+          provenance: { actionName: "pantry.item.consume" },
+        });
+      },
+    });
+
+    expect(exitCode).toBe(0);
+    expect(stderr).toEqual([]);
+    expect(stdout).toEqual(["Used chicken thighs from pantry. (id: item-chicken)"]);
+    expect(requests).toHaveLength(1);
+    expect(requests[0].method).toBe("POST");
+    expect(requests[0].url).toBe("http://127.0.0.1:4317/pantry/items/consume");
+    expect(requests[0].headers.get("content-type")).toBe("application/json");
+    expect(requests[0].headers.get("x-idempotency-key")).toMatch(/^cli-pantry-use-/);
+    expect(await requests[0].json()).toEqual({
+      name: "chicken thighs",
+      reason: "used",
+      source: "cli",
+    });
+  });
+
+  test("fond pantry discard <name> calls the semantic consume route with discarded reason", async () => {
+    const requests: Request[] = [];
+    const { exitCode, stdout, stderr } = await runCli({
+      argv: ["pantry", "discard", "spinach"],
+      fetchImpl: async (request) => {
+        requests.push(request instanceof Request ? request : new Request(request));
+        return createJsonResponse({
+          consumed: true,
+          item: { id: "item-spinach", name: "spinach" },
+          provenance: { actionName: "pantry.item.consume" },
+        });
+      },
+    });
+
+    expect(exitCode).toBe(0);
+    expect(stderr).toEqual([]);
+    expect(stdout).toEqual(["Discarded spinach from pantry. (id: item-spinach)"]);
+    expect(requests).toHaveLength(1);
+    expect(requests[0].url).toBe("http://127.0.0.1:3000/pantry/items/consume");
+    expect(requests[0].headers.get("x-idempotency-key")).toMatch(/^cli-pantry-discard-/);
+    expect(await requests[0].json()).toEqual({
+      name: "spinach",
+      reason: "discarded",
+      source: "cli",
+    });
+  });
+
+  test("fond pantry use renders a clear not-found state", async () => {
+    const { exitCode, stdout, stderr } = await runCli({
+      argv: ["pantry", "use", "spinach"],
+      fetchImpl: async () =>
+        createJsonResponse({
+          consumed: false,
+          item: null,
+          provenance: { actionName: "pantry.item.consume" },
+        }),
+    });
+
+    expect(exitCode).toBe(0);
+    expect(stderr).toEqual([]);
+    expect(stdout).toEqual(["spinach was not in pantry."]);
+  });
+
   test("fond pantry remove renders a clear not-found state", async () => {
     const { exitCode, stdout, stderr } = await runCli({
       argv: ["pantry", "remove", "Eggs"],
@@ -371,6 +446,8 @@ describe("fond pantry cli", () => {
     expect(help).toContain("--purchased <YYYY-MM-DD>");
     expect(help).toContain("--quantity <quantity>");
     expect(help).toContain("fond pantry list");
+    expect(help).toContain("fond pantry use <name>");
+    expect(help).toContain("fond pantry discard <name>");
     expect(help).toContain("fond pantry remove <name>");
     expect(help).not.toContain("tonight");
     expect(help).not.toContain("recipe");

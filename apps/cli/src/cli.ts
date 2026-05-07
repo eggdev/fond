@@ -26,6 +26,14 @@ interface PantryCreateResponse {
   };
 }
 
+interface PantryConsumeResponse {
+  readonly consumed?: boolean;
+  readonly item?: {
+    readonly id?: string;
+    readonly name?: string;
+  } | null;
+}
+
 interface PantryRemoveResponse {
   readonly removed?: boolean;
   readonly item?: {
@@ -96,6 +104,8 @@ const helpLines = [
   "    --category <category>  Set a freshness category, e.g. produce.leafy",
   "    --purchased <YYYY-MM-DD> Set the purchase date used for freshness",
   "    --quantity <quantity>  Set the pantry quantity label",
+  "  fond pantry use <name>   Mark a whole pantry item as used",
+  "  fond pantry discard <name> Mark a whole pantry item as discarded",
   "  fond pantry remove <name> Remove a pantry item",
   "",
   "Config:",
@@ -142,6 +152,9 @@ const requestJson = async <T>(request: Request, fetchImpl: FetchLike) => {
 const createAddIdempotencyKey = () => `cli-pantry-add-${crypto.randomUUID()}`;
 
 const createRemoveIdempotencyKey = () => `cli-pantry-remove-${crypto.randomUUID()}`;
+
+const createConsumeIdempotencyKey = (reason: "used" | "discarded") =>
+  `cli-pantry-${reason === "used" ? "use" : "discard"}-${crypto.randomUUID()}`;
 
 const parseDateFlag = (dateText: string): string => {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(dateText)) {
@@ -259,6 +272,40 @@ const addPantryItem = async (args: PantryAddArgs, options: RunFondCliOptions) =>
   const suffix = response.item?.id ? ` (id: ${response.item.id})` : "";
 
   options.stdout(`Added ${itemName} to pantry.${suffix}`);
+};
+
+const consumePantryItem = async (
+  name: string,
+  reason: "used" | "discarded",
+  options: RunFondCliOptions,
+) => {
+  const body = JSON.stringify({
+    name,
+    reason,
+    source: "cli",
+  });
+  const response = await requestJson<PantryConsumeResponse>(
+    new Request(`${apiBaseUrlFromEnv(options.env)}/pantry/items/consume`, {
+      body,
+      headers: {
+        "content-type": "application/json",
+        "x-idempotency-key": createConsumeIdempotencyKey(reason),
+      },
+      method: "POST",
+    }),
+    options.fetch,
+  );
+
+  if (response.consumed === false || response.item === null) {
+    options.stdout(`${name} was not in pantry.`);
+    return;
+  }
+
+  const itemName = response.item?.name ?? name;
+  const suffix = response.item?.id ? ` (id: ${response.item.id})` : "";
+  const verb = reason === "used" ? "Used" : "Discarded";
+
+  options.stdout(`${verb} ${itemName} from pantry.${suffix}`);
 };
 
 const removePantryItem = async (name: string, options: RunFondCliOptions) => {
@@ -394,6 +441,12 @@ export const runFondCli = async (options: RunFondCliOptions) => {
 
     if (subcommand === "add") {
       await addPantryItem(parsePantryAddArgs(rest), options);
+      return 0;
+    }
+
+    if (subcommand === "use" || subcommand === "discard") {
+      const name = rest.join(" ");
+      await consumePantryItem(name, subcommand === "use" ? "used" : "discarded", options);
       return 0;
     }
 
