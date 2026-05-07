@@ -138,6 +138,147 @@ interface PantryCookingHandoffResponse {
   readonly packet?: PantryCookingHandoffPacket;
 }
 
+interface PantryCookingReadinessResponse {
+  readonly readinessClass?: "ready_to_cook" | "support_only_ready" | "inspect_first" | "empty";
+  readonly handoffResultClass?: "ready" | "support_only" | "no_safe_candidates" | "empty";
+  readonly safeCount?: number;
+  readonly checkFirstCount?: number;
+  readonly anchorName?: string | null;
+  readonly companionNames?: readonly string[];
+  readonly checkFirstNames?: readonly string[];
+  readonly summary?: string;
+  readonly detailRoute?: string;
+  readonly sourceActionName?: "pantry.cooking.handoff";
+}
+
+interface PantryCookingInspectionResponse {
+  readonly inspectionClass?:
+    | "no_inspection_needed"
+    | "inspection_recommended"
+    | "inspection_required"
+    | "empty";
+  readonly readinessClass?: "ready_to_cook" | "support_only_ready" | "inspect_first" | "empty";
+  readonly handoffResultClass?: "ready" | "support_only" | "no_safe_candidates" | "empty";
+  readonly safeCount?: number;
+  readonly checkFirstCount?: number;
+  readonly safeHandoff?: {
+    readonly anchorName?: string | null;
+    readonly companionNames?: readonly string[];
+  };
+  readonly inspectionItems?: readonly {
+    readonly name?: string;
+    readonly position?: number;
+    readonly instruction?: string;
+  }[];
+  readonly checklist?: readonly string[];
+  readonly summary?: string;
+  readonly readinessRoute?: string;
+  readonly detailRoute?: string;
+  readonly sourceActionName?: "pantry.cooking.readiness";
+}
+
+interface PantryCookingStatusResponse {
+  readonly statusClass?: "ready" | "ready_with_inspection" | "blocked_by_inspection" | "empty";
+  readonly inspectionClass?: PantryCookingInspectionResponse["inspectionClass"];
+  readonly readinessClass?: PantryCookingReadinessResponse["readinessClass"];
+  readonly handoffResultClass?: PantryCookingReadinessResponse["handoffResultClass"];
+  readonly safeCount?: number;
+  readonly inspectionCount?: number;
+  readonly safeHandoff?: PantryCookingInspectionResponse["safeHandoff"];
+  readonly inspectionPreview?: readonly string[];
+  readonly statusLines?: readonly string[];
+  readonly nextReadOnlyRoutes?: readonly string[];
+  readonly nextReadOnlyCommands?: readonly string[];
+  readonly summary?: string;
+  readonly sourceActionName?: "pantry.cooking.inspection";
+}
+
+interface PantryCookingStatusExplanationResponse {
+  readonly statusClass?: PantryCookingStatusResponse["statusClass"];
+  readonly inspectionClass?: PantryCookingInspectionResponse["inspectionClass"];
+  readonly readinessClass?: PantryCookingReadinessResponse["readinessClass"];
+  readonly handoffResultClass?: PantryCookingReadinessResponse["handoffResultClass"];
+  readonly safeHandoff?: PantryCookingInspectionResponse["safeHandoff"];
+  readonly inspectionPreview?: readonly string[];
+  readonly nextReadOnlyCommands?: readonly string[];
+  readonly whyLines?: readonly string[];
+  readonly decisionFactors?: readonly string[];
+  readonly summary?: string;
+  readonly statusRoute?: "/pantry/cookable/status";
+  readonly sourceActionName?: "pantry.cooking.status";
+}
+
+interface PantryCookingNextResponse {
+  readonly statusClass?: PantryCookingStatusResponse["statusClass"];
+  readonly inspectionClass?: PantryCookingInspectionResponse["inspectionClass"];
+  readonly readinessClass?: PantryCookingReadinessResponse["readinessClass"];
+  readonly safeHandoff?: PantryCookingInspectionResponse["safeHandoff"];
+  readonly inspectionPreview?: readonly string[];
+  readonly availableReadOnlyCommands?: readonly string[];
+  readonly nextStepClass?:
+    | "open_handoff"
+    | "inspect_first"
+    | "explain_status"
+    | "no_read_only_step";
+  readonly nextCommand?: string | null;
+  readonly nextRoute?: string | null;
+  readonly whyNext?: readonly string[];
+  readonly deferredBecause?: readonly string[];
+  readonly sourceActionName?: "pantry.cooking.status.explain";
+  readonly statusRoute?: "/pantry/cookable/status";
+  readonly explanationRoute?: "/pantry/cookable/status/explain";
+}
+
+interface PantryCookingGuideResponse {
+  readonly statusClass?: PantryCookingStatusResponse["statusClass"];
+  readonly inspectionClass?: PantryCookingInspectionResponse["inspectionClass"];
+  readonly readinessClass?: PantryCookingReadinessResponse["readinessClass"];
+  readonly safeHandoff?: PantryCookingInspectionResponse["safeHandoff"];
+  readonly inspectionPreview?: readonly string[];
+  readonly availableReadOnlyCommands?: readonly string[];
+  readonly nextStepClass?:
+    | "open_handoff"
+    | "inspect_first"
+    | "explain_status"
+    | "no_read_only_step";
+  readonly nextCommand?: string | null;
+  readonly nextRoute?: string | null;
+  readonly guideLines?: readonly string[];
+  readonly guideSections?: readonly {
+    readonly id?: string;
+    readonly title?: string;
+    readonly lines?: readonly string[];
+  }[];
+  readonly deferredBecause?: readonly string[];
+  readonly sourceActionName?: "pantry.cooking.next";
+  readonly nextRouteSource?: "/pantry/cookable/status/next";
+  readonly statusRoute?: "/pantry/cookable/status";
+  readonly explanationRoute?: "/pantry/cookable/status/explain";
+}
+
+interface PantryCookingEntryResponse {
+  readonly entryState?: "ready" | "inspect_first" | "support_only" | "empty";
+  readonly headline?: string;
+  readonly primaryCommand?: string | null;
+  readonly primaryRoute?: string | null;
+  readonly guideCommand?: string;
+  readonly guideRoute?: "/pantry/cookable/status/guide";
+  readonly statusClass?: PantryCookingStatusResponse["statusClass"];
+  readonly inspectionClass?: PantryCookingInspectionResponse["inspectionClass"];
+  readonly readinessClass?: PantryCookingReadinessResponse["readinessClass"];
+  readonly safeHandoff?: PantryCookingInspectionResponse["safeHandoff"];
+  readonly inspectionPreview?: readonly string[];
+  readonly availableReadOnlyCommands?: readonly string[];
+  readonly nextStepClass?:
+    | "open_handoff"
+    | "inspect_first"
+    | "explain_status"
+    | "no_read_only_step";
+  readonly entryLines?: readonly string[];
+  readonly deferredBecause?: readonly string[];
+  readonly sourceActionName?: "pantry.cooking.guide";
+}
+
 interface PantryCookableExplainResponse {
   readonly item?: {
     readonly id?: string;
@@ -190,11 +331,19 @@ const helpLines = [
   "    --stale                Show items with stale pantry evidence",
   "    --category <category>  Filter listed items by category",
   "    --query <text>         Filter listed items by name text",
+  "  fond pantry cook         Show quick read-only pantry cooking entry",
   "  fond pantry cookable     Show safe pantry items to cook around",
   "  fond pantry cookable brief Show safe focus/support/check-first cooking prep",
   "  fond pantry cookable seed Show one safe pantry anchor with companions",
   "  fond pantry cookable seed why Explain why the pantry seed was selected",
   "  fond pantry cookable handoff Show pantry-to-cooking handoff packet",
+  "  fond pantry cookable ready Show pantry cooking readiness status",
+  "  fond pantry cookable ready inspect Show pantry cooking inspection checklist",
+  "  fond pantry cookable status Show read-only pantry cooking status card",
+  "  fond pantry cookable status why Explain the read-only pantry cooking status",
+  "  fond pantry cookable status next Show the single next read-only pantry cooking detail",
+  "  fond pantry cookable status guide Show a compact read-only pantry cooking guide card",
+  "  fond pantry cookable status entry Show the compact pantry cooking entry card",
   "  fond pantry cookable why <name> Explain why an item is cookable or check-first",
   "    --limit <n>            Limit safe cookable candidates",
   "    --include-risky        Include unknown-freshness check-first items",
@@ -653,6 +802,193 @@ const renderPantryCookingHandoff = (response: PantryCookingHandoffResponse, stdo
   stdout("No recipe generated; use this as a pantry-to-cooking handoff packet only.");
 };
 
+const readinessLabel = (readinessClass: PantryCookingReadinessResponse["readinessClass"]) =>
+  readinessClass === "ready_to_cook"
+    ? "ready"
+    : readinessClass === "support_only_ready"
+      ? "support only"
+      : readinessClass === "inspect_first"
+        ? "inspect first"
+        : "empty";
+
+const inspectionLabel = (inspectionClass: PantryCookingInspectionResponse["inspectionClass"]) =>
+  inspectionClass === "no_inspection_needed"
+    ? "none needed"
+    : inspectionClass === "inspection_recommended"
+      ? "recommended"
+      : inspectionClass === "inspection_required"
+        ? "required"
+        : "empty";
+
+const renderPantryCookingReadiness = (
+  response: PantryCookingReadinessResponse,
+  args: PantryCookableArgs,
+  stdout: LineWriter,
+) => {
+  stdout(`Readiness: ${readinessLabel(response.readinessClass)}`);
+
+  const safeNames = [response.anchorName, ...(response.companionNames ?? [])].filter(
+    (name): name is string => Boolean(name),
+  );
+  if (safeNames.length > 0) {
+    stdout(`Safe handoff: ${safeNames.join(" + ")}`);
+  }
+
+  const checkFirstNames = response.checkFirstNames ?? [];
+  if (checkFirstNames.length > 0) {
+    stdout(`Check first: ${checkFirstNames.join(", ")}`);
+  }
+
+  if (response.summary) {
+    stdout(response.summary);
+  }
+
+  const detailParts = ["fond pantry cookable handoff"];
+  if (args.limit !== undefined) {
+    detailParts.push("--limit", String(args.limit));
+  }
+  if (args.includeRisky === true) {
+    detailParts.push("--include-risky");
+  }
+  stdout(`Detail: ${detailParts.join(" ")}`);
+  stdout("No recipe generated.");
+};
+
+const renderPantryCookingInspection = (
+  response: PantryCookingInspectionResponse,
+  args: PantryCookableArgs,
+  stdout: LineWriter,
+) => {
+  stdout(`Inspection: ${inspectionLabel(response.inspectionClass)}`);
+
+  const safeNames = [
+    response.safeHandoff?.anchorName,
+    ...(response.safeHandoff?.companionNames ?? []),
+  ].filter((name): name is string => Boolean(name));
+  if (safeNames.length > 0) {
+    stdout(`Safe handoff: ${safeNames.join(" + ")}`);
+  }
+
+  const checklist = response.checklist ?? [];
+  if (checklist.length > 0) {
+    stdout("Check first:");
+    for (const line of checklist) {
+      stdout(line);
+    }
+  }
+
+  if (response.summary) {
+    stdout(response.summary);
+  }
+
+  const detailParts = ["fond pantry cookable handoff"];
+  if (args.limit !== undefined) {
+    detailParts.push("--limit", String(args.limit));
+  }
+  if (args.includeRisky === true) {
+    detailParts.push("--include-risky");
+  }
+  stdout(`Detail: ${detailParts.join(" ")}`);
+  stdout("No recipe generated.");
+};
+
+const renderPantryCookingStatus = (response: PantryCookingStatusResponse, stdout: LineWriter) => {
+  const statusLines = response.statusLines ?? [];
+  if (statusLines.length > 0) {
+    for (const line of statusLines) {
+      stdout(line);
+    }
+    return;
+  }
+
+  if (response.summary) {
+    stdout(response.summary);
+  }
+  stdout("No recipe generated.");
+};
+
+const statusExplainLabel = (statusClass: PantryCookingStatusExplanationResponse["statusClass"]) =>
+  (statusClass ?? "empty").replace(/_/g, " ");
+
+const renderPantryCookingStatusExplanation = (
+  response: PantryCookingStatusExplanationResponse,
+  stdout: LineWriter,
+) => {
+  stdout(`Why status: ${statusExplainLabel(response.statusClass)}`);
+  const whyLines = response.whyLines ?? [];
+  if (whyLines.length > 0) {
+    for (const line of whyLines) {
+      stdout(line);
+    }
+    return;
+  }
+
+  if (response.summary) {
+    stdout(response.summary);
+  }
+  stdout("No recipe generated.");
+};
+
+const renderPantryCookingNext = (response: PantryCookingNextResponse, stdout: LineWriter) => {
+  if (response.nextCommand) {
+    stdout(`Next read-only step: ${response.nextCommand}`);
+  } else {
+    stdout("Next read-only step: none");
+  }
+
+  const whyNext = response.whyNext ?? [];
+  if (whyNext[0]) {
+    stdout(`Why: ${whyNext[0]}`);
+  }
+
+  const commands = response.availableReadOnlyCommands ?? [];
+  if (commands.length > 0) {
+    stdout(`Available read-only details: ${commands.join("; ")}`);
+  }
+
+  const disclaimer = whyNext.find((line) => line.toLowerCase().includes("no recipe generated"));
+  stdout(disclaimer ?? "No recipe generated; no pantry mutation queued.");
+};
+
+const renderPantryCookingGuide = (response: PantryCookingGuideResponse, stdout: LineWriter) => {
+  const guideLines = response.guideLines ?? [];
+  if (guideLines.length > 0) {
+    for (const line of guideLines) {
+      stdout(line);
+    }
+    return;
+  }
+
+  stdout(`Pantry cooking status: ${response.statusClass ?? "empty"}`);
+  if (response.nextCommand) {
+    stdout(`Next read-only step: ${response.nextCommand}`);
+  } else {
+    stdout("Next read-only step: none");
+  }
+  stdout("No recipe generated; no groceries suggested; no pantry mutation queued.");
+};
+
+const renderPantryCookingEntry = (response: PantryCookingEntryResponse, stdout: LineWriter) => {
+  const entryLines = response.entryLines ?? [];
+  if (entryLines.length > 0) {
+    for (const line of entryLines) {
+      stdout(line);
+    }
+    return;
+  }
+
+  stdout(
+    response.headline ?? "Pantry entry: no active pantry items available for cooking guidance.",
+  );
+  if (response.primaryCommand) {
+    stdout(`Primary read-only command: ${response.primaryCommand}`);
+  }
+  if (response.guideCommand) {
+    stdout(`Guide: ${response.guideCommand}`);
+  }
+  stdout("No recipe generated; no groceries suggested; no pantry mutation queued.");
+};
+
 const renderSeedExplainReason = (reason: PantrySeedExplainReason) => {
   const item = reason.item ?? {};
   const label = item.name ?? "Unnamed item";
@@ -849,6 +1185,97 @@ const getPantryCookingHandoff = async (args: PantryCookableArgs, options: RunFon
   renderPantryCookingHandoff(response, options.stdout);
 };
 
+const getPantryCookingReadiness = async (args: PantryCookableArgs, options: RunFondCliOptions) => {
+  const url = new URL(`${apiBaseUrlFromEnv(options.env)}/pantry/cookable/readiness`);
+  appendCookableSearchParams(url, args);
+  const response = await requestJson<PantryCookingReadinessResponse>(
+    new Request(url.toString(), {
+      method: "GET",
+    }),
+    options.fetch,
+  );
+
+  renderPantryCookingReadiness(response, args, options.stdout);
+};
+
+const getPantryCookingInspection = async (args: PantryCookableArgs, options: RunFondCliOptions) => {
+  const url = new URL(`${apiBaseUrlFromEnv(options.env)}/pantry/cookable/readiness/inspection`);
+  appendCookableSearchParams(url, args);
+  const response = await requestJson<PantryCookingInspectionResponse>(
+    new Request(url.toString(), {
+      method: "GET",
+    }),
+    options.fetch,
+  );
+
+  renderPantryCookingInspection(response, args, options.stdout);
+};
+
+const getPantryCookingStatus = async (args: PantryCookableArgs, options: RunFondCliOptions) => {
+  const url = new URL(`${apiBaseUrlFromEnv(options.env)}/pantry/cookable/status`);
+  appendCookableSearchParams(url, args);
+  const response = await requestJson<PantryCookingStatusResponse>(
+    new Request(url.toString(), {
+      method: "GET",
+    }),
+    options.fetch,
+  );
+
+  renderPantryCookingStatus(response, options.stdout);
+};
+
+const explainPantryCookingStatus = async (args: PantryCookableArgs, options: RunFondCliOptions) => {
+  const url = new URL(`${apiBaseUrlFromEnv(options.env)}/pantry/cookable/status/explain`);
+  appendCookableSearchParams(url, args);
+  const response = await requestJson<PantryCookingStatusExplanationResponse>(
+    new Request(url.toString(), {
+      method: "GET",
+    }),
+    options.fetch,
+  );
+
+  renderPantryCookingStatusExplanation(response, options.stdout);
+};
+
+const getPantryCookingNext = async (args: PantryCookableArgs, options: RunFondCliOptions) => {
+  const url = new URL(`${apiBaseUrlFromEnv(options.env)}/pantry/cookable/status/next`);
+  appendCookableSearchParams(url, args);
+  const response = await requestJson<PantryCookingNextResponse>(
+    new Request(url.toString(), {
+      method: "GET",
+    }),
+    options.fetch,
+  );
+
+  renderPantryCookingNext(response, options.stdout);
+};
+
+const getPantryCookingGuide = async (args: PantryCookableArgs, options: RunFondCliOptions) => {
+  const url = new URL(`${apiBaseUrlFromEnv(options.env)}/pantry/cookable/status/guide`);
+  appendCookableSearchParams(url, args);
+  const response = await requestJson<PantryCookingGuideResponse>(
+    new Request(url.toString(), {
+      method: "GET",
+    }),
+    options.fetch,
+  );
+
+  renderPantryCookingGuide(response, options.stdout);
+};
+
+const getPantryCookingEntry = async (args: PantryCookableArgs, options: RunFondCliOptions) => {
+  const url = new URL(`${apiBaseUrlFromEnv(options.env)}/pantry/cookable/status/entry`);
+  appendCookableSearchParams(url, args);
+  const response = await requestJson<PantryCookingEntryResponse>(
+    new Request(url.toString(), {
+      method: "GET",
+    }),
+    options.fetch,
+  );
+
+  renderPantryCookingEntry(response, options.stdout);
+};
+
 const explainPantryCookable = async (name: string, options: RunFondCliOptions) => {
   if (!name.trim()) {
     throw new Error("fond pantry cookable why requires a name.");
@@ -892,6 +1319,11 @@ export const runFondCli = async (options: RunFondCliOptions) => {
       return 0;
     }
 
+    if (subcommand === "cook") {
+      await getPantryCookingEntry(parsePantryCookableArgs(rest), options);
+      return 0;
+    }
+
     if (subcommand === "cookable") {
       if (rest[0] === "why") {
         await explainPantryCookable(rest.slice(1).join(" "), options);
@@ -899,6 +1331,24 @@ export const runFondCli = async (options: RunFondCliOptions) => {
         await listPantryCookableBrief(parsePantryCookableArgs(rest.slice(1)), options);
       } else if (rest[0] === "handoff") {
         await getPantryCookingHandoff(parsePantryCookableArgs(rest.slice(1)), options);
+      } else if (rest[0] === "ready") {
+        if (rest[1] === "inspect") {
+          await getPantryCookingInspection(parsePantryCookableArgs(rest.slice(2)), options);
+        } else {
+          await getPantryCookingReadiness(parsePantryCookableArgs(rest.slice(1)), options);
+        }
+      } else if (rest[0] === "status") {
+        if (rest[1] === "why") {
+          await explainPantryCookingStatus(parsePantryCookableArgs(rest.slice(2)), options);
+        } else if (rest[1] === "next") {
+          await getPantryCookingNext(parsePantryCookableArgs(rest.slice(2)), options);
+        } else if (rest[1] === "guide") {
+          await getPantryCookingGuide(parsePantryCookableArgs(rest.slice(2)), options);
+        } else if (rest[1] === "entry") {
+          await getPantryCookingEntry(parsePantryCookableArgs(rest.slice(2)), options);
+        } else {
+          await getPantryCookingStatus(parsePantryCookableArgs(rest.slice(1)), options);
+        }
       } else if (rest[0] === "seed") {
         if (rest[1] === "why") {
           await explainPantryCookableSeed(parsePantryCookableArgs(rest.slice(2)), options);

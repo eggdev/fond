@@ -361,6 +361,231 @@ describe("fond pantry cli", () => {
     expect(riskyOnly.stdout.join("\n").toLowerCase()).not.toContain("grocery");
   });
 
+  test("fond pantry cookable ready calls the readiness API route and renders compact recipe-free status", async () => {
+    const requests: Request[] = [];
+    const { exitCode, stdout, stderr } = await runCli({
+      argv: ["pantry", "cookable", "ready", "--limit", "3", "--include-risky"],
+      env: {
+        FOND_API_BASE_URL: "http://127.0.0.1:4317",
+      },
+      fetchImpl: async (request) => {
+        requests.push(request instanceof Request ? request : new Request(request));
+        return createJsonResponse({
+          readinessClass: "ready_to_cook",
+          handoffResultClass: "ready",
+          safeCount: 2,
+          checkFirstCount: 1,
+          anchorName: "Salmon",
+          companionNames: ["Rice"],
+          checkFirstNames: ["Spinach"],
+          summary: "Ready: Salmon with Rice; check first: Spinach. No recipe generated.",
+          detailRoute: "/pantry/cookable/handoff",
+          sourceActionName: "pantry.cooking.handoff",
+          provenance: {
+            actionName: "pantry.cooking.readiness",
+            sourceActionName: "pantry.cooking.handoff",
+          },
+        });
+      },
+    });
+
+    expect(exitCode).toBe(0);
+    expect(stderr).toEqual([]);
+    expect(stdout).toEqual([
+      "Readiness: ready",
+      "Safe handoff: Salmon + Rice",
+      "Check first: Spinach",
+      "Ready: Salmon with Rice; check first: Spinach. No recipe generated.",
+      "Detail: fond pantry cookable handoff --limit 3 --include-risky",
+      "No recipe generated.",
+    ]);
+    expect(requests).toHaveLength(1);
+    expect(requests[0].method).toBe("GET");
+    expect(requests[0].url).toBe(
+      "http://127.0.0.1:4317/pantry/cookable/readiness?limit=3&includeRisky=true",
+    );
+    const output = stdout.join("\n").toLowerCase();
+    expect(output).not.toContain("grocery");
+    expect(output).not.toContain("shopping");
+    expect(output).not.toContain("calories");
+    expect(output).not.toContain("meal plan");
+  });
+
+  test("fond pantry cookable ready inspect calls the inspection API route and renders compact checklist", async () => {
+    const requests: Request[] = [];
+    const { exitCode, stdout, stderr } = await runCli({
+      argv: ["pantry", "cookable", "ready", "inspect", "--limit", "3", "--include-risky"],
+      env: {
+        FOND_API_BASE_URL: "http://127.0.0.1:4317",
+      },
+      fetchImpl: async (request) => {
+        requests.push(request instanceof Request ? request : new Request(request));
+        return createJsonResponse({
+          inspectionClass: "inspection_recommended",
+          readinessClass: "ready_to_cook",
+          handoffResultClass: "ready",
+          safeCount: 2,
+          checkFirstCount: 1,
+          safeHandoff: { anchorName: "Salmon", companionNames: ["Rice"] },
+          inspectionItems: [
+            {
+              name: "Spinach",
+              position: 1,
+              instruction: "Inspect pantry evidence before cooking with this item.",
+            },
+          ],
+          checklist: ["1. Spinach — inspect pantry evidence before cooking with this item"],
+          summary:
+            "Inspect 1 pantry item before cooking: Spinach. Safe handoff still available: Salmon with Rice. No recipe generated.",
+          readinessRoute: "/pantry/cookable/readiness",
+          detailRoute: "/pantry/cookable/handoff",
+          sourceActionName: "pantry.cooking.readiness",
+          provenance: {
+            actionName: "pantry.cooking.inspection",
+            sourceActionName: "pantry.cooking.readiness",
+          },
+        });
+      },
+    });
+
+    expect(exitCode).toBe(0);
+    expect(stderr).toEqual([]);
+    expect(stdout).toEqual([
+      "Inspection: recommended",
+      "Safe handoff: Salmon + Rice",
+      "Check first:",
+      "1. Spinach — inspect pantry evidence before cooking with this item",
+      "Inspect 1 pantry item before cooking: Spinach. Safe handoff still available: Salmon with Rice. No recipe generated.",
+      "Detail: fond pantry cookable handoff --limit 3 --include-risky",
+      "No recipe generated.",
+    ]);
+    expect(requests).toHaveLength(1);
+    expect(requests[0].method).toBe("GET");
+    expect(requests[0].url).toBe(
+      "http://127.0.0.1:4317/pantry/cookable/readiness/inspection?limit=3&includeRisky=true",
+    );
+    const output = stdout.join("\n").toLowerCase();
+    expect(output).not.toContain("grocery");
+    expect(output).not.toContain("shopping");
+    expect(output).not.toContain("calories");
+    expect(output).not.toContain("meal plan");
+    expect(output).not.toContain("cooking session");
+  });
+
+  test("fond pantry cookable status calls the status API route and renders read-only status card", async () => {
+    const requests: Request[] = [];
+    const { exitCode, stdout, stderr } = await runCli({
+      argv: ["pantry", "cookable", "status", "--limit", "3", "--include-risky"],
+      env: {
+        FOND_API_BASE_URL: "http://127.0.0.1:4317",
+      },
+      fetchImpl: async (request) => {
+        requests.push(request instanceof Request ? request : new Request(request));
+        return createJsonResponse({
+          statusClass: "ready_with_inspection",
+          inspectionClass: "inspection_recommended",
+          readinessClass: "ready_to_cook",
+          handoffResultClass: "ready",
+          safeCount: 2,
+          inspectionCount: 1,
+          safeHandoff: { anchorName: "Salmon", companionNames: ["Rice"] },
+          inspectionPreview: ["Spinach"],
+          statusLines: [
+            "Status: ready with inspection",
+            "Safe handoff: Salmon + Rice",
+            "Inspect first: Spinach",
+            "Next read-only detail: fond pantry cookable ready inspect --limit 3 --include-risky",
+            "No recipe generated.",
+          ],
+          nextReadOnlyCommands: [
+            "fond pantry cookable ready inspect --limit 3 --include-risky",
+            "fond pantry cookable handoff --limit 3 --include-risky",
+          ],
+          summary:
+            "Ready with inspection: Salmon with Rice is available, but inspect Spinach first. No recipe generated.",
+          sourceActionName: "pantry.cooking.inspection",
+        });
+      },
+    });
+
+    expect(exitCode).toBe(0);
+    expect(stderr).toEqual([]);
+    expect(stdout).toEqual([
+      "Status: ready with inspection",
+      "Safe handoff: Salmon + Rice",
+      "Inspect first: Spinach",
+      "Next read-only detail: fond pantry cookable ready inspect --limit 3 --include-risky",
+      "No recipe generated.",
+    ]);
+    expect(requests).toHaveLength(1);
+    expect(requests[0].method).toBe("GET");
+    expect(requests[0].url).toBe(
+      "http://127.0.0.1:4317/pantry/cookable/status?limit=3&includeRisky=true",
+    );
+    expect(requests[0].headers.get("x-idempotency-key")).toBeNull();
+  });
+
+  test("fond pantry cookable status why calls the status explanation API route and renders deterministic rationale", async () => {
+    const requests: Request[] = [];
+    const { exitCode, stdout, stderr } = await runCli({
+      argv: ["pantry", "cookable", "status", "why", "--limit", "3", "--include-risky"],
+      env: {
+        FOND_API_BASE_URL: "http://127.0.0.1:4317",
+      },
+      fetchImpl: async (request) => {
+        requests.push(request instanceof Request ? request : new Request(request));
+        return createJsonResponse({
+          statusClass: "ready_with_inspection",
+          inspectionClass: "inspection_recommended",
+          readinessClass: "ready_to_cook",
+          handoffResultClass: "ready",
+          safeHandoff: { anchorName: "Salmon", companionNames: ["Rice"] },
+          inspectionPreview: ["Spinach"],
+          nextReadOnlyCommands: [
+            "fond pantry cookable ready inspect --limit 3 --include-risky",
+            "fond pantry cookable handoff --limit 3 --include-risky",
+          ],
+          whyLines: [
+            "Safe handoff exists: Salmon + Rice.",
+            "Inspection recommended before using: Spinach.",
+            "Next read-only detail: fond pantry cookable ready inspect --limit 3 --include-risky.",
+            "No recipe generated.",
+          ],
+          decisionFactors: [
+            "safe_handoff_available",
+            "inspection_recommended",
+            "recipe_generation_deferred",
+          ],
+          summary:
+            "Ready with inspection because Salmon with Rice is safe, but Spinach needs pantry inspection first. No recipe generated.",
+          statusRoute: "/pantry/cookable/status",
+          sourceActionName: "pantry.cooking.status",
+        });
+      },
+    });
+
+    expect(exitCode).toBe(0);
+    expect(stderr).toEqual([]);
+    expect(stdout).toEqual([
+      "Why status: ready with inspection",
+      "Safe handoff exists: Salmon + Rice.",
+      "Inspection recommended before using: Spinach.",
+      "Next read-only detail: fond pantry cookable ready inspect --limit 3 --include-risky.",
+      "No recipe generated.",
+    ]);
+    expect(requests).toHaveLength(1);
+    expect(requests[0].method).toBe("GET");
+    expect(requests[0].url).toBe(
+      "http://127.0.0.1:4317/pantry/cookable/status/explain?limit=3&includeRisky=true",
+    );
+    expect(requests[0].headers.get("x-idempotency-key")).toBeNull();
+    const output = stdout.join("\n").toLowerCase();
+    expect(output).not.toContain("grocery");
+    expect(output).not.toContain("shopping");
+    expect(output).not.toContain("calorie");
+    expect(output).not.toContain("cooking session");
+  });
+
   test("fond pantry cookable handoff calls the handoff API route and renders a recipe-free packet", async () => {
     const requests: Request[] = [];
     const { exitCode, stdout, stderr } = await runCli({
@@ -926,6 +1151,409 @@ describe("fond pantry cli", () => {
     expect(stderr).toEqual([
       "API error input/pantry.item.invalid_name: Invalid pantry item. Name must not be empty.",
     ]);
+  });
+
+  test("fond pantry cookable status guide calls the guide API route and renders compact read-only guide lines", async () => {
+    const requests: Request[] = [];
+    const { exitCode, stdout, stderr } = await runCli({
+      argv: ["pantry", "cookable", "status", "guide", "--limit", "3", "--include-risky"],
+      env: {
+        FOND_API_BASE_URL: "http://127.0.0.1:4317",
+      },
+      fetchImpl: async (request) => {
+        requests.push(request instanceof Request ? request : new Request(request));
+        return createJsonResponse({
+          statusClass: "ready_with_inspection",
+          inspectionClass: "inspection_recommended",
+          readinessClass: "ready_to_cook",
+          safeHandoff: { anchorName: "Salmon", companionNames: ["Rice"] },
+          inspectionPreview: ["Spinach"],
+          availableReadOnlyCommands: [
+            "fond pantry cookable ready inspect --limit 3 --include-risky",
+            "fond pantry cookable handoff --limit 3 --include-risky",
+          ],
+          nextStepClass: "inspect_first",
+          nextCommand: "fond pantry cookable ready inspect --limit 3 --include-risky",
+          nextRoute: "/pantry/cookable/readiness/inspection?limit=3&includeRisky=true",
+          guideLines: [
+            "Pantry cooking status: ready_with_inspection",
+            "Safe handoff: Salmon + Rice",
+            "Inspect first: Spinach",
+            "Next read-only step: fond pantry cookable ready inspect --limit 3 --include-risky",
+            "Available read-only details: fond pantry cookable ready inspect --limit 3 --include-risky; fond pantry cookable handoff --limit 3 --include-risky",
+            "No recipe generated; no groceries suggested; no pantry mutation queued.",
+          ],
+          guideSections: [],
+          deferredBecause: [
+            "recipe_generation_deferred",
+            "grocery_generation_deferred",
+            "pantry_mutation_deferred",
+            "cooking_session_deferred",
+            "guide_only_deferred",
+          ],
+          sourceActionName: "pantry.cooking.next",
+          nextRouteSource: "/pantry/cookable/status/next",
+          statusRoute: "/pantry/cookable/status",
+          explanationRoute: "/pantry/cookable/status/explain",
+          provenance: {
+            actionName: "pantry.cooking.guide",
+            sourceActionName: "pantry.cooking.next",
+          },
+        });
+      },
+    });
+
+    expect(exitCode).toBe(0);
+    expect(stderr).toEqual([]);
+    expect(stdout).toEqual([
+      "Pantry cooking status: ready_with_inspection",
+      "Safe handoff: Salmon + Rice",
+      "Inspect first: Spinach",
+      "Next read-only step: fond pantry cookable ready inspect --limit 3 --include-risky",
+      "Available read-only details: fond pantry cookable ready inspect --limit 3 --include-risky; fond pantry cookable handoff --limit 3 --include-risky",
+      "No recipe generated; no groceries suggested; no pantry mutation queued.",
+    ]);
+    expect(requests).toHaveLength(1);
+    expect(requests[0].method).toBe("GET");
+    expect(requests[0].url).toBe(
+      "http://127.0.0.1:4317/pantry/cookable/status/guide?limit=3&includeRisky=true",
+    );
+    expect(requests[0].headers.get("x-idempotency-key")).toBeNull();
+    const output = stdout.join("\n").toLowerCase();
+    expect(output).not.toContain("shopping");
+    expect(output).not.toContain("calorie");
+    expect(output).not.toContain("meal plan");
+    expect(output).not.toContain("cooking session");
+  });
+
+  test("fond pantry cookable status entry calls the entry API route and renders compact read-only entry lines", async () => {
+    const requests: Request[] = [];
+    const { exitCode, stdout, stderr } = await runCli({
+      argv: ["pantry", "cookable", "status", "entry", "--limit", "3", "--include-risky"],
+      env: {
+        FOND_API_BASE_URL: "http://127.0.0.1:4317",
+      },
+      fetchImpl: async (request) => {
+        requests.push(request instanceof Request ? request : new Request(request));
+        return createJsonResponse({
+          entryState: "inspect_first",
+          headline: "Pantry entry: inspect pantry items before cooking decisions.",
+          primaryCommand: "fond pantry cookable ready inspect --limit 3 --include-risky",
+          primaryRoute: "/pantry/cookable/readiness/inspection?limit=3&includeRisky=true",
+          guideCommand: "fond pantry cookable status guide --limit 3 --include-risky",
+          guideRoute: "/pantry/cookable/status/guide",
+          statusClass: "ready_with_inspection",
+          inspectionClass: "inspection_recommended",
+          readinessClass: "ready_to_cook",
+          safeHandoff: { anchorName: "Salmon", companionNames: ["Rice"] },
+          inspectionPreview: ["Spinach"],
+          availableReadOnlyCommands: [
+            "fond pantry cookable ready inspect --limit 3 --include-risky",
+            "fond pantry cookable handoff --limit 3 --include-risky",
+          ],
+          nextStepClass: "inspect_first",
+          entryLines: [
+            "Pantry entry: inspect pantry items before cooking decisions.",
+            "Safe handoff: Salmon + Rice",
+            "Inspect first: Spinach",
+            "Primary read-only command: fond pantry cookable ready inspect --limit 3 --include-risky",
+            "Guide: fond pantry cookable status guide --limit 3 --include-risky",
+            "No recipe generated; no groceries suggested; no pantry mutation queued.",
+          ],
+          deferredBecause: [
+            "recipe_generation_deferred",
+            "grocery_generation_deferred",
+            "pantry_mutation_deferred",
+            "cooking_session_deferred",
+            "guide_only_deferred",
+            "entry_only_deferred",
+          ],
+          sourceActionName: "pantry.cooking.guide",
+          provenance: {
+            actionName: "pantry.cooking.entry",
+            sourceActionName: "pantry.cooking.guide",
+          },
+        });
+      },
+    });
+
+    expect(exitCode).toBe(0);
+    expect(stderr).toEqual([]);
+    expect(stdout).toEqual([
+      "Pantry entry: inspect pantry items before cooking decisions.",
+      "Safe handoff: Salmon + Rice",
+      "Inspect first: Spinach",
+      "Primary read-only command: fond pantry cookable ready inspect --limit 3 --include-risky",
+      "Guide: fond pantry cookable status guide --limit 3 --include-risky",
+      "No recipe generated; no groceries suggested; no pantry mutation queued.",
+    ]);
+    expect(requests).toHaveLength(1);
+    expect(requests[0].method).toBe("GET");
+    expect(requests[0].url).toBe(
+      "http://127.0.0.1:4317/pantry/cookable/status/entry?limit=3&includeRisky=true",
+    );
+    expect(requests[0].headers.get("x-idempotency-key")).toBeNull();
+    const output = stdout.join("\n").toLowerCase();
+    expect(output).not.toContain("shopping");
+    expect(output).not.toContain("calorie");
+    expect(output).not.toContain("meal plan");
+    expect(output).not.toContain("cooking session");
+  });
+
+  test("fond pantry cook calls the entry API route and renders compact read-only entry lines", async () => {
+    const requests: Request[] = [];
+    const { exitCode, stdout, stderr } = await runCli({
+      argv: ["pantry", "cook", "--limit", "3", "--include-risky"],
+      env: {
+        FOND_API_BASE_URL: "http://127.0.0.1:4317",
+      },
+      fetchImpl: async (request) => {
+        requests.push(request instanceof Request ? request : new Request(request));
+        return createJsonResponse({
+          entryState: "inspect_first",
+          headline: "Pantry entry: inspect pantry items before cooking decisions.",
+          primaryCommand: "fond pantry cookable ready inspect --limit 3 --include-risky",
+          primaryRoute: "/pantry/cookable/readiness/inspection?limit=3&includeRisky=true",
+          guideCommand: "fond pantry cookable status guide --limit 3 --include-risky",
+          guideRoute: "/pantry/cookable/status/guide",
+          statusClass: "ready_with_inspection",
+          inspectionClass: "inspection_recommended",
+          readinessClass: "ready_to_cook",
+          safeHandoff: { anchorName: "Salmon", companionNames: ["Rice"] },
+          inspectionPreview: ["Spinach"],
+          availableReadOnlyCommands: [
+            "fond pantry cookable ready inspect --limit 3 --include-risky",
+            "fond pantry cookable handoff --limit 3 --include-risky",
+          ],
+          nextStepClass: "inspect_first",
+          entryLines: [
+            "Pantry entry: inspect pantry items before cooking decisions.",
+            "Safe handoff: Salmon + Rice",
+            "Inspect first: Spinach",
+            "Primary read-only command: fond pantry cookable ready inspect --limit 3 --include-risky",
+            "Guide: fond pantry cookable status guide --limit 3 --include-risky",
+            "No recipe generated; no groceries suggested; no pantry mutation queued.",
+          ],
+          deferredBecause: [
+            "recipe_generation_deferred",
+            "grocery_generation_deferred",
+            "pantry_mutation_deferred",
+            "cooking_session_deferred",
+            "guide_only_deferred",
+            "entry_only_deferred",
+          ],
+          sourceActionName: "pantry.cooking.guide",
+          provenance: {
+            actionName: "pantry.cooking.entry",
+            sourceActionName: "pantry.cooking.guide",
+          },
+        });
+      },
+    });
+
+    expect(exitCode).toBe(0);
+    expect(stderr).toEqual([]);
+    expect(stdout).toEqual([
+      "Pantry entry: inspect pantry items before cooking decisions.",
+      "Safe handoff: Salmon + Rice",
+      "Inspect first: Spinach",
+      "Primary read-only command: fond pantry cookable ready inspect --limit 3 --include-risky",
+      "Guide: fond pantry cookable status guide --limit 3 --include-risky",
+      "No recipe generated; no groceries suggested; no pantry mutation queued.",
+    ]);
+    expect(requests).toHaveLength(1);
+    expect(requests[0].method).toBe("GET");
+    expect(requests[0].url).toBe(
+      "http://127.0.0.1:4317/pantry/cookable/status/entry?limit=3&includeRisky=true",
+    );
+    expect(requests[0].headers.get("x-idempotency-key")).toBeNull();
+  });
+
+  test("fond pantry cook is a pure alias for fond pantry cookable status entry", async () => {
+    const paths: string[] = [];
+    const outputs: string[][] = [];
+    const responseBody = {
+      entryState: "ready",
+      headline: "Pantry entry: ready to open the read-only cooking handoff.",
+      primaryCommand: "fond pantry cookable handoff --limit 3 --include-risky",
+      primaryRoute: "/pantry/cookable/handoff?limit=3&includeRisky=true",
+      guideCommand: "fond pantry cookable status guide --limit 3 --include-risky",
+      guideRoute: "/pantry/cookable/status/guide",
+      nextStepClass: "open_handoff",
+      entryLines: [
+        "Pantry entry: ready to open the read-only cooking handoff.",
+        "Primary read-only command: fond pantry cookable handoff --limit 3 --include-risky",
+        "Guide: fond pantry cookable status guide --limit 3 --include-risky",
+        "No recipe generated; no groceries suggested; no pantry mutation queued.",
+      ],
+    };
+    const fetchImpl: FetchLike = async (request) => {
+      const requestObject = request instanceof Request ? request : new Request(request);
+      paths.push(
+        `${requestObject.method} ${new URL(requestObject.url).pathname}${new URL(requestObject.url).search}`,
+      );
+      return createJsonResponse(responseBody);
+    };
+
+    for (const argv of [
+      ["pantry", "cook", "--limit", "3", "--include-risky"],
+      ["pantry", "cookable", "status", "entry", "--limit", "3", "--include-risky"],
+    ] as const) {
+      const { exitCode, stdout, stderr } = await runCli({
+        argv,
+        env: { FOND_API_BASE_URL: "http://127.0.0.1:4317" },
+        fetchImpl,
+      });
+      expect(exitCode).toBe(0);
+      expect(stderr).toEqual([]);
+      outputs.push(stdout);
+    }
+
+    expect(paths).toEqual([
+      "GET /pantry/cookable/status/entry?limit=3&includeRisky=true",
+      "GET /pantry/cookable/status/entry?limit=3&includeRisky=true",
+    ]);
+    expect(outputs[0]).toEqual(outputs[1]);
+  });
+
+  test("fond pantry cook preserves empty entry stop language from the entry response", async () => {
+    const requests: Request[] = [];
+    const { exitCode, stdout, stderr } = await runCli({
+      argv: ["pantry", "cook"],
+      env: {
+        FOND_API_BASE_URL: "http://127.0.0.1:4317",
+      },
+      fetchImpl: async (request) => {
+        requests.push(request instanceof Request ? request : new Request(request));
+        return createJsonResponse({
+          entryState: "empty",
+          headline: "Pantry entry: no active pantry items are available for cooking guidance.",
+          primaryCommand: null,
+          primaryRoute: null,
+          guideCommand: "fond pantry cookable status guide",
+          guideRoute: "/pantry/cookable/status/guide",
+          entryLines: [
+            "Pantry entry: no active pantry items are available for cooking guidance.",
+            "No recipe generated.",
+          ],
+        });
+      },
+    });
+
+    expect(exitCode).toBe(0);
+    expect(stderr).toEqual([]);
+    expect(stdout).toEqual([
+      "Pantry entry: no active pantry items are available for cooking guidance.",
+      "No recipe generated.",
+    ]);
+    expect(requests).toHaveLength(1);
+    const output = stdout.join("\n").toLowerCase();
+    for (const forbidden of [
+      "grocery",
+      "shopping",
+      "missing ingredient",
+      "purchase",
+      "meal plan",
+      "pantry mutation",
+      "cooking session",
+    ]) {
+      expect(output).not.toContain(forbidden);
+    }
+  });
+
+  test("fond pantry cook rejects invalid limit without sending a request", async () => {
+    const requests: Request[] = [];
+    const { exitCode, stdout, stderr } = await runCli({
+      argv: ["pantry", "cook", "--limit", "nope"],
+      fetchImpl: async (request) => {
+        requests.push(request instanceof Request ? request : new Request(request));
+        return createJsonResponse({});
+      },
+    });
+
+    expect(exitCode).toBe(1);
+    expect(stdout).toEqual([]);
+    expect(stderr).toEqual(["--limit must be a positive integer."]);
+    expect(requests).toEqual([]);
+  });
+
+  test("fond help exposes pantry cook as a quick read-only pantry cooking entry command", async () => {
+    const { exitCode, stdout, stderr } = await runCli({ argv: ["--help"] });
+
+    expect(exitCode).toBe(0);
+    expect(stderr).toEqual([]);
+    const help = stdout.join("\n");
+    expect(help).toContain("fond pantry cook");
+    expect(help).toContain("quick read-only pantry cooking entry");
+    const pantryCookHelp = stdout
+      .filter((line) => line.includes("fond pantry cook"))
+      .join("\n")
+      .toLowerCase();
+    for (const forbidden of ["recipe", "grocery", "cooking session", "health", "mutation"]) {
+      expect(pantryCookHelp).not.toContain(forbidden);
+    }
+  });
+
+  test("fond pantry cookable status next calls the next-step API route and renders one read-only command", async () => {
+    const requests: Request[] = [];
+    const { exitCode, stdout, stderr } = await runCli({
+      argv: ["pantry", "cookable", "status", "next", "--limit", "3", "--include-risky"],
+      env: {
+        FOND_API_BASE_URL: "http://127.0.0.1:4317",
+      },
+      fetchImpl: async (request) => {
+        requests.push(request instanceof Request ? request : new Request(request));
+        return createJsonResponse({
+          statusClass: "ready_with_inspection",
+          inspectionClass: "inspection_recommended",
+          readinessClass: "ready_to_cook",
+          safeHandoff: { anchorName: "Salmon", companionNames: ["Rice"] },
+          inspectionPreview: ["Spinach"],
+          availableReadOnlyCommands: [
+            "fond pantry cookable ready inspect --limit 3 --include-risky",
+            "fond pantry cookable handoff --limit 3 --include-risky",
+          ],
+          nextStepClass: "inspect_first",
+          nextCommand: "fond pantry cookable ready inspect --limit 3 --include-risky",
+          nextRoute: "/pantry/cookable/readiness/inspection?limit=3&includeRisky=true",
+          whyNext: [
+            "Status is ready with inspection, so inspect check-first pantry items before opening the handoff.",
+            "No recipe generated; no pantry mutation queued.",
+          ],
+          deferredBecause: [
+            "recipe_generation_deferred",
+            "grocery_generation_deferred",
+            "pantry_mutation_deferred",
+            "cooking_session_deferred",
+          ],
+          sourceActionName: "pantry.cooking.status.explain",
+          statusRoute: "/pantry/cookable/status",
+          explanationRoute: "/pantry/cookable/status/explain",
+          provenance: {
+            actionName: "pantry.cooking.next",
+            sourceActionName: "pantry.cooking.status.explain",
+            actorId: "user-api",
+            householdId: "hh-api",
+            correlationId: "corr-api-cooking-next",
+          },
+        });
+      },
+    });
+
+    expect(exitCode).toBe(0);
+    expect(stderr).toEqual([]);
+    expect(stdout).toEqual([
+      "Next read-only step: fond pantry cookable ready inspect --limit 3 --include-risky",
+      "Why: Status is ready with inspection, so inspect check-first pantry items before opening the handoff.",
+      "Available read-only details: fond pantry cookable ready inspect --limit 3 --include-risky; fond pantry cookable handoff --limit 3 --include-risky",
+      "No recipe generated; no pantry mutation queued.",
+    ]);
+    expect(requests).toHaveLength(1);
+    expect(requests[0].method).toBe("GET");
+    expect(requests[0].url).toBe(
+      "http://127.0.0.1:4317/pantry/cookable/status/next?limit=3&includeRisky=true",
+    );
+    expect(requests[0].headers.get("x-idempotency-key")).toBeNull();
   });
 
   test("fond pantry help documents add, list, and remove commands", async () => {
