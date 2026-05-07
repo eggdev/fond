@@ -148,6 +148,75 @@ describe("GET /pantry/contents", () => {
     expect(await response.json()).toEqual(stubResult);
   });
 
+  test("maps query filters to the runtime list action", async () => {
+    const route = createPantryContentsListRoute({
+      action: defineAction({
+        name: "pantry.contents.list",
+        kind: "atomic",
+        visibility: "public",
+        transactional: false,
+        capabilities: [] as const,
+        input: {} as PantryContentsListInput,
+        output: {} as { readonly input: PantryContentsListInput },
+        handler: (input) => Effect.succeed({ input }),
+      }),
+    });
+
+    const response = await createHonoApiApp({
+      allowDevAuth: true,
+      routes: [route],
+    }).request("/pantry/contents?attention=use_soon&category=produce.leafy&query=spin", {
+      method: "GET",
+      headers: validPantryListHeaders,
+    });
+
+    expect(response.status).toBe(200);
+    expect(await response.json()).toEqual({
+      input: {
+        attention: "use_soon",
+        category: "produce.leafy",
+        query: "spin",
+      },
+    });
+  });
+
+  test("rejects invalid attention filters before invoking the action", async () => {
+    let invoked = false;
+    const route = createPantryContentsListRoute({
+      action: defineAction({
+        name: "pantry.contents.list",
+        kind: "atomic",
+        visibility: "public",
+        transactional: false,
+        capabilities: [] as const,
+        input: {} as PantryContentsListInput,
+        output: {} as PantryContentsListResult,
+        handler: () => {
+          invoked = true;
+          return Effect.succeed(stubResult);
+        },
+      }),
+    });
+
+    const response = await createHonoApiApp({
+      allowDevAuth: true,
+      routes: [route],
+    }).request("/pantry/contents?attention=banana", {
+      method: "GET",
+      headers: validPantryListHeaders,
+    });
+
+    expect(invoked).toBe(false);
+    expect(response.status).toBe(422);
+    expect(response.headers.get("content-type")).toBe("application/problem+json");
+    expect(await response.json()).toMatchObject({
+      category: "input",
+      code: "transport.query.invalid",
+      status: 422,
+      type: "urn:fond:problem:transport.query.invalid",
+    });
+  });
+
   test("returns a problem response when household headers are missing", async () => {
     const response = await createHonoApiApp({
       allowDevAuth: true,

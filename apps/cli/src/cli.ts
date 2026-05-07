@@ -66,6 +66,12 @@ interface PantryAddArgs {
   readonly quantityEstimate?: string;
 }
 
+interface PantryListArgs {
+  readonly attention?: "use_soon" | "expired" | "unknown" | "low_confidence" | "stale";
+  readonly category?: string;
+  readonly query?: string;
+}
+
 const defaultApiBaseUrl = "http://127.0.0.1:3000";
 
 const trimTrailingSlash = (value: string) => value.replace(/\/+$/, "");
@@ -79,6 +85,13 @@ const helpLines = [
   "Commands:",
   "  fond pantry              List pantry contents",
   "  fond pantry list         List pantry contents",
+  "    --use-soon             Show pantry items nearing expiration",
+  "    --expired              Show expired pantry items",
+  "    --unknown-freshness    Show items without freshness estimates",
+  "    --low-confidence       Show low-confidence pantry items",
+  "    --stale                Show items with stale pantry evidence",
+  "    --category <category>  Filter listed items by category",
+  "    --query <text>         Filter listed items by name text",
   "  fond pantry add <name>   Add a pantry item",
   "    --category <category>  Set a freshness category, e.g. produce.leafy",
   "    --purchased <YYYY-MM-DD> Set the purchase date used for freshness",
@@ -176,6 +189,53 @@ const parsePantryAddArgs = (args: readonly string[]): PantryAddArgs => {
   };
 };
 
+const attentionFlagValues: Record<string, PantryListArgs["attention"]> = {
+  "--use-soon": "use_soon",
+  "--expired": "expired",
+  "--unknown-freshness": "unknown",
+  "--low-confidence": "low_confidence",
+  "--stale": "stale",
+};
+
+const parsePantryListArgs = (args: readonly string[]): PantryListArgs => {
+  let attention: PantryListArgs["attention"];
+  let category: string | undefined;
+  let query: string | undefined;
+
+  for (let index = 0; index < args.length; index += 1) {
+    const part = args[index];
+    const attentionValue = attentionFlagValues[part];
+
+    if (attentionValue) {
+      if (attention) {
+        throw new Error("Only one pantry attention filter can be used at a time.");
+      }
+      attention = attentionValue;
+      continue;
+    }
+
+    if (part === "--category" || part === "--query") {
+      const value = args[index + 1];
+      if (!value) {
+        throw new Error(`${part} requires a value.`);
+      }
+
+      if (part === "--category") {
+        category = value;
+      } else {
+        query = value;
+      }
+
+      index += 1;
+      continue;
+    }
+
+    throw new Error(`Unknown pantry list flag: ${part}`);
+  }
+
+  return { attention, category, query };
+};
+
 const addPantryItem = async (args: PantryAddArgs, options: RunFondCliOptions) => {
   const body = JSON.stringify({
     name: args.name,
@@ -247,11 +307,30 @@ const itemFlags = (item: PantryListItem) => {
   return flags.length > 0 ? ` [${flags.join(", ")}]` : "";
 };
 
-const renderPantryList = (response: PantryListResponse, stdout: LineWriter) => {
+const hasListFilters = (args: PantryListArgs): boolean =>
+  Boolean(args.attention || args.category || args.query);
+
+const appendListSearchParams = (url: URL, args: PantryListArgs) => {
+  if (args.attention) {
+    url.searchParams.set("attention", args.attention);
+  }
+  if (args.category) {
+    url.searchParams.set("category", args.category);
+  }
+  if (args.query) {
+    url.searchParams.set("query", args.query);
+  }
+};
+
+const renderPantryList = (
+  response: PantryListResponse,
+  stdout: LineWriter,
+  options: { readonly filtered?: boolean } = {},
+) => {
   const items = response.items ?? [];
 
   if (items.length === 0) {
-    stdout("Pantry is empty.");
+    stdout(options.filtered ? "No pantry items matched." : "Pantry is empty.");
     return;
   }
 
@@ -273,15 +352,17 @@ const renderPantryList = (response: PantryListResponse, stdout: LineWriter) => {
   }
 };
 
-const listPantryContents = async (options: RunFondCliOptions) => {
+const listPantryContents = async (args: PantryListArgs, options: RunFondCliOptions) => {
+  const url = new URL(`${apiBaseUrlFromEnv(options.env)}/pantry/contents`);
+  appendListSearchParams(url, args);
   const response = await requestJson<PantryListResponse>(
-    new Request(`${apiBaseUrlFromEnv(options.env)}/pantry/contents`, {
+    new Request(url.toString(), {
       method: "GET",
     }),
     options.fetch,
   );
 
-  renderPantryList(response, options.stdout);
+  renderPantryList(response, options.stdout, { filtered: hasListFilters(args) });
 };
 
 export const runFondCli = async (options: RunFondCliOptions) => {
@@ -304,8 +385,10 @@ export const runFondCli = async (options: RunFondCliOptions) => {
       return 0;
     }
 
-    if (subcommand === undefined || subcommand === "list") {
-      await listPantryContents(options);
+    if (subcommand === undefined || subcommand === "list" || subcommand.startsWith("--")) {
+      const listArgs =
+        subcommand === undefined ? rest : subcommand === "list" ? rest : [subcommand, ...rest];
+      await listPantryContents(parsePantryListArgs(listArgs), options);
       return 0;
     }
 

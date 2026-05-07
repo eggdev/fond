@@ -112,6 +112,59 @@ const toItem = (row: PantryItemPersistenceRow, now: Date): PantryContentsListIte
   };
 };
 
+const matchesAttention = (
+  item: PantryContentsListItem,
+  attention: PantryContentsListInput["attention"],
+): boolean => {
+  if (!attention) {
+    return true;
+  }
+
+  if (attention === "low_confidence") {
+    return item.signals.lowConfidence;
+  }
+
+  if (attention === "stale") {
+    return item.signals.stale;
+  }
+
+  return item.signals.freshnessStatus === attention;
+};
+
+const normalizeFilterText = (value: string): string => value.trim().toLowerCase();
+
+const matchesCategory = (item: PantryContentsListItem, category: string | undefined): boolean => {
+  if (!category) {
+    return true;
+  }
+
+  return item.category?.toLowerCase() === normalizeFilterText(category);
+};
+
+const matchesQuery = (item: PantryContentsListItem, query: string | undefined): boolean => {
+  if (!query) {
+    return true;
+  }
+
+  const normalizedQuery = normalizeFilterText(query);
+
+  return (
+    item.name.toLowerCase().includes(normalizedQuery) ||
+    item.normalizedName.toLowerCase().includes(normalizedQuery)
+  );
+};
+
+const filterItems = (
+  items: readonly PantryContentsListItem[],
+  input: PantryContentsListInput,
+): PantryContentsListItem[] =>
+  items.filter(
+    (item) =>
+      matchesAttention(item, input.attention) &&
+      matchesCategory(item, input.category) &&
+      matchesQuery(item, input.query),
+  );
+
 const toResult = (
   rows: readonly PantryItemPersistenceRow[],
   context: {
@@ -120,8 +173,14 @@ const toResult = (
     readonly householdId: string;
     readonly now: Date;
   },
+  input: PantryContentsListInput,
 ): PantryContentsListResult => {
-  const items = rows.map((row) => toItem(row, context.now));
+  const items = filterItems(
+    rows
+      .filter((row) => row.householdId === context.householdId && row.removedAt === null)
+      .map((row) => toItem(row, context.now)),
+    input,
+  );
   const lowConfidenceCount = items.filter((item) => item.signals.lowConfidence).length;
   const staleCount = items.filter((item) => item.signals.stale).length;
   const expiredCount = items.filter((item) => item.signals.freshnessStatus === "expired").length;
@@ -167,7 +226,7 @@ export const createPantryContentsListAction = (
     capabilities: [] as const,
     input: {} as PantryContentsListInput,
     output: {} as PantryContentsListResult,
-    handler: () =>
+    handler: (input) =>
       Effect.gen(function* () {
         const startedAt = performance.now();
         const context = yield* getActionContext();
@@ -177,12 +236,16 @@ export const createPantryContentsListAction = (
         const rows = yield* listContentsForHousehold(options, {
           householdId: household.householdId,
         });
-        const result = toResult(rows, {
-          actorId: actor.id,
-          correlationId: context.request.correlationId,
-          householdId: household.householdId,
-          now,
-        });
+        const result = toResult(
+          rows,
+          {
+            actorId: actor.id,
+            correlationId: context.request.correlationId,
+            householdId: household.householdId,
+            now,
+          },
+          input,
+        );
 
         context.logger.info("pantry.contents.list", {
           actionName,

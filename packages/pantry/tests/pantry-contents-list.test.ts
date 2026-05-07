@@ -13,6 +13,7 @@ import { createActionLogger } from "@repo/runtime/services/create-action-logger"
 import { createActionRequest } from "@repo/runtime/services/create-action-request";
 import { createActionTracer } from "@repo/runtime/services/create-action-tracer";
 import { createPantryContentsListAction } from "@repo/pantry/actions/pantry-contents-list";
+import type { PantryContentsListInput } from "@repo/pantry/contracts/pantry-contents-list-input";
 
 const authenticatedAuth = (overrides: Partial<AuthContext> = {}): AuthContext => ({
   authenticated: true,
@@ -59,6 +60,7 @@ const createInvocation = (
   auth: AuthContext,
   rows: readonly PantryItemPersistenceRow[],
   actor: Actor = userActor,
+  input: PantryContentsListInput = {},
 ) => {
   const listedHouseholds: string[] = [];
   const action = createPantryContentsListAction({
@@ -69,7 +71,7 @@ const createInvocation = (
   });
   const intent = createActionIntent({
     name: "pantry.contents.list",
-    input: {},
+    input,
     mode: "invoke",
     surface: "test",
     source: "packages/pantry/tests/pantry-contents-list.test.ts",
@@ -270,6 +272,111 @@ describe("pantry.contents.list response", () => {
       },
       resultClass: "attention_needed",
     });
+  });
+
+  test("filters use-soon expired and unknown freshness without guessing", async () => {
+    const rows = [
+      pantryRow({
+        id: "expired",
+        name: "Old spinach",
+        normalizedName: "old spinach",
+        estimatedExpirationAt: new Date("2026-05-04T00:00:00.000Z"),
+      }),
+      pantryRow({
+        id: "use-soon",
+        name: "Spinach",
+        normalizedName: "spinach",
+        estimatedExpirationAt: new Date("2026-05-06T00:00:00.000Z"),
+      }),
+      pantryRow({
+        id: "fresh",
+        name: "Kale",
+        normalizedName: "kale",
+        estimatedExpirationAt: new Date("2026-05-12T00:00:00.000Z"),
+      }),
+      pantryRow({
+        id: "unknown",
+        name: "Soy sauce",
+        normalizedName: "soy sauce",
+        estimatedExpirationAt: null,
+      }),
+    ];
+
+    const useSoon = await createInvocation(authenticatedAuth(), rows, userActor, {
+      attention: "use_soon",
+    }).run();
+    const expired = await createInvocation(authenticatedAuth(), rows, userActor, {
+      attention: "expired",
+    }).run();
+    const unknown = await createInvocation(authenticatedAuth(), rows, userActor, {
+      attention: "unknown",
+    }).run();
+
+    expect(useSoon.items.map((item) => item.id)).toEqual(["use-soon"]);
+    expect(useSoon.summary).toMatchObject({
+      itemCount: 1,
+      freshness: { useSoonCount: 1, expiredCount: 0, unknownCount: 0 },
+      resultClass: "attention_needed",
+    });
+    expect(expired.items.map((item) => item.id)).toEqual(["expired"]);
+    expect(unknown.items.map((item) => item.id)).toEqual(["unknown"]);
+  });
+
+  test("filters low-confidence stale category and query over scoped active rows", async () => {
+    const rows = [
+      pantryRow({
+        id: "spinach",
+        name: "Spinach",
+        normalizedName: "spinach",
+        category: "produce.leafy",
+        confidence: 0.6,
+        estimatedExpirationAt: new Date("2026-05-06T00:00:00.000Z"),
+      }),
+      pantryRow({
+        id: "kale",
+        name: "Kale",
+        normalizedName: "kale",
+        category: "produce.leafy",
+        confidence: 0.95,
+      }),
+      pantryRow({
+        id: "old-oats",
+        name: "Old oats",
+        normalizedName: "old oats",
+        category: "grain",
+        eventTime: new Date("2026-03-01T12:00:00.000Z"),
+      }),
+      pantryRow({
+        id: "other-household-spinach",
+        householdId: "hh-2",
+        name: "Spinach leak",
+        normalizedName: "spinach leak",
+        category: "produce.leafy",
+      }),
+      pantryRow({
+        id: "removed-spinach",
+        name: "Removed spinach",
+        normalizedName: "removed spinach",
+        category: "produce.leafy",
+        removedAt: new Date("2026-05-05T11:00:00.000Z"),
+      }),
+    ];
+
+    const composed = await createInvocation(authenticatedAuth(), rows, userActor, {
+      category: "PRODUCE.LEAFY",
+      query: "spin",
+    }).run();
+    const lowConfidence = await createInvocation(authenticatedAuth(), rows, userActor, {
+      attention: "low_confidence",
+    }).run();
+    const stale = await createInvocation(authenticatedAuth(), rows, userActor, {
+      attention: "stale",
+    }).run();
+
+    expect(composed.items.map((item) => item.id)).toEqual(["spinach"]);
+    expect(composed.provenance.householdId).toBe("hh-1");
+    expect(lowConfidence.items.map((item) => item.id)).toEqual(["spinach"]);
+    expect(stale.items.map((item) => item.id)).toEqual(["old-oats"]);
   });
 
   test("records list telemetry with household scope and result class", async () => {

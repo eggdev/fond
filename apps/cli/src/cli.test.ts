@@ -194,6 +194,60 @@ describe("fond pantry cli", () => {
     expect(stdout).toEqual(["Pantry is empty."]);
   });
 
+  test("fond pantry filter flags append query parameters and render filtered empty state", async () => {
+    const requests: Request[] = [];
+    const { exitCode, stdout, stderr } = await runCli({
+      argv: ["pantry", "--use-soon", "--category", "produce.leafy", "--query", "spin"],
+      fetchImpl: async (request) => {
+        requests.push(request instanceof Request ? request : new Request(request));
+        return createJsonResponse({
+          items: [],
+          summary: {
+            itemCount: 0,
+            lowConfidenceCount: 0,
+            staleCount: 0,
+            freshness: {
+              expiredCount: 0,
+              unknownCount: 0,
+              useSoonCount: 0,
+            },
+            resultClass: "empty",
+          },
+        });
+      },
+    });
+
+    expect(exitCode).toBe(0);
+    expect(stderr).toEqual([]);
+    expect(stdout).toEqual(["No pantry items matched."]);
+    expect(requests).toHaveLength(1);
+    expect(requests[0].method).toBe("GET");
+    expect(requests[0].url).toBe(
+      "http://127.0.0.1:3000/pantry/contents?attention=use_soon&category=produce.leafy&query=spin",
+    );
+  });
+
+  test("fond pantry list supports expired unknown low-confidence and stale filters", async () => {
+    const urls: string[] = [];
+    const fetchImpl: FetchLike = async (request) => {
+      const requestObject = request instanceof Request ? request : new Request(request);
+      urls.push(requestObject.url);
+      return createJsonResponse({ items: [{ name: "Matched" }], summary: { itemCount: 1 } });
+    };
+
+    await runCli({ argv: ["pantry", "list", "--expired"], fetchImpl });
+    await runCli({ argv: ["pantry", "list", "--unknown-freshness"], fetchImpl });
+    await runCli({ argv: ["pantry", "list", "--low-confidence"], fetchImpl });
+    await runCli({ argv: ["pantry", "list", "--stale"], fetchImpl });
+
+    expect(urls).toEqual([
+      "http://127.0.0.1:3000/pantry/contents?attention=expired",
+      "http://127.0.0.1:3000/pantry/contents?attention=unknown",
+      "http://127.0.0.1:3000/pantry/contents?attention=low_confidence",
+      "http://127.0.0.1:3000/pantry/contents?attention=stale",
+    ]);
+  });
+
   test("fond pantry remove <name> calls the local API remove route and renders compact success", async () => {
     const requests: Request[] = [];
     const { exitCode, stdout, stderr } = await runCli({
