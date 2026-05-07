@@ -1,7 +1,7 @@
-import { and, desc, eq } from "drizzle-orm";
+import { and, asc, desc, eq, isNull } from "drizzle-orm";
 
 import type { DatabaseClient } from "@repo/database/client";
-import { recipes } from "@repo/database/schema";
+import { pantryItems, recipes } from "@repo/database/schema";
 import { cleanNameText, normalizeNameKey } from "@repo/database/queries/name-normalization";
 
 export interface CreateRecipeInput {
@@ -29,6 +29,21 @@ export interface RecipePersistenceRow {
   readonly createdAt: Date;
   readonly updatedAt: Date;
   readonly replayed?: boolean;
+}
+
+export interface RecipePantryCheckItemPersistenceRow {
+  readonly id: string;
+  readonly householdId: string;
+  readonly name: string;
+  readonly normalizedName: string;
+  readonly quantityEstimate: string | null;
+  readonly confidence: number;
+  readonly estimatedExpirationAt: Date | null;
+}
+
+export interface RecipePantryCheckPersistenceResult {
+  readonly recipe: RecipePersistenceRow | null;
+  readonly pantry: readonly RecipePantryCheckItemPersistenceRow[];
 }
 
 const cleanOptional = (value: string | null | undefined): string | null => {
@@ -124,4 +139,29 @@ export async function findRecipeForHouseholdByName(
     .limit(1);
 
   return row ? toRow(row, false) : null;
+}
+
+export async function findRecipeAndActivePantryForHouseholdByName(
+  db: DatabaseClient["db"],
+  householdId: string,
+  name: string,
+): Promise<RecipePantryCheckPersistenceResult> {
+  const recipe = await findRecipeForHouseholdByName(db, householdId, name);
+  if (!recipe) return { recipe: null, pantry: [] };
+
+  const pantry = await db
+    .select({
+      id: pantryItems.id,
+      householdId: pantryItems.householdId,
+      name: pantryItems.name,
+      normalizedName: pantryItems.normalizedName,
+      quantityEstimate: pantryItems.quantityEstimate,
+      confidence: pantryItems.confidence,
+      estimatedExpirationAt: pantryItems.estimatedExpirationAt,
+    })
+    .from(pantryItems)
+    .where(and(eq(pantryItems.householdId, householdId), isNull(pantryItems.removedAt)))
+    .orderBy(asc(pantryItems.normalizedName));
+
+  return { recipe, pantry };
 }

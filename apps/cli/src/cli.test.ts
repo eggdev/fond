@@ -71,6 +71,7 @@ describe("fond pantry cli", () => {
     expect(requests[0].headers.get("content-type")).toBe("application/json");
     expect(requests[0].headers.get("x-idempotency-key")).toMatch(/^cli-pantry-add-/);
     expect(await requests[0].json()).toEqual({
+      confidence: 1,
       name: "Eggs",
       source: "cli",
     });
@@ -110,6 +111,7 @@ describe("fond pantry cli", () => {
     expect(stderr).toEqual([]);
     expect(stdout).toEqual(["Added Spinach to pantry. (id: item-spinach)"]);
     expect(await requests[0].json()).toEqual({
+      confidence: 1,
       name: "Spinach",
       category: "produce.leafy",
       eventTime: "2026-05-01T00:00:00.000Z",
@@ -1826,5 +1828,213 @@ describe("fond pantry cli", () => {
     expect(source).not.toContain("@repo/database");
     expect(source).not.toContain("@repo/recipes/actions");
     expect(source).toContain("/recipes/show");
+  });
+
+  test("fond recipes cook calls the API with an encoded exact name and renders a cooking card", async () => {
+    const requests: Request[] = [];
+    const { exitCode, stdout, stderr } = await runCli({
+      argv: ["recipes", "cook", "Soy-Garlic Salmon Bowl"],
+      env: { FOND_API_BASE_URL: "http://127.0.0.1:4317" },
+      fetchImpl: async (request) => {
+        requests.push(request instanceof Request ? request : new Request(request));
+        return createJsonResponse({
+          recipe: {
+            id: "recipe-1",
+            householdId: "hh-cli",
+            name: "Soy-Garlic Salmon Bowl",
+            description: "Simple weeknight bowl for salmon, rice, and vegetables.",
+            source: "cli",
+            createdAt: "2026-05-07T12:00:00.000Z",
+            updatedAt: "2026-05-07T12:30:00.000Z",
+          },
+          prepChecklist: [
+            { position: 1, text: "salmon fillet" },
+            { position: 2, text: "cooked rice" },
+            { position: 3, text: "soy sauce" },
+          ],
+          cookSteps: [
+            { position: 1, text: "Season salmon." },
+            { position: 2, text: "Cook salmon and serve over rice." },
+          ],
+          summary: "3 prep items, 2 cooking steps",
+          deferredBecause: [
+            "No pantry matching happened in this slice.",
+            "No grocery list generation happened in this slice.",
+            "No timers or cooking-session tracking happened in this slice.",
+            "No recipe generation happened in this slice.",
+          ],
+          provenance: { actionName: "recipes.cook", actorId: "user-cli", householdId: "hh-cli" },
+        });
+      },
+    });
+
+    expect(exitCode).toBe(0);
+    expect(stderr).toEqual([]);
+    expect(stdout).toEqual([
+      "Cook: Soy-Garlic Salmon Bowl",
+      "Simple weeknight bowl for salmon, rice, and vegetables.",
+      "",
+      "Prep checklist:",
+      "[ ] 1. salmon fillet",
+      "[ ] 2. cooked rice",
+      "[ ] 3. soy sauce",
+      "",
+      "Cooking steps:",
+      "1. Season salmon.",
+      "2. Cook salmon and serve over rice.",
+      "",
+      "No pantry matching, grocery list, timers, or session tracking yet.",
+    ]);
+    expect(requests).toHaveLength(1);
+    expect(requests[0].method).toBe("GET");
+    expect(requests[0].url).toBe("http://127.0.0.1:4317/recipes/cook?name=Soy-Garlic+Salmon+Bowl");
+  });
+
+  test("fond recipes cook rejects a missing name before calling the API", async () => {
+    const requests: Request[] = [];
+    const { exitCode, stdout, stderr } = await runCli({
+      argv: ["recipes", "cook"],
+      fetchImpl: async (request) => {
+        requests.push(request instanceof Request ? request : new Request(request));
+        return createJsonResponse({});
+      },
+    });
+
+    expect(exitCode).toBe(1);
+    expect(stdout).toEqual([]);
+    expect(stderr[0]).toBe("fond recipes cook requires a recipe name.");
+    expect(requests).toEqual([]);
+  });
+
+  test("fond recipes cook stays API-backed without database or action imports", async () => {
+    const source = await Bun.file(new URL("./cli.ts", import.meta.url)).text();
+
+    expect(source).not.toContain("@repo/database");
+    expect(source).not.toContain("@repo/recipes/actions");
+    expect(source).toContain("/recipes/cook");
+  });
+
+  test("fond recipes check calls the API with an encoded exact name and renders a pantry-check card", async () => {
+    const requests: Request[] = [];
+    const { exitCode, stdout, stderr } = await runCli({
+      argv: ["recipes", "check", "Soy-Garlic Salmon Bowl"],
+      env: { FOND_API_BASE_URL: "http://127.0.0.1:4317" },
+      fetchImpl: async (request) => {
+        requests.push(request instanceof Request ? request : new Request(request));
+        return createJsonResponse({
+          recipe: {
+            id: "recipe-1",
+            householdId: "hh-cli",
+            name: "Soy-Garlic Salmon Bowl",
+            description: "Simple weeknight bowl for salmon, rice, and vegetables.",
+            source: "cli",
+            createdAt: "2026-05-07T12:00:00.000Z",
+            updatedAt: "2026-05-07T12:30:00.000Z",
+          },
+          ingredients: [
+            {
+              position: 1,
+              text: "salmon fillet",
+              status: "in_pantry",
+              matchedPantryItem: {
+                id: "pantry-1",
+                name: "salmon fillet",
+                quantityEstimate: "some",
+                confidence: 1,
+                estimatedExpirationAt: null,
+              },
+            },
+            {
+              position: 2,
+              text: "cooked rice",
+              status: "in_pantry",
+              matchedPantryItem: {
+                id: "pantry-2",
+                name: "cooked rice",
+                quantityEstimate: "some",
+                confidence: 1,
+                estimatedExpirationAt: null,
+              },
+            },
+            { position: 3, text: "soy sauce", status: "missing" },
+          ],
+          summary: "2 in pantry, 1 missing",
+          coverage: { ingredientCount: 3, inPantryCount: 2, missingCount: 1 },
+          deferredBecause: [
+            "No grocery list generation happened in this slice.",
+            "No shopping suggestion happened in this slice.",
+            "No pantry decrement or use happened in this slice.",
+            "No fuzzy ingredient parsing or matching happened in this slice.",
+            "No recipe generation happened in this slice.",
+            "No timers or cooking-session tracking happened in this slice.",
+          ],
+          provenance: { actionName: "recipes.check", actorId: "user-cli", householdId: "hh-cli" },
+        });
+      },
+    });
+
+    expect(exitCode).toBe(0);
+    expect(stderr).toEqual([]);
+    expect(stdout).toEqual([
+      "Recipe check: Soy-Garlic Salmon Bowl",
+      "2 in pantry, 1 missing",
+      "",
+      "In pantry:",
+      "[x] 1. salmon fillet — pantry: salmon fillet (some)",
+      "[x] 2. cooked rice — pantry: cooked rice (some)",
+      "",
+      "Missing from pantry:",
+      "[ ] 3. soy sauce",
+      "",
+      "No grocery list, shopping suggestion, pantry decrement, or fuzzy ingredient parsing yet.",
+    ]);
+    expect(requests).toHaveLength(1);
+    expect(requests[0].method).toBe("GET");
+    expect(requests[0].url).toBe("http://127.0.0.1:4317/recipes/check?name=Soy-Garlic+Salmon+Bowl");
+  });
+
+  test("fond recipes check renders an empty-ingredient coverage card", async () => {
+    const { exitCode, stdout, stderr } = await runCli({
+      argv: ["recipes", "check", "Salt Water"],
+      fetchImpl: async () =>
+        createJsonResponse({
+          recipe: { id: "recipe-2", householdId: "hh-cli", name: "Salt Water" },
+          ingredients: [],
+          summary: "No saved ingredient strings to check.",
+          coverage: { ingredientCount: 0, inPantryCount: 0, missingCount: 0 },
+          deferredBecause: [],
+          provenance: { actionName: "recipes.check", actorId: "user-cli", householdId: "hh-cli" },
+        }),
+    });
+
+    expect(exitCode).toBe(0);
+    expect(stderr).toEqual([]);
+    expect(stdout).toContain("Recipe check: Salt Water");
+    expect(stdout).toContain("No saved ingredient strings to check.");
+    expect(stdout).toContain("No missing saved ingredient strings.");
+  });
+
+  test("fond recipes check rejects a missing name before calling the API", async () => {
+    const requests: Request[] = [];
+    const { exitCode, stdout, stderr } = await runCli({
+      argv: ["recipes", "check"],
+      fetchImpl: async (request) => {
+        requests.push(request instanceof Request ? request : new Request(request));
+        return createJsonResponse({});
+      },
+    });
+
+    expect(exitCode).toBe(1);
+    expect(stdout).toEqual([]);
+    expect(stderr[0]).toBe("fond recipes check requires a recipe name.");
+    expect(requests).toEqual([]);
+  });
+
+  test("fond recipes check stays API-backed without database or action imports", async () => {
+    const source = await Bun.file(new URL("./cli.ts", import.meta.url)).text();
+
+    expect(source).not.toContain("@repo/database");
+    expect(source).not.toContain("@repo/recipes/actions");
+    expect(source).toContain("/recipes/check");
   });
 });

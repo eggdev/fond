@@ -2,11 +2,14 @@ import { afterEach, beforeEach, describe, expect, test } from "bun:test";
 import { drizzle } from "drizzle-orm/postgres-js";
 
 import { bootstrapLocalSetup } from "@repo/database/queries/bootstrap-local-setup";
+import { createPantryItem } from "@repo/database/queries/create-pantry-item";
 import {
   createRecipe,
+  findRecipeAndActivePantryForHouseholdByName,
   findRecipeForHouseholdByName,
   listRecipesForHousehold,
 } from "@repo/database/queries/create-recipe";
+import { removePantryItemByName } from "@repo/database/queries/remove-pantry-item-by-name";
 import * as schema from "@repo/database/schema";
 import {
   createIsolatedMigratedTestDatabase,
@@ -131,5 +134,126 @@ describe("F23 local setup and recipes persistence", () => {
     await expect(
       findRecipeForHouseholdByName(db, brendan.household.id, "Salmon"),
     ).resolves.toBeNull();
+  });
+
+  test("finds one household recipe plus only active pantry rows for that household", async () => {
+    if (!testDatabase) throw new Error("Test database was not initialized.");
+    const db = drizzle(testDatabase.sql, { schema });
+    const brendan = await bootstrapLocalSetup(db, {
+      userEmail: "brendan@eggers.dev",
+      userName: "Brendan Eggers",
+      householdName: "Eggers Household",
+      pantryName: "Home Pantry",
+    });
+    const emina = await bootstrapLocalSetup(db, {
+      userEmail: "emina@example.com",
+      userName: "Emina Zahirovic",
+      householdName: "Emina Household",
+      pantryName: "Other Pantry",
+    });
+
+    const brendanRecipe = await createRecipe(db, {
+      householdId: brendan.household.id,
+      createdByUserId: brendan.user.id,
+      actorId: brendan.user.id,
+      name: "Soy-Garlic Salmon Bowl",
+      description: "Simple weeknight bowl for salmon, rice, and vegetables.",
+      ingredients: ["salmon fillet", "cooked rice", "soy sauce"],
+      steps: ["Season salmon.", "Cook salmon and serve over rice."],
+      source: "cli",
+    });
+    await createRecipe(db, {
+      householdId: emina.household.id,
+      createdByUserId: emina.user.id,
+      actorId: emina.user.id,
+      name: "Soy-Garlic Salmon Bowl",
+      description: "Other household private recipe.",
+      ingredients: ["private ingredient"],
+      steps: ["Do not leak."],
+      source: "cli",
+    });
+
+    await createPantryItem(db, {
+      householdId: brendan.household.id,
+      name: "Cooked Rice",
+      normalizedName: "cooked rice",
+      quantityEstimate: "some",
+      confidence: 1,
+      source: "test",
+      eventTime: new Date("2026-05-07T12:00:00.000Z"),
+      correlationId: "corr-rice",
+    });
+    await createPantryItem(db, {
+      householdId: brendan.household.id,
+      name: "Salmon Fillet",
+      normalizedName: "salmon fillet",
+      quantityEstimate: "2 fillets",
+      confidence: 0.9,
+      source: "test",
+      eventTime: new Date("2026-05-07T12:01:00.000Z"),
+      estimatedExpirationAt: new Date("2026-05-09T00:00:00.000Z"),
+      correlationId: "corr-salmon",
+    });
+    await createPantryItem(db, {
+      householdId: brendan.household.id,
+      name: "Soy Sauce",
+      normalizedName: "soy sauce",
+      quantityEstimate: "removed bottle",
+      confidence: 1,
+      source: "test",
+      eventTime: new Date("2026-05-07T12:02:00.000Z"),
+      correlationId: "corr-soy-removed",
+    });
+    await createPantryItem(db, {
+      householdId: emina.household.id,
+      name: "Soy Sauce",
+      normalizedName: "soy sauce",
+      quantityEstimate: "other household bottle",
+      confidence: 1,
+      source: "test",
+      eventTime: new Date("2026-05-07T12:03:00.000Z"),
+      correlationId: "corr-soy-other",
+    });
+    await removePantryItemByName(db, {
+      householdId: brendan.household.id,
+      normalizedName: "soy sauce",
+      source: "test",
+      eventTime: new Date("2026-05-07T12:04:00.000Z"),
+      correlationId: "corr-remove-soy",
+    });
+
+    const result = await findRecipeAndActivePantryForHouseholdByName(
+      db,
+      brendan.household.id,
+      "  Soy-Garlic   Salmon Bowl  ",
+    );
+
+    expect(result.recipe).toMatchObject({
+      id: brendanRecipe.id,
+      householdId: brendan.household.id,
+      name: "Soy-Garlic Salmon Bowl",
+      ingredients: ["salmon fillet", "cooked rice", "soy sauce"],
+    });
+    expect(result.pantry).toEqual([
+      expect.objectContaining({
+        householdId: brendan.household.id,
+        name: "Cooked Rice",
+        normalizedName: "cooked rice",
+        quantityEstimate: "some",
+      }),
+      expect.objectContaining({
+        householdId: brendan.household.id,
+        name: "Salmon Fillet",
+        normalizedName: "salmon fillet",
+        quantityEstimate: "2 fillets",
+        confidence: 0.9,
+        estimatedExpirationAt: new Date("2026-05-09T00:00:00.000Z"),
+      }),
+    ]);
+    expect(result.pantry.map((row) => row.normalizedName)).not.toContain("soy sauce");
+
+    await expect(
+      findRecipeAndActivePantryForHouseholdByName(db, brendan.household.id, "Salmon"),
+    ).resolves.toEqual({ recipe: null, pantry: [] });
   });
 });

@@ -16,7 +16,9 @@ import { pantrySeedExplainRoute } from "@/routes/pantry-seed-explain-route";
 import { pantryItemCreateRoute } from "@/routes/pantry-item-create-route";
 import { pantryItemConsumeRoute } from "@/routes/pantry-item-consume-route";
 import { pantryItemRemoveRoute } from "@/routes/pantry-item-remove-route";
+import { recipesCheckRoute } from "@/routes/recipes-check-route";
 import { recipesCreateRoute } from "@/routes/recipes-create-route";
+import { recipesCookRoute } from "@/routes/recipes-cook-route";
 import { recipesListRoute } from "@/routes/recipes-list-route";
 import { recipesShowRoute } from "@/routes/recipes-show-route";
 import { sessionWhoamiRoute } from "@/routes/session-whoami-route";
@@ -30,6 +32,8 @@ export const apiRoutes: readonly ApiRoute[] = [
   recipesCreateRoute,
   recipesListRoute,
   recipesShowRoute,
+  recipesCookRoute,
+  recipesCheckRoute,
   pantryItemCreateRoute,
   pantryItemConsumeRoute,
   pantryItemRemoveRoute,

@@ -346,6 +346,53 @@ interface RecipesShowResponse {
   };
 }
 
+interface RecipesCookResponse {
+  readonly recipe?: {
+    readonly id?: string;
+    readonly householdId?: string;
+    readonly name?: string;
+    readonly description?: string | null;
+    readonly source?: string;
+    readonly createdAt?: string;
+    readonly updatedAt?: string;
+  };
+  readonly prepChecklist?: readonly { readonly position?: number; readonly text?: string }[];
+  readonly cookSteps?: readonly { readonly position?: number; readonly text?: string }[];
+  readonly summary?: string;
+  readonly deferredBecause?: readonly string[];
+}
+
+interface RecipesCheckResponse {
+  readonly recipe?: {
+    readonly id?: string;
+    readonly householdId?: string;
+    readonly name?: string;
+    readonly description?: string | null;
+    readonly source?: string;
+    readonly createdAt?: string;
+    readonly updatedAt?: string;
+  };
+  readonly ingredients?: readonly {
+    readonly position?: number;
+    readonly text?: string;
+    readonly status?: "in_pantry" | "missing";
+    readonly matchedPantryItem?: {
+      readonly id?: string;
+      readonly name?: string;
+      readonly quantityEstimate?: string | null;
+      readonly confidence?: number;
+      readonly estimatedExpirationAt?: string | null;
+    };
+  }[];
+  readonly summary?: string;
+  readonly coverage?: {
+    readonly ingredientCount?: number;
+    readonly inPantryCount?: number;
+    readonly missingCount?: number;
+  };
+  readonly deferredBecause?: readonly string[];
+}
+
 interface SetupBootstrapArgs {
   readonly userEmail: string;
   readonly userName: string;
@@ -366,6 +413,14 @@ interface RecipesListArgs {
 }
 
 interface RecipesShowArgs {
+  readonly name: string;
+}
+
+interface RecipesCookArgs {
+  readonly name: string;
+}
+
+interface RecipesCheckArgs {
   readonly name: string;
 }
 
@@ -411,6 +466,8 @@ const helpLines = [
   "  fond recipes list      List saved household recipes",
   "    --limit <n>          Limit recipes shown (1-50)",
   "  fond recipes show <name> Show a saved household recipe",
+  "  fond recipes cook <name> Show a compact cooking card for a saved recipe",
+  "  fond recipes check <name> Compare a saved recipe against active pantry items",
   "  fond pantry              List pantry contents",
   "  fond pantry list         List pantry contents",
   "    --use-soon             Show pantry items nearing expiration",
@@ -601,6 +658,22 @@ const parseRecipesShowArgs = (args: readonly string[]): RecipesShowArgs => {
   const name = args.join(" ").trim();
   if (!name) {
     throw new Error("fond recipes show requires a recipe name.");
+  }
+  return { name };
+};
+
+const parseRecipesCookArgs = (args: readonly string[]): RecipesCookArgs => {
+  const name = args.join(" ").trim();
+  if (!name) {
+    throw new Error("fond recipes cook requires a recipe name.");
+  }
+  return { name };
+};
+
+const parseRecipesCheckArgs = (args: readonly string[]): RecipesCheckArgs => {
+  const name = args.join(" ").trim();
+  if (!name) {
+    throw new Error("fond recipes check requires a recipe name.");
   }
   return { name };
 };
@@ -868,8 +941,87 @@ const showRecipe = async (args: RecipesShowArgs, options: RunFondCliOptions) => 
   });
 };
 
+const cookRecipe = async (args: RecipesCookArgs, options: RunFondCliOptions) => {
+  const url = new URL(`${apiBaseUrlFromEnv(options.env)}/recipes/cook`);
+  url.searchParams.set("name", args.name);
+  const response = await requestJson<RecipesCookResponse>(
+    new Request(url.toString(), { method: "GET" }),
+    options.fetch,
+  );
+  const recipe = response.recipe ?? {};
+
+  options.stdout(`Cook: ${recipe.name ?? args.name}`);
+  if (recipe.description) {
+    options.stdout(recipe.description);
+  }
+  options.stdout("");
+  options.stdout("Prep checklist:");
+  for (const item of response.prepChecklist ?? []) {
+    options.stdout(`[ ] ${item.position ?? ""}. ${item.text ?? ""}`.trim());
+  }
+  options.stdout("");
+  options.stdout("Cooking steps:");
+  for (const step of response.cookSteps ?? []) {
+    options.stdout(`${step.position ?? ""}. ${step.text ?? ""}`.trim());
+  }
+  options.stdout("");
+  options.stdout("No pantry matching, grocery list, timers, or session tracking yet.");
+};
+
+const pantryMatchedLabel = (
+  item: NonNullable<NonNullable<RecipesCheckResponse["ingredients"]>[number]["matchedPantryItem"]>,
+) => {
+  const name = item.name ?? "unknown item";
+  return item.quantityEstimate ? `${name} (${item.quantityEstimate})` : name;
+};
+
+const checkIngredientLine = (
+  prefix: "[x]" | "[ ]",
+  item: NonNullable<RecipesCheckResponse["ingredients"]>[number],
+) => `${prefix} ${item.position ?? ""}. ${item.text ?? ""}`.trim();
+
+const checkRecipe = async (args: RecipesCheckArgs, options: RunFondCliOptions) => {
+  const url = new URL(`${apiBaseUrlFromEnv(options.env)}/recipes/check`);
+  url.searchParams.set("name", args.name);
+  const response = await requestJson<RecipesCheckResponse>(
+    new Request(url.toString(), { method: "GET" }),
+    options.fetch,
+  );
+  const recipe = response.recipe ?? {};
+  const ingredients = response.ingredients ?? [];
+  const inPantry = ingredients.filter((item) => item.status === "in_pantry");
+  const missing = ingredients.filter((item) => item.status !== "in_pantry");
+
+  options.stdout(`Recipe check: ${recipe.name ?? args.name}`);
+  options.stdout(response.summary ?? `${inPantry.length} in pantry, ${missing.length} missing`);
+  options.stdout("");
+  if (inPantry.length > 0) {
+    options.stdout("In pantry:");
+    for (const item of inPantry) {
+      const pantryLabel = item.matchedPantryItem
+        ? ` — pantry: ${pantryMatchedLabel(item.matchedPantryItem)}`
+        : "";
+      options.stdout(`${checkIngredientLine("[x]", item)}${pantryLabel}`);
+    }
+    options.stdout("");
+  }
+  options.stdout("Missing from pantry:");
+  if (missing.length === 0) {
+    options.stdout("No missing saved ingredient strings.");
+  } else {
+    for (const item of missing) {
+      options.stdout(checkIngredientLine("[ ]", item));
+    }
+  }
+  options.stdout("");
+  options.stdout(
+    "No grocery list, shopping suggestion, pantry decrement, or fuzzy ingredient parsing yet.",
+  );
+};
+
 const addPantryItem = async (args: PantryAddArgs, options: RunFondCliOptions) => {
   const body = JSON.stringify({
+    confidence: 1,
     name: args.name,
     ...(args.category ? { category: args.category } : {}),
     ...(args.eventTime ? { eventTime: args.eventTime } : {}),
@@ -1672,6 +1824,14 @@ export const runFondCli = async (options: RunFondCliOptions) => {
       }
       if (subcommand === "show") {
         await showRecipe(parseRecipesShowArgs(rest), options);
+        return 0;
+      }
+      if (subcommand === "cook") {
+        await cookRecipe(parseRecipesCookArgs(rest), options);
+        return 0;
+      }
+      if (subcommand === "check") {
+        await checkRecipe(parseRecipesCheckArgs(rest), options);
         return 0;
       }
       options.stderr(`Unknown recipes command: ${subcommand ?? ""}`);
