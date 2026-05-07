@@ -361,6 +361,85 @@ describe("fond pantry cli", () => {
     expect(riskyOnly.stdout.join("\n").toLowerCase()).not.toContain("grocery");
   });
 
+  test("fond pantry cookable seed calls the seed API route and renders compact pantry seed", async () => {
+    const requests: Request[] = [];
+    const { exitCode, stdout, stderr } = await runCli({
+      argv: ["pantry", "cookable", "seed", "--limit", "3", "--include-risky"],
+      env: {
+        FOND_API_BASE_URL: "http://127.0.0.1:4317",
+      },
+      fetchImpl: async (request) => {
+        requests.push(request instanceof Request ? request : new Request(request));
+        return createJsonResponse({
+          resultClass: "ready",
+          anchor: { id: "salmon", name: "Salmon", quantityEstimate: "1 lb" },
+          companions: [
+            { id: "rice", name: "Rice", quantityEstimate: "2 cups" },
+            { id: "carrots", name: "Carrots" },
+          ],
+          checkFirst: [{ id: "spinach", name: "Spinach", reasons: ["low_confidence", "stale"] }],
+          seed: "Start from Salmon as the pantry seed.",
+          provenance: { actionName: "pantry.cookable.seed" },
+        });
+      },
+    });
+
+    expect(exitCode).toBe(0);
+    expect(stderr).toEqual([]);
+    expect(stdout).toEqual([
+      "Anchor: Salmon — 1 lb",
+      "Companions: Rice — 2 cups, Carrots",
+      "Check first: Spinach [low confidence, stale]",
+      "Start from Salmon as the pantry seed.",
+      "No recipe generated; use this as a pantry seed only.",
+    ]);
+    expect(requests).toHaveLength(1);
+    expect(requests[0].method).toBe("GET");
+    expect(requests[0].url).toBe(
+      "http://127.0.0.1:4317/pantry/cookable/seed?limit=3&includeRisky=true",
+    );
+    expect(stdout.join("\n").toLowerCase()).not.toContain("grocery");
+    expect(stdout.join("\n").toLowerCase()).not.toContain("calories");
+  });
+
+  test("fond pantry cookable seed renders empty and no-safe states without recipes or groceries", async () => {
+    const empty = await runCli({
+      argv: ["pantry", "cookable", "seed"],
+      fetchImpl: async () =>
+        createJsonResponse({
+          resultClass: "empty",
+          anchor: null,
+          companions: [],
+          checkFirst: [],
+          seed: "No active pantry items to seed.",
+          provenance: { actionName: "pantry.cookable.seed" },
+        }),
+    });
+    const riskyOnly = await runCli({
+      argv: ["pantry", "cookable", "seed"],
+      fetchImpl: async () =>
+        createJsonResponse({
+          resultClass: "no_safe_candidates",
+          anchor: null,
+          companions: [],
+          checkFirst: [{ id: "milk", name: "Milk", reasons: ["expired"] }],
+          seed: "No safe pantry seed right now. Check risky items before cooking.",
+          provenance: { actionName: "pantry.cookable.seed" },
+        }),
+    });
+
+    expect(empty.exitCode).toBe(0);
+    expect(empty.stdout).toEqual(["No active pantry items to seed."]);
+    expect(riskyOnly.exitCode).toBe(0);
+    expect(riskyOnly.stdout).toEqual([
+      "No safe pantry seed right now.",
+      "Check first: Milk [expired]",
+      "No safe pantry seed right now. Check risky items before cooking.",
+      "No recipe generated; use this as a pantry seed only.",
+    ]);
+    expect(riskyOnly.stdout.join("\n").toLowerCase()).not.toContain("grocery");
+  });
+
   test("fond pantry cookable why calls the explain API route and renders compact safe primary reasoning", async () => {
     const requests: Request[] = [];
     const { exitCode, stdout, stderr } = await runCli({
