@@ -102,6 +102,20 @@ interface PantryCookableSeedResponse {
   readonly seed?: string;
 }
 
+interface PantrySeedExplainReason {
+  readonly item?: PantryCookableCandidate;
+  readonly reasons?: readonly string[];
+  readonly explanation?: string;
+}
+
+interface PantrySeedExplainResponse extends PantryCookableSeedResponse {
+  readonly anchorReason?: PantrySeedExplainReason | null;
+  readonly companionReasons?: readonly PantrySeedExplainReason[];
+  readonly excludedReasons?: readonly PantrySeedExplainReason[];
+  readonly selectionRules?: readonly string[];
+  readonly explanation?: string;
+}
+
 interface PantryCookableExplainResponse {
   readonly item?: {
     readonly id?: string;
@@ -157,6 +171,7 @@ const helpLines = [
   "  fond pantry cookable     Show safe pantry items to cook around",
   "  fond pantry cookable brief Show safe focus/support/check-first cooking prep",
   "  fond pantry cookable seed Show one safe pantry anchor with companions",
+  "  fond pantry cookable seed why Explain why the pantry seed was selected",
   "  fond pantry cookable why <name> Explain why an item is cookable or check-first",
   "    --limit <n>            Limit safe cookable candidates",
   "    --include-risky        Include unknown-freshness check-first items",
@@ -576,6 +591,47 @@ const renderPantryCookableSeed = (response: PantryCookableSeedResponse, stdout: 
   stdout("No recipe generated; use this as a pantry seed only.");
 };
 
+const renderSeedExplainReason = (reason: PantrySeedExplainReason) => {
+  const item = reason.item ?? {};
+  const label = item.name ?? "Unnamed item";
+  const reasons = (reason.reasons ?? []).map(explainReasonLabel).join(", ");
+
+  return reasons ? `${label} — ${reasons}` : label;
+};
+
+const renderPantrySeedExplain = (response: PantrySeedExplainResponse, stdout: LineWriter) => {
+  if (response.resultClass === "empty") {
+    stdout(response.explanation ?? "No active pantry items to explain.");
+    return;
+  }
+
+  if (response.explanation) {
+    stdout(response.explanation);
+  } else if (response.resultClass === "no_safe_candidates") {
+    stdout("No safe pantry seed right now. Check excluded pantry items before cooking.");
+  }
+
+  if (response.anchorReason) {
+    stdout(`Anchor: ${renderSeedExplainReason(response.anchorReason)}`);
+  }
+
+  const companionReasons = response.companionReasons ?? [];
+  if (companionReasons.length > 0) {
+    stdout(`Companions: ${companionReasons.map(renderSeedExplainReason).join(", ")}`);
+  }
+
+  const excludedReasons = response.excludedReasons ?? [];
+  if (excludedReasons.length > 0) {
+    stdout(`Excluded: ${excludedReasons.map(renderSeedExplainReason).join(", ")}`);
+  }
+
+  for (const rule of response.selectionRules ?? []) {
+    stdout(`Rule: ${rule}`);
+  }
+
+  stdout("No recipe generated; this only explains the pantry seed.");
+};
+
 const explainReasonLabel = (reason: string) => reason.replace(/_/g, " ");
 
 const explainFreshnessLabel = (status: "fresh" | "use_soon" | "expired" | "unknown" | undefined) =>
@@ -705,6 +761,19 @@ const listPantryCookableSeed = async (args: PantryCookableArgs, options: RunFond
   renderPantryCookableSeed(response, options.stdout);
 };
 
+const explainPantryCookableSeed = async (args: PantryCookableArgs, options: RunFondCliOptions) => {
+  const url = new URL(`${apiBaseUrlFromEnv(options.env)}/pantry/cookable/seed/explain`);
+  appendCookableSearchParams(url, args);
+  const response = await requestJson<PantrySeedExplainResponse>(
+    new Request(url.toString(), {
+      method: "GET",
+    }),
+    options.fetch,
+  );
+
+  renderPantrySeedExplain(response, options.stdout);
+};
+
 const explainPantryCookable = async (name: string, options: RunFondCliOptions) => {
   if (!name.trim()) {
     throw new Error("fond pantry cookable why requires a name.");
@@ -754,7 +823,11 @@ export const runFondCli = async (options: RunFondCliOptions) => {
       } else if (rest[0] === "brief") {
         await listPantryCookableBrief(parsePantryCookableArgs(rest.slice(1)), options);
       } else if (rest[0] === "seed") {
-        await listPantryCookableSeed(parsePantryCookableArgs(rest.slice(1)), options);
+        if (rest[1] === "why") {
+          await explainPantryCookableSeed(parsePantryCookableArgs(rest.slice(2)), options);
+        } else {
+          await listPantryCookableSeed(parsePantryCookableArgs(rest.slice(1)), options);
+        }
       } else {
         await listPantryCookable(parsePantryCookableArgs(rest), options);
       }

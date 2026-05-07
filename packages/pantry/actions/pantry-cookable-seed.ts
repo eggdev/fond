@@ -35,9 +35,9 @@ export interface CreatePantryCookableSeedActionOptions {
 }
 
 const actionName = "pantry.cookable.seed" as const;
-const defaultSafeLimit = 5;
+export const pantryCookableSeedDefaultSafeLimit = 5;
 
-const listContentsForHousehold = (
+export const listContentsForPantryCookableSeedHousehold = (
   options: CreatePantryCookableSeedActionOptions,
   input: ListPantryContentsPersistenceInput,
 ) =>
@@ -162,7 +162,7 @@ const selectSeed = (
   };
 };
 
-const toResult = (
+export const pantryCookableSeedResultFromRows = (
   rows: readonly PantryItemPersistenceRow[],
   context: {
     readonly actorId: string;
@@ -176,7 +176,7 @@ const toResult = (
   const { anchor, anchorWasSupportOnly, companions } = selectSeed(
     focus,
     supporting,
-    input.limit ?? defaultSafeLimit,
+    input.limit ?? pantryCookableSeedDefaultSafeLimit,
   );
   const resultClass = resultClassFor(activeRows.length, anchor, anchorWasSupportOnly);
 
@@ -213,10 +213,10 @@ export const createPantryCookableSeedAction = (
         const actor = yield* requireAuthenticatedActor(context.actor, context.auth);
         const household = yield* requireHouseholdContext(context.auth);
         const now = context.clock.now();
-        const rows = yield* listContentsForHousehold(options, {
+        const rows = yield* listContentsForPantryCookableSeedHousehold(options, {
           householdId: household.householdId,
         });
-        const result = toResult(
+        const result = pantryCookableSeedResultFromRows(
           rows,
           {
             actorId: actor.id,

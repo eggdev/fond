@@ -4,6 +4,7 @@ import { pantryCookableBriefRoute } from "@/routes/pantry-cookable-brief-route";
 import { pantryCookableExplainRoute } from "@/routes/pantry-cookable-explain-route";
 import { pantryCookableRoute } from "@/routes/pantry-cookable-route";
 import { pantryCookableSeedRoute } from "@/routes/pantry-cookable-seed-route";
+import { pantrySeedExplainRoute } from "@/routes/pantry-seed-explain-route";
 import { pantryItemCreateRoute } from "@/routes/pantry-item-create-route";
 import { pantryItemConsumeRoute } from "@/routes/pantry-item-consume-route";
 import { pantryItemRemoveRoute } from "@/routes/pantry-item-remove-route";
@@ -17,6 +18,7 @@ export const apiRoutes: readonly ApiRoute[] = [
   pantryContentsListRoute,
   pantryCookableBriefRoute,
   pantryCookableSeedRoute,
+  pantrySeedExplainRoute,
   pantryCookableExplainRoute,
   pantryCookableRoute,
 ];

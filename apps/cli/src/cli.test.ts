@@ -402,6 +402,68 @@ describe("fond pantry cli", () => {
     expect(stdout.join("\n").toLowerCase()).not.toContain("calories");
   });
 
+  test("fond pantry cookable seed why calls the seed explanation API route and renders rationale", async () => {
+    const requests: Request[] = [];
+    const { exitCode, stdout, stderr } = await runCli({
+      argv: ["pantry", "cookable", "seed", "why", "--limit", "3", "--include-risky"],
+      env: {
+        FOND_API_BASE_URL: "http://127.0.0.1:4317",
+      },
+      fetchImpl: async (request) => {
+        requests.push(request instanceof Request ? request : new Request(request));
+        return createJsonResponse({
+          resultClass: "ready",
+          anchor: { id: "salmon", name: "Salmon", quantityEstimate: "1 lb" },
+          companions: [{ id: "rice", name: "Rice", quantityEstimate: "2 cups" }],
+          checkFirst: [{ id: "spinach", name: "Spinach", reasons: ["low_confidence", "stale"] }],
+          anchorReason: {
+            itemId: "salmon",
+            item: { id: "salmon", name: "Salmon" },
+            reasons: ["use_soon"],
+            explanation: "Salmon is the anchor because it is safe and use-soon.",
+          },
+          companionReasons: [
+            {
+              item: { id: "rice", name: "Rice" },
+              reasons: ["fresh"],
+              explanation: "Rice is fresh safe support for Salmon.",
+            },
+          ],
+          excludedReasons: [
+            {
+              item: { id: "spinach", name: "Spinach" },
+              reasons: ["low_confidence", "stale"],
+              explanation: "Spinach needs check-first inspection: low confidence, stale.",
+            },
+          ],
+          selectionRules: [
+            "limit applies to anchor plus companions only; excluded warnings remain separate",
+          ],
+          explanation: "Seed rationale: Salmon is the anchor because it is safe and use-soon.",
+          provenance: { actionName: "pantry.seed.explain", seedActionName: "pantry.cookable.seed" },
+        });
+      },
+    });
+
+    expect(exitCode).toBe(0);
+    expect(stderr).toEqual([]);
+    expect(stdout).toEqual([
+      "Seed rationale: Salmon is the anchor because it is safe and use-soon.",
+      "Anchor: Salmon — use soon",
+      "Companions: Rice — fresh",
+      "Excluded: Spinach — low confidence, stale",
+      "Rule: limit applies to anchor plus companions only; excluded warnings remain separate",
+      "No recipe generated; this only explains the pantry seed.",
+    ]);
+    expect(requests).toHaveLength(1);
+    expect(requests[0].method).toBe("GET");
+    expect(requests[0].url).toBe(
+      "http://127.0.0.1:4317/pantry/cookable/seed/explain?limit=3&includeRisky=true",
+    );
+    expect(stdout.join("\n").toLowerCase()).not.toContain("grocery");
+    expect(stdout.join("\n").toLowerCase()).not.toContain("calories");
+  });
+
   test("fond pantry cookable seed renders empty and no-safe states without recipes or groceries", async () => {
     const empty = await runCli({
       argv: ["pantry", "cookable", "seed"],
