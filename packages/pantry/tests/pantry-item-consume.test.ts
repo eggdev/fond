@@ -32,6 +32,18 @@ const userActor: Actor = {
   subject: { id: "user-1", kind: "user" },
 };
 
+const anonymousActor: Actor = {
+  id: "anonymous",
+  kind: "anonymous",
+};
+
+const defaultInput: PantryItemConsumeInput = { name: "Milk", reason: "used", source: "cli" };
+
+interface InvokeConsumeExitOptions {
+  readonly actor?: Actor;
+  readonly auth?: AuthContext;
+}
+
 const invokeConsumeExit = (
   input: PantryItemConsumeInput,
   consumeItem: (
@@ -58,6 +70,7 @@ const invokeConsumeExit = (
       removedInteractionId: persistenceInput.interactionId ?? null,
     },
   }),
+  options: InvokeConsumeExitOptions = {},
 ) => {
   const action = createPantryItemConsumeAction({ consumeItem });
   const intent = createActionIntent({
@@ -74,8 +87,8 @@ const invokeConsumeExit = (
   const { logger } = createActionLogger();
   const { tracer } = createActionTracer();
   const context = createActionContext({
-    actor: userActor,
-    auth: authenticatedAuth(),
+    actor: options.actor ?? userActor,
+    auth: options.auth ?? authenticatedAuth(),
     clock: { now: () => new Date("2026-05-06T12:00:00.000Z") },
     emit,
     intent,
@@ -146,6 +159,82 @@ describe("pantry.item.consume", () => {
     expect(exit._tag).toBe("Success");
     if (exit._tag === "Success") {
       expect(exit.value).toMatchObject({ consumed: false, item: null });
+    }
+  });
+
+  test("fails closed for anonymous actors before persistence", async () => {
+    let called = false;
+    const exit = await invokeConsumeExit(
+      defaultInput,
+      async () => {
+        called = true;
+        return { consumed: false, item: null };
+      },
+      {
+        actor: anonymousActor,
+        auth: { authenticated: false, claims: {} },
+      },
+    );
+
+    expect(called).toBe(false);
+    expect(exit._tag).toBe("Failure");
+    if (exit._tag === "Failure") {
+      expect(Option.getOrUndefined(Cause.failureOption(exit.cause))).toMatchObject({
+        problem: {
+          category: "auth",
+          code: "auth.unauthenticated",
+        },
+      });
+    }
+  });
+
+  test("fails closed when household context is absent before persistence", async () => {
+    let called = false;
+    const exit = await invokeConsumeExit(
+      defaultInput,
+      async () => {
+        called = true;
+        return { consumed: false, item: null };
+      },
+      {
+        auth: authenticatedAuth({ household: undefined }),
+      },
+    );
+
+    expect(called).toBe(false);
+    expect(exit._tag).toBe("Failure");
+    if (exit._tag === "Failure") {
+      expect(Option.getOrUndefined(Cause.failureOption(exit.cause))).toMatchObject({
+        problem: {
+          code: "auth.missing_household_context",
+        },
+      });
+    }
+  });
+
+  test("fails unauthorized household roles before persistence", async () => {
+    let called = false;
+    const exit = await invokeConsumeExit(
+      defaultInput,
+      async () => {
+        called = true;
+        return { consumed: false, item: null };
+      },
+      {
+        auth: authenticatedAuth({ household: { householdId: "hh-1", role: "viewer" } }),
+      },
+    );
+
+    expect(called).toBe(false);
+    expect(exit._tag).toBe("Failure");
+    if (exit._tag === "Failure") {
+      expect(Option.getOrUndefined(Cause.failureOption(exit.cause))).toMatchObject({
+        problem: {
+          category: "authorization",
+          code: "pantry.item_consume.unauthorized_role",
+          metadata: { role: "viewer" },
+        },
+      });
     }
   });
 
