@@ -29,9 +29,9 @@ export interface CreatePantryCookableListActionOptions {
 }
 
 const actionName = "pantry.cookable.list" as const;
-const safeConfidenceThreshold = 0.5;
-const staleAfterMs = 30 * 24 * 60 * 60 * 1000;
-const staleConfidencePenalty = 0.2;
+export const pantryCookableSafeConfidenceThreshold = 0.5;
+export const pantryCookableStaleAfterMs = 30 * 24 * 60 * 60 * 1000;
+export const pantryCookableStaleConfidencePenalty = 0.2;
 
 const listContentsForHousehold = (
   options: CreatePantryCookableListActionOptions,
@@ -63,14 +63,20 @@ const listContentsForHousehold = (
       }),
   });
 
-const isStale = (row: PantryItemPersistenceRow, now: Date): boolean =>
-  now.getTime() - row.eventTime.getTime() > staleAfterMs;
+export const pantryCookableIsStale = (row: PantryItemPersistenceRow, now: Date): boolean =>
+  now.getTime() - row.eventTime.getTime() > pantryCookableStaleAfterMs;
 
-const effectiveConfidenceFor = (row: PantryItemPersistenceRow, stale: boolean): number =>
-  Math.max(0, stale ? row.confidence - staleConfidencePenalty : row.confidence);
+export const pantryCookableEffectiveConfidenceFor = (
+  row: PantryItemPersistenceRow,
+  stale: boolean,
+): number =>
+  Math.max(0, stale ? row.confidence - pantryCookableStaleConfidencePenalty : row.confidence);
 
-const toCandidate = (row: PantryItemPersistenceRow, now: Date): PantryCookableCandidate => {
-  const stale = isStale(row, now);
+export const pantryCookableToCandidate = (
+  row: PantryItemPersistenceRow,
+  now: Date,
+): PantryCookableCandidate => {
+  const stale = pantryCookableIsStale(row, now);
 
   return {
     id: row.id,
@@ -80,11 +86,11 @@ const toCandidate = (row: PantryItemPersistenceRow, now: Date): PantryCookableCa
     category: row.category,
     estimatedExpirationAt: row.estimatedExpirationAt?.toISOString() ?? null,
     freshnessStatus: freshnessStatusFor(row.estimatedExpirationAt, now),
-    effectiveConfidence: effectiveConfidenceFor(row, stale),
+    effectiveConfidence: pantryCookableEffectiveConfidenceFor(row, stale),
   };
 };
 
-const riskReasonsFor = (
+export const pantryCookableRiskReasonsFor = (
   candidate: PantryCookableCandidate,
   row: PantryItemPersistenceRow,
   now: Date,
@@ -97,10 +103,10 @@ const riskReasonsFor = (
   if (candidate.freshnessStatus === "unknown") {
     reasons.push("unknown_freshness");
   }
-  if (candidate.effectiveConfidence < safeConfidenceThreshold) {
+  if (candidate.effectiveConfidence < pantryCookableSafeConfidenceThreshold) {
     reasons.push("low_confidence");
   }
-  if (isStale(row, now)) {
+  if (pantryCookableIsStale(row, now)) {
     reasons.push("stale");
   }
 
@@ -112,7 +118,7 @@ const expirationTime = (candidate: PantryCookableCandidate): number =>
     ? new Date(candidate.estimatedExpirationAt).getTime()
     : Number.MAX_SAFE_INTEGER;
 
-const byCookingPriority = (
+export const pantryCookableByCookingPriority = (
   left: PantryCookableCandidate,
   right: PantryCookableCandidate,
 ): number => {
@@ -155,7 +161,7 @@ const applySafeLimit = (
     return { primary, supporting };
   }
 
-  const safe = [...primary, ...supporting].sort(byCookingPriority).slice(0, limit);
+  const safe = [...primary, ...supporting].sort(pantryCookableByCookingPriority).slice(0, limit);
 
   return {
     primary: safe.filter((candidate) => candidate.freshnessStatus === "use_soon"),
@@ -197,8 +203,8 @@ const toResult = (
   const risky: PantryCookableRiskyCandidate[] = [];
 
   for (const row of activeRows) {
-    const candidate = toCandidate(row, context.now);
-    const reasons = riskReasonsFor(candidate, row, context.now);
+    const candidate = pantryCookableToCandidate(row, context.now);
+    const reasons = pantryCookableRiskReasonsFor(candidate, row, context.now);
 
     if (reasons.length > 0) {
       if (candidate.freshnessStatus !== "unknown" || input.includeRisky === true) {
@@ -214,8 +220,8 @@ const toResult = (
     }
   }
 
-  primary.sort(byCookingPriority);
-  supporting.sort(byCookingPriority);
+  primary.sort(pantryCookableByCookingPriority);
+  supporting.sort(pantryCookableByCookingPriority);
   risky.sort(byRiskyPriority);
 
   const limitedSafe = applySafeLimit(primary, supporting, input.limit);

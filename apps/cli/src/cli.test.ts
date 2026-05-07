@@ -282,6 +282,90 @@ describe("fond pantry cli", () => {
     expect(stdout.join("\n").toLowerCase()).not.toContain("calories");
   });
 
+  test("fond pantry cookable why calls the explain API route and renders compact safe primary reasoning", async () => {
+    const requests: Request[] = [];
+    const { exitCode, stdout, stderr } = await runCli({
+      argv: ["pantry", "cookable", "why", "Salmon"],
+      env: {
+        FOND_API_BASE_URL: "http://127.0.0.1:4317",
+      },
+      fetchImpl: async (request) => {
+        requests.push(request instanceof Request ? request : new Request(request));
+        return createJsonResponse({
+          item: {
+            id: "salmon",
+            name: "Salmon",
+            estimatedExpirationAt: "2026-05-06T00:00:00.000Z",
+            freshnessStatus: "use_soon",
+            effectiveConfidence: 0.92,
+          },
+          matchedCount: 1,
+          reasons: [],
+          resultClass: "safe_primary",
+          explanation: "Salmon is cook-first because it is use-soon.",
+          provenance: { actionName: "pantry.cookable.explain" },
+        });
+      },
+    });
+
+    expect(exitCode).toBe(0);
+    expect(stderr).toEqual([]);
+    expect(stdout).toEqual(["Salmon: cook first — use soon; confidence 0.92; expires 2026-05-06"]);
+    expect(requests).toHaveLength(1);
+    expect(requests[0].method).toBe("GET");
+    expect(requests[0].url).toBe("http://127.0.0.1:4317/pantry/cookable/explain?name=Salmon");
+    expect(stdout.join("\n").toLowerCase()).not.toContain("recipe");
+    expect(stdout.join("\n").toLowerCase()).not.toContain("grocery");
+    expect(stdout.join("\n").toLowerCase()).not.toContain("calories");
+  });
+
+  test("fond pantry cookable why renders check-first language without promoting risky input", async () => {
+    const { exitCode, stdout, stderr } = await runCli({
+      argv: ["pantry", "cookable", "why", "spinach"],
+      fetchImpl: async () =>
+        createJsonResponse({
+          item: {
+            id: "spinach",
+            name: "Spinach",
+            freshnessStatus: "fresh",
+            effectiveConfidence: 0.2,
+          },
+          matchedCount: 1,
+          reasons: ["low_confidence", "stale"],
+          resultClass: "check_first",
+          explanation: "Spinach needs check first: low confidence, stale.",
+          provenance: { actionName: "pantry.cookable.explain" },
+        }),
+    });
+
+    expect(exitCode).toBe(0);
+    expect(stderr).toEqual([]);
+    expect(stdout).toEqual(["Spinach: check first — low confidence, stale; confidence 0.20"]);
+    expect(stdout.join("\n").toLowerCase()).not.toContain("cook first");
+    expect(stdout.join("\n").toLowerCase()).not.toContain("good support");
+  });
+
+  test("fond pantry cookable why renders not-found items without safe cooking language", async () => {
+    const { exitCode, stdout, stderr } = await runCli({
+      argv: ["pantry", "cookable", "why", "salmon"],
+      fetchImpl: async () =>
+        createJsonResponse({
+          item: null,
+          matchedCount: 0,
+          reasons: [],
+          resultClass: "not_found",
+          explanation: "No active pantry item named salmon was found.",
+          provenance: { actionName: "pantry.cookable.explain" },
+        }),
+    });
+
+    expect(exitCode).toBe(0);
+    expect(stderr).toEqual([]);
+    expect(stdout).toEqual(["salmon: not found — no active pantry item named salmon was found"]);
+    expect(stdout.join("\n").toLowerCase()).not.toContain("cook first");
+    expect(stdout.join("\n").toLowerCase()).not.toContain("good support");
+  });
+
   test("fond pantry cookable renders no safe candidates without promoting risky items", async () => {
     const { exitCode, stdout, stderr } = await runCli({
       argv: ["pantry", "cookable"],

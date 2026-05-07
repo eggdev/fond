@@ -86,6 +86,20 @@ interface PantryCookableResponse {
   };
 }
 
+interface PantryCookableExplainResponse {
+  readonly item?: {
+    readonly id?: string;
+    readonly name?: string;
+    readonly estimatedExpirationAt?: string | null;
+    readonly freshnessStatus?: "fresh" | "use_soon" | "expired" | "unknown";
+    readonly effectiveConfidence?: number;
+  } | null;
+  readonly matchedCount?: number;
+  readonly reasons?: readonly string[];
+  readonly resultClass?: "safe_primary" | "safe_supporting" | "check_first" | "not_found";
+  readonly explanation?: string;
+}
+
 interface PantryAddArgs {
   readonly category?: string;
   readonly eventTime?: string;
@@ -125,6 +139,7 @@ const helpLines = [
   "    --category <category>  Filter listed items by category",
   "    --query <text>         Filter listed items by name text",
   "  fond pantry cookable     Show safe pantry items to cook around",
+  "  fond pantry cookable why <name> Explain why an item is cookable or check-first",
   "    --limit <n>            Limit safe cookable candidates",
   "    --include-risky        Include unknown-freshness check-first items",
   "  fond pantry add <name>   Add a pantry item",
@@ -482,6 +497,53 @@ const renderPantryCookable = (response: PantryCookableResponse, stdout: LineWrit
   }
 };
 
+const explainReasonLabel = (reason: string) => reason.replace(/_/g, " ");
+
+const explainFreshnessLabel = (status: "fresh" | "use_soon" | "expired" | "unknown" | undefined) =>
+  status === "use_soon"
+    ? "use soon"
+    : status === "unknown"
+      ? "unknown freshness"
+      : status === "fresh" || status === "expired"
+        ? status
+        : null;
+
+const formatExpirationDate = (value: string | null | undefined) =>
+  value ? value.slice(0, 10) : null;
+
+const formatConfidence = (value: number | undefined) =>
+  typeof value === "number" ? value.toFixed(2) : null;
+
+const renderPantryCookableExplain = (
+  name: string,
+  response: PantryCookableExplainResponse,
+  stdout: LineWriter,
+) => {
+  const itemName = response.item?.name ?? name;
+  if (response.resultClass === "not_found" || response.item === null) {
+    stdout(`${itemName}: not found — no active pantry item named ${name.toLowerCase()} was found`);
+    return;
+  }
+
+  const prefix =
+    response.resultClass === "safe_primary"
+      ? "cook first"
+      : response.resultClass === "safe_supporting"
+        ? "good support"
+        : "check first";
+  const reasons = (response.reasons ?? []).map(explainReasonLabel);
+  const freshness = explainFreshnessLabel(response.item?.freshnessStatus);
+  const confidence = formatConfidence(response.item?.effectiveConfidence);
+  const expiration = formatExpirationDate(response.item?.estimatedExpirationAt);
+  const signalParts = [
+    reasons.length > 0 ? reasons.join(", ") : freshness,
+    confidence ? `confidence ${confidence}` : null,
+    expiration ? `expires ${expiration}` : null,
+  ].filter((part): part is string => Boolean(part));
+
+  stdout(`${itemName}: ${prefix} — ${signalParts.join("; ")}`);
+};
+
 const renderPantryList = (
   response: PantryListResponse,
   stdout: LineWriter,
@@ -538,6 +600,22 @@ const listPantryCookable = async (args: PantryCookableArgs, options: RunFondCliO
   renderPantryCookable(response, options.stdout);
 };
 
+const explainPantryCookable = async (name: string, options: RunFondCliOptions) => {
+  if (!name.trim()) {
+    throw new Error("fond pantry cookable why requires a name.");
+  }
+  const url = new URL(`${apiBaseUrlFromEnv(options.env)}/pantry/cookable/explain`);
+  url.searchParams.set("name", name);
+  const response = await requestJson<PantryCookableExplainResponse>(
+    new Request(url.toString(), {
+      method: "GET",
+    }),
+    options.fetch,
+  );
+
+  renderPantryCookableExplain(name, response, options.stdout);
+};
+
 export const runFondCli = async (options: RunFondCliOptions) => {
   const [command, subcommand, ...rest] = options.argv;
 
@@ -566,7 +644,11 @@ export const runFondCli = async (options: RunFondCliOptions) => {
     }
 
     if (subcommand === "cookable") {
-      await listPantryCookable(parsePantryCookableArgs(rest), options);
+      if (rest[0] === "why") {
+        await explainPantryCookable(rest.slice(1).join(" "), options);
+      } else {
+        await listPantryCookable(parsePantryCookableArgs(rest), options);
+      }
       return 0;
     }
 
