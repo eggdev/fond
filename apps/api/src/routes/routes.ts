@@ -1,5 +1,6 @@
 import type { ApiRoute } from "@/contracts/api-route";
 import { pantryContentsListRoute } from "@/routes/pantry-contents-list-route";
+import { pantryCookableBriefRoute } from "@/routes/pantry-cookable-brief-route";
 import { pantryCookableExplainRoute } from "@/routes/pantry-cookable-explain-route";
 import { pantryCookableRoute } from "@/routes/pantry-cookable-route";
 import { pantryItemCreateRoute } from "@/routes/pantry-item-create-route";
@@ -13,6 +14,7 @@ export const apiRoutes: readonly ApiRoute[] = [
   pantryItemConsumeRoute,
   pantryItemRemoveRoute,
   pantryContentsListRoute,
+  pantryCookableBriefRoute,
   pantryCookableExplainRoute,
   pantryCookableRoute,
 ];

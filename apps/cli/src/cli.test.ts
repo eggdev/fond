@@ -282,6 +282,85 @@ describe("fond pantry cli", () => {
     expect(stdout.join("\n").toLowerCase()).not.toContain("calories");
   });
 
+  test("fond pantry cookable brief calls the brief API route and renders compact cooking prep", async () => {
+    const requests: Request[] = [];
+    const { exitCode, stdout, stderr } = await runCli({
+      argv: ["pantry", "cookable", "brief", "--limit", "3", "--include-risky"],
+      env: {
+        FOND_API_BASE_URL: "http://127.0.0.1:4317",
+      },
+      fetchImpl: async (request) => {
+        requests.push(request instanceof Request ? request : new Request(request));
+        return createJsonResponse({
+          resultClass: "ready",
+          focus: [{ id: "salmon", name: "Salmon", quantityEstimate: "1 lb" }],
+          supporting: [
+            { id: "rice", name: "Rice", quantityEstimate: "2 cups" },
+            { id: "carrots", name: "Carrots" },
+          ],
+          checkFirst: [{ id: "spinach", name: "Spinach", reasons: ["low_confidence", "stale"] }],
+          brief: "Focus on Salmon before lower-urgency ingredients.",
+          provenance: { actionName: "pantry.cookable.brief" },
+        });
+      },
+    });
+
+    expect(exitCode).toBe(0);
+    expect(stderr).toEqual([]);
+    expect(stdout).toEqual([
+      "Focus: Salmon — 1 lb",
+      "Support: Rice — 2 cups, Carrots",
+      "Check first: Spinach [low confidence, stale]",
+      "Focus on Salmon before lower-urgency ingredients.",
+      "No recipe generated; confirm check-first items before cooking.",
+    ]);
+    expect(requests).toHaveLength(1);
+    expect(requests[0].method).toBe("GET");
+    expect(requests[0].url).toBe(
+      "http://127.0.0.1:4317/pantry/cookable/brief?limit=3&includeRisky=true",
+    );
+    expect(stdout.join("\n").toLowerCase()).not.toContain("grocery");
+    expect(stdout.join("\n").toLowerCase()).not.toContain("calories");
+  });
+
+  test("fond pantry cookable brief renders empty and no-safe states without recipes or groceries", async () => {
+    const empty = await runCli({
+      argv: ["pantry", "cookable", "brief"],
+      fetchImpl: async () =>
+        createJsonResponse({
+          resultClass: "empty",
+          focus: [],
+          supporting: [],
+          checkFirst: [],
+          brief: "No active pantry items to brief.",
+          provenance: { actionName: "pantry.cookable.brief" },
+        }),
+    });
+    const riskyOnly = await runCli({
+      argv: ["pantry", "cookable", "brief"],
+      fetchImpl: async () =>
+        createJsonResponse({
+          resultClass: "no_safe_candidates",
+          focus: [],
+          supporting: [],
+          checkFirst: [{ id: "milk", name: "Milk", reasons: ["expired"] }],
+          brief: "No safe pantry candidates right now. Check risky items before cooking.",
+          provenance: { actionName: "pantry.cookable.brief" },
+        }),
+    });
+
+    expect(empty.exitCode).toBe(0);
+    expect(empty.stdout).toEqual(["No active pantry items to brief."]);
+    expect(riskyOnly.exitCode).toBe(0);
+    expect(riskyOnly.stdout).toEqual([
+      "No safe pantry candidates right now.",
+      "Check first: Milk [expired]",
+      "No safe pantry candidates right now. Check risky items before cooking.",
+      "No recipe generated; confirm check-first items before cooking.",
+    ]);
+    expect(riskyOnly.stdout.join("\n").toLowerCase()).not.toContain("grocery");
+  });
+
   test("fond pantry cookable why calls the explain API route and renders compact safe primary reasoning", async () => {
     const requests: Request[] = [];
     const { exitCode, stdout, stderr } = await runCli({

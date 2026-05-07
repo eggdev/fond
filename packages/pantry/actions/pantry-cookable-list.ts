@@ -137,7 +137,7 @@ export const pantryCookableByCookingPriority = (
   return left.normalizedName.localeCompare(right.normalizedName);
 };
 
-const byRiskyPriority = (
+export const pantryCookableRiskyByCookingPriority = (
   left: PantryCookableRiskyCandidate,
   right: PantryCookableRiskyCandidate,
 ): number => {
@@ -222,7 +222,7 @@ const toResult = (
 
   primary.sort(pantryCookableByCookingPriority);
   supporting.sort(pantryCookableByCookingPriority);
-  risky.sort(byRiskyPriority);
+  risky.sort(pantryCookableRiskyByCookingPriority);
 
   const limitedSafe = applySafeLimit(primary, supporting, input.limit);
   const resultClass = toResultClass(

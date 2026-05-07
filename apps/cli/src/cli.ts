@@ -86,6 +86,14 @@ interface PantryCookableResponse {
   };
 }
 
+interface PantryCookableBriefResponse {
+  readonly resultClass?: "ready" | "support_only" | "no_safe_candidates" | "empty";
+  readonly focus?: readonly PantryCookableCandidate[];
+  readonly supporting?: readonly PantryCookableCandidate[];
+  readonly checkFirst?: readonly PantryRiskyCookableCandidate[];
+  readonly brief?: string;
+}
+
 interface PantryCookableExplainResponse {
   readonly item?: {
     readonly id?: string;
@@ -139,6 +147,7 @@ const helpLines = [
   "    --category <category>  Filter listed items by category",
   "    --query <text>         Filter listed items by name text",
   "  fond pantry cookable     Show safe pantry items to cook around",
+  "  fond pantry cookable brief Show safe focus/support/check-first cooking prep",
   "  fond pantry cookable why <name> Explain why an item is cookable or check-first",
   "    --limit <n>            Limit safe cookable candidates",
   "    --include-risky        Include unknown-freshness check-first items",
@@ -465,7 +474,7 @@ const cookableRiskReasons = (item: PantryRiskyCookableCandidate) => {
 };
 
 const renderCookableSection = (
-  label: "Cook first" | "Good support",
+  label: "Cook first" | "Good support" | "Focus" | "Support",
   items: readonly PantryCookableCandidate[],
   stdout: LineWriter,
 ) => {
@@ -495,6 +504,37 @@ const renderPantryCookable = (response: PantryCookableResponse, stdout: LineWrit
         .join(", ")}`,
     );
   }
+};
+
+const renderPantryCookableBrief = (response: PantryCookableBriefResponse, stdout: LineWriter) => {
+  const focus = response.focus ?? [];
+  const supporting = response.supporting ?? [];
+  const checkFirst = response.checkFirst ?? [];
+
+  if (response.resultClass === "empty") {
+    stdout(response.brief ?? "No active pantry items to brief.");
+    return;
+  }
+
+  if (focus.length === 0 && supporting.length === 0) {
+    stdout("No safe pantry candidates right now.");
+  } else {
+    renderCookableSection("Focus", focus, stdout);
+    renderCookableSection("Support", supporting, stdout);
+  }
+
+  if (checkFirst.length > 0) {
+    stdout(
+      `Check first: ${checkFirst
+        .map((item) => `${cookableItemLabel(item)}${cookableRiskReasons(item)}`)
+        .join(", ")}`,
+    );
+  }
+
+  if (response.brief) {
+    stdout(response.brief);
+  }
+  stdout("No recipe generated; confirm check-first items before cooking.");
 };
 
 const explainReasonLabel = (reason: string) => reason.replace(/_/g, " ");
@@ -600,6 +640,19 @@ const listPantryCookable = async (args: PantryCookableArgs, options: RunFondCliO
   renderPantryCookable(response, options.stdout);
 };
 
+const listPantryCookableBrief = async (args: PantryCookableArgs, options: RunFondCliOptions) => {
+  const url = new URL(`${apiBaseUrlFromEnv(options.env)}/pantry/cookable/brief`);
+  appendCookableSearchParams(url, args);
+  const response = await requestJson<PantryCookableBriefResponse>(
+    new Request(url.toString(), {
+      method: "GET",
+    }),
+    options.fetch,
+  );
+
+  renderPantryCookableBrief(response, options.stdout);
+};
+
 const explainPantryCookable = async (name: string, options: RunFondCliOptions) => {
   if (!name.trim()) {
     throw new Error("fond pantry cookable why requires a name.");
@@ -646,6 +699,8 @@ export const runFondCli = async (options: RunFondCliOptions) => {
     if (subcommand === "cookable") {
       if (rest[0] === "why") {
         await explainPantryCookable(rest.slice(1).join(" "), options);
+      } else if (rest[0] === "brief") {
+        await listPantryCookableBrief(parsePantryCookableArgs(rest.slice(1)), options);
       } else {
         await listPantryCookable(parsePantryCookableArgs(rest), options);
       }
