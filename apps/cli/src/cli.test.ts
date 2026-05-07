@@ -361,6 +361,130 @@ describe("fond pantry cli", () => {
     expect(riskyOnly.stdout.join("\n").toLowerCase()).not.toContain("grocery");
   });
 
+  test("fond pantry cookable handoff calls the handoff API route and renders a recipe-free packet", async () => {
+    const requests: Request[] = [];
+    const { exitCode, stdout, stderr } = await runCli({
+      argv: ["pantry", "cookable", "handoff", "--limit", "3", "--include-risky"],
+      env: {
+        FOND_API_BASE_URL: "http://127.0.0.1:4317",
+      },
+      fetchImpl: async (request) => {
+        requests.push(request instanceof Request ? request : new Request(request));
+        return createJsonResponse({
+          resultClass: "ready",
+          seed: {
+            anchor: { id: "salmon", name: "Salmon", quantityEstimate: "1 lb" },
+            companions: [{ id: "rice", name: "Rice", quantityEstimate: "2 cups" }],
+            checkFirst: [{ id: "spinach", name: "Spinach", reasons: ["low_confidence", "stale"] }],
+          },
+          safeToUse: [
+            { id: "salmon", name: "Salmon", quantityEstimate: "1 lb" },
+            { id: "rice", name: "Rice", quantityEstimate: "2 cups" },
+          ],
+          checkFirst: [{ id: "spinach", name: "Spinach", reasons: ["low_confidence", "stale"] }],
+          handoff:
+            "Cooking handoff: Start from Salmon; safe companions: Rice. Check first: Spinach. No recipe generated.",
+          packet: {
+            anchorName: "Salmon",
+            companionNames: ["Rice"],
+            avoidNames: ["Spinach"],
+            reasonSummary: "Salmon is safe and use-soon.",
+            sourceActionName: "pantry.seed.explain",
+            noRecipeGenerated: true,
+          },
+          provenance: {
+            actionName: "pantry.cooking.handoff",
+            sourceActionName: "pantry.seed.explain",
+            seedActionName: "pantry.cookable.seed",
+          },
+        });
+      },
+    });
+
+    expect(exitCode).toBe(0);
+    expect(stderr).toEqual([]);
+    expect(stdout).toEqual([
+      "Cooking handoff: Start from Salmon; safe companions: Rice. Check first: Spinach. No recipe generated.",
+      "Safe to use: Salmon — 1 lb, Rice — 2 cups",
+      "Check first: Spinach [low confidence, stale]",
+      "Avoid for this packet: Spinach",
+      "Why: Salmon is safe and use-soon.",
+      "No recipe generated; use this as a pantry-to-cooking handoff packet only.",
+    ]);
+    expect(requests).toHaveLength(1);
+    expect(requests[0].method).toBe("GET");
+    expect(requests[0].url).toBe(
+      "http://127.0.0.1:4317/pantry/cookable/handoff?limit=3&includeRisky=true",
+    );
+    const output = stdout.join("\n").toLowerCase();
+    expect(output).not.toContain("grocery");
+    expect(output).not.toContain("shopping");
+    expect(output).not.toContain("calories");
+    expect(output).not.toContain("meal plan");
+  });
+
+  test("fond pantry cookable handoff renders empty and no-safe states without recipes or groceries", async () => {
+    const empty = await runCli({
+      argv: ["pantry", "cookable", "handoff"],
+      fetchImpl: async () =>
+        createJsonResponse({
+          resultClass: "empty",
+          seed: { anchor: null, companions: [], checkFirst: [] },
+          safeToUse: [],
+          checkFirst: [],
+          handoff: "No active pantry items to hand off. No recipe generated.",
+          packet: {
+            anchorName: null,
+            companionNames: [],
+            avoidNames: [],
+            reasonSummary: "No active pantry items to hand off.",
+            sourceActionName: "pantry.seed.explain",
+            noRecipeGenerated: true,
+          },
+          provenance: { actionName: "pantry.cooking.handoff" },
+        }),
+    });
+    const riskyOnly = await runCli({
+      argv: ["pantry", "cookable", "handoff"],
+      fetchImpl: async () =>
+        createJsonResponse({
+          resultClass: "no_safe_candidates",
+          seed: {
+            anchor: null,
+            companions: [],
+            checkFirst: [{ id: "milk", name: "Milk", reasons: ["expired"] }],
+          },
+          safeToUse: [],
+          checkFirst: [{ id: "milk", name: "Milk", reasons: ["expired"] }],
+          handoff:
+            "No safe pantry candidates right now. Check first before cooking. No recipe generated.",
+          packet: {
+            anchorName: null,
+            companionNames: [],
+            avoidNames: ["Milk"],
+            reasonSummary:
+              "No safe pantry candidates right now; inspect check-first items before cooking.",
+            sourceActionName: "pantry.seed.explain",
+            noRecipeGenerated: true,
+          },
+          provenance: { actionName: "pantry.cooking.handoff" },
+        }),
+    });
+
+    expect(empty.exitCode).toBe(0);
+    expect(empty.stdout).toEqual(["No active pantry items to hand off."]);
+    expect(riskyOnly.exitCode).toBe(0);
+    expect(riskyOnly.stdout).toEqual([
+      "No safe pantry candidates right now. Check first before cooking. No recipe generated.",
+      "Check first: Milk [expired]",
+      "Avoid for this packet: Milk",
+      "Why: No safe pantry candidates right now; inspect check-first items before cooking.",
+      "No recipe generated; use this as a pantry-to-cooking handoff packet only.",
+    ]);
+    expect(riskyOnly.stdout.join("\n").toLowerCase()).not.toContain("grocery");
+    expect(riskyOnly.stdout.join("\n").toLowerCase()).not.toContain("shopping");
+  });
+
   test("fond pantry cookable seed calls the seed API route and renders compact pantry seed", async () => {
     const requests: Request[] = [];
     const { exitCode, stdout, stderr } = await runCli({

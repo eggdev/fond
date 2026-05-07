@@ -2,6 +2,7 @@ import type { ApiRoute } from "@/contracts/api-route";
 import { pantryContentsListRoute } from "@/routes/pantry-contents-list-route";
 import { pantryCookableBriefRoute } from "@/routes/pantry-cookable-brief-route";
 import { pantryCookableExplainRoute } from "@/routes/pantry-cookable-explain-route";
+import { pantryCookingHandoffRoute } from "@/routes/pantry-cooking-handoff-route";
 import { pantryCookableRoute } from "@/routes/pantry-cookable-route";
 import { pantryCookableSeedRoute } from "@/routes/pantry-cookable-seed-route";
 import { pantrySeedExplainRoute } from "@/routes/pantry-seed-explain-route";
@@ -19,6 +20,7 @@ export const apiRoutes: readonly ApiRoute[] = [
   pantryCookableBriefRoute,
   pantryCookableSeedRoute,
   pantrySeedExplainRoute,
+  pantryCookingHandoffRoute,
   pantryCookableExplainRoute,
   pantryCookableRoute,
 ];
