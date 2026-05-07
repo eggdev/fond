@@ -1,0 +1,10 @@
+{
+  "name": "@repo/pantry",
+  "private": true,
+  "nx": {
+    "tags": [
+      "kind:domain",
+      "exposure:public"
+    ]
+  }
+}

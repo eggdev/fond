@@ -1,0 +1,10 @@
+{
+  "name": "@repo/api",
+  "private": true,
+  "nx": {
+    "tags": [
+      "kind:app",
+      "exposure:public"
+    ]
+  }
+}

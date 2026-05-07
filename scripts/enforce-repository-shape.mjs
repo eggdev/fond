@@ -1,7 +1,9 @@
 import { readdirSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 
-const rootDir = process.cwd();
+const rootDir = process.env.FOND_ENFORCE_ROOT
+  ? join(process.cwd(), process.env.FOND_ENFORCE_ROOT)
+  : process.cwd();
 const roots = ["apps", "packages"];
 const forbiddenNames = new Set([
   "index.ts",

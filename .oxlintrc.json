@@ -8,6 +8,7 @@
     "**/build/**",
     "**/_bmad/**",
     "**/.claude/skills/**",
+    "scripts/enforcement-fixtures/**",
     "docs/**/*.xml"
   ],
   "rules": {

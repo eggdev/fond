@@ -26,6 +26,14 @@ describe("action generator", () => {
     expect(tree.exists("packages/projects/contracts/archive-project-result.ts")).toBe(true);
     expect(tree.exists("packages/projects/tests/archive-project.test.ts")).toBe(true);
 
+    const generatedAction = tree.read("packages/projects/actions/archive-project.ts", "utf8") ?? "";
+    const generatedTest =
+      tree.read("packages/projects/tests/archive-project.test.ts", "utf8") ?? "";
+
+    expect(generatedAction).not.toContain("createDatabaseClient");
+    expect(generatedAction).not.toContain("@repo/database");
+    expect(generatedTest).toContain("BDD: Given the archive-project action scaffold");
+
     expect(
       JSON.parse(tree.read("packages/projects/package.json", "utf8") ?? "{}"),
     ).not.toHaveProperty("exports");

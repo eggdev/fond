@@ -2,7 +2,9 @@ import { readFileSync, readdirSync } from "node:fs";
 import { join, relative, sep } from "node:path";
 import ts from "typescript";
 
-const rootDir = process.cwd();
+const rootDir = process.env.FOND_ENFORCE_ROOT
+  ? join(process.cwd(), process.env.FOND_ENFORCE_ROOT)
+  : process.cwd();
 const projectRoots = [];
 
 const isProjectFile = (entryName) => entryName === "package.json" || entryName === "tsconfig.json";

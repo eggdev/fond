@@ -16,7 +16,9 @@ This page records which first-pantry-slice quality gates are executable today an
 - `bun run format:check` — runs Oxfmt in check mode.
 - `bun run lint:code` — runs Oxlint with denied warnings.
 
-The enforcement scripts support targeted negative fixtures through `FOND_ENFORCE_ROOT=<fixture-root> bun run <gate>`. Fixtures live under `scripts/enforcement-fixtures/` and are not production code.
+The enforcement scripts support targeted negative fixtures through `FOND_ENFORCE_ROOT=<fixture-root> bun run <gate>`. Fixtures live under `scripts/enforcement-fixtures/` and are not production code. Each static gate that protects a foundation boundary should have a `scripts/enforce-*.test.ts` BDD fixture test proving both the current repo pass case and at least one negative fixture.
+
+Generator templates are also part of the governance surface. When a generator creates a domain action/query/projection slice, its tests should assert that the generated files use BDD names, direct `@repo/*/...` file imports, no package-root exports, and no direct database access unless the generator is explicitly for a persistence adapter.
 
 ## Planned/reviewer-only for the first pantry slice
 

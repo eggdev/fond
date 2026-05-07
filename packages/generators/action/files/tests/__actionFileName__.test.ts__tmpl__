@@ -12,7 +12,7 @@ import { createActionTracer } from "@repo/runtime/services/create-action-tracer"
 import { <%= actionConstantName %> } from "@repo/<%= domain %>/actions/<%= actionFileName %>";
 
 describe("<%= actionName %>", () => {
-  test("returns the scaffolded success result", async () => {
+  test("BDD: Given the <%= actionFileName %> action scaffold, When it is invoked through the runtime kernel, Then it returns the scaffolded success result", async () => {
     const intent = createActionIntent({
       name: "<%= actionName %>",
       input: {},

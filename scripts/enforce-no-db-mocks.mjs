@@ -84,6 +84,10 @@ const mockPatterns = [
     description: "mocks the @repo/database seam",
   },
   {
+    regex: /\bmock\.module\(\s*["']@repo\/database(?:\/[^"']*)?/,
+    description: "mocks the @repo/database seam",
+  },
+  {
     regex: /\b(?:vi|jest|bun)\.mock\(\s*["']@neondatabase\//,
     description: "mocks a hosted database client",
   },

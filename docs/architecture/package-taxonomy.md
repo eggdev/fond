@@ -72,3 +72,15 @@ packages/<bounded-context>/
 ```
 
 Cross-package imports must target direct files with `@repo/*` aliases and never use relative imports or broad package-root imports. App-internal imports should use the local `@/*` alias instead of importing the app through `@repo/<app>/*`.
+
+## Foundation Slice Template
+
+Future foundation slices should follow the current A-grade pattern instead of copying older transitional actions:
+
+1. Start with a BDD test or enforcement fixture that fails for the boundary you are tightening.
+2. Keep apps as adapters: API routes parse/map/invoke; CLI commands call the API and format terminal output.
+3. Keep domain behavior in `packages/<bounded-context>/actions`, `queries`, `stores`, `projections`, and `contracts`.
+4. Keep database client construction in `packages/database/*`, approved app composition roots, real-Postgres test harnesses, or a narrow package-local persistence adapter such as `packages/pantry/persistence/pantry-item-create-store.ts`.
+5. Do not add package-root exports, relative cross-directory imports, database mocks, focused/skipped tests, or semantic domain queries under `packages/database/queries/*` for new work.
+
+Repo-local generators should emit BDD-style tests and direct file imports so new agents start inside these boundaries by default.
