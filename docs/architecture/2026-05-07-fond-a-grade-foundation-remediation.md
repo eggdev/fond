@@ -57,6 +57,155 @@ The repo is not B- because it lacks ambition. It is B- because the intended arch
 6. Enforcement guards permit known transitional exceptions.
    Current docs allow pantry/setup/recipe actions to call named database-package queries. That exception should shrink phase-by-phase until direct client creation is impossible outside approved composition roots and database/test packages.
 
+## Direct DB access completion map
+
+This section is the concrete no-direct-DB-access map for the current repo. It is intentionally narrower than the full A-grade remediation: it only addresses imports of `@repo/database` outside `packages/database` and the final allowed persistence seams.
+
+### BDD/TDD scenario for the seam
+
+Scenario: direct database access is impossible outside approved persistence seams.
+
+- Given an app adapter, CLI command, route handler, or action module needs persisted Fond state
+- When it is implemented or changed
+- Then it must call an approved action/query/store seam, not import `@repo/database`, Drizzle, or a raw Postgres client directly
+- And the static database-boundary gate must fail if a new non-approved module imports `@repo/database/client`, `@repo/database/queries/*`, `postgres`, `pg`, or Drizzle driver adapters
+- And persistence behavior claims must still be proven with real Postgres tests through `@repo/database/testing/*`, not DB mocks
+
+RED baseline captured on 2026-05-07: static import inventory still finds 31 non-test `@repo/database` imports outside `packages/database`, including action-level DB client creation in pantry, recipes, and setup. This is the current failing architecture state the completion checklist below must burn down. GREEN target: the same inventory should show only the API local-dev session composition exception and package-local persistence/store modules explicitly approved by this ADR; actions, routes, and CLI code should show zero direct `@repo/database` imports.
+
+### Final allowed state
+
+Allowed to import `@repo/database` directly:
+
+1. `packages/database/**`
+   - Owns Drizzle schema, migrations, SQL query primitives, database client lifecycle, transaction helpers, and isolated real-Postgres test harnesses.
+2. Approved package-local persistence/store implementations
+   - Paths must be explicitly persistence/store/query implementation modules, not action modules. Preferred shape:
+     - `packages/pantry/persistence/**` or `packages/pantry/stores/**`
+     - `packages/recipes/persistence/**` or `packages/recipes/stores/**`
+     - `packages/setup/persistence/**` or `packages/setup/stores/**` if setup remains its own package
+   - These modules may import `@repo/database/client` and `@repo/database/queries/*` only while they are the domain-owned adapters around SQL primitives. They should expose semantic interfaces to actions/routes.
+3. `apps/api/src/main.ts` local-dev session resolver exception
+   - Temporary exception for wiring `createDatabaseClient` and `findActiveLocalSession` into local API auth/session composition.
+   - Must stay documented and must not spread into route files.
+   - Long-term replacement: move local-session lookup behind an auth/session persistence seam and leave `main.ts` as composition-only wiring.
+4. Test files using real database harnesses
+   - Tests may import `@repo/database/testing/*` to create isolated migrated Postgres databases.
+   - Database package integration tests may import database query primitives.
+   - Domain/action tests should not import database row types just to build in-memory fixtures; those row/result contracts should move to package-local fixture builders or domain persistence contracts.
+
+Forbidden after completion:
+
+- `apps/cli/**` importing `@repo/database` or domain internals; CLI remains HTTP-only.
+- `apps/api/src/routes/**` importing `@repo/database`; routes call actions/query seams.
+- `packages/*/actions/**` importing `@repo/database/client`, `@repo/database/queries/*`, Drizzle, or raw Postgres drivers.
+- New semantic product queries added under `packages/database/queries/*` without an approved ADR update.
+- Tests mocking `@repo/database`, Drizzle, or Postgres for SQL behavior.
+
+### Current non-test direct imports to eliminate or justify
+
+Keep as a narrow temporary exception:
+
+- `apps/api/src/main.ts`
+  - Current imports: `@repo/database/client`, `@repo/database/queries/find-active-local-session`.
+  - Final state: allowed only as the documented local-dev resolver composition exception until a local-session store is introduced.
+
+Standardize as approved package-local persistence/store seams:
+
+- `packages/pantry/persistence/pantry-item-create-store.ts`
+  - Current imports: `@repo/database/client`, `@repo/database/queries/create-pantry-item`.
+  - Final state: approved style, but standardize naming/export surface so actions depend on `PantryItemCreateStore`, not database query types. This module becomes the model for pantry create/consume/remove/list stores.
+
+Move out of actions into pantry persistence/query seams:
+
+- `packages/pantry/actions/pantry-item-consume.ts`
+  - Current imports: `@repo/database/client`, `@repo/database/queries/consume-pantry-item-by-name`.
+  - Target seam: `packages/pantry/persistence/pantry-item-consume-store.ts` exposing `PantryItemConsumeStore.consumeIdempotentByName(...)`.
+- `packages/pantry/actions/pantry-item-remove.ts`
+  - Current imports: `@repo/database/client`, `@repo/database/queries/remove-pantry-item-by-name`.
+  - Target seam: `packages/pantry/persistence/pantry-item-remove-store.ts` exposing `PantryItemRemoveStore.removeIdempotentByName(...)`.
+- `packages/pantry/actions/pantry-contents-list.ts`
+  - Current imports: `@repo/database/client`, `@repo/database/queries/list-pantry-contents`, plus database row type imports.
+  - Target seam: `packages/pantry/queries/pantry-contents-query.ts` or `packages/pantry/persistence/pantry-contents-store.ts` exposing pantry-owned read rows/results.
+- `packages/pantry/actions/pantry-cookable-list.ts`, `pantry-cookable-brief.ts`, `pantry-cookable-explain.ts`, `pantry-cookable-seed.ts`
+  - Current imports: `@repo/database/client`, `@repo/database/queries/list-pantry-contents`, and/or `PantryItemPersistenceRow` from `@repo/database/queries/create-pantry-item`.
+  - Target seam: read from a pantry-owned `PantryContentsQuery`/`PantryCookableQuery`; keep cooking-status logic pure over pantry-owned DTOs.
+- `packages/pantry/actions/pantry-cooking-entry.ts`, `pantry-cooking-guide.ts`, `pantry-cooking-handoff.ts`, `pantry-cooking-inspection.ts`, `pantry-cooking-next.ts`, `pantry-cooking-readiness.ts`, `pantry-cooking-status.ts`, `pantry-cooking-status-explanation.ts`, `pantry-seed-explain.ts`
+  - Current imports: database `PantryItemPersistenceRow` type only.
+  - Target seam: replace with pantry-owned fixture/result type, for example `packages/pantry/persistence/pantry-item-row.ts` or `packages/pantry/contracts/pantry-item-read-model.ts`. These files should not know that the row came from `@repo/database`.
+
+Move out of actions into recipe stores/queries:
+
+- `packages/recipes/actions/recipes-create.ts`
+  - Current imports: `@repo/database/client`, `@repo/database/queries/create-recipe`.
+  - Target seam: `packages/recipes/persistence/recipe-store.ts` exposing `RecipeStore.create(...)`.
+- `packages/recipes/actions/recipes-cook.ts`, `recipes-check.ts`, `recipes-list.ts`, `recipes-show.ts`
+  - Current imports: `@repo/database/client`, `@repo/database/queries/create-recipe`.
+  - Target seams: `RecipeStore` for recipe mutations/status changes and `RecipeCatalogQuery`/`RecipeReadModelQuery` for list/show/check/cook reads. Read-only behavior should migrate in the Phase 3 read/query split; do not keep these as direct database-backed actions.
+
+Move out of actions into setup/local-dev stores/queries:
+
+- `packages/setup/actions/setup-bootstrap.ts`
+  - Current imports: `@repo/database/client`, `@repo/database/queries/bootstrap-local-setup`.
+  - Target seam: `packages/setup/persistence/setup-bootstrap-store.ts` or a clearer local-dev setup package exposing `SetupBootstrapStore.bootstrap(...)`.
+- `packages/setup/actions/setup-status.ts`
+  - Current imports: `@repo/database/client`, `@repo/database/queries/setup-status`.
+  - Target seam: `packages/setup/queries/setup-status-query.ts` exposing `SetupStatusQuery.getStatus(...)`.
+
+Clean up test-only database type leakage:
+
+- Pantry action tests currently import `PantryItemPersistenceRow` from `@repo/database/queries/create-pantry-item` for fixture construction.
+- Final state: pure pantry tests use pantry-owned read-model fixtures. Integration tests may still use `@repo/database/testing/*` to prove SQL behavior against isolated Postgres.
+
+### Completion checklist
+
+1. Pantry create store standardization
+   - [ ] Rename or document `packages/pantry/persistence/pantry-item-create-store.ts` as an approved persistence seam.
+   - [ ] Export pantry-owned persistence input/result/row contracts from pantry, not by re-exporting database query types as the action-facing API.
+   - [ ] Prove `pantry.item.create` behavior unchanged through existing route/action tests.
+
+2. Pantry mutation stores
+   - [ ] Add `PantryItemConsumeStore` and migrate `pantry-item-consume.ts` to depend on it.
+   - [ ] Add `PantryItemRemoveStore` and migrate `pantry-item-remove.ts` to depend on it.
+   - [ ] Remove `@repo/database/client` imports from pantry action files.
+   - [ ] Keep real-Postgres integration coverage for idempotency, household scoping, events, and fingerprint mismatch behavior.
+
+3. Pantry read/query seam
+   - [ ] Add pantry-owned contents/cookable query seam returning pantry-owned DTOs.
+   - [ ] Migrate `pantry-contents-list.ts` and cookable/cooking read actions to that seam.
+   - [ ] Replace action/test imports of database `PantryItemPersistenceRow` with pantry-owned fixture/read-model types.
+   - [ ] Preserve CLI/API output for pantry list and cooking commands.
+
+4. Recipe persistence/query seam
+   - [ ] Add `RecipeStore` for recipe create/mutation behavior.
+   - [ ] Add `RecipeCatalogQuery` or equivalent for recipe list/show/check/cook read behavior.
+   - [ ] Remove `@repo/database/client` and `@repo/database/queries/create-recipe` imports from recipe action files.
+   - [ ] Preserve current recipe CLI/API behavior.
+
+5. Setup/local-dev seam
+   - [ ] Add setup bootstrap and status persistence/query seams under `packages/setup` or an explicitly named local-dev package.
+   - [ ] Remove `@repo/database/client`, `bootstrap-local-setup`, and `setup-status` imports from setup action files.
+   - [ ] Preserve local setup CLI/API behavior.
+
+6. API composition exception shrink
+   - [ ] Keep `apps/api/src/main.ts` as the only app-layer direct DB exception during this remediation.
+   - [ ] Add a follow-up seam for local session lookup before removing the exception.
+   - [ ] Ensure no route file imports `@repo/database`.
+
+7. Enforcement tightening
+   - [ ] Replace the broad `approvedDomainDatabaseConsumers` package allowlist with path-scoped allowlists for approved `persistence`, `stores`, or `queries` implementation modules.
+   - [ ] Add BDD fixtures proving `packages/*/actions/**` direct database imports fail.
+   - [ ] Add fixtures proving package-local persistence/store modules are allowed only when explicitly scoped.
+   - [ ] Ensure error messages point to this ADR and the owning package seam.
+
+8. Final verification gate
+   - [ ] Static inventory outside `packages/database` shows only documented exceptions and approved package-local persistence/store modules.
+   - [ ] `bun run enforce:db-boundaries`
+   - [ ] `bun run enforce:boundaries`
+   - [ ] `bun run enforce:no-db-mocks`
+   - [ ] Real Postgres tests for any moved SQL/persistence semantics.
+   - [ ] `bun run check`
+
 ## Decision
 
 Fond will remediate the foundation toward these target decisions.
