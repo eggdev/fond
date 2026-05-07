@@ -1,4 +1,5 @@
 import { describe, expect, test } from "bun:test";
+import { readFileSync } from "node:fs";
 
 const runGuardrail = (env: Record<string, string> = {}) =>
   Bun.spawnSync({
@@ -17,6 +18,15 @@ describe("database boundary guardrail", () => {
     const result = runGuardrail();
 
     expect(outputText(result)).toBe("");
+    expect(result.exitCode).toBe(0);
+  });
+
+  test("BDD: Given pantry.item.create owns a package-local persistence seam, When the guardrail runs, Then pantry action handlers cannot import the database package directly", () => {
+    const source = readFileSync("packages/pantry/actions/pantry-item-create.ts", "utf8");
+    const result = runGuardrail();
+
+    expect(source).not.toContain("@repo/database/");
+    expect(outputText(result)).not.toContain("packages/pantry/actions/pantry-item-create.ts");
     expect(result.exitCode).toBe(0);
   });
 

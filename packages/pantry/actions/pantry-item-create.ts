@@ -1,13 +1,13 @@
 import { Effect } from "effect";
 
-import { createDatabaseClient } from "@repo/database/client";
 import {
-  createIdempotentPantryItem,
+  createPostgresPantryItemCreateStore,
   IdempotencyFingerprintMismatchError,
-  type CreateIdempotentPantryItemInput as CreatePantryItemPersistenceInput,
+  type CreatePantryItemPersistenceInput,
   type IdempotentPantryItemPersistenceResult,
+  type PantryItemCreateStore,
   type PantryItemPersistenceRow,
-} from "@repo/database/queries/create-pantry-item";
+} from "@repo/pantry/persistence/pantry-item-create-store";
 import { requireAuthenticatedActor } from "@repo/auth/policies/require-authenticated-actor";
 import { requireHouseholdContext } from "@repo/auth/policies/require-household-context";
 import { defineAction } from "@repo/runtime/actions/define-action";
@@ -21,9 +21,7 @@ import { normalizePantryItemName } from "@repo/pantry/domain/normalize-pantry-it
 
 export interface CreatePantryItemCreateActionOptions {
   readonly connectionString?: string;
-  readonly createItem?: (
-    input: CreatePantryItemPersistenceInput,
-  ) => Promise<PantryItemPersistenceRow>;
+  readonly store?: PantryItemCreateStore;
 }
 
 const actionName = "pantry.item.create" as const;
@@ -276,20 +274,13 @@ const persistPantryItem = (
 ) =>
   Effect.tryPromise({
     try: async (): Promise<IdempotentPantryItemPersistenceResult> => {
-      if (options.createItem) {
-        return { row: await options.createItem(input), replayed: false };
-      }
+      const store =
+        options.store ??
+        createPostgresPantryItemCreateStore({
+          connectionString: options.connectionString,
+        });
 
-      const client = createDatabaseClient({
-        connectionString: options.connectionString,
-        maxConnections: 1,
-      });
-
-      try {
-        return await createIdempotentPantryItem(client.db, input);
-      } finally {
-        await client.close();
-      }
+      return store.createIdempotent(input);
     },
     catch: (cause) => {
       if (cause instanceof IdempotencyFingerprintMismatchError) {

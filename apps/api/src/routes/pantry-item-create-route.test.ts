@@ -45,8 +45,10 @@ const createProblemResponseApp = () =>
     routes: [
       createPantryItemCreateRoute({
         action: createPantryItemCreateAction({
-          createItem: async () => {
-            throw new Error("Expected request to fail before pantry item persistence.");
+          store: {
+            createIdempotent: async () => {
+              throw new Error("Expected request to fail before pantry item persistence.");
+            },
           },
         }),
       }),
@@ -66,25 +68,30 @@ describe("POST /pantry/items", () => {
   test("creates through the pantry action with dev actor and household headers", async () => {
     const route = createPantryItemCreateRoute({
       action: createPantryItemCreateAction({
-        createItem: async (input) => ({
-          id: "item-api",
-          householdId: input.householdId,
-          name: input.name,
-          normalizedName: input.normalizedName,
-          category: input.category ?? null,
-          quantityEstimate: input.quantityEstimate ?? null,
-          confidence: input.confidence,
-          source: input.source,
-          eventTime: input.eventTime,
-          insertedAt: new Date("2026-05-05T12:00:01.000Z"),
-          correlationId: input.correlationId,
-          interactionId: input.interactionId ?? null,
-          estimatedExpirationAt: input.estimatedExpirationAt ?? null,
-          removedAt: null,
-          removedSource: null,
-          removedCorrelationId: null,
-          removedInteractionId: null,
-        }),
+        store: {
+          createIdempotent: async (input) => ({
+            row: {
+              id: "item-api",
+              householdId: input.householdId,
+              name: input.name,
+              normalizedName: input.normalizedName,
+              category: input.category ?? null,
+              quantityEstimate: input.quantityEstimate ?? null,
+              confidence: input.confidence,
+              source: input.source,
+              eventTime: input.eventTime,
+              insertedAt: new Date("2026-05-05T12:00:01.000Z"),
+              correlationId: input.correlationId,
+              interactionId: input.interactionId ?? null,
+              estimatedExpirationAt: input.estimatedExpirationAt ?? null,
+              removedAt: null,
+              removedSource: null,
+              removedCorrelationId: null,
+              removedInteractionId: null,
+            },
+            replayed: false,
+          }),
+        },
       }),
     });
 
