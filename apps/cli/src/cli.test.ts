@@ -310,10 +310,15 @@ describe("fond pantry cli", () => {
 
     expect(exitCode).toBe(0);
     expect(stderr).toEqual([]);
-    expect(stdout.join("\n")).toContain("fond pantry add <name>");
-    expect(stdout.join("\n")).toContain("fond pantry list");
-    expect(stdout.join("\n")).toContain("fond pantry remove <name>");
-    expect(stdout.join("\n")).not.toContain("tonight");
-    expect(stdout.join("\n")).not.toContain("recipe");
+    const help = stdout.join("\n");
+
+    expect(help).toContain("fond pantry add <name>");
+    expect(help).toContain("--category <category>");
+    expect(help).toContain("--purchased <YYYY-MM-DD>");
+    expect(help).toContain("--quantity <quantity>");
+    expect(help).toContain("fond pantry list");
+    expect(help).toContain("fond pantry remove <name>");
+    expect(help).not.toContain("tonight");
+    expect(help).not.toContain("recipe");
   });
 });
