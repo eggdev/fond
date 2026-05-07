@@ -76,6 +76,48 @@ describe("fond pantry cli", () => {
     });
   });
 
+  test("fond pantry add accepts category purchased and quantity flags", async () => {
+    const requests: Request[] = [];
+    const { exitCode, stdout, stderr } = await runCli({
+      argv: [
+        "pantry",
+        "add",
+        "Spinach",
+        "--category",
+        "produce.leafy",
+        "--purchased",
+        "2026-05-01",
+        "--quantity",
+        "1 bag",
+      ],
+      fetchImpl: async (request) => {
+        requests.push(request instanceof Request ? request : new Request(request));
+        return createJsonResponse(
+          {
+            item: {
+              id: "item-spinach",
+              name: "Spinach",
+              quantityEstimate: "1 bag",
+              estimatedExpirationAt: "2026-05-06T00:00:00.000Z",
+            },
+          },
+          { status: 201 },
+        );
+      },
+    });
+
+    expect(exitCode).toBe(0);
+    expect(stderr).toEqual([]);
+    expect(stdout).toEqual(["Added Spinach to pantry. (id: item-spinach)"]);
+    expect(await requests[0].json()).toEqual({
+      name: "Spinach",
+      category: "produce.leafy",
+      eventTime: "2026-05-01T00:00:00.000Z",
+      quantityEstimate: "1 bag",
+      source: "cli",
+    });
+  });
+
   test("fond pantry and fond pantry list call the local API list route and render pantry contents", async () => {
     const paths: string[] = [];
     const fetchImpl: FetchLike = async (request) => {
@@ -88,6 +130,7 @@ describe("fond pantry cli", () => {
             name: "Eggs",
             quantityEstimate: "one dozen",
             signals: {
+              freshnessStatus: "fresh",
               lowConfidence: false,
               stale: false,
             },
@@ -97,6 +140,7 @@ describe("fond pantry cli", () => {
             name: "Spinach",
             quantityEstimate: null,
             signals: {
+              freshnessStatus: "use_soon",
               lowConfidence: true,
               stale: true,
             },
@@ -106,6 +150,11 @@ describe("fond pantry cli", () => {
           itemCount: 2,
           lowConfidenceCount: 1,
           staleCount: 1,
+          freshness: {
+            expiredCount: 0,
+            unknownCount: 0,
+            useSoonCount: 1,
+          },
           resultClass: "attention_needed",
         },
       });
@@ -118,9 +167,9 @@ describe("fond pantry cli", () => {
     expect(pantryResult.exitCode).toBe(0);
     expect(listResult.exitCode).toBe(0);
     expect(pantryResult.stdout).toEqual([
-      "Pantry (2 items, 1 low confidence, 1 stale)",
+      "Pantry (2 items, 1 low confidence, 1 stale, 1 use soon)",
       "- Eggs — one dozen",
-      "- Spinach [low confidence, stale]",
+      "- Spinach [use soon, low confidence, stale]",
     ]);
     expect(listResult.stdout).toEqual(pantryResult.stdout);
   });

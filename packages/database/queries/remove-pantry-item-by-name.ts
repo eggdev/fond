@@ -59,6 +59,7 @@ const removedPantryItemReturning = {
   confidence: pantryItems.confidence,
   source: pantryItems.source,
   eventTime: pantryItems.eventTime,
+  estimatedExpirationAt: pantryItems.estimatedExpirationAt,
   insertedAt: pantryItems.insertedAt,
   correlationId: pantryItems.correlationId,
   interactionId: pantryItems.interactionId,
@@ -120,6 +121,7 @@ const removeActivePantryItemByName = async (
     confidence: item.confidence,
     source: input.source,
     eventTime: input.eventTime,
+    estimatedExpirationAt: item.estimatedExpirationAt,
     correlationId: input.correlationId,
     interactionId: input.interactionId ?? null,
   });

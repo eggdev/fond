@@ -16,6 +16,7 @@ import type { ProblemIssue } from "@repo/runtime/contracts/problem";
 import { createApplicationProblemError } from "@repo/runtime/errors/application-problem-error";
 import type { PantryItemCreateInput } from "@repo/pantry/contracts/pantry-item-create-input";
 import type { PantryItemCreateResult } from "@repo/pantry/contracts/pantry-item-create-result";
+import { estimateExpirationForPantryItem } from "@repo/pantry/domain/pantry-freshness";
 import { normalizePantryItemName } from "@repo/pantry/domain/normalize-pantry-item-name";
 
 export interface CreatePantryItemCreateActionOptions {
@@ -63,6 +64,7 @@ interface ValidatedPantryItemCreateInput {
   readonly confidence: number;
   readonly source: string;
   readonly eventTime: Date;
+  readonly estimatedExpirationAt: Date | null;
   readonly interactionId: string | null;
 }
 
@@ -263,6 +265,7 @@ const validateInput = (
     confidence,
     source,
     eventTime,
+    estimatedExpirationAt: estimateExpirationForPantryItem(category, eventTime),
     interactionId,
   });
 };
@@ -323,6 +326,13 @@ const createRequestFingerprint = (input: PantryItemCreateInput): string => {
     confidence: input.confidence,
     source: typeof input.source === "string" ? cleanText(input.source) : input.source,
     eventTime: input.eventTime ?? null,
+    estimatedExpirationAt:
+      typeof input.category === "string" && typeof input.eventTime === "string"
+        ? estimateExpirationForPantryItem(
+            cleanOptionalText(input.category),
+            new Date(input.eventTime),
+          )?.toISOString()
+        : null,
     interactionId:
       typeof input.interactionId === "string"
         ? cleanOptionalText(input.interactionId)
@@ -352,6 +362,7 @@ const toResult = (
     confidence: row.confidence,
     source: row.source,
     eventTime: row.eventTime.toISOString(),
+    estimatedExpirationAt: row.estimatedExpirationAt?.toISOString() ?? null,
     insertedAt: row.insertedAt.toISOString(),
     correlationId: row.correlationId,
     interactionId: row.interactionId,

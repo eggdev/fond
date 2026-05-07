@@ -84,6 +84,7 @@ describe("POST /pantry/items/remove", () => {
                 insertedAt: new Date("2026-05-05T12:00:01.000Z"),
                 correlationId: "corr-create",
                 interactionId: null,
+                estimatedExpirationAt: null,
                 removedAt: input.eventTime,
                 removedSource: input.source,
                 removedCorrelationId: input.correlationId,

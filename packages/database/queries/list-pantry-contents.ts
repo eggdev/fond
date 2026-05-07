@@ -23,6 +23,7 @@ export async function listPantryContents(
       confidence: pantryItems.confidence,
       source: pantryItems.source,
       eventTime: pantryItems.eventTime,
+      estimatedExpirationAt: pantryItems.estimatedExpirationAt,
       insertedAt: pantryItems.insertedAt,
       correlationId: pantryItems.correlationId,
       interactionId: pantryItems.interactionId,

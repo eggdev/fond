@@ -12,6 +12,7 @@ export interface CreatePantryItemInput {
   readonly confidence: number;
   readonly source: string;
   readonly eventTime: Date;
+  readonly estimatedExpirationAt?: Date | null;
   readonly correlationId: string;
   readonly interactionId?: string | null;
 }
@@ -26,6 +27,7 @@ export interface PantryItemPersistenceRow {
   readonly confidence: number;
   readonly source: string;
   readonly eventTime: Date;
+  readonly estimatedExpirationAt: Date | null;
   readonly insertedAt: Date;
   readonly correlationId: string;
   readonly interactionId: string | null;
@@ -64,6 +66,7 @@ const pantryItemReturning = {
   confidence: pantryItems.confidence,
   source: pantryItems.source,
   eventTime: pantryItems.eventTime,
+  estimatedExpirationAt: pantryItems.estimatedExpirationAt,
   insertedAt: pantryItems.insertedAt,
   correlationId: pantryItems.correlationId,
   interactionId: pantryItems.interactionId,
@@ -86,6 +89,7 @@ const insertPantryItem = async (
     confidence: input.confidence,
     source: input.source,
     eventTime: input.eventTime,
+    estimatedExpirationAt: input.estimatedExpirationAt ?? null,
     correlationId: input.correlationId,
     interactionId: input.interactionId ?? null,
   };

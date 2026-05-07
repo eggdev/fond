@@ -9,6 +9,7 @@ export interface PantryItemCreateResult {
     readonly confidence: number;
     readonly source: string;
     readonly eventTime: string;
+    readonly estimatedExpirationAt: string | null;
     readonly insertedAt: string;
     readonly correlationId: string;
     readonly interactionId: string | null;

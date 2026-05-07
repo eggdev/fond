@@ -47,6 +47,7 @@ const pantryRow = (overrides: Partial<PantryItemPersistenceRow>): PantryItemPers
   insertedAt: new Date("2026-05-05T12:00:01.000Z"),
   correlationId: "corr-create",
   interactionId: null,
+  estimatedExpirationAt: null,
   removedAt: null,
   removedSource: null,
   removedCorrelationId: null,
@@ -219,6 +220,54 @@ describe("pantry.contents.list response", () => {
       itemCount: 2,
       lowConfidenceCount: 1,
       staleCount: 1,
+      resultClass: "attention_needed",
+    });
+  });
+
+  test("maps expiration dates to deterministic freshness status and summary counts", async () => {
+    const invocation = createInvocation(authenticatedAuth(), [
+      pantryRow({
+        id: "expired",
+        name: "Old spinach",
+        normalizedName: "old spinach",
+        estimatedExpirationAt: new Date("2026-05-04T00:00:00.000Z"),
+      }),
+      pantryRow({
+        id: "use-soon",
+        name: "Spinach",
+        normalizedName: "spinach",
+        estimatedExpirationAt: new Date("2026-05-06T00:00:00.000Z"),
+      }),
+      pantryRow({
+        id: "fresh",
+        name: "Kale",
+        normalizedName: "kale",
+        estimatedExpirationAt: new Date("2026-05-12T00:00:00.000Z"),
+      }),
+      pantryRow({
+        id: "unknown",
+        name: "Soy sauce",
+        normalizedName: "soy sauce",
+        category: null,
+        estimatedExpirationAt: null,
+      }),
+    ]);
+
+    const result = await invocation.run();
+
+    expect(result.items.map((item) => [item.id, item.signals.freshnessStatus])).toEqual([
+      ["expired", "expired"],
+      ["use-soon", "use_soon"],
+      ["fresh", "fresh"],
+      ["unknown", "unknown"],
+    ]);
+    expect(result.items[1].estimatedExpirationAt).toBe("2026-05-06T00:00:00.000Z");
+    expect(result.summary).toMatchObject({
+      freshness: {
+        expiredCount: 1,
+        useSoonCount: 1,
+        unknownCount: 1,
+      },
       resultClass: "attention_needed",
     });
   });

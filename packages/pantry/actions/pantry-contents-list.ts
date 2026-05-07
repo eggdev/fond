@@ -17,6 +17,7 @@ import type {
   PantryContentsListResult,
   PantryContentsListResultClass,
 } from "@repo/pantry/contracts/pantry-contents-list-result";
+import { freshnessStatusFor } from "@repo/pantry/domain/pantry-freshness";
 
 export interface CreatePantryContentsListActionOptions {
   readonly connectionString?: string;
@@ -70,12 +71,13 @@ const toResultClass = (
   itemCount: number,
   lowConfidenceCount: number,
   staleCount: number,
+  freshnessAttentionCount: number,
 ): PantryContentsListResultClass => {
   if (itemCount === 0) {
     return "empty";
   }
 
-  if (lowConfidenceCount > 0 || staleCount > 0) {
+  if (lowConfidenceCount > 0 || staleCount > 0 || freshnessAttentionCount > 0) {
     return "attention_needed";
   }
 
@@ -85,6 +87,7 @@ const toResultClass = (
 const toItem = (row: PantryItemPersistenceRow, now: Date): PantryContentsListItem => {
   const stale = isStale(row, now);
   const effectiveConfidence = effectiveConfidenceFor(row, stale);
+  const freshnessStatus = freshnessStatusFor(row.estimatedExpirationAt, now);
 
   return {
     id: row.id,
@@ -96,11 +99,13 @@ const toItem = (row: PantryItemPersistenceRow, now: Date): PantryContentsListIte
     confidence: row.confidence,
     source: row.source,
     eventTime: row.eventTime.toISOString(),
+    estimatedExpirationAt: row.estimatedExpirationAt?.toISOString() ?? null,
     insertedAt: row.insertedAt.toISOString(),
     correlationId: row.correlationId,
     interactionId: row.interactionId,
     signals: {
       effectiveConfidence,
+      freshnessStatus,
       lowConfidence: row.confidence < lowConfidenceThreshold,
       stale,
     },
@@ -119,7 +124,15 @@ const toResult = (
   const items = rows.map((row) => toItem(row, context.now));
   const lowConfidenceCount = items.filter((item) => item.signals.lowConfidence).length;
   const staleCount = items.filter((item) => item.signals.stale).length;
-  const resultClass = toResultClass(items.length, lowConfidenceCount, staleCount);
+  const expiredCount = items.filter((item) => item.signals.freshnessStatus === "expired").length;
+  const useSoonCount = items.filter((item) => item.signals.freshnessStatus === "use_soon").length;
+  const unknownCount = items.filter((item) => item.signals.freshnessStatus === "unknown").length;
+  const resultClass = toResultClass(
+    items.length,
+    lowConfidenceCount,
+    staleCount,
+    expiredCount + useSoonCount,
+  );
 
   return {
     items,
@@ -127,6 +140,11 @@ const toResult = (
       itemCount: items.length,
       lowConfidenceCount,
       staleCount,
+      freshness: {
+        expiredCount,
+        unknownCount,
+        useSoonCount,
+      },
       resultClass,
     },
     provenance: {
@@ -173,8 +191,11 @@ export const createPantryContentsListAction = (
           householdId: household.householdId,
           itemCount: result.summary.itemCount,
           lowConfidenceCount: result.summary.lowConfidenceCount,
+          expiredFreshnessCount: result.summary.freshness.expiredCount,
           resultClass: result.summary.resultClass,
           staleCount: result.summary.staleCount,
+          unknownFreshnessCount: result.summary.freshness.unknownCount,
+          useSoonFreshnessCount: result.summary.freshness.useSoonCount,
         });
 
         return result;

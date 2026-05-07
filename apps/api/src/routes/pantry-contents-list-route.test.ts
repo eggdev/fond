@@ -33,12 +33,39 @@ const pantryListHeadersWithout = (
 };
 
 const stubResult: PantryContentsListResult = {
-  items: [],
+  items: [
+    {
+      id: "item-spinach",
+      householdId: "hh-api",
+      name: "Spinach",
+      normalizedName: "spinach",
+      category: "produce.leafy",
+      quantityEstimate: "1 bag",
+      confidence: 1,
+      source: "cli",
+      eventTime: "2026-05-01T00:00:00.000Z",
+      insertedAt: "2026-05-01T00:00:01.000Z",
+      estimatedExpirationAt: "2026-05-06T00:00:00.000Z",
+      correlationId: "corr-create",
+      interactionId: null,
+      signals: {
+        effectiveConfidence: 1,
+        freshnessStatus: "use_soon",
+        lowConfidence: false,
+        stale: false,
+      },
+    },
+  ],
   summary: {
-    itemCount: 0,
+    itemCount: 1,
     lowConfidenceCount: 0,
     staleCount: 0,
-    resultClass: "empty",
+    freshness: {
+      expiredCount: 0,
+      unknownCount: 0,
+      useSoonCount: 1,
+    },
+    resultClass: "attention_needed",
   },
   provenance: {
     actionName: "pantry.contents.list",

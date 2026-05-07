@@ -61,6 +61,7 @@ const createInvocation = (
       insertedAt: new Date("2026-05-05T12:00:00.000Z"),
       correlationId: input.correlationId,
       interactionId: input.interactionId ?? null,
+      estimatedExpirationAt: input.estimatedExpirationAt ?? null,
       removedAt: null,
       removedSource: null,
       removedCorrelationId: null,
@@ -244,6 +245,35 @@ describe("pantry.item.create authorization", () => {
 });
 
 describe("pantry.item.create input validation", () => {
+  test("derives category shelf-life freshness from a purchase event date", async () => {
+    const result = await Effect.runPromise(
+      createInvocation(authenticatedAuth(), userActor, "idem-freshness", {
+        name: "Spinach",
+        category: "produce.leafy",
+        quantityEstimate: "1 bag",
+        confidence: 1,
+        source: "cli",
+        eventTime: "2026-05-01T00:00:00.000Z",
+      }),
+    );
+
+    expect(result.item.category).toBe("produce.leafy");
+    expect(result.item.quantityEstimate).toBe("1 bag");
+    expect(result.item.estimatedExpirationAt).toBe("2026-05-06T00:00:00.000Z");
+  });
+
+  test("leaves freshness unknown when category/date are insufficient", async () => {
+    const result = await Effect.runPromise(
+      createInvocation(authenticatedAuth(), userActor, "idem-unknown-freshness", {
+        name: "Soy sauce",
+        confidence: 1,
+        source: "cli",
+      }),
+    );
+
+    expect(result.item.estimatedExpirationAt).toBeNull();
+  });
+
   test("fails with a typed input problem when confidence is outside the valid range", async () => {
     const exit = await invokeCreateWithInputExit({
       ...defaultInput,

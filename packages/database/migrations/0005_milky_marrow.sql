@@ -1,0 +1,2 @@
+ALTER TABLE "pantry_item_events" ADD COLUMN "estimated_expiration_at" timestamp with time zone;--> statement-breakpoint
+ALTER TABLE "pantry_items" ADD COLUMN "estimated_expiration_at" timestamp with time zone;

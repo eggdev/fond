@@ -79,6 +79,7 @@ describe("POST /pantry/items", () => {
           insertedAt: new Date("2026-05-05T12:00:01.000Z"),
           correlationId: input.correlationId,
           interactionId: input.interactionId ?? null,
+          estimatedExpirationAt: input.estimatedExpirationAt ?? null,
           removedAt: null,
           removedSource: null,
           removedCorrelationId: null,
@@ -284,10 +285,11 @@ describe("POST /pantry/items", () => {
       },
       body: JSON.stringify({
         name: "Milk",
-        category: "dairy",
+        category: "produce.leafy",
         quantityEstimate: "1 carton",
         confidence: 0.9,
         source: "manual",
+        eventTime: "2026-05-01T00:00:00.000Z",
       }),
     });
 
@@ -299,10 +301,11 @@ describe("POST /pantry/items", () => {
       idempotencyKey: "idem-api",
       input: {
         name: "Milk",
-        category: "dairy",
+        category: "produce.leafy",
         quantityEstimate: "1 carton",
         confidence: 0.9,
         source: "manual",
+        eventTime: "2026-05-01T00:00:00.000Z",
       },
     });
   });

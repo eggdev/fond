@@ -168,6 +168,41 @@ describe("pantry migrations", () => {
 });
 
 describe("createPantryItem", () => {
+  test("persists estimated expiration from category shelf-life input and lists freshness data", async () => {
+    if (!testDatabase) {
+      throw new Error("Test database was not initialized.");
+    }
+
+    const [{ householdId }] = await testDatabase.sql<
+      [{ householdId: string }]
+    >`insert into households (name) values (${"Kitchen"}) returning id as "householdId"`;
+    const db = drizzle(testDatabase.sql, { schema });
+
+    const item = await createPantryItem(db, {
+      householdId,
+      name: "Spinach",
+      normalizedName: "spinach",
+      category: "produce.leafy",
+      quantityEstimate: "1 bag",
+      confidence: 1,
+      source: "cli",
+      eventTime: new Date("2026-05-01T00:00:00.000Z"),
+      estimatedExpirationAt: new Date("2026-05-06T00:00:00.000Z"),
+      correlationId: "corr-freshness-create",
+    });
+
+    const contents = await listPantryContents(db, { householdId });
+
+    expect(item.estimatedExpirationAt?.toISOString()).toBe("2026-05-06T00:00:00.000Z");
+    expect(contents).toHaveLength(1);
+    expect(contents[0]).toMatchObject({
+      id: item.id,
+      category: "produce.leafy",
+      quantityEstimate: "1 bag",
+      estimatedExpirationAt: new Date("2026-05-06T00:00:00.000Z"),
+    });
+  });
+
   test("persists current item state and an audit event with provenance", async () => {
     if (!testDatabase) {
       throw new Error("Test database was not initialized.");

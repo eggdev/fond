@@ -22,6 +22,7 @@ interface PantryCreateResponse {
   readonly item?: {
     readonly id?: string;
     readonly name?: string;
+    readonly estimatedExpirationAt?: string | null;
   };
 }
 
@@ -38,6 +39,7 @@ interface PantryListItem {
   readonly name?: string;
   readonly quantityEstimate?: string | null;
   readonly signals?: {
+    readonly freshnessStatus?: "fresh" | "use_soon" | "expired" | "unknown";
     readonly lowConfidence?: boolean;
     readonly stale?: boolean;
   };
@@ -49,7 +51,19 @@ interface PantryListResponse {
     readonly itemCount?: number;
     readonly lowConfidenceCount?: number;
     readonly staleCount?: number;
+    readonly freshness?: {
+      readonly expiredCount?: number;
+      readonly unknownCount?: number;
+      readonly useSoonCount?: number;
+    };
   };
+}
+
+interface PantryAddArgs {
+  readonly category?: string;
+  readonly eventTime?: string;
+  readonly name: string;
+  readonly quantityEstimate?: string;
 }
 
 const defaultApiBaseUrl = "http://127.0.0.1:3000";
@@ -113,9 +127,58 @@ const createAddIdempotencyKey = () => `cli-pantry-add-${crypto.randomUUID()}`;
 
 const createRemoveIdempotencyKey = () => `cli-pantry-remove-${crypto.randomUUID()}`;
 
-const addPantryItem = async (name: string, options: RunFondCliOptions) => {
+const parseDateFlag = (dateText: string): string => {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(dateText)) {
+    throw new Error("--purchased must use YYYY-MM-DD.");
+  }
+
+  return `${dateText}T00:00:00.000Z`;
+};
+
+const parsePantryAddArgs = (args: readonly string[]): PantryAddArgs => {
+  const nameParts: string[] = [];
+  let category: string | undefined;
+  let eventTime: string | undefined;
+  let quantityEstimate: string | undefined;
+
+  for (let index = 0; index < args.length; index += 1) {
+    const part = args[index];
+
+    if (part === "--category" || part === "--purchased" || part === "--quantity") {
+      const value = args[index + 1];
+      if (!value) {
+        throw new Error(`${part} requires a value.`);
+      }
+
+      if (part === "--category") {
+        category = value;
+      } else if (part === "--purchased") {
+        eventTime = parseDateFlag(value);
+      } else {
+        quantityEstimate = value;
+      }
+
+      index += 1;
+      continue;
+    }
+
+    nameParts.push(part);
+  }
+
+  return {
+    category,
+    eventTime,
+    name: nameParts.join(" "),
+    quantityEstimate,
+  };
+};
+
+const addPantryItem = async (args: PantryAddArgs, options: RunFondCliOptions) => {
   const body = JSON.stringify({
-    name,
+    name: args.name,
+    ...(args.category ? { category: args.category } : {}),
+    ...(args.eventTime ? { eventTime: args.eventTime } : {}),
+    ...(args.quantityEstimate ? { quantityEstimate: args.quantityEstimate } : {}),
     source: "cli",
   });
   const response = await requestJson<PantryCreateResponse>(
@@ -129,7 +192,7 @@ const addPantryItem = async (name: string, options: RunFondCliOptions) => {
     }),
     options.fetch,
   );
-  const itemName = response.item?.name ?? name;
+  const itemName = response.item?.name ?? args.name;
   const suffix = response.item?.id ? ` (id: ${response.item.id})` : "";
 
   options.stdout(`Added ${itemName} to pantry.${suffix}`);
@@ -164,7 +227,16 @@ const removePantryItem = async (name: string, options: RunFondCliOptions) => {
 };
 
 const itemFlags = (item: PantryListItem) => {
+  const freshnessFlag =
+    item.signals?.freshnessStatus === "use_soon"
+      ? "use soon"
+      : item.signals?.freshnessStatus === "expired"
+        ? "expired"
+        : item.signals?.freshnessStatus === "unknown"
+          ? "unknown freshness"
+          : null;
   const flags = [
+    freshnessFlag,
     item.signals?.lowConfidence ? "low confidence" : null,
     item.signals?.stale ? "stale" : null,
   ].filter((value): value is string => value !== null);
@@ -181,8 +253,15 @@ const renderPantryList = (response: PantryListResponse, stdout: LineWriter) => {
   }
 
   const summary = response.summary ?? {};
+  const freshness = summary.freshness ?? {};
+  const freshnessParts = [
+    freshness.expiredCount ? `${freshness.expiredCount} expired` : null,
+    freshness.useSoonCount ? `${freshness.useSoonCount} use soon` : null,
+    freshness.unknownCount ? `${freshness.unknownCount} unknown freshness` : null,
+  ].filter((value): value is string => value !== null);
+  const freshnessSuffix = freshnessParts.length > 0 ? `, ${freshnessParts.join(", ")}` : "";
   stdout(
-    `Pantry (${summary.itemCount ?? items.length} items, ${summary.lowConfidenceCount ?? 0} low confidence, ${summary.staleCount ?? 0} stale)`,
+    `Pantry (${summary.itemCount ?? items.length} items, ${summary.lowConfidenceCount ?? 0} low confidence, ${summary.staleCount ?? 0} stale${freshnessSuffix})`,
   );
 
   for (const item of items) {
@@ -228,8 +307,7 @@ export const runFondCli = async (options: RunFondCliOptions) => {
     }
 
     if (subcommand === "add") {
-      const name = rest.join(" ");
-      await addPantryItem(name, options);
+      await addPantryItem(parsePantryAddArgs(rest), options);
       return 0;
     }
 
