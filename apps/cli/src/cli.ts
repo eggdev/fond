@@ -67,6 +67,25 @@ interface PantryListResponse {
   };
 }
 
+interface PantryCookableCandidate {
+  readonly id?: string;
+  readonly name?: string;
+  readonly quantityEstimate?: string | null;
+}
+
+interface PantryRiskyCookableCandidate extends PantryCookableCandidate {
+  readonly reasons?: readonly string[];
+}
+
+interface PantryCookableResponse {
+  readonly primary?: readonly PantryCookableCandidate[];
+  readonly supporting?: readonly PantryCookableCandidate[];
+  readonly risky?: readonly PantryRiskyCookableCandidate[];
+  readonly summary?: {
+    readonly resultClass?: "ok" | "no_safe_candidates" | "empty";
+  };
+}
+
 interface PantryAddArgs {
   readonly category?: string;
   readonly eventTime?: string;
@@ -78,6 +97,11 @@ interface PantryListArgs {
   readonly attention?: "use_soon" | "expired" | "unknown" | "low_confidence" | "stale";
   readonly category?: string;
   readonly query?: string;
+}
+
+interface PantryCookableArgs {
+  readonly includeRisky?: boolean;
+  readonly limit?: number;
 }
 
 const defaultApiBaseUrl = "http://127.0.0.1:3000";
@@ -100,6 +124,9 @@ const helpLines = [
   "    --stale                Show items with stale pantry evidence",
   "    --category <category>  Filter listed items by category",
   "    --query <text>         Filter listed items by name text",
+  "  fond pantry cookable     Show safe pantry items to cook around",
+  "    --limit <n>            Limit safe cookable candidates",
+  "    --include-risky        Include unknown-freshness check-first items",
   "  fond pantry add <name>   Add a pantry item",
   "    --category <category>  Set a freshness category, e.g. produce.leafy",
   "    --purchased <YYYY-MM-DD> Set the purchase date used for freshness",
@@ -249,6 +276,40 @@ const parsePantryListArgs = (args: readonly string[]): PantryListArgs => {
   return { attention, category, query };
 };
 
+const parsePantryCookableArgs = (args: readonly string[]): PantryCookableArgs => {
+  let includeRisky: boolean | undefined;
+  let limit: number | undefined;
+
+  for (let index = 0; index < args.length; index += 1) {
+    const part = args[index];
+
+    if (part === "--include-risky") {
+      includeRisky = true;
+      continue;
+    }
+
+    if (part === "--limit") {
+      const value = args[index + 1];
+      if (!value) {
+        throw new Error("--limit requires a value.");
+      }
+      if (!/^\d+$/.test(value)) {
+        throw new Error("--limit must be a positive integer.");
+      }
+      limit = Number(value);
+      if (!Number.isSafeInteger(limit) || limit < 1) {
+        throw new Error("--limit must be a positive integer.");
+      }
+      index += 1;
+      continue;
+    }
+
+    throw new Error(`Unknown pantry cookable flag: ${part}`);
+  }
+
+  return { includeRisky, limit };
+};
+
 const addPantryItem = async (args: PantryAddArgs, options: RunFondCliOptions) => {
   const body = JSON.stringify({
     name: args.name,
@@ -369,6 +430,58 @@ const appendListSearchParams = (url: URL, args: PantryListArgs) => {
   }
 };
 
+const appendCookableSearchParams = (url: URL, args: PantryCookableArgs) => {
+  if (args.limit !== undefined) {
+    url.searchParams.set("limit", String(args.limit));
+  }
+  if (args.includeRisky === true) {
+    url.searchParams.set("includeRisky", "true");
+  }
+};
+
+const cookableItemLabel = (item: PantryCookableCandidate) => {
+  const itemName = item.name ?? "Unnamed item";
+  return item.quantityEstimate ? `${itemName} — ${item.quantityEstimate}` : itemName;
+};
+
+const cookableRiskReasons = (item: PantryRiskyCookableCandidate) => {
+  const reasons = (item.reasons ?? []).map((reason) => reason.replace(/_/g, " "));
+  return reasons.length > 0 ? ` [${reasons.join(", ")}]` : "";
+};
+
+const renderCookableSection = (
+  label: "Cook first" | "Good support",
+  items: readonly PantryCookableCandidate[],
+  stdout: LineWriter,
+) => {
+  if (items.length === 0) {
+    return;
+  }
+
+  stdout(`${label}: ${items.map(cookableItemLabel).join(", ")}`);
+};
+
+const renderPantryCookable = (response: PantryCookableResponse, stdout: LineWriter) => {
+  const primary = response.primary ?? [];
+  const supporting = response.supporting ?? [];
+  const risky = response.risky ?? [];
+
+  if (primary.length === 0 && supporting.length === 0) {
+    stdout("No safe pantry candidates right now.");
+  } else {
+    renderCookableSection("Cook first", primary, stdout);
+    renderCookableSection("Good support", supporting, stdout);
+  }
+
+  if (risky.length > 0) {
+    stdout(
+      `Check first: ${risky
+        .map((item) => `${cookableItemLabel(item)}${cookableRiskReasons(item)}`)
+        .join(", ")}`,
+    );
+  }
+};
+
 const renderPantryList = (
   response: PantryListResponse,
   stdout: LineWriter,
@@ -412,6 +525,19 @@ const listPantryContents = async (args: PantryListArgs, options: RunFondCliOptio
   renderPantryList(response, options.stdout, { filtered: hasListFilters(args) });
 };
 
+const listPantryCookable = async (args: PantryCookableArgs, options: RunFondCliOptions) => {
+  const url = new URL(`${apiBaseUrlFromEnv(options.env)}/pantry/cookable`);
+  appendCookableSearchParams(url, args);
+  const response = await requestJson<PantryCookableResponse>(
+    new Request(url.toString(), {
+      method: "GET",
+    }),
+    options.fetch,
+  );
+
+  renderPantryCookable(response, options.stdout);
+};
+
 export const runFondCli = async (options: RunFondCliOptions) => {
   const [command, subcommand, ...rest] = options.argv;
 
@@ -436,6 +562,11 @@ export const runFondCli = async (options: RunFondCliOptions) => {
       const listArgs =
         subcommand === undefined ? rest : subcommand === "list" ? rest : [subcommand, ...rest];
       await listPantryContents(parsePantryListArgs(listArgs), options);
+      return 0;
+    }
+
+    if (subcommand === "cookable") {
+      await listPantryCookable(parsePantryCookableArgs(rest), options);
       return 0;
     }
 

@@ -248,6 +248,72 @@ describe("fond pantry cli", () => {
     ]);
   });
 
+  test("fond pantry cookable calls the API route and renders cooking-oriented buckets", async () => {
+    const requests: Request[] = [];
+    const { exitCode, stdout, stderr } = await runCli({
+      argv: ["pantry", "cookable", "--limit", "2", "--include-risky"],
+      env: {
+        FOND_API_BASE_URL: "http://127.0.0.1:4317",
+      },
+      fetchImpl: async (request) => {
+        requests.push(request instanceof Request ? request : new Request(request));
+        return createJsonResponse({
+          primary: [{ id: "salmon", name: "Salmon", quantityEstimate: "1 lb" }],
+          supporting: [{ id: "rice", name: "Rice", quantityEstimate: "2 cups" }],
+          risky: [{ id: "spinach", name: "Spinach", reasons: ["low_confidence", "stale"] }],
+          summary: { primaryCount: 1, supportingCount: 1, riskyCount: 1, resultClass: "ok" },
+          provenance: { actionName: "pantry.cookable.list" },
+        });
+      },
+    });
+
+    expect(exitCode).toBe(0);
+    expect(stderr).toEqual([]);
+    expect(stdout).toEqual([
+      "Cook first: Salmon — 1 lb",
+      "Good support: Rice — 2 cups",
+      "Check first: Spinach [low confidence, stale]",
+    ]);
+    expect(requests).toHaveLength(1);
+    expect(requests[0].method).toBe("GET");
+    expect(requests[0].url).toBe("http://127.0.0.1:4317/pantry/cookable?limit=2&includeRisky=true");
+    expect(stdout.join("\n").toLowerCase()).not.toContain("recipe");
+    expect(stdout.join("\n").toLowerCase()).not.toContain("grocery");
+    expect(stdout.join("\n").toLowerCase()).not.toContain("calories");
+  });
+
+  test("fond pantry cookable renders no safe candidates without promoting risky items", async () => {
+    const { exitCode, stdout, stderr } = await runCli({
+      argv: ["pantry", "cookable"],
+      fetchImpl: async () =>
+        createJsonResponse({
+          primary: [],
+          supporting: [],
+          risky: [{ id: "milk", name: "Milk", reasons: ["expired"] }],
+          summary: {
+            primaryCount: 0,
+            supportingCount: 0,
+            riskyCount: 1,
+            resultClass: "no_safe_candidates",
+          },
+          provenance: { actionName: "pantry.cookable.list" },
+        }),
+    });
+
+    expect(exitCode).toBe(0);
+    expect(stderr).toEqual([]);
+    expect(stdout).toEqual(["No safe pantry candidates right now.", "Check first: Milk [expired]"]);
+  });
+
+  test("fond pantry help documents cookable without promising recipe generation", async () => {
+    const { stdout } = await runCli({ argv: ["pantry", "--help"] });
+    const help = stdout.join("\n");
+
+    expect(help).toContain("fond pantry cookable");
+    expect(help).toContain("--include-risky");
+    expect(help).not.toContain("meal plan");
+  });
+
   test("fond pantry remove <name> calls the local API remove route and renders compact success", async () => {
     const requests: Request[] = [];
     const { exitCode, stdout, stderr } = await runCli({
