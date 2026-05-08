@@ -58,12 +58,55 @@ describe("database boundary guardrail", () => {
     expect(result.exitCode).toBe(0);
   });
 
+  test("BDD: Given setup owns package-local persistence seams, When the guardrail runs, Then setup action handlers cannot import the database package directly", () => {
+    const actionSources = [
+      "packages/setup/actions/setup-bootstrap.ts",
+      "packages/setup/actions/setup-status.ts",
+    ];
+    const result = runGuardrail();
+
+    for (const sourcePath of actionSources) {
+      expect(readFileSync(sourcePath, "utf8"), sourcePath).not.toContain("@repo/database/");
+      expect(outputText(result)).not.toContain(sourcePath);
+    }
+    expect(result.exitCode).toBe(0);
+  });
+
+  test("BDD: Given API main composes local-dev auth, When the guardrail runs, Then API bootstrap cannot import the database package directly", () => {
+    const sourcePath = "apps/api/src/main.ts";
+    const result = runGuardrail();
+
+    expect(readFileSync(sourcePath, "utf8"), sourcePath).not.toContain("@repo/database/");
+    expect(outputText(result)).not.toContain(sourcePath);
+    expect(result.exitCode).toBe(0);
+  });
+
   test("BDD: Given non-database app code imports the database client directly, When the guardrail runs, Then the direct import remains blocked", () => {
     const result = runGuardrail({
       FOND_ENFORCE_ROOT: "scripts/enforcement-fixtures/db-boundary-violation",
     });
 
     expect(result.exitCode).toBe(1);
+    expect(outputText(result)).toContain('Direct import of "@repo/database/client" is forbidden');
+  });
+
+  test("BDD: Given setup action code imports database queries directly, When the guardrail runs, Then setup direct database access is blocked", () => {
+    const result = runGuardrail({
+      FOND_ENFORCE_ROOT: "scripts/enforcement-fixtures/db-boundary-setup-action-violation",
+    });
+
+    expect(result.exitCode).toBe(1);
+    expect(outputText(result)).toContain("packages/setup/actions/bad-setup-status.ts");
+    expect(outputText(result)).toContain('Direct import of "@repo/database/client" is forbidden');
+  });
+
+  test("BDD: Given API main imports local-session database queries directly, When the guardrail runs, Then API bootstrap direct database access is blocked", () => {
+    const result = runGuardrail({
+      FOND_ENFORCE_ROOT: "scripts/enforcement-fixtures/db-boundary-api-main-violation",
+    });
+
+    expect(result.exitCode).toBe(1);
+    expect(outputText(result)).toContain("apps/api/src/main.ts");
     expect(outputText(result)).toContain('Direct import of "@repo/database/client" is forbidden');
   });
 });

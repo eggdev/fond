@@ -1,10 +1,9 @@
 import { Effect } from "effect";
 
-import { createDatabaseClient } from "@repo/database/client";
 import {
-  loadSetupStatus,
-  type SetupStatusPersistenceResult,
-} from "@repo/database/queries/setup-status";
+  createPostgresSetupStore,
+  type SetupStatusStoreResult,
+} from "@repo/setup/persistence/setup-store";
 import { defineAction } from "@repo/runtime/actions/define-action";
 import { getActionContext } from "@repo/runtime/actions/get-action-context";
 import { createApplicationProblemError } from "@repo/runtime/errors/application-problem-error";
@@ -15,7 +14,7 @@ export interface CreateSetupStatusActionOptions {
   readonly loadStatus?: (input: {
     readonly userId: string;
     readonly householdId: string;
-  }) => Promise<SetupStatusPersistenceResult>;
+  }) => Promise<SetupStatusStoreResult>;
 }
 
 const actionName = "setup.status" as const;
@@ -27,15 +26,9 @@ const load = (
   Effect.tryPromise({
     try: async () => {
       if (options.loadStatus) return options.loadStatus(input);
-      const client = createDatabaseClient({
-        connectionString: options.connectionString,
-        maxConnections: 1,
-      });
-      try {
-        return await loadSetupStatus(client.db, input);
-      } finally {
-        await client.close();
-      }
+      return createPostgresSetupStore({ connectionString: options.connectionString }).loadStatus(
+        input,
+      );
     },
     catch: (cause) =>
       createApplicationProblemError({

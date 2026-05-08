@@ -105,9 +105,6 @@ const isTestFile = (filePath) => /\.(test|spec)\.[^.]+$/.test(filePath);
 
 const relativeFilePath = (filePath) => relative(rootDir, filePath);
 
-const isInsidePackage = (filePath, packageName) =>
-  relativeFilePath(filePath).startsWith(join("packages", packageName) + sep);
-
 const isInsidePackageSubpath = (filePath, packageName, subpath) =>
   relativeFilePath(filePath).startsWith(join("packages", packageName, subpath) + sep);
 
@@ -122,35 +119,22 @@ const isAllowedImport = (importText, allowedImports) => {
   return false;
 };
 
-const approvedDomainDatabaseConsumers = new Map([
-  [
-    "setup",
-    new Set([
-      "@repo/database/client",
-      "@repo/database/queries/bootstrap-local-setup",
-      "@repo/database/queries/setup-status",
-    ]),
-  ],
-]);
+const approvedDatabaseConsumerPackages = new Set(["auth", "pantry", "recipes", "setup"]);
+
+const isExplicitPersistenceStoreModule = (filePath) => {
+  const fileName = relativeFilePath(filePath).split(sep).at(-1) ?? "";
+  return /(?:store|query)\.[cm]?[jt]sx?$/.test(fileName);
+};
 
 const isApprovedPackagePersistenceImport = (filePath, packageName, importText) =>
+  approvedDatabaseConsumerPackages.has(packageName) &&
   isInsidePackageSubpath(filePath, packageName, "persistence") &&
+  isExplicitPersistenceStoreModule(filePath) &&
   isAllowedImport(importText, new Set(["@repo/database/client", "@repo/database/queries/"]));
 
 const isApprovedDomainDatabaseImport = (filePath, importText) => {
-  if (
-    isApprovedPackagePersistenceImport(filePath, "pantry", importText) ||
-    isApprovedPackagePersistenceImport(filePath, "recipes", importText)
-  ) {
-    return true;
-  }
-
-  for (const [packageName, allowedImports] of approvedDomainDatabaseConsumers) {
-    if (!isInsidePackage(filePath, packageName)) {
-      continue;
-    }
-
-    if (isAllowedImport(importText, allowedImports)) {
+  for (const packageName of approvedDatabaseConsumerPackages) {
+    if (isApprovedPackagePersistenceImport(filePath, packageName, importText)) {
       return true;
     }
   }
@@ -158,25 +142,12 @@ const isApprovedDomainDatabaseImport = (filePath, importText) => {
   return false;
 };
 
-const isApprovedApiLocalSessionResolverImport = (filePath, importText) => {
-  const path = relativeFilePath(filePath);
-
-  return (
-    path === join("apps", "api", "src", "main.ts") &&
-    (importText === "@repo/database/client" ||
-      importText === "@repo/database/queries/find-active-local-session")
-  );
-};
-
 const isAllowedDatabasePackageImport = (filePath, importText) => {
   if (!importText?.startsWith("@repo/database/")) {
     return false;
   }
 
-  if (
-    isApprovedDomainDatabaseImport(filePath, importText) ||
-    isApprovedApiLocalSessionResolverImport(filePath, importText)
-  ) {
+  if (isApprovedDomainDatabaseImport(filePath, importText)) {
     return true;
   }
 

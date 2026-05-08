@@ -1,19 +1,20 @@
 import { Effect } from "effect";
 
-import { createDatabaseClient } from "@repo/database/client";
-import {
-  bootstrapLocalSetup,
-  type BootstrapLocalSetupInput,
-  type BootstrapLocalSetupResult,
-} from "@repo/database/queries/bootstrap-local-setup";
 import { defineAction } from "@repo/runtime/actions/define-action";
 import { createApplicationProblemError } from "@repo/runtime/errors/application-problem-error";
 import type { SetupBootstrapInput } from "@repo/setup/contracts/setup-bootstrap-input";
 import type { SetupBootstrapResult } from "@repo/setup/contracts/setup-bootstrap-result";
+import {
+  createPostgresSetupStore,
+  type SetupBootstrapPersistenceInput,
+  type SetupBootstrapPersistenceResult,
+} from "@repo/setup/persistence/setup-store";
 
 export interface CreateSetupBootstrapActionOptions {
   readonly connectionString?: string;
-  readonly bootstrap?: (input: BootstrapLocalSetupInput) => Promise<BootstrapLocalSetupResult>;
+  readonly bootstrap?: (
+    input: SetupBootstrapPersistenceInput,
+  ) => Promise<SetupBootstrapPersistenceResult>;
 }
 
 const actionName = "setup.bootstrap" as const;
@@ -39,7 +40,7 @@ const cleanText = (value: unknown, fieldName: string): string => {
   return cleaned;
 };
 
-const validate = (input: SetupBootstrapInput): BootstrapLocalSetupInput => ({
+const validate = (input: SetupBootstrapInput): SetupBootstrapPersistenceInput => ({
   userEmail: cleanText((input as unknown as Record<string, unknown>).userEmail, "userEmail"),
   userName: cleanText((input as unknown as Record<string, unknown>).userName, "userName"),
   householdName: cleanText(
@@ -51,20 +52,14 @@ const validate = (input: SetupBootstrapInput): BootstrapLocalSetupInput => ({
 
 const persistBootstrap = (
   options: CreateSetupBootstrapActionOptions,
-  input: BootstrapLocalSetupInput,
+  input: SetupBootstrapPersistenceInput,
 ) =>
   Effect.tryPromise({
     try: async () => {
       if (options.bootstrap) return options.bootstrap(input);
-      const client = createDatabaseClient({
-        connectionString: options.connectionString,
-        maxConnections: 1,
-      });
-      try {
-        return await bootstrapLocalSetup(client.db, input);
-      } finally {
-        await client.close();
-      }
+      return createPostgresSetupStore({ connectionString: options.connectionString }).bootstrap(
+        input,
+      );
     },
     catch: (cause) =>
       createApplicationProblemError({

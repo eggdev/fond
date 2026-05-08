@@ -1,8 +1,4 @@
-import { Effect } from "effect";
-
-import { createLocalSessionResolveAuth } from "@repo/auth/adapters/create-local-session-resolve-auth";
-import { createDatabaseClient } from "@repo/database/client";
-import { findActiveLocalSession } from "@repo/database/queries/find-active-local-session";
+import { createPostgresLocalSessionResolveAuth } from "@repo/auth/adapters/create-postgres-local-session-resolve-auth";
 import type { ResolveAuth } from "@repo/auth/services/resolve-auth";
 import type { StartedOtel } from "@repo/observability/contracts/otel-config";
 import type { StructuredLogger } from "@repo/observability/contracts/structured-log";
@@ -40,20 +36,7 @@ const resolveServerAuth = (input: StartApiServerInput): ResolveAuth => {
     throw new Error("Dev API auth may only bind to a local host.");
   }
 
-  return createLocalSessionResolveAuth({
-    findActiveSession: () =>
-      Effect.tryPromise({
-        try: async () => {
-          const client = createDatabaseClient({ maxConnections: 1 });
-          try {
-            return await findActiveLocalSession(client.db);
-          } finally {
-            await client.close();
-          }
-        },
-        catch: (cause) => cause,
-      }),
-  });
+  return createPostgresLocalSessionResolveAuth();
 };
 
 export const startApiServer = (input: StartApiServerInput) => {
