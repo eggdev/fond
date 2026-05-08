@@ -9,7 +9,7 @@ import type { PantryItemConsumeInput } from "@repo/pantry/contracts/pantry-item-
 import type {
   ConsumePantryItemByNameInput,
   ConsumePantryItemByNameResult,
-} from "@repo/database/queries/consume-pantry-item-by-name";
+} from "@repo/pantry/persistence/pantry-item-consume-store";
 import { createActionContext } from "@repo/runtime/actions/create-action-context";
 import { provideActionContext } from "@repo/runtime/actions/get-action-context";
 import { invokeAction } from "@repo/runtime/actions/invoke-action";

@@ -2,14 +2,14 @@ import { Effect } from "effect";
 
 import { requireAuthenticatedActor } from "@repo/auth/policies/require-authenticated-actor";
 import { requireHouseholdContext } from "@repo/auth/policies/require-household-context";
-import { createDatabaseClient } from "@repo/database/client";
 import {
-  removeIdempotentPantryItemByName,
+  createPostgresPantryItemRemoveStore,
   RemoveIdempotencyFingerprintMismatchError,
   type IdempotentRemovePantryItemByNameResult,
-  type RemoveIdempotentPantryItemByNameInput as RemovePantryItemPersistenceInput,
-  type RemovePantryItemByNameResult as RemovePantryItemPersistenceResult,
-} from "@repo/database/queries/remove-pantry-item-by-name";
+  type PantryItemRemoveStore,
+  type RemovePantryItemPersistenceInput,
+  type RemovePantryItemPersistenceResult,
+} from "@repo/pantry/persistence/pantry-item-remove-store";
 import { defineAction } from "@repo/runtime/actions/define-action";
 import { getActionContext } from "@repo/runtime/actions/get-action-context";
 import type { ProblemIssue } from "@repo/runtime/contracts/problem";
@@ -23,6 +23,7 @@ export interface CreatePantryItemRemoveActionOptions {
   readonly removeItem?: (
     input: RemovePantryItemPersistenceInput,
   ) => Promise<RemovePantryItemPersistenceResult>;
+  readonly store?: PantryItemRemoveStore;
 }
 
 const actionName = "pantry.item.remove" as const;
@@ -225,16 +226,10 @@ const persistPantryRemoval = (
         return { result: await options.removeItem(input), replayed: false };
       }
 
-      const client = createDatabaseClient({
-        connectionString: options.connectionString,
-        maxConnections: 1,
-      });
-
-      try {
-        return await removeIdempotentPantryItemByName(client.db, input);
-      } finally {
-        await client.close();
-      }
+      const store =
+        options.store ??
+        createPostgresPantryItemRemoveStore({ connectionString: options.connectionString });
+      return store.removeIdempotentByName(input);
     },
     catch: (cause) => {
       if (cause instanceof RemoveIdempotencyFingerprintMismatchError) {

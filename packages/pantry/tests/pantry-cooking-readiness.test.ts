@@ -4,7 +4,7 @@ import { Cause, Effect, Option } from "effect";
 import { createActionIntent } from "@repo/action-intent/contracts/create-action-intent";
 import type { Actor } from "@repo/auth/contracts/actor";
 import type { AuthContext } from "@repo/auth/contracts/auth-context";
-import type { PantryItemPersistenceRow } from "@repo/database/queries/create-pantry-item";
+import type { PantryItemPersistenceRow } from "@repo/pantry/contracts/pantry-item-read-model";
 import { pantryCookingHandoffResultFromRows } from "@repo/pantry/actions/pantry-cooking-handoff";
 import { createPantryCookingReadinessAction } from "@repo/pantry/actions/pantry-cooking-readiness";
 import type { PantryCookableSeedInput } from "@repo/pantry/contracts/pantry-cookable-seed-input";

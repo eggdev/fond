@@ -2,14 +2,14 @@ import { Effect } from "effect";
 
 import { requireAuthenticatedActor } from "@repo/auth/policies/require-authenticated-actor";
 import { requireHouseholdContext } from "@repo/auth/policies/require-household-context";
-import { createDatabaseClient } from "@repo/database/client";
 import {
-  consumeIdempotentPantryItemByName,
+  createPostgresPantryItemConsumeStore,
   ConsumeIdempotencyFingerprintMismatchError,
+  type ConsumePantryItemPersistenceInput,
+  type ConsumePantryItemPersistenceResult,
   type IdempotentConsumePantryItemByNameResult,
-  type ConsumeIdempotentPantryItemByNameInput as ConsumePantryItemPersistenceInput,
-  type ConsumePantryItemByNameResult as ConsumePantryItemPersistenceResult,
-} from "@repo/database/queries/consume-pantry-item-by-name";
+  type PantryItemConsumeStore,
+} from "@repo/pantry/persistence/pantry-item-consume-store";
 import { defineAction } from "@repo/runtime/actions/define-action";
 import { getActionContext } from "@repo/runtime/actions/get-action-context";
 import type { ProblemIssue } from "@repo/runtime/contracts/problem";
@@ -23,6 +23,7 @@ export interface CreatePantryItemConsumeActionOptions {
   readonly consumeItem?: (
     input: ConsumePantryItemPersistenceInput,
   ) => Promise<ConsumePantryItemPersistenceResult>;
+  readonly store?: PantryItemConsumeStore;
 }
 
 const actionName = "pantry.item.consume" as const;
@@ -249,16 +250,10 @@ const persistPantryConsumption = (
         return { result: await options.consumeItem(input), replayed: false };
       }
 
-      const client = createDatabaseClient({
-        connectionString: options.connectionString,
-        maxConnections: 1,
-      });
-
-      try {
-        return await consumeIdempotentPantryItemByName(client.db, input);
-      } finally {
-        await client.close();
-      }
+      const store =
+        options.store ??
+        createPostgresPantryItemConsumeStore({ connectionString: options.connectionString });
+      return store.consumeIdempotentByName(input);
     },
     catch: (cause) => {
       if (cause instanceof ConsumeIdempotencyFingerprintMismatchError) {

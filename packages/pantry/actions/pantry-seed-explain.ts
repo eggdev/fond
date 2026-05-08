@@ -2,7 +2,7 @@ import { Effect } from "effect";
 
 import { requireAuthenticatedActor } from "@repo/auth/policies/require-authenticated-actor";
 import { requireHouseholdContext } from "@repo/auth/policies/require-household-context";
-import type { PantryItemPersistenceRow } from "@repo/database/queries/create-pantry-item";
+import type { PantryItemPersistenceRow } from "@repo/pantry/contracts/pantry-item-read-model";
 import {
   listContentsForPantryCookableSeedHousehold,
   pantryCookableSeedResultFromRows,

@@ -9,7 +9,7 @@ import type { PantryItemRemoveInput } from "@repo/pantry/contracts/pantry-item-r
 import type {
   RemovePantryItemByNameInput,
   RemovePantryItemByNameResult,
-} from "@repo/database/queries/remove-pantry-item-by-name";
+} from "@repo/pantry/persistence/pantry-item-remove-store";
 import { createActionContext } from "@repo/runtime/actions/create-action-context";
 import { provideActionContext } from "@repo/runtime/actions/get-action-context";
 import { invokeAction } from "@repo/runtime/actions/invoke-action";

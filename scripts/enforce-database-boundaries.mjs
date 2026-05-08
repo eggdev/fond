@@ -108,8 +108,21 @@ const relativeFilePath = (filePath) => relative(rootDir, filePath);
 const isInsidePackage = (filePath, packageName) =>
   relativeFilePath(filePath).startsWith(join("packages", packageName) + sep);
 
+const isInsidePackageSubpath = (filePath, packageName, subpath) =>
+  relativeFilePath(filePath).startsWith(join("packages", packageName, subpath) + sep);
+
+const isAllowedImport = (importText, allowedImports) => {
+  for (const allowedImport of allowedImports) {
+    const isPrefix = allowedImport.endsWith("/");
+    if (importText === allowedImport || (isPrefix && importText.startsWith(allowedImport))) {
+      return true;
+    }
+  }
+
+  return false;
+};
+
 const approvedDomainDatabaseConsumers = new Map([
-  ["pantry", new Set(["@repo/database/client", "@repo/database/queries/"])],
   [
     "setup",
     new Set([
@@ -121,17 +134,22 @@ const approvedDomainDatabaseConsumers = new Map([
   ["recipes", new Set(["@repo/database/client", "@repo/database/queries/create-recipe"])],
 ]);
 
+const isApprovedPantryPersistenceImport = (filePath, importText) =>
+  isInsidePackageSubpath(filePath, "pantry", "persistence") &&
+  isAllowedImport(importText, new Set(["@repo/database/client", "@repo/database/queries/"]));
+
 const isApprovedDomainDatabaseImport = (filePath, importText) => {
+  if (isApprovedPantryPersistenceImport(filePath, importText)) {
+    return true;
+  }
+
   for (const [packageName, allowedImports] of approvedDomainDatabaseConsumers) {
     if (!isInsidePackage(filePath, packageName)) {
       continue;
     }
 
-    for (const allowedImport of allowedImports) {
-      const isPrefix = allowedImport.endsWith("/");
-      if (importText === allowedImport || (isPrefix && importText.startsWith(allowedImport))) {
-        return true;
-      }
+    if (isAllowedImport(importText, allowedImports)) {
+      return true;
     }
   }
 

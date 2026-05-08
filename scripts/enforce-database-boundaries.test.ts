@@ -21,12 +21,23 @@ describe("database boundary guardrail", () => {
     expect(result.exitCode).toBe(0);
   });
 
-  test("BDD: Given pantry.item.create owns a package-local persistence seam, When the guardrail runs, Then pantry action handlers cannot import the database package directly", () => {
-    const source = readFileSync("packages/pantry/actions/pantry-item-create.ts", "utf8");
+  test("BDD: Given pantry owns package-local persistence seams, When the guardrail runs, Then pantry action handlers cannot import the database package directly", () => {
+    const actionSources = [
+      "packages/pantry/actions/pantry-item-create.ts",
+      "packages/pantry/actions/pantry-item-consume.ts",
+      "packages/pantry/actions/pantry-item-remove.ts",
+      "packages/pantry/actions/pantry-contents-list.ts",
+      "packages/pantry/actions/pantry-cookable-list.ts",
+      "packages/pantry/actions/pantry-cookable-brief.ts",
+      "packages/pantry/actions/pantry-cookable-explain.ts",
+      "packages/pantry/actions/pantry-cookable-seed.ts",
+    ];
     const result = runGuardrail();
 
-    expect(source).not.toContain("@repo/database/");
-    expect(outputText(result)).not.toContain("packages/pantry/actions/pantry-item-create.ts");
+    for (const sourcePath of actionSources) {
+      expect(readFileSync(sourcePath, "utf8"), sourcePath).not.toContain("@repo/database/");
+      expect(outputText(result)).not.toContain(sourcePath);
+    }
     expect(result.exitCode).toBe(0);
   });
 

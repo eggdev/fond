@@ -2,12 +2,12 @@ import { Effect } from "effect";
 
 import { requireAuthenticatedActor } from "@repo/auth/policies/require-authenticated-actor";
 import { requireHouseholdContext } from "@repo/auth/policies/require-household-context";
-import { createDatabaseClient } from "@repo/database/client";
-import type { PantryItemPersistenceRow } from "@repo/database/queries/create-pantry-item";
+import type { PantryItemPersistenceRow } from "@repo/pantry/contracts/pantry-item-read-model";
 import {
-  listPantryContents,
-  type ListPantryContentsInput as ListPantryContentsPersistenceInput,
-} from "@repo/database/queries/list-pantry-contents";
+  createPostgresPantryContentsQuery,
+  type ListPantryContentsPersistenceInput,
+  type PantryContentsQuery,
+} from "@repo/pantry/persistence/pantry-contents-query";
 import {
   pantryCookableByCookingPriority,
   pantryCookableRiskReasonsFor,
@@ -32,6 +32,7 @@ export interface CreatePantryCookableSeedActionOptions {
   readonly listContents?: (
     input: ListPantryContentsPersistenceInput,
   ) => Promise<readonly PantryItemPersistenceRow[]>;
+  readonly query?: PantryContentsQuery;
 }
 
 const actionName = "pantry.cookable.seed" as const;
@@ -47,16 +48,10 @@ export const listContentsForPantryCookableSeedHousehold = (
         return options.listContents(input);
       }
 
-      const client = createDatabaseClient({
-        connectionString: options.connectionString,
-        maxConnections: 1,
-      });
-
-      try {
-        return await listPantryContents(client.db, input);
-      } finally {
-        await client.close();
-      }
+      const query =
+        options.query ??
+        createPostgresPantryContentsQuery({ connectionString: options.connectionString });
+      return query.listContents(input);
     },
     catch: (cause) =>
       createApplicationProblemError({
