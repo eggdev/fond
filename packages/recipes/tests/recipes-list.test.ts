@@ -50,9 +50,11 @@ const rows = [
 const invoke = (input: RecipesListInput, options: { readonly authenticated?: boolean } = {}) => {
   const calls: string[] = [];
   const action = createRecipesListAction({
-    listRecipesForHousehold: async (_db, householdId) => {
-      calls.push(householdId);
-      return rows;
+    store: {
+      listRecipesForHousehold: async (householdId) => {
+        calls.push(householdId);
+        return rows;
+      },
     },
   });
   const intent = createActionIntent({

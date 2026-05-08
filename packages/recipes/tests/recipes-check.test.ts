@@ -60,18 +60,21 @@ const invoke = (
   const recipeCalls: { householdId: string; name: string }[] = [];
   const pantryCalls: { householdId: string }[] = [];
   const action = createRecipesCheckAction({
-    findRecipeForHouseholdByName: async (_db, householdId, name) => {
-      recipeCalls.push({ householdId, name });
-      return options.found === false ? null : recipeRow({ ingredients: options.ingredients });
-    },
-    listPantryContents: async (_db, input) => {
-      pantryCalls.push({ householdId: input.householdId });
-      return (
-        options.pantry ?? [
-          pantryRow({ id: "pantry-1", name: "salmon fillet" }),
-          pantryRow({ id: "pantry-2", name: "cooked rice" }),
-        ]
-      );
+    store: {
+      findRecipeAndActivePantryForHouseholdByName: async (householdId, name) => {
+        recipeCalls.push({ householdId, name });
+        const recipe =
+          options.found === false ? null : recipeRow({ ingredients: options.ingredients });
+        if (!recipe) return { recipe, pantry: [] };
+        pantryCalls.push({ householdId });
+        return {
+          recipe,
+          pantry: options.pantry ?? [
+            pantryRow({ id: "pantry-1", name: "salmon fillet" }),
+            pantryRow({ id: "pantry-2", name: "cooked rice" }),
+          ],
+        };
+      },
     },
   });
   const intent = createActionIntent({

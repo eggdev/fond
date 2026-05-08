@@ -2,13 +2,13 @@ import { Effect } from "effect";
 
 import { requireAuthenticatedActor } from "@repo/auth/policies/require-authenticated-actor";
 import { requireHouseholdContext } from "@repo/auth/policies/require-household-context";
-import { createDatabaseClient, type DatabaseClient } from "@repo/database/client";
 import {
-  findRecipeAndActivePantryForHouseholdByName,
+  createPostgresRecipeStore,
   type RecipePantryCheckItemPersistenceRow,
   type RecipePantryCheckPersistenceResult,
   type RecipePersistenceRow,
-} from "@repo/database/queries/create-recipe";
+  type RecipeStore,
+} from "@repo/recipes/persistence/recipe-store";
 import { defineAction } from "@repo/runtime/actions/define-action";
 import { getActionContext } from "@repo/runtime/actions/get-action-context";
 import { createApplicationProblemError } from "@repo/runtime/errors/application-problem-error";
@@ -17,15 +17,7 @@ import type { RecipesCheckResult } from "@repo/recipes/contracts/recipes-check-r
 
 export interface CreateRecipesCheckActionOptions {
   readonly connectionString?: string;
-  readonly findRecipeForHouseholdByName?: (
-    db: DatabaseClient["db"] | undefined,
-    householdId: string,
-    name: string,
-  ) => Promise<RecipePersistenceRow | null>;
-  readonly listPantryContents?: (
-    db: DatabaseClient["db"] | undefined,
-    input: { readonly householdId: string },
-  ) => Promise<readonly RecipePantryCheckItemPersistenceRow[]>;
+  readonly store?: Pick<RecipeStore, "findRecipeAndActivePantryForHouseholdByName">;
 }
 
 const actionName = "recipes.check" as const;
@@ -64,21 +56,9 @@ const normalizeIngredientName = (value: string): string =>
 const loadRows = (options: CreateRecipesCheckActionOptions, householdId: string, name: string) =>
   Effect.tryPromise({
     try: async (): Promise<RecipePantryCheckPersistenceResult> => {
-      if (options.findRecipeForHouseholdByName && options.listPantryContents) {
-        const recipe = await options.findRecipeForHouseholdByName(undefined, householdId, name);
-        if (!recipe) return { recipe, pantry: [] };
-        const pantry = await options.listPantryContents(undefined, { householdId });
-        return { recipe, pantry };
-      }
-      const client = createDatabaseClient({
-        connectionString: options.connectionString,
-        maxConnections: 1,
-      });
-      try {
-        return await findRecipeAndActivePantryForHouseholdByName(client.db, householdId, name);
-      } finally {
-        await client.close();
-      }
+      const store =
+        options.store ?? createPostgresRecipeStore({ connectionString: options.connectionString });
+      return store.findRecipeAndActivePantryForHouseholdByName(householdId, name);
     },
     catch: (cause) =>
       createApplicationProblemError({

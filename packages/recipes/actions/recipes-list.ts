@@ -2,11 +2,11 @@ import { Effect } from "effect";
 
 import { requireAuthenticatedActor } from "@repo/auth/policies/require-authenticated-actor";
 import { requireHouseholdContext } from "@repo/auth/policies/require-household-context";
-import { createDatabaseClient, type DatabaseClient } from "@repo/database/client";
 import {
-  listRecipesForHousehold,
+  createPostgresRecipeStore,
   type RecipePersistenceRow,
-} from "@repo/database/queries/create-recipe";
+  type RecipeStore,
+} from "@repo/recipes/persistence/recipe-store";
 import { defineAction } from "@repo/runtime/actions/define-action";
 import { getActionContext } from "@repo/runtime/actions/get-action-context";
 import { createApplicationProblemError } from "@repo/runtime/errors/application-problem-error";
@@ -15,10 +15,7 @@ import type { RecipesListResult } from "@repo/recipes/contracts/recipes-list-res
 
 export interface CreateRecipesListActionOptions {
   readonly connectionString?: string;
-  readonly listRecipesForHousehold?: (
-    db: DatabaseClient["db"] | undefined,
-    householdId: string,
-  ) => Promise<readonly RecipePersistenceRow[]>;
+  readonly store?: Pick<RecipeStore, "listRecipesForHousehold">;
 }
 
 const actionName = "recipes.list" as const;
@@ -41,18 +38,9 @@ const parseLimit = (value: unknown): number => {
 const loadRows = (options: CreateRecipesListActionOptions, householdId: string) =>
   Effect.tryPromise({
     try: async () => {
-      if (options.listRecipesForHousehold) {
-        return options.listRecipesForHousehold(undefined, householdId);
-      }
-      const client = createDatabaseClient({
-        connectionString: options.connectionString,
-        maxConnections: 1,
-      });
-      try {
-        return await listRecipesForHousehold(client.db, householdId);
-      } finally {
-        await client.close();
-      }
+      const store =
+        options.store ?? createPostgresRecipeStore({ connectionString: options.connectionString });
+      return store.listRecipesForHousehold(householdId);
     },
     catch: (cause) =>
       createApplicationProblemError({

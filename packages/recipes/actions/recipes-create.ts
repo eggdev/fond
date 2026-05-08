@@ -2,12 +2,11 @@ import { Effect } from "effect";
 
 import { requireAuthenticatedActor } from "@repo/auth/policies/require-authenticated-actor";
 import { requireHouseholdContext } from "@repo/auth/policies/require-household-context";
-import { createDatabaseClient } from "@repo/database/client";
 import {
-  createRecipe,
+  createPostgresRecipeStore,
   type CreateRecipeInput,
-  type RecipePersistenceRow,
-} from "@repo/database/queries/create-recipe";
+  type RecipeStore,
+} from "@repo/recipes/persistence/recipe-store";
 import { defineAction } from "@repo/runtime/actions/define-action";
 import { getActionContext } from "@repo/runtime/actions/get-action-context";
 import { createApplicationProblemError } from "@repo/runtime/errors/application-problem-error";
@@ -16,7 +15,7 @@ import type { RecipesCreateResult } from "@repo/recipes/contracts/recipes-create
 
 export interface CreateRecipesCreateActionOptions {
   readonly connectionString?: string;
-  readonly createRecipe?: (input: CreateRecipeInput) => Promise<RecipePersistenceRow>;
+  readonly store?: Pick<RecipeStore, "createRecipe">;
 }
 
 const actionName = "recipes.create" as const;
@@ -68,16 +67,9 @@ const stringList = (value: unknown, fieldName: string): string[] => {
 const persist = (options: CreateRecipesCreateActionOptions, input: CreateRecipeInput) =>
   Effect.tryPromise({
     try: async () => {
-      if (options.createRecipe) return options.createRecipe(input);
-      const client = createDatabaseClient({
-        connectionString: options.connectionString,
-        maxConnections: 1,
-      });
-      try {
-        return await createRecipe(client.db, input);
-      } finally {
-        await client.close();
-      }
+      const store =
+        options.store ?? createPostgresRecipeStore({ connectionString: options.connectionString });
+      return store.createRecipe(input);
     },
     catch: (cause) =>
       createApplicationProblemError({

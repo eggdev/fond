@@ -2,11 +2,11 @@ import { Effect } from "effect";
 
 import { requireAuthenticatedActor } from "@repo/auth/policies/require-authenticated-actor";
 import { requireHouseholdContext } from "@repo/auth/policies/require-household-context";
-import { createDatabaseClient, type DatabaseClient } from "@repo/database/client";
 import {
-  findRecipeForHouseholdByName,
+  createPostgresRecipeStore,
   type RecipePersistenceRow,
-} from "@repo/database/queries/create-recipe";
+  type RecipeStore,
+} from "@repo/recipes/persistence/recipe-store";
 import { defineAction } from "@repo/runtime/actions/define-action";
 import { getActionContext } from "@repo/runtime/actions/get-action-context";
 import { createApplicationProblemError } from "@repo/runtime/errors/application-problem-error";
@@ -15,11 +15,7 @@ import type { RecipesCookResult } from "@repo/recipes/contracts/recipes-cook-res
 
 export interface CreateRecipesCookActionOptions {
   readonly connectionString?: string;
-  readonly findRecipeForHouseholdByName?: (
-    db: DatabaseClient["db"] | undefined,
-    householdId: string,
-    name: string,
-  ) => Promise<RecipePersistenceRow | null>;
+  readonly store?: Pick<RecipeStore, "findRecipeForHouseholdByName">;
 }
 
 const actionName = "recipes.cook" as const;
@@ -53,18 +49,9 @@ const cleanText = (value: unknown, fieldName: string): string => {
 const loadRow = (options: CreateRecipesCookActionOptions, householdId: string, name: string) =>
   Effect.tryPromise({
     try: async () => {
-      if (options.findRecipeForHouseholdByName) {
-        return options.findRecipeForHouseholdByName(undefined, householdId, name);
-      }
-      const client = createDatabaseClient({
-        connectionString: options.connectionString,
-        maxConnections: 1,
-      });
-      try {
-        return await findRecipeForHouseholdByName(client.db, householdId, name);
-      } finally {
-        await client.close();
-      }
+      const store =
+        options.store ?? createPostgresRecipeStore({ connectionString: options.connectionString });
+      return store.findRecipeForHouseholdByName(householdId, name);
     },
     catch: (cause) =>
       createApplicationProblemError({

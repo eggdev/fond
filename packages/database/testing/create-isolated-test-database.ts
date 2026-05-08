@@ -19,6 +19,11 @@ export interface IsolatedMigratedTestDatabase {
   readonly countPantryItemsForHousehold: (householdId: string) => Promise<number>;
   readonly countRows: (tableName: string) => Promise<number>;
   readonly insertHousehold: (name: string) => Promise<string>;
+  readonly insertUser: (input: {
+    readonly id?: string;
+    readonly displayName: string;
+    readonly email?: string | null;
+  }) => Promise<string>;
 }
 
 const assertLocalDatabaseUrl = (connectionString: string) => {
@@ -133,6 +138,15 @@ export const createIsolatedMigratedTestDatabase =
         >`insert into households (name) values (${name}) returning id as "householdId"`;
 
         return householdId;
+      },
+      insertUser: async (input) => {
+        const [{ userId }] = await sql<[{ userId: string }]>`
+          insert into users (id, display_name, email)
+          values (${input.id ?? crypto.randomUUID()}, ${input.displayName}, ${input.email ?? null})
+          returning id as "userId"
+        `;
+
+        return userId;
       },
     };
   };

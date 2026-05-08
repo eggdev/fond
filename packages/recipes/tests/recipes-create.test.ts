@@ -9,23 +9,25 @@ import { createActionIntent } from "@repo/action-intent/contracts/create-action-
 
 const invoke = (authenticated: boolean, persisted: string[] = []) => {
   const action = createRecipesCreateAction({
-    createRecipe: async (input) => {
-      persisted.push(input.name);
-      return {
-        id: "recipe-1",
-        householdId: input.householdId,
-        createdByUserId: input.createdByUserId ?? null,
-        createdByActorId: input.actorId,
-        name: input.name,
-        normalizedName: "soy-garlic-salmon-bowl",
-        description: input.description ?? null,
-        ingredients: input.ingredients,
-        steps: input.steps,
-        source: "cli",
-        createdAt: new Date("2026-05-07T00:00:00.000Z"),
-        updatedAt: new Date("2026-05-07T00:00:00.000Z"),
-        replayed: false,
-      };
+    store: {
+      createRecipe: async (input) => {
+        persisted.push(input.name);
+        return {
+          id: "recipe-1",
+          householdId: input.householdId,
+          createdByUserId: input.createdByUserId ?? null,
+          createdByActorId: input.actorId,
+          name: input.name,
+          normalizedName: "soy-garlic-salmon-bowl",
+          description: input.description ?? null,
+          ingredients: input.ingredients,
+          steps: input.steps,
+          source: "cli",
+          createdAt: new Date("2026-05-07T00:00:00.000Z"),
+          updatedAt: new Date("2026-05-07T00:00:00.000Z"),
+          replayed: false,
+        };
+      },
     },
   });
   const input = {

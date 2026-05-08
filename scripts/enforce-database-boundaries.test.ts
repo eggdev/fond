@@ -41,6 +41,23 @@ describe("database boundary guardrail", () => {
     expect(result.exitCode).toBe(0);
   });
 
+  test("BDD: Given recipes owns package-local persistence seams, When the guardrail runs, Then recipe action handlers cannot import the database package directly", () => {
+    const actionSources = [
+      "packages/recipes/actions/recipes-create.ts",
+      "packages/recipes/actions/recipes-list.ts",
+      "packages/recipes/actions/recipes-show.ts",
+      "packages/recipes/actions/recipes-cook.ts",
+      "packages/recipes/actions/recipes-check.ts",
+    ];
+    const result = runGuardrail();
+
+    for (const sourcePath of actionSources) {
+      expect(readFileSync(sourcePath, "utf8"), sourcePath).not.toContain("@repo/database/");
+      expect(outputText(result)).not.toContain(sourcePath);
+    }
+    expect(result.exitCode).toBe(0);
+  });
+
   test("BDD: Given non-database app code imports the database client directly, When the guardrail runs, Then the direct import remains blocked", () => {
     const result = runGuardrail({
       FOND_ENFORCE_ROOT: "scripts/enforcement-fixtures/db-boundary-violation",

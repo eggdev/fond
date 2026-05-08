@@ -131,15 +131,17 @@ const approvedDomainDatabaseConsumers = new Map([
       "@repo/database/queries/setup-status",
     ]),
   ],
-  ["recipes", new Set(["@repo/database/client", "@repo/database/queries/create-recipe"])],
 ]);
 
-const isApprovedPantryPersistenceImport = (filePath, importText) =>
-  isInsidePackageSubpath(filePath, "pantry", "persistence") &&
+const isApprovedPackagePersistenceImport = (filePath, packageName, importText) =>
+  isInsidePackageSubpath(filePath, packageName, "persistence") &&
   isAllowedImport(importText, new Set(["@repo/database/client", "@repo/database/queries/"]));
 
 const isApprovedDomainDatabaseImport = (filePath, importText) => {
-  if (isApprovedPantryPersistenceImport(filePath, importText)) {
+  if (
+    isApprovedPackagePersistenceImport(filePath, "pantry", importText) ||
+    isApprovedPackagePersistenceImport(filePath, "recipes", importText)
+  ) {
     return true;
   }
 

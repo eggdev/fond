@@ -33,9 +33,11 @@ const invoke = (
 ) => {
   const calls: { householdId: string; name: string }[] = [];
   const action = createRecipesShowAction({
-    findRecipeForHouseholdByName: async (_db, householdId, name) => {
-      calls.push({ householdId, name });
-      return options.found === false ? null : recipeRow();
+    store: {
+      findRecipeForHouseholdByName: async (householdId, name) => {
+        calls.push({ householdId, name });
+        return options.found === false ? null : recipeRow();
+      },
     },
   });
   const intent = createActionIntent({
