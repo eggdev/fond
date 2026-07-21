@@ -171,6 +171,33 @@ final class OnboardingViewModel {
         }
     }
 
+    func startAtMaintenanceAndComplete() async throws {
+        guard step == .safetyAcknowledgment else {
+            throw OnboardingError.invalidTransition
+        }
+        guard
+            let target = selectedTarget,
+            target.safety == .belowRestingFloor,
+            slowerLossRate == nil
+        else {
+            throw OnboardingError.invalidTransition
+        }
+
+        let maintenanceTarget = DailyTarget(
+            localDay: target.localDay,
+            maintenanceKcal: target.maintenanceKcal,
+            desiredDeficitKcal: 0,
+            activityCreditKcal: 0,
+            targetKcal: target.maintenanceKcal,
+            weeklyBodyWeightPercent: 0,
+            safety: .recommended,
+            calculationVersion: target.calculationVersion
+        )
+        selectedTarget = maintenanceTarget
+        state.selectedTarget = maintenanceTarget
+        try persistGoalAndComplete(target: maintenanceTarget)
+    }
+
     func acknowledgeSafetyAndComplete() async throws {
         guard step == .safetyAcknowledgment else {
             throw OnboardingError.invalidTransition
@@ -187,6 +214,10 @@ final class OnboardingViewModel {
             throw OnboardingError.belowRestingFloor
         }
 
+        try persistGoalAndComplete(target: target)
+    }
+
+    private func persistGoalAndComplete(target: DailyTarget) throws {
         guard let profile else { throw OnboardingError.missingProfile }
         try targetStore.save(target)
         try settingsStore.set(

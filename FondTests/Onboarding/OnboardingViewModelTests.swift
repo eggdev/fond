@@ -132,6 +132,46 @@ final class OnboardingViewModelTests: XCTestCase {
         XCTAssertTrue(model.isSelectedPaceRecommended)
     }
 
+    func testMinimumPaceBelowRestingResumesAndCompletesWithExplicitMaintenanceStart() async throws {
+        let database = try AppDatabase.inMemory()
+        let snapshot = snapshot(
+            profile: profile(weightKilograms: 68),
+            baseline: HealthBaseline(
+                validDayCount: 14,
+                activeEnergyKilocalories: 50,
+                basalEnergyKilocalories: 1_600,
+                maintenanceEnergyKilocalories: 1_650
+            )
+        )
+        let sync = StubOnboardingHealthSync(snapshot: snapshot)
+        var model = try makeModel(database: database, sync: sync)
+        try await advanceToGoalPace(model)
+        model.selectedLossRate = 0.25
+        try await model.saveGoal()
+        XCTAssertEqual(model.selectedTarget?.safety, .belowRestingFloor)
+        XCTAssertNil(model.slowerLossRate)
+
+        model = try makeModel(database: database, sync: sync)
+        XCTAssertEqual(model.step, .safetyAcknowledgment)
+        XCTAssertEqual(model.selectedTarget?.safety, .belowRestingFloor)
+
+        try await model.startAtMaintenanceAndComplete()
+
+        XCTAssertEqual(model.step, .complete)
+        let target = try XCTUnwrap(TargetStore(database: database).target(on: "2026-01-01"))
+        XCTAssertEqual(target.targetKcal, 1_650, accuracy: 0.001)
+        XCTAssertEqual(target.desiredDeficitKcal, 0, accuracy: 0.001)
+        XCTAssertEqual(target.weeklyBodyWeightPercent, 0, accuracy: 0.001)
+        XCTAssertEqual(target.safety, .recommended)
+        let goals = try XCTUnwrap(
+            SettingsStore(database: database).value(
+                for: OnboardingViewModel.goalsKey,
+                as: GoalSettings.self
+            )
+        )
+        XCTAssertEqual(goals.lossRatePoundsPerWeek, 0.25)
+    }
+
     func testProfileValidationRejectsImpossibleValuesWithoutAdvancing() async throws {
         let model = try makeModel(
             database: AppDatabase.inMemory(),

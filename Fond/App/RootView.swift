@@ -14,6 +14,8 @@ struct RootView: View {
 
 private struct TodayView: View {
     let model: OnboardingViewModel
+    @ScaledMetric(relativeTo: .largeTitle) private var targetSize = 64
+
 
     var body: some View {
         ZStack {
@@ -32,7 +34,7 @@ private struct TodayView: View {
                     if let target = model.selectedTarget {
                         VStack(alignment: .leading, spacing: 8) {
                             Text(target.targetKcal, format: .number.precision(.fractionLength(0)))
-                                .font(.system(size: 64, weight: .medium, design: .serif))
+                                .font(.system(size: targetSize, weight: .medium, design: .serif))
                                 .foregroundStyle(AppPalette.ink)
                                 .minimumScaleFactor(0.7)
                             Text("calorie target")

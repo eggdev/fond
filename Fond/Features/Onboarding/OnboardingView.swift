@@ -148,8 +148,9 @@ private struct ProfileEntryView: View {
                         format: .number.precision(.fractionLength(0...1))
                     )
                     .keyboardType(.decimalPad)
+                    .foregroundStyle(AppPalette.ink)
                     .multilineTextAlignment(.trailing)
-                    .frame(maxWidth: 100)
+                    .frame(maxWidth: dynamicTypeSize.isAccessibilitySize ? .infinity : 100, alignment: .trailing)
                     .accessibilityLabel(model.displayUnits == .metric ? "Height in centimeters" : "Height in inches")
                 }
 
@@ -162,8 +163,9 @@ private struct ProfileEntryView: View {
                         format: .number.precision(.fractionLength(0...1))
                     )
                     .keyboardType(.decimalPad)
+                    .foregroundStyle(AppPalette.ink)
                     .multilineTextAlignment(.trailing)
-                    .frame(maxWidth: 100)
+                    .frame(maxWidth: dynamicTypeSize.isAccessibilitySize ? .infinity : 100, alignment: .trailing)
                     .accessibilityLabel(model.displayUnits == .metric ? "Weight in kilograms" : "Weight in pounds")
                 }
             }
@@ -172,7 +174,7 @@ private struct ProfileEntryView: View {
             if let validationMessage {
                 Text(validationMessage)
                     .font(.footnote)
-                    .foregroundStyle(.red)
+                    .foregroundStyle(AppPalette.error)
                     .accessibilityLabel("Error: \(validationMessage)")
             }
         } action: {
@@ -278,6 +280,15 @@ private struct SafetyAcknowledgmentView: View {
                         Text("A \(slower.formatted(.number.precision(.fractionLength(0...2)))) lb weekly pace stays above that floor with the information available today.")
                             .font(.callout)
                             .foregroundStyle(AppPalette.secondaryInk)
+                    } else {
+                        Text("No supported loss pace stays above your resting needs with today’s data.")
+                            .font(.callout.weight(.semibold))
+                            .foregroundStyle(AppPalette.ink)
+                            .fixedSize(horizontal: false, vertical: true)
+                        Text("Start at maintenance for now. Your 0.25 lb weekly goal stays saved, but Fond won’t apply a calorie deficit until a safe starting target is available.")
+                            .font(.callout)
+                            .foregroundStyle(AppPalette.secondaryInk)
+                            .fixedSize(horizontal: false, vertical: true)
                     }
                 case nil:
                     Text("Fond needs a complete profile before it can check this pace.")
@@ -287,15 +298,29 @@ private struct SafetyAcknowledgmentView: View {
                 if let completionError {
                     Text(completionError)
                         .font(.footnote)
-                        .foregroundStyle(.red)
+                        .foregroundStyle(AppPalette.error)
+                        .accessibilityLabel("Error: \(completionError)")
                 }
             }
         } action: {
-            if safety == .belowRestingFloor, let slower = model.slowerLossRate {
-                Button("Choose \(slower.formatted(.number.precision(.fractionLength(0...2)))) lb per week") {
-                    model.chooseSlowerPace()
+            if safety == .belowRestingFloor {
+                if let slower = model.slowerLossRate {
+                    Button("Choose \(slower.formatted(.number.precision(.fractionLength(0...2)))) lb per week") {
+                        model.chooseSlowerPace()
+                    }
+                    .primaryActionStyle()
+                } else {
+                    Button("Start at maintenance") {
+                        Task {
+                            do {
+                                try await model.startAtMaintenanceAndComplete()
+                            } catch {
+                                completionError = "Fond couldn’t save your maintenance start. Try again."
+                            }
+                        }
+                    }
+                    .primaryActionStyle()
                 }
-                .primaryActionStyle()
             } else {
                 Button("Start with this target") {
                     Task {
@@ -432,5 +457,6 @@ enum AppPalette {
     static let secondaryInk = Color(red: 0.286, green: 0.322, blue: 0.294)
     static let moss = Color(red: 0.341, green: 0.404, blue: 0.329)
     static let terracotta = Color(red: 0.686, green: 0.278, blue: 0.180)
+    static let error = Color(red: 0.45, green: 0.11, blue: 0.09)
     static let rule = Color(red: 0.769, green: 0.741, blue: 0.675)
 }

@@ -53,19 +53,24 @@ final class AppDependencies {
         let onboardingSync: any OnboardingHealthSyncing
         if arguments.contains("-ui-health-denied") {
             onboardingSync = UITestOnboardingHealthSync(error: .authorizationDenied)
-        } else {
+        } else if arguments.contains("-ui-health-available")
+                    || arguments.contains("-ui-health-below-resting")
+                    || arguments.contains("-ui-health-min-rate-below-resting") {
+            let belowResting = arguments.contains("-ui-health-below-resting")
+            let minimumRateBelowResting = arguments.contains("-ui-health-min-rate-below-resting")
             let profile = HealthProfile(
                 birthDate: Date(timeIntervalSince1970: 347_155_200),
                 biologicalSex: .female,
                 heightMeters: 1.68,
-                weightKilograms: arguments.contains("-ui-health-below-resting") ? 68 : 81.6
+                weightKilograms: 68
             )
-            let belowResting = arguments.contains("-ui-health-below-resting")
             let baseline = HealthBaseline(
                 validDayCount: 28,
-                activeEnergyKilocalories: belowResting ? 400 : 800,
+                activeEnergyKilocalories: minimumRateBelowResting ? 50 : (belowResting ? 400 : 800),
                 basalEnergyKilocalories: 1_600,
-                maintenanceEnergyKilocalories: belowResting ? 2_000 : 2_800
+                maintenanceEnergyKilocalories: minimumRateBelowResting
+                    ? 1_650
+                    : (belowResting ? 2_000 : 2_800)
             )
             onboardingSync = UITestOnboardingHealthSync(snapshot: HealthSyncSnapshot(
                 profileStatus: .available(profile),
@@ -75,6 +80,8 @@ final class AppDependencies {
                 dailyAggregates: [],
                 baseline: baseline
             ))
+        } else {
+            onboardingSync = UITestOnboardingHealthSync(error: .authorizationDenied)
         }
         return AppDependencies(
             database: database,

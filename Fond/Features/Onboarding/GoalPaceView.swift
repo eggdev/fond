@@ -62,7 +62,8 @@ struct GoalPaceView: View {
             if let saveError {
                 Text(saveError)
                     .font(.footnote)
-                    .foregroundStyle(.red)
+                    .foregroundStyle(AppPalette.error)
+                    .accessibilityLabel("Error: \(saveError)")
             }
         } action: {
             Button("Choose this pace") {
