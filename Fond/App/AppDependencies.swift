@@ -1,4 +1,5 @@
 import Foundation
+import GRDB
 import Observation
 
 @MainActor
@@ -40,9 +41,40 @@ final class AppDependencies {
     static func uiTest(arguments: [String] = ProcessInfo.processInfo.arguments) throws -> AppDependencies {
         let database = try AppDatabase.live()
         let settings = SettingsStore(database: database)
-        if arguments.contains("-ui-reset") && !arguments.contains("-ui-keep-state") {
+        let shouldReset = arguments.contains("-ui-reset") && !arguments.contains("-ui-keep-state")
+        if shouldReset {
             try settings.removeValue(for: OnboardingViewModel.stateKey)
             try settings.removeValue(for: OnboardingViewModel.goalsKey)
+            try database.writer.write { db in
+                try db.execute(sql: "DELETE FROM pendingAnalyses")
+                try db.execute(sql: "DELETE FROM mealItems")
+                try db.execute(sql: "DELETE FROM meals")
+                try db.execute(sql: "DELETE FROM dayCompleteness")
+                try db.execute(sql: "DELETE FROM dailyTargets")
+                try db.execute(sql: "DELETE FROM calibrationDecisions")
+            }
+        }
+
+        if arguments.contains("-ui-completed") {
+            let localDay = LocalDay.identifier()
+            let target = DailyTarget(
+                localDay: localDay,
+                maintenanceKcal: 2_500,
+                desiredDeficitKcal: 300,
+                activityCreditKcal: 0,
+                targetKcal: 2_200,
+                weeklyBodyWeightPercent: 0.5,
+                safety: .recommended,
+                calculationVersion: 1
+            )
+            try TargetStore(database: database).save(target)
+            var state = try settings.value(
+                for: OnboardingViewModel.stateKey,
+                as: OnboardingPersistedState.self
+            ) ?? OnboardingPersistedState()
+            state.step = .complete
+            state.selectedTarget = target
+            try settings.set(state, for: OnboardingViewModel.stateKey)
         }
 
         let client = UITestHealthDataClient()

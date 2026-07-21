@@ -7,6 +7,33 @@ enum MealStoreError: Error, Equatable, Sendable {
     case invalidStoredMeal
 }
 
+struct DailyMealSnapshot: Equatable, Sendable {
+    let localDay: String
+    let target: DailyTarget?
+    let meals: [Meal]
+    let confirmedCalories: Double
+    let isComplete: Bool
+}
+
+struct MealHistoryDay: Identifiable, Equatable, Sendable {
+    var id: String { localDay }
+
+    let localDay: String
+    let meals: [Meal]
+    let confirmedCalories: Double
+    let isComplete: Bool
+}
+
+struct CalibrationDay: Equatable, Sendable {
+    let localDay: String
+    let confirmedCalories: Double
+}
+
+struct MealHistorySnapshot: Equatable, Sendable {
+    let days: [MealHistoryDay]
+    let completeDaysForCalibration: [CalibrationDay]
+}
+
 struct MealStore: Sendable {
     let database: AppDatabase
 
@@ -46,6 +73,35 @@ struct MealStore: Sendable {
         }
     }
 
+
+    func daySnapshot(on localDay: String) throws -> DailyMealSnapshot {
+        try database.writer.read { db in
+            try Self.fetchDailySnapshot(in: db, localDay: localDay)
+        }
+    }
+
+    func historySnapshot() throws -> MealHistorySnapshot {
+        try database.writer.read { db in
+            try Self.fetchHistorySnapshot(in: db)
+        }
+    }
+
+    func deleteMeal(id: UUID) throws {
+        _ = try database.writer.write { db in
+            try MealRecord.deleteOne(db, key: id.uuidString)
+        }
+    }
+
+    func setDayComplete(_ isComplete: Bool, on localDay: String, markedAt: Date = .now) throws {
+        try database.writer.write { db in
+            try DayCompletenessRecord(
+                localDay: localDay,
+                isComplete: isComplete,
+                markedAt: markedAt
+            ).save(db)
+        }
+    }
+
     private func save(_ meal: Meal) throws {
         try database.writer.write { db in
             try validateItems(in: meal)
@@ -69,6 +125,97 @@ struct MealStore: Sendable {
             }
         }
     }
+
+    static func fetchDailySnapshot(
+        in db: Database,
+        localDay: String
+    ) throws -> DailyMealSnapshot {
+        let meals = try fetchConfirmedMeals(in: db, localDay: localDay)
+        let targetPayload = try Data.fetchOne(
+            db,
+            sql: "SELECT payload FROM dailyTargets WHERE localDay = ?",
+            arguments: [localDay]
+        )
+        let target = try targetPayload.map { try JSONDecoder().decode(DailyTarget.self, from: $0) }
+        let isComplete = try Bool.fetchOne(
+            db,
+            sql: "SELECT isComplete FROM dayCompleteness WHERE localDay = ?",
+            arguments: [localDay]
+        ) ?? false
+        return DailyMealSnapshot(
+            localDay: localDay,
+            target: target,
+            meals: meals,
+            confirmedCalories: meals.reduce(0) { $0 + $1.confirmedCalories },
+            isComplete: isComplete
+        )
+    }
+
+    static func fetchHistorySnapshot(in db: Database) throws -> MealHistorySnapshot {
+        let localDays = try String.fetchAll(
+            db,
+            sql: """
+            SELECT localDay
+            FROM meals
+            WHERE state = ?
+            UNION
+            SELECT localDay
+            FROM dayCompleteness
+            ORDER BY localDay DESC
+            """,
+            arguments: [MealState.confirmed.rawValue]
+        )
+        let days = try localDays.map { localDay in
+            let meals = try fetchConfirmedMeals(in: db, localDay: localDay)
+            let isComplete = try Bool.fetchOne(
+                db,
+                sql: "SELECT isComplete FROM dayCompleteness WHERE localDay = ?",
+                arguments: [localDay]
+            ) ?? false
+            return MealHistoryDay(
+                localDay: localDay,
+                meals: meals,
+                confirmedCalories: meals.reduce(0) { $0 + $1.confirmedCalories },
+                isComplete: isComplete
+            )
+        }
+        return MealHistorySnapshot(
+            days: days,
+            completeDaysForCalibration: days.compactMap { day in
+                guard day.isComplete else { return nil }
+                return CalibrationDay(
+                    localDay: day.localDay,
+                    confirmedCalories: day.confirmedCalories
+                )
+            }
+        )
+    }
+
+    private static func fetchConfirmedMeals(
+        in db: Database,
+        localDay: String
+    ) throws -> [Meal] {
+        let records = try MealRecord
+            .filter(Column("localDay") == localDay)
+            .filter(Column("state") == MealState.confirmed.rawValue)
+            .order(Column("consumedAt").desc, Column("id").desc)
+            .fetchAll(db)
+        return try records.map { record in
+            let items = try MealItemRecord
+                .filter(Column("mealId") == record.id)
+                .order(Column("position"))
+                .fetchAll(db)
+            return try record.domainMeal(items: items)
+        }
+    }
+}
+
+private struct DayCompletenessRecord: Codable, FetchableRecord, PersistableRecord, Sendable {
+    static let databaseTableName = "dayCompleteness"
+
+    let localDay: String
+    let isComplete: Bool
+    let markedAt: Date
 }
 
 private struct MealRecord: Codable, FetchableRecord, PersistableRecord, Sendable {

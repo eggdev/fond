@@ -39,6 +39,7 @@ targets:
       path: Fond/Resources/Info.plist
       properties:
         CFBundleDisplayName: Fond
+        UILaunchScreen: {}
         UIApplicationSceneManifest:
           UIApplicationSupportsMultipleScenes: false
         NSCameraUsageDescription: Fond uses the camera to estimate meals and read nutrition labels.
@@ -61,9 +62,15 @@ targets:
     sources: [FondTests]
     dependencies:
       - target: Fond
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
   FondUITests:
     type: bundle.ui-testing
     platform: iOS
     sources: [FondUITests]
     dependencies:
       - target: Fond
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
