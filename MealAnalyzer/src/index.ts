@@ -1,4 +1,4 @@
-import { Buffer } from "node:buffer";
+import { isIP } from "node:net";
 
 import {
   MAX_REQUEST_BODY_BYTES,
@@ -15,7 +15,7 @@ import {
   type SecurityErrorCode,
   type SecurityRPCResult,
 } from "./InstallationSecurity.js";
-import { isValidAppAttestKeyId } from "./appAttest.js";
+import { decodeStrictBase64, isValidAppAttestKeyId } from "./appAttest.js";
 import {
   MealAnalyzerError,
   type MealAnalyzerErrorCode,
@@ -54,6 +54,10 @@ export interface InstallationSecurityNamespace {
   getByName(keyId: string): InstallationSecurityRPC;
 }
 
+export interface ChallengeRateLimiter {
+  limit(input: { key: string }): Promise<{ success: boolean }>;
+}
+
 interface TestWorker {
   fetch(request: Request): Promise<Response>;
 }
@@ -61,6 +65,12 @@ interface TestWorker {
 const consoleLogger: PrivacySafeLogger = {
   error(event): void {
     console.error(event);
+  },
+};
+
+const allowAllChallengeRateLimiter: ChallengeRateLimiter = {
+  async limit(): Promise<{ success: boolean }> {
+    return { success: true };
   },
 };
 
@@ -148,15 +158,6 @@ function isExactObject(
   );
 }
 
-function decodeStrictBase64(value: string, maximumBytes: number): Uint8Array | null {
-  if (value.length === 0 || value.length % 4 !== 0 || !/^[A-Za-z0-9+/]+={0,2}$/.test(value)) {
-    return null;
-  }
-  const decoded = Buffer.from(value, "base64");
-  return decoded.byteLength <= maximumBytes && decoded.toString("base64") === value
-    ? decoded
-    : null;
-}
 
 function requireKeyId(value: unknown): string {
   if (typeof value !== "string" || !isValidAppAttestKeyId(value)) {
@@ -172,11 +173,31 @@ function requireSuccessfulRPC<T>(result: SecurityRPCResult<T>): T {
   return result.value;
 }
 
+function requireCloudflareConnectingIP(request: Request): string {
+  const connectingIP = request.headers.get("cf-connecting-ip");
+  if (connectingIP === null || isIP(connectingIP) === 0) {
+    throw new SecurityError("internal_error", 503);
+  }
+  return connectingIP;
+}
+
+async function enforceChallengeRateLimit(
+  request: Request,
+  rateLimiter: ChallengeRateLimiter,
+): Promise<void> {
+  const connectingIP = requireCloudflareConnectingIP(request);
+  const outcome = await rateLimiter.limit({ key: connectingIP });
+  if (!outcome.success) {
+    throw new SecurityError("rate_limited", 429);
+  }
+}
+
 async function routeRequest(
   request: Request,
   model: () => VisionModel,
   installations: InstallationSecurityNamespace,
   logger: PrivacySafeLogger,
+  challengeRateLimiter: ChallengeRateLimiter,
 ): Promise<Response> {
   const { pathname } = new URL(request.url);
   if (
@@ -198,6 +219,7 @@ async function routeRequest(
   let analyzeRequest: AnalyzeRequestV1 | undefined;
   try {
     if (pathname === "/v1/attest/challenge") {
+      await enforceChallengeRateLimit(request, challengeRateLimiter);
       const body = await parseJSONBody(request);
       if (!isExactObject(body, ["keyId"])) {
         throw new SecurityError("key_invalid", 401);
@@ -282,10 +304,17 @@ export function createTestWorker(
   model: VisionModel,
   installations: InstallationSecurityNamespace,
   logger: PrivacySafeLogger = consoleLogger,
+  challengeRateLimiter: ChallengeRateLimiter = allowAllChallengeRateLimiter,
 ): TestWorker {
   return {
     fetch(request): Promise<Response> {
-      return routeRequest(request, () => model, installations, logger);
+      return routeRequest(
+        request,
+        () => model,
+        installations,
+        logger,
+        challengeRateLimiter,
+      );
     },
   };
 }
@@ -305,7 +334,13 @@ const worker = {
         return env.INSTALLATIONS.getByName(keyId);
       },
     };
-    return routeRequest(request, productionModel, installations, consoleLogger);
+    return routeRequest(
+      request,
+      productionModel,
+      installations,
+      consoleLogger,
+      env.ATTEST_CHALLENGE_RATE_LIMITER,
+    );
   },
 } satisfies ExportedHandler<Env>;
 

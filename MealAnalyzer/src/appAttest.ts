@@ -57,12 +57,25 @@ export function sha256Hex(bytes: Uint8Array): string {
   return createHash("sha256").update(bytes).digest("hex");
 }
 
+export function decodeStrictBase64(
+  value: string,
+  maximumBytes = Number.MAX_SAFE_INTEGER,
+): Uint8Array | null {
+  if (value.length === 0 || value.length % 4 !== 0 || !/^[A-Za-z0-9+/]+={0,2}$/.test(value)) {
+    return null;
+  }
+  const decoded = Buffer.from(value, "base64");
+  return decoded.byteLength <= maximumBytes && decoded.toString("base64") === value
+    ? decoded
+    : null;
+}
+
 export function isValidAppAttestKeyId(value: string): boolean {
   if (!/^[A-Za-z0-9+/]{43}=$/.test(value)) {
     return false;
   }
-  const decoded = Buffer.from(value, "base64");
-  return decoded.byteLength === 32 && decoded.toString("base64") === value;
+  const decoded = decodeStrictBase64(value, 32);
+  return decoded?.byteLength === 32;
 }
 
 function requireRecord(value: unknown, label: string): Record<string, unknown> {

@@ -22,6 +22,7 @@ import {
   type SecurityRPCResult,
 } from "../src/InstallationSecurity.js";
 import {
+  type ChallengeRateLimiter,
   createTestWorker,
   type InstallationSecurityNamespace,
   type InstallationSecurityRPC,
@@ -491,6 +492,17 @@ class RecordingNamespace implements InstallationSecurityNamespace {
   }
 }
 
+class RecordingRateLimiter implements ChallengeRateLimiter {
+  readonly keys: string[] = [];
+
+  constructor(private readonly success: boolean) {}
+
+  async limit(input: { key: string }): Promise<{ success: boolean }> {
+    this.keys.push(input.key);
+    return { success: this.success };
+  }
+}
+
 class RecordingModel implements VisionModel {
   readonly requests: AnalyzeRequestV1[] = [];
 
@@ -509,7 +521,11 @@ async function postJSON(
   return worker.fetch(
     new Request(`https://meal-analyzer.test${path}`, {
       method: "POST",
-      headers: { "content-type": "application/json", ...headers },
+      headers: {
+        "content-type": "application/json",
+        "cf-connecting-ip": "203.0.113.10",
+        ...headers,
+      },
       body: JSON.stringify(body),
     }),
   );
@@ -568,6 +584,36 @@ describe("authenticated routes", () => {
     expect(malformedKey.status).toBe(401);
     expect(model.requests).toHaveLength(0);
     expect(namespace.names).toHaveLength(0);
+  });
+
+  it("rate limits challenge creation by Cloudflare connecting IP before any Durable Object lookup", async () => {
+    const harness = makeHarness();
+    const namespace = new RecordingNamespace(new CoreRPCStub(harness.security));
+    const model = new RecordingModel();
+    const limiter = new RecordingRateLimiter(false);
+    const events: unknown[] = [];
+    const logger: PrivacySafeLogger = { error: (event) => events.push(event) };
+    const attackerHeader = "private-attacker-forwarded-address";
+    const response = await postJSON(
+      createTestWorker(model, namespace, logger, limiter),
+      "/v1/attest/challenge",
+      { keyId },
+      {
+        "cf-connecting-ip": "198.51.100.42",
+        "x-forwarded-for": attackerHeader,
+      },
+    );
+    const serialized = JSON.stringify(await response.json());
+
+    expect(response.status).toBe(429);
+    expect(serialized).toContain("rate_limited");
+    expect(serialized).not.toContain(keyId);
+    expect(serialized).not.toContain("198.51.100.42");
+    expect(serialized).not.toContain(attackerHeader);
+    expect(limiter.keys).toEqual(["198.51.100.42"]);
+    expect(namespace.names).toHaveLength(0);
+    expect(model.requests).toHaveLength(0);
+    expect(events).toEqual([]);
   });
 
   it("keeps bodies, images, hints, assertions, and verifier details out of responses and logs", async () => {

@@ -3,6 +3,7 @@ import { DurableObject } from "cloudflare:workers";
 
 import {
   NodeAppAttestVerifier,
+  decodeStrictBase64,
   canonicalAnalyzePayload,
   isValidAppAttestKeyId,
   sha256Hex,
@@ -21,6 +22,7 @@ export type SecurityErrorCode =
   | "assertion_invalid"
   | "image_hash_mismatch"
   | "replay_detected"
+  | "rate_limited"
   | "internal_error";
 
 export class SecurityError extends Error {
@@ -84,13 +86,6 @@ interface InstallationSecurityOptions {
   randomBytes?: (length: number) => Uint8Array;
 }
 
-function decodeStrictBase64(value: string): Uint8Array | null {
-  if (value.length === 0 || value.length % 4 !== 0 || !/^[A-Za-z0-9+/]+={0,2}$/.test(value)) {
-    return null;
-  }
-  const decoded = Buffer.from(value, "base64");
-  return decoded.toString("base64") === value ? decoded : null;
-}
 
 export class InstallationSecurityCore {
   readonly #now: () => number;

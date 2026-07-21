@@ -89,6 +89,24 @@ actor AppAttestClient {
         let mimeType: String
         let mode: String
         let requestId: String
+
+        enum CodingKeys: String, CodingKey {
+            case challenge, hints, imageSHA256, mimeType, mode, requestId
+        }
+
+        func encode(to encoder: Encoder) throws {
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            try container.encode(challenge, forKey: .challenge)
+            if let hints {
+                try container.encode(hints, forKey: .hints)
+            } else {
+                try container.encodeNil(forKey: .hints)
+            }
+            try container.encode(imageSHA256, forKey: .imageSHA256)
+            try container.encode(mimeType, forKey: .mimeType)
+            try container.encode(mode, forKey: .mode)
+            try container.encode(requestId, forKey: .requestId)
+        }
     }
 
     private struct AnalyzeWireBody: Encodable {
@@ -100,10 +118,32 @@ actor AppAttestClient {
         let imageSHA256: String
         let hints: String?
         let challenge: String
+
+        enum CodingKeys: String, CodingKey {
+            case schemaVersion, requestId, mode, imageBase64, mimeType
+            case imageSHA256, hints, challenge
+        }
+
+        func encode(to encoder: Encoder) throws {
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            try container.encode(schemaVersion, forKey: .schemaVersion)
+            try container.encode(requestId, forKey: .requestId)
+            try container.encode(mode, forKey: .mode)
+            try container.encode(imageBase64, forKey: .imageBase64)
+            try container.encode(mimeType, forKey: .mimeType)
+            try container.encode(imageSHA256, forKey: .imageSHA256)
+            if let hints {
+                try container.encode(hints, forKey: .hints)
+            } else {
+                try container.encodeNil(forKey: .hints)
+            }
+            try container.encode(challenge, forKey: .challenge)
+        }
     }
 
     private static let mimeType = "image/jpeg"
     private static let maximumImageBytes = 4 * 1_024 * 1_024
+    private static let maximumChallengeCodeUnits = 4_096
     private static let keyIdHeader = "X-App-Attest-Key-Id"
     private static let assertionHeader = "X-App-Attest-Assertion"
 
@@ -306,7 +346,11 @@ actor AppAttestClient {
         } catch {
             throw AppAttestClientError.invalidServerResponse
         }
-        guard !challenge.challenge.isEmpty, challenge.expiresAt > 0 else {
+        guard
+            !challenge.challenge.isEmpty,
+            challenge.challenge.utf16.count <= Self.maximumChallengeCodeUnits,
+            challenge.expiresAt > 0
+        else {
             throw AppAttestClientError.invalidServerResponse
         }
         return challenge.challenge

@@ -156,6 +156,20 @@ final class AppAttestClientTests: XCTestCase {
         )
     }
 
+    func testCanonicalPayloadEncodesNilHintsAsExplicitJSONNull() throws {
+        let payload = try AppAttestClient.canonicalPayload(
+            requestId: requestId,
+            mode: .meal,
+            mimeType: "image/jpeg",
+            imageSHA256: "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+            hints: nil,
+            challenge: "challenge-123"
+        )
+        let expected = "{\"challenge\":\"challenge-123\",\"hints\":null,\"imageSHA256\":\"0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef\",\"mimeType\":\"image/jpeg\",\"mode\":\"meal\",\"requestId\":\"123e4567-e89b-42d3-a456-426614174000\"}"
+
+        XCTAssertEqual(payload, Data(expected.utf8))
+    }
+
     func testPersistedKeySkipsGenerationAndAttestation() async throws {
         let attester = FakeAttester(generatedKeys: [secondKeyId])
         let keyStore = FakeKeyStore(keyId: firstKeyId)
@@ -257,6 +271,39 @@ final class AppAttestClientTests: XCTestCase {
             hints: "one tbsp oil",
             challenge: "assertion-challenge"
         )
+        let assertionHashes = await attester.snapshot().assertionHashes
+        XCTAssertEqual(assertionHashes, [Data(SHA256.hash(data: canonical))])
+    }
+
+    func testAuthorizedRequestEncodesNilHintsAsNullAndSignsThoseExactBytes() async throws {
+        let attester = FakeAttester()
+        let transport = FakeTransport([
+            .response(status: 200, json: challengeJSON("assertion-challenge")),
+        ])
+        let client = makeClient(
+            attester: attester,
+            keyStore: FakeKeyStore(keyId: firstKeyId),
+            transport: transport
+        )
+
+        let request = try await client.authorizedRequest(body: analyzeBody(), path: "/v1/analyze")
+        let body = try json(request)
+        XCTAssertTrue(body["hints"] is NSNull)
+        XCTAssertEqual(Set(body.keys), Set([
+            "schemaVersion", "requestId", "mode", "imageBase64", "mimeType",
+            "imageSHA256", "hints", "challenge",
+        ]))
+
+        let canonical = try AppAttestClient.canonicalPayload(
+            requestId: requestId,
+            mode: .meal,
+            mimeType: "image/jpeg",
+            imageSHA256: body["imageSHA256"] as! String,
+            hints: nil,
+            challenge: "assertion-challenge"
+        )
+        let expected = "{\"challenge\":\"assertion-challenge\",\"hints\":null,\"imageSHA256\":\"32461d5bd1773012acef0ba15636752949bd7c2ce50f9172159d9f56cf0dd9af\",\"mimeType\":\"image/jpeg\",\"mode\":\"meal\",\"requestId\":\"123e4567-e89b-42d3-a456-426614174000\"}"
+        XCTAssertEqual(canonical, Data(expected.utf8))
         let assertionHashes = await attester.snapshot().assertionHashes
         XCTAssertEqual(assertionHashes, [Data(SHA256.hash(data: canonical))])
     }
@@ -377,6 +424,29 @@ final class AppAttestClientTests: XCTestCase {
         let requestCount = await transport.recordedRequests().count
         XCTAssertEqual(generatedCount, 0)
         XCTAssertEqual(requestCount, 0)
+    }
+
+    func testRejectsOversizeChallengeBeforeCreatingAssertion() async throws {
+        let attester = FakeAttester()
+        let transport = FakeTransport([
+            .response(status: 200, json: challengeJSON(String(repeating: "a", count: 4_097))),
+        ])
+        let client = makeClient(
+            attester: attester,
+            keyStore: FakeKeyStore(keyId: firstKeyId),
+            transport: transport
+        )
+
+        do {
+            _ = try await client.authorizedRequest(body: analyzeBody(), path: "/v1/analyze")
+            XCTFail("Expected oversized challenge rejection")
+        } catch let error as AppAttestClientError {
+            XCTAssertEqual(error, .invalidServerResponse)
+        }
+        let assertionHashes = await attester.snapshot().assertionHashes
+        let requestCount = await transport.recordedRequests().count
+        XCTAssertEqual(assertionHashes, [])
+        XCTAssertEqual(requestCount, 1)
     }
 
     func testTimeoutAndAppAttestErrorsArePrivacySafe() async throws {
