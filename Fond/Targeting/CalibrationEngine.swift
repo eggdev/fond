@@ -21,7 +21,11 @@ enum CalibrationEngine {
         guard input.trend.eligible else {
             return hold(reason: .ineligibleTrend, id: id, decidedAt: decidedAt)
         }
-        guard !input.hasImportAnomaly else {
+        guard
+            !input.hasImportAnomaly,
+            input.averageConfirmedIntakeKcal.isFinite,
+            input.currentMaintenanceKcal.isFinite
+        else {
             return hold(reason: .anomaly, id: id, decidedAt: decidedAt)
         }
 

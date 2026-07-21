@@ -2,8 +2,10 @@ enum TargetEngine {
     static let calculationVersion = 1
 
     static func calculate(_ input: TargetInput) -> DailyTarget {
-        precondition((0.25...2.0).contains(input.selectedLossPoundsPerWeek))
-        precondition(input.smoothedWeightPounds.isFinite && input.smoothedWeightPounds > 0)
+        precondition(
+            isValidForCalculation(input),
+            "Target calculation requires finite, semantically valid numeric inputs"
+        )
 
         let deficit = input.selectedLossPoundsPerWeek * 3_500 / 7
         let excessActivity = max(0, input.activeEnergyTodayKcal - input.activeEnergyBaselineKcal)
@@ -29,5 +31,20 @@ enum TargetEngine {
             safety: safety,
             calculationVersion: calculationVersion
         )
+    }
+
+    static func isValidForCalculation(_ input: TargetInput) -> Bool {
+        input.maintenanceKcal.isFinite
+            && input.maintenanceKcal > 0
+            && input.restingFloorKcal.isFinite
+            && input.restingFloorKcal > 0
+            && input.selectedLossPoundsPerWeek.isFinite
+            && (0.25...2.0).contains(input.selectedLossPoundsPerWeek)
+            && input.smoothedWeightPounds.isFinite
+            && input.smoothedWeightPounds > 0
+            && input.activeEnergyTodayKcal.isFinite
+            && input.activeEnergyTodayKcal >= 0
+            && input.activeEnergyBaselineKcal.isFinite
+            && input.activeEnergyBaselineKcal >= 0
     }
 }

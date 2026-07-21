@@ -75,6 +75,33 @@ final class TargetEngineTests: XCTestCase {
         XCTAssertEqual(result.maintenanceKcal, 2_500, accuracy: 0.001)
         XCTAssertEqual(result.calculationVersion, 1)
     }
+    func testCalculationValidationRejectsInvalidNumericInputs() {
+        let invalidInputs: [TargetInput] = [
+            .fixture(maintenance: .nan),
+            .fixture(maintenance: .infinity),
+            .fixture(maintenance: 0),
+            .fixture(restingFloor: .nan),
+            .fixture(restingFloor: .infinity),
+            .fixture(restingFloor: 0),
+            .fixture(lossRate: .nan),
+            .fixture(weight: .nan),
+            .fixture(weight: 0),
+            .fixture(activeToday: .nan),
+            .fixture(activeToday: -.infinity),
+            .fixture(activeToday: -1),
+            .fixture(activeBaseline: .nan),
+            .fixture(activeBaseline: .infinity),
+            .fixture(activeBaseline: -1)
+        ]
+
+        for input in invalidInputs {
+            XCTAssertFalse(TargetEngine.isValidForCalculation(input))
+        }
+        XCTAssertTrue(TargetEngine.isValidForCalculation(
+            .fixture(activeToday: 0, activeBaseline: 0, lossRate: 0.25)
+        ))
+    }
+
 }
 
 final class RestingEnergyEstimatorTests: XCTestCase {
@@ -184,10 +211,36 @@ final class TargetStoreTests: XCTestCase {
 
         XCTAssertEqual(try store.calibrationHistory(), [newer, older])
     }
+    func testCalibrationHistoryPreservesNilAndNonNilObservedMaintenance() throws {
+        let store = TargetStore(database: try AppDatabase.inMemory())
+        let held = CalibrationDecision(
+            id: UUID(uuidString: "00000000-0000-0000-0000-000000000003")!,
+            decidedAt: Date(timeIntervalSince1970: 3_000),
+            reason: .anomaly,
+            observedMaintenanceKcal: nil,
+            appliedChangeKcal: 0,
+            calculationVersion: 1
+        )
+        let adjusted = CalibrationDecision(
+            id: UUID(uuidString: "00000000-0000-0000-0000-000000000004")!,
+            decidedAt: Date(timeIntervalSince1970: 4_000),
+            reason: .adjusted,
+            observedMaintenanceKcal: 2_450,
+            appliedChangeKcal: 50,
+            calculationVersion: 1
+        )
+
+        try store.save(held)
+        try store.save(adjusted)
+
+        XCTAssertEqual(try store.calibrationHistory(), [adjusted, held])
+    }
+
 }
 
 private extension TargetInput {
     static func fixture(
+        maintenance: Double = 2_500,
         activeToday: Double = 400,
         activeBaseline: Double = 400,
         lossRate: Double = 1,
@@ -196,7 +249,7 @@ private extension TargetInput {
     ) -> Self {
         Self(
             localDay: "2026-07-21",
-            maintenanceKcal: 2_500,
+            maintenanceKcal: maintenance,
             restingFloorKcal: restingFloor,
             selectedLossPoundsPerWeek: lossRate,
             smoothedWeightPounds: weight,

@@ -110,6 +110,28 @@ final class CalibrationEngineTests: XCTestCase {
         XCTAssertEqual(decision.calculationVersion, 1)
     }
 
+    func testNonFiniteAverageIntakeHoldsAsAnomaly() {
+        for averageIntake in [Double.nan, .infinity, -.infinity] {
+            let decision = CalibrationEngine.decide(.fixture(averageIntake: averageIntake))
+
+            XCTAssertEqual(decision.reason, .anomaly)
+            XCTAssertNil(decision.observedMaintenanceKcal)
+            XCTAssertEqual(decision.appliedChangeKcal, 0)
+        }
+    }
+
+    func testNonFiniteCurrentMaintenanceHoldsAsAnomaly() {
+        for currentMaintenance in [Double.nan, .infinity, -.infinity] {
+            let decision = CalibrationEngine.decide(.fixture(
+                currentMaintenance: currentMaintenance
+            ))
+
+            XCTAssertEqual(decision.reason, .anomaly)
+            XCTAssertNil(decision.observedMaintenanceKcal)
+            XCTAssertEqual(decision.appliedChangeKcal, 0)
+        }
+    }
+
     func testEvidenceFailurePrecedenceIsDaysThenWeightsThenTrendThenAnomaly() {
         let invalidTrend = WeightTrend.fit([])
         XCTAssertEqual(

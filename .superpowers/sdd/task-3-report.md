@@ -78,4 +78,25 @@ Result: `Executed 42 tests, with 0 failures (0 unexpected)` and `** TEST SUCCEED
 
 ## Concerns
 
-- The brief's folder-shaped `-only-testing:FondTests/Targeting` selector executes zero XCTest cases under the generated Xcode project. Explicit class selectors are required for genuine focused execution; the 42-test result above is the acceptance evidence.
+- The brief's folder-shaped `-only-testing:FondTests/Targeting` selector executes zero XCTest cases under the generated Xcode project. Explicit class selectors are required for genuine focused execution; the latest 46-test result below is the acceptance evidence.
+
+## Data-integrity follow-up
+
+### RED
+
+- Target validation test compilation failed because `TargetEngine.isValidForCalculation` did not exist, proving the new fail-loud validation boundary was absent.
+- After adding that boundary, the focused calibration run executed 13 tests and the two new non-finite-evidence tests failed 18 assertions. NaN/infinite intake or maintenance produced `.adjusted`, non-nil non-finite observed maintenance, and ±100 kcal changes instead of holding.
+
+### Fix
+
+- `TargetEngine.calculate(_:)` now preconditions a single validation predicate covering every numeric input: maintenance, resting floor, loss rate, smoothed weight, current active energy, and baseline active energy. Energy/weight/floor values use positive or nonnegative checks according to their domain.
+- `CalibrationEngine.decide(_:)` treats non-finite confirmed intake or current maintenance as `.anomaly` evidence and returns a zero-change hold with no observed-maintenance value.
+- `TargetStore` coverage now verifies calibration decisions preserve both nil and non-nil `observedMaintenanceKcal` values.
+
+### GREEN
+
+The five explicit Task 3 class selectors were rerun with the command documented above.
+
+Result: `Executed 46 tests, with 0 failures (0 unexpected)` and `** TEST SUCCEEDED **`.
+
+Follow-up commit: `fix: reject invalid targeting evidence`.
