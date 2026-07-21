@@ -1,5 +1,4 @@
 export type MealAnalyzerErrorCode =
-  | "AUTH_NOT_CONFIGURED"
   | "INVALID_CONTENT_TYPE"
   | "REQUEST_TOO_LARGE"
   | "INVALID_JSON"

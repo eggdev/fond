@@ -22,12 +22,13 @@ import {
   type ResponsesResult,
 } from "../src/model.js";
 
-const request = (captureMode: AnalyzeRequestV1["captureMode"]): AnalyzeRequestV1 => ({
+const request = (mode: AnalyzeRequestV1["mode"]): AnalyzeRequestV1 => ({
   schemaVersion: 1,
   requestId: "123e4567-e89b-42d3-a456-426614174000",
-  captureMode,
+  mode,
   imageBase64: "/9j/2Q==",
   mimeType: "image/jpeg",
+  imageSHA256: "32461d5bd1773012acef0ba15636752949bd7c2ce50f9172159d9f56cf0dd9af",
   hints: "one tablespoon olive oil",
   challenge: "private-attestation-challenge",
 });

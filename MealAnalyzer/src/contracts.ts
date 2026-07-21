@@ -27,9 +27,10 @@ export type ClarificationCode =
 export interface AnalyzeRequestV1 {
   schemaVersion: 1;
   requestId: string;
-  captureMode: CaptureMode;
+  mode: CaptureMode;
   imageBase64: string;
   mimeType: "image/jpeg";
+  imageSHA256: string;
   hints: string | null;
   challenge: string;
 }
@@ -179,9 +180,10 @@ const analyzeRequestV1Schema = {
       type: "string",
       pattern: "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
     },
-    captureMode: { type: "string", enum: ["meal", "nutrition_label"] },
+    mode: { type: "string", enum: ["meal", "nutrition_label"] },
     imageBase64: { type: "string", minLength: 1 },
     mimeType: { type: "string" },
+    imageSHA256: { type: "string", pattern: "^[0-9a-f]{64}$" },
     hints: {
       anyOf: [{ type: "string", maxLength: 2_000 }, { type: "null" }],
     },
@@ -190,9 +192,10 @@ const analyzeRequestV1Schema = {
   required: [
     "schemaVersion",
     "requestId",
-    "captureMode",
+    "mode",
     "imageBase64",
     "mimeType",
+    "imageSHA256",
     "hints",
     "challenge",
   ],

@@ -13,6 +13,7 @@ import {
 import { MealAnalyzerError } from "../src/errors.js";
 import defaultWorker, {
   createTestWorker,
+  type InstallationSecurityNamespace,
   type PrivacySafeLogger,
   type VisionModel,
 } from "../src/index.js";
@@ -68,9 +69,10 @@ function analyzeRequest(
   return {
     schemaVersion: 1,
     requestId,
-    captureMode: "meal",
+    mode: "meal",
     imageBase64: "/9j/2Q==",
     mimeType: "image/jpeg",
+    imageSHA256: "32461d5bd1773012acef0ba15636752949bd7c2ce50f9172159d9f56cf0dd9af",
     hints: null,
     challenge: "test-only-challenge",
     ...overrides,
@@ -90,9 +92,9 @@ describe("AnalyzeRequestV1", () => {
   it.each([
     ["meal", null],
     ["nutrition_label", "front label is blurry"],
-  ] as const)("accepts a valid %s request", (captureMode, hints) => {
-    expect(parseAnalyzeRequest(analyzeRequest({ captureMode, hints }))).toEqual(
-      analyzeRequest({ captureMode, hints }),
+  ] as const)("accepts a valid %s request", (mode, hints) => {
+    expect(parseAnalyzeRequest(analyzeRequest({ mode, hints }))).toEqual(
+      analyzeRequest({ mode, hints }),
     );
   });
 
@@ -115,7 +117,7 @@ describe("AnalyzeRequestV1", () => {
   });
 
   it("rejects unknown capture modes", () => {
-    expectRequestRejection({ captureMode: "receipt" });
+    expectRequestRejection({ mode: "receipt" });
   });
 
   it("rejects non-UUID request IDs", () => {
@@ -124,6 +126,12 @@ describe("AnalyzeRequestV1", () => {
 
   it("rejects unsupported MIME types", () => {
     expectRequestRejection({ mimeType: "image/png" }, "UNSUPPORTED_IMAGE_TYPE");
+  });
+
+  it("requires a lowercase SHA-256 image digest", () => {
+    expectRequestRejection({ imageSHA256: undefined });
+    expectRequestRejection({ imageSHA256: "A".repeat(64) });
+    expectRequestRejection({ imageSHA256: "0".repeat(63) });
   });
 
   it("rejects malformed base64", () => {
@@ -272,6 +280,24 @@ class FakeVisionModel implements VisionModel {
   }
 }
 
+const testKeyId = Buffer.alloc(32, 0x41).toString("base64");
+const authorizedInstallations: InstallationSecurityNamespace = {
+  getByName: () => ({
+    async issueChallenge() {
+      return {
+        ok: true,
+        value: { challenge: "test-only-challenge", expiresAt: Date.now() + 300_000 },
+      };
+    },
+    async attest() {
+      return { ok: true, value: undefined };
+    },
+    async authorizeAnalyze() {
+      return { ok: true, value: undefined };
+    },
+  }),
+};
+
 async function callAnalyze(
   body: unknown,
   options: {
@@ -282,12 +308,17 @@ async function callAnalyze(
 ): Promise<Response> {
   const worker = createTestWorker(
     options.model ?? new FakeVisionModel(),
+    authorizedInstallations,
     options.logger,
   );
   return worker.fetch(
     new Request("https://meal-analyzer.test/v1/analyze", {
       method: "POST",
-      headers: { "content-type": options.contentType ?? "application/json" },
+      headers: {
+        "content-type": options.contentType ?? "application/json",
+        "x-app-attest-key-id": testKeyId,
+        "x-app-attest-assertion": Buffer.from("test-assertion").toString("base64"),
+      },
       body: typeof body === "string" ? body : JSON.stringify(body),
     }),
   );
@@ -302,13 +333,13 @@ describe("POST /v1/analyze test harness", () => {
   it.each([
     ["meal", mealAnalysis()],
     ["nutrition_label", labelAnalysis()],
-  ] as const)("routes a valid %s request through the injected fake", async (captureMode, result) => {
+  ] as const)("routes a valid %s request through the injected fake", async (mode, result) => {
     const model = new FakeVisionModel(result);
-    const response = await callAnalyze(analyzeRequest({ captureMode }), { model });
+    const response = await callAnalyze(analyzeRequest({ mode }), { model });
 
     expect(response.status).toBe(200);
     expect(await response.json()).toEqual(result);
-    expect(model.requests).toEqual([analyzeRequest({ captureMode })]);
+    expect(model.requests).toEqual([analyzeRequest({ mode })]);
   });
 
   it("enforces JSON content type", async () => {
@@ -396,21 +427,24 @@ describe("POST /v1/analyze test harness", () => {
     expect(logged).not.toContain("items");
   });
 
-  it("fails closed behind the temporary test-only auth gate", async () => {
+  it("fails closed in production when assertion headers are absent", async () => {
     const response = await defaultWorker.fetch!(
-      new Request("https://meal-analyzer.test/v1/analyze", { method: "POST" }),
-      {},
-      {} as ExecutionContext,
+      new Request("https://meal-analyzer.test/v1/analyze", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify(analyzeRequest()),
+      }),
+      {} as Env,
     );
-    expect(response.status).toBe(503);
-    expect(await errorCode(response)).toBe("AUTH_NOT_CONFIGURED");
+    expect(response.status).toBe(401);
+    expect(await errorCode(response)).toBe("key_invalid");
   });
 
   it.each([
     ["GET", "/v1/analyze", 405],
     ["POST", "/unknown", 404],
   ] as const)("returns a safe route error for %s %s", async (method, path, status) => {
-    const worker = createTestWorker(new FakeVisionModel());
+    const worker = createTestWorker(new FakeVisionModel(), authorizedInstallations);
     const response = await worker.fetch(
       new Request(`https://meal-analyzer.test${path}`, { method }),
     );

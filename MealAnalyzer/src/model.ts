@@ -138,9 +138,9 @@ export class OpenAIVisionModel implements VisionModel {
   ) {}
 
   async analyze(request: AnalyzeRequestV1): Promise<MealAnalysisV1> {
-    const detail = request.captureMode === "nutrition_label" ? "high" : "auto";
+    const detail = request.mode === "nutrition_label" ? "high" : "auto";
     const prompt = [
-      request.captureMode === "nutrition_label"
+      request.mode === "nutrition_label"
         ? "Read the visible nutrition label. Return nutritionLabel as an object and items as an empty array."
         : "Estimate the visible foods and portions. Return nutritionLabel as null.",
       "Return only data matching the supplied JSON Schema. Use null for unavailable nutrition values.",
@@ -198,7 +198,7 @@ export class OpenAIVisionModel implements VisionModel {
       throw new MealAnalyzerError("MODEL_INVALID_RESPONSE", 502);
     }
 
-    if (!validateMealAnalysis(value, request.captureMode)) {
+    if (!validateMealAnalysis(value, request.mode)) {
       throw new MealAnalyzerError("MODEL_INVALID_RESPONSE", 502);
     }
 

@@ -1,27 +1,57 @@
+import { Buffer } from "node:buffer";
+
 import {
   MAX_REQUEST_BODY_BYTES,
   parseAnalyzeRequest,
   validateMealAnalysis,
   type AnalyzeRequestV1,
-  type MealAnalysisV1,
 } from "./contracts.js";
+import {
+  InstallationSecurity,
+  SecurityError,
+  type AnalyzeAuthorizationRequest,
+  type AttestRequest,
+  type Challenge,
+  type SecurityErrorCode,
+  type SecurityRPCResult,
+} from "./InstallationSecurity.js";
+import { isValidAppAttestKeyId } from "./appAttest.js";
 import {
   MealAnalyzerError,
   type MealAnalyzerErrorCode,
 } from "./errors.js";
-import type { VisionModel } from "./model.js";
+import {
+  OpenAIResponsesClient,
+  OpenAIVisionModel,
+  type VisionModel,
+} from "./model.js";
 
+export { InstallationSecurity } from "./InstallationSecurity.js";
 export type { VisionModel } from "./model.js";
+
+export type PrivacySafeErrorCode = MealAnalyzerErrorCode | SecurityErrorCode;
 
 export interface PrivacySafeLogEvent {
   event: "meal_analysis_error";
-  code: MealAnalyzerErrorCode;
+  code: PrivacySafeErrorCode;
   status: number;
   requestId: string | null;
 }
 
 export interface PrivacySafeLogger {
   error(event: PrivacySafeLogEvent): void;
+}
+
+export interface InstallationSecurityRPC {
+  issueChallenge(keyId: string): Promise<SecurityRPCResult<Challenge>>;
+  attest(input: AttestRequest): Promise<SecurityRPCResult>;
+  authorizeAnalyze(
+    input: AnalyzeAuthorizationRequest,
+  ): Promise<SecurityRPCResult>;
+}
+
+export interface InstallationSecurityNamespace {
+  getByName(keyId: string): InstallationSecurityRPC;
 }
 
 interface TestWorker {
@@ -45,7 +75,7 @@ function jsonResponse(body: unknown, status: number): Response {
 }
 
 function privacySafeErrorResponse(
-  code: MealAnalyzerErrorCode,
+  code: PrivacySafeErrorCode,
   status: number,
   requestId: string | null,
 ): Response {
@@ -70,7 +100,6 @@ async function readBoundedBody(request: Request): Promise<string> {
   if (request.body === null) {
     return "";
   }
-
   const reader = request.body.getReader();
   const decoder = new TextDecoder();
   const chunks: string[] = [];
@@ -96,13 +125,65 @@ async function readBoundedBody(request: Request): Promise<string> {
   }
 }
 
-async function routeTestRequest(
+async function parseJSONBody(request: Request): Promise<unknown> {
+  const rawBody = await readBoundedBody(request);
+  try {
+    return JSON.parse(rawBody);
+  } catch {
+    throw new MealAnalyzerError("INVALID_JSON", 400);
+  }
+}
+
+function isExactObject(
+  value: unknown,
+  keys: readonly string[],
+): value is Record<string, unknown> {
+  if (typeof value !== "object" || value === null || Array.isArray(value)) {
+    return false;
+  }
+  const actualKeys = Object.keys(value);
+  return (
+    actualKeys.length === keys.length &&
+    keys.every((key) => Object.prototype.hasOwnProperty.call(value, key))
+  );
+}
+
+function decodeStrictBase64(value: string, maximumBytes: number): Uint8Array | null {
+  if (value.length === 0 || value.length % 4 !== 0 || !/^[A-Za-z0-9+/]+={0,2}$/.test(value)) {
+    return null;
+  }
+  const decoded = Buffer.from(value, "base64");
+  return decoded.byteLength <= maximumBytes && decoded.toString("base64") === value
+    ? decoded
+    : null;
+}
+
+function requireKeyId(value: unknown): string {
+  if (typeof value !== "string" || !isValidAppAttestKeyId(value)) {
+    throw new SecurityError("key_invalid", 401);
+  }
+  return value;
+}
+
+function requireSuccessfulRPC<T>(result: SecurityRPCResult<T>): T {
+  if (!result.ok) {
+    throw new SecurityError(result.error.code, result.error.status);
+  }
+  return result.value;
+}
+
+async function routeRequest(
   request: Request,
-  model: VisionModel,
+  model: () => VisionModel,
+  installations: InstallationSecurityNamespace,
   logger: PrivacySafeLogger,
 ): Promise<Response> {
   const { pathname } = new URL(request.url);
-  if (pathname !== "/v1/analyze") {
+  if (
+    pathname !== "/v1/analyze" &&
+    pathname !== "/v1/attest/challenge" &&
+    pathname !== "/v1/attest"
+  ) {
     return privacySafeErrorResponse("NOT_FOUND", 404, null);
   }
   if (request.method !== "POST") {
@@ -116,27 +197,75 @@ async function routeTestRequest(
 
   let analyzeRequest: AnalyzeRequestV1 | undefined;
   try {
-    const rawBody = await readBoundedBody(request);
-    let untrustedBody: unknown;
-    try {
-      untrustedBody = JSON.parse(rawBody);
-    } catch {
-      throw new MealAnalyzerError("INVALID_JSON", 400);
+    if (pathname === "/v1/attest/challenge") {
+      const body = await parseJSONBody(request);
+      if (!isExactObject(body, ["keyId"])) {
+        throw new SecurityError("key_invalid", 401);
+      }
+      const keyId = requireKeyId(body.keyId);
+      const result = await installations.getByName(keyId).issueChallenge(keyId);
+      return jsonResponse({ schemaVersion: 1, ...requireSuccessfulRPC(result) }, 200);
     }
 
-    analyzeRequest = parseAnalyzeRequest(untrustedBody);
-    const analysis = await model.analyze(analyzeRequest);
-    if (!validateMealAnalysis(analysis, analyzeRequest.captureMode)) {
+    if (pathname === "/v1/attest") {
+      const body = await parseJSONBody(request);
+      if (!isExactObject(body, ["keyId", "challenge", "attestation"])) {
+        throw new SecurityError("attestation_invalid", 401);
+      }
+      const keyId = requireKeyId(body.keyId);
+      if (
+        typeof body.challenge !== "string" ||
+        body.challenge.length === 0 ||
+        body.challenge.length > 4_096 ||
+        typeof body.attestation !== "string"
+      ) {
+        throw new SecurityError("attestation_invalid", 401);
+      }
+      const attestation = decodeStrictBase64(body.attestation, 128 * 1_024);
+      if (attestation === null) {
+        throw new SecurityError("attestation_invalid", 401);
+      }
+      const result = await installations.getByName(keyId).attest({
+        keyId,
+        challenge: body.challenge,
+        attestation,
+      });
+      requireSuccessfulRPC(result);
+      return new Response(null, {
+        status: 204,
+        headers: { "cache-control": "no-store" },
+      });
+    }
+
+    const body = await parseJSONBody(request);
+    analyzeRequest = parseAnalyzeRequest(body);
+    const keyId = requireKeyId(request.headers.get("x-app-attest-key-id"));
+    const assertionHeader = request.headers.get("x-app-attest-assertion");
+    if (assertionHeader === null) {
+      throw new SecurityError("key_invalid", 401);
+    }
+    const assertion = decodeStrictBase64(assertionHeader, 64 * 1_024);
+    if (assertion === null) {
+      throw new SecurityError("assertion_invalid", 401);
+    }
+    const authorization = await installations.getByName(keyId).authorizeAnalyze({
+      keyId,
+      assertion,
+      request: analyzeRequest,
+    });
+    requireSuccessfulRPC(authorization);
+
+    const analysis = await model().analyze(analyzeRequest);
+    if (!validateMealAnalysis(analysis, analyzeRequest.mode)) {
       throw new MealAnalyzerError("MODEL_INVALID_RESPONSE", 502);
     }
     return jsonResponse(analysis, 200);
   } catch (error) {
     const safeError =
-      error instanceof MealAnalyzerError
+      error instanceof MealAnalyzerError || error instanceof SecurityError
         ? error
         : new MealAnalyzerError("INTERNAL_ERROR", 500);
     const requestId = analyzeRequest?.requestId ?? null;
-
     if (safeError.status >= 500) {
       logger.error({
         event: "meal_analysis_error",
@@ -149,24 +278,34 @@ async function routeTestRequest(
   }
 }
 
-/**
- * Task 8's explicit unauthenticated seam. Production requests remain fail-closed
- * until Task 9 replaces this factory with verified App Attest middleware.
- */
 export function createTestWorker(
   model: VisionModel,
+  installations: InstallationSecurityNamespace,
   logger: PrivacySafeLogger = consoleLogger,
 ): TestWorker {
   return {
     fetch(request): Promise<Response> {
-      return routeTestRequest(request, model, logger);
+      return routeRequest(request, () => model, installations, logger);
     },
   };
 }
 
+function productionModel(): VisionModel {
+  const apiKey = process.env.OPENAI_API_KEY;
+  if (apiKey === undefined || apiKey.length === 0) {
+    throw new MealAnalyzerError("INTERNAL_ERROR", 500);
+  }
+  return new OpenAIVisionModel(new OpenAIResponsesClient(apiKey));
+}
+
 const worker = {
-  fetch(_request: Request, _env: Env, _ctx: ExecutionContext): Response {
-    return privacySafeErrorResponse("AUTH_NOT_CONFIGURED", 503, null);
+  fetch(request: Request, env: Env): Promise<Response> {
+    const installations: InstallationSecurityNamespace = {
+      getByName(keyId): InstallationSecurityRPC {
+        return env.INSTALLATIONS.getByName(keyId);
+      },
+    };
+    return routeRequest(request, productionModel, installations, consoleLogger);
   },
 } satisfies ExportedHandler<Env>;
 

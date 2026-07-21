@@ -4,6 +4,19 @@
   "main": "src/index.ts",
   "compatibility_date": "2026-07-21",
   "compatibility_flags": ["nodejs_compat"],
+  "durable_objects": {
+    "bindings": [
+      { "name": "INSTALLATIONS", "class_name": "InstallationSecurity" }
+    ]
+  },
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["InstallationSecurity"] }
+  ],
+  "vars": {
+    "BUNDLE_IDENTIFIER": "com.blockmengroup.fond",
+    "OPENAI_MODEL": "gpt-4.1-mini",
+    "ENVIRONMENT": "production"
+  },
   "observability": {
     "enabled": true,
     "head_sampling_rate": 1,

@@ -1,0 +1,447 @@
+import CryptoKit
+import Foundation
+import XCTest
+@testable import Fond
+
+private enum FakeFailure: Error {
+    case failed
+}
+
+private actor FakeAttester: AppAttesting {
+    nonisolated let isSupported: Bool
+    private let generatedKeys: [String]
+    private var nextGeneratedKey = 0
+    private(set) var generatedCount = 0
+    private(set) var attestedKeyIds: [String] = []
+    private(set) var attestationHashes: [Data] = []
+    private(set) var assertionKeyIds: [String] = []
+    private(set) var assertionHashes: [Data] = []
+    private let assertionError: Error?
+
+    init(
+        isSupported: Bool = true,
+        generatedKeys: [String] = [Data(repeating: 0x42, count: 32).base64EncodedString()],
+        assertionError: Error? = nil
+    ) {
+        self.isSupported = isSupported
+        self.generatedKeys = generatedKeys
+        self.assertionError = assertionError
+    }
+
+    func generateKey() async throws -> String {
+        defer {
+            generatedCount += 1
+            nextGeneratedKey += 1
+        }
+        guard generatedKeys.indices.contains(nextGeneratedKey) else {
+            throw FakeFailure.failed
+        }
+        return generatedKeys[nextGeneratedKey]
+    }
+
+    func attestKey(_ keyId: String, clientDataHash: Data) async throws -> Data {
+        attestedKeyIds.append(keyId)
+        attestationHashes.append(clientDataHash)
+        return Data("attestation:\(keyId)".utf8)
+    }
+
+    func generateAssertion(_ keyId: String, clientDataHash: Data) async throws -> Data {
+        if let assertionError {
+            throw assertionError
+        }
+        assertionKeyIds.append(keyId)
+        assertionHashes.append(clientDataHash)
+        return Data("assertion:\(keyId)".utf8)
+    }
+
+    func snapshot() -> (
+        generatedCount: Int,
+        attestedKeyIds: [String],
+        attestationHashes: [Data],
+        assertionKeyIds: [String],
+        assertionHashes: [Data]
+    ) {
+        (
+            generatedCount,
+            attestedKeyIds,
+            attestationHashes,
+            assertionKeyIds,
+            assertionHashes
+        )
+    }
+}
+
+private actor FakeKeyStore: AppAttestKeyStoring {
+    private var keyId: String?
+    private(set) var saved: [String] = []
+    private(set) var deleteCount = 0
+
+    init(keyId: String? = nil) {
+        self.keyId = keyId
+    }
+
+    func loadKeyId() async throws -> String? { keyId }
+
+    func saveKeyId(_ keyId: String) async throws {
+        self.keyId = keyId
+        saved.append(keyId)
+    }
+
+    func deleteKeyId() async throws {
+        keyId = nil
+        deleteCount += 1
+    }
+
+    func snapshot() -> (keyId: String?, saved: [String], deleteCount: Int) {
+        (keyId, saved, deleteCount)
+    }
+}
+
+private actor FakeTransport: AppAttestTransport {
+    enum Step {
+        case response(status: Int, json: String)
+        case failure(URLError)
+    }
+
+    private var steps: [Step]
+    private(set) var requests: [URLRequest] = []
+
+    init(_ steps: [Step]) {
+        self.steps = steps
+    }
+
+    func data(for request: URLRequest) async throws -> (Data, HTTPURLResponse) {
+        requests.append(request)
+        guard !steps.isEmpty else { throw FakeFailure.failed }
+        let step = steps.removeFirst()
+        switch step {
+        case let .failure(error):
+            throw error
+        case let .response(status, json):
+            let response = try XCTUnwrap(HTTPURLResponse(
+                url: try XCTUnwrap(request.url),
+                statusCode: status,
+                httpVersion: "HTTP/1.1",
+                headerFields: ["Content-Type": "application/json"]
+            ))
+            return (Data(json.utf8), response)
+        }
+    }
+
+    func recordedRequests() -> [URLRequest] { requests }
+}
+
+final class AppAttestClientTests: XCTestCase {
+    private let baseURL = URL(string: "https://analyzer.example")!
+    private let firstKeyId = Data(repeating: 0x41, count: 32).base64EncodedString()
+    private let secondKeyId = Data(repeating: 0x42, count: 32).base64EncodedString()
+    private let requestId = UUID(uuidString: "123E4567-E89B-42D3-A456-426614174000")!
+    private let imageData = Data([0xff, 0xd8, 0xff, 0xd9])
+
+    func testCanonicalPayloadMatchesWorkerByteFixture() throws {
+        let payload = try AppAttestClient.canonicalPayload(
+            requestId: requestId,
+            mode: .meal,
+            mimeType: "image/jpeg",
+            imageSHA256: "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+            hints: "sauce on side",
+            challenge: "challenge-123"
+        )
+        let expected = "{\"challenge\":\"challenge-123\",\"hints\":\"sauce on side\",\"imageSHA256\":\"0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef\",\"mimeType\":\"image/jpeg\",\"mode\":\"meal\",\"requestId\":\"123e4567-e89b-42d3-a456-426614174000\"}"
+
+        XCTAssertEqual(payload, Data(expected.utf8))
+        XCTAssertEqual(
+            SHA256.hash(data: payload).map { String(format: "%02x", $0) }.joined(),
+            "056cd080fec09bdc9a66b45057db5790669b598e7cb4c38a0e55415a26417a45"
+        )
+    }
+
+    func testPersistedKeySkipsGenerationAndAttestation() async throws {
+        let attester = FakeAttester(generatedKeys: [secondKeyId])
+        let keyStore = FakeKeyStore(keyId: firstKeyId)
+        let transport = FakeTransport([
+            .response(status: 200, json: challengeJSON("assertion-challenge")),
+        ])
+        let client = makeClient(attester: attester, keyStore: keyStore, transport: transport)
+
+        _ = try await client.authorizedRequest(body: analyzeBody(), path: "/v1/analyze")
+
+        let attesterState = await attester.snapshot()
+        XCTAssertEqual(attesterState.generatedCount, 0)
+        XCTAssertEqual(attesterState.attestedKeyIds, [])
+        XCTAssertEqual(attesterState.assertionKeyIds, [firstKeyId])
+        let storedKey = await keyStore.snapshot().keyId
+        XCTAssertEqual(storedKey, firstKeyId)
+    }
+
+    func testFirstRequestGeneratesThenAttestsAndPersistsOnlyKeyId() async throws {
+        let attester = FakeAttester(generatedKeys: [secondKeyId])
+        let keyStore = FakeKeyStore()
+        let transport = FakeTransport([
+            .response(status: 200, json: challengeJSON("attestation-challenge")),
+            .response(status: 204, json: ""),
+            .response(status: 200, json: challengeJSON("assertion-challenge")),
+        ])
+        let client = makeClient(attester: attester, keyStore: keyStore, transport: transport)
+
+        _ = try await client.authorizedRequest(body: analyzeBody(), path: "/v1/analyze")
+
+        let attesterState = await attester.snapshot()
+        XCTAssertEqual(attesterState.generatedCount, 1)
+        XCTAssertEqual(attesterState.attestedKeyIds, [secondKeyId])
+        XCTAssertEqual(
+            attesterState.attestationHashes,
+            [Data(SHA256.hash(data: Data("attestation-challenge".utf8)))]
+        )
+        let keyState = await keyStore.snapshot()
+        XCTAssertEqual(keyState.keyId, secondKeyId)
+        XCTAssertEqual(keyState.saved, [secondKeyId])
+        XCTAssertEqual(keyState.deleteCount, 0)
+
+        let requests = await transport.recordedRequests()
+        XCTAssertEqual(requests.map { $0.url?.path }, [
+            "/v1/attest/challenge",
+            "/v1/attest",
+            "/v1/attest/challenge",
+        ])
+        XCTAssertEqual(try json(requests[0])["keyId"] as? String, secondKeyId)
+        XCTAssertEqual(try json(requests[1])["keyId"] as? String, secondKeyId)
+        XCTAssertNil(try json(requests[1])["publicKey"])
+        XCTAssertNil(try json(requests[1])["receipt"])
+    }
+
+    func testAuthorizedRequestUsesAssertionHeadersAndExactBodyContract() async throws {
+        let attester = FakeAttester()
+        let keyStore = FakeKeyStore(keyId: firstKeyId)
+        let transport = FakeTransport([
+            .response(status: 200, json: challengeJSON("assertion-challenge")),
+        ])
+        let client = makeClient(attester: attester, keyStore: keyStore, transport: transport)
+
+        let request = try await client.authorizedRequest(
+            body: analyzeBody(hints: "one tbsp oil"),
+            path: "/v1/analyze"
+        )
+
+        XCTAssertEqual(request.httpMethod, "POST")
+        XCTAssertEqual(request.url, baseURL.appending(path: "/v1/analyze"))
+        XCTAssertEqual(request.value(forHTTPHeaderField: "Content-Type"), "application/json")
+        XCTAssertEqual(request.value(forHTTPHeaderField: "X-App-Attest-Key-Id"), firstKeyId)
+        XCTAssertEqual(
+            request.value(forHTTPHeaderField: "X-App-Attest-Assertion"),
+            Data("assertion:\(firstKeyId)".utf8).base64EncodedString()
+        )
+
+        let body = try json(request)
+        XCTAssertEqual(body["schemaVersion"] as? Int, 1)
+        XCTAssertEqual(body["requestId"] as? String, requestId.uuidString.lowercased())
+        XCTAssertEqual(body["mode"] as? String, "meal")
+        XCTAssertEqual(body["mimeType"] as? String, "image/jpeg")
+        XCTAssertEqual(body["imageBase64"] as? String, imageData.base64EncodedString())
+        XCTAssertEqual(
+            body["imageSHA256"] as? String,
+            SHA256.hash(data: imageData).map { String(format: "%02x", $0) }.joined()
+        )
+        XCTAssertEqual(body["hints"] as? String, "one tbsp oil")
+        XCTAssertEqual(body["challenge"] as? String, "assertion-challenge")
+        XCTAssertEqual(Set(body.keys), Set([
+            "schemaVersion", "requestId", "mode", "imageBase64", "mimeType",
+            "imageSHA256", "hints", "challenge",
+        ]))
+
+        let canonical = try AppAttestClient.canonicalPayload(
+            requestId: requestId,
+            mode: .meal,
+            mimeType: "image/jpeg",
+            imageSHA256: body["imageSHA256"] as! String,
+            hints: "one tbsp oil",
+            challenge: "assertion-challenge"
+        )
+        let assertionHashes = await attester.snapshot().assertionHashes
+        XCTAssertEqual(assertionHashes, [Data(SHA256.hash(data: canonical))])
+    }
+
+    func testServerKeyInvalidDeletesOnceReattestsAndRetriesOnce() async throws {
+        let attester = FakeAttester(generatedKeys: [secondKeyId])
+        let keyStore = FakeKeyStore(keyId: firstKeyId)
+        let transport = FakeTransport([
+            .response(status: 200, json: challengeJSON("old-assertion")),
+            .response(status: 401, json: errorJSON("key_invalid")),
+            .response(status: 200, json: challengeJSON("new-attestation")),
+            .response(status: 204, json: ""),
+            .response(status: 200, json: challengeJSON("new-assertion")),
+            .response(status: 200, json: "{\"schemaVersion\":1}"),
+        ])
+        let client = makeClient(attester: attester, keyStore: keyStore, transport: transport)
+
+        let (data, response) = try await client.sendAuthorizedRequest(
+            body: analyzeBody(),
+            path: "/v1/analyze"
+        )
+
+        XCTAssertEqual(response.statusCode, 200)
+        XCTAssertEqual(String(decoding: data, as: UTF8.self), "{\"schemaVersion\":1}")
+        let keyState = await keyStore.snapshot()
+        XCTAssertEqual(keyState.deleteCount, 1)
+        XCTAssertEqual(keyState.keyId, secondKeyId)
+        XCTAssertEqual(keyState.saved, [secondKeyId])
+        let generatedCount = await attester.snapshot().generatedCount
+        let requestPaths = await transport.recordedRequests().map { $0.url?.path }
+        XCTAssertEqual(generatedCount, 1)
+        XCTAssertEqual(requestPaths, [
+            "/v1/attest/challenge", "/v1/analyze",
+            "/v1/attest/challenge", "/v1/attest",
+            "/v1/attest/challenge", "/v1/analyze",
+        ])
+    }
+
+    func testSecondServerKeyInvalidFailsWithoutAnotherReset() async throws {
+        let attester = FakeAttester(generatedKeys: [secondKeyId])
+        let keyStore = FakeKeyStore(keyId: firstKeyId)
+        let transport = FakeTransport([
+            .response(status: 200, json: challengeJSON("old-assertion")),
+            .response(status: 401, json: errorJSON("key_invalid")),
+            .response(status: 200, json: challengeJSON("new-attestation")),
+            .response(status: 204, json: ""),
+            .response(status: 200, json: challengeJSON("new-assertion")),
+            .response(status: 401, json: errorJSON("key_invalid")),
+        ])
+        let client = makeClient(attester: attester, keyStore: keyStore, transport: transport)
+
+        do {
+            _ = try await client.sendAuthorizedRequest(body: analyzeBody(), path: "/v1/analyze")
+            XCTFail("Expected key_invalid")
+        } catch let error as AppAttestClientError {
+            XCTAssertEqual(error, .keyInvalid)
+        }
+        let resetCount = await keyStore.snapshot().deleteCount
+        let generatedCount = await attester.snapshot().generatedCount
+        XCTAssertEqual(resetCount, 1)
+        XCTAssertEqual(generatedCount, 1)
+    }
+
+    func testUnsupportedServiceFailsClosedWithoutNetworkTraffic() async throws {
+        let attester = FakeAttester(isSupported: false)
+        let keyStore = FakeKeyStore()
+        let transport = FakeTransport([])
+        let client = makeClient(attester: attester, keyStore: keyStore, transport: transport)
+
+        do {
+            _ = try await client.authorizedRequest(body: analyzeBody(), path: "/v1/analyze")
+            XCTFail("Expected unsupported App Attest")
+        } catch let error as AppAttestClientError {
+            XCTAssertEqual(error, .unsupported)
+        }
+        let requestCount = await transport.recordedRequests().count
+        let generatedCount = await attester.snapshot().generatedCount
+        XCTAssertEqual(requestCount, 0)
+        XCTAssertEqual(generatedCount, 0)
+    }
+
+    func testRejectsInvalidAndOversizeJPEGsBeforeKeyOrNetworkWork() async throws {
+        let attester = FakeAttester()
+        let transport = FakeTransport([])
+        let client = makeClient(
+            attester: attester,
+            keyStore: FakeKeyStore(keyId: firstKeyId),
+            transport: transport
+        )
+        let invalid = AppAttestAnalyzeBody(
+            requestId: requestId,
+            mode: .meal,
+            imageData: Data([0x89, 0x50, 0x4e, 0x47]),
+            hints: nil
+        )
+        var oversizeBytes = Data(repeating: 0, count: 4 * 1_024 * 1_024 + 1)
+        oversizeBytes.replaceSubrange(0..<3, with: [0xff, 0xd8, 0xff])
+        let oversize = AppAttestAnalyzeBody(
+            requestId: requestId,
+            mode: .meal,
+            imageData: oversizeBytes,
+            hints: nil
+        )
+
+        do {
+            _ = try await client.authorizedRequest(body: invalid, path: "/v1/analyze")
+            XCTFail("Expected invalid image")
+        } catch let error as AppAttestClientError {
+            XCTAssertEqual(error, .invalidImage)
+        }
+        do {
+            _ = try await client.authorizedRequest(body: oversize, path: "/v1/analyze")
+            XCTFail("Expected oversized image")
+        } catch let error as AppAttestClientError {
+            XCTAssertEqual(error, .imageTooLarge)
+        }
+        let generatedCount = await attester.snapshot().generatedCount
+        let requestCount = await transport.recordedRequests().count
+        XCTAssertEqual(generatedCount, 0)
+        XCTAssertEqual(requestCount, 0)
+    }
+
+    func testTimeoutAndAppAttestErrorsArePrivacySafe() async throws {
+        let timedOutTransport = FakeTransport([.failure(URLError(.timedOut))])
+        let timedOutClient = makeClient(
+            attester: FakeAttester(),
+            keyStore: FakeKeyStore(keyId: firstKeyId),
+            transport: timedOutTransport
+        )
+        do {
+            _ = try await timedOutClient.authorizedRequest(body: analyzeBody(), path: "/v1/analyze")
+            XCTFail("Expected timeout")
+        } catch let error as AppAttestClientError {
+            XCTAssertEqual(error, .network(.timedOut))
+        }
+
+        let failingClient = makeClient(
+            attester: FakeAttester(assertionError: FakeFailure.failed),
+            keyStore: FakeKeyStore(keyId: firstKeyId),
+            transport: FakeTransport([
+                .response(status: 200, json: challengeJSON("assertion-challenge")),
+            ])
+        )
+        do {
+            _ = try await failingClient.authorizedRequest(body: analyzeBody(), path: "/v1/analyze")
+            XCTFail("Expected assertion failure")
+        } catch let error as AppAttestClientError {
+            XCTAssertEqual(error, .assertionFailed)
+            XCTAssertFalse(String(describing: error).contains("private"))
+        }
+    }
+
+    private func makeClient(
+        attester: FakeAttester,
+        keyStore: FakeKeyStore,
+        transport: FakeTransport
+    ) -> AppAttestClient {
+        AppAttestClient(
+            baseURL: baseURL,
+            attester: attester,
+            keyStore: keyStore,
+            transport: transport,
+            timeout: 12
+        )
+    }
+
+    private func analyzeBody(hints: String? = nil) -> AppAttestAnalyzeBody {
+        AppAttestAnalyzeBody(
+            requestId: requestId,
+            mode: .meal,
+            imageData: imageData,
+            hints: hints
+        )
+    }
+
+    private func challengeJSON(_ challenge: String) -> String {
+        "{\"schemaVersion\":1,\"challenge\":\"\(challenge)\",\"expiresAt\":1890000000000}"
+    }
+
+    private func errorJSON(_ code: String) -> String {
+        "{\"schemaVersion\":1,\"error\":{\"code\":\"\(code)\",\"requestId\":null}}"
+    }
+
+    private func json(_ request: URLRequest) throws -> [String: Any] {
+        let body = try XCTUnwrap(request.httpBody)
+        return try XCTUnwrap(JSONSerialization.jsonObject(with: body) as? [String: Any])
+    }
+}
