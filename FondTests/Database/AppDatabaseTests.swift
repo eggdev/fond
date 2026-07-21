@@ -4,7 +4,9 @@ import XCTest
 @testable import Fond
 
 final class AppDatabaseTests: XCTestCase {
-    func testMigratorCreatesV1SchemaAndCanRunTwice() throws {
+    private let expectedMigrationCount = 2
+
+    func testMigratorCreatesCurrentSchemaAndCanRunTwice() throws {
         let queue = try DatabaseQueue()
 
         try Migrations.migrator.migrate(queue)
@@ -33,7 +35,7 @@ final class AppDatabaseTests: XCTestCase {
         let appliedMigrationCount = try queue.read { db in
             try Int.fetchOne(db, sql: "SELECT COUNT(*) FROM grdb_migrations")
         }
-        XCTAssertEqual(appliedMigrationCount, 1)
+        XCTAssertEqual(appliedMigrationCount, expectedMigrationCount)
     }
 
     func testMealDeletionCascadesToItemsAndPendingAnalysis() throws {
@@ -88,7 +90,7 @@ final class AppDatabaseTests: XCTestCase {
         let appliedMigrationCount = try queue.read { db in
             try Int.fetchOne(db, sql: "SELECT COUNT(*) FROM grdb_migrations")
         }
-        XCTAssertEqual(appliedMigrationCount, 1)
+        XCTAssertEqual(appliedMigrationCount, expectedMigrationCount)
     }
 
     private func openAndMigrateDatabase(at path: String) throws {

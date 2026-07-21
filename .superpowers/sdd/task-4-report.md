@@ -78,3 +78,15 @@ Final result: `** TEST SUCCEEDED **`; 29 tests executed with 0 failures (`Health
 The final generic arm64 iPhoneOS build also returned `** BUILD SUCCEEDED **` under Swift 6 strict concurrency. The implementation-specific unused-result warning was removed; remaining build warnings are the pre-existing app-shell/AppIntents warnings already noted above. Physical-device status is unchanged: both registered iPhones were unavailable, so no physical permission/import-count verification was claimed.
 
 Follow-up commit message: `fix: harden health synchronization`
+
+## Migration-count regression follow-up
+
+Adding `v2-health-source-device` correctly increases GRDB's applied migration count from one to two. The two pre-existing database tests still asserted one. RED was verified with an explicit `AppDatabaseTests` run: 3 tests executed, 2 failures, each reporting `Optional(2)` versus `Optional(1)`. Both assertions now use the named `expectedMigrationCount = 2`; the migration behavior itself was not changed.
+
+Combined GREEN command:
+
+```text
+xcodebuild test -project Fond.xcodeproj -scheme Fond -destination 'platform=iOS Simulator,name=iPhone 17 Pro' -only-testing:FondTests/AppDatabaseTests -only-testing:FondTests/HealthSyncServiceTests -only-testing:FondTests/HealthAggregatorTests CODE_SIGNING_ALLOWED=NO
+```
+
+Result: `** TEST SUCCEEDED **`; 32 tests executed with 0 failures (`AppDatabaseTests` 3/3, `HealthAggregatorTests` 15/15, `HealthSyncServiceTests` 14/14).
