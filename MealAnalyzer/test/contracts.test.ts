@@ -19,6 +19,12 @@ import defaultWorker, {
 
 const requestId = "123e4567-e89b-42d3-a456-426614174000";
 
+function jpegBase64(byteLength: number): string {
+  const bytes = Buffer.alloc(byteLength);
+  bytes.set([0xff, 0xd8, 0xff]);
+  return bytes.toString("base64");
+}
+
 const mealAnalysis = (): MealAnalysisV1 => ({
   schemaVersion: 1,
   model: "gpt-4.1-mini",
@@ -124,13 +130,37 @@ describe("AnalyzeRequestV1", () => {
     expectRequestRejection({ imageBase64: "not base64!?" }, "INVALID_IMAGE");
   });
 
+  it("enforces nullable hint and challenge maxima by UTF-16 code unit", () => {
+    const emojiHints = "😀".repeat(1_000);
+    const challenge = "界".repeat(4_096);
+    expect(parseAnalyzeRequest(analyzeRequest({ hints: emojiHints, challenge }))).toEqual(
+      analyzeRequest({ hints: emojiHints, challenge }),
+    );
+    expectRequestRejection({ hints: `${emojiHints}a` });
+    expectRequestRejection({ challenge: `${challenge}a` });
+  });
+
+  it("rejects valid base64 whose decoded bytes are not a JPEG", () => {
+    expectRequestRejection(
+      { imageBase64: Buffer.from([0x89, 0x50, 0x4e, 0x47]).toString("base64") },
+      "INVALID_IMAGE",
+    );
+  });
+
+  it("rejects a truncated JPEG magic prefix", () => {
+    expectRequestRejection(
+      { imageBase64: Buffer.from([0xff, 0xd8]).toString("base64") },
+      "INVALID_IMAGE",
+    );
+  });
+
   it("accepts a JPEG at the decoded 4 MB boundary", () => {
-    const imageBase64 = Buffer.alloc(MAX_DECODED_IMAGE_BYTES).toString("base64");
+    const imageBase64 = jpegBase64(MAX_DECODED_IMAGE_BYTES);
     expect(parseAnalyzeRequest(analyzeRequest({ imageBase64 })).imageBase64).toBe(imageBase64);
   });
 
   it("rejects a JPEG one byte over the decoded 4 MB boundary", () => {
-    const imageBase64 = Buffer.alloc(MAX_DECODED_IMAGE_BYTES + 1).toString("base64");
+    const imageBase64 = jpegBase64(MAX_DECODED_IMAGE_BYTES + 1);
     expectRequestRejection({ imageBase64 }, "IMAGE_TOO_LARGE");
   });
 });
@@ -306,6 +336,28 @@ describe("POST /v1/analyze test harness", () => {
     expect(await errorCode(response)).toBe("REQUEST_TOO_LARGE");
   });
 
+  it("accepts the maximum JPEG with schema-legal emoji and escaped UTF-8 strings", async () => {
+    const payload = analyzeRequest({
+      imageBase64: jpegBase64(MAX_DECODED_IMAGE_BYTES),
+      hints: "😀".repeat(1_000),
+      challenge: "\0".repeat(4_096),
+    });
+    const encoded = JSON.stringify(payload);
+    expect(Buffer.byteLength(encoded, "utf8")).toBeLessThanOrEqual(MAX_REQUEST_BODY_BYTES);
+
+    const response = await callAnalyze(encoded);
+    expect(response.status).toBe(200);
+
+    const oneByteOver = JSON.stringify({
+      ...payload,
+      imageBase64: jpegBase64(MAX_DECODED_IMAGE_BYTES + 1),
+    });
+    expect(Buffer.byteLength(oneByteOver, "utf8")).toBeLessThanOrEqual(MAX_REQUEST_BODY_BYTES);
+    const rejected = await callAnalyze(oneByteOver);
+    expect(rejected.status).toBe(413);
+    expect(await errorCode(rejected)).toBe("IMAGE_TOO_LARGE");
+  });
+
   it("returns privacy-safe model errors", async () => {
     const secret = "private-image-and-upstream-message";
     const model: VisionModel = {
@@ -332,7 +384,7 @@ describe("POST /v1/analyze test harness", () => {
     };
 
     const response = await callAnalyze(
-      analyzeRequest({ imageBase64: Buffer.from(secret).toString("base64"), hints: secret }),
+      analyzeRequest({ hints: secret }),
       { model, logger },
     );
 

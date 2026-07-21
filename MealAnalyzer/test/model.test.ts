@@ -2,6 +2,7 @@ import {
   APIConnectionError,
   APIConnectionTimeoutError,
   APIError,
+  APIUserAbortError,
 } from "openai";
 import { describe, expect, it } from "vitest";
 
@@ -13,6 +14,7 @@ import { mealAnalysisV1Schema } from "../src/contracts.js";
 import { MealAnalyzerError } from "../src/errors.js";
 import {
   OPENAI_MODEL,
+  OpenAIResponsesClient,
   OpenAIVisionModel,
   classifyOpenAIError,
   type ResponsesClient,
@@ -182,6 +184,19 @@ describe("OpenAIVisionModel", () => {
     );
   });
 
+  it("rejects model output that spoofs server provenance", async () => {
+    const spoofed = { ...mealAnalysis(), model: "attacker-controlled-model" };
+    const client = new FakeResponsesClient(completed(spoofed));
+
+    await expect(new OpenAIVisionModel(client).analyze(request("meal"))).rejects.toEqual(
+      expect.objectContaining({ code: "MODEL_INVALID_RESPONSE" }),
+    );
+    expect(mealAnalysisV1Schema.properties.model).toEqual({
+      type: "string",
+      enum: [OPENAI_MODEL],
+    });
+  });
+
   it("enforces capture-mode response invariants", async () => {
     const client = new FakeResponsesClient(completed(labelAnalysis()));
     await expect(new OpenAIVisionModel(client).analyze(request("meal"))).rejects.toEqual(
@@ -207,8 +222,38 @@ describe("OpenAIVisionModel", () => {
     );
   });
 
+  it("maps a caller abort through the real OpenAI SDK boundary to timeout", async () => {
+    let fetchCalls = 0;
+    const fakeFetch: typeof fetch = (input, init) => {
+      fetchCalls += 1;
+      const { promise, reject } = Promise.withResolvers<Response>();
+      const signal = init?.signal ?? (input instanceof Request ? input.signal : null);
+      const rejectAbort = (): void => reject(signal?.reason);
+      if (signal?.aborted === true) {
+        rejectAbort();
+      } else {
+        signal?.addEventListener("abort", rejectAbort, { once: true });
+      }
+      return promise;
+    };
+    const client = new OpenAIResponsesClient("test-key", {
+      fetch: fakeFetch,
+      timeoutMs: 1_000,
+    });
+
+    await expect(new OpenAIVisionModel(client, 1).analyze(request("meal"))).rejects.toEqual(
+      expect.objectContaining({
+        code: "MODEL_TIMEOUT",
+        status: 504,
+        message: "Meal analysis failed",
+      }),
+    );
+    expect(fetchCalls).toBe(1);
+  });
+
   it.each([
     [new APIConnectionTimeoutError({ message: "private" }), "MODEL_TIMEOUT"],
+    [new APIUserAbortError(), "MODEL_TIMEOUT"],
     [new APIConnectionError({ message: "private" }), "MODEL_NETWORK_ERROR"],
     [new APIError(500, { message: "private" }, "private", new Headers()), "MODEL_UPSTREAM_ERROR"],
     [new Error("private"), "MODEL_UPSTREAM_ERROR"],

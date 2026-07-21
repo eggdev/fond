@@ -2,8 +2,17 @@ import Ajv from "ajv";
 
 import { MealAnalyzerError } from "./errors.js";
 
+export const OPENAI_MODEL = "gpt-4.1-mini";
 export const MAX_DECODED_IMAGE_BYTES = 4 * 1024 * 1024;
-export const MAX_REQUEST_BODY_BYTES = 5_600_000;
+const MAX_BASE64_IMAGE_CHARACTERS = Math.ceil(MAX_DECODED_IMAGE_BYTES / 3) * 4;
+const MAX_HINT_CODE_UNITS = 2_000;
+const MAX_CHALLENGE_CODE_UNITS = 4_096;
+const MAX_JSON_BYTES_PER_CODE_UNIT = 6;
+const FIXED_REQUEST_JSON_HEADROOM_BYTES = 1_024;
+export const MAX_REQUEST_BODY_BYTES =
+  MAX_BASE64_IMAGE_CHARACTERS +
+  (MAX_HINT_CODE_UNITS + MAX_CHALLENGE_CODE_UNITS) * MAX_JSON_BYTES_PER_CODE_UNIT +
+  FIXED_REQUEST_JSON_HEADROOM_BYTES;
 
 export type CaptureMode = "meal" | "nutrition_label";
 export type Confidence = "low" | "medium" | "high";
@@ -27,7 +36,7 @@ export interface AnalyzeRequestV1 {
 
 export interface MealAnalysisV1 {
   schemaVersion: 1;
-  model: string;
+  model: typeof OPENAI_MODEL;
   items: Array<{
     name: string;
     amount: number;
@@ -95,7 +104,7 @@ export const mealAnalysisV1Schema = {
   type: "object",
   properties: {
     schemaVersion: { type: "integer", const: 1 },
-    model: { type: "string", minLength: 1 },
+    model: { type: "string", enum: [OPENAI_MODEL] },
     items: {
       type: "array",
       items: {
@@ -228,12 +237,29 @@ export function parseAnalyzeRequest(value: unknown): AnalyzeRequestV1 {
     throw new MealAnalyzerError("UNSUPPORTED_IMAGE_TYPE", 415);
   }
 
+  if (
+    (request.hints !== null && request.hints.length > MAX_HINT_CODE_UNITS) ||
+    request.challenge.length > MAX_CHALLENGE_CODE_UNITS
+  ) {
+    throw new MealAnalyzerError("INVALID_REQUEST", 400);
+  }
+
   const decodedLength = decodedBase64Length(request.imageBase64);
   if (decodedLength === null) {
     throw new MealAnalyzerError("INVALID_IMAGE", 400);
   }
   if (decodedLength > MAX_DECODED_IMAGE_BYTES) {
     throw new MealAnalyzerError("IMAGE_TOO_LARGE", 413);
+  }
+
+  const jpegPrefix = atob(request.imageBase64.slice(0, 4));
+  if (
+    decodedLength < 3 ||
+    jpegPrefix.charCodeAt(0) !== 0xff ||
+    jpegPrefix.charCodeAt(1) !== 0xd8 ||
+    jpegPrefix.charCodeAt(2) !== 0xff
+  ) {
+    throw new MealAnalyzerError("INVALID_IMAGE", 400);
   }
 
   return request;

@@ -2,10 +2,12 @@ import OpenAI, {
   APIConnectionError,
   APIConnectionTimeoutError,
   APIError,
+  APIUserAbortError,
 } from "openai";
 import type { ResponseCreateParamsNonStreaming } from "openai/resources/responses/responses";
 
 import {
+  OPENAI_MODEL,
   mealAnalysisV1Schema,
   validateMealAnalysis,
   type AnalyzeRequestV1,
@@ -13,7 +15,7 @@ import {
 } from "./contracts.js";
 import { MealAnalyzerError } from "./errors.js";
 
-export const OPENAI_MODEL = "gpt-4.1-mini";
+export { OPENAI_MODEL } from "./contracts.js";
 const DEFAULT_TIMEOUT_MS = 20_000;
 
 export interface VisionModel {
@@ -115,6 +117,7 @@ export function classifyOpenAIError(error: unknown): MealAnalyzerError {
   }
   if (
     error instanceof APIConnectionTimeoutError ||
+    error instanceof APIUserAbortError ||
     (error instanceof DOMException && error.name === "AbortError")
   ) {
     return new MealAnalyzerError("MODEL_TIMEOUT", 504);
@@ -199,6 +202,6 @@ export class OpenAIVisionModel implements VisionModel {
       throw new MealAnalyzerError("MODEL_INVALID_RESPONSE", 502);
     }
 
-    return value;
+    return { ...value, model: OPENAI_MODEL };
   }
 }

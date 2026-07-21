@@ -80,3 +80,37 @@ No deployment was performed.
 Task 8 commit: `feat: define private meal analysis contract`
 
 No functional blocker remains within Task 8. The Worker is intentionally unusable in production until Task 9 supplies real authentication and secret bindings. `node-app-attest` is pinned now but intentionally unused; Task 9 owns that integration. The model remains probabilistic even with schema-conformant output, so confidence and calorie ranges are part of the contract rather than a claim of nutritional precision.
+
+## Independent-review hardening
+
+The review follow-up added adversarial tests before changing production code. The RED run had six expected failures:
+
+1. valid base64 with non-JPEG or truncated magic bytes reached the model boundary;
+2. a canonical maximum request containing a 4 MiB image, emoji hints, and worst-case JSON-escaped challenge text exceeded the old body cap;
+3. model output could provide an attacker-controlled `model` value;
+4. a caller timeout crossing the real OpenAI SDK boundary surfaced as `APIUserAbortError` and mapped to a 502;
+5. direct `APIUserAbortError` classification also mapped to a 502.
+
+The shared output schema now uses OpenAI Structured Outputs’ supported single-value `enum` for `model` rather than unsupported JSON Schema `const`. The enum is sourced from the same `OPENAI_MODEL` constant used by the request adapter, and the adapter sets the returned field from that server constant after successful validation. Spoofed provenance is rejected.
+
+`APIUserAbortError` now maps to the same privacy-safe `MODEL_TIMEOUT` / 504 response as SDK connection timeouts and platform `AbortError`. A fake `fetch` driven through the real `OpenAIResponsesClient` proves the SDK-boundary behavior without network access.
+
+The request-body cap is derived from the exact maximum base64 expansion, six JSON bytes of worst-case escaped headroom for each allowed hint/challenge UTF-16 code unit, and fixed envelope headroom. Tests send a canonical maximum 4 MiB JPEG with emoji and escaped control characters, prove it reaches the injected model, and prove a one-byte-larger image is rejected. Hint and challenge code-unit maxima are also tested directly.
+
+The request validator now decodes only the first base64 quantum and requires the three-byte JPEG start-of-image marker `FF D8 FF` before any model call. It never decodes or copies the full image for MIME validation.
+
+The official Structured Outputs supported-schema guidance was consulted for the single-value enum decision: <https://developers.openai.com/api/docs/guides/structured-outputs#supported-schemas>.
+
+Final follow-up verification:
+
+```text
+npm test                         PASS — 56 tests
+npm run typecheck                PASS
+npm run types:check              PASS
+npm run dry-run                  PASS
+Total Upload: 268.63 KiB / gzip: 52.82 KiB
+No bindings found.
+--dry-run: exiting now.
+```
+
+Independent-review hardening commit: `fix: harden meal analysis trust boundaries`
