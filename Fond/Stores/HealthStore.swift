@@ -1,0 +1,141 @@
+import Foundation
+import GRDB
+
+enum HealthStoreError: Error, Equatable, Sendable {
+    case invalidAnchor
+    case invalidObservation
+    case invalidStoredObservation
+    case metricMismatch
+    case nonCanonicalUnit
+}
+
+struct HealthStore: Sendable {
+    let database: AppDatabase
+
+    func apply(metric: HealthMetric, batch: HealthChangeBatch) throws {
+        try database.writer.write { db in
+            if !batch.deletedIDs.isEmpty {
+                try HealthObservationRecord
+                    .filter(Column("metric") == metric.rawValue)
+                    .filter(batch.deletedIDs.map(\.uuidString).contains(Column("id")))
+                    .deleteAll(db)
+            }
+
+            for observation in batch.added {
+                guard observation.metric == metric else {
+                    throw HealthStoreError.metricMismatch
+                }
+                try validate(observation)
+                try HealthObservationRecord(observation: observation).save(db)
+            }
+
+            guard !batch.nextAnchor.isEmpty else {
+                throw HealthStoreError.invalidAnchor
+            }
+            try HealthAnchorRecord(metric: metric.rawValue, archive: batch.nextAnchor).save(db)
+        }
+    }
+
+    func observations(
+        metric: HealthMetric,
+        from start: Date,
+        through end: Date
+    ) throws -> [HealthObservation] {
+        try database.writer.read { db in
+            try HealthObservationRecord
+                .filter(Column("metric") == metric.rawValue)
+                .filter(Column("startAt") >= start)
+                .filter(Column("startAt") <= end)
+                .order(Column("startAt"), Column("endAt"), Column("id"))
+                .fetchAll(db)
+                .map { try $0.domainObservation() }
+        }
+    }
+
+    func anchor(for metric: HealthMetric) throws -> Data? {
+        try database.writer.read { db in
+            try HealthAnchorRecord.fetchOne(db, key: metric.rawValue)?.archive
+        }
+    }
+
+    private func validate(_ observation: HealthObservation) throws {
+        guard observation.canonicalUnit == observation.metric.canonicalUnit else {
+            throw HealthStoreError.nonCanonicalUnit
+        }
+        guard
+            observation.value.isFinite,
+            observation.value >= 0,
+            observation.endAt >= observation.startAt,
+            !observation.sourceBundle.isEmpty,
+            isLocalDay(observation.localDay)
+        else {
+            throw HealthStoreError.invalidObservation
+        }
+        if observation.metric == .bodyFatPercentage, observation.value > 1 {
+            throw HealthStoreError.invalidObservation
+        }
+    }
+
+    private func isLocalDay(_ value: String) -> Bool {
+        guard value.utf8.count == 10 else { return false }
+        for (index, byte) in value.utf8.enumerated() {
+            switch index {
+            case 4, 7:
+                guard byte == 45 else { return false }
+            default:
+                guard (48...57).contains(byte) else { return false }
+            }
+        }
+        return true
+    }
+}
+
+private struct HealthObservationRecord: Codable, FetchableRecord, PersistableRecord, Sendable {
+    static let databaseTableName = "healthObservations"
+
+    let id: String
+    let metric: String
+    let startAt: Date
+    let endAt: Date
+    let value: Double
+    let unit: String
+    let sourceBundle: String
+    let localDay: String
+
+    init(observation: HealthObservation) {
+        id = observation.id.uuidString
+        metric = observation.metric.rawValue
+        startAt = observation.startAt
+        endAt = observation.endAt
+        value = observation.value
+        unit = observation.canonicalUnit
+        sourceBundle = observation.sourceBundle
+        localDay = observation.localDay
+    }
+
+    func domainObservation() throws -> HealthObservation {
+        guard
+            let id = UUID(uuidString: id),
+            let metric = HealthMetric(rawValue: metric)
+        else {
+            throw HealthStoreError.invalidStoredObservation
+        }
+        return HealthObservation(
+            id: id,
+            metric: metric,
+            startAt: startAt,
+            endAt: endAt,
+            value: value,
+            canonicalUnit: unit,
+            sourceBundle: sourceBundle,
+            localDay: localDay
+        )
+    }
+}
+
+private struct HealthAnchorRecord: Codable, FetchableRecord, PersistableRecord, Sendable {
+    static let databaseTableName = "healthSyncAnchors"
+
+    let metric: String
+    let archive: Data
+}

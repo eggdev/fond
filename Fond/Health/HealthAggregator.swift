@@ -1,0 +1,164 @@
+import Foundation
+
+struct DailyHealthAggregate: Equatable, Sendable {
+    let localDay: String
+    let activeEnergyKilocalories: Double?
+    let basalEnergyKilocalories: Double?
+    let sleepSeconds: Double?
+    let workoutSeconds: Double?
+    let bodyMassKilograms: Double?
+    let bodyFatRatio: Double?
+    let heightMeters: Double?
+}
+
+struct HealthBaseline: Equatable, Sendable {
+    let validDayCount: Int
+    let activeEnergyKilocalories: Double
+    let basalEnergyKilocalories: Double
+    let maintenanceEnergyKilocalories: Double
+}
+
+struct HealthAggregator: Sendable {
+    let calendar: Calendar
+    let preferredSourceBundles: [HealthMetric: String]
+
+    init(
+        calendar: Calendar = .current,
+        preferredSourceBundles: [HealthMetric: String] = [:]
+    ) {
+        self.calendar = calendar
+        self.preferredSourceBundles = preferredSourceBundles
+    }
+
+    func dailyAggregates(from observations: [HealthObservation]) -> [DailyHealthAggregate] {
+        Dictionary(grouping: observations, by: \.localDay)
+            .map { localDay, dayObservations in
+                DailyHealthAggregate(
+                    localDay: localDay,
+                    activeEnergyKilocalories: reconciledSum(
+                        metric: .activeEnergy,
+                        observations: dayObservations
+                    ),
+                    basalEnergyKilocalories: reconciledSum(
+                        metric: .basalEnergy,
+                        observations: dayObservations
+                    ),
+                    sleepSeconds: reconciledSleepDuration(observations: dayObservations),
+                    workoutSeconds: reconciledSum(metric: .workout, observations: dayObservations),
+                    bodyMassKilograms: latestValue(metric: .bodyMass, observations: dayObservations),
+                    bodyFatRatio: latestValue(metric: .bodyFatPercentage, observations: dayObservations),
+                    heightMeters: latestValue(metric: .height, observations: dayObservations)
+                )
+            }
+            .sorted { $0.localDay < $1.localDay }
+    }
+
+    func baseline(
+        from aggregates: [DailyHealthAggregate],
+        currentLocalDay: String
+    ) -> HealthBaseline? {
+        let validDays = aggregates
+            .filter {
+                $0.localDay < currentLocalDay
+                    && $0.activeEnergyKilocalories != nil
+                    && $0.basalEnergyKilocalories != nil
+            }
+            .sorted { $0.localDay < $1.localDay }
+            .suffix(28)
+
+        guard !validDays.isEmpty else { return nil }
+        let active = validDays.reduce(0) { $0 + $1.activeEnergyKilocalories! } / Double(validDays.count)
+        let basal = validDays.reduce(0) { $0 + $1.basalEnergyKilocalories! } / Double(validDays.count)
+        return HealthBaseline(
+            validDayCount: validDays.count,
+            activeEnergyKilocalories: active,
+            basalEnergyKilocalories: basal,
+            maintenanceEnergyKilocalories: active + basal
+        )
+    }
+
+    private func reconciledSum(
+        metric: HealthMetric,
+        observations: [HealthObservation]
+    ) -> Double? {
+        let matching = observations.filter { $0.metric == metric }
+        guard !matching.isEmpty else { return nil }
+        let selected = selectedSourceObservations(metric: metric, observations: matching) { sourceSamples in
+            sourceSamples.reduce(0) { $0 + $1.value }
+        }
+        return selected.reduce(0) { $0 + $1.value }
+    }
+
+    private func reconciledSleepDuration(observations: [HealthObservation]) -> Double? {
+        let sleep = observations.filter { $0.metric == .sleep }
+        guard !sleep.isEmpty else { return nil }
+        let selected = selectedSourceObservations(metric: .sleep, observations: sleep) { samples in
+            mergedDuration(samples)
+        }
+        return mergedDuration(selected)
+    }
+
+    private func latestValue(
+        metric: HealthMetric,
+        observations: [HealthObservation]
+    ) -> Double? {
+        let matching = observations.filter { $0.metric == metric }
+        guard !matching.isEmpty else { return nil }
+        return selectedSourceObservations(metric: metric, observations: matching) { samples in
+            samples.map(\.endAt).max()?.timeIntervalSince1970 ?? 0
+        }
+        .max { lhs, rhs in
+            if lhs.endAt == rhs.endAt { return lhs.id.uuidString < rhs.id.uuidString }
+            return lhs.endAt < rhs.endAt
+        }?
+        .value
+    }
+
+    private func selectedSourceObservations(
+        metric: HealthMetric,
+        observations: [HealthObservation],
+        score: ([HealthObservation]) -> Double
+    ) -> [HealthObservation] {
+        let bySource = Dictionary(grouping: observations, by: \.sourceBundle)
+        if
+            let preferred = preferredSourceBundles[metric],
+            let preferredObservations = bySource[preferred],
+            !preferredObservations.isEmpty
+        {
+            return preferredObservations
+        }
+
+        return bySource
+            .max { lhs, rhs in
+                let lhsScore = score(lhs.value)
+                let rhsScore = score(rhs.value)
+                if lhsScore == rhsScore { return lhs.key > rhs.key }
+                return lhsScore < rhsScore
+            }?
+            .value ?? []
+    }
+
+    private func mergedDuration(_ observations: [HealthObservation]) -> Double {
+        let sorted = observations
+            .filter { $0.endAt > $0.startAt }
+            .sorted {
+                if $0.startAt == $1.startAt { return $0.endAt < $1.endAt }
+                return $0.startAt < $1.startAt
+            }
+        guard let first = sorted.first else { return 0 }
+        var intervalStart = first.startAt
+        var intervalEnd = first.endAt
+        var total: TimeInterval = 0
+        for observation in sorted.dropFirst() {
+            if observation.startAt <= intervalEnd {
+                intervalEnd = max(intervalEnd, observation.endAt)
+            } else {
+                total += intervalEnd.timeIntervalSince(intervalStart)
+                intervalStart = observation.startAt
+                intervalEnd = observation.endAt
+            }
+        }
+        total += intervalEnd.timeIntervalSince(intervalStart)
+        return total
+    }
+}
