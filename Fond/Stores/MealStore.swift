@@ -1,0 +1,184 @@
+import Foundation
+import GRDB
+
+enum MealStoreError: Error, Equatable, Sendable {
+    case invalidAmount
+    case invalidCalories
+    case invalidStoredMeal
+}
+
+struct MealStore: Sendable {
+    let database: AppDatabase
+
+    func saveConfirmed(_ meal: Meal) throws {
+        try save(meal)
+    }
+
+    func saveDraft(_ meal: Meal) throws {
+        try save(meal)
+    }
+
+    func fetchMeal(id: UUID) throws -> Meal? {
+        try database.writer.read { db in
+            guard let mealRecord = try MealRecord.fetchOne(db, key: id.uuidString) else {
+                return nil
+            }
+            let itemRecords = try MealItemRecord
+                .filter(Column("mealId") == id.uuidString)
+                .order(Column("position"))
+                .fetchAll(db)
+            return try mealRecord.domainMeal(items: itemRecords)
+        }
+    }
+
+    func totalConfirmedCalories(on localDay: String) throws -> Double {
+        try database.writer.read { db in
+            try Double.fetchOne(
+                db,
+                sql: """
+                SELECT SUM(mealItems.calories)
+                FROM mealItems
+                JOIN meals ON meals.id = mealItems.mealId
+                WHERE meals.localDay = ? AND meals.state = ?
+                """,
+                arguments: [localDay, MealState.confirmed.rawValue]
+            ) ?? 0
+        }
+    }
+
+    private func save(_ meal: Meal) throws {
+        try database.writer.write { db in
+            try validateItems(in: meal)
+            try MealRecord(meal: meal).save(db)
+            try MealItemRecord
+                .filter(Column("mealId") == meal.id.uuidString)
+                .deleteAll(db)
+            for (position, item) in meal.items.enumerated() {
+                try MealItemRecord(item: item, mealID: meal.id, position: position).insert(db)
+            }
+        }
+    }
+
+    private func validateItems(in meal: Meal) throws {
+        for item in meal.items {
+            guard item.amount.isFinite, item.amount >= 0 else {
+                throw MealStoreError.invalidAmount
+            }
+            guard item.calories.isFinite, item.calories >= 0 else {
+                throw MealStoreError.invalidCalories
+            }
+        }
+    }
+}
+
+private struct MealRecord: Codable, FetchableRecord, PersistableRecord, Sendable {
+    static let databaseTableName = "meals"
+
+    let id: String
+    let consumedAt: Date
+    let localDay: String
+    let mode: String
+    let state: String
+    let rangeLower: Double?
+    let rangeUpper: Double?
+    let imageRelativePath: String?
+    let analysisSchemaVersion: Int?
+    let confirmedAt: Date?
+
+    init(meal: Meal) {
+        id = meal.id.uuidString
+        consumedAt = meal.consumedAt
+        localDay = meal.localDay
+        mode = meal.mode.rawValue
+        state = meal.state.rawValue
+        rangeLower = meal.calorieRange?.lower
+        rangeUpper = meal.calorieRange?.upper
+        imageRelativePath = meal.imageRelativePath
+        analysisSchemaVersion = meal.analysisSchemaVersion
+        confirmedAt = meal.confirmedAt
+    }
+
+    func domainMeal(items: [MealItemRecord]) throws -> Meal {
+        guard
+            let id = UUID(uuidString: id),
+            let mode = MealCaptureMode(rawValue: mode),
+            let state = MealState(rawValue: state)
+        else {
+            throw MealStoreError.invalidStoredMeal
+        }
+
+        let calorieRange: CalorieRange?
+        switch (rangeLower, rangeUpper) {
+        case (nil, nil):
+            calorieRange = nil
+        case let (lower?, upper?) where lower >= 0 && upper >= lower:
+            calorieRange = CalorieRange(lower: lower, upper: upper)
+        default:
+            throw MealStoreError.invalidStoredMeal
+        }
+
+        return Meal(
+            id: id,
+            consumedAt: consumedAt,
+            localDay: localDay,
+            mode: mode,
+            state: state,
+            items: try items.map { try $0.domainItem() },
+            calorieRange: calorieRange,
+            imageRelativePath: imageRelativePath,
+            analysisSchemaVersion: analysisSchemaVersion,
+            confirmedAt: confirmedAt
+        )
+    }
+}
+
+private struct MealItemRecord: Codable, FetchableRecord, PersistableRecord, Sendable {
+    static let databaseTableName = "mealItems"
+
+    let id: String
+    let mealId: String
+    let position: Int
+    let name: String
+    let amount: Double
+    let unit: String
+    let calories: Double
+    let proteinGrams: Double?
+    let carbohydrateGrams: Double?
+    let fatGrams: Double?
+    let confidence: String
+
+    init(item: MealItem, mealID: UUID, position: Int) {
+        id = item.id.uuidString
+        mealId = mealID.uuidString
+        self.position = position
+        name = item.name
+        amount = item.amount
+        unit = item.unit
+        calories = item.calories
+        proteinGrams = item.proteinGrams
+        carbohydrateGrams = item.carbohydrateGrams
+        fatGrams = item.fatGrams
+        confidence = item.confidence.rawValue
+    }
+
+    func domainItem() throws -> MealItem {
+        guard
+            let id = UUID(uuidString: id),
+            let confidence = EstimateConfidence(rawValue: confidence)
+        else {
+            throw MealStoreError.invalidStoredMeal
+        }
+
+        return MealItem(
+            id: id,
+            name: name,
+            amount: amount,
+            unit: unit,
+            calories: calories,
+            proteinGrams: proteinGrams,
+            carbohydrateGrams: carbohydrateGrams,
+            fatGrams: fatGrams,
+            confidence: confidence
+        )
+    }
+}
