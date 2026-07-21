@@ -22,6 +22,7 @@ final class TodayViewModel {
     private(set) var confirmedCalories = 0.0
     private(set) var isComplete = false
     private(set) var lastCalibrationDecision: CalibrationDecision?
+    private(set) var coachGuidance: CoachGuidance?
     private(set) var errorMessage: String?
 
     var caloriesRemaining: Double {
@@ -84,11 +85,21 @@ final class TodayViewModel {
     }
 
     private func apply(_ snapshot: DailyMealSnapshot) {
-        target = snapshot.target ?? fallbackTarget
+        let resolvedTarget = snapshot.target ?? fallbackTarget
+        target = resolvedTarget
         meals = snapshot.meals
         confirmedCalories = snapshot.confirmedCalories
         isComplete = snapshot.isComplete
         lastCalibrationDecision = snapshot.lastCalibrationDecision
+        coachGuidance = resolvedTarget.map { target in
+            CoachEngine.guidance(for: CoachContext(
+                target: target,
+                caloriesLogged: snapshot.confirmedCalories,
+                sleepSecondsLastNight: snapshot.sleepSecondsLastNight,
+                sleepBaselineSeconds: snapshot.sleepBaselineSeconds,
+                trackingCompleteDays: snapshot.trackingCompleteDays
+            ))
+        }
         errorMessage = nil
     }
 }

@@ -243,6 +243,31 @@ final class FondUITests: XCTestCase {
         captureTask7("today-target-explanation")
     }
 
+    func testLiveCoachGuidanceUsesShortSleepAsContextOnly() {
+        let app = launch(arguments: ["-ui-completed", "-ui-poor-sleep"])
+
+        XCTAssertTrue(app.descendants(matching: .any)[
+            "today-guidance-expectMoreHunger"
+        ].waitForExistence(timeout: 4))
+        XCTAssertTrue(app.staticTexts[
+            "Sleep was shorter than your recent baseline."
+        ].exists)
+        XCTAssertTrue(app.staticTexts["2,200 kcal"].exists)
+    }
+
+    func testLegacyTargetExplanationMarksMissingEvidenceNotRecorded() {
+        let app = launch(arguments: ["-ui-completed", "-ui-legacy-target"])
+
+        XCTAssertTrue(app.buttons["today-target-explanation"].waitForExistence(timeout: 3))
+        app.buttons["today-target-explanation"].tap()
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(
+            format: "label == 'Estimated resting floor' AND value == 'Not recorded'"
+        )).firstMatch.exists)
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(
+            format: "label == 'Activity baseline' AND value == 'Not recorded'"
+        )).firstMatch.exists)
+    }
+
     func testTrendsShowsEligibleEvidenceAndAccessibleChartSummary() {
         let app = launch(arguments: [
             "-ui-completed",

@@ -141,6 +141,35 @@ final class CoachEngineTests: XCTestCase {
         XCTAssertEqual(try store.target(on: "2026-07-20"), historical)
         XCTAssertTrue(try store.calibrationHistory().isEmpty)
     }
+    func testOverlappingWeeklyReviewsPersistExactlyOneDecision() async throws {
+        let database = try AppDatabase.inMemory()
+        let stores = ReviewTestStores(database: database)
+        try stores.seedEvidence(completeDays: 15, weeklyWeightChangePounds: -1.7)
+        try stores.target.save(makeTarget(localDay: "2026-07-21"))
+        let orchestrator = WeeklyReviewOrchestrator(targetStore: stores.target)
+        let now = Date(timeIntervalSince1970: 1_769_000_000)
+
+        async let first = orchestrator.reviewIfNeeded(
+            through: "2026-07-21",
+            now: now,
+            decisionID: UUID(uuidString: "00000000-0000-0000-0000-000000000712")!,
+            snapshotID: UUID(uuidString: "00000000-0000-0000-0000-000000000713")!
+        )
+        async let second = orchestrator.reviewIfNeeded(
+            through: "2026-07-21",
+            now: now,
+            decisionID: UUID(uuidString: "00000000-0000-0000-0000-000000000714")!,
+            snapshotID: UUID(uuidString: "00000000-0000-0000-0000-000000000715")!
+        )
+        let (firstResult, secondResult) = try await (first, second)
+
+        XCTAssertEqual(try stores.target.calibrationHistory().count, 1)
+        XCTAssertEqual(
+            try XCTUnwrap(firstResult).decision.id,
+            try XCTUnwrap(secondResult).decision.id
+        )
+    }
+
 }
 
 private struct ReviewTestStores {

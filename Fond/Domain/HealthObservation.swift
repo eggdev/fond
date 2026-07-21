@@ -2,6 +2,11 @@ import Foundation
 
 enum HealthSource {
     static let appleHealthBundleIdentifier = "com.apple.Health"
+    static let preferredBundles: [HealthMetric: String] = [
+        .activeEnergy: appleHealthBundleIdentifier,
+        .basalEnergy: appleHealthBundleIdentifier,
+        .sleep: "com.ouraring.oura",
+    ]
 
     static func normalizedBundleIdentifier(_ identifier: String) -> String {
         identifier.lowercased()

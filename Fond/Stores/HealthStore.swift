@@ -51,6 +51,20 @@ struct HealthStore: Sendable {
                 .map { try $0.domainObservation() }
         }
     }
+    static func observations(
+        in db: Database,
+        metric: HealthMetric,
+        fromLocalDay: String,
+        throughLocalDay: String
+    ) throws -> [HealthObservation] {
+        try HealthObservationRecord
+            .filter(Column("metric") == metric.rawValue)
+            .filter(Column("localDay") >= fromLocalDay)
+            .filter(Column("localDay") <= throughLocalDay)
+            .order(Column("localDay"), Column("startAt"), Column("endAt"), Column("id"))
+            .fetchAll(db)
+            .map { try $0.domainObservation() }
+    }
 
     func anchor(for metric: HealthMetric) throws -> Data? {
         try database.writer.read { db in

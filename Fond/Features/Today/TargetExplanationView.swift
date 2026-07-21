@@ -37,6 +37,7 @@ struct TargetExplanationView: View {
                     Divider().foregroundStyle(AppPalette.rule)
                     explanationRow("Estimated maintenance", value: kcal(target.maintenanceKcal))
                     explanationRow("Planned daily deficit", value: "−\(kcal(target.desiredDeficitKcal))")
+                    explanationRow("Estimated resting floor", value: kcal(target.restingFloorKcal))
                     explanationRow("Activity baseline", value: kcal(target.activeEnergyBaselineKcal))
                     explanationRow("Activity credit", value: "+\(kcal(target.activityCreditKcal))")
                     explanationRow("Last calibration", value: calibrationText)
@@ -84,8 +85,9 @@ struct TargetExplanationView: View {
         .accessibilityValue(value)
     }
 
-    private func kcal(_ value: Double) -> String {
-        "\(value.formatted(.number.precision(.fractionLength(0)))) kcal"
+    private func kcal(_ value: Double?) -> String {
+        guard let value else { return "Not recorded" }
+        return "\(value.formatted(.number.precision(.fractionLength(0)))) kcal"
     }
 
     private var calibrationText: String {
@@ -98,7 +100,10 @@ struct TargetExplanationView: View {
     }
 
     private var safetyText: String {
-        switch target.safety {
+        guard target.restingFloorKcal != nil else {
+            return "Resting evidence not recorded"
+        }
+        return switch target.safety {
         case .recommended:
             "Above resting needs; pace within 1% per week"
         case .aggressive:

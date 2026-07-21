@@ -55,16 +55,23 @@ struct TodayView: View {
 
     @ViewBuilder
     private var guidance: some View {
-        if let target = model.target {
-            VStack(alignment: .leading, spacing: 7) {
-                Text(guidanceTitle(for: target))
-                    .font(.title3.weight(.semibold))
-                    .foregroundStyle(AppPalette.ink)
-                Text(guidanceBody(for: target))
-                    .editorialBody()
+        if let guidance = model.coachGuidance {
+            VStack(alignment: .leading, spacing: 16) {
+                ForEach(Array(guidance.messages.enumerated()), id: \.offset) { _, message in
+                    VStack(alignment: .leading, spacing: 7) {
+                        Text(guidanceTitle(for: message))
+                            .font(.title3.weight(.semibold))
+                            .foregroundStyle(AppPalette.ink)
+                        Text(guidanceBody(for: message))
+                            .editorialBody()
+                    }
+                    .accessibilityElement(children: .combine)
+                    .accessibilityLabel(
+                        "\(guidanceTitle(for: message)). \(guidanceBody(for: message))"
+                    )
+                    .accessibilityIdentifier("today-guidance-\(message.code.rawValue)")
+                }
             }
-            .accessibilityElement(children: .combine)
-            .accessibilityLabel("\(guidanceTitle(for: target)). \(guidanceBody(for: target))")
         } else {
             VStack(alignment: .leading, spacing: 7) {
                 Text("Your target is being prepared.")
@@ -221,19 +228,53 @@ struct TodayView: View {
             .foregroundStyle(AppPalette.ink)
     }
 
-    private func guidanceTitle(for target: DailyTarget) -> String {
-        if model.confirmedCalories == 0 { return "Begin with what you know." }
-        if model.confirmedCalories > target.targetKcal { return "Let today be complete, not perfect." }
-        return "There’s room for the rest of your day."
+    private func guidanceTitle(for message: CoachMessage) -> String {
+        switch message.code {
+        case .onTrack:
+            "Your day is in view."
+        case .expectMoreHunger:
+            "Sleep was shorter than your recent baseline."
+        case .targetProvisional:
+            "Your target is still learning."
+        case .insufficientTracking:
+            "Complete days make calibration possible."
+        case .targetAdjusted:
+            "Your latest review is reflected here."
+        }
     }
 
-    private func guidanceBody(for target: DailyTarget) -> String {
-        if model.confirmedCalories == 0 {
-            return "Your target is a working estimate. Log honestly, then make the next choice ordinary."
+    private func guidanceBody(for message: CoachMessage) -> String {
+        switch message.code {
+        case .onTrack:
+            let logged = kcalFact(.caloriesLogged, in: message)
+            let target = kcalFact(.targetCalories, in: message)
+            return "\(logged) of \(target) is logged. Use the remaining number as context, not a command."
+        case .expectMoreHunger:
+            let sleep = hourFact(.sleepHours, in: message)
+            let baseline = hourFact(.sleepBaselineHours, in: message)
+            return "You logged \(sleep) of sleep versus a recent \(baseline) baseline. This changes coaching context, never today’s target."
+        case .targetProvisional:
+            return "Today’s \(kcalFact(.targetCalories, in: message)) target is provisional while your evidence builds."
+        case .insufficientTracking:
+            let completeDays = fact(.completeDays, in: message)?
+                .formatted(.number.precision(.fractionLength(0))) ?? "Not recorded"
+            return "\(completeDays) complete days are recorded. Fond waits for 14 before calibrating."
+        case .targetAdjusted:
+            return "An eligible weekly review set today’s target to \(kcalFact(.targetCalories, in: message))."
         }
-        if model.confirmedCalories > target.targetKcal {
-            return "You’re above today’s estimate. No punishment or correction is needed—tomorrow starts fresh."
-        }
-        return "Use the remaining number as context, not a command. Hunger and how you feel still matter."
+    }
+
+    private func fact(_ key: CoachFactKey, in message: CoachMessage) -> Double? {
+        message.facts.first { $0.key == key }?.value
+    }
+
+    private func kcalFact(_ key: CoachFactKey, in message: CoachMessage) -> String {
+        guard let value = fact(key, in: message) else { return "Not recorded" }
+        return "\(value.formatted(.number.precision(.fractionLength(0)))) kcal"
+    }
+
+    private func hourFact(_ key: CoachFactKey, in message: CoachMessage) -> String {
+        guard let value = fact(key, in: message) else { return "Not recorded" }
+        return "\(value.formatted(.number.precision(.fractionLength(0...1)))) hours"
     }
 }

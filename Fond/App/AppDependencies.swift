@@ -25,11 +25,9 @@ final class AppDependencies {
     static func live() throws -> AppDependencies {
         let database = try AppDatabase.live()
         let client = HealthKitClient()
-        let aggregator = HealthAggregator(preferredSourceBundles: [
-            .activeEnergy: HealthSource.appleHealthBundleIdentifier,
-            .basalEnergy: HealthSource.appleHealthBundleIdentifier,
-            .sleep: "com.ouraring.oura"
-        ])
+        let aggregator = HealthAggregator(
+            preferredSourceBundles: HealthSource.preferredBundles
+        )
         let sync = HealthSyncService(
             client: client,
             store: HealthStore(database: database),
@@ -79,6 +77,12 @@ final class AppDependencies {
             state.step = .complete
             state.selectedTarget = target
             try settings.set(state, for: OnboardingViewModel.stateKey)
+        }
+        if arguments.contains("-ui-legacy-target") {
+            try seedLegacyTarget(in: database, localDay: LocalDay.identifier())
+        }
+        if arguments.contains("-ui-poor-sleep") {
+            try seedPoorSleepCoachEvidence(in: database)
         }
         if arguments.contains("-ui-trends-eligible") {
             try seedTrendEvidence(in: database, completeDayCount: 15)
@@ -130,6 +134,72 @@ final class AppDependencies {
             healthClient: client,
             healthSync: sync,
             onboardingHealthSync: onboardingSync
+        )
+    }
+
+    private static func seedLegacyTarget(
+        in database: AppDatabase,
+        localDay: String
+    ) throws {
+        let payload = Data(
+            """
+            {
+              "localDay": "\(localDay)",
+              "maintenanceKcal": 2500,
+              "desiredDeficitKcal": 300,
+              "activityCreditKcal": 0,
+              "targetKcal": 2200,
+              "weeklyBodyWeightPercent": 0.5,
+              "safety": "recommended",
+              "calculationVersion": 1
+            }
+            """.utf8
+        )
+        try database.writer.write { db in
+            try db.execute(
+                sql: """
+                UPDATE dailyTargets
+                SET payload = ?, calculationVersion = 1
+                WHERE localDay = ?
+                """,
+                arguments: [payload, localDay]
+            )
+        }
+    }
+
+    private static func seedPoorSleepCoachEvidence(in database: AppDatabase) throws {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = .current
+        let today = calendar.startOfDay(for: .now)
+        let mealStore = MealStore(database: database)
+        for offset in 1...14 {
+            let date = calendar.date(byAdding: .day, value: -offset, to: today) ?? today
+            try mealStore.setDayComplete(
+                true,
+                on: LocalDay.identifier(for: date, calendar: calendar)
+            )
+        }
+        let sleep: [HealthObservation] = [3, 2, 1].map { offset in
+            let date = calendar.date(byAdding: .day, value: -offset, to: today) ?? today
+            let hours = offset == 1 ? 5.0 : 8.0
+            return HealthObservation(
+                id: UUID(),
+                metric: .sleep,
+                startAt: date,
+                endAt: date.addingTimeInterval(hours * 3_600),
+                value: hours * 3_600,
+                canonicalUnit: HealthMetric.sleep.canonicalUnit,
+                sourceBundle: "com.ouraring.oura",
+                localDay: LocalDay.identifier(for: date, calendar: calendar)
+            )
+        }
+        try HealthStore(database: database).apply(
+            metric: .sleep,
+            batch: HealthChangeBatch(
+                added: sleep,
+                deletedIDs: [],
+                nextAnchor: Data("ui-poor-sleep".utf8)
+            )
         )
     }
 

@@ -45,10 +45,13 @@ enum TargetEngine {
         let maintenance = target.maintenanceKcal + decision.appliedChangeKcal
         let recalibratedTarget = target.targetKcal + decision.appliedChangeKcal
         let safety: TargetSafety
-        if recalibratedTarget < target.restingFloorKcal {
+        if let restingFloorKcal = target.restingFloorKcal,
+           recalibratedTarget < restingFloorKcal {
             safety = .belowRestingFloor
         } else if target.weeklyBodyWeightPercent > 1 {
             safety = .aggressive
+        } else if target.restingFloorKcal == nil {
+            safety = target.safety
         } else {
             safety = .recommended
         }

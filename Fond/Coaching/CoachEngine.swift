@@ -179,22 +179,44 @@ struct WeeklyReviewOrchestrator: Sendable {
             capturedAt: now,
             id: snapshotID
         )
-        if let latest = snapshot.latestDecision,
-           now.timeIntervalSince(latest.decidedAt) >= 0,
-           now.timeIntervalSince(latest.decidedAt) < Self.reviewInterval {
-            let trend = WeightTrend.fit(snapshot.weights.map {
-                WeightPoint(dayIndex: $0.dayIndex, pounds: $0.pounds)
-            })
-            return WeeklyReviewResult(
-                snapshot: snapshot,
-                trend: trend,
-                decision: latest,
-                regeneratedTargets: [],
-                persisted: false
-            )
+        if let existing = existingReview(in: snapshot, now: now) {
+            return existing
         }
         guard !snapshot.completeDays.isEmpty || !snapshot.weights.isEmpty else { return nil }
-        return try review(snapshot: snapshot, decidedAt: now, decisionID: decisionID)
+        do {
+            return try review(snapshot: snapshot, decidedAt: now, decisionID: decisionID)
+        } catch WeeklyReviewStoreError.staleEvidenceSnapshot {
+            let refreshed = try targetStore.weeklyEvidenceSnapshot(
+                through: localDay,
+                capturedAt: now,
+                id: snapshotID
+            )
+            guard let existing = existingReview(in: refreshed, now: now) else {
+                throw WeeklyReviewStoreError.staleEvidenceSnapshot
+            }
+            return existing
+        }
+    }
+
+    private func existingReview(
+        in snapshot: WeeklyEvidenceSnapshot,
+        now: Date
+    ) -> WeeklyReviewResult? {
+        guard let latest = snapshot.latestDecision,
+              now.timeIntervalSince(latest.decidedAt) >= 0,
+              now.timeIntervalSince(latest.decidedAt) < Self.reviewInterval else {
+            return nil
+        }
+        let trend = WeightTrend.fit(snapshot.weights.map {
+            WeightPoint(dayIndex: $0.dayIndex, pounds: $0.pounds)
+        })
+        return WeeklyReviewResult(
+            snapshot: snapshot,
+            trend: trend,
+            decision: latest,
+            regeneratedTargets: [],
+            persisted: false
+        )
     }
 
     private func review(
@@ -224,7 +246,8 @@ struct WeeklyReviewOrchestrator: Sendable {
         try targetStore.saveWeeklyReview(
             decision: decision,
             regeneratedTargets: regeneratedTargets,
-            after: snapshot.throughLocalDay
+            after: snapshot.throughLocalDay,
+            expectedLatestDecisionID: snapshot.latestDecision?.id
         )
         return WeeklyReviewResult(
             snapshot: snapshot,

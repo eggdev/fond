@@ -3,6 +3,7 @@ import GRDB
 
 enum WeeklyReviewStoreError: Error, Equatable, Sendable {
     case historicalTargetMutation
+    case staleEvidenceSnapshot
 }
 
 struct TargetStore: Sendable {
@@ -169,9 +170,22 @@ struct TargetStore: Sendable {
     func saveWeeklyReview(
         decision: CalibrationDecision,
         regeneratedTargets: [DailyTarget],
-        after localDay: String
+        after localDay: String,
+        expectedLatestDecisionID: UUID? = nil
     ) throws {
         try database.writer.write { db in
+            let latestDecisionID = try String.fetchOne(
+                db,
+                sql: """
+                SELECT id
+                FROM calibrationDecisions
+                ORDER BY decidedAt DESC, id DESC
+                LIMIT 1
+                """
+            )
+            guard latestDecisionID == expectedLatestDecisionID?.uuidString else {
+                throw WeeklyReviewStoreError.staleEvidenceSnapshot
+            }
             guard regeneratedTargets.allSatisfy({ $0.localDay > localDay }) else {
                 throw WeeklyReviewStoreError.historicalTargetMutation
             }

@@ -86,6 +86,73 @@ final class TodayViewModelTests: XCTestCase {
         XCTAssertTrue(try store.daySnapshot(on: "2026-07-21").meals.isEmpty)
     }
 
+    func testLiveCoachGuidanceUsesStoredMealsCompletenessAndSleepWithoutChangingTarget() async throws {
+        let database = try AppDatabase.inMemory()
+        let mealStore = MealStore(database: database)
+        let target = makeTarget(kilocalories: 2_100)
+        try TargetStore(database: database).save(target)
+        try await database.writer.write { db in
+            for day in 7...20 {
+                try db.execute(
+                    sql: "INSERT INTO dayCompleteness (localDay, isComplete, markedAt) VALUES (?, 1, ?)",
+                    arguments: [
+                        String(format: "2026-07-%02d", day),
+                        Date(timeIntervalSince1970: 1_768_000_000 + Double(day)),
+                    ]
+                )
+            }
+        }
+        let sleep = [
+            sleepObservation(day: "2026-07-18", hours: 8, timestamp: 1_768_608_000),
+            sleepObservation(day: "2026-07-19", hours: 8, timestamp: 1_768_694_400),
+            sleepObservation(day: "2026-07-20", hours: 5, timestamp: 1_768_780_800),
+        ]
+        try HealthStore(database: database).apply(metric: .sleep, batch: HealthChangeBatch(
+            added: sleep,
+            deletedIDs: [],
+            nextAnchor: Data("today-coach-sleep".utf8)
+        ))
+        let editor = MealEditorViewModel(
+            mealStore: mealStore,
+            localDay: target.localDay,
+            now: { Date(timeIntervalSince1970: 1_768_867_200) }
+        )
+        editor.mealName = "Breakfast"
+        editor.caloriesText = "600"
+        _ = try await editor.save()
+        let today = TodayViewModel(mealStore: mealStore, localDay: target.localDay)
+
+        await today.refresh()
+
+        let guidance = try XCTUnwrap(today.coachGuidance)
+        XCTAssertEqual(guidance.target, target)
+        XCTAssertEqual(guidance.messages.map(\.code), [.onTrack, .expectMoreHunger])
+        XCTAssertEqual(
+            guidance.messages.first?.facts.first(where: { $0.key == .caloriesLogged })?.value,
+            600
+        )
+        XCTAssertEqual(
+            guidance.messages.last?.facts,
+            [
+                CoachFact(key: .sleepHours, value: 5, unit: .hours),
+                CoachFact(key: .sleepBaselineHours, value: 8, unit: .hours),
+            ]
+        )
+    }
+
+    private func sleepObservation(day: String, hours: Double, timestamp: TimeInterval) -> HealthObservation {
+        HealthObservation(
+            id: UUID(),
+            metric: .sleep,
+            startAt: Date(timeIntervalSince1970: timestamp),
+            endAt: Date(timeIntervalSince1970: timestamp + hours * 3_600),
+            value: hours * 3_600,
+            canonicalUnit: HealthMetric.sleep.canonicalUnit,
+            sourceBundle: "com.ouraring.oura",
+            localDay: day
+        )
+    }
+
     private func makeTarget(kilocalories: Double) -> DailyTarget {
         DailyTarget(
             localDay: "2026-07-21",

@@ -19,9 +19,9 @@ enum TargetSafety: String, Codable, Sendable {
 struct DailyTarget: Codable, Equatable, Sendable {
     let localDay: String
     let maintenanceKcal: Double
-    let restingFloorKcal: Double
+    let restingFloorKcal: Double?
     let desiredDeficitKcal: Double
-    let activeEnergyBaselineKcal: Double
+    let activeEnergyBaselineKcal: Double?
     let activityCreditKcal: Double
     let targetKcal: Double
     let weeklyBodyWeightPercent: Double
@@ -33,9 +33,9 @@ struct DailyTarget: Codable, Equatable, Sendable {
     init(
         localDay: String,
         maintenanceKcal: Double,
-        restingFloorKcal: Double,
+        restingFloorKcal: Double?,
         desiredDeficitKcal: Double,
-        activeEnergyBaselineKcal: Double,
+        activeEnergyBaselineKcal: Double?,
         activityCreditKcal: Double,
         targetKcal: Double,
         weeklyBodyWeightPercent: Double,

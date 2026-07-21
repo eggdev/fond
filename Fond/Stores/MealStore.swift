@@ -14,6 +14,9 @@ struct DailyMealSnapshot: Equatable, Sendable {
     let confirmedCalories: Double
     let isComplete: Bool
     let lastCalibrationDecision: CalibrationDecision?
+    let trackingCompleteDays: Int
+    let sleepSecondsLastNight: Double?
+    let sleepBaselineSeconds: Double?
 }
 
 struct MealHistoryDay: Identifiable, Equatable, Sendable {
@@ -155,13 +158,60 @@ struct MealStore: Sendable {
             sql: "SELECT isComplete FROM dayCompleteness WHERE localDay = ?",
             arguments: [localDay]
         ) ?? false
+        let trackingCompleteDays = try Int.fetchOne(
+            db,
+            sql: """
+            SELECT COUNT(*)
+            FROM dayCompleteness
+            WHERE isComplete = 1 AND localDay <= ?
+            """,
+            arguments: [localDay]
+        ) ?? 0
+        let previousLocalDay = try String.fetchOne(
+            db,
+            sql: "SELECT date(?, '-1 day')",
+            arguments: [localDay]
+        )
+        let sleepEvidence: (lastNight: Double?, baseline: Double?)
+        if let previousLocalDay,
+           let firstLocalDay = try String.fetchOne(
+               db,
+               sql: "SELECT date(?, '-29 days')",
+               arguments: [localDay]
+           ) {
+            let observations = try HealthStore.observations(
+                in: db,
+                metric: .sleep,
+                fromLocalDay: firstLocalDay,
+                throughLocalDay: previousLocalDay
+            )
+            let aggregates = HealthAggregator(
+                preferredSourceBundles: HealthSource.preferredBundles
+            ).dailyAggregates(from: observations)
+            let lastNight = aggregates.first {
+                $0.localDay == previousLocalDay
+            }?.sleepSeconds
+            let baselineValues = aggregates
+                .filter { $0.localDay < previousLocalDay }
+                .compactMap(\.sleepSeconds)
+                .suffix(28)
+            let baseline = baselineValues.isEmpty
+                ? nil
+                : baselineValues.reduce(0, +) / Double(baselineValues.count)
+            sleepEvidence = (lastNight, baseline)
+        } else {
+            sleepEvidence = (nil, nil)
+        }
         return DailyMealSnapshot(
             localDay: localDay,
             target: target,
             meals: meals,
             confirmedCalories: meals.reduce(0) { $0 + $1.confirmedCalories },
             isComplete: isComplete,
-            lastCalibrationDecision: lastCalibrationDecision
+            lastCalibrationDecision: lastCalibrationDecision,
+            trackingCompleteDays: trackingCompleteDays,
+            sleepSecondsLastNight: sleepEvidence.lastNight,
+            sleepBaselineSeconds: sleepEvidence.baseline
         )
     }
 
