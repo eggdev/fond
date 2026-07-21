@@ -14,6 +14,7 @@ private actor FakeHealthDataClient: HealthDataClient {
     private var queuedBatches: [HealthMetric: [HealthChangeBatch]]
     private let errors: [HealthMetric: HealthDataError]
     private let authorizationError: HealthDataError?
+    private let rejectedAnchors: [HealthMetric: Data]
     private(set) var authorizationRequestCount = 0
     private(set) var profileRequestCount = 0
     private(set) var requests: [Request] = []
@@ -30,13 +31,15 @@ private actor FakeHealthDataClient: HealthDataClient {
         batches: [HealthMetric: [HealthChangeBatch]] = [:],
         errors: [HealthMetric: HealthDataError] = [:],
         authorizationError: HealthDataError? = nil,
-        profileError: HealthDataError? = nil
+        profileError: HealthDataError? = nil,
+        rejectedAnchors: [HealthMetric: Data] = [:]
     ) {
         profileValue = profile
         queuedBatches = batches
         self.errors = errors
         self.authorizationError = authorizationError
         self.profileError = profileError
+        self.rejectedAnchors = rejectedAnchors
     }
 
     func requestAuthorization() async throws {
@@ -56,6 +59,9 @@ private actor FakeHealthDataClient: HealthDataClient {
 
     func changes(for metric: HealthMetric, anchor: Data?, since: Date?) async throws -> HealthChangeBatch {
         requests.append(Request(metric: metric, anchor: anchor, since: since))
+        if let rejectedAnchor = rejectedAnchors[metric], rejectedAnchor == anchor {
+            throw HealthDataError.invalidAnchor
+        }
         if let error = errors[metric] {
             throw error
         }
@@ -288,6 +294,123 @@ final class HealthSyncServiceTests: XCTestCase {
         XCTAssertNil(snapshot.baseline)
     }
 
+    func testMalformedMetricBatchDoesNotBlockLaterMetrics() async throws {
+        let invalidBodyMass = HealthObservation(
+            id: UUID(),
+            metric: .bodyMass,
+            startAt: Date(timeIntervalSince1970: 1_767_139_200),
+            endAt: Date(timeIntervalSince1970: 1_767_139_200),
+            value: 180,
+            canonicalUnit: "lb",
+            sourceBundle: HealthSource.appleHealthBundleIdentifier,
+            localDay: "2025-12-31"
+        )
+        let active = observation(id: UUID(), metric: .activeEnergy, day: "2025-12-31", value: 500)
+        let client = FakeHealthDataClient(batches: [
+            .bodyMass: [HealthChangeBatch(
+                added: [invalidBodyMass],
+                deletedIDs: [],
+                nextAnchor: Data("body-mass".utf8)
+            )],
+            .activeEnergy: [HealthChangeBatch(
+                added: [active],
+                deletedIDs: [],
+                nextAnchor: Data("active".utf8)
+            )]
+        ])
+        let now = Date(timeIntervalSince1970: 1_767_225_600)
+        let calendar = utcCalendar()
+        let store = HealthStore(database: try AppDatabase.inMemory())
+        let service = HealthSyncService(
+            client: client,
+            store: store,
+            aggregator: HealthAggregator(calendar: calendar),
+            calendar: calendar,
+            now: { now }
+        )
+
+        let snapshot = try await service.initialImport(now: now)
+
+        XCTAssertEqual(snapshot.metricStatuses[.bodyMass], .unavailable(.malformedData(.bodyMass)))
+        XCTAssertEqual(snapshot.metricStatuses[.activeEnergy], .available)
+        XCTAssertNil(try store.anchor(for: .bodyMass))
+        XCTAssertEqual(try store.anchor(for: .activeEnergy), Data("active".utf8))
+    }
+
+    func testRefreshWithoutAnchorUsesBounded56DayHistoryWindow() async throws {
+        let now = Date(timeIntervalSince1970: 1_767_225_600)
+        let calendar = utcCalendar()
+        let expectedSince = try XCTUnwrap(calendar.date(byAdding: .day, value: -56, to: now))
+        let client = FakeHealthDataClient()
+        let service = HealthSyncService(
+            client: client,
+            store: HealthStore(database: try AppDatabase.inMemory()),
+            aggregator: HealthAggregator(calendar: calendar),
+            calendar: calendar,
+            now: { now }
+        )
+
+        _ = try await service.refresh()
+
+        let requests = await client.recordedRequests()
+        XCTAssertEqual(requests.count, HealthMetric.allCases.count)
+        XCTAssertTrue(requests.allSatisfy { $0.anchor == nil && $0.since == expectedSince })
+    }
+
+    func testInvalidPersistedAnchorClearsOnlyThatMetricAndRetriesHistoricalFetchOnce() async throws {
+        let now = Date(timeIntervalSince1970: 1_767_225_600)
+        let calendar = utcCalendar()
+        let expectedSince = try XCTUnwrap(calendar.date(byAdding: .day, value: -56, to: now))
+        let corruptAnchor = Data("not-a-healthkit-anchor".utf8)
+        let activeAnchor = Data("active-anchor".utf8)
+        let recoveredAnchor = Data("recovered-anchor".utf8)
+        let recovered = observation(id: UUID(), metric: .bodyMass, day: "2025-12-31", value: 80)
+        let store = HealthStore(database: try AppDatabase.inMemory())
+        try store.apply(metric: .bodyMass, batch: HealthChangeBatch(
+            added: [],
+            deletedIDs: [],
+            nextAnchor: corruptAnchor
+        ))
+        try store.apply(metric: .activeEnergy, batch: HealthChangeBatch(
+            added: [],
+            deletedIDs: [],
+            nextAnchor: activeAnchor
+        ))
+        let client = FakeHealthDataClient(
+            batches: [.bodyMass: [HealthChangeBatch(
+                added: [recovered],
+                deletedIDs: [],
+                nextAnchor: recoveredAnchor
+            )]],
+            errors: [.activeEnergy: .metricUnavailable(.activeEnergy)],
+            rejectedAnchors: [.bodyMass: corruptAnchor]
+        )
+        let service = HealthSyncService(
+            client: client,
+            store: store,
+            aggregator: HealthAggregator(calendar: calendar),
+            calendar: calendar,
+            now: { now }
+        )
+
+        let snapshot = try await service.refresh()
+
+        let requests = await client.recordedRequests()
+        let bodyMassRequests = requests.filter { $0.metric == .bodyMass }
+        XCTAssertEqual(bodyMassRequests, [
+            FakeHealthDataClient.Request(metric: .bodyMass, anchor: corruptAnchor, since: nil),
+            FakeHealthDataClient.Request(metric: .bodyMass, anchor: nil, since: expectedSince)
+        ])
+        XCTAssertEqual(
+            requests.first { $0.metric == .activeEnergy },
+            FakeHealthDataClient.Request(metric: .activeEnergy, anchor: activeAnchor, since: nil)
+        )
+        XCTAssertEqual(try store.anchor(for: .bodyMass), recoveredAnchor)
+        XCTAssertEqual(try store.anchor(for: .activeEnergy), activeAnchor)
+        XCTAssertEqual(snapshot.metricStatuses[.bodyMass], .available)
+        XCTAssertEqual(snapshot.metricStatuses[.activeEnergy], .unavailable(.metricUnavailable(.activeEnergy)))
+    }
+
     func testEmptyResultsAreNoDataNotInferredAuthorizationDenial() async throws {
         let now = Date(timeIntervalSince1970: 1_767_225_600)
         let calendar = utcCalendar()
@@ -376,7 +499,8 @@ final class HealthSyncServiceTests: XCTestCase {
             await client.recordedRequests().count == HealthMetric.allCases.count
         }
         let requests = await client.recordedRequests()
-        XCTAssertTrue(requests.allSatisfy { $0.since == nil })
+        let expectedSince = try XCTUnwrap(calendar.date(byAdding: .day, value: -56, to: now))
+        XCTAssertTrue(requests.allSatisfy { $0.since == expectedSince })
     }
 }
 

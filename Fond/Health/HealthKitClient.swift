@@ -166,7 +166,7 @@ actor HealthKitClient: HealthDataClient {
         case .bodyMass:
             quantity.doubleValue(for: .gramUnit(with: .kilo))
         case .bodyFatPercentage:
-            quantity.doubleValue(for: .percent()) / 100
+            quantity.doubleValue(for: .percent())
         case .height:
             quantity.doubleValue(for: .meter())
         case .basalEnergy, .activeEnergy:
@@ -250,8 +250,30 @@ actor HealthKitClient: HealthDataClient {
             value: value,
             canonicalUnit: metric.canonicalUnit,
             sourceBundle: sample.sourceRevision.source.bundleIdentifier,
+            sourceDevice: sourceDeviceIdentifier(for: sample),
             localDay: localDay(for: sample.startDate, calendar: calendar)
         )
+    }
+
+    private nonisolated static func sourceDeviceIdentifier(for sample: HKSample) -> String {
+        let device = sample.device
+        let components = [
+            sample.sourceRevision.productType,
+            device?.localIdentifier,
+            device?.udiDeviceIdentifier,
+            device?.manufacturer,
+            device?.model,
+            device?.hardwareVersion
+        ]
+        .compactMap { $0 }
+        .filter { !$0.isEmpty }
+        if !components.isEmpty {
+            return components.joined(separator: "|")
+        }
+        let bundle = HealthSource.normalizedBundleIdentifier(
+            sample.sourceRevision.source.bundleIdentifier
+        )
+        return "bundle:\(bundle)"
     }
 
     private nonisolated static func sampleType(for metric: HealthMetric) throws -> HKSampleType {

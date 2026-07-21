@@ -79,6 +79,11 @@ enum Migrations {
                 table.column("lastErrorCode", .text)
             }
         }
+        migrator.registerMigration("v2-health-source-device") { db in
+            try db.alter(table: "healthObservations") { table in
+                table.add(column: "sourceDevice", .text).notNull().defaults(to: "")
+            }
+        }
         return migrator
     }
 }

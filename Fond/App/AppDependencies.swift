@@ -21,8 +21,8 @@ final class AppDependencies {
         let database = try AppDatabase.live()
         let client = HealthKitClient()
         let aggregator = HealthAggregator(preferredSourceBundles: [
-            .activeEnergy: "com.apple.Health",
-            .basalEnergy: "com.apple.Health",
+            .activeEnergy: HealthSource.appleHealthBundleIdentifier,
+            .basalEnergy: HealthSource.appleHealthBundleIdentifier,
             .sleep: "com.ouraring.oura"
         ])
         let sync = HealthSyncService(

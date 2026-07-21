@@ -1,4 +1,5 @@
 import Foundation
+import GRDB
 import HealthKit
 import XCTest
 @testable import Fond
@@ -18,7 +19,7 @@ final class HealthAggregatorTests: XCTestCase {
         let pounds = HKQuantity(unit: .pound(), doubleValue: 180)
         let kilograms = HKQuantity(unit: .gramUnit(with: .kilo), doubleValue: 81.6466266)
         let inches = HKQuantity(unit: .inch(), doubleValue: 70)
-        let percent = HKQuantity(unit: .percent(), doubleValue: 23)
+        let percent = HKQuantity(unit: .percent(), doubleValue: 0.23)
         let kilojoules = HKQuantity(unit: .jouleUnit(with: .kilo), doubleValue: 2_092)
 
         XCTAssertEqual(try HealthKitClient.canonicalValue(for: pounds, metric: .bodyMass), 81.6466266, accuracy: 0.0001)
@@ -54,9 +55,10 @@ final class HealthAggregatorTests: XCTestCase {
         let apple = energyObservation(
             metric: .activeEnergy,
             value: 420,
-            source: "com.apple.health",
+            source: HealthSource.appleHealthBundleIdentifier.lowercased(),
             start: 0,
-            end: 3_600
+            end: 3_600,
+            sourceDevice: "Watch6,4|watch-local-id"
         )
         let duplicate = energyObservation(
             metric: .activeEnergy,
@@ -67,7 +69,7 @@ final class HealthAggregatorTests: XCTestCase {
         )
         let aggregator = HealthAggregator(
             calendar: utcCalendarForAggregates(),
-            preferredSourceBundles: [.activeEnergy: "com.apple.health"]
+            preferredSourceBundles: [.activeEnergy: HealthSource.appleHealthBundleIdentifier.uppercased()]
         )
 
         let daily = aggregator.dailyAggregates(from: [apple, duplicate])
@@ -82,6 +84,128 @@ final class HealthAggregatorTests: XCTestCase {
             bodyFatRatio: nil,
             heightMeters: nil
         )])
+    }
+
+    func testSameBundleDifferentDevicesDoNotDoubleCountOverlappingEnergy() {
+        let watch = energyObservation(
+            metric: .activeEnergy,
+            value: 420,
+            source: HealthSource.appleHealthBundleIdentifier,
+            start: 0,
+            end: 3_600,
+            sourceDevice: "Watch6,4|watch-local-id"
+        )
+        let phone = energyObservation(
+            metric: .activeEnergy,
+            value: 390,
+            source: HealthSource.appleHealthBundleIdentifier.lowercased(),
+            start: 0,
+            end: 3_600,
+            sourceDevice: "iPhone17,1|phone-local-id"
+        )
+        let aggregator = HealthAggregator(
+            calendar: utcCalendarForAggregates(),
+            preferredSourceBundles: [.activeEnergy: HealthSource.appleHealthBundleIdentifier]
+        )
+
+        let daily = aggregator.dailyAggregates(from: [watch, phone])
+
+        XCTAssertEqual(daily[0].activeEnergyKilocalories, 420)
+    }
+
+    func testDisjointSamplesWithinSelectedEnergyDeviceRemainAdditive() {
+        let watchMorning = energyObservation(
+            metric: .activeEnergy,
+            value: 100,
+            source: HealthSource.appleHealthBundleIdentifier,
+            start: 0,
+            end: 1_800,
+            sourceDevice: "Watch6,4|watch-local-id"
+        )
+        let watchAfternoon = energyObservation(
+            metric: .activeEnergy,
+            value: 150,
+            source: HealthSource.appleHealthBundleIdentifier,
+            start: 1_800,
+            end: 3_600,
+            sourceDevice: "Watch6,4|watch-local-id"
+        )
+        let phone = energyObservation(
+            metric: .activeEnergy,
+            value: 200,
+            source: HealthSource.appleHealthBundleIdentifier,
+            start: 0,
+            end: 3_600,
+            sourceDevice: "iPhone17,1|phone-local-id"
+        )
+        let aggregator = HealthAggregator(
+            calendar: utcCalendarForAggregates(),
+            preferredSourceBundles: [.activeEnergy: HealthSource.appleHealthBundleIdentifier]
+        )
+
+        let daily = aggregator.dailyAggregates(from: [watchMorning, watchAfternoon, phone])
+
+        XCTAssertEqual(daily[0].activeEnergyKilocalories, 250)
+    }
+
+    func testSourceDeviceRoundTripsThroughHealthStore() throws {
+        let sample = energyObservation(
+            metric: .activeEnergy,
+            value: 120,
+            source: HealthSource.appleHealthBundleIdentifier,
+            start: 0,
+            end: 1_800,
+            sourceDevice: "Watch6,4|watch-local-id"
+        )
+        let store = HealthStore(database: try AppDatabase.inMemory())
+
+        try store.apply(metric: .activeEnergy, batch: HealthChangeBatch(
+            added: [sample],
+            deletedIDs: [],
+            nextAnchor: Data("anchor".utf8)
+        ))
+
+        XCTAssertEqual(
+            try store.observations(metric: .activeEnergy, from: .distantPast, through: .distantFuture),
+            [sample]
+        )
+    }
+
+    func testV1HealthRowsMigrateWithStableLegacySourceStream() throws {
+        let queue = try DatabaseQueue()
+        let migrator = Migrations.migrator
+        try migrator.migrate(queue, upTo: "v1")
+        let id = UUID()
+        try queue.write { db in
+            try db.execute(
+                sql: """
+                INSERT INTO healthObservations
+                    (id, metric, startAt, endAt, value, unit, sourceBundle, localDay)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+                """,
+                arguments: [
+                    id.uuidString,
+                    HealthMetric.activeEnergy.rawValue,
+                    Date(timeIntervalSince1970: 0),
+                    Date(timeIntervalSince1970: 1_800),
+                    120,
+                    HealthMetric.activeEnergy.canonicalUnit,
+                    HealthSource.appleHealthBundleIdentifier,
+                    "1970-01-01"
+                ]
+            )
+        }
+        try migrator.migrate(queue)
+        let store = HealthStore(database: AppDatabase(writer: queue))
+
+        let migrated = try XCTUnwrap(store.observations(
+            metric: .activeEnergy,
+            from: .distantPast,
+            through: .distantFuture
+        ).first)
+
+        XCTAssertEqual(migrated.id, id)
+        XCTAssertEqual(migrated.sourceDevice, "bundle:com.apple.health")
     }
 
     func testPreferredOuraSleepWinsAndOverlappingIntervalsMerge() {
@@ -251,7 +375,8 @@ private func energyObservation(
     value: Double,
     source: String,
     start: TimeInterval,
-    end: TimeInterval
+    end: TimeInterval,
+    sourceDevice: String = "fixture-device"
 ) -> HealthObservation {
     HealthObservation(
         id: UUID(),
@@ -261,6 +386,7 @@ private func energyObservation(
         value: value,
         canonicalUnit: metric.canonicalUnit,
         sourceBundle: source,
+        sourceDevice: sourceDevice,
         localDay: "1970-01-01"
     )
 }

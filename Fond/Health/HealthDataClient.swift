@@ -6,6 +6,7 @@ enum HealthDataError: Error, Equatable, Sendable {
     case authorizationDenied
     case metricUnavailable(HealthMetric)
     case profileUnavailable
+    case malformedData(HealthMetric)
     case invalidAnchor
     case unsupportedSample(HealthMetric)
 }

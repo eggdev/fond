@@ -58,6 +58,12 @@ struct HealthStore: Sendable {
         }
     }
 
+    func clearAnchor(for metric: HealthMetric) throws {
+        try database.writer.write { db in
+            _ = try HealthAnchorRecord.deleteOne(db, key: metric.rawValue)
+        }
+    }
+
     private func validate(_ observation: HealthObservation) throws {
         guard observation.canonicalUnit == observation.metric.canonicalUnit else {
             throw HealthStoreError.nonCanonicalUnit
@@ -67,6 +73,7 @@ struct HealthStore: Sendable {
             observation.value >= 0,
             observation.endAt >= observation.startAt,
             !observation.sourceBundle.isEmpty,
+            !observation.sourceDevice.isEmpty,
             isLocalDay(observation.localDay)
         else {
             throw HealthStoreError.invalidObservation
@@ -100,6 +107,7 @@ private struct HealthObservationRecord: Codable, FetchableRecord, PersistableRec
     let value: Double
     let unit: String
     let sourceBundle: String
+    let sourceDevice: String
     let localDay: String
 
     init(observation: HealthObservation) {
@@ -110,6 +118,7 @@ private struct HealthObservationRecord: Codable, FetchableRecord, PersistableRec
         value = observation.value
         unit = observation.canonicalUnit
         sourceBundle = observation.sourceBundle
+        sourceDevice = observation.sourceDevice
         localDay = observation.localDay
     }
 
@@ -128,6 +137,7 @@ private struct HealthObservationRecord: Codable, FetchableRecord, PersistableRec
             value: value,
             canonicalUnit: unit,
             sourceBundle: sourceBundle,
+            sourceDevice: sourceDevice.isEmpty ? nil : sourceDevice,
             localDay: localDay
         )
     }

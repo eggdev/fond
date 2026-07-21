@@ -58,3 +58,23 @@ The existing HealthKit entitlement and `NSHealthShareUsageDescription` remain pr
 ## Commit
 
 Commit message: `feat: import health history from HealthKit`
+
+## Follow-up review hardening
+
+The initial implementation commit was independently reviewed. The follow-up used focused RED/GREEN cycles for the reported gaps:
+
+- **Canonical conversion RED:** a HealthKit quantity test using a body-fat input of `0.23` failed because the adapter divided it by 100 and produced `0.0023`. The conversion now preserves HealthKit's ratio representation; the isolated test passed afterward.
+- **Source identity RED:** aggregation tests requiring a stable per-device source stream initially did not compile because `HealthSource` and `HealthObservation.sourceDevice` did not exist. The domain model, HealthKit adapter, GRDB schema, and aggregation selection now carry a stable source-bundle plus source-device stream identity. A `v2-health-source-device` migration gives legacy rows a deterministic bundle-derived stream, verified by migrating a v1 database in a focused test.
+- **Sync recovery RED:** fake-client tests for a rejected persisted anchor and for one malformed metric batch initially did not compile against the missing recovery contract. `HealthSyncService` now clears only a rejected metric's anchor, retries that metric once with the bounded 56-day history window, contains metric-specific store validation failures, and continues syncing other metrics.
+
+Final focused command:
+
+```text
+xcodebuild test -project Fond.xcodeproj -scheme Fond -destination 'platform=iOS Simulator,name=iPhone 17 Pro' -only-testing:FondTests/HealthSyncServiceTests -only-testing:FondTests/HealthAggregatorTests CODE_SIGNING_ALLOWED=NO
+```
+
+Final result: `** TEST SUCCEEDED **`; 29 tests executed with 0 failures (`HealthAggregatorTests` 15/15, `HealthSyncServiceTests` 14/14). This includes same-bundle/different-device overlap reconciliation, disjoint selected-stream addition, source-device round-trip and v1 migration, invalid-anchor self-healing, bounded nil-anchor fetches, metric-local store failure isolation, authorization/no-data distinctions, atomic deletion/anchor behavior, and the original aggregate fixtures.
+
+The final generic arm64 iPhoneOS build also returned `** BUILD SUCCEEDED **` under Swift 6 strict concurrency. The implementation-specific unused-result warning was removed; remaining build warnings are the pre-existing app-shell/AppIntents warnings already noted above. Physical-device status is unchanged: both registered iPhones were unavailable, so no physical permission/import-count verification was claimed.
+
+Follow-up commit message: `fix: harden health synchronization`

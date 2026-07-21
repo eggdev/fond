@@ -114,25 +114,39 @@ struct HealthAggregator: Sendable {
         .value
     }
 
+    private struct SourceStream: Hashable {
+        let bundleIdentifier: String
+        let deviceIdentifier: String
+
+        var sortKey: String {
+            "\(bundleIdentifier)|\(deviceIdentifier)"
+        }
+    }
+
     private func selectedSourceObservations(
         metric: HealthMetric,
         observations: [HealthObservation],
         score: ([HealthObservation]) -> Double
     ) -> [HealthObservation] {
-        let bySource = Dictionary(grouping: observations, by: \.sourceBundle)
-        if
-            let preferred = preferredSourceBundles[metric],
-            let preferredObservations = bySource[preferred],
-            !preferredObservations.isEmpty
-        {
-            return preferredObservations
+        let preferredBundle = preferredSourceBundles[metric].map(
+            HealthSource.normalizedBundleIdentifier
+        )
+        let preferred = observations.filter {
+            HealthSource.normalizedBundleIdentifier($0.sourceBundle) == preferredBundle
+        }
+        let candidates = preferred.isEmpty ? observations : preferred
+        let byStream = Dictionary(grouping: candidates) {
+            SourceStream(
+                bundleIdentifier: HealthSource.normalizedBundleIdentifier($0.sourceBundle),
+                deviceIdentifier: $0.sourceDevice
+            )
         }
 
-        return bySource
+        return byStream
             .max { lhs, rhs in
                 let lhsScore = score(lhs.value)
                 let rhsScore = score(rhs.value)
-                if lhsScore == rhsScore { return lhs.key > rhs.key }
+                if lhsScore == rhsScore { return lhs.key.sortKey > rhs.key.sortKey }
                 return lhsScore < rhsScore
             }?
             .value ?? []

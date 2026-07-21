@@ -1,5 +1,13 @@
 import Foundation
 
+enum HealthSource {
+    static let appleHealthBundleIdentifier = "com.apple.Health"
+
+    static func normalizedBundleIdentifier(_ identifier: String) -> String {
+        identifier.lowercased()
+    }
+}
+
 enum HealthMetric: String, CaseIterable, Codable, Hashable, Sendable {
     case bodyMass
     case bodyFatPercentage
@@ -33,5 +41,28 @@ struct HealthObservation: Identifiable, Codable, Equatable, Sendable {
     let value: Double
     let canonicalUnit: String
     let sourceBundle: String
+    let sourceDevice: String
     let localDay: String
+
+    init(
+        id: UUID,
+        metric: HealthMetric,
+        startAt: Date,
+        endAt: Date,
+        value: Double,
+        canonicalUnit: String,
+        sourceBundle: String,
+        sourceDevice: String? = nil,
+        localDay: String
+    ) {
+        self.id = id
+        self.metric = metric
+        self.startAt = startAt
+        self.endAt = endAt
+        self.value = value
+        self.canonicalUnit = canonicalUnit
+        self.sourceBundle = sourceBundle
+        self.sourceDevice = sourceDevice ?? "bundle:\(HealthSource.normalizedBundleIdentifier(sourceBundle))"
+        self.localDay = localDay
+    }
 }

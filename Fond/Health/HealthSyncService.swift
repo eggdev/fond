@@ -66,31 +66,40 @@ actor HealthSyncService {
     }
 
     private func synchronize(since: Date?, now: Date) async throws -> HealthSyncSnapshot {
-        var statuses: [HealthMetric: HealthMetricStatus] = [:]
-        for metric in HealthMetric.allCases {
-            let anchor = try store.anchor(for: metric)
-            do {
-                let batch = try await client.changes(for: metric, anchor: anchor, since: since)
-                try store.apply(metric: metric, batch: batch)
-                let hasStoredData = try !store.observations(
-                    metric: metric,
-                    from: .distantPast,
-                    through: .distantFuture
-                ).isEmpty
-                statuses[metric] = hasStoredData ? .available : .noData
-            } catch let error as HealthDataError {
-                switch error {
-                case .healthDataUnavailable, .authorizationDenied, .metricUnavailable, .profileUnavailable:
-                    statuses[metric] = .unavailable(error)
-                case .invalidAnchor, .unsupportedSample:
-                    throw error
-                }
-            }
-        }
-
         guard let historyStart = calendar.date(byAdding: .day, value: -56, to: now) else {
             preconditionFailure("Gregorian calendar must support a 56-day subtraction")
         }
+        var statuses: [HealthMetric: HealthMetricStatus] = [:]
+        for metric in HealthMetric.allCases {
+            let anchor = try store.anchor(for: metric)
+            let querySince = since ?? (anchor == nil ? historyStart : nil)
+            let batch: HealthChangeBatch
+            do {
+                batch = try await changesRecoveringInvalidAnchor(
+                    for: metric,
+                    anchor: anchor,
+                    since: querySince,
+                    historyStart: historyStart
+                )
+            } catch let error as HealthDataError {
+                statuses[metric] = .unavailable(error)
+                continue
+            }
+
+            do {
+                try store.apply(metric: metric, batch: batch)
+            } catch is HealthStoreError {
+                statuses[metric] = .unavailable(.malformedData(metric))
+                continue
+            }
+            let hasStoredData = try !store.observations(
+                metric: metric,
+                from: .distantPast,
+                through: .distantFuture
+            ).isEmpty
+            statuses[metric] = hasStoredData ? .available : .noData
+        }
+
         var observations: [HealthObservation] = []
         for metric in HealthMetric.allCases {
             observations.append(contentsOf: try store.observations(
@@ -110,6 +119,27 @@ actor HealthSyncService {
             dailyAggregates: dailyAggregates,
             baseline: baseline
         )
+    }
+
+    private func changesRecoveringInvalidAnchor(
+        for metric: HealthMetric,
+        anchor: Data?,
+        since: Date?,
+        historyStart: Date
+    ) async throws -> HealthChangeBatch {
+        do {
+            return try await client.changes(for: metric, anchor: anchor, since: since)
+        } catch let error as HealthDataError {
+            guard error == .invalidAnchor, anchor != nil else {
+                throw error
+            }
+            try store.clearAnchor(for: metric)
+            return try await client.changes(
+                for: metric,
+                anchor: nil,
+                since: historyStart
+            )
+        }
     }
 
     private static func localDay(for date: Date, calendar: Calendar) -> String {
