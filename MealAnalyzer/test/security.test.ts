@@ -22,7 +22,7 @@ import {
   type SecurityRPCResult,
 } from "../src/InstallationSecurity.js";
 import {
-  type ChallengeRateLimiter,
+  type AppAttestRateLimiter,
   createTestWorker,
   type InstallationSecurityNamespace,
   type InstallationSecurityRPC,
@@ -492,7 +492,7 @@ class RecordingNamespace implements InstallationSecurityNamespace {
   }
 }
 
-class RecordingRateLimiter implements ChallengeRateLimiter {
+class RecordingRateLimiter implements AppAttestRateLimiter {
   readonly keys: string[] = [];
 
   constructor(private readonly success: boolean) {}
@@ -586,35 +586,66 @@ describe("authenticated routes", () => {
     expect(namespace.names).toHaveLength(0);
   });
 
-  it("rate limits challenge creation by Cloudflare connecting IP before any Durable Object lookup", async () => {
-    const harness = makeHarness();
-    const namespace = new RecordingNamespace(new CoreRPCStub(harness.security));
-    const model = new RecordingModel();
-    const limiter = new RecordingRateLimiter(false);
-    const events: unknown[] = [];
-    const logger: PrivacySafeLogger = { error: (event) => events.push(event) };
-    const attackerHeader = "private-attacker-forwarded-address";
-    const response = await postJSON(
-      createTestWorker(model, namespace, logger, limiter),
-      "/v1/attest/challenge",
-      { keyId },
-      {
-        "cf-connecting-ip": "198.51.100.42",
-        "x-forwarded-for": attackerHeader,
+  it.each([
+    {
+      name: "challenge",
+      path: "/v1/attest/challenge",
+      body: { keyId },
+      headers: {} as HeadersInit,
+    },
+    {
+      name: "attestation",
+      path: "/v1/attest",
+      body: {
+        keyId,
+        challenge: "private-route-body",
+        attestation: Buffer.from("private-route-body").toString("base64"),
       },
-    );
-    const serialized = JSON.stringify(await response.json());
+      headers: {} as HeadersInit,
+    },
+    {
+      name: "analysis",
+      path: "/v1/analyze",
+      body: analyzeRequest({ hints: "private-route-body" }),
+      headers: {
+        "x-app-attest-key-id": keyId,
+        "x-app-attest-assertion": Buffer.from("private-route-body").toString("base64"),
+      } as HeadersInit,
+    },
+  ])(
+    "rate limits $name by Cloudflare connecting IP before any Durable Object lookup",
+    async ({ path, body, headers }) => {
+      const harness = makeHarness();
+      const namespace = new RecordingNamespace(new CoreRPCStub(harness.security));
+      const model = new RecordingModel();
+      const limiter = new RecordingRateLimiter(false);
+      const events: unknown[] = [];
+      const logger: PrivacySafeLogger = { error: (event) => events.push(event) };
+      const attackerHeader = "private-attacker-forwarded-address";
+      const response = await postJSON(
+        createTestWorker(model, namespace, logger, limiter),
+        path,
+        body,
+        {
+          ...headers,
+          "cf-connecting-ip": "198.51.100.42",
+          "x-forwarded-for": attackerHeader,
+        },
+      );
+      const serialized = JSON.stringify(await response.json());
 
-    expect(response.status).toBe(429);
-    expect(serialized).toContain("rate_limited");
-    expect(serialized).not.toContain(keyId);
-    expect(serialized).not.toContain("198.51.100.42");
-    expect(serialized).not.toContain(attackerHeader);
-    expect(limiter.keys).toEqual(["198.51.100.42"]);
-    expect(namespace.names).toHaveLength(0);
-    expect(model.requests).toHaveLength(0);
-    expect(events).toEqual([]);
-  });
+      expect(response.status).toBe(429);
+      expect(serialized).toContain("rate_limited");
+      expect(serialized).not.toContain(keyId);
+      expect(serialized).not.toContain("private-route-body");
+      expect(serialized).not.toContain("198.51.100.42");
+      expect(serialized).not.toContain(attackerHeader);
+      expect(limiter.keys).toEqual(["198.51.100.42"]);
+      expect(namespace.names).toHaveLength(0);
+      expect(model.requests).toHaveLength(0);
+      expect(events).toEqual([]);
+    },
+  );
 
   it("keeps bodies, images, hints, assertions, and verifier details out of responses and logs", async () => {
     const harness = makeHarness();

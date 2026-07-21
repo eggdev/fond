@@ -54,7 +54,7 @@ export interface InstallationSecurityNamespace {
   getByName(keyId: string): InstallationSecurityRPC;
 }
 
-export interface ChallengeRateLimiter {
+export interface AppAttestRateLimiter {
   limit(input: { key: string }): Promise<{ success: boolean }>;
 }
 
@@ -68,7 +68,7 @@ const consoleLogger: PrivacySafeLogger = {
   },
 };
 
-const allowAllChallengeRateLimiter: ChallengeRateLimiter = {
+const allowAllAppAttestRateLimiter: AppAttestRateLimiter = {
   async limit(): Promise<{ success: boolean }> {
     return { success: true };
   },
@@ -181,9 +181,9 @@ function requireCloudflareConnectingIP(request: Request): string {
   return connectingIP;
 }
 
-async function enforceChallengeRateLimit(
+async function enforceAppAttestRateLimit(
   request: Request,
-  rateLimiter: ChallengeRateLimiter,
+  rateLimiter: AppAttestRateLimiter,
 ): Promise<void> {
   const connectingIP = requireCloudflareConnectingIP(request);
   const outcome = await rateLimiter.limit({ key: connectingIP });
@@ -197,7 +197,7 @@ async function routeRequest(
   model: () => VisionModel,
   installations: InstallationSecurityNamespace,
   logger: PrivacySafeLogger,
-  challengeRateLimiter: ChallengeRateLimiter,
+  appAttestRateLimiter: AppAttestRateLimiter,
 ): Promise<Response> {
   const { pathname } = new URL(request.url);
   if (
@@ -218,8 +218,8 @@ async function routeRequest(
 
   let analyzeRequest: AnalyzeRequestV1 | undefined;
   try {
+    await enforceAppAttestRateLimit(request, appAttestRateLimiter);
     if (pathname === "/v1/attest/challenge") {
-      await enforceChallengeRateLimit(request, challengeRateLimiter);
       const body = await parseJSONBody(request);
       if (!isExactObject(body, ["keyId"])) {
         throw new SecurityError("key_invalid", 401);
@@ -304,7 +304,7 @@ export function createTestWorker(
   model: VisionModel,
   installations: InstallationSecurityNamespace,
   logger: PrivacySafeLogger = consoleLogger,
-  challengeRateLimiter: ChallengeRateLimiter = allowAllChallengeRateLimiter,
+  appAttestRateLimiter: AppAttestRateLimiter = allowAllAppAttestRateLimiter,
 ): TestWorker {
   return {
     fetch(request): Promise<Response> {
@@ -313,7 +313,7 @@ export function createTestWorker(
         () => model,
         installations,
         logger,
-        challengeRateLimiter,
+        appAttestRateLimiter,
       );
     },
   };
@@ -339,7 +339,7 @@ const worker = {
       productionModel,
       installations,
       consoleLogger,
-      env.ATTEST_CHALLENGE_RATE_LIMITER,
+      env.APP_ATTEST_RATE_LIMITER,
     );
   },
 } satisfies ExportedHandler<Env>;

@@ -316,6 +316,7 @@ async function callAnalyze(
       method: "POST",
       headers: {
         "content-type": options.contentType ?? "application/json",
+        "cf-connecting-ip": "203.0.113.10",
         "x-app-attest-key-id": testKeyId,
         "x-app-attest-assertion": Buffer.from("test-assertion").toString("base64"),
       },
@@ -431,10 +432,19 @@ describe("POST /v1/analyze test harness", () => {
     const response = await defaultWorker.fetch!(
       new Request("https://meal-analyzer.test/v1/analyze", {
         method: "POST",
-        headers: { "content-type": "application/json" },
+        headers: {
+          "content-type": "application/json",
+          "cf-connecting-ip": "203.0.113.10",
+        },
         body: JSON.stringify(analyzeRequest()),
       }),
-      {} as Env,
+      {
+        APP_ATTEST_RATE_LIMITER: {
+          async limit() {
+            return { success: true };
+          },
+        },
+      } as unknown as Env,
     );
     expect(response.status).toBe(401);
     expect(await errorCode(response)).toBe("key_invalid");

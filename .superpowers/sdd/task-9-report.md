@@ -6,7 +6,7 @@
 - A key ID must be canonical standard Base64 for exactly 32 bytes before it can select a Durable Object. Every valid key uses `INSTALLATIONS.getByName(keyId)`, so one strongly consistent object owns that installation's security state.
 - SQLite stores only installation key material and counters (`keyId`, public key, receipt, sign count, created/last-used timestamps), challenge hash/expiry/consumed time, and request ID/expiry. It never stores a raw challenge, request body, JPEG, hints, assertion, model result, or verifier detail.
 - Challenges contain 32 Web Crypto random bytes, expire after five minutes, are persisted only as SHA-256, and are consumed exactly once. Failed attestation burns the challenge.
-- Challenge creation is protected before any Durable Object lookup by a Cloudflare Rate Limiting binding keyed only by Cloudflare's authenticated `CF-Connecting-IP`. The fixed limit is 20 attempts per 60 seconds: ample for legitimate first-install/retry bursts behind a shared mobile NAT, while capping unauthenticated permanent-object amplification to one third of the initially considered 60/minute. Missing/invalid edge IP fails closed; attacker-controlled forwarding headers are ignored.
+- Every App Attest route (`/v1/attest/challenge`, `/v1/attest`, and `/v1/analyze`) is protected as its first stateful operation, before body parsing, model access, or any Durable Object lookup, by one Cloudflare Rate Limiting binding keyed only by Cloudflare's authenticated `CF-Connecting-IP`. The routes intentionally share one 20-attempt/60-second budget: a normal fresh installation spends four calls (attestation challenge, attestation, assertion challenge, analysis), leaving room for legitimate retries and shared mobile NAT traffic while bounding random-key permanent-object amplification. Missing/invalid edge IP fails closed; attacker-controlled forwarding headers are ignored.
 - Attestation is checked by pinned `node-app-attest` 1.0.1 for Apple's chain, nonce, App ID (`TEAM_IDENTIFIER.BUNDLE_IDENTIFIER`), key ID, and production/development environment. Production rejects development attestations.
 - Analysis reconstructs sorted canonical JSON from the validated body, hashes the decoded JPEG independently, rejects body/image hash mismatches, verifies the assertion, conditionally advances a strictly increasing sign count, and conditionally reserves a request ID. Replay, duplicate, and concurrent losers fail before model invocation.
 - All route errors and logs are allowlisted metadata only. Bodies, images, hints, assertions, results, and verifier exception details are absent.
@@ -35,16 +35,17 @@ Canonical fields are exactly `challenge`, `hints`, `imageSHA256`, `mimeType`, `m
 - The pinned production fixture integration first failed on incorrect fixture byte decoding, then demonstrated the adapter's synchronous wrong-App-ID rejection; the test was corrected to exercise the real package contract.
 - Review RED: Swift's synthesized `Encodable` omitted `hints` for `nil` (canonical payload was 13 bytes short and the wire key was absent), and a 4,097-code-unit challenge still reached assertion generation. Custom explicit-null encoding and a 4,096 UTF-16-code-unit bound made all three tests green.
 - Review RED: a fake denying rate limiter still produced `200` and created a namespace lookup. Routing the Cloudflare binding before `getByName` changed this to a privacy-safe `429` with zero Durable Object/model calls.
+- Security re-audit RED: the challenge route returned `429`, but denied fake-limiter requests to attestation and analysis returned `401`, proving those routes reached key handling without the abuse gate. A parameterized three-route test is GREEN only after moving the shared gate ahead of every route body parse and Durable Object/model access.
 
 ### GREEN
 
-- Worker: 5 files, 79 tests passed. This includes the pinned real production attestation fixture, wrong-App-ID rejection, and pre-Durable-Object challenge limiting.
+- Worker: 5 files, 81 tests passed. This includes the pinned real production attestation fixture, wrong-App-ID rejection, and pre-Durable-Object limiting across all three App Attest routes.
 - Swift: `AppAttestClientTests`, 12 tests passed with zero failures.
 - The brief's `-only-testing:FondTests/Analyzer` command succeeds but discovers zero tests under this XcodeGen project. It was not counted as evidence; `-only-testing:FondTests/AppAttestClientTests` was run and executed all twelve tests.
 
 ## Replay, atomicity, and privacy evidence
 
-`MealAnalyzer/test/security.test.ts` covers five-minute expiry, single use, burn-on-failed-attestation, malformed key IDs, invalid App ID, unknown keys, body tampering, decoded-JPEG tampering, repeated sign count, duplicate request ID, exact replay, and two concurrent assertions with exactly one winner. Model request counts prove rejected traffic never reaches the injected model. Route tests prove deterministic namespace selection, missing/invalid header fail-closed behavior, authenticated model invocation, and privacy-safe response/log serialization. The rate-limit test records the Cloudflare connecting IP key, proves a spoofed `X-Forwarded-For` value is ignored, and proves a denied request never calls `INSTALLATIONS.getByName`.
+`MealAnalyzer/test/security.test.ts` covers five-minute expiry, single use, burn-on-failed-attestation, malformed key IDs, invalid App ID, unknown keys, body tampering, decoded-JPEG tampering, repeated sign count, duplicate request ID, exact replay, and two concurrent assertions with exactly one winner. Model request counts prove rejected traffic never reaches the injected model. Route tests prove deterministic namespace selection, missing/invalid header fail-closed behavior, authenticated model invocation, and privacy-safe response/log serialization. Parameterized denial tests cover challenge, attestation, and analysis: each records the Cloudflare connecting IP key, proves a spoofed `X-Forwarded-For` value is ignored, and proves a denied request never calls `INSTALLATIONS.getByName` or the model.
 
 `MealAnalyzer/test/durableObject.test.ts` runs inside the Workers Vitest runtime against a real SQLite-backed Durable Object and asserts the exact three-table schema and hash-only challenge persistence. Conditional SQL writes reserve request IDs and advance sign counts as single atomic operations; RPC methods contain no `await`, so no request interleaving occurs inside either compare/write sequence.
 
@@ -52,10 +53,10 @@ Canonical fields are exactly `challenge`, `hints`, `imageSHA256`, `mimeType`, `m
 
 ## Verification
 
-- `cd MealAnalyzer && npm test` — **PASS**, 79/79.
+- `cd MealAnalyzer && npm test` — **PASS**, 81/81.
 - `cd MealAnalyzer && npm run typecheck` — **PASS**.
-- `cd MealAnalyzer && npm run types:check` — **PASS**, generated `Env` includes `ATTEST_CHALLENGE_RATE_LIMITER: RateLimit`.
-- `cd MealAnalyzer && npm run dry-run` — **PASS**, `INSTALLATIONS`, `ATTEST_CHALLENGE_RATE_LIMITER (20 requests/60s)`, and production vars recognized; exited at `--dry-run` with no deployment.
+- `cd MealAnalyzer && npm run types:check` — **PASS**, generated `Env` includes `APP_ATTEST_RATE_LIMITER: RateLimit`.
+- `cd MealAnalyzer && npm run dry-run` — **PASS**, `INSTALLATIONS`, `APP_ATTEST_RATE_LIMITER (20 requests/60s)`, and production vars recognized; exited at `--dry-run` with no deployment.
 - `xcodebuild test ... -only-testing:FondTests/AppAttestClientTests CODE_SIGNING_ALLOWED=NO` — **PASS**, 12/12 on iPhone 17 Pro simulator.
 - `xcodebuild build ... -destination 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO` — **PASS** after the encoding and challenge-bound changes.
 
@@ -79,10 +80,10 @@ No deployment, secret mutation, production access, or bypass was performed.
 
 ## Commit
 
-Task 9 implementation: `94f4b7a feat: authenticate meal analysis requests`. Review fixes are committed separately with this updated report.
+Task 9 implementation: `94f4b7a feat: authenticate meal analysis requests`; first review fixes: `6c0bfab fix: close App Attest security gaps`. The all-route limiter correction is committed separately with this updated report.
 
 ## Concerns
 
 - Real cryptographic integration is covered by the pinned package's production App Attest fixture, not a freshly captured Fond device fixture. The absence of a connected device is the only App Attest verification gap.
 - `TEAM_IDENTIFIER` is intentionally absent from committed Wrangler vars and fails closed with `503` when missing. It must be supplied as a secret in the release environment.
-- The Cloudflare Rate Limiting binding is intentionally a coarse abuse throttle, not exact accounting: counters are per Cloudflare location and eventually consistent. It limits storage amplification without replacing App Attest, challenge single-use, or per-installation replay controls.
+- The Cloudflare Rate Limiting binding is intentionally a coarse abuse throttle, not exact accounting: counters are per Cloudflare location and eventually consistent. All three App Attest routes deliberately debit the same per-IP budget so no random-key route remains an unmetered Durable Object materialization path. It limits storage amplification without replacing App Attest, challenge single-use, or per-installation replay controls.
