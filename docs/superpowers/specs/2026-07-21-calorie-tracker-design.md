@@ -1,6 +1,6 @@
 # Fond Calorie Tracker Design
 
-**Status:** Design approved; written specification pending user review  
+**Status:** Approved for implementation  
 **Date:** 2026-07-21  
 **Product:** Fond, a personal iPhone calorie tracker
 
@@ -102,7 +102,7 @@ The app refreshes on foreground entry and may use HealthKit observer/background 
 
 ### 4.4 Remote meal analyzer
 
-The iPhone calls a narrow stateless HTTPS endpoint for image interpretation. The endpoint accepts:
+The iPhone calls a narrow HTTPS service for image interpretation. The image-analysis path is stateless; a separate per-installation security component retains only the state required to validate App Attest.
 
 - one current meal or nutrition-label image;
 - capture mode (`meal` or `nutrition_label`);
@@ -121,7 +121,7 @@ It returns a versioned structured response:
 
 The service must not receive health history, weight, goals, prior meals, or user identity. It disables request-body logging, response caching, model-training use where the provider supports that control, and image retention. It holds the model credential server-side. Requests use Apple App Attest assertions, reject replayed request identifiers, and are rate-limited.
 
-The service has no database and cannot write to the app. A successful response remains an estimate until the user confirms it locally.
+App Attest requires durable security state. A per-installation security record stores only the anonymous key identifier, validated public key, receipt metadata, monotonic assertion counter, and expiring challenge state. It never stores images, meal content, model outputs, health data, goals, or user identity. The analyzer cannot write to the iPhone database. A successful response remains an estimate until the user confirms it locally.
 
 ## 5. User experience
 
@@ -282,12 +282,12 @@ Meal analysis stores calories and available protein, carbohydrate, and fat value
 
 ## 8. Privacy and security
 
-- No account or cross-device identifier.
-- No cloud database, telemetry payload containing health data, or server-side meal history.
+- No account or cross-device personal identity. The service recognizes only an anonymous App Attest installation key used for request integrity and rate limiting.
+- No cloud database containing health data, meal history, images, model outputs, goals, or analytics telemetry.
 - HealthKit data and local meal images remain in the app sandbox.
 - Model credentials never ship in the application binary.
 - Network transport uses HTTPS and rejects nonconforming response schemas.
-- The analyzer endpoint verifies Apple App Attest assertions, rejects replayed request identifiers, enforces request-size and per-installation rate limits, and stores secrets only in the deployment platform.
+- The analyzer endpoint validates App Attest attestation and assertions, binds each assertion to the exact request, atomically advances the per-key counter, rejects expired or replayed challenges and request identifiers, enforces request-size and per-installation rate limits, and stores secrets only in the deployment platform.
 - Logs contain request identifiers, timing, status, and coarse error categories only—not images, prompts containing meal details, model output bodies, or health data.
 - Export is user-initiated through the system share sheet.
 - Reset explains that deletion is local and irreversible, then removes the database and app-owned images.
