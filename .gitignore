@@ -1,1 +1,17 @@
 .worktrees/
+
+# Generated Xcode project and local build state
+Fond.xcodeproj/
+DerivedData/
+*.xcuserstate
+
+# Local configuration, secrets, and Worker state
+Config/Debug.local.xcconfig
+Config/Release.local.xcconfig
+MealAnalyzer/.dev.vars
+MealAnalyzer/.wrangler/
+MealAnalyzer/node_modules/
+
+# Design-session and verification artifacts
+.superpowers/
+.artifacts/

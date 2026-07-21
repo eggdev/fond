@@ -1,0 +1,2 @@
+APP_ATTEST_ENVIRONMENT = production
+#include? "Release.local.xcconfig"
