@@ -285,7 +285,7 @@ private struct SafetyAcknowledgmentView: View {
                             .font(.callout.weight(.semibold))
                             .foregroundStyle(AppPalette.ink)
                             .fixedSize(horizontal: false, vertical: true)
-                        Text("Start at maintenance for now. Your 0.25 lb weekly goal stays saved, but Fond won’t apply a calorie deficit until a safe starting target is available.")
+                        Text("Start at maintenance for now. Your \(model.selectedLossRate.formatted(.number.precision(.fractionLength(0...2)))) lb weekly goal stays saved, but Fond won’t apply a calorie deficit until a safe starting target is available.")
                             .font(.callout)
                             .foregroundStyle(AppPalette.secondaryInk)
                             .fixedSize(horizontal: false, vertical: true)

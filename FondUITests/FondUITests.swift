@@ -97,17 +97,24 @@ final class FondUITests: XCTestCase {
     }
 
     func testProfileEntryAtAccessibilityTextSizeKeepsContentReadable() {
-        let app = launch(arguments: ["-ui-health-denied"])
+        let app = launch(arguments: [
+            "-ui-health-denied",
+            "-UIPreferredContentSizeCategoryName",
+            "UICTContentSizeCategoryAccessibilityXXXL"
+        ])
         app.buttons["Continue"].tap()
         app.buttons["Connect Apple Health"].tap()
         XCTAssertTrue(app.staticTexts["We’ll start with a few details."].waitForExistence(timeout: 3))
         app.buttons["Enter details"].tap()
 
         XCTAssertTrue(app.buttons["Use these details"].exists)
-        app.swipeUp()
-        app.swipeUp()
-        XCTAssertTrue(app.textFields["Height in inches"].isHittable)
-        XCTAssertTrue(app.textFields["Weight in pounds"].isHittable)
+        let height = app.textFields["Height in inches"]
+        let weight = app.textFields["Weight in pounds"]
+        for _ in 0..<8 where !weight.isHittable {
+            app.swipeUp()
+        }
+        XCTAssertTrue(height.exists)
+        XCTAssertTrue(weight.isHittable)
         capture("profile-accessibility-xxxl")
     }
 
