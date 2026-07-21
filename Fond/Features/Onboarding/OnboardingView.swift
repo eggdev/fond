@@ -413,19 +413,31 @@ struct EditorialScaffold<Content: View, Action: View>: View {
                 .padding(.horizontal, 24)
                 .padding(.top, 12)
                 .padding(.bottom, 10)
-                .background(.ultraThinMaterial)
+                .background(AppPalette.paper)
+                .overlay(alignment: .top) {
+                    Rectangle()
+                        .fill(AppPalette.rule)
+                        .frame(height: 1)
+                }
         }
     }
 }
 
 struct PrimaryActionButtonStyle: ButtonStyle {
+    @Environment(\.isEnabled) private var isEnabled
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .font(.headline)
-            .foregroundStyle(Color.white)
+            .foregroundStyle(isEnabled ? Color.white : AppPalette.secondaryInk)
             .frame(maxWidth: .infinity, minHeight: 54)
             .padding(.horizontal, 20)
-            .background(AppPalette.ink.opacity(configuration.isPressed ? 0.78 : 1))
+            .background(isEnabled
+                ? AppPalette.ink.opacity(configuration.isPressed ? 0.78 : 1)
+                : AppPalette.paper)
+            .overlay {
+                RoundedRectangle(cornerRadius: 4, style: .continuous)
+                    .stroke(isEnabled ? Color.clear : AppPalette.rule, lineWidth: 1)
+            }
             .clipShape(RoundedRectangle(cornerRadius: 4, style: .continuous))
             .contentShape(Rectangle())
     }

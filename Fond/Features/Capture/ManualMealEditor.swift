@@ -33,7 +33,7 @@ struct ManualMealEditor: View {
                     TextField(
                         "Meal name",
                         text: $model.mealName,
-                        prompt: Text("e.g. Dinner").foregroundStyle(AppPalette.secondaryInk.opacity(0.72))
+                        prompt: Text("e.g. Dinner").foregroundStyle(AppPalette.secondaryInk)
                     )
                         .font(.title3.weight(.medium))
                         .foregroundStyle(AppPalette.ink)
@@ -57,7 +57,7 @@ struct ManualMealEditor: View {
                         TextField(
                             "Calories",
                             text: $model.caloriesText,
-                            prompt: Text("0").foregroundStyle(AppPalette.secondaryInk.opacity(0.72))
+                            prompt: Text("0").foregroundStyle(AppPalette.secondaryInk)
                         )
                             .font(.system(.largeTitle, design: .serif, weight: .semibold))
                             .foregroundStyle(AppPalette.ink)
@@ -87,7 +87,6 @@ struct ManualMealEditor: View {
                 }
                 .primaryActionStyle()
                 .disabled(!model.canSave || isSaving)
-                .opacity(model.canSave && !isSaving ? 1 : 0.48)
                 .accessibilityIdentifier("manual-meal-save")
             }
         }

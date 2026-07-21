@@ -43,6 +43,10 @@ final class TodayViewModel {
         target = fallbackTarget
     }
 
+    deinit {
+        observationTask?.cancel()
+    }
+
     func start() async {
         observationTask?.cancel()
         await refresh()

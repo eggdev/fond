@@ -57,7 +57,7 @@ The lifecycle test exercises the real app surface: create 650 → observe Today 
 - `MealStore.deleteMeal` deletes by UUID; foreign-key cascade removes `mealItems` in the same database transaction.
 - Today is driven by one `ValueObservation` that reads its meals, confirmed calorie total, target, and completeness from one consistent snapshot.
 - History groups by the persisted `localDay`; it never derives a new day from `consumedAt` in the viewer's current time zone.
-- Completeness is explicit and defaults to absent/false. Marking complete upserts a dedicated day record; marking incomplete deletes it. Both directions are user-driven and reversible.
+- Completeness is explicit and defaults to absent/false. Both complete and incomplete choices persist a dedicated day record; reversing completion writes `isComplete = false`. Both directions are user-driven and reversible, and calibration queries include only records whose value is true.
 - `completedDaysForCalibration` returns only explicitly complete days. An incomplete day with meals remains visible in History but cannot enter calibration input.
 
 ## Visual thesis and critique
@@ -69,6 +69,8 @@ Verified screenshots at 1206 × 2622 on iPhone 17 Pro:
 - `.superpowers/sdd/task-6-screenshots/today-with-meal.png`
 - `.superpowers/sdd/task-6-screenshots/manual-entry.png`
 - `.superpowers/sdd/task-6-screenshots/history-complete.png`
+- `.superpowers/sdd/task-6-screenshots/manual-entry-filled.png`
+- `.superpowers/sdd/task-6-screenshots/trends-empty.png`
 
 Issues found and corrected during inspection:
 
@@ -85,3 +87,38 @@ Issues found and corrected during inspection:
 Commit message: `feat: track daily meals locally`
 
 No known functional blockers. Trends is intentionally non-interactive until Task 7; capture intentionally opens manual entry only until Task 10.
+
+## Review follow-up
+
+Independent review found three write-failure paths that preserved database state but did not explain the failure to the user. Failure-injection tests were added before the fixes:
+
+```text
+RED: 3 executed, 3 failed
+- rejected meal insert: missing retry message
+- rejected meal delete: missing retry message
+- rejected completeness update: missing retry message
+```
+
+Meal save now publishes an accessible “nothing was added” retry message. History delete and completion changes use explicit `do`/`catch`, publish action-specific accessible recovery, and keep the previously displayed state when the write fails.
+
+Final focused feature run:
+
+```text
+HistoryViewModelTests: 5 passed
+TodayViewModelTests: 3 passed
+Total: 8 passed, 0 failed
+** TEST SUCCEEDED **
+```
+
+The full UI class, including every pre-existing onboarding flow, was then run rather than only Task 6 methods:
+
+```text
+FondUITests/FondUITests: 8 passed, 0 failed
+** TEST SUCCEEDED **
+```
+
+The pre-existing onboarding assertion for `today-target` passes after restoring a combined accessibility element with an explicit target label and useful target/logged/remaining value. Fallback guidance is also one combined accessible statement. Both observation tasks cancel during deinitialization.
+
+Final visual review confirms consistent light paper navigation/tab chrome across Today, History, and Trends; a paper action band with an outlined disabled Save state; full-contrast empty-field prompts; a clear enabled Save state; and removal of the duplicate ISO date in History. Disclosure motion is suppressed when Reduce Motion is enabled. The five screenshot files listed above were recaptured from the successful full-class run.
+
+Follow-up commit message: `fix: harden local tracker feedback`

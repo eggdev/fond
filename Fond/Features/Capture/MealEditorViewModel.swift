@@ -81,11 +81,16 @@ final class MealEditorViewModel {
             confirmedAt: timestamp
         )
         let store = mealStore
-        try await Task.detached {
-            try store.saveConfirmed(meal)
-        }.value
-        errorMessage = nil
-        return meal
+        do {
+            try await Task.detached {
+                try store.saveConfirmed(meal)
+            }.value
+            errorMessage = nil
+            return meal
+        } catch {
+            errorMessage = "Fond couldn’t save that meal. Nothing was added. Try again."
+            throw error
+        }
     }
 
     private var parsedCalories: Double? {

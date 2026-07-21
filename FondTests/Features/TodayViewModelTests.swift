@@ -1,4 +1,5 @@
 import XCTest
+import GRDB
 @testable import Fond
 
 @MainActor
@@ -55,6 +56,34 @@ final class TodayViewModelTests: XCTestCase {
         XCTAssertEqual(today.meals.count, 1)
         XCTAssertEqual(today.confirmedCalories, 700)
         XCTAssertEqual(try store.totalConfirmedCalories(on: day), 700)
+    }
+
+    func testSavingFailurePublishesRetryMessageAndDoesNotCreateMeal() async throws {
+        let database = try AppDatabase.inMemory()
+        let store = MealStore(database: database)
+        try await database.writer.write { db in
+            try db.execute(sql: """
+                CREATE TRIGGER reject_meal_insert
+                BEFORE INSERT ON meals
+                BEGIN
+                    SELECT RAISE(FAIL, 'blocked for test');
+                END
+                """)
+        }
+        let editor = MealEditorViewModel(mealStore: store, localDay: "2026-07-21")
+        editor.mealName = "Dinner"
+        editor.caloriesText = "650"
+
+        do {
+            _ = try await editor.save()
+            XCTFail("Expected the injected database failure")
+        } catch {}
+
+        XCTAssertEqual(
+            editor.errorMessage,
+            "Fond couldn’t save that meal. Nothing was added. Try again."
+        )
+        XCTAssertTrue(try store.daySnapshot(on: "2026-07-21").meals.isEmpty)
     }
 
     private func makeTarget(kilocalories: Double) -> DailyTarget {

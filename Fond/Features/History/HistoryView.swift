@@ -24,6 +24,8 @@ struct HistoryView: View {
                         Text(errorMessage)
                             .font(.footnote)
                             .foregroundStyle(AppPalette.error)
+                            .accessibilityLabel("History error: \(errorMessage)")
+                            .accessibilityIdentifier("history-error")
                     }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -44,7 +46,13 @@ struct HistoryView: View {
             presenting: mealPendingDeletion
         ) { meal in
             Button("Delete meal", role: .destructive) {
-                Task { try? await model.deleteMeal(id: meal.id) }
+                Task {
+                    do {
+                        try await model.deleteMeal(id: meal.id)
+                    } catch {
+                        // The model keeps the existing row and publishes a retry message.
+                    }
+                }
             }
             Button("Keep meal", role: .cancel) {}
         } message: { meal in
@@ -101,7 +109,11 @@ struct HistoryView: View {
                     completionChangeInFlight = day.localDay
                     Task {
                         defer { completionChangeInFlight = nil }
-                        try? await model.setComplete(!day.isComplete, on: day.localDay)
+                        do {
+                            try await model.setComplete(!day.isComplete, on: day.localDay)
+                        } catch {
+                            // The model preserves the prior completion state and publishes recovery.
+                        }
                     }
                 } label: {
                     Label(
@@ -167,14 +179,9 @@ struct HistoryView: View {
     }
 
     private func dayHeading(_ day: MealHistoryDay) -> some View {
-        VStack(alignment: .leading, spacing: 3) {
-            Text(displayDate(day.localDay))
-                .font(.system(.title2, design: .serif, weight: .semibold))
-                .foregroundStyle(AppPalette.ink)
-            Text(day.localDay)
-                .font(.caption.monospacedDigit())
-                .foregroundStyle(AppPalette.secondaryInk)
-        }
+        Text(displayDate(day.localDay))
+            .font(.system(.title2, design: .serif, weight: .semibold))
+            .foregroundStyle(AppPalette.ink)
     }
 
     private func dayTotal(_ day: MealHistoryDay) -> some View {

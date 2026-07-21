@@ -16,6 +16,10 @@ final class HistoryViewModel {
         self.mealStore = mealStore
     }
 
+    deinit {
+        observationTask?.cancel()
+    }
+
     func start() async {
         observationTask?.cancel()
         await refresh()
@@ -51,18 +55,30 @@ final class HistoryViewModel {
 
     func deleteMeal(id: UUID) async throws {
         let store = mealStore
-        try await Task.detached {
-            try store.deleteMeal(id: id)
-        }.value
-        await refresh()
+        do {
+            try await Task.detached {
+                try store.deleteMeal(id: id)
+            }.value
+            await refresh()
+        } catch {
+            errorMessage = "Fond couldn’t delete that meal. It’s still in your history. Try again."
+            throw error
+        }
     }
 
     func setComplete(_ isComplete: Bool, on localDay: String) async throws {
         let store = mealStore
-        try await Task.detached {
-            try store.setDayComplete(isComplete, on: localDay)
-        }.value
-        await refresh()
+        do {
+            try await Task.detached {
+                try store.setDayComplete(isComplete, on: localDay)
+            }.value
+            await refresh()
+        } catch {
+            errorMessage = isComplete
+                ? "Fond couldn’t mark this day complete. Nothing changed. Try again."
+                : "Fond couldn’t mark this day incomplete. Nothing changed. Try again."
+            throw error
+        }
     }
 
     private func apply(_ snapshot: MealHistorySnapshot) {

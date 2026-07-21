@@ -7,6 +7,7 @@ struct TodayView: View {
 
     @ScaledMetric(relativeTo: .largeTitle) private var remainingSize = 68
     @State private var explanationIsExpanded = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         ZStack {
@@ -65,6 +66,7 @@ struct TodayView: View {
                     .editorialBody()
             }
             .accessibilityElement(children: .combine)
+            .accessibilityLabel("\(guidanceTitle(for: target)). \(guidanceBody(for: target))")
         } else {
             VStack(alignment: .leading, spacing: 7) {
                 Text("Your target is being prepared.")
@@ -73,6 +75,8 @@ struct TodayView: View {
                 Text("You can log a meal now. Fond will keep it here while today’s guidance catches up.")
                     .editorialBody()
             }
+            .accessibilityElement(children: .combine)
+            .accessibilityLabel("Your target is being prepared. You can log a meal now. Fond will keep it here while today’s guidance catches up.")
         }
     }
 
@@ -102,7 +106,9 @@ struct TodayView: View {
                     }
                 }
             }
-            .accessibilityElement(children: .contain)
+            .accessibilityElement(children: .combine)
+            .accessibilityLabel("Today’s calorie target")
+            .accessibilityValue("\(target.targetKcal.formatted(.number.precision(.fractionLength(0)))) calorie target, \(model.confirmedCalories.formatted(.number.precision(.fractionLength(0)))) logged, \(model.caloriesRemaining.formatted(.number.precision(.fractionLength(0)))) remaining")
             .accessibilityIdentifier("today-target")
         }
     }
@@ -112,7 +118,9 @@ struct TodayView: View {
         if let target = model.target {
             VStack(alignment: .leading, spacing: 0) {
                 Button {
-                    explanationIsExpanded.toggle()
+                    withAnimation(reduceMotion ? nil : .easeOut(duration: 0.2)) {
+                        explanationIsExpanded.toggle()
+                    }
                 } label: {
                     HStack(spacing: 12) {
                         Text("How Fond got today’s target")
@@ -140,6 +148,7 @@ struct TodayView: View {
                             .fixedSize(horizontal: false, vertical: true)
                     }
                     .padding(.top, 10)
+                    .transition(reduceMotion ? .identity : .opacity.combined(with: .move(edge: .top)))
                 }
             }
         }

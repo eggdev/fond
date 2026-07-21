@@ -131,6 +131,9 @@ final class FondUITests: XCTestCase {
         name.typeText("Dinner\n")
         let calories = app.textFields["manual-meal-calories"]
         calories.typeText("650")
+        app.buttons["Done"].tap()
+        XCTAssertTrue(app.buttons["Save meal"].isHittable)
+        captureTask6("manual-entry-filled")
         app.buttons["Save meal"].tap()
 
         XCTAssertTrue(app.staticTexts["650 kcal"].waitForExistence(timeout: 3))
@@ -164,6 +167,9 @@ final class FondUITests: XCTestCase {
             app.swipeDown()
         }
         captureTask6("history-complete")
+        app.tabBars.buttons["Trends"].tap()
+        XCTAssertTrue(app.staticTexts["A pattern needs a little time."].waitForExistence(timeout: 3))
+        captureTask6("trends-empty")
 
         app.terminate()
         app.launchArguments = ["-ui-testing", "-ui-reset", "-ui-keep-state", "-ui-completed"]

@@ -27,6 +27,9 @@ struct MainTabView: View {
                     editMeal: { editorPresentation = EditorPresentation(meal: $0) }
                 )
             }
+            .toolbarBackground(AppPalette.paper, for: .tabBar)
+            .toolbarBackground(.visible, for: .tabBar)
+            .toolbarColorScheme(.light, for: .tabBar)
             .tag(Tab.today)
             .tabItem { Label("Today", systemImage: "sun.max") }
 
@@ -36,19 +39,22 @@ struct MainTabView: View {
                     editMeal: { editorPresentation = EditorPresentation(meal: $0) }
                 )
             }
+            .toolbarBackground(AppPalette.paper, for: .tabBar)
+            .toolbarBackground(.visible, for: .tabBar)
+            .toolbarColorScheme(.light, for: .tabBar)
             .tag(Tab.history)
             .tabItem { Label("History", systemImage: "clock.arrow.circlepath") }
 
             NavigationStack {
                 TrendsEmptyView()
             }
+            .toolbarBackground(AppPalette.paper, for: .tabBar)
+            .toolbarBackground(.visible, for: .tabBar)
+            .toolbarColorScheme(.light, for: .tabBar)
             .tag(Tab.trends)
             .tabItem { Label("Trends", systemImage: "chart.xyaxis.line") }
         }
         .tint(AppPalette.terracotta)
-        .toolbarBackground(AppPalette.paper, for: .tabBar)
-        .toolbarBackground(.visible, for: .tabBar)
-        .toolbarColorScheme(.light, for: .tabBar)
         .sheet(item: $editorPresentation) { presentation in
             NavigationStack {
                 ManualMealEditor(
