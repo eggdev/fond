@@ -24,12 +24,47 @@ enum TargetEngine {
         return DailyTarget(
             localDay: input.localDay,
             maintenanceKcal: input.maintenanceKcal,
+            restingFloorKcal: input.restingFloorKcal,
             desiredDeficitKcal: deficit,
+            activeEnergyBaselineKcal: input.activeEnergyBaselineKcal,
             activityCreditKcal: activityCredit,
             targetKcal: target,
             weeklyBodyWeightPercent: weeklyBodyWeightPercent,
             safety: safety,
-            calculationVersion: calculationVersion
+            calculationVersion: calculationVersion,
+            calibrationDecisionID: nil,
+            calibratedAt: nil
+        )
+    }
+
+    static func recalibrate(
+        _ target: DailyTarget,
+        with decision: CalibrationDecision
+    ) -> DailyTarget {
+        precondition(decision.appliedChangeKcal.isFinite)
+        let maintenance = target.maintenanceKcal + decision.appliedChangeKcal
+        let recalibratedTarget = target.targetKcal + decision.appliedChangeKcal
+        let safety: TargetSafety
+        if recalibratedTarget < target.restingFloorKcal {
+            safety = .belowRestingFloor
+        } else if target.weeklyBodyWeightPercent > 1 {
+            safety = .aggressive
+        } else {
+            safety = .recommended
+        }
+        return DailyTarget(
+            localDay: target.localDay,
+            maintenanceKcal: maintenance,
+            restingFloorKcal: target.restingFloorKcal,
+            desiredDeficitKcal: target.desiredDeficitKcal,
+            activeEnergyBaselineKcal: target.activeEnergyBaselineKcal,
+            activityCreditKcal: target.activityCreditKcal,
+            targetKcal: recalibratedTarget,
+            weeklyBodyWeightPercent: target.weeklyBodyWeightPercent,
+            safety: safety,
+            calculationVersion: target.calculationVersion + 1,
+            calibrationDecisionID: decision.id,
+            calibratedAt: decision.decidedAt
         )
     }
 

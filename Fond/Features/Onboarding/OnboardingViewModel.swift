@@ -186,7 +186,9 @@ final class OnboardingViewModel {
         let maintenanceTarget = DailyTarget(
             localDay: target.localDay,
             maintenanceKcal: target.maintenanceKcal,
+            restingFloorKcal: target.restingFloorKcal,
             desiredDeficitKcal: 0,
+            activeEnergyBaselineKcal: target.activeEnergyBaselineKcal,
             activityCreditKcal: 0,
             targetKcal: target.maintenanceKcal,
             weeklyBodyWeightPercent: 0,

@@ -90,7 +90,9 @@ final class TodayViewModelTests: XCTestCase {
         DailyTarget(
             localDay: "2026-07-21",
             maintenanceKcal: 2_400,
+            restingFloorKcal: 1_500,
             desiredDeficitKcal: 300,
+            activeEnergyBaselineKcal: 400,
             activityCreditKcal: 0,
             targetKcal: kilocalories,
             weeklyBodyWeightPercent: 0.5,

@@ -13,6 +13,7 @@ struct DailyMealSnapshot: Equatable, Sendable {
     let meals: [Meal]
     let confirmedCalories: Double
     let isComplete: Bool
+    let lastCalibrationDecision: CalibrationDecision?
 }
 
 struct MealHistoryDay: Identifiable, Equatable, Sendable {
@@ -137,6 +138,18 @@ struct MealStore: Sendable {
             arguments: [localDay]
         )
         let target = try targetPayload.map { try JSONDecoder().decode(DailyTarget.self, from: $0) }
+        let calibrationPayload = try Data.fetchOne(
+            db,
+            sql: """
+            SELECT payload
+            FROM calibrationDecisions
+            ORDER BY decidedAt DESC, id DESC
+            LIMIT 1
+            """
+        )
+        let lastCalibrationDecision = try calibrationPayload.map {
+            try JSONDecoder().decode(CalibrationDecision.self, from: $0)
+        }
         let isComplete = try Bool.fetchOne(
             db,
             sql: "SELECT isComplete FROM dayCompleteness WHERE localDay = ?",
@@ -147,7 +160,8 @@ struct MealStore: Sendable {
             target: target,
             meals: meals,
             confirmedCalories: meals.reduce(0) { $0 + $1.confirmedCalories },
-            isComplete: isComplete
+            isComplete: isComplete,
+            lastCalibrationDecision: lastCalibrationDecision
         )
     }
 

@@ -19,12 +19,44 @@ enum TargetSafety: String, Codable, Sendable {
 struct DailyTarget: Codable, Equatable, Sendable {
     let localDay: String
     let maintenanceKcal: Double
+    let restingFloorKcal: Double
     let desiredDeficitKcal: Double
+    let activeEnergyBaselineKcal: Double
     let activityCreditKcal: Double
     let targetKcal: Double
     let weeklyBodyWeightPercent: Double
     let safety: TargetSafety
     let calculationVersion: Int
+    let calibrationDecisionID: UUID?
+    let calibratedAt: Date?
+
+    init(
+        localDay: String,
+        maintenanceKcal: Double,
+        restingFloorKcal: Double,
+        desiredDeficitKcal: Double,
+        activeEnergyBaselineKcal: Double,
+        activityCreditKcal: Double,
+        targetKcal: Double,
+        weeklyBodyWeightPercent: Double,
+        safety: TargetSafety,
+        calculationVersion: Int,
+        calibrationDecisionID: UUID? = nil,
+        calibratedAt: Date? = nil
+    ) {
+        self.localDay = localDay
+        self.maintenanceKcal = maintenanceKcal
+        self.restingFloorKcal = restingFloorKcal
+        self.desiredDeficitKcal = desiredDeficitKcal
+        self.activeEnergyBaselineKcal = activeEnergyBaselineKcal
+        self.activityCreditKcal = activityCreditKcal
+        self.targetKcal = targetKcal
+        self.weeklyBodyWeightPercent = weeklyBodyWeightPercent
+        self.safety = safety
+        self.calculationVersion = calculationVersion
+        self.calibrationDecisionID = calibrationDecisionID
+        self.calibratedAt = calibratedAt
+    }
 }
 
 struct WeightPoint: Equatable, Sendable {
@@ -63,4 +95,26 @@ struct CalibrationDecision: Identifiable, Codable, Equatable, Sendable {
     let observedMaintenanceKcal: Double?
     let appliedChangeKcal: Double
     let calculationVersion: Int
+    let evidenceSnapshotID: UUID?
+    let evidenceThroughLocalDay: String?
+
+    init(
+        id: UUID,
+        decidedAt: Date,
+        reason: CalibrationReason,
+        observedMaintenanceKcal: Double?,
+        appliedChangeKcal: Double,
+        calculationVersion: Int,
+        evidenceSnapshotID: UUID? = nil,
+        evidenceThroughLocalDay: String? = nil
+    ) {
+        self.id = id
+        self.decidedAt = decidedAt
+        self.reason = reason
+        self.observedMaintenanceKcal = observedMaintenanceKcal
+        self.appliedChangeKcal = appliedChangeKcal
+        self.calculationVersion = calculationVersion
+        self.evidenceSnapshotID = evidenceSnapshotID
+        self.evidenceThroughLocalDay = evidenceThroughLocalDay
+    }
 }

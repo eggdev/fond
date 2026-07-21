@@ -52,6 +52,8 @@ final class AppDependencies {
                 try db.execute(sql: "DELETE FROM dayCompleteness")
                 try db.execute(sql: "DELETE FROM dailyTargets")
                 try db.execute(sql: "DELETE FROM calibrationDecisions")
+                try db.execute(sql: "DELETE FROM healthObservations")
+                try db.execute(sql: "DELETE FROM healthSyncAnchors")
             }
         }
 
@@ -60,7 +62,9 @@ final class AppDependencies {
             let target = DailyTarget(
                 localDay: localDay,
                 maintenanceKcal: 2_500,
+                restingFloorKcal: 1_600,
                 desiredDeficitKcal: 300,
+                activeEnergyBaselineKcal: 450,
                 activityCreditKcal: 0,
                 targetKcal: 2_200,
                 weeklyBodyWeightPercent: 0.5,
@@ -76,6 +80,12 @@ final class AppDependencies {
             state.selectedTarget = target
             try settings.set(state, for: OnboardingViewModel.stateKey)
         }
+        if arguments.contains("-ui-trends-eligible") {
+            try seedTrendEvidence(in: database, completeDayCount: 15)
+        } else if arguments.contains("-ui-trends-hold") {
+            try seedTrendEvidence(in: database, completeDayCount: 8)
+        }
+
 
         let client = UITestHealthDataClient()
         let sync = HealthSyncService(
@@ -121,6 +131,81 @@ final class AppDependencies {
             healthSync: sync,
             onboardingHealthSync: onboardingSync
         )
+    }
+
+    private static func seedTrendEvidence(
+        in database: AppDatabase,
+        completeDayCount: Int
+    ) throws {
+        let mealStore = MealStore(database: database)
+        let targetStore = TargetStore(database: database)
+        let healthStore = HealthStore(database: database)
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = .current
+        let start = calendar.startOfDay(for: .now)
+        var weights: [HealthObservation] = []
+
+        for index in 0..<15 {
+            let date = calendar.date(byAdding: .day, value: index - 14, to: start) ?? start
+            let localDay = LocalDay.identifier(for: date, calendar: calendar)
+            let target = DailyTarget(
+                localDay: localDay,
+                maintenanceKcal: 2_500,
+                restingFloorKcal: 1_600,
+                desiredDeficitKcal: 300,
+                activeEnergyBaselineKcal: 450,
+                activityCreditKcal: 0,
+                targetKcal: 2_200,
+                weeklyBodyWeightPercent: 0.5,
+                safety: .recommended,
+                calculationVersion: 1
+            )
+            try targetStore.save(target)
+
+            if index < completeDayCount {
+                try mealStore.saveConfirmed(Meal(
+                    id: UUID(),
+                    consumedAt: date.addingTimeInterval(12 * 60 * 60),
+                    localDay: localDay,
+                    mode: .manual,
+                    state: .confirmed,
+                    items: [MealItem(
+                        id: UUID(),
+                        name: "Complete day",
+                        amount: 1,
+                        unit: "day",
+                        calories: 2_000,
+                        proteinGrams: nil,
+                        carbohydrateGrams: nil,
+                        fatGrams: nil,
+                        confidence: .high
+                    )],
+                    calorieRange: nil,
+                    imageRelativePath: nil,
+                    analysisSchemaVersion: nil,
+                    confirmedAt: date.addingTimeInterval(12 * 60 * 60)
+                ))
+                try mealStore.setDayComplete(true, on: localDay)
+            }
+
+            let pounds = 200 - 1.7 * Double(index) / 7
+            weights.append(HealthObservation(
+                id: UUID(),
+                metric: .bodyMass,
+                startAt: date.addingTimeInterval(7 * 60 * 60),
+                endAt: date.addingTimeInterval(7 * 60 * 60),
+                value: pounds / 2.204_622_621_8,
+                canonicalUnit: HealthMetric.bodyMass.canonicalUnit,
+                sourceBundle: HealthSource.appleHealthBundleIdentifier,
+                localDay: localDay
+            ))
+        }
+
+        try healthStore.apply(metric: .bodyMass, batch: HealthChangeBatch(
+            added: weights,
+            deletedIDs: [],
+            nextAnchor: Data("ui-trend-weights".utf8)
+        ))
     }
 
     func refreshHealthInForeground() async throws -> HealthSyncSnapshot {

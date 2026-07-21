@@ -21,6 +21,7 @@ final class TodayViewModel {
     private(set) var meals: [Meal] = []
     private(set) var confirmedCalories = 0.0
     private(set) var isComplete = false
+    private(set) var lastCalibrationDecision: CalibrationDecision?
     private(set) var errorMessage: String?
 
     var caloriesRemaining: Double {
@@ -87,6 +88,7 @@ final class TodayViewModel {
         meals = snapshot.meals
         confirmedCalories = snapshot.confirmedCalories
         isComplete = snapshot.isComplete
+        lastCalibrationDecision = snapshot.lastCalibrationDecision
         errorMessage = nil
     }
 }

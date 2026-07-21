@@ -6,27 +6,53 @@ enum CalibrationEngine {
     static func decide(
         _ input: CalibrationInput,
         id: UUID = UUID(),
-        decidedAt: Date = Date()
+        decidedAt: Date = Date(),
+        evidenceSnapshotID: UUID? = nil,
+        evidenceThroughLocalDay: String? = nil
     ) -> CalibrationDecision {
         guard input.completeDayCount >= 14 else {
-            return hold(reason: .insufficientCompleteDays, id: id, decidedAt: decidedAt)
+            return hold(
+                reason: .insufficientCompleteDays,
+                id: id,
+                decidedAt: decidedAt,
+                evidenceSnapshotID: evidenceSnapshotID,
+                evidenceThroughLocalDay: evidenceThroughLocalDay
+            )
         }
         guard
             input.trend.weeklyChangePounds.isFinite,
             input.trend.medianWeightPounds.isFinite,
             input.trend.medianAbsoluteResidualPounds.isFinite
         else {
-            return hold(reason: .insufficientWeights, id: id, decidedAt: decidedAt)
+            return hold(
+                reason: .insufficientWeights,
+                id: id,
+                decidedAt: decidedAt,
+                evidenceSnapshotID: evidenceSnapshotID,
+                evidenceThroughLocalDay: evidenceThroughLocalDay
+            )
         }
         guard input.trend.eligible else {
-            return hold(reason: .ineligibleTrend, id: id, decidedAt: decidedAt)
+            return hold(
+                reason: .ineligibleTrend,
+                id: id,
+                decidedAt: decidedAt,
+                evidenceSnapshotID: evidenceSnapshotID,
+                evidenceThroughLocalDay: evidenceThroughLocalDay
+            )
         }
         guard
             !input.hasImportAnomaly,
             input.averageConfirmedIntakeKcal.isFinite,
             input.currentMaintenanceKcal.isFinite
         else {
-            return hold(reason: .anomaly, id: id, decidedAt: decidedAt)
+            return hold(
+                reason: .anomaly,
+                id: id,
+                decidedAt: decidedAt,
+                evidenceSnapshotID: evidenceSnapshotID,
+                evidenceThroughLocalDay: evidenceThroughLocalDay
+            )
         }
 
         let observedMaintenance = input.averageConfirmedIntakeKcal
@@ -42,14 +68,18 @@ enum CalibrationEngine {
             reason: appliedChange == 0 ? .belowThreshold : .adjusted,
             observedMaintenanceKcal: observedMaintenance,
             appliedChangeKcal: appliedChange,
-            calculationVersion: calculationVersion
+            calculationVersion: calculationVersion,
+            evidenceSnapshotID: evidenceSnapshotID,
+            evidenceThroughLocalDay: evidenceThroughLocalDay
         )
     }
 
     private static func hold(
         reason: CalibrationReason,
         id: UUID,
-        decidedAt: Date
+        decidedAt: Date,
+        evidenceSnapshotID: UUID?,
+        evidenceThroughLocalDay: String?
     ) -> CalibrationDecision {
         CalibrationDecision(
             id: id,
@@ -57,7 +87,9 @@ enum CalibrationEngine {
             reason: reason,
             observedMaintenanceKcal: nil,
             appliedChangeKcal: 0,
-            calculationVersion: calculationVersion
+            calculationVersion: calculationVersion,
+            evidenceSnapshotID: evidenceSnapshotID,
+            evidenceThroughLocalDay: evidenceThroughLocalDay
         )
     }
 }

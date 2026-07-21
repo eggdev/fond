@@ -6,8 +6,6 @@ struct TodayView: View {
     let editMeal: (Meal) -> Void
 
     @ScaledMetric(relativeTo: .largeTitle) private var remainingSize = 68
-    @State private var explanationIsExpanded = false
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         ZStack {
@@ -116,41 +114,10 @@ struct TodayView: View {
     @ViewBuilder
     private var explanation: some View {
         if let target = model.target {
-            VStack(alignment: .leading, spacing: 0) {
-                Button {
-                    withAnimation(reduceMotion ? nil : .easeOut(duration: 0.2)) {
-                        explanationIsExpanded.toggle()
-                    }
-                } label: {
-                    HStack(spacing: 12) {
-                        Text("How Fond got today’s target")
-                            .font(.subheadline.weight(.semibold))
-                            .foregroundStyle(AppPalette.ink)
-                            .multilineTextAlignment(.leading)
-                        Spacer(minLength: 8)
-                        Image(systemName: explanationIsExpanded ? "chevron.down" : "chevron.right")
-                            .font(.subheadline.weight(.bold))
-                            .foregroundStyle(AppPalette.terracotta)
-                    }
-                    .contentShape(Rectangle())
-                }
-                .buttonStyle(.plain)
-                .accessibilityValue(explanationIsExpanded ? "Expanded" : "Collapsed")
-                .accessibilityIdentifier("today-target-explanation")
-
-                if explanationIsExpanded {
-                    VStack(alignment: .leading, spacing: 9) {
-                        Text("Fond starts with \(target.maintenanceKcal.formatted(.number.precision(.fractionLength(0)))) estimated maintenance calories, subtracts a \(target.desiredDeficitKcal.formatted(.number.precision(.fractionLength(0)))) calorie goal, then adds \(target.activityCreditKcal.formatted(.number.precision(.fractionLength(0)))) calories for movement above your baseline.")
-                            .editorialBody()
-                        Text("This is guidance, not a score. Complete days help Fond compare your logged intake with your weight trend.")
-                            .font(.footnote)
-                            .foregroundStyle(AppPalette.secondaryInk)
-                            .fixedSize(horizontal: false, vertical: true)
-                    }
-                    .padding(.top, 10)
-                    .transition(reduceMotion ? .identity : .opacity.combined(with: .move(edge: .top)))
-                }
-            }
+            TargetExplanationView(
+                target: target,
+                lastCalibration: model.lastCalibrationDecision
+            )
         }
     }
 

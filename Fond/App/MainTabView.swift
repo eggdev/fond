@@ -5,6 +5,7 @@ struct MainTabView: View {
     @State private var editorPresentation: EditorPresentation?
     @State private var todayModel: TodayViewModel
     @State private var historyModel: HistoryViewModel
+    @State private var trendsModel: TrendsViewModel
 
     private let mealStore: MealStore
 
@@ -16,6 +17,9 @@ struct MainTabView: View {
             fallbackTarget: fallbackTarget
         ))
         _historyModel = State(initialValue: HistoryViewModel(mealStore: store))
+        _trendsModel = State(initialValue: TrendsViewModel(
+            targetStore: TargetStore(database: database)
+        ))
     }
 
     var body: some View {
@@ -46,7 +50,7 @@ struct MainTabView: View {
             .tabItem { Label("History", systemImage: "clock.arrow.circlepath") }
 
             NavigationStack {
-                TrendsEmptyView()
+                TrendsView(model: trendsModel)
             }
             .toolbarBackground(AppPalette.paper, for: .tabBar)
             .toolbarBackground(.visible, for: .tabBar)
@@ -84,47 +88,5 @@ struct MainTabView: View {
     private struct EditorPresentation: Identifiable {
         let id = UUID()
         let meal: Meal?
-    }
-}
-
-private struct TrendsEmptyView: View {
-    var body: some View {
-        ZStack {
-            AppPalette.paper.ignoresSafeArea()
-            ScrollView {
-                VStack(alignment: .leading, spacing: 26) {
-                    VStack(alignment: .leading, spacing: 8) {
-                        Text("TRENDS · THE LONG VIEW")
-                            .font(.caption.weight(.semibold))
-                            .tracking(1.35)
-                            .foregroundStyle(AppPalette.moss)
-                        Text("A pattern needs a little time.")
-                            .editorialTitle()
-                            .accessibilityAddTraits(.isHeader)
-                    }
-
-                    Rectangle()
-                        .fill(AppPalette.terracotta)
-                        .frame(width: 36, height: 3)
-                        .accessibilityHidden(true)
-
-                    VStack(alignment: .leading, spacing: 10) {
-                        Text("Trends will appear after you have complete days to compare.")
-                            .font(.title3.weight(.semibold))
-                            .foregroundStyle(AppPalette.ink)
-                        Text("For now, log meals honestly and mark days complete in History. Fond won’t manufacture a trend from partial records.")
-                            .editorialBody()
-                    }
-                }
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(.horizontal, 24)
-                .padding(.top, 22)
-                .padding(.bottom, 36)
-            }
-        }
-        .navigationTitle("Trends")
-        .navigationBarTitleDisplayMode(.inline)
-        .toolbarBackground(AppPalette.paper, for: .navigationBar)
-        .toolbarColorScheme(.light, for: .navigationBar)
     }
 }

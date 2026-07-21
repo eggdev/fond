@@ -168,7 +168,7 @@ final class FondUITests: XCTestCase {
         }
         captureTask6("history-complete")
         app.tabBars.buttons["Trends"].tap()
-        XCTAssertTrue(app.staticTexts["A pattern needs a little time."].waitForExistence(timeout: 3))
+        XCTAssertTrue(app.staticTexts["A pattern needs complete days."].waitForExistence(timeout: 3))
         captureTask6("trends-empty")
 
         app.terminate()
@@ -209,6 +209,115 @@ final class FondUITests: XCTestCase {
         app.buttons["Cancel"].tap()
         XCTAssertTrue(app.tabBars.buttons["History"].isHittable)
         XCTAssertTrue(app.tabBars.buttons["Trends"].isHittable)
+    }
+
+    func testTargetExplanationDisclosesEveryInput() {
+        let app = launch(arguments: [
+            "-ui-completed",
+            "-AppleInterfaceStyle",
+            "Dark"
+        ])
+
+        XCTAssertTrue(app.buttons["today-target-explanation"].waitForExistence(timeout: 3))
+        app.buttons["today-target-explanation"].tap()
+        XCTAssertTrue(app.descendants(matching: .any)["today-target-explanation-details"].waitForExistence(timeout: 3))
+        for label in [
+            "Estimated maintenance",
+            "Planned daily deficit",
+            "Activity baseline",
+            "Activity credit",
+            "Last calibration",
+            "Safety check",
+        ] {
+            XCTAssertTrue(app.staticTexts[label].exists, "\(label) should be disclosed")
+        }
+        XCTAssertTrue(app.staticTexts["Not calibrated yet"].exists)
+        let scrollView = app.scrollViews.firstMatch
+        scrollView.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.75))
+            .press(
+                forDuration: 0.1,
+                thenDragTo: scrollView.coordinate(
+                    withNormalizedOffset: CGVector(dx: 0.5, dy: 0.48)
+                )
+            )
+        captureTask7("today-target-explanation")
+    }
+
+    func testTrendsShowsEligibleEvidenceAndAccessibleChartSummary() {
+        let app = launch(arguments: [
+            "-ui-completed",
+            "-ui-trends-eligible",
+            "-AppleInterfaceStyle",
+            "Dark"
+        ])
+
+        app.tabBars.buttons["Trends"].tap()
+        XCTAssertTrue(app.descendants(matching: .any)["trends-evidence"].waitForExistence(timeout: 4))
+        let chart = app.descendants(matching: .any)["weight-trend-chart"]
+        XCTAssertTrue(chart.exists)
+        XCTAssertEqual(chart.label, "Smoothed weight trend")
+        XCTAssertTrue(app.staticTexts["Eligible"].exists)
+        XCTAssertTrue(app.staticTexts["+100 kcal"].exists)
+        captureTask7("trends-eligible")
+        let textualSummary = app.staticTexts.matching(
+            NSPredicate(format: "label BEGINSWITH 'Smoothed weight moved'")
+        ).firstMatch
+        for _ in 0..<3 where !textualSummary.exists {
+            app.swipeUp()
+        }
+        XCTAssertTrue(textualSummary.exists)
+    }
+
+    func testTrendsShowsReasonedHold() {
+        let app = launch(arguments: [
+            "-ui-completed",
+            "-ui-trends-hold",
+            "-AppleInterfaceStyle",
+            "Dark"
+        ])
+
+        app.tabBars.buttons["Trends"].tap()
+        XCTAssertTrue(app.descendants(matching: .any)["trends-evidence"].waitForExistence(timeout: 4))
+        let eligibility = app.staticTexts["Target held"]
+        for _ in 0..<5 where !eligibility.isHittable {
+            app.swipeUp()
+        }
+        XCTAssertTrue(eligibility.isHittable)
+        XCTAssertTrue(app.staticTexts["No change"].exists)
+        XCTAssertTrue(app.staticTexts.matching(
+            NSPredicate(format: "label CONTAINS '14 complete days'")
+        ).firstMatch.exists)
+        captureTask7("trends-ineligible-hold")
+    }
+
+    func testTrendsEvidenceRemainsReachableAtAccessibilitySize() {
+        let app = launch(arguments: [
+            "-ui-completed",
+            "-ui-trends-hold",
+            "-UIPreferredContentSizeCategoryName",
+            "UICTContentSizeCategoryAccessibilityXXXL",
+            "-UIAccessibilityReduceMotionEnabled",
+            "YES"
+        ])
+
+        app.tabBars.buttons["Trends"].tap()
+        XCTAssertTrue(app.descendants(matching: .any)["trends-evidence"].waitForExistence(timeout: 4))
+        let eligibility = app.staticTexts["Target held"]
+        for _ in 0..<12 where !eligibility.isHittable {
+            app.swipeUp()
+        }
+        XCTAssertTrue(eligibility.isHittable)
+        XCTAssertTrue(app.staticTexts.matching(
+            NSPredicate(format: "label CONTAINS '14 complete days'")
+        ).firstMatch.exists)
+    }
+
+    func testTrendsEmptyStateDirectsTheNextAction() {
+        let app = launch(arguments: ["-ui-completed"])
+
+        app.tabBars.buttons["Trends"].tap()
+        XCTAssertTrue(app.descendants(matching: .any)["trends-empty"].waitForExistence(timeout: 4))
+        XCTAssertTrue(app.staticTexts["A pattern needs complete days."].exists)
     }
 
     private func launch(arguments: [String]) -> XCUIApplication {
@@ -258,6 +367,26 @@ final class FondUITests: XCTestCase {
                 .deletingLastPathComponent()
             let directory = repository
                 .appending(path: ".superpowers/sdd/task-6-screenshots", directoryHint: .isDirectory)
+            try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+            try XCUIScreen.main.screenshot().pngRepresentation.write(
+                to: directory.appending(path: "\(name).png")
+            )
+        } catch {
+            XCTFail("Could not write screenshot: \(error)", file: file, line: line)
+        }
+    }
+
+    private func captureTask7(
+        _ name: String,
+        file: StaticString = #filePath,
+        line: UInt = #line
+    ) {
+        do {
+            let repository = URL(fileURLWithPath: #filePath)
+                .deletingLastPathComponent()
+                .deletingLastPathComponent()
+            let directory = repository
+                .appending(path: ".superpowers/sdd/task-7-screenshots", directoryHint: .isDirectory)
             try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
             try XCUIScreen.main.screenshot().pngRepresentation.write(
                 to: directory.appending(path: "\(name).png")
