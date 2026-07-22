@@ -408,8 +408,10 @@ struct EditorialScaffold<Content: View, Action: View>: View {
             .padding(.bottom, 120)
         }
         .scrollDismissesKeyboard(.interactively)
+        .background(AppPalette.paper.ignoresSafeArea())
         .safeAreaInset(edge: .bottom) {
             action()
+                .frame(maxWidth: .infinity)
                 .padding(.horizontal, 24)
                 .padding(.top, 12)
                 .padding(.bottom, 10)

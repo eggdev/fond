@@ -6,7 +6,7 @@ struct RootView: View {
     var body: some View {
         if router.onboarding.step == .complete {
             MainTabView(
-                database: router.dependencies.database,
+                dependencies: router.dependencies,
                 fallbackTarget: router.onboarding.selectedTarget
             )
         } else {

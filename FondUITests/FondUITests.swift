@@ -168,7 +168,7 @@ final class FondUITests: XCTestCase {
         }
         captureTask6("history-complete")
         app.tabBars.buttons["Trends"].tap()
-        XCTAssertTrue(app.staticTexts["A pattern needs complete days."].waitForExistence(timeout: 3))
+        XCTAssertTrue(app.staticTexts["Let the pattern earn your trust."].waitForExistence(timeout: 3))
         captureTask6("trends-empty")
 
         app.terminate()
@@ -337,6 +337,183 @@ final class FondUITests: XCTestCase {
         ).firstMatch.exists)
     }
 
+    func testPhotoCandidateCorrectionConfirmationAndRecipeReuse() {
+        let app = launch(arguments: ["-ui-completed"])
+        openPhotoCapture(in: app)
+
+        XCTAssertTrue(app.descendants(matching: .any)["capture-meal-framing"].waitForExistence(timeout: 3))
+        captureTask10("01-meal-framing")
+        app.buttons["capture-camera"].tap()
+
+        XCTAssertTrue(app.staticTexts["Make the estimate yours."].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.descendants(matching: .any)["analysis-calorie-range"].exists)
+        XCTAssertTrue(app.descendants(matching: .any)["analysis-hidden-calorie-prompts"].exists)
+        XCTAssertEqual(app.textFields["analysis-item-name-0"].value as? String, "Chicken grain bowl")
+        XCTAssertTrue(app.staticTexts["low confidence"].exists)
+        captureTask10("02-meal-candidate")
+
+        let calories = app.textFields["analysis-item-calories-0"]
+        scrollToHittable(calories, in: app)
+        replaceNumericField(calories, deleting: 3, with: "680", in: app)
+        scrollToHittable(app.buttons["Save correction"], in: app)
+        app.buttons["Save correction"].tap()
+        XCTAssertTrue(app.staticTexts["Correction saved"].waitForExistence(timeout: 3))
+        captureTask10("03-meal-correction")
+
+        app.buttons["Confirm meal"].tap()
+        XCTAssertTrue(app.staticTexts["This meal is yours."].waitForExistence(timeout: 4))
+        XCTAssertFalse(app.staticTexts["430–620 kcal"].exists)
+        XCTAssertTrue(app.staticTexts["680 kcal"].exists)
+
+        for _ in 0..<4 {
+            app.swipeDown()
+        }
+        captureTask10("04-meal-confirmed")
+
+        let recipeName = app.textFields["recipe-name"]
+        scrollToHittable(recipeName, in: app)
+        recipeName.tap()
+        recipeName.typeText("Post-run bowl\n")
+        scrollToHittable(app.buttons["Save as recipe"], in: app)
+        app.buttons["Save as recipe"].tap()
+        XCTAssertTrue(app.staticTexts["Saved Post-run bowl"].waitForExistence(timeout: 3))
+        captureTask10("05-recipe-saved")
+
+        app.buttons["Done"].tap()
+        XCTAssertTrue(app.staticTexts["680 kcal"].waitForExistence(timeout: 4))
+        openPhotoCapture(in: app)
+        let useRecipe = app.buttons["Use Post-run bowl"]
+        scrollToHittable(useRecipe, in: app)
+        useRecipe.tap()
+        let loggedRecipeCalories = app.staticTexts.matching(NSPredicate(format: "label == '680 kcal'"))
+        XCTAssertTrue(loggedRecipeCalories.element(boundBy: 1).waitForExistence(timeout: 4))
+        captureTask10("06-recipe-used")
+    }
+
+    func testNutritionLabelServingMathStaysLocal() {
+        let app = launch(arguments: ["-ui-completed"])
+        openPhotoCapture(in: app)
+        app.buttons["Nutrition label"].tap()
+
+        XCTAssertTrue(app.descendants(matching: .any)["capture-label-framing"].waitForExistence(timeout: 3))
+        captureTask10("07-label-framing")
+        app.buttons["capture-camera"].tap()
+
+        XCTAssertTrue(app.staticTexts["Count what you ate."].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.descendants(matching: .any)["label-extracted-serving"].exists)
+        XCTAssertEqual(app.textFields["label-consumed-servings"].value as? String, "1")
+        captureTask10("08-label-candidate")
+
+        let servings = app.textFields["label-consumed-servings"]
+        scrollToHittable(servings, in: app)
+        replaceNumericField(servings, deleting: 1, with: "101", in: app)
+        scrollToHittable(app.buttons["Update servings"], in: app)
+        app.buttons["Update servings"].tap()
+        let servingsError = app.staticTexts["label-servings-error"]
+        XCTAssertTrue(servingsError.waitForExistence(timeout: 3))
+        XCTAssertEqual(servingsError.label, "Error: Enter a value from 0.01 to 100 servings.")
+
+        replaceNumericField(servings, deleting: 3, with: "2.5", in: app)
+
+        scrollToHittable(servings, in: app)
+        scrollToHittable(app.buttons["Update servings"], in: app)
+        app.buttons["Update servings"].tap()
+        XCTAssertTrue(app.staticTexts["400 kcal"].waitForExistence(timeout: 3))
+        captureTask10("09-label-servings")
+
+        app.buttons["Confirm label meal"].tap()
+        XCTAssertTrue(app.staticTexts["The label is counted."].waitForExistence(timeout: 4))
+        captureTask10("10-label-confirmed")
+
+        app.buttons["Done"].tap()
+        XCTAssertTrue(app.staticTexts["400 kcal"].waitForExistence(timeout: 4))
+    }
+
+    func testUnavailableAnalyzerPreservesPhotoAndOffersManualEntry() {
+        let app = launch(arguments: ["-ui-completed", "-ui-analysis-unavailable"])
+        openPhotoCapture(in: app)
+        app.buttons["capture-camera"].tap()
+        let enterManually = app.buttons["Enter manually"]
+        XCTAssertTrue(enterManually.waitForExistence(timeout: 5))
+        enterManually.tap()
+        XCTAssertTrue(app.staticTexts["Log what you know."].waitForExistence(timeout: 4))
+    }
+
+    func testOfflineCaptureRelaunchesWithDurableDraftAndManualRetry() {
+        var app = launch(arguments: ["-ui-completed", "-ui-analysis-offline"])
+        openPhotoCapture(in: app)
+        app.buttons["capture-camera"].tap()
+
+        XCTAssertTrue(app.staticTexts["The photo is safe offline."].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["Retry now"].exists)
+        captureTask10("11-offline-safe")
+        app.terminate()
+
+        app = XCUIApplication()
+        app.launchArguments = ["-ui-testing", "-ui-completed", "-ui-keep-state"]
+        app.launch()
+        XCTAssertTrue(app.staticTexts["The photo is safe offline."].waitForExistence(timeout: 5))
+        captureTask10("12-offline-relaunch")
+
+        app.buttons["Retry now"].tap()
+        XCTAssertTrue(app.staticTexts["Make the estimate yours."].waitForExistence(timeout: 5))
+        captureTask10("13-manual-retry")
+        XCTAssertEqual(app.textFields["analysis-item-name-0"].value as? String, "Chicken grain bowl")
+    }
+
+    func testCompletedCandidateRelaunchesForConfirmation() {
+        var app = launch(arguments: ["-ui-completed"])
+        openPhotoCapture(in: app)
+        app.buttons["capture-camera"].tap()
+        XCTAssertTrue(app.staticTexts["Make the estimate yours."].waitForExistence(timeout: 5))
+        XCTAssertEqual(app.textFields["analysis-item-name-0"].value as? String, "Chicken grain bowl")
+        app.terminate()
+
+        app = XCUIApplication()
+        app.launchArguments = ["-ui-testing", "-ui-completed", "-ui-keep-state"]
+        app.launch()
+
+        XCTAssertTrue(app.staticTexts["Make the estimate yours."].waitForExistence(timeout: 5))
+        XCTAssertEqual(app.textFields["analysis-item-name-0"].value as? String, "Chicken grain bowl")
+        captureTask10("14-completed-candidate-relaunch")
+    }
+
+    private func openPhotoCapture(in app: XCUIApplication) {
+        XCTAssertTrue(app.buttons["Analyze a photo"].waitForExistence(timeout: 4))
+        app.buttons["Analyze a photo"].tap()
+        let title = app.staticTexts["Start with the evidence."]
+        XCTAssertTrue(title.waitForExistence(timeout: 3))
+        XCTAssertTrue(title.isHittable)
+        XCTAssertTrue(app.buttons["capture-camera"].isHittable)
+    }
+
+    private func scrollToHittable(
+        _ element: XCUIElement,
+        in app: XCUIApplication,
+        file: StaticString = #filePath,
+        line: UInt = #line
+    ) {
+        for _ in 0..<8 where !element.isHittable {
+            app.swipeUp()
+        }
+        XCTAssertTrue(element.isHittable, file: file, line: line)
+    }
+
+    private func replaceNumericField(
+        _ field: XCUIElement,
+        deleting count: Int,
+        with value: String,
+        in app: XCUIApplication
+    ) {
+        field.tap()
+        let deleteKey = app.keys.matching(NSPredicate(format: "label == 'Delete'")).firstMatch
+        for _ in 0..<count {
+            deleteKey.tap()
+        }
+        field.typeText(value)
+        app.toolbars.buttons["Done"].tap()
+    }
+
     func testTrendsEmptyStateDirectsTheNextAction() {
         let app = launch(arguments: ["-ui-completed"])
 
@@ -412,6 +589,26 @@ final class FondUITests: XCTestCase {
                 .deletingLastPathComponent()
             let directory = repository
                 .appending(path: ".superpowers/sdd/task-7-screenshots", directoryHint: .isDirectory)
+            try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+            try XCUIScreen.main.screenshot().pngRepresentation.write(
+                to: directory.appending(path: "\(name).png")
+            )
+        } catch {
+            XCTFail("Could not write screenshot: \(error)", file: file, line: line)
+        }
+    }
+
+    private func captureTask10(
+        _ name: String,
+        file: StaticString = #filePath,
+        line: UInt = #line
+    ) {
+        do {
+            let repository = URL(fileURLWithPath: #filePath)
+                .deletingLastPathComponent()
+                .deletingLastPathComponent()
+            let directory = repository
+                .appending(path: ".superpowers/sdd/task-10-screenshots", directoryHint: .isDirectory)
             try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
             try XCUIScreen.main.screenshot().pngRepresentation.write(
                 to: directory.appending(path: "\(name).png")

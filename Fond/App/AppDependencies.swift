@@ -2,6 +2,12 @@ import Foundation
 import GRDB
 import Observation
 
+
+enum CaptureSource: Equatable, Sendable {
+    case system
+    case deterministic
+}
+
 @MainActor
 @Observable
 final class AppDependencies {
@@ -9,17 +15,26 @@ final class AppDependencies {
     let healthClient: any HealthDataClient
     let healthSync: HealthSyncService
     let onboardingHealthSync: any OnboardingHealthSyncing
+    let analyzer: any MealAnalyzing
+    let mealImageDirectory: URL
+    let captureSource: CaptureSource
 
     init(
         database: AppDatabase,
         healthClient: any HealthDataClient,
         healthSync: HealthSyncService,
-        onboardingHealthSync: (any OnboardingHealthSyncing)? = nil
+        onboardingHealthSync: (any OnboardingHealthSyncing)? = nil,
+        analyzer: any MealAnalyzing,
+        mealImageDirectory: URL,
+        captureSource: CaptureSource = .system
     ) {
         self.database = database
         self.healthClient = healthClient
         self.healthSync = healthSync
         self.onboardingHealthSync = onboardingHealthSync ?? healthSync
+        self.analyzer = analyzer
+        self.mealImageDirectory = mealImageDirectory
+        self.captureSource = captureSource
     }
 
     static func live() throws -> AppDependencies {
@@ -33,26 +48,53 @@ final class AppDependencies {
             store: HealthStore(database: database),
             aggregator: aggregator
         )
-        return AppDependencies(database: database, healthClient: client, healthSync: sync)
+        let analyzer = makeAnalyzer(
+            baseURLString: Bundle.main.object(forInfoDictionaryKey: "ANALYZER_BASE_URL") as? String
+        )
+        return AppDependencies(
+            database: database,
+            healthClient: client,
+            healthSync: sync,
+            analyzer: analyzer,
+            mealImageDirectory: try makeMealImageDirectory()
+        )
+    }
+
+    static func makeAnalyzer(baseURLString: String?) -> any MealAnalyzing {
+        guard let value = baseURLString,
+              !value.isEmpty,
+              let baseURL = URL(string: value),
+              let scheme = baseURL.scheme,
+              ["http", "https"].contains(scheme),
+              baseURL.host != nil else {
+            return UnavailableMealAnalyzer()
+        }
+        return AnalyzerClient(appAttestClient: AppAttestClient(baseURL: baseURL))
     }
 
     static func uiTest(arguments: [String] = ProcessInfo.processInfo.arguments) throws -> AppDependencies {
         let database = try AppDatabase.live()
         let settings = SettingsStore(database: database)
+        let imageDirectory = try makeMealImageDirectory()
         let shouldReset = arguments.contains("-ui-reset") && !arguments.contains("-ui-keep-state")
         if shouldReset {
             try settings.removeValue(for: OnboardingViewModel.stateKey)
             try settings.removeValue(for: OnboardingViewModel.goalsKey)
+            try settings.removeValue(for: UITestMealAnalyzer.offlineFailureKey)
             try database.writer.write { db in
                 try db.execute(sql: "DELETE FROM pendingAnalyses")
                 try db.execute(sql: "DELETE FROM mealItems")
                 try db.execute(sql: "DELETE FROM meals")
+                try db.execute(sql: "DELETE FROM recipeItems")
+                try db.execute(sql: "DELETE FROM recipes")
                 try db.execute(sql: "DELETE FROM dayCompleteness")
                 try db.execute(sql: "DELETE FROM dailyTargets")
                 try db.execute(sql: "DELETE FROM calibrationDecisions")
                 try db.execute(sql: "DELETE FROM healthObservations")
                 try db.execute(sql: "DELETE FROM healthSyncAnchors")
             }
+            try? FileManager.default.removeItem(at: imageDirectory)
+            try FileManager.default.createDirectory(at: imageDirectory, withIntermediateDirectories: true)
         }
 
         if arguments.contains("-ui-completed") {
@@ -129,11 +171,18 @@ final class AppDependencies {
         } else {
             onboardingSync = UITestOnboardingHealthSync(error: .authorizationDenied)
         }
+        let analyzer: any MealAnalyzing = arguments.contains("-ui-analysis-unavailable")
+            ? UnavailableMealAnalyzer()
+            : UITestMealAnalyzer(arguments: arguments, settings: settings)
+
         return AppDependencies(
             database: database,
             healthClient: client,
             healthSync: sync,
-            onboardingHealthSync: onboardingSync
+            onboardingHealthSync: onboardingSync,
+            analyzer: analyzer,
+            mealImageDirectory: imageDirectory,
+            captureSource: .deterministic
         )
     }
 
@@ -278,8 +327,94 @@ final class AppDependencies {
         ))
     }
 
+    private static func makeMealImageDirectory() throws -> URL {
+        let support = try FileManager.default.url(
+            for: .applicationSupportDirectory,
+            in: .userDomainMask,
+            appropriateFor: nil,
+            create: true
+        )
+        let directory = support
+            .appending(path: "Fond", directoryHint: .isDirectory)
+            .appending(path: "MealImages", directoryHint: .isDirectory)
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        return directory
+    }
+
     func refreshHealthInForeground() async throws -> HealthSyncSnapshot {
         try await healthSync.refresh()
+    }
+}
+
+private actor UITestMealAnalyzer: MealAnalyzing {
+    static let offlineFailureKey = "ui.analysis.offline.failed"
+
+    private let arguments: Set<String>
+    private let settings: SettingsStore
+
+    init(arguments: [String], settings: SettingsStore) {
+        self.arguments = Set(arguments)
+        self.settings = settings
+    }
+
+    func analyze(
+        requestID: UUID,
+        mode: MealCaptureMode,
+        imageData: Data,
+        hints: String?
+    ) async throws -> AnalyzerResult {
+        if arguments.contains("-ui-analysis-offline") {
+            let hasFailed = try settings.value(for: Self.offlineFailureKey, as: Bool.self) ?? false
+            if !hasFailed {
+                try settings.set(true, for: Self.offlineFailureKey)
+                throw AnalyzerClientError.network(code: .notConnectedToInternet)
+            }
+        }
+        if mode == .nutritionLabel {
+            return AnalyzerResult(
+                schemaVersion: 1,
+                model: "gpt-4.1-mini",
+                items: [],
+                nutritionLabel: NutritionLabelAnalysis(
+                    servingSizeAmount: 30,
+                    servingSizeUnit: "g",
+                    servingsPerContainer: 4,
+                    caloriesPerServing: 160,
+                    proteinGramsPerServing: 5,
+                    carbohydrateGramsPerServing: 24,
+                    fatGramsPerServing: 6,
+                    confidence: .high
+                ),
+                calorieRange: CalorieRange(lower: 160, upper: 160),
+                clarificationPrompts: []
+            )
+        }
+        return AnalyzerResult(
+            schemaVersion: 1,
+            model: "gpt-4.1-mini",
+            items: [AnalyzerMealItem(
+                name: "Chicken grain bowl",
+                amount: 1,
+                unit: "bowl",
+                calories: 510,
+                proteinGrams: 36,
+                carbohydrateGrams: 58,
+                fatGrams: 16,
+                confidence: .low
+            )],
+            nutritionLabel: nil,
+            calorieRange: CalorieRange(lower: 430, upper: 620),
+            clarificationPrompts: [
+                AnalyzerClarificationPrompt(
+                    code: .oil,
+                    question: "Was oil or butter used in cooking?"
+                ),
+                AnalyzerClarificationPrompt(
+                    code: .sauce,
+                    question: "Was there a sauce that is hard to see?"
+                ),
+            ]
+        )
     }
 }
 

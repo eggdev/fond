@@ -4,7 +4,7 @@ import XCTest
 @testable import Fond
 
 final class AppDatabaseTests: XCTestCase {
-    private let expectedMigrationCount = 2
+    private let expectedMigrationCount = 3
 
     func testMigratorCreatesCurrentSchemaAndCanRunTwice() throws {
         let queue = try DatabaseQueue()
@@ -29,6 +29,8 @@ final class AppDatabaseTests: XCTestCase {
                 "dailyTargets",
                 "calibrationDecisions",
                 "pendingAnalyses",
+                "recipes",
+                "recipeItems",
             ]).isSubset(of: tableNames)
         )
 
@@ -59,8 +61,20 @@ final class AppDatabaseTests: XCTestCase {
                 arguments: [UUID().uuidString, mealID, 0, "Toast", 1, "serving", 120, "high"]
             )
             try db.execute(
-                sql: "INSERT INTO pendingAnalyses (requestId, mealId) VALUES (?, ?)",
-                arguments: [UUID().uuidString, mealID]
+                sql: """
+                INSERT INTO pendingAnalyses (
+                    requestId, mealId, imageRelativePath, mode, createdAt, updatedAt, status
+                ) VALUES (?, ?, ?, ?, ?, ?, ?)
+                """,
+                arguments: [
+                    UUID().uuidString,
+                    mealID,
+                    "meal.jpg",
+                    "meal",
+                    Date(timeIntervalSince1970: 1_700_000_000),
+                    Date(timeIntervalSince1970: 1_700_000_000),
+                    "pending",
+                ]
             )
 
             try db.execute(sql: "DELETE FROM meals WHERE id = ?", arguments: [mealID])

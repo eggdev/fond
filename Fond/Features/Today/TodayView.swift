@@ -3,6 +3,7 @@ import SwiftUI
 struct TodayView: View {
     @Bindable var model: TodayViewModel
     let addMeal: () -> Void
+    let capturePhoto: () -> Void
     let editMeal: (Meal) -> Void
 
     @ScaledMetric(relativeTo: .largeTitle) private var remainingSize = 68
@@ -22,6 +23,7 @@ struct TodayView: View {
                 .padding(.horizontal, 24)
                 .padding(.top, 22)
                 .padding(.bottom, 36)
+                .safeAreaPadding(.bottom, 56)
             }
             .refreshable { await model.refresh() }
         }
@@ -31,7 +33,12 @@ struct TodayView: View {
         .toolbarBackground(AppPalette.paper, for: .navigationBar)
         .toolbarColorScheme(.light, for: .navigationBar)
         .toolbar {
-            ToolbarItem(placement: .primaryAction) {
+            ToolbarItemGroup(placement: .primaryAction) {
+                Button(action: capturePhoto) {
+                    Label("Analyze a photo", systemImage: "camera.fill")
+                }
+                .accessibilityHint("Opens meal and nutrition label photo capture")
+                .accessibilityIdentifier("capture-photo-meal")
                 Button(action: addMeal) {
                     Label("Log a meal", systemImage: "plus.circle.fill")
                 }

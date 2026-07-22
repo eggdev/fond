@@ -1,0 +1,297 @@
+import Foundation
+import UIKit
+import XCTest
+@testable import Fond
+
+@MainActor
+final class AnalysisViewModelTests: XCTestCase {
+    func testCandidateIsUntrustedAndHighlightsLowConfidenceAndPrompts() async throws {
+        let fixture = try AnalysisFixture(result: mealCandidate(confidence: .low))
+        let requestID = try await fixture.enqueue(mode: .meal)
+        let model = fixture.model()
+
+        await model.load(requestID: requestID)
+
+        XCTAssertEqual(model.phase, .awaitingConfirmation)
+        XCTAssertEqual(model.meal?.state, .awaitingConfirmation)
+        XCTAssertEqual(model.lowConfidenceItemIDs, Set(model.meal?.items.map(\.id) ?? []))
+        XCTAssertEqual(model.clarificationPrompts.map(\.question), [
+            "Was oil or butter used in cooking?",
+            "Was there a sauce that is hard to see?",
+        ])
+        XCTAssertEqual(model.totalRange, CalorieRange(lower: 430, upper: 620))
+    }
+
+    func testCorrectionPersistsAndReanalysisCannotOverwriteIt() async throws {
+        let fixture = try AnalysisFixture(result: mealCandidate(calories: 500))
+        let requestID = try await fixture.enqueue(mode: .meal)
+        let model = fixture.model()
+        await model.load(requestID: requestID)
+        var corrected = try XCTUnwrap(model.meal?.items.first)
+        corrected.name = "Chicken bowl with avocado"
+        corrected.amount = 1.5
+        corrected.calories = 680
+        corrected.proteinGrams = 42
+
+        try await model.updateItem(corrected)
+
+        let relaunched = fixture.model()
+        await relaunched.load(requestID: requestID)
+        XCTAssertEqual(relaunched.meal?.items.first, corrected)
+
+        await fixture.queue.process(requestID: requestID)
+        let afterDuplicateResult = fixture.model()
+        await afterDuplicateResult.load(requestID: requestID)
+        XCTAssertEqual(afterDuplicateResult.meal?.items.first, corrected)
+
+        try await afterDuplicateResult.confirm()
+        let confirmed = try XCTUnwrap(fixture.mealStore.fetchMeal(id: fixture.mealID))
+        XCTAssertEqual(confirmed.state, .confirmed)
+        XCTAssertEqual(confirmed.items.first, corrected)
+        XCTAssertNotNil(confirmed.confirmedAt)
+        XCTAssertEqual(confirmed.calorieRange, CalorieRange(lower: 680, upper: 680))
+
+    }
+
+    func testNutritionLabelUsesLocalServingMultiplication() async throws {
+        let fixture = try AnalysisFixture(result: labelCandidate())
+        let requestID = try await fixture.enqueue(mode: .nutritionLabel)
+        let model = fixture.model()
+        await model.load(requestID: requestID)
+
+        XCTAssertEqual(model.nutritionLabel?.servingSizeAmount, 30)
+        XCTAssertEqual(model.nutritionLabel?.servingSizeUnit, "g")
+        XCTAssertEqual(model.nutritionLabel?.servingsPerContainer, 4)
+        try model.setConsumedServings(2.5)
+        XCTAssertEqual(model.labelTotals?.calories, 400)
+        XCTAssertEqual(model.labelTotals?.proteinGrams, 12.5)
+        XCTAssertEqual(model.labelTotals?.carbohydrateGrams, 60)
+        XCTAssertEqual(model.labelTotals?.fatGrams, 15)
+
+        try await model.confirm()
+
+        let meal = try XCTUnwrap(fixture.mealStore.fetchMeal(id: fixture.mealID))
+        let item = try XCTUnwrap(meal.items.first)
+        XCTAssertEqual(item.amount, 75)
+        XCTAssertEqual(item.unit, "g")
+        XCTAssertEqual(item.calories, 400)
+        XCTAssertEqual(item.proteinGrams, 12.5)
+        XCTAssertEqual(meal.state, .confirmed)
+    }
+
+    func testNutritionLabelRejectsUnreasonableOrNonFiniteServingTotals() async throws {
+        let fixture = try AnalysisFixture(result: labelCandidate())
+        let requestID = try await fixture.enqueue(mode: .nutritionLabel)
+        let model = fixture.model()
+        await model.load(requestID: requestID)
+
+        XCTAssertNoThrow(try model.setConsumedServings(100))
+        XCTAssertThrowsError(try model.setConsumedServings(100.01))
+        XCTAssertThrowsError(try model.setConsumedServings(.infinity))
+
+        let overflowing = NutritionLabelAnalysis(
+            servingSizeAmount: 1,
+            servingSizeUnit: "serving",
+            servingsPerContainer: nil,
+            caloriesPerServing: Double.greatestFiniteMagnitude,
+            proteinGramsPerServing: nil,
+            carbohydrateGramsPerServing: nil,
+            fatGramsPerServing: nil,
+            confidence: .low
+        )
+        XCTAssertThrowsError(try overflowing.totals(consumedServings: 100))
+    }
+
+    func testUnavailableAnalyzerPreservesDraftAndExplainsConfigurationFailure() async throws {
+        let fixture = try AnalysisFixture(steps: [
+            .failure(.configurationUnavailable),
+        ])
+        let requestID = try await fixture.enqueue(mode: .meal)
+        let model = fixture.model()
+
+        await model.load(requestID: requestID)
+
+        XCTAssertEqual(model.phase, .manualRetryRequired)
+        XCTAssertEqual(
+            model.errorMessage,
+            "Photo analysis isn’t configured in this build. You can keep this photo and enter the meal manually."
+        )
+        XCTAssertFalse(model.isOffline)
+        XCTAssertTrue(FileManager.default.fileExists(atPath: fixture.imageURL.path))
+    }
+
+    func testConfirmedCorrectionsCanBeSavedAsOrderedRecipe() async throws {
+        let fixture = try AnalysisFixture(result: mealCandidate(calories: 510))
+        let requestID = try await fixture.enqueue(mode: .meal)
+        let model = fixture.model()
+        await model.load(requestID: requestID)
+        try await model.confirm()
+
+        let recipe = try await model.saveRecipe(named: "Post-run bowl")
+
+        XCTAssertEqual(recipe.name, "Post-run bowl")
+        XCTAssertEqual(recipe.items.map(\.name), ["Chicken grain bowl"])
+        XCTAssertEqual(recipe.items.map(\.calories), [510])
+        XCTAssertEqual(try fixture.recipeStore.fetch(id: recipe.id), recipe)
+    }
+
+    func testOfflineFailureRemainsAvailableAcrossRelaunchAndCanRetry() async throws {
+        let fixture = try AnalysisFixture(steps: [
+            .failure(AnalyzerClientError.network(code: .notConnectedToInternet)),
+            .success(mealCandidate()),
+        ])
+        let requestID = try await fixture.enqueue(mode: .meal)
+        let offline = fixture.model()
+        await offline.load(requestID: requestID)
+
+        XCTAssertEqual(offline.phase, .waitingForRetry)
+        XCTAssertTrue(offline.isOffline)
+        XCTAssertNotNil(offline.meal)
+        XCTAssertTrue(FileManager.default.fileExists(atPath: fixture.imageURL.path))
+
+        let relaunched = fixture.model()
+        await relaunched.load(requestID: requestID)
+        await relaunched.retryNow()
+
+        XCTAssertEqual(relaunched.phase, .awaitingConfirmation)
+        XCTAssertEqual(relaunched.meal?.state, .awaitingConfirmation)
+    }
+
+    func testUIImageSubmissionWritesThenAnalyzesDeterministicCapture() async throws {
+        let fixture = try AnalysisFixture(result: mealCandidate())
+        let model = fixture.model()
+        let renderer = UIGraphicsImageRenderer(size: CGSize(width: 320, height: 240))
+        let image = renderer.image { context in
+            UIColor.brown.setFill()
+            context.fill(CGRect(x: 0, y: 0, width: 320, height: 240))
+        }
+
+        await model.submit(image: image, mode: .meal, hints: nil)
+
+        XCTAssertEqual(model.phase, .awaitingConfirmation)
+        XCTAssertEqual(model.meal?.state, .awaitingConfirmation)
+    }
+}
+
+private struct AnalysisFixture {
+    let database: AppDatabase
+    let mealStore: MealStore
+    let recipeStore: RecipeStore
+    let analyzer: AnalysisModelAnalyzer
+    let queue: PendingAnalysisQueue
+    let directory: URL
+    let mealID: UUID
+    let imageURL: URL
+
+    init(result: AnalyzerResult) throws {
+        try self.init(steps: [.success(result)])
+    }
+
+    init(steps: [AnalysisModelAnalyzer.Step]) throws {
+        database = try AppDatabase.inMemory()
+        mealStore = MealStore(database: database)
+        recipeStore = RecipeStore(database: database)
+        analyzer = AnalysisModelAnalyzer(steps: steps)
+        directory = FileManager.default.temporaryDirectory
+            .appending(path: UUID().uuidString, directoryHint: .isDirectory)
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        mealID = UUID()
+        imageURL = directory.appending(path: "\(mealID.uuidString.lowercased()).jpg")
+        try Data([0xff, 0xd8, 0xff, 0xd9]).write(to: imageURL, options: .atomic)
+        queue = PendingAnalysisQueue(
+            database: database,
+            analyzer: analyzer,
+            imageDirectory: directory,
+            fixedNow: Date(timeIntervalSince1970: 1_700_000_000)
+        )
+    }
+
+    func enqueue(mode: MealCaptureMode) async throws -> UUID {
+        try await queue.enqueue(
+            mealID: mealID,
+            imageURL: imageURL,
+            mode: mode,
+            hints: nil
+        )
+    }
+
+    @MainActor
+    func model() -> AnalysisViewModel {
+        AnalysisViewModel(
+            queue: queue,
+            mealStore: mealStore,
+            recipeStore: recipeStore,
+            fixedNow: Date(timeIntervalSince1970: 1_700_000_100)
+        )
+    }
+}
+
+private actor AnalysisModelAnalyzer: MealAnalyzing {
+    enum Step: Sendable {
+        case success(AnalyzerResult)
+        case failure(AnalyzerClientError)
+    }
+
+    private var steps: [Step]
+
+    init(steps: [Step]) { self.steps = steps }
+
+    func analyze(
+        requestID: UUID,
+        mode: MealCaptureMode,
+        imageData: Data,
+        hints: String?
+    ) async throws -> AnalyzerResult {
+        guard !steps.isEmpty else { throw AnalyzerClientError.invalidResponse }
+        switch steps.removeFirst() {
+        case .success(let result): return result
+        case .failure(let error): throw error
+        }
+    }
+}
+
+private func mealCandidate(
+    calories: Double = 500,
+    confidence: EstimateConfidence = .medium
+) -> AnalyzerResult {
+    AnalyzerResult(
+        schemaVersion: 1,
+        model: "gpt-4.1-mini",
+        items: [AnalyzerMealItem(
+            name: "Chicken grain bowl",
+            amount: 1,
+            unit: "bowl",
+            calories: calories,
+            proteinGrams: 36,
+            carbohydrateGrams: 58,
+            fatGrams: 16,
+            confidence: confidence
+        )],
+        nutritionLabel: nil,
+        calorieRange: CalorieRange(lower: 430, upper: 620),
+        clarificationPrompts: [
+            AnalyzerClarificationPrompt(code: .oil, question: "Was oil or butter used in cooking?"),
+            AnalyzerClarificationPrompt(code: .sauce, question: "Was there a sauce that is hard to see?"),
+        ]
+    )
+}
+
+private func labelCandidate() -> AnalyzerResult {
+    AnalyzerResult(
+        schemaVersion: 1,
+        model: "gpt-4.1-mini",
+        items: [],
+        nutritionLabel: NutritionLabelAnalysis(
+            servingSizeAmount: 30,
+            servingSizeUnit: "g",
+            servingsPerContainer: 4,
+            caloriesPerServing: 160,
+            proteinGramsPerServing: 5,
+            carbohydrateGramsPerServing: 24,
+            fatGramsPerServing: 6,
+            confidence: .high
+        ),
+        calorieRange: CalorieRange(lower: 160, upper: 160),
+        clarificationPrompts: []
+    )
+}
