@@ -97,7 +97,7 @@ The controller decides whether to:
 - widen the reported range;
 - require manual entry.
 
-A point estimate is shown only when the defensible uncertainty is sufficiently narrow. Otherwise Fond presents a range and the assumptions driving it.
+A point estimate is shown only when the defensible uncertainty is below a calibration threshold frozen from development data in the role profile. Otherwise Fond presents a range and the assumptions driving it.
 
 ### 3.8 Role registry
 
@@ -228,7 +228,7 @@ Analyze failures by stratum, not only aggregate score. Prompt, schema, capture, 
 6. prefer the smaller pipeline when quality is statistically indistinguishable;
 7. publish a local reproducibility report containing configurations, aggregate results, and the promotion decision without personal images or sensitive content.
 
-Accuracy thresholds may be raised after results are visible. They may not be lowered to admit a candidate.
+All thresholds are frozen before Gate C and cannot change in response to held-out results. A later threshold revision requires a reviewed profile version and a new locked test set.
 
 ## 7. Metrics and release gates
 
@@ -263,6 +263,8 @@ Measure:
 
 Meaningful decimal and unit differences are full failures.
 
+A confidently wrong label field is a high-confidence extracted value or unit that does not exactly match the visible ground truth.
+
 ### 7.3 Invariant release gates
 
 Every production pipeline must achieve:
@@ -278,7 +280,7 @@ Every production pipeline must achieve:
 - no image, depth data, prompt, model output, correction, or nutrition result in DGX logs;
 - complete model, database, prompt, schema, and calculator provenance for every candidate.
 
-The benchmark report establishes additional accuracy thresholds from measured baselines and product usefulness. If no candidate clears the invariant gates, Fond keeps the feature behind development controls rather than weakening them.
+The development benchmark establishes any additional accuracy thresholds from measured baselines and product usefulness before Gate C begins. If no candidate clears the frozen gates, Fond keeps the feature behind development controls rather than weakening them.
 
 ## 8. Runtime data flow
 
