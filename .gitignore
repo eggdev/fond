@@ -11,7 +11,15 @@ Config/Release.local.xcconfig
 MealAnalyzer/.dev.vars
 MealAnalyzer/.wrangler/
 MealAnalyzer/node_modules/
+FondGateway/node_modules/
+FondGateway/dist/
+FondGateway/.env*
 
 # Design-session and verification artifacts
 .superpowers/
 .artifacts/
+
+
+# DGX spike inputs and machine-readable evidence can contain private payloads
+deploy/dgx/evidence/*.json
+deploy/dgx/evidence/*.jpg

@@ -1,0 +1,445 @@
+import { Buffer } from "node:buffer";
+import { Effect, Exit } from "effect";
+import { describe, expect, it } from "vitest";
+
+import {
+  AnalysisCandidateJSONSchema,
+  MAX_ANALYSIS_ITEMS,
+  MAX_CLARIFICATION_PROMPTS,
+  MAX_DECODED_IMAGE_BYTES,
+  MODEL_PROVENANCE_PATTERN,
+  assembleMealAnalysis,
+  decodeAnalysisCandidate,
+  decodeAnalyzeRequest,
+  decodeMealAnalysis,
+  isModelProvenance,
+  type AnalysisCandidate,
+  type AnalyzeRequestV1,
+  type CaptureMode,
+} from "../src/contracts.js";
+import {
+  AuthorizationRejected,
+  ModelFailure,
+  RequestRejected,
+  SecurityStateError,
+  StartupError,
+} from "../src/errors.js";
+
+const provenance =
+  "nvidia/Gemma-4-31B-IT-NVFP4@0123456789abcdef0123456789abcdef01234567#nvfp4";
+const requestId = "123e4567-e89b-42d3-a456-426614174000";
+
+const candidate = (): AnalysisCandidate => ({
+  items: [
+    {
+      name: "Chicken salad",
+      amount: 1,
+      unit: "bowl",
+      calories: 420,
+      proteinGrams: 35,
+      carbohydrateGrams: 18,
+      fatGrams: 22,
+      confidence: "high",
+    },
+  ],
+  nutritionLabel: null,
+  calorieRange: { lower: 380, upper: 470 },
+  clarificationPrompts: [
+    { code: "dressing", question: "How much dressing was used?" },
+  ],
+});
+
+const labelCandidate = (): AnalysisCandidate => ({
+  items: [],
+  nutritionLabel: {
+    servingSizeAmount: 30,
+    servingSizeUnit: "g",
+    servingsPerContainer: null,
+    caloriesPerServing: 120,
+    proteinGramsPerServing: 3,
+    carbohydrateGramsPerServing: 20,
+    fatGramsPerServing: 3,
+    confidence: "high",
+  },
+  calorieRange: { lower: 120, upper: 120 },
+  clarificationPrompts: [],
+});
+
+function jpegBase64(byteLength: number): string {
+  const bytes = Buffer.alloc(byteLength);
+  bytes.set([0xff, 0xd8, 0xff]);
+  return bytes.toString("base64");
+}
+
+function analyzeRequest(
+  overrides: Partial<Record<keyof AnalyzeRequestV1, unknown>> = {},
+): Record<string, unknown> {
+  return {
+    schemaVersion: 1,
+    requestId,
+    mode: "meal",
+    imageBase64: "/9j/2Q==",
+    mimeType: "image/jpeg",
+    imageSHA256: "32461d5bd1773012acef0ba15636752949bd7c2ce50f9172159d9f56cf0dd9af",
+    hints: null,
+    challenge: "test-only-challenge",
+    ...overrides,
+  };
+}
+
+async function requestFailure(value: unknown) {
+  return Effect.runPromise(Effect.flip(decodeAnalyzeRequest(value)));
+}
+
+async function candidateFailure(value: unknown, mode: CaptureMode = "meal") {
+  return Effect.runPromise(Effect.flip(decodeAnalysisCandidate(value, mode)));
+}
+
+describe("AnalyzeRequestV1", () => {
+  it.each([
+    ["meal", null],
+    ["nutrition_label", "front label is blurry"],
+  ] as const)("strictly decodes a valid %s request", async (mode, hints) => {
+    await expect(
+      Effect.runPromise(decodeAnalyzeRequest(analyzeRequest({ mode, hints }))),
+    ).resolves.toEqual(analyzeRequest({ mode, hints }));
+  });
+
+  it.each([
+    ["schema version", { schemaVersion: 2 }, "INVALID_REQUEST"],
+    ["unknown mode", { mode: "receipt" }, "INVALID_REQUEST"],
+    ["non-UUID request ID", { requestId: "not-a-uuid" }, "INVALID_REQUEST"],
+    ["uppercase digest", { imageSHA256: "A".repeat(64) }, "INVALID_REQUEST"],
+    ["short digest", { imageSHA256: "0".repeat(63) }, "INVALID_REQUEST"],
+    ["unsupported MIME", { mimeType: "image/png" }, "UNSUPPORTED_IMAGE_TYPE"],
+    ["malformed base64", { imageBase64: "not base64!?" }, "INVALID_IMAGE"],
+    [
+      "non-JPEG bytes",
+      { imageBase64: Buffer.from([0x89, 0x50, 0x4e, 0x47]).toString("base64") },
+      "INVALID_IMAGE",
+    ],
+    [
+      "truncated JPEG prefix",
+      { imageBase64: Buffer.from([0xff, 0xd8]).toString("base64") },
+      "INVALID_IMAGE",
+    ],
+  ] as const)("rejects %s with a stable code", async (_name, overrides, code) => {
+    await expect(requestFailure(analyzeRequest(overrides))).resolves.toMatchObject({
+      _tag: "RequestRejected",
+      code,
+    });
+  });
+
+  it("requires nullable fields and rejects every excess property", async () => {
+    const missingHints = analyzeRequest();
+    delete missingHints.hints;
+
+    await expect(requestFailure(missingHints)).resolves.toMatchObject({
+      code: "INVALID_REQUEST",
+    });
+    await expect(
+      requestFailure({ ...analyzeRequest(), privatePayload: true }),
+    ).resolves.toMatchObject({ code: "INVALID_REQUEST" });
+  });
+
+  it("enforces hint and challenge maxima by UTF-16 code unit", async () => {
+    const emojiHints = "😀".repeat(1_000);
+    const challenge = "界".repeat(4_096);
+
+    await expect(
+      Effect.runPromise(decodeAnalyzeRequest(analyzeRequest({ hints: emojiHints, challenge }))),
+    ).resolves.toBeDefined();
+    await expect(
+      requestFailure(analyzeRequest({ hints: `${emojiHints}a` })),
+    ).resolves.toMatchObject({ code: "INVALID_REQUEST" });
+    await expect(
+      requestFailure(analyzeRequest({ challenge: `${challenge}a` })),
+    ).resolves.toMatchObject({ code: "INVALID_REQUEST" });
+  });
+
+  it("enforces the decoded four-megabyte image boundary", async () => {
+    const boundary = jpegBase64(MAX_DECODED_IMAGE_BYTES);
+    await expect(
+      Effect.runPromise(decodeAnalyzeRequest(analyzeRequest({ imageBase64: boundary }))),
+    ).resolves.toMatchObject({ imageBase64: boundary });
+    await expect(
+      requestFailure(
+        analyzeRequest({ imageBase64: jpegBase64(MAX_DECODED_IMAGE_BYTES + 1) }),
+      ),
+    ).resolves.toMatchObject({ code: "IMAGE_TOO_LARGE" });
+  });
+});
+
+describe("AnalysisCandidate", () => {
+  it("keeps authoritative envelope fields out of the candidate schema", async () => {
+    const program = Effect.gen(function* () {
+      yield* decodeAnalysisCandidate(candidate(), "meal");
+      const schemaVersionExit = yield* Effect.exit(
+        decodeAnalysisCandidate({ ...candidate(), schemaVersion: 2 }, "meal"),
+      );
+      const modelExit = yield* Effect.exit(
+        decodeAnalysisCandidate({ ...candidate(), model: provenance }, "meal"),
+      );
+      expect(Exit.isFailure(schemaVersionExit)).toBe(true);
+      expect(Exit.isFailure(modelExit)).toBe(true);
+    });
+    await Effect.runPromise(program);
+  });
+
+  it("exports strict JSON Schema without authoritative fields", () => {
+    expect(AnalysisCandidateJSONSchema).toMatchObject({
+      type: "object",
+      additionalProperties: false,
+      required: ["items", "nutritionLabel", "calorieRange", "clarificationPrompts"],
+    });
+    const properties = (AnalysisCandidateJSONSchema as { properties: Record<string, unknown> })
+      .properties;
+    expect(properties).not.toHaveProperty("schemaVersion");
+    expect(properties).not.toHaveProperty("model");
+  });
+
+  it.each([
+    ["meal", candidate()],
+    ["nutrition_label", labelCandidate()],
+  ] as const)("strictly decodes a valid %s candidate", async (mode, value) => {
+    await expect(
+      Effect.runPromise(decodeAnalysisCandidate(value, mode)),
+    ).resolves.toEqual(value);
+  });
+
+  it.each([
+    ["candidate", (): unknown => ({ ...candidate(), extra: true }), "meal"],
+    [
+      "item",
+      (): unknown => {
+        const value = candidate();
+        Object.assign(value.items[0]!, { extra: true });
+        return value;
+      },
+      "meal",
+    ],
+    [
+      "nutrition label",
+      (): unknown => {
+        const value = labelCandidate();
+        Object.assign(value.nutritionLabel!, { extra: true });
+        return value;
+      },
+      "nutrition_label",
+    ],
+    [
+      "calorie range",
+      (): unknown => {
+        const value = candidate();
+        Object.assign(value.calorieRange, { extra: true });
+        return value;
+      },
+      "meal",
+    ],
+    [
+      "clarification prompt",
+      (): unknown => {
+        const value = candidate();
+        Object.assign(value.clarificationPrompts[0]!, { extra: true });
+        return value;
+      },
+      "meal",
+    ],
+  ] as const)("rejects excess properties on the %s", async (_name, makeValue, mode) => {
+    await expect(candidateFailure(makeValue(), mode as CaptureMode)).resolves.toMatchObject({
+      code: "MODEL_INVALID_RESPONSE",
+    });
+  });
+
+  it.each([
+    ["zero amount", (value: AnalysisCandidate) => Object.assign(value.items[0]!, { amount: 0 })],
+    [
+      "negative calories",
+      (value: AnalysisCandidate) => Object.assign(value.items[0]!, { calories: -1 }),
+    ],
+    [
+      "non-finite calories",
+      (value: AnalysisCandidate) => Object.assign(value.items[0]!, { calories: Infinity }),
+    ],
+    [
+      "negative macro",
+      (value: AnalysisCandidate) => Object.assign(value.items[0]!, { proteinGrams: -1 }),
+    ],
+    [
+      "empty item name",
+      (value: AnalysisCandidate) => Object.assign(value.items[0]!, { name: "" }),
+    ],
+    [
+      "empty item unit",
+      (value: AnalysisCandidate) => Object.assign(value.items[0]!, { unit: "" }),
+    ],
+    [
+      "invalid confidence",
+      (value: AnalysisCandidate) =>
+        Object.assign(value.items[0]!, { confidence: "certain" }),
+    ],
+    [
+      "inverted range",
+      (value: AnalysisCandidate) =>
+        Object.assign(value.calorieRange, { lower: 500, upper: 400 }),
+    ],
+    [
+      "negative range",
+      (value: AnalysisCandidate) => Object.assign(value.calorieRange, { lower: -1 }),
+    ],
+    [
+      "unknown prompt code",
+      (value: AnalysisCandidate) =>
+        Object.assign(value, {
+          clarificationPrompts: [{ code: "salt", question: "How much?" }],
+        }),
+    ],
+    [
+      "empty prompt",
+      (value: AnalysisCandidate) =>
+        Object.assign(value, {
+          clarificationPrompts: [{ code: "oil", question: "" }],
+        }),
+    ],
+  ])("rejects %s", async (_name, mutate) => {
+    const value = candidate();
+    mutate(value);
+    await expect(candidateFailure(value)).resolves.toMatchObject({
+      code: "MODEL_INVALID_RESPONSE",
+    });
+  });
+
+  it("requires all nullable macro and nutrition-label fields", async () => {
+    const meal = structuredClone(candidate()) as unknown as Record<string, unknown>;
+    delete (meal.items as Array<Record<string, unknown>>)[0]!.proteinGrams;
+    const label = structuredClone(labelCandidate()) as unknown as Record<string, unknown>;
+    delete (label.nutritionLabel as Record<string, unknown>).servingsPerContainer;
+
+    await expect(candidateFailure(meal)).resolves.toMatchObject({
+      code: "MODEL_INVALID_RESPONSE",
+    });
+    await expect(candidateFailure(label, "nutrition_label")).resolves.toMatchObject({
+      code: "MODEL_INVALID_RESPONSE",
+    });
+  });
+
+  it("enforces mode-specific nutrition-label presence", async () => {
+    await expect(candidateFailure(labelCandidate(), "meal")).resolves.toMatchObject({
+      code: "MODEL_INVALID_RESPONSE",
+    });
+    await expect(candidateFailure(candidate(), "nutrition_label")).resolves.toMatchObject({
+      code: "MODEL_INVALID_RESPONSE",
+    });
+  });
+
+  it("bounds model-authored collections", async () => {
+    const tooManyItems = {
+      ...candidate(),
+      items: Array.from(
+        { length: MAX_ANALYSIS_ITEMS + 1 },
+        () => candidate().items[0]!,
+      ),
+    };
+    const tooManyPrompts = {
+      ...candidate(),
+      clarificationPrompts: Array.from(
+        { length: MAX_CLARIFICATION_PROMPTS + 1 },
+        () => ({ code: "portion" as const, question: "What portion?" }),
+      ),
+    };
+
+    await expect(candidateFailure(tooManyItems)).resolves.toMatchObject({
+      code: "MODEL_INVALID_RESPONSE",
+    });
+    await expect(candidateFailure(tooManyPrompts)).resolves.toMatchObject({
+      code: "MODEL_INVALID_RESPONSE",
+    });
+  });
+});
+
+
+describe("MealAnalysisV2 authoritative envelope", () => {
+  it("assembles and strictly decodes MealAnalysisV2", async () => {
+    await Effect.runPromise(
+      Effect.gen(function* () {
+        const result = yield* assembleMealAnalysis(candidate(), provenance, "meal");
+        expect(result).toMatchObject({ schemaVersion: 2, model: provenance });
+        yield* decodeMealAnalysis(result, "meal");
+      }),
+    );
+  });
+
+  it("rejects excess and mode-mismatched envelopes", async () => {
+    const result = await Effect.runPromise(
+      assembleMealAnalysis(candidate(), provenance, "meal"),
+    );
+    await expect(
+      Effect.runPromise(Effect.flip(decodeMealAnalysis({ ...result, extra: true }, "meal"))),
+    ).resolves.toMatchObject({ code: "MODEL_INVALID_RESPONSE" });
+    await expect(
+      Effect.runPromise(Effect.flip(decodeMealAnalysis(result, "nutrition_label"))),
+    ).resolves.toMatchObject({ code: "MODEL_INVALID_RESPONSE" });
+  });
+
+  it("rejects invalid provenance during assembly", async () => {
+    await expect(
+      Effect.runPromise(Effect.flip(assembleMealAnalysis(candidate(), "gpt-4.1-mini", "meal"))),
+    ).resolves.toMatchObject({ code: "MODEL_INVALID_RESPONSE" });
+  });
+});
+
+describe("model provenance", () => {
+  it("accepts only an immutable lower-case deployment provenance", () => {
+    expect(isModelProvenance(provenance)).toBe(true);
+    expect(MODEL_PROVENANCE_PATTERN.test(provenance)).toBe(true);
+  });
+
+  it.each([
+    "gpt-4.1-mini",
+    "nvidia/model@main#nvfp4",
+    `nvidia/model@${"a".repeat(40)}#NVFP4`,
+    `${"a".repeat(193)}`,
+  ])("rejects malformed provenance %s", (model) => {
+    expect(isModelProvenance(model)).toBe(false);
+  });
+});
+
+describe("privacy-safe tagged failures", () => {
+  it("uses fixed HTTP mappings for every failure domain", () => {
+    expect(new RequestRejected("INVALID_CONTENT_TYPE")).toMatchObject({
+      _tag: "RequestRejected",
+      status: 415,
+    });
+    expect(new AuthorizationRejected("rate_limited")).toMatchObject({
+      _tag: "AuthorizationRejected",
+      status: 429,
+    });
+    expect(new SecurityStateError("SECURITY_TRANSACTION_FAILED")).toMatchObject({
+      _tag: "SecurityStateError",
+      status: 500,
+    });
+    expect(new ModelFailure("MODEL_UNAVAILABLE")).toMatchObject({
+      _tag: "ModelFailure",
+      status: 503,
+    });
+    expect(new StartupError("INVALID_CONFIGURATION")).toMatchObject({
+      _tag: "StartupError",
+      status: 500,
+    });
+  });
+
+  it("contains no arbitrary error material", () => {
+    const failure = new ModelFailure("MODEL_INVALID_RESPONSE");
+    expect(failure).not.toHaveProperty("cause");
+    expect(failure).not.toHaveProperty("originalError");
+    expect(failure).not.toHaveProperty("headers");
+    expect(failure).not.toHaveProperty("request");
+    expect(failure).not.toHaveProperty("response");
+    expect(failure).not.toHaveProperty("body");
+    expect(failure).not.toHaveProperty("message");
+    expect(failure).not.toHaveProperty("stack");
+    expect(JSON.stringify(failure)).toBe(
+      '{"code":"MODEL_INVALID_RESPONSE","status":502,"_tag":"ModelFailure"}',
+    );
+  });
+});
