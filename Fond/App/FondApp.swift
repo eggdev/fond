@@ -3,28 +3,23 @@ import SwiftUI
 @main
 struct FondApp: App {
     @State private var router: AppRouter?
-    private let launchError: String?
+    @State private var launchError: String?
 
     init() {
         do {
-            let arguments = ProcessInfo.processInfo.arguments
-            let dependencies = if arguments.contains("-ui-testing") {
-                try AppDependencies.uiTest(arguments: arguments)
-            } else {
-                try AppDependencies.live()
-            }
+            let dependencies = try Self.makeDependencies()
             _router = State(initialValue: try AppRouter(dependencies: dependencies))
-            launchError = nil
+            _launchError = State(initialValue: nil)
         } catch {
             _router = State(initialValue: nil)
-            launchError = "Fond couldn’t open its local data. Restart the app and try again."
+            _launchError = State(initialValue: "Fond couldn’t open its local data. Restart the app and try again.")
         }
     }
 
     var body: some Scene {
         WindowGroup {
             if let router {
-                RootView(router: router)
+                RootView(router: router, didReset: reloadAfterReset)
             } else {
                 ContentUnavailableView(
                     "Fond couldn’t start",
@@ -33,5 +28,26 @@ struct FondApp: App {
                 )
             }
         }
+    }
+    @MainActor
+    private func reloadAfterReset() {
+        do {
+            router = try AppRouter(dependencies: Self.makeDependencies(afterReset: true))
+            launchError = nil
+        } catch {
+            router = nil
+            launchError = "Local data was removed, but Fond couldn’t reopen onboarding. Restart the app to continue."
+        }
+    }
+
+    private static func makeDependencies(afterReset: Bool = false) throws -> AppDependencies {
+        var arguments = ProcessInfo.processInfo.arguments
+        if afterReset {
+            arguments.removeAll { $0 == "-ui-completed" || $0 == "-ui-keep-state" }
+        }
+        if arguments.contains("-ui-testing") {
+            return try AppDependencies.uiTest(arguments: arguments)
+        }
+        return try AppDependencies.live()
     }
 }

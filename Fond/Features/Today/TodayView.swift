@@ -18,20 +18,20 @@ struct TodayView: View {
                     targetSummary
                     explanation
                     meals
+                    FloatingTabContentClearance()
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.horizontal, 24)
                 .padding(.top, 22)
                 .padding(.bottom, 36)
-                .safeAreaPadding(.bottom, 56)
             }
             .refreshable { await model.refresh() }
+            .padding(.bottom, FondTheme.floatingTabContentClearance)
         }
         .task { await model.start() }
         .navigationTitle("Today")
         .navigationBarTitleDisplayMode(.inline)
         .toolbarBackground(AppPalette.paper, for: .navigationBar)
-        .toolbarColorScheme(.light, for: .navigationBar)
         .toolbar {
             ToolbarItemGroup(placement: .primaryAction) {
                 Button(action: capturePhoto) {
@@ -68,6 +68,7 @@ struct TodayView: View {
                     VStack(alignment: .leading, spacing: 7) {
                         Text(guidanceTitle(for: message))
                             .font(.title3.weight(.semibold))
+                            .fixedSize(horizontal: false, vertical: true)
                             .foregroundStyle(AppPalette.ink)
                         Text(guidanceBody(for: message))
                             .editorialBody()
@@ -83,6 +84,7 @@ struct TodayView: View {
             VStack(alignment: .leading, spacing: 7) {
                 Text("Your target is being prepared.")
                     .font(.title3.weight(.semibold))
+                    .fixedSize(horizontal: false, vertical: true)
                     .foregroundStyle(AppPalette.ink)
                 Text("You can log a meal now. Fond will keep it here while today’s guidance catches up.")
                     .editorialBody()

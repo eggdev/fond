@@ -493,10 +493,33 @@ final class FondUITests: XCTestCase {
         file: StaticString = #filePath,
         line: UInt = #line
     ) {
-        for _ in 0..<8 where !element.isHittable {
-            app.swipeUp()
+        let scrollView = app.scrollViews.firstMatch
+        for _ in 0..<12 where !element.isHittable {
+            scrollView.swipeUp()
         }
         XCTAssertTrue(element.isHittable, file: file, line: line)
+    }
+    private func assertContentClearsTabBar(
+        _ element: XCUIElement,
+        in app: XCUIApplication,
+        tabBar: XCUIElement,
+        screen: String,
+        file: StaticString = #filePath,
+        line: UInt = #line
+    ) {
+        XCTAssertTrue(element.waitForExistence(timeout: 4), screen, file: file, line: line)
+        for _ in 0..<10 {
+            app.scrollViews.firstMatch.swipeUp()
+        }
+        XCTAssertTrue(element.isHittable, screen, file: file, line: line)
+        let requiredClearance = tabBar.frame.height
+        XCTAssertLessThanOrEqual(
+            element.frame.maxY,
+            tabBar.frame.minY - requiredClearance,
+            "\(screen) lacks one full tab-bar height of scroll-content clearance",
+            file: file,
+            line: line
+        )
     }
 
     private func replaceNumericField(
@@ -514,12 +537,158 @@ final class FondUITests: XCTestCase {
         app.toolbars.buttons["Done"].tap()
     }
 
+    func testSettingsRequiresExactTypedDeleteAndReturnsToOnboarding() {
+        let app = launch(arguments: ["-ui-completed"])
+        XCTAssertTrue(app.buttons["open-settings"].waitForExistence(timeout: 4))
+        app.buttons["open-settings"].tap()
+
+        XCTAssertTrue(app.staticTexts["Keep Fond yours."].waitForExistence(timeout: 4))
+        XCTAssertTrue(app.descendants(matching: .any)["settings-health-availability"].exists)
+        XCTAssertTrue(app.descendants(matching: .any)["settings-goal-pace"].exists)
+        XCTAssertTrue(app.descendants(matching: .any)["settings-units"].exists)
+        let reset = app.buttons["settings-reset"]
+        for _ in 0..<2 { app.scrollViews.firstMatch.swipeUp() }
+        XCTAssertTrue(reset.isHittable)
+        reset.tap()
+
+        let confirmation = app.textFields["settings-reset-confirmation"]
+        XCTAssertTrue(confirmation.waitForExistence(timeout: 3))
+        confirmation.tap()
+        confirmation.typeText("delete")
+        XCTAssertFalse(app.buttons["settings-reset-delete"].isEnabled)
+        app.buttons["Cancel"].tap()
+        XCTAssertFalse(confirmation.waitForExistence(timeout: 2))
+        reset.tap()
+        XCTAssertTrue(confirmation.waitForExistence(timeout: 3))
+        confirmation.tap()
+        confirmation.typeText("DELETE")
+        XCTAssertTrue(app.buttons["settings-reset-delete"].isEnabled)
+        app.buttons["settings-reset-delete"].tap()
+
+        XCTAssertTrue(app.staticTexts["Your health stays yours."].waitForExistence(timeout: 5))
+    }
+
+    func testScrollableTabContentCanClearTheFloatingTabBar() {
+        let app = launch(arguments: ["-ui-completed", "-ui-trends-eligible"])
+        XCTAssertTrue(app.staticTexts["Eat for the day you’re in."].waitForExistence(timeout: 4))
+        let tabBar = app.tabBars.firstMatch
+        XCTAssertTrue(tabBar.exists)
+
+        let todayMeal = app.descendants(matching: .any).matching(
+            NSPredicate(format: "identifier BEGINSWITH 'today-meal-'")
+        ).firstMatch
+        assertContentClearsTabBar(todayMeal, in: app, tabBar: tabBar, screen: "Today")
+
+        app.tabBars.buttons["History"].tap()
+        XCTAssertTrue(app.staticTexts["Days you can stand behind."].waitForExistence(timeout: 4))
+        let historyTotals = app.staticTexts.matching(
+            NSPredicate(format: "identifier BEGINSWITH 'history-day-' AND label == '2,000 kcal'")
+        )
+        XCTAssertTrue(historyTotals.firstMatch.waitForExistence(timeout: 4))
+        let lastHistoryTotal = historyTotals.element(boundBy: historyTotals.count - 1)
+        assertContentClearsTabBar(lastHistoryTotal, in: app, tabBar: tabBar, screen: "History")
+
+        app.tabBars.buttons["Trends"].tap()
+        XCTAssertTrue(app.descendants(matching: .any)["trends-evidence"].waitForExistence(timeout: 4))
+        let adjustmentReason = app.staticTexts.matching(
+            NSPredicate(format: "label BEGINSWITH 'Fond used at least 14 complete days'")
+        ).firstMatch
+        assertContentClearsTabBar(
+            adjustmentReason,
+            in: app,
+            tabBar: tabBar,
+            screen: "Trends"
+        )
+    }
+
+    func testTask11VisualMatrix() {
+        let configurations: [(String, [String])] = [
+            ("light-default", ["-AppleInterfaceStyle", "Light"]),
+            ("dark-default", ["-AppleInterfaceStyle", "Dark"]),
+            ("light-xxxl", [
+                "-AppleInterfaceStyle",
+                "Light",
+                "-UIPreferredContentSizeCategoryName",
+                "UICTContentSizeCategoryAccessibilityXXXL",
+                "-UIAccessibilityReduceMotionEnabled",
+                "YES",
+            ]),
+            ("dark-xxxl", [
+                "-AppleInterfaceStyle",
+                "Dark",
+                "-UIPreferredContentSizeCategoryName",
+                "UICTContentSizeCategoryAccessibilityXXXL",
+                "-UIAccessibilityReduceMotionEnabled",
+                "YES",
+            ]),
+        ]
+
+        for (appearance, arguments) in configurations {
+            XCUIDevice.shared.appearance = appearance.hasPrefix("dark") ? .dark : .light
+            let prefix = "\(task11DeviceName)-\(appearance)"
+            let app = launch(arguments: ["-ui-completed", "-ui-trends-eligible"] + arguments)
+            XCTAssertTrue(app.staticTexts["Eat for the day you’re in."].waitForExistence(timeout: 4))
+            captureTask11("\(prefix)-today")
+
+            app.tabBars.buttons["History"].tap()
+            XCTAssertTrue(app.staticTexts["Days you can stand behind."].waitForExistence(timeout: 4))
+            XCTAssertTrue(app.staticTexts["Complete day"].firstMatch.waitForExistence(timeout: 4))
+            captureTask11("\(prefix)-history")
+
+            app.tabBars.buttons["Trends"].tap()
+            XCTAssertTrue(app.staticTexts["Let the pattern earn your trust."].waitForExistence(timeout: 4))
+            XCTAssertTrue(app.descendants(matching: .any)["weight-trend-chart"].waitForExistence(timeout: 4))
+            XCTAssertTrue(app.descendants(matching: .any)["weight-trend-chart-summary"].exists)
+            captureTask11("\(prefix)-trends")
+
+            app.tabBars.buttons["Today"].tap()
+            openPhotoCapture(in: app)
+            captureTask11("\(prefix)-capture")
+            app.buttons["capture-camera"].tap()
+            XCTAssertTrue(app.staticTexts["Make the estimate yours."].waitForExistence(timeout: 6))
+            captureTask11("\(prefix)-confirmation")
+            app.buttons["Done"].tap()
+
+            XCTAssertTrue(app.buttons["open-settings"].waitForExistence(timeout: 4))
+            app.buttons["open-settings"].tap()
+            XCTAssertTrue(app.staticTexts["Keep Fond yours."].waitForExistence(timeout: 4))
+            captureTask11("\(prefix)-settings")
+            if prefix == "iphone-17-pro-light-default" {
+                let reset = app.buttons["settings-reset"]
+                scrollToHittable(reset, in: app)
+                reset.tap()
+                let confirmation = app.textFields["settings-reset-confirmation"]
+                XCTAssertTrue(confirmation.waitForExistence(timeout: 3))
+                confirmation.tap()
+                confirmation.typeText("DELETE")
+                XCTAssertTrue(app.buttons["settings-reset-delete"].isEnabled)
+                captureTask11("iphone-17-pro-light-default-settings-reset-confirmation")
+                app.buttons["Cancel"].tap()
+            }
+            app.terminate()
+
+            let onboarding = launch(arguments: ["-ui-health-denied"] + arguments)
+            XCTAssertTrue(onboarding.staticTexts["Your health stays yours."].waitForExistence(timeout: 4))
+            captureTask11("\(prefix)-onboarding")
+            onboarding.terminate()
+        }
+    }
+
     func testTrendsEmptyStateDirectsTheNextAction() {
         let app = launch(arguments: ["-ui-completed"])
 
         app.tabBars.buttons["Trends"].tap()
         XCTAssertTrue(app.descendants(matching: .any)["trends-empty"].waitForExistence(timeout: 4))
         XCTAssertTrue(app.staticTexts["A pattern needs complete days."].exists)
+    }
+
+    private var task11DeviceName: String {
+        let rawName = ProcessInfo.processInfo.environment["SIMULATOR_DEVICE_NAME"] ?? "simulator"
+        return rawName.lowercased().replacingOccurrences(
+            of: "[^a-z0-9]+",
+            with: "-",
+            options: .regularExpression
+        ).trimmingCharacters(in: CharacterSet(charactersIn: "-"))
     }
 
     private func launch(arguments: [String]) -> XCUIApplication {
@@ -609,6 +778,26 @@ final class FondUITests: XCTestCase {
                 .deletingLastPathComponent()
             let directory = repository
                 .appending(path: ".superpowers/sdd/task-10-screenshots", directoryHint: .isDirectory)
+            try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+            try XCUIScreen.main.screenshot().pngRepresentation.write(
+                to: directory.appending(path: "\(name).png")
+            )
+        } catch {
+            XCTFail("Could not write screenshot: \(error)", file: file, line: line)
+        }
+    }
+
+    private func captureTask11(
+        _ name: String,
+        file: StaticString = #filePath,
+        line: UInt = #line
+    ) {
+        do {
+            let repository = URL(fileURLWithPath: #filePath)
+                .deletingLastPathComponent()
+                .deletingLastPathComponent()
+            let directory = repository
+                .appending(path: ".superpowers/sdd/task-11-screenshots", directoryHint: .isDirectory)
             try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
             try XCUIScreen.main.screenshot().pngRepresentation.write(
                 to: directory.appending(path: "\(name).png")

@@ -10,6 +10,7 @@ struct TrendsView: View {
                 VStack(alignment: .leading, spacing: 26) {
                     header
                     content
+                    FloatingTabContentClearance()
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.horizontal, 24)
@@ -17,12 +18,12 @@ struct TrendsView: View {
                 .padding(.bottom, 42)
             }
             .refreshable { await model.load() }
+            .padding(.bottom, FondTheme.floatingTabContentClearance)
         }
         .task { await model.load() }
         .navigationTitle("Trends")
         .navigationBarTitleDisplayMode(.inline)
         .toolbarBackground(AppPalette.paper, for: .navigationBar)
-        .toolbarColorScheme(.light, for: .navigationBar)
     }
 
     private var header: some View {

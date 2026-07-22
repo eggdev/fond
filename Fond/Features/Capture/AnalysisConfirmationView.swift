@@ -215,10 +215,7 @@ private struct EditableCandidateItem: View {
                     .tracking(1)
                     .foregroundStyle(AppPalette.secondaryInk)
                 Spacer()
-                Label(item.confidence.rawValue.capitalized, systemImage: confidenceIcon)
-                    .font(.caption.weight(.semibold))
-                    .foregroundStyle(item.confidence == .low ? AppPalette.error : AppPalette.moss)
-                    .accessibilityLabel("\(item.confidence.rawValue) confidence")
+                ConfidenceBadge(confidence: item.confidence)
             }
 
             field("Item", text: $name, identifier: "analysis-item-name-\(index)")
@@ -288,9 +285,6 @@ private struct EditableCandidateItem: View {
         .frame(maxWidth: .infinity, alignment: .leading)
     }
 
-    private var confidenceIcon: String {
-        item.confidence == .low ? "exclamationmark.circle.fill" : "checkmark.circle.fill"
-    }
 
     private func persist() async {
         guard let amountValue = Double(amount), amountValue >= 0,

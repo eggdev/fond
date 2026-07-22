@@ -38,8 +38,7 @@ struct NutritionLabelConfirmationView: View {
                         Text("Field confidence")
                             .foregroundStyle(AppPalette.ink)
                         Spacer()
-                        Label(label.confidence.rawValue.capitalized, systemImage: confidenceIcon(label.confidence))
-                            .foregroundStyle(label.confidence == .low ? AppPalette.error : AppPalette.moss)
+                        ConfidenceBadge(confidence: label.confidence)
                     }
                     .font(.callout.weight(.semibold))
                 }
@@ -172,9 +171,6 @@ struct NutritionLabelConfirmationView: View {
             .foregroundStyle(AppPalette.moss)
     }
 
-    private func confidenceIcon(_ confidence: EstimateConfidence) -> String {
-        confidence == .low ? "exclamationmark.circle.fill" : "checkmark.circle.fill"
-    }
 
     private func updateServings() {
         guard let servings = Double(servingsText) else {

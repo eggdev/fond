@@ -2,6 +2,9 @@ import Foundation
 @preconcurrency import HealthKit
 
 actor HealthKitClient: HealthDataClient {
+    nonisolated static var isHealthDataAvailable: Bool {
+        HKHealthStore.isHealthDataAvailable()
+    }
     private let healthStore: HKHealthStore
     private let calendar: Calendar
     private var observerQueries: [HKObserverQuery] = []

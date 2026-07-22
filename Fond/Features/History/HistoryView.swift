@@ -27,6 +27,7 @@ struct HistoryView: View {
                             .accessibilityLabel("History error: \(errorMessage)")
                             .accessibilityIdentifier("history-error")
                     }
+                    FloatingTabContentClearance()
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.horizontal, 24)
@@ -34,12 +35,12 @@ struct HistoryView: View {
                 .padding(.bottom, 36)
             }
             .refreshable { await model.refresh() }
+            .padding(.bottom, FondTheme.floatingTabContentClearance)
         }
         .task { await model.start() }
         .navigationTitle("History")
         .navigationBarTitleDisplayMode(.inline)
         .toolbarBackground(AppPalette.paper, for: .navigationBar)
-        .toolbarColorScheme(.light, for: .navigationBar)
         .alert(
             "Delete this meal?",
             isPresented: deletionIsPresented,

@@ -3,6 +3,12 @@ import GRDB
 
 struct AppDatabase: Sendable {
     let writer: any DatabaseWriter
+    let databaseURL: URL?
+
+    init(writer: any DatabaseWriter, databaseURL: URL? = nil) {
+        self.writer = writer
+        self.databaseURL = databaseURL
+    }
 
     static func live() throws -> Self {
         let support = try FileManager.default.url(
@@ -20,12 +26,13 @@ struct AppDatabase: Sendable {
             try database.execute(sql: "PRAGMA journal_mode = WAL")
         }
 
+        let databaseURL = directory.appending(path: "fond.sqlite")
         let pool = try DatabasePool(
-            path: directory.appending(path: "fond.sqlite").path,
+            path: databaseURL.path,
             configuration: configuration
         )
         try Migrations.migrator.migrate(pool)
-        return Self(writer: pool)
+        return Self(writer: pool, databaseURL: databaseURL)
     }
 
     static func inMemory() throws -> Self {
@@ -34,5 +41,9 @@ struct AppDatabase: Sendable {
         let queue = try DatabaseQueue(configuration: configuration)
         try Migrations.migrator.migrate(queue)
         return Self(writer: queue)
+    }
+
+    func close() throws {
+        try writer.close()
     }
 }

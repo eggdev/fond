@@ -6,22 +6,34 @@ struct MainTabView: View {
     @State private var selectedTab = Tab.today
     @State private var editorPresentation: EditorPresentation?
     @State private var capturePresentation: CapturePresentation?
+    @State private var showsSettings = false
     @State private var todayModel: TodayViewModel
     @State private var historyModel: HistoryViewModel
     @State private var trendsModel: TrendsViewModel
+    @State private var settingsModel: SettingsViewModel
 
     private let mealStore: MealStore
     private let recipeStore: RecipeStore
     private let analysisQueue: PendingAnalysisQueue
     private let captureSource: CaptureSource
     private let retryCoordinator: AnalysisRetryCoordinator
+    private let settingsStore: SettingsStore
+    private let imageDirectory: URL
+    private let onReset: @MainActor () -> Void
 
 
-    init(dependencies: AppDependencies, fallbackTarget: DailyTarget?) {
+    init(
+        dependencies: AppDependencies,
+        fallbackTarget: DailyTarget?,
+        onReset: @escaping @MainActor () -> Void
+    ) {
         let store = MealStore(database: dependencies.database)
         mealStore = store
         recipeStore = RecipeStore(database: dependencies.database)
         captureSource = dependencies.captureSource
+        settingsStore = SettingsStore(database: dependencies.database)
+        imageDirectory = dependencies.mealImageDirectory
+        self.onReset = onReset
         let queue = PendingAnalysisQueue(
             database: dependencies.database,
             analyzer: dependencies.analyzer,
@@ -37,6 +49,13 @@ struct MainTabView: View {
         _trendsModel = State(initialValue: TrendsViewModel(
             targetStore: TargetStore(database: dependencies.database)
         ))
+        _settingsModel = State(initialValue: SettingsViewModel(
+            settingsStore: SettingsStore(database: dependencies.database),
+            exporter: dependencies.dataExporter,
+            resetService: dependencies.resetService,
+            healthDataAvailable: dependencies.healthDataAvailable,
+            didReset: onReset
+        ))
     }
 
     var body: some View {
@@ -50,15 +69,27 @@ struct MainTabView: View {
                             queue: analysisQueue,
                             mealStore: mealStore,
                             recipeStore: recipeStore,
+                            settingsStore: settingsStore,
+                            imageDirectory: imageDirectory,
                             queueDidChange: { retryCoordinator.queueDidChange() }
                         ))
                     },
                     editMeal: { editorPresentation = EditorPresentation(meal: $0) }
                 )
+                .toolbar {
+                    ToolbarItem(placement: .topBarTrailing) {
+                        Button {
+                            showsSettings = true
+                        } label: {
+                            Label("Settings", systemImage: "gearshape")
+                        }
+                        .accessibilityHint("Opens health, goal, privacy, export, and reset settings")
+                        .accessibilityIdentifier("open-settings")
+                    }
+                }
             }
             .toolbarBackground(AppPalette.paper, for: .tabBar)
             .toolbarBackground(.visible, for: .tabBar)
-            .toolbarColorScheme(.light, for: .tabBar)
             .tag(Tab.today)
             .tabItem { Label("Today", systemImage: "sun.max") }
 
@@ -70,7 +101,6 @@ struct MainTabView: View {
             }
             .toolbarBackground(AppPalette.paper, for: .tabBar)
             .toolbarBackground(.visible, for: .tabBar)
-            .toolbarColorScheme(.light, for: .tabBar)
             .tag(Tab.history)
             .tabItem { Label("History", systemImage: "clock.arrow.circlepath") }
 
@@ -79,11 +109,14 @@ struct MainTabView: View {
             }
             .toolbarBackground(AppPalette.paper, for: .tabBar)
             .toolbarBackground(.visible, for: .tabBar)
-            .toolbarColorScheme(.light, for: .tabBar)
             .tag(Tab.trends)
             .tabItem { Label("Trends", systemImage: "chart.xyaxis.line") }
         }
         .tint(AppPalette.terracotta)
+        .sheet(isPresented: $showsSettings) {
+            SettingsView(model: settingsModel)
+                .presentationBackground(AppPalette.paper)
+        }
         .sheet(item: $editorPresentation) { presentation in
             NavigationStack {
                 ManualMealEditor(
@@ -134,6 +167,8 @@ struct MainTabView: View {
                 queue: analysisQueue,
                 mealStore: mealStore,
                 recipeStore: recipeStore,
+                settingsStore: settingsStore,
+                imageDirectory: imageDirectory,
                 queueDidChange: { retryCoordinator.queueDidChange() }
             )
             await model.load(requestID: requestID)

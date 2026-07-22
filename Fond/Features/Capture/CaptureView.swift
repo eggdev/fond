@@ -57,7 +57,6 @@ struct CaptureView: View {
         .navigationTitle("Capture meal")
         .navigationBarTitleDisplayMode(.inline)
         .toolbarBackground(AppPalette.paper, for: .navigationBar)
-        .toolbarColorScheme(.light, for: .navigationBar)
         .toolbar {
             ToolbarItem(placement: .cancellationAction) {
                 Button("Done") { dismiss() }
@@ -78,7 +77,6 @@ struct CaptureView: View {
             guard let newItem else { return }
             Task { await loadPhoto(newItem) }
         }
-        .preferredColorScheme(.light)
     }
 
 
@@ -114,38 +112,6 @@ struct CaptureView: View {
 
             framingGuide
 
-            VStack(spacing: 12) {
-                Button {
-                    beginCameraCapture()
-                } label: {
-                    Label("Take a photo", systemImage: "camera.fill")
-                        .frame(maxWidth: .infinity)
-                }
-                .primaryActionStyle()
-                .disabled(captureSource == .system && !UIImagePickerController.isSourceTypeAvailable(.camera))
-                .accessibilityHint("Opens the camera with the selected framing guide")
-                .accessibilityIdentifier("capture-camera")
-
-                if captureSource == .deterministic {
-                    Button {
-                        Task { await submitDeterministicImage() }
-                    } label: {
-                        Label("Choose from library", systemImage: "photo.on.rectangle")
-                            .frame(maxWidth: .infinity, minHeight: 44)
-                    }
-                    .buttonStyle(.bordered)
-                    .tint(AppPalette.moss)
-                    .accessibilityIdentifier("capture-library")
-                } else {
-                    PhotosPicker(selection: $photoItem, matching: .images) {
-                        Label("Choose from library", systemImage: "photo.on.rectangle")
-                            .frame(maxWidth: .infinity, minHeight: 44)
-                    }
-                    .buttonStyle(.bordered)
-                    .tint(AppPalette.moss)
-                    .accessibilityIdentifier("capture-library")
-                }
-            }
 
             if let message = captureError ?? model.errorMessage {
                 Text(message)
@@ -203,6 +169,54 @@ struct CaptureView: View {
                 .padding(.bottom, 40)
             }
             .scrollDismissesKeyboard(.interactively)
+            .safeAreaInset(edge: .bottom) {
+                captureActions
+                    .padding(.horizontal, FondTheme.Spacing.page)
+                    .padding(.top, 12)
+                    .padding(.bottom, 10)
+                    .background(AppPalette.paper)
+                    .overlay(alignment: .top) {
+                        Rectangle()
+                            .fill(AppPalette.rule)
+                            .frame(height: 1)
+                            .allowsHitTesting(false)
+                    }
+            }
+        }
+    }
+
+    private var captureActions: some View {
+        VStack(spacing: 12) {
+            Button {
+                beginCameraCapture()
+            } label: {
+                Label("Take a photo", systemImage: "camera.fill")
+                    .frame(maxWidth: .infinity)
+            }
+            .primaryActionStyle()
+            .disabled(captureSource == .system && !UIImagePickerController.isSourceTypeAvailable(.camera))
+            .accessibilityHint("Opens the camera with the selected framing guide")
+            .accessibilityIdentifier("capture-camera")
+
+            if captureSource == .deterministic {
+                Button {
+                    Task { await submitDeterministicImage() }
+                } label: {
+                    Label("Choose from library", systemImage: "photo.on.rectangle")
+                        .frame(maxWidth: .infinity, minHeight: 44)
+                }
+                .buttonStyle(.bordered)
+                .tint(AppPalette.moss)
+                .accessibilityIdentifier("capture-library")
+            } else {
+                PhotosPicker(selection: $photoItem, matching: .images) {
+                    Label("Choose from library", systemImage: "photo.on.rectangle")
+                        .frame(maxWidth: .infinity, minHeight: 44)
+                }
+                .buttonStyle(.bordered)
+                .tint(AppPalette.moss)
+                .accessibilityIdentifier("capture-library")
+            }
         }
     }
 

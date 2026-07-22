@@ -39,18 +39,24 @@ final class AnalysisViewModel {
     private let recipeStore: RecipeStore
     private let fixedNow: Date?
     private let queueDidChange: @MainActor () -> Void
+    private let settingsStore: SettingsStore?
+    private let imageDirectory: URL?
 
 
     init(
         queue: PendingAnalysisQueue,
         mealStore: MealStore,
         recipeStore: RecipeStore,
+        settingsStore: SettingsStore? = nil,
+        imageDirectory: URL? = nil,
         fixedNow: Date? = nil,
         queueDidChange: @escaping @MainActor () -> Void = {}
     ) {
         self.queue = queue
         self.mealStore = mealStore
         self.recipeStore = recipeStore
+        self.settingsStore = settingsStore
+        self.imageDirectory = imageDirectory
         self.fixedNow = fixedNow
         self.queueDidChange = queueDidChange
     }
@@ -211,7 +217,19 @@ final class AnalysisViewModel {
         meal.calorieRange = CalorieRange(lower: total, upper: total)
         meal.state = .confirmed
         meal.confirmedAt = currentDate
-        try mealStore.saveConfirmed(meal)
+        if let settingsStore, let imageDirectory {
+            let policy = try settingsStore.value(
+                for: ImageRetentionPolicy.settingsKey,
+                as: ImageRetentionPolicy.self
+            ) ?? .retain
+            meal = try mealStore.saveConfirmed(
+                meal,
+                imagePolicy: policy,
+                imageDirectory: imageDirectory
+            )
+        } else {
+            try mealStore.saveConfirmed(meal)
+        }
         self.meal = meal
         phase = .confirmed
     }

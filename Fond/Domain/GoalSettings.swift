@@ -5,6 +5,20 @@ enum DisplayUnits: String, Codable, Sendable {
     case metric
 }
 
+enum ImageRetentionPolicy: String, Codable, CaseIterable, Sendable {
+    static let settingsKey = "privacy.imageRetentionPolicy"
+
+    case retain
+    case deleteAfterConfirmation
+
+    var title: String {
+        switch self {
+        case .retain: "Keep meal photos"
+        case .deleteAfterConfirmation: "Delete after confirmation"
+        }
+    }
+}
+
 enum BiologicalSex: String, Codable, Sendable {
     case female
     case male

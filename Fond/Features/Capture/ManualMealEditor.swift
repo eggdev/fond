@@ -93,7 +93,6 @@ struct ManualMealEditor: View {
         .navigationTitle(model.isEditing ? "Edit meal" : "Manual meal")
         .navigationBarTitleDisplayMode(.inline)
         .toolbarBackground(AppPalette.paper, for: .navigationBar)
-        .toolbarColorScheme(.light, for: .navigationBar)
         .toolbar {
             ToolbarItem(placement: .cancellationAction) {
                 Button("Cancel") { dismiss() }

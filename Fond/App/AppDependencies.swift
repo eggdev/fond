@@ -18,6 +18,9 @@ final class AppDependencies {
     let analyzer: any MealAnalyzing
     let mealImageDirectory: URL
     let captureSource: CaptureSource
+    let dataExporter: any DataExporting
+    let resetService: any LocalDataResetting
+    let healthDataAvailable: Bool
 
     init(
         database: AppDatabase,
@@ -26,7 +29,8 @@ final class AppDependencies {
         onboardingHealthSync: (any OnboardingHealthSyncing)? = nil,
         analyzer: any MealAnalyzing,
         mealImageDirectory: URL,
-        captureSource: CaptureSource = .system
+        captureSource: CaptureSource = .system,
+        healthDataAvailable: Bool = HealthKitClient.isHealthDataAvailable
     ) {
         self.database = database
         self.healthClient = healthClient
@@ -35,6 +39,21 @@ final class AppDependencies {
         self.analyzer = analyzer
         self.mealImageDirectory = mealImageDirectory
         self.captureSource = captureSource
+        dataExporter = DataExporter(database: database)
+        if let databaseURL = database.databaseURL {
+            resetService = ResetService(
+                database: database,
+                databaseURL: databaseURL,
+                imageDirectory: mealImageDirectory,
+                settingsCleaner: UserDefaultsSettingsCleaner(
+                    bundleIdentifier: Bundle.main.bundleIdentifier ?? "com.blockmengroup.fond"
+                ),
+                appAttestKeyStore: KeychainAppAttestKeyStore()
+            )
+        } else {
+            resetService = UnavailableLocalDataResetter()
+        }
+        self.healthDataAvailable = healthDataAvailable
     }
 
     static func live() throws -> AppDependencies {
@@ -446,4 +465,10 @@ private actor UITestHealthDataClient: HealthDataClient {
     }
 
     func observeChanges(_ handler: @escaping @Sendable (HealthMetric) -> Void) async throws {}
+}
+
+private actor UnavailableLocalDataResetter: LocalDataResetting {
+    func resetAllLocalData() async throws {
+        throw SettingsViewModelError.missingExportFile
+    }
 }

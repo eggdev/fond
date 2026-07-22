@@ -438,7 +438,7 @@ private final class DCAppAttestServiceAdapter: AppAttesting, @unchecked Sendable
     }
 }
 
-private actor KeychainAppAttestKeyStore: AppAttestKeyStoring {
+actor KeychainAppAttestKeyStore: AppAttestKeyStoring {
     private let service = "com.blockmengroup.fond.app-attest"
     private let account = "key-id"
 

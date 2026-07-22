@@ -7,6 +7,23 @@ enum MealStoreError: Error, Equatable, Sendable {
     case invalidStoredMeal
 }
 
+struct MealImageFileSystem: Sendable {
+    private let remove: @Sendable (URL) throws -> Void
+
+    init(removeItem: @escaping @Sendable (URL) throws -> Void) {
+        remove = removeItem
+    }
+
+    func removeItem(at url: URL) throws {
+        try remove(url)
+    }
+
+    static let live = Self { url in
+        guard FileManager.default.fileExists(atPath: url.path) else { return }
+        try FileManager.default.removeItem(at: url)
+    }
+}
+
 struct DailyMealSnapshot: Equatable, Sendable {
     let localDay: String
     let target: DailyTarget?
@@ -43,6 +60,65 @@ struct MealStore: Sendable {
 
     func saveConfirmed(_ meal: Meal) throws {
         try save(meal)
+    }
+
+    @discardableResult
+    func saveConfirmed(
+        _ meal: Meal,
+        imagePolicy: ImageRetentionPolicy,
+        imageDirectory: URL,
+        fileSystem: MealImageFileSystem = .live
+    ) throws -> Meal {
+        guard meal.state == .confirmed else {
+            throw MealStoreError.invalidStoredMeal
+        }
+
+        let pendingStatus = try database.writer.read { db in
+            try String.fetchOne(
+                db,
+                sql: "SELECT status FROM pendingAnalyses WHERE mealId = ?",
+                arguments: [meal.id.uuidString]
+            )
+        }
+        let analysisStillNeedsImage = pendingStatus.map {
+            $0 != PendingAnalysisStatus.completed.rawValue
+        } ?? false
+        let shouldDelete = imagePolicy == .deleteAfterConfirmation
+            && !analysisStillNeedsImage
+            && meal.imageRelativePath != nil
+        var storedMeal = meal
+        let imageURL: URL?
+        if shouldDelete, let relativePath = meal.imageRelativePath,
+           let safeURL = Self.safeImageURL(relativePath: relativePath, directory: imageDirectory) {
+            storedMeal.imageRelativePath = nil
+            imageURL = safeURL
+        } else {
+            imageURL = nil
+        }
+
+        try database.writer.write { db in
+            try validateItems(in: storedMeal)
+            try MealRecord(meal: storedMeal).save(db)
+            try MealItemRecord
+                .filter(Column("mealId") == storedMeal.id.uuidString)
+                .deleteAll(db)
+            for (position, item) in storedMeal.items.enumerated() {
+                try MealItemRecord(item: item, mealID: storedMeal.id, position: position).insert(db)
+            }
+            if imageURL != nil {
+                try db.execute(
+                    sql: "DELETE FROM pendingAnalyses WHERE mealId = ? AND status = ?",
+                    arguments: [storedMeal.id.uuidString, PendingAnalysisStatus.completed.rawValue]
+                )
+            }
+        }
+
+        if let imageURL {
+            // The database transaction deliberately commits first. A failed removal leaves
+            // an unreferenced file for PendingAnalysisQueue.reconcileOrphanedImages to retry.
+            try? fileSystem.removeItem(at: imageURL)
+        }
+        return storedMeal
     }
 
     func saveDraft(_ meal: Meal) throws {
@@ -117,6 +193,18 @@ struct MealStore: Sendable {
                 try MealItemRecord(item: item, mealID: meal.id, position: position).insert(db)
             }
         }
+    }
+
+    private static func safeImageURL(relativePath: String, directory: URL) -> URL? {
+        guard !relativePath.isEmpty,
+              !relativePath.hasPrefix("/"),
+              !relativePath.split(separator: "/").contains("..") else {
+            return nil
+        }
+        let root = directory.standardizedFileURL
+        let candidate = directory.appending(path: relativePath).standardizedFileURL
+        guard candidate.path.hasPrefix(root.path + "/") else { return nil }
+        return candidate
     }
 
     private func validateItems(in meal: Meal) throws {
