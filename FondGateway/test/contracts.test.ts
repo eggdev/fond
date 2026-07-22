@@ -28,6 +28,9 @@ import {
 const provenance =
   "nvidia/Gemma-4-31B-IT-NVFP4@0123456789abcdef0123456789abcdef01234567#nvfp4";
 const requestId = "123e4567-e89b-42d3-a456-426614174000";
+const MAX_ITEM_NAME_CODE_UNITS = 120;
+const MAX_UNIT_CODE_UNITS = 32;
+const MAX_CLARIFICATION_QUESTION_CODE_UNITS = 240;
 
 const candidate = (): AnalysisCandidate => ({
   items: [
@@ -167,6 +170,16 @@ describe("AnalyzeRequestV1", () => {
         analyzeRequest({ imageBase64: jpegBase64(MAX_DECODED_IMAGE_BYTES + 1) }),
       ),
     ).resolves.toMatchObject({ code: "IMAGE_TOO_LARGE" });
+  });
+
+  it("rejects an encoded image beyond the schema allocation bound", async () => {
+    await expect(
+      requestFailure(
+        analyzeRequest({
+          imageBase64: jpegBase64(MAX_DECODED_IMAGE_BYTES + 3),
+        }),
+      ),
+    ).resolves.toMatchObject({ code: "INVALID_REQUEST" });
   });
 });
 
@@ -352,6 +365,79 @@ describe("AnalysisCandidate", () => {
       code: "MODEL_INVALID_RESPONSE",
     });
     await expect(candidateFailure(tooManyPrompts)).resolves.toMatchObject({
+      code: "MODEL_INVALID_RESPONSE",
+    });
+  });
+
+  it("accepts model-authored strings at their domain boundaries", async () => {
+    const meal = candidate();
+    Object.assign(meal.items[0]!, {
+      name: "n".repeat(MAX_ITEM_NAME_CODE_UNITS),
+      unit: "u".repeat(MAX_UNIT_CODE_UNITS),
+    });
+    Object.assign(meal.clarificationPrompts[0]!, {
+      question: "q".repeat(MAX_CLARIFICATION_QUESTION_CODE_UNITS),
+    });
+    const label = labelCandidate();
+    Object.assign(label.nutritionLabel!, {
+      servingSizeUnit: "u".repeat(MAX_UNIT_CODE_UNITS),
+    });
+
+    await expect(
+      Effect.runPromise(decodeAnalysisCandidate(meal, "meal")),
+    ).resolves.toEqual(meal);
+    await expect(
+      Effect.runPromise(decodeAnalysisCandidate(label, "nutrition_label")),
+    ).resolves.toEqual(label);
+  });
+
+  it.each([
+    [
+      "item name",
+      () => {
+        const value = candidate();
+        Object.assign(value.items[0]!, {
+          name: "n".repeat(MAX_ITEM_NAME_CODE_UNITS + 1),
+        });
+        return value;
+      },
+      "meal",
+    ],
+    [
+      "item unit",
+      () => {
+        const value = candidate();
+        Object.assign(value.items[0]!, {
+          unit: "u".repeat(MAX_UNIT_CODE_UNITS + 1),
+        });
+        return value;
+      },
+      "meal",
+    ],
+    [
+      "nutrition-label serving unit",
+      () => {
+        const value = labelCandidate();
+        Object.assign(value.nutritionLabel!, {
+          servingSizeUnit: "u".repeat(MAX_UNIT_CODE_UNITS + 1),
+        });
+        return value;
+      },
+      "nutrition_label",
+    ],
+    [
+      "clarification question",
+      () => {
+        const value = candidate();
+        Object.assign(value.clarificationPrompts[0]!, {
+          question: "q".repeat(MAX_CLARIFICATION_QUESTION_CODE_UNITS + 1),
+        });
+        return value;
+      },
+      "meal",
+    ],
+  ] as const)("rejects an overlong %s", async (_name, makeValue, mode) => {
+    await expect(candidateFailure(makeValue(), mode)).resolves.toMatchObject({
       code: "MODEL_INVALID_RESPONSE",
     });
   });

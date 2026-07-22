@@ -1,10 +1,11 @@
-import { Buffer } from "node:buffer";
 import { Effect, JSONSchema, Schema } from "effect";
 
+import { decodeStrictBase64 } from "./appAttest.js";
 import { ModelFailure, RequestRejected } from "./errors.js";
 
 export const MAX_DECODED_IMAGE_BYTES = 4 * 1024 * 1024;
-const MAX_BASE64_IMAGE_CHARACTERS = Math.ceil(MAX_DECODED_IMAGE_BYTES / 3) * 4;
+export const MAX_BASE64_IMAGE_CHARACTERS =
+  Math.ceil(MAX_DECODED_IMAGE_BYTES / 3) * 4;
 const MAX_HINT_CODE_UNITS = 2_000;
 const MAX_CHALLENGE_CODE_UNITS = 4_096;
 const MAX_JSON_BYTES_PER_CODE_UNIT = 6;
@@ -16,12 +17,26 @@ export const MAX_REQUEST_BODY_BYTES =
 
 export const MAX_ANALYSIS_ITEMS = 64;
 export const MAX_CLARIFICATION_PROMPTS = 6;
+export const MAX_ITEM_NAME_CODE_UNITS = 120;
+export const MAX_UNIT_CODE_UNITS = 32;
+export const MAX_CLARIFICATION_QUESTION_CODE_UNITS = 240;
 
 export const MODEL_PROVENANCE_PATTERN =
   /^[A-Za-z0-9._-]+\/[A-Za-z0-9._-]+@[0-9a-f]{40}#[a-z0-9][a-z0-9._-]{0,31}$/;
 
 const StrictDecodeOptions = { onExcessProperty: "error" } as const;
-const NonEmptyString = Schema.String.pipe(Schema.minLength(1));
+const ItemName = Schema.String.pipe(
+  Schema.minLength(1),
+  Schema.maxLength(MAX_ITEM_NAME_CODE_UNITS),
+);
+const Unit = Schema.String.pipe(
+  Schema.minLength(1),
+  Schema.maxLength(MAX_UNIT_CODE_UNITS),
+);
+const ClarificationQuestion = Schema.String.pipe(
+  Schema.minLength(1),
+  Schema.maxLength(MAX_CLARIFICATION_QUESTION_CODE_UNITS),
+);
 const FiniteNumber = Schema.Number.pipe(Schema.finite());
 const PositiveFiniteNumber = FiniteNumber.pipe(Schema.positive());
 const NonnegativeFiniteNumber = FiniteNumber.pipe(Schema.nonNegative());
@@ -51,7 +66,10 @@ export const AnalyzeRequestV1Schema = Schema.Struct({
   schemaVersion: Schema.Literal(1),
   requestId: Schema.String.pipe(Schema.pattern(UUID_PATTERN)),
   mode: CaptureModeSchema,
-  imageBase64: Schema.String.pipe(Schema.minLength(1)),
+  imageBase64: Schema.String.pipe(
+    Schema.minLength(1),
+    Schema.maxLength(MAX_BASE64_IMAGE_CHARACTERS),
+  ),
   mimeType: Schema.Literal("image/jpeg"),
   imageSHA256: LowercaseSHA256,
   hints: Schema.NullOr(Schema.String.pipe(Schema.maxLength(MAX_HINT_CODE_UNITS))),
@@ -63,9 +81,9 @@ export const AnalyzeRequestV1Schema = Schema.Struct({
 export type AnalyzeRequestV1 = typeof AnalyzeRequestV1Schema.Type;
 
 export const MealAnalysisItemSchema = Schema.Struct({
-  name: NonEmptyString,
+  name: ItemName,
   amount: PositiveFiniteNumber,
-  unit: NonEmptyString,
+  unit: Unit,
   calories: NonnegativeFiniteNumber,
   proteinGrams: NullableNonnegativeFiniteNumber,
   carbohydrateGrams: NullableNonnegativeFiniteNumber,
@@ -76,7 +94,7 @@ export type MealAnalysisItem = typeof MealAnalysisItemSchema.Type;
 
 export const NutritionLabelAnalysisSchema = Schema.Struct({
   servingSizeAmount: PositiveFiniteNumber,
-  servingSizeUnit: NonEmptyString,
+  servingSizeUnit: Unit,
   servingsPerContainer: Schema.NullOr(PositiveFiniteNumber),
   caloriesPerServing: NonnegativeFiniteNumber,
   proteinGramsPerServing: NullableNonnegativeFiniteNumber,
@@ -91,10 +109,9 @@ export const CalorieRangeSchema = Schema.Struct({
   upper: NonnegativeFiniteNumber,
 });
 export type CalorieRange = typeof CalorieRangeSchema.Type;
-
 export const ClarificationPromptSchema = Schema.Struct({
   code: ClarificationCodeSchema,
-  question: NonEmptyString,
+  question: ClarificationQuestion,
 });
 export type ClarificationPrompt = typeof ClarificationPromptSchema.Type;
 
@@ -126,17 +143,6 @@ export type AnalysisCandidate = typeof AnalysisCandidateSchema.Type;
 
 export const AnalysisCandidateJSONSchema = JSONSchema.make(AnalysisCandidateSchema);
 
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === "object" && value !== null && !Array.isArray(value);
-}
-
-function decodeCanonicalBase64(value: string): Uint8Array | null {
-  if (value.length === 0 || value.length % 4 !== 0 || !/^[A-Za-z0-9+/]+={0,2}$/.test(value)) {
-    return null;
-  }
-  const decoded = Buffer.from(value, "base64");
-  return decoded.toString("base64") === value ? decoded : null;
-}
 
 export function isModelProvenance(value: string): boolean {
   return MODEL_PROVENANCE_PATTERN.test(value);
@@ -146,7 +152,10 @@ export function decodeAnalyzeRequest(
   value: unknown,
 ): Effect.Effect<AnalyzeRequestV1, RequestRejected> {
   if (
-    isRecord(value) &&
+    typeof value === "object" &&
+    value !== null &&
+    !Array.isArray(value) &&
+    "mimeType" in value &&
     typeof value.mimeType === "string" &&
     value.mimeType !== "image/jpeg"
   ) {
@@ -156,12 +165,24 @@ export function decodeAnalyzeRequest(
   return Schema.decodeUnknown(AnalyzeRequestV1Schema, StrictDecodeOptions)(value).pipe(
     Effect.mapError(() => new RequestRejected("INVALID_REQUEST")),
     Effect.flatMap((request) => {
-      const image = decodeCanonicalBase64(request.imageBase64);
+      const padding = request.imageBase64.endsWith("==")
+        ? 2
+        : request.imageBase64.endsWith("=")
+          ? 1
+          : 0;
+      const decodedLength =
+        request.imageBase64.length % 4 === 0
+          ? (request.imageBase64.length / 4) * 3 - padding
+          : 0;
+      if (decodedLength > MAX_DECODED_IMAGE_BYTES) {
+        return Effect.fail(new RequestRejected("IMAGE_TOO_LARGE"));
+      }
+      const image = decodeStrictBase64(
+        request.imageBase64,
+        MAX_DECODED_IMAGE_BYTES,
+      );
       if (image === null || image.byteLength < 3) {
         return Effect.fail(new RequestRejected("INVALID_IMAGE"));
-      }
-      if (image.byteLength > MAX_DECODED_IMAGE_BYTES) {
-        return Effect.fail(new RequestRejected("IMAGE_TOO_LARGE"));
       }
       if (image[0] !== 0xff || image[1] !== 0xd8 || image[2] !== 0xff) {
         return Effect.fail(new RequestRejected("INVALID_IMAGE"));
