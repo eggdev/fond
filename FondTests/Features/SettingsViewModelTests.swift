@@ -56,6 +56,46 @@ final class SettingsViewModelTests: XCTestCase {
         XCTAssertEqual(try settings.value(for: ImageRetentionPolicy.settingsKey, as: ImageRetentionPolicy.self), .deleteAfterConfirmation)
     }
 
+    func testNutritionGoalsPersistTogetherAndRefreshProteinSource() throws {
+        let database = try AppDatabase.inMemory()
+        let settings = SettingsStore(database: database)
+        try settings.set(GoalSettings(
+            displayUnits: .imperial,
+            lossRatePoundsPerWeek: 0.5,
+            fallbackProfile: nil,
+            hasAcknowledgedAggressiveRate: false
+        ), for: GoalSettings.settingsKey)
+        let model = SettingsViewModel(
+            settingsStore: settings,
+            exporter: RecordingExporter(),
+            resetService: RecordingResetService(),
+            healthDataAvailable: true
+        )
+        try model.load()
+        let weight = try TargetWeightRange(
+            minimumPounds: 160,
+            preferredPounds: 165,
+            maximumPounds: 170
+        )
+        let protein = try ProteinTargetRange(
+            minimumGrams: 145,
+            preferredGrams: 155,
+            maximumGrams: 170
+        )
+
+        try model.setNutritionGoals(
+            targetWeightRange: weight,
+            manualProteinTargetRange: protein
+        )
+
+        let stored = try XCTUnwrap(
+            settings.value(for: GoalSettings.settingsKey, as: GoalSettings.self)
+        )
+        XCTAssertEqual(stored.targetWeightRange, weight)
+        XCTAssertEqual(stored.manualProteinTargetRange, protein)
+        XCTAssertEqual(model.proteinTarget?.source, .manual)
+    }
+
     func testResetRequiresExactTypedDeleteAndRoutesAfterSuccess() async throws {
         let reset = RecordingResetService()
         var didReset = false

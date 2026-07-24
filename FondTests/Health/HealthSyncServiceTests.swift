@@ -9,12 +9,13 @@ private actor FakeHealthDataClient: HealthDataClient {
         let since: Date?
     }
 
-    private let profileValue: HealthProfile
+    private var profileValue: HealthProfile
     private let profileError: HealthDataError?
     private var queuedBatches: [HealthMetric: [HealthChangeBatch]]
     private let errors: [HealthMetric: HealthDataError]
     private let authorizationError: HealthDataError?
     private let rejectedAnchors: [HealthMetric: Data]
+    private let changeDelay: Duration?
     private(set) var authorizationRequestCount = 0
     private(set) var profileRequestCount = 0
     private(set) var requests: [Request] = []
@@ -32,7 +33,8 @@ private actor FakeHealthDataClient: HealthDataClient {
         errors: [HealthMetric: HealthDataError] = [:],
         authorizationError: HealthDataError? = nil,
         profileError: HealthDataError? = nil,
-        rejectedAnchors: [HealthMetric: Data] = [:]
+        rejectedAnchors: [HealthMetric: Data] = [:],
+        changeDelay: Duration? = nil
     ) {
         profileValue = profile
         queuedBatches = batches
@@ -40,6 +42,7 @@ private actor FakeHealthDataClient: HealthDataClient {
         self.authorizationError = authorizationError
         self.profileError = profileError
         self.rejectedAnchors = rejectedAnchors
+        self.changeDelay = changeDelay
     }
 
     func requestAuthorization() async throws {
@@ -59,6 +62,9 @@ private actor FakeHealthDataClient: HealthDataClient {
 
     func changes(for metric: HealthMetric, anchor: Data?, since: Date?) async throws -> HealthChangeBatch {
         requests.append(Request(metric: metric, anchor: anchor, since: since))
+        if let changeDelay {
+            try await Task.sleep(for: changeDelay)
+        }
         if let rejectedAnchor = rejectedAnchors[metric], rejectedAnchor == anchor {
             throw HealthDataError.invalidAnchor
         }
@@ -82,13 +88,94 @@ private actor FakeHealthDataClient: HealthDataClient {
         observer?(metric)
     }
 
+    func updateProfile(_ profile: HealthProfile) {
+        profileValue = profile
+    }
+
     func recordedRequests() -> [Request] { requests }
     func authorizationRequests() -> Int { authorizationRequestCount }
     func profileRequests() -> Int { profileRequestCount }
     func observerRegistrations() -> Int { observerRegistrationCount }
 }
 
+private actor HealthSnapshotRecorder {
+    private var recordedCount = 0
+
+    func record(_ snapshot: HealthSyncSnapshot) {
+        recordedCount += 1
+    }
+
+    func count() -> Int {
+        recordedCount
+    }
+}
+
 final class HealthSyncServiceTests: XCTestCase {
+    func testEveryHealthMetricHasAPublicHealthKitSampleType() {
+        for metric in HealthMetric.allCases {
+            XCTAssertNoThrow(try HealthKitClient.sampleType(for: metric), "\(metric)")
+        }
+    }
+
+    func testForegroundActivationRerequestsAuthorizationWithoutReregisteringObserver() async throws {
+        let now = Date(timeIntervalSince1970: 1_769_126_400)
+        let database = try AppDatabase.inMemory()
+        let client = FakeHealthDataClient()
+        let healthSync = HealthSyncService(
+            client: client,
+            store: HealthStore(database: database),
+            calendar: utcCalendar(),
+            now: { now }
+        )
+        let coordinator = HealthRefreshCoordinator(
+            healthSync: healthSync,
+            targetRefresh: DailyTargetRefreshService(
+                targetStore: TargetStore(database: database),
+                settingsStore: SettingsStore(database: database),
+                calendar: utcCalendar()
+            )
+        )
+
+        await coordinator.activate()
+        await coordinator.activate()
+
+        let authorizationRequestCount = await client.authorizationRequests()
+        let profileRequestCount = await client.profileRequests()
+        let observerRegistrationCount = await client.observerRegistrations()
+        XCTAssertEqual(authorizationRequestCount, 2)
+        XCTAssertEqual(profileRequestCount, 2)
+        XCTAssertEqual(observerRegistrationCount, 1)
+    }
+
+    func testForegroundActivationContinuesSyncWhenAuthorizationRequestFails() async throws {
+        let now = Date(timeIntervalSince1970: 1_769_126_400)
+        let database = try AppDatabase.inMemory()
+        let client = FakeHealthDataClient(authorizationError: .authorizationDenied)
+        let healthSync = HealthSyncService(
+            client: client,
+            store: HealthStore(database: database),
+            calendar: utcCalendar(),
+            now: { now }
+        )
+        let coordinator = HealthRefreshCoordinator(
+            healthSync: healthSync,
+            targetRefresh: DailyTargetRefreshService(
+                targetStore: TargetStore(database: database),
+                settingsStore: SettingsStore(database: database),
+                calendar: utcCalendar()
+            )
+        )
+
+        await coordinator.activate()
+
+        let authorizationRequestCount = await client.authorizationRequests()
+        let profileRequestCount = await client.profileRequests()
+        let observerRegistrationCount = await client.observerRegistrations()
+        XCTAssertEqual(authorizationRequestCount, 1)
+        XCTAssertEqual(profileRequestCount, 1)
+        XCTAssertEqual(observerRegistrationCount, 1)
+    }
+
     func testInitialImportRequestsAuthorizationProfileAndPrior56LocalDays() async throws {
         var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = try XCTUnwrap(TimeZone(identifier: "America/Los_Angeles"))
@@ -166,6 +253,36 @@ final class HealthSyncServiceTests: XCTestCase {
         }
         let authorizationRequestCount = await replacementClient.authorizationRequests()
         XCTAssertEqual(authorizationRequestCount, 0)
+    }
+
+    func testRefreshReloadsLatestProfileValues() async throws {
+        let now = Date(timeIntervalSince1970: 1_767_225_600)
+        let original = HealthProfile(
+            birthDate: Date(timeIntervalSince1970: 0),
+            biologicalSex: .male,
+            heightMeters: 1.8,
+            weightKilograms: 80
+        )
+        let updated = HealthProfile(
+            birthDate: original.birthDate,
+            biologicalSex: original.biologicalSex,
+            heightMeters: original.heightMeters,
+            weightKilograms: 79
+        )
+        let client = FakeHealthDataClient(profile: original)
+        let service = HealthSyncService(
+            client: client,
+            store: HealthStore(database: try AppDatabase.inMemory()),
+            now: { now }
+        )
+        _ = try await service.initialImport(now: now)
+        await client.updateProfile(updated)
+
+        let snapshot = try await service.refresh()
+
+        XCTAssertEqual(snapshot.profileStatus, .available(updated))
+        let profileRequestCount = await client.profileRequests()
+        XCTAssertEqual(profileRequestCount, 2)
     }
 
     func testAdditionDeletionAndAnchorCommitTogether() async throws {
@@ -490,18 +607,57 @@ final class HealthSyncServiceTests: XCTestCase {
             now: { now }
         )
 
-        try await service.startObserving()
+        let recorder = HealthSnapshotRecorder()
+        try await service.startObserving { snapshot in
+            Task { await recorder.record(snapshot) }
+        }
 
         let observerRegistrationCount = await client.observerRegistrations()
         XCTAssertEqual(observerRegistrationCount, 1)
-        await client.emitChange(for: .activeEnergy)
-        try await eventually {
-            await client.recordedRequests().count == HealthMetric.allCases.count
+        for metric in HealthMetric.allCases {
+            await client.emitChange(for: metric)
         }
+        try await eventually {
+            await recorder.count() >= 1
+        }
+        try await Task.sleep(for: .milliseconds(100))
         let requests = await client.recordedRequests()
+        XCTAssertEqual(requests.count, HealthMetric.allCases.count)
+        let snapshotCount = await recorder.count()
+        XCTAssertEqual(snapshotCount, 1)
         let expectedSince = try XCTUnwrap(calendar.date(byAdding: .day, value: -56, to: now))
         XCTAssertTrue(requests.allSatisfy { $0.since == expectedSince })
     }
+
+    func testObserverRunsTrailingRefreshWhenChangeArrivesDuringRefresh() async throws {
+        let now = Date(timeIntervalSince1970: 1_767_225_600)
+        let calendar = utcCalendar()
+        let client = FakeHealthDataClient(changeDelay: .milliseconds(20))
+        let service = HealthSyncService(
+            client: client,
+            store: HealthStore(database: try AppDatabase.inMemory()),
+            aggregator: HealthAggregator(calendar: calendar),
+            calendar: calendar,
+            now: { now }
+        )
+        let recorder = HealthSnapshotRecorder()
+        try await service.startObserving { snapshot in
+            Task { await recorder.record(snapshot) }
+        }
+
+        await client.emitChange(for: .bodyMass)
+        try await eventually {
+            await client.recordedRequests().count >= 1
+        }
+        await client.emitChange(for: .sleep)
+
+        try await eventually {
+            await recorder.count() == 2
+        }
+        let requests = await client.recordedRequests()
+        XCTAssertEqual(requests.count, HealthMetric.allCases.count * 2)
+    }
+
 }
 
 private func observation(

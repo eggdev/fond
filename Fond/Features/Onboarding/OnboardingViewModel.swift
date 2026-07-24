@@ -11,7 +11,6 @@ extension HealthSyncService: OnboardingHealthSyncing {}
 @Observable
 final class OnboardingViewModel {
     static let stateKey = "onboarding.state"
-    static let goalsKey = "goals"
     static let lossRates = [0.25, 0.5, 1, 1.5, 2.0]
 
     private let settingsStore: SettingsStore
@@ -28,6 +27,7 @@ final class OnboardingViewModel {
     var displayUnits: DisplayUnits
     var selectedLossRate: Double
     var hasAcknowledgedAggressiveRate: Bool
+    private(set) var targetWeightRange: TargetWeightRange?
 
     init(
         settingsStore: SettingsStore,
@@ -52,6 +52,7 @@ final class OnboardingViewModel {
         displayUnits = restored.displayUnits
         selectedLossRate = restored.selectedLossRate
         hasAcknowledgedAggressiveRate = restored.hasAcknowledgedAggressiveRate
+        targetWeightRange = restored.targetWeightRange
     }
 
     var profile: HealthProfile? {
@@ -140,8 +141,56 @@ final class OnboardingViewModel {
                 fallbackProfile: requiresFallbackProfile ? profile : nil,
                 hasAcknowledgedAggressiveRate: false
             ),
-            for: Self.goalsKey
+            for: GoalSettings.settingsKey
         )
+        try move(to: .targetWeight)
+    }
+
+    var suggestedTargetWeightRange: TargetWeightRange? {
+        guard let profile else { return nil }
+        let preferredPounds = min(
+            profile.weightKilograms * TargetWeightRange.poundsPerKilogram,
+            170
+        )
+        return try? TargetWeightRange(
+            minimumPounds: max(1, preferredPounds - 5),
+            preferredPounds: preferredPounds,
+            maximumPounds: preferredPounds + 5
+        )
+    }
+
+    func saveTargetWeightRange(
+        minimum: Double,
+        preferred: Double,
+        maximum: Double
+    ) throws {
+        guard step == .targetWeight else { throw OnboardingError.invalidTransition }
+        do {
+            let range: TargetWeightRange
+            switch displayUnits {
+            case .imperial:
+                range = try TargetWeightRange(
+                    minimumPounds: minimum,
+                    preferredPounds: preferred,
+                    maximumPounds: maximum
+                )
+            case .metric:
+                range = try TargetWeightRange(
+                    minimumKilograms: minimum,
+                    preferredKilograms: preferred,
+                    maximumKilograms: maximum
+                )
+            }
+            try saveTargetWeightRange(range)
+        } catch is NutritionValidationError {
+            throw OnboardingError.invalidTargetWeightRange
+        }
+    }
+
+    func saveTargetWeightRange(_ range: TargetWeightRange) throws {
+        guard step == .targetWeight else { throw OnboardingError.invalidTransition }
+        targetWeightRange = range
+        state.targetWeightRange = range
         try move(to: .goalPace)
     }
 
@@ -220,16 +269,17 @@ final class OnboardingViewModel {
     }
 
     private func persistGoalAndComplete(target: DailyTarget) throws {
-        guard let profile else { throw OnboardingError.missingProfile }
+        guard let profile, let targetWeightRange else { throw OnboardingError.missingProfile }
         try targetStore.save(target)
         try settingsStore.set(
             GoalSettings(
                 displayUnits: displayUnits,
                 lossRatePoundsPerWeek: selectedLossRate,
                 fallbackProfile: requiresFallbackProfile ? profile : nil,
-                hasAcknowledgedAggressiveRate: hasAcknowledgedAggressiveRate
+                hasAcknowledgedAggressiveRate: hasAcknowledgedAggressiveRate,
+                targetWeightRange: targetWeightRange
             ),
-            for: Self.goalsKey
+            for: GoalSettings.settingsKey
         )
         state.hasAcknowledgedAggressiveRate = hasAcknowledgedAggressiveRate
         try move(to: .complete)
@@ -242,6 +292,7 @@ final class OnboardingViewModel {
         state.selectedLossRate = selectedLossRate
         state.hasAcknowledgedAggressiveRate = hasAcknowledgedAggressiveRate
         state.selectedTarget = selectedTarget
+        state.targetWeightRange = targetWeightRange
         try settingsStore.set(state, for: Self.stateKey)
         step = nextStep
     }

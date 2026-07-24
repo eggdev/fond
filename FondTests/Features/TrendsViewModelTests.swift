@@ -8,6 +8,17 @@ final class TrendsViewModelTests: XCTestCase {
         let database = try AppDatabase.inMemory()
         let stores = TrendsTestStores(database: database)
         try stores.seed(completeDays: 15, weightDays: 15, weeklyWeightChange: -1.7)
+        try SettingsStore(database: database).set(GoalSettings(
+            displayUnits: .imperial,
+            lossRatePoundsPerWeek: 1,
+            fallbackProfile: nil,
+            hasAcknowledgedAggressiveRate: false,
+            targetWeightRange: try TargetWeightRange(
+                minimumPounds: 150,
+                preferredPounds: 160,
+                maximumPounds: 170
+            )
+        ), for: GoalSettings.settingsKey)
         let model = TrendsViewModel(
             targetStore: stores.target,
             throughLocalDay: "2026-07-21",
@@ -33,6 +44,11 @@ final class TrendsViewModelTests: XCTestCase {
             summary.textualWeightSummary,
             "Smoothed weight moved from 200.0 to 196.6 lb, about 1.7 lb down per week."
         )
+        XCTAssertEqual(summary.weeklyMacros.completeDayCount, 7)
+        XCTAssertEqual(summary.weeklyMacros.averageProteinGrams, 160)
+        XCTAssertEqual(summary.weeklyMacros.proteinTargetReachedPercent, 100)
+        XCTAssertEqual(summary.monthlyMacros.completeDayCount, 15)
+        XCTAssertEqual(summary.proteinTarget?.source, .targetWeight)
         XCTAssertNil(model.emptyReason)
         XCTAssertNil(model.errorMessage)
     }
@@ -112,6 +128,82 @@ final class TrendsViewModelTests: XCTestCase {
 
         XCTAssertEqual(try stores.target.calibrationHistory().count, 1)
     }
+    func testLoadUsesNewestPersistedAppleHealthMeasurements() async throws {
+        let database = try AppDatabase.inMemory()
+        let stores = TrendsTestStores(database: database)
+        try stores.health.save(healthObservation(
+            metric: .bodyMass,
+            localDay: "2026-07-01",
+            value: 84
+        ))
+        try stores.health.save(healthObservation(
+            metric: .bodyMass,
+            localDay: "2026-07-21",
+            value: 82
+        ))
+        try stores.health.save(healthObservation(
+            metric: .height,
+            localDay: "2026-07-01",
+            value: 1.8
+        ))
+        try stores.health.save(healthObservation(
+            metric: .bodyMassIndex,
+            localDay: "2026-07-01",
+            value: 25.9
+        ))
+        try stores.health.save(healthObservation(
+            metric: .bodyFatPercentage,
+            localDay: "2026-07-01",
+            value: 0.25
+        ))
+        try stores.health.save(healthObservation(
+            metric: .bodyFatPercentage,
+            localDay: "2026-07-21",
+            value: 0.23
+        ))
+        try stores.health.save(healthObservation(
+            metric: .sleep,
+            localDay: "2026-07-20",
+            value: 7.5 * 3_600
+        ))
+        try stores.health.save(healthObservation(
+            metric: .activeEnergy,
+            localDay: "2026-07-20",
+            value: 650
+        ))
+        try stores.health.save(healthObservation(
+            metric: .activeEnergy,
+            localDay: "2026-07-21",
+            value: 325
+        ))
+        let model = TrendsViewModel(
+            targetStore: stores.target,
+            throughLocalDay: "2026-07-21",
+            now: { Date(timeIntervalSince1970: 1_769_000_000) }
+        )
+
+        await model.load()
+
+        let health = try XCTUnwrap(model.latestHealth)
+        XCTAssertEqual(try XCTUnwrap(health.latestWeightPounds), 180.8, accuracy: 0.1)
+        XCTAssertEqual(health.latestWeightLocalDay, "2026-07-21")
+        XCTAssertEqual(try XCTUnwrap(health.lastSleepHours), 7.5, accuracy: 0.001)
+        XCTAssertEqual(health.lastSleepLocalDay, "2026-07-20")
+        XCTAssertEqual(health.activeEnergyTodayKcal, 325)
+        XCTAssertEqual(health.activeEnergyYesterdayKcal, 650)
+        let bodyFat = try XCTUnwrap(
+            health.bodyCompositionReadings.first { $0.metric == .bodyFatPercentage }
+        )
+        XCTAssertEqual(try XCTUnwrap(bodyFat.change), -2, accuracy: 0.001)
+        XCTAssertEqual(bodyFat.sampleCount, 2)
+        XCTAssertEqual(bodyFat.sourceBundle, HealthSource.appleHealthBundleIdentifier)
+        let bodyMassIndex = try XCTUnwrap(
+            health.bodyCompositionReadings.first { $0.metric == .bodyMassIndex }
+        )
+        XCTAssertEqual(bodyMassIndex.evidenceKind, .derived)
+        XCTAssertEqual(bodyMassIndex.localDay, "2026-07-21")
+    }
+
 }
 
 private struct TrendsTestStores {
@@ -140,9 +232,9 @@ private struct TrendsTestStores {
                         amount: 1,
                         unit: "day",
                         calories: 2_000,
-                        proteinGrams: nil,
-                        carbohydrateGrams: nil,
-                        fatGrams: nil,
+                        proteinGrams: 160,
+                        carbohydrateGrams: 200,
+                        fatGrams: 70,
                         confidence: .high
                     )],
                     calorieRange: nil,
@@ -175,6 +267,27 @@ private struct TrendsTestStores {
     }
 
     static let localDays = (7...21).map { String(format: "2026-07-%02d", $0) }
+}
+
+private func healthObservation(
+    metric: HealthMetric,
+    localDay: String,
+    value: Double
+) -> HealthObservation {
+    let day = Int(localDay.suffix(2)) ?? 0
+    let timestamp = Date(timeIntervalSince1970: 1_769_000_000 + Double(day * 86_400))
+    return HealthObservation(
+        id: UUID(),
+        metric: metric,
+        startAt: timestamp,
+        endAt: timestamp.addingTimeInterval(metric == .sleep ? value : 3_600),
+        value: value,
+        canonicalUnit: metric.canonicalUnit,
+        sourceBundle: metric == .sleep
+            ? "com.ouraring.oura"
+            : HealthSource.appleHealthBundleIdentifier,
+        localDay: localDay
+    )
 }
 
 private func trendsTarget(localDay: String) -> DailyTarget {

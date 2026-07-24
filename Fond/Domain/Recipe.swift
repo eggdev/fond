@@ -9,6 +9,7 @@ struct RecipeItem: Identifiable, Codable, Equatable, Sendable {
     var proteinGrams: Double?
     var carbohydrateGrams: Double?
     var fatGrams: Double?
+    var nutritionProvenance: NutritionProvenance?
 
     init(
         id: UUID = UUID(),
@@ -18,7 +19,8 @@ struct RecipeItem: Identifiable, Codable, Equatable, Sendable {
         calories: Double,
         proteinGrams: Double? = nil,
         carbohydrateGrams: Double? = nil,
-        fatGrams: Double? = nil
+        fatGrams: Double? = nil,
+        nutritionProvenance: NutritionProvenance? = nil
     ) {
         self.id = id
         self.name = name
@@ -28,6 +30,7 @@ struct RecipeItem: Identifiable, Codable, Equatable, Sendable {
         self.proteinGrams = proteinGrams
         self.carbohydrateGrams = carbohydrateGrams
         self.fatGrams = fatGrams
+        self.nutritionProvenance = nutritionProvenance
     }
 
     init(mealItem: MealItem) {
@@ -39,7 +42,8 @@ struct RecipeItem: Identifiable, Codable, Equatable, Sendable {
             calories: mealItem.calories,
             proteinGrams: mealItem.proteinGrams,
             carbohydrateGrams: mealItem.carbohydrateGrams,
-            fatGrams: mealItem.fatGrams
+            fatGrams: mealItem.fatGrams,
+            nutritionProvenance: mealItem.nutritionProvenance
         )
     }
 
@@ -53,7 +57,8 @@ struct RecipeItem: Identifiable, Codable, Equatable, Sendable {
             proteinGrams: proteinGrams,
             carbohydrateGrams: carbohydrateGrams,
             fatGrams: fatGrams,
-            confidence: confidence
+            confidence: confidence,
+            nutritionProvenance: nutritionProvenance
         )
     }
 }

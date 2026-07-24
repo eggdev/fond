@@ -6,6 +6,25 @@ struct CoachContext: Equatable, Sendable {
     let sleepSecondsLastNight: Double?
     let sleepBaselineSeconds: Double?
     let trackingCompleteDays: Int
+    let isAboveTargetWeightRange: Bool
+    let hasFavorableBodyCompositionTrend: Bool
+    init(
+        target: DailyTarget,
+        caloriesLogged: Double,
+        sleepSecondsLastNight: Double?,
+        sleepBaselineSeconds: Double?,
+        trackingCompleteDays: Int,
+        isAboveTargetWeightRange: Bool = false,
+        hasFavorableBodyCompositionTrend: Bool = false
+    ) {
+        self.target = target
+        self.caloriesLogged = caloriesLogged
+        self.sleepSecondsLastNight = sleepSecondsLastNight
+        self.sleepBaselineSeconds = sleepBaselineSeconds
+        self.trackingCompleteDays = trackingCompleteDays
+        self.isAboveTargetWeightRange = isAboveTargetWeightRange
+        self.hasFavorableBodyCompositionTrend = hasFavorableBodyCompositionTrend
+    }
 }
 
 enum CoachMessageCode: String, Codable, Sendable {
@@ -14,6 +33,7 @@ enum CoachMessageCode: String, Codable, Sendable {
     case targetProvisional
     case insufficientTracking
     case targetAdjusted
+    case bodyCompositionProgress
 }
 
 enum CoachFactKey: String, Codable, Sendable {
@@ -95,6 +115,14 @@ enum CoachEngine {
             ))
         }
 
+        if context.isAboveTargetWeightRange,
+           context.hasFavorableBodyCompositionTrend {
+            messages.append(CoachMessage(
+                code: .bodyCompositionProgress,
+                facts: []
+            ))
+        }
+
         if let sleep = context.sleepSecondsLastNight,
            let baseline = context.sleepBaselineSeconds,
            sleep.isFinite,
@@ -121,6 +149,16 @@ struct WeeklyWeightEvidence: Equatable, Sendable {
     let pounds: Double
 }
 
+struct DailyMacroEvidence: Equatable, Sendable {
+    let localDay: String
+    let proteinGrams: Double?
+    let carbohydrateGrams: Double?
+    let fatGrams: Double?
+    let proteinComplete: Bool
+    let carbohydrateComplete: Bool
+    let fatComplete: Bool
+}
+
 struct WeeklyEvidenceSnapshot: Equatable, Sendable {
     let id: UUID
     let capturedAt: Date
@@ -132,6 +170,45 @@ struct WeeklyEvidenceSnapshot: Equatable, Sendable {
     let futureTargets: [DailyTarget]
     let latestDecision: CalibrationDecision?
     let hasImportAnomaly: Bool
+    let averageProteinGrams: Double?
+    let averageCarbohydrateGrams: Double?
+    let averageFatGrams: Double?
+    let macroCoverageComplete: Bool
+    let macroDays: [DailyMacroEvidence]
+
+    init(
+        id: UUID,
+        capturedAt: Date,
+        throughLocalDay: String,
+        completeDays: [CalibrationDay],
+        averageTargetKcal: Double?,
+        currentMaintenanceKcal: Double?,
+        weights: [WeeklyWeightEvidence],
+        futureTargets: [DailyTarget],
+        latestDecision: CalibrationDecision?,
+        hasImportAnomaly: Bool,
+        averageProteinGrams: Double? = nil,
+        averageCarbohydrateGrams: Double? = nil,
+        averageFatGrams: Double? = nil,
+        macroCoverageComplete: Bool = false,
+        macroDays: [DailyMacroEvidence] = []
+    ) {
+        self.id = id
+        self.capturedAt = capturedAt
+        self.throughLocalDay = throughLocalDay
+        self.completeDays = completeDays
+        self.averageTargetKcal = averageTargetKcal
+        self.currentMaintenanceKcal = currentMaintenanceKcal
+        self.weights = weights
+        self.futureTargets = futureTargets
+        self.latestDecision = latestDecision
+        self.hasImportAnomaly = hasImportAnomaly
+        self.averageProteinGrams = averageProteinGrams
+        self.averageCarbohydrateGrams = averageCarbohydrateGrams
+        self.averageFatGrams = averageFatGrams
+        self.macroCoverageComplete = macroCoverageComplete
+        self.macroDays = macroDays
+    }
 
     var completeDayCount: Int { completeDays.count }
     var weighInCount: Int { Set(weights.map(\.localDay)).count }
@@ -247,6 +324,7 @@ struct WeeklyReviewOrchestrator: Sendable {
             decision: decision,
             regeneratedTargets: regeneratedTargets,
             after: snapshot.throughLocalDay,
+            expectedFutureTargets: snapshot.futureTargets,
             expectedLatestDecisionID: snapshot.latestDecision?.id
         )
         return WeeklyReviewResult(

@@ -33,8 +33,21 @@ struct HealthProfile: Codable, Equatable, Sendable {
 }
 
 struct GoalSettings: Codable, Equatable, Sendable {
+    static let settingsKey = "goals"
+
     var displayUnits: DisplayUnits
     var lossRatePoundsPerWeek: Double
     var fallbackProfile: HealthProfile?
     var hasAcknowledgedAggressiveRate: Bool
+    var targetWeightRange: TargetWeightRange? = nil
+    var manualProteinTargetRange: ProteinTargetRange? = nil
+
+    var proteinTarget: ProteinTarget? {
+        if let manualProteinTargetRange {
+            return ProteinTarget(range: manualProteinTargetRange, source: .manual)
+        }
+        return targetWeightRange.map {
+            ProteinTarget(range: ProteinTargetRange(targetWeightRange: $0), source: .targetWeight)
+        }
+    }
 }

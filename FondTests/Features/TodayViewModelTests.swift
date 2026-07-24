@@ -140,6 +140,65 @@ final class TodayViewModelTests: XCTestCase {
         )
     }
 
+    func testNewManualMealUsesTheLocalDayAtSaveTime() async throws {
+        let store = MealStore(database: try AppDatabase.inMemory())
+        let saveDate = Date(timeIntervalSince1970: 1_753_142_400)
+        let editor = MealEditorViewModel(
+            mealStore: store,
+            localDay: "2026-07-21",
+            now: { saveDate },
+            localDayAtSave: { date in
+                XCTAssertEqual(date, saveDate)
+                return "2026-07-22"
+            }
+        )
+        editor.mealName = "Midnight snack"
+        editor.caloriesText = "250"
+
+        let meal = try await editor.save()
+
+        XCTAssertEqual(meal.localDay, "2026-07-22")
+    }
+
+    func testRolloverRestartsTodayOnTheNewLocalDay() async throws {
+        let database = try AppDatabase.inMemory()
+        let targetStore = TargetStore(database: database)
+        let mealStore = MealStore(database: database)
+        try targetStore.save(makeTarget(kilocalories: 2_100, localDay: "2026-07-21"))
+        let nextTarget = makeTarget(kilocalories: 2_250, localDay: "2026-07-22")
+        try targetStore.save(nextTarget)
+        let model = TodayViewModel(mealStore: mealStore, localDay: "2026-07-21")
+        await model.start()
+
+        await model.rollover(to: "2026-07-22")
+
+        XCTAssertEqual(model.localDay, "2026-07-22")
+        XCTAssertEqual(model.target, nextTarget)
+        XCTAssertEqual(model.confirmedCalories, 0)
+    }
+
+    func testNextLocalDayStartHandlesDaylightSavingBoundary() throws {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = try XCTUnwrap(TimeZone(identifier: "America/Los_Angeles"))
+        let noonBeforeSpringForward = try XCTUnwrap(calendar.date(from: DateComponents(
+            year: 2026,
+            month: 3,
+            day: 8,
+            hour: 12
+        )))
+
+        let nextStart = LocalDay.startOfNextDay(
+            after: noonBeforeSpringForward,
+            calendar: calendar
+        )
+
+        let components = calendar.dateComponents([.year, .month, .day, .hour], from: nextStart)
+        XCTAssertEqual(components.year, 2026)
+        XCTAssertEqual(components.month, 3)
+        XCTAssertEqual(components.day, 9)
+        XCTAssertEqual(components.hour, 0)
+    }
+
     private func sleepObservation(day: String, hours: Double, timestamp: TimeInterval) -> HealthObservation {
         HealthObservation(
             id: UUID(),
@@ -153,9 +212,12 @@ final class TodayViewModelTests: XCTestCase {
         )
     }
 
-    private func makeTarget(kilocalories: Double) -> DailyTarget {
+    private func makeTarget(
+        kilocalories: Double,
+        localDay: String = "2026-07-21"
+    ) -> DailyTarget {
         DailyTarget(
-            localDay: "2026-07-21",
+            localDay: localDay,
             maintenanceKcal: 2_400,
             restingFloorKcal: 1_500,
             desiredDeficitKcal: 300,

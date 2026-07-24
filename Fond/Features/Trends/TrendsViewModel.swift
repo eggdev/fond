@@ -19,11 +19,64 @@ struct SmoothedWeightPoint: Identifiable, Equatable, Sendable {
     let pounds: Double
 }
 
+struct MacroWindowSummary: Equatable, Sendable {
+    let calendarDayCount: Int
+    let completeDayCount: Int
+    let proteinCompleteDayCount: Int
+    let carbohydrateCompleteDayCount: Int
+    let fatCompleteDayCount: Int
+    let averageProteinGrams: Double?
+    let averageCarbohydrateGrams: Double?
+    let averageFatGrams: Double?
+    let proteinTargetReachedPercent: Double?
+}
+
+struct BodyCompositionReading: Identifiable, Equatable, Sendable {
+    var id: HealthMetric { metric }
+    var isStale: Bool {
+        guard let measured = LocalDay.date(for: localDay),
+              let cutoff = Calendar.current.date(byAdding: .day, value: -14, to: .now) else {
+            return false
+        }
+        return measured < cutoff
+    }
+
+    let metric: HealthMetric
+    let value: Double
+    let unit: String
+    let localDay: String
+    let evidenceKind: HealthEvidenceKind
+    let sourceBundle: String?
+    let sourceDevice: String?
+    let change: Double?
+    let changeStartLocalDay: String?
+    let sampleCount: Int
+}
+
+struct LatestHealthSummary: Equatable, Sendable {
+    let latestWeightPounds: Double?
+    let latestWeightLocalDay: String?
+    let lastSleepHours: Double?
+    let lastSleepLocalDay: String?
+    let activeEnergyTodayKcal: Double?
+    let activeEnergyYesterdayKcal: Double?
+    let newestSampleAt: Date?
+    let bodyCompositionReadings: [BodyCompositionReading]
+}
+
 struct TrendsSummary: Equatable, Sendable {
     let smoothedWeightPounds: Double?
     let averageConfirmedIntakeKcal: Double
     let averageTargetKcal: Double
     let estimatedDailyDeficitKcal: Double?
+    let averageProteinGrams: Double?
+    let averageCarbohydrateGrams: Double?
+    let averageFatGrams: Double?
+    let macroCoverageComplete: Bool
+    let weeklyMacros: MacroWindowSummary
+    let monthlyMacros: MacroWindowSummary
+    let proteinTarget: ProteinTarget?
+    let targetWeightRange: TargetWeightRange?
     let completeDayCount: Int
     let weighInCount: Int
     let eligibility: TrendsEligibility
@@ -38,44 +91,65 @@ struct TrendsSummary: Equatable, Sendable {
 @Observable
 final class TrendsViewModel {
     private(set) var summary: TrendsSummary?
+    private(set) var latestHealth: LatestHealthSummary?
     private(set) var emptyReason: TrendsEmptyReason?
     private(set) var errorMessage: String?
-    private(set) var isLoading = false
+    private(set) var healthErrorMessage: String?
 
     private let targetStore: TargetStore
-    private let throughLocalDay: String
+    private let requestedThroughLocalDay: String?
     private let now: @Sendable () -> Date
+    private let calendar: Calendar
 
     init(
         targetStore: TargetStore,
-        throughLocalDay: String = LocalDay.identifier(),
+        throughLocalDay: String? = nil,
+        calendar: Calendar = .current,
         now: @escaping @Sendable () -> Date = { .now }
     ) {
         self.targetStore = targetStore
-        self.throughLocalDay = throughLocalDay
+        requestedThroughLocalDay = throughLocalDay
+        self.calendar = calendar
         self.now = now
     }
 
     func load() async {
-        isLoading = true
-        defer { isLoading = false }
-        let store = targetStore
-        let day = throughLocalDay
         let currentDate = now()
+        let day = requestedThroughLocalDay
+            ?? LocalDay.identifier(for: currentDate, calendar: calendar)
+        let store = targetStore
+        let calendar = calendar
         do {
-            let result = try await Task.detached {
-                try WeeklyReviewOrchestrator(targetStore: store).reviewIfNeeded(
+            let loaded = try await Task.detached {
+                let review = try WeeklyReviewOrchestrator(targetStore: store).reviewIfNeeded(
                     through: day,
                     now: currentDate
                 )
+                let goals = try SettingsStore(database: store.database).value(
+                    for: GoalSettings.settingsKey,
+                    as: GoalSettings.self
+                )
+                return (review, goals)
             }.value
-            apply(result)
+            apply(loaded.0, goals: loaded.1)
         } catch {
             errorMessage = "Trends couldn’t refresh. Your saved records are still on this device."
         }
+        do {
+            latestHealth = try await Task.detached {
+                try Self.loadLatestHealth(
+                    store: HealthStore(database: store.database),
+                    calendar: calendar,
+                    throughLocalDay: day
+                )
+            }.value
+            healthErrorMessage = nil
+        } catch {
+            healthErrorMessage = "Apple Health couldn’t update. Fond is showing your last saved readings."
+        }
     }
 
-    private func apply(_ result: WeeklyReviewResult?) {
+    private func apply(_ result: WeeklyReviewResult?, goals: GoalSettings?) {
         guard let result else {
             summary = nil
             emptyReason = .noCompleteDays
@@ -112,6 +186,26 @@ final class TrendsViewModel {
             averageConfirmedIntakeKcal: averageIntake,
             averageTargetKcal: averageTarget,
             estimatedDailyDeficitKcal: estimatedDeficit,
+            averageProteinGrams: snapshot.averageProteinGrams,
+            averageCarbohydrateGrams: snapshot.averageCarbohydrateGrams,
+            averageFatGrams: snapshot.averageFatGrams,
+            macroCoverageComplete: snapshot.macroCoverageComplete,
+            weeklyMacros: Self.macroWindow(
+                snapshot.macroDays,
+                calendarDays: 7,
+                through: snapshot.throughLocalDay,
+                calendar: calendar,
+                proteinTarget: goals?.proteinTarget
+            ),
+            monthlyMacros: Self.macroWindow(
+                snapshot.macroDays,
+                calendarDays: 30,
+                through: snapshot.throughLocalDay,
+                calendar: calendar,
+                proteinTarget: goals?.proteinTarget
+            ),
+            proteinTarget: goals?.proteinTarget,
+            targetWeightRange: goals?.targetWeightRange,
             completeDayCount: snapshot.completeDayCount,
             weighInCount: snapshot.weighInCount,
             eligibility: eligibility,
@@ -123,6 +217,234 @@ final class TrendsViewModel {
         )
         emptyReason = nil
         errorMessage = nil
+    }
+
+    private nonisolated static func loadLatestHealth(
+        store: HealthStore,
+        calendar: Calendar,
+        throughLocalDay today: String
+    ) throws -> LatestHealthSummary? {
+        guard let todayDate = LocalDay.date(for: today, calendar: calendar),
+              let yesterdayDate = calendar.date(byAdding: .day, value: -1, to: todayDate),
+              let sleepStartDate = calendar.date(byAdding: .day, value: -2, to: todayDate),
+              let bodyHistoryStartDate = calendar.date(byAdding: .day, value: -55, to: todayDate)
+        else {
+            preconditionFailure("Calendar must support recent local-day arithmetic")
+        }
+        let yesterday = LocalDay.identifier(for: yesterdayDate, calendar: calendar)
+        let sleepStart = LocalDay.identifier(for: sleepStartDate, calendar: calendar)
+        let bodyHistoryStart = LocalDay.identifier(for: bodyHistoryStartDate, calendar: calendar)
+        let active = try store.observations(
+            metric: .activeEnergy,
+            fromLocalDay: yesterday,
+            throughLocalDay: today
+        )
+        let sleep = try store.observations(
+            metric: .sleep,
+            fromLocalDay: sleepStart,
+            throughLocalDay: today
+        )
+        var recentObservations = active
+        recentObservations.append(contentsOf: sleep)
+        let aggregates = HealthAggregator(
+            calendar: calendar,
+            preferredSourceBundles: HealthSource.preferredBundles
+        ).dailyAggregates(from: recentObservations)
+        let bodyMetrics: [HealthMetric] = [
+            .bodyMass, .height, .bodyFatPercentage, .bodyMassIndex,
+            .leanBodyMass
+        ]
+        let bodyHistories = try Dictionary(uniqueKeysWithValues: bodyMetrics.map { metric in
+            (
+                metric,
+                try store.observations(
+                    metric: metric,
+                    fromLocalDay: bodyHistoryStart,
+                    throughLocalDay: today
+                )
+            )
+        })
+        let latestWeight = bodyHistories[.bodyMass]?.last
+        recentObservations.append(contentsOf: bodyHistories.values.compactMap(\.last))
+        let bodyComposition = bodyCompositionReadings(histories: bodyHistories)
+        let lastSleep = aggregates.last { $0.sleepSeconds != nil }
+        let newestSampleAt = recentObservations.reduce(nil as Date?) { latest, observation in
+            max(latest ?? observation.endAt, observation.endAt)
+        }
+        let summary = LatestHealthSummary(
+            latestWeightPounds: latestWeight.map { $0.value * 2.204_622_621_8 },
+            latestWeightLocalDay: latestWeight?.localDay,
+            lastSleepHours: lastSleep?.sleepSeconds.map { $0 / 3_600 },
+            lastSleepLocalDay: lastSleep?.localDay,
+            activeEnergyTodayKcal: aggregates.first {
+                $0.localDay == today
+            }?.activeEnergyKilocalories,
+            activeEnergyYesterdayKcal: aggregates.first {
+                $0.localDay == yesterday
+            }?.activeEnergyKilocalories,
+            newestSampleAt: newestSampleAt,
+            bodyCompositionReadings: bodyComposition,
+        )
+        let hasData = summary.latestWeightPounds != nil
+            || summary.lastSleepHours != nil
+            || summary.activeEnergyTodayKcal != nil
+            || summary.activeEnergyYesterdayKcal != nil
+            || !summary.bodyCompositionReadings.isEmpty
+        return hasData ? summary : nil
+    }
+
+    private nonisolated static func bodyCompositionReadings(
+        histories: [HealthMetric: [HealthObservation]]
+    ) -> [BodyCompositionReading] {
+        let weight = histories[.bodyMass]?.last
+        let bodyFat = histories[.bodyFatPercentage]?.last
+        var readings: [BodyCompositionReading] = []
+        if let bodyFat {
+            readings.append(reading(
+                bodyFat,
+                history: histories[.bodyFatPercentage] ?? [],
+                scale: 100,
+                unit: "%"
+            ))
+        }
+
+        let derivedBMI = weight.flatMap { weight -> BodyCompositionReading? in
+            guard let height = histories[.height]?.last, height.value > 0 else { return nil }
+            return derivedReading(
+                metric: .bodyMassIndex,
+                value: weight.value / (height.value * height.value),
+                unit: "BMI",
+                localDay: weight.localDay
+            )
+        }
+        if let bodyMassIndex = histories[.bodyMassIndex]?.last,
+           derivedBMI == nil || bodyMassIndex.localDay >= (derivedBMI?.localDay ?? "") {
+            readings.append(reading(
+                bodyMassIndex,
+                history: histories[.bodyMassIndex] ?? [],
+                scale: 1,
+                unit: "BMI"
+            ))
+        } else if let derivedBMI {
+            readings.append(derivedBMI)
+        }
+
+        let derivedLeanMass = weight.flatMap { weight -> BodyCompositionReading? in
+            guard let bodyFat, weight.localDay == bodyFat.localDay else { return nil }
+            return derivedReading(
+                metric: .leanBodyMass,
+                value: weight.value * (1 - bodyFat.value) * 2.204_622_621_8,
+                unit: "lb",
+                localDay: weight.localDay
+            )
+        }
+        if let leanMass = histories[.leanBodyMass]?.last,
+           derivedLeanMass == nil || leanMass.localDay >= (derivedLeanMass?.localDay ?? "") {
+            readings.append(massReading(
+                leanMass,
+                history: histories[.leanBodyMass] ?? []
+            ))
+        } else if let derivedLeanMass {
+            readings.append(derivedLeanMass)
+        }
+        return readings
+    }
+
+    private nonisolated static func massReading(
+        _ observation: HealthObservation,
+        history: [HealthObservation]
+    ) -> BodyCompositionReading {
+        reading(observation, history: history, scale: 2.204_622_621_8, unit: "lb")
+    }
+
+    private nonisolated static func reading(
+        _ observation: HealthObservation,
+        history: [HealthObservation],
+        scale: Double,
+        unit: String
+    ) -> BodyCompositionReading {
+        let first = history.first
+        return BodyCompositionReading(
+            metric: observation.metric,
+            value: observation.value * scale,
+            unit: unit,
+            localDay: observation.localDay,
+            evidenceKind: observation.evidenceKind,
+            sourceBundle: observation.sourceBundle,
+            sourceDevice: observation.sourceDevice,
+            change: first.flatMap {
+                $0.id == observation.id ? nil : (observation.value - $0.value) * scale
+            },
+            changeStartLocalDay: first.flatMap {
+                $0.id == observation.id ? nil : $0.localDay
+            },
+            sampleCount: history.count
+        )
+    }
+
+    private nonisolated static func derivedReading(
+        metric: HealthMetric,
+        value: Double,
+        unit: String,
+        localDay: String
+    ) -> BodyCompositionReading {
+        BodyCompositionReading(
+            metric: metric,
+            value: value,
+            unit: unit,
+            localDay: localDay,
+            evidenceKind: .derived,
+            sourceBundle: nil,
+            sourceDevice: nil,
+            change: nil,
+            changeStartLocalDay: nil,
+            sampleCount: 1
+        )
+    }
+
+    private static func macroWindow(
+        _ days: [DailyMacroEvidence],
+        calendarDays: Int,
+        through localDay: String,
+        calendar: Calendar,
+        proteinTarget: ProteinTarget?
+    ) -> MacroWindowSummary {
+        guard let endDate = LocalDay.date(for: localDay, calendar: calendar),
+              let startDate = calendar.date(
+                byAdding: .day,
+                value: -(calendarDays - 1),
+                to: endDate
+              )
+        else {
+            preconditionFailure("Calendar must support macro window arithmetic")
+        }
+        let startLocalDay = LocalDay.identifier(for: startDate, calendar: calendar)
+        let window = days.filter { $0.localDay >= startLocalDay && $0.localDay <= localDay }
+        let proteinDays = window.filter(\.proteinComplete)
+        let carbohydrateDays = window.filter(\.carbohydrateComplete)
+        let fatDays = window.filter(\.fatComplete)
+        let reachedPercent = proteinTarget.flatMap { target -> Double? in
+            guard !proteinDays.isEmpty else { return nil }
+            let reachedCount = proteinDays.filter {
+                ($0.proteinGrams ?? -.infinity) >= target.range.minimumGrams
+            }.count
+            return Double(reachedCount) / Double(proteinDays.count) * 100
+        }
+        return MacroWindowSummary(
+            calendarDayCount: calendarDays,
+            completeDayCount: window.count,
+            proteinCompleteDayCount: proteinDays.count,
+            carbohydrateCompleteDayCount: carbohydrateDays.count,
+            fatCompleteDayCount: fatDays.count,
+            averageProteinGrams: average(proteinDays.compactMap(\.proteinGrams)),
+            averageCarbohydrateGrams: average(carbohydrateDays.compactMap(\.carbohydrateGrams)),
+            averageFatGrams: average(fatDays.compactMap(\.fatGrams)),
+            proteinTargetReachedPercent: reachedPercent
+        )
+    }
+
+    private static func average(_ values: [Double]) -> Double? {
+        values.isEmpty ? nil : values.reduce(0, +) / Double(values.count)
     }
 
     private static func smoothedPoints(
@@ -176,13 +498,18 @@ final class TrendsViewModel {
             direction = trend.weeklyChangePounds < 0 ? "down" : "up"
         }
         let weeklyMagnitude = abs(trend.weeklyChangePounds)
-        return "Smoothed weight moved from \(first.pounds.formatted(.number.precision(.fractionLength(1)))) to \(last.pounds.formatted(.number.precision(.fractionLength(1)))) lb, about \(weeklyMagnitude.formatted(.number.precision(.fractionLength(1)))) lb \(direction) per week."
+            .formatted(.number.precision(.fractionLength(1)))
+        let firstWeight = first.pounds.formatted(.number.precision(.fractionLength(1)))
+        let lastWeight = last.pounds.formatted(.number.precision(.fractionLength(1)))
+        return "Smoothed weight moved from \(firstWeight) to \(lastWeight) lb, "
+            + "about \(weeklyMagnitude) lb \(direction) per week."
     }
 
     private static func explanation(for reason: CalibrationReason) -> String {
         switch reason {
         case .adjusted:
-            "Fond used at least 14 complete days and an eligible weight trend, then capped this weekly change at 100 calories."
+            "Fond used at least 14 complete days and an eligible weight trend, "
+                + "then capped this weekly change at 100 calories."
         case .belowThreshold:
             "The evidence was eligible, but the estimated change was under 50 calories, so Fond held the target steady."
         case .insufficientCompleteDays:

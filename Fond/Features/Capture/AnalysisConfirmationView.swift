@@ -12,19 +12,30 @@ struct AnalysisConfirmationView: View {
     @State private var actionError: String?
 
     var body: some View {
-        EditorialScaffold(chapter: model.phase == .confirmed ? "SAVED · REVIEWED MEAL" : "REVIEW · PHOTO ESTIMATE") {
+        EditorialScaffold(
+            chapter: model.phase == .confirmed ? "SAVED · REVIEWED MEAL" : "REVIEW · PHOTO ESTIMATE"
+        ) {
             VStack(alignment: .leading, spacing: 12) {
                 Text(model.phase == .confirmed ? "This meal is yours." : "Make the estimate yours.")
                     .editorialTitle()
                     .accessibilityAddTraits(.isHeader)
-                Text(model.phase == .confirmed
-                     ? "Your corrections are the final record. Save this combination if you eat it often."
-                     : "Fond’s estimate is only a candidate. Check portions and hidden calories before it counts toward today.")
+                Text(
+                    model.phase == .confirmed
+                        ? "Your corrections are the final record. Save this combination if you eat it often."
+                        : """
+                        Fond’s estimate is only a candidate. Check portions and hidden calories \
+                        before it counts toward today.
+                        """
+                )
                     .editorialBody()
             }
 
             if let range = model.totalRange {
                 rangeSection(range)
+            }
+
+            if let summary = model.meal?.macroSummary {
+                macroSection(summary)
             }
 
             VStack(alignment: .leading, spacing: 18) {
@@ -99,9 +110,9 @@ struct AnalysisConfirmationView: View {
     private func rangeSection(_ range: CalorieRange) -> some View {
         let isFinal = model.phase == .confirmed
         let isExact = range.lower == range.upper
-        let value = isExact
-            ? "\(range.lower.formatted(.number.precision(.fractionLength(0)))) kcal"
-            : "\(range.lower.formatted(.number.precision(.fractionLength(0))))–\(range.upper.formatted(.number.precision(.fractionLength(0)))) kcal"
+        let lower = range.lower.formatted(.number.precision(.fractionLength(0)))
+        let upper = range.upper.formatted(.number.precision(.fractionLength(0)))
+        let value = isExact ? "\(lower) kcal" : "\(lower)–\(upper) kcal"
         return VStack(alignment: .leading, spacing: 8) {
             sectionLabel(isFinal ? "REVIEWED TOTAL" : "ESTIMATED TOTAL RANGE")
             Text(value)
@@ -115,6 +126,51 @@ struct AnalysisConfirmationView: View {
         }
         .accessibilityElement(children: .combine)
         .accessibilityIdentifier("analysis-calorie-range")
+    }
+
+    private func macroSection(_ summary: MacroSummary) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            sectionLabel("MACROS")
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 22) {
+                    macro("Protein", summary.protein)
+                    macro("Carbs", summary.carbohydrate)
+                    macro("Fat", summary.fat)
+                }
+                VStack(alignment: .leading, spacing: 8) {
+                    macro("Protein", summary.protein)
+                    macro("Carbs", summary.carbohydrate)
+                    macro("Fat", summary.fat)
+                }
+            }
+            if let reconciliation = summary.reconciliation,
+               reconciliation.status == .needsReview {
+                Text(reconciliation.message)
+                    .font(.footnote)
+                    .foregroundStyle(AppPalette.error)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityIdentifier("analysis-macro-reconciliation-warning")
+            }
+        }
+        .accessibilityIdentifier("analysis-macro-summary")
+    }
+
+    private func macro(_ label: String, _ amount: MacroAmount) -> some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text(label.uppercased())
+                .font(.caption2.weight(.semibold))
+                .tracking(0.8)
+                .foregroundStyle(AppPalette.moss)
+            Text(macroValue(amount))
+            .font(.body.monospacedDigit().weight(.semibold))
+            .foregroundStyle(AppPalette.ink)
+        }
+    }
+
+    private func macroValue(_ amount: MacroAmount) -> String {
+        guard let grams = amount.knownGrams else { return "Not recorded" }
+        let prefix = amount.coverage.isComplete ? "" : "≥"
+        return "\(prefix)\(grams.formatted(.number.precision(.fractionLength(0...1)))) g"
     }
 
     private var recipeSection: some View {
@@ -217,30 +273,87 @@ private struct EditableCandidateItem: View {
                 Spacer()
                 ConfidenceBadge(confidence: item.confidence)
             }
+            if let provenance = item.nutritionProvenance {
+                Text(provenanceDescription(provenance))
+                    .font(.footnote)
+                    .foregroundStyle(AppPalette.secondaryInk)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityIdentifier("analysis-item-source-\(index)")
+            }
 
             field("Item", text: $name, identifier: "analysis-item-name-\(index)")
             ViewThatFits(in: .horizontal) {
                 HStack(alignment: .top, spacing: 14) {
-                    field("Amount", text: $amount, identifier: "analysis-item-amount-\(index)", keyboard: .decimalPad)
+                    field(
+                        "Amount",
+                        text: $amount,
+                        identifier: "analysis-item-amount-\(index)",
+                        keyboard: .decimalPad
+                    )
                     field("Unit", text: $unit, identifier: "analysis-item-unit-\(index)")
-                    field("Calories", text: $calories, identifier: "analysis-item-calories-\(index)", keyboard: .decimalPad)
+                    field(
+                        "Calories",
+                        text: $calories,
+                        identifier: "analysis-item-calories-\(index)",
+                        keyboard: .decimalPad
+                    )
                 }
                 VStack(alignment: .leading, spacing: 12) {
-                    field("Amount", text: $amount, identifier: "analysis-item-amount-\(index)", keyboard: .decimalPad)
+                    field(
+                        "Amount",
+                        text: $amount,
+                        identifier: "analysis-item-amount-\(index)",
+                        keyboard: .decimalPad
+                    )
                     field("Unit", text: $unit, identifier: "analysis-item-unit-\(index)")
-                    field("Calories", text: $calories, identifier: "analysis-item-calories-\(index)", keyboard: .decimalPad)
+                    field(
+                        "Calories",
+                        text: $calories,
+                        identifier: "analysis-item-calories-\(index)",
+                        keyboard: .decimalPad
+                    )
                 }
             }
             ViewThatFits(in: .horizontal) {
                 HStack(alignment: .top, spacing: 14) {
-                    field("Protein g", text: $protein, identifier: "analysis-item-protein-\(index)", keyboard: .decimalPad)
-                    field("Carbs g", text: $carbohydrate, identifier: "analysis-item-carbs-\(index)", keyboard: .decimalPad)
-                    field("Fat g", text: $fat, identifier: "analysis-item-fat-\(index)", keyboard: .decimalPad)
+                    field(
+                        "Protein g",
+                        text: $protein,
+                        identifier: "analysis-item-protein-\(index)",
+                        keyboard: .decimalPad
+                    )
+                    field(
+                        "Carbs g",
+                        text: $carbohydrate,
+                        identifier: "analysis-item-carbs-\(index)",
+                        keyboard: .decimalPad
+                    )
+                    field(
+                        "Fat g",
+                        text: $fat,
+                        identifier: "analysis-item-fat-\(index)",
+                        keyboard: .decimalPad
+                    )
                 }
                 VStack(alignment: .leading, spacing: 12) {
-                    field("Protein g", text: $protein, identifier: "analysis-item-protein-\(index)", keyboard: .decimalPad)
-                    field("Carbs g", text: $carbohydrate, identifier: "analysis-item-carbs-\(index)", keyboard: .decimalPad)
-                    field("Fat g", text: $fat, identifier: "analysis-item-fat-\(index)", keyboard: .decimalPad)
+                    field(
+                        "Protein g",
+                        text: $protein,
+                        identifier: "analysis-item-protein-\(index)",
+                        keyboard: .decimalPad
+                    )
+                    field(
+                        "Carbs g",
+                        text: $carbohydrate,
+                        identifier: "analysis-item-carbs-\(index)",
+                        keyboard: .decimalPad
+                    )
+                    field(
+                        "Fat g",
+                        text: $fat,
+                        identifier: "analysis-item-fat-\(index)",
+                        keyboard: .decimalPad
+                    )
                 }
             }
 
@@ -285,21 +398,54 @@ private struct EditableCandidateItem: View {
         .frame(maxWidth: .infinity, alignment: .leading)
     }
 
+    private func provenanceDescription(_ provenance: NutritionProvenance) -> String {
+        let source = switch provenance.sourceKind {
+        case .labelObserved: "Nutrition Facts label"
+        case .catalogResolved: provenance.provider ?? "Verified food catalog"
+        case .modelEstimated: "Photo or description estimate"
+        case .manual: "Manual entry"
+        case .legacy: "Earlier saved entry"
+        }
+        var details = [source]
+        if let basis = provenance.nutrientBasis {
+            details.append(basis)
+        }
+        if !provenance.correctionFields.isEmpty {
+            let fields = provenance.correctionFields
+                .map(\.rawValue)
+                .joined(separator: ", ")
+            details.append("User corrected \(fields)")
+        }
+        return details.joined(separator: " · ")
+    }
 
     private func persist() async {
-        guard let amountValue = Double(amount), amountValue >= 0,
-              let calorieValue = Double(calories), calorieValue >= 0 else {
-            statusMessage = "Enter nonnegative amount and calories"
+        let normalizedName = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        let normalizedUnit = unit.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !normalizedName.isEmpty,
+              !normalizedUnit.isEmpty,
+              let amountValue = LocalizedDecimalParser.parse(amount),
+              amountValue.isFinite,
+              amountValue > 0,
+              let calorieValue = LocalizedDecimalParser.parse(calories),
+              Self.isValidNutrient(calorieValue),
+              Self.isValidOptionalNutrient(protein),
+              Self.isValidOptionalNutrient(carbohydrate),
+              Self.isValidOptionalNutrient(fat) else {
+            statusMessage = "Enter a positive amount and nonnegative nutrition values"
             return
         }
         var corrected = item
-        corrected.name = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        corrected.name = normalizedName
         corrected.amount = amountValue
-        corrected.unit = unit.trimmingCharacters(in: .whitespacesAndNewlines)
+        corrected.unit = normalizedUnit
         corrected.calories = calorieValue
         corrected.proteinGrams = Self.optionalDouble(protein)
         corrected.carbohydrateGrams = Self.optionalDouble(carbohydrate)
         corrected.fatGrams = Self.optionalDouble(fat)
+        corrected.nutritionProvenance = item.nutritionProvenance?
+            .recordingCorrections(Self.correctionFields(from: item, to: corrected))
+            ?? .manual
         do {
             try await save(corrected)
             statusMessage = "Correction saved"
@@ -312,7 +458,35 @@ private struct EditableCandidateItem: View {
         value?.formatted(.number.precision(.fractionLength(0...1))) ?? ""
     }
 
+    private static func correctionFields(
+        from original: MealItem,
+        to corrected: MealItem
+    ) -> [NutritionCorrectionField] {
+        var fields: [NutritionCorrectionField] = []
+        if original.name != corrected.name { fields.append(.name) }
+        if original.amount != corrected.amount { fields.append(.amount) }
+        if original.unit != corrected.unit { fields.append(.unit) }
+        if original.calories != corrected.calories { fields.append(.calories) }
+        if original.proteinGrams != corrected.proteinGrams { fields.append(.protein) }
+        if original.carbohydrateGrams != corrected.carbohydrateGrams {
+            fields.append(.carbohydrate)
+        }
+        if original.fatGrams != corrected.fatGrams { fields.append(.fat) }
+        return fields
+    }
+
+    private static func isValidNutrient(_ value: Double) -> Bool {
+        value.isFinite && value >= 0 && value <= 100_000
+    }
+
+    private static func isValidOptionalNutrient(_ text: String) -> Bool {
+        let normalized = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        return normalized.isEmpty
+            || LocalizedDecimalParser.parse(normalized).map(isValidNutrient) == true
+    }
+
     private static func optionalDouble(_ text: String) -> Double? {
-        text.isEmpty ? nil : Double(text)
+        let normalized = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        return normalized.isEmpty ? nil : LocalizedDecimalParser.parse(normalized)
     }
 }

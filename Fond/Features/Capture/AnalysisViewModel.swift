@@ -30,6 +30,7 @@ final class AnalysisViewModel {
     private(set) var clarificationPrompts: [AnalyzerClarificationPrompt] = []
     private(set) var isOffline = false
     private(set) var isConfigurationUnavailable = false
+    private(set) var isTextOnly = false
 
     private(set) var errorMessage: String?
     var consumedServings = 1.0
@@ -78,6 +79,7 @@ final class AnalysisViewModel {
         mode: MealCaptureMode,
         hints: String?
     ) async {
+        isTextOnly = false
         phase = .processing
         errorMessage = nil
         do {
@@ -102,6 +104,7 @@ final class AnalysisViewModel {
         mode: MealCaptureMode,
         hints: String?
     ) async {
+        isTextOnly = false
         phase = .processing
         errorMessage = nil
         do {
@@ -121,6 +124,23 @@ final class AnalysisViewModel {
         }
     }
 
+    func submitText(hints: String) async {
+        phase = .processing
+        isTextOnly = true
+        errorMessage = nil
+        do {
+            let newRequestID = try await queue.enqueueText(
+                mealID: UUID(),
+                hints: hints
+            )
+            queueDidChange()
+            await load(requestID: newRequestID)
+        } catch {
+            phase = .idle
+            errorMessage = Self.textMessage(for: error)
+        }
+    }
+
     func load(requestID: UUID) async {
         self.requestID = requestID
         guard let snapshot = await queue.snapshot(requestID: requestID) else {
@@ -130,6 +150,7 @@ final class AnalysisViewModel {
             clarificationPrompts = []
             isOffline = false
             isConfigurationUnavailable = false
+            isTextOnly = false
             errorMessage = "This analysis is no longer available."
             return
         }
@@ -144,21 +165,28 @@ final class AnalysisViewModel {
         clarificationPrompts = snapshot.result?.clarificationPrompts ?? []
         isOffline = snapshot.lastErrorCode?.hasPrefix("network_") == true
         isConfigurationUnavailable = snapshot.lastErrorCode == "configuration_unavailable"
+        isTextOnly = snapshot.imageRelativePath == nil
         switch snapshot.status {
         case .pending, .processing:
             phase = .waitingForRetry
             if isConfigurationUnavailable {
-                errorMessage = "Photo analysis isn’t configured in this build. You can keep this photo and enter the meal manually."
+                errorMessage = "Private analysis isn’t configured in this build. Your saved entry remains available for manual logging."
+            } else if isOffline {
+                errorMessage = "Saved offline. Fond will retry when a connection is available while Fond is open."
             } else {
-                errorMessage = isOffline
-                    ? "Saved offline. Fond will retry when a connection is available while Fond is open."
+                errorMessage = isTextOnly
+                    ? "Your meal description is saved. Analysis will retry automatically while Fond is open."
                     : "The photo is saved. Analysis will retry automatically while Fond is open."
             }
         case .manualRetry:
             phase = .manualRetryRequired
-            errorMessage = isConfigurationUnavailable
-                ? "Photo analysis isn’t configured in this build. You can keep this photo and enter the meal manually."
-                : "The photo is still saved. Retry when you are ready."
+            if isConfigurationUnavailable {
+                errorMessage = "Private analysis isn’t configured in this build. Your saved entry remains available for manual logging."
+            } else {
+                errorMessage = isTextOnly
+                    ? "Your meal description is still saved. Retry when you are ready."
+                    : "The photo is still saved. Retry when you are ready."
+            }
         case .completed:
             if meal?.state == .confirmed {
                 phase = .confirmed
@@ -265,6 +293,13 @@ final class AnalysisViewModel {
 
     private var currentDate: Date {
         fixedNow ?? .now
+    }
+
+    private static func textMessage(for error: Error) -> String {
+        if error as? PendingAnalysisQueueError == .invalidHints {
+            return "Enter a meal description before asking Fond to analyze it."
+        }
+        return "The meal description could not be saved for analysis."
     }
 
     private static func message(for error: Error) -> String {

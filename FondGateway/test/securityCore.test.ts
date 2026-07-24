@@ -5,14 +5,17 @@ import { describe, expect, it } from "vitest";
 import {
   AppAttestVerifier,
   canonicalAnalyzePayload,
+  canonicalBarcodePayload,
   makeAppAttestVerifierTestLayer,
   sha256Hex,
   type AssertionInput,
   type AttestationInput,
 } from "../src/appAttest.js";
-import type { AnalyzeRequestV1 } from "../src/contracts.js";
+import type { AnalyzeRequest, BarcodeLookupRequest } from "../src/contracts.js";
 import { AuthorizationRejected, SecurityStateError } from "../src/errors.js";
 import {
+  APP_ATTEST_RATE_LIMIT_CAPACITY,
+  APP_ATTEST_RATE_LIMIT_PERIOD_MILLISECONDS,
   CHALLENGE_TTL_MILLISECONDS,
   InstallationSecurityCore,
   InstallationSecurityCoreLayer,
@@ -31,9 +34,15 @@ const imageBase64 = Buffer.from(jpeg).toString("base64");
 const imageSHA256 = sha256Hex(jpeg);
 const initialNow = Date.UTC(2026, 6, 21, 12, 0, 0);
 
+type MemoryRateLimit = {
+  readonly tokens: number;
+  readonly updatedAt: number;
+};
+
 type MemoryState = {
   challenges: Map<string, ChallengeRecord>;
   requests: Map<string, number>;
+  rateLimits: Map<string, MemoryRateLimit>;
   installation: InstallationRecord | null;
 };
 
@@ -43,6 +52,9 @@ function cloneState(state: MemoryState): MemoryState {
       [...state.challenges].map(([key, value]) => [key, structuredClone(value)]),
     ),
     requests: new Map(state.requests),
+    rateLimits: new Map(
+      [...state.rateLimits].map(([key, value]) => [key, structuredClone(value)]),
+    ),
     installation:
       state.installation === null ? null : structuredClone(state.installation),
   };
@@ -52,6 +64,7 @@ function makeMemoryDatabase() {
   let state: MemoryState = {
     challenges: new Map(),
     requests: new Map(),
+    rateLimits: new Map(),
     installation: null,
   };
 
@@ -95,6 +108,22 @@ function makeMemoryDatabase() {
       state.requests.set(requestId, expiresAt);
       return true;
     },
+    consumeRateLimit(scope, keyHash, capacity, refillPerMillisecond, now) {
+      const id = `${scope}:${keyHash}`;
+      const previous = state.rateLimits.get(id);
+      const updatedAt = Math.max(previous?.updatedAt ?? now, now);
+      const elapsed = Math.max(0, now - (previous?.updatedAt ?? now));
+      const available = Math.min(
+        capacity,
+        (previous?.tokens ?? capacity) + elapsed * refillPerMillisecond,
+      );
+      const allowed = available >= 1;
+      state.rateLimits.set(id, {
+        tokens: allowed ? available - 1 : available,
+        updatedAt,
+      });
+      return allowed;
+    },
     advanceSignCount(requestedKeyId, expectedSignCount, nextSignCount, lastUsedAt) {
       if (
         state.installation?.keyId !== requestedKeyId ||
@@ -125,6 +154,8 @@ function makeMemoryDatabase() {
             },
           }).pipe(Effect.uninterruptible);
         }),
+      checkHealth: Effect.void,
+      purgeInactiveInstallations: () => Effect.succeed(0),
     }),
   );
 
@@ -168,9 +199,9 @@ class DeterministicVerifier {
   });
 }
 
-function analyzeRequest(overrides: Partial<AnalyzeRequestV1> = {}): AnalyzeRequestV1 {
+function analyzeRequest(overrides: Partial<AnalyzeRequest> = {}): AnalyzeRequest {
   return {
-    schemaVersion: 1,
+    schemaVersion: 3,
     requestId: "123e4567-e89b-42d3-a456-426614174000",
     mode: "meal",
     imageBase64,
@@ -182,7 +213,7 @@ function analyzeRequest(overrides: Partial<AnalyzeRequestV1> = {}): AnalyzeReque
   };
 }
 
-function assertionFor(request: AnalyzeRequestV1, signCount: number): Uint8Array {
+function assertionFor(request: AnalyzeRequest, signCount: number): Uint8Array {
   const payload = canonicalAnalyzePayload({
     requestId: request.requestId,
     mode: request.mode,
@@ -258,8 +289,8 @@ async function attest(harness: TestHarness, requestedKeyId = keyId) {
 async function authorize(
   harness: TestHarness,
   signCount: number,
-  overrides: Partial<AnalyzeRequestV1> = {},
-): Promise<AnalyzeRequestV1> {
+  overrides: Partial<AnalyzeRequest> = {},
+): Promise<AnalyzeRequest> {
   const challenge = (await issueChallenge(harness)).challenge;
   const request = analyzeRequest({ challenge, ...overrides });
   await runCore(harness, (security) =>
@@ -372,8 +403,71 @@ describe("InstallationSecurityCore Effect service", () => {
             }),
           ),
         ).toBe(true);
+        expect(
+          Effect.isEffect(
+            security.authorizeBarcode({
+              keyId,
+              assertion: Uint8Array.of(1),
+              request: {
+                schemaVersion: 1,
+                requestId: "123e4567-e89b-42d3-a456-426614174009",
+                barcode: "3017620422003",
+                challenge: "challenge",
+              },
+            }),
+          ),
+        ).toBe(true);
       }).pipe(Effect.provide(harness.layer)),
     );
+  });
+
+  it("authorizes the canonical barcode payload through the same replay controls", async () => {
+    const harness = makeHarness();
+    await attest(harness);
+    const request: BarcodeLookupRequest = {
+      schemaVersion: 1,
+      requestId: "123e4567-e89b-42d3-a456-426614174009",
+      barcode: "3017620422003",
+      challenge: (await issueChallenge(harness)).challenge,
+    };
+    const payload = canonicalBarcodePayload({
+      requestId: request.requestId,
+      barcode: request.barcode,
+      challenge: request.challenge,
+    });
+
+    await runCore(harness, (security) =>
+      security.authorizeBarcode({
+        keyId,
+        assertion: Buffer.from(`1:${sha256Hex(payload)}`, "utf8"),
+        request,
+      }),
+    );
+
+    expect(harness.verifier.assertionInputs).toHaveLength(1);
+    expect(harness.verifier.assertionInputs[0]?.payload).toEqual(payload);
+    expect(harness.database.snapshot().installation?.signCount).toBe(1);
+    expect(harness.database.snapshot().requests.has(request.requestId)).toBe(true);
+  });
+
+  it("enforces the inherited twenty-request global ingress budget", async () => {
+    const harness = makeHarness();
+    for (let index = 0; index < APP_ATTEST_RATE_LIMIT_CAPACITY; index += 1) {
+      await runCore(harness, (security) => security.enforceRateLimit);
+    }
+
+    const rejected = await authorizationFailure(
+      runCore(harness, (security) => security.enforceRateLimit),
+    );
+    expect(rejected.code).toBe("rate_limited");
+
+    harness.advance(
+      APP_ATTEST_RATE_LIMIT_PERIOD_MILLISECONDS /
+        APP_ATTEST_RATE_LIMIT_CAPACITY,
+    );
+    await expect(
+      runCore(harness, (security) => security.enforceRateLimit),
+    ).resolves.toBeUndefined();
   });
 
   it("stores only a challenge hash and expires it after exactly five minutes", async () => {
@@ -484,6 +578,22 @@ describe("InstallationSecurityCore Effect service", () => {
       ),
     );
     expect(failure.code).toBe("assertion_invalid");
+  });
+
+  it("authorizes a signed text-only meal without decoding image bytes", async () => {
+    const harness = makeHarness();
+    await attest(harness);
+
+    await authorize(harness, 1, {
+      imageBase64: null,
+      mimeType: null,
+      imageSHA256: null,
+      hints: "Lunch: lentil soup and toast",
+    });
+
+    expect(harness.verifier.assertionInputs).toHaveLength(1);
+    expect(harness.database.snapshot().installation?.signCount).toBe(1);
+    expect(harness.database.snapshot().requests.size).toBe(1);
   });
 
   it("rejects JPEG bytes that do not match the signed image hash", async () => {

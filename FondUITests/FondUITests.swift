@@ -15,6 +15,10 @@ final class FondUITests: XCTestCase {
 
         XCTAssertTrue(app.staticTexts["Tell us enough to begin."].waitForExistence(timeout: 3))
         app.buttons["Use these details"].tap()
+        XCTAssertTrue(
+            app.staticTexts["Choose the range you want to live in."].waitForExistence(timeout: 3)
+        )
+        app.buttons["save-target-weight-range"].tap()
 
         XCTAssertTrue(app.staticTexts["Choose a pace you can live with."].waitForExistence(timeout: 3))
         app.buttons["1 lb per week"].tap()
@@ -328,8 +332,8 @@ final class FondUITests: XCTestCase {
         app.tabBars.buttons["Trends"].tap()
         XCTAssertTrue(app.descendants(matching: .any)["trends-evidence"].waitForExistence(timeout: 4))
         let eligibility = app.staticTexts["Target held"]
-        for _ in 0..<12 where !eligibility.isHittable {
-            app.swipeUp()
+        for _ in 0..<24 where !eligibility.isHittable {
+            app.scrollViews.firstMatch.swipeUp()
         }
         XCTAssertTrue(eligibility.isHittable)
         XCTAssertTrue(app.staticTexts.matching(
@@ -340,6 +344,17 @@ final class FondUITests: XCTestCase {
     func testPhotoCandidateCorrectionConfirmationAndRecipeReuse() {
         let app = launch(arguments: ["-ui-completed"])
         openPhotoCapture(in: app)
+        app.buttons["capture-mode-description"].tap()
+        app.buttons["capture-occasion-dinner"].tap()
+        let description = app.textFields["capture-meal-description"]
+        description.tap()
+        description.typeText("Grilled salmon, rice, and roasted broccoli")
+        captureTask10("00-description-input")
+        app.buttons["capture-mode-meal"].tap()
+        XCTAssertEqual(
+            app.textFields["capture-meal-description"].value as? String,
+            "Grilled salmon, rice, and roasted broccoli"
+        )
 
         XCTAssertTrue(app.descendants(matching: .any)["capture-meal-framing"].waitForExistence(timeout: 3))
         captureTask10("01-meal-framing")
@@ -393,7 +408,7 @@ final class FondUITests: XCTestCase {
     func testNutritionLabelServingMathStaysLocal() {
         let app = launch(arguments: ["-ui-completed"])
         openPhotoCapture(in: app)
-        app.buttons["Nutrition label"].tap()
+        app.buttons["capture-mode-label"].tap()
 
         XCTAssertTrue(app.descendants(matching: .any)["capture-label-framing"].waitForExistence(timeout: 3))
         captureTask10("07-label-framing")
@@ -478,10 +493,32 @@ final class FondUITests: XCTestCase {
         captureTask10("14-completed-candidate-relaunch")
     }
 
+    func testBarcodeCaptureOffersSimulatorFallbackAndRejectsInvalidGTIN() {
+        let app = launch(arguments: ["-ui-completed"])
+        openPhotoCapture(in: app)
+        let scanBarcode = app.buttons["capture-scan-barcode"]
+        scrollToHittable(scanBarcode, in: app)
+        app.scrollViews.firstMatch.swipeUp()
+        scanBarcode.tap()
+
+        XCTAssertTrue(app.staticTexts["Scan the package."].waitForExistence(timeout: 4))
+        XCTAssertTrue(app.descendants(matching: .any)["barcode-camera-unavailable"].exists)
+        let barcode = app.textFields["barcode-manual-input"]
+        barcode.tap()
+        barcode.typeText("123")
+        app.buttons["barcode-manual-lookup"].tap()
+
+        XCTAssertTrue(
+            app.staticTexts[
+                "Error: Enter a valid 8, 12, 13, or 14 digit barcode, including its check digit."
+            ].waitForExistence(timeout: 3)
+        )
+    }
+
     private func openPhotoCapture(in app: XCUIApplication) {
-        XCTAssertTrue(app.buttons["Analyze a photo"].waitForExistence(timeout: 4))
-        app.buttons["Analyze a photo"].tap()
-        let title = app.staticTexts["Start with the evidence."]
+        XCTAssertTrue(app.buttons["Analyze a meal"].waitForExistence(timeout: 4))
+        app.buttons["Analyze a meal"].tap()
+        let title = app.staticTexts["Show the whole meal."]
         XCTAssertTrue(title.waitForExistence(timeout: 3))
         XCTAssertTrue(title.isHittable)
         XCTAssertTrue(app.buttons["capture-camera"].isHittable)
@@ -573,6 +610,11 @@ final class FondUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["Eat for the day you’re in."].waitForExistence(timeout: 4))
         let tabBar = app.tabBars.firstMatch
         XCTAssertTrue(tabBar.exists)
+        XCTAssertGreaterThanOrEqual(
+            app.scrollViews.firstMatch.frame.maxY,
+            tabBar.frame.minY - 8,
+            "Today scroll viewport stops above the floating tab bar"
+        )
 
         let todayMeal = app.descendants(matching: .any).matching(
             NSPredicate(format: "identifier BEGINSWITH 'today-meal-'")
@@ -581,6 +623,11 @@ final class FondUITests: XCTestCase {
 
         app.tabBars.buttons["History"].tap()
         XCTAssertTrue(app.staticTexts["Days you can stand behind."].waitForExistence(timeout: 4))
+        XCTAssertGreaterThanOrEqual(
+            app.scrollViews.firstMatch.frame.maxY,
+            tabBar.frame.minY - 8,
+            "History scroll viewport stops above the floating tab bar"
+        )
         let historyTotals = app.staticTexts.matching(
             NSPredicate(format: "identifier BEGINSWITH 'history-day-' AND label == '2,000 kcal'")
         )
@@ -590,6 +637,11 @@ final class FondUITests: XCTestCase {
 
         app.tabBars.buttons["Trends"].tap()
         XCTAssertTrue(app.descendants(matching: .any)["trends-evidence"].waitForExistence(timeout: 4))
+        XCTAssertGreaterThanOrEqual(
+            app.scrollViews.firstMatch.frame.maxY,
+            tabBar.frame.minY - 8,
+            "Trends scroll viewport stops above the floating tab bar"
+        )
         let adjustmentReason = app.staticTexts.matching(
             NSPredicate(format: "label BEGINSWITH 'Fond used at least 14 complete days'")
         ).firstMatch
@@ -705,6 +757,10 @@ final class FondUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["Your Health picture is ready."].waitForExistence(timeout: 3))
         app.buttons["Review details"].tap()
         app.buttons["Use these details"].tap()
+        XCTAssertTrue(
+            app.staticTexts["Choose the range you want to live in."].waitForExistence(timeout: 3)
+        )
+        app.buttons["save-target-weight-range"].tap()
         XCTAssertTrue(app.staticTexts["Choose a pace you can live with."].waitForExistence(timeout: 3))
     }
     private func capture(

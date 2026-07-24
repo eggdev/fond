@@ -5,7 +5,7 @@ enum HealthSource {
     static let preferredBundles: [HealthMetric: String] = [
         .activeEnergy: appleHealthBundleIdentifier,
         .basalEnergy: appleHealthBundleIdentifier,
-        .sleep: "com.ouraring.oura",
+        .sleep: "com.ouraring.oura"
     ]
 
     static func normalizedBundleIdentifier(_ identifier: String) -> String {
@@ -16,6 +16,8 @@ enum HealthSource {
 enum HealthMetric: String, CaseIterable, Codable, Hashable, Sendable {
     case bodyMass
     case bodyFatPercentage
+    case bodyMassIndex
+    case leanBodyMass
     case height
     case basalEnergy
     case activeEnergy
@@ -28,6 +30,10 @@ enum HealthMetric: String, CaseIterable, Codable, Hashable, Sendable {
             "kg"
         case .bodyFatPercentage:
             "ratio"
+        case .bodyMassIndex:
+            "count"
+        case .leanBodyMass:
+            "kg"
         case .height:
             "m"
         case .basalEnergy, .activeEnergy:
@@ -36,6 +42,11 @@ enum HealthMetric: String, CaseIterable, Codable, Hashable, Sendable {
             "s"
         }
     }
+}
+
+enum HealthEvidenceKind: String, Codable, Equatable, Sendable {
+    case imported
+    case derived
 }
 
 struct HealthObservation: Identifiable, Codable, Equatable, Sendable {
@@ -48,6 +59,7 @@ struct HealthObservation: Identifiable, Codable, Equatable, Sendable {
     let sourceBundle: String
     let sourceDevice: String
     let localDay: String
+    let evidenceKind: HealthEvidenceKind
 
     init(
         id: UUID,
@@ -58,7 +70,8 @@ struct HealthObservation: Identifiable, Codable, Equatable, Sendable {
         canonicalUnit: String,
         sourceBundle: String,
         sourceDevice: String? = nil,
-        localDay: String
+        localDay: String,
+        evidenceKind: HealthEvidenceKind = .imported
     ) {
         self.id = id
         self.metric = metric
@@ -69,5 +82,6 @@ struct HealthObservation: Identifiable, Codable, Equatable, Sendable {
         self.sourceBundle = sourceBundle
         self.sourceDevice = sourceDevice ?? "bundle:\(HealthSource.normalizedBundleIdentifier(sourceBundle))"
         self.localDay = localDay
+        self.evidenceKind = evidenceKind
     }
 }

@@ -1,6 +1,5 @@
 import Foundation
 
-
 enum HealthDataError: Error, Equatable, Sendable {
     case healthDataUnavailable
     case authorizationDenied

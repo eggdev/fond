@@ -165,6 +165,270 @@ enum Migrations {
                 """)
             try db.drop(table: "pendingAnalyses_v1")
         }
+        migrator.registerMigration("v4-private-analysis-cutover") { db in
+            let legacyMealIDs = try String.fetchAll(
+                db,
+                sql: """
+                SELECT meals.id
+                FROM meals
+                JOIN pendingAnalyses ON pendingAnalyses.mealId = meals.id
+                WHERE meals.state = ?
+                  AND pendingAnalyses.status = ?
+                  AND COALESCE(meals.analysisSchemaVersion, 0) != 2
+                """,
+                arguments: [
+                    MealState.awaitingConfirmation.rawValue,
+                    PendingAnalysisStatus.completed.rawValue,
+                ]
+            )
+            guard !legacyMealIDs.isEmpty else { return }
+            let placeholders = legacyMealIDs.map { _ in "?" }.joined(separator: ", ")
+
+            try db.execute(
+                sql: """
+                DELETE FROM mealItems
+                WHERE mealId IN (
+                    SELECT meals.id
+                    FROM meals
+                    JOIN pendingAnalyses ON pendingAnalyses.mealId = meals.id
+                    WHERE meals.state = ?
+                      AND pendingAnalyses.status = ?
+                      AND COALESCE(meals.analysisSchemaVersion, 0) != 2
+                )
+                """,
+                arguments: [
+                    MealState.awaitingConfirmation.rawValue,
+                    PendingAnalysisStatus.completed.rawValue,
+                ]
+            )
+            try db.execute(
+                sql: """
+                UPDATE pendingAnalyses
+                SET status = ?, attemptCount = 0, nextAttemptAt = NULL,
+                    lastErrorCode = NULL, updatedAt = CURRENT_TIMESTAMP,
+                    resultPayload = NULL, responseFingerprint = NULL
+                WHERE mealId IN (\(placeholders))
+                """,
+                arguments: StatementArguments(
+                    [PendingAnalysisStatus.pending.rawValue] + legacyMealIDs
+                )
+            )
+            try db.execute(
+                sql: """
+                UPDATE meals
+                SET state = ?, rangeLower = NULL, rangeUpper = NULL,
+                    analysisSchemaVersion = NULL
+                WHERE id IN (\(placeholders))
+                """,
+                arguments: StatementArguments(
+                    [MealState.pendingAnalysis.rawValue] + legacyMealIDs
+                )
+            )
+        }
+        migrator.registerMigration("v5-text-analysis-input") { db in
+            try db.rename(table: "pendingAnalyses", to: "pendingAnalyses_v4")
+            try db.create(table: "pendingAnalyses") { table in
+                table.primaryKey("requestId", .text)
+                table.column("mealId", .text)
+                    .notNull()
+                    .unique()
+                    .references("meals", onDelete: .cascade)
+                table.column("imageRelativePath", .text)
+                table.column("mode", .text)
+                    .notNull()
+                    .check(sql: "mode IN ('meal', 'nutritionLabel')")
+                table.column("hints", .text)
+                table.column("createdAt", .datetime).notNull()
+                table.column("updatedAt", .datetime).notNull()
+                table.column("attemptCount", .integer).notNull().defaults(to: 0).check { $0 >= 0 }
+                table.column("nextAttemptAt", .datetime)
+                table.column("lastErrorCode", .text)
+                table.column("status", .text)
+                    .notNull()
+                    .defaults(to: "pending")
+                    .check(sql: "status IN ('pending', 'processing', 'manualRetry', 'completed')")
+                table.column("leaseToken", .text)
+                table.column("leaseExpiresAt", .datetime)
+                table.column("resultPayload", .blob)
+                table.column("responseFingerprint", .text)
+                table.check(sql: """
+                    (status = 'processing' AND leaseToken IS NOT NULL AND leaseExpiresAt IS NOT NULL)
+                    OR
+                    (status != 'processing' AND leaseToken IS NULL AND leaseExpiresAt IS NULL)
+                    """)
+                table.check(sql: """
+                    imageRelativePath IS NOT NULL
+                    OR
+                    (
+                        mode = 'meal'
+                        AND hints IS NOT NULL
+                        AND length(trim(hints)) > 0
+                    )
+                    """)
+            }
+            try db.execute(sql: """
+                INSERT INTO pendingAnalyses (
+                    requestId, mealId, imageRelativePath, mode, hints, createdAt, updatedAt,
+                    attemptCount, nextAttemptAt, lastErrorCode, status,
+                    leaseToken, leaseExpiresAt, resultPayload, responseFingerprint
+                )
+                SELECT
+                    requestId, mealId, imageRelativePath, mode, hints, createdAt, updatedAt,
+                    attemptCount, nextAttemptAt, lastErrorCode, status,
+                    leaseToken, leaseExpiresAt, resultPayload, responseFingerprint
+                FROM pendingAnalyses_v4
+                """)
+            try db.drop(table: "pendingAnalyses_v4")
+        }
+        migrator.registerMigration("v6-macro-provenance-barcode") { db in
+            try db.alter(table: "mealItems") { table in
+                table.add(column: "nutritionSourceKind", .text)
+                table.add(column: "nutritionProvider", .text)
+                table.add(column: "externalFoodID", .text)
+                table.add(column: "nutritionRetrievedAt", .datetime)
+                table.add(column: "nutrientBasis", .text)
+                table.add(column: "servingMassGrams", .double)
+            }
+            try db.execute(
+                sql: "UPDATE mealItems SET nutritionSourceKind = ?",
+                arguments: [NutritionSourceKind.legacy.rawValue]
+            )
+
+            try db.alter(table: "recipeItems") { table in
+                table.add(column: "nutritionSourceKind", .text)
+                table.add(column: "nutritionProvider", .text)
+                table.add(column: "externalFoodID", .text)
+                table.add(column: "nutritionRetrievedAt", .datetime)
+                table.add(column: "nutrientBasis", .text)
+                table.add(column: "servingMassGrams", .double)
+            }
+            try db.execute(
+                sql: "UPDATE recipeItems SET nutritionSourceKind = ?",
+                arguments: [NutritionSourceKind.legacy.rawValue]
+            )
+
+            try db.alter(table: "healthObservations") { table in
+                table.add(column: "evidenceKind", .text).notNull().defaults(to: "imported")
+            }
+
+            try db.rename(table: "pendingAnalyses", to: "pendingAnalyses_v5")
+            try db.create(table: "pendingAnalyses") { table in
+                table.primaryKey("requestId", .text)
+                table.column("mealId", .text)
+                    .notNull()
+                    .unique()
+                    .references("meals", onDelete: .cascade)
+                table.column("imageRelativePath", .text)
+                table.column("mode", .text)
+                    .notNull()
+                    .check(sql: "mode IN ('meal', 'nutritionLabel')")
+                table.column("hints", .text)
+                table.column("createdAt", .datetime).notNull()
+                table.column("updatedAt", .datetime).notNull()
+                table.column("attemptCount", .integer).notNull().defaults(to: 0).check { $0 >= 0 }
+                table.column("nextAttemptAt", .datetime)
+                table.column("lastErrorCode", .text)
+                table.column("status", .text)
+                    .notNull()
+                    .defaults(to: "pending")
+                    .check(sql: "status IN ('pending', 'processing', 'manualRetry', 'completed')")
+                table.column("leaseToken", .text)
+                table.column("leaseExpiresAt", .datetime)
+                table.column("resultPayload", .blob)
+                table.column("responseFingerprint", .text)
+                table.check(sql: """
+                    (status = 'processing' AND leaseToken IS NOT NULL AND leaseExpiresAt IS NOT NULL)
+                    OR
+                    (status != 'processing' AND leaseToken IS NULL AND leaseExpiresAt IS NULL)
+                    """)
+                table.check(sql: """
+                    imageRelativePath IS NOT NULL
+                    OR
+                    (
+                        mode IN ('meal', 'barcode')
+                        AND hints IS NOT NULL
+                        AND length(trim(hints)) > 0
+                    )
+                    """)
+            }
+            try db.execute(sql: """
+                INSERT INTO pendingAnalyses (
+                    requestId, mealId, imageRelativePath, mode, hints, createdAt, updatedAt,
+                    attemptCount, nextAttemptAt, lastErrorCode, status,
+                    leaseToken, leaseExpiresAt, resultPayload, responseFingerprint
+                )
+                SELECT
+                    requestId, mealId, imageRelativePath, mode, hints, createdAt, updatedAt,
+                    attemptCount, nextAttemptAt, lastErrorCode, status,
+                    leaseToken, leaseExpiresAt, resultPayload, responseFingerprint
+                FROM pendingAnalyses_v5
+                """)
+            try db.drop(table: "pendingAnalyses_v5")
+
+            let staleMealIDs = try String.fetchAll(
+                db,
+                sql: """
+                SELECT meals.id
+                FROM meals
+                JOIN pendingAnalyses ON pendingAnalyses.mealId = meals.id
+                WHERE pendingAnalyses.status = ?
+                  AND COALESCE(meals.analysisSchemaVersion, 0) != 3
+                  AND meals.state = ?
+                """,
+                arguments: [
+                    PendingAnalysisStatus.completed.rawValue,
+                    MealState.awaitingConfirmation.rawValue,
+                ]
+            )
+            guard !staleMealIDs.isEmpty else { return }
+            let placeholders = staleMealIDs.map { _ in "?" }.joined(separator: ", ")
+            try db.execute(
+                sql: "DELETE FROM mealItems WHERE mealId IN (\(placeholders))",
+                arguments: StatementArguments(staleMealIDs)
+            )
+            try db.execute(
+                sql: """
+                UPDATE pendingAnalyses
+                SET status = ?, attemptCount = 0, nextAttemptAt = NULL,
+                    lastErrorCode = NULL, updatedAt = CURRENT_TIMESTAMP,
+                    resultPayload = NULL, responseFingerprint = NULL
+                WHERE mealId IN (\(placeholders))
+                """,
+                arguments: StatementArguments(
+                    [PendingAnalysisStatus.pending.rawValue] + staleMealIDs
+                )
+            )
+            try db.execute(
+                sql: """
+                UPDATE meals
+                SET state = ?, rangeLower = NULL, rangeUpper = NULL,
+                    analysisSchemaVersion = NULL
+                WHERE id IN (\(placeholders))
+                """,
+                arguments: StatementArguments(
+                    [MealState.pendingAnalysis.rawValue] + staleMealIDs
+                )
+            )
+        }
+        migrator.registerMigration("v7-provider-provenance") { db in
+            for tableName in ["mealItems", "recipeItems"] {
+                try db.alter(table: tableName) { table in
+                    table.add(column: "servingVolumeMilliliters", .double)
+                    table.add(column: "nutritionAttribution", .text)
+                    table.add(column: "nutritionLicense", .text)
+                    table.add(column: "nutritionLicenseURL", .text)
+                }
+            }
+        }
+        migrator.registerMigration("v8-nutrition-corrections") { db in
+            for tableName in ["mealItems", "recipeItems"] {
+                try db.alter(table: tableName) { table in
+                    table.add(column: "nutritionCorrectionFields", .text)
+                        .notNull()
+                        .defaults(to: "")
+                }
+            }
+        }
         return migrator
     }
 }

@@ -116,6 +116,17 @@ private struct RecipeItemRecord: Codable, FetchableRecord, PersistableRecord, Se
     let proteinGrams: Double?
     let carbohydrateGrams: Double?
     let fatGrams: Double?
+    let nutritionSourceKind: String?
+    let nutritionProvider: String?
+    let externalFoodID: String?
+    let nutritionRetrievedAt: Date?
+    let nutrientBasis: String?
+    let servingMassGrams: Double?
+    let servingVolumeMilliliters: Double?
+    let nutritionAttribution: String?
+    let nutritionLicense: String?
+    let nutritionLicenseURL: String?
+    let nutritionCorrectionFields: String
 
     init(item: RecipeItem, recipeID: UUID, position: Int) {
         id = item.id.uuidString
@@ -128,10 +139,41 @@ private struct RecipeItemRecord: Codable, FetchableRecord, PersistableRecord, Se
         proteinGrams = item.proteinGrams
         carbohydrateGrams = item.carbohydrateGrams
         fatGrams = item.fatGrams
+        nutritionSourceKind = item.nutritionProvenance?.sourceKind.rawValue
+        nutritionProvider = item.nutritionProvenance?.provider
+        externalFoodID = item.nutritionProvenance?.externalFoodID
+        nutritionRetrievedAt = item.nutritionProvenance?.retrievedAt
+        nutrientBasis = item.nutritionProvenance?.nutrientBasis
+        servingMassGrams = item.nutritionProvenance?.servingMassGrams
+        servingVolumeMilliliters = item.nutritionProvenance?.servingVolumeMilliliters
+        nutritionAttribution = item.nutritionProvenance?.attribution
+        nutritionLicense = item.nutritionProvenance?.license
+        nutritionLicenseURL = item.nutritionProvenance?.licenseURL
+        nutritionCorrectionFields = item.nutritionProvenance?
+            .correctionFields.map(\.rawValue).joined(separator: ",") ?? ""
     }
 
     var domainItem: RecipeItem {
-        RecipeItem(
+        let sourceKind = nutritionSourceKind.flatMap(NutritionSourceKind.init(rawValue:))
+        let correctionFields = nutritionCorrectionFields
+            .split(separator: ",")
+            .compactMap { NutritionCorrectionField(rawValue: String($0)) }
+        let provenance = sourceKind.map {
+            NutritionProvenance(
+                sourceKind: $0,
+                provider: nutritionProvider,
+                externalFoodID: externalFoodID,
+                retrievedAt: nutritionRetrievedAt,
+                nutrientBasis: nutrientBasis,
+                servingMassGrams: servingMassGrams,
+                servingVolumeMilliliters: servingVolumeMilliliters,
+                attribution: nutritionAttribution,
+                license: nutritionLicense,
+                licenseURL: nutritionLicenseURL,
+                correctionFields: correctionFields
+            )
+        }
+        return RecipeItem(
             id: UUID(uuidString: id)!,
             name: name,
             amount: amount,
@@ -139,7 +181,8 @@ private struct RecipeItemRecord: Codable, FetchableRecord, PersistableRecord, Se
             calories: calories,
             proteinGrams: proteinGrams,
             carbohydrateGrams: carbohydrateGrams,
-            fatGrams: fatGrams
+            fatGrams: fatGrams,
+            nutritionProvenance: provenance
         )
     }
 }

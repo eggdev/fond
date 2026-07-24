@@ -173,7 +173,7 @@ struct NutritionLabelConfirmationView: View {
 
 
     private func updateServings() {
-        guard let servings = Double(servingsText) else {
+        guard let servings = LocalizedDecimalParser.parse(servingsText) else {
             errorMessage = "Enter a value from 0.01 to 100 servings."
             return
         }

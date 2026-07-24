@@ -11,6 +11,9 @@ struct ManualMealEditor: View {
     private enum Field {
         case name
         case calories
+        case protein
+        case carbohydrate
+        case fat
     }
 
     var body: some View {
@@ -75,6 +78,28 @@ struct ManualMealEditor: View {
                     }
                 }
 
+                VStack(alignment: .leading, spacing: 10) {
+                    Text("MACROS · OPTIONAL")
+                        .font(.caption.weight(.semibold))
+                        .tracking(1.15)
+                        .foregroundStyle(AppPalette.moss)
+                    ViewThatFits(in: .horizontal) {
+                        HStack(spacing: 14) {
+                            macroField("Protein", text: $model.proteinText, field: .protein)
+                            macroField("Carbs", text: $model.carbohydrateText, field: .carbohydrate)
+                            macroField("Fat", text: $model.fatText, field: .fat)
+                        }
+                        VStack(spacing: 12) {
+                            macroField("Protein", text: $model.proteinText, field: .protein)
+                            macroField("Carbs", text: $model.carbohydrateText, field: .carbohydrate)
+                            macroField("Fat", text: $model.fatText, field: .fat)
+                        }
+                    }
+                    Text("Leave a value blank when it is unknown. Fond will not treat missing macros as zero.")
+                        .font(.footnote)
+                        .foregroundStyle(AppPalette.secondaryInk)
+                }
+
                 if let errorMessage = model.errorMessage {
                     Text(errorMessage)
                         .font(.footnote)
@@ -102,6 +127,28 @@ struct ManualMealEditor: View {
                 Button("Done") { focusedField = nil }
             }
         }
+    }
+
+    private func macroField(
+        _ label: String,
+        text: Binding<String>,
+        field: Field
+    ) -> some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text(label.uppercased())
+                .font(.caption2.weight(.semibold))
+                .foregroundStyle(AppPalette.secondaryInk)
+            HStack(alignment: .firstTextBaseline, spacing: 5) {
+                TextField("0", text: text)
+                    .keyboardType(.decimalPad)
+                    .focused($focusedField, equals: field)
+                    .font(.body.monospacedDigit().weight(.semibold))
+                    .accessibilityIdentifier("manual-meal-\(label.lowercased())")
+                Text("g")
+                    .foregroundStyle(AppPalette.secondaryInk)
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 
     private func save() async {

@@ -3,6 +3,8 @@ import GRDB
 import XCTest
 @testable import Fond
 
+private let testModelProvenance = "nvidia/Nemotron-3-Nano-Omni-30B-A3B-Reasoning-NVFP4@dc5f0b0bfddf8b6e0f5891475be9af05b80126fe#nvfp4"
+
 final class PendingAnalysisQueueTests: XCTestCase {
     func testPersistsDraftAndReplayFieldsBeforeFirstNetworkCall() async throws {
         let fixture = try QueueFixture()
@@ -37,6 +39,32 @@ final class PendingAnalysisQueueTests: XCTestCase {
         let snapshot = try XCTUnwrap(storedSnapshot)
         XCTAssertEqual(snapshot.status, .completed)
         XCTAssertEqual(try fixture.mealStore.fetchMeal(id: mealID)?.state, .awaitingConfirmation)
+    }
+
+    func testTextOnlyMealPersistsDescriptionAndAnalyzesWithoutAnImage() async throws {
+        let fixture = try QueueFixture()
+        let mealID = UUID()
+        let analyzer = ScriptedMealAnalyzer(steps: [.success(mealResult())])
+        let queue = fixture.queue(analyzer: analyzer)
+
+        let requestID = try await queue.enqueueText(
+            mealID: mealID,
+            hints: "Lunch: turkey sandwich, apple, and sparkling water"
+        )
+
+        let storedSnapshot = await queue.snapshot(requestID: requestID)
+        let snapshot = try XCTUnwrap(storedSnapshot)
+        XCTAssertNil(snapshot.imageRelativePath)
+        XCTAssertEqual(snapshot.mode, .meal)
+        XCTAssertEqual(snapshot.hints, "Lunch: turkey sandwich, apple, and sparkling water")
+        XCTAssertNil(try fixture.mealStore.fetchMeal(id: mealID)?.imageRelativePath)
+        let imagePresence = await analyzer.observedImagePresence()
+        let observedHints = await analyzer.observedHints()
+        XCTAssertEqual(imagePresence, [false])
+        XCTAssertEqual(
+            observedHints,
+            ["Lunch: turkey sandwich, apple, and sparkling water"]
+        )
     }
 
     func testRelaunchRecoveryUsesOneFiveThirtyMinuteRetriesThenManualOnly() async throws {
@@ -87,6 +115,10 @@ final class PendingAnalysisQueueTests: XCTestCase {
         let automaticCallCount = await analyzer.callCount()
         XCTAssertEqual(automaticCallCount, 4)
         XCTAssertTrue(FileManager.default.fileExists(atPath: imageURL.path))
+        let transportRequestIDs = await analyzer.observedRequestIDs()
+        XCTAssertEqual(transportRequestIDs.count, 4)
+        XCTAssertEqual(Set(transportRequestIDs).count, 4)
+        XCTAssertFalse(transportRequestIDs.contains(requestID))
     }
 
     func testManualRetryIsRequiredAfterScheduleIsExhausted() async throws {
@@ -304,6 +336,32 @@ final class PendingAnalysisQueueTests: XCTestCase {
         XCTAssertTrue(FileManager.default.fileExists(atPath: unrelated.path))
     }
 
+    func testActiveRequestIsNotReclaimedDuringAuthorizedTransportWindow() async throws {
+        let fixture = try QueueFixture()
+        let mealID = UUID()
+        let imageURL = try fixture.writeJPEG(mealID: mealID)
+        let analyzer = LeaseReplacementAnalyzer()
+        let queue = fixture.queue(analyzer: analyzer)
+        let enqueueTask = Task {
+            try await queue.enqueue(
+                mealID: mealID,
+                imageURL: imageURL,
+                mode: .meal,
+                hints: nil
+            )
+        }
+        while await analyzer.callCount() == 0 {
+            await Task.yield()
+        }
+
+        await queue.processEligible(now: fixture.now.addingTimeInterval(5 * 60))
+
+        let callCount = await analyzer.callCount()
+        XCTAssertEqual(callCount, 1)
+        await analyzer.releaseFirstCall()
+        _ = try await enqueueTask.value
+    }
+
     func testRetryNowReplacesActiveLeaseAndStaleWorkerCannotApply() async throws {
         let fixture = try QueueFixture()
         let mealID = UUID()
@@ -389,7 +447,10 @@ private actor ScriptedMealAnalyzer: MealAnalyzing {
     private var steps: [Step]
 
     private var calls = 0
+    private var requestIDs: [UUID] = []
     private var inspection: (@Sendable () async throws -> Void)?
+    private var imagePresence: [Bool] = []
+    private var receivedHints: [String?] = []
     private let delayNanoseconds: UInt64
 
     init(steps: [Step], delayNanoseconds: UInt64 = 0) {
@@ -404,10 +465,13 @@ private actor ScriptedMealAnalyzer: MealAnalyzing {
     func analyze(
         requestID: UUID,
         mode: MealCaptureMode,
-        imageData: Data,
+        imageData: Data?,
         hints: String?
     ) async throws -> AnalyzerResult {
         calls += 1
+        requestIDs.append(requestID)
+        imagePresence.append(imageData != nil)
+        receivedHints.append(hints)
         try await inspection?()
         if delayNanoseconds > 0 {
             try await Task.sleep(nanoseconds: delayNanoseconds)
@@ -420,6 +484,9 @@ private actor ScriptedMealAnalyzer: MealAnalyzing {
     }
 
     func callCount() -> Int { calls }
+    func observedRequestIDs() -> [UUID] { requestIDs }
+    func observedImagePresence() -> [Bool] { imagePresence }
+    func observedHints() -> [String?] { receivedHints }
 }
 
 private actor LeaseReplacementAnalyzer: MealAnalyzing {
@@ -429,7 +496,7 @@ private actor LeaseReplacementAnalyzer: MealAnalyzing {
     func analyze(
         requestID: UUID,
         mode: MealCaptureMode,
-        imageData: Data,
+        imageData: Data?,
         hints: String?
     ) async throws -> AnalyzerResult {
         calls += 1
@@ -452,8 +519,8 @@ private actor LeaseReplacementAnalyzer: MealAnalyzing {
 
 private func mealResult(calories: Double = 540) -> AnalyzerResult {
     AnalyzerResult(
-        schemaVersion: 1,
-        model: "gpt-4.1-mini",
+        schemaVersion: 3,
+        model: testModelProvenance,
         items: [AnalyzerMealItem(
             name: "Grain bowl",
             amount: 1,

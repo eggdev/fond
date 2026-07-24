@@ -26,6 +26,8 @@ struct OnboardingView: View {
             HealthImportView(model: model)
         case .unitsAndProfile:
             ProfileEntryView(model: model)
+        case .targetWeight:
+            TargetWeightRangeView(model: model)
         case .goalPace:
             GoalPaceView(model: model)
         case .safetyAcknowledgment:
@@ -60,8 +62,11 @@ private struct HealthAccessView: View {
         OnboardingPage(
             chapter: "02 · YOUR BASELINE",
             title: "Connect the pieces you already have.",
-            bodyText: "With your permission, Fond reads weight, height, resting energy, and movement from Apple Health. That gives your first target a better starting point.",
-            footnote: "Apple doesn’t tell apps whether every category was denied. Fond only uses data it can actually read—never a guessed permission status."
+            bodyText: "With your permission, Fond can read the Apple Health categories you choose: "
+                + "weight, height, body fat, BMI, lean mass, resting and active energy, workouts, "
+                + "sleep, date of birth, and biological sex.",
+            footnote: "Every category is optional. Skip Apple Health or change access later in the "
+                + "Health app; Fond uses only data it can read and never guesses a permission status."
         ) {
             Task { await model.requestHealthAccess() }
         } actionLabel: {

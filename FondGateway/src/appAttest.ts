@@ -12,9 +12,15 @@ import { AuthorizationRejected, StartupError } from "./errors.js";
 export interface CanonicalAnalyzeInput {
   readonly requestId: string;
   readonly mode: CaptureMode;
-  readonly mimeType: "image/jpeg";
-  readonly imageSHA256: string;
+  readonly mimeType: "image/jpeg" | null;
+  readonly imageSHA256: string | null;
   readonly hints: string | null;
+  readonly challenge: string;
+}
+
+export interface CanonicalBarcodeInput {
+  readonly requestId: string;
+  readonly barcode: string;
   readonly challenge: string;
 }
 
@@ -68,6 +74,15 @@ export function canonicalAnalyzePayload(input: CanonicalAnalyzeInput): Uint8Arra
     imageSHA256: input.imageSHA256,
     mimeType: input.mimeType,
     mode: input.mode,
+    requestId: input.requestId,
+  });
+  return new TextEncoder().encode(canonicalJSON);
+}
+
+export function canonicalBarcodePayload(input: CanonicalBarcodeInput): Uint8Array {
+  const canonicalJSON = JSON.stringify({
+    barcode: input.barcode,
+    challenge: input.challenge,
     requestId: input.requestId,
   });
   return new TextEncoder().encode(canonicalJSON);

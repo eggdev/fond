@@ -4,7 +4,7 @@ import XCTest
 @testable import Fond
 
 final class AppDatabaseTests: XCTestCase {
-    private let expectedMigrationCount = 3
+    private let expectedMigrationCount = 8
 
     func testMigratorCreatesCurrentSchemaAndCanRunTwice() throws {
         let queue = try DatabaseQueue()
@@ -89,6 +89,235 @@ final class AppDatabaseTests: XCTestCase {
         XCTAssertEqual(childCounts.0, 0)
         XCTAssertEqual(childCounts.1, 0)
     }
+
+    func testTextOnlyPendingAnalysisRequiresMealModeAndDescription() throws {
+        let database = try AppDatabase.inMemory()
+        let validMealID = UUID().uuidString
+        let missingDescriptionMealID = UUID().uuidString
+        let labelMealID = UUID().uuidString
+        let now = Date(timeIntervalSince1970: 1_700_000_000)
+
+        try database.writer.write { db in
+            for (mealID, mode) in [
+                (validMealID, "meal"),
+                (missingDescriptionMealID, "meal"),
+                (labelMealID, "nutritionLabel"),
+            ] {
+                try db.execute(
+                    sql: """
+                    INSERT INTO meals (id, consumedAt, localDay, mode, state)
+                    VALUES (?, ?, ?, ?, ?)
+                    """,
+                    arguments: [mealID, now, "2026-07-23", mode, "pendingAnalysis"]
+                )
+            }
+            try db.execute(
+                sql: """
+                INSERT INTO pendingAnalyses (
+                    requestId, mealId, imageRelativePath, mode, hints,
+                    createdAt, updatedAt, status
+                ) VALUES (?, ?, NULL, 'meal', ?, ?, ?, 'pending')
+                """,
+                arguments: [
+                    UUID().uuidString,
+                    validMealID,
+                    "Lunch: lentil soup and toast",
+                    now,
+                    now,
+                ]
+            )
+            XCTAssertThrowsError(try db.execute(
+                sql: """
+                INSERT INTO pendingAnalyses (
+                    requestId, mealId, imageRelativePath, mode, hints,
+                    createdAt, updatedAt, status
+                ) VALUES (?, ?, NULL, 'meal', NULL, ?, ?, 'pending')
+                """,
+                arguments: [UUID().uuidString, missingDescriptionMealID, now, now]
+            ))
+            XCTAssertThrowsError(try db.execute(
+                sql: """
+                INSERT INTO pendingAnalyses (
+                    requestId, mealId, imageRelativePath, mode, hints,
+                    createdAt, updatedAt, status
+                ) VALUES (?, ?, NULL, 'nutritionLabel', ?, ?, ?, 'pending')
+                """,
+                arguments: [UUID().uuidString, labelMealID, "Calories 120", now, now]
+            ))
+        }
+
+        let row = try database.writer.read { db in
+            try XCTUnwrap(Row.fetchOne(
+                db,
+                sql: "SELECT imageRelativePath, mode, hints FROM pendingAnalyses"
+            ))
+        }
+        XCTAssertNil(row["imageRelativePath"] as String?)
+        XCTAssertEqual(row["mode"], MealCaptureMode.meal.rawValue)
+        XCTAssertEqual(row["hints"], "Lunch: lentil soup and toast")
+    }
+
+    func testPrivateAnalysisCutoverRequeuesUnconfirmedLegacyResult() throws {
+        let queue = try DatabaseQueue()
+        let migrator = Migrations.migrator
+        try migrator.migrate(queue, upTo: "v3-recipes-pending-analysis")
+        let mealID = UUID().uuidString
+        let requestID = UUID().uuidString
+        let now = Date(timeIntervalSince1970: 1_700_000_000)
+
+        try queue.write { db in
+            try db.execute(
+                sql: """
+                INSERT INTO meals (
+                    id, consumedAt, localDay, mode, state, rangeLower, rangeUpper,
+                    imageRelativePath, analysisSchemaVersion
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+                """,
+                arguments: [
+                    mealID, now, "2026-07-21", "meal", "awaitingConfirmation",
+                    400, 600, "legacy.jpg", 1,
+                ]
+            )
+            try db.execute(
+                sql: """
+                INSERT INTO mealItems
+                    (id, mealId, position, name, amount, unit, calories, confidence)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+                """,
+                arguments: [
+                    UUID().uuidString, mealID, 0, "Legacy cloud item", 1,
+                    "serving", 500, "medium",
+                ]
+            )
+            try db.execute(
+                sql: """
+                INSERT INTO pendingAnalyses (
+                    requestId, mealId, imageRelativePath, mode, createdAt, updatedAt,
+                    attemptCount, status, resultPayload, responseFingerprint
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                """,
+                arguments: [
+                    requestID, mealID, "legacy.jpg", "meal", now, now, 2, "completed",
+                    Data("legacy-cloud-result".utf8), "legacy-fingerprint",
+                ]
+            )
+        }
+
+        try migrator.migrate(queue)
+
+        let migrated = try queue.read { db in
+            (
+                mealState: try String.fetchOne(
+                    db,
+                    sql: "SELECT state FROM meals WHERE id = ?",
+                    arguments: [mealID]
+                ),
+                schemaVersion: try Int.fetchOne(
+                    db,
+                    sql: "SELECT analysisSchemaVersion FROM meals WHERE id = ?",
+                    arguments: [mealID]
+                ),
+                itemCount: try Int.fetchOne(
+                    db,
+                    sql: "SELECT COUNT(*) FROM mealItems WHERE mealId = ?",
+                    arguments: [mealID]
+                ),
+                pending: try Row.fetchOne(
+                    db,
+                    sql: """
+                    SELECT status, attemptCount, resultPayload, responseFingerprint
+                    FROM pendingAnalyses WHERE requestId = ?
+                    """,
+                    arguments: [requestID]
+                )
+            )
+        }
+
+        XCTAssertEqual(migrated.mealState, MealState.pendingAnalysis.rawValue)
+        XCTAssertNil(migrated.schemaVersion)
+        XCTAssertEqual(migrated.itemCount, 0)
+        XCTAssertEqual(migrated.pending?["status"] as String?, PendingAnalysisStatus.pending.rawValue)
+        XCTAssertEqual(migrated.pending?["attemptCount"] as Int?, 0)
+        XCTAssertNil(migrated.pending?["resultPayload"] as Data?)
+        XCTAssertNil(migrated.pending?["responseFingerprint"] as String?)
+    }
+
+    func testPrivateAnalysisCutoverPreservesConfirmedLegacyResult() throws {
+        let queue = try DatabaseQueue()
+        let migrator = Migrations.migrator
+        try migrator.migrate(queue, upTo: "v3-recipes-pending-analysis")
+        let mealID = UUID().uuidString
+        let requestID = UUID().uuidString
+        let itemID = UUID().uuidString
+        let now = Date(timeIntervalSince1970: 1_700_000_000)
+
+        try queue.write { database in
+            try database.execute(
+                sql: """
+                INSERT INTO meals (
+                    id, consumedAt, localDay, mode, state, rangeLower, rangeUpper,
+                    imageRelativePath, analysisSchemaVersion, confirmedAt
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                """,
+                arguments: [
+                    mealID, now, "2026-07-21", "meal", "confirmed",
+                    400, 600, "legacy.jpg", 2, now,
+                ]
+            )
+            try database.execute(
+                sql: """
+                INSERT INTO mealItems
+                    (id, mealId, position, name, amount, unit, calories, confidence)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+                """,
+                arguments: [
+                    itemID, mealID, 0, "User-corrected item", 1,
+                    "serving", 525, "high",
+                ]
+            )
+            try database.execute(
+                sql: """
+                INSERT INTO pendingAnalyses (
+                    requestId, mealId, imageRelativePath, mode, createdAt, updatedAt,
+                    attemptCount, status, resultPayload, responseFingerprint
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                """,
+                arguments: [
+                    requestID, mealID, "legacy.jpg", "meal", now, now, 2, "completed",
+                    Data("legacy-cloud-result".utf8), "legacy-fingerprint",
+                ]
+            )
+        }
+
+        try migrator.migrate(queue)
+
+        let migrated = try queue.read { database in
+            (
+                mealState: try String.fetchOne(
+                    database,
+                    sql: "SELECT state FROM meals WHERE id = ?",
+                    arguments: [mealID]
+                ),
+                schemaVersion: try Int.fetchOne(
+                    database,
+                    sql: "SELECT analysisSchemaVersion FROM meals WHERE id = ?",
+                    arguments: [mealID]
+                ),
+                item: try Row.fetchOne(
+                    database,
+                    sql: "SELECT id, name, calories FROM mealItems WHERE mealId = ?",
+                    arguments: [mealID]
+                )
+            )
+        }
+
+        XCTAssertEqual(migrated.mealState, MealState.confirmed.rawValue)
+        XCTAssertEqual(migrated.schemaVersion, 2)
+        XCTAssertEqual(migrated.item?["id"] as String?, itemID)
+        XCTAssertEqual(migrated.item?["name"] as String?, "User-corrected item")
+        XCTAssertEqual(migrated.item?["calories"] as Double?, 525)
+    }
+
 
     func testTemporaryDatabaseCanBeMigratedAndOpenedTwice() throws {
         let directory = FileManager.default.temporaryDirectory

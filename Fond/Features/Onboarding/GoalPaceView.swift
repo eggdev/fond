@@ -5,7 +5,7 @@ struct GoalPaceView: View {
     @State private var saveError: String?
 
     var body: some View {
-        EditorialScaffold(chapter: "05 · YOUR PACE") {
+        EditorialScaffold(chapter: "06 · YOUR PACE") {
             VStack(alignment: .leading, spacing: 14) {
                 Text("Choose a pace you can live with.")
                     .editorialTitle()

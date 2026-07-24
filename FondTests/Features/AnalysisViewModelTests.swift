@@ -3,8 +3,34 @@ import UIKit
 import XCTest
 @testable import Fond
 
+private let testModelProvenance = "nvidia/Nemotron-3-Nano-Omni-30B-A3B-Reasoning-NVFP4@dc5f0b0bfddf8b6e0f5891475be9af05b80126fe#nvfp4"
+
 @MainActor
 final class AnalysisViewModelTests: XCTestCase {
+    func testMealCaptureContextBuildsExplicitModelEvidence() {
+        XCTAssertNil(MealCaptureContext().analysisHints)
+        XCTAssertEqual(
+            MealCaptureContext(occasion: .lunch).analysisHints,
+            "Meal occasion: Lunch."
+        )
+        XCTAssertEqual(
+            MealCaptureContext(
+                occasion: .dinner,
+                details: "  salmon, rice, and roasted broccoli  "
+            ).analysisHints,
+            "Meal occasion: Dinner. User description: salmon, rice, and roasted broccoli"
+        )
+        let context = MealCaptureContext(
+            occasion: .breakfast,
+            details: "oatmeal and berries"
+        )
+        XCTAssertNil(context.analysisHints(for: .nutritionLabel))
+        XCTAssertEqual(
+            context.analysisHints(for: .meal),
+            "Meal occasion: Breakfast. User description: oatmeal and berries"
+        )
+    }
+
     func testCandidateIsUntrustedAndHighlightsLowConfidenceAndPrompts() async throws {
         let fixture = try AnalysisFixture(result: mealCandidate(confidence: .low))
         let requestID = try await fixture.enqueue(mode: .meal)
@@ -114,7 +140,7 @@ final class AnalysisViewModelTests: XCTestCase {
         XCTAssertEqual(model.phase, .manualRetryRequired)
         XCTAssertEqual(
             model.errorMessage,
-            "Photo analysis isn’t configured in this build. You can keep this photo and enter the meal manually."
+            "Private analysis isn’t configured in this build. Your saved entry remains available for manual logging."
         )
         XCTAssertFalse(model.isOffline)
         XCTAssertTrue(FileManager.default.fileExists(atPath: fixture.imageURL.path))
@@ -155,6 +181,18 @@ final class AnalysisViewModelTests: XCTestCase {
 
         XCTAssertEqual(relaunched.phase, .awaitingConfirmation)
         XCTAssertEqual(relaunched.meal?.state, .awaitingConfirmation)
+    }
+
+    func testTextSubmissionAnalyzesDescriptionWithoutCreatingAnImage() async throws {
+        let fixture = try AnalysisFixture(result: mealCandidate())
+        let model = fixture.model()
+
+        await model.submitText(hints: "Lunch: lentil soup and toast")
+
+        XCTAssertEqual(model.phase, .awaitingConfirmation)
+        XCTAssertTrue(model.isTextOnly)
+        XCTAssertNil(model.meal?.imageRelativePath)
+        XCTAssertEqual(model.meal?.state, .awaitingConfirmation)
     }
 
     func testUIImageSubmissionWritesThenAnalyzesDeterministicCapture() async throws {
@@ -239,7 +277,7 @@ private actor AnalysisModelAnalyzer: MealAnalyzing {
     func analyze(
         requestID: UUID,
         mode: MealCaptureMode,
-        imageData: Data,
+        imageData: Data?,
         hints: String?
     ) async throws -> AnalyzerResult {
         guard !steps.isEmpty else { throw AnalyzerClientError.invalidResponse }
@@ -255,8 +293,8 @@ private func mealCandidate(
     confidence: EstimateConfidence = .medium
 ) -> AnalyzerResult {
     AnalyzerResult(
-        schemaVersion: 1,
-        model: "gpt-4.1-mini",
+        schemaVersion: 3,
+        model: testModelProvenance,
         items: [AnalyzerMealItem(
             name: "Chicken grain bowl",
             amount: 1,
@@ -278,8 +316,8 @@ private func mealCandidate(
 
 private func labelCandidate() -> AnalyzerResult {
     AnalyzerResult(
-        schemaVersion: 1,
-        model: "gpt-4.1-mini",
+        schemaVersion: 3,
+        model: testModelProvenance,
         items: [],
         nutritionLabel: NutritionLabelAnalysis(
             servingSizeAmount: 30,

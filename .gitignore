@@ -5,17 +5,16 @@ Fond.xcodeproj/
 DerivedData/
 *.xcuserstate
 
-# Local configuration, secrets, and Worker state
+# Local configuration, secrets, and generated runtime state
 Config/Debug.local.xcconfig
 Config/Release.local.xcconfig
-MealAnalyzer/.dev.vars
-MealAnalyzer/.wrangler/
-MealAnalyzer/node_modules/
 FondGateway/node_modules/
 FondGateway/dist/
 FondGateway/.env*
 
+deploy/dgx/.env
 # Design-session and verification artifacts
+.serena/
 .superpowers/
 .artifacts/
 

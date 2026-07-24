@@ -8,6 +8,7 @@ import {
   AppAttestVerifier,
   NodeAppAttestVerifierLive,
   canonicalAnalyzePayload,
+  canonicalBarcodePayload,
   decodeStrictBase64,
   isValidAppAttestKeyId,
   makeAppAttestVerifierTestLayer,
@@ -47,6 +48,33 @@ describe("App Attest canonical payload", () => {
       ).toString("utf8"),
     ).toBe(
       '{"challenge":"雪/☃","hints":null,"imageSHA256":"0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef","mimeType":"image/jpeg","mode":"meal","requestId":"123e4567-e89b-42d3-a456-426614174000"}',
+    );
+  });
+
+  it("binds text-only null image fields into the signed payload", () => {
+    expect(
+      Buffer.from(
+        canonicalAnalyzePayload({
+          ...canonicalInput,
+          mimeType: null,
+          imageSHA256: null,
+          hints: "Lunch: lentil soup and toast",
+        }),
+      ).toString("utf8"),
+    ).toBe(
+      '{"challenge":"challenge-123","hints":"Lunch: lentil soup and toast","imageSHA256":null,"mimeType":null,"mode":"meal","requestId":"123e4567-e89b-42d3-a456-426614174000"}',
+    );
+  });
+
+  it("binds barcode, challenge, and request ID into sorted signed bytes", () => {
+    expect(
+      Buffer.from(canonicalBarcodePayload({
+        requestId: canonicalInput.requestId,
+        barcode: "3017620422003",
+        challenge: canonicalInput.challenge,
+      })).toString("utf8"),
+    ).toBe(
+      '{"barcode":"3017620422003","challenge":"challenge-123","requestId":"123e4567-e89b-42d3-a456-426614174000"}',
     );
   });
 

@@ -27,6 +27,8 @@ final class SettingsViewModel {
     private(set) var healthAvailabilityLabel: String
     private(set) var lossRatePoundsPerWeek: Double = 0.5
     private(set) var displayUnits: DisplayUnits = .imperial
+    private(set) var targetWeightRange: TargetWeightRange?
+    private(set) var proteinTarget: ProteinTarget?
     private(set) var imageRetentionPolicy: ImageRetentionPolicy = .retain
     private(set) var shareURLs: [URL] = []
     var isShareSheetPresented = false
@@ -64,9 +66,11 @@ final class SettingsViewModel {
     }
 
     func load() throws {
-        let goals = try settingsStore.value(for: "goals", as: GoalSettings.self)
+        let goals = try settingsStore.value(for: GoalSettings.settingsKey, as: GoalSettings.self)
         displayUnits = goals?.displayUnits ?? .imperial
         lossRatePoundsPerWeek = goals?.lossRatePoundsPerWeek ?? 0.5
+        targetWeightRange = goals?.targetWeightRange
+        proteinTarget = goals?.proteinTarget
         imageRetentionPolicy = try settingsStore.value(
             for: ImageRetentionPolicy.settingsKey,
             as: ImageRetentionPolicy.self
@@ -76,7 +80,7 @@ final class SettingsViewModel {
     func setDisplayUnits(_ units: DisplayUnits) throws {
         var goals = try currentGoals()
         goals.displayUnits = units
-        try settingsStore.set(goals, for: "goals")
+        try settingsStore.set(goals, for: GoalSettings.settingsKey)
         displayUnits = units
         errorMessage = nil
     }
@@ -87,8 +91,39 @@ final class SettingsViewModel {
         }
         var goals = try currentGoals()
         goals.lossRatePoundsPerWeek = rate
-        try settingsStore.set(goals, for: "goals")
+        try settingsStore.set(goals, for: GoalSettings.settingsKey)
         lossRatePoundsPerWeek = rate
+        errorMessage = nil
+    }
+
+    func setTargetWeightRange(_ range: TargetWeightRange) throws {
+        var goals = try currentGoals()
+        goals.targetWeightRange = range
+        try settingsStore.set(goals, for: GoalSettings.settingsKey)
+        targetWeightRange = range
+        proteinTarget = goals.proteinTarget
+        errorMessage = nil
+    }
+
+    func setManualProteinTargetRange(_ range: ProteinTargetRange?) throws {
+        var goals = try currentGoals()
+        goals.manualProteinTargetRange = range
+        try settingsStore.set(goals, for: GoalSettings.settingsKey)
+        targetWeightRange = goals.targetWeightRange
+        proteinTarget = goals.proteinTarget
+        errorMessage = nil
+    }
+
+    func setNutritionGoals(
+        targetWeightRange: TargetWeightRange,
+        manualProteinTargetRange: ProteinTargetRange?
+    ) throws {
+        var goals = try currentGoals()
+        goals.targetWeightRange = targetWeightRange
+        goals.manualProteinTargetRange = manualProteinTargetRange
+        try settingsStore.set(goals, for: GoalSettings.settingsKey)
+        self.targetWeightRange = targetWeightRange
+        proteinTarget = goals.proteinTarget
         errorMessage = nil
     }
 
@@ -138,7 +173,7 @@ final class SettingsViewModel {
     }
 
     private func currentGoals() throws -> GoalSettings {
-        try settingsStore.value(for: "goals", as: GoalSettings.self) ?? GoalSettings(
+        try settingsStore.value(for: GoalSettings.settingsKey, as: GoalSettings.self) ?? GoalSettings(
             displayUnits: displayUnits,
             lossRatePoundsPerWeek: lossRatePoundsPerWeek,
             fallbackProfile: nil,
@@ -156,5 +191,7 @@ final class SettingsViewModel {
 
 enum SettingsViewModelError: Error, Equatable, Sendable {
     case invalidLossRate
+    case invalidTargetWeightRange
+    case invalidProteinTargetRange
     case missingExportFile
 }

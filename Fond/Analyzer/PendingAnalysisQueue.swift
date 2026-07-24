@@ -12,7 +12,7 @@ enum PendingAnalysisStatus: String, Codable, Equatable, Sendable {
 struct PendingAnalysisSnapshot: Equatable, Sendable {
     let requestID: UUID
     let mealID: UUID
-    let imageRelativePath: String
+    let imageRelativePath: String?
     let mode: MealCaptureMode
     let hints: String?
     let createdAt: Date
@@ -28,12 +28,13 @@ enum PendingAnalysisQueueError: Error, Equatable, Sendable {
     case unsupportedMode
     case imageOutsideQueueDirectory
     case invalidImage
+    case invalidHints
     case duplicateMeal
 }
 
 actor PendingAnalysisQueue {
     private static let retryDelays: [TimeInterval] = [60, 5 * 60, 30 * 60]
-    private static let leaseDuration: TimeInterval = 2 * 60
+    private static let leaseDuration: TimeInterval = 10 * 60
 
     private let database: AppDatabase
     private let analyzer: any MealAnalyzing
@@ -68,6 +69,57 @@ actor PendingAnalysisQueue {
             throw PendingAnalysisQueueError.invalidImage
         }
 
+        do {
+            return try await enqueue(
+                mealID: mealID,
+                imageRelativePath: relativePath,
+                mode: mode,
+                hints: hints
+            )
+        } catch {
+            removeImageIfUnreferenced(at: imageURL, relativePath: relativePath)
+            throw error
+        }
+    }
+
+    func enqueue(
+        mealID: UUID,
+        processedJPEG: Data,
+        mode: MealCaptureMode,
+        hints: String?
+    ) async throws -> UUID {
+        let imageURL = try ImageProcessor.writeAtomically(
+            processedJPEG,
+            mealID: mealID,
+            directory: imageDirectory
+        )
+        return try await enqueue(
+            mealID: mealID,
+            imageURL: imageURL,
+            mode: mode,
+            hints: hints
+        )
+    }
+
+    func enqueueText(mealID: UUID, hints: String) async throws -> UUID {
+        let normalizedHints = hints.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !normalizedHints.isEmpty, normalizedHints.utf16.count <= 2_000 else {
+            throw PendingAnalysisQueueError.invalidHints
+        }
+        return try await enqueue(
+            mealID: mealID,
+            imageRelativePath: nil,
+            mode: .meal,
+            hints: normalizedHints
+        )
+    }
+
+    private func enqueue(
+        mealID: UUID,
+        imageRelativePath: String?,
+        mode: MealCaptureMode,
+        hints: String?
+    ) async throws -> UUID {
         let requestID = UUID()
         let now = currentDate
         do {
@@ -84,7 +136,7 @@ actor PendingAnalysisQueue {
                         LocalDay.identifier(for: now),
                         mode.rawValue,
                         MealState.pendingAnalysis.rawValue,
-                        relativePath,
+                        imageRelativePath,
                     ]
                 )
                 try db.execute(
@@ -98,7 +150,7 @@ actor PendingAnalysisQueue {
                     arguments: [
                         requestID.uuidString,
                         mealID.uuidString,
-                        relativePath,
+                        imageRelativePath,
                         mode.rawValue,
                         hints,
                         now,
@@ -109,7 +161,6 @@ actor PendingAnalysisQueue {
                 )
             }
         } catch {
-            removeImageIfUnreferenced(at: imageURL, relativePath: relativePath)
             if let databaseError = error as? DatabaseError,
                databaseError.resultCode == .SQLITE_CONSTRAINT {
                 throw PendingAnalysisQueueError.duplicateMeal
@@ -121,33 +172,6 @@ actor PendingAnalysisQueue {
         return requestID
     }
 
-    func enqueue(
-        mealID: UUID,
-        processedJPEG: Data,
-        mode: MealCaptureMode,
-        hints: String?
-    ) async throws -> UUID {
-        let imageURL = try ImageProcessor.writeAtomically(
-            processedJPEG,
-            mealID: mealID,
-            directory: imageDirectory
-        )
-        do {
-            return try await enqueue(
-                mealID: mealID,
-                imageURL: imageURL,
-                mode: mode,
-                hints: hints
-            )
-        } catch {
-            removeImageIfUnreferenced(
-                at: imageURL,
-                relativePath: imageURL.lastPathComponent
-            )
-            throw error
-        }
-    }
-
     func process(requestID: UUID) async {
         let now = currentDate
         guard let claimed = claim(requestID: requestID, now: now) else {
@@ -155,17 +179,29 @@ actor PendingAnalysisQueue {
         }
 
         do {
-            let imageURL = imageDirectory.appending(
-                path: claimed.snapshot.imageRelativePath,
-                directoryHint: .notDirectory
-            )
-            let imageData = try Data(contentsOf: imageURL)
-            guard imageData.count <= ImageProcessor.maximumImageBytes,
-                  ImageProcessor.hasJPEGMagic(imageData) else {
-                throw PendingAnalysisQueueError.invalidImage
+            let imageData: Data?
+            if let relativePath = claimed.snapshot.imageRelativePath {
+                let imageURL = imageDirectory.appending(
+                    path: relativePath,
+                    directoryHint: .notDirectory
+                )
+                let storedImage = try Data(contentsOf: imageURL)
+                guard storedImage.count <= ImageProcessor.maximumImageBytes,
+                      ImageProcessor.hasJPEGMagic(storedImage) else {
+                    throw PendingAnalysisQueueError.invalidImage
+                }
+                imageData = storedImage
+            } else {
+                guard claimed.snapshot.mode == .meal,
+                      claimed.snapshot.hints?
+                        .trimmingCharacters(in: .whitespacesAndNewlines)
+                        .isEmpty == false else {
+                    throw PendingAnalysisQueueError.invalidHints
+                }
+                imageData = nil
             }
             let result = try await analyzer.analyze(
-                requestID: requestID,
+                requestID: UUID(),
                 mode: claimed.snapshot.mode,
                 imageData: imageData,
                 hints: claimed.snapshot.hints
@@ -315,7 +351,7 @@ actor PendingAnalysisQueue {
             )
             let pendingPaths = try String.fetchAll(
                 db,
-                sql: "SELECT imageRelativePath FROM pendingAnalyses"
+                sql: "SELECT imageRelativePath FROM pendingAnalyses WHERE imageRelativePath IS NOT NULL"
             )
             return Set(mealPaths + pendingPaths)
         }) ?? []
@@ -479,8 +515,10 @@ actor PendingAnalysisQueue {
                             sql: """
                             INSERT INTO mealItems (
                                 id, mealId, position, name, amount, unit, calories,
-                                proteinGrams, carbohydrateGrams, fatGrams, confidence
-                            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                                proteinGrams, carbohydrateGrams, fatGrams, confidence,
+                                nutritionSourceKind, nutritionProvider, externalFoodID,
+                                nutritionRetrievedAt, nutrientBasis, servingMassGrams
+                            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                             """,
                             arguments: [
                                 domainItem.id.uuidString,
@@ -494,6 +532,12 @@ actor PendingAnalysisQueue {
                                 domainItem.carbohydrateGrams,
                                 domainItem.fatGrams,
                                 domainItem.confidence.rawValue,
+                                domainItem.nutritionProvenance?.sourceKind.rawValue,
+                                domainItem.nutritionProvenance?.provider,
+                                domainItem.nutritionProvenance?.externalFoodID,
+                                domainItem.nutritionProvenance?.retrievedAt,
+                                domainItem.nutritionProvenance?.nutrientBasis,
+                                domainItem.nutritionProvenance?.servingMassGrams,
                             ]
                         )
                     }
@@ -585,6 +629,8 @@ actor PendingAnalysisQueue {
             }
         case PendingAnalysisQueueError.invalidImage:
             return "invalid_image"
+        case PendingAnalysisQueueError.invalidHints:
+            return "invalid_hints"
         default:
             return "analysis_failed"
         }
@@ -610,7 +656,7 @@ actor PendingAnalysisQueue {
             return nil
         }
         let payload: Data? = row["resultPayload"]
-        let result = payload.flatMap { try? JSONDecoder().decode(AnalyzerResult.self, from: $0) }
+        let result = payload.flatMap { try? AnalyzerClient.decode($0, mode: mode) }
         return PendingAnalysisSnapshot(
             requestID: storedRequestID,
             mealID: mealID,

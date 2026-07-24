@@ -9,7 +9,8 @@ export type RequestRejectionCode =
   | "INVALID_IMAGE"
   | "IMAGE_TOO_LARGE"
   | "NOT_FOUND"
-  | "METHOD_NOT_ALLOWED";
+  | "METHOD_NOT_ALLOWED"
+  | "INVALID_BARCODE";
 
 const REQUEST_STATUS: Record<RequestRejectionCode, number> = {
   INVALID_CONTENT_TYPE: 415,
@@ -21,6 +22,7 @@ const REQUEST_STATUS: Record<RequestRejectionCode, number> = {
   IMAGE_TOO_LARGE: 413,
   NOT_FOUND: 404,
   METHOD_NOT_ALLOWED: 405,
+  INVALID_BARCODE: 400,
 };
 
 export class RequestRejected extends Data.TaggedClass("RequestRejected")<{
@@ -98,6 +100,30 @@ export class ModelFailure extends Data.TaggedClass("ModelFailure")<{
 }> {
   constructor(code: ModelFailureCode) {
     super({ code, status: MODEL_STATUS[code] });
+  }
+}
+
+export type FoodLookupFailureCode =
+  | "BARCODE_NOT_FOUND"
+  | "FOOD_PROVIDER_TIMEOUT"
+  | "FOOD_PROVIDER_NETWORK_ERROR"
+  | "FOOD_PROVIDER_UPSTREAM_ERROR"
+  | "FOOD_PROVIDER_INVALID_RESPONSE";
+
+const FOOD_LOOKUP_STATUS: Record<FoodLookupFailureCode, number> = {
+  BARCODE_NOT_FOUND: 404,
+  FOOD_PROVIDER_TIMEOUT: 504,
+  FOOD_PROVIDER_NETWORK_ERROR: 502,
+  FOOD_PROVIDER_UPSTREAM_ERROR: 502,
+  FOOD_PROVIDER_INVALID_RESPONSE: 502,
+};
+
+export class FoodLookupFailure extends Data.TaggedClass("FoodLookupFailure")<{
+  readonly code: FoodLookupFailureCode;
+  readonly status: number;
+}> {
+  constructor(code: FoodLookupFailureCode) {
+    super({ code, status: FOOD_LOOKUP_STATUS[code] });
   }
 }
 

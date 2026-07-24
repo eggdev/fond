@@ -81,6 +81,8 @@ private extension HealthMetric {
         switch self {
         case .bodyMass: "Weight"
         case .bodyFatPercentage: "Body fat"
+        case .bodyMassIndex: "BMI"
+        case .leanBodyMass: "Lean body mass"
         case .height: "Height"
         case .basalEnergy: "Resting energy"
         case .activeEnergy: "Active energy"

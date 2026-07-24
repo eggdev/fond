@@ -24,7 +24,9 @@ actor HealthKitClient: HealthDataClient {
         do {
             var readTypes = Set<HKObjectType>()
             for metric in HealthMetric.allCases {
-                readTypes.insert(try Self.sampleType(for: metric))
+                if let type = try? Self.sampleType(for: metric) {
+                    readTypes.insert(type)
+                }
             }
             guard
                 let dateOfBirth = HKObjectType.characteristicType(forIdentifier: .dateOfBirth),
@@ -72,38 +74,47 @@ actor HealthKitClient: HealthDataClient {
         }
     }
 
-    private func latestQuantityValue(for metric: HealthMetric) async throws -> Double {
-        guard let type = try Self.sampleType(for: metric) as? HKQuantityType else {
-            throw HealthDataError.unsupportedSample(metric)
+    private func latestObservation(for metric: HealthMetric) async throws -> HealthObservation? {
+        guard HKHealthStore.isHealthDataAvailable() else {
+            throw HealthDataError.healthDataUnavailable
         }
-        return try await withCheckedThrowingContinuation { continuation in
-            let query = HKSampleQuery(
-                sampleType: type,
-                predicate: nil,
-                limit: 1,
-                sortDescriptors: [
-                    NSSortDescriptor(key: HKSampleSortIdentifierEndDate, ascending: false)
-                ]
-            ) { _, samples, error in
-                if let error {
-                    continuation.resume(throwing: error)
-                    return
+        let type = try Self.sampleType(for: metric)
+        let calendar = calendar
+        do {
+            return try await withCheckedThrowingContinuation { continuation in
+                let query = HKSampleQuery(
+                    sampleType: type,
+                    predicate: nil,
+                    limit: 1,
+                    sortDescriptors: [
+                        NSSortDescriptor(key: HKSampleSortIdentifierEndDate, ascending: false)
+                    ]
+                ) { _, samples, error in
+                    if let error {
+                        continuation.resume(throwing: error)
+                        return
+                    }
+                    do {
+                        let observation = try samples?.first.flatMap {
+                            try Self.observation(from: $0, metric: metric, calendar: calendar)
+                        }
+                        continuation.resume(returning: observation)
+                    } catch {
+                        continuation.resume(throwing: error)
+                    }
                 }
-                guard let sample = samples?.first as? HKQuantitySample else {
-                    continuation.resume(throwing: HealthDataError.profileUnavailable)
-                    return
-                }
-                do {
-                    continuation.resume(returning: try Self.canonicalValue(
-                        for: sample.quantity,
-                        metric: metric
-                    ))
-                } catch {
-                    continuation.resume(throwing: error)
-                }
+                healthStore.execute(query)
             }
-            healthStore.execute(query)
+        } catch {
+            throw Self.normalized(error)
         }
+    }
+
+    private func latestQuantityValue(for metric: HealthMetric) async throws -> Double {
+        guard let observation = try await latestObservation(for: metric) else {
+            throw HealthDataError.profileUnavailable
+        }
+        return observation.value
     }
 
     func changes(
@@ -150,7 +161,7 @@ actor HealthKitClient: HealthDataClient {
         guard observerQueries.isEmpty else { return }
 
         for metric in HealthMetric.allCases {
-            let type = try Self.sampleType(for: metric)
+            guard let type = try? Self.sampleType(for: metric) else { continue }
             let query = HKObserverQuery(sampleType: type, predicate: nil) { _, completion, error in
                 defer { completion() }
                 guard error == nil else { return }
@@ -166,10 +177,12 @@ actor HealthKitClient: HealthDataClient {
         metric: HealthMetric
     ) throws -> Double {
         switch metric {
-        case .bodyMass:
+        case .bodyMass, .leanBodyMass:
             quantity.doubleValue(for: .gramUnit(with: .kilo))
         case .bodyFatPercentage:
             quantity.doubleValue(for: .percent())
+        case .bodyMassIndex:
+            quantity.doubleValue(for: .count())
         case .height:
             quantity.doubleValue(for: .meter())
         case .basalEnergy, .activeEnergy:
@@ -225,7 +238,8 @@ actor HealthKitClient: HealthDataClient {
     ) throws -> HealthObservation? {
         let value: Double
         switch metric {
-        case .bodyMass, .bodyFatPercentage, .height, .basalEnergy, .activeEnergy:
+        case .bodyMass, .bodyFatPercentage, .bodyMassIndex, .leanBodyMass,
+             .height, .basalEnergy, .activeEnergy:
             guard let quantitySample = sample as? HKQuantitySample else {
                 throw HealthDataError.unsupportedSample(metric)
             }
@@ -279,13 +293,17 @@ actor HealthKitClient: HealthDataClient {
         return "bundle:\(bundle)"
     }
 
-    private nonisolated static func sampleType(for metric: HealthMetric) throws -> HKSampleType {
+    nonisolated static func sampleType(for metric: HealthMetric) throws -> HKSampleType {
         let type: HKSampleType?
         switch metric {
         case .bodyMass:
             type = HKObjectType.quantityType(forIdentifier: .bodyMass)
         case .bodyFatPercentage:
             type = HKObjectType.quantityType(forIdentifier: .bodyFatPercentage)
+        case .bodyMassIndex:
+            type = HKObjectType.quantityType(forIdentifier: .bodyMassIndex)
+        case .leanBodyMass:
+            type = HKObjectType.quantityType(forIdentifier: .leanBodyMass)
         case .height:
             type = HKObjectType.quantityType(forIdentifier: .height)
         case .basalEnergy:

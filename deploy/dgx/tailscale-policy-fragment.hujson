@@ -1,0 +1,24 @@
+{
+  "hosts": {
+    "fond-iphone": "100.110.83.106",
+    "fond-dgx": "100.88.14.22"
+  },
+  "grants": [
+    {
+      "src": ["fond-iphone"],
+      "dst": ["fond-dgx"],
+      "ip": ["tcp:443"]
+    }
+  ],
+  "tests": [
+    {
+      "src": "100.110.83.106",
+      "accept": ["fond-dgx:443"],
+      "deny": ["fond-dgx:8787"]
+    },
+    {
+      "src": "100.74.58.6",
+      "deny": ["fond-dgx:443", "fond-dgx:8787"]
+    }
+  ]
+}

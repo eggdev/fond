@@ -40,6 +40,7 @@ struct MealItem: Identifiable, Codable, Equatable, Sendable {
     var carbohydrateGrams: Double?
     var fatGrams: Double?
     var confidence: EstimateConfidence
+    var nutritionProvenance: NutritionProvenance? = nil
 }
 
 struct Meal: Identifiable, Codable, Equatable, Sendable {
@@ -56,5 +57,9 @@ struct Meal: Identifiable, Codable, Equatable, Sendable {
 
     var confirmedCalories: Double {
         items.reduce(0) { $0 + $1.calories }
+    }
+
+    var macroSummary: MacroSummary {
+        MacroSummary.calculate(items: items)
     }
 }

@@ -102,6 +102,59 @@ final class TargetEngineTests: XCTestCase {
         ))
     }
 
+    func testDailyRefreshKeepsGoalAndSafetyTogetherWhenLatestWeightIsUnavailable() {
+        let base = TargetEngine.calculate(.fixture(
+            activeToday: 400,
+            activeBaseline: 400,
+            lossRate: 1,
+            weight: 200
+        ))
+
+        let refreshed = TargetEngine.refreshDailyTarget(
+            base,
+            input: TargetEngine.DailyRefreshInput(
+                localDay: "2026-07-22",
+                lossRatePoundsPerWeek: 2,
+                weightPounds: nil,
+                activeEnergyTodayKcal: 400,
+                activeEnergyBaselineKcal: 400
+            )
+        )
+
+        XCTAssertEqual(refreshed.desiredDeficitKcal, base.desiredDeficitKcal)
+        XCTAssertEqual(refreshed.weeklyBodyWeightPercent, base.weeklyBodyWeightPercent)
+        XCTAssertEqual(refreshed.safety, base.safety)
+    }
+
+    func testDailyRefreshClearsStaleSafetyWhenRestingFloorIsUnavailable() {
+        let base = DailyTarget(
+            localDay: "2026-07-21",
+            maintenanceKcal: 2_500,
+            restingFloorKcal: nil,
+            desiredDeficitKcal: 500,
+            activeEnergyBaselineKcal: 400,
+            activityCreditKcal: 0,
+            targetKcal: 2_000,
+            weeklyBodyWeightPercent: 1.2,
+            safety: .aggressive,
+            calculationVersion: 1
+        )
+
+        let refreshed = TargetEngine.refreshDailyTarget(
+            base,
+            input: TargetEngine.DailyRefreshInput(
+                localDay: "2026-07-22",
+                lossRatePoundsPerWeek: 1,
+                weightPounds: 200,
+                activeEnergyTodayKcal: 400,
+                activeEnergyBaselineKcal: 400
+            )
+        )
+
+        XCTAssertEqual(refreshed.weeklyBodyWeightPercent, 0.5, accuracy: 0.001)
+        XCTAssertEqual(refreshed.safety, .recommended)
+    }
+
 }
 
 final class RestingEnergyEstimatorTests: XCTestCase {
@@ -234,6 +287,47 @@ final class TargetStoreTests: XCTestCase {
         try store.save(adjusted)
 
         XCTAssertEqual(try store.calibrationHistory(), [adjusted, held])
+    }
+
+    func testWeeklyReviewRejectsFutureTargetChangedSinceEvidenceCapture() throws {
+        let store = TargetStore(database: try AppDatabase.inMemory())
+        let captured = DailyTarget(
+            localDay: "2026-07-22",
+            maintenanceKcal: 2_500,
+            restingFloorKcal: 1_500,
+            desiredDeficitKcal: 500,
+            activeEnergyBaselineKcal: 400,
+            activityCreditKcal: 0,
+            targetKcal: 2_000,
+            weeklyBodyWeightPercent: 0.5,
+            safety: .recommended,
+            calculationVersion: 1
+        )
+        try store.save(captured)
+        let snapshot = try store.weeklyEvidenceSnapshot(through: "2026-07-21")
+        let refreshed = TargetEngine.refreshDailyTarget(
+            captured,
+            input: TargetEngine.DailyRefreshInput(
+                localDay: captured.localDay,
+                lossRatePoundsPerWeek: 1,
+                weightPounds: 180,
+                activeEnergyTodayKcal: 800,
+                activeEnergyBaselineKcal: 400
+            )
+        )
+        try store.save(refreshed)
+        let decision = CalibrationDecision.fixture(id: UUID(), decidedAt: .now)
+
+        XCTAssertThrowsError(try store.saveWeeklyReview(
+            decision: decision,
+            regeneratedTargets: [TargetEngine.recalibrate(captured, with: decision)],
+            after: "2026-07-21",
+            expectedFutureTargets: snapshot.futureTargets
+        )) { error in
+            XCTAssertEqual(error as? WeeklyReviewStoreError, .staleEvidenceSnapshot)
+        }
+        XCTAssertEqual(try store.target(on: captured.localDay), refreshed)
+        XCTAssertTrue(try store.calibrationHistory().isEmpty)
     }
 
 }

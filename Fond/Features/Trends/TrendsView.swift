@@ -2,6 +2,7 @@ import SwiftUI
 
 struct TrendsView: View {
     @Bindable var model: TrendsViewModel
+    let refresh: () async -> Void
 
     var body: some View {
         ZStack {
@@ -17,8 +18,7 @@ struct TrendsView: View {
                 .padding(.top, 22)
                 .padding(.bottom, 42)
             }
-            .refreshable { await model.load() }
-            .padding(.bottom, FondTheme.floatingTabContentClearance)
+            .refreshable { await refresh() }
         }
         .task { await model.load() }
         .navigationTitle("Trends")
@@ -40,21 +40,138 @@ struct TrendsView: View {
         }
     }
 
-    @ViewBuilder
     private var content: some View {
+        VStack(alignment: .leading, spacing: 28) {
+            if let latestHealth = model.latestHealth {
+                latestHealthEvidence(latestHealth, trends: model.summary)
+            }
+            if let healthErrorMessage = model.healthErrorMessage {
+                statusMessage(healthErrorMessage, identifier: "health-refresh-error")
+            }
+            if let errorMessage = model.errorMessage {
+                statusMessage(errorMessage, identifier: "trends-error")
+            }
+            trendContent
+        }
+    }
+
+    @ViewBuilder
+    private var trendContent: some View {
         if let summary = model.summary {
             evidence(summary)
         } else if let emptyReason = model.emptyReason {
             empty(emptyReason)
-        } else if let errorMessage = model.errorMessage {
-            Text(errorMessage)
-                .editorialBody()
-                .accessibilityIdentifier("trends-error")
-        } else {
+        } else if model.errorMessage == nil {
             ProgressView("Reading your saved evidence")
                 .tint(AppPalette.terracotta)
                 .foregroundStyle(AppPalette.secondaryInk)
         }
+    }
+
+    private func latestHealthEvidence(_ summary: LatestHealthSummary, trends: TrendsSummary?) -> some View {
+        VStack(alignment: .leading, spacing: 14) {
+            sectionLabel("APPLE HEALTH · LATEST")
+            HStack(alignment: .top, spacing: 22) {
+                liveMetric(
+                    "LATEST WEIGHT",
+                    summary.latestWeightPounds.map {
+                        "\($0.formatted(.number.precision(.fractionLength(1)))) lb"
+                    },
+                    detail: measurementDetail(summary.latestWeightLocalDay),
+                    identifier: "live-health-weight"
+                )
+                liveMetric(
+                    "LAST SLEEP",
+                    summary.lastSleepHours.map {
+                        "\($0.formatted(.number.precision(.fractionLength(1)))) hr"
+                    },
+                    detail: measurementDetail(summary.lastSleepLocalDay),
+                    identifier: "live-health-sleep"
+                )
+            }
+            Divider().foregroundStyle(AppPalette.rule)
+            HStack(alignment: .top, spacing: 22) {
+                liveMetric(
+                    "ACTIVE TODAY",
+                    calorieLabel(summary.activeEnergyTodayKcal),
+                    detail: "So far today",
+                    identifier: "live-health-active-today"
+                )
+                liveMetric(
+                    "ACTIVE YESTERDAY",
+                    calorieLabel(summary.activeEnergyYesterdayKcal),
+                    detail: "Completed day",
+                    identifier: "live-health-active-yesterday"
+                )
+            }
+            Divider().foregroundStyle(AppPalette.rule)
+            sectionLabel("BODY COMPOSITION")
+            ForEach(bodyCompositionMetrics, id: \.self) { metric in
+                bodyCompositionRow(
+                    metric,
+                    reading: summary.bodyCompositionReadings.first { $0.metric == metric }
+                )
+            }
+            if let association = bodyCompositionAssociation(health: summary, trends: trends) {
+                Text(association)
+                    .font(.footnote)
+                    .foregroundStyle(AppPalette.secondaryInk)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityIdentifier("body-composition-association")
+            }
+            if let newestSampleAt = summary.newestSampleAt {
+                Text(
+                    "Newest sample \(newestSampleAt.formatted(date: .abbreviated, time: .shortened)). "
+                        + "Fond refreshes Apple Health when it opens and keeps these readings on this iPhone."
+                )
+                .font(.footnote)
+                .foregroundStyle(AppPalette.secondaryInk)
+                .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+        .accessibilityIdentifier("live-health-summary")
+    }
+
+    private func statusMessage(_ message: String, identifier: String) -> some View {
+        Text(message)
+            .editorialBody()
+            .accessibilityIdentifier(identifier)
+    }
+
+    private func liveMetric(
+        _ label: String,
+        _ value: String?,
+        detail: String,
+        identifier: String
+    ) -> some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text(label)
+                .font(.caption2.weight(.semibold))
+                .tracking(0.8)
+                .foregroundStyle(AppPalette.moss)
+            Text(value ?? "No recent data")
+                .font(.title3.monospacedDigit().weight(.semibold))
+                .foregroundStyle(AppPalette.ink)
+            Text(detail)
+                .font(.footnote)
+                .foregroundStyle(AppPalette.secondaryInk)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .accessibilityElement(children: .combine)
+        .accessibilityIdentifier(identifier)
+    }
+
+    private func calorieLabel(_ value: Double?) -> String? {
+        value.map { "\($0.formatted(.number.precision(.fractionLength(0)))) kcal" }
+    }
+
+    private func measurementDetail(_ localDay: String?) -> String {
+        guard let localDay,
+              let date = LocalDay.date(for: localDay)
+        else {
+            return "No measurement date"
+        }
+        return "Measured \(date.formatted(.dateTime.month(.abbreviated).day()))"
     }
 
     private func evidence(_ summary: TrendsSummary) -> some View {
@@ -107,6 +224,30 @@ struct TrendsView: View {
                         countMetric("WEIGH-INS", summary.weighInCount)
                     }
                 }
+            }
+
+            VStack(alignment: .leading, spacing: 14) {
+                sectionLabel("MACRO TREND · COMPLETE DAYS")
+                macroWindow("7-DAY AVERAGE", summary.weeklyMacros)
+                Divider().foregroundStyle(AppPalette.rule)
+                macroWindow("30-DAY AVERAGE", summary.monthlyMacros)
+                if let target = summary.proteinTarget {
+                    Text(
+                        target.source == .manual
+                            ? "Protein target uses your manual range."
+                            : "Protein target is suggested from your selected target-weight range."
+                    )
+                    .font(.footnote)
+                    .foregroundStyle(AppPalette.secondaryInk)
+                }
+                Text(
+                    "Each macro average uses only complete days where that nutrient is known. "
+                        + "Unknown values are excluded, never counted as zero."
+                )
+                .font(.footnote)
+                .foregroundStyle(AppPalette.secondaryInk)
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityIdentifier("trends-macro-coverage")
             }
 
             calibration(summary)
@@ -197,6 +338,176 @@ struct TrendsView: View {
                 .foregroundStyle(AppPalette.ink)
         }
         .accessibilityElement(children: .combine)
+    }
+
+    private func macroWindow(_ label: String, _ window: MacroWindowSummary) -> some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text(label)
+                .font(.caption2.weight(.semibold))
+                .tracking(0.8)
+                .foregroundStyle(AppPalette.moss)
+            ViewThatFits(in: .horizontal) {
+                HStack(alignment: .top, spacing: 22) {
+                    macroMetric(
+                        "PROTEIN",
+                        window.averageProteinGrams,
+                        complete: window.proteinCompleteDayCount == window.completeDayCount
+                    )
+                    macroMetric(
+                        "CARBOHYDRATE",
+                        window.averageCarbohydrateGrams,
+                        complete: window.carbohydrateCompleteDayCount == window.completeDayCount
+                    )
+                    macroMetric(
+                        "FAT",
+                        window.averageFatGrams,
+                        complete: window.fatCompleteDayCount == window.completeDayCount
+                    )
+                }
+                VStack(alignment: .leading, spacing: 10) {
+                    macroMetric(
+                        "PROTEIN",
+                        window.averageProteinGrams,
+                        complete: window.proteinCompleteDayCount == window.completeDayCount
+                    )
+                    macroMetric(
+                        "CARBOHYDRATE",
+                        window.averageCarbohydrateGrams,
+                        complete: window.carbohydrateCompleteDayCount == window.completeDayCount
+                    )
+                    macroMetric(
+                        "FAT",
+                        window.averageFatGrams,
+                        complete: window.fatCompleteDayCount == window.completeDayCount
+                    )
+                }
+            }
+            Text(macroWindowDetail(window))
+                .font(.footnote)
+                .foregroundStyle(AppPalette.secondaryInk)
+        }
+    }
+
+    private func macroMetric(_ label: String, _ value: Double?, complete: Bool) -> some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text(label)
+                .font(.caption2.weight(.semibold))
+                .tracking(0.8)
+                .foregroundStyle(AppPalette.moss)
+            Text(value.map {
+                "\(complete ? "" : "≥")\($0.formatted(.number.precision(.fractionLength(0...1)))) g"
+            } ?? "Not enough evidence")
+            .font(.body.monospacedDigit().weight(.semibold))
+            .foregroundStyle(AppPalette.ink)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .accessibilityElement(children: .combine)
+    }
+
+    private func macroWindowDetail(_ window: MacroWindowSummary) -> String {
+        let evidence = "\(window.completeDayCount) complete days in this \(window.calendarDayCount)-day window"
+        guard let adherence = window.proteinTargetReachedPercent else {
+            return "\(evidence) · No protein adherence rate yet."
+        }
+        return "\(evidence) · "
+            + "\(adherence.formatted(.number.precision(.fractionLength(0))))% of "
+            + "\(window.proteinCompleteDayCount) protein-complete days reached the target minimum."
+    }
+
+    private var bodyCompositionMetrics: [HealthMetric] {
+        [.bodyFatPercentage, .bodyMassIndex, .leanBodyMass]
+    }
+
+    private func bodyCompositionRow(
+        _ metric: HealthMetric,
+        reading: BodyCompositionReading?
+    ) -> some View {
+        VStack(alignment: .leading, spacing: 3) {
+            HStack(alignment: .firstTextBaseline, spacing: 12) {
+                Text(bodyCompositionLabel(metric))
+                    .font(.body)
+                    .foregroundStyle(AppPalette.ink)
+                Spacer(minLength: 12)
+                Text(reading.map {
+                    "\($0.value.formatted(.number.precision(.fractionLength(1)))) \($0.unit)"
+                } ?? "Unavailable")
+                .font(.body.monospacedDigit().weight(.semibold))
+                .foregroundStyle(AppPalette.ink)
+            }
+            Text(bodyCompositionDetail(reading))
+                .font(.footnote)
+                .foregroundStyle(AppPalette.secondaryInk)
+        }
+        .accessibilityElement(children: .combine)
+        .accessibilityIdentifier("body-composition-\(metric.rawValue)")
+    }
+
+    private func bodyCompositionDetail(_ reading: BodyCompositionReading?) -> String {
+        guard let reading else {
+            return "No direct Apple Health sample and no supported derivation."
+        }
+        var details: [String] = []
+        if reading.isStale {
+            details.append("Stale")
+        }
+        if reading.evidenceKind == .imported {
+            let source = [reading.sourceDevice, reading.sourceBundle]
+                .compactMap { $0 }
+                .joined(separator: " · ")
+            details.append(source.isEmpty ? "Direct Apple Health sample" : "Direct · \(source)")
+        } else {
+            details.append("Derived from weight and direct body measurements")
+        }
+        details.append(measurementDetail(reading.localDay))
+        if let change = reading.change, let start = reading.changeStartLocalDay {
+            let sign = change > 0 ? "+" : ""
+            details.append(
+                "\(sign)\(change.formatted(.number.precision(.fractionLength(1)))) "
+                    + "\(reading.unit) since \(start) · \(reading.sampleCount) samples"
+            )
+        } else if reading.sampleCount > 0 {
+            details.append("\(reading.sampleCount) sample\(reading.sampleCount == 1 ? "" : "s") in 8 weeks")
+        }
+        return details.joined(separator: " · ")
+    }
+
+    private func bodyCompositionAssociation(
+        health: LatestHealthSummary,
+        trends: TrendsSummary?
+    ) -> String? {
+        guard let trends else { return nil }
+        let bodyFat = health.bodyCompositionReadings.first { $0.metric == .bodyFatPercentage }
+        let leanMass = health.bodyCompositionReadings.first { $0.metric == .leanBodyMass }
+        let favorableChange = bodyFat?.change.map { $0 < 0 } == true
+            || leanMass?.change.map { $0 > 0 } == true
+        let isAboveRange = health.latestWeightPounds.flatMap { weight in
+            trends.targetWeightRange.map { weight > $0.maximumPounds }
+        } == true
+        if favorableChange, isAboveRange {
+            return "Weight is still above your selected range while body composition moved favorably. "
+                + "Fond treats that as meaningful context, but it never moves your chosen range automatically."
+        }
+        guard let protein = trends.weeklyMacros.averageProteinGrams,
+              bodyFat?.change != nil || leanMass?.change != nil else {
+            return nil
+        }
+        return "Across the same recent evidence, protein averaged "
+            + "\(protein.formatted(.number.precision(.fractionLength(0...1)))) g/day while body composition changed. "
+            + "This is an association, not evidence that protein caused the change."
+    }
+
+    private func bodyCompositionLabel(_ metric: HealthMetric) -> String {
+        switch metric {
+        case .bodyFatPercentage: "Body fat"
+        case .bodyMassIndex: "BMI"
+        case .leanBodyMass: "Lean body mass"
+        case .bodyMass: "Weight"
+        case .height: "Height"
+        case .basalEnergy: "Resting energy"
+        case .activeEnergy: "Active energy"
+        case .workout: "Workout"
+        case .sleep: "Sleep"
+        }
     }
 
     private func adjustmentLabel(_ change: Double) -> String {

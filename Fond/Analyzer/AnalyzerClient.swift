@@ -13,7 +13,7 @@ protocol MealAnalyzing: Sendable {
     func analyze(
         requestID: UUID,
         mode: MealCaptureMode,
-        imageData: Data,
+        imageData: Data?,
         hints: String?
     ) async throws -> AnalyzerResult
 }
@@ -22,13 +22,12 @@ struct UnavailableMealAnalyzer: MealAnalyzing {
     func analyze(
         requestID: UUID,
         mode: MealCaptureMode,
-        imageData: Data,
+        imageData: Data?,
         hints: String?
     ) async throws -> AnalyzerResult {
         throw AnalyzerClientError.configurationUnavailable
     }
 }
-
 
 enum AnalyzerClientError: Error, Equatable, Sendable {
     case unsupportedMode
@@ -54,6 +53,31 @@ struct AnalyzerClarificationPrompt: Codable, Equatable, Sendable {
     let question: String
 }
 
+private extension KeyedEncodingContainer {
+    mutating func encodeExplicitNull<T: Encodable>(
+        _ value: T?,
+        forKey key: Key
+    ) throws {
+        if let value {
+            try encode(value, forKey: key)
+        } else {
+            try encodeNil(forKey: key)
+        }
+    }
+}
+
+enum AnalyzerNutritionSourceKind: String, Codable, Equatable, Sendable {
+    case labelObserved = "label_observed"
+    case modelEstimated = "model_estimated"
+
+    var nutritionSourceKind: NutritionSourceKind {
+        switch self {
+        case .labelObserved: .labelObserved
+        case .modelEstimated: .modelEstimated
+        }
+    }
+}
+
 struct AnalyzerMealItem: Codable, Equatable, Sendable {
     let name: String
     let amount: Double
@@ -63,6 +87,63 @@ struct AnalyzerMealItem: Codable, Equatable, Sendable {
     let carbohydrateGrams: Double?
     let fatGrams: Double?
     let confidence: EstimateConfidence
+    let sourceKind: AnalyzerNutritionSourceKind
+
+    private enum CodingKeys: String, CodingKey {
+        case name, amount, unit, calories, proteinGrams
+        case carbohydrateGrams, fatGrams, confidence, sourceKind
+    }
+
+    init(
+        name: String,
+        amount: Double,
+        unit: String,
+        calories: Double,
+        proteinGrams: Double?,
+        carbohydrateGrams: Double?,
+        fatGrams: Double?,
+        confidence: EstimateConfidence,
+        sourceKind: AnalyzerNutritionSourceKind = .modelEstimated
+    ) {
+        self.name = name
+        self.amount = amount
+        self.unit = unit
+        self.calories = calories
+        self.proteinGrams = proteinGrams
+        self.carbohydrateGrams = carbohydrateGrams
+        self.fatGrams = fatGrams
+        self.confidence = confidence
+        self.sourceKind = sourceKind
+    }
+
+    init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        name = try container.decode(String.self, forKey: .name)
+        amount = try container.decode(Double.self, forKey: .amount)
+        unit = try container.decode(String.self, forKey: .unit)
+        calories = try container.decode(Double.self, forKey: .calories)
+        proteinGrams = try container.decodeIfPresent(Double.self, forKey: .proteinGrams)
+        carbohydrateGrams = try container.decodeIfPresent(
+            Double.self,
+            forKey: .carbohydrateGrams
+        )
+        fatGrams = try container.decodeIfPresent(Double.self, forKey: .fatGrams)
+        confidence = try container.decode(EstimateConfidence.self, forKey: .confidence)
+        sourceKind = try container.decode(AnalyzerNutritionSourceKind.self, forKey: .sourceKind)
+    }
+
+    func encode(to encoder: Encoder) throws {
+        var container = encoder.container(keyedBy: CodingKeys.self)
+        try container.encode(name, forKey: .name)
+        try container.encode(amount, forKey: .amount)
+        try container.encode(unit, forKey: .unit)
+        try container.encode(calories, forKey: .calories)
+        try container.encodeExplicitNull(proteinGrams, forKey: .proteinGrams)
+        try container.encodeExplicitNull(carbohydrateGrams, forKey: .carbohydrateGrams)
+        try container.encodeExplicitNull(fatGrams, forKey: .fatGrams)
+        try container.encode(confidence, forKey: .confidence)
+        try container.encode(sourceKind, forKey: .sourceKind)
+    }
 
     func mealItem(id: UUID = UUID()) -> MealItem {
         MealItem(
@@ -74,7 +155,12 @@ struct AnalyzerMealItem: Codable, Equatable, Sendable {
             proteinGrams: proteinGrams,
             carbohydrateGrams: carbohydrateGrams,
             fatGrams: fatGrams,
-            confidence: confidence
+            confidence: confidence,
+            nutritionProvenance: NutritionProvenance(
+                sourceKind: sourceKind.nutritionSourceKind,
+                provider: "Fond Analyzer",
+                nutrientBasis: sourceKind == .labelObserved ? "observed package label" : "estimated portion"
+            )
         )
     }
 }
@@ -90,7 +176,6 @@ enum NutritionLabelError: Error, Equatable, Sendable {
     case invalidServings
 }
 
-
 struct NutritionLabelAnalysis: Codable, Equatable, Sendable {
     static let maximumConsumedServings = 100.0
 
@@ -102,6 +187,27 @@ struct NutritionLabelAnalysis: Codable, Equatable, Sendable {
     let carbohydrateGramsPerServing: Double?
     let fatGramsPerServing: Double?
     let confidence: EstimateConfidence
+
+    private enum CodingKeys: String, CodingKey {
+        case servingSizeAmount, servingSizeUnit, servingsPerContainer
+        case caloriesPerServing, proteinGramsPerServing
+        case carbohydrateGramsPerServing, fatGramsPerServing, confidence
+    }
+
+    func encode(to encoder: Encoder) throws {
+        var container = encoder.container(keyedBy: CodingKeys.self)
+        try container.encode(servingSizeAmount, forKey: .servingSizeAmount)
+        try container.encode(servingSizeUnit, forKey: .servingSizeUnit)
+        try container.encodeExplicitNull(servingsPerContainer, forKey: .servingsPerContainer)
+        try container.encode(caloriesPerServing, forKey: .caloriesPerServing)
+        try container.encodeExplicitNull(proteinGramsPerServing, forKey: .proteinGramsPerServing)
+        try container.encodeExplicitNull(
+            carbohydrateGramsPerServing,
+            forKey: .carbohydrateGramsPerServing
+        )
+        try container.encodeExplicitNull(fatGramsPerServing, forKey: .fatGramsPerServing)
+        try container.encode(confidence, forKey: .confidence)
+    }
 
     func totals(consumedServings: Double) throws -> NutritionLabelTotals {
         guard consumedServings.isFinite,
@@ -142,7 +248,18 @@ struct NutritionLabelAnalysis: Codable, Equatable, Sendable {
             proteinGrams: totals.proteinGrams,
             carbohydrateGrams: totals.carbohydrateGrams,
             fatGrams: totals.fatGrams,
-            confidence: confidence
+            confidence: confidence,
+            nutritionProvenance: NutritionProvenance(
+                sourceKind: .labelObserved,
+                provider: "Nutrition Facts label",
+                nutrientBasis: "label serving",
+                servingMassGrams: servingSizeUnit.lowercased() == "g"
+                    ? servingSizeAmount
+                    : nil,
+                servingVolumeMilliliters: servingSizeUnit.lowercased() == "ml"
+                    ? servingSizeAmount
+                    : nil
+            )
         )
     }
 }
@@ -154,11 +271,33 @@ struct AnalyzerResult: Codable, Equatable, Sendable {
     let nutritionLabel: NutritionLabelAnalysis?
     let calorieRange: CalorieRange
     let clarificationPrompts: [AnalyzerClarificationPrompt]
+
+    private enum CodingKeys: String, CodingKey {
+        case schemaVersion, model, items, nutritionLabel
+        case calorieRange, clarificationPrompts
+    }
+
+    func encode(to encoder: Encoder) throws {
+        var container = encoder.container(keyedBy: CodingKeys.self)
+        try container.encode(schemaVersion, forKey: .schemaVersion)
+        try container.encode(model, forKey: .model)
+        try container.encode(items, forKey: .items)
+        try container.encodeExplicitNull(nutritionLabel, forKey: .nutritionLabel)
+        try container.encode(calorieRange, forKey: .calorieRange)
+        try container.encode(clarificationPrompts, forKey: .clarificationPrompts)
+    }
 }
 
 actor AnalyzerClient: MealAnalyzing {
-    private static let schemaVersion = 1
-    private static let model = "gpt-4.1-mini"
+    private static let schemaVersion = 3
+    private static let modelProvenancePattern: NSRegularExpression = {
+        guard let expression = try? NSRegularExpression(
+            pattern: #"^[A-Za-z0-9._-]+/[A-Za-z0-9._-]+@[0-9a-f]{40}#[a-z0-9][a-z0-9._-]{0,31}$"#
+        ) else {
+            preconditionFailure("The model provenance expression must compile")
+        }
+        return expression
+    }()
     private let transport: any AnalyzerAuthorizedTransport
 
     init(appAttestClient: AppAttestClient) {
@@ -172,7 +311,7 @@ actor AnalyzerClient: MealAnalyzing {
     func analyze(
         requestID: UUID,
         mode: MealCaptureMode,
-        imageData: Data,
+        imageData: Data?,
         hints: String?
     ) async throws -> AnalyzerResult {
         let attestMode: AppAttestCaptureMode
@@ -198,6 +337,10 @@ actor AnalyzerClient: MealAnalyzing {
             )
         } catch let error as AnalyzerClientError {
             throw error
+        } catch AppAttestClientError.network(let code) {
+            throw AnalyzerClientError.network(code: code)
+        } catch AppAttestClientError.server(let statusCode) {
+            throw AnalyzerClientError.server(statusCode: statusCode)
         } catch let error as AppAttestClientError {
             throw AnalyzerClientError.authentication(error)
         } catch let error as URLError {
@@ -225,7 +368,10 @@ actor AnalyzerClient: MealAnalyzing {
               itemObjects.allSatisfy({
                   hasExactlyKeys(
                     $0,
-                    ["name", "amount", "unit", "calories", "proteinGrams", "carbohydrateGrams", "fatGrams", "confidence"]
+                    [
+                        "name", "amount", "unit", "calories", "proteinGrams",
+                        "carbohydrateGrams", "fatGrams", "confidence", "sourceKind"
+                    ]
                   )
               }),
               let rangeObject = top["calorieRange"] as? [String: Any],
@@ -241,7 +387,7 @@ actor AnalyzerClient: MealAnalyzing {
                 [
                     "servingSizeAmount", "servingSizeUnit", "servingsPerContainer",
                     "caloriesPerServing", "proteinGramsPerServing",
-                    "carbohydrateGramsPerServing", "fatGramsPerServing", "confidence",
+                    "carbohydrateGramsPerServing", "fatGramsPerServing", "confidence"
                 ]
             ) else {
                 throw AnalyzerClientError.invalidResponse
@@ -253,7 +399,7 @@ actor AnalyzerClient: MealAnalyzing {
         let decoder = JSONDecoder()
         guard let result = try? decoder.decode(AnalyzerResult.self, from: data),
               result.schemaVersion == schemaVersion,
-              result.model == model,
+              isValidModelProvenance(result.model),
               validate(result, mode: mode) else {
             throw AnalyzerClientError.invalidResponse
         }
@@ -296,6 +442,11 @@ actor AnalyzerClient: MealAnalyzing {
         case .manual:
             return false
         }
+    }
+
+    private static func isValidModelProvenance(_ value: String) -> Bool {
+        let range = NSRange(value.startIndex..<value.endIndex, in: value)
+        return modelProvenancePattern.firstMatch(in: value, range: range)?.range == range
     }
 
     private static func hasExactlyKeys(_ object: [String: Any], _ keys: Set<String>) -> Bool {

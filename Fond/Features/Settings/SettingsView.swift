@@ -60,6 +60,22 @@ struct SettingsView: View {
                         .pickerStyle(.segmented)
                         .padding(.vertical, 10)
                         .accessibilityIdentifier("settings-units")
+
+                        Divider().foregroundStyle(AppPalette.rule)
+
+                        NavigationLink {
+                            NutritionGoalsSettingsView(model: model)
+                        } label: {
+                            HStack {
+                                Text("Weight & protein")
+                                Spacer()
+                                Text(proteinGoalSummary)
+                                    .foregroundStyle(AppPalette.secondaryInk)
+                            }
+                            .frame(minHeight: FondTheme.minimumTapTarget)
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityIdentifier("settings-nutrition-goals")
                     }
                 }
 
@@ -215,6 +231,11 @@ struct SettingsView: View {
                 .foregroundStyle(AppPalette.secondaryInk)
                 .fixedSize(horizontal: false, vertical: true)
         }
+    }
+
+    private var proteinGoalSummary: String {
+        guard let range = model.proteinTarget?.range else { return "Set a target range" }
+        return "\(range.minimumGrams.formatted())–\(range.maximumGrams.formatted()) g"
     }
 
     private var lossRateBinding: Binding<Double> {

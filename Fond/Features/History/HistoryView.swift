@@ -35,7 +35,6 @@ struct HistoryView: View {
                 .padding(.bottom, 36)
             }
             .refreshable { await model.refresh() }
-            .padding(.bottom, FondTheme.floatingTabContentClearance)
         }
         .task { await model.start() }
         .navigationTitle("History")
@@ -104,6 +103,11 @@ struct HistoryView: View {
                         dayTotal(day)
                     }
                 }
+
+                Text(macroSummary(day.macroSummary))
+                    .font(.footnote.monospacedDigit())
+                    .foregroundStyle(AppPalette.secondaryInk)
+                    .accessibilityIdentifier("history-day-macros")
 
                 Button {
                     guard completionChangeInFlight == nil else { return }
@@ -200,17 +204,37 @@ struct HistoryView: View {
                 Spacer(minLength: 10)
                 Text("\(meal.confirmedCalories.formatted(.number.precision(.fractionLength(0)))) kcal")
                     .font(.body.monospacedDigit())
+                Text(macroSummary(meal.macroSummary))
+                    .font(.caption.monospacedDigit())
+                    .foregroundStyle(AppPalette.secondaryInk)
             }
             VStack(alignment: .leading, spacing: 5) {
                 Text(meal.items.first?.name ?? "Meal")
                     .font(.body.weight(.semibold))
                 Text("\(meal.confirmedCalories.formatted(.number.precision(.fractionLength(0)))) kcal")
                     .font(.body.monospacedDigit())
+                Text(macroSummary(meal.macroSummary))
+                    .font(.caption.monospacedDigit())
+                    .foregroundStyle(AppPalette.secondaryInk)
             }
         }
         .foregroundStyle(AppPalette.ink)
         .frame(maxWidth: .infinity, minHeight: 52, alignment: .leading)
         .contentShape(Rectangle())
+    }
+
+    private func macroSummary(_ summary: MacroSummary) -> String {
+        [
+            macro("P", summary.protein),
+            macro("C", summary.carbohydrate),
+            macro("F", summary.fat),
+        ].joined(separator: " · ")
+    }
+
+    private func macro(_ label: String, _ amount: MacroAmount) -> String {
+        guard let grams = amount.knownGrams else { return "\(label) ?" }
+        let prefix = amount.coverage.isComplete ? "" : "≥"
+        return "\(label) \(prefix)\(grams.formatted(.number.precision(.fractionLength(0...1))))g"
     }
 
     private var deletionIsPresented: Binding<Bool> {

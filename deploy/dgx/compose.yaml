@@ -1,0 +1,123 @@
+name: fond-inference
+
+services:
+  vllm:
+    build:
+      context: .
+      dockerfile: vllm.Dockerfile
+    image: fond-vllm:0.20.0-nemotron-omni-audio
+    platform: linux/arm64
+    gpus: all
+    user: "10001:10001"
+    read_only: true
+    init: true
+    restart: unless-stopped
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    shm_size: 16gb
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=4g,uid=10001,gid=10001,mode=700
+      - /jit:rw,exec,nosuid,nodev,size=4g,uid=10001,gid=10001,mode=700
+    environment:
+      HOME: /tmp
+      HF_HOME: /tmp/huggingface
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+      HF_HUB_DISABLE_TELEMETRY: "1"
+      DO_NOT_TRACK: "1"
+      VLLM_LOGGING_LEVEL: WARNING
+      TORCH_HOME: /tmp/torch
+      TORCH_EXTENSIONS_DIR: /jit/torch-extensions
+      TORCHINDUCTOR_CACHE_DIR: /jit/torchinductor
+      TRITON_CACHE_DIR: /jit/triton
+      CUDA_CACHE_PATH: /jit/cuda
+      XDG_CACHE_HOME: /tmp/cache
+      VLLM_CACHE_ROOT: /tmp/vllm
+      NUMBA_CACHE_DIR: /jit/numba
+    volumes:
+      - type: bind
+        source: ${FOND_MODEL_DIR:?set FOND_MODEL_DIR to the pinned snapshot}
+        target: /model
+        read_only: true
+    command:
+      - --model
+      - /model
+      - --served-model-name
+      - fond-calorie-analyzer
+      - --host
+      - 127.0.0.1
+      - --port
+      - "8000"
+      - --trust-remote-code
+      - --max-num-seqs
+      - "1"
+      - --max-model-len
+      - "32768"
+      - --gpu-memory-utilization
+      - "0.70"
+      - --limit-mm-per-prompt
+      - '{"image":1}'
+      - --reasoning-parser
+      - nemotron_v3
+      - --disable-uvicorn-access-log
+      - --generation-config
+      - vllm
+    network_mode: host
+    healthcheck:
+      test:
+        - CMD
+        - python3
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=2).read()"
+      interval: 10s
+      timeout: 3s
+      retries: 180
+      start_period: 30s
+
+  gateway:
+    build:
+      context: ../../FondGateway
+      dockerfile: Dockerfile
+    image: fond-gateway:local
+    platform: linux/arm64
+    user: "${FOND_UID:-1000}:${FOND_GID:-1000}"
+    read_only: true
+    init: true
+    restart: unless-stopped
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    depends_on:
+      vllm:
+        condition: service_healthy
+        restart: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=64m,uid=${FOND_UID:-1000},gid=${FOND_GID:-1000},mode=700
+    volumes:
+      - type: bind
+        source: ${FOND_STATE_DIR:?set FOND_STATE_DIR to a private writable directory}
+        target: /var/lib/fond
+    environment:
+      FOND_GATEWAY_HOST: 127.0.0.1
+      FOND_GATEWAY_PORT: "8787"
+      FOND_SECURITY_DATABASE_PATH: /var/lib/fond/security.sqlite
+      FOND_APPLE_BUNDLE_ID: com.blockmengroup.fond
+      FOND_APPLE_TEAM_ID: KZ48KPF67V
+      FOND_APP_ATTEST_ENVIRONMENT: production
+      FOND_VLLM_BASE_URL: http://127.0.0.1:8000
+      FOND_VLLM_SERVED_MODEL_NAME: fond-calorie-analyzer
+      FOND_MODEL_REPOSITORY: nvidia/Nemotron-3-Nano-Omni-30B-A3B-Reasoning-NVFP4
+      FOND_MODEL_REVISION: dc5f0b0bfddf8b6e0f5891475be9af05b80126fe
+      FOND_MODEL_QUANTIZATION: nvfp4
+      FOND_MODEL_TIMEOUT_MILLISECONDS: "60000"
+    network_mode: host
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:8787/ready').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"
+      interval: 10s
+      timeout: 3s
+      retries: 6
+      start_period: 5s
+

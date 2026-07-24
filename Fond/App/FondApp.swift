@@ -45,9 +45,11 @@ struct FondApp: App {
         if afterReset {
             arguments.removeAll { $0 == "-ui-completed" || $0 == "-ui-keep-state" }
         }
+#if DEBUG
         if arguments.contains("-ui-testing") {
             return try AppDependencies.uiTest(arguments: arguments)
         }
+#endif
         return try AppDependencies.live()
     }
 }

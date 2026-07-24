@@ -12,9 +12,12 @@ import {
   decodeAnalysisCandidate,
   decodeAnalyzeRequest,
   decodeMealAnalysis,
+  decodeBarcodeLookupRequest,
+  decodeBarcodeLookupResponse,
+  normalizeGTIN,
   isModelProvenance,
   type AnalysisCandidate,
-  type AnalyzeRequestV1,
+  type AnalyzeRequest,
   type CaptureMode,
 } from "../src/contracts.js";
 import {
@@ -28,6 +31,17 @@ import {
 const provenance =
   "nvidia/Gemma-4-31B-IT-NVFP4@0123456789abcdef0123456789abcdef01234567#nvfp4";
 const requestId = "123e4567-e89b-42d3-a456-426614174000";
+
+function ownProperty(value: unknown, key: string): unknown {
+  if (
+    typeof value !== "object" ||
+    value === null ||
+    !Object.hasOwn(value, key)
+  ) {
+    throw new Error(`missing JSON Schema property: ${key}`);
+  }
+  return Reflect.get(value, key);
+}
 const MAX_ITEM_NAME_CODE_UNITS = 120;
 const MAX_UNIT_CODE_UNITS = 32;
 const MAX_CLARIFICATION_QUESTION_CODE_UNITS = 240;
@@ -43,6 +57,7 @@ const candidate = (): AnalysisCandidate => ({
       carbohydrateGrams: 18,
       fatGrams: 22,
       confidence: "high",
+      sourceKind: "model_estimated",
     },
   ],
   nutritionLabel: null,
@@ -75,10 +90,10 @@ function jpegBase64(byteLength: number): string {
 }
 
 function analyzeRequest(
-  overrides: Partial<Record<keyof AnalyzeRequestV1, unknown>> = {},
+  overrides: Partial<Record<keyof AnalyzeRequest, unknown>> = {},
 ): Record<string, unknown> {
   return {
-    schemaVersion: 1,
+    schemaVersion: 3,
     requestId,
     mode: "meal",
     imageBase64: "/9j/2Q==",
@@ -98,7 +113,7 @@ async function candidateFailure(value: unknown, mode: CaptureMode = "meal") {
   return Effect.runPromise(Effect.flip(decodeAnalysisCandidate(value, mode)));
 }
 
-describe("AnalyzeRequestV1", () => {
+describe("AnalyzeRequest", () => {
   it.each([
     ["meal", null],
     ["nutrition_label", "front label is blurry"],
@@ -109,7 +124,7 @@ describe("AnalyzeRequestV1", () => {
   });
 
   it.each([
-    ["schema version", { schemaVersion: 2 }, "INVALID_REQUEST"],
+    ["schema version", { schemaVersion: 1 }, "INVALID_REQUEST"],
     ["unknown mode", { mode: "receipt" }, "INVALID_REQUEST"],
     ["non-UUID request ID", { requestId: "not-a-uuid" }, "INVALID_REQUEST"],
     ["uppercase digest", { imageSHA256: "A".repeat(64) }, "INVALID_REQUEST"],
@@ -131,6 +146,47 @@ describe("AnalyzeRequestV1", () => {
       _tag: "RequestRejected",
       code,
     });
+  });
+
+  it("strictly decodes a text-only meal description", async () => {
+    const textRequest = analyzeRequest({
+      imageBase64: null,
+      mimeType: null,
+      imageSHA256: null,
+      hints: "Lunch: turkey sandwich, apple, and sparkling water",
+    });
+
+    await expect(
+      Effect.runPromise(decodeAnalyzeRequest(textRequest)),
+    ).resolves.toEqual(textRequest);
+  });
+
+  it.each([
+    ["missing description", null],
+    ["blank description", "  \n  "],
+  ] as const)("rejects text-only input with %s", async (_name, hints) => {
+    await expect(requestFailure(analyzeRequest({
+      imageBase64: null,
+      mimeType: null,
+      imageSHA256: null,
+      hints,
+    }))).resolves.toMatchObject({ code: "INVALID_REQUEST" });
+  });
+
+  it("keeps nutrition-label analysis image-only", async () => {
+    await expect(requestFailure(analyzeRequest({
+      mode: "nutrition_label",
+      imageBase64: null,
+      mimeType: null,
+      imageSHA256: null,
+      hints: "Calories 120",
+    }))).resolves.toMatchObject({ code: "INVALID_REQUEST" });
+  });
+
+  it("rejects partially populated image fields", async () => {
+    await expect(requestFailure(analyzeRequest({
+      imageBase64: null,
+    }))).resolves.toMatchObject({ code: "INVALID_REQUEST" });
   });
 
   it("requires nullable fields and rejects every excess property", async () => {
@@ -183,12 +239,96 @@ describe("AnalyzeRequestV1", () => {
   });
 });
 
+describe("Barcode lookup contracts", () => {
+  const request = {
+    schemaVersion: 1 as const,
+    requestId,
+    barcode: "3017620422003",
+    challenge: "test-only-challenge",
+  };
+  const response = {
+    schemaVersion: 1 as const,
+    barcode: "3017620422003",
+    candidates: [{
+      name: "Hazelnut spread",
+      calories: 200,
+      proteinGrams: 2,
+      carbohydrateGrams: 22,
+      fatGrams: null,
+      provider: "open_food_facts",
+      externalFoodID: "3017620422003",
+      retrievedAt: "2026-07-24T12:00:00.000Z",
+      nutrientBasis: "per_serving",
+      servingMassGrams: 37,
+      servingDescription: "2 tbsp (37 g)",
+      servingVolumeMilliliters: null,
+      attribution: "Open Food Facts contributors",
+      license: "Open Database License (ODbL) v1.0",
+      licenseURL: "https://opendatacommons.org/licenses/odbl/1-0/",
+    }],
+  };
+
+  it.each([
+    ["96385074", "00000096385074"],
+    ["036000291452", "00036000291452"],
+    ["3017620422003", "03017620422003"],
+    ["10012345000017", "10012345000017"],
+  ])("validates and normalizes GTIN %s", (barcode, normalized) => {
+    expect(normalizeGTIN(barcode)).toBe(normalized);
+  });
+
+  it("strictly decodes the bounded request and response", async () => {
+    await expect(
+      Effect.runPromise(decodeBarcodeLookupRequest(request)),
+    ).resolves.toEqual(request);
+    await expect(
+      Effect.runPromise(decodeBarcodeLookupResponse(response)),
+    ).resolves.toEqual(response);
+  });
+
+  it.each([
+    ["wrong checksum", { ...request, barcode: "3017620422004" }],
+    ["unsupported length", { ...request, barcode: "1234567890" }],
+    ["non-digits", { ...request, barcode: "301762042200X" }],
+    ["excess property", { ...request, userID: "private" }],
+    ["wrong schema", { ...request, schemaVersion: 3 }],
+  ])("rejects %s before provider resolution", async (_name, value) => {
+    await expect(
+      Effect.runPromise(Effect.flip(decodeBarcodeLookupRequest(value))),
+    ).resolves.toMatchObject({ code: "INVALID_BARCODE", status: 400 });
+  });
+
+  it.each([
+    ["empty candidates", { ...response, candidates: [] }],
+    ["negative calories", {
+      ...response,
+      candidates: [{ ...response.candidates[0], calories: -1 }],
+    }],
+    ["invalid provider", {
+      ...response,
+      candidates: [{ ...response.candidates[0], provider: "other" }],
+    }],
+    ["missing serving provenance", {
+      ...response,
+      candidates: [{ ...response.candidates[0], servingDescription: "" }],
+    }],
+    ["excess candidate field", {
+      ...response,
+      candidates: [{ ...response.candidates[0], sourceBody: "private" }],
+    }],
+  ])("rejects %s in provider output", async (_name, value) => {
+    await expect(
+      Effect.runPromise(Effect.flip(decodeBarcodeLookupResponse(value))),
+    ).resolves.toMatchObject({ code: "FOOD_PROVIDER_INVALID_RESPONSE" });
+  });
+});
+
 describe("AnalysisCandidate", () => {
   it("keeps authoritative envelope fields out of the candidate schema", async () => {
     const program = Effect.gen(function* () {
       yield* decodeAnalysisCandidate(candidate(), "meal");
       const schemaVersionExit = yield* Effect.exit(
-        decodeAnalysisCandidate({ ...candidate(), schemaVersion: 2 }, "meal"),
+        decodeAnalysisCandidate({ ...candidate(), schemaVersion: 3 }, "meal"),
       );
       const modelExit = yield* Effect.exit(
         decodeAnalysisCandidate({ ...candidate(), model: provenance }, "meal"),
@@ -205,10 +345,16 @@ describe("AnalysisCandidate", () => {
       additionalProperties: false,
       required: ["items", "nutritionLabel", "calorieRange", "clarificationPrompts"],
     });
-    const properties = (AnalysisCandidateJSONSchema as { properties: Record<string, unknown> })
-      .properties;
+    const properties = ownProperty(AnalysisCandidateJSONSchema, "properties");
     expect(properties).not.toHaveProperty("schemaVersion");
     expect(properties).not.toHaveProperty("model");
+    const items = ownProperty(properties, "items");
+    const itemSchema = ownProperty(items, "items");
+    const itemProperties = ownProperty(itemSchema, "properties");
+    expect(ownProperty(itemProperties, "amount")).toEqual({ type: "number" });
+    expect(itemSchema).toMatchObject({
+      required: expect.arrayContaining(["sourceKind"]),
+    });
   });
 
   it.each([
@@ -218,6 +364,25 @@ describe("AnalysisCandidate", () => {
     await expect(
       Effect.runPromise(decodeAnalysisCandidate(value, mode)),
     ).resolves.toEqual(value);
+  });
+
+  it.each([
+    ["missing", undefined],
+    ["invalid", "catalog_or_label"],
+  ] as const)("rejects %s item sourceKind", async (_name, sourceKind) => {
+    const value = candidate();
+    const item = { ...value.items[0] } as Record<string, unknown>;
+    if (sourceKind === undefined) {
+      delete item.sourceKind;
+    } else {
+      item.sourceKind = sourceKind;
+    }
+    await expect(
+      Effect.runPromise(Effect.flip(decodeAnalysisCandidate({
+        ...value,
+        items: [item],
+      }, "meal"))),
+    ).resolves.toMatchObject({ code: "MODEL_INVALID_RESPONSE" });
   });
 
   it.each([
@@ -264,6 +429,17 @@ describe("AnalysisCandidate", () => {
     });
   });
 
+  it("canonicalizes inverted calorie-range endpoints", async () => {
+    const value = candidate();
+    Object.assign(value.calorieRange, { lower: 500, upper: 400 });
+
+    await expect(
+      Effect.runPromise(decodeAnalysisCandidate(value, "meal")),
+    ).resolves.toMatchObject({
+      calorieRange: { lower: 400, upper: 500 },
+    });
+  });
+
   it.each([
     ["zero amount", (value: AnalysisCandidate) => Object.assign(value.items[0]!, { amount: 0 })],
     [
@@ -290,11 +466,6 @@ describe("AnalysisCandidate", () => {
       "invalid confidence",
       (value: AnalysisCandidate) =>
         Object.assign(value.items[0]!, { confidence: "certain" }),
-    ],
-    [
-      "inverted range",
-      (value: AnalysisCandidate) =>
-        Object.assign(value.calorieRange, { lower: 500, upper: 400 }),
     ],
     [
       "negative range",
@@ -444,12 +615,12 @@ describe("AnalysisCandidate", () => {
 });
 
 
-describe("MealAnalysisV2 authoritative envelope", () => {
-  it("assembles and strictly decodes MealAnalysisV2", async () => {
+describe("MealAnalysisV3 authoritative envelope", () => {
+  it("assembles and strictly decodes MealAnalysisV3", async () => {
     await Effect.runPromise(
       Effect.gen(function* () {
         const result = yield* assembleMealAnalysis(candidate(), provenance, "meal");
-        expect(result).toMatchObject({ schemaVersion: 2, model: provenance });
+        expect(result).toMatchObject({ schemaVersion: 3, model: provenance });
         yield* decodeMealAnalysis(result, "meal");
       }),
     );

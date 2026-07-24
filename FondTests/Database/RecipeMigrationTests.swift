@@ -19,14 +19,16 @@ final class RecipeMigrationTests: XCTestCase {
         XCTAssertEqual(Set(evidence.0), Set(["id", "name", "createdAt", "updatedAt"]))
         XCTAssertTrue(Set([
             "id", "recipeId", "position", "name", "amount", "unit", "calories",
-            "proteinGrams", "carbohydrateGrams", "fatGrams"
+            "proteinGrams", "carbohydrateGrams", "fatGrams", "nutritionSourceKind",
+            "nutritionProvider", "externalFoodID", "nutritionRetrievedAt", "nutrientBasis",
+            "servingMassGrams", "nutritionCorrectionFields",
         ]).isSubset(of: Set(evidence.1)))
         XCTAssertTrue(Set([
             "requestId", "mealId", "imageRelativePath", "mode", "hints", "createdAt",
             "updatedAt", "attemptCount", "nextAttemptAt", "lastErrorCode", "status",
             "leaseToken", "leaseExpiresAt", "resultPayload", "responseFingerprint"
         ]).isSubset(of: Set(evidence.2)))
-        XCTAssertEqual(evidence.3, 3)
+        XCTAssertEqual(evidence.3, 8)
     }
 
     func testRecipeItemForeignKeyCascadesAndNutritionChecksRejectNegativeValues() throws {

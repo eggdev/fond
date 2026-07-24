@@ -29,6 +29,7 @@ struct DailyMealSnapshot: Equatable, Sendable {
     let target: DailyTarget?
     let meals: [Meal]
     let confirmedCalories: Double
+    let macroSummary: MacroSummary
     let isComplete: Bool
     let lastCalibrationDecision: CalibrationDecision?
     let trackingCompleteDays: Int
@@ -42,6 +43,7 @@ struct MealHistoryDay: Identifiable, Equatable, Sendable {
     let localDay: String
     let meals: [Meal]
     let confirmedCalories: Double
+    let macroSummary: MacroSummary
     let isComplete: Bool
 }
 
@@ -295,6 +297,7 @@ struct MealStore: Sendable {
             target: target,
             meals: meals,
             confirmedCalories: meals.reduce(0) { $0 + $1.confirmedCalories },
+            macroSummary: MacroSummary.calculate(items: meals.flatMap(\.items)),
             isComplete: isComplete,
             lastCalibrationDecision: lastCalibrationDecision,
             trackingCompleteDays: trackingCompleteDays,
@@ -328,6 +331,7 @@ struct MealStore: Sendable {
                 localDay: localDay,
                 meals: meals,
                 confirmedCalories: meals.reduce(0) { $0 + $1.confirmedCalories },
+                macroSummary: MacroSummary.calculate(items: meals.flatMap(\.items)),
                 isComplete: isComplete
             )
         }
@@ -445,6 +449,17 @@ private struct MealItemRecord: Codable, FetchableRecord, PersistableRecord, Send
     let carbohydrateGrams: Double?
     let fatGrams: Double?
     let confidence: String
+    let nutritionSourceKind: String?
+    let nutritionProvider: String?
+    let externalFoodID: String?
+    let nutritionRetrievedAt: Date?
+    let nutrientBasis: String?
+    let servingMassGrams: Double?
+    let servingVolumeMilliliters: Double?
+    let nutritionAttribution: String?
+    let nutritionLicense: String?
+    let nutritionLicenseURL: String?
+    let nutritionCorrectionFields: String
 
     init(item: MealItem, mealID: UUID, position: Int) {
         id = item.id.uuidString
@@ -458,6 +473,18 @@ private struct MealItemRecord: Codable, FetchableRecord, PersistableRecord, Send
         carbohydrateGrams = item.carbohydrateGrams
         fatGrams = item.fatGrams
         confidence = item.confidence.rawValue
+        nutritionSourceKind = item.nutritionProvenance?.sourceKind.rawValue
+        nutritionProvider = item.nutritionProvenance?.provider
+        externalFoodID = item.nutritionProvenance?.externalFoodID
+        nutritionRetrievedAt = item.nutritionProvenance?.retrievedAt
+        nutrientBasis = item.nutritionProvenance?.nutrientBasis
+        servingMassGrams = item.nutritionProvenance?.servingMassGrams
+        servingVolumeMilliliters = item.nutritionProvenance?.servingVolumeMilliliters
+        nutritionAttribution = item.nutritionProvenance?.attribution
+        nutritionLicense = item.nutritionProvenance?.license
+        nutritionLicenseURL = item.nutritionProvenance?.licenseURL
+        nutritionCorrectionFields = item.nutritionProvenance?
+            .correctionFields.map(\.rawValue).joined(separator: ",") ?? ""
     }
 
     func domainItem() throws -> MealItem {
@@ -466,6 +493,33 @@ private struct MealItemRecord: Codable, FetchableRecord, PersistableRecord, Send
             let confidence = EstimateConfidence(rawValue: confidence)
         else {
             throw MealStoreError.invalidStoredMeal
+        }
+
+        let provenance: NutritionProvenance?
+        if let nutritionSourceKind {
+            guard let sourceKind = NutritionSourceKind(rawValue: nutritionSourceKind) else {
+                throw MealStoreError.invalidStoredMeal
+            }
+            let rawCorrections = nutritionCorrectionFields.split(separator: ",").map(String.init)
+            let correctionFields = rawCorrections.compactMap(NutritionCorrectionField.init(rawValue:))
+            guard correctionFields.count == rawCorrections.count else {
+                throw MealStoreError.invalidStoredMeal
+            }
+            provenance = NutritionProvenance(
+                sourceKind: sourceKind,
+                provider: nutritionProvider,
+                externalFoodID: externalFoodID,
+                retrievedAt: nutritionRetrievedAt,
+                nutrientBasis: nutrientBasis,
+                servingMassGrams: servingMassGrams,
+                servingVolumeMilliliters: servingVolumeMilliliters,
+                attribution: nutritionAttribution,
+                license: nutritionLicense,
+                licenseURL: nutritionLicenseURL,
+                correctionFields: correctionFields
+            )
+        } else {
+            provenance = nil
         }
 
         return MealItem(
@@ -477,7 +531,8 @@ private struct MealItemRecord: Codable, FetchableRecord, PersistableRecord, Send
             proteinGrams: proteinGrams,
             carbohydrateGrams: carbohydrateGrams,
             fatGrams: fatGrams,
-            confidence: confidence
+            confidence: confidence,
+            nutritionProvenance: provenance
         )
     }
 }

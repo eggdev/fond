@@ -5,7 +5,9 @@ import Observation
 
 enum CaptureSource: Equatable, Sendable {
     case system
+#if DEBUG
     case deterministic
+#endif
 }
 
 @MainActor
@@ -14,8 +16,10 @@ final class AppDependencies {
     let database: AppDatabase
     let healthClient: any HealthDataClient
     let healthSync: HealthSyncService
+    let healthRefresh: HealthRefreshCoordinator
     let onboardingHealthSync: any OnboardingHealthSyncing
     let analyzer: any MealAnalyzing
+    let barcodeLookup: any BarcodeLookingUp
     let mealImageDirectory: URL
     let captureSource: CaptureSource
     let dataExporter: any DataExporting
@@ -28,15 +32,25 @@ final class AppDependencies {
         healthSync: HealthSyncService,
         onboardingHealthSync: (any OnboardingHealthSyncing)? = nil,
         analyzer: any MealAnalyzing,
+        barcodeLookup: any BarcodeLookingUp = UnavailableBarcodeLookup(),
         mealImageDirectory: URL,
         captureSource: CaptureSource = .system,
-        healthDataAvailable: Bool = HealthKitClient.isHealthDataAvailable
+        healthDataAvailable: Bool = HealthKitClient.isHealthDataAvailable,
+        appAttestKeyStore: any AppAttestKeyStoring = KeychainAppAttestKeyStore()
     ) {
         self.database = database
         self.healthClient = healthClient
         self.healthSync = healthSync
+        self.healthRefresh = HealthRefreshCoordinator(
+            healthSync: healthSync,
+            targetRefresh: DailyTargetRefreshService(
+                targetStore: TargetStore(database: database),
+                settingsStore: SettingsStore(database: database)
+            )
+        )
         self.onboardingHealthSync = onboardingHealthSync ?? healthSync
         self.analyzer = analyzer
+        self.barcodeLookup = barcodeLookup
         self.mealImageDirectory = mealImageDirectory
         self.captureSource = captureSource
         dataExporter = DataExporter(database: database)
@@ -48,7 +62,7 @@ final class AppDependencies {
                 settingsCleaner: UserDefaultsSettingsCleaner(
                     bundleIdentifier: Bundle.main.bundleIdentifier ?? "com.blockmengroup.fond"
                 ),
-                appAttestKeyStore: KeychainAppAttestKeyStore()
+                appAttestKeyStore: appAttestKeyStore
             )
         } else {
             resetService = UnavailableLocalDataResetter()
@@ -67,30 +81,49 @@ final class AppDependencies {
             store: HealthStore(database: database),
             aggregator: aggregator
         )
-        let analyzer = makeAnalyzer(
-            baseURLString: Bundle.main.object(forInfoDictionaryKey: "ANALYZER_BASE_URL") as? String
-        )
+        let baseURLString = Bundle.main.object(
+            forInfoDictionaryKey: "ANALYZER_BASE_URL"
+        ) as? String
+        let analyzer: any MealAnalyzing
+        let barcodeLookup: any BarcodeLookingUp
+        if let baseURL = configuredAnalyzerBaseURL(baseURLString) {
+            let appAttestClient = AppAttestClient(baseURL: baseURL)
+            analyzer = AnalyzerClient(appAttestClient: appAttestClient)
+            barcodeLookup = BarcodeClient(appAttestClient: appAttestClient)
+        } else {
+            analyzer = UnavailableMealAnalyzer()
+            barcodeLookup = UnavailableBarcodeLookup()
+        }
         return AppDependencies(
             database: database,
             healthClient: client,
             healthSync: sync,
             analyzer: analyzer,
+            barcodeLookup: barcodeLookup,
             mealImageDirectory: try makeMealImageDirectory()
         )
     }
 
     static func makeAnalyzer(baseURLString: String?) -> any MealAnalyzing {
-        guard let value = baseURLString,
-              !value.isEmpty,
-              let baseURL = URL(string: value),
-              let scheme = baseURL.scheme,
-              ["http", "https"].contains(scheme),
-              baseURL.host != nil else {
+        guard let baseURL = configuredAnalyzerBaseURL(baseURLString) else {
             return UnavailableMealAnalyzer()
         }
         return AnalyzerClient(appAttestClient: AppAttestClient(baseURL: baseURL))
     }
 
+    private static func configuredAnalyzerBaseURL(_ value: String?) -> URL? {
+        guard let value,
+              !value.isEmpty,
+              let baseURL = URL(string: value),
+              let scheme = baseURL.scheme,
+              ["http", "https"].contains(scheme),
+              baseURL.host != nil else {
+            return nil
+        }
+        return baseURL
+    }
+
+#if DEBUG
     static func uiTest(arguments: [String] = ProcessInfo.processInfo.arguments) throws -> AppDependencies {
         let database = try AppDatabase.live()
         let settings = SettingsStore(database: database)
@@ -98,7 +131,7 @@ final class AppDependencies {
         let shouldReset = arguments.contains("-ui-reset") && !arguments.contains("-ui-keep-state")
         if shouldReset {
             try settings.removeValue(for: OnboardingViewModel.stateKey)
-            try settings.removeValue(for: OnboardingViewModel.goalsKey)
+            try settings.removeValue(for: GoalSettings.settingsKey)
             try settings.removeValue(for: UITestMealAnalyzer.offlineFailureKey)
             try database.writer.write { db in
                 try db.execute(sql: "DELETE FROM pendingAnalyses")
@@ -152,7 +185,7 @@ final class AppDependencies {
         }
 
 
-        let client = UITestHealthDataClient()
+        let client = UITestHealthDataClient(arguments: arguments)
         let sync = HealthSyncService(
             client: client,
             store: HealthStore(database: database)
@@ -201,7 +234,8 @@ final class AppDependencies {
             onboardingHealthSync: onboardingSync,
             analyzer: analyzer,
             mealImageDirectory: imageDirectory,
-            captureSource: .deterministic
+            captureSource: .deterministic,
+            appAttestKeyStore: UITestAppAttestKeyStore()
         )
     }
 
@@ -345,6 +379,7 @@ final class AppDependencies {
             nextAnchor: Data("ui-trend-weights".utf8)
         ))
     }
+#endif
 
     private static func makeMealImageDirectory() throws -> URL {
         let support = try FileManager.default.url(
@@ -360,13 +395,28 @@ final class AppDependencies {
         return directory
     }
 
-    func refreshHealthInForeground() async throws -> HealthSyncSnapshot {
-        try await healthSync.refresh()
+}
+
+#if DEBUG
+private actor UITestAppAttestKeyStore: AppAttestKeyStoring {
+    private var keyID: String?
+
+    func loadKeyId() -> String? {
+        keyID
+    }
+
+    func saveKeyId(_ keyId: String) {
+        keyID = keyId
+    }
+
+    func deleteKeyId() {
+        keyID = nil
     }
 }
 
 private actor UITestMealAnalyzer: MealAnalyzing {
     static let offlineFailureKey = "ui.analysis.offline.failed"
+    private static let modelProvenance = "nvidia/Nemotron-3-Nano-Omni-30B-A3B-Reasoning-NVFP4@dc5f0b0bfddf8b6e0f5891475be9af05b80126fe#nvfp4"
 
     private let arguments: Set<String>
     private let settings: SettingsStore
@@ -379,7 +429,7 @@ private actor UITestMealAnalyzer: MealAnalyzing {
     func analyze(
         requestID: UUID,
         mode: MealCaptureMode,
-        imageData: Data,
+        imageData: Data?,
         hints: String?
     ) async throws -> AnalyzerResult {
         if arguments.contains("-ui-analysis-offline") {
@@ -391,8 +441,8 @@ private actor UITestMealAnalyzer: MealAnalyzing {
         }
         if mode == .nutritionLabel {
             return AnalyzerResult(
-                schemaVersion: 1,
-                model: "gpt-4.1-mini",
+                schemaVersion: 3,
+                model: Self.modelProvenance,
                 items: [],
                 nutritionLabel: NutritionLabelAnalysis(
                     servingSizeAmount: 30,
@@ -409,8 +459,8 @@ private actor UITestMealAnalyzer: MealAnalyzing {
             )
         }
         return AnalyzerResult(
-            schemaVersion: 1,
-            model: "gpt-4.1-mini",
+            schemaVersion: 3,
+            model: Self.modelProvenance,
             items: [AnalyzerMealItem(
                 name: "Chicken grain bowl",
                 amount: 1,
@@ -454,18 +504,108 @@ private actor UITestOnboardingHealthSync: OnboardingHealthSyncing {
 }
 
 private actor UITestHealthDataClient: HealthDataClient {
+    private let profileValue: HealthProfile?
+    private var queuedBatches: [HealthMetric: [HealthChangeBatch]]
+
+    init(arguments: [String]) {
+        guard arguments.contains("-ui-live-health") else {
+            profileValue = nil
+            queuedBatches = [:]
+            return
+        }
+        let now = Date.now
+        let activeEnergy = HealthObservation(
+            id: UUID(),
+            metric: .activeEnergy,
+            startAt: now.addingTimeInterval(-3_600),
+            endAt: now,
+            value: 750,
+            canonicalUnit: HealthMetric.activeEnergy.canonicalUnit,
+            sourceBundle: HealthSource.appleHealthBundleIdentifier,
+            localDay: LocalDay.identifier(for: now)
+        )
+        let yesterday = Calendar.current.date(byAdding: .day, value: -1, to: now)!
+        let yesterdayActiveEnergy = HealthObservation(
+            id: UUID(),
+            metric: .activeEnergy,
+            startAt: yesterday.addingTimeInterval(-3_600),
+            endAt: yesterday,
+            value: 620,
+            canonicalUnit: HealthMetric.activeEnergy.canonicalUnit,
+            sourceBundle: HealthSource.appleHealthBundleIdentifier,
+            localDay: LocalDay.identifier(for: yesterday)
+        )
+        let sleepStart = now.addingTimeInterval(-12 * 3_600)
+        let sleep = HealthObservation(
+            id: UUID(),
+            metric: .sleep,
+            startAt: sleepStart,
+            endAt: sleepStart.addingTimeInterval(7.5 * 3_600),
+            value: 7.5 * 3_600,
+            canonicalUnit: HealthMetric.sleep.canonicalUnit,
+            sourceBundle: "com.ouraring.oura",
+            localDay: LocalDay.identifier(for: sleepStart)
+        )
+        let bodyMass = HealthObservation(
+            id: UUID(),
+            metric: .bodyMass,
+            startAt: now.addingTimeInterval(-900),
+            endAt: now.addingTimeInterval(-900),
+            value: 68,
+            canonicalUnit: HealthMetric.bodyMass.canonicalUnit,
+            sourceBundle: "com.withings.wiScaleNG",
+            localDay: LocalDay.identifier(for: now)
+        )
+        profileValue = HealthProfile(
+            birthDate: Date(timeIntervalSince1970: 347_155_200),
+            biologicalSex: .female,
+            heightMeters: 1.68,
+            weightKilograms: 68
+        )
+        queuedBatches = [
+            .activeEnergy: [HealthChangeBatch(
+                added: [yesterdayActiveEnergy, activeEnergy],
+                deletedIDs: [],
+                nextAnchor: Data("ui-live-active-energy".utf8)
+            )],
+            .sleep: [HealthChangeBatch(
+                added: [sleep],
+                deletedIDs: [],
+                nextAnchor: Data("ui-live-sleep".utf8)
+            )],
+            .bodyMass: [HealthChangeBatch(
+                added: [bodyMass],
+                deletedIDs: [],
+                nextAnchor: Data("ui-live-body-mass".utf8)
+            )]
+        ]
+    }
+
     func requestAuthorization() async throws {}
 
     func profile() async throws -> HealthProfile {
-        throw HealthDataError.profileUnavailable
+        guard let profileValue else {
+            throw HealthDataError.profileUnavailable
+        }
+        return profileValue
     }
 
     func changes(for metric: HealthMetric, anchor: Data?, since: Date?) async throws -> HealthChangeBatch {
-        HealthChangeBatch(added: [], deletedIDs: [], nextAnchor: Data(metric.rawValue.utf8))
+        guard var batches = queuedBatches[metric], !batches.isEmpty else {
+            return HealthChangeBatch(
+                added: [],
+                deletedIDs: [],
+                nextAnchor: anchor ?? Data(metric.rawValue.utf8)
+            )
+        }
+        let next = batches.removeFirst()
+        queuedBatches[metric] = batches
+        return next
     }
 
     func observeChanges(_ handler: @escaping @Sendable (HealthMetric) -> Void) async throws {}
 }
+#endif
 
 private actor UnavailableLocalDataResetter: LocalDataResetting {
     func resetAllLocalData() async throws {

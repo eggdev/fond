@@ -8,7 +8,32 @@ struct DailyHealthAggregate: Equatable, Sendable {
     let workoutSeconds: Double?
     let bodyMassKilograms: Double?
     let bodyFatRatio: Double?
+    let bodyMassIndex: Double?
+    let leanBodyMassKilograms: Double?
     let heightMeters: Double?
+    init(
+        localDay: String,
+        activeEnergyKilocalories: Double?,
+        basalEnergyKilocalories: Double?,
+        sleepSeconds: Double?,
+        workoutSeconds: Double?,
+        bodyMassKilograms: Double?,
+        bodyFatRatio: Double?,
+        heightMeters: Double?,
+        bodyMassIndex: Double? = nil,
+        leanBodyMassKilograms: Double? = nil
+    ) {
+        self.localDay = localDay
+        self.activeEnergyKilocalories = activeEnergyKilocalories
+        self.basalEnergyKilocalories = basalEnergyKilocalories
+        self.sleepSeconds = sleepSeconds
+        self.workoutSeconds = workoutSeconds
+        self.bodyMassKilograms = bodyMassKilograms
+        self.bodyFatRatio = bodyFatRatio
+        self.heightMeters = heightMeters
+        self.bodyMassIndex = bodyMassIndex
+        self.leanBodyMassKilograms = leanBodyMassKilograms
+    }
 }
 
 struct HealthBaseline: Equatable, Sendable {
@@ -47,7 +72,12 @@ struct HealthAggregator: Sendable {
                     workoutSeconds: reconciledSum(metric: .workout, observations: dayObservations),
                     bodyMassKilograms: latestValue(metric: .bodyMass, observations: dayObservations),
                     bodyFatRatio: latestValue(metric: .bodyFatPercentage, observations: dayObservations),
-                    heightMeters: latestValue(metric: .height, observations: dayObservations)
+                    heightMeters: latestValue(metric: .height, observations: dayObservations),
+                    bodyMassIndex: latestValue(metric: .bodyMassIndex, observations: dayObservations),
+                    leanBodyMassKilograms: latestValue(
+                        metric: .leanBodyMass,
+                        observations: dayObservations
+                    )
                 )
             }
             .sorted { $0.localDay < $1.localDay }
@@ -67,14 +97,23 @@ struct HealthAggregator: Sendable {
             .suffix(28)
 
         guard !validDays.isEmpty else { return nil }
-        let active = validDays.reduce(0) { $0 + $1.activeEnergyKilocalories! } / Double(validDays.count)
-        let basal = validDays.reduce(0) { $0 + $1.basalEnergyKilocalories! } / Double(validDays.count)
+        let active = Self.median(validDays.map { $0.activeEnergyKilocalories! })
+        let basal = Self.median(validDays.map { $0.basalEnergyKilocalories! })
         return HealthBaseline(
             validDayCount: validDays.count,
             activeEnergyKilocalories: active,
             basalEnergyKilocalories: basal,
             maintenanceEnergyKilocalories: active + basal
         )
+    }
+
+    private static func median(_ values: [Double]) -> Double {
+        precondition(!values.isEmpty)
+        let sorted = values.sorted()
+        let middle = sorted.count / 2
+        return sorted.count.isMultiple(of: 2)
+            ? (sorted[middle - 1] + sorted[middle]) / 2
+            : sorted[middle]
     }
 
     private func reconciledSum(

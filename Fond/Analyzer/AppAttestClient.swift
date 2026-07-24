@@ -3,6 +3,19 @@ import DeviceCheck
 import Foundation
 import Security
 
+private extension KeyedEncodingContainer {
+    mutating func encodeExplicitNull<T: Encodable>(
+        _ value: T?,
+        forKey key: Key
+    ) throws {
+        if let value {
+            try encode(value, forKey: key)
+        } else {
+            try encodeNil(forKey: key)
+        }
+    }
+}
+
 protocol AppAttesting: Sendable {
     var isSupported: Bool { get }
     func generateKey() async throws -> String
@@ -28,13 +41,13 @@ enum AppAttestCaptureMode: String, Codable, Sendable {
 struct AppAttestAnalyzeBody: Equatable, Sendable {
     let requestId: UUID
     let mode: AppAttestCaptureMode
-    let imageData: Data
+    let imageData: Data?
     let hints: String?
 
     init(
         requestId: UUID,
         mode: AppAttestCaptureMode,
-        imageData: Data,
+        imageData: Data?,
         hints: String?
     ) {
         self.requestId = requestId
@@ -44,9 +57,15 @@ struct AppAttestAnalyzeBody: Equatable, Sendable {
     }
 }
 
+struct AppAttestBarcodeBody: Equatable, Sendable {
+    let requestId: UUID
+    let barcode: String
+}
+
 enum AppAttestClientError: Error, Equatable, Sendable {
     case unsupported
     case invalidImage
+    case invalidInput
     case imageTooLarge
     case invalidConfiguration
     case keyStoreFailed
@@ -85,8 +104,8 @@ actor AppAttestClient {
     private struct CanonicalPayload: Encodable {
         let challenge: String
         let hints: String?
-        let imageSHA256: String
-        let mimeType: String
+        let imageSHA256: String?
+        let mimeType: String?
         let mode: String
         let requestId: String
 
@@ -102,20 +121,33 @@ actor AppAttestClient {
             } else {
                 try container.encodeNil(forKey: .hints)
             }
-            try container.encode(imageSHA256, forKey: .imageSHA256)
-            try container.encode(mimeType, forKey: .mimeType)
+            try container.encodeExplicitNull(imageSHA256, forKey: .imageSHA256)
+            try container.encodeExplicitNull(mimeType, forKey: .mimeType)
             try container.encode(mode, forKey: .mode)
             try container.encode(requestId, forKey: .requestId)
         }
+    }
+
+    private struct BarcodeCanonicalPayload: Encodable {
+        let barcode: String
+        let challenge: String
+        let requestId: String
+    }
+
+    private struct BarcodeWireBody: Encodable {
+        let schemaVersion: Int
+        let requestId: String
+        let barcode: String
+        let challenge: String
     }
 
     private struct AnalyzeWireBody: Encodable {
         let schemaVersion: Int
         let requestId: String
         let mode: String
-        let imageBase64: String
-        let mimeType: String
-        let imageSHA256: String
+        let imageBase64: String?
+        let mimeType: String?
+        let imageSHA256: String?
         let hints: String?
         let challenge: String
 
@@ -129,9 +161,9 @@ actor AppAttestClient {
             try container.encode(schemaVersion, forKey: .schemaVersion)
             try container.encode(requestId, forKey: .requestId)
             try container.encode(mode, forKey: .mode)
-            try container.encode(imageBase64, forKey: .imageBase64)
-            try container.encode(mimeType, forKey: .mimeType)
-            try container.encode(imageSHA256, forKey: .imageSHA256)
+            try container.encodeExplicitNull(imageBase64, forKey: .imageBase64)
+            try container.encodeExplicitNull(mimeType, forKey: .mimeType)
+            try container.encodeExplicitNull(imageSHA256, forKey: .imageSHA256)
             if let hints {
                 try container.encode(hints, forKey: .hints)
             } else {
@@ -141,8 +173,11 @@ actor AppAttestClient {
         }
     }
 
+    static let defaultTimeout: TimeInterval = 65
+
     private static let mimeType = "image/jpeg"
     private static let maximumImageBytes = 4 * 1_024 * 1_024
+    private static let maximumHintCodeUnits = 2_000
     private static let maximumChallengeCodeUnits = 4_096
     private static let keyIdHeader = "X-App-Attest-Key-Id"
     private static let assertionHeader = "X-App-Attest-Assertion"
@@ -152,13 +187,15 @@ actor AppAttestClient {
     private let keyStore: any AppAttestKeyStoring
     private let transport: any AppAttestTransport
     private let timeout: TimeInterval
+    private var sendInFlight = false
+    private var sendWaiters: [CheckedContinuation<Void, Never>] = []
 
     init(
         baseURL: URL,
         attester: any AppAttesting,
         keyStore: any AppAttestKeyStoring,
         transport: any AppAttestTransport,
-        timeout: TimeInterval = 20
+        timeout: TimeInterval = AppAttestClient.defaultTimeout
     ) {
         self.baseURL = baseURL
         self.attester = attester
@@ -167,7 +204,7 @@ actor AppAttestClient {
         self.timeout = timeout
     }
 
-    init(baseURL: URL, timeout: TimeInterval = 20) {
+    init(baseURL: URL, timeout: TimeInterval = AppAttestClient.defaultTimeout) {
         self.init(
             baseURL: baseURL,
             attester: DCAppAttestServiceAdapter(),
@@ -180,8 +217,8 @@ actor AppAttestClient {
     static func canonicalPayload(
         requestId: UUID,
         mode: AppAttestCaptureMode,
-        mimeType: String,
-        imageSHA256: String,
+        mimeType: String?,
+        imageSHA256: String?,
         hints: String?,
         challenge: String
     ) throws -> Data {
@@ -198,28 +235,61 @@ actor AppAttestClient {
         return try encoder.encode(payload)
     }
 
+    static func canonicalBarcodePayload(
+        requestId: UUID,
+        barcode: String,
+        challenge: String
+    ) throws -> Data {
+        let payload = BarcodeCanonicalPayload(
+            barcode: barcode,
+            challenge: challenge,
+            requestId: requestId.uuidString.lowercased()
+        )
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = [.sortedKeys, .withoutEscapingSlashes]
+        return try encoder.encode(payload)
+    }
+
     func authorizedRequest(
         body: AppAttestAnalyzeBody,
         path: String
     ) async throws -> URLRequest {
-        guard body.imageData.count <= Self.maximumImageBytes else {
-            throw AppAttestClientError.imageTooLarge
+        guard body.hints?.utf16.count ?? 0 <= Self.maximumHintCodeUnits else {
+            throw AppAttestClientError.invalidInput
         }
-        guard body.imageData.count >= 3, body.imageData.starts(with: [0xff, 0xd8, 0xff]) else {
-            throw AppAttestClientError.invalidImage
+        let imageBase64: String?
+        let mimeType: String?
+        let imageSHA256: String?
+        if let imageData = body.imageData {
+            guard imageData.count <= Self.maximumImageBytes else {
+                throw AppAttestClientError.imageTooLarge
+            }
+            guard imageData.count >= 3, imageData.starts(with: [0xff, 0xd8, 0xff]) else {
+                throw AppAttestClientError.invalidImage
+            }
+            imageBase64 = imageData.base64EncodedString()
+            mimeType = Self.mimeType
+            imageSHA256 = Self.sha256Hex(imageData)
+        } else {
+            guard body.mode == .meal,
+                  body.hints?.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty == false else {
+                throw AppAttestClientError.invalidInput
+            }
+            imageBase64 = nil
+            mimeType = nil
+            imageSHA256 = nil
         }
         guard attester.isSupported else {
             throw AppAttestClientError.unsupported
         }
         let keyId = try await attestedKeyId()
         let challenge = try await requestChallenge(keyId: keyId)
-        let imageSHA256 = Self.sha256Hex(body.imageData)
         let canonical: Data
         do {
             canonical = try Self.canonicalPayload(
                 requestId: body.requestId,
                 mode: body.mode,
-                mimeType: Self.mimeType,
+                mimeType: mimeType,
                 imageSHA256: imageSHA256,
                 hints: body.hints,
                 challenge: challenge
@@ -239,13 +309,58 @@ actor AppAttestClient {
         }
 
         let wireBody = AnalyzeWireBody(
-            schemaVersion: 1,
+            schemaVersion: 3,
             requestId: body.requestId.uuidString.lowercased(),
             mode: body.mode.rawValue,
-            imageBase64: body.imageData.base64EncodedString(),
-            mimeType: Self.mimeType,
+            imageBase64: imageBase64,
+            mimeType: mimeType,
             imageSHA256: imageSHA256,
             hints: body.hints,
+            challenge: challenge
+        )
+        var request = try jsonRequest(path: path, body: wireBody)
+        request.setValue(keyId, forHTTPHeaderField: Self.keyIdHeader)
+        request.setValue(assertion.base64EncodedString(), forHTTPHeaderField: Self.assertionHeader)
+        return request
+    }
+
+    func authorizedBarcodeRequest(
+        body: AppAttestBarcodeBody,
+        path: String
+    ) async throws -> URLRequest {
+        guard GTIN(body.barcode) != nil else {
+            throw AppAttestClientError.invalidInput
+        }
+        guard attester.isSupported else {
+            throw AppAttestClientError.unsupported
+        }
+        let keyId = try await attestedKeyId()
+        let challenge = try await requestChallenge(keyId: keyId)
+        let canonical: Data
+        do {
+            canonical = try Self.canonicalBarcodePayload(
+                requestId: body.requestId,
+                barcode: body.barcode,
+                challenge: challenge
+            )
+        } catch {
+            throw AppAttestClientError.invalidServerResponse
+        }
+
+        let assertion: Data
+        do {
+            assertion = try await attester.generateAssertion(
+                keyId,
+                clientDataHash: Data(SHA256.hash(data: canonical))
+            )
+        } catch {
+            throw AppAttestClientError.assertionFailed
+        }
+
+        let wireBody = BarcodeWireBody(
+            schemaVersion: 1,
+            requestId: body.requestId.uuidString.lowercased(),
+            barcode: body.barcode,
             challenge: challenge
         )
         var request = try jsonRequest(path: path, body: wireBody)
@@ -258,6 +373,9 @@ actor AppAttestClient {
         body: AppAttestAnalyzeBody,
         path: String
     ) async throws -> (Data, HTTPURLResponse) {
+        await acquireSendSlot()
+        defer { releaseSendSlot() }
+
         for attempt in 0...1 {
             let request = try await authorizedRequest(body: body, path: path)
             let result = try await send(request)
@@ -275,6 +393,50 @@ actor AppAttestClient {
             return result
         }
         throw AppAttestClientError.keyInvalid
+    }
+
+    func sendAuthorizedBarcodeRequest(
+        body: AppAttestBarcodeBody,
+        path: String
+    ) async throws -> (Data, HTTPURLResponse) {
+        await acquireSendSlot()
+        defer { releaseSendSlot() }
+
+        for attempt in 0...1 {
+            let request = try await authorizedBarcodeRequest(body: body, path: path)
+            let result = try await send(request)
+            if result.1.statusCode == 401, isKeyInvalid(result.0) {
+                guard attempt == 0 else {
+                    throw AppAttestClientError.keyInvalid
+                }
+                do {
+                    try await keyStore.deleteKeyId()
+                } catch {
+                    throw AppAttestClientError.keyStoreFailed
+                }
+                continue
+            }
+            return result
+        }
+        throw AppAttestClientError.keyInvalid
+    }
+
+    private func acquireSendSlot() async {
+        guard sendInFlight else {
+            sendInFlight = true
+            return
+        }
+        await withCheckedContinuation { continuation in
+            sendWaiters.append(continuation)
+        }
+    }
+
+    private func releaseSendSlot() {
+        guard !sendWaiters.isEmpty else {
+            sendInFlight = false
+            return
+        }
+        sendWaiters.removeFirst().resume()
     }
 
     private func attestedKeyId() async throws -> String {
@@ -501,11 +663,21 @@ actor KeychainAppAttestKeyStore: AppAttestKeyStoring {
     }
 }
 
-private struct URLSessionAppAttestTransport: AppAttestTransport {
+struct URLSessionAppAttestTransport: AppAttestTransport {
     private let session: URLSession
 
-    init(session: URLSession = .shared) {
+    static func liveConfiguration() -> URLSessionConfiguration {
+        let configuration = URLSessionConfiguration.default
+        configuration.waitsForConnectivity = true
+        return configuration
+    }
+
+    init(session: URLSession) {
         self.session = session
+    }
+
+    init() {
+        self.init(session: URLSession(configuration: Self.liveConfiguration()))
     }
 
     func data(for request: URLRequest) async throws -> (Data, HTTPURLResponse) {

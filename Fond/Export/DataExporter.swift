@@ -2,7 +2,7 @@ import Foundation
 import GRDB
 
 struct DataExporter: Sendable {
-    static let schemaVersion = 1
+    static let schemaVersion = 3
 
     let database: AppDatabase
     private let now: @Sendable () -> Date
@@ -38,27 +38,27 @@ struct DataExporter: Sendable {
                 rows: document.dayCompleteness.map { [$0.localDay, String($0.isComplete), $0.markedAt] }
             )),
             ("health-observations.csv", csv(
-                header: ["id", "metric", "start_at", "end_at", "value", "unit", "source_bundle", "source_device", "local_day"],
-                rows: document.healthObservations.map { [$0.id, $0.metric, $0.startAt, $0.endAt, value($0.value), $0.unit, $0.sourceBundle, $0.sourceDevice, $0.localDay] },
+                header: ["id", "metric", "start_at", "end_at", "value", "unit", "source_bundle", "source_device", "local_day", "evidence_kind"],
+                rows: document.healthObservations.map { [$0.id, $0.metric, $0.startAt, $0.endAt, value($0.value), $0.unit, $0.sourceBundle, $0.sourceDevice, $0.localDay, $0.evidenceKind] },
                 freeTextColumns: [6, 7]
             )),
             ("meal-items.csv", csv(
-                header: ["id", "meal_id", "position", "name", "amount", "unit", "kilocalories", "protein_grams", "carbohydrate_grams", "fat_grams", "confidence"],
-                rows: document.mealItems.map { [$0.id, $0.mealID, String($0.position), $0.name, value($0.amount), $0.unit, value($0.kilocalories), value($0.proteinGrams), value($0.carbohydrateGrams), value($0.fatGrams), $0.confidence] },
-                freeTextColumns: [3, 5]
+                header: ["id", "meal_id", "position", "name", "amount", "unit", "kilocalories", "protein_grams", "carbohydrate_grams", "fat_grams", "confidence", "nutrition_source_kind", "nutrition_provider", "external_food_id", "nutrition_retrieved_at", "nutrient_basis", "serving_mass_grams", "serving_volume_milliliters", "nutrition_attribution", "nutrition_license", "nutrition_license_url", "nutrition_correction_fields"],
+                rows: document.mealItems.map { [$0.id, $0.mealID, String($0.position), $0.name, value($0.amount), $0.unit, value($0.kilocalories), value($0.proteinGrams), value($0.carbohydrateGrams), value($0.fatGrams), $0.confidence, $0.nutritionSourceKind ?? "", $0.nutritionProvider ?? "", $0.externalFoodID ?? "", $0.nutritionRetrievedAt ?? "", $0.nutrientBasis ?? "", value($0.servingMassGrams), value($0.servingVolumeMilliliters), $0.nutritionAttribution ?? "", $0.nutritionLicense ?? "", $0.nutritionLicenseURL ?? "", $0.nutritionCorrectionFields.joined(separator: ";")] },
+                freeTextColumns: [3, 5, 12, 15, 18, 19, 20]
             )),
             ("meals.csv", csv(
                 header: ["id", "consumed_at", "local_day", "mode", "confirmed_at", "total_kilocalories", "analysis_schema_version"],
                 rows: document.meals.map { [$0.id, $0.consumedAt, $0.localDay, $0.mode, $0.confirmedAt, value($0.totalKilocalories), $0.analysisSchemaVersion.map(String.init) ?? ""] }
             )),
             ("preferences.csv", csv(
-                header: ["display_units", "loss_rate_pounds_per_week", "image_retention_policy"],
-                rows: [[document.preferences.displayUnits, value(document.preferences.lossRatePoundsPerWeek), document.preferences.imageRetentionPolicy]]
+                header: ["display_units", "loss_rate_pounds_per_week", "image_retention_policy", "target_weight_minimum_pounds", "target_weight_preferred_pounds", "target_weight_maximum_pounds", "protein_minimum_grams", "protein_maximum_grams"],
+                rows: [[document.preferences.displayUnits, value(document.preferences.lossRatePoundsPerWeek), document.preferences.imageRetentionPolicy, value(document.preferences.targetWeightMinimumPounds), value(document.preferences.targetWeightPreferredPounds), value(document.preferences.targetWeightMaximumPounds), value(document.preferences.proteinMinimumGrams), value(document.preferences.proteinMaximumGrams)]]
             )),
             ("recipe-items.csv", csv(
-                header: ["id", "recipe_id", "position", "name", "amount", "unit", "kilocalories", "protein_grams", "carbohydrate_grams", "fat_grams"],
-                rows: document.recipeItems.map { [$0.id, $0.recipeID, String($0.position), $0.name, value($0.amount), $0.unit, value($0.kilocalories), value($0.proteinGrams), value($0.carbohydrateGrams), value($0.fatGrams)] },
-                freeTextColumns: [3, 5]
+                header: ["id", "recipe_id", "position", "name", "amount", "unit", "kilocalories", "protein_grams", "carbohydrate_grams", "fat_grams", "nutrition_source_kind", "nutrition_provider", "external_food_id", "nutrition_retrieved_at", "nutrient_basis", "serving_mass_grams", "serving_volume_milliliters", "nutrition_attribution", "nutrition_license", "nutrition_license_url", "nutrition_correction_fields"],
+                rows: document.recipeItems.map { [$0.id, $0.recipeID, String($0.position), $0.name, value($0.amount), $0.unit, value($0.kilocalories), value($0.proteinGrams), value($0.carbohydrateGrams), value($0.fatGrams), $0.nutritionSourceKind ?? "", $0.nutritionProvider ?? "", $0.externalFoodID ?? "", $0.nutritionRetrievedAt ?? "", $0.nutrientBasis ?? "", value($0.servingMassGrams), value($0.servingVolumeMilliliters), $0.nutritionAttribution ?? "", $0.nutritionLicense ?? "", $0.nutritionLicenseURL ?? "", $0.nutritionCorrectionFields.joined(separator: ";")] },
+                freeTextColumns: [3, 5, 11, 14, 17, 18, 19]
             )),
             ("recipes.csv", csv(
                 header: ["id", "name", "created_at", "updated_at"],
@@ -97,7 +97,11 @@ struct DataExporter: Sendable {
             }
             let confirmedIDs = Set(confirmedMeals.map(\.id))
             let mealItems = try Row.fetchAll(db, sql: """
-                SELECT id, mealId, position, name, amount, unit, calories, proteinGrams, carbohydrateGrams, fatGrams, confidence
+                SELECT id, mealId, position, name, amount, unit, calories, proteinGrams,
+                       carbohydrateGrams, fatGrams, confidence, nutritionSourceKind,
+                       nutritionProvider, externalFoodID, nutritionRetrievedAt, nutrientBasis,
+                       servingMassGrams, servingVolumeMilliliters, nutritionAttribution,
+                       nutritionLicense, nutritionLicenseURL, nutritionCorrectionFields
                 FROM mealItems ORDER BY mealId, position, id
                 """).compactMap { row -> ExportMealItem? in
                     let mealID: String = row["mealId"]
@@ -105,7 +109,14 @@ struct DataExporter: Sendable {
                     return ExportMealItem(
                         id: row["id"], mealID: mealID, position: row["position"], name: row["name"], amount: row["amount"],
                         unit: row["unit"], kilocalories: row["calories"], proteinGrams: row["proteinGrams"],
-                        carbohydrateGrams: row["carbohydrateGrams"], fatGrams: row["fatGrams"], confidence: row["confidence"]
+                        carbohydrateGrams: row["carbohydrateGrams"], fatGrams: row["fatGrams"], confidence: row["confidence"],
+                        nutritionSourceKind: row["nutritionSourceKind"], nutritionProvider: row["nutritionProvider"],
+                        externalFoodID: row["externalFoodID"], nutritionRetrievedAt: Self.optionalDateString(row["nutritionRetrievedAt"]),
+                        nutrientBasis: row["nutrientBasis"], servingMassGrams: row["servingMassGrams"],
+                        servingVolumeMilliliters: row["servingVolumeMilliliters"],
+                        nutritionAttribution: row["nutritionAttribution"], nutritionLicense: row["nutritionLicense"],
+                        nutritionLicenseURL: row["nutritionLicenseURL"],
+                        nutritionCorrectionFields: Self.correctionFields(row["nutritionCorrectionFields"])
                     )
                 }
             let targets = try Row.fetchAll(db, sql: "SELECT payload FROM dailyTargets ORDER BY localDay").map { row -> ExportDailyTarget in
@@ -117,13 +128,15 @@ struct DataExporter: Sendable {
                 return ExportCalibrationDecision(decision)
             }
             let observations = try Row.fetchAll(db, sql: """
-                SELECT id, metric, startAt, endAt, value, unit, sourceBundle, sourceDevice, localDay
+                SELECT id, metric, startAt, endAt, value, unit, sourceBundle, sourceDevice,
+                       localDay, evidenceKind
                 FROM healthObservations ORDER BY startAt, id
                 """).map { row in
                     ExportHealthObservation(
                         id: row["id"], metric: row["metric"], startAt: Self.dateString(row["startAt"]),
                         endAt: Self.dateString(row["endAt"]), value: row["value"], unit: row["unit"],
-                        sourceBundle: row["sourceBundle"], sourceDevice: row["sourceDevice"], localDay: row["localDay"]
+                        sourceBundle: row["sourceBundle"], sourceDevice: row["sourceDevice"],
+                        localDay: row["localDay"], evidenceKind: row["evidenceKind"]
                     )
                 }
             let completeness = try Row.fetchAll(db, sql: "SELECT localDay, isComplete, markedAt FROM dayCompleteness ORDER BY localDay").map { row in
@@ -133,19 +146,30 @@ struct DataExporter: Sendable {
                 ExportRecipe(id: row["id"], name: row["name"], createdAt: Self.dateString(row["createdAt"]), updatedAt: Self.dateString(row["updatedAt"]))
             }
             let recipeItems = try Row.fetchAll(db, sql: """
-                SELECT id, recipeId, position, name, amount, unit, calories, proteinGrams, carbohydrateGrams, fatGrams
+                SELECT id, recipeId, position, name, amount, unit, calories, proteinGrams,
+                       carbohydrateGrams, fatGrams, nutritionSourceKind, nutritionProvider,
+                       externalFoodID, nutritionRetrievedAt, nutrientBasis, servingMassGrams,
+                       servingVolumeMilliliters, nutritionAttribution, nutritionLicense,
+                       nutritionLicenseURL, nutritionCorrectionFields
                 FROM recipeItems ORDER BY recipeId, position, id
                 """).map { row in
                     ExportRecipeItem(
                         id: row["id"], recipeID: row["recipeId"], position: row["position"], name: row["name"], amount: row["amount"],
                         unit: row["unit"], kilocalories: row["calories"], proteinGrams: row["proteinGrams"],
-                        carbohydrateGrams: row["carbohydrateGrams"], fatGrams: row["fatGrams"]
+                        carbohydrateGrams: row["carbohydrateGrams"], fatGrams: row["fatGrams"],
+                        nutritionSourceKind: row["nutritionSourceKind"], nutritionProvider: row["nutritionProvider"],
+                        externalFoodID: row["externalFoodID"], nutritionRetrievedAt: Self.optionalDateString(row["nutritionRetrievedAt"]),
+                        nutrientBasis: row["nutrientBasis"], servingMassGrams: row["servingMassGrams"],
+                        servingVolumeMilliliters: row["servingVolumeMilliliters"],
+                        nutritionAttribution: row["nutritionAttribution"], nutritionLicense: row["nutritionLicense"],
+                        nutritionLicenseURL: row["nutritionLicenseURL"],
+                        nutritionCorrectionFields: Self.correctionFields(row["nutritionCorrectionFields"])
                     )
                 }
             let goalsData = try Data.fetchOne(
                 db,
                 sql: "SELECT value FROM settings WHERE key = ?",
-                arguments: ["goals"]
+                arguments: [GoalSettings.settingsKey]
             )
             let goals = try goalsData.map { try JSONDecoder().decode(GoalSettings.self, from: $0) }
             let imagePolicyData = try Data.fetchOne(
@@ -159,7 +183,12 @@ struct DataExporter: Sendable {
             let preferences = ExportPreferences(
                 displayUnits: goals?.displayUnits.rawValue ?? DisplayUnits.imperial.rawValue,
                 lossRatePoundsPerWeek: goals?.lossRatePoundsPerWeek ?? 0,
-                imageRetentionPolicy: imagePolicy.rawValue
+                imageRetentionPolicy: imagePolicy.rawValue,
+                targetWeightMinimumPounds: goals?.targetWeightRange?.minimumPounds,
+                targetWeightPreferredPounds: goals?.targetWeightRange?.preferredPounds,
+                targetWeightMaximumPounds: goals?.targetWeightRange?.maximumPounds,
+                proteinMinimumGrams: goals?.proteinTarget?.range.minimumGrams,
+                proteinMaximumGrams: goals?.proteinTarget?.range.maximumGrams
             )
             return ExportDocument(
                 schemaVersion: Self.schemaVersion,
@@ -224,6 +253,14 @@ struct DataExporter: Sendable {
         formatter.timeZone = TimeZone(secondsFromGMT: 0)
         return formatter.string(from: date)
     }
+
+    private static func optionalDateString(_ date: Date?) -> String? {
+        date.map(dateString)
+    }
+    private static func correctionFields(_ value: String) -> [String] {
+        value.split(separator: ",").map(String.init)
+    }
+
 }
 
 enum DataExporterError: Error, Equatable, Sendable {
@@ -248,6 +285,11 @@ private struct ExportPreferences: Codable, Sendable {
     let displayUnits: String
     let lossRatePoundsPerWeek: Double
     let imageRetentionPolicy: String
+    let targetWeightMinimumPounds: Double?
+    let targetWeightPreferredPounds: Double?
+    let targetWeightMaximumPounds: Double?
+    let proteinMinimumGrams: Double?
+    let proteinMaximumGrams: Double?
 }
 
 private struct ExportMeal: Codable, Sendable {
@@ -272,6 +314,17 @@ private struct ExportMealItem: Codable, Sendable {
     let carbohydrateGrams: Double?
     let fatGrams: Double?
     let confidence: String
+    let nutritionSourceKind: String?
+    let nutritionProvider: String?
+    let externalFoodID: String?
+    let nutritionRetrievedAt: String?
+    let nutrientBasis: String?
+    let servingMassGrams: Double?
+    let servingVolumeMilliliters: Double?
+    let nutritionAttribution: String?
+    let nutritionLicense: String?
+    let nutritionLicenseURL: String?
+    let nutritionCorrectionFields: [String]
 }
 
 private struct ExportDailyTarget: Codable, Sendable {
@@ -336,6 +389,7 @@ private struct ExportHealthObservation: Codable, Sendable {
     let sourceBundle: String
     let sourceDevice: String
     let localDay: String
+    let evidenceKind: String
 }
 
 private struct ExportDayCompleteness: Codable, Sendable {
@@ -362,4 +416,15 @@ private struct ExportRecipeItem: Codable, Sendable {
     let proteinGrams: Double?
     let carbohydrateGrams: Double?
     let fatGrams: Double?
+    let nutritionSourceKind: String?
+    let nutritionProvider: String?
+    let externalFoodID: String?
+    let nutritionRetrievedAt: String?
+    let nutrientBasis: String?
+    let servingMassGrams: Double?
+    let servingVolumeMilliliters: Double?
+    let nutritionAttribution: String?
+    let nutritionLicense: String?
+    let nutritionLicenseURL: String?
+    let nutritionCorrectionFields: [String]
 }

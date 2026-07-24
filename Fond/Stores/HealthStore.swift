@@ -36,6 +36,13 @@ struct HealthStore: Sendable {
         }
     }
 
+    func save(_ observation: HealthObservation) throws {
+        try validate(observation)
+        try database.writer.write { database in
+            try HealthObservationRecord(observation: observation).save(database)
+        }
+    }
+
     func observations(
         metric: HealthMetric,
         from start: Date,
@@ -52,7 +59,7 @@ struct HealthStore: Sendable {
         }
     }
     static func observations(
-        in db: Database,
+        in database: Database,
         metric: HealthMetric,
         fromLocalDay: String,
         throughLocalDay: String
@@ -62,8 +69,45 @@ struct HealthStore: Sendable {
             .filter(Column("localDay") >= fromLocalDay)
             .filter(Column("localDay") <= throughLocalDay)
             .order(Column("localDay"), Column("startAt"), Column("endAt"), Column("id"))
-            .fetchAll(db)
+            .fetchAll(database)
             .map { try $0.domainObservation() }
+    }
+
+    func observations(
+        metric: HealthMetric,
+        fromLocalDay: String,
+        throughLocalDay: String
+    ) throws -> [HealthObservation] {
+        try database.writer.read { database in
+            try Self.observations(
+                in: database,
+                metric: metric,
+                fromLocalDay: fromLocalDay,
+                throughLocalDay: throughLocalDay
+            )
+        }
+    }
+
+    func hasObservations(metric: HealthMetric) throws -> Bool {
+        try database.writer.read { database in
+            try !HealthObservationRecord
+                .filter(Column("metric") == metric.rawValue)
+                .isEmpty(database)
+        }
+    }
+
+    func latestObservation(metric: HealthMetric) throws -> HealthObservation? {
+        try database.writer.read { database in
+            try HealthObservationRecord
+                .filter(Column("metric") == metric.rawValue)
+                .order(
+                    Column("endAt").desc,
+                    Column("startAt").desc,
+                    Column("id").desc
+                )
+                .fetchOne(database)?
+                .domainObservation()
+        }
     }
 
     func anchor(for metric: HealthMetric) throws -> Data? {
@@ -123,6 +167,7 @@ private struct HealthObservationRecord: Codable, FetchableRecord, PersistableRec
     let sourceBundle: String
     let sourceDevice: String
     let localDay: String
+    let evidenceKind: String
 
     init(observation: HealthObservation) {
         id = observation.id.uuidString
@@ -134,12 +179,14 @@ private struct HealthObservationRecord: Codable, FetchableRecord, PersistableRec
         sourceBundle = observation.sourceBundle
         sourceDevice = observation.sourceDevice
         localDay = observation.localDay
+        evidenceKind = observation.evidenceKind.rawValue
     }
 
     func domainObservation() throws -> HealthObservation {
         guard
             let id = UUID(uuidString: id),
-            let metric = HealthMetric(rawValue: metric)
+            let metric = HealthMetric(rawValue: metric),
+            let evidenceKind = HealthEvidenceKind(rawValue: evidenceKind)
         else {
             throw HealthStoreError.invalidStoredObservation
         }
@@ -152,7 +199,8 @@ private struct HealthObservationRecord: Codable, FetchableRecord, PersistableRec
             canonicalUnit: unit,
             sourceBundle: sourceBundle,
             sourceDevice: sourceDevice.isEmpty ? nil : sourceDevice,
-            localDay: localDay
+            localDay: localDay,
+            evidenceKind: evidenceKind
         )
     }
 }

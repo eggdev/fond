@@ -30,6 +30,35 @@ struct TargetStore: Sendable {
         return try JSONDecoder().decode(DailyTarget.self, from: payload)
     }
 
+    func refreshTarget(
+        onOrBefore localDay: String,
+        update: @Sendable (DailyTarget) -> DailyTarget
+    ) throws -> DailyTarget? {
+        try database.writer.write { database in
+            let payload = try Data.fetchOne(
+                database,
+                sql: """
+                SELECT payload
+                FROM dailyTargets
+                WHERE localDay <= ?
+                ORDER BY localDay DESC
+                LIMIT 1
+                """,
+                arguments: [localDay]
+            )
+            guard let payload else { return nil }
+            let base = try JSONDecoder().decode(DailyTarget.self, from: payload)
+            let refreshed = update(base)
+            precondition(refreshed.localDay == localDay)
+            try DailyTargetRecord(
+                localDay: refreshed.localDay,
+                payload: try JSONEncoder().encode(refreshed),
+                calculationVersion: refreshed.calculationVersion
+            ).save(database)
+            return refreshed
+        }
+    }
+
     func save(_ decision: CalibrationDecision) throws {
         let payload = try JSONEncoder().encode(decision)
         try database.writer.write { db in
@@ -64,6 +93,13 @@ struct TargetStore: Sendable {
                 sql: """
                 SELECT dayCompleteness.localDay AS localDay,
                        COALESCE(SUM(mealItems.calories), 0) AS confirmedCalories,
+                       SUM(mealItems.proteinGrams) AS confirmedProteinGrams,
+                       SUM(mealItems.carbohydrateGrams) AS confirmedCarbohydrateGrams,
+                       SUM(mealItems.fatGrams) AS confirmedFatGrams,
+                       COUNT(mealItems.id) AS itemCount,
+                       COUNT(mealItems.proteinGrams) AS proteinCount,
+                       COUNT(mealItems.carbohydrateGrams) AS carbohydrateCount,
+                       COUNT(mealItems.fatGrams) AS fatCount,
                        dailyTargets.payload AS targetPayload
                 FROM dayCompleteness
                 LEFT JOIN meals
@@ -92,6 +128,61 @@ struct TargetStore: Sendable {
             let averageTarget = targetValues.isEmpty
                 ? nil
                 : targetValues.reduce(0, +) / Double(targetValues.count)
+            let macroRows = try Row.fetchAll(
+                db,
+                sql: """
+                SELECT dayCompleteness.localDay AS localDay,
+                       SUM(mealItems.proteinGrams) AS confirmedProteinGrams,
+                       SUM(mealItems.carbohydrateGrams) AS confirmedCarbohydrateGrams,
+                       SUM(mealItems.fatGrams) AS confirmedFatGrams,
+                       COUNT(mealItems.id) AS itemCount,
+                       COUNT(mealItems.proteinGrams) AS proteinCount,
+                       COUNT(mealItems.carbohydrateGrams) AS carbohydrateCount,
+                       COUNT(mealItems.fatGrams) AS fatCount
+                FROM dayCompleteness
+                LEFT JOIN meals
+                  ON meals.localDay = dayCompleteness.localDay
+                 AND meals.state = ?
+                LEFT JOIN mealItems ON mealItems.mealId = meals.id
+                WHERE dayCompleteness.isComplete = 1
+                  AND dayCompleteness.localDay BETWEEN date(?, '-29 days') AND ?
+                GROUP BY dayCompleteness.localDay
+                ORDER BY dayCompleteness.localDay
+                """,
+                arguments: [MealState.confirmed.rawValue, localDay, localDay]
+            )
+            let macroDays = macroRows.map { row -> DailyMacroEvidence in
+                let itemCount: Int = row["itemCount"]
+                let proteinCount: Int = row["proteinCount"]
+                let carbohydrateCount: Int = row["carbohydrateCount"]
+                let fatCount: Int = row["fatCount"]
+                let proteinComplete = itemCount > 0 && proteinCount == itemCount
+                let carbohydrateComplete = itemCount > 0 && carbohydrateCount == itemCount
+                let fatComplete = itemCount > 0 && fatCount == itemCount
+                return DailyMacroEvidence(
+                    localDay: row["localDay"],
+                    proteinGrams: proteinComplete ? row["confirmedProteinGrams"] : nil,
+                    carbohydrateGrams: carbohydrateComplete
+                        ? row["confirmedCarbohydrateGrams"]
+                        : nil,
+                    fatGrams: fatComplete ? row["confirmedFatGrams"] : nil,
+                    proteinComplete: proteinComplete,
+                    carbohydrateComplete: carbohydrateComplete,
+                    fatComplete: fatComplete
+                )
+            }
+            let proteinTotals = macroDays.compactMap(\.proteinGrams)
+            let carbohydrateTotals = macroDays.compactMap(\.carbohydrateGrams)
+            let fatTotals = macroDays.compactMap(\.fatGrams)
+            let averageProtein = Self.average(proteinTotals)
+            let averageCarbohydrate = Self.average(carbohydrateTotals)
+            let averageFat = Self.average(fatTotals)
+            let macroCoverageComplete = !macroDays.isEmpty
+                && macroDays.allSatisfy {
+                    $0.proteinComplete
+                        && $0.carbohydrateComplete
+                        && $0.fatComplete
+                }
 
             let weightRows = try Row.fetchAll(
                 db,
@@ -162,7 +253,12 @@ struct TargetStore: Sendable {
                 weights: weights,
                 futureTargets: futureTargets,
                 latestDecision: latestDecision,
-                hasImportAnomaly: false
+                hasImportAnomaly: false,
+                averageProteinGrams: averageProtein,
+                averageCarbohydrateGrams: averageCarbohydrate,
+                averageFatGrams: averageFat,
+                macroCoverageComplete: macroCoverageComplete,
+                macroDays: macroDays
             )
         }
     }
@@ -171,6 +267,7 @@ struct TargetStore: Sendable {
         decision: CalibrationDecision,
         regeneratedTargets: [DailyTarget],
         after localDay: String,
+        expectedFutureTargets: [DailyTarget],
         expectedLatestDecisionID: UUID? = nil
     ) throws {
         try database.writer.write { db in
@@ -189,6 +286,19 @@ struct TargetStore: Sendable {
             guard regeneratedTargets.allSatisfy({ $0.localDay > localDay }) else {
                 throw WeeklyReviewStoreError.historicalTargetMutation
             }
+            let currentFutureTargets = try Data.fetchAll(
+                db,
+                sql: """
+                SELECT payload
+                FROM dailyTargets
+                WHERE localDay > ?
+                ORDER BY localDay
+                """,
+                arguments: [localDay]
+            ).map { try JSONDecoder().decode(DailyTarget.self, from: $0) }
+            guard currentFutureTargets == expectedFutureTargets else {
+                throw WeeklyReviewStoreError.staleEvidenceSnapshot
+            }
             try CalibrationDecisionRecord(
                 id: decision.id.uuidString,
                 decidedAt: decision.decidedAt,
@@ -203,6 +313,10 @@ struct TargetStore: Sendable {
                 ).save(db)
             }
         }
+    }
+
+    private static func average(_ values: [Double]) -> Double? {
+        values.isEmpty ? nil : values.reduce(0, +) / Double(values.count)
     }
 
     private static func dayDistance(from start: String, to end: String) -> Int {

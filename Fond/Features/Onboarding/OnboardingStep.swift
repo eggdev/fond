@@ -5,6 +5,7 @@ enum OnboardingStep: String, Codable, Sendable {
     case healthAccess
     case healthImport
     case unitsAndProfile
+    case targetWeight
     case goalPace
     case safetyAcknowledgment
     case complete
@@ -21,6 +22,7 @@ enum HealthAvailability: Codable, Equatable, Sendable {
 enum OnboardingError: Error, Equatable, Sendable {
     case invalidTransition
     case invalidProfile
+    case invalidTargetWeightRange
     case missingProfile
     case targetUnavailable
     case aggressiveRateNotAcknowledged
@@ -60,5 +62,6 @@ struct OnboardingPersistedState: Codable, Equatable, Sendable {
     var displayUnits: DisplayUnits = .imperial
     var selectedLossRate: Double = 1
     var hasAcknowledgedAggressiveRate = false
+    var targetWeightRange: TargetWeightRange?
     var selectedTarget: DailyTarget?
 }

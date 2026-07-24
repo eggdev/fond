@@ -25,6 +25,8 @@ actor HealthSyncService {
     private let calendar: Calendar
     private let now: @Sendable () -> Date
     private var profileStatus: HealthProfileStatus = .unavailable(.profileUnavailable)
+    private var observerRefreshRunning = false
+    private var observerRefreshRequested = false
 
     init(
         client: any HealthDataClient,
@@ -40,13 +42,13 @@ actor HealthSyncService {
         self.now = now
     }
 
+    func requestAuthorization() async throws {
+        try await client.requestAuthorization()
+    }
+
     func initialImport(now: Date) async throws -> HealthSyncSnapshot {
         try await client.requestAuthorization()
-        do {
-            profileStatus = .available(try await client.profile())
-        } catch let error as HealthDataError {
-            profileStatus = .unavailable(error)
-        }
+        try await refreshProfile()
         guard let start = calendar.date(byAdding: .day, value: -56, to: now) else {
             preconditionFailure("Gregorian calendar must support a 56-day subtraction")
         }
@@ -54,14 +56,41 @@ actor HealthSyncService {
     }
 
     func refresh() async throws -> HealthSyncSnapshot {
-        try await synchronize(since: nil, now: now())
+        try await refreshProfile()
+        return try await synchronize(since: nil, now: now())
     }
 
-    func startObserving() async throws {
+    func startObserving(
+        _ didRefresh: @escaping @Sendable (HealthSyncSnapshot) -> Void
+    ) async throws {
         try await client.observeChanges { [weak self] _ in
             Task { [weak self] in
-                _ = try? await self?.refresh()
+                await self?.refreshFromObserver(didRefresh)
             }
+        }
+    }
+
+    private func refreshFromObserver(
+        _ didRefresh: @escaping @Sendable (HealthSyncSnapshot) -> Void
+    ) async {
+        observerRefreshRequested = true
+        guard !observerRefreshRunning else { return }
+        observerRefreshRunning = true
+        defer { observerRefreshRunning = false }
+        while observerRefreshRequested {
+            try? await Task.sleep(for: .milliseconds(50))
+            observerRefreshRequested = false
+            if let snapshot = try? await refresh() {
+                didRefresh(snapshot)
+            }
+        }
+    }
+
+    private func refreshProfile() async throws {
+        do {
+            profileStatus = .available(try await client.profile())
+        } catch let error as HealthDataError {
+            profileStatus = .unavailable(error)
         }
     }
 
@@ -92,26 +121,16 @@ actor HealthSyncService {
                 statuses[metric] = .unavailable(.malformedData(metric))
                 continue
             }
-            let hasStoredData = try !store.observations(
-                metric: metric,
-                from: .distantPast,
-                through: .distantFuture
-            ).isEmpty
-            statuses[metric] = hasStoredData ? .available : .noData
+            statuses[metric] = try store.hasObservations(metric: metric)
+                ? .available
+                : .noData
         }
 
-        var observations: [HealthObservation] = []
-        for metric in HealthMetric.allCases {
-            observations.append(contentsOf: try store.observations(
-                metric: metric,
-                from: historyStart,
-                through: now
-            ))
-        }
+        let observations = try recentObservations(from: historyStart, through: now)
         let dailyAggregates = aggregator.dailyAggregates(from: observations)
         let baseline = aggregator.baseline(
             from: dailyAggregates,
-            currentLocalDay: Self.localDay(for: now, calendar: calendar)
+            currentLocalDay: LocalDay.identifier(for: now, calendar: calendar)
         )
         return HealthSyncSnapshot(
             profileStatus: profileStatus,
@@ -119,6 +138,21 @@ actor HealthSyncService {
             dailyAggregates: dailyAggregates,
             baseline: baseline
         )
+    }
+
+    private func recentObservations(
+        from start: Date,
+        through end: Date
+    ) throws -> [HealthObservation] {
+        var observations: [HealthObservation] = []
+        for metric in HealthMetric.allCases {
+            observations.append(contentsOf: try store.observations(
+                metric: metric,
+                from: start,
+                through: end
+            ))
+        }
+        return observations
     }
 
     private func changesRecoveringInvalidAnchor(
@@ -142,13 +176,4 @@ actor HealthSyncService {
         }
     }
 
-    private static func localDay(for date: Date, calendar: Calendar) -> String {
-        let components = calendar.dateComponents([.year, .month, .day], from: date)
-        return String(
-            format: "%04d-%02d-%02d",
-            components.year ?? 0,
-            components.month ?? 0,
-            components.day ?? 0
-        )
-    }
 }

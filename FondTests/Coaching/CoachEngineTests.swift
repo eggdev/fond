@@ -55,6 +55,23 @@ final class CoachEngineTests: XCTestCase {
         XCTAssertTrue(shortSleep.messages.map(\.code).contains(.expectMoreHunger))
     }
 
+    func testFavorableBodyCompositionAboveWeightRangeAddsNonCausalContext() {
+        let target = makeTarget(localDay: "2026-07-21")
+
+        let guidance = CoachEngine.guidance(for: CoachContext(
+            target: target,
+            caloriesLogged: 1_000,
+            sleepSecondsLastNight: nil,
+            sleepBaselineSeconds: nil,
+            trackingCompleteDays: 20,
+            isAboveTargetWeightRange: true,
+            hasFavorableBodyCompositionTrend: true
+        ))
+
+        XCTAssertTrue(guidance.messages.map(\.code).contains(.bodyCompositionProgress))
+        XCTAssertEqual(guidance.target, target)
+    }
+
     func testEligibleReviewPersistsCappedDecisionAndChangesOnlyFutureTargets() throws {
         let database = try AppDatabase.inMemory()
         let stores = ReviewTestStores(database: database)
@@ -134,7 +151,8 @@ final class CoachEngineTests: XCTestCase {
         XCTAssertThrowsError(try store.saveWeeklyReview(
             decision: decision,
             regeneratedTargets: [historical],
-            after: "2026-07-21"
+            after: "2026-07-21",
+            expectedFutureTargets: []
         )) { error in
             XCTAssertEqual(error as? WeeklyReviewStoreError, .historicalTargetMutation)
         }

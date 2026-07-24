@@ -1,7 +1,7 @@
 import { Effect, JSONSchema, Schema } from "effect";
 
 import { decodeStrictBase64 } from "./appAttest.js";
-import { ModelFailure, RequestRejected } from "./errors.js";
+import { FoodLookupFailure, ModelFailure, RequestRejected } from "./errors.js";
 
 export const MAX_DECODED_IMAGE_BYTES = 4 * 1024 * 1024;
 export const MAX_BASE64_IMAGE_CHARACTERS =
@@ -21,6 +21,12 @@ export const MAX_ITEM_NAME_CODE_UNITS = 120;
 export const MAX_UNIT_CODE_UNITS = 32;
 export const MAX_CLARIFICATION_QUESTION_CODE_UNITS = 240;
 
+export const MAX_BARCODE_CANDIDATES = 25;
+export const MAX_BARCODE_REQUEST_BODY_BYTES = 16 * 1_024;
+const MAX_FOOD_NAME_CODE_UNITS = 240;
+const MAX_SERVING_DESCRIPTION_CODE_UNITS = 160;
+const MAX_EXTERNAL_FOOD_ID_CODE_UNITS = 80;
+const MAX_NUTRIENT_VALUE = 100_000;
 export const MODEL_PROVENANCE_PATTERN =
   /^[A-Za-z0-9._-]+\/[A-Za-z0-9._-]+@[0-9a-f]{40}#[a-z0-9][a-z0-9._-]{0,31}$/;
 
@@ -41,6 +47,9 @@ const FiniteNumber = Schema.Number.pipe(Schema.finite());
 const PositiveFiniteNumber = FiniteNumber.pipe(Schema.positive());
 const NonnegativeFiniteNumber = FiniteNumber.pipe(Schema.nonNegative());
 const NullableNonnegativeFiniteNumber = Schema.NullOr(NonnegativeFiniteNumber);
+const BoundedNonnegativeFiniteNumber = NonnegativeFiniteNumber.pipe(
+  Schema.lessThanOrEqualTo(MAX_NUTRIENT_VALUE),
+);
 
 export const CaptureModeSchema = Schema.Literal("meal", "nutrition_label");
 export type CaptureMode = typeof CaptureModeSchema.Type;
@@ -62,23 +71,173 @@ const UUID_PATTERN =
   /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$/;
 const LowercaseSHA256 = Schema.String.pipe(Schema.pattern(/^[0-9a-f]{64}$/));
 
-export const AnalyzeRequestV1Schema = Schema.Struct({
-  schemaVersion: Schema.Literal(1),
+export const AnalyzeRequestSchema = Schema.Struct({
+  schemaVersion: Schema.Literal(3),
   requestId: Schema.String.pipe(Schema.pattern(UUID_PATTERN)),
   mode: CaptureModeSchema,
-  imageBase64: Schema.String.pipe(
+  imageBase64: Schema.NullOr(Schema.String.pipe(
     Schema.minLength(1),
     Schema.maxLength(MAX_BASE64_IMAGE_CHARACTERS),
-  ),
-  mimeType: Schema.Literal("image/jpeg"),
-  imageSHA256: LowercaseSHA256,
+  )),
+  mimeType: Schema.NullOr(Schema.Literal("image/jpeg")),
+  imageSHA256: Schema.NullOr(LowercaseSHA256),
   hints: Schema.NullOr(Schema.String.pipe(Schema.maxLength(MAX_HINT_CODE_UNITS))),
   challenge: Schema.String.pipe(
     Schema.minLength(1),
     Schema.maxLength(MAX_CHALLENGE_CODE_UNITS),
   ),
 });
-export type AnalyzeRequestV1 = typeof AnalyzeRequestV1Schema.Type;
+export type AnalyzeRequest = typeof AnalyzeRequestSchema.Type;
+
+const Barcode = Schema.String.pipe(
+  Schema.pattern(/^(?:\d{8}|\d{12}|\d{13}|\d{14})$/),
+);
+
+export const BarcodeLookupRequestSchema = Schema.Struct({
+  schemaVersion: Schema.Literal(1),
+  requestId: Schema.String.pipe(Schema.pattern(UUID_PATTERN)),
+  barcode: Barcode,
+  challenge: Schema.String.pipe(
+    Schema.minLength(1),
+    Schema.maxLength(MAX_CHALLENGE_CODE_UNITS),
+  ),
+});
+export type BarcodeLookupRequest = typeof BarcodeLookupRequestSchema.Type;
+
+export const FoodProviderSchema = Schema.Literal(
+  "open_food_facts",
+  "usda_fooddata_central",
+);
+export type FoodProvider = typeof FoodProviderSchema.Type;
+
+export const NutrientBasisSchema = Schema.Literal(
+  "per_serving",
+  "per_100_grams",
+  "per_100_milliliters",
+);
+export type NutrientBasis = typeof NutrientBasisSchema.Type;
+
+const ISO8601Instant = Schema.String.pipe(
+  Schema.maxLength(32),
+  Schema.pattern(
+    /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{3})?Z$/,
+  ),
+);
+
+const ProviderAttribution = Schema.String.pipe(
+  Schema.minLength(1),
+  Schema.maxLength(240),
+);
+const ProviderLicense = Schema.String.pipe(
+  Schema.minLength(1),
+  Schema.maxLength(120),
+);
+const ProviderLicenseURL = Schema.String.pipe(
+  Schema.minLength(1),
+  Schema.maxLength(500),
+  Schema.pattern(/^https:\/\/[^\s]+$/),
+);
+
+export const BarcodeCandidateSchema = Schema.Struct({
+  name: Schema.String.pipe(
+    Schema.minLength(1),
+    Schema.maxLength(MAX_FOOD_NAME_CODE_UNITS),
+  ),
+  calories: BoundedNonnegativeFiniteNumber,
+  proteinGrams: Schema.NullOr(BoundedNonnegativeFiniteNumber),
+  carbohydrateGrams: Schema.NullOr(BoundedNonnegativeFiniteNumber),
+  fatGrams: Schema.NullOr(BoundedNonnegativeFiniteNumber),
+  provider: FoodProviderSchema,
+  externalFoodID: Schema.String.pipe(
+    Schema.minLength(1),
+    Schema.maxLength(MAX_EXTERNAL_FOOD_ID_CODE_UNITS),
+  ),
+  retrievedAt: ISO8601Instant,
+  nutrientBasis: NutrientBasisSchema,
+  servingMassGrams: Schema.NullOr(
+    BoundedNonnegativeFiniteNumber.pipe(Schema.positive()),
+  ),
+  servingVolumeMilliliters: Schema.NullOr(
+    BoundedNonnegativeFiniteNumber.pipe(Schema.positive()),
+  ),
+  attribution: ProviderAttribution,
+  license: ProviderLicense,
+  licenseURL: ProviderLicenseURL,
+  servingDescription: Schema.String.pipe(
+    Schema.minLength(1),
+    Schema.maxLength(MAX_SERVING_DESCRIPTION_CODE_UNITS),
+  ),
+});
+export type BarcodeCandidate = typeof BarcodeCandidateSchema.Type;
+
+const BarcodeCandidatesSchema = Schema.Array(BarcodeCandidateSchema).pipe(
+  Schema.minItems(1),
+  Schema.maxItems(MAX_BARCODE_CANDIDATES),
+);
+
+export const BarcodeLookupResponseSchema = Schema.Struct({
+  schemaVersion: Schema.Literal(1),
+  barcode: Barcode,
+  candidates: BarcodeCandidatesSchema,
+});
+export type BarcodeLookupResponse = typeof BarcodeLookupResponseSchema.Type;
+
+export function normalizeGTIN(value: string): string | null {
+  if (!/^(?:\d{8}|\d{12}|\d{13}|\d{14})$/.test(value)) {
+    return null;
+  }
+  let sum = 0;
+  for (let index = 0; index < value.length - 1; index += 1) {
+    const distanceFromCheckDigit = value.length - 1 - index;
+    const digit = Number(value[index]);
+    sum += digit * (distanceFromCheckDigit % 2 === 1 ? 3 : 1);
+  }
+  const checkDigit = (10 - (sum % 10)) % 10;
+  return checkDigit === Number(value.at(-1)) ? value.padStart(14, "0") : null;
+}
+
+export function decodeBarcodeLookupRequest(
+  value: unknown,
+): Effect.Effect<BarcodeLookupRequest, RequestRejected> {
+  return Schema.decodeUnknown(BarcodeLookupRequestSchema, StrictDecodeOptions)(value).pipe(
+    Effect.mapError(() => new RequestRejected("INVALID_BARCODE")),
+    Effect.flatMap((request) =>
+      normalizeGTIN(request.barcode) === null
+        ? Effect.fail(new RequestRejected("INVALID_BARCODE"))
+        : Effect.succeed(request),
+    ),
+  );
+}
+
+export function decodeBarcodeLookupResponse(
+  value: unknown,
+): Effect.Effect<BarcodeLookupResponse, FoodLookupFailure> {
+  return Schema.decodeUnknown(BarcodeLookupResponseSchema, StrictDecodeOptions)(value).pipe(
+    Effect.mapError(() => new FoodLookupFailure("FOOD_PROVIDER_INVALID_RESPONSE")),
+    Effect.flatMap((response) =>
+      response.candidates.every((candidate) => {
+        switch (candidate.nutrientBasis) {
+          case "per_serving":
+            return true;
+          case "per_100_grams":
+            return candidate.servingMassGrams === 100
+              && candidate.servingVolumeMilliliters === null;
+          case "per_100_milliliters":
+            return candidate.servingMassGrams === null
+              && candidate.servingVolumeMilliliters === 100;
+        }
+      })
+        ? Effect.succeed(response)
+        : Effect.fail(new FoodLookupFailure("FOOD_PROVIDER_INVALID_RESPONSE")),
+    ),
+  );
+}
+
+export const NutritionSourceKindSchema = Schema.Literal(
+  "label_observed",
+  "model_estimated",
+);
+export type NutritionSourceKind = typeof NutritionSourceKindSchema.Type;
 
 export const MealAnalysisItemSchema = Schema.Struct({
   name: ItemName,
@@ -89,6 +248,7 @@ export const MealAnalysisItemSchema = Schema.Struct({
   carbohydrateGrams: NullableNonnegativeFiniteNumber,
   fatGrams: NullableNonnegativeFiniteNumber,
   confidence: ConfidenceSchema,
+  sourceKind: NutritionSourceKindSchema,
 });
 export type MealAnalysisItem = typeof MealAnalysisItemSchema.Type;
 
@@ -123,25 +283,71 @@ const ClarificationPromptsSchema = Schema.Array(ClarificationPromptSchema).pipe(
 );
 const ModelProvenance = Schema.String.pipe(Schema.pattern(MODEL_PROVENANCE_PATTERN));
 
-export const MealAnalysisV2Schema = Schema.Struct({
-  schemaVersion: Schema.Literal(2),
+export const MealAnalysisV3Schema = Schema.Struct({
+  schemaVersion: Schema.Literal(3),
   model: ModelProvenance,
   items: ItemsSchema,
   nutritionLabel: Schema.NullOr(NutritionLabelAnalysisSchema),
   calorieRange: CalorieRangeSchema,
   clarificationPrompts: ClarificationPromptsSchema,
 });
-export type MealAnalysisV2 = typeof MealAnalysisV2Schema.Type;
+export type MealAnalysisV3 = typeof MealAnalysisV3Schema.Type;
 
 export const AnalysisCandidateSchema = Schema.Struct({
-  items: MealAnalysisV2Schema.fields.items,
-  nutritionLabel: MealAnalysisV2Schema.fields.nutritionLabel,
-  calorieRange: MealAnalysisV2Schema.fields.calorieRange,
-  clarificationPrompts: MealAnalysisV2Schema.fields.clarificationPrompts,
+  items: MealAnalysisV3Schema.fields.items,
+  nutritionLabel: MealAnalysisV3Schema.fields.nutritionLabel,
+  calorieRange: MealAnalysisV3Schema.fields.calorieRange,
+  clarificationPrompts: MealAnalysisV3Schema.fields.clarificationPrompts,
 });
 export type AnalysisCandidate = typeof AnalysisCandidateSchema.Type;
 
-export const AnalysisCandidateJSONSchema = JSONSchema.make(AnalysisCandidateSchema);
+// vLLM 0.20 guided decoding does not enforce numeric minimums. Keep the
+// model-facing amount numeric so ordinary portions remain representable; the
+// authoritative decoder below rejects zero, negative, and non-finite values.
+const ModelMealAnalysisItemSchema = Schema.Struct({
+  ...MealAnalysisItemSchema.fields,
+  amount: Schema.Number,
+});
+const ModelAnalysisCandidateSchema = Schema.Struct({
+  items: Schema.Array(ModelMealAnalysisItemSchema).pipe(
+    Schema.maxItems(MAX_ANALYSIS_ITEMS),
+  ),
+  nutritionLabel: MealAnalysisV3Schema.fields.nutritionLabel,
+  calorieRange: MealAnalysisV3Schema.fields.calorieRange,
+  clarificationPrompts: MealAnalysisV3Schema.fields.clarificationPrompts,
+});
+
+export const AnalysisCandidateJSONSchema = JSONSchema.make(
+  ModelAnalysisCandidateSchema,
+);
+
+function canonicalizeCandidateRange(value: unknown): unknown {
+  if (typeof value !== "object" || value === null || Array.isArray(value)) {
+    return value;
+  }
+  const calorieRange = Reflect.get(value, "calorieRange");
+  if (
+    typeof calorieRange !== "object" ||
+    calorieRange === null ||
+    Array.isArray(calorieRange)
+  ) {
+    return value;
+  }
+  const lower = Reflect.get(calorieRange, "lower");
+  const upper = Reflect.get(calorieRange, "upper");
+  if (
+    typeof lower !== "number" ||
+    typeof upper !== "number" ||
+    lower <= upper
+  ) {
+    return value;
+  }
+  return {
+    ...value,
+    calorieRange: { ...calorieRange, lower: upper, upper: lower },
+  };
+}
+
 
 
 export function isModelProvenance(value: string): boolean {
@@ -150,7 +356,7 @@ export function isModelProvenance(value: string): boolean {
 
 export function decodeAnalyzeRequest(
   value: unknown,
-): Effect.Effect<AnalyzeRequestV1, RequestRejected> {
+): Effect.Effect<AnalyzeRequest, RequestRejected> {
   if (
     typeof value === "object" &&
     value !== null &&
@@ -162,9 +368,28 @@ export function decodeAnalyzeRequest(
     return Effect.fail(new RequestRejected("UNSUPPORTED_IMAGE_TYPE"));
   }
 
-  return Schema.decodeUnknown(AnalyzeRequestV1Schema, StrictDecodeOptions)(value).pipe(
+  return Schema.decodeUnknown(AnalyzeRequestSchema, StrictDecodeOptions)(value).pipe(
     Effect.mapError(() => new RequestRejected("INVALID_REQUEST")),
     Effect.flatMap((request) => {
+      if (
+        request.imageBase64 === null &&
+        request.mimeType === null &&
+        request.imageSHA256 === null
+      ) {
+        return request.mode === "meal" &&
+            request.hints !== null &&
+            request.hints.trim().length > 0
+          ? Effect.succeed(request)
+          : Effect.fail(new RequestRejected("INVALID_REQUEST"));
+      }
+      if (
+        request.imageBase64 === null ||
+        request.mimeType === null ||
+        request.imageSHA256 === null
+      ) {
+        return Effect.fail(new RequestRejected("INVALID_REQUEST"));
+      }
+
       const padding = request.imageBase64.endsWith("==")
         ? 2
         : request.imageBase64.endsWith("=")
@@ -181,16 +406,20 @@ export function decodeAnalyzeRequest(
         request.imageBase64,
         MAX_DECODED_IMAGE_BYTES,
       );
-      if (image === null || image.byteLength < 3) {
-        return Effect.fail(new RequestRejected("INVALID_IMAGE"));
-      }
-      if (image[0] !== 0xff || image[1] !== 0xd8 || image[2] !== 0xff) {
+      if (
+        image === null ||
+        image.byteLength < 3 ||
+        image[0] !== 0xff ||
+        image[1] !== 0xd8 ||
+        image[2] !== 0xff
+      ) {
         return Effect.fail(new RequestRejected("INVALID_IMAGE"));
       }
       return Effect.succeed(request);
     }),
   );
 }
+
 
 function validateAnalysisSemantics<A extends AnalysisCandidate>(
   analysis: A,
@@ -212,7 +441,9 @@ export function decodeAnalysisCandidate(
   value: unknown,
   captureMode: CaptureMode,
 ): Effect.Effect<AnalysisCandidate, ModelFailure> {
-  return Schema.decodeUnknown(AnalysisCandidateSchema, StrictDecodeOptions)(value).pipe(
+  return Schema.decodeUnknown(AnalysisCandidateSchema, StrictDecodeOptions)(
+    canonicalizeCandidateRange(value),
+  ).pipe(
     Effect.mapError(() => new ModelFailure("MODEL_INVALID_RESPONSE")),
     Effect.flatMap((analysis) => validateAnalysisSemantics(analysis, captureMode)),
   );
@@ -221,8 +452,8 @@ export function decodeAnalysisCandidate(
 export function decodeMealAnalysis(
   value: unknown,
   captureMode: CaptureMode,
-): Effect.Effect<MealAnalysisV2, ModelFailure> {
-  return Schema.decodeUnknown(MealAnalysisV2Schema, StrictDecodeOptions)(value).pipe(
+): Effect.Effect<MealAnalysisV3, ModelFailure> {
+  return Schema.decodeUnknown(MealAnalysisV3Schema, StrictDecodeOptions)(value).pipe(
     Effect.mapError(() => new ModelFailure("MODEL_INVALID_RESPONSE")),
     Effect.flatMap((analysis) => validateAnalysisSemantics(analysis, captureMode)),
   );
@@ -232,12 +463,12 @@ export function assembleMealAnalysis(
   value: unknown,
   provenance: string,
   captureMode: CaptureMode,
-): Effect.Effect<MealAnalysisV2, ModelFailure> {
+): Effect.Effect<MealAnalysisV3, ModelFailure> {
   return decodeAnalysisCandidate(value, captureMode).pipe(
     Effect.flatMap((candidate) =>
       decodeMealAnalysis(
         {
-          schemaVersion: 2,
+          schemaVersion: 3,
           model: provenance,
           ...candidate,
         },

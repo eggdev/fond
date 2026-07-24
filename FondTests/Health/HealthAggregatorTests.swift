@@ -312,6 +312,52 @@ final class HealthAggregatorTests: XCTestCase {
         XCTAssertEqual(baseline?.maintenanceEnergyKilocalories, 1_033)
     }
 
+    func testBaselineUsesMediansSoOneOutlierDoesNotDistortTargetInputs() throws {
+        let days = [
+            DailyHealthAggregate(
+                localDay: "2026-01-01",
+                activeEnergyKilocalories: 400,
+                basalEnergyKilocalories: 1_600,
+                sleepSeconds: nil,
+                workoutSeconds: nil,
+                bodyMassKilograms: nil,
+                bodyFatRatio: nil,
+                heightMeters: nil
+            ),
+            DailyHealthAggregate(
+                localDay: "2026-01-02",
+                activeEnergyKilocalories: 500,
+                basalEnergyKilocalories: 1_700,
+                sleepSeconds: nil,
+                workoutSeconds: nil,
+                bodyMassKilograms: nil,
+                bodyFatRatio: nil,
+                heightMeters: nil
+            ),
+            DailyHealthAggregate(
+                localDay: "2026-01-03",
+                activeEnergyKilocalories: 5_000,
+                basalEnergyKilocalories: 5_000,
+                sleepSeconds: nil,
+                workoutSeconds: nil,
+                bodyMassKilograms: nil,
+                bodyFatRatio: nil,
+                heightMeters: nil
+            )
+        ]
+
+        let baseline = try XCTUnwrap(
+            HealthAggregator(calendar: utcCalendarForAggregates()).baseline(
+                from: days,
+                currentLocalDay: "2026-01-04"
+            )
+        )
+
+        XCTAssertEqual(baseline.activeEnergyKilocalories, 500)
+        XCTAssertEqual(baseline.basalEnergyKilocalories, 1_700)
+        XCTAssertEqual(baseline.maintenanceEnergyKilocalories, 2_200)
+    }
+
     func testBaselineSkipsDaysMissingEitherEnergyComponent() {
         let complete = DailyHealthAggregate(
             localDay: "2026-01-01",

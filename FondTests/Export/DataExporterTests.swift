@@ -21,7 +21,7 @@ final class DataExporterTests: XCTestCase {
         XCTAssertEqual(first, second)
         XCTAssertNotNil(String(data: first, encoding: .utf8))
         let object = try XCTUnwrap(JSONSerialization.jsonObject(with: first) as? [String: Any])
-        XCTAssertEqual(object["schemaVersion"] as? Int, 1)
+        XCTAssertEqual(object["schemaVersion"] as? Int, 3)
         XCTAssertEqual(object["generatedAt"] as? String, "2025-07-19T00:00:00.000Z")
 
         let meals = try XCTUnwrap(object["meals"] as? [[String: Any]])
@@ -79,7 +79,7 @@ final class DataExporterTests: XCTestCase {
         )
         XCTAssertEqual(
             try utf8(first, "health-observations.csv").split(separator: "\n").first.map(String.init),
-            "id,metric,start_at,end_at,value,unit,source_bundle,source_device,local_day"
+            "id,metric,start_at,end_at,value,unit,source_bundle,source_device,local_day,evidence_kind"
         )
         XCTAssertEqual(
             try utf8(first, "daily-targets.csv").split(separator: "\n").first.map(String.init),
@@ -136,14 +136,14 @@ final class DataExporterTests: XCTestCase {
         let urls = try await exporter.exportCSV(to: directory)
         let files = try Dictionary(uniqueKeysWithValues: urls.map { ($0.lastPathComponent, try Data(contentsOf: $0)) })
         let expectedMealItems = """
-        id,meal_id,position,name,amount,unit,kilocalories,protein_grams,carbohydrate_grams,fat_grams,confidence
-        10000000-0000-0000-0000-000000000010,00000000-0000-0000-0000-000000000010,0,"'=SUM(1,1)",1,serving,10,,,,high
-        10000000-0000-0000-0000-000000000011,00000000-0000-0000-0000-000000000010,1,'+CMD,1,serving,10,,,,high
-        10000000-0000-0000-0000-000000000012,00000000-0000-0000-0000-000000000010,2,'-10+20,1,serving,10,,,,high
-        10000000-0000-0000-0000-000000000013,00000000-0000-0000-0000-000000000010,3,'@IMPORT,1,serving,10,,,,high
-        10000000-0000-0000-0000-000000000014,00000000-0000-0000-0000-000000000010,4,'\tTabbed,1,serving,10,,,,high
-        10000000-0000-0000-0000-000000000015,00000000-0000-0000-0000-000000000010,5,"'\rCarriage",1,serving,10,,,,high
-        10000000-0000-0000-0000-000000000016,00000000-0000-0000-0000-000000000010,6,Oats,1,serving,10,,,,high
+        id,meal_id,position,name,amount,unit,kilocalories,protein_grams,carbohydrate_grams,fat_grams,confidence,nutrition_source_kind,nutrition_provider,external_food_id,nutrition_retrieved_at,nutrient_basis,serving_mass_grams,serving_volume_milliliters,nutrition_attribution,nutrition_license,nutrition_license_url,nutrition_correction_fields
+        10000000-0000-0000-0000-000000000010,00000000-0000-0000-0000-000000000010,0,"'=SUM(1,1)",1,serving,10,,,,high,,,,,,,,,,,
+        10000000-0000-0000-0000-000000000011,00000000-0000-0000-0000-000000000010,1,'+CMD,1,serving,10,,,,high,,,,,,,,,,,
+        10000000-0000-0000-0000-000000000012,00000000-0000-0000-0000-000000000010,2,'-10+20,1,serving,10,,,,high,,,,,,,,,,,
+        10000000-0000-0000-0000-000000000013,00000000-0000-0000-0000-000000000010,3,'@IMPORT,1,serving,10,,,,high,,,,,,,,,,,
+        10000000-0000-0000-0000-000000000014,00000000-0000-0000-0000-000000000010,4,'\tTabbed,1,serving,10,,,,high,,,,,,,,,,,
+        10000000-0000-0000-0000-000000000015,00000000-0000-0000-0000-000000000010,5,"'\rCarriage",1,serving,10,,,,high,,,,,,,,,,,
+        10000000-0000-0000-0000-000000000016,00000000-0000-0000-0000-000000000010,6,Oats,1,serving,10,,,,high,,,,,,,,,,,
 
         """
         XCTAssertEqual(try utf8(files, "meal-items.csv"), expectedMealItems)

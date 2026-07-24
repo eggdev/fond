@@ -46,6 +46,9 @@ final class OnboardingViewModelTests: XCTestCase {
         model.displayUnits = .imperial
         try await model.saveFallbackProfile(profile(weightKilograms: 81.6))
         model = try makeModel(database: database, sync: sync)
+        XCTAssertEqual(model.step, .targetWeight)
+        try model.saveTargetWeightRange(try XCTUnwrap(model.suggestedTargetWeightRange))
+        model = try makeModel(database: database, sync: sync)
         XCTAssertEqual(model.step, .goalPace)
 
         model.selectedLossRate = 2
@@ -165,7 +168,7 @@ final class OnboardingViewModelTests: XCTestCase {
         XCTAssertEqual(target.safety, .recommended)
         let goals = try XCTUnwrap(
             SettingsStore(database: database).value(
-                for: OnboardingViewModel.goalsKey,
+                for: GoalSettings.settingsKey,
                 as: GoalSettings.self
             )
         )
@@ -209,6 +212,8 @@ final class OnboardingViewModelTests: XCTestCase {
         try model.continueFromHealthImport()
         model.displayUnits = .imperial
         try await model.saveFallbackProfile(try XCTUnwrap(model.profile))
+        XCTAssertEqual(model.step, .targetWeight)
+        try model.saveTargetWeightRange(try XCTUnwrap(model.suggestedTargetWeightRange))
         XCTAssertEqual(model.step, .goalPace)
     }
 

@@ -16,6 +16,7 @@ struct TodayView: View {
                     header
                     guidance
                     targetSummary
+                    proteinSummary
                     explanation
                     meals
                     FloatingTabContentClearance()
@@ -26,7 +27,6 @@ struct TodayView: View {
                 .padding(.bottom, 36)
             }
             .refreshable { await model.refresh() }
-            .padding(.bottom, FondTheme.floatingTabContentClearance)
         }
         .task { await model.start() }
         .navigationTitle("Today")
@@ -34,10 +34,9 @@ struct TodayView: View {
         .toolbarBackground(AppPalette.paper, for: .navigationBar)
         .toolbar {
             ToolbarItemGroup(placement: .primaryAction) {
-                Button(action: capturePhoto) {
-                    Label("Analyze a photo", systemImage: "camera.fill")
-                }
-                .accessibilityHint("Opens meal and nutrition label photo capture")
+                Button("Analyze", action: capturePhoto)
+                    .accessibilityLabel("Analyze a meal")
+                .accessibilityHint("Opens photo, description, and nutrition label analysis")
                 .accessibilityIdentifier("capture-photo-meal")
                 Button(action: addMeal) {
                     Label("Log a meal", systemImage: "plus.circle.fill")
@@ -128,6 +127,81 @@ struct TodayView: View {
     }
 
     @ViewBuilder
+    private var proteinSummary: some View {
+        if let target = model.proteinTarget {
+            let protein = model.macroSummary.protein
+            VStack(alignment: .leading, spacing: 12) {
+                HStack(alignment: .firstTextBaseline) {
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text("PROTEIN")
+                            .font(.caption2.weight(.semibold))
+                            .tracking(0.9)
+                            .foregroundStyle(AppPalette.moss)
+                        Text(proteinValue(protein))
+                            .font(.title2.monospacedDigit().weight(.semibold))
+                            .foregroundStyle(AppPalette.ink)
+                    }
+                    Spacer(minLength: 12)
+                    VStack(alignment: .trailing, spacing: 3) {
+                        Text(target.source == .manual ? "MANUAL PREFERRED" : "SUGGESTED PREFERRED")
+                            .font(.caption2.weight(.semibold))
+                            .tracking(0.9)
+                            .foregroundStyle(AppPalette.moss)
+                        Text("\(target.range.preferredGrams.formatted()) g")
+                            .font(.body.monospacedDigit().weight(.semibold))
+                            .foregroundStyle(AppPalette.ink)
+                        Text("Range \(target.range.minimumGrams.formatted())–\(target.range.maximumGrams.formatted()) g")
+                            .font(.caption.monospacedDigit())
+                            .foregroundStyle(AppPalette.secondaryInk)
+                    }
+                }
+
+                ProgressView(
+                    value: min(protein.knownGrams ?? 0, target.range.preferredGrams),
+                    total: target.range.preferredGrams
+                )
+                .tint(AppPalette.terracotta)
+
+                Text(proteinStatus)
+                    .font(.footnote)
+                    .foregroundStyle(AppPalette.secondaryInk)
+
+                Text([
+                    macroText("Carbs", model.macroSummary.carbohydrate),
+                    macroText("Fat", model.macroSummary.fat),
+                ].joined(separator: " · "))
+                    .font(.footnote.monospacedDigit())
+                    .foregroundStyle(AppPalette.secondaryInk)
+            }
+            .accessibilityElement(children: .combine)
+            .accessibilityLabel("Today’s protein")
+            .accessibilityValue("\(proteinValue(protein)). \(proteinStatus)")
+            .accessibilityIdentifier("today-protein")
+        }
+    }
+
+    private func proteinValue(_ amount: MacroAmount) -> String {
+        guard let grams = amount.knownGrams else { return "Not recorded" }
+        let prefix = amount.coverage.isComplete ? "" : "At least "
+        return "\(prefix)\(grams.formatted(.number.precision(.fractionLength(0...1)))) g"
+    }
+
+    private var proteinStatus: String {
+        switch model.proteinProgress {
+        case .unavailable:
+            "Log protein values to compare with your range."
+        case let .incomplete(knownGrams):
+            "At least \(knownGrams.formatted(.number.precision(.fractionLength(0...1)))) g is known. Some meal items are missing protein."
+        case .belowRange:
+            "Build toward the minimum. The range is a target, not a judgment."
+        case .withinRange:
+            "Inside your protein range."
+        case .aboveRange:
+            "Above your range. Protein is not treated as a ceiling."
+        }
+    }
+
+    @ViewBuilder
     private var explanation: some View {
         if let target = model.target {
             TargetExplanationView(
@@ -208,10 +282,12 @@ struct TodayView: View {
                 mealName(meal)
                 Spacer(minLength: 12)
                 mealCalories(meal)
+                mealMacros(meal)
             }
             VStack(alignment: .leading, spacing: 6) {
                 mealName(meal)
                 mealCalories(meal)
+                mealMacros(meal)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -237,6 +313,23 @@ struct TodayView: View {
             .foregroundStyle(AppPalette.ink)
     }
 
+    private func mealMacros(_ meal: Meal) -> some View {
+        let summary = meal.macroSummary
+        return Text([
+            macroText("P", summary.protein),
+            macroText("C", summary.carbohydrate),
+            macroText("F", summary.fat),
+        ].joined(separator: " · "))
+            .font(.caption.monospacedDigit())
+            .foregroundStyle(AppPalette.secondaryInk)
+    }
+
+    private func macroText(_ label: String, _ amount: MacroAmount) -> String {
+        guard let grams = amount.knownGrams else { return "\(label) ?" }
+        let prefix = amount.coverage.isComplete ? "" : "≥"
+        return "\(label) \(prefix)\(grams.formatted(.number.precision(.fractionLength(0...1))))g"
+    }
+
     private func guidanceTitle(for message: CoachMessage) -> String {
         switch message.code {
         case .onTrack:
@@ -249,6 +342,8 @@ struct TodayView: View {
             "Complete days make calibration possible."
         case .targetAdjusted:
             "Your latest review is reflected here."
+        case .bodyCompositionProgress:
+            "The scale is only one part of progress."
         }
     }
 
@@ -270,6 +365,8 @@ struct TodayView: View {
             return "\(completeDays) complete days are recorded. Fond waits for 14 before calibrating."
         case .targetAdjusted:
             return "An eligible weekly review set today’s target to \(kcalFact(.targetCalories, in: message))."
+        case .bodyCompositionProgress:
+            return "Your weight is above your chosen range while recent body-composition readings moved favorably. Fond keeps your range unchanged and treats both signals as context."
         }
     }
 

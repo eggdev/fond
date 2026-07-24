@@ -16,11 +16,12 @@ struct MainTabView: View {
     private let recipeStore: RecipeStore
     private let analysisQueue: PendingAnalysisQueue
     private let captureSource: CaptureSource
+    private let barcodeLookup: any BarcodeLookingUp
     private let retryCoordinator: AnalysisRetryCoordinator
+    private let healthRefresh: HealthRefreshCoordinator
     private let settingsStore: SettingsStore
     private let imageDirectory: URL
     private let onReset: @MainActor () -> Void
-
 
     init(
         dependencies: AppDependencies,
@@ -31,6 +32,8 @@ struct MainTabView: View {
         mealStore = store
         recipeStore = RecipeStore(database: dependencies.database)
         captureSource = dependencies.captureSource
+        barcodeLookup = dependencies.barcodeLookup
+        healthRefresh = dependencies.healthRefresh
         settingsStore = SettingsStore(database: dependencies.database)
         imageDirectory = dependencies.mealImageDirectory
         self.onReset = onReset
@@ -43,7 +46,8 @@ struct MainTabView: View {
         retryCoordinator = AnalysisRetryCoordinator(queue: queue)
         _todayModel = State(initialValue: TodayViewModel(
             mealStore: store,
-            fallbackTarget: fallbackTarget
+            fallbackTarget: fallbackTarget,
+            settingsStore: settingsStore
         ))
         _historyModel = State(initialValue: HistoryViewModel(mealStore: store))
         _trendsModel = State(initialValue: TrendsViewModel(
@@ -105,7 +109,13 @@ struct MainTabView: View {
             .tabItem { Label("History", systemImage: "clock.arrow.circlepath") }
 
             NavigationStack {
-                TrendsView(model: trendsModel)
+                TrendsView(
+                    model: trendsModel,
+                    refresh: {
+                        await healthRefresh.refresh()
+                        await trendsModel.load()
+                    }
+                )
             }
             .toolbarBackground(AppPalette.paper, for: .tabBar)
             .toolbarBackground(.visible, for: .tabBar)
@@ -113,7 +123,12 @@ struct MainTabView: View {
             .tabItem { Label("Trends", systemImage: "chart.xyaxis.line") }
         }
         .tint(AppPalette.terracotta)
-        .sheet(isPresented: $showsSettings) {
+        .sheet(isPresented: $showsSettings, onDismiss: {
+            Task {
+                await todayModel.refresh()
+                await trendsModel.load()
+            }
+        }) {
             SettingsView(model: settingsModel)
                 .presentationBackground(AppPalette.paper)
         }
@@ -123,7 +138,8 @@ struct MainTabView: View {
                     model: MealEditorViewModel(
                         mealStore: mealStore,
                         meal: presentation.meal,
-                        localDay: todayModel.localDay
+                        localDay: todayModel.localDay,
+                        localDayAtSave: { LocalDay.identifier(for: $0) }
                     ),
                     didSave: { _ in
                         Task {
@@ -141,8 +157,8 @@ struct MainTabView: View {
                     model: presentation.model,
                     mealStore: mealStore,
                     recipeStore: recipeStore,
-                    localDay: todayModel.localDay,
                     captureSource: captureSource,
+                    barcodeLookup: barcodeLookup,
                     didSave: { _ in
                         Task {
                             await todayModel.refresh()
@@ -173,6 +189,26 @@ struct MainTabView: View {
             )
             await model.load(requestID: requestID)
             capturePresentation = CapturePresentation(model: model)
+        }
+        .task(id: scenePhase) {
+            guard scenePhase == .active else { return }
+            await todayModel.rollover(to: LocalDay.identifier())
+            await healthRefresh.activate()
+            await trendsModel.load()
+            while !Task.isCancelled {
+                let delay = max(
+                    1,
+                    LocalDay.startOfNextDay(after: .now).timeIntervalSinceNow
+                )
+                do {
+                    try await Task.sleep(for: .seconds(delay))
+                } catch {
+                    return
+                }
+                await todayModel.rollover(to: LocalDay.identifier())
+                await healthRefresh.refresh()
+                await trendsModel.load()
+            }
         }
         .onChange(of: scenePhase) { _, phase in
             if phase == .active {
