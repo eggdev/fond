@@ -47,6 +47,17 @@ struct MealHistoryDay: Identifiable, Equatable, Sendable {
     let isComplete: Bool
 }
 
+/// A single day as the date rail needs it: enough to draw a state dot and a
+/// total, without loading the day's meals.
+struct DaySummary: Identifiable, Equatable, Sendable, FetchableRecord, Decodable {
+    var id: String { localDay }
+
+    let localDay: String
+    let confirmedCalories: Double
+    let entryCount: Int
+    let isComplete: Bool
+}
+
 struct CalibrationDay: Equatable, Sendable {
     let localDay: String
     let confirmedCalories: Double
@@ -165,6 +176,47 @@ struct MealStore: Sendable {
     func historySnapshot() throws -> MealHistorySnapshot {
         try database.writer.read { db in
             try Self.fetchHistorySnapshot(in: db)
+        }
+    }
+
+    /// Day-level totals for a bounded date window, for the Today date rail.
+    ///
+    /// Deliberately not `historySnapshot()`: that one loads every day that has
+    /// ever had a meal, then every meal within each, which the rail would pay
+    /// for on each render and which grows without limit. This aggregates in SQL
+    /// over a fixed range and returns one small row per day.
+    ///
+    /// Days with no meals are omitted rather than returned empty — the rail
+    /// treats an absent day as "nothing logged", and materialising a row per
+    /// blank calendar day would defeat the point of bounding the query.
+    func daySummaries(fromLocalDay: String, throughLocalDay: String) throws -> [DaySummary] {
+        try database.writer.read { db in
+            try DaySummary.fetchAll(
+                db,
+                sql: """
+                SELECT
+                    days.localDay AS localDay,
+                    COALESCE(SUM(mealItems.calories), 0) AS confirmedCalories,
+                    COUNT(DISTINCT meals.id) AS entryCount,
+                    COALESCE(MAX(dayCompleteness.isComplete), 0) AS isComplete
+                FROM (
+                    SELECT DISTINCT localDay FROM meals WHERE state = ? AND localDay BETWEEN ? AND ?
+                    UNION
+                    SELECT DISTINCT localDay FROM dayCompleteness WHERE localDay BETWEEN ? AND ?
+                ) AS days
+                LEFT JOIN meals
+                    ON meals.localDay = days.localDay AND meals.state = ?
+                LEFT JOIN mealItems ON mealItems.mealId = meals.id
+                LEFT JOIN dayCompleteness ON dayCompleteness.localDay = days.localDay
+                GROUP BY days.localDay
+                ORDER BY days.localDay
+                """,
+                arguments: [
+                    MealState.confirmed.rawValue, fromLocalDay, throughLocalDay,
+                    fromLocalDay, throughLocalDay,
+                    MealState.confirmed.rawValue
+                ]
+            )
         }
     }
 

@@ -33,7 +33,8 @@ struct MainTabView: View {
         _todayModel = State(initialValue: TodayViewModel(
             mealStore: store,
             fallbackTarget: fallbackTarget,
-            settingsStore: settingsStore
+            settingsStore: settingsStore,
+            healthStore: HealthStore(database: dependencies.database)
         ))
         _historyModel = State(initialValue: HistoryViewModel(mealStore: store))
         _trendsModel = State(initialValue: TrendsViewModel(

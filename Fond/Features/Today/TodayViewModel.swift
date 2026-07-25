@@ -43,6 +43,16 @@ enum CalorieBalance: Equatable, Sendable {
     case unknown
 }
 
+/// How the calorie hero reads its number.
+enum HeroMode: String, Codable, Sendable {
+    static let settingsKey = "today.heroMode"
+
+    case remaining
+    case consumed
+
+    var toggled: HeroMode { self == .remaining ? .consumed : .remaining }
+}
+
 @MainActor
 @Observable
 final class TodayViewModel {
@@ -55,6 +65,14 @@ final class TodayViewModel {
     private(set) var lastCalibrationDecision: CalibrationDecision?
     private(set) var coachGuidance: CoachGuidance?
     private(set) var errorMessage: String?
+    private(set) var daySummaries: [DaySummary] = []
+    /// True while the person is reading a day they picked, rather than today.
+    private(set) var isViewingSelectedDay = false
+    private(set) var railWindow: (from: String, through: String)?
+    private(set) var recordedWorkouts: [RecordedWorkout] = []
+    /// Whether the hero counts down or counts up. Persisted, because it is a
+    /// preference about how someone reads their day, not a transient toggle.
+    private(set) var heroMode: HeroMode = .remaining
 
     var caloriesRemaining: Double {
         max(0, (target?.targetKcal ?? 0) - confirmedCalories)
@@ -84,19 +102,80 @@ final class TodayViewModel {
     private let mealStore: MealStore
     private let fallbackTarget: DailyTarget?
     private let settingsStore: SettingsStore?
+    private let healthStore: HealthStore?
+    private let aggregator: HealthAggregator
+    private let calendar: Calendar
     @ObservationIgnored private var observationTask: Task<Void, Never>?
 
     init(
         mealStore: MealStore,
         localDay: String = LocalDay.identifier(),
         fallbackTarget: DailyTarget? = nil,
-        settingsStore: SettingsStore? = nil
+        settingsStore: SettingsStore? = nil,
+        healthStore: HealthStore? = nil,
+        calendar: Calendar = .current
     ) {
         self.mealStore = mealStore
         self.localDay = localDay
         self.fallbackTarget = fallbackTarget
         self.settingsStore = settingsStore
+        self.healthStore = healthStore
+        self.aggregator = HealthAggregator(calendar: calendar)
+        self.calendar = calendar
         target = fallbackTarget
+    }
+
+    /// Restores the persisted hero mode. Called once when Today appears.
+    func restoreHeroMode() {
+        guard let settingsStore else { return }
+        heroMode = (try? settingsStore.value(for: HeroMode.settingsKey, as: HeroMode.self)) ?? .remaining
+    }
+
+    /// Flips the hero between counting down and counting up, and remembers it.
+    func toggleHeroMode() {
+        heroMode = heroMode.toggled
+        try? settingsStore?.set(heroMode, for: HeroMode.settingsKey)
+    }
+
+    /// Loads the selected day's recorded workouts from Apple Health.
+    func loadWorkouts() async {
+        guard let healthStore else {
+            recordedWorkouts = []
+            return
+        }
+        let day = localDay
+        let aggregator = aggregator
+        do {
+            recordedWorkouts = try await Task.detached {
+                let durations = try healthStore.observations(
+                    metric: .workout,
+                    fromLocalDay: day,
+                    throughLocalDay: day
+                )
+                let energies = try healthStore.observations(
+                    metric: .workoutEnergy,
+                    fromLocalDay: day,
+                    throughLocalDay: day
+                )
+                return aggregator.recordedWorkouts(from: durations + energies)
+            }.value
+        } catch {
+            recordedWorkouts = []
+        }
+    }
+
+    /// Removes a logged meal and refreshes both the day and the rail, so the
+    /// rail's dot and totals cannot drift from the list they describe.
+    func deleteMeal(id: UUID) async {
+        let store = mealStore
+        let day = localDay
+        do {
+            try await Task.detached { try store.deleteMeal(id: id) }.value
+            await refresh()
+            await loadRail(around: day)
+        } catch {
+            errorMessage = "That meal could not be removed."
+        }
     }
 
     deinit {
@@ -125,10 +204,30 @@ final class TodayViewModel {
         }
     }
 
+    /// Advances to a new calendar day as midnight passes.
+    ///
+    /// Skipped while the person is looking at a day they chose themselves —
+    /// having the screen jump to today mid-read would lose their place, and the
+    /// selection is theirs until they leave it.
     func rollover(to localDay: String) async {
+        guard !isViewingSelectedDay else { return }
         guard self.localDay != localDay else { return }
+        await load(day: localDay)
+    }
+
+    /// Selects a specific day from the rail.
+    ///
+    /// Anything other than the live day is a deliberate selection and pins the
+    /// view there until the person returns to today.
+    func select(day: String, todayLocalDay: String = LocalDay.identifier()) async {
+        isViewingSelectedDay = day != todayLocalDay
+        guard self.localDay != day else { return }
+        await load(day: day)
+    }
+
+    private func load(day: String) async {
         observationTask?.cancel()
-        self.localDay = localDay
+        localDay = day
         target = fallbackTarget
         meals = []
         confirmedCalories = 0
@@ -137,6 +236,43 @@ final class TodayViewModel {
         lastCalibrationDecision = nil
         coachGuidance = nil
         await start()
+        await loadRail(around: day)
+    }
+
+    /// Loads the rail's window around a day.
+    ///
+    /// The window is bounded on both sides so the query cost does not grow with
+    /// history; scrolling further back widens it a page at a time.
+    func loadRail(around day: String, daysBack: Int = 45, daysForward: Int = 3) async {
+        let store = mealStore
+        guard let anchor = LocalDay.date(for: day, calendar: calendar),
+              let start = calendar.date(byAdding: .day, value: -daysBack, to: anchor),
+              let end = calendar.date(byAdding: .day, value: daysForward, to: anchor) else { return }
+
+        let from = LocalDay.identifier(for: start, calendar: calendar)
+        let through = LocalDay.identifier(for: end, calendar: calendar)
+        railWindow = (from, through)
+
+        do {
+            daySummaries = try await Task.detached {
+                try store.daySummaries(fromLocalDay: from, throughLocalDay: through)
+            }.value
+        } catch {
+            daySummaries = []
+        }
+    }
+
+    /// Marks the selected day complete, which is what feeds calibration.
+    func setSelectedDayComplete(_ isComplete: Bool) async {
+        let store = mealStore
+        let day = localDay
+        do {
+            try await Task.detached { try store.setDayComplete(isComplete, on: day) }.value
+            await refresh()
+            await loadRail(around: day)
+        } catch {
+            errorMessage = "That day’s status could not be saved."
+        }
     }
 
     func refresh() async {
