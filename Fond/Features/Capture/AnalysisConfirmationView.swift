@@ -11,12 +11,12 @@ struct AnalysisConfirmationView: View {
     @State private var actionError: String?
 
     var body: some View {
-        EditorialScaffold(
+        FondScaffold(
             chapter: model.phase == .confirmed ? "SAVED · REVIEWED MEAL" : "REVIEW · PHOTO ESTIMATE"
         ) {
             VStack(alignment: .leading, spacing: 12) {
                 Text(model.phase == .confirmed ? "This meal is yours." : "Make the estimate yours.")
-                    .editorialTitle()
+                    .fondType(FondTypography.title()).foregroundStyle(FondColor.textPrimary)
                     .accessibilityAddTraits(.isHeader)
                 Text(
                     model.phase == .confirmed
@@ -26,7 +26,7 @@ struct AnalysisConfirmationView: View {
                         before it counts toward today.
                         """
                 )
-                    .editorialBody()
+                    .fondType(FondTypography.body()).foregroundStyle(FondColor.textBodyWarm)
             }
 
             if let range = model.totalRange {
@@ -47,7 +47,7 @@ struct AnalysisConfirmationView: View {
                         save: { corrected in try await model.updateItem(corrected) }
                     )
                     if index < (model.meal?.items.count ?? 0) - 1 {
-                        Divider().foregroundStyle(AppPalette.rule)
+                        Divider().foregroundStyle(FondColor.border)
                     }
                 }
             }
@@ -58,10 +58,10 @@ struct AnalysisConfirmationView: View {
                     ForEach(model.clarificationPrompts, id: \.code) { prompt in
                         HStack(alignment: .top, spacing: 10) {
                             Image(systemName: "questionmark.circle.fill")
-                                .foregroundStyle(AppPalette.terracotta)
+                                .foregroundStyle(FondColor.brass)
                             Text(prompt.question)
                                 .font(.body.weight(.medium))
-                                .foregroundStyle(AppPalette.ink)
+                                .foregroundStyle(FondColor.textPrimary)
                         }
                         .accessibilityElement(children: .combine)
                     }
@@ -76,7 +76,7 @@ struct AnalysisConfirmationView: View {
             if let actionError {
                 Text(actionError)
                     .font(.footnote)
-                    .foregroundStyle(AppPalette.error)
+                    .foregroundStyle(FondColor.State.needsCare)
                     .accessibilityLabel("Error: \(actionError)")
             }
         } action: {
@@ -113,12 +113,12 @@ struct AnalysisConfirmationView: View {
             sectionLabel(isFinal ? "REVIEWED TOTAL" : "ESTIMATED TOTAL RANGE")
             Text(value)
                 .font(.system(.title, design: .serif, weight: .semibold).monospacedDigit())
-                .foregroundStyle(AppPalette.ink)
+                .foregroundStyle(FondColor.textPrimary)
             Text(isFinal
                  ? "Your confirmed corrections now own this total."
                  : "The range stays visible until you confirm your corrections.")
                 .font(.footnote)
-                .foregroundStyle(AppPalette.secondaryInk)
+                .foregroundStyle(FondColor.textSecondary)
         }
         .accessibilityElement(children: .combine)
         .accessibilityIdentifier("analysis-calorie-range")
@@ -143,7 +143,7 @@ struct AnalysisConfirmationView: View {
                reconciliation.status == .needsReview {
                 Text(reconciliation.message)
                     .font(.footnote)
-                    .foregroundStyle(AppPalette.error)
+                    .foregroundStyle(FondColor.State.needsCare)
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityIdentifier("analysis-macro-reconciliation-warning")
             }
@@ -156,10 +156,10 @@ struct AnalysisConfirmationView: View {
             Text(label.uppercased())
                 .font(.caption2.weight(.semibold))
                 .tracking(0.8)
-                .foregroundStyle(AppPalette.moss)
+                .foregroundStyle(FondColor.State.optimal)
             Text(macroValue(amount))
             .font(.body.monospacedDigit().weight(.semibold))
-            .foregroundStyle(AppPalette.ink)
+            .foregroundStyle(FondColor.textPrimary)
         }
     }
 
@@ -174,23 +174,23 @@ struct AnalysisConfirmationView: View {
             sectionLabel("REUSE THIS MEAL")
             TextField("Recipe name", text: $recipeName, prompt: Text("e.g. Weekday lunch"))
                 .textInputAutocapitalization(.words)
-                .foregroundStyle(AppPalette.ink)
+                .foregroundStyle(FondColor.textPrimary)
                 .padding(.vertical, 10)
                 .overlay(alignment: .bottom) {
-                    Rectangle().fill(AppPalette.rule).frame(height: 1)
+                    Rectangle().fill(FondColor.border).frame(height: 1)
                 }
                 .accessibilityIdentifier("recipe-name")
             Button("Save as recipe") {
                 Task { await saveRecipe() }
             }
             .buttonStyle(.borderedProminent)
-            .tint(AppPalette.moss)
+            .tint(FondColor.State.optimal)
             .disabled(recipeName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
             .accessibilityIdentifier("save-as-recipe")
             if let savedRecipeName {
                 Label("Saved \(savedRecipeName)", systemImage: "checkmark.circle.fill")
                     .font(.callout.weight(.semibold))
-                    .foregroundStyle(AppPalette.moss)
+                    .foregroundStyle(FondColor.State.optimal)
                     .accessibilityIdentifier("recipe-saved")
             }
         }
@@ -200,7 +200,7 @@ struct AnalysisConfirmationView: View {
         Text(text)
             .font(.caption.weight(.semibold))
             .tracking(1.15)
-            .foregroundStyle(AppPalette.moss)
+            .foregroundStyle(FondColor.State.optimal)
     }
 
     private func confirm() {
@@ -263,14 +263,14 @@ private struct EditableCandidateItem: View {
                 Text("ITEM \(index + 1)")
                     .font(.caption2.weight(.bold))
                     .tracking(1)
-                    .foregroundStyle(AppPalette.secondaryInk)
+                    .foregroundStyle(FondColor.textSecondary)
                 Spacer()
                 ConfidenceBadge(confidence: item.confidence)
             }
             if let provenance = item.nutritionProvenance {
                 Text(provenanceDescription(provenance))
                     .font(.footnote)
-                    .foregroundStyle(AppPalette.secondaryInk)
+                    .foregroundStyle(FondColor.textSecondary)
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityIdentifier("analysis-item-source-\(index)")
             }
@@ -356,13 +356,13 @@ private struct EditableCandidateItem: View {
                     Task { await persist() }
                 }
                 .buttonStyle(.bordered)
-                .tint(AppPalette.moss)
+                .tint(FondColor.State.optimal)
                 .accessibilityIdentifier("analysis-save-correction-\(index)")
             }
             if let statusMessage {
                 Text(statusMessage)
                     .font(.footnote)
-                    .foregroundStyle(statusMessage == "Correction saved" ? AppPalette.moss : AppPalette.error)
+                    .foregroundStyle(statusMessage == "Correction saved" ? FondColor.State.optimal : FondColor.State.needsCare)
             }
         }
         .padding(.vertical, 4)
@@ -377,14 +377,14 @@ private struct EditableCandidateItem: View {
         VStack(alignment: .leading, spacing: 5) {
             Text(label.uppercased())
                 .font(.caption2.weight(.semibold))
-                .foregroundStyle(AppPalette.secondaryInk)
+                .foregroundStyle(FondColor.textSecondary)
             TextField(label, text: text)
                 .keyboardType(keyboard)
                 .textFieldStyle(.plain)
-                .foregroundStyle(AppPalette.ink)
+                .foregroundStyle(FondColor.textPrimary)
                 .padding(.vertical, 8)
                 .overlay(alignment: .bottom) {
-                    Rectangle().fill(AppPalette.rule).frame(height: 1)
+                    Rectangle().fill(FondColor.border).frame(height: 1)
                 }
                 .disabled(isReadOnly)
                 .accessibilityIdentifier(identifier)

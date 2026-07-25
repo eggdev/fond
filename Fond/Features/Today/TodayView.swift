@@ -36,6 +36,15 @@ struct TodayView: View {
                     adaptiveStatement
                     hero
 
+                    if let target = model.target {
+                        FondCard {
+                            TargetExplanationView(
+                                target: target,
+                                lastCalibration: model.lastCalibrationDecision
+                            )
+                        }
+                    }
+
                     if !model.recordedWorkouts.isEmpty {
                         RecordedWorkoutCard(workouts: model.recordedWorkouts)
                     }
@@ -58,7 +67,7 @@ struct TodayView: View {
                 }
                 .padding(.horizontal, FondMetrics.Space.gutter)
                 .padding(.top, FondMetrics.Space.step16)
-                .padding(.bottom, FondMetrics.Space.step48 * 2)
+                .padding(.bottom, FondMetrics.Space.tabBarClearance)
             }
         }
         .background(FondColor.canvas.ignoresSafeArea())
@@ -100,16 +109,27 @@ struct TodayView: View {
 
     // MARK: - Sections
 
+    /// Every coach message, not just the first.
+    ///
+    /// The engine emits several at once — a provisional target, a sleep note, a
+    /// calibration count — and each is a distinct thing the person needs to see.
+    /// The leading one takes the full adaptive treatment; the rest read as quiet
+    /// lines beneath it.
     @ViewBuilder
     private var adaptiveStatement: some View {
-        if let message = model.coachGuidance?.messages.first {
-            AdaptiveStatementCard(
-                title: guidanceTitle(for: message),
-                message: guidanceBody(for: message),
-                isAcknowledged: acknowledgedDays.contains(model.localDay),
-                onAccept: { acknowledge() },
-                onRevert: { acknowledge() }
-            )
+        if let messages = model.coachGuidance?.messages, !messages.isEmpty {
+            VStack(alignment: .leading, spacing: FondMetrics.Space.step12) {
+                ForEach(Array(messages.enumerated()), id: \.element.code) { index, message in
+                    AdaptiveStatementCard(
+                        title: guidanceTitle(for: message),
+                        message: guidanceBody(for: message),
+                        isAcknowledged: index > 0 || acknowledgedDays.contains(model.localDay),
+                        onAccept: { acknowledge() },
+                        onRevert: { acknowledge() }
+                    )
+                    .accessibilityIdentifier("today-guidance-\(message.code.rawValue)")
+                }
+            }
         }
     }
 

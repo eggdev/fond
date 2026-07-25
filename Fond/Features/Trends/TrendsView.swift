@@ -6,38 +6,88 @@ struct TrendsView: View {
 
     var body: some View {
         ZStack {
-            AppPalette.paper.ignoresSafeArea()
+            FondColor.canvas.ignoresSafeArea()
             ScrollView {
-                VStack(alignment: .leading, spacing: 26) {
+                VStack(alignment: .leading, spacing: FondMetrics.Space.section) {
                     header
+                    pinnedMetrics
                     content
-                    FloatingTabContentClearance()
+                    Color.clear.frame(height: FondMetrics.Space.tabBarClearance).accessibilityHidden(true)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(.horizontal, 24)
-                .padding(.top, 22)
-                .padding(.bottom, 42)
+                .padding(.horizontal, FondMetrics.Space.gutter)
+                .padding(.top, FondMetrics.Space.step12)
+                .padding(.bottom, FondMetrics.Space.step48)
             }
             .refreshable { await refresh() }
         }
         .task { await model.load() }
-        .navigationTitle("Trends")
-        .navigationBarTitleDisplayMode(.inline)
-        .toolbarBackground(AppPalette.paper, for: .navigationBar)
+        .toolbar(.hidden, for: .navigationBar)
     }
 
     private var header: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            Text("TRENDS · THE LONG VIEW")
-                .font(.caption.weight(.semibold))
-                .tracking(1.35)
-                .foregroundStyle(AppPalette.moss)
-            Text("Let the pattern earn your trust.")
-                .editorialTitle()
+        HStack(alignment: .firstTextBaseline) {
+            Text("Trends")
+                .fondType(FondTypography.title())
+                .foregroundStyle(FondColor.textPrimary)
                 .accessibilityAddTraits(.isHeader)
-            Text("Only complete days and stable weight evidence can change a future target.")
-                .editorialBody()
+            Spacer(minLength: FondMetrics.Space.step8)
+            MicroLabel("Pinned")
         }
+    }
+
+    /// The five pinned cards. Each owns its own empty state: a metric with no
+    /// readings says so rather than drawing a flat line at zero, which would
+    /// claim a measurement nobody took.
+    private var pinnedMetrics: some View {
+        VStack(spacing: FondMetrics.Space.step12) {
+            ForEach(model.pinnedMetrics) { metric in
+                metricCard(metric)
+            }
+        }
+    }
+
+    private func metricCard(_ metric: TrendMetricCard) -> some View {
+        FondCard(padding: 18) {
+            VStack(alignment: .leading, spacing: FondMetrics.Space.step12) {
+                HStack(alignment: .firstTextBaseline) {
+                    Text(metric.title)
+                        .fondType(FondTypography.rowTitle())
+                        .foregroundStyle(FondColor.textPrimary)
+                    Spacer(minLength: FondMetrics.Space.step8)
+                    MicroLabel(metric.qualifier)
+                }
+
+                HStack(alignment: .bottom) {
+                    if let value = metric.value {
+                        HStack(alignment: .firstTextBaseline, spacing: 3) {
+                            Text(value)
+                                .fondType(FondTypography.metric(size: 26))
+                                .foregroundStyle(FondColor.textPrimary)
+                            if !metric.unit.isEmpty {
+                                Text(metric.unit)
+                                    .fondType(FondTypography.unit(forNumeralSize: 26))
+                                    .foregroundStyle(FondColor.textSecondary)
+                            }
+                        }
+                    } else {
+                        Text("No readings yet")
+                            .fondType(FondTypography.body())
+                            .foregroundStyle(FondColor.textTertiary)
+                    }
+                    Spacer(minLength: FondMetrics.Space.step8)
+                    Sparkline(points: metric.points, style: metric.style)
+                }
+            }
+        }
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel(metricAccessibilityLabel(metric))
+        .accessibilityIdentifier("trends-metric-\(metric.kind.rawValue)")
+    }
+
+    private func metricAccessibilityLabel(_ metric: TrendMetricCard) -> String {
+        guard let value = metric.value else { return "\(metric.title). No readings yet." }
+        return "\(metric.title). \(metric.qualifier) \(value) \(metric.unit)."
     }
 
     private var content: some View {
@@ -63,8 +113,8 @@ struct TrendsView: View {
             empty(emptyReason)
         } else if model.errorMessage == nil {
             ProgressView("Reading your saved evidence")
-                .tint(AppPalette.terracotta)
-                .foregroundStyle(AppPalette.secondaryInk)
+                .tint(FondColor.brass)
+                .foregroundStyle(FondColor.textSecondary)
         }
     }
 
@@ -89,7 +139,7 @@ struct TrendsView: View {
                     identifier: "live-health-sleep"
                 )
             }
-            Divider().foregroundStyle(AppPalette.rule)
+            Divider().foregroundStyle(FondColor.border)
             HStack(alignment: .top, spacing: 22) {
                 liveMetric(
                     "ACTIVE TODAY",
@@ -104,7 +154,7 @@ struct TrendsView: View {
                     identifier: "live-health-active-yesterday"
                 )
             }
-            Divider().foregroundStyle(AppPalette.rule)
+            Divider().foregroundStyle(FondColor.border)
             sectionLabel("BODY COMPOSITION")
             ForEach(bodyCompositionMetrics, id: \.self) { metric in
                 bodyCompositionRow(
@@ -115,7 +165,7 @@ struct TrendsView: View {
             if let association = bodyCompositionAssociation(health: summary, trends: trends) {
                 Text(association)
                     .font(.footnote)
-                    .foregroundStyle(AppPalette.secondaryInk)
+                    .foregroundStyle(FondColor.textSecondary)
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityIdentifier("body-composition-association")
             }
@@ -125,7 +175,7 @@ struct TrendsView: View {
                         + "Fond refreshes Apple Health when it opens and keeps these readings on this iPhone."
                 )
                 .font(.footnote)
-                .foregroundStyle(AppPalette.secondaryInk)
+                .foregroundStyle(FondColor.textSecondary)
                 .fixedSize(horizontal: false, vertical: true)
             }
         }
@@ -134,7 +184,7 @@ struct TrendsView: View {
 
     private func statusMessage(_ message: String, identifier: String) -> some View {
         Text(message)
-            .editorialBody()
+            .fondType(FondTypography.body()).foregroundStyle(FondColor.textBodyWarm)
             .accessibilityIdentifier(identifier)
     }
 
@@ -148,13 +198,13 @@ struct TrendsView: View {
             Text(label)
                 .font(.caption2.weight(.semibold))
                 .tracking(0.8)
-                .foregroundStyle(AppPalette.moss)
+                .foregroundStyle(FondColor.State.optimal)
             Text(value ?? "No recent data")
                 .font(.title3.monospacedDigit().weight(.semibold))
-                .foregroundStyle(AppPalette.ink)
+                .foregroundStyle(FondColor.textPrimary)
             Text(detail)
                 .font(.footnote)
-                .foregroundStyle(AppPalette.secondaryInk)
+                .foregroundStyle(FondColor.textSecondary)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .accessibilityElement(children: .combine)
@@ -188,7 +238,7 @@ struct TrendsView: View {
                 .accessibilityIdentifier("weight-trend-chart")
                 Text(summary.textualWeightSummary)
                     .font(.footnote)
-                    .foregroundStyle(AppPalette.secondaryInk)
+                    .foregroundStyle(FondColor.textSecondary)
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityIdentifier("weight-trend-text-summary")
             }
@@ -213,7 +263,7 @@ struct TrendsView: View {
                         metric("SMOOTHED WEIGHT", summary.smoothedWeightPounds, unit: "lb", fractionDigits: 1)
                     }
                 }
-                Divider().foregroundStyle(AppPalette.rule)
+                Divider().foregroundStyle(FondColor.border)
                 ViewThatFits(in: .horizontal) {
                     HStack(spacing: 28) {
                         countMetric("COMPLETE DAYS", summary.completeDayCount)
@@ -229,7 +279,7 @@ struct TrendsView: View {
             VStack(alignment: .leading, spacing: 14) {
                 sectionLabel("MACRO TREND · COMPLETE DAYS")
                 macroWindow("7-DAY AVERAGE", summary.weeklyMacros)
-                Divider().foregroundStyle(AppPalette.rule)
+                Divider().foregroundStyle(FondColor.border)
                 macroWindow("30-DAY AVERAGE", summary.monthlyMacros)
                 if let target = summary.proteinTarget {
                     Text(
@@ -238,14 +288,14 @@ struct TrendsView: View {
                             : "Protein target is suggested from your selected target-weight range."
                     )
                     .font(.footnote)
-                    .foregroundStyle(AppPalette.secondaryInk)
+                    .foregroundStyle(FondColor.textSecondary)
                 }
                 Text(
                     "Each macro average uses only complete days where that nutrient is known. "
                         + "Unknown values are excluded, never counted as zero."
                 )
                 .font(.footnote)
-                .foregroundStyle(AppPalette.secondaryInk)
+                .foregroundStyle(FondColor.textSecondary)
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityIdentifier("trends-macro-coverage")
             }
@@ -261,16 +311,16 @@ struct TrendsView: View {
             HStack(alignment: .firstTextBaseline, spacing: 8) {
                 Text(summary.eligibility == .eligible ? "Eligible" : "Target held")
                     .font(.title3.weight(.semibold))
-                    .foregroundStyle(AppPalette.ink)
+                    .foregroundStyle(FondColor.textPrimary)
                 Spacer(minLength: 8)
                 Text(adjustmentLabel(summary.appliedChangeKcal))
                     .font(.body.monospacedDigit().weight(.semibold))
-                    .foregroundStyle(summary.appliedChangeKcal == 0 ? AppPalette.moss : AppPalette.terracotta)
+                    .foregroundStyle(summary.appliedChangeKcal == 0 ? FondColor.State.optimal : FondColor.brass)
             }
             .accessibilityElement(children: .combine)
             .accessibilityIdentifier("trends-eligibility")
             Text(summary.adjustmentExplanation)
-                .editorialBody()
+                .fondType(FondTypography.body()).foregroundStyle(FondColor.textBodyWarm)
                 .accessibilityIdentifier("trends-adjustment-reason")
         }
         .padding(.top, 2)
@@ -279,7 +329,7 @@ struct TrendsView: View {
     private func empty(_ reason: TrendsEmptyReason) -> some View {
         VStack(alignment: .leading, spacing: 18) {
             Rectangle()
-                .fill(AppPalette.terracotta)
+                .fill(FondColor.brass)
                 .frame(width: 36, height: 3)
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 10) {
@@ -287,11 +337,11 @@ struct TrendsView: View {
                      ? "A pattern needs complete days."
                      : "Targets need a little more context.")
                     .font(.title3.weight(.semibold))
-                    .foregroundStyle(AppPalette.ink)
+                    .foregroundStyle(FondColor.textPrimary)
                 Text(reason == .noCompleteDays
                      ? "Log meals honestly, then mark representative days complete in History. Fond won’t calibrate from partial records."
                      : "Fond found complete days without matching saved targets, so it is holding calibration until the record is consistent.")
-                    .editorialBody()
+                    .fondType(FondTypography.body()).foregroundStyle(FondColor.textBodyWarm)
             }
         }
         .accessibilityElement(children: .combine)
@@ -302,7 +352,7 @@ struct TrendsView: View {
         Text(title)
             .font(.caption.weight(.semibold))
             .tracking(1.2)
-            .foregroundStyle(AppPalette.moss)
+            .foregroundStyle(FondColor.State.optimal)
     }
 
     private func metric(
@@ -315,12 +365,12 @@ struct TrendsView: View {
             Text(label)
                 .font(.caption2.weight(.semibold))
                 .tracking(0.8)
-                .foregroundStyle(AppPalette.moss)
+                .foregroundStyle(FondColor.State.optimal)
             Text(value.map {
                 "\($0.formatted(.number.precision(.fractionLength(fractionDigits)))) \(unit)"
             } ?? "Not enough evidence")
                 .font(.body.monospacedDigit().weight(.semibold))
-                .foregroundStyle(AppPalette.ink)
+                .foregroundStyle(FondColor.textPrimary)
                 .fixedSize(horizontal: false, vertical: true)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -332,10 +382,10 @@ struct TrendsView: View {
             Text(label)
                 .font(.caption2.weight(.semibold))
                 .tracking(0.8)
-                .foregroundStyle(AppPalette.moss)
+                .foregroundStyle(FondColor.State.optimal)
             Text(value.formatted())
                 .font(.title3.monospacedDigit().weight(.semibold))
-                .foregroundStyle(AppPalette.ink)
+                .foregroundStyle(FondColor.textPrimary)
         }
         .accessibilityElement(children: .combine)
     }
@@ -345,7 +395,7 @@ struct TrendsView: View {
             Text(label)
                 .font(.caption2.weight(.semibold))
                 .tracking(0.8)
-                .foregroundStyle(AppPalette.moss)
+                .foregroundStyle(FondColor.State.optimal)
             ViewThatFits(in: .horizontal) {
                 HStack(alignment: .top, spacing: 22) {
                     macroMetric(
@@ -384,7 +434,7 @@ struct TrendsView: View {
             }
             Text(macroWindowDetail(window))
                 .font(.footnote)
-                .foregroundStyle(AppPalette.secondaryInk)
+                .foregroundStyle(FondColor.textSecondary)
         }
     }
 
@@ -393,12 +443,12 @@ struct TrendsView: View {
             Text(label)
                 .font(.caption2.weight(.semibold))
                 .tracking(0.8)
-                .foregroundStyle(AppPalette.moss)
+                .foregroundStyle(FondColor.State.optimal)
             Text(value.map {
                 "\(complete ? "" : "≥")\($0.formatted(.number.precision(.fractionLength(0...1)))) g"
             } ?? "Not enough evidence")
             .font(.body.monospacedDigit().weight(.semibold))
-            .foregroundStyle(AppPalette.ink)
+            .foregroundStyle(FondColor.textPrimary)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .accessibilityElement(children: .combine)
@@ -426,17 +476,17 @@ struct TrendsView: View {
             HStack(alignment: .firstTextBaseline, spacing: 12) {
                 Text(bodyCompositionLabel(metric))
                     .font(.body)
-                    .foregroundStyle(AppPalette.ink)
+                    .foregroundStyle(FondColor.textPrimary)
                 Spacer(minLength: 12)
                 Text(reading.map {
                     "\($0.value.formatted(.number.precision(.fractionLength(1)))) \($0.unit)"
                 } ?? "Unavailable")
                 .font(.body.monospacedDigit().weight(.semibold))
-                .foregroundStyle(AppPalette.ink)
+                .foregroundStyle(FondColor.textPrimary)
             }
             Text(bodyCompositionDetail(reading))
                 .font(.footnote)
-                .foregroundStyle(AppPalette.secondaryInk)
+                .foregroundStyle(FondColor.textSecondary)
         }
         .accessibilityElement(children: .combine)
         .accessibilityIdentifier("body-composition-\(metric.rawValue)")

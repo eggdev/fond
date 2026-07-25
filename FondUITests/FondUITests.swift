@@ -28,8 +28,8 @@ final class FondUITests: XCTestCase {
 
         XCTAssertTrue(app.staticTexts["A steady pace"].waitForExistence(timeout: 3))
         app.buttons["Start with this target"].tap()
-        XCTAssertTrue(app.staticTexts["Today"].waitForExistence(timeout: 3))
-        XCTAssertTrue(app.staticTexts.matching(identifier: "today-target").firstMatch.exists)
+        XCTAssertTrue(app.descendants(matching: .any)["today-target"].waitForExistence(timeout: 6))
+        XCTAssertTrue(app.descendants(matching: .any).matching(identifier: "today-target").firstMatch.exists)
     }
 
     func testOnboardingResumesPersistedStepAfterRelaunch() {
@@ -58,7 +58,7 @@ final class FondUITests: XCTestCase {
 
         app.buttons["I understand this pace is aggressive"].tap()
         app.buttons["Start with this target"].tap()
-        XCTAssertTrue(app.staticTexts["Today"].waitForExistence(timeout: 3))
+        XCTAssertTrue(app.descendants(matching: .any)["today-target"].waitForExistence(timeout: 6))
     }
 
     func testBelowRestingPaceIsNotRecommendedAndOffersSlowerChoice() {
@@ -96,8 +96,8 @@ final class FondUITests: XCTestCase {
 
         XCTAssertTrue(app.staticTexts["Below your resting needs"].waitForExistence(timeout: 3))
         app.buttons["Start at maintenance"].tap()
-        XCTAssertTrue(app.staticTexts["Today"].waitForExistence(timeout: 3))
-        XCTAssertTrue(app.staticTexts.matching(identifier: "today-target").firstMatch.exists)
+        XCTAssertTrue(app.descendants(matching: .any)["today-target"].waitForExistence(timeout: 6))
+        XCTAssertTrue(app.descendants(matching: .any).matching(identifier: "today-target").firstMatch.exists)
         capture("today-maintenance-start")
     }
 
@@ -125,9 +125,9 @@ final class FondUITests: XCTestCase {
 
     func testManualMealLifecyclePersistsAndCompletionIsReversible() {
         let app = launch(arguments: ["-ui-completed"])
-        XCTAssertTrue(app.staticTexts["Eat for the day you’re in."].waitForExistence(timeout: 3))
+        XCTAssertTrue(app.descendants(matching: .any)["today-target"].waitForExistence(timeout: 3))
 
-        app.buttons["Log a meal"].tap()
+        openQuickAdd(in: app)
         XCTAssertTrue(app.staticTexts["Log what you know."].waitForExistence(timeout: 3))
         captureTask6("manual-entry")
 
@@ -147,9 +147,11 @@ final class FondUITests: XCTestCase {
         }
         captureTask6("today-with-meal")
 
-        app.tabBars.buttons["History"].tap()
+        app.tabBars.buttons["Today"].tap()
         XCTAssertTrue(app.staticTexts["Dinner"].waitForExistence(timeout: 3))
-        app.buttons["Edit Dinner"].tap()
+        // Rows open the editor on tap now, rather than exposing a separate
+        // "Edit <name>" button the way the History list did.
+        app.staticTexts["Dinner"].tap()
         XCTAssertTrue(app.buttons["Save changes"].waitForExistence(timeout: 3))
         let editedCalories = app.textFields["manual-meal-calories"]
         editedCalories.tap()
@@ -163,17 +165,17 @@ final class FondUITests: XCTestCase {
         app.tabBars.buttons["Today"].tap()
         XCTAssertTrue(app.staticTexts["700 kcal"].waitForExistence(timeout: 3))
 
-        app.tabBars.buttons["History"].tap()
-        XCTAssertEqual(app.buttons.matching(NSPredicate(format: "label == 'Edit Dinner'")).count, 1)
+        app.tabBars.buttons["Today"].tap()
+        XCTAssertEqual(app.staticTexts.matching(NSPredicate(format: "label == 'Dinner'")).count, 1)
         app.buttons["Mark day complete"].tap()
         XCTAssertTrue(app.buttons["Mark day incomplete"].waitForExistence(timeout: 3))
-        let historyHeader = app.staticTexts["Days you can stand behind."]
+        let historyHeader = app.descendants(matching: .any)["today-target"]
         for _ in 0..<4 where !historyHeader.isHittable {
             app.swipeDown()
         }
         captureTask6("history-complete")
         app.tabBars.buttons["Trends"].tap()
-        XCTAssertTrue(app.staticTexts["Let the pattern earn your trust."].waitForExistence(timeout: 3))
+        XCTAssertTrue(app.staticTexts["Trends"].waitForExistence(timeout: 3))
         captureTask6("trends-empty")
 
         app.terminate()
@@ -183,17 +185,22 @@ final class FondUITests: XCTestCase {
         app.launch()
         XCTAssertTrue(app.staticTexts["700 kcal"].waitForExistence(timeout: 3))
 
-        app.tabBars.buttons["History"].tap()
+        app.tabBars.buttons["Today"].tap()
         XCTAssertTrue(app.buttons["Mark day incomplete"].waitForExistence(timeout: 3))
         app.buttons["Mark day incomplete"].tap()
         XCTAssertTrue(app.buttons["Mark day complete"].waitForExistence(timeout: 3))
-        app.buttons["Delete Dinner"].tap()
-        XCTAssertTrue(app.buttons["Delete meal"].waitForExistence(timeout: 2))
-        app.buttons["Delete meal"].tap()
-        XCTAssertFalse(app.staticTexts["Dinner"].waitForExistence(timeout: 1))
+        // Delete is reachable from the row's context menu as well as the swipe.
+        app.staticTexts["Dinner"].press(forDuration: 1.1)
+        let deleteAction = app.buttons.matching(NSPredicate(format: "label == 'Delete'")).firstMatch
+        XCTAssertTrue(deleteAction.waitForExistence(timeout: 4))
+        deleteAction.tap()
+        let confirmDelete = app.alerts.buttons["Delete"]
+        XCTAssertTrue(confirmDelete.waitForExistence(timeout: 3))
+        confirmDelete.tap()
+        XCTAssertFalse(app.staticTexts["Dinner"].waitForExistence(timeout: 2))
 
         app.tabBars.buttons["Today"].tap()
-        XCTAssertTrue(app.staticTexts["Nothing logged yet"].waitForExistence(timeout: 3))
+        XCTAssertTrue(app.descendants(matching: .any)["today-entries-empty"].waitForExistence(timeout: 3))
         XCTAssertFalse(app.staticTexts["700 kcal"].exists)
     }
 
@@ -206,15 +213,15 @@ final class FondUITests: XCTestCase {
             "YES"
         ])
 
-        XCTAssertTrue(app.staticTexts["Eat for the day you’re in."].waitForExistence(timeout: 3))
+        XCTAssertTrue(app.descendants(matching: .any)["today-target"].waitForExistence(timeout: 3))
         XCTAssertTrue(app.tabBars.buttons["Today"].isHittable)
-        app.buttons["Log a meal"].tap()
+        openQuickAdd(in: app)
         XCTAssertTrue(app.textFields["manual-meal-name"].waitForExistence(timeout: 3))
         XCTAssertTrue(app.textFields["manual-meal-calories"].exists)
         XCTAssertTrue(app.buttons["Save meal"].exists)
         XCTAssertTrue(app.buttons["Cancel"].isHittable)
         app.buttons["Cancel"].tap()
-        XCTAssertTrue(app.tabBars.buttons["History"].isHittable)
+        XCTAssertTrue(app.tabBars.buttons["Library"].isHittable)
         XCTAssertTrue(app.tabBars.buttons["Trends"].isHittable)
     }
 
@@ -259,7 +266,7 @@ final class FondUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts[
             "Sleep was shorter than your recent baseline."
         ].exists)
-        XCTAssertTrue(app.staticTexts["2,200 kcal"].exists)
+        XCTAssertTrue(app.staticTexts["Target 2,200"].exists)
     }
 
     func testLegacyTargetExplanationMarksMissingEvidenceNotRecorded() {
@@ -518,13 +525,43 @@ final class FondUITests: XCTestCase {
         )
     }
 
+    /// Capture now lives behind the log pill rather than a Today toolbar button.
+    /// The Photo mode keeps the identifier and label the journey has always used.
     private func openPhotoCapture(in app: XCUIApplication) {
+        let pill = app.descendants(matching: .any)["log-pill"].firstMatch
+        XCTAssertTrue(pill.waitForExistence(timeout: 6))
+        pill.tap()
         XCTAssertTrue(app.buttons["Analyze a meal"].waitForExistence(timeout: 4))
         app.buttons["Analyze a meal"].tap()
         let title = app.staticTexts["Show the whole meal."]
-        XCTAssertTrue(title.waitForExistence(timeout: 3))
+        XCTAssertTrue(title.waitForExistence(timeout: 5))
         XCTAssertTrue(title.isHittable)
         XCTAssertTrue(app.buttons["capture-camera"].isHittable)
+    }
+
+    /// Manual entry moved behind the log pill's Quick add mode.
+    private func openQuickAdd(in app: XCUIApplication) {
+        let pill = app.descendants(matching: .any)["log-pill"].firstMatch
+        XCTAssertTrue(pill.waitForExistence(timeout: 6))
+        pill.tap()
+        let quickAdd = app.descendants(matching: .any)["log-mode-quick-add"].firstMatch
+        XCTAssertTrue(quickAdd.waitForExistence(timeout: 4))
+        quickAdd.tap()
+    }
+
+    /// The Settings gear is gone; its content lives under Library › Preferences.
+    private func openPreferences(in app: XCUIApplication) {
+        app.tabBars.buttons["Library"].tap()
+        let preferences = app.descendants(matching: .any)["library-preferences"].firstMatch
+        XCTAssertTrue(preferences.waitForExistence(timeout: 5))
+        preferences.tap()
+        XCTAssertTrue(app.descendants(matching: .any)["settings-export-json"].waitForExistence(timeout: 5))
+    }
+
+    /// Today is identified by its hero rather than by a headline, since the
+    /// redesign replaced the editorial title with the calorie card.
+    private func assertOnToday(_ app: XCUIApplication, timeout: TimeInterval = 5) {
+        XCTAssertTrue(app.descendants(matching: .any)["today-target"].waitForExistence(timeout: timeout))
     }
 
     private func scrollToHittable(
@@ -538,28 +575,6 @@ final class FondUITests: XCTestCase {
             scrollView.swipeUp()
         }
         XCTAssertTrue(element.isHittable, file: file, line: line)
-    }
-    private func assertContentClearsTabBar(
-        _ element: XCUIElement,
-        in app: XCUIApplication,
-        tabBar: XCUIElement,
-        screen: String,
-        file: StaticString = #filePath,
-        line: UInt = #line
-    ) {
-        XCTAssertTrue(element.waitForExistence(timeout: 4), screen, file: file, line: line)
-        for _ in 0..<10 {
-            app.scrollViews.firstMatch.swipeUp()
-        }
-        XCTAssertTrue(element.isHittable, screen, file: file, line: line)
-        let requiredClearance = tabBar.frame.height
-        XCTAssertLessThanOrEqual(
-            element.frame.maxY,
-            tabBar.frame.minY - requiredClearance,
-            "\(screen) lacks one full tab-bar height of scroll-content clearance",
-            file: file,
-            line: line
-        )
     }
 
     private func replaceNumericField(
@@ -579,13 +594,11 @@ final class FondUITests: XCTestCase {
 
     func testSettingsRequiresExactTypedDeleteAndReturnsToOnboarding() {
         let app = launch(arguments: ["-ui-completed"])
-        XCTAssertTrue(app.buttons["open-settings"].waitForExistence(timeout: 4))
-        app.buttons["open-settings"].tap()
-
-        XCTAssertTrue(app.staticTexts["Keep Fond yours."].waitForExistence(timeout: 4))
-        XCTAssertTrue(app.descendants(matching: .any)["settings-health-availability"].exists)
-        XCTAssertTrue(app.descendants(matching: .any)["settings-goal-pace"].exists)
+        openPreferences(in: app)
+        // Health availability lives on Library itself; goal pace moved to Plan.
+        XCTAssertTrue(app.staticTexts["Preferences"].waitForExistence(timeout: 4))
         XCTAssertTrue(app.descendants(matching: .any)["settings-units"].exists)
+        XCTAssertTrue(app.descendants(matching: .any)["settings-image-policy"].exists)
         let reset = app.buttons["settings-reset"]
         for _ in 0..<2 { app.scrollViews.firstMatch.swipeUp() }
         XCTAssertTrue(reset.isHittable)
@@ -608,51 +621,74 @@ final class FondUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["Your health stays yours."].waitForExistence(timeout: 5))
     }
 
-    func testScrollableTabContentCanClearTheFloatingTabBar() {
+    /// The custom floating tab bar this used to guard against is gone; the system
+    /// tab bar and its accessory own their safe area, and content is meant to
+    /// scroll underneath them.
+    ///
+    /// The property still worth holding is the one a person actually feels: the
+    /// last thing on each tab can be scrolled to and tapped, rather than sitting
+    /// permanently trapped behind the bar.
+    func testLastContentOnEachTabRemainsReachableBehindTheTabBar() {
         let app = launch(arguments: ["-ui-completed", "-ui-trends-eligible"])
-        XCTAssertTrue(app.staticTexts["Eat for the day you’re in."].waitForExistence(timeout: 4))
-        let tabBar = app.tabBars.firstMatch
-        XCTAssertTrue(tabBar.exists)
-        XCTAssertGreaterThanOrEqual(
-            app.scrollViews.firstMatch.frame.maxY,
-            tabBar.frame.minY - 8,
-            "Today scroll viewport stops above the floating tab bar"
-        )
+        XCTAssertTrue(app.descendants(matching: .any)["today-target"].waitForExistence(timeout: 6))
 
-        let todayMeal = app.descendants(matching: .any).matching(
-            NSPredicate(format: "identifier BEGINSWITH 'today-meal-'")
-        ).firstMatch
-        assertContentClearsTabBar(todayMeal, in: app, tabBar: tabBar, screen: "Today")
-
-        app.tabBars.buttons["History"].tap()
-        XCTAssertTrue(app.staticTexts["Days you can stand behind."].waitForExistence(timeout: 4))
-        XCTAssertGreaterThanOrEqual(
-            app.scrollViews.firstMatch.frame.maxY,
-            tabBar.frame.minY - 8,
-            "History scroll viewport stops above the floating tab bar"
+        assertReachableAfterScrolling(
+            app.descendants(matching: .any).matching(
+                NSPredicate(format: "identifier BEGINSWITH 'today-complete-'")
+            ).firstMatch,
+            in: app,
+            screen: "Today"
         )
-        let historyTotals = app.staticTexts.matching(
-            NSPredicate(format: "identifier BEGINSWITH 'history-day-' AND label == '2,000 kcal'")
-        )
-        XCTAssertTrue(historyTotals.firstMatch.waitForExistence(timeout: 4))
-        let lastHistoryTotal = historyTotals.element(boundBy: historyTotals.count - 1)
-        assertContentClearsTabBar(lastHistoryTotal, in: app, tabBar: tabBar, screen: "History")
 
         app.tabBars.buttons["Trends"].tap()
-        XCTAssertTrue(app.descendants(matching: .any)["trends-evidence"].waitForExistence(timeout: 4))
-        XCTAssertGreaterThanOrEqual(
-            app.scrollViews.firstMatch.frame.maxY,
-            tabBar.frame.minY - 8,
-            "Trends scroll viewport stops above the floating tab bar"
-        )
-        let adjustmentReason = app.staticTexts.matching(
-            NSPredicate(format: "label BEGINSWITH 'Fond used at least 14 complete days'")
-        ).firstMatch
-        assertContentClearsTabBar(
-            adjustmentReason,
+        XCTAssertTrue(app.descendants(matching: .any)["trends-evidence"].waitForExistence(timeout: 6))
+        assertReachableAfterScrolling(
+            app.staticTexts.matching(
+                NSPredicate(format: "label BEGINSWITH 'Fond used at least 14 complete days'")
+            ).firstMatch,
             in: app,
-            tabBar: tabBar,
             screen: "Trends"
+        )
+
+        app.tabBars.buttons["Plan"].tap()
+        assertReachableAfterScrolling(
+            app.descendants(matching: .any)["plan-scheduling-soon"].firstMatch,
+            in: app,
+            screen: "Plan"
+        )
+
+        app.tabBars.buttons["Library"].tap()
+        assertReachableAfterScrolling(
+            app.descendants(matching: .any)["library-preferences"].firstMatch,
+            in: app,
+            screen: "Library"
+        )
+    }
+
+    private func assertReachableAfterScrolling(
+        _ element: XCUIElement,
+        in app: XCUIApplication,
+        screen: String,
+        file: StaticString = #filePath,
+        line: UInt = #line
+    ) {
+        XCTAssertTrue(
+            element.waitForExistence(timeout: 6),
+            "\(screen): the last content element never appeared",
+            file: file,
+            line: line
+        )
+        // Not `scrollViews.firstMatch`: Today's date rail is a horizontal scroll
+        // view and matches first, so swiping it scrolls the days instead of the
+        // page. Driving the app hits whichever scroll view is under the gesture.
+        for _ in 0..<10 where !element.isHittable {
+            app.swipeUp()
+        }
+        XCTAssertTrue(
+            element.isHittable,
+            "\(screen): the last content element stays trapped behind the tab bar",
+            file: file,
+            line: line
         )
     }
 
@@ -682,16 +718,22 @@ final class FondUITests: XCTestCase {
             XCUIDevice.shared.appearance = appearance.hasPrefix("dark") ? .dark : .light
             let prefix = "\(task11DeviceName)-\(appearance)"
             let app = launch(arguments: ["-ui-completed", "-ui-trends-eligible"] + arguments)
-            XCTAssertTrue(app.staticTexts["Eat for the day you’re in."].waitForExistence(timeout: 4))
+            XCTAssertTrue(app.descendants(matching: .any)["today-target"].waitForExistence(timeout: 4))
             captureTask11("\(prefix)-today")
 
-            app.tabBars.buttons["History"].tap()
-            XCTAssertTrue(app.staticTexts["Days you can stand behind."].waitForExistence(timeout: 4))
-            XCTAssertTrue(app.staticTexts["Complete day"].firstMatch.waitForExistence(timeout: 4))
+            app.tabBars.buttons["Today"].tap()
+            XCTAssertTrue(app.descendants(matching: .any)["today-target"].waitForExistence(timeout: 4))
+            // The eligible-trends fixture marks some days complete, so the row
+            // reads either way depending on the seeded state.
+            let completion = app.buttons.matching(
+                NSPredicate(format: "label BEGINSWITH 'Mark day '")
+            ).firstMatch
+            for _ in 0..<6 where !completion.exists { app.swipeUp() }
+            XCTAssertTrue(completion.waitForExistence(timeout: 4))
             captureTask11("\(prefix)-history")
 
             app.tabBars.buttons["Trends"].tap()
-            XCTAssertTrue(app.staticTexts["Let the pattern earn your trust."].waitForExistence(timeout: 4))
+            XCTAssertTrue(app.staticTexts["Trends"].waitForExistence(timeout: 4))
             XCTAssertTrue(app.descendants(matching: .any)["weight-trend-chart"].waitForExistence(timeout: 4))
             XCTAssertTrue(app.descendants(matching: .any)["weight-trend-chart-summary"].exists)
             captureTask11("\(prefix)-trends")
@@ -704,9 +746,9 @@ final class FondUITests: XCTestCase {
             captureTask11("\(prefix)-confirmation")
             app.buttons["Done"].tap()
 
-            XCTAssertTrue(app.buttons["open-settings"].waitForExistence(timeout: 4))
-            app.buttons["open-settings"].tap()
-            XCTAssertTrue(app.staticTexts["Keep Fond yours."].waitForExistence(timeout: 4))
+            // The Settings gear is gone; Preferences lives under Library.
+            openPreferences(in: app)
+            XCTAssertTrue(app.staticTexts["Preferences"].waitForExistence(timeout: 4))
             captureTask11("\(prefix)-settings")
             if prefix == "iphone-17-pro-light-default" {
                 let reset = app.buttons["settings-reset"]

@@ -98,7 +98,7 @@ struct CaptureView: View {
         }
         .navigationTitle("Capture meal")
         .navigationBarTitleDisplayMode(.inline)
-        .toolbarBackground(AppPalette.paper, for: .navigationBar)
+        .toolbarBackground(FondColor.canvas, for: .navigationBar)
         .toolbar {
             ToolbarItem(placement: .cancellationAction) {
                 Button(model.phase == .idle ? "Cancel" : "Done") {
@@ -140,7 +140,7 @@ struct CaptureView: View {
                     }
                 )
             }
-            .presentationBackground(AppPalette.paper)
+            .presentationBackground(FondColor.canvas)
         }
         .task { reloadRecipes() }
         .onChange(of: photoItem) { _, newItem in
@@ -163,21 +163,21 @@ struct CaptureView: View {
 
     private var captureMenu: some View {
         ZStack {
-            AppPalette.paper.ignoresSafeArea()
+            FondColor.canvas.ignoresSafeArea()
             ScrollView {
                 VStack(alignment: .leading, spacing: 28) {
                     if !isDescriptionFocused {
                         Text(captureChapter)
                             .font(.caption.weight(.semibold))
                             .tracking(1.4)
-                            .foregroundStyle(AppPalette.moss)
+                            .foregroundStyle(FondColor.State.optimal)
 
                         VStack(alignment: .leading, spacing: 12) {
                             Text(captureTitle)
-                                .editorialTitle()
+                                .fondType(FondTypography.title()).foregroundStyle(FondColor.textPrimary)
                                 .accessibilityAddTraits(.isHeader)
                             Text(captureSubtitle)
-                                .editorialBody()
+                                .fondType(FondTypography.body()).foregroundStyle(FondColor.textBodyWarm)
                         }
                     }
 
@@ -196,7 +196,7 @@ struct CaptureView: View {
                     if let message = captureError ?? model.errorMessage {
                         Text(message)
                             .font(.footnote)
-                            .foregroundStyle(AppPalette.error)
+                            .foregroundStyle(FondColor.State.needsCare)
                             .accessibilityLabel("Error: \(message)")
                     }
 
@@ -210,7 +210,7 @@ struct CaptureView: View {
                             Label("Scan a product barcode", systemImage: "barcode.viewfinder")
                         }
                         .buttonStyle(.bordered)
-                        .tint(AppPalette.moss)
+                        .tint(FondColor.State.optimal)
                         .accessibilityHint("Scans a package barcode or lets you enter its digits")
                         .accessibilityIdentifier("capture-scan-barcode")
                         Button("Enter manually") {
@@ -218,7 +218,7 @@ struct CaptureView: View {
                             openManual()
                         }
                         .buttonStyle(.bordered)
-                        .tint(AppPalette.ink)
+                        .tint(FondColor.textPrimary)
                         .accessibilityIdentifier("capture-enter-manually")
                     }
 
@@ -235,13 +235,13 @@ struct CaptureView: View {
                                                 .font(.body.weight(.semibold))
                                             Text("\(recipe.items.count) item\(recipe.items.count == 1 ? "" : "s")")
                                                 .font(.caption)
-                                                .foregroundStyle(AppPalette.secondaryInk)
+                                                .foregroundStyle(FondColor.textSecondary)
                                         }
                                         Spacer()
                                         Text("\(recipe.items.reduce(0) { $0 + $1.calories }.formatted(.number.precision(.fractionLength(0)))) kcal")
                                             .font(.body.monospacedDigit().weight(.medium))
                                     }
-                                    .foregroundStyle(AppPalette.ink)
+                                    .foregroundStyle(FondColor.textPrimary)
                                     .frame(maxWidth: .infinity, alignment: .leading)
                                     .contentShape(Rectangle())
                                 }
@@ -249,7 +249,7 @@ struct CaptureView: View {
                                 .padding(.vertical, 8)
                                 .accessibilityLabel("Use \(recipe.name)")
                                 .accessibilityIdentifier("use-recipe-\(recipe.id.uuidString)")
-                                Divider().foregroundStyle(AppPalette.rule)
+                                Divider().foregroundStyle(FondColor.border)
                             }
                         }
                     }
@@ -268,13 +268,13 @@ struct CaptureView: View {
                         captureActions
                     }
                 }
-                .padding(.horizontal, FondTheme.Spacing.page)
+                .padding(.horizontal, FondMetrics.Space.gutter)
                 .padding(.top, 12)
                 .padding(.bottom, 10)
-                .background(AppPalette.paper)
+                .background(FondColor.canvas)
                 .overlay(alignment: .top) {
                     Rectangle()
-                        .fill(AppPalette.rule)
+                        .fill(FondColor.border)
                         .frame(height: 1)
                         .allowsHitTesting(false)
                 }
@@ -329,7 +329,7 @@ struct CaptureView: View {
             captureModeButton(.nutritionLabel, title: "Label", symbol: "doc.text.viewfinder")
         }
         .padding(4)
-        .background(AppPalette.rule.opacity(0.45))
+        .background(FondColor.border.opacity(0.45))
         .clipShape(RoundedRectangle(cornerRadius: 12))
     }
 
@@ -349,12 +349,12 @@ struct CaptureView: View {
                             Text(occasion.rawValue)
                                 .font(.callout.weight(.semibold))
                                 .frame(maxWidth: .infinity, minHeight: 40)
-                                .foregroundStyle(isSelected ? Color.white : AppPalette.ink)
-                                .background(isSelected ? AppPalette.moss : AppPalette.paper)
+                                .foregroundStyle(isSelected ? Color.white : FondColor.textPrimary)
+                                .background(isSelected ? FondColor.State.optimal : FondColor.canvas)
                                 .clipShape(RoundedRectangle(cornerRadius: 9))
                                 .overlay {
                                     RoundedRectangle(cornerRadius: 9)
-                                        .stroke(AppPalette.rule, lineWidth: isSelected ? 0 : 1)
+                                        .stroke(FondColor.border, lineWidth: isSelected ? 0 : 1)
                                 }
                         }
                         .buttonStyle(.plain)
@@ -376,7 +376,7 @@ struct CaptureView: View {
                     Spacer()
                     Text(isRequired ? "Required" : "Optional")
                         .font(.caption)
-                        .foregroundStyle(AppPalette.secondaryInk)
+                        .foregroundStyle(FondColor.textSecondary)
                 }
                 TextField(
                     isRequired
@@ -388,11 +388,11 @@ struct CaptureView: View {
                 .lineLimit(3...6)
                 .focused($isDescriptionFocused)
                 .padding(12)
-                .background(AppPalette.paper)
+                .background(FondColor.canvas)
                 .clipShape(RoundedRectangle(cornerRadius: 10))
                 .overlay {
                     RoundedRectangle(cornerRadius: 10)
-                        .stroke(AppPalette.rule, lineWidth: 1)
+                        .stroke(FondColor.border, lineWidth: 1)
                 }
                 .accessibilityIdentifier("capture-meal-description")
                 .accessibilityLabel(
@@ -501,7 +501,7 @@ struct CaptureView: View {
                 .frame(maxWidth: .infinity, minHeight: 44)
         }
         .buttonStyle(.bordered)
-        .tint(AppPalette.moss)
+        .tint(FondColor.State.optimal)
         .accessibilityIdentifier("capture-library")
     }
 
@@ -523,8 +523,8 @@ struct CaptureView: View {
                     .font(.caption.weight(.semibold))
             }
             .frame(maxWidth: .infinity, minHeight: 48)
-            .foregroundStyle(isSelected ? Color.white : AppPalette.ink)
-            .background(isSelected ? AppPalette.moss : AppPalette.paper)
+            .foregroundStyle(isSelected ? Color.white : FondColor.textPrimary)
+            .background(isSelected ? FondColor.State.optimal : FondColor.canvas)
             .clipShape(RoundedRectangle(cornerRadius: 9))
         }
         .buttonStyle(.plain)
@@ -555,14 +555,14 @@ struct CaptureView: View {
                         : "rectangle.dashed"
                 )
                 .font(.title2)
-                .foregroundStyle(AppPalette.terracotta)
+                .foregroundStyle(FondColor.brass)
                 .frame(width: 32)
                 Text(
                     inputMode == .mealPhoto
                         ? "Keep the whole plate or bowl in view. Include drinks, sauces, and sides when they belong to the meal."
                         : "Hold the camera square to the complete Nutrition Facts panel. Keep serving size and macros sharp."
                 )
-                .editorialBody()
+                .fondType(FondTypography.body()).foregroundStyle(FondColor.textBodyWarm)
             }
         }
         .accessibilityElement(children: .combine)
@@ -584,7 +584,7 @@ struct CaptureView: View {
     }
 
     private var retryView: some View {
-        EditorialScaffold(
+        FondScaffold(
             chapter: model.isConfigurationUnavailable
                 ? "SAVED · ANALYSIS UNAVAILABLE"
                 : (model.isOffline ? "SAVED · OFFLINE" : "SAVED · RETRY NEEDED")
@@ -594,13 +594,13 @@ struct CaptureView: View {
                       ? "wrench.and.screwdriver"
                       : (model.isOffline ? "wifi.slash" : "arrow.clockwise.circle"))
                     .font(.largeTitle)
-                    .foregroundStyle(AppPalette.terracotta)
+                    .foregroundStyle(FondColor.brass)
                     .accessibilityHidden(true)
                 Text(retryTitle)
-                    .editorialTitle()
+                    .fondType(FondTypography.title()).foregroundStyle(FondColor.textPrimary)
                     .accessibilityAddTraits(.isHeader)
                 Text(model.errorMessage ?? "The local draft remains available for another attempt.")
-                    .editorialBody()
+                    .fondType(FondTypography.body()).foregroundStyle(FondColor.textBodyWarm)
             }
         } action: {
             if model.isConfigurationUnavailable {
@@ -627,15 +627,15 @@ struct CaptureView: View {
         body: String,
         symbol: String
     ) -> some View {
-        EditorialScaffold(chapter: chapter) {
+        FondScaffold(chapter: chapter) {
             VStack(alignment: .leading, spacing: 14) {
                 ProgressView()
-                    .tint(AppPalette.terracotta)
+                    .tint(FondColor.brass)
                     .accessibilityLabel("Analyzing saved meal")
                 Text(title)
-                    .editorialTitle()
+                    .fondType(FondTypography.title()).foregroundStyle(FondColor.textPrimary)
                     .accessibilityAddTraits(.isHeader)
-                Text(body).editorialBody()
+                Text(body).fondType(FondTypography.body()).foregroundStyle(FondColor.textBodyWarm)
             }
         } action: {
             Color.clear.frame(height: 1)
@@ -701,6 +701,6 @@ struct CaptureView: View {
         Text(text)
             .font(.caption.weight(.semibold))
             .tracking(1.15)
-            .foregroundStyle(AppPalette.moss)
+            .foregroundStyle(FondColor.State.optimal)
     }
 }

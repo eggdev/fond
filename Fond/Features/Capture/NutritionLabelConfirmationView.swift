@@ -12,13 +12,13 @@ struct NutritionLabelConfirmationView: View {
     @FocusState private var servingsFocused: Bool
 
     var body: some View {
-        EditorialScaffold(chapter: model.phase == .confirmed ? "SAVED · NUTRITION LABEL" : "REVIEW · NUTRITION LABEL") {
+        FondScaffold(chapter: model.phase == .confirmed ? "SAVED · NUTRITION LABEL" : "REVIEW · NUTRITION LABEL") {
             VStack(alignment: .leading, spacing: 12) {
                 Text(model.phase == .confirmed ? "The label is counted." : "Count what you ate.")
-                    .editorialTitle()
+                    .fondType(FondTypography.title()).foregroundStyle(FondColor.textPrimary)
                     .accessibilityAddTraits(.isHeader)
                 Text("Fond reads the printed values once. You choose consumed servings; all multiplication happens locally on this device.")
-                    .editorialBody()
+                    .fondType(FondTypography.body()).foregroundStyle(FondColor.textBodyWarm)
             }
 
             if let label = model.nutritionLabel {
@@ -36,7 +36,7 @@ struct NutritionLabelConfirmationView: View {
                     }
                     HStack {
                         Text("Field confidence")
-                            .foregroundStyle(AppPalette.ink)
+                            .foregroundStyle(FondColor.textPrimary)
                         Spacer()
                         ConfidenceBadge(confidence: label.confidence)
                     }
@@ -48,19 +48,19 @@ struct NutritionLabelConfirmationView: View {
                     sectionLabel("CONSUMED SERVINGS")
                     TextField("Consumed servings", text: $servingsText)
                         .font(.system(.title, design: .serif, weight: .semibold).monospacedDigit())
-                        .foregroundStyle(AppPalette.ink)
+                        .foregroundStyle(FondColor.textPrimary)
                         .keyboardType(.decimalPad)
                         .focused($servingsFocused)
                         .padding(.vertical, 10)
                         .overlay(alignment: .bottom) {
-                            Rectangle().fill(AppPalette.rule).frame(height: 1)
+                            Rectangle().fill(FondColor.border).frame(height: 1)
                         }
                         .disabled(model.phase == .confirmed)
                         .accessibilityIdentifier("label-consumed-servings")
                     if model.phase != .confirmed {
                         Button("Update servings") { updateServings() }
                             .buttonStyle(.bordered)
-                            .tint(AppPalette.moss)
+                            .tint(FondColor.State.optimal)
                             .accessibilityIdentifier("label-update-servings")
                     }
                 }
@@ -70,7 +70,7 @@ struct NutritionLabelConfirmationView: View {
                         sectionLabel("LOCAL TOTAL")
                         Text("\(totals.calories.formatted(.number.precision(.fractionLength(0...1)))) kcal")
                             .font(.system(.largeTitle, design: .serif, weight: .semibold).monospacedDigit())
-                            .foregroundStyle(AppPalette.ink)
+                            .foregroundStyle(FondColor.textPrimary)
                             .accessibilityIdentifier("label-total-calories")
                         ViewThatFits(in: .horizontal) {
                             HStack(spacing: 22) {
@@ -94,22 +94,22 @@ struct NutritionLabelConfirmationView: View {
                 VStack(alignment: .leading, spacing: 12) {
                     sectionLabel("REUSE THIS LABEL")
                     TextField("Recipe name", text: $recipeName, prompt: Text("e.g. Yogurt cup"))
-                        .foregroundStyle(AppPalette.ink)
+                        .foregroundStyle(FondColor.textPrimary)
                         .padding(.vertical, 10)
                         .overlay(alignment: .bottom) {
-                            Rectangle().fill(AppPalette.rule).frame(height: 1)
+                            Rectangle().fill(FondColor.border).frame(height: 1)
                         }
                         .accessibilityIdentifier("recipe-name")
                     Button("Save as recipe") {
                         Task { await saveRecipe() }
                     }
                     .buttonStyle(.borderedProminent)
-                    .tint(AppPalette.moss)
+                    .tint(FondColor.State.optimal)
                     .disabled(recipeName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
                     .accessibilityIdentifier("save-as-recipe")
                     if let savedRecipeName {
                         Label("Saved \(savedRecipeName)", systemImage: "checkmark.circle.fill")
-                            .foregroundStyle(AppPalette.moss)
+                            .foregroundStyle(FondColor.State.optimal)
                             .accessibilityIdentifier("recipe-saved")
                     }
                 }
@@ -118,7 +118,7 @@ struct NutritionLabelConfirmationView: View {
             if let errorMessage {
                 Text(errorMessage)
                     .font(.footnote)
-                    .foregroundStyle(AppPalette.error)
+                    .foregroundStyle(FondColor.State.needsCare)
                     .accessibilityLabel("Error: \(errorMessage)")
                     .accessibilityIdentifier("label-servings-error")
             }
@@ -141,11 +141,11 @@ struct NutritionLabelConfirmationView: View {
 
     private func metric(_ label: String, _ value: String) -> some View {
         HStack(alignment: .firstTextBaseline) {
-            Text(label).foregroundStyle(AppPalette.secondaryInk)
+            Text(label).foregroundStyle(FondColor.textSecondary)
             Spacer()
             Text(value)
                 .font(.body.monospacedDigit().weight(.semibold))
-                .foregroundStyle(AppPalette.ink)
+                .foregroundStyle(FondColor.textPrimary)
         }
         .accessibilityElement(children: .combine)
     }
@@ -154,10 +154,10 @@ struct NutritionLabelConfirmationView: View {
         VStack(alignment: .leading, spacing: 2) {
             Text(label.uppercased())
                 .font(.caption2.weight(.semibold))
-                .foregroundStyle(AppPalette.secondaryInk)
+                .foregroundStyle(FondColor.textSecondary)
             Text(value.map { "\($0.formatted(.number.precision(.fractionLength(0...1)))) g" } ?? "Not read")
                 .font(.callout.monospacedDigit().weight(.medium))
-                .foregroundStyle(AppPalette.ink)
+                .foregroundStyle(FondColor.textPrimary)
         }
         .accessibilityElement(children: .combine)
     }
@@ -166,7 +166,7 @@ struct NutritionLabelConfirmationView: View {
         Text(text)
             .font(.caption.weight(.semibold))
             .tracking(1.15)
-            .foregroundStyle(AppPalette.moss)
+            .foregroundStyle(FondColor.State.optimal)
     }
 
 

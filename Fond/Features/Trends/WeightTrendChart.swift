@@ -11,7 +11,7 @@ struct WeightTrendChart: View {
                 x: .value("Day", point.dayIndex),
                 y: .value("Smoothed weight", point.pounds)
             )
-            .foregroundStyle(AppPalette.terracotta)
+            .foregroundStyle(FondColor.brass)
             .lineStyle(StrokeStyle(lineWidth: 3, lineCap: .round, lineJoin: .round))
             .interpolationMethod(.linear)
             .accessibilityLabel(point.localDay)
@@ -23,18 +23,18 @@ struct WeightTrendChart: View {
                     y: .value("Smoothed weight", point.pounds)
                 )
                 .symbolSize(64)
-                .foregroundStyle(AppPalette.terracotta)
+                .foregroundStyle(FondColor.brass)
             }
         }
         .chartYAxis {
             AxisMarks(position: .leading) { value in
                 AxisGridLine(stroke: StrokeStyle(lineWidth: 0.5))
-                    .foregroundStyle(AppPalette.rule)
+                    .foregroundStyle(FondColor.border)
                 AxisValueLabel {
                     if let pounds = value.as(Double.self) {
                         Text(pounds, format: .number.precision(.fractionLength(0)))
                             .font(.caption2.monospacedDigit())
-                            .foregroundStyle(AppPalette.secondaryInk)
+                            .foregroundStyle(FondColor.textSecondary)
                     }
                 }
             }
@@ -42,7 +42,7 @@ struct WeightTrendChart: View {
         .chartXAxis {
             AxisMarks(values: .automatic(desiredCount: 3)) { value in
                 AxisGridLine().foregroundStyle(.clear)
-                AxisTick().foregroundStyle(AppPalette.rule)
+                AxisTick().foregroundStyle(FondColor.border)
                 AxisValueLabel {
                     if let dayIndex = value.as(Int.self),
                        let point = points.min(by: {
@@ -50,7 +50,7 @@ struct WeightTrendChart: View {
                        }) {
                         Text(Self.shortDate(point.localDay))
                             .font(.caption2)
-                            .foregroundStyle(AppPalette.secondaryInk)
+                            .foregroundStyle(FondColor.textSecondary)
                     }
                 }
             }
@@ -58,8 +58,8 @@ struct WeightTrendChart: View {
         .chartYScale(domain: yDomain)
         .chartPlotStyle { plot in
             plot
-                .background(AppPalette.paper)
-                .border(AppPalette.rule.opacity(0.7), width: 0.5)
+                .background(FondColor.canvas)
+                .border(FondColor.border.opacity(0.7), width: 0.5)
         }
         .frame(minHeight: 210, idealHeight: 230)
         .accessibilityRepresentation {

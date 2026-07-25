@@ -14,7 +14,7 @@ final class DeterministicJourneyUITests: XCTestCase {
             "2,800 kcal − 500 kcal + 0 kcal = 2,300 kcal today"
         ].waitForExistence(timeout: 3))
 
-        app.buttons["Log a meal"].tap()
+        openQuickAdd(in: app)
         XCTAssertTrue(app.staticTexts["Log what you know."].waitForExistence(timeout: 3))
         let manualName = app.textFields["manual-meal-name"]
         manualName.tap()
@@ -62,8 +62,8 @@ final class DeterministicJourneyUITests: XCTestCase {
         app.buttons["Done"].tap()
         XCTAssertTrue(app.staticTexts["510 kcal"].waitForExistence(timeout: 4))
 
-        app.buttons["open-settings"].tap()
-        XCTAssertTrue(app.staticTexts["Keep Fond yours."].waitForExistence(timeout: 4))
+        openPreferences(in: app)
+        XCTAssertTrue(app.staticTexts["Preferences"].waitForExistence(timeout: 4))
         let exportJSON = app.buttons["settings-export-json"]
         scrollToHittable(exportJSON, in: app)
         exportJSON.tap()
@@ -87,7 +87,7 @@ final class DeterministicJourneyUITests: XCTestCase {
         app.terminate()
         app = launchKeepingState(arguments: ["-ui-health-denied"])
         XCTAssertTrue(app.staticTexts["Your health stays yours."].waitForExistence(timeout: 4))
-        XCTAssertFalse(app.staticTexts["Eat for the day you’re in."].exists)
+        XCTAssertFalse(app.descendants(matching: .any)["today-target"].exists)
     }
 
     func testDescribedMealCanBeEstimatedWithoutPhoto() {
@@ -138,7 +138,7 @@ final class DeterministicJourneyUITests: XCTestCase {
             "-ui-live-health"
         ])
 
-        XCTAssertTrue(app.staticTexts["2,350 kcal"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["Target 2,350"].waitForExistence(timeout: 5))
         app.buttons["today-target-explanation"].tap()
         XCTAssertTrue(app.staticTexts[
             "2,500 kcal − 300 kcal + 150 kcal = 2,350 kcal today"
@@ -177,7 +177,7 @@ final class DeterministicJourneyUITests: XCTestCase {
             "today-guidance-expectMoreHunger"
         ].waitForExistence(timeout: 4))
         XCTAssertTrue(app.staticTexts["Sleep was shorter than your recent baseline."].exists)
-        XCTAssertTrue(app.staticTexts["2,200 kcal"].exists)
+        XCTAssertTrue(app.staticTexts["Target 2,200"].exists)
         app.buttons["today-target-explanation"].tap()
         XCTAssertTrue(app.staticTexts[
             "2,500 kcal − 300 kcal + 0 kcal = 2,200 kcal today"
@@ -226,15 +226,38 @@ final class DeterministicJourneyUITests: XCTestCase {
         app.buttons["Choose this pace"].tap()
         XCTAssertTrue(app.staticTexts["A steady pace"].waitForExistence(timeout: 3))
         app.buttons["Start with this target"].tap()
-        XCTAssertTrue(app.staticTexts["Today"].waitForExistence(timeout: 3))
+        XCTAssertTrue(app.descendants(matching: .any)["today-target"].waitForExistence(timeout: 6))
     }
 
+    /// Capture now lives behind the log pill rather than a Today toolbar button.
     private func openPhotoCapture(in app: XCUIApplication) {
+        let pill = app.descendants(matching: .any)["log-pill"].firstMatch
+        XCTAssertTrue(pill.waitForExistence(timeout: 6))
+        pill.tap()
         XCTAssertTrue(app.buttons["Analyze a meal"].waitForExistence(timeout: 4))
         app.buttons["Analyze a meal"].tap()
-        XCTAssertTrue(app.staticTexts["Show the whole meal."].waitForExistence(timeout: 3))
+        XCTAssertTrue(app.staticTexts["Show the whole meal."].waitForExistence(timeout: 5))
         XCTAssertTrue(app.textFields["capture-meal-description"].exists)
         XCTAssertTrue(app.buttons["capture-camera"].isHittable)
+    }
+
+    /// Manual entry moved behind the log pill's Quick add mode.
+    private func openQuickAdd(in app: XCUIApplication) {
+        let pill = app.descendants(matching: .any)["log-pill"].firstMatch
+        XCTAssertTrue(pill.waitForExistence(timeout: 6))
+        pill.tap()
+        let quickAdd = app.descendants(matching: .any)["log-mode-quick-add"].firstMatch
+        XCTAssertTrue(quickAdd.waitForExistence(timeout: 4))
+        quickAdd.tap()
+    }
+
+    /// The Settings gear is gone; its content lives under Library › Preferences.
+    private func openPreferences(in app: XCUIApplication) {
+        app.tabBars.buttons["Library"].tap()
+        let preferences = app.descendants(matching: .any)["library-preferences"].firstMatch
+        XCTAssertTrue(preferences.waitForExistence(timeout: 5))
+        preferences.tap()
+        XCTAssertTrue(app.descendants(matching: .any)["settings-export-json"].waitForExistence(timeout: 5))
     }
 
     private func scrollToHittable(

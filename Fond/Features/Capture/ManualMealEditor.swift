@@ -17,37 +17,37 @@ struct ManualMealEditor: View {
 
     var body: some View {
         ZStack {
-            AppPalette.paper.ignoresSafeArea()
-            EditorialScaffold(chapter: model.isEditing ? "EDIT · MANUAL MEAL" : "CAPTURE · MANUAL MEAL") {
+            FondColor.canvas.ignoresSafeArea()
+            FondScaffold(chapter: model.isEditing ? "EDIT · MANUAL MEAL" : "CAPTURE · MANUAL MEAL") {
                 VStack(alignment: .leading, spacing: 12) {
                     Text(model.isEditing ? "Make the meal more accurate." : "Log what you know.")
-                        .editorialTitle()
+                        .fondType(FondTypography.title()).foregroundStyle(FondColor.textPrimary)
                         .accessibilityAddTraits(.isHeader)
                     Text(
                         "A useful estimate beats a missing meal. You can edit this later without adding a second copy."
                     )
-                        .editorialBody()
+                        .fondType(FondTypography.body()).foregroundStyle(FondColor.textBodyWarm)
                 }
 
                 VStack(alignment: .leading, spacing: 10) {
                     Text("MEAL NAME")
                         .font(.caption.weight(.semibold))
                         .tracking(1.15)
-                        .foregroundStyle(AppPalette.moss)
+                        .foregroundStyle(FondColor.State.optimal)
                     TextField(
                         "Meal name",
                         text: $model.mealName,
-                        prompt: Text("e.g. Dinner").foregroundStyle(AppPalette.secondaryInk)
+                        prompt: Text("e.g. Dinner").foregroundStyle(FondColor.textSecondary)
                     )
                         .font(.title3.weight(.medium))
-                        .foregroundStyle(AppPalette.ink)
+                        .foregroundStyle(FondColor.textPrimary)
                         .textInputAutocapitalization(.sentences)
                         .submitLabel(.next)
                         .focused($focusedField, equals: .name)
                         .onSubmit { focusedField = .calories }
                         .padding(.vertical, 12)
                         .overlay(alignment: .bottom) {
-                            Rectangle().fill(AppPalette.rule).frame(height: 1)
+                            Rectangle().fill(FondColor.border).frame(height: 1)
                         }
                         .accessibilityIdentifier("manual-meal-name")
                 }
@@ -56,26 +56,26 @@ struct ManualMealEditor: View {
                     Text("CALORIES")
                         .font(.caption.weight(.semibold))
                         .tracking(1.15)
-                        .foregroundStyle(AppPalette.moss)
+                        .foregroundStyle(FondColor.State.optimal)
                     HStack(alignment: .firstTextBaseline, spacing: 10) {
                         TextField(
                             "Calories",
                             text: $model.caloriesText,
-                            prompt: Text("0").foregroundStyle(AppPalette.secondaryInk)
+                            prompt: Text("0").foregroundStyle(FondColor.textSecondary)
                         )
                             .font(.system(.largeTitle, design: .serif, weight: .semibold))
-                            .foregroundStyle(AppPalette.ink)
+                            .foregroundStyle(FondColor.textPrimary)
                             .keyboardType(.decimalPad)
                             .focused($focusedField, equals: .calories)
                             .accessibilityLabel("Calories")
                             .accessibilityIdentifier("manual-meal-calories")
                         Text("kcal")
                             .font(.title3)
-                            .foregroundStyle(AppPalette.secondaryInk)
+                            .foregroundStyle(FondColor.textSecondary)
                     }
                     .padding(.vertical, 12)
                     .overlay(alignment: .bottom) {
-                        Rectangle().fill(AppPalette.rule).frame(height: 1)
+                        Rectangle().fill(FondColor.border).frame(height: 1)
                     }
                 }
 
@@ -83,7 +83,7 @@ struct ManualMealEditor: View {
                     Text("MACROS · OPTIONAL")
                         .font(.caption.weight(.semibold))
                         .tracking(1.15)
-                        .foregroundStyle(AppPalette.moss)
+                        .foregroundStyle(FondColor.State.optimal)
                     ViewThatFits(in: .horizontal) {
                         HStack(spacing: 14) {
                             macroField("Protein", text: $model.proteinText, field: .protein)
@@ -98,13 +98,13 @@ struct ManualMealEditor: View {
                     }
                     Text("Leave a value blank when it is unknown. Fond will not treat missing macros as zero.")
                         .font(.footnote)
-                        .foregroundStyle(AppPalette.secondaryInk)
+                        .foregroundStyle(FondColor.textSecondary)
                 }
 
                 if let errorMessage = model.errorMessage {
                     Text(errorMessage)
                         .font(.footnote)
-                        .foregroundStyle(AppPalette.error)
+                        .foregroundStyle(FondColor.State.needsCare)
                         .accessibilityLabel("Error: \(errorMessage)")
                 }
             } action: {
@@ -118,7 +118,7 @@ struct ManualMealEditor: View {
         }
         .navigationTitle(model.isEditing ? "Edit meal" : "Manual meal")
         .navigationBarTitleDisplayMode(.inline)
-        .toolbarBackground(AppPalette.paper, for: .navigationBar)
+        .toolbarBackground(FondColor.canvas, for: .navigationBar)
         .toolbar {
             ToolbarItem(placement: .cancellationAction) {
                 Button("Cancel") { dismiss() }
@@ -138,7 +138,7 @@ struct ManualMealEditor: View {
         VStack(alignment: .leading, spacing: 4) {
             Text(label.uppercased())
                 .font(.caption2.weight(.semibold))
-                .foregroundStyle(AppPalette.secondaryInk)
+                .foregroundStyle(FondColor.textSecondary)
             HStack(alignment: .firstTextBaseline, spacing: 5) {
                 TextField("0", text: text)
                     .keyboardType(.decimalPad)
@@ -146,7 +146,7 @@ struct ManualMealEditor: View {
                     .font(.body.monospacedDigit().weight(.semibold))
                     .accessibilityIdentifier("manual-meal-\(label.lowercased())")
                 Text("g")
-                    .foregroundStyle(AppPalette.secondaryInk)
+                    .foregroundStyle(FondColor.textSecondary)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)

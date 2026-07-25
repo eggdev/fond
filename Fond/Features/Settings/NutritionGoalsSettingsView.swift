@@ -36,13 +36,13 @@ struct NutritionGoalsSettingsView: View {
 
     var body: some View {
         ZStack {
-            AppPalette.paper.ignoresSafeArea()
-            EditorialScaffold(chapter: "GOALS · WEIGHT & PROTEIN") {
+            FondColor.canvas.ignoresSafeArea()
+            FondScaffold(chapter: "GOALS · WEIGHT & PROTEIN") {
                 VStack(alignment: .leading, spacing: 12) {
                     Text("Define the range, not one brittle number.")
-                        .editorialTitle()
+                        .fondType(FondTypography.title()).foregroundStyle(FondColor.textPrimary)
                     Text("Fond centers protein on your preferred target weight. Body composition adds context without moving your goal for you.")
-                        .editorialBody()
+                        .fondType(FondTypography.body()).foregroundStyle(FondColor.textBodyWarm)
                 }
 
                 VStack(spacing: 12) {
@@ -52,7 +52,7 @@ struct NutritionGoalsSettingsView: View {
                 }
 
                 Toggle("Use a manual protein range", isOn: $usesManualProteinTarget)
-                    .tint(AppPalette.terracotta)
+                    .tint(FondColor.brass)
                     .accessibilityIdentifier("manual-protein-target-toggle")
 
                 if usesManualProteinTarget {
@@ -62,13 +62,13 @@ struct NutritionGoalsSettingsView: View {
                         numberField("MAXIMUM PROTEIN", value: $maximumProtein, unit: "g")
                     }
                 } else {
-                    MetricRow(label: "Suggested protein", value: suggestedProteinDescription)
+                    StatRow(label: "Suggested protein", value: suggestedProteinDescription)
                 }
 
                 if let errorMessage {
                     Text(errorMessage)
                         .font(.footnote)
-                        .foregroundStyle(AppPalette.error)
+                        .foregroundStyle(FondColor.State.needsCare)
                         .accessibilityLabel("Error: \(errorMessage)")
                 }
             } action: {
@@ -140,7 +140,7 @@ struct NutritionGoalsSettingsView: View {
             Text(label)
                 .font(.caption.weight(.semibold))
                 .tracking(1.05)
-                .foregroundStyle(AppPalette.moss)
+                .foregroundStyle(FondColor.State.optimal)
             Spacer(minLength: 12)
             TextField("0", value: value, format: .number.precision(.fractionLength(0...1)))
                 .keyboardType(.decimalPad)
@@ -148,11 +148,11 @@ struct NutritionGoalsSettingsView: View {
                 .font(.body.monospacedDigit().weight(.semibold))
                 .frame(maxWidth: 110)
             Text(unit)
-                .foregroundStyle(AppPalette.secondaryInk)
+                .foregroundStyle(FondColor.textSecondary)
         }
         .padding(.vertical, 10)
         .overlay(alignment: .bottom) {
-            Rectangle().fill(AppPalette.rule).frame(height: 1)
+            Rectangle().fill(FondColor.border).frame(height: 1)
         }
     }
 }

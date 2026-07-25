@@ -7,22 +7,22 @@ struct BarcodeConfirmationView: View {
 
     var body: some View {
         ZStack {
-            AppPalette.paper.ignoresSafeArea()
+            FondColor.canvas.ignoresSafeArea()
             ScrollView {
                 VStack(alignment: .leading, spacing: 24) {
                     Text("BARCODE · REVIEW")
                         .font(.caption.weight(.semibold))
                         .tracking(1.4)
-                        .foregroundStyle(AppPalette.moss)
+                        .foregroundStyle(FondColor.State.optimal)
 
                     VStack(alignment: .leading, spacing: 8) {
                         Text("Confirm the catalog match.")
-                            .editorialTitle()
+                            .fondType(FondTypography.title()).foregroundStyle(FondColor.textPrimary)
                             .accessibilityAddTraits(.isHeader)
                         if let barcode = model.barcode {
                             Text("Barcode \(barcode.rawValue)")
                                 .font(.callout.monospacedDigit())
-                                .foregroundStyle(AppPalette.secondaryInk)
+                                .foregroundStyle(FondColor.textSecondary)
                         }
                     }
 
@@ -30,7 +30,7 @@ struct BarcodeConfirmationView: View {
                         candidatePicker
                         Text("Catalogs returned different exact matches. Fond never averages them. Choose the record that matches the package in hand.")
                             .font(.footnote)
-                            .foregroundStyle(AppPalette.secondaryInk)
+                            .foregroundStyle(FondColor.textSecondary)
                             .fixedSize(horizontal: false, vertical: true)
                             .accessibilityIdentifier("barcode-provider-conflict")
                     }
@@ -44,7 +44,7 @@ struct BarcodeConfirmationView: View {
                     if let message = model.errorMessage {
                         Label(message, systemImage: "exclamationmark.triangle")
                             .font(.footnote)
-                            .foregroundStyle(AppPalette.error)
+                            .foregroundStyle(FondColor.State.needsCare)
                             .accessibilityLabel("Error: \(message)")
                     }
                 }
@@ -66,16 +66,16 @@ struct BarcodeConfirmationView: View {
 
                     Button("Cancel", action: cancel)
                         .buttonStyle(.bordered)
-                        .tint(AppPalette.ink)
+                        .tint(FondColor.textPrimary)
                         .accessibilityHint("Closes barcode review without saving")
                         .accessibilityIdentifier("barcode-confirm-cancel")
                 }
                 .padding(.horizontal, 24)
                 .padding(.top, 12)
                 .padding(.bottom, 10)
-                .background(AppPalette.paper)
+                .background(FondColor.canvas)
                 .overlay(alignment: .top) {
-                    Rectangle().fill(AppPalette.rule).frame(height: 1)
+                    Rectangle().fill(FondColor.border).frame(height: 1)
                 }
             }
         }
@@ -93,13 +93,13 @@ struct BarcodeConfirmationView: View {
                             Text(candidate.name).font(.body.weight(.semibold))
                             Text(candidate.provider.displayName)
                                 .font(.caption)
-                                .foregroundStyle(AppPalette.secondaryInk)
+                                .foregroundStyle(FondColor.textSecondary)
                         }
                         Spacer()
                         Image(systemName: model.selectedCandidateIndex == index
                               ? "checkmark.circle.fill"
                               : "circle")
-                            .foregroundStyle(AppPalette.moss)
+                            .foregroundStyle(FondColor.State.optimal)
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .contentShape(Rectangle())
@@ -117,11 +117,11 @@ struct BarcodeConfirmationView: View {
                 .font(.title3.weight(.semibold))
                 .lineLimit(1...3)
                 .padding(12)
-                .background(AppPalette.paper)
+                .background(FondColor.canvas)
                 .clipShape(RoundedRectangle(cornerRadius: 10))
                 .overlay {
                     RoundedRectangle(cornerRadius: 10)
-                        .stroke(AppPalette.rule, lineWidth: 1)
+                        .stroke(FondColor.border, lineWidth: 1)
                 }
                 .accessibilityLabel("Food name")
                 .accessibilityIdentifier("barcode-food-name")
@@ -159,11 +159,11 @@ struct BarcodeConfirmationView: View {
             .keyboardType(.decimalPad)
             .font(.title2.monospacedDigit().weight(.semibold))
             .padding(12)
-            .background(AppPalette.paper)
+            .background(FondColor.canvas)
             .clipShape(RoundedRectangle(cornerRadius: 10))
             .overlay {
                 RoundedRectangle(cornerRadius: 10)
-                    .stroke(AppPalette.rule, lineWidth: 1)
+                    .stroke(FondColor.border, lineWidth: 1)
             }
             .accessibilityLabel("Serving quantity")
             .accessibilityHint("Changes calories and macros proportionally")
@@ -173,20 +173,20 @@ struct BarcodeConfirmationView: View {
                 if let mass = totals.consumedMassGrams {
                     Text("\(mass.formatted(.number.precision(.fractionLength(0...2)))) g total")
                         .font(.footnote)
-                        .foregroundStyle(AppPalette.secondaryInk)
+                        .foregroundStyle(FondColor.textSecondary)
                 } else if let volume = totals.consumedVolumeMilliliters {
                     Text("\(volume.formatted(.number.precision(.fractionLength(0...2)))) ml total")
                         .font(.footnote)
-                        .foregroundStyle(AppPalette.secondaryInk)
+                        .foregroundStyle(FondColor.textSecondary)
                 } else {
                     Text("\(model.servingQuantity.formatted()) serving quantity")
                         .font(.footnote)
-                        .foregroundStyle(AppPalette.secondaryInk)
+                        .foregroundStyle(FondColor.textSecondary)
                 }
             } else {
                 Text("Enter a quantity greater than zero and no more than 100.")
                     .font(.footnote)
-                    .foregroundStyle(AppPalette.error)
+                    .foregroundStyle(FondColor.State.needsCare)
             }
         }
     }
@@ -206,7 +206,7 @@ struct BarcodeConfirmationView: View {
                         systemImage: "exclamationmark.triangle"
                     )
                     .font(.footnote)
-                    .foregroundStyle(AppPalette.terracotta)
+                    .foregroundStyle(FondColor.brass)
                     .accessibilityIdentifier("barcode-macro-reconciliation-warning")
                 }
             }
@@ -223,7 +223,7 @@ struct BarcodeConfirmationView: View {
                 Text("\(value.formatted(.number.precision(.fractionLength(0...1)))) \(unit)")
                     .monospacedDigit()
             } else {
-                Text("Not provided").foregroundStyle(AppPalette.secondaryInk)
+                Text("Not provided").foregroundStyle(FondColor.textSecondary)
             }
         }
         .font(.body)
@@ -244,6 +244,6 @@ struct BarcodeConfirmationView: View {
         Text(text)
             .font(.caption.weight(.semibold))
             .tracking(1.15)
-            .foregroundStyle(AppPalette.moss)
+            .foregroundStyle(FondColor.State.optimal)
     }
 }

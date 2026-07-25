@@ -193,6 +193,15 @@ struct PreferencesView: View {
                     ? "Deletes all Fond-owned local data"
                     : "Type DELETE exactly to enable")
                 .accessibilityIdentifier("settings-reset-delete")
+
+                // A destructive confirmation must always offer a way out that
+                // does not depend on the sheet's drag affordance.
+                Button("Cancel") {
+                    model.resetConfirmation = ""
+                    showsResetConfirmation = false
+                }
+                .outlinedActionStyle()
+                .accessibilityIdentifier("settings-reset-cancel")
             }
             .padding(FondMetrics.Space.gutter)
         }

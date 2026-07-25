@@ -102,7 +102,7 @@ final class ShellNavigationUITests: XCTestCase {
 
     // MARK: - Log pill
 
-    func testTheLogPillShowsRemainingCaloriesAndOpensTheEditor() {
+    func testTheLogPillShowsTheDaysBalanceAndOpensTheLogSheet() {
         app = launchCompletedApp()
         _ = app.descendants(matching: .any)["today-target"].waitForExistence(timeout: 8)
 
@@ -115,10 +115,22 @@ final class ShellNavigationUITests: XCTestCase {
 
         pill.tap()
         XCTAssertTrue(
-            app.textFields["manual-meal-name"].waitForExistence(timeout: 5),
-            "Tapping the pill did not open the log editor."
+            app.descendants(matching: .any)["log-sheet"].waitForExistence(timeout: 5),
+            "Tapping the pill did not open the log sheet."
         )
         capture("06-log-sheet")
+    }
+
+    /// Every way of recording a meal is reachable from the one sheet.
+    func testLogSheetOffersEveryCaptureMode() {
+        app = launchCompletedApp()
+        _ = app.descendants(matching: .any)["today-target"].waitForExistence(timeout: 8)
+        app.descendants(matching: .any)["log-pill"].firstMatch.tap()
+        _ = app.descendants(matching: .any)["log-sheet"].waitForExistence(timeout: 5)
+
+        XCTAssertTrue(app.buttons["Analyze a meal"].exists, "Photo capture is unreachable from the log sheet.")
+        XCTAssertTrue(app.descendants(matching: .any)["log-mode-scan"].exists, "Barcode scan is unreachable.")
+        XCTAssertTrue(app.descendants(matching: .any)["log-mode-quick-add"].exists, "Manual entry is unreachable.")
     }
 
     /// Logging offers to take itself back, and undoing restores the previous total.
@@ -127,6 +139,10 @@ final class ShellNavigationUITests: XCTestCase {
         _ = app.descendants(matching: .any)["today-target"].waitForExistence(timeout: 8)
 
         app.descendants(matching: .any)["log-pill"].firstMatch.tap()
+        let quickAdd = app.descendants(matching: .any)["log-mode-quick-add"].firstMatch
+        XCTAssertTrue(quickAdd.waitForExistence(timeout: 5))
+        quickAdd.tap()
+
         let name = app.textFields["manual-meal-name"]
         XCTAssertTrue(name.waitForExistence(timeout: 5))
         name.tap()

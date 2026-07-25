@@ -6,12 +6,12 @@ struct OnboardingView: View {
 
     var body: some View {
         ZStack {
-            AppPalette.paper.ignoresSafeArea()
+            FondColor.canvas.ignoresSafeArea()
             currentStep
                 .id(model.step)
                 .transition(reduceMotion ? .identity : .opacity.combined(with: .move(edge: .trailing)))
         }
-        .tint(AppPalette.terracotta)
+        .tint(FondColor.brass)
         .animation(reduceMotion ? nil : .easeOut(duration: 0.28), value: model.step)
     }
 
@@ -99,16 +99,16 @@ private struct ProfileEntryView: View {
     }
 
     var body: some View {
-        EditorialScaffold(chapter: "04 · THE BASICS") {
+        FondScaffold(chapter: "04 · THE BASICS") {
             VStack(alignment: .leading, spacing: 12) {
                 Text("Tell us enough to begin.")
-                    .editorialTitle()
+                    .fondType(FondTypography.title()).foregroundStyle(FondColor.textPrimary)
                     .accessibilityAddTraits(.isHeader)
                 Text(model.requiresFallbackProfile
                      ? "These details estimate resting energy when Health can’t provide it. You can change them later."
                      : "Apple Health gave Fond a starting profile. Check it, then choose how you’d like numbers shown.")
                     .font(.body)
-                    .foregroundStyle(AppPalette.secondaryInk)
+                    .foregroundStyle(FondColor.textSecondary)
                     .fixedSize(horizontal: false, vertical: true)
             }
 
@@ -122,7 +122,7 @@ private struct ProfileEntryView: View {
                     .frame(maxWidth: 220)
                 }
 
-                Divider().foregroundStyle(AppPalette.rule)
+                Divider().foregroundStyle(FondColor.border)
 
                 fieldRow("Date of birth") {
                     DatePicker(
@@ -134,7 +134,7 @@ private struct ProfileEntryView: View {
                     .labelsHidden()
                 }
 
-                Divider().foregroundStyle(AppPalette.rule)
+                Divider().foregroundStyle(FondColor.border)
 
                 fieldRow("Sex used in estimate") {
                     Picker("Sex used in estimate", selection: $biologicalSex) {
@@ -144,7 +144,7 @@ private struct ProfileEntryView: View {
                     .labelsHidden()
                 }
 
-                Divider().foregroundStyle(AppPalette.rule)
+                Divider().foregroundStyle(FondColor.border)
 
                 fieldRow(model.displayUnits == .metric ? "Height (cm)" : "Height (in)") {
                     TextField(
@@ -153,13 +153,13 @@ private struct ProfileEntryView: View {
                         format: .number.precision(.fractionLength(0...1))
                     )
                     .keyboardType(.decimalPad)
-                    .foregroundStyle(AppPalette.ink)
+                    .foregroundStyle(FondColor.textPrimary)
                     .multilineTextAlignment(.trailing)
                     .frame(maxWidth: dynamicTypeSize.isAccessibilitySize ? .infinity : 100, alignment: .trailing)
                     .accessibilityLabel(model.displayUnits == .metric ? "Height in centimeters" : "Height in inches")
                 }
 
-                Divider().foregroundStyle(AppPalette.rule)
+                Divider().foregroundStyle(FondColor.border)
 
                 fieldRow(model.displayUnits == .metric ? "Weight (kg)" : "Weight (lb)") {
                     TextField(
@@ -168,7 +168,7 @@ private struct ProfileEntryView: View {
                         format: .number.precision(.fractionLength(0...1))
                     )
                     .keyboardType(.decimalPad)
-                    .foregroundStyle(AppPalette.ink)
+                    .foregroundStyle(FondColor.textPrimary)
                     .multilineTextAlignment(.trailing)
                     .frame(maxWidth: dynamicTypeSize.isAccessibilitySize ? .infinity : 100, alignment: .trailing)
                     .accessibilityLabel(model.displayUnits == .metric ? "Weight in kilograms" : "Weight in pounds")
@@ -179,7 +179,7 @@ private struct ProfileEntryView: View {
             if let validationMessage {
                 Text(validationMessage)
                     .font(.footnote)
-                    .foregroundStyle(AppPalette.error)
+                    .foregroundStyle(FondColor.State.needsCare)
                     .accessibilityLabel("Error: \(validationMessage)")
             }
         } action: {
@@ -224,7 +224,7 @@ private struct ProfileEntryView: View {
                 VStack(alignment: .leading, spacing: 10) {
                     Text(label)
                         .font(.subheadline.weight(.medium))
-                        .foregroundStyle(AppPalette.ink)
+                        .foregroundStyle(FondColor.textPrimary)
                     content()
                         .frame(maxWidth: .infinity, alignment: .leading)
                 }
@@ -232,7 +232,7 @@ private struct ProfileEntryView: View {
                 HStack(alignment: .center, spacing: 16) {
                     Text(label)
                         .font(.subheadline.weight(.medium))
-                        .foregroundStyle(AppPalette.ink)
+                        .foregroundStyle(FondColor.textPrimary)
                         .fixedSize(horizontal: false, vertical: true)
                     Spacer(minLength: 12)
                     content()
@@ -251,19 +251,19 @@ private struct SafetyAcknowledgmentView: View {
     private var safety: TargetSafety? { model.selectedTarget?.safety }
 
     var body: some View {
-        EditorialScaffold(chapter: "06 · A SAFER START") {
+        FondScaffold(chapter: "06 · A SAFER START") {
             VStack(alignment: .leading, spacing: 14) {
                 Text(model.paceSafetyLabel)
-                    .editorialTitle()
+                    .fondType(FondTypography.title()).foregroundStyle(FondColor.textPrimary)
                     .accessibilityAddTraits(.isHeader)
 
                 switch safety {
                 case .recommended:
                     Text("This pace keeps your first target above your estimated resting needs. Treat it as a starting point; Fond will adapt as your real trend becomes clear.")
-                        .editorialBody()
+                        .fondType(FondTypography.body()).foregroundStyle(FondColor.textBodyWarm)
                 case .aggressive:
                     Text("This pace is more than 1% of your body weight each week. It can be harder to sustain and may not be appropriate without guidance from a qualified clinician.")
-                        .editorialBody()
+                        .fondType(FondTypography.body()).foregroundStyle(FondColor.textBodyWarm)
                     Button {
                         model.hasAcknowledgedAggressiveRate.toggle()
                     } label: {
@@ -276,34 +276,34 @@ private struct SafetyAcknowledgmentView: View {
                         }
                     }
                     .buttonStyle(.plain)
-                    .foregroundStyle(AppPalette.ink)
+                    .foregroundStyle(FondColor.textPrimary)
                     .accessibilityValue(model.hasAcknowledgedAggressiveRate ? "Checked" : "Not checked")
                 case .belowRestingFloor:
                     Text("This selection would put your target below the energy your body is estimated to use at rest. Fond won’t present that as a recommended pace.")
-                        .editorialBody()
+                        .fondType(FondTypography.body()).foregroundStyle(FondColor.textBodyWarm)
                     if let slower = model.slowerLossRate {
                         Text("A \(slower.formatted(.number.precision(.fractionLength(0...2)))) lb weekly pace stays above that floor with the information available today.")
                             .font(.callout)
-                            .foregroundStyle(AppPalette.secondaryInk)
+                            .foregroundStyle(FondColor.textSecondary)
                     } else {
                         Text("No supported loss pace stays above your resting needs with today’s data.")
                             .font(.callout.weight(.semibold))
-                            .foregroundStyle(AppPalette.ink)
+                            .foregroundStyle(FondColor.textPrimary)
                             .fixedSize(horizontal: false, vertical: true)
                         Text("Start at maintenance for now. Your \(model.selectedLossRate.formatted(.number.precision(.fractionLength(0...2)))) lb weekly goal stays saved, but Fond won’t apply a calorie deficit until a safe starting target is available.")
                             .font(.callout)
-                            .foregroundStyle(AppPalette.secondaryInk)
+                            .foregroundStyle(FondColor.textSecondary)
                             .fixedSize(horizontal: false, vertical: true)
                     }
                 case nil:
                     Text("Fond needs a complete profile before it can check this pace.")
-                        .editorialBody()
+                        .fondType(FondTypography.body()).foregroundStyle(FondColor.textBodyWarm)
                 }
 
                 if let completionError {
                     Text(completionError)
                         .font(.footnote)
-                        .foregroundStyle(AppPalette.error)
+                        .foregroundStyle(FondColor.State.needsCare)
                         .accessibilityLabel("Error: \(completionError)")
                 }
             }
@@ -353,23 +353,23 @@ struct OnboardingPage<ActionLabel: View>: View {
     @ViewBuilder let actionLabel: () -> ActionLabel
 
     var body: some View {
-        EditorialScaffold(chapter: chapter) {
+        FondScaffold(chapter: chapter) {
             VStack(alignment: .leading, spacing: 18) {
                 Text(title)
-                    .editorialTitle()
+                    .fondType(FondTypography.title()).foregroundStyle(FondColor.textPrimary)
                     .accessibilityAddTraits(.isHeader)
                 Text(bodyText)
-                    .editorialBody()
+                    .fondType(FondTypography.body()).foregroundStyle(FondColor.textBodyWarm)
                 Spacer(minLength: 16)
                 HStack(alignment: .top, spacing: 10) {
                     Rectangle()
-                        .fill(AppPalette.terracotta)
+                        .fill(FondColor.brass)
                         .frame(width: 18, height: 2)
                         .padding(.top, 8)
                         .accessibilityHidden(true)
                     Text(footnote)
                         .font(.footnote)
-                        .foregroundStyle(AppPalette.secondaryInk)
+                        .foregroundStyle(FondColor.textSecondary)
                         .fixedSize(horizontal: false, vertical: true)
                 }
             }

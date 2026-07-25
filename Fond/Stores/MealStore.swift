@@ -54,6 +54,7 @@ struct DaySummary: Identifiable, Equatable, Sendable, FetchableRecord, Decodable
 
     let localDay: String
     let confirmedCalories: Double
+    let proteinGrams: Double
     let entryCount: Int
     let isComplete: Bool
 }
@@ -197,6 +198,7 @@ struct MealStore: Sendable {
                 SELECT
                     days.localDay AS localDay,
                     COALESCE(SUM(mealItems.calories), 0) AS confirmedCalories,
+                    COALESCE(SUM(mealItems.proteinGrams), 0) AS proteinGrams,
                     COUNT(DISTINCT meals.id) AS entryCount,
                     COALESCE(MAX(dayCompleteness.isComplete), 0) AS isComplete
                 FROM (

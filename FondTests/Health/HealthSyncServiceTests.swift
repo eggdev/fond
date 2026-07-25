@@ -112,7 +112,7 @@ private actor HealthSnapshotRecorder {
 
 final class HealthSyncServiceTests: XCTestCase {
     func testEveryHealthMetricHasAPublicHealthKitSampleType() {
-        for metric in HealthMetric.allCases {
+        for metric in HealthMetric.independentlySynced {
             XCTAssertNoThrow(try HealthKitClient.sampleType(for: metric), "\(metric)")
         }
     }
@@ -213,14 +213,14 @@ final class HealthSyncServiceTests: XCTestCase {
             weightKilograms: 65
         )))
         let requests = await client.recordedRequests()
-        XCTAssertEqual(requests.map(\.metric), HealthMetric.allCases)
+        XCTAssertEqual(requests.map(\.metric), HealthMetric.independentlySynced)
         XCTAssertTrue(requests.allSatisfy { $0.anchor == nil })
         XCTAssertTrue(requests.allSatisfy { $0.since == expectedSince })
     }
 
     func testRefreshUsesPersistedAnchorsAndNoStartDate() async throws {
         let now = Date(timeIntervalSince1970: 1_767_225_600)
-        let firstAnchors = Dictionary(uniqueKeysWithValues: HealthMetric.allCases.map { metric in
+        let firstAnchors = Dictionary(uniqueKeysWithValues: HealthMetric.independentlySynced.map { metric in
             (metric, [HealthChangeBatch(added: [], deletedIDs: [], nextAnchor: Data("first-\(metric.rawValue)".utf8))])
         })
         let client = FakeHealthDataClient(batches: firstAnchors)
@@ -246,7 +246,7 @@ final class HealthSyncServiceTests: XCTestCase {
         _ = try await replacementService.refresh()
 
         let requests = await replacementClient.recordedRequests()
-        XCTAssertEqual(requests.count, HealthMetric.allCases.count)
+        XCTAssertEqual(requests.count, HealthMetric.independentlySynced.count)
         for request in requests {
             XCTAssertEqual(request.anchor, Data("first-\(request.metric.rawValue)".utf8))
             XCTAssertNil(request.since)
@@ -470,7 +470,7 @@ final class HealthSyncServiceTests: XCTestCase {
         _ = try await service.refresh()
 
         let requests = await client.recordedRequests()
-        XCTAssertEqual(requests.count, HealthMetric.allCases.count)
+        XCTAssertEqual(requests.count, HealthMetric.independentlySynced.count)
         XCTAssertTrue(requests.allSatisfy { $0.anchor == nil && $0.since == expectedSince })
     }
 
@@ -570,7 +570,7 @@ final class HealthSyncServiceTests: XCTestCase {
         XCTAssertEqual(snapshot.profileStatus, .unavailable(.authorizationDenied))
         XCTAssertEqual(snapshot.metricStatuses[.activeEnergy], .available)
         let requests = await client.recordedRequests()
-        XCTAssertEqual(requests.count, HealthMetric.allCases.count)
+        XCTAssertEqual(requests.count, HealthMetric.independentlySynced.count)
     }
 
     func testAuthorizationDenialIsExplicitAndStopsBeforeQueries() async throws {
@@ -614,7 +614,7 @@ final class HealthSyncServiceTests: XCTestCase {
 
         let observerRegistrationCount = await client.observerRegistrations()
         XCTAssertEqual(observerRegistrationCount, 1)
-        for metric in HealthMetric.allCases {
+        for metric in HealthMetric.independentlySynced {
             await client.emitChange(for: metric)
         }
         try await eventually {
@@ -622,7 +622,7 @@ final class HealthSyncServiceTests: XCTestCase {
         }
         try await Task.sleep(for: .milliseconds(100))
         let requests = await client.recordedRequests()
-        XCTAssertEqual(requests.count, HealthMetric.allCases.count)
+        XCTAssertEqual(requests.count, HealthMetric.independentlySynced.count)
         let snapshotCount = await recorder.count()
         XCTAssertEqual(snapshotCount, 1)
         let expectedSince = try XCTUnwrap(calendar.date(byAdding: .day, value: -56, to: now))
@@ -655,7 +655,7 @@ final class HealthSyncServiceTests: XCTestCase {
             await recorder.count() == 2
         }
         let requests = await client.recordedRequests()
-        XCTAssertEqual(requests.count, HealthMetric.allCases.count * 2)
+        XCTAssertEqual(requests.count, HealthMetric.independentlySynced.count * 2)
     }
 
 }

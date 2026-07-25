@@ -28,7 +28,7 @@ struct BarcodeCaptureView: View {
         }
         .navigationTitle("Scan barcode")
         .navigationBarTitleDisplayMode(.inline)
-        .toolbarBackground(AppPalette.paper, for: .navigationBar)
+        .toolbarBackground(FondColor.canvas, for: .navigationBar)
         .toolbar {
             ToolbarItem(placement: .cancellationAction) {
                 Button("Cancel") { dismiss() }
@@ -45,20 +45,20 @@ struct BarcodeCaptureView: View {
 
     private var entryView: some View {
         ZStack {
-            AppPalette.paper.ignoresSafeArea()
+            FondColor.canvas.ignoresSafeArea()
             ScrollView {
                 VStack(alignment: .leading, spacing: 24) {
                     Text("CAPTURE · PRODUCT BARCODE")
                         .font(.caption.weight(.semibold))
                         .tracking(1.4)
-                        .foregroundStyle(AppPalette.moss)
+                        .foregroundStyle(FondColor.State.optimal)
 
                     VStack(alignment: .leading, spacing: 8) {
                         Text("Scan the package.")
-                            .editorialTitle()
+                            .fondType(FondTypography.title()).foregroundStyle(FondColor.textPrimary)
                             .accessibilityAddTraits(.isHeader)
                         Text("Fond looks up nutrition through its private catalog gateway. You will review the exact match before anything is saved.")
-                            .editorialBody()
+                            .fondType(FondTypography.body()).foregroundStyle(FondColor.textBodyWarm)
                     }
 
                     if !scannerFailed && BarcodeScannerView.isSupportedAndAvailable {
@@ -75,7 +75,7 @@ struct BarcodeCaptureView: View {
                         .clipShape(RoundedRectangle(cornerRadius: 16))
                         .overlay {
                             RoundedRectangle(cornerRadius: 16)
-                                .stroke(AppPalette.rule, lineWidth: 1)
+                                .stroke(FondColor.border, lineWidth: 1)
                                 .allowsHitTesting(false)
                         }
                         .accessibilityLabel("Live camera barcode scanner")
@@ -84,10 +84,10 @@ struct BarcodeCaptureView: View {
                     } else {
                         Label("Camera scanner unavailable", systemImage: "camera.fill.badge.xmark")
                             .font(.body.weight(.semibold))
-                            .foregroundStyle(AppPalette.secondaryInk)
+                            .foregroundStyle(FondColor.textSecondary)
                             .padding(.vertical, 18)
                             .frame(maxWidth: .infinity)
-                            .background(AppPalette.rule.opacity(0.3))
+                            .background(FondColor.border.opacity(0.3))
                             .clipShape(RoundedRectangle(cornerRadius: 12))
                             .accessibilityIdentifier("barcode-camera-unavailable")
                     }
@@ -98,7 +98,7 @@ struct BarcodeCaptureView: View {
                         VStack(alignment: .leading, spacing: 12) {
                             Label(message, systemImage: errorSymbol)
                                 .font(.footnote)
-                                .foregroundStyle(AppPalette.error)
+                                .foregroundStyle(FondColor.State.needsCare)
                                 .accessibilityLabel("Error: \(message)")
                                 .accessibilityIdentifier("barcode-error")
 
@@ -107,14 +107,14 @@ struct BarcodeCaptureView: View {
                                     Task { await model.retry() }
                                 }
                                 .buttonStyle(.bordered)
-                                .tint(AppPalette.moss)
+                                .tint(FondColor.State.optimal)
                                 .accessibilityIdentifier("barcode-retry")
                             }
 
                             if model.error == .notFound || model.error == .serviceUnavailable {
                                 Button("Enter meal manually", action: openManual)
                                     .buttonStyle(.bordered)
-                                    .tint(AppPalette.ink)
+                                    .tint(FondColor.textPrimary)
                                     .accessibilityIdentifier("barcode-enter-manually")
                             }
                         }
@@ -134,18 +134,18 @@ struct BarcodeCaptureView: View {
             Text("ENTER THE DIGITS")
                 .font(.caption.weight(.semibold))
                 .tracking(1.15)
-                .foregroundStyle(AppPalette.moss)
+                .foregroundStyle(FondColor.State.optimal)
             TextField("8, 12, 13, or 14 digits", text: $model.manualBarcode)
                 .keyboardType(.numberPad)
                 .textContentType(.none)
                 .font(.title3.monospacedDigit())
                 .focused($isBarcodeFieldFocused)
                 .padding(12)
-                .background(AppPalette.paper)
+                .background(FondColor.canvas)
                 .clipShape(RoundedRectangle(cornerRadius: 10))
                 .overlay {
                     RoundedRectangle(cornerRadius: 10)
-                        .stroke(AppPalette.rule, lineWidth: 1)
+                        .stroke(FondColor.border, lineWidth: 1)
                 }
                 .accessibilityLabel("Barcode digits")
                 .accessibilityHint("Enter the complete barcode including its check digit")
@@ -169,16 +169,16 @@ struct BarcodeCaptureView: View {
 
     private var lookupStatus: some View {
         ZStack {
-            AppPalette.paper.ignoresSafeArea()
+            FondColor.canvas.ignoresSafeArea()
             VStack(spacing: 18) {
                 ProgressView()
-                    .tint(AppPalette.terracotta)
+                    .tint(FondColor.brass)
                     .accessibilityLabel("Looking up barcode")
                 Text(model.phase == .saved ? "Saving catalog food." : "Looking up the barcode.")
-                    .editorialTitle()
+                    .fondType(FondTypography.title()).foregroundStyle(FondColor.textPrimary)
                     .multilineTextAlignment(.center)
                 Text("No meal is saved until you review and confirm the result.")
-                    .editorialBody()
+                    .fondType(FondTypography.body()).foregroundStyle(FondColor.textBodyWarm)
                     .multilineTextAlignment(.center)
             }
             .padding(24)

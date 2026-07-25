@@ -5,13 +5,13 @@ struct GoalPaceView: View {
     @State private var saveError: String?
 
     var body: some View {
-        EditorialScaffold(chapter: "06 · YOUR PACE") {
+        FondScaffold(chapter: "06 · YOUR PACE") {
             VStack(alignment: .leading, spacing: 14) {
                 Text("Choose a pace you can live with.")
-                    .editorialTitle()
+                    .fondType(FondTypography.title()).foregroundStyle(FondColor.textPrimary)
                     .accessibilityAddTraits(.isHeader)
                 Text("A calorie target only helps when the pace fits real life. Start conservatively; Fond can adjust after it sees your actual weight trend.")
-                    .editorialBody()
+                    .fondType(FondTypography.body()).foregroundStyle(FondColor.textBodyWarm)
             }
 
             VStack(spacing: 10) {
@@ -24,7 +24,7 @@ struct GoalPaceView: View {
                             ZStack {
                                 Circle()
                                     .stroke(
-                                        model.selectedLossRate == rate ? AppPalette.terracotta : AppPalette.rule,
+                                        model.selectedLossRate == rate ? FondColor.brass : FondColor.border,
                                         lineWidth: model.selectedLossRate == rate ? 6 : 1
                                     )
                                     .frame(width: 22, height: 22)
@@ -33,11 +33,11 @@ struct GoalPaceView: View {
 
                             Text("\(rate.formatted(.number.precision(.fractionLength(0...2)))) lb per week")
                                 .font(.body.weight(.medium))
-                                .foregroundStyle(AppPalette.ink)
+                                .foregroundStyle(FondColor.textPrimary)
                             Spacer()
                             Text(rateCaption(rate))
                                 .font(.caption)
-                                .foregroundStyle(AppPalette.secondaryInk)
+                                .foregroundStyle(FondColor.textSecondary)
                         }
                         .padding(.vertical, 15)
                         .contentShape(Rectangle())
@@ -52,17 +52,17 @@ struct GoalPaceView: View {
             VStack(alignment: .leading, spacing: 5) {
                 Text(model.paceSafetyLabel)
                     .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(model.isSelectedPaceRecommended ? AppPalette.moss : AppPalette.terracotta)
+                    .foregroundStyle(model.isSelectedPaceRecommended ? FondColor.State.optimal : FondColor.brass)
                 Text("Fond checks the pace against your estimated resting needs and weekly body-weight percentage before saving it.")
                     .font(.footnote)
-                    .foregroundStyle(AppPalette.secondaryInk)
+                    .foregroundStyle(FondColor.textSecondary)
                     .fixedSize(horizontal: false, vertical: true)
             }
 
             if let saveError {
                 Text(saveError)
                     .font(.footnote)
-                    .foregroundStyle(AppPalette.error)
+                    .foregroundStyle(FondColor.State.needsCare)
                     .accessibilityLabel("Error: \(saveError)")
             }
         } action: {

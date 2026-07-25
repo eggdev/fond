@@ -28,15 +28,21 @@ struct AdaptiveStatementCard: View {
                     .frame(width: 7, height: 7)
                     .padding(.top, 5)
                     .accessibilityHidden(true)
-                Text(message)
-                    .fondType(FondTypography.body(size: 14.5))
-                    .foregroundStyle(FondColor.textBodyWarm)
-                    .fixedSize(horizontal: false, vertical: true)
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(title)
+                        .fondType(FondTypography.rowTitle())
+                        .foregroundStyle(FondColor.textPrimary)
+                        .fixedSize(horizontal: false, vertical: true)
+                    Text(message)
+                        .fondType(FondTypography.body(size: 14.5))
+                        .foregroundStyle(FondColor.textBodyWarm)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
                 Spacer(minLength: FondMetrics.Space.step8)
                 MicroLabel("Why")
             }
         }
-        .accessibilityElement(children: .combine)
+        .accessibilityElement(children: .contain)
         .accessibilityIdentifier("today-adaptive-quiet")
     }
 
@@ -51,9 +57,14 @@ struct AdaptiveStatementCard: View {
                     MicroLabel("Adjusted for you", color: FondColor.brass)
                 }
 
-                Text(message)
+                Text(title)
                     .fondType(FondTypography.sectionHeading(size: 18))
                     .foregroundStyle(FondColor.textPrimary)
+                    .fixedSize(horizontal: false, vertical: true)
+
+                Text(message)
+                    .fondType(FondTypography.body())
+                    .foregroundStyle(FondColor.textBodyWarm)
                     .fixedSize(horizontal: false, vertical: true)
 
                 HStack(spacing: FondMetrics.Space.step8) {
@@ -67,7 +78,6 @@ struct AdaptiveStatementCard: View {
             }
         }
         .accessibilityElement(children: .contain)
-        .accessibilityLabel("\(title). \(message)")
         .accessibilityIdentifier("today-adaptive-full")
     }
 }

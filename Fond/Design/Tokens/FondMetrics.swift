@@ -16,6 +16,10 @@ enum FondMetrics {
 
         /// Screen gutter. Content sits 20pt from each edge.
         static let gutter: CGFloat = 20
+        /// Bottom padding a scrolling screen needs so its last row clears both
+        /// the tab bar and the floating accessory above it. Content that stops
+        /// short of this is unreachable no matter how far you scroll.
+        static let tabBarClearance: CGFloat = 180
         /// Gap between top-level sections on a screen.
         static let section: CGFloat = 28
     }

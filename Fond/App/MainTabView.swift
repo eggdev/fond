@@ -7,6 +7,7 @@ struct MainTabView: View {
     @State private var editorPresentation: EditorPresentation?
     @State private var capturePresentation: CapturePresentation?
     @State private var undoableEntry: UndoableEntry?
+    @State private var showsLogSheet = false
     @State private var todayModel: TodayViewModel
     @State private var historyModel: HistoryViewModel
     @State private var trendsModel: TrendsViewModel
@@ -102,12 +103,32 @@ struct MainTabView: View {
         // would nest glass inside glass and read as a seam.
         .tabViewBottomAccessory {
             LogPill(balance: todayModel.calorieBalance) {
-                editorPresentation = EditorPresentation(meal: nil)
+                showsLogSheet = true
             } longPressAction: {
                 presentCapture()
             }
         }
         .overlay(alignment: .bottom) { undoLayer }
+        .sheet(isPresented: $showsLogSheet) {
+            LogSheet(
+                savedMeals: libraryModel.savedMeals,
+                likelyOccasion: MealOccasion(consumedAt: .now),
+                onPhoto: {
+                    showsLogSheet = false
+                    presentCapture()
+                },
+                onScan: {
+                    showsLogSheet = false
+                    presentCapture()
+                },
+                onQuickAdd: {
+                    showsLogSheet = false
+                    editorPresentation = EditorPresentation(meal: nil)
+                },
+                onLogSaved: { recipe in logSaved(recipe) }
+            )
+            .task { await libraryModel.load() }
+        }
         .sheet(item: $editorPresentation) { presentation in
             NavigationStack {
                 ManualMealEditor(
@@ -217,6 +238,31 @@ struct MainTabView: View {
     }
 
     // MARK: - Helpers
+
+    /// Logs a saved meal outright, which is what the design's one-tap recents
+    /// promise. The undo toast is the safety net for a mistap.
+    private func logSaved(_ recipe: Recipe) {
+        let store = mealStore
+        let meal = Meal(
+            id: UUID(),
+            consumedAt: .now,
+            localDay: LocalDay.identifier(),
+            mode: .manual,
+            state: .confirmed,
+            items: recipe.items.map { $0.mealItem() },
+            confirmedAt: .now
+        )
+
+        Task {
+            do {
+                try await Task.detached { try store.saveConfirmed(meal) }.value
+                offerUndo(for: meal)
+                refreshAfterChange()
+            } catch {
+                // The sheet has already dismissed; the day simply does not change.
+            }
+        }
+    }
 
     private func presentCapture() {
         capturePresentation = CapturePresentation(

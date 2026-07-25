@@ -17,12 +17,12 @@ struct TargetExplanationView: View {
                 HStack(spacing: 12) {
                     Text("Why this number?")
                         .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(AppPalette.ink)
+                        .foregroundStyle(FondColor.textPrimary)
                         .multilineTextAlignment(.leading)
                     Spacer(minLength: 8)
                     Image(systemName: isExpanded ? "chevron.down" : "chevron.right")
                         .font(.subheadline.weight(.bold))
-                        .foregroundStyle(AppPalette.terracotta)
+                        .foregroundStyle(FondColor.brass)
                         .accessibilityHidden(true)
                 }
                 .contentShape(Rectangle())
@@ -34,7 +34,7 @@ struct TargetExplanationView: View {
 
             if isExpanded {
                 VStack(alignment: .leading, spacing: 12) {
-                    Divider().foregroundStyle(AppPalette.rule)
+                    Divider().foregroundStyle(FondColor.border)
                     explanationRow("Estimated maintenance", value: kcal(target.maintenanceKcal))
                     explanationRow("Planned daily deficit", value: "−\(kcal(target.desiredDeficitKcal))")
                     explanationRow("Estimated resting floor", value: kcal(target.restingFloorKcal))
@@ -42,14 +42,14 @@ struct TargetExplanationView: View {
                     explanationRow("Activity credit", value: "+\(kcal(target.activityCreditKcal))")
                     explanationRow("Last calibration", value: calibrationText)
                     explanationRow("Safety check", value: safetyText)
-                    Divider().foregroundStyle(AppPalette.rule)
+                    Divider().foregroundStyle(FondColor.border)
                     Text("\(kcal(target.maintenanceKcal)) − \(kcal(target.desiredDeficitKcal)) + \(kcal(target.activityCreditKcal)) = \(kcal(target.targetKcal)) today")
                         .font(.footnote.monospacedDigit().weight(.semibold))
-                        .foregroundStyle(AppPalette.ink)
+                        .foregroundStyle(FondColor.textPrimary)
                         .fixedSize(horizontal: false, vertical: true)
                     Text("Sleep and hunger can change Fond’s coaching context, never the target calculation. Only an eligible weekly review can regenerate future targets.")
                         .font(.footnote)
-                        .foregroundStyle(AppPalette.secondaryInk)
+                        .foregroundStyle(FondColor.textSecondary)
                         .lineSpacing(3)
                         .fixedSize(horizontal: false, vertical: true)
                 }
@@ -64,20 +64,20 @@ struct TargetExplanationView: View {
         ViewThatFits(in: .horizontal) {
             HStack(alignment: .firstTextBaseline, spacing: 16) {
                 Text(label)
-                    .foregroundStyle(AppPalette.secondaryInk)
+                    .foregroundStyle(FondColor.textSecondary)
                 Spacer(minLength: 12)
                 Text(value)
                     .font(.body.monospacedDigit().weight(.medium))
-                    .foregroundStyle(AppPalette.ink)
+                    .foregroundStyle(FondColor.textPrimary)
                     .multilineTextAlignment(.trailing)
             }
             VStack(alignment: .leading, spacing: 3) {
                 Text(label)
                     .font(.caption)
-                    .foregroundStyle(AppPalette.secondaryInk)
+                    .foregroundStyle(FondColor.textSecondary)
                 Text(value)
                     .font(.body.monospacedDigit().weight(.medium))
-                    .foregroundStyle(AppPalette.ink)
+                    .foregroundStyle(FondColor.textPrimary)
             }
         }
         .accessibilityElement(children: .combine)

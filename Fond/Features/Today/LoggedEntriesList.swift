@@ -44,48 +44,45 @@ struct LoggedEntriesList: View {
     private func row(_ meal: Meal) -> some View {
         let occasion = MealOccasion(consumedAt: meal.consumedAt)
 
-        return HStack(spacing: FondMetrics.Space.step12) {
-            SlotBadge(occasion: occasion)
+        return SwipeActionRow(
+            onEdit: { onEdit(meal) },
+            onDelete: { onDelete(meal) },
+            editLabel: "Edit \(meal.items.first?.name ?? "meal")",
+            deleteLabel: "Delete \(meal.items.first?.name ?? "meal")"
+        ) {
+            HStack(spacing: FondMetrics.Space.step12) {
+                SlotBadge(occasion: occasion)
 
-            VStack(alignment: .leading, spacing: 2) {
-                Text(meal.items.first?.name ?? "Meal")
-                    .fondType(FondTypography.rowTitle())
-                    .foregroundStyle(FondColor.textPrimary)
-                Text(metadata(meal))
-                    .fondType(FondTypography.metadata())
-                    .foregroundStyle(FondColor.textTertiary)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(meal.items.first?.name ?? "Meal")
+                        .fondType(FondTypography.rowTitle())
+                        .foregroundStyle(FondColor.textPrimary)
+                    Text(metadata(meal))
+                        .fondType(FondTypography.metadata())
+                        .foregroundStyle(FondColor.textTertiary)
+                }
+
+                Spacer(minLength: 0)
+
+                CalorieValueText(kilocalories: meal.confirmedCalories)
             }
-
-            Spacer(minLength: 0)
-
-            HStack(alignment: .firstTextBaseline, spacing: 2) {
-                Text(meal.confirmedCalories.rounded().formatted(.number.precision(.fractionLength(0))))
-                    .fondType(FondTypography.value(size: 16))
-                    .foregroundStyle(FondColor.textPrimary)
-                Text("kcal")
-                    .fondType(FondTypography.unit(forNumeralSize: 16, ratio: 0.72))
-                    .foregroundStyle(FondColor.textTertiary)
-            }
+            .padding(FondMetrics.Space.step16)
+            .frame(minHeight: FondMetrics.minimumTapTarget)
+            .contentShape(Rectangle())
+            .onTapGesture { onEdit(meal) }
         }
-        .padding(FondMetrics.Space.step16)
-        .frame(minHeight: FondMetrics.minimumTapTarget)
-        .contentShape(Rectangle())
-        .onTapGesture { onEdit(meal) }
-        .swipeActions(edge: .trailing, allowsFullSwipe: false) {
-            Button(role: .destructive) { onDelete(meal) } label: {
-                Label("Delete", systemImage: "trash")
-            }
-            .accessibilityIdentifier("today-delete-\(meal.id.uuidString)")
-
-            Button { onEdit(meal) } label: {
-                Label("Edit", systemImage: "pencil")
-            }
-            .tint(FondColor.brass)
-            .accessibilityIdentifier("today-edit-\(meal.id.uuidString)")
+        // The swipe is the designed gesture; the context menu is the same two
+        // actions through a standard affordance, which keyboard users, Switch
+        // Control, and VoiceOver can all reach without performing a drag.
+        .contextMenu {
+            Button("Edit") { onEdit(meal) }
+            Button("Delete", role: .destructive) { onDelete(meal) }
         }
-        .accessibilityElement(children: .combine)
-        .accessibilityLabel(accessibilityLabel(meal, occasion: occasion))
-        .accessibilityHint("Double tap to edit. Swipe left for delete.")
+        // Contained rather than combined: the calorie figure stays its own
+        // element, so it is announced — and addressable — as "650 kcal" instead
+        // of being swallowed into one long row sentence.
+        .accessibilityElement(children: .contain)
+        .accessibilityHint("Double tap to edit. Swipe left for more actions.")
         .accessibilityIdentifier("today-meal-\(meal.id.uuidString)")
     }
 

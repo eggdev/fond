@@ -24,13 +24,13 @@ struct TargetWeightRangeView: View {
     }
 
     var body: some View {
-        EditorialScaffold(chapter: "05 · YOUR RANGE") {
+        FondScaffold(chapter: "05 · YOUR RANGE") {
             VStack(alignment: .leading, spacing: 14) {
                 Text("Choose the range you want to live in.")
-                    .editorialTitle()
+                    .fondType(FondTypography.title()).foregroundStyle(FondColor.textPrimary)
                     .accessibilityAddTraits(.isHeader)
                 Text("Fond uses your preferred weight to center a protein range. Body composition adds context, but never moves this goal without you.")
-                    .editorialBody()
+                    .fondType(FondTypography.body()).foregroundStyle(FondColor.textBodyWarm)
             }
 
             VStack(spacing: 14) {
@@ -43,21 +43,21 @@ struct TargetWeightRangeView: View {
                 Text("PROTEIN TARGET")
                     .font(.caption.weight(.semibold))
                     .tracking(1.15)
-                    .foregroundStyle(AppPalette.moss)
+                    .foregroundStyle(FondColor.State.optimal)
                 Text(proteinPreview)
                     .font(.title3.monospacedDigit().weight(.semibold))
-                    .foregroundStyle(AppPalette.ink)
+                    .foregroundStyle(FondColor.textPrimary)
                     .accessibilityIdentifier("protein-target-preview")
                 Text(proteinRuleCopy)
                     .font(.footnote)
-                    .foregroundStyle(AppPalette.secondaryInk)
+                    .foregroundStyle(FondColor.textSecondary)
                     .fixedSize(horizontal: false, vertical: true)
             }
 
             if let saveError {
                 Text(saveError)
                     .font(.footnote)
-                    .foregroundStyle(AppPalette.error)
+                    .foregroundStyle(FondColor.State.needsCare)
                     .accessibilityLabel("Error: \(saveError)")
             }
         } action: {
@@ -117,7 +117,7 @@ struct TargetWeightRangeView: View {
             Text(label)
                 .font(.caption.weight(.semibold))
                 .tracking(1.05)
-                .foregroundStyle(AppPalette.moss)
+                .foregroundStyle(FondColor.State.optimal)
             Spacer(minLength: 12)
             TextField("0", value: value, format: .number.precision(.fractionLength(0...1)))
                 .keyboardType(.decimalPad)
@@ -126,11 +126,11 @@ struct TargetWeightRangeView: View {
                 .frame(maxWidth: 120)
                 .accessibilityIdentifier(identifier)
             Text(model.displayUnits == .imperial ? "lb" : "kg")
-                .foregroundStyle(AppPalette.secondaryInk)
+                .foregroundStyle(FondColor.textSecondary)
         }
         .padding(.vertical, 12)
         .overlay(alignment: .bottom) {
-            Rectangle().fill(AppPalette.rule).frame(height: 1)
+            Rectangle().fill(FondColor.border).frame(height: 1)
         }
     }
 }

@@ -57,20 +57,12 @@ struct RecordedWorkoutCard: View {
             Spacer(minLength: 0)
 
             if let energy = workout.energyKilocalories {
-                HStack(alignment: .firstTextBaseline, spacing: 2) {
-                    Text(energy.rounded().formatted(.number.precision(.fractionLength(0))))
-                        .fondType(FondTypography.value(size: 16))
-                        .foregroundStyle(FondColor.textPrimary)
-                    Text("kcal")
-                        .fondType(FondTypography.unit(forNumeralSize: 16, ratio: 0.72))
-                        .foregroundStyle(FondColor.textTertiary)
-                }
+                CalorieValueText(kilocalories: energy)
             }
         }
         .padding(.horizontal, FondMetrics.Space.step16)
         .padding(.bottom, FondMetrics.Space.step16)
-        .accessibilityElement(children: .combine)
-        .accessibilityLabel(accessibilityLabel(workout))
+        .accessibilityElement(children: .contain)
         .accessibilityIdentifier("today-workout-\(workout.id.uuidString)")
     }
 

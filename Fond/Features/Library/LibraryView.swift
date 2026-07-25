@@ -27,7 +27,7 @@ struct LibraryView: View {
             }
             .padding(.horizontal, FondMetrics.Space.gutter)
             .padding(.top, FondMetrics.Space.step12)
-            .padding(.bottom, FondMetrics.Space.step48 * 2)
+            .padding(.bottom, FondMetrics.Space.tabBarClearance)
         }
         .background(FondColor.canvas.ignoresSafeArea())
         .scrollDismissesKeyboard(.interactively)

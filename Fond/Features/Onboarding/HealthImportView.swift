@@ -9,24 +9,24 @@ struct HealthImportView: View {
     }
 
     var body: some View {
-        EditorialScaffold(chapter: "03 · WHAT FOND FOUND") {
+        FondScaffold(chapter: "03 · WHAT FOND FOUND") {
             VStack(alignment: .leading, spacing: 18) {
                 Text(title)
-                    .editorialTitle()
+                    .fondType(FondTypography.title()).foregroundStyle(FondColor.textPrimary)
                     .accessibilityAddTraits(.isHeader)
                 Text(explanation)
-                    .editorialBody()
+                    .fondType(FondTypography.body()).foregroundStyle(FondColor.textBodyWarm)
 
                 if !missingMetrics.isEmpty {
                     VStack(alignment: .leading, spacing: 9) {
                         Text("Still needed")
                             .font(.caption.weight(.semibold))
                             .tracking(1.1)
-                            .foregroundStyle(AppPalette.moss)
+                            .foregroundStyle(FondColor.State.optimal)
                         ForEach(missingMetrics.sorted(by: { $0.rawValue < $1.rawValue }), id: \.self) { metric in
                             Label(metric.readableName, systemImage: "minus")
                                 .font(.callout)
-                                .foregroundStyle(AppPalette.secondaryInk)
+                                .foregroundStyle(FondColor.textSecondary)
                         }
                     }
                     .padding(.top, 8)

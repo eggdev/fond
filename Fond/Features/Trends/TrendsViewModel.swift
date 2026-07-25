@@ -87,6 +87,23 @@ struct TrendsSummary: Equatable, Sendable {
     let weightPoints: [SmoothedWeightPoint]
 }
 
+/// One pinned card on Trends: a headline value plus the shape behind it.
+struct TrendMetricCard: Identifiable, Equatable {
+    enum Kind: String { case energy, protein, weight, sleep, steps }
+
+    var id: String { kind.rawValue }
+
+    let kind: Kind
+    let title: String
+    /// Absent when there is no data yet — the card says so rather than showing a zero.
+    let value: String?
+    let unit: String
+    let qualifier: String
+    /// Oldest to newest; `nil` is a reading that was never taken.
+    let points: [Double?]
+    let style: Sparkline.Style
+}
+
 @MainActor
 @Observable
 final class TrendsViewModel {
@@ -95,6 +112,7 @@ final class TrendsViewModel {
     private(set) var emptyReason: TrendsEmptyReason?
     private(set) var errorMessage: String?
     private(set) var healthErrorMessage: String?
+    private(set) var pinnedMetrics: [TrendMetricCard] = []
 
     private let targetStore: TargetStore
     private let requestedThroughLocalDay: String?
@@ -147,6 +165,93 @@ final class TrendsViewModel {
         } catch {
             healthErrorMessage = "Apple Health couldn’t update. Fond is showing your last saved readings."
         }
+
+        await loadPinnedMetrics(through: day)
+    }
+
+    /// Builds the five pinned cards over a fixed recent window.
+    ///
+    /// Every series is materialised one slot per calendar day, so a day with no
+    /// reading stays a hole rather than closing the gap and implying continuity
+    /// that was never measured.
+    private func loadPinnedMetrics(through day: String, days: Int = 14) async {
+        let calendar = calendar
+        let database = targetStore.database
+        guard let end = LocalDay.date(for: day, calendar: calendar),
+              let start = calendar.date(byAdding: .day, value: -(days - 1), to: end) else { return }
+
+        let window = (0..<days).compactMap { offset in
+            calendar.date(byAdding: .day, value: offset, to: start)
+                .map { LocalDay.identifier(for: $0, calendar: calendar) }
+        }
+        let from = try? window.first.map { $0 }
+        guard let fromDay = from ?? nil, let throughDay = window.last else { return }
+
+        let aggregator = HealthAggregator(calendar: calendar)
+        let loaded: (meals: [DaySummary], health: [DailyHealthAggregate])? = try? await Task.detached {
+            let meals = try MealStore(database: database).daySummaries(
+                fromLocalDay: fromDay,
+                throughLocalDay: throughDay
+            )
+            let healthStore = HealthStore(database: database)
+            var observations: [HealthObservation] = []
+            for metric in [HealthMetric.sleep, .stepCount, .bodyMass] {
+                observations += try healthStore.observations(
+                    metric: metric,
+                    fromLocalDay: fromDay,
+                    throughLocalDay: throughDay
+                )
+            }
+            return (meals, aggregator.dailyAggregates(from: observations))
+        }.value
+
+        guard let loaded else { return }
+
+        let mealsByDay = Dictionary(uniqueKeysWithValues: loaded.meals.map { ($0.localDay, $0) })
+        let healthByDay = Dictionary(uniqueKeysWithValues: loaded.health.map { ($0.localDay, $0) })
+
+        let energy = window.map { mealsByDay[$0].map(\.confirmedCalories) }
+        let protein = window.map { mealsByDay[$0].map(\.proteinGrams) }
+        let sleep = window.map { healthByDay[$0]?.sleepSeconds.map { $0 / 3_600 } }
+        let steps = window.map { healthByDay[$0]?.stepCount }
+        let weight = window.map { day -> Double? in
+            healthByDay[day]?.bodyMassKilograms.map { $0 * TargetWeightRange.poundsPerKilogram }
+        }
+
+        pinnedMetrics = [
+            card(.energy, "Energy intake", energy, unit: "kcal", digits: 0, style: .line(FondColor.brass)),
+            card(.protein, "Protein", protein, unit: "g", digits: 0, style: .line(FondColor.State.optimal)),
+            card(.weight, "Weight", weight, unit: "lb", digits: 1, style: .line(FondColor.State.rest)),
+            card(.sleep, "Sleep", sleep, unit: "h", digits: 1, style: .bars(FondColor.State.rest)),
+            card(.steps, "Steps", steps, unit: "", digits: 0, style: .line(FondColor.State.good))
+        ]
+    }
+
+    /// Weight and sleep report their latest reading; the rest report an average,
+    /// because a single day's intake says nothing a trend card should headline.
+    private func card(
+        _ kind: TrendMetricCard.Kind,
+        _ title: String,
+        _ points: [Double?],
+        unit: String,
+        digits: Int,
+        style: Sparkline.Style
+    ) -> TrendMetricCard {
+        let known = points.compactMap { $0 }
+        let usesLatest = kind == .weight
+        let headline: Double? = usesLatest
+            ? known.last
+            : (known.isEmpty ? nil : known.reduce(0, +) / Double(known.count))
+
+        return TrendMetricCard(
+            kind: kind,
+            title: title,
+            value: headline?.formatted(.number.precision(.fractionLength(digits))),
+            unit: unit,
+            qualifier: usesLatest ? "Latest" : "\(known.count)-day average",
+            points: points,
+            style: style
+        )
     }
 
     private func apply(_ result: WeeklyReviewResult?, goals: GoalSettings?) {
