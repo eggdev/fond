@@ -243,12 +243,19 @@ final class TrendsViewModel {
             ? known.last
             : (known.isEmpty ? nil : known.reduce(0, +) / Double(known.count))
 
+        // A card with nothing behind it says so once, in the value slot. Pairing
+        // "No readings yet" with "0-day average" states the same absence twice
+        // and reads like a broken calculation.
+        let qualifier = known.isEmpty
+            ? ""
+            : (usesLatest ? "Latest" : "\(known.count)-day average")
+
         return TrendMetricCard(
             kind: kind,
             title: title,
             value: headline?.formatted(.number.precision(.fractionLength(digits))),
             unit: unit,
-            qualifier: usesLatest ? "Latest" : "\(known.count)-day average",
+            qualifier: qualifier,
             points: points,
             style: style
         )
