@@ -6,12 +6,17 @@ import {
   AppAttestVerifier,
   canonicalAnalyzePayload,
   canonicalBarcodePayload,
+  canonicalFoodSearchPayload,
   makeAppAttestVerifierTestLayer,
   sha256Hex,
   type AssertionInput,
   type AttestationInput,
 } from "../src/appAttest.js";
-import type { AnalyzeRequest, BarcodeLookupRequest } from "../src/contracts.js";
+import type {
+  AnalyzeRequest,
+  BarcodeLookupRequest,
+  FoodSearchRequest,
+} from "../src/contracts.js";
 import { AuthorizationRejected, SecurityStateError } from "../src/errors.js";
 import {
   APP_ATTEST_RATE_LIMIT_CAPACITY,
@@ -448,6 +453,54 @@ describe("InstallationSecurityCore Effect service", () => {
     expect(harness.verifier.assertionInputs[0]?.payload).toEqual(payload);
     expect(harness.database.snapshot().installation?.signCount).toBe(1);
     expect(harness.database.snapshot().requests.has(request.requestId)).toBe(true);
+  });
+
+  it("authorizes the canonical food search payload and burns the challenge once", async () => {
+    const harness = makeHarness();
+    await attest(harness);
+    const request: FoodSearchRequest = {
+      schemaVersion: 1,
+      requestId: "123E4567-E89B-42D3-A456-426614174010",
+      query: "chicken thigh",
+      challenge: (await issueChallenge(harness)).challenge,
+    };
+    const payload = canonicalFoodSearchPayload({
+      requestId: request.requestId,
+      query: request.query,
+      challenge: request.challenge,
+    });
+    expect(new TextDecoder().decode(payload)).toBe(
+      JSON.stringify({
+        challenge: request.challenge,
+        query: "chicken thigh",
+        requestId: "123e4567-e89b-42d3-a456-426614174010",
+      }),
+    );
+
+    await runCore(harness, (security) =>
+      security.authorizeFoodSearch({
+        keyId,
+        assertion: Buffer.from(`1:${sha256Hex(payload)}`, "utf8"),
+        request,
+      }),
+    );
+
+    expect(harness.verifier.assertionInputs).toHaveLength(1);
+    expect(harness.verifier.assertionInputs[0]?.payload).toEqual(payload);
+    expect(harness.database.snapshot().installation?.signCount).toBe(1);
+    expect(harness.database.snapshot().requests.has(request.requestId)).toBe(true);
+
+    const replayed = await authorizationFailure(
+      runCore(harness, (security) =>
+        security.authorizeFoodSearch({
+          keyId,
+          assertion: Buffer.from(`2:${sha256Hex(payload)}`, "utf8"),
+          request,
+        }),
+      ),
+    );
+    expect(replayed.code).toBe("challenge_invalid");
+    expect(harness.database.snapshot().installation?.signCount).toBe(1);
   });
 
   it("enforces the inherited twenty-request global ingress budget", async () => {

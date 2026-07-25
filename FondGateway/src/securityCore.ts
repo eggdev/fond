@@ -6,11 +6,16 @@ import {
   AppAttestVerifier,
   canonicalAnalyzePayload,
   canonicalBarcodePayload,
+  canonicalFoodSearchPayload,
   decodeStrictBase64,
   isValidAppAttestKeyId,
   sha256Hex,
 } from "./appAttest.js";
-import type { AnalyzeRequest, BarcodeLookupRequest } from "./contracts.js";
+import type {
+  AnalyzeRequest,
+  BarcodeLookupRequest,
+  FoodSearchRequest,
+} from "./contracts.js";
 import { AuthorizationRejected, SecurityStateError } from "./errors.js";
 
 export const CHALLENGE_TTL_MILLISECONDS = 5 * 60 * 1_000;
@@ -97,6 +102,12 @@ export interface BarcodeAuthorizationRequest {
   readonly request: BarcodeLookupRequest;
 }
 
+export interface FoodSearchAuthorizationRequest {
+  readonly keyId: string;
+  readonly assertion: Uint8Array;
+  readonly request: FoodSearchRequest;
+}
+
 export interface InstallationSecurityOptions {
   readonly now?: () => number;
   readonly randomBytes?: (length: number) => Uint8Array;
@@ -120,6 +131,9 @@ export interface InstallationSecurityCoreService {
   ) => Effect.Effect<void, AuthorizationRejected | SecurityStateError>;
   readonly authorizeBarcode: (
     input: BarcodeAuthorizationRequest,
+  ) => Effect.Effect<void, AuthorizationRejected | SecurityStateError>;
+  readonly authorizeFoodSearch: (
+    input: FoodSearchAuthorizationRequest,
   ) => Effect.Effect<void, AuthorizationRejected | SecurityStateError>;
 }
 
@@ -400,6 +414,22 @@ export function InstallationSecurityCoreLayer(
           validatePayload: Effect.void,
         });
 
+      const authorizeFoodSearch: InstallationSecurityCoreService["authorizeFoodSearch"] = (
+        input,
+      ) =>
+        authorizeSignedRequest({
+          keyId: input.keyId,
+          assertion: input.assertion,
+          challenge: input.request.challenge,
+          requestId: input.request.requestId,
+          payload: canonicalFoodSearchPayload({
+            requestId: input.request.requestId,
+            query: input.request.query,
+            challenge: input.request.challenge,
+          }),
+          validatePayload: Effect.void,
+        });
+
       return InstallationSecurityCore.of({
         enforceRateLimit,
         checkHealth,
@@ -408,6 +438,7 @@ export function InstallationSecurityCoreLayer(
         attest,
         authorizeAnalyze,
         authorizeBarcode,
+        authorizeFoodSearch,
       });
     }),
   );

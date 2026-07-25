@@ -130,7 +130,10 @@ final class ShellNavigationUITests: XCTestCase {
 
         XCTAssertTrue(app.buttons["Analyze a meal"].exists, "Photo capture is unreachable from the log sheet.")
         XCTAssertTrue(app.descendants(matching: .any)["log-mode-scan"].exists, "Barcode scan is unreachable.")
-        XCTAssertTrue(app.descendants(matching: .any)["log-mode-quick-add"].exists, "Manual entry is unreachable.")
+        XCTAssertTrue(
+            app.descendants(matching: .any)["log-mode-search"].exists,
+            "Food search is unreachable."
+        )
     }
 
     /// Logging offers to take itself back, and undoing restores the previous total.
@@ -138,20 +141,7 @@ final class ShellNavigationUITests: XCTestCase {
         app = launchCompletedApp()
         _ = app.descendants(matching: .any)["today-target"].waitForExistence(timeout: 8)
 
-        app.descendants(matching: .any)["log-pill"].firstMatch.tap()
-        let quickAdd = app.descendants(matching: .any)["log-mode-quick-add"].firstMatch
-        XCTAssertTrue(quickAdd.waitForExistence(timeout: 5))
-        quickAdd.tap()
-
-        let name = app.textFields["manual-meal-name"]
-        XCTAssertTrue(name.waitForExistence(timeout: 5))
-        name.tap()
-        name.typeText("Fixture lunch\n")
-        let calories = app.textFields["manual-meal-calories"]
-        calories.tap()
-        calories.typeText("650")
-        if app.toolbars.buttons["Done"].exists { app.toolbars.buttons["Done"].tap() }
-        app.buttons["manual-meal-save"].tap()
+        logFoodBySearch("chicken thigh", in: app)
 
         let toast = app.descendants(matching: .any)["undo-toast"].firstMatch
         XCTAssertTrue(toast.waitForExistence(timeout: 5), "Logging did not offer an undo.")
@@ -160,7 +150,7 @@ final class ShellNavigationUITests: XCTestCase {
         app.buttons["undo-log"].firstMatch.tap()
 
         XCTAssertTrue(
-            app.staticTexts["650 kcal"].waitForNonExistence(timeout: 6),
+            app.staticTexts["209 kcal"].waitForNonExistence(timeout: 6),
             "Undo did not remove the logged meal."
         )
     }

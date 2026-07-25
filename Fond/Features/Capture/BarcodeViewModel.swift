@@ -56,14 +56,14 @@ final class BarcodeViewModel {
     }
 
     var barcode: GTIN? { result?.barcode }
-    var candidates: [BarcodeCandidate] { result?.candidates ?? [] }
+    var candidates: [FoodCandidate] { result?.candidates ?? [] }
 
-    var selectedCandidate: BarcodeCandidate? {
+    var selectedCandidate: FoodCandidate? {
         guard candidates.indices.contains(selectedCandidateIndex) else { return nil }
         return candidates[selectedCandidateIndex]
     }
 
-    var scaledNutrition: BarcodeScaledNutrition? {
+    var scaledNutrition: FoodScaledNutrition? {
         try? selectedCandidate?.scaledNutrition(quantity: servingQuantity)
     }
 
@@ -86,7 +86,7 @@ final class BarcodeViewModel {
         case .invalidBarcode:
             "Enter a valid 8, 12, 13, or 14 digit barcode, including its check digit."
         case .notFound:
-            "No catalog food matched this barcode. Check the digits or enter the meal manually."
+            "No catalog food matched this barcode. Check the digits, or search for the food by name."
         case .cameraUnavailable:
             "The camera scanner is unavailable. Enter the barcode digits below instead."
         case .network:
@@ -96,7 +96,7 @@ final class BarcodeViewModel {
         case .malformedResponse:
             "The barcode service returned data Fond couldn’t safely use. Try again."
         case .serviceUnavailable:
-            "Barcode lookup is unavailable right now. Try again or enter the meal manually."
+            "Barcode lookup is unavailable right now. Try again, or search for the food by name."
         case .saveFailed:
             "This catalog food couldn’t be saved. Check the serving and try again."
         case nil:
@@ -157,7 +157,7 @@ final class BarcodeViewModel {
         let timestamp = now()
         let meal: Meal
         do {
-            meal = try lifecycle.confirmBarcode(
+            meal = try lifecycle.confirmSingleItem(
                 item: item,
                 at: timestamp,
                 localDay: localDayAtSave(timestamp)

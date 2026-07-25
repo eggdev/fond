@@ -5,11 +5,9 @@ struct NutritionLabelConfirmationView: View {
     let didConfirm: () -> Void
     let didSaveRecipe: (Recipe) -> Void
 
-    @State private var servingsText = "1"
     @State private var recipeName = ""
     @State private var savedRecipeName: String?
     @State private var errorMessage: String?
-    @FocusState private var servingsFocused: Bool
 
     var body: some View {
         FondScaffold(chapter: model.phase == .confirmed ? "SAVED · NUTRITION LABEL" : "REVIEW · NUTRITION LABEL") {
@@ -46,23 +44,19 @@ struct NutritionLabelConfirmationView: View {
 
                 VStack(alignment: .leading, spacing: 10) {
                     sectionLabel("CONSUMED SERVINGS")
-                    TextField("Consumed servings", text: $servingsText)
-                        .font(.system(.title, design: .serif, weight: .semibold).monospacedDigit())
-                        .foregroundStyle(FondColor.textPrimary)
-                        .keyboardType(.decimalPad)
-                        .focused($servingsFocused)
-                        .padding(.vertical, 10)
-                        .overlay(alignment: .bottom) {
-                            Rectangle().fill(FondColor.border).frame(height: 1)
-                        }
-                        .disabled(model.phase == .confirmed)
-                        .accessibilityIdentifier("label-consumed-servings")
-                    if model.phase != .confirmed {
-                        Button("Update servings") { updateServings() }
-                            .buttonStyle(.bordered)
-                            .tint(FondColor.State.optimal)
-                            .accessibilityIdentifier("label-update-servings")
-                    }
+                    AmountStepper(
+                        amount: model.consumedServings,
+                        unit: model.consumedServings == 1 ? "serving" : "servings",
+                        step: 0.5,
+                        maximum: 100,
+                        numeralSize: 28,
+                        accessibilityName: "this label",
+                        amountIdentifier: "label-consumed-servings",
+                        decrementIdentifier: "label-servings-decrement",
+                        incrementIdentifier: "label-servings-increment",
+                        onChange: applyServings
+                    )
+                    .disabled(model.phase == .confirmed)
                 }
 
                 if let totals = model.labelTotals {
@@ -131,12 +125,6 @@ struct NutritionLabelConfirmationView: View {
                 .accessibilityIdentifier("label-confirm-meal")
             }
         }
-        .toolbar {
-            ToolbarItemGroup(placement: .keyboard) {
-                Spacer()
-                Button("Done") { servingsFocused = false }
-            }
-        }
     }
 
     private func metric(_ label: String, _ value: String) -> some View {
@@ -170,22 +158,19 @@ struct NutritionLabelConfirmationView: View {
     }
 
 
-    private func updateServings() {
-        guard let servings = LocalizedDecimalParser.parse(servingsText) else {
-            errorMessage = "Enter a value from 0.01 to 100 servings."
-            return
-        }
+    /// Applies a stepped servings value. The stepper can only emit bounded,
+    /// finite numbers, so the failure path here is the model rejecting a value
+    /// outside its own range rather than an unparseable string.
+    private func applyServings(_ servings: Double) {
         do {
             try model.setConsumedServings(servings)
             errorMessage = nil
-            servingsFocused = false
         } catch {
             errorMessage = "Enter a value from 0.01 to 100 servings."
         }
     }
 
     private func confirm() {
-        updateServings()
         guard errorMessage == nil else { return }
         do {
             try model.confirm()

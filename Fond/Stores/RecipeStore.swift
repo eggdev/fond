@@ -127,6 +127,10 @@ private struct RecipeItemRecord: Codable, FetchableRecord, PersistableRecord, Se
     let nutritionLicense: String?
     let nutritionLicenseURL: String?
     let nutritionCorrectionFields: String
+    let basisCalories: Double?
+    let basisProteinGrams: Double?
+    let basisCarbohydrateGrams: Double?
+    let basisFatGrams: Double?
 
     init(item: RecipeItem, recipeID: UUID, position: Int) {
         id = item.id.uuidString
@@ -151,6 +155,10 @@ private struct RecipeItemRecord: Codable, FetchableRecord, PersistableRecord, Se
         nutritionLicenseURL = item.nutritionProvenance?.licenseURL
         nutritionCorrectionFields = item.nutritionProvenance?
             .correctionFields.map(\.rawValue).joined(separator: ",") ?? ""
+        basisCalories = item.nutritionProvenance?.basisCalories
+        basisProteinGrams = item.nutritionProvenance?.basisProteinGrams
+        basisCarbohydrateGrams = item.nutritionProvenance?.basisCarbohydrateGrams
+        basisFatGrams = item.nutritionProvenance?.basisFatGrams
     }
 
     var domainItem: RecipeItem {
@@ -170,7 +178,11 @@ private struct RecipeItemRecord: Codable, FetchableRecord, PersistableRecord, Se
                 attribution: nutritionAttribution,
                 license: nutritionLicense,
                 licenseURL: nutritionLicenseURL,
-                correctionFields: correctionFields
+                correctionFields: correctionFields,
+                basisCalories: basisCalories,
+                basisProteinGrams: basisProteinGrams,
+                basisCarbohydrateGrams: basisCarbohydrateGrams,
+                basisFatGrams: basisFatGrams
             )
         }
         return RecipeItem(

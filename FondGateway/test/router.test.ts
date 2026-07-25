@@ -39,6 +39,12 @@ const SecurityLayer = Layer.succeed(
       calls.push(`authorize-barcode:${input.keyId}:${new TextDecoder().decode(input.assertion)}`);
       return Effect.void;
     },
+    authorizeFoodSearch: (input) => {
+      calls.push(
+        `authorize-search:${input.keyId}:${new TextDecoder().decode(input.assertion)}`,
+      );
+      return Effect.void;
+    },
   }),
 );
 
@@ -92,6 +98,26 @@ const BarcodeLayer = Layer.succeed(
         license: "Open Database License (ODbL) v1.0",
         licenseURL: "https://opendatacommons.org/licenses/odbl/1-0/",
         servingDescription: "2 tbsp (37 g)",
+      }]);
+    },
+    searchByName: (query) => {
+      calls.push(`search:${query}`);
+      return Effect.succeed([{
+        name: "Chicken thigh, cooked, roasted",
+        calories: 209,
+        proteinGrams: 26,
+        carbohydrateGrams: 0,
+        fatGrams: 10.9,
+        provider: "usda_fooddata_central",
+        externalFoodID: "171477",
+        retrievedAt: "2026-07-24T12:00:00.000Z",
+        nutrientBasis: "per_100_grams",
+        servingMassGrams: 100,
+        servingVolumeMilliliters: null,
+        attribution: "U.S. Department of Agriculture, Agricultural Research Service",
+        license: "CC0 1.0 Universal",
+        licenseURL: "https://creativecommons.org/publicdomain/zero/1.0/",
+        servingDescription: "100 g",
       }]);
     },
   }),
@@ -264,6 +290,7 @@ describe("FondGateway router", () => {
       BarcodeResolver,
       BarcodeResolver.of({
         resolve: () => Effect.fail(new FoodLookupFailure("BARCODE_NOT_FOUND")),
+        searchByName: () => Effect.succeed([]),
       }),
     );
     const missingWeb = HttpApp.toWebHandlerLayer(
@@ -376,6 +403,7 @@ describe("FondGateway router", () => {
         attest: () => Effect.void,
         authorizeAnalyze: () => Effect.void,
         authorizeBarcode: () => Effect.void,
+        authorizeFoodSearch: () => Effect.void,
       }),
     );
     const unavailableWeb = HttpApp.toWebHandlerLayer(

@@ -24,6 +24,12 @@ export interface CanonicalBarcodeInput {
   readonly challenge: string;
 }
 
+export interface CanonicalFoodSearchInput {
+  readonly requestId: string;
+  readonly query: string;
+  readonly challenge: string;
+}
+
 export interface AttestationInput {
   readonly keyId: string;
   readonly challenge: string;
@@ -84,6 +90,17 @@ export function canonicalBarcodePayload(input: CanonicalBarcodeInput): Uint8Arra
     barcode: input.barcode,
     challenge: input.challenge,
     requestId: input.requestId,
+  });
+  return new TextEncoder().encode(canonicalJSON);
+}
+
+// The client signs the lowercased request identifier, so normalize it here
+// rather than trusting the casing that arrived on the wire.
+export function canonicalFoodSearchPayload(input: CanonicalFoodSearchInput): Uint8Array {
+  const canonicalJSON = JSON.stringify({
+    challenge: input.challenge,
+    query: input.query,
+    requestId: input.requestId.toLowerCase(),
   });
   return new TextEncoder().encode(canonicalJSON);
 }

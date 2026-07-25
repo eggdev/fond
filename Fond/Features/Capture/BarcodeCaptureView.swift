@@ -3,7 +3,7 @@ import SwiftUI
 struct BarcodeCaptureView: View {
     @Bindable var model: BarcodeViewModel
     let didSave: (Meal) -> Void
-    let openManual: () -> Void
+    let openFoodSearch: () -> Void
 
     @Environment(\.dismiss) private var dismiss
     @FocusState private var isBarcodeFieldFocused: Bool
@@ -112,10 +112,10 @@ struct BarcodeCaptureView: View {
                             }
 
                             if model.error == .notFound || model.error == .serviceUnavailable {
-                                Button("Enter meal manually", action: openManual)
+                                Button("Search for a food", action: openFoodSearch)
                                     .buttonStyle(.bordered)
                                     .tint(FondColor.textPrimary)
-                                    .accessibilityIdentifier("barcode-enter-manually")
+                                    .accessibilityIdentifier("barcode-search-food")
                             }
                         }
                     }

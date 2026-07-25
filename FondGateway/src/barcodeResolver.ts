@@ -5,6 +5,7 @@ import { Context, Effect, Layer } from "effect";
 import {
   MAX_BARCODE_CANDIDATES,
   decodeBarcodeLookupResponse,
+  decodeFoodSearchResponse,
   normalizeGTIN,
   type BarcodeCandidate,
 } from "./contracts.js";
@@ -27,6 +28,9 @@ export type Fetch = (
 export interface BarcodeResolverService {
   readonly resolve: (
     barcode: string,
+  ) => Effect.Effect<ReadonlyArray<BarcodeCandidate>, FoodLookupFailure>;
+  readonly searchByName: (
+    query: string,
   ) => Effect.Effect<ReadonlyArray<BarcodeCandidate>, FoodLookupFailure>;
 }
 
@@ -64,6 +68,10 @@ interface BarcodeCacheEntry {
 const MAX_BARCODE_CACHE_ENTRIES = 512;
 const USDA_PAGE_SIZE = 50;
 const MAX_USDA_SEARCH_PAGES = 5;
+const BARCODE_DATA_TYPES = ["Branded"] as const;
+// Whole foods such as chicken thigh are never Branded records.
+const NAME_SEARCH_DATA_TYPES = ["Branded", "Foundation", "SR Legacy"] as const;
+const NAME_SEARCH_CACHE_KEY_PREFIX = "name:";
 
 interface PersistentBarcodeCache {
   readonly get: (
@@ -367,14 +375,19 @@ function usdaNutrient(
   return null;
 }
 
+interface USDASearch {
+  readonly query: string;
+  readonly dataTypes: ReadonlyArray<string>;
+  // Barcode lookups must prove the returned record carries the requested GTIN.
+  // Name searches have no requested barcode, so they never apply that filter.
+  readonly requestedBarcode: string | null;
+}
+
 function decodeUSDAFood(
   value: Record<string, unknown>,
-  requestedBarcode: string,
   retrievedAt: string,
 ): BarcodeCandidate | null {
   if (
-    value.dataType !== "Branded" ||
-    !exactBarcodeMatch(value.gtinUpc, requestedBarcode) ||
     typeof value.fdcId !== "number" ||
     !Number.isSafeInteger(value.fdcId) ||
     value.fdcId <= 0 ||
@@ -451,9 +464,26 @@ function decodeUSDAFood(
   };
 }
 
+function decodeUSDASearchFood(
+  value: Record<string, unknown>,
+  search: USDASearch,
+  retrievedAt: string,
+): BarcodeCandidate | null {
+  if (search.requestedBarcode === null) {
+    return typeof value.dataType === "string" &&
+        search.dataTypes.includes(value.dataType)
+      ? decodeUSDAFood(value, retrievedAt)
+      : null;
+  }
+  return value.dataType === "Branded" &&
+      exactBarcodeMatch(value.gtinUpc, search.requestedBarcode)
+    ? decodeUSDAFood(value, retrievedAt)
+    : null;
+}
+
 function decodeUSDASearch(
   value: unknown,
-  requestedBarcode: string,
+  search: USDASearch,
   retrievedAt: string,
 ): USDASearchPage | null {
   if (!isRecord(value) || !Array.isArray(value.foods)) {
@@ -477,10 +507,14 @@ function decodeUSDASearch(
     if (!isRecord(food)) {
       continue;
     }
-    if (food.dataType === "Branded" && exactBarcodeMatch(food.gtinUpc, requestedBarcode)) {
+    if (
+      search.requestedBarcode !== null &&
+      food.dataType === "Branded" &&
+      exactBarcodeMatch(food.gtinUpc, search.requestedBarcode)
+    ) {
       exactMatchFound = true;
     }
-    const candidate = decodeUSDAFood(food, requestedBarcode, retrievedAt);
+    const candidate = decodeUSDASearchFood(food, search, retrievedAt);
     if (
       candidate !== null &&
       !seenFoodIds.has(candidate.externalFoodID) &&
@@ -514,6 +548,22 @@ export function makeBarcodeResolver(
     { readonly expiresAt: number; readonly candidates: ReadonlyArray<BarcodeCandidate> }
   >();
   const persistentCache = makePersistentBarcodeCache(configuration.cacheDatabasePath);
+
+  const rememberCandidates = (
+    cacheKey: string,
+    currentTime: number,
+    candidates: ReadonlyArray<BarcodeCandidate>,
+  ): number => {
+    if (cache.size >= MAX_BARCODE_CACHE_ENTRIES) {
+      const oldestKey = cache.keys().next().value;
+      if (oldestKey !== undefined) {
+        cache.delete(oldestKey);
+      }
+    }
+    const expiresAt = currentTime + BARCODE_CACHE_TTL_MILLISECONDS;
+    cache.set(cacheKey, { expiresAt, candidates });
+    return expiresAt;
+  };
 
   const lookupOpenFoodFacts = (
     barcode: string,
@@ -556,7 +606,7 @@ export function makeBarcodeResolver(
   };
 
   const lookupUSDAPage = (
-    barcode: string,
+    search: USDASearch,
     retrievedAt: string,
     pageNumber: number,
   ): Effect.Effect<USDASearchPage, FoodLookupFailure> => {
@@ -572,8 +622,8 @@ export function makeBarcodeResolver(
           "content-type": "application/json",
         },
         body: JSON.stringify({
-          query: barcode,
-          dataType: ["Branded"],
+          query: search.query,
+          dataType: search.dataTypes,
           pageSize: USDA_PAGE_SIZE,
           pageNumber,
         }),
@@ -586,7 +636,7 @@ export function makeBarcodeResolver(
           : Effect.fail(new FoodLookupFailure("FOOD_PROVIDER_UPSTREAM_ERROR")),
       ),
       Effect.flatMap((body) => {
-        const page = decodeUSDASearch(body, barcode, retrievedAt);
+        const page = decodeUSDASearch(body, search, retrievedAt);
         return page === null
           ? Effect.fail(new FoodLookupFailure("FOOD_PROVIDER_INVALID_RESPONSE"))
           : Effect.succeed(page);
@@ -595,7 +645,7 @@ export function makeBarcodeResolver(
   };
 
   const lookupUSDA = (
-    barcode: string,
+    search: USDASearch,
     retrievedAt: string,
   ): Effect.Effect<ReadonlyArray<BarcodeCandidate>, FoodLookupFailure> => {
     if (configuration.usdaApiKey === null) {
@@ -605,7 +655,7 @@ export function makeBarcodeResolver(
       pageNumber: number,
       accumulated: ReadonlyArray<BarcodeCandidate>,
     ): Effect.Effect<ReadonlyArray<BarcodeCandidate>, FoodLookupFailure> =>
-      lookupUSDAPage(barcode, retrievedAt, pageNumber).pipe(
+      lookupUSDAPage(search, retrievedAt, pageNumber).pipe(
         Effect.flatMap((page) => {
           const byID = new Map(
             accumulated.map((candidate) => [candidate.externalFoodID, candidate]),
@@ -644,7 +694,10 @@ export function makeBarcodeResolver(
             : Effect.fail(openFoodFactsError);
         }
 
-        return lookupUSDA(barcode, retrievedAt).pipe(
+        return lookupUSDA(
+          { query: barcode, dataTypes: BARCODE_DATA_TYPES, requestedBarcode: barcode },
+          retrievedAt,
+        ).pipe(
           Effect.match({
             onFailure: (usdaError) => ({ candidates: null, usdaError }),
             onSuccess: (candidates) => ({
@@ -700,21 +753,66 @@ export function makeBarcodeResolver(
     return resolveUncached(barcode, currentDate.toISOString()).pipe(
       Effect.tap((candidates) =>
         Effect.sync(() => {
-          if (cache.size >= MAX_BARCODE_CACHE_ENTRIES) {
-            const oldestKey = cache.keys().next().value;
-            if (oldestKey !== undefined) {
-              cache.delete(oldestKey);
-            }
-          }
-          const expiresAt = currentDate.getTime() + BARCODE_CACHE_TTL_MILLISECONDS;
-          cache.set(normalizedBarcode, { expiresAt, candidates });
+          const expiresAt = rememberCandidates(
+            normalizedBarcode,
+            currentDate.getTime(),
+            candidates,
+          );
           persistentCache?.set(normalizedBarcode, expiresAt, candidates);
         }),
       ),
     );
   };
 
-  return BarcodeResolver.of({ resolve });
+  const searchByName: BarcodeResolverService["searchByName"] = (query) => {
+    const searchQuery = query.trim();
+    // An absent key means the catalogue was never consulted. Reporting that as
+    // an empty result would be indistinguishable from a genuine no-match, and
+    // the client would tell the user their food does not exist.
+    if (configuration.usdaApiKey === null) {
+      return Effect.fail(new FoodLookupFailure("FOOD_SEARCH_UNCONFIGURED"));
+    }
+    if (searchQuery.length === 0) {
+      return Effect.succeed([]);
+    }
+    // Digit-only GTIN keys cannot collide with this namespace.
+    const cacheKey = `${NAME_SEARCH_CACHE_KEY_PREFIX}${searchQuery.toLowerCase()}`;
+    const currentDate = now();
+    const cached = cache.get(cacheKey);
+    if (cached !== undefined && cached.expiresAt > currentDate.getTime()) {
+      return Effect.succeed(cached.candidates);
+    }
+    cache.delete(cacheKey);
+
+    return lookupUSDA(
+      {
+        query: searchQuery,
+        dataTypes: NAME_SEARCH_DATA_TYPES,
+        requestedBarcode: null,
+      },
+      currentDate.toISOString(),
+    ).pipe(
+      Effect.flatMap((candidates) =>
+        candidates.length === 0
+          ? Effect.succeed<ReadonlyArray<BarcodeCandidate>>([])
+          : decodeFoodSearchResponse({
+            schemaVersion: 1,
+            query: searchQuery,
+            candidates,
+          }).pipe(Effect.map((response) => response.candidates)),
+      ),
+      Effect.tap((candidates) =>
+        Effect.sync(() => {
+          // An empty result is a miss, not a fact worth holding for a day.
+          if (candidates.length > 0) {
+            rememberCandidates(cacheKey, currentDate.getTime(), candidates);
+          }
+        }),
+      ),
+    );
+  };
+
+  return BarcodeResolver.of({ resolve, searchByName });
 }
 
 export function BarcodeResolverLive(

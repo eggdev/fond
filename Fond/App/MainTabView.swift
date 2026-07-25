@@ -4,10 +4,9 @@ struct MainTabView: View {
     @Environment(\.scenePhase) private var scenePhase
 
     @State private var selectedTab = TabSelection.today
-    @State private var editorPresentation: EditorPresentation?
+    @State private var presentation: LogPresentation?
     @State private var capturePresentation: CapturePresentation?
     @State private var undoableEntry: UndoableEntry?
-    @State private var showsLogSheet = false
     @State private var todayModel: TodayViewModel
     @State private var historyModel: HistoryViewModel
     @State private var trendsModel: TrendsViewModel
@@ -19,6 +18,7 @@ struct MainTabView: View {
     private let captureCamera: any CaptureCameraProviding
     private let healthRefresh: HealthRefreshCoordinator
     private let mealStore: MealStore
+    private let foodSearch: any FoodSearching
 
     init(
         dependencies: AppDependencies,
@@ -31,6 +31,7 @@ struct MainTabView: View {
         captureLifecycle = dependencies.mealCaptureLifecycle
         captureCamera = dependencies.captureCamera
         healthRefresh = dependencies.healthRefresh
+        foodSearch = dependencies.foodSearch
         _todayModel = State(initialValue: TodayViewModel(
             mealStore: store,
             fallbackTarget: fallbackTarget,
@@ -67,9 +68,9 @@ struct MainTabView: View {
                 NavigationStack {
                     TodayView(
                         model: todayModel,
-                        addMeal: { editorPresentation = EditorPresentation(meal: nil) },
+                        addMeal: { presentation = .foodSearch },
                         capturePhoto: presentCapture,
-                        editMeal: { editorPresentation = EditorPresentation(meal: $0) }
+                        editMeal: { presentation = .editing($0) }
                     )
                 }
             }
@@ -103,65 +104,79 @@ struct MainTabView: View {
         // would nest glass inside glass and read as a seam.
         .tabViewBottomAccessory {
             LogPill(balance: todayModel.calorieBalance) {
-                showsLogSheet = true
+                presentation = .logSheet
             } longPressAction: {
                 presentCapture()
             }
         }
         .overlay(alignment: .bottom) { undoLayer }
-        .sheet(isPresented: $showsLogSheet) {
-            LogSheet(
-                savedMeals: libraryModel.savedMeals,
-                likelyOccasion: MealOccasion(consumedAt: .now),
-                onPhoto: {
-                    showsLogSheet = false
-                    presentCapture()
-                },
-                onScan: {
-                    showsLogSheet = false
-                    presentCapture()
-                },
-                onQuickAdd: {
-                    showsLogSheet = false
-                    editorPresentation = EditorPresentation(meal: nil)
-                },
-                onLogSaved: { recipe in logSaved(recipe) }
-            )
-            .task { await libraryModel.load() }
-        }
-        .sheet(item: $editorPresentation) { presentation in
-            NavigationStack {
-                ManualMealEditor(
-                    model: captureLifecycle.makeMealEditorViewModel(
-                        meal: presentation.meal,
-                        localDay: todayModel.localDay,
-                        localDayAtSave: { LocalDay.identifier(for: $0) }
-                    ),
-                    didSave: { meal in
-                        // Editing an existing entry is not an "undo me" moment;
-                        // only a fresh log offers to take itself back.
-                        if presentation.meal == nil { offerUndo(for: meal) }
-                        refreshAfterChange()
-                    }
+        // One sheet modifier, not three. SwiftUI reliably honours a single
+        // sheet presentation per view; stacking several leaves the later ones
+        // rendering but inert — their controls appear and report as hittable
+        // while never receiving the tap.
+        .sheet(item: $presentation) { destination in
+            switch destination {
+            case .logSheet:
+                LogSheet(
+                    savedMeals: libraryModel.savedMeals,
+                    likelyOccasion: MealOccasion(consumedAt: .now),
+                    onPhoto: {
+                        presentation = nil
+                        presentCapture()
+                    },
+                    onScan: {
+                        presentation = nil
+                        presentCapture()
+                    },
+                    onSearch: { presentation = .foodSearch },
+                    onLogSaved: { recipe in logSaved(recipe) }
                 )
+                .task { await libraryModel.load() }
+
+            case .editing(let meal):
+                NavigationStack {
+                    LoggedMealEditor(
+                        model: captureLifecycle.makeLoggedMealEditorViewModel(meal: meal),
+                        foodSearch: foodSearch,
+                        didSave: { _ in refreshAfterChange() }
+                    )
+                }
+                .presentationBackground(FondColor.canvas)
+
+            case .foodSearch:
+                NavigationStack {
+                    FoodSearchView(
+                        search: foodSearch,
+                        remainingBefore: todayModel.caloriesRemaining,
+                        onConfirm: { item in
+                            presentation = nil
+                            logSearched(item)
+                        },
+                        onUnavailable: {
+                            presentation = nil
+                            presentCapture()
+                        }
+                    )
+                }
+                .presentationBackground(FondColor.canvas)
             }
-            .presentationBackground(FondColor.canvas)
         }
-        .fullScreenCover(item: $capturePresentation) { presentation in
+        .fullScreenCover(item: $capturePresentation) { capture in
             NavigationStack {
                 CaptureView(
-                    model: presentation.model,
+                    model: capture.model,
                     captureCamera: captureCamera,
                     didSave: { meal in
                         offerUndo(for: meal)
                         refreshAfterChange()
                     },
-                    openManual: {
+                    openFoodSearch: {
                         Task { @MainActor in
                             await Task.yield()
-                            editorPresentation = EditorPresentation(meal: nil)
+                            presentation = .foodSearch
                         }
-                    }
+                    },
+                    foodSearch: foodSearch
                 )
             }
         }
@@ -264,6 +279,22 @@ struct MainTabView: View {
         }
     }
 
+    /// Logs one catalogue food as its own meal, the same way a barcode scan
+    /// does — by the time it arrives the item is already fully resolved.
+    private func logSearched(_ item: MealItem) {
+        do {
+            let meal = try captureLifecycle.confirmSingleItem(
+                item: item,
+                at: .now,
+                localDay: LocalDay.identifier()
+            )
+            offerUndo(for: meal)
+            refreshAfterChange()
+        } catch {
+            // The sheet has already dismissed; the day simply does not change.
+        }
+    }
+
     private func presentCapture() {
         capturePresentation = CapturePresentation(
             model: captureLifecycle.makeAnalysisViewModel()
@@ -286,13 +317,27 @@ struct MainTabView: View {
         case library
     }
 
-    private struct EditorPresentation: Identifiable {
-        let id = UUID()
-        let meal: Meal?
-    }
-
     private struct CapturePresentation: Identifiable {
         let id = UUID()
         let model: AnalysisViewModel
+    }
+
+    /// The one thing this shell can have on screen over the tabs.
+    ///
+    /// Modelled as a single value rather than a handful of booleans so there is
+    /// exactly one sheet modifier to drive, and so two destinations can never
+    /// both believe they are showing.
+    private enum LogPresentation: Identifiable {
+        case logSheet
+        case editing(Meal)
+        case foodSearch
+
+        var id: String {
+            switch self {
+            case .logSheet: "log-sheet"
+            case .editing(let meal): "editing-\(meal.id.uuidString)"
+            case .foodSearch: "food-search"
+            }
+        }
     }
 }

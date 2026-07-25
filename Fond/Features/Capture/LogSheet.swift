@@ -11,7 +11,7 @@ struct LogSheet: View {
     let likelyOccasion: MealOccasion
     let onPhoto: () -> Void
     let onScan: () -> Void
-    let onQuickAdd: () -> Void
+    let onSearch: () -> Void
     let onLogSaved: (Recipe) -> Void
 
     @Environment(\.dismiss) private var dismiss
@@ -81,7 +81,7 @@ struct LogSheet: View {
         .frame(minHeight: FondMetrics.minimumTapTarget)
         .background(FondColor.surface)
         .clipShape(Capsule())
-        .overlay { Capsule().stroke(FondColor.hairline, lineWidth: 1) }
+        .overlay { Capsule().stroke(FondColor.hairline, lineWidth: 1).allowsHitTesting(false) }
     }
 
     private var modes: some View {
@@ -89,8 +89,8 @@ struct LogSheet: View {
             modeButton("Recents", systemImage: "clock", isActive: true) {}
             modeButton("Scan", systemImage: "barcode.viewfinder", isActive: false, action: onScan)
                 .accessibilityIdentifier("log-mode-scan")
-            modeButton("Quick add", systemImage: "square.and.pencil", isActive: false, action: onQuickAdd)
-                .accessibilityIdentifier("log-mode-quick-add")
+            modeButton("Search", systemImage: "magnifyingglass", isActive: false, action: onSearch)
+                .accessibilityIdentifier("log-mode-search")
             // Photo opens the analysis flow, which offers both a photo and a
             // written description. The label and identifier are the ones the
             // capture journey has always used.

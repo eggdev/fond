@@ -45,7 +45,8 @@ struct CaptureView: View {
     @Bindable var model: AnalysisViewModel
     let captureCamera: any CaptureCameraProviding
     let didSave: (Meal) -> Void
-    let openManual: () -> Void
+    let openFoodSearch: () -> Void
+    let foodSearch: any FoodSearching
 
     @Environment(\.dismiss) private var dismiss
     @State private var inputMode: CaptureInputMode = .mealPhoto
@@ -59,43 +60,7 @@ struct CaptureView: View {
     @FocusState private var isDescriptionFocused: Bool
 
     var body: some View {
-        Group {
-            switch model.phase {
-            case .awaitingConfirmation, .confirmed:
-                if model.nutritionLabel == nil {
-                    AnalysisConfirmationView(
-                        model: model,
-                        didConfirm: publishConfirmedMeal,
-                        didSaveRecipe: { recipe in
-                            recipes.removeAll { $0.id == recipe.id }
-                            recipes.insert(recipe, at: 0)
-                        }
-                    )
-                } else {
-                    NutritionLabelConfirmationView(
-                        model: model,
-                        didConfirm: publishConfirmedMeal,
-                        didSaveRecipe: { recipe in
-                            recipes.removeAll { $0.id == recipe.id }
-                            recipes.insert(recipe, at: 0)
-                        }
-                    )
-                }
-            case .processing:
-                statusView(
-                    chapter: "SAVED · ANALYZING",
-                    title: model.isTextOnly ? "Estimating the meal." : "Reading the photo.",
-                    body: model.isTextOnly
-                        ? "Your description is saved locally. Keep Fond open or return later; the draft survives either way."
-                        : "The local photo is already safe. Keep Fond open or return later; the draft survives either way.",
-                    symbol: model.isTextOnly ? "text.alignleft" : "viewfinder"
-                )
-            case .waitingForRetry, .manualRetryRequired:
-                retryView
-            case .idle:
-                captureMenu
-            }
-        }
+        content
         .navigationTitle("Capture meal")
         .navigationBarTitleDisplayMode(.inline)
         .toolbarBackground(FondColor.canvas, for: .navigationBar)
@@ -133,10 +98,10 @@ struct CaptureView: View {
                         didSave(meal)
                         dismiss()
                     },
-                    openManual: {
+                    openFoodSearch: {
                         barcodePresentation = nil
                         dismiss()
-                        openManual()
+                        openFoodSearch()
                     }
                 )
             }
@@ -158,6 +123,53 @@ struct CaptureView: View {
         } message: {
             Text("Your meal details have not been analyzed or saved.")
         }
+    }
+
+    /// Split out of `body` so the type checker has a budget to work in: the
+    /// phase switch plus the sheet, cover, task, and alert chain below tipped
+    /// over the limit as a single expression.
+    @ViewBuilder
+    private var content: some View {
+        switch model.phase {
+        case .awaitingConfirmation, .confirmed:
+            confirmation
+        case .processing:
+            statusView(
+                chapter: "SAVED · ANALYZING",
+                title: model.isTextOnly ? "Estimating the meal." : "Reading the photo.",
+                body: model.isTextOnly
+                    ? "Your description is saved locally. Keep Fond open or return later; the draft survives either way."
+                    : "The local photo is already safe. Keep Fond open or return later; the draft survives either way.",
+                symbol: model.isTextOnly ? "text.alignleft" : "viewfinder"
+            )
+        case .waitingForRetry, .manualRetryRequired:
+            retryView
+        case .idle:
+            captureMenu
+        }
+    }
+
+    @ViewBuilder
+    private var confirmation: some View {
+        if model.nutritionLabel == nil {
+            AnalysisConfirmationView(
+                model: model,
+                didConfirm: publishConfirmedMeal,
+                didSaveRecipe: rememberRecipe,
+                foodSearch: foodSearch
+            )
+        } else {
+            NutritionLabelConfirmationView(
+                model: model,
+                didConfirm: publishConfirmedMeal,
+                didSaveRecipe: rememberRecipe
+            )
+        }
+    }
+
+    private func rememberRecipe(_ recipe: Recipe) {
+        recipes.removeAll { $0.id == recipe.id }
+        recipes.insert(recipe, at: 0)
     }
 
 
@@ -213,13 +225,13 @@ struct CaptureView: View {
                         .tint(FondColor.State.optimal)
                         .accessibilityHint("Scans a package barcode or lets you enter its digits")
                         .accessibilityIdentifier("capture-scan-barcode")
-                        Button("Enter manually") {
+                        Button("Search for a food") {
                             dismiss()
-                            openManual()
+                            openFoodSearch()
                         }
                         .buttonStyle(.bordered)
                         .tint(FondColor.textPrimary)
-                        .accessibilityIdentifier("capture-enter-manually")
+                        .accessibilityIdentifier("capture-search-food")
                     }
 
                     if inputMode != .nutritionLabel, !recipes.isEmpty {
@@ -602,14 +614,18 @@ struct CaptureView: View {
                 Text(model.errorMessage ?? "The local draft remains available for another attempt.")
                     .fondType(FondTypography.body()).foregroundStyle(FondColor.textBodyWarm)
             }
+            // Scoped to the message rather than the whole scaffold: an
+            // identifier on the container overrides the ones its children
+            // declare, which would swallow the action button's own.
+            .accessibilityIdentifier(model.isOffline ? "analysis-offline" : "analysis-retry")
         } action: {
             if model.isConfigurationUnavailable {
-                Button("Enter manually") {
+                Button("Search for a food") {
                     dismiss()
-                    openManual()
+                    openFoodSearch()
                 }
                 .primaryActionStyle()
-                .accessibilityIdentifier("analysis-enter-manually")
+                .accessibilityIdentifier("analysis-search-food")
             } else {
                 Button("Retry now") {
                     Task { await model.retryNow() }
@@ -618,7 +634,6 @@ struct CaptureView: View {
                 .accessibilityIdentifier("analysis-retry-now")
             }
         }
-        .accessibilityIdentifier(model.isOffline ? "analysis-offline" : "analysis-retry")
     }
 
     private func statusView(

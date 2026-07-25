@@ -4,7 +4,7 @@ import XCTest
 @testable import Fond
 
 final class AppDatabaseTests: XCTestCase {
-    private let expectedMigrationCount = 9
+    private let expectedMigrationCount = 10
     func testVerificationStorageRelaunchUsesSameDisposableRoot() throws {
         let support = FileManager.default.temporaryDirectory.appending(
             path: UUID().uuidString,

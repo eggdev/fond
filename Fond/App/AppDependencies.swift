@@ -16,6 +16,7 @@ final class AppDependencies {
     let dataExporter: any DataExporting
     let resetService: any LocalDataResetting
     let healthDataAvailable: Bool
+    let foodSearch: any FoodSearching
 
     init(
         database: AppDatabase,
@@ -25,6 +26,7 @@ final class AppDependencies {
         onboardingHealthSync: (any OnboardingHealthSyncing)? = nil,
         analyzer: any MealAnalyzing,
         barcodeLookup: any BarcodeLookingUp = UnavailableBarcodeLookup(),
+        foodSearch: any FoodSearching = UnavailableFoodSearch(),
         captureCamera: any CaptureCameraProviding = SystemCaptureCamera(),
         healthDataAvailable: Bool = HealthKitClient.isHealthDataAvailable,
         appAttestKeyStore: any AppAttestKeyStoring = KeychainAppAttestKeyStore()
@@ -41,10 +43,12 @@ final class AppDependencies {
             )
         )
         self.onboardingHealthSync = onboardingHealthSync ?? healthSync
+        self.foodSearch = foodSearch
         mealCaptureLifecycle = MealCaptureLifecycle(
             database: database,
             analyzer: analyzer,
             barcodeLookup: barcodeLookup,
+            foodSearch: foodSearch,
             imageDirectory: storage.mealImageDirectory
         )
         self.captureCamera = captureCamera
@@ -107,13 +111,16 @@ final class AppDependencies {
         ) as? String
         let analyzer: any MealAnalyzing
         let barcodeLookup: any BarcodeLookingUp
+        let foodSearch: any FoodSearching
         if let baseURL = configuredAnalyzerBaseURL(baseURLString) {
             let appAttestClient = AppAttestClient(baseURL: baseURL)
             analyzer = AnalyzerClient(appAttestClient: appAttestClient)
             barcodeLookup = BarcodeClient(appAttestClient: appAttestClient)
+            foodSearch = FoodSearchClient(appAttestClient: appAttestClient)
         } else {
             analyzer = UnavailableMealAnalyzer()
             barcodeLookup = UnavailableBarcodeLookup()
+            foodSearch = UnavailableFoodSearch()
         }
         return AppDependencies(
             database: database,
@@ -121,7 +128,8 @@ final class AppDependencies {
             healthClient: client,
             healthSync: sync,
             analyzer: analyzer,
-            barcodeLookup: barcodeLookup
+            barcodeLookup: barcodeLookup,
+            foodSearch: foodSearch
         )
     }
 
@@ -255,6 +263,9 @@ final class AppDependencies {
         let analyzer: any MealAnalyzing = arguments.contains("-ui-analysis-unavailable")
             ? UnavailableMealAnalyzer()
             : UITestMealAnalyzer(arguments: arguments, settings: settings)
+        let foodSearch: any FoodSearching = arguments.contains("-ui-food-search-unavailable")
+            ? UnavailableFoodSearch()
+            : UITestFoodSearch(arguments: arguments)
 
         return AppDependencies(
             database: database,
@@ -263,6 +274,7 @@ final class AppDependencies {
             healthSync: sync,
             onboardingHealthSync: onboardingSync,
             analyzer: analyzer,
+            foodSearch: foodSearch,
             captureCamera: UITestCaptureCamera(),
             appAttestKeyStore: UITestAppAttestKeyStore()
         )
@@ -424,6 +436,46 @@ private actor UITestAppAttestKeyStore: AppAttestKeyStoring {
 
     func deleteKeyId() {
         keyID = nil
+    }
+}
+
+/// A deterministic food catalogue for UI tests.
+///
+/// Returns one well-formed per-100g candidate for any query, so the search and
+/// portion journeys run without a network. `-ui-food-search-empty` exercises
+/// the no-match branch and `-ui-food-search-offline` the retry branch.
+private actor UITestFoodSearch: FoodSearching {
+    private let arguments: Set<String>
+
+    init(arguments: [String]) {
+        self.arguments = Set(arguments)
+    }
+
+    func search(query: String, requestID: UUID) async throws -> FoodSearchResult {
+        if arguments.contains("-ui-food-search-offline") {
+            throw FoodSearchClientError.network(code: .notConnectedToInternet)
+        }
+        if arguments.contains("-ui-food-search-empty") {
+            throw FoodSearchClientError.notFound
+        }
+        let candidate = FoodCandidate(
+            name: "Chicken thigh, cooked",
+            calories: 209,
+            proteinGrams: 26,
+            carbohydrateGrams: 0,
+            fatGrams: 11,
+            provider: .usdaFoodDataCentral,
+            externalFoodID: "ui-test-food",
+            retrievedAt: Date(timeIntervalSince1970: 1_753_056_000),
+            nutrientBasis: .per100Grams,
+            servingMassGrams: 100,
+            servingVolumeMilliliters: nil,
+            servingDescription: "100 g",
+            attribution: "USDA FoodData Central",
+            license: "Public domain",
+            licenseURL: "https://fdc.nal.usda.gov"
+        )
+        return FoodSearchResult(query: query, candidates: [candidate])
     }
 }
 

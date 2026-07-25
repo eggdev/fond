@@ -128,6 +128,20 @@ enum NutritionCorrectionField: String, Codable, Equatable, Hashable, Sendable {
     case fat
 }
 
+extension NutritionCorrectionField {
+    var displayName: String {
+        switch self {
+        case .name: "the food"
+        case .amount: "the amount"
+        case .unit: "the unit"
+        case .calories: "calories"
+        case .protein: "protein"
+        case .carbohydrate: "carbs"
+        case .fat: "fat"
+        }
+    }
+}
+
 struct NutritionProvenance: Codable, Equatable, Sendable {
     let sourceKind: NutritionSourceKind
     let provider: String?
@@ -141,6 +155,20 @@ struct NutritionProvenance: Codable, Equatable, Sendable {
     let licenseURL: String?
     let correctionFields: [NutritionCorrectionField]
 
+    /// Nutrients for a single unit of the item's own `unit` — the figures a
+    /// quantity change scales from. Holding them separately is what keeps
+    /// rescaling anchored to the source: scaling the displayed values instead
+    /// would compound rounding across successive edits and drift away from
+    /// what the catalogue actually said.
+    ///
+    /// Absent on rows written before the basis existed and on items no
+    /// catalogue could resolve. `MealItem.rescaled(toAmount:)` falls back to
+    /// proportional scaling for those.
+    let basisCalories: Double?
+    let basisProteinGrams: Double?
+    let basisCarbohydrateGrams: Double?
+    let basisFatGrams: Double?
+
     init(
         sourceKind: NutritionSourceKind,
         provider: String? = nil,
@@ -152,7 +180,11 @@ struct NutritionProvenance: Codable, Equatable, Sendable {
         attribution: String? = nil,
         license: String? = nil,
         licenseURL: String? = nil,
-        correctionFields: [NutritionCorrectionField] = []
+        correctionFields: [NutritionCorrectionField] = [],
+        basisCalories: Double? = nil,
+        basisProteinGrams: Double? = nil,
+        basisCarbohydrateGrams: Double? = nil,
+        basisFatGrams: Double? = nil
     ) {
         self.sourceKind = sourceKind
         self.provider = provider
@@ -165,8 +197,14 @@ struct NutritionProvenance: Codable, Equatable, Sendable {
         self.license = license
         self.licenseURL = licenseURL
         self.correctionFields = Array(Set(correctionFields)).sorted { $0.rawValue < $1.rawValue }
+        self.basisCalories = basisCalories
+        self.basisProteinGrams = basisProteinGrams
+        self.basisCarbohydrateGrams = basisCarbohydrateGrams
+        self.basisFatGrams = basisFatGrams
     }
 
+    /// Accumulates `fields` onto the corrections already recorded. Successive
+    /// edits to the same item each leave their mark; the initialiser dedupes.
     func recordingCorrections(_ fields: [NutritionCorrectionField]) -> Self {
         Self(
             sourceKind: sourceKind,
@@ -179,11 +217,57 @@ struct NutritionProvenance: Codable, Equatable, Sendable {
             attribution: attribution,
             license: license,
             licenseURL: licenseURL,
-            correctionFields: Array(Set(correctionFields)).sorted { $0.rawValue < $1.rawValue }
+            correctionFields: correctionFields + fields,
+            basisCalories: basisCalories,
+            basisProteinGrams: basisProteinGrams,
+            basisCarbohydrateGrams: basisCarbohydrateGrams,
+            basisFatGrams: basisFatGrams
+        )
+    }
+
+    /// The same provenance carrying a per-unit basis. Everything identifying
+    /// the source is preserved; only the scaling figures change.
+    func withBasis(
+        calories: Double?,
+        protein: Double?,
+        carbohydrate: Double?,
+        fat: Double?
+    ) -> Self {
+        Self(
+            sourceKind: sourceKind,
+            provider: provider,
+            externalFoodID: externalFoodID,
+            retrievedAt: retrievedAt,
+            nutrientBasis: nutrientBasis,
+            servingMassGrams: servingMassGrams,
+            servingVolumeMilliliters: servingVolumeMilliliters,
+            attribution: attribution,
+            license: license,
+            licenseURL: licenseURL,
+            correctionFields: correctionFields,
+            basisCalories: calories,
+            basisProteinGrams: protein,
+            basisCarbohydrateGrams: carbohydrate,
+            basisFatGrams: fat
         )
     }
 
     static let manual = Self(sourceKind: .manual)
+}
+
+extension NutritionProvenance {
+    /// The provider's readable name, resolved from the raw value the database
+    /// stores. Falls back to the raw string only for a provider this build does
+    /// not know, which is better than showing nothing at all.
+    var providerDisplayName: String? {
+        guard let provider else { return nil }
+        return FoodProvider(rawValue: provider)?.displayName ?? provider
+    }
+
+    var nutrientBasisDisplayName: String? {
+        guard let nutrientBasis else { return nil }
+        return FoodNutrientBasis(rawValue: nutrientBasis)?.displayName ?? nutrientBasis
+    }
 }
 
 struct NutrientCoverage: Codable, Equatable, Sendable {

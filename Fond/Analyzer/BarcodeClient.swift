@@ -34,7 +34,7 @@ actor BarcodeClient: BarcodeLookingUp {
     private struct Response: Decodable {
         let schemaVersion: Int
         let barcode: String
-        let candidates: [BarcodeCandidate]
+        let candidates: [FoodCandidate]
     }
 
     private static let schemaVersion = 1
@@ -123,7 +123,7 @@ actor BarcodeClient: BarcodeLookingUp {
         guard let response = try? decoder.decode(Response.self, from: data),
               response.schemaVersion == schemaVersion,
               response.barcode == expectedBarcode.rawValue,
-              response.candidates.allSatisfy(isValid) else {
+              response.candidates.allSatisfy(\.isWellFormed) else {
             throw BarcodeClientError.invalidResponse
         }
         return BarcodeLookupResult(
@@ -146,51 +146,4 @@ actor BarcodeClient: BarcodeLookingUp {
             .server(statusCode: statusCode)
         }
     }
-
-    private static func isValid(_ candidate: BarcodeCandidate) -> Bool {
-        let dimensionsAreValid: Bool
-        switch candidate.nutrientBasis {
-        case .perServing:
-            dimensionsAreValid = validOptionalDimension(candidate.servingMassGrams)
-                && validOptionalDimension(candidate.servingVolumeMilliliters)
-                && !(candidate.servingMassGrams != nil
-                     && candidate.servingVolumeMilliliters != nil)
-        case .per100Grams:
-            dimensionsAreValid = candidate.servingMassGrams == 100
-                && candidate.servingVolumeMilliliters == nil
-        case .per100Milliliters:
-            dimensionsAreValid = candidate.servingMassGrams == nil
-                && candidate.servingVolumeMilliliters == 100
-        }
-        return validText(candidate.name, maximumCodeUnits: 240)
-            && validNutrient(candidate.calories)
-            && validOptionalNutrient(candidate.proteinGrams)
-            && validOptionalNutrient(candidate.carbohydrateGrams)
-            && validOptionalNutrient(candidate.fatGrams)
-            && validText(candidate.externalFoodID, maximumCodeUnits: 80)
-            && dimensionsAreValid
-            && validText(candidate.servingDescription, maximumCodeUnits: 160)
-            && validText(candidate.attribution, maximumCodeUnits: 240)
-            && validText(candidate.license, maximumCodeUnits: 120)
-            && validText(candidate.licenseURL, maximumCodeUnits: 500)
-            && URL(string: candidate.licenseURL)?.scheme == "https"
-    }
-
-    private static func validText(_ value: String, maximumCodeUnits: Int) -> Bool {
-        !value.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-            && value.utf16.count <= maximumCodeUnits
-    }
-
-    private static func validNutrient(_ value: Double) -> Bool {
-        value.isFinite && value >= 0 && value <= 100_000
-    }
-
-    private static func validOptionalNutrient(_ value: Double?) -> Bool {
-        value.map(validNutrient) ?? true
-    }
-
-    private static func validOptionalDimension(_ value: Double?) -> Bool {
-        value.map { $0.isFinite && $0 > 0 && $0 <= 100_000 } ?? true
-    }
-
 }

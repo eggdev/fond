@@ -23,7 +23,9 @@ export const MAX_CLARIFICATION_QUESTION_CODE_UNITS = 240;
 
 export const MAX_BARCODE_CANDIDATES = 25;
 export const MAX_BARCODE_REQUEST_BODY_BYTES = 16 * 1_024;
+export const MAX_FOOD_SEARCH_REQUEST_BODY_BYTES = 16 * 1_024;
 const MAX_FOOD_NAME_CODE_UNITS = 240;
+export const MAX_FOOD_SEARCH_QUERY_CODE_UNITS = 200;
 const MAX_SERVING_DESCRIPTION_CODE_UNITS = 160;
 const MAX_EXTERNAL_FOOD_ID_CODE_UNITS = 80;
 const MAX_NUTRIENT_VALUE = 100_000;
@@ -104,6 +106,23 @@ export const BarcodeLookupRequestSchema = Schema.Struct({
 });
 export type BarcodeLookupRequest = typeof BarcodeLookupRequestSchema.Type;
 
+const FoodSearchQuery = Schema.String.pipe(
+  Schema.minLength(1),
+  Schema.maxLength(MAX_FOOD_SEARCH_QUERY_CODE_UNITS),
+  Schema.pattern(/\S/),
+);
+
+export const FoodSearchRequestSchema = Schema.Struct({
+  schemaVersion: Schema.Literal(1),
+  requestId: Schema.String.pipe(Schema.pattern(UUID_PATTERN)),
+  query: FoodSearchQuery,
+  challenge: Schema.String.pipe(
+    Schema.minLength(1),
+    Schema.maxLength(MAX_CHALLENGE_CODE_UNITS),
+  ),
+});
+export type FoodSearchRequest = typeof FoodSearchRequestSchema.Type;
+
 export const FoodProviderSchema = Schema.Literal(
   "open_food_facts",
   "usda_fooddata_central",
@@ -182,6 +201,13 @@ export const BarcodeLookupResponseSchema = Schema.Struct({
 });
 export type BarcodeLookupResponse = typeof BarcodeLookupResponseSchema.Type;
 
+export const FoodSearchResponseSchema = Schema.Struct({
+  schemaVersion: Schema.Literal(1),
+  query: FoodSearchQuery,
+  candidates: BarcodeCandidatesSchema,
+});
+export type FoodSearchResponse = typeof FoodSearchResponseSchema.Type;
+
 export function normalizeGTIN(value: string): string | null {
   if (!/^(?:\d{8}|\d{12}|\d{13}|\d{14})$/.test(value)) {
     return null;
@@ -209,24 +235,47 @@ export function decodeBarcodeLookupRequest(
   );
 }
 
+export function decodeFoodSearchRequest(
+  value: unknown,
+): Effect.Effect<FoodSearchRequest, RequestRejected> {
+  return Schema.decodeUnknown(FoodSearchRequestSchema, StrictDecodeOptions)(value).pipe(
+    Effect.mapError(() => new RequestRejected("INVALID_REQUEST")),
+  );
+}
+
+function hasCoherentNutrientBasis(candidate: BarcodeCandidate): boolean {
+  switch (candidate.nutrientBasis) {
+    case "per_serving":
+      return true;
+    case "per_100_grams":
+      return candidate.servingMassGrams === 100
+        && candidate.servingVolumeMilliliters === null;
+    case "per_100_milliliters":
+      return candidate.servingMassGrams === null
+        && candidate.servingVolumeMilliliters === 100;
+  }
+}
+
 export function decodeBarcodeLookupResponse(
   value: unknown,
 ): Effect.Effect<BarcodeLookupResponse, FoodLookupFailure> {
   return Schema.decodeUnknown(BarcodeLookupResponseSchema, StrictDecodeOptions)(value).pipe(
     Effect.mapError(() => new FoodLookupFailure("FOOD_PROVIDER_INVALID_RESPONSE")),
     Effect.flatMap((response) =>
-      response.candidates.every((candidate) => {
-        switch (candidate.nutrientBasis) {
-          case "per_serving":
-            return true;
-          case "per_100_grams":
-            return candidate.servingMassGrams === 100
-              && candidate.servingVolumeMilliliters === null;
-          case "per_100_milliliters":
-            return candidate.servingMassGrams === null
-              && candidate.servingVolumeMilliliters === 100;
-        }
-      })
+      response.candidates.every(hasCoherentNutrientBasis)
+        ? Effect.succeed(response)
+        : Effect.fail(new FoodLookupFailure("FOOD_PROVIDER_INVALID_RESPONSE")),
+    ),
+  );
+}
+
+export function decodeFoodSearchResponse(
+  value: unknown,
+): Effect.Effect<FoodSearchResponse, FoodLookupFailure> {
+  return Schema.decodeUnknown(FoodSearchResponseSchema, StrictDecodeOptions)(value).pipe(
+    Effect.mapError(() => new FoodLookupFailure("FOOD_PROVIDER_INVALID_RESPONSE")),
+    Effect.flatMap((response) =>
+      response.candidates.every(hasCoherentNutrientBasis)
         ? Effect.succeed(response)
         : Effect.fail(new FoodLookupFailure("FOOD_PROVIDER_INVALID_RESPONSE")),
     ),

@@ -62,6 +62,11 @@ struct AppAttestBarcodeBody: Equatable, Sendable {
     let barcode: String
 }
 
+struct AppAttestFoodSearchBody: Equatable, Sendable {
+    let requestId: UUID
+    let query: String
+}
+
 enum AppAttestClientError: Error, Equatable, Sendable {
     case unsupported
     case invalidImage
@@ -141,6 +146,19 @@ actor AppAttestClient {
         let challenge: String
     }
 
+    private struct FoodSearchCanonicalPayload: Encodable {
+        let challenge: String
+        let query: String
+        let requestId: String
+    }
+
+    private struct FoodSearchWireBody: Encodable {
+        let schemaVersion: Int
+        let requestId: String
+        let query: String
+        let challenge: String
+    }
+
     private struct AnalyzeWireBody: Encodable {
         let schemaVersion: Int
         let requestId: String
@@ -178,6 +196,7 @@ actor AppAttestClient {
     private static let mimeType = "image/jpeg"
     private static let maximumImageBytes = 4 * 1_024 * 1_024
     private static let maximumHintCodeUnits = 2_000
+    private static let maximumQueryCodeUnits = 200
     private static let maximumChallengeCodeUnits = 4_096
     private static let keyIdHeader = "X-App-Attest-Key-Id"
     private static let assertionHeader = "X-App-Attest-Assertion"
@@ -243,6 +262,21 @@ actor AppAttestClient {
         let payload = BarcodeCanonicalPayload(
             barcode: barcode,
             challenge: challenge,
+            requestId: requestId.uuidString.lowercased()
+        )
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = [.sortedKeys, .withoutEscapingSlashes]
+        return try encoder.encode(payload)
+    }
+
+    static func canonicalFoodSearchPayload(
+        requestId: UUID,
+        query: String,
+        challenge: String
+    ) throws -> Data {
+        let payload = FoodSearchCanonicalPayload(
+            challenge: challenge,
+            query: query,
             requestId: requestId.uuidString.lowercased()
         )
         let encoder = JSONEncoder()
@@ -369,6 +403,52 @@ actor AppAttestClient {
         return request
     }
 
+    func authorizedFoodSearchRequest(
+        body: AppAttestFoodSearchBody,
+        path: String
+    ) async throws -> URLRequest {
+        let query = body.query.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !query.isEmpty, query.utf16.count <= Self.maximumQueryCodeUnits else {
+            throw AppAttestClientError.invalidInput
+        }
+        guard attester.isSupported else {
+            throw AppAttestClientError.unsupported
+        }
+        let keyId = try await attestedKeyId()
+        let challenge = try await requestChallenge(keyId: keyId)
+        let canonical: Data
+        do {
+            canonical = try Self.canonicalFoodSearchPayload(
+                requestId: body.requestId,
+                query: query,
+                challenge: challenge
+            )
+        } catch {
+            throw AppAttestClientError.invalidServerResponse
+        }
+
+        let assertion: Data
+        do {
+            assertion = try await attester.generateAssertion(
+                keyId,
+                clientDataHash: Data(SHA256.hash(data: canonical))
+            )
+        } catch {
+            throw AppAttestClientError.assertionFailed
+        }
+
+        let wireBody = FoodSearchWireBody(
+            schemaVersion: 1,
+            requestId: body.requestId.uuidString.lowercased(),
+            query: query,
+            challenge: challenge
+        )
+        var request = try jsonRequest(path: path, body: wireBody)
+        request.setValue(keyId, forHTTPHeaderField: Self.keyIdHeader)
+        request.setValue(assertion.base64EncodedString(), forHTTPHeaderField: Self.assertionHeader)
+        return request
+    }
+
     func sendAuthorizedRequest(
         body: AppAttestAnalyzeBody,
         path: String
@@ -404,6 +484,32 @@ actor AppAttestClient {
 
         for attempt in 0...1 {
             let request = try await authorizedBarcodeRequest(body: body, path: path)
+            let result = try await send(request)
+            if result.1.statusCode == 401, isKeyInvalid(result.0) {
+                guard attempt == 0 else {
+                    throw AppAttestClientError.keyInvalid
+                }
+                do {
+                    try await keyStore.deleteKeyId()
+                } catch {
+                    throw AppAttestClientError.keyStoreFailed
+                }
+                continue
+            }
+            return result
+        }
+        throw AppAttestClientError.keyInvalid
+    }
+
+    func sendAuthorizedFoodSearchRequest(
+        body: AppAttestFoodSearchBody,
+        path: String
+    ) async throws -> (Data, HTTPURLResponse) {
+        await acquireSendSlot()
+        defer { releaseSendSlot() }
+
+        for attempt in 0...1 {
+            let request = try await authorizedFoodSearchRequest(body: body, path: path)
             let result = try await send(request)
             if result.1.statusCode == 401, isKeyInvalid(result.0) {
                 guard attempt == 0 else {

@@ -436,6 +436,20 @@ enum Migrations {
                 table.add(column: "subtype", .text)
             }
         }
+        migrator.registerMigration("v10-nutrient-basis") { db in
+            // Nutrients for a single unit of each item, so a later quantity
+            // change scales from the source instead of from the stored totals.
+            // Nullable and additive: rows written before this keep a null
+            // basis and fall back to proportional scaling.
+            for tableName in ["mealItems", "recipeItems"] {
+                try db.alter(table: tableName) { table in
+                    table.add(column: "basisCalories", .double)
+                    table.add(column: "basisProteinGrams", .double)
+                    table.add(column: "basisCarbohydrateGrams", .double)
+                    table.add(column: "basisFatGrams", .double)
+                }
+            }
+        }
         return migrator
     }
 }

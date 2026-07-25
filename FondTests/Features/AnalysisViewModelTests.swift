@@ -63,20 +63,54 @@ final class AnalysisViewModelTests: XCTestCase {
 
         let relaunched = fixture.model()
         await relaunched.load(requestID: requestID)
-        XCTAssertEqual(relaunched.meal?.items.first, corrected)
+        await relaunched.awaitCatalogueResolution()
+        assertCorrectionSurvived(relaunched.meal?.items.first, matching: corrected)
 
         await fixture.queue.process(requestID: requestID)
         let afterDuplicateResult = fixture.model()
         await afterDuplicateResult.load(requestID: requestID)
-        XCTAssertEqual(afterDuplicateResult.meal?.items.first, corrected)
+        await afterDuplicateResult.awaitCatalogueResolution()
+        assertCorrectionSurvived(afterDuplicateResult.meal?.items.first, matching: corrected)
 
         try afterDuplicateResult.confirm()
         let confirmed = try XCTUnwrap(fixture.mealStore.fetchMeal(id: fixture.mealID))
         XCTAssertEqual(confirmed.state, .confirmed)
-        XCTAssertEqual(confirmed.items.first, corrected)
+        assertCorrectionSurvived(confirmed.items.first, matching: corrected)
         XCTAssertNotNil(confirmed.confirmedAt)
         XCTAssertEqual(confirmed.calorieRange, CalorieRange(lower: 680, upper: 680))
+    }
 
+    /// Catalogue resolution may attach a per-unit basis to a corrected item so
+    /// its quantity stays adjustable, but it must never restate the figures the
+    /// user chose. Whole-struct equality would fail on the added basis and hide
+    /// that distinction.
+    private func assertCorrectionSurvived(
+        _ actual: MealItem?,
+        matching expected: MealItem,
+        file: StaticString = #filePath,
+        line: UInt = #line
+    ) {
+        guard let actual else {
+            XCTFail("The corrected item is missing", file: file, line: line)
+            return
+        }
+        XCTAssertEqual(actual.id, expected.id, file: file, line: line)
+        XCTAssertEqual(actual.name, expected.name, file: file, line: line)
+        XCTAssertEqual(actual.amount, expected.amount, file: file, line: line)
+        XCTAssertEqual(actual.unit, expected.unit, file: file, line: line)
+        XCTAssertEqual(actual.calories, expected.calories, file: file, line: line)
+        XCTAssertEqual(actual.proteinGrams, expected.proteinGrams, file: file, line: line)
+        XCTAssertEqual(
+            actual.carbohydrateGrams, expected.carbohydrateGrams, file: file, line: line
+        )
+        XCTAssertEqual(actual.fatGrams, expected.fatGrams, file: file, line: line)
+        XCTAssertEqual(
+            actual.nutritionProvenance?.sourceKind,
+            expected.nutritionProvenance?.sourceKind,
+            "Resolution must not relabel a corrected item's source",
+            file: file,
+            line: line
+        )
     }
 
     func testNutritionLabelUsesLocalServingMultiplication() async throws {
@@ -140,7 +174,7 @@ final class AnalysisViewModelTests: XCTestCase {
         XCTAssertEqual(model.phase, .manualRetryRequired)
         XCTAssertEqual(
             model.errorMessage,
-            "Private analysis isn’t configured in this build. Your saved entry remains available for manual logging."
+            "Private analysis isn’t configured in this build. Your saved entry stays put; you can search for the food by name instead."
         )
         XCTAssertFalse(model.isOffline)
         XCTAssertTrue(FileManager.default.fileExists(atPath: fixture.imageURL.path))
@@ -252,7 +286,7 @@ final class AnalysisViewModelTests: XCTestCase {
             analysisSchemaVersion: nil,
             confirmedAt: timestamp
         )
-        let savedManual = try await fixture.lifecycle.confirmManual(manual)
+        let savedManual = try await fixture.lifecycle.confirmEdited(manual)
         let barcodeItem = MealItem(
             id: UUID(),
             name: item.name,
@@ -265,7 +299,7 @@ final class AnalysisViewModelTests: XCTestCase {
             confidence: item.confidence,
             nutritionProvenance: item.nutritionProvenance
         )
-        let savedBarcode = try fixture.lifecycle.confirmBarcode(
+        let savedBarcode = try fixture.lifecycle.confirmSingleItem(
             item: barcodeItem,
             at: timestamp.addingTimeInterval(1),
             localDay: "2023-11-14"

@@ -14,27 +14,25 @@ final class DeterministicJourneyUITests: XCTestCase {
             "2,800 kcal − 500 kcal + 0 kcal = 2,300 kcal today"
         ].waitForExistence(timeout: 3))
 
-        openQuickAdd(in: app)
-        XCTAssertTrue(app.staticTexts["Log what you know."].waitForExistence(timeout: 3))
-        let manualName = app.textFields["manual-meal-name"]
-        manualName.tap()
-        manualName.typeText("Fixture lunch\n")
-        let manualCalories = app.textFields["manual-meal-calories"]
-        manualCalories.typeText("650")
-        app.toolbars.buttons["Done"].tap()
-        app.buttons["Save meal"].tap()
-        XCTAssertTrue(app.staticTexts["650 kcal"].waitForExistence(timeout: 4))
+        logFoodBySearch("chicken thigh", in: app)
+        XCTAssertTrue(app.staticTexts["Chicken thigh, cooked"].waitForExistence(timeout: 4))
+        XCTAssertTrue(app.staticTexts["209 kcal"].exists)
 
         openPhotoCapture(in: app)
         app.buttons["capture-mode-label"].tap()
         XCTAssertTrue(app.descendants(matching: .any)["capture-label-framing"].waitForExistence(timeout: 3))
         app.buttons["capture-camera"].tap()
         XCTAssertTrue(app.staticTexts["Count what you ate."].waitForExistence(timeout: 5))
-        let servings = app.textFields["label-consumed-servings"]
-        scrollToHittable(servings, in: app)
-        replaceNumericField(servings, deleting: 1, with: "2.5", in: app)
-        scrollToHittable(app.buttons["Update servings"], in: app)
-        app.buttons["Update servings"].tap()
+        let increment = app.buttons["label-servings-increment"]
+        scrollToHittable(increment, in: app)
+        // Half a serving per tap, up from the label's own single serving.
+        for _ in 0..<3 {
+            increment.tap()
+        }
+        XCTAssertEqual(
+            app.staticTexts["label-consumed-servings"].value as? String,
+            "2.5 servings"
+        )
         XCTAssertTrue(app.staticTexts["400 kcal"].waitForExistence(timeout: 3))
         app.buttons["Confirm label meal"].tap()
         XCTAssertTrue(app.staticTexts["The label is counted."].waitForExistence(timeout: 4))
@@ -42,7 +40,7 @@ final class DeterministicJourneyUITests: XCTestCase {
 
         app.terminate()
         app = launchKeepingState(arguments: ["-ui-analysis-offline"])
-        XCTAssertTrue(app.staticTexts["650 kcal"].waitForExistence(timeout: 4))
+        XCTAssertTrue(app.staticTexts["209 kcal"].waitForExistence(timeout: 4))
         XCTAssertTrue(app.staticTexts["400 kcal"].exists)
         openPhotoCapture(in: app)
         app.buttons["capture-camera"].tap()
@@ -54,8 +52,16 @@ final class DeterministicJourneyUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["The photo is safe offline."].waitForExistence(timeout: 5))
         app.buttons["Retry now"].tap()
         XCTAssertTrue(app.staticTexts["Make the estimate yours."].waitForExistence(timeout: 5))
-        XCTAssertEqual(app.textFields["analysis-item-name-0"].value as? String, "Chicken grain bowl")
-        XCTAssertFalse(app.staticTexts["510 kcal"].exists)
+        XCTAssertEqual(app.staticTexts["analysis-item-name-0"].label, "Chicken grain bowl")
+        // The row owns the per-item figure, and the total is still a range, so
+        // nothing counts toward today until the meal is confirmed.
+        XCTAssertEqual(app.staticTexts["analysis-item-calories-0"].label, "510 kcal")
+        let range = app.descendants(matching: .any)["analysis-calorie-range"].firstMatch
+        XCTAssertTrue(range.exists)
+        XCTAssertTrue(
+            range.label.contains("430–620 kcal"),
+            "The estimate no longer reads as a range; it read \"\(range.label)\"."
+        )
         scrollToHittable(app.buttons["Confirm meal"], in: app)
         app.buttons["Confirm meal"].tap()
         XCTAssertTrue(app.staticTexts["This meal is yours."].waitForExistence(timeout: 4))
@@ -103,10 +109,7 @@ final class DeterministicJourneyUITests: XCTestCase {
         app.buttons["capture-analyze-description"].tap()
 
         XCTAssertTrue(app.staticTexts["Make the estimate yours."].waitForExistence(timeout: 5))
-        XCTAssertEqual(
-            app.textFields["analysis-item-name-0"].value as? String,
-            "Chicken grain bowl"
-        )
+        XCTAssertEqual(app.staticTexts["analysis-item-name-0"].label, "Chicken grain bowl")
         scrollToHittable(app.buttons["Confirm meal"], in: app)
         app.buttons["Confirm meal"].tap()
         XCTAssertTrue(app.staticTexts["This meal is yours."].waitForExistence(timeout: 4))
@@ -241,16 +244,6 @@ final class DeterministicJourneyUITests: XCTestCase {
         XCTAssertTrue(app.buttons["capture-camera"].isHittable)
     }
 
-    /// Manual entry moved behind the log pill's Quick add mode.
-    private func openQuickAdd(in app: XCUIApplication) {
-        let pill = app.descendants(matching: .any)["log-pill"].firstMatch
-        XCTAssertTrue(pill.waitForExistence(timeout: 6))
-        pill.tap()
-        let quickAdd = app.descendants(matching: .any)["log-mode-quick-add"].firstMatch
-        XCTAssertTrue(quickAdd.waitForExistence(timeout: 4))
-        quickAdd.tap()
-    }
-
     /// The Settings gear is gone; its content lives under Library › Preferences.
     private func openPreferences(in app: XCUIApplication) {
         app.tabBars.buttons["Library"].tap()
@@ -270,20 +263,5 @@ final class DeterministicJourneyUITests: XCTestCase {
             app.scrollViews.firstMatch.swipeUp()
         }
         XCTAssertTrue(element.isHittable, file: file, line: line)
-    }
-
-    private func replaceNumericField(
-        _ field: XCUIElement,
-        deleting count: Int,
-        with value: String,
-        in app: XCUIApplication
-    ) {
-        field.tap()
-        let deleteKey = app.keys.matching(NSPredicate(format: "label == 'Delete'")).firstMatch
-        for _ in 0..<count {
-            deleteKey.tap()
-        }
-        field.typeText(value)
-        app.toolbars.buttons["Done"].tap()
     }
 }

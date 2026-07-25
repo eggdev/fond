@@ -105,6 +105,8 @@ export class ModelFailure extends Data.TaggedClass("ModelFailure")<{
 
 export type FoodLookupFailureCode =
   | "BARCODE_NOT_FOUND"
+  | "FOOD_NOT_FOUND"
+  | "FOOD_SEARCH_UNCONFIGURED"
   | "FOOD_PROVIDER_TIMEOUT"
   | "FOOD_PROVIDER_NETWORK_ERROR"
   | "FOOD_PROVIDER_UPSTREAM_ERROR"
@@ -112,6 +114,11 @@ export type FoodLookupFailureCode =
 
 const FOOD_LOOKUP_STATUS: Record<FoodLookupFailureCode, number> = {
   BARCODE_NOT_FOUND: 404,
+  FOOD_NOT_FOUND: 404,
+  // Not the same as "this food does not exist": the catalogue was never
+  // reachable. 503 keeps it retryable on the client instead of collapsing into
+  // a definitive no-match.
+  FOOD_SEARCH_UNCONFIGURED: 503,
   FOOD_PROVIDER_TIMEOUT: 504,
   FOOD_PROVIDER_NETWORK_ERROR: 502,
   FOOD_PROVIDER_UPSTREAM_ERROR: 502,

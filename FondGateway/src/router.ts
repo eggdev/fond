@@ -7,9 +7,11 @@ import { Effect, Option } from "effect";
 
 import {
   MAX_BARCODE_REQUEST_BODY_BYTES,
+  MAX_FOOD_SEARCH_REQUEST_BODY_BYTES,
   MAX_REQUEST_BODY_BYTES,
   decodeAnalyzeRequest,
   decodeBarcodeLookupRequest,
+  decodeFoodSearchRequest,
 } from "./contracts.js";
 import { BarcodeResolver } from "./barcodeResolver.js";
 import {
@@ -28,6 +30,7 @@ const KNOWN_PATHS: Record<string, true> = {
   "/ready": true,
   "/v1/analyze": true,
   "/v1/barcode": true,
+  "/v1/foods/search": true,
   "/v1/attest/challenge": true,
   "/v1/attest": true,
 };
@@ -199,6 +202,29 @@ const barcodeHandler = Effect.suspend(() => {
   }).pipe(Effect.catchAll((error) => errorResponse(error, requestId)));
 });
 
+const foodSearchHandler = Effect.suspend(() => {
+  let requestId: string | null = null;
+  return Effect.gen(function* () {
+    const security = yield* InstallationSecurityCore;
+    yield* security.enforceRateLimit;
+    const body = yield* readJSONBody(MAX_FOOD_SEARCH_REQUEST_BODY_BYTES);
+    const request = yield* decodeFoodSearchRequest(body);
+    requestId = request.requestId;
+    const { keyId, assertion } = yield* readAppAttestAssertion;
+    yield* security.authorizeFoodSearch({ keyId, assertion, request });
+    const resolver = yield* BarcodeResolver;
+    const candidates = yield* resolver.searchByName(request.query);
+    if (candidates.length === 0) {
+      return yield* Effect.fail(new FoodLookupFailure("FOOD_NOT_FOUND"));
+    }
+    return yield* jsonResponse({
+      schemaVersion: 1,
+      query: request.query,
+      candidates,
+    }, 200);
+  }).pipe(Effect.catchAll((error) => errorResponse(error, requestId)));
+});
+
 const livenessHandler = jsonResponse({ status: "ok" }, 200).pipe(
   Effect.catchAll(() => HttpServerResponse.empty({ status: 500 })),
 );
@@ -230,6 +256,7 @@ export function makeGatewayRouter() {
     HttpRouter.post("/v1/attest", attestHandler),
     HttpRouter.post("/v1/analyze", analyzeHandler),
     HttpRouter.post("/v1/barcode", barcodeHandler),
+    HttpRouter.post("/v1/foods/search", foodSearchHandler),
     HttpRouter.all("/*", fallbackHandler),
   );
 }

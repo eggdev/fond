@@ -7,6 +7,7 @@ import {
   MAX_ANALYSIS_ITEMS,
   MAX_CLARIFICATION_PROMPTS,
   MAX_DECODED_IMAGE_BYTES,
+  MAX_FOOD_SEARCH_QUERY_CODE_UNITS,
   MODEL_PROVENANCE_PATTERN,
   assembleMealAnalysis,
   decodeAnalysisCandidate,
@@ -14,6 +15,8 @@ import {
   decodeMealAnalysis,
   decodeBarcodeLookupRequest,
   decodeBarcodeLookupResponse,
+  decodeFoodSearchRequest,
+  decodeFoodSearchResponse,
   normalizeGTIN,
   isModelProvenance,
   type AnalysisCandidate,
@@ -319,6 +322,117 @@ describe("Barcode lookup contracts", () => {
   ])("rejects %s in provider output", async (_name, value) => {
     await expect(
       Effect.runPromise(Effect.flip(decodeBarcodeLookupResponse(value))),
+    ).resolves.toMatchObject({ code: "FOOD_PROVIDER_INVALID_RESPONSE" });
+  });
+});
+
+describe("Food search contracts", () => {
+  const request = {
+    schemaVersion: 1 as const,
+    requestId,
+    query: "chicken thigh",
+    challenge: "test-only-challenge",
+  };
+  const candidate = {
+    name: "Chicken, thigh, cooked, roasted",
+    calories: 209,
+    proteinGrams: 26,
+    carbohydrateGrams: 0,
+    fatGrams: 10.9,
+    provider: "usda_fooddata_central",
+    externalFoodID: "171477",
+    retrievedAt: "2026-07-24T12:00:00.000Z",
+    nutrientBasis: "per_100_grams",
+    servingMassGrams: 100,
+    servingDescription: "100 g",
+    servingVolumeMilliliters: null,
+    attribution: "U.S. Department of Agriculture, Agricultural Research Service",
+    license: "CC0 1.0 Universal",
+    licenseURL: "https://creativecommons.org/publicdomain/zero/1.0/",
+  };
+  const response = {
+    schemaVersion: 1 as const,
+    query: "chicken thigh",
+    candidates: [candidate],
+  };
+
+  it("strictly decodes the bounded request and response", async () => {
+    await expect(
+      Effect.runPromise(decodeFoodSearchRequest(request)),
+    ).resolves.toEqual(request);
+    await expect(
+      Effect.runPromise(decodeFoodSearchResponse(response)),
+    ).resolves.toEqual(response);
+    await expect(
+      Effect.runPromise(decodeFoodSearchRequest({
+        ...request,
+        query: "q".repeat(MAX_FOOD_SEARCH_QUERY_CODE_UNITS),
+      })),
+    ).resolves.toMatchObject({ query: "q".repeat(MAX_FOOD_SEARCH_QUERY_CODE_UNITS) });
+  });
+
+  it("accepts the identical candidate under both food response schemas", async () => {
+    await expect(
+      Effect.runPromise(decodeBarcodeLookupResponse({
+        schemaVersion: 1,
+        barcode: "3017620422003",
+        candidates: [candidate],
+      })),
+    ).resolves.toMatchObject({ candidates: [candidate] });
+
+    const drifted = { ...candidate, servingSizeText: "100 g" };
+    await expect(
+      Effect.runPromise(Effect.flip(decodeFoodSearchResponse({
+        ...response,
+        candidates: [drifted],
+      }))),
+    ).resolves.toMatchObject({ code: "FOOD_PROVIDER_INVALID_RESPONSE" });
+    await expect(
+      Effect.runPromise(Effect.flip(decodeBarcodeLookupResponse({
+        schemaVersion: 1,
+        barcode: "3017620422003",
+        candidates: [drifted],
+      }))),
+    ).resolves.toMatchObject({ code: "FOOD_PROVIDER_INVALID_RESPONSE" });
+  });
+
+  it.each([
+    ["a blank query", { ...request, query: "   " }],
+    ["an empty query", { ...request, query: "" }],
+    [
+      "an overlong query",
+      { ...request, query: "q".repeat(MAX_FOOD_SEARCH_QUERY_CODE_UNITS + 1) },
+    ],
+    ["a missing challenge", { schemaVersion: 1, requestId, query: "beans" }],
+    ["a malformed request id", { ...request, requestId: "not-a-uuid" }],
+    ["excess property", { ...request, userID: "private" }],
+    ["wrong schema", { ...request, schemaVersion: 2 }],
+    ["a barcode-shaped request", {
+      schemaVersion: 1,
+      requestId,
+      barcode: "3017620422003",
+      challenge: "test-only-challenge",
+    }],
+  ])("rejects %s before provider search", async (_name, value) => {
+    await expect(
+      Effect.runPromise(Effect.flip(decodeFoodSearchRequest(value))),
+    ).resolves.toMatchObject({ code: "INVALID_REQUEST", status: 400 });
+  });
+
+  it.each([
+    ["empty candidates", { ...response, candidates: [] }],
+    ["a blank echoed query", { ...response, query: " " }],
+    ["an incoherent per-100-gram basis", {
+      ...response,
+      candidates: [{ ...candidate, servingMassGrams: 37 }],
+    }],
+    ["a negative macro", {
+      ...response,
+      candidates: [{ ...candidate, proteinGrams: -1 }],
+    }],
+  ])("rejects %s in provider output", async (_name, value) => {
+    await expect(
+      Effect.runPromise(Effect.flip(decodeFoodSearchResponse(value))),
     ).resolves.toMatchObject({ code: "FOOD_PROVIDER_INVALID_RESPONSE" });
   });
 });

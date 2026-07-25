@@ -34,28 +34,22 @@ final class TodayDaySelectionTests: XCTestCase {
         on localDay: String,
         name: String = "Meal",
         calories: Double
-    ) async throws -> Meal {
-        let editor = MealEditorViewModel(
-            lifecycle: MealCaptureLifecycle(
-                database: database,
-                analyzer: UnavailableMealAnalyzer(),
-                barcodeLookup: UnavailableBarcodeLookup(),
-                imageDirectory: FileManager.default.temporaryDirectory
-            ),
+    ) throws -> Meal {
+        try LoggedMealFixture.save(
+            into: database,
+            name: name,
+            calories: calories,
             localDay: localDay,
-            now: { Date(timeIntervalSince1970: 1_753_056_000) }
+            consumedAt: Date(timeIntervalSince1970: 1_753_056_000)
         )
-        editor.mealName = name
-        editor.caloriesText = "\(Int(calories))"
-        return try await editor.save()
     }
 
     // MARK: - Selecting a day
 
     func testSelectingAPastDayLoadsThatDaysMeals() async throws {
         let database = try AppDatabase.inMemory()
-        try await logMeal(in: database, on: "2026-07-20", name: "Old lunch", calories: 500)
-        try await logMeal(in: database, on: "2026-07-24", name: "Today lunch", calories: 700)
+        try logMeal(in: database, on: "2026-07-20", name: "Old lunch", calories: 500)
+        try logMeal(in: database, on: "2026-07-24", name: "Today lunch", calories: 700)
         let model = makeModel(database: database, localDay: "2026-07-24")
         await model.refresh()
         XCTAssertEqual(model.confirmedCalories, 700)
@@ -69,7 +63,7 @@ final class TodayDaySelectionTests: XCTestCase {
 
     func testSelectingADayWithNoMealsShowsAnEmptyDayRatherThanStaleTotals() async throws {
         let database = try AppDatabase.inMemory()
-        try await logMeal(in: database, on: "2026-07-24", calories: 700)
+        try logMeal(in: database, on: "2026-07-24", calories: 700)
         let model = makeModel(database: database, localDay: "2026-07-24")
         await model.refresh()
 
@@ -118,9 +112,9 @@ final class TodayDaySelectionTests: XCTestCase {
 
     func testRailSummarisesOnlyDaysInsideItsWindow() async throws {
         let database = try AppDatabase.inMemory()
-        try await logMeal(in: database, on: "2026-07-24", calories: 700)
-        try await logMeal(in: database, on: "2026-07-20", calories: 500)
-        try await logMeal(in: database, on: "2026-01-01", calories: 900)
+        try logMeal(in: database, on: "2026-07-24", calories: 700)
+        try logMeal(in: database, on: "2026-07-20", calories: 500)
+        try logMeal(in: database, on: "2026-01-01", calories: 900)
         let model = makeModel(database: database, localDay: "2026-07-24")
 
         await model.loadRail(around: "2026-07-24", daysBack: 10, daysForward: 3)
@@ -132,8 +126,8 @@ final class TodayDaySelectionTests: XCTestCase {
 
     func testRailSummaryCarriesTotalsAndEntryCounts() async throws {
         let database = try AppDatabase.inMemory()
-        try await logMeal(in: database, on: "2026-07-24", name: "Breakfast", calories: 400)
-        try await logMeal(in: database, on: "2026-07-24", name: "Lunch", calories: 600)
+        try logMeal(in: database, on: "2026-07-24", name: "Breakfast", calories: 400)
+        try logMeal(in: database, on: "2026-07-24", name: "Lunch", calories: 600)
         let model = makeModel(database: database, localDay: "2026-07-24")
 
         await model.loadRail(around: "2026-07-24", daysBack: 5, daysForward: 3)
@@ -158,7 +152,7 @@ final class TodayDaySelectionTests: XCTestCase {
 
     func testMarkingADayCompleteIsReflectedInTheRailAndFeedsCalibration() async throws {
         let database = try AppDatabase.inMemory()
-        try await logMeal(in: database, on: "2026-07-24", calories: 700)
+        try logMeal(in: database, on: "2026-07-24", calories: 700)
         let model = makeModel(database: database, localDay: "2026-07-24")
         await model.refresh()
 
@@ -180,8 +174,8 @@ final class TodayDaySelectionTests: XCTestCase {
 
     func testDeletingAMealUpdatesTheDayAndTheRailTogether() async throws {
         let database = try AppDatabase.inMemory()
-        let doomed = try await logMeal(in: database, on: "2026-07-24", name: "Snack", calories: 300)
-        try await logMeal(in: database, on: "2026-07-24", name: "Lunch", calories: 700)
+        let doomed = try logMeal(in: database, on: "2026-07-24", name: "Snack", calories: 300)
+        try logMeal(in: database, on: "2026-07-24", name: "Lunch", calories: 700)
         let model = makeModel(database: database, localDay: "2026-07-24")
         await model.refresh()
         await model.loadRail(around: "2026-07-24", daysBack: 5, daysForward: 3)

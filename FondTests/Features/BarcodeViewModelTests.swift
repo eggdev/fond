@@ -117,7 +117,11 @@ final class BarcodeViewModelTests: XCTestCase {
             attribution: "Open Food Facts contributors",
             license: "Open Database License (ODbL) v1.0",
             licenseURL: "https://opendatacommons.org/licenses/odbl/1-0/",
-            correctionFields: [.amount, .name]
+            correctionFields: [.amount, .name],
+            basisCalories: 160,
+            basisProteinGrams: 5,
+            basisCarbohydrateGrams: 27,
+            basisFatGrams: 3
         ))
         XCTAssertEqual(try store.fetchMeal(id: meal.id), meal)
         XCTAssertEqual(try store.historySnapshot().days.flatMap(\.meals).count, 1)
@@ -211,13 +215,13 @@ final class BarcodeViewModelTests: XCTestCase {
         protein: Double? = 5,
         carbohydrate: Double? = 27,
         fat: Double? = 3,
-        basis: BarcodeNutrientBasis = .perServing,
+        basis: FoodNutrientBasis = .perServing,
         mass: Double? = 40,
         volume: Double? = nil,
         servingDescription: String = "1 packet (40 g)",
         retrievedAt: Date = Date(timeIntervalSince1970: 1_721_836_245)
-    ) -> BarcodeCandidate {
-        BarcodeCandidate(
+    ) -> FoodCandidate {
+        FoodCandidate(
             name: "Catalog oats",
             calories: calories,
             proteinGrams: protein,

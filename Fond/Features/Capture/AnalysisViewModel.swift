@@ -31,11 +31,15 @@ final class AnalysisViewModel {
     private(set) var isOffline = false
     private(set) var isConfigurationUnavailable = false
     private(set) var isTextOnly = false
+    /// True while catalogue lookups are in flight. Confirmation stays
+    /// available throughout — resolution enriches, it never gates.
+    private(set) var isResolvingNutrition = false
     private(set) var errorMessage: String?
     var consumedServings = 1.0
 
     private let lifecycle: MealCaptureLifecycle
     private let fixedNow: Date?
+    private var resolutionTask: Task<Void, Never>?
 
     init(lifecycle: MealCaptureLifecycle, fixedNow: Date? = nil) {
         self.lifecycle = lifecycle
@@ -138,7 +142,7 @@ final class AnalysisViewModel {
         case .pending, .processing:
             phase = .waitingForRetry
             if isConfigurationUnavailable {
-                errorMessage = "Private analysis isn’t configured in this build. Your saved entry remains available for manual logging."
+                errorMessage = "Private analysis isn’t configured in this build. Your saved entry stays put; you can search for the food by name instead."
             } else if isOffline {
                 errorMessage = "Saved offline. Fond will retry when a connection is available while Fond is open."
             } else {
@@ -149,7 +153,7 @@ final class AnalysisViewModel {
         case .manualRetry:
             phase = .manualRetryRequired
             if isConfigurationUnavailable {
-                errorMessage = "Private analysis isn’t configured in this build. Your saved entry remains available for manual logging."
+                errorMessage = "Private analysis isn’t configured in this build. Your saved entry stays put; you can search for the food by name instead."
             } else {
                 errorMessage = isTextOnly
                     ? "Your meal description is still saved. Retry when you are ready."
@@ -158,7 +162,49 @@ final class AnalysisViewModel {
         case .completed:
             phase = meal?.state == .confirmed ? .confirmed : .awaitingConfirmation
             errorMessage = nil
+            if phase == .awaitingConfirmation {
+                resolveCatalogueNutrition()
+            }
         }
+    }
+
+    /// Resolves the candidate's items against the food catalogue in the
+    /// background so the confirmation screen paints immediately and fills in
+    /// its sources as they arrive.
+    private func resolveCatalogueNutrition() {
+        guard let candidate = meal else { return }
+        resolutionTask?.cancel()
+        isResolvingNutrition = true
+        resolutionTask = Task { [weak self] in
+            guard let self else { return }
+            let resolved = await self.lifecycle.resolvingCatalogueNutrition(candidate)
+            defer { self.isResolvingNutrition = false }
+            guard !Task.isCancelled else { return }
+            // A correction made while the lookups ran is the user's own
+            // judgement and outranks the catalogue.
+            guard self.meal == candidate else { return }
+            self.meal = resolved
+        }
+    }
+
+    /// Awaits any in-flight catalogue resolution.
+    ///
+    /// Resolution is deliberately fire-and-forget in the UI — the confirmation
+    /// screen must paint before the lookups land — which makes it a race for
+    /// anything wanting to observe the settled result. Tests await this rather
+    /// than sleeping.
+    func awaitCatalogueResolution() async {
+        await resolutionTask?.value
+    }
+
+    /// Replaces an item with an analyzer estimate of the named food, for when
+    /// the catalogue has no row for it.
+    func replaceWithEstimate(named name: String, replacing id: UUID) async throws {
+        guard let meal else {
+            throw AnalysisViewModelError.missingMeal
+        }
+        let estimated = try await lifecycle.estimatedItem(named: name, replacing: id)
+        self.meal = try lifecycle.correct(estimated, in: meal)
     }
 
     func retryNow() async {
@@ -250,7 +296,7 @@ final class AnalysisViewModel {
         case ImageProcessorError.unableToMeetSizeLimit:
             return "This image could not be prepared under the 4 MB upload limit."
         case AnalyzerClientError.configurationUnavailable:
-            return "Photo analysis isn’t configured in this build. You can keep this photo and enter the meal manually."
+            return "Photo analysis isn’t configured in this build. You can keep this photo and search for the food by name."
         default:
             return "The photo could not be saved for analysis."
         }

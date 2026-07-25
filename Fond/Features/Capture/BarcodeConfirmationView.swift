@@ -110,7 +110,7 @@ struct BarcodeConfirmationView: View {
         }
     }
 
-    private func catalogDetails(_ candidate: BarcodeCandidate) -> some View {
+    private func catalogDetails(_ candidate: FoodCandidate) -> some View {
         VStack(alignment: .leading, spacing: 12) {
             sectionLabel("CATALOG FOOD")
             TextField("Food name", text: $model.editedName, axis: .vertical)
@@ -148,26 +148,21 @@ struct BarcodeConfirmationView: View {
         }
     }
 
-    private func servingEditor(_ candidate: BarcodeCandidate) -> some View {
+    private func servingEditor(_ candidate: FoodCandidate) -> some View {
         VStack(alignment: .leading, spacing: 10) {
             sectionLabel("AMOUNT EATEN")
-            TextField(
-                "Serving quantity",
-                value: $model.servingQuantity,
-                format: .number.precision(.fractionLength(0...3))
+            AmountStepper(
+                amount: model.servingQuantity,
+                unit: candidate.servingDescription,
+                step: 0.5,
+                maximum: FoodCandidate.maximumServingQuantity,
+                numeralSize: 28,
+                accessibilityName: model.editedName,
+                amountIdentifier: "barcode-serving-quantity",
+                decrementIdentifier: "barcode-serving-decrement",
+                incrementIdentifier: "barcode-serving-increment",
+                onChange: { model.servingQuantity = $0 }
             )
-            .keyboardType(.decimalPad)
-            .font(.title2.monospacedDigit().weight(.semibold))
-            .padding(12)
-            .background(FondColor.canvas)
-            .clipShape(RoundedRectangle(cornerRadius: 10))
-            .overlay {
-                RoundedRectangle(cornerRadius: 10)
-                    .stroke(FondColor.border, lineWidth: 1)
-            }
-            .accessibilityLabel("Serving quantity")
-            .accessibilityHint("Changes calories and macros proportionally")
-            .accessibilityIdentifier("barcode-serving-quantity")
 
             if let totals = model.scaledNutrition {
                 if let mass = totals.consumedMassGrams {

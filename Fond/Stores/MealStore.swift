@@ -135,8 +135,25 @@ struct MealStore: Sendable {
         return storedMeal
     }
 
+    /// Writes a draft, refusing to overwrite a meal that has since been
+    /// confirmed.
+    ///
+    /// Catalogue resolution runs in the background and can land after the user
+    /// has already tapped Confirm. Without this guard its stale, still-draft
+    /// copy upserts over the confirmed row, flipping `state` back to
+    /// `awaitingConfirmation` and clearing `confirmedAt` — which drops the meal
+    /// out of every confirmed-only read (today's total, history, calibration)
+    /// with nothing surfaced to the user.
     func saveDraft(_ meal: Meal) throws {
-        try save(meal)
+        try database.writer.write { db in
+            let storedState = try String.fetchOne(
+                db,
+                sql: "SELECT state FROM meals WHERE id = ?",
+                arguments: [meal.id.uuidString]
+            )
+            guard storedState != MealState.confirmed.rawValue else { return }
+            try writeMeal(meal, in: db)
+        }
     }
 
     func fetchMeal(id: UUID) throws -> Meal? {
@@ -240,14 +257,18 @@ struct MealStore: Sendable {
 
     private func save(_ meal: Meal) throws {
         try database.writer.write { db in
-            try validateItems(in: meal)
-            try MealRecord(meal: meal).save(db)
-            try MealItemRecord
-                .filter(Column("mealId") == meal.id.uuidString)
-                .deleteAll(db)
-            for (position, item) in meal.items.enumerated() {
-                try MealItemRecord(item: item, mealID: meal.id, position: position).insert(db)
-            }
+            try writeMeal(meal, in: db)
+        }
+    }
+
+    private func writeMeal(_ meal: Meal, in db: Database) throws {
+        try validateItems(in: meal)
+        try MealRecord(meal: meal).save(db)
+        try MealItemRecord
+            .filter(Column("mealId") == meal.id.uuidString)
+            .deleteAll(db)
+        for (position, item) in meal.items.enumerated() {
+            try MealItemRecord(item: item, mealID: meal.id, position: position).insert(db)
         }
     }
 
@@ -514,6 +535,10 @@ private struct MealItemRecord: Codable, FetchableRecord, PersistableRecord, Send
     let nutritionLicense: String?
     let nutritionLicenseURL: String?
     let nutritionCorrectionFields: String
+    let basisCalories: Double?
+    let basisProteinGrams: Double?
+    let basisCarbohydrateGrams: Double?
+    let basisFatGrams: Double?
 
     init(item: MealItem, mealID: UUID, position: Int) {
         id = item.id.uuidString
@@ -539,6 +564,10 @@ private struct MealItemRecord: Codable, FetchableRecord, PersistableRecord, Send
         nutritionLicenseURL = item.nutritionProvenance?.licenseURL
         nutritionCorrectionFields = item.nutritionProvenance?
             .correctionFields.map(\.rawValue).joined(separator: ",") ?? ""
+        basisCalories = item.nutritionProvenance?.basisCalories
+        basisProteinGrams = item.nutritionProvenance?.basisProteinGrams
+        basisCarbohydrateGrams = item.nutritionProvenance?.basisCarbohydrateGrams
+        basisFatGrams = item.nutritionProvenance?.basisFatGrams
     }
 
     func domainItem() throws -> MealItem {
@@ -570,7 +599,11 @@ private struct MealItemRecord: Codable, FetchableRecord, PersistableRecord, Send
                 attribution: nutritionAttribution,
                 license: nutritionLicense,
                 licenseURL: nutritionLicenseURL,
-                correctionFields: correctionFields
+                correctionFields: correctionFields,
+                basisCalories: basisCalories,
+                basisProteinGrams: basisProteinGrams,
+                basisCarbohydrateGrams: basisCarbohydrateGrams,
+                basisFatGrams: basisFatGrams
             )
         } else {
             provenance = nil

@@ -5,10 +5,12 @@ struct AnalysisConfirmationView: View {
     @Bindable var model: AnalysisViewModel
     let didConfirm: () -> Void
     let didSaveRecipe: (Recipe) -> Void
+    let foodSearch: any FoodSearching
 
     @State private var recipeName = ""
     @State private var savedRecipeName: String?
     @State private var actionError: String?
+    @State private var correctingItem: MealItem?
 
     var body: some View {
         FondScaffold(
@@ -38,13 +40,24 @@ struct AnalysisConfirmationView: View {
             }
 
             VStack(alignment: .leading, spacing: 18) {
-                sectionLabel("ITEMS & PORTIONS")
+                HStack(alignment: .firstTextBaseline) {
+                    sectionLabel("INGREDIENTS & PORTIONS")
+                    Spacer(minLength: FondMetrics.Space.step8)
+                    if model.isResolvingNutrition {
+                        MicroLabel("MATCHING", color: FondColor.brass)
+                            .accessibilityLabel("Matching ingredients to the food catalogue")
+                            .accessibilityIdentifier("analysis-resolving-nutrition")
+                    }
+                }
                 ForEach(Array((model.meal?.items ?? []).enumerated()), id: \.element.id) { index, item in
-                    EditableCandidateItem(
+                    IngredientRow(
                         item: item,
                         index: index,
                         isReadOnly: model.phase == .confirmed,
-                        save: { corrected in try await model.updateItem(corrected) }
+                        onAmountChange: { newAmount in
+                            await changeAmount(of: item, to: newAmount)
+                        },
+                        onCorrect: { correctingItem = item }
                     )
                     if index < (model.meal?.items.count ?? 0) - 1 {
                         Divider().foregroundStyle(FondColor.border)
@@ -101,8 +114,38 @@ struct AnalysisConfirmationView: View {
                 }
             }
         }
+        .sheet(item: $correctingItem) { item in
+            NavigationStack {
+                FoodSearchView(
+                    search: foodSearch,
+                    chapter: "CORRECT THIS INGREDIENT",
+                    confirmVerb: "Use",
+                    initialAmount: item.amount,
+                    initialUnit: item.unit,
+                    replacingItemID: item.id,
+                    onConfirm: { corrected in
+                        correctingItem = nil
+                        Task { await apply(corrected) }
+                    },
+                    onEstimate: { name in
+                        correctingItem = nil
+                        await estimate(named: name, replacing: item.id)
+                    }
+                )
+            }
+        }
     }
 
+    /// Falls back to an analyzer estimate when the catalogue has no row for the
+    /// food the user named.
+    private func estimate(named name: String, replacing id: UUID) async {
+        do {
+            try await model.replaceWithEstimate(named: name, replacing: id)
+            actionError = nil
+        } catch {
+            actionError = "Fond could not estimate \(name)."
+        }
+    }
     private func rangeSection(_ range: CalorieRange) -> some View {
         let isFinal = model.phase == .confirmed
         let isExact = range.lower == range.upper
@@ -221,266 +264,24 @@ struct AnalysisConfirmationView: View {
             actionError = "This recipe could not be saved. Check its name and meal values."
         }
     }
-}
 
-private struct EditableCandidateItem: View {
-    let item: MealItem
-    let index: Int
-    let isReadOnly: Bool
-    let save: (MealItem) async throws -> Void
-
-    @State private var name: String
-    @State private var amount: String
-    @State private var unit: String
-    @State private var calories: String
-    @State private var protein: String
-    @State private var carbohydrate: String
-    @State private var fat: String
-    @State private var statusMessage: String?
-
-    init(
-        item: MealItem,
-        index: Int,
-        isReadOnly: Bool,
-        save: @escaping (MealItem) async throws -> Void
-    ) {
-        self.item = item
-        self.index = index
-        self.isReadOnly = isReadOnly
-        self.save = save
-        _name = State(initialValue: item.name)
-        _amount = State(initialValue: item.amount.formatted(.number.precision(.fractionLength(0...2))))
-        _unit = State(initialValue: item.unit)
-        _calories = State(initialValue: item.calories.formatted(.number.precision(.fractionLength(0...1))))
-        _protein = State(initialValue: Self.text(item.proteinGrams))
-        _carbohydrate = State(initialValue: Self.text(item.carbohydrateGrams))
-        _fat = State(initialValue: Self.text(item.fatGrams))
-    }
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            HStack(alignment: .firstTextBaseline) {
-                Text("ITEM \(index + 1)")
-                    .font(.caption2.weight(.bold))
-                    .tracking(1)
-                    .foregroundStyle(FondColor.textSecondary)
-                Spacer()
-                ConfidenceBadge(confidence: item.confidence)
-            }
-            if let provenance = item.nutritionProvenance {
-                Text(provenanceDescription(provenance))
-                    .font(.footnote)
-                    .foregroundStyle(FondColor.textSecondary)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .accessibilityIdentifier("analysis-item-source-\(index)")
-            }
-
-            field("Item", text: $name, identifier: "analysis-item-name-\(index)")
-            ViewThatFits(in: .horizontal) {
-                HStack(alignment: .top, spacing: 14) {
-                    field(
-                        "Amount",
-                        text: $amount,
-                        identifier: "analysis-item-amount-\(index)",
-                        keyboard: .decimalPad
-                    )
-                    field("Unit", text: $unit, identifier: "analysis-item-unit-\(index)")
-                    field(
-                        "Calories",
-                        text: $calories,
-                        identifier: "analysis-item-calories-\(index)",
-                        keyboard: .decimalPad
-                    )
-                }
-                VStack(alignment: .leading, spacing: 12) {
-                    field(
-                        "Amount",
-                        text: $amount,
-                        identifier: "analysis-item-amount-\(index)",
-                        keyboard: .decimalPad
-                    )
-                    field("Unit", text: $unit, identifier: "analysis-item-unit-\(index)")
-                    field(
-                        "Calories",
-                        text: $calories,
-                        identifier: "analysis-item-calories-\(index)",
-                        keyboard: .decimalPad
-                    )
-                }
-            }
-            ViewThatFits(in: .horizontal) {
-                HStack(alignment: .top, spacing: 14) {
-                    field(
-                        "Protein g",
-                        text: $protein,
-                        identifier: "analysis-item-protein-\(index)",
-                        keyboard: .decimalPad
-                    )
-                    field(
-                        "Carbs g",
-                        text: $carbohydrate,
-                        identifier: "analysis-item-carbs-\(index)",
-                        keyboard: .decimalPad
-                    )
-                    field(
-                        "Fat g",
-                        text: $fat,
-                        identifier: "analysis-item-fat-\(index)",
-                        keyboard: .decimalPad
-                    )
-                }
-                VStack(alignment: .leading, spacing: 12) {
-                    field(
-                        "Protein g",
-                        text: $protein,
-                        identifier: "analysis-item-protein-\(index)",
-                        keyboard: .decimalPad
-                    )
-                    field(
-                        "Carbs g",
-                        text: $carbohydrate,
-                        identifier: "analysis-item-carbs-\(index)",
-                        keyboard: .decimalPad
-                    )
-                    field(
-                        "Fat g",
-                        text: $fat,
-                        identifier: "analysis-item-fat-\(index)",
-                        keyboard: .decimalPad
-                    )
-                }
-            }
-
-            if !isReadOnly {
-                Button("Save correction") {
-                    Task { await persist() }
-                }
-                .buttonStyle(.bordered)
-                .tint(FondColor.State.optimal)
-                .accessibilityIdentifier("analysis-save-correction-\(index)")
-            }
-            if let statusMessage {
-                Text(statusMessage)
-                    .font(.footnote)
-                    .foregroundStyle(statusMessage == "Correction saved" ? FondColor.State.optimal : FondColor.State.needsCare)
-            }
-        }
-        .padding(.vertical, 4)
-    }
-
-    private func field(
-        _ label: String,
-        text: Binding<String>,
-        identifier: String,
-        keyboard: UIKeyboardType = .default
-    ) -> some View {
-        VStack(alignment: .leading, spacing: 5) {
-            Text(label.uppercased())
-                .font(.caption2.weight(.semibold))
-                .foregroundStyle(FondColor.textSecondary)
-            TextField(label, text: text)
-                .keyboardType(keyboard)
-                .textFieldStyle(.plain)
-                .foregroundStyle(FondColor.textPrimary)
-                .padding(.vertical, 8)
-                .overlay(alignment: .bottom) {
-                    Rectangle().fill(FondColor.border).frame(height: 1)
-                }
-                .disabled(isReadOnly)
-                .accessibilityIdentifier(identifier)
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
-    }
-
-    private func provenanceDescription(_ provenance: NutritionProvenance) -> String {
-        let source = switch provenance.sourceKind {
-        case .labelObserved: "Nutrition Facts label"
-        case .catalogResolved: provenance.provider ?? "Verified food catalog"
-        case .modelEstimated: "Photo or description estimate"
-        case .manual: "Manual entry"
-        case .legacy: "Earlier saved entry"
-        }
-        var details = [source]
-        if let basis = provenance.nutrientBasis {
-            details.append(basis)
-        }
-        if !provenance.correctionFields.isEmpty {
-            let fields = provenance.correctionFields
-                .map(\.rawValue)
-                .joined(separator: ", ")
-            details.append("User corrected \(fields)")
-        }
-        return details.joined(separator: " · ")
-    }
-
-    private func persist() async {
-        let normalizedName = name.trimmingCharacters(in: .whitespacesAndNewlines)
-        let normalizedUnit = unit.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !normalizedName.isEmpty,
-              !normalizedUnit.isEmpty,
-              let amountValue = LocalizedDecimalParser.parse(amount),
-              amountValue.isFinite,
-              amountValue > 0,
-              let calorieValue = LocalizedDecimalParser.parse(calories),
-              Self.isValidNutrient(calorieValue),
-              Self.isValidOptionalNutrient(protein),
-              Self.isValidOptionalNutrient(carbohydrate),
-              Self.isValidOptionalNutrient(fat) else {
-            statusMessage = "Enter a positive amount and nonnegative nutrition values"
-            return
-        }
-        var corrected = item
-        corrected.name = normalizedName
-        corrected.amount = amountValue
-        corrected.unit = normalizedUnit
-        corrected.calories = calorieValue
-        corrected.proteinGrams = Self.optionalDouble(protein)
-        corrected.carbohydrateGrams = Self.optionalDouble(carbohydrate)
-        corrected.fatGrams = Self.optionalDouble(fat)
-        corrected.nutritionProvenance = item.nutritionProvenance?
-            .recordingCorrections(Self.correctionFields(from: item, to: corrected))
-            ?? .manual
+    /// Rescales one ingredient from its stored basis. A rejected amount leaves
+    /// the item untouched, so a mistyped stepper tap cannot corrupt the meal.
+    private func changeAmount(of item: MealItem, to newAmount: Double) async {
         do {
-            try await save(corrected)
-            statusMessage = "Correction saved"
+            try await model.updateItem(item.rescaled(toAmount: newAmount))
+            actionError = nil
         } catch {
-            statusMessage = "Check every corrected value"
+            actionError = "That amount could not be applied to \(item.name)."
         }
     }
 
-    private static func text(_ value: Double?) -> String {
-        value?.formatted(.number.precision(.fractionLength(0...1))) ?? ""
-    }
-
-    private static func correctionFields(
-        from original: MealItem,
-        to corrected: MealItem
-    ) -> [NutritionCorrectionField] {
-        var fields: [NutritionCorrectionField] = []
-        if original.name != corrected.name { fields.append(.name) }
-        if original.amount != corrected.amount { fields.append(.amount) }
-        if original.unit != corrected.unit { fields.append(.unit) }
-        if original.calories != corrected.calories { fields.append(.calories) }
-        if original.proteinGrams != corrected.proteinGrams { fields.append(.protein) }
-        if original.carbohydrateGrams != corrected.carbohydrateGrams {
-            fields.append(.carbohydrate)
+    private func apply(_ corrected: MealItem) async {
+        do {
+            try await model.updateItem(corrected)
+            actionError = nil
+        } catch {
+            actionError = "That correction could not be applied."
         }
-        if original.fatGrams != corrected.fatGrams { fields.append(.fat) }
-        return fields
-    }
-
-    private static func isValidNutrient(_ value: Double) -> Bool {
-        value.isFinite && value >= 0 && value <= 100_000
-    }
-
-    private static func isValidOptionalNutrient(_ text: String) -> Bool {
-        let normalized = text.trimmingCharacters(in: .whitespacesAndNewlines)
-        return normalized.isEmpty
-            || LocalizedDecimalParser.parse(normalized).map(isValidNutrient) == true
-    }
-
-    private static func optionalDouble(_ text: String) -> Double? {
-        let normalized = text.trimmingCharacters(in: .whitespacesAndNewlines)
-        return normalized.isEmpty ? nil : LocalizedDecimalParser.parse(normalized)
     }
 }

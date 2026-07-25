@@ -59,7 +59,7 @@ struct LibraryView: View {
         .frame(minHeight: FondMetrics.minimumTapTarget)
         .background(FondColor.surface)
         .clipShape(Capsule())
-        .overlay { Capsule().stroke(FondColor.border, lineWidth: 1) }
+        .overlay { Capsule().stroke(FondColor.border, lineWidth: 1).allowsHitTesting(false) }
     }
 
     // MARK: - Shelves
