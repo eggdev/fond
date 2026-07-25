@@ -5,6 +5,125 @@ import XCTest
 
 final class AppDatabaseTests: XCTestCase {
     private let expectedMigrationCount = 8
+    func testVerificationStorageRelaunchUsesSameDisposableRoot() throws {
+        let support = FileManager.default.temporaryDirectory.appending(
+            path: UUID().uuidString,
+            directoryHint: .isDirectory
+        )
+        defer { try? FileManager.default.removeItem(at: support) }
+        let first = try AppStoragePaths.make(
+            identity: .verification("ui-scenario-42"),
+            applicationSupportDirectory: support
+        )
+        let marker = first.mealImageDirectory.appending(path: "relaunch-marker")
+        try Data("preserved".utf8).write(to: marker)
+
+        let relaunched = try AppStoragePaths.make(
+            identity: .verification("ui-scenario-42"),
+            applicationSupportDirectory: support
+        )
+
+        XCTAssertEqual(relaunched, first)
+        XCTAssertEqual(try Data(contentsOf: marker), Data("preserved".utf8))
+    }
+
+    func testResettingVerificationStorageLeavesPersonalDatabaseAndImagesUntouched() throws {
+        let support = FileManager.default.temporaryDirectory.appending(
+            path: UUID().uuidString,
+            directoryHint: .isDirectory
+        )
+        defer { try? FileManager.default.removeItem(at: support) }
+        let personal = try AppStoragePaths.make(
+            identity: .personal,
+            applicationSupportDirectory: support
+        )
+        let verification = try AppStoragePaths.make(
+            identity: .verification("reset-scenario"),
+            applicationSupportDirectory: support
+        )
+        let personalDatabase = Data("personal-sqlite".utf8)
+        let personalImage = Data("personal-image".utf8)
+        try personalDatabase.write(to: personal.databaseURL)
+        let personalImageURL = personal.mealImageDirectory.appending(path: "personal.jpg")
+        try personalImage.write(to: personalImageURL)
+        try Data("verification-sqlite".utf8).write(to: verification.databaseURL)
+        try Data("verification-image".utf8).write(
+            to: verification.mealImageDirectory.appending(path: "verification.jpg")
+        )
+
+        let reset = try AppStoragePaths.make(
+            identity: .verification("reset-scenario"),
+            applicationSupportDirectory: support,
+            resetVerification: true
+        )
+
+        XCTAssertNotEqual(personal.rootDirectory, reset.rootDirectory)
+        XCTAssertEqual(try Data(contentsOf: personal.databaseURL), personalDatabase)
+        XCTAssertEqual(try Data(contentsOf: personalImageURL), personalImage)
+        XCTAssertFalse(FileManager.default.fileExists(atPath: reset.databaseURL.path))
+        XCTAssertEqual(
+            try FileManager.default.contentsOfDirectory(atPath: reset.mealImageDirectory.path),
+            []
+        )
+        XCTAssertThrowsError(try AppStoragePaths.make(
+            identity: .personal,
+            applicationSupportDirectory: support,
+            resetVerification: true
+        ))
+    }
+
+    func testPurgingVerificationStorageRemovesOnlyTheRequestedRun() throws {
+        let support = FileManager.default.temporaryDirectory.appending(
+            path: UUID().uuidString,
+            directoryHint: .isDirectory
+        )
+        defer { try? FileManager.default.removeItem(at: support) }
+        let personal = try AppStoragePaths.make(
+            identity: .personal,
+            applicationSupportDirectory: support
+        )
+        let requested = try AppStoragePaths.make(
+            identity: .verification("requested-run"),
+            applicationSupportDirectory: support
+        )
+        let sibling = try AppStoragePaths.make(
+            identity: .verification("sibling-run"),
+            applicationSupportDirectory: support
+        )
+        try Data("personal".utf8).write(to: personal.databaseURL)
+        try Data("requested".utf8).write(to: requested.databaseURL)
+        try Data("sibling".utf8).write(to: sibling.databaseURL)
+
+        try AppStoragePaths.purgeVerification(
+            identifier: "requested-run",
+            applicationSupportDirectory: support
+        )
+
+        XCTAssertFalse(FileManager.default.fileExists(atPath: requested.rootDirectory.path))
+        XCTAssertEqual(try Data(contentsOf: personal.databaseURL), Data("personal".utf8))
+        XCTAssertEqual(try Data(contentsOf: sibling.databaseURL), Data("sibling".utf8))
+    }
+
+    @MainActor
+    func testPhysicalAcceptanceCanSkipInitialStateAfterReset() throws {
+        let support = FileManager.default.temporaryDirectory.appending(
+            path: UUID().uuidString,
+            directoryHint: .isDirectory
+        )
+        defer { try? FileManager.default.removeItem(at: support) }
+
+        let dependencies = try AppDependencies.physicalAcceptance(
+            identifier: "reset-run",
+            seedInitialState: false,
+            applicationSupportDirectory: support
+        )
+        defer { try? dependencies.database.close() }
+
+        XCTAssertNil(try SettingsStore(database: dependencies.database).value(
+            for: OnboardingViewModel.stateKey,
+            as: OnboardingPersistedState.self
+        ))
+    }
 
     func testMigratorCreatesCurrentSchemaAndCanRunTwice() throws {
         let queue = try DatabaseQueue()

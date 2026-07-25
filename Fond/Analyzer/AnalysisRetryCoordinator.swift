@@ -70,7 +70,7 @@ final class AnalysisRetryCoordinator {
         }
     }
 
-    private static func sleepUntil(_ date: Date) async throws {
+    static func sleepUntil(_ date: Date) async throws {
         let delay = date.timeIntervalSinceNow
         guard delay > 0 else { return }
         try await Task.sleep(for: .seconds(delay))

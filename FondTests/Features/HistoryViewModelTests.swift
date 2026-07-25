@@ -8,7 +8,7 @@ final class HistoryViewModelTests: XCTestCase {
         let database = try AppDatabase.inMemory()
         let store = MealStore(database: database)
         let editor = MealEditorViewModel(
-            mealStore: store,
+            lifecycle: makeLifecycle(database: database),
             localDay: "2026-07-20",
             now: { Date(timeIntervalSince1970: 1_752_969_600) }
         )
@@ -29,7 +29,7 @@ final class HistoryViewModelTests: XCTestCase {
         let database = try AppDatabase.inMemory()
         let store = MealStore(database: database)
         let editor = MealEditorViewModel(
-            mealStore: store,
+            lifecycle: makeLifecycle(database: database),
             localDay: "2026-07-20",
             now: { Date(timeIntervalSince1970: 1_752_969_600) }
         )
@@ -58,7 +58,10 @@ final class HistoryViewModelTests: XCTestCase {
     func testDeleteFailureKeepsMealAndPublishesRetryMessage() async throws {
         let database = try AppDatabase.inMemory()
         let store = MealStore(database: database)
-        let editor = MealEditorViewModel(mealStore: store, localDay: "2026-07-20")
+        let editor = MealEditorViewModel(
+            lifecycle: makeLifecycle(database: database),
+            localDay: "2026-07-20"
+        )
         editor.mealName = "Breakfast"
         editor.caloriesText = "650"
         let meal = try await editor.save()
@@ -90,7 +93,10 @@ final class HistoryViewModelTests: XCTestCase {
     func testCompletionFailurePreservesCalibrationStateAndPublishesRetryMessage() async throws {
         let database = try AppDatabase.inMemory()
         let store = MealStore(database: database)
-        let editor = MealEditorViewModel(mealStore: store, localDay: "2026-07-20")
+        let editor = MealEditorViewModel(
+            lifecycle: makeLifecycle(database: database),
+            localDay: "2026-07-20"
+        )
         editor.mealName = "Dinner"
         editor.caloriesText = "700"
         _ = try await editor.save()
@@ -125,7 +131,7 @@ final class HistoryViewModelTests: XCTestCase {
         let database = try AppDatabase.inMemory()
         let store = MealStore(database: database)
         let editor = MealEditorViewModel(
-            mealStore: store,
+            lifecycle: makeLifecycle(database: database),
             localDay: "2026-07-20",
             now: { Date(timeIntervalSince1970: 1_753_056_000) }
         )
@@ -137,5 +143,16 @@ final class HistoryViewModelTests: XCTestCase {
         await history.refresh()
 
         XCTAssertEqual(history.days.map(\.localDay), ["2026-07-20"])
+    }
+    private func makeLifecycle(database: AppDatabase) -> MealCaptureLifecycle {
+        MealCaptureLifecycle(
+            database: database,
+            analyzer: UnavailableMealAnalyzer(),
+            barcodeLookup: UnavailableBarcodeLookup(),
+            imageDirectory: FileManager.default.temporaryDirectory.appending(
+                path: UUID().uuidString,
+                directoryHint: .isDirectory
+            )
+        )
     }
 }

@@ -31,35 +31,15 @@ final class AnalysisViewModel {
     private(set) var isOffline = false
     private(set) var isConfigurationUnavailable = false
     private(set) var isTextOnly = false
-
     private(set) var errorMessage: String?
     var consumedServings = 1.0
 
-    private let queue: PendingAnalysisQueue
-    private let mealStore: MealStore
-    private let recipeStore: RecipeStore
+    private let lifecycle: MealCaptureLifecycle
     private let fixedNow: Date?
-    private let queueDidChange: @MainActor () -> Void
-    private let settingsStore: SettingsStore?
-    private let imageDirectory: URL?
 
-
-    init(
-        queue: PendingAnalysisQueue,
-        mealStore: MealStore,
-        recipeStore: RecipeStore,
-        settingsStore: SettingsStore? = nil,
-        imageDirectory: URL? = nil,
-        fixedNow: Date? = nil,
-        queueDidChange: @escaping @MainActor () -> Void = {}
-    ) {
-        self.queue = queue
-        self.mealStore = mealStore
-        self.recipeStore = recipeStore
-        self.settingsStore = settingsStore
-        self.imageDirectory = imageDirectory
+    init(lifecycle: MealCaptureLifecycle, fixedNow: Date? = nil) {
+        self.lifecycle = lifecycle
         self.fixedNow = fixedNow
-        self.queueDidChange = queueDidChange
     }
 
     var lowConfidenceItemIDs: Set<UUID> {
@@ -79,20 +59,17 @@ final class AnalysisViewModel {
         mode: MealCaptureMode,
         hints: String?
     ) async {
+        guard phase == .idle else { return }
         isTextOnly = false
         phase = .processing
         errorMessage = nil
         do {
-            let processed = try ImageProcessor().process(data: imageData)
-            let mealID = UUID()
-            let newRequestID = try await queue.enqueue(
-                mealID: mealID,
-                processedJPEG: processed.data,
+            let requestID = try await lifecycle.submit(
+                imageData: imageData,
                 mode: mode,
                 hints: hints
             )
-            queueDidChange()
-            await load(requestID: newRequestID)
+            await load(requestID: requestID)
         } catch {
             phase = .idle
             errorMessage = Self.message(for: error)
@@ -104,20 +81,17 @@ final class AnalysisViewModel {
         mode: MealCaptureMode,
         hints: String?
     ) async {
+        guard phase == .idle else { return }
         isTextOnly = false
         phase = .processing
         errorMessage = nil
         do {
-            let processed = try ImageProcessor().process(image: image)
-            let mealID = UUID()
-            let newRequestID = try await queue.enqueue(
-                mealID: mealID,
-                processedJPEG: processed.data,
+            let requestID = try await lifecycle.submit(
+                image: image,
                 mode: mode,
                 hints: hints
             )
-            queueDidChange()
-            await load(requestID: newRequestID)
+            await load(requestID: requestID)
         } catch {
             phase = .idle
             errorMessage = Self.message(for: error)
@@ -125,16 +99,13 @@ final class AnalysisViewModel {
     }
 
     func submitText(hints: String) async {
+        guard phase == .idle else { return }
         phase = .processing
         isTextOnly = true
         errorMessage = nil
         do {
-            let newRequestID = try await queue.enqueueText(
-                mealID: UUID(),
-                hints: hints
-            )
-            queueDidChange()
-            await load(requestID: newRequestID)
+            let requestID = try await lifecycle.submitText(hints: hints)
+            await load(requestID: requestID)
         } catch {
             phase = .idle
             errorMessage = Self.textMessage(for: error)
@@ -143,24 +114,21 @@ final class AnalysisViewModel {
 
     func load(requestID: UUID) async {
         self.requestID = requestID
-        guard let snapshot = await queue.snapshot(requestID: requestID) else {
-            phase = .idle
-            meal = nil
-            nutritionLabel = nil
-            clarificationPrompts = []
-            isOffline = false
-            isConfigurationUnavailable = false
-            isTextOnly = false
-            errorMessage = "This analysis is no longer available."
-            return
-        }
+        let record: MealCaptureRecord
         do {
-            meal = try mealStore.fetchMeal(id: snapshot.mealID)
+            guard let loaded = try await lifecycle.load(requestID: requestID) else {
+                resetMissingAnalysis()
+                return
+            }
+            record = loaded
         } catch {
             phase = .idle
             errorMessage = "The saved meal could not be opened."
             return
         }
+
+        let snapshot = record.pendingAnalysis
+        meal = record.meal
         nutritionLabel = snapshot.result?.nutritionLabel
         clarificationPrompts = snapshot.result?.clarificationPrompts ?? []
         isOffline = snapshot.lastErrorCode?.hasPrefix("network_") == true
@@ -188,11 +156,7 @@ final class AnalysisViewModel {
                     : "The photo is still saved. Retry when you are ready."
             }
         case .completed:
-            if meal?.state == .confirmed {
-                phase = .confirmed
-            } else {
-                phase = .awaitingConfirmation
-            }
+            phase = meal?.state == .confirmed ? .confirmed : .awaitingConfirmation
             errorMessage = nil
         }
     }
@@ -200,8 +164,7 @@ final class AnalysisViewModel {
     func retryNow() async {
         guard let requestID else { return }
         phase = .processing
-        await queue.retryNow(requestID: requestID)
-        queueDidChange()
+        await lifecycle.retryNow(requestID: requestID)
         await load(requestID: requestID)
     }
 
@@ -214,85 +177,62 @@ final class AnalysisViewModel {
     }
 
     func updateItem(_ item: MealItem) async throws {
-        guard var meal else {
+        guard let meal else {
             throw AnalysisViewModelError.missingMeal
         }
-        guard meal.state == .awaitingConfirmation else {
-            throw AnalysisViewModelError.cannotEditConfirmedMeal
-        }
-        guard let index = meal.items.firstIndex(where: { $0.id == item.id }) else {
-            throw AnalysisViewModelError.itemNotFound
-        }
-        meal.items[index] = item
-        try mealStore.saveDraft(meal)
-        self.meal = meal
+        self.meal = try lifecycle.correct(item, in: meal)
     }
 
-    func confirm() async throws {
-        guard var meal else {
+    func confirm() throws {
+        guard let meal else {
             throw AnalysisViewModelError.missingMeal
         }
-        guard meal.state == .awaitingConfirmation else {
-            throw AnalysisViewModelError.cannotEditConfirmedMeal
-        }
-        if let nutritionLabel {
-            meal.items = [try nutritionLabel.mealItem(consumedServings: consumedServings)]
-        }
-        let total = meal.items.reduce(0) { $0 + $1.calories }
-        guard total.isFinite else {
-            throw AnalysisViewModelError.missingAnalysis
-        }
-        meal.calorieRange = CalorieRange(lower: total, upper: total)
-        meal.state = .confirmed
-        meal.confirmedAt = currentDate
-        if let settingsStore, let imageDirectory {
-            let policy = try settingsStore.value(
-                for: ImageRetentionPolicy.settingsKey,
-                as: ImageRetentionPolicy.self
-            ) ?? .retain
-            meal = try mealStore.saveConfirmed(
-                meal,
-                imagePolicy: policy,
-                imageDirectory: imageDirectory
-            )
-        } else {
-            try mealStore.saveConfirmed(meal)
-        }
-        self.meal = meal
+        self.meal = try lifecycle.confirmAnalysis(
+            meal,
+            nutritionLabel: nutritionLabel,
+            consumedServings: consumedServings,
+            confirmedAt: currentDate
+        )
         phase = .confirmed
     }
 
     func saveRecipe(named name: String) async throws -> Recipe {
-        guard let meal, meal.state == .confirmed else {
+        guard let meal else {
             throw AnalysisViewModelError.notConfirmed
         }
-        let trimmedName = name.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !trimmedName.isEmpty else {
-            throw AnalysisViewModelError.emptyRecipeName
-        }
+        return try lifecycle.saveRecipe(from: meal, named: name, at: currentDate)
+    }
+
+    func makeBarcodeViewModel() -> BarcodeViewModel {
+        lifecycle.makeBarcodeViewModel()
+    }
+
+    func recipes() throws -> [Recipe] {
+        try lifecycle.recipes()
+    }
+
+    func confirm(recipe: Recipe) throws -> Meal {
         let now = currentDate
-        let recipe = Recipe(
-            name: trimmedName,
-            createdAt: now,
-            updatedAt: now,
-            items: meal.items.map { item in
-                RecipeItem(
-                    name: item.name,
-                    amount: item.amount,
-                    unit: item.unit,
-                    calories: item.calories,
-                    proteinGrams: item.proteinGrams,
-                    carbohydrateGrams: item.carbohydrateGrams,
-                    fatGrams: item.fatGrams
-                )
-            }
+        return try lifecycle.confirmRecipe(
+            recipe,
+            at: now,
+            localDay: LocalDay.identifier(for: now)
         )
-        try recipeStore.save(recipe)
-        return recipe
     }
 
     private var currentDate: Date {
         fixedNow ?? .now
+    }
+
+    private func resetMissingAnalysis() {
+        phase = .idle
+        meal = nil
+        nutritionLabel = nil
+        clarificationPrompts = []
+        isOffline = false
+        isConfigurationUnavailable = false
+        isTextOnly = false
+        errorMessage = "This analysis is no longer available."
     }
 
     private static func textMessage(for error: Error) -> String {

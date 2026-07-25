@@ -11,7 +11,7 @@ final class TodayViewModelTests: XCTestCase {
         try TargetStore(database: database).save(target)
         let today = TodayViewModel(mealStore: store, localDay: target.localDay)
         let editor = MealEditorViewModel(
-            mealStore: store,
+            lifecycle: makeLifecycle(database: database),
             localDay: target.localDay,
             now: { Date(timeIntervalSince1970: 1_753_056_000) }
         )
@@ -33,7 +33,7 @@ final class TodayViewModelTests: XCTestCase {
         let store = MealStore(database: database)
         let day = "2026-07-21"
         let create = MealEditorViewModel(
-            mealStore: store,
+            lifecycle: makeLifecycle(database: database),
             localDay: day,
             now: { Date(timeIntervalSince1970: 1_753_056_000) }
         )
@@ -41,7 +41,7 @@ final class TodayViewModelTests: XCTestCase {
         create.caloriesText = "650"
         let original = try await create.save()
         let edit = MealEditorViewModel(
-            mealStore: store,
+            lifecycle: makeLifecycle(database: database),
             meal: original,
             now: { Date(timeIntervalSince1970: 1_753_056_100) }
         )
@@ -70,7 +70,10 @@ final class TodayViewModelTests: XCTestCase {
                 END
                 """)
         }
-        let editor = MealEditorViewModel(mealStore: store, localDay: "2026-07-21")
+        let editor = MealEditorViewModel(
+            lifecycle: makeLifecycle(database: database),
+            localDay: "2026-07-21"
+        )
         editor.mealName = "Dinner"
         editor.caloriesText = "650"
 
@@ -84,6 +87,54 @@ final class TodayViewModelTests: XCTestCase {
             "Fond couldn’t save that meal. Nothing was added. Try again."
         )
         XCTAssertTrue(try store.daySnapshot(on: "2026-07-21").meals.isEmpty)
+    }
+
+    func testManualSaveRejectsASecondCommitWhileTheFirstIsInFlight() async throws {
+        let database = try AppDatabase.inMemory()
+        let writeStarted = AsyncStream<Void>.makeStream()
+        let releaseWrite = DispatchSemaphore(value: 0)
+        let blockedWriter = Task.detached {
+            try database.writer.write { _ in
+                writeStarted.continuation.yield()
+                writeStarted.continuation.finish()
+                releaseWrite.wait()
+            }
+        }
+        var writeStartedIterator = writeStarted.stream.makeAsyncIterator()
+        guard await writeStartedIterator.next() != nil else {
+            releaseWrite.signal()
+            _ = try? await blockedWriter.value
+            XCTFail("The database writer closed before the save test started")
+            return
+        }
+        let editor = MealEditorViewModel(
+            lifecycle: makeLifecycle(database: database),
+            localDay: "2026-07-21"
+        )
+        editor.mealName = "Dinner"
+        editor.caloriesText = "650"
+
+        let firstSave = Task { try await editor.save() }
+        while !editor.isSaving {
+            await Task.yield()
+        }
+        do {
+            _ = try await editor.save()
+            XCTFail("Expected the in-flight save to reject a duplicate commit")
+        } catch {
+            XCTAssertEqual(
+                error as? MealEditorError,
+                .saveInProgress
+            )
+        }
+        releaseWrite.signal()
+
+        let saved = try await firstSave.value
+        try await blockedWriter.value
+        XCTAssertEqual(
+            try MealStore(database: database).daySnapshot(on: saved.localDay).meals.map(\.id),
+            [saved.id]
+        )
     }
 
     func testLiveCoachGuidanceUsesStoredMealsCompletenessAndSleepWithoutChangingTarget() async throws {
@@ -113,7 +164,7 @@ final class TodayViewModelTests: XCTestCase {
             nextAnchor: Data("today-coach-sleep".utf8)
         ))
         let editor = MealEditorViewModel(
-            mealStore: mealStore,
+            lifecycle: makeLifecycle(database: database),
             localDay: target.localDay,
             now: { Date(timeIntervalSince1970: 1_768_867_200) }
         )
@@ -141,10 +192,10 @@ final class TodayViewModelTests: XCTestCase {
     }
 
     func testNewManualMealUsesTheLocalDayAtSaveTime() async throws {
-        let store = MealStore(database: try AppDatabase.inMemory())
+        let database = try AppDatabase.inMemory()
         let saveDate = Date(timeIntervalSince1970: 1_753_142_400)
         let editor = MealEditorViewModel(
-            mealStore: store,
+            lifecycle: makeLifecycle(database: database),
             localDay: "2026-07-21",
             now: { saveDate },
             localDayAtSave: { date in
@@ -209,6 +260,18 @@ final class TodayViewModelTests: XCTestCase {
             canonicalUnit: HealthMetric.sleep.canonicalUnit,
             sourceBundle: "com.ouraring.oura",
             localDay: day
+        )
+    }
+
+    private func makeLifecycle(database: AppDatabase) -> MealCaptureLifecycle {
+        MealCaptureLifecycle(
+            database: database,
+            analyzer: UnavailableMealAnalyzer(),
+            barcodeLookup: UnavailableBarcodeLookup(),
+            imageDirectory: FileManager.default.temporaryDirectory.appending(
+                path: UUID().uuidString,
+                directoryHint: .isDirectory
+            )
         )
     }
 

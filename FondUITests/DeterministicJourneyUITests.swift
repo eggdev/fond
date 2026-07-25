@@ -2,6 +2,8 @@ import XCTest
 
 @MainActor
 final class DeterministicJourneyUITests: XCTestCase {
+    private let verificationStorageID = UUID().uuidString
+
     func testFixtureBackedJourneyPersistsThroughSimulatedOfflineRecoveryExportsAndResets() {
         var app = launchFresh(arguments: ["-ui-health-available"])
 
@@ -192,16 +194,20 @@ final class DeterministicJourneyUITests: XCTestCase {
 
     private func launchFresh(arguments: [String]) -> XCUIApplication {
         let app = XCUIApplication()
-        app.launchArguments = ["-ui-testing", "-ui-reset"] + arguments
+        app.launchArguments = verificationArguments + ["-ui-reset"] + arguments
         app.launch()
         return app
     }
 
     private func launchKeepingState(arguments: [String] = []) -> XCUIApplication {
         let app = XCUIApplication()
-        app.launchArguments = ["-ui-testing", "-ui-keep-state"] + arguments
+        app.launchArguments = verificationArguments + ["-ui-keep-state"] + arguments
         app.launch()
         return app
+    }
+
+    private var verificationArguments: [String] {
+        ["-ui-testing", "-verification-storage-id", verificationStorageID]
     }
 
     private func completeOnboarding(in app: XCUIApplication) {

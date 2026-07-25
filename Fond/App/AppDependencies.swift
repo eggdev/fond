@@ -2,43 +2,35 @@ import Foundation
 import GRDB
 import Observation
 
-
-enum CaptureSource: Equatable, Sendable {
-    case system
-#if DEBUG
-    case deterministic
-#endif
-}
-
 @MainActor
 @Observable
 final class AppDependencies {
     let database: AppDatabase
+    let storage: AppStoragePaths
     let healthClient: any HealthDataClient
     let healthSync: HealthSyncService
     let healthRefresh: HealthRefreshCoordinator
     let onboardingHealthSync: any OnboardingHealthSyncing
-    let analyzer: any MealAnalyzing
-    let barcodeLookup: any BarcodeLookingUp
-    let mealImageDirectory: URL
-    let captureSource: CaptureSource
+    let mealCaptureLifecycle: MealCaptureLifecycle
+    let captureCamera: any CaptureCameraProviding
     let dataExporter: any DataExporting
     let resetService: any LocalDataResetting
     let healthDataAvailable: Bool
 
     init(
         database: AppDatabase,
+        storage: AppStoragePaths,
         healthClient: any HealthDataClient,
         healthSync: HealthSyncService,
         onboardingHealthSync: (any OnboardingHealthSyncing)? = nil,
         analyzer: any MealAnalyzing,
         barcodeLookup: any BarcodeLookingUp = UnavailableBarcodeLookup(),
-        mealImageDirectory: URL,
-        captureSource: CaptureSource = .system,
+        captureCamera: any CaptureCameraProviding = SystemCaptureCamera(),
         healthDataAvailable: Bool = HealthKitClient.isHealthDataAvailable,
         appAttestKeyStore: any AppAttestKeyStoring = KeychainAppAttestKeyStore()
     ) {
         self.database = database
+        self.storage = storage
         self.healthClient = healthClient
         self.healthSync = healthSync
         self.healthRefresh = HealthRefreshCoordinator(
@@ -49,20 +41,29 @@ final class AppDependencies {
             )
         )
         self.onboardingHealthSync = onboardingHealthSync ?? healthSync
-        self.analyzer = analyzer
-        self.barcodeLookup = barcodeLookup
-        self.mealImageDirectory = mealImageDirectory
-        self.captureSource = captureSource
+        mealCaptureLifecycle = MealCaptureLifecycle(
+            database: database,
+            analyzer: analyzer,
+            barcodeLookup: barcodeLookup,
+            imageDirectory: storage.mealImageDirectory
+        )
+        self.captureCamera = captureCamera
         dataExporter = DataExporter(database: database)
         if let databaseURL = database.databaseURL {
+            let settingsCleaner: any LocalSettingsClearing = storage.identity.isVerification
+                ? VerificationSettingsCleaner()
+                : UserDefaultsSettingsCleaner(
+                    bundleIdentifier: Bundle.main.bundleIdentifier ?? "com.blockmengroup.fond"
+                )
+            let resetKeyStore: any AppAttestKeyStoring = storage.identity.isVerification
+                ? VerificationResetKeyStore()
+                : appAttestKeyStore
             resetService = ResetService(
                 database: database,
                 databaseURL: databaseURL,
-                imageDirectory: mealImageDirectory,
-                settingsCleaner: UserDefaultsSettingsCleaner(
-                    bundleIdentifier: Bundle.main.bundleIdentifier ?? "com.blockmengroup.fond"
-                ),
-                appAttestKeyStore: appAttestKeyStore
+                imageDirectory: storage.mealImageDirectory,
+                settingsCleaner: settingsCleaner,
+                appAttestKeyStore: resetKeyStore
             )
         } else {
             resetService = UnavailableLocalDataResetter()
@@ -71,7 +72,27 @@ final class AppDependencies {
     }
 
     static func live() throws -> AppDependencies {
-        let database = try AppDatabase.live()
+        try live(storage: AppStoragePaths.make(identity: .personal))
+    }
+
+    static func physicalAcceptance(
+        identifier: String,
+        seedInitialState: Bool = true,
+        applicationSupportDirectory: URL? = nil
+    ) throws -> AppDependencies {
+        let storage = try AppStoragePaths.make(
+            identity: .verification(identifier),
+            applicationSupportDirectory: applicationSupportDirectory
+        )
+        let dependencies = try live(storage: storage)
+        if seedInitialState {
+            try seedPhysicalAcceptanceState(in: dependencies.database)
+        }
+        return dependencies
+    }
+
+    private static func live(storage: AppStoragePaths) throws -> AppDependencies {
+        let database = try AppDatabase.live(storage: storage)
         let client = HealthKitClient()
         let aggregator = HealthAggregator(
             preferredSourceBundles: HealthSource.preferredBundles
@@ -96,12 +117,48 @@ final class AppDependencies {
         }
         return AppDependencies(
             database: database,
+            storage: storage,
             healthClient: client,
             healthSync: sync,
             analyzer: analyzer,
-            barcodeLookup: barcodeLookup,
-            mealImageDirectory: try makeMealImageDirectory()
+            barcodeLookup: barcodeLookup
         )
+    }
+
+    private static func seedPhysicalAcceptanceState(in database: AppDatabase) throws {
+        let localDay = LocalDay.identifier()
+        let target = verificationTarget(localDay: localDay)
+        try TargetStore(database: database).save(target)
+        var state = OnboardingPersistedState()
+        state.step = .complete
+        state.selectedTarget = target
+        try SettingsStore(database: database).set(
+            state,
+            for: OnboardingViewModel.stateKey
+        )
+    }
+
+    private static func verificationTarget(localDay: String) -> DailyTarget {
+        DailyTarget(
+            localDay: localDay,
+            maintenanceKcal: 2_500,
+            restingFloorKcal: 1_600,
+            desiredDeficitKcal: 300,
+            activeEnergyBaselineKcal: 450,
+            activityCreditKcal: 0,
+            targetKcal: 2_200,
+            weeklyBodyWeightPercent: 0.5,
+            safety: .recommended,
+            calculationVersion: 1
+        )
+    }
+
+    static func verificationIdentifier(in arguments: [String]) throws -> String {
+        guard let flagIndex = arguments.firstIndex(of: "-verification-storage-id"),
+              arguments.indices.contains(flagIndex + 1) else {
+            throw AppStorageError.invalidVerificationIdentifier
+        }
+        return arguments[flagIndex + 1]
     }
 
     static func makeAnalyzer(baseURLString: String?) -> any MealAnalyzing {
@@ -125,44 +182,17 @@ final class AppDependencies {
 
 #if DEBUG
     static func uiTest(arguments: [String] = ProcessInfo.processInfo.arguments) throws -> AppDependencies {
-        let database = try AppDatabase.live()
-        let settings = SettingsStore(database: database)
-        let imageDirectory = try makeMealImageDirectory()
         let shouldReset = arguments.contains("-ui-reset") && !arguments.contains("-ui-keep-state")
-        if shouldReset {
-            try settings.removeValue(for: OnboardingViewModel.stateKey)
-            try settings.removeValue(for: GoalSettings.settingsKey)
-            try settings.removeValue(for: UITestMealAnalyzer.offlineFailureKey)
-            try database.writer.write { db in
-                try db.execute(sql: "DELETE FROM pendingAnalyses")
-                try db.execute(sql: "DELETE FROM mealItems")
-                try db.execute(sql: "DELETE FROM meals")
-                try db.execute(sql: "DELETE FROM recipeItems")
-                try db.execute(sql: "DELETE FROM recipes")
-                try db.execute(sql: "DELETE FROM dayCompleteness")
-                try db.execute(sql: "DELETE FROM dailyTargets")
-                try db.execute(sql: "DELETE FROM calibrationDecisions")
-                try db.execute(sql: "DELETE FROM healthObservations")
-                try db.execute(sql: "DELETE FROM healthSyncAnchors")
-            }
-            try? FileManager.default.removeItem(at: imageDirectory)
-            try FileManager.default.createDirectory(at: imageDirectory, withIntermediateDirectories: true)
-        }
+        let storage = try AppStoragePaths.make(
+            identity: .verification(try verificationIdentifier(in: arguments)),
+            resetVerification: shouldReset
+        )
+        let database = try AppDatabase.live(storage: storage)
+        let settings = SettingsStore(database: database)
 
         if arguments.contains("-ui-completed") {
             let localDay = LocalDay.identifier()
-            let target = DailyTarget(
-                localDay: localDay,
-                maintenanceKcal: 2_500,
-                restingFloorKcal: 1_600,
-                desiredDeficitKcal: 300,
-                activeEnergyBaselineKcal: 450,
-                activityCreditKcal: 0,
-                targetKcal: 2_200,
-                weeklyBodyWeightPercent: 0.5,
-                safety: .recommended,
-                calculationVersion: 1
-            )
+            let target = verificationTarget(localDay: localDay)
             try TargetStore(database: database).save(target)
             var state = try settings.value(
                 for: OnboardingViewModel.stateKey,
@@ -183,7 +213,6 @@ final class AppDependencies {
         } else if arguments.contains("-ui-trends-hold") {
             try seedTrendEvidence(in: database, completeDayCount: 8)
         }
-
 
         let client = UITestHealthDataClient(arguments: arguments)
         let sync = HealthSyncService(
@@ -229,12 +258,12 @@ final class AppDependencies {
 
         return AppDependencies(
             database: database,
+            storage: storage,
             healthClient: client,
             healthSync: sync,
             onboardingHealthSync: onboardingSync,
             analyzer: analyzer,
-            mealImageDirectory: imageDirectory,
-            captureSource: .deterministic,
+            captureCamera: UITestCaptureCamera(),
             appAttestKeyStore: UITestAppAttestKeyStore()
         )
     }
@@ -320,18 +349,7 @@ final class AppDependencies {
         for index in 0..<15 {
             let date = calendar.date(byAdding: .day, value: index - 14, to: start) ?? start
             let localDay = LocalDay.identifier(for: date, calendar: calendar)
-            let target = DailyTarget(
-                localDay: localDay,
-                maintenanceKcal: 2_500,
-                restingFloorKcal: 1_600,
-                desiredDeficitKcal: 300,
-                activeEnergyBaselineKcal: 450,
-                activityCreditKcal: 0,
-                targetKcal: 2_200,
-                weeklyBodyWeightPercent: 0.5,
-                safety: .recommended,
-                calculationVersion: 1
-            )
+            let target = verificationTarget(localDay: localDay)
             try targetStore.save(target)
 
             if index < completeDayCount {
@@ -381,20 +399,15 @@ final class AppDependencies {
     }
 #endif
 
-    private static func makeMealImageDirectory() throws -> URL {
-        let support = try FileManager.default.url(
-            for: .applicationSupportDirectory,
-            in: .userDomainMask,
-            appropriateFor: nil,
-            create: true
-        )
-        let directory = support
-            .appending(path: "Fond", directoryHint: .isDirectory)
-            .appending(path: "MealImages", directoryHint: .isDirectory)
-        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-        return directory
-    }
+}
+private struct VerificationSettingsCleaner: LocalSettingsClearing {
+    func clearAll() async throws {}
+}
 
+private actor VerificationResetKeyStore: AppAttestKeyStoring {
+    func loadKeyId() -> String? { nil }
+    func saveKeyId(_ keyId: String) {}
+    func deleteKeyId() {}
 }
 
 #if DEBUG

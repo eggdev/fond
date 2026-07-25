@@ -6,7 +6,6 @@ struct AnalysisConfirmationView: View {
     let didConfirm: () -> Void
     let didSaveRecipe: (Recipe) -> Void
 
-    @State private var isConfirming = false
     @State private var recipeName = ""
     @State private var savedRecipeName: String?
     @State private var actionError: String?
@@ -84,11 +83,8 @@ struct AnalysisConfirmationView: View {
             if model.phase == .confirmed {
                 EmptyView()
             } else {
-                Button("Confirm meal") {
-                    Task { await confirm() }
-                }
-                .primaryActionStyle()
-                .disabled(isConfirming)
+                Button("Confirm meal", action: confirm)
+                    .primaryActionStyle()
                 .accessibilityIdentifier("analysis-confirm-meal")
             }
         }
@@ -207,11 +203,9 @@ struct AnalysisConfirmationView: View {
             .foregroundStyle(AppPalette.moss)
     }
 
-    private func confirm() async {
-        isConfirming = true
-        defer { isConfirming = false }
+    private func confirm() {
         do {
-            try await model.confirm()
+            try model.confirm()
             didConfirm()
         } catch {
             actionError = "Review every item before confirming this meal."

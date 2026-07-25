@@ -224,7 +224,7 @@ final class PendingAnalysisQueueTests: XCTestCase {
         XCTAssertTrue(FileManager.default.fileExists(atPath: imageURL.path))
     }
 
-    func testLatestUnfinishedRequestFindsDurableDraftForRelaunch() async throws {
+    func testLatestRecoverableRequestFindsDurableDraftForRelaunch() async throws {
         let fixture = try QueueFixture()
         let mealID = UUID()
         let imageURL = try fixture.writeJPEG(mealID: mealID)
@@ -239,8 +239,8 @@ final class PendingAnalysisQueueTests: XCTestCase {
             hints: nil
         )
 
-        let unfinishedRequestID = await queue.latestUnfinishedRequestID()
-        XCTAssertEqual(unfinishedRequestID, requestID)
+        let recoverableRequestID = await queue.latestRecoverableRequestID()
+        XCTAssertEqual(recoverableRequestID, requestID)
     }
     func testLatestRecoverableRequestFindsCompletedUnconfirmedCandidate() async throws {
         let fixture = try QueueFixture()

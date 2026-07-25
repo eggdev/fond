@@ -1,6 +1,42 @@
 import SwiftUI
 import UIKit
 
+enum CaptureCameraAction {
+    case presentSystemCamera
+    case submit(UIImage)
+}
+
+@MainActor
+protocol CaptureCameraProviding {
+    var isAvailable: Bool { get }
+    func beginCapture() -> CaptureCameraAction
+}
+
+struct SystemCaptureCamera: CaptureCameraProviding {
+    var isAvailable: Bool {
+        UIImagePickerController.isSourceTypeAvailable(.camera)
+    }
+
+    func beginCapture() -> CaptureCameraAction {
+        .presentSystemCamera
+    }
+}
+
+#if DEBUG
+struct UITestCaptureCamera: CaptureCameraProviding {
+    let isAvailable = true
+
+    func beginCapture() -> CaptureCameraAction {
+        let renderer = UIGraphicsImageRenderer(size: CGSize(width: 320, height: 240))
+        let image = renderer.image { context in
+            UIColor(red: 0.76, green: 0.48, blue: 0.24, alpha: 1).setFill()
+            context.fill(CGRect(x: 0, y: 0, width: 320, height: 240))
+        }
+        return .submit(image)
+    }
+}
+#endif
+
 struct CameraPicker: UIViewControllerRepresentable {
     let onImage: (UIImage) -> Void
     let onCancel: () -> Void

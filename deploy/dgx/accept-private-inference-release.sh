@@ -16,6 +16,9 @@ readonly REQUESTED_DEVICE_ID="${FOND_IPHONE_DEVICE_ID:-}"
 readonly EVIDENCE_DIR="$SCRIPT_DIR/evidence"
 
 temporary_directory=''
+acceptance_app_pid=''
+acceptance_app_installed=false
+acceptance_storage_purged=false
 
 fail() {
   printf 'private-inference-acceptance: %s\n' "$1" >&2
@@ -26,7 +29,78 @@ require_command() {
   command -v "$1" >/dev/null 2>&1 || fail "missing required command: $1"
 }
 
+process_identifier_from_json() {
+  python3 - "$1" <<'PYTHON'
+import json
+from pathlib import Path
+import sys
+
+document = json.loads(Path(sys.argv[1]).read_text(encoding='utf-8'))
+
+def process_identifier(value):
+    if isinstance(value, dict):
+        for key in ('processIdentifier', 'pid'):
+            candidate = value.get(key)
+            if isinstance(candidate, int) and candidate > 0:
+                return candidate
+        for child in value.values():
+            candidate = process_identifier(child)
+            if candidate is not None:
+                return candidate
+    elif isinstance(value, list):
+        for child in value:
+            candidate = process_identifier(child)
+            if candidate is not None:
+                return candidate
+    return None
+
+pid = process_identifier(document.get('result', document))
+if pid is None:
+    raise SystemExit('launched acceptance process identifier is unavailable')
+print(pid)
+PYTHON
+}
+
+purge_acceptance_storage() {
+  [[ "$acceptance_app_installed" == true && "$acceptance_storage_purged" == false ]] || return 0
+  if [[ -n "$acceptance_app_pid" ]]; then
+    xcrun devicectl device process terminate \
+      --quiet \
+      --device "$CANONICAL_DEVICE_ID" \
+      --pid "$acceptance_app_pid" >/dev/null 2>&1 || return 1
+    acceptance_app_pid=''
+  fi
+  xcrun devicectl device process launch \
+    --quiet \
+    --json-output "$APP_LAUNCH_JSON" \
+    --terminate-existing \
+    --device "$CANONICAL_DEVICE_ID" \
+    "$EXPECTED_BUNDLE_ID" \
+    -purge-verification-storage \
+    -verification-storage-id \
+    "$ACCEPTANCE_STORAGE_ID" || return 1
+  acceptance_app_pid="$(process_identifier_from_json "$APP_LAUNCH_JSON")" || return 1
+  sleep 1
+  acceptance_storage_purged=true
+  xcrun devicectl device process terminate \
+    --quiet \
+    --device "$CANONICAL_DEVICE_ID" \
+    --pid "$acceptance_app_pid" >/dev/null 2>&1 || return 1
+  acceptance_app_pid=''
+}
+
 cleanup() {
+  if [[ "$acceptance_app_installed" == true && "$acceptance_storage_purged" == false ]]; then
+    purge_acceptance_storage || \
+      printf 'private-inference-acceptance: could not purge disposable acceptance storage\n' >&2
+  fi
+  if [[ -n "$acceptance_app_pid" && -n "${CANONICAL_DEVICE_ID:-}" ]] \
+      && command -v xcrun >/dev/null 2>&1; then
+    xcrun devicectl device process terminate \
+      --quiet \
+      --device "$CANONICAL_DEVICE_ID" \
+      --pid "$acceptance_app_pid" >/dev/null 2>&1 || true
+  fi
   if [[ -n "$temporary_directory" && -d "$temporary_directory" ]]; then
     rm -rf -- "$temporary_directory"
   fi
@@ -62,6 +136,9 @@ readonly REMOTE_PREFLIGHT_OUTPUT="$temporary_directory/remote-preflight.out"
 readonly INITIAL_SNAPSHOT_FILE="$temporary_directory/initial-snapshot.json"
 readonly BEFORE_SNAPSHOT_FILE="$temporary_directory/before-snapshot.json"
 readonly CANDIDATE_SNAPSHOT_FILE="$temporary_directory/candidate-snapshot.json"
+readonly APP_LAUNCH_JSON="$temporary_directory/app-launch.json"
+readonly ACCEPTANCE_STORAGE_ID="private-inference-$(date -u +%Y%m%dT%H%M%SZ)-$$"
+
 
 xcrun devicectl list devices --quiet --json-output "$DEVICES_JSON"
 if ! canonical_device_id="$(
@@ -478,7 +555,7 @@ if entitlements.get('com.apple.developer.devicecheck.appattest-environment') != 
 PYTHON
 strings "$APP_BINARY" >"$BINARY_STRINGS_FILE" || fail 'could not inspect Release binary strings'
 if grep -E \
-  'UITestMealAnalyzer|ui\.analysis\.offline\.failed|Chicken grain bowl|submitDeterministicImage' \
+  'UITestMealAnalyzer|UITestCaptureCamera|ui\.analysis\.offline\.failed|Chicken grain bowl' \
   "$BINARY_STRINGS_FILE" >/dev/null; then
   fail 'fixture-backed analyzer or capture code is present in the Release binary'
 fi
@@ -494,13 +571,20 @@ IFS= read -r unlock_confirmation
   fail 'operator did not confirm the iPhone was unlocked for installation'
 xcrun devicectl device info details --device "$CANONICAL_DEVICE_ID" >/dev/null
 
-printf 'Installing and launching the Release app without XCTest or launch arguments...\n'
+printf 'Installing and launching the Release app with disposable acceptance storage...\n'
 xcrun devicectl device install app --quiet --device "$CANONICAL_DEVICE_ID" "$APP_PATH"
+acceptance_app_installed=true
 xcrun devicectl device process launch \
   --quiet \
+  --json-output "$APP_LAUNCH_JSON" \
   --terminate-existing \
   --device "$CANONICAL_DEVICE_ID" \
-  "$EXPECTED_BUNDLE_ID"
+  "$EXPECTED_BUNDLE_ID" \
+  -physical-acceptance \
+  -verification-storage-id \
+  "$ACCEPTANCE_STORAGE_ID"
+acceptance_app_pid="$(process_identifier_from_json "$APP_LAUNCH_JSON")" || \
+  fail "$acceptance_app_pid"
 
 cat <<'INSTRUCTIONS'
 On the unlocked iPhone:
@@ -560,6 +644,8 @@ PYTHON
 done
 [[ -n "$after_snapshot" ]] || \
   fail 'two uncached live App Attest assertions and analyze-request state transitions were not observed'
+
+purge_acceptance_storage || fail 'could not purge disposable acceptance storage'
 
 mkdir -p "$EVIDENCE_DIR"
 timestamp="$(date -u +%Y%m%dT%H%M%SZ)"

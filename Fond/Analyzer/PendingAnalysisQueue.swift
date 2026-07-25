@@ -30,6 +30,7 @@ enum PendingAnalysisQueueError: Error, Equatable, Sendable {
     case invalidImage
     case invalidHints
     case duplicateMeal
+    case invalidDurableState
 }
 
 actor PendingAnalysisQueue {
@@ -251,22 +252,15 @@ actor PendingAnalysisQueue {
     func retryNow(requestID: UUID) async {
         let now = currentDate
         _ = try? await database.writer.write { db in
-            try db.execute(
-                sql: """
-                UPDATE pendingAnalyses
-                SET status = ?, nextAttemptAt = ?, updatedAt = ?, lastErrorCode = NULL,
-                    leaseToken = NULL, leaseExpiresAt = NULL
-                WHERE requestId = ? AND status IN (?, ?, ?)
-                """,
-                arguments: [
-                    PendingAnalysisStatus.pending.rawValue,
-                    now,
-                    now,
-                    requestID.uuidString,
-                    PendingAnalysisStatus.pending.rawValue,
-                    PendingAnalysisStatus.manualRetry.rawValue,
-                    PendingAnalysisStatus.processing.rawValue,
-                ]
+            guard let current = try Self.durableState(requestID: requestID, in: db) else {
+                return
+            }
+            try Self.writeTransition(
+                current.retrying(at: now),
+                requestID: requestID,
+                updatedAt: now,
+                guardedBy: .retryable,
+                in: db
             )
         }
         await process(requestID: requestID)
@@ -275,22 +269,6 @@ actor PendingAnalysisQueue {
     func snapshot(requestID: UUID) -> PendingAnalysisSnapshot? {
         try? database.writer.read { db in
             try Self.fetchSnapshot(requestID: requestID, in: db)
-        }
-    }
-
-    func latestUnfinishedRequestID() -> UUID? {
-        try? database.writer.read { db in
-            try String.fetchOne(
-                db,
-                sql: """
-                SELECT requestId
-                FROM pendingAnalyses
-                WHERE status != ?
-                ORDER BY updatedAt DESC, requestId DESC
-                LIMIT 1
-                """,
-                arguments: [PendingAnalysisStatus.completed.rawValue]
-            ).flatMap(UUID.init(uuidString:))
         }
     }
 
@@ -425,33 +403,208 @@ actor PendingAnalysisQueue {
         let leaseToken: String
     }
 
+    private struct DurableState {
+        let mealID: String?
+        let attemptCount: Int
+        let nextAttemptAt: Date?
+        let lastErrorCode: String?
+        let status: PendingAnalysisStatus
+        let leaseToken: String?
+        let leaseExpiresAt: Date?
+        let resultPayload: Data?
+        let responseFingerprint: String?
+
+        var isLegal: Bool {
+            switch status {
+            case .pending:
+                leaseToken == nil && leaseExpiresAt == nil
+            case .processing:
+                leaseToken != nil && leaseExpiresAt != nil
+            case .manualRetry:
+                nextAttemptAt == nil && leaseToken == nil && leaseExpiresAt == nil
+            case .completed:
+                nextAttemptAt == nil
+                    && lastErrorCode == nil
+                    && leaseToken == nil
+                    && leaseExpiresAt == nil
+                    && resultPayload != nil
+            }
+        }
+
+        func claiming(token: String, expiresAt: Date) -> Self {
+            Self(
+                mealID: mealID,
+                attemptCount: attemptCount,
+                nextAttemptAt: nextAttemptAt,
+                lastErrorCode: lastErrorCode,
+                status: .processing,
+                leaseToken: token,
+                leaseExpiresAt: expiresAt,
+                resultPayload: nil,
+                responseFingerprint: nil
+            )
+        }
+
+        func retrying(at date: Date) -> Self {
+            Self(
+                mealID: mealID,
+                attemptCount: attemptCount,
+                nextAttemptAt: date,
+                lastErrorCode: nil,
+                status: .pending,
+                leaseToken: nil,
+                leaseExpiresAt: nil,
+                resultPayload: nil,
+                responseFingerprint: nil
+            )
+        }
+
+        func completing(payload: Data, fingerprint: String) -> Self {
+            Self(
+                mealID: mealID,
+                attemptCount: attemptCount,
+                nextAttemptAt: nil,
+                lastErrorCode: nil,
+                status: .completed,
+                leaseToken: nil,
+                leaseExpiresAt: nil,
+                resultPayload: payload,
+                responseFingerprint: fingerprint
+            )
+        }
+
+        func failing(errorCode: String, nextAttemptAt: Date?) -> Self {
+            Self(
+                mealID: mealID,
+                attemptCount: attemptCount + 1,
+                nextAttemptAt: nextAttemptAt,
+                lastErrorCode: errorCode,
+                status: nextAttemptAt == nil ? .manualRetry : .pending,
+                leaseToken: nil,
+                leaseExpiresAt: nil,
+                resultPayload: nil,
+                responseFingerprint: nil
+            )
+        }
+    }
+
+    private enum TransitionGuard {
+        case claim(eligibleAt: Date)
+        case leased(token: String)
+        case retryable
+    }
+
+    private static func durableState(
+        requestID: UUID,
+        in db: Database
+    ) throws -> DurableState? {
+        guard let row = try Row.fetchOne(
+            db,
+            sql: """
+            SELECT mealId, attemptCount, nextAttemptAt, lastErrorCode, status,
+                   leaseToken, leaseExpiresAt, resultPayload, responseFingerprint
+            FROM pendingAnalyses
+            WHERE requestId = ?
+            """,
+            arguments: [requestID.uuidString]
+        ),
+        let statusRaw: String = row["status"],
+        let status = PendingAnalysisStatus(rawValue: statusRaw) else {
+            return nil
+        }
+        let state = DurableState(
+            mealID: row["mealId"],
+            attemptCount: row["attemptCount"],
+            nextAttemptAt: row["nextAttemptAt"],
+            lastErrorCode: row["lastErrorCode"],
+            status: status,
+            leaseToken: row["leaseToken"],
+            leaseExpiresAt: row["leaseExpiresAt"],
+            resultPayload: row["resultPayload"],
+            responseFingerprint: row["responseFingerprint"]
+        )
+        guard state.isLegal else {
+            throw PendingAnalysisQueueError.invalidDurableState
+        }
+        return state
+    }
+
+    @discardableResult
+    private static func writeTransition(
+        _ state: DurableState,
+        requestID: UUID,
+        updatedAt: Date,
+        guardedBy transitionGuard: TransitionGuard,
+        in db: Database
+    ) throws -> Bool {
+        let assignments = """
+        UPDATE pendingAnalyses
+        SET attemptCount = ?, nextAttemptAt = ?, lastErrorCode = ?, status = ?,
+            updatedAt = ?, leaseToken = ?, leaseExpiresAt = ?,
+            resultPayload = ?, responseFingerprint = ?
+        WHERE requestId = ?
+        """
+        var arguments: StatementArguments = [
+            state.attemptCount,
+            state.nextAttemptAt,
+            state.lastErrorCode,
+            state.status.rawValue,
+            updatedAt,
+            state.leaseToken,
+            state.leaseExpiresAt,
+            state.resultPayload,
+            state.responseFingerprint,
+            requestID.uuidString,
+        ]
+        let sql: String
+        switch transitionGuard {
+        case .claim(let eligibleAt):
+            sql = assignments + """
+             AND (
+                (status = ? AND (nextAttemptAt IS NULL OR nextAttemptAt <= ?))
+                OR
+                (status = ? AND leaseExpiresAt <= ?)
+             )
+            """
+            arguments += [
+                PendingAnalysisStatus.pending.rawValue,
+                eligibleAt,
+                PendingAnalysisStatus.processing.rawValue,
+                eligibleAt,
+            ]
+        case .leased(let token):
+            sql = assignments + " AND status = ? AND leaseToken = ?"
+            arguments += [PendingAnalysisStatus.processing.rawValue, token]
+        case .retryable:
+            sql = assignments + " AND status IN (?, ?, ?)"
+            arguments += [
+                PendingAnalysisStatus.pending.rawValue,
+                PendingAnalysisStatus.manualRetry.rawValue,
+                PendingAnalysisStatus.processing.rawValue,
+            ]
+        }
+        try db.execute(sql: sql, arguments: arguments)
+        return db.changesCount == 1
+    }
+
     private func claim(requestID: UUID, now: Date) -> Claim? {
         try? database.writer.write { db in
+            guard let current = try Self.durableState(requestID: requestID, in: db) else {
+                return nil
+            }
             let leaseToken = UUID().uuidString
-            try db.execute(
-                sql: """
-                UPDATE pendingAnalyses
-                SET status = ?, leaseToken = ?, leaseExpiresAt = ?, updatedAt = ?
-                WHERE requestId = ? AND (
-                    (status = ? AND (nextAttemptAt IS NULL OR nextAttemptAt <= ?))
-                    OR
-                    (status = ? AND leaseExpiresAt <= ?)
-                )
-                """,
-                arguments: [
-                    PendingAnalysisStatus.processing.rawValue,
-                    leaseToken,
-                    now.addingTimeInterval(Self.leaseDuration),
-                    now,
-                    requestID.uuidString,
-                    PendingAnalysisStatus.pending.rawValue,
-                    now,
-                    PendingAnalysisStatus.processing.rawValue,
-                    now,
-                ]
+            let state = current.claiming(
+                token: leaseToken,
+                expiresAt: now.addingTimeInterval(Self.leaseDuration)
             )
-            guard db.changesCount == 1,
-                  let snapshot = try Self.fetchSnapshot(requestID: requestID, in: db) else {
+            guard try Self.writeTransition(
+                state,
+                requestID: requestID,
+                updatedAt: now,
+                guardedBy: .claim(eligibleAt: now),
+                in: db
+            ),
+            let snapshot = try Self.fetchSnapshot(requestID: requestID, in: db) else {
                 return nil
             }
             return Claim(snapshot: snapshot, leaseToken: leaseToken)
@@ -470,19 +623,19 @@ actor PendingAnalysisQueue {
         let fingerprint = SHA256.hash(data: payload).map { String(format: "%02x", $0) }.joined()
 
         try database.writer.write { db in
-            guard let pending = try Row.fetchOne(
-                db,
-                sql: """
-                SELECT mealId
-                FROM pendingAnalyses
-                WHERE requestId = ? AND status = ? AND leaseToken = ?
-                """,
-                arguments: [
-                    requestID.uuidString,
-                    PendingAnalysisStatus.processing.rawValue,
-                    leaseToken,
-                ]
-            ), let mealID: String = pending["mealId"] else {
+            guard let current = try Self.durableState(requestID: requestID, in: db),
+                  current.status == .processing,
+                  current.leaseToken == leaseToken,
+                  let mealID = current.mealID else {
+                return
+            }
+            guard try Self.writeTransition(
+                current.completing(payload: payload, fingerprint: fingerprint),
+                requestID: requestID,
+                updatedAt: now,
+                guardedBy: .leased(token: leaseToken),
+                in: db
+            ) else {
                 return
             }
 
@@ -544,24 +697,6 @@ actor PendingAnalysisQueue {
                 }
             }
 
-            try db.execute(
-                sql: """
-                UPDATE pendingAnalyses
-                SET status = ?, updatedAt = ?, nextAttemptAt = NULL, lastErrorCode = NULL,
-                    leaseToken = NULL, leaseExpiresAt = NULL,
-                    resultPayload = ?, responseFingerprint = ?
-                WHERE requestId = ? AND status = ? AND leaseToken = ?
-                """,
-                arguments: [
-                    PendingAnalysisStatus.completed.rawValue,
-                    now,
-                    payload,
-                    fingerprint,
-                    requestID.uuidString,
-                    PendingAnalysisStatus.processing.rawValue,
-                    leaseToken,
-                ]
-            )
         }
     }
 
@@ -572,46 +707,28 @@ actor PendingAnalysisQueue {
         now: Date
     ) {
         _ = try? database.writer.write { db in
-            guard let previousCount = try Int.fetchOne(
-                db,
-                sql: """
-                SELECT attemptCount
-                FROM pendingAnalyses
-                WHERE requestId = ? AND status = ? AND leaseToken = ?
-                """,
-                arguments: [
-                    requestID.uuidString,
-                    PendingAnalysisStatus.processing.rawValue,
-                    leaseToken,
-                ]
-            ) else {
+            guard let current = try Self.durableState(requestID: requestID, in: db),
+                  current.status == .processing,
+                  current.leaseToken == leaseToken else {
                 return
             }
-            let attemptCount = previousCount + 1
+            let attemptCount = current.attemptCount + 1
             let isConfigurationUnavailable =
                 (error as? AnalyzerClientError) == .configurationUnavailable
             let delay = !isConfigurationUnavailable
                 && Self.retryDelays.indices.contains(attemptCount - 1)
                 ? Self.retryDelays[attemptCount - 1]
                 : nil
-            let status: PendingAnalysisStatus = delay == nil ? .manualRetry : .pending
-            try db.execute(
-                sql: """
-                UPDATE pendingAnalyses
-                SET attemptCount = ?, nextAttemptAt = ?, lastErrorCode = ?, status = ?,
-                    updatedAt = ?, leaseToken = NULL, leaseExpiresAt = NULL
-                WHERE requestId = ? AND status = ? AND leaseToken = ?
-                """,
-                arguments: [
-                    attemptCount,
-                    delay.map { now.addingTimeInterval($0) },
-                    Self.errorCode(for: error),
-                    status.rawValue,
-                    now,
-                    requestID.uuidString,
-                    PendingAnalysisStatus.processing.rawValue,
-                    leaseToken,
-                ]
+            let nextAttemptAt = delay.map { now.addingTimeInterval($0) }
+            try Self.writeTransition(
+                current.failing(
+                    errorCode: Self.errorCode(for: error),
+                    nextAttemptAt: nextAttemptAt
+                ),
+                requestID: requestID,
+                updatedAt: now,
+                guardedBy: .leased(token: leaseToken),
+                in: db
             )
         }
     }

@@ -6,7 +6,6 @@ struct ManualMealEditor: View {
 
     @Environment(\.dismiss) private var dismiss
     @FocusState private var focusedField: Field?
-    @State private var isSaving = false
 
     private enum Field {
         case name
@@ -24,7 +23,9 @@ struct ManualMealEditor: View {
                     Text(model.isEditing ? "Make the meal more accurate." : "Log what you know.")
                         .editorialTitle()
                         .accessibilityAddTraits(.isHeader)
-                    Text("A useful estimate beats a missing meal. You can edit this later without adding a second copy.")
+                    Text(
+                        "A useful estimate beats a missing meal. You can edit this later without adding a second copy."
+                    )
                         .editorialBody()
                 }
 
@@ -111,7 +112,7 @@ struct ManualMealEditor: View {
                     Task { await save() }
                 }
                 .primaryActionStyle()
-                .disabled(!model.canSave || isSaving)
+                .disabled(!model.canSave || model.isSaving)
                 .accessibilityIdentifier("manual-meal-save")
             }
         }
@@ -152,8 +153,6 @@ struct ManualMealEditor: View {
     }
 
     private func save() async {
-        isSaving = true
-        defer { isSaving = false }
         do {
             let meal = try await model.save()
             didSave(meal)

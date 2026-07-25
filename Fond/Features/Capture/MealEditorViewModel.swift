@@ -5,6 +5,7 @@ enum MealEditorError: Error, Equatable, Sendable {
     case missingName
     case invalidCalories
     case invalidMacros
+    case saveInProgress
 }
 
 @MainActor
@@ -16,22 +17,23 @@ final class MealEditorViewModel {
     var carbohydrateText: String
     var fatText: String
     private(set) var errorMessage: String?
+    private(set) var isSaving = false
 
     let localDay: String
-    private let mealStore: MealStore
+    private let lifecycle: MealCaptureLifecycle
     private let originalMeal: Meal?
     private let now: @Sendable () -> Date
     private let localDayAtSave: @Sendable (Date) -> String
 
     init(
-        mealStore: MealStore,
+        lifecycle: MealCaptureLifecycle,
         meal: Meal? = nil,
         localDay: String? = nil,
         now: @escaping @Sendable () -> Date = Date.init,
         localDayAtSave: (@Sendable (Date) -> String)? = nil
     ) {
         precondition(meal != nil || localDay != nil)
-        self.mealStore = mealStore
+        self.lifecycle = lifecycle
         self.originalMeal = meal
         let initialLocalDay = meal?.localDay ?? localDay!
         self.localDay = initialLocalDay
@@ -71,6 +73,24 @@ final class MealEditorViewModel {
 
     @discardableResult
     func save() async throws -> Meal {
+        guard !isSaving else {
+            throw MealEditorError.saveInProgress
+        }
+        isSaving = true
+        defer { isSaving = false }
+
+        let meal = try makeValidatedMeal()
+        do {
+            let confirmed = try await lifecycle.confirmManual(meal)
+            errorMessage = nil
+            return confirmed
+        } catch {
+            errorMessage = "Fond couldn’t save that meal. Nothing was added. Try again."
+            throw error
+        }
+    }
+
+    private func makeValidatedMeal() throws -> Meal {
         let name = mealName.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !name.isEmpty else {
             errorMessage = "Name the meal before saving."
@@ -90,13 +110,9 @@ final class MealEditorViewModel {
             throw MealEditorError.invalidMacros
         }
 
-        let protein = parsedMacro(proteinText)
-        let carbohydrate = parsedMacro(carbohydrateText)
-        let fat = parsedMacro(fatText)
-
         let timestamp = now()
         let existingItem = originalMeal?.items.first
-        let meal = Meal(
+        return Meal(
             id: originalMeal?.id ?? UUID(),
             consumedAt: originalMeal?.consumedAt ?? timestamp,
             localDay: originalMeal?.localDay ?? localDayAtSave(timestamp),
@@ -109,9 +125,9 @@ final class MealEditorViewModel {
                     amount: existingItem?.amount ?? 1,
                     unit: existingItem?.unit ?? "serving",
                     calories: calories,
-                    proteinGrams: protein,
-                    carbohydrateGrams: carbohydrate,
-                    fatGrams: fat,
+                    proteinGrams: parsedMacro(proteinText),
+                    carbohydrateGrams: parsedMacro(carbohydrateText),
+                    fatGrams: parsedMacro(fatText),
                     confidence: .high,
                     nutritionProvenance: .manual
                 )
@@ -121,17 +137,6 @@ final class MealEditorViewModel {
             analysisSchemaVersion: nil,
             confirmedAt: timestamp
         )
-        let store = mealStore
-        do {
-            try await Task.detached {
-                try store.saveConfirmed(meal)
-            }.value
-            errorMessage = nil
-            return meal
-        } catch {
-            errorMessage = "Fond couldn’t save that meal. Nothing was added. Try again."
-            throw error
-        }
     }
 
     private var parsedCalories: Double? {

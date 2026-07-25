@@ -12,16 +12,9 @@ struct MainTabView: View {
     @State private var trendsModel: TrendsViewModel
     @State private var settingsModel: SettingsViewModel
 
-    private let mealStore: MealStore
-    private let recipeStore: RecipeStore
-    private let analysisQueue: PendingAnalysisQueue
-    private let captureSource: CaptureSource
-    private let barcodeLookup: any BarcodeLookingUp
-    private let retryCoordinator: AnalysisRetryCoordinator
+    private let captureLifecycle: MealCaptureLifecycle
+    private let captureCamera: any CaptureCameraProviding
     private let healthRefresh: HealthRefreshCoordinator
-    private let settingsStore: SettingsStore
-    private let imageDirectory: URL
-    private let onReset: @MainActor () -> Void
 
     init(
         dependencies: AppDependencies,
@@ -29,21 +22,10 @@ struct MainTabView: View {
         onReset: @escaping @MainActor () -> Void
     ) {
         let store = MealStore(database: dependencies.database)
-        mealStore = store
-        recipeStore = RecipeStore(database: dependencies.database)
-        captureSource = dependencies.captureSource
-        barcodeLookup = dependencies.barcodeLookup
+        let settingsStore = SettingsStore(database: dependencies.database)
+        captureLifecycle = dependencies.mealCaptureLifecycle
+        captureCamera = dependencies.captureCamera
         healthRefresh = dependencies.healthRefresh
-        settingsStore = SettingsStore(database: dependencies.database)
-        imageDirectory = dependencies.mealImageDirectory
-        self.onReset = onReset
-        let queue = PendingAnalysisQueue(
-            database: dependencies.database,
-            analyzer: dependencies.analyzer,
-            imageDirectory: dependencies.mealImageDirectory
-        )
-        analysisQueue = queue
-        retryCoordinator = AnalysisRetryCoordinator(queue: queue)
         _todayModel = State(initialValue: TodayViewModel(
             mealStore: store,
             fallbackTarget: fallbackTarget,
@@ -69,14 +51,9 @@ struct MainTabView: View {
                     model: todayModel,
                     addMeal: { editorPresentation = EditorPresentation(meal: nil) },
                     capturePhoto: {
-                        capturePresentation = CapturePresentation(model: AnalysisViewModel(
-                            queue: analysisQueue,
-                            mealStore: mealStore,
-                            recipeStore: recipeStore,
-                            settingsStore: settingsStore,
-                            imageDirectory: imageDirectory,
-                            queueDidChange: { retryCoordinator.queueDidChange() }
-                        ))
+                        capturePresentation = CapturePresentation(
+                            model: captureLifecycle.makeAnalysisViewModel()
+                        )
                     },
                     editMeal: { editorPresentation = EditorPresentation(meal: $0) }
                 )
@@ -135,8 +112,7 @@ struct MainTabView: View {
         .sheet(item: $editorPresentation) { presentation in
             NavigationStack {
                 ManualMealEditor(
-                    model: MealEditorViewModel(
-                        mealStore: mealStore,
+                    model: captureLifecycle.makeMealEditorViewModel(
                         meal: presentation.meal,
                         localDay: todayModel.localDay,
                         localDayAtSave: { LocalDay.identifier(for: $0) }
@@ -155,10 +131,7 @@ struct MainTabView: View {
             NavigationStack {
                 CaptureView(
                     model: presentation.model,
-                    mealStore: mealStore,
-                    recipeStore: recipeStore,
-                    captureSource: captureSource,
-                    barcodeLookup: barcodeLookup,
+                    captureCamera: captureCamera,
                     didSave: { _ in
                         Task {
                             await todayModel.refresh()
@@ -175,19 +148,10 @@ struct MainTabView: View {
             }
         }
         .task {
-            retryCoordinator.activate()
+            captureLifecycle.activate()
             guard capturePresentation == nil,
-                  let requestID = await analysisQueue.latestRecoverableRequestID()
+                  let model = await captureLifecycle.recoverLatestAnalysis()
             else { return }
-            let model = AnalysisViewModel(
-                queue: analysisQueue,
-                mealStore: mealStore,
-                recipeStore: recipeStore,
-                settingsStore: settingsStore,
-                imageDirectory: imageDirectory,
-                queueDidChange: { retryCoordinator.queueDidChange() }
-            )
-            await model.load(requestID: requestID)
             capturePresentation = CapturePresentation(model: model)
         }
         .task(id: scenePhase) {
@@ -212,9 +176,9 @@ struct MainTabView: View {
         }
         .onChange(of: scenePhase) { _, phase in
             if phase == .active {
-                retryCoordinator.activate()
+                captureLifecycle.activate()
             } else {
-                retryCoordinator.deactivate()
+                captureLifecycle.deactivate()
             }
         }
     }

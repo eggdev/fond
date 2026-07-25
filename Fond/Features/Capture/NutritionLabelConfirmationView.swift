@@ -126,10 +126,8 @@ struct NutritionLabelConfirmationView: View {
             if model.phase == .confirmed {
                 EmptyView()
             } else {
-                Button("Confirm label meal") {
-                    Task { await confirm() }
-                }
-                .primaryActionStyle()
+                Button("Confirm label meal", action: confirm)
+                    .primaryActionStyle()
                 .accessibilityIdentifier("label-confirm-meal")
             }
         }
@@ -186,11 +184,11 @@ struct NutritionLabelConfirmationView: View {
         }
     }
 
-    private func confirm() async {
+    private func confirm() {
         updateServings()
         guard errorMessage == nil else { return }
         do {
-            try await model.confirm()
+            try model.confirm()
             didConfirm()
         } catch {
             errorMessage = "The label values could not be confirmed."

@@ -11,6 +11,19 @@ bash -n "$DEPLOY/download-model.sh"
 bash -n "$DEPLOY/spike-runtime.sh"
 bash -n "$DEPLOY/inventory.sh"
 bash -n "$DEPLOY/accept-private-inference-release.sh"
+python3 - "$DEPLOY/accept-private-inference-release.sh" <<'PYTHON'
+from pathlib import Path
+import sys
+
+text = Path(sys.argv[1]).read_text(encoding='utf-8')
+assert '-physical-acceptance' in text
+assert '-verification-storage-id' in text
+assert 'ACCEPTANCE_STORAGE_ID=' in text
+assert 'device process terminate' in text
+assert '-purge-verification-storage' in text
+assert 'purge_acceptance_storage' in text
+assert 'without XCTest or launch arguments' not in text
+PYTHON
 mkdir -p "$TEST_ROOT/bin" "$TEST_ROOT/models"
 if env -u FOND_DGX_SSH_TARGET -u FOND_IPHONE_DEVICE_ID \
   "$DEPLOY/accept-private-inference-release.sh" \

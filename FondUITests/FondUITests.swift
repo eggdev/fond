@@ -2,6 +2,8 @@ import XCTest
 
 @MainActor
 final class FondUITests: XCTestCase {
+    private let verificationStorageID = UUID().uuidString
+
     func testOnboardingWithoutHealth() {
         let app = launch(arguments: ["-ui-health-denied"])
 
@@ -37,7 +39,7 @@ final class FondUITests: XCTestCase {
         app.terminate()
 
         app = XCUIApplication()
-        app.launchArguments = ["-ui-testing", "-ui-health-denied", "-ui-keep-state"]
+        app.launchArguments = verificationArguments + ["-ui-health-denied", "-ui-keep-state"]
         app.launch()
 
         XCTAssertTrue(app.staticTexts["Connect the pieces you already have."].waitForExistence(timeout: 3))
@@ -86,8 +88,7 @@ final class FondUITests: XCTestCase {
         app.terminate()
 
         app = XCUIApplication()
-        app.launchArguments = [
-            "-ui-testing",
+        app.launchArguments = verificationArguments + [
             "-ui-health-min-rate-below-resting",
             "-ui-keep-state"
         ]
@@ -176,7 +177,9 @@ final class FondUITests: XCTestCase {
         captureTask6("trends-empty")
 
         app.terminate()
-        app.launchArguments = ["-ui-testing", "-ui-reset", "-ui-keep-state", "-ui-completed"]
+        app.launchArguments = verificationArguments + [
+            "-ui-reset", "-ui-keep-state", "-ui-completed"
+        ]
         app.launch()
         XCTAssertTrue(app.staticTexts["700 kcal"].waitForExistence(timeout: 3))
 
@@ -465,7 +468,7 @@ final class FondUITests: XCTestCase {
         app.terminate()
 
         app = XCUIApplication()
-        app.launchArguments = ["-ui-testing", "-ui-completed", "-ui-keep-state"]
+        app.launchArguments = verificationArguments + ["-ui-completed", "-ui-keep-state"]
         app.launch()
         XCTAssertTrue(app.staticTexts["The photo is safe offline."].waitForExistence(timeout: 5))
         captureTask10("12-offline-relaunch")
@@ -485,7 +488,7 @@ final class FondUITests: XCTestCase {
         app.terminate()
 
         app = XCUIApplication()
-        app.launchArguments = ["-ui-testing", "-ui-completed", "-ui-keep-state"]
+        app.launchArguments = verificationArguments + ["-ui-completed", "-ui-keep-state"]
         app.launch()
 
         XCTAssertTrue(app.staticTexts["Make the estimate yours."].waitForExistence(timeout: 5))
@@ -743,9 +746,13 @@ final class FondUITests: XCTestCase {
         ).trimmingCharacters(in: CharacterSet(charactersIn: "-"))
     }
 
+    private var verificationArguments: [String] {
+        ["-ui-testing", "-verification-storage-id", verificationStorageID]
+    }
+
     private func launch(arguments: [String]) -> XCUIApplication {
         let app = XCUIApplication()
-        app.launchArguments = ["-ui-testing", "-ui-reset"] + arguments
+        app.launchArguments = verificationArguments + ["-ui-reset"] + arguments
         app.launch()
         return app
     }

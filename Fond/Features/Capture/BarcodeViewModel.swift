@@ -38,19 +38,19 @@ final class BarcodeViewModel {
     private(set) var selectedCandidateIndex = 0
 
     private let lookup: any BarcodeLookingUp
-    private let mealStore: MealStore
+    private let lifecycle: MealCaptureLifecycle
     private let now: @Sendable () -> Date
     private let localDayAtSave: @Sendable (Date) -> String
     private var lastSubmittedBarcode: String?
 
     init(
         lookup: any BarcodeLookingUp,
-        mealStore: MealStore,
+        lifecycle: MealCaptureLifecycle,
         now: @escaping @Sendable () -> Date = { .now },
         localDayAtSave: @escaping @Sendable (Date) -> String = { LocalDay.identifier(for: $0) }
     ) {
         self.lookup = lookup
-        self.mealStore = mealStore
+        self.lifecycle = lifecycle
         self.now = now
         self.localDayAtSave = localDayAtSave
     }
@@ -155,20 +155,13 @@ final class BarcodeViewModel {
         }
 
         let timestamp = now()
-        let meal = Meal(
-            id: UUID(),
-            consumedAt: timestamp,
-            localDay: localDayAtSave(timestamp),
-            mode: .manual,
-            state: .confirmed,
-            items: [item],
-            calorieRange: CalorieRange(lower: item.calories, upper: item.calories),
-            imageRelativePath: nil,
-            analysisSchemaVersion: nil,
-            confirmedAt: timestamp
-        )
+        let meal: Meal
         do {
-            try mealStore.saveConfirmed(meal)
+            meal = try lifecycle.confirmBarcode(
+                item: item,
+                at: timestamp,
+                localDay: localDayAtSave(timestamp)
+            )
         } catch {
             self.error = .saveFailed
             throw BarcodeViewModelActionError.saveFailed

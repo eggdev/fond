@@ -70,7 +70,7 @@ final class AnalysisViewModelTests: XCTestCase {
         await afterDuplicateResult.load(requestID: requestID)
         XCTAssertEqual(afterDuplicateResult.meal?.items.first, corrected)
 
-        try await afterDuplicateResult.confirm()
+        try afterDuplicateResult.confirm()
         let confirmed = try XCTUnwrap(fixture.mealStore.fetchMeal(id: fixture.mealID))
         XCTAssertEqual(confirmed.state, .confirmed)
         XCTAssertEqual(confirmed.items.first, corrected)
@@ -94,7 +94,7 @@ final class AnalysisViewModelTests: XCTestCase {
         XCTAssertEqual(model.labelTotals?.carbohydrateGrams, 60)
         XCTAssertEqual(model.labelTotals?.fatGrams, 15)
 
-        try await model.confirm()
+        try model.confirm()
 
         let meal = try XCTUnwrap(fixture.mealStore.fetchMeal(id: fixture.mealID))
         let item = try XCTUnwrap(meal.items.first)
@@ -151,7 +151,7 @@ final class AnalysisViewModelTests: XCTestCase {
         let requestID = try await fixture.enqueue(mode: .meal)
         let model = fixture.model()
         await model.load(requestID: requestID)
-        try await model.confirm()
+        try model.confirm()
 
         let recipe = try await model.saveRecipe(named: "Post-run bowl")
 
@@ -209,6 +209,94 @@ final class AnalysisViewModelTests: XCTestCase {
         XCTAssertEqual(model.phase, .awaitingConfirmation)
         XCTAssertEqual(model.meal?.state, .awaitingConfirmation)
     }
+    func testLifecycleAppliesImageRetentionWhenAnalysisIsConfirmed() async throws {
+        let fixture = try AnalysisFixture(result: mealCandidate())
+        try SettingsStore(database: fixture.database).set(
+            ImageRetentionPolicy.deleteAfterConfirmation,
+            for: ImageRetentionPolicy.settingsKey
+        )
+        let requestID = try await fixture.enqueue(mode: .meal)
+        let model = fixture.model()
+        await model.load(requestID: requestID)
+
+        try model.confirm()
+
+        XCTAssertFalse(FileManager.default.fileExists(atPath: fixture.imageURL.path))
+        XCTAssertNil(try fixture.mealStore.fetchMeal(id: fixture.mealID)?.imageRelativePath)
+    }
+
+    func testLifecyclePersistsManualBarcodeAndRecipeConfirmations() async throws {
+        let fixture = try AnalysisFixture(result: mealCandidate())
+        let timestamp = Date(timeIntervalSince1970: 1_700_000_200)
+        let item = MealItem(
+            id: UUID(),
+            name: "Lifecycle item",
+            amount: 1,
+            unit: "serving",
+            calories: 320,
+            proteinGrams: 18,
+            carbohydrateGrams: 34,
+            fatGrams: 12,
+            confidence: .high,
+            nutritionProvenance: .manual
+        )
+        let manual = Meal(
+            id: UUID(),
+            consumedAt: timestamp,
+            localDay: "2023-11-14",
+            mode: .manual,
+            state: .confirmed,
+            items: [item],
+            calorieRange: nil,
+            imageRelativePath: nil,
+            analysisSchemaVersion: nil,
+            confirmedAt: timestamp
+        )
+        let savedManual = try await fixture.lifecycle.confirmManual(manual)
+        let barcodeItem = MealItem(
+            id: UUID(),
+            name: item.name,
+            amount: item.amount,
+            unit: item.unit,
+            calories: item.calories,
+            proteinGrams: item.proteinGrams,
+            carbohydrateGrams: item.carbohydrateGrams,
+            fatGrams: item.fatGrams,
+            confidence: item.confidence,
+            nutritionProvenance: item.nutritionProvenance
+        )
+        let savedBarcode = try fixture.lifecycle.confirmBarcode(
+            item: barcodeItem,
+            at: timestamp.addingTimeInterval(1),
+            localDay: "2023-11-14"
+        )
+        let recipe = Recipe(
+            name: "Lifecycle recipe",
+            createdAt: timestamp,
+            updatedAt: timestamp,
+            items: [RecipeItem(
+                name: item.name,
+                amount: item.amount,
+                unit: item.unit,
+                calories: item.calories,
+                proteinGrams: item.proteinGrams,
+                carbohydrateGrams: item.carbohydrateGrams,
+                fatGrams: item.fatGrams
+            )]
+        )
+        let savedRecipe = try fixture.lifecycle.confirmRecipe(
+            recipe,
+            at: timestamp.addingTimeInterval(2),
+            localDay: "2023-11-14"
+        )
+
+        for meal in [savedManual, savedBarcode, savedRecipe] {
+            XCTAssertEqual(try fixture.mealStore.fetchMeal(id: meal.id), meal)
+            XCTAssertEqual(meal.state, .confirmed)
+            XCTAssertNil(meal.imageRelativePath)
+        }
+    }
+
 }
 
 private struct AnalysisFixture {
@@ -217,14 +305,17 @@ private struct AnalysisFixture {
     let recipeStore: RecipeStore
     let analyzer: AnalysisModelAnalyzer
     let queue: PendingAnalysisQueue
+    let lifecycle: MealCaptureLifecycle
     let directory: URL
     let mealID: UUID
     let imageURL: URL
 
+    @MainActor
     init(result: AnalyzerResult) throws {
         try self.init(steps: [.success(result)])
     }
 
+    @MainActor
     init(steps: [AnalysisModelAnalyzer.Step]) throws {
         database = try AppDatabase.inMemory()
         mealStore = MealStore(database: database)
@@ -242,6 +333,13 @@ private struct AnalysisFixture {
             imageDirectory: directory,
             fixedNow: Date(timeIntervalSince1970: 1_700_000_000)
         )
+        lifecycle = MealCaptureLifecycle(
+            database: database,
+            analyzer: analyzer,
+            barcodeLookup: UnavailableBarcodeLookup(),
+            imageDirectory: directory,
+            fixedNow: Date(timeIntervalSince1970: 1_700_000_000)
+        )
     }
 
     func enqueue(mode: MealCaptureMode) async throws -> UUID {
@@ -256,9 +354,7 @@ private struct AnalysisFixture {
     @MainActor
     func model() -> AnalysisViewModel {
         AnalysisViewModel(
-            queue: queue,
-            mealStore: mealStore,
-            recipeStore: recipeStore,
+            lifecycle: lifecycle,
             fixedNow: Date(timeIntervalSince1970: 1_700_000_100)
         )
     }

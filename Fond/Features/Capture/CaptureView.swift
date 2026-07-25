@@ -52,10 +52,7 @@ private struct BarcodeCapturePresentation: Identifiable {
 
 struct CaptureView: View {
     @Bindable var model: AnalysisViewModel
-    let mealStore: MealStore
-    let recipeStore: RecipeStore
-    let captureSource: CaptureSource
-    let barcodeLookup: any BarcodeLookingUp
+    let captureCamera: any CaptureCameraProviding
     let didSave: (Meal) -> Void
     let openManual: () -> Void
 
@@ -216,10 +213,7 @@ struct CaptureView: View {
                         sectionLabel("OTHER WAYS TO LOG")
                         Button {
                             barcodePresentation = BarcodeCapturePresentation(
-                                model: BarcodeViewModel(
-                                    lookup: barcodeLookup,
-                                    mealStore: mealStore
-                                )
+                                model: model.makeBarcodeViewModel()
                             )
                         } label: {
                             Label("Scan a product barcode", systemImage: "barcode.viewfinder")
@@ -482,30 +476,11 @@ struct CaptureView: View {
                         .frame(maxWidth: .infinity)
                 }
                 .primaryActionStyle()
-                .disabled(
-                    captureSource == .system
-                        && !UIImagePickerController.isSourceTypeAvailable(.camera)
-                )
+                .disabled(!captureCamera.isAvailable)
                 .accessibilityHint("Opens the camera with the selected framing guide")
                 .accessibilityIdentifier("capture-camera")
 
-#if DEBUG
-                if captureSource == .deterministic {
-                    Button {
-                        Task { await submitDeterministicImage() }
-                    } label: {
-                        Label("Choose from library", systemImage: "photo.on.rectangle")
-                            .frame(maxWidth: .infinity, minHeight: 44)
-                    }
-                    .buttonStyle(.bordered)
-                    .tint(AppPalette.moss)
-                    .accessibilityIdentifier("capture-library")
-                } else {
-                    systemPhotoPicker
-                }
-#else
                 systemPhotoPicker
-#endif
             }
         }
     }
@@ -677,29 +652,19 @@ struct CaptureView: View {
     }
 
     private func beginCameraCapture() {
-#if DEBUG
-        if captureSource == .deterministic {
-            Task { await submitDeterministicImage() }
-            return
+        switch captureCamera.beginCapture() {
+        case .presentSystemCamera:
+            isShowingCamera = true
+        case .submit(let image):
+            Task {
+                await model.submit(
+                    image: image,
+                    mode: analysisMode,
+                    hints: submissionHints
+                )
+            }
         }
-#endif
-        isShowingCamera = true
     }
-
-#if DEBUG
-    private func submitDeterministicImage() async {
-        let renderer = UIGraphicsImageRenderer(size: CGSize(width: 320, height: 240))
-        let image = renderer.image { context in
-            UIColor(red: 0.76, green: 0.48, blue: 0.24, alpha: 1).setFill()
-            context.fill(CGRect(x: 0, y: 0, width: 320, height: 240))
-        }
-        await model.submit(
-            image: image,
-            mode: analysisMode,
-            hints: submissionHints
-        )
-    }
-#endif
 
     private func loadPhoto(
         _ item: PhotosPickerItem,
@@ -728,25 +693,12 @@ struct CaptureView: View {
     }
 
     private func reloadRecipes() {
-        recipes = (try? recipeStore.fetchAll()) ?? []
+        recipes = (try? model.recipes()) ?? []
     }
 
     private func use(_ recipe: Recipe) {
-        let now = Date.now
-        let meal = Meal(
-            id: UUID(),
-            consumedAt: now,
-            localDay: LocalDay.identifier(for: now),
-            mode: .manual,
-            state: .confirmed,
-            items: recipe.items.map { $0.mealItem() },
-            calorieRange: nil,
-            imageRelativePath: nil,
-            analysisSchemaVersion: nil,
-            confirmedAt: now
-        )
         do {
-            try mealStore.saveConfirmed(meal)
+            let meal = try model.confirm(recipe: recipe)
             didSave(meal)
             dismiss()
         } catch {

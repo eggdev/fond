@@ -61,7 +61,7 @@ final class BarcodeViewModelTests: XCTestCase {
             barcode: GTIN("036000291452")!,
             candidates: [candidate()]
         ))
-        let model = BarcodeViewModel(lookup: lookup, mealStore: store)
+        let model = makeModel(database: database, lookup: lookup)
 
         model.manualBarcode = "036000291452"
         await model.lookupManualBarcode()
@@ -81,9 +81,9 @@ final class BarcodeViewModelTests: XCTestCase {
             candidates: [catalogCandidate]
         ))
         let now = Date(timeIntervalSince1970: 1_721_840_000)
-        let model = BarcodeViewModel(
+        let model = makeModel(
+            database: database,
             lookup: lookup,
-            mealStore: store,
             now: { now },
             localDayAtSave: { _ in "2026-07-24" }
         )
@@ -129,10 +129,7 @@ final class BarcodeViewModelTests: XCTestCase {
             barcode: GTIN("036000291452")!,
             candidates: [candidate()]
         ))
-        let model = BarcodeViewModel(
-            lookup: lookup,
-            mealStore: MealStore(database: database)
-        )
+        let model = makeModel(database: database, lookup: lookup)
 
         model.manualBarcode = "036000291453"
         await model.lookupManualBarcode()
@@ -149,9 +146,9 @@ final class BarcodeViewModelTests: XCTestCase {
 
     func testUnavailableCameraKeepsManualBarcodeRecoveryAvailable() throws {
         let database = try AppDatabase.inMemory()
-        let model = BarcodeViewModel(
-            lookup: BarcodeLookupStub(error: .configurationUnavailable),
-            mealStore: MealStore(database: database)
+        let model = makeModel(
+            database: database,
+            lookup: BarcodeLookupStub(error: .configurationUnavailable)
         )
 
         model.reportCameraUnavailable()
@@ -176,15 +173,37 @@ final class BarcodeViewModelTests: XCTestCase {
         ]
 
         for (clientError, expected) in cases {
-            let model = BarcodeViewModel(
-                lookup: BarcodeLookupStub(error: clientError),
-                mealStore: MealStore(database: database)
+            let model = makeModel(
+                database: database,
+                lookup: BarcodeLookupStub(error: clientError)
             )
             await model.lookup(scannedBarcode: "036000291452")
             XCTAssertEqual(model.phase, .entry)
             XCTAssertEqual(model.error, expected)
             XCTAssertTrue(model.canRetry)
         }
+    }
+
+    private func makeModel(
+        database: AppDatabase,
+        lookup: any BarcodeLookingUp,
+        now: @escaping @Sendable () -> Date = { .now },
+        localDayAtSave: @escaping @Sendable (Date) -> String = { LocalDay.identifier(for: $0) }
+    ) -> BarcodeViewModel {
+        let directory = FileManager.default.temporaryDirectory.appending(
+            path: UUID().uuidString,
+            directoryHint: .isDirectory
+        )
+        let lifecycle = MealCaptureLifecycle(
+            database: database,
+            analyzer: UnavailableMealAnalyzer(),
+            barcodeLookup: lookup,
+            imageDirectory: directory
+        )
+        return lifecycle.makeBarcodeViewModel(
+            now: now,
+            localDayAtSave: localDayAtSave
+        )
     }
 
     private func candidate(
