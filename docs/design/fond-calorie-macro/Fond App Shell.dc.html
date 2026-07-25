@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Hanken+Grotesk:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; background: #080705; }
+  a { color: #d2a132; text-decoration: none; }
+  a:hover { color: #eed79a; }
+</style>
+</helmet>
+
+<div style="font-family: 'Hanken Grotesk', system-ui, sans-serif; background: #080705; color: #f7f2ea; padding: 56px 56px 96px; display: flex; flex-direction: column; gap: 40px;">
+
+  <header style="display: flex; flex-direction: column; gap: 12px; max-width: 820px;">
+    <div style="display: flex; align-items: center; gap: 12px;">
+      <svg width="30" height="30" viewBox="0 0 120 120" fill="none" aria-label="Fond">
+        <clipPath id="shellMark"><circle cx="60" cy="60" r="44"></circle></clipPath>
+        <circle cx="60" cy="60" r="52" stroke="#d2a132" stroke-width="9"></circle>
+        <g clip-path="url(#shellMark)"><path d="M-14 68 C -3 54, 8 54, 19 68 S 41 82, 52 68 S 74 54, 85 68 S 107 82, 118 68 L 134 68 L 134 134 L -14 134 Z" fill="#d2a132"></path></g>
+      </svg>
+      <span style="font-family: 'Sora', sans-serif; font-size: 20px; font-weight: 700; letter-spacing: -0.045em;">Fond</span>
+      <span style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #a39a8b; border: 1px solid #35301f; padding: 5px 9px; border-radius: 999px;">App shell &middot; calorie + macro</span>
+    </div>
+    <h1 style="margin: 0; font-family: 'Sora', sans-serif; font-size: 32px; font-weight: 700; letter-spacing: -0.04em;">Today &middot; Trends &middot; Plan &middot; Library</h1>
+    <p style="margin: 0; font-size: 16px; line-height: 1.55; color: #b8ae9c; max-width: 700px; text-wrap: pretty;">Left phone is live &mdash; switch tabs, drag the date rail, tap the calorie number to toggle remaining/consumed, tap the brass pill to log (one tap on a recent updates the day), scrub the chart on the calorie detail. Right phone is the same Today on a rough day: full adaptive card, over-target hero, contributors.</p>
+  </header>
+
+  <div style="display: flex; gap: 64px; align-items: flex-start; flex-wrap: wrap;">
+
+    <div style="display: flex; flex-direction: column; gap: 14px;">
+      <span style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: #a39a8b;">INTERACTIVE &mdash; BASELINE DAY</span>
+      <x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" dark="{{ true }}" hint-size="402px,874px">
+        <div style="position: relative; min-height: 874px; display: flex; flex-direction: column; background: #0e0d0a;">
+
+          <div style="position: sticky; top: 0; z-index: 8; background: #0e0d0a; padding: 58px 0 10px; border-bottom: 1px solid #1c1a14;">
+            <div style="display: flex; align-items: baseline; justify-content: space-between; padding: 0 20px 10px;">
+              <span style="font-family: 'Sora', sans-serif; font-size: 17px; font-weight: 600; letter-spacing: -0.03em;">{{ railHeading }}</span>
+              <span style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: #d2a132;">{{ railBadge }}</span>
+            </div>
+            <div style="display: flex; gap: 5px; padding: 0 14px;">
+              <sc-for list="{{ days }}" as="d" hint-placeholder-count="8">
+                <div style="{{ d.cell }}" onClick="{{ d.onPick }}">
+                  <span style="{{ d.dow }}">{{ d.letter }}</span>
+                  <span style="{{ d.num }}">{{ d.date }}</span>
+                  <span style="{{ d.dot }}"></span>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+
+          <sc-if value="{{ isToday }}" hint-placeholder-val="{{ true }}">
+            <div data-screen-label="Today" style="flex: 1; display: flex; flex-direction: column; gap: 14px; padding: 16px 20px 190px;">
+
+              <sc-if value="{{ quietAdaptive }}" hint-placeholder-val="{{ true }}">
+                <div style="display: flex; align-items: center; gap: 10px; background: #17150f; border: 1px solid #24211a; border-radius: 16px; padding: 14px 16px;">
+                  <span style="width: 7px; height: 7px; border-radius: 50%; background: #43b39b; flex: none;"></span>
+                  <span style="font-size: 14.5px; color: #dcd4c6;">Steady day. Targets unchanged.</span>
+                  <span style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #a39a8b; margin-left: auto;">WHY</span>
+                </div>
+              </sc-if>
+
+              <sc-if value="{{ loudAdaptive }}" hint-placeholder-val="{{ false }}">
+                <div style="background: #201d16; border: 1px solid #35301f; border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 12px;">
+                  <div style="display: flex; align-items: center; gap: 8px;">
+                    <span style="width: 7px; height: 7px; border-radius: 50%; background: #d2a132;"></span>
+                    <span style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #d2a132;">Adjusted for you</span>
+                  </div>
+                  <p style="margin: 0; font-family: 'Sora', sans-serif; font-size: 18px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.32;">Good sleep and an easy week &mdash; we left your targets alone and nudged protein up 10g.</p>
+                  <div style="display: flex; gap: 8px;">
+                    <span style="font-size: 13px; font-weight: 600; color: #17150f; background: #d2a132; padding: 10px 15px; border-radius: 999px;" onClick="{{ onAcknowledge }}">Sounds good</span>
+                    <span style="font-size: 13px; font-weight: 600; color: #dcd4c6; border: 1px solid #4a4230; padding: 10px 15px; border-radius: 999px;" onClick="{{ onAcknowledge }}">Keep my targets</span>
+                  </div>
+                </div>
+              </sc-if>
+
+              <div style="background: #201d16; border: 1px solid {{ heroBorder }}; border-radius: 28px; padding: 20px; display: flex; flex-direction: column; gap: 18px; box-sizing: border-box;" onClick="{{ onOpenDetail }}">
+                <div style="display: flex; align-items: center; justify-content: space-between;">
+                  <span style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: {{ heroLabelColor }};">{{ heroLabel }}</span>
+                  <span style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.1em; color: #a39a8b;">TARGET 2,500</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 20px;">
+                  <svg width="92" height="92" viewBox="0 0 96 96" fill="none" style="flex: none;">
+                    <circle cx="48" cy="48" r="40" stroke="#2a261c" stroke-width="10"></circle>
+                    <circle cx="48" cy="48" r="40" stroke="{{ heroRingColor }}" stroke-width="10" stroke-linecap="round" stroke-dasharray="{{ heroDash }}" transform="rotate(-90 48 48)"></circle>
+                    <circle cx="48" cy="48" r="28" stroke="{{ heroOverColor }}" stroke-width="5" stroke-linecap="round" stroke-dasharray="{{ heroOverDash }}" transform="rotate(-90 48 48)"></circle>
+                  </svg>
+                  <div style="display: flex; flex-direction: column; gap: 5px;" onClick="{{ onToggleHero }}">
+                    <div style="display: flex; align-items: baseline; gap: 7px;">
+                      <span style="font-family: 'Sora', sans-serif; font-size: 44px; font-weight: 700; letter-spacing: -0.05em; line-height: 1; color: {{ heroNumColor }};">{{ heroBig }}</span>
+                      <span style="font-size: 14px; color: #b8ae9c;">{{ heroUnit }}</span>
+                    </div>
+                    <span style="font-size: 13.5px; color: #b8ae9c;">{{ heroSub }}</span>
+                    <span style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #a39a8b;">TAP TO SWITCH</span>
+                  </div>
+                </div>
+                <div style="display: flex; gap: 10px;">
+                  <div style="flex: 1; display: flex; flex-direction: column; gap: 7px;">
+                    <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px;">
+                      <span style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.1em; color: #a39a8b; white-space: nowrap;">PRO</span>
+                      <span style="font-family: 'Sora', sans-serif; font-size: 13px; font-weight: 600; color: {{ proColor }};">{{ proText }}</span>
+                    </div>
+                    <div style="height: 6px; border-radius: 3px; background: #2a261c;"><div style="height: 6px; border-radius: 3px; background: #43b39b; width: {{ proPct }};"></div></div>
+                  </div>
+                  <div style="flex: 1; display: flex; flex-direction: column; gap: 7px;">
+                    <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px;">
+                      <span style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.1em; color: #a39a8b; white-space: nowrap;">CARB</span>
+                      <span style="font-family: 'Sora', sans-serif; font-size: 13px; font-weight: 600; color: {{ carbColor }};">{{ carbText }}</span>
+                    </div>
+                    <div style="height: 6px; border-radius: 3px; background: #2a261c;"><div style="height: 6px; border-radius: 3px; background: #d2a132; width: {{ carbPct }};"></div></div>
+                  </div>
+                  <div style="flex: 1; display: flex; flex-direction: column; gap: 7px;">
+                    <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px;">
+                      <span style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.1em; color: #a39a8b; white-space: nowrap;">FAT</span>
+                      <span style="font-family: 'Sora', sans-serif; font-size: 13px; font-weight: 600; color: {{ fatColor }};">{{ fatText }}</span>
+                    </div>
+                    <div style="height: 6px; border-radius: 3px; background: #2a261c;"><div style="height: 6px; border-radius: 3px; background: #d97a5c; width: {{ fatPct }};"></div></div>
+                  </div>
+                </div>
+              </div>
+
+              <div style="background: #17150f; border: 1px solid #24211a; border-radius: 20px; padding: 16px 18px; display: flex; flex-direction: column; gap: 12px;">
+                <div style="display: flex; align-items: center; justify-content: space-between;">
+                  <span style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #a39a8b;">Recorded</span>
+                  <span style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.1em; color: #a39a8b;">APPLE HEALTH</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 13px;">
+                  <div style="width: 38px; height: 38px; border-radius: 12px; background: #2a261c; display: grid; place-items: center; flex: none;">
+                    <svg width="18" height="18" viewBox="0 0 22 22" fill="none"><path d="M3 15l4-5 4 3 4-7 4 4" stroke="#43b39b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                  </div>
+                  <div style="display: flex; flex-direction: column; gap: 2px;">
+                    <span style="font-size: 15px; font-weight: 600;">Outdoor run &middot; 6.2 km</span>
+                    <span style="font-size: 13px; color: #a39a8b;">6:40a &middot; 38 min &middot; avg 148 bpm</span>
+                  </div>
+                  <div style="display: flex; align-items: baseline; gap: 3px; margin-left: auto;">
+                    <span style="font-family: 'Sora', sans-serif; font-size: 16px; font-weight: 600;">512</span>
+                    <span style="font-size: 11.5px; color: #a39a8b;">kcal</span>
+                  </div>
+                </div>
+                <div style="display: flex; align-items: center; gap: 8px; border-top: 1px solid #24211a; padding-top: 11px;">
+                  <span style="font-size: 13px; color: #a39a8b;">Planned training &amp; guided sessions</span>
+                  <span style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.1em; color: #a39a8b; border: 1px solid #2a261c; padding: 4px 8px; border-radius: 999px; margin-left: auto;">COMING SOON</span>
+                </div>
+              </div>
+
+              <div style="display: flex; align-items: baseline; justify-content: space-between; padding: 4px 2px 0;">
+                <span style="font-family: 'Sora', sans-serif; font-size: 16px; font-weight: 600; letter-spacing: -0.03em;">Logged today</span>
+                <span style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #a39a8b;">{{ mealCountLabel }}</span>
+              </div>
+              <div style="background: #17150f; border: 1px solid #24211a; border-radius: 20px; overflow: hidden;">
+                <sc-for list="{{ meals }}" as="m" hint-placeholder-count="3">
+                  <div style="display: flex; align-items: center; gap: 13px; padding: 14px 16px; border-top: 1px solid #24211a;">
+                    <div style="width: 36px; height: 36px; border-radius: 11px; background: #2a261c; display: grid; place-items: center; flex: none; font-family: 'DM Mono', monospace; font-size: 11px; color: #d2a132;">{{ m.slot }}</div>
+                    <div style="display: flex; flex-direction: column; gap: 2px; min-width: 0;">
+                      <span style="font-size: 14.5px; font-weight: 600;">{{ m.name }}</span>
+                      <span style="font-size: 12.5px; color: #a39a8b;">{{ m.meta }}</span>
+                    </div>
+                    <div style="display: flex; align-items: baseline; gap: 3px; margin-left: auto;">
+                      <span style="font-family: 'Sora', sans-serif; font-size: 16px; font-weight: 600;">{{ m.kcal }}</span>
+                      <span style="font-size: 11.5px; color: #a39a8b;">kcal</span>
+                    </div>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ isDetail }}" hint-placeholder-val="{{ false }}">
+            <div data-screen-label="Calorie detail" style="flex: 1; display: flex; flex-direction: column; gap: 16px; padding: 16px 20px 190px;">
+              <div style="display: flex; align-items: center; gap: 12px;">
+                <span style="font-size: 15px; font-weight: 600; color: #d2a132;" onClick="{{ onCloseDetail }}">&larr; Today</span>
+                <span style="font-family: 'Sora', sans-serif; font-size: 16px; font-weight: 600; letter-spacing: -0.03em; margin-left: auto;">Energy intake</span>
+              </div>
+              <div style="display: flex; gap: 5px; background: #17150f; border: 1px solid #24211a; border-radius: 999px; padding: 4px;">
+                <span style="flex: 1; text-align: center; font-size: 13px; font-weight: 600; color: #17150f; background: #d2a132; padding: 8px 0; border-radius: 999px;">Day</span>
+                <span style="flex: 1; text-align: center; font-size: 13px; font-weight: 500; color: #b8ae9c; padding: 8px 0;">Week</span>
+                <span style="flex: 1; text-align: center; font-size: 13px; font-weight: 500; color: #b8ae9c; padding: 8px 0;">Month</span>
+                <span style="flex: 1; text-align: center; font-size: 13px; font-weight: 500; color: #b8ae9c; padding: 8px 0;">6M</span>
+              </div>
+              <div style="background: #17150f; border: 1px solid #24211a; border-radius: 20px; padding: 16px 0 12px; touch-action: none; cursor: ew-resize;" onPointerDown="{{ onScrub }}" onPointerMove="{{ onScrubMove }}">
+                <div style="display: flex; align-items: baseline; justify-content: space-between; padding: 0 18px 6px;">
+                  <div style="display: flex; align-items: baseline; gap: 7px;">
+                    <span style="font-family: 'Sora', sans-serif; font-size: 32px; font-weight: 700; letter-spacing: -0.05em;">{{ scrubValue }}</span>
+                    <span style="font-size: 13.5px; color: #b8ae9c;">kcal eaten</span>
+                  </div>
+                  <span style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #d2a132;">{{ scrubTime }}</span>
+                </div>
+                <svg viewBox="0 0 360 150" width="100%" height="150" fill="none" style="display: block;">
+                  <defs>
+                    <linearGradient id="shellLine" x1="0" y1="0" x2="360" y2="0" gradientUnits="userSpaceOnUse">
+                      <stop offset="0" stop-color="#43b39b"></stop>
+                      <stop offset="0.6" stop-color="#9fbf4f"></stop>
+                      <stop offset="1" stop-color="#d2a132"></stop>
+                    </linearGradient>
+                    <linearGradient id="shellFill" x1="0" y1="0" x2="0" y2="150" gradientUnits="userSpaceOnUse">
+                      <stop offset="0" stop-color="#d2a132" stop-opacity="0.2"></stop>
+                      <stop offset="1" stop-color="#d2a132" stop-opacity="0"></stop>
+                    </linearGradient>
+                  </defs>
+                  <line x1="18" y1="36" x2="342" y2="36" stroke="#24211a" stroke-width="1"></line>
+                  <line x1="18" y1="78" x2="342" y2="78" stroke="#24211a" stroke-width="1"></line>
+                  <line x1="18" y1="120" x2="342" y2="120" stroke="#24211a" stroke-width="1"></line>
+                  <path d="M18 122 L40 120 L62 112 L84 110 L106 108 L128 96 L150 92 L172 90 L194 84 L216 72 L238 64 L260 62 L282 56 L304 52 L326 50 L342 50 L342 132 L18 132 Z" fill="url(#shellFill)"></path>
+                  <path d="M18 122 L40 120 L62 112 L84 110 L106 108 L128 96 L150 92 L172 90 L194 84 L216 72 L238 64 L260 62 L282 56 L304 52 L326 50 L342 50" stroke="url(#shellLine)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+                  <g transform="translate({{ scrubX }} 0)">
+                    <line x1="0" y1="10" x2="0" y2="132" stroke="#f7f2ea" stroke-width="1" opacity="0.5"></line>
+                    <circle cx="0" cy="{{ scrubY }}" r="5.5" fill="#17150f" stroke="#f7f2ea" stroke-width="3"></circle>
+                  </g>
+                  <text x="18" y="146" fill="#a39a8b" font-family="DM Mono, monospace" font-size="10">6a</text>
+                  <text x="120" y="146" fill="#a39a8b" font-family="DM Mono, monospace" font-size="10">11a</text>
+                  <text x="222" y="146" fill="#a39a8b" font-family="DM Mono, monospace" font-size="10">4p</text>
+                  <text x="318" y="146" fill="#a39a8b" font-family="DM Mono, monospace" font-size="10">9p</text>
+                </svg>
+              </div>
+              <div style="display: flex; gap: 10px;">
+                <div style="flex: 1; background: #17150f; border: 1px solid #24211a; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 5px;">
+                  <span style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #a39a8b;">7-DAY AVG</span>
+                  <span style="font-family: 'Sora', sans-serif; font-size: 22px; font-weight: 700; letter-spacing: -0.04em;">2,310</span>
+                  <span style="font-size: 12.5px; color: #43b39b;">190 under target</span>
+                </div>
+                <div style="flex: 1; background: #17150f; border: 1px solid #24211a; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 5px;">
+                  <span style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #a39a8b;">PROTEIN AVG</span>
+                  <span style="font-family: 'Sora', sans-serif; font-size: 22px; font-weight: 700; letter-spacing: -0.04em;">151g</span>
+                  <span style="font-size: 12.5px; color: #d2a132;">14g under floor</span>
+                </div>
+              </div>
+              <span style="font-family: 'Sora', sans-serif; font-size: 15px; font-weight: 600; letter-spacing: -0.03em; padding: 4px 2px 0;">What contributed</span>
+              <div style="background: #17150f; border: 1px solid #24211a; border-radius: 20px; overflow: hidden;">
+                <sc-for list="{{ meals }}" as="m" hint-placeholder-count="3">
+                  <div style="display: flex; align-items: center; gap: 12px; padding: 13px 16px; border-top: 1px solid #24211a;">
+                    <span style="font-family: 'DM Mono', monospace; font-size: 11px; color: #d2a132; width: 22px;">{{ m.slot }}</span>
+                    <span style="font-size: 14px;">{{ m.name }}</span>
+                    <span style="font-family: 'Sora', sans-serif; font-size: 14.5px; font-weight: 600; margin-left: auto;">{{ m.kcal }}</span>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ isTrends }}" hint-placeholder-val="{{ false }}">
+            <div data-screen-label="Trends" style="flex: 1; display: flex; flex-direction: column; gap: 12px; padding: 16px 20px 190px;">
+              <div style="display: flex; align-items: baseline; justify-content: space-between;">
+                <span style="font-family: 'Sora', sans-serif; font-size: 24px; font-weight: 700; letter-spacing: -0.04em;">Trends</span>
+                <span style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #a39a8b;">PINNED</span>
+              </div>
+              <div style="display: flex; gap: 5px; background: #17150f; border: 1px solid #24211a; border-radius: 999px; padding: 4px;">
+                <span style="flex: 1; text-align: center; font-size: 13px; font-weight: 600; color: #17150f; background: #d2a132; padding: 8px 0; border-radius: 999px;">Week</span>
+                <span style="flex: 1; text-align: center; font-size: 13px; font-weight: 500; color: #b8ae9c; padding: 8px 0;">Month</span>
+                <span style="flex: 1; text-align: center; font-size: 13px; font-weight: 500; color: #b8ae9c; padding: 8px 0;">6M</span>
+              </div>
+
+              <div style="background: #17150f; border: 1px solid #24211a; border-radius: 20px; padding: 16px 18px; display: flex; flex-direction: column; gap: 12px;" onClick="{{ onOpenDetail }}">
+                <div style="display: flex; align-items: baseline; justify-content: space-between;">
+                  <span style="font-size: 14.5px; font-weight: 600;">Energy intake</span>
+                  <span style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.1em; color: #a39a8b;">7D AVG</span>
+                </div>
+                <div style="display: flex; align-items: flex-end; gap: 14px;">
+                  <div style="display: flex; align-items: baseline; gap: 5px;">
+                    <span style="font-family: 'Sora', sans-serif; font-size: 26px; font-weight: 700; letter-spacing: -0.045em;">2,310</span>
+                    <span style="font-size: 12.5px; color: #a39a8b;">kcal</span>
+                  </div>
+                  <svg viewBox="0 0 160 44" width="160" height="44" fill="none" style="margin-left: auto;">
+                    <polyline points="4,32 26,26 48,34 70,18 92,24 114,12 136,20 156,14" stroke="#d2a132" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></polyline>
+                  </svg>
+                </div>
+              </div>
+
+              <div style="background: #17150f; border: 1px solid #24211a; border-radius: 20px; padding: 16px 18px; display: flex; flex-direction: column; gap: 12px;">
+                <div style="display: flex; align-items: baseline; justify-content: space-between;">
+                  <span style="font-size: 14.5px; font-weight: 600;">Protein</span>
+                  <span style="font-size: 12.5px; font-weight: 600; color: #d2a132;">Watch</span>
+                </div>
+                <div style="display: flex; align-items: flex-end; gap: 14px;">
+                  <div style="display: flex; align-items: baseline; gap: 5px;">
+                    <span style="font-family: 'Sora', sans-serif; font-size: 26px; font-weight: 700; letter-spacing: -0.045em;">151</span>
+                    <span style="font-size: 12.5px; color: #a39a8b;">g / day</span>
+                  </div>
+                  <svg viewBox="0 0 160 44" width="160" height="44" fill="none" style="margin-left: auto;">
+                    <polyline points="4,22 26,18 48,26 70,20 92,30 114,24 136,28 156,26" stroke="#43b39b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></polyline>
+                  </svg>
+                </div>
+              </div>
+
+              <div style="background: #17150f; border: 1px solid #24211a; border-radius: 20px; padding: 16px 18px; display: flex; flex-direction: column; gap: 12px;">
+                <div style="display: flex; align-items: baseline; justify-content: space-between;">
+                  <span style="font-size: 14.5px; font-weight: 600;">Weight</span>
+                  <span style="font-size: 12.5px; font-weight: 600; color: #43b39b;">&minus;1.2 lb / wk</span>
+                </div>
+                <div style="display: flex; align-items: flex-end; gap: 14px;">
+                  <div style="display: flex; align-items: baseline; gap: 5px;">
+                    <span style="font-family: 'Sora', sans-serif; font-size: 26px; font-weight: 700; letter-spacing: -0.045em;">178.4</span>
+                    <span style="font-size: 12.5px; color: #a39a8b;">lb</span>
+                  </div>
+                  <svg viewBox="0 0 160 44" width="160" height="44" fill="none" style="margin-left: auto;">
+                    <polyline points="4,12 26,14 48,16 70,20 92,22 114,26 136,28 156,32" stroke="#6fa8c7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></polyline>
+                  </svg>
+                </div>
+              </div>
+
+              <div style="background: #17150f; border: 1px solid #24211a; border-radius: 20px; padding: 16px 18px; display: flex; flex-direction: column; gap: 12px;">
+                <div style="display: flex; align-items: baseline; justify-content: space-between;">
+                  <span style="font-size: 14.5px; font-weight: 600;">Sleep</span>
+                  <span style="font-size: 12.5px; font-weight: 600; color: #43b39b;">Optimal</span>
+                </div>
+                <div style="display: flex; align-items: flex-end; gap: 14px;">
+                  <div style="display: flex; align-items: baseline; gap: 5px;">
+                    <span style="font-family: 'Sora', sans-serif; font-size: 26px; font-weight: 700; letter-spacing: -0.045em;">7h 04m</span>
+                  </div>
+                  <svg viewBox="0 0 160 44" width="160" height="44" fill="none" style="margin-left: auto;">
+                    <rect x="6" y="14" width="12" height="24" rx="3" fill="#6fa8c7"></rect>
+                    <rect x="28" y="10" width="12" height="28" rx="3" fill="#6fa8c7"></rect>
+                    <rect x="50" y="20" width="12" height="18" rx="3" fill="#2a261c"></rect>
+                    <rect x="72" y="8" width="12" height="30" rx="3" fill="#6fa8c7"></rect>
+                    <rect x="94" y="12" width="12" height="26" rx="3" fill="#6fa8c7"></rect>
+                    <rect x="116" y="16" width="12" height="22" rx="3" fill="#6fa8c7"></rect>
+                    <rect x="138" y="6" width="12" height="32" rx="3" fill="#6fa8c7"></rect>
+                  </svg>
+                </div>
+              </div>
+
+              <div style="background: #17150f; border: 1px solid #24211a; border-radius: 20px; padding: 16px 18px; display: flex; align-items: center; gap: 12px;">
+                <div style="display: flex; flex-direction: column; gap: 3px;">
+                  <span style="font-size: 14.5px; font-weight: 600;">Steps</span>
+                  <span style="font-size: 12.5px; color: #a39a8b;">9,140 / day</span>
+                </div>
+                <span style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #a39a8b; margin-left: auto;">EDIT PINS</span>
+              </div>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ isPlan }}" hint-placeholder-val="{{ false }}">
+            <div data-screen-label="Plan" style="flex: 1; display: flex; flex-direction: column; gap: 14px; padding: 16px 20px 190px;">
+              <span style="font-family: 'Sora', sans-serif; font-size: 24px; font-weight: 700; letter-spacing: -0.04em;">Plan</span>
+
+              <div style="background: #201d16; border: 1px solid #35301f; border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 14px;">
+                <span style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #d2a132;">Goal</span>
+                <div style="display: flex; align-items: baseline; gap: 8px;">
+                  <span style="font-family: 'Sora', sans-serif; font-size: 30px; font-weight: 700; letter-spacing: -0.045em;">&minus;1.5</span>
+                  <span style="font-size: 14px; color: #b8ae9c;">lb per week</span>
+                </div>
+                <div style="display: flex; gap: 6px;">
+                  <span style="flex: 1; text-align: center; font-size: 13px; font-weight: 500; color: #b8ae9c; border: 1px solid #35301f; padding: 9px 0; border-radius: 999px;">&minus;0.5</span>
+                  <span style="flex: 1; text-align: center; font-size: 13px; font-weight: 500; color: #b8ae9c; border: 1px solid #35301f; padding: 9px 0; border-radius: 999px;">&minus;1.0</span>
+                  <span style="flex: 1; text-align: center; font-size: 13px; font-weight: 700; color: #17150f; background: #d2a132; padding: 9px 0; border-radius: 999px;">&minus;1.5</span>
+                  <span style="flex: 1; text-align: center; font-size: 13px; font-weight: 500; color: #b8ae9c; border: 1px solid #35301f; padding: 9px 0; border-radius: 999px;">&minus;2.0</span>
+                </div>
+                <span style="font-size: 13px; line-height: 1.5; color: #a39a8b;">178.4 lb now &rarr; 168 lb by 3 Oct at this rate. Fond will slow the rate on weeks with poor sleep or heavy training.</span>
+              </div>
+
+              <div style="background: #17150f; border: 1px solid #24211a; border-radius: 20px; overflow: hidden;">
+                <div style="display: flex; align-items: center; padding: 14px 16px;">
+                  <span style="font-size: 14.5px;">Daily calories</span>
+                  <span style="font-family: 'Sora', sans-serif; font-size: 14.5px; font-weight: 600; margin-left: auto;">2,500</span>
+                </div>
+                <div style="display: flex; align-items: center; padding: 14px 16px; border-top: 1px solid #24211a;">
+                  <span style="font-size: 14.5px;">Protein floor</span>
+                  <span style="font-family: 'Sora', sans-serif; font-size: 14.5px; font-weight: 600; margin-left: auto;">165 g</span>
+                </div>
+                <div style="display: flex; align-items: center; padding: 14px 16px; border-top: 1px solid #24211a;">
+                  <span style="font-size: 14.5px;">Carbs / fat split</span>
+                  <span style="font-family: 'Sora', sans-serif; font-size: 14.5px; font-weight: 600; margin-left: auto;">260 / 70 g</span>
+                </div>
+                <div style="display: flex; align-items: center; padding: 14px 16px; border-top: 1px solid #24211a;">
+                  <span style="font-size: 14.5px;">Never go below</span>
+                  <span style="font-family: 'Sora', sans-serif; font-size: 14.5px; font-weight: 600; margin-left: auto;">1,800 kcal</span>
+                </div>
+              </div>
+
+              <span style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #a39a8b; padding: 6px 2px 0;">Windows</span>
+              <div style="background: #17150f; border: 1px solid #24211a; border-radius: 20px; overflow: hidden;">
+                <div style="display: flex; align-items: center; padding: 14px 16px;">
+                  <span style="font-size: 14.5px;">Eating window</span>
+                  <span style="font-family: 'Sora', sans-serif; font-size: 14.5px; font-weight: 600; margin-left: auto;">8:00a &ndash; 8:00p</span>
+                </div>
+                <div style="display: flex; align-items: center; padding: 14px 16px; border-top: 1px solid #24211a;">
+                  <span style="font-size: 14.5px;">Weigh-in</span>
+                  <span style="font-family: 'Sora', sans-serif; font-size: 14.5px; font-weight: 600; margin-left: auto;">Daily, 7:00a</span>
+                </div>
+                <div style="display: flex; align-items: center; padding: 14px 16px; border-top: 1px solid #24211a;">
+                  <span style="font-size: 14.5px;">Protein per meal</span>
+                  <span style="font-family: 'Sora', sans-serif; font-size: 14.5px; font-weight: 600; margin-left: auto;">&ge; 35 g</span>
+                </div>
+              </div>
+
+              <span style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #a39a8b; padding: 6px 2px 0;">Adaptation rules</span>
+              <div style="background: #17150f; border: 1px solid #24211a; border-radius: 20px; overflow: hidden;">
+                <div style="display: flex; align-items: center; gap: 12px; padding: 14px 16px;">
+                  <span style="font-size: 14.5px;">Adjust after poor sleep</span>
+                  <div style="width: 44px; height: 27px; border-radius: 999px; background: #d2a132; margin-left: auto; padding: 3px; box-sizing: border-box; display: flex; justify-content: flex-end;"><span style="width: 21px; height: 21px; border-radius: 50%; background: #17150f;"></span></div>
+                </div>
+                <div style="display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-top: 1px solid #24211a;">
+                  <span style="font-size: 14.5px;">Credit training burn</span>
+                  <div style="width: 44px; height: 27px; border-radius: 999px; background: #2a261c; margin-left: auto; padding: 3px; box-sizing: border-box; display: flex;"><span style="width: 21px; height: 21px; border-radius: 50%; background: #a39a8b;"></span></div>
+                </div>
+                <div style="display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-top: 1px solid #24211a;">
+                  <span style="font-size: 14.5px;">Ease up after a rough day</span>
+                  <div style="width: 44px; height: 27px; border-radius: 999px; background: #d2a132; margin-left: auto; padding: 3px; box-sizing: border-box; display: flex; justify-content: flex-end;"><span style="width: 21px; height: 21px; border-radius: 50%; background: #17150f;"></span></div>
+                </div>
+              </div>
+
+              <div style="display: flex; align-items: center; gap: 10px; background: #17150f; border: 1px dashed #35301f; border-radius: 20px; padding: 16px 18px;">
+                <span style="font-size: 14px; color: #a39a8b;">Meal &amp; training scheduling</span>
+                <span style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.1em; color: #a39a8b; border: 1px solid #2a261c; padding: 4px 8px; border-radius: 999px; margin-left: auto;">COMING SOON</span>
+              </div>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ isLibrary }}" hint-placeholder-val="{{ false }}">
+            <div data-screen-label="Library" style="flex: 1; display: flex; flex-direction: column; gap: 14px; padding: 16px 20px 190px;">
+              <span style="font-family: 'Sora', sans-serif; font-size: 24px; font-weight: 700; letter-spacing: -0.04em;">Library</span>
+              <div style="display: flex; align-items: center; gap: 10px; background: #17150f; border: 1px solid #24211a; border-radius: 999px; padding: 12px 16px;">
+                <svg width="16" height="16" viewBox="0 0 20 20" fill="none"><circle cx="9" cy="9" r="6" stroke="#a39a8b" stroke-width="1.8"></circle><path d="M13.5 13.5L17 17" stroke="#a39a8b" stroke-width="1.8" stroke-linecap="round"></path></svg>
+                <span style="font-size: 14.5px; color: #a39a8b;">Search foods, meals, recipes</span>
+              </div>
+              <div style="background: #17150f; border: 1px solid #24211a; border-radius: 20px; overflow: hidden;">
+                <div style="display: flex; align-items: center; gap: 12px; padding: 15px 16px;">
+                  <span style="font-size: 15px;">Foods</span>
+                  <span style="font-size: 13px; color: #a39a8b; margin-left: auto;">214</span>
+                  <span style="font-size: 15px; color: #a39a8b;">&rsaquo;</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 12px; padding: 15px 16px; border-top: 1px solid #24211a;">
+                  <span style="font-size: 15px;">Saved meals</span>
+                  <span style="font-size: 13px; color: #a39a8b; margin-left: auto;">18</span>
+                  <span style="font-size: 15px; color: #a39a8b;">&rsaquo;</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 12px; padding: 15px 16px; border-top: 1px solid #24211a;">
+                  <span style="font-size: 15px; color: #a39a8b;">Recipes</span>
+                  <span style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.1em; color: #a39a8b; border: 1px solid #2a261c; padding: 4px 8px; border-radius: 999px; margin-left: auto;">SOON</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 12px; padding: 15px 16px; border-top: 1px solid #24211a;">
+                  <span style="font-size: 15px; color: #a39a8b;">Kitchen inventory</span>
+                  <span style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.1em; color: #a39a8b; border: 1px solid #2a261c; padding: 4px 8px; border-radius: 999px; margin-left: auto;">SOON</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 12px; padding: 15px 16px; border-top: 1px solid #24211a;">
+                  <span style="font-size: 15px; color: #a39a8b;">Workout library</span>
+                  <span style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.1em; color: #a39a8b; border: 1px solid #2a261c; padding: 4px 8px; border-radius: 999px; margin-left: auto;">SOON</span>
+                </div>
+              </div>
+              <span style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #a39a8b; padding: 6px 2px 0;">Reference</span>
+              <div style="background: #17150f; border: 1px solid #24211a; border-radius: 20px; overflow: hidden;">
+                <div style="display: flex; align-items: center; gap: 12px; padding: 15px 16px;">
+                  <span style="font-size: 15px;">Body &amp; health data</span>
+                  <span style="font-size: 13px; color: #a39a8b; margin-left: auto;">178.4 lb</span>
+                  <span style="font-size: 15px; color: #a39a8b;">&rsaquo;</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 12px; padding: 15px 16px; border-top: 1px solid #24211a;">
+                  <span style="font-size: 15px;">Integrations</span>
+                  <span style="font-size: 13px; color: #43b39b; margin-left: auto;">Apple Health</span>
+                  <span style="font-size: 15px; color: #a39a8b;">&rsaquo;</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 12px; padding: 15px 16px; border-top: 1px solid #24211a;">
+                  <span style="font-size: 15px;">Preferences</span>
+                  <span style="font-size: 15px; color: #a39a8b; margin-left: auto;">&rsaquo;</span>
+                </div>
+              </div>
+            </div>
+          </sc-if>
+
+          <div style="position: sticky; bottom: 0; z-index: 40; display: flex; flex-direction: column; gap: 12px; padding: 20px 20px 30px; background: linear-gradient(to top, #0e0d0a 55%, rgba(14,13,10,0));">
+            <sc-if value="{{ showToast }}" hint-placeholder-val="{{ false }}">
+              <div style="display: flex; align-items: center; gap: 12px; background: #2a261c; border: 1px solid #4a4230; border-radius: 14px; padding: 13px 16px; box-shadow: 0 18px 40px rgba(0,0,0,0.55);">
+                <span style="font-size: 14px; color: #f7f2ea;">{{ toastText }}</span>
+                <span style="font-size: 13.5px; font-weight: 700; color: #d2a132; margin-left: auto;" onClick="{{ onUndo }}">Undo</span>
+              </div>
+            </sc-if>
+            <div style="align-self: center; display: flex; align-items: center; gap: 10px; background: #d2a132; border-radius: 999px; padding: 13px 22px; box-shadow: 0 14px 34px rgba(0,0,0,0.5);" onClick="{{ onOpenLog }}">
+              <svg width="15" height="15" viewBox="0 0 18 18" fill="none"><path d="M9 2v14M2 9h14" stroke="#17150f" stroke-width="2.4" stroke-linecap="round"></path></svg>
+              <span style="font-size: 14.5px; font-weight: 700; color: #17150f;">{{ pillLabel }}</span>
+            </div>
+            <div style="display: flex; align-items: center; justify-content: space-between; background: #17150f; border: 1px solid #24211a; border-radius: 24px; padding: 11px 14px;">
+              <div style="display: flex; flex-direction: column; align-items: center; gap: 5px; min-width: 52px;" onClick="{{ onGoToday }}">
+                <svg width="21" height="21" viewBox="0 0 22 22" fill="none"><circle cx="11" cy="11" r="8" stroke="{{ todayTint }}" stroke-width="1.8"></circle><path d="M4 12.5c2.5-3 5-3 7 0s4.5 3 7 0" stroke="{{ todayTint }}" stroke-width="1.8" stroke-linecap="round"></path></svg>
+                <span style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.04em; color: {{ todayTint }};">TODAY</span>
+              </div>
+              <div style="display: flex; flex-direction: column; align-items: center; gap: 5px; min-width: 52px;" onClick="{{ onGoTrends }}">
+                <svg width="21" height="21" viewBox="0 0 22 22" fill="none"><path d="M3 15l4-5 4 3 4-7 4 4" stroke="{{ trendsTint }}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                <span style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.04em; color: {{ trendsTint }};">TRENDS</span>
+              </div>
+              <div style="display: flex; flex-direction: column; align-items: center; gap: 5px; min-width: 52px;" onClick="{{ onGoPlan }}">
+                <svg width="21" height="21" viewBox="0 0 22 22" fill="none"><rect x="3.5" y="4" width="15" height="14" rx="3" stroke="{{ planTint }}" stroke-width="1.8"></rect><path d="M3.5 8.5h15M8 4V2.5M14 4V2.5" stroke="{{ planTint }}" stroke-width="1.8" stroke-linecap="round"></path></svg>
+                <span style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.04em; color: {{ planTint }};">PLAN</span>
+              </div>
+              <div style="display: flex; flex-direction: column; align-items: center; gap: 5px; min-width: 52px;" onClick="{{ onGoLibrary }}">
+                <svg width="21" height="21" viewBox="0 0 22 22" fill="none"><rect x="3" y="4" width="16" height="14" rx="3" stroke="{{ libraryTint }}" stroke-width="1.8"></rect><path d="M7 9h8M7 13h5" stroke="{{ libraryTint }}" stroke-width="1.8" stroke-linecap="round"></path></svg>
+                <span style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.04em; color: {{ libraryTint }};">LIBRARY</span>
+              </div>
+            </div>
+          </div>
+
+          <sc-if value="{{ isLog }}" hint-placeholder-val="{{ false }}">
+            <div style="position: absolute; inset: 0; z-index: 60; background: rgba(8,7,5,0.55); display: flex; flex-direction: column; justify-content: flex-end;">
+              <div style="background: #131109; border-top: 1px solid #35301f; border-radius: 28px 28px 0 0; padding: 14px 0 30px; display: flex; flex-direction: column; gap: 14px; max-height: 760px;">
+                <div style="align-self: center; width: 38px; height: 4px; border-radius: 2px; background: #4a4230;"></div>
+                <div style="display: flex; align-items: baseline; justify-content: space-between; padding: 0 20px;">
+                  <span style="font-family: 'Sora', sans-serif; font-size: 20px; font-weight: 700; letter-spacing: -0.04em;">Log</span>
+                  <span style="font-size: 14.5px; font-weight: 600; color: #d2a132;" onClick="{{ onCloseLog }}">Close</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 10px; margin: 0 20px; background: #1c1a13; border: 1px solid #2a261c; border-radius: 999px; padding: 12px 16px;">
+                  <svg width="16" height="16" viewBox="0 0 20 20" fill="none"><circle cx="9" cy="9" r="6" stroke="#a39a8b" stroke-width="1.8"></circle><path d="M13.5 13.5L17 17" stroke="#a39a8b" stroke-width="1.8" stroke-linecap="round"></path></svg>
+                  <span style="font-size: 14.5px; color: #a39a8b;">Search 214 foods</span>
+                </div>
+                <div style="display: flex; gap: 8px; padding: 0 20px;">
+                  <span style="flex: 1; text-align: center; font-size: 12.5px; font-weight: 600; color: #b8ae9c; border: 1px solid #2a261c; padding: 9px 0; border-radius: 10px;" onClick="{{ onOpenDescribe }}">Describe</span>
+                  <span style="flex: 1; text-align: center; font-size: 12.5px; font-weight: 600; color: #17150f; background: #d2a132; padding: 9px 0; border-radius: 10px;">Recents</span>
+                  <span style="flex: 1; text-align: center; font-size: 12.5px; font-weight: 500; color: #b8ae9c; border: 1px solid #2a261c; padding: 9px 0; border-radius: 10px;">Scan</span>
+                  <span style="flex: 1; text-align: center; font-size: 12.5px; font-weight: 500; color: #b8ae9c; border: 1px solid #2a261c; padding: 9px 0; border-radius: 10px;">Photo</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 11px; margin: 0 20px; background: #201d16; border: 1px solid #35301f; border-radius: 14px; padding: 13px 15px;" onClick="{{ onOpenDescribe }}">
+                  <div style="width: 34px; height: 34px; border-radius: 10px; background: #2a261c; display: grid; place-items: center; flex: none;">
+                    <svg width="17" height="17" viewBox="0 0 20 20" fill="none"><path d="M3 5.5h14M3 10h14M3 14.5h9" stroke="#d2a132" stroke-width="1.8" stroke-linecap="round"></path></svg>
+                  </div>
+                  <div style="display: flex; flex-direction: column; gap: 2px;">
+                    <span style="font-size: 14.5px; font-weight: 600;">Just tell Fond what you ate</span>
+                    <span style="font-size: 12.5px; color: #a39a8b;">&ldquo;turkey sandwich, chips, iced tea&rdquo;</span>
+                  </div>
+                  <span style="font-size: 15px; color: #a39a8b; margin-left: auto;">&rsaquo;</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 8px; padding: 0 20px;">
+                  <span style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: #a39a8b;">LIKELY NOW &mdash; DINNER</span>
+                  <span style="font-size: 12px; color: #a39a8b; margin-left: auto;">tap to log at last portion</span>
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 8px; padding: 0 20px; overflow: hidden;">
+                  <sc-for list="{{ recents }}" as="r" hint-placeholder-count="5">
+                    <div style="display: flex; align-items: center; gap: 13px; background: #1c1a13; border: 1px solid #2a261c; border-radius: 14px; padding: 13px 15px;" onClick="{{ r.onLog }}">
+                      <div style="width: 34px; height: 34px; border-radius: 10px; background: #2a261c; display: grid; place-items: center; flex: none; font-family: 'DM Mono', monospace; font-size: 11px; color: #d2a132;">{{ r.tag }}</div>
+                      <div style="display: flex; flex-direction: column; gap: 2px; min-width: 0;">
+                        <span style="font-size: 14.5px; font-weight: 600;">{{ r.name }}</span>
+                        <span style="font-size: 12.5px; color: #a39a8b;">{{ r.portion }}</span>
+                      </div>
+                      <div style="display: flex; align-items: baseline; gap: 3px; margin-left: auto;">
+                        <span style="font-family: 'Sora', sans-serif; font-size: 15.5px; font-weight: 600;">{{ r.kcal }}</span>
+                        <span style="font-size: 11px; color: #a39a8b;">kcal</span>
+                      </div>
+                    </div>
+                  </sc-for>
+                  <div style="display: flex; align-items: center; gap: 13px; border: 1px dashed #4a4230; border-radius: 14px; padding: 13px 15px;" onClick="{{ onOpenPortion }}">
+                    <div style="width: 34px; height: 34px; border-radius: 10px; border: 1px dashed #4a4230; display: grid; place-items: center; flex: none;">
+                      <svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M7 1.5v11M1.5 7h11" stroke="#a39a8b" stroke-width="1.6" stroke-linecap="round"></path></svg>
+                    </div>
+                    <span style="font-size: 14.5px; font-weight: 500; color: #b8ae9c;">New food &mdash; set portion</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ isDescribe }}" hint-placeholder-val="{{ false }}">
+            <div data-screen-label="Describe a meal" style="position: absolute; inset: 0; z-index: 65; background: #0e0d0a; display: flex; flex-direction: column; padding: 58px 0 26px;">
+              <div style="display: flex; align-items: center; gap: 12px; padding: 0 20px 12px;">
+                <span style="font-size: 15px; font-weight: 600; color: #d2a132;" onClick="{{ onOpenLog }}">&larr; Log</span>
+                <span style="font-family: 'Sora', sans-serif; font-size: 16px; font-weight: 600; letter-spacing: -0.03em; margin-left: auto;">Describe a meal</span>
+              </div>
+
+              <div style="flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; padding: 4px 20px 8px;">
+                <sc-if value="{{ describeEmpty }}" hint-placeholder-val="{{ true }}">
+                  <div style="display: flex; flex-direction: column; gap: 12px;">
+                    <span style="font-size: 14.5px; line-height: 1.5; color: #b8ae9c;">Rough is fine &mdash; no grams needed. Say it how you'd say it out loud and Fond guesses portions from how you usually eat.</span>
+                    <span style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: #a39a8b; padding-top: 4px;">TRY</span>
+                    <sc-for list="{{ describeExamples }}" as="x" hint-placeholder-count="3">
+                      <div style="background: #17150f; border: 1px solid #24211a; border-radius: 14px; padding: 13px 15px; display: flex; align-items: center; gap: 10px;" onClick="{{ x.onUse }}">
+                        <span style="font-size: 14px; line-height: 1.4; color: #dcd4c6;">{{ x.text }}</span>
+                        <span style="font-size: 15px; color: #a39a8b; margin-left: auto;">&rsaquo;</span>
+                      </div>
+                    </sc-for>
+                  </div>
+                </sc-if>
+
+                <sc-if value="{{ describeParsed }}" hint-placeholder-val="{{ false }}">
+                  <div style="display: flex; flex-direction: column; gap: 12px;">
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                      <span style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: #d2a132;">BEST GUESS</span>
+                      <span style="font-size: 12.5px; color: #a39a8b; margin-left: auto;">tap a line to tighten it</span>
+                    </div>
+                    <div style="background: #17150f; border: 1px solid #24211a; border-radius: 20px; overflow: hidden;">
+                      <sc-for list="{{ parsedItems }}" as="p" hint-placeholder-count="5">
+                        <div style="display: flex; align-items: center; gap: 12px; padding: 13px 15px; border-top: 1px solid #24211a;">
+                          <div style="display: flex; flex-direction: column; gap: 3px; min-width: 0;">
+                            <span style="font-size: 14.5px; font-weight: 600;">{{ p.name }}</span>
+                            <div style="display: flex; align-items: center; gap: 8px;">
+                              <span style="font-size: 12.5px; color: #a39a8b;">{{ p.portion }}</span>
+                              <span style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.1em; color: {{ p.tagColor }}; border: 1px solid #2a261c; padding: 3px 7px; border-radius: 999px;">{{ p.tag }}</span>
+                            </div>
+                          </div>
+                          <div style="display: flex; align-items: baseline; gap: 3px; margin-left: auto;">
+                            <span style="font-family: 'Sora', sans-serif; font-size: 15.5px; font-weight: 600;">{{ p.kcal }}</span>
+                            <span style="font-size: 11.5px; color: #a39a8b;">kcal</span>
+                          </div>
+                          <span style="font-size: 15px; color: #a39a8b; padding-left: 4px;" onClick="{{ p.onRemove }}">&times;</span>
+                        </div>
+                      </sc-for>
+                      <div style="display: flex; align-items: center; gap: 12px; padding: 13px 15px; border-top: 1px solid #24211a;">
+                        <span style="font-size: 14px; color: #a39a8b;">Add something it missed</span>
+                        <span style="font-size: 15px; color: #d2a132; margin-left: auto;">+</span>
+                      </div>
+                    </div>
+
+                    <div style="background: #201d16; border: 1px solid #35301f; border-radius: 20px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px;">
+                      <div style="display: flex; align-items: baseline; gap: 8px;">
+                        <span style="font-family: 'Sora', sans-serif; font-size: 30px; font-weight: 700; letter-spacing: -0.05em;">{{ parsedTotal }}</span>
+                        <span style="font-size: 13.5px; color: #b8ae9c;">{{ parsedSpreadLabel }}</span>
+                      </div>
+                      <div style="height: 8px; border-radius: 4px; background: #2a261c; position: relative; overflow: hidden;">
+                        <div style="position: absolute; top: 0; bottom: 0; left: 22%; right: 22%; background: #d2a132; opacity: 0.85; border-radius: 4px;"></div>
+                      </div>
+                      <div style="display: flex; gap: 14px;">
+                        <span style="font-size: 13px; color: #43b39b;">{{ parsedPLabel }}</span>
+                        <span style="font-size: 13px; color: #d2a132;">{{ parsedCLabel }}</span>
+                        <span style="font-size: 13px; color: #d97a5c;">{{ parsedFLabel }}</span>
+                      </div>
+                      <span style="font-size: 12.5px; line-height: 1.45; color: #a39a8b;">Logged as an estimate &mdash; Fond widens the day's tolerance instead of pretending this is exact.</span>
+                    </div>
+                  </div>
+                </sc-if>
+              </div>
+
+              <sc-if value="{{ describeParsed }}" hint-placeholder-val="{{ false }}">
+                <div style="display: flex; gap: 10px; padding: 8px 20px 10px;">
+                  <span style="flex: 1; text-align: center; font-size: 15px; font-weight: 700; color: #17150f; background: #d2a132; padding: 15px 0; border-radius: 999px;" onClick="{{ onLogParsed }}">Log estimate</span>
+                  <span style="text-align: center; font-size: 15px; font-weight: 600; color: #dcd4c6; border: 1px solid #4a4230; padding: 15px 18px; border-radius: 999px;" onClick="{{ onOpenPortion }}">Tighten</span>
+                </div>
+              </sc-if>
+
+              <div style="padding: 8px 20px 0; border-top: 1px solid #1c1a14;">
+                <div style="background: #17150f; border: 1px solid #35301f; border-radius: 20px; padding: 13px 14px; display: flex; flex-direction: column; gap: 11px;">
+                  <span style="font-size: 15px; line-height: 1.45; color: {{ promptColor }};">{{ describeText }}</span>
+                  <div style="display: flex; align-items: center; gap: 8px;">
+                    <div style="width: 40px; height: 40px; border-radius: 50%; border: 1px solid #4a4230; display: grid; place-items: center;">
+                      <svg width="15" height="15" viewBox="0 0 20 20" fill="none"><rect x="7" y="2.5" width="6" height="10" rx="3" stroke="#dcd4c6" stroke-width="1.8"></rect><path d="M5 11.5a5 5 0 0010 0M10 16.5v1.5" stroke="#dcd4c6" stroke-width="1.8" stroke-linecap="round"></path></svg>
+                    </div>
+                    <div style="width: 40px; height: 40px; border-radius: 50%; border: 1px solid #4a4230; display: grid; place-items: center;">
+                      <svg width="15" height="15" viewBox="0 0 20 20" fill="none"><rect x="2.5" y="4.5" width="15" height="12" rx="3" stroke="#dcd4c6" stroke-width="1.8"></rect><circle cx="10" cy="10.5" r="3.2" stroke="#dcd4c6" stroke-width="1.8"></circle></svg>
+                    </div>
+                    <span style="font-size: 14.5px; font-weight: 700; color: #17150f; background: #d2a132; padding: 11px 20px; border-radius: 999px; margin-left: auto;" onClick="{{ onParseDescribe }}">{{ readLabel }}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ isPortion }}" hint-placeholder-val="{{ false }}">
+            <div style="position: absolute; inset: 0; z-index: 70; background: #0e0d0a; display: flex; flex-direction: column; padding: 58px 20px 30px; gap: 16px;">
+              <div style="display: flex; align-items: center; gap: 12px;">
+                <span style="font-size: 15px; font-weight: 600; color: #d2a132;" onClick="{{ onOpenLog }}">&larr; Back</span>
+                <span style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: #a39a8b; margin-left: auto;">NEW FOOD</span>
+              </div>
+              <span style="font-family: 'Sora', sans-serif; font-size: 24px; font-weight: 700; letter-spacing: -0.04em;">Salmon fillet, baked</span>
+              <div style="background: #17150f; border: 1px solid #24211a; border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 16px;">
+                <div style="display: flex; align-items: center; justify-content: space-between;">
+                  <span style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: #a39a8b;">PORTION</span>
+                  <span style="font-size: 13px; color: #d2a132;">grams</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 18px;">
+                  <div style="width: 46px; height: 46px; border-radius: 50%; border: 1px solid #4a4230; display: grid; place-items: center;">
+                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1.5 7h11" stroke="#f7f2ea" stroke-width="1.8" stroke-linecap="round"></path></svg>
+                  </div>
+                  <div style="display: flex; align-items: baseline; gap: 6px;">
+                    <span style="font-family: 'Sora', sans-serif; font-size: 40px; font-weight: 700; letter-spacing: -0.05em;">170</span>
+                    <span style="font-size: 15px; color: #b8ae9c;">g</span>
+                  </div>
+                  <div style="width: 46px; height: 46px; border-radius: 50%; background: #d2a132; display: grid; place-items: center; margin-left: auto;">
+                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1.5v11M1.5 7h11" stroke="#17150f" stroke-width="2" stroke-linecap="round"></path></svg>
+                  </div>
+                </div>
+                <div style="display: flex; gap: 8px;">
+                  <span style="flex: 1; text-align: center; font-size: 12.5px; color: #b8ae9c; border: 1px solid #2a261c; padding: 8px 0; border-radius: 8px;">100 g</span>
+                  <span style="flex: 1; text-align: center; font-size: 12.5px; color: #17150f; background: #eed79a; padding: 8px 0; border-radius: 8px;">1 fillet</span>
+                  <span style="flex: 1; text-align: center; font-size: 12.5px; color: #b8ae9c; border: 1px solid #2a261c; padding: 8px 0; border-radius: 8px;">oz</span>
+                </div>
+              </div>
+              <div style="background: #201d16; border: 1px solid #35301f; border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 14px;">
+                <span style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: #d2a132;">AFTER LOGGING</span>
+                <div style="display: flex; align-items: baseline; gap: 8px;">
+                  <span style="font-family: 'Sora', sans-serif; font-size: 30px; font-weight: 700; letter-spacing: -0.05em;">{{ portionAfter }}</span>
+                  <span style="font-size: 13.5px; color: #b8ae9c;">kcal left today</span>
+                </div>
+                <div style="display: flex; gap: 12px;">
+                  <span style="font-size: 13px; color: #43b39b;">+38g protein</span>
+                  <span style="font-size: 13px; color: #d2a132;">+0g carbs</span>
+                  <span style="font-size: 13px; color: #d97a5c;">+22g fat</span>
+                </div>
+              </div>
+              <div style="margin-top: auto; display: flex; gap: 10px;">
+                <span style="flex: 1; text-align: center; font-size: 15px; font-weight: 700; color: #17150f; background: #d2a132; padding: 15px 0; border-radius: 999px;" onClick="{{ onLogNewFood }}">Log 370 kcal</span>
+                <span style="text-align: center; font-size: 15px; font-weight: 600; color: #dcd4c6; border: 1px solid #4a4230; padding: 15px 20px; border-radius: 999px;" onClick="{{ onOpenLog }}">Save only</span>
+              </div>
+            </div>
+          </sc-if>
+
+        </div>
+      </x-import>
+      <p style="margin: 0; width: 402px; font-size: 13px; line-height: 1.5; color: #a39a8b;">Pinned rail stays put while the screen scrolls; past days load lazily as you drag, three days ahead are dim. The log pill carries the remaining number, so it reads as a nudge and a button at once.</p>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 14px;">
+      <span style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: #a39a8b;">ROUGH DAY &mdash; ADAPTIVE + OVER-TARGET STATES</span>
+      <x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" dark="{{ true }}" hint-size="402px,874px">
+        <div data-screen-label="Today (rough day)" style="position: relative; min-height: 874px; display: flex; flex-direction: column; background: #0e0d0a;">
+          <div style="position: sticky; top: 0; z-index: 8; background: #0e0d0a; padding: 58px 0 10px; border-bottom: 1px solid #1c1a14;">
+            <div style="display: flex; align-items: baseline; justify-content: space-between; padding: 0 20px 10px;">
+              <span style="font-family: 'Sora', sans-serif; font-size: 17px; font-weight: 600; letter-spacing: -0.03em;">Fri 24 Jul</span>
+              <span style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: #d2a132;">TODAY</span>
+            </div>
+            <div style="display: flex; gap: 5px; padding: 0 14px;">
+              <div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 7px; padding: 9px 0;">
+                <span style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.1em; color: #a39a8b;">M</span>
+                <span style="font-family: 'Sora', sans-serif; font-size: 15px; font-weight: 600; color: #b8ae9c;">20</span>
+                <span style="width: 5px; height: 5px; border-radius: 50%; background: #43b39b;"></span>
+              </div>
+              <div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 7px; padding: 9px 0;">
+                <span style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.1em; color: #a39a8b;">T</span>
+                <span style="font-family: 'Sora', sans-serif; font-size: 15px; font-weight: 600; color: #b8ae9c;">21</span>
+                <span style="width: 5px; height: 5px; border-radius: 50%; background: #d97a5c;"></span>
+              </div>
+              <div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 7px; padding: 9px 0;">
+                <span style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.1em; color: #a39a8b;">W</span>
+                <span style="font-family: 'Sora', sans-serif; font-size: 15px; font-weight: 600; color: #b8ae9c;">22</span>
+                <span style="width: 5px; height: 5px; border-radius: 50%; background: #9fbf4f;"></span>
+              </div>
+              <div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 7px; padding: 9px 0;">
+                <span style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.1em; color: #a39a8b;">T</span>
+                <span style="font-family: 'Sora', sans-serif; font-size: 15px; font-weight: 600; color: #b8ae9c;">23</span>
+                <span style="width: 5px; height: 5px; border-radius: 50%; background: #d97a5c;"></span>
+              </div>
+              <div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 7px; padding: 9px 0; background: #2a261c; border: 1px solid #d2a132; border-radius: 999px; box-sizing: border-box;">
+                <span style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.1em; color: #d2a132;">F</span>
+                <span style="font-family: 'Sora', sans-serif; font-size: 15px; font-weight: 700; color: #f7f2ea;">24</span>
+                <span style="width: 5px; height: 5px; border-radius: 50%; background: #d2a132;"></span>
+              </div>
+              <div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 7px; padding: 9px 0; opacity: 0.45;">
+                <span style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.1em; color: #a39a8b;">S</span>
+                <span style="font-family: 'Sora', sans-serif; font-size: 15px; font-weight: 600; color: #a39a8b;">25</span>
+                <span style="width: 5px; height: 5px; border-radius: 50%; background: #2a261c;"></span>
+              </div>
+              <div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 7px; padding: 9px 0; opacity: 0.45;">
+                <span style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.1em; color: #a39a8b;">S</span>
+                <span style="font-family: 'Sora', sans-serif; font-size: 15px; font-weight: 600; color: #a39a8b;">26</span>
+                <span style="width: 5px; height: 5px; border-radius: 50%; background: #2a261c;"></span>
+              </div>
+            </div>
+          </div>
+
+          <div style="flex: 1; display: flex; flex-direction: column; gap: 14px; padding: 16px 20px 190px;">
+            <div style="background: #201d16; border: 1px solid #4a4230; border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 12px;">
+              <div style="display: flex; align-items: center; gap: 8px;">
+                <span style="width: 7px; height: 7px; border-radius: 50%; background: #d2a132;"></span>
+                <span style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #d2a132;">Adjusted for you</span>
+              </div>
+              <p style="margin: 0; font-family: 'Sora', sans-serif; font-size: 18px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.32;">5h 40m of sleep and a hard session yesterday &mdash; we trimmed 180 kcal, moved 15g to protein, and pushed today's run to tomorrow.</p>
+              <div style="display: flex; gap: 8px;">
+                <span style="font-size: 13px; font-weight: 600; color: #17150f; background: #d2a132; padding: 10px 15px; border-radius: 999px;">Sounds good</span>
+                <span style="font-size: 13px; font-weight: 600; color: #dcd4c6; border: 1px solid #4a4230; padding: 10px 15px; border-radius: 999px;">Keep my targets</span>
+              </div>
+            </div>
+
+            <div style="background: #201d16; border: 1px solid #4a3128; border-radius: 28px; padding: 20px; display: flex; flex-direction: column; gap: 18px; box-sizing: border-box;">
+              <div style="display: flex; align-items: center; justify-content: space-between;">
+                <span style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: #d97a5c;">Over target</span>
+                <span style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.1em; color: #a39a8b;">ADJUSTED 2,320</span>
+              </div>
+              <div style="display: flex; align-items: center; gap: 20px;">
+                <svg width="92" height="92" viewBox="0 0 96 96" fill="none" style="flex: none;">
+                  <circle cx="48" cy="48" r="40" stroke="#2a261c" stroke-width="10"></circle>
+                  <circle cx="48" cy="48" r="40" stroke="#d97a5c" stroke-width="10" stroke-linecap="round" stroke-dasharray="251 0" transform="rotate(-90 48 48)"></circle>
+                  <circle cx="48" cy="48" r="28" stroke="#d97a5c" stroke-width="5" stroke-linecap="round" stroke-dasharray="20 156" transform="rotate(-90 48 48)" opacity="0.8"></circle>
+                </svg>
+                <div style="display: flex; flex-direction: column; gap: 5px;">
+                  <div style="display: flex; align-items: baseline; gap: 7px;">
+                    <span style="font-family: 'Sora', sans-serif; font-size: 44px; font-weight: 700; letter-spacing: -0.05em; line-height: 1; color: #e8907a;">180</span>
+                    <span style="font-size: 14px; color: #b8ae9c;">kcal over</span>
+                  </div>
+                  <span style="font-size: 13.5px; color: #b8ae9c;">2,500 of 2,320 &middot; 108%</span>
+                  <span style="font-size: 13px; color: #a39a8b;">Fine on a heavy day &mdash; protein got there.</span>
+                </div>
+              </div>
+              <div style="display: flex; gap: 10px;">
+                <div style="flex: 1; display: flex; flex-direction: column; gap: 7px;">
+                  <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px;">
+                    <span style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.1em; color: #a39a8b; white-space: nowrap;">PRO</span>
+                    <span style="font-family: 'Sora', sans-serif; font-size: 13px; font-weight: 600; color: #f7f2ea;">168<span style="font-family: 'Hanken Grotesk', sans-serif; font-weight: 400; color: #a39a8b;">/180g</span></span>
+                  </div>
+                  <div style="height: 6px; border-radius: 3px; background: #2a261c;"><div style="width: 93%; height: 6px; border-radius: 3px; background: #43b39b;"></div></div>
+                </div>
+                <div style="flex: 1; display: flex; flex-direction: column; gap: 7px;">
+                  <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px;">
+                    <span style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.1em; color: #a39a8b; white-space: nowrap;">CARB</span>
+                    <span style="font-family: 'Sora', sans-serif; font-size: 13px; font-weight: 600; color: #e8907a;">298<span style="font-family: 'Hanken Grotesk', sans-serif; font-weight: 400; color: #a39a8b;">/230g</span></span>
+                  </div>
+                  <div style="height: 6px; border-radius: 3px; background: #2a261c;"><div style="width: 100%; height: 6px; border-radius: 3px; background: #d97a5c;"></div></div>
+                </div>
+                <div style="flex: 1; display: flex; flex-direction: column; gap: 7px;">
+                  <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px;">
+                    <span style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.1em; color: #a39a8b; white-space: nowrap;">FAT</span>
+                    <span style="font-family: 'Sora', sans-serif; font-size: 13px; font-weight: 600; color: #f7f2ea;">64<span style="font-family: 'Hanken Grotesk', sans-serif; font-weight: 400; color: #a39a8b;">/68g</span></span>
+                  </div>
+                  <div style="height: 6px; border-radius: 3px; background: #2a261c;"><div style="width: 94%; height: 6px; border-radius: 3px; background: #d97a5c;"></div></div>
+                </div>
+              </div>
+            </div>
+
+            <div style="background: #17150f; border: 1px solid #24211a; border-radius: 20px; padding: 16px 18px; display: flex; flex-direction: column; gap: 15px;">
+              <span style="font-family: 'Sora', sans-serif; font-size: 15.5px; font-weight: 600; letter-spacing: -0.03em;">What's driving today</span>
+              <div style="display: flex; flex-direction: column; gap: 7px;">
+                <div style="display: flex; align-items: baseline; justify-content: space-between;">
+                  <span style="font-size: 14px;">Sleep debt</span>
+                  <span style="font-size: 13px; font-weight: 600; color: #d97a5c;">Needs care</span>
+                </div>
+                <div style="height: 4px; border-radius: 2px; background: #2a261c;"><div style="width: 32%; height: 4px; border-radius: 2px; background: #d97a5c;"></div></div>
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 7px;">
+                <div style="display: flex; align-items: baseline; justify-content: space-between;">
+                  <span style="font-size: 14px;">Training load</span>
+                  <span style="font-size: 13px; font-weight: 600; color: #d2a132;">Watch</span>
+                </div>
+                <div style="height: 4px; border-radius: 2px; background: #2a261c;"><div style="width: 64%; height: 4px; border-radius: 2px; background: #d2a132;"></div></div>
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 7px;">
+                <div style="display: flex; align-items: baseline; justify-content: space-between;">
+                  <span style="font-size: 14px;">Protein intake</span>
+                  <span style="font-size: 13px; font-weight: 600; color: #43b39b;">Optimal</span>
+                </div>
+                <div style="height: 4px; border-radius: 2px; background: #2a261c;"><div style="width: 93%; height: 4px; border-radius: 2px; background: #43b39b;"></div></div>
+              </div>
+            </div>
+
+            <div style="background: #17150f; border: 1px solid #24211a; border-radius: 20px; padding: 16px 18px; display: flex; flex-direction: column; gap: 12px;">
+              <div style="display: flex; align-items: center; justify-content: space-between;">
+                <span style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #a39a8b;">Recorded</span>
+                <span style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.1em; color: #a39a8b;">APPLE HEALTH</span>
+              </div>
+              <div style="display: flex; align-items: center; gap: 13px;">
+                <div style="width: 38px; height: 38px; border-radius: 12px; background: #2a261c; display: grid; place-items: center; flex: none;">
+                  <svg width="18" height="18" viewBox="0 0 22 22" fill="none"><path d="M3 15l4-5 4 3 4-7 4 4" stroke="#d2a132" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 2px;">
+                  <span style="font-size: 15px; font-weight: 600;">Strength &middot; upper push</span>
+                  <span style="font-size: 13px; color: #a39a8b;">Yesterday 7:10p &middot; 62 min &middot; hard</span>
+                </div>
+                <div style="display: flex; align-items: baseline; gap: 3px; margin-left: auto;">
+                  <span style="font-family: 'Sora', sans-serif; font-size: 16px; font-weight: 600;">648</span>
+                  <span style="font-size: 11.5px; color: #a39a8b;">kcal</span>
+                </div>
+              </div>
+              <div style="display: flex; align-items: center; gap: 8px; border-top: 1px solid #24211a; padding-top: 11px;">
+                <span style="font-size: 13px; color: #a39a8b;">Nothing scheduled &mdash; rest day</span>
+                <span style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.1em; color: #a39a8b; border: 1px solid #2a261c; padding: 4px 8px; border-radius: 999px; margin-left: auto;">COMING SOON</span>
+              </div>
+            </div>
+
+            <div style="display: flex; align-items: baseline; justify-content: space-between; padding: 4px 2px 0;">
+              <span style="font-family: 'Sora', sans-serif; font-size: 16px; font-weight: 600; letter-spacing: -0.03em;">Logged today</span>
+              <span style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #a39a8b;">5 ENTRIES &middot; 2,500 KCAL</span>
+            </div>
+            <div style="background: #17150f; border: 1px solid #24211a; border-radius: 20px; overflow: hidden;">
+              <div style="display: flex; align-items: center; gap: 13px; padding: 14px 16px;">
+                <div style="width: 36px; height: 36px; border-radius: 11px; background: #2a261c; display: grid; place-items: center; flex: none; font-family: 'DM Mono', monospace; font-size: 11px; color: #d2a132;">B</div>
+                <div style="display: flex; flex-direction: column; gap: 2px;">
+                  <span style="font-size: 14.5px; font-weight: 600;">Bagel, eggs, avocado</span>
+                  <span style="font-size: 12.5px; color: #a39a8b;">9:20a &middot; 32g protein</span>
+                </div>
+                <div style="display: flex; align-items: baseline; gap: 3px; margin-left: auto;">
+                  <span style="font-family: 'Sora', sans-serif; font-size: 16px; font-weight: 600;">680</span>
+                  <span style="font-size: 11.5px; color: #a39a8b;">kcal</span>
+                </div>
+              </div>
+              <div style="display: flex; align-items: center; gap: 13px; padding: 14px 16px; border-top: 1px solid #24211a;">
+                <div style="width: 36px; height: 36px; border-radius: 11px; background: #2a261c; display: grid; place-items: center; flex: none; font-family: 'DM Mono', monospace; font-size: 11px; color: #d2a132;">S</div>
+                <div style="display: flex; flex-direction: column; gap: 2px;">
+                  <span style="font-size: 14.5px; font-weight: 600;">Cold brew + oat milk</span>
+                  <span style="font-size: 12.5px; color: #a39a8b;">10:05a &middot; 3g protein</span>
+                </div>
+                <div style="display: flex; align-items: baseline; gap: 3px; margin-left: auto;">
+                  <span style="font-family: 'Sora', sans-serif; font-size: 16px; font-weight: 600;">120</span>
+                  <span style="font-size: 11.5px; color: #a39a8b;">kcal</span>
+                </div>
+              </div>
+              <div style="display: flex; align-items: center; gap: 13px; padding: 14px 16px; border-top: 1px solid #24211a;">
+                <div style="width: 36px; height: 36px; border-radius: 11px; background: #2a261c; display: grid; place-items: center; flex: none; font-family: 'DM Mono', monospace; font-size: 11px; color: #d2a132;">L</div>
+                <div style="display: flex; flex-direction: column; gap: 2px;">
+                  <span style="font-size: 14.5px; font-weight: 600;">Burrito bowl, double chicken</span>
+                  <span style="font-size: 12.5px; color: #a39a8b;">1:30p &middot; 62g protein</span>
+                </div>
+                <div style="display: flex; align-items: baseline; gap: 3px; margin-left: auto;">
+                  <span style="font-family: 'Sora', sans-serif; font-size: 16px; font-weight: 600;">890</span>
+                  <span style="font-size: 11.5px; color: #a39a8b;">kcal</span>
+                </div>
+              </div>
+              <div style="display: flex; align-items: center; gap: 13px; padding: 14px 16px; border-top: 1px solid #24211a;">
+                <div style="width: 36px; height: 36px; border-radius: 11px; background: #2a261c; display: grid; place-items: center; flex: none; font-family: 'DM Mono', monospace; font-size: 11px; color: #d2a132;">S</div>
+                <div style="display: flex; flex-direction: column; gap: 2px;">
+                  <span style="font-size: 14.5px; font-weight: 600;">Protein shake</span>
+                  <span style="font-size: 12.5px; color: #a39a8b;">4:15p &middot; 30g protein</span>
+                </div>
+                <div style="display: flex; align-items: baseline; gap: 3px; margin-left: auto;">
+                  <span style="font-family: 'Sora', sans-serif; font-size: 16px; font-weight: 600;">190</span>
+                  <span style="font-size: 11.5px; color: #a39a8b;">kcal</span>
+                </div>
+              </div>
+              <div style="display: flex; align-items: center; gap: 13px; padding: 14px 16px; border-top: 1px solid #24211a;">
+                <div style="width: 36px; height: 36px; border-radius: 11px; background: #2a261c; display: grid; place-items: center; flex: none; font-family: 'DM Mono', monospace; font-size: 11px; color: #d2a132;">D</div>
+                <div style="display: flex; flex-direction: column; gap: 2px;">
+                  <span style="font-size: 14.5px; font-weight: 600;">Pad thai, takeout</span>
+                  <span style="font-size: 12.5px; color: #a39a8b;">8:40p &middot; 41g protein</span>
+                </div>
+                <div style="display: flex; align-items: baseline; gap: 3px; margin-left: auto;">
+                  <span style="font-family: 'Sora', sans-serif; font-size: 16px; font-weight: 600;">620</span>
+                  <span style="font-size: 11.5px; color: #a39a8b;">kcal</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div style="position: sticky; bottom: 0; z-index: 40; display: flex; flex-direction: column; gap: 12px; padding: 20px 20px 30px; background: linear-gradient(to top, #0e0d0a 55%, rgba(14,13,10,0));">
+            <div style="align-self: center; display: flex; align-items: center; gap: 10px; background: #2a261c; border: 1px solid #4a4230; border-radius: 999px; padding: 13px 22px;">
+              <svg width="15" height="15" viewBox="0 0 18 18" fill="none"><path d="M9 2v14M2 9h14" stroke="#dcd4c6" stroke-width="2.4" stroke-linecap="round"></path></svg>
+              <span style="font-size: 14.5px; font-weight: 700; color: #dcd4c6;">Log &middot; 180 over</span>
+            </div>
+            <div style="display: flex; align-items: center; justify-content: space-between; background: #17150f; border: 1px solid #24211a; border-radius: 24px; padding: 11px 14px;">
+              <div style="display: flex; flex-direction: column; align-items: center; gap: 5px; min-width: 52px;">
+                <svg width="21" height="21" viewBox="0 0 22 22" fill="none"><circle cx="11" cy="11" r="8" stroke="#d2a132" stroke-width="1.8"></circle><path d="M4 12.5c2.5-3 5-3 7 0s4.5 3 7 0" stroke="#d2a132" stroke-width="1.8" stroke-linecap="round"></path></svg>
+                <span style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.04em; color: #d2a132;">TODAY</span>
+              </div>
+              <div style="display: flex; flex-direction: column; align-items: center; gap: 5px; min-width: 52px;">
+                <svg width="21" height="21" viewBox="0 0 22 22" fill="none"><path d="M3 15l4-5 4 3 4-7 4 4" stroke="#a39a8b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                <span style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.04em; color: #a39a8b;">TRENDS</span>
+              </div>
+              <div style="display: flex; flex-direction: column; align-items: center; gap: 5px; min-width: 52px;">
+                <svg width="21" height="21" viewBox="0 0 22 22" fill="none"><rect x="3.5" y="4" width="15" height="14" rx="3" stroke="#a39a8b" stroke-width="1.8"></rect><path d="M3.5 8.5h15M8 4V2.5M14 4V2.5" stroke="#a39a8b" stroke-width="1.8" stroke-linecap="round"></path></svg>
+                <span style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.04em; color: #a39a8b;">PLAN</span>
+              </div>
+              <div style="display: flex; flex-direction: column; align-items: center; gap: 5px; min-width: 52px;">
+                <svg width="21" height="21" viewBox="0 0 22 22" fill="none"><rect x="3" y="4" width="16" height="14" rx="3" stroke="#a39a8b" stroke-width="1.8"></rect><path d="M7 9h8M7 13h5" stroke="#a39a8b" stroke-width="1.8" stroke-linecap="round"></path></svg>
+                <span style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.04em; color: #a39a8b;">LIBRARY</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </x-import>
+      <p style="margin: 0; width: 402px; font-size: 13px; line-height: 1.5; color: #a39a8b;">Over-target reads as information: coral ring with the overshoot arc, the number framed as &ldquo;over&rdquo; rather than negative, and one line of context. No red, no warning icon, no streak language.</p>
+    </div>
+
+  </div>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;heroDefault&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;remaining&quot;,&quot;consumed&quot;],&quot;default&quot;:&quot;remaining&quot;,&quot;tsType&quot;:&quot;'remaining' | 'consumed'&quot;,&quot;section&quot;:&quot;Today&quot;},&quot;adaptiveState&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;quiet&quot;,&quot;full&quot;],&quot;default&quot;:&quot;quiet&quot;,&quot;tsType&quot;:&quot;'quiet' | 'full'&quot;,&quot;section&quot;:&quot;Today&quot;},&quot;futureDays&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:3,&quot;min&quot;:0,&quot;max&quot;:5,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Date rail&quot;}}">
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {
+      screen: 'today',
+      describeText: '',
+      describeParsed: false,
+      removed: [],
+      heroMode: props.heroDefault || 'remaining',
+      dayIdx: 5,
+      acknowledged: false,
+      scrubI: 12,
+      toast: null,
+      meals: [
+        { slot: 'B', name: 'Greek yogurt, berries, honey', time: '8:12a', kcal: 410, p: 34, c: 52, f: 9 },
+        { slot: 'L', name: 'Chicken bowl, extra rice', time: '1:05p', kcal: 720, p: 46, c: 78, f: 21 },
+        { slot: 'S', name: 'Protein shake', time: '3:40p', kcal: 210, p: 30, c: 8, f: 4 }
+      ]
+    };
+  }
+
+  targets = { kcal: 2500, p: 165, c: 260, f: 70 };
+
+  recentPool = [
+    { tag: 'D', name: 'Salmon, rice, broccoli', portion: '170g / 1 cup / 100g', kcal: 640, p: 46, c: 62, f: 22 },
+    { tag: 'D', name: 'Steak taco plate', portion: '3 tacos', kcal: 720, p: 44, c: 58, f: 32 },
+    { tag: 'D', name: 'Turkey chili', portion: '2 cups', kcal: 520, p: 42, c: 44, f: 18 },
+    { tag: 'S', name: 'Cottage cheese + honey', portion: '1 cup', kcal: 240, p: 26, c: 18, f: 6 },
+    { tag: 'S', name: 'Almonds', portion: '28g', kcal: 170, p: 6, c: 6, f: 15 }
+  ];
+
+  examples = [
+    'turkey sandwich on sourdough with swiss and mayo, handful of chips, iced tea',
+    'two eggs, buttered toast, coffee with a splash of cream',
+    'leftover chili, maybe a cup and a half, with cheese on top'
+  ];
+
+  guess = [
+    { name: 'Sourdough bread', portion: '2 slices', kcal: 160, p: 6, c: 30, f: 2, tag: 'GUESSED' },
+    { name: 'Roast turkey', portion: 'about 4 oz', kcal: 120, p: 25, c: 0, f: 2, tag: 'YOUR USUAL' },
+    { name: 'Swiss cheese', portion: '1 slice', kcal: 105, p: 8, c: 1, f: 8, tag: 'YOUR USUAL' },
+    { name: 'Mayonnaise', portion: 'about 1 tbsp', kcal: 95, p: 0, c: 0, f: 10, tag: 'GUESSED' },
+    { name: 'Kettle chips', portion: 'small handful, ~28 g', kcal: 150, p: 2, c: 16, f: 9, tag: 'GUESSED' },
+    { name: 'Iced tea, unsweetened', portion: '16 oz', kcal: 5, p: 0, c: 1, f: 0, tag: 'CONFIDENT' }
+  ];
+
+  xs = [18,40,62,84,106,128,150,172,194,216,238,260,282,304,326,342];
+  ys = [122,120,112,110,108,96,92,90,84,72,64,62,56,52,50,50];
+  shape = [0,0.04,0.12,0.147,0.173,0.373,0.427,0.44,0.52,0.68,0.787,0.827,0.907,0.96,1,1];
+  times = ['6:00a','7:00a','8:00a','9:00a','10:00a','11:00a','12:00p','1:00p','2:00p','3:00p','4:00p','5:00p','6:00p','7:00p','8:00p','9:00p'];
+  letters = ['S','M','T','W','T','F','S','S'];
+  dates = [19,20,21,22,23,24,25,26];
+  dots = ['#43b39b','#43b39b','#d97a5c','#9fbf4f','#43b39b','#d2a132','#2a261c','#2a261c'];
+
+  go = (screen) => () => this.setState({ screen });
+
+  useExample = (text) => () => this.setState({ describeText: text, describeParsed: false, removed: [] });
+
+  parseDescribe = () => this.setState(st => ({
+    describeText: st.describeText || this.examples[0],
+    describeParsed: true
+  }));
+
+  removeParsed = (i) => () => this.setState(st => ({ removed: st.removed.concat([i]) }));
+
+  logParsed = () => {
+    const items = this.guess.filter((g, i) => this.state.removed.indexOf(i) < 0);
+    const sum = items.reduce((a, g) => ({ kcal: a.kcal + g.kcal, p: a.p + g.p, c: a.c + g.c, f: a.f + g.f }), { kcal: 0, p: 0, c: 0, f: 0 });
+    this.logFood({ tag: 'L', name: 'Turkey sandwich + chips (est.)', kcal: sum.kcal, p: sum.p, c: sum.c, f: sum.f })();
+    this.setState({ describeParsed: false, describeText: '', removed: [] });
+  };
+
+  pickScrub = (e) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    const f = Math.min(1, Math.max(0, (e.clientX - r.left - 18) / (r.width - 40)));
+    const i = Math.round(f * 15);
+    if (i !== this.state.scrubI) this.setState({ scrubI: i });
+  };
+
+  logFood = (food) => () => {
+    const meal = { slot: food.tag, name: food.name, time: 'now', kcal: food.kcal, p: food.p, c: food.c, f: food.f };
+    this.setState(s => ({
+      meals: s.meals.concat([meal]),
+      screen: 'today',
+      describeText: '',
+      describeParsed: false,
+      removed: [],
+      toast: 'Logged ' + food.name + ' · ' + food.kcal + ' kcal'
+    }));
+    clearTimeout(this._t);
+    this._t = setTimeout(() => this.setState({ toast: null }), 4200);
+  };
+
+  undo = () => {
+    clearTimeout(this._t);
+    this.setState(s => ({ meals: s.meals.slice(0, -1), toast: null }));
+  };
+
+  componentWillUnmount() { clearTimeout(this._t); }
+
+  totals() {
+    return this.state.meals.reduce((a, m) => ({
+      kcal: a.kcal + m.kcal, p: a.p + m.p, c: a.c + m.c, f: a.f + m.f
+    }), { kcal: 0, p: 0, c: 0, f: 0 });
+  }
+
+  renderVals() {
+    const s = this.state, t = this.targets, tot = this.totals();
+    const left = t.kcal - tot.kcal;
+    const ratio = tot.kcal / t.kcal;
+    const pct = Math.min(1, ratio);
+    const over = left < 0;
+    const overC = '#e8907a';
+    const remaining = s.heroMode === 'remaining';
+    const num = (n) => n.toLocaleString();
+    const parsed = this.guess.filter((g, i) => s.removed.indexOf(i) < 0)
+      .reduce((a, g) => ({ kcal: a.kcal + g.kcal, p: a.p + g.p, c: a.c + g.c, f: a.f + g.f }), { kcal: 0, p: 0, c: 0, f: 0 });
+    const tint = (name) => s.screen === name || (name === 'today' && s.screen === 'detail') ? '#d2a132' : '#a39a8b';
+    const future = Math.max(0, Math.min(5, this.props.futureDays == null ? 3 : this.props.futureDays));
+    const lastDay = 5 + future;
+
+    const days = this.dates.slice(0, lastDay + 1).map((date, i) => {
+      const sel = i === s.dayIdx;
+      const isFuture = i > 5;
+      const cell = 'flex: 1; display: flex; flex-direction: column; align-items: center; gap: 7px; padding: 9px 0; box-sizing: border-box; border-radius: 999px; cursor: pointer;'
+        + (sel ? ' background: #2a261c; border: 1px solid #d2a132;' : ' border: 1px solid transparent;')
+        + (isFuture && !sel ? ' opacity: 0.45;' : '');
+      return {
+        letter: this.letters[i], date: date,
+        cell,
+        dow: "font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.1em; color: " + (sel ? '#d2a132' : '#a39a8b') + ';',
+        num: "font-family: 'Sora', sans-serif; font-size: 15px; font-weight: " + (sel ? 700 : 600) + '; color: ' + (sel ? '#f7f2ea' : '#b8ae9c') + ';',
+        dot: 'width: 5px; height: 5px; border-radius: 50%; background: ' + this.dots[i] + ';',
+        onPick: () => this.setState({ dayIdx: i })
+      };
+    });
+
+    const railNames = ['Sun 19 Jul','Mon 20 Jul','Tue 21 Jul','Wed 22 Jul','Thu 23 Jul','Fri 24 Jul','Sat 26 Jul','Sun 27 Jul'];
+
+    return {
+      isToday: s.screen === 'today',
+      isDetail: s.screen === 'detail',
+      isTrends: s.screen === 'trends',
+      isPlan: s.screen === 'plan',
+      isLibrary: s.screen === 'library',
+      isLog: s.screen === 'log',
+      isPortion: s.screen === 'portion',
+      isDescribe: s.screen === 'describe',
+      describeText: s.describeText || 'Type, speak, or snap a photo — “turkey sandwich, chips, iced tea”',
+      promptColor: s.describeText ? '#dcd4c6' : '#a39a8b',
+      readLabel: s.describeParsed ? 'Re-read' : 'Read it',
+      describeParsed: s.describeParsed,
+      describeEmpty: !s.describeParsed,
+      describeExamples: this.examples.map(text => ({ text, onUse: this.useExample(text) })),
+      parsedItems: this.guess.map((g, i) => ({ i, g })).filter(x => s.removed.indexOf(x.i) < 0).map(x => ({
+        name: x.g.name, portion: x.g.portion, kcal: num(x.g.kcal), tag: x.g.tag,
+        tagColor: x.g.tag === 'CONFIDENT' ? '#43b39b' : (x.g.tag === 'YOUR USUAL' ? '#d2a132' : '#a39a8b'),
+        onRemove: this.removeParsed(x.i)
+      })),
+      parsedTotal: num(parsed.kcal),
+      parsedSpreadLabel: 'kcal, give or take ' + Math.round(parsed.kcal * 0.14),
+      parsedPLabel: '~' + parsed.p + 'g protein',
+      parsedCLabel: '~' + parsed.c + 'g carbs',
+      parsedFLabel: '~' + parsed.f + 'g fat',
+      onOpenDescribe: this.go('describe'),
+      onParseDescribe: this.parseDescribe,
+      onLogParsed: this.logParsed,
+
+      quietAdaptive: s.acknowledged || this.props.adaptiveState !== 'full',
+      loudAdaptive: !s.acknowledged && this.props.adaptiveState === 'full',
+      onAcknowledge: () => this.setState({ acknowledged: true }),
+
+      days,
+      railHeading: railNames[s.dayIdx] || 'Fri 24 Jul',
+      railBadge: s.dayIdx === 5 ? 'TODAY' : (s.dayIdx > 5 ? 'PLANNED' : 'HISTORY'),
+
+      heroLabel: over ? 'Over target' : (remaining ? 'Remaining today' : 'Eaten today'),
+      heroLabelColor: over ? '#d97a5c' : '#d2a132',
+      heroNumColor: over ? overC : '#f7f2ea',
+      heroRingColor: over ? '#d97a5c' : '#d2a132',
+      heroBorder: over ? '#4a3128' : '#35301f',
+      heroOverColor: over ? '#d97a5c' : 'transparent',
+      heroOverDash: Math.round(Math.min(176, 176 * Math.max(0, ratio - 1))) + ' 176',
+      heroBig: remaining ? num(Math.abs(left)) : num(tot.kcal),
+      heroUnit: remaining ? (left < 0 ? 'kcal over' : 'kcal left') : 'kcal eaten',
+      heroSub: num(tot.kcal) + ' of ' + num(t.kcal) + ' · ' + Math.round(ratio * 100) + '%',
+      heroDash: Math.round(251 * pct) + ' 251',
+      onToggleHero: (e) => { e.stopPropagation(); this.setState({ heroMode: remaining ? 'consumed' : 'remaining' }); },
+
+      proText: tot.p + '/' + t.p + 'g',
+      carbText: tot.c + '/' + t.c + 'g',
+      fatText: tot.f + '/' + t.f + 'g',
+      proColor: tot.p > t.p ? overC : '#f7f2ea',
+      carbColor: tot.c > t.c ? overC : '#f7f2ea',
+      fatColor: tot.f > t.f ? overC : '#f7f2ea',
+      proPct: Math.min(100, Math.round(tot.p / t.p * 100)) + '%',
+      carbPct: Math.min(100, Math.round(tot.c / t.c * 100)) + '%',
+      fatPct: Math.min(100, Math.round(tot.f / t.f * 100)) + '%',
+
+      meals: s.meals.map(m => ({
+        slot: m.slot, name: m.name, kcal: num(m.kcal),
+        meta: m.time + ' · ' + m.p + 'g protein'
+      })),
+      mealCountLabel: s.meals.length + ' ENTRIES · ' + num(tot.kcal) + ' KCAL',
+
+      recents: this.recentPool.map(r => ({
+        tag: r.tag, name: r.name, portion: r.portion, kcal: num(r.kcal), onLog: this.logFood(r)
+      })),
+
+      pillLabel: left < 0 ? 'Log · ' + num(-left) + ' over' : 'Log · ' + num(left) + ' left',
+      portionAfter: num(left - 370),
+      onLogNewFood: this.logFood({ tag: 'D', name: 'Salmon fillet, baked', kcal: 370, p: 38, c: 0, f: 22 }),
+
+      showToast: !!s.toast,
+      toastText: s.toast || '',
+      onUndo: this.undo,
+
+      onOpenLog: this.go('log'),
+      onCloseLog: this.go('today'),
+      onOpenPortion: this.go('portion'),
+      onOpenDetail: this.go('detail'),
+      onCloseDetail: this.go('today'),
+      onGoToday: this.go('today'),
+      onGoTrends: this.go('trends'),
+      onGoPlan: this.go('plan'),
+      onGoLibrary: this.go('library'),
+
+      todayTint: tint('today'),
+      trendsTint: tint('trends'),
+      planTint: tint('plan'),
+      libraryTint: tint('library'),
+
+      scrubX: this.xs[s.scrubI],
+      scrubY: this.ys[s.scrubI],
+      scrubValue: num(Math.round(this.shape[s.scrubI] * tot.kcal)),
+      scrubTime: this.times[s.scrubI],
+      onScrub: this.pickScrub,
+      onScrubMove: (e) => { if (e.buttons === 1 || e.pointerType === 'touch') this.pickScrub(e); }
+    };
+  }
+}
+
+</script>
+</body>
+</html>

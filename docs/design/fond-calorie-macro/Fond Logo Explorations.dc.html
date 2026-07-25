@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;600;700&family=Hanken+Grotesk:wght@400;500;700&family=Instrument+Serif:ital@0;1&family=Sora:wght@400;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; background: #17150f; }
+  a { color: #d2a132; }
+  a:hover { color: #eed79a; }
+</style>
+</helmet>
+
+<section style="padding: 72px 64px 120px; font-family: 'Hanken Grotesk', system-ui, sans-serif; color: #f5f0e8; background: #17150f;">
+  <div style="display: flex; flex-direction: column; gap: 10px; max-width: 780px; margin-bottom: 56px;">
+    <div style="font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #a89c86;">Fond &middot; Tidemark &middot; brass #D2A132 &middot; Sora</div>
+    <h1 style="margin: 0; font-family: 'Gabarito', sans-serif; font-size: 44px; font-weight: 700; letter-spacing: -0.02em; color: #f5f0e8;">Final: Tidemark, mid weight, Sora</h1>
+    <p style="margin: 0; font-size: 17px; line-height: 1.5; color: #b8ae9c; text-wrap: pretty;">Mark: mid-weight ring, brass #D2A132 on ink. Wordmark: Sora Bold, warm white. Below: the primary lockup (<a href="#a">a</a>), brass with its hover and highlight steps (<a href="#b">b</a>), and app icons dark-first with the light inversion (<a href="#c">c</a>).</p>
+  </div>
+
+  <div style="display: flex; flex-wrap: wrap; gap: 28px; align-items: stretch;">
+
+    <div id="a" style="flex: 1 1 520px; min-width: 440px; max-width: 620px; display: flex; flex-direction: column; background: #201d16; border: 1px solid #35301f; border-radius: 20px; overflow: hidden;">
+      <div style="display: flex; align-items: baseline; gap: 12px; padding: 20px 24px 0;">
+        <span style="font-family: 'DM Mono', monospace; font-size: 12px; font-weight: 500; letter-spacing: 0.08em; background: #d2a132; color: #17150f; padding: 4px 8px; border-radius: 6px;">a</span>
+        <span style="font-family: 'Gabarito', sans-serif; font-size: 20px; font-weight: 600; color: #f5f0e8;">Primary lockup</span>
+        <span style="font-family: 'DM Mono', monospace; font-size: 11px; color: #a89c86; letter-spacing: 0.06em;">BRASS / WARM WHITE / INK</span>
+      </div>
+      <p style="margin: 10px 24px 24px; font-size: 14px; line-height: 1.5; color: #a89c86;">Brass ring, brass water, warm-white wordmark. Splash screen and store listing use this.</p>
+      <div style="display: flex; gap: 28px; align-items: center; padding: 40px 32px; background: #17150f;">
+        <svg width="120" height="120" viewBox="0 0 120 120" fill="none" aria-label="Fond tidemark">
+          <clipPath id="pa"><circle cx="60" cy="60" r="44"></circle></clipPath>
+          <circle cx="60" cy="60" r="52" stroke="#d2a132" stroke-width="9"></circle>
+          <g clip-path="url(#pa)"><path d="M-14 68 C -3 54, 8 54, 19 68 S 41 82, 52 68 S 74 54, 85 68 S 107 82, 118 68 L 134 68 L 134 134 L -14 134 Z" fill="#d2a132"></path></g>
+        </svg>
+        <div style="display: flex; flex-direction: column; gap: 6px;">
+          <div style="font-family: 'Sora', sans-serif; font-size: 50px; font-weight: 700; letter-spacing: -0.05em; line-height: 1; color: #f7f2ea;">Fond</div>
+          <div style="font-family: 'Sora', sans-serif; font-size: 13px; font-weight: 400; letter-spacing: 0.06em; color: #d2a132;">Be fond of you</div>
+        </div>
+      </div>
+      <div style="display: flex; align-items: center; gap: 26px; padding: 24px 32px; border-top: 1px solid #35301f;">
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <svg width="30" height="30" viewBox="0 0 120 120" fill="none">
+            <clipPath id="pa2"><circle cx="60" cy="60" r="44"></circle></clipPath>
+            <circle cx="60" cy="60" r="52" stroke="#f7f2ea" stroke-width="10"></circle>
+            <g clip-path="url(#pa2)"><path d="M-14 68 C -3 54, 8 54, 19 68 S 41 82, 52 68 S 74 54, 85 68 S 107 82, 118 68 L 134 68 L 134 134 L -14 134 Z" fill="#f7f2ea"></path></g>
+          </svg>
+          <span style="font-family: 'Sora', sans-serif; font-size: 25px; font-weight: 700; letter-spacing: -0.045em; color: #f7f2ea;">Fond</span>
+        </div>
+        <span style="font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.1em; color: #a89c86; margin-left: auto;">NO TAGLINE / MONO WHITE</span>
+      </div>
+    </div>
+
+    <div id="b" style="flex: 1 1 420px; min-width: 400px; max-width: 520px; display: flex; flex-direction: column; background: #201d16; border: 1px solid #35301f; border-radius: 20px; overflow: hidden;">
+      <div style="display: flex; align-items: baseline; gap: 12px; padding: 20px 24px 0;">
+        <span style="font-family: 'DM Mono', monospace; font-size: 12px; font-weight: 500; letter-spacing: 0.08em; background: #d2a132; color: #17150f; padding: 4px 8px; border-radius: 6px;">b</span>
+        <span style="font-family: 'Gabarito', sans-serif; font-size: 20px; font-weight: 600; color: #f5f0e8;">Brass steps</span>
+        <span style="font-family: 'DM Mono', monospace; font-size: 11px; color: #a89c86; letter-spacing: 0.06em;">BASE &middot; HOVER &middot; HIGHLIGHT</span>
+      </div>
+      <p style="margin: 10px 24px 22px; font-size: 14px; line-height: 1.5; color: #a89c86;">One brand gold plus two lighter steps for interactive states &mdash; not alternatives to choose from.</p>
+      <div style="display: flex; flex-direction: column;">
+        <div style="display: flex; align-items: center; gap: 20px; padding: 20px 24px; background: #17150f;">
+          <svg width="62" height="62" viewBox="0 0 120 120" fill="none">
+            <clipPath id="pb1"><circle cx="60" cy="60" r="44"></circle></clipPath>
+            <circle cx="60" cy="60" r="52" stroke="#d2a132" stroke-width="9"></circle>
+            <g clip-path="url(#pb1)"><path d="M-14 68 C -3 54, 8 54, 19 68 S 41 82, 52 68 S 74 54, 85 68 S 107 82, 118 68 L 134 68 L 134 134 L -14 134 Z" fill="#d2a132"></path></g>
+          </svg>
+          <span style="font-family: 'Sora', sans-serif; font-size: 30px; font-weight: 700; letter-spacing: -0.05em; color: #f7f2ea;">Fond</span>
+          <span style="font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.1em; color: #cbbfa6; margin-left: auto;">BRAND #D2A132</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 20px; padding: 20px 24px; background: #17150f; border-top: 1px solid #2a261c;">
+          <svg width="62" height="62" viewBox="0 0 120 120" fill="none">
+            <clipPath id="pb2"><circle cx="60" cy="60" r="44"></circle></clipPath>
+            <circle cx="60" cy="60" r="52" stroke="#e8a553" stroke-width="9"></circle>
+            <g clip-path="url(#pb2)"><path d="M-14 68 C -3 54, 8 54, 19 68 S 41 82, 52 68 S 74 54, 85 68 S 107 82, 118 68 L 134 68 L 134 134 L -14 134 Z" fill="#e8a553"></path></g>
+          </svg>
+          <span style="font-family: 'Sora', sans-serif; font-size: 30px; font-weight: 700; letter-spacing: -0.05em; color: #f7f2ea;">Fond</span>
+          <span style="font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.1em; color: #a89c86; margin-left: auto;">HOVER #E8A553</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 20px; padding: 20px 24px; background: #17150f; border-top: 1px solid #2a261c;">
+          <svg width="62" height="62" viewBox="0 0 120 120" fill="none">
+            <clipPath id="pb3"><circle cx="60" cy="60" r="44"></circle></clipPath>
+            <circle cx="60" cy="60" r="52" stroke="#eed79a" stroke-width="9"></circle>
+            <g clip-path="url(#pb3)"><path d="M-14 68 C -3 54, 8 54, 19 68 S 41 82, 52 68 S 74 54, 85 68 S 107 82, 118 68 L 134 68 L 134 134 L -14 134 Z" fill="#eed79a"></path></g>
+          </svg>
+          <span style="font-family: 'Sora', sans-serif; font-size: 30px; font-weight: 700; letter-spacing: -0.05em; color: #f7f2ea;">Fond</span>
+          <span style="font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.1em; color: #a89c86; margin-left: auto;">HIGHLIGHT #EED79A</span>
+        </div>
+      </div>
+    </div>
+
+    <div id="c" style="flex: 1 1 420px; min-width: 400px; max-width: 520px; display: flex; flex-direction: column; background: #201d16; border: 1px solid #35301f; border-radius: 20px; overflow: hidden;">
+      <div style="display: flex; align-items: baseline; gap: 12px; padding: 20px 24px 0;">
+        <span style="font-family: 'DM Mono', monospace; font-size: 12px; font-weight: 500; letter-spacing: 0.08em; background: #d2a132; color: #17150f; padding: 4px 8px; border-radius: 6px;">c</span>
+        <span style="font-family: 'Gabarito', sans-serif; font-size: 20px; font-weight: 600; color: #f5f0e8;">App icon &amp; light inversion</span>
+        <span style="font-family: 'DM Mono', monospace; font-size: 11px; color: #a89c86; letter-spacing: 0.06em;">DARK-FIRST</span>
+      </div>
+      <p style="margin: 10px 24px 22px; font-size: 14px; line-height: 1.5; color: #a89c86;">Brass on ink for the icon. On light surfaces ink becomes the mark and brass stays the accent, so the wordmark never sits gold-on-white.</p>
+      <div style="display: flex; gap: 24px; align-items: center; padding: 24px; background: #17150f;">
+        <div style="width: 88px; height: 88px; border-radius: 22px; background: #221e15; border: 1px solid #3b3423; display: grid; place-items: center; flex: none;">
+          <svg width="52" height="52" viewBox="0 0 120 120" fill="none">
+            <clipPath id="pc1"><circle cx="60" cy="60" r="44"></circle></clipPath>
+            <circle cx="60" cy="60" r="52" stroke="#d2a132" stroke-width="11"></circle>
+            <g clip-path="url(#pc1)"><path d="M-14 68 C -3 54, 8 54, 19 68 S 41 82, 52 68 S 74 54, 85 68 S 107 82, 118 68 L 134 68 L 134 134 L -14 134 Z" fill="#d2a132"></path></g>
+          </svg>
+        </div>
+        <div style="width: 58px; height: 58px; border-radius: 15px; background: #d2a132; display: grid; place-items: center; flex: none;">
+          <svg width="34" height="34" viewBox="0 0 120 120" fill="none">
+            <clipPath id="pc2"><circle cx="60" cy="60" r="44"></circle></clipPath>
+            <circle cx="60" cy="60" r="52" stroke="#17150f" stroke-width="11"></circle>
+            <g clip-path="url(#pc2)"><path d="M-14 68 C -3 54, 8 54, 19 68 S 41 82, 52 68 S 74 54, 85 68 S 107 82, 118 68 L 134 68 L 134 134 L -14 134 Z" fill="#17150f"></path></g>
+          </svg>
+        </div>
+        <span style="font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.1em; color: #a89c86; margin-left: auto;">DARK ICONS</span>
+      </div>
+      <div style="display: flex; gap: 22px; align-items: center; padding: 24px; background: #f7f3ea;">
+        <div style="width: 58px; height: 58px; border-radius: 15px; background: #17150f; display: grid; place-items: center; flex: none;">
+          <svg width="34" height="34" viewBox="0 0 120 120" fill="none">
+            <clipPath id="pc3"><circle cx="60" cy="60" r="44"></circle></clipPath>
+            <circle cx="60" cy="60" r="52" stroke="#d2a132" stroke-width="11"></circle>
+            <g clip-path="url(#pc3)"><path d="M-14 68 C -3 54, 8 54, 19 68 S 41 82, 52 68 S 74 54, 85 68 S 107 82, 118 68 L 134 68 L 134 134 L -14 134 Z" fill="#d2a132"></path></g>
+          </svg>
+        </div>
+        <div style="display: flex; align-items: center; gap: 11px;">
+          <svg width="28" height="28" viewBox="0 0 120 120" fill="none">
+            <clipPath id="pc4"><circle cx="60" cy="60" r="44"></circle></clipPath>
+            <circle cx="60" cy="60" r="52" stroke="#1b1810" stroke-width="11"></circle>
+            <g clip-path="url(#pc4)"><path d="M-14 68 C -3 54, 8 54, 19 68 S 41 82, 52 68 S 74 54, 85 68 S 107 82, 118 68 L 134 68 L 134 134 L -14 134 Z" fill="#1b1810"></path></g>
+          </svg>
+          <span style="font-family: 'Sora', sans-serif; font-size: 24px; font-weight: 700; letter-spacing: -0.045em; color: #1b1810;">Fond</span>
+        </div>
+        <span style="font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.1em; color: #6b6455; margin-left: auto;">LIGHT MODE</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+</x-dc>
+</body>
+</html>
