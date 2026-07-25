@@ -2,7 +2,7 @@ name: Fond
 options:
   minimumXcodeGenVersion: 2.46.0
   deploymentTarget:
-    iOS: "18.0"
+    iOS: "26.0"
   generateEmptyDirectories: true
 configs:
   Debug: debug
@@ -48,6 +48,11 @@ targets:
         ANALYZER_BASE_URL: $(ANALYZER_BASE_URL)
         NSAppTransportSecurity:
           NSAllowsLocalNetworking: true
+        UIAppFonts:
+          - Sora-Variable.ttf
+          - HankenGrotesk-Variable.ttf
+          - DMMono-Regular.ttf
+          - DMMono-Medium.ttf
     entitlements:
       path: Fond/Resources/Fond.entitlements
       properties:

@@ -33,6 +33,13 @@
 	<string>Fond reads energy, activity, sleep, weight, and body composition to explain and adapt your calorie target.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>Fond uses selected photos to estimate meals and read nutrition labels.</string>
+	<key>UIAppFonts</key>
+	<array>
+		<string>Sora-Variable.ttf</string>
+		<string>HankenGrotesk-Variable.ttf</string>
+		<string>DMMono-Regular.ttf</string>
+		<string>DMMono-Medium.ttf</string>
+	</array>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>
