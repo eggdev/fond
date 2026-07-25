@@ -1,4 +1,3 @@
-import CoreText
 import Foundation
 import UIKit
 import XCTest
@@ -16,9 +15,6 @@ final class FontRegistrationTests: XCTestCase {
         "DMMono-Regular.ttf",
         "DMMono-Medium.ttf"
     ]
-
-    /// `wght`, the OpenType variation axis the typography layer pins to select weight.
-    private static let weightAxisIdentifier = 0x7767_6874
 
     private var appBundle: Bundle { Bundle(for: TodayViewModel.self) }
 
@@ -75,57 +71,43 @@ final class FontRegistrationTests: XCTestCase {
         }
     }
 
-    // MARK: - Variable axis
+    // MARK: - Named instances
 
-    /// The typography layer selects weight by pinning the `wght` axis rather than by
-    /// PostScript name, because Google ships these families as variable fonts whose
-    /// named instances carry compound names (`Sora-Regular_SemiBold`). Those names are
-    /// upstream implementation detail; the axis is the stable contract.
-    func testVariableFamiliesExposeTheWeightAxisAcrossTheRangeTheDesignUses() throws {
-        let expectedRanges = ["Sora": (min: 100.0, max: 800.0), "Hanken Grotesk": (min: 100.0, max: 900.0)]
+    /// The typography ramp addresses weights by PostScript name. Sora and Hanken
+    /// Grotesk ship as variable fonts, but every weight the design uses exists as
+    /// a named instance, so no axis interpolation is involved.
+    ///
+    /// Depending on upstream's compound names (`Sora-Regular_SemiBold`) is safe
+    /// only because the font files are vendored — this test is what makes that
+    /// safety real, by failing the moment a bundled file stops providing one.
+    func testEveryWeightTheDesignUsesExistsAsANamedInstance() {
+        let required = [
+            "Sora": ["Sora-Regular_SemiBold", "Sora-Regular_Bold"],
+            "Hanken Grotesk": [
+                "HankenGrotesk-Regular",
+                "HankenGrotesk-Regular_SemiBold",
+                "HankenGrotesk-Regular_Bold"
+            ],
+            "DM Mono": ["DMMono-Regular", "DMMono-Medium"]
+        ]
 
-        for (family, range) in expectedRanges {
-            let descriptor = UIFontDescriptor(fontAttributes: [.family: family])
-            let font = CTFontCreateWithFontDescriptor(descriptor as CTFontDescriptor, 16, nil)
-            let axes = try XCTUnwrap(
-                CTFontCopyVariationAxes(font) as? [[String: Any]],
-                "\(family) exposed no variation axes — it is not the variable font the typography layer expects."
-            )
-
-            let weightAxis = axes.first { axis in
-                axis[kCTFontVariationAxisIdentifierKey as String] as? Int == Self.weightAxisIdentifier
+        for (family, faces) in required {
+            let available = Set(UIFont.fontNames(forFamilyName: family))
+            for face in faces {
+                XCTAssertTrue(
+                    available.contains(face),
+                    "\(family) no longer provides \(face). The vendored font file changed underneath the type ramp."
+                )
             }
-            let axis = try XCTUnwrap(weightAxis, "\(family) has no wght axis.")
-
-            let minimum = axis[kCTFontVariationAxisMinimumValueKey as String] as? Double
-            let maximum = axis[kCTFontVariationAxisMaximumValueKey as String] as? Double
-            XCTAssertEqual(minimum, range.min, "\(family) wght minimum moved.")
-            XCTAssertEqual(maximum, range.max, "\(family) wght maximum moved.")
         }
     }
 
-    /// The spec's heaviest requested weights must be reachable on the axis: Sora 700 for
-    /// hero numerals, Hanken Grotesk 700 for the log pill label.
-    func testSpecifiedWeightsFallInsideEachFamilysAxisRange() throws {
-        let requested: [(family: String, weight: Double)] = [
-            ("Sora", 600), ("Sora", 700),
-            ("Hanken Grotesk", 400), ("Hanken Grotesk", 600), ("Hanken Grotesk", 700)
-        ]
-
-        for (family, weight) in requested {
-            let descriptor = UIFontDescriptor(fontAttributes: [.family: family])
-            let font = CTFontCreateWithFontDescriptor(descriptor as CTFontDescriptor, 16, nil)
-            let axes = try XCTUnwrap(CTFontCopyVariationAxes(font) as? [[String: Any]])
-            let axis = try XCTUnwrap(
-                axes.first { $0[kCTFontVariationAxisIdentifierKey as String] as? Int == Self.weightAxisIdentifier }
-            )
-            let minimum = try XCTUnwrap(axis[kCTFontVariationAxisMinimumValueKey as String] as? Double)
-            let maximum = try XCTUnwrap(axis[kCTFontVariationAxisMaximumValueKey as String] as? Double)
-
-            XCTAssertTrue(
-                (minimum...maximum).contains(weight),
-                "\(family) cannot render weight \(weight); axis covers \(minimum)...\(maximum)."
-            )
+    /// The ramp's own face list must stay reachable — a name added there without a
+    /// corresponding bundled face renders as San Francisco at that role only,
+    /// which is easy to miss in review.
+    func testTypographyRampRequestsOnlyResolvableFaces() {
+        for face in FondTypography.bundledFaceNames {
+            XCTAssertNotNil(UIFont(name: face, size: 12), "The type ramp requests \(face), which does not resolve.")
         }
     }
 }
