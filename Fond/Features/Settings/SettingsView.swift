@@ -139,7 +139,7 @@ struct SettingsView: View {
         }
         .task { try? model.load() }
         .sheet(isPresented: $model.isShareSheetPresented) {
-            ShareSheet(items: model.shareURLs)
+            ShareSheet(urls: model.shareURLs)
                 .ignoresSafeArea()
                 .accessibilityIdentifier("settings-share-sheet")
         }
@@ -249,14 +249,4 @@ struct SettingsView: View {
     private var imagePolicyBinding: Binding<ImageRetentionPolicy> {
         Binding(get: { model.imageRetentionPolicy }, set: { try? model.setImageRetentionPolicy($0) })
     }
-}
-
-private struct ShareSheet: UIViewControllerRepresentable {
-    let items: [URL]
-
-    func makeUIViewController(context: Context) -> UIActivityViewController {
-        UIActivityViewController(activityItems: items, applicationActivities: nil)
-    }
-
-    func updateUIViewController(_ uiViewController: UIActivityViewController, context: Context) {}
 }
