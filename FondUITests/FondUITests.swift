@@ -116,7 +116,7 @@ final class FondUITests: XCTestCase {
         let height = app.textFields["Height in inches"]
         let weight = app.textFields["Weight in pounds"]
         for _ in 0..<8 where !weight.isHittable {
-            app.swipeUp()
+            scrollContentUp(in: app)
         }
         XCTAssertTrue(height.exists)
         XCTAssertTrue(weight.isHittable)
@@ -302,7 +302,7 @@ final class FondUITests: XCTestCase {
             NSPredicate(format: "label BEGINSWITH 'Smoothed weight moved'")
         ).firstMatch
         for _ in 0..<3 where !textualSummary.exists {
-            app.swipeUp()
+            scrollContentUp(in: app)
         }
         XCTAssertTrue(textualSummary.exists)
     }
@@ -319,7 +319,7 @@ final class FondUITests: XCTestCase {
         XCTAssertTrue(app.descendants(matching: .any)["trends-evidence"].waitForExistence(timeout: 4))
         let eligibility = app.staticTexts["Target held"]
         for _ in 0..<5 where !eligibility.isHittable {
-            app.swipeUp()
+            scrollContentUp(in: app)
         }
         XCTAssertTrue(eligibility.isHittable)
         XCTAssertTrue(app.staticTexts["No change"].exists)
@@ -503,7 +503,10 @@ final class FondUITests: XCTestCase {
         captureTask10("14-completed-candidate-relaunch")
     }
 
-    func testBarcodeCaptureOffersSimulatorFallbackAndRejectsInvalidGTIN() {
+    /// The fallback under test only exists where no camera does, so this is a
+    /// simulator-only property rather than one a phone can contradict.
+    func testBarcodeCaptureOffersSimulatorFallbackAndRejectsInvalidGTIN() throws {
+        try XCTSkipUnless(isSimulator, "A device has a real camera, so there is no fallback to offer.")
         let app = launch(arguments: ["-ui-completed"])
         openPhotoCapture(in: app)
         let scanBarcode = app.buttons["capture-scan-barcode"]
@@ -678,11 +681,8 @@ final class FondUITests: XCTestCase {
             file: file,
             line: line
         )
-        // Not `scrollViews.firstMatch`: Today's date rail is a horizontal scroll
-        // view and matches first, so swiping it scrolls the days instead of the
-        // page. Driving the app hits whichever scroll view is under the gesture.
         for _ in 0..<10 where !element.isHittable {
-            app.swipeUp()
+            scrollContentUp(in: app)
         }
         XCTAssertTrue(
             element.isHittable,
@@ -690,6 +690,34 @@ final class FondUITests: XCTestCase {
             file: file,
             line: line
         )
+    }
+
+    /// Drags the page up by roughly one screenful.
+    ///
+    /// Deliberately not `app.swipeUp()`: that gesture starts near the bottom
+    /// edge, where a physical device reads an upward drag as the system Home
+    /// gesture and backgrounds the app mid-test. A simulator is forgiving about
+    /// this and a phone is not.
+    ///
+    /// Anchoring in the middle also keeps the drag off Today's date rail, which
+    /// is a horizontal scroll view near the top; a gesture starting there
+    /// scrolls the days instead of the page.
+    private func scrollContentUp(in app: XCUIApplication) {
+        app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.7))
+            .press(
+                forDuration: 0.05,
+                thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.3))
+            )
+    }
+
+    /// The runner is compiled for whichever destination the suite targets, so
+    /// this reports where the app under test is actually running.
+    private var isSimulator: Bool {
+#if targetEnvironment(simulator)
+        true
+#else
+        false
+#endif
     }
 
     func testTask11VisualMatrix() {
@@ -728,7 +756,7 @@ final class FondUITests: XCTestCase {
             let completion = app.buttons.matching(
                 NSPredicate(format: "label BEGINSWITH 'Mark day '")
             ).firstMatch
-            for _ in 0..<6 where !completion.exists { app.swipeUp() }
+            for _ in 0..<6 where !completion.exists { scrollContentUp(in: app) }
             XCTAssertTrue(completion.waitForExistence(timeout: 4))
             captureTask11("\(prefix)-history")
 
@@ -812,104 +840,15 @@ final class FondUITests: XCTestCase {
         app.buttons["save-target-weight-range"].tap()
         XCTAssertTrue(app.staticTexts["Choose a pace you can live with."].waitForExistence(timeout: 3))
     }
-    private func capture(
-        _ name: String,
-        file: StaticString = #filePath,
-        line: UInt = #line
-    ) {
-        do {
-            let repository = URL(fileURLWithPath: #filePath)
-                .deletingLastPathComponent()
-                .deletingLastPathComponent()
-            let directory = repository
-                .appending(path: ".superpowers/sdd/task-5-screenshots", directoryHint: .isDirectory)
-            try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-            try XCUIScreen.main.screenshot().pngRepresentation.write(
-                to: directory.appending(path: "\(name).png")
-            )
-        } catch {
-            XCTFail("Could not write screenshot: \(error)", file: file, line: line)
-        }
+
+    private func capture(_ name: String, task: Int) {
+        captureScreenshot(named: name, into: ".superpowers/sdd/task-\(task)-screenshots")
     }
 
-    private func captureTask6(
-        _ name: String,
-        file: StaticString = #filePath,
-        line: UInt = #line
-    ) {
-        do {
-            let repository = URL(fileURLWithPath: #filePath)
-                .deletingLastPathComponent()
-                .deletingLastPathComponent()
-            let directory = repository
-                .appending(path: ".superpowers/sdd/task-6-screenshots", directoryHint: .isDirectory)
-            try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-            try XCUIScreen.main.screenshot().pngRepresentation.write(
-                to: directory.appending(path: "\(name).png")
-            )
-        } catch {
-            XCTFail("Could not write screenshot: \(error)", file: file, line: line)
-        }
-    }
-
-    private func captureTask7(
-        _ name: String,
-        file: StaticString = #filePath,
-        line: UInt = #line
-    ) {
-        do {
-            let repository = URL(fileURLWithPath: #filePath)
-                .deletingLastPathComponent()
-                .deletingLastPathComponent()
-            let directory = repository
-                .appending(path: ".superpowers/sdd/task-7-screenshots", directoryHint: .isDirectory)
-            try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-            try XCUIScreen.main.screenshot().pngRepresentation.write(
-                to: directory.appending(path: "\(name).png")
-            )
-        } catch {
-            XCTFail("Could not write screenshot: \(error)", file: file, line: line)
-        }
-    }
-
-    private func captureTask10(
-        _ name: String,
-        file: StaticString = #filePath,
-        line: UInt = #line
-    ) {
-        do {
-            let repository = URL(fileURLWithPath: #filePath)
-                .deletingLastPathComponent()
-                .deletingLastPathComponent()
-            let directory = repository
-                .appending(path: ".superpowers/sdd/task-10-screenshots", directoryHint: .isDirectory)
-            try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-            try XCUIScreen.main.screenshot().pngRepresentation.write(
-                to: directory.appending(path: "\(name).png")
-            )
-        } catch {
-            XCTFail("Could not write screenshot: \(error)", file: file, line: line)
-        }
-    }
-
-    private func captureTask11(
-        _ name: String,
-        file: StaticString = #filePath,
-        line: UInt = #line
-    ) {
-        do {
-            let repository = URL(fileURLWithPath: #filePath)
-                .deletingLastPathComponent()
-                .deletingLastPathComponent()
-            let directory = repository
-                .appending(path: ".superpowers/sdd/task-11-screenshots", directoryHint: .isDirectory)
-            try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-            try XCUIScreen.main.screenshot().pngRepresentation.write(
-                to: directory.appending(path: "\(name).png")
-            )
-        } catch {
-            XCTFail("Could not write screenshot: \(error)", file: file, line: line)
-        }
-    }
+    private func capture(_ name: String) { capture(name, task: 5) }
+    private func captureTask6(_ name: String) { capture(name, task: 6) }
+    private func captureTask7(_ name: String) { capture(name, task: 7) }
+    private func captureTask10(_ name: String) { capture(name, task: 10) }
+    private func captureTask11(_ name: String) { capture(name, task: 11) }
 
 }

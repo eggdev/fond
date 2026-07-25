@@ -178,23 +178,7 @@ final class ShellNavigationUITests: XCTestCase {
         button.tap()
     }
 
-    private func capture(
-        _ name: String,
-        file: StaticString = #filePath,
-        line: UInt = #line
-    ) {
-        do {
-            let repository = URL(fileURLWithPath: #filePath)
-                .deletingLastPathComponent()
-                .deletingLastPathComponent()
-            let directory = repository
-                .appending(path: ".scratch/redesign-screenshots", directoryHint: .isDirectory)
-            try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-            try XCUIScreen.main.screenshot().pngRepresentation.write(
-                to: directory.appending(path: "\(name).png")
-            )
-        } catch {
-            XCTFail("Could not write screenshot: \(error)", file: file, line: line)
-        }
+    private func capture(_ name: String) {
+        captureScreenshot(named: name, into: ".scratch/redesign-screenshots")
     }
 }
