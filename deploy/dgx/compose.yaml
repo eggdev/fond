@@ -103,6 +103,11 @@ services:
       FOND_APPLE_BUNDLE_ID: com.blockmengroup.fond
       FOND_APPLE_TEAM_ID: KZ48KPF67V
       FOND_APP_ATTEST_ENVIRONMENT: production
+      # Food search resolves names against USDA FoodData Central. Without a key
+      # the gateway answers every search with FOOD_SEARCH_UNCONFIGURED, so this
+      # is required rather than defaulted — a missing key should stop the deploy,
+      # not surface later as "food search is offline" on the phone.
+      FOND_USDA_API_KEY: ${FOND_USDA_API_KEY:?set FOND_USDA_API_KEY; get a free key at https://fdc.nal.usda.gov/api-key-signup.html}
       FOND_VLLM_BASE_URL: http://127.0.0.1:8000
       FOND_VLLM_SERVED_MODEL_NAME: fond-calorie-analyzer
       FOND_MODEL_REPOSITORY: nvidia/Nemotron-3-Nano-Omni-30B-A3B-Reasoning-NVFP4
