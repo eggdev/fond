@@ -429,6 +429,13 @@ enum Migrations {
                 }
             }
         }
+        migrator.registerMigration("v9-health-observation-subtype") { db in
+            // Nullable and additive: existing observations read back with no
+            // subtype, which is what every metric except workouts wants anyway.
+            try db.alter(table: "healthObservations") { table in
+                table.add(column: "subtype", .text)
+            }
+        }
         return migrator
     }
 }

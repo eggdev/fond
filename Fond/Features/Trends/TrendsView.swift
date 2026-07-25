@@ -506,7 +506,9 @@ struct TrendsView: View {
         case .basalEnergy: "Resting energy"
         case .activeEnergy: "Active energy"
         case .workout: "Workout"
+        case .workoutEnergy: "Workout energy"
         case .sleep: "Sleep"
+        case .stepCount: "Steps"
         }
     }
 

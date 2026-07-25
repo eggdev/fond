@@ -28,7 +28,7 @@ final class RecipeMigrationTests: XCTestCase {
             "updatedAt", "attemptCount", "nextAttemptAt", "lastErrorCode", "status",
             "leaseToken", "leaseExpiresAt", "resultPayload", "responseFingerprint"
         ]).isSubset(of: Set(evidence.2)))
-        XCTAssertEqual(evidence.3, 8)
+        XCTAssertEqual(evidence.3, 9)
     }
 
     func testRecipeItemForeignKeyCascadesAndNutritionChecksRejectNegativeValues() throws {

@@ -414,6 +414,217 @@ final class HealthAggregatorTests: XCTestCase {
         XCTAssertEqual(daily.first { $0.localDay == "2026-03-08" }?.sleepSeconds, 23 * 3_600)
         XCTAssertEqual(daily.first { $0.localDay == "2026-11-01" }?.sleepSeconds, 25 * 3_600)
     }
+
+    // MARK: - Steps
+
+    func testStepCountAndWorkoutEnergyDeclareCanonicalUnits() {
+        XCTAssertEqual(HealthMetric.stepCount.canonicalUnit, "count")
+        XCTAssertEqual(HealthMetric.workoutEnergy.canonicalUnit, "kcal")
+    }
+
+    func testHealthKitStepQuantitiesConvertToACount() throws {
+        let steps = HKQuantity(unit: .count(), doubleValue: 8_412)
+
+        XCTAssertEqual(try HealthKitClient.canonicalValue(for: steps, metric: .stepCount), 8_412, accuracy: 0.0001)
+    }
+
+    /// Health delivers steps as many small samples across a day. The card shows
+    /// one number, so the aggregate has to be their sum.
+    func testDailyStepsSumEveryIntervalInTheDay() {
+        let base = Date(timeIntervalSince1970: 1_700_000_000)
+        let observations = (0..<6).map { index in
+            HealthObservation(
+                id: UUID(), metric: .stepCount,
+                startAt: base.addingTimeInterval(Double(index) * 3_600),
+                endAt: base.addingTimeInterval(Double(index) * 3_600 + 3_600),
+                value: 1_000, canonicalUnit: "count",
+                sourceBundle: HealthSource.appleHealthBundleIdentifier, localDay: "2026-07-24"
+            )
+        }
+
+        let daily = HealthAggregator().dailyAggregates(from: observations)
+
+        XCTAssertEqual(daily.first { $0.localDay == "2026-07-24" }?.stepCount, 6_000)
+    }
+
+    func testDaysWithoutStepDataReportNoStepCount() {
+        let observations = [
+            HealthObservation(
+                id: UUID(), metric: .bodyMass,
+                startAt: Date(timeIntervalSince1970: 1_700_000_000),
+                endAt: Date(timeIntervalSince1970: 1_700_000_000),
+                value: 81.5, canonicalUnit: "kg",
+                sourceBundle: HealthSource.appleHealthBundleIdentifier, localDay: "2026-07-24"
+            )
+        ]
+
+        let daily = HealthAggregator().dailyAggregates(from: observations)
+
+        XCTAssertNil(daily.first?.stepCount, "A day with no step samples must read as absent, not zero.")
+    }
+
+    // MARK: - Recorded workouts
+
+    private func workoutPair(
+        start: TimeInterval,
+        durationSeconds: Double,
+        activity: String?,
+        energy: Double?,
+        localDay: String = "2026-07-24"
+    ) -> [HealthObservation] {
+        let startAt = Date(timeIntervalSince1970: start)
+        let endAt = startAt.addingTimeInterval(durationSeconds)
+        var observations = [
+            HealthObservation(
+                id: UUID(), metric: .workout, startAt: startAt, endAt: endAt,
+                value: durationSeconds, canonicalUnit: "s",
+                sourceBundle: HealthSource.appleHealthBundleIdentifier,
+                localDay: localDay, subtype: activity
+            )
+        ]
+        if let energy {
+            observations.append(HealthObservation(
+                id: UUID(), metric: .workoutEnergy, startAt: startAt, endAt: endAt,
+                value: energy, canonicalUnit: "kcal",
+                sourceBundle: HealthSource.appleHealthBundleIdentifier,
+                localDay: localDay, subtype: activity
+            ))
+        }
+        return observations
+    }
+
+    func testWorkoutEnergyPairsWithTheDurationSharingItsInterval() {
+        let observations = workoutPair(
+            start: 1_700_000_000, durationSeconds: 2_700, activity: "Strength training", energy: 415
+        )
+
+        let workouts = HealthAggregator().recordedWorkouts(from: observations)
+
+        XCTAssertEqual(workouts.count, 1)
+        XCTAssertEqual(workouts.first?.activityName, "Strength training")
+        XCTAssertEqual(workouts.first?.durationSeconds, 2_700)
+        XCTAssertEqual(workouts.first?.energyKilocalories, 415)
+    }
+
+    /// The card must be able to say "no burn recorded" rather than "burned zero".
+    func testWorkoutWithoutEnergyKeepsANilBurnRatherThanZero() {
+        let observations = workoutPair(
+            start: 1_700_000_000, durationSeconds: 1_800, activity: "Yoga", energy: nil
+        )
+
+        let workouts = HealthAggregator().recordedWorkouts(from: observations)
+
+        XCTAssertEqual(workouts.count, 1, "A workout with no energy sample must still appear.")
+        XCTAssertNil(workouts.first?.energyKilocalories)
+        XCTAssertNotEqual(workouts.first?.energyKilocalories, 0)
+    }
+
+    /// Two sessions on one day must not swap or share their energy figures.
+    func testEnergyIsMatchedToTheCorrectSessionWhenADayHasSeveral() {
+        let morning = workoutPair(start: 1_700_000_000, durationSeconds: 2_700, activity: "Run", energy: 415)
+        let evening = workoutPair(start: 1_700_040_000, durationSeconds: 1_800, activity: "Yoga", energy: 96)
+
+        let workouts = HealthAggregator().recordedWorkouts(from: morning + evening)
+
+        XCTAssertEqual(workouts.map(\.activityName), ["Run", "Yoga"], "Workouts must be ordered by start time.")
+        XCTAssertEqual(workouts.map(\.energyKilocalories), [415, 96])
+        XCTAssertEqual(workouts.map(\.durationSeconds), [2_700, 1_800])
+    }
+
+    func testAWorkoutWithNoActivityTypeStillResolves() {
+        let observations = workoutPair(
+            start: 1_700_000_000, durationSeconds: 900, activity: nil, energy: 60
+        )
+
+        let workouts = HealthAggregator().recordedWorkouts(from: observations)
+
+        XCTAssertEqual(workouts.count, 1)
+        XCTAssertNil(workouts.first?.activityName)
+        XCTAssertEqual(workouts.first?.energyKilocalories, 60)
+    }
+
+    func testNonWorkoutObservationsAreIgnoredWhenBuildingSessions() {
+        let observations = workoutPair(
+            start: 1_700_000_000, durationSeconds: 2_700, activity: "Run", energy: 415
+        ) + [
+            HealthObservation(
+                id: UUID(), metric: .stepCount,
+                startAt: Date(timeIntervalSince1970: 1_700_000_000),
+                endAt: Date(timeIntervalSince1970: 1_700_003_600),
+                value: 4_000, canonicalUnit: "count",
+                sourceBundle: HealthSource.appleHealthBundleIdentifier, localDay: "2026-07-24"
+            )
+        ]
+
+        XCTAssertEqual(HealthAggregator().recordedWorkouts(from: observations).count, 1)
+    }
+
+    /// Workout duration continues to feed the daily aggregate. Adding the energy
+    /// metric must not change what `workoutSeconds` reports.
+    func testWorkoutEnergyDoesNotLeakIntoDailyWorkoutSeconds() {
+        let observations = workoutPair(
+            start: 1_700_000_000, durationSeconds: 2_700, activity: "Run", energy: 415
+        )
+
+        let daily = HealthAggregator().dailyAggregates(from: observations)
+
+        XCTAssertEqual(daily.first?.workoutSeconds, 2_700)
+    }
+
+    // MARK: - Sync surface
+
+    /// `workoutEnergy` comes out of workout samples. Querying it independently
+    /// over active energy would double-count every workout.
+    func testWorkoutEnergyIsNotSyncedIndependently() {
+        XCTAssertFalse(HealthMetric.independentlySynced.contains(.workoutEnergy))
+        XCTAssertTrue(HealthMetric.independentlySynced.contains(.workout))
+        XCTAssertTrue(HealthMetric.independentlySynced.contains(.stepCount))
+        XCTAssertEqual(HealthMetric.independentlySynced.count, HealthMetric.allCases.count - 1)
+    }
+
+    func testEveryIndependentlySyncedMetricResolvesAHealthKitType() throws {
+        for metric in HealthMetric.independentlySynced {
+            XCTAssertNoThrow(
+                try HealthKitClient.sampleType(for: metric),
+                "\(metric.rawValue) has no HealthKit sample type and would never sync."
+            )
+        }
+    }
+
+    func testStepCountMapsToTheStepCountQuantityType() throws {
+        XCTAssertEqual(
+            try HealthKitClient.sampleType(for: .stepCount),
+            HKObjectType.quantityType(forIdentifier: .stepCount)
+        )
+    }
+
+    // MARK: - Activity names
+
+    func testCommonActivityTypesGetReadableNames() {
+        XCTAssertEqual(HKWorkoutActivityType.running.fondDisplayName, "Run")
+        XCTAssertEqual(HKWorkoutActivityType.traditionalStrengthTraining.fondDisplayName, "Strength training")
+        XCTAssertEqual(HKWorkoutActivityType.highIntensityIntervalTraining.fondDisplayName, "HIIT")
+        XCTAssertEqual(HKWorkoutActivityType.yoga.fondDisplayName, "Yoga")
+    }
+
+    /// An unmapped activity falls back to a readable word, never a raw code.
+    func testUnmappedActivityTypesFallBackToAGenericName() {
+        XCTAssertEqual(HKWorkoutActivityType.fishing.fondDisplayName, "Workout")
+        XCTAssertEqual(HKWorkoutActivityType.curling.fondDisplayName, "Workout")
+    }
+
+    func testNoActivityNameIsEmptyOrNumeric() {
+        let types: [HKWorkoutActivityType] = [
+            .running, .walking, .cycling, .swimming, .yoga, .boxing,
+            .traditionalStrengthTraining, .other, .fishing
+        ]
+
+        for type in types {
+            let name = type.fondDisplayName
+            XCTAssertFalse(name.isEmpty)
+            XCTAssertNil(Int(name), "\(name) reads as a raw code rather than a name.")
+        }
+    }
 }
 
 private func energyObservation(

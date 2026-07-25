@@ -23,7 +23,7 @@ actor HealthKitClient: HealthDataClient {
         }
         do {
             var readTypes = Set<HKObjectType>()
-            for metric in HealthMetric.allCases {
+            for metric in HealthMetric.independentlySynced {
                 if let type = try? Self.sampleType(for: metric) {
                     readTypes.insert(type)
                 }
@@ -96,7 +96,10 @@ actor HealthKitClient: HealthDataClient {
                     }
                     do {
                         let observation = try samples?.first.flatMap {
-                            try Self.observation(from: $0, metric: metric, calendar: calendar)
+                            // A workout yields its energy row too; this path wants
+                            // the observation for the metric that was asked for.
+                            try Self.observations(from: $0, metric: metric, calendar: calendar)
+                                .first { $0.metric == metric }
                         }
                         continuation.resume(returning: observation)
                     } catch {
@@ -160,7 +163,7 @@ actor HealthKitClient: HealthDataClient {
         }
         guard observerQueries.isEmpty else { return }
 
-        for metric in HealthMetric.allCases {
+        for metric in HealthMetric.independentlySynced {
             guard let type = try? Self.sampleType(for: metric) else { continue }
             let query = HKObserverQuery(sampleType: type, predicate: nil) { _, completion, error in
                 defer { completion() }
@@ -185,8 +188,10 @@ actor HealthKitClient: HealthDataClient {
             quantity.doubleValue(for: .count())
         case .height:
             quantity.doubleValue(for: .meter())
-        case .basalEnergy, .activeEnergy:
+        case .basalEnergy, .activeEnergy, .workoutEnergy:
             quantity.doubleValue(for: .kilocalorie())
+        case .stepCount:
+            quantity.doubleValue(for: .count())
         case .workout, .sleep:
             throw HealthDataError.unsupportedSample(metric)
         }
@@ -215,8 +220,8 @@ actor HealthKitClient: HealthDataClient {
                     return
                 }
                 do {
-                    let added = try (samples ?? []).compactMap {
-                        try Self.observation(from: $0, metric: metric, calendar: calendar)
+                    let added = try (samples ?? []).flatMap {
+                        try Self.observations(from: $0, metric: metric, calendar: calendar)
                     }
                     continuation.resume(returning: (
                         added: added,
@@ -231,15 +236,23 @@ actor HealthKitClient: HealthDataClient {
         }
     }
 
-    private nonisolated static func observation(
+    /// Converts one HealthKit sample into the observations it carries.
+    ///
+    /// Most samples produce exactly one. A workout produces two — its duration
+    /// and, when Health reports one, its energy burn — because an observation
+    /// holds a single scalar. Both share the sample's interval, which is how the
+    /// aggregator pairs them back together.
+    private nonisolated static func observations(
         from sample: HKSample,
         metric: HealthMetric,
         calendar: Calendar
-    ) throws -> HealthObservation? {
+    ) throws -> [HealthObservation] {
         let value: Double
+        var subtype: String?
+
         switch metric {
         case .bodyMass, .bodyFatPercentage, .bodyMassIndex, .leanBodyMass,
-             .height, .basalEnergy, .activeEnergy:
+             .height, .basalEnergy, .activeEnergy, .workoutEnergy, .stepCount:
             guard let quantitySample = sample as? HKQuantitySample else {
                 throw HealthDataError.unsupportedSample(metric)
             }
@@ -249,17 +262,18 @@ actor HealthKitClient: HealthDataClient {
                 throw HealthDataError.unsupportedSample(metric)
             }
             value = workout.duration
+            subtype = workout.workoutActivityType.fondDisplayName
         case .sleep:
             guard let category = sample as? HKCategorySample else {
                 throw HealthDataError.unsupportedSample(metric)
             }
             guard [1, 3, 4, 5].contains(category.value) else {
-                return nil
+                return []
             }
             value = category.endDate.timeIntervalSince(category.startDate)
         }
 
-        return HealthObservation(
+        let primary = HealthObservation(
             id: sample.uuid,
             metric: metric,
             startAt: sample.startDate,
@@ -268,8 +282,40 @@ actor HealthKitClient: HealthDataClient {
             canonicalUnit: metric.canonicalUnit,
             sourceBundle: sample.sourceRevision.source.bundleIdentifier,
             sourceDevice: sourceDeviceIdentifier(for: sample),
-            localDay: localDay(for: sample.startDate, calendar: calendar)
+            localDay: localDay(for: sample.startDate, calendar: calendar),
+            subtype: subtype
         )
+
+        guard metric == .workout, let workout = sample as? HKWorkout,
+              let burned = workoutEnergyKilocalories(of: workout) else {
+            return [primary]
+        }
+
+        return [primary, HealthObservation(
+            id: HealthObservation.derivedIdentifier(from: sample.uuid, metric: .workoutEnergy),
+            metric: .workoutEnergy,
+            startAt: sample.startDate,
+            endAt: sample.endDate,
+            value: burned,
+            canonicalUnit: HealthMetric.workoutEnergy.canonicalUnit,
+            sourceBundle: sample.sourceRevision.source.bundleIdentifier,
+            sourceDevice: sourceDeviceIdentifier(for: sample),
+            localDay: localDay(for: sample.startDate, calendar: calendar),
+            subtype: subtype
+        )]
+    }
+
+    /// Total active energy for a workout, or nil when Health did not record one.
+    ///
+    /// Returning nil rather than zero matters: the Today card distinguishes a
+    /// session with no reported burn from a session that burned nothing.
+    private nonisolated static func workoutEnergyKilocalories(of workout: HKWorkout) -> Double? {
+        guard let type = HKQuantityType.quantityType(forIdentifier: .activeEnergyBurned),
+              let statistics = workout.statistics(for: type),
+              let quantity = statistics.sumQuantity() else {
+            return nil
+        }
+        return quantity.doubleValue(for: .kilocalorie())
     }
 
     private nonisolated static func sourceDeviceIdentifier(for sample: HKSample) -> String {
@@ -310,10 +356,12 @@ actor HealthKitClient: HealthDataClient {
             type = HKObjectType.quantityType(forIdentifier: .basalEnergyBurned)
         case .activeEnergy:
             type = HKObjectType.quantityType(forIdentifier: .activeEnergyBurned)
-        case .workout:
+        case .workout, .workoutEnergy:
             type = HKObjectType.workoutType()
         case .sleep:
             type = HKObjectType.categoryType(forIdentifier: .sleepAnalysis)
+        case .stepCount:
+            type = HKObjectType.quantityType(forIdentifier: .stepCount)
         }
         guard let type else {
             throw HealthDataError.metricUnavailable(metric)

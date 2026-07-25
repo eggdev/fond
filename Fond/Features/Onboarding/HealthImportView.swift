@@ -87,7 +87,9 @@ private extension HealthMetric {
         case .basalEnergy: "Resting energy"
         case .activeEnergy: "Active energy"
         case .workout: "Workouts"
+        case .workoutEnergy: "Workout energy"
         case .sleep: "Sleep"
+        case .stepCount: "Steps"
         }
     }
 }

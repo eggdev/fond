@@ -11,6 +11,7 @@ struct DailyHealthAggregate: Equatable, Sendable {
     let bodyMassIndex: Double?
     let leanBodyMassKilograms: Double?
     let heightMeters: Double?
+    let stepCount: Double?
     init(
         localDay: String,
         activeEnergyKilocalories: Double?,
@@ -21,7 +22,8 @@ struct DailyHealthAggregate: Equatable, Sendable {
         bodyFatRatio: Double?,
         heightMeters: Double?,
         bodyMassIndex: Double? = nil,
-        leanBodyMassKilograms: Double? = nil
+        leanBodyMassKilograms: Double? = nil,
+        stepCount: Double? = nil
     ) {
         self.localDay = localDay
         self.activeEnergyKilocalories = activeEnergyKilocalories
@@ -33,7 +35,25 @@ struct DailyHealthAggregate: Equatable, Sendable {
         self.heightMeters = heightMeters
         self.bodyMassIndex = bodyMassIndex
         self.leanBodyMassKilograms = leanBodyMassKilograms
+        self.stepCount = stepCount
     }
+}
+
+/// One session read back from Apple Health, with its energy paired in.
+///
+/// Duration and energy arrive as two observations because `HealthObservation`
+/// carries a single scalar. `energyKilocalories` stays optional so the card can
+/// tell "Health did not report a burn" from "burned nothing" — showing zero for
+/// a missing figure would be a quiet lie about the session.
+struct RecordedWorkout: Identifiable, Equatable, Sendable {
+    let id: UUID
+    let activityName: String?
+    let startAt: Date
+    let endAt: Date
+    let durationSeconds: Double
+    let energyKilocalories: Double?
+
+    var localDay: String
 }
 
 struct HealthBaseline: Equatable, Sendable {
@@ -77,10 +97,49 @@ struct HealthAggregator: Sendable {
                     leanBodyMassKilograms: latestValue(
                         metric: .leanBodyMass,
                         observations: dayObservations
-                    )
+                    ),
+                    stepCount: reconciledSum(metric: .stepCount, observations: dayObservations)
                 )
             }
             .sorted { $0.localDay < $1.localDay }
+    }
+
+    /// Pairs each recorded workout's duration with the energy observation that
+    /// shares its interval.
+    ///
+    /// Matching on the interval rather than on an identifier is what the data
+    /// supports: the two observations are written from one `HKWorkout` and carry
+    /// its exact start and end. A duration with no matching energy still yields a
+    /// workout, with `energyKilocalories` left nil.
+    func recordedWorkouts(from observations: [HealthObservation]) -> [RecordedWorkout] {
+        let energyByInterval = Dictionary(
+            observations
+                .filter { $0.metric == .workoutEnergy }
+                .map { (Interval(startAt: $0.startAt, endAt: $0.endAt), $0.value) },
+            uniquingKeysWith: (+)
+        )
+
+        return observations
+            .filter { $0.metric == .workout }
+            .sorted { $0.startAt < $1.startAt }
+            .map { workout in
+                RecordedWorkout(
+                    id: workout.id,
+                    activityName: workout.subtype,
+                    startAt: workout.startAt,
+                    endAt: workout.endAt,
+                    durationSeconds: workout.value,
+                    energyKilocalories: energyByInterval[
+                        Interval(startAt: workout.startAt, endAt: workout.endAt)
+                    ],
+                    localDay: workout.localDay
+                )
+            }
+    }
+
+    private struct Interval: Hashable {
+        let startAt: Date
+        let endAt: Date
     }
 
     func baseline(

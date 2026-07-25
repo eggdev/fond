@@ -168,6 +168,7 @@ private struct HealthObservationRecord: Codable, FetchableRecord, PersistableRec
     let sourceDevice: String
     let localDay: String
     let evidenceKind: String
+    let subtype: String?
 
     init(observation: HealthObservation) {
         id = observation.id.uuidString
@@ -180,6 +181,7 @@ private struct HealthObservationRecord: Codable, FetchableRecord, PersistableRec
         sourceDevice = observation.sourceDevice
         localDay = observation.localDay
         evidenceKind = observation.evidenceKind.rawValue
+        subtype = observation.subtype
     }
 
     func domainObservation() throws -> HealthObservation {
@@ -200,7 +202,8 @@ private struct HealthObservationRecord: Codable, FetchableRecord, PersistableRec
             sourceBundle: sourceBundle,
             sourceDevice: sourceDevice.isEmpty ? nil : sourceDevice,
             localDay: localDay,
-            evidenceKind: evidenceKind
+            evidenceKind: evidenceKind,
+            subtype: subtype
         )
     }
 }

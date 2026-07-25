@@ -99,7 +99,7 @@ actor HealthSyncService {
             preconditionFailure("Gregorian calendar must support a 56-day subtraction")
         }
         var statuses: [HealthMetric: HealthMetricStatus] = [:]
-        for metric in HealthMetric.allCases {
+        for metric in HealthMetric.independentlySynced {
             let anchor = try store.anchor(for: metric)
             let querySince = since ?? (anchor == nil ? historyStart : nil)
             let batch: HealthChangeBatch
