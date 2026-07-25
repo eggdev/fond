@@ -1,23 +1,53 @@
 import SwiftUI
 
-struct PrimaryActionButtonStyle: ButtonStyle {
+/// The two button treatments in the design: a brass pill for the primary action
+/// and an outlined pill for the secondary one beside it.
+struct FondButtonStyle: ButtonStyle {
+    enum Emphasis {
+        /// Brass fill, ink label. One per screen region.
+        case primary
+        /// Outlined, secondary label.
+        case outlined
+    }
+
+    var emphasis: Emphasis = .primary
     @Environment(\.isEnabled) private var isEnabled
 
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .font(.headline)
-            .foregroundStyle(isEnabled ? AppPalette.paper : AppPalette.secondaryInk)
-            .frame(maxWidth: .infinity, minHeight: 54)
-            .padding(.horizontal, 20)
-            .background(isEnabled
-                ? AppPalette.ink.opacity(configuration.isPressed ? 0.78 : 1)
-                : AppPalette.paper)
+            .fondType(FondTypography.actionLabel())
+            .foregroundStyle(foreground)
+            .frame(maxWidth: .infinity)
+            .frame(minHeight: FondMetrics.minimumTapTarget + 6)
+            .padding(.horizontal, FondMetrics.Space.step24)
+            .background(background(isPressed: configuration.isPressed))
+            .clipShape(Capsule())
             .overlay {
-                RoundedRectangle(cornerRadius: FondTheme.Radius.control, style: .continuous)
-                    .stroke(isEnabled ? Color.clear : AppPalette.rule, lineWidth: 1)
+                Capsule().stroke(borderColor, lineWidth: 1)
             }
-            .clipShape(RoundedRectangle(cornerRadius: FondTheme.Radius.control, style: .continuous))
-            .contentShape(Rectangle())
+            .contentShape(Capsule())
+            .opacity(isEnabled ? 1 : 0.55)
+    }
+
+    private var foreground: Color {
+        switch emphasis {
+        case .primary: FondColor.canvas
+        case .outlined: FondColor.textBodyWarm
+        }
+    }
+
+    private func background(isPressed: Bool) -> Color {
+        switch emphasis {
+        case .primary: isPressed ? FondColor.brassHover : FondColor.brass
+        case .outlined: isPressed ? FondColor.hairline : .clear
+        }
+    }
+
+    private var borderColor: Color {
+        switch emphasis {
+        case .primary: .clear
+        case .outlined: FondColor.borderStrong
+        }
     }
 }
 
@@ -40,12 +70,16 @@ struct PrimaryActionButton: View {
                 Text(title)
             }
         }
-        .buttonStyle(PrimaryActionButtonStyle())
+        .buttonStyle(FondButtonStyle(emphasis: .primary))
     }
 }
 
 extension View {
     func primaryActionStyle() -> some View {
-        buttonStyle(PrimaryActionButtonStyle())
+        buttonStyle(FondButtonStyle(emphasis: .primary))
+    }
+
+    func outlinedActionStyle() -> some View {
+        buttonStyle(FondButtonStyle(emphasis: .outlined))
     }
 }

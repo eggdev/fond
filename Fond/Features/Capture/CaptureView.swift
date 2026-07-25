@@ -2,15 +2,6 @@ import PhotosUI
 import SwiftUI
 import UIKit
 
-enum MealOccasion: String, CaseIterable, Identifiable, Sendable {
-    case breakfast = "Breakfast"
-    case lunch = "Lunch"
-    case dinner = "Dinner"
-    case snack = "Snack"
-
-    var id: Self { self }
-}
-
 struct MealCaptureContext: Equatable, Sendable {
     var occasion: MealOccasion?
     var details: String
