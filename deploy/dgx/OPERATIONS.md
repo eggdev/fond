@@ -101,7 +101,7 @@ compose_security_contract=valid
 gateway_image_contract=valid
 deterministic_deployment_contracts=passed
 uses_test_doubles=true
-release_eligible=false
+deployment_contracts_release_eligible=false
 ```
 
 If any deterministic contract fails, stop and recopy the repository version. `model_download_contract=valid` specifically proves that the embedded Python downloader is delivered to the container over interactive stdin and that the SHA-256 verifier rejects synthetic snapshot files. These checks use command doubles and are not release acceptance. Do not hand-edit away digest, host-loopback, non-root, read-only, or healthcheck assertions. Both containers deliberately use host networking so they can share loopback; binding both application listeners to `127.0.0.1` is the isolation control.
@@ -476,7 +476,7 @@ ss -lnt | awk '$4 ~ /:8787$/ || $4 ~ /:8000$/ {print}'
 ./spike-runtime.sh
 ```
 
-Expected: the deterministic contract script reports `uses_test_doubles=true` and `release_eligible=false`; both services are healthy; both listeners remain host-loopback-only; and the direct model probe reports `vllm_model_compatibility=passed` plus `release_eligible=false`. Then run the Mac-hosted physical gate in step 10. Only `private_inference_release_acceptance=passed` is release acceptance. If any check fails, roll back; do not leave a partially updated stack.
+Expected: the deterministic contract script reports `uses_test_doubles=true` and `deployment_contracts_release_eligible=false`; both services are healthy; both listeners remain host-loopback-only; and the direct model probe reports `vllm_model_compatibility=passed` plus `release_eligible=false`. Then run the Mac-hosted physical gate in step 10. Only `private_inference_release_acceptance=passed` is release acceptance. If any check fails, roll back; do not leave a partially updated stack.
 
 Rollback to the last saved source and both runtime images:
 
