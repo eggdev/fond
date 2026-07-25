@@ -17,15 +17,21 @@ private actor FakeAttester: AppAttesting {
     private(set) var assertionKeyIds: [String] = []
     private(set) var assertionHashes: [Data] = []
     private let assertionError: Error?
+    /// Keys whose Secure Enclave counterpart no longer exists. Reinstalling the
+    /// app does exactly this: the key id survives in the keychain while the key
+    /// itself is destroyed, so signing fails on the device.
+    private let assertionFailingKeyIds: Set<String>
 
     init(
         isSupported: Bool = true,
         generatedKeys: [String] = [Data(repeating: 0x42, count: 32).base64EncodedString()],
-        assertionError: Error? = nil
+        assertionError: Error? = nil,
+        assertionFailingKeyIds: Set<String> = []
     ) {
         self.isSupported = isSupported
         self.generatedKeys = generatedKeys
         self.assertionError = assertionError
+        self.assertionFailingKeyIds = assertionFailingKeyIds
     }
 
     func generateKey() async throws -> String {
@@ -48,6 +54,9 @@ private actor FakeAttester: AppAttesting {
     func generateAssertion(_ keyId: String, clientDataHash: Data) async throws -> Data {
         if let assertionError {
             throw assertionError
+        }
+        if assertionFailingKeyIds.contains(keyId) {
+            throw AppAttestClientError.assertionFailed
         }
         assertionKeyIds.append(keyId)
         assertionHashes.append(clientDataHash)
@@ -560,6 +569,68 @@ final class AppAttestClientTests: XCTestCase {
         let generatedCount = await attester.snapshot().generatedCount
         XCTAssertEqual(resetCount, 1)
         XCTAssertEqual(generatedCount, 1)
+    }
+
+    /// Reinstalling the app destroys the Secure Enclave key while the key id
+    /// survives in the keychain, so signing fails on the device and no request
+    /// is ever sent. That used to be terminal: the 401 recovery could not fire
+    /// because there was no response to inspect, and every captured meal sat in
+    /// manual retry for good.
+    func testALocalAssertionFailureReattestsInsteadOfFailingForever() async throws {
+        let attester = FakeAttester(
+            generatedKeys: [secondKeyId],
+            assertionFailingKeyIds: [firstKeyId]
+        )
+        let keyStore = FakeKeyStore(keyId: firstKeyId)
+        let transport = FakeTransport([
+            .response(status: 200, json: challengeJSON("doomed-assertion")),
+            .response(status: 200, json: challengeJSON("new-attestation")),
+            .response(status: 204, json: ""),
+            .response(status: 200, json: challengeJSON("new-assertion")),
+            .response(status: 200, json: "{\"schemaVersion\":1}"),
+        ])
+        let client = makeClient(attester: attester, keyStore: keyStore, transport: transport)
+
+        let (data, response) = try await client.sendAuthorizedRequest(
+            body: analyzeBody(),
+            path: "/v1/analyze"
+        )
+
+        XCTAssertEqual(response.statusCode, 200)
+        XCTAssertEqual(String(decoding: data, as: UTF8.self), "{\"schemaVersion\":1}")
+        let keyState = await keyStore.snapshot()
+        XCTAssertEqual(keyState.deleteCount, 1, "The unusable key id must be discarded")
+        XCTAssertEqual(keyState.keyId, secondKeyId)
+        let requestPaths = await transport.recordedRequests().map { $0.url?.path }
+        XCTAssertEqual(requestPaths, [
+            "/v1/attest/challenge",
+            "/v1/attest/challenge", "/v1/attest",
+            "/v1/attest/challenge", "/v1/analyze",
+        ], "The doomed attempt must not reach /v1/analyze")
+    }
+
+    func testARepeatedLocalAssertionFailureGivesUpRatherThanLooping() async throws {
+        let attester = FakeAttester(
+            generatedKeys: [secondKeyId],
+            assertionFailingKeyIds: [firstKeyId, secondKeyId]
+        )
+        let keyStore = FakeKeyStore(keyId: firstKeyId)
+        let transport = FakeTransport([
+            .response(status: 200, json: challengeJSON("doomed-assertion")),
+            .response(status: 200, json: challengeJSON("new-attestation")),
+            .response(status: 204, json: ""),
+            .response(status: 200, json: challengeJSON("also-doomed")),
+        ])
+        let client = makeClient(attester: attester, keyStore: keyStore, transport: transport)
+
+        do {
+            _ = try await client.sendAuthorizedRequest(body: analyzeBody(), path: "/v1/analyze")
+            XCTFail("A key that cannot sign twice should surface, not retry forever")
+        } catch let error as AppAttestClientError {
+            XCTAssertEqual(error, .assertionFailed)
+        }
+        let resetCount = await keyStore.snapshot().deleteCount
+        XCTAssertEqual(resetCount, 1)
     }
 
     func testUnsupportedServiceFailsClosedWithoutNetworkTraffic() async throws {

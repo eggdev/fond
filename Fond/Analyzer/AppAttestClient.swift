@@ -453,47 +453,58 @@ actor AppAttestClient {
         body: AppAttestAnalyzeBody,
         path: String
     ) async throws -> (Data, HTTPURLResponse) {
-        await acquireSendSlot()
-        defer { releaseSendSlot() }
-
-        for attempt in 0...1 {
-            let request = try await authorizedRequest(body: body, path: path)
-            let result = try await send(request)
-            if result.1.statusCode == 401, isKeyInvalid(result.0) {
-                guard attempt == 0 else {
-                    throw AppAttestClientError.keyInvalid
-                }
-                do {
-                    try await keyStore.deleteKeyId()
-                } catch {
-                    throw AppAttestClientError.keyStoreFailed
-                }
-                continue
-            }
-            return result
-        }
-        throw AppAttestClientError.keyInvalid
+        try await sendAuthorizing { try await self.authorizedRequest(body: body, path: path) }
     }
 
     func sendAuthorizedBarcodeRequest(
         body: AppAttestBarcodeBody,
         path: String
     ) async throws -> (Data, HTTPURLResponse) {
+        try await sendAuthorizing { try await self.authorizedBarcodeRequest(body: body, path: path) }
+    }
+
+    func sendAuthorizedFoodSearchRequest(
+        body: AppAttestFoodSearchBody,
+        path: String
+    ) async throws -> (Data, HTTPURLResponse) {
+        try await sendAuthorizing { try await self.authorizedFoodSearchRequest(body: body, path: path) }
+    }
+
+    /// Sends an App Attest authorized request, re-attesting once if the stored
+    /// key turns out to be unusable.
+    ///
+    /// There are two ways a key dies and both have to be survivable:
+    ///
+    /// - The server rejects it (401 `key_invalid`), which happens when the
+    ///   gateway's installation record is gone.
+    /// - Signing fails on the device, which happens when the app is
+    ///   reinstalled: the Secure Enclave key is destroyed while the key id in
+    ///   the keychain survives it.
+    ///
+    /// The second case used to be terminal. No request was ever sent, so the
+    /// 401 path could not fire, and every caller retried the same doomed
+    /// signature forever — a captured meal would sit in manual-retry for good.
+    private func sendAuthorizing(
+        _ build: () async throws -> URLRequest
+    ) async throws -> (Data, HTTPURLResponse) {
         await acquireSendSlot()
         defer { releaseSendSlot() }
 
         for attempt in 0...1 {
-            let request = try await authorizedBarcodeRequest(body: body, path: path)
+            let request: URLRequest
+            do {
+                request = try await build()
+            } catch AppAttestClientError.assertionFailed where attempt == 0 {
+                try await discardKeyId()
+                continue
+            }
+
             let result = try await send(request)
             if result.1.statusCode == 401, isKeyInvalid(result.0) {
                 guard attempt == 0 else {
                     throw AppAttestClientError.keyInvalid
                 }
-                do {
-                    try await keyStore.deleteKeyId()
-                } catch {
-                    throw AppAttestClientError.keyStoreFailed
-                }
+                try await discardKeyId()
                 continue
             }
             return result
@@ -501,30 +512,12 @@ actor AppAttestClient {
         throw AppAttestClientError.keyInvalid
     }
 
-    func sendAuthorizedFoodSearchRequest(
-        body: AppAttestFoodSearchBody,
-        path: String
-    ) async throws -> (Data, HTTPURLResponse) {
-        await acquireSendSlot()
-        defer { releaseSendSlot() }
-
-        for attempt in 0...1 {
-            let request = try await authorizedFoodSearchRequest(body: body, path: path)
-            let result = try await send(request)
-            if result.1.statusCode == 401, isKeyInvalid(result.0) {
-                guard attempt == 0 else {
-                    throw AppAttestClientError.keyInvalid
-                }
-                do {
-                    try await keyStore.deleteKeyId()
-                } catch {
-                    throw AppAttestClientError.keyStoreFailed
-                }
-                continue
-            }
-            return result
+    private func discardKeyId() async throws {
+        do {
+            try await keyStore.deleteKeyId()
+        } catch {
+            throw AppAttestClientError.keyStoreFailed
         }
-        throw AppAttestClientError.keyInvalid
     }
 
     private func acquireSendSlot() async {
