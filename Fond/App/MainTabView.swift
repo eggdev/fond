@@ -3,18 +3,21 @@ import SwiftUI
 struct MainTabView: View {
     @Environment(\.scenePhase) private var scenePhase
 
-    @State private var selectedTab = Tab.today
+    @State private var selectedTab = TabSelection.today
     @State private var editorPresentation: EditorPresentation?
     @State private var capturePresentation: CapturePresentation?
-    @State private var showsSettings = false
+    @State private var undoableEntry: UndoableEntry?
     @State private var todayModel: TodayViewModel
     @State private var historyModel: HistoryViewModel
     @State private var trendsModel: TrendsViewModel
     @State private var settingsModel: SettingsViewModel
+    @State private var planModel: PlanViewModel
+    @State private var libraryModel: LibraryViewModel
 
     private let captureLifecycle: MealCaptureLifecycle
     private let captureCamera: any CaptureCameraProviding
     private let healthRefresh: HealthRefreshCoordinator
+    private let mealStore: MealStore
 
     init(
         dependencies: AppDependencies,
@@ -23,6 +26,7 @@ struct MainTabView: View {
     ) {
         let store = MealStore(database: dependencies.database)
         let settingsStore = SettingsStore(database: dependencies.database)
+        mealStore = store
         captureLifecycle = dependencies.mealCaptureLifecycle
         captureCamera = dependencies.captureCamera
         healthRefresh = dependencies.healthRefresh
@@ -42,73 +46,67 @@ struct MainTabView: View {
             healthDataAvailable: dependencies.healthDataAvailable,
             didReset: onReset
         ))
+        _planModel = State(initialValue: PlanViewModel(
+            settingsStore: SettingsStore(database: dependencies.database),
+            targetStore: TargetStore(database: dependencies.database),
+            healthStore: HealthStore(database: dependencies.database)
+        ))
+        _libraryModel = State(initialValue: LibraryViewModel(
+            recipeStore: RecipeStore(database: dependencies.database),
+            healthStore: HealthStore(database: dependencies.database),
+            settingsStore: SettingsStore(database: dependencies.database),
+            healthDataAvailable: dependencies.healthDataAvailable
+        ))
     }
 
     var body: some View {
         TabView(selection: $selectedTab) {
-            NavigationStack {
-                TodayView(
-                    model: todayModel,
-                    addMeal: { editorPresentation = EditorPresentation(meal: nil) },
-                    capturePhoto: {
-                        capturePresentation = CapturePresentation(
-                            model: captureLifecycle.makeAnalysisViewModel()
-                        )
-                    },
-                    editMeal: { editorPresentation = EditorPresentation(meal: $0) }
-                )
-                .toolbar {
-                    ToolbarItem(placement: .topBarTrailing) {
-                        Button {
-                            showsSettings = true
-                        } label: {
-                            Label("Settings", systemImage: "gearshape")
-                        }
-                        .accessibilityHint("Opens health, goal, privacy, export, and reset settings")
-                        .accessibilityIdentifier("open-settings")
-                    }
+            Tab("Today", systemImage: "sun.max", value: TabSelection.today) {
+                NavigationStack {
+                    TodayView(
+                        model: todayModel,
+                        addMeal: { editorPresentation = EditorPresentation(meal: nil) },
+                        capturePhoto: presentCapture,
+                        editMeal: { editorPresentation = EditorPresentation(meal: $0) }
+                    )
                 }
             }
-            .toolbarBackground(AppPalette.paper, for: .tabBar)
-            .toolbarBackground(.visible, for: .tabBar)
-            .tag(Tab.today)
-            .tabItem { Label("Today", systemImage: "sun.max") }
 
-            NavigationStack {
-                HistoryView(
-                    model: historyModel,
-                    editMeal: { editorPresentation = EditorPresentation(meal: $0) }
-                )
+            Tab("Trends", systemImage: "chart.xyaxis.line", value: TabSelection.trends) {
+                NavigationStack {
+                    TrendsView(
+                        model: trendsModel,
+                        refresh: {
+                            await healthRefresh.refresh()
+                            await trendsModel.load()
+                        }
+                    )
+                }
             }
-            .toolbarBackground(AppPalette.paper, for: .tabBar)
-            .toolbarBackground(.visible, for: .tabBar)
-            .tag(Tab.history)
-            .tabItem { Label("History", systemImage: "clock.arrow.circlepath") }
 
-            NavigationStack {
-                TrendsView(
-                    model: trendsModel,
-                    refresh: {
-                        await healthRefresh.refresh()
-                        await trendsModel.load()
-                    }
-                )
+            Tab("Plan", systemImage: "target", value: TabSelection.plan) {
+                NavigationStack {
+                    PlanView(model: planModel)
+                }
             }
-            .toolbarBackground(AppPalette.paper, for: .tabBar)
-            .toolbarBackground(.visible, for: .tabBar)
-            .tag(Tab.trends)
-            .tabItem { Label("Trends", systemImage: "chart.xyaxis.line") }
-        }
-        .tint(AppPalette.terracotta)
-        .sheet(isPresented: $showsSettings, onDismiss: {
-            Task {
-                await todayModel.refresh()
-                await trendsModel.load()
+
+            Tab("Library", systemImage: "books.vertical", value: TabSelection.library) {
+                NavigationStack {
+                    LibraryView(model: libraryModel, settings: settingsModel)
+                }
             }
-        }) {
-            SettingsView(model: settingsModel)
-                .presentationBackground(AppPalette.paper)
         }
+        .tint(FondColor.brass)
+        // The system supplies the accessory's material. Adding a background here
+        // would nest glass inside glass and read as a seam.
+        .tabViewBottomAccessory {
+            LogPill(balance: todayModel.calorieBalance) {
+                editorPresentation = EditorPresentation(meal: nil)
+            } longPressAction: {
+                presentCapture()
+            }
+        }
+        .overlay(alignment: .bottom) { undoLayer }
         .sheet(item: $editorPresentation) { presentation in
             NavigationStack {
                 ManualMealEditor(
@@ -117,26 +115,24 @@ struct MainTabView: View {
                         localDay: todayModel.localDay,
                         localDayAtSave: { LocalDay.identifier(for: $0) }
                     ),
-                    didSave: { _ in
-                        Task {
-                            await todayModel.refresh()
-                            await historyModel.refresh()
-                        }
+                    didSave: { meal in
+                        // Editing an existing entry is not an "undo me" moment;
+                        // only a fresh log offers to take itself back.
+                        if presentation.meal == nil { offerUndo(for: meal) }
+                        refreshAfterChange()
                     }
                 )
             }
-            .presentationBackground(AppPalette.paper)
+            .presentationBackground(FondColor.canvas)
         }
         .fullScreenCover(item: $capturePresentation) { presentation in
             NavigationStack {
                 CaptureView(
                     model: presentation.model,
                     captureCamera: captureCamera,
-                    didSave: { _ in
-                        Task {
-                            await todayModel.refresh()
-                            await historyModel.refresh()
-                        }
+                    didSave: { meal in
+                        offerUndo(for: meal)
+                        refreshAfterChange()
                     },
                     openManual: {
                         Task { @MainActor in
@@ -183,10 +179,64 @@ struct MainTabView: View {
         }
     }
 
-    private enum Tab: Hashable {
+    // MARK: - Undo
+
+    @ViewBuilder
+    private var undoLayer: some View {
+        if let undoableEntry {
+            UndoToast(
+                entry: undoableEntry,
+                onUndo: { undo(undoableEntry) },
+                onDismiss: { self.undoableEntry = nil }
+            )
+            .padding(.horizontal, FondMetrics.Space.gutter)
+            // Clears the accessory and the tab bar beneath it.
+            .padding(.bottom, 140)
+            .transition(.opacity)
+        }
+    }
+
+    private func offerUndo(for meal: Meal) {
+        withAnimation(FondMotion.state) {
+            undoableEntry = UndoableEntry(
+                id: meal.id,
+                name: meal.items.first?.name ?? "meal",
+                calories: meal.confirmedCalories
+            )
+        }
+    }
+
+    private func undo(_ entry: UndoableEntry) {
+        let store = mealStore
+        Task {
+            try? await Task.detached { try store.deleteMeal(id: entry.id) }.value
+            withAnimation(FondMotion.state) { undoableEntry = nil }
+            refreshAfterChange()
+        }
+    }
+
+    // MARK: - Helpers
+
+    private func presentCapture() {
+        capturePresentation = CapturePresentation(
+            model: captureLifecycle.makeAnalysisViewModel()
+        )
+    }
+
+    private func refreshAfterChange() {
+        Task {
+            await todayModel.refresh()
+            await historyModel.refresh()
+            await planModel.load()
+            await libraryModel.load()
+        }
+    }
+
+    private enum TabSelection: Hashable {
         case today
-        case history
         case trends
+        case plan
+        case library
     }
 
     private struct EditorPresentation: Identifiable {

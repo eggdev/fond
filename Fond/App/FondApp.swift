@@ -25,21 +25,27 @@ struct FondApp: App {
 
     var body: some Scene {
         WindowGroup {
-            if let router {
-                RootView(router: router, didReset: reloadAfterReset)
-            } else if didPurgeVerificationStorage {
-                ContentUnavailableView(
-                    "Verification data removed",
-                    systemImage: "checkmark.circle",
-                    description: Text("This acceptance run no longer has local meal data.")
-                )
-            } else {
-                ContentUnavailableView(
-                    "Fond couldn’t start",
-                    systemImage: "exclamationmark.triangle",
-                    description: Text(launchError ?? "Restart the app and try again.")
-                )
+            Group {
+                if let router {
+                    RootView(router: router, didReset: reloadAfterReset)
+                } else if didPurgeVerificationStorage {
+                    ContentUnavailableView(
+                        "Verification data removed",
+                        systemImage: "checkmark.circle",
+                        description: Text("This acceptance run no longer has local meal data.")
+                    )
+                } else {
+                    ContentUnavailableView(
+                        "Fond couldn’t start",
+                        systemImage: "exclamationmark.triangle",
+                        description: Text(launchError ?? "Restart the app and try again.")
+                    )
+                }
             }
+            // Fond is dark-only. The palette has no light variant, so following
+            // the system appearance would leave light-mode users reading dark
+            // ink on a dark canvas.
+            .preferredColorScheme(.dark)
         }
     }
     @MainActor

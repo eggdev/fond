@@ -33,6 +33,16 @@ enum LocalDay {
     }
 }
 
+/// How the day stands relative to its calorie target.
+enum CalorieBalance: Equatable, Sendable {
+    /// Still under target, with this much left.
+    case remaining(Double)
+    /// Past target by this much. Never framed as failure in copy.
+    case over(Double)
+    /// No usable target for the day yet.
+    case unknown
+}
+
 @MainActor
 @Observable
 final class TodayViewModel {
@@ -48,6 +58,18 @@ final class TodayViewModel {
 
     var caloriesRemaining: Double {
         max(0, (target?.targetKcal ?? 0) - confirmedCalories)
+    }
+
+    /// Where the day sits against its target.
+    ///
+    /// `caloriesRemaining` clamps at zero, which is right for a countdown but
+    /// loses the overshoot the log pill and hero both need to show. This keeps
+    /// the three states distinct — including "no target yet", which must not be
+    /// rendered as a full day's allowance.
+    var calorieBalance: CalorieBalance {
+        guard let targetKcal = target?.targetKcal, targetKcal > 0 else { return .unknown }
+        let difference = targetKcal - confirmedCalories
+        return difference >= 0 ? .remaining(difference) : .over(-difference)
     }
 
     var proteinProgress: ProteinProgressState {

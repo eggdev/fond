@@ -275,6 +275,92 @@ final class TodayViewModelTests: XCTestCase {
         )
     }
 
+    // MARK: - Calorie balance
+
+    /// `caloriesRemaining` clamps at zero, so the pill and hero read
+    /// `calorieBalance` instead. These pin the three states it distinguishes.
+    func testBalanceReportsWhatIsLeftBeforeTheTargetIsReached() async throws {
+        let database = try AppDatabase.inMemory()
+        let target = makeTarget(kilocalories: 2_500)
+        try TargetStore(database: database).save(target)
+        let today = TodayViewModel(mealStore: MealStore(database: database), localDay: target.localDay)
+        try await logMeal(in: database, on: target.localDay, calories: 1_340)
+
+        await today.refresh()
+
+        XCTAssertEqual(today.calorieBalance, .remaining(1_160))
+        XCTAssertEqual(LogPill(balance: today.calorieBalance, action: {}).label, "Log · 1,160 left")
+    }
+
+    func testBalanceReportsTheOvershootOnceTheTargetIsPassed() async throws {
+        let database = try AppDatabase.inMemory()
+        let target = makeTarget(kilocalories: 2_320)
+        try TargetStore(database: database).save(target)
+        let today = TodayViewModel(mealStore: MealStore(database: database), localDay: target.localDay)
+        try await logMeal(in: database, on: target.localDay, calories: 2_500)
+
+        await today.refresh()
+
+        XCTAssertEqual(today.calorieBalance, .over(180))
+        XCTAssertEqual(LogPill(balance: today.calorieBalance, action: {}).label, "Log · 180 over")
+        XCTAssertEqual(today.caloriesRemaining, 0, "The clamped countdown should still read zero.")
+    }
+
+    /// Exactly on target is not over. The boundary decides whether the hero
+    /// flips to coral, so it is worth pinning.
+    func testLandingExactlyOnTargetIsNotOverTarget() async throws {
+        let database = try AppDatabase.inMemory()
+        let target = makeTarget(kilocalories: 2_000)
+        try TargetStore(database: database).save(target)
+        let today = TodayViewModel(mealStore: MealStore(database: database), localDay: target.localDay)
+        try await logMeal(in: database, on: target.localDay, calories: 2_000)
+
+        await today.refresh()
+
+        XCTAssertEqual(today.calorieBalance, .remaining(0))
+    }
+
+    /// Before a target exists the pill must not imply a full day's allowance.
+    func testBalanceIsUnknownWithoutATarget() async throws {
+        let database = try AppDatabase.inMemory()
+        let today = TodayViewModel(mealStore: MealStore(database: database), localDay: "2026-07-24")
+
+        await today.refresh()
+
+        XCTAssertEqual(today.calorieBalance, .unknown)
+        XCTAssertEqual(LogPill(balance: today.calorieBalance, action: {}).label, "Log")
+    }
+
+    func testLoggingMovesTheBalanceAndThePillLabelTogether() async throws {
+        let database = try AppDatabase.inMemory()
+        let target = makeTarget(kilocalories: 2_000)
+        try TargetStore(database: database).save(target)
+        let today = TodayViewModel(mealStore: MealStore(database: database), localDay: target.localDay)
+        await today.refresh()
+        XCTAssertEqual(LogPill(balance: today.calorieBalance, action: {}).label, "Log · 2,000 left")
+
+        try await logMeal(in: database, on: target.localDay, calories: 650)
+        await today.refresh()
+
+        XCTAssertEqual(LogPill(balance: today.calorieBalance, action: {}).label, "Log · 1,350 left")
+    }
+
+    @discardableResult
+    private func logMeal(
+        in database: AppDatabase,
+        on localDay: String,
+        calories: Double
+    ) async throws -> Meal {
+        let editor = MealEditorViewModel(
+            lifecycle: makeLifecycle(database: database),
+            localDay: localDay,
+            now: { Date(timeIntervalSince1970: 1_753_056_000) }
+        )
+        editor.mealName = "Meal"
+        editor.caloriesText = "\(Int(calories))"
+        return try await editor.save()
+    }
+
     private func makeTarget(
         kilocalories: Double,
         localDay: String = "2026-07-21"
