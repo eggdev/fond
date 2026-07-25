@@ -76,6 +76,7 @@ purge_acceptance_storage() {
     --terminate-existing \
     --device "$CANONICAL_DEVICE_ID" \
     "$EXPECTED_BUNDLE_ID" \
+    -- \
     -purge-verification-storage \
     -verification-storage-id \
     "$ACCEPTANCE_STORAGE_ID" || return 1
@@ -580,6 +581,7 @@ xcrun devicectl device process launch \
   --terminate-existing \
   --device "$CANONICAL_DEVICE_ID" \
   "$EXPECTED_BUNDLE_ID" \
+  -- \
   -physical-acceptance \
   -verification-storage-id \
   "$ACCEPTANCE_STORAGE_ID"

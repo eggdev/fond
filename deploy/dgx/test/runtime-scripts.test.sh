@@ -22,6 +22,12 @@ assert 'ACCEPTANCE_STORAGE_ID=' in text
 assert 'device process terminate' in text
 assert '-purge-verification-storage' in text
 assert 'purge_acceptance_storage' in text
+assert '''    "$EXPECTED_BUNDLE_ID" \\
+    -- \\
+    -purge-verification-storage \\''' in text
+assert '''  "$EXPECTED_BUNDLE_ID" \\
+  -- \\
+  -physical-acceptance \\''' in text
 assert 'without XCTest or launch arguments' not in text
 PYTHON
 mkdir -p "$TEST_ROOT/bin" "$TEST_ROOT/models"

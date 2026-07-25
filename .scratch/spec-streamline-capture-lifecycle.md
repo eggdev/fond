@@ -68,6 +68,7 @@ context: []
 ## Spec Change Log
 
 - 2026-07-24: Implemented the approved storage isolation, durable transition, lifecycle ownership, and verification cutover without changing frozen intent.
+- 2026-07-25: Physical acceptance passed after separating `devicectl` options from Fond launch arguments with `--`.
 
 ## Design Notes
 
@@ -80,6 +81,7 @@ The module boundary is the complete meal-capture lifecycle, not a new facade tha
 - `xcodebuild -project Fond.xcodeproj -scheme Fond -destination 'platform=iOS Simulator,name=iPhone 17 Pro' test CODE_SIGNING_ALLOWED=NO -only-testing:FondTests` -- passed: 242 tests, 0 failures.
 - `xcodebuild -project Fond.xcodeproj -scheme Fond -destination 'platform=iOS Simulator,name=iPhone 17 Pro' test CODE_SIGNING_ALLOWED=NO -only-testing:FondUITests/DeterministicJourneyUITests/testFixtureBackedJourneyPersistsThroughSimulatedOfflineRecoveryExportsAndResets` -- passed: one end-to-end manual, label, offline retry, confirmation, export, reset, and relaunch journey.
 - `bash deploy/dgx/test/runtime-scripts.test.sh` -- passed: model, Compose, gateway, deterministic-deployment, test-double, and release-eligibility contracts.
+- `FOND_DGX_SSH_TARGET=<private-dgx> FOND_IPHONE_DEVICE_ID=<physical-iphone> bash deploy/dgx/accept-private-inference-release.sh` -- passed: production App Attest, two uncached Nemotron requests, offline retention/manual fallback, reconnect retry, run-scoped storage purge, and normal personal relaunch. Receipt: `deploy/dgx/evidence/private-inference-release-20260725T011835Z.json`.
 - `xcodebuild -project Fond.xcodeproj -scheme Fond -configuration Release -destination 'generic/platform=iOS Simulator' build CODE_SIGNING_ALLOWED=NO` -- passed.
 - `swiftlint lint --strict --quiet Fond/Features/Capture/MealCaptureLifecycle.swift Fond/Capture/CameraPicker.swift Fond/Database/AppDatabase.swift Fond/App/FondApp.swift Fond/Features/Capture/MealEditorViewModel.swift Fond/Features/Capture/ManualMealEditor.swift` -- passed.
 
