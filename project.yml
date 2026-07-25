@@ -70,6 +70,7 @@ targets:
     settings:
       base:
         GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.blockmengroup.fond.tests
   FondUITests:
     type: bundle.ui-testing
     platform: iOS
@@ -79,3 +80,4 @@ targets:
     settings:
       base:
         GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.blockmengroup.fond.uitests
