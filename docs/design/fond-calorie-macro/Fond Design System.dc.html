@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Hanken+Grotesk:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; background: #0e0d0a; }
+  a { color: #d2a132; text-decoration: none; }
+  a:hover { color: #eed79a; }
+</style>
+</helmet>
+
+<div style="font-family: 'Hanken Grotesk', system-ui, sans-serif; background: #0e0d0a; color: #f7f2ea; padding: 64px 56px 120px; display: flex; flex-direction: column; gap: 72px;">
+
+  <header style="display: flex; flex-direction: column; gap: 14px; max-width: 820px;">
+    <div style="display: flex; align-items: center; gap: 14px;">
+      <svg width="40" height="40" viewBox="0 0 120 120" fill="none" aria-label="Fond">
+        <clipPath id="dsMark"><circle cx="60" cy="60" r="44"></circle></clipPath>
+        <circle cx="60" cy="60" r="52" stroke="#d2a132" stroke-width="9"></circle>
+        <g clip-path="url(#dsMark)"><path d="M-14 68 C -3 54, 8 54, 19 68 S 41 82, 52 68 S 74 54, 85 68 S 107 82, 118 68 L 134 68 L 134 134 L -14 134 Z" fill="#d2a132"></path></g>
+      </svg>
+      <span style="font-family: 'Sora', sans-serif; font-size: 26px; font-weight: 700; letter-spacing: -0.045em;">Fond</span>
+      <span style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #8a8073; border: 1px solid #35301f; padding: 5px 9px; border-radius: 999px;">Design system v0.1</span>
+    </div>
+    <h1 style="margin: 0; font-family: 'Sora', sans-serif; font-size: 40px; font-weight: 700; letter-spacing: -0.04em; line-height: 1.08;">Instrument-grade, but kind about it.</h1>
+    <p style="margin: 0; font-size: 17px; line-height: 1.55; color: #b8ae9c; text-wrap: pretty; max-width: 680px;">Dark-first, data-dense, brass as the single accent. Numbers are the loudest thing on screen; everything else recedes. Charts are touchable &mdash; you drag to read a moment, you don't tap a legend. Copy is warm and second-person, never clinical or scolding.</p>
+  </header>
+
+  <section style="display: flex; flex-direction: column; gap: 24px;">
+    <div style="display: flex; align-items: baseline; gap: 14px; border-bottom: 1px solid #24211a; padding-bottom: 12px;">
+      <span style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: #8a8073;">01</span>
+      <h2 style="margin: 0; font-family: 'Sora', sans-serif; font-size: 22px; font-weight: 600; letter-spacing: -0.03em;">Color</h2>
+      <span style="font-size: 14px; color: #8a8073;">Ink ground, brass accent, five semantic data hues</span>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 28px;">
+      <div style="flex: 1 1 340px; display: flex; flex-direction: column; gap: 10px;">
+        <span style="font-family: 'DM Mono', monospace; font-size: 10.5px; letter-spacing: 0.14em; color: #8a8073;">SURFACES &amp; INK</span>
+        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;">
+          <div style="background: #0e0d0a; border: 1px solid #24211a; border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 26px;"><span style="font-size: 13.5px; font-weight: 600;">Canvas</span><span style="font-family: 'DM Mono', monospace; font-size: 11px; color: #8a8073;">#0E0D0A</span></div>
+          <div style="background: #17150f; border: 1px solid #24211a; border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 26px;"><span style="font-size: 13.5px; font-weight: 600;">Surface</span><span style="font-family: 'DM Mono', monospace; font-size: 11px; color: #8a8073;">#17150F</span></div>
+          <div style="background: #201d16; border: 1px solid #35301f; border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 26px;"><span style="font-size: 13.5px; font-weight: 600;">Raised</span><span style="font-family: 'DM Mono', monospace; font-size: 11px; color: #8a8073;">#201D16</span></div>
+          <div style="background: #2a261c; border: 1px solid #35301f; border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 26px;"><span style="font-size: 13.5px; font-weight: 600;">Hairline</span><span style="font-family: 'DM Mono', monospace; font-size: 11px; color: #a89c86;">#2A261C</span></div>
+        </div>
+        <div style="display: flex; gap: 10px; margin-top: 4px;">
+          <div style="flex: 1; background: #17150f; border: 1px solid #24211a; border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 8px;">
+            <span style="font-size: 15px; color: #f7f2ea; font-weight: 600;">Primary text</span>
+            <span style="font-size: 14px; color: #b8ae9c;">Secondary #B8AE9C</span>
+            <span style="font-size: 13px; color: #8a8073;">Tertiary #8A8073</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="flex: 1 1 340px; display: flex; flex-direction: column; gap: 10px;">
+        <span style="font-family: 'DM Mono', monospace; font-size: 10.5px; letter-spacing: 0.14em; color: #8a8073;">BRASS &mdash; THE ONLY BRAND ACCENT</span>
+        <div style="display: flex; gap: 10px;">
+          <div style="flex: 1; background: #d2a132; border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 34px;"><span style="font-size: 13.5px; font-weight: 700; color: #17150f;">Brand</span><span style="font-family: 'DM Mono', monospace; font-size: 11px; color: #4a3a13;">#D2A132</span></div>
+          <div style="flex: 1; background: #e8a553; border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 34px;"><span style="font-size: 13.5px; font-weight: 700; color: #17150f;">Hover</span><span style="font-family: 'DM Mono', monospace; font-size: 11px; color: #543c16;">#E8A553</span></div>
+          <div style="flex: 1; background: #eed79a; border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 34px;"><span style="font-size: 13.5px; font-weight: 700; color: #17150f;">Highlight</span><span style="font-family: 'DM Mono', monospace; font-size: 11px; color: #5d4a1d;">#EED79A</span></div>
+        </div>
+        <span style="font-family: 'DM Mono', monospace; font-size: 10.5px; letter-spacing: 0.14em; color: #8a8073; margin-top: 8px;">SEMANTIC &mdash; STATE, NEVER DECORATION</span>
+        <div style="display: flex; flex-direction: column; gap: 8px;">
+          <div style="display: flex; align-items: center; gap: 12px; background: #17150f; border: 1px solid #24211a; border-radius: 10px; padding: 11px 14px;">
+            <span style="width: 12px; height: 12px; border-radius: 50%; background: #43b39b; flex: none;"></span>
+            <span style="font-size: 14px; font-weight: 600; color: #43b39b;">Optimal</span>
+            <span style="font-size: 13.5px; color: #b8ae9c;">in range, recovered</span>
+            <span style="font-family: 'DM Mono', monospace; font-size: 11px; color: #8a8073; margin-left: auto;">#43B39B</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 12px; background: #17150f; border: 1px solid #24211a; border-radius: 10px; padding: 11px 14px;">
+            <span style="width: 12px; height: 12px; border-radius: 50%; background: #9fbf4f; flex: none;"></span>
+            <span style="font-size: 14px; font-weight: 600; color: #9fbf4f;">Good</span>
+            <span style="font-size: 13.5px; color: #b8ae9c;">on track</span>
+            <span style="font-family: 'DM Mono', monospace; font-size: 11px; color: #8a8073; margin-left: auto;">#9FBF4F</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 12px; background: #17150f; border: 1px solid #24211a; border-radius: 10px; padding: 11px 14px;">
+            <span style="width: 12px; height: 12px; border-radius: 50%; background: #d2a132; flex: none;"></span>
+            <span style="font-size: 14px; font-weight: 600; color: #d2a132;">Watch</span>
+            <span style="font-size: 13.5px; color: #b8ae9c;">drifting, worth a look</span>
+            <span style="font-family: 'DM Mono', monospace; font-size: 11px; color: #8a8073; margin-left: auto;">#D2A132</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 12px; background: #17150f; border: 1px solid #24211a; border-radius: 10px; padding: 11px 14px;">
+            <span style="width: 12px; height: 12px; border-radius: 50%; background: #d97a5c; flex: none;"></span>
+            <span style="font-size: 14px; font-weight: 600; color: #d97a5c;">Needs care</span>
+            <span style="font-size: 13.5px; color: #b8ae9c;">out of range &mdash; never framed as failure</span>
+            <span style="font-family: 'DM Mono', monospace; font-size: 11px; color: #8a8073; margin-left: auto;">#D97A5C</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 12px; background: #17150f; border: 1px solid #24211a; border-radius: 10px; padding: 11px 14px;">
+            <span style="width: 12px; height: 12px; border-radius: 50%; background: #6fa8c7; flex: none;"></span>
+            <span style="font-size: 14px; font-weight: 600; color: #6fa8c7;">Rest</span>
+            <span style="font-size: 13.5px; color: #b8ae9c;">sleep, hydration, recovery</span>
+            <span style="font-family: 'DM Mono', monospace; font-size: 11px; color: #8a8073; margin-left: auto;">#6FA8C7</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 10px;">
+        <span style="font-family: 'DM Mono', monospace; font-size: 10.5px; letter-spacing: 0.14em; color: #8a8073;">MACRO CHANNELS &mdash; FIXED</span>
+        <div style="display: flex; flex-direction: column; gap: 8px;">
+          <div style="background: #17150f; border: 1px solid #24211a; border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 10px;">
+            <div style="display: flex; justify-content: space-between; align-items: baseline;">
+              <span style="font-size: 14px; font-weight: 600; color: #43b39b;">Protein</span>
+              <span style="font-family: 'DM Mono', monospace; font-size: 11px; color: #8a8073;">#43B39B</span>
+            </div>
+            <div style="height: 8px; border-radius: 4px; background: #2a261c;"><div style="width: 72%; height: 8px; border-radius: 4px; background: #43b39b;"></div></div>
+          </div>
+          <div style="background: #17150f; border: 1px solid #24211a; border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 10px;">
+            <div style="display: flex; justify-content: space-between; align-items: baseline;">
+              <span style="font-size: 14px; font-weight: 600; color: #d2a132;">Carbs</span>
+              <span style="font-family: 'DM Mono', monospace; font-size: 11px; color: #8a8073;">#D2A132</span>
+            </div>
+            <div style="height: 8px; border-radius: 4px; background: #2a261c;"><div style="width: 54%; height: 8px; border-radius: 4px; background: #d2a132;"></div></div>
+          </div>
+          <div style="background: #17150f; border: 1px solid #24211a; border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 10px;">
+            <div style="display: flex; justify-content: space-between; align-items: baseline;">
+              <span style="font-size: 14px; font-weight: 600; color: #d97a5c;">Fat</span>
+              <span style="font-family: 'DM Mono', monospace; font-size: 11px; color: #8a8073;">#D97A5C</span>
+            </div>
+            <div style="height: 8px; border-radius: 4px; background: #2a261c;"><div style="width: 88%; height: 8px; border-radius: 4px; background: #d97a5c;"></div></div>
+          </div>
+        </div>
+        <p style="margin: 6px 0 0; font-size: 13px; line-height: 1.5; color: #8a8073;">Macro hues never change meaning across screens. Charts may tint toward a state color, but the channel keeps its hue.</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="display: flex; flex-direction: column; gap: 24px;">
+    <div style="display: flex; align-items: baseline; gap: 14px; border-bottom: 1px solid #24211a; padding-bottom: 12px;">
+      <span style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: #8a8073;">02</span>
+      <h2 style="margin: 0; font-family: 'Sora', sans-serif; font-size: 22px; font-weight: 600; letter-spacing: -0.03em;">Type</h2>
+      <span style="font-size: 14px; color: #8a8073;">Sora for numbers and titles, Hanken Grotesk for reading, DM Mono for labels</span>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; gap: 28px;">
+      <div style="flex: 1 1 420px; background: #17150f; border: 1px solid #24211a; border-radius: 16px; padding: 26px; display: flex; flex-direction: column; gap: 20px;">
+        <div style="display: flex; align-items: flex-end; gap: 16px;">
+          <span style="font-family: 'Sora', sans-serif; font-size: 56px; font-weight: 700; letter-spacing: -0.05em; line-height: 0.9;">1,840</span>
+          <span style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: #8a8073; padding-bottom: 8px;">METRIC / SORA 700 &middot; 56 / -5%</span>
+        </div>
+        <div style="display: flex; align-items: flex-end; gap: 16px;">
+          <span style="font-family: 'Sora', sans-serif; font-size: 30px; font-weight: 600; letter-spacing: -0.04em; line-height: 1;">Today looks steady</span>
+          <span style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: #8a8073; padding-bottom: 4px;">TITLE / 30</span>
+        </div>
+        <div style="display: flex; align-items: flex-end; gap: 16px;">
+          <span style="font-family: 'Sora', sans-serif; font-size: 19px; font-weight: 600; letter-spacing: -0.03em;">Section heading</span>
+          <span style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: #8a8073;">HEADING / 19</span>
+        </div>
+        <div style="display: flex; align-items: flex-end; gap: 16px;">
+          <span style="font-size: 16px; line-height: 1.5; color: #dcd4c6; max-width: 320px;">You slept 5h 40m and trained hard yesterday. We trimmed today's targets and moved protein up.</span>
+          <span style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: #8a8073;">BODY / 16 &middot; 1.5</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 16px;">
+          <span style="font-family: 'DM Mono', monospace; font-size: 11.5px; letter-spacing: 0.18em; text-transform: uppercase; color: #d2a132;">Remaining today</span>
+          <span style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: #8a8073;">MICRO LABEL / 11.5 &middot; 18%</span>
+        </div>
+      </div>
+      <div style="flex: 1 1 260px; background: #17150f; border: 1px solid #24211a; border-radius: 16px; padding: 26px; display: flex; flex-direction: column; gap: 14px;">
+        <span style="font-family: 'DM Mono', monospace; font-size: 10.5px; letter-spacing: 0.14em; color: #8a8073;">RULES</span>
+        <p style="margin: 0; font-size: 14.5px; line-height: 1.55; color: #b8ae9c;">Numerals are always Sora with tabular alignment &mdash; a changing number must not shift layout. Units sit at 40&ndash;50% of the numeral size in Hanken, never in Sora. Body floor on device is 14px, with 12.5px for secondary metadata and 11.5px for unit suffixes (roughly SF Subhead / Footnote / Caption); micro labels never below 11px and always uppercase with wide tracking. One title per screen; everything else is heading or label.</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="display: flex; flex-direction: column; gap: 24px;">
+    <div style="display: flex; align-items: baseline; gap: 14px; border-bottom: 1px solid #24211a; padding-bottom: 12px;">
+      <span style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: #8a8073;">03</span>
+      <h2 style="margin: 0; font-family: 'Sora', sans-serif; font-size: 22px; font-weight: 600; letter-spacing: -0.03em;">Structure</h2>
+      <span style="font-size: 14px; color: #8a8073;">Space, radius, elevation, hit targets</span>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; gap: 28px;">
+      <div style="flex: 1 1 300px; background: #17150f; border: 1px solid #24211a; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 16px;">
+        <span style="font-family: 'DM Mono', monospace; font-size: 10.5px; letter-spacing: 0.14em; color: #8a8073;">SPACE &mdash; 4PT BASE</span>
+        <div style="display: flex; align-items: flex-end; gap: 10px;">
+          <div style="width: 4px; height: 4px; background: #d2a132;"></div>
+          <div style="width: 8px; height: 8px; background: #d2a132;"></div>
+          <div style="width: 12px; height: 12px; background: #d2a132;"></div>
+          <div style="width: 16px; height: 16px; background: #d2a132;"></div>
+          <div style="width: 24px; height: 24px; background: #d2a132;"></div>
+          <div style="width: 32px; height: 32px; background: #d2a132;"></div>
+          <div style="width: 48px; height: 48px; background: #d2a132;"></div>
+        </div>
+        <p style="margin: 0; font-size: 13.5px; line-height: 1.5; color: #8a8073;">Screen gutter 20. Card padding 16&ndash;20. Section gap 28. Group siblings with flex gap, never margins.</p>
+      </div>
+      <div style="flex: 1 1 300px; background: #17150f; border: 1px solid #24211a; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 16px;">
+        <span style="font-family: 'DM Mono', monospace; font-size: 10.5px; letter-spacing: 0.14em; color: #8a8073;">RADIUS</span>
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <div style="width: 54px; height: 54px; background: #2a261c; border: 1px solid #35301f; border-radius: 8px; display: grid; place-items: center; font-family: 'DM Mono', monospace; font-size: 11px; color: #b8ae9c;">8</div>
+          <div style="width: 54px; height: 54px; background: #2a261c; border: 1px solid #35301f; border-radius: 14px; display: grid; place-items: center; font-family: 'DM Mono', monospace; font-size: 11px; color: #b8ae9c;">14</div>
+          <div style="width: 54px; height: 54px; background: #2a261c; border: 1px solid #35301f; border-radius: 20px; display: grid; place-items: center; font-family: 'DM Mono', monospace; font-size: 11px; color: #b8ae9c;">20</div>
+          <div style="width: 54px; height: 54px; background: #2a261c; border: 1px solid #35301f; border-radius: 28px; display: grid; place-items: center; font-family: 'DM Mono', monospace; font-size: 11px; color: #b8ae9c;">28</div>
+          <div style="width: 78px; height: 40px; background: #2a261c; border: 1px solid #35301f; border-radius: 999px; display: grid; place-items: center; font-family: 'DM Mono', monospace; font-size: 11px; color: #b8ae9c;">pill</div>
+        </div>
+        <p style="margin: 0; font-size: 13.5px; line-height: 1.5; color: #8a8073;">8 chips, 14 rows, 20 cards, 28 sheets and hero tiles, pill for controls.</p>
+      </div>
+      <div style="flex: 1 1 300px; background: #17150f; border: 1px solid #24211a; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 16px;">
+        <span style="font-family: 'DM Mono', monospace; font-size: 10.5px; letter-spacing: 0.14em; color: #8a8073;">ELEVATION &amp; TARGETS</span>
+        <div style="display: flex; gap: 12px; align-items: center;">
+          <div style="width: 84px; height: 56px; background: #17150f; border: 1px solid #24211a; border-radius: 14px;"></div>
+          <div style="width: 84px; height: 56px; background: #201d16; border: 1px solid #35301f; border-radius: 14px;"></div>
+          <div style="width: 84px; height: 56px; background: #201d16; border: 1px solid #4a4230; border-radius: 14px; box-shadow: 0 18px 40px rgba(0,0,0,0.55);"></div>
+        </div>
+        <p style="margin: 0; font-size: 13.5px; line-height: 1.5; color: #8a8073;">Depth comes from surface steps and hairlines, not shadow &mdash; shadow only on sheets and floating actions. Every tappable element is at least 44&times;44.</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="display: flex; flex-direction: column; gap: 24px;">
+    <div style="display: flex; align-items: baseline; gap: 14px; border-bottom: 1px solid #24211a; padding-bottom: 12px;">
+      <span style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: #8a8073;">04</span>
+      <h2 style="margin: 0; font-family: 'Sora', sans-serif; font-size: 22px; font-weight: 600; letter-spacing: -0.03em;">Signature components</h2>
+      <span style="font-size: 14px; color: #8a8073;">Shown at device width, 390px</span>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start;">
+
+      <div style="flex: 0 0 auto; display: flex; flex-direction: column; gap: 12px;">
+        <span style="font-family: 'DM Mono', monospace; font-size: 10.5px; letter-spacing: 0.14em; color: #8a8073;">DATE RAIL &mdash; HORIZONTAL, DRAG TO SCAN</span>
+        <div style="width: 390px; box-sizing: border-box; background: #17150f; border: 1px solid #24211a; border-radius: 20px; padding: 16px 0 18px;">
+          <div style="display: flex; align-items: center; justify-content: space-between; padding: 0 20px 14px;">
+            <span style="font-family: 'Sora', sans-serif; font-size: 17px; font-weight: 600; letter-spacing: -0.03em;">Fri 24 Jul</span>
+            <span style="font-family: 'DM Mono', monospace; font-size: 10.5px; letter-spacing: 0.14em; color: #d2a132;">TODAY</span>
+          </div>
+          <div style="display: flex; gap: 6px; padding: 0 14px; overflow: hidden;">
+            <div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 10px 0;">
+              <span style="font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.1em; color: #8a8073;">S</span>
+              <span style="font-family: 'Sora', sans-serif; font-size: 16px; font-weight: 600; color: #b8ae9c;">19</span>
+              <span style="width: 5px; height: 5px; border-radius: 50%; background: #43b39b;"></span>
+            </div>
+            <div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 10px 0;">
+              <span style="font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.1em; color: #8a8073;">M</span>
+              <span style="font-family: 'Sora', sans-serif; font-size: 16px; font-weight: 600; color: #b8ae9c;">20</span>
+              <span style="width: 5px; height: 5px; border-radius: 50%; background: #43b39b;"></span>
+            </div>
+            <div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 10px 0;">
+              <span style="font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.1em; color: #8a8073;">T</span>
+              <span style="font-family: 'Sora', sans-serif; font-size: 16px; font-weight: 600; color: #b8ae9c;">21</span>
+              <span style="width: 5px; height: 5px; border-radius: 50%; background: #d97a5c;"></span>
+            </div>
+            <div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 10px 0;">
+              <span style="font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.1em; color: #8a8073;">W</span>
+              <span style="font-family: 'Sora', sans-serif; font-size: 16px; font-weight: 600; color: #b8ae9c;">22</span>
+              <span style="width: 5px; height: 5px; border-radius: 50%; background: #9fbf4f;"></span>
+            </div>
+            <div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 10px 0;">
+              <span style="font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.1em; color: #8a8073;">T</span>
+              <span style="font-family: 'Sora', sans-serif; font-size: 16px; font-weight: 600; color: #b8ae9c;">23</span>
+              <span style="width: 5px; height: 5px; border-radius: 50%; background: #43b39b;"></span>
+            </div>
+            <div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 10px 0; background: #2a261c; border: 1px solid #d2a132; border-radius: 999px;">
+              <span style="font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.1em; color: #d2a132;">F</span>
+              <span style="font-family: 'Sora', sans-serif; font-size: 16px; font-weight: 700; color: #f7f2ea;">24</span>
+              <span style="width: 5px; height: 5px; border-radius: 50%; background: #d2a132;"></span>
+            </div>
+            <div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 10px 0; opacity: 0.45;">
+              <span style="font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.1em; color: #8a8073;">S</span>
+              <span style="font-family: 'Sora', sans-serif; font-size: 16px; font-weight: 600; color: #8a8073;">25</span>
+              <span style="width: 5px; height: 5px; border-radius: 50%; background: #2a261c;"></span>
+            </div>
+          </div>
+        </div>
+        <p style="margin: 0; width: 390px; font-size: 13.5px; line-height: 1.5; color: #8a8073;">Selected day is a brass-ringed pill; the dot under each day carries that day's state color. Future days dim to 45%. The rail is draggable and snaps &mdash; no calendar modal for anything inside two weeks.</p>
+      </div>
+
+      <div style="flex: 0 0 auto; display: flex; flex-direction: column; gap: 12px;">
+        <span style="font-family: 'DM Mono', monospace; font-size: 10.5px; letter-spacing: 0.14em; color: #8a8073;">SCRUB CHART &mdash; DRAG ACROSS IT</span>
+        <div style="width: 390px; box-sizing: border-box; background: #17150f; border: 1px solid #24211a; border-radius: 20px; padding: 18px 0 14px; touch-action: none; cursor: ew-resize;" onPointerDown="{{ onScrub }}" onPointerMove="{{ onScrubMove }}">
+          <div style="display: flex; align-items: baseline; justify-content: space-between; padding: 0 20px 6px;">
+            <div style="display: flex; align-items: baseline; gap: 8px;">
+              <span style="font-family: 'Sora', sans-serif; font-size: 34px; font-weight: 700; letter-spacing: -0.05em;">{{ scrubValue }}</span>
+              <span style="font-size: 14px; color: #b8ae9c;">kcal eaten</span>
+            </div>
+            <span style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #d2a132;">{{ scrubTime }}</span>
+          </div>
+          <svg viewBox="0 0 390 150" width="100%" height="150" fill="none" style="display: block;">
+            <defs>
+              <linearGradient id="scrubLine" x1="0" y1="0" x2="390" y2="0" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stop-color="#43b39b"></stop>
+                <stop offset="0.55" stop-color="#9fbf4f"></stop>
+                <stop offset="1" stop-color="#d2a132"></stop>
+              </linearGradient>
+              <linearGradient id="scrubFill" x1="0" y1="0" x2="0" y2="150" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stop-color="#d2a132" stop-opacity="0.22"></stop>
+                <stop offset="1" stop-color="#d2a132" stop-opacity="0"></stop>
+              </linearGradient>
+            </defs>
+            <line x1="20" y1="34" x2="370" y2="34" stroke="#24211a" stroke-width="1"></line>
+            <line x1="20" y1="76" x2="370" y2="76" stroke="#24211a" stroke-width="1"></line>
+            <line x1="20" y1="118" x2="370" y2="118" stroke="#24211a" stroke-width="1"></line>
+            <path d="M20 118 L20 118 L43 116 L67 110 L90 108 L113 106 L137 92 L160 89 L183 88 L207 82 L230 68 L253 58 L277 55 L300 46 L323 32 L347 27 L370 25 L370 130 L20 130 Z" fill="url(#scrubFill)"></path>
+            <path d="M20 118 L43 116 L67 110 L90 108 L113 106 L137 92 L160 89 L183 88 L207 82 L230 68 L253 58 L277 55 L300 46 L323 32 L347 27 L370 25" stroke="url(#scrubLine)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+            <g transform="translate({{ scrubX }} 0)">
+              <line x1="0" y1="8" x2="0" y2="130" stroke="#f7f2ea" stroke-width="1" opacity="0.5"></line>
+              <circle cx="0" cy="{{ scrubY }}" r="5.5" fill="#17150f" stroke="#f7f2ea" stroke-width="3"></circle>
+            </g>
+            <text x="20" y="146" fill="#8a8073" font-family="DM Mono, monospace" font-size="10">6a</text>
+            <text x="132" y="146" fill="#8a8073" font-family="DM Mono, monospace" font-size="10">11a</text>
+            <text x="240" y="146" fill="#8a8073" font-family="DM Mono, monospace" font-size="10">4p</text>
+            <text x="352" y="146" fill="#8a8073" font-family="DM Mono, monospace" font-size="10">9p</text>
+          </svg>
+        </div>
+        <p style="margin: 0; width: 390px; font-size: 13.5px; line-height: 1.5; color: #8a8073;">The readout lives in the header, not a floating tooltip, so the number never covers the curve. Line hue runs cool&nbsp;&rarr;&nbsp;brass with cumulative load. Haptic tick on each data point.</p>
+      </div>
+
+      <div style="flex: 0 0 auto; display: flex; flex-direction: column; gap: 12px;">
+        <span style="font-family: 'DM Mono', monospace; font-size: 10.5px; letter-spacing: 0.14em; color: #8a8073;">HERO METRIC TILE</span>
+        <div style="width: 390px; box-sizing: border-box; background: #201d16; border: 1px solid #35301f; border-radius: 28px; padding: 22px; display: flex; flex-direction: column; gap: 18px;">
+          <div style="display: flex; align-items: center; justify-content: space-between;">
+            <span style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: #d2a132;">Remaining today</span>
+            <span style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.1em; color: #8a8073;">ADJUSTED &minus;180</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 22px;">
+            <svg width="96" height="96" viewBox="0 0 96 96" fill="none">
+              <circle cx="48" cy="48" r="40" stroke="#2a261c" stroke-width="10"></circle>
+              <circle cx="48" cy="48" r="40" stroke="#d2a132" stroke-width="10" stroke-linecap="round" stroke-dasharray="176 252" transform="rotate(-90 48 48)"></circle>
+            </svg>
+            <div style="display: flex; flex-direction: column; gap: 4px;">
+              <div style="display: flex; align-items: baseline; gap: 7px;">
+                <span style="font-family: 'Sora', sans-serif; font-size: 46px; font-weight: 700; letter-spacing: -0.05em; line-height: 1;">660</span>
+                <span style="font-size: 15px; color: #b8ae9c;">kcal left</span>
+              </div>
+              <span style="font-size: 14.5px; color: #b8ae9c;">1,840 of 2,500 &middot; 70%</span>
+            </div>
+          </div>
+          <div style="display: flex; gap: 10px;">
+            <div style="flex: 1; display: flex; flex-direction: column; gap: 7px;">
+              <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px;">
+                <span style="font-family: 'DM Mono', monospace; font-size: 9.5px; letter-spacing: 0.1em; color: #8a8073; white-space: nowrap;">PRO</span>
+                <span style="font-family: 'Sora', sans-serif; font-size: 13px; font-weight: 600; color: #f7f2ea;">128<span style="font-family: 'Hanken Grotesk', sans-serif; font-weight: 400; color: #8a8073;">/165g</span></span>
+              </div>
+              <div style="height: 6px; border-radius: 3px; background: #2a261c;"><div style="width: 78%; height: 6px; border-radius: 3px; background: #43b39b;"></div></div>
+            </div>
+            <div style="flex: 1; display: flex; flex-direction: column; gap: 7px;">
+              <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px;">
+                <span style="font-family: 'DM Mono', monospace; font-size: 9.5px; letter-spacing: 0.1em; color: #8a8073; white-space: nowrap;">CARB</span>
+                <span style="font-family: 'Sora', sans-serif; font-size: 13px; font-weight: 600; color: #f7f2ea;">190<span style="font-family: 'Hanken Grotesk', sans-serif; font-weight: 400; color: #8a8073;">/260g</span></span>
+              </div>
+              <div style="height: 6px; border-radius: 3px; background: #2a261c;"><div style="width: 73%; height: 6px; border-radius: 3px; background: #d2a132;"></div></div>
+            </div>
+            <div style="flex: 1; display: flex; flex-direction: column; gap: 7px;">
+              <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px;">
+                <span style="font-family: 'DM Mono', monospace; font-size: 9.5px; letter-spacing: 0.1em; color: #8a8073; white-space: nowrap;">FAT</span>
+                <span style="font-family: 'Sora', sans-serif; font-size: 13px; font-weight: 600; color: #f7f2ea;">61<span style="font-family: 'Hanken Grotesk', sans-serif; font-weight: 400; color: #8a8073;">/70g</span></span>
+              </div>
+              <div style="height: 6px; border-radius: 3px; background: #2a261c;"><div style="width: 87%; height: 6px; border-radius: 3px; background: #d97a5c;"></div></div>
+            </div>
+          </div>
+        </div>
+        <p style="margin: 0; width: 390px; font-size: 13.5px; line-height: 1.5; color: #8a8073;">One hero per screen. The ring shows consumed, the numeral shows what's left &mdash; and when Fond adjusts a target it says so in the corner rather than silently moving the goal.</p>
+      </div>
+
+      <div style="flex: 0 0 auto; display: flex; flex-direction: column; gap: 12px;">
+        <span style="font-family: 'DM Mono', monospace; font-size: 10.5px; letter-spacing: 0.14em; color: #8a8073;">QUICK ACTIONS &amp; ROWS</span>
+        <div style="width: 390px; display: flex; flex-direction: column; gap: 12px;">
+          <div style="display: flex; gap: 10px;">
+            <div style="flex: 1; min-height: 76px; background: #201d16; border: 1px solid #35301f; border-radius: 16px; padding: 12px; display: flex; flex-direction: column; justify-content: space-between;" style-hover="border-color: #d2a132;">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="2.5" y="4" width="15" height="12" rx="3" stroke="#d2a132" stroke-width="1.8"></rect><path d="M6 10h8" stroke="#d2a132" stroke-width="1.8" stroke-linecap="round"></path></svg>
+              <span style="font-size: 13.5px; font-weight: 600; line-height: 1.25;">Log meal</span>
+            </div>
+            <div style="flex: 1; min-height: 76px; background: #201d16; border: 1px solid #35301f; border-radius: 16px; padding: 12px; display: flex; flex-direction: column; justify-content: space-between;">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="2.5" y="2.5" width="15" height="15" rx="3.5" stroke="#d2a132" stroke-width="1.8"></rect><path d="M2.5 10h15" stroke="#d2a132" stroke-width="1.8"></path></svg>
+              <span style="font-size: 13.5px; font-weight: 600; line-height: 1.25;">Scan</span>
+            </div>
+            <div style="flex: 1; min-height: 76px; background: #201d16; border: 1px solid #35301f; border-radius: 16px; padding: 12px; display: flex; flex-direction: column; justify-content: space-between;">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="7.5" stroke="#d2a132" stroke-width="1.8"></circle><path d="M10 6v8M6 10h8" stroke="#d2a132" stroke-width="1.8" stroke-linecap="round"></path></svg>
+              <span style="font-size: 13.5px; font-weight: 600; line-height: 1.25;">Recipe</span>
+            </div>
+            <div style="flex: 1; min-height: 76px; background: #201d16; border: 1px solid #35301f; border-radius: 16px; padding: 12px; display: flex; flex-direction: column; justify-content: space-between;">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="7.5" stroke="#6fa8c7" stroke-width="1.8"></circle><path d="M10 10V5.5" stroke="#6fa8c7" stroke-width="1.8" stroke-linecap="round"></path></svg>
+              <span style="font-size: 13.5px; font-weight: 600; line-height: 1.25;">Water</span>
+            </div>
+          </div>
+          <div style="background: #17150f; border: 1px solid #24211a; border-radius: 20px; overflow: hidden;">
+            <div style="display: flex; align-items: center; gap: 14px; padding: 15px 18px;">
+              <div style="width: 38px; height: 38px; border-radius: 12px; background: #2a261c; display: grid; place-items: center; flex: none; font-family: 'DM Mono', monospace; font-size: 11px; color: #d2a132;">B</div>
+              <div style="display: flex; flex-direction: column; gap: 3px;">
+                <span style="font-size: 15px; font-weight: 600;">Greek yogurt, berries, honey</span>
+                <span style="font-size: 13px; color: #8a8073;">8:12a &middot; 34g protein</span>
+              </div>
+              <div style="display: flex; align-items: baseline; gap: 4px; margin-left: auto;">
+                <span style="font-family: 'Sora', sans-serif; font-size: 17px; font-weight: 600;">410</span>
+                <span style="font-size: 12px; color: #8a8073;">kcal</span>
+              </div>
+            </div>
+            <div style="height: 1px; background: #24211a; margin: 0 18px;"></div>
+            <div style="display: flex; align-items: center; gap: 14px; padding: 15px 18px;">
+              <div style="width: 38px; height: 38px; border-radius: 12px; background: #2a261c; display: grid; place-items: center; flex: none; font-family: 'DM Mono', monospace; font-size: 11px; color: #d2a132;">L</div>
+              <div style="display: flex; flex-direction: column; gap: 3px;">
+                <span style="font-size: 15px; font-weight: 600;">Chicken bowl, extra rice</span>
+                <span style="font-size: 13px; color: #8a8073;">1:05p &middot; 46g protein</span>
+              </div>
+              <div style="display: flex; align-items: baseline; gap: 4px; margin-left: auto;">
+                <span style="font-family: 'Sora', sans-serif; font-size: 17px; font-weight: 600;">720</span>
+                <span style="font-size: 12px; color: #8a8073;">kcal</span>
+              </div>
+            </div>
+            <div style="height: 1px; background: #24211a; margin: 0 18px;"></div>
+            <div style="display: flex; align-items: center; gap: 14px; padding: 15px 18px;">
+              <div style="width: 38px; height: 38px; border-radius: 12px; border: 1px dashed #4a4230; display: grid; place-items: center; flex: none;">
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1.5v11M1.5 7h11" stroke="#8a8073" stroke-width="1.6" stroke-linecap="round"></path></svg>
+              </div>
+              <span style="font-size: 15px; font-weight: 500; color: #8a8073;">Add dinner &mdash; 660 kcal to work with</span>
+            </div>
+          </div>
+        </div>
+        <p style="margin: 0; width: 390px; font-size: 13.5px; line-height: 1.5; color: #8a8073;">Quick actions are 4-up, always reachable, always the same four. Log rows carry the number on the right edge so the column scans vertically.</p>
+      </div>
+
+      <div style="flex: 0 0 auto; display: flex; flex-direction: column; gap: 12px;">
+        <span style="font-family: 'DM Mono', monospace; font-size: 10.5px; letter-spacing: 0.14em; color: #8a8073;">CONTRIBUTOR ROWS &amp; ADAPTIVE NOTE</span>
+        <div style="width: 390px; display: flex; flex-direction: column; gap: 12px;">
+          <div style="background: #201d16; border: 1px solid #35301f; border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 10px;">
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <span style="width: 7px; height: 7px; border-radius: 50%; background: #d2a132;"></span>
+              <span style="font-family: 'DM Mono', monospace; font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: #d2a132;">Adjusted for you</span>
+            </div>
+            <p style="margin: 0; font-family: 'Sora', sans-serif; font-size: 19px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.3;">Short sleep and a hard session &mdash; we moved 180 kcal to protein and pushed your run to tomorrow.</p>
+            <div style="display: flex; gap: 8px; margin-top: 2px;">
+              <span style="font-size: 13px; font-weight: 600; color: #17150f; background: #d2a132; padding: 9px 14px; border-radius: 999px;">Sounds good</span>
+              <span style="font-size: 13px; font-weight: 600; color: #dcd4c6; border: 1px solid #4a4230; padding: 9px 14px; border-radius: 999px;">Keep my targets</span>
+            </div>
+          </div>
+          <div style="background: #17150f; border: 1px solid #24211a; border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 16px;">
+            <span style="font-family: 'Sora', sans-serif; font-size: 16px; font-weight: 600; letter-spacing: -0.03em;">What's driving today</span>
+            <div style="display: flex; flex-direction: column; gap: 7px;">
+              <div style="display: flex; align-items: baseline; justify-content: space-between;">
+                <span style="font-size: 14.5px;">Sleep debt</span>
+                <span style="font-size: 13.5px; font-weight: 600; color: #d97a5c;">Needs care</span>
+              </div>
+              <div style="height: 4px; border-radius: 2px; background: #2a261c;"><div style="width: 34%; height: 4px; border-radius: 2px; background: #d97a5c;"></div></div>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 7px;">
+              <div style="display: flex; align-items: baseline; justify-content: space-between;">
+                <span style="font-size: 14.5px;">Protein intake</span>
+                <span style="font-size: 13.5px; font-weight: 600; color: #43b39b;">Optimal</span>
+              </div>
+              <div style="height: 4px; border-radius: 2px; background: #2a261c;"><div style="width: 86%; height: 4px; border-radius: 2px; background: #43b39b;"></div></div>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 7px;">
+              <div style="display: flex; align-items: baseline; justify-content: space-between;">
+                <span style="font-size: 14.5px;">Training load</span>
+                <span style="font-size: 13.5px; font-weight: 600; color: #d2a132;">Watch</span>
+              </div>
+              <div style="height: 4px; border-radius: 2px; background: #2a261c;"><div style="width: 62%; height: 4px; border-radius: 2px; background: #d2a132;"></div></div>
+            </div>
+          </div>
+        </div>
+        <p style="margin: 0; width: 390px; font-size: 13.5px; line-height: 1.5; color: #8a8073;">Every automatic adjustment is visible, explained in one sentence, and reversible in one tap. State words carry the color; bars stay thin so a list of six still reads as a list.</p>
+      </div>
+
+      <div style="flex: 0 0 auto; display: flex; flex-direction: column; gap: 12px;">
+        <span style="font-family: 'DM Mono', monospace; font-size: 10.5px; letter-spacing: 0.14em; color: #8a8073;">CONTROLS &amp; TAB BAR</span>
+        <div style="width: 390px; display: flex; flex-direction: column; gap: 14px;">
+          <div style="display: flex; gap: 10px; align-items: center;">
+            <span style="font-size: 15px; font-weight: 600; color: #17150f; background: #d2a132; padding: 13px 20px; border-radius: 999px;" style-hover="background: #e8a553;">Log it</span>
+            <span style="font-size: 15px; font-weight: 600; color: #f7f2ea; border: 1px solid #4a4230; padding: 12px 20px; border-radius: 999px;" style-hover="border-color: #d2a132;">Adjust</span>
+            <span style="font-size: 15px; font-weight: 600; color: #d2a132; padding: 12px 8px;">Skip</span>
+          </div>
+          <div style="display: flex; gap: 6px; background: #17150f; border: 1px solid #24211a; border-radius: 999px; padding: 4px;">
+            <span style="flex: 1; text-align: center; font-size: 13.5px; font-weight: 600; color: #17150f; background: #d2a132; padding: 9px 0; border-radius: 999px;">Day</span>
+            <span style="flex: 1; text-align: center; font-size: 13.5px; font-weight: 500; color: #b8ae9c; padding: 9px 0;">Week</span>
+            <span style="flex: 1; text-align: center; font-size: 13.5px; font-weight: 500; color: #b8ae9c; padding: 9px 0;">Month</span>
+          </div>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <span style="font-size: 13px; color: #dcd4c6; background: #201d16; border: 1px solid #35301f; padding: 8px 13px; border-radius: 8px;">High protein</span>
+            <span style="font-size: 13px; color: #17150f; background: #eed79a; padding: 8px 13px; border-radius: 8px;">Post-workout</span>
+            <span style="font-size: 13px; color: #dcd4c6; background: #201d16; border: 1px solid #35301f; padding: 8px 13px; border-radius: 8px;">15 min</span>
+            <span style="font-size: 13px; color: #dcd4c6; background: #201d16; border: 1px solid #35301f; padding: 8px 13px; border-radius: 8px;">Pantry only</span>
+          </div>
+          <div style="display: flex; align-items: center; justify-content: space-between; background: #17150f; border: 1px solid #24211a; border-radius: 24px; padding: 12px 22px;">
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 6px;">
+              <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><circle cx="11" cy="11" r="8" stroke="#d2a132" stroke-width="1.8"></circle><path d="M4 12.5c2.5-3 5-3 7 0s4.5 3 7 0" stroke="#d2a132" stroke-width="1.8" stroke-linecap="round"></path></svg>
+              <span style="font-family: 'DM Mono', monospace; font-size: 9.5px; letter-spacing: 0.1em; color: #d2a132;">TODAY</span>
+            </div>
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 6px;">
+              <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M3 15l4-5 4 3 4-7 4 4" stroke="#8a8073" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              <span style="font-family: 'DM Mono', monospace; font-size: 9.5px; letter-spacing: 0.1em; color: #8a8073;">TRENDS</span>
+            </div>
+            <div style="width: 46px; height: 46px; border-radius: 50%; background: #d2a132; display: grid; place-items: center;">
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 2v14M2 9h14" stroke="#17150f" stroke-width="2.2" stroke-linecap="round"></path></svg>
+            </div>
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 6px;">
+              <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><rect x="3" y="4" width="16" height="14" rx="3" stroke="#8a8073" stroke-width="1.8"></rect><path d="M7 9h8M7 13h5" stroke="#8a8073" stroke-width="1.8" stroke-linecap="round"></path></svg>
+              <span style="font-family: 'DM Mono', monospace; font-size: 9.5px; letter-spacing: 0.1em; color: #8a8073;">KITCHEN</span>
+            </div>
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 6px;">
+              <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><circle cx="11" cy="8" r="3.5" stroke="#8a8073" stroke-width="1.8"></circle><path d="M4.5 18c1.5-3.2 4-4.5 6.5-4.5s5 1.3 6.5 4.5" stroke="#8a8073" stroke-width="1.8" stroke-linecap="round"></path></svg>
+              <span style="font-family: 'DM Mono', monospace; font-size: 9.5px; letter-spacing: 0.1em; color: #8a8073;">YOU</span>
+            </div>
+          </div>
+        </div>
+        <p style="margin: 0; width: 390px; font-size: 13.5px; line-height: 1.5; color: #8a8073;">Brass fill means "the one thing to do here" &mdash; one per screen. Icons are 1.8px stroke, 22px, round caps, no fills. The center brass button is always log.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <section style="display: flex; flex-direction: column; gap: 24px;">
+    <div style="display: flex; align-items: baseline; gap: 14px; border-bottom: 1px solid #24211a; padding-bottom: 12px;">
+      <span style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: #8a8073;">05</span>
+      <h2 style="margin: 0; font-family: 'Sora', sans-serif; font-size: 22px; font-weight: 600; letter-spacing: -0.03em;">Voice &amp; motion</h2>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; gap: 28px;">
+      <div style="flex: 1 1 380px; background: #17150f; border: 1px solid #24211a; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 14px;">
+        <span style="font-family: 'DM Mono', monospace; font-size: 10.5px; letter-spacing: 0.14em; color: #8a8073;">VOICE</span>
+        <div style="display: flex; flex-direction: column; gap: 10px;">
+          <div style="display: flex; gap: 10px; align-items: flex-start;"><span style="font-family: 'DM Mono', monospace; font-size: 11px; color: #43b39b; padding-top: 2px;">YES</span><span style="font-size: 14.5px; line-height: 1.5; color: #dcd4c6;">&ldquo;Rough night. Let's keep today easy and eat a bit more protein.&rdquo;</span></div>
+          <div style="display: flex; gap: 10px; align-items: flex-start;"><span style="font-family: 'DM Mono', monospace; font-size: 11px; color: #d97a5c; padding-top: 2px;">NO</span><span style="font-size: 14.5px; line-height: 1.5; color: #8a8073;">&ldquo;You failed your sleep goal. Deficit required.&rdquo;</span></div>
+        </div>
+        <p style="margin: 0; font-size: 14px; line-height: 1.55; color: #b8ae9c;">Second person, present tense, one idea per sentence. Name the observation, then the adjustment. Never streaks, never guilt, never medical claims. Numbers do the arguing.</p>
+      </div>
+      <div style="flex: 1 1 380px; background: #17150f; border: 1px solid #24211a; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 14px;">
+        <span style="font-family: 'DM Mono', monospace; font-size: 10.5px; letter-spacing: 0.14em; color: #8a8073;">MOTION</span>
+        <p style="margin: 0; font-size: 14px; line-height: 1.55; color: #b8ae9c;">Scrub tracks the finger with zero lag and no easing &mdash; direct manipulation must feel physical. Everything else: 180ms ease-out for state, 260ms for sheets, numbers count up on first paint only. Rings draw once on entry, never loop. No parallax, no bounce.</p>
+        <div style="display: flex; gap: 10px; align-items: center; margin-top: 4px;">
+          <span style="font-family: 'DM Mono', monospace; font-size: 11px; color: #dcd4c6; background: #2a261c; padding: 7px 11px; border-radius: 8px;">180ms state</span>
+          <span style="font-family: 'DM Mono', monospace; font-size: 11px; color: #dcd4c6; background: #2a261c; padding: 7px 11px; border-radius: 8px;">260ms sheet</span>
+          <span style="font-family: 'DM Mono', monospace; font-size: 11px; color: #dcd4c6; background: #2a261c; padding: 7px 11px; border-radius: 8px;">1:1 scrub</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1280,&quot;height&quot;:900}}">
+class Component extends DCLogic {
+  state = { i: 12 };
+  xs = [20,43,67,90,113,137,160,183,207,230,253,277,300,323,347,370];
+  ys = [118,116,110,108,106,92,89,88,82,68,58,55,46,32,27,25];
+  vals = [0,40,160,200,240,540,600,620,740,1020,1220,1280,1460,1740,1840,1840];
+  times = ['6:00a','7:00a','8:00a','9:00a','10:00a','11:00a','12:00p','1:00p','2:00p','3:00p','4:00p','5:00p','6:00p','7:00p','8:00p','9:00p'];
+
+  pick = (e) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    const f = Math.min(1, Math.max(0, (e.clientX - r.left - 20) / (r.width - 40)));
+    const i = Math.round(f * 15);
+    if (i !== this.state.i) this.setState({ i });
+  };
+
+  renderVals() {
+    const i = this.state.i;
+    return {
+      scrubX: this.xs[i],
+      scrubY: this.ys[i],
+      scrubValue: this.vals[i].toLocaleString(),
+      scrubTime: this.times[i],
+      onScrub: this.pick,
+      onScrubMove: (e) => { if (e.buttons === 1 || e.pointerType === 'touch') this.pick(e); }
+    };
+  }
+}
+
+</script>
+</body>
+</html>

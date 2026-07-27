@@ -1,2 +1,0 @@
-DROP INDEX "pantry_items_household_normalized_name_unique";--> statement-breakpoint
-CREATE UNIQUE INDEX "pantry_items_household_normalized_name_unique" ON "pantry_items" USING btree ("household_id","normalized_name") WHERE "pantry_items"."removed_at" is null;

@@ -1,7 +1,0 @@
-{
-  "extends": "../typescript-config/library.json",
-  "compilerOptions": {
-    "rootDir": "."
-  },
-  "include": ["**/*.ts"]
-}

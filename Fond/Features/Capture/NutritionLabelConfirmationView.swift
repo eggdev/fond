@@ -1,0 +1,192 @@
+import SwiftUI
+
+struct NutritionLabelConfirmationView: View {
+    @Bindable var model: AnalysisViewModel
+    let didConfirm: () -> Void
+    let didSaveRecipe: (Recipe) -> Void
+
+    @State private var recipeName = ""
+    @State private var savedRecipeName: String?
+    @State private var errorMessage: String?
+
+    var body: some View {
+        FondScaffold(chapter: model.phase == .confirmed ? "SAVED · NUTRITION LABEL" : "REVIEW · NUTRITION LABEL") {
+            VStack(alignment: .leading, spacing: 12) {
+                Text(model.phase == .confirmed ? "The label is counted." : "Count what you ate.")
+                    .fondType(FondTypography.title()).foregroundStyle(FondColor.textPrimary)
+                    .accessibilityAddTraits(.isHeader)
+                Text("Fond reads the printed values once. You choose consumed servings; all multiplication happens locally on this device.")
+                    .fondType(FondTypography.body()).foregroundStyle(FondColor.textBodyWarm)
+            }
+
+            if let label = model.nutritionLabel {
+                VStack(alignment: .leading, spacing: 12) {
+                    sectionLabel("EXTRACTED SERVING")
+                    metric(
+                        "Serving size",
+                        "\(label.servingSizeAmount.formatted(.number.precision(.fractionLength(0...2)))) \(label.servingSizeUnit)"
+                    )
+                    if let container = label.servingsPerContainer {
+                        metric(
+                            "Servings per container",
+                            container.formatted(.number.precision(.fractionLength(0...2)))
+                        )
+                    }
+                    HStack {
+                        Text("Field confidence")
+                            .foregroundStyle(FondColor.textPrimary)
+                        Spacer()
+                        ConfidenceBadge(confidence: label.confidence)
+                    }
+                    .font(.callout.weight(.semibold))
+                }
+                .accessibilityIdentifier("label-extracted-serving")
+
+                VStack(alignment: .leading, spacing: 10) {
+                    sectionLabel("CONSUMED SERVINGS")
+                    AmountControl(
+                        amount: model.consumedServings,
+                        unit: model.consumedServings == 1 ? "serving" : "servings",
+                        style: .household,
+                        maximum: 100,
+                        numeralSize: 28,
+                        accessibilityName: "this label",
+                        amountIdentifier: "label-consumed-servings",
+                        decrementIdentifier: "label-servings-decrement",
+                        incrementIdentifier: "label-servings-increment",
+                        onChange: applyServings
+                    )
+                    .disabled(model.phase == .confirmed)
+                }
+
+                if let totals = model.labelTotals {
+                    VStack(alignment: .leading, spacing: 12) {
+                        sectionLabel("LOCAL TOTAL")
+                        Text("\(totals.calories.formatted(.number.precision(.fractionLength(0...1)))) kcal")
+                            .font(.system(.largeTitle, design: .serif, weight: .semibold).monospacedDigit())
+                            .foregroundStyle(FondColor.textPrimary)
+                            .accessibilityIdentifier("label-total-calories")
+                        ViewThatFits(in: .horizontal) {
+                            HStack(spacing: 22) {
+                                macro("Protein", totals.proteinGrams)
+                                macro("Carbs", totals.carbohydrateGrams)
+                                macro("Fat", totals.fatGrams)
+                            }
+                            VStack(alignment: .leading, spacing: 8) {
+                                macro("Protein", totals.proteinGrams)
+                                macro("Carbs", totals.carbohydrateGrams)
+                                macro("Fat", totals.fatGrams)
+                            }
+                        }
+                    }
+                    .accessibilityElement(children: .contain)
+                    .accessibilityIdentifier("label-local-totals")
+                }
+            }
+
+            if model.phase == .confirmed {
+                VStack(alignment: .leading, spacing: 12) {
+                    sectionLabel("REUSE THIS LABEL")
+                    TextField("Recipe name", text: $recipeName, prompt: Text("e.g. Yogurt cup"))
+                        .foregroundStyle(FondColor.textPrimary)
+                        .padding(.vertical, 10)
+                        .overlay(alignment: .bottom) {
+                            Rectangle().fill(FondColor.border).frame(height: 1)
+                        }
+                        .accessibilityIdentifier("recipe-name")
+                    Button("Save as recipe") {
+                        Task { await saveRecipe() }
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .tint(FondColor.State.optimal)
+                    .disabled(recipeName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                    .accessibilityIdentifier("save-as-recipe")
+                    if let savedRecipeName {
+                        Label("Saved \(savedRecipeName)", systemImage: "checkmark.circle.fill")
+                            .foregroundStyle(FondColor.State.optimal)
+                            .accessibilityIdentifier("recipe-saved")
+                    }
+                }
+            }
+
+            if let errorMessage {
+                Text(errorMessage)
+                    .font(.footnote)
+                    .foregroundStyle(FondColor.State.needsCare)
+                    .accessibilityLabel("Error: \(errorMessage)")
+                    .accessibilityIdentifier("label-servings-error")
+            }
+        } action: {
+            if model.phase == .confirmed {
+                EmptyView()
+            } else {
+                Button("Confirm label meal", action: confirm)
+                    .primaryActionStyle()
+                .accessibilityIdentifier("label-confirm-meal")
+            }
+        }
+    }
+
+    private func metric(_ label: String, _ value: String) -> some View {
+        HStack(alignment: .firstTextBaseline) {
+            Text(label).foregroundStyle(FondColor.textSecondary)
+            Spacer()
+            Text(value)
+                .font(.body.monospacedDigit().weight(.semibold))
+                .foregroundStyle(FondColor.textPrimary)
+        }
+        .accessibilityElement(children: .combine)
+    }
+
+    private func macro(_ label: String, _ value: Double?) -> some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text(label.uppercased())
+                .font(.caption2.weight(.semibold))
+                .foregroundStyle(FondColor.textSecondary)
+            Text(value.map { "\($0.formatted(.number.precision(.fractionLength(0...1)))) g" } ?? "Not read")
+                .font(.callout.monospacedDigit().weight(.medium))
+                .foregroundStyle(FondColor.textPrimary)
+        }
+        .accessibilityElement(children: .combine)
+    }
+
+    private func sectionLabel(_ text: String) -> some View {
+        Text(text)
+            .font(.caption.weight(.semibold))
+            .tracking(1.15)
+            .foregroundStyle(FondColor.State.optimal)
+    }
+
+
+    /// Applies a stepped servings value. The stepper can only emit bounded,
+    /// finite numbers, so the failure path here is the model rejecting a value
+    /// outside its own range rather than an unparseable string.
+    private func applyServings(_ servings: Double) {
+        do {
+            try model.setConsumedServings(servings)
+            errorMessage = nil
+        } catch {
+            errorMessage = "Enter a value from 0.01 to 100 servings."
+        }
+    }
+
+    private func confirm() {
+        guard errorMessage == nil else { return }
+        do {
+            try model.confirm()
+            didConfirm()
+        } catch {
+            errorMessage = "The label values could not be confirmed."
+        }
+    }
+
+    private func saveRecipe() async {
+        do {
+            let recipe = try await model.saveRecipe(named: recipeName)
+            savedRecipeName = recipe.name
+            didSaveRecipe(recipe)
+        } catch {
+            errorMessage = "This recipe could not be saved."
+        }
+    }
+}

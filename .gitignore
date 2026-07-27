@@ -1,8 +1,26 @@
+.worktrees/
+
+# Generated Xcode project and local build state
+Fond.xcodeproj/
+DerivedData/
+*.xcuserstate
+
+# Local configuration, secrets, and generated runtime state
+Config/Debug.local.xcconfig
+Config/Release.local.xcconfig
+FondGateway/node_modules/
+FondGateway/dist/
+FondGateway/.env*
+
+deploy/dgx/.env
+# Design-session and verification artifacts
+.serena/
+.superpowers/
+.artifacts/
+
+# DGX spike inputs and machine-readable evidence can contain private payloads
+deploy/dgx/evidence/*.json
+deploy/dgx/evidence/*.jpg
+
+
 node_modules
-.nx
-dist
-build
-.DS_Store
-.env
-.env.*
-.hermes/

@@ -1,4 +1,0 @@
-{
-  "extends": "../typescript-config/library.json",
-  "include": ["**/*.ts"]
-}
