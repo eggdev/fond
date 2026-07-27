@@ -55,10 +55,10 @@ struct IngredientRow: View {
     }
 
     private var amountStepper: some View {
-        AmountStepper(
+        AmountControl(
             amount: item.amount,
             unit: item.unit,
-            step: item.amountStep,
+            style: item.amountStyle,
             maximum: item.maximumAmount,
             numeralSize: 17,
             accessibilityName: item.name,

@@ -21,6 +21,21 @@ enum FoodMeasurement: Equatable, Sendable {
         ounceSpellings.contains(unit.lowercased())
     }
 
+    /// Cooking measures. Dimensionally these are volumes and conversion needs
+    /// that, but they are counted and fractioned rather than nudged: half a
+    /// cup, not a cup plus a few millilitres.
+    private static let householdSpellings: Set<String> = [
+        "cup", "cups",
+        "tsp", "teaspoon", "teaspoons",
+        "tbsp", "tablespoon", "tablespoons"
+    ]
+
+    static func isHouseholdUnit(_ unit: String) -> Bool {
+        householdSpellings.contains(
+            unit.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+        )
+    }
+
     private static let masses: [String: Double] = [
         "g": 1, "gram": 1, "grams": 1, "gramme": 1, "grammes": 1,
         "mg": 0.001, "milligram": 0.001, "milligrams": 0.001,

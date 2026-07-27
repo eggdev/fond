@@ -35,6 +35,14 @@ struct UITestCaptureCamera: CaptureCameraProviding {
         return .submit(image)
     }
 }
+
+struct UITestUnavailableCaptureCamera: CaptureCameraProviding {
+    let isAvailable = false
+
+    func beginCapture() -> CaptureCameraAction {
+        .presentSystemCamera
+    }
+}
 #endif
 
 struct CameraPicker: UIViewControllerRepresentable {

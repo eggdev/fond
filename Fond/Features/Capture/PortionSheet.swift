@@ -113,10 +113,10 @@ struct PortionSheet: View {
     }
 
     private var stepper: some View {
-        AmountStepper(
+        AmountControl(
             amount: amount,
             unit: selectedOption?.unit ?? "",
-            step: selectedOption?.step ?? 1,
+            style: FoodAmountStyle(unit: selectedOption?.unit ?? ""),
             maximum: selectedOption?.maximumAmount ?? FoodCandidate.maximumServingQuantity,
             numeralSize: 40,
             accessibilityName: candidate.name,

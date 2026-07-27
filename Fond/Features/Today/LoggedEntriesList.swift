@@ -1,13 +1,13 @@
 import SwiftUI
 
-/// The day's logged meals, chronologically.
+/// The day's confirmed and unresolved meal ledger, in stable chronological order.
 ///
-/// Swipe actions are the design's intent for this list. Delete routes through a
-/// confirmation because a swipe is far easier to trigger by accident than a
-/// button, and a deleted meal is not recoverable from here.
+/// Only confirmed meals keep the existing swipe/context edit and delete affordances.
+/// Unresolved quick logs expose only their state-legal explicit actions.
 struct LoggedEntriesList: View {
-    let meals: [Meal]
+    let entries: [TodayLedgerEntry]
     let totalCalories: Double
+    let quickLogModel: QuickLogViewModel
     let onEdit: (Meal) -> Void
     let onDelete: (Meal) -> Void
 
@@ -15,9 +15,9 @@ struct LoggedEntriesList: View {
         VStack(alignment: .leading, spacing: FondMetrics.Space.step12) {
             SectionHeader("Logged", metadata: summary)
 
-            if meals.isEmpty {
+            if entries.isEmpty {
                 FondCard {
-                    Text("Nothing logged yet. Use the button below to add your first meal.")
+                    Text("Nothing logged yet. Meals you log will appear here.")
                         .fondType(FondTypography.body())
                         .foregroundStyle(FondColor.textSecondary)
                         .fixedSize(horizontal: false, vertical: true)
@@ -26,9 +26,10 @@ struct LoggedEntriesList: View {
             } else {
                 FondCard(padding: 0) {
                     VStack(spacing: 0) {
-                        ForEach(Array(meals.enumerated()), id: \.element.id) { index, meal in
-                            row(meal)
-                            if index < meals.count - 1 { FondDivider() }
+                        ForEach(entries) { entry in
+                            entryRow(entry)
+                                .transition(.opacity)
+                            if entry.id != entries.last?.id { FondDivider() }
                         }
                     }
                 }
@@ -38,10 +39,43 @@ struct LoggedEntriesList: View {
 
     private var summary: String {
         let kcal = totalCalories.rounded().formatted(.number.precision(.fractionLength(0)))
-        return "\(meals.count) \(meals.count == 1 ? "entry" : "entries") · \(kcal) kcal"
+        let confirmedCount = entries.reduce(into: 0) { count, entry in
+            if case .confirmed = entry { count += 1 }
+        }
+        let unresolvedCount = entries.count - confirmedCount
+        guard unresolvedCount > 0 else {
+            return "\(confirmedCount) \(confirmedCount == 1 ? "entry" : "entries") · \(kcal) kcal"
+        }
+        return "\(confirmedCount) confirmed · \(unresolvedCount) in progress · \(kcal) kcal confirmed"
     }
 
-    private func row(_ meal: Meal) -> some View {
+    @ViewBuilder
+    private func entryRow(_ entry: TodayLedgerEntry) -> some View {
+        switch entry {
+        case .confirmed(let meal):
+            confirmedRow(meal)
+        case .unresolved(let quickLog):
+            QuickLogEntryRow(
+                entry: quickLog,
+                commandState: quickLogModel.commandState(for: quickLog.requestID),
+                commandErrorMessage: quickLogModel.commandErrorMessage(for: quickLog.requestID),
+                onRetry: {
+                    await quickLogModel.retry(
+                        requestID: quickLog.requestID,
+                        mealID: quickLog.mealID
+                    )
+                },
+                onCancel: {
+                    await quickLogModel.cancel(
+                        requestID: quickLog.requestID,
+                        mealID: quickLog.mealID
+                    )
+                }
+            )
+        }
+    }
+
+    private func confirmedRow(_ meal: Meal) -> some View {
         let occasion = MealOccasion(consumedAt: meal.consumedAt)
 
         return SwipeActionRow(
@@ -71,16 +105,10 @@ struct LoggedEntriesList: View {
             .contentShape(Rectangle())
             .onTapGesture { onEdit(meal) }
         }
-        // The swipe is the designed gesture; the context menu is the same two
-        // actions through a standard affordance, which keyboard users, Switch
-        // Control, and VoiceOver can all reach without performing a drag.
         .contextMenu {
             Button("Edit") { onEdit(meal) }
             Button("Delete", role: .destructive) { onDelete(meal) }
         }
-        // Contained rather than combined: the calorie figure stays its own
-        // element, so it is announced — and addressable — as "650 kcal" instead
-        // of being swallowed into one long row sentence.
         .accessibilityElement(children: .contain)
         .accessibilityHint("Double tap to edit. Swipe left for more actions.")
         .accessibilityIdentifier("today-meal-\(meal.id.uuidString)")
@@ -90,10 +118,5 @@ struct LoggedEntriesList: View {
         let time = meal.consumedAt.formatted(.dateTime.hour().minute())
         guard let protein = meal.macroSummary.protein.knownGrams else { return time }
         return "\(time) · \(protein.rounded().formatted(.number.precision(.fractionLength(0))))g protein"
-    }
-
-    private func accessibilityLabel(_ meal: Meal, occasion: MealOccasion) -> String {
-        let kcal = meal.confirmedCalories.rounded().formatted(.number.precision(.fractionLength(0)))
-        return "\(occasion.rawValue). \(meal.items.first?.name ?? "Meal"), \(kcal) calories, \(metadata(meal))."
     }
 }

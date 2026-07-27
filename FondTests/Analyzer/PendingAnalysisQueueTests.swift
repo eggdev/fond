@@ -24,6 +24,10 @@ final class PendingAnalysisQueueTests: XCTestCase {
             XCTAssertEqual(row["mode"], MealCaptureMode.meal.rawValue)
             XCTAssertEqual(row["hints"], "olive oil used")
             XCTAssertEqual(row["status"], PendingAnalysisStatus.processing.rawValue)
+            XCTAssertEqual(
+                row["confirmationPolicy"],
+                PendingAnalysisConfirmationPolicy.confirmationRequired.rawValue
+            )
         }
         let queue = fixture.queue(analyzer: analyzer)
 
@@ -38,6 +42,7 @@ final class PendingAnalysisQueueTests: XCTestCase {
         let storedSnapshot = await queue.snapshot(requestID: requestID)
         let snapshot = try XCTUnwrap(storedSnapshot)
         XCTAssertEqual(snapshot.status, .completed)
+        XCTAssertEqual(snapshot.confirmationPolicy, .confirmationRequired)
         XCTAssertEqual(try fixture.mealStore.fetchMeal(id: mealID)?.state, .awaitingConfirmation)
     }
 
@@ -47,16 +52,18 @@ final class PendingAnalysisQueueTests: XCTestCase {
         let analyzer = ScriptedMealAnalyzer(steps: [.success(mealResult())])
         let queue = fixture.queue(analyzer: analyzer)
 
-        let requestID = try await queue.enqueueText(
+        let requestID = try fixture.insertLegacyTextRequest(
             mealID: mealID,
             hints: "Lunch: turkey sandwich, apple, and sparkling water"
         )
+        await queue.process(requestID: requestID)
 
         let storedSnapshot = await queue.snapshot(requestID: requestID)
         let snapshot = try XCTUnwrap(storedSnapshot)
         XCTAssertNil(snapshot.imageRelativePath)
         XCTAssertEqual(snapshot.mode, .meal)
         XCTAssertEqual(snapshot.hints, "Lunch: turkey sandwich, apple, and sparkling water")
+        XCTAssertEqual(snapshot.confirmationPolicy, .confirmationRequired)
         XCTAssertNil(try fixture.mealStore.fetchMeal(id: mealID)?.imageRelativePath)
         let imagePresence = await analyzer.observedImagePresence()
         let observedHints = await analyzer.observedHints()
@@ -399,6 +406,587 @@ final class PendingAnalysisQueueTests: XCTestCase {
         XCTAssertEqual(snapshot?.status, .completed)
     }
 
+    func testQuickLogAcceptanceCommitsCanonicalIntentBeforeAnalysis() async throws {
+        let acceptedAt = Date(timeIntervalSince1970: 1_700_000_000)
+        let confirmedAt = acceptedAt.addingTimeInterval(90)
+        let fixture = try QueueFixture(now: acceptedAt)
+        let analyzer = ScriptedMealAnalyzer(steps: [.success(multiItemMealResult())])
+        let mealID = UUID()
+        let acceptance = try await fixture.queue(analyzer: analyzer).acceptQuickLog(
+            mealID: mealID,
+            hints: "  turkey sandwich and an apple  ",
+            consumedAt: acceptedAt,
+            localDay: "2023-11-14"
+        )
+
+        XCTAssertEqual(acceptance.mealID, mealID)
+        let preAnalysisCallCount = await analyzer.callCount()
+        XCTAssertEqual(preAnalysisCallCount, 0)
+        let storedPending = await fixture.queue(analyzer: analyzer)
+            .snapshot(requestID: acceptance.requestID)
+        let pending = try XCTUnwrap(storedPending)
+        XCTAssertEqual(pending.mealID, mealID)
+        XCTAssertEqual(pending.hints, "turkey sandwich and an apple")
+        XCTAssertEqual(pending.confirmationPolicy, .autoConfirm)
+        XCTAssertEqual(pending.status, .pending)
+        let shell = try XCTUnwrap(fixture.mealStore.fetchMeal(id: mealID))
+        XCTAssertEqual(shell.consumedAt, acceptedAt)
+        XCTAssertEqual(shell.localDay, "2023-11-14")
+        XCTAssertEqual(shell.state, .pendingAnalysis)
+        XCTAssertTrue(shell.items.isEmpty)
+
+        let completingQueue = fixture.queue(analyzer: analyzer, now: confirmedAt)
+        await completingQueue.process(requestID: acceptance.requestID)
+
+        let confirmed = try XCTUnwrap(fixture.mealStore.fetchMeal(id: mealID))
+        XCTAssertEqual(confirmed.id, mealID)
+        XCTAssertEqual(confirmed.consumedAt, acceptedAt)
+        XCTAssertEqual(confirmed.localDay, "2023-11-14")
+        XCTAssertEqual(confirmed.state, .confirmed)
+        XCTAssertEqual(confirmed.items.map(\.name), ["Turkey sandwich", "Apple"])
+        XCTAssertEqual(confirmed.items.map(\.calories), [410, 95])
+        XCTAssertEqual(confirmed.macroSummary.protein.knownGrams, 31.5)
+        XCTAssertEqual(confirmed.macroSummary.carbohydrate.knownGrams, 67)
+        XCTAssertEqual(confirmed.macroSummary.fat.knownGrams, 13.3)
+        XCTAssertEqual(confirmed.calorieRange, CalorieRange(lower: 505, upper: 505))
+        XCTAssertEqual(confirmed.confirmedAt, confirmedAt)
+        XCTAssertEqual(confirmed.analysisSchemaVersion, 3)
+        let completedStatus = await completingQueue
+            .snapshot(requestID: acceptance.requestID)?.status
+        XCTAssertEqual(completedStatus, .completed)
+    }
+
+    func testQuickLogAcceptanceRejectsInvalidTextWithoutWritingEitherRow() async throws {
+        for hints in ["   \n\t", String(repeating: "a", count: 2_001)] {
+            let fixture = try QueueFixture()
+            let analyzer = ScriptedMealAnalyzer(steps: [])
+
+            do {
+                _ = try await fixture.queue(analyzer: analyzer).acceptQuickLog(hints: hints)
+                XCTFail("Expected invalid quick-log text")
+            } catch {
+                XCTAssertEqual(error as? PendingAnalysisQueueError, .invalidHints)
+            }
+
+            let counts = try await fixture.database.writer.read { db in
+                (
+                    try Int.fetchOne(db, sql: "SELECT COUNT(*) FROM meals") ?? -1,
+                    try Int.fetchOne(db, sql: "SELECT COUNT(*) FROM pendingAnalyses") ?? -1
+                )
+            }
+            XCTAssertEqual(counts.0, 0)
+            XCTAssertEqual(counts.1, 0)
+        }
+    }
+
+    func testQuickLogAcceptanceRollsBackMealWhenRequestInsertFails() async throws {
+        let fixture = try QueueFixture()
+        let analyzer = ScriptedMealAnalyzer(steps: [])
+        try await fixture.database.writer.write { db in
+            try db.execute(sql: """
+                CREATE TRIGGER reject_quick_log_request
+                BEFORE INSERT ON pendingAnalyses
+                BEGIN
+                    SELECT RAISE(ABORT, 'injected request failure');
+                END
+                """)
+        }
+
+        await XCTAssertThrowsErrorAsync {
+            _ = try await fixture.queue(analyzer: analyzer).acceptQuickLog(hints: "lentil soup")
+        }
+        let counts = try await fixture.database.writer.read { db in
+            (
+                try Int.fetchOne(db, sql: "SELECT COUNT(*) FROM meals") ?? -1,
+                try Int.fetchOne(db, sql: "SELECT COUNT(*) FROM pendingAnalyses") ?? -1
+            )
+        }
+        XCTAssertEqual(counts.0, 0)
+        XCTAssertEqual(counts.1, 0)
+    }
+
+    func testQuickLogMealIdentityMakesRepeatedAcceptanceAtomicWithoutTapIdempotency() async throws {
+        let fixture = try QueueFixture()
+        let analyzer = ScriptedMealAnalyzer(steps: [])
+        let mealID = UUID()
+        let first = try await fixture.queue(analyzer: analyzer).acceptQuickLog(
+            mealID: mealID,
+            hints: "lentil soup"
+        )
+
+        do {
+            _ = try await fixture.queue(analyzer: analyzer).acceptQuickLog(
+                mealID: mealID,
+                hints: "lentil soup"
+            )
+            XCTFail("Expected duplicate identity to be rejected")
+        } catch {
+            XCTAssertEqual(error as? PendingAnalysisQueueError, .duplicateMeal)
+        }
+
+        let identities = try fixture.database.writer.read { db in
+            try Row.fetchOne(
+                db,
+                sql: """
+                SELECT
+                    COUNT(DISTINCT meals.id) AS mealCount,
+                    COUNT(DISTINCT pendingAnalyses.requestId) AS requestCount,
+                    MIN(pendingAnalyses.requestId) AS requestId
+                FROM meals
+                JOIN pendingAnalyses ON pendingAnalyses.mealId = meals.id
+                """
+            )
+        }
+        let row = try XCTUnwrap(identities)
+        XCTAssertEqual(row["mealCount"] as Int, 1)
+        XCTAssertEqual(row["requestCount"] as Int, 1)
+        XCTAssertEqual(row["requestId"] as String, first.requestID.uuidString)
+    }
+
+    func testInvalidQuickLogNutritionRollsBackTerminalWrites() async throws {
+        let invalidResults = [
+            mealResult(calories: -1),
+            mealResult(proteinGrams: -.infinity),
+            mealResult(carbohydrateGrams: .greatestFiniteMagnitude, secondCarbohydrateGrams: .greatestFiniteMagnitude),
+        ]
+
+        for result in invalidResults {
+            let fixture = try QueueFixture()
+            let analyzer = ScriptedMealAnalyzer(steps: [.success(result)])
+            let queue = fixture.queue(analyzer: analyzer)
+            let acceptance = try await queue.acceptQuickLog(hints: "grain bowl")
+
+            await queue.process(requestID: acceptance.requestID)
+
+            let meal = try XCTUnwrap(fixture.mealStore.fetchMeal(id: acceptance.mealID))
+            XCTAssertEqual(meal.state, .pendingAnalysis)
+            XCTAssertTrue(meal.items.isEmpty)
+            let storedRequest = await queue.snapshot(requestID: acceptance.requestID)
+            let request = try XCTUnwrap(storedRequest)
+            XCTAssertNotEqual(request.status, .completed)
+            XCTAssertNil(request.result)
+        }
+    }
+
+    func testAutoConfirmMealCompareAndSwapFailureRollsBackItemsAndCompletion() async throws {
+        let fixture = try QueueFixture()
+        let analyzer = ScriptedMealAnalyzer(steps: [.success(multiItemMealResult())])
+        let queue = fixture.queue(analyzer: analyzer)
+        let acceptance = try await queue.acceptQuickLog(hints: "sandwich and apple")
+        try await fixture.database.writer.write { db in
+            try db.execute(
+                sql: "UPDATE meals SET state = ? WHERE id = ?",
+                arguments: [MealState.draft.rawValue, acceptance.mealID.uuidString]
+            )
+        }
+
+        await queue.process(requestID: acceptance.requestID)
+
+        let meal = try XCTUnwrap(fixture.mealStore.fetchMeal(id: acceptance.mealID))
+        XCTAssertEqual(meal.state, .draft)
+        XCTAssertTrue(meal.items.isEmpty)
+        XCTAssertNil(meal.confirmedAt)
+        let storedRequest = await queue.snapshot(requestID: acceptance.requestID)
+        let request = try XCTUnwrap(storedRequest)
+        XCTAssertNotEqual(request.status, .completed)
+        XCTAssertNil(request.result)
+    }
+
+    func testAutoConfirmWriterFailureRollsBackItemsMealAndCompletion() async throws {
+        let fixture = try QueueFixture()
+        let analyzer = ScriptedMealAnalyzer(steps: [.success(multiItemMealResult())])
+        let queue = fixture.queue(analyzer: analyzer)
+        let acceptance = try await queue.acceptQuickLog(hints: "sandwich and apple")
+        try await fixture.database.writer.write { db in
+            try db.execute(sql: """
+                CREATE TRIGGER reject_quick_log_confirmation
+                BEFORE UPDATE OF state ON meals
+                WHEN NEW.state = 'confirmed'
+                BEGIN
+                    SELECT RAISE(ABORT, 'injected confirmation failure');
+                END
+                """)
+        }
+
+        await queue.process(requestID: acceptance.requestID)
+
+        let meal = try XCTUnwrap(fixture.mealStore.fetchMeal(id: acceptance.mealID))
+        XCTAssertEqual(meal.state, .pendingAnalysis)
+        XCTAssertTrue(meal.items.isEmpty)
+        XCTAssertNil(meal.confirmedAt)
+        let storedRequest = await queue.snapshot(requestID: acceptance.requestID)
+        let request = try XCTUnwrap(storedRequest)
+        XCTAssertNotEqual(request.status, .completed)
+        XCTAssertNil(request.result)
+    }
+
+    func testRequestCompletionFailureRollsBackConfirmedMealAndItems() async throws {
+        let fixture = try QueueFixture()
+        let analyzer = ScriptedMealAnalyzer(steps: [.success(multiItemMealResult())])
+        let queue = fixture.queue(analyzer: analyzer)
+        let acceptance = try await queue.acceptQuickLog(hints: "sandwich and apple")
+        try await fixture.database.writer.write { db in
+            try db.execute(sql: """
+                CREATE TRIGGER reject_quick_log_request_completion
+                BEFORE UPDATE OF status ON pendingAnalyses
+                WHEN NEW.status = 'completed'
+                BEGIN
+                    SELECT RAISE(ABORT, 'injected completion failure');
+                END
+                """)
+        }
+
+        await queue.process(requestID: acceptance.requestID)
+
+        let meal = try XCTUnwrap(fixture.mealStore.fetchMeal(id: acceptance.mealID))
+        XCTAssertEqual(meal.state, .pendingAnalysis)
+        XCTAssertTrue(meal.items.isEmpty)
+        XCTAssertNil(meal.confirmedAt)
+        let storedRequest = await queue.snapshot(requestID: acceptance.requestID)
+        let request = try XCTUnwrap(storedRequest)
+        XCTAssertNotEqual(request.status, .completed)
+        XCTAssertNil(request.result)
+    }
+
+    func testUnknownOrMalformedPolicyFailsClosedForDecodeRecoveryAndApply() async throws {
+        for rawPolicy in ["futurePolicy", " autoConfirm", "AUTOConfirm"] {
+            let fixture = try QueueFixture()
+            let analyzer = ScriptedMealAnalyzer(steps: [.success(mealResult())])
+            let queue = fixture.queue(analyzer: analyzer)
+            let acceptance = try await queue.acceptQuickLog(hints: "grain bowl")
+            try await fixture.database.writer.write { db in
+                try db.execute(sql: "PRAGMA ignore_check_constraints = ON")
+                try db.execute(
+                    sql: "UPDATE pendingAnalyses SET confirmationPolicy = ? WHERE requestId = ?",
+                    arguments: [rawPolicy, acceptance.requestID.uuidString]
+                )
+                try db.execute(sql: "PRAGMA ignore_check_constraints = OFF")
+            }
+
+            let decodedPolicy = await queue
+                .snapshot(requestID: acceptance.requestID)?.confirmationPolicy
+            XCTAssertEqual(decodedPolicy, .confirmationRequired)
+            await queue.process(requestID: acceptance.requestID)
+
+            let meal = try XCTUnwrap(fixture.mealStore.fetchMeal(id: acceptance.mealID))
+            XCTAssertEqual(meal.state, .awaitingConfirmation)
+            XCTAssertNil(meal.confirmedAt)
+            let recoverableRequestID = await queue.latestRecoverableRequestID()
+            XCTAssertEqual(recoverableRequestID, acceptance.requestID)
+        }
+    }
+
+    func testNullPolicyFailsClosedForDecodeRecoveryAndApplyInLowLevelCorruption() async throws {
+        let fixture = try QueueFixture()
+        let analyzer = ScriptedMealAnalyzer(steps: [.success(mealResult())])
+        let queue = fixture.queue(analyzer: analyzer)
+        let acceptance = try await queue.acceptQuickLog(hints: "grain bowl")
+        try await fixture.database.writer.write { db in
+            try db.execute(sql: """
+                CREATE TABLE pendingAnalyses_unchecked
+                AS SELECT * FROM pendingAnalyses
+                """)
+            try db.execute(sql: "DROP TABLE pendingAnalyses")
+            try db.execute(sql: """
+                ALTER TABLE pendingAnalyses_unchecked
+                RENAME TO pendingAnalyses
+                """)
+            try db.execute(
+                sql: "UPDATE pendingAnalyses SET confirmationPolicy = NULL WHERE requestId = ?",
+                arguments: [acceptance.requestID.uuidString]
+            )
+        }
+
+        let decodedPolicy = await queue
+            .snapshot(requestID: acceptance.requestID)?.confirmationPolicy
+        let recoverableRequestID = await queue.latestRecoverableRequestID()
+        XCTAssertEqual(decodedPolicy, .confirmationRequired)
+        XCTAssertEqual(recoverableRequestID, acceptance.requestID)
+
+        await queue.process(requestID: acceptance.requestID)
+
+        let meal = try XCTUnwrap(fixture.mealStore.fetchMeal(id: acceptance.mealID))
+        XCTAssertEqual(meal.state, .awaitingConfirmation)
+        XCTAssertNil(meal.confirmedAt)
+    }
+
+    func testQuickLogResultAndCancellationAreIdempotentAndMealBound() async throws {
+        let fixture = try QueueFixture()
+        let analyzer = ScriptedMealAnalyzer(steps: [
+            .success(mealResult(calories: 540)),
+            .success(mealResult(calories: 999)),
+        ])
+        let queue = fixture.queue(analyzer: analyzer)
+        let acceptance = try await queue.acceptQuickLog(hints: "grain bowl")
+        await queue.process(requestID: acceptance.requestID)
+        await queue.process(requestID: acceptance.requestID)
+
+        let analysisCallCount = await analyzer.callCount()
+        XCTAssertEqual(analysisCallCount, 1)
+        XCTAssertEqual(
+            try fixture.mealStore.fetchMeal(id: acceptance.mealID)?.items.first?.calories,
+            540
+        )
+        await XCTAssertThrowsErrorAsync {
+            _ = try await queue.cancelQuickLog(
+                requestID: acceptance.requestID,
+                mealID: UUID()
+            )
+        }
+        XCTAssertNotNil(try fixture.mealStore.fetchMeal(id: acceptance.mealID))
+
+        let deleted = try await queue.cancelQuickLog(
+            requestID: acceptance.requestID,
+            mealID: acceptance.mealID
+        )
+        XCTAssertEqual(deleted, .deleted)
+        let alreadyAbsent = try await queue.cancelQuickLog(
+            requestID: acceptance.requestID,
+            mealID: acceptance.mealID
+        )
+        XCTAssertEqual(alreadyAbsent, .alreadyAbsent)
+        XCTAssertNil(try fixture.mealStore.fetchMeal(id: acceptance.mealID))
+        let deletedSnapshot = await queue.snapshot(requestID: acceptance.requestID)
+        XCTAssertNil(deletedSnapshot)
+    }
+
+    func testCancelFirstPreventsLeasedWorkerFromRecreatingQuickLog() async throws {
+        let fixture = try QueueFixture()
+        let analyzer = LeaseReplacementAnalyzer()
+        let queue = fixture.queue(analyzer: analyzer)
+        let acceptance = try await queue.acceptQuickLog(hints: "grain bowl")
+        let processing = Task {
+            await queue.process(requestID: acceptance.requestID)
+        }
+        while await analyzer.callCount() == 0 {
+            await Task.yield()
+        }
+
+        let cancellation = try await queue.cancelQuickLog(
+            requestID: acceptance.requestID,
+            mealID: acceptance.mealID
+        )
+        XCTAssertEqual(cancellation, .deleted)
+        await analyzer.releaseFirstCall()
+        await processing.value
+
+        XCTAssertNil(try fixture.mealStore.fetchMeal(id: acceptance.mealID))
+        let cancelledSnapshot = await queue.snapshot(requestID: acceptance.requestID)
+        XCTAssertNil(cancelledSnapshot)
+    }
+
+    func testCancellationFailureRetainsMealAndRequest() async throws {
+        let fixture = try QueueFixture()
+        let analyzer = ScriptedMealAnalyzer(steps: [])
+        let queue = fixture.queue(analyzer: analyzer)
+        let acceptance = try await queue.acceptQuickLog(hints: "grain bowl")
+        try await fixture.database.writer.write { db in
+            try db.execute(sql: """
+                CREATE TRIGGER reject_quick_log_delete
+                BEFORE DELETE ON meals
+                BEGIN
+                    SELECT RAISE(ABORT, 'injected deletion failure');
+                END
+                """)
+        }
+
+        await XCTAssertThrowsErrorAsync {
+            _ = try await queue.cancelQuickLog(
+                requestID: acceptance.requestID,
+                mealID: acceptance.mealID
+            )
+        }
+
+        XCTAssertNotNil(try fixture.mealStore.fetchMeal(id: acceptance.mealID))
+        let retainedSnapshot = await queue.snapshot(requestID: acceptance.requestID)
+        XCTAssertNotNil(retainedSnapshot)
+    }
+
+    func testQuickLogRetriesPreserveIntentPolicyAndIdentity() async throws {
+        let start = Date(timeIntervalSince1970: 1_700_000_000)
+        let fixture = try QueueFixture(now: start)
+        let analyzer = ScriptedMealAnalyzer(steps: [
+            .failure(.networkUnavailable),
+            .failure(.networkUnavailable),
+            .failure(.networkUnavailable),
+            .failure(.networkUnavailable),
+            .success(mealResult()),
+        ])
+        let queue = fixture.queue(analyzer: analyzer)
+        let acceptance = try await queue.acceptQuickLog(
+            hints: "  lentil soup  ",
+            consumedAt: start,
+            localDay: "2023-11-14"
+        )
+        await queue.process(requestID: acceptance.requestID)
+        for offset in [60.0, 360.0, 2_160.0] {
+            let retryQueue = fixture.queue(analyzer: analyzer, now: start.addingTimeInterval(offset))
+            await retryQueue.processEligible(now: start.addingTimeInterval(offset))
+        }
+
+        let storedManual = await queue.snapshot(requestID: acceptance.requestID)
+        let manual = try XCTUnwrap(storedManual)
+        XCTAssertEqual(manual.status, .manualRetry)
+        XCTAssertEqual(manual.mealID, acceptance.mealID)
+        XCTAssertEqual(manual.hints, "lentil soup")
+        XCTAssertEqual(manual.confirmationPolicy, .autoConfirm)
+        let pendingMeal = try XCTUnwrap(fixture.mealStore.fetchMeal(id: acceptance.mealID))
+        XCTAssertEqual(pendingMeal.consumedAt, start)
+        XCTAssertEqual(pendingMeal.localDay, "2023-11-14")
+
+        await queue.retryNow(requestID: acceptance.requestID)
+
+        let storedCompleted = await queue.snapshot(requestID: acceptance.requestID)
+        let completed = try XCTUnwrap(storedCompleted)
+        XCTAssertEqual(completed.requestID, acceptance.requestID)
+        XCTAssertEqual(completed.mealID, acceptance.mealID)
+        XCTAssertEqual(completed.hints, "lentil soup")
+        XCTAssertEqual(completed.confirmationPolicy, .autoConfirm)
+        let confirmedMeal = try XCTUnwrap(fixture.mealStore.fetchMeal(id: acceptance.mealID))
+        XCTAssertEqual(confirmedMeal.consumedAt, start)
+        XCTAssertEqual(confirmedMeal.localDay, "2023-11-14")
+        XCTAssertEqual(confirmedMeal.state, .confirmed)
+    }
+
+    func testConcurrentManualRetryCallsAreSingleFlightForTheRequest() async throws {
+        let fixture = try QueueFixture()
+        let analyzer = BlockingRetryAnalyzer()
+        let queue = fixture.queue(analyzer: analyzer)
+        let acceptance = try await queue.acceptQuickLog(hints: "grain bowl")
+        try await fixture.database.writer.write { db in
+            try db.execute(
+                sql: """
+                UPDATE pendingAnalyses
+                SET status = ?, nextAttemptAt = NULL, lastErrorCode = ?,
+                    leaseToken = NULL, leaseExpiresAt = NULL
+                WHERE requestId = ?
+                """,
+                arguments: [
+                    PendingAnalysisStatus.manualRetry.rawValue,
+                    "network",
+                    acceptance.requestID.uuidString,
+                ]
+            )
+        }
+
+        async let firstRetry: Void = queue.retryNow(requestID: acceptance.requestID)
+        while await analyzer.callCount() == 0 {
+            await Task.yield()
+        }
+        async let repeatedRetry: Void = queue.retryNow(requestID: acceptance.requestID)
+        for _ in 0..<50 { await Task.yield() }
+        let callCountWhileBlocked = await analyzer.callCount()
+        XCTAssertEqual(callCountWhileBlocked, 1)
+
+        await analyzer.release()
+        _ = await (firstRetry, repeatedRetry)
+        let snapshot = await queue.snapshot(requestID: acceptance.requestID)
+        XCTAssertEqual(snapshot?.status, .completed)
+        XCTAssertEqual(
+            try fixture.mealStore.fetchMeal(id: acceptance.mealID)?.state,
+            .confirmed
+        )
+    }
+
+    func testQuickLogRetryReplacementRejectsTheStaleLeaseResult() async throws {
+        let fixture = try QueueFixture()
+        let analyzer = LeaseReplacementAnalyzer()
+        let queue = fixture.queue(analyzer: analyzer)
+        let acceptance = try await queue.acceptQuickLog(hints: "grain bowl")
+        let staleWorker = Task {
+            await queue.process(requestID: acceptance.requestID)
+        }
+        while await analyzer.callCount() == 0 {
+            await Task.yield()
+        }
+
+        await queue.retryNow(requestID: acceptance.requestID)
+        await analyzer.releaseFirstCall()
+        await staleWorker.value
+
+        let meal = try XCTUnwrap(fixture.mealStore.fetchMeal(id: acceptance.mealID))
+        XCTAssertEqual(meal.state, .confirmed)
+        XCTAssertEqual(meal.items.first?.calories, 680)
+        XCTAssertEqual(meal.calorieRange, CalorieRange(lower: 680, upper: 680))
+        let snapshot = await queue.snapshot(requestID: acceptance.requestID)
+        XCTAssertEqual(snapshot?.status, .completed)
+    }
+
+    @MainActor
+    func testCoordinatorDeactivationLetsInFlightProcessingFinishWithoutRestarting() async {
+        let queue = WakeObservingQueue(blockFirstProcess: true)
+        let coordinator = AnalysisRetryCoordinator(queue: queue)
+        coordinator.activate()
+        while await queue.processCount() == 0 {
+            await Task.yield()
+        }
+
+        coordinator.deactivate()
+        coordinator.queueDidChange()
+        await queue.releaseFirstProcess()
+        for _ in 0..<50 { await Task.yield() }
+
+        let deactivatedCount = await queue.processCount()
+        let cancellationObserved = await queue.firstProcessObservedCancellation()
+        XCTAssertEqual(deactivatedCount, 1)
+        XCTAssertFalse(cancellationObserved)
+
+        coordinator.activate()
+        for _ in 0..<100 where await queue.processCount() < 2 {
+            await Task.yield()
+        }
+        let reactivatedCount = await queue.processCount()
+        XCTAssertEqual(reactivatedCount, 2)
+        coordinator.deactivate()
+    }
+
+    @MainActor
+    func testCoordinatorIgnoresQueueChangesWhileDeactivatedUntilActivation() async {
+        let queue = WakeObservingQueue()
+        let coordinator = AnalysisRetryCoordinator(queue: queue)
+
+        coordinator.queueDidChange()
+        for _ in 0..<20 { await Task.yield() }
+        let deactivatedProcessCount = await queue.processCount()
+        XCTAssertEqual(deactivatedProcessCount, 0)
+
+        coordinator.activate()
+        for _ in 0..<100 where await queue.processCount() == 0 {
+            await Task.yield()
+        }
+        let activatedProcessCount = await queue.processCount()
+        XCTAssertEqual(activatedProcessCount, 1)
+        coordinator.deactivate()
+    }
+
+    @MainActor
+    func testCoordinatorWakeDoesNotCancelOrOverlapInFlightProcessing() async {
+        let queue = WakeObservingQueue(blockFirstProcess: true)
+        let coordinator = AnalysisRetryCoordinator(queue: queue)
+        coordinator.activate()
+        while await queue.processCount() == 0 {
+            await Task.yield()
+        }
+
+        coordinator.queueDidChange()
+        for _ in 0..<20 { await Task.yield() }
+        let processCountBeforeRelease = await queue.processCount()
+        let concurrentCountBeforeRelease = await queue.maximumConcurrentProcessCount()
+        let cancellationObserved = await queue.firstProcessObservedCancellation()
+        XCTAssertEqual(processCountBeforeRelease, 1)
+        XCTAssertEqual(concurrentCountBeforeRelease, 1)
+        XCTAssertFalse(cancellationObserved)
+
+        await queue.releaseFirstProcess()
+        for _ in 0..<100 where await queue.processCount() < 2 {
+            await Task.yield()
+        }
+        let finalProcessCount = await queue.processCount()
+        let finalConcurrentCount = await queue.maximumConcurrentProcessCount()
+        XCTAssertEqual(finalProcessCount, 2)
+        XCTAssertEqual(finalConcurrentCount, 1)
+        coordinator.deactivate()
+    }
 }
 
 private struct QueueFixture {
@@ -429,6 +1017,42 @@ private struct QueueFixture {
         let url = directory.appending(path: "\(mealID.uuidString.lowercased()).jpg")
         try Data([0xff, 0xd8, 0xff, 0xd9]).write(to: url, options: .atomic)
         return url
+    }
+
+    func insertLegacyTextRequest(mealID: UUID, hints: String) throws -> UUID {
+        let requestID = UUID()
+        try database.writer.write { db in
+            try db.execute(
+                sql: """
+                INSERT INTO meals (id, consumedAt, localDay, mode, state)
+                VALUES (?, ?, ?, ?, ?)
+                """,
+                arguments: [
+                    mealID.uuidString,
+                    now,
+                    LocalDay.identifier(for: now),
+                    MealCaptureMode.meal.rawValue,
+                    MealState.pendingAnalysis.rawValue,
+                ]
+            )
+            try db.execute(
+                sql: """
+                INSERT INTO pendingAnalyses (
+                    requestId, mealId, mode, hints, createdAt, updatedAt, status
+                ) VALUES (?, ?, ?, ?, ?, ?, ?)
+                """,
+                arguments: [
+                    requestID.uuidString,
+                    mealID.uuidString,
+                    MealCaptureMode.meal.rawValue,
+                    hints,
+                    now,
+                    now,
+                    PendingAnalysisStatus.pending.rawValue,
+                ]
+            )
+        }
+        return requestID
     }
 }
 
@@ -489,6 +1113,33 @@ private actor ScriptedMealAnalyzer: MealAnalyzing {
     func observedHints() -> [String?] { receivedHints }
 }
 
+private actor BlockingRetryAnalyzer: MealAnalyzing {
+    private var calls = 0
+    private var continuation: CheckedContinuation<Void, Never>?
+
+    func analyze(
+        requestID: UUID,
+        mode: MealCaptureMode,
+        imageData: Data?,
+        hints: String?
+    ) async throws -> AnalyzerResult {
+        calls += 1
+        await withCheckedContinuation { continuation in
+            self.continuation = continuation
+        }
+        return mealResult()
+    }
+
+    func callCount() -> Int {
+        calls
+    }
+
+    func release() {
+        continuation?.resume()
+        continuation = nil
+    }
+}
+
 private actor LeaseReplacementAnalyzer: MealAnalyzing {
     private var calls = 0
     private var firstContinuation: CheckedContinuation<Void, Never>?
@@ -517,25 +1168,137 @@ private actor LeaseReplacementAnalyzer: MealAnalyzing {
     }
 }
 
-private func mealResult(calories: Double = 540) -> AnalyzerResult {
-    AnalyzerResult(
+private func mealResult(
+    calories: Double = 540,
+    proteinGrams: Double? = 22,
+    carbohydrateGrams: Double? = 68,
+    secondCarbohydrateGrams: Double? = nil
+) -> AnalyzerResult {
+    var items = [AnalyzerMealItem(
+        name: "Grain bowl",
+        amount: 1,
+        unit: "bowl",
+        calories: calories,
+        proteinGrams: proteinGrams,
+        carbohydrateGrams: carbohydrateGrams,
+        fatGrams: 18,
+        confidence: .medium
+    )]
+    if let secondCarbohydrateGrams {
+        items.append(AnalyzerMealItem(
+            name: "Side",
+            amount: 1,
+            unit: "serving",
+            calories: 1,
+            proteinGrams: 1,
+            carbohydrateGrams: secondCarbohydrateGrams,
+            fatGrams: 1,
+            confidence: .medium
+        ))
+    }
+    let lower = calories.isFinite && calories >= 60 ? calories - 60 : 0
+    let upper = calories.isFinite && calories >= 0 ? calories + 80 : 80
+    return AnalyzerResult(
         schemaVersion: 3,
         model: testModelProvenance,
-        items: [AnalyzerMealItem(
-            name: "Grain bowl",
-            amount: 1,
-            unit: "bowl",
-            calories: calories,
-            proteinGrams: 22,
-            carbohydrateGrams: 68,
-            fatGrams: 18,
-            confidence: .medium
-        )],
+        items: items,
         nutritionLabel: nil,
-        calorieRange: CalorieRange(lower: calories - 60, upper: calories + 80),
+        calorieRange: CalorieRange(lower: lower, upper: upper),
         clarificationPrompts: [AnalyzerClarificationPrompt(
             code: .dressing,
             question: "Was dressing included?"
         )]
     )
+}
+
+private func multiItemMealResult() -> AnalyzerResult {
+    AnalyzerResult(
+        schemaVersion: 3,
+        model: testModelProvenance,
+        items: [
+            AnalyzerMealItem(
+                name: "Turkey sandwich",
+                amount: 1,
+                unit: "sandwich",
+                calories: 410,
+                proteinGrams: 31,
+                carbohydrateGrams: 42,
+                fatGrams: 13,
+                confidence: .high
+            ),
+            AnalyzerMealItem(
+                name: "Apple",
+                amount: 1,
+                unit: "apple",
+                calories: 95,
+                proteinGrams: 0.5,
+                carbohydrateGrams: 25,
+                fatGrams: 0.3,
+                confidence: .high
+            ),
+        ],
+        nutritionLabel: nil,
+        calorieRange: CalorieRange(lower: 450, upper: 620),
+        clarificationPrompts: []
+    )
+}
+
+private actor WakeObservingQueue: AnalysisQueueCoordinating {
+    private let blockFirstProcess: Bool
+    private var processCalls = 0
+    private var activeProcesses = 0
+    private var maximumActiveProcesses = 0
+    private var firstCancellationObserved = false
+    private var firstContinuation: CheckedContinuation<Void, Never>?
+
+    init(blockFirstProcess: Bool = false) {
+        self.blockFirstProcess = blockFirstProcess
+    }
+
+    func processEligible(now: Date) async {
+        processCalls += 1
+        activeProcesses += 1
+        maximumActiveProcesses = max(maximumActiveProcesses, activeProcesses)
+        if blockFirstProcess, processCalls == 1 {
+            await withCheckedContinuation { continuation in
+                firstContinuation = continuation
+            }
+            firstCancellationObserved = Task.isCancelled
+        }
+        activeProcesses -= 1
+    }
+
+    func nextAutomaticAttemptDate() async -> Date? {
+        nil
+    }
+
+    func reconcileOrphanedImages(now: Date, gracePeriod: TimeInterval) async {}
+
+    func processCount() -> Int {
+        processCalls
+    }
+
+    func maximumConcurrentProcessCount() -> Int {
+        maximumActiveProcesses
+    }
+
+    func firstProcessObservedCancellation() -> Bool {
+        firstCancellationObserved
+    }
+
+    func releaseFirstProcess() {
+        firstContinuation?.resume()
+        firstContinuation = nil
+    }
+}
+
+private func XCTAssertThrowsErrorAsync(
+    _ expression: () async throws -> Void,
+    file: StaticString = #filePath,
+    line: UInt = #line
+) async {
+    do {
+        try await expression()
+        XCTFail("Expected expression to throw", file: file, line: line)
+    } catch {}
 }

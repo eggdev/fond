@@ -7,7 +7,19 @@ struct MealCaptureRecord: Sendable {
 }
 
 @MainActor
-final class MealCaptureLifecycle {
+protocol QuickLogLifecycleServing: AnyObject {
+    func submitQuickLog(hints: String) async throws -> QuickLogAcceptance
+    func quickLogLifecycleRecords() -> AsyncThrowingStream<[QuickLogLifecycleRecord], Error>
+    func quickLogLifecycleRecord(requestID: UUID) async throws -> QuickLogLifecycleRecord?
+    func retryQuickLog(requestID: UUID, mealID: UUID) async throws
+    func cancelQuickLog(
+        requestID: UUID,
+        mealID: UUID
+    ) async throws -> QuickLogCancellationOutcome
+}
+
+@MainActor
+final class MealCaptureLifecycle: QuickLogLifecycleServing {
     private let queue: PendingAnalysisQueue
     private let retryCoordinator: AnalysisRetryCoordinator
     private let mealStore: MealStore
@@ -78,6 +90,10 @@ final class MealCaptureLifecycle {
         AnalysisViewModel(lifecycle: self, fixedNow: fixedNow)
     }
 
+    func makeQuickLogViewModel() -> QuickLogViewModel {
+        QuickLogViewModel(lifecycle: self)
+    }
+
     func makeBarcodeViewModel(
         now: @escaping @Sendable () -> Date = { .now },
         localDayAtSave: @escaping @Sendable (Date) -> String = { LocalDay.identifier(for: $0) }
@@ -137,10 +153,22 @@ final class MealCaptureLifecycle {
         )
     }
 
-    func submitText(hints: String) async throws -> UUID {
-        let requestID = try await queue.enqueueText(mealID: UUID(), hints: hints)
+
+    func submitQuickLog(hints: String) async throws -> QuickLogAcceptance {
+        let acceptance = try await queue.acceptQuickLog(hints: hints)
         retryCoordinator.queueDidChange()
-        return requestID
+        return acceptance
+    }
+
+    func quickLogLifecycleRecords() -> AsyncThrowingStream<[QuickLogLifecycleRecord], Error> {
+        mealStore.quickLogLifecycleRecords()
+    }
+
+    func quickLogLifecycleRecord(requestID: UUID) async throws -> QuickLogLifecycleRecord? {
+        let store = mealStore
+        return try await Task.detached {
+            try store.quickLogLifecycleRecord(requestID: requestID)
+        }.value
     }
 
     func load(requestID: UUID) async throws -> MealCaptureRecord? {
@@ -235,6 +263,23 @@ final class MealCaptureLifecycle {
     func retryNow(requestID: UUID) async {
         await queue.retryNow(requestID: requestID)
         retryCoordinator.queueDidChange()
+    }
+
+    func retryQuickLog(requestID: UUID, mealID: UUID) async throws {
+        try await queue.retryQuickLog(requestID: requestID, mealID: mealID)
+        retryCoordinator.queueDidChange()
+    }
+
+    func cancelQuickLog(
+        requestID: UUID,
+        mealID: UUID
+    ) async throws -> QuickLogCancellationOutcome {
+        let outcome = try await queue.cancelQuickLog(
+            requestID: requestID,
+            mealID: mealID
+        )
+        retryCoordinator.queueDidChange()
+        return outcome
     }
 
     func correct(_ item: MealItem, in meal: Meal) throws -> Meal {

@@ -6,6 +6,7 @@ import XCTest
 /// shell actually presents it, that every tab reaches a real screen, and that
 /// none of them is a placeholder. Screenshots are written alongside as evidence
 /// for design review.
+@MainActor
 final class ShellNavigationUITests: XCTestCase {
     private var app: XCUIApplication!
 
@@ -70,6 +71,7 @@ final class ShellNavigationUITests: XCTestCase {
     func testTheShellPresentsExactlyTheFourDesignedTabs() {
         app = launchCompletedApp()
         _ = app.descendants(matching: .any)["today-target"].waitForExistence(timeout: 8)
+        revealFondTabs(in: app)
 
         for expected in ["Today", "Trends", "Plan", "Library"] {
             XCTAssertTrue(tabButton(expected).exists, "The \(expected) tab is missing.")
@@ -100,40 +102,79 @@ final class ShellNavigationUITests: XCTestCase {
         capture("05-preferences")
     }
 
-    // MARK: - Log pill
+    // MARK: - Quick-log chrome
 
-    func testTheLogPillShowsTheDaysBalanceAndOpensTheLogSheet() {
+    func testLaunchComposerScrollAndCompactLogChrome() {
         app = launchCompletedApp()
-        _ = app.descendants(matching: .any)["today-target"].waitForExistence(timeout: 8)
+        let composer = app.descendants(matching: .any)["quick-log-composer"].firstMatch
+        XCTAssertTrue(composer.waitForExistence(timeout: 8))
+        XCTAssertFalse(app.keyboards.firstMatch.exists, "Launch must not raise the keyboard.")
+        XCTAssertFalse(app.tabBars.buttons["Today"].isHittable, "Composer and native tabs must not coexist.")
 
+        revealFondTabs(in: app)
         let pill = app.descendants(matching: .any)["log-pill"].firstMatch
-        XCTAssertTrue(pill.waitForExistence(timeout: 5), "The log pill is not presented above the tab bar.")
-        XCTAssertTrue(
-            pill.label.contains("left") || pill.label.contains("over"),
-            "The pill should carry the day's balance; its label was \"\(pill.label)\"."
-        )
+        XCTAssertTrue(pill.waitForExistence(timeout: 5))
+        XCTAssertTrue(pill.label.contains("left") || pill.label.contains("over"))
+        XCTAssertFalse(composer.exists)
 
         pill.tap()
-        XCTAssertTrue(
-            app.descendants(matching: .any)["log-sheet"].waitForExistence(timeout: 5),
-            "Tapping the pill did not open the log sheet."
-        )
-        capture("06-log-sheet")
+        XCTAssertTrue(composer.waitForExistence(timeout: 5))
+        XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 5))
+        XCTAssertFalse(app.tabBars.buttons["Today"].isHittable)
     }
 
-    /// Every way of recording a meal is reachable from the one sheet.
-    func testLogSheetOffersEveryCaptureMode() {
+    func testCompactLogReturnsFromEveryTabAndPreservesDraft() {
         app = launchCompletedApp()
-        _ = app.descendants(matching: .any)["today-target"].waitForExistence(timeout: 8)
-        app.descendants(matching: .any)["log-pill"].firstMatch.tap()
-        _ = app.descendants(matching: .any)["log-sheet"].waitForExistence(timeout: 5)
+        let field = app.textFields["quick-log-field"]
+        XCTAssertTrue(field.waitForExistence(timeout: 8))
+        field.tap()
+        field.typeText("draft survives navigation")
 
-        XCTAssertTrue(app.buttons["Analyze a meal"].exists, "Photo capture is unreachable from the log sheet.")
-        XCTAssertTrue(app.descendants(matching: .any)["log-mode-scan"].exists, "Barcode scan is unreachable.")
-        XCTAssertTrue(
-            app.descendants(matching: .any)["log-mode-search"].exists,
-            "Food search is unreachable."
-        )
+        for tab in ["Trends", "Plan", "Library"] {
+            selectTab(tab)
+            let pill = app.descendants(matching: .any)["log-pill"].firstMatch
+            XCTAssertTrue(pill.waitForExistence(timeout: 5))
+            pill.tap()
+            XCTAssertTrue(field.waitForExistence(timeout: 5), "Compact Log did not return from \(tab).")
+            XCTAssertEqual(field.value as? String, "draft survives navigation")
+            XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 5))
+        }
+    }
+
+    func testCompactLogRestoresLiveTodayFromHistoricalDateAndDetail() {
+        app = launchCompletedApp()
+        let previousDay = Self.localDay(daysFromToday: -1)
+        let historical = app.buttons["date-rail-day-\(previousDay)"]
+        XCTAssertTrue(historical.waitForExistence(timeout: 8))
+        historical.tap()
+        XCTAssertTrue(app.descendants(matching: .any)["log-pill"].waitForExistence(timeout: 5))
+        app.descendants(matching: .any)["log-pill"].tap()
+        XCTAssertTrue(app.textFields["quick-log-field"].waitForExistence(timeout: 5))
+
+        app.buttons["quick-log-keyboard-done"].tap()
+        let details = app.buttons["today-hero-detail"]
+        XCTAssertTrue(details.waitForExistence(timeout: 5))
+        details.tap()
+        XCTAssertTrue(app.descendants(matching: .any)["energy-detail-chart"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.descendants(matching: .any)["log-pill"].waitForExistence(timeout: 5))
+        app.descendants(matching: .any)["log-pill"].tap()
+        XCTAssertTrue(app.textFields["quick-log-field"].waitForExistence(timeout: 5))
+    }
+
+    func testComposerMenuExposesOnlyDirectCaptureRoutes() {
+        app = launchCompletedApp()
+        _ = app.descendants(matching: .any)["quick-log-composer"].waitForExistence(timeout: 8)
+        openQuickLogMenu(in: app)
+
+        for identifier in [
+            "quick-log-menu-photo",
+            "quick-log-menu-scan",
+            "quick-log-menu-nutrition-label",
+            "quick-log-menu-search",
+        ] {
+            XCTAssertTrue(app.buttons[identifier].exists, "\(identifier) is unreachable.")
+        }
+        XCTAssertFalse(app.buttons["capture-mode-description"].exists)
     }
 
     /// Logging offers to take itself back, and undoing restores the previous total.
@@ -163,9 +204,21 @@ final class ShellNavigationUITests: XCTestCase {
     }
 
     private func selectTab(_ title: String) {
+        revealFondTabs(in: app)
         let button = tabButton(title)
         XCTAssertTrue(button.waitForExistence(timeout: 5), "The \(title) tab is missing.")
         button.tap()
+    }
+
+    private static func localDay(daysFromToday: Int) -> String {
+        let calendar = Calendar.current
+        let date = calendar.date(byAdding: .day, value: daysFromToday, to: Date()) ?? Date()
+        let formatter = DateFormatter()
+        formatter.calendar = calendar
+        formatter.locale = Locale(identifier: "en_US_POSIX")
+        formatter.timeZone = calendar.timeZone
+        formatter.dateFormat = "yyyy-MM-dd"
+        return formatter.string(from: date)
     }
 
     private func capture(_ name: String) {

@@ -151,10 +151,10 @@ struct BarcodeConfirmationView: View {
     private func servingEditor(_ candidate: FoodCandidate) -> some View {
         VStack(alignment: .leading, spacing: 10) {
             sectionLabel("AMOUNT EATEN")
-            AmountStepper(
+            AmountControl(
                 amount: model.servingQuantity,
                 unit: candidate.servingDescription,
-                step: 0.5,
+                style: .household,
                 maximum: FoodCandidate.maximumServingQuantity,
                 numeralSize: 28,
                 accessibilityName: model.editedName,

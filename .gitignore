@@ -21,3 +21,6 @@ deploy/dgx/.env
 # DGX spike inputs and machine-readable evidence can contain private payloads
 deploy/dgx/evidence/*.json
 deploy/dgx/evidence/*.jpg
+
+
+node_modules

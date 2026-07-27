@@ -30,7 +30,7 @@ struct LogPill: View {
         }
         .buttonStyle(.plain)
         .accessibilityLabel(accessibilityLabel)
-        .accessibilityHint("Opens the log sheet")
+        .accessibilityHint("Returns to live Today and focuses quick log")
         .accessibilityIdentifier("log-pill")
         .onLongPressGesture { longPressAction?() }
     }

@@ -18,21 +18,16 @@ final class DeterministicJourneyUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["Chicken thigh, cooked"].waitForExistence(timeout: 4))
         XCTAssertTrue(app.staticTexts["209 kcal"].exists)
 
-        openPhotoCapture(in: app)
-        app.buttons["capture-mode-label"].tap()
-        XCTAssertTrue(app.descendants(matching: .any)["capture-label-framing"].waitForExistence(timeout: 3))
-        app.buttons["capture-camera"].tap()
+        openDirectTool("Nutrition Label", identifier: "quick-log-menu-nutrition-label", in: app)
         XCTAssertTrue(app.staticTexts["Count what you ate."].waitForExistence(timeout: 5))
-        let increment = app.buttons["label-servings-increment"]
-        scrollToHittable(increment, in: app)
-        // Half a serving per tap, up from the label's own single serving.
-        for _ in 0..<3 {
-            increment.tap()
-        }
-        XCTAssertEqual(
-            app.staticTexts["label-consumed-servings"].value as? String,
-            "2.5 servings"
-        )
+        let wholeServings = app.buttons["label-consumed-servings-whole"]
+        let fractionServings = app.buttons["label-consumed-servings-fraction"]
+        scrollToHittable(wholeServings, in: app)
+        // Two and a half servings, picked up from the label's own single serving.
+        chooseAmount("label-consumed-servings-whole-2", fromMenu: "label-consumed-servings-whole", in: app)
+        chooseAmount("label-consumed-servings-fraction-half", fromMenu: "label-consumed-servings-fraction", in: app)
+        XCTAssertEqual(wholeServings.value as? String, "2")
+        XCTAssertEqual(fractionServings.value as? String, "one half")
         XCTAssertTrue(app.staticTexts["400 kcal"].waitForExistence(timeout: 3))
         app.buttons["Confirm label meal"].tap()
         XCTAssertTrue(app.staticTexts["The label is counted."].waitForExistence(timeout: 4))
@@ -42,8 +37,7 @@ final class DeterministicJourneyUITests: XCTestCase {
         app = launchKeepingState(arguments: ["-ui-analysis-offline"])
         XCTAssertTrue(app.staticTexts["209 kcal"].waitForExistence(timeout: 4))
         XCTAssertTrue(app.staticTexts["400 kcal"].exists)
-        openPhotoCapture(in: app)
-        app.buttons["capture-camera"].tap()
+        openDirectTool("Photo", identifier: "quick-log-menu-photo", in: app)
         XCTAssertTrue(app.staticTexts["The photo is safe offline."].waitForExistence(timeout: 5))
         XCTAssertTrue(app.buttons["Retry now"].exists)
 
@@ -96,43 +90,77 @@ final class DeterministicJourneyUITests: XCTestCase {
         XCTAssertFalse(app.descendants(matching: .any)["today-target"].exists)
     }
 
-    func testDescribedMealCanBeEstimatedWithoutPhoto() {
-        let app = launchFresh(arguments: ["-ui-completed"])
+    func testPersistentDescriptionResolvesInlineCanBeEditedAndUndone() {
+        let app = launchFresh(arguments: ["-ui-completed", "-ui-analysis-delay"])
 
-        openPhotoCapture(in: app)
-        app.buttons["capture-mode-description"].tap()
-        XCTAssertTrue(app.staticTexts["Tell Fond what you had."].waitForExistence(timeout: 3))
-        app.buttons["capture-occasion-lunch"].tap()
-        let description = app.textFields["capture-meal-description"]
-        description.tap()
-        description.typeText("Turkey sandwich, apple, and sparkling water")
-        app.buttons["capture-analyze-description"].tap()
+        let field = app.textFields["quick-log-field"]
+        XCTAssertTrue(field.waitForExistence(timeout: 6))
+        field.tap()
+        field.typeText("Turkey sandwich, apple, and sparkling water")
+        app.buttons["quick-log-send"].tap()
 
-        XCTAssertTrue(app.staticTexts["Make the estimate yours."].waitForExistence(timeout: 5))
-        XCTAssertEqual(app.staticTexts["analysis-item-name-0"].label, "Chicken grain bowl")
-        scrollToHittable(app.buttons["Confirm meal"], in: app)
-        app.buttons["Confirm meal"].tap()
-        XCTAssertTrue(app.staticTexts["This meal is yours."].waitForExistence(timeout: 4))
-        app.buttons["Done"].tap()
-        XCTAssertTrue(app.staticTexts["510 kcal"].waitForExistence(timeout: 4))
-    }
+        XCTAssertTrue(
+            app.staticTexts["Turkey sandwich, apple, and sparkling water"].waitForExistence(timeout: 4)
+        )
+        XCTAssertTrue(app.staticTexts["Chicken grain bowl"].waitForExistence(timeout: 8))
+        XCTAssertTrue(app.descendants(matching: .any)["undo-toast"].waitForExistence(timeout: 4))
 
-    func testDescriptionDraftRequiresDiscardConfirmation() {
-        let app = launchFresh(arguments: ["-ui-completed"])
-
-        openPhotoCapture(in: app)
-        app.buttons["capture-mode-description"].tap()
-        let description = app.textFields["capture-meal-description"]
-        description.tap()
-        description.typeText("Oatmeal with berries and almond butter")
+        let confirmedRow = app.descendants(matching: .any)
+            .matching(NSPredicate(format: "identifier BEGINSWITH 'today-meal-'"))
+            .firstMatch
+        XCTAssertTrue(confirmedRow.waitForExistence(timeout: 4))
+        confirmedRow.tap()
+        XCTAssertTrue(app.staticTexts["EDIT LOGGED MEAL"].waitForExistence(timeout: 4))
         app.buttons["Cancel"].tap()
 
-        XCTAssertTrue(app.staticTexts["Discard this meal?"].waitForExistence(timeout: 3))
-        app.buttons["Keep Editing"].tap()
-        XCTAssertEqual(
-            app.textFields["capture-meal-description"].value as? String,
-            "Oatmeal with berries and almond butter"
-        )
+        XCTAssertTrue(app.buttons["undo-log"].waitForExistence(timeout: 4))
+        app.buttons["undo-log"].tap()
+        XCTAssertTrue(app.staticTexts["Chicken grain bowl"].waitForNonExistence(timeout: 6))
+    }
+
+    func testComposerDraftSurvivesDirectSearchCancellationAndDescribeIsGone() {
+        let app = launchFresh(arguments: ["-ui-completed"])
+
+        let field = app.textFields["quick-log-field"]
+        XCTAssertTrue(field.waitForExistence(timeout: 6))
+        field.tap()
+        field.typeText("Oatmeal with berries and almond butter")
+
+        openDirectTool("Search", identifier: "quick-log-menu-search", in: app)
+        XCTAssertTrue(app.textFields["food-search-query"].waitForExistence(timeout: 5))
+        app.buttons["food-search-cancel"].tap()
+
+        XCTAssertTrue(field.waitForExistence(timeout: 5))
+        XCTAssertEqual(field.value as? String, "Oatmeal with berries and almond butter")
+        XCTAssertFalse(app.buttons["capture-mode-description"].exists)
+    }
+
+    func testDirectCaptureCancellationReturnsThePreservedDraftToComposer() {
+        let app = launchFresh(arguments: ["-ui-completed", "-ui-camera-unavailable"])
+        let field = app.textFields["quick-log-field"]
+        XCTAssertTrue(field.waitForExistence(timeout: 6))
+        field.tap()
+        field.typeText("Draft survives every capture tool")
+
+        for tool in [
+            ("Photo", "quick-log-menu-photo"),
+            ("Nutrition Label", "quick-log-menu-nutrition-label"),
+        ] {
+            openDirectTool(tool.0, identifier: tool.1, in: app)
+            XCTAssertTrue(
+                app.descendants(matching: .any)["capture-camera-unavailable"]
+                    .waitForExistence(timeout: 5)
+            )
+            app.buttons["Cancel"].firstMatch.tap()
+            XCTAssertTrue(field.waitForExistence(timeout: 5))
+            XCTAssertEqual(field.value as? String, "Draft survives every capture tool")
+        }
+
+        openDirectTool("Scan", identifier: "quick-log-menu-scan", in: app)
+        XCTAssertTrue(app.staticTexts["Scan the package."].waitForExistence(timeout: 5))
+        app.buttons["Cancel"].firstMatch.tap()
+        XCTAssertTrue(field.waitForExistence(timeout: 5))
+        XCTAssertEqual(field.value as? String, "Draft survives every capture tool")
     }
 
     func testForegroundHealthRefreshUpdatesTodayActivityCredit() {
@@ -143,9 +171,10 @@ final class DeterministicJourneyUITests: XCTestCase {
 
         XCTAssertTrue(app.staticTexts["Target 2,350"].waitForExistence(timeout: 5))
         app.buttons["today-target-explanation"].tap()
-        XCTAssertTrue(app.staticTexts[
+        let equation = app.staticTexts[
             "2,500 kcal − 300 kcal + 150 kcal = 2,350 kcal today"
-        ].waitForExistence(timeout: 3))
+        ]
+        scrollToHittable(equation, in: app)
     }
 
     func testTrendsShowsLatestLocallyPersistedAppleHealthData() {
@@ -154,7 +183,7 @@ final class DeterministicJourneyUITests: XCTestCase {
             "-ui-live-health"
         ])
 
-        app.tabBars.buttons["Trends"].tap()
+        selectFondTab("Trends", in: app)
 
         XCTAssertTrue(app.descendants(matching: .any)[
             "live-health-summary"
@@ -186,7 +215,7 @@ final class DeterministicJourneyUITests: XCTestCase {
             "2,500 kcal − 300 kcal + 0 kcal = 2,200 kcal today"
         ].waitForExistence(timeout: 3))
 
-        app.tabBars.buttons["Trends"].tap()
+        selectFondTab("Trends", in: app)
         XCTAssertTrue(app.descendants(matching: .any)["trends-evidence"].waitForExistence(timeout: 4))
         XCTAssertTrue(app.staticTexts["Eligible"].exists)
         XCTAssertTrue(app.staticTexts["+100 kcal"].exists)
@@ -232,36 +261,24 @@ final class DeterministicJourneyUITests: XCTestCase {
         XCTAssertTrue(app.descendants(matching: .any)["today-target"].waitForExistence(timeout: 6))
     }
 
-    /// Capture now lives behind the log pill rather than a Today toolbar button.
-    private func openPhotoCapture(in app: XCUIApplication) {
-        let pill = app.descendants(matching: .any)["log-pill"].firstMatch
-        XCTAssertTrue(pill.waitForExistence(timeout: 6))
-        pill.tap()
-        XCTAssertTrue(app.buttons["Analyze a meal"].waitForExistence(timeout: 4))
-        app.buttons["Analyze a meal"].tap()
-        XCTAssertTrue(app.staticTexts["Show the whole meal."].waitForExistence(timeout: 5))
-        XCTAssertTrue(app.textFields["capture-meal-description"].exists)
-        XCTAssertTrue(app.buttons["capture-camera"].isHittable)
+    private func openDirectTool(
+        _ name: String,
+        identifier: String,
+        in app: XCUIApplication
+    ) {
+        openQuickLogMenu(in: app)
+        let tool = app.buttons[identifier]
+        XCTAssertTrue(tool.waitForExistence(timeout: 5), "\(name) is missing from quick log.")
+        tool.tap()
     }
 
     /// The Settings gear is gone; its content lives under Library › Preferences.
     private func openPreferences(in app: XCUIApplication) {
-        app.tabBars.buttons["Library"].tap()
+        selectFondTab("Library", in: app)
         let preferences = app.descendants(matching: .any)["library-preferences"].firstMatch
         XCTAssertTrue(preferences.waitForExistence(timeout: 5))
         preferences.tap()
         XCTAssertTrue(app.descendants(matching: .any)["settings-export-json"].waitForExistence(timeout: 5))
     }
 
-    private func scrollToHittable(
-        _ element: XCUIElement,
-        in app: XCUIApplication,
-        file: StaticString = #filePath,
-        line: UInt = #line
-    ) {
-        for _ in 0..<12 where !element.isHittable {
-            app.scrollViews.firstMatch.swipeUp()
-        }
-        XCTAssertTrue(element.isHittable, file: file, line: line)
-    }
 }

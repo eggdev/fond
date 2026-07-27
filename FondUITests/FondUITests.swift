@@ -153,7 +153,7 @@ final class FondUITests: XCTestCase {
         }
         captureTask6("today-with-meal")
 
-        app.tabBars.buttons["Today"].tap()
+        selectFondTab("Today", in: app)
         XCTAssertTrue(app.staticTexts["Chicken thigh, cooked"].waitForExistence(timeout: 3))
         // Rows open the editor on tap now, rather than exposing a separate
         // "Edit <name>" button the way the History list did.
@@ -169,10 +169,10 @@ final class FondUITests: XCTestCase {
         scrollToHittable(save, in: app)
         save.tap()
 
-        app.tabBars.buttons["Today"].tap()
+        selectFondTab("Today", in: app)
         XCTAssertTrue(app.staticTexts["188 kcal"].waitForExistence(timeout: 3))
 
-        app.tabBars.buttons["Today"].tap()
+        selectFondTab("Today", in: app)
         XCTAssertEqual(
             app.staticTexts.matching(NSPredicate(format: "label == 'Chicken thigh, cooked'")).count,
             1
@@ -184,7 +184,7 @@ final class FondUITests: XCTestCase {
             app.swipeDown()
         }
         captureTask6("history-complete")
-        app.tabBars.buttons["Trends"].tap()
+        selectFondTab("Trends", in: app)
         XCTAssertTrue(app.staticTexts["Trends"].waitForExistence(timeout: 3))
         captureTask6("trends-empty")
 
@@ -195,7 +195,7 @@ final class FondUITests: XCTestCase {
         app.launch()
         XCTAssertTrue(app.staticTexts["188 kcal"].waitForExistence(timeout: 3))
 
-        app.tabBars.buttons["Today"].tap()
+        selectFondTab("Today", in: app)
         XCTAssertTrue(app.buttons["Mark day incomplete"].waitForExistence(timeout: 3))
         app.buttons["Mark day incomplete"].tap()
         XCTAssertTrue(app.buttons["Mark day complete"].waitForExistence(timeout: 3))
@@ -209,7 +209,7 @@ final class FondUITests: XCTestCase {
         confirmDelete.tap()
         XCTAssertFalse(app.staticTexts["Chicken thigh, cooked"].waitForExistence(timeout: 2))
 
-        app.tabBars.buttons["Today"].tap()
+        selectFondTab("Today", in: app)
         XCTAssertTrue(app.descendants(matching: .any)["today-entries-empty"].waitForExistence(timeout: 3))
         XCTAssertFalse(app.staticTexts["188 kcal"].exists)
     }
@@ -224,13 +224,15 @@ final class FondUITests: XCTestCase {
         ])
 
         XCTAssertTrue(app.descendants(matching: .any)["today-target"].waitForExistence(timeout: 3))
-        XCTAssertTrue(app.tabBars.buttons["Today"].isHittable)
+        XCTAssertTrue(app.descendants(matching: .any)["quick-log-composer"].isHittable)
+        XCTAssertTrue(app.buttons["quick-log-menu"].isHittable)
         openFoodSearch(in: app)
         XCTAssertTrue(app.textFields["food-search-query"].waitForExistence(timeout: 3))
         XCTAssertTrue(app.buttons["food-search-submit"].exists)
         let cancel = app.buttons["food-search-cancel"]
         XCTAssertTrue(cancel.isHittable)
         cancel.tap()
+        revealFondTabs(in: app)
         XCTAssertTrue(app.tabBars.buttons["Library"].isHittable)
         XCTAssertTrue(app.tabBars.buttons["Trends"].isHittable)
     }
@@ -300,7 +302,7 @@ final class FondUITests: XCTestCase {
             "Dark"
         ])
 
-        app.tabBars.buttons["Trends"].tap()
+        selectFondTab("Trends", in: app)
         XCTAssertTrue(app.descendants(matching: .any)["trends-evidence"].waitForExistence(timeout: 4))
         let chart = app.descendants(matching: .any)["weight-trend-chart"]
         XCTAssertTrue(chart.exists)
@@ -325,7 +327,7 @@ final class FondUITests: XCTestCase {
             "Dark"
         ])
 
-        app.tabBars.buttons["Trends"].tap()
+        selectFondTab("Trends", in: app)
         XCTAssertTrue(app.descendants(matching: .any)["trends-evidence"].waitForExistence(timeout: 4))
         let eligibility = app.staticTexts["Target held"]
         for _ in 0..<5 where !eligibility.isHittable {
@@ -349,7 +351,7 @@ final class FondUITests: XCTestCase {
             "YES"
         ])
 
-        app.tabBars.buttons["Trends"].tap()
+        selectFondTab("Trends", in: app)
         XCTAssertTrue(app.descendants(matching: .any)["trends-evidence"].waitForExistence(timeout: 4))
         let eligibility = app.staticTexts["Target held"]
         for _ in 0..<24 where !eligibility.isHittable {
@@ -362,23 +364,13 @@ final class FondUITests: XCTestCase {
     }
 
     func testPhotoCandidateCorrectionConfirmationAndRecipeReuse() {
-        let app = launch(arguments: ["-ui-completed"])
+        // Reduce motion: the amount dropdowns are SwiftUI menus, and their
+        // presentation animation otherwise keeps the app from ever going idle.
+        let app = launch(arguments: [
+            "-ui-completed", "-UIAccessibilityReduceMotionEnabled", "YES"
+        ])
         openPhotoCapture(in: app)
-        app.buttons["capture-mode-description"].tap()
-        app.buttons["capture-occasion-dinner"].tap()
-        let description = app.textFields["capture-meal-description"]
-        description.tap()
-        description.typeText("Grilled salmon, rice, and roasted broccoli")
-        captureTask10("00-description-input")
-        app.buttons["capture-mode-meal"].tap()
-        XCTAssertEqual(
-            app.textFields["capture-meal-description"].value as? String,
-            "Grilled salmon, rice, and roasted broccoli"
-        )
-
-        XCTAssertTrue(app.descendants(matching: .any)["capture-meal-framing"].waitForExistence(timeout: 3))
-        captureTask10("01-meal-framing")
-        app.buttons["capture-camera"].tap()
+        captureTask10("01-direct-photo")
 
         XCTAssertTrue(app.staticTexts["Make the estimate yours."].waitForExistence(timeout: 5))
         XCTAssertTrue(app.descendants(matching: .any)["analysis-calorie-range"].exists)
@@ -390,10 +382,15 @@ final class FondUITests: XCTestCase {
         let itemCalories = app.staticTexts["analysis-item-calories-0"]
         XCTAssertEqual(itemCalories.label, "510 kcal")
         // Calories are read-only: the estimate is corrected by saying how much
-        // was eaten, and one step off "1 bowl" is half a bowl more.
-        let increment = app.buttons["analysis-item-increment-0"]
-        scrollToHittable(increment, in: app)
-        increment.tap()
+        // was eaten, and "1 bowl" becomes half a bowl more through the
+        // fraction dropdown a counted unit deserves.
+        chooseAmount(
+            "analysis-item-amount-0-fraction-half",
+            fromMenu: "analysis-item-amount-0-fraction",
+            in: app
+        )
+        XCTAssertEqual(app.buttons["analysis-item-amount-0-whole"].value as? String, "1")
+        XCTAssertEqual(app.buttons["analysis-item-amount-0-fraction"].value as? String, "one half")
         XCTAssertTrue(app.staticTexts["765 kcal"].waitForExistence(timeout: 4))
         captureTask10("03-meal-correction")
 
@@ -419,45 +416,60 @@ final class FondUITests: XCTestCase {
 
         app.buttons["Done"].tap()
         XCTAssertTrue(app.staticTexts["765 kcal"].waitForExistence(timeout: 4))
-        openPhotoCapture(in: app)
-        let useRecipe = app.buttons["Use Post-run bowl"]
-        scrollToHittable(useRecipe, in: app)
-        useRecipe.tap()
-        let loggedRecipeCalories = app.staticTexts.matching(NSPredicate(format: "label == '765 kcal'"))
-        XCTAssertTrue(loggedRecipeCalories.element(boundBy: 1).waitForExistence(timeout: 4))
-        captureTask10("06-recipe-used")
+        selectFondTab("Library", in: app)
+        XCTAssertTrue(app.staticTexts["Post-run bowl"].waitForExistence(timeout: 5))
+        captureTask10("06-recipe-preserved")
     }
 
     func testNutritionLabelServingMathStaysLocal() {
-        let app = launch(arguments: ["-ui-completed"])
-        openPhotoCapture(in: app)
-        app.buttons["capture-mode-label"].tap()
-
-        XCTAssertTrue(app.descendants(matching: .any)["capture-label-framing"].waitForExistence(timeout: 3))
-        captureTask10("07-label-framing")
-        app.buttons["capture-camera"].tap()
+        // Reduce motion: see the note on the photo-correction test above.
+        let app = launch(arguments: [
+            "-ui-completed", "-UIAccessibilityReduceMotionEnabled", "YES"
+        ])
+        openNutritionLabelCapture(in: app)
+        captureTask10("07-direct-label")
 
         XCTAssertTrue(app.staticTexts["Count what you ate."].waitForExistence(timeout: 5))
         XCTAssertTrue(app.descendants(matching: .any)["label-extracted-serving"].exists)
-        let servings = app.staticTexts["label-consumed-servings"]
-        XCTAssertEqual(servings.value as? String, "1 serving")
+        let wholeServings = app.buttons["label-consumed-servings-whole"]
+        let fractionServings = app.buttons["label-consumed-servings-fraction"]
+        XCTAssertTrue(wholeServings.waitForExistence(timeout: 3))
+        XCTAssertEqual(wholeServings.value as? String, "1")
+        XCTAssertEqual(fractionServings.value as? String, "no fraction")
         captureTask10("08-label-candidate")
 
-        // The stepper is the only way to change an amount now, and it refuses
-        // to step down to a portion nobody could have eaten.
-        let decrement = app.buttons["label-servings-decrement"]
-        scrollToHittable(decrement, in: app)
-        decrement.tap()
-        XCTAssertEqual(servings.value as? String, "0.5 servings")
-        XCTAssertFalse(decrement.isEnabled)
+        // The dropdowns are the only way to change an amount now, and they
+        // refuse to land on a portion nobody could have eaten: no whole
+        // servings and no fraction snaps to the smallest real portion rather
+        // than logging nothing.
+        chooseAmount(
+            "label-consumed-servings-whole-0",
+            fromMenu: "label-consumed-servings-whole",
+            in: app
+        )
+        chooseAmount(
+            "label-consumed-servings-fraction-none",
+            fromMenu: "label-consumed-servings-fraction",
+            in: app
+        )
+        XCTAssertEqual(wholeServings.value as? String, "0")
+        XCTAssertEqual(fractionServings.value as? String, "one eighth")
+        XCTAssertEqual(app.staticTexts["label-total-calories"].label, "20 kcal")
 
-        // Half a serving per tap, and the local total follows every step
+        // Two and a half servings, and the local total follows every pick
         // without a separate "apply" action.
-        let increment = app.buttons["label-servings-increment"]
-        for _ in 0..<4 {
-            increment.tap()
-        }
-        XCTAssertEqual(servings.value as? String, "2.5 servings")
+        chooseAmount(
+            "label-consumed-servings-whole-2",
+            fromMenu: "label-consumed-servings-whole",
+            in: app
+        )
+        chooseAmount(
+            "label-consumed-servings-fraction-half",
+            fromMenu: "label-consumed-servings-fraction",
+            in: app
+        )
+        XCTAssertEqual(wholeServings.value as? String, "2")
+        XCTAssertEqual(fractionServings.value as? String, "one half")
         XCTAssertTrue(app.staticTexts["400 kcal"].waitForExistence(timeout: 3))
         captureTask10("09-label-servings")
 
@@ -469,10 +481,11 @@ final class FondUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["400 kcal"].waitForExistence(timeout: 4))
     }
 
+
     func testUnavailableAnalyzerPreservesPhotoAndOffersFoodSearch() {
         let app = launch(arguments: ["-ui-completed", "-ui-analysis-unavailable"])
         openPhotoCapture(in: app)
-        app.buttons["capture-camera"].tap()
+
         let searchForFood = app.buttons["analysis-search-food"]
         XCTAssertTrue(searchForFood.waitForExistence(timeout: 5))
         searchForFood.tap()
@@ -484,7 +497,7 @@ final class FondUITests: XCTestCase {
     func testCorrectingAnIngredientReplacesOnlyThatRowsNutrition() {
         let app = launch(arguments: ["-ui-completed"])
         openPhotoCapture(in: app)
-        app.buttons["capture-camera"].tap()
+
 
         let correct = app.buttons["analysis-item-correct-0"]
         XCTAssertTrue(correct.waitForExistence(timeout: 8))
@@ -541,7 +554,7 @@ final class FondUITests: XCTestCase {
     func testNoCatalogueMatchOffersAnEstimateWhenCorrectingAnIngredient() {
         let app = launch(arguments: ["-ui-completed", "-ui-food-search-empty"])
         openPhotoCapture(in: app)
-        app.buttons["capture-camera"].tap()
+
 
         let correct = app.buttons["analysis-item-correct-0"]
         XCTAssertTrue(correct.waitForExistence(timeout: 8))
@@ -566,7 +579,7 @@ final class FondUITests: XCTestCase {
     func testOfflineCaptureRelaunchesWithDurableDraftAndManualRetry() {
         var app = launch(arguments: ["-ui-completed", "-ui-analysis-offline"])
         openPhotoCapture(in: app)
-        app.buttons["capture-camera"].tap()
+
 
         XCTAssertTrue(app.staticTexts["The photo is safe offline."].waitForExistence(timeout: 5))
         XCTAssertTrue(app.buttons["Retry now"].exists)
@@ -588,7 +601,7 @@ final class FondUITests: XCTestCase {
     func testCompletedCandidateRelaunchesForConfirmation() {
         var app = launch(arguments: ["-ui-completed"])
         openPhotoCapture(in: app)
-        app.buttons["capture-camera"].tap()
+
         XCTAssertTrue(app.staticTexts["Make the estimate yours."].waitForExistence(timeout: 5))
         XCTAssertEqual(app.staticTexts["analysis-item-name-0"].label, "Chicken grain bowl")
         app.terminate()
@@ -607,11 +620,7 @@ final class FondUITests: XCTestCase {
     func testBarcodeCaptureOffersSimulatorFallbackAndRejectsInvalidGTIN() throws {
         try XCTSkipUnless(isSimulator, "A device has a real camera, so there is no fallback to offer.")
         let app = launch(arguments: ["-ui-completed"])
-        openPhotoCapture(in: app)
-        let scanBarcode = app.buttons["capture-scan-barcode"]
-        scrollToHittable(scanBarcode, in: app)
-        app.scrollViews.firstMatch.swipeUp()
-        scanBarcode.tap()
+        openBarcodeCapture(in: app)
 
         XCTAssertTrue(app.staticTexts["Scan the package."].waitForExistence(timeout: 4))
         XCTAssertTrue(app.descendants(matching: .any)["barcode-camera-unavailable"].exists)
@@ -627,23 +636,28 @@ final class FondUITests: XCTestCase {
         )
     }
 
-    /// Capture now lives behind the log pill rather than a Today toolbar button.
-    /// The Photo mode keeps the identifier and label the journey has always used.
     private func openPhotoCapture(in app: XCUIApplication) {
-        let pill = app.descendants(matching: .any)["log-pill"].firstMatch
-        XCTAssertTrue(pill.waitForExistence(timeout: 6))
-        pill.tap()
-        XCTAssertTrue(app.buttons["Analyze a meal"].waitForExistence(timeout: 4))
-        app.buttons["Analyze a meal"].tap()
-        let title = app.staticTexts["Show the whole meal."]
-        XCTAssertTrue(title.waitForExistence(timeout: 5))
-        XCTAssertTrue(title.isHittable)
-        XCTAssertTrue(app.buttons["capture-camera"].isHittable)
+        openDirectCapture(identifier: "quick-log-menu-photo", in: app)
+    }
+
+    private func openNutritionLabelCapture(in app: XCUIApplication) {
+        openDirectCapture(identifier: "quick-log-menu-nutrition-label", in: app)
+    }
+
+    private func openBarcodeCapture(in app: XCUIApplication) {
+        openDirectCapture(identifier: "quick-log-menu-scan", in: app)
+    }
+
+    private func openDirectCapture(identifier: String, in app: XCUIApplication) {
+        openQuickLogMenu(in: app)
+        let route = app.buttons[identifier]
+        XCTAssertTrue(route.waitForExistence(timeout: 5))
+        route.tap()
     }
 
     /// The Settings gear is gone; its content lives under Library › Preferences.
     private func openPreferences(in app: XCUIApplication) {
-        app.tabBars.buttons["Library"].tap()
+        selectFondTab("Library", in: app)
         let preferences = app.descendants(matching: .any)["library-preferences"].firstMatch
         XCTAssertTrue(preferences.waitForExistence(timeout: 5))
         preferences.tap()
@@ -656,18 +670,6 @@ final class FondUITests: XCTestCase {
         XCTAssertTrue(app.descendants(matching: .any)["today-target"].waitForExistence(timeout: timeout))
     }
 
-    private func scrollToHittable(
-        _ element: XCUIElement,
-        in app: XCUIApplication,
-        file: StaticString = #filePath,
-        line: UInt = #line
-    ) {
-        let scrollView = app.scrollViews.firstMatch
-        for _ in 0..<12 where !element.isHittable {
-            scrollView.swipeUp()
-        }
-        XCTAssertTrue(element.isHittable, file: file, line: line)
-    }
 
     func testSettingsRequiresExactTypedDeleteAndReturnsToOnboarding() {
         let app = launch(arguments: ["-ui-completed"])
@@ -717,7 +719,7 @@ final class FondUITests: XCTestCase {
             screen: "Today"
         )
 
-        app.tabBars.buttons["Trends"].tap()
+        selectFondTab("Trends", in: app)
         XCTAssertTrue(app.descendants(matching: .any)["trends-evidence"].waitForExistence(timeout: 6))
         assertReachableAfterScrolling(
             app.staticTexts.matching(
@@ -727,14 +729,14 @@ final class FondUITests: XCTestCase {
             screen: "Trends"
         )
 
-        app.tabBars.buttons["Plan"].tap()
+        selectFondTab("Plan", in: app)
         assertReachableAfterScrolling(
             app.descendants(matching: .any)["plan-scheduling-soon"].firstMatch,
             in: app,
             screen: "Plan"
         )
 
-        app.tabBars.buttons["Library"].tap()
+        selectFondTab("Library", in: app)
         assertReachableAfterScrolling(
             app.descendants(matching: .any)["library-preferences"].firstMatch,
             in: app,
@@ -823,7 +825,7 @@ final class FondUITests: XCTestCase {
             XCTAssertTrue(app.descendants(matching: .any)["today-target"].waitForExistence(timeout: 4))
             captureTask11("\(prefix)-today")
 
-            app.tabBars.buttons["Today"].tap()
+            selectFondTab("Today", in: app)
             XCTAssertTrue(app.descendants(matching: .any)["today-target"].waitForExistence(timeout: 4))
             // The eligible-trends fixture marks some days complete, so the row
             // reads either way depending on the seeded state.
@@ -834,16 +836,16 @@ final class FondUITests: XCTestCase {
             XCTAssertTrue(completion.waitForExistence(timeout: 4))
             captureTask11("\(prefix)-history")
 
-            app.tabBars.buttons["Trends"].tap()
+            selectFondTab("Trends", in: app)
             XCTAssertTrue(app.staticTexts["Trends"].waitForExistence(timeout: 4))
             XCTAssertTrue(app.descendants(matching: .any)["weight-trend-chart"].waitForExistence(timeout: 4))
             XCTAssertTrue(app.descendants(matching: .any)["weight-trend-chart-summary"].exists)
             captureTask11("\(prefix)-trends")
 
-            app.tabBars.buttons["Today"].tap()
+            selectFondTab("Today", in: app)
             openPhotoCapture(in: app)
             captureTask11("\(prefix)-capture")
-            app.buttons["capture-camera"].tap()
+
             XCTAssertTrue(app.staticTexts["Make the estimate yours."].waitForExistence(timeout: 6))
             captureTask11("\(prefix)-confirmation")
             app.buttons["Done"].tap()
@@ -876,7 +878,7 @@ final class FondUITests: XCTestCase {
     func testTrendsEmptyStateDirectsTheNextAction() {
         let app = launch(arguments: ["-ui-completed"])
 
-        app.tabBars.buttons["Trends"].tap()
+        selectFondTab("Trends", in: app)
         XCTAssertTrue(app.descendants(matching: .any)["trends-empty"].waitForExistence(timeout: 4))
         XCTAssertTrue(app.staticTexts["A pattern needs complete days."].exists)
     }
@@ -929,29 +931,121 @@ final class FondUITests: XCTestCase {
 
 /// The shared entry points into logging a food by name.
 ///
-/// Every suite drives the same journey — the log pill's Search mode, a query,
-/// a match, then the portion step — so it lives once here rather than being
+/// Every suite drives the same journey — the capture screen's Search tool, a
+/// query, a match, then the portion step — so it lives once here rather than
 /// retyped per test class.
+@MainActor
 extension XCTestCase {
-    /// Opens the food search screen from the log pill.
+    func scrollToHittable(
+        _ element: XCUIElement,
+        in app: XCUIApplication,
+        file: StaticString = #filePath,
+        line: UInt = #line
+    ) {
+        let todayScroll = app.scrollViews["today-scroll"]
+        let scrollView = todayScroll.isHittable
+            ? todayScroll
+            : app.scrollViews.allElementsBoundByIndex.first(where: \.isHittable)
+                ?? app.scrollViews.firstMatch
+        for _ in 0..<12 where !element.isHittable {
+            scrollView.swipeUp()
+        }
+        XCTAssertTrue(element.isHittable, file: file, line: line)
+    }
+
+    /// Household amounts are picked, not stepped: tap the dropdown, then the
+    /// option inside it. Both are buttons as far as XCUITest is concerned.
+    func chooseAmount(
+        _ optionIdentifier: String,
+        fromMenu menuIdentifier: String,
+        in app: XCUIApplication,
+        file: StaticString = #filePath,
+        line: UInt = #line
+    ) {
+        let menu = app.buttons[menuIdentifier]
+        scrollToHittable(menu, in: app, file: file, line: line)
+        menu.tap()
+        let option = app.buttons[optionIdentifier]
+        XCTAssertTrue(option.waitForExistence(timeout: 3), file: file, line: line)
+        option.tap()
+    }
+
+    func revealFondTabs(
+        in app: XCUIApplication,
+        file: StaticString = #filePath,
+        line: UInt = #line
+    ) {
+        let todayTab = app.tabBars.buttons["Today"]
+        if todayTab.isHittable { return }
+
+        let scrollView = app.scrollViews["today-scroll"]
+        XCTAssertTrue(scrollView.waitForExistence(timeout: 6), file: file, line: line)
+        let dragStart = scrollView.coordinate(
+            withNormalizedOffset: CGVector(dx: 0.5, dy: 0.32)
+        )
+        let dragEnd = scrollView.coordinate(
+            withNormalizedOffset: CGVector(dx: 0.5, dy: 0.05)
+        )
+        for _ in 0..<3 where !todayTab.isHittable {
+            dragStart.press(forDuration: 0.05, thenDragTo: dragEnd)
+        }
+        XCTAssertTrue(
+            todayTab.isHittable,
+            "Scrolling Today did not reveal the native tabs.",
+            file: file,
+            line: line
+        )
+    }
+
+    func selectFondTab(
+        _ title: String,
+        in app: XCUIApplication,
+        file: StaticString = #filePath,
+        line: UInt = #line
+    ) {
+        revealFondTabs(in: app, file: file, line: line)
+        let tab = app.tabBars.buttons[title]
+        XCTAssertTrue(tab.waitForExistence(timeout: 5), file: file, line: line)
+        tab.tap()
+    }
+
+    func openQuickLogMenu(
+        in app: XCUIApplication,
+        file: StaticString = #filePath,
+        line: UInt = #line
+    ) {
+        let menu = app.buttons["quick-log-menu"]
+        if !menu.exists {
+            let compactLog = app.descendants(matching: .any)["log-pill"].firstMatch
+            XCTAssertTrue(compactLog.waitForExistence(timeout: 5), file: file, line: line)
+            compactLog.tap()
+        }
+        XCTAssertTrue(menu.waitForExistence(timeout: 5), file: file, line: line)
+        menu.tap()
+    }
+
+    /// Opens catalogue search directly from the persistent composer menu.
     func openFoodSearch(
         in app: XCUIApplication,
         file: StaticString = #filePath,
         line: UInt = #line
     ) {
-        let pill = app.descendants(matching: .any)["log-pill"].firstMatch
-        XCTAssertTrue(pill.waitForExistence(timeout: 6), file: file, line: line)
-        pill.tap()
-        let search = app.descendants(matching: .any)["log-mode-search"].firstMatch
+        openQuickLogMenu(in: app, file: file, line: line)
+        let search = app.buttons["quick-log-menu-search"]
         XCTAssertTrue(search.waitForExistence(timeout: 4), file: file, line: line)
         search.tap()
         XCTAssertTrue(
-            app.staticTexts["FIND A FOOD"].waitForExistence(timeout: 5),
+            app.textFields["food-search-query"].waitForExistence(timeout: 5),
             "The food search screen did not open.",
             file: file,
             line: line
         )
-        XCTAssertTrue(app.textFields["food-search-query"].exists, file: file, line: line)
+        XCTAssertTrue(
+            app.staticTexts["FIND A FOOD"].exists,
+            "The food search chapter header is missing.",
+            file: file,
+            line: line
+        )
     }
 
     /// Logs one catalogue food end to end: search, first match, portion step.

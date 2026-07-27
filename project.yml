@@ -2,7 +2,7 @@ name: Fond
 options:
   minimumXcodeGenVersion: 2.46.0
   deploymentTarget:
-    iOS: "26.0"
+    iOS: "26.1"
   generateEmptyDirectories: true
 configs:
   Debug: debug

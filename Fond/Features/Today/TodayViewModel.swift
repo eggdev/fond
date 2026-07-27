@@ -53,11 +53,53 @@ enum HeroMode: String, Codable, Sendable {
     var toggled: HeroMode { self == .remaining ? .consumed : .remaining }
 }
 
+private struct TodayRailProjection: Equatable {
+    let confirmedCalories: Double
+    let macroSummary: MacroSummary
+    let confirmedEntryCount: Int
+    let unresolvedEntryCount: Int
+    let isComplete: Bool
+
+    init(snapshot: TodayLedgerSnapshot) {
+        confirmedCalories = snapshot.confirmedCalories
+        macroSummary = snapshot.macroSummary
+        confirmedEntryCount = snapshot.meals.count
+        unresolvedEntryCount = max(0, snapshot.entries.count - snapshot.meals.count)
+        isComplete = snapshot.isComplete
+    }
+}
+
+struct TodayLedgerDeliveryState: Equatable, Sendable {
+    private var generation: UInt64 = 0
+
+    mutating func beginRefresh() -> UInt64 {
+        advance()
+        return generation
+    }
+
+    mutating func didObserveSnapshot() {
+        advance()
+    }
+
+    mutating func invalidate() {
+        advance()
+    }
+
+    func acceptsRefresh(_ token: UInt64) -> Bool {
+        token == generation
+    }
+
+    private mutating func advance() {
+        generation &+= 1
+    }
+}
+
 @MainActor
 @Observable
 final class TodayViewModel {
     private(set) var target: DailyTarget?
     private(set) var meals: [Meal] = []
+    private(set) var ledgerEntries: [TodayLedgerEntry] = []
     private(set) var confirmedCalories = 0.0
     private(set) var macroSummary = MacroSummary.calculate(items: [])
     private(set) var proteinTarget: ProteinTarget?
@@ -106,6 +148,10 @@ final class TodayViewModel {
     private let aggregator: HealthAggregator
     private let calendar: Calendar
     @ObservationIgnored private var observationTask: Task<Void, Never>?
+    private var ledgerDelivery = TodayLedgerDeliveryState()
+    private var lastRailProjection: TodayRailProjection?
+    private var observationGeneration: UInt64 = 0
+    private var railGeneration: UInt64 = 0
 
     init(
         mealStore: MealStore,
@@ -172,7 +218,7 @@ final class TodayViewModel {
         do {
             try await Task.detached { try store.deleteMeal(id: id) }.value
             await refresh()
-            await loadRail(around: day)
+            await reloadRailWindow(fallbackAround: day)
         } catch {
             errorMessage = "That meal could not be removed."
         }
@@ -183,25 +229,56 @@ final class TodayViewModel {
     }
 
     func start() async {
+        observationGeneration &+= 1
+        let generation = observationGeneration
         observationTask?.cancel()
-        await refresh()
         let store = mealStore
         let day = localDay
-        let observation = ValueObservation.tracking { database in
-            try MealStore.fetchDailySnapshot(in: database, localDay: day)
-        }
         observationTask = Task { [weak self] in
-            do {
-                for try await snapshot in observation.values(in: store.database.writer) {
-                    guard !Task.isCancelled else { return }
-                    self?.apply(snapshot)
+            var retryDelay: TimeInterval = 0.25
+            var lastSnapshot: TodayLedgerSnapshot?
+            while !Task.isCancelled {
+                let observation = ValueObservation.tracking { database in
+                    try MealStore.fetchDailySnapshot(in: database, localDay: day)
                 }
-            } catch is CancellationError {
-                return
-            } catch {
-                self?.errorMessage = "Today couldn’t refresh. Your saved meals are still on this device."
+                do {
+                    for try await snapshot in observation.values(in: store.database.writer) {
+                        guard !Task.isCancelled, let model = self else { return }
+                        guard model.observationGeneration == generation,
+                              model.localDay == day else {
+                            return
+                        }
+                        guard snapshot != lastSnapshot else { continue }
+                        lastSnapshot = snapshot
+                        model.ledgerDelivery.didObserveSnapshot()
+                        let railNeedsReload = model.updateRailProjection(for: snapshot)
+                        model.apply(snapshot)
+                        if railNeedsReload {
+                            await model.reloadRailWindow()
+                        }
+                    }
+                } catch is CancellationError {
+                    return
+                } catch {
+                    lastSnapshot = nil
+                    guard let model = self,
+                          model.observationGeneration == generation,
+                          model.localDay == day else {
+                        return
+                    }
+                    model.errorMessage = "Today couldn’t refresh. Your saved meals are still on this device."
+                }
+
+                guard !Task.isCancelled, self != nil else { return }
+                do {
+                    try await Task.sleep(for: .seconds(retryDelay))
+                } catch {
+                    return
+                }
+                retryDelay = min(retryDelay * 2, 5)
             }
         }
+        await refresh()
     }
 
     /// Advances to a new calendar day as midnight passes.
@@ -226,17 +303,19 @@ final class TodayViewModel {
     }
 
     private func load(day: String) async {
+        ledgerDelivery.invalidate()
         observationTask?.cancel()
         localDay = day
         target = fallbackTarget
         meals = []
+        ledgerEntries = []
         confirmedCalories = 0
         macroSummary = MacroSummary.calculate(items: [])
         isComplete = false
         lastCalibrationDecision = nil
         coachGuidance = nil
+        lastRailProjection = nil
         await start()
-        await loadRail(around: day)
     }
 
     /// Loads the rail's window around a day.
@@ -244,20 +323,40 @@ final class TodayViewModel {
     /// The window is bounded on both sides so the query cost does not grow with
     /// history; scrolling further back widens it a page at a time.
     func loadRail(around day: String, daysBack: Int = 45, daysForward: Int = 3) async {
-        let store = mealStore
         guard let anchor = LocalDay.date(for: day, calendar: calendar),
               let start = calendar.date(byAdding: .day, value: -daysBack, to: anchor),
               let end = calendar.date(byAdding: .day, value: daysForward, to: anchor) else { return }
 
         let from = LocalDay.identifier(for: start, calendar: calendar)
         let through = LocalDay.identifier(for: end, calendar: calendar)
-        railWindow = (from, through)
+        await loadRailWindow(from: from, through: through)
+    }
 
+    private func reloadRailWindow(fallbackAround day: String? = nil) async {
+        if let railWindow {
+            await loadRailWindow(from: railWindow.from, through: railWindow.through)
+        } else if let day {
+            await loadRail(around: day)
+        }
+    }
+
+    private func loadRailWindow(from: String, through: String) async {
+        railGeneration &+= 1
+        let generation = railGeneration
+        railWindow = (from, through)
+        let store = mealStore
         do {
-            daySummaries = try await Task.detached {
+            let summaries = try await Task.detached {
                 try store.daySummaries(fromLocalDay: from, throughLocalDay: through)
             }.value
+            guard generation == railGeneration,
+                  railWindow?.from == from,
+                  railWindow?.through == through else {
+                return
+            }
+            daySummaries = summaries
         } catch {
+            guard generation == railGeneration else { return }
             daySummaries = []
         }
     }
@@ -269,7 +368,7 @@ final class TodayViewModel {
         do {
             try await Task.detached { try store.setDayComplete(isComplete, on: day) }.value
             await refresh()
-            await loadRail(around: day)
+            await reloadRailWindow(fallbackAround: day)
         } catch {
             errorMessage = "That day’s status could not be saved."
         }
@@ -278,26 +377,33 @@ final class TodayViewModel {
     func refresh() async {
         let store = mealStore
         let day = localDay
+        let deliveryToken = ledgerDelivery.beginRefresh()
         do {
             let snapshot = try await Task.detached {
                 try store.daySnapshot(on: day)
             }.value
+            guard ledgerDelivery.acceptsRefresh(deliveryToken) else { return }
+            _ = updateRailProjection(for: snapshot)
             apply(snapshot)
         } catch {
+            guard ledgerDelivery.acceptsRefresh(deliveryToken) else { return }
             errorMessage = "Today couldn’t refresh. Your saved meals are still on this device."
         }
     }
 
-    private func apply(_ snapshot: DailyMealSnapshot) {
+    private func apply(_ snapshot: TodayLedgerSnapshot) {
+        guard snapshot.localDay == localDay else { return }
+
         let resolvedTarget = snapshot.target ?? fallbackTarget
         target = resolvedTarget
+        ledgerEntries = snapshot.entries
         meals = snapshot.meals
         confirmedCalories = snapshot.confirmedCalories
         macroSummary = snapshot.macroSummary
         let goals = try? settingsStore?
             .value(for: GoalSettings.settingsKey, as: GoalSettings.self)
         proteinTarget = goals?.proteinTarget
-        let composition = bodyCompositionContext(goals: goals)
+        let composition = bodyCompositionContext(goals: goals, snapshot: snapshot)
         isComplete = snapshot.isComplete
         lastCalibrationDecision = snapshot.lastCalibrationDecision
         coachGuidance = resolvedTarget.map { target in
@@ -314,63 +420,22 @@ final class TodayViewModel {
         errorMessage = nil
     }
 
+    private func updateRailProjection(for snapshot: TodayLedgerSnapshot) -> Bool {
+        let projection = TodayRailProjection(snapshot: snapshot)
+        defer { lastRailProjection = projection }
+        return projection != lastRailProjection
+    }
+
     private func bodyCompositionContext(
-        goals: GoalSettings?
+        goals: GoalSettings?,
+        snapshot: TodayLedgerSnapshot
     ) -> (isAboveRange: Bool, isFavorable: Bool) {
-        guard let goals,
-              let targetRange = goals.targetWeightRange,
-              let endDate = LocalDay.date(for: localDay),
-              let startDate = Calendar.current.date(byAdding: .day, value: -55, to: endDate)
-        else {
+        guard let targetRange = goals?.targetWeightRange else {
             return (false, false)
         }
-        let store = HealthStore(database: mealStore.database)
-        let start = LocalDay.identifier(for: startDate)
-        let weight = try? store.observations(
-            metric: .bodyMass,
-            fromLocalDay: start,
-            throughLocalDay: localDay
-        )
-        let bodyFat = try? store.observations(
-            metric: .bodyFatPercentage,
-            fromLocalDay: start,
-            throughLocalDay: localDay
-        )
-        let leanMass = try? store.observations(
-            metric: .leanBodyMass,
-            fromLocalDay: start,
-            throughLocalDay: localDay
-        )
-        let isAboveRange = weight?.last.map {
-            $0.value * TargetWeightRange.poundsPerKilogram > targetRange.maximumPounds
+        let isAboveRange = snapshot.latestBodyMassKilograms.map {
+            $0 * TargetWeightRange.poundsPerKilogram > targetRange.maximumPounds
         } ?? false
-        let bodyFatImproved = meaningfulDecrease(in: bodyFat ?? [], threshold: 0.002)
-        let leanMassImproved = meaningfulIncrease(in: leanMass ?? [], threshold: 0.1)
-        return (isAboveRange, bodyFatImproved || leanMassImproved)
+        return (isAboveRange, snapshot.hasFavorableBodyCompositionTrend)
     }
-
-    private func meaningfulDecrease(
-        in observations: [HealthObservation],
-        threshold: Double
-    ) -> Bool {
-        guard let first = observations.first,
-              let last = observations.last,
-              first.id != last.id else {
-            return false
-        }
-        return first.value - last.value >= threshold
-    }
-
-    private func meaningfulIncrease(
-        in observations: [HealthObservation],
-        threshold: Double
-    ) -> Bool {
-        guard let first = observations.first,
-              let last = observations.last,
-              first.id != last.id else {
-            return false
-        }
-        return last.value - first.value >= threshold
-    }
-
 }

@@ -9,6 +9,21 @@ enum PendingAnalysisStatus: String, Codable, Equatable, Sendable {
     case completed
 }
 
+enum PendingAnalysisConfirmationPolicy: String, Codable, Equatable, Sendable {
+    case confirmationRequired
+    case autoConfirm
+}
+
+struct QuickLogAcceptance: Equatable, Sendable {
+    let mealID: UUID
+    let requestID: UUID
+}
+
+enum QuickLogCancellationOutcome: Equatable, Sendable {
+    case deleted
+    case alreadyAbsent
+}
+
 struct PendingAnalysisSnapshot: Equatable, Sendable {
     let requestID: UUID
     let mealID: UUID
@@ -21,6 +36,7 @@ struct PendingAnalysisSnapshot: Equatable, Sendable {
     let nextAttemptAt: Date?
     let lastErrorCode: String?
     let status: PendingAnalysisStatus
+    let confirmationPolicy: PendingAnalysisConfirmationPolicy
     let result: AnalyzerResult?
 }
 
@@ -41,6 +57,7 @@ actor PendingAnalysisQueue {
     private let analyzer: any MealAnalyzing
     private let imageDirectory: URL
     private let fixedNow: Date?
+    private var manualRetryRequests: Set<UUID> = []
 
     init(
         database: AppDatabase,
@@ -102,17 +119,26 @@ actor PendingAnalysisQueue {
         )
     }
 
-    func enqueueText(mealID: UUID, hints: String) async throws -> UUID {
-        let normalizedHints = hints.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !normalizedHints.isEmpty, normalizedHints.utf16.count <= 2_000 else {
-            throw PendingAnalysisQueueError.invalidHints
-        }
-        return try await enqueue(
+
+    func acceptQuickLog(
+        mealID: UUID = UUID(),
+        hints: String,
+        consumedAt: Date? = nil,
+        localDay: String? = nil
+    ) async throws -> QuickLogAcceptance {
+        let normalizedHints = try Self.normalizedHints(hints)
+        let acceptedAt = currentDate
+        let requestID = try await persistPendingAnalysis(
             mealID: mealID,
             imageRelativePath: nil,
             mode: .meal,
-            hints: normalizedHints
+            hints: normalizedHints,
+            confirmationPolicy: .autoConfirm,
+            consumedAt: consumedAt ?? acceptedAt,
+            localDay: localDay ?? LocalDay.identifier(for: consumedAt ?? acceptedAt),
+            createdAt: acceptedAt
         )
+        return QuickLogAcceptance(mealID: mealID, requestID: requestID)
     }
 
     private func enqueue(
@@ -121,8 +147,32 @@ actor PendingAnalysisQueue {
         mode: MealCaptureMode,
         hints: String?
     ) async throws -> UUID {
-        let requestID = UUID()
         let now = currentDate
+        let requestID = try await persistPendingAnalysis(
+            mealID: mealID,
+            imageRelativePath: imageRelativePath,
+            mode: mode,
+            hints: hints,
+            confirmationPolicy: .confirmationRequired,
+            consumedAt: now,
+            localDay: LocalDay.identifier(for: now),
+            createdAt: now
+        )
+        await process(requestID: requestID)
+        return requestID
+    }
+
+    private func persistPendingAnalysis(
+        mealID: UUID,
+        imageRelativePath: String?,
+        mode: MealCaptureMode,
+        hints: String?,
+        confirmationPolicy: PendingAnalysisConfirmationPolicy,
+        consumedAt: Date,
+        localDay: String,
+        createdAt: Date
+    ) async throws -> UUID {
+        let requestID = UUID()
         do {
             try await database.writer.write { db in
                 try db.execute(
@@ -133,8 +183,8 @@ actor PendingAnalysisQueue {
                     """,
                     arguments: [
                         mealID.uuidString,
-                        now,
-                        LocalDay.identifier(for: now),
+                        consumedAt,
+                        localDay,
                         mode.rawValue,
                         MealState.pendingAnalysis.rawValue,
                         imageRelativePath,
@@ -145,8 +195,9 @@ actor PendingAnalysisQueue {
                     INSERT INTO pendingAnalyses (
                         requestId, mealId, imageRelativePath, mode, hints, createdAt, updatedAt,
                         attemptCount, nextAttemptAt, lastErrorCode, status,
-                        leaseToken, leaseExpiresAt, resultPayload, responseFingerprint
-                    ) VALUES (?, ?, ?, ?, ?, ?, ?, 0, ?, NULL, ?, NULL, NULL, NULL, NULL)
+                        leaseToken, leaseExpiresAt, resultPayload, responseFingerprint,
+                        confirmationPolicy
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, 0, ?, NULL, ?, NULL, NULL, NULL, NULL, ?)
                     """,
                     arguments: [
                         requestID.uuidString,
@@ -154,10 +205,11 @@ actor PendingAnalysisQueue {
                         imageRelativePath,
                         mode.rawValue,
                         hints,
-                        now,
-                        now,
-                        now,
+                        createdAt,
+                        createdAt,
+                        createdAt,
                         PendingAnalysisStatus.pending.rawValue,
+                        confirmationPolicy.rawValue,
                     ]
                 )
             }
@@ -168,8 +220,6 @@ actor PendingAnalysisQueue {
             }
             throw error
         }
-
-        await process(requestID: requestID)
         return requestID
     }
 
@@ -209,6 +259,7 @@ actor PendingAnalysisQueue {
             )
             try apply(
                 result: result,
+                mode: claimed.snapshot.mode,
                 requestID: requestID,
                 leaseToken: claimed.leaseToken,
                 now: currentDate
@@ -250,12 +301,38 @@ actor PendingAnalysisQueue {
     }
 
     func retryNow(requestID: UUID) async {
+        guard manualRetryRequests.insert(requestID).inserted else { return }
+        defer { manualRetryRequests.remove(requestID) }
+
         let now = currentDate
-        _ = try? await database.writer.write { db in
+        let transitioned = (try? await database.writer.write { db in
             guard let current = try Self.durableState(requestID: requestID, in: db) else {
-                return
+                return false
             }
-            try Self.writeTransition(
+            return try Self.writeTransition(
+                current.retrying(at: now),
+                requestID: requestID,
+                updatedAt: now,
+                guardedBy: .retryable,
+                in: db
+            )
+        }) ?? false
+        guard transitioned else { return }
+        await process(requestID: requestID)
+    }
+
+    func retryQuickLog(requestID: UUID, mealID: UUID) async throws {
+        guard manualRetryRequests.insert(requestID).inserted else { return }
+        defer { manualRetryRequests.remove(requestID) }
+
+        let now = currentDate
+        let transitioned = try await database.writer.write { db in
+            guard let current = try Self.durableState(requestID: requestID, in: db),
+                  current.mealID == mealID.uuidString,
+                  current.confirmationPolicy == .autoConfirm else {
+                throw PendingAnalysisQueueError.invalidDurableState
+            }
+            return try Self.writeTransition(
                 current.retrying(at: now),
                 requestID: requestID,
                 updatedAt: now,
@@ -263,7 +340,61 @@ actor PendingAnalysisQueue {
                 in: db
             )
         }
+        guard transitioned else {
+            throw PendingAnalysisQueueError.invalidDurableState
+        }
         await process(requestID: requestID)
+    }
+
+    func cancelQuickLog(
+        requestID: UUID,
+        mealID: UUID
+    ) async throws -> QuickLogCancellationOutcome {
+        try await database.writer.write { db in
+            guard let row = try Row.fetchOne(
+                db,
+                sql: """
+                SELECT mealId, confirmationPolicy
+                FROM pendingAnalyses
+                WHERE requestId = ?
+                """,
+                arguments: [requestID.uuidString]
+            ) else {
+                let mealExists = try Bool.fetchOne(
+                    db,
+                    sql: "SELECT EXISTS(SELECT 1 FROM meals WHERE id = ?)",
+                    arguments: [mealID.uuidString]
+                ) ?? false
+                guard !mealExists else {
+                    throw PendingAnalysisQueueError.invalidDurableState
+                }
+                return .alreadyAbsent
+            }
+            let storedMealID: String? = row["mealId"]
+            let rawPolicy: String? = row["confirmationPolicy"]
+            guard storedMealID == mealID.uuidString,
+                  rawPolicy == PendingAnalysisConfirmationPolicy.autoConfirm.rawValue else {
+                throw PendingAnalysisQueueError.invalidDurableState
+            }
+
+            try db.execute(
+                sql: """
+                DELETE FROM meals
+                WHERE id = ?
+                  AND EXISTS (
+                      SELECT 1
+                      FROM pendingAnalyses
+                      WHERE requestId = ?
+                        AND mealId = meals.id
+                  )
+                """,
+                arguments: [mealID.uuidString, requestID.uuidString]
+            )
+            guard db.changesCount == 1 else {
+                throw PendingAnalysisQueueError.invalidDurableState
+            }
+            return .deleted
+        }
     }
 
     func snapshot(requestID: UUID) -> PendingAnalysisSnapshot? {
@@ -280,8 +411,11 @@ actor PendingAnalysisQueue {
                 SELECT pendingAnalyses.requestId
                 FROM pendingAnalyses
                 JOIN meals ON meals.id = pendingAnalyses.mealId
-                WHERE pendingAnalyses.status != ?
-                   OR meals.state = ?
+                WHERE COALESCE(pendingAnalyses.confirmationPolicy, '') != '\(PendingAnalysisConfirmationPolicy.autoConfirm.rawValue)'
+                  AND (
+                    pendingAnalyses.status != ?
+                    OR meals.state = ?
+                  )
                 ORDER BY pendingAnalyses.updatedAt DESC, pendingAnalyses.requestId DESC
                 LIMIT 1
                 """,
@@ -386,6 +520,14 @@ actor PendingAnalysisQueue {
         fixedNow ?? .now
     }
 
+    private static func normalizedHints(_ hints: String) throws -> String {
+        let normalized = hints.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !normalized.isEmpty, normalized.utf16.count <= 2_000 else {
+            throw PendingAnalysisQueueError.invalidHints
+        }
+        return normalized
+    }
+
     private func relativeImagePath(for imageURL: URL) throws -> String {
         let standardized = imageURL.standardizedFileURL
         let directoryPath = imageDirectory.path.hasSuffix("/")
@@ -409,6 +551,7 @@ actor PendingAnalysisQueue {
         let nextAttemptAt: Date?
         let lastErrorCode: String?
         let status: PendingAnalysisStatus
+        let confirmationPolicy: PendingAnalysisConfirmationPolicy
         let leaseToken: String?
         let leaseExpiresAt: Date?
         let resultPayload: Data?
@@ -438,6 +581,7 @@ actor PendingAnalysisQueue {
                 nextAttemptAt: nextAttemptAt,
                 lastErrorCode: lastErrorCode,
                 status: .processing,
+                confirmationPolicy: confirmationPolicy,
                 leaseToken: token,
                 leaseExpiresAt: expiresAt,
                 resultPayload: nil,
@@ -452,6 +596,7 @@ actor PendingAnalysisQueue {
                 nextAttemptAt: date,
                 lastErrorCode: nil,
                 status: .pending,
+                confirmationPolicy: confirmationPolicy,
                 leaseToken: nil,
                 leaseExpiresAt: nil,
                 resultPayload: nil,
@@ -466,6 +611,7 @@ actor PendingAnalysisQueue {
                 nextAttemptAt: nil,
                 lastErrorCode: nil,
                 status: .completed,
+                confirmationPolicy: confirmationPolicy,
                 leaseToken: nil,
                 leaseExpiresAt: nil,
                 resultPayload: payload,
@@ -480,6 +626,7 @@ actor PendingAnalysisQueue {
                 nextAttemptAt: nextAttemptAt,
                 lastErrorCode: errorCode,
                 status: nextAttemptAt == nil ? .manualRetry : .pending,
+                confirmationPolicy: confirmationPolicy,
                 leaseToken: nil,
                 leaseExpiresAt: nil,
                 resultPayload: nil,
@@ -502,7 +649,8 @@ actor PendingAnalysisQueue {
             db,
             sql: """
             SELECT mealId, attemptCount, nextAttemptAt, lastErrorCode, status,
-                   leaseToken, leaseExpiresAt, resultPayload, responseFingerprint
+                   confirmationPolicy, leaseToken, leaseExpiresAt, resultPayload,
+                   responseFingerprint
             FROM pendingAnalyses
             WHERE requestId = ?
             """,
@@ -518,6 +666,7 @@ actor PendingAnalysisQueue {
             nextAttemptAt: row["nextAttemptAt"],
             lastErrorCode: row["lastErrorCode"],
             status: status,
+            confirmationPolicy: confirmationPolicy(from: row),
             leaseToken: row["leaseToken"],
             leaseExpiresAt: row["leaseExpiresAt"],
             resultPayload: row["resultPayload"],
@@ -613,10 +762,12 @@ actor PendingAnalysisQueue {
 
     private func apply(
         result: AnalyzerResult,
+        mode: MealCaptureMode,
         requestID: UUID,
         leaseToken: String,
         now: Date
     ) throws {
+        let validated = try Self.validate(result: result, mode: mode)
         let encoder = JSONEncoder()
         encoder.outputFormatting = [.sortedKeys, .withoutEscapingSlashes]
         let payload = try encoder.encode(result)
@@ -626,8 +777,64 @@ actor PendingAnalysisQueue {
             guard let current = try Self.durableState(requestID: requestID, in: db),
                   current.status == .processing,
                   current.leaseToken == leaseToken,
-                  let mealID = current.mealID else {
+                  let mealID = current.mealID,
+                  let mealUUID = UUID(uuidString: mealID) else {
                 return
+            }
+            guard try String.fetchOne(
+                db,
+                sql: "SELECT state FROM meals WHERE id = ?",
+                arguments: [mealID]
+            ) == MealState.pendingAnalysis.rawValue else {
+                throw PendingAnalysisQueueError.invalidDurableState
+            }
+
+            let automaticallyConfirms = current.confirmationPolicy == .autoConfirm
+            if automaticallyConfirms {
+                guard mode == .meal,
+                      !validated.items.isEmpty,
+                      result.nutritionLabel == nil else {
+                    throw AnalyzerClientError.invalidResponse
+                }
+            }
+
+            try db.execute(
+                sql: "DELETE FROM mealItems WHERE mealId = ?",
+                arguments: [mealID]
+            )
+            for (position, item) in validated.items.enumerated() {
+                try MealStore.insertMealItem(
+                    item,
+                    position: position,
+                    mealID: mealUUID,
+                    in: db
+                )
+            }
+
+            let range = automaticallyConfirms
+                ? CalorieRange(lower: validated.totalCalories, upper: validated.totalCalories)
+                : result.calorieRange
+            try db.execute(
+                sql: """
+                UPDATE meals
+                SET state = ?, rangeLower = ?, rangeUpper = ?, analysisSchemaVersion = ?,
+                    confirmedAt = ?
+                WHERE id = ? AND state = ?
+                """,
+                arguments: [
+                    automaticallyConfirms
+                        ? MealState.confirmed.rawValue
+                        : MealState.awaitingConfirmation.rawValue,
+                    range.lower,
+                    range.upper,
+                    result.schemaVersion,
+                    automaticallyConfirms ? now : nil,
+                    mealID,
+                    MealState.pendingAnalysis.rawValue,
+                ]
+            )
+            guard db.changesCount == 1 else {
+                throw PendingAnalysisQueueError.invalidDurableState
             }
             guard try Self.writeTransition(
                 current.completing(payload: payload, fingerprint: fingerprint),
@@ -636,67 +843,8 @@ actor PendingAnalysisQueue {
                 guardedBy: .leased(token: leaseToken),
                 in: db
             ) else {
-                return
+                throw PendingAnalysisQueueError.invalidDurableState
             }
-
-            let mealState = try String.fetchOne(
-                db,
-                sql: "SELECT state FROM meals WHERE id = ?",
-                arguments: [mealID]
-            )
-            if mealState == MealState.pendingAnalysis.rawValue {
-                try db.execute(
-                    sql: """
-                    UPDATE meals
-                    SET state = ?, rangeLower = ?, rangeUpper = ?, analysisSchemaVersion = ?
-                    WHERE id = ? AND state = ?
-                    """,
-                    arguments: [
-                        MealState.awaitingConfirmation.rawValue,
-                        result.calorieRange.lower,
-                        result.calorieRange.upper,
-                        result.schemaVersion,
-                        mealID,
-                        MealState.pendingAnalysis.rawValue,
-                    ]
-                )
-                if db.changesCount == 1 {
-                    try db.execute(sql: "DELETE FROM mealItems WHERE mealId = ?", arguments: [mealID])
-                    for (position, item) in result.items.enumerated() {
-                        let domainItem = item.mealItem()
-                        try db.execute(
-                            sql: """
-                            INSERT INTO mealItems (
-                                id, mealId, position, name, amount, unit, calories,
-                                proteinGrams, carbohydrateGrams, fatGrams, confidence,
-                                nutritionSourceKind, nutritionProvider, externalFoodID,
-                                nutritionRetrievedAt, nutrientBasis, servingMassGrams
-                            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-                            """,
-                            arguments: [
-                                domainItem.id.uuidString,
-                                mealID,
-                                position,
-                                domainItem.name,
-                                domainItem.amount,
-                                domainItem.unit,
-                                domainItem.calories,
-                                domainItem.proteinGrams,
-                                domainItem.carbohydrateGrams,
-                                domainItem.fatGrams,
-                                domainItem.confidence.rawValue,
-                                domainItem.nutritionProvenance?.sourceKind.rawValue,
-                                domainItem.nutritionProvenance?.provider,
-                                domainItem.nutritionProvenance?.externalFoodID,
-                                domainItem.nutritionProvenance?.retrievedAt,
-                                domainItem.nutritionProvenance?.nutrientBasis,
-                                domainItem.nutritionProvenance?.servingMassGrams,
-                            ]
-                        )
-                    }
-                }
-            }
-
         }
     }
 
@@ -731,6 +879,104 @@ actor PendingAnalysisQueue {
                 in: db
             )
         }
+    }
+
+    private struct ValidatedResult {
+        let items: [MealItem]
+        let totalCalories: Double
+    }
+
+    private static func validate(
+        result: AnalyzerResult,
+        mode: MealCaptureMode
+    ) throws -> ValidatedResult {
+        guard result.schemaVersion > 0,
+              !result.model.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
+              result.calorieRange.lower.isFinite,
+              result.calorieRange.upper.isFinite,
+              result.calorieRange.lower >= 0,
+              result.calorieRange.upper >= result.calorieRange.lower,
+              result.clarificationPrompts.allSatisfy({
+                  !$0.question.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+              }) else {
+            throw AnalyzerClientError.invalidResponse
+        }
+
+        var totalCalories = 0.0
+        var totalProtein = 0.0
+        var totalCarbohydrates = 0.0
+        var totalFat = 0.0
+        var items: [MealItem] = []
+        items.reserveCapacity(result.items.count)
+        for analyzerItem in result.items {
+            guard !analyzerItem.name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
+                  !analyzerItem.unit.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
+                  analyzerItem.amount.isFinite,
+                  analyzerItem.amount > 0,
+                  validNutrient(analyzerItem.calories),
+                  validOptionalNutrient(analyzerItem.proteinGrams),
+                  validOptionalNutrient(analyzerItem.carbohydrateGrams),
+                  validOptionalNutrient(analyzerItem.fatGrams),
+                  add(analyzerItem.calories, to: &totalCalories),
+                  add(analyzerItem.proteinGrams, to: &totalProtein),
+                  add(analyzerItem.carbohydrateGrams, to: &totalCarbohydrates),
+                  add(analyzerItem.fatGrams, to: &totalFat) else {
+                throw AnalyzerClientError.invalidResponse
+            }
+            items.append(analyzerItem.mealItem())
+        }
+
+        switch mode {
+        case .meal:
+            guard result.nutritionLabel == nil else {
+                throw AnalyzerClientError.invalidResponse
+            }
+        case .nutritionLabel:
+            guard let label = result.nutritionLabel,
+                  label.servingSizeAmount.isFinite,
+                  label.servingSizeAmount > 0,
+                  !label.servingSizeUnit.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
+                  label.servingsPerContainer.map({ $0.isFinite && $0 > 0 }) ?? true,
+                  validNutrient(label.caloriesPerServing),
+                  validOptionalNutrient(label.proteinGramsPerServing),
+                  validOptionalNutrient(label.carbohydrateGramsPerServing),
+                  validOptionalNutrient(label.fatGramsPerServing) else {
+                throw AnalyzerClientError.invalidResponse
+            }
+        case .manual:
+            throw AnalyzerClientError.unsupportedMode
+        }
+
+        return ValidatedResult(items: items, totalCalories: totalCalories)
+    }
+
+    private static func validNutrient(_ value: Double) -> Bool {
+        value.isFinite && value >= 0
+    }
+
+    private static func validOptionalNutrient(_ value: Double?) -> Bool {
+        value.map(validNutrient) ?? true
+    }
+
+    private static func add(_ value: Double, to total: inout Double) -> Bool {
+        let updated = total + value
+        guard updated.isFinite else { return false }
+        total = updated
+        return true
+    }
+
+    private static func add(_ value: Double?, to total: inout Double) -> Bool {
+        guard let value else { return true }
+        return add(value, to: &total)
+    }
+
+
+    private static func confirmationPolicy(from row: Row) -> PendingAnalysisConfirmationPolicy {
+        let databaseValue: DatabaseValue = row["confirmationPolicy"]
+        guard let rawValue = String.fromDatabaseValue(databaseValue) else {
+            return .confirmationRequired
+        }
+        return PendingAnalysisConfirmationPolicy(rawValue: rawValue) ?? .confirmationRequired
     }
 
     private static func errorCode(for error: Error) -> String {
@@ -786,6 +1032,7 @@ actor PendingAnalysisQueue {
             nextAttemptAt: row["nextAttemptAt"],
             lastErrorCode: row["lastErrorCode"],
             status: status,
+            confirmationPolicy: confirmationPolicy(from: row),
             result: result
         )
     }

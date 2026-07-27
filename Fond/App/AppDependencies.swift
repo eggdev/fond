@@ -266,6 +266,9 @@ final class AppDependencies {
         let foodSearch: any FoodSearching = arguments.contains("-ui-food-search-unavailable")
             ? UnavailableFoodSearch()
             : UITestFoodSearch(arguments: arguments)
+        let captureCamera: any CaptureCameraProviding = arguments.contains("-ui-camera-unavailable")
+            ? UITestUnavailableCaptureCamera()
+            : UITestCaptureCamera()
 
         return AppDependencies(
             database: database,
@@ -275,7 +278,7 @@ final class AppDependencies {
             onboardingHealthSync: onboardingSync,
             analyzer: analyzer,
             foodSearch: foodSearch,
-            captureCamera: UITestCaptureCamera(),
+            captureCamera: captureCamera,
             appAttestKeyStore: UITestAppAttestKeyStore()
         )
     }
@@ -497,6 +500,9 @@ private actor UITestMealAnalyzer: MealAnalyzing {
         imageData: Data?,
         hints: String?
     ) async throws -> AnalyzerResult {
+        if arguments.contains("-ui-analysis-delay") {
+            try await Task.sleep(for: .seconds(1.5))
+        }
         if arguments.contains("-ui-analysis-offline") {
             let hasFailed = try settings.value(for: Self.offlineFailureKey, as: Bool.self) ?? false
             if !hasFailed {

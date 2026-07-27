@@ -7,13 +7,20 @@ import SwiftUI
 /// because it decides what everything below it is showing.
 struct TodayView: View {
     @Bindable var model: TodayViewModel
-    let addMeal: () -> Void
-    let capturePhoto: () -> Void
+    let quickLogModel: QuickLogViewModel
+    @Binding var showsEnergyDetail: Bool
+    let quickLogNavigationIntent: QuickLogNavigationIntent?
+    let onChromeScrollStateChange: (QuickLogScrollState) -> Void
+    let onUserScrollEnded: () -> Void
+    let onExplicitNavigation: () -> Void
+    let onTodayRootChange: (Bool) -> Void
+    let onQuickLogNavigationReady: (QuickLogNavigationIntent) -> Void
     let editMeal: (Meal) -> Void
 
     @State private var acknowledgedDays: Set<String> = []
     @State private var mealPendingDeletion: Meal?
-    @State private var showsEnergyDetail = false
+    @State private var scrollState = QuickLogScrollState.top
+    @State private var hasUserScrollSession = false
 
     private var todayLocalDay: String { LocalDay.identifier() }
 
@@ -26,60 +33,143 @@ struct TodayView: View {
                 daysBack: railDaysBack,
                 daysForward: 3,
                 onSelect: { day in
+                    onExplicitNavigation()
                     Task { await model.select(day: day, todayLocalDay: todayLocalDay) }
                 },
-                onReachedStart: { railDaysBack = min(railDaysBack + 30, Self.maximumRailDaysBack) }
-            )
-
-            ScrollView {
-                VStack(alignment: .leading, spacing: FondMetrics.Space.section) {
-                    adaptiveStatement
-                    hero
-
-                    if let target = model.target {
-                        FondCard {
-                            TargetExplanationView(
-                                target: target,
-                                lastCalibration: model.lastCalibrationDecision
-                            )
-                        }
-                    }
-
-                    if !model.recordedWorkouts.isEmpty {
-                        RecordedWorkoutCard(workouts: model.recordedWorkouts)
-                    }
-
-                    LoggedEntriesList(
-                        meals: model.meals,
-                        totalCalories: model.confirmedCalories,
-                        onEdit: editMeal,
-                        onDelete: { mealPendingDeletion = $0 }
+                onReachedStart: {
+                    let expandedDaysBack = min(
+                        railDaysBack + 30,
+                        Self.maximumRailDaysBack
                     )
-
-                    dayCompletionRow
-
-                    if let errorMessage = model.errorMessage {
-                        Text(errorMessage)
-                            .fondType(FondTypography.metadata())
-                            .foregroundStyle(FondColor.State.needsCare)
-                            .accessibilityIdentifier("today-error")
+                    guard expandedDaysBack != railDaysBack else { return }
+                    railDaysBack = expandedDaysBack
+                    Task {
+                        await model.loadRail(
+                            around: todayLocalDay,
+                            daysBack: expandedDaysBack
+                        )
                     }
                 }
-                .padding(.horizontal, FondMetrics.Space.gutter)
-                .padding(.top, FondMetrics.Space.step16)
-                .padding(.bottom, FondMetrics.Space.tabBarClearance)
+            )
+
+            ScrollViewReader { proxy in
+                ScrollView {
+                    VStack(alignment: .leading, spacing: FondMetrics.Space.section) {
+                        Color.clear
+                            .frame(height: 0)
+                            .id(Self.topAnchorID)
+                            .accessibilityHidden(true)
+
+                        adaptiveStatement
+                        hero
+
+                        if let target = model.target {
+                            FondCard {
+                                TargetExplanationView(
+                                    target: target,
+                                    lastCalibration: model.lastCalibrationDecision
+                                )
+                            }
+                        }
+
+                        if !model.recordedWorkouts.isEmpty {
+                            RecordedWorkoutCard(workouts: model.recordedWorkouts)
+                        }
+
+                        LoggedEntriesList(
+                            entries: model.ledgerEntries,
+                            totalCalories: model.confirmedCalories,
+                            quickLogModel: quickLogModel,
+                            onEdit: editMeal,
+                            onDelete: { mealPendingDeletion = $0 }
+                        )
+
+                        dayCompletionRow
+
+                        if let errorMessage = model.errorMessage {
+                            Text(errorMessage)
+                                .fondType(FondTypography.metadata())
+                                .foregroundStyle(FondColor.State.needsCare)
+                                .accessibilityIdentifier("today-error")
+                        }
+                    }
+                    .padding(.horizontal, FondMetrics.Space.gutter)
+                    .padding(.top, FondMetrics.Space.step16)
+                    .padding(.bottom, FondMetrics.Space.step16)
+                }
+                .scrollDismissesKeyboard(.interactively)
+                .accessibilityIdentifier("today-scroll")
+                .onScrollGeometryChange(for: Double.self) { geometry in
+                    max(0, Double(geometry.contentOffset.y + geometry.contentInsets.top))
+                } action: { _, newDistance in
+                    updateScrollState(
+                        topDistance: newDistance,
+                        isUserScrolling: hasUserScrollSession
+                    )
+                }
+                .onScrollPhaseChange { oldPhase, newPhase, context in
+                    if newPhase == .interacting {
+                        hasUserScrollSession = true
+                    }
+                    let distance = max(
+                        0,
+                        Double(context.geometry.contentOffset.y + context.geometry.contentInsets.top)
+                    )
+                    updateScrollState(
+                        topDistance: distance,
+                        isUserScrolling: hasUserScrollSession || oldPhase == .interacting
+                    )
+                    if newPhase == .idle {
+                        let endedUserScroll = hasUserScrollSession
+                        hasUserScrollSession = false
+                        if endedUserScroll {
+                            onUserScrollEnded()
+                        }
+                    }
+                }
+                .task(id: quickLogNavigationIntent?.generation) {
+                    guard let intent = quickLogNavigationIntent else { return }
+                    hasUserScrollSession = false
+                    showsEnergyDetail = false
+                    onTodayRootChange(true)
+                    await model.select(day: todayLocalDay, todayLocalDay: todayLocalDay)
+                    guard !Task.isCancelled,
+                          quickLogNavigationIntent?.generation == intent.generation else { return }
+                    await Task.yield()
+                    hasUserScrollSession = false
+                    proxy.scrollTo(Self.topAnchorID, anchor: .top)
+                    await Task.yield()
+                    guard !Task.isCancelled,
+                          quickLogNavigationIntent?.generation == intent.generation else { return }
+                    scrollState = .top
+                    onChromeScrollStateChange(.top)
+                    onQuickLogNavigationReady(intent)
+                }
             }
         }
         .background(FondColor.canvas.ignoresSafeArea())
         .toolbar(.hidden, for: .navigationBar)
         .task {
             model.restoreHeroMode()
+            onTodayRootChange(!showsEnergyDetail)
+            onChromeScrollStateChange(scrollState)
             await model.start()
             await model.loadRail(around: model.localDay, daysBack: railDaysBack)
             await model.loadWorkouts()
         }
-        .onChange(of: model.localDay) { _, _ in
-            Task { await model.loadWorkouts() }
+        .onChange(of: model.localDay) { _, localDay in
+            Task {
+                await model.loadWorkouts()
+                if localDay == todayLocalDay {
+                    await model.loadRail(around: todayLocalDay, daysBack: railDaysBack)
+                }
+            }
+        }
+        .onChange(of: showsEnergyDetail) { _, showsDetail in
+            onTodayRootChange(!showsDetail)
+            if showsDetail {
+                onExplicitNavigation()
+            }
         }
         .navigationDestination(isPresented: $showsEnergyDetail) {
             EnergyDetailView(
@@ -106,6 +196,19 @@ struct TodayView: View {
     /// Roughly two years. The rail pages backwards on demand, but not forever —
     /// past this the query and the accessibility tree both stop being cheap.
     private static let maximumRailDaysBack = 730
+
+    private static let topAnchorID = "today-scroll-top"
+
+    private func updateScrollState(topDistance: Double, isUserScrolling: Bool) {
+        let resolved = QuickLogScrollHysteresis.resolve(
+            current: scrollState,
+            topDistance: topDistance,
+            isUserScrolling: isUserScrolling
+        )
+        guard resolved != scrollState else { return }
+        scrollState = resolved
+        onChromeScrollStateChange(resolved)
+    }
 
     // MARK: - Sections
 
@@ -200,7 +303,7 @@ struct TodayView: View {
 
     private func acknowledge() {
         withAnimation(FondMotion.state) {
-            acknowledgedDays.insert(model.localDay)
+            _ = acknowledgedDays.insert(model.localDay)
         }
     }
 

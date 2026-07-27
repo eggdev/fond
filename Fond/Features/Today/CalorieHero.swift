@@ -37,11 +37,28 @@ struct CalorieHero: View {
 
     private var header: some View {
         HStack {
-            MicroLabel(headerLabel, color: isOverTarget ? FondColor.State.needsCare : FondColor.textTertiary)
+            MicroLabel(
+                headerLabel,
+                color: isOverTarget ? FondColor.State.needsCare : FondColor.textTertiary
+            )
             Spacer(minLength: FondMetrics.Space.step8)
-            if let target {
-                MicroLabel("Target \(Self.whole(target))")
+            Button(action: onOpenDetail) {
+                HStack(spacing: FondMetrics.Space.step4) {
+                    if let target {
+                        MicroLabel("Target \(Self.whole(target))")
+                    } else {
+                        MicroLabel("Details")
+                    }
+                    Image(systemName: "chevron.right")
+                        .font(.system(size: 11, weight: .semibold))
+                }
+                .foregroundStyle(FondColor.textTertiary)
+                .frame(minHeight: FondMetrics.minimumTapTarget)
+                .contentShape(Rectangle())
             }
+            .buttonStyle(.plain)
+            .accessibilityLabel("Open calorie details")
+            .accessibilityIdentifier("today-hero-detail")
         }
     }
 

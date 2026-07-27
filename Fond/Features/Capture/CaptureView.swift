@@ -28,12 +28,62 @@ struct MealCaptureContext: Equatable, Sendable {
     }
 }
 
-private enum CaptureInputMode: String, CaseIterable, Identifiable {
-    case mealPhoto
-    case mealDescription
+enum CaptureInitialRoute: Equatable, Sendable {
+    case photo
+    case barcode
     case nutritionLabel
 
+    fileprivate var inputMode: CaptureInputMode {
+        switch self {
+        case .photo: .mealPhoto
+        case .barcode: .barcode
+        case .nutritionLabel: .nutritionLabel
+        }
+    }
+
+    fileprivate var opensCamera: Bool {
+        self == .photo || self == .nutritionLabel
+    }
+}
+
+private enum CaptureInputMode: String, CaseIterable, Identifiable {
+    case mealPhoto
+    case barcode
+    case nutritionLabel
+    case search
+
     var id: Self { self }
+
+    /// Whether picking this tool should act immediately rather than waiting for
+    /// a second confirming tap.
+    var actsOnSelection: Bool { self == .barcode }
+
+    var title: String {
+        switch self {
+        case .mealPhoto: "Photo"
+        case .barcode: "Scan"
+        case .nutritionLabel: "Label"
+        case .search: "Search"
+        }
+    }
+
+    var symbol: String {
+        switch self {
+        case .mealPhoto: "camera"
+        case .barcode: "barcode.viewfinder"
+        case .nutritionLabel: "doc.text.viewfinder"
+        case .search: "magnifyingglass"
+        }
+    }
+
+    var identifier: String {
+        switch self {
+        case .mealPhoto: "capture-mode-photo"
+        case .barcode: "capture-mode-barcode"
+        case .nutritionLabel: "capture-mode-label"
+        case .search: "capture-mode-search"
+        }
+    }
 }
 
 private struct BarcodeCapturePresentation: Identifiable {
@@ -44,20 +94,41 @@ private struct BarcodeCapturePresentation: Identifiable {
 struct CaptureView: View {
     @Bindable var model: AnalysisViewModel
     let captureCamera: any CaptureCameraProviding
+    let initialRoute: CaptureInitialRoute?
     let didSave: (Meal) -> Void
     let openFoodSearch: () -> Void
     let foodSearch: any FoodSearching
 
     @Environment(\.dismiss) private var dismiss
-    @State private var inputMode: CaptureInputMode = .mealPhoto
+    @State private var inputMode: CaptureInputMode
     @State private var context = MealCaptureContext()
     @State private var photoItem: PhotosPickerItem?
     @State private var isShowingCamera = false
+    @State private var isShowingPhotoPicker = false
     @State private var barcodePresentation: BarcodeCapturePresentation?
     @State private var recipes: [Recipe] = []
     @State private var captureError: String?
     @State private var isShowingDiscardConfirmation = false
+    @State private var hasStartedInitialRoute = false
+    @State private var didSubmitDirectMedia = false
     @FocusState private var isDescriptionFocused: Bool
+
+    init(
+        model: AnalysisViewModel,
+        captureCamera: any CaptureCameraProviding,
+        initialRoute: CaptureInitialRoute? = nil,
+        didSave: @escaping (Meal) -> Void,
+        openFoodSearch: @escaping () -> Void,
+        foodSearch: any FoodSearching
+    ) {
+        self.model = model
+        self.captureCamera = captureCamera
+        self.initialRoute = initialRoute
+        self.didSave = didSave
+        self.openFoodSearch = openFoodSearch
+        self.foodSearch = foodSearch
+        _inputMode = State(initialValue: initialRoute?.inputMode ?? .mealPhoto)
+    }
 
     var body: some View {
         content
@@ -71,9 +142,10 @@ struct CaptureView: View {
                 }
             }
         }
-        .sheet(isPresented: $isShowingCamera) {
+        .sheet(isPresented: $isShowingCamera, onDismiss: handleCameraDismissal) {
             CameraPicker(
                 onImage: { image in
+                    didSubmitDirectMedia = initialRoute != nil
                     isShowingCamera = false
                     let mode = analysisMode
                     let hints = submissionHints
@@ -89,7 +161,10 @@ struct CaptureView: View {
             )
             .ignoresSafeArea()
         }
-        .fullScreenCover(item: $barcodePresentation) { presentation in
+        .fullScreenCover(
+            item: $barcodePresentation,
+            onDismiss: handleBarcodeDismissal
+        ) { presentation in
             NavigationStack {
                 BarcodeCaptureView(
                     model: presentation.model,
@@ -107,12 +182,29 @@ struct CaptureView: View {
             }
             .presentationBackground(FondColor.canvas)
         }
-        .task { reloadRecipes() }
+        .photosPicker(
+            isPresented: $isShowingPhotoPicker,
+            selection: $photoItem,
+            matching: .images
+        )
+        .task {
+            reloadRecipes()
+            startInitialRouteIfNeeded()
+        }
         .onChange(of: photoItem) { _, newItem in
             guard let newItem else { return }
+            didSubmitDirectMedia = initialRoute != nil
             let mode = analysisMode
             let hints = submissionHints
             Task { await loadPhoto(newItem, mode: mode, hints: hints) }
+        }
+        .onChange(of: isShowingPhotoPicker) { wasShowing, isShowing in
+            guard wasShowing, !isShowing, initialRoute != nil else { return }
+            Task { @MainActor in
+                await Task.yield()
+                guard photoItem == nil else { return }
+                dismiss()
+            }
         }
         .alert(
             "Discard this meal?",
@@ -177,98 +269,46 @@ struct CaptureView: View {
         ZStack {
             FondColor.canvas.ignoresSafeArea()
             ScrollView {
-                VStack(alignment: .leading, spacing: 28) {
-                    if !isDescriptionFocused {
-                        Text(captureChapter)
-                            .font(.caption.weight(.semibold))
-                            .tracking(1.4)
-                            .foregroundStyle(FondColor.State.optimal)
-
-                        VStack(alignment: .leading, spacing: 12) {
-                            Text(captureTitle)
-                                .fondType(FondTypography.title()).foregroundStyle(FondColor.textPrimary)
-                                .accessibilityAddTraits(.isHeader)
-                            Text(captureSubtitle)
-                                .fondType(FondTypography.body()).foregroundStyle(FondColor.textBodyWarm)
-                        }
+                VStack(alignment: .leading, spacing: FondMetrics.Space.section) {
+                    if initialRoute == nil {
+                        captureModeSelector
                     }
-
-                    captureModeSelector
 
                     switch inputMode {
                     case .mealPhoto:
-                        mealContextEditor(isRequired: false)
                         framingGuide
-                    case .mealDescription:
-                        mealContextEditor(isRequired: true)
+                        mealContextEditor
                     case .nutritionLabel:
                         framingGuide
+                    case .barcode:
+                        scanRestart
+                    case .search:
+                        EmptyView()
                     }
 
                     if let message = captureError ?? model.errorMessage {
                         Text(message)
-                            .font(.footnote)
+                            .fondType(FondTypography.body())
                             .foregroundStyle(FondColor.State.needsCare)
+                            .fixedSize(horizontal: false, vertical: true)
                             .accessibilityLabel("Error: \(message)")
                     }
 
-                    VStack(alignment: .leading, spacing: 12) {
-                        sectionLabel("OTHER WAYS TO LOG")
-                        Button {
-                            barcodePresentation = BarcodeCapturePresentation(
-                                model: model.makeBarcodeViewModel()
-                            )
-                        } label: {
-                            Label("Scan a product barcode", systemImage: "barcode.viewfinder")
-                        }
-                        .buttonStyle(.bordered)
-                        .tint(FondColor.State.optimal)
-                        .accessibilityHint("Scans a package barcode or lets you enter its digits")
-                        .accessibilityIdentifier("capture-scan-barcode")
-                        Button("Search for a food") {
-                            dismiss()
-                            openFoodSearch()
-                        }
-                        .buttonStyle(.bordered)
-                        .tint(FondColor.textPrimary)
-                        .accessibilityIdentifier("capture-search-food")
+                    if initialRoute?.opensCamera == true, !captureCamera.isAvailable {
+                        Text("The camera isn’t available. Choose a photo from your library or cancel.")
+                            .fondType(FondTypography.metadata())
+                            .foregroundStyle(FondColor.textSecondary)
+                            .fixedSize(horizontal: false, vertical: true)
+                            .accessibilityIdentifier("capture-camera-unavailable")
                     }
 
-                    if inputMode != .nutritionLabel, !recipes.isEmpty {
-                        VStack(alignment: .leading, spacing: 12) {
-                            sectionLabel("YOUR RECIPES")
-                            ForEach(recipes) { recipe in
-                                Button {
-                                    use(recipe)
-                                } label: {
-                                    HStack(alignment: .firstTextBaseline) {
-                                        VStack(alignment: .leading, spacing: 3) {
-                                            Text(recipe.name)
-                                                .font(.body.weight(.semibold))
-                                            Text("\(recipe.items.count) item\(recipe.items.count == 1 ? "" : "s")")
-                                                .font(.caption)
-                                                .foregroundStyle(FondColor.textSecondary)
-                                        }
-                                        Spacer()
-                                        Text("\(recipe.items.reduce(0) { $0 + $1.calories }.formatted(.number.precision(.fractionLength(0)))) kcal")
-                                            .font(.body.monospacedDigit().weight(.medium))
-                                    }
-                                    .foregroundStyle(FondColor.textPrimary)
-                                    .frame(maxWidth: .infinity, alignment: .leading)
-                                    .contentShape(Rectangle())
-                                }
-                                .buttonStyle(.plain)
-                                .padding(.vertical, 8)
-                                .accessibilityLabel("Use \(recipe.name)")
-                                .accessibilityIdentifier("use-recipe-\(recipe.id.uuidString)")
-                                Divider().foregroundStyle(FondColor.border)
-                            }
-                        }
+                    if inputMode != .nutritionLabel, !recipes.isEmpty, !isDescriptionFocused {
+                        savedMeals
                     }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(.horizontal, 24)
-                .padding(.top, 26)
+                .padding(.horizontal, FondMetrics.Space.gutter)
+                .padding(.top, FondMetrics.Space.step16)
                 .padding(.bottom, 40)
             }
             .scrollDismissesKeyboard(.interactively)
@@ -281,7 +321,7 @@ struct CaptureView: View {
                     }
                 }
                 .padding(.horizontal, FondMetrics.Space.gutter)
-                .padding(.top, 12)
+                .padding(.top, FondMetrics.Space.step12)
                 .padding(.bottom, 10)
                 .background(FondColor.canvas)
                 .overlay(alignment: .top) {
@@ -292,60 +332,155 @@ struct CaptureView: View {
                 }
             }
         }
-    }
-
-    private var captureChapter: String {
-        switch inputMode {
-        case .mealPhoto:
-            "CAPTURE · MEAL PHOTO"
-        case .mealDescription:
-            "CAPTURE · DESCRIBE A MEAL"
-        case .nutritionLabel:
-            "CAPTURE · NUTRITION LABEL"
+        // Search is the whole surface when chosen, rather than another sheet on
+        // top of this one.
+        .overlay {
+            if inputMode == .search {
+                FoodSearchView(
+                    search: foodSearch,
+                    remainingBefore: nil,
+                    onConfirm: { item in
+                        logSearched(item)
+                    },
+                    onUnavailable: { inputMode = .mealPhoto }
+                )
+                .background(FondColor.canvas.ignoresSafeArea())
+            }
         }
     }
 
-    private var captureTitle: String {
-        switch inputMode {
-        case .mealPhoto:
-            "Show the whole meal."
-        case .mealDescription:
-            "Tell Fond what you had."
-        case .nutritionLabel:
-            "Read the full label."
+    /// Selecting Scan opens the scanner straight away. This is only the way
+    /// back in after the scanner is dismissed without a result.
+    private var scanRestart: some View {
+        VStack(alignment: .leading, spacing: FondMetrics.Space.step12) {
+            Text("Point the camera at a product barcode.")
+                .fondType(FondTypography.body())
+                .foregroundStyle(FondColor.textBodyWarm)
+            Button("Scan again") { presentBarcodeScanner() }
+                .outlinedActionStyle()
+                .accessibilityIdentifier("capture-scan-barcode")
         }
     }
 
-    private var captureSubtitle: String {
-        switch inputMode {
-        case .mealPhoto:
-            "Add details the photo cannot show, then take a new photo or choose one from your library."
-        case .mealDescription:
-            "Describe the foods, drinks, portions, and preparation you remember. Fond will estimate the meal for you."
-        case .nutritionLabel:
-            "Take a new photo or choose one you already have. Fond saves a private local copy before analysis begins."
+    private var savedMeals: some View {
+        VStack(alignment: .leading, spacing: FondMetrics.Space.step12) {
+            SectionHeader("Saved meals", metadata: "ONE TAP TO LOG")
+            FondCard(padding: 0) {
+                VStack(spacing: 0) {
+                    ForEach(Array(recipes.enumerated()), id: \.element.id) { index, recipe in
+                        Button { use(recipe) } label: {
+                            HStack(alignment: .firstTextBaseline, spacing: FondMetrics.Space.step12) {
+                                VStack(alignment: .leading, spacing: 3) {
+                                    Text(recipe.name)
+                                        .fondType(FondTypography.rowTitle())
+                                        .foregroundStyle(FondColor.textPrimary)
+                                    Text("\(recipe.items.count) item\(recipe.items.count == 1 ? "" : "s")")
+                                        .fondType(FondTypography.metadata())
+                                        .foregroundStyle(FondColor.textTertiary)
+                                }
+                                Spacer(minLength: FondMetrics.Space.step8)
+                                CalorieValueText(
+                                    kilocalories: recipe.items.reduce(0) { $0 + $1.calories }
+                                )
+                            }
+                            .padding(FondMetrics.Space.step16)
+                            .frame(minHeight: FondMetrics.minimumTapTarget)
+                            .contentShape(Rectangle())
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityLabel("Use \(recipe.name)")
+                        .accessibilityIdentifier("use-recipe-\(recipe.id.uuidString)")
+                        if index < recipes.count - 1 {
+                            FondDivider()
+                        }
+                    }
+                }
+            }
         }
     }
 
     private var analysisMode: MealCaptureMode {
         inputMode == .nutritionLabel ? .nutritionLabel : .meal
     }
+
     private var submissionHints: String? {
         context.analysisHints(for: analysisMode)
     }
 
+    /// The tool row. Picking a tool is the action — Scan opens the scanner, it
+    /// does not reveal a button that says Scan.
+    ///
+    /// Wrapped rather than scrolled: a tool you have to swipe to find is a tool
+    /// you do not know exists, which is the failure this row was meant to fix.
     private var captureModeSelector: some View {
-        HStack(spacing: 4) {
-            captureModeButton(.mealPhoto, title: "Photo", symbol: "camera")
-            captureModeButton(.mealDescription, title: "Describe", symbol: "text.alignleft")
-            captureModeButton(.nutritionLabel, title: "Label", symbol: "doc.text.viewfinder")
+        LazyVGrid(
+            columns: Array(
+                repeating: GridItem(.flexible(), spacing: FondMetrics.Space.step8),
+                count: 3
+            ),
+            spacing: FondMetrics.Space.step8
+        ) {
+            ForEach(CaptureInputMode.allCases) { option in
+                captureModeButton(option)
+            }
         }
-        .padding(4)
-        .background(FondColor.border.opacity(0.45))
-        .clipShape(RoundedRectangle(cornerRadius: 12))
     }
 
-    private func mealContextEditor(isRequired: Bool) -> some View {
+    private func select(_ option: CaptureInputMode) {
+        isDescriptionFocused = false
+        captureError = nil
+        inputMode = option
+        if option.actsOnSelection {
+            presentBarcodeScanner()
+        }
+    }
+
+    private func presentBarcodeScanner() {
+        barcodePresentation = BarcodeCapturePresentation(
+            model: model.makeBarcodeViewModel()
+        )
+    }
+
+    private func startInitialRouteIfNeeded() {
+        guard !hasStartedInitialRoute,
+              model.phase == .idle,
+              let initialRoute else { return }
+        hasStartedInitialRoute = true
+
+        switch initialRoute {
+        case .photo, .nutritionLabel:
+            if captureCamera.isAvailable {
+                beginCameraCapture()
+            }
+        case .barcode:
+            presentBarcodeScanner()
+        }
+    }
+
+    private func handleCameraDismissal() {
+        guard initialRoute?.opensCamera == true,
+              !didSubmitDirectMedia,
+              model.phase == .idle else { return }
+        dismiss()
+    }
+
+    private func handleBarcodeDismissal() {
+        guard initialRoute == .barcode, model.phase == .idle else { return }
+        dismiss()
+    }
+
+    private func logSearched(_ item: MealItem) {
+        do {
+            let meal = try model.confirmSearchedItem(item)
+            didSave(meal)
+            dismiss()
+        } catch {
+            inputMode = .mealPhoto
+            captureError = "That food could not be logged."
+        }
+    }
+
+    private var mealContextEditor: some View {
         VStack(alignment: .leading, spacing: 16) {
             VStack(alignment: .leading, spacing: 10) {
                 sectionLabel("MEAL")
@@ -380,20 +515,14 @@ struct CaptureView: View {
 
             VStack(alignment: .leading, spacing: 8) {
                 HStack {
-                    sectionLabel(
-                        isRequired
-                            ? "WHAT DID YOU HAVE?"
-                            : "DETAILS THE PHOTO CAN’T SHOW"
-                    )
+                    sectionLabel("DETAILS THE PHOTO CAN’T SHOW")
                     Spacer()
-                    Text(isRequired ? "Required" : "Optional")
+                    Text("Optional")
                         .font(.caption)
                         .foregroundStyle(FondColor.textSecondary)
                 }
                 TextField(
-                    isRequired
-                        ? "e.g. turkey sandwich, apple, and sparkling water"
-                        : "e.g. dressing on the side, half the rice",
+                    "e.g. dressing on the side, half the rice",
                     text: $context.details,
                     axis: .vertical
                 )
@@ -407,15 +536,9 @@ struct CaptureView: View {
                         .stroke(FondColor.border, lineWidth: 1)
                 }
                 .accessibilityIdentifier("capture-meal-description")
-                .accessibilityLabel(
-                    isRequired
-                        ? "What did you have? Required"
-                        : "Details the photo can’t show. Optional"
-                )
+                .accessibilityLabel("Details the photo can’t show. Optional")
                 .accessibilityHint(
-                    isRequired
-                        ? "Describe foods, drinks, portions, and preparation."
-                        : "Add preparation, portions, sauces, or sides that are not clear in the photo."
+                    "Add preparation, portions, sauces, or sides that are not clear in the photo."
                 )
                 .onChange(of: context.details) { _, value in
                     context.details = Self.prefix(value, maximumUTF16Count: 1_500)
@@ -438,69 +561,39 @@ struct CaptureView: View {
         return String(value[..<end])
     }
 
-    @ViewBuilder
     private var focusedCaptureAction: some View {
-        if inputMode == .mealDescription {
-            Button(action: submitDescription) {
-                Label("Analyze description", systemImage: "sparkles")
-                    .frame(maxWidth: .infinity)
-            }
-            .primaryActionStyle()
-            .disabled(isDescriptionEmpty)
-            .accessibilityIdentifier("capture-analyze-description")
-        } else {
-            Button {
-                isDescriptionFocused = false
-            } label: {
-                Label("Done adding details", systemImage: "checkmark")
-                    .frame(maxWidth: .infinity)
-            }
-            .primaryActionStyle()
+        Button {
+            isDescriptionFocused = false
+        } label: {
+            Label("Done adding details", systemImage: "checkmark")
+                .frame(maxWidth: .infinity)
         }
+        .primaryActionStyle()
     }
 
-    @ViewBuilder
     private var captureActions: some View {
-        if inputMode == .mealDescription {
-            Button(action: submitDescription) {
-                Label("Analyze description", systemImage: "sparkles")
+        VStack(spacing: 12) {
+            Button {
+                beginCameraCapture()
+            } label: {
+                Label("Take a photo", systemImage: "camera.fill")
                     .frame(maxWidth: .infinity)
             }
             .primaryActionStyle()
-            .disabled(isDescriptionEmpty)
-            .accessibilityHint("Saves this description and estimates the meal")
-            .accessibilityIdentifier("capture-analyze-description")
-        } else {
-            VStack(spacing: 12) {
-                Button {
-                    beginCameraCapture()
-                } label: {
-                    Label("Take a photo", systemImage: "camera.fill")
-                        .frame(maxWidth: .infinity)
-                }
-                .primaryActionStyle()
-                .disabled(!captureCamera.isAvailable)
-                .accessibilityHint("Opens the camera with the selected framing guide")
-                .accessibilityIdentifier("capture-camera")
+            .disabled(!captureCamera.isAvailable)
+            .accessibilityHint("Opens the camera with the selected framing guide")
+            .accessibilityIdentifier("capture-camera")
 
-                systemPhotoPicker
-            }
+            systemPhotoPicker
         }
     }
 
-    private var isDescriptionEmpty: Bool {
-        context.details.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-    }
-
-    private func submitDescription() {
-        guard let hints = context.analysisHints else { return }
-        isDescriptionFocused = false
-        Task { await model.submitText(hints: hints) }
-    }
 
     private func requestDismiss() {
         isDescriptionFocused = false
-        if model.phase == .idle, context.analysisHints != nil {
+        if initialRoute != nil {
+            dismiss()
+        } else if model.phase == .idle, context.analysisHints != nil {
             isShowingDiscardConfirmation = true
         } else {
             dismiss()
@@ -508,7 +601,10 @@ struct CaptureView: View {
     }
 
     private var systemPhotoPicker: some View {
-        PhotosPicker(selection: $photoItem, matching: .images) {
+        Button {
+            photoItem = nil
+            isShowingPhotoPicker = true
+        } label: {
             Label("Choose from library", systemImage: "photo.on.rectangle")
                 .frame(maxWidth: .infinity, minHeight: 44)
         }
@@ -517,42 +613,31 @@ struct CaptureView: View {
         .accessibilityIdentifier("capture-library")
     }
 
-    private func captureModeButton(
-        _ option: CaptureInputMode,
-        title: String,
-        symbol: String
-    ) -> some View {
+    private func captureModeButton(_ option: CaptureInputMode) -> some View {
         let isSelected = inputMode == option
         return Button {
-            captureError = nil
-            isDescriptionFocused = false
-            inputMode = option
+            select(option)
         } label: {
-            VStack(spacing: 5) {
-                Image(systemName: isSelected ? "checkmark.circle.fill" : symbol)
-                    .font(.body.weight(.semibold))
-                Text(title)
-                    .font(.caption.weight(.semibold))
+            HStack(spacing: 6) {
+                Image(systemName: option.symbol)
+                    .font(.system(size: 13, weight: .semibold))
+                Text(option.title)
+                    .fondType(FondTypography.actionLabel(size: 14))
             }
-            .frame(maxWidth: .infinity, minHeight: 48)
-            .foregroundStyle(isSelected ? Color.white : FondColor.textPrimary)
-            .background(isSelected ? FondColor.State.optimal : FondColor.canvas)
-            .clipShape(RoundedRectangle(cornerRadius: 9))
+            .padding(.horizontal, FondMetrics.Space.step12)
+            .frame(minHeight: FondMetrics.minimumTapTarget)
+            .foregroundStyle(isSelected ? FondColor.canvas : FondColor.textPrimary)
+            .background(isSelected ? FondColor.brass : FondColor.surface)
+            .clipShape(Capsule())
+            .overlay {
+                Capsule()
+                    .stroke(isSelected ? .clear : FondColor.borderStrong, lineWidth: 1)
+                    .allowsHitTesting(false)
+            }
         }
         .buttonStyle(.plain)
         .accessibilityValue(isSelected ? "Selected" : "Not selected")
-        .accessibilityIdentifier(captureModeIdentifier(option))
-    }
-
-    private func captureModeIdentifier(_ option: CaptureInputMode) -> String {
-        switch option {
-        case .mealPhoto:
-            "capture-mode-meal"
-        case .mealDescription:
-            "capture-mode-description"
-        case .nutritionLabel:
-            "capture-mode-label"
-        }
+        .accessibilityIdentifier(option.identifier)
     }
 
     private var framingGuide: some View {
@@ -662,6 +747,7 @@ struct CaptureView: View {
         case .presentSystemCamera:
             isShowingCamera = true
         case .submit(let image):
+            didSubmitDirectMedia = initialRoute != nil
             Task {
                 await model.submit(
                     image: image,

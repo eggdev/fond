@@ -450,6 +450,39 @@ enum Migrations {
                 }
             }
         }
+        migrator.registerMigration("v11-quick-log-confirmation-policy") { db in
+            try db.alter(table: "pendingAnalyses") { table in
+                table.add(column: "confirmationPolicy", .text)
+                    .notNull()
+                    .defaults(to: PendingAnalysisConfirmationPolicy.confirmationRequired.rawValue)
+                    .check(sql: """
+                        confirmationPolicy IN (
+                            '\(PendingAnalysisConfirmationPolicy.confirmationRequired.rawValue)',
+                            '\(PendingAnalysisConfirmationPolicy.autoConfirm.rawValue)'
+                        )
+                        """)
+            }
+            try db.create(
+                index: "pendingAnalyses_schedulerRetry",
+                on: "pendingAnalyses",
+                columns: ["status", "nextAttemptAt", "createdAt", "requestId"]
+            )
+            try db.create(
+                index: "pendingAnalyses_schedulerLease",
+                on: "pendingAnalyses",
+                columns: ["status", "leaseExpiresAt", "createdAt", "requestId"]
+            )
+            try db.create(
+                index: "pendingAnalyses_quickLogLifecycle",
+                on: "pendingAnalyses",
+                columns: ["confirmationPolicy", "status", "createdAt", "requestId"]
+            )
+            try db.execute(sql: """
+                CREATE INDEX pendingAnalyses_legacyRecovery
+                ON pendingAnalyses (updatedAt DESC, requestId DESC)
+                WHERE COALESCE(confirmationPolicy, '') != '\(PendingAnalysisConfirmationPolicy.autoConfirm.rawValue)'
+                """)
+        }
         return migrator
     }
 }

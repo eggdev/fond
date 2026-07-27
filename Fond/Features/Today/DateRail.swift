@@ -13,7 +13,7 @@ struct DateRail: View {
     var daysBack: Int
     var daysForward: Int
     let onSelect: (String) -> Void
-    var onReachedStart: (() -> Void)?
+    let onReachedStart: () -> Void
 
     var body: some View {
         VStack(alignment: .leading, spacing: FondMetrics.Space.step12) {
@@ -80,7 +80,7 @@ struct DateRail: View {
                                 // tree is too large to query.
                                 guard day == days.first, hasDragged else { return }
                                 hasDragged = false
-                                onReachedStart?()
+                                onReachedStart()
                             }
                     }
                 }
@@ -155,7 +155,11 @@ struct DateRail: View {
     /// a day is a record, and the rail does not grade it.
     private func dotColor(summary: DaySummary?, isFuture: Bool) -> Color {
         guard !isFuture else { return .clear }
-        guard let summary, summary.entryCount > 0 else { return FondColor.hairline }
+        guard let summary,
+              summary.entryCount > 0 || summary.unresolvedQuickLogCount > 0 else {
+            return FondColor.hairline
+        }
+        guard summary.entryCount > 0 else { return FondColor.brass }
         return summary.isComplete ? FondColor.State.optimal : FondColor.brass
     }
 
@@ -171,8 +175,17 @@ struct DateRail: View {
     private func accessibilityLabel(_ day: String, summary: DaySummary?) -> String {
         guard let date = LocalDay.date(for: day, calendar: calendar) else { return day }
         let formatted = date.formatted(.dateTime.weekday(.wide).day().month(.wide))
-        guard let summary, summary.entryCount > 0 else { return "\(formatted). Nothing logged." }
+        guard let summary,
+              summary.entryCount > 0 || summary.unresolvedQuickLogCount > 0 else {
+            return "\(formatted). Nothing logged."
+        }
+        let unresolved = summary.unresolvedQuickLogCount == 0
+            ? ""
+            : " \(summary.unresolvedQuickLogCount) analyzing."
+        guard summary.entryCount > 0 else {
+            return "\(formatted).\(unresolved)"
+        }
         let kcal = summary.confirmedCalories.rounded().formatted(.number.precision(.fractionLength(0)))
-        return "\(formatted). \(summary.entryCount) entries, \(kcal) calories."
+        return "\(formatted). \(summary.entryCount) entries, \(kcal) calories.\(unresolved)"
     }
 }

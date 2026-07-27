@@ -44,10 +44,10 @@ struct NutritionLabelConfirmationView: View {
 
                 VStack(alignment: .leading, spacing: 10) {
                     sectionLabel("CONSUMED SERVINGS")
-                    AmountStepper(
+                    AmountControl(
                         amount: model.consumedServings,
                         unit: model.consumedServings == 1 ? "serving" : "servings",
-                        step: 0.5,
+                        style: .household,
                         maximum: 100,
                         numeralSize: 28,
                         accessibilityName: "this label",

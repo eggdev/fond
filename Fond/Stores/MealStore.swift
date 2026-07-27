@@ -24,9 +24,54 @@ struct MealImageFileSystem: Sendable {
     }
 }
 
-struct DailyMealSnapshot: Equatable, Sendable {
+enum QuickLogPresentationState: Equatable, Sendable {
+    case analyzing
+    case automaticRetry(nextAttemptAt: Date)
+    case manualRetryRequired
+}
+
+struct QuickLogLifecycleRecord: Equatable, Sendable {
+    let requestID: UUID
+    let status: PendingAnalysisStatus
+    let meal: Meal?
+
+    var isNonterminal: Bool { status != .completed }
+}
+
+struct QuickLogLedgerEntry: Identifiable, Equatable, Sendable {
+    var id: UUID { mealID }
+
+    let mealID: UUID
+    let requestID: UUID
+    let description: String
+    let consumedAt: Date
+    let localDay: String
+    let presentationState: QuickLogPresentationState
+}
+
+enum TodayLedgerEntry: Identifiable, Equatable, Sendable {
+    case confirmed(Meal)
+    case unresolved(QuickLogLedgerEntry)
+
+    var id: UUID {
+        switch self {
+        case .confirmed(let meal): meal.id
+        case .unresolved(let quickLog): quickLog.mealID
+        }
+    }
+
+    var consumedAt: Date {
+        switch self {
+        case .confirmed(let meal): meal.consumedAt
+        case .unresolved(let quickLog): quickLog.consumedAt
+        }
+    }
+}
+
+struct TodayLedgerSnapshot: Equatable, Sendable {
     let localDay: String
     let target: DailyTarget?
+    let entries: [TodayLedgerEntry]
     let meals: [Meal]
     let confirmedCalories: Double
     let macroSummary: MacroSummary
@@ -35,7 +80,10 @@ struct DailyMealSnapshot: Equatable, Sendable {
     let trackingCompleteDays: Int
     let sleepSecondsLastNight: Double?
     let sleepBaselineSeconds: Double?
+    let latestBodyMassKilograms: Double?
+    let hasFavorableBodyCompositionTrend: Bool
 }
+
 
 struct MealHistoryDay: Identifiable, Equatable, Sendable {
     var id: String { localDay }
@@ -56,6 +104,7 @@ struct DaySummary: Identifiable, Equatable, Sendable, FetchableRecord, Decodable
     let confirmedCalories: Double
     let proteinGrams: Double
     let entryCount: Int
+    let unresolvedQuickLogCount: Int
     let isComplete: Bool
 }
 
@@ -158,14 +207,7 @@ struct MealStore: Sendable {
 
     func fetchMeal(id: UUID) throws -> Meal? {
         try database.writer.read { db in
-            guard let mealRecord = try MealRecord.fetchOne(db, key: id.uuidString) else {
-                return nil
-            }
-            let itemRecords = try MealItemRecord
-                .filter(Column("mealId") == id.uuidString)
-                .order(Column("position"))
-                .fetchAll(db)
-            return try mealRecord.domainMeal(items: itemRecords)
+            try Self.fetchMeal(in: db, id: id)
         }
     }
 
@@ -185,9 +227,38 @@ struct MealStore: Sendable {
     }
 
 
-    func daySnapshot(on localDay: String) throws -> DailyMealSnapshot {
+    func daySnapshot(on localDay: String) throws -> TodayLedgerSnapshot {
         try database.writer.read { db in
             try Self.fetchDailySnapshot(in: db, localDay: localDay)
+        }
+    }
+
+    func quickLogLifecycleRecord(requestID: UUID) throws -> QuickLogLifecycleRecord? {
+        try database.writer.read { db in
+            try Self.fetchQuickLogLifecycleRecord(in: db, requestID: requestID)
+        }
+    }
+
+    func quickLogLifecycleRecords() -> AsyncThrowingStream<[QuickLogLifecycleRecord], Error> {
+        let writer = database.writer
+        return AsyncThrowingStream { continuation in
+            let task = Task {
+                do {
+                    let observation = ValueObservation.tracking { db in
+                        try Self.fetchNonterminalQuickLogLifecycleRecords(in: db)
+                    }
+                    for try await records in observation.values(in: writer) {
+                        guard !Task.isCancelled else { return }
+                        continuation.yield(records)
+                    }
+                    continuation.finish()
+                } catch is CancellationError {
+                    continuation.finish()
+                } catch {
+                    continuation.finish(throwing: error)
+                }
+            }
+            continuation.onTermination = { _ in task.cancel() }
         }
     }
 
@@ -212,28 +283,71 @@ struct MealStore: Sendable {
             try DaySummary.fetchAll(
                 db,
                 sql: """
+                WITH days AS (
+                    SELECT DISTINCT localDay
+                    FROM meals
+                    WHERE state = ? AND localDay BETWEEN ? AND ?
+                    UNION
+                    SELECT DISTINCT meals.localDay
+                    FROM pendingAnalyses
+                    JOIN meals ON meals.id = pendingAnalyses.mealId
+                    WHERE pendingAnalyses.confirmationPolicy = ?
+                      AND pendingAnalyses.status != ?
+                      AND meals.state = ?
+                      AND meals.localDay BETWEEN ? AND ?
+                    UNION
+                    SELECT DISTINCT localDay
+                    FROM dayCompleteness
+                    WHERE localDay BETWEEN ? AND ?
+                ),
+                confirmed AS (
+                    SELECT
+                        meals.localDay,
+                        COALESCE(SUM(mealItems.calories), 0) AS confirmedCalories,
+                        COALESCE(SUM(mealItems.proteinGrams), 0) AS proteinGrams,
+                        COUNT(DISTINCT meals.id) AS entryCount
+                    FROM meals
+                    LEFT JOIN mealItems ON mealItems.mealId = meals.id
+                    WHERE meals.state = ?
+                      AND meals.localDay BETWEEN ? AND ?
+                    GROUP BY meals.localDay
+                ),
+                unresolved AS (
+                    SELECT meals.localDay, COUNT(*) AS unresolvedQuickLogCount
+                    FROM pendingAnalyses
+                    JOIN meals ON meals.id = pendingAnalyses.mealId
+                    WHERE pendingAnalyses.confirmationPolicy = ?
+                      AND pendingAnalyses.status != ?
+                      AND meals.state = ?
+                      AND meals.localDay BETWEEN ? AND ?
+                    GROUP BY meals.localDay
+                )
                 SELECT
                     days.localDay AS localDay,
-                    COALESCE(SUM(mealItems.calories), 0) AS confirmedCalories,
-                    COALESCE(SUM(mealItems.proteinGrams), 0) AS proteinGrams,
-                    COUNT(DISTINCT meals.id) AS entryCount,
-                    COALESCE(MAX(dayCompleteness.isComplete), 0) AS isComplete
-                FROM (
-                    SELECT DISTINCT localDay FROM meals WHERE state = ? AND localDay BETWEEN ? AND ?
-                    UNION
-                    SELECT DISTINCT localDay FROM dayCompleteness WHERE localDay BETWEEN ? AND ?
-                ) AS days
-                LEFT JOIN meals
-                    ON meals.localDay = days.localDay AND meals.state = ?
-                LEFT JOIN mealItems ON mealItems.mealId = meals.id
+                    COALESCE(confirmed.confirmedCalories, 0) AS confirmedCalories,
+                    COALESCE(confirmed.proteinGrams, 0) AS proteinGrams,
+                    COALESCE(confirmed.entryCount, 0) AS entryCount,
+                    COALESCE(unresolved.unresolvedQuickLogCount, 0) AS unresolvedQuickLogCount,
+                    COALESCE(dayCompleteness.isComplete, 0) AS isComplete
+                FROM days
+                LEFT JOIN confirmed ON confirmed.localDay = days.localDay
+                LEFT JOIN unresolved ON unresolved.localDay = days.localDay
                 LEFT JOIN dayCompleteness ON dayCompleteness.localDay = days.localDay
-                GROUP BY days.localDay
                 ORDER BY days.localDay
                 """,
                 arguments: [
                     MealState.confirmed.rawValue, fromLocalDay, throughLocalDay,
+                    PendingAnalysisConfirmationPolicy.autoConfirm.rawValue,
+                    PendingAnalysisStatus.completed.rawValue,
+                    MealState.pendingAnalysis.rawValue,
                     fromLocalDay, throughLocalDay,
-                    MealState.confirmed.rawValue
+                    fromLocalDay, throughLocalDay,
+                    MealState.confirmed.rawValue,
+                    fromLocalDay, throughLocalDay,
+                    PendingAnalysisConfirmationPolicy.autoConfirm.rawValue,
+                    PendingAnalysisStatus.completed.rawValue,
+                    MealState.pendingAnalysis.rawValue,
+                    fromLocalDay, throughLocalDay,
                 ]
             )
         }
@@ -298,8 +412,9 @@ struct MealStore: Sendable {
     static func fetchDailySnapshot(
         in db: Database,
         localDay: String
-    ) throws -> DailyMealSnapshot {
+    ) throws -> TodayLedgerSnapshot {
         let meals = try fetchConfirmedMeals(in: db, localDay: localDay)
+        let unresolvedEntries = try fetchUnresolvedQuickLogEntries(in: db, localDay: localDay)
         let targetPayload = try Data.fetchOne(
             db,
             sql: "SELECT payload FROM dailyTargets WHERE localDay = ?",
@@ -367,9 +482,51 @@ struct MealStore: Sendable {
         } else {
             sleepEvidence = (nil, nil)
         }
-        return DailyMealSnapshot(
+        let compositionStartDay = try String.fetchOne(
+            db,
+            sql: "SELECT date(?, '-55 days')",
+            arguments: [localDay]
+        )
+        let weight: [HealthObservation]
+        let bodyFat: [HealthObservation]
+        let leanMass: [HealthObservation]
+        if let compositionStartDay {
+            weight = try HealthStore.observations(
+                in: db,
+                metric: .bodyMass,
+                fromLocalDay: compositionStartDay,
+                throughLocalDay: localDay
+            )
+            bodyFat = try HealthStore.observations(
+                in: db,
+                metric: .bodyFatPercentage,
+                fromLocalDay: compositionStartDay,
+                throughLocalDay: localDay
+            )
+            leanMass = try HealthStore.observations(
+                in: db,
+                metric: .leanBodyMass,
+                fromLocalDay: compositionStartDay,
+                throughLocalDay: localDay
+            )
+        } else {
+            weight = []
+            bodyFat = []
+            leanMass = []
+        }
+        let hasFavorableBodyCompositionTrend =
+            meaningfulDecrease(in: bodyFat, threshold: 0.002)
+            || meaningfulIncrease(in: leanMass, threshold: 0.1)
+        let entries = (meals.map(TodayLedgerEntry.confirmed) + unresolvedEntries).sorted {
+            if $0.consumedAt != $1.consumedAt {
+                return $0.consumedAt > $1.consumedAt
+            }
+            return $0.id.uuidString > $1.id.uuidString
+        }
+        return TodayLedgerSnapshot(
             localDay: localDay,
             target: target,
+            entries: entries,
             meals: meals,
             confirmedCalories: meals.reduce(0) { $0 + $1.confirmedCalories },
             macroSummary: MacroSummary.calculate(items: meals.flatMap(\.items)),
@@ -377,8 +534,192 @@ struct MealStore: Sendable {
             lastCalibrationDecision: lastCalibrationDecision,
             trackingCompleteDays: trackingCompleteDays,
             sleepSecondsLastNight: sleepEvidence.lastNight,
-            sleepBaselineSeconds: sleepEvidence.baseline
+            sleepBaselineSeconds: sleepEvidence.baseline,
+            latestBodyMassKilograms: weight.last?.value,
+            hasFavorableBodyCompositionTrend: hasFavorableBodyCompositionTrend
         )
+    }
+
+    private static func fetchUnresolvedQuickLogEntries(
+        in db: Database,
+        localDay: String
+    ) throws -> [TodayLedgerEntry] {
+        try Row.fetchAll(
+            db,
+            sql: """
+            SELECT
+                pendingAnalyses.requestId,
+                pendingAnalyses.mealId,
+                pendingAnalyses.hints,
+                pendingAnalyses.status,
+                pendingAnalyses.nextAttemptAt,
+                pendingAnalyses.lastErrorCode,
+                pendingAnalyses.updatedAt,
+                meals.consumedAt,
+                meals.localDay
+            FROM pendingAnalyses
+            JOIN meals ON meals.id = pendingAnalyses.mealId
+            WHERE pendingAnalyses.confirmationPolicy = ?
+              AND pendingAnalyses.status != ?
+              AND meals.state = ?
+              AND meals.localDay = ?
+            ORDER BY meals.consumedAt DESC, meals.id DESC
+            """,
+            arguments: [
+                PendingAnalysisConfirmationPolicy.autoConfirm.rawValue,
+                PendingAnalysisStatus.completed.rawValue,
+                MealState.pendingAnalysis.rawValue,
+                localDay,
+            ]
+        ).compactMap { row in
+            guard let requestID = UUID(uuidString: row["requestId"]),
+                  let mealID = UUID(uuidString: row["mealId"]),
+                  let status = PendingAnalysisStatus(rawValue: row["status"]),
+                  let updatedAt: Date = row["updatedAt"],
+                  let consumedAt: Date = row["consumedAt"],
+                  let storedLocalDay: String = row["localDay"] else {
+                return nil
+            }
+
+            let presentationState: QuickLogPresentationState
+            switch status {
+            case .pending where (row["lastErrorCode"] as String?) != nil:
+                presentationState = .automaticRetry(
+                    nextAttemptAt: (row["nextAttemptAt"] as Date?) ?? updatedAt
+                )
+            case .pending, .processing:
+                presentationState = .analyzing
+            case .manualRetry:
+                presentationState = .manualRetryRequired
+            case .completed:
+                return nil
+            }
+
+            return .unresolved(QuickLogLedgerEntry(
+                mealID: mealID,
+                requestID: requestID,
+                description: row["hints"] ?? "",
+                consumedAt: consumedAt,
+                localDay: storedLocalDay,
+                presentationState: presentationState
+            ))
+        }
+    }
+
+    private static func meaningfulDecrease(
+        in observations: [HealthObservation],
+        threshold: Double
+    ) -> Bool {
+        guard let first = observations.first,
+              let last = observations.last,
+              first.id != last.id else {
+            return false
+        }
+        return first.value - last.value >= threshold
+    }
+
+    private static func meaningfulIncrease(
+        in observations: [HealthObservation],
+        threshold: Double
+    ) -> Bool {
+        guard let first = observations.first,
+              let last = observations.last,
+              first.id != last.id else {
+            return false
+        }
+        return last.value - first.value >= threshold
+    }
+
+    private static func fetchNonterminalQuickLogLifecycleRecords(
+        in db: Database
+    ) throws -> [QuickLogLifecycleRecord] {
+        try Row.fetchAll(
+            db,
+            sql: """
+                SELECT
+                    pendingAnalyses.requestId,
+                    pendingAnalyses.mealId,
+                    pendingAnalyses.status
+                FROM pendingAnalyses
+                JOIN meals ON meals.id = pendingAnalyses.mealId
+                WHERE pendingAnalyses.confirmationPolicy = ?
+                  AND pendingAnalyses.status != ?
+                ORDER BY pendingAnalyses.createdAt, pendingAnalyses.requestId
+                """,
+            arguments: [
+                PendingAnalysisConfirmationPolicy.autoConfirm.rawValue,
+                PendingAnalysisStatus.completed.rawValue,
+            ]
+        ).compactMap { row in
+            try quickLogLifecycleRecord(from: row, in: db, loadsMeal: false)
+        }
+    }
+
+    static func fetchQuickLogLifecycleRecord(
+        in db: Database,
+        requestID: UUID
+    ) throws -> QuickLogLifecycleRecord? {
+        guard let row = try Row.fetchOne(
+            db,
+            sql: """
+            SELECT
+                pendingAnalyses.requestId,
+                pendingAnalyses.mealId,
+                pendingAnalyses.status
+            FROM pendingAnalyses
+            JOIN meals ON meals.id = pendingAnalyses.mealId
+            WHERE pendingAnalyses.requestId = ?
+              AND pendingAnalyses.confirmationPolicy = ?
+            """,
+            arguments: [
+                requestID.uuidString,
+                PendingAnalysisConfirmationPolicy.autoConfirm.rawValue,
+            ]
+        ) else {
+            return nil
+        }
+        return try quickLogLifecycleRecord(from: row, in: db, loadsMeal: true)
+    }
+
+    private static func quickLogLifecycleRecord(
+        from row: Row,
+        in db: Database,
+        loadsMeal: Bool
+    ) throws -> QuickLogLifecycleRecord? {
+        guard let requestString: String = row["requestId"],
+              let requestID = UUID(uuidString: requestString),
+              let mealString: String = row["mealId"],
+              let mealID = UUID(uuidString: mealString),
+              let statusRaw: String = row["status"],
+              let status = PendingAnalysisStatus(rawValue: statusRaw) else {
+            return nil
+        }
+        return QuickLogLifecycleRecord(
+            requestID: requestID,
+            status: status,
+            meal: loadsMeal ? try fetchMeal(in: db, id: mealID) : nil
+        )
+    }
+
+    private static func fetchMeal(in db: Database, id: UUID) throws -> Meal? {
+        guard let record = try MealRecord.fetchOne(db, key: id.uuidString) else {
+            return nil
+        }
+        let items = try MealItemRecord
+            .filter(Column("mealId") == record.id)
+            .order(Column("position"))
+            .fetchAll(db)
+
+        return try record.domainMeal(items: items)
+    }
+
+    static func insertMealItem(
+        _ item: MealItem,
+        position: Int,
+        mealID: UUID,
+        in db: Database
+    ) throws {
+        try MealItemRecord(item: item, mealID: mealID, position: position).insert(db)
     }
 
     static func fetchHistorySnapshot(in db: Database) throws -> MealHistorySnapshot {

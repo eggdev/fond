@@ -102,19 +102,6 @@ final class AnalysisViewModel {
         }
     }
 
-    func submitText(hints: String) async {
-        guard phase == .idle else { return }
-        phase = .processing
-        isTextOnly = true
-        errorMessage = nil
-        do {
-            let requestID = try await lifecycle.submitText(hints: hints)
-            await load(requestID: requestID)
-        } catch {
-            phase = .idle
-            errorMessage = Self.textMessage(for: error)
-        }
-    }
 
     func load(requestID: UUID) async {
         self.requestID = requestID
@@ -207,6 +194,18 @@ final class AnalysisViewModel {
         self.meal = try lifecycle.correct(estimated, in: meal)
     }
 
+    /// Logs a food chosen from catalogue search as its own meal, the same way a
+    /// barcode scan does — the item arrives fully resolved.
+    @discardableResult
+    func confirmSearchedItem(_ item: MealItem) throws -> Meal {
+        let timestamp = currentDate
+        return try lifecycle.confirmSingleItem(
+            item: item,
+            at: timestamp,
+            localDay: LocalDay.identifier(for: timestamp)
+        )
+    }
+
     func retryNow() async {
         guard let requestID else { return }
         phase = .processing
@@ -281,12 +280,6 @@ final class AnalysisViewModel {
         errorMessage = "This analysis is no longer available."
     }
 
-    private static func textMessage(for error: Error) -> String {
-        if error as? PendingAnalysisQueueError == .invalidHints {
-            return "Enter a meal description before asking Fond to analyze it."
-        }
-        return "The meal description could not be saved for analysis."
-    }
 
     private static func message(for error: Error) -> String {
         switch error {

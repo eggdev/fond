@@ -1,4 +1,5 @@
 import Foundation
+import GRDB
 import UIKit
 import XCTest
 @testable import Fond
@@ -217,17 +218,6 @@ final class AnalysisViewModelTests: XCTestCase {
         XCTAssertEqual(relaunched.meal?.state, .awaitingConfirmation)
     }
 
-    func testTextSubmissionAnalyzesDescriptionWithoutCreatingAnImage() async throws {
-        let fixture = try AnalysisFixture(result: mealCandidate())
-        let model = fixture.model()
-
-        await model.submitText(hints: "Lunch: lentil soup and toast")
-
-        XCTAssertEqual(model.phase, .awaitingConfirmation)
-        XCTAssertTrue(model.isTextOnly)
-        XCTAssertNil(model.meal?.imageRelativePath)
-        XCTAssertEqual(model.meal?.state, .awaitingConfirmation)
-    }
 
     func testUIImageSubmissionWritesThenAnalyzesDeterministicCapture() async throws {
         let fixture = try AnalysisFixture(result: mealCandidate())
@@ -331,6 +321,155 @@ final class AnalysisViewModelTests: XCTestCase {
         }
     }
 
+    func testQuickLogSubmissionReturnsDurableIdentityBeforeDelayedAnalysisCompletes() async throws {
+        let database = try AppDatabase.inMemory()
+        let analyzer = DelayedQuickLogAnalyzer(result: mealCandidate())
+        let directory = FileManager.default.temporaryDirectory
+            .appending(path: UUID().uuidString, directoryHint: .isDirectory)
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        let acceptedAt = Date(timeIntervalSince1970: 1_700_000_000)
+        let lifecycle = MealCaptureLifecycle(
+            database: database,
+            analyzer: analyzer,
+            barcodeLookup: UnavailableBarcodeLookup(),
+            imageDirectory: directory,
+            fixedNow: acceptedAt
+        )
+        lifecycle.activate()
+
+        let acceptance = try await lifecycle.submitQuickLog(hints: "  lentil soup and toast  ")
+
+        let durable = try database.writer.read { db in
+            try Row.fetchOne(
+                db,
+                sql: """
+                SELECT
+                    meals.id AS mealId,
+                    meals.state AS mealState,
+                    meals.consumedAt,
+                    meals.localDay,
+                    pendingAnalyses.requestId,
+                    pendingAnalyses.hints,
+                    pendingAnalyses.confirmationPolicy
+                FROM meals
+                JOIN pendingAnalyses ON pendingAnalyses.mealId = meals.id
+                WHERE meals.id = ?
+                """,
+                arguments: [acceptance.mealID.uuidString]
+            )
+        }
+        let row = try XCTUnwrap(durable)
+        XCTAssertEqual(row["mealId"] as String, acceptance.mealID.uuidString)
+        XCTAssertEqual(row["requestId"] as String, acceptance.requestID.uuidString)
+        XCTAssertEqual(row["mealState"] as String, MealState.pendingAnalysis.rawValue)
+        XCTAssertEqual(row["consumedAt"] as Date, acceptedAt)
+        XCTAssertEqual(row["localDay"] as String, LocalDay.identifier(for: acceptedAt))
+        XCTAssertEqual(row["hints"] as String, "lentil soup and toast")
+        XCTAssertEqual(
+            row["confirmationPolicy"] as String,
+            PendingAnalysisConfirmationPolicy.autoConfirm.rawValue
+        )
+
+        while await analyzer.callCount() == 0 {
+            await Task.yield()
+        }
+        XCTAssertEqual(
+            try MealStore(database: database).fetchMeal(id: acceptance.mealID)?.state,
+            .pendingAnalysis
+        )
+
+        await analyzer.release()
+        for _ in 0..<200 {
+            if try MealStore(database: database).fetchMeal(id: acceptance.mealID)?.state == .confirmed {
+                break
+            }
+            await Task.yield()
+        }
+        XCTAssertEqual(
+            try MealStore(database: database).fetchMeal(id: acceptance.mealID)?.state,
+            .confirmed
+        )
+        lifecycle.deactivate()
+    }
+
+    func testRecoveryExcludesAutoConfirmRequestsBeforeCandidateOrdering() async throws {
+        let database = try AppDatabase.inMemory()
+        let analyzer = AnalysisModelAnalyzer(steps: [.success(mealCandidate())])
+        let directory = FileManager.default.temporaryDirectory
+            .appending(path: UUID().uuidString, directoryHint: .isDirectory)
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        let fixedNow = Date(timeIntervalSince1970: 1_700_000_000)
+        let queue = PendingAnalysisQueue(
+            database: database,
+            analyzer: analyzer,
+            imageDirectory: directory,
+            fixedNow: fixedNow
+        )
+        let legacyRequestID = try insertLegacyTextRequest(
+            database: database,
+            at: fixedNow,
+            hints: "legacy soup"
+        )
+        await queue.process(requestID: legacyRequestID)
+        _ = try await queue.acceptQuickLog(
+            hints: "newer quick log",
+            consumedAt: fixedNow.addingTimeInterval(10),
+            localDay: LocalDay.identifier(for: fixedNow.addingTimeInterval(10))
+        )
+        let lifecycle = MealCaptureLifecycle(
+            database: database,
+            analyzer: analyzer,
+            barcodeLookup: UnavailableBarcodeLookup(),
+            imageDirectory: directory,
+            fixedNow: fixedNow
+        )
+
+        let recovered = await lifecycle.recoverLatestAnalysis()
+
+        XCTAssertEqual(recovered?.requestID, legacyRequestID)
+        XCTAssertEqual(recovered?.meal?.state, .awaitingConfirmation)
+    }
+}
+
+private func insertLegacyTextRequest(
+    database: AppDatabase,
+    at timestamp: Date,
+    hints: String
+) throws -> UUID {
+    let requestID = UUID()
+    let mealID = UUID()
+    try database.writer.write { db in
+        try db.execute(
+            sql: """
+            INSERT INTO meals (id, consumedAt, localDay, mode, state)
+            VALUES (?, ?, ?, ?, ?)
+            """,
+            arguments: [
+                mealID.uuidString,
+                timestamp,
+                LocalDay.identifier(for: timestamp),
+                MealCaptureMode.meal.rawValue,
+                MealState.pendingAnalysis.rawValue,
+            ]
+        )
+        try db.execute(
+            sql: """
+            INSERT INTO pendingAnalyses (
+                requestId, mealId, mode, hints, createdAt, updatedAt, status
+            ) VALUES (?, ?, ?, ?, ?, ?, ?)
+            """,
+            arguments: [
+                requestID.uuidString,
+                mealID.uuidString,
+                MealCaptureMode.meal.rawValue,
+                hints,
+                timestamp,
+                timestamp,
+                PendingAnalysisStatus.pending.rawValue,
+            ]
+        )
+    }
+    return requestID
 }
 
 private struct AnalysisFixture {
@@ -415,6 +554,38 @@ private actor AnalysisModelAnalyzer: MealAnalyzing {
         case .success(let result): return result
         case .failure(let error): throw error
         }
+    }
+}
+
+private actor DelayedQuickLogAnalyzer: MealAnalyzing {
+    private let result: AnalyzerResult
+    private var calls = 0
+    private var continuation: CheckedContinuation<Void, Never>?
+
+    init(result: AnalyzerResult) {
+        self.result = result
+    }
+
+    func analyze(
+        requestID: UUID,
+        mode: MealCaptureMode,
+        imageData: Data?,
+        hints: String?
+    ) async throws -> AnalyzerResult {
+        calls += 1
+        await withCheckedContinuation { continuation in
+            self.continuation = continuation
+        }
+        return result
+    }
+
+    func callCount() -> Int {
+        calls
+    }
+
+    func release() {
+        continuation?.resume()
+        continuation = nil
     }
 }
 
