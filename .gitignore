@@ -22,5 +22,5 @@ deploy/dgx/.env
 deploy/dgx/evidence/*.json
 deploy/dgx/evidence/*.jpg
 
-
+.scratch
 node_modules
