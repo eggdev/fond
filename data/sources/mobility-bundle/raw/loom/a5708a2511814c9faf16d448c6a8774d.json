@@ -1,0 +1,25 @@
+{
+ "provider": "loom",
+ "id": "a5708a2511814c9faf16d448c6a8774d",
+ "share_url": "https://www.loom.com/share/a5708a2511814c9faf16d448c6a8774d",
+ "oembed_url": "https://www.loom.com/v1/oembed?url=https%3A%2F%2Fwww.loom.com%2Fshare%2Fa5708a2511814c9faf16d448c6a8774d",
+ "fetched_at": "2026-11-16T15:19:31Z",
+ "status": "ok",
+ "http_status": 200,
+ "error": null,
+ "blocks_linking": 3,
+ "oembed": {
+  "type": "video",
+  "version": "1.0",
+  "html": "<iframe src=\"https://www.loom.com/embed/a5708a2511814c9faf16d448c6a8774d\" frameborder=\"0\" width=\"3840\" height=\"2880\" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>",
+  "height": 2880,
+  "width": 3840,
+  "provider_name": "Loom",
+  "provider_url": "https://www.loom.com",
+  "thumbnail_height": 2880,
+  "thumbnail_width": 3840,
+  "thumbnail_url": "https://cdn.loom.com/sessions/thumbnails/a5708a2511814c9faf16d448c6a8774d-00001.gif",
+  "duration": 16.956667,
+  "title": "Wall Twists"
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "provider": "loom",
+ "id": "b62b528a84b44ae689599e7980781938",
+ "share_url": "https://www.loom.com/share/b62b528a84b44ae689599e7980781938",
+ "oembed_url": "https://www.loom.com/v1/oembed?url=https%3A%2F%2Fwww.loom.com%2Fshare%2Fb62b528a84b44ae689599e7980781938",
+ "fetched_at": "2026-11-16T15:19:44Z",
+ "status": "ok",
+ "http_status": 200,
+ "error": null,
+ "blocks_linking": 1,
+ "oembed": {
+  "type": "video",
+  "version": "1.0",
+  "html": "<iframe src=\"https://www.loom.com/embed/b62b528a84b44ae689599e7980781938\" frameborder=\"0\" width=\"3840\" height=\"2880\" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>",
+  "height": 2880,
+  "width": 3840,
+  "provider_name": "Loom",
+  "provider_url": "https://www.loom.com",
+  "thumbnail_height": 2880,
+  "thumbnail_width": 3840,
+  "thumbnail_url": "https://cdn.loom.com/sessions/thumbnails/b62b528a84b44ae689599e7980781938-00001.gif",
+  "duration": 15.535,
+  "title": "Wall Figure 4 Pulses (R)"
+ }
+}

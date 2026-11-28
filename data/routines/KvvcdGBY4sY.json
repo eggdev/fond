@@ -1,0 +1,363 @@
+{
+  "video_id": "KvvcdGBY4sY",
+  "title": "10 MIN Abs & Love Handle Workout | The Muffin Top Destroyer",
+  "url": "https://www.youtube.com/watch?v=KvvcdGBY4sY",
+  "duration_s": 608,
+  "workout_start_s": 59,
+  "workout_end_s": 548,
+  "style": "pilates",
+  "focus": [
+    "obliques",
+    "core",
+    "shoulders"
+  ],
+  "equipment": [],
+  "notes": "The same oblique block runs on each side: kneeling side bend, kneeling side plank crunch, then side plank hip dips. Kneeling moves use the leg the instructor names (right first, then left). Side plank segments use side_a and side_b because the instructor does not name the side. The captions repeat every line in Arabic.",
+  "segments": [
+    {
+      "n": 1,
+      "start_s": 59,
+      "end_s": 115,
+      "phase": "main",
+      "name": "Kneeling Side Bend",
+      "exercise_id": "kneeling-side-bend",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "kneeling",
+      "side": "right",
+      "reps": null,
+      "variation": "one leg extended to the side, hands clasped overhead",
+      "targets": [
+        "obliques",
+        "core"
+      ],
+      "description": "Kneel tall and extend one leg straight out to the side with the foot on the mat. Reach both arms overhead with the fingers interlaced and the index fingers pointing up. Bend sideways away from the extended leg, then lift back to center.",
+      "cues": [
+        "Exhale as you bend, inhale back to center",
+        "Keep the extended foot grounded",
+        "Use the obliques to lift back up"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 2,
+      "start_s": 115,
+      "end_s": 160,
+      "phase": "main",
+      "name": "Kneeling Side Plank Elbow to Knee Crunch",
+      "exercise_id": "kneeling-side-plank-crunch",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "side_plank",
+      "side": "right",
+      "reps": 12,
+      "targets": [
+        "obliques",
+        "core",
+        "glutes",
+        "outer_thighs"
+      ],
+      "description": "From the kneeling side bend, place the lower hand on the mat and lift the straight top leg to hip height. Reach the top arm overhead, then crunch the top elbow toward the lifted knee and extend again.",
+      "cues": [
+        "Keep a straight line through the body",
+        "Pull the navel toward the spine",
+        "Try to touch the elbow to the knee"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 3,
+      "start_s": 160,
+      "end_s": 210,
+      "phase": "main",
+      "name": "Side Plank Hip Dip",
+      "exercise_id": "side-plank-hip-dip",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "side_plank",
+      "side": "side_a",
+      "reps": null,
+      "targets": [
+        "obliques",
+        "core",
+        "shoulders"
+      ],
+      "description": "Lift into a straight-arm side plank with the feet stacked and the top hand behind the head or on the waist. Slowly lower the hips toward the mat, then lift them back up.",
+      "cues": [
+        "Bend the bottom knee to the mat to modify",
+        "Lower the knee if the wrist feels strain",
+        "Try to lower the hips further each time"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 4,
+      "start_s": 210,
+      "end_s": 233,
+      "phase": "main",
+      "name": "Side Plank Hip Dip",
+      "exercise_id": "side-plank-hip-dip",
+      "kind": "strength",
+      "mode": "pulse",
+      "position": "side_plank",
+      "side": "side_a",
+      "reps": 20,
+      "targets": [
+        "obliques",
+        "core",
+        "shoulders"
+      ],
+      "description": "In a straight-arm side plank, make small fast dips of the hips and lift back up.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 5,
+      "start_s": 236,
+      "end_s": 271,
+      "phase": "main",
+      "name": "Side Forearm Plank Hip Dip",
+      "exercise_id": "side-plank-hip-lift",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "side_plank",
+      "side": "side_a",
+      "reps": 20,
+      "targets": [
+        "obliques",
+        "core"
+      ],
+      "description": "Lower onto the forearm in a side plank. Drop the hips all the way down toward the mat, then lift them back up.",
+      "cues": [
+        "Pull the navel toward the spine",
+        "Get the hip low before lifting"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 6,
+      "start_s": 281,
+      "end_s": 329,
+      "phase": "main",
+      "name": "Kneeling Side Bend",
+      "exercise_id": "kneeling-side-bend",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "kneeling",
+      "side": "left",
+      "reps": null,
+      "variation": "one leg extended to the side, hands clasped overhead",
+      "targets": [
+        "obliques",
+        "core"
+      ],
+      "description": "Kneel tall and extend one leg straight out to the side with the foot on the mat. Reach both arms overhead with the fingers interlaced and the index fingers pointing up. Bend sideways away from the extended leg, then lift back to center.",
+      "cues": [
+        "Keep the extended foot grounded",
+        "Going only halfway down is fine"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 7,
+      "start_s": 329,
+      "end_s": 376,
+      "phase": "main",
+      "name": "Kneeling Side Plank Elbow to Knee Crunch",
+      "exercise_id": "kneeling-side-plank-crunch",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "side_plank",
+      "side": "left",
+      "reps": null,
+      "targets": [
+        "obliques",
+        "core",
+        "glutes",
+        "outer_thighs"
+      ],
+      "description": "From the kneeling side bend, place the lower hand on the mat and lift the straight top leg to hip height. Reach the top arm forward or put the hand behind the head, then crunch the top elbow toward the lifted knee and extend again.",
+      "cues": [
+        "Do not let the lifted leg drop",
+        "Keep the core engaged"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 8,
+      "start_s": 376,
+      "end_s": 420,
+      "phase": "main",
+      "name": "Side Plank Hip Dip",
+      "exercise_id": "side-plank-hip-dip",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "side_plank",
+      "side": "side_b",
+      "reps": null,
+      "targets": [
+        "obliques",
+        "core",
+        "shoulders"
+      ],
+      "description": "Lift into a straight-arm side plank with the feet stacked and the top hand on the hip or behind the head. Slowly lower the hips toward the mat, then lift them back up.",
+      "cues": [
+        "Bend the knees slightly to modify",
+        "Go slowly and lower the hips as far as you can"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 9,
+      "start_s": 420,
+      "end_s": 446,
+      "phase": "main",
+      "name": "Side Plank Hip Dip",
+      "exercise_id": "side-plank-hip-dip",
+      "kind": "strength",
+      "mode": "pulse",
+      "position": "side_plank",
+      "side": "side_b",
+      "reps": 20,
+      "targets": [
+        "obliques",
+        "core",
+        "shoulders"
+      ],
+      "description": "In a straight-arm side plank, make small fast dips of the hips and lift back up.",
+      "cues": [
+        "Keep the dips small"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 10,
+      "start_s": 446,
+      "end_s": 461,
+      "phase": "main",
+      "name": "Side Forearm Plank",
+      "exercise_id": "side-forearm-plank",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "side_plank",
+      "side": "side_b",
+      "reps": null,
+      "variation": "hand behind the head",
+      "targets": [
+        "obliques",
+        "core"
+      ],
+      "description": "Lower onto the forearm and hold the side plank for two breaths with the top hand behind the head.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 11,
+      "start_s": 461,
+      "end_s": 471,
+      "phase": "main",
+      "name": "Side Forearm Plank Hip Dip",
+      "exercise_id": "side-plank-hip-lift",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "side_plank",
+      "side": "side_b",
+      "reps": 10,
+      "targets": [
+        "obliques",
+        "core"
+      ],
+      "description": "In a side plank on the forearm, drop the hips toward the mat, then lift them back up.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 12,
+      "start_s": 471,
+      "end_s": 516,
+      "phase": "main",
+      "name": "Forearm Plank Knee Tap",
+      "exercise_id": "forearm-plank-knee-tap",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "plank",
+      "side": "alternating",
+      "reps": null,
+      "targets": [
+        "core",
+        "shoulders",
+        "quads"
+      ],
+      "description": "From a plank on both forearms, bend one knee to tap it lightly on the floor and straighten it again. Alternate legs with small movements.",
+      "cues": [
+        "Keep the upper body strong and still",
+        "Keep the belly engaged"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 13,
+      "start_s": 516,
+      "end_s": 526,
+      "phase": "main",
+      "name": "Forearm Plank",
+      "exercise_id": "forearm-plank",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "plank",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "core",
+        "shoulders"
+      ],
+      "description": "Hold a plank on the forearms for about 10 seconds with the body in one straight line.",
+      "cues": [
+        "Pull the navel toward the spine"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 14,
+      "start_s": 526,
+      "end_s": 538,
+      "phase": "cooldown",
+      "name": "Child's Pose",
+      "exercise_id": "childs-pose",
+      "kind": "rest",
+      "mode": "hold",
+      "position": "kneeling",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "lower_back",
+        "shoulders"
+      ],
+      "description": "Drop the knees to the mat and sit back onto the heels. Fold forward and rest the forehead on the mat.",
+      "cues": [
+        "Take a deep breath in"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 15,
+      "start_s": 538,
+      "end_s": 548,
+      "phase": "cooldown",
+      "name": "Seated Overhead Reach",
+      "exercise_id": "seated-overhead-reach",
+      "kind": "stretch",
+      "mode": "reps",
+      "position": "seated",
+      "side": "both",
+      "reps": 1,
+      "targets": [
+        "core",
+        "shoulders"
+      ],
+      "description": "Roll up to a seated position. Inhale and reach both arms up to the sky to stretch the belly, then exhale and bring the hands to the heart.",
+      "cues": [],
+      "confidence": "high"
+    }
+  ]
+}

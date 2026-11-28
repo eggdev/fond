@@ -1,0 +1,37 @@
+{
+  "id": "active-pigeon-hold",
+  "name": "Active Pigeon Hold",
+  "kind": "stretch",
+  "position": "seated",
+  "end_position": "seated",
+  "targets": [
+    "glutes",
+    "hips",
+    "outer_thighs",
+    "hip_flexors"
+  ],
+  "unilateral": true,
+  "description": "Sit tall in pigeon with the front shin across the mat and the back leg straight behind. Press the front shin and knee down into the mat and hold, keeping the chest lifted.",
+  "cues": [
+    "Push the front shin into the floor.",
+    "Sit tall with the chest up.",
+    "Keep breathing during the hold."
+  ],
+  "mode": "hold",
+  "rep_s": null,
+  "equipment": [],
+  "videos": [
+    "ec4896a244dc4988963b944a6eda15b8"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "own",
+    "limits": "The pressing of the front leg is muscle work that the figure cannot show."
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "Held 40 s per side. The coach holds the fists at the chest or puts the hands on the mat beside the hips; the figure holds them at the chest. The small hip lift mentioned in the source text is not visible in the clip."
+}

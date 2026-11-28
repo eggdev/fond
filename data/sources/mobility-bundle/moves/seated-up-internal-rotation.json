@@ -1,0 +1,19 @@
+{
+  "id": "seated-up-internal-rotation",
+  "name": "Seated Hip Internal Rotation",
+  "kind": "mobility",
+  "position": "seated",
+  "end_position": "seated",
+  "targets": ["hips", "glutes", "inner_thighs"],
+  "unilateral": true,
+  "description": "Sit tall on a box with the knees bent to a right angle and the feet on the floor, a little apart. Hold one knee in place and lift that foot out to the side, turning the shin outward as far as it goes, then lower it back to the start.",
+  "cues": ["Keep both sit bones on the box.", "Do not let the knee drift in or out.", "Move slowly and with control."],
+  "mode": "reps",
+  "rep_s": 2.9,
+  "equipment": ["box"],
+  "videos": ["c2773c92d40149479a0f9a2a6488c342"],
+  "animation": {"status": "done", "motion": "own", "limits": ""},
+  "same_as": {"library_id": null, "mobility_id": null},
+  "confidence": "medium",
+  "notes": "Gym clip with captions and a narrator inset, filmed from the front; the coach sits on a box and swings the foot out about every 3 s. The box is not drawn, so the hips float at box height. seated-hip-external-rotation is the opposite swing (foot inward) from the same seat."
+}

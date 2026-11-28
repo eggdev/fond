@@ -1,0 +1,572 @@
+{
+  "video_id": "StBxsDojk70",
+  "title": "10 Min Ab Workout | Defined, Beautiful, & Strong TEN DAY CHALLENGE!",
+  "url": "https://www.youtube.com/watch?v=StBxsDojk70",
+  "duration_s": 879,
+  "workout_start_s": 103,
+  "workout_end_s": 802,
+  "style": "pilates",
+  "focus": [
+    "core",
+    "obliques"
+  ],
+  "equipment": [],
+  "notes": "Pilates core work on the back, then a plank combo. The side plank block runs on the left side first (side forearm plank dips, one-sided plank hip dips, hip dips with knee tap), then repeats on the right side.",
+  "segments": [
+    {
+      "n": 1,
+      "start_s": 103,
+      "end_s": 154,
+      "phase": "main",
+      "name": "Dead Bug",
+      "exercise_id": "dead-bug",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "alternating",
+      "reps": null,
+      "targets": [
+        "core"
+      ],
+      "description": "Lie on the back with the legs in tabletop and the arms reaching up to the sky. Extend one leg out and reach the opposite arm overhead, then return to center and switch sides.",
+      "cues": [
+        "Pull the navel toward the spine",
+        "Press the lower back into the mat",
+        "Do not arch the back as the limbs extend"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 2,
+      "start_s": 154,
+      "end_s": 192,
+      "phase": "main",
+      "name": "Double Leg Stretch",
+      "exercise_id": "double-leg-stretch",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "core"
+      ],
+      "description": "Lie on the back with the head lifted and the knees drawn in. Extend the arms overhead and the legs out long at the same time, then circle the arms around and draw the knees back in.",
+      "cues": [
+        "Lift the legs higher if the back arches",
+        "Inhale to reach, exhale to bring it in"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 3,
+      "start_s": 192,
+      "end_s": 222,
+      "phase": "main",
+      "name": "Double Leg Stretch",
+      "exercise_id": "double-leg-stretch",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "both",
+      "reps": null,
+      "variation": "reverse arm circle",
+      "targets": [
+        "core",
+        "shoulders"
+      ],
+      "description": "As the legs extend, sweep the arms out and around toward the head, then push them forward as the knees draw in.",
+      "cues": [
+        "Breathe through it"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 4,
+      "start_s": 222,
+      "end_s": 246,
+      "phase": "main",
+      "name": "Single Straight Leg Stretch",
+      "exercise_id": "scissors",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "alternating",
+      "reps": null,
+      "variation": "double pulse on each leg",
+      "targets": [
+        "core",
+        "hamstrings"
+      ],
+      "description": "Lie on the back with both legs extended and the hands at the sides or behind the head. Pump one straight leg toward the body twice, then scissor the legs and pump the other leg twice.",
+      "cues": [
+        "Keep the head down if that is easier"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 5,
+      "start_s": 246,
+      "end_s": 271,
+      "phase": "main",
+      "name": "Single Straight Leg Stretch",
+      "exercise_id": "scissors",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "alternating",
+      "reps": 20,
+      "variation": "double time, one pump per leg",
+      "targets": [
+        "core",
+        "hamstrings"
+      ],
+      "description": "Lie on the back with both legs extended. Scissor the straight legs, bringing one toward the body while the other lowers, switching on every count.",
+      "cues": [
+        "Drop the head to the ground if needed",
+        "Keep breathing"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 6,
+      "start_s": 271,
+      "end_s": 326,
+      "phase": "main",
+      "name": "Figure-Four Oblique Crunch",
+      "exercise_id": "figure-four-oblique-crunch",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "right",
+      "reps": null,
+      "targets": [
+        "obliques",
+        "core"
+      ],
+      "description": "Lie on the back with the right foot flat and the left ankle crossed over the right knee, hands behind the head. Crunch up and twist the right elbow toward the left knee, then lower.",
+      "cues": [
+        "Try to touch the elbow to the knee",
+        "Keep the grounded foot on the mat"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 7,
+      "start_s": 326,
+      "end_s": 366,
+      "phase": "main",
+      "name": "Butterfly Crunch Reach",
+      "exercise_id": "crunch",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "obliques",
+        "core"
+      ],
+      "description": "Lie on the back with the soles of the feet together and the knees open in a diamond shape. Lift the shoulder blades off the mat and reach the arms, palms up, toward the front of the mat in small repeated reaches.",
+      "cues": [
+        "Keep the knees open",
+        "Lift the shoulder blades off the mat",
+        "Do not hold your breath"
+      ],
+      "confidence": "medium",
+      "variation": "soles of the feet together, knees open, small reaches"
+    },
+    {
+      "n": 8,
+      "start_s": 366,
+      "end_s": 418,
+      "phase": "main",
+      "name": "Figure-Four Oblique Crunch",
+      "exercise_id": "figure-four-oblique-crunch",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "left",
+      "reps": null,
+      "targets": [
+        "obliques",
+        "core"
+      ],
+      "description": "Lie on the back with the left foot flat and the right ankle crossed over the left knee, hands behind the head. Crunch up and twist the left elbow toward the right knee, then lower.",
+      "cues": [
+        "Breathe steadily"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 9,
+      "start_s": 418,
+      "end_s": 450,
+      "phase": "main",
+      "name": "Rolling Like a Ball",
+      "exercise_id": "rolling-like-a-ball",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "seated",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "core",
+        "spine"
+      ],
+      "description": "Sit with the knees drawn in and the hands behind the knees. Round the spine and roll back, then roll up to balance on the sit bones.",
+      "cues": [
+        "Keep the feet off the ground at the top",
+        "Roll through the spine"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 10,
+      "start_s": 450,
+      "end_s": 456,
+      "phase": "main",
+      "name": "Boat Pose",
+      "exercise_id": "boat-pose",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "seated",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "core"
+      ],
+      "description": "Balance on the sit bones with the legs lifted and hold.",
+      "cues": [
+        "Drop the shoulders away from the ears",
+        "Lengthen the neck"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 11,
+      "start_s": 456,
+      "end_s": 481,
+      "phase": "main",
+      "name": "Boat Pose Leg Extension",
+      "exercise_id": "boat-to-low-boat",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "seated",
+      "side": "both",
+      "reps": 10,
+      "targets": [
+        "core"
+      ],
+      "description": "From Boat Pose, draw the knees into the chest, then lean back and extend the legs long. Keep the arms forward or the hands on the mat.",
+      "cues": [
+        "Put the hands on the mat to modify"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 12,
+      "start_s": 486,
+      "end_s": 501,
+      "phase": "main",
+      "name": "High Plank",
+      "exercise_id": "high-plank",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "plank",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "core",
+        "shoulders"
+      ],
+      "description": "Roll forward into a straight-arm plank with the shoulders over the wrists and hold.",
+      "cues": [
+        "Pull the navel toward the spine"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 13,
+      "start_s": 501,
+      "end_s": 516,
+      "phase": "main",
+      "name": "Forearm Plank",
+      "exercise_id": "forearm-plank",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "plank",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "core",
+        "shoulders"
+      ],
+      "description": "Lower onto the forearms and hold a straight plank.",
+      "cues": [
+        "Pull the navel toward the spine"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 14,
+      "start_s": 516,
+      "end_s": 553,
+      "phase": "main",
+      "name": "Side Forearm Plank Hip Dip",
+      "exercise_id": "side-plank-hip-lift",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "side_plank",
+      "side": "left",
+      "reps": 20,
+      "variation": "hand behind the head",
+      "targets": [
+        "obliques",
+        "core"
+      ],
+      "description": "Turn into a side plank on the left forearm with the top hand behind the head. Dip the hips down a little and lift them back up.",
+      "cues": [
+        "Keep the dips small",
+        "Hold the navel toward the spine"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 15,
+      "start_s": 553,
+      "end_s": 578,
+      "phase": "main",
+      "name": "Forearm Plank Hip Dip",
+      "exercise_id": "forearm-plank-hip-dip",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "plank",
+      "side": "left",
+      "reps": 10,
+      "variation": "one side only",
+      "targets": [
+        "obliques",
+        "core"
+      ],
+      "description": "From a forearm plank, rotate the hips to dip one hip toward the floor, then return to center.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 16,
+      "start_s": 578,
+      "end_s": 601,
+      "phase": "main",
+      "name": "Forearm Plank Hip Dip",
+      "exercise_id": "forearm-plank-hip-dip",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "plank",
+      "side": "left",
+      "reps": null,
+      "variation": "with a knee tap",
+      "targets": [
+        "obliques",
+        "core"
+      ],
+      "description": "From a forearm plank, dip one hip toward the floor and return to center, then tap the knee on the same side to the mat.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 17,
+      "start_s": 601,
+      "end_s": 617,
+      "phase": "main",
+      "name": "Forearm Plank Knee Tap",
+      "exercise_id": "forearm-plank-knee-tap",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "plank",
+      "side": "alternating",
+      "reps": null,
+      "targets": [
+        "core",
+        "quads"
+      ],
+      "description": "From a forearm plank, lightly tap one knee to the ground and straighten it, then tap the other.",
+      "cues": [
+        "Keep your form"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 18,
+      "start_s": 617,
+      "end_s": 655,
+      "phase": "main",
+      "name": "Side Forearm Plank Hip Dip",
+      "exercise_id": "side-plank-hip-lift",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "side_plank",
+      "side": "right",
+      "reps": 20,
+      "targets": [
+        "obliques",
+        "core"
+      ],
+      "description": "Turn into a side plank on the right forearm with the top arm reaching up or resting on the hip. Dip the hips down and lift them back up.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 19,
+      "start_s": 655,
+      "end_s": 683,
+      "phase": "main",
+      "name": "Forearm Plank Hip Dip",
+      "exercise_id": "forearm-plank-hip-dip",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "plank",
+      "side": "right",
+      "reps": 8,
+      "variation": "one side only",
+      "targets": [
+        "obliques",
+        "core"
+      ],
+      "description": "From a forearm plank, rotate the hips to dip one hip toward the floor, then return to center.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 20,
+      "start_s": 683,
+      "end_s": 708,
+      "phase": "main",
+      "name": "Forearm Plank Hip Dip",
+      "exercise_id": "forearm-plank-hip-dip",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "plank",
+      "side": "right",
+      "reps": null,
+      "variation": "with a knee tap",
+      "targets": [
+        "obliques",
+        "core"
+      ],
+      "description": "From a forearm plank, dip one hip toward the floor and return to center, then tap the knee on the same side to the mat.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 21,
+      "start_s": 708,
+      "end_s": 728,
+      "phase": "main",
+      "name": "Forearm Plank Hip Dip",
+      "exercise_id": "forearm-plank-hip-dip",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "plank",
+      "side": "alternating",
+      "reps": null,
+      "targets": [
+        "obliques",
+        "core"
+      ],
+      "description": "From a forearm plank, rotate the hips to dip toward the right, then to the left, alternating sides.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 22,
+      "start_s": 728,
+      "end_s": 756,
+      "phase": "main",
+      "name": "Mountain Climber",
+      "exercise_id": "mountain-climber",
+      "kind": "cardio",
+      "mode": "reps",
+      "position": "plank",
+      "side": "alternating",
+      "reps": null,
+      "targets": [
+        "core",
+        "shoulders",
+        "quads"
+      ],
+      "description": "From a high plank, drive the right knee in toward the chest, then switch to the left knee. Keep alternating at your own tempo.",
+      "cues": [
+        "Bring the knee as high as you can toward the chest",
+        "Go fast or slow, but do not stop"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 23,
+      "start_s": 756,
+      "end_s": 778,
+      "phase": "cooldown",
+      "name": "Sphinx Pose",
+      "exercise_id": "sphinx-pose",
+      "kind": "stretch",
+      "mode": "hold",
+      "position": "prone",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "core",
+        "spine",
+        "chest"
+      ],
+      "description": "Lower onto the belly and prop up on the forearms. Lift and open the chest to stretch the front of the body.",
+      "cues": [
+        "Stay on the elbows",
+        "Open through the chest"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 24,
+      "start_s": 778,
+      "end_s": 792,
+      "phase": "cooldown",
+      "name": "Child's Pose",
+      "exercise_id": "childs-pose",
+      "kind": "rest",
+      "mode": "hold",
+      "position": "kneeling",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "lower_back",
+        "shoulders"
+      ],
+      "description": "Come up to the knees and sit back onto the heels. Fold forward and rest the forehead on the mat.",
+      "cues": [
+        "Breathe deeply"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 25,
+      "start_s": 792,
+      "end_s": 802,
+      "phase": "cooldown",
+      "name": "Seated Overhead Reach",
+      "exercise_id": "seated-overhead-reach",
+      "kind": "stretch",
+      "mode": "reps",
+      "position": "seated",
+      "side": "both",
+      "reps": 1,
+      "targets": [
+        "shoulders",
+        "spine"
+      ],
+      "description": "Roll up slowly. Inhale and reach both arms up to the sky, then exhale and bring the hands to the heart.",
+      "cues": [],
+      "confidence": "high"
+    }
+  ]
+}

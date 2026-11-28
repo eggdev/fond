@@ -1,0 +1,39 @@
+{
+  "id": "spinal-twist-holds",
+  "name": "Spinal Twist Hold",
+  "kind": "stretch",
+  "position": "supine",
+  "end_position": "supine",
+  "targets": [
+    "spine",
+    "lower_back",
+    "glutes",
+    "obliques",
+    "chest"
+  ],
+  "unilateral": true,
+  "description": "Lie on your back with the arms spread wide on the mat. Bend one knee, then let it fall across the straight leg until it rests on the mat on the other side, so the hips roll over while both shoulders stay down. Stay there and breathe.",
+  "cues": [
+    "Keep both shoulder blades on the mat.",
+    "Let the bent knee sink with gravity, do not force it.",
+    "Keep the bottom leg long."
+  ],
+  "mode": "hold",
+  "rep_s": null,
+  "equipment": [],
+  "videos": [
+    "47ef5eceb6064eb2b3c29256204bdebc",
+    "a73e813c67374273adee07d6b098d344"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "own",
+    "limits": "The head stays facing up; the figure cannot turn the head away from the knee."
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "high",
+  "notes": "Two clips, one per side, both filmed from the side; held about 60 s per side in cool downs. The motion shows the left knee crossing to the right. The library supine-spinal-twist drops both bent knees together, so it is not linked."
+}

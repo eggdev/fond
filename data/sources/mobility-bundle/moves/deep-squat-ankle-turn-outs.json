@@ -1,0 +1,37 @@
+{
+  "id": "deep-squat-ankle-turn-outs",
+  "name": "Deep Squat Ankle Turn Outs",
+  "kind": "mobility",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+    "ankles",
+    "calves",
+    "feet",
+    "hips"
+  ],
+  "unilateral": false,
+  "description": "Sit in a deep squat and walk the hands forward on the mat so the back rounds. Roll one foot onto its outer edge so the knee falls outward, then set the foot flat again. Repeat with the other foot.",
+  "cues": [
+    "Let the back round and relax.",
+    "Roll the foot slowly onto its edge.",
+    "Keep the hands reaching forward."
+  ],
+  "mode": "flow",
+  "rep_s": 5.0,
+  "equipment": [],
+  "videos": [
+    "c83e60bf383e466f9753a22fcf338448"
+  ],
+  "animation": {
+    "status": "approximate",
+    "motion": "own",
+    "limits": "The figure's foot cannot roll onto its edge; the shin tips out instead. The torso stays straight."
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "low",
+  "notes": "Filmed from the front at an angle; only the near foot is clearly visible. It rolls about every 5 s, so I assume the other foot rolls in between. The program text says to change sides each time."
+}

@@ -1,0 +1,39 @@
+{
+  "id": "passive-hangs",
+  "name": "Passive Hang",
+  "kind": "stretch",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+    "shoulders",
+    "upper_back",
+    "spine",
+    "arms"
+  ],
+  "unilateral": false,
+  "description": "Hold a pull-up bar with both hands a little wider than the shoulders and let the body hang with straight arms. Let the shoulders rise toward the ears and the whole body relax and lengthen, and breathe while hanging.",
+  "cues": [
+    "Let the shoulders and back relax fully.",
+    "Keep breathing slowly.",
+    "Use a box under the feet to take some weight if needed."
+  ],
+  "mode": "hold",
+  "rep_s": null,
+  "equipment": [
+    "bar"
+  ],
+  "videos": [
+    "cd3d16c77f45429db010bb380eac1c0a"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "mobility",
+    "limits": "The bar is not drawn. The figure keeps the legs straight; the coach bends the knees slightly."
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": "active-hang"
+  },
+  "confidence": "high",
+  "notes": "Gym clip with captions and a narrator's face in a corner, filmed from behind and in front. Held for 3 sets of 30 s. Uses the motion of active-hang: the figure has no shoulder blades, so the relaxed (passive) and pulled-down (active) shoulders look the same."
+}

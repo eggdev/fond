@@ -1,0 +1,38 @@
+{
+  "id": "dumbbell-cuban-press",
+  "name": "Dumbbell Cuban Press",
+  "kind": "strength",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+    "shoulders",
+    "upper_back",
+    "arms"
+  ],
+  "unilateral": false,
+  "description": "Stand holding light dumbbells at your sides. Lift the elbows out to shoulder height so the forearms hang down, then turn the forearms up until the weights are beside the head in a goalpost shape. Reverse the path slowly back down.",
+  "cues": [
+    "Lead with the elbows on the way up.",
+    "Keep the elbows level with the shoulders as you rotate.",
+    "Use a light weight and move with control."
+  ],
+  "mode": "reps",
+  "rep_s": 3.0,
+  "equipment": [
+    "dumbbell"
+  ],
+  "videos": [
+    "6bac230886ad44328f2841805533a6cf"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "own",
+    "limits": "The turn of the upper arm is shown by the forearm swinging from down to up; the dumbbells are not drawn."
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "Gym clip with captions, a narrator in the corner and cuts between back, side and front views. About 3 s per rep. The coach's text adds an overhead press at the top, but the clip only goes up to the goalpost shape and back, so the motion stops there."
+}

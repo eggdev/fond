@@ -1,0 +1,40 @@
+{
+  "id": "couch-stretch-lunges-weighted",
+  "name": "Weighted Couch Stretch Lunge",
+  "kind": "stretch",
+  "position": "kneeling",
+  "end_position": "kneeling",
+  "targets": [
+    "hip_flexors",
+    "quads",
+    "shoulders",
+    "core"
+  ],
+  "unilateral": true,
+  "description": "Kneel with the back shin raised up against a box or wall and the front foot flat ahead. Hold a weight straight overhead with the arm on the back-leg side, keep the chest tall and slowly drive the hips forward, pause, then return.",
+  "cues": [
+    "Move slowly and pause at the front.",
+    "Keep the ribs down under the weight.",
+    "Squeeze the glute of the kneeling leg."
+  ],
+  "mode": "reps",
+  "rep_s": 4.0,
+  "equipment": [
+    "box",
+    "kettlebell"
+  ],
+  "videos": [
+    "4ab62a7de21d439eb02b18030f3d661b"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "own",
+    "limits": ""
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "The clip is a talking demo; the coach holds a kettlebell overhead in one hand, not at the chest as the written tips say, so the motion follows the clip. Tempo is a guess from the slow movement, about 4 s per rep; programs use 10 to 12 reps a side. The box and weight are not drawn."
+}

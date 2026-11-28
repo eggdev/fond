@@ -1,0 +1,39 @@
+{
+  "id": "1-4-couch-stretch-hip-flexor-lunges",
+  "name": "Quarter Couch Stretch Hip Flexor Lunge",
+  "kind": "stretch",
+  "position": "kneeling",
+  "end_position": "kneeling",
+  "targets": [
+    "hip_flexors",
+    "quads",
+    "hips"
+  ],
+  "unilateral": true,
+  "description": "Kneel with the back knee a short way out from a wall and the back shin leaning up against it, front foot flat ahead. Keep the chest tall and shift the hips forward until the front knee passes the toes, then move back to upright.",
+  "cues": [
+    "Squeeze the glute of the kneeling leg on every rep.",
+    "Move the knee further from the wall if the stretch is too strong.",
+    "Stay tall through the chest."
+  ],
+  "mode": "reps",
+  "rep_s": 3.6,
+  "equipment": [
+    "wall"
+  ],
+  "videos": [
+    "ea047e837e8c454eb5aff635933aac1b",
+    "2ea739aee8e247359b6c3e7e5035697f"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "own",
+    "limits": ""
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "Filmed from a front angle. About 3.2 to 4.2 s per rep. The coach's hands rest on the hips in one clip and hang by the sides or touch the back foot in the other; the motion keeps them on the hips. The wall is not drawn. The easier version of couch-stretch-wall-lunges, which has its own motion with the shin vertical."
+}

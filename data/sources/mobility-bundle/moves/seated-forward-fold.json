@@ -1,0 +1,19 @@
+{
+  "id": "seated-forward-fold",
+  "name": "Seated Forward Fold",
+  "kind": "stretch",
+  "position": "seated",
+  "end_position": "seated",
+  "targets": ["hamstrings", "lower_back", "calves", "spine"],
+  "unilateral": false,
+  "description": "Sit on the mat with the legs straight out in front and the hands beside the hips. Fold forward from the hips, sliding the hands along the legs to take hold of the feet and bringing the chest down toward the thighs. Sit back up tall and repeat.",
+  "cues": ["Lead with the chest rather than the head.", "Breathe out as you fold deeper.", "Keep the backs of the knees close to the mat."],
+  "mode": "reps",
+  "rep_s": 6,
+  "equipment": [],
+  "videos": ["9ba4dc202c1c4197a68200be83957cb7"],
+  "animation": {"status": "approximate", "motion": "own", "limits": "The spine is one straight segment; the coach also rounds the back to bring the head close to the knees."},
+  "same_as": {"library_id": "seated-forward-fold", "mobility_id": null},
+  "confidence": "medium",
+  "notes": "Filmed from the side. The coach folds, stays down for a couple of seconds, and sits back up, about 6 s per rep. The library seated-forward-fold is a still hold, so this card has its own motion with the rise between folds; a held step stays in the fold."
+}

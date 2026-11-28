@@ -1,0 +1,25 @@
+{
+ "provider": "loom",
+ "id": "bce18a5893e84793aeb120f9c9daf7fa",
+ "share_url": "https://www.loom.com/share/bce18a5893e84793aeb120f9c9daf7fa",
+ "oembed_url": "https://www.loom.com/v1/oembed?url=https%3A%2F%2Fwww.loom.com%2Fshare%2Fbce18a5893e84793aeb120f9c9daf7fa",
+ "fetched_at": "2026-11-16T15:19:47Z",
+ "status": "ok",
+ "http_status": 200,
+ "error": null,
+ "blocks_linking": 4,
+ "oembed": {
+  "type": "video",
+  "version": "1.0",
+  "html": "<iframe src=\"https://www.loom.com/embed/bce18a5893e84793aeb120f9c9daf7fa\" frameborder=\"0\" width=\"2560\" height=\"1920\" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>",
+  "height": 1920,
+  "width": 2560,
+  "provider_name": "Loom",
+  "provider_url": "https://www.loom.com",
+  "thumbnail_height": 1920,
+  "thumbnail_width": 2560,
+  "thumbnail_url": "https://cdn.loom.com/sessions/thumbnails/bce18a5893e84793aeb120f9c9daf7fa-8ee814e1d15cfecd.gif",
+  "duration": 32.6,
+  "title": "Banded Terminal Knee Extensions"
+ }
+}

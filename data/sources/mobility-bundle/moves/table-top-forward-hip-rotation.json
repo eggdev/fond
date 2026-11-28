@@ -1,0 +1,38 @@
+{
+  "id": "table-top-forward-hip-rotation",
+  "name": "Table Top Forward Hip Rotation",
+  "kind": "mobility",
+  "position": "all_fours",
+  "end_position": "all_fours",
+  "targets": [
+    "hips",
+    "glutes",
+    "hip_flexors",
+    "core"
+  ],
+  "unilateral": true,
+  "description": "From hands and knees, keep one knee bent at a right angle and kick that leg up and back so the sole faces the ceiling. Swing the bent leg out wide to the side, bring the knee forward toward the elbow, then set it down and start the next circle.",
+  "cues": [
+    "Draw the largest circle you can control.",
+    "Keep the knee bent at about 90 degrees all the way round.",
+    "Keep the hips level and the arms still."
+  ],
+  "mode": "reps",
+  "rep_s": 3.4,
+  "equipment": [],
+  "videos": [
+    "2c94f0672b794ae0b05b111036fccd6f",
+    "c55e43cf0d214b1688b37481af71c25e"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "own",
+    "limits": ""
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "Filmed from the side, one clip per side; about 3.4 s per circle. table-top-dynamic-hip-circles is the same circle and uses this motion."
+}

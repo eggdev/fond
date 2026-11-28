@@ -1,0 +1,36 @@
+{
+  "id": "single-leg-bent-knee-calf-raises-x-unassisted",
+  "name": "Single Leg Bent Knee Calf Raises",
+  "kind": "strength",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+    "calves",
+    "ankles",
+    "feet"
+  ],
+  "unilateral": true,
+  "description": "Stand on one leg with the knee bent and reach the other leg straight out to the side, its toes just touching the floor for balance. Rise high onto the ball of the standing foot, then lower the heel, keeping the knee bent. The arms float out to the sides.",
+  "cues": [
+    "Keep most of your weight on the standing leg.",
+    "Hold the knee bend steady through each raise.",
+    "Rise as high as you can every rep."
+  ],
+  "mode": "reps",
+  "rep_s": 1.8,
+  "equipment": [],
+  "videos": [
+    "5e6c82ca8184453da0e6a6db945b1b06"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "own",
+    "limits": "The foot is one short line, so the heel lift is small on screen."
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "Filmed from the front at an angle; the clip works the right leg, the motion shows the left (the player mirrors it). About 1.8 s per raise. The X in the name is unclear; the clip shows the free leg reaching out to the side like a kickstand."
+}

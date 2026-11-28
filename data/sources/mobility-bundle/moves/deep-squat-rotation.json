@@ -1,0 +1,37 @@
+{
+  "id": "deep-squat-rotation",
+  "name": "Deep Squat Rotation",
+  "kind": "mobility",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+    "upper_back",
+    "spine",
+    "hips",
+    "shoulders",
+    "ankles"
+  ],
+  "unilateral": false,
+  "description": "Sit in a deep squat with one hand holding the opposite ankle, then turn the chest the other way and reach the free arm up toward the ceiling. Come back to the middle and turn to the other side.",
+  "cues": [
+    "Keep the hips low.",
+    "Press the holding arm against the knee to turn further."
+  ],
+  "mode": "flow",
+  "rep_s": 7.2,
+  "equipment": [],
+  "videos": [
+    "c082bb0ea3ba49fd801390a85207ba77"
+  ],
+  "animation": {
+    "status": "approximate",
+    "motion": "mobility",
+    "limits": "The spine stays straight, so the twist is shown as a turn of the whole chest; the hand that holds the ankle only reaches near it."
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": "deep-squat-rotations"
+  },
+  "confidence": "low",
+  "notes": "The clip linked to this exercise on the source page shows a different exercise (lying leg overs), so this card was not written from its own clip. By its name and its place in the program it is the same move as deep-squat-rotations, so it uses that motion. Check this if the source page is corrected."
+}

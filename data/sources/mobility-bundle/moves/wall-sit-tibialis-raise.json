@@ -1,0 +1,38 @@
+{
+  "id": "wall-sit-tibialis-raise",
+  "name": "Wall Sit Tibialis Raise",
+  "kind": "strength",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+    "shins",
+    "ankles",
+    "quads"
+  ],
+  "unilateral": false,
+  "description": "Sit back against a wall with the thighs level and the shins upright. Keep the heels down and raise the toes and the front of both feet toward the shins, then let them come back down under control.",
+  "cues": [
+    "Stay low in the wall sit the whole set.",
+    "Move only at the ankles.",
+    "Control the way down."
+  ],
+  "mode": "reps",
+  "rep_s": 1.8,
+  "equipment": [
+    "wall"
+  ],
+  "videos": [
+    "53945597474c4bbc85eb656c113c83a8"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "mobility",
+    "limits": ""
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": "wall-sit-tibialias-raises"
+  },
+  "confidence": "high",
+  "notes": "Same clip as wall-sit-tibialias-raises, so it uses that motion. One of the coach's written tips describes a heel raise instead, but the clip shows only toe raises; the card follows the clip."
+}

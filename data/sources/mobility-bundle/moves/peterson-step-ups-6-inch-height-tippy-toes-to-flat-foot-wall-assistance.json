@@ -1,0 +1,40 @@
+{
+  "id": "peterson-step-ups-6-inch-height-tippy-toes-to-flat-foot-wall-assistance",
+  "name": "Peterson Step-Up on Toes, Wall Assisted",
+  "kind": "strength",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+    "knees",
+    "quads",
+    "calves",
+    "ankles"
+  ],
+  "unilateral": true,
+  "description": "Stand on one foot on a low step, with a hand on a wall beside you for balance. Bend the standing knee far forward over the toes so its heel lifts, while the straight free leg reaches forward and down until its toes touch the floor. Push back up, lowering the heel flat and lifting the free foot.",
+  "cues": [
+    "Let the knee travel well past the toes.",
+    "Rise onto the ball of the standing foot at the bottom.",
+    "Touch the floor lightly; do not push off it."
+  ],
+  "mode": "reps",
+  "rep_s": 2.1,
+  "equipment": [
+    "step",
+    "wall"
+  ],
+  "videos": [
+    "2e5c9b0a68544b94b379127c38d89d41"
+  ],
+  "animation": {
+    "status": "approximate",
+    "motion": "own",
+    "limits": "The step is not drawn, so the free foot taps the floor level with the standing foot and the drop looks smaller. The wall hand is not shown."
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "Filmed from the front at an angle; the clip works the left leg on a stack of plates about 15 cm high, right hand on a wall. About 2.1 s per rep, 15 per side. The figure's arms hang a little out to the sides, which also fits the unassisted version (peterson-step-ups-6-inch-height-tippy-toes-to-flat-footed-no-assistance points here)."
+}

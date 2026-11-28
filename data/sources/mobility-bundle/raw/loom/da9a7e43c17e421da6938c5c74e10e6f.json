@@ -1,0 +1,25 @@
+{
+ "provider": "loom",
+ "id": "da9a7e43c17e421da6938c5c74e10e6f",
+ "share_url": "https://www.loom.com/share/da9a7e43c17e421da6938c5c74e10e6f",
+ "oembed_url": "https://www.loom.com/v1/oembed?url=https%3A%2F%2Fwww.loom.com%2Fshare%2Fda9a7e43c17e421da6938c5c74e10e6f",
+ "fetched_at": "2026-11-16T15:20:11Z",
+ "status": "ok",
+ "http_status": 200,
+ "error": null,
+ "blocks_linking": 3,
+ "oembed": {
+  "type": "video",
+  "version": "1.0",
+  "html": "<iframe src=\"https://www.loom.com/embed/da9a7e43c17e421da6938c5c74e10e6f\" frameborder=\"0\" width=\"1920\" height=\"1440\" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>",
+  "height": 1440,
+  "width": 1920,
+  "provider_name": "Loom",
+  "provider_url": "https://www.loom.com",
+  "thumbnail_height": 1440,
+  "thumbnail_width": 1920,
+  "thumbnail_url": "https://cdn.loom.com/sessions/thumbnails/da9a7e43c17e421da6938c5c74e10e6f-00001.gif",
+  "duration": 18.268333,
+  "title": "90 / 90 Pigeon Good Mornings Assisted (R)"
+ }
+}

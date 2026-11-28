@@ -1,0 +1,37 @@
+{
+  "id": "horse-squats",
+  "name": "Horse Squats",
+  "kind": "strength",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+    "inner_thighs",
+    "hips",
+    "quads",
+    "glutes"
+  ],
+  "unilateral": false,
+  "description": "Stand in a very wide stance with the toes turned out and the hands clasped low in front. Bend the knees and sink the hips straight down as far as you can, knees pushing out over the toes. Press back up to straight legs.",
+  "cues": [
+    "Keep the back straight.",
+    "Drive the knees out toward the toes.",
+    "Go as low as you can each time."
+  ],
+  "mode": "reps",
+  "rep_s": 3.8,
+  "equipment": [],
+  "videos": [
+    "5748126856f8463190a4aec7887c4510"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "mobility",
+    "limits": ""
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": "horse-squat"
+  },
+  "confidence": "high",
+  "notes": "Filmed from the front, about 3.8 s per rep. Same stance, hands and depth as horse-squat."
+}

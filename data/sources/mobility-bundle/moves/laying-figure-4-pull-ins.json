@@ -1,0 +1,36 @@
+{
+  "id": "laying-figure-4-pull-ins",
+  "name": "Lying Figure 4 Pull-Ins",
+  "kind": "stretch",
+  "position": "supine",
+  "end_position": "supine",
+  "targets": [
+    "glutes",
+    "hips",
+    "outer_thighs"
+  ],
+  "unilateral": true,
+  "description": "Lie on your back, cross one ankle over the other knee and lift both feet. Hold behind the thigh of the lower leg and gently pull both legs toward the chest, then ease off a little and pull again.",
+  "cues": [
+    "Keep the head and shoulders on the mat.",
+    "Press the crossed knee gently away.",
+    "Pull gently, never force."
+  ],
+  "mode": "reps",
+  "rep_s": 1.6,
+  "equipment": [],
+  "videos": [
+    "d2def10bdd4e4ba08562779b674e95e4"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "own",
+    "limits": "Hands only reach the thigh; they do not grip."
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "Filmed from the side at an angle. Done for 60 s per side with small pulls about every 1.6 s. Shown with the left ankle crossed over the right knee."
+}

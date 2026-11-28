@@ -1,0 +1,19 @@
+{
+  "id": "deep-lunge-glute-contractions",
+  "name": "Deep Lunge Glute Contraction",
+  "kind": "mobility",
+  "position": "kneeling",
+  "end_position": "kneeling",
+  "targets": ["hip_flexors", "glutes", "quads", "hips"],
+  "unilateral": true,
+  "description": "Sink into a very deep lunge with the front thigh resting on the calf, fingertips on the floor beside the front foot and the back leg long. Squeeze the glute of the back leg so the back knee lifts slightly off the floor, hold briefly, then lower the knee again.",
+  "cues": ["Stay as deep as you can in the front leg.", "Think of straightening the back leg as the knee lifts.", "Pause for a moment at the top."],
+  "mode": "reps",
+  "rep_s": 3.0,
+  "equipment": [],
+  "videos": ["0a2dc02ca2314c438648c9bd5125f482"],
+  "animation": {"status": "approximate", "motion": "mobility", "limits": "The glute squeeze cannot be seen; the figure shows only the small lift of the back knee."},
+  "same_as": {"library_id": null, "mobility_id": "low-lunge-glute-contract-relax"},
+  "confidence": "medium",
+  "notes": "Filmed from a front angle at home. The written tips speak of hands on a wall, but the clip shows the fingertips on the mat, so the card follows the clip. The knee lift is small and hard to see; roughly one lift every 3 s with a short hold. Same movement as low-lunge-glute-contract-relax, so it uses that motion."
+}

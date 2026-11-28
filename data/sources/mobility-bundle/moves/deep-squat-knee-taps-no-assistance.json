@@ -1,0 +1,38 @@
+{
+  "id": "deep-squat-knee-taps-no-assistance",
+  "name": "Deep Squat Knee Taps",
+  "kind": "mobility",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+    "knees",
+    "ankles",
+    "quads",
+    "feet",
+    "hips"
+  ],
+  "unilateral": false,
+  "description": "Sink into a full squat up on the balls of the feet, heels lifted and arms reaching forward. Let both knees travel forward and down until they rest on the mat, arms opening out to the sides for balance. Lift the knees back up into the toe squat.",
+  "cues": [
+    "Stay on the balls of the feet throughout.",
+    "Lower the knees slowly, without dropping.",
+    "Use the arms to keep your balance."
+  ],
+  "mode": "reps",
+  "rep_s": 3.0,
+  "equipment": [],
+  "videos": [
+    "832f0ea6f0fe41da836d4943573a8da1"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "own",
+    "limits": ""
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "Filmed from the front at an angle. About 3 s per tap, both knees together. Close to the bottom half of hindu-squat-knee-tap (which also stands up between taps); the keyframes come from that motion."
+}

@@ -1,0 +1,39 @@
+{
+  "id": "wall-sit-calf-raises",
+  "name": "Wall Sit Calf Raises",
+  "kind": "strength",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+    "calves",
+    "quads",
+    "ankles",
+    "knees"
+  ],
+  "unilateral": false,
+  "description": "Slide down a wall until the knees are bent to about a right angle, feet flat and hip-width apart. Keeping the sit, lift both heels as high as you can, then lower them back down slowly.",
+  "cues": [
+    "Keep the back flat against the wall.",
+    "Hold the knee bend steady while the heels move.",
+    "Lower the heels slowly each time."
+  ],
+  "mode": "reps",
+  "rep_s": 2.8,
+  "equipment": [
+    "wall"
+  ],
+  "videos": [
+    "53bb8dd3d0714c90942ed28b640919a7"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "own",
+    "limits": "The wall is not drawn. The foot is one short line, so the heel lift is small on screen."
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "Filmed from the front and the side. About 2.8 s per raise; the coach's hands rest on the wall beside the hips. The same clip is listed for extended-knee-flexes, but it only shows this move."
+}

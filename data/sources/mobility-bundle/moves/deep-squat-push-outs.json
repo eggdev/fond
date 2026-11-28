@@ -1,0 +1,38 @@
+{
+  "id": "deep-squat-push-outs",
+  "name": "Deep Squat Push Outs",
+  "kind": "mobility",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+    "hips",
+    "inner_thighs",
+    "knees",
+    "ankles",
+    "upper_back"
+  ],
+  "unilateral": false,
+  "description": "From a deep squat, place one hand on the inside of the same knee. Straighten that arm to push the knee outward while the chest leans away to the other side. Return to the middle and repeat on the other knee.",
+  "cues": [
+    "Keep both heels on the mat.",
+    "Push the knee out with a straight arm.",
+    "Keep the spine long as you lean."
+  ],
+  "mode": "flow",
+  "rep_s": 6.5,
+  "equipment": [],
+  "videos": [
+    "a4b30b1cb0d7453eab402da44274b0fa"
+  ],
+  "animation": {
+    "status": "approximate",
+    "motion": "own",
+    "limits": "The spine stays straight, so the lean is a tilt of the whole chest; the head dropping and the gentle twist the coach adds are not shown."
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "low",
+  "notes": "Filmed at an angle from the front, and the arm positions are hard to read; the second side in the clip looks more like a forward lean with the head down. About 3.2 s per side, 6.5 s for both."
+}

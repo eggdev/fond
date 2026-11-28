@@ -1,0 +1,25 @@
+{
+ "provider": "loom",
+ "id": "84c5f051a4d8422da63b9918d0fa05d2",
+ "share_url": "https://www.loom.com/share/84c5f051a4d8422da63b9918d0fa05d2",
+ "oembed_url": "https://www.loom.com/v1/oembed?url=https%3A%2F%2Fwww.loom.com%2Fshare%2F84c5f051a4d8422da63b9918d0fa05d2",
+ "fetched_at": "2026-11-16T15:19:01Z",
+ "status": "ok",
+ "http_status": 200,
+ "error": null,
+ "blocks_linking": 3,
+ "oembed": {
+  "type": "video",
+  "version": "1.0",
+  "html": "<iframe src=\"https://www.loom.com/embed/84c5f051a4d8422da63b9918d0fa05d2\" frameborder=\"0\" width=\"2560\" height=\"1920\" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>",
+  "height": 1920,
+  "width": 2560,
+  "provider_name": "Loom",
+  "provider_url": "https://www.loom.com",
+  "thumbnail_height": 1920,
+  "thumbnail_width": 2560,
+  "thumbnail_url": "https://cdn.loom.com/sessions/thumbnails/84c5f051a4d8422da63b9918d0fa05d2-0a62e3d04c18b116.gif",
+  "duration": 33.666667,
+  "title": "Weighted wall sit calf raises"
+ }
+}

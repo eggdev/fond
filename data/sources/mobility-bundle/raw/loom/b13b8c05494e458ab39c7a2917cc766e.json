@@ -1,0 +1,25 @@
+{
+ "provider": "loom",
+ "id": "b13b8c05494e458ab39c7a2917cc766e",
+ "share_url": "https://www.loom.com/share/b13b8c05494e458ab39c7a2917cc766e",
+ "oembed_url": "https://www.loom.com/v1/oembed?url=https%3A%2F%2Fwww.loom.com%2Fshare%2Fb13b8c05494e458ab39c7a2917cc766e",
+ "fetched_at": "2026-11-16T15:19:40Z",
+ "status": "ok",
+ "http_status": 200,
+ "error": null,
+ "blocks_linking": 23,
+ "oembed": {
+  "type": "video",
+  "version": "1.0",
+  "html": "<iframe src=\"https://www.loom.com/embed/b13b8c05494e458ab39c7a2917cc766e\" frameborder=\"0\" width=\"3840\" height=\"2880\" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>",
+  "height": 2880,
+  "width": 3840,
+  "provider_name": "Loom",
+  "provider_url": "https://www.loom.com",
+  "thumbnail_height": 2880,
+  "thumbnail_width": 3840,
+  "thumbnail_url": "https://cdn.loom.com/sessions/thumbnails/b13b8c05494e458ab39c7a2917cc766e-de6d7f788fb0eedb.gif",
+  "duration": 18.3,
+  "title": "Dynamic Cobras_"
+ }
+}

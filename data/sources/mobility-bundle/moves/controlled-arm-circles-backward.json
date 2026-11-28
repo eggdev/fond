@@ -1,0 +1,36 @@
+{
+  "id": "controlled-arm-circles-backward",
+  "name": "Controlled Arm Circles Backward",
+  "kind": "mobility",
+  "position": "kneeling",
+  "end_position": "kneeling",
+  "targets": [
+    "shoulders",
+    "upper_back",
+    "chest"
+  ],
+  "unilateral": false,
+  "mode": "reps",
+  "equipment": [],
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "high",
+  "description": "Kneel tall with the thighs upright. Keeping both arms straight, raise them overhead, then let them travel back and out to the sides, down past the hips and forward again, drawing large slow circles together.",
+  "cues": [
+    "Keep the elbows straight the whole time.",
+    "Make the circles as big as the shoulders allow.",
+    "Stay tall; do not arch the lower back."
+  ],
+  "rep_s": 2.8,
+  "videos": [
+    "8a9e474487fe4cd5b9b67784e3ccd23d"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "own",
+    "limits": ""
+  },
+  "notes": "Filmed from the front. About 2.8 s per circle, done for 30 s in a warm-up. Same circle as controlled-arm-circles-forward in the other direction, so each card has its own motion. The library has arm-circles-backward, a standing move without a motion file; it is not linked because the clip is kneeling with full-range slow circles."
+}

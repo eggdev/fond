@@ -1,0 +1,19 @@
+{
+  "id": "cobra-push-ups",
+  "name": "Cobra Push-Up",
+  "kind": "mobility",
+  "position": "prone",
+  "end_position": "prone",
+  "targets": ["spine", "lower_back", "chest", "shoulders", "arms"],
+  "unilateral": false,
+  "description": "Lie face down with the hands on the mat under the shoulders and the chest just above the floor. Press through the hands until the arms are nearly straight and the chest is high, keeping the hips and legs on the mat, then bend the elbows and lower back down.",
+  "cues": ["Keep the shoulders down, away from the ears.", "Keep the hips heavy on the mat.", "Tighten the glutes as you press up."],
+  "mode": "reps",
+  "rep_s": 3.2,
+  "equipment": [],
+  "videos": ["029a0a21e98e4717b8088e7aceffd77d", "366c74f9e1bb484e80f6d0b4f10eb40c"],
+  "animation": {"status": "done", "motion": "own", "limits": "The back bend is drawn as a straight torso tilted up from the hips; the real spine arches."},
+  "same_as": {"library_id": null, "mobility_id": null},
+  "confidence": "high",
+  "notes": "Both clips show the same move from the side, about 3 to 4 s per rep, with a short pause at the top. The library cobra-pose is a held pose with bent arms, so it is not linked. wall-cobra-push-ups is the same press with the shins up a wall."
+}

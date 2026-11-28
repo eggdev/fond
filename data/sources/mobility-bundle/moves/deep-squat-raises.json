@@ -1,0 +1,38 @@
+{
+  "id": "deep-squat-raises",
+  "name": "Deep Squat Raises",
+  "kind": "mobility",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+    "hamstrings",
+    "calves",
+    "ankles",
+    "hips",
+    "lower_back"
+  ],
+  "unilateral": false,
+  "description": "Start in a forward fold with the legs straight and both hands flat on the mat ahead of the feet. Keep the hands down, bend the knees and sink into a deep squat with the chest lifting. Push the hips back up to straight legs.",
+  "cues": [
+    "Keep the hands planted the whole time.",
+    "Sink as deep as you can in the squat.",
+    "Straighten the legs fully in the fold."
+  ],
+  "mode": "reps",
+  "rep_s": 4.4,
+  "equipment": [],
+  "videos": [
+    "c4667c5dc1a140e8a0216cbb9c61123d"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "mobility",
+    "limits": ""
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": "squat-raises"
+  },
+  "confidence": "medium",
+  "notes": "Filmed from the side. About 4.4 s per rep. Same movement as squat-raises (3.9 s per rep); the clip starts in the fold rather than the squat, which a looping motion does not change."
+}

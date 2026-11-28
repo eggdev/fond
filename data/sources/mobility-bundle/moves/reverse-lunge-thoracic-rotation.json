@@ -1,0 +1,19 @@
+{
+  "id": "reverse-lunge-thoracic-rotation",
+  "name": "Reverse Lunge Thoracic Rotation",
+  "kind": "mobility",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": ["upper_back", "spine", "hip_flexors", "hips", "hamstrings", "shoulders"],
+  "unilateral": false,
+  "description": "From standing, fold forward and put the hands on the floor, then step one leg far back into a low lunge with the front foot between the hands. Turn the chest open toward the front leg and reach that arm to the ceiling, bring it back down, step the foot forward and stand up. Repeat on the other side.",
+  "cues": ["Step the back leg long.", "Keep the bottom hand pressing into the floor.", "Follow the top hand with your eyes."],
+  "mode": "flow",
+  "rep_s": 12,
+  "equipment": [],
+  "videos": ["8a51cd138f1643b48d489e9c6f4d7a6f"],
+  "animation": {"status": "approximate", "motion": "own", "limits": "The chest turns as one straight piece and the head does not turn to follow the top hand."},
+  "same_as": {"library_id": null, "mobility_id": null},
+  "confidence": "medium",
+  "notes": "Filmed from the side outdoors. The sides alternate continuously, about 6 s per side, 12 s for both, with a full stand between sides. Which arm reaches up is hard to see; the motion lifts the arm on the front-leg side, as the written tips suggest. The lunge and turn are close to worlds-greatest-stretch-flow, which starts from plank instead of standing."
+}

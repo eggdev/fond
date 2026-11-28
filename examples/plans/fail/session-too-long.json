@@ -1,0 +1,36 @@
+{
+ "title": "Fails: session far too long",
+ "request": {"minutes": 25, "focus": [], "style": "dumbbell circuits, whole body", "notes": "Circuit A: legs and pressing. Circuit B: pulling and the trunk. 25 lb pair for the big lifts, 15 lb pair for presses, curls and holds."},
+ "blocks": [
+  {"kind": "warm_up", "title": "Warm up", "rounds": 2,
+   "items": [
+    {"exercise_id": "torso-twists", "mode": "work_time", "work_s": 30},
+    {"exercise_id": "squat", "mode": "reps", "reps": 10},
+    {"exercise_id": "alt-gate-openers", "mode": "reps", "reps": 5},
+    {"exercise_id": "inchworm", "mode": "reps", "reps": 4}
+   ]},
+  {"kind": "circuit", "title": "Circuit A: legs and press", "rounds": 3, "rest_between_items_s": 15, "rest_between_rounds_s": 90,
+   "items": [
+    {"exercise_id": "goblet-squat", "mode": "reps", "reps": 12, "load_note": "one 25 lb dumbbell"},
+    {"exercise_id": "dumbbell-reverse-lunge", "mode": "reps", "reps": 8, "load_note": "two 15 lb dumbbells"},
+    {"exercise_id": "dumbbell-strict-press", "mode": "reps", "reps": 10, "load_note": "two 15 lb dumbbells"},
+    {"exercise_id": "dumbbell-romanian-deadlift", "mode": "reps", "reps": 10, "load_note": "two 25 lb dumbbells"},
+    {"exercise_id": "dumbbell-floor-press", "mode": "reps", "reps": 10, "load_note": "two 25 lb dumbbells"}
+   ]},
+  {"kind": "circuit", "title": "Circuit B: pull and trunk", "rounds": 3, "rest_between_items_s": 15, "rest_between_rounds_s": 90,
+   "items": [
+    {"exercise_id": "dumbbell-bent-over-row", "mode": "reps", "reps": 10, "load_note": "two 25 lb dumbbells"},
+    {"exercise_id": "plank-pull-through", "mode": "reps", "reps": 8, "load_note": "one 15 lb dumbbell"},
+    {"exercise_id": "dumbbell-hammer-curl", "mode": "reps", "reps": 12, "load_note": "two 15 lb dumbbells"},
+    {"exercise_id": "farmer-hold", "mode": "hold", "hold_s": 40, "load_note": "two 25 lb dumbbells"},
+    {"exercise_id": "dead-bug", "mode": "reps", "reps": 8}
+   ]},
+  {"kind": "cool_down", "title": "Cool down",
+   "items": [
+    {"exercise_id": "childs-pose", "mode": "hold", "hold_s": 45},
+    {"exercise_id": "knees-to-chest-pose", "mode": "hold", "hold_s": 40},
+    {"exercise_id": "supine-spinal-twist", "mode": "hold", "hold_s": 30},
+    {"exercise_id": "corpse-pose", "mode": "hold", "hold_s": 60}
+   ]}
+ ]
+}

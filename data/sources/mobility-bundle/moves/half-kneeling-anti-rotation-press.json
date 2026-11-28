@@ -1,0 +1,23 @@
+{
+  "id": "half-kneeling-anti-rotation-press",
+  "name": "Half Kneeling Anti-Rotation Press",
+  "kind": "strength",
+  "position": "kneeling",
+  "end_position": "kneeling",
+  "targets": ["core", "obliques", "shoulders"],
+  "unilateral": true,
+  "description": "Half kneel side-on to a band anchor, one knee down and the other foot forward, holding the band with both hands at the middle of the chest. Push the hands straight out in front until the arms are long, hold the trunk square against the pull of the band, then bring the hands back to the chest.",
+  "cues": ["Keep the chest facing forward; do not let the band turn you.", "Squeeze the glute of the down leg.", "Press and return slowly."],
+  "mode": "reps",
+  "rep_s": 3,
+  "equipment": ["band"],
+  "videos": ["279c397dd35542fea88565e04454b2d4"],
+  "animation": {
+    "status": "done",
+    "motion": "own",
+    "limits": "The band and the anchor beside the person are not drawn; the figure shows the press while the trunk stays still."
+  },
+  "same_as": {"library_id": null, "mobility_id": null},
+  "confidence": "medium",
+  "notes": "Filmed from the side, both sides shown. About 3 s per press with a short pause at full reach. A cable can replace the band. The clip shows the right knee forward first; the motion shows the left knee forward and the player mirrors it."
+}

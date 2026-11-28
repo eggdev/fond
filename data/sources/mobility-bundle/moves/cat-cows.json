@@ -1,0 +1,37 @@
+{
+  "id": "cat-cows",
+  "name": "Cat-Cow",
+  "kind": "mobility",
+  "position": "all_fours",
+  "end_position": "all_fours",
+  "targets": [
+    "spine",
+    "lower_back",
+    "upper_back",
+    "neck"
+  ],
+  "unilateral": false,
+  "description": "Start on hands and knees. Let the belly drop and lift the chest and head to arch the back, then push the mat away, round the back up toward the ceiling and let the head hang. Move slowly between the two shapes.",
+  "cues": [
+    "Move one part of the spine at a time.",
+    "Push the floor away as you round up.",
+    "Breathe in as you arch, out as you round."
+  ],
+  "mode": "reps",
+  "rep_s": 8,
+  "equipment": [],
+  "videos": [
+    "c8f1d14e6c634bf8a9816bff499b6bd8"
+  ],
+  "animation": {
+    "status": "approximate",
+    "motion": "own",
+    "limits": "The torso is one straight bone, so the arch and the rounding of the spine show only as a tilt of the trunk and a lift or drop of the head."
+  },
+  "same_as": {
+    "library_id": "cat-cow",
+    "mobility_id": null
+  },
+  "confidence": "high",
+  "notes": "Filmed from the side at an angle; about 8 s for one arch and one rounding. Same movement as cat-cow (and the first library's cat-cow), but slower, so it has its own motion file with the library keyframes at this tempo."
+}

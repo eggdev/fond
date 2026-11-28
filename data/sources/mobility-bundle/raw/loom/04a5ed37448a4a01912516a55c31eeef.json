@@ -1,0 +1,25 @@
+{
+ "provider": "loom",
+ "id": "04a5ed37448a4a01912516a55c31eeef",
+ "share_url": "https://www.loom.com/share/04a5ed37448a4a01912516a55c31eeef",
+ "oembed_url": "https://www.loom.com/v1/oembed?url=https%3A%2F%2Fwww.loom.com%2Fshare%2F04a5ed37448a4a01912516a55c31eeef",
+ "fetched_at": "2026-11-16T15:17:19Z",
+ "status": "ok",
+ "http_status": 200,
+ "error": null,
+ "blocks_linking": 5,
+ "oembed": {
+  "type": "video",
+  "version": "1.0",
+  "html": "<iframe src=\"https://www.loom.com/embed/04a5ed37448a4a01912516a55c31eeef\" frameborder=\"0\" width=\"2560\" height=\"1920\" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>",
+  "height": 1920,
+  "width": 2560,
+  "provider_name": "Loom",
+  "provider_url": "https://www.loom.com",
+  "thumbnail_height": 1920,
+  "thumbnail_width": 2560,
+  "thumbnail_url": "https://cdn.loom.com/sessions/thumbnails/04a5ed37448a4a01912516a55c31eeef-6574584ba838e8b7.gif",
+  "duration": 25.1,
+  "title": "Deep squat alternating knee tap"
+ }
+}

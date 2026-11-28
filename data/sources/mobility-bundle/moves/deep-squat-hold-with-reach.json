@@ -1,0 +1,38 @@
+{
+  "id": "deep-squat-hold-with-reach",
+  "name": "Deep Squat Hold with Reach",
+  "kind": "mobility",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+    "upper_back",
+    "spine",
+    "hips",
+    "shoulders",
+    "ankles"
+  ],
+  "unilateral": false,
+  "description": "Settle into a deep squat with the heels flat. Keep one hand at the opposite ankle and lift the other arm overhead while the chest turns open. Lower it and change sides, staying in the squat.",
+  "cues": [
+    "Keep the heels on the mat.",
+    "Lift the chest as the arm rises.",
+    "Breathe evenly through each reach."
+  ],
+  "mode": "flow",
+  "rep_s": 6.5,
+  "equipment": [],
+  "videos": [
+    "096a7fd2b6a74945b57ac16375b5a9b1"
+  ],
+  "animation": {
+    "status": "approximate",
+    "motion": "mobility",
+    "limits": "The spine stays straight, so the twist is shown as a turn of the whole chest; the hand that holds the ankle only reaches near it."
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": "deep-squat-rotations"
+  },
+  "confidence": "medium",
+  "notes": "Filmed from the front. In the clip the coach does the same movement as deep-squat-rotations (one hand at the ankle, the other arm up with a turn), so the card uses that motion. About 6.5 s for both sides; done for one minute."
+}

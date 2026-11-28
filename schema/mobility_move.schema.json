@@ -1,0 +1,147 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "mobility_move.schema.json",
+  "title": "Move card of the mobility source",
+  "description": "One move of the mobility source (data/sources/mobility-bundle/exercises.json), described from its demonstration videos. One card per file: data/sources/mobility-bundle/moves/<id>.json. The fields use the vocabulary of the first library (data/exercises.json) where it exists, so that the two sources can be merged later. Rules that join two fields (for example rep_s and mode) are checked by scripts/validate_mobility_moves.py.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "name", "kind", "position", "end_position", "targets", "unilateral", "description", "cues", "mode", "rep_s", "equipment", "videos", "animation", "same_as", "confidence", "notes"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "description": "The exercise id in data/sources/mobility-bundle/exercises.json. It must equal the file name without .json."
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 60,
+      "description": "A clean display name in title case. No numbering, level, side or equipment notes in brackets."
+    },
+    "kind": {
+      "enum": ["strength", "stretch", "yoga_pose", "mobility", "cardio", "balance", "breath", "rest"],
+      "description": "The kind of move, as in the first library. Use mobility for a controlled movement through a range, stretch for a position that lengthens a muscle, strength for a move against load or body weight."
+    },
+    "position": {
+      "$ref": "#/$defs/position",
+      "description": "The body position at the start of the move."
+    },
+    "end_position": {
+      "$ref": "#/$defs/position",
+      "description": "The body position at the end of the move. Equal to position unless the move travels (for example from standing to plank)."
+    },
+    "targets": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/target" },
+      "description": "The body areas the move works or stretches, most important first."
+    },
+    "unilateral": {
+      "type": "boolean",
+      "description": "As in the first library: true when a workout step can be done on one side only (\"left side\", then \"right side\"), for example a lunge stretch held 30 seconds per side. False for a move with no sides, a move that uses both sides at once, and a move that always alternates and is never done on one side alone (windshield wipers, torso twists)."
+    },
+    "description": {
+      "type": "string",
+      "minLength": 20,
+      "maxLength": 400,
+      "description": "Two or three plain sentences that say what the body does, from the start position to the end of the range. Written from what the video shows, in new words. Never copy the coach's text."
+    },
+    "cues": {
+      "type": "array",
+      "maxItems": 3,
+      "items": { "type": "string", "minLength": 1, "maxLength": 100 },
+      "description": "Up to three short technique points, in new words. May be empty."
+    },
+    "mode": {
+      "enum": ["reps", "hold", "flow", "pulse"],
+      "description": "How the move is normally done: reps (repeated movements), hold (one still position), flow (a sequence of positions done smoothly) or pulse (small fast movements at the end of the range)."
+    },
+    "rep_s": {
+      "type": ["number", "null"],
+      "exclusiveMinimum": 0,
+      "maximum": 60,
+      "description": "Seconds for one repetition (or one pass of a flow, or one pulse) as seen in the video. When unilateral is true, one repetition is on one side. When unilateral is false and the move alternates, one repetition covers both sides. null for a hold, and only for a hold."
+    },
+    "equipment": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/equipment" },
+      "description": "What the move needs besides a mat. Empty when it needs only a mat (or nothing). Use other only when nothing in the list fits, and name the item in notes."
+    },
+    "videos": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^[0-9a-f]{32}$" },
+      "description": "The Loom ids of the videos this card was written from. Each must be a video of this exercise in exercises.json."
+    },
+    "animation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "motion", "limits"],
+      "description": "The stick-figure animation of this move.",
+      "properties": {
+        "status": {
+          "enum": ["done", "approximate", "none"],
+          "description": "done: the animation shows the move correctly. approximate: it shows the main movement, but something important is missing (say what in limits). none: there is no animation, because it would mislead (say why in limits)."
+        },
+        "motion": {
+          "enum": ["own", "library", "mobility", null],
+          "description": "Where the motion file is. own: data/sources/mobility-bundle/motions/<id>.json. library: the motion file of the first-library move same_as.library_id (data/motions/<library_id>.json), used as it is. mobility: the motion of the mobility move same_as.mobility_id (its own file, or what it uses in turn). null when status is none."
+        },
+        "limits": {
+          "type": "string",
+          "maxLength": 400,
+          "description": "What the figure cannot show (a curved spine, a prop, hands that grip), or why there is no animation. Required when status is approximate or none; may be empty when status is done."
+        }
+      }
+    },
+    "same_as": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["library_id", "mobility_id"],
+      "description": "Other entries that are the same movement.",
+      "properties": {
+        "library_id": {
+          "type": ["string", "null"],
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "description": "The id in data/exercises.json when this is the same move as one in the first library, else null."
+        },
+        "mobility_id": {
+          "type": ["string", "null"],
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "description": "Another exercise id of the mobility source that is the same movement under another name (or the other side of it), else null."
+        }
+      }
+    },
+    "confidence": {
+      "enum": ["high", "medium", "low"],
+      "description": "How sure the author is that the card and the animation match the video. low when the video was unclear or the move was guessed."
+    },
+    "notes": {
+      "type": "string",
+      "maxLength": 600,
+      "description": "Anything the next person should know: choices made, doubts, what was hard to see. May be empty."
+    }
+  },
+  "$defs": {
+    "position": {
+      "enum": ["standing", "supine", "plank", "seated", "all_fours", "kneeling", "side_plank", "downward_dog", "prone", "side_lying", "other"],
+      "description": "A body position from the first library. A deep squat counts as standing; half kneeling counts as kneeling."
+    },
+    "target": {
+      "enum": [
+        "core", "shoulders", "glutes", "obliques", "hips", "quads", "hamstrings", "spine", "arms",
+        "outer_thighs", "inner_thighs", "chest", "upper_back", "lower_back", "full_body", "calves",
+        "neck", "ankles", "wrists",
+        "hip_flexors", "knees", "feet", "shins", "elbows"
+      ],
+      "description": "A body area. The first nineteen are the first library's areas; hip_flexors, knees, feet, shins and elbows are added for mobility work."
+    },
+    "equipment": {
+      "enum": ["wall", "band", "couch", "box", "chair", "bench", "step", "dumbbell", "kettlebell", "barbell", "weight", "cable", "bar", "other"],
+      "description": "An item the move needs. box: a box or other raised platform for the feet or hands. step: a low step for step-ups. weight: a weight of any kind when the type does not matter. bar: a bar to hang from."
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "id": "assisted-90-90-switches",
+  "name": "Assisted 90/90 Switches",
+  "kind": "mobility",
+  "position": "seated",
+  "end_position": "seated",
+  "targets": [
+    "hips",
+    "glutes",
+    "inner_thighs",
+    "outer_thighs"
+  ],
+  "unilateral": false,
+  "description": "Sit with the feet planted wide and the hands on the mat behind you. Let both knees fall to one side into a 90/90, then lift them back through the middle and lower them to the other side.",
+  "cues": [
+    "Let the outside leg open first.",
+    "Keep the chest tall.",
+    "Lean on the hands only as much as needed."
+  ],
+  "mode": "flow",
+  "rep_s": 10,
+  "equipment": [],
+  "videos": [
+    "fd132c173de44546888e8bb3c4d1681c"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "mobility",
+    "limits": "The hands stay on the mat behind the hips throughout."
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": "90-90-transition"
+  },
+  "confidence": "medium",
+  "notes": "Filmed from the front; about 5 s per side with a short pause in each 90/90. Same movement as 90-90-transition."
+}

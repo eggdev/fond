@@ -1,0 +1,38 @@
+{
+  "id": "worlds-greatest-stretch-with-rotation",
+  "name": "World's Greatest Stretch with Rotation",
+  "kind": "mobility",
+  "position": "downward_dog",
+  "end_position": "downward_dog",
+  "targets": [
+    "hips",
+    "hip_flexors",
+    "upper_back",
+    "spine",
+    "hamstrings"
+  ],
+  "unilateral": true,
+  "description": "Start in downward dog. Step one foot up beside the same hand into a deep lunge, then turn the chest toward the front knee and reach that arm up to the ceiling. Bring the hand back to the mat, step back to downward dog and continue with the other leg.",
+  "cues": [
+    "Plant the front foot fully outside the hand.",
+    "Follow the top hand with your eyes.",
+    "Press the back heel away to keep the back leg long."
+  ],
+  "mode": "flow",
+  "rep_s": 5.3,
+  "equipment": [],
+  "videos": [
+    "4ef8fffaad96455eb167b31ab625b5ab"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "own",
+    "limits": "The turn of the chest is a rotation of the whole trunk; the spine itself does not twist."
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "Gym clip filmed from a front-side angle. About 5.3 s per side, alternating legs; the dose is given per side. Close to worlds-greatest-stretch-flow, which starts each side from high plank; here each side starts and ends in downward dog, so it has its own motion built from the same lunge keyframes."
+}

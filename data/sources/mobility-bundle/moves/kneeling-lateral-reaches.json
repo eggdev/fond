@@ -1,0 +1,23 @@
+{
+  "id": "kneeling-lateral-reaches",
+  "name": "Kneeling Lateral Reaches",
+  "kind": "mobility",
+  "position": "kneeling",
+  "end_position": "kneeling",
+  "targets": ["obliques", "spine", "shoulders", "upper_back"],
+  "unilateral": false,
+  "description": "Sit back on the heels with the knees slightly apart. Bend the trunk to one side, letting that hand slide down to the mat while the other arm sweeps up and over the head. Come back through upright and bend to the other side, moving smoothly from side to side.",
+  "cues": ["Reach long through the top fingertips.", "Keep the hips heavy on the heels.", "Bend straight to the side, not forward."],
+  "mode": "flow",
+  "rep_s": 5.2,
+  "equipment": [],
+  "videos": ["af380471011c446b83ea0f76bef2c3e2"],
+  "animation": {
+    "status": "approximate",
+    "motion": "own",
+    "limits": "The torso is one straight bone, so the side bend is a tilt of the whole trunk from the hips; the person curves the spine."
+  },
+  "same_as": {"library_id": null, "mobility_id": null},
+  "confidence": "high",
+  "notes": "Filmed from the front. The coach sways without a pause, about 2.6 s per side, so 5.2 s for both sides."
+}

@@ -1,0 +1,19 @@
+{
+  "id": "cobra-lateral-shifts",
+  "name": "Cobra Lateral Shifts",
+  "kind": "mobility",
+  "position": "prone",
+  "end_position": "prone",
+  "targets": ["lower_back", "obliques", "spine", "hips"],
+  "unilateral": false,
+  "description": "Hold a cobra with the hands planted and the arms long. Slide the hips across to one side so the weight rolls onto the outside of that buttock, letting the legs swing with them, then move through the middle and over to the other side. The chest stays above the hands.",
+  "cues": ["Move slowly and feel the side of the waist open.", "Keep the arms long and the shoulders down.", "Go only as far as feels easy on the lower back."],
+  "mode": "reps",
+  "rep_s": 8,
+  "equipment": [],
+  "videos": ["c9ac3c82235b41a6af81dee0fbec2bb9"],
+  "animation": {"status": "approximate", "motion": "own", "limits": "The torso is one straight bone, so the side bend through the lower back shows only as a tilt of the trunk and a sideways slide of the hips."},
+  "same_as": {"library_id": null, "mobility_id": null},
+  "confidence": "medium",
+  "notes": "Filmed from a front-side angle. About 4 s per side, 8 s for both sides. The coach keeps the toes pointed and the hips low; the legs follow the hips to each side."
+}

@@ -1,0 +1,2434 @@
+{
+ "side-lying-clam-crunch": {
+  "kind": "strength",
+  "patterns": [
+   "rotation",
+   "isolation_lower"
+  ],
+  "targets": {
+   "primary": [
+    "obliques",
+    "glutes"
+   ],
+   "secondary": [
+    "outer_thighs",
+    "core"
+   ]
+  },
+  "fits": [
+   "flow",
+   "circuit"
+  ],
+  "position": "side_lying",
+  "end_position": "side_lying",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "reps",
+   "work_time"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    10,
+    15
+   ],
+   "work_s": [
+    30,
+    45
+   ]
+  },
+  "rep_s": 2,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "clamshell"
+  ],
+  "related": [
+   "clamshell"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Lie on one side with the knees bent, the feet lifted off the floor and the top hand behind the head. Bring the top elbow and the top knee toward each other in a side crunch. Open them apart again with control, keeping the feet together.",
+  "cues": [
+   "Move the elbow and the knee at the same time.",
+   "Keep the feet touching and off the floor.",
+   "Breathe out as you crunch in."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "side-lying-double-leg-lift": {
+  "kind": "strength",
+  "patterns": [
+   "rotation",
+   "isolation_lower"
+  ],
+  "targets": {
+   "primary": [
+    "obliques",
+    "outer_thighs"
+   ],
+   "secondary": [
+    "inner_thighs",
+    "core"
+   ]
+  },
+  "fits": [
+   "flow",
+   "circuit"
+  ],
+  "position": "side_lying",
+  "end_position": "side_lying",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "reps",
+   "hold"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    15
+   ],
+   "hold_s": [
+    15,
+    30
+   ]
+  },
+  "rep_s": 2.5,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "side-lying-leg-lift"
+  ],
+  "related": [
+   "side-lying-leg-lift"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Lie on one side with both legs straight and pressed together. Lift both legs off the floor as high as you can with the side of the waist. Lower them slowly, or hold them up.",
+  "cues": [
+   "Keep the legs glued together.",
+   "Set the feet a little forward of the hips for balance.",
+   "Lift from the side of the waist, not with a swing."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "side-lying-front-toe-tap": {
+  "kind": "strength",
+  "patterns": [
+   "isolation_lower"
+  ],
+  "targets": {
+   "primary": [
+    "outer_thighs",
+    "glutes"
+   ],
+   "secondary": [
+    "hips",
+    "core"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "circuit"
+  ],
+  "position": "side_lying",
+  "end_position": "side_lying",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "reps",
+   "work_time"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    10,
+    20
+   ],
+   "work_s": [
+    30,
+    45
+   ]
+  },
+  "rep_s": 1.5,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "side-lying-leg-lift"
+  ],
+  "related": [
+   "side-lying-hot-potato"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Lie on one side with the bottom knee bent and the straight top leg reaching forward in front of the body. Lower the top leg to tap the toes lightly on the floor. Lift the leg back to hip height and repeat.",
+  "cues": [
+   "Touch the floor lightly and lift again at once.",
+   "Lift only to hip height.",
+   "Keep the hips stacked."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "side-lying-hot-potato": {
+  "kind": "strength",
+  "patterns": [
+   "isolation_lower"
+  ],
+  "targets": {
+   "primary": [
+    "outer_thighs",
+    "glutes"
+   ],
+   "secondary": [
+    "hips",
+    "core"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "circuit"
+  ],
+  "position": "side_lying",
+  "end_position": "side_lying",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "reps",
+   "work_time"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    15
+   ],
+   "work_s": [
+    30,
+    45
+   ]
+  },
+  "rep_s": 2,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "side-lying-front-toe-tap",
+   "side-lying-leg-lift"
+  ],
+  "related": [],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Lie on one side and lift the straight top leg with the toes pointed. Tap the toes lightly on the floor in front of the body, lift, then tap them on the floor behind the body. Keep the leg lifted between taps.",
+  "cues": [
+   "Keep the upper body and the bottom leg still.",
+   "Tap lightly, as if the floor is hot.",
+   "Hold the stomach firm."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "side-lying-inner-thigh-arc": {
+  "kind": "strength",
+  "patterns": [
+   "isolation_lower"
+  ],
+  "targets": {
+   "primary": [
+    "inner_thighs"
+   ],
+   "secondary": [
+    "core"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "circuit"
+  ],
+  "position": "side_lying",
+  "end_position": "side_lying",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "reps",
+   "work_time"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    12
+   ],
+   "work_s": [
+    20,
+    40
+   ]
+  },
+  "rep_s": 2,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "side-lying-inner-thigh-lift"
+  ],
+  "related": [
+   "side-lying-inner-thigh-lift"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Lie on one side with the top leg bent and the top foot on the floor in front. Lift the straight bottom leg and draw a curve with it: dip the foot down and up toward the front, then down and up toward the back. Keep the leg off the floor for the whole set.",
+  "cues": [
+   "Draw a smooth smile shape with the foot.",
+   "Keep the bottom leg straight.",
+   "Do not roll the hips back."
+  ],
+  "confidence": "medium",
+  "notes": ""
+ },
+ "side-lying-inner-thigh-lift": {
+  "kind": "strength",
+  "patterns": [
+   "isolation_lower"
+  ],
+  "targets": {
+   "primary": [
+    "inner_thighs"
+   ],
+   "secondary": [
+    "core"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "circuit"
+  ],
+  "position": "side_lying",
+  "end_position": "side_lying",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "reps",
+   "hold",
+   "work_time"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    10,
+    20
+   ],
+   "hold_s": [
+    15,
+    30
+   ],
+   "work_s": [
+    20,
+    40
+   ]
+  },
+  "rep_s": 2,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "side-lying-inner-thigh-arc"
+  ],
+  "related": [],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Lie on one side and bend the top leg so the top foot rests on the floor in front of or behind the bottom leg. Lift the straight bottom leg off the floor with the inner thigh. Lower it without letting it rest, pulse it, or hold it up.",
+  "cues": [
+   "Keep the hips and shoulders stacked.",
+   "Let the inner thigh do the work.",
+   "Do not let the leg drop between reps."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "side-lying-leg-lift": {
+  "kind": "strength",
+  "patterns": [
+   "isolation_lower"
+  ],
+  "targets": {
+   "primary": [
+    "outer_thighs",
+    "glutes"
+   ],
+   "secondary": [
+    "hips",
+    "core"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "circuit"
+  ],
+  "position": "side_lying",
+  "end_position": "side_lying",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "reps",
+   "work_time",
+   "hold"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    10,
+    20
+   ],
+   "work_s": [
+    20,
+    40
+   ],
+   "hold_s": [
+    15,
+    30
+   ]
+  },
+  "rep_s": 2,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": true,
+  "equipment": [],
+  "substitutes": [
+   "clamshell",
+   "side-lying-front-toe-tap"
+  ],
+  "related": [],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Lie on one side with both legs straight and the head resting on the arm or hand. Lift the top leg up with the knee facing forward. Lower it slowly and repeat.",
+  "cues": [
+   "Keep the knee and toes facing forward.",
+   "Lift only as high as the hips stay still.",
+   "Keep the rest of the body relaxed."
+  ],
+  "confidence": "high",
+  "notes": "loadable: an ankle weight or a mini band makes it harder; the banded version is a separate record."
+ },
+ "side-lying-scissor-snip": {
+  "kind": "strength",
+  "patterns": [
+   "isolation_lower"
+  ],
+  "targets": {
+   "primary": [
+    "inner_thighs",
+    "outer_thighs"
+   ],
+   "secondary": [
+    "obliques",
+    "core"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "circuit"
+  ],
+  "position": "side_lying",
+  "end_position": "side_lying",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "reps",
+   "work_time"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    15
+   ],
+   "work_s": [
+    30,
+    45
+   ]
+  },
+  "rep_s": 2,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "side-lying-inner-thigh-lift",
+   "side-lying-leg-lift"
+  ],
+  "related": [],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Lie on one side and lift the straight top leg. Keep it up while you lift the bottom leg to meet it, so the feet tap together. Lower the bottom leg and repeat.",
+  "cues": [
+   "Keep the top leg up for the whole set.",
+   "Make the feet touch each time.",
+   "Keep the waist firm."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "side-lying-tricep-push-up": {
+  "kind": "strength",
+  "patterns": [
+   "push_horizontal"
+  ],
+  "targets": {
+   "primary": [
+    "triceps"
+   ],
+   "secondary": [
+    "chest",
+    "shoulders"
+   ]
+  },
+  "fits": [
+   "flow",
+   "circuit"
+  ],
+  "position": "side_lying",
+  "end_position": "side_lying",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    12
+   ]
+  },
+  "rep_s": 2,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [],
+  "related": [],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Lie on one side and wrap the bottom arm around the waist. Put the top hand flat on the floor in front of the chest. Press into the hand to lift the upper body off the floor, then lower it slowly.",
+  "cues": [
+   "Push through the palm of the top hand.",
+   "Keep the elbow close to the body.",
+   "Lower with control."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "side-to-side-hip-lift": {
+  "kind": "strength",
+  "patterns": [
+   "core_flex",
+   "rotation"
+  ],
+  "targets": {
+   "primary": [
+    "core",
+    "obliques"
+   ],
+   "secondary": [
+    "hip_flexors"
+   ]
+  },
+  "fits": [
+   "flow",
+   "circuit"
+  ],
+  "position": "supine",
+  "end_position": "supine",
+  "side_mode": "alternating",
+  "dose_modes": [
+   "reps",
+   "work_time"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    12
+   ],
+   "work_s": [
+    30,
+    45
+   ]
+  },
+  "rep_s": 2,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "reverse-crunch"
+  ],
+  "related": [],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Lie on the back with both legs raised toward the ceiling and the ankles crossed. Lift the hips a little off the floor and move them toward one side. Lower, then lift them toward the other side.",
+  "cues": [
+   "Keep the lift small.",
+   "Use the stomach, not the arms.",
+   "Keep the legs still and high."
+  ],
+  "confidence": "medium",
+  "notes": ""
+ },
+ "single-arm-plank": {
+  "kind": "strength",
+  "patterns": [
+   "core_brace"
+  ],
+  "targets": {
+   "primary": [
+    "core",
+    "shoulders"
+   ],
+   "secondary": [
+    "obliques",
+    "glutes"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "circuit"
+  ],
+  "position": "plank",
+  "end_position": "plank",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "hold"
+  ],
+  "default_mode": "hold",
+  "typical": {
+   "hold_s": [
+    10,
+    30
+   ]
+  },
+  "rep_s": null,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "plank"
+  ],
+  "related": [
+   "plank"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Start in a high plank on the hands with the feet a little wider than the hips. Lift one hand and reach the arm forward or rest it on the back. Hold without letting the hips turn or sag, then switch arms.",
+  "cues": [
+   "Widen the feet for more balance.",
+   "Keep the hips level with the floor.",
+   "Push the floor away with the support hand."
+  ],
+  "confidence": "medium",
+  "notes": "Gym name only; read as a high plank held on one hand. Hold time is per side."
+ },
+ "single-leg-bent-knee-calf-raise": {
+  "kind": "strength",
+  "patterns": [
+   "isolation_lower"
+  ],
+  "targets": {
+   "primary": [
+    "calves"
+   ],
+   "secondary": [
+    "ankles",
+    "feet"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "circuit"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    10,
+    15
+   ]
+  },
+  "rep_s": 1.8,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": true,
+  "equipment": [],
+  "substitutes": [
+   "bent-knee-calf-raises-unassisted",
+   "single-leg-calf-raise"
+  ],
+  "related": [
+   "single-leg-bent-knee-calf-raise-wall-assisted",
+   "bent-knee-calf-raises-unassisted"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Stand on one leg with the knee slightly bent and the other leg reaching out to the side, its toes just touching the floor for balance. Rise high onto the ball of the standing foot, then lower the heel. Keep the knee bend the same for the whole set.",
+  "cues": [
+   "Keep almost all the weight on the standing leg.",
+   "Do not straighten the knee as you rise.",
+   "Go as high as you can on every rep."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "single-leg-calf-raise": {
+  "kind": "strength",
+  "patterns": [
+   "isolation_lower"
+  ],
+  "targets": {
+   "primary": [
+    "calves"
+   ],
+   "secondary": [
+    "ankles",
+    "feet"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "circuit"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    10,
+    20
+   ]
+  },
+  "rep_s": 2,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": true,
+  "equipment": [],
+  "substitutes": [
+   "calf-raise"
+  ],
+  "related": [
+   "calf-raise"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Stand on one foot with the knee straight; touch a wall lightly for balance if needed. Rise onto the ball of the foot as high as you can. Lower the heel slowly and repeat.",
+  "cues": [
+   "Push up through the big toe.",
+   "Lower slowly, do not drop.",
+   "Keep the standing knee straight but not locked."
+  ],
+  "confidence": "high",
+  "notes": "Can be done with the heel off a step for more range; a dumbbell in one hand makes it harder."
+ },
+ "single-leg-extension-and-double-toe-tap": {
+  "kind": "strength",
+  "patterns": [
+   "core_brace"
+  ],
+  "targets": {
+   "primary": [
+    "core"
+   ],
+   "secondary": [
+    "hip_flexors"
+   ]
+  },
+  "fits": [
+   "flow",
+   "circuit"
+  ],
+  "position": "supine",
+  "end_position": "supine",
+  "side_mode": "alternating",
+  "dose_modes": [
+   "reps",
+   "work_time"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    6,
+    10
+   ],
+   "work_s": [
+    40,
+    60
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "single-toe-tap"
+  ],
+  "related": [
+   "double-toe-tap"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Lie on the back with the legs in tabletop and the head and shoulders lifted. Reach one leg out long and bring it back, then do the same with the other leg. Lower both feet together to tap the floor and lift them back to tabletop.",
+  "cues": [
+   "Press the lower back into the floor.",
+   "Keep the shoulder blades off the floor.",
+   "Breathe steadily all the way through."
+  ],
+  "confidence": "high",
+  "notes": "One rep is one leg extension per side plus the double tap."
+ },
+ "single-leg-extension-with-overhead-reach": {
+  "kind": "strength",
+  "patterns": [
+   "core_brace"
+  ],
+  "targets": {
+   "primary": [
+    "core"
+   ],
+   "secondary": [
+    "shoulders",
+    "hip_flexors"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "circuit"
+  ],
+  "position": "supine",
+  "end_position": "supine",
+  "side_mode": "alternating",
+  "dose_modes": [
+   "reps",
+   "work_time"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    12
+   ],
+   "work_s": [
+    30,
+    50
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "dead-bug"
+  ],
+  "related": [
+   "dead-bug"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Lie on the back with the legs in tabletop and both arms reaching to the ceiling. Reach both arms back overhead as one leg extends long and low. Return to the start and repeat with the other leg.",
+  "cues": [
+   "Draw the ribs down toward the hips.",
+   "Keep the lower back on the floor.",
+   "Lift the head and shoulders to make it harder."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "single-leg-hip-extension": {
+  "kind": "strength",
+  "patterns": [
+   "bridge"
+  ],
+  "targets": {
+   "primary": [
+    "glutes",
+    "hamstrings"
+   ],
+   "secondary": [
+    "core"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "circuit"
+  ],
+  "position": "supine",
+  "end_position": "supine",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    15
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": true,
+  "equipment": [],
+  "substitutes": [
+   "single-leg-glute-bridge",
+   "glute-bridge"
+  ],
+  "related": [
+   "single-leg-glute-bridge",
+   "single-leg-hip-thrust"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Lie on the back with one foot flat on the floor and the other leg lifted. Push through the heel to lift the hips until the body is straight from the knee to the shoulders. Lower slowly and finish all reps before you switch legs.",
+  "cues": [
+   "Push through the heel of the working foot.",
+   "Squeeze the glute at the top.",
+   "Keep the hips level."
+  ],
+  "confidence": "low",
+  "notes": "Gym name only, bodyweight, no equipment, used once as accessory work. Two readings: (1) a single-leg hip lift lying on the floor, written here; it may then be the same exercise as single-leg-glute-bridge; (2) a single-leg back extension on a GHD or a back extension bench. Check before use."
+ },
+ "single-leg-lower-and-lift": {
+  "kind": "strength",
+  "patterns": [
+   "core_brace"
+  ],
+  "targets": {
+   "primary": [
+    "core"
+   ],
+   "secondary": [
+    "hip_flexors"
+   ]
+  },
+  "fits": [
+   "flow",
+   "circuit"
+  ],
+  "position": "supine",
+  "end_position": "supine",
+  "side_mode": "alternating",
+  "dose_modes": [
+   "reps",
+   "work_time"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    6,
+    10
+   ],
+   "work_s": [
+    30,
+    50
+   ]
+  },
+  "rep_s": 4,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "single-leg-raise"
+  ],
+  "related": [],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Lie on the back with the head and shoulder blades lifted and both knees bent in. Extend one leg out long and low, lift it straight up toward the ceiling, lower it again, then bend it back in. Repeat with the other leg.",
+  "cues": [
+   "Keep the shoulder blades off the floor.",
+   "Keep the moving leg straight.",
+   "Lower only as far as the back stays flat."
+  ],
+  "confidence": "medium",
+  "notes": ""
+ },
+ "single-leg-romanian-deadlift": {
+  "kind": "strength",
+  "patterns": [
+   "hinge",
+   "balance"
+  ],
+  "targets": {
+   "primary": [
+    "hamstrings",
+    "glutes"
+   ],
+   "secondary": [
+    "lower_back",
+    "core",
+    "ankles"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "circuit"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    12
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": true,
+  "equipment": [],
+  "substitutes": [
+   "single-leg-touchdown"
+  ],
+  "related": [
+   "single-leg-dumbbell-romanian-deadlift",
+   "single-leg-kettlebell-romanian-deadlift",
+   "single-leg-barbell-romanian-deadlift"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 2,
+  "description": "Stand on one leg with a soft knee. Hinge forward at the hip as the free leg reaches straight back, until the body is close to level with the floor. Drive the hip forward to stand tall again.",
+  "cues": [
+   "Keep the hips square to the floor.",
+   "Reach back with the heel of the free leg.",
+   "Keep the back long from head to heel."
+  ],
+  "confidence": "high",
+  "notes": "The gym category is bodyweight, but it also logged loads (two 35/20 lb weights, or one 50/35 lb), so some gym uses were loaded. The loaded versions are separate records."
+ },
+ "single-leg-stretch": {
+  "kind": "strength",
+  "patterns": [
+   "core_flex"
+  ],
+  "targets": {
+   "primary": [
+    "core"
+   ],
+   "secondary": [
+    "hip_flexors"
+   ]
+  },
+  "fits": [
+   "flow",
+   "circuit"
+  ],
+  "position": "supine",
+  "end_position": "supine",
+  "side_mode": "alternating",
+  "dose_modes": [
+   "reps",
+   "work_time"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    6,
+    12
+   ],
+   "work_s": [
+    20,
+    40
+   ]
+  },
+  "rep_s": 1.5,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "single-toe-tap"
+  ],
+  "related": [
+   "double-leg-stretch"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Lie on the back and curl the head and shoulders up. Pull one knee in toward the chest while the other leg reaches out long and low. Switch legs in a smooth rhythm.",
+  "cues": [
+   "Keep the lower back pressed down.",
+   "Keep the chin slightly tucked.",
+   "Raise the straight leg higher if the back lifts."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "single-leg-touchdown": {
+  "kind": "strength",
+  "patterns": [
+   "hinge",
+   "balance"
+  ],
+  "targets": {
+   "primary": [
+    "hamstrings",
+    "glutes"
+   ],
+   "secondary": [
+    "ankles",
+    "core"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "circuit"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    6,
+    10
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "single-leg-romanian-deadlift"
+  ],
+  "related": [
+   "single-leg-romanian-deadlift"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 2,
+  "description": "Stand on one leg with a soft knee. Hinge forward and reach the opposite hand down to touch the floor near the standing foot, letting the free leg float back. Stand tall again without putting the free foot down.",
+  "cues": [
+   "Keep the standing knee soft.",
+   "Hinge at the hip, do not round the back.",
+   "Touch lightly and stand up slowly."
+  ],
+  "confidence": "medium",
+  "notes": "Gym name only, used once in a warm up. Read as a single-leg reach to the floor; it may be the same exercise as single-leg-romanian-deadlift, or a single-leg squat to a touch."
+ },
+ "single-leg-v-up": {
+  "kind": "strength",
+  "patterns": [
+   "core_flex"
+  ],
+  "targets": {
+   "primary": [
+    "core"
+   ],
+   "secondary": [
+    "hip_flexors"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "circuit",
+   "conditioning"
+  ],
+  "position": "supine",
+  "end_position": "supine",
+  "side_mode": "alternating",
+  "dose_modes": [
+   "reps",
+   "work_time"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    15
+   ],
+   "work_s": [
+    30,
+    45
+   ]
+  },
+  "rep_s": 2,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "single-leg-raise-crunch"
+  ],
+  "related": [
+   "v-up",
+   "medicine-ball-single-leg-v-up"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Lie on the back with the legs straight and the arms reaching overhead. Lift one straight leg and the upper body at the same time, and reach both hands toward that foot. Lower down with control and repeat with the other leg.",
+  "cues": [
+   "Keep both legs straight.",
+   "Reach the hands past the knee to the shin or foot.",
+   "Lower slowly, do not drop back."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "single-toe-tap": {
+  "kind": "strength",
+  "patterns": [
+   "core_brace"
+  ],
+  "targets": {
+   "primary": [
+    "core"
+   ],
+   "secondary": [
+    "hip_flexors"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "circuit"
+  ],
+  "position": "supine",
+  "end_position": "supine",
+  "side_mode": "alternating",
+  "dose_modes": [
+   "reps",
+   "work_time"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    12
+   ],
+   "work_s": [
+    30,
+    45
+   ]
+  },
+  "rep_s": 2.5,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "toe-tap"
+  ],
+  "related": [
+   "double-toe-tap",
+   "toe-tap"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Lie on the back with the legs in tabletop and the arms reaching to the ceiling. Lower one foot to tap the floor as the opposite arm reaches back overhead. Return to the start and switch sides.",
+  "cues": [
+   "Keep the lower back pressed into the floor.",
+   "Breathe out as you lower the foot.",
+   "Lift the head and shoulders to make it harder."
+  ],
+  "confidence": "high",
+  "notes": "Possibly the same move as toe-tap or supine-toe-tap; check before merging."
+ },
+ "single-knee-oblique-twist": {
+  "kind": "strength",
+  "patterns": [
+   "rotation",
+   "core_flex"
+  ],
+  "targets": {
+   "primary": [
+    "obliques",
+    "core"
+   ],
+   "secondary": [
+    "hip_flexors"
+   ]
+  },
+  "fits": [
+   "flow",
+   "circuit"
+  ],
+  "position": "supine",
+  "end_position": "supine",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "reps",
+   "hold"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    12
+   ],
+   "hold_s": [
+    15,
+    30
+   ]
+  },
+  "rep_s": 2,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "figure-four-oblique-crunch"
+  ],
+  "related": [],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Lie on the back with the hands behind the head, one knee bent in and the other leg straight and hovering. Curl up and twist so the opposite elbow moves toward the bent knee. Lower a little and repeat, or hold the twist.",
+  "cues": [
+   "Twist from the ribs, not the neck.",
+   "Breathe out as you twist.",
+   "Keep the straight leg off the floor."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "single-leg-bridge-kick": {
+  "kind": "strength",
+  "patterns": [
+   "bridge"
+  ],
+  "targets": {
+   "primary": [
+    "glutes",
+    "hamstrings"
+   ],
+   "secondary": [
+    "core"
+   ]
+  },
+  "fits": [
+   "flow",
+   "circuit"
+  ],
+  "position": "supine",
+  "end_position": "supine",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    12
+   ]
+  },
+  "rep_s": 2,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "single-leg-glute-bridge"
+  ],
+  "related": [
+   "single-leg-glute-bridge"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Lift into a bridge on one foot with the other leg pointing up. Lower the lifted leg until the knees are level, keeping the hips high. Kick it back up toward the ceiling.",
+  "cues": [
+   "Keep the hips high the whole time.",
+   "Bring the knees level at the bottom.",
+   "Straighten the kicking leg fully."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "single-leg-bridge-knee-tuck-and-extension": {
+  "kind": "strength",
+  "patterns": [
+   "bridge",
+   "core_flex"
+  ],
+  "targets": {
+   "primary": [
+    "glutes",
+    "core"
+   ],
+   "secondary": [
+    "hamstrings",
+    "hip_flexors"
+   ]
+  },
+  "fits": [
+   "flow",
+   "circuit"
+  ],
+  "position": "supine",
+  "end_position": "supine",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    4,
+    8
+   ]
+  },
+  "rep_s": 4,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "single-leg-glute-bridge"
+  ],
+  "related": [
+   "single-leg-glute-bridge"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Hold a bridge on one foot. Pull the free knee in toward the chest, extend the leg up toward the ceiling, then lower it straight until it hovers above the floor. Keep the hips lifted for the whole set.",
+  "cues": [
+   "Do not let the hips drop.",
+   "Move slowly through each part.",
+   "Keep the standing foot flat."
+  ],
+  "confidence": "medium",
+  "notes": ""
+ },
+ "single-leg-bridge-twist-crunch": {
+  "kind": "strength",
+  "patterns": [
+   "bridge",
+   "rotation"
+  ],
+  "targets": {
+   "primary": [
+    "glutes",
+    "obliques"
+   ],
+   "secondary": [
+    "hamstrings",
+    "core"
+   ]
+  },
+  "fits": [
+   "flow",
+   "circuit"
+  ],
+  "position": "supine",
+  "end_position": "supine",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    6,
+    10
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "single-leg-glute-bridge",
+   "bridge-to-crunch"
+  ],
+  "related": [
+   "single-leg-glute-bridge"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Lie on the back with one foot on the floor and the other leg extended low, hips just off the floor. Kick the leg up and curl and twist so the opposite elbow meets the knee. Open out and lift the hips high into a single-leg bridge.",
+  "cues": [
+   "Keep the hips off the floor between reps.",
+   "Reach the elbow across to the knee.",
+   "Lift the hips as high as you can each time."
+  ],
+  "confidence": "medium",
+  "notes": ""
+ },
+ "single-leg-bridge-with-leg-kick": {
+  "kind": "strength",
+  "patterns": [
+   "bridge"
+  ],
+  "targets": {
+   "primary": [
+    "glutes",
+    "hamstrings"
+   ],
+   "secondary": [
+    "core",
+    "hip_flexors"
+   ]
+  },
+  "fits": [
+   "flow",
+   "circuit"
+  ],
+  "position": "supine",
+  "end_position": "supine",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    12
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "single-leg-glute-bridge"
+  ],
+  "related": [
+   "single-leg-glute-bridge"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Lie on the back with one foot on the floor and the other leg pointing up. Lower the straight leg and kick it back up, then lift the hips into a single-leg bridge and lower them. Repeat the kick and the bridge.",
+  "cues": [
+   "Keep the kicking leg straight.",
+   "Drive the hips up with power.",
+   "Keep the neck relaxed."
+  ],
+  "confidence": "medium",
+  "notes": ""
+ },
+ "single-leg-circle": {
+  "kind": "strength",
+  "patterns": [
+   "joint_mobility",
+   "core_brace"
+  ],
+  "targets": {
+   "primary": [
+    "hips",
+    "core"
+   ],
+   "secondary": [
+    "hip_flexors"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "circuit"
+  ],
+  "position": "supine",
+  "end_position": "supine",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    5,
+    10
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [],
+  "related": [],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Lie on the back with one leg flat on the floor and the other leg straight up toward the ceiling. Draw circles with the raised leg, across the body and around. Reverse the direction, then switch legs.",
+  "cues": [
+   "Keep the hips and shoulders still on the floor.",
+   "Move the leg from the hip joint.",
+   "Make the circle smaller if the hips rock."
+  ],
+  "confidence": "high",
+  "notes": "reps are circles in each direction on one leg."
+ },
+ "single-leg-crunch": {
+  "kind": "strength",
+  "patterns": [
+   "core_flex"
+  ],
+  "targets": {
+   "primary": [
+    "core"
+   ],
+   "secondary": [
+    "hip_flexors"
+   ]
+  },
+  "fits": [
+   "flow",
+   "circuit"
+  ],
+  "position": "supine",
+  "end_position": "supine",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "reps",
+   "hold",
+   "work_time"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    10,
+    15
+   ],
+   "hold_s": [
+    15,
+    30
+   ],
+   "work_s": [
+    20,
+    40
+   ]
+  },
+  "rep_s": 2,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "crunch"
+  ],
+  "related": [
+   "crunch"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Lie on the back with the hands behind the head, one knee hugged in and the other leg straight up or angled out. Curl the head and shoulders up toward the lifted leg. Lower slowly and repeat.",
+  "cues": [
+   "Keep the elbows wide.",
+   "Curl from the stomach, not the neck.",
+   "Rest the straight leg on the floor to make it easier."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "single-leg-glute-bridge": {
+  "kind": "strength",
+  "patterns": [
+   "bridge"
+  ],
+  "targets": {
+   "primary": [
+    "glutes",
+    "hamstrings"
+   ],
+   "secondary": [
+    "core"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "circuit"
+  ],
+  "position": "supine",
+  "end_position": "supine",
+  "side_mode": "either",
+  "dose_modes": [
+   "reps",
+   "hold",
+   "work_time"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    15
+   ],
+   "hold_s": [
+    20,
+    40
+   ],
+   "work_s": [
+    20,
+    40
+   ]
+  },
+  "rep_s": 2.5,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": true,
+  "equipment": [],
+  "substitutes": [
+   "glute-bridge"
+  ],
+  "related": [
+   "glute-bridge",
+   "single-leg-kettlebell-glute-bridge",
+   "single-leg-banded-glute-bridge"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Lie on the back with one foot flat on the floor and the other leg lifted, bent or straight. Push through the heel to lift the hips into a bridge. Lower and lift, pulse at the top, or hold.",
+  "cues": [
+   "Squeeze the glute of the working leg.",
+   "Keep the hips level as you lift.",
+   "Push through the heel."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "single-leg-inchworm": {
+  "kind": "strength",
+  "patterns": [
+   "hinge",
+   "core_brace"
+  ],
+  "targets": {
+   "primary": [
+    "core",
+    "hamstrings",
+    "shoulders"
+   ],
+   "secondary": [
+    "glutes",
+    "ankles"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "circuit"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "work_time",
+   "reps"
+  ],
+  "default_mode": "work_time",
+  "typical": {
+   "work_s": [
+    30,
+    60
+   ],
+   "reps": [
+    3,
+    6
+   ]
+  },
+  "rep_s": 8,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "inchworm"
+  ],
+  "related": [
+   "inchworm"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Stand on one foot with the other knee lifted. Fold forward and walk the hands out to a plank on one foot, pull the free knee to the chest and reach it back. Walk the hands back to the foot and stand up on the same leg.",
+  "cues": [
+   "Find your balance before you fold.",
+   "Keep the free foot off the floor if you can.",
+   "Walk the hands with control."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "single-leg-raise": {
+  "kind": "strength",
+  "patterns": [
+   "core_flex"
+  ],
+  "targets": {
+   "primary": [
+    "core",
+    "hip_flexors"
+   ],
+   "secondary": [
+    "hamstrings"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "circuit"
+  ],
+  "position": "supine",
+  "end_position": "supine",
+  "side_mode": "either",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    12
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "single-toe-tap"
+  ],
+  "related": [],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Lie flat on the back with both legs straight. Lift one straight leg up to vertical, then lower it slowly without letting it touch the floor. Repeat on the same leg or switch legs each rep.",
+  "cues": [
+   "Keep the lower back pressed down.",
+   "Keep the leg straight.",
+   "Lower more slowly than you lift."
+  ],
+  "confidence": "high",
+  "notes": "The mobility card starts with both legs up and lowers one at a time; the playlist starts with both legs down. Same muscles, so kept as one record."
+ },
+ "single-leg-raise-crunch": {
+  "kind": "strength",
+  "patterns": [
+   "core_flex"
+  ],
+  "targets": {
+   "primary": [
+    "core"
+   ],
+   "secondary": [
+    "hip_flexors"
+   ]
+  },
+  "fits": [
+   "flow",
+   "circuit"
+  ],
+  "position": "supine",
+  "end_position": "supine",
+  "side_mode": "either",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    12
+   ]
+  },
+  "rep_s": 2.5,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "single-leg-crunch",
+   "crunch"
+  ],
+  "related": [
+   "single-leg-v-up"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Lie flat on the back with the hands behind the head and the legs straight. Lift one straight leg to vertical as you curl the upper body toward it. Lower both together with control.",
+  "cues": [
+   "Keep the lifting leg straight.",
+   "Curl from the stomach, not the neck.",
+   "Lower slowly."
+  ],
+  "confidence": "medium",
+  "notes": ""
+ },
+ "single-leg-roll-up": {
+  "kind": "strength",
+  "patterns": [
+   "core_flex"
+  ],
+  "targets": {
+   "primary": [
+    "core",
+    "spine"
+   ],
+   "secondary": [
+    "hamstrings",
+    "hip_flexors"
+   ]
+  },
+  "fits": [
+   "flow",
+   "circuit"
+  ],
+  "position": "supine",
+  "end_position": "supine",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    4,
+    8
+   ]
+  },
+  "rep_s": 5,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "roll-up"
+  ],
+  "related": [
+   "roll-up"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Lie on the back with one leg straight up toward the ceiling and the other leg on the floor. Reach the arms overhead, then sweep them forward and roll up one bone of the spine at a time. Roll back down slowly in the same way.",
+  "cues": [
+   "Roll through the spine bit by bit.",
+   "Keep the lifted leg straight.",
+   "Bend the knees to make it easier."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "single-to-double-leg-stretch": {
+  "kind": "strength",
+  "patterns": [
+   "core_flex"
+  ],
+  "targets": {
+   "primary": [
+    "core"
+   ],
+   "secondary": [
+    "hip_flexors"
+   ]
+  },
+  "fits": [
+   "flow",
+   "circuit"
+  ],
+  "position": "supine",
+  "end_position": "supine",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps",
+   "work_time"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    4,
+    8
+   ],
+   "work_s": [
+    40,
+    60
+   ]
+  },
+  "rep_s": 6,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "single-leg-stretch"
+  ],
+  "related": [
+   "single-leg-stretch",
+   "double-leg-stretch"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Lie on the back with the legs in tabletop and the hands behind the head, head and shoulders lifted. Extend one leg and bring it back, then the other. Extend both legs together and pull them back in; that is one rep.",
+  "cues": [
+   "Keep the lower back pressed down.",
+   "Raise the legs higher if the back arches.",
+   "Breathe in as the legs reach out."
+  ],
+  "confidence": "high",
+  "notes": "One rep is the full sequence: each leg once, then both legs."
+ },
+ "sissy-squat": {
+  "kind": "strength",
+  "patterns": [
+   "squat"
+  ],
+  "targets": {
+   "primary": [
+    "quads"
+   ],
+   "secondary": [
+    "hip_flexors",
+    "core"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    6,
+    12
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": true,
+  "equipment": [],
+  "substitutes": [
+   "squat"
+  ],
+  "related": [
+   "banded-sissy-squat"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Stand tall with the feet hip width apart; hold a wall or a post lightly for balance if needed. Rise onto the toes, push the knees forward and lean the body back in a straight line from knees to head as you lower. Stop when the knees are deeply bent, then drive back up.",
+  "cues": [
+   "Keep a straight line from the knees to the shoulders.",
+   "Let the heels lift as the knees travel forward.",
+   "Go only as deep as the knees allow."
+  ],
+  "confidence": "medium",
+  "notes": "Gym name only. Hard on the knees; not for people with knee pain."
+ },
+ "sit-up": {
+  "kind": "strength",
+  "patterns": [
+   "core_flex"
+  ],
+  "targets": {
+   "primary": [
+    "core"
+   ],
+   "secondary": [
+    "hip_flexors"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "circuit",
+   "conditioning"
+  ],
+  "position": "supine",
+  "end_position": "supine",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    10,
+    25
+   ]
+  },
+  "rep_s": 2,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": true,
+  "equipment": [],
+  "substitutes": [
+   "crunch"
+  ],
+  "related": [
+   "abmat-sit-up",
+   "weighted-sit-up"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Lie on the back with the knees bent and the feet flat on the floor. Curl the upper body all the way up until the chest is over the thighs. Roll back down with control.",
+  "cues": [
+   "Curl up one part of the back at a time.",
+   "Breathe out as you come up.",
+   "Do not pull on the neck."
+  ],
+  "confidence": "high",
+  "notes": "Merged from: Strict Sit Up."
+ },
+ "squat-hold": {
+  "kind": "mobility",
+  "patterns": [
+   "squat"
+  ],
+  "targets": {
+   "primary": [
+    "hips",
+    "quads",
+    "ankles"
+   ],
+   "secondary": [
+    "glutes",
+    "calves",
+    "lower_back"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "hold_sequence",
+   "cool_down"
+  ],
+  "position": "deep_squat",
+  "end_position": "deep_squat",
+  "side_mode": "both",
+  "dose_modes": [
+   "hold"
+  ],
+  "default_mode": "hold",
+  "typical": {
+   "hold_s": [
+    20,
+    60
+   ]
+  },
+  "rep_s": null,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": true,
+  "equipment": [],
+  "substitutes": [
+   "squat"
+  ],
+  "related": [],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 2,
+  "description": "Stand with the feet a little wider than the hips and the toes turned slightly out. Sit down into the bottom of a squat with the heels on the floor. Hold the position with the chest up and the knees pushed out.",
+  "cues": [
+   "Keep the heels down.",
+   "Push the knees out over the toes.",
+   "Keep the chest lifted and breathe slowly."
+  ],
+  "confidence": "medium",
+  "notes": "Gym name only, used once in a warm up. Read as a held bottom position of a bodyweight squat; it may mean a hold at parallel."
+ },
+ "squat-to-tiptoe-reach": {
+  "kind": "strength",
+  "patterns": [
+   "squat"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "glutes",
+    "calves"
+   ],
+   "secondary": [
+    "shoulders",
+    "core"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "circuit"
+  ],
+  "position": "deep_squat",
+  "end_position": "deep_squat",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps",
+   "work_time"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    12
+   ],
+   "work_s": [
+    30,
+    60
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "squat"
+  ],
+  "related": [
+   "squat"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Start in a deep squat with the palms pressed together in front of the chest. Stand up, reach the arms overhead and rise onto the toes. Breathe out and sink back down into the squat.",
+  "cues": [
+   "Rise as high as you can on the toes.",
+   "Sink only halfway to make it easier.",
+   "Keep the chest up as you lower."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "staggered-hand-push-up": {
+  "kind": "strength",
+  "patterns": [
+   "push_horizontal"
+  ],
+  "targets": {
+   "primary": [
+    "chest",
+    "triceps"
+   ],
+   "secondary": [
+    "shoulders",
+    "core"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "plank",
+  "end_position": "plank",
+  "side_mode": "either",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    5,
+    10
+   ]
+  },
+  "rep_s": 2.5,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": true,
+  "equipment": [],
+  "substitutes": [
+   "push-up"
+  ],
+  "related": [
+   "push-up"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Start in a high plank with one hand a little ahead of the shoulder and the other a little behind it. Lower the chest toward the floor, then press back up. Switch the hand position after the set or every rep.",
+  "cues": [
+   "Keep the body straight from head to heels.",
+   "Keep the elbows angled back, not flared.",
+   "Drop to the knees to make it easier."
+  ],
+  "confidence": "medium",
+  "notes": "Gym name only. reps are per hand position."
+ },
+ "starfish-crunch": {
+  "kind": "strength",
+  "patterns": [
+   "core_flex"
+  ],
+  "targets": {
+   "primary": [
+    "core"
+   ],
+   "secondary": [
+    "hip_flexors"
+   ]
+  },
+  "fits": [
+   "flow",
+   "circuit"
+  ],
+  "position": "supine",
+  "end_position": "supine",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    12
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "crunch"
+  ],
+  "related": [],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Lie on the back with the arms and legs spread wide like a star. Crunch up into a ball and hug the knees. Open back out slowly to the star shape.",
+  "cues": [
+   "Bring the chest and knees together.",
+   "Open out slowly.",
+   "Keep the arms and legs off the floor to make it harder."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "straight-arm-front-to-side-swings": {
+  "kind": "mobility",
+  "patterns": [
+   "joint_mobility"
+  ],
+  "targets": {
+   "primary": [
+    "shoulders",
+    "chest",
+    "upper_back"
+   ],
+   "secondary": []
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "cool_down"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps",
+   "work_time"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    10,
+    20
+   ],
+   "work_s": [
+    20,
+    40
+   ]
+  },
+  "rep_s": 1.5,
+  "setup_s": 0,
+  "load": "none",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "arm-circle"
+  ],
+  "related": [],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Stand tall and hold both arms straight out at shoulder height. Bring the arms together in front of the chest. Open them wide out to the sides, then repeat.",
+  "cues": [
+   "Keep the elbows straight.",
+   "Keep the shoulders down away from the ears.",
+   "Open as wide as feels easy."
+  ],
+  "confidence": "high",
+  "notes": ""
+ }
+}

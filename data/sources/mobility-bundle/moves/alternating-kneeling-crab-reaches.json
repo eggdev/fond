@@ -1,0 +1,23 @@
+{
+  "id": "alternating-kneeling-crab-reaches",
+  "name": "Alternating Kneeling Crab Reaches",
+  "kind": "mobility",
+  "position": "kneeling",
+  "end_position": "kneeling",
+  "targets": ["hip_flexors", "shoulders", "chest", "spine", "quads"],
+  "unilateral": false,
+  "description": "Kneel and sit back toward the heels with both hands on the mat behind you. Push the hips up and forward while one hand stays planted and the other arm sweeps up and over the head toward the far side, opening the chest to the ceiling. Lower back toward the heels and reach with the other arm.",
+  "cues": ["Squeeze the glutes as the hips rise.", "Follow the reaching hand with your eyes.", "Keep the planted arm straight."],
+  "mode": "flow",
+  "rep_s": 8,
+  "equipment": [],
+  "videos": ["84d9700b6261454ab102edd335146d13"],
+  "animation": {
+    "status": "approximate",
+    "motion": "own",
+    "limits": "The torso is one straight bone, so the back bend at the top shows only as a trunk tilted back; the start pose leans back more than the coach because the figure's arms are short."
+  },
+  "same_as": {"library_id": null, "mobility_id": null},
+  "confidence": "medium",
+  "notes": "Filmed from behind at an angle. About 4 s per reach and side with no pause, so 8 s for both sides."
+}

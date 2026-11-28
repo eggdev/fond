@@ -1,0 +1,2995 @@
+{
+ "plate-front-squat": {
+  "kind": "strength",
+  "patterns": [
+   "squat"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "core",
+    "upper_back"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    10,
+    20
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "plate",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "dumbbell",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "goblet-squat",
+   "squat"
+  ],
+  "related": [
+   "goblet-squat"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Stand with the feet about shoulder width apart and hold a weight plate flat against the chest with both hands. Bend the hips and knees to sit down between the heels as deep as you can with a tall chest. Drive through the whole foot to stand up.",
+  "cues": [
+   "Keep the plate pressed against the chest.",
+   "Push the knees out over the toes.",
+   "Keep the heels on the floor."
+  ],
+  "confidence": "medium",
+  "notes": ""
+ },
+ "plate-ground-to-overhead": {
+  "kind": "strength",
+  "patterns": [
+   "hinge",
+   "push_vertical"
+  ],
+  "targets": {
+   "primary": [
+    "glutes",
+    "shoulders",
+    "quads"
+   ],
+   "secondary": [
+    "hamstrings",
+    "core",
+    "triceps",
+    "traps"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "conditioning"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    10,
+    20
+   ]
+  },
+  "rep_s": 2.5,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "plate",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "dumbbell",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "dumbbell-hang-clean-and-press",
+   "man-maker"
+  ],
+  "related": [
+   "ground-to-overhead"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Stand over a weight plate that lies flat on the floor. Hinge at the hips, grip the plate at its sides, and stand up fast to bring it to the chest. Press it straight overhead until the arms are locked, then lower it back to the floor under control.",
+  "cues": [
+   "Lift with the legs and hips, not the lower back.",
+   "Keep the plate close to the body on the way up.",
+   "Lock the arms and stand tall at the top."
+  ],
+  "confidence": "medium",
+  "notes": "Gym measures show reps; a common load is 45/35 lb plate. Done light in warm ups and fast in conditioning."
+ },
+ "plate-lunge": {
+  "kind": "strength",
+  "patterns": [
+   "lunge"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "hamstrings",
+    "core"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "either",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    12
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "plate",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "dumbbell",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "goblet-reverse-lunge",
+   "dumbbell-reverse-lunge",
+   "lunge"
+  ],
+  "related": [
+   "plate-overhead-reverse-lunge",
+   "front-foot-elevated-reverse-lunge"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Stand tall and hold a weight plate against the chest with both hands. Take a long step and bend both knees until the back knee nearly touches the floor. Push back to standing and repeat on the other leg.",
+  "cues": [
+   "Keep the chest up and the plate close.",
+   "Lower the back knee straight down.",
+   "Push through the front heel to stand."
+  ],
+  "confidence": "medium",
+  "notes": "The source does not say where the plate is held or which way the step goes; read as a lunge with the plate at the chest."
+ },
+ "plate-overhead-reverse-lunge": {
+  "kind": "strength",
+  "patterns": [
+   "lunge"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "glutes",
+    "shoulders"
+   ],
+   "secondary": [
+    "core",
+    "triceps",
+    "hamstrings"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "conditioning",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "either",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    6,
+    12
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "plate",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "dumbbell",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "dumbbell-overhead-reverse-lunge",
+   "single-arm-overhead-dumbbell-reverse-lunge",
+   "reverse-lunge"
+  ],
+  "related": [],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Press a weight plate overhead with both hands and lock the arms. Step one foot back and lower the back knee toward the floor while the plate stays over the head. Push through the front foot to step back to standing, then change legs.",
+  "cues": [
+   "Keep the arms locked and the plate over the middle of the foot.",
+   "Squeeze the stomach so the lower back does not arch.",
+   "Step back far enough that the front shin stays nearly upright."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "plate-pinch-grip-hold": {
+  "kind": "strength",
+  "patterns": [
+   "carry"
+  ],
+  "targets": {
+   "primary": [
+    "forearms"
+   ],
+   "secondary": [
+    "traps",
+    "shoulders"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "hold"
+  ],
+  "default_mode": "hold",
+  "typical": {
+   "hold_s": [
+    20,
+    45
+   ]
+  },
+  "rep_s": null,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "plate",
+     "count": 2
+    }
+   ]
+  ],
+  "substitutes": [
+   "farmer-hold"
+  ],
+  "related": [
+   "plate-pinch-carry"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Stand tall with a weight plate hanging at each side, each one pinched between the fingers and the thumb of one hand. Hold the plates still at the sides with straight arms for the set time, then put them down under control.",
+  "cues": [
+   "Pinch hard with the fingers and the thumb.",
+   "Keep the shoulders down and back.",
+   "Stand tall and breathe steadily."
+  ],
+  "confidence": "medium",
+  "notes": "The gym used it as grip work; it is a loaded hold, so no hold_sequence."
+ },
+ "shrug": {
+  "kind": "strength",
+  "patterns": [
+   "isolation_upper"
+  ],
+  "targets": {
+   "primary": [
+    "traps"
+   ],
+   "secondary": [
+    "forearms",
+    "upper_back"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    10,
+    15
+   ]
+  },
+  "rep_s": 2,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "dumbbell",
+     "count": 2
+    }
+   ],
+   [
+    {
+     "item": "barbell",
+     "count": 1
+    },
+    {
+     "item": "plates",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "kettlebell",
+     "count": 2
+    }
+   ]
+  ],
+  "substitutes": [
+   "dumbbell-shrug"
+  ],
+  "related": [
+   "dumbbell-shrug",
+   "barbell-shrug"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Stand tall with a heavy weight in the hands and the arms long. Lift the shoulders straight up toward the ears as high as you can, hold for a moment, and lower them slowly.",
+  "cues": [
+   "Keep the arms straight; do not bend the elbows.",
+   "Lift straight up, do not roll the shoulders.",
+   "Pause at the top of each rep."
+  ],
+  "confidence": "medium",
+  "notes": "The source says only 'weight'. Probably the same exercise as dumbbell-shrug or barbell-shrug."
+ },
+ "standing-single-arm-plate-front-raise": {
+  "kind": "strength",
+  "patterns": [
+   "isolation_upper"
+  ],
+  "targets": {
+   "primary": [
+    "shoulders"
+   ],
+   "secondary": [
+    "upper_back",
+    "core"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    12
+   ]
+  },
+  "rep_s": 2.5,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "plate",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "dumbbell",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "single-arm-dumbbell-front-raise",
+   "plate-front-raise",
+   "dumbbell-front-raise"
+  ],
+  "related": [
+   "plate-front-raise"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Stand tall and hold a light weight plate in one hand at the front of the thigh. Raise the plate forward with a straight arm to shoulder height, then lower it slowly. Do all the reps, then change hands.",
+  "cues": [
+   "Keep the trunk still; do not lean back.",
+   "Stop at shoulder height.",
+   "Lower the plate slower than you lift it."
+  ],
+  "confidence": "medium",
+  "notes": ""
+ },
+ "squat-with-plate-press-out": {
+  "kind": "strength",
+  "patterns": [
+   "squat",
+   "isolation_upper"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "glutes",
+    "shoulders"
+   ],
+   "secondary": [
+    "core",
+    "upper_back"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    15
+   ]
+  },
+  "rep_s": 4,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "plate",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "medicine_ball",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "medicine-ball-squat-press-out",
+   "goblet-squat",
+   "squat"
+  ],
+  "related": [
+   "medicine-ball-squat-press-out",
+   "plate-front-squat"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Stand with the feet shoulder width apart and hold a light plate at the chest. Squat down, and in the bottom push the plate straight out in front of the chest until the arms are straight. Pull it back to the chest and stand up.",
+  "cues": [
+   "Sit down between the heels.",
+   "Use the plate as a counterweight to stay upright.",
+   "Keep the arms at shoulder height as you press."
+  ],
+  "confidence": "medium",
+  "notes": "Used in warm ups; the press out is a front-raise style hold, so a light plate is meant."
+ },
+ "weighted-reverse-lunge-deficit": {
+  "kind": "strength",
+  "patterns": [
+   "lunge"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "hamstrings",
+    "core"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "either",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    12
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 20,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "dumbbell",
+     "count": 2
+    },
+    {
+     "item": "plate",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "kettlebell",
+     "count": 2
+    },
+    {
+     "item": "plate",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "dumbbell",
+     "count": 2
+    },
+    {
+     "item": "step",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "dumbbell-reverse-lunge",
+   "front-foot-elevated-reverse-lunge",
+   "reverse-lunge"
+  ],
+  "related": [
+   "dumbbell-reverse-lunge",
+   "front-foot-elevated-reverse-lunge",
+   "deficit-front-rack-reverse-lunge"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Stand on a low platform, such as one or two plates, with a weight in each hand. Step one foot back off the platform to the floor and lower the back knee until it nearly touches. Drive through the front foot to step back up onto the platform.",
+  "cues": [
+   "Keep most of the weight on the front foot.",
+   "Go deep; the platform gives extra range.",
+   "Keep the chest up and the weights still."
+  ],
+  "confidence": "medium",
+  "notes": "Same movement as front-foot-elevated-reverse-lunge with weights in the hands; the type of weight is assumed to be dumbbells."
+ },
+ "weighted-wall-sit": {
+  "kind": "strength",
+  "patterns": [
+   "squat"
+  ],
+  "targets": {
+   "primary": [
+    "quads"
+   ],
+   "secondary": [
+    "glutes",
+    "core"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "hold"
+  ],
+  "default_mode": "hold",
+  "typical": {
+   "hold_s": [
+    30,
+    60
+   ]
+  },
+  "rep_s": null,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "any_weight",
+     "count": 1
+    },
+    {
+     "item": "wall",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "wall-sit"
+  ],
+  "related": [
+   "wall-sit"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Lean the back flat against a wall and slide down until the thighs are level with the floor and the knees are over the ankles. Rest a weight plate or dumbbell on the thighs and hold the position for the set time, then slide up.",
+  "cues": [
+   "Keep the whole back against the wall.",
+   "Keep the knees bent to about a right angle.",
+   "Breathe steadily; do not hold the breath."
+  ],
+  "confidence": "high",
+  "notes": "A wall sit is written as standing (SILVER.md, positions)."
+ },
+ "plate-pinch-carry": {
+  "kind": "strength",
+  "patterns": [
+   "carry"
+  ],
+  "targets": {
+   "primary": [
+    "forearms",
+    "core"
+   ],
+   "secondary": [
+    "traps",
+    "shoulders"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "conditioning",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "distance",
+   "work_time"
+  ],
+  "default_mode": "distance",
+  "typical": {
+   "distance_m": [
+    20,
+    60
+   ],
+   "work_s": [
+    30,
+    60
+   ]
+  },
+  "rep_s": null,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "plate",
+     "count": 2
+    },
+    {
+     "item": "open_floor",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "farmer-carry"
+  ],
+  "related": [
+   "plate-pinch-grip-hold"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Pick up a weight plate in each hand by pinching its rim between the fingers and the thumb. Walk with short steady steps for the set distance, keeping the plates at the sides, then set them down.",
+  "cues": [
+   "Pinch the plates hard; do not let them slip.",
+   "Walk tall with the shoulders back.",
+   "Take short, even steps."
+  ],
+  "confidence": "medium",
+  "notes": ""
+ },
+ "plate-push": {
+  "kind": "cardio",
+  "patterns": [
+   "locomotion",
+   "push_horizontal"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "glutes",
+    "shoulders"
+   ],
+   "secondary": [
+    "calves",
+    "core",
+    "triceps",
+    "chest"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "conditioning"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "distance",
+   "reps"
+  ],
+  "default_mode": "distance",
+  "typical": {
+   "distance_m": [
+    10,
+    40
+   ],
+   "reps": [
+    2,
+    6
+   ]
+  },
+  "rep_s": 10,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "plate",
+     "count": 1
+    },
+    {
+     "item": "open_floor",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "bear-crawl"
+  ],
+  "related": [
+   "sled-push"
+  ],
+  "intensity": 3,
+  "impact": "low",
+  "skill": 1,
+  "description": "Bend over and put both hands on a weight plate that lies flat on a smooth floor or turf, arms straight and hips low. Drive with the legs to push the plate along the floor for the set distance.",
+  "cues": [
+   "Keep the arms straight and the back flat.",
+   "Take short, fast steps on the balls of the feet.",
+   "Keep the hips low behind the plate."
+  ],
+  "confidence": "medium",
+  "notes": "Reps means one length of the floor; the gym used lengths and laps. rep_s is set for one length of about 10 m."
+ },
+ "deficit-strict-handstand-push-up": {
+  "kind": "skill",
+  "patterns": [
+   "push_vertical"
+  ],
+  "targets": {
+   "primary": [
+    "shoulders",
+    "triceps"
+   ],
+   "secondary": [
+    "upper_back",
+    "core"
+   ]
+  },
+  "fits": [
+   "strength_sets"
+  ],
+  "position": "inverted",
+  "end_position": "inverted",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    3,
+    8
+   ]
+  },
+  "rep_s": 4,
+  "setup_s": 20,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "wall",
+     "count": 1
+    },
+    {
+     "item": "plate",
+     "count": 2
+    }
+   ],
+   [
+    {
+     "item": "wall",
+     "count": 1
+    },
+    {
+     "item": "parallettes",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "pike-push-up",
+   "strict-handstand-push-up",
+   "pike-deficit-handstand-push-up"
+  ],
+  "related": [
+   "strict-handstand-push-up",
+   "kipping-deficit-handstand-push-up"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 3,
+  "description": "Put a plate or a raised surface under each hand next to a wall and kick up into a handstand with the heels on the wall. Lower slowly until the head goes below the level of the hands, then press back up to straight arms without swinging the legs.",
+  "cues": [
+   "Squeeze the legs together and the stomach tight.",
+   "Make a triangle with the head and the hands at the bottom.",
+   "Press straight up without a kick."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "front-loaded-hip-extension": {
+  "kind": "strength",
+  "patterns": [
+   "hinge",
+   "core_extend"
+  ],
+  "targets": {
+   "primary": [
+    "glutes",
+    "hamstrings",
+    "lower_back"
+   ],
+   "secondary": [
+    "core"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "on_machine",
+  "end_position": "on_machine",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    15
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 30,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "ghd",
+     "count": 1
+    },
+    {
+     "item": "plate",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "ghd",
+     "count": 1
+    },
+    {
+     "item": "dumbbell",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "toe-elevated-double-dumbbell-romanian-deadlift",
+   "dumbbell-romanian-deadlift",
+   "kettlebell-romanian-deadlift"
+  ],
+  "related": [
+   "ghd-hip-extension",
+   "weighted-back-extension"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Set up face down on a GHD or a back extension bench with the hips on the pad and the feet locked in, and hold a plate against the chest. Bend at the hips to lower the chest toward the floor with a flat back, then squeeze the glutes to rise until the body is straight.",
+  "cues": [
+   "Keep the back flat; move at the hips.",
+   "Stop when the body is in a straight line.",
+   "Hold the weight tight to the chest."
+  ],
+  "confidence": "medium",
+  "notes": ""
+ },
+ "kipping-deficit-handstand-push-up": {
+  "kind": "skill",
+  "patterns": [
+   "push_vertical"
+  ],
+  "targets": {
+   "primary": [
+    "shoulders",
+    "triceps"
+   ],
+   "secondary": [
+    "core",
+    "upper_back",
+    "hip_flexors"
+   ]
+  },
+  "fits": [
+   "strength_sets"
+  ],
+  "position": "inverted",
+  "end_position": "inverted",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    3,
+    10
+   ]
+  },
+  "rep_s": 2,
+  "setup_s": 20,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "wall",
+     "count": 1
+    },
+    {
+     "item": "plate",
+     "count": 2
+    }
+   ],
+   [
+    {
+     "item": "wall",
+     "count": 1
+    },
+    {
+     "item": "parallettes",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "pike-push-up",
+   "deficit-strict-handstand-push-up",
+   "handstand-push-up"
+  ],
+  "related": [
+   "deficit-strict-handstand-push-up",
+   "handstand-push-up"
+  ],
+  "intensity": 2,
+  "impact": "low",
+  "skill": 3,
+  "description": "Kick up into a handstand against a wall with each hand on a plate or raised surface. Lower the head below the hands, bend the knees toward the chest, then kick the legs up hard while pressing the arms straight.",
+  "cues": [
+   "Time the leg kick with the arm press.",
+   "Keep the head in line between the hands.",
+   "Lower under control; do not drop onto the head."
+  ],
+  "confidence": "high",
+  "notes": "Not given conditioning: skill 3 and the gym never used it in conditioning; practised in sets with rest."
+ },
+ "pike-deficit-handstand-push-up": {
+  "kind": "strength",
+  "patterns": [
+   "push_vertical"
+  ],
+  "targets": {
+   "primary": [
+    "shoulders",
+    "triceps"
+   ],
+   "secondary": [
+    "upper_back",
+    "core"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "downward_dog",
+  "end_position": "downward_dog",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    5,
+    10
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 20,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "box",
+     "count": 1
+    },
+    {
+     "item": "plate",
+     "count": 2
+    }
+   ],
+   [
+    {
+     "item": "box",
+     "count": 1
+    },
+    {
+     "item": "parallettes",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "pike-push-up",
+   "box-handstand-push-up"
+  ],
+  "related": [
+   "box-handstand-push-up",
+   "deficit-strict-handstand-push-up"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Put the feet on a box and walk the hands back so the hips are high over the shoulders, each hand on a plate. Bend the elbows to lower the head below the level of the hands, then press back up.",
+  "cues": [
+   "Keep the hips stacked over the shoulders.",
+   "Lower the head in front of the hands.",
+   "Push the floor away to finish each rep."
+  ],
+  "confidence": "medium",
+  "notes": "Close to box-handstand-push-up with plates under the hands for more range."
+ },
+ "weighted-back-extension": {
+  "kind": "strength",
+  "patterns": [
+   "core_extend",
+   "hinge"
+  ],
+  "targets": {
+   "primary": [
+    "lower_back",
+    "glutes",
+    "hamstrings"
+   ],
+   "secondary": [
+    "core"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "on_machine",
+  "end_position": "on_machine",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    15
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 30,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "ghd",
+     "count": 1
+    },
+    {
+     "item": "plate",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "ghd",
+     "count": 1
+    },
+    {
+     "item": "dumbbell",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "dumbbell-romanian-deadlift",
+   "kettlebell-romanian-deadlift",
+   "superman-gym"
+  ],
+  "related": [
+   "back-extension"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Set up face down on a GHD or a back extension bench with the hips on the pad and the feet locked in, holding a plate at the chest. Round down slowly toward the floor, then lift the trunk back up by extending the back and hips until the body is straight.",
+  "cues": [
+   "Move slowly and control the bottom.",
+   "Stop at a straight line; do not swing past it.",
+   "Hold the weight close to the chest."
+  ],
+  "confidence": "medium",
+  "notes": "The source does not say whether the back rounds or stays flat; read as a back extension, close to front-loaded-hip-extension."
+ },
+ "weighted-chest-to-bar-pull-up": {
+  "kind": "strength",
+  "patterns": [
+   "pull_vertical"
+  ],
+  "targets": {
+   "primary": [
+    "lats",
+    "upper_back",
+    "biceps"
+   ],
+   "secondary": [
+    "forearms",
+    "core"
+   ]
+  },
+  "fits": [
+   "strength_sets"
+  ],
+  "position": "hanging",
+  "end_position": "hanging",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    3,
+    6
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 20,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "pull_up_bar",
+     "count": 1
+    },
+    {
+     "item": "dumbbell",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "pull_up_bar",
+     "count": 1
+    },
+    {
+     "item": "weight_vest",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "banded-lat-pull-down",
+   "strict-chest-to-bar-pull-up",
+   "chest-to-bar-pull-up"
+  ],
+  "related": [
+   "strict-chest-to-bar-pull-up",
+   "weighted-pull-up"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 3,
+  "description": "Hang from a pull-up bar with a weight held between the feet or a weight vest on. Pull without swinging until the chest touches the bar, then lower to straight arms under control.",
+  "cues": [
+   "Pull the elbows down and back.",
+   "Touch the bar with the chest, below the collarbones.",
+   "Keep the legs still."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "weighted-dip": {
+  "kind": "strength",
+  "patterns": [
+   "push_vertical"
+  ],
+  "targets": {
+   "primary": [
+    "triceps",
+    "chest",
+    "shoulders"
+   ],
+   "secondary": [
+    "core"
+   ]
+  },
+  "fits": [
+   "strength_sets"
+  ],
+  "position": "support",
+  "end_position": "support",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    5,
+    10
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 20,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "dip_bars",
+     "count": 1
+    },
+    {
+     "item": "dumbbell",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "dip_bars",
+     "count": 1
+    },
+    {
+     "item": "weight_vest",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "box-dip",
+   "strict-dip",
+   "ring-dip"
+  ],
+  "related": [
+   "strict-dip",
+   "weighted-ring-dip"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Support yourself on straight arms on parallel bars with a weight held between the feet or a weight vest on. Bend the elbows to lower until the shoulders are a little below the elbows, then press back up to straight arms.",
+  "cues": [
+   "Lean the chest slightly forward.",
+   "Keep the shoulders down, away from the ears.",
+   "Lock the arms at the top."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "weighted-hanging-knee-raise": {
+  "kind": "strength",
+  "patterns": [
+   "core_flex"
+  ],
+  "targets": {
+   "primary": [
+    "core",
+    "hip_flexors"
+   ],
+   "secondary": [
+    "forearms",
+    "lats"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "hanging",
+  "end_position": "hanging",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    6,
+    12
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 20,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "pull_up_bar",
+     "count": 1
+    },
+    {
+     "item": "dumbbell",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "v-up",
+   "hanging-knee-raise"
+  ],
+  "related": [
+   "hanging-knee-raise"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Hang from a pull-up bar with a light dumbbell held between the feet. Lift the knees up toward the chest without swinging, then lower the legs slowly to straight.",
+  "cues": [
+   "Pull the knees above the hips.",
+   "Lower slowly to stop the swing.",
+   "Keep the arms straight and the shoulders active."
+  ],
+  "confidence": "medium",
+  "notes": ""
+ },
+ "weighted-inverted-row": {
+  "kind": "strength",
+  "patterns": [
+   "pull_horizontal"
+  ],
+  "targets": {
+   "primary": [
+    "lats",
+    "upper_back",
+    "biceps"
+   ],
+   "secondary": [
+    "core",
+    "forearms"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "hanging",
+  "end_position": "hanging",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    6,
+    12
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 30,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "rings",
+     "count": 1
+    },
+    {
+     "item": "any_weight",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "rings",
+     "count": 1
+    },
+    {
+     "item": "weight_vest",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "barbell",
+     "count": 1
+    },
+    {
+     "item": "rack",
+     "count": 1
+    },
+    {
+     "item": "any_weight",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "dumbbell-bent-over-row",
+   "ring-row"
+  ],
+  "related": [
+   "weighted-ring-row"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Hang under rings or a low bar with straight arms and the body straight from heels to shoulders, with a weight resting on the chest (a plate or a dumbbell) or a weight vest on. Pull the chest up to the hands, then lower slowly to straight arms.",
+  "cues": [
+   "Keep the body in one straight line.",
+   "Squeeze the shoulder blades together at the top.",
+   "Hold the plate steady on the chest."
+  ],
+  "confidence": "medium",
+  "notes": "Probably the same exercise as weighted-ring-row when done on rings. Any weight that sits on the chest will do, or a weight vest."
+ },
+ "weighted-pull-up": {
+  "kind": "strength",
+  "patterns": [
+   "pull_vertical"
+  ],
+  "targets": {
+   "primary": [
+    "lats",
+    "upper_back",
+    "biceps"
+   ],
+   "secondary": [
+    "forearms",
+    "core"
+   ]
+  },
+  "fits": [
+   "strength_sets"
+  ],
+  "position": "hanging",
+  "end_position": "hanging",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    3,
+    8
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 20,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "pull_up_bar",
+     "count": 1
+    },
+    {
+     "item": "dumbbell",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "pull_up_bar",
+     "count": 1
+    },
+    {
+     "item": "weight_vest",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "banded-lat-pull-down",
+   "strict-pull-up",
+   "banded-strict-pull-up"
+  ],
+  "related": [
+   "strict-pull-up",
+   "weighted-strict-chin-up"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 3,
+  "description": "Hang from a pull-up bar with an overhand grip and a weight held between the feet or a weight vest on. Pull without swinging until the chin is over the bar, then lower to straight arms under control.",
+  "cues": [
+   "Start each rep from straight arms.",
+   "Pull the elbows down to the ribs.",
+   "Keep the legs still and together."
+  ],
+  "confidence": "high",
+  "notes": "Gym used it mostly as strict strength work; its swap was a strict pull up."
+ },
+ "weighted-ring-dip": {
+  "kind": "strength",
+  "patterns": [
+   "push_vertical"
+  ],
+  "targets": {
+   "primary": [
+    "triceps",
+    "chest",
+    "shoulders"
+   ],
+   "secondary": [
+    "core"
+   ]
+  },
+  "fits": [
+   "strength_sets"
+  ],
+  "position": "support",
+  "end_position": "support",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    3,
+    8
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 30,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "rings",
+     "count": 1
+    },
+    {
+     "item": "dumbbell",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "rings",
+     "count": 1
+    },
+    {
+     "item": "weight_vest",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "box-dip",
+   "strict-ring-dip",
+   "weighted-dip"
+  ],
+  "related": [
+   "strict-ring-dip",
+   "weighted-dip"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 3,
+  "description": "Support yourself on straight arms on gymnastic rings with a weight between the feet or a weight vest on. Lower until the shoulders are below the elbows, keeping the rings close to the body, then press back to straight arms.",
+  "cues": [
+   "Keep the rings close to the ribs.",
+   "Turn the rings out at the top.",
+   "Lower under control."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "weighted-strict-chin-up": {
+  "kind": "strength",
+  "patterns": [
+   "pull_vertical"
+  ],
+  "targets": {
+   "primary": [
+    "lats",
+    "biceps",
+    "upper_back"
+   ],
+   "secondary": [
+    "forearms",
+    "core"
+   ]
+  },
+  "fits": [
+   "strength_sets"
+  ],
+  "position": "hanging",
+  "end_position": "hanging",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    3,
+    8
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 20,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "pull_up_bar",
+     "count": 1
+    },
+    {
+     "item": "dumbbell",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "pull_up_bar",
+     "count": 1
+    },
+    {
+     "item": "weight_vest",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "banded-lat-pull-down",
+   "chin-up",
+   "strict-pull-up"
+  ],
+  "related": [
+   "chin-up",
+   "weighted-pull-up"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 3,
+  "description": "Hang from a pull-up bar with the palms facing you and a weight held between the feet or a weight vest on. Pull without swinging until the chin is over the bar, then lower to straight arms under control.",
+  "cues": [
+   "Start each rep from straight arms.",
+   "Drive the elbows down to the sides.",
+   "Keep the legs still."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "vested-bar-muscle-up": {
+  "kind": "skill",
+  "patterns": [
+   "pull_vertical",
+   "push_vertical"
+  ],
+  "targets": {
+   "primary": [
+    "lats",
+    "triceps",
+    "shoulders"
+   ],
+   "secondary": [
+    "chest",
+    "biceps",
+    "core",
+    "upper_back"
+   ]
+  },
+  "fits": [
+   "strength_sets"
+  ],
+  "position": "hanging",
+  "end_position": "support",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    2,
+    6
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 20,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "pull_up_bar",
+     "count": 1
+    },
+    {
+     "item": "weight_vest",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "bar-muscle-up",
+   "banded-bar-muscle-up"
+  ],
+  "related": [
+   "bar-muscle-up"
+  ],
+  "intensity": 2,
+  "impact": "low",
+  "skill": 3,
+  "description": "Wear a weight vest and hang from a pull-up bar. Swing and pull the hips to the bar, turn the wrists over it, and press up to straight arms above the bar. Lower back to a hang under control.",
+  "cues": [
+   "Drive the hips to the bar.",
+   "Keep the arms straight on the swing.",
+   "Turn the chest over the bar fast."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "atg-split-squats-elevated-lower-height": {
+  "kind": "strength",
+  "patterns": [
+   "lunge"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "knees"
+   ],
+   "secondary": [
+    "glutes",
+    "hip_flexors",
+    "ankles"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    15
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 10,
+  "load": "bodyweight",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "step",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "plate",
+     "count": 3
+    }
+   ]
+  ],
+  "substitutes": [
+   "atg-split-squats-box-or-chair-elevated",
+   "front-foot-elevated-split-squat"
+  ],
+  "related": [
+   "atg-split-squats-elevated-even-lower-height",
+   "atg-split-squats-box-or-chair-elevated"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Place the front foot on a stack of plates about 20 cm high and step the other leg far back onto the ball of the foot. Sink the hips and let the front knee travel well past the toes until the front heel nearly meets the hips. Press back up.",
+  "cues": [
+   "Keep the whole front foot down.",
+   "Let the front knee travel forward past the toes.",
+   "Stay tall and lower slowly."
+  ],
+  "confidence": "high",
+  "notes": "The plates are the platform; the card lists 'weight' for them. A step of the same height works."
+ },
+ "atg-split-squats-elevated-even-lower-height": {
+  "kind": "strength",
+  "patterns": [
+   "lunge"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "knees"
+   ],
+   "secondary": [
+    "glutes",
+    "hip_flexors",
+    "ankles"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    15
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 10,
+  "load": "bodyweight",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "plate",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "step",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "atg-split-squats-elevated-lower-height",
+   "atg-split-squats-box-or-chair-elevated"
+  ],
+  "related": [],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Place the front foot on a single plate a few centimetres high and step the other leg far back onto the ball of the foot. Sink the hips and let the front knee travel well past the toes until the front heel nearly meets the hips. Press back up.",
+  "cues": [
+   "Keep the whole front foot down.",
+   "Let the front knee travel forward past the toes.",
+   "Stay tall and lower slowly."
+  ],
+  "confidence": "high",
+  "notes": "The plate is the platform; the card lists 'weight' for it. Harder than the higher versions."
+ },
+ "burpee-to-plate": {
+  "kind": "cardio",
+  "patterns": [
+   "jump",
+   "push_horizontal"
+  ],
+  "targets": {
+   "primary": [
+    "chest",
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "shoulders",
+    "triceps",
+    "core",
+    "calves"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "conditioning"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    15
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 10,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "plate",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "burpee",
+   "burpee-no-jump"
+  ],
+  "related": [
+   "burpee",
+   "lateral-burpee-to-plate"
+  ],
+  "intensity": 3,
+  "impact": "high",
+  "skill": 1,
+  "description": "Stand facing a weight plate on the floor. Drop to the floor, do a push up, and jump the feet back under you. Jump forward onto the plate with both feet, then step back off it for the next rep.",
+  "cues": [
+   "Keep the chest and thighs moving together in the push up.",
+   "Land softly on the plate with the whole foot.",
+   "Step down, do not jump down."
+  ],
+  "confidence": "medium",
+  "notes": "The source gives no description; read as a burpee that ends with a jump onto the plate."
+ },
+ "deficit-plyo-push-up": {
+  "kind": "power",
+  "patterns": [
+   "push_horizontal"
+  ],
+  "targets": {
+   "primary": [
+    "chest",
+    "triceps",
+    "shoulders"
+   ],
+   "secondary": [
+    "core"
+   ]
+  },
+  "fits": [
+   "strength_sets"
+  ],
+  "position": "plank",
+  "end_position": "plank",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    5,
+    10
+   ]
+  },
+  "rep_s": 2,
+  "setup_s": 10,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "plate",
+     "count": 2
+    }
+   ],
+   [
+    {
+     "item": "parallettes",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "plyo-push-up",
+   "deficit-push-up",
+   "push-up"
+  ],
+  "related": [
+   "plyo-push-up",
+   "deficit-push-up"
+  ],
+  "intensity": 2,
+  "impact": "low",
+  "skill": 2,
+  "description": "Start in a plank with each hand on a plate so the chest can drop below the hands. Lower deep, then push hard so the hands leave the plates, and land back on them with soft elbows.",
+  "cues": [
+   "Keep the body straight from head to heels.",
+   "Push fast enough to lift the hands.",
+   "Land softly and go straight into the next rep."
+  ],
+  "confidence": "medium",
+  "notes": ""
+ },
+ "deficit-push-up": {
+  "kind": "strength",
+  "patterns": [
+   "push_horizontal"
+  ],
+  "targets": {
+   "primary": [
+    "chest",
+    "triceps",
+    "shoulders"
+   ],
+   "secondary": [
+    "core"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets",
+   "conditioning"
+  ],
+  "position": "plank",
+  "end_position": "plank",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    15
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 10,
+  "load": "bodyweight",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "plate",
+     "count": 2
+    }
+   ],
+   [
+    {
+     "item": "parallettes",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "yoga_block",
+     "count": 2
+    }
+   ]
+  ],
+  "substitutes": [
+   "push-up"
+  ],
+  "related": [
+   "push-up",
+   "weighted-deficit-push-up"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Start in a plank with each hand on a plate or block. Lower the chest below the level of the hands with a straight body, then push back up to straight arms.",
+  "cues": [
+   "Keep the body in one line.",
+   "Lower slowly to the full depth.",
+   "Keep the elbows at about 45 degrees from the body."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "lateral-burpee-to-plate": {
+  "kind": "cardio",
+  "patterns": [
+   "jump",
+   "push_horizontal"
+  ],
+  "targets": {
+   "primary": [
+    "chest",
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "shoulders",
+    "triceps",
+    "core",
+    "calves"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "conditioning"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    15
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 10,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "plate",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "burpee",
+   "burpee-no-jump"
+  ],
+  "related": [
+   "burpee-to-plate"
+  ],
+  "intensity": 3,
+  "impact": "high",
+  "skill": 1,
+  "description": "Stand beside a weight plate on the floor. Drop down and do a push up, jump the feet back under you, then jump sideways onto the plate with both feet and step off for the next rep.",
+  "cues": [
+   "Face the same way the whole time.",
+   "Land softly on the plate with both feet.",
+   "Keep a steady pace."
+  ],
+  "confidence": "medium",
+  "notes": "The source gives no description; read as a burpee beside the plate with a sideways jump onto it."
+ },
+ "lateral-plate-hop": {
+  "kind": "cardio",
+  "patterns": [
+   "jump"
+  ],
+  "targets": {
+   "primary": [
+    "calves"
+   ],
+   "secondary": [
+    "quads",
+    "ankles",
+    "core"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "conditioning"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps",
+   "work_time"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    10,
+    30
+   ],
+   "work_s": [
+    20,
+    40
+   ]
+  },
+  "rep_s": 1,
+  "setup_s": 10,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "lateral-ski-hop"
+  ],
+  "related": [
+   "lateral-ski-hop",
+   "plate-hop"
+  ],
+  "intensity": 2,
+  "impact": "high",
+  "skill": 1,
+  "description": "Stand beside a weight plate on the floor with the feet together. Hop sideways over the plate and land softly, then hop back. Keep a quick, steady rhythm.",
+  "cues": [
+   "Stay on the balls of the feet.",
+   "Keep the feet together.",
+   "Use small, quick hops."
+  ],
+  "confidence": "high",
+  "notes": "The plate is only an obstacle to clear; any low object will do, so no equipment is listed."
+ },
+ "plate-hop": {
+  "kind": "cardio",
+  "patterns": [
+   "jump"
+  ],
+  "targets": {
+   "primary": [
+    "calves"
+   ],
+   "secondary": [
+    "quads",
+    "ankles",
+    "core"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "conditioning"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps",
+   "work_time"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    10,
+    30
+   ],
+   "work_s": [
+    20,
+    40
+   ]
+  },
+  "rep_s": 1,
+  "setup_s": 10,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "lateral-ski-hop"
+  ],
+  "related": [
+   "lateral-plate-hop"
+  ],
+  "intensity": 2,
+  "impact": "high",
+  "skill": 1,
+  "description": "Stand behind a weight plate on the floor with the feet together. Hop forward over the plate and land softly, then hop backward over it. Keep a quick, steady rhythm.",
+  "cues": [
+   "Stay on the balls of the feet.",
+   "Keep the feet together.",
+   "Land quietly."
+  ],
+  "confidence": "high",
+  "notes": "The plate is only an obstacle to clear; any low object will do, so no equipment is listed."
+ },
+ "plate-push-up": {
+  "kind": "strength",
+  "patterns": [
+   "push_horizontal"
+  ],
+  "targets": {
+   "primary": [
+    "chest",
+    "triceps",
+    "shoulders"
+   ],
+   "secondary": [
+    "core"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "plank",
+  "end_position": "plank",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    6,
+    12
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 20,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "plate",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "weight_vest",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "push-up",
+   "deficit-push-up"
+  ],
+  "related": [
+   "push-up",
+   "weighted-deficit-push-up"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Get into a plank and have a partner set a weight plate flat on the upper back. Lower the chest to the floor with a straight body, then push back up without letting the plate slide.",
+  "cues": [
+   "Keep the back flat so the plate stays still.",
+   "Brace the stomach the whole set.",
+   "Touch the chest to the floor each rep."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "plate-pinch-push-up": {
+  "kind": "strength",
+  "patterns": [
+   "push_horizontal"
+  ],
+  "targets": {
+   "primary": [
+    "chest",
+    "triceps"
+   ],
+   "secondary": [
+    "shoulders",
+    "core",
+    "forearms"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "plank",
+  "end_position": "plank",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    6,
+    12
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 10,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "plate",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "diamond-push-up",
+   "push-up"
+  ],
+  "related": [
+   "push-up"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Lay a weight plate flat on the floor and grip its rim with both hands close together, fingers pinching the edge. Set up in a plank and do a push up with the hands on the plate, keeping the elbows close to the body.",
+  "cues": [
+   "Squeeze the plate with the hands the whole time.",
+   "Keep the elbows close to the ribs.",
+   "Keep the body straight."
+  ],
+  "confidence": "low",
+  "notes": "No source description. Read as a close-grip push up with the hands pinching a plate; it may instead mean pressing a plate squeezed between the palms."
+ },
+ "plate-step-down": {
+  "kind": "strength",
+  "patterns": [
+   "lunge"
+  ],
+  "targets": {
+   "primary": [
+    "quads"
+   ],
+   "secondary": [
+    "glutes",
+    "knees",
+    "ankles"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    15
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 10,
+  "load": "bodyweight",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "plate",
+     "count": 2
+    }
+   ],
+   [
+    {
+     "item": "step",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "peterson-step-ups-flat-foot-4-inch-height",
+   "single-leg-box-step-up"
+  ],
+  "related": [
+   "peterson-step-ups-flat-foot-4-inch-height"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Stand on one leg on a stacked plate or a low step, with the other foot hanging off the edge. Bend the standing knee slowly until the other heel touches the floor, then straighten the knee to rise.",
+  "cues": [
+   "Keep the standing knee over the middle of the foot.",
+   "Keep the hips level.",
+   "Lower slowly and touch the floor lightly."
+  ],
+  "confidence": "medium",
+  "notes": "No source description; read as a slow single-leg step down from a low platform."
+ },
+ "single-arm-deficit-push-up": {
+  "kind": "strength",
+  "patterns": [
+   "push_horizontal"
+  ],
+  "targets": {
+   "primary": [
+    "chest",
+    "triceps",
+    "shoulders"
+   ],
+   "secondary": [
+    "core",
+    "obliques"
+   ]
+  },
+  "fits": [
+   "strength_sets"
+  ],
+  "position": "plank",
+  "end_position": "plank",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    3,
+    6
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 10,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "plate",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "push-up",
+   "deficit-push-up"
+  ],
+  "related": [
+   "deficit-push-up"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 3,
+  "description": "Set up in a plank with one hand on a weight plate and the other hand on the floor. Lower the chest toward the floor with the body straight, then push back up. Do half the reps with one hand raised, then switch hands.",
+  "cues": [
+   "Spread the feet wide for balance.",
+   "Keep the hips square to the floor.",
+   "Brace the stomach hard."
+  ],
+  "confidence": "medium",
+  "notes": "The gym gives 50 reps next to bench presses, so it is a push up with one hand raised on a plate, not a one-arm push up."
+ },
+ "single-leg-lateral-hop-to-plate": {
+  "kind": "power",
+  "patterns": [
+   "jump",
+   "balance"
+  ],
+  "targets": {
+   "primary": [
+    "calves",
+    "quads"
+   ],
+   "secondary": [
+    "glutes",
+    "ankles",
+    "core"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "conditioning"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "work_time",
+   "reps"
+  ],
+  "default_mode": "work_time",
+  "typical": {
+   "work_s": [
+    20,
+    40
+   ],
+   "reps": [
+    8,
+    15
+   ]
+  },
+  "rep_s": 1.5,
+  "setup_s": 10,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "plate",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "lateral-ski-hop",
+   "lateral-plate-hop"
+  ],
+  "related": [
+   "lateral-plate-hop"
+  ],
+  "intensity": 2,
+  "impact": "high",
+  "skill": 2,
+  "description": "Stand on one leg beside a weight plate on the floor. Hop sideways onto the plate, land softly on the same leg, and hop back down. Keep going for the set time, then change legs.",
+  "cues": [
+   "Land softly with a bent knee.",
+   "Keep the knee in line with the toes.",
+   "Stay balanced before the next hop."
+  ],
+  "confidence": "medium",
+  "notes": ""
+ },
+ "weighted-ab-mat-sit-up": {
+  "kind": "strength",
+  "patterns": [
+   "core_flex"
+  ],
+  "targets": {
+   "primary": [
+    "core",
+    "hip_flexors"
+   ],
+   "secondary": [
+    "obliques",
+    "shoulders"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "conditioning",
+   "strength_sets"
+  ],
+  "position": "supine",
+  "end_position": "supine",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    10,
+    20
+   ]
+  },
+  "rep_s": 2.5,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "abmat",
+     "count": 1
+    },
+    {
+     "item": "dumbbell",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "abmat",
+     "count": 1
+    },
+    {
+     "item": "medicine_ball",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "sit-up",
+   "abmat-sit-up",
+   "weighted-sit-up"
+  ],
+  "related": [
+   "abmat-sit-up",
+   "weighted-sit-up"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Lie back over an AbMat with the soles of the feet together and a weight held at the chest. Sit up until the shoulders pass the hips, then roll back down until the shoulders touch the floor.",
+  "cues": [
+   "Keep the weight close to the body.",
+   "Use the full range every rep.",
+   "Breathe out as you sit up."
+  ],
+  "confidence": "high",
+  "notes": "Gym load 20/15 lb per implement suggests a dumbbell."
+ },
+ "weighted-dead-bug": {
+  "kind": "strength",
+  "patterns": [
+   "core_brace"
+  ],
+  "targets": {
+   "primary": [
+    "core"
+   ],
+   "secondary": [
+    "hip_flexors",
+    "shoulders"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "supine",
+  "end_position": "supine",
+  "side_mode": "alternating",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    6,
+    10
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "dumbbell",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "kettlebell",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "dead-bug"
+  ],
+  "related": [
+   "dead-bug",
+   "dumbbell-suitcase-dead-bug"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Lie on the back holding one weight above the chest with straight arms, knees bent at right angles over the hips. Lower one leg until the heel nearly touches the floor while keeping the lower back pressed down, then bring it back and switch legs.",
+  "cues": [
+   "Press the lower back into the floor.",
+   "Keep the weight still over the chest.",
+   "Move slowly and breathe out as the leg lowers."
+  ],
+  "confidence": "medium",
+  "notes": "Read as a dead bug with a weight held in both hands; some versions move one arm with a weight."
+ },
+ "weighted-deficit-push-up": {
+  "kind": "strength",
+  "patterns": [
+   "push_horizontal"
+  ],
+  "targets": {
+   "primary": [
+    "chest",
+    "triceps",
+    "shoulders"
+   ],
+   "secondary": [
+    "core"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "plank",
+  "end_position": "plank",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    5,
+    10
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 20,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "plate",
+     "count": 2
+    },
+    {
+     "item": "weight_vest",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "parallettes",
+     "count": 1
+    },
+    {
+     "item": "weight_vest",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "plate-push-up",
+   "deficit-push-up",
+   "push-up"
+  ],
+  "related": [
+   "deficit-push-up",
+   "plate-push-up"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Set up in a plank with each hand on a plate and a weight plate on the upper back or a weight vest on. Lower the chest below the level of the hands with a straight body, then push back up.",
+  "cues": [
+   "Keep the back flat so the weight stays put.",
+   "Lower to full depth each rep.",
+   "Brace the stomach the whole set."
+  ],
+  "confidence": "medium",
+  "notes": ""
+ }
+}

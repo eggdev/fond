@@ -1,0 +1,3032 @@
+{
+ "seated-good-morning-hands-on-head": {
+  "kind": "mobility",
+  "patterns": [
+   "hinge"
+  ],
+  "targets": {
+   "primary": [
+    "hamstrings",
+    "lower_back"
+   ],
+   "secondary": [
+    "glutes",
+    "hips"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "cool_down"
+  ],
+  "position": "on_bench",
+  "end_position": "on_bench",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    12
+   ]
+  },
+  "rep_s": 5,
+  "setup_s": 10,
+  "load": "none",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "couch",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "chair",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "bench",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "bodyweight-good-mornings"
+  ],
+  "related": [
+   "seated-good-morning-hand-supported"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Sit near the edge of a couch with the knees bent to about a right angle, feet wide and turned out a little, hands behind the head. Hinge forward from the hips with a long, flat back as far as it stays flat, then return to sitting tall.",
+  "cues": [
+   "Tip forward from the hips, chest first.",
+   "Keep the elbows wide and the head in line with the back.",
+   "Come back up as soon as the back wants to round."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "seated-hip-external-rotation": {
+  "kind": "mobility",
+  "patterns": [
+   "joint_mobility"
+  ],
+  "targets": {
+   "primary": [
+    "hips",
+    "glutes"
+   ],
+   "secondary": [
+    "outer_thighs"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "cool_down"
+  ],
+  "position": "on_bench",
+  "end_position": "on_bench",
+  "side_mode": "either",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    12
+   ]
+  },
+  "rep_s": 3.5,
+  "setup_s": 20,
+  "load": "none",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "box",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "bench",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "chair",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "90-90-hip-switches",
+   "alternating-butterfly-hip-rotations"
+  ],
+  "related": [
+   "seated-up-internal-rotation"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Sit upright on a box or bench with the knees bent to a right angle, feet on the floor and hands on the edge beside the hips. Keep one knee where it is and lift that foot, swinging it inward past the other shin as far as the hip allows. Bring it back to the floor and repeat.",
+  "cues": [
+   "Hold the knee in one spot while the lower leg swings.",
+   "Sit tall with both hips level.",
+   "Pause for a moment at the end of the range."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "seated-up-internal-rotation": {
+  "kind": "mobility",
+  "patterns": [
+   "joint_mobility"
+  ],
+  "targets": {
+   "primary": [
+    "hips",
+    "glutes"
+   ],
+   "secondary": []
+  },
+  "fits": [
+   "warm_up",
+   "cool_down"
+  ],
+  "position": "on_bench",
+  "end_position": "on_bench",
+  "side_mode": "either",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    12
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 20,
+  "load": "none",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "box",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "bench",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "chair",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "seated-internal-hip-rotations",
+   "90-90-hip-switches"
+  ],
+  "related": [
+   "seated-internal-hip-rotations"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Sit tall on a box with the knees bent to a right angle and the feet on the floor, a little apart. Hold one knee in place and lift that foot out to the side, turning the shin outward as far as it goes, then lower it back to the start.",
+  "cues": [
+   "Keep both sitting bones pressed into the box.",
+   "The knee stays still; only the foot travels out.",
+   "Move slowly and stop where the hip stops."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "goblet-lateral-box-step-up": {
+  "kind": "strength",
+  "patterns": [
+   "lunge"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "outer_thighs",
+    "core"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    12
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 20,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "box",
+     "count": 1
+    },
+    {
+     "item": "dumbbell",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "box",
+     "count": 1
+    },
+    {
+     "item": "kettlebell",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "side-lunge",
+   "dumbbell-lateral-box-step-up",
+   "box-step-up"
+  ],
+  "related": [
+   "dumbbell-lateral-box-step-up",
+   "goblet-box-step-up"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Stand side-on to a box and hold one dumbbell or kettlebell upright against the chest. Place the near foot flat on the box and push through it to stand up on the box, bringing the other foot up beside it. Step the outside foot back down to the floor under control and repeat on the same side.",
+  "cues": [
+   "Press through the whole foot that is on the box.",
+   "Do not push off with the foot on the floor.",
+   "Keep the weight close to the chest and the chest up."
+  ],
+  "confidence": "medium",
+  "notes": "Gym lists only a box; goblet means one dumbbell or kettlebell held at the chest."
+ },
+ "box-handstand-push-up": {
+  "kind": "strength",
+  "patterns": [
+   "push_vertical"
+  ],
+  "targets": {
+   "primary": [
+    "shoulders",
+    "triceps"
+   ],
+   "secondary": [
+    "upper_back",
+    "traps",
+    "core"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "downward_dog",
+  "end_position": "downward_dog",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    5,
+    10
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 20,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "box",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "bench",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "pike-push-up",
+   "push-up"
+  ],
+  "related": [
+   "handstand-push-up",
+   "wall-walk"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Put the feet or knees on a box and walk the hands back toward it until the hips are high above the shoulders. Bend the elbows to lower the top of the head toward the floor in front of the hands. Press back up until the arms are straight.",
+  "cues": [
+   "Stack the hips over the shoulders.",
+   "Lower the head to a point a little in front of the hands.",
+   "Keep the elbows angled back, not flared out."
+  ],
+  "confidence": "medium",
+  "notes": "Read as a pike push up with the feet raised on a box, a step toward the handstand push up."
+ },
+ "low-box-lever-progression": {
+  "kind": "skill",
+  "patterns": [
+   "hang_support",
+   "core_brace"
+  ],
+  "targets": {
+   "primary": [
+    "core",
+    "shoulders"
+   ],
+   "secondary": [
+    "triceps",
+    "lats",
+    "wrists"
+   ]
+  },
+  "fits": [
+   "strength_sets"
+  ],
+  "position": "support",
+  "end_position": "support",
+  "side_mode": "both",
+  "dose_modes": [
+   "hold"
+  ],
+  "default_mode": "hold",
+  "typical": {
+   "hold_s": [
+    10,
+    20
+   ]
+  },
+  "rep_s": null,
+  "setup_s": 20,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "box",
+     "count": 2
+    }
+   ]
+  ],
+  "substitutes": [
+   "hollow-hold",
+   "l-sit"
+  ],
+  "related": [],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Place the hands on two low boxes about shoulder width apart, arms straight. Press down to lift the body off the floor and lean the shoulders forward while the legs stay tucked or extended behind. Hold the position with a tight trunk, then lower the feet to the floor.",
+  "cues": [
+   "Push the boxes away and keep the arms locked.",
+   "Brace the stomach so the back stays flat.",
+   "Hold only as long as the shape stays clean."
+  ],
+  "confidence": "low",
+  "notes": "Unclear which lever is meant (planche, front or elbow lever, or an L-sit step). Read as a support hold on low boxes; the box count of 2 is a guess."
+ },
+ "atg-split-squats-box-or-chair-elevated": {
+  "kind": "strength",
+  "patterns": [
+   "lunge"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "knees"
+   ],
+   "secondary": [
+    "hip_flexors",
+    "ankles",
+    "glutes"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    12
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 20,
+  "load": "bodyweight",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "box",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "chair",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "atg-split-squat",
+   "atg-split-squats-elevated-lower-height"
+  ],
+  "related": [
+   "atg-split-squats-elevated-lower-height",
+   "atg-split-squat",
+   "front-foot-elevated-split-squat"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Place the front foot on a box about 45 cm high and step the other leg far back onto the ball of the foot. Sink the hips and let the front knee travel well past the toes until the front heel nearly meets the hips. Press back up.",
+  "cues": [
+   "Keep the front heel flat on the box.",
+   "Let the front knee move far forward over the toes.",
+   "Lower slowly and keep the chest up."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "bent-knee-calf-raises": {
+  "kind": "strength",
+  "patterns": [
+   "isolation_lower"
+  ],
+  "targets": {
+   "primary": [
+    "calves"
+   ],
+   "secondary": [
+    "ankles",
+    "feet"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    12,
+    20
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 20,
+  "load": "bodyweight",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "bench",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "chair",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "bent-knee-calf-raises-unassisted",
+   "calf-raise"
+  ],
+  "related": [
+   "bent-knee-calf-raises-unassisted",
+   "bent-knee-calf-raises-wall-assisted",
+   "single-leg-bent-knee-calf-raise"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Lean forward with both hands resting on a bench and the knees softly bent. Push up onto the balls of the feet as high as you can, pause briefly, then lower the heels back to the floor while the knees stay bent.",
+  "cues": [
+   "Hold the same knee bend all the way up and down.",
+   "Rise over the big toe side of the foot.",
+   "Take the heels down slowly."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "bodyweight-long-split-lunge": {
+  "kind": "strength",
+  "patterns": [
+   "lunge"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "knees",
+    "hip_flexors"
+   ],
+   "secondary": [
+    "glutes",
+    "ankles"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    12
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 10,
+  "load": "bodyweight",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "step",
+     "count": 1
+    },
+    {
+     "item": "wall",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "atg-split-squat",
+   "reverse-lunge"
+  ],
+  "related": [
+   "weighted-long-split-lunge-grounded",
+   "atg-split-squats-box-or-chair-elevated"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Stand side-on to a wall with one hand on it for balance, the front foot on a low step and the back leg far behind on the ball of the foot. Lower the hips down and forward until the front knee travels over the toes and the back knee is close to the floor, then press back up.",
+  "cues": [
+   "Keep the whole front foot on the step.",
+   "Go down slowly and keep the trunk upright.",
+   "Touch the wall lightly for balance only."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "box-crunch": {
+  "kind": "strength",
+  "patterns": [
+   "core_flex"
+  ],
+  "targets": {
+   "primary": [
+    "core"
+   ],
+   "secondary": [
+    "hip_flexors"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "supine",
+  "end_position": "supine",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    12,
+    20
+   ]
+  },
+  "rep_s": 2.5,
+  "setup_s": 20,
+  "load": "bodyweight",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "box",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "bench",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "chair",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "crunch",
+   "reverse-crunch"
+  ],
+  "related": [
+   "crunch"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Lie on your back with the calves resting on top of a box so the hips and knees are bent to right angles. Curl the head and shoulders off the floor toward the knees, then lower them back down with control.",
+  "cues": [
+   "Curl the ribs toward the hips, not the chin to the chest.",
+   "Keep the lower back on the floor.",
+   "Lower slowly between reps."
+  ],
+  "confidence": "medium",
+  "notes": "No measures or description in the gym data; read as a crunch with the legs resting on a box."
+ },
+ "box-dip": {
+  "kind": "strength",
+  "patterns": [
+   "push_vertical"
+  ],
+  "targets": {
+   "primary": [
+    "triceps"
+   ],
+   "secondary": [
+    "shoulders",
+    "chest"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets",
+   "conditioning"
+  ],
+  "position": "support",
+  "end_position": "support",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    15
+   ]
+  },
+  "rep_s": 2.5,
+  "setup_s": 20,
+  "load": "bodyweight",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "box",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "bench",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "chair",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "reverse-tabletop-tricep-dip",
+   "tricep-push-up"
+  ],
+  "related": [
+   "ring-dip"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Sit on the edge of a box or bench, put the hands on the edge beside the hips and slide the hips forward off it, feet on the floor. Bend the elbows to lower the hips toward the floor until the upper arms are about level. Press down through the hands to straighten the arms.",
+  "cues": [
+   "Keep the hips close to the box.",
+   "Point the elbows straight back.",
+   "Bend the knees to make it easier, straighten the legs to make it harder."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "box-jump": {
+  "kind": "power",
+  "patterns": [
+   "jump"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "glutes",
+    "calves"
+   ],
+   "secondary": [
+    "hamstrings",
+    "core"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "strength_sets",
+   "conditioning"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    5,
+    15
+   ]
+  },
+  "rep_s": 2.5,
+  "setup_s": 20,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "box",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "jump-squat",
+   "box-step-up",
+   "broad-jump"
+  ],
+  "related": [],
+  "intensity": 2,
+  "impact": "high",
+  "skill": 2,
+  "description": "Stand facing a box about a foot's length away. Swing the arms, dip the hips and jump with both feet to land softly on top of the box in a quarter squat. Stand up tall on the box, then step down one foot at a time.",
+  "cues": [
+   "Land with the whole foot on the box, knees over toes.",
+   "Stand up fully on the box before you get down.",
+   "Step down instead of jumping down to protect the legs."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "box-jump-over": {
+  "kind": "power",
+  "patterns": [
+   "jump"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "glutes",
+    "calves"
+   ],
+   "secondary": [
+    "hamstrings",
+    "core"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "conditioning"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    10,
+    20
+   ]
+  },
+  "rep_s": 2.5,
+  "setup_s": 20,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "box",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "jump-squat",
+   "box-step-over"
+  ],
+  "related": [
+   "box-jump",
+   "box-step-over"
+  ],
+  "intensity": 3,
+  "impact": "high",
+  "skill": 2,
+  "description": "Stand facing a box. Jump with both feet onto the box or clear over it, then get down on the far side. Turn around and go back over the other way for the next rep.",
+  "cues": [
+   "Use the arms to help the jump.",
+   "Land softly with bent knees.",
+   "Step down when tired to keep the legs safe."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "box-step-over": {
+  "kind": "strength",
+  "patterns": [
+   "lunge"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "calves",
+    "hamstrings"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "conditioning"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "alternating",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    6,
+    12
+   ]
+  },
+  "rep_s": 2.5,
+  "setup_s": 20,
+  "load": "bodyweight",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "box",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "reverse-lunge",
+   "lunge"
+  ],
+  "related": [
+   "box-step-up",
+   "dumbbell-box-step-over",
+   "lateral-box-step-over"
+  ],
+  "intensity": 2,
+  "impact": "low",
+  "skill": 1,
+  "description": "Stand facing a box. Step one foot onto the box, stand up on it and bring the other foot up, then step down on the far side. Turn and step back over, leading with the other leg.",
+  "cues": [
+   "Put the whole foot on the box before you push.",
+   "Stand tall on top of the box.",
+   "Change the leading leg each time."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "box-step-up": {
+  "kind": "strength",
+  "patterns": [
+   "lunge"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "hamstrings",
+    "calves"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "strength_sets",
+   "conditioning"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "either",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    15
+   ]
+  },
+  "rep_s": 2.5,
+  "setup_s": 20,
+  "load": "bodyweight",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "box",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "reverse-lunge",
+   "lunge"
+  ],
+  "related": [
+   "dumbbell-box-step-up",
+   "weighted-vest-box-step-up",
+   "single-leg-box-step-up"
+  ],
+  "intensity": 2,
+  "impact": "low",
+  "skill": 1,
+  "description": "Stand facing a box. Place one foot flat on top and push through it to stand up on the box, bringing the other foot up. Step back down one foot at a time, then repeat with the same leg or switch legs.",
+  "cues": [
+   "Drive through the heel of the foot on the box.",
+   "Stand fully upright at the top.",
+   "Step down with control, do not drop."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "bulgarian-split-squat": {
+  "kind": "strength",
+  "patterns": [
+   "lunge"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "hamstrings",
+    "hip_flexors",
+    "core"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "reps",
+   "work_time"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    12
+   ],
+   "work_s": [
+    20,
+    40
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 20,
+  "load": "bodyweight",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "bench",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "chair",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "box",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "reverse-lunge",
+   "lunge"
+  ],
+  "related": [
+   "dumbbell-bulgarian-split-squat",
+   "bulgarian-split-squat-jump",
+   "single-kettlebell-bulgarian-split-squat"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Stand a long step in front of a bench and rest the top of the back foot on it. Bend the front knee and lower the hips until the front thigh is about level and the back knee is near the floor. Push through the front foot to stand back up, then finish the set and change legs.",
+  "cues": [
+   "Most of the weight stays on the front foot.",
+   "Keep the front knee in line with the toes.",
+   "Lower straight down, not forward."
+  ],
+  "confidence": "high",
+  "notes": "Merged from: Pulsing Bulgarian Split Squat."
+ },
+ "bulgarian-split-squat-jump": {
+  "kind": "power",
+  "patterns": [
+   "jump",
+   "lunge"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "glutes",
+    "calves"
+   ],
+   "secondary": [
+    "hamstrings",
+    "core"
+   ]
+  },
+  "fits": [
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    5,
+    10
+   ]
+  },
+  "rep_s": 2,
+  "setup_s": 20,
+  "load": "bodyweight",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "bench",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "chair",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "box",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "jumping-lunge"
+  ],
+  "related": [
+   "double-dumbbell-explosive-bulgarian-split-squat"
+  ],
+  "intensity": 3,
+  "impact": "high",
+  "skill": 2,
+  "description": "Stand a long step in front of a bench with the top of the back foot resting on it. Lower into a split squat, then drive hard through the front foot to jump up off the floor. Land softly on the same foot, sink straight into the next rep, and change legs after the set.",
+  "cues": [
+   "Land quietly on the middle of the foot.",
+   "Use the arms to drive the jump.",
+   "Keep the front knee tracking over the toes."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "burpee-box-get-over": {
+  "kind": "cardio",
+  "patterns": [
+   "jump",
+   "push_horizontal"
+  ],
+  "targets": {
+   "primary": [
+    "chest",
+    "quads",
+    "shoulders"
+   ],
+   "secondary": [
+    "triceps",
+    "glutes",
+    "core"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "conditioning"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    5,
+    12
+   ]
+  },
+  "rep_s": 5,
+  "setup_s": 20,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "box",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "burpee",
+   "burpee-over-line"
+  ],
+  "related": [
+   "burpee-box-jump-over",
+   "burpee-box-step-over"
+  ],
+  "intensity": 3,
+  "impact": "low",
+  "skill": 1,
+  "description": "Stand facing a box. Drop to the floor with the chest touching it, then come back to the feet. Get over the box any way you like, by jumping, stepping or climbing, and face it again for the next rep.",
+  "cues": [
+   "Touch the chest and hips to the floor at the bottom.",
+   "Choose the way over the box that keeps you moving.",
+   "Breathe out as you push up from the floor."
+  ],
+  "confidence": "medium",
+  "notes": ""
+ },
+ "burpee-box-jump": {
+  "kind": "cardio",
+  "patterns": [
+   "jump",
+   "push_horizontal"
+  ],
+  "targets": {
+   "primary": [
+    "chest",
+    "quads",
+    "shoulders"
+   ],
+   "secondary": [
+    "triceps",
+    "glutes",
+    "core"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "conditioning"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    5,
+    12
+   ]
+  },
+  "rep_s": 5,
+  "setup_s": 20,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "box",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "burpee",
+   "burpee-to-target"
+  ],
+  "related": [
+   "burpee",
+   "box-jump",
+   "burpee-box-jump-over"
+  ],
+  "intensity": 3,
+  "impact": "high",
+  "skill": 2,
+  "description": "Stand facing a box. Drop to the floor with the chest touching it, jump the feet back in and stand. Jump with both feet onto the box, stand tall, then step down to start the next rep.",
+  "cues": [
+   "Land on the box with both feet and soft knees.",
+   "Stand up fully on the box.",
+   "Step down to save the legs."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "burpee-box-jump-over": {
+  "kind": "cardio",
+  "patterns": [
+   "jump",
+   "push_horizontal"
+  ],
+  "targets": {
+   "primary": [
+    "chest",
+    "quads",
+    "shoulders"
+   ],
+   "secondary": [
+    "triceps",
+    "glutes",
+    "core"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "conditioning"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    5,
+    15
+   ]
+  },
+  "rep_s": 5,
+  "setup_s": 20,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "box",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "burpee-over-line",
+   "burpee"
+  ],
+  "related": [
+   "burpee-box-jump",
+   "lateral-burpee-box-jump-over",
+   "box-jump-over"
+  ],
+  "intensity": 3,
+  "impact": "high",
+  "skill": 2,
+  "description": "Stand facing a box. Drop down so the chest touches the floor, then come back to the feet. Jump onto or over the box with both feet, land on the far side and turn to face the box for the next rep.",
+  "cues": [
+   "Keep the box close so the jump starts right away.",
+   "Take off and land with both feet.",
+   "Find a pace you can hold for every rep."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "burpee-box-step-over": {
+  "kind": "cardio",
+  "patterns": [
+   "push_horizontal",
+   "lunge"
+  ],
+  "targets": {
+   "primary": [
+    "chest",
+    "quads",
+    "shoulders"
+   ],
+   "secondary": [
+    "triceps",
+    "glutes",
+    "core"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "conditioning"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    5,
+    12
+   ]
+  },
+  "rep_s": 5,
+  "setup_s": 20,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "box",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "burpee",
+   "burpee-over-line"
+  ],
+  "related": [
+   "burpee-box-jump-over",
+   "box-step-over"
+  ],
+  "intensity": 3,
+  "impact": "low",
+  "skill": 1,
+  "description": "Stand facing a box. Drop down so the chest touches the floor, then come back to the feet. Step up onto the box, stand, and step down on the far side, then turn to face the box again.",
+  "cues": [
+   "Push the floor away to get up quickly.",
+   "Put the whole foot on the box when you step up.",
+   "Change the stepping leg each rep."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "copenhagen-plank": {
+  "kind": "strength",
+  "patterns": [
+   "core_brace"
+  ],
+  "targets": {
+   "primary": [
+    "inner_thighs",
+    "obliques"
+   ],
+   "secondary": [
+    "core",
+    "shoulders"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "side_plank",
+  "end_position": "side_plank",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "reps",
+   "hold"
+  ],
+  "default_mode": "hold",
+  "typical": {
+   "hold_s": [
+    15,
+    30
+   ],
+   "reps": [
+    6,
+    10
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 20,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "bench",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "chair",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "box",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "side-plank",
+   "kneeling-side-plank"
+  ],
+  "related": [
+   "side-plank"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Lie on one side with the forearm on the floor and the top leg resting on a bench at the knee or ankle, the bottom leg under it. Lift the hips so the body is straight from head to feet, held up by the top leg on the bench. Hold, or lower and lift the hips for reps, then change sides.",
+  "cues": [
+   "Squeeze the top leg down into the bench.",
+   "Keep the body in one straight line.",
+   "Rest the knee on the bench to make it easier."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "depth-drop-to-box-jump": {
+  "kind": "power",
+  "patterns": [
+   "jump"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "glutes",
+    "calves"
+   ],
+   "secondary": [
+    "hamstrings",
+    "ankles"
+   ]
+  },
+  "fits": [
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    3,
+    6
+   ]
+  },
+  "rep_s": 4,
+  "setup_s": 30,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "box",
+     "count": 2
+    }
+   ]
+  ],
+  "substitutes": [
+   "jump-squat",
+   "box-jump"
+  ],
+  "related": [
+   "box-jump",
+   "double-depth-drop-to-box-jump"
+  ],
+  "intensity": 2,
+  "impact": "high",
+  "skill": 3,
+  "description": "Stand on a low box with a second box a short distance in front. Step off and land on both feet, then jump straight up onto the second box with as little time on the floor as possible. Stand up tall and step down.",
+  "cues": [
+   "Step off the box; do not jump down.",
+   "Spend as little time on the floor as you can.",
+   "Land softly on the second box."
+  ],
+  "confidence": "medium",
+  "notes": ""
+ },
+ "double-depth-drop-to-box-jump": {
+  "kind": "power",
+  "patterns": [
+   "jump"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "glutes",
+    "calves"
+   ],
+   "secondary": [
+    "hamstrings",
+    "ankles"
+   ]
+  },
+  "fits": [
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    3,
+    5
+   ]
+  },
+  "rep_s": 6,
+  "setup_s": 30,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "box",
+     "count": 2
+    }
+   ]
+  ],
+  "substitutes": [
+   "jump-squat",
+   "depth-drop-to-box-jump",
+   "box-jump"
+  ],
+  "related": [
+   "box-jump"
+  ],
+  "intensity": 2,
+  "impact": "high",
+  "skill": 3,
+  "description": "Stand on a low box. Step off and land on both feet, rebound into a quick small jump forward, then on that landing jump straight up onto a second box. Stand up tall on the box and step down.",
+  "cues": [
+   "Keep each floor contact short and springy.",
+   "Land with the knees over the toes.",
+   "Stop the set when the rebounds get slow."
+  ],
+  "confidence": "low",
+  "notes": "Unclear how the two drops are done; read as a drop, one rebound jump, then a box jump."
+ },
+ "front-foot-elevated-reverse-lunge": {
+  "kind": "strength",
+  "patterns": [
+   "lunge"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "hamstrings",
+    "hip_flexors"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "either",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    12
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 10,
+  "load": "bodyweight",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "step",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "plate",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "reverse-lunge",
+   "lunge"
+  ],
+  "related": [
+   "front-foot-elevated-split-squat",
+   "reverse-lunge",
+   "weighted-reverse-lunge-deficit"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Stand with both feet on a low step or plate. Step one foot back off it to the floor and lower until the back knee is close to the floor and the front thigh is about level. Push through the front foot to bring the back foot up onto the step again.",
+  "cues": [
+   "Take a long step back.",
+   "Keep the chest up and the front heel down.",
+   "Push through the front foot to come up."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "front-foot-elevated-split-squat": {
+  "kind": "strength",
+  "patterns": [
+   "lunge"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "hamstrings",
+    "hip_flexors"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    12
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 10,
+  "load": "bodyweight",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "step",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "plate",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "atg-split-squat",
+   "reverse-lunge"
+  ],
+  "related": [
+   "dumbbell-front-foot-elevated-split-squat",
+   "kettlebell-goblet-front-foot-elevated-split-squat"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Place the front foot on a low step or plate and the back foot a long step behind on the ball of the foot. Lower straight down until the back knee is close to the floor. Press through the front foot to stand up, keeping the feet in place.",
+  "cues": [
+   "The raised front foot lets you go deeper; use it.",
+   "Keep the front heel down.",
+   "Keep the trunk tall."
+  ],
+  "confidence": "high",
+  "notes": "Close to atg-split-squats-elevated-lower-height, which adds a deliberate knee travel past the toes."
+ },
+ "lateral-box-step-over": {
+  "kind": "strength",
+  "patterns": [
+   "lunge"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "outer_thighs",
+    "calves"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "conditioning"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "alternating",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    6,
+    12
+   ]
+  },
+  "rep_s": 2.5,
+  "setup_s": 20,
+  "load": "bodyweight",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "box",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "side-lunge"
+  ],
+  "related": [
+   "box-step-over",
+   "goblet-lateral-box-step-up"
+  ],
+  "intensity": 2,
+  "impact": "low",
+  "skill": 1,
+  "description": "Stand side-on to a box. Step the near foot onto the box, stand up on it and bring the other foot up. Step down on the far side, so you now stand on the other side of the box, and go back the other way.",
+  "cues": [
+   "Lead with the foot closest to the box.",
+   "Stand fully up on top.",
+   "Step down softly on the far side."
+  ],
+  "confidence": "medium",
+  "notes": ""
+ },
+ "lateral-burpee-box-jump-over": {
+  "kind": "cardio",
+  "patterns": [
+   "jump",
+   "push_horizontal"
+  ],
+  "targets": {
+   "primary": [
+    "chest",
+    "quads",
+    "shoulders"
+   ],
+   "secondary": [
+    "triceps",
+    "glutes",
+    "core"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "conditioning"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    5,
+    12
+   ]
+  },
+  "rep_s": 5,
+  "setup_s": 20,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "box",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "burpee-over-line",
+   "burpee"
+  ],
+  "related": [
+   "burpee-box-jump-over",
+   "lateral-burpee-over-bar"
+  ],
+  "intensity": 3,
+  "impact": "high",
+  "skill": 2,
+  "description": "Stand side-on to a box. Drop down so the chest touches the floor, then come back to the feet. Jump sideways onto or over the box with both feet, land on the far side, and do the next burpee there.",
+  "cues": [
+   "Stay side-on to the box the whole time.",
+   "Jump off both feet together.",
+   "Land softly before the next burpee."
+  ],
+  "confidence": "medium",
+  "notes": ""
+ },
+ "no-jump-burpee-box-step-up": {
+  "kind": "cardio",
+  "patterns": [
+   "push_horizontal",
+   "lunge"
+  ],
+  "targets": {
+   "primary": [
+    "chest",
+    "quads",
+    "shoulders"
+   ],
+   "secondary": [
+    "triceps",
+    "glutes",
+    "core"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "conditioning"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    5,
+    10
+   ]
+  },
+  "rep_s": 6,
+  "setup_s": 20,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "box",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "burpee-no-jump"
+  ],
+  "related": [
+   "burpee-no-jump",
+   "box-step-up",
+   "burpee-box-step-over"
+  ],
+  "intensity": 2,
+  "impact": "low",
+  "skill": 1,
+  "description": "Stand facing a box. Bend down, step or jump the feet back to a plank, lower the chest to the floor and come back to standing without a jump. Step up onto the box, stand tall, then step back down.",
+  "cues": [
+   "Lower the chest to the floor with control.",
+   "Stand up without a jump at the end of the burpee.",
+   "Step up with the whole foot on the box."
+  ],
+  "confidence": "medium",
+  "notes": "Read as a burpee without the final jump followed by one step up onto the box."
+ },
+ "peterson-step-ups-flat-foot-4-inch-height": {
+  "kind": "strength",
+  "patterns": [
+   "lunge"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "knees"
+   ],
+   "secondary": [
+    "glutes",
+    "ankles"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    10,
+    20
+   ]
+  },
+  "rep_s": 2,
+  "setup_s": 10,
+  "load": "bodyweight",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "step",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "atg-split-squat",
+   "reverse-lunge"
+  ],
+  "related": [
+   "barbell-peterson-step-up",
+   "peterson-step-ups-6-inch-height-tippy-toes-to-flat-footed-no-assistance",
+   "plate-step-down"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Stand on one foot on a low step, 10 to 15 cm high, with the foot flat and the arms a little out to the sides. Bend the standing knee forward over the toes and lower the hips until the toes of the free foot touch the floor beside the step. Straighten the standing leg to come back up.",
+  "cues": [
+   "Keep the standing heel flat on the step.",
+   "Move the knee forward over the toes as you go down.",
+   "Tap the floor lightly; do not put weight on it."
+  ],
+  "confidence": "high",
+  "notes": "Merges the 4 inch (10 cm) and 6 inch (15 cm) step versions."
+ },
+ "peterson-step-ups-6-inch-height-tippy-toes-to-flat-footed-no-assistance": {
+  "kind": "strength",
+  "patterns": [
+   "lunge"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "knees"
+   ],
+   "secondary": [
+    "calves",
+    "ankles"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    10,
+    20
+   ]
+  },
+  "rep_s": 2,
+  "setup_s": 10,
+  "load": "bodyweight",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "step",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "atg-split-squats-box-or-chair-elevated",
+   "peterson-step-ups-6-inch-height-tippy-toes-to-flat-foot-wall-assistance"
+  ],
+  "related": [
+   "peterson-step-ups-flat-foot-4-inch-height"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 2,
+  "description": "Stand on one foot on a low step with the arms a little out to the sides. Bend the standing knee far forward so its heel rises and the straight free leg reaches forward and down to touch the floor with its toes. Drive back up to a straight leg with the standing foot flat.",
+  "cues": [
+   "Let the standing heel rise as the knee goes far forward.",
+   "Lower the heel again as you straighten up.",
+   "Keep the chest up and the hips level."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "peterson-step-ups-6-inch-height-tippy-toes-to-flat-foot-wall-assistance": {
+  "kind": "strength",
+  "patterns": [
+   "lunge"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "knees"
+   ],
+   "secondary": [
+    "calves",
+    "ankles"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    10,
+    15
+   ]
+  },
+  "rep_s": 2,
+  "setup_s": 10,
+  "load": "bodyweight",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "step",
+     "count": 1
+    },
+    {
+     "item": "wall",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "atg-split-squat",
+   "peterson-step-ups-flat-foot-4-inch-height"
+  ],
+  "related": [
+   "peterson-step-ups-flat-foot-4-inch-height"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Stand on one foot on a low step, with a hand on a wall beside you for balance. Bend the standing knee far forward over the toes so its heel lifts, while the straight free leg reaches forward and down until its toes touch the floor. Push back up, lowering the heel flat and lifting the free foot.",
+  "cues": [
+   "Use the wall for balance, not to pull yourself up.",
+   "Let the knee travel well past the toes.",
+   "Bring the heel back down at the top."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "box-push-up": {
+  "kind": "strength",
+  "patterns": [
+   "push_horizontal"
+  ],
+  "targets": {
+   "primary": [
+    "chest",
+    "triceps"
+   ],
+   "secondary": [
+    "shoulders",
+    "core"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "plank",
+  "end_position": "plank",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    15
+   ]
+  },
+  "rep_s": 2.5,
+  "setup_s": 20,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "box",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "bench",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "chair",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "push-up"
+  ],
+  "related": [
+   "push-up"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Put the hands on the edge of a box or bench a little wider than the shoulders and walk the feet back until the body is straight. Bend the elbows to lower the chest to the edge. Push back up until the arms are straight.",
+  "cues": [
+   "Keep the body straight from head to heels.",
+   "Bring the chest, not the hips, to the box.",
+   "A higher box makes it easier."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "rear-foot-elevated-single-leg-deadlift": {
+  "kind": "strength",
+  "patterns": [
+   "hinge"
+  ],
+  "targets": {
+   "primary": [
+    "hamstrings",
+    "glutes"
+   ],
+   "secondary": [
+    "lower_back",
+    "core"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    12
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 20,
+  "load": "bodyweight",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "bench",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "chair",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "box",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "single-leg-romanian-deadlift",
+   "staggered-rdl"
+  ],
+  "related": [
+   "single-leg-rdl-box-variation"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Stand on one leg in front of a bench with the top of the other foot resting on it behind you. Push the hips back and tip the chest forward with a flat back, reaching the hands toward the floor beside the standing foot. Drive the hips forward to stand tall again.",
+  "cues": [
+   "Hinge at the hips; the standing knee bends only a little.",
+   "Keep the back flat and the hips square.",
+   "Feel the stretch in the back of the standing leg."
+  ],
+  "confidence": "medium",
+  "notes": "Read as the bodyweight form of single-leg-rdl-box-variation."
+ },
+ "seated-box-jump": {
+  "kind": "power",
+  "patterns": [
+   "jump"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "calves",
+    "hamstrings"
+   ]
+  },
+  "fits": [
+   "strength_sets"
+  ],
+  "position": "on_bench",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    3,
+    6
+   ]
+  },
+  "rep_s": 5,
+  "setup_s": 30,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "box",
+     "count": 2
+    }
+   ],
+   [
+    {
+     "item": "bench",
+     "count": 1
+    },
+    {
+     "item": "box",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "seated-vertical-jump",
+   "box-jump"
+  ],
+  "related": [
+   "box-jump",
+   "seated-vertical-jump"
+  ],
+  "intensity": 2,
+  "impact": "high",
+  "skill": 2,
+  "description": "Sit on a low box or bench facing a second box. Without rocking, drive the feet into the floor and jump from the seated position onto the second box. Land softly in a quarter squat, stand tall, then step down and sit again.",
+  "cues": [
+   "Start from a still seat; do not swing the body.",
+   "Throw the arms up as you jump.",
+   "Land softly with the knees over the toes."
+  ],
+  "confidence": "medium",
+  "notes": ""
+ },
+ "seated-vertical-jump": {
+  "kind": "power",
+  "patterns": [
+   "jump"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "calves",
+    "hamstrings"
+   ]
+  },
+  "fits": [
+   "strength_sets"
+  ],
+  "position": "on_bench",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    3,
+    6
+   ]
+  },
+  "rep_s": 5,
+  "setup_s": 20,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "box",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "bench",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "chair",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "jump-squat"
+  ],
+  "related": [
+   "jump-squat"
+  ],
+  "intensity": 2,
+  "impact": "high",
+  "skill": 2,
+  "description": "Sit on a box or bench with the feet flat on the floor. Without rocking, push hard through the feet and jump straight up as high as you can. Land softly on the floor, then sit back down for the next rep.",
+  "cues": [
+   "Pause on the seat before every jump.",
+   "Swing the arms up hard.",
+   "Land quietly with bent knees."
+  ],
+  "confidence": "medium",
+  "notes": ""
+ },
+ "shoulder-tap-feet-on-box": {
+  "kind": "strength",
+  "patterns": [
+   "core_brace"
+  ],
+  "targets": {
+   "primary": [
+    "core",
+    "shoulders"
+   ],
+   "secondary": [
+    "obliques",
+    "triceps",
+    "chest"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit"
+  ],
+  "position": "plank",
+  "end_position": "plank",
+  "side_mode": "alternating",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    15
+   ]
+  },
+  "rep_s": 1.5,
+  "setup_s": 20,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "box",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "bench",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "chair",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "plank-shoulder-tap"
+  ],
+  "related": [
+   "plank-shoulder-tap"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Get into a high plank with the hands under the shoulders and the feet raised on a box. Lift one hand to tap the opposite shoulder, put it back down, then tap with the other hand. Keep the hips still the whole time.",
+  "cues": [
+   "Do not let the hips sway as a hand lifts.",
+   "Squeeze the glutes and brace the stomach.",
+   "Widen the feet to make it steadier."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "single-leg-bench-hip-thrust": {
+  "kind": "strength",
+  "patterns": [
+   "bridge"
+  ],
+  "targets": {
+   "primary": [
+    "glutes",
+    "hamstrings"
+   ],
+   "secondary": [
+    "core"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "supine",
+  "end_position": "supine",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    15
+   ]
+  },
+  "rep_s": 3.5,
+  "setup_s": 20,
+  "load": "bodyweight",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "bench",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "box",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "chair",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "couch",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "single-leg-glute-bridge",
+   "glute-bridge"
+  ],
+  "related": [],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Lie on your back on the floor with one heel resting on the edge of a bench and the other knee pulled up toward the chest. Drive through the heel to lift the hips until the body is straight from the shoulders to the knee, squeeze the glute at the top, then lower slowly.",
+  "cues": [
+   "Push down through the heel on the bench.",
+   "Lift both hips evenly.",
+   "Stop at a straight line; do not arch the back."
+  ],
+  "confidence": "high",
+  "notes": "Despite the name this is a foot-elevated single-leg glute bridge; the shoulders stay on the floor."
+ },
+ "single-leg-box-squat": {
+  "kind": "strength",
+  "patterns": [
+   "lunge"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "hamstrings",
+    "core"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    5,
+    10
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 20,
+  "load": "bodyweight",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "box",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "bench",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "chair",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "reverse-lunge",
+   "lunge"
+  ],
+  "related": [
+   "goblet-single-leg-box-squat",
+   "pistol"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Stand on one leg in front of a box with the other leg held out in front. Push the hips back and bend the standing knee to sit down lightly on the box. Stand back up on the same leg without the other foot touching the floor.",
+  "cues": [
+   "Reach the arms forward to balance.",
+   "Touch the box lightly; do not fall onto it.",
+   "Keep the standing knee in line with the toes."
+  ],
+  "confidence": "medium",
+  "notes": ""
+ },
+ "single-leg-box-step-up": {
+  "kind": "strength",
+  "patterns": [
+   "lunge"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "hamstrings",
+    "calves"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    6,
+    12
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 20,
+  "load": "bodyweight",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "box",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "reverse-lunge",
+   "lunge"
+  ],
+  "related": [
+   "box-step-up"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Stand facing a box with one foot flat on top. Push only through that foot to stand up on the box, with no push from the foot on the floor. Lower the free foot back to the floor slowly and repeat all reps on the same leg before you switch.",
+  "cues": [
+   "Keep the back foot relaxed so it does not help.",
+   "Lower slowly on the way down.",
+   "Stand fully tall at the top."
+  ],
+  "confidence": "medium",
+  "notes": "May be the same as box-step-up done one side at a time."
+ },
+ "single-leg-hip-thrust": {
+  "kind": "strength",
+  "patterns": [
+   "bridge"
+  ],
+  "targets": {
+   "primary": [
+    "glutes",
+    "hamstrings"
+   ],
+   "secondary": [
+    "core"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "on_bench",
+  "end_position": "on_bench",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "reps",
+   "hold"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    15
+   ],
+   "hold_s": [
+    10,
+    30
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 20,
+  "load": "bodyweight",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "bench",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "couch",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "box",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "single-leg-glute-bridge",
+   "glute-bridge"
+  ],
+  "related": [
+   "b-stance-hip-thrust"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Sit on the floor with the upper back against the edge of a bench and one foot flat on the floor, the other leg lifted. Drive through the planted foot to lift the hips until the body is level from the shoulders to the knee. Lower the hips toward the floor and repeat, then change legs.",
+  "cues": [
+   "Push through the heel of the planted foot.",
+   "Keep the chin tucked and the ribs down.",
+   "Squeeze the glute hard at the top."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "single-leg-plyo-step-up": {
+  "kind": "power",
+  "patterns": [
+   "jump",
+   "lunge"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "glutes",
+    "calves"
+   ],
+   "secondary": [
+    "hamstrings",
+    "core"
+   ]
+  },
+  "fits": [
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    5,
+    10
+   ]
+  },
+  "rep_s": 2,
+  "setup_s": 20,
+  "load": "bodyweight",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "box",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "jumping-lunge",
+   "box-step-up"
+  ],
+  "related": [
+   "box-step-up",
+   "single-leg-box-step-up"
+  ],
+  "intensity": 2,
+  "impact": "high",
+  "skill": 2,
+  "description": "Stand facing a box with one foot flat on top. Drive hard through that foot to jump up off the box, swinging the arms. Land with the same foot back on the box and the other foot on the floor, and go straight into the next rep.",
+  "cues": [
+   "Push through the foot on the box, not the one on the floor.",
+   "Drive the arms and the free knee up.",
+   "Land softly and keep the knee over the toes."
+  ],
+  "confidence": "medium",
+  "notes": ""
+ },
+ "step-in-box-jump": {
+  "kind": "power",
+  "patterns": [
+   "jump"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "glutes",
+    "calves"
+   ],
+   "secondary": [
+    "hamstrings",
+    "core"
+   ]
+  },
+  "fits": [
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    3,
+    6
+   ]
+  },
+  "rep_s": 4,
+  "setup_s": 20,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "box",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "broad-jump",
+   "box-jump"
+  ],
+  "related": [
+   "box-jump"
+  ],
+  "intensity": 2,
+  "impact": "high",
+  "skill": 2,
+  "description": "Stand a step behind your usual box jump spot. Take one quick step forward, bring the feet together and jump at once with both feet onto the box. Land softly, stand tall, then step down.",
+  "cues": [
+   "Make the step short and fast.",
+   "Bring both feet together just before take-off.",
+   "Land on the box with soft knees."
+  ],
+  "confidence": "medium",
+  "notes": "Read as a box jump with one approach step for more height."
+ }
+}

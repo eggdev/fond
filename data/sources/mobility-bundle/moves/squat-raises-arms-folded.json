@@ -1,0 +1,38 @@
+{
+  "id": "squat-raises-arms-folded",
+  "name": "Squat Raises Arms Folded",
+  "kind": "mobility",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+    "hamstrings",
+    "calves",
+    "ankles",
+    "hips",
+    "lower_back"
+  ],
+  "unilateral": false,
+  "description": "Squat all the way down with the arms folded and resting over the knees. Lift the hips until the legs are straight and hang forward with the folded arms below the head. Bend the knees and sink back down.",
+  "cues": [
+    "Push the knees out as you sink.",
+    "Go as deep as you can at the bottom.",
+    "Straighten the legs fully at the top."
+  ],
+  "mode": "reps",
+  "rep_s": 5.6,
+  "equipment": [],
+  "videos": [
+    "0e7db54f613449858f214f280c5adad2"
+  ],
+  "animation": {
+    "status": "approximate",
+    "motion": "own",
+    "limits": "The torso is straight; in the clip the back rounds in the squat and in the fold."
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "Filmed from the front, about 5.6 s per rep with a short pause at each end. Like squat-raises, but the hands never touch the mat."
+}

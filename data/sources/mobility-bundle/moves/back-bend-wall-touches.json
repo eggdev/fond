@@ -1,0 +1,23 @@
+{
+  "id": "back-bend-wall-touches",
+  "name": "Back Bend Wall Touches",
+  "kind": "mobility",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": ["spine", "upper_back", "chest", "shoulders", "hip_flexors"],
+  "unilateral": false,
+  "description": "Stand a step or two in front of a wall with your back to it. Raise both arms overhead and arch backward, pushing the hips forward and softening the knees, until the hands touch the wall behind you. Press away from the wall and return to standing tall.",
+  "cues": ["Look back toward the wall as you arch.", "Push the hips forward to keep your balance.", "Stand farther from the wall to bend deeper."],
+  "mode": "reps",
+  "rep_s": 4.4,
+  "equipment": ["wall"],
+  "videos": ["f19cf27429e244ac8dc7459ea0a33c1f"],
+  "animation": {
+    "status": "approximate",
+    "motion": "own",
+    "limits": "The torso is one straight bone, so the backward arch is drawn as the whole torso leaning back from the hips; the person curves the upper and lower back. The wall is not drawn."
+  },
+  "same_as": {"library_id": null, "mobility_id": null},
+  "confidence": "medium",
+  "notes": "Filmed from the front at an angle. About 4.4 s per rep with a short pause at the wall, done for 60 s. The figure leans back about 45 degrees with the arms reaching past the head; the coach's hands touch the wall around head to shoulder height."
+}

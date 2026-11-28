@@ -1,0 +1,40 @@
+{
+  "id": "deep-squat-shifts",
+  "name": "Deep Squat Shifts",
+  "kind": "mobility",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+    "ankles",
+    "hips",
+    "calves",
+    "knees",
+    "feet"
+  ],
+  "unilateral": false,
+  "description": "Sit in a deep squat with the heels down and the palms pressed together in front of the chest. Ease the hips toward one foot so the other knee dips forward and in and its heel lifts a little. Pass back through the middle and ease over to the other side.",
+  "cues": [
+    "Keep the movement small and gentle.",
+    "Stay low the whole time.",
+    "Let the ankles and heels open up gradually."
+  ],
+  "mode": "flow",
+  "rep_s": 4.5,
+  "equipment": [],
+  "videos": [
+    "d6451dee20ce4cde9d127250eb3c43d4",
+    "2d27956b0500467e8f7d988579d81eb0",
+    "293a6d2dc65a4b478047b2ddd4c4c65a"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "own",
+    "limits": ""
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "Filmed from the front. In the most used clip (d6451dee...) and in 2d27956b... the shifts are small and the knee only dips; in 293a6d2d... the knee goes almost to the mat, closer to the knee tap moves. The motion follows the small shift. About 4 to 5 s for both sides."
+}

@@ -1,0 +1,19 @@
+{
+  "id": "downward-dog-with-calf-march",
+  "name": "Downward Dog with Calf March",
+  "kind": "mobility",
+  "position": "downward_dog",
+  "end_position": "downward_dog",
+  "targets": ["calves", "hamstrings", "ankles", "shoulders"],
+  "unilateral": false,
+  "description": "In downward dog, bend one knee and lift its heel while the other leg lengthens and its heel sinks toward the floor. Keep swapping legs in a march on the spot, hands and feet staying in place.",
+  "cues": ["Keep the hips lifted while marching.", "Press the straight leg's heel down each time.", "Keep the back long."],
+  "mode": "reps",
+  "rep_s": 2.6,
+  "equipment": [],
+  "videos": ["abbb8c838507422ba960f93535049aa6"],
+  "animation": {"status": "done", "motion": "mobility", "limits": "The coach's back rounds a little; the figure keeps a straight torso."},
+  "same_as": {"library_id": null, "mobility_id": "downward-walk-outs"},
+  "confidence": "high",
+  "notes": "Filmed from the side, done for one minute. The same heel-pedalling movement as downward-walk-outs, at about 1.3 s per side."
+}

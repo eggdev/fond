@@ -1,0 +1,19 @@
+{
+  "id": "downward-dog-walk-outs",
+  "name": "Downward Dog Walk Outs",
+  "kind": "mobility",
+  "position": "downward_dog",
+  "end_position": "downward_dog",
+  "targets": ["calves", "hamstrings", "ankles", "shoulders"],
+  "unilateral": false,
+  "description": "From downward dog with the hands and the balls of the feet planted, bend one knee and raise that heel while the other heel drops toward the floor on a straight leg. Swap legs again and again, like pedalling in place.",
+  "cues": ["Hips stay high while the legs swap.", "Let each straight leg's heel reach down."],
+  "mode": "reps",
+  "rep_s": 2.6,
+  "equipment": [],
+  "videos": ["723b23aef66b4332a468b8b87a5c6a5e"],
+  "animation": {"status": "done", "motion": "mobility", "limits": "The coach's back rounds a little; the figure keeps a straight torso."},
+  "same_as": {"library_id": null, "mobility_id": "downward-walk-outs"},
+  "confidence": "high",
+  "notes": "Same clip as the second clip of downward-walk-outs, filmed from the side; done for one minute. The coach pedals a little faster here, about 2.6 s for both sides."
+}

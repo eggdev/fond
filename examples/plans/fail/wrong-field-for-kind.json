@@ -1,0 +1,39 @@
+{
+ "title": "Fails: a field that the block kind does not have",
+ "request": {"minutes": 45, "focus": [], "style": "heavy-ish strength sets, then a short hard finisher", "notes": "Squat, then a press and pull superset, then a hinge. The finisher is an 8 minute AMRAP with the kettlebell and the box."},
+ "blocks": [
+  {"kind": "warm_up", "title": "Warm up", "rounds": 2,
+   "items": [
+    {"exercise_id": "jumping-jack", "mode": "work_time", "work_s": 30},
+    {"exercise_id": "squat", "mode": "reps", "reps": 10},
+    {"exercise_id": "inchworm", "mode": "reps", "reps": 4},
+    {"exercise_id": "glute-bridge", "mode": "reps", "reps": 12}
+   ]},
+  {"kind": "strength_sets", "title": "Goblet squat", "sets": 4, "rest_s": 120, "rounds": 4,
+   "items": [
+    {"exercise_id": "goblet-squat", "mode": "reps", "reps": 10, "load_note": "the 35 lb kettlebell", "equipment_option": 1}
+   ]},
+  {"kind": "strength_sets", "title": "Bench press and pull up superset", "sets": 5, "rest_s": 120,
+   "items": [
+    {"exercise_id": "dumbbell-bench-press", "mode": "reps", "reps": 10, "load_note": "two 25 lb dumbbells"},
+    {"exercise_id": "pull-up", "mode": "reps", "reps": 5}
+   ]},
+  {"kind": "strength_sets", "title": "Romanian deadlift", "sets": 4, "rest_s": 120,
+   "items": [
+    {"exercise_id": "dumbbell-romanian-deadlift", "mode": "reps", "reps": 10, "load_note": "two 25 lb dumbbells"}
+   ]},
+  {"kind": "conditioning", "title": "Finisher", "format": "amrap", "duration_s": 480,
+   "items": [
+    {"exercise_id": "kettlebell-swing", "mode": "reps", "reps": 15, "load_note": "the 35 lb kettlebell"},
+    {"exercise_id": "box-step-up", "mode": "reps", "reps": 6},
+    {"exercise_id": "push-up", "mode": "reps", "reps": 8}
+   ]},
+  {"kind": "cool_down", "title": "Cool down",
+   "items": [
+    {"exercise_id": "childs-pose", "mode": "hold", "hold_s": 45},
+    {"exercise_id": "pigeon-pose", "mode": "hold", "hold_s": 45},
+    {"exercise_id": "knees-to-chest-pose", "mode": "hold", "hold_s": 40},
+    {"exercise_id": "corpse-pose", "mode": "hold", "hold_s": 60}
+   ]}
+ ]
+}

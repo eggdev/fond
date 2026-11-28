@@ -1,0 +1,37 @@
+{
+  "id": "pigeon-pose-transitions",
+  "name": "Pigeon Pose Transitions",
+  "kind": "mobility",
+  "position": "seated",
+  "end_position": "seated",
+  "targets": [
+    "hips",
+    "glutes",
+    "hip_flexors",
+    "outer_thighs"
+  ],
+  "unilateral": false,
+  "description": "From sitting with the knees bent, drop the legs to one side and slide the back leg straight behind into an upright pigeon. Pause, then come back through sitting and settle into pigeon on the other leg.",
+  "cues": [
+    "Use the hands on the mat to guide the hips.",
+    "Sink into each side for a breath.",
+    "Keep the back leg straight behind."
+  ],
+  "mode": "flow",
+  "rep_s": 9.4,
+  "equipment": [],
+  "videos": [
+    "92d5f4dffeef458e860a9dea92eb9dfb"
+  ],
+  "animation": {
+    "status": "approximate",
+    "motion": "own",
+    "limits": "In the clip the person turns the whole body toward each front leg; the figure stays facing forward and passes through 90/90."
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "Filmed from the front, about 4.7 s per side. Done as a 1-minute flow."
+}

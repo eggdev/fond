@@ -1,0 +1,37 @@
+{
+  "id": "standing-side-bends",
+  "name": "Standing Side Bends",
+  "kind": "mobility",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+    "obliques",
+    "spine",
+    "shoulders",
+    "upper_back"
+  ],
+  "unilateral": false,
+  "description": "Stand with the feet about hip-width apart and the fingers laced together above the head. Lean the upper body straight over to one side, come back up tall through the middle, then lean to the other side.",
+  "cues": [
+    "Bend only sideways, without turning or leaning forward.",
+    "Keep the hips stacked over the feet.",
+    "Reach long through the arms as you bend."
+  ],
+  "mode": "reps",
+  "rep_s": 7.2,
+  "equipment": [],
+  "videos": [
+    "1cc7a66c9e8b42c4b3d96d6735718401"
+  ],
+  "animation": {
+    "status": "approximate",
+    "motion": "own",
+    "limits": "The torso is one straight bone, so the side bend is shown as a tilt from the hips; the person curves the spine sideways."
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "high",
+  "notes": "Filmed from the front. About 7 s for one bend to each side, with a short pause at each side. wide-stance-side-bends-hands-on-head is a similar bend with wider feet and the hands on the head."
+}

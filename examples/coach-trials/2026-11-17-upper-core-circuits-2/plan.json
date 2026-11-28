@@ -1,0 +1,38 @@
+{
+ "title": "Upper body and core circuits, 35 minutes",
+ "request": {"minutes": 35, "focus": ["upper", "core"], "style": "two circuits, upper body and core, moderate, no jumping",
+             "notes": "Defaults used: skill at most 2; no bike. No jumping: impact none everywhere. Loads in effort words: the profile records no weights. Circuit A: row, press, curl, floor press, trunk. Circuit B: one-arm row, triceps, rear delts, side plank. Three pulls, two presses and a triceps move. A 90 s rest between the circuits."},
+ "blocks": [
+  {"kind": "warm_up", "title": "Warm up: shoulders and trunk", "rounds": 2,
+   "items": [
+    {"exercise_id": "arm-circles-forward", "mode": "reps", "reps": 20},
+    {"exercise_id": "banded-pull-apart", "mode": "reps", "reps": 12, "load_note": "a light band"},
+    {"exercise_id": "inchworm", "mode": "reps", "reps": 5},
+    {"exercise_id": "cat-cow", "mode": "work_time", "work_s": 30},
+    {"exercise_id": "bird-dog", "mode": "reps", "reps": 5}
+   ]},
+  {"kind": "circuit", "title": "Circuit A: row, press, curl, floor press, trunk", "rounds": 3, "rest_between_items_s": 15, "rest_between_rounds_s": 60, "rest_after_s": 90,
+   "items": [
+    {"exercise_id": "dumbbell-bent-over-row", "mode": "reps", "reps": 10, "load_note": "moderate to heavy pair"},
+    {"exercise_id": "dumbbell-strict-press", "mode": "reps", "reps": 10, "load_note": "light to moderate pair"},
+    {"exercise_id": "dumbbell-hammer-curl", "mode": "reps", "reps": 12, "load_note": "moderate pair"},
+    {"exercise_id": "dumbbell-floor-press", "mode": "reps", "reps": 10, "load_note": "moderate to heavy pair"},
+    {"exercise_id": "single-leg-v-up", "mode": "reps", "reps": 8}
+   ]},
+  {"kind": "circuit", "title": "Circuit B: one-arm row, triceps, rear delts, side plank", "rounds": 3, "rest_between_items_s": 15, "rest_between_rounds_s": 60,
+   "items": [
+    {"exercise_id": "single-arm-dumbbell-row", "mode": "reps", "reps": 8, "equipment_option": 1, "load_note": "one heavy dumbbell; no bench: stand in a split stance, brace the free hand on your front knee, back flat"},
+    {"exercise_id": "dumbbell-overhead-tricep-extension", "mode": "reps", "reps": 10, "load_note": "one moderate dumbbell held in both hands"},
+    {"exercise_id": "dumbbell-rear-delt-fly", "mode": "reps", "reps": 12, "load_note": "a light pair"},
+    {"exercise_id": "side-plank", "mode": "hold", "hold_s": 20}
+   ]},
+  {"kind": "cool_down", "title": "Cool down: shoulders, chest and trunk",
+   "items": [
+    {"exercise_id": "downward-facing-dog", "mode": "hold", "hold_s": 30},
+    {"exercise_id": "upward-facing-dog", "mode": "hold", "hold_s": 20},
+    {"exercise_id": "supine-full-body-stretch", "mode": "hold", "hold_s": 20},
+    {"exercise_id": "supine-spinal-twist", "mode": "hold", "hold_s": 30},
+    {"exercise_id": "corpse-pose", "mode": "hold", "hold_s": 60}
+   ]}
+ ]
+}

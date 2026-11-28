@@ -1,0 +1,25 @@
+{
+ "provider": "loom",
+ "id": "914aeffd1eb94c6b98f01eae38f9254f",
+ "share_url": "https://www.loom.com/share/914aeffd1eb94c6b98f01eae38f9254f",
+ "oembed_url": "https://www.loom.com/v1/oembed?url=https%3A%2F%2Fwww.loom.com%2Fshare%2F914aeffd1eb94c6b98f01eae38f9254f",
+ "fetched_at": "2026-11-16T15:19:13Z",
+ "status": "ok",
+ "http_status": 200,
+ "error": null,
+ "blocks_linking": 6,
+ "oembed": {
+  "type": "video",
+  "version": "1.0",
+  "html": "<iframe src=\"https://www.loom.com/embed/914aeffd1eb94c6b98f01eae38f9254f\" frameborder=\"0\" width=\"1920\" height=\"1440\" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>",
+  "height": 1440,
+  "width": 1920,
+  "provider_name": "Loom",
+  "provider_url": "https://www.loom.com",
+  "thumbnail_height": 1440,
+  "thumbnail_width": 1920,
+  "thumbnail_url": "https://cdn.loom.com/sessions/thumbnails/914aeffd1eb94c6b98f01eae38f9254f-00001.gif",
+  "duration": 22.013333,
+  "title": "Cat Cow"
+ }
+}

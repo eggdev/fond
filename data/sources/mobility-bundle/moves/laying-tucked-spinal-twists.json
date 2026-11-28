@@ -1,0 +1,37 @@
+{
+  "id": "laying-tucked-spinal-twists",
+  "name": "Lying Tucked Spinal Twists",
+  "kind": "mobility",
+  "position": "supine",
+  "end_position": "supine",
+  "targets": [
+    "spine",
+    "obliques",
+    "lower_back",
+    "hips"
+  ],
+  "unilateral": false,
+  "description": "Lie on your back with the arms out to the sides and the knees pulled in over the hips. Lower both knees together to one side, bring them back up through the middle and lower them to the other side, keeping the shoulders down.",
+  "cues": [
+    "Keep both shoulders on the mat.",
+    "Breathe out as the knees lower.",
+    "Keep the knees together."
+  ],
+  "mode": "reps",
+  "rep_s": 8.9,
+  "equipment": [],
+  "videos": [
+    "a5833fa0c7e94cbb8c4b18026ba961a6"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "mobility",
+    "limits": "The spine is straight, so the twist shows as the hips rolling; on one side the coach lets the legs straighten more than the figure does."
+  },
+  "same_as": {
+    "library_id": "windshield-wipers",
+    "mobility_id": "laying-tucked-window-wipers"
+  },
+  "confidence": "medium",
+  "notes": "Filmed from the side. The same movement as laying-tucked-window-wipers, a little slower here: about 8.9 s for both sides against 7.3 s in that motion."
+}

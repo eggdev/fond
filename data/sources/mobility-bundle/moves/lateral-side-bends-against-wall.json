@@ -1,0 +1,39 @@
+{
+  "id": "lateral-side-bends-against-wall",
+  "name": "Lateral Side Bends Against Wall",
+  "kind": "mobility",
+  "position": "seated",
+  "end_position": "seated",
+  "targets": [
+    "obliques",
+    "spine",
+    "inner_thighs",
+    "shoulders"
+  ],
+  "unilateral": false,
+  "description": "Sit tall with the back flat on a wall, legs straight and spread wide, and both hands behind the head with the elbows out. Bend the upper body sideways toward one leg as far as is comfortable, rise back to upright, then bend to the other side.",
+  "cues": [
+    "Keep the back and head sliding along the wall.",
+    "Bend sideways, not forward.",
+    "Grow tall before each bend."
+  ],
+  "mode": "reps",
+  "rep_s": 8.4,
+  "equipment": [
+    "wall"
+  ],
+  "videos": [
+    "c3474fc2ce9e49d195953a44cabfd3e2"
+  ],
+  "animation": {
+    "status": "approximate",
+    "motion": "own",
+    "limits": "The torso is one straight bone, so the side bend is a tilt from the hips; the person curves the spine sideways along the wall."
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "Filmed from the front. About 4.2 s per side with a short pause at each end, so 8.4 s for both sides; the doses say 10 reps per side, done alternating. The wall is not drawn. The library seated-side-bend is a different move (cross-legged with an overhead reach), so it is not linked. Similar to wide-stance-side-bends-hands-on-head, but seated."
+}

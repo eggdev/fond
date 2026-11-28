@@ -1,0 +1,38 @@
+{
+  "id": "deep-runners-lunge-circles",
+  "name": "Deep Runner's Lunge Circles",
+  "kind": "mobility",
+  "position": "plank",
+  "end_position": "plank",
+  "targets": [
+    "hips",
+    "hip_flexors",
+    "inner_thighs",
+    "glutes"
+  ],
+  "unilateral": true,
+  "description": "Set up in a long lunge with the front foot outside the hands and the back leg straight on the toes, then lower onto the forearms. Move the hips in slow circles, forward, up, back and down, keeping the forearms and feet in place.",
+  "cues": [
+    "Stay on straight arms if the forearms are too deep.",
+    "Keep the back leg long.",
+    "Circle in both directions."
+  ],
+  "mode": "reps",
+  "rep_s": 3.9,
+  "equipment": [],
+  "videos": [
+    "33cb359bff594c4e9c3ca787d1e8a10a",
+    "761b9b1efbbd4a138c905739e93d5586"
+  ],
+  "animation": {
+    "status": "approximate",
+    "motion": "own",
+    "limits": "The circle is drawn as four hip positions (down, left, up, right) with almost no forward travel, so the straight back leg stays straight; the change of direction is not shown."
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "Filmed from a front angle, close to the floor. About 3.9 s per circle. The library has lizard-pose (a held version on the forearms); this move adds the circles, so it is not linked."
+}

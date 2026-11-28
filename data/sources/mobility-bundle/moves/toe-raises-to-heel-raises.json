@@ -1,0 +1,38 @@
+{
+  "id": "toe-raises-to-heel-raises",
+  "name": "Toe Raises to Heel Raises",
+  "kind": "mobility",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+    "ankles",
+    "calves",
+    "shins",
+    "feet",
+    "hamstrings"
+  ],
+  "unilateral": false,
+  "description": "Fold forward and place both hands on the mat a little in front of the feet, knees softly bent. Lift the heels to rise onto the balls of the feet and lower them, then lift the toes so you rock back onto the heels and lower them. Keep switching between the two.",
+  "cues": [
+    "Let the hands take a little weight for balance.",
+    "Lift the toes as high as they will go.",
+    "Move smoothly from one raise to the next."
+  ],
+  "mode": "reps",
+  "rep_s": 4.1,
+  "equipment": [],
+  "videos": [
+    "04979960058044e9821d575476e4eeec"
+  ],
+  "animation": {
+    "status": "approximate",
+    "motion": "own",
+    "limits": "The foot is one short line with no heel, so both raises are small on screen; the back is drawn straight where the coach rounds it."
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "Filmed from the side. One heel raise plus one toe raise takes about 4 s."
+}

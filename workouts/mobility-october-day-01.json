@@ -1,0 +1,654 @@
+{
+  "title": "Day 1: Hamstring & Posterior Chain · 30 Day Mobility Resurrection Challenge",
+  "note": "Made by scripts/mobility_day_to_workout.py from 30-day-mobility-resurrection-challenge-october, 30-day-mobility-resurrection-challenge-october--day-01. Pacing continuous: every step is timed. Chosen: Warm Up: Squat Raises, Kneeling Torso Twists, Dynamic Cobras; Cool Down: Spinal Twist Hold. Left out: Warm Up: the other choices (Standing Good Morning, Alternating Gate Openers, Downward Dog Walk Outs); the day says to choose 3; Cool Down: the other choices (Deep Squat Shifts, Cobra Neck Circles); the day says to choose 1; Cool Down: a range of 1 to 2 minutes; it takes 2:00 here; round numbers of the parts with fewer than 3 rounds (the steps are there, unlabelled); the coach's notes, captions and tips (not shown in the app). Link evidence is 0: these steps do not come from the videos of data/exercises.json.",
+  "request": null,
+  "pacing": "continuous",
+  "total_s": 1200,
+  "steps": [
+    {
+      "n": 1,
+      "start_s": 0,
+      "end_s": 30,
+      "phase": "warmup",
+      "exercise_id": "squat-raises",
+      "name": "Squat Raises",
+      "kind": "mobility",
+      "mode": "flow",
+      "side": "both",
+      "reps": null,
+      "position": "standing",
+      "end_position": "standing",
+      "targets": [
+        "hamstrings",
+        "calves",
+        "ankles",
+        "hips",
+        "lower_back"
+      ],
+      "bridge": false,
+      "description": "Squat down low and put both hands flat on the mat in front of the feet. Keep the hands down and push the hips up until the legs are almost straight, then bend the knees and sink back into the squat.",
+      "link": {
+        "kind": "start",
+        "evidence": 0,
+        "videos": 0
+      }
+    },
+    {
+      "n": 2,
+      "start_s": 30,
+      "end_s": 60,
+      "phase": "warmup",
+      "exercise_id": "kneeling-torso-twists",
+      "name": "Kneeling Torso Twists",
+      "kind": "mobility",
+      "mode": "flow",
+      "side": "both",
+      "reps": null,
+      "position": "kneeling",
+      "end_position": "kneeling",
+      "targets": [
+        "spine",
+        "obliques",
+        "upper_back",
+        "hips"
+      ],
+      "bridge": false,
+      "description": "Kneel tall on both knees with the hips pushed forward and the arms loosely raised in front. Swing the chest and arms around to one side, then back through the middle to the other side, while the hips stay facing forward.",
+      "link": {
+        "kind": "position_change",
+        "evidence": 0,
+        "videos": 0
+      }
+    },
+    {
+      "n": 3,
+      "start_s": 60,
+      "end_s": 90,
+      "phase": "warmup",
+      "exercise_id": "dynamic-cobras",
+      "name": "Dynamic Cobras",
+      "kind": "mobility",
+      "mode": "flow",
+      "side": "both",
+      "reps": null,
+      "position": "prone",
+      "end_position": "prone",
+      "targets": [
+        "spine",
+        "lower_back",
+        "chest",
+        "shoulders",
+        "arms"
+      ],
+      "bridge": false,
+      "description": "Lie face down with the toes tucked and the hands planted beside the chest. Bend the elbows to bring the chest and face down close to the mat, then press up into a tall cobra with the arms almost straight while the hips stay down. Keep moving smoothly between the low and the high position.",
+      "link": {
+        "kind": "position_change",
+        "evidence": 0,
+        "videos": 0
+      }
+    },
+    {
+      "n": 4,
+      "start_s": 90,
+      "end_s": 120,
+      "phase": "warmup",
+      "exercise_id": "squat-raises",
+      "name": "Squat Raises",
+      "kind": "mobility",
+      "mode": "flow",
+      "side": "both",
+      "reps": null,
+      "position": "standing",
+      "end_position": "standing",
+      "targets": [
+        "hamstrings",
+        "calves",
+        "ankles",
+        "hips",
+        "lower_back"
+      ],
+      "bridge": false,
+      "description": "Squat down low and put both hands flat on the mat in front of the feet. Keep the hands down and push the hips up until the legs are almost straight, then bend the knees and sink back into the squat.",
+      "link": {
+        "kind": "position_change",
+        "evidence": 0,
+        "videos": 0
+      }
+    },
+    {
+      "n": 5,
+      "start_s": 120,
+      "end_s": 150,
+      "phase": "warmup",
+      "exercise_id": "kneeling-torso-twists",
+      "name": "Kneeling Torso Twists",
+      "kind": "mobility",
+      "mode": "flow",
+      "side": "both",
+      "reps": null,
+      "position": "kneeling",
+      "end_position": "kneeling",
+      "targets": [
+        "spine",
+        "obliques",
+        "upper_back",
+        "hips"
+      ],
+      "bridge": false,
+      "description": "Kneel tall on both knees with the hips pushed forward and the arms loosely raised in front. Swing the chest and arms around to one side, then back through the middle to the other side, while the hips stay facing forward.",
+      "link": {
+        "kind": "position_change",
+        "evidence": 0,
+        "videos": 0
+      }
+    },
+    {
+      "n": 6,
+      "start_s": 150,
+      "end_s": 180,
+      "phase": "warmup",
+      "exercise_id": "dynamic-cobras",
+      "name": "Dynamic Cobras",
+      "kind": "mobility",
+      "mode": "flow",
+      "side": "both",
+      "reps": null,
+      "position": "prone",
+      "end_position": "prone",
+      "targets": [
+        "spine",
+        "lower_back",
+        "chest",
+        "shoulders",
+        "arms"
+      ],
+      "bridge": false,
+      "description": "Lie face down with the toes tucked and the hands planted beside the chest. Bend the elbows to bring the chest and face down close to the mat, then press up into a tall cobra with the arms almost straight while the hips stay down. Keep moving smoothly between the low and the high position.",
+      "link": {
+        "kind": "position_change",
+        "evidence": 0,
+        "videos": 0
+      }
+    },
+    {
+      "n": 7,
+      "start_s": 180,
+      "end_s": 240,
+      "phase": "main",
+      "exercise_id": "cat-cow",
+      "name": "Cat Cow",
+      "kind": "mobility",
+      "mode": "flow",
+      "side": "both",
+      "reps": null,
+      "position": "all_fours",
+      "end_position": "all_fours",
+      "targets": [
+        "spine",
+        "lower_back",
+        "upper_back",
+        "neck"
+      ],
+      "bridge": false,
+      "description": "Start on hands and knees with the hands under the shoulders and the knees under the hips. Let the belly sink and lift the chest and gaze to arch the back, then press the mat away, round the whole spine up and let the head hang. Move slowly between the two shapes.",
+      "round": 1,
+      "link": {
+        "kind": "position_change",
+        "evidence": 0,
+        "videos": 0
+      }
+    },
+    {
+      "n": 8,
+      "start_s": 240,
+      "end_s": 300,
+      "phase": "main",
+      "exercise_id": "rotational-spinal-wave",
+      "name": "Rotational Spinal Wave",
+      "kind": "mobility",
+      "mode": "flow",
+      "side": "both",
+      "reps": null,
+      "position": "all_fours",
+      "end_position": "all_fours",
+      "targets": [
+        "spine",
+        "upper_back",
+        "lower_back",
+        "neck"
+      ],
+      "bridge": false,
+      "description": "Start on hands and knees. Tuck the chin and round the back while the hips press back, then let the hips glide forward past the knees as the chest sinks low ahead of the hands. Lift the chest first to curl back into the rounded shape, letting the trunk turn a little as it moves.",
+      "round": 1,
+      "link": {
+        "kind": "same_position",
+        "evidence": 0,
+        "videos": 0
+      }
+    },
+    {
+      "n": 9,
+      "start_s": 300,
+      "end_s": 360,
+      "phase": "main",
+      "exercise_id": "laying-leg-overs",
+      "name": "Lying Leg Overs",
+      "kind": "mobility",
+      "mode": "flow",
+      "side": "both",
+      "reps": null,
+      "position": "prone",
+      "end_position": "prone",
+      "targets": [
+        "hips",
+        "spine",
+        "lower_back",
+        "chest"
+      ],
+      "bridge": false,
+      "description": "Lie face down with the hands planted beside the head. Bend one knee and swing that leg up and back across the body so the foot reaches for the floor on the other side, letting the hip lift. Bring it back the same way and switch legs.",
+      "round": 1,
+      "link": {
+        "kind": "position_change",
+        "evidence": 0,
+        "videos": 0
+      }
+    },
+    {
+      "n": 10,
+      "start_s": 360,
+      "end_s": 420,
+      "phase": "main",
+      "exercise_id": "jefferson-curl-bodyweight",
+      "name": "Bodyweight Jefferson Curl",
+      "kind": "mobility",
+      "mode": "flow",
+      "side": "both",
+      "reps": null,
+      "position": "standing",
+      "end_position": "standing",
+      "targets": [
+        "spine",
+        "hamstrings",
+        "lower_back",
+        "upper_back"
+      ],
+      "bridge": false,
+      "description": "Stand tall with the fingers laced behind the head and the elbows out. Tuck the chin and curl forward one section of the spine at a time until the head hangs low by the shins, legs nearly straight. Pause, then uncurl slowly from the lower back up, with the head coming up last.",
+      "round": 1,
+      "link": {
+        "kind": "position_change",
+        "evidence": 0,
+        "videos": 0
+      }
+    },
+    {
+      "n": 11,
+      "start_s": 420,
+      "end_s": 480,
+      "phase": "main",
+      "exercise_id": "childs-pose-to-cobra-flow",
+      "name": "Child's Pose to Cobra Flow",
+      "kind": "mobility",
+      "mode": "flow",
+      "side": "both",
+      "reps": null,
+      "position": "kneeling",
+      "end_position": "kneeling",
+      "targets": [
+        "spine",
+        "lower_back",
+        "chest",
+        "shoulders",
+        "hips"
+      ],
+      "bridge": false,
+      "description": "Start in child's pose with the hips on the heels and the arms reaching forward on the mat. Keep the hands where they are and roll forward through hands and knees, letting the hips sink toward the mat as the chest lifts high on long arms. Then push back through hands and knees to child's pose.",
+      "round": 1,
+      "link": {
+        "kind": "position_change",
+        "evidence": 0,
+        "videos": 0
+      }
+    },
+    {
+      "n": 12,
+      "start_s": 480,
+      "end_s": 540,
+      "phase": "main",
+      "exercise_id": "cat-cow",
+      "name": "Cat Cow",
+      "kind": "mobility",
+      "mode": "flow",
+      "side": "both",
+      "reps": null,
+      "position": "all_fours",
+      "end_position": "all_fours",
+      "targets": [
+        "spine",
+        "lower_back",
+        "upper_back",
+        "neck"
+      ],
+      "bridge": false,
+      "description": "Start on hands and knees with the hands under the shoulders and the knees under the hips. Let the belly sink and lift the chest and gaze to arch the back, then press the mat away, round the whole spine up and let the head hang. Move slowly between the two shapes.",
+      "round": 2,
+      "link": {
+        "kind": "position_change",
+        "evidence": 0,
+        "videos": 0
+      }
+    },
+    {
+      "n": 13,
+      "start_s": 540,
+      "end_s": 600,
+      "phase": "main",
+      "exercise_id": "rotational-spinal-wave",
+      "name": "Rotational Spinal Wave",
+      "kind": "mobility",
+      "mode": "flow",
+      "side": "both",
+      "reps": null,
+      "position": "all_fours",
+      "end_position": "all_fours",
+      "targets": [
+        "spine",
+        "upper_back",
+        "lower_back",
+        "neck"
+      ],
+      "bridge": false,
+      "description": "Start on hands and knees. Tuck the chin and round the back while the hips press back, then let the hips glide forward past the knees as the chest sinks low ahead of the hands. Lift the chest first to curl back into the rounded shape, letting the trunk turn a little as it moves.",
+      "round": 2,
+      "link": {
+        "kind": "same_position",
+        "evidence": 0,
+        "videos": 0
+      }
+    },
+    {
+      "n": 14,
+      "start_s": 600,
+      "end_s": 660,
+      "phase": "main",
+      "exercise_id": "laying-leg-overs",
+      "name": "Lying Leg Overs",
+      "kind": "mobility",
+      "mode": "flow",
+      "side": "both",
+      "reps": null,
+      "position": "prone",
+      "end_position": "prone",
+      "targets": [
+        "hips",
+        "spine",
+        "lower_back",
+        "chest"
+      ],
+      "bridge": false,
+      "description": "Lie face down with the hands planted beside the head. Bend one knee and swing that leg up and back across the body so the foot reaches for the floor on the other side, letting the hip lift. Bring it back the same way and switch legs.",
+      "round": 2,
+      "link": {
+        "kind": "position_change",
+        "evidence": 0,
+        "videos": 0
+      }
+    },
+    {
+      "n": 15,
+      "start_s": 660,
+      "end_s": 720,
+      "phase": "main",
+      "exercise_id": "jefferson-curl-bodyweight",
+      "name": "Bodyweight Jefferson Curl",
+      "kind": "mobility",
+      "mode": "flow",
+      "side": "both",
+      "reps": null,
+      "position": "standing",
+      "end_position": "standing",
+      "targets": [
+        "spine",
+        "hamstrings",
+        "lower_back",
+        "upper_back"
+      ],
+      "bridge": false,
+      "description": "Stand tall with the fingers laced behind the head and the elbows out. Tuck the chin and curl forward one section of the spine at a time until the head hangs low by the shins, legs nearly straight. Pause, then uncurl slowly from the lower back up, with the head coming up last.",
+      "round": 2,
+      "link": {
+        "kind": "position_change",
+        "evidence": 0,
+        "videos": 0
+      }
+    },
+    {
+      "n": 16,
+      "start_s": 720,
+      "end_s": 780,
+      "phase": "main",
+      "exercise_id": "childs-pose-to-cobra-flow",
+      "name": "Child's Pose to Cobra Flow",
+      "kind": "mobility",
+      "mode": "flow",
+      "side": "both",
+      "reps": null,
+      "position": "kneeling",
+      "end_position": "kneeling",
+      "targets": [
+        "spine",
+        "lower_back",
+        "chest",
+        "shoulders",
+        "hips"
+      ],
+      "bridge": false,
+      "description": "Start in child's pose with the hips on the heels and the arms reaching forward on the mat. Keep the hands where they are and roll forward through hands and knees, letting the hips sink toward the mat as the chest lifts high on long arms. Then push back through hands and knees to child's pose.",
+      "round": 2,
+      "link": {
+        "kind": "position_change",
+        "evidence": 0,
+        "videos": 0
+      }
+    },
+    {
+      "n": 17,
+      "start_s": 780,
+      "end_s": 840,
+      "phase": "main",
+      "exercise_id": "cat-cow",
+      "name": "Cat Cow",
+      "kind": "mobility",
+      "mode": "flow",
+      "side": "both",
+      "reps": null,
+      "position": "all_fours",
+      "end_position": "all_fours",
+      "targets": [
+        "spine",
+        "lower_back",
+        "upper_back",
+        "neck"
+      ],
+      "bridge": false,
+      "description": "Start on hands and knees with the hands under the shoulders and the knees under the hips. Let the belly sink and lift the chest and gaze to arch the back, then press the mat away, round the whole spine up and let the head hang. Move slowly between the two shapes.",
+      "round": 3,
+      "link": {
+        "kind": "position_change",
+        "evidence": 0,
+        "videos": 0
+      }
+    },
+    {
+      "n": 18,
+      "start_s": 840,
+      "end_s": 900,
+      "phase": "main",
+      "exercise_id": "rotational-spinal-wave",
+      "name": "Rotational Spinal Wave",
+      "kind": "mobility",
+      "mode": "flow",
+      "side": "both",
+      "reps": null,
+      "position": "all_fours",
+      "end_position": "all_fours",
+      "targets": [
+        "spine",
+        "upper_back",
+        "lower_back",
+        "neck"
+      ],
+      "bridge": false,
+      "description": "Start on hands and knees. Tuck the chin and round the back while the hips press back, then let the hips glide forward past the knees as the chest sinks low ahead of the hands. Lift the chest first to curl back into the rounded shape, letting the trunk turn a little as it moves.",
+      "round": 3,
+      "link": {
+        "kind": "same_position",
+        "evidence": 0,
+        "videos": 0
+      }
+    },
+    {
+      "n": 19,
+      "start_s": 900,
+      "end_s": 960,
+      "phase": "main",
+      "exercise_id": "laying-leg-overs",
+      "name": "Lying Leg Overs",
+      "kind": "mobility",
+      "mode": "flow",
+      "side": "both",
+      "reps": null,
+      "position": "prone",
+      "end_position": "prone",
+      "targets": [
+        "hips",
+        "spine",
+        "lower_back",
+        "chest"
+      ],
+      "bridge": false,
+      "description": "Lie face down with the hands planted beside the head. Bend one knee and swing that leg up and back across the body so the foot reaches for the floor on the other side, letting the hip lift. Bring it back the same way and switch legs.",
+      "round": 3,
+      "link": {
+        "kind": "position_change",
+        "evidence": 0,
+        "videos": 0
+      }
+    },
+    {
+      "n": 20,
+      "start_s": 960,
+      "end_s": 1020,
+      "phase": "main",
+      "exercise_id": "jefferson-curl-bodyweight",
+      "name": "Bodyweight Jefferson Curl",
+      "kind": "mobility",
+      "mode": "flow",
+      "side": "both",
+      "reps": null,
+      "position": "standing",
+      "end_position": "standing",
+      "targets": [
+        "spine",
+        "hamstrings",
+        "lower_back",
+        "upper_back"
+      ],
+      "bridge": false,
+      "description": "Stand tall with the fingers laced behind the head and the elbows out. Tuck the chin and curl forward one section of the spine at a time until the head hangs low by the shins, legs nearly straight. Pause, then uncurl slowly from the lower back up, with the head coming up last.",
+      "round": 3,
+      "link": {
+        "kind": "position_change",
+        "evidence": 0,
+        "videos": 0
+      }
+    },
+    {
+      "n": 21,
+      "start_s": 1020,
+      "end_s": 1080,
+      "phase": "main",
+      "exercise_id": "childs-pose-to-cobra-flow",
+      "name": "Child's Pose to Cobra Flow",
+      "kind": "mobility",
+      "mode": "flow",
+      "side": "both",
+      "reps": null,
+      "position": "kneeling",
+      "end_position": "kneeling",
+      "targets": [
+        "spine",
+        "lower_back",
+        "chest",
+        "shoulders",
+        "hips"
+      ],
+      "bridge": false,
+      "description": "Start in child's pose with the hips on the heels and the arms reaching forward on the mat. Keep the hands where they are and roll forward through hands and knees, letting the hips sink toward the mat as the chest lifts high on long arms. Then push back through hands and knees to child's pose.",
+      "round": 3,
+      "link": {
+        "kind": "position_change",
+        "evidence": 0,
+        "videos": 0
+      }
+    },
+    {
+      "n": 22,
+      "start_s": 1080,
+      "end_s": 1140,
+      "phase": "cooldown",
+      "exercise_id": "spinal-twist-holds",
+      "name": "Spinal Twist Hold",
+      "kind": "stretch",
+      "mode": "hold",
+      "side": "side_a",
+      "reps": null,
+      "position": "supine",
+      "end_position": "supine",
+      "targets": [
+        "spine",
+        "lower_back",
+        "glutes",
+        "obliques",
+        "chest"
+      ],
+      "bridge": false,
+      "description": "Lie on your back with the arms spread wide on the mat. Bend one knee, then let it fall across the straight leg until it rests on the mat on the other side, so the hips roll over while both shoulders stay down. Stay there and breathe.",
+      "link": {
+        "kind": "position_change",
+        "evidence": 0,
+        "videos": 0
+      }
+    },
+    {
+      "n": 23,
+      "start_s": 1140,
+      "end_s": 1200,
+      "phase": "cooldown",
+      "exercise_id": "spinal-twist-holds",
+      "name": "Spinal Twist Hold",
+      "kind": "stretch",
+      "mode": "hold",
+      "side": "side_b",
+      "reps": null,
+      "position": "supine",
+      "end_position": "supine",
+      "targets": [
+        "spine",
+        "lower_back",
+        "glutes",
+        "obliques",
+        "chest"
+      ],
+      "bridge": false,
+      "description": "Lie on your back with the arms spread wide on the mat. Bend one knee, then let it fall across the straight leg until it rests on the mat on the other side, so the hips roll over while both shoulders stay down. Stay there and breathe.",
+      "link": {
+        "kind": "same_position",
+        "evidence": 0,
+        "videos": 0
+      }
+    }
+  ]
+}

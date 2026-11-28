@@ -1,0 +1,37 @@
+{
+  "id": "assisted-squat-raises",
+  "name": "Assisted Squat Raises",
+  "kind": "mobility",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+    "hamstrings",
+    "calves",
+    "ankles",
+    "hips"
+  ],
+  "unilateral": false,
+  "description": "Squat down low with both hands flat on the mat in front. Keep the hands planted and push the hips up until the legs are nearly straight. Bend the knees and lower back into the squat.",
+  "cues": [
+    "Keep the hands on the mat.",
+    "Let the head hang at the top.",
+    "Sink fully into the squat each time."
+  ],
+  "mode": "reps",
+  "rep_s": 5.0,
+  "equipment": [],
+  "videos": [
+    "4b4f93b4973b462b97e54175e3e57c96"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "own",
+    "limits": ""
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "Filmed from the front, about 5 s per rep with a pause at the top. Same movement as squat-raises (3.9 s there); the poses are copied from that motion with a slower cycle and a pause."
+}

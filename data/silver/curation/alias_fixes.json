@@ -1,0 +1,65 @@
+{
+ "about": "Aliases the build moves or drops after it collects them from the sources. Each case comes from a source's own name list and is confirmed by hand. 'to' null drops the alias.",
+ "move": [
+  {
+   "alias": "Staggered-Stance RDL",
+   "from": "romanian-deadlift",
+   "to": "staggered-rdl"
+  },
+  {
+   "alias": "Weighted Couch Stretch",
+   "from": "couch-stretch",
+   "to": null
+  },
+  {
+   "alias": "Tricep Push-Up",
+   "from": "push-up",
+   "to": "tricep-push-up"
+  },
+  {
+   "alias": "Chaturanga Push-Up",
+   "from": "push-up",
+   "to": "chaturanga"
+  },
+  {
+   "alias": "Forearm Plank Knee Tap and Hip Dip",
+   "from": "forearm-plank-hip-dip",
+   "to": "forearm-plank-hip-dip-with-knee-tap"
+  },
+  {
+   "alias": "Downward Dog Pedal",
+   "from": "downward-facing-dog",
+   "to": "downward-dog-pedal"
+  },
+  {
+   "alias": "Toe Squat",
+   "from": "hero-pose",
+   "to": "kneeling-toe-sits"
+  },
+  {
+   "alias": "Kneeling Chest Opener",
+   "from": "hero-pose",
+   "to": null
+  },
+  {
+   "alias": "Full-Body Squeeze and Release",
+   "from": "corpse-pose",
+   "to": null
+  },
+  {
+   "alias": "DB Bent-Over Rows",
+   "from": "single-arm-dumbbell-row",
+   "to": "dumbbell-bent-over-row"
+  },
+  {
+   "alias": "Chest Supported Single Arm Row",
+   "from": "single-arm-dumbbell-row",
+   "to": null
+  },
+  {
+   "alias": "Half Kneeing Bottoms Up Kettlebell Press",
+   "from": "kneeling-kettlebell-strict-press",
+   "to": null
+  }
+ ]
+}

@@ -1,0 +1,506 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "workout.schema.json",
+  "title": "Workout",
+  "description": "A workout: a new one made by scripts/compose_workout.py from the moves in data/exercises.json, or one written by hand. All times are whole seconds from the start of the workout. A workout made from a session plan (scripts/plan_to_workout.py) also uses the optional step fields pace, amount, section, clock, figure_pose, cues and ride, and the silver tier's words for kind, mode, position and targets.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "request",
+    "pacing",
+    "total_s",
+    "steps"
+  ],
+  "properties": {
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Optional. A short name for people, for example \"Strength circuit\". When it is absent, the player makes one from the request."
+    },
+    "note": {
+      "type": "string",
+      "description": "A remark for people who read the file, for example that it is hand-made sample data. Programs ignore it."
+    },
+    "pacing": {
+      "enum": [
+        "continuous",
+        "self_paced"
+      ],
+      "description": "How the player moves through the steps. continuous: the workout plays straight through, as in a follow-along yoga or Pilates class; every step runs on its clock (end_s - start_s) and moves on by itself. self_paced: as in a strength or HIIT session; a step with mode reps or pulse waits until the person marks it done, and the times of such a step are only an estimate; a step with mode hold or flow runs on its clock and moves on by itself."
+    },
+    "request": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "The arguments that made this workout. The same request always gives the same workout, as long as the data files do not change. null for a workout written by hand.",
+      "additionalProperties": false,
+      "required": [
+        "minutes",
+        "focus",
+        "style",
+        "seed"
+      ],
+      "properties": {
+        "minutes": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "The requested length in minutes. The real length (total_s) is within 10 percent of it."
+        },
+        "focus": {
+          "type": "array",
+          "items": {
+            "$ref": "routine.schema.json#/$defs/target"
+          },
+          "uniqueItems": true,
+          "description": "The body areas that most of the main part works. Empty for a full-body workout."
+        },
+        "style": {
+          "anyOf": [
+            {
+              "$ref": "routine.schema.json#/properties/style"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The routine style whose moves were preferred, or null for no preference."
+        },
+        "seed": {
+          "type": "integer",
+          "description": "The random seed."
+        }
+      }
+    },
+    "total_s": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Length of the workout: the end_s of the last step."
+    },
+    "steps": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/step"
+      },
+      "description": "The steps in time order."
+    }
+  },
+  "$defs": {
+    "step": {
+      "type": "object",
+      "description": "One continuous stretch of one move on one side. A one-sided move is two steps in a row: side_a, then side_b.",
+      "additionalProperties": false,
+      "required": [
+        "n",
+        "start_s",
+        "end_s",
+        "phase",
+        "exercise_id",
+        "name",
+        "kind",
+        "mode",
+        "side",
+        "reps",
+        "position",
+        "end_position",
+        "targets",
+        "bridge",
+        "link",
+        "description"
+      ],
+      "properties": {
+        "n": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "1-based order in the workout."
+        },
+        "start_s": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "When the step starts: the end of the previous step, or later. The player counts any time in between as 'get into position'. A generated continuous workout leaves none."
+        },
+        "end_s": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "When the step ends. The length is the move's median segment length in the videos."
+        },
+        "phase": {
+          "enum": [
+            "warmup",
+            "main",
+            "cooldown"
+          ],
+          "description": "The part of the workout. Phases come in this order."
+        },
+        "exercise_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "description": "Id of the move in data/exercises.json."
+        },
+        "name": {
+          "type": "string",
+          "description": "The name of the move, copied from the library."
+        },
+        "kind": {
+          "anyOf": [
+            {
+              "$ref": "routine.schema.json#/$defs/segment/properties/kind"
+            },
+            {
+              "enum": [
+                "strength",
+                "power",
+                "cardio",
+                "skill",
+                "mobility",
+                "stretch",
+                "yoga_pose",
+                "balance",
+                "breath",
+                "rest"
+              ]
+            }
+          ],
+          "description": "What the move is for, copied from the library (the playlist's words or the silver tier's kinds)."
+        },
+        "mode": {
+          "anyOf": [
+            {
+              "$ref": "routine.schema.json#/$defs/segment/properties/mode"
+            },
+            {
+              "enum": [
+                "work_time",
+                "distance",
+                "calories"
+              ]
+            }
+          ],
+          "description": "How the move is done: reps, pulse, hold or flow (the playlist's modes), or, in a workout made from a session plan, work_time (keep moving for the step's time), distance or calories (the amount is in amount). A rest step has mode hold."
+        },
+        "side": {
+          "enum": [
+            "both",
+            "alternating",
+            "side_a",
+            "side_b"
+          ],
+          "description": "both: the move has no side or both sides work together. alternating: sides switch each repetition. side_a and side_b: the first and the second side of a one-sided move."
+        },
+        "reps": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "description": "Suggested repetition count: the move's median count in the videos, for modes reps and pulse only. Otherwise null."
+        },
+        "position": {
+          "anyOf": [
+            {
+              "$ref": "routine.schema.json#/$defs/segment/properties/position"
+            },
+            {
+              "enum": [
+                "standing",
+                "deep_squat",
+                "kneeling",
+                "all_fours",
+                "plank",
+                "side_plank",
+                "downward_dog",
+                "seated",
+                "supine",
+                "prone",
+                "side_lying",
+                "hanging",
+                "support",
+                "inverted",
+                "on_bench",
+                "on_machine",
+                "other"
+              ]
+            }
+          ],
+          "description": "The body position the move starts in. The silver tier's positions (data/silver/vocab.json) are allowed too."
+        },
+        "end_position": {
+          "anyOf": [
+            {
+              "$ref": "routine.schema.json#/$defs/segment/properties/position"
+            },
+            {
+              "enum": [
+                "standing",
+                "deep_squat",
+                "kneeling",
+                "all_fours",
+                "plank",
+                "side_plank",
+                "downward_dog",
+                "seated",
+                "supine",
+                "prone",
+                "side_lying",
+                "hanging",
+                "support",
+                "inverted",
+                "on_bench",
+                "on_machine",
+                "other"
+              ]
+            }
+          ],
+          "description": "The body position the move ends in. It differs from position only for a move that travels. The silver tier's positions (data/silver/vocab.json) are allowed too."
+        },
+        "targets": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "$ref": "routine.schema.json#/$defs/target"
+              },
+              {
+                "enum": [
+                  "neck",
+                  "shoulders",
+                  "chest",
+                  "upper_back",
+                  "traps",
+                  "lats",
+                  "biceps",
+                  "triceps",
+                  "forearms",
+                  "wrists",
+                  "elbows",
+                  "core",
+                  "obliques",
+                  "lower_back",
+                  "spine",
+                  "hips",
+                  "hip_flexors",
+                  "glutes",
+                  "quads",
+                  "hamstrings",
+                  "inner_thighs",
+                  "outer_thighs",
+                  "knees",
+                  "calves",
+                  "shins",
+                  "ankles",
+                  "feet"
+                ]
+              }
+            ]
+          },
+          "uniqueItems": true,
+          "description": "The body areas the move works, copied from the library (the playlist's words or the silver tier's body areas)."
+        },
+        "bridge": {
+          "type": "boolean",
+          "description": "true when the step was added only to connect two positions that have no well-supported direct change. The move is a real move that the instructor does on arriving in that position."
+        },
+        "link": {
+          "$ref": "#/$defs/link"
+        },
+        "description": {
+          "type": "string",
+          "description": "How to do the move, copied from the library."
+        },
+        "load": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Optional. The weight to use, as text for people, for example \"2 × 15 lb\" (two 15 lb dumbbells). Absent for a bodyweight step."
+        },
+        "round": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Optional. The round of a circuit (or of a repeat group of ride segments) that the step belongs to, counted from 1. The steps of one round follow each other. Absent for a step outside a circuit."
+        },
+        "rest": {
+          "type": "boolean",
+          "description": "Optional. true for a rest between moves (shown as \"Recover\"). A rest step has mode hold, and its exercise_id need not be in data/exercises.json. Absent or false for a move."
+        },
+        "pace": {
+          "enum": [
+            "timed",
+            "waits"
+          ],
+          "description": "Optional. Overrides the workout's pacing for this step. timed: the step runs on its clock and moves on by itself. waits: the step waits until the person marks it done, with the clock counting up; the times are an estimate."
+        },
+        "amount": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Optional. The target in words for people, for example \"10 reps each side\", \"400 m\", \"15 cal\" or \"0:45\". The player shows it as the measure of a step that is not a countdown."
+        },
+        "section": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Optional. The name of the block the step belongs to, for example \"Circuit A\". The player groups the overview by it and shows it in place of the phase. Rounds are counted within a section."
+        },
+        "clock": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "kind",
+            "length_s"
+          ],
+          "description": "Optional. The step belongs to a clock block: consecutive steps with the same id share one block clock (player/session.js). amrap: the clock counts down from length_s and the steps repeat until it ends. emom: one id per interval; the clock counts down from length_s (the interval) and a rest step lasts until it ends. for_time: the clock counts up; the block ends after its last step, or at cap_s. The block takes length_s of the planned workout time.",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "The clock group."
+            },
+            "kind": {
+              "enum": [
+                "amrap",
+                "emom",
+                "for_time"
+              ]
+            },
+            "length_s": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "The planned length of the group in seconds: the AMRAP's duration, the EMOM interval, or the for-time estimate (at most the cap)."
+            },
+            "cap_s": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "for_time only, optional: the time cap."
+            },
+            "interval": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "emom only: the number of this interval, from 1."
+            },
+            "intervals": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "emom only: how many intervals the block has."
+            },
+            "list": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "The block's exercises and amounts in words, one line each, as the player lists them."
+            },
+            "at": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "The line of list that this step is."
+            }
+          }
+        },
+        "figure_pose": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Optional. A base pose of data/motions/base_poses.json. When the move has no motion file, scripts/build_player.py shows the figure still in this pose (a neutral pose for the step's position) next to the move's description."
+        },
+        "cues": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Optional. Coaching points for the move. When present, the player's overview shows the description and these cues for the current move."
+        },
+        "ride": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "position",
+            "cadence_rpm",
+            "effort"
+          ],
+          "description": "Optional. The targets of a step on the bike (bike-erg or bike), copied from the session plan: a segment of a ride block, or a bike item that states them. The player turns the crank at the middle of cadence_rpm and shows the rider seated or standing. A bike step without ride is ridden seated at 80 rpm.",
+          "properties": {
+            "type": {
+              "enum": [
+                "warm_up",
+                "flat",
+                "climb",
+                "sprint",
+                "recovery",
+                "cool_down"
+              ],
+              "description": "The kind of riding."
+            },
+            "position": {
+              "enum": [
+                "seated",
+                "standing"
+              ],
+              "description": "standing: out of the saddle."
+            },
+            "cadence_rpm": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": "integer",
+                "minimum": 40,
+                "maximum": 130
+              },
+              "description": "[low, high] pedal turns per minute, low <= high."
+            },
+            "resistance": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "description": "Optional. [low, high] on the bike's resistance scale, low <= high."
+            },
+            "effort": {
+              "enum": [
+                "easy",
+                "moderate",
+                "hard",
+                "all_out"
+              ],
+              "description": "How hard it should feel."
+            }
+          }
+        }
+      }
+    },
+    "link": {
+      "type": "object",
+      "description": "How this step connects to the previous step, and the evidence for it in data/transitions.json. The first matching kind is used, in this order: start, observed, same_position, position_change.",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "evidence",
+        "videos"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "start",
+            "observed",
+            "same_position",
+            "position_change"
+          ],
+          "description": "start: the first step. observed: the instructor did this move directly after the previous move (an entry in pairs). same_position: not observed, but this step starts in the position where the previous step ended. position_change: not observed, and the position changes by a well-supported change in position_changes."
+        },
+        "evidence": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "How many times the evidence occurs in the videos: the pair count for observed, the count of the position change (from the previous end_position to this position) for same_position and position_change, and 0 for start."
+        },
+        "videos": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "In how many different videos the evidence occurs. 0 for start."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "id": "cossack-squat-flow",
+  "name": "Cossack Squat Flow",
+  "kind": "mobility",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+    "inner_thighs",
+    "hamstrings",
+    "hips",
+    "ankles",
+    "knees"
+  ],
+  "unilateral": false,
+  "description": "Stand very wide and place the hands on the mat. Sink into a deep bend over one leg while the other stays straight, toes up. Push up through the middle with the legs almost straight, then lower over the other leg.",
+  "cues": [
+    "Keep the straight leg fully straight.",
+    "Breathe out as you sink to each side.",
+    "Keep the hands on the mat for support."
+  ],
+  "mode": "flow",
+  "rep_s": 7,
+  "equipment": [],
+  "videos": [
+    "70089e4d110b4c44852d8b0d88a4c890"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "own",
+    "limits": ""
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "Filmed from the front. Unlike the low shifts, the hips rise high between the sides, into a wide forward fold. About 7 s for both sides."
+}

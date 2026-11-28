@@ -1,0 +1,25 @@
+{
+ "provider": "loom",
+ "id": "c2773c92d40149479a0f9a2a6488c342",
+ "share_url": "https://www.loom.com/share/c2773c92d40149479a0f9a2a6488c342",
+ "oembed_url": "https://www.loom.com/v1/oembed?url=https%3A%2F%2Fwww.loom.com%2Fshare%2Fc2773c92d40149479a0f9a2a6488c342",
+ "fetched_at": "2026-11-16T15:19:53Z",
+ "status": "ok",
+ "http_status": 200,
+ "error": null,
+ "blocks_linking": 1,
+ "oembed": {
+  "type": "video",
+  "version": "1.0",
+  "html": "<iframe src=\"https://www.loom.com/embed/c2773c92d40149479a0f9a2a6488c342\" frameborder=\"0\" width=\"2560\" height=\"1920\" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>",
+  "height": 1920,
+  "width": 2560,
+  "provider_name": "Loom",
+  "provider_url": "https://www.loom.com",
+  "thumbnail_height": 1920,
+  "thumbnail_width": 2560,
+  "thumbnail_url": "https://cdn.loom.com/sessions/thumbnails/c2773c92d40149479a0f9a2a6488c342-612f5db6b05215e7.gif",
+  "duration": 25.216667,
+  "title": "Seated up internal rotation"
+ }
+}

@@ -1,0 +1,38 @@
+{
+  "id": "deep-squat-with-thoracic-rotation",
+  "name": "Deep Squat with Thoracic Rotation",
+  "kind": "mobility",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+    "upper_back",
+    "spine",
+    "hips",
+    "ankles",
+    "shoulders"
+  ],
+  "unilateral": false,
+  "description": "Sit in a deep squat and hold one ankle with the opposite hand. Turn the chest open and reach the free arm straight up, looking at the hand. Bring it back down and turn to the other side.",
+  "cues": [
+    "Follow the top hand with the eyes.",
+    "Keep the hips low and still.",
+    "Turn from the upper back."
+  ],
+  "mode": "flow",
+  "rep_s": 6.6,
+  "equipment": [],
+  "videos": [
+    "2b73004324b446e4aaf98e9cfa51a7dd"
+  ],
+  "animation": {
+    "status": "approximate",
+    "motion": "mobility",
+    "limits": "The spine stays straight, so the twist is shown as a turn of the whole chest; the hand that holds the ankle only reaches near it."
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": "deep-squat-rotations"
+  },
+  "confidence": "medium",
+  "notes": "Filmed from the front. About 3.3 s per side, 6.6 s for both. Same movement as deep-squat-rotations (7.2 s for both sides)."
+}

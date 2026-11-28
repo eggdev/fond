@@ -1,0 +1,25 @@
+{
+ "provider": "loom",
+ "id": "5839de5517c14557968ac6394f3dd292",
+ "share_url": "https://www.loom.com/share/5839de5517c14557968ac6394f3dd292",
+ "oembed_url": "https://www.loom.com/v1/oembed?url=https%3A%2F%2Fwww.loom.com%2Fshare%2F5839de5517c14557968ac6394f3dd292",
+ "fetched_at": "2026-11-16T15:18:24Z",
+ "status": "ok",
+ "http_status": 200,
+ "error": null,
+ "blocks_linking": 2,
+ "oembed": {
+  "type": "video",
+  "version": "1.0",
+  "html": "<iframe src=\"https://www.loom.com/embed/5839de5517c14557968ac6394f3dd292\" frameborder=\"0\" width=\"1706\" height=\"1280\" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>",
+  "height": 1280,
+  "width": 1706,
+  "provider_name": "Loom",
+  "provider_url": "https://www.loom.com",
+  "thumbnail_height": 1280,
+  "thumbnail_width": 1706,
+  "thumbnail_url": "https://cdn.loom.com/sessions/thumbnails/5839de5517c14557968ac6394f3dd292-61c19f736b46b0d3.gif",
+  "duration": 23.733333,
+  "title": "Short Foot Exercise"
+ }
+}

@@ -1,0 +1,971 @@
+{
+  "video_id": "l0xFLnGgnu0",
+  "title": "Yoga Workout For Abs & Slimmer Waistline | Tone up, Strengthen & Shape Your Core 🔥",
+  "url": "https://www.youtube.com/watch?v=l0xFLnGgnu0",
+  "duration_s": 1137,
+  "workout_start_s": 99,
+  "workout_end_s": 1018,
+  "style": "yoga",
+  "focus": [
+    "core",
+    "obliques",
+    "shoulders"
+  ],
+  "equipment": [],
+  "notes": "Opens with a supine core warm-up, then seated core work, a plank flow and forearm plank work. App promotion at the start (0:00 to 0:16) and the end (from 17:20).",
+  "segments": [
+    {
+      "n": 1,
+      "start_s": 99,
+      "end_s": 117,
+      "phase": "warmup",
+      "name": "Knees-to-Chest Pose",
+      "exercise_id": "knees-to-chest-pose",
+      "kind": "rest",
+      "mode": "hold",
+      "position": "supine",
+      "side": "both",
+      "reps": null,
+      "variation": "optional gentle rocking",
+      "targets": [
+        "lower_back",
+        "hips"
+      ],
+      "description": "Lie on the back with the head down and hug the knees into the chest. Rock gently from side to side or stay still.",
+      "cues": [
+        "Relax the shoulders"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 2,
+      "start_s": 117,
+      "end_s": 134,
+      "phase": "warmup",
+      "name": "Supine Tabletop Hold",
+      "exercise_id": "supine-tabletop-hold",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "supine",
+      "side": "both",
+      "reps": null,
+      "variation": "arms reaching up",
+      "targets": [
+        "core"
+      ],
+      "description": "Lie on the back with the knees bent to 90 degrees over the hips and the arms reaching up to the ceiling. Hold.",
+      "cues": [
+        "Pull the navel into the spine",
+        "Press the lower back into the mat"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 3,
+      "start_s": 134,
+      "end_s": 169,
+      "phase": "warmup",
+      "name": "Dead Bug Toe Tap",
+      "exercise_id": "single-toe-tap",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "alternating",
+      "reps": null,
+      "targets": [
+        "core"
+      ],
+      "description": "From supine tabletop with the arms up, reach one arm overhead while the opposite bent leg lowers to tap the toes on the mat. Return to center on the exhale and switch sides.",
+      "cues": [
+        "Exhale as you come back together"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 4,
+      "start_s": 169,
+      "end_s": 200,
+      "phase": "warmup",
+      "name": "Dead Bug",
+      "exercise_id": "dead-bug",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "alternating",
+      "reps": null,
+      "targets": [
+        "core"
+      ],
+      "description": "From supine tabletop with the arms up, reach one arm overhead and extend the opposite leg straight out toward the floor. Return to center and switch sides.",
+      "cues": [
+        "Bring the straight leg close to the ground without touching it"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 5,
+      "start_s": 200,
+      "end_s": 252,
+      "phase": "warmup",
+      "name": "Double Leg Stretch",
+      "exercise_id": "double-leg-stretch",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "core"
+      ],
+      "description": "Curl the head and shoulders off the mat with the knees drawn in. Inhale and extend both legs away while the arms reach overhead, then exhale and draw the knees and arms back in.",
+      "cues": [
+        "Keep the shoulder blades off the mat",
+        "Inhale to open, exhale to come in"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 6,
+      "start_s": 252,
+      "end_s": 280,
+      "phase": "warmup",
+      "name": "Happy Baby Pose",
+      "exercise_id": "happy-baby",
+      "kind": "stretch",
+      "mode": "hold",
+      "position": "supine",
+      "side": "both",
+      "reps": null,
+      "variation": "optional rocking side to side",
+      "targets": [
+        "hips",
+        "inner_thighs",
+        "lower_back"
+      ],
+      "description": "Lift the legs up, then bend the knees toward the armpits and hold the outsides of the feet. Rock side to side or hold still.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 7,
+      "start_s": 280,
+      "end_s": 345,
+      "phase": "main",
+      "name": "Pilates Seal",
+      "exercise_id": "seal",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "seated",
+      "side": "both",
+      "reps": null,
+      "variation": "without the clap",
+      "targets": [
+        "core",
+        "spine"
+      ],
+      "description": "Sit with the knees open and the soles of the feet together, toes touching. Thread the arms inside the legs to hold the ankles. Roll back onto the shoulders and roll up to balance on the sit bones.",
+      "cues": [
+        "Keep the toes connected",
+        "Drop the shoulders away from the ears",
+        "Control the movement, do not rush"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 8,
+      "start_s": 345,
+      "end_s": 365,
+      "phase": "main",
+      "name": "Boat Pose",
+      "exercise_id": "boat-pose",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "seated",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "core",
+        "quads"
+      ],
+      "description": "Balance on the sit bones with the knees together and the feet lifted, arms reaching forward outside the legs. Hold.",
+      "cues": [
+        "Drop the shoulders and lengthen the spine instead of hunching",
+        "Breathe deeply"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 9,
+      "start_s": 365,
+      "end_s": 387,
+      "phase": "main",
+      "name": "Russian Twist",
+      "exercise_id": "russian-twist",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "seated",
+      "side": "alternating",
+      "reps": null,
+      "variation": "palms in prayer, pause at center",
+      "targets": [
+        "obliques",
+        "core"
+      ],
+      "description": "In Boat Pose, press the palms together at the chest with the elbows out. Twist to the right, return to center, then twist to the left.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 10,
+      "start_s": 387,
+      "end_s": 405,
+      "phase": "main",
+      "name": "Russian Twist",
+      "exercise_id": "russian-twist",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "seated",
+      "side": "alternating",
+      "reps": 10,
+      "variation": "palms in prayer, double time",
+      "targets": [
+        "obliques",
+        "core"
+      ],
+      "description": "In Boat Pose with the palms together at the chest, twist quickly from right to left without pausing at center.",
+      "cues": [
+        "Drop the feet if it gets too much"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 11,
+      "start_s": 405,
+      "end_s": 443,
+      "phase": "main",
+      "name": "Seated Cat-Cow",
+      "exercise_id": "seated-cat-cow",
+      "kind": "mobility",
+      "mode": "reps",
+      "position": "seated",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "spine"
+      ],
+      "description": "Sit tall with the ankles crossed. Inhale and arch the back to open the chest, then exhale, round the spine and tuck the chin.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 12,
+      "start_s": 453,
+      "end_s": 466,
+      "phase": "main",
+      "name": "Bear Plank",
+      "exercise_id": "bear-plank",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "all_fours",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "core",
+        "shoulders"
+      ],
+      "description": "From hands and knees, tuck the toes and lift the knees a few centimetres off the mat. Hold.",
+      "cues": [
+        "Pull the belly button into the spine"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 13,
+      "start_s": 466,
+      "end_s": 501,
+      "phase": "main",
+      "name": "Bear to Plank to Downward Dog Flow",
+      "exercise_id": "bear-to-plank-to-downward-dog-flow",
+      "kind": "strength",
+      "mode": "flow",
+      "position": "all_fours",
+      "side": "both",
+      "reps": null,
+      "sequence": [
+        "Bear Plank",
+        "High Plank",
+        "Downward-Facing Dog",
+        "High Plank",
+        "Bear Plank"
+      ],
+      "targets": [
+        "core",
+        "shoulders",
+        "full_body"
+      ],
+      "description": "From the hovering bear position, step the right foot and then the left foot back to high plank. Push back into Downward-Facing Dog, come forward to plank, then step the feet forward one at a time back to bear.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 14,
+      "start_s": 501,
+      "end_s": 508,
+      "phase": "main",
+      "name": "Bear Plank",
+      "exercise_id": "bear-plank",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "all_fours",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "core",
+        "shoulders"
+      ],
+      "description": "Hold the hovering bear position with the knees just off the mat.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 15,
+      "start_s": 508,
+      "end_s": 535,
+      "phase": "main",
+      "name": "Downward-Facing Dog",
+      "exercise_id": "downward-facing-dog",
+      "kind": "yoga_pose",
+      "mode": "hold",
+      "position": "downward_dog",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "hamstrings",
+        "shoulders",
+        "spine"
+      ],
+      "description": "Step back and push the hips up and back into an inverted V shape. Breathe deeply.",
+      "cues": [
+        "Lengthen the spine and the neck",
+        "Draw the shoulders away from the ears"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 16,
+      "start_s": 535,
+      "end_s": 543,
+      "phase": "main",
+      "name": "High Plank",
+      "exercise_id": "high-plank",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "plank",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "core",
+        "shoulders"
+      ],
+      "description": "Hold a straight-arm plank with the shoulders over the wrists.",
+      "cues": [
+        "Pull the belly button to the spine"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 17,
+      "start_s": 543,
+      "end_s": 554,
+      "phase": "main",
+      "name": "Side Plank",
+      "exercise_id": "side-plank",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "side_plank",
+      "side": "left",
+      "reps": null,
+      "targets": [
+        "obliques",
+        "shoulders",
+        "core"
+      ],
+      "description": "From plank, turn onto the left hand with the feet stacked and reach the right arm up to the sky. Hold.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 18,
+      "start_s": 554,
+      "end_s": 565,
+      "phase": "main",
+      "name": "Side Plank Hip Lift",
+      "exercise_id": "side-plank-hip-lift",
+      "kind": "strength",
+      "mode": "pulse",
+      "position": "side_plank",
+      "side": "left",
+      "reps": 10,
+      "targets": [
+        "obliques",
+        "shoulders",
+        "core"
+      ],
+      "description": "In side plank on the left hand, pulse the hips up in small movements.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 19,
+      "start_s": 565,
+      "end_s": 585,
+      "phase": "main",
+      "name": "Vinyasa",
+      "exercise_id": "vinyasa",
+      "kind": "yoga_pose",
+      "mode": "flow",
+      "position": "plank",
+      "side": "both",
+      "reps": null,
+      "sequence": [
+        "High Plank",
+        "Chaturanga",
+        "Upward-Facing Dog",
+        "Downward-Facing Dog"
+      ],
+      "targets": [
+        "chest",
+        "arms",
+        "spine"
+      ],
+      "description": "Return to plank, lower through Chaturanga, lift into Upward-Facing Dog for a breath and press back to Downward-Facing Dog.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 20,
+      "start_s": 588,
+      "end_s": 597,
+      "phase": "main",
+      "name": "Side Plank",
+      "exercise_id": "side-plank",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "side_plank",
+      "side": "right",
+      "reps": null,
+      "targets": [
+        "obliques",
+        "shoulders",
+        "core"
+      ],
+      "description": "From plank, turn onto the right hand with the feet stacked and reach the left arm up. Find your balance and hold.",
+      "cues": [
+        "Tuck the tailbone under"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 21,
+      "start_s": 597,
+      "end_s": 610,
+      "phase": "main",
+      "name": "Side Plank Hip Lift",
+      "exercise_id": "side-plank-hip-lift",
+      "kind": "strength",
+      "mode": "pulse",
+      "position": "side_plank",
+      "side": "right",
+      "reps": 10,
+      "targets": [
+        "obliques",
+        "shoulders",
+        "core"
+      ],
+      "description": "In side plank on the right hand, pulse the hips up in small movements.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 22,
+      "start_s": 610,
+      "end_s": 628,
+      "phase": "main",
+      "name": "Vinyasa",
+      "exercise_id": "vinyasa",
+      "kind": "yoga_pose",
+      "mode": "flow",
+      "position": "plank",
+      "side": "both",
+      "reps": null,
+      "sequence": [
+        "High Plank",
+        "Chaturanga",
+        "Upward-Facing Dog",
+        "Downward-Facing Dog"
+      ],
+      "targets": [
+        "chest",
+        "arms",
+        "spine"
+      ],
+      "description": "Return to plank, lower through Chaturanga, lift into Upward-Facing Dog and press back to Downward-Facing Dog. Breathe.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 23,
+      "start_s": 628,
+      "end_s": 647,
+      "phase": "main",
+      "name": "Dolphin Pose",
+      "exercise_id": "dolphin-pose",
+      "kind": "yoga_pose",
+      "mode": "hold",
+      "position": "downward_dog",
+      "side": "both",
+      "reps": null,
+      "variation": "fingers interlaced",
+      "targets": [
+        "shoulders",
+        "hamstrings",
+        "core"
+      ],
+      "description": "Lower onto the forearms with the hips high, like Downward Dog on the elbows. Bring the feet together, interlace the fingers and hold.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 24,
+      "start_s": 647,
+      "end_s": 658,
+      "phase": "main",
+      "name": "Forearm Plank",
+      "exercise_id": "forearm-plank",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "plank",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "core",
+        "shoulders"
+      ],
+      "description": "Lower the hips into a straight-body plank on the forearms and toes. Hold.",
+      "cues": [
+        "Pull the belly button into the spine"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 25,
+      "start_s": 658,
+      "end_s": 674,
+      "phase": "main",
+      "name": "Forearm Plank Knee Tap",
+      "exercise_id": "forearm-plank-knee-tap",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "plank",
+      "side": "alternating",
+      "reps": null,
+      "targets": [
+        "core",
+        "shoulders"
+      ],
+      "description": "From forearm plank, tap one knee lightly to the mat and return to plank, then tap the other knee.",
+      "cues": [],
+      "confidence": "medium"
+    },
+    {
+      "n": 26,
+      "start_s": 674,
+      "end_s": 683,
+      "phase": "main",
+      "name": "Forearm Plank Double Knee Tap",
+      "exercise_id": "forearm-plank-double-knee-tap",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "plank",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "core",
+        "shoulders"
+      ],
+      "description": "From forearm plank, lower both knees together to tap the mat, then lift back up to plank.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 27,
+      "start_s": 683,
+      "end_s": 709,
+      "phase": "main",
+      "name": "Forearm Plank Hip Dip",
+      "exercise_id": "forearm-plank-hip-dip",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "plank",
+      "side": "alternating",
+      "reps": null,
+      "targets": [
+        "obliques",
+        "core"
+      ],
+      "description": "From forearm plank, rotate the hips to tap one hip toward the mat, return to center, then dip to the other side.",
+      "cues": [
+        "Breathe through it"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 28,
+      "start_s": 709,
+      "end_s": 722,
+      "phase": "main",
+      "name": "Forearm Plank Hip Dip",
+      "exercise_id": "forearm-plank-hip-dip",
+      "kind": "strength",
+      "mode": "pulse",
+      "position": "plank",
+      "side": "left",
+      "reps": 10,
+      "targets": [
+        "obliques",
+        "core"
+      ],
+      "description": "From forearm plank, twist the hips to the left and pulse them toward the mat in small movements.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 29,
+      "start_s": 722,
+      "end_s": 734,
+      "phase": "main",
+      "name": "Forearm Plank Hip Dip",
+      "exercise_id": "forearm-plank-hip-dip",
+      "kind": "strength",
+      "mode": "pulse",
+      "position": "plank",
+      "side": "right",
+      "reps": 10,
+      "targets": [
+        "obliques",
+        "core"
+      ],
+      "description": "From forearm plank, twist the hips to the right and pulse them toward the mat in small movements.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 30,
+      "start_s": 734,
+      "end_s": 744,
+      "phase": "main",
+      "name": "Sphinx Pose",
+      "exercise_id": "sphinx-pose",
+      "kind": "yoga_pose",
+      "mode": "hold",
+      "position": "prone",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "spine",
+        "lower_back"
+      ],
+      "description": "Lie on the front propped on the forearms with the chest lifted. Breathe.",
+      "cues": [
+        "Drop the shoulders",
+        "Lengthen the neck"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 31,
+      "start_s": 744,
+      "end_s": 764,
+      "phase": "main",
+      "name": "Prone Quad Stretch",
+      "exercise_id": "prone-quad-stretch",
+      "kind": "stretch",
+      "mode": "hold",
+      "position": "prone",
+      "side": "right",
+      "reps": null,
+      "targets": [
+        "quads",
+        "hips"
+      ],
+      "description": "Lie flat on the front. Reach back for the right ankle and pull the heel toward the glute.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 32,
+      "start_s": 764,
+      "end_s": 777,
+      "phase": "main",
+      "name": "Prone Quad Stretch",
+      "exercise_id": "prone-quad-stretch",
+      "kind": "stretch",
+      "mode": "hold",
+      "position": "prone",
+      "side": "left",
+      "reps": null,
+      "targets": [
+        "quads",
+        "hips"
+      ],
+      "description": "Lie flat on the front. Reach back for the left ankle and pull the heel toward the glute.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 33,
+      "start_s": 777,
+      "end_s": 788,
+      "phase": "main",
+      "name": "Bow Pose",
+      "exercise_id": "bow-pose",
+      "kind": "yoga_pose",
+      "mode": "hold",
+      "position": "prone",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "spine",
+        "quads",
+        "chest"
+      ],
+      "description": "Lying on the front, hold both ankles (or one). Flex the feet, then exhale and kick into the hands to lift the chest and thighs, lifting a little higher on each breath.",
+      "cues": [
+        "Flex the feet",
+        "Do one foot at a time if both is too much"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 34,
+      "start_s": 797,
+      "end_s": 811,
+      "phase": "main",
+      "name": "Bow Pose",
+      "exercise_id": "bow-pose",
+      "kind": "yoga_pose",
+      "mode": "hold",
+      "position": "prone",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "spine",
+        "quads",
+        "chest"
+      ],
+      "description": "Lying on the front, hold the ankles, flex the feet and kick into the hands to lift the chest and thighs off the mat.",
+      "cues": [
+        "Switch feet if you are doing one at a time"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 35,
+      "start_s": 814,
+      "end_s": 829,
+      "phase": "main",
+      "name": "Upward Dog to Downward Dog Flow",
+      "exercise_id": "upward-dog-to-downward-dog",
+      "kind": "yoga_pose",
+      "mode": "flow",
+      "position": "prone",
+      "side": "both",
+      "reps": null,
+      "sequence": [
+        "Upward-Facing Dog",
+        "Downward-Facing Dog"
+      ],
+      "targets": [
+        "spine",
+        "shoulders",
+        "hamstrings"
+      ],
+      "description": "Place the hands beside the body and press up into Upward-Facing Dog, then exhale back into Downward-Facing Dog and breathe.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 36,
+      "start_s": 829,
+      "end_s": 873,
+      "phase": "main",
+      "name": "Boat Pose",
+      "exercise_id": "boat-pose",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "seated",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "core",
+        "quads"
+      ],
+      "description": "Hop the feet forward, cross the ankles and come through to sit. Balance on the sit bones with the feet lifted and hold.",
+      "cues": [
+        "Drop the shoulders away from the ears"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 37,
+      "start_s": 873,
+      "end_s": 892,
+      "phase": "main",
+      "name": "Boat Pose Leg Extension",
+      "exercise_id": "boat-to-low-boat",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "seated",
+      "side": "alternating",
+      "reps": 10,
+      "targets": [
+        "core",
+        "quads"
+      ],
+      "description": "In Boat Pose, extend one leg straight, bring it back to center, then extend the other.",
+      "cues": [
+        "Easier: hands on the mat behind you",
+        "Easier still: lower onto the elbows"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "n": 38,
+      "start_s": 892,
+      "end_s": 908,
+      "phase": "main",
+      "name": "Knees-to-Chest Pose",
+      "exercise_id": "knees-to-chest-pose",
+      "kind": "rest",
+      "mode": "hold",
+      "position": "supine",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "lower_back",
+        "hips"
+      ],
+      "description": "Roll down onto the back and hug the knees into the chest.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 39,
+      "start_s": 908,
+      "end_s": 937,
+      "phase": "main",
+      "name": "Bicycle Crunch",
+      "exercise_id": "bicycle-crunch",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "alternating",
+      "reps": 20,
+      "targets": [
+        "obliques",
+        "core"
+      ],
+      "description": "Lie on the back with the hands behind the head and curl the shoulders up. Twist one elbow toward the opposite knee while the other leg extends, then switch.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 40,
+      "start_s": 937,
+      "end_s": 949,
+      "phase": "main",
+      "name": "Bicycle Crunch",
+      "exercise_id": "bicycle-crunch",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "alternating",
+      "reps": 20,
+      "variation": "double time",
+      "targets": [
+        "obliques",
+        "core"
+      ],
+      "description": "Lie on the back with the hands behind the head and curl the shoulders up. Twist elbow to opposite knee at a fast pace while the other leg extends.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 41,
+      "start_s": 952,
+      "end_s": 967,
+      "phase": "cooldown",
+      "name": "Supine Spinal Twist",
+      "exercise_id": "supine-spinal-twist",
+      "kind": "stretch",
+      "mode": "hold",
+      "position": "supine",
+      "side": "right",
+      "reps": null,
+      "targets": [
+        "spine",
+        "lower_back",
+        "obliques"
+      ],
+      "description": "Lying on the back, drop both bent knees to the right and open the left arm out to the side.",
+      "cues": [
+        "Come back to the breath"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 42,
+      "start_s": 967,
+      "end_s": 993,
+      "phase": "cooldown",
+      "name": "Supine Spinal Twist",
+      "exercise_id": "supine-spinal-twist",
+      "kind": "stretch",
+      "mode": "hold",
+      "position": "supine",
+      "side": "left",
+      "reps": null,
+      "targets": [
+        "spine",
+        "lower_back",
+        "obliques"
+      ],
+      "description": "Lying on the back, drop both bent knees to the left and open the right arm out to the side.",
+      "cues": [
+        "Slow the heart rate with the breath"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 43,
+      "start_s": 1003,
+      "end_s": 1018,
+      "phase": "cooldown",
+      "name": "Seated Meditation",
+      "exercise_id": "easy-pose",
+      "kind": "breath",
+      "mode": "hold",
+      "position": "seated",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "spine"
+      ],
+      "description": "Sit comfortably with the hands on the knees and take a deep breath. Bring the hands together at the heart and bow the head.",
+      "cues": [
+        "Drop the shoulders"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

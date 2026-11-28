@@ -1,0 +1,25 @@
+{
+ "provider": "loom",
+ "id": "fcc01f314f404711b143d957f93600bd",
+ "share_url": "https://www.loom.com/share/fcc01f314f404711b143d957f93600bd",
+ "oembed_url": "https://www.loom.com/v1/oembed?url=https%3A%2F%2Fwww.loom.com%2Fshare%2Ffcc01f314f404711b143d957f93600bd",
+ "fetched_at": "2026-11-16T15:20:35Z",
+ "status": "ok",
+ "http_status": 200,
+ "error": null,
+ "blocks_linking": 5,
+ "oembed": {
+  "type": "video",
+  "version": "1.0",
+  "html": "<iframe src=\"https://www.loom.com/embed/fcc01f314f404711b143d957f93600bd\" frameborder=\"0\" width=\"1706\" height=\"1280\" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>",
+  "height": 1280,
+  "width": 1706,
+  "provider_name": "Loom",
+  "provider_url": "https://www.loom.com",
+  "thumbnail_height": 1280,
+  "thumbnail_width": 1706,
+  "thumbnail_url": "https://cdn.loom.com/sessions/thumbnails/fcc01f314f404711b143d957f93600bd-daee70ace99a1d18.gif",
+  "duration": 29.333333,
+  "title": "Hip aeroplane supported"
+ }
+}

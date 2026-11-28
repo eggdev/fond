@@ -1,0 +1,26 @@
+{
+  "id": "kneeling-torso-twists",
+  "name": "Kneeling Torso Twists",
+  "kind": "mobility",
+  "position": "kneeling",
+  "end_position": "kneeling",
+  "targets": ["spine", "obliques", "upper_back", "hip_flexors"],
+  "unilateral": false,
+  "description": "Kneel tall on both knees with the hips pushed forward and the arms loosely raised in front. Swing the chest and arms around to one side, then back through the middle to the other side, while the hips stay facing forward.",
+  "cues": ["Keep the upper body tall.", "Squeeze the glutes to keep the hips forward.", "Let the arms swing freely with the turn."],
+  "mode": "reps",
+  "rep_s": 2.1,
+  "equipment": [],
+  "videos": ["0b869df79e464471987347581dcc5218"],
+  "animation": {
+    "status": "approximate",
+    "motion": "own",
+    "limits": "The arms keep one fixed shape while the chest turns; in the video they swing loosely, one reaching back and one across the chest. The head cannot turn with the chest."
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "Filmed from an angle in front. The twist is quick and continuous: one swing to each side takes about 2.1 s together. The twist angle (about 60 degrees each way) is estimated, because the camera angle hides it."
+}

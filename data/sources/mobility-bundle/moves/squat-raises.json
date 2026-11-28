@@ -1,0 +1,38 @@
+{
+  "id": "squat-raises",
+  "name": "Squat Raises",
+  "kind": "mobility",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+    "hamstrings",
+    "calves",
+    "ankles",
+    "hips",
+    "lower_back"
+  ],
+  "unilateral": false,
+  "description": "Squat down low and put both hands flat on the mat in front of the feet. Keep the hands down and push the hips up until the legs are almost straight, then bend the knees and sink back into the squat.",
+  "cues": [
+    "Keep the hands planted the whole time.",
+    "Let the head hang as the hips rise.",
+    "Sink fully back down each time."
+  ],
+  "mode": "reps",
+  "rep_s": 3.9,
+  "equipment": [],
+  "videos": [
+    "07e08fcd8f26460da5f568bb5d23ba96"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "own",
+    "limits": ""
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "high",
+  "notes": "Filmed from the front; the motion is shown from the side because the movement is forward and up. About 3.9 s per rep. The coach's tip text speaks of a back glute and a hip flexor stretch, which does not match the clip; the card follows the clip."
+}

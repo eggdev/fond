@@ -1,0 +1,39 @@
+{
+ "title": "Hills and sprints ride, 45 minutes",
+ "request": {"minutes": 45, "focus": [], "style": "45 minute Peloton class, hills and sprints, hard",
+             "notes": "A ride session: one 40 minute ride of the Hills and sprints shape, then 5 minutes of stretches off the bike. Hard: the shape as written, with the climbs and sprints done twice and the second round 3 to 5 resistance heavier, so the class builds. Defaults used: nothing to avoid, impact at most low, skill at most 2. No warm up block: the ride opens with its own warm up segments."},
+ "blocks": [
+  {"kind": "ride", "title": "Hills and sprints: two climbs, eight sprints",
+   "segments": [
+    {"type": "warm_up", "position": "seated", "cadence_rpm": [85, 95], "resistance": [20, 28], "effort": "easy", "seconds": 180, "cue": "Easy legs. Let the breathing settle."},
+    {"repeat": 2, "segments": [
+     {"type": "warm_up", "position": "seated", "cadence_rpm": [95, 105], "resistance": [22, 28], "effort": "easy", "seconds": 20, "name": "Spin-up", "cue": "Quick light legs for 20 seconds."},
+     {"type": "warm_up", "position": "seated", "cadence_rpm": [85, 95], "resistance": [20, 28], "effort": "easy", "seconds": 40, "cue": "Back to an easy spin."}]},
+    {"type": "flat", "position": "seated", "cadence_rpm": [85, 95], "resistance": [30, 38], "effort": "moderate", "seconds": 120, "cue": "Add resistance until the road feels real."},
+    {"type": "climb", "position": "seated", "cadence_rpm": [70, 80], "resistance": [40, 48], "effort": "moderate", "seconds": 120, "name": "First hill: the base", "cue": "The road tilts up. Sit tall and push down through the whole stroke."},
+    {"type": "climb", "position": "seated", "cadence_rpm": [65, 75], "resistance": [45, 52], "effort": "hard", "seconds": 120, "name": "First hill: steeper", "cue": "Add resistance. Slow, strong strokes."},
+    {"type": "climb", "position": "standing", "cadence_rpm": [60, 70], "resistance": [50, 58], "effort": "hard", "seconds": 60, "name": "First hill: the top", "cue": "Stand up and climb to the top. Hips over the pedals."},
+    {"type": "recovery", "position": "seated", "cadence_rpm": [80, 90], "resistance": [20, 28], "effort": "easy", "seconds": 120, "cue": "Sit down, drop the resistance and breathe."},
+    {"repeat": 4, "segments": [
+     {"type": "sprint", "position": "seated", "cadence_rpm": [100, 115], "resistance": [32, 40], "effort": "hard", "seconds": 30, "cue": "Fast legs. Stay smooth in the saddle."},
+     {"type": "recovery", "position": "seated", "cadence_rpm": [75, 85], "resistance": [20, 26], "effort": "easy", "seconds": 60, "cue": "Ease off and get the breath back."}]},
+    {"type": "flat", "position": "seated", "cadence_rpm": [85, 95], "resistance": [30, 38], "effort": "moderate", "seconds": 60, "cue": "Steady road. Get ready for the second hill."},
+    {"type": "climb", "position": "seated", "cadence_rpm": [70, 80], "resistance": [44, 50], "effort": "moderate", "seconds": 120, "name": "Second hill: the base", "cue": "Heavier than the first hill. Find a rhythm you can hold."},
+    {"type": "climb", "position": "seated", "cadence_rpm": [65, 75], "resistance": [48, 55], "effort": "hard", "seconds": 120, "name": "Second hill: steeper", "cue": "Add resistance again. Push and pull through each stroke."},
+    {"type": "climb", "position": "standing", "cadence_rpm": [60, 70], "resistance": [54, 62], "effort": "hard", "seconds": 90, "name": "Second hill: the top", "cue": "Out of the saddle. Keep the climb going to the top."},
+    {"type": "recovery", "position": "seated", "cadence_rpm": [80, 90], "resistance": [20, 28], "effort": "easy", "seconds": 120, "cue": "Sit down and let the legs spin."},
+    {"repeat": 4, "segments": [
+     {"type": "sprint", "position": "seated", "cadence_rpm": [100, 115], "resistance": [36, 44], "effort": "hard", "seconds": 30, "name": "Heavier sprint", "cue": "A little more resistance this time. Fast and strong."},
+     {"type": "recovery", "position": "seated", "cadence_rpm": [75, 85], "resistance": [20, 26], "effort": "easy", "seconds": 60, "cue": "Drop the resistance and breathe."}]},
+    {"type": "climb", "position": "seated", "cadence_rpm": [65, 75], "resistance": [48, 55], "effort": "hard", "seconds": 90, "name": "Last hill", "cue": "One more hill. Sit and grind."},
+    {"type": "climb", "position": "standing", "cadence_rpm": [60, 70], "resistance": [55, 62], "effort": "hard", "seconds": 60, "name": "Last hill: the top", "cue": "Stand and give it all you have left to the top."},
+    {"type": "cool_down", "position": "seated", "cadence_rpm": [75, 90], "resistance": [18, 25], "effort": "easy", "seconds": 180, "cue": "Slow the legs a little at a time. You did it."}]},
+  {"kind": "cool_down", "title": "Cool down: stretches off the bike",
+   "items": [
+    {"exercise_id": "standing-forward-fold", "mode": "hold", "hold_s": 45},
+    {"exercise_id": "downward-facing-dog", "mode": "hold", "hold_s": 45},
+    {"exercise_id": "low-lunge", "mode": "hold", "hold_s": 40},
+    {"exercise_id": "spinal-twist-holds", "mode": "hold", "hold_s": 30},
+    {"exercise_id": "knees-to-chest-pose", "mode": "hold", "hold_s": 60}]}
+ ]
+}

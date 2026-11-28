@@ -1,0 +1,36 @@
+{
+  "id": "triangle-good-morning",
+  "name": "Triangle Good Morning",
+  "kind": "mobility",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+    "hamstrings",
+    "glutes",
+    "lower_back",
+    "hips"
+  ],
+  "unilateral": true,
+  "description": "Stand with one foot forward and the other a long step back, both legs straight and the hands behind the head. Hinge forward over the front leg with a flat back until the chest is about level with the floor, then rise back up.",
+  "cues": [
+    "Keep both legs straight.",
+    "Go only as low as the back stays flat."
+  ],
+  "mode": "reps",
+  "rep_s": 4.8,
+  "equipment": [],
+  "videos": [
+    "5dd8aa7928b846ac813f377c6eec521e"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "own",
+    "limits": ""
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "high",
+  "notes": "Filmed outdoors from an angle in front. About 4.8 s per rep with a short pause at the bottom; one side for a while, then the other. Same stance and hinge as triangle-rdl, but with the hands on the head, so it has its own motion built from that one."
+}

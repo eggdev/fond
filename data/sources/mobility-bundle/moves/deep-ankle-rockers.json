@@ -1,0 +1,37 @@
+{
+  "id": "deep-ankle-rockers",
+  "name": "Deep Ankle Rockers",
+  "kind": "mobility",
+  "position": "kneeling",
+  "end_position": "kneeling",
+  "targets": [
+    "ankles",
+    "calves",
+    "shins",
+    "knees"
+  ],
+  "unilateral": true,
+  "description": "Kneel on one knee with the other foot planted flat close beside it and the hands on the mat in front. Rock the body forward so the front knee slides far past the toes while that heel stays on the floor, then rock back and sit the hips toward the back heel.",
+  "cues": [
+    "Keep the front heel pressed into the floor.",
+    "Rock forward until you feel the stretch at the ankle.",
+    "Let the hands carry some weight for balance."
+  ],
+  "mode": "reps",
+  "rep_s": 2.4,
+  "equipment": [],
+  "videos": [
+    "a6dc5ddb15604063b250823e818af6f4"
+  ],
+  "animation": {
+    "status": "approximate",
+    "motion": "own",
+    "limits": "The back is drawn straight where the coach rounds it, and the foot is one short line, so the deep ankle bend is shown mainly by the knee travelling forward."
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "Filmed from the side. About 2.4 s per rock forward and back. Which leg works in the clip is hard to see; the motion shows the left foot planted, and the player mirrors it for the other side."
+}

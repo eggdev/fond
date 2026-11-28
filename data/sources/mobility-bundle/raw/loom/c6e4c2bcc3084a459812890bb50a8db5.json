@@ -1,0 +1,25 @@
+{
+ "provider": "loom",
+ "id": "c6e4c2bcc3084a459812890bb50a8db5",
+ "share_url": "https://www.loom.com/share/c6e4c2bcc3084a459812890bb50a8db5",
+ "oembed_url": "https://www.loom.com/v1/oembed?url=https%3A%2F%2Fwww.loom.com%2Fshare%2Fc6e4c2bcc3084a459812890bb50a8db5",
+ "fetched_at": "2026-11-16T15:19:58Z",
+ "status": "ok",
+ "http_status": 200,
+ "error": null,
+ "blocks_linking": 3,
+ "oembed": {
+  "type": "video",
+  "version": "1.0",
+  "html": "<iframe src=\"https://www.loom.com/embed/c6e4c2bcc3084a459812890bb50a8db5\" frameborder=\"0\" width=\"1920\" height=\"1440\" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>",
+  "height": 1440,
+  "width": 1920,
+  "provider_name": "Loom",
+  "provider_url": "https://www.loom.com",
+  "thumbnail_height": 1440,
+  "thumbnail_width": 1920,
+  "thumbnail_url": "https://cdn.loom.com/sessions/thumbnails/c6e4c2bcc3084a459812890bb50a8db5-00001.gif",
+  "duration": 17.526667,
+  "title": "Low Lunge Glute Contract Relax (L)"
+ }
+}

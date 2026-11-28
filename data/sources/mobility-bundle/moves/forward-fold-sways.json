@@ -1,0 +1,19 @@
+{
+  "id": "forward-fold-sways",
+  "name": "Forward Fold Sways",
+  "kind": "stretch",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": ["hamstrings", "lower_back", "spine", "calves"],
+  "unilateral": false,
+  "description": "Fold forward from the hips with nearly straight legs and let the upper body hang, arms crossed with each hand holding the opposite elbow. Slowly swing the hanging torso toward one leg and then toward the other, letting the weight of the arms and head deepen the stretch.",
+  "cues": ["Let the head and neck relax completely.", "Keep the legs as straight as feels comfortable.", "Breathe slowly and let each sway go a little deeper."],
+  "mode": "flow",
+  "rep_s": 3.2,
+  "equipment": [],
+  "videos": ["785d65eb8f694d39b46ce1c26784606b", "492e5ec85e8042fbb61ea82271edfffc", "776b526f1b12441f8b6a61d9f5639509"],
+  "animation": {"status": "approximate", "motion": "own", "limits": "The spine is one straight segment, so the rounded, hanging back is drawn as a deep hinge at the hips."},
+  "same_as": {"library_id": null, "mobility_id": null},
+  "confidence": "medium",
+  "notes": "The main clip is filmed from the side, where the sway is hard to see; the two other clips are filmed from the front and show about 3.2 s for a full sway left and right. Done for time (60 s). The first library's standing-forward-fold is the still fold without the sway."
+}

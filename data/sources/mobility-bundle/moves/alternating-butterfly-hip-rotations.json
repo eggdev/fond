@@ -1,0 +1,19 @@
+{
+  "id": "alternating-butterfly-hip-rotations",
+  "name": "Alternating Butterfly Hip Rotations",
+  "kind": "mobility",
+  "position": "seated",
+  "end_position": "seated",
+  "targets": ["hips", "glutes", "inner_thighs", "hip_flexors"],
+  "unilateral": false,
+  "description": "Sit in a butterfly with the soles together and the palms pressed together at the chest. Lift one knee up in front, then turn the hip so that shin swings out and around behind you, and lower the leg with the knee out to the side. Lift it back through the same path into the butterfly, then do the other leg.",
+  "cues": ["Keep the leg off the floor for as much of the circle as you can.", "Sit tall; do not lean away from the moving leg.", "Move slowly and place the leg down softly."],
+  "mode": "reps",
+  "rep_s": 10.5,
+  "equipment": [],
+  "videos": ["9790e62c6ad94c5ca027037e750cf4f1"],
+  "animation": {"status": "approximate", "motion": "own", "limits": "The figure's path between the key positions is simplified; the coach keeps the knee higher and the circle rounder, and the trunk stays straight instead of leaning slightly."},
+  "same_as": {"library_id": null, "mobility_id": null},
+  "confidence": "low",
+  "notes": "Filmed from a front angle, which hides part of the circle. Each side takes about 5 s (lift, swing back, short pause, return), so a left-and-right pass is about 10.5 s. The hands stay pressed together in front of the chest throughout."
+}

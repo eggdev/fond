@@ -1,0 +1,3212 @@
+[
+ {
+  "fetched_at": "2026-11-16T15:10:35Z",
+  "id": "1434c084-505e-8170-86a3-000c0bd4e7aa",
+  "role": "reader",
+  "space_id": "ef6f339f-ce89-4dde-bf4a-93cdc72e0f81",
+  "table": "collection_view",
+  "value": {
+   "alive": true,
+   "created_by_id": "4a34d437-a7c2-4d8d-8576-82a096cb89bf",
+   "created_by_table": "notion_user",
+   "created_time": 1769608313888,
+   "format": {
+    "collection_group_aggregation": {
+     "aggregator": "count",
+     "enforceMaxAggregationLimit": true
+    },
+    "collection_group_by": {
+     "hideEmptyGroups": true,
+     "property": "[_eA",
+     "sort": {
+      "type": "manual"
+     },
+     "type": "multi_select"
+    },
+    "collection_groups": [
+     {
+      "property": "[_eA",
+      "value": {
+       "type": "multi_select",
+       "value": "Week 1"
+      }
+     },
+     {
+      "hidden": false,
+      "property": "[_eA",
+      "value": {
+       "type": "multi_select",
+       "value": "Week 2"
+      }
+     },
+     {
+      "hidden": false,
+      "property": "[_eA",
+      "value": {
+       "type": "multi_select",
+       "value": "Week 3"
+      }
+     },
+     {
+      "hidden": false,
+      "property": "[_eA",
+      "value": {
+       "type": "multi_select",
+       "value": "Week 4"
+      }
+     },
+     {
+      "emptyHidden": true,
+      "hidden": true,
+      "property": "[_eA",
+      "value": {
+       "type": "multi_select"
+      }
+     }
+    ],
+    "collection_pointer": {
+     "id": "1434c084-505e-81a3-b5cf-000b40188b69",
+     "spaceId": "ef6f339f-ce89-4dde-bf4a-93cdc72e0f81",
+     "table": "collection"
+    },
+    "gallery_cover": {
+     "type": "page_cover"
+    },
+    "gallery_cover_aspect": "cover",
+    "gallery_cover_size": "small",
+    "gallery_properties": [
+     {
+      "property": "title",
+      "visible": true
+     },
+     {
+      "property": "UCdk",
+      "visible": true
+     },
+     {
+      "property": "[_eA",
+      "visible": true
+     }
+    ],
+    "table_properties": [
+     {
+      "property": "title",
+      "visible": true,
+      "width": 100
+     },
+     {
+      "property": "UCdk",
+      "visible": true,
+      "width": 200
+     }
+    ],
+    "table_wrap": true
+   },
+   "id": "1434c084-505e-8170-86a3-000c0bd4e7aa",
+   "last_edited_time": 1769608313888,
+   "page_sort": [
+    "e18ee7d5-beb8-42c4-9546-3d40396ecd56",
+    "939da4d1-b3a1-4be2-ab1f-337c5d381107",
+    "b60e8dd6-77b0-4dbe-b0de-df544814bfe5",
+    "ed595d1a-ce95-4f05-9450-d824ba6bedc4",
+    "2661a43c-2470-4954-b687-820ba49be1f4",
+    "1434c084-505e-8196-aea3-d7f5f80dda4c",
+    "c78e3820-2ff6-4e27-b765-8eba1f42aa6c",
+    "f79a50b2-d12e-4a28-a183-6993479eb43b",
+    "fff4c084-505e-818e-921c-da6dd91129ba",
+    "10e4c084-505e-8090-8ae5-e04972fca589",
+    "10e4c084-505e-803b-8e15-c67dcd53d021",
+    "fff4c084-505e-8123-99ad-f365049f1c06",
+    "1434c084-505e-81f7-a7cc-f7b8816e5bae",
+    "12d4c084-505e-8043-80a7-c3d564628e5c",
+    "1434c084-505e-8122-8021-da46a9c91697",
+    "1434c084-505e-81e0-83be-dfd225a67419",
+    "12d4c084-505e-8057-a42f-d7a0f47c4eff",
+    "1284c084-505e-8183-94e7-f7454d79f10e",
+    "2f64c084-505e-805f-9de1-ebb3f8eec26e",
+    "1434c084-505e-81fd-9f4e-cb069e50f6d1",
+    "12d4c084-505e-804d-896e-da65088ceb82",
+    "1434c084-505e-816c-b678-ec7ea136434e",
+    "1434c084-505e-814a-bc88-e5a5ede44523",
+    "12d4c084-505e-8060-98f1-e13528767167",
+    "1284c084-505e-81f4-a806-ec9ef8e3b412",
+    "1434c084-505e-8170-a031-e55b5462adbb",
+    "12d4c084-505e-809c-a0ac-e014d8fe0d57",
+    "1284c084-505e-81d9-94c2-e9b05b9b7e77",
+    "12d4c084-505e-8026-bbe9-d964534852f8",
+    "1284c084-505e-8109-9fa8-d7e6fff9b639",
+    "1284c084-505e-8159-97ee-c9751bc11f68",
+    "1434c084-505e-8124-a9a3-cf7c79eab6fd",
+    "12d4c084-505e-8062-b58e-f9b7302bc7e1",
+    "1434c084-505e-81c2-ab9d-f0b2b685d30e",
+    "12d4c084-505e-80f8-97f0-e49300e94124",
+    "12d4c084-505e-8091-b6ed-da03db616c7b",
+    "1434c084-505e-81d6-adb4-edd3669a1190",
+    "1434c084-505e-8119-a033-c76b70d322c7",
+    "1434c084-505e-81bd-9ffc-da990f5544d7",
+    "1434c084-505e-8174-8c66-f4fbde07992f",
+    "12d4c084-505e-803d-83ef-d54c908e81cb",
+    "12d4c084-505e-804e-ab20-e4618cd30c21",
+    "12d4c084-505e-80f2-a272-fc9f13a042ab",
+    "12d4c084-505e-80fd-b093-e3c43466289a",
+    "12d4c084-505e-80ae-99f7-fec6cb617e3d",
+    "12d4c084-505e-8086-bcf5-c505e29d3dfd",
+    "12d4c084-505e-8039-b4ca-c878db546bd6",
+    "1284c084-505e-8147-9536-e09b7b6a3b6b",
+    "1434c084-505e-81ed-8b11-e02e6e6c754a",
+    "1434c084-505e-8101-ab73-c98d248f924c",
+    "1284c084-505e-81c9-a987-ef6c62df6f51",
+    "12d4c084-505e-80dd-9399-ca35f1150af2",
+    "12d4c084-505e-808d-903d-d1e8cb1019cc",
+    "12d4c084-505e-80a1-a929-f015c575650e",
+    "12d4c084-505e-8052-9aef-f13558911791",
+    "1284c084-505e-817b-8a1f-ddbf860a5205",
+    "1284c084-505e-81ac-a63f-c5e52955ed38",
+    "1284c084-505e-81f8-9e65-e5cb84fc3353",
+    "1284c084-505e-81f1-aed6-d6bd9a5b9869",
+    "fff4c084-505e-81f5-9ae2-d668f05e8f8d",
+    "1434c084-505e-8185-8670-e414005ad19b",
+    "1434c084-505e-8180-9880-d6e9af4c1ee3",
+    "1434c084-505e-8130-b244-d7a47895c9e3",
+    "1434c084-505e-8120-b542-f4aa01884a48",
+    "1434c084-505e-81f1-9045-f420de744880",
+    "12d4c084-505e-8053-a824-fe3973a78baa",
+    "12d4c084-505e-808c-99c4-f5fe9d040bd1",
+    "12d4c084-505e-80ef-965f-e4eba65f20e2",
+    "1284c084-505e-81fe-a5aa-f4823825020e",
+    "1284c084-505e-8142-be97-f5d13b4f3888",
+    "1284c084-505e-812e-bb56-dd7e9334cf65",
+    "1284c084-505e-81d0-99fd-fe1c8a13fef0",
+    "1434c084-505e-81da-acb1-e3384aca1a8a",
+    "1434c084-505e-8189-afac-d0d4d630a8c5",
+    "1434c084-505e-8109-886b-f8b88332e5a6",
+    "1434c084-505e-815c-8496-e9a4ae803450",
+    "2f64c084-505e-8036-8ff5-d9cdb28f7f66",
+    "1434c084-505e-81ad-83f9-d01065f2afc6",
+    "1434c084-505e-81b4-9b78-c7a7bb7fd6e3",
+    "1434c084-505e-8171-a3d1-edfaad427025",
+    "1434c084-505e-81fc-98b9-ff8a0fc908d9",
+    "1434c084-505e-81d7-b79a-d950bcb2551b",
+    "1284c084-505e-8190-958a-e10cb1faa4c2",
+    "1284c084-505e-8136-9537-eee220027344",
+    "1284c084-505e-816d-acc5-f50e8e1cecbf",
+    "1284c084-505e-8119-90c4-efa125503bfa",
+    "10e4c084-505e-80fe-99d1-fc33b3443126",
+    "1284c084-505e-8121-b1ef-c14ad4d6ec0c",
+    "1284c084-505e-81a3-b4a5-f3e48b77a533",
+    "fff4c084-505e-8162-8059-c97459528aae",
+    "dbc99777-3734-4f42-8807-69347c4341e5",
+    "78804a8a-5273-48a6-8796-63a3f13b621a",
+    "e8a2686c-4d17-48b0-852e-5e0b7d4618d2",
+    "fff4c084-505e-81ac-80ed-f0087a623490",
+    "92bca791-12ac-4d5d-a1ee-336be98f95e4",
+    "fff4c084-505e-81ab-ab2d-e47f3ee58707",
+    "fff4c084-505e-81e1-945c-d2accec41521",
+    "fff4c084-505e-817b-a54e-c8b626ebd24f",
+    "fff4c084-505e-81ab-93ea-e11f89c9be87",
+    "fff4c084-505e-81a7-a5a4-c30403a7664e",
+    "fff4c084-505e-813d-a9b3-d62ca67a1416",
+    "fff4c084-505e-8186-a930-e1e4449a4544",
+    "fff4c084-505e-8194-85a9-da182dee4e24",
+    "fff4c084-505e-81aa-b634-e2806ed38adb",
+    "fff4c084-505e-8114-a08e-e1caaf7bc383",
+    "875834dd-3233-4ced-a4cc-311800212ce7",
+    "fff4c084-505e-8181-b993-c5ad8492d565",
+    "fff4c084-505e-812b-81f6-ea36d7cfbad1",
+    "fff4c084-505e-81df-8386-c837a480dced",
+    "fff4c084-505e-81a4-924e-c6054cdb8277",
+    "fff4c084-505e-8152-b6b3-da46257e21f1",
+    "fff4c084-505e-81d9-a84f-ed7eee4df7ad",
+    "12d4c084-505e-8015-a93e-fe960f124d64",
+    "12d4c084-505e-80bc-81a4-e792fa096954",
+    "1284c084-505e-8118-9a19-c4637910194c",
+    "1284c084-505e-81b1-91b0-d3530384bdd8",
+    "fff4c084-505e-8138-aef0-c259543be6f3",
+    "fff4c084-505e-81d5-869c-fde9178fa3c8",
+    "fff4c084-505e-8197-9fb6-e667153989a9",
+    "fff4c084-505e-81e1-aead-cbc09098cea6",
+    "fff4c084-505e-8164-97ff-d420902ce449",
+    "fff4c084-505e-81e4-a527-e442cff6900d",
+    "fff4c084-505e-81f1-8b02-fec41c3a5d7e",
+    "fff4c084-505e-8150-9516-e009770bf54b",
+    "36283422-d7bb-4cb8-af09-0229f389d214",
+    "7269d4f9-ba51-4a83-b3fd-16491d9d1b43",
+    "b101537c-3004-4a6c-8446-aa91029b78b1",
+    "f8930f36-568b-44d3-9e7f-b161bb46e8fd",
+    "ca1ddadf-8e81-437b-a160-19aadd7219d2",
+    "26dce049-3221-4e2f-8c24-38d443aa3a7c",
+    "6445de53-edd6-479e-b9cd-86690bd88c07",
+    "8ca88a64-87b4-431b-889b-9c47c91083eb",
+    "148a3a6a-3fb0-4a51-a011-af15c1166aae",
+    "40b946bd-0a14-4179-a225-4f50c188d5d9",
+    "35f15850-d6c6-46a1-8541-1ad1589888a0",
+    "83e5385b-ca07-413d-a4ae-62cda81cbc14",
+    "70091197-eb42-410f-8006-96598d50729d",
+    "2e300efd-ee98-4154-923f-f1e60e84b62e",
+    "13087d63-4fd2-4d39-8f43-d6eb06375199",
+    "33e29eeb-07e7-4aaf-841c-3de08546c0a9",
+    "ae46b62d-49be-4277-9c2f-044b4bb33aa1",
+    "4764e2eb-66aa-4233-bd6c-19ce83ed7942",
+    "5a858972-9a9c-4e78-8461-ccb3bb7acdad",
+    "5c4b66c9-fee7-446f-91a9-89a6e51e830b",
+    "d8e6f600-58db-444d-bcfe-61ee31269737",
+    "fbaadf74-1a2e-4b9c-a88e-90fd11acf095",
+    "4d495175-2e05-4fa2-bd34-5e7be288254a",
+    "5ecffd19-2d6a-4b87-bff9-ed3f5eaf0185",
+    "dc1551e7-b4b7-4adc-a37a-6bc7c30221a6",
+    "206f6e78-a2ac-443f-b33c-1b4ee6425331",
+    "3c0f6f34-959d-4522-8a06-eff174ebe57f",
+    "c4310295-a41d-401d-a63a-221ffa2a4643",
+    "33310f06-2efb-4bc7-90d3-5a687e4c3417",
+    "1e41c9b8-1896-455f-84c2-5567499ea8aa",
+    "750bfe33-43d5-4ad5-b181-8aa5f6c75002",
+    "5dd9c5ae-5d6a-4d65-bece-f9106d6960c0",
+    "dbd7bf1d-1951-4f09-ac78-1ebe75d3a9a7",
+    "b3346aa7-7122-4b8f-a736-1e62e4f02544",
+    "18755fe6-d018-4372-9a5d-e4e767ea057d",
+    "e45aa1e5-4184-44d5-af19-90369349fea0",
+    "f8b9cbfc-d934-4249-a2cc-c5bc822d9067",
+    "28aae4ed-9c42-4a8d-b3f0-79a15097f32f",
+    "e36e4aa9-9bf4-4b08-869d-187720225665",
+    "26a368f1-55f3-456c-aadc-086e2f1dc765",
+    "4e9a45b0-d87a-49df-a2d2-8ee41892a692",
+    "4c3786c4-efcb-4901-8b08-56f4a2b8c8d0",
+    "fdd1f34a-ef38-41a8-9195-40d000866d4f",
+    "aab07970-be87-4a1e-8f02-5c4a9dad2e25",
+    "94ff6261-d9a8-49c3-8cfb-6caff0c1a627",
+    "dca43697-d3e2-49ba-8e55-2635f2e337d0",
+    "f371e10a-a833-4b3e-921a-ee2c0bad579e",
+    "83ddd758-58c3-4f4d-9127-6a3ce873f5a9",
+    "5b864065-8603-4f42-a37a-8386e59a8bff",
+    "fb660312-4f9b-4ee9-9e5f-06c3118f20ff",
+    "e6d24d2a-43de-4d1c-abb9-116d7df4f2b1",
+    "7554f045-1c52-491a-b8ec-1c8a998620a1",
+    "821a1e9a-d17d-443d-a35b-3ff774d98107",
+    "9e9ce8a9-82fe-450a-ae79-3f0ef380717d",
+    "1f9e99e3-aa7f-4657-967a-32ed4751473f",
+    "3ebd86d5-14a5-4665-b756-6f6f8a627d7e",
+    "0e0e7567-f3d2-4ecc-8440-9c69370857a6",
+    "c15827dd-4b25-4694-afdc-30b38df9843e",
+    "a65a1a06-1140-4860-8fff-a4ff3a979ad8",
+    "96a93bb4-38bc-4a2d-b3a9-f9ff88d20124",
+    "3a93b754-c052-4401-8e69-1a6f63433482",
+    "6b98f6eb-9282-4db5-b0c7-6f6e9fae96e9"
+   ],
+   "parent_id": "1434c084-505e-81d9-b953-fb232366ef35",
+   "parent_table": "block",
+   "space_id": "ef6f339f-ce89-4dde-bf4a-93cdc72e0f81",
+   "type": "gallery",
+   "version": 5
+  }
+ },
+ {
+  "fetched_at": "2026-11-16T15:10:33Z",
+  "id": "166c91ea-b7d8-8101-9edf-000cba080f5b",
+  "role": "reader",
+  "space_id": "019b632e-922c-48ad-af10-8a1b2eba47a8",
+  "table": "collection_view",
+  "value": {
+   "alive": true,
+   "format": {
+    "collection_group_aggregation": {
+     "aggregator": "count",
+     "enforceMaxAggregationLimit": true
+    },
+    "collection_group_by": {
+     "hideEmptyGroups": true,
+     "property": "[_eA",
+     "sort": {
+      "type": "manual"
+     },
+     "type": "multi_select"
+    },
+    "collection_groups": [
+     {
+      "property": "[_eA",
+      "value": {
+       "type": "multi_select",
+       "value": "Week 1"
+      }
+     },
+     {
+      "hidden": false,
+      "property": "[_eA",
+      "value": {
+       "type": "multi_select",
+       "value": "Week 2"
+      }
+     },
+     {
+      "hidden": false,
+      "property": "[_eA",
+      "value": {
+       "type": "multi_select",
+       "value": "Week 3"
+      }
+     },
+     {
+      "hidden": false,
+      "property": "[_eA",
+      "value": {
+       "type": "multi_select",
+       "value": "Week 4"
+      }
+     },
+     {
+      "hidden": true,
+      "property": "[_eA",
+      "value": {
+       "type": "multi_select"
+      }
+     }
+    ],
+    "collection_pointer": {
+     "id": "6de6ccde-696c-4d17-b5a6-8f5d47fedda8",
+     "spaceId": "ef6f339f-ce89-4dde-bf4a-93cdc72e0f81",
+     "table": "collection"
+    },
+    "gallery_cover": {
+     "type": "page_cover"
+    },
+    "gallery_cover_aspect": "cover",
+    "gallery_cover_size": "small",
+    "gallery_properties": [
+     {
+      "property": "title",
+      "visible": true
+     },
+     {
+      "property": "UCdk",
+      "visible": true
+     },
+     {
+      "property": "[_eA",
+      "visible": true
+     }
+    ],
+    "table_properties": [
+     {
+      "property": "title",
+      "visible": true,
+      "width": 100
+     },
+     {
+      "property": "UCdk",
+      "visible": true,
+      "width": 200
+     }
+    ],
+    "table_wrap": true
+   },
+   "id": "166c91ea-b7d8-8101-9edf-000cba080f5b",
+   "page_sort": [
+    "e18ee7d5-beb8-42c4-9546-3d40396ecd56",
+    "939da4d1-b3a1-4be2-ab1f-337c5d381107",
+    "b60e8dd6-77b0-4dbe-b0de-df544814bfe5",
+    "ed595d1a-ce95-4f05-9450-d824ba6bedc4",
+    "2661a43c-2470-4954-b687-820ba49be1f4",
+    "ad992790-d1bb-4e84-8f34-e3d0a2a0f753",
+    "b03e3235-3a2c-4f4a-8a16-89924146fb6d",
+    "beceb787-9d03-4c3d-8d7f-667b66d24001",
+    "c985b04f-d5b1-410f-b622-047cbac02165",
+    "3ae3b7ea-8a2e-4eb3-b460-b8a594e9b48d",
+    "58ea7888-9b5c-48db-93f6-5d4260c7d97f",
+    "69bfcf1a-f891-46b0-bfbe-b5080f4abae1",
+    "c78e3820-2ff6-4e27-b765-8eba1f42aa6c",
+    "f79a50b2-d12e-4a28-a183-6993479eb43b",
+    "0171e809-97b7-4a64-a9d9-fa3314102dc4",
+    "d157034b-1d5d-4769-9ab3-a6cb82eeb5c2",
+    "dbc99777-3734-4f42-8807-69347c4341e5",
+    "78804a8a-5273-48a6-8796-63a3f13b621a",
+    "75eae6cb-61c5-46d4-b5d9-d397dab0d382",
+    "e8a2686c-4d17-48b0-852e-5e0b7d4618d2",
+    "eff93af2-bb80-4a5f-8c8f-f5b9c7c06ce8",
+    "7be0f796-f0ba-4786-807b-0ee617795758",
+    "b8c73117-7940-4cc9-ae54-ecff336dc8de",
+    "613342dd-9d2b-48d0-b98d-10ac55667466",
+    "92bca791-12ac-4d5d-a1ee-336be98f95e4",
+    "d74ffc1c-5292-4588-b337-78872754017b",
+    "72c11647-753e-4921-9b76-bf778f9f7510",
+    "ceca3537-0fbc-41b8-937f-7260f28facd0",
+    "7ad7fc16-9540-4e43-b47c-5170641162ea",
+    "a94f8605-a285-4a0e-b4d0-c1187a8f19e3",
+    "3bf8de5f-b8c3-47f4-88a9-e033e585ed82",
+    "d2e26c70-06c4-4588-bb72-295f24ff10e1",
+    "be0d1693-e46c-4e8e-bdae-27ba7cf3ae69",
+    "5ab44e07-0b49-4c5c-a5e0-79b9d9a11b51",
+    "6a065061-b6fc-4944-8cff-5eb53264d26d",
+    "c7d8adf7-4122-46d7-ae44-d751d4efcfeb",
+    "218d35f1-85f7-4012-b5f5-49cc5aa616be",
+    "22cac056-61ad-48c6-9ac8-e18e9b58b0fd",
+    "d2308762-1e95-411d-85b8-abc24c934a85",
+    "b6927dab-8d66-4ab6-b02a-72a6a1f13dbc",
+    "db166584-3298-495f-a0c6-d7993c46cd3f",
+    "daa3836f-dfa4-4bc4-a3a2-966c9cb2cde5",
+    "d7fd77a5-a7a6-46de-8b35-552d3658b0ea",
+    "b8fa4cc1-eac6-4332-989c-b345af7e297e",
+    "8fb0ac9a-cad6-444e-a33f-1c7808e9f06c",
+    "bc8e5a4d-68a6-4942-b77d-7e1c9d993bca",
+    "d079e424-b31e-4467-b248-846a2175e77f",
+    "525af5f3-aa89-411b-af96-8c2aa850678e",
+    "2e4974cb-12ee-4021-9302-08c4bdbed0a5",
+    "1690457f-f8d7-426f-bd23-e87a7e1b931c",
+    "3eff6f67-aed6-4aca-a7ba-5e7f0c0f9de3",
+    "74f4689d-dca8-45af-8413-16663cb96a89",
+    "cdd5be8c-ed5c-4ff3-84a8-2f354e1870f3",
+    "2bb111a9-eb5c-4a22-aa99-41aa398f1f5f",
+    "abc1b0b2-6837-4eca-a50c-ca7a556fe527",
+    "4b1dc257-488e-43e8-9b5b-93b452df3d81",
+    "0b37ad40-aa57-4638-85b5-e8bdc7fe919d",
+    "72829f5c-c7a8-410e-8f94-57e2c8cea41b",
+    "ffbb0f67-2ddf-4c8b-803e-fe8028e46459",
+    "919a8140-daa9-4b21-b1c7-926c2304d722",
+    "5fa7b611-21b7-471b-aefc-ddd43c1f1333",
+    "fc7b15ef-4e31-4e71-9d6e-857c568d5f37",
+    "19641e13-4d11-445f-8982-358fec6dfe8d",
+    "875834dd-3233-4ced-a4cc-311800212ce7",
+    "3807ea76-8aef-4440-91c6-0729e2d47cee",
+    "4a32119e-d506-4cfc-a7d5-c86b4362b196",
+    "abd635e5-772b-4f57-a15a-ab8c92b4ac9b",
+    "2d69c9de-992f-40fc-98c2-3c03a6465e07",
+    "6983ed88-3e06-450d-8539-630a2bb63e93",
+    "eec78c42-5b03-4e2a-90ee-0a03e96370e1",
+    "8cbe8419-56c7-437e-a2f3-e80ff0748d9f",
+    "124e7828-3e50-44e0-83eb-d9ddda500411",
+    "46fc565e-7073-4c55-ba9c-f3900b4aa698",
+    "dc1a4112-2c37-49c7-9925-dffb584e459c",
+    "b4d10058-3fc2-43db-9c82-493a3d511e84",
+    "78cee303-7a67-43ef-b85b-92566dc05ee4",
+    "8247b29d-6263-4e71-aae7-b6adf6fa0752",
+    "1bc37d82-8f95-45cb-bed5-1f062ec93eaa",
+    "36283422-d7bb-4cb8-af09-0229f389d214",
+    "7269d4f9-ba51-4a83-b3fd-16491d9d1b43",
+    "b101537c-3004-4a6c-8446-aa91029b78b1",
+    "f8930f36-568b-44d3-9e7f-b161bb46e8fd",
+    "ca1ddadf-8e81-437b-a160-19aadd7219d2",
+    "26dce049-3221-4e2f-8c24-38d443aa3a7c",
+    "6445de53-edd6-479e-b9cd-86690bd88c07",
+    "8ca88a64-87b4-431b-889b-9c47c91083eb",
+    "148a3a6a-3fb0-4a51-a011-af15c1166aae",
+    "40b946bd-0a14-4179-a225-4f50c188d5d9",
+    "35f15850-d6c6-46a1-8541-1ad1589888a0",
+    "83e5385b-ca07-413d-a4ae-62cda81cbc14",
+    "70091197-eb42-410f-8006-96598d50729d",
+    "2e300efd-ee98-4154-923f-f1e60e84b62e",
+    "13087d63-4fd2-4d39-8f43-d6eb06375199",
+    "33e29eeb-07e7-4aaf-841c-3de08546c0a9",
+    "ae46b62d-49be-4277-9c2f-044b4bb33aa1",
+    "4764e2eb-66aa-4233-bd6c-19ce83ed7942",
+    "5a858972-9a9c-4e78-8461-ccb3bb7acdad",
+    "5c4b66c9-fee7-446f-91a9-89a6e51e830b",
+    "d8e6f600-58db-444d-bcfe-61ee31269737",
+    "fbaadf74-1a2e-4b9c-a88e-90fd11acf095",
+    "4d495175-2e05-4fa2-bd34-5e7be288254a",
+    "5ecffd19-2d6a-4b87-bff9-ed3f5eaf0185",
+    "dc1551e7-b4b7-4adc-a37a-6bc7c30221a6",
+    "206f6e78-a2ac-443f-b33c-1b4ee6425331",
+    "3c0f6f34-959d-4522-8a06-eff174ebe57f",
+    "c4310295-a41d-401d-a63a-221ffa2a4643",
+    "33310f06-2efb-4bc7-90d3-5a687e4c3417",
+    "1e41c9b8-1896-455f-84c2-5567499ea8aa",
+    "750bfe33-43d5-4ad5-b181-8aa5f6c75002",
+    "5dd9c5ae-5d6a-4d65-bece-f9106d6960c0",
+    "dbd7bf1d-1951-4f09-ac78-1ebe75d3a9a7",
+    "b3346aa7-7122-4b8f-a736-1e62e4f02544",
+    "18755fe6-d018-4372-9a5d-e4e767ea057d",
+    "e45aa1e5-4184-44d5-af19-90369349fea0",
+    "f8b9cbfc-d934-4249-a2cc-c5bc822d9067",
+    "28aae4ed-9c42-4a8d-b3f0-79a15097f32f",
+    "e36e4aa9-9bf4-4b08-869d-187720225665",
+    "26a368f1-55f3-456c-aadc-086e2f1dc765",
+    "4e9a45b0-d87a-49df-a2d2-8ee41892a692",
+    "4c3786c4-efcb-4901-8b08-56f4a2b8c8d0",
+    "fdd1f34a-ef38-41a8-9195-40d000866d4f",
+    "aab07970-be87-4a1e-8f02-5c4a9dad2e25",
+    "94ff6261-d9a8-49c3-8cfb-6caff0c1a627",
+    "dca43697-d3e2-49ba-8e55-2635f2e337d0",
+    "f371e10a-a833-4b3e-921a-ee2c0bad579e",
+    "83ddd758-58c3-4f4d-9127-6a3ce873f5a9",
+    "5b864065-8603-4f42-a37a-8386e59a8bff",
+    "fb660312-4f9b-4ee9-9e5f-06c3118f20ff",
+    "e6d24d2a-43de-4d1c-abb9-116d7df4f2b1",
+    "7554f045-1c52-491a-b8ec-1c8a998620a1",
+    "821a1e9a-d17d-443d-a35b-3ff774d98107",
+    "9e9ce8a9-82fe-450a-ae79-3f0ef380717d",
+    "1f9e99e3-aa7f-4657-967a-32ed4751473f",
+    "3ebd86d5-14a5-4665-b756-6f6f8a627d7e",
+    "0e0e7567-f3d2-4ecc-8440-9c69370857a6",
+    "c15827dd-4b25-4694-afdc-30b38df9843e",
+    "a65a1a06-1140-4860-8fff-a4ff3a979ad8",
+    "96a93bb4-38bc-4a2d-b3a9-f9ff88d20124",
+    "3a93b754-c052-4401-8e69-1a6f63433482",
+    "6b98f6eb-9282-4db5-b0c7-6f6e9fae96e9",
+    "3f6c0468-4b04-414d-8058-7a48b997bcbb",
+    "fe178250-9278-4c50-a503-50f5b154167a",
+    "20dbfc43-387d-4a24-92d3-d4c1c9399b10"
+   ],
+   "parent_id": "166c91ea-b7d8-814d-ac39-cf461b293b14",
+   "parent_table": "block",
+   "space_id": "019b632e-922c-48ad-af10-8a1b2eba47a8",
+   "type": "gallery",
+   "version": 2
+  }
+ },
+ {
+  "fetched_at": "2026-11-16T15:10:33Z",
+  "id": "166c91ea-b7d8-8118-b622-000c3c600a65",
+  "role": "reader",
+  "space_id": "019b632e-922c-48ad-af10-8a1b2eba47a8",
+  "table": "collection_view",
+  "value": {
+   "alive": true,
+   "format": {
+    "collection_group_aggregation": {
+     "aggregator": "count",
+     "enforceMaxAggregationLimit": true
+    },
+    "collection_group_by": {
+     "hideEmptyGroups": true,
+     "property": "[_eA",
+     "sort": {
+      "type": "manual"
+     },
+     "type": "multi_select"
+    },
+    "collection_groups": [
+     {
+      "property": "[_eA",
+      "value": {
+       "type": "multi_select",
+       "value": "Week 1"
+      }
+     },
+     {
+      "hidden": false,
+      "property": "[_eA",
+      "value": {
+       "type": "multi_select",
+       "value": "Week 2"
+      }
+     },
+     {
+      "hidden": false,
+      "property": "[_eA",
+      "value": {
+       "type": "multi_select",
+       "value": "Week 3"
+      }
+     },
+     {
+      "hidden": false,
+      "property": "[_eA",
+      "value": {
+       "type": "multi_select",
+       "value": "Week 4"
+      }
+     },
+     {
+      "emptyHidden": true,
+      "hidden": true,
+      "property": "[_eA",
+      "value": {
+       "type": "multi_select"
+      }
+     }
+    ],
+    "collection_pointer": {
+     "id": "1434c084-505e-81a3-b5cf-000b40188b69",
+     "spaceId": "ef6f339f-ce89-4dde-bf4a-93cdc72e0f81",
+     "table": "collection"
+    },
+    "gallery_cover": {
+     "type": "page_cover"
+    },
+    "gallery_cover_aspect": "cover",
+    "gallery_cover_size": "small",
+    "gallery_properties": [
+     {
+      "property": "title",
+      "visible": true
+     },
+     {
+      "property": "UCdk",
+      "visible": true
+     },
+     {
+      "property": "[_eA",
+      "visible": true
+     }
+    ],
+    "table_properties": [
+     {
+      "property": "title",
+      "visible": true,
+      "width": 100
+     },
+     {
+      "property": "UCdk",
+      "visible": true,
+      "width": 200
+     }
+    ],
+    "table_wrap": true
+   },
+   "id": "166c91ea-b7d8-8118-b622-000c3c600a65",
+   "page_sort": [
+    "e18ee7d5-beb8-42c4-9546-3d40396ecd56",
+    "939da4d1-b3a1-4be2-ab1f-337c5d381107",
+    "b60e8dd6-77b0-4dbe-b0de-df544814bfe5",
+    "ed595d1a-ce95-4f05-9450-d824ba6bedc4",
+    "2661a43c-2470-4954-b687-820ba49be1f4",
+    "1434c084-505e-8196-aea3-d7f5f80dda4c",
+    "c78e3820-2ff6-4e27-b765-8eba1f42aa6c",
+    "f79a50b2-d12e-4a28-a183-6993479eb43b",
+    "fff4c084-505e-818e-921c-da6dd91129ba",
+    "10e4c084-505e-8090-8ae5-e04972fca589",
+    "10e4c084-505e-803b-8e15-c67dcd53d021",
+    "fff4c084-505e-8123-99ad-f365049f1c06",
+    "1434c084-505e-81f7-a7cc-f7b8816e5bae",
+    "12d4c084-505e-8043-80a7-c3d564628e5c",
+    "1434c084-505e-8122-8021-da46a9c91697",
+    "1434c084-505e-81e0-83be-dfd225a67419",
+    "12d4c084-505e-8057-a42f-d7a0f47c4eff",
+    "1284c084-505e-8183-94e7-f7454d79f10e",
+    "1434c084-505e-81fd-9f4e-cb069e50f6d1",
+    "12d4c084-505e-804d-896e-da65088ceb82",
+    "1434c084-505e-816c-b678-ec7ea136434e",
+    "1434c084-505e-814a-bc88-e5a5ede44523",
+    "12d4c084-505e-8060-98f1-e13528767167",
+    "1284c084-505e-81f4-a806-ec9ef8e3b412",
+    "1434c084-505e-8170-a031-e55b5462adbb",
+    "12d4c084-505e-809c-a0ac-e014d8fe0d57",
+    "1284c084-505e-81d9-94c2-e9b05b9b7e77",
+    "12d4c084-505e-8026-bbe9-d964534852f8",
+    "1284c084-505e-8109-9fa8-d7e6fff9b639",
+    "1284c084-505e-8159-97ee-c9751bc11f68",
+    "1434c084-505e-8124-a9a3-cf7c79eab6fd",
+    "12d4c084-505e-8062-b58e-f9b7302bc7e1",
+    "1434c084-505e-81c2-ab9d-f0b2b685d30e",
+    "12d4c084-505e-80f8-97f0-e49300e94124",
+    "12d4c084-505e-8091-b6ed-da03db616c7b",
+    "1434c084-505e-81d6-adb4-edd3669a1190",
+    "1434c084-505e-8119-a033-c76b70d322c7",
+    "1434c084-505e-81bd-9ffc-da990f5544d7",
+    "1434c084-505e-8174-8c66-f4fbde07992f",
+    "12d4c084-505e-803d-83ef-d54c908e81cb",
+    "12d4c084-505e-804e-ab20-e4618cd30c21",
+    "12d4c084-505e-80f2-a272-fc9f13a042ab",
+    "12d4c084-505e-80fd-b093-e3c43466289a",
+    "12d4c084-505e-80ae-99f7-fec6cb617e3d",
+    "12d4c084-505e-8086-bcf5-c505e29d3dfd",
+    "12d4c084-505e-8039-b4ca-c878db546bd6",
+    "1284c084-505e-8147-9536-e09b7b6a3b6b",
+    "1434c084-505e-81ed-8b11-e02e6e6c754a",
+    "1434c084-505e-8101-ab73-c98d248f924c",
+    "1284c084-505e-81c9-a987-ef6c62df6f51",
+    "12d4c084-505e-80dd-9399-ca35f1150af2",
+    "12d4c084-505e-808d-903d-d1e8cb1019cc",
+    "12d4c084-505e-80a1-a929-f015c575650e",
+    "12d4c084-505e-8052-9aef-f13558911791",
+    "1284c084-505e-817b-8a1f-ddbf860a5205",
+    "1284c084-505e-81ac-a63f-c5e52955ed38",
+    "1284c084-505e-81f8-9e65-e5cb84fc3353",
+    "1284c084-505e-81f1-aed6-d6bd9a5b9869",
+    "fff4c084-505e-81f5-9ae2-d668f05e8f8d",
+    "1434c084-505e-8185-8670-e414005ad19b",
+    "1434c084-505e-8180-9880-d6e9af4c1ee3",
+    "1434c084-505e-8130-b244-d7a47895c9e3",
+    "1434c084-505e-8120-b542-f4aa01884a48",
+    "1434c084-505e-81f1-9045-f420de744880",
+    "12d4c084-505e-8053-a824-fe3973a78baa",
+    "12d4c084-505e-808c-99c4-f5fe9d040bd1",
+    "12d4c084-505e-80ef-965f-e4eba65f20e2",
+    "1284c084-505e-81fe-a5aa-f4823825020e",
+    "1284c084-505e-8142-be97-f5d13b4f3888",
+    "1284c084-505e-812e-bb56-dd7e9334cf65",
+    "1284c084-505e-81d0-99fd-fe1c8a13fef0",
+    "1434c084-505e-81da-acb1-e3384aca1a8a",
+    "1434c084-505e-8189-afac-d0d4d630a8c5",
+    "1434c084-505e-8109-886b-f8b88332e5a6",
+    "1434c084-505e-815c-8496-e9a4ae803450",
+    "1434c084-505e-81ad-83f9-d01065f2afc6",
+    "1434c084-505e-81b4-9b78-c7a7bb7fd6e3",
+    "1434c084-505e-8171-a3d1-edfaad427025",
+    "1434c084-505e-81fc-98b9-ff8a0fc908d9",
+    "1434c084-505e-81d7-b79a-d950bcb2551b",
+    "1284c084-505e-8190-958a-e10cb1faa4c2",
+    "1284c084-505e-8136-9537-eee220027344",
+    "1284c084-505e-816d-acc5-f50e8e1cecbf",
+    "1284c084-505e-8119-90c4-efa125503bfa",
+    "10e4c084-505e-80fe-99d1-fc33b3443126",
+    "1284c084-505e-8121-b1ef-c14ad4d6ec0c",
+    "1284c084-505e-81a3-b4a5-f3e48b77a533",
+    "fff4c084-505e-8162-8059-c97459528aae",
+    "dbc99777-3734-4f42-8807-69347c4341e5",
+    "78804a8a-5273-48a6-8796-63a3f13b621a",
+    "e8a2686c-4d17-48b0-852e-5e0b7d4618d2",
+    "fff4c084-505e-81ac-80ed-f0087a623490",
+    "92bca791-12ac-4d5d-a1ee-336be98f95e4",
+    "fff4c084-505e-81ab-ab2d-e47f3ee58707",
+    "fff4c084-505e-81e1-945c-d2accec41521",
+    "fff4c084-505e-817b-a54e-c8b626ebd24f",
+    "fff4c084-505e-81ab-93ea-e11f89c9be87",
+    "fff4c084-505e-81a7-a5a4-c30403a7664e",
+    "fff4c084-505e-813d-a9b3-d62ca67a1416",
+    "fff4c084-505e-8186-a930-e1e4449a4544",
+    "fff4c084-505e-8194-85a9-da182dee4e24",
+    "fff4c084-505e-81aa-b634-e2806ed38adb",
+    "fff4c084-505e-8114-a08e-e1caaf7bc383",
+    "875834dd-3233-4ced-a4cc-311800212ce7",
+    "fff4c084-505e-8181-b993-c5ad8492d565",
+    "fff4c084-505e-812b-81f6-ea36d7cfbad1",
+    "fff4c084-505e-81df-8386-c837a480dced",
+    "fff4c084-505e-81a4-924e-c6054cdb8277",
+    "fff4c084-505e-8152-b6b3-da46257e21f1",
+    "fff4c084-505e-81d9-a84f-ed7eee4df7ad",
+    "12d4c084-505e-8015-a93e-fe960f124d64",
+    "12d4c084-505e-80bc-81a4-e792fa096954",
+    "1284c084-505e-8118-9a19-c4637910194c",
+    "1284c084-505e-81b1-91b0-d3530384bdd8",
+    "fff4c084-505e-8138-aef0-c259543be6f3",
+    "fff4c084-505e-81d5-869c-fde9178fa3c8",
+    "fff4c084-505e-8197-9fb6-e667153989a9",
+    "fff4c084-505e-81e1-aead-cbc09098cea6",
+    "fff4c084-505e-8164-97ff-d420902ce449",
+    "fff4c084-505e-81e4-a527-e442cff6900d",
+    "fff4c084-505e-81f1-8b02-fec41c3a5d7e",
+    "fff4c084-505e-8150-9516-e009770bf54b",
+    "36283422-d7bb-4cb8-af09-0229f389d214",
+    "7269d4f9-ba51-4a83-b3fd-16491d9d1b43",
+    "b101537c-3004-4a6c-8446-aa91029b78b1",
+    "f8930f36-568b-44d3-9e7f-b161bb46e8fd",
+    "ca1ddadf-8e81-437b-a160-19aadd7219d2",
+    "26dce049-3221-4e2f-8c24-38d443aa3a7c",
+    "6445de53-edd6-479e-b9cd-86690bd88c07",
+    "8ca88a64-87b4-431b-889b-9c47c91083eb",
+    "148a3a6a-3fb0-4a51-a011-af15c1166aae",
+    "40b946bd-0a14-4179-a225-4f50c188d5d9",
+    "35f15850-d6c6-46a1-8541-1ad1589888a0",
+    "83e5385b-ca07-413d-a4ae-62cda81cbc14",
+    "70091197-eb42-410f-8006-96598d50729d",
+    "2e300efd-ee98-4154-923f-f1e60e84b62e",
+    "13087d63-4fd2-4d39-8f43-d6eb06375199",
+    "33e29eeb-07e7-4aaf-841c-3de08546c0a9",
+    "ae46b62d-49be-4277-9c2f-044b4bb33aa1",
+    "4764e2eb-66aa-4233-bd6c-19ce83ed7942",
+    "5a858972-9a9c-4e78-8461-ccb3bb7acdad",
+    "5c4b66c9-fee7-446f-91a9-89a6e51e830b",
+    "d8e6f600-58db-444d-bcfe-61ee31269737",
+    "fbaadf74-1a2e-4b9c-a88e-90fd11acf095",
+    "4d495175-2e05-4fa2-bd34-5e7be288254a",
+    "5ecffd19-2d6a-4b87-bff9-ed3f5eaf0185",
+    "dc1551e7-b4b7-4adc-a37a-6bc7c30221a6",
+    "206f6e78-a2ac-443f-b33c-1b4ee6425331",
+    "3c0f6f34-959d-4522-8a06-eff174ebe57f",
+    "c4310295-a41d-401d-a63a-221ffa2a4643",
+    "33310f06-2efb-4bc7-90d3-5a687e4c3417",
+    "1e41c9b8-1896-455f-84c2-5567499ea8aa",
+    "750bfe33-43d5-4ad5-b181-8aa5f6c75002",
+    "5dd9c5ae-5d6a-4d65-bece-f9106d6960c0",
+    "dbd7bf1d-1951-4f09-ac78-1ebe75d3a9a7",
+    "b3346aa7-7122-4b8f-a736-1e62e4f02544",
+    "18755fe6-d018-4372-9a5d-e4e767ea057d",
+    "e45aa1e5-4184-44d5-af19-90369349fea0",
+    "f8b9cbfc-d934-4249-a2cc-c5bc822d9067",
+    "28aae4ed-9c42-4a8d-b3f0-79a15097f32f",
+    "e36e4aa9-9bf4-4b08-869d-187720225665",
+    "26a368f1-55f3-456c-aadc-086e2f1dc765",
+    "4e9a45b0-d87a-49df-a2d2-8ee41892a692",
+    "4c3786c4-efcb-4901-8b08-56f4a2b8c8d0",
+    "fdd1f34a-ef38-41a8-9195-40d000866d4f",
+    "aab07970-be87-4a1e-8f02-5c4a9dad2e25",
+    "94ff6261-d9a8-49c3-8cfb-6caff0c1a627",
+    "dca43697-d3e2-49ba-8e55-2635f2e337d0",
+    "f371e10a-a833-4b3e-921a-ee2c0bad579e",
+    "83ddd758-58c3-4f4d-9127-6a3ce873f5a9",
+    "5b864065-8603-4f42-a37a-8386e59a8bff",
+    "fb660312-4f9b-4ee9-9e5f-06c3118f20ff",
+    "e6d24d2a-43de-4d1c-abb9-116d7df4f2b1",
+    "7554f045-1c52-491a-b8ec-1c8a998620a1",
+    "821a1e9a-d17d-443d-a35b-3ff774d98107",
+    "9e9ce8a9-82fe-450a-ae79-3f0ef380717d",
+    "1f9e99e3-aa7f-4657-967a-32ed4751473f",
+    "3ebd86d5-14a5-4665-b756-6f6f8a627d7e",
+    "0e0e7567-f3d2-4ecc-8440-9c69370857a6",
+    "c15827dd-4b25-4694-afdc-30b38df9843e",
+    "a65a1a06-1140-4860-8fff-a4ff3a979ad8",
+    "96a93bb4-38bc-4a2d-b3a9-f9ff88d20124",
+    "3a93b754-c052-4401-8e69-1a6f63433482",
+    "6b98f6eb-9282-4db5-b0c7-6f6e9fae96e9"
+   ],
+   "parent_id": "166c91ea-b7d8-8187-94e2-ddf675f7c57a",
+   "parent_table": "block",
+   "space_id": "019b632e-922c-48ad-af10-8a1b2eba47a8",
+   "type": "gallery",
+   "version": 2
+  }
+ },
+ {
+  "fetched_at": "2026-11-16T15:10:33Z",
+  "id": "166c91ea-b7d8-815d-966f-000cb1213fb7",
+  "role": "reader",
+  "space_id": "019b632e-922c-48ad-af10-8a1b2eba47a8",
+  "table": "collection_view",
+  "value": {
+   "alive": true,
+   "format": {
+    "collection_group_aggregation": {
+     "aggregator": "count",
+     "enforceMaxAggregationLimit": true
+    },
+    "collection_group_by": {
+     "hideEmptyGroups": true,
+     "property": "[_eA",
+     "sort": {
+      "type": "manual"
+     },
+     "type": "multi_select"
+    },
+    "collection_groups": [
+     {
+      "property": "[_eA",
+      "value": {
+       "type": "multi_select",
+       "value": "Week 1"
+      }
+     },
+     {
+      "hidden": false,
+      "property": "[_eA",
+      "value": {
+       "type": "multi_select",
+       "value": "Week 2"
+      }
+     },
+     {
+      "hidden": false,
+      "property": "[_eA",
+      "value": {
+       "type": "multi_select",
+       "value": "Week 3"
+      }
+     },
+     {
+      "hidden": false,
+      "property": "[_eA",
+      "value": {
+       "type": "multi_select",
+       "value": "Week 4"
+      }
+     },
+     {
+      "emptyHidden": true,
+      "hidden": true,
+      "property": "[_eA",
+      "value": {
+       "type": "multi_select"
+      }
+     }
+    ],
+    "collection_pointer": {
+     "id": "824f57c3-9f4d-4a70-bc93-8801d4a56810",
+     "spaceId": "ef6f339f-ce89-4dde-bf4a-93cdc72e0f81",
+     "table": "collection"
+    },
+    "gallery_cover": {
+     "type": "page_cover"
+    },
+    "gallery_cover_aspect": "cover",
+    "gallery_cover_size": "small",
+    "gallery_properties": [
+     {
+      "property": "title",
+      "visible": true
+     },
+     {
+      "property": "UCdk",
+      "visible": true
+     },
+     {
+      "property": "[_eA",
+      "visible": true
+     }
+    ],
+    "table_properties": [
+     {
+      "property": "title",
+      "visible": true,
+      "width": 100
+     },
+     {
+      "property": "UCdk",
+      "visible": true,
+      "width": 200
+     }
+    ],
+    "table_wrap": true
+   },
+   "id": "166c91ea-b7d8-815d-966f-000cb1213fb7",
+   "page_sort": [
+    "e18ee7d5-beb8-42c4-9546-3d40396ecd56",
+    "939da4d1-b3a1-4be2-ab1f-337c5d381107",
+    "b60e8dd6-77b0-4dbe-b0de-df544814bfe5",
+    "ed595d1a-ce95-4f05-9450-d824ba6bedc4",
+    "2661a43c-2470-4954-b687-820ba49be1f4",
+    "a6c981f5-aab3-4373-bdd7-4ded06b03f85",
+    "8117e555-e820-433e-9d8d-0f2d5aa7d987",
+    "c2a23622-fbe4-433b-831d-9e6eac322258",
+    "65e2f547-8b61-4c1b-872e-f88c0d1919e0",
+    "64f08afc-5da6-47a8-9729-76032731eb17",
+    "28837718-0057-43b8-801c-97642fcfa143",
+    "d5963acc-f275-483a-84c4-067b8a4d014b",
+    "c78e3820-2ff6-4e27-b765-8eba1f42aa6c",
+    "f79a50b2-d12e-4a28-a183-6993479eb43b",
+    "75473736-8ed0-4a81-8a6b-e30168d31aeb",
+    "dbc99777-3734-4f42-8807-69347c4341e5",
+    "78804a8a-5273-48a6-8796-63a3f13b621a",
+    "07a2ccfc-68fe-47e7-b630-105c953b074e",
+    "e8a2686c-4d17-48b0-852e-5e0b7d4618d2",
+    "c3a45b94-f3ee-4cfd-bc5d-ced52ddcdb68",
+    "92bca791-12ac-4d5d-a1ee-336be98f95e4",
+    "7f3b6930-e892-4b91-923f-db1beb3df3a5",
+    "d6705aab-5808-4157-a7a7-362194787f7c",
+    "256360da-afb9-4707-8b2e-63591020f82e",
+    "6df1eb37-6960-4f16-b20d-88f285425047",
+    "8d0cf7d3-652f-4558-ab46-3a6423a7161b",
+    "a753fb70-6260-49b9-9e81-7871cad7bb21",
+    "23b8baf8-941f-4408-bd84-750f8600f8e8",
+    "4405d3ea-976c-4582-88e9-db2a961fb17f",
+    "a4aa169e-8e1c-4336-94a7-69e0a5e64b2a",
+    "aca177eb-ba6e-42c4-9e09-ecc8e16b60cb",
+    "875834dd-3233-4ced-a4cc-311800212ce7",
+    "911a56b6-9c64-433c-b69f-92f1e023a2cf",
+    "41a323cc-5a97-4c1c-9f49-6e1f58399e68",
+    "7450b7ca-3334-4301-a152-03bf31419532",
+    "057742ff-c87e-44e5-926e-161184dff347",
+    "5326fb57-3c2d-4cbc-a70c-4f09f7e89cda",
+    "57254d57-f853-427a-a22e-917b649b566a",
+    "ec8ed500-bee5-4a9c-a72e-4b4928ff480e",
+    "e41083bd-3d8f-481e-85ea-20fac75b3cb8",
+    "573915b3-36f8-448a-99f3-4a8f1d48cdcd",
+    "011cf2be-f0b1-4f70-9a04-7011899b7749",
+    "f003a9c7-5873-422b-b0e7-881b663c9256",
+    "0dfa54c4-fc56-49b7-8a82-0824af48aefe",
+    "3e59e5fa-4c61-4f0b-a771-b743dfff6beb",
+    "36283422-d7bb-4cb8-af09-0229f389d214",
+    "7269d4f9-ba51-4a83-b3fd-16491d9d1b43",
+    "b101537c-3004-4a6c-8446-aa91029b78b1",
+    "f8930f36-568b-44d3-9e7f-b161bb46e8fd",
+    "ca1ddadf-8e81-437b-a160-19aadd7219d2",
+    "26dce049-3221-4e2f-8c24-38d443aa3a7c",
+    "6445de53-edd6-479e-b9cd-86690bd88c07",
+    "8ca88a64-87b4-431b-889b-9c47c91083eb",
+    "148a3a6a-3fb0-4a51-a011-af15c1166aae",
+    "40b946bd-0a14-4179-a225-4f50c188d5d9",
+    "35f15850-d6c6-46a1-8541-1ad1589888a0",
+    "83e5385b-ca07-413d-a4ae-62cda81cbc14",
+    "70091197-eb42-410f-8006-96598d50729d",
+    "2e300efd-ee98-4154-923f-f1e60e84b62e",
+    "13087d63-4fd2-4d39-8f43-d6eb06375199",
+    "33e29eeb-07e7-4aaf-841c-3de08546c0a9",
+    "ae46b62d-49be-4277-9c2f-044b4bb33aa1",
+    "4764e2eb-66aa-4233-bd6c-19ce83ed7942",
+    "5a858972-9a9c-4e78-8461-ccb3bb7acdad",
+    "5c4b66c9-fee7-446f-91a9-89a6e51e830b",
+    "d8e6f600-58db-444d-bcfe-61ee31269737",
+    "fbaadf74-1a2e-4b9c-a88e-90fd11acf095",
+    "4d495175-2e05-4fa2-bd34-5e7be288254a",
+    "5ecffd19-2d6a-4b87-bff9-ed3f5eaf0185",
+    "dc1551e7-b4b7-4adc-a37a-6bc7c30221a6",
+    "206f6e78-a2ac-443f-b33c-1b4ee6425331",
+    "3c0f6f34-959d-4522-8a06-eff174ebe57f",
+    "c4310295-a41d-401d-a63a-221ffa2a4643",
+    "33310f06-2efb-4bc7-90d3-5a687e4c3417",
+    "1e41c9b8-1896-455f-84c2-5567499ea8aa",
+    "750bfe33-43d5-4ad5-b181-8aa5f6c75002",
+    "5dd9c5ae-5d6a-4d65-bece-f9106d6960c0",
+    "dbd7bf1d-1951-4f09-ac78-1ebe75d3a9a7",
+    "b3346aa7-7122-4b8f-a736-1e62e4f02544",
+    "18755fe6-d018-4372-9a5d-e4e767ea057d",
+    "e45aa1e5-4184-44d5-af19-90369349fea0",
+    "f8b9cbfc-d934-4249-a2cc-c5bc822d9067",
+    "28aae4ed-9c42-4a8d-b3f0-79a15097f32f",
+    "e36e4aa9-9bf4-4b08-869d-187720225665",
+    "26a368f1-55f3-456c-aadc-086e2f1dc765",
+    "4e9a45b0-d87a-49df-a2d2-8ee41892a692",
+    "4c3786c4-efcb-4901-8b08-56f4a2b8c8d0",
+    "fdd1f34a-ef38-41a8-9195-40d000866d4f",
+    "aab07970-be87-4a1e-8f02-5c4a9dad2e25",
+    "94ff6261-d9a8-49c3-8cfb-6caff0c1a627",
+    "dca43697-d3e2-49ba-8e55-2635f2e337d0",
+    "f371e10a-a833-4b3e-921a-ee2c0bad579e",
+    "83ddd758-58c3-4f4d-9127-6a3ce873f5a9",
+    "5b864065-8603-4f42-a37a-8386e59a8bff",
+    "fb660312-4f9b-4ee9-9e5f-06c3118f20ff",
+    "e6d24d2a-43de-4d1c-abb9-116d7df4f2b1",
+    "7554f045-1c52-491a-b8ec-1c8a998620a1",
+    "821a1e9a-d17d-443d-a35b-3ff774d98107",
+    "9e9ce8a9-82fe-450a-ae79-3f0ef380717d",
+    "1f9e99e3-aa7f-4657-967a-32ed4751473f",
+    "3ebd86d5-14a5-4665-b756-6f6f8a627d7e",
+    "0e0e7567-f3d2-4ecc-8440-9c69370857a6",
+    "c15827dd-4b25-4694-afdc-30b38df9843e",
+    "a65a1a06-1140-4860-8fff-a4ff3a979ad8",
+    "96a93bb4-38bc-4a2d-b3a9-f9ff88d20124",
+    "3a93b754-c052-4401-8e69-1a6f63433482",
+    "6b98f6eb-9282-4db5-b0c7-6f6e9fae96e9"
+   ],
+   "parent_id": "166c91ea-b7d8-812a-8666-f1d74b62a2d0",
+   "parent_table": "block",
+   "space_id": "019b632e-922c-48ad-af10-8a1b2eba47a8",
+   "type": "gallery",
+   "version": 2
+  }
+ },
+ {
+  "fetched_at": "2026-11-16T15:10:33Z",
+  "id": "166c91ea-b7d8-81a3-8545-000cbd08fa53",
+  "role": "reader",
+  "space_id": "019b632e-922c-48ad-af10-8a1b2eba47a8",
+  "table": "collection_view",
+  "value": {
+   "alive": true,
+   "format": {
+    "collection_group_aggregation": {
+     "aggregator": "count",
+     "enforceMaxAggregationLimit": true
+    },
+    "collection_group_by": {
+     "hideEmptyGroups": true,
+     "property": "[_eA",
+     "sort": {
+      "type": "manual"
+     },
+     "type": "multi_select"
+    },
+    "collection_groups": [
+     {
+      "property": "[_eA",
+      "value": {
+       "type": "multi_select",
+       "value": "Week 1"
+      }
+     },
+     {
+      "hidden": false,
+      "property": "[_eA",
+      "value": {
+       "type": "multi_select",
+       "value": "Week 2"
+      }
+     },
+     {
+      "hidden": false,
+      "property": "[_eA",
+      "value": {
+       "type": "multi_select",
+       "value": "Week 3"
+      }
+     },
+     {
+      "hidden": false,
+      "property": "[_eA",
+      "value": {
+       "type": "multi_select",
+       "value": "Week 4"
+      }
+     },
+     {
+      "emptyHidden": true,
+      "hidden": true,
+      "property": "[_eA",
+      "value": {
+       "type": "multi_select"
+      }
+     }
+    ],
+    "collection_pointer": {
+     "id": "8d5cd51e-d8a0-4d30-b09e-2dc8c2ae6a79",
+     "spaceId": "ef6f339f-ce89-4dde-bf4a-93cdc72e0f81",
+     "table": "collection"
+    },
+    "gallery_cover": {
+     "type": "page_cover"
+    },
+    "gallery_cover_aspect": "cover",
+    "gallery_cover_size": "small",
+    "gallery_properties": [
+     {
+      "property": "title",
+      "visible": true
+     },
+     {
+      "property": "UCdk",
+      "visible": true
+     },
+     {
+      "property": "[_eA",
+      "visible": true
+     }
+    ],
+    "table_properties": [
+     {
+      "property": "title",
+      "visible": true,
+      "width": 100
+     },
+     {
+      "property": "UCdk",
+      "visible": true,
+      "width": 200
+     }
+    ],
+    "table_wrap": true
+   },
+   "id": "166c91ea-b7d8-81a3-8545-000cbd08fa53",
+   "page_sort": [
+    "e18ee7d5-beb8-42c4-9546-3d40396ecd56",
+    "939da4d1-b3a1-4be2-ab1f-337c5d381107",
+    "b60e8dd6-77b0-4dbe-b0de-df544814bfe5",
+    "ed595d1a-ce95-4f05-9450-d824ba6bedc4",
+    "2661a43c-2470-4954-b687-820ba49be1f4",
+    "b27a6b99-4703-4d46-9192-701cd1c403b3",
+    "e3e4a791-2ef6-4ce3-9917-c89dfc6426b3",
+    "85cf3ef5-4b37-4fe2-9b10-e2260a17852e",
+    "e9051bb2-15b6-4582-aec9-17018f4c9a43",
+    "5c3bab95-4725-4fb3-ab1a-b822a364d9fe",
+    "f3cd2180-0765-4432-bb43-f61f08df2fec",
+    "200769f1-371b-473d-a169-26945afd5269",
+    "8117e555-e820-433e-9d8d-0f2d5aa7d987",
+    "28837718-0057-43b8-801c-97642fcfa143",
+    "d5963acc-f275-483a-84c4-067b8a4d014b",
+    "c78e3820-2ff6-4e27-b765-8eba1f42aa6c",
+    "f79a50b2-d12e-4a28-a183-6993479eb43b",
+    "75473736-8ed0-4a81-8a6b-e30168d31aeb",
+    "dbc99777-3734-4f42-8807-69347c4341e5",
+    "78804a8a-5273-48a6-8796-63a3f13b621a",
+    "07a2ccfc-68fe-47e7-b630-105c953b074e",
+    "e8a2686c-4d17-48b0-852e-5e0b7d4618d2",
+    "c3a45b94-f3ee-4cfd-bc5d-ced52ddcdb68",
+    "92bca791-12ac-4d5d-a1ee-336be98f95e4",
+    "7f3b6930-e892-4b91-923f-db1beb3df3a5",
+    "d6705aab-5808-4157-a7a7-362194787f7c",
+    "256360da-afb9-4707-8b2e-63591020f82e",
+    "6df1eb37-6960-4f16-b20d-88f285425047",
+    "8d0cf7d3-652f-4558-ab46-3a6423a7161b",
+    "a753fb70-6260-49b9-9e81-7871cad7bb21",
+    "23b8baf8-941f-4408-bd84-750f8600f8e8",
+    "4405d3ea-976c-4582-88e9-db2a961fb17f",
+    "a4aa169e-8e1c-4336-94a7-69e0a5e64b2a",
+    "aca177eb-ba6e-42c4-9e09-ecc8e16b60cb",
+    "875834dd-3233-4ced-a4cc-311800212ce7",
+    "911a56b6-9c64-433c-b69f-92f1e023a2cf",
+    "41a323cc-5a97-4c1c-9f49-6e1f58399e68",
+    "7450b7ca-3334-4301-a152-03bf31419532",
+    "057742ff-c87e-44e5-926e-161184dff347",
+    "5326fb57-3c2d-4cbc-a70c-4f09f7e89cda",
+    "57254d57-f853-427a-a22e-917b649b566a",
+    "ec8ed500-bee5-4a9c-a72e-4b4928ff480e",
+    "e41083bd-3d8f-481e-85ea-20fac75b3cb8",
+    "573915b3-36f8-448a-99f3-4a8f1d48cdcd",
+    "011cf2be-f0b1-4f70-9a04-7011899b7749",
+    "f003a9c7-5873-422b-b0e7-881b663c9256",
+    "0dfa54c4-fc56-49b7-8a82-0824af48aefe",
+    "3e59e5fa-4c61-4f0b-a771-b743dfff6beb",
+    "36283422-d7bb-4cb8-af09-0229f389d214",
+    "7269d4f9-ba51-4a83-b3fd-16491d9d1b43",
+    "b101537c-3004-4a6c-8446-aa91029b78b1",
+    "f8930f36-568b-44d3-9e7f-b161bb46e8fd",
+    "ca1ddadf-8e81-437b-a160-19aadd7219d2",
+    "26dce049-3221-4e2f-8c24-38d443aa3a7c",
+    "6445de53-edd6-479e-b9cd-86690bd88c07",
+    "8ca88a64-87b4-431b-889b-9c47c91083eb",
+    "148a3a6a-3fb0-4a51-a011-af15c1166aae",
+    "40b946bd-0a14-4179-a225-4f50c188d5d9",
+    "35f15850-d6c6-46a1-8541-1ad1589888a0",
+    "83e5385b-ca07-413d-a4ae-62cda81cbc14",
+    "70091197-eb42-410f-8006-96598d50729d",
+    "2e300efd-ee98-4154-923f-f1e60e84b62e",
+    "13087d63-4fd2-4d39-8f43-d6eb06375199",
+    "33e29eeb-07e7-4aaf-841c-3de08546c0a9",
+    "ae46b62d-49be-4277-9c2f-044b4bb33aa1",
+    "4764e2eb-66aa-4233-bd6c-19ce83ed7942",
+    "5a858972-9a9c-4e78-8461-ccb3bb7acdad",
+    "5c4b66c9-fee7-446f-91a9-89a6e51e830b",
+    "d8e6f600-58db-444d-bcfe-61ee31269737",
+    "fbaadf74-1a2e-4b9c-a88e-90fd11acf095",
+    "4d495175-2e05-4fa2-bd34-5e7be288254a",
+    "5ecffd19-2d6a-4b87-bff9-ed3f5eaf0185",
+    "dc1551e7-b4b7-4adc-a37a-6bc7c30221a6",
+    "206f6e78-a2ac-443f-b33c-1b4ee6425331",
+    "3c0f6f34-959d-4522-8a06-eff174ebe57f",
+    "c4310295-a41d-401d-a63a-221ffa2a4643",
+    "33310f06-2efb-4bc7-90d3-5a687e4c3417",
+    "1e41c9b8-1896-455f-84c2-5567499ea8aa",
+    "750bfe33-43d5-4ad5-b181-8aa5f6c75002",
+    "5dd9c5ae-5d6a-4d65-bece-f9106d6960c0",
+    "dbd7bf1d-1951-4f09-ac78-1ebe75d3a9a7",
+    "b3346aa7-7122-4b8f-a736-1e62e4f02544",
+    "18755fe6-d018-4372-9a5d-e4e767ea057d",
+    "e45aa1e5-4184-44d5-af19-90369349fea0",
+    "f8b9cbfc-d934-4249-a2cc-c5bc822d9067",
+    "28aae4ed-9c42-4a8d-b3f0-79a15097f32f",
+    "e36e4aa9-9bf4-4b08-869d-187720225665",
+    "26a368f1-55f3-456c-aadc-086e2f1dc765",
+    "4e9a45b0-d87a-49df-a2d2-8ee41892a692",
+    "4c3786c4-efcb-4901-8b08-56f4a2b8c8d0",
+    "fdd1f34a-ef38-41a8-9195-40d000866d4f",
+    "aab07970-be87-4a1e-8f02-5c4a9dad2e25",
+    "94ff6261-d9a8-49c3-8cfb-6caff0c1a627",
+    "dca43697-d3e2-49ba-8e55-2635f2e337d0",
+    "f371e10a-a833-4b3e-921a-ee2c0bad579e",
+    "83ddd758-58c3-4f4d-9127-6a3ce873f5a9",
+    "5b864065-8603-4f42-a37a-8386e59a8bff",
+    "fb660312-4f9b-4ee9-9e5f-06c3118f20ff",
+    "e6d24d2a-43de-4d1c-abb9-116d7df4f2b1",
+    "7554f045-1c52-491a-b8ec-1c8a998620a1",
+    "821a1e9a-d17d-443d-a35b-3ff774d98107",
+    "9e9ce8a9-82fe-450a-ae79-3f0ef380717d",
+    "1f9e99e3-aa7f-4657-967a-32ed4751473f",
+    "3ebd86d5-14a5-4665-b756-6f6f8a627d7e",
+    "0e0e7567-f3d2-4ecc-8440-9c69370857a6",
+    "c15827dd-4b25-4694-afdc-30b38df9843e",
+    "a65a1a06-1140-4860-8fff-a4ff3a979ad8",
+    "96a93bb4-38bc-4a2d-b3a9-f9ff88d20124",
+    "3a93b754-c052-4401-8e69-1a6f63433482",
+    "6b98f6eb-9282-4db5-b0c7-6f6e9fae96e9"
+   ],
+   "parent_id": "166c91ea-b7d8-81f9-92a5-d7760b9b3e0f",
+   "parent_table": "block",
+   "space_id": "019b632e-922c-48ad-af10-8a1b2eba47a8",
+   "type": "gallery",
+   "version": 2
+  }
+ },
+ {
+  "fetched_at": "2026-11-16T15:10:33Z",
+  "id": "166c91ea-b7d8-81ac-a017-000c68358aaf",
+  "role": "reader",
+  "space_id": "019b632e-922c-48ad-af10-8a1b2eba47a8",
+  "table": "collection_view",
+  "value": {
+   "alive": true,
+   "format": {
+    "collection_group_aggregation": {
+     "aggregator": "count",
+     "enforceMaxAggregationLimit": true
+    },
+    "collection_group_by": {
+     "hideEmptyGroups": true,
+     "property": "[_eA",
+     "sort": {
+      "type": "manual"
+     },
+     "type": "multi_select"
+    },
+    "collection_groups": [
+     {
+      "emptyHidden": true,
+      "hidden": false,
+      "property": "[_eA",
+      "value": {
+       "type": "multi_select",
+       "value": "Week 2"
+      }
+     },
+     {
+      "emptyHidden": true,
+      "hidden": false,
+      "property": "[_eA",
+      "value": {
+       "type": "multi_select",
+       "value": "Week 3"
+      }
+     },
+     {
+      "emptyHidden": true,
+      "hidden": false,
+      "property": "[_eA",
+      "value": {
+       "type": "multi_select",
+       "value": "Week 4"
+      }
+     },
+     {
+      "emptyHidden": true,
+      "property": "[_eA",
+      "value": {
+       "type": "multi_select",
+       "value": "Week 1"
+      }
+     },
+     {
+      "emptyHidden": true,
+      "hidden": true,
+      "property": "[_eA",
+      "value": {
+       "type": "multi_select"
+      }
+     }
+    ],
+    "collection_pointer": {
+     "id": "fb991467-d33a-46df-a779-83f056080fc5",
+     "spaceId": "ef6f339f-ce89-4dde-bf4a-93cdc72e0f81",
+     "table": "collection"
+    },
+    "gallery_cover": {
+     "type": "page_cover"
+    },
+    "gallery_cover_aspect": "cover",
+    "gallery_cover_size": "small",
+    "gallery_properties": [
+     {
+      "property": "title",
+      "visible": true
+     },
+     {
+      "property": "UCdk",
+      "visible": true
+     },
+     {
+      "property": "[_eA",
+      "visible": true
+     }
+    ],
+    "table_properties": [
+     {
+      "property": "title",
+      "visible": true,
+      "width": 100
+     },
+     {
+      "property": "UCdk",
+      "visible": true,
+      "width": 200
+     }
+    ],
+    "table_wrap": true
+   },
+   "id": "166c91ea-b7d8-81ac-a017-000c68358aaf",
+   "page_sort": [
+    "e18ee7d5-beb8-42c4-9546-3d40396ecd56",
+    "939da4d1-b3a1-4be2-ab1f-337c5d381107",
+    "b60e8dd6-77b0-4dbe-b0de-df544814bfe5",
+    "ed595d1a-ce95-4f05-9450-d824ba6bedc4",
+    "2661a43c-2470-4954-b687-820ba49be1f4",
+    "fca0b7ea-4429-43b0-a863-ccf0dc9ff7fc",
+    "c78e3820-2ff6-4e27-b765-8eba1f42aa6c",
+    "f79a50b2-d12e-4a28-a183-6993479eb43b",
+    "c0a1c429-91dd-4496-b654-8c38b0c3f872",
+    "7f0a9cf5-6adc-4a8a-976c-d9370afdfc6b",
+    "dbc99777-3734-4f42-8807-69347c4341e5",
+    "78804a8a-5273-48a6-8796-63a3f13b621a",
+    "259feb32-ba9d-48b7-afc6-eec5d8a7e7a0",
+    "e8a2686c-4d17-48b0-852e-5e0b7d4618d2",
+    "c1f14566-2b24-46b7-94c0-79cea7105f70",
+    "92bca791-12ac-4d5d-a1ee-336be98f95e4",
+    "89b5a339-a34b-44d6-89bd-ca05269a1a8f",
+    "3a995c88-526a-488e-9452-3ea635ecfa8e",
+    "c40feb92-1fb3-4574-bf23-23d23b6ff1ab",
+    "c309fa19-bf36-4440-b2db-3577a0d9e596",
+    "300375aa-f561-401a-87df-43d8a6ea4b00",
+    "74656f29-9333-45cf-ba09-97e9b07d7e3d",
+    "69c49353-834e-4442-92e6-77f3b6ed819c",
+    "b7ea1438-ce99-4e9e-b4db-f1c6653aba63",
+    "e9c2c577-a78d-4d51-89e2-b0c57e04ec22",
+    "e5081ea9-b80b-405d-b562-41abe543dbd8",
+    "364885a8-8cf8-434e-96ee-4ccbb06445c3",
+    "120f96ef-1288-4b13-95dc-1cad0e0d26b5",
+    "7b429355-4ce5-4e73-a685-1a0c943d1637",
+    "313945cd-2ed5-43a1-899f-8735dd649e92",
+    "40686f20-5020-465b-9da2-a6256c69adaa",
+    "7bf8badd-7752-4129-9cfb-0644119f458a",
+    "9f133660-e9e4-4b10-9400-ff4b0d7eb7d6",
+    "45d2f86c-a6cc-4436-91e2-3c1d81907016",
+    "963cd2b0-8021-4b5c-9153-c0889104fd8d",
+    "59ffe409-a340-4463-8715-c7ed40946059",
+    "d58117d2-833b-43fa-98c6-ec490c33cb2f",
+    "1763ee82-d439-48d5-9071-bce08c3ec3fe",
+    "3aa17804-91f3-476d-ac5e-f2c9d46f5219",
+    "baca0d25-22d1-48d1-af7e-67240fcd5caf",
+    "5aeedf83-14c6-4b73-a32c-9710e51b7ef9",
+    "454bc6cb-1e42-4296-9e0b-08dfbd70956c",
+    "0ac937c7-d9e8-43dc-80b6-135462494b84",
+    "eee4bc6f-4b57-45b3-ab7d-7b5005414d82",
+    "c11a9307-993e-498e-aeae-08d98da9fca2",
+    "012a4527-f8ee-4dd0-ba04-809c9b571e8f",
+    "23b5c3a0-2fd7-44c0-a026-9bb23a50a578",
+    "a0f9cf14-2aad-4c50-9493-aee8cd2919b4",
+    "63d37857-0708-4670-b4c1-9d5a0d4add3d",
+    "dfda34c0-4777-4ac9-9940-089ee9378c08",
+    "b6a9b312-2a59-43eb-88b7-68b48e6e9b55",
+    "7516382d-de26-4b26-9274-fcc57218ecd5",
+    "416e4dfa-057d-428c-84a0-64eaa9124ac1",
+    "086c71b0-d063-4434-bb34-9d37bc05121b",
+    "bac9e054-b634-4a04-bc06-53ac7ea97c47",
+    "875834dd-3233-4ced-a4cc-311800212ce7",
+    "f2b972e9-1ff8-4ae8-b4d1-92326598734a",
+    "06851d2e-09bb-4553-8d86-013a65e53fe0",
+    "70eca7d0-640b-4e7c-90d7-91e2a28dfb97",
+    "14c7cf79-ae2d-450c-aefe-96706eeaab98",
+    "bb21a179-c51c-4492-b936-cf441c3aa924",
+    "898e1c39-d110-4678-af32-9a59d872e707",
+    "2a3ea6e6-f5f5-4ced-9682-9c4db853464b",
+    "16a1b232-a428-41d8-b765-f9bfa8ec63aa",
+    "77c212ca-3fb9-4f3d-826c-14c727f975e7",
+    "7964d289-798b-45fc-bdce-944894f22f29",
+    "5f045117-bfc4-4fe3-9084-1946156a5740",
+    "6a3fb1f7-f563-45dc-b5dc-340a94826d08",
+    "0e03b101-41e6-47bb-80f8-fbe1315296a0",
+    "71554374-abf7-4dfa-a6cd-a68e5349424e",
+    "36283422-d7bb-4cb8-af09-0229f389d214",
+    "7269d4f9-ba51-4a83-b3fd-16491d9d1b43",
+    "b101537c-3004-4a6c-8446-aa91029b78b1",
+    "f8930f36-568b-44d3-9e7f-b161bb46e8fd",
+    "ca1ddadf-8e81-437b-a160-19aadd7219d2",
+    "26dce049-3221-4e2f-8c24-38d443aa3a7c",
+    "6445de53-edd6-479e-b9cd-86690bd88c07",
+    "8ca88a64-87b4-431b-889b-9c47c91083eb",
+    "148a3a6a-3fb0-4a51-a011-af15c1166aae",
+    "40b946bd-0a14-4179-a225-4f50c188d5d9",
+    "35f15850-d6c6-46a1-8541-1ad1589888a0",
+    "83e5385b-ca07-413d-a4ae-62cda81cbc14",
+    "70091197-eb42-410f-8006-96598d50729d",
+    "2e300efd-ee98-4154-923f-f1e60e84b62e",
+    "13087d63-4fd2-4d39-8f43-d6eb06375199",
+    "33e29eeb-07e7-4aaf-841c-3de08546c0a9",
+    "ae46b62d-49be-4277-9c2f-044b4bb33aa1",
+    "4764e2eb-66aa-4233-bd6c-19ce83ed7942",
+    "5a858972-9a9c-4e78-8461-ccb3bb7acdad",
+    "5c4b66c9-fee7-446f-91a9-89a6e51e830b",
+    "d8e6f600-58db-444d-bcfe-61ee31269737",
+    "fbaadf74-1a2e-4b9c-a88e-90fd11acf095",
+    "4d495175-2e05-4fa2-bd34-5e7be288254a",
+    "5ecffd19-2d6a-4b87-bff9-ed3f5eaf0185",
+    "dc1551e7-b4b7-4adc-a37a-6bc7c30221a6",
+    "206f6e78-a2ac-443f-b33c-1b4ee6425331",
+    "3c0f6f34-959d-4522-8a06-eff174ebe57f",
+    "c4310295-a41d-401d-a63a-221ffa2a4643",
+    "33310f06-2efb-4bc7-90d3-5a687e4c3417",
+    "1e41c9b8-1896-455f-84c2-5567499ea8aa",
+    "750bfe33-43d5-4ad5-b181-8aa5f6c75002",
+    "5dd9c5ae-5d6a-4d65-bece-f9106d6960c0",
+    "dbd7bf1d-1951-4f09-ac78-1ebe75d3a9a7",
+    "b3346aa7-7122-4b8f-a736-1e62e4f02544",
+    "18755fe6-d018-4372-9a5d-e4e767ea057d",
+    "e45aa1e5-4184-44d5-af19-90369349fea0",
+    "f8b9cbfc-d934-4249-a2cc-c5bc822d9067",
+    "28aae4ed-9c42-4a8d-b3f0-79a15097f32f",
+    "e36e4aa9-9bf4-4b08-869d-187720225665",
+    "26a368f1-55f3-456c-aadc-086e2f1dc765",
+    "4e9a45b0-d87a-49df-a2d2-8ee41892a692",
+    "4c3786c4-efcb-4901-8b08-56f4a2b8c8d0",
+    "fdd1f34a-ef38-41a8-9195-40d000866d4f",
+    "aab07970-be87-4a1e-8f02-5c4a9dad2e25",
+    "94ff6261-d9a8-49c3-8cfb-6caff0c1a627",
+    "dca43697-d3e2-49ba-8e55-2635f2e337d0",
+    "f371e10a-a833-4b3e-921a-ee2c0bad579e",
+    "83ddd758-58c3-4f4d-9127-6a3ce873f5a9",
+    "5b864065-8603-4f42-a37a-8386e59a8bff",
+    "fb660312-4f9b-4ee9-9e5f-06c3118f20ff",
+    "e6d24d2a-43de-4d1c-abb9-116d7df4f2b1",
+    "7554f045-1c52-491a-b8ec-1c8a998620a1",
+    "821a1e9a-d17d-443d-a35b-3ff774d98107",
+    "9e9ce8a9-82fe-450a-ae79-3f0ef380717d",
+    "1f9e99e3-aa7f-4657-967a-32ed4751473f",
+    "3ebd86d5-14a5-4665-b756-6f6f8a627d7e",
+    "0e0e7567-f3d2-4ecc-8440-9c69370857a6",
+    "c15827dd-4b25-4694-afdc-30b38df9843e",
+    "a65a1a06-1140-4860-8fff-a4ff3a979ad8",
+    "96a93bb4-38bc-4a2d-b3a9-f9ff88d20124",
+    "3a93b754-c052-4401-8e69-1a6f63433482",
+    "6b98f6eb-9282-4db5-b0c7-6f6e9fae96e9",
+    "010d4ec9-e911-4a60-984e-2f6fb75ad28c",
+    "d402ca24-dc8b-4b09-bb4b-200764e2a0d5",
+    "86725230-1ca1-4cd1-9f61-c1da3f4e7832",
+    "f54894d9-3576-4c1f-a216-7e0c201358d6",
+    "c51a3bf8-b89c-46e8-9212-28cfa10444be",
+    "8b10ee30-55fa-4743-8def-d2dff2f7f9ba",
+    "b7bf8566-6979-4f5a-a2e0-c7b0d2a3ea0a",
+    "b21ac594-dd62-4457-826d-c1ce810f180f"
+   ],
+   "parent_id": "166c91ea-b7d8-81b1-afdc-e563da2503e9",
+   "parent_table": "block",
+   "query2": {
+    "sort": [
+     {
+      "direction": "descending",
+      "property": "[_eA"
+     }
+    ]
+   },
+   "space_id": "019b632e-922c-48ad-af10-8a1b2eba47a8",
+   "type": "gallery",
+   "version": 3
+  }
+ },
+ {
+  "fetched_at": "2026-11-16T15:10:33Z",
+  "id": "166c91ea-b7d8-81b8-8ca2-000c8d39ad63",
+  "role": "reader",
+  "space_id": "019b632e-922c-48ad-af10-8a1b2eba47a8",
+  "table": "collection_view",
+  "value": {
+   "alive": true,
+   "format": {
+    "collection_group_aggregation": {
+     "aggregator": "count",
+     "enforceMaxAggregationLimit": true
+    },
+    "collection_group_by": {
+     "hideEmptyGroups": true,
+     "property": "[_eA",
+     "sort": {
+      "type": "manual"
+     },
+     "type": "multi_select"
+    },
+    "collection_groups": [
+     {
+      "property": "[_eA",
+      "value": {
+       "type": "multi_select",
+       "value": "Week 1"
+      }
+     },
+     {
+      "hidden": false,
+      "property": "[_eA",
+      "value": {
+       "type": "multi_select",
+       "value": "Week 2"
+      }
+     },
+     {
+      "hidden": false,
+      "property": "[_eA",
+      "value": {
+       "type": "multi_select",
+       "value": "Week 3"
+      }
+     },
+     {
+      "hidden": false,
+      "property": "[_eA",
+      "value": {
+       "type": "multi_select",
+       "value": "Week 4"
+      }
+     },
+     {
+      "emptyHidden": true,
+      "hidden": true,
+      "property": "[_eA",
+      "value": {
+       "type": "multi_select"
+      }
+     }
+    ],
+    "collection_pointer": {
+     "id": "fff4c084-505e-8119-aeea-000bcf80af4a",
+     "spaceId": "ef6f339f-ce89-4dde-bf4a-93cdc72e0f81",
+     "table": "collection"
+    },
+    "gallery_cover": {
+     "type": "page_cover"
+    },
+    "gallery_cover_aspect": "cover",
+    "gallery_cover_size": "small",
+    "gallery_properties": [
+     {
+      "property": "title",
+      "visible": true
+     },
+     {
+      "property": "UCdk",
+      "visible": true
+     },
+     {
+      "property": "[_eA",
+      "visible": true
+     }
+    ],
+    "table_properties": [
+     {
+      "property": "title",
+      "visible": true,
+      "width": 100
+     },
+     {
+      "property": "UCdk",
+      "visible": true,
+      "width": 200
+     }
+    ],
+    "table_wrap": true
+   },
+   "id": "166c91ea-b7d8-81b8-8ca2-000c8d39ad63",
+   "page_sort": [
+    "e18ee7d5-beb8-42c4-9546-3d40396ecd56",
+    "939da4d1-b3a1-4be2-ab1f-337c5d381107",
+    "b60e8dd6-77b0-4dbe-b0de-df544814bfe5",
+    "ed595d1a-ce95-4f05-9450-d824ba6bedc4",
+    "2661a43c-2470-4954-b687-820ba49be1f4",
+    "fff4c084-505e-8160-9cfc-ceacd1c10aab",
+    "c78e3820-2ff6-4e27-b765-8eba1f42aa6c",
+    "f79a50b2-d12e-4a28-a183-6993479eb43b",
+    "fff4c084-505e-818e-921c-da6dd91129ba",
+    "10e4c084-505e-8090-8ae5-e04972fca589",
+    "10e4c084-505e-803b-8e15-c67dcd53d021",
+    "fff4c084-505e-8123-99ad-f365049f1c06",
+    "10e4c084-505e-8016-9804-c8fedc1050f6",
+    "a6194b07-fcb1-4073-8c4c-f22d9f6d3fab",
+    "10e4c084-505e-80e7-9467-de1e63718a8a",
+    "10e4c084-505e-80e8-b6f5-f047d27e7bf1",
+    "10e4c084-505e-805e-929c-fb8fdac2ae72",
+    "10e4c084-505e-8000-a20d-fe2b887086eb",
+    "10c4c084-505e-80a6-b3ca-ee68cbe7ae5b",
+    "10e4c084-505e-80b3-b58d-c4122a52be2d",
+    "10c4c084-505e-8029-9b26-d86ec091ef76",
+    "10e4c084-505e-80a4-bc71-f2333ecd114e",
+    "10e4c084-505e-8067-b8f1-fd3e36821030",
+    "10e4c084-505e-80c0-a1a5-c7e1b4856175",
+    "10e4c084-505e-806e-b3c1-f511570d1be0",
+    "10e4c084-505e-800d-b442-d785d7a6e430",
+    "fff4c084-505e-81f5-9ae2-d668f05e8f8d",
+    "10c4c084-505e-8052-ad29-cb8f4255ef03",
+    "10c4c084-505e-8007-b0a2-e181f546bfba",
+    "10e4c084-505e-8003-ab05-fed8a1b53a20",
+    "10e4c084-505e-8051-a8b6-f4ab41da1d34",
+    "10e4c084-505e-80c6-bcf1-e98902626311",
+    "10e4c084-505e-80ea-b265-c09bcff5ffcd",
+    "10c4c084-505e-80c6-bf48-dbb4711274d1",
+    "10e4c084-505e-80e4-99ce-dfde10477a45",
+    "10e4c084-505e-8055-a5fb-e3debe6eadfc",
+    "10e4c084-505e-807f-b7cb-c5ce380e565f",
+    "10e4c084-505e-80a5-9952-c280ebd19ec7",
+    "10e4c084-505e-80fe-99d1-fc33b3443126",
+    "10e4c084-505e-805b-a335-d10296bb6ba4",
+    "10e4c084-505e-8062-8b20-cd2f0ace3a7c",
+    "fff4c084-505e-8162-8059-c97459528aae",
+    "dbc99777-3734-4f42-8807-69347c4341e5",
+    "78804a8a-5273-48a6-8796-63a3f13b621a",
+    "e8a2686c-4d17-48b0-852e-5e0b7d4618d2",
+    "fff4c084-505e-81ac-80ed-f0087a623490",
+    "92bca791-12ac-4d5d-a1ee-336be98f95e4",
+    "fff4c084-505e-81ab-ab2d-e47f3ee58707",
+    "fff4c084-505e-81e1-945c-d2accec41521",
+    "fff4c084-505e-817b-a54e-c8b626ebd24f",
+    "fff4c084-505e-81ab-93ea-e11f89c9be87",
+    "fff4c084-505e-81a7-a5a4-c30403a7664e",
+    "fff4c084-505e-813d-a9b3-d62ca67a1416",
+    "fff4c084-505e-8186-a930-e1e4449a4544",
+    "fff4c084-505e-8194-85a9-da182dee4e24",
+    "fff4c084-505e-81aa-b634-e2806ed38adb",
+    "fff4c084-505e-8114-a08e-e1caaf7bc383",
+    "875834dd-3233-4ced-a4cc-311800212ce7",
+    "fff4c084-505e-8181-b993-c5ad8492d565",
+    "fff4c084-505e-812b-81f6-ea36d7cfbad1",
+    "fff4c084-505e-81df-8386-c837a480dced",
+    "fff4c084-505e-81a4-924e-c6054cdb8277",
+    "fff4c084-505e-8152-b6b3-da46257e21f1",
+    "fff4c084-505e-81d9-a84f-ed7eee4df7ad",
+    "10e4c084-505e-8035-bd16-e0dc750a3517",
+    "10e4c084-505e-8006-bcf8-cf58ee688da4",
+    "fff4c084-505e-8138-aef0-c259543be6f3",
+    "fff4c084-505e-81d5-869c-fde9178fa3c8",
+    "fff4c084-505e-8197-9fb6-e667153989a9",
+    "fff4c084-505e-81e1-aead-cbc09098cea6",
+    "fff4c084-505e-8164-97ff-d420902ce449",
+    "fff4c084-505e-81e4-a527-e442cff6900d",
+    "fff4c084-505e-81f1-8b02-fec41c3a5d7e",
+    "fff4c084-505e-8150-9516-e009770bf54b",
+    "36283422-d7bb-4cb8-af09-0229f389d214",
+    "7269d4f9-ba51-4a83-b3fd-16491d9d1b43",
+    "b101537c-3004-4a6c-8446-aa91029b78b1",
+    "f8930f36-568b-44d3-9e7f-b161bb46e8fd",
+    "ca1ddadf-8e81-437b-a160-19aadd7219d2",
+    "26dce049-3221-4e2f-8c24-38d443aa3a7c",
+    "6445de53-edd6-479e-b9cd-86690bd88c07",
+    "8ca88a64-87b4-431b-889b-9c47c91083eb",
+    "148a3a6a-3fb0-4a51-a011-af15c1166aae",
+    "40b946bd-0a14-4179-a225-4f50c188d5d9",
+    "35f15850-d6c6-46a1-8541-1ad1589888a0",
+    "83e5385b-ca07-413d-a4ae-62cda81cbc14",
+    "70091197-eb42-410f-8006-96598d50729d",
+    "2e300efd-ee98-4154-923f-f1e60e84b62e",
+    "13087d63-4fd2-4d39-8f43-d6eb06375199",
+    "33e29eeb-07e7-4aaf-841c-3de08546c0a9",
+    "ae46b62d-49be-4277-9c2f-044b4bb33aa1",
+    "4764e2eb-66aa-4233-bd6c-19ce83ed7942",
+    "5a858972-9a9c-4e78-8461-ccb3bb7acdad",
+    "5c4b66c9-fee7-446f-91a9-89a6e51e830b",
+    "d8e6f600-58db-444d-bcfe-61ee31269737",
+    "fbaadf74-1a2e-4b9c-a88e-90fd11acf095",
+    "4d495175-2e05-4fa2-bd34-5e7be288254a",
+    "5ecffd19-2d6a-4b87-bff9-ed3f5eaf0185",
+    "dc1551e7-b4b7-4adc-a37a-6bc7c30221a6",
+    "206f6e78-a2ac-443f-b33c-1b4ee6425331",
+    "3c0f6f34-959d-4522-8a06-eff174ebe57f",
+    "c4310295-a41d-401d-a63a-221ffa2a4643",
+    "33310f06-2efb-4bc7-90d3-5a687e4c3417",
+    "1e41c9b8-1896-455f-84c2-5567499ea8aa",
+    "750bfe33-43d5-4ad5-b181-8aa5f6c75002",
+    "5dd9c5ae-5d6a-4d65-bece-f9106d6960c0",
+    "dbd7bf1d-1951-4f09-ac78-1ebe75d3a9a7",
+    "b3346aa7-7122-4b8f-a736-1e62e4f02544",
+    "18755fe6-d018-4372-9a5d-e4e767ea057d",
+    "e45aa1e5-4184-44d5-af19-90369349fea0",
+    "f8b9cbfc-d934-4249-a2cc-c5bc822d9067",
+    "28aae4ed-9c42-4a8d-b3f0-79a15097f32f",
+    "e36e4aa9-9bf4-4b08-869d-187720225665",
+    "26a368f1-55f3-456c-aadc-086e2f1dc765",
+    "4e9a45b0-d87a-49df-a2d2-8ee41892a692",
+    "4c3786c4-efcb-4901-8b08-56f4a2b8c8d0",
+    "fdd1f34a-ef38-41a8-9195-40d000866d4f",
+    "aab07970-be87-4a1e-8f02-5c4a9dad2e25",
+    "94ff6261-d9a8-49c3-8cfb-6caff0c1a627",
+    "dca43697-d3e2-49ba-8e55-2635f2e337d0",
+    "f371e10a-a833-4b3e-921a-ee2c0bad579e",
+    "83ddd758-58c3-4f4d-9127-6a3ce873f5a9",
+    "5b864065-8603-4f42-a37a-8386e59a8bff",
+    "fb660312-4f9b-4ee9-9e5f-06c3118f20ff",
+    "e6d24d2a-43de-4d1c-abb9-116d7df4f2b1",
+    "7554f045-1c52-491a-b8ec-1c8a998620a1",
+    "821a1e9a-d17d-443d-a35b-3ff774d98107",
+    "9e9ce8a9-82fe-450a-ae79-3f0ef380717d",
+    "1f9e99e3-aa7f-4657-967a-32ed4751473f",
+    "3ebd86d5-14a5-4665-b756-6f6f8a627d7e",
+    "0e0e7567-f3d2-4ecc-8440-9c69370857a6",
+    "c15827dd-4b25-4694-afdc-30b38df9843e",
+    "a65a1a06-1140-4860-8fff-a4ff3a979ad8",
+    "96a93bb4-38bc-4a2d-b3a9-f9ff88d20124",
+    "3a93b754-c052-4401-8e69-1a6f63433482",
+    "6b98f6eb-9282-4db5-b0c7-6f6e9fae96e9"
+   ],
+   "parent_id": "166c91ea-b7d8-812c-a5c1-cc6652153a9f",
+   "parent_table": "block",
+   "space_id": "019b632e-922c-48ad-af10-8a1b2eba47a8",
+   "type": "gallery",
+   "version": 2
+  }
+ },
+ {
+  "fetched_at": "2026-11-16T15:10:33Z",
+  "id": "166c91ea-b7d8-81c2-8c24-000cb26dbd28",
+  "role": "reader",
+  "space_id": "019b632e-922c-48ad-af10-8a1b2eba47a8",
+  "table": "collection_view",
+  "value": {
+   "alive": true,
+   "format": {
+    "collection_group_aggregation": {
+     "aggregator": "count",
+     "enforceMaxAggregationLimit": true
+    },
+    "collection_group_by": {
+     "hideEmptyGroups": true,
+     "property": "[_eA",
+     "sort": {
+      "type": "manual"
+     },
+     "type": "multi_select"
+    },
+    "collection_groups": [
+     {
+      "property": "[_eA",
+      "value": {
+       "type": "multi_select",
+       "value": "Week 1"
+      }
+     },
+     {
+      "hidden": false,
+      "property": "[_eA",
+      "value": {
+       "type": "multi_select",
+       "value": "Week 2"
+      }
+     },
+     {
+      "hidden": false,
+      "property": "[_eA",
+      "value": {
+       "type": "multi_select",
+       "value": "Week 3"
+      }
+     },
+     {
+      "hidden": false,
+      "property": "[_eA",
+      "value": {
+       "type": "multi_select",
+       "value": "Week 4"
+      }
+     },
+     {
+      "emptyHidden": true,
+      "hidden": true,
+      "property": "[_eA",
+      "value": {
+       "type": "multi_select"
+      }
+     }
+    ],
+    "collection_pointer": {
+     "id": "f9421edf-42d7-442e-8815-cb758fca323d",
+     "spaceId": "ef6f339f-ce89-4dde-bf4a-93cdc72e0f81",
+     "table": "collection"
+    },
+    "gallery_cover": {
+     "type": "page_cover"
+    },
+    "gallery_cover_aspect": "cover",
+    "gallery_cover_size": "small",
+    "gallery_properties": [
+     {
+      "property": "title",
+      "visible": true
+     },
+     {
+      "property": "UCdk",
+      "visible": true
+     },
+     {
+      "property": "[_eA",
+      "visible": true
+     }
+    ],
+    "table_properties": [
+     {
+      "property": "title",
+      "visible": true,
+      "width": 100
+     },
+     {
+      "property": "UCdk",
+      "visible": true,
+      "width": 200
+     }
+    ],
+    "table_wrap": true
+   },
+   "id": "166c91ea-b7d8-81c2-8c24-000cb26dbd28",
+   "page_sort": [
+    "e18ee7d5-beb8-42c4-9546-3d40396ecd56",
+    "939da4d1-b3a1-4be2-ab1f-337c5d381107",
+    "b60e8dd6-77b0-4dbe-b0de-df544814bfe5",
+    "ed595d1a-ce95-4f05-9450-d824ba6bedc4",
+    "2661a43c-2470-4954-b687-820ba49be1f4",
+    "9cfed4f5-d548-40fa-927f-355f26a2e1b0",
+    "6982d10b-42f9-4ddf-a338-b2dfd31167de",
+    "c78e3820-2ff6-4e27-b765-8eba1f42aa6c",
+    "f79a50b2-d12e-4a28-a183-6993479eb43b",
+    "323cd698-4252-428d-b1a2-8ab347528809",
+    "42e89914-590a-4fd9-8b9a-0c0132bf2cb8",
+    "dbc99777-3734-4f42-8807-69347c4341e5",
+    "78804a8a-5273-48a6-8796-63a3f13b621a",
+    "d6f663f8-146a-41ab-8731-e1b90e390717",
+    "e8a2686c-4d17-48b0-852e-5e0b7d4618d2",
+    "f57ff13a-936a-4944-914e-599bc46107ca",
+    "92bca791-12ac-4d5d-a1ee-336be98f95e4",
+    "b0f43906-c2c6-4e3e-864f-4878c2aaae9a",
+    "db97b7b5-9b4b-4ef8-84f4-19f4e964453e",
+    "4be28790-e227-48ad-ae48-1b233fb3ec52",
+    "85bc06b8-9d6e-444b-9e54-718c1c98f080",
+    "b24d90a4-04b0-480f-96ab-29b303db1cda",
+    "ee7d50c7-2f9e-49bb-9365-12442326c325",
+    "eed13a5f-e56e-4402-af6e-f8d2e2ea3354",
+    "7a269815-8811-4434-b467-c06f317d5d71",
+    "7035bd23-5f84-4bae-b84b-d67972f81152",
+    "23c1d164-f06a-4f96-8ced-1a6d8f63719c",
+    "e90e9062-2aa8-4976-917f-fd00c74ab838",
+    "875834dd-3233-4ced-a4cc-311800212ce7",
+    "4e91989d-9e17-4e07-907f-237ec7ff2321",
+    "4eea3721-ca0b-40a7-ad60-dd9703921253",
+    "86213ebb-6e91-4995-bd59-e5ea0ee7a301",
+    "6c5f40c6-6751-4bf0-89af-3fac9f31fb88",
+    "65eed020-f6db-4cb5-bd1b-c6df8e789f99",
+    "dff567e2-539d-4b87-a14f-bcff1450ec92",
+    "343db959-b512-4f08-bb3b-4f8111f5c313",
+    "c49aaea1-3873-4b83-b7fe-9f7af4053a48",
+    "b77c3032-2cdc-4ac6-8feb-4d34a328b1fb",
+    "cf5707e7-3286-47f0-a18a-480f310480cb",
+    "1c1441fa-52a9-4b5e-957f-3373834fb310",
+    "674ffe98-cf2d-445c-8448-de09640466e7",
+    "76c80ebc-a2eb-4ba7-a589-caecaa867eb9",
+    "5e38a34a-a390-4b1e-a03e-2c09300dfb77",
+    "36283422-d7bb-4cb8-af09-0229f389d214",
+    "7269d4f9-ba51-4a83-b3fd-16491d9d1b43",
+    "b101537c-3004-4a6c-8446-aa91029b78b1",
+    "f8930f36-568b-44d3-9e7f-b161bb46e8fd",
+    "ca1ddadf-8e81-437b-a160-19aadd7219d2",
+    "26dce049-3221-4e2f-8c24-38d443aa3a7c",
+    "6445de53-edd6-479e-b9cd-86690bd88c07",
+    "8ca88a64-87b4-431b-889b-9c47c91083eb",
+    "148a3a6a-3fb0-4a51-a011-af15c1166aae",
+    "40b946bd-0a14-4179-a225-4f50c188d5d9",
+    "35f15850-d6c6-46a1-8541-1ad1589888a0",
+    "83e5385b-ca07-413d-a4ae-62cda81cbc14",
+    "70091197-eb42-410f-8006-96598d50729d",
+    "2e300efd-ee98-4154-923f-f1e60e84b62e",
+    "13087d63-4fd2-4d39-8f43-d6eb06375199",
+    "33e29eeb-07e7-4aaf-841c-3de08546c0a9",
+    "ae46b62d-49be-4277-9c2f-044b4bb33aa1",
+    "4764e2eb-66aa-4233-bd6c-19ce83ed7942",
+    "5a858972-9a9c-4e78-8461-ccb3bb7acdad",
+    "5c4b66c9-fee7-446f-91a9-89a6e51e830b",
+    "d8e6f600-58db-444d-bcfe-61ee31269737",
+    "fbaadf74-1a2e-4b9c-a88e-90fd11acf095",
+    "4d495175-2e05-4fa2-bd34-5e7be288254a",
+    "5ecffd19-2d6a-4b87-bff9-ed3f5eaf0185",
+    "dc1551e7-b4b7-4adc-a37a-6bc7c30221a6",
+    "206f6e78-a2ac-443f-b33c-1b4ee6425331",
+    "3c0f6f34-959d-4522-8a06-eff174ebe57f",
+    "c4310295-a41d-401d-a63a-221ffa2a4643",
+    "33310f06-2efb-4bc7-90d3-5a687e4c3417",
+    "1e41c9b8-1896-455f-84c2-5567499ea8aa",
+    "750bfe33-43d5-4ad5-b181-8aa5f6c75002",
+    "5dd9c5ae-5d6a-4d65-bece-f9106d6960c0",
+    "dbd7bf1d-1951-4f09-ac78-1ebe75d3a9a7",
+    "b3346aa7-7122-4b8f-a736-1e62e4f02544",
+    "18755fe6-d018-4372-9a5d-e4e767ea057d",
+    "e45aa1e5-4184-44d5-af19-90369349fea0",
+    "f8b9cbfc-d934-4249-a2cc-c5bc822d9067",
+    "28aae4ed-9c42-4a8d-b3f0-79a15097f32f",
+    "e36e4aa9-9bf4-4b08-869d-187720225665",
+    "26a368f1-55f3-456c-aadc-086e2f1dc765",
+    "4e9a45b0-d87a-49df-a2d2-8ee41892a692",
+    "4c3786c4-efcb-4901-8b08-56f4a2b8c8d0",
+    "fdd1f34a-ef38-41a8-9195-40d000866d4f",
+    "aab07970-be87-4a1e-8f02-5c4a9dad2e25",
+    "94ff6261-d9a8-49c3-8cfb-6caff0c1a627",
+    "dca43697-d3e2-49ba-8e55-2635f2e337d0",
+    "f371e10a-a833-4b3e-921a-ee2c0bad579e",
+    "83ddd758-58c3-4f4d-9127-6a3ce873f5a9",
+    "5b864065-8603-4f42-a37a-8386e59a8bff",
+    "fb660312-4f9b-4ee9-9e5f-06c3118f20ff",
+    "e6d24d2a-43de-4d1c-abb9-116d7df4f2b1",
+    "7554f045-1c52-491a-b8ec-1c8a998620a1",
+    "821a1e9a-d17d-443d-a35b-3ff774d98107",
+    "9e9ce8a9-82fe-450a-ae79-3f0ef380717d",
+    "1f9e99e3-aa7f-4657-967a-32ed4751473f",
+    "3ebd86d5-14a5-4665-b756-6f6f8a627d7e",
+    "0e0e7567-f3d2-4ecc-8440-9c69370857a6",
+    "c15827dd-4b25-4694-afdc-30b38df9843e",
+    "a65a1a06-1140-4860-8fff-a4ff3a979ad8",
+    "96a93bb4-38bc-4a2d-b3a9-f9ff88d20124",
+    "3a93b754-c052-4401-8e69-1a6f63433482",
+    "6b98f6eb-9282-4db5-b0c7-6f6e9fae96e9"
+   ],
+   "parent_id": "166c91ea-b7d8-8144-be93-d6272f689dac",
+   "parent_table": "block",
+   "space_id": "019b632e-922c-48ad-af10-8a1b2eba47a8",
+   "type": "gallery",
+   "version": 2
+  }
+ },
+ {
+  "fetched_at": "2026-11-16T15:10:33Z",
+  "id": "166c91ea-b7d8-81d5-9dd6-000c0c1ff17f",
+  "role": "reader",
+  "space_id": "019b632e-922c-48ad-af10-8a1b2eba47a8",
+  "table": "collection_view",
+  "value": {
+   "alive": true,
+   "format": {
+    "collection_group_aggregation": {
+     "aggregator": "count",
+     "enforceMaxAggregationLimit": true
+    },
+    "collection_group_by": {
+     "hideEmptyGroups": true,
+     "property": "[_eA",
+     "sort": {
+      "type": "manual"
+     },
+     "type": "multi_select"
+    },
+    "collection_groups": [
+     {
+      "property": "[_eA",
+      "value": {
+       "type": "multi_select",
+       "value": "Week 1"
+      }
+     },
+     {
+      "hidden": false,
+      "property": "[_eA",
+      "value": {
+       "type": "multi_select",
+       "value": "Week 2"
+      }
+     },
+     {
+      "hidden": false,
+      "property": "[_eA",
+      "value": {
+       "type": "multi_select",
+       "value": "Week 3"
+      }
+     },
+     {
+      "hidden": false,
+      "property": "[_eA",
+      "value": {
+       "type": "multi_select",
+       "value": "Week 4"
+      }
+     },
+     {
+      "emptyHidden": true,
+      "hidden": true,
+      "property": "[_eA",
+      "value": {
+       "type": "multi_select"
+      }
+     }
+    ],
+    "collection_pointer": {
+     "id": "7b608ca1-7f82-4b43-a4a2-53345974b5ea",
+     "spaceId": "ef6f339f-ce89-4dde-bf4a-93cdc72e0f81",
+     "table": "collection"
+    },
+    "gallery_cover": {
+     "type": "page_cover"
+    },
+    "gallery_cover_aspect": "cover",
+    "gallery_cover_size": "small",
+    "gallery_properties": [
+     {
+      "property": "title",
+      "visible": true
+     },
+     {
+      "property": "UCdk",
+      "visible": true
+     },
+     {
+      "property": "[_eA",
+      "visible": true
+     }
+    ],
+    "table_properties": [
+     {
+      "property": "title",
+      "visible": true,
+      "width": 100
+     },
+     {
+      "property": "UCdk",
+      "visible": true,
+      "width": 200
+     }
+    ],
+    "table_wrap": true
+   },
+   "id": "166c91ea-b7d8-81d5-9dd6-000c0c1ff17f",
+   "page_sort": [
+    "e18ee7d5-beb8-42c4-9546-3d40396ecd56",
+    "939da4d1-b3a1-4be2-ab1f-337c5d381107",
+    "b60e8dd6-77b0-4dbe-b0de-df544814bfe5",
+    "ed595d1a-ce95-4f05-9450-d824ba6bedc4",
+    "2661a43c-2470-4954-b687-820ba49be1f4",
+    "625ee441-a0cd-4060-b3eb-989309b15cbb",
+    "7c4f59ab-721f-43ba-bdd6-5d7dd874d326",
+    "8953e406-2ea5-4217-98af-0d721666b618",
+    "88409cda-60f7-4fa4-9170-ebf9bc1b37ac",
+    "6e35b14c-b44a-4988-89c1-0e64057d2cd1",
+    "6263f4b9-0c00-4493-b6fc-749d90059496",
+    "448fce7c-1895-40f2-a98e-5da2ca386a3d",
+    "e3e4a791-2ef6-4ce3-9917-c89dfc6426b3",
+    "e9051bb2-15b6-4582-aec9-17018f4c9a43",
+    "f3cd2180-0765-4432-bb43-f61f08df2fec",
+    "8117e555-e820-433e-9d8d-0f2d5aa7d987",
+    "28837718-0057-43b8-801c-97642fcfa143",
+    "d5963acc-f275-483a-84c4-067b8a4d014b",
+    "c78e3820-2ff6-4e27-b765-8eba1f42aa6c",
+    "f79a50b2-d12e-4a28-a183-6993479eb43b",
+    "75473736-8ed0-4a81-8a6b-e30168d31aeb",
+    "dbc99777-3734-4f42-8807-69347c4341e5",
+    "78804a8a-5273-48a6-8796-63a3f13b621a",
+    "07a2ccfc-68fe-47e7-b630-105c953b074e",
+    "e8a2686c-4d17-48b0-852e-5e0b7d4618d2",
+    "c3a45b94-f3ee-4cfd-bc5d-ced52ddcdb68",
+    "92bca791-12ac-4d5d-a1ee-336be98f95e4",
+    "7f3b6930-e892-4b91-923f-db1beb3df3a5",
+    "d6705aab-5808-4157-a7a7-362194787f7c",
+    "256360da-afb9-4707-8b2e-63591020f82e",
+    "6df1eb37-6960-4f16-b20d-88f285425047",
+    "8d0cf7d3-652f-4558-ab46-3a6423a7161b",
+    "a753fb70-6260-49b9-9e81-7871cad7bb21",
+    "23b8baf8-941f-4408-bd84-750f8600f8e8",
+    "4405d3ea-976c-4582-88e9-db2a961fb17f",
+    "a4aa169e-8e1c-4336-94a7-69e0a5e64b2a",
+    "aca177eb-ba6e-42c4-9e09-ecc8e16b60cb",
+    "875834dd-3233-4ced-a4cc-311800212ce7",
+    "911a56b6-9c64-433c-b69f-92f1e023a2cf",
+    "41a323cc-5a97-4c1c-9f49-6e1f58399e68",
+    "7450b7ca-3334-4301-a152-03bf31419532",
+    "057742ff-c87e-44e5-926e-161184dff347",
+    "5326fb57-3c2d-4cbc-a70c-4f09f7e89cda",
+    "57254d57-f853-427a-a22e-917b649b566a",
+    "ec8ed500-bee5-4a9c-a72e-4b4928ff480e",
+    "e41083bd-3d8f-481e-85ea-20fac75b3cb8",
+    "573915b3-36f8-448a-99f3-4a8f1d48cdcd",
+    "011cf2be-f0b1-4f70-9a04-7011899b7749",
+    "f003a9c7-5873-422b-b0e7-881b663c9256",
+    "0dfa54c4-fc56-49b7-8a82-0824af48aefe",
+    "3e59e5fa-4c61-4f0b-a771-b743dfff6beb",
+    "36283422-d7bb-4cb8-af09-0229f389d214",
+    "7269d4f9-ba51-4a83-b3fd-16491d9d1b43",
+    "b101537c-3004-4a6c-8446-aa91029b78b1",
+    "f8930f36-568b-44d3-9e7f-b161bb46e8fd",
+    "ca1ddadf-8e81-437b-a160-19aadd7219d2",
+    "26dce049-3221-4e2f-8c24-38d443aa3a7c",
+    "6445de53-edd6-479e-b9cd-86690bd88c07",
+    "8ca88a64-87b4-431b-889b-9c47c91083eb",
+    "148a3a6a-3fb0-4a51-a011-af15c1166aae",
+    "40b946bd-0a14-4179-a225-4f50c188d5d9",
+    "35f15850-d6c6-46a1-8541-1ad1589888a0",
+    "83e5385b-ca07-413d-a4ae-62cda81cbc14",
+    "70091197-eb42-410f-8006-96598d50729d",
+    "2e300efd-ee98-4154-923f-f1e60e84b62e",
+    "13087d63-4fd2-4d39-8f43-d6eb06375199",
+    "33e29eeb-07e7-4aaf-841c-3de08546c0a9",
+    "ae46b62d-49be-4277-9c2f-044b4bb33aa1",
+    "4764e2eb-66aa-4233-bd6c-19ce83ed7942",
+    "5a858972-9a9c-4e78-8461-ccb3bb7acdad",
+    "5c4b66c9-fee7-446f-91a9-89a6e51e830b",
+    "d8e6f600-58db-444d-bcfe-61ee31269737",
+    "fbaadf74-1a2e-4b9c-a88e-90fd11acf095",
+    "4d495175-2e05-4fa2-bd34-5e7be288254a",
+    "5ecffd19-2d6a-4b87-bff9-ed3f5eaf0185",
+    "dc1551e7-b4b7-4adc-a37a-6bc7c30221a6",
+    "206f6e78-a2ac-443f-b33c-1b4ee6425331",
+    "3c0f6f34-959d-4522-8a06-eff174ebe57f",
+    "c4310295-a41d-401d-a63a-221ffa2a4643",
+    "33310f06-2efb-4bc7-90d3-5a687e4c3417",
+    "1e41c9b8-1896-455f-84c2-5567499ea8aa",
+    "750bfe33-43d5-4ad5-b181-8aa5f6c75002",
+    "5dd9c5ae-5d6a-4d65-bece-f9106d6960c0",
+    "dbd7bf1d-1951-4f09-ac78-1ebe75d3a9a7",
+    "b3346aa7-7122-4b8f-a736-1e62e4f02544",
+    "18755fe6-d018-4372-9a5d-e4e767ea057d",
+    "e45aa1e5-4184-44d5-af19-90369349fea0",
+    "f8b9cbfc-d934-4249-a2cc-c5bc822d9067",
+    "28aae4ed-9c42-4a8d-b3f0-79a15097f32f",
+    "e36e4aa9-9bf4-4b08-869d-187720225665",
+    "26a368f1-55f3-456c-aadc-086e2f1dc765",
+    "4e9a45b0-d87a-49df-a2d2-8ee41892a692",
+    "4c3786c4-efcb-4901-8b08-56f4a2b8c8d0",
+    "fdd1f34a-ef38-41a8-9195-40d000866d4f",
+    "aab07970-be87-4a1e-8f02-5c4a9dad2e25",
+    "94ff6261-d9a8-49c3-8cfb-6caff0c1a627",
+    "dca43697-d3e2-49ba-8e55-2635f2e337d0",
+    "f371e10a-a833-4b3e-921a-ee2c0bad579e",
+    "83ddd758-58c3-4f4d-9127-6a3ce873f5a9",
+    "5b864065-8603-4f42-a37a-8386e59a8bff",
+    "fb660312-4f9b-4ee9-9e5f-06c3118f20ff",
+    "e6d24d2a-43de-4d1c-abb9-116d7df4f2b1",
+    "7554f045-1c52-491a-b8ec-1c8a998620a1",
+    "821a1e9a-d17d-443d-a35b-3ff774d98107",
+    "9e9ce8a9-82fe-450a-ae79-3f0ef380717d",
+    "1f9e99e3-aa7f-4657-967a-32ed4751473f",
+    "3ebd86d5-14a5-4665-b756-6f6f8a627d7e",
+    "0e0e7567-f3d2-4ecc-8440-9c69370857a6",
+    "c15827dd-4b25-4694-afdc-30b38df9843e",
+    "a65a1a06-1140-4860-8fff-a4ff3a979ad8",
+    "96a93bb4-38bc-4a2d-b3a9-f9ff88d20124",
+    "3a93b754-c052-4401-8e69-1a6f63433482",
+    "6b98f6eb-9282-4db5-b0c7-6f6e9fae96e9"
+   ],
+   "parent_id": "166c91ea-b7d8-8138-8f6b-e7cb197e29e9",
+   "parent_table": "block",
+   "space_id": "019b632e-922c-48ad-af10-8a1b2eba47a8",
+   "type": "gallery",
+   "version": 2
+  }
+ },
+ {
+  "fetched_at": "2026-11-16T15:10:33Z",
+  "id": "166c91ea-b7d8-81de-9829-000cf24b6ebb",
+  "role": "reader",
+  "space_id": "019b632e-922c-48ad-af10-8a1b2eba47a8",
+  "table": "collection_view",
+  "value": {
+   "alive": true,
+   "format": {
+    "collection_group_aggregation": {
+     "aggregator": "count",
+     "enforceMaxAggregationLimit": true
+    },
+    "collection_group_by": {
+     "hideEmptyGroups": true,
+     "property": "[_eA",
+     "sort": {
+      "type": "manual"
+     },
+     "type": "multi_select"
+    },
+    "collection_groups": [
+     {
+      "emptyHidden": true,
+      "hidden": false,
+      "property": "[_eA",
+      "value": {
+       "type": "multi_select",
+       "value": "Week 2"
+      }
+     },
+     {
+      "emptyHidden": true,
+      "hidden": false,
+      "property": "[_eA",
+      "value": {
+       "type": "multi_select",
+       "value": "Week 3"
+      }
+     },
+     {
+      "emptyHidden": true,
+      "hidden": false,
+      "property": "[_eA",
+      "value": {
+       "type": "multi_select",
+       "value": "Week 4"
+      }
+     },
+     {
+      "emptyHidden": true,
+      "property": "[_eA",
+      "value": {
+       "type": "multi_select",
+       "value": "Week 1"
+      }
+     },
+     {
+      "emptyHidden": true,
+      "hidden": true,
+      "property": "[_eA",
+      "value": {
+       "type": "multi_select"
+      }
+     }
+    ],
+    "collection_pointer": {
+     "id": "68f0b114-e836-4c67-8755-801a25656c0d",
+     "spaceId": "ef6f339f-ce89-4dde-bf4a-93cdc72e0f81",
+     "table": "collection"
+    },
+    "gallery_cover": {
+     "type": "page_cover"
+    },
+    "gallery_cover_aspect": "cover",
+    "gallery_cover_size": "small",
+    "gallery_properties": [
+     {
+      "property": "title",
+      "visible": true
+     },
+     {
+      "property": "UCdk",
+      "visible": true
+     },
+     {
+      "property": "[_eA",
+      "visible": true
+     }
+    ],
+    "table_properties": [
+     {
+      "property": "title",
+      "visible": true,
+      "width": 100
+     },
+     {
+      "property": "UCdk",
+      "visible": true,
+      "width": 200
+     }
+    ],
+    "table_wrap": true
+   },
+   "id": "166c91ea-b7d8-81de-9829-000cf24b6ebb",
+   "page_sort": [
+    "e18ee7d5-beb8-42c4-9546-3d40396ecd56",
+    "939da4d1-b3a1-4be2-ab1f-337c5d381107",
+    "b60e8dd6-77b0-4dbe-b0de-df544814bfe5",
+    "ed595d1a-ce95-4f05-9450-d824ba6bedc4",
+    "2661a43c-2470-4954-b687-820ba49be1f4",
+    "8d5b91d4-d283-4f13-924b-90fd3adb8617",
+    "c78e3820-2ff6-4e27-b765-8eba1f42aa6c",
+    "f79a50b2-d12e-4a28-a183-6993479eb43b",
+    "c1c13d21-3ad3-47de-9488-679173b229c5",
+    "f6cad829-776f-4fe0-975d-9503419281a9",
+    "dbc99777-3734-4f42-8807-69347c4341e5",
+    "78804a8a-5273-48a6-8796-63a3f13b621a",
+    "ec8c75a8-8e50-4f5a-93d1-d286902c23cd",
+    "e8a2686c-4d17-48b0-852e-5e0b7d4618d2",
+    "30320e04-2c01-4ee5-a2f1-556c62c9f7ea",
+    "92bca791-12ac-4d5d-a1ee-336be98f95e4",
+    "c75cbdc2-5b6a-4892-a849-37489703e970",
+    "b38a185c-86e0-4ce1-a73f-2d1c7a92b5c2",
+    "0fc94073-ff52-47ba-927f-8259f4a350f2",
+    "70ae68d6-0673-4f93-9098-ac04c096a3f3",
+    "26f17fc6-a8c3-46ef-aacb-b442bfbd2d00",
+    "3b8f2adb-a12b-4b39-ba92-f9de38af9b61",
+    "38d13de0-442c-462d-b811-6e4f5173c732",
+    "401e35e1-6dee-4dce-8836-bbc7ef7a7686",
+    "c47c1213-c1a5-4500-b632-758d1edf76ef",
+    "a7464fd4-9635-49ef-9f01-88d7c63e0ba1",
+    "ba2a62b0-2282-4a38-ad91-9f2da56f51ab",
+    "875834dd-3233-4ced-a4cc-311800212ce7",
+    "5c95d3c4-2857-4015-b961-7de906fdcc3e",
+    "e165d720-7c60-435f-aabb-bced741fd69a",
+    "055586ad-5964-42fb-a481-ef3252fed730",
+    "82430e7c-f1e6-47ac-8502-dfb76c122aba",
+    "c4afd6e6-fdc9-4efe-810d-0dc6ca1f2a35",
+    "1561e8a2-3fac-40cb-ab10-8509725b2198",
+    "92b96bc5-45b2-4642-9604-52e363a4f2f6",
+    "5570f670-9451-491b-b3a1-67fba1b74ee7",
+    "534b2d81-10e1-4b29-b7c5-bd689a52b3e6",
+    "cb5ed616-fbe6-48fe-9422-d33c1d99af25",
+    "07aee010-e962-4b67-8fd1-82901f0e0a0a",
+    "87a8faea-3e15-4ef3-a1a1-96edb7ae85e0",
+    "29b84861-7276-4827-b202-777ad5bfa44a",
+    "2268adde-81e1-462c-b532-c67cdaaabdeb",
+    "36283422-d7bb-4cb8-af09-0229f389d214",
+    "7269d4f9-ba51-4a83-b3fd-16491d9d1b43",
+    "b101537c-3004-4a6c-8446-aa91029b78b1",
+    "f8930f36-568b-44d3-9e7f-b161bb46e8fd",
+    "ca1ddadf-8e81-437b-a160-19aadd7219d2",
+    "26dce049-3221-4e2f-8c24-38d443aa3a7c",
+    "6445de53-edd6-479e-b9cd-86690bd88c07",
+    "8ca88a64-87b4-431b-889b-9c47c91083eb",
+    "148a3a6a-3fb0-4a51-a011-af15c1166aae",
+    "40b946bd-0a14-4179-a225-4f50c188d5d9",
+    "35f15850-d6c6-46a1-8541-1ad1589888a0",
+    "83e5385b-ca07-413d-a4ae-62cda81cbc14",
+    "70091197-eb42-410f-8006-96598d50729d",
+    "2e300efd-ee98-4154-923f-f1e60e84b62e",
+    "13087d63-4fd2-4d39-8f43-d6eb06375199",
+    "33e29eeb-07e7-4aaf-841c-3de08546c0a9",
+    "ae46b62d-49be-4277-9c2f-044b4bb33aa1",
+    "4764e2eb-66aa-4233-bd6c-19ce83ed7942",
+    "5a858972-9a9c-4e78-8461-ccb3bb7acdad",
+    "5c4b66c9-fee7-446f-91a9-89a6e51e830b",
+    "d8e6f600-58db-444d-bcfe-61ee31269737",
+    "fbaadf74-1a2e-4b9c-a88e-90fd11acf095",
+    "4d495175-2e05-4fa2-bd34-5e7be288254a",
+    "5ecffd19-2d6a-4b87-bff9-ed3f5eaf0185",
+    "dc1551e7-b4b7-4adc-a37a-6bc7c30221a6",
+    "206f6e78-a2ac-443f-b33c-1b4ee6425331",
+    "3c0f6f34-959d-4522-8a06-eff174ebe57f",
+    "c4310295-a41d-401d-a63a-221ffa2a4643",
+    "33310f06-2efb-4bc7-90d3-5a687e4c3417",
+    "1e41c9b8-1896-455f-84c2-5567499ea8aa",
+    "750bfe33-43d5-4ad5-b181-8aa5f6c75002",
+    "5dd9c5ae-5d6a-4d65-bece-f9106d6960c0",
+    "dbd7bf1d-1951-4f09-ac78-1ebe75d3a9a7",
+    "b3346aa7-7122-4b8f-a736-1e62e4f02544",
+    "18755fe6-d018-4372-9a5d-e4e767ea057d",
+    "e45aa1e5-4184-44d5-af19-90369349fea0",
+    "f8b9cbfc-d934-4249-a2cc-c5bc822d9067",
+    "28aae4ed-9c42-4a8d-b3f0-79a15097f32f",
+    "e36e4aa9-9bf4-4b08-869d-187720225665",
+    "26a368f1-55f3-456c-aadc-086e2f1dc765",
+    "4e9a45b0-d87a-49df-a2d2-8ee41892a692",
+    "4c3786c4-efcb-4901-8b08-56f4a2b8c8d0",
+    "fdd1f34a-ef38-41a8-9195-40d000866d4f",
+    "aab07970-be87-4a1e-8f02-5c4a9dad2e25",
+    "94ff6261-d9a8-49c3-8cfb-6caff0c1a627",
+    "dca43697-d3e2-49ba-8e55-2635f2e337d0",
+    "f371e10a-a833-4b3e-921a-ee2c0bad579e",
+    "83ddd758-58c3-4f4d-9127-6a3ce873f5a9",
+    "5b864065-8603-4f42-a37a-8386e59a8bff",
+    "fb660312-4f9b-4ee9-9e5f-06c3118f20ff",
+    "e6d24d2a-43de-4d1c-abb9-116d7df4f2b1",
+    "7554f045-1c52-491a-b8ec-1c8a998620a1",
+    "821a1e9a-d17d-443d-a35b-3ff774d98107",
+    "9e9ce8a9-82fe-450a-ae79-3f0ef380717d",
+    "1f9e99e3-aa7f-4657-967a-32ed4751473f",
+    "3ebd86d5-14a5-4665-b756-6f6f8a627d7e",
+    "0e0e7567-f3d2-4ecc-8440-9c69370857a6",
+    "c15827dd-4b25-4694-afdc-30b38df9843e",
+    "a65a1a06-1140-4860-8fff-a4ff3a979ad8",
+    "96a93bb4-38bc-4a2d-b3a9-f9ff88d20124",
+    "3a93b754-c052-4401-8e69-1a6f63433482",
+    "6b98f6eb-9282-4db5-b0c7-6f6e9fae96e9"
+   ],
+   "parent_id": "166c91ea-b7d8-81aa-9ec2-c85823786763",
+   "parent_table": "block",
+   "space_id": "019b632e-922c-48ad-af10-8a1b2eba47a8",
+   "type": "gallery",
+   "version": 3
+  }
+ },
+ {
+  "fetched_at": "2026-11-16T15:10:33Z",
+  "id": "166c91ea-b7d8-81ea-8182-000c50200e18",
+  "role": "reader",
+  "space_id": "019b632e-922c-48ad-af10-8a1b2eba47a8",
+  "table": "collection_view",
+  "value": {
+   "alive": true,
+   "format": {
+    "collection_group_aggregation": {
+     "aggregator": "count",
+     "enforceMaxAggregationLimit": true
+    },
+    "collection_group_by": {
+     "hideEmptyGroups": true,
+     "property": "[_eA",
+     "sort": {
+      "type": "manual"
+     },
+     "type": "multi_select"
+    },
+    "collection_groups": [
+     {
+      "property": "[_eA",
+      "value": {
+       "type": "multi_select",
+       "value": "Week 1"
+      }
+     },
+     {
+      "hidden": false,
+      "property": "[_eA",
+      "value": {
+       "type": "multi_select",
+       "value": "Week 2"
+      }
+     },
+     {
+      "hidden": false,
+      "property": "[_eA",
+      "value": {
+       "type": "multi_select",
+       "value": "Week 3"
+      }
+     },
+     {
+      "hidden": false,
+      "property": "[_eA",
+      "value": {
+       "type": "multi_select",
+       "value": "Week 4"
+      }
+     },
+     {
+      "emptyHidden": true,
+      "hidden": true,
+      "property": "[_eA",
+      "value": {
+       "type": "multi_select"
+      }
+     }
+    ],
+    "collection_pointer": {
+     "id": "166c91ea-b7d8-8181-9349-000b43b2d436",
+     "spaceId": "019b632e-922c-48ad-af10-8a1b2eba47a8",
+     "table": "collection"
+    },
+    "gallery_cover": {
+     "type": "page_cover"
+    },
+    "gallery_cover_aspect": "cover",
+    "gallery_cover_size": "small",
+    "gallery_properties": [
+     {
+      "property": "title",
+      "visible": true
+     },
+     {
+      "property": "UCdk",
+      "visible": true
+     },
+     {
+      "property": "[_eA",
+      "visible": true
+     }
+    ],
+    "table_properties": [
+     {
+      "property": "title",
+      "visible": true,
+      "width": 100
+     },
+     {
+      "property": "UCdk",
+      "visible": true,
+      "width": 200
+     }
+    ],
+    "table_wrap": true
+   },
+   "id": "166c91ea-b7d8-81ea-8182-000c50200e18",
+   "page_sort": [
+    "e18ee7d5-beb8-42c4-9546-3d40396ecd56",
+    "939da4d1-b3a1-4be2-ab1f-337c5d381107",
+    "b60e8dd6-77b0-4dbe-b0de-df544814bfe5",
+    "ed595d1a-ce95-4f05-9450-d824ba6bedc4",
+    "2661a43c-2470-4954-b687-820ba49be1f4",
+    "166c91ea-b7d8-811b-a794-d59ce25cee5c",
+    "c78e3820-2ff6-4e27-b765-8eba1f42aa6c",
+    "f79a50b2-d12e-4a28-a183-6993479eb43b",
+    "fff4c084-505e-818e-921c-da6dd91129ba",
+    "10e4c084-505e-8090-8ae5-e04972fca589",
+    "10e4c084-505e-803b-8e15-c67dcd53d021",
+    "fff4c084-505e-8123-99ad-f365049f1c06",
+    "166c91ea-b7d8-819c-908b-e1acf883d23c",
+    "12d4c084-505e-8043-80a7-c3d564628e5c",
+    "166c91ea-b7d8-81bd-838d-d2d62a289a8e",
+    "166c91ea-b7d8-81ee-9ac3-eb1acce0b199",
+    "12d4c084-505e-8057-a42f-d7a0f47c4eff",
+    "1284c084-505e-8183-94e7-f7454d79f10e",
+    "166c91ea-b7d8-816f-b59a-f9edb7d60e36",
+    "12d4c084-505e-804d-896e-da65088ceb82",
+    "166c91ea-b7d8-8157-a0a6-f254cad1dc25",
+    "166c91ea-b7d8-8153-aa98-c3c8a68f6859",
+    "12d4c084-505e-8060-98f1-e13528767167",
+    "1284c084-505e-81f4-a806-ec9ef8e3b412",
+    "166c91ea-b7d8-8118-a893-db8099da408e",
+    "12d4c084-505e-809c-a0ac-e014d8fe0d57",
+    "1284c084-505e-81d9-94c2-e9b05b9b7e77",
+    "12d4c084-505e-8026-bbe9-d964534852f8",
+    "1284c084-505e-8109-9fa8-d7e6fff9b639",
+    "1284c084-505e-8159-97ee-c9751bc11f68",
+    "166c91ea-b7d8-8188-b45b-d553b1df0a4b",
+    "12d4c084-505e-8062-b58e-f9b7302bc7e1",
+    "166c91ea-b7d8-8119-bbee-ceebfb0cd8c2",
+    "12d4c084-505e-80f8-97f0-e49300e94124",
+    "12d4c084-505e-8091-b6ed-da03db616c7b",
+    "166c91ea-b7d8-8127-b234-e779e7151ed6",
+    "166c91ea-b7d8-81bd-b8f9-d141a5769110",
+    "166c91ea-b7d8-815d-827f-f85f9ec1b33a",
+    "166c91ea-b7d8-8171-a8ec-f63c0e5429ec",
+    "12d4c084-505e-803d-83ef-d54c908e81cb",
+    "12d4c084-505e-804e-ab20-e4618cd30c21",
+    "12d4c084-505e-80f2-a272-fc9f13a042ab",
+    "12d4c084-505e-80fd-b093-e3c43466289a",
+    "12d4c084-505e-80ae-99f7-fec6cb617e3d",
+    "12d4c084-505e-8086-bcf5-c505e29d3dfd",
+    "12d4c084-505e-8039-b4ca-c878db546bd6",
+    "1284c084-505e-8147-9536-e09b7b6a3b6b",
+    "166c91ea-b7d8-815f-a559-ed7dbcced0ca",
+    "166c91ea-b7d8-8145-b3b4-c7c6518c7baa",
+    "1284c084-505e-81c9-a987-ef6c62df6f51",
+    "12d4c084-505e-80dd-9399-ca35f1150af2",
+    "12d4c084-505e-808d-903d-d1e8cb1019cc",
+    "12d4c084-505e-80a1-a929-f015c575650e",
+    "12d4c084-505e-8052-9aef-f13558911791",
+    "1284c084-505e-817b-8a1f-ddbf860a5205",
+    "1284c084-505e-81ac-a63f-c5e52955ed38",
+    "1284c084-505e-81f8-9e65-e5cb84fc3353",
+    "1284c084-505e-81f1-aed6-d6bd9a5b9869",
+    "fff4c084-505e-81f5-9ae2-d668f05e8f8d",
+    "166c91ea-b7d8-8144-95b3-e490de365670",
+    "166c91ea-b7d8-81f0-88a2-c84edbfb8cfc",
+    "166c91ea-b7d8-81dd-8186-eb79b6f5ee76",
+    "166c91ea-b7d8-81f7-9a93-d418737f6b58",
+    "166c91ea-b7d8-8139-b614-eb73e500a341",
+    "12d4c084-505e-8053-a824-fe3973a78baa",
+    "12d4c084-505e-808c-99c4-f5fe9d040bd1",
+    "12d4c084-505e-80ef-965f-e4eba65f20e2",
+    "1284c084-505e-81fe-a5aa-f4823825020e",
+    "1284c084-505e-8142-be97-f5d13b4f3888",
+    "1284c084-505e-812e-bb56-dd7e9334cf65",
+    "1284c084-505e-81d0-99fd-fe1c8a13fef0",
+    "166c91ea-b7d8-8107-b66e-dff8499e7d3a",
+    "166c91ea-b7d8-8168-a2e4-e5cdb99b61ee",
+    "166c91ea-b7d8-8180-a038-d11653bc248d",
+    "166c91ea-b7d8-81ae-93dd-d1eb6fe026cc",
+    "166c91ea-b7d8-812e-a657-e78dbddad28b",
+    "166c91ea-b7d8-8139-b2eb-d7ccab4923a0",
+    "166c91ea-b7d8-8121-b010-f350634353de",
+    "166c91ea-b7d8-8159-b9e7-fd5271cfbf54",
+    "166c91ea-b7d8-81d7-aa5b-cce78b0b6e20",
+    "1284c084-505e-8190-958a-e10cb1faa4c2",
+    "1284c084-505e-8136-9537-eee220027344",
+    "1284c084-505e-816d-acc5-f50e8e1cecbf",
+    "1284c084-505e-8119-90c4-efa125503bfa",
+    "10e4c084-505e-80fe-99d1-fc33b3443126",
+    "1284c084-505e-8121-b1ef-c14ad4d6ec0c",
+    "1284c084-505e-81a3-b4a5-f3e48b77a533",
+    "fff4c084-505e-8162-8059-c97459528aae",
+    "dbc99777-3734-4f42-8807-69347c4341e5",
+    "78804a8a-5273-48a6-8796-63a3f13b621a",
+    "e8a2686c-4d17-48b0-852e-5e0b7d4618d2",
+    "fff4c084-505e-81ac-80ed-f0087a623490",
+    "92bca791-12ac-4d5d-a1ee-336be98f95e4",
+    "fff4c084-505e-81ab-ab2d-e47f3ee58707",
+    "fff4c084-505e-81e1-945c-d2accec41521",
+    "fff4c084-505e-817b-a54e-c8b626ebd24f",
+    "fff4c084-505e-81ab-93ea-e11f89c9be87",
+    "fff4c084-505e-81a7-a5a4-c30403a7664e",
+    "fff4c084-505e-813d-a9b3-d62ca67a1416",
+    "fff4c084-505e-8186-a930-e1e4449a4544",
+    "fff4c084-505e-8194-85a9-da182dee4e24",
+    "fff4c084-505e-81aa-b634-e2806ed38adb",
+    "fff4c084-505e-8114-a08e-e1caaf7bc383",
+    "875834dd-3233-4ced-a4cc-311800212ce7",
+    "fff4c084-505e-8181-b993-c5ad8492d565",
+    "fff4c084-505e-812b-81f6-ea36d7cfbad1",
+    "fff4c084-505e-81df-8386-c837a480dced",
+    "fff4c084-505e-81a4-924e-c6054cdb8277",
+    "fff4c084-505e-8152-b6b3-da46257e21f1",
+    "fff4c084-505e-81d9-a84f-ed7eee4df7ad",
+    "12d4c084-505e-8015-a93e-fe960f124d64",
+    "12d4c084-505e-80bc-81a4-e792fa096954",
+    "1284c084-505e-8118-9a19-c4637910194c",
+    "1284c084-505e-81b1-91b0-d3530384bdd8",
+    "fff4c084-505e-8138-aef0-c259543be6f3",
+    "fff4c084-505e-81d5-869c-fde9178fa3c8",
+    "fff4c084-505e-8197-9fb6-e667153989a9",
+    "fff4c084-505e-81e1-aead-cbc09098cea6",
+    "fff4c084-505e-8164-97ff-d420902ce449",
+    "fff4c084-505e-81e4-a527-e442cff6900d",
+    "fff4c084-505e-81f1-8b02-fec41c3a5d7e",
+    "fff4c084-505e-8150-9516-e009770bf54b",
+    "36283422-d7bb-4cb8-af09-0229f389d214",
+    "7269d4f9-ba51-4a83-b3fd-16491d9d1b43",
+    "b101537c-3004-4a6c-8446-aa91029b78b1",
+    "f8930f36-568b-44d3-9e7f-b161bb46e8fd",
+    "ca1ddadf-8e81-437b-a160-19aadd7219d2",
+    "26dce049-3221-4e2f-8c24-38d443aa3a7c",
+    "6445de53-edd6-479e-b9cd-86690bd88c07",
+    "8ca88a64-87b4-431b-889b-9c47c91083eb",
+    "148a3a6a-3fb0-4a51-a011-af15c1166aae",
+    "40b946bd-0a14-4179-a225-4f50c188d5d9",
+    "35f15850-d6c6-46a1-8541-1ad1589888a0",
+    "83e5385b-ca07-413d-a4ae-62cda81cbc14",
+    "70091197-eb42-410f-8006-96598d50729d",
+    "2e300efd-ee98-4154-923f-f1e60e84b62e",
+    "13087d63-4fd2-4d39-8f43-d6eb06375199",
+    "33e29eeb-07e7-4aaf-841c-3de08546c0a9",
+    "ae46b62d-49be-4277-9c2f-044b4bb33aa1",
+    "4764e2eb-66aa-4233-bd6c-19ce83ed7942",
+    "5a858972-9a9c-4e78-8461-ccb3bb7acdad",
+    "5c4b66c9-fee7-446f-91a9-89a6e51e830b",
+    "d8e6f600-58db-444d-bcfe-61ee31269737",
+    "fbaadf74-1a2e-4b9c-a88e-90fd11acf095",
+    "4d495175-2e05-4fa2-bd34-5e7be288254a",
+    "5ecffd19-2d6a-4b87-bff9-ed3f5eaf0185",
+    "dc1551e7-b4b7-4adc-a37a-6bc7c30221a6",
+    "206f6e78-a2ac-443f-b33c-1b4ee6425331",
+    "3c0f6f34-959d-4522-8a06-eff174ebe57f",
+    "c4310295-a41d-401d-a63a-221ffa2a4643",
+    "33310f06-2efb-4bc7-90d3-5a687e4c3417",
+    "1e41c9b8-1896-455f-84c2-5567499ea8aa",
+    "750bfe33-43d5-4ad5-b181-8aa5f6c75002",
+    "5dd9c5ae-5d6a-4d65-bece-f9106d6960c0",
+    "dbd7bf1d-1951-4f09-ac78-1ebe75d3a9a7",
+    "b3346aa7-7122-4b8f-a736-1e62e4f02544",
+    "18755fe6-d018-4372-9a5d-e4e767ea057d",
+    "e45aa1e5-4184-44d5-af19-90369349fea0",
+    "f8b9cbfc-d934-4249-a2cc-c5bc822d9067",
+    "28aae4ed-9c42-4a8d-b3f0-79a15097f32f",
+    "e36e4aa9-9bf4-4b08-869d-187720225665",
+    "26a368f1-55f3-456c-aadc-086e2f1dc765",
+    "4e9a45b0-d87a-49df-a2d2-8ee41892a692",
+    "4c3786c4-efcb-4901-8b08-56f4a2b8c8d0",
+    "fdd1f34a-ef38-41a8-9195-40d000866d4f",
+    "aab07970-be87-4a1e-8f02-5c4a9dad2e25",
+    "94ff6261-d9a8-49c3-8cfb-6caff0c1a627",
+    "dca43697-d3e2-49ba-8e55-2635f2e337d0",
+    "f371e10a-a833-4b3e-921a-ee2c0bad579e",
+    "83ddd758-58c3-4f4d-9127-6a3ce873f5a9",
+    "5b864065-8603-4f42-a37a-8386e59a8bff",
+    "fb660312-4f9b-4ee9-9e5f-06c3118f20ff",
+    "e6d24d2a-43de-4d1c-abb9-116d7df4f2b1",
+    "7554f045-1c52-491a-b8ec-1c8a998620a1",
+    "821a1e9a-d17d-443d-a35b-3ff774d98107",
+    "9e9ce8a9-82fe-450a-ae79-3f0ef380717d",
+    "1f9e99e3-aa7f-4657-967a-32ed4751473f",
+    "3ebd86d5-14a5-4665-b756-6f6f8a627d7e",
+    "0e0e7567-f3d2-4ecc-8440-9c69370857a6",
+    "c15827dd-4b25-4694-afdc-30b38df9843e",
+    "a65a1a06-1140-4860-8fff-a4ff3a979ad8",
+    "96a93bb4-38bc-4a2d-b3a9-f9ff88d20124",
+    "3a93b754-c052-4401-8e69-1a6f63433482",
+    "6b98f6eb-9282-4db5-b0c7-6f6e9fae96e9"
+   ],
+   "parent_id": "166c91ea-b7d8-8176-8f08-c50c52b96d66",
+   "parent_table": "block",
+   "space_id": "019b632e-922c-48ad-af10-8a1b2eba47a8",
+   "type": "gallery",
+   "version": 2
+  }
+ },
+ {
+  "fetched_at": "2026-11-16T15:10:33Z",
+  "id": "166c91ea-b7d8-81fa-bd91-000cd423870e",
+  "role": "reader",
+  "space_id": "019b632e-922c-48ad-af10-8a1b2eba47a8",
+  "table": "collection_view",
+  "value": {
+   "alive": true,
+   "format": {
+    "collection_group_aggregation": {
+     "aggregator": "count",
+     "enforceMaxAggregationLimit": true
+    },
+    "collection_group_by": {
+     "hideEmptyGroups": true,
+     "property": "[_eA",
+     "sort": {
+      "type": "manual"
+     },
+     "type": "multi_select"
+    },
+    "collection_groups": [
+     {
+      "property": "[_eA",
+      "value": {
+       "type": "multi_select",
+       "value": "Week 1"
+      }
+     },
+     {
+      "hidden": false,
+      "property": "[_eA",
+      "value": {
+       "type": "multi_select",
+       "value": "Week 2"
+      }
+     },
+     {
+      "hidden": false,
+      "property": "[_eA",
+      "value": {
+       "type": "multi_select",
+       "value": "Week 3"
+      }
+     },
+     {
+      "hidden": false,
+      "property": "[_eA",
+      "value": {
+       "type": "multi_select",
+       "value": "Week 4"
+      }
+     },
+     {
+      "hidden": true,
+      "property": "[_eA",
+      "value": {
+       "type": "multi_select"
+      }
+     }
+    ],
+    "collection_pointer": {
+     "id": "b6826fc3-86eb-4819-b858-79c321b6ccc7",
+     "spaceId": "ef6f339f-ce89-4dde-bf4a-93cdc72e0f81",
+     "table": "collection"
+    },
+    "gallery_cover": {
+     "type": "page_cover"
+    },
+    "gallery_cover_aspect": "cover",
+    "gallery_cover_size": "small",
+    "gallery_properties": [
+     {
+      "property": "title",
+      "visible": true
+     },
+     {
+      "property": "UCdk",
+      "visible": true
+     },
+     {
+      "property": "[_eA",
+      "visible": true
+     }
+    ],
+    "table_properties": [
+     {
+      "property": "title",
+      "visible": true,
+      "width": 100
+     },
+     {
+      "property": "UCdk",
+      "visible": true,
+      "width": 200
+     }
+    ],
+    "table_wrap": true
+   },
+   "id": "166c91ea-b7d8-81fa-bd91-000cd423870e",
+   "page_sort": [
+    "e18ee7d5-beb8-42c4-9546-3d40396ecd56",
+    "939da4d1-b3a1-4be2-ab1f-337c5d381107",
+    "b60e8dd6-77b0-4dbe-b0de-df544814bfe5",
+    "ed595d1a-ce95-4f05-9450-d824ba6bedc4",
+    "2661a43c-2470-4954-b687-820ba49be1f4",
+    "5c2c2254-5c21-4d0d-9959-de699aabe889",
+    "c78e3820-2ff6-4e27-b765-8eba1f42aa6c",
+    "f79a50b2-d12e-4a28-a183-6993479eb43b",
+    "0171e809-97b7-4a64-a9d9-fa3314102dc4",
+    "8e150451-1bb2-4d8b-9e6d-36191436e94e",
+    "5e6b4d0b-85b9-45fc-8ff6-67410498bb09",
+    "dbc99777-3734-4f42-8807-69347c4341e5",
+    "78804a8a-5273-48a6-8796-63a3f13b621a",
+    "75eae6cb-61c5-46d4-b5d9-d397dab0d382",
+    "e8a2686c-4d17-48b0-852e-5e0b7d4618d2",
+    "eff93af2-bb80-4a5f-8c8f-f5b9c7c06ce8",
+    "7be0f796-f0ba-4786-807b-0ee617795758",
+    "7825fe63-8e4e-47da-a42f-ad6c91805034",
+    "b524e783-b5ef-4554-8a0d-36ec55e57f07",
+    "9cf38b3e-c5ab-43a9-a773-1c3db2fa0427",
+    "92bca791-12ac-4d5d-a1ee-336be98f95e4",
+    "d74ffc1c-5292-4588-b337-78872754017b",
+    "72c11647-753e-4921-9b76-bf778f9f7510",
+    "4eec2780-1816-4604-8f33-42d719fa8364",
+    "e6e56abb-fb71-4695-95da-65c516a97ba9",
+    "5366afd4-8e5e-4239-91fc-1e7cd2bfeed8",
+    "0cca6b74-666b-4fbb-b1b9-24e4236527ba",
+    "cdf95847-4bef-4bb8-8113-4f579bc4eb64",
+    "554f8ca2-7fc0-48f6-bfa3-e6b1e8722f05",
+    "b136cc3a-56a5-45af-85d2-9e135772af00",
+    "4346897a-c60b-4592-a619-ec194bd68405",
+    "b7554d38-1eb1-43d6-942a-2dbdf680c1aa",
+    "c7d8adf7-4122-46d7-ae44-d751d4efcfeb",
+    "4eaaab5b-8294-48d7-a993-96c0fd6fb54d",
+    "22cac056-61ad-48c6-9ac8-e18e9b58b0fd",
+    "6d0d7893-6906-47d1-a8ef-8c9280af038f",
+    "dd9cc052-6368-4b86-b6cd-e4f73b30a9ac",
+    "db166584-3298-495f-a0c6-d7993c46cd3f",
+    "b3202c90-e1ec-4a94-943d-fee5e7b212cd",
+    "1ccebf68-2961-4cdd-a562-b3e7e1d84241",
+    "05bc947b-958c-476c-8847-05c3ef601b8f",
+    "fa646b04-589d-4fb6-9738-1d6d2211d00b",
+    "2bb53dd4-a36f-49e0-8590-1ad8b379e087",
+    "e80b1e52-8f31-48b5-aa39-d5593881120a",
+    "9412cd75-18f2-41b3-82ac-55b045d220e2",
+    "26500c9e-97a5-48ad-97e3-909d76feb9b5",
+    "c60aa4e0-5631-4417-84af-dc6399e8544e",
+    "d44f32fa-f93e-4b90-882c-2ae882dd1a74",
+    "2819b565-73d8-41df-9839-7ab15c53ebbb",
+    "1ad46c84-661d-45d1-8ad1-92388819edfc",
+    "2bb111a9-eb5c-4a22-aa99-41aa398f1f5f",
+    "abc1b0b2-6837-4eca-a50c-ca7a556fe527",
+    "4b1dc257-488e-43e8-9b5b-93b452df3d81",
+    "0b37ad40-aa57-4638-85b5-e8bdc7fe919d",
+    "72829f5c-c7a8-410e-8f94-57e2c8cea41b",
+    "ffbb0f67-2ddf-4c8b-803e-fe8028e46459",
+    "919a8140-daa9-4b21-b1c7-926c2304d722",
+    "5fa7b611-21b7-471b-aefc-ddd43c1f1333",
+    "fc7b15ef-4e31-4e71-9d6e-857c568d5f37",
+    "19641e13-4d11-445f-8982-358fec6dfe8d",
+    "875834dd-3233-4ced-a4cc-311800212ce7",
+    "3807ea76-8aef-4440-91c6-0729e2d47cee",
+    "4a32119e-d506-4cfc-a7d5-c86b4362b196",
+    "abd635e5-772b-4f57-a15a-ab8c92b4ac9b",
+    "2d69c9de-992f-40fc-98c2-3c03a6465e07",
+    "6983ed88-3e06-450d-8539-630a2bb63e93",
+    "eec78c42-5b03-4e2a-90ee-0a03e96370e1",
+    "8cbe8419-56c7-437e-a2f3-e80ff0748d9f",
+    "124e7828-3e50-44e0-83eb-d9ddda500411",
+    "46fc565e-7073-4c55-ba9c-f3900b4aa698",
+    "dc1a4112-2c37-49c7-9925-dffb584e459c",
+    "b4d10058-3fc2-43db-9c82-493a3d511e84",
+    "78cee303-7a67-43ef-b85b-92566dc05ee4",
+    "8247b29d-6263-4e71-aae7-b6adf6fa0752",
+    "1bc37d82-8f95-45cb-bed5-1f062ec93eaa",
+    "36283422-d7bb-4cb8-af09-0229f389d214",
+    "7269d4f9-ba51-4a83-b3fd-16491d9d1b43",
+    "b101537c-3004-4a6c-8446-aa91029b78b1",
+    "f8930f36-568b-44d3-9e7f-b161bb46e8fd",
+    "ca1ddadf-8e81-437b-a160-19aadd7219d2",
+    "26dce049-3221-4e2f-8c24-38d443aa3a7c",
+    "6445de53-edd6-479e-b9cd-86690bd88c07",
+    "8ca88a64-87b4-431b-889b-9c47c91083eb",
+    "148a3a6a-3fb0-4a51-a011-af15c1166aae",
+    "40b946bd-0a14-4179-a225-4f50c188d5d9",
+    "35f15850-d6c6-46a1-8541-1ad1589888a0",
+    "83e5385b-ca07-413d-a4ae-62cda81cbc14",
+    "70091197-eb42-410f-8006-96598d50729d",
+    "2e300efd-ee98-4154-923f-f1e60e84b62e",
+    "13087d63-4fd2-4d39-8f43-d6eb06375199",
+    "33e29eeb-07e7-4aaf-841c-3de08546c0a9",
+    "ae46b62d-49be-4277-9c2f-044b4bb33aa1",
+    "4764e2eb-66aa-4233-bd6c-19ce83ed7942",
+    "5a858972-9a9c-4e78-8461-ccb3bb7acdad",
+    "5c4b66c9-fee7-446f-91a9-89a6e51e830b",
+    "d8e6f600-58db-444d-bcfe-61ee31269737",
+    "fbaadf74-1a2e-4b9c-a88e-90fd11acf095",
+    "4d495175-2e05-4fa2-bd34-5e7be288254a",
+    "5ecffd19-2d6a-4b87-bff9-ed3f5eaf0185",
+    "dc1551e7-b4b7-4adc-a37a-6bc7c30221a6",
+    "206f6e78-a2ac-443f-b33c-1b4ee6425331",
+    "3c0f6f34-959d-4522-8a06-eff174ebe57f",
+    "c4310295-a41d-401d-a63a-221ffa2a4643",
+    "33310f06-2efb-4bc7-90d3-5a687e4c3417",
+    "1e41c9b8-1896-455f-84c2-5567499ea8aa",
+    "750bfe33-43d5-4ad5-b181-8aa5f6c75002",
+    "5dd9c5ae-5d6a-4d65-bece-f9106d6960c0",
+    "dbd7bf1d-1951-4f09-ac78-1ebe75d3a9a7",
+    "b3346aa7-7122-4b8f-a736-1e62e4f02544",
+    "18755fe6-d018-4372-9a5d-e4e767ea057d",
+    "e45aa1e5-4184-44d5-af19-90369349fea0",
+    "f8b9cbfc-d934-4249-a2cc-c5bc822d9067",
+    "28aae4ed-9c42-4a8d-b3f0-79a15097f32f",
+    "e36e4aa9-9bf4-4b08-869d-187720225665",
+    "26a368f1-55f3-456c-aadc-086e2f1dc765",
+    "4e9a45b0-d87a-49df-a2d2-8ee41892a692",
+    "4c3786c4-efcb-4901-8b08-56f4a2b8c8d0",
+    "fdd1f34a-ef38-41a8-9195-40d000866d4f",
+    "aab07970-be87-4a1e-8f02-5c4a9dad2e25",
+    "94ff6261-d9a8-49c3-8cfb-6caff0c1a627",
+    "dca43697-d3e2-49ba-8e55-2635f2e337d0",
+    "f371e10a-a833-4b3e-921a-ee2c0bad579e",
+    "83ddd758-58c3-4f4d-9127-6a3ce873f5a9",
+    "5b864065-8603-4f42-a37a-8386e59a8bff",
+    "fb660312-4f9b-4ee9-9e5f-06c3118f20ff",
+    "e6d24d2a-43de-4d1c-abb9-116d7df4f2b1",
+    "7554f045-1c52-491a-b8ec-1c8a998620a1",
+    "821a1e9a-d17d-443d-a35b-3ff774d98107",
+    "9e9ce8a9-82fe-450a-ae79-3f0ef380717d",
+    "1f9e99e3-aa7f-4657-967a-32ed4751473f",
+    "3ebd86d5-14a5-4665-b756-6f6f8a627d7e",
+    "0e0e7567-f3d2-4ecc-8440-9c69370857a6",
+    "c15827dd-4b25-4694-afdc-30b38df9843e",
+    "a65a1a06-1140-4860-8fff-a4ff3a979ad8",
+    "96a93bb4-38bc-4a2d-b3a9-f9ff88d20124",
+    "3a93b754-c052-4401-8e69-1a6f63433482",
+    "6b98f6eb-9282-4db5-b0c7-6f6e9fae96e9",
+    "3f6c0468-4b04-414d-8058-7a48b997bcbb",
+    "02047a59-60bf-447f-bb42-440334d6ef26",
+    "20dbfc43-387d-4a24-92d3-d4c1c9399b10"
+   ],
+   "parent_id": "166c91ea-b7d8-81ed-9dc2-cc6869453cd6",
+   "parent_table": "block",
+   "space_id": "019b632e-922c-48ad-af10-8a1b2eba47a8",
+   "type": "gallery",
+   "version": 2
+  }
+ },
+ {
+  "fetched_at": "2026-11-16T15:10:34Z",
+  "id": "74b0cab1-bb20-4c78-a896-03ca66974392",
+  "role": "reader",
+  "space_id": "ef6f339f-ce89-4dde-bf4a-93cdc72e0f81",
+  "table": "collection_view",
+  "value": {
+   "alive": true,
+   "format": {
+    "collection_group_aggregation": {
+     "aggregator": "count",
+     "enforceMaxAggregationLimit": true
+    },
+    "collection_group_by": {
+     "hideEmptyGroups": true,
+     "property": "[_eA",
+     "sort": {
+      "type": "manual"
+     },
+     "type": "multi_select"
+    },
+    "collection_groups": [
+     {
+      "property": "[_eA",
+      "value": {
+       "type": "multi_select",
+       "value": "Week 1"
+      }
+     },
+     {
+      "hidden": false,
+      "property": "[_eA",
+      "value": {
+       "type": "multi_select",
+       "value": "Week 2"
+      }
+     },
+     {
+      "hidden": false,
+      "property": "[_eA",
+      "value": {
+       "type": "multi_select",
+       "value": "Week 3"
+      }
+     },
+     {
+      "hidden": false,
+      "property": "[_eA",
+      "value": {
+       "type": "multi_select",
+       "value": "Week 4"
+      }
+     },
+     {
+      "emptyHidden": true,
+      "hidden": true,
+      "property": "[_eA",
+      "value": {
+       "type": "multi_select"
+      }
+     }
+    ],
+    "collection_pointer": {
+     "id": "8d5cd51e-d8a0-4d30-b09e-2dc8c2ae6a79",
+     "spaceId": "ef6f339f-ce89-4dde-bf4a-93cdc72e0f81",
+     "table": "collection"
+    },
+    "gallery_cover": {
+     "type": "page_cover"
+    },
+    "gallery_cover_aspect": "cover",
+    "gallery_cover_size": "small",
+    "gallery_properties": [
+     {
+      "property": "title",
+      "visible": true
+     },
+     {
+      "property": "UCdk",
+      "visible": true
+     },
+     {
+      "property": "[_eA",
+      "visible": true
+     }
+    ],
+    "table_properties": [
+     {
+      "property": "title",
+      "visible": true,
+      "width": 100
+     },
+     {
+      "property": "UCdk",
+      "visible": true,
+      "width": 200
+     }
+    ],
+    "table_wrap": true
+   },
+   "id": "74b0cab1-bb20-4c78-a896-03ca66974392",
+   "page_sort": [
+    "e18ee7d5-beb8-42c4-9546-3d40396ecd56",
+    "939da4d1-b3a1-4be2-ab1f-337c5d381107",
+    "b60e8dd6-77b0-4dbe-b0de-df544814bfe5",
+    "ed595d1a-ce95-4f05-9450-d824ba6bedc4",
+    "2661a43c-2470-4954-b687-820ba49be1f4",
+    "b27a6b99-4703-4d46-9192-701cd1c403b3",
+    "e3e4a791-2ef6-4ce3-9917-c89dfc6426b3",
+    "85cf3ef5-4b37-4fe2-9b10-e2260a17852e",
+    "e9051bb2-15b6-4582-aec9-17018f4c9a43",
+    "5c3bab95-4725-4fb3-ab1a-b822a364d9fe",
+    "f3cd2180-0765-4432-bb43-f61f08df2fec",
+    "200769f1-371b-473d-a169-26945afd5269",
+    "8117e555-e820-433e-9d8d-0f2d5aa7d987",
+    "28837718-0057-43b8-801c-97642fcfa143",
+    "d5963acc-f275-483a-84c4-067b8a4d014b",
+    "c78e3820-2ff6-4e27-b765-8eba1f42aa6c",
+    "f79a50b2-d12e-4a28-a183-6993479eb43b",
+    "75473736-8ed0-4a81-8a6b-e30168d31aeb",
+    "dbc99777-3734-4f42-8807-69347c4341e5",
+    "78804a8a-5273-48a6-8796-63a3f13b621a",
+    "07a2ccfc-68fe-47e7-b630-105c953b074e",
+    "e8a2686c-4d17-48b0-852e-5e0b7d4618d2",
+    "c3a45b94-f3ee-4cfd-bc5d-ced52ddcdb68",
+    "92bca791-12ac-4d5d-a1ee-336be98f95e4",
+    "7f3b6930-e892-4b91-923f-db1beb3df3a5",
+    "d6705aab-5808-4157-a7a7-362194787f7c",
+    "256360da-afb9-4707-8b2e-63591020f82e",
+    "6df1eb37-6960-4f16-b20d-88f285425047",
+    "8d0cf7d3-652f-4558-ab46-3a6423a7161b",
+    "a753fb70-6260-49b9-9e81-7871cad7bb21",
+    "23b8baf8-941f-4408-bd84-750f8600f8e8",
+    "4405d3ea-976c-4582-88e9-db2a961fb17f",
+    "a4aa169e-8e1c-4336-94a7-69e0a5e64b2a",
+    "aca177eb-ba6e-42c4-9e09-ecc8e16b60cb",
+    "875834dd-3233-4ced-a4cc-311800212ce7",
+    "911a56b6-9c64-433c-b69f-92f1e023a2cf",
+    "41a323cc-5a97-4c1c-9f49-6e1f58399e68",
+    "7450b7ca-3334-4301-a152-03bf31419532",
+    "057742ff-c87e-44e5-926e-161184dff347",
+    "5326fb57-3c2d-4cbc-a70c-4f09f7e89cda",
+    "57254d57-f853-427a-a22e-917b649b566a",
+    "ec8ed500-bee5-4a9c-a72e-4b4928ff480e",
+    "e41083bd-3d8f-481e-85ea-20fac75b3cb8",
+    "573915b3-36f8-448a-99f3-4a8f1d48cdcd",
+    "011cf2be-f0b1-4f70-9a04-7011899b7749",
+    "f003a9c7-5873-422b-b0e7-881b663c9256",
+    "0dfa54c4-fc56-49b7-8a82-0824af48aefe",
+    "3e59e5fa-4c61-4f0b-a771-b743dfff6beb",
+    "36283422-d7bb-4cb8-af09-0229f389d214",
+    "7269d4f9-ba51-4a83-b3fd-16491d9d1b43",
+    "b101537c-3004-4a6c-8446-aa91029b78b1",
+    "f8930f36-568b-44d3-9e7f-b161bb46e8fd",
+    "ca1ddadf-8e81-437b-a160-19aadd7219d2",
+    "26dce049-3221-4e2f-8c24-38d443aa3a7c",
+    "6445de53-edd6-479e-b9cd-86690bd88c07",
+    "8ca88a64-87b4-431b-889b-9c47c91083eb",
+    "148a3a6a-3fb0-4a51-a011-af15c1166aae",
+    "40b946bd-0a14-4179-a225-4f50c188d5d9",
+    "35f15850-d6c6-46a1-8541-1ad1589888a0",
+    "83e5385b-ca07-413d-a4ae-62cda81cbc14",
+    "70091197-eb42-410f-8006-96598d50729d",
+    "2e300efd-ee98-4154-923f-f1e60e84b62e",
+    "13087d63-4fd2-4d39-8f43-d6eb06375199",
+    "33e29eeb-07e7-4aaf-841c-3de08546c0a9",
+    "ae46b62d-49be-4277-9c2f-044b4bb33aa1",
+    "4764e2eb-66aa-4233-bd6c-19ce83ed7942",
+    "5a858972-9a9c-4e78-8461-ccb3bb7acdad",
+    "5c4b66c9-fee7-446f-91a9-89a6e51e830b",
+    "d8e6f600-58db-444d-bcfe-61ee31269737",
+    "fbaadf74-1a2e-4b9c-a88e-90fd11acf095",
+    "4d495175-2e05-4fa2-bd34-5e7be288254a",
+    "5ecffd19-2d6a-4b87-bff9-ed3f5eaf0185",
+    "dc1551e7-b4b7-4adc-a37a-6bc7c30221a6",
+    "206f6e78-a2ac-443f-b33c-1b4ee6425331",
+    "3c0f6f34-959d-4522-8a06-eff174ebe57f",
+    "c4310295-a41d-401d-a63a-221ffa2a4643",
+    "33310f06-2efb-4bc7-90d3-5a687e4c3417",
+    "1e41c9b8-1896-455f-84c2-5567499ea8aa",
+    "750bfe33-43d5-4ad5-b181-8aa5f6c75002",
+    "5dd9c5ae-5d6a-4d65-bece-f9106d6960c0",
+    "dbd7bf1d-1951-4f09-ac78-1ebe75d3a9a7",
+    "b3346aa7-7122-4b8f-a736-1e62e4f02544",
+    "18755fe6-d018-4372-9a5d-e4e767ea057d",
+    "e45aa1e5-4184-44d5-af19-90369349fea0",
+    "f8b9cbfc-d934-4249-a2cc-c5bc822d9067",
+    "28aae4ed-9c42-4a8d-b3f0-79a15097f32f",
+    "e36e4aa9-9bf4-4b08-869d-187720225665",
+    "26a368f1-55f3-456c-aadc-086e2f1dc765",
+    "4e9a45b0-d87a-49df-a2d2-8ee41892a692",
+    "4c3786c4-efcb-4901-8b08-56f4a2b8c8d0",
+    "fdd1f34a-ef38-41a8-9195-40d000866d4f",
+    "aab07970-be87-4a1e-8f02-5c4a9dad2e25",
+    "94ff6261-d9a8-49c3-8cfb-6caff0c1a627",
+    "dca43697-d3e2-49ba-8e55-2635f2e337d0",
+    "f371e10a-a833-4b3e-921a-ee2c0bad579e",
+    "83ddd758-58c3-4f4d-9127-6a3ce873f5a9",
+    "5b864065-8603-4f42-a37a-8386e59a8bff",
+    "fb660312-4f9b-4ee9-9e5f-06c3118f20ff",
+    "e6d24d2a-43de-4d1c-abb9-116d7df4f2b1",
+    "7554f045-1c52-491a-b8ec-1c8a998620a1",
+    "821a1e9a-d17d-443d-a35b-3ff774d98107",
+    "9e9ce8a9-82fe-450a-ae79-3f0ef380717d",
+    "1f9e99e3-aa7f-4657-967a-32ed4751473f",
+    "3ebd86d5-14a5-4665-b756-6f6f8a627d7e",
+    "0e0e7567-f3d2-4ecc-8440-9c69370857a6",
+    "c15827dd-4b25-4694-afdc-30b38df9843e",
+    "a65a1a06-1140-4860-8fff-a4ff3a979ad8",
+    "96a93bb4-38bc-4a2d-b3a9-f9ff88d20124",
+    "3a93b754-c052-4401-8e69-1a6f63433482",
+    "6b98f6eb-9282-4db5-b0c7-6f6e9fae96e9"
+   ],
+   "parent_id": "fedff447-20af-41e6-8467-efba8ef1161a",
+   "parent_table": "block",
+   "space_id": "ef6f339f-ce89-4dde-bf4a-93cdc72e0f81",
+   "type": "gallery",
+   "version": 8
+  }
+ }
+]

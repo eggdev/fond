@@ -1,0 +1,25 @@
+{
+ "provider": "loom",
+ "id": "798f3eab4df844c0b3969353d31a1fec",
+ "share_url": "https://www.loom.com/share/798f3eab4df844c0b3969353d31a1fec",
+ "oembed_url": "https://www.loom.com/v1/oembed?url=https%3A%2F%2Fwww.loom.com%2Fshare%2F798f3eab4df844c0b3969353d31a1fec",
+ "fetched_at": "2026-11-16T15:18:51Z",
+ "status": "ok",
+ "http_status": 200,
+ "error": null,
+ "blocks_linking": 1,
+ "oembed": {
+  "type": "video",
+  "version": "1.0",
+  "html": "<iframe src=\"https://www.loom.com/embed/798f3eab4df844c0b3969353d31a1fec\" frameborder=\"0\" width=\"3840\" height=\"2880\" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>",
+  "height": 2880,
+  "width": 3840,
+  "provider_name": "Loom",
+  "provider_url": "https://www.loom.com",
+  "thumbnail_height": 2880,
+  "thumbnail_width": 3840,
+  "thumbnail_url": "https://cdn.loom.com/sessions/thumbnails/798f3eab4df844c0b3969353d31a1fec-797139948c7473e5.gif",
+  "duration": 16.431667,
+  "title": "Deep Squat Hold with Toe Taps"
+ }
+}

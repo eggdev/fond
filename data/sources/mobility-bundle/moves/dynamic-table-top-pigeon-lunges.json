@@ -1,0 +1,37 @@
+{
+  "id": "dynamic-table-top-pigeon-lunges",
+  "name": "Dynamic Table Top Pigeon Lunge",
+  "kind": "mobility",
+  "position": "all_fours",
+  "end_position": "all_fours",
+  "targets": [
+    "glutes",
+    "hips",
+    "hip_flexors",
+    "outer_thighs"
+  ],
+  "unilateral": false,
+  "description": "Start on hands and knees. Reach one leg long behind you and out to the side on the toes while the other knee stays down with its shin angled under the body, and sink the hips back and low. Come back to hands and knees and repeat with the other leg.",
+  "cues": [
+    "Keep both hands planted under the shoulders.",
+    "Let the hips sink slowly into the stretch.",
+    "Pause on hands and knees between sides."
+  ],
+  "mode": "flow",
+  "rep_s": 6.4,
+  "equipment": [],
+  "videos": [
+    "ae0158d3bf8c40b2967d3e5237b6230a"
+  ],
+  "animation": {
+    "status": "approximate",
+    "motion": "own",
+    "limits": "The turn of the hips over the front shin is simplified, and the spine stays straight while the coach lowers the chest close to the mat."
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "Filmed from the front. The sides alternate with a short stop on all fours, about 3.2 s per side. Close to dynamic-pigeon-lunges, but here the long leg reaches out to the side, so it has its own motion built from that one. Doses say 10 reps each side; the clip alternates."
+}

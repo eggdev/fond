@@ -1,0 +1,2232 @@
+{
+ "double-kettlebell-push-jerk": {
+  "kind": "power",
+  "patterns": [
+   "olympic",
+   "push_vertical"
+  ],
+  "targets": {
+   "primary": [
+    "shoulders",
+    "triceps"
+   ],
+   "secondary": [
+    "quads",
+    "glutes",
+    "core"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets",
+   "conditioning"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    5,
+    10
+   ]
+  },
+  "rep_s": 2,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "kettlebell",
+     "count": 2
+    }
+   ],
+   [
+    {
+     "item": "dumbbell",
+     "count": 2
+    }
+   ]
+  ],
+  "substitutes": [
+   "dumbbell-push-jerk",
+   "double-kettlebell-push-press",
+   "single-arm-kettlebell-push-press"
+  ],
+  "related": [
+   "double-kettlebell-push-press",
+   "dumbbell-push-jerk"
+  ],
+  "intensity": 2,
+  "impact": "low",
+  "skill": 2,
+  "description": "Stand with a kettlebell resting in the front rack on each shoulder. Dip at the knees and drive up hard to throw the bells upward, then drop into a quarter squat to catch them on locked arms. Stand up tall with the bells overhead, then lower them back to the shoulders.",
+  "cues": [
+   "Keep the dip short and the chest upright.",
+   "Push yourself under the bells as they rise.",
+   "Lock the arms before you stand up.",
+   "Lower the bells to the rack with soft knees."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "double-kettlebell-push-press": {
+  "kind": "strength",
+  "patterns": [
+   "push_vertical"
+  ],
+  "targets": {
+   "primary": [
+    "shoulders",
+    "triceps"
+   ],
+   "secondary": [
+    "quads",
+    "glutes",
+    "core"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets",
+   "conditioning"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    6,
+    12
+   ]
+  },
+  "rep_s": 2,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "kettlebell",
+     "count": 2
+    }
+   ],
+   [
+    {
+     "item": "dumbbell",
+     "count": 2
+    }
+   ]
+  ],
+  "substitutes": [
+   "dumbbell-push-press",
+   "single-arm-kettlebell-push-press"
+  ],
+  "related": [
+   "dumbbell-push-press"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Stand with a kettlebell resting in the front rack on each shoulder. Bend the knees a little, then straighten the legs fast and use that push to press both bells overhead. Lock the arms with the bells over the head, then lower them back to the shoulders.",
+  "cues": [
+   "Dip straight down without letting the knees drift in.",
+   "Drive the legs first, then finish with the arms.",
+   "Keep the ribs down when the bells are overhead."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "double-kettlebell-thruster": {
+  "kind": "strength",
+  "patterns": [
+   "squat",
+   "push_vertical"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "glutes",
+    "shoulders"
+   ],
+   "secondary": [
+    "triceps",
+    "core",
+    "upper_back"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets",
+   "conditioning"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    15
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "kettlebell",
+     "count": 2
+    }
+   ],
+   [
+    {
+     "item": "dumbbell",
+     "count": 2
+    }
+   ]
+  ],
+  "substitutes": [
+   "dumbbell-thruster",
+   "goblet-thruster"
+  ],
+  "related": [
+   "goblet-thruster",
+   "dumbbell-thruster"
+  ],
+  "intensity": 3,
+  "impact": "none",
+  "skill": 2,
+  "description": "Stand with a kettlebell in the front rack on each shoulder. Squat down until the hips are below the knees, then stand up fast and use that drive to press both bells overhead. Lower the bells to the shoulders as you go into the next squat.",
+  "cues": [
+   "Keep the elbows up in the bottom of the squat.",
+   "Let the leg drive carry the bells up.",
+   "Finish each rep with the arms locked by the ears."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "double-kettlebell-walking-lunge": {
+  "kind": "strength",
+  "patterns": [
+   "lunge"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "hamstrings",
+    "forearms",
+    "core"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets",
+   "conditioning"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "alternating",
+  "dose_modes": [
+   "distance",
+   "reps"
+  ],
+  "default_mode": "distance",
+  "typical": {
+   "distance_m": [
+    20,
+    50
+   ],
+   "reps": [
+    8,
+    12
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "kettlebell",
+     "count": 2
+    },
+    {
+     "item": "open_floor",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "dumbbell",
+     "count": 2
+    },
+    {
+     "item": "open_floor",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "dumbbell-walking-lunge",
+   "goblet-walking-lunge",
+   "walking-lunge"
+  ],
+  "related": [
+   "dumbbell-walking-lunge",
+   "goblet-walking-lunge"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Stand tall with a kettlebell hanging at each side. Take a long step forward and lower the back knee close to the floor, then push through the front foot and bring the back leg through into the next step. Keep walking forward one leg after the other.",
+  "cues": [
+   "Keep the chest up and the shoulders back.",
+   "Let the back knee touch down softly or stop just above the floor.",
+   "Push the floor away with the whole front foot."
+  ],
+  "confidence": "high",
+  "notes": "The gym gave no carry position; a suitcase hold at the sides is assumed. Front rack is also common."
+ },
+ "double-russian-kettlebell-swing": {
+  "kind": "power",
+  "patterns": [
+   "hinge"
+  ],
+  "targets": {
+   "primary": [
+    "glutes",
+    "hamstrings"
+   ],
+   "secondary": [
+    "lower_back",
+    "forearms",
+    "core"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "conditioning"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    10,
+    15
+   ]
+  },
+  "rep_s": 2,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "kettlebell",
+     "count": 2
+    }
+   ],
+   [
+    {
+     "item": "dumbbell",
+     "count": 2
+    }
+   ]
+  ],
+  "substitutes": [
+   "russian-kettlebell-swing",
+   "double-kettlebell-deadlift",
+   "kettlebell-swing"
+  ],
+  "related": [
+   "russian-kettlebell-swing"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Stand with feet wider than the hips and a kettlebell in each hand. Hinge at the hips to swing both bells back between the legs, then snap the hips forward to swing them up to chest or eye height. Let them fall back between the legs and go straight into the next swing.",
+  "cues": [
+   "Take a wide stance so both bells pass between the legs.",
+   "Drive the swing with the hips, not the arms.",
+   "Keep the back flat at the bottom of each swing."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "hang-kettlebell-upright-row": {
+  "kind": "strength",
+  "patterns": [
+   "isolation_upper"
+  ],
+  "targets": {
+   "primary": [
+    "shoulders",
+    "traps"
+   ],
+   "secondary": [
+    "upper_back",
+    "biceps"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    10,
+    15
+   ]
+  },
+  "rep_s": 2,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "kettlebell",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "dumbbell",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "dumbbell-upright-row",
+   "banded-upright-row",
+   "single-arm-dumbbell-upright-row"
+  ],
+  "related": [
+   "dumbbell-upright-row",
+   "kettlebell-sumo-deadlift-high-pull"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Stand tall and hold one kettlebell by the handle with both hands, arms long in front of the thighs. Pull the bell straight up along the body until the elbows are at shoulder height and higher than the hands. Lower it slowly back to the thighs.",
+  "cues": [
+   "Lead the pull with the elbows.",
+   "Keep the bell close to the body.",
+   "Stop at shoulder height if the shoulders pinch."
+  ],
+  "confidence": "medium",
+  "notes": "Hang means the bell starts hanging at the thighs. One bell held in both hands is assumed."
+ },
+ "kettlebell-arms-out-squat-hold": {
+  "kind": "strength",
+  "patterns": [
+   "squat",
+   "core_brace"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "glutes",
+    "shoulders"
+   ],
+   "secondary": [
+    "core",
+    "upper_back"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "hold"
+  ],
+  "default_mode": "hold",
+  "typical": {
+   "hold_s": [
+    20,
+    40
+   ]
+  },
+  "rep_s": null,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "kettlebell",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "dumbbell",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "goblet-squat",
+   "squat-hold"
+  ],
+  "related": [
+   "goblet-squat"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Stand with feet shoulder width apart and hold a kettlebell with both hands. Squat down until the thighs are about level with the floor, then push the bell straight out in front of the chest with long arms. Hold still in this position for the set time, then bring the bell in and stand up.",
+  "cues": [
+   "Keep the chest up and the back flat.",
+   "Keep the arms straight and level with the shoulders.",
+   "Press the knees out in line with the toes."
+  ],
+  "confidence": "low",
+  "notes": "Worked out from the name only: a squat held at about parallel with the bell held out at arm's length. The depth and the bell position need checking."
+ },
+ "kettlebell-box-step-over": {
+  "kind": "strength",
+  "patterns": [
+   "lunge"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "hamstrings",
+    "calves",
+    "core"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "conditioning"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "alternating",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    6,
+    12
+   ]
+  },
+  "rep_s": 2,
+  "setup_s": 30,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "kettlebell",
+     "count": 1
+    },
+    {
+     "item": "box",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "dumbbell",
+     "count": 1
+    },
+    {
+     "item": "box",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "dumbbell-box-step-over",
+   "box-step-over",
+   "goblet-box-step-up"
+  ],
+  "related": [
+   "box-step-over",
+   "goblet-box-step-up",
+   "dumbbell-box-step-over"
+  ],
+  "intensity": 2,
+  "impact": "low",
+  "skill": 1,
+  "description": "Stand facing a box and hold a kettlebell at the chest. Step up onto the box with one foot, stand up on top, then step down off the far side. Turn around and step over again, leading with the other leg.",
+  "cues": [
+   "Put the whole foot on the box.",
+   "Stand fully upright on top before stepping down.",
+   "Step down with control, do not jump off."
+  ],
+  "confidence": "medium",
+  "notes": "Bell position not stated; a goblet hold at the chest is assumed."
+ },
+ "kettlebell-clean-and-jerk": {
+  "kind": "power",
+  "patterns": [
+   "olympic",
+   "push_vertical"
+  ],
+  "targets": {
+   "primary": [
+    "glutes",
+    "hamstrings",
+    "shoulders"
+   ],
+   "secondary": [
+    "triceps",
+    "quads",
+    "core",
+    "forearms"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "strength_sets",
+   "conditioning"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    5,
+    10
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "kettlebell",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "dumbbell",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "single-arm-dumbbell-clean-and-jerk",
+   "dumbbell-hang-clean-and-jerk",
+   "single-arm-kettlebell-push-press"
+  ],
+  "related": [
+   "double-kettlebell-clean-and-jerk",
+   "single-arm-dumbbell-clean-and-jerk"
+  ],
+  "intensity": 2,
+  "impact": "low",
+  "skill": 2,
+  "description": "Stand with a kettlebell on the floor between the feet. Hinge and swing it back, then drive the hips forward to pull it up into the rack on one shoulder. Dip and drive with the legs to send it overhead, catch it on a locked arm, then bring it back down to the rack and to the floor.",
+  "cues": [
+   "Keep the bell close so it rolls onto the forearm softly.",
+   "Use the legs to start the jerk, not the arm.",
+   "Lock the arm overhead before you lower the bell.",
+   "Do all the reps on one arm, then switch."
+  ],
+  "confidence": "medium",
+  "notes": "One bell, one arm is assumed because a separate double kettlebell clean and jerk record exists."
+ },
+ "kettlebell-curl": {
+  "kind": "strength",
+  "patterns": [
+   "isolation_upper"
+  ],
+  "targets": {
+   "primary": [
+    "biceps"
+   ],
+   "secondary": [
+    "forearms"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    15
+   ]
+  },
+  "rep_s": 2,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "kettlebell",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "dumbbell",
+     "count": 2
+    }
+   ],
+   [
+    {
+     "item": "kettlebell",
+     "count": 2
+    }
+   ]
+  ],
+  "substitutes": [
+   "dumbbell-curl",
+   "banded-curl",
+   "dumbbell-hammer-curl"
+  ],
+  "related": [
+   "dumbbell-curl"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Stand tall and hold a kettlebell by the sides of the handle with both hands, arms long. Bend the elbows to curl the bell up to the chest. Lower it slowly until the arms are straight again.",
+  "cues": [
+   "Keep the elbows close to the sides.",
+   "Do not swing the body to lift the bell.",
+   "Lower slower than you lift."
+  ],
+  "confidence": "medium",
+  "notes": "The gym does not say if one bell in both hands or one bell in each hand; the first option is one bell held by the handle."
+ },
+ "kettlebell-deadlift": {
+  "kind": "strength",
+  "patterns": [
+   "hinge"
+  ],
+  "targets": {
+   "primary": [
+    "glutes",
+    "hamstrings"
+   ],
+   "secondary": [
+    "quads",
+    "lower_back",
+    "forearms"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    15
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "kettlebell",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "dumbbell",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "dumbbell-deadlift",
+   "sandbag-deadlift",
+   "band-hip-hinge"
+  ],
+  "related": [
+   "russian-kettlebell-deadlift",
+   "kettlebell-romanian-deadlift",
+   "kettlebell-sumo-deadlift"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Stand with feet hip width apart and a kettlebell on the floor between the feet. Push the hips back and bend the knees to grip the handle with both hands, back flat. Stand up tall by driving the hips forward, then lower the bell to the floor the same way.",
+  "cues": [
+   "Keep the back flat and the chest proud.",
+   "Push the hips back first, then bend the knees.",
+   "Squeeze the glutes at the top without leaning back."
+  ],
+  "confidence": "high",
+  "notes": "The gym once swapped in sandbag-deadlift. Merged from: Single Kettlebell Deadlift."
+ },
+ "kettlebell-goblet-front-foot-elevated-split-squat": {
+  "kind": "strength",
+  "patterns": [
+   "lunge"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "hamstrings",
+    "hip_flexors",
+    "core"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    6,
+    12
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 20,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "kettlebell",
+     "count": 1
+    },
+    {
+     "item": "step",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "dumbbell",
+     "count": 1
+    },
+    {
+     "item": "step",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "dumbbell-front-foot-elevated-split-squat",
+   "dumbbell-split-squat",
+   "goblet-lunge"
+  ],
+  "related": [
+   "dumbbell-front-foot-elevated-split-squat"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Hold a kettlebell at the chest and stand in a long split stance with the front foot on a low step or plate. Bend both knees and lower the back knee toward the floor, letting the front knee travel forward over the toes. Push through the front foot to rise, do all reps, then switch legs.",
+  "cues": [
+   "Keep the trunk tall and the bell close to the chest.",
+   "Sink deep so the front hip gets a full bend.",
+   "Drive up through the whole front foot."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "goblet-walking-lunge": {
+  "kind": "strength",
+  "patterns": [
+   "lunge"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "hamstrings",
+    "core"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets",
+   "conditioning",
+   "warm_up"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "alternating",
+  "dose_modes": [
+   "distance",
+   "reps"
+  ],
+  "default_mode": "distance",
+  "typical": {
+   "distance_m": [
+    20,
+    40
+   ],
+   "reps": [
+    8,
+    12
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "kettlebell",
+     "count": 1
+    },
+    {
+     "item": "open_floor",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "dumbbell",
+     "count": 1
+    },
+    {
+     "item": "open_floor",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "dumbbell-walking-lunge",
+   "walking-lunge",
+   "lunge"
+  ],
+  "related": [
+   "walking-lunge",
+   "dumbbell-walking-lunge",
+   "goblet-lunge",
+   "dumbbell-front-rack-walking-lunge"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Hold one dumbbell or kettlebell at the chest with both hands. Take a long step forward and lower the back knee close to the floor, then bring the back leg through into the next step. Keep walking forward for the set distance or reps.",
+  "cues": [
+   "Keep the bell tight to the chest and the trunk upright.",
+   "Take steps long enough that both knees bend to about a right angle.",
+   "Touch the back knee down softly."
+  ],
+  "confidence": "high",
+  "notes": "Merged from: Dumbbell Goblet Front Rack Lunge, Goblet Walking Lunge, Kettlebell Walking Lunge, Single Dumbbell Walking Lunge."
+ },
+ "kettlebell-gorilla-row": {
+  "kind": "strength",
+  "patterns": [
+   "pull_horizontal"
+  ],
+  "targets": {
+   "primary": [
+    "lats",
+    "upper_back"
+   ],
+   "secondary": [
+    "biceps",
+    "core",
+    "lower_back",
+    "hamstrings"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "alternating",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    6,
+    10
+   ]
+  },
+  "rep_s": 2,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "kettlebell",
+     "count": 2
+    }
+   ],
+   [
+    {
+     "item": "dumbbell",
+     "count": 2
+    }
+   ]
+  ],
+  "substitutes": [
+   "single-arm-dumbbell-row",
+   "bent-over-kettlebell-row",
+   "banded-bent-over-row"
+  ],
+  "related": [
+   "bent-over-kettlebell-row"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Stand in a wide stance with two kettlebells on the floor between the feet. Hinge forward with a flat back and grip both handles. Row one bell up to the hip while the other hand presses into its bell, lower it, then row the other side.",
+  "cues": [
+   "Keep the back flat and the hips high and still.",
+   "Pull the elbow back toward the hip.",
+   "Do not twist the trunk as the bell comes up."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "kettlebell-overhead-tricep-extension": {
+  "kind": "strength",
+  "patterns": [
+   "isolation_upper"
+  ],
+  "targets": {
+   "primary": [
+    "triceps"
+   ],
+   "secondary": [
+    "shoulders",
+    "core"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    15
+   ]
+  },
+  "rep_s": 2,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "kettlebell",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "dumbbell",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "dumbbell-overhead-tricep-extension",
+   "banded-overhead-tricep-extension"
+  ],
+  "related": [
+   "dumbbell-overhead-tricep-extension"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Stand tall and hold one kettlebell by the handle with both hands over the head, arms straight. Bend the elbows to lower the bell behind the head. Straighten the arms to lift it back up.",
+  "cues": [
+   "Keep the elbows pointing forward and close to the head.",
+   "Brace the trunk so the lower back does not arch.",
+   "Move only at the elbows."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "kettlebell-pistol": {
+  "kind": "strength",
+  "patterns": [
+   "lunge"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "hamstrings",
+    "core",
+    "ankles"
+   ]
+  },
+  "fits": [
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "either",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    3,
+    6
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "kettlebell",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "dumbbell",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "pistol",
+   "goblet-single-leg-box-squat"
+  ],
+  "related": [
+   "pistol"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 3,
+  "description": "Stand on one leg and hold a kettlebell at the chest or out in front with both hands, the other leg held straight in front. Squat down on the standing leg until the hip is below the knee, keeping the free leg off the floor. Stand back up on the same leg.",
+  "cues": [
+   "Use the bell as a counterweight to stay balanced.",
+   "Keep the heel of the standing foot down.",
+   "Keep the free leg straight and off the floor."
+  ],
+  "confidence": "high",
+  "notes": "The gym's alias says alternating; it can be done either way."
+ },
+ "kettlebell-romanian-deadlift": {
+  "kind": "strength",
+  "patterns": [
+   "hinge"
+  ],
+  "targets": {
+   "primary": [
+    "hamstrings",
+    "glutes"
+   ],
+   "secondary": [
+    "lower_back",
+    "forearms"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    12
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "kettlebell",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "kettlebell",
+     "count": 2
+    }
+   ],
+   [
+    {
+     "item": "dumbbell",
+     "count": 2
+    }
+   ]
+  ],
+  "substitutes": [
+   "dumbbell-romanian-deadlift",
+   "single-arm-dumbbell-romanian-deadlift",
+   "band-hip-hinge"
+  ],
+  "related": [
+   "dumbbell-romanian-deadlift",
+   "kettlebell-deadlift"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Stand tall holding a kettlebell by the handle with both hands in front of the thighs. With a small bend in the knees, push the hips back and slide the bell down the legs until you feel a strong stretch in the back of the thighs. Drive the hips forward to stand tall again.",
+  "cues": [
+   "Keep the knees soft but still.",
+   "Push the hips back, do not bend forward from the waist.",
+   "Keep the bell close to the legs and the back flat."
+  ],
+  "confidence": "high",
+  "notes": "The gym once swapped in dumbbell-romanian-deadlift."
+ },
+ "kettlebell-shoulder-to-overhead": {
+  "kind": "strength",
+  "patterns": [
+   "push_vertical"
+  ],
+  "targets": {
+   "primary": [
+    "shoulders",
+    "triceps"
+   ],
+   "secondary": [
+    "quads",
+    "glutes",
+    "core"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets",
+   "conditioning"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "either",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    5,
+    10
+   ]
+  },
+  "rep_s": 2,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "kettlebell",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "dumbbell",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "single-arm-dumbbell-shoulder-to-overhead",
+   "single-arm-kettlebell-push-press"
+  ],
+  "related": [
+   "single-arm-dumbbell-shoulder-to-overhead",
+   "single-arm-kettlebell-push-press"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Stand with a kettlebell resting in the front rack on one shoulder. Get it overhead any way you like: a strict press, a push press or a jerk, and lock the arm with the bell over the head. Bring it back down to the shoulder and repeat, switching arms as needed.",
+  "cues": [
+   "Use the legs to help when the arm gets tired.",
+   "Lock the arm fully before you lower the bell.",
+   "Keep the trunk braced so the back does not arch."
+  ],
+  "confidence": "medium",
+  "notes": "The gym's loads are per bell. One bell is assumed; it may be done with two bells."
+ },
+ "kettlebell-side-bend": {
+  "kind": "strength",
+  "patterns": [
+   "rotation"
+  ],
+  "targets": {
+   "primary": [
+    "obliques"
+   ],
+   "secondary": [
+    "core",
+    "lower_back"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    10,
+    15
+   ]
+  },
+  "rep_s": 2,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "kettlebell",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "dumbbell",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "dumbbell-oblique-side-bend",
+   "standing-side-bend"
+  ],
+  "related": [
+   "dumbbell-oblique-side-bend"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Stand tall with a kettlebell in one hand at your side. Bend sideways toward the bell, sliding it down the outside of the leg. Use the opposite side of the waist to pull back up to standing, do all reps, then switch hands.",
+  "cues": [
+   "Bend straight to the side, not forward.",
+   "Keep the hips still over the feet.",
+   "Come all the way up and squeeze the other side at the top."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "kettlebell-snatch": {
+  "kind": "power",
+  "patterns": [
+   "olympic",
+   "hinge"
+  ],
+  "targets": {
+   "primary": [
+    "glutes",
+    "hamstrings",
+    "shoulders"
+   ],
+   "secondary": [
+    "upper_back",
+    "core",
+    "forearms"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets",
+   "conditioning"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    5,
+    12
+   ]
+  },
+  "rep_s": 2,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "kettlebell",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "dumbbell",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "dumbbell-snatch",
+   "kettlebell-hang-snatch",
+   "single-arm-kettlebell-swing"
+  ],
+  "related": [
+   "dumbbell-snatch",
+   "single-arm-kettlebell-swing"
+  ],
+  "intensity": 3,
+  "impact": "none",
+  "skill": 2,
+  "description": "Stand with a kettlebell on the floor just in front of the feet. Hike it back between the legs with one hand, then snap the hips forward and pull the bell up close to the body, punching the hand through so it lands on the back of the forearm with the arm locked overhead. Let it drop back between the legs and go into the next rep, then switch hands.",
+  "cues": [
+   "Let the hips make the bell float up.",
+   "Keep the bell close and punch through at the top.",
+   "Keep the back flat as the bell drops between the legs."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "kettlebell-squat-clean": {
+  "kind": "power",
+  "patterns": [
+   "olympic",
+   "squat"
+  ],
+  "targets": {
+   "primary": [
+    "glutes",
+    "quads",
+    "hamstrings"
+   ],
+   "secondary": [
+    "shoulders",
+    "upper_back",
+    "core",
+    "forearms"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "strength_sets",
+   "conditioning"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "either",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    5,
+    10
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "kettlebell",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "dumbbell-single-arm-clean",
+   "single-arm-dumbbell-hang-clean",
+   "goblet-squat"
+  ],
+  "related": [
+   "kettlebell-clean-and-jerk"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Stand with a kettlebell on the floor between the feet. Hinge and pull it up with one hand, letting it roll onto the forearm in the rack as you drop into a full squat. Stand up tall with the bell on the shoulder, then lower it and repeat.",
+  "cues": [
+   "Pull with the hips, not the arm.",
+   "Meet the bell in the squat so it lands softly in the rack.",
+   "Keep the elbow tight to the ribs as you stand."
+  ],
+  "confidence": "low",
+  "notes": "The gym does not say if it is one arm, two hands on one bell, or two bells. One bell in one hand is assumed. No dumbbell option: a kettlebell clean is done differently (the bell turns over the wrist), and dumbbell-single-arm-clean and double-dumbbell-squat-clean are separate records."
+ },
+ "kettlebell-strict-press": {
+  "kind": "strength",
+  "patterns": [
+   "push_vertical"
+  ],
+  "targets": {
+   "primary": [
+    "shoulders",
+    "triceps"
+   ],
+   "secondary": [
+    "upper_back",
+    "core"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    6,
+    12
+   ]
+  },
+  "rep_s": 2,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "kettlebell",
+     "count": 2
+    }
+   ],
+   [
+    {
+     "item": "dumbbell",
+     "count": 2
+    }
+   ]
+  ],
+  "substitutes": [
+   "dumbbell-strict-press",
+   "single-arm-press",
+   "banded-strict-press"
+  ],
+  "related": [
+   "single-arm-press"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Stand tall with a kettlebell resting in the front rack on each shoulder. Press both bells straight up until the arms are locked overhead, keeping the legs straight. Lower them slowly back to the shoulders.",
+  "cues": [
+   "Squeeze the glutes and keep the ribs down.",
+   "Finish with the arms by the ears.",
+   "Do not dip the knees; the arms do the work."
+  ],
+  "confidence": "medium",
+  "notes": "Merged from: Kettlebell Press."
+ },
+ "kettlebell-sumo-deadlift": {
+  "kind": "strength",
+  "patterns": [
+   "hinge"
+  ],
+  "targets": {
+   "primary": [
+    "glutes",
+    "hamstrings",
+    "inner_thighs"
+   ],
+   "secondary": [
+    "quads",
+    "lower_back",
+    "forearms"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    15
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "kettlebell",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "dumbbell",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "kettlebell-deadlift",
+   "dumbbell-deadlift",
+   "sandbag-deadlift"
+  ],
+  "related": [
+   "kettlebell-deadlift",
+   "kettlebell-sumo-deadlift-high-pull"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Stand with the feet wide and the toes turned out, a kettlebell on the floor between them. Push the hips back and bend the knees to grip the handle with both hands, chest up. Stand up by driving the hips forward, then lower the bell back to the floor.",
+  "cues": [
+   "Push the knees out over the toes.",
+   "Keep the chest up and the back flat.",
+   "Finish tall with the glutes squeezed."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "kettlebell-sumo-deadlift-high-pull": {
+  "kind": "power",
+  "patterns": [
+   "olympic",
+   "hinge"
+  ],
+  "targets": {
+   "primary": [
+    "glutes",
+    "hamstrings",
+    "traps"
+   ],
+   "secondary": [
+    "shoulders",
+    "upper_back",
+    "quads",
+    "forearms"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "conditioning"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    10,
+    20
+   ]
+  },
+  "rep_s": 2,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "kettlebell",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "dumbbell",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "single-arm-dumbbell-high-pull",
+   "kettlebell-sumo-deadlift",
+   "hang-kettlebell-upright-row"
+  ],
+  "related": [
+   "single-arm-dumbbell-high-pull"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Stand with the feet wide and a kettlebell on the floor between them, holding the handle with both hands. Drive up fast through the legs and hips, then pull the bell up the body until the elbows are high and the handle is near the chin. Lower it back down along the same path to the floor.",
+  "cues": [
+   "Stand up fast first, then pull with the arms.",
+   "Keep the elbows higher than the hands.",
+   "Lower the bell with control and keep the back flat."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "kettlebell-swing": {
+  "kind": "power",
+  "patterns": [
+   "hinge"
+  ],
+  "targets": {
+   "primary": [
+    "glutes",
+    "hamstrings"
+   ],
+   "secondary": [
+    "shoulders",
+    "core",
+    "lower_back",
+    "forearms"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "conditioning"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps",
+   "work_time"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    10,
+    25
+   ],
+   "work_s": [
+    30,
+    60
+   ]
+  },
+  "rep_s": 2,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "kettlebell",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "dumbbell",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "russian-kettlebell-swing",
+   "american-kettlebell-swing",
+   "kettlebell-deadlift"
+  ],
+  "related": [
+   "american-kettlebell-swing",
+   "russian-kettlebell-swing",
+   "single-arm-kettlebell-swing"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Stand with feet a little wider than the hips and hold a kettlebell with both hands. Hike it back between the legs, then snap the hips forward so the bell swings up to eye level or overhead. Let it fall back between the legs and go straight into the next swing.",
+  "cues": [
+   "Drive the swing with the hips, not the arms.",
+   "Keep the back flat as the bell passes between the legs.",
+   "Squeeze the glutes and brace at the top of each swing."
+  ],
+  "confidence": "medium",
+  "notes": "The gym's general name; the swing height is not fixed. In this gym's workouts it is probably often the American swing to overhead. Intensity 2 for a usual set; long sets in conditioning feel like 3."
+ },
+ "kettlebell-windmill": {
+  "kind": "strength",
+  "patterns": [
+   "rotation",
+   "hinge"
+  ],
+  "targets": {
+   "primary": [
+    "obliques",
+    "shoulders",
+    "hamstrings"
+   ],
+   "secondary": [
+    "core",
+    "hips",
+    "glutes"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    4,
+    8
+   ]
+  },
+  "rep_s": 4,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "kettlebell",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "dumbbell",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "single-arm-dumbbell-windmill",
+   "wide-stance-lateral-reaches"
+  ],
+  "related": [
+   "single-arm-dumbbell-windmill"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 2,
+  "description": "Press a kettlebell overhead with one arm and turn the feet about 45 degrees away from that arm. Keep the eyes on the bell and push the hip out to the bell side as you hinge down and slide the free hand down the front leg toward the floor. Drive back up to standing with the arm still locked overhead, do all reps, then switch.",
+  "cues": [
+   "Keep the overhead arm locked and vertical.",
+   "Keep your eyes on the bell.",
+   "Push the hip back toward the bell side as you lower.",
+   "Go only as low as you can with a flat back."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "kneeling-kettlebell-strict-press": {
+  "kind": "strength",
+  "patterns": [
+   "push_vertical"
+  ],
+  "targets": {
+   "primary": [
+    "shoulders",
+    "triceps"
+   ],
+   "secondary": [
+    "core",
+    "upper_back",
+    "glutes"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "kneeling",
+  "end_position": "kneeling",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    6,
+    10
+   ]
+  },
+  "rep_s": 2,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "kettlebell",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "dumbbell",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "single-arm-press",
+   "single-arm-banded-strict-press"
+  ],
+  "related": [
+   "single-arm-press"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Kneel on one knee with the other foot flat in front, and hold a kettlebell in the rack on the side of the down knee. Press the bell straight up until the arm is locked overhead. Lower it slowly to the shoulder, do all reps, then switch sides.",
+  "cues": [
+   "Squeeze the glute of the down leg to stay tall.",
+   "Keep the ribs down so the back does not arch.",
+   "Press up in a straight line beside the head."
+  ],
+  "confidence": "high",
+  "notes": "Half kneeling, one arm. One alias is a bottoms-up press (bell held upside down), which is harder; it is folded in here."
+ },
+ "russian-kettlebell-deadlift": {
+  "kind": "strength",
+  "patterns": [
+   "hinge"
+  ],
+  "targets": {
+   "primary": [
+    "glutes",
+    "hamstrings"
+   ],
+   "secondary": [
+    "lower_back",
+    "forearms",
+    "quads"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    12
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "kettlebell",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "dumbbell",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "kettlebell-deadlift",
+   "dumbbell-romanian-deadlift",
+   "band-hip-hinge"
+  ],
+  "related": [
+   "kettlebell-deadlift",
+   "kettlebell-romanian-deadlift",
+   "russian-kettlebell-swing"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Stand with feet hip width apart and a kettlebell on the floor between the feet. Push the hips far back with only a small knee bend and grip the handle with both hands, back flat. Drive the hips forward to stand tall, then hinge back to set the bell down.",
+  "cues": [
+   "Make it a hip movement, not a squat.",
+   "Keep the back flat and the bell close.",
+   "Squeeze the glutes hard at the top."
+  ],
+  "confidence": "low",
+  "notes": "Unclear name. Read as a hip-dominant kettlebell deadlift, the strength drill for the Russian swing. Probably the same exercise as kettlebell-deadlift or kettlebell-romanian-deadlift."
+ },
+ "russian-kettlebell-swing": {
+  "kind": "power",
+  "patterns": [
+   "hinge"
+  ],
+  "targets": {
+   "primary": [
+    "glutes",
+    "hamstrings"
+   ],
+   "secondary": [
+    "core",
+    "lower_back",
+    "forearms"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "conditioning"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps",
+   "work_time"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    10,
+    25
+   ],
+   "work_s": [
+    30,
+    60
+   ]
+  },
+  "rep_s": 2,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "kettlebell",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "dumbbell",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "kettlebell-deadlift",
+   "band-hip-hinge"
+  ],
+  "related": [
+   "kettlebell-swing"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Stand with feet a little wider than the hips and hold a kettlebell with both hands. Hike it back between the legs, then snap the hips forward so the bell floats up to chest or eye height on straight arms. Let it fall back between the legs and go straight into the next swing.",
+  "cues": [
+   "Drive the swing with the hips; the arms only guide the bell.",
+   "Keep the back flat at the bottom.",
+   "Stand tall and squeeze the glutes at the top."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "single-arm-kettlebell-front-squat": {
+  "kind": "strength",
+  "patterns": [
+   "squat"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "core",
+    "obliques",
+    "upper_back"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    6,
+    10
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "kettlebell",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "dumbbell",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "goblet-squat",
+   "squat"
+  ],
+  "related": [
+   "goblet-squat"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Stand with a kettlebell resting in the front rack on one shoulder, feet a little wider than the hips. Squat down until the hips are below the knees, keeping the chest up and the trunk straight. Stand back up, do all reps, then switch sides.",
+  "cues": [
+   "Keep the elbow of the bell arm tight to the ribs.",
+   "Do not lean away from the bell.",
+   "Press the knees out in line with the toes."
+  ],
+  "confidence": "high",
+  "notes": "Merged from: Single Arm Kettlebell Goblet Squat."
+ }
+}

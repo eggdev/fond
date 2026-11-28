@@ -1,0 +1,368 @@
+{
+  "video_id": "W2Mq_c-dgVY",
+  "title": "5 Minutes Arm Workout For Toning | How To Lose Arm Fat",
+  "url": "https://www.youtube.com/watch?v=W2Mq_c-dgVY",
+  "duration_s": 379,
+  "workout_start_s": 49,
+  "workout_end_s": 346,
+  "style": "pilates",
+  "focus": [
+    "arms",
+    "shoulders",
+    "upper_back"
+  ],
+  "equipment": [],
+  "notes": "Can be done standing or seated. The arms stay lifted to shoulder height for almost the whole routine.",
+  "segments": [
+    {
+      "n": 1,
+      "start_s": 58,
+      "end_s": 90,
+      "phase": "main",
+      "name": "Wrist Flexion and Extension",
+      "exercise_id": "wrist-flexion-and-extension",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "standing",
+      "side": "both",
+      "reps": null,
+      "variation": "arms held straight out to the sides",
+      "targets": [
+        "wrists",
+        "arms",
+        "shoulders"
+      ],
+      "description": "Hold both arms straight out to the sides at shoulder height. Bend the wrists to point the fingers up, then down. Move only from the wrists.",
+      "cues": [
+        "Keep the shoulders down, away from the ears",
+        "Keep the arms still"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 2,
+      "start_s": 90,
+      "end_s": 102,
+      "phase": "main",
+      "name": "Arm Circles Forward",
+      "exercise_id": "arm-circles-forward",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "standing",
+      "side": "both",
+      "reps": 20,
+      "targets": [
+        "shoulders",
+        "arms"
+      ],
+      "description": "With both arms straight out to the sides at shoulder height, draw small fast circles in the forward direction.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 3,
+      "start_s": 102,
+      "end_s": 112,
+      "phase": "main",
+      "name": "Arm Circles Backward",
+      "exercise_id": "arm-circles-backward",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "standing",
+      "side": "both",
+      "reps": 20,
+      "targets": [
+        "shoulders",
+        "arms"
+      ],
+      "description": "With both arms straight out to the sides at shoulder height, draw small fast circles in the backward direction.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 4,
+      "start_s": 112,
+      "end_s": 144,
+      "phase": "main",
+      "name": "Straight-Arm Front to Side Swings",
+      "exercise_id": "straight-arm-front-to-side-swings",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "standing",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "shoulders",
+        "chest",
+        "upper_back"
+      ],
+      "description": "Hold both arms straight at shoulder height. Bring them together in front of the chest, then open them out to the sides. Repeat at a steady pace.",
+      "cues": [
+        "Keep the elbows straight",
+        "Keep the shoulders down",
+        "Keep the core tight"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 5,
+      "start_s": 144,
+      "end_s": 175,
+      "phase": "main",
+      "name": "Bent-Arm Elbow Squeeze",
+      "exercise_id": "bent-arm-elbow-squeeze",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "standing",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "shoulders",
+        "chest",
+        "upper_back"
+      ],
+      "description": "Lift the elbows to shoulder height and bend them to 90 degrees with the forearms pointing up. Bring the elbows together in front of the face, then open them wide to the sides.",
+      "cues": [
+        "Squeeze the shoulder blades together when the elbows open",
+        "Do not hold your breath"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 6,
+      "start_s": 175,
+      "end_s": 190,
+      "phase": "main",
+      "name": "Bent-Arm Elbow Squeeze Lift",
+      "exercise_id": "bent-arm-elbow-squeeze-lift",
+      "kind": "strength",
+      "mode": "pulse",
+      "position": "standing",
+      "side": "both",
+      "reps": 20,
+      "targets": [
+        "shoulders",
+        "chest"
+      ],
+      "description": "Keep the elbows together in front of the face with the forearms pointing up. Lift and lower the elbows in small fast pulses.",
+      "cues": [
+        "Keep the elbows touching"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "n": 7,
+      "start_s": 190,
+      "end_s": 207,
+      "phase": "main",
+      "name": "Bent-Arm Elbow Squeeze",
+      "exercise_id": "bent-arm-elbow-squeeze",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "standing",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "shoulders",
+        "chest",
+        "upper_back"
+      ],
+      "description": "Lift the elbows to shoulder height and bend them to 90 degrees with the forearms pointing up. Bring the elbows together in front of the face, then open them wide to the sides.",
+      "cues": [
+        "Keep the elbows bent at 90 degrees"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 8,
+      "start_s": 207,
+      "end_s": 229,
+      "phase": "main",
+      "name": "Lateral Arm Pulses",
+      "exercise_id": "lateral-arm-hold",
+      "kind": "strength",
+      "mode": "pulse",
+      "position": "standing",
+      "side": "both",
+      "reps": 40,
+      "targets": [
+        "shoulders",
+        "arms"
+      ],
+      "description": "Hold both arms straight out to the sides at shoulder height. Move them up and down a few centimetres in small fast pulses.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 9,
+      "start_s": 229,
+      "end_s": 271,
+      "phase": "main",
+      "name": "Front, Overhead and Side Arm Raises",
+      "exercise_id": "front-overhead-and-side-arm-raises",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "standing",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "shoulders",
+        "arms",
+        "upper_back"
+      ],
+      "description": "With straight arms, move through three positions in a loop: arms forward at shoulder height, arms straight up, then arms out to the sides at shoulder height.",
+      "cues": [
+        "Press the arms down to the side position as if pushing against resistance",
+        "Breathe steadily"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 10,
+      "start_s": 271,
+      "end_s": 280,
+      "phase": "main",
+      "name": "Lateral Arm Hold",
+      "exercise_id": "lateral-arm-hold",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "standing",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "shoulders",
+        "arms"
+      ],
+      "description": "Hold both arms still, straight out to the sides at shoulder height.",
+      "cues": [
+        "Take a deep breath in"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 11,
+      "start_s": 280,
+      "end_s": 293,
+      "phase": "main",
+      "name": "Arm Circles Forward",
+      "exercise_id": "arm-circles-forward",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "standing",
+      "side": "both",
+      "reps": 20,
+      "targets": [
+        "shoulders",
+        "arms"
+      ],
+      "description": "With both arms straight out to the sides at shoulder height, draw small fast circles in the forward direction.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 12,
+      "start_s": 293,
+      "end_s": 304,
+      "phase": "main",
+      "name": "Arm Circles Backward",
+      "exercise_id": "arm-circles-backward",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "standing",
+      "side": "both",
+      "reps": 20,
+      "targets": [
+        "shoulders",
+        "arms"
+      ],
+      "description": "With both arms straight out to the sides at shoulder height, draw small fast circles in the backward direction.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 13,
+      "start_s": 304,
+      "end_s": 322,
+      "phase": "main",
+      "name": "Rear Arm Pulses",
+      "exercise_id": "rear-arm-pulses",
+      "kind": "strength",
+      "mode": "pulse",
+      "position": "standing",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "upper_back",
+        "arms",
+        "shoulders"
+      ],
+      "description": "Reach both straight arms behind the body. Press them back in small fast pulses.",
+      "cues": [
+        "Squeeze the shoulder blades together on each pulse"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 14,
+      "start_s": 322,
+      "end_s": 331,
+      "phase": "main",
+      "name": "Overhead Arm Hold",
+      "exercise_id": "overhead-arm-hold",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "standing",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "shoulders",
+        "arms"
+      ],
+      "description": "Reach both arms straight up and hold them there.",
+      "cues": [
+        "Take a deep breath in"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 15,
+      "start_s": 331,
+      "end_s": 337,
+      "phase": "cooldown",
+      "name": "Cross-Body Shoulder Stretch",
+      "exercise_id": "cross-body-shoulder-stretch",
+      "kind": "stretch",
+      "mode": "hold",
+      "position": "standing",
+      "side": "side_a",
+      "reps": null,
+      "targets": [
+        "shoulders"
+      ],
+      "description": "Bring one straight arm across the chest. Use the other arm to pull it gently toward the body.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 16,
+      "start_s": 337,
+      "end_s": 346,
+      "phase": "cooldown",
+      "name": "Cross-Body Shoulder Stretch",
+      "exercise_id": "cross-body-shoulder-stretch",
+      "kind": "stretch",
+      "mode": "hold",
+      "position": "standing",
+      "side": "side_b",
+      "reps": null,
+      "targets": [
+        "shoulders"
+      ],
+      "description": "Bring one straight arm across the chest. Use the other arm to pull it gently toward the body.",
+      "cues": [
+        "Take a deep breath in"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

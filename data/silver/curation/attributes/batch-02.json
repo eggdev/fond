@@ -1,0 +1,2734 @@
+{
+ "floating-snatch": {
+  "kind": "power",
+  "patterns": [
+   "olympic"
+  ],
+  "targets": {
+   "primary": [
+    "glutes",
+    "hamstrings",
+    "quads"
+   ],
+   "secondary": [
+    "shoulders",
+    "traps",
+    "upper_back",
+    "core"
+   ]
+  },
+  "fits": [
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    1,
+    3
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 30,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "barbell",
+     "count": 1
+    },
+    {
+     "item": "plates",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "dumbbell-snatch",
+   "kettlebell-snatch",
+   "double-dumbbell-snatch"
+  ],
+  "related": [
+   "snatch",
+   "hang-snatch"
+  ],
+  "intensity": 2,
+  "impact": "low",
+  "skill": 3,
+  "description": "Stand over a barbell in a wide snatch grip and lift it until the plates hover just above the floor. From that floating start, pull the bar up in one fast move and drop under it to catch it overhead on locked arms. Stand up with the bar overhead, then lower it back to the floating position without letting it touch the floor.",
+  "cues": [
+   "Keep the plates off the floor between reps.",
+   "Hold your back flat before the pull starts.",
+   "Extend the hips fully before you pull yourself under."
+  ],
+  "confidence": "medium",
+  "notes": "A snatch variant that starts with the bar held just off the floor; the gym does not say if the catch is a power or squat catch."
+ },
+ "front-rack-bulgarian-split-squat": {
+  "kind": "strength",
+  "patterns": [
+   "lunge"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "hamstrings",
+    "core",
+    "upper_back"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    6,
+    10
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 30,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "barbell",
+     "count": 1
+    },
+    {
+     "item": "plates",
+     "count": 1
+    },
+    {
+     "item": "bench",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "bulgarian-split-squat",
+   "dumbbell-bulgarian-split-squat",
+   "double-kettlebell-front-rack-bulgarian-split-squat"
+  ],
+  "related": [
+   "back-rack-bulgarian-split-squat",
+   "double-kettlebell-front-rack-bulgarian-split-squat"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Hold a barbell on the front of your shoulders with the elbows high, and stand a stride in front of a bench with the top of one foot resting on it. Bend the front knee and lower the back knee toward the floor while the trunk stays upright. Push through the front foot to stand up, finish the reps, then change legs.",
+  "cues": [
+   "Keep the elbows high so the bar stays on the shoulders.",
+   "Put most of your weight on the front foot.",
+   "Lower under control until the back knee is just above the floor."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "front-rack-hold": {
+  "kind": "strength",
+  "patterns": [
+   "carry",
+   "core_brace"
+  ],
+  "targets": {
+   "primary": [
+    "core",
+    "upper_back"
+   ],
+   "secondary": [
+    "shoulders",
+    "traps",
+    "wrists"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "hold"
+  ],
+  "default_mode": "hold",
+  "typical": {
+   "hold_s": [
+    15,
+    45
+   ]
+  },
+  "rep_s": null,
+  "setup_s": 30,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "barbell",
+     "count": 1
+    },
+    {
+     "item": "plates",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "dumbbell-front-rack-hold",
+   "double-kettlebell-front-rack-hold"
+  ],
+  "related": [
+   "front-rack-carry",
+   "front-squat"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Take a loaded barbell onto the front of your shoulders with the elbows pointed forward and high. Stand tall with the feet under the hips and hold the bar still for the set time. Lower the bar with control at the end.",
+  "cues": [
+   "Keep the elbows up so the bar sits on the shoulders, not the hands.",
+   "Brace your trunk and breathe behind the brace.",
+   "Stand tall without leaning back."
+  ],
+  "confidence": "high",
+  "notes": "Skill 2 because many adults lack the wrist and shoulder range for a barbell front rack."
+ },
+ "front-rack-lunge": {
+  "kind": "strength",
+  "patterns": [
+   "lunge"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "hamstrings",
+    "core",
+    "upper_back"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "strength_sets",
+   "conditioning"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "alternating",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    6,
+    12
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 30,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "barbell",
+     "count": 1
+    },
+    {
+     "item": "plates",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "dumbbell-front-rack-lunge",
+   "lunge"
+  ],
+  "related": [
+   "front-rack-reverse-lunge",
+   "front-rack-walking-lunge",
+   "back-rack-lunge"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Stand tall with a barbell on the front of your shoulders and the elbows high. Step one foot forward and lower until both knees are bent and the back knee is just above the floor. Push off the front foot back to standing and repeat with the other leg.",
+  "cues": [
+   "Keep the chest up and the elbows high.",
+   "Take a long enough step that the front heel stays down.",
+   "Push back to standing in one smooth move."
+  ],
+  "confidence": "high",
+  "notes": "The gym also counted it by distance a few times; walking lunges are the separate record front-rack-walking-lunge."
+ },
+ "front-rack-reverse-lunge": {
+  "kind": "strength",
+  "patterns": [
+   "lunge"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "hamstrings",
+    "core",
+    "upper_back"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "strength_sets",
+   "conditioning"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "alternating",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    6,
+    12
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 30,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "barbell",
+     "count": 1
+    },
+    {
+     "item": "plates",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "dumbbell-front-rack-reverse-lunge",
+   "goblet-reverse-lunge",
+   "reverse-lunge"
+  ],
+  "related": [
+   "front-rack-lunge",
+   "deficit-front-rack-reverse-lunge",
+   "back-rack-reverse-lunge"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Stand tall with a barbell on the front of your shoulders and the elbows high. Step one foot back and lower the back knee toward the floor while the front shin stays nearly upright. Drive through the front foot to bring the back leg forward, then repeat with the other leg.",
+  "cues": [
+   "Step straight back, not across.",
+   "Keep the weight on the front heel.",
+   "Keep the elbows high and the trunk upright."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "front-rack-walking-lunge": {
+  "kind": "strength",
+  "patterns": [
+   "lunge",
+   "locomotion"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "hamstrings",
+    "core",
+    "upper_back"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets",
+   "conditioning"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "alternating",
+  "dose_modes": [
+   "distance",
+   "reps"
+  ],
+  "default_mode": "distance",
+  "typical": {
+   "distance_m": [
+    10,
+    30
+   ],
+   "reps": [
+    6,
+    12
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 30,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "barbell",
+     "count": 1
+    },
+    {
+     "item": "plates",
+     "count": 1
+    },
+    {
+     "item": "open_floor",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "dumbbell-front-rack-walking-lunge",
+   "double-kettlebell-walking-lunge",
+   "walking-lunge"
+  ],
+  "related": [
+   "dumbbell-front-rack-walking-lunge"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Hold a barbell on the front of your shoulders with the elbows high. Step forward into a lunge until the back knee nearly touches the floor, then stand up by bringing the back foot through into the next step. Keep travelling forward, one leg after the other, for the set distance.",
+  "cues": [
+   "Keep the elbows high so the bar does not roll forward.",
+   "Take steady steps of the same length.",
+   "Touch the back knee down softly, never bang it."
+  ],
+  "confidence": "medium",
+  "notes": "The gym's one load is given per implement (50/35 lb), so at least one workout did this with dumbbells; written here as the barbell version."
+ },
+ "front-squat": {
+  "kind": "strength",
+  "patterns": [
+   "squat"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "core",
+    "upper_back",
+    "hamstrings"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "strength_sets",
+   "conditioning"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    5,
+    10
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 30,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "barbell",
+     "count": 1
+    },
+    {
+     "item": "plates",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "dumbbell-front-squat",
+   "goblet-squat",
+   "squat"
+  ],
+  "related": [
+   "back-squat",
+   "front-squat-hold",
+   "dumbbell-front-squat"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Hold a barbell on the front of your shoulders with the elbows high and the feet about shoulder width apart. Sit down between your heels until the hips are below the knees, keeping the chest up. Drive up through the whole foot back to standing.",
+  "cues": [
+   "Lead with the elbows so the bar stays on the shoulders.",
+   "Keep the knees in line with the toes.",
+   "Stay upright and push the floor away on the way up."
+  ],
+  "confidence": "high",
+  "notes": "The gym used it very often with an empty bar in warm ups; fits warm_up as a light drill. Merged from: One and a Quarter Front Squat, Pause Front Squat."
+ },
+ "front-squat-hold": {
+  "kind": "strength",
+  "patterns": [
+   "squat",
+   "core_brace"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "core",
+    "upper_back",
+    "ankles"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "strength_sets"
+  ],
+  "position": "deep_squat",
+  "end_position": "deep_squat",
+  "side_mode": "both",
+  "dose_modes": [
+   "hold"
+  ],
+  "default_mode": "hold",
+  "typical": {
+   "hold_s": [
+    10,
+    30
+   ]
+  },
+  "rep_s": null,
+  "setup_s": 30,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "barbell",
+     "count": 1
+    },
+    {
+     "item": "plates",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "goblet-squat",
+   "dumbbell-front-squat",
+   "squat-hold"
+  ],
+  "related": [
+   "front-squat"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Hold a barbell on the front of your shoulders and squat down to the bottom position. Stay in the bottom with the chest up and the elbows high for the set time. Stand up to finish.",
+  "cues": [
+   "Keep the elbows up and the chest proud.",
+   "Push the knees out over the toes.",
+   "Keep the heels flat on the floor."
+  ],
+  "confidence": "medium",
+  "notes": "One gym use, in a warm up; read as a hold in the bottom of a light front squat."
+ },
+ "good-morning": {
+  "kind": "strength",
+  "patterns": [
+   "hinge"
+  ],
+  "targets": {
+   "primary": [
+    "hamstrings",
+    "glutes",
+    "lower_back"
+   ],
+   "secondary": [
+    "core",
+    "upper_back"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    12
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 60,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "barbell",
+     "count": 1
+    },
+    {
+     "item": "plates",
+     "count": 1
+    },
+    {
+     "item": "rack",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "bodyweight-good-mornings",
+   "dumbbell-good-morning",
+   "kettlebell-romanian-deadlift"
+  ],
+  "related": [
+   "kang-squat",
+   "dumbbell-good-morning"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Take a barbell from a rack onto your upper back and stand with the knees slightly bent. Push the hips back and lower the chest toward the floor with a flat back until you feel a stretch in the hamstrings. Drive the hips forward to stand tall again.",
+  "cues": [
+   "Keep the back flat from head to hips.",
+   "Move from the hips, not the knees.",
+   "Stop when the back starts to round."
+  ],
+  "confidence": "high",
+  "notes": "Gym used it mostly light, as a warm-up and accessory move. A rack is listed because the bar sits on the upper back at a working load."
+ },
+ "ground-to-overhead": {
+  "kind": "power",
+  "patterns": [
+   "olympic"
+  ],
+  "targets": {
+   "primary": [
+    "glutes",
+    "quads",
+    "shoulders"
+   ],
+   "secondary": [
+    "hamstrings",
+    "triceps",
+    "traps",
+    "core"
+   ]
+  },
+  "fits": [
+   "conditioning"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    5,
+    15
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 30,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "barbell",
+     "count": 1
+    },
+    {
+     "item": "plates",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "plate-ground-to-overhead",
+   "dumbbell-snatch",
+   "double-dumbbell-clean-and-jerk"
+  ],
+  "related": [
+   "plate-ground-to-overhead",
+   "clean-and-jerk",
+   "snatch"
+  ],
+  "intensity": 3,
+  "impact": "low",
+  "skill": 3,
+  "description": "Start with a barbell on the floor. Lift it to overhead by any method, such as a clean and jerk or a snatch. Finish standing tall with the arms locked and the bar over the middle of the foot, then return the bar to the floor.",
+  "cues": [
+   "Choose the method that keeps the bar moving smoothly.",
+   "Lock the arms and stand tall at the top of every rep.",
+   "Keep your back flat each time you lift the bar from the floor."
+  ],
+  "confidence": "high",
+  "notes": "Any method is allowed, but each needs a clean or a snatch from the floor, so skill 3. The gym used it almost only in conditioning."
+ },
+ "hang-clean-and-jerk": {
+  "kind": "power",
+  "patterns": [
+   "olympic",
+   "push_vertical"
+  ],
+  "targets": {
+   "primary": [
+    "glutes",
+    "quads",
+    "shoulders"
+   ],
+   "secondary": [
+    "hamstrings",
+    "triceps",
+    "traps",
+    "core"
+   ]
+  },
+  "fits": [
+   "strength_sets",
+   "conditioning"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    3,
+    10
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 30,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "barbell",
+     "count": 1
+    },
+    {
+     "item": "plates",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "dumbbell-hang-clean-and-jerk",
+   "double-dumbbell-clean-and-jerk",
+   "kettlebell-clean-and-jerk"
+  ],
+  "related": [
+   "clean-and-jerk",
+   "hang-power-clean-and-jerk",
+   "hang-clean"
+  ],
+  "intensity": 3,
+  "impact": "low",
+  "skill": 3,
+  "description": "Hold a barbell at the hips, lower it to just above the knees, and clean it to the front of the shoulders. Stand up, then dip and drive the bar overhead with a jerk, pushing yourself under it. Stand tall with the bar locked overhead, then lower it back to the hips.",
+  "cues": [
+   "Finish the clean standing tall before the jerk.",
+   "Dip straight down with the chest up.",
+   "Punch the arms locked as the feet land."
+  ],
+  "confidence": "high",
+  "notes": "The gym used it in conditioning and as a light warm-up drill; skill 3 keeps it out of warm_up."
+ },
+ "hang-muscle-clean": {
+  "kind": "power",
+  "patterns": [
+   "olympic"
+  ],
+  "targets": {
+   "primary": [
+    "traps",
+    "glutes",
+    "hamstrings"
+   ],
+   "secondary": [
+    "upper_back",
+    "shoulders",
+    "core"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    3,
+    8
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 30,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "barbell",
+     "count": 1
+    },
+    {
+     "item": "plates",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "dumbbell-hang-muscle-clean",
+   "dumbbell-hang-clean"
+  ],
+  "related": [
+   "muscle-clean",
+   "hang-power-clean"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Stand tall holding a barbell at the hips, then hinge to lower it to the thighs. Drive the hips forward and pull the bar up close to the body, turning the elbows over to land it on the front of the shoulders. Do this without dropping into a squat; the legs stay straight in the catch.",
+  "cues": [
+   "Keep the bar close as it rises.",
+   "Turn the elbows over fast.",
+   "Do not bend the knees to catch the bar."
+  ],
+  "confidence": "high",
+  "notes": "Gym used it only as a light warm-up drill."
+ },
+ "hang-muscle-snatch": {
+  "kind": "power",
+  "patterns": [
+   "olympic"
+  ],
+  "targets": {
+   "primary": [
+    "shoulders",
+    "traps",
+    "upper_back"
+   ],
+   "secondary": [
+    "glutes",
+    "hamstrings",
+    "triceps",
+    "core"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    3,
+    8
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 30,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "barbell",
+     "count": 1
+    },
+    {
+     "item": "plates",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "dumbbell-muscle-snatch",
+   "hang-dumbbell-snatch"
+  ],
+  "related": [
+   "muscle-snatch",
+   "high-hang-muscle-snatch",
+   "hang-power-snatch"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 2,
+  "description": "Hold a barbell in a wide snatch grip at the hips, then hinge to lower it to the thighs. Drive the hips forward and pull the bar up high, then turn the arms over and press it to locked arms overhead without bending the knees again. Lower the bar back to the hips.",
+  "cues": [
+   "Keep the elbows high and outside as the bar rises.",
+   "Keep the bar close to the face.",
+   "Finish with the arms locked and the bar over the back of the head."
+  ],
+  "confidence": "high",
+  "notes": "Gym used it only as a light warm-up drill. Skill 2 because the wide-grip overhead finish needs good shoulder range."
+ },
+ "hang-power-clean": {
+  "kind": "power",
+  "patterns": [
+   "olympic"
+  ],
+  "targets": {
+   "primary": [
+    "glutes",
+    "hamstrings",
+    "quads"
+   ],
+   "secondary": [
+    "traps",
+    "upper_back",
+    "core",
+    "calves"
+   ]
+  },
+  "fits": [
+   "strength_sets",
+   "conditioning"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    3,
+    10
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 30,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "barbell",
+     "count": 1
+    },
+    {
+     "item": "plates",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "dumbbell-hang-power-clean",
+   "dumbbell-hang-clean"
+  ],
+  "related": [
+   "hang-clean",
+   "hang-muscle-clean",
+   "hang-power-clean-and-jerk"
+  ],
+  "intensity": 3,
+  "impact": "low",
+  "skill": 3,
+  "description": "Stand tall holding a barbell at the hips, then push the hips back to lower it to just above the knees. Jump the bar up with a hard hip drive and catch it on the front of the shoulders in a quarter squat. Stand up to finish.",
+  "cues": [
+   "Keep the bar close to the thighs.",
+   "Extend the hips fully before the arms pull.",
+   "Catch with the elbows high and the knees soft."
+  ],
+  "confidence": "high",
+  "notes": "Gym used it very often with an empty bar in warm ups, but skill 3 keeps it out of warm_up."
+ },
+ "hang-power-clean-and-jerk": {
+  "kind": "power",
+  "patterns": [
+   "olympic",
+   "push_vertical"
+  ],
+  "targets": {
+   "primary": [
+    "glutes",
+    "quads",
+    "shoulders"
+   ],
+   "secondary": [
+    "hamstrings",
+    "triceps",
+    "traps",
+    "core"
+   ]
+  },
+  "fits": [
+   "strength_sets",
+   "conditioning"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    3,
+    10
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 30,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "barbell",
+     "count": 1
+    },
+    {
+     "item": "plates",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "double-dumbbell-clean-and-jerk",
+   "dumbbell-hang-clean-and-jerk",
+   "double-kettlebell-clean-and-jerk"
+  ],
+  "related": [
+   "hang-clean-and-jerk",
+   "hang-power-clean"
+  ],
+  "intensity": 3,
+  "impact": "low",
+  "skill": 3,
+  "description": "Hold a barbell at the hips, lower it to just above the knees, and power clean it to the front of the shoulders in a quarter squat. Stand up, then dip and drive the bar overhead with a jerk. Stand tall with the bar locked overhead, then lower it back to the hips.",
+  "cues": [
+   "Catch the clean high, in a quarter squat.",
+   "Stand fully before the dip for the jerk.",
+   "Lock the arms overhead before you lower the bar."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "hang-power-snatch": {
+  "kind": "power",
+  "patterns": [
+   "olympic"
+  ],
+  "targets": {
+   "primary": [
+    "glutes",
+    "hamstrings",
+    "quads"
+   ],
+   "secondary": [
+    "shoulders",
+    "traps",
+    "upper_back",
+    "core"
+   ]
+  },
+  "fits": [
+   "strength_sets",
+   "conditioning"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    3,
+    8
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 30,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "barbell",
+     "count": 1
+    },
+    {
+     "item": "plates",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "hang-dumbbell-snatch",
+   "kettlebell-hang-snatch",
+   "double-dumbbell-hang-snatch"
+  ],
+  "related": [
+   "hang-snatch",
+   "hang-muscle-snatch",
+   "high-hang-power-snatch"
+  ],
+  "intensity": 3,
+  "impact": "low",
+  "skill": 3,
+  "description": "Hold a barbell in a wide snatch grip at the hips, then hinge to lower it to just above the knees. Jump the bar up with a hard hip drive and catch it overhead on locked arms in a quarter squat. Stand up with the bar overhead to finish.",
+  "cues": [
+   "Keep the bar close to the body.",
+   "Extend the hips fully before you pull under.",
+   "Punch the arms straight as you land."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "hang-clean": {
+  "kind": "power",
+  "patterns": [
+   "olympic",
+   "squat"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "glutes",
+    "hamstrings"
+   ],
+   "secondary": [
+    "traps",
+    "upper_back",
+    "core"
+   ]
+  },
+  "fits": [
+   "strength_sets",
+   "conditioning"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    2,
+    8
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 30,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "barbell",
+     "count": 1
+    },
+    {
+     "item": "plates",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "double-dumbbell-squat-clean",
+   "kettlebell-squat-clean",
+   "medicine-ball-squat-clean"
+  ],
+  "related": [
+   "high-hang-clean",
+   "hang-squat-clean-thruster",
+   "clean",
+   "hang-power-clean"
+  ],
+  "intensity": 3,
+  "impact": "low",
+  "skill": 3,
+  "description": "Stand tall holding a barbell at the hips, then push the hips back to lower it to just above the knees. Drive the hips through and pull yourself under to catch the bar on the front of the shoulders in a full front squat. Stand up out of the squat to finish.",
+  "cues": [
+   "Keep the bar close to the thighs.",
+   "Meet the bar in the bottom with the elbows high.",
+   "Keep the chest up as you stand."
+  ],
+  "confidence": "high",
+  "notes": "Merged from: Hang Clean."
+ },
+ "hang-squat-clean-and-push-press": {
+  "kind": "power",
+  "patterns": [
+   "olympic",
+   "push_vertical"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "glutes",
+    "shoulders"
+   ],
+   "secondary": [
+    "hamstrings",
+    "triceps",
+    "traps",
+    "core"
+   ]
+  },
+  "fits": [
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    1,
+    5
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 30,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "barbell",
+     "count": 1
+    },
+    {
+     "item": "plates",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "dumbbell-hang-clean-and-press"
+  ],
+  "related": [
+   "hang-clean",
+   "push-press"
+  ],
+  "intensity": 2,
+  "impact": "low",
+  "skill": 3,
+  "description": "Hold a barbell at the hips, lower it to just above the knees, and squat clean it to the front of the shoulders. Stand up, then dip the knees and drive the bar overhead, finishing the press with the arms. Lower the bar back to the shoulders and then to the hips.",
+  "cues": [
+   "Stand fully out of the clean before the dip.",
+   "Keep the dip short and straight down.",
+   "Press the bar back over the middle of the foot."
+  ],
+  "confidence": "medium",
+  "notes": "One gym use, in a warm up; skill 3 keeps it out of warm_up."
+ },
+ "hang-squat-clean-thruster": {
+  "kind": "power",
+  "patterns": [
+   "olympic",
+   "push_vertical"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "glutes",
+    "shoulders"
+   ],
+   "secondary": [
+    "hamstrings",
+    "triceps",
+    "traps",
+    "core"
+   ]
+  },
+  "fits": [
+   "strength_sets",
+   "conditioning"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    3,
+    8
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 30,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "barbell",
+     "count": 1
+    },
+    {
+     "item": "plates",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "double-dumbbell-squat-clean",
+   "dumbbell-thruster",
+   "goblet-thruster"
+  ],
+  "related": [
+   "thruster",
+   "squat-clean-thruster"
+  ],
+  "intensity": 3,
+  "impact": "low",
+  "skill": 3,
+  "description": "Hold a barbell at the hips and lower it to just above the knees. Squat clean the bar, catching it in the bottom of a front squat, then drive straight up out of the squat and press the bar overhead in one move. Lower the bar to the shoulders and then to the hips for the next rep.",
+  "cues": [
+   "Use the bounce out of the squat to drive the bar up.",
+   "Keep the elbows high in the catch.",
+   "Lock the arms overhead at the top of each rep."
+  ],
+  "confidence": "medium",
+  "notes": ""
+ },
+ "hang-snatch": {
+  "kind": "power",
+  "patterns": [
+   "olympic",
+   "squat"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "glutes",
+    "hamstrings"
+   ],
+   "secondary": [
+    "shoulders",
+    "traps",
+    "upper_back",
+    "core"
+   ]
+  },
+  "fits": [
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    1,
+    3
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 30,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "barbell",
+     "count": 1
+    },
+    {
+     "item": "plates",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "dumbbell-squat-snatch",
+   "hang-dumbbell-snatch",
+   "kettlebell-hang-snatch"
+  ],
+  "related": [
+   "snatch",
+   "high-hang-snatch"
+  ],
+  "intensity": 2,
+  "impact": "low",
+  "skill": 3,
+  "description": "Hold a barbell in a wide snatch grip at the hips, then hinge to lower it to just above the knees. Drive the hips through and drop under the bar to catch it on locked arms in a full overhead squat. Stand up with the bar overhead.",
+  "cues": [
+   "Keep the bar close as it passes the hips.",
+   "Drop under fast and lock the arms.",
+   "Keep the chest up and the weight mid-foot in the bottom."
+  ],
+  "confidence": "high",
+  "notes": "Merged from: Hang Snatch."
+ },
+ "high-hang-muscle-snatch": {
+  "kind": "power",
+  "patterns": [
+   "olympic"
+  ],
+  "targets": {
+   "primary": [
+    "shoulders",
+    "traps",
+    "upper_back"
+   ],
+   "secondary": [
+    "glutes",
+    "triceps",
+    "core"
+   ]
+  },
+  "fits": [
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    3,
+    6
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 30,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "barbell",
+     "count": 1
+    },
+    {
+     "item": "plates",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "dumbbell-muscle-snatch",
+   "hang-dumbbell-snatch"
+  ],
+  "related": [
+   "hang-muscle-snatch",
+   "muscle-snatch"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 2,
+  "description": "Hold a barbell in a wide snatch grip with the bar at the top of the thighs and a slight bend in the hips and knees. Extend the hips, pull the bar up high, and turn the arms over to press it to locked arms overhead without bending the knees again. Lower the bar back to the hips.",
+  "cues": [
+   "Keep the elbows high and outside.",
+   "Keep the bar close to the body.",
+   "Finish with the arms locked overhead."
+  ],
+  "confidence": "medium",
+  "notes": "One gym use; may be the same drill as hang-muscle-snatch with a higher start."
+ },
+ "high-hang-power-snatch": {
+  "kind": "power",
+  "patterns": [
+   "olympic"
+  ],
+  "targets": {
+   "primary": [
+    "glutes",
+    "hamstrings",
+    "quads"
+   ],
+   "secondary": [
+    "shoulders",
+    "traps",
+    "upper_back",
+    "core"
+   ]
+  },
+  "fits": [
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    1,
+    5
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 30,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "barbell",
+     "count": 1
+    },
+    {
+     "item": "plates",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "hang-dumbbell-snatch",
+   "kettlebell-hang-snatch"
+  ],
+  "related": [
+   "hang-power-snatch",
+   "high-hang-snatch"
+  ],
+  "intensity": 2,
+  "impact": "low",
+  "skill": 3,
+  "description": "Hold a barbell in a wide snatch grip with the bar at the top of the thighs and a slight bend in the hips and knees. Drive the hips through and pull yourself under to catch the bar overhead on locked arms in a quarter squat. Stand up with the bar overhead.",
+  "cues": [
+   "Start with the shoulders over the bar.",
+   "Use a short, sharp hip drive.",
+   "Punch the arms straight as you land."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "high-hang-clean": {
+  "kind": "power",
+  "patterns": [
+   "olympic",
+   "squat"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "glutes",
+    "hamstrings"
+   ],
+   "secondary": [
+    "traps",
+    "upper_back",
+    "core"
+   ]
+  },
+  "fits": [
+   "strength_sets",
+   "conditioning"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    1,
+    5
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 30,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "barbell",
+     "count": 1
+    },
+    {
+     "item": "plates",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "double-dumbbell-squat-clean",
+   "kettlebell-squat-clean",
+   "dumbbell-hang-clean"
+  ],
+  "related": [
+   "hang-clean"
+  ],
+  "intensity": 2,
+  "impact": "low",
+  "skill": 3,
+  "description": "Stand holding a barbell at the top of the thighs with a slight bend in the hips and knees. Drive the hips through and pull yourself under to catch the bar on the front of the shoulders in a full front squat. Stand up out of the squat to finish.",
+  "cues": [
+   "Start with the shoulders over the bar.",
+   "Pull under fast and meet the bar in the bottom.",
+   "Keep the elbows high as you stand."
+  ],
+  "confidence": "high",
+  "notes": "Merged from: High Hang Clean."
+ },
+ "high-hang-snatch": {
+  "kind": "power",
+  "patterns": [
+   "olympic",
+   "squat"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "glutes",
+    "hamstrings"
+   ],
+   "secondary": [
+    "shoulders",
+    "traps",
+    "upper_back",
+    "core"
+   ]
+  },
+  "fits": [
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    1,
+    3
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 30,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "barbell",
+     "count": 1
+    },
+    {
+     "item": "plates",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "dumbbell-squat-snatch",
+   "hang-dumbbell-snatch",
+   "kettlebell-hang-snatch"
+  ],
+  "related": [
+   "hang-snatch"
+  ],
+  "intensity": 2,
+  "impact": "low",
+  "skill": 3,
+  "description": "Hold a barbell in a wide snatch grip at the top of the thighs with a slight bend in the hips and knees. Drive the hips through and drop under the bar to catch it on locked arms in a full overhead squat. Stand up with the bar overhead.",
+  "cues": [
+   "Start with the shoulders over the bar.",
+   "Drop under fast and lock the arms.",
+   "Keep the chest up in the bottom."
+  ],
+  "confidence": "high",
+  "notes": "Merged from: High Hang Snatch."
+ },
+ "high-pull": {
+  "kind": "power",
+  "patterns": [
+   "olympic"
+  ],
+  "targets": {
+   "primary": [
+    "traps",
+    "glutes",
+    "hamstrings"
+   ],
+   "secondary": [
+    "shoulders",
+    "upper_back",
+    "core"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    3,
+    8
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 30,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "barbell",
+     "count": 1
+    },
+    {
+     "item": "plates",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "single-arm-dumbbell-high-pull",
+   "kettlebell-sumo-deadlift-high-pull"
+  ],
+  "related": [
+   "snatch-high-pull",
+   "clean-high-pull",
+   "barbell-high-pull-from-below-knee"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Stand tall holding a barbell at the hips, then hinge to lower it to just above the knees. Drive the hips through and pull the bar up close to the body until it reaches the chest, with the elbows high and outside. Lower the bar back to the hips.",
+  "cues": [
+   "Let the hips start the pull, then the arms follow.",
+   "Keep the elbows above the bar.",
+   "Keep the bar close to the body."
+  ],
+  "confidence": "medium",
+  "notes": "The gym does not say the grip or the start height; written as a hang high pull. One gym use, as an empty-bar warm-up drill."
+ },
+ "incline-barbell-bench-press": {
+  "kind": "strength",
+  "patterns": [
+   "push_horizontal"
+  ],
+  "targets": {
+   "primary": [
+    "chest",
+    "shoulders",
+    "triceps"
+   ],
+   "secondary": [
+    "upper_back"
+   ]
+  },
+  "fits": [
+   "strength_sets"
+  ],
+  "position": "on_bench",
+  "end_position": "on_bench",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    5,
+    10
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 60,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "barbell",
+     "count": 1
+    },
+    {
+     "item": "plates",
+     "count": 1
+    },
+    {
+     "item": "incline_bench",
+     "count": 1
+    },
+    {
+     "item": "rack",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "incline-dumbbell-bench-press",
+   "dumbbell-bench-press",
+   "push-up"
+  ],
+  "related": [
+   "bench-press",
+   "incline-dumbbell-bench-press"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Lie on a bench set to an incline, with the barbell in the rack above you and the feet flat on the floor. Lift the bar out, lower it under control to the upper chest, and press it back up to straight arms. Return the bar to the rack at the end of the set.",
+  "cues": [
+   "Keep the shoulder blades pulled together on the bench.",
+   "Touch the bar to the upper chest, below the collarbones.",
+   "Press up and slightly back over the shoulders."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "jerk": {
+  "kind": "power",
+  "patterns": [
+   "olympic",
+   "push_vertical"
+  ],
+  "targets": {
+   "primary": [
+    "shoulders",
+    "triceps",
+    "quads"
+   ],
+   "secondary": [
+    "glutes",
+    "core",
+    "upper_back"
+   ]
+  },
+  "fits": [
+   "strength_sets",
+   "conditioning"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    1,
+    5
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 30,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "barbell",
+     "count": 1
+    },
+    {
+     "item": "plates",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "dumbbell-push-jerk",
+   "double-kettlebell-push-jerk"
+  ],
+  "related": [
+   "shoulder-to-overhead",
+   "push-press",
+   "rack-jerk"
+  ],
+  "intensity": 2,
+  "impact": "low",
+  "skill": 3,
+  "description": "Hold a barbell on the front of your shoulders with the feet hip width apart. Dip at the knees, drive the bar up with the legs, and push yourself under it, landing in a split or a quarter squat with the arms locked. Stand up with the bar overhead and the feet together.",
+  "cues": [
+   "Dip straight down with the chest up.",
+   "Drive with the legs before the arms push.",
+   "Land with the arms locked and the weight balanced."
+  ],
+  "confidence": "high",
+  "notes": "Generic jerk: the gym leaves the foot position (split or push) to the athlete."
+ },
+ "jerk-dip": {
+  "kind": "strength",
+  "patterns": [
+   "squat"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "core",
+    "upper_back"
+   ]
+  },
+  "fits": [
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    3,
+    6
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 30,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "barbell",
+     "count": 1
+    },
+    {
+     "item": "plates",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "dumbbell-front-squat",
+   "quarter-front-squat"
+  ],
+  "related": [
+   "jerk",
+   "quarter-front-squat",
+   "push-press"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Hold a heavy barbell on the front of your shoulders with the feet hip width apart. Bend the knees straight down a short way with the trunk upright, pause, and drive back up to standing. The bar does not leave the shoulders.",
+  "cues": [
+   "Keep the dip short, about a quarter squat.",
+   "Keep the trunk upright and the weight on the heels.",
+   "Brace hard before each dip."
+  ],
+  "confidence": "high",
+  "notes": "Written as the front-rack version, so no rack is listed."
+ },
+ "rack-jerk": {
+  "kind": "power",
+  "patterns": [
+   "olympic",
+   "push_vertical"
+  ],
+  "targets": {
+   "primary": [
+    "shoulders",
+    "triceps",
+    "quads"
+   ],
+   "secondary": [
+    "glutes",
+    "core",
+    "upper_back"
+   ]
+  },
+  "fits": [
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    1,
+    5
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 60,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "barbell",
+     "count": 1
+    },
+    {
+     "item": "plates",
+     "count": 1
+    },
+    {
+     "item": "rack",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "dumbbell-push-jerk"
+  ],
+  "related": [
+   "jerk",
+   "push-jerk"
+  ],
+  "intensity": 2,
+  "impact": "low",
+  "skill": 3,
+  "description": "Take a barbell out of a rack onto the front of your shoulders and step back with the feet hip width apart. Dip at the knees, drive the bar up, and push yourself under it with the arms locked. Stand up with the bar overhead, then lower it back to the shoulders and return it to the rack.",
+  "cues": [
+   "Set the rack at shoulder height.",
+   "Dip straight down with the chest up.",
+   "Lock the arms before you stand up."
+  ],
+  "confidence": "medium",
+  "notes": "The gym does not say split or push; written as a generic jerk from the rack. May be the same exercise as jerk, or as split-jerk-from-rack."
+ },
+ "kang-squat": {
+  "kind": "strength",
+  "patterns": [
+   "hinge",
+   "squat"
+  ],
+  "targets": {
+   "primary": [
+    "hamstrings",
+    "glutes",
+    "quads"
+   ],
+   "secondary": [
+    "lower_back",
+    "core"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    5,
+    10
+   ]
+  },
+  "rep_s": 5,
+  "setup_s": 30,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "barbell",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "bodyweight-good-mornings",
+   "dumbbell-good-morning",
+   "goblet-squat"
+  ],
+  "related": [
+   "good-morning",
+   "back-squat"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 2,
+  "description": "Stand with a light barbell across your upper back. Push the hips back into a good morning with a flat back, then bend the knees to sit down into a deep squat. Lift the hips back up into the good morning position, then stand tall.",
+  "cues": [
+   "Keep the back flat through every part.",
+   "Sink the hips straight down from the good morning into the squat.",
+   "Use a light bar and move slowly."
+  ],
+  "confidence": "high",
+  "notes": "Gym used it as a light warm-up drill, so plates and a rack are not listed; the light bar can be lifted onto the back by hand."
+ },
+ "knee-banded-back-squat": {
+  "kind": "strength",
+  "patterns": [
+   "squat"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "outer_thighs",
+    "hamstrings",
+    "core"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    5,
+    10
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 60,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "barbell",
+     "count": 1
+    },
+    {
+     "item": "plates",
+     "count": 1
+    },
+    {
+     "item": "rack",
+     "count": 1
+    },
+    {
+     "item": "mini_band",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "banded-air-squat",
+   "goblet-squat",
+   "dumbbell-front-squat"
+  ],
+  "related": [
+   "back-squat",
+   "banded-air-squat"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Put a small loop band around the legs just above the knees and take a barbell from a rack onto your upper back. Squat down until the hips are below the knees, pressing the knees out against the band. Stand back up, keeping the knees pushed out the whole time.",
+  "cues": [
+   "Push the knees out against the band.",
+   "Keep the chest up and the back flat.",
+   "Drive up through the whole foot."
+  ],
+  "confidence": "medium",
+  "notes": "Gym equipment says band; read as a short loop band above the knees. One gym use, in a warm up."
+ },
+ "kneeling-barbell-bicep-curl": {
+  "kind": "strength",
+  "patterns": [
+   "isolation_upper"
+  ],
+  "targets": {
+   "primary": [
+    "biceps"
+   ],
+   "secondary": [
+    "forearms"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "kneeling",
+  "end_position": "kneeling",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    15
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "barbell",
+     "count": 1
+    },
+    {
+     "item": "plates",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "dumbbell-curl",
+   "kettlebell-curl",
+   "banded-curl"
+  ],
+  "related": [
+   "barbell-curl"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Kneel tall on both knees holding a light barbell in front of the thighs with the palms facing forward. Bend the elbows to curl the bar up to the shoulders while the upper arms stay by your sides. Lower the bar slowly to straight arms.",
+  "cues": [
+   "Keep the elbows pinned to your sides.",
+   "Do not lean back to swing the bar.",
+   "Lower the bar slower than you lift it."
+  ],
+  "confidence": "high",
+  "notes": "Kneeling shortens the range at the bottom; the bar stops on the thighs."
+ },
+ "barbell-landmine-rotation": {
+  "kind": "strength",
+  "patterns": [
+   "rotation"
+  ],
+  "targets": {
+   "primary": [
+    "obliques",
+    "core"
+   ],
+   "secondary": [
+    "shoulders",
+    "glutes"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "alternating",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    6,
+    10
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 30,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "barbell",
+     "count": 1
+    },
+    {
+     "item": "plates",
+     "count": 1
+    },
+    {
+     "item": "landmine",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "weighted-russian-twist",
+   "landmine-russian-twist"
+  ],
+  "related": [
+   "landmine-russian-twist"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Stand facing a landmine and hold the end of the bar with both hands at chest height, arms straight. Turn the trunk and pivot the feet to swing the bar end down to one hip in an arc, then bring it back up over the head and down to the other hip. Keep going side to side under control.",
+  "cues": [
+   "Keep the arms long and move from the trunk and hips.",
+   "Pivot the back foot as you turn.",
+   "Control the bar on the way down."
+  ],
+  "confidence": "medium",
+  "notes": "Also called a landmine rainbow. Reps are per side."
+ },
+ "landmine-standing-woodchopper-press": {
+  "kind": "strength",
+  "patterns": [
+   "rotation",
+   "push_vertical"
+  ],
+  "targets": {
+   "primary": [
+    "obliques",
+    "shoulders"
+   ],
+   "secondary": [
+    "core",
+    "triceps",
+    "glutes"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    6,
+    10
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 30,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "barbell",
+     "count": 1
+    },
+    {
+     "item": "plates",
+     "count": 1
+    },
+    {
+     "item": "landmine",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "single-arm-kettlebell-push-press",
+   "single-arm-landmine-press",
+   "landmine-russian-twist"
+  ],
+  "related": [
+   "single-arm-landmine-press",
+   "barbell-landmine-rotation"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Stand side-on to a landmine and hold the end of the bar with both hands beside the hip farthest from the anchor. Turn the trunk and pivot the back foot to bring the bar up across the body, then press it up and away over the opposite shoulder. Lower the bar back to the hip along the same path, finish the reps, then change sides.",
+  "cues": [
+   "Start the move from the hips, then press with the arms.",
+   "Pivot the back foot as you turn.",
+   "Brace the trunk so the bar does not pull you around on the way down."
+  ],
+  "confidence": "low",
+  "notes": "One gym use and no description; read as a low-to-high rotational chop that ends in a press. A reader should check the movement."
+ },
+ "muscle-clean": {
+  "kind": "power",
+  "patterns": [
+   "olympic"
+  ],
+  "targets": {
+   "primary": [
+    "traps",
+    "glutes",
+    "hamstrings"
+   ],
+   "secondary": [
+    "upper_back",
+    "shoulders",
+    "quads",
+    "core"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    3,
+    8
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 30,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "barbell",
+     "count": 1
+    },
+    {
+     "item": "plates",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "dumbbell-hang-muscle-clean",
+   "dumbbell-power-clean"
+  ],
+  "related": [
+   "hang-muscle-clean",
+   "muscle-clean-and-press"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Start with a barbell on the floor, gripped just outside the legs, with a flat back. Stand up with the bar, drive the hips through, and keep pulling it close to the body, turning the elbows over to land it on the front of the shoulders. The knees do not bend again for the catch.",
+  "cues": [
+   "Keep the bar close to the body the whole way.",
+   "Turn the elbows over fast.",
+   "Finish tall with straight legs."
+  ],
+  "confidence": "high",
+  "notes": "Gym used it almost only as a light warm-up drill."
+ },
+ "muscle-clean-and-press": {
+  "kind": "power",
+  "patterns": [
+   "olympic",
+   "push_vertical"
+  ],
+  "targets": {
+   "primary": [
+    "shoulders",
+    "traps",
+    "glutes"
+   ],
+   "secondary": [
+    "triceps",
+    "hamstrings",
+    "upper_back",
+    "core"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    3,
+    8
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 30,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "barbell",
+     "count": 1
+    },
+    {
+     "item": "plates",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "dumbbell-hang-clean-and-press"
+  ],
+  "related": [
+   "muscle-clean",
+   "strict-press",
+   "barbell-clean-to-press"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Muscle clean a barbell from the floor or the thighs to the front of the shoulders without dropping into a squat. Then press it straight overhead to locked arms with the legs still. Lower the bar to the shoulders and then back down.",
+  "cues": [
+   "Keep the bar close as it rises.",
+   "Stand still while you press.",
+   "Lock the arms and push the head through at the top."
+  ],
+  "confidence": "medium",
+  "notes": "Gym used it as a light warm-up drill. Merged from: Muscle Clean and Strict Press."
+ },
+ "muscle-snatch": {
+  "kind": "power",
+  "patterns": [
+   "olympic"
+  ],
+  "targets": {
+   "primary": [
+    "shoulders",
+    "traps",
+    "upper_back"
+   ],
+   "secondary": [
+    "glutes",
+    "hamstrings",
+    "triceps",
+    "core"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    3,
+    8
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 30,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "barbell",
+     "count": 1
+    },
+    {
+     "item": "plates",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "dumbbell-muscle-snatch",
+   "dumbbell-snatch"
+  ],
+  "related": [
+   "hang-muscle-snatch"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 2,
+  "description": "Start with a barbell on the floor in a wide snatch grip and a flat back. Stand up with the bar, drive the hips through, pull it high with the elbows up, and turn the arms over to press it to locked arms overhead. The knees do not bend again for the catch.",
+  "cues": [
+   "Keep the bar close to the body.",
+   "Keep the elbows high and outside.",
+   "Finish with the bar over the back of the head."
+  ],
+  "confidence": "high",
+  "notes": "Gym used it only as a light warm-up drill. Skill 2 because the wide-grip overhead finish needs good shoulder range."
+ },
+ "overhead-hold": {
+  "kind": "strength",
+  "patterns": [
+   "carry",
+   "core_brace"
+  ],
+  "targets": {
+   "primary": [
+    "shoulders",
+    "core"
+   ],
+   "secondary": [
+    "triceps",
+    "traps",
+    "upper_back"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "hold"
+  ],
+  "default_mode": "hold",
+  "typical": {
+   "hold_s": [
+    15,
+    40
+   ]
+  },
+  "rep_s": null,
+  "setup_s": 30,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "barbell",
+     "count": 1
+    },
+    {
+     "item": "plates",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "double-dumbbell-overhead-hold",
+   "double-kettlebell-overhead-hold"
+  ],
+  "related": [
+   "double-dumbbell-overhead-hold"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 2,
+  "description": "Lift a barbell overhead and hold it on locked arms, with the bar over the middle of the feet. Stand tall and stay still for the set time, then lower the bar with control.",
+  "cues": [
+   "Lock the elbows and push up into the bar.",
+   "Keep the ribs down and the trunk braced.",
+   "Keep the bar over the middle of the foot."
+  ],
+  "confidence": "high",
+  "notes": "Skill 2 because a locked overhead position needs shoulder range many adults lack."
+ }
+}

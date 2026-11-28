@@ -1,0 +1,19 @@
+{
+  "id": "seated-spinal-twist",
+  "name": "Seated Spinal Twist",
+  "kind": "mobility",
+  "position": "seated",
+  "end_position": "seated",
+  "targets": ["spine", "obliques", "glutes", "lower_back"],
+  "unilateral": false,
+  "description": "Sit with the legs straight. Bend one knee and plant that foot on the far side of the straight leg, wrap the opposite arm around the bent knee and put the other hand on the mat behind you. Turn the chest and head toward the bent knee, then unwind, straighten the leg and twist to the other side.",
+  "cues": ["Sit up tall before you turn.", "Use the arm on the knee to turn a little further.", "Breathe in to lengthen, breathe out to turn."],
+  "mode": "flow",
+  "rep_s": 7.8,
+  "equipment": [],
+  "videos": ["52b37c16d4c8409a9ab01a0e8c959dff"],
+  "animation": {"status": "approximate", "motion": "own", "limits": "The spine is one straight segment, so the twist is shown as the chest and head turning on the hips; the real spine also rotates along its length."},
+  "same_as": {"library_id": "seated-spinal-twist", "mobility_id": null},
+  "confidence": "medium",
+  "notes": "Filmed from a front angle. The coach changes sides about every 4 s for a minute, with a short pause in each twist, so this is a flowing alternating twist rather than a long hold. The library seated-spinal-twist is a held stretch without a motion file, so this card has its own motion."
+}

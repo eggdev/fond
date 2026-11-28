@@ -1,0 +1,793 @@
+{
+  "video_id": "_7MP6Q8C_NM",
+  "title": "Pilates For Beginners ♥ Tone Your Body & Core | Peru",
+  "url": "https://www.youtube.com/watch?v=_7MP6Q8C_NM",
+  "duration_s": 1007,
+  "workout_start_s": 77,
+  "workout_end_s": 972,
+  "style": "pilates",
+  "focus": [
+    "core",
+    "glutes",
+    "obliques"
+  ],
+  "equipment": [],
+  "notes": "Beginner level. The instructor offers easier versions of most moves, such as planks on the knees or feet on the floor during the Hundred. Short promotion for the channel's programs from 0:48 to 1:00.",
+  "segments": [
+    {
+      "n": 1,
+      "start_s": 77,
+      "end_s": 96,
+      "phase": "warmup",
+      "name": "Neck Rolls",
+      "exercise_id": "neck-rolls",
+      "kind": "mobility",
+      "mode": "reps",
+      "position": "seated",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "neck"
+      ],
+      "description": "Sit with the knees bent and the hands behind the knees. Roll the head in a big slow circle one way, then the other way.",
+      "cues": [
+        "Let go of tension in the neck"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 2,
+      "start_s": 96,
+      "end_s": 121,
+      "phase": "warmup",
+      "name": "Seated Cat-Cow",
+      "exercise_id": "seated-cat-cow",
+      "kind": "mobility",
+      "mode": "reps",
+      "position": "seated",
+      "side": "both",
+      "reps": null,
+      "variation": "hands behind the knees",
+      "targets": [
+        "spine"
+      ],
+      "description": "Sitting with the hands holding behind the knees, inhale, arch the back and look up. Exhale, straighten the elbows and round the spine.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 3,
+      "start_s": 121,
+      "end_s": 160,
+      "phase": "warmup",
+      "name": "Seated C-Curve Arm Lift",
+      "exercise_id": "half-roll-back-arm-chops",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "seated",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "core",
+        "shoulders"
+      ],
+      "description": "Sit with the spine slightly rounded and the arms reaching forward. Lift the arms with the palms down, then turn the palms up and press the arms down.",
+      "cues": [
+        "Inhale as you lift, exhale as you press",
+        "Keep the spine slightly rounded to engage the abdominals",
+        "Drop the shoulders away from the ears"
+      ],
+      "confidence": "medium",
+      "variation": "small C-curve, the palms turn up to press the arms down"
+    },
+    {
+      "n": 4,
+      "start_s": 160,
+      "end_s": 185,
+      "phase": "warmup",
+      "name": "Windshield Wiper Knees",
+      "exercise_id": "supine-spinal-twist",
+      "kind": "mobility",
+      "mode": "reps",
+      "position": "supine",
+      "side": "alternating",
+      "reps": null,
+      "targets": [
+        "spine",
+        "lower_back",
+        "hips"
+      ],
+      "description": "Roll down onto the back with the arms overhead and the knees bent. Let both knees fall to one side, then to the other.",
+      "cues": [],
+      "confidence": "high",
+      "variation": "feet on the mat, knees sway side to side"
+    },
+    {
+      "n": 5,
+      "start_s": 185,
+      "end_s": 199,
+      "phase": "warmup",
+      "name": "Rib Cage Breathing",
+      "exercise_id": "rib-cage-breathing",
+      "kind": "breath",
+      "mode": "hold",
+      "position": "supine",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "core"
+      ],
+      "description": "Lie on the back with the hands on the rib cage. Inhale to expand the ribs, then exhale, draw the ribs together and press the lower back into the mat.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 6,
+      "start_s": 199,
+      "end_s": 238,
+      "phase": "main",
+      "name": "Supine Toe Tap",
+      "exercise_id": "supine-toe-tap",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "alternating",
+      "reps": null,
+      "targets": [
+        "core"
+      ],
+      "description": "Lie on the back with the knees bent to 90 degrees over the hips and the arms down. Inhale and lower one foot to tap the toe on the mat, exhale to bring it back, then switch legs.",
+      "cues": [
+        "Keep the lower back pressed into the mat"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 7,
+      "start_s": 238,
+      "end_s": 284,
+      "phase": "main",
+      "name": "Single Leg Stretch",
+      "exercise_id": "single-leg-stretch",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "alternating",
+      "reps": null,
+      "variation": "hands behind the head",
+      "targets": [
+        "core"
+      ],
+      "description": "With the hands behind the head, curl the head and shoulders up into a crunch. Inhale and extend one leg away, exhale and bring it back in, then switch legs.",
+      "cues": [
+        "Keep the lower back pressed into the mat"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 8,
+      "start_s": 284,
+      "end_s": 357,
+      "phase": "main",
+      "name": "Hundred",
+      "exercise_id": "hundred",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "both",
+      "reps": 100,
+      "targets": [
+        "core",
+        "shoulders"
+      ],
+      "description": "Curl the head and shoulders up with the arms straight by the sides just off the mat and the legs in tabletop. Pump the arms up and down in small beats, inhaling for five and exhaling for five.",
+      "cues": [
+        "Place the feet on the floor to make it easier",
+        "Keep the arms strong",
+        "Draw the navel into the spine"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 9,
+      "start_s": 365,
+      "end_s": 375,
+      "phase": "main",
+      "name": "Bridge Pose",
+      "exercise_id": "glute-bridge",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "supine",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "glutes",
+        "hamstrings"
+      ],
+      "description": "Lie on the back with the knees bent and the feet grounded. Lift the hips and hold.",
+      "cues": [
+        "Squeeze the glutes",
+        "Breathe deeply"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 10,
+      "start_s": 375,
+      "end_s": 404,
+      "phase": "main",
+      "name": "Single-Leg Bridge",
+      "exercise_id": "single-leg-glute-bridge",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "alternating",
+      "reps": null,
+      "targets": [
+        "hamstrings",
+        "glutes"
+      ],
+      "description": "Holding the bridge, lift one foot off the mat, put it down, then lift the other foot.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 11,
+      "start_s": 404,
+      "end_s": 423,
+      "phase": "main",
+      "name": "Single-Leg Bridge",
+      "exercise_id": "single-leg-glute-bridge",
+      "kind": "strength",
+      "mode": "pulse",
+      "position": "supine",
+      "side": "side_a",
+      "reps": 8,
+      "variation": "lifted leg pulsing up",
+      "targets": [
+        "glutes",
+        "hamstrings"
+      ],
+      "description": "Holding the bridge, lift one leg toward the sky and pulse it higher in small movements.",
+      "cues": [
+        "Lift the leg as high as you can"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 12,
+      "start_s": 423,
+      "end_s": 440,
+      "phase": "main",
+      "name": "Single-Leg Bridge",
+      "exercise_id": "single-leg-glute-bridge",
+      "kind": "strength",
+      "mode": "pulse",
+      "position": "supine",
+      "side": "side_b",
+      "reps": 8,
+      "variation": "lifted leg pulsing up",
+      "targets": [
+        "glutes",
+        "hamstrings"
+      ],
+      "description": "Holding the bridge, lift the other leg toward the sky and pulse it higher in small movements.",
+      "cues": [
+        "Lift the leg as high as you can"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 13,
+      "start_s": 440,
+      "end_s": 451,
+      "phase": "main",
+      "name": "Bridge Pose",
+      "exercise_id": "glute-bridge",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "supine",
+      "side": "both",
+      "reps": null,
+      "variation": "arms overhead",
+      "targets": [
+        "glutes",
+        "hamstrings"
+      ],
+      "description": "With both feet down, reach the arms overhead and lift the hips as high as you can. Hold.",
+      "cues": [
+        "Squeeze the glutes together"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 14,
+      "start_s": 451,
+      "end_s": 465,
+      "phase": "main",
+      "name": "Knees-to-Chest Pose",
+      "exercise_id": "knees-to-chest-pose",
+      "kind": "rest",
+      "mode": "hold",
+      "position": "supine",
+      "side": "both",
+      "reps": null,
+      "variation": "rocking side to side",
+      "targets": [
+        "lower_back"
+      ],
+      "description": "Hug the knees into the chest and gently rock from side to side to massage the lower back.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 15,
+      "start_s": 469,
+      "end_s": 503,
+      "phase": "main",
+      "name": "Alternating Knee-to-Elbow Crunch",
+      "exercise_id": "bicycle-crunch",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "alternating",
+      "reps": null,
+      "targets": [
+        "obliques",
+        "core"
+      ],
+      "description": "Lie on the back with the legs extended and the hands behind the head. Lift and bend one knee while curling up to touch the opposite elbow to it, then lower down and switch sides.",
+      "cues": [
+        "Move with control",
+        "Try to make real contact between elbow and knee"
+      ],
+      "confidence": "high",
+      "variation": "lowering down between sides"
+    },
+    {
+      "n": 16,
+      "start_s": 503,
+      "end_s": 530,
+      "phase": "main",
+      "name": "Criss-Cross Hold",
+      "exercise_id": "single-knee-oblique-twist",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "supine",
+      "side": "side_a",
+      "reps": null,
+      "variation": "straight leg lifted for more challenge",
+      "targets": [
+        "obliques",
+        "core"
+      ],
+      "description": "Curl up and touch one elbow to the opposite bent knee. Open the other elbow wide and hold, lifting the straight leg off the mat if you want more challenge.",
+      "cues": [
+        "Breathe and keep the obliques engaged"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 17,
+      "start_s": 530,
+      "end_s": 550,
+      "phase": "main",
+      "name": "Criss-Cross Hold",
+      "exercise_id": "single-knee-oblique-twist",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "supine",
+      "side": "side_b",
+      "reps": null,
+      "variation": "straight leg lifted for more challenge",
+      "targets": [
+        "obliques",
+        "core"
+      ],
+      "description": "Switch legs and touch the other elbow to the opposite bent knee. Hold, lifting the straight leg off the mat if you want more challenge.",
+      "cues": [
+        "Pull the navel into the spine",
+        "Keep the elbow and knee connected"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 18,
+      "start_s": 554,
+      "end_s": 577,
+      "phase": "main",
+      "name": "Supine Hamstring Stretch",
+      "exercise_id": "supine-hamstring-stretch",
+      "kind": "stretch",
+      "mode": "hold",
+      "position": "supine",
+      "side": "side_a",
+      "reps": null,
+      "variation": "head curled toward the knee",
+      "targets": [
+        "hamstrings"
+      ],
+      "description": "Lying on the back, raise both straight legs with the toes pointed. Draw one straight leg toward the chest while the other lowers, and curl the forehead toward the top knee.",
+      "cues": [
+        "Reach the forehead toward the knee"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 19,
+      "start_s": 577,
+      "end_s": 592,
+      "phase": "main",
+      "name": "Supine Hamstring Stretch",
+      "exercise_id": "supine-hamstring-stretch",
+      "kind": "stretch",
+      "mode": "hold",
+      "position": "supine",
+      "side": "side_b",
+      "reps": null,
+      "variation": "head curled toward the knee",
+      "targets": [
+        "hamstrings"
+      ],
+      "description": "Switch legs: draw the other straight leg toward the chest while the first lowers, and curl the forehead toward the top knee.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 20,
+      "start_s": 592,
+      "end_s": 639,
+      "phase": "main",
+      "name": "Scissors",
+      "exercise_id": "scissors",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "alternating",
+      "reps": null,
+      "variation": "double pulse on each leg",
+      "targets": [
+        "core",
+        "hamstrings"
+      ],
+      "description": "With the head and shoulders curled up and both legs straight, hold behind one raised leg and pulse it toward you twice, then switch legs in a scissor motion.",
+      "cues": [
+        "Open the legs as wide as you can"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 21,
+      "start_s": 641,
+      "end_s": 660,
+      "phase": "main",
+      "name": "Rolling Like a Ball",
+      "exercise_id": "rolling-like-a-ball",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "seated",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "core",
+        "spine"
+      ],
+      "description": "Sit with the hands behind the knees and the spine rounded. Roll back onto the shoulders, then use the core to roll back up to balance.",
+      "cues": [
+        "Keep the spine round"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 22,
+      "start_s": 660,
+      "end_s": 674,
+      "phase": "main",
+      "name": "Boat Pose",
+      "exercise_id": "boat-pose",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "seated",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "core"
+      ],
+      "description": "Balance on the sit bones with the feet lifted and hold.",
+      "cues": [
+        "Put the feet on the ground to make it easier"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 23,
+      "start_s": 675,
+      "end_s": 712,
+      "phase": "main",
+      "name": "High Plank",
+      "exercise_id": "high-plank",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "plank",
+      "side": "both",
+      "reps": null,
+      "variation": "optional on the knees",
+      "targets": [
+        "core",
+        "shoulders"
+      ],
+      "description": "Cross the ankles, turn over and come into a straight-arm plank with the shoulders above the wrists. Stay on the knees to make it easier.",
+      "cues": [
+        "Keep the back flat as if a ruler lay on it",
+        "Pull the navel into the spine"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 24,
+      "start_s": 712,
+      "end_s": 747,
+      "phase": "main",
+      "name": "Kneeling Side Plank Leg Lift",
+      "exercise_id": "kneeling-side-plank-leg-lift",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "side_plank",
+      "side": "side_a",
+      "reps": null,
+      "targets": [
+        "glutes",
+        "outer_thighs",
+        "obliques"
+      ],
+      "description": "From the knees, turn into a side plank on one hand and the bottom knee with the top leg straight. Lift the straight leg up and lower it.",
+      "cues": [
+        "Point the bottom knee forward"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 25,
+      "start_s": 747,
+      "end_s": 755,
+      "phase": "main",
+      "name": "Kneeling Side Plank Leg Lift",
+      "exercise_id": "kneeling-side-plank-leg-lift",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "side_plank",
+      "side": "side_a",
+      "reps": null,
+      "targets": [
+        "glutes",
+        "outer_thighs",
+        "obliques"
+      ],
+      "description": "In the kneeling side plank, hold the straight top leg lifted.",
+      "cues": [
+        "Navel to the spine"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 26,
+      "start_s": 755,
+      "end_s": 766,
+      "phase": "main",
+      "name": "Kneeling Side Plank Leg Lift",
+      "exercise_id": "kneeling-side-plank-leg-lift",
+      "kind": "strength",
+      "mode": "pulse",
+      "position": "side_plank",
+      "side": "side_a",
+      "reps": 10,
+      "variation": "foot flexed",
+      "targets": [
+        "glutes",
+        "outer_thighs"
+      ],
+      "description": "In the kneeling side plank, flex the top foot and pulse the lifted leg up in small movements.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 27,
+      "start_s": 773,
+      "end_s": 790,
+      "phase": "main",
+      "name": "High Plank",
+      "exercise_id": "high-plank",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "plank",
+      "side": "both",
+      "reps": null,
+      "variation": "optional on the knees",
+      "targets": [
+        "core",
+        "shoulders"
+      ],
+      "description": "Hold a straight-arm plank for about ten seconds, on the knees or the toes.",
+      "cues": [
+        "Draw the navel toward the spine"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 28,
+      "start_s": 790,
+      "end_s": 820,
+      "phase": "main",
+      "name": "Kneeling Side Plank Leg Lift",
+      "exercise_id": "kneeling-side-plank-leg-lift",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "side_plank",
+      "side": "side_b",
+      "reps": 8,
+      "targets": [
+        "glutes",
+        "outer_thighs",
+        "obliques"
+      ],
+      "description": "Turn into a kneeling side plank on the other side with the top arm reaching up. Lift the straight top leg up and lower it.",
+      "cues": [
+        "Keep the hips square"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 29,
+      "start_s": 820,
+      "end_s": 828,
+      "phase": "main",
+      "name": "Kneeling Side Plank Leg Lift",
+      "exercise_id": "kneeling-side-plank-leg-lift",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "side_plank",
+      "side": "side_b",
+      "reps": null,
+      "targets": [
+        "glutes",
+        "outer_thighs",
+        "obliques"
+      ],
+      "description": "In the kneeling side plank, hold the straight top leg lifted.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 30,
+      "start_s": 828,
+      "end_s": 838,
+      "phase": "main",
+      "name": "Kneeling Side Plank Leg Lift",
+      "exercise_id": "kneeling-side-plank-leg-lift",
+      "kind": "strength",
+      "mode": "pulse",
+      "position": "side_plank",
+      "side": "side_b",
+      "reps": 8,
+      "variation": "foot flexed",
+      "targets": [
+        "glutes",
+        "outer_thighs"
+      ],
+      "description": "In the kneeling side plank, flex the top foot and pulse the lifted leg up in small movements.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 31,
+      "start_s": 843,
+      "end_s": 874,
+      "phase": "main",
+      "name": "Forearm Plank Knee Tap",
+      "exercise_id": "forearm-plank-knee-tap",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "plank",
+      "side": "alternating",
+      "reps": null,
+      "targets": [
+        "core",
+        "shoulders"
+      ],
+      "description": "Come into a forearm plank. Tap one knee lightly to the mat, extend back to plank, then tap the other knee.",
+      "cues": [
+        "Keep the knees centered",
+        "Shoulders over the elbows"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 32,
+      "start_s": 874,
+      "end_s": 889,
+      "phase": "main",
+      "name": "Forearm Plank",
+      "exercise_id": "forearm-plank",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "plank",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "core",
+        "shoulders"
+      ],
+      "description": "Hold a straight-body plank on the forearms, dropping to the knees if tired.",
+      "cues": [
+        "Pull the navel to the spine"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 33,
+      "start_s": 889,
+      "end_s": 901,
+      "phase": "cooldown",
+      "name": "Baby Cobra",
+      "exercise_id": "cobra-pose",
+      "kind": "stretch",
+      "mode": "hold",
+      "position": "prone",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "core",
+        "spine"
+      ],
+      "description": "Lie on the front with the hands under the shoulders and gently lift the chest a little way off the mat.",
+      "cues": [
+        "Breathe in through the nose"
+      ],
+      "confidence": "high",
+      "variation": "small lift with little weight in the hands (Baby Cobra)"
+    },
+    {
+      "n": 34,
+      "start_s": 901,
+      "end_s": 951,
+      "phase": "cooldown",
+      "name": "Child's Pose",
+      "exercise_id": "childs-pose",
+      "kind": "rest",
+      "mode": "hold",
+      "position": "kneeling",
+      "side": "both",
+      "reps": null,
+      "variation": "arms extended forward",
+      "targets": [
+        "spine",
+        "shoulders"
+      ],
+      "description": "Push back onto the knees, round the spine and sit the hips toward the heels with the forehead down and the arms reaching to the top of the mat.",
+      "cues": [
+        "Exhale slowly through the nose"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 35,
+      "start_s": 951,
+      "end_s": 972,
+      "phase": "cooldown",
+      "name": "Seated Breath with Arm Raises",
+      "exercise_id": "seated-overhead-reach",
+      "kind": "breath",
+      "mode": "reps",
+      "position": "seated",
+      "side": "both",
+      "reps": 3,
+      "targets": [
+        "shoulders",
+        "spine"
+      ],
+      "description": "Sit up, inhale and reach both arms up to the sky, then exhale and lower them.",
+      "cues": [],
+      "confidence": "high"
+    }
+  ]
+}

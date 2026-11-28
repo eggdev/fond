@@ -1,0 +1,499 @@
+{
+  "video_id": "oBEquqAe8Js",
+  "title": "14 Day Leg & Inner Thigh Challenge ♥ This Workout's Results Do Jane Fonda Proud",
+  "url": "https://www.youtube.com/watch?v=oBEquqAe8Js",
+  "duration_s": 757,
+  "workout_start_s": 92,
+  "workout_end_s": 726,
+  "style": "pilates",
+  "focus": [
+    "outer_thighs",
+    "inner_thighs",
+    "glutes"
+  ],
+  "equipment": [],
+  "notes": "One leg series, done first with the left leg and then with the right: kneeling side kicks, a side stretch, then side-lying inner thigh lifts, kicks and toe taps. The narration names the left and right leg only for the kneeling kicks. For the side-lying moves, side_a is the first side, inferred as lying on the right side with the left leg on top. The intro contains an ad from 0:59 to 1:14.",
+  "segments": [
+    {
+      "n": 1,
+      "start_s": 92,
+      "end_s": 156,
+      "phase": "main",
+      "name": "Kneeling Side Leg Kick",
+      "exercise_id": "kneeling-side-leg-kick",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "kneeling",
+      "side": "left",
+      "reps": null,
+      "targets": [
+        "outer_thighs",
+        "glutes",
+        "core"
+      ],
+      "description": "Kneel upright and extend one leg straight out to the side with the arms out wide. Lower the opposite hand to the floor as you kick the straight leg up high, then return to upright kneeling.",
+      "cues": [
+        "Tuck the tailbone and draw the navel to the spine",
+        "Point the toes on the kick",
+        "Keep the abdominals strong"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 2,
+      "start_s": 156,
+      "end_s": 165,
+      "phase": "main",
+      "name": "Kneeling Side Plank Leg Lift",
+      "exercise_id": "kneeling-side-plank-leg-lift",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "kneeling",
+      "side": "left",
+      "reps": null,
+      "targets": [
+        "outer_thighs",
+        "glutes",
+        "core"
+      ],
+      "description": "With one hand on the floor, hold the straight leg lifted at hip height with the foot flexed.",
+      "cues": [
+        "Do not let the leg drop"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 3,
+      "start_s": 165,
+      "end_s": 186,
+      "phase": "main",
+      "name": "Kneeling Side Plank Leg Lift",
+      "exercise_id": "kneeling-side-plank-leg-lift",
+      "kind": "strength",
+      "mode": "pulse",
+      "position": "kneeling",
+      "side": "left",
+      "reps": 20,
+      "targets": [
+        "outer_thighs",
+        "glutes"
+      ],
+      "description": "With the top hand on the waist and the bottom hand on the floor, pulse the lifted straight leg up in small movements.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 4,
+      "start_s": 186,
+      "end_s": 198,
+      "phase": "main",
+      "name": "Kneeling Side Stretch",
+      "exercise_id": "kneeling-side-stretch",
+      "kind": "stretch",
+      "mode": "hold",
+      "position": "kneeling",
+      "side": "left",
+      "reps": null,
+      "targets": [
+        "obliques",
+        "shoulders"
+      ],
+      "description": "Point the toes and lower the leg to the floor, still extended to the side. Reach the top arm long toward the front of the mat to stretch the side body.",
+      "cues": [],
+      "confidence": "medium"
+    },
+    {
+      "n": 5,
+      "start_s": 198,
+      "end_s": 235,
+      "phase": "main",
+      "name": "Side-Lying Inner Thigh Lift",
+      "exercise_id": "side-lying-inner-thigh-lift",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "side_lying",
+      "side": "side_a",
+      "reps": null,
+      "targets": [
+        "inner_thighs",
+        "core"
+      ],
+      "description": "Lie on the side propped on the elbow. Bend the top knee and place that foot on the floor in front of you, holding the ankle. Lift the straight bottom leg up and lower it.",
+      "cues": [
+        "Keep the body straight",
+        "The height does not matter, the muscle work does"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 6,
+      "start_s": 235,
+      "end_s": 240,
+      "phase": "main",
+      "name": "Side-Lying Inner Thigh Lift",
+      "exercise_id": "side-lying-inner-thigh-lift",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "side_lying",
+      "side": "side_a",
+      "reps": null,
+      "targets": [
+        "inner_thighs"
+      ],
+      "description": "Hold the straight bottom leg lifted off the floor.",
+      "cues": [
+        "Do not drop the leg"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 7,
+      "start_s": 240,
+      "end_s": 262,
+      "phase": "main",
+      "name": "Side-Lying Inner Thigh Lift",
+      "exercise_id": "side-lying-inner-thigh-lift",
+      "kind": "strength",
+      "mode": "pulse",
+      "position": "side_lying",
+      "side": "side_a",
+      "reps": 20,
+      "targets": [
+        "inner_thighs"
+      ],
+      "description": "Pulse the lifted bottom leg up in small movements.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 8,
+      "start_s": 262,
+      "end_s": 298,
+      "phase": "main",
+      "name": "Side-Lying Leg Kick",
+      "exercise_id": "side-lying-leg-lift",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "side_lying",
+      "side": "side_a",
+      "reps": null,
+      "targets": [
+        "outer_thighs",
+        "glutes"
+      ],
+      "description": "Lying on the side, extend the top leg straight and pointed. Kick it up as high as you can, then lower it slowly with control.",
+      "cues": [
+        "Keep the leg straight and the toes pointed",
+        "Keep the shoulders facing forward"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 9,
+      "start_s": 298,
+      "end_s": 342,
+      "phase": "main",
+      "name": "Side-Lying Kick and Tap",
+      "exercise_id": "side-lying-scissor-snip",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "side_lying",
+      "side": "side_a",
+      "reps": null,
+      "targets": [
+        "outer_thighs",
+        "inner_thighs",
+        "core"
+      ],
+      "description": "Lie down fully with the head on the hand. Kick the top leg up, stop it partway down, then lift the bottom leg to tap the two feet together.",
+      "cues": [
+        "Keep the core strong"
+      ],
+      "confidence": "high",
+      "variation": "top leg kicks up first on each rep"
+    },
+    {
+      "n": 10,
+      "start_s": 342,
+      "end_s": 385,
+      "phase": "main",
+      "name": "Side-Lying Front Toe Tap",
+      "exercise_id": "side-lying-front-toe-tap",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "side_lying",
+      "side": "side_a",
+      "reps": null,
+      "targets": [
+        "glutes",
+        "outer_thighs"
+      ],
+      "description": "Bend the bottom knee and bring the straight top leg forward in front of the body, with the top arm reaching up. Tap the top toes to the floor, then lift the leg back up.",
+      "cues": [
+        "Tap the floor gently",
+        "Keep the core strong"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 11,
+      "start_s": 393,
+      "end_s": 443,
+      "phase": "main",
+      "name": "Kneeling Side Leg Kick",
+      "exercise_id": "kneeling-side-leg-kick",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "kneeling",
+      "side": "right",
+      "reps": null,
+      "targets": [
+        "outer_thighs",
+        "glutes",
+        "core"
+      ],
+      "description": "Kneel upright and extend the other leg straight out to the side with the arms out wide. Lower the opposite hand to the floor as you kick the straight leg up high, then return to upright kneeling.",
+      "cues": [
+        "Keep the hips and shoulders square to the front",
+        "Keep the shoulders down",
+        "Kick from the outer thigh"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 12,
+      "start_s": 443,
+      "end_s": 453,
+      "phase": "main",
+      "name": "Kneeling Side Plank Leg Lift",
+      "exercise_id": "kneeling-side-plank-leg-lift",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "kneeling",
+      "side": "right",
+      "reps": null,
+      "targets": [
+        "outer_thighs",
+        "glutes",
+        "core"
+      ],
+      "description": "With one hand on the floor, hold the straight leg lifted at hip height, with the foot flexed if you wish.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 13,
+      "start_s": 453,
+      "end_s": 478,
+      "phase": "main",
+      "name": "Kneeling Side Plank Leg Lift",
+      "exercise_id": "kneeling-side-plank-leg-lift",
+      "kind": "strength",
+      "mode": "pulse",
+      "position": "kneeling",
+      "side": "right",
+      "reps": 20,
+      "targets": [
+        "outer_thighs",
+        "glutes"
+      ],
+      "description": "With the top hand on the hip and the bottom hand on the floor, pulse the lifted straight leg up in small movements.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 14,
+      "start_s": 478,
+      "end_s": 491,
+      "phase": "main",
+      "name": "Kneeling Side Stretch",
+      "exercise_id": "kneeling-side-stretch",
+      "kind": "stretch",
+      "mode": "hold",
+      "position": "kneeling",
+      "side": "right",
+      "reps": null,
+      "targets": [
+        "obliques",
+        "shoulders"
+      ],
+      "description": "Point the toes and lower the leg to the floor, still extended to the side. Reach the top arm long toward the front of the mat to stretch the side body.",
+      "cues": [],
+      "confidence": "medium"
+    },
+    {
+      "n": 15,
+      "start_s": 491,
+      "end_s": 541,
+      "phase": "main",
+      "name": "Side-Lying Inner Thigh Lift",
+      "exercise_id": "side-lying-inner-thigh-lift",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "side_lying",
+      "side": "side_b",
+      "reps": null,
+      "targets": [
+        "inner_thighs",
+        "core"
+      ],
+      "description": "Lie on the other side propped on the elbow. Bend the top knee and place that foot on the floor in front of you, holding the ankle. Lift the straight bottom leg up and lower it.",
+      "cues": [
+        "Do not worry about the height of the leg",
+        "Keep the shoulders square"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 16,
+      "start_s": 541,
+      "end_s": 545,
+      "phase": "main",
+      "name": "Side-Lying Inner Thigh Lift",
+      "exercise_id": "side-lying-inner-thigh-lift",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "side_lying",
+      "side": "side_b",
+      "reps": null,
+      "targets": [
+        "inner_thighs"
+      ],
+      "description": "Hold the straight bottom leg lifted off the floor.",
+      "cues": [
+        "Do not drop the leg"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 17,
+      "start_s": 545,
+      "end_s": 563,
+      "phase": "main",
+      "name": "Side-Lying Inner Thigh Lift",
+      "exercise_id": "side-lying-inner-thigh-lift",
+      "kind": "strength",
+      "mode": "pulse",
+      "position": "side_lying",
+      "side": "side_b",
+      "reps": 20,
+      "targets": [
+        "inner_thighs"
+      ],
+      "description": "Pulse the lifted bottom leg up in small movements.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 18,
+      "start_s": 563,
+      "end_s": 573,
+      "phase": "main",
+      "name": "Side-Lying Inner Thigh Lift",
+      "exercise_id": "side-lying-inner-thigh-lift",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "side_lying",
+      "side": "side_b",
+      "reps": null,
+      "targets": [
+        "inner_thighs"
+      ],
+      "description": "Hold the bottom leg lifted, then release it on an exhale.",
+      "cues": [
+        "Do not drop the leg"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 19,
+      "start_s": 573,
+      "end_s": 609,
+      "phase": "main",
+      "name": "Side-Lying Leg Kick",
+      "exercise_id": "side-lying-leg-lift",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "side_lying",
+      "side": "side_b",
+      "reps": null,
+      "targets": [
+        "outer_thighs",
+        "glutes"
+      ],
+      "description": "Lying on the side, extend the top leg straight. Kick it up strongly, then lower it slowly with control.",
+      "cues": [
+        "Lie right on the hip bone",
+        "Control the leg on the way down instead of dropping it"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 20,
+      "start_s": 609,
+      "end_s": 659,
+      "phase": "main",
+      "name": "Side-Lying Kick and Tap",
+      "exercise_id": "side-lying-scissor-snip",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "side_lying",
+      "side": "side_b",
+      "reps": null,
+      "targets": [
+        "outer_thighs",
+        "inner_thighs",
+        "core"
+      ],
+      "description": "Lie down fully with the head on the hand. Kick the top leg up, stop it partway down, then lift the bottom leg to tap the heels and toes together.",
+      "cues": [
+        "Use the inner thighs to tap",
+        "Keep breathing and engage the core"
+      ],
+      "confidence": "high",
+      "variation": "top leg kicks up first on each rep"
+    },
+    {
+      "n": 21,
+      "start_s": 659,
+      "end_s": 698,
+      "phase": "main",
+      "name": "Side-Lying Front Toe Tap",
+      "exercise_id": "side-lying-front-toe-tap",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "side_lying",
+      "side": "side_b",
+      "reps": null,
+      "targets": [
+        "glutes",
+        "outer_thighs"
+      ],
+      "description": "Bend the bottom knee and bring the straight top leg forward in front of the body, with the top arm reaching up. Tap the top toes to the floor, then lift the leg back up.",
+      "cues": [
+        "Do not hold your breath"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 22,
+      "start_s": 705,
+      "end_s": 726,
+      "phase": "cooldown",
+      "name": "Kneeling Overhead Reach",
+      "exercise_id": "kneeling-overhead-reach",
+      "kind": "breath",
+      "mode": "reps",
+      "position": "kneeling",
+      "side": "both",
+      "reps": 2,
+      "targets": [
+        "spine",
+        "shoulders"
+      ],
+      "description": "Come up to kneeling. Inhale and reach both arms up for a big stretch, then exhale and lower them. On the second breath, bring the hands to the heart.",
+      "cues": [],
+      "confidence": "high"
+    }
+  ]
+}

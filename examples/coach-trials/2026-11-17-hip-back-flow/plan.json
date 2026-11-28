@@ -1,0 +1,50 @@
+{
+ "title": "Easy hip and back flow, 30 minutes",
+ "request": {"minutes": 30, "focus": ["hips", "lower_back"], "style": "one continuous flow, hips and back, easy, no equipment",
+             "notes": "Defaults used: impact at most low, skill at most 2. No equipment in any block. Easy: every flow item is intensity 1. The flow goes standing, deep squat, Downward Dog, kneeling, all fours, prone, supine, seated. Main exercises differ from the last session."},
+ "blocks": [
+  {"kind": "warm_up", "title": "Warm up", "rounds": 2,
+   "items": [
+    {"exercise_id": "upward-salute", "mode": "reps", "reps": 4},
+    {"exercise_id": "alt-gate-openers", "mode": "reps", "reps": 6},
+    {"exercise_id": "leg-swings", "mode": "reps", "reps": 10},
+    {"exercise_id": "bodyweight-good-mornings", "mode": "reps", "reps": 10},
+    {"exercise_id": "squat", "mode": "reps", "reps": 10}
+   ]},
+  {"kind": "flow", "title": "Hip and back flow",
+   "items": [
+    {"exercise_id": "half-sun-salutation", "mode": "work_time", "work_s": 40},
+    {"exercise_id": "warrior-ii", "mode": "hold", "hold_s": 30},
+    {"exercise_id": "cossack-low-shifts", "mode": "work_time", "work_s": 60},
+    {"exercise_id": "garland-pose", "mode": "hold", "hold_s": 50},
+    {"exercise_id": "squat-prayer-stretch", "mode": "reps", "reps": 8},
+    {"exercise_id": "deep-squat-shifts", "mode": "work_time", "work_s": 40},
+    {"exercise_id": "three-legged-dog", "mode": "hold", "hold_s": 20},
+    {"exercise_id": "worlds-greatest-stretch-with-rotation", "mode": "work_time", "work_s": 60},
+    {"exercise_id": "downward-dog-to-forward-lunge", "mode": "reps", "reps": 4},
+    {"exercise_id": "lizard-pose", "mode": "hold", "hold_s": 40},
+    {"exercise_id": "cat-cow", "mode": "work_time", "work_s": 60},
+    {"exercise_id": "table-top-forward-hip-rotation", "mode": "reps", "reps": 6},
+    {"exercise_id": "bird-dog", "mode": "reps", "reps": 6},
+    {"exercise_id": "childs-pose-to-cobra", "mode": "work_time", "work_s": 60},
+    {"exercise_id": "sphinx-pose", "mode": "hold", "hold_s": 45},
+    {"exercise_id": "superman-gym", "mode": "reps", "reps": 10},
+    {"exercise_id": "cobra-pose", "mode": "hold", "hold_s": 20},
+    {"exercise_id": "glute-bridge", "mode": "reps", "reps": 12},
+    {"exercise_id": "single-leg-circle", "mode": "reps", "reps": 5},
+    {"exercise_id": "windshield-wipers", "mode": "reps", "reps": 6},
+    {"exercise_id": "single-knee-to-chest", "mode": "hold", "hold_s": 30},
+    {"exercise_id": "happy-baby", "mode": "hold", "hold_s": 50},
+    {"exercise_id": "90-90-hip-switches", "mode": "work_time", "work_s": 60},
+    {"exercise_id": "seated-spinal-twist", "mode": "hold", "hold_s": 30},
+    {"exercise_id": "bound-angle-pose", "mode": "hold", "hold_s": 60}
+   ]},
+  {"kind": "cool_down", "title": "Cool down",
+   "items": [
+    {"exercise_id": "knees-to-chest-pose", "mode": "hold", "hold_s": 45},
+    {"exercise_id": "supine-spinal-twist", "mode": "hold", "hold_s": 30},
+    {"exercise_id": "reclined-bound-angle-pose", "mode": "hold", "hold_s": 60},
+    {"exercise_id": "corpse-pose", "mode": "hold", "hold_s": 60}
+   ]}
+ ]
+}

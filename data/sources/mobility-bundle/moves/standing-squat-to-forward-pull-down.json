@@ -1,0 +1,38 @@
+{
+  "id": "standing-squat-to-forward-pull-down",
+  "name": "Standing Squat to Forward Pull Down",
+  "kind": "mobility",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+    "hamstrings",
+    "lower_back",
+    "spine",
+    "calves",
+    "hips"
+  ],
+  "unilateral": false,
+  "description": "From standing with the palms together, squat all the way down and take hold of the lower shins. Keep holding as you lift the hips and straighten the legs, drawing the chest in toward the legs. Release, come up to standing and repeat.",
+  "cues": [
+    "Pull the chest gently toward the legs.",
+    "Keep a slight knee bend if the stretch is too strong.",
+    "Move slowly between positions."
+  ],
+  "mode": "reps",
+  "rep_s": 8.8,
+  "equipment": [],
+  "videos": [
+    "85299fdb736a4cba8440dd6fc718720f"
+  ],
+  "animation": {
+    "status": "approximate",
+    "motion": "own",
+    "limits": "The torso is straight; in the clip the back rounds as the chest is pulled in."
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "Filmed from the side, about 8.8 s per rep with about 2 s in the folded pull. The coach stands up fully between reps, so the motion does too."
+}

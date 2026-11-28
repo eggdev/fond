@@ -1,0 +1,37 @@
+{
+  "id": "downward-dog-with-alternating-leg-lift",
+  "name": "Downward Dog with Alternating Leg Lift",
+  "kind": "mobility",
+  "position": "downward_dog",
+  "end_position": "downward_dog",
+  "targets": [
+    "glutes",
+    "hamstrings",
+    "shoulders",
+    "core"
+  ],
+  "unilateral": false,
+  "description": "Hold a downward dog and sweep one straight leg up behind you until it lines up with the back. Lower it, settle both feet, then lift the other leg.",
+  "cues": [
+    "Squeeze the glute of the lifting leg.",
+    "Keep the hips level as the leg rises.",
+    "Set the foot down softly between lifts."
+  ],
+  "mode": "reps",
+  "rep_s": 7.8,
+  "equipment": [],
+  "videos": [
+    "a870271e08584f4fb6f15ad751f5a1d8"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "mobility",
+    "limits": "Between lifts the coach briefly bends the knees; the figure goes straight from leg to leg."
+  },
+  "same_as": {
+    "library_id": "three-legged-dog",
+    "mobility_id": "downward-dog-leg-lifts"
+  },
+  "confidence": "medium",
+  "notes": "Filmed from the side, done for one minute. About 3.9 s per lift, so 7.8 s for both legs. Same lift as downward-dog-leg-lifts."
+}

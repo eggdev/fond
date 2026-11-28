@@ -1,0 +1,35 @@
+{
+  "id": "laying-scapula-retraction-external-rotation",
+  "name": "Lying Scapula Retraction and External Rotation",
+  "kind": "mobility",
+  "position": "prone",
+  "end_position": "prone",
+  "targets": [
+    "shoulders",
+    "upper_back"
+  ],
+  "unilateral": false,
+  "description": "Lie face down with the elbows out at shoulder height, bent to a right angle, and the fists resting on the mat. Draw the shoulder blades back, lift the fists and turn the forearms forward until they point past the head. Turn back and rest the fists down.",
+  "cues": [
+    "Keep the elbows bent at a right angle.",
+    "Squeeze the shoulder blades together first.",
+    "Pause briefly with the fists down."
+  ],
+  "mode": "reps",
+  "rep_s": 4.0,
+  "equipment": [],
+  "videos": [
+    "9a9e0840615e45fb98d17a9dd889deec"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "own",
+    "limits": "The shoulder blade squeeze is not visible; only the forearm turn shows."
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "Filmed from the head end at an angle. About 4 s per rep."
+}

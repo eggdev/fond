@@ -1,0 +1,303 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "mobility_source.schema.json",
+  "title": "Mobility bundle programs",
+  "description": "data/sources/mobility-bundle/programs.json, written by scripts/build_mobility_source.py from the raw Notion copy. Fields whose names end in _source hold the coach's words verbatim and must be reworded before the app shows them. Unknown values are null, never guessed.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["source", "title", "root_page_id", "source_url", "fetched_at", "intro_source", "programs"],
+  "properties": {
+    "source": { "const": "mobility-bundle" },
+    "title": { "type": "string" },
+    "root_page_id": { "$ref": "#/$defs/notion_id" },
+    "source_url": { "type": "string" },
+    "fetched_at": { "type": "string", "description": "UTC time of the newest record in the raw copy." },
+    "intro_source": { "$ref": "#/$defs/lines" },
+    "programs": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/program" } }
+  },
+  "$defs": {
+    "notion_id": { "type": "string", "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$" },
+    "slug": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "lines": { "type": "array", "items": { "type": "string" } },
+    "nullable_int": { "type": ["integer", "null"], "minimum": 0 },
+    "body_parts": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": ["hip flexors", "inner thighs", "posterior chain", "lower back", "lower legs", "lower body", "upper body", "full body", "thoracic spine", "rotator cuff", "hips", "hamstrings", "ankles", "feet", "knees", "shoulders", "spine", "elbows", "wrists", "core", "neck", "glutes", "calves", "pelvis"]
+      }
+    },
+    "program": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title_as_written", "title", "month_label", "month", "body_parts", "notion", "schema", "row_count", "layout", "linked_pages", "days"],
+      "properties": {
+        "id": { "$ref": "#/$defs/slug" },
+        "title_as_written": { "type": "string", "description": "The toggle text on the root page, with emoji." },
+        "title": { "type": "string", "description": "The title without emoji and with plain spaces." },
+        "month_label": { "type": ["string", "null"], "description": "The month in brackets at the end of the title, as written." },
+        "month": { "type": ["integer", "null"], "minimum": 1, "maximum": 12 },
+        "body_parts": { "$ref": "#/$defs/body_parts", "description": "Body areas named in the program title." },
+        "notion": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["toggle_block_id", "database_block_id", "collection_id", "collection_name", "view_ids", "space_id"],
+          "properties": {
+            "toggle_block_id": { "$ref": "#/$defs/notion_id" },
+            "database_block_id": { "$ref": "#/$defs/notion_id" },
+            "collection_id": { "$ref": "#/$defs/notion_id" },
+            "collection_name": { "type": ["string", "null"] },
+            "view_ids": { "type": "array", "items": { "$ref": "#/$defs/notion_id" } },
+            "space_id": { "type": ["string", "null"] }
+          }
+        },
+        "schema": {
+          "type": "object",
+          "description": "The database properties by Notion property key.",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "type"],
+            "properties": { "name": { "type": "string" }, "type": { "type": "string" } }
+          }
+        },
+        "row_count": { "type": "integer", "minimum": 0 },
+        "layout": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["unit", "has_exercise_videos", "has_follow_along_videos", "has_sections", "has_options_per_slot", "has_exercise_groups", "has_round_checklist"],
+          "properties": {
+            "unit": { "enum": ["day", "week"], "description": "Whether most rows are one day or one week." },
+            "has_exercise_videos": { "type": "boolean" },
+            "has_follow_along_videos": { "type": "boolean" },
+            "has_sections": { "type": "boolean", "description": "Days have warm-up or cool-down sections." },
+            "has_options_per_slot": { "type": "boolean", "description": "Some slots offer an easier and a harder option." },
+            "has_exercise_groups": { "type": "boolean", "description": "Exercises are grouped as single, superset, triple set or circuit." },
+            "has_round_checklist": { "type": "boolean" }
+          }
+        },
+        "linked_pages": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["notion_block_id", "text", "notion_page_id", "url", "target_type", "note"],
+            "properties": {
+              "notion_block_id": { "$ref": "#/$defs/notion_id" },
+              "text": { "type": "string" },
+              "notion_page_id": { "type": ["string", "null"] },
+              "url": { "type": ["string", "null"] },
+              "target_type": { "type": ["string", "null"] },
+              "note": { "type": ["string", "null"] }
+            }
+          }
+        },
+        "days": { "type": "array", "items": { "$ref": "#/$defs/day" } }
+      }
+    },
+    "day": {
+      "type": "object",
+      "description": "One database row: a day, or for some programs a week of the same workout.",
+      "additionalProperties": false,
+      "required": ["id", "notion_page_id", "title", "day_number", "day_number_scope", "day_range", "week", "properties", "properties_without_schema", "unit", "heading", "focus", "body_parts", "body_parts_in_intro", "format", "intro_source", "sections", "exercises", "follow_along_videos", "checklist", "notes_source", "embeds", "problems"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*--[a-z0-9]+(-[a-z0-9]+)*$" },
+        "notion_page_id": { "$ref": "#/$defs/notion_id" },
+        "title": { "type": "string" },
+        "day_number": { "$ref": "#/$defs/nullable_int" },
+        "day_number_scope": { "enum": ["program", "week", null], "description": "week when day numbers restart each week." },
+        "day_range": {
+          "type": ["object", "null"],
+          "additionalProperties": false,
+          "required": ["first", "last"],
+          "properties": { "first": { "type": "integer" }, "last": { "type": "integer" } }
+        },
+        "week": { "$ref": "#/$defs/nullable_int" },
+        "properties": { "type": "object", "description": "Database properties by their schema names, decoded (checkbox to boolean, multi-select to a list)." },
+        "properties_without_schema": { "type": "object" },
+        "unit": { "enum": ["day", "week"] },
+        "heading": { "type": ["string", "null"], "description": "A 'Day N: focus' heading on the page." },
+        "focus": { "type": ["string", "null"], "description": "The focus words from the title or the day heading, as written." },
+        "body_parts": { "$ref": "#/$defs/body_parts", "description": "Body areas named in short labels: focus, day heading, section titles, follow-along link labels." },
+        "body_parts_in_intro": { "$ref": "#/$defs/body_parts", "description": "Body areas named anywhere in the intro text. Weaker than body_parts." },
+        "format": { "$ref": "#/$defs/day_format" },
+        "intro_source": { "$ref": "#/$defs/lines" },
+        "sections": { "type": "array", "items": { "$ref": "#/$defs/section" } },
+        "exercises": { "type": "array", "items": { "$ref": "#/$defs/exercise" } },
+        "follow_along_videos": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["provider", "id", "url", "label_source", "notion_block_id"],
+            "properties": {
+              "provider": { "const": "youtube" },
+              "id": { "type": "string" },
+              "url": { "type": "string" },
+              "label_source": { "type": "string" },
+              "notion_block_id": { "$ref": "#/$defs/notion_id" }
+            }
+          }
+        },
+        "checklist": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["round", "section", "items"],
+            "properties": {
+              "round": { "type": ["string", "null"] },
+              "section": { "type": ["string", "null"] },
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["text", "checked"],
+                  "properties": { "text": { "type": "string" }, "checked": { "type": "boolean" } }
+                }
+              }
+            }
+          }
+        },
+        "notes_source": {
+          "type": "array",
+          "description": "Every other text block on the page, in order.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["block_type", "section", "lines", "links"],
+            "properties": {
+              "block_type": { "type": "string" },
+              "section": { "type": ["string", "null"] },
+              "lines": { "$ref": "#/$defs/lines" },
+              "links": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["text", "url"],
+                  "properties": { "text": { "type": "string" }, "url": { "type": "string" } }
+                }
+              }
+            }
+          }
+        },
+        "embeds": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["block_id", "url"],
+            "properties": { "block_id": { "$ref": "#/$defs/notion_id" }, "url": { "type": ["string", "null"] } }
+          }
+        },
+        "problems": { "$ref": "#/$defs/lines" }
+      }
+    },
+    "format": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["exercise_count", "rounds", "seconds_per_exercise", "rest_seconds", "total_minutes", "total_minutes_max", "choose", "lines_source", "conflicts"],
+      "properties": {
+        "exercise_count": { "$ref": "#/$defs/nullable_int", "description": "The number of exercises the page states." },
+        "rounds": { "$ref": "#/$defs/nullable_int" },
+        "seconds_per_exercise": { "$ref": "#/$defs/nullable_int" },
+        "rest_seconds": { "$ref": "#/$defs/nullable_int" },
+        "total_minutes": { "$ref": "#/$defs/nullable_int" },
+        "total_minutes_max": { "$ref": "#/$defs/nullable_int", "description": "Set when the page gives a range, such as '1-2 Minutes total'." },
+        "choose": { "$ref": "#/$defs/nullable_int", "description": "How many exercises to pick from the list, such as 'Choose 3 exercise'." },
+        "lines_source": { "$ref": "#/$defs/lines" },
+        "conflicts": { "$ref": "#/$defs/lines" }
+      }
+    },
+    "day_format": {
+      "description": "The format of the main workout: lines outside warm-up and cool-down sections.",
+      "allOf": [{ "$ref": "#/$defs/format_fields" }],
+      "type": "object",
+      "required": ["exercise_count_found"],
+      "unevaluatedProperties": false
+    },
+    "format_fields": {
+      "type": "object",
+      "required": ["exercise_count", "rounds", "seconds_per_exercise", "rest_seconds", "total_minutes", "total_minutes_max", "choose", "lines_source", "conflicts"],
+      "properties": {
+        "exercise_count": { "$ref": "#/$defs/nullable_int" },
+        "rounds": { "$ref": "#/$defs/nullable_int" },
+        "seconds_per_exercise": { "$ref": "#/$defs/nullable_int" },
+        "rest_seconds": { "$ref": "#/$defs/nullable_int" },
+        "total_minutes": { "$ref": "#/$defs/nullable_int" },
+        "total_minutes_max": { "$ref": "#/$defs/nullable_int" },
+        "choose": { "$ref": "#/$defs/nullable_int" },
+        "lines_source": { "$ref": "#/$defs/lines" },
+        "conflicts": { "$ref": "#/$defs/lines" },
+        "exercise_count_found": { "type": "integer", "minimum": 0, "description": "Exercise slots the parser found outside warm-up and cool-down." }
+      }
+    },
+    "section": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["title", "role", "notion_block_id", "format", "exercise_count_found"],
+      "properties": {
+        "title": { "type": "string" },
+        "role": { "enum": ["warm_up", "main", "cool_down", "other"] },
+        "notion_block_id": { "$ref": "#/$defs/notion_id" },
+        "format": { "$ref": "#/$defs/format" },
+        "exercise_count_found": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "video": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["provider", "id", "url"],
+      "properties": {
+        "provider": { "enum": ["loom", "youtube", "other"] },
+        "id": { "type": ["string", "null"] },
+        "url": { "type": ["string", "null"], "description": "Share link without tracking parameters." }
+      }
+    },
+    "dose": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["text", "sets", "reps", "reps_max", "seconds", "seconds_max", "per_side"],
+      "properties": {
+        "text": { "type": "string" },
+        "sets": { "$ref": "#/$defs/nullable_int" },
+        "reps": { "$ref": "#/$defs/nullable_int" },
+        "reps_max": { "$ref": "#/$defs/nullable_int" },
+        "seconds": { "$ref": "#/$defs/nullable_int" },
+        "seconds_max": { "$ref": "#/$defs/nullable_int" },
+        "per_side": { "type": ["boolean", "null"] }
+      }
+    },
+    "exercise": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["order", "slot", "number_as_written", "name_as_written", "name", "side", "level", "dose", "section", "section_role", "group", "slot_title", "exercise_id", "notion_block_id", "video", "more_videos", "caption_source", "tips_source"],
+      "properties": {
+        "order": { "type": "integer", "minimum": 1, "description": "Position among the day's exercise entries, in page order." },
+        "slot": { "type": "integer", "minimum": 1, "description": "Exercise slot; options of one slot share it." },
+        "number_as_written": { "$ref": "#/$defs/nullable_int" },
+        "name_as_written": { "type": "string" },
+        "name": { "type": "string", "minLength": 1, "description": "Without numbering, side, level or dose." },
+        "side": { "enum": ["left", "right", null] },
+        "level": { "enum": ["easy", "intermediate", "medium", "difficult", "hard", "advanced", null] },
+        "dose": { "$ref": "#/$defs/dose" },
+        "section": { "type": ["string", "null"] },
+        "section_role": { "enum": ["warm_up", "main", "cool_down", "other", null] },
+        "group": {
+          "type": ["object", "null"],
+          "additionalProperties": false,
+          "required": ["label", "index"],
+          "properties": { "label": { "type": "string" }, "index": { "type": "integer", "minimum": 1 } }
+        },
+        "slot_title": { "type": ["string", "null"], "description": "The heading of a slot with options, such as 'Exercise 1: A | B'." },
+        "exercise_id": { "$ref": "#/$defs/slug", "description": "Id in exercises.json." },
+        "notion_block_id": { "$ref": "#/$defs/notion_id" },
+        "video": { "oneOf": [{ "$ref": "#/$defs/video" }, { "type": "null" }] },
+        "more_videos": { "type": "array", "items": { "$ref": "#/$defs/video" } },
+        "caption_source": { "type": ["string", "null"] },
+        "tips_source": { "$ref": "#/$defs/lines" }
+      }
+    }
+  }
+}

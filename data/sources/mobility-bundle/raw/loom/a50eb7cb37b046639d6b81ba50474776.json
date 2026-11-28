@@ -1,0 +1,25 @@
+{
+ "provider": "loom",
+ "id": "a50eb7cb37b046639d6b81ba50474776",
+ "share_url": "https://www.loom.com/share/a50eb7cb37b046639d6b81ba50474776",
+ "oembed_url": "https://www.loom.com/v1/oembed?url=https%3A%2F%2Fwww.loom.com%2Fshare%2Fa50eb7cb37b046639d6b81ba50474776",
+ "fetched_at": "2026-11-16T15:19:31Z",
+ "status": "ok",
+ "http_status": 200,
+ "error": null,
+ "blocks_linking": 2,
+ "oembed": {
+  "type": "video",
+  "version": "1.0",
+  "html": "<iframe src=\"https://www.loom.com/embed/a50eb7cb37b046639d6b81ba50474776\" frameborder=\"0\" width=\"2560\" height=\"1920\" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>",
+  "height": 1920,
+  "width": 2560,
+  "provider_name": "Loom",
+  "provider_url": "https://www.loom.com",
+  "thumbnail_height": 1920,
+  "thumbnail_width": 2560,
+  "thumbnail_url": "https://cdn.loom.com/sessions/thumbnails/a50eb7cb37b046639d6b81ba50474776-df3c7736806b7969.gif",
+  "duration": 24.6,
+  "title": "Banded big toe Abduction"
+ }
+}

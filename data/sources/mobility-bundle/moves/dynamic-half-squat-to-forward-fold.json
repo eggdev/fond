@@ -1,0 +1,38 @@
+{
+  "id": "dynamic-half-squat-to-forward-fold",
+  "name": "Half Squat to Forward Fold",
+  "kind": "mobility",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+    "hamstrings",
+    "quads",
+    "glutes",
+    "lower_back",
+    "calves"
+  ],
+  "unilateral": false,
+  "description": "Begin in a half squat with the hips back, chest forward and palms together. Straighten the legs and fold down until the hands reach the mat in front of the feet. Bend the knees and come back to the half squat.",
+  "cues": [
+    "Keep the chest lifted in the squat.",
+    "Let the head relax in the fold.",
+    "Move smoothly between the two shapes."
+  ],
+  "mode": "flow",
+  "rep_s": 4.2,
+  "equipment": [],
+  "videos": [
+    "1740a4aa2f88463eb968c644e6c0e22a"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "own",
+    "limits": ""
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "high",
+  "notes": "Filmed from the side. About 4.2 s per rep. The coach does not stand up fully between the squat and the fold."
+}

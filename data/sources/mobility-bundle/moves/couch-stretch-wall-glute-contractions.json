@@ -1,0 +1,39 @@
+{
+  "id": "couch-stretch-wall-glute-contractions",
+  "name": "Couch Stretch Wall Glute Contractions",
+  "kind": "stretch",
+  "position": "kneeling",
+  "end_position": "kneeling",
+  "targets": [
+    "hip_flexors",
+    "quads",
+    "glutes"
+  ],
+  "unilateral": true,
+  "description": "Kneel with the back knee at the foot of a wall and the back shin flat against it, front foot flat ahead, torso upright. Hold the position and squeeze the glute of the kneeling leg for a couple of seconds, then relax, and keep repeating.",
+  "cues": [
+    "Stay tall through the chest.",
+    "Squeeze for about two seconds, relax for two.",
+    "Keep the back shin on the wall."
+  ],
+  "mode": "hold",
+  "rep_s": null,
+  "equipment": [
+    "wall"
+  ],
+  "videos": [
+    "380a8e7103f6442c9c0abaaed42780af",
+    "8bf9ae1c9f594e6cba92f9b7a929367f"
+  ],
+  "animation": {
+    "status": "approximate",
+    "motion": "own",
+    "limits": "The figure holds the position; the glute squeezes cannot be seen on it."
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "Filmed from a front angle. The coach barely moves; the work is the glute squeeze. Hands on the hips. The wall is not drawn. The position is the upright start of couch-stretch-wall-lunges."
+}

@@ -1,0 +1,19 @@
+{
+  "id": "dynamic-frog-stretch",
+  "name": "Dynamic Frog Stretch",
+  "kind": "mobility",
+  "position": "all_fours",
+  "end_position": "all_fours",
+  "targets": ["inner_thighs", "hips", "lower_back"],
+  "unilateral": false,
+  "description": "Rest on the forearms with the knees spread wide and the shins pointing straight back, feet flat and in line with the knees. Rock the hips slowly back toward the heels, then forward past the knees, and keep rocking with control.",
+  "cues": ["Keep the shins parallel and the feet flat.", "Keep the back long, not sagging.", "Only go as wide as you can stay relaxed."],
+  "mode": "reps",
+  "rep_s": 2,
+  "equipment": [],
+  "videos": ["960fe04d21c147ac84314afdc289c189"],
+  "animation": {"status": "done", "motion": "own", "limits": ""},
+  "same_as": {"library_id": null, "mobility_id": null},
+  "confidence": "high",
+  "notes": "Shown from the front and the side; about 2 s per rock back and forward. Part of the clip shows the coach on the hands instead of the forearms; the motion uses the forearms, as in most of the clip. frog-pose-shift-alt-leg-lift is a harder version of this rock."
+}

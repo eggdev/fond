@@ -1,0 +1,38 @@
+{
+  "id": "90-90-hip-switches",
+  "name": "90/90 Hip Switches",
+  "kind": "mobility",
+  "position": "seated",
+  "end_position": "seated",
+  "targets": [
+    "hips",
+    "glutes",
+    "inner_thighs",
+    "outer_thighs"
+  ],
+  "unilateral": false,
+  "description": "Sit with the feet planted wide and the hands on the mat behind you. Let both knees fall to one side into a 90/90, then lift them back through the middle and lower them to the other side.",
+  "cues": [
+    "Keep the feet roughly where they are.",
+    "Sit tall between the hands.",
+    "Move slowly through the middle."
+  ],
+  "mode": "flow",
+  "rep_s": 8,
+  "equipment": [],
+  "videos": [
+    "65998d7766924efe98767f0098bf03e9",
+    "8b8d3cab69d14d31b1a4c8fa9f73235c"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "mobility",
+    "limits": "The hands stay on the mat; in one clip the coach briefly reaches a hand toward the front knee."
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": "90-90-transition"
+  },
+  "confidence": "medium",
+  "notes": "Filmed from the front; about 3.5 to 4 s per side, so roughly 8 s for both. Same movement as the pilot exercise 90-90-transition."
+}

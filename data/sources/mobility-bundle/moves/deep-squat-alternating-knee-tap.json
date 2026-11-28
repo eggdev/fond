@@ -1,0 +1,38 @@
+{
+  "id": "deep-squat-alternating-knee-tap",
+  "name": "Deep Squat Alternating Knee Tap",
+  "kind": "mobility",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+    "ankles",
+    "feet",
+    "hips",
+    "knees",
+    "calves"
+  ],
+  "unilateral": false,
+  "description": "Hold a deep squat with the heels down and the hands joined just above the head. Lower one knee forward and in to touch the mat, letting that heel rise, then come back up. Do the same with the other knee.",
+  "cues": [
+    "Go slowly and stay in control.",
+    "Keep the chest tall.",
+    "Bring the knee down gently."
+  ],
+  "mode": "reps",
+  "rep_s": 6,
+  "equipment": [],
+  "videos": [
+    "04a5ed37448a4a01912516a55c31eeef"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "own",
+    "limits": ""
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "The clip mixes talking with demonstration from the front, the side and behind. The reps are slow, about 3 s per knee. Doses say each side, but the knees always alternate, so unilateral is false. Same knee tap as assisted-deep-squat-knee-taps, with the hands joined overhead instead of on the mat."
+}

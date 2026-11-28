@@ -1,0 +1,25 @@
+{
+ "provider": "loom",
+ "id": "d6451dee20ce4cde9d127250eb3c43d4",
+ "share_url": "https://www.loom.com/share/d6451dee20ce4cde9d127250eb3c43d4",
+ "oembed_url": "https://www.loom.com/v1/oembed?url=https%3A%2F%2Fwww.loom.com%2Fshare%2Fd6451dee20ce4cde9d127250eb3c43d4",
+ "fetched_at": "2026-11-16T15:20:08Z",
+ "status": "ok",
+ "http_status": 200,
+ "error": null,
+ "blocks_linking": 6,
+ "oembed": {
+  "type": "video",
+  "version": "1.0",
+  "html": "<iframe src=\"https://www.loom.com/embed/d6451dee20ce4cde9d127250eb3c43d4\" frameborder=\"0\" width=\"3840\" height=\"2880\" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>",
+  "height": 2880,
+  "width": 3840,
+  "provider_name": "Loom",
+  "provider_url": "https://www.loom.com",
+  "thumbnail_height": 2880,
+  "thumbnail_width": 3840,
+  "thumbnail_url": "https://cdn.loom.com/sessions/thumbnails/d6451dee20ce4cde9d127250eb3c43d4-8f2fb4387a171e71.gif",
+  "duration": 13.211667,
+  "title": "Deep Squat Shifts"
+ }
+}

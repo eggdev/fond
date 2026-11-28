@@ -1,0 +1,37 @@
+{
+  "id": "alternating-lunge-with-reach",
+  "name": "Alternating Lunge with Reach",
+  "kind": "mobility",
+  "position": "kneeling",
+  "end_position": "kneeling",
+  "targets": [
+    "hip_flexors",
+    "quads",
+    "shoulders",
+    "core"
+  ],
+  "unilateral": false,
+  "description": "Start in tall kneeling. Step one foot forward into a long lunge, then let the hips sink forward while both arms reach up overhead. Lower the arms, step back to kneeling and repeat with the other leg.",
+  "cues": [
+    "Brace the core as the arms go up.",
+    "Make the lunge long enough to stretch the back hip.",
+    "Keep the chest lifted."
+  ],
+  "mode": "flow",
+  "rep_s": 9.0,
+  "equipment": [],
+  "videos": [
+    "b62e80e00a204c00a26bf1735b64c22c"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "own",
+    "limits": ""
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "Filmed from a front angle in a gym. About 4.5 s per side, 9 s for both. The back knee stays on the mat throughout, so the lunge is a kneeling lunge, not a standing one."
+}

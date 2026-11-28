@@ -1,0 +1,26 @@
+{
+  "id": "worlds-greatest-stretch-flow",
+  "name": "World's Greatest Stretch Flow",
+  "kind": "mobility",
+  "position": "plank",
+  "end_position": "plank",
+  "targets": ["hips", "hip_flexors", "upper_back", "spine", "hamstrings", "shoulders"],
+  "unilateral": false,
+  "description": "From a high plank, step one foot up outside the same hand into a long low lunge. Turn the chest toward the front leg and reach that arm straight up to the ceiling, keeping the other hand on the mat. Bring the hand down, step back to plank and repeat on the other side.",
+  "cues": ["Keep the back leg long and strong.", "Follow the top hand with your eyes.", "Turn from the upper back, not just the arm."],
+  "mode": "flow",
+  "rep_s": 9.6,
+  "equipment": [],
+  "videos": ["2f88177c5e75422c9a7b4ff49ea022e0"],
+  "animation": {
+    "status": "approximate",
+    "motion": "own",
+    "limits": "The figure turns the chest as one straight piece and cannot turn the head to look at the top hand; the foot step is simplified and the coach's small extra arm sweep before the reach is left out."
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "Filmed from the side. The sides alternate continuously: about 4.8 s per side, 9.6 s for both. The coach steps the foot up from plank each time rather than staying in the lunge. Built from the runners_lunge base pose."
+}

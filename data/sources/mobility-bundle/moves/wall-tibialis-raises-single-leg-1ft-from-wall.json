@@ -1,0 +1,38 @@
+{
+  "id": "wall-tibialis-raises-single-leg-1ft-from-wall",
+  "name": "Single Leg Wall Tibialis Raises",
+  "kind": "strength",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+    "shins",
+    "ankles",
+    "feet"
+  ],
+  "unilateral": true,
+  "description": "Lean your back against a wall with the feet about a foot in front of it and the arms resting out to the sides on the wall. With the weight on one foot and its heel planted, pull the toes and the front of that foot up toward the shin, then lower them under control.",
+  "cues": [
+    "Keep the working heel pressed into the floor.",
+    "Lift the toes as high as they go each time.",
+    "Step the feet farther from the wall to make it harder."
+  ],
+  "mode": "reps",
+  "rep_s": 1.5,
+  "equipment": [
+    "wall"
+  ],
+  "videos": [
+    "c8a80325670540e7af42ea9fcbd41fad"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "mobility",
+    "limits": "The wall is not drawn. The foot is one short line, so the toe lift is small on screen."
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": "wall-tibialis-raises-single-leg-1-ft-from-wall"
+  },
+  "confidence": "medium",
+  "notes": "Same clip and move as wall-tibialis-raises-single-leg-1-ft-from-wall, done for 10 reps per side, so it uses that motion. About 1.5 s per toe lift."
+}

@@ -1,0 +1,542 @@
+{
+  "video_id": "UnNImpebWA8",
+  "title": "10 Min TONED Arms Workout | 10 Easy Arm Exercises For Quick Results (No Equipment)",
+  "url": "https://www.youtube.com/watch?v=UnNImpebWA8",
+  "duration_s": 635,
+  "workout_start_s": 53,
+  "workout_end_s": 600,
+  "style": "strength",
+  "focus": [
+    "arms",
+    "shoulders",
+    "upper_back",
+    "chest"
+  ],
+  "equipment": [],
+  "notes": "Push-up and plank work on the mat (1:06-3:14), then a seated arm series with the arms lifted for almost five minutes (3:18-8:05), then tricep dips and shoulder stretches.",
+  "segments": [
+    {
+      "n": 1,
+      "start_s": 57,
+      "end_s": 64,
+      "phase": "warmup",
+      "name": "Seated Overhead Reach",
+      "exercise_id": "seated-overhead-reach",
+      "kind": "stretch",
+      "mode": "hold",
+      "position": "seated",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "shoulders",
+        "spine"
+      ],
+      "description": "Sit with the knees together. Breathe in and reach both arms up to the sky, then breathe out and bring the hands to the floor.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 2,
+      "start_s": 66,
+      "end_s": 113,
+      "phase": "main",
+      "name": "Kneeling Triceps Push-Up",
+      "exercise_id": "kneeling-triceps-push-up",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "plank",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "arms",
+        "chest",
+        "shoulders"
+      ],
+      "description": "From all fours, bring the knees together and lift the feet into a knee plank with the shoulders over the wrists. Bend the elbows straight back along the body to lower the chest, then press up.",
+      "cues": [
+        "Point the elbows toward the back of the mat",
+        "Keep the arms close to the body"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 3,
+      "start_s": 116,
+      "end_s": 122,
+      "phase": "main",
+      "name": "Plank",
+      "exercise_id": "high-plank",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "plank",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "core",
+        "shoulders"
+      ],
+      "description": "Sit back to the heels, then move forward into a high plank and hold.",
+      "cues": [
+        "Pull the navel toward the spine"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 4,
+      "start_s": 122,
+      "end_s": 133,
+      "phase": "main",
+      "name": "Chaturanga",
+      "exercise_id": "chaturanga",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "plank",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "arms",
+        "chest",
+        "core"
+      ],
+      "description": "From high plank, bend the elbows and lower the body to hover in a straight line just above the mat. Hold.",
+      "cues": [
+        "Keep the elbows in line with the shoulders",
+        "Keep the body straight"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 5,
+      "start_s": 133,
+      "end_s": 145,
+      "phase": "main",
+      "name": "Plank",
+      "exercise_id": "high-plank",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "plank",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "core",
+        "shoulders"
+      ],
+      "description": "Press back up into a high plank and hold.",
+      "cues": [
+        "Pull the navel toward the spine"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 6,
+      "start_s": 145,
+      "end_s": 171,
+      "phase": "main",
+      "name": "Kneeling Triceps Push-Up",
+      "exercise_id": "kneeling-triceps-push-up",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "plank",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "arms",
+        "chest",
+        "shoulders"
+      ],
+      "description": "Drop to the knees in a knee plank. Bend the elbows straight back along the body to lower the chest, then press up. Stay on the toes for a full tricep push-up if you feel strong.",
+      "cues": [
+        "Get low"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 7,
+      "start_s": 171,
+      "end_s": 185,
+      "phase": "main",
+      "name": "Chaturanga",
+      "exercise_id": "chaturanga",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "plank",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "arms",
+        "chest",
+        "core"
+      ],
+      "description": "Tuck the toes, extend into a high plank, then lower to hover just above the mat and hold.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 8,
+      "start_s": 185,
+      "end_s": 190,
+      "phase": "main",
+      "name": "Upward-Facing Dog",
+      "exercise_id": "upward-facing-dog",
+      "kind": "stretch",
+      "mode": "hold",
+      "position": "prone",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "chest",
+        "spine",
+        "arms"
+      ],
+      "description": "Flip the toes and press up into Upward-Facing Dog with the arms straight.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 9,
+      "start_s": 190,
+      "end_s": 194,
+      "phase": "main",
+      "name": "Child's Pose",
+      "exercise_id": "childs-pose",
+      "kind": "rest",
+      "mode": "hold",
+      "position": "kneeling",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "lower_back",
+        "shoulders"
+      ],
+      "description": "Bend the knees and sit back into Child's Pose.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 10,
+      "start_s": 198,
+      "end_s": 247,
+      "phase": "main",
+      "name": "Front, Overhead and Side Arm Raises",
+      "exercise_id": "front-overhead-and-side-arm-raises",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "seated",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "shoulders",
+        "arms",
+        "upper_back"
+      ],
+      "description": "Sit tall with straight arms out to the sides at shoulder height. Move through a loop: arms forward, back out to the sides, straight up, and out to the sides again.",
+      "cues": [
+        "Keep the elbows straight",
+        "Drop the shoulders down",
+        "Open the arms to the side with power"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 11,
+      "start_s": 247,
+      "end_s": 269,
+      "phase": "main",
+      "name": "Seated Row and Reach",
+      "exercise_id": "seated-row-and-reach",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "seated",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "upper_back",
+        "shoulders",
+        "arms"
+      ],
+      "description": "Lean the upper body slightly forward with the arms reaching forward. Bend the elbows and pull them back as you squeeze the shoulder blades together, then reach the arms forward again.",
+      "cues": [
+        "Squeeze the shoulder blades together",
+        "Lean slightly forward"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 12,
+      "start_s": 269,
+      "end_s": 303,
+      "phase": "main",
+      "name": "Goal Post Shoulder Rotation",
+      "exercise_id": "shoulder-external-rotation",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "seated",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "shoulders",
+        "upper_back"
+      ],
+      "description": "Lift the elbows to shoulder height with the elbows bent. Rotate at the shoulders to point the palms down, then back up.",
+      "cues": [
+        "Keep the elbows at the same height"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "n": 13,
+      "start_s": 303,
+      "end_s": 333,
+      "phase": "main",
+      "name": "Bent-Arm Elbow Squeeze",
+      "exercise_id": "bent-arm-elbow-squeeze",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "seated",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "shoulders",
+        "chest",
+        "upper_back"
+      ],
+      "description": "Keep the elbows bent at shoulder height with the forearms pointing up. Bring the elbows together in front of the face, then open them wide to the sides.",
+      "cues": [
+        "Keep the elbows at shoulder height",
+        "Do not drop the arms"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 14,
+      "start_s": 333,
+      "end_s": 362,
+      "phase": "main",
+      "name": "Goal Post Arm Pulse",
+      "exercise_id": "goal-post-arm-pulse",
+      "kind": "strength",
+      "mode": "pulse",
+      "position": "seated",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "shoulders",
+        "upper_back"
+      ],
+      "description": "Open the bent elbows out to the sides at shoulder height. Lift them up in small fast pulses.",
+      "cues": [
+        "Keep the shoulders away from the ears",
+        "Draw the shoulder blades together"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 15,
+      "start_s": 362,
+      "end_s": 395,
+      "phase": "main",
+      "name": "Bent-Arm Elbow Squeeze Lift",
+      "exercise_id": "bent-arm-elbow-squeeze-lift",
+      "kind": "strength",
+      "mode": "pulse",
+      "position": "seated",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "shoulders",
+        "chest"
+      ],
+      "description": "Keep the elbows together in front of the face with the forearms pointing up. Lift the elbows in small fast pulses.",
+      "cues": [
+        "Do not drop the elbows below shoulder height",
+        "Keep the core strong"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 16,
+      "start_s": 395,
+      "end_s": 422,
+      "phase": "main",
+      "name": "Arm Circles Forward",
+      "exercise_id": "arm-circles-forward",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "seated",
+      "side": "both",
+      "reps": 40,
+      "targets": [
+        "shoulders",
+        "arms"
+      ],
+      "description": "With both arms straight out to the sides at shoulder height, draw small circles in the forward direction.",
+      "cues": [
+        "Keep the shoulders away from the ears",
+        "Lengthen the neck"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 17,
+      "start_s": 422,
+      "end_s": 446,
+      "phase": "main",
+      "name": "Arm Circles Backward",
+      "exercise_id": "arm-circles-backward",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "seated",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "shoulders",
+        "arms"
+      ],
+      "description": "With both arms straight out to the sides at shoulder height, draw small circles in the backward direction.",
+      "cues": [
+        "Do not drop the arms"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 18,
+      "start_s": 446,
+      "end_s": 470,
+      "phase": "main",
+      "name": "Reverse Fly Pulse",
+      "exercise_id": "reverse-fly-pulse",
+      "kind": "strength",
+      "mode": "pulse",
+      "position": "seated",
+      "side": "both",
+      "reps": null,
+      "variation": "palms facing forward",
+      "targets": [
+        "upper_back",
+        "shoulders"
+      ],
+      "description": "Keep the arms straight out to the sides with the palms open and facing forward. Pulse the arms back in small movements as you squeeze the shoulder blades.",
+      "cues": [
+        "Keep the arms at the same height",
+        "Squeeze the shoulders back"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 19,
+      "start_s": 470,
+      "end_s": 485,
+      "phase": "main",
+      "name": "Lateral Arm Hold",
+      "exercise_id": "lateral-arm-hold",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "seated",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "shoulders",
+        "arms"
+      ],
+      "description": "Turn the palms down and hold both arms still, straight out to the sides at shoulder height.",
+      "cues": [
+        "Take big breaths",
+        "Do not let the arms drop"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 20,
+      "start_s": 489,
+      "end_s": 540,
+      "phase": "main",
+      "name": "Reverse Tabletop Tricep Dip",
+      "exercise_id": "reverse-tabletop-tricep-dip",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "seated",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "arms",
+        "shoulders",
+        "glutes"
+      ],
+      "description": "Sit with the feet planted and the hands on the mat behind you, then lift the hips into a reverse tabletop. Bend the elbows to lower the body, then straighten them.",
+      "cues": [
+        "Keep the hips as high as you can",
+        "Lift the toes and keep the weight on the heels for more challenge",
+        "Squeeze the glutes"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 21,
+      "start_s": 540,
+      "end_s": 555,
+      "phase": "main",
+      "name": "Reverse Tabletop",
+      "exercise_id": "reverse-tabletop",
+      "kind": "stretch",
+      "mode": "hold",
+      "position": "seated",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "chest",
+        "shoulders",
+        "glutes"
+      ],
+      "description": "Lift the hips high, squeeze the glutes and let the head drop back. Lift the chest toward the sky and hold.",
+      "cues": [
+        "Squeeze the glutes",
+        "Lift the chest up"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 22,
+      "start_s": 566,
+      "end_s": 584,
+      "phase": "cooldown",
+      "name": "Cross-Body Shoulder Stretch",
+      "exercise_id": "cross-body-shoulder-stretch",
+      "kind": "stretch",
+      "mode": "hold",
+      "position": "seated",
+      "side": "side_a",
+      "reps": null,
+      "targets": [
+        "shoulders",
+        "arms"
+      ],
+      "description": "Bring one straight arm across the body. Hold it in the crease of the other elbow and pull it gently toward the body.",
+      "cues": [
+        "Breathe deeply"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 23,
+      "start_s": 584,
+      "end_s": 600,
+      "phase": "cooldown",
+      "name": "Cross-Body Shoulder Stretch",
+      "exercise_id": "cross-body-shoulder-stretch",
+      "kind": "stretch",
+      "mode": "hold",
+      "position": "seated",
+      "side": "side_b",
+      "reps": null,
+      "targets": [
+        "shoulders",
+        "arms"
+      ],
+      "description": "Bring the other arm across the body. Hold it in the crease of the other elbow and pull it gently toward the body.",
+      "cues": [
+        "Pull a little closer on each breath out"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

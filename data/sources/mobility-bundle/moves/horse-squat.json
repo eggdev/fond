@@ -1,0 +1,38 @@
+{
+  "id": "horse-squat",
+  "name": "Horse Squat",
+  "kind": "strength",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+    "quads",
+    "glutes",
+    "inner_thighs",
+    "hips",
+    "knees"
+  ],
+  "unilateral": false,
+  "description": "Stand with the feet about twice shoulder width apart, toes turned out, hands clasped and hanging in front. Bend the knees and lower the hips until the thighs are about level, pushing the knees out over the toes. Straighten the legs to come back up.",
+  "cues": [
+    "Keep the chest up.",
+    "Push the knees out in line with the toes.",
+    "Breathe steadily as you lower and rise."
+  ],
+  "mode": "reps",
+  "rep_s": 4,
+  "equipment": [],
+  "videos": [
+    "b246733a2e624b00b276510caf9d056d"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "own",
+    "limits": ""
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "high",
+  "notes": "Filmed from the front. About 4 s per rep."
+}

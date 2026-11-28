@@ -1,0 +1,25 @@
+{
+ "provider": "loom",
+ "id": "019f96ddadf042a6b05af710036499be",
+ "share_url": "https://www.loom.com/share/019f96ddadf042a6b05af710036499be",
+ "oembed_url": "https://www.loom.com/v1/oembed?url=https%3A%2F%2Fwww.loom.com%2Fshare%2F019f96ddadf042a6b05af710036499be",
+ "fetched_at": "2026-11-16T15:17:17Z",
+ "status": "ok",
+ "http_status": 200,
+ "error": null,
+ "blocks_linking": 1,
+ "oembed": {
+  "type": "video",
+  "version": "1.0",
+  "html": "<iframe src=\"https://www.loom.com/embed/019f96ddadf042a6b05af710036499be\" frameborder=\"0\" width=\"3840\" height=\"2880\" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>",
+  "height": 2880,
+  "width": 3840,
+  "provider_name": "Loom",
+  "provider_url": "https://www.loom.com",
+  "thumbnail_height": 2880,
+  "thumbnail_width": 3840,
+  "thumbnail_url": "https://cdn.loom.com/sessions/thumbnails/019f96ddadf042a6b05af710036499be-00001.gif",
+  "duration": 24.8,
+  "title": "Wide-Stance Good Morning Hold Rotation"
+ }
+}

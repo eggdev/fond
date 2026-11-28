@@ -1,0 +1,37 @@
+{
+  "id": "kneeling-tibialias-lean-backs",
+  "name": "Kneeling Tibialis Lean Backs",
+  "kind": "stretch",
+  "position": "kneeling",
+  "end_position": "kneeling",
+  "targets": [
+    "shins",
+    "ankles",
+    "feet",
+    "quads"
+  ],
+  "unilateral": false,
+  "description": "Sit on the heels with the tops of the feet flat on the mat and the hands planted behind you. Lean back onto the hands and lift the knees off the mat toward the chest to stretch the front of the shins, then lower the knees again.",
+  "cues": [
+    "Keep the tops of the feet pressed into the mat.",
+    "Lift the knees only as far as is comfortable.",
+    "Let the hands take your weight."
+  ],
+  "mode": "reps",
+  "rep_s": 3.5,
+  "equipment": [],
+  "videos": [
+    "c7793eb7aa6649008f9093427103561f"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "own",
+    "limits": "The coach leans back only about 20 to 25 degrees; the figure leans back about 55 degrees at the start and 45 at the top. Its arms are short for its trunk: sitting on the heels, straight arms reach the mat only with a lean of about 50 degrees or more. The feet are drawn as simple lines."
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "Filmed from the front at an angle; about 3.5 s per lift and lower. The coach's knees rise high, almost to the chest, while the feet stay flat."
+}

@@ -1,0 +1,25 @@
+{
+ "provider": "loom",
+ "id": "50b8423c3ede476eb6166655daf3fcb7",
+ "share_url": "https://www.loom.com/share/50b8423c3ede476eb6166655daf3fcb7",
+ "oembed_url": "https://www.loom.com/v1/oembed?url=https%3A%2F%2Fwww.loom.com%2Fshare%2F50b8423c3ede476eb6166655daf3fcb7",
+ "fetched_at": "2026-11-16T15:18:17Z",
+ "status": "ok",
+ "http_status": 200,
+ "error": null,
+ "blocks_linking": 2,
+ "oembed": {
+  "type": "video",
+  "version": "1.0",
+  "html": "<iframe src=\"https://www.loom.com/embed/50b8423c3ede476eb6166655daf3fcb7\" frameborder=\"0\" width=\"1706\" height=\"1280\" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>",
+  "height": 1280,
+  "width": 1706,
+  "provider_name": "Loom",
+  "provider_url": "https://www.loom.com",
+  "thumbnail_height": 1280,
+  "thumbnail_width": 1706,
+  "thumbnail_url": "https://cdn.loom.com/sessions/thumbnails/50b8423c3ede476eb6166655daf3fcb7-3339e4ecf764ba70.gif",
+  "duration": 33.066667,
+  "title": "Side Lying Banded Hip Abduction"
+ }
+}

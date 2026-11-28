@@ -1,0 +1,38 @@
+{
+  "id": "couch-stretch-lunges-full-range",
+  "name": "Couch Stretch Lunge Full Range",
+  "kind": "stretch",
+  "position": "kneeling",
+  "end_position": "kneeling",
+  "targets": [
+    "hip_flexors",
+    "quads",
+    "hips"
+  ],
+  "unilateral": true,
+  "description": "Kneel with the back knee near a box or wall and the back shin straight up against it, front foot flat in a lunge. Move the hips forward and down until a hand can touch the floor, then rise back to an upright chest, using the whole range each rep.",
+  "cues": [
+    "Keep the back shin against the support.",
+    "Finish each rep with the chest tall.",
+    "Squeeze the glute of the kneeling leg."
+  ],
+  "mode": "reps",
+  "rep_s": 2.5,
+  "equipment": [
+    "box"
+  ],
+  "videos": [
+    "fbeb432c7e5f4cceac17c62d65ac1d7a"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "mobility",
+    "limits": "The coach lets one hand touch the floor at the low point; the figure keeps the hands on the hips."
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": "couch-stretch-wall-lunges"
+  },
+  "confidence": "medium",
+  "notes": "Gym clip with captions, a narrator inset and cuts between angles. About 2.5 s per rep. The coach uses a padded box for the back foot. Same movement as couch-stretch-wall-lunges, so it uses that motion."
+}

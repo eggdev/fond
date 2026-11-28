@@ -1,0 +1,25 @@
+{
+ "provider": "loom",
+ "id": "58e07125cd07477e935086ae2e481d79",
+ "share_url": "https://www.loom.com/share/58e07125cd07477e935086ae2e481d79",
+ "oembed_url": "https://www.loom.com/v1/oembed?url=https%3A%2F%2Fwww.loom.com%2Fshare%2F58e07125cd07477e935086ae2e481d79",
+ "fetched_at": "2026-11-16T15:18:25Z",
+ "status": "ok",
+ "http_status": 200,
+ "error": null,
+ "blocks_linking": 1,
+ "oembed": {
+  "type": "video",
+  "version": "1.0",
+  "html": "<iframe src=\"https://www.loom.com/embed/58e07125cd07477e935086ae2e481d79\" frameborder=\"0\" width=\"3840\" height=\"2880\" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>",
+  "height": 2880,
+  "width": 3840,
+  "provider_name": "Loom",
+  "provider_url": "https://www.loom.com",
+  "thumbnail_height": 2880,
+  "thumbnail_width": 3840,
+  "thumbnail_url": "https://cdn.loom.com/sessions/thumbnails/58e07125cd07477e935086ae2e481d79-d863ce9aeabc8118.gif",
+  "duration": 19.49,
+  "title": "Couch stretch lunges"
+ }
+}

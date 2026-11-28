@@ -1,0 +1,37 @@
+{
+  "id": "hollow-hold-banded-march",
+  "name": "Hollow Hold Banded March",
+  "kind": "strength",
+  "position": "supine",
+  "end_position": "supine",
+  "targets": [
+    "core",
+    "hip_flexors"
+  ],
+  "unilateral": false,
+  "description": "Lie on your back with a mini band around both feet, hands behind the head and the head and shoulders lifted, lower back pressed into the mat. With both feet off the floor, pull one knee in toward the chest while the other leg stretches out long and low against the band, then switch legs in a slow march.",
+  "cues": [
+    "Keep the lower back flat on the mat.",
+    "Keep the shoulders lifted the whole time.",
+    "Reach the long leg out against the band before switching."
+  ],
+  "mode": "reps",
+  "rep_s": 3.0,
+  "equipment": [
+    "band"
+  ],
+  "videos": [
+    "70181f0e61c9451cb5184d684d7e78e0"
+  ],
+  "animation": {
+    "status": "approximate",
+    "motion": "own",
+    "limits": "The band is not drawn. The curl of the upper back is shown as a straight torso lifted from the hips."
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "Gym clip with captions and a narrator inset; filmed from the side, the feet end and above. About 1.5 s per leg switch with a short pause, so 3 s for both legs; 3 sets of 10 per side. The legs always alternate, so unilateral is false."
+}

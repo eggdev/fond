@@ -1,0 +1,476 @@
+{
+  "video_id": "lULmgJ2vUJI",
+  "title": "Best Pilates Booty Workout | Amazing Tone & Definition In 10 Minutes",
+  "url": "https://www.youtube.com/watch?v=lULmgJ2vUJI",
+  "duration_s": 664,
+  "workout_start_s": 61,
+  "workout_end_s": 629,
+  "style": "pilates",
+  "focus": [
+    "glutes",
+    "hamstrings",
+    "core"
+  ],
+  "equipment": [],
+  "notes": "All-fours glute series done on the left leg, then the right leg with no break, followed by alternating plank leg lifts and child's pose stretches. No narration from 0:22 to 1:01.",
+  "segments": [
+    {
+      "n": 1,
+      "start_s": 61,
+      "end_s": 123,
+      "phase": "main",
+      "name": "Bent-Knee Leg Lift and Cross",
+      "exercise_id": "bent-knee-leg-lift-and-cross",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "all_fours",
+      "side": "left",
+      "reps": null,
+      "targets": [
+        "glutes",
+        "hips"
+      ],
+      "description": "On all fours with the hips over the knees, lift one bent leg up behind you. Cross the knee over behind the supporting knee, lift it back up, then lower it next to the supporting knee.",
+      "cues": [
+        "Lift the leg from the glute",
+        "Keep the shoulders and hips square to the front of the mat"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 2,
+      "start_s": 123,
+      "end_s": 130,
+      "phase": "main",
+      "name": "Bent-Knee Leg Lift",
+      "exercise_id": "donkey-kick",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "all_fours",
+      "side": "left",
+      "reps": null,
+      "targets": [
+        "glutes"
+      ],
+      "description": "On all fours, hold the bent working knee lifted up behind you at hip height.",
+      "cues": [
+        "Do not drop the leg",
+        "Keep the hips square"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 3,
+      "start_s": 130,
+      "end_s": 149,
+      "phase": "main",
+      "name": "Kneeling Leg Lift",
+      "exercise_id": "kneeling-leg-lift",
+      "kind": "strength",
+      "mode": "pulse",
+      "position": "all_fours",
+      "side": "left",
+      "reps": 20,
+      "targets": [
+        "glutes",
+        "hamstrings"
+      ],
+      "description": "On all fours, extend the working leg straight back and pump it up in small lifts.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 4,
+      "start_s": 149,
+      "end_s": 195,
+      "phase": "main",
+      "name": "Bent-Knee Leg Lift and Cross",
+      "exercise_id": "bent-knee-leg-lift-and-cross",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "all_fours",
+      "side": "left",
+      "reps": null,
+      "variation": "with a big knee circle after the cross",
+      "targets": [
+        "glutes",
+        "hips",
+        "outer_thighs"
+      ],
+      "description": "On all fours, bend the working knee and cross it behind the supporting knee. Lift it up and circle the knee out to the side and forward in a big loop.",
+      "cues": [
+        "Reach the knee toward the same-side shoulder as it circles forward"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 5,
+      "start_s": 195,
+      "end_s": 233,
+      "phase": "main",
+      "name": "Lifted-Knee Hip Rotation",
+      "exercise_id": "lifted-knee-hip-rotation",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "all_fours",
+      "side": "left",
+      "reps": null,
+      "targets": [
+        "glutes",
+        "hips"
+      ],
+      "description": "On all fours, hold the bent working knee lifted at hip height. Rotate the hip to open the knee slightly out to the side, then bring it back to center.",
+      "cues": [
+        "Keep the movement small",
+        "Do not let the knee drop below hip height"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 6,
+      "start_s": 233,
+      "end_s": 242,
+      "phase": "main",
+      "name": "Kneeling Leg Lift",
+      "exercise_id": "kneeling-leg-lift",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "all_fours",
+      "side": "left",
+      "reps": null,
+      "targets": [
+        "glutes",
+        "hamstrings"
+      ],
+      "description": "On all fours, extend the working leg straight back at hip height and hold it there.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 7,
+      "start_s": 242,
+      "end_s": 263,
+      "phase": "main",
+      "name": "Kneeling Leg Lift",
+      "exercise_id": "kneeling-leg-lift",
+      "kind": "strength",
+      "mode": "pulse",
+      "position": "all_fours",
+      "side": "left",
+      "reps": 20,
+      "targets": [
+        "glutes",
+        "hamstrings"
+      ],
+      "description": "Pump the straight working leg up in small lifts.",
+      "cues": [
+        "Keep the hips square"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 8,
+      "start_s": 263,
+      "end_s": 268,
+      "phase": "main",
+      "name": "Child's Pose",
+      "exercise_id": "childs-pose",
+      "kind": "rest",
+      "mode": "hold",
+      "position": "kneeling",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "glutes",
+        "lower_back"
+      ],
+      "description": "Bend the knee and sit back onto the heels with the arms forward.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 9,
+      "start_s": 268,
+      "end_s": 321,
+      "phase": "main",
+      "name": "Bent-Knee Leg Lift and Cross",
+      "exercise_id": "bent-knee-leg-lift-and-cross",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "all_fours",
+      "side": "right",
+      "reps": null,
+      "targets": [
+        "glutes",
+        "hips"
+      ],
+      "description": "On all fours with the hips over the knees, lift one bent leg up behind you. Cross the knee over behind the supporting knee, lift it back up, then lower it next to the supporting knee.",
+      "cues": [
+        "Try to touch the knee down when it crosses behind"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 10,
+      "start_s": 321,
+      "end_s": 328,
+      "phase": "main",
+      "name": "Bent-Knee Leg Lift",
+      "exercise_id": "donkey-kick",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "all_fours",
+      "side": "right",
+      "reps": null,
+      "targets": [
+        "glutes"
+      ],
+      "description": "On all fours, hold the bent working knee lifted up behind you at hip height.",
+      "cues": [
+        "Breathe deeply",
+        "Do not let the knee drop"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 11,
+      "start_s": 328,
+      "end_s": 335,
+      "phase": "main",
+      "name": "Kneeling Leg Lift",
+      "exercise_id": "kneeling-leg-lift",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "all_fours",
+      "side": "right",
+      "reps": null,
+      "targets": [
+        "glutes",
+        "hamstrings"
+      ],
+      "description": "Extend the working leg straight back at hip height and hold it there.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 12,
+      "start_s": 335,
+      "end_s": 355,
+      "phase": "main",
+      "name": "Kneeling Leg Lift",
+      "exercise_id": "kneeling-leg-lift",
+      "kind": "strength",
+      "mode": "pulse",
+      "position": "all_fours",
+      "side": "right",
+      "reps": 20,
+      "targets": [
+        "glutes",
+        "hamstrings"
+      ],
+      "description": "Pump the straight working leg up in small lifts.",
+      "cues": [
+        "Keep the hips still and pump from the glute"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 13,
+      "start_s": 355,
+      "end_s": 407,
+      "phase": "main",
+      "name": "Bent-Knee Leg Lift and Cross",
+      "exercise_id": "bent-knee-leg-lift-and-cross",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "all_fours",
+      "side": "right",
+      "reps": null,
+      "variation": "with a big knee circle after the cross",
+      "targets": [
+        "glutes",
+        "hips",
+        "outer_thighs"
+      ],
+      "description": "On all fours, bend the working knee and cross it behind the supporting knee. Lift it up and circle the knee out to the side and around in a big loop.",
+      "cues": [
+        "Do not hold your breath"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 14,
+      "start_s": 407,
+      "end_s": 462,
+      "phase": "main",
+      "name": "Lifted-Knee Hip Rotation",
+      "exercise_id": "lifted-knee-hip-rotation",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "all_fours",
+      "side": "right",
+      "reps": null,
+      "targets": [
+        "glutes",
+        "hips"
+      ],
+      "description": "On all fours, hold the bent working knee lifted at hip height. Rotate the hip to open the knee slightly out to the side, then bring it back to center.",
+      "cues": [
+        "Keep the movement small",
+        "Keep the knee in line with the back"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 15,
+      "start_s": 462,
+      "end_s": 483,
+      "phase": "main",
+      "name": "Kneeling Leg Lift",
+      "exercise_id": "kneeling-leg-lift",
+      "kind": "strength",
+      "mode": "pulse",
+      "position": "all_fours",
+      "side": "right",
+      "reps": 20,
+      "targets": [
+        "glutes",
+        "hamstrings"
+      ],
+      "description": "Extend the working leg straight back and pump it up in small lifts.",
+      "cues": [
+        "Keep the hips and shoulders square"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 16,
+      "start_s": 485,
+      "end_s": 509,
+      "phase": "main",
+      "name": "Child's Pose",
+      "exercise_id": "childs-pose",
+      "kind": "rest",
+      "mode": "hold",
+      "position": "kneeling",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "glutes",
+        "lower_back"
+      ],
+      "description": "Sit back onto the heels with the arms forward and breathe to catch your breath.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 17,
+      "start_s": 509,
+      "end_s": 584,
+      "phase": "main",
+      "name": "Plank Leg Lift",
+      "exercise_id": "plank-leg-lift",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "plank",
+      "side": "alternating",
+      "reps": null,
+      "targets": [
+        "glutes",
+        "core",
+        "shoulders"
+      ],
+      "description": "From a high plank, or a forearm plank to modify, kick one straight leg up behind you and lower it, then kick the other leg.",
+      "cues": [
+        "Do not let the pelvis or back arch",
+        "Kick from the glute",
+        "Engage the core"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 18,
+      "start_s": 584,
+      "end_s": 592,
+      "phase": "cooldown",
+      "name": "Child's Pose",
+      "exercise_id": "childs-pose",
+      "kind": "rest",
+      "mode": "hold",
+      "position": "kneeling",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "lower_back",
+        "glutes"
+      ],
+      "description": "Drop to the knees and round the spine back into child's pose.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 19,
+      "start_s": 592,
+      "end_s": 604,
+      "phase": "cooldown",
+      "name": "Child's Pose",
+      "exercise_id": "childs-pose",
+      "kind": "stretch",
+      "mode": "hold",
+      "position": "kneeling",
+      "side": "left",
+      "reps": null,
+      "variation": "arms walked to one side",
+      "targets": [
+        "glutes",
+        "obliques",
+        "hips"
+      ],
+      "description": "In child's pose, walk both arms over to one side so the opposite hip drops a little lower.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 20,
+      "start_s": 604,
+      "end_s": 616,
+      "phase": "cooldown",
+      "name": "Child's Pose",
+      "exercise_id": "childs-pose",
+      "kind": "stretch",
+      "mode": "hold",
+      "position": "kneeling",
+      "side": "right",
+      "reps": null,
+      "variation": "arms walked to one side",
+      "targets": [
+        "glutes",
+        "obliques",
+        "hips"
+      ],
+      "description": "In child's pose, walk both arms over to the other side so the opposite hip drops a little lower.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 21,
+      "start_s": 616,
+      "end_s": 629,
+      "phase": "cooldown",
+      "name": "Kneeling Overhead Reach",
+      "exercise_id": "kneeling-overhead-reach",
+      "kind": "stretch",
+      "mode": "hold",
+      "position": "kneeling",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "spine",
+        "shoulders"
+      ],
+      "description": "Come back to center in child's pose, then roll up to sit on the heels. Reach both arms up to the sky, then exhale the hands to the heart.",
+      "cues": [],
+      "confidence": "high"
+    }
+  ]
+}

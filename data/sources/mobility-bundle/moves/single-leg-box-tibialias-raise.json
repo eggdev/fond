@@ -1,0 +1,39 @@
+{
+  "id": "single-leg-box-tibialias-raise",
+  "name": "Single Leg Box Tibialis Raise",
+  "kind": "strength",
+  "position": "kneeling",
+  "end_position": "kneeling",
+  "targets": [
+    "shins",
+    "ankles",
+    "feet"
+  ],
+  "unilateral": true,
+  "description": "Kneel on one knee beside a box and rest the other heel on the box top with the toes past the edge and a band looped around them. Let the toes sink down, then pull them up toward the shin against the band, pause, and lower with control.",
+  "cues": [
+    "Keep the heel fixed on the box.",
+    "Pause for a moment with the toes high.",
+    "Lower slowly against the band."
+  ],
+  "mode": "reps",
+  "rep_s": 2.3,
+  "equipment": [
+    "box",
+    "band"
+  ],
+  "videos": [
+    "61a8776b250b4bbbb4c6f0102fac69a8"
+  ],
+  "animation": {
+    "status": "approximate",
+    "motion": "own",
+    "limits": "The box and band are not drawn, so the foot and hands rest in the air. The foot is one short line, so the toe lift is small on screen."
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "The written cue says to sit on a box, but the clip shows the coach half kneeling with the working heel on the box top; the card follows the clip. About 2.3 s per rep. kb-tibialias-raise-heels-on-box is the seated, two-foot version with a kettlebell."
+}

@@ -1,0 +1,35 @@
+{
+  "id": "frog-pose-shifts",
+  "name": "Frog Pose Shifts",
+  "kind": "mobility",
+  "position": "all_fours",
+  "end_position": "all_fours",
+  "targets": [
+    "inner_thighs",
+    "hips",
+    "hip_flexors"
+  ],
+  "unilateral": false,
+  "description": "Rest on the forearms with the knees spread wide and the shins pointing back. Slowly rock the hips back toward the heels, then forward past the knees, and keep shifting back and forth.",
+  "cues": [
+    "Keep the feet a little wider than the knees if you can.",
+    "Move slowly and stay in a range you can control."
+  ],
+  "mode": "reps",
+  "rep_s": 3.3,
+  "equipment": [],
+  "videos": [
+    "fdec7a435d76489db65fb2c5042ed767"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "own",
+    "limits": ""
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "high",
+  "notes": "Filmed from the side at an angle; about 3.3 s per rock back and forward. Same movement as dynamic-frog-stretch but slower, so it has its own motion file with the same keyframes and this tempo."
+}

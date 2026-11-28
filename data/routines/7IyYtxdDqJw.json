@@ -1,0 +1,634 @@
+{
+  "video_id": "7IyYtxdDqJw",
+  "title": "Pilates Workout | Best 15 Minute Body Burn For Results",
+  "url": "https://www.youtube.com/watch?v=7IyYtxdDqJw",
+  "duration_s": 957,
+  "workout_start_s": 69,
+  "workout_end_s": 901,
+  "style": "pilates",
+  "focus": [
+    "glutes",
+    "hamstrings",
+    "core"
+  ],
+  "equipment": [],
+  "notes": "The supine sequence (hamstring stretch, crunch to single-leg bridge, kick and bridge, bridge pulses, scissors) is done twice, then the all-fours sequence (bird dog, kickback to knee tuck, cross taps, forearm leg pulses) is done twice. In the supine hamstring stretch, side names the raised leg. In the bridge moves, side names the foot on the mat; the other leg points up and does the kicks. In the all-fours moves, side names the working leg. The instructor names the left leg up first, so the first bridge side is the right foot.",
+  "segments": [
+    {
+      "n": 1,
+      "start_s": 69,
+      "end_s": 118,
+      "phase": "warmup",
+      "name": "Supine Hamstring Stretch",
+      "exercise_id": "supine-hamstring-stretch",
+      "kind": "stretch",
+      "mode": "hold",
+      "position": "supine",
+      "side": "left",
+      "reps": null,
+      "variation": "head lifted, bottom leg hovering",
+      "targets": [
+        "hamstrings",
+        "calves",
+        "core"
+      ],
+      "description": "Lie on the back and raise the left leg straight up. Hold the back of the knee or the ankle with the foot flexed. Lift the head toward the knee and hover the bottom leg just above the mat.",
+      "cues": [
+        "Flex the top foot",
+        "Bring the forehead toward the knee"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 2,
+      "start_s": 120,
+      "end_s": 199,
+      "phase": "main",
+      "name": "Crunch to Single-Leg Bridge",
+      "exercise_id": "crunch-to-single-leg-bridge",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "right",
+      "reps": null,
+      "targets": [
+        "glutes",
+        "hamstrings",
+        "core"
+      ],
+      "description": "With the left leg pointing up, bend the bottom knee in and place that foot on the mat. Lower the head and lift the hips into a single-leg bridge. Lower the hips, lift the head and shoulders, and extend the bottom leg to hover. Repeat the chain.",
+      "cues": [
+        "Move one body part at a time",
+        "Lift the shoulder blades off the mat each time"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 3,
+      "start_s": 199,
+      "end_s": 212,
+      "phase": "main",
+      "name": "Single-Leg Crunch",
+      "exercise_id": "single-leg-crunch",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "supine",
+      "side": "right",
+      "reps": null,
+      "variation": "arms overhead",
+      "targets": [
+        "core"
+      ],
+      "description": "Hold the head and shoulders lifted with the left leg pointing up and the right leg hovering. Reach the arms up and then overhead.",
+      "cues": [
+        "Engage the core"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 4,
+      "start_s": 212,
+      "end_s": 236,
+      "phase": "main",
+      "name": "Supine Knee Tuck",
+      "exercise_id": "supine-knee-tuck",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "right",
+      "reps": null,
+      "variation": "arms overhead, other leg vertical",
+      "targets": [
+        "core",
+        "hips"
+      ],
+      "description": "With the head and shoulders lifted and the left leg straight up, draw the right knee in toward the chest and extend it back out to hover.",
+      "cues": [
+        "Keep the other leg straight up",
+        "Keep the arms by the sides if overhead is too hard"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 5,
+      "start_s": 236,
+      "end_s": 287,
+      "phase": "main",
+      "name": "Single-Leg Bridge with Leg Kick",
+      "exercise_id": "single-leg-bridge-with-leg-kick",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "right",
+      "reps": null,
+      "targets": [
+        "glutes",
+        "hamstrings",
+        "core"
+      ],
+      "description": "Lie down with the right foot on the mat and the left leg pointing up with the foot flexed. Lower the straight left leg, kick it up, then lift the hips into a single-leg bridge. Lower the hips and repeat.",
+      "cues": [
+        "Keep the top foot flexed",
+        "Keep the kicking leg straight",
+        "Lift into the bridge with power"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 6,
+      "start_s": 287,
+      "end_s": 309,
+      "phase": "main",
+      "name": "Single-Leg Bridge",
+      "exercise_id": "single-leg-glute-bridge",
+      "kind": "strength",
+      "mode": "pulse",
+      "position": "supine",
+      "side": "right",
+      "reps": null,
+      "variation": "pointing and flexing the lifted foot",
+      "targets": [
+        "glutes",
+        "hamstrings",
+        "calves"
+      ],
+      "description": "Hold a single-leg bridge with the left leg pointing up. Pulse the hips down and up, pointing the lifted foot on the way down and flexing it on the way up.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 7,
+      "start_s": 313,
+      "end_s": 345,
+      "phase": "main",
+      "name": "Single Straight-Leg Stretch",
+      "exercise_id": "scissors",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "alternating",
+      "reps": null,
+      "targets": [
+        "core",
+        "hamstrings"
+      ],
+      "description": "Lift the head and shoulders and hold one straight leg up while the other lowers. Pump the top leg toward you twice, then switch legs in a scissor motion.",
+      "cues": [
+        "Exhale as you switch"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "n": 8,
+      "start_s": 345,
+      "end_s": 382,
+      "phase": "main",
+      "name": "Supine Hamstring Stretch",
+      "exercise_id": "supine-hamstring-stretch",
+      "kind": "stretch",
+      "mode": "hold",
+      "position": "supine",
+      "side": "right",
+      "reps": null,
+      "variation": "head lifted, bottom leg hovering",
+      "targets": [
+        "hamstrings",
+        "calves",
+        "core"
+      ],
+      "description": "Lie on the back, hold the right leg straight up with the foot flexed and the hands behind the knee or ankle. Lift the shoulders toward the knee and hover the left leg just above the floor.",
+      "cues": [
+        "Use the core to lift the shoulders",
+        "Try to bring the forehead to the knee"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 9,
+      "start_s": 382,
+      "end_s": 449,
+      "phase": "main",
+      "name": "Crunch to Single-Leg Bridge",
+      "exercise_id": "crunch-to-single-leg-bridge",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "left",
+      "reps": null,
+      "targets": [
+        "glutes",
+        "hamstrings",
+        "core"
+      ],
+      "description": "With the right leg pointing up, bend the left knee in and place the foot on the mat. Lower the head and lift the hips into a single-leg bridge. Lower the hips, lift the head and shoulders, and extend the left leg to hover. Repeat the chain.",
+      "cues": [
+        "Lift the hips as high as you can",
+        "Lift the shoulder blades off the mat each time"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 10,
+      "start_s": 449,
+      "end_s": 457,
+      "phase": "main",
+      "name": "Single-Leg Crunch",
+      "exercise_id": "single-leg-crunch",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "supine",
+      "side": "left",
+      "reps": null,
+      "targets": [
+        "core"
+      ],
+      "description": "Hold the head and shoulders lifted with the right leg pointing up and the left leg extended and hovering.",
+      "cues": [
+        "Pull the navel into the spine"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 11,
+      "start_s": 457,
+      "end_s": 504,
+      "phase": "main",
+      "name": "Single-Leg Bridge with Leg Kick",
+      "exercise_id": "single-leg-bridge-with-leg-kick",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "left",
+      "reps": null,
+      "targets": [
+        "glutes",
+        "hamstrings",
+        "core"
+      ],
+      "description": "Lie down with the left foot on the mat and the right leg pointing up with the foot flexed. Lower the straight right leg, kick it up, then lift the hips into a single-leg bridge. Lower the hips and repeat.",
+      "cues": [
+        "Keep the top foot flexed",
+        "Keep the neck relaxed",
+        "Kick as if to touch the ceiling"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 12,
+      "start_s": 504,
+      "end_s": 527,
+      "phase": "main",
+      "name": "Single-Leg Bridge",
+      "exercise_id": "single-leg-glute-bridge",
+      "kind": "strength",
+      "mode": "pulse",
+      "position": "supine",
+      "side": "left",
+      "reps": 10,
+      "variation": "pointing and flexing the lifted foot",
+      "targets": [
+        "glutes",
+        "hamstrings",
+        "calves"
+      ],
+      "description": "Hold a single-leg bridge with the right leg pointing up. Pulse the hips up and down, pointing and flexing the lifted foot with each pulse.",
+      "cues": [
+        "Lift as high as you can"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 13,
+      "start_s": 527,
+      "end_s": 563,
+      "phase": "main",
+      "name": "Single Straight-Leg Stretch",
+      "exercise_id": "scissors",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "alternating",
+      "reps": null,
+      "targets": [
+        "core",
+        "hamstrings"
+      ],
+      "description": "Lift the head and shoulders, hold one straight leg up with one hand behind the knee and one on the ankle, and pump it toward you. Switch legs in a scissor motion.",
+      "cues": [
+        "Use the lower abs"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "n": 14,
+      "start_s": 568,
+      "end_s": 581,
+      "phase": "main",
+      "name": "High Plank",
+      "exercise_id": "high-plank",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "plank",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "core",
+        "shoulders"
+      ],
+      "description": "Roll up, cross the ankles and come over to a straight-arm plank with the shoulders above the wrists.",
+      "cues": [
+        "Pull the navel into the spine"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 15,
+      "start_s": 581,
+      "end_s": 597,
+      "phase": "main",
+      "name": "Bear Plank",
+      "exercise_id": "bear-plank",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "all_fours",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "core",
+        "shoulders",
+        "quads"
+      ],
+      "description": "From plank, bend the knees and take two small steps forward so the hips are over the knees and the knees hover just above the floor. Hold with a flat back.",
+      "cues": [
+        "Keep the back straight",
+        "Hips directly over the knees"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 16,
+      "start_s": 597,
+      "end_s": 613,
+      "phase": "main",
+      "name": "Bird Dog",
+      "exercise_id": "bird-dog",
+      "kind": "balance",
+      "mode": "hold",
+      "position": "all_fours",
+      "side": "right",
+      "reps": null,
+      "targets": [
+        "core",
+        "glutes",
+        "lower_back"
+      ],
+      "description": "Lower the knees to the mat. Extend the right leg back and the left arm forward in one straight line from fingertips to toes, and hold.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 17,
+      "start_s": 613,
+      "end_s": 664,
+      "phase": "main",
+      "name": "Kickback to Plank Knee Tuck",
+      "exercise_id": "kickback-to-plank-knee-tuck",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "all_fours",
+      "side": "right",
+      "reps": null,
+      "targets": [
+        "glutes",
+        "core",
+        "hamstrings"
+      ],
+      "description": "With both hands down and the right leg extended, tap the right toes to the floor and kick the leg up. Then draw the right knee to the chest while straightening the other leg so the knee lifts off the mat.",
+      "cues": [
+        "Use the glutes to kick",
+        "To make it easier, keep the bottom knee on the mat"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "n": 18,
+      "start_s": 664,
+      "end_s": 693,
+      "phase": "main",
+      "name": "Kneeling Leg Cross Tap",
+      "exercise_id": "kneeling-leg-cross-tap",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "all_fours",
+      "side": "right",
+      "reps": null,
+      "targets": [
+        "glutes",
+        "outer_thighs",
+        "hips"
+      ],
+      "description": "On hands and knees with the right leg extended and the foot flexed, lift the leg and tap the toes down toward one side of the mat, then lift and tap toward the other side.",
+      "cues": [
+        "Lift the leg as high as you can between taps"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 19,
+      "start_s": 693,
+      "end_s": 714,
+      "phase": "main",
+      "name": "Kneeling Straight-Leg Lift",
+      "exercise_id": "straight-leg-glute-kickback",
+      "kind": "strength",
+      "mode": "pulse",
+      "position": "all_fours",
+      "side": "right",
+      "reps": 20,
+      "variation": "on the forearms",
+      "targets": [
+        "glutes",
+        "hamstrings"
+      ],
+      "description": "Lower onto the forearms with the right leg extended straight back. Pulse the straight leg up in small movements.",
+      "cues": [
+        "Keep the knee straight"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 20,
+      "start_s": 719,
+      "end_s": 735,
+      "phase": "main",
+      "name": "Bear Plank",
+      "exercise_id": "bear-plank",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "all_fours",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "core",
+        "shoulders",
+        "quads"
+      ],
+      "description": "On the hands, tuck the toes under and lift the knees to hover just above the mat. Hold.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 21,
+      "start_s": 735,
+      "end_s": 755,
+      "phase": "main",
+      "name": "Bird Dog",
+      "exercise_id": "bird-dog",
+      "kind": "balance",
+      "mode": "hold",
+      "position": "all_fours",
+      "side": "left",
+      "reps": null,
+      "targets": [
+        "core",
+        "glutes",
+        "lower_back"
+      ],
+      "description": "Lower the knees to the mat. Extend the left leg back and the right arm forward, and hold without moving.",
+      "cues": [
+        "Pull the navel into the spine"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 22,
+      "start_s": 755,
+      "end_s": 809,
+      "phase": "main",
+      "name": "Kickback to Plank Knee Tuck",
+      "exercise_id": "kickback-to-plank-knee-tuck",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "all_fours",
+      "side": "left",
+      "reps": null,
+      "targets": [
+        "glutes",
+        "core",
+        "hamstrings"
+      ],
+      "description": "With both hands down and the left leg extended, kick the leg up. Then draw the left knee to the chest while straightening the other leg so the knee lifts off the mat.",
+      "cues": [
+        "Spread the weight evenly between the hands and the top of the foot",
+        "Use the glutes to kick"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "n": 23,
+      "start_s": 809,
+      "end_s": 834,
+      "phase": "main",
+      "name": "Kneeling Leg Cross Tap",
+      "exercise_id": "kneeling-leg-cross-tap",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "all_fours",
+      "side": "left",
+      "reps": null,
+      "targets": [
+        "glutes",
+        "outer_thighs",
+        "hips"
+      ],
+      "description": "On hands and knees with the left leg extended, lift the leg and tap the toes toward one corner of the mat, then lift and tap toward the other corner.",
+      "cues": [
+        "Kick the leg as high as you can"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 24,
+      "start_s": 834,
+      "end_s": 857,
+      "phase": "main",
+      "name": "Kneeling Straight-Leg Lift",
+      "exercise_id": "straight-leg-glute-kickback",
+      "kind": "strength",
+      "mode": "pulse",
+      "position": "all_fours",
+      "side": "left",
+      "reps": 20,
+      "variation": "on the forearms",
+      "targets": [
+        "glutes",
+        "hamstrings"
+      ],
+      "description": "Lower onto the forearms with the left leg extended straight back and the foot flexed. Pulse the straight leg up in small movements.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 25,
+      "start_s": 857,
+      "end_s": 885,
+      "phase": "main",
+      "name": "Forearm Plank",
+      "exercise_id": "forearm-plank",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "plank",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "core",
+        "shoulders"
+      ],
+      "description": "Stay on the elbows and step back into a forearm plank. Hold and breathe deeply.",
+      "cues": [
+        "Draw the belly button toward the lower back"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 26,
+      "start_s": 885,
+      "end_s": 891,
+      "phase": "cooldown",
+      "name": "Child's Pose",
+      "exercise_id": "childs-pose",
+      "kind": "rest",
+      "mode": "hold",
+      "position": "kneeling",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "shoulders",
+        "lower_back"
+      ],
+      "description": "Lower to the knees and walk back into Child's Pose with the head down and the arms stretched forward.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 27,
+      "start_s": 891,
+      "end_s": 901,
+      "phase": "cooldown",
+      "name": "Overhead Reach Breath",
+      "exercise_id": "kneeling-overhead-reach",
+      "kind": "breath",
+      "mode": "reps",
+      "position": "kneeling",
+      "side": "both",
+      "reps": 1,
+      "targets": [
+        "shoulders",
+        "spine"
+      ],
+      "description": "Come up to sitting, reach both arms up to stretch, then exhale and bring the hands to the heart.",
+      "cues": [],
+      "confidence": "high"
+    }
+  ]
+}

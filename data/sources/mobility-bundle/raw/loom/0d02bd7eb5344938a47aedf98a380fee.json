@@ -1,0 +1,25 @@
+{
+ "provider": "loom",
+ "id": "0d02bd7eb5344938a47aedf98a380fee",
+ "share_url": "https://www.loom.com/share/0d02bd7eb5344938a47aedf98a380fee",
+ "oembed_url": "https://www.loom.com/v1/oembed?url=https%3A%2F%2Fwww.loom.com%2Fshare%2F0d02bd7eb5344938a47aedf98a380fee",
+ "fetched_at": "2026-11-16T15:17:25Z",
+ "status": "ok",
+ "http_status": 200,
+ "error": null,
+ "blocks_linking": 3,
+ "oembed": {
+  "type": "video",
+  "version": "1.0",
+  "html": "<iframe src=\"https://www.loom.com/embed/0d02bd7eb5344938a47aedf98a380fee\" frameborder=\"0\" width=\"3840\" height=\"2880\" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>",
+  "height": 2880,
+  "width": 3840,
+  "provider_name": "Loom",
+  "provider_url": "https://www.loom.com",
+  "thumbnail_height": 2880,
+  "thumbnail_width": 3840,
+  "thumbnail_url": "https://cdn.loom.com/sessions/thumbnails/0d02bd7eb5344938a47aedf98a380fee-00001.gif",
+  "duration": 17.978333,
+  "title": "Forward Fold Tibialias Rasies"
+ }
+}

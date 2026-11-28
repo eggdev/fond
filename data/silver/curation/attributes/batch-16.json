@@ -1,0 +1,2731 @@
+{
+ "banded-front-rack-stretch": {
+  "kind": "stretch",
+  "patterns": [
+   "stretch"
+  ],
+  "targets": {
+   "primary": [
+    "lats",
+    "triceps",
+    "shoulders"
+   ],
+   "secondary": [
+    "wrists"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "hold_sequence",
+   "cool_down"
+  ],
+  "position": "kneeling",
+  "end_position": "kneeling",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "hold"
+  ],
+  "default_mode": "hold",
+  "typical": {
+   "hold_s": [
+    30,
+    60
+   ]
+  },
+  "rep_s": null,
+  "setup_s": 20,
+  "load": "none",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "band",
+     "count": 1
+    },
+    {
+     "item": "anchor",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "childs-pose",
+   "wrist-stretch"
+  ],
+  "related": [
+   "banded-lat-stretch"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Loop a band over a high anchor and put one arm through it so the band sits just above the elbow. Kneel facing away from the anchor, bend the elbow so the hand rests near the same shoulder, and let the band pull the elbow up. Sink the chest down and hold, then change arms.",
+  "cues": [
+   "Keep the elbow pointing up toward the anchor.",
+   "Keep the fingers relaxed near the shoulder.",
+   "Breathe slowly and let the arm open a little more on each breath."
+  ],
+  "confidence": "medium",
+  "notes": "Usual set-up worked out from the name: band anchored high, elbow in the band, kneeling. Some gyms do it standing."
+ },
+ "banded-hamstring-floss": {
+  "kind": "mobility",
+  "patterns": [
+   "stretch"
+  ],
+  "targets": {
+   "primary": [
+    "hamstrings"
+   ],
+   "secondary": [
+    "calves",
+    "hips"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "cool_down"
+  ],
+  "position": "supine",
+  "end_position": "supine",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "work_time",
+   "reps"
+  ],
+  "default_mode": "work_time",
+  "typical": {
+   "work_s": [
+    30,
+    60
+   ],
+   "reps": [
+    8,
+    12
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 10,
+  "load": "none",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "band",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "supine-hamstring-stretch"
+  ],
+  "related": [],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Lie on your back with a band looped around one foot and an end in each hand. Raise that leg until you feel a stretch behind the thigh, then bend and straighten the knee again and again, or point and flex the foot, to move the hamstring through the stretch. Change legs after the set.",
+  "cues": [
+   "Keep the other leg long on the floor.",
+   "Use the band to guide the leg, not to yank it.",
+   "Straighten the knee only as far as you can without pain."
+  ],
+  "confidence": "medium",
+  "notes": "The gym alias says 'distraction': some coaches also pull the hip with a second band anchored behind. Written here as the simple home version with one band around the foot."
+ },
+ "banded-hip-flexor-stretch": {
+  "kind": "stretch",
+  "patterns": [
+   "stretch"
+  ],
+  "targets": {
+   "primary": [
+    "hip_flexors",
+    "quads"
+   ],
+   "secondary": [
+    "glutes"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "hold_sequence",
+   "cool_down"
+  ],
+  "position": "kneeling",
+  "end_position": "kneeling",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "hold"
+  ],
+  "default_mode": "hold",
+  "typical": {
+   "hold_s": [
+    30,
+    60
+   ]
+  },
+  "rep_s": null,
+  "setup_s": 20,
+  "load": "none",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "band",
+     "count": 1
+    },
+    {
+     "item": "anchor",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "couch-stretch",
+   "low-lunge",
+   "kneeling-hip-flexor-stretch-with-reach"
+  ],
+  "related": [],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Tie a band to a low anchor behind you and loop it around the top of one thigh, close to the hip. Kneel on that knee with the other foot forward, so the band pulls the hip forward. Squeeze the glute of the back leg, shift the hips forward a little and hold, then change sides.",
+  "cues": [
+   "Squeeze the glute of the kneeling leg.",
+   "Keep the trunk tall; do not arch the lower back.",
+   "Move the hips forward only a little."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "banded-lat-stretch": {
+  "kind": "stretch",
+  "patterns": [
+   "stretch"
+  ],
+  "targets": {
+   "primary": [
+    "lats"
+   ],
+   "secondary": [
+    "shoulders",
+    "triceps",
+    "obliques"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "hold_sequence",
+   "cool_down"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "hold"
+  ],
+  "default_mode": "hold",
+  "typical": {
+   "hold_s": [
+    30,
+    60
+   ]
+  },
+  "rep_s": null,
+  "setup_s": 20,
+  "load": "none",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "band",
+     "count": 1
+    },
+    {
+     "item": "anchor",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "childs-pose",
+   "kneeling-side-stretch"
+  ],
+  "related": [],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Tie a band to a high anchor and hold the loop with one hand, arm straight. Step back and push the hips back so the trunk bends forward and the arm is pulled overhead. Let the side of the back lengthen and hold, then change arms.",
+  "cues": [
+   "Push the hips back and away from the anchor.",
+   "Let the head drop between the arms.",
+   "Turn the hips a little away to feel more stretch along the side."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "cone-banded-march": {
+  "kind": "mobility",
+  "patterns": [
+   "isolation_lower",
+   "locomotion"
+  ],
+  "targets": {
+   "primary": [
+    "hip_flexors"
+   ],
+   "secondary": [
+    "core",
+    "glutes",
+    "calves"
+   ]
+  },
+  "fits": [
+   "warm_up"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "alternating",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    15
+   ]
+  },
+  "rep_s": 1.5,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "mini_band",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "high-knee",
+   "standing-knee-drive-extension"
+  ],
+  "related": [],
+  "intensity": 1,
+  "impact": "low",
+  "skill": 1,
+  "description": "Stand tall with a small loop band around both feet. Drive one knee up to hip height against the band while the standing foot stays flat, then put it down and drive the other knee up. Keep marching at a steady pace, in place or slowly forward.",
+  "cues": [
+   "Stand tall and do not lean back.",
+   "Lift the knee to hip height each time.",
+   "Land the foot under the hip."
+  ],
+  "confidence": "medium",
+  "notes": "'Cone' in the gym name suggests marching forward between cones; written as an in-place drill, so no open_floor. The gym lists a band; a small loop band around the feet is the usual way."
+ },
+ "banded-overhead-opener": {
+  "kind": "mobility",
+  "patterns": [
+   "joint_mobility"
+  ],
+  "targets": {
+   "primary": [
+    "shoulders",
+    "upper_back"
+   ],
+   "secondary": [
+    "chest",
+    "lats"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "cool_down"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    10,
+    15
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 10,
+  "load": "none",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "band",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "wall-angel",
+   "banded-pass-through",
+   "shoulder-circles"
+  ],
+  "related": [
+   "banded-pass-through"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Stand tall and hold a band overhead with the hands wide and the arms straight. Pull the band apart and move the arms back behind the ears to open the chest and shoulders. Return to the start with control and repeat.",
+  "cues": [
+   "Keep the ribs down; do not arch the lower back.",
+   "Keep the arms straight.",
+   "Move only as far back as the shoulders allow."
+  ],
+  "confidence": "low",
+  "notes": "The source holds only the name and 'band', used once in a warm up. The exact movement is a guess; check it."
+ },
+ "banded-pass-through": {
+  "kind": "mobility",
+  "patterns": [
+   "joint_mobility"
+  ],
+  "targets": {
+   "primary": [
+    "shoulders"
+   ],
+   "secondary": [
+    "chest",
+    "upper_back"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "cool_down"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps",
+   "work_time"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    10,
+    15
+   ],
+   "work_s": [
+    30,
+    60
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 10,
+  "load": "none",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "band",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "shoulder-circles",
+   "pvc-pass-through"
+  ],
+  "related": [
+   "pvc-pass-through"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Stand tall and hold a band in front of the hips with a wide grip. Keeping the arms straight, lift the band up over the head and down behind the body until it touches the lower back. Bring it back over the head to the front and repeat.",
+  "cues": [
+   "Keep the arms straight the whole time.",
+   "Take a wider grip if the shoulders bend the elbows.",
+   "Keep the ribs down as the band goes overhead."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "mini-band-wall-slide": {
+  "kind": "mobility",
+  "patterns": [
+   "joint_mobility"
+  ],
+  "targets": {
+   "primary": [
+    "shoulders",
+    "upper_back"
+   ],
+   "secondary": [
+    "traps"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "cool_down"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    12
+   ]
+  },
+  "rep_s": 3.6,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "mini_band",
+     "count": 1
+    },
+    {
+     "item": "wall",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "scapular-wall-slide",
+   "wall-angel"
+  ],
+  "related": [],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Stand facing a wall with a small band around the wrists and the forearms upright against the wall, elbows at shoulder height. Slide the arms up the wall until they are straight overhead, pressing the wrists apart against the band, then slide them back down with control.",
+  "cues": [
+   "Push the wrists apart for the whole set.",
+   "Keep the ribs tucked as the arms go up.",
+   "Take the arms down slowly."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "banded-bar-muscle-up": {
+  "kind": "skill",
+  "patterns": [
+   "pull_vertical",
+   "push_vertical"
+  ],
+  "targets": {
+   "primary": [
+    "lats",
+    "triceps",
+    "shoulders"
+   ],
+   "secondary": [
+    "biceps",
+    "chest",
+    "core"
+   ]
+  },
+  "fits": [
+   "strength_sets",
+   "conditioning"
+  ],
+  "position": "hanging",
+  "end_position": "hanging",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    3,
+    6
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 20,
+  "load": "assisted",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "pull_up_bar",
+     "count": 1
+    },
+    {
+     "item": "band",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "jumping-bar-muscle-up",
+   "banded-strict-pull-up",
+   "burpee-pull-up"
+  ],
+  "related": [
+   "bar-muscle-up",
+   "jumping-bar-muscle-up"
+  ],
+  "intensity": 2,
+  "impact": "low",
+  "skill": 3,
+  "description": "Loop a band over a pull up bar, put the feet or knees in it and hang below the bar. Swing, pull the hips and chest to the bar, then turn the wrists over the bar and press up until the arms are straight above it. Lower back to a hang with control.",
+  "cues": [
+   "Pull the bar toward the hips, not the chin.",
+   "Turn the wrists over the bar fast.",
+   "Finish with the arms locked out above the bar."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "banded-strict-pull-up": {
+  "kind": "strength",
+  "patterns": [
+   "pull_vertical"
+  ],
+  "targets": {
+   "primary": [
+    "lats",
+    "biceps"
+   ],
+   "secondary": [
+    "upper_back",
+    "forearms",
+    "core"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "hanging",
+  "end_position": "hanging",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    5,
+    10
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 20,
+  "load": "assisted",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "pull_up_bar",
+     "count": 1
+    },
+    {
+     "item": "band",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "banded-lat-pull-down",
+   "ring-row",
+   "strict-pull-up"
+  ],
+  "related": [
+   "strict-pull-up"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Loop a band over a pull up bar, step one foot or knee into it and hang with straight arms. Pull up without any swing until the chin passes the bar, with the band taking some of your weight. Lower slowly until the arms are straight again.",
+  "cues": [
+   "Keep the legs still; no kicking.",
+   "Pull the elbows down toward the ribs.",
+   "Lower slowly to straight arms.",
+   "Choose a band that lets you finish every rep."
+  ],
+  "confidence": "high",
+  "notes": "Merged from: Assisted Strict Pull Up."
+ },
+ "banded-big-toe-abduction": {
+  "kind": "strength",
+  "patterns": [
+   "isolation_lower"
+  ],
+  "targets": {
+   "primary": [
+    "feet"
+   ],
+   "secondary": [
+    "ankles"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit"
+  ],
+  "position": "on_bench",
+  "end_position": "on_bench",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    10,
+    15
+   ]
+  },
+  "rep_s": 2.5,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "band",
+     "count": 1
+    },
+    {
+     "item": "bench",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "band",
+     "count": 1
+    },
+    {
+     "item": "chair",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "short-foot-exercise"
+  ],
+  "related": [],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Sit on a bench with the feet flat and a light band looped around one big toe, the other end held out to the side so it pulls the toe inward. Keeping the heel and the ball of the foot down, move the big toe outward away from the other toes against the band, then let it return slowly.",
+  "cues": [
+   "Keep the heel and the ball of the foot on the floor.",
+   "Move only the big toe.",
+   "Use a lighter band if the toe hardly moves."
+  ],
+  "confidence": "high",
+  "notes": "The source position is seated; written as on_bench because the person sits on a bench or chair, not on the floor."
+ },
+ "banded-clamshell": {
+  "kind": "strength",
+  "patterns": [
+   "isolation_lower"
+  ],
+  "targets": {
+   "primary": [
+    "glutes",
+    "outer_thighs"
+   ],
+   "secondary": [
+    "hips"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "side_lying",
+  "end_position": "side_lying",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    12,
+    20
+   ]
+  },
+  "rep_s": 2.4,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "mini_band",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "clamshell",
+   "side-lying-leg-lift"
+  ],
+  "related": [],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Lie on your side with a band just above the knees, hips and knees bent and the feet stacked together. Keeping the feet touching and the hips stacked, lift the top knee up and away from the bottom one, then lower it slowly.",
+  "cues": [
+   "Keep the hips stacked; do not roll back.",
+   "Keep the feet together.",
+   "Lower the knee slowly against the band."
+  ],
+  "confidence": "high",
+  "notes": "Merged from: Banded Clamshell With Hold."
+ },
+ "banded-terminal-knee-extension": {
+  "kind": "strength",
+  "patterns": [
+   "isolation_lower"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "knees"
+   ],
+   "secondary": []
+  },
+  "fits": [
+   "warm_up",
+   "circuit"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    12,
+    20
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 20,
+  "load": "external",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "band",
+     "count": 1
+    },
+    {
+     "item": "anchor",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "standing-knee-drive-extension",
+   "banded-leg-extension"
+  ],
+  "related": [],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Anchor a band in front of you at knee height and loop it behind one knee, holding something for balance. Let the band pull the knee forward into a slight bend with the heel down, then push the knee back until the leg is fully straight and squeeze the thigh. Repeat, then change legs.",
+  "cues": [
+   "Keep the heel of the working foot down.",
+   "Straighten the knee fully and squeeze the front of the thigh.",
+   "Make the bend smaller if the knee hurts."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "half-kneeling-anti-rotation-press": {
+  "kind": "strength",
+  "patterns": [
+   "core_brace"
+  ],
+  "targets": {
+   "primary": [
+    "core",
+    "obliques"
+   ],
+   "secondary": [
+    "shoulders",
+    "glutes"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit"
+  ],
+  "position": "kneeling",
+  "end_position": "kneeling",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    12
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 20,
+  "load": "external",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "band",
+     "count": 1
+    },
+    {
+     "item": "anchor",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "cable_machine",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "bird-dog",
+   "standing-banded-pallof-press"
+  ],
+  "related": [],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Half kneel side-on to a band anchor, one knee down and the other foot forward, holding the band with both hands at the middle of the chest. Push the hands straight out in front until the arms are long, hold the trunk square against the pull of the band, then bring the hands back to the chest.",
+  "cues": [
+   "Keep the chest facing forward; do not let the band turn you.",
+   "Squeeze the glute of the kneeling leg.",
+   "Press out and come back slowly."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "hollow-hold-banded-march": {
+  "kind": "strength",
+  "patterns": [
+   "core_brace",
+   "core_flex"
+  ],
+  "targets": {
+   "primary": [
+    "core",
+    "hip_flexors"
+   ],
+   "secondary": [
+    "quads"
+   ]
+  },
+  "fits": [
+   "circuit"
+  ],
+  "position": "supine",
+  "end_position": "supine",
+  "side_mode": "alternating",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    6,
+    12
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "mini_band",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "dead-bug",
+   "hollow-hold"
+  ],
+  "related": [
+   "hollow-hold"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Lie on your back with a small band around both feet, hands behind the head, head and shoulders lifted and the lower back pressed into the floor. With both feet off the floor, pull one knee in toward the chest while the other leg reaches out long and low against the band. Switch legs in a slow march.",
+  "cues": [
+   "Keep the lower back flat on the floor.",
+   "Keep the shoulders lifted for the whole set.",
+   "Reach the long leg out against the band before you switch."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "lying-banded-single-leg-knee-drive": {
+  "kind": "strength",
+  "patterns": [
+   "core_flex"
+  ],
+  "targets": {
+   "primary": [
+    "hip_flexors",
+    "core"
+   ],
+   "secondary": [
+    "quads"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit"
+  ],
+  "position": "supine",
+  "end_position": "supine",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    10,
+    15
+   ]
+  },
+  "rep_s": 2,
+  "setup_s": 20,
+  "load": "external",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "band",
+     "count": 1
+    },
+    {
+     "item": "anchor",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "supine-knee-tuck",
+   "dead-bug"
+  ],
+  "related": [
+   "side-lying-hip-flexor-cable-knee-drives"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Lie on your back with the arms out to the sides and a band from an anchor past the feet looped over one foot. Drive that knee up toward the chest against the band while the other leg stays long, then push the leg back out with control. Finish the set, then change legs.",
+  "cues": [
+   "Keep the lower back flat on the floor.",
+   "Push the leg back out slowly.",
+   "Keep the other leg still."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "midline-banded-lunge": {
+  "kind": "strength",
+  "patterns": [
+   "lunge"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "knees",
+    "hips"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    12
+   ]
+  },
+  "rep_s": 4.5,
+  "setup_s": 20,
+  "load": "bodyweight",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "band",
+     "count": 1
+    },
+    {
+     "item": "anchor",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "lunge",
+   "reverse-lunge"
+  ],
+  "related": [],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Stand in a split stance with a band looped around the front knee and anchored to the side so it pulls the knee sideways, hands on the hips. Lower slowly straight down until the back knee nearly touches the floor, keeping the front knee pointing forward against the band. Stand back up and repeat, then change legs.",
+  "cues": [
+   "Do not let the band pull the knee in or out.",
+   "Lower slowly and stay tall.",
+   "Keep most of the weight on the front foot."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "side-lying-banded-hip-abduction": {
+  "kind": "strength",
+  "patterns": [
+   "isolation_lower"
+  ],
+  "targets": {
+   "primary": [
+    "glutes",
+    "outer_thighs"
+   ],
+   "secondary": [
+    "hips"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit"
+  ],
+  "position": "side_lying",
+  "end_position": "side_lying",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    12,
+    20
+   ]
+  },
+  "rep_s": 2.5,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "mini_band",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "side-lying-leg-lift",
+   "clamshell"
+  ],
+  "related": [],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Lie on your side with the legs straight and a band around the thighs, head resting on the lower arm. Lift the top leg up against the band, keeping the hips stacked, then lower it slowly.",
+  "cues": [
+   "Do not roll the hips back.",
+   "Lead with the heel.",
+   "Lower slowly, without a swing."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "single-leg-box-tibialis-raise": {
+  "kind": "strength",
+  "patterns": [
+   "isolation_lower"
+  ],
+  "targets": {
+   "primary": [
+    "shins"
+   ],
+   "secondary": [
+    "ankles",
+    "feet"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit"
+  ],
+  "position": "kneeling",
+  "end_position": "kneeling",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    12,
+    20
+   ]
+  },
+  "rep_s": 2.3,
+  "setup_s": 20,
+  "load": "external",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "box",
+     "count": 1
+    },
+    {
+     "item": "band",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "wall-tibialis-raise",
+   "wall-tibialis-raises-single-leg-1-ft-from-wall"
+  ],
+  "related": [],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Kneel on one knee beside a box and rest the other heel on the box top with the toes past the edge and a band looped around them. Let the toes sink down, then pull them up toward the shin against the band, pause, and lower with control.",
+  "cues": [
+   "Keep the heel fixed on the box.",
+   "Pause for a moment with the toes high.",
+   "Lower slowly against the band."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "bar-muscle-up": {
+  "kind": "skill",
+  "patterns": [
+   "pull_vertical",
+   "push_vertical"
+  ],
+  "targets": {
+   "primary": [
+    "lats",
+    "triceps",
+    "shoulders"
+   ],
+   "secondary": [
+    "biceps",
+    "chest",
+    "core",
+    "forearms"
+   ]
+  },
+  "fits": [
+   "strength_sets",
+   "conditioning"
+  ],
+  "position": "hanging",
+  "end_position": "hanging",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    3,
+    8
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "pull_up_bar",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "chest-to-bar-pull-up",
+   "burpee-pull-up",
+   "pull-up"
+  ],
+  "related": [
+   "vested-bar-muscle-up",
+   "ring-muscle-up",
+   "jumping-bar-muscle-up"
+  ],
+  "intensity": 2,
+  "impact": "low",
+  "skill": 3,
+  "description": "Hang from a pull up bar with an overhand grip. Swing from a hollow to an arch position, then pull the hips and chest hard to the bar, turn the wrists over it and press up until the arms are straight above the bar. Lower back down to a hang under control.",
+  "cues": [
+   "Pull the bar to the hips, not to the chin.",
+   "Keep the arms fairly straight during the swing.",
+   "Turn the chest over the bar quickly.",
+   "Lock the arms out at the top."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "burpee-bar-muscle-up": {
+  "kind": "skill",
+  "patterns": [
+   "pull_vertical",
+   "jump"
+  ],
+  "targets": {
+   "primary": [
+    "lats",
+    "chest",
+    "quads"
+   ],
+   "secondary": [
+    "shoulders",
+    "core",
+    "biceps",
+    "triceps"
+   ]
+  },
+  "fits": [
+   "conditioning"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    3,
+    8
+   ]
+  },
+  "rep_s": 6,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "pull_up_bar",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "burpee",
+   "burpee-pull-up",
+   "burpee-chest-to-bar-pull-up"
+  ],
+  "related": [
+   "bar-muscle-up",
+   "burpee-pull-up"
+  ],
+  "intensity": 3,
+  "impact": "high",
+  "skill": 3,
+  "description": "Stand facing a pull up bar. Drop the chest to the floor, come back up to the feet and jump to grab the bar. Do one bar muscle up to straight arms above the bar, then drop back down to the floor.",
+  "cues": [
+   "Move straight from the burpee into the jump.",
+   "Use the jump to start the swing.",
+   "Land with soft knees when you drop down."
+  ],
+  "confidence": "medium",
+  "notes": ""
+ },
+ "burpee-chest-to-bar-pull-up": {
+  "kind": "cardio",
+  "patterns": [
+   "jump",
+   "pull_vertical"
+  ],
+  "targets": {
+   "primary": [
+    "lats",
+    "chest",
+    "quads"
+   ],
+   "secondary": [
+    "biceps",
+    "core",
+    "shoulders",
+    "triceps"
+   ]
+  },
+  "fits": [
+   "conditioning"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    5,
+    10
+   ]
+  },
+  "rep_s": 5,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "pull_up_bar",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "burpee",
+   "burpee-pull-up"
+  ],
+  "related": [
+   "chest-to-bar-pull-up",
+   "burpee-pull-up"
+  ],
+  "intensity": 3,
+  "impact": "high",
+  "skill": 2,
+  "description": "Stand under a pull up bar. Drop the chest to the floor, come back up to the feet and jump to grab the bar. Pull until the chest touches the bar, then drop back down to the floor for the next rep.",
+  "cues": [
+   "Lie down and stand up in one smooth move.",
+   "Jump straight up into the pull.",
+   "Touch the bar with the chest, below the collarbone."
+  ],
+  "confidence": "medium",
+  "notes": ""
+ },
+ "burpee-knee-to-chest": {
+  "kind": "cardio",
+  "patterns": [
+   "jump",
+   "core_flex"
+  ],
+  "targets": {
+   "primary": [
+    "core",
+    "quads",
+    "chest"
+   ],
+   "secondary": [
+    "lats",
+    "forearms",
+    "shoulders",
+    "hip_flexors"
+   ]
+  },
+  "fits": [
+   "conditioning"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    5,
+    10
+   ]
+  },
+  "rep_s": 5,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "pull_up_bar",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "burpee",
+   "burpee-to-bar"
+  ],
+  "related": [
+   "burpee-pull-up",
+   "hanging-knee-raise"
+  ],
+  "intensity": 3,
+  "impact": "high",
+  "skill": 2,
+  "description": "Stand under a pull up bar. Drop the chest to the floor, come back up to the feet and jump to grab the bar. Hang and pull both knees up to the chest, then lower the legs and drop back down to the floor.",
+  "cues": [
+   "Get the swing under control before the knees come up.",
+   "Curl the hips up, not only the knees.",
+   "Drop down with soft knees."
+  ],
+  "confidence": "medium",
+  "notes": "Worked out from the name and the gym's pull up bar: a burpee followed by one hanging knee raise."
+ },
+ "burpee-pull-over": {
+  "kind": "skill",
+  "patterns": [
+   "jump",
+   "pull_vertical"
+  ],
+  "targets": {
+   "primary": [
+    "lats",
+    "chest",
+    "quads"
+   ],
+   "secondary": [
+    "biceps",
+    "hip_flexors",
+    "triceps",
+    "core"
+   ]
+  },
+  "fits": [
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    3,
+    8
+   ]
+  },
+  "rep_s": 6,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "pull_up_bar",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "burpee",
+   "burpee-pull-up"
+  ],
+  "related": [
+   "burpee-pull-up"
+  ],
+  "intensity": 3,
+  "impact": "high",
+  "skill": 3,
+  "description": "Stand under a pull up bar. Drop the chest to the floor, come back up and jump to grab the bar. Pull the hips up and over the bar until you are in a front support on top of it, then come down and return to the floor.",
+  "cues": [
+   "Keep the bar close to the body as the hips go over.",
+   "Tuck the knees to help the hips rise.",
+   "Lower down with control before the next burpee."
+  ],
+  "confidence": "low",
+  "notes": "Used once by the gym with no detail. Read as a burpee then a gymnastics pull over (hips over the bar to a front support). It could also mean a burpee over a bar; check. Not given conditioning: skill 3 and the gym never used it in conditioning; practised in sets with rest."
+ },
+ "burpee-pull-up": {
+  "kind": "cardio",
+  "patterns": [
+   "jump",
+   "pull_vertical"
+  ],
+  "targets": {
+   "primary": [
+    "lats",
+    "chest",
+    "quads"
+   ],
+   "secondary": [
+    "biceps",
+    "core",
+    "shoulders",
+    "triceps"
+   ]
+  },
+  "fits": [
+   "conditioning"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    5,
+    10
+   ]
+  },
+  "rep_s": 5,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "pull_up_bar",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "burpee",
+   "burpee-to-jumping-pull-up"
+  ],
+  "related": [
+   "burpee",
+   "pull-up",
+   "burpee-to-jumping-pull-up"
+  ],
+  "intensity": 3,
+  "impact": "high",
+  "skill": 2,
+  "description": "Stand under a pull up bar. Drop the chest to the floor, push back up to the feet and jump to grab the bar. Pull until the chin passes the bar, then drop back down and go straight into the next rep.",
+  "cues": [
+   "Keep a steady pace you can hold.",
+   "Use the jump to help the pull.",
+   "Land with soft knees under the bar."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "burpee-to-bar": {
+  "kind": "cardio",
+  "patterns": [
+   "jump",
+   "push_horizontal"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "chest",
+    "glutes"
+   ],
+   "secondary": [
+    "triceps",
+    "core",
+    "calves",
+    "shoulders"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "conditioning"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    15
+   ]
+  },
+  "rep_s": 3.5,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "pull_up_bar",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "burpee",
+   "burpee-to-target"
+  ],
+  "related": [
+   "burpee",
+   "burpee-to-target"
+  ],
+  "intensity": 3,
+  "impact": "high",
+  "skill": 1,
+  "description": "Stand under a pull up bar or another high object. Drop the chest to the floor, push back up to the feet and jump to touch the bar with one or both hands. Land softly and start the next rep.",
+  "cues": [
+   "Choose a bar you can reach with a strong jump.",
+   "Touch the bar at the top of each jump.",
+   "Land on the balls of the feet with soft knees."
+  ],
+  "confidence": "medium",
+  "notes": "Read as a burpee with a jump to touch the bar, not a pull up. May be the same exercise as burpee-to-target."
+ },
+ "chest-to-bar-pull-up": {
+  "kind": "strength",
+  "patterns": [
+   "pull_vertical"
+  ],
+  "targets": {
+   "primary": [
+    "lats",
+    "upper_back",
+    "biceps"
+   ],
+   "secondary": [
+    "forearms",
+    "core",
+    "shoulders"
+   ]
+  },
+  "fits": [
+   "strength_sets",
+   "conditioning"
+  ],
+  "position": "hanging",
+  "end_position": "hanging",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    5,
+    12
+   ]
+  },
+  "rep_s": 2,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "pull_up_bar",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "banded-lat-pull-down",
+   "pull-up",
+   "banded-strict-pull-up"
+  ],
+  "related": [
+   "strict-chest-to-bar-pull-up",
+   "weighted-chest-to-bar-pull-up"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Hang from a pull up bar with an overhand grip a little wider than the shoulders. Pull, usually with a kip, until the chest touches the bar below the collarbone. Lower back to straight arms and repeat.",
+  "cues": [
+   "Pull the elbows down and back.",
+   "Lean back a little at the top so the chest meets the bar.",
+   "Return to straight arms each rep."
+  ],
+  "confidence": "high",
+  "notes": "The gym does it mostly kipping in conditioning; the strict version is strict-chest-to-bar-pull-up."
+ },
+ "chin-up": {
+  "kind": "strength",
+  "patterns": [
+   "pull_vertical"
+  ],
+  "targets": {
+   "primary": [
+    "lats",
+    "biceps"
+   ],
+   "secondary": [
+    "upper_back",
+    "forearms",
+    "core"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "hanging",
+  "end_position": "hanging",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    4,
+    10
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "pull_up_bar",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "banded-lat-pull-down",
+   "banded-strict-pull-up",
+   "ring-row"
+  ],
+  "related": [
+   "pull-up",
+   "weighted-strict-chin-up",
+   "chin-up-hold"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Hang from a pull up bar with the palms facing you, hands about shoulder width apart. Without swinging, pull until the chin is above the bar. Lower slowly until the arms are straight.",
+  "cues": [
+   "Start every rep from straight arms.",
+   "Squeeze the shoulder blades down as you pull.",
+   "Keep the legs still and the body tight."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "chin-up-hold": {
+  "kind": "strength",
+  "patterns": [
+   "pull_vertical",
+   "hang_support"
+  ],
+  "targets": {
+   "primary": [
+    "biceps",
+    "lats"
+   ],
+   "secondary": [
+    "forearms",
+    "upper_back",
+    "core"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "hanging",
+  "end_position": "hanging",
+  "side_mode": "both",
+  "dose_modes": [
+   "hold"
+  ],
+  "default_mode": "hold",
+  "typical": {
+   "hold_s": [
+    10,
+    30
+   ]
+  },
+  "rep_s": null,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "pull_up_bar",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "banded-lat-pull-down",
+   "ring-row-hold",
+   "strict-pull-up"
+  ],
+  "related": [
+   "chin-up"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Grip a pull up bar with the palms facing you. Jump or pull up until the chin is above the bar and hold that top position with the elbows fully bent. Lower slowly to a hang when the time is up.",
+  "cues": [
+   "Keep the chin above the bar the whole time.",
+   "Hold the elbows in tight to the ribs.",
+   "Breathe steadily during the hold."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "false-grip-hang": {
+  "kind": "skill",
+  "patterns": [
+   "hang_support"
+  ],
+  "targets": {
+   "primary": [
+    "forearms",
+    "wrists"
+   ],
+   "secondary": [
+    "lats",
+    "shoulders"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "strength_sets"
+  ],
+  "position": "hanging",
+  "end_position": "hanging",
+  "side_mode": "both",
+  "dose_modes": [
+   "hold"
+  ],
+  "default_mode": "hold",
+  "typical": {
+   "hold_s": [
+    10,
+    30
+   ]
+  },
+  "rep_s": null,
+  "setup_s": 20,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "rings",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "dead-hang",
+   "active-hang"
+  ],
+  "related": [
+   "low-ring-transition",
+   "ring-muscle-up"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 2,
+  "description": "Set the rings at a height you can hang from. Place each ring deep in the hand so the wrist sits over the top of the ring, then hang with straight arms. Hold the grip for the set time and step down.",
+  "cues": [
+   "Put the ring in the crease of the wrist, not in the fingers.",
+   "Keep the wrists bent over the rings.",
+   "Start with the feet touching the floor if it is too hard."
+  ],
+  "confidence": "medium",
+  "notes": ""
+ },
+ "feet-elevated-ring-row": {
+  "kind": "strength",
+  "patterns": [
+   "pull_horizontal"
+  ],
+  "targets": {
+   "primary": [
+    "lats",
+    "upper_back"
+   ],
+   "secondary": [
+    "biceps",
+    "shoulders",
+    "core"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets",
+   "conditioning"
+  ],
+  "position": "hanging",
+  "end_position": "hanging",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    6,
+    12
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 30,
+  "load": "bodyweight",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "rings",
+     "count": 1
+    },
+    {
+     "item": "box",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "banded-bent-over-row",
+   "ring-row",
+   "dumbbell-bent-over-row"
+  ],
+  "related": [
+   "ring-row",
+   "weighted-ring-row"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Set the rings at about hip height and put a box in front of them. Hang under the rings with the arms straight and the heels on the box, body in one straight line. Pull the chest up to the rings, then lower slowly.",
+  "cues": [
+   "Keep the body straight from the shoulders to the heels.",
+   "Pull the shoulder blades back first.",
+   "Lower to straight arms each rep."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "hanging-knee-raise": {
+  "kind": "strength",
+  "patterns": [
+   "core_flex"
+  ],
+  "targets": {
+   "primary": [
+    "core",
+    "hip_flexors"
+   ],
+   "secondary": [
+    "forearms",
+    "lats"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "strength_sets",
+   "conditioning"
+  ],
+  "position": "hanging",
+  "end_position": "hanging",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    15
+   ]
+  },
+  "rep_s": 2.5,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "pull_up_bar",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "reverse-crunch",
+   "supine-knee-tuck",
+   "tuck-up"
+  ],
+  "related": [
+   "hanging-leg-raise",
+   "weighted-hanging-knee-raise",
+   "strict-toes-to-bar"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Hang from a pull up bar with straight arms and the legs together. Bend the knees and lift them up toward the chest, curling the hips up. Lower the legs slowly without swinging.",
+  "cues": [
+   "Stop the swing before each rep.",
+   "Curl the pelvis up, do not just lift the knees.",
+   "Lower the legs slowly."
+  ],
+  "confidence": "high",
+  "notes": "Merged from: Strict Knees to Chest."
+ },
+ "hanging-l-sit": {
+  "kind": "strength",
+  "patterns": [
+   "hang_support",
+   "core_brace"
+  ],
+  "targets": {
+   "primary": [
+    "core",
+    "hip_flexors"
+   ],
+   "secondary": [
+    "quads",
+    "forearms",
+    "lats"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "hanging",
+  "end_position": "hanging",
+  "side_mode": "both",
+  "dose_modes": [
+   "hold"
+  ],
+  "default_mode": "hold",
+  "typical": {
+   "hold_s": [
+    10,
+    30
+   ]
+  },
+  "rep_s": null,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "pull_up_bar",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "hollow-hold",
+   "l-sit"
+  ],
+  "related": [
+   "l-sit",
+   "hanging-leg-raise"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Hang from a pull up bar with straight arms. Lift both straight legs until they are level with the hips, so the body forms an L. Hold still for the set time, then lower the legs.",
+  "cues": [
+   "Keep the legs straight and together.",
+   "Point the toes.",
+   "Bend the knees a little if you cannot keep the legs level."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "hanging-leg-raise": {
+  "kind": "strength",
+  "patterns": [
+   "core_flex"
+  ],
+  "targets": {
+   "primary": [
+    "core",
+    "hip_flexors"
+   ],
+   "secondary": [
+    "forearms",
+    "lats",
+    "obliques"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "hanging",
+  "end_position": "hanging",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    6,
+    12
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "pull_up_bar",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "double-leg-lower",
+   "reverse-crunch"
+  ],
+  "related": [
+   "strict-toes-to-bar"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Hang from a pull up bar with straight arms. Keeping the legs straight and together, lift them up in front of you to hip height or higher. Lower them slowly without swinging.",
+  "cues": [
+   "Keep the legs straight.",
+   "Lift without a swing.",
+   "Lower slowly to a still hang."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "jumping-bar-muscle-up": {
+  "kind": "skill",
+  "patterns": [
+   "pull_vertical",
+   "push_vertical"
+  ],
+  "targets": {
+   "primary": [
+    "lats",
+    "triceps",
+    "chest"
+   ],
+   "secondary": [
+    "shoulders",
+    "biceps",
+    "quads",
+    "core"
+   ]
+  },
+  "fits": [
+   "strength_sets",
+   "conditioning"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    3,
+    8
+   ]
+  },
+  "rep_s": 4,
+  "setup_s": 30,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "pull_up_bar",
+     "count": 1
+    },
+    {
+     "item": "box",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "chest-to-bar-pull-up",
+   "banded-bar-muscle-up"
+  ],
+  "related": [
+   "bar-muscle-up"
+  ],
+  "intensity": 2,
+  "impact": "low",
+  "skill": 2,
+  "description": "Stand on a box under a pull up bar and grip it. Jump and pull hard at the same time, turn the wrists over the bar and press up until the arms are straight above it. Lower back down to the box.",
+  "cues": [
+   "Jump and pull at the same moment.",
+   "Bring the chest over the bar fast.",
+   "Step back down to the box with control."
+  ],
+  "confidence": "medium",
+  "notes": ""
+ },
+ "kip-flow-drill": {
+  "kind": "skill",
+  "patterns": [
+   "hang_support",
+   "core_brace"
+  ],
+  "targets": {
+   "primary": [
+    "core",
+    "lats",
+    "shoulders"
+   ],
+   "secondary": [
+    "forearms",
+    "hip_flexors",
+    "lower_back"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit"
+  ],
+  "position": "hanging",
+  "end_position": "hanging",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    5,
+    10
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "pull_up_bar",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "hollow-rock",
+   "arch-body-rock"
+  ],
+  "related": [
+   "kip-swing"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Hang from a pull up bar with straight arms. Link kip swings into a smooth flow: swing from hollow to arch and back, then drive the hips up as in a kipping pull up or toes to bar. Return to the swing and repeat without stopping.",
+  "cues": [
+   "Keep each swing smooth and controlled.",
+   "Keep the arms straight in the swing.",
+   "Stop if the grip starts to fail."
+  ],
+  "confidence": "low",
+  "notes": "No facts beyond the name and one conditioning use. The exact sequence of the drill is unknown; check it."
+ },
+ "kip-swing": {
+  "kind": "skill",
+  "patterns": [
+   "hang_support",
+   "core_brace"
+  ],
+  "targets": {
+   "primary": [
+    "core",
+    "lats",
+    "shoulders"
+   ],
+   "secondary": [
+    "forearms",
+    "hip_flexors",
+    "lower_back"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit"
+  ],
+  "position": "hanging",
+  "end_position": "hanging",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    15
+   ]
+  },
+  "rep_s": 1.5,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "pull_up_bar",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "hollow-rock",
+   "arch-body-rock"
+  ],
+  "related": [
+   "toes-to-bar",
+   "straight-leg-kip"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Hang from a pull up bar with straight arms and a shoulder-width grip. Press the bar down to move into a hollow position with the feet in front, then let the chest come through into an arch with the feet behind. Swing between the two shapes with control.",
+  "cues": [
+   "Keep the arms straight.",
+   "Lead the swing from the shoulders.",
+   "Squeeze the legs together."
+  ],
+  "confidence": "high",
+  "notes": "Merged from: Hollow to Arch Swing."
+ },
+ "kip-swing-high-feet": {
+  "kind": "skill",
+  "patterns": [
+   "hang_support",
+   "core_flex"
+  ],
+  "targets": {
+   "primary": [
+    "core",
+    "hip_flexors",
+    "lats"
+   ],
+   "secondary": [
+    "forearms",
+    "shoulders",
+    "lower_back"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit"
+  ],
+  "position": "hanging",
+  "end_position": "hanging",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    6,
+    12
+   ]
+  },
+  "rep_s": 1.5,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "pull_up_bar",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "hollow-rock",
+   "v-up"
+  ],
+  "related": [
+   "kip-swing",
+   "toes-to-bar"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Hang from a pull up bar with straight arms. Swing from an arch into a hollow shape, and in each hollow lift the feet high in front of you toward the bar. Swing back through the arch and repeat.",
+  "cues": [
+   "Push the bar down as the feet rise.",
+   "Keep the legs straight and together.",
+   "Control the swing back through the arch."
+  ],
+  "confidence": "medium",
+  "notes": "A kip swing with a big leg lift in front; a lead-up drill for toes to bar."
+ },
+ "l-pull-up": {
+  "kind": "strength",
+  "patterns": [
+   "pull_vertical",
+   "core_brace"
+  ],
+  "targets": {
+   "primary": [
+    "lats",
+    "biceps",
+    "core"
+   ],
+   "secondary": [
+    "hip_flexors",
+    "upper_back",
+    "quads",
+    "forearms"
+   ]
+  },
+  "fits": [
+   "strength_sets"
+  ],
+  "position": "hanging",
+  "end_position": "hanging",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    3,
+    8
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "pull_up_bar",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "banded-lat-pull-down",
+   "pull-up",
+   "hanging-l-sit"
+  ],
+  "related": [
+   "pull-up",
+   "hanging-l-sit"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 3,
+  "description": "Hang from a pull up bar and lift both straight legs in front of you to hip height. Holding the legs in that L shape, pull until the chin is over the bar. Lower slowly to straight arms while the legs stay up.",
+  "cues": [
+   "Keep the legs level for the whole set.",
+   "Pull without kicking.",
+   "Bend the knees if you cannot hold the legs straight."
+  ],
+  "confidence": "high",
+  "notes": "One alias says 'Kipping L pull-up'; written as the strict version."
+ },
+ "legless-rope-climb": {
+  "kind": "strength",
+  "patterns": [
+   "pull_vertical"
+  ],
+  "targets": {
+   "primary": [
+    "lats",
+    "biceps",
+    "forearms"
+   ],
+   "secondary": [
+    "upper_back",
+    "core",
+    "shoulders"
+   ]
+  },
+  "fits": [
+   "strength_sets"
+  ],
+  "position": "hanging",
+  "end_position": "hanging",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    1,
+    3
+   ]
+  },
+  "rep_s": 20,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "climbing_rope",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "banded-lat-pull-down",
+   "pull-up",
+   "rope-climb"
+  ],
+  "related": [
+   "rope-climb",
+   "seated-legless-rope-climb"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 3,
+  "description": "Grip a climbing rope with both hands and hang with the legs off the rope. Climb hand over hand using only the arms until you reach the top mark. Come down hand over hand with control.",
+  "cues": [
+   "Keep the legs still and together.",
+   "Pull high with each hand before the next grip.",
+   "Climb down; do not slide."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "low-ring-transition": {
+  "kind": "skill",
+  "patterns": [
+   "pull_vertical",
+   "push_vertical"
+  ],
+  "targets": {
+   "primary": [
+    "lats",
+    "triceps",
+    "chest"
+   ],
+   "secondary": [
+    "shoulders",
+    "biceps",
+    "wrists"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "strength_sets"
+  ],
+  "position": "kneeling",
+  "end_position": "kneeling",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    3,
+    8
+   ]
+  },
+  "rep_s": 4,
+  "setup_s": 30,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "rings",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "box-dip",
+   "ring-row",
+   "strict-ring-pull-up"
+  ],
+  "related": [
+   "ring-muscle-up",
+   "false-grip-hang"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Set the rings low, about chest height when you kneel, and kneel under them with a false grip. Pull the rings to the chest, then lean the chest forward over the hands and press down until the arms are straight in support. Lower back through the same path to the start.",
+  "cues": [
+   "Keep the rings close to the body.",
+   "Move the chest over the hands quickly.",
+   "Use the legs to help as much as you need."
+  ],
+  "confidence": "medium",
+  "notes": "A muscle up transition drill with the feet or knees on the floor. Start and end position set to kneeling; some do it seated."
+ }
+}

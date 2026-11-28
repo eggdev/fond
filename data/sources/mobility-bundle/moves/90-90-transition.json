@@ -1,0 +1,26 @@
+{
+  "id": "90-90-transition",
+  "name": "90/90 Transition",
+  "kind": "mobility",
+  "position": "seated",
+  "end_position": "seated",
+  "targets": ["hips", "glutes", "inner_thighs", "outer_thighs"],
+  "unilateral": false,
+  "description": "Sit with the feet planted wide apart and the knees bent up, hands on the mat behind you. Let both knees fall to one side so the front shin lies across the body and the back shin points behind, turning the chest toward the front knee. Lift the knees back through the middle and lower them to the other side.",
+  "cues": ["Keep the feet in place and wide apart.", "Turn as far as is comfortable each time.", "Breathe out as you settle into each side."],
+  "mode": "flow",
+  "rep_s": 9,
+  "equipment": [],
+  "videos": ["432ef7e2acf5456d84c2d98b1b3bfc5b"],
+  "animation": {
+    "status": "done",
+    "motion": "own",
+    "limits": "The hands stay on the mat behind; in the video the coach sometimes places one hand beside the front knee."
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "Filmed from the front. About 4.5 s per side with a short pause in each 90/90, so 9 s for both sides. The motion does not start from the ninety_ninety base pose, because the coach keeps the feet planted wide and swings the knees; the end shape is close to that pose, turned toward the front knee."
+}

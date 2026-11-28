@@ -1,0 +1,36 @@
+{
+ "title": "Easy ride, then dumbbells for upper body and core, 40 minutes",
+ "request": {"minutes": 40, "focus": ["upper", "core"],
+             "style": "a 15 minute easy ride on the bike, then dumbbells for upper body and core",
+             "notes": "Defaults used: circuits for the dumbbell part, moderate effort for the dumbbell part (easy was said only for the ride), impact at most low, skill at most 2. Loads in effort words: the profile has no dumbbell weights. The ride comes first and opens the session with its own warm up segments, so there is no warm up block. Ride shape: easy recovery ride (no history yet)."},
+ "blocks": [
+  {"kind": "ride", "title": "Easy ride: 15 minutes", "rest_after_s": 75,
+   "segments": [
+    {"type": "warm_up", "position": "seated", "cadence_rpm": [85, 95], "resistance": [20, 28], "effort": "easy", "seconds": 120, "cue": "Easy legs. Let the breathing settle."},
+    {"repeat": 2, "segments": [
+     {"type": "warm_up", "position": "seated", "cadence_rpm": [95, 105], "resistance": [22, 28], "effort": "easy", "seconds": 20, "name": "Spin-up", "cue": "Quick light legs for 20 seconds."},
+     {"type": "warm_up", "position": "seated", "cadence_rpm": [85, 95], "resistance": [20, 28], "effort": "easy", "seconds": 40, "cue": "Back to an easy spin."}]},
+    {"type": "flat", "position": "seated", "cadence_rpm": [85, 95], "resistance": [25, 30], "effort": "easy", "seconds": 180, "cue": "Add a little resistance. You can still talk in full sentences."},
+    {"type": "flat", "position": "seated", "cadence_rpm": [90, 100], "resistance": [22, 28], "effort": "easy", "seconds": 120, "name": "Light quick legs", "cue": "Lighter road, quicker legs. Stay smooth in the saddle."},
+    {"type": "flat", "position": "seated", "cadence_rpm": [80, 90], "resistance": [28, 32], "effort": "easy", "seconds": 180, "name": "Steady road", "cue": "A touch more resistance, a slower cadence. Push down through the whole stroke."},
+    {"type": "cool_down", "position": "seated", "cadence_rpm": [75, 90], "resistance": [18, 25], "effort": "easy", "seconds": 180, "cue": "Slow the legs a little at a time. Then get off and pick up the dumbbells."}]},
+  {"kind": "circuit", "title": "Circuit A: standing press, row and side bend", "rounds": 3, "rest_between_items_s": 15, "rest_between_rounds_s": 60, "rest_after_s": 60,
+   "items": [
+    {"exercise_id": "dumbbell-strict-press", "mode": "reps", "reps": 10, "load_note": "moderate: a pair you can press 12 times with 2 left"},
+    {"exercise_id": "dumbbell-bent-over-row", "mode": "reps", "reps": 10, "load_note": "moderate: a pair you can row 12 times with 2 left"},
+    {"exercise_id": "dumbbell-oblique-side-bend", "mode": "reps", "reps": 10, "load_note": "one moderate dumbbell"}]},
+  {"kind": "circuit", "title": "Circuit B: floor row, press and crunch", "rounds": 3, "rest_between_items_s": 15, "rest_between_rounds_s": 60,
+   "items": [
+    {"exercise_id": "renegade-row", "mode": "reps", "reps": 6, "load_note": "light to moderate: a pair you can hold steady in a plank"},
+    {"exercise_id": "dumbbell-floor-press", "mode": "reps", "reps": 10, "load_note": "moderate: a pair you can press 12 times with 2 left"},
+    {"exercise_id": "bicycle-crunch", "mode": "reps", "reps": 10}]},
+  {"kind": "cool_down", "title": "Cool down: stretch legs, sides, chest and back",
+   "items": [
+    {"exercise_id": "low-lunge", "mode": "hold", "hold_s": 30},
+    {"exercise_id": "kneeling-side-stretch", "mode": "hold", "hold_s": 20},
+    {"exercise_id": "upward-facing-dog", "mode": "hold", "hold_s": 20},
+    {"exercise_id": "childs-pose", "mode": "hold", "hold_s": 45},
+    {"exercise_id": "supine-spinal-twist", "mode": "hold", "hold_s": 30},
+    {"exercise_id": "corpse-pose", "mode": "hold", "hold_s": 45}]}
+ ]
+}

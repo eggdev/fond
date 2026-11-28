@@ -1,0 +1,25 @@
+{
+ "provider": "loom",
+ "id": "2535175fe3a84e00b1f730bef520a8ce",
+ "share_url": "https://www.loom.com/share/2535175fe3a84e00b1f730bef520a8ce",
+ "oembed_url": "https://www.loom.com/v1/oembed?url=https%3A%2F%2Fwww.loom.com%2Fshare%2F2535175fe3a84e00b1f730bef520a8ce",
+ "fetched_at": "2026-11-16T15:17:41Z",
+ "status": "ok",
+ "http_status": 200,
+ "error": null,
+ "blocks_linking": 3,
+ "oembed": {
+  "type": "video",
+  "version": "1.0",
+  "html": "<iframe src=\"https://www.loom.com/embed/2535175fe3a84e00b1f730bef520a8ce\" frameborder=\"0\" width=\"1706\" height=\"1280\" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>",
+  "height": 1280,
+  "width": 1706,
+  "provider_name": "Loom",
+  "provider_url": "https://www.loom.com",
+  "thumbnail_height": 1280,
+  "thumbnail_width": 1706,
+  "thumbnail_url": "https://cdn.loom.com/sessions/thumbnails/2535175fe3a84e00b1f730bef520a8ce-558a881c11d18f25.gif",
+  "duration": 28.9,
+  "title": "Table Top Rotation hand on head"
+ }
+}

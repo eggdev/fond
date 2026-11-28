@@ -1,0 +1,26 @@
+{
+  "id": "laying-tucked-window-wipers",
+  "name": "Lying Tucked Window Wipers",
+  "kind": "mobility",
+  "position": "supine",
+  "end_position": "supine",
+  "targets": ["spine", "obliques", "lower_back", "hips"],
+  "unilateral": false,
+  "description": "Lie on your back with the arms spread out to the sides and the knees pulled in over the hips, feet off the mat. Slowly let both knees sway down to one side, bring them back through the middle and lower them to the other side, keeping the shoulders on the mat.",
+  "cues": ["Keep both shoulders heavy on the mat.", "Keep the knees together as they move.", "Move slowly and only as low as is comfortable."],
+  "mode": "reps",
+  "rep_s": 7.3,
+  "equipment": [],
+  "videos": ["0007f5c742bb43448cd1fedbe10d0266"],
+  "animation": {
+    "status": "done",
+    "motion": "own",
+    "limits": "The spine is drawn straight, so the twist shows only as the hips rolling; the head cannot turn."
+  },
+  "same_as": {
+    "library_id": "windshield-wipers",
+    "mobility_id": null
+  },
+  "confidence": "high",
+  "notes": "Filmed from the side, angled toward the feet. One sway to each side takes about 7.3 s together. The knees are tucked closer to the chest than in the library windshield-wipers (tabletop), which has no motion yet; this motion could serve it."
+}

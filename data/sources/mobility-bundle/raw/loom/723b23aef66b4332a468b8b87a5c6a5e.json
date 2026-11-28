@@ -1,0 +1,25 @@
+{
+ "provider": "loom",
+ "id": "723b23aef66b4332a468b8b87a5c6a5e",
+ "share_url": "https://www.loom.com/share/723b23aef66b4332a468b8b87a5c6a5e",
+ "oembed_url": "https://www.loom.com/v1/oembed?url=https%3A%2F%2Fwww.loom.com%2Fshare%2F723b23aef66b4332a468b8b87a5c6a5e",
+ "fetched_at": "2026-11-16T15:18:43Z",
+ "status": "ok",
+ "http_status": 200,
+ "error": null,
+ "blocks_linking": 6,
+ "oembed": {
+  "type": "video",
+  "version": "1.0",
+  "html": "<iframe src=\"https://www.loom.com/embed/723b23aef66b4332a468b8b87a5c6a5e\" frameborder=\"0\" width=\"3840\" height=\"2880\" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>",
+  "height": 2880,
+  "width": 3840,
+  "provider_name": "Loom",
+  "provider_url": "https://www.loom.com",
+  "thumbnail_height": 2880,
+  "thumbnail_width": 3840,
+  "thumbnail_url": "https://cdn.loom.com/sessions/thumbnails/723b23aef66b4332a468b8b87a5c6a5e-46a49cc610b21f72.gif",
+  "duration": 9.788333,
+  "title": "Downward Dog Walk Outs"
+ }
+}

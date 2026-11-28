@@ -1,0 +1,25 @@
+{
+ "provider": "loom",
+ "id": "6440688fafee441080590221009af1c3",
+ "share_url": "https://www.loom.com/share/6440688fafee441080590221009af1c3",
+ "oembed_url": "https://www.loom.com/v1/oembed?url=https%3A%2F%2Fwww.loom.com%2Fshare%2F6440688fafee441080590221009af1c3",
+ "fetched_at": "2026-11-16T15:18:32Z",
+ "status": "ok",
+ "http_status": 200,
+ "error": null,
+ "blocks_linking": 3,
+ "oembed": {
+  "type": "video",
+  "version": "1.0",
+  "html": "<iframe src=\"https://www.loom.com/embed/6440688fafee441080590221009af1c3\" frameborder=\"0\" width=\"1706\" height=\"1280\" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>",
+  "height": 1280,
+  "width": 1706,
+  "provider_name": "Loom",
+  "provider_url": "https://www.loom.com",
+  "thumbnail_height": 1280,
+  "thumbnail_width": 1706,
+  "thumbnail_url": "https://cdn.loom.com/sessions/thumbnails/6440688fafee441080590221009af1c3-13186635b605913c.gif",
+  "duration": 22.9,
+  "title": "Single Leg RDL - Box Variation"
+ }
+}

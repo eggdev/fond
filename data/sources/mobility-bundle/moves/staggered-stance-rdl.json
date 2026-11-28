@@ -1,0 +1,35 @@
+{
+  "id": "staggered-stance-rdl",
+  "name": "Staggered Stance RDL",
+  "kind": "mobility",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+    "hamstrings",
+    "glutes",
+    "lower_back"
+  ],
+  "unilateral": false,
+  "description": "Stand with one foot slightly forward and the other foot back on its toes, hands on the hips. Send the hips back and lower the chest with a flat back and soft knees until the front hamstring stretches, then stand up. Switch the front leg and repeat.",
+  "cues": [
+    "Keep the back flat the whole way.",
+    "Push the hips back rather than bending the knees."
+  ],
+  "mode": "reps",
+  "rep_s": 6.8,
+  "equipment": [],
+  "videos": [
+    "5df5a06c2ff94664890a97917d08b3be"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "mobility",
+    "limits": ""
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": "staggered-rdl"
+  },
+  "confidence": "medium",
+  "notes": "Filmed from the side outdoors. About 3.4 s per rep. The coach's text says the legs alternate; the side view does not show the feet clearly enough to confirm it, so rep_s counts one rep on each leg. Same movement as staggered-rdl, so it uses that motion; its preview was checked against this clip."
+}

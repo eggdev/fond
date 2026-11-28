@@ -1,0 +1,40 @@
+{
+  "id": "thread-the-needle",
+  "name": "Thread the Needle",
+  "kind": "mobility",
+  "position": "all_fours",
+  "end_position": "all_fours",
+  "targets": [
+    "upper_back",
+    "spine",
+    "shoulders",
+    "obliques"
+  ],
+  "unilateral": true,
+  "description": "From hands and knees, lift one arm out and up toward the ceiling, turning the chest to follow it. Then sweep that arm down and slide it under the body past the other hand, until the shoulder and the side of the head rest on the mat. Come back up and open again.",
+  "cues": [
+    "Keep the hips over the knees.",
+    "Follow the moving hand with your eyes.",
+    "Breathe out as you thread under."
+  ],
+  "mode": "flow",
+  "rep_s": 6,
+  "equipment": [],
+  "videos": [
+    "c2b9eb55cbe847b5827e8824c256fd7d",
+    "3bb66b8c3c12422eb95062a7a33f96a7",
+    "41c7c6d0d2ad45cc9971dc7dd8e4a59d",
+    "8e83e4a628ef4e5f9f8a82eb965ff93f"
+  ],
+  "animation": {
+    "status": "approximate",
+    "motion": "own",
+    "limits": "The torso is one straight bone, so the turn of the upper back is shown as a roll of the whole trunk; the person twists through the spine."
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "Three clips show the open-up-then-thread flow at about 6 s per rep, done for a minute per side. A fourth clip (8e83...) shows only the threading, switching sides each rep. The library side-plank-thread-the-needle is a different move."
+}

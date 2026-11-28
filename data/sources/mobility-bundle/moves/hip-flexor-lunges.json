@@ -1,0 +1,38 @@
+{
+  "id": "hip-flexor-lunges",
+  "name": "Hip Flexor Lunge",
+  "kind": "stretch",
+  "position": "kneeling",
+  "end_position": "kneeling",
+  "targets": [
+    "hip_flexors",
+    "quads",
+    "hips"
+  ],
+  "unilateral": true,
+  "description": "Kneel on one knee with the other foot flat in front. Keeping the chest tall, rock the hips forward until the front knee passes the toes and the front of the back hip stretches, then rock back to the start.",
+  "cues": [
+    "Tighten the glute of the kneeling leg on each rep.",
+    "Keep the upper body upright.",
+    "Move smoothly forward and back."
+  ],
+  "mode": "reps",
+  "rep_s": 2.7,
+  "equipment": [],
+  "videos": [
+    "13c381f5e39448239d1db916fc68f41b",
+    "f042f1dee6224bfca289635a6d155c46",
+    "2343dc044db94432b19a5f4181e01a34"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "mobility",
+    "limits": ""
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": "dynamic-hip-flexor-stretch"
+  },
+  "confidence": "high",
+  "notes": "Filmed from the side and a front angle. About 2.3 to 3 s per rep. The coach keeps the hands on the hips in the gym clip and lets them hang in the home clip, and lays the top of the back foot on the mat; the shared motion has the back toes tucked and the hands on the hips."
+}

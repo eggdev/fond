@@ -1,0 +1,37 @@
+{
+  "id": "windmill-pose",
+  "name": "Windmill Pose",
+  "kind": "mobility",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+    "obliques",
+    "spine",
+    "inner_thighs",
+    "shoulders"
+  ],
+  "unilateral": false,
+  "description": "Stand with the feet very wide and the chest facing forward. Lean sideways, letting one hand slide down that leg toward the shin while the other arm sweeps up and over toward the ceiling, eyes following the top hand. Come back through the middle and repeat on the other side.",
+  "cues": [
+    "Keep the chest open to the front.",
+    "Reach long through the top arm.",
+    "Move smoothly from side to side."
+  ],
+  "mode": "flow",
+  "rep_s": 9.0,
+  "equipment": [],
+  "videos": [
+    "13a0ddfed6bd4a869fcf4493b664b572"
+  ],
+  "animation": {
+    "status": "approximate",
+    "motion": "mobility",
+    "limits": "The torso is one straight bone, so the side bend is a tilt from the hips; the person curves the spine sideways and reaches a little lower down the leg."
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": "wide-stance-lateral-reaches"
+  },
+  "confidence": "medium",
+  "notes": "Filmed from the front, about 4.5 s per side. The coach's text speaks of turning and reaching toward the opposite foot, but the clip shows a sideways bend with the chest facing forward, which is the movement of wide-stance-lateral-reaches; that motion was checked against the clip (it is a little faster, 7.5 s)."
+}

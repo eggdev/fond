@@ -1,0 +1,342 @@
+{
+ "about": "Hand-written decisions on body position changes, for scripts/build_position_transitions.py. A decision wins over the counts of data/transitions.json. natural: the change is direct, with no third position in between. seconds (natural changes only): how long the change takes. why: the movement or the reason. Pairs not listed here and not common in the videos are not natural.",
+ "pairs": [
+  {
+   "from": "downward_dog",
+   "to": "supine",
+   "natural": false,
+   "why": "Lying on the back from Downward Dog means sitting down first; the videos show it 4 times with a pause."
+  },
+  {
+   "from": "kneeling",
+   "to": "supine",
+   "natural": false,
+   "why": "From kneeling a person sits to one side before lying back."
+  },
+  {
+   "from": "standing",
+   "to": "side_plank",
+   "natural": false,
+   "why": "Side plank is reached from a plank, not from standing."
+  },
+  {
+   "from": "standing",
+   "to": "supine",
+   "natural": false,
+   "why": "Lying down from standing goes through sitting."
+  },
+  {
+   "from": "supine",
+   "to": "plank",
+   "natural": false,
+   "why": "From the back a person rolls over (prone) or sits up first; observed in one video mostly."
+  },
+  {
+   "from": "kneeling",
+   "to": "other",
+   "natural": false,
+   "why": "other is not one position, so no change into it is known to be direct."
+  },
+  {
+   "from": "all_fours",
+   "to": "prone",
+   "natural": true,
+   "seconds": 3,
+   "why": "Slide the hips forward and lower the chest to the floor."
+  },
+  {
+   "from": "prone",
+   "to": "all_fours",
+   "natural": true,
+   "seconds": 3,
+   "why": "Press up onto the hands and pull the knees under the hips."
+  },
+  {
+   "from": "all_fours",
+   "to": "seated",
+   "natural": true,
+   "seconds": 4,
+   "why": "Sit the hips to one side and swing the legs round."
+  },
+  {
+   "from": "prone",
+   "to": "supine",
+   "natural": true,
+   "seconds": 4,
+   "why": "Roll over."
+  },
+  {
+   "from": "supine",
+   "to": "prone",
+   "natural": true,
+   "seconds": 4,
+   "why": "Roll over."
+  },
+  {
+   "from": "side_lying",
+   "to": "supine",
+   "natural": true,
+   "seconds": 2,
+   "why": "Roll onto the back."
+  },
+  {
+   "from": "prone",
+   "to": "side_lying",
+   "natural": true,
+   "seconds": 3,
+   "why": "Roll onto one side."
+  },
+  {
+   "from": "seated",
+   "to": "side_lying",
+   "natural": true,
+   "seconds": 3,
+   "why": "Lean onto one elbow and lie down on the side."
+  },
+  {
+   "from": "side_lying",
+   "to": "all_fours",
+   "natural": true,
+   "seconds": 3,
+   "why": "Push up onto the hands and knees."
+  },
+  {
+   "from": "all_fours",
+   "to": "side_lying",
+   "natural": true,
+   "seconds": 3,
+   "why": "Lower one hip to the floor and lie on the side."
+  },
+  {
+   "from": "side_plank",
+   "to": "downward_dog",
+   "natural": true,
+   "seconds": 3,
+   "why": "Turn the hips back up into Downward Dog; a common yoga link."
+  },
+  {
+   "from": "standing",
+   "to": "deep_squat",
+   "natural": true,
+   "seconds": 2,
+   "why": "Squat down."
+  },
+  {
+   "from": "deep_squat",
+   "to": "standing",
+   "natural": true,
+   "seconds": 2,
+   "why": "Squat down."
+  },
+  {
+   "from": "deep_squat",
+   "to": "seated",
+   "natural": true,
+   "seconds": 3,
+   "why": "Sit back onto the floor."
+  },
+  {
+   "from": "seated",
+   "to": "deep_squat",
+   "natural": true,
+   "seconds": 4,
+   "why": "Rock forward onto the feet."
+  },
+  {
+   "from": "deep_squat",
+   "to": "plank",
+   "natural": true,
+   "seconds": 3,
+   "why": "Hands down, step or jump the feet back (as in a burpee)."
+  },
+  {
+   "from": "plank",
+   "to": "deep_squat",
+   "natural": true,
+   "seconds": 3,
+   "why": "Hands down, step or jump the feet back (as in a burpee)."
+  },
+  {
+   "from": "deep_squat",
+   "to": "all_fours",
+   "natural": true,
+   "seconds": 3,
+   "why": "Hands down, knees down."
+  },
+  {
+   "from": "all_fours",
+   "to": "deep_squat",
+   "natural": true,
+   "seconds": 3,
+   "why": "Hands down, knees down."
+  },
+  {
+   "from": "deep_squat",
+   "to": "kneeling",
+   "natural": true,
+   "seconds": 3,
+   "why": "Lower one or both knees."
+  },
+  {
+   "from": "kneeling",
+   "to": "deep_squat",
+   "natural": true,
+   "seconds": 3,
+   "why": "Lower one or both knees."
+  },
+  {
+   "from": "deep_squat",
+   "to": "downward_dog",
+   "natural": true,
+   "seconds": 3,
+   "why": "Walk the hands out or the feet in."
+  },
+  {
+   "from": "downward_dog",
+   "to": "deep_squat",
+   "natural": true,
+   "seconds": 3,
+   "why": "Walk the hands out or the feet in."
+  },
+  {
+   "from": "standing",
+   "to": "hanging",
+   "natural": true,
+   "seconds": 3,
+   "why": "Reach or jump up to the bar; drop down."
+  },
+  {
+   "from": "hanging",
+   "to": "standing",
+   "natural": true,
+   "seconds": 3,
+   "why": "Reach or jump up to the bar; drop down."
+  },
+  {
+   "from": "standing",
+   "to": "support",
+   "natural": true,
+   "seconds": 3,
+   "why": "Jump or press up onto the bars or box; step down."
+  },
+  {
+   "from": "support",
+   "to": "standing",
+   "natural": true,
+   "seconds": 3,
+   "why": "Jump or press up onto the bars or box; step down."
+  },
+  {
+   "from": "seated",
+   "to": "support",
+   "natural": true,
+   "seconds": 3,
+   "why": "Press the hands down and lift the body (L-sit); sit down."
+  },
+  {
+   "from": "support",
+   "to": "seated",
+   "natural": true,
+   "seconds": 3,
+   "why": "Press the hands down and lift the body (L-sit); sit down."
+  },
+  {
+   "from": "on_bench",
+   "to": "support",
+   "natural": true,
+   "seconds": 3,
+   "why": "Hands on the bench edge, slide off into the dip support; sit back."
+  },
+  {
+   "from": "support",
+   "to": "on_bench",
+   "natural": true,
+   "seconds": 3,
+   "why": "Hands on the bench edge, slide off into the dip support; sit back."
+  },
+  {
+   "from": "standing",
+   "to": "on_bench",
+   "natural": true,
+   "seconds": 3,
+   "why": "Sit or lie down on the bench; stand up."
+  },
+  {
+   "from": "on_bench",
+   "to": "standing",
+   "natural": true,
+   "seconds": 3,
+   "why": "Sit or lie down on the bench; stand up."
+  },
+  {
+   "from": "standing",
+   "to": "on_machine",
+   "natural": true,
+   "seconds": 5,
+   "why": "Get on or off the machine and set the straps."
+  },
+  {
+   "from": "on_machine",
+   "to": "standing",
+   "natural": true,
+   "seconds": 5,
+   "why": "Get on or off the machine and set the straps."
+  },
+  {
+   "from": "standing",
+   "to": "inverted",
+   "natural": true,
+   "seconds": 4,
+   "why": "Kick up to a handstand; step down."
+  },
+  {
+   "from": "inverted",
+   "to": "standing",
+   "natural": true,
+   "seconds": 4,
+   "why": "Kick up to a handstand; step down."
+  },
+  {
+   "from": "downward_dog",
+   "to": "inverted",
+   "natural": true,
+   "seconds": 4,
+   "why": "Walk the feet in and lift into a headstand or handstand; lower to the dog."
+  },
+  {
+   "from": "inverted",
+   "to": "downward_dog",
+   "natural": true,
+   "seconds": 4,
+   "why": "Walk the feet in and lift into a headstand or handstand; lower to the dog."
+  },
+  {
+   "from": "kneeling",
+   "to": "inverted",
+   "natural": true,
+   "seconds": 5,
+   "why": "Forearms and head down, lift into a headstand; come down to kneel."
+  },
+  {
+   "from": "inverted",
+   "to": "kneeling",
+   "natural": true,
+   "seconds": 5,
+   "why": "Forearms and head down, lift into a headstand; come down to kneel."
+  },
+  {
+   "from": "supine",
+   "to": "inverted",
+   "natural": true,
+   "seconds": 4,
+   "why": "Roll the legs over into a shoulder stand or plough; roll down."
+  },
+  {
+   "from": "inverted",
+   "to": "supine",
+   "natural": true,
+   "seconds": 4,
+   "why": "Roll the legs over into a shoulder stand or plough; roll down."
+  }
+ ]
+}

@@ -1,0 +1,342 @@
+{
+  "video_id": "5iq9AiS756I",
+  "title": "QUICK & EFFECTIVE 5 Min Arms Workout! | Upper Body Challenge For Amazing Results 💥",
+  "url": "https://www.youtube.com/watch?v=5iq9AiS756I",
+  "duration_s": 505,
+  "workout_start_s": 62,
+  "workout_end_s": 436,
+  "style": "fusion",
+  "focus": [
+    "arms",
+    "shoulders",
+    "chest",
+    "core"
+  ],
+  "equipment": [],
+  "notes": "The header chapter marks are about 1 minute 13 seconds later than the narration (for example the chapter 'Class Start' is at 2:15 but the class starts at 1:02), so the times here follow the narration. The instructor suggests doing the whole video up to three times in a row.",
+  "segments": [
+    {
+      "n": 1,
+      "start_s": 62,
+      "end_s": 77,
+      "phase": "warmup",
+      "name": "Shoulder Rolls",
+      "exercise_id": "shoulder-rolls",
+      "kind": "mobility",
+      "mode": "reps",
+      "position": "seated",
+      "side": "both",
+      "reps": null,
+      "variation": "one shoulder at a time",
+      "targets": [
+        "shoulders"
+      ],
+      "description": "Sit at the center of the mat and roll the shoulders backward and forward, one at a time.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 2,
+      "start_s": 79,
+      "end_s": 88,
+      "phase": "warmup",
+      "name": "Overhead Reach and Behind-Back Clasp",
+      "exercise_id": "overhead-reach-and-behind-back-clasp",
+      "kind": "stretch",
+      "mode": "flow",
+      "position": "seated",
+      "side": "both",
+      "reps": null,
+      "sequence": [
+        "Overhead Reach",
+        "Hands Clasped Behind the Back"
+      ],
+      "targets": [
+        "shoulders",
+        "chest"
+      ],
+      "description": "Stretch both arms up overhead, then bring them down behind you, clasp the fingers and take a deep breath.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 3,
+      "start_s": 88,
+      "end_s": 121,
+      "phase": "main",
+      "name": "Plank Shoulder Tap",
+      "exercise_id": "plank-shoulder-tap",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "plank",
+      "side": "alternating",
+      "reps": null,
+      "targets": [
+        "shoulders",
+        "core",
+        "arms"
+      ],
+      "description": "From high plank at the front of the mat, lift one hand to tap the opposite shoulder, put it down, then tap with the other hand.",
+      "cues": [
+        "Keep the body flat",
+        "Breathe in short bursts"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 4,
+      "start_s": 121,
+      "end_s": 152,
+      "phase": "main",
+      "name": "Plank to Downward Dog Flow",
+      "exercise_id": "plank-to-downward-dog-flow",
+      "kind": "strength",
+      "mode": "flow",
+      "position": "downward_dog",
+      "side": "both",
+      "reps": null,
+      "sequence": [
+        "Downward-Facing Dog",
+        "High Plank"
+      ],
+      "targets": [
+        "shoulders",
+        "core",
+        "arms"
+      ],
+      "description": "From Downward-Facing Dog, shift forward into plank on the exhale, then press back to Downward Dog on the inhale.",
+      "cues": [
+        "Exhale into plank, inhale back"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 5,
+      "start_s": 152,
+      "end_s": 180,
+      "phase": "main",
+      "name": "Downward Dog to Push-Up",
+      "exercise_id": "downward-dog-to-push-up",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "downward_dog",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "chest",
+        "arms",
+        "shoulders"
+      ],
+      "description": "From Downward-Facing Dog, shift forward into plank, lower into a push-up and press back up, then return to Downward Dog.",
+      "cues": [
+        "Connect each move to the breath"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 6,
+      "start_s": 180,
+      "end_s": 232,
+      "phase": "main",
+      "name": "Hover Knee Dive to Push-Up",
+      "exercise_id": "downward-dog-to-push-up",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "downward_dog",
+      "side": "both",
+      "reps": 5,
+      "targets": [
+        "chest",
+        "arms",
+        "shoulders"
+      ],
+      "description": "From Downward-Facing Dog, bend the knees until they hover just above the mat. Slide the chest forward low across the mat into plank, do a push-up, then press back to Downward Dog.",
+      "cues": [
+        "Do not let the knees touch the mat"
+      ],
+      "confidence": "high",
+      "variation": "knees hover and the chest slides low into plank"
+    },
+    {
+      "n": 7,
+      "start_s": 232,
+      "end_s": 252,
+      "phase": "main",
+      "name": "Shoulder Rolls",
+      "exercise_id": "shoulder-rolls",
+      "kind": "mobility",
+      "mode": "reps",
+      "position": "kneeling",
+      "side": "both",
+      "reps": null,
+      "variation": "optional cross-body arm stretch",
+      "targets": [
+        "shoulders",
+        "upper_back"
+      ],
+      "description": "Kneel, shake out the shoulders and roll them. If you like, bring one arm across the chest to stretch the back of the shoulder.",
+      "cues": [],
+      "confidence": "medium"
+    },
+    {
+      "n": 8,
+      "start_s": 252,
+      "end_s": 284,
+      "phase": "main",
+      "name": "Pike Push-Up",
+      "exercise_id": "pike-push-up",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "downward_dog",
+      "side": "both",
+      "reps": null,
+      "variation": "on the tips of the toes",
+      "targets": [
+        "shoulders",
+        "arms"
+      ],
+      "description": "From Downward-Facing Dog, rise onto the tips of the toes. Bend the elbows to lower the head toward the mat, then push back up.",
+      "cues": [
+        "Exhale down, inhale up",
+        "Stay on the tips of the toes"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 9,
+      "start_s": 284,
+      "end_s": 299,
+      "phase": "main",
+      "name": "Plank Circles",
+      "exercise_id": "plank-circles",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "plank",
+      "side": "right",
+      "reps": null,
+      "targets": [
+        "shoulders",
+        "arms",
+        "core"
+      ],
+      "description": "Hold a straight high plank and circle the body in small circles to the right over the hands.",
+      "cues": [
+        "Keep the circles small"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "n": 10,
+      "start_s": 299,
+      "end_s": 310,
+      "phase": "main",
+      "name": "Plank Circles",
+      "exercise_id": "plank-circles",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "plank",
+      "side": "left",
+      "reps": null,
+      "targets": [
+        "shoulders",
+        "arms",
+        "core"
+      ],
+      "description": "Hold a straight high plank and circle the body in small circles to the left over the hands.",
+      "cues": [
+        "Breathe consciously"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "n": 11,
+      "start_s": 310,
+      "end_s": 354,
+      "phase": "main",
+      "name": "Dolphin to Forearm Plank",
+      "exercise_id": "dolphin-plank",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "plank",
+      "side": "both",
+      "reps": null,
+      "variation": "fingers clasped",
+      "targets": [
+        "shoulders",
+        "core",
+        "arms"
+      ],
+      "description": "From Downward-Facing Dog, lower onto the forearms with the fingers clasped. Exhale and shift the body forward toward the hands into a forearm plank, then inhale and push the hips back up.",
+      "cues": [
+        "Take a break if you need to"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 12,
+      "start_s": 356,
+      "end_s": 415,
+      "phase": "main",
+      "name": "Dolphin Dive to Upward Dog",
+      "exercise_id": "dolphin-dive-to-upward-dog",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "downward_dog",
+      "side": "both",
+      "reps": 10,
+      "targets": [
+        "shoulders",
+        "arms",
+        "chest",
+        "core"
+      ],
+      "description": "From Downward-Facing Dog, lower the elbows slowly to the mat as the chest dives forward. Plant the hands and press up into Upward-Facing Dog, then swing back to Downward Dog.",
+      "cues": [
+        "Do not touch the mat with the body",
+        "Exhale as you drop, inhale as you come up"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 13,
+      "start_s": 415,
+      "end_s": 423,
+      "phase": "cooldown",
+      "name": "Upward-Facing Dog",
+      "exercise_id": "upward-facing-dog",
+      "kind": "stretch",
+      "mode": "hold",
+      "position": "prone",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "spine",
+        "chest"
+      ],
+      "description": "Hold Upward-Facing Dog with straight arms and the chest open for a stretch.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 14,
+      "start_s": 423,
+      "end_s": 436,
+      "phase": "cooldown",
+      "name": "Child's Pose",
+      "exercise_id": "childs-pose",
+      "kind": "rest",
+      "mode": "hold",
+      "position": "kneeling",
+      "side": "both",
+      "reps": null,
+      "variation": "arms extended forward",
+      "targets": [
+        "shoulders",
+        "spine"
+      ],
+      "description": "Sit back into Child's Pose with the forehead and chest down and the fingers reaching forward.",
+      "cues": [],
+      "confidence": "high"
+    }
+  ]
+}

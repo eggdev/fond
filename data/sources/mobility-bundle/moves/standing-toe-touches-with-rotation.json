@@ -1,0 +1,37 @@
+{
+  "id": "standing-toe-touches-with-rotation",
+  "name": "Standing Toe Touches with Rotation",
+  "kind": "mobility",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+    "hamstrings",
+    "spine",
+    "obliques",
+    "lower_back"
+  ],
+  "unilateral": false,
+  "description": "Stand with the feet hip-width apart. Bend forward with soft knees and turn the chest so one hand reaches down to the opposite foot while the other arm hangs. Stand back up and repeat to the other side, switching sides each time.",
+  "cues": [
+    "Let the knees stay soft.",
+    "Turn from the upper back as you reach.",
+    "Keep a smooth, even rhythm."
+  ],
+  "mode": "flow",
+  "rep_s": 6.4,
+  "equipment": [],
+  "videos": [
+    "ca357a547c4e421faf96415f5c213426"
+  ],
+  "animation": {
+    "status": "approximate",
+    "motion": "own",
+    "limits": "The back stays straight; the coach rounds and twists the spine as he reaches down."
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "Filmed from the front. About 3.2 s per side, so 6.4 s for a reach to each side; the coach comes all the way up to standing between reaches. Done for one minute."
+}

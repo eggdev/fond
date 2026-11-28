@@ -1,0 +1,37 @@
+{
+  "id": "downward-dog-calf-raises",
+  "name": "Downward Dog Calf Raises",
+  "kind": "mobility",
+  "position": "downward_dog",
+  "end_position": "downward_dog",
+  "targets": [
+    "calves",
+    "ankles",
+    "hamstrings",
+    "shoulders"
+  ],
+  "unilateral": false,
+  "description": "From downward dog, rise up onto the balls of both feet so the heels lift high, then slowly lower the heels back toward the mat. Keep the hands pressing down and the hips lifted throughout.",
+  "cues": [
+    "Lift and lower both heels together.",
+    "Lower slowly to feel the calf stretch.",
+    "Keep the arms straight."
+  ],
+  "mode": "reps",
+  "rep_s": 3.5,
+  "equipment": [],
+  "videos": [
+    "7ea1ae75417b4ddbb9c6613367b4a91e"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "own",
+    "limits": "The figure's heels rise less high than the coach's, and its knees soften slightly at the top."
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "Filmed from the side, done for one minute. About 3.5 s per raise, up and down."
+}

@@ -1,0 +1,23 @@
+{
+  "id": "wide-stance-side-bends-hands-on-head",
+  "name": "Wide Stance Side Bends with Hands on Head",
+  "kind": "mobility",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": ["obliques", "spine", "inner_thighs", "shoulders"],
+  "unilateral": false,
+  "description": "Stand with the feet very wide and both hands resting behind the head, elbows pointing out. Bend the upper body straight over to one side, come back up tall, then bend to the other side.",
+  "cues": ["Keep the elbows wide and the chest open.", "Bend sideways only; do not tip forward.", "Lengthen up before each bend."],
+  "mode": "reps",
+  "rep_s": 7.5,
+  "equipment": [],
+  "videos": ["d343ff1b51b348638df2cc2f6d52edc2"],
+  "animation": {
+    "status": "approximate",
+    "motion": "own",
+    "limits": "The torso is one straight bone, so the side bend is a tilt from the hips; the person curves the spine sideways."
+  },
+  "same_as": {"library_id": null, "mobility_id": null},
+  "confidence": "high",
+  "notes": "Filmed from the front. About 7.5 s for one bend to each side. Same bend and tempo as wide-stance-lateral-reaches, but with both hands kept on the head, so it has its own motion."
+}

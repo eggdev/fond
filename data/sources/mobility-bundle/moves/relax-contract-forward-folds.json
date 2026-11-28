@@ -1,0 +1,19 @@
+{
+  "id": "relax-contract-forward-folds",
+  "name": "Relax-Contract Forward Fold",
+  "kind": "stretch",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": ["hamstrings", "lower_back", "quads", "calves"],
+  "unilateral": false,
+  "description": "Fold forward with soft knees so the chest rests on the thighs, and hold the backs of the ankles. Tighten the front of the thighs to push the legs straighter while using the arms to draw the chest in toward the legs. Let the knees bend again and repeat, going a little further each time.",
+  "cues": ["Squeeze the thigh muscles as the legs straighten.", "Keep hold of the ankles throughout.", "Relax fully each time the knees bend."],
+  "mode": "reps",
+  "rep_s": 3.7,
+  "equipment": [],
+  "videos": ["80afc8505a38428c8d237dc471cd3de0"],
+  "animation": {"status": "approximate", "motion": "own", "limits": "The spine is one straight segment, so the rounded back is drawn as a hinge at the hips; the arm pull that draws the chest in cannot be seen."},
+  "same_as": {"library_id": null, "mobility_id": null},
+  "confidence": "medium",
+  "notes": "Filmed from behind at an angle, so the knee angle is easiest to read from the rise and fall of the hips. About 3.7 s per rep. The coach never fully straightens the legs."
+}

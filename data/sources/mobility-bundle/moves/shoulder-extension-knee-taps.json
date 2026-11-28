@@ -1,0 +1,39 @@
+{
+  "id": "shoulder-extension-knee-taps",
+  "name": "Shoulder Extension Knee Taps",
+  "kind": "mobility",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+    "shoulders",
+    "chest",
+    "arms",
+    "quads"
+  ],
+  "unilateral": false,
+  "description": "Stand a short step in front of a wall, facing away from it, with both palms pressed on the wall behind and above you. Bend the knees to a half squat while the hands stay put, then stand back up.",
+  "cues": [
+    "Choose a hand width you can control.",
+    "Keep the reps slow.",
+    "Stop short of sharp shoulder pain."
+  ],
+  "mode": "reps",
+  "rep_s": 3.3,
+  "equipment": [
+    "wall"
+  ],
+  "videos": [
+    "3c482338af964142bb81666f43444e14"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "mobility",
+    "limits": ""
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": "shoulder-extension-wall-half-squats"
+  },
+  "confidence": "medium",
+  "notes": "Uses the same clip as shoulder-extension-wall-half-squats, and the clip shows half squats, not knee taps; the card follows the clip. The wall is not drawn."
+}

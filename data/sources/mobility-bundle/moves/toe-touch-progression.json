@@ -1,0 +1,19 @@
+{
+  "id": "toe-touch-progression",
+  "name": "Toe Touch Progression",
+  "kind": "stretch",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": ["hamstrings", "lower_back", "calves", "spine"],
+  "unilateral": false,
+  "description": "Stand tall and sweep both arms up overhead. Fold forward from the hips and take hold of the backs of the ankles, letting the head hang between the shins. Stay in the fold, easing a little deeper as you breathe, then walk the hands up the legs to stand.",
+  "cues": ["Let the neck go loose in the fold.", "Keep the legs nearly straight.", "Use each breath out to sink lower."],
+  "mode": "hold",
+  "rep_s": null,
+  "equipment": [],
+  "videos": ["45cba2a8257646d4a96770fa022f4315"],
+  "animation": {"status": "approximate", "motion": "own", "limits": "The spine is one straight segment, so the fully rounded back is drawn as a deep hinge at the hips."},
+  "same_as": {"library_id": null, "mobility_id": null},
+  "confidence": "medium",
+  "notes": "Filmed from the side. The coach sweeps the arms out and up, folds, holds the ankles for about 10 s in the clip (20 s in the program, done twice), then rises with the hands sliding up the legs. The motion plays the reach and fold once and holds the fold."
+}

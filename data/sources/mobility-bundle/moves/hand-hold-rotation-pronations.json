@@ -1,0 +1,36 @@
+{
+  "id": "hand-hold-rotation-pronations",
+  "name": "Hand Hold Rotation Pronations",
+  "kind": "mobility",
+  "position": "kneeling",
+  "end_position": "kneeling",
+  "targets": [
+    "upper_back",
+    "shoulders",
+    "spine"
+  ],
+  "unilateral": false,
+  "description": "Kneel upright and lace the fingers together in front of the body. Move the clasped hands in a slow circle like turning a big wheel: draw them in low, then push them forward and up while the shoulder blades spread apart and the head drops between the arms.",
+  "cues": [
+    "Reach the outer shoulder forward as far as it goes.",
+    "Let the upper back round as the arms reach.",
+    "Keep the hips still over the knees."
+  ],
+  "mode": "flow",
+  "rep_s": 6.7,
+  "equipment": [],
+  "videos": [
+    "1cda040ae4ab49179999d28b081ad193"
+  ],
+  "animation": {
+    "status": "approximate",
+    "motion": "own",
+    "limits": "The torso is one straight bone, so the rounding of the upper back and the spreading of the shoulder blades barely show. The tilt and turn of the trunk, like a steering wheel, is not drawn; the figure only circles the hands forward and back."
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "low",
+  "notes": "Filmed from an angle at the front-side. About 6.7 s per circle. The turn of the trunk is hard to read in the clip and seems to go the same way each time, so the motion shows only the forward circle of the hands with no side."
+}

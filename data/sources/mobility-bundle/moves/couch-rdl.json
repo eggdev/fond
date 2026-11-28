@@ -1,0 +1,39 @@
+{
+  "id": "couch-rdl",
+  "name": "Couch Romanian Deadlift",
+  "kind": "stretch",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+    "hamstrings",
+    "calves",
+    "hips"
+  ],
+  "unilateral": true,
+  "description": "Stand on one straight leg with the other heel resting on a couch or chair seat in front, that leg straight. With the hands on the hips, hinge forward from the hips over the raised leg with a long back until the back of the leg stretches strongly, then stand back up.",
+  "cues": [
+    "Keep both knees straight.",
+    "Hinge from the hips, not the upper back.",
+    "Go only as low as the stretch allows."
+  ],
+  "mode": "reps",
+  "rep_s": 3.1,
+  "equipment": [
+    "chair"
+  ],
+  "videos": [
+    "7f9f97aa780145a29937a6ca9ba0650a",
+    "db9b0cab10344f548b782cf6a4cae064"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "own",
+    "limits": "The upper back stays straight; the coach rounds it a little at the bottom."
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "high",
+  "notes": "Filmed from a back angle. About 3.1 s per rep. The coach uses a chair seat and keeps the hands on the hips or lower back. The chair is not drawn. couch-rdl-higher is the same hinge with the heel higher; it has its own motion so the leg height shows."
+}

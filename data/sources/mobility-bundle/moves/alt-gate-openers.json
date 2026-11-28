@@ -1,0 +1,26 @@
+{
+  "id": "alt-gate-openers",
+  "name": "Alternating Gate Openers",
+  "kind": "mobility",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": ["hips", "glutes", "inner_thighs", "hip_flexors"],
+  "unilateral": false,
+  "description": "Stand on one leg and lift the other knee up in front to hip height. Swing the bent knee out to the side as wide as you can, like a gate opening, then lower the foot and repeat with the other leg.",
+  "cues": ["Keep the lifted knee bent at a right angle.", "Make the circle as big as you can.", "Stand tall on the standing leg."],
+  "mode": "reps",
+  "rep_s": 3.5,
+  "equipment": [],
+  "videos": ["3c9299d254f94789a9f32440d467ed02"],
+  "animation": {
+    "status": "done",
+    "motion": "own",
+    "limits": "The torso turns a little with the open knee in the video; the figure keeps the chest facing forward."
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "Filmed from an angle, mostly from the side. Each leg takes about 1.75 s; the sides alternate, so one rep of both legs is about 3.5 s. The motion shows the left leg; the alternating step mirrors it for the right."
+}

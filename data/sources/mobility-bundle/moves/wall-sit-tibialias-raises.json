@@ -1,0 +1,38 @@
+{
+  "id": "wall-sit-tibialias-raises",
+  "name": "Wall Sit Tibialis Raises",
+  "kind": "strength",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+    "shins",
+    "ankles",
+    "quads"
+  ],
+  "unilateral": false,
+  "description": "Slide down a wall until the thighs are about level and the knees sit over the ankles. Holding that seat, pull the front of both feet up toward the shins with the heels staying on the floor, then lower the toes slowly.",
+  "cues": [
+    "Keep the heels heavy on the floor.",
+    "Lift the toes as high as they will go.",
+    "Lower slowly rather than letting the feet drop."
+  ],
+  "mode": "reps",
+  "rep_s": 1.8,
+  "equipment": [
+    "wall"
+  ],
+  "videos": [
+    "53945597474c4bbc85eb656c113c83a8"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "own",
+    "limits": ""
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "high",
+  "notes": "Filmed from the side and the front; about 1.8 s per toe lift, done for 3 sets of 15 to 20 reps. The wall is not drawn. wall-sit-tibialis-raise uses the same clip and points here."
+}

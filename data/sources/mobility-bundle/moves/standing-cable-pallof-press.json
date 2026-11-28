@@ -1,0 +1,23 @@
+{
+  "id": "standing-cable-pallof-press",
+  "name": "Standing Cable Pallof Press",
+  "kind": "strength",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": ["core", "obliques", "shoulders"],
+  "unilateral": true,
+  "description": "Stand side-on to a cable set at chest height, feet wide and knees soft, holding the handle against the chest with both hands. Push the handle straight out in front until the arms are long, without letting the cable turn your body, then draw it back to the chest.",
+  "cues": ["Keep the chest and hips facing straight ahead.", "Brace the belly and squeeze the glutes.", "Press out and return slowly."],
+  "mode": "reps",
+  "rep_s": 2.3,
+  "equipment": ["cable"],
+  "videos": ["b8b5199a42a24b8fbe1fc936aa53f2d8"],
+  "animation": {
+    "status": "done",
+    "motion": "own",
+    "limits": "The cable is not drawn, so the sideways pull the body resists is not visible."
+  },
+  "same_as": {"library_id": null, "mobility_id": null},
+  "confidence": "medium",
+  "notes": "Filmed from the front and the side. About 2.3 s per press with a short pause at full reach; 3 x 10 per side. The side is set by where the cable stands, so the motion has no side of its own. The coach also shows half-kneeling and feet-together versions; only the wide stance is drawn."
+}

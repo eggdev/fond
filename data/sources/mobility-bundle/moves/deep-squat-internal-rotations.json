@@ -1,0 +1,37 @@
+{
+  "id": "deep-squat-internal-rotations",
+  "name": "Deep Squat Internal Rotations",
+  "kind": "mobility",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+    "hips",
+    "knees",
+    "ankles",
+    "inner_thighs"
+  ],
+  "unilateral": false,
+  "description": "Hold a deep squat with the chest tall and the palms joined in front of the face, elbows up. Turn one knee inward and lower it toward the mat, then bring it back up. Alternate knees each time.",
+  "cues": [
+    "Keep the chest lifted.",
+    "Go only as low as you can control.",
+    "Keep the feet in place."
+  ],
+  "mode": "reps",
+  "rep_s": 5.6,
+  "equipment": [],
+  "videos": [
+    "897613c8db7d4543860a62dd38106c48"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "mobility",
+    "limits": ""
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": "deep-squat-alternating-knee-tap"
+  },
+  "confidence": "medium",
+  "notes": "Filmed from the front, about 2.8 s per knee. The hands are joined in front of the forehead with the elbows high, which matches deep-squat-alternating-knee-tap closely enough to share its motion."
+}

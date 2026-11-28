@@ -1,0 +1,492 @@
+{
+  "video_id": "syTO4dKpbBo",
+  "title": "10 Min Pilates Workout For Full Body | Do This Pilates Class Everyday To FEEL & SEE Results Fast⚡",
+  "url": "https://www.youtube.com/watch?v=syTO4dKpbBo",
+  "duration_s": 816,
+  "workout_start_s": 140,
+  "workout_end_s": 731,
+  "style": "pilates",
+  "focus": [
+    "core",
+    "glutes",
+    "arms",
+    "outer_thighs"
+  ],
+  "equipment": [],
+  "notes": "A sponsor message runs from 0:43 to 2:12 and a podcast clip follows the class from 12:25; both are left out. The caption rows are long, so segment times are less exact than usual. The side-lying block (tricep push-up and kneeling side leg kick) is done on one side (8:33-10:05) and then the other (10:10-11:47); the instructor says either side can go first.",
+  "segments": [
+    {
+      "n": 1,
+      "start_s": 140,
+      "end_s": 217,
+      "phase": "warmup",
+      "name": "Toe Tap",
+      "exercise_id": "toe-tap",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "alternating",
+      "reps": null,
+      "variation": "single and double taps with an overhead arm reach",
+      "targets": [
+        "core",
+        "hips"
+      ],
+      "description": "Lie on the back with the legs in tabletop and the arms reaching up. Tap one toe to the mat while the opposite arm reaches overhead, return to center and switch. Then lower both feet and both arms together and return to center. Keep repeating the pattern.",
+      "cues": [
+        "Fold the ribs in",
+        "Keep the lower back pressed into the mat",
+        "Pull the belly button toward the spine"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 2,
+      "start_s": 217,
+      "end_s": 288,
+      "phase": "main",
+      "name": "Hundred",
+      "exercise_id": "hundred",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "both",
+      "reps": 100,
+      "variation": "legs in tabletop",
+      "targets": [
+        "core"
+      ],
+      "description": "Circle the arms and lift the shoulder blades off the mat with the legs in tabletop. Pump the straight arms up and down, breathing in for five pumps and out for five pumps.",
+      "cues": [
+        "Extend the legs to make it harder",
+        "Keep the shoulders lifted off the mat",
+        "Pull the belly button toward the spine"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 3,
+      "start_s": 288,
+      "end_s": 325,
+      "phase": "main",
+      "name": "Double Leg Stretch",
+      "exercise_id": "double-leg-stretch",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "core",
+        "hips"
+      ],
+      "description": "Lift the head and shoulders and hold the knees. Extend the arms and legs away from the body, then circle the arms around and pull the knees back in.",
+      "cues": [
+        "Keep the arms by your sides and move only the legs to make it easier"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 4,
+      "start_s": 325,
+      "end_s": 370,
+      "phase": "main",
+      "name": "Single Leg Stretch",
+      "exercise_id": "single-leg-stretch",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "alternating",
+      "reps": null,
+      "variation": "double pulse on each knee",
+      "targets": [
+        "core",
+        "hips"
+      ],
+      "description": "Lift the head and shoulders. Pull one knee in with a small double pulse while the other leg extends, then switch legs.",
+      "cues": [
+        "Match the movement to the breath",
+        "Reach for the knee and ankle",
+        "Keep the head down to make it easier"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 5,
+      "start_s": 370,
+      "end_s": 402,
+      "phase": "main",
+      "name": "Butterfly Bridge",
+      "exercise_id": "butterfly-bridge",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "glutes",
+        "inner_thighs",
+        "hamstrings"
+      ],
+      "description": "Lie on the back with the soles of the feet together and the knees open. Press the outer edges of the feet into the mat to lift the hips, then lower.",
+      "cues": [
+        "Press through the pinky-toe side of the feet",
+        "Squeeze the glutes at the top"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 6,
+      "start_s": 402,
+      "end_s": 428,
+      "phase": "main",
+      "name": "Glute Bridge",
+      "exercise_id": "glute-bridge",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "both",
+      "reps": null,
+      "variation": "knees opening and closing",
+      "targets": [
+        "inner_thighs",
+        "glutes"
+      ],
+      "description": "Hold the hips lifted with the arms reaching down by the sides. Close the knees together, then open them again.",
+      "cues": [
+        "Keep the hips lifted",
+        "Squeeze the glutes"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "n": 7,
+      "start_s": 428,
+      "end_s": 446,
+      "phase": "main",
+      "name": "Glute Bridge",
+      "exercise_id": "glute-bridge",
+      "kind": "strength",
+      "mode": "pulse",
+      "position": "supine",
+      "side": "both",
+      "reps": 20,
+      "targets": [
+        "glutes",
+        "hamstrings"
+      ],
+      "description": "Hold the bridge and pulse the hips a little higher in small movements.",
+      "cues": [],
+      "confidence": "medium"
+    },
+    {
+      "n": 8,
+      "start_s": 446,
+      "end_s": 462,
+      "phase": "main",
+      "name": "Glute Bridge",
+      "exercise_id": "glute-bridge",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "supine",
+      "side": "both",
+      "reps": null,
+      "variation": "on the balls of the feet, arms reaching up",
+      "targets": [
+        "glutes",
+        "calves",
+        "hamstrings"
+      ],
+      "description": "Lift the hips and reach the arms up. Rise onto the balls of the feet with the knees together and hold, then roll down one vertebra at a time.",
+      "cues": [
+        "Square the knees and hips"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 9,
+      "start_s": 462,
+      "end_s": 492,
+      "phase": "main",
+      "name": "Rolling Like a Ball",
+      "exercise_id": "rolling-like-a-ball",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "seated",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "core",
+        "spine"
+      ],
+      "description": "Hug the knees in and hold the ankles or knees. Roll back to the shoulders, then roll up to balance on the sit bones.",
+      "cues": [
+        "Do not let the toes touch the ground at the top",
+        "Hold the knees to make it easier"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 10,
+      "start_s": 492,
+      "end_s": 509,
+      "phase": "main",
+      "name": "Boat Pose",
+      "exercise_id": "boat-pose",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "seated",
+      "side": "both",
+      "reps": null,
+      "variation": "arms extended",
+      "targets": [
+        "core",
+        "hips"
+      ],
+      "description": "Balance on the sit bones with the feet slightly lifted and the arms reaching forward. Hold and breathe deeply.",
+      "cues": [
+        "Drop the shoulders away from the ears"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 11,
+      "start_s": 513,
+      "end_s": 534,
+      "phase": "main",
+      "name": "Side-Lying Tricep Push-Up",
+      "exercise_id": "side-lying-tricep-push-up",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "side_lying",
+      "side": "side_a",
+      "reps": null,
+      "targets": [
+        "arms",
+        "chest"
+      ],
+      "description": "Lie on one side and wrap the bottom arm around the body. Place the top hand on the floor in front of the chest and press it into the mat to lift the upper body, then lower.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 12,
+      "start_s": 534,
+      "end_s": 555,
+      "phase": "main",
+      "name": "Side-Lying Tricep Push-Up",
+      "exercise_id": "side-lying-tricep-push-up",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "side_lying",
+      "side": "side_a",
+      "reps": null,
+      "variation": "with a top leg lift",
+      "targets": [
+        "arms",
+        "outer_thighs",
+        "chest"
+      ],
+      "description": "Lower all the way down to the mat, then press into the top hand to lift the upper body. Lift the top leg slightly as you lower down.",
+      "cues": [],
+      "confidence": "medium"
+    },
+    {
+      "n": 13,
+      "start_s": 558,
+      "end_s": 580,
+      "phase": "main",
+      "name": "Kneeling Side Plank Leg Lift",
+      "exercise_id": "kneeling-side-plank-leg-lift",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "kneeling",
+      "side": "side_a",
+      "reps": null,
+      "targets": [
+        "outer_thighs",
+        "glutes",
+        "obliques"
+      ],
+      "description": "Place the bottom hand on the mat and come up onto the bottom knee with the top leg straight out to the side and the top arm up or on the waist. Kick the straight top leg up and lower it.",
+      "cues": [
+        "Keep the core engaged",
+        "Put the hand on the waist to make it easier"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 14,
+      "start_s": 580,
+      "end_s": 597,
+      "phase": "main",
+      "name": "Kneeling Side Plank Leg Lift",
+      "exercise_id": "kneeling-side-plank-leg-lift",
+      "kind": "strength",
+      "mode": "pulse",
+      "position": "kneeling",
+      "side": "side_a",
+      "reps": 20,
+      "variation": "foot flexed",
+      "targets": [
+        "outer_thighs",
+        "glutes"
+      ],
+      "description": "Hold the top leg lifted with the foot flexed and pulse it up in small movements.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 15,
+      "start_s": 597,
+      "end_s": 605,
+      "phase": "main",
+      "name": "Kneeling Side Plank Leg Lift",
+      "exercise_id": "kneeling-side-plank-leg-lift",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "kneeling",
+      "side": "side_a",
+      "reps": null,
+      "variation": "leg held lifted",
+      "targets": [
+        "outer_thighs",
+        "glutes"
+      ],
+      "description": "Keep the top leg lifted and still, then reach the arm forward and relax.",
+      "cues": [
+        "Do not drop the leg"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 16,
+      "start_s": 610,
+      "end_s": 652,
+      "phase": "main",
+      "name": "Side-Lying Tricep Push-Up",
+      "exercise_id": "side-lying-tricep-push-up",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "side_lying",
+      "side": "side_b",
+      "reps": null,
+      "targets": [
+        "arms",
+        "chest"
+      ],
+      "description": "Lie on the other side and wrap the bottom arm around the body. Press the top hand into the mat to lift the upper body, then lower.",
+      "cues": [
+        "Keep pushing into the top hand"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 17,
+      "start_s": 652,
+      "end_s": 680,
+      "phase": "main",
+      "name": "Kneeling Side Plank Leg Lift",
+      "exercise_id": "kneeling-side-plank-leg-lift",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "kneeling",
+      "side": "side_b",
+      "reps": null,
+      "targets": [
+        "outer_thighs",
+        "glutes",
+        "obliques"
+      ],
+      "description": "Come up onto the bottom knee with the top leg straight out to the side and the top arm up or on the waist. Kick the straight top leg up and lower it.",
+      "cues": [
+        "Pull the belly button toward the spine",
+        "Keep the core strong"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 18,
+      "start_s": 680,
+      "end_s": 697,
+      "phase": "main",
+      "name": "Kneeling Side Plank Leg Lift",
+      "exercise_id": "kneeling-side-plank-leg-lift",
+      "kind": "strength",
+      "mode": "pulse",
+      "position": "kneeling",
+      "side": "side_b",
+      "reps": 19,
+      "variation": "foot flexed",
+      "targets": [
+        "outer_thighs",
+        "glutes"
+      ],
+      "description": "Hold the top leg lifted with the foot flexed and pulse it up in small movements.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 19,
+      "start_s": 697,
+      "end_s": 707,
+      "phase": "main",
+      "name": "Kneeling Side Plank Leg Lift",
+      "exercise_id": "kneeling-side-plank-leg-lift",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "kneeling",
+      "side": "side_b",
+      "reps": null,
+      "variation": "leg held lifted",
+      "targets": [
+        "outer_thighs",
+        "glutes"
+      ],
+      "description": "Keep the top leg lifted and still, then release.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 20,
+      "start_s": 707,
+      "end_s": 720,
+      "phase": "cooldown",
+      "name": "Child's Pose",
+      "exercise_id": "childs-pose",
+      "kind": "rest",
+      "mode": "hold",
+      "position": "kneeling",
+      "side": "both",
+      "reps": null,
+      "variation": "arms extended forward",
+      "targets": [
+        "lower_back",
+        "shoulders"
+      ],
+      "description": "Sit back on the heels and reach the arms forward. Take a big breath out.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 21,
+      "start_s": 720,
+      "end_s": 731,
+      "phase": "cooldown",
+      "name": "Seated Overhead Reach",
+      "exercise_id": "seated-overhead-reach",
+      "kind": "breath",
+      "mode": "hold",
+      "position": "seated",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "spine",
+        "shoulders"
+      ],
+      "description": "Come up to sitting and take a deep breath in as you reach both arms up. Breathe out and bring the hands to the heart.",
+      "cues": [],
+      "confidence": "high"
+    }
+  ]
+}

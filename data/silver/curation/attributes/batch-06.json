@@ -1,0 +1,2737 @@
+{
+ "dumbbell-hammer-curl": {
+  "kind": "strength",
+  "patterns": [
+   "isolation_upper"
+  ],
+  "targets": {
+   "primary": [
+    "biceps",
+    "forearms"
+   ],
+   "secondary": []
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    15
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "dumbbell",
+     "count": 2
+    }
+   ]
+  ],
+  "substitutes": [
+   "banded-hammer-curl",
+   "dumbbell-curl",
+   "cross-body-hammer-curl"
+  ],
+  "related": [],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Stand tall with a dumbbell in each hand, arms by your sides and palms facing your body. Bend the elbows to lift the dumbbells to the shoulders, keeping the palms facing each other. Lower them slowly until the arms are straight again.",
+  "cues": [
+   "Keep the elbows close to your ribs.",
+   "Keep the thumbs on top for the whole rep.",
+   "Do not swing the body to lift the weight.",
+   "Lower the weight under control."
+  ],
+  "confidence": "high",
+  "notes": "Some gym names are the alternating version (one arm at a time); both are done here as one record."
+ },
+ "dumbbell-hang-clean": {
+  "kind": "power",
+  "patterns": [
+   "olympic"
+  ],
+  "targets": {
+   "primary": [
+    "glutes",
+    "hamstrings",
+    "traps"
+   ],
+   "secondary": [
+    "quads",
+    "upper_back",
+    "core"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "conditioning"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    5,
+    10
+   ]
+  },
+  "rep_s": 2,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "dumbbell",
+     "count": 2
+    }
+   ]
+  ],
+  "substitutes": [
+   "kettlebell-squat-clean",
+   "dumbbell-hang-power-clean",
+   "single-arm-dumbbell-hang-clean"
+  ],
+  "related": [
+   "dumbbell-power-clean",
+   "dumbbell-hang-power-clean"
+  ],
+  "intensity": 2,
+  "impact": "low",
+  "skill": 2,
+  "description": "Stand with a dumbbell in each hand at the sides of the thighs. Push the hips back a little, then drive them forward hard and pull the dumbbells up. Drop under them and catch them on the shoulders in a squat, then stand up.",
+  "cues": [
+   "Start the lift with the hips, not the arms.",
+   "Keep the dumbbells close to the body.",
+   "Turn the elbows forward fast to catch the weight.",
+   "Stand all the way up at the end of each rep."
+  ],
+  "confidence": "medium",
+  "notes": "The gym does not say if the catch is a full squat or a partial squat. It may be the same exercise as dumbbell-hang-power-clean and dumbbell-hang-power-clean."
+ },
+ "dumbbell-hang-clean-and-jerk": {
+  "kind": "power",
+  "patterns": [
+   "olympic",
+   "push_vertical"
+  ],
+  "targets": {
+   "primary": [
+    "glutes",
+    "shoulders",
+    "hamstrings"
+   ],
+   "secondary": [
+    "quads",
+    "triceps",
+    "traps",
+    "core"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "conditioning"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    5,
+    10
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "dumbbell",
+     "count": 2
+    }
+   ]
+  ],
+  "substitutes": [
+   "double-kettlebell-clean-and-jerk",
+   "dumbbell-hang-clean-and-press",
+   "single-arm-hang-clean-and-jerk"
+  ],
+  "related": [
+   "double-dumbbell-clean-and-jerk"
+  ],
+  "intensity": 2,
+  "impact": "low",
+  "skill": 2,
+  "description": "Stand with a dumbbell in each hand at the sides of the thighs. Drive the hips forward and pull the dumbbells up onto the shoulders. Dip the knees a little, drive up and push the dumbbells overhead while you drop slightly under them, then stand tall with the arms straight.",
+  "cues": [
+   "Use the hips for the clean and the legs for the jerk.",
+   "Keep the elbows high in front when the dumbbells are on the shoulders.",
+   "Lock the arms overhead with the biceps by the ears.",
+   "Lower the dumbbells to the shoulders, then to the thighs."
+  ],
+  "confidence": "medium",
+  "notes": "The gym marks it as two-handed, but some workouts may have used one dumbbell. single-arm-hang-clean-and-jerk is the one-dumbbell record."
+ },
+ "dumbbell-hang-clean-and-press": {
+  "kind": "power",
+  "patterns": [
+   "olympic",
+   "push_vertical"
+  ],
+  "targets": {
+   "primary": [
+    "shoulders",
+    "glutes",
+    "hamstrings"
+   ],
+   "secondary": [
+    "triceps",
+    "traps",
+    "quads",
+    "core"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "conditioning",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    6,
+    12
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "dumbbell",
+     "count": 2
+    }
+   ]
+  ],
+  "substitutes": [
+   "double-kettlebell-clean-and-jerk",
+   "dumbbell-shoulder-to-overhead",
+   "dumbbell-hang-power-clean"
+  ],
+  "related": [
+   "dumbbell-hang-clean-and-jerk",
+   "dumbbell-hang-power-clean",
+   "dumbbell-push-press"
+  ],
+  "intensity": 2,
+  "impact": "low",
+  "skill": 2,
+  "description": "Stand with a dumbbell in each hand at the sides of the thighs. Push the hips back to lower the dumbbells to just above the knees, then drive the hips forward and pull them up onto the shoulders. Press them overhead until the arms are straight, then lower them back to the shoulders and to the thighs.",
+  "cues": [
+   "Start the clean with a strong hip drive.",
+   "Brace the trunk before you press.",
+   "Finish with the arms straight and the dumbbells over the shoulders."
+  ],
+  "confidence": "medium",
+  "notes": "Gym names include a strict press and a push press finish. Merged from: Double Dumbbell Hang Clean and Press."
+ },
+ "dumbbell-hang-muscle-clean": {
+  "kind": "power",
+  "patterns": [
+   "olympic"
+  ],
+  "targets": {
+   "primary": [
+    "upper_back",
+    "traps",
+    "glutes"
+   ],
+   "secondary": [
+    "hamstrings",
+    "shoulders",
+    "forearms"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    5,
+    10
+   ]
+  },
+  "rep_s": 2,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "dumbbell",
+     "count": 2
+    }
+   ]
+  ],
+  "substitutes": [
+   "kettlebell-squat-clean",
+   "dumbbell-hang-power-clean",
+   "dumbbell-hang-clean"
+  ],
+  "related": [
+   "hang-muscle-clean"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Stand with a dumbbell in each hand at the sides of the thighs. Drive the hips forward, then pull the dumbbells up and turn the elbows around to set them on the shoulders. The knees do not bend again to catch the weight.",
+  "cues": [
+   "Stay tall; do not dip under the weight.",
+   "Pull the elbows high and out first.",
+   "Turn the elbows forward quickly at the top."
+  ],
+  "confidence": "medium",
+  "notes": ""
+ },
+ "dumbbell-hang-power-clean": {
+  "kind": "power",
+  "patterns": [
+   "olympic"
+  ],
+  "targets": {
+   "primary": [
+    "glutes",
+    "hamstrings",
+    "traps"
+   ],
+   "secondary": [
+    "quads",
+    "upper_back",
+    "core"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "conditioning",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    5,
+    10
+   ]
+  },
+  "rep_s": 2,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "dumbbell",
+     "count": 2
+    }
+   ]
+  ],
+  "substitutes": [
+   "kettlebell-squat-clean",
+   "dumbbell-hang-clean",
+   "single-arm-dumbbell-hang-clean"
+  ],
+  "related": [
+   "dumbbell-power-clean"
+  ],
+  "intensity": 2,
+  "impact": "low",
+  "skill": 2,
+  "description": "Stand with a dumbbell in each hand at the sides of the thighs. Push the hips back, then drive them forward hard and pull the dumbbells up. Catch them on the shoulders with the knees a little bent, then stand tall.",
+  "cues": [
+   "Let the hips do the work, then pull with the arms.",
+   "Catch the dumbbells high, above a quarter squat.",
+   "Keep the chest up as you catch."
+  ],
+  "confidence": "high",
+  "notes": "Merged from: Double Dumbbell Hang Power Clean."
+ },
+ "hang-dumbbell-snatch": {
+  "kind": "power",
+  "patterns": [
+   "olympic"
+  ],
+  "targets": {
+   "primary": [
+    "glutes",
+    "hamstrings",
+    "shoulders"
+   ],
+   "secondary": [
+    "traps",
+    "quads",
+    "core"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "conditioning"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "either",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    5,
+    10
+   ]
+  },
+  "rep_s": 2,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "dumbbell",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "kettlebell-hang-snatch",
+   "dumbbell-snatch",
+   "dumbbell-muscle-snatch"
+  ],
+  "related": [
+   "double-dumbbell-hang-snatch",
+   "kettlebell-hang-snatch"
+  ],
+  "intensity": 2,
+  "impact": "low",
+  "skill": 2,
+  "description": "Stand with one dumbbell in one hand, hanging in front of the thigh. Push the hips back, then drive them forward and pull the dumbbell straight up past the face. Punch it overhead with a straight arm and stand tall, then lower it and switch hands as the workout says.",
+  "cues": [
+   "Drive with the hips, then pull with the arm.",
+   "Keep the dumbbell close to the body on the way up.",
+   "Punch up and lock the arm overhead.",
+   "Keep the free arm and the trunk steady."
+  ],
+  "confidence": "high",
+  "notes": "Reps are per arm."
+ },
+ "dumbbell-hang-split-snatch": {
+  "kind": "power",
+  "patterns": [
+   "olympic",
+   "lunge"
+  ],
+  "targets": {
+   "primary": [
+    "glutes",
+    "shoulders",
+    "quads"
+   ],
+   "secondary": [
+    "hamstrings",
+    "traps",
+    "core"
+   ]
+  },
+  "fits": [
+   "strength_sets",
+   "circuit"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "either",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    3,
+    6
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "dumbbell",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "kettlebell-hang-snatch",
+   "hang-dumbbell-snatch",
+   "dumbbell-snatch"
+  ],
+  "related": [],
+  "intensity": 2,
+  "impact": "low",
+  "skill": 2,
+  "description": "Stand with one dumbbell hanging in front of the thigh. Drive the hips forward and pull the dumbbell up, then jump the feet into a short split stance as you punch it overhead. Bring the feet back together with the arm still straight.",
+  "cues": [
+   "Land in the split with the front knee over the ankle.",
+   "Lock the arm overhead as the feet land.",
+   "Step the front foot back first, then the back foot forward."
+  ],
+  "confidence": "medium",
+  "notes": "Reps are per arm."
+ },
+ "dumbbell-hip-thrust": {
+  "kind": "strength",
+  "patterns": [
+   "bridge"
+  ],
+  "targets": {
+   "primary": [
+    "glutes",
+    "hamstrings"
+   ],
+   "secondary": [
+    "core",
+    "quads"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "on_bench",
+  "end_position": "on_bench",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    10,
+    15
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 20,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "dumbbell",
+     "count": 1
+    },
+    {
+     "item": "bench",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "glute-bridge",
+   "weighted-glute-bridge",
+   "single-leg-hip-thrust"
+  ],
+  "related": [
+   "barbell-hip-thrust"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Sit on the floor with the upper back against the side of a bench, knees bent, feet flat, and a dumbbell on the hips. Drive through the heels to lift the hips until the body is flat from shoulders to knees. Lower the hips toward the floor and repeat.",
+  "cues": [
+   "Hold the dumbbell on the hip bones with both hands.",
+   "Squeeze the glutes hard at the top.",
+   "Keep the chin tucked and the ribs down.",
+   "Push through the heels, not the toes."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "dumbbell-hollow-hold-press": {
+  "kind": "strength",
+  "patterns": [
+   "core_brace",
+   "push_horizontal"
+  ],
+  "targets": {
+   "primary": [
+    "core"
+   ],
+   "secondary": [
+    "chest",
+    "shoulders",
+    "triceps"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "supine",
+  "end_position": "supine",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    12
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "dumbbell",
+     "count": 2
+    }
+   ]
+  ],
+  "substitutes": [
+   "hollow-hold",
+   "weighted-hollow-hold"
+  ],
+  "related": [
+   "dumbbell-floor-press"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Lie on your back with a light dumbbell in each hand at the chest. Lift the shoulders and the straight legs off the floor into a hollow hold. Press the dumbbells up until the arms are straight, lower them to the chest, and keep the hollow position the whole time.",
+  "cues": [
+   "Press the lower back into the floor.",
+   "Keep the legs low and still while you press.",
+   "Use a weight light enough to keep the hold."
+  ],
+  "confidence": "low",
+  "notes": "Worked out from the name only (one gym use). The press may be overhead from the shoulders instead of up from the chest."
+ },
+ "dumbbell-incline-1-1-2-bench-press": {
+  "kind": "strength",
+  "patterns": [
+   "push_horizontal"
+  ],
+  "targets": {
+   "primary": [
+    "chest",
+    "shoulders",
+    "triceps"
+   ],
+   "secondary": [
+    "core"
+   ]
+  },
+  "fits": [
+   "strength_sets",
+   "circuit"
+  ],
+  "position": "on_bench",
+  "end_position": "on_bench",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    5,
+    10
+   ]
+  },
+  "rep_s": 6,
+  "setup_s": 30,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "dumbbell",
+     "count": 2
+    },
+    {
+     "item": "incline_bench",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "push-up",
+   "incline-dumbbell-bench-press",
+   "dumbbell-bench-press"
+  ],
+  "related": [],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Lie on an incline bench with a dumbbell in each hand, arms straight over the chest. Lower and press one arm, then the other arm, then both arms together; that is one rep. Keep the arm that is not working straight overhead.",
+  "cues": [
+   "Keep the waiting arm locked over the shoulder.",
+   "Lower each dumbbell to the side of the chest.",
+   "Keep the feet flat and the back on the bench."
+  ],
+  "confidence": "medium",
+  "notes": "One rep is three presses: left, right, both."
+ },
+ "dumbbell-lateral-front-raise": {
+  "kind": "strength",
+  "patterns": [
+   "isolation_upper"
+  ],
+  "targets": {
+   "primary": [
+    "shoulders"
+   ],
+   "secondary": [
+    "traps"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    12
+   ]
+  },
+  "rep_s": 5,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "dumbbell",
+     "count": 2
+    }
+   ]
+  ],
+  "substitutes": [
+   "banded-lateral-raise",
+   "dumbbell-lateral-raise",
+   "dumbbell-front-raise"
+  ],
+  "related": [],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Stand with a light dumbbell in each hand at your sides. Raise the arms out to the sides to shoulder height and lower them, then raise them in front to shoulder height and lower them. One side raise and one front raise make one rep.",
+  "cues": [
+   "Keep a small bend in the elbows.",
+   "Stop at shoulder height.",
+   "Lower slowly and do not swing."
+  ],
+  "confidence": "medium",
+  "notes": "The gym name is a superset of a lateral raise and a front raise; it could be split into those two records."
+ },
+ "dumbbell-lateral-box-step-up": {
+  "kind": "strength",
+  "patterns": [
+   "lunge"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "outer_thighs",
+    "core"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    12
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 20,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "dumbbell",
+     "count": 2
+    },
+    {
+     "item": "box",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "goblet-lateral-box-step-up",
+   "dumbbell-box-step-up",
+   "box-step-up"
+  ],
+  "related": [],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Stand beside a box with a dumbbell in each hand. Place the near foot on the box and push through it to stand up on the box. Step the other foot down to the floor slowly and repeat on the same side.",
+  "cues": [
+   "Push through the whole foot that is on the box.",
+   "Keep the knee in line with the toes.",
+   "Do not push off the floor foot.",
+   "Lower yourself slowly."
+  ],
+  "confidence": "medium",
+  "notes": "Reps are per leg. The gym does not say how the dumbbells are held; read as one in each hand."
+ },
+ "dumbbell-lateral-raise": {
+  "kind": "strength",
+  "patterns": [
+   "isolation_upper"
+  ],
+  "targets": {
+   "primary": [
+    "shoulders"
+   ],
+   "secondary": [
+    "traps"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    10,
+    15
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "dumbbell",
+     "count": 2
+    }
+   ]
+  ],
+  "substitutes": [
+   "banded-lateral-raise",
+   "single-arm-dumbbell-lateral-raise",
+   "seated-dumbbell-lateral-raise"
+  ],
+  "related": [
+   "incline-dumbbell-lateral-raise"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Stand tall with a light dumbbell in each hand at your sides. Raise the arms out to the sides until they are level with the shoulders. Lower them slowly to your sides.",
+  "cues": [
+   "Keep a small bend in the elbows.",
+   "Lead with the elbows, not the hands.",
+   "Stop at shoulder height.",
+   "Keep the shoulders down, away from the ears."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "dumbbell-lunge": {
+  "kind": "strength",
+  "patterns": [
+   "lunge"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "hamstrings",
+    "core",
+    "forearms"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets",
+   "conditioning"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "either",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    12
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "dumbbell",
+     "count": 2
+    }
+   ]
+  ],
+  "substitutes": [
+   "lunge",
+   "reverse-lunge"
+  ],
+  "related": [
+   "dumbbell-reverse-lunge",
+   "dumbbell-walking-lunge"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Stand tall with a dumbbell in each hand at your sides. Step one foot forward and bend both knees until the back knee is just above the floor. Push off the front foot to step back to standing, then switch legs.",
+  "cues": [
+   "Take a step long enough that the front shin stays near vertical.",
+   "Keep the chest up.",
+   "Lower the back knee straight down."
+  ],
+  "confidence": "medium",
+  "notes": "Reps are per leg. Merged from: Double Dumbbell Farmer Lunge."
+ },
+ "dumbbell-muscle-snatch": {
+  "kind": "power",
+  "patterns": [
+   "olympic"
+  ],
+  "targets": {
+   "primary": [
+    "shoulders",
+    "upper_back",
+    "traps"
+   ],
+   "secondary": [
+    "glutes",
+    "hamstrings",
+    "triceps"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "alternating",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    5,
+    8
+   ]
+  },
+  "rep_s": 2,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "dumbbell",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "kettlebell-hang-snatch",
+   "hang-dumbbell-snatch",
+   "dumbbell-snatch"
+  ],
+  "related": [
+   "muscle-snatch"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Stand with one dumbbell hanging in front of the thigh. Drive the hips forward, pull the dumbbell up with the elbow high, then turn the arm over and press it to a straight arm overhead. The knees do not bend again to catch it.",
+  "cues": [
+   "Stay tall; do not dip under the weight.",
+   "Keep the dumbbell close to the body.",
+   "Turn the arm over and punch to the ceiling."
+  ],
+  "confidence": "medium",
+  "notes": "Reps are per arm. The gym name is alternating: one dumbbell that changes hands."
+ },
+ "dumbbell-overhead-lunge": {
+  "kind": "strength",
+  "patterns": [
+   "lunge"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "glutes",
+    "shoulders"
+   ],
+   "secondary": [
+    "core",
+    "triceps"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "conditioning"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "either",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    6,
+    12
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "dumbbell",
+     "count": 2
+    }
+   ]
+  ],
+  "substitutes": [
+   "lunge",
+   "dumbbell-overhead-reverse-lunge"
+  ],
+  "related": [
+   "dumbbell-overhead-walking-lunge",
+   "single-arm-overhead-lunge"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Stand tall and hold the dumbbells overhead with straight arms. Step one foot forward and bend both knees until the back knee is just above the floor. Push back to standing and switch legs, with the arms straight the whole time.",
+  "cues": [
+   "Keep the arms locked and the biceps by the ears.",
+   "Brace the trunk so the back does not arch.",
+   "Keep the dumbbells over the shoulders, not in front."
+  ],
+  "confidence": "medium",
+  "notes": "Reps are per leg. Two dumbbells: the gym does not say one or two, and a separate one-arm record exists (single-arm-overhead-lunge)."
+ },
+ "dumbbell-overhead-reverse-lunge": {
+  "kind": "strength",
+  "patterns": [
+   "lunge"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "glutes",
+    "shoulders"
+   ],
+   "secondary": [
+    "core",
+    "triceps",
+    "hamstrings"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "conditioning",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "either",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    6,
+    10
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "dumbbell",
+     "count": 2
+    }
+   ]
+  ],
+  "substitutes": [
+   "reverse-lunge",
+   "dumbbell-overhead-lunge"
+  ],
+  "related": [
+   "single-arm-overhead-dumbbell-reverse-lunge",
+   "dumbbell-reverse-lunge"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Stand tall with the dumbbells held overhead on straight arms. Step one foot back and bend both knees until the back knee is just above the floor. Push through the front foot to stand up and switch legs.",
+  "cues": [
+   "Keep the arms locked overhead.",
+   "Step back far enough to keep the front knee over the ankle.",
+   "Keep the ribs down and the trunk tight."
+  ],
+  "confidence": "medium",
+  "notes": "Reps are per leg. Two dumbbells: the name does not say one or two, and a separate one-arm record exists (single-arm-overhead-dumbbell-reverse-lunge)."
+ },
+ "dumbbell-overhead-squat": {
+  "kind": "strength",
+  "patterns": [
+   "squat"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "glutes",
+    "shoulders"
+   ],
+   "secondary": [
+    "core",
+    "upper_back"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    5,
+    10
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "dumbbell",
+     "count": 2
+    }
+   ]
+  ],
+  "substitutes": [
+   "goblet-squat",
+   "pvc-overhead-squat",
+   "squat"
+  ],
+  "related": [
+   "single-arm-overhead-squat"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Stand with the feet shoulder width apart and a dumbbell in each hand pressed overhead on straight arms. Sit down into a squat as deep as you can while the arms stay straight above the shoulders. Stand back up.",
+  "cues": [
+   "Push the arms up hard the whole time.",
+   "Keep the chest up and the heels down.",
+   "Use light dumbbells until the position is steady."
+  ],
+  "confidence": "medium",
+  "notes": ""
+ },
+ "dumbbell-overhead-tricep-extension": {
+  "kind": "strength",
+  "patterns": [
+   "isolation_upper"
+  ],
+  "targets": {
+   "primary": [
+    "triceps"
+   ],
+   "secondary": [
+    "core"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets",
+   "warm_up"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    10,
+    15
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "dumbbell",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "kettlebell",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "kettlebell-overhead-tricep-extension",
+   "banded-overhead-tricep-extension",
+   "tricep-push-up"
+  ],
+  "related": [
+   "overhead-incline-bench-dumbbell-tricep-extension",
+   "dumbbell-skull-crusher",
+   "dumbbell-tricep-kickback"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Stand tall and hold one dumbbell overhead with both hands, arms straight. Bend the elbows to lower the dumbbell behind the head. Straighten the arms to lift it back up.",
+  "cues": [
+   "Keep the elbows pointing forward and close to the head.",
+   "Move only at the elbows.",
+   "Keep the ribs down so the back does not arch."
+  ],
+  "confidence": "high",
+  "notes": "It can also be done seated. Merged from: Dumbbell Tricep Extension."
+ },
+ "dumbbell-overhead-walking-lunge": {
+  "kind": "strength",
+  "patterns": [
+   "lunge",
+   "locomotion"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "glutes",
+    "shoulders"
+   ],
+   "secondary": [
+    "core",
+    "triceps",
+    "hamstrings"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "conditioning"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "alternating",
+  "dose_modes": [
+   "reps",
+   "distance"
+  ],
+  "default_mode": "distance",
+  "typical": {
+   "reps": [
+    6,
+    12
+   ],
+   "distance_m": [
+    10,
+    30
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "dumbbell",
+     "count": 2
+    },
+    {
+     "item": "open_floor",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "walking-lunge",
+   "dumbbell-overhead-lunge",
+   "single-arm-overhead-walking-lunge"
+  ],
+  "related": [
+   "dumbbell-walking-lunge"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Hold the dumbbells overhead on straight arms. Step forward into a lunge until the back knee is just above the floor, then bring the back foot through into the next step. Keep walking forward with the arms locked.",
+  "cues": [
+   "Keep the arms straight and the dumbbells over the shoulders.",
+   "Brace the trunk on every step.",
+   "Take steady, even steps."
+  ],
+  "confidence": "medium",
+  "notes": "Reps are per leg. Two dumbbells: the name does not say one or two, and the gym files 'Single DB Overhead Walking Lunge' under single-arm-overhead-walking-lunge."
+ },
+ "dumbbell-power-clean": {
+  "kind": "power",
+  "patterns": [
+   "olympic"
+  ],
+  "targets": {
+   "primary": [
+    "glutes",
+    "hamstrings",
+    "traps"
+   ],
+   "secondary": [
+    "quads",
+    "upper_back",
+    "core"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "conditioning",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    5,
+    10
+   ]
+  },
+  "rep_s": 2,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "dumbbell",
+     "count": 2
+    }
+   ]
+  ],
+  "substitutes": [
+   "kettlebell-squat-clean",
+   "dumbbell-hang-power-clean",
+   "single-arm-dumbbell-hang-clean"
+  ],
+  "related": [
+   "power-clean",
+   "double-dumbbell-squat-clean"
+  ],
+  "intensity": 2,
+  "impact": "low",
+  "skill": 2,
+  "description": "Stand with a dumbbell on the floor beside each foot. Squat down, grip them, and stand up fast, driving the hips forward and pulling the dumbbells up. Catch them on the shoulders with the knees a little bent and stand tall.",
+  "cues": [
+   "Keep the back flat as you lift from the floor.",
+   "Jump the weight up with the legs and hips.",
+   "Catch with the elbows forward."
+  ],
+  "confidence": "high",
+  "notes": "Merged from: Double Dumbbell Power Clean."
+ },
+ "pullover": {
+  "kind": "strength",
+  "patterns": [
+   "isolation_upper"
+  ],
+  "targets": {
+   "primary": [
+    "lats",
+    "chest"
+   ],
+   "secondary": [
+    "triceps",
+    "core"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "on_bench",
+  "end_position": "on_bench",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    12
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 20,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "dumbbell",
+     "count": 1
+    },
+    {
+     "item": "bench",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "banded-straight-arm-pulldown",
+   "straight-arm-banded-pulldown-from-knee"
+  ],
+  "related": [],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Lie on your back on a bench and hold one dumbbell with both hands above the chest, arms nearly straight. Lower it slowly in an arc behind your head until you feel a stretch in the sides of the back. Pull it back up over the chest.",
+  "cues": [
+   "Keep a small, fixed bend in the elbows.",
+   "Keep the ribs down; do not arch the back.",
+   "Move only at the shoulders."
+  ],
+  "confidence": "high",
+  "notes": "The substitutes need a band and a point to tie it to."
+ },
+ "dumbbell-push-jerk": {
+  "kind": "power",
+  "patterns": [
+   "olympic",
+   "push_vertical"
+  ],
+  "targets": {
+   "primary": [
+    "shoulders",
+    "triceps",
+    "quads"
+   ],
+   "secondary": [
+    "glutes",
+    "core"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "conditioning",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    5,
+    10
+   ]
+  },
+  "rep_s": 2,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "dumbbell",
+     "count": 2
+    }
+   ]
+  ],
+  "substitutes": [
+   "double-kettlebell-push-jerk",
+   "dumbbell-push-press",
+   "dumbbell-shoulder-to-overhead"
+  ],
+  "related": [
+   "push-jerk",
+   "dumbbell-push-press",
+   "double-kettlebell-push-jerk"
+  ],
+  "intensity": 2,
+  "impact": "low",
+  "skill": 2,
+  "description": "Stand with a dumbbell in each hand resting on the shoulders. Dip the knees a little and drive up, then push the dumbbells overhead as you drop into a quarter squat under them. Stand up with the arms locked overhead.",
+  "cues": [
+   "Dip straight down; keep the chest up.",
+   "Push yourself under the dumbbells, do not press them up slowly.",
+   "Stand fully with the arms straight before you lower."
+  ],
+  "confidence": "high",
+  "notes": "Merged from: Double Dumbbell Push Jerk."
+ },
+ "dumbbell-push-press": {
+  "kind": "strength",
+  "patterns": [
+   "push_vertical"
+  ],
+  "targets": {
+   "primary": [
+    "shoulders",
+    "triceps"
+   ],
+   "secondary": [
+    "quads",
+    "glutes",
+    "core"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "strength_sets",
+   "conditioning"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    6,
+    12
+   ]
+  },
+  "rep_s": 2,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "dumbbell",
+     "count": 2
+    }
+   ]
+  ],
+  "substitutes": [
+   "double-kettlebell-push-press",
+   "dumbbell-strict-press",
+   "pike-push-up"
+  ],
+  "related": [
+   "push-press",
+   "single-arm-dumbbell-push-press",
+   "double-kettlebell-push-press"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Stand with a dumbbell in each hand resting on the shoulders. Dip the knees a little, then drive up through the legs and use that push to press the dumbbells overhead. Lower them to the shoulders under control.",
+  "cues": [
+   "Keep the dip short and the heels down.",
+   "Drive with the legs, then finish with the arms.",
+   "Lock the arms overhead with the biceps by the ears."
+  ],
+  "confidence": "high",
+  "notes": "Merged from: Double Dumbbell Push Press."
+ },
+ "dumbbell-rear-delt-fly": {
+  "kind": "strength",
+  "patterns": [
+   "isolation_upper"
+  ],
+  "targets": {
+   "primary": [
+    "shoulders",
+    "upper_back"
+   ],
+   "secondary": [
+    "traps"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    10,
+    15
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "dumbbell",
+     "count": 2
+    }
+   ]
+  ],
+  "substitutes": [
+   "banded-pull-apart",
+   "seated-dumbbell-rear-delt-fly",
+   "reverse-fly-pulse"
+  ],
+  "related": [],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Hold a light dumbbell in each hand and hinge forward at the hips with a flat back, arms hanging below the chest. Raise the arms out to the sides until they are level with the body. Lower them slowly.",
+  "cues": [
+   "Keep a small bend in the elbows.",
+   "Squeeze the shoulder blades together at the top.",
+   "Keep the back flat and the neck long.",
+   "Use a light weight and move slowly."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "dumbbell-reverse-curl": {
+  "kind": "strength",
+  "patterns": [
+   "isolation_upper"
+  ],
+  "targets": {
+   "primary": [
+    "forearms",
+    "biceps"
+   ],
+   "secondary": []
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    10,
+    15
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "dumbbell",
+     "count": 2
+    }
+   ]
+  ],
+  "substitutes": [
+   "banded-reverse-curl",
+   "dumbbell-hammer-curl",
+   "dumbbell-curl"
+  ],
+  "related": [
+   "reverse-curl",
+   "zottman-curl"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Stand tall with a dumbbell in each hand, arms at your sides and palms facing back. Bend the elbows to lift the dumbbells to the shoulders with the palms facing down. Lower them slowly.",
+  "cues": [
+   "Keep the wrists straight.",
+   "Keep the elbows close to the body.",
+   "Lower the weight slowly."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "dumbbell-reverse-lunge": {
+  "kind": "strength",
+  "patterns": [
+   "lunge"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "hamstrings",
+    "core",
+    "forearms"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "strength_sets",
+   "conditioning"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "either",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    12
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "dumbbell",
+     "count": 2
+    }
+   ],
+   [
+    {
+     "item": "kettlebell",
+     "count": 2
+    }
+   ]
+  ],
+  "substitutes": [
+   "reverse-lunge",
+   "goblet-reverse-lunge",
+   "lunge"
+  ],
+  "related": [
+   "dumbbell-lunge"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Stand tall with a dumbbell or kettlebell in each hand at your sides. Step one foot back and bend both knees until the back knee is just above the floor. Push through the front foot to return to standing, then switch legs.",
+  "cues": [
+   "Keep most of the weight on the front foot.",
+   "Keep the chest up and the arms relaxed.",
+   "Lower the back knee gently; do not hit the floor."
+  ],
+  "confidence": "high",
+  "notes": "Reps are per leg. Merged from: Double Dumbbell Farmer Reverse Lunge, Double Dumbbell Reverse Lunge, Weighted Step Back Lunge."
+ },
+ "dumbbell-romanian-deadlift": {
+  "kind": "strength",
+  "patterns": [
+   "hinge"
+  ],
+  "targets": {
+   "primary": [
+    "hamstrings",
+    "glutes"
+   ],
+   "secondary": [
+    "lower_back",
+    "forearms",
+    "core"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    12
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "dumbbell",
+     "count": 2
+    }
+   ]
+  ],
+  "substitutes": [
+   "kettlebell-romanian-deadlift",
+   "single-dumbbell-romanian-deadlift",
+   "single-leg-romanian-deadlift"
+  ],
+  "related": [
+   "romanian-deadlift",
+   "single-leg-dumbbell-romanian-deadlift",
+   "dumbbell-deadlift"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Stand tall with a dumbbell in each hand in front of the thighs. Push the hips back and slide the dumbbells down the front of the legs, knees soft, until you feel a stretch in the backs of the legs. Drive the hips forward to stand up.",
+  "cues": [
+   "Keep the back flat from start to finish.",
+   "Push the hips back; do not squat down.",
+   "Keep the dumbbells close to the legs.",
+   "Squeeze the glutes to finish."
+  ],
+  "confidence": "high",
+  "notes": "Merged from: Double Dumbbell Romanian Deadlift."
+ },
+ "dumbbell-see-saw-press": {
+  "kind": "strength",
+  "patterns": [
+   "push_vertical"
+  ],
+  "targets": {
+   "primary": [
+    "shoulders",
+    "triceps"
+   ],
+   "secondary": [
+    "core",
+    "obliques"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "alternating",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    6,
+    12
+   ]
+  },
+  "rep_s": 2,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "dumbbell",
+     "count": 2
+    }
+   ]
+  ],
+  "substitutes": [
+   "pike-push-up",
+   "dumbbell-push-press"
+  ],
+  "related": [
+   "seated-dumbbell-see-saw-press",
+   "dumbbell-strict-press"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Stand with a dumbbell in each hand, one pressed overhead and one at the shoulder. Lower the top dumbbell while you press the other one up, so the arms pass each other. Keep switching in a steady rhythm.",
+  "cues": [
+   "Keep the trunk still; do not lean side to side.",
+   "Lock each arm fully at the top.",
+   "Move both arms at the same time."
+  ],
+  "confidence": "medium",
+  "notes": "Reps are per arm."
+ },
+ "dumbbell-seesaw-bench-press": {
+  "kind": "strength",
+  "patterns": [
+   "push_horizontal"
+  ],
+  "targets": {
+   "primary": [
+    "chest",
+    "triceps",
+    "shoulders"
+   ],
+   "secondary": [
+    "core"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "on_bench",
+  "end_position": "on_bench",
+  "side_mode": "alternating",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    6,
+    12
+   ]
+  },
+  "rep_s": 2,
+  "setup_s": 20,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "dumbbell",
+     "count": 2
+    },
+    {
+     "item": "bench",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "push-up",
+   "dumbbell-floor-press",
+   "dumbbell-bench-press"
+  ],
+  "related": [
+   "dumbbell-see-saw-press"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Lie on a bench with a dumbbell in each hand, one arm straight up and one dumbbell at the chest. Press the low dumbbell up while you lower the high one, so the arms pass each other. Keep switching in a steady rhythm.",
+  "cues": [
+   "Keep the feet flat and the back on the bench.",
+   "Lower each dumbbell to the side of the chest.",
+   "Keep the hips still as the arms switch."
+  ],
+  "confidence": "medium",
+  "notes": "Reps are per arm."
+ },
+ "dumbbell-shoulder-to-overhead": {
+  "kind": "strength",
+  "patterns": [
+   "push_vertical"
+  ],
+  "targets": {
+   "primary": [
+    "shoulders",
+    "triceps"
+   ],
+   "secondary": [
+    "quads",
+    "glutes",
+    "core"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "conditioning"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    6,
+    12
+   ]
+  },
+  "rep_s": 2,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "dumbbell",
+     "count": 2
+    }
+   ]
+  ],
+  "substitutes": [
+   "kettlebell-shoulder-to-overhead",
+   "dumbbell-push-press",
+   "dumbbell-strict-press"
+  ],
+  "related": [
+   "dumbbell-push-jerk"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Stand with a dumbbell in each hand resting on the shoulders. Get the dumbbells overhead in any way: a strict press, a push press or a jerk. Finish standing tall with the arms locked, then lower to the shoulders.",
+  "cues": [
+   "Use the legs to help when the arms get tired.",
+   "Finish each rep with the arms straight over the shoulders.",
+   "Keep the trunk braced."
+  ],
+  "confidence": "medium",
+  "notes": "A gym standard that allows any way overhead. The gym marks it as two dumbbells."
+ },
+ "dumbbell-shrug": {
+  "kind": "strength",
+  "patterns": [
+   "isolation_upper"
+  ],
+  "targets": {
+   "primary": [
+    "traps"
+   ],
+   "secondary": [
+    "forearms"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    10,
+    15
+   ]
+  },
+  "rep_s": 2,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "dumbbell",
+     "count": 2
+    }
+   ]
+  ],
+  "substitutes": [
+   "shrug",
+   "barbell-shrug"
+  ],
+  "related": [
+   "dumbbell-snatch-grip-shrug"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Stand tall with a dumbbell in each hand at your sides. Lift the shoulders straight up toward the ears as high as you can. Hold for a moment, then lower them slowly.",
+  "cues": [
+   "Lift straight up; do not roll the shoulders.",
+   "Keep the arms straight and relaxed.",
+   "Pause at the top."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "dumbbell-oblique-side-bend": {
+  "kind": "strength",
+  "patterns": [
+   "rotation"
+  ],
+  "targets": {
+   "primary": [
+    "obliques"
+   ],
+   "secondary": [
+    "core",
+    "lower_back"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    10,
+    15
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "dumbbell",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "kettlebell",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "kettlebell-side-bend",
+   "standing-side-bend"
+  ],
+  "related": [
+   "back-rack-barbell-side-bend"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Stand tall with a dumbbell in one hand at your side and the other hand on the hip or behind the head. Bend sideways toward the dumbbell as far as is comfortable. Use the opposite side of the waist to pull yourself back upright.",
+  "cues": [
+   "Bend straight to the side; do not lean forward or back.",
+   "Keep the hips still.",
+   "Move slowly in both directions."
+  ],
+  "confidence": "high",
+  "notes": "Reps are per side."
+ },
+ "dumbbell-skull-crusher": {
+  "kind": "strength",
+  "patterns": [
+   "isolation_upper"
+  ],
+  "targets": {
+   "primary": [
+    "triceps"
+   ],
+   "secondary": []
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "on_bench",
+  "end_position": "on_bench",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    10,
+    15
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 20,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "dumbbell",
+     "count": 2
+    },
+    {
+     "item": "bench",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "dumbbell",
+     "count": 2
+    }
+   ]
+  ],
+  "substitutes": [
+   "dumbbell-overhead-tricep-extension",
+   "banded-skullcrusher",
+   "tricep-push-up"
+  ],
+  "related": [
+   "barbell-skull-crusher",
+   "curl-bar-skull-crusher"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Lie on your back on a bench or on the floor with a dumbbell in each hand, arms straight over the shoulders. Bend only the elbows to lower the dumbbells beside the head. Straighten the arms to lift them back up.",
+  "cues": [
+   "Keep the upper arms still and pointing up.",
+   "Lower the weight slowly.",
+   "Keep the elbows in; do not let them flare out."
+  ],
+  "confidence": "high",
+  "notes": "The gym also did it on the floor (second option). It may be the same exercise as dumbbell-overhead-tricep-extension."
+ },
+ "dumbbell-snatch": {
+  "kind": "power",
+  "patterns": [
+   "olympic"
+  ],
+  "targets": {
+   "primary": [
+    "glutes",
+    "hamstrings",
+    "shoulders"
+   ],
+   "secondary": [
+    "quads",
+    "traps",
+    "upper_back",
+    "core"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "conditioning"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "either",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    5,
+    15
+   ]
+  },
+  "rep_s": 2,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "dumbbell",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "kettlebell-snatch",
+   "hang-dumbbell-snatch",
+   "dumbbell-muscle-snatch"
+  ],
+  "related": [
+   "double-dumbbell-snatch",
+   "dumbbell-squat-snatch"
+  ],
+  "intensity": 2,
+  "impact": "low",
+  "skill": 2,
+  "description": "Stand over one dumbbell on the floor between the feet. Squat down, grip it with one hand, then stand up fast and drive the hips forward to pull it straight up past the face. Punch it overhead to a straight arm, stand tall, and lower it to the floor; switch hands as the workout says.",
+  "cues": [
+   "Keep the back flat when you lift from the floor.",
+   "Let the legs and hips move the weight.",
+   "Keep the dumbbell close to the body.",
+   "Finish with the arm locked and the body tall."
+  ],
+  "confidence": "high",
+  "notes": "Reps are per arm. Most gym uses alternate the arm each rep."
+ },
+ "dumbbell-snatch-grip-shrug": {
+  "kind": "strength",
+  "patterns": [
+   "isolation_upper"
+  ],
+  "targets": {
+   "primary": [
+    "traps"
+   ],
+   "secondary": [
+    "upper_back",
+    "forearms"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    12
+   ]
+  },
+  "rep_s": 2,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "dumbbell",
+     "count": 2
+    }
+   ]
+  ],
+  "substitutes": [
+   "shrug",
+   "dumbbell-shrug"
+  ],
+  "related": [],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Stand tall with a dumbbell in each hand, arms angled out from the sides as in a wide snatch grip. Lift the shoulders straight up toward the ears. Lower them slowly.",
+  "cues": [
+   "Keep the arms straight and wide.",
+   "Lift straight up and pause at the top.",
+   "Keep the chest up."
+  ],
+  "confidence": "low",
+  "notes": "It is not clear what a snatch grip means with dumbbells. It may be a shrug with the arms wide, or a snatch pull drill with a hip drive. Check before use."
+ },
+ "dumbbell-spider-curl": {
+  "kind": "strength",
+  "patterns": [
+   "isolation_upper"
+  ],
+  "targets": {
+   "primary": [
+    "biceps"
+   ],
+   "secondary": [
+    "forearms"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "on_bench",
+  "end_position": "on_bench",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    12
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 30,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "dumbbell",
+     "count": 2
+    },
+    {
+     "item": "incline_bench",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "banded-curl",
+   "dumbbell-curl",
+   "dumbbell-concentration-curl"
+  ],
+  "related": [
+   "incline-dumbbell-curl"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Lie face down on an incline bench with a dumbbell in each hand, arms hanging straight down. Curl the dumbbells up toward the shoulders. Lower them slowly until the arms are straight.",
+  "cues": [
+   "Keep the upper arms pointing straight down.",
+   "Squeeze at the top of each rep.",
+   "Do not lift the chest off the bench."
+  ],
+  "confidence": "medium",
+  "notes": "Needs an incline bench."
+ },
+ "dumbbell-split-squat": {
+  "kind": "strength",
+  "patterns": [
+   "lunge"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "hamstrings",
+    "core"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    12
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "dumbbell",
+     "count": 2
+    }
+   ]
+  ],
+  "substitutes": [
+   "lunge",
+   "reverse-lunge"
+  ],
+  "related": [
+   "dumbbell-bulgarian-split-squat",
+   "dumbbell-front-foot-elevated-split-squat",
+   "dumbbell-lunge"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Stand in a long split stance with a dumbbell in each hand at your sides. Bend both knees to lower the back knee toward the floor, then push back up. Keep the feet in place for all reps, then switch legs.",
+  "cues": [
+   "Keep the front heel down.",
+   "Lower straight down, not forward.",
+   "Keep the chest tall."
+  ],
+  "confidence": "high",
+  "notes": "Reps are per leg."
+ },
+ "dumbbell-squat": {
+  "kind": "strength",
+  "patterns": [
+   "squat"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "core",
+    "upper_back"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets",
+   "conditioning"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    15
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "dumbbell",
+     "count": 2
+    }
+   ]
+  ],
+  "substitutes": [
+   "goblet-squat",
+   "squat"
+  ],
+  "related": [
+   "dumbbell-front-squat"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Stand with the feet shoulder width apart and a dumbbell in each hand resting on the shoulders. Sit the hips back and down until the thighs are at least level with the floor. Stand back up.",
+  "cues": [
+   "Keep the chest up and the elbows forward.",
+   "Keep the heels down.",
+   "Push the knees out over the toes."
+  ],
+  "confidence": "low",
+  "notes": "One gym use. Read as two dumbbells on the shoulders; the dumbbells could also hang at the sides. If on the shoulders, it is the same exercise as dumbbell-front-squat."
+ },
+ "dumbbell-squat-snatch": {
+  "kind": "power",
+  "patterns": [
+   "olympic",
+   "squat"
+  ],
+  "targets": {
+   "primary": [
+    "glutes",
+    "quads",
+    "shoulders"
+   ],
+   "secondary": [
+    "hamstrings",
+    "core",
+    "traps"
+   ]
+  },
+  "fits": [
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "either",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    3,
+    5
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "dumbbell",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "kettlebell-snatch",
+   "dumbbell-snatch",
+   "hang-dumbbell-snatch"
+  ],
+  "related": [
+   "snatch"
+  ],
+  "intensity": 2,
+  "impact": "low",
+  "skill": 3,
+  "description": "Stand over one dumbbell between the feet. Pull it from the floor with a strong hip drive, then drop into a full squat as you punch it overhead on a straight arm. Stand up with the arm locked.",
+  "cues": [
+   "Catch the dumbbell with the arm locked before you sit down.",
+   "Keep the chest up in the bottom.",
+   "Use a light weight until the squat is steady."
+  ],
+  "confidence": "medium",
+  "notes": "Reps are per arm."
+ }
+}

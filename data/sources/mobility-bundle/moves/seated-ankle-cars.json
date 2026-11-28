@@ -1,0 +1,19 @@
+{
+  "id": "seated-ankle-cars",
+  "name": "Seated Ankle Circles",
+  "kind": "mobility",
+  "position": "seated",
+  "end_position": "seated",
+  "targets": ["ankles", "feet", "shins", "calves"],
+  "unilateral": true,
+  "description": "Sit with the back supported and one knee bent up, holding that shin with both hands so the foot floats just above the floor. Turn the foot through the largest circle you can, moving only at the ankle, then circle the other way.",
+  "cues": ["Hold the shin still so the knee and hip stay quiet.", "Reach the end of every direction: up, out, down and in.", "Go slowly, about one circle every few seconds."],
+  "mode": "reps",
+  "rep_s": 3.5,
+  "equipment": ["box"],
+  "videos": ["4626530353ab44c691b541f4066d4a50"],
+  "animation": {"status": "approximate", "motion": "own", "limits": "The foot is one short line, so the circle is small, and the figure cannot roll the sole in and out; it shows the toes pointing in, down, out and up."},
+  "same_as": {"library_id": null, "mobility_id": null},
+  "confidence": "medium",
+  "notes": "Gym clip with captions and a narrator inset, filmed from the front with close-ups of the foot. The coach leans back against a 60 cm box, which is not drawn. One circle takes about 3 to 4 s. dual-ankle-cars circles both feet at once with the heels down."
+}

@@ -1,0 +1,39 @@
+{
+  "id": "anchored-db-side-shoulder-external-rotation",
+  "name": "Anchored Dumbbell Shoulder External Rotation",
+  "kind": "strength",
+  "position": "seated",
+  "end_position": "seated",
+  "targets": [
+    "shoulders",
+    "upper_back",
+    "arms"
+  ],
+  "unilateral": true,
+  "description": "Sit with one foot up on a bench so the knee is raised, and rest the elbow of the same side on top of the knee with the upper arm angled out. Holding a light dumbbell with the elbow bent to a right angle, turn the forearm up until it points to the ceiling, then lower it slowly forward and down.",
+  "cues": [
+    "Keep the elbow pinned on the knee.",
+    "Keep the elbow bent at a right angle.",
+    "Lower slowly; do not let the weight drop."
+  ],
+  "mode": "reps",
+  "rep_s": 2.8,
+  "equipment": [
+    "dumbbell",
+    "bench"
+  ],
+  "videos": [
+    "fc6eb57bb2974712aa06a6346a69a5e6"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "own",
+    "limits": ""
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "Filmed from the side and from behind. About 2.8 s per rep, 12 reps per side. The coach sits on a bench with the working-side foot on it; the figure sits on the floor with that knee up, which gives the same arm position. Dumbbell and bench are not drawn. The library shoulder-external-rotation is a standing move with both arms, so it is not linked."
+}

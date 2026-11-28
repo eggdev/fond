@@ -1,0 +1,19 @@
+{
+  "id": "standing-forward-fold-hold",
+  "name": "Standing Forward Fold",
+  "kind": "stretch",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": ["hamstrings", "lower_back", "calves", "spine"],
+  "unilateral": false,
+  "description": "Stand with the hands resting on the thighs. Slide the hands down the legs as you fold forward, until they hold the backs of the ankles and the head hangs near the shins. Pause and relax, then slide the hands back up the legs to stand.",
+  "cues": ["Relax the neck and shoulders.", "Breathe slowly while folded.", "Keep only a slight bend in the knees."],
+  "mode": "reps",
+  "rep_s": 5.6,
+  "equipment": [],
+  "videos": ["6a9a7ff3547e43ef8a3c0321be94d5b7"],
+  "animation": {"status": "approximate", "motion": "own", "limits": "The spine is one straight segment, so the rounded back is drawn as a deep hinge at the hips."},
+  "same_as": {"library_id": "standing-forward-fold", "mobility_id": null},
+  "confidence": "medium",
+  "notes": "Filmed from the side. The name and the 1-minute dose suggest a still hold, but the clip shows the coach folding down and rising again about every 5.6 s with a short pause at the bottom; the card follows the clip. A held step shows the deep fold. The library's standing-forward-fold uses different reps (bending one knee at a time), so it is not reused."
+}

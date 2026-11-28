@@ -1,0 +1,38 @@
+{
+  "id": "banded-clamshell",
+  "name": "Banded Clamshell",
+  "kind": "strength",
+  "position": "side_lying",
+  "end_position": "side_lying",
+  "targets": [
+    "glutes",
+    "hips",
+    "outer_thighs"
+  ],
+  "unilateral": true,
+  "description": "Lie on your side with a band just above the knees, hips and knees bent and the feet stacked together. Keeping the feet touching and the hips stacked, lift the top knee up and away from the bottom one, then lower it slowly.",
+  "cues": [
+    "Keep the hips stacked; do not roll backward.",
+    "Keep the feet touching.",
+    "Lower the knee slowly against the band."
+  ],
+  "mode": "reps",
+  "rep_s": 2.4,
+  "equipment": [
+    "band"
+  ],
+  "videos": [
+    "9faefafc095941c2983a0b84ad233231"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "own",
+    "limits": ""
+  },
+  "same_as": {
+    "library_id": "clamshell",
+    "mobility_id": null
+  },
+  "confidence": "high",
+  "notes": "Filmed at an angle from the front and the feet. About 2.4 s per rep, 15 reps per side. The library clamshell is the same move without the band and has no motion file, so this card has its own. The band is not drawn."
+}

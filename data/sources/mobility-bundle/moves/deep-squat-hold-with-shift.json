@@ -1,0 +1,38 @@
+{
+  "id": "deep-squat-hold-with-shift",
+  "name": "Deep Squat Hold with Shift",
+  "kind": "mobility",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+    "ankles",
+    "hips",
+    "knees",
+    "calves",
+    "feet"
+  ],
+  "unilateral": false,
+  "description": "Sit in a deep squat with the feet flat and both hands on the mat in front. Move the hips toward one foot so the other knee drops forward and in. Shift across to the other side, staying as low as you can.",
+  "cues": [
+    "Keep the heels down where you can.",
+    "Use the hands for balance.",
+    "Track the knees over the toes."
+  ],
+  "mode": "flow",
+  "rep_s": 4.6,
+  "equipment": [],
+  "videos": [
+    "bf96273a3de547b5937bb598f282dc55"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "own",
+    "limits": ""
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "Filmed from the front. About 4.6 s for both sides; done for one minute. Close to assisted-deep-squat-knee-taps, but faster and the knee does not touch the mat, so it has its own motion."
+}

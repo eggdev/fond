@@ -1,0 +1,30 @@
+{
+ "about": "Example session plans for scripts/validate_session.py, checked with profile/equipment.example.json. Every plan under pass/ has no errors. Every plan under fail/ is rejected with exactly the rules in expect (the [rule] word of each error). An entry with its own profile is checked with that profile (the example profile has no bike). tests/test_validate_session.py checks this.",
+ "profile": "profile/equipment.example.json",
+ "pass": [
+  {"file": "pass/mat-flow-30min.json", "what": "30 minutes, one continuous mat flow between a warm up and a cool down."},
+  {"file": "pass/dumbbell-circuits-40min.json", "what": "40 minutes, two dumbbell circuits."},
+  {"file": "pass/strength-and-conditioning-45min.json", "what": "45 minutes, three strength sets blocks (one a superset), then an 8 minute AMRAP."},
+  {"file": "pass/bodyweight-amrap-20min.json", "what": "20 minutes, a 12 minute bodyweight AMRAP."},
+  {"file": "pass/hip-mobility-25min.json", "what": "25 minutes, hip mobility with a hold sequence."},
+  {"file": "pass/peloton-ride-30min.json", "profile": "profile/equipment.json", "what": "30 minutes, one ride block alone: it opens with its own warm up and ends with its own cool down. Climbs, a repeat group of sprints, a last hill."},
+  {"file": "pass/ride-and-kettlebells-45min.json", "profile": "profile/equipment.json", "what": "45 minutes: a 20 minute interval ride that opens the session, a rest, a kettlebell circuit, stretches."}
+ ],
+ "fail": [
+  {"file": "fail/bench-press-in-flow.json", "expect": ["fits", "flow equipment", "flow position"], "what": "A dumbbell bench press inside the mat flow: it does not fit a flow, it needs equipment, and the bench breaks the chain of positions on both sides."},
+  {"file": "fail/equipment-not-owned.json", "expect": ["equipment"], "what": "A double kettlebell deadlift; the profile has one kettlebell."},
+  {"file": "fail/position-break-in-flow.json", "expect": ["flow position"], "what": "Warrior III (standing) straight after Dead Bug (lying on the back)."},
+  {"file": "fail/session-too-long.json", "expect": ["session time"], "what": "The 40 minute dumbbell plan with a request of 25 minutes."},
+  {"file": "fail/wrong-mode.json", "expect": ["mode"], "what": "A goblet squat held for 30 seconds; the exercise has reps only."},
+  {"file": "fail/circuit-too-much-equipment.json", "expect": ["circuit equipment"], "what": "A circuit with a kettlebell, a box, dumbbells, a bench and a jump rope."},
+  {"file": "fail/wrong-field-for-kind.json", "expect": ["schema"], "what": "rounds in a strength_sets block, which has sets."},
+  {"file": "fail/unknown-exercise.json", "expect": ["unknown exercise"], "what": "The id air-squat, which is an alias; the id is squat."},
+  {"file": "fail/ride-standing-too-fast.json", "profile": "profile/equipment.json", "expect": ["ride targets"], "what": "A standing climb at 90 to 105 rpm; standing stays at most 100 rpm."},
+  {"file": "fail/ride-sprint-too-long.json", "profile": "profile/equipment.json", "expect": ["ride segment length"], "what": "One sprint of 120 s; a sprint lasts at most 90 s."},
+  {"file": "fail/ride-cool-down-too-early.json", "profile": "profile/equipment.json", "expect": ["ride order"], "what": "A cool_down segment in the middle of the ride, before the sprints."},
+  {"file": "fail/ride-hard-recovery.json", "profile": "profile/equipment.json", "expect": ["ride effort"], "what": "A recovery segment at effort hard."},
+  {"file": "fail/ride-short-warm-up.json", "profile": "profile/equipment.json", "expect": ["session order"], "what": "A ride that stands first, in place of the warm up, with only 120 s of warm up segments."},
+  {"file": "fail/ride-with-items.json", "profile": "profile/equipment.json", "expect": ["schema"], "what": "A ride block with items; a ride has segments only."},
+  {"file": "fail/ride-on-a-kettlebell-item.json", "profile": "profile/equipment.json", "expect": ["ride exercise"], "what": "A ride object on a kettlebell swing; only a bike item may have one."}
+ ]
+}

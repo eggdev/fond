@@ -1,0 +1,19 @@
+{
+  "id": "cobra-neck-tilts",
+  "name": "Cobra Neck Tilts",
+  "kind": "mobility",
+  "position": "prone",
+  "end_position": "prone",
+  "targets": ["neck", "spine", "chest", "shoulders"],
+  "unilateral": false,
+  "description": "Press up into a tall cobra on nearly straight arms with the hips and legs resting on the mat. Keeping the chest lifted, let one ear drop gently toward its shoulder, bring the head back to the middle, then tip it toward the other shoulder. Keep switching sides slowly.",
+  "cues": ["Press the floor away so the shoulders stay low.", "Tip the head softly, without forcing it.", "Keep the face pointing forward as the ear drops."],
+  "mode": "reps",
+  "rep_s": 6.8,
+  "equipment": [],
+  "videos": ["cde7299b624f4f71b9b011ded685688d"],
+  "animation": {"status": "approximate", "motion": "own", "limits": "The figure has no neck: the head tips as one piece from the top of the chest, so the side bend of the neck looks stiff."},
+  "same_as": {"library_id": null, "mobility_id": null},
+  "confidence": "medium",
+  "notes": "Filmed from a front-side angle. About 3.4 s per side, 6.8 s for both sides. The body pose is the same high cobra as upwards-dog-neck-circles."
+}

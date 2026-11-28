@@ -1,0 +1,19 @@
+{
+  "id": "alternating-dog-wees",
+  "name": "Alternating Dog Wees",
+  "kind": "mobility",
+  "position": "all_fours",
+  "end_position": "all_fours",
+  "targets": ["hips", "glutes", "outer_thighs", "core"],
+  "unilateral": false,
+  "description": "Kneel on all fours. Raise one bent knee out to the side, kick that leg straight out to the side and slightly back at about hip height, then fold it in and set the knee down. Repeat with the other leg, switching every time.",
+  "cues": ["Keep the hands and the standing knee still.", "Open the hip to lift the knee; do not twist the shoulders.", "Move with control, not momentum."],
+  "mode": "reps",
+  "rep_s": 5.4,
+  "equipment": [],
+  "videos": ["0cf129e68b5247c7a2adbb5d2d5328cb"],
+  "animation": {"status": "done", "motion": "own", "limits": "The coach's pelvis tilts a little toward the lifted leg; the figure keeps it level."},
+  "same_as": {"library_id": "fire-hydrant-kick", "mobility_id": null},
+  "confidence": "medium",
+  "notes": "Filmed from the side, so the sideways reach is foreshortened; the near leg clearly straightens, the far leg is harder to see. About 2.7 s per side. The clip adds the leg extension that the coach's text does not mention; the motion follows the clip. The first-library fire-hydrant-kick has no motion file."
+}

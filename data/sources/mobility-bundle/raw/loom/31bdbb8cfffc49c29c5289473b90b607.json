@@ -1,0 +1,25 @@
+{
+ "provider": "loom",
+ "id": "31bdbb8cfffc49c29c5289473b90b607",
+ "share_url": "https://www.loom.com/share/31bdbb8cfffc49c29c5289473b90b607",
+ "oembed_url": "https://www.loom.com/v1/oembed?url=https%3A%2F%2Fwww.loom.com%2Fshare%2F31bdbb8cfffc49c29c5289473b90b607",
+ "fetched_at": "2026-11-16T15:17:51Z",
+ "status": "ok",
+ "http_status": 200,
+ "error": null,
+ "blocks_linking": 1,
+ "oembed": {
+  "type": "video",
+  "version": "1.0",
+  "html": "<iframe src=\"https://www.loom.com/embed/31bdbb8cfffc49c29c5289473b90b607\" frameborder=\"0\" width=\"3840\" height=\"2880\" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>",
+  "height": 2880,
+  "width": 3840,
+  "provider_name": "Loom",
+  "provider_url": "https://www.loom.com",
+  "thumbnail_height": 2880,
+  "thumbnail_width": 3840,
+  "thumbnail_url": "https://cdn.loom.com/sessions/thumbnails/31bdbb8cfffc49c29c5289473b90b607-00001.gif",
+  "duration": 17.753333,
+  "title": "Low Unassisted Cossack Shifts"
+ }
+}

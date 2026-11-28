@@ -1,0 +1,38 @@
+{
+  "id": "single-leg-ben-knee-calf-raises-x-wall-assisted",
+  "name": "Single-Leg Bent-Knee Calf Raise, Wall Assisted",
+  "kind": "strength",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+    "calves",
+    "ankles",
+    "feet"
+  ],
+  "unilateral": true,
+  "description": "Lean into a wall with straight arms, hands at shoulder height, and stand on one leg with the knee bent and the other foot lifted behind. Rise onto the ball of the standing foot, then lower the heel, keeping the same knee bend.",
+  "cues": [
+    "Keep the knee bent the whole time.",
+    "Rise as high as you can.",
+    "Lower the heel with control."
+  ],
+  "mode": "reps",
+  "rep_s": 1.2,
+  "equipment": [
+    "wall"
+  ],
+  "videos": [
+    "9667ee8f49564fcaa0cf74e3b101e0f1"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "own",
+    "limits": "The wall is not drawn. The foot is one short line, so the heel lift is small on screen."
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "high",
+  "notes": "Filmed from the side. About 1.2 s per raise, 10 per side. The clip shows the free foot lifted behind the standing ankle. Single-leg version of bent-knee-calf-raises-wall-assisted; the motion is that pose with one leg lifted."
+}

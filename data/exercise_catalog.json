@@ -1,0 +1,6055 @@
+[
+ {
+  "id": "all-fours-rocking",
+  "name": "All-Fours Rocking",
+  "aliases": [],
+  "kind": "mobility",
+  "position": "all_fours",
+  "end_position": "all_fours",
+  "targets": [
+   "spine",
+   "hips"
+  ],
+  "unilateral": false,
+  "description": "Start on hands and knees. Rock the body gently forward over the hands and back toward the heels to release tension."
+ },
+ {
+  "id": "bear-plank",
+  "name": "Bear Plank",
+  "aliases": [
+   "Bear Hold",
+   "Bear Hover",
+   "Single-Leg Bear Hover"
+  ],
+  "kind": "strength",
+  "position": "all_fours",
+  "end_position": "all_fours",
+  "targets": [
+   "core",
+   "shoulders",
+   "quads"
+  ],
+  "unilateral": false,
+  "description": "Start on hands and knees with the toes tucked under. Lift the knees just off the mat so they hover under the hips, keep the back flat, and hold or lift and lower the knees."
+ },
+ {
+  "id": "bear-hover-to-cow",
+  "name": "Bear Hover to Cow",
+  "aliases": [],
+  "kind": "strength",
+  "position": "all_fours",
+  "end_position": "all_fours",
+  "targets": [
+   "core",
+   "spine",
+   "shoulders"
+  ],
+  "unilateral": false,
+  "description": "Start on hands and knees with the toes tucked and the knees hovering. Inhale to lower the knees and arch the back into cow, then exhale to flatten the back and hover the knees again."
+ },
+ {
+  "id": "bear-knee-tuck-and-kick",
+  "name": "Bear Knee Tuck and Kick",
+  "aliases": [
+   "Knee to Nose"
+  ],
+  "kind": "strength",
+  "position": "all_fours",
+  "end_position": "all_fours",
+  "targets": [
+   "glutes",
+   "core"
+  ],
+  "unilateral": true,
+  "description": "Start on hands and knees with the toes tucked and the supporting knee hovering. Draw the working knee in toward the chest or nose, then kick that leg back and up behind you, or hold the knee tucked in."
+ },
+ {
+  "id": "bear-plank-jack",
+  "name": "Bear Plank Jack",
+  "aliases": [],
+  "kind": "cardio",
+  "position": "all_fours",
+  "end_position": "all_fours",
+  "targets": [
+   "core",
+   "shoulders",
+   "outer_thighs"
+  ],
+  "unilateral": false,
+  "description": "Hold a bear plank with the knees hovering just above the mat. Jump the feet out wide and back in while the knees stay off the mat."
+ },
+ {
+  "id": "bear-plank-opposite-arm-and-leg-lift",
+  "name": "Bear Plank Opposite Arm and Leg Lift",
+  "aliases": [],
+  "kind": "balance",
+  "position": "all_fours",
+  "end_position": "all_fours",
+  "targets": [
+   "core",
+   "shoulders",
+   "glutes"
+  ],
+  "unilateral": true,
+  "description": "Hold a bear plank with the knees hovering. Lift one hand and the opposite foot off the mat, stretch them out, and hold your balance."
+ },
+ {
+  "id": "bear-shoulder-tap",
+  "name": "Bear Shoulder Tap",
+  "aliases": [],
+  "kind": "strength",
+  "position": "all_fours",
+  "end_position": "all_fours",
+  "targets": [
+   "core",
+   "shoulders"
+  ],
+  "unilateral": false,
+  "description": "Hold a bear plank with the knees hovering just above the mat. Lift one hand to tap the opposite shoulder, put it down, and switch hands."
+ },
+ {
+  "id": "bear-to-plank-step-back",
+  "name": "Bear to Plank Step-Back",
+  "aliases": [
+   "Plank Double Step-In"
+  ],
+  "kind": "strength",
+  "position": "all_fours",
+  "end_position": "all_fours",
+  "targets": [
+   "core",
+   "shoulders"
+  ],
+  "unilateral": false,
+  "description": "From a bear plank, step one foot and then the other back into a high plank. Step the feet forward one at a time to return to the bear plank, and change the leading foot each round."
+ },
+ {
+  "id": "bear-to-plank-to-downward-dog-flow",
+  "name": "Bear to Plank to Downward Dog Flow",
+  "aliases": [],
+  "kind": "strength",
+  "position": "all_fours",
+  "end_position": "all_fours",
+  "targets": [
+   "core",
+   "shoulders",
+   "full_body"
+  ],
+  "unilateral": false,
+  "description": "From a bear plank, step the feet back one at a time into a high plank. Push back into Downward-Facing Dog, come forward to plank, then step the feet forward one at a time to the bear plank."
+ },
+ {
+  "id": "donkey-kick",
+  "name": "Donkey Kick",
+  "aliases": [
+   "Bent-Knee Leg Lift",
+   "Quadruped Leg Lift"
+  ],
+  "kind": "strength",
+  "position": "all_fours",
+  "end_position": "all_fours",
+  "targets": [
+   "glutes",
+   "hamstrings"
+  ],
+  "unilateral": true,
+  "description": "Start on hands and knees. Keep one knee bent with the foot flexed and lift that thigh up behind you to hip height or higher, then hold, pulse, or lower and lift again."
+ },
+ {
+  "id": "bent-knee-leg-lift-and-cross",
+  "name": "Bent-Knee Leg Lift and Cross",
+  "aliases": [
+   "Quadruped Knee Cross and Lift"
+  ],
+  "kind": "strength",
+  "position": "all_fours",
+  "end_position": "all_fours",
+  "targets": [
+   "glutes",
+   "outer_thighs",
+   "hips"
+  ],
+  "unilateral": true,
+  "description": "Start on hands and knees. Lift one bent leg up behind you, then bring that knee down and across behind the supporting knee, and lift it back up."
+ },
+ {
+  "id": "bird-dog",
+  "name": "Bird Dog",
+  "aliases": [],
+  "kind": "balance",
+  "position": "all_fours",
+  "end_position": "all_fours",
+  "targets": [
+   "core",
+   "glutes",
+   "lower_back",
+   "shoulders"
+  ],
+  "unilateral": true,
+  "description": "Start on hands and knees. Extend one leg straight back at hip height and reach the opposite arm forward, keeping the back flat, and hold."
+ },
+ {
+  "id": "bird-dog-crunch",
+  "name": "Bird Dog Crunch",
+  "aliases": [
+   "Bird Dog Crunch and Kick"
+  ],
+  "kind": "strength",
+  "position": "all_fours",
+  "end_position": "all_fours",
+  "targets": [
+   "core",
+   "glutes",
+   "shoulders"
+  ],
+  "unilateral": true,
+  "description": "From Bird Dog with one arm and the opposite leg extended, draw the elbow and knee together under the body. Extend them back out and repeat."
+ },
+ {
+  "id": "bird-dog-side-reach-and-push-up",
+  "name": "Bird Dog Side Reach and Push-Up",
+  "aliases": [],
+  "kind": "strength",
+  "position": "all_fours",
+  "end_position": "all_fours",
+  "targets": [
+   "core",
+   "glutes",
+   "arms",
+   "shoulders"
+  ],
+  "unilateral": true,
+  "description": "From Bird Dog, move the extended arm and leg out to the sides and back to center. Then place the hand down, do one push-up with the leg still lifted, and reach the arm forward again."
+ },
+ {
+  "id": "cat-cow",
+  "name": "Cat-Cow",
+  "aliases": [],
+  "kind": "mobility",
+  "position": "all_fours",
+  "end_position": "all_fours",
+  "targets": [
+   "spine",
+   "lower_back",
+   "neck"
+  ],
+  "unilateral": false,
+  "description": "Start on hands and knees. Inhale to drop the belly, arch the back and lift the gaze, then exhale to round the spine and tuck the chin."
+ },
+ {
+  "id": "fire-hydrant-circles",
+  "name": "Fire Hydrant Circles",
+  "aliases": [],
+  "kind": "strength",
+  "position": "all_fours",
+  "end_position": "all_fours",
+  "targets": [
+   "glutes",
+   "hips",
+   "outer_thighs"
+  ],
+  "unilateral": true,
+  "description": "Start on hands and knees. Lift one bent knee out to the side and draw big circles with it, then reverse the direction."
+ },
+ {
+  "id": "forearm-fire-hydrant-circle",
+  "name": "Forearm Fire Hydrant Circle",
+  "aliases": [
+   "Fire Hydrant Circle"
+  ],
+  "kind": "strength",
+  "position": "all_fours",
+  "end_position": "all_fours",
+  "targets": [
+   "glutes",
+   "hips",
+   "outer_thighs"
+  ],
+  "unilateral": true,
+  "description": "Start on the forearms and knees. Lift one bent knee out to the side and draw big circles with it, forward and then backward."
+ },
+ {
+  "id": "fire-hydrant-kick",
+  "name": "Fire Hydrant Kick",
+  "aliases": [],
+  "kind": "strength",
+  "position": "all_fours",
+  "end_position": "all_fours",
+  "targets": [
+   "glutes",
+   "outer_thighs",
+   "hips"
+  ],
+  "unilateral": true,
+  "description": "Start on hands and knees. Lift one bent knee out to the side, straighten the leg out to the side as if kicking, bend it back in, and lower the knee."
+ },
+ {
+  "id": "fire-hydrant-to-donkey-kick",
+  "name": "Fire Hydrant to Donkey Kick",
+  "aliases": [],
+  "kind": "strength",
+  "position": "all_fours",
+  "end_position": "all_fours",
+  "targets": [
+   "glutes",
+   "outer_thighs",
+   "hips"
+  ],
+  "unilateral": true,
+  "description": "Start on the forearms or hands and knees. Lift one bent knee out to the side and lower it, then press that foot up toward the ceiling with the knee still bent."
+ },
+ {
+  "id": "kick-through-toe-touch",
+  "name": "Kick-Through Toe Touch",
+  "aliases": [
+   "Kick-Through Hamstring Stretch"
+  ],
+  "kind": "cardio",
+  "position": "all_fours",
+  "end_position": "all_fours",
+  "targets": [
+   "core",
+   "obliques",
+   "shoulders"
+  ],
+  "unilateral": false,
+  "description": "Start on hands and feet with the knees hovering. Rotate to one side, kick one leg through under the body and touch that foot with the opposite hand, then return and switch sides, or hold the foot as a hamstring stretch."
+ },
+ {
+  "id": "kickback-to-plank-knee-tuck",
+  "name": "Kickback to Plank Knee Tuck",
+  "aliases": [],
+  "kind": "strength",
+  "position": "all_fours",
+  "end_position": "all_fours",
+  "targets": [
+   "glutes",
+   "core"
+  ],
+  "unilateral": true,
+  "description": "With both hands down and one leg extended back, tap the toes to the floor and kick the leg up. Then draw that knee to the chest while straightening the other leg so its knee lifts off the mat."
+ },
+ {
+  "id": "kneeling-cross-behind-kickback",
+  "name": "Kneeling Cross-Behind Kickback",
+  "aliases": [],
+  "kind": "strength",
+  "position": "all_fours",
+  "end_position": "all_fours",
+  "targets": [
+   "glutes",
+   "outer_thighs"
+  ],
+  "unilateral": true,
+  "description": "Start on hands and knees with one leg extended straight back at hip height. Bend the knee and cross it behind the supporting leg, then extend the leg straight back again."
+ },
+ {
+  "id": "kneeling-dancer-pose",
+  "name": "Kneeling Dancer Pose",
+  "aliases": [],
+  "kind": "yoga_pose",
+  "position": "all_fours",
+  "end_position": "all_fours",
+  "targets": [
+   "quads",
+   "glutes",
+   "shoulders"
+  ],
+  "unilateral": true,
+  "description": "Start on hands and knees. Bend one back knee and reach the opposite hand back to hold that ankle, then lift the knee and foot as high as you can while the other hand stays on the mat."
+ },
+ {
+  "id": "kneeling-leg-lift",
+  "name": "Kneeling Leg Lift",
+  "aliases": [
+   "Kneeling Glute Lift",
+   "Quadruped Leg Extension",
+   "Straight-Leg Kickback",
+   "Quadruped Leg Kick",
+   "Kneeling Leg Tap and Kick"
+  ],
+  "kind": "strength",
+  "position": "all_fours",
+  "end_position": "all_fours",
+  "targets": [
+   "glutes",
+   "hamstrings"
+  ],
+  "unilateral": true,
+  "description": "Start on hands and knees and extend one leg straight back at hip height. Hold it, pulse it up in small movements, or tap the toes down and kick the straight leg up high, with the foot pointed or flexed."
+ },
+ {
+  "id": "straight-leg-glute-kickback",
+  "name": "Straight-Leg Glute Kickback",
+  "aliases": [
+   "Kneeling Straight-Leg Lift"
+  ],
+  "kind": "strength",
+  "position": "all_fours",
+  "end_position": "all_fours",
+  "targets": [
+   "glutes",
+   "hamstrings"
+  ],
+  "unilateral": true,
+  "description": "Start on the forearms and knees with one leg extended straight back. Pulse the straight leg up toward the ceiling in small lifts, or hold it lifted."
+ },
+ {
+  "id": "kneeling-hamstring-curl",
+  "name": "Kneeling Hamstring Curl",
+  "aliases": [],
+  "kind": "strength",
+  "position": "all_fours",
+  "end_position": "all_fours",
+  "targets": [
+   "hamstrings",
+   "glutes"
+  ],
+  "unilateral": true,
+  "description": "Start on hands and knees with one leg extended back at hip height. Flex the foot and bend the knee to bring the heel toward the glute, then extend the leg back out."
+ },
+ {
+  "id": "kneeling-knee-to-forehead-kickback",
+  "name": "Kneeling Knee to Forehead Kickback",
+  "aliases": [
+   "Kneeling Knee Tuck to Leg Kick"
+  ],
+  "kind": "strength",
+  "position": "all_fours",
+  "end_position": "all_fours",
+  "targets": [
+   "glutes",
+   "core"
+  ],
+  "unilateral": true,
+  "description": "Start on hands and knees with one leg extended back. Draw that knee in toward the forehead while rounding the back, then kick the leg back and up."
+ },
+ {
+  "id": "kneeling-leg-circle",
+  "name": "Kneeling Leg Circle",
+  "aliases": [
+   "Quadruped Leg Circles"
+  ],
+  "kind": "strength",
+  "position": "all_fours",
+  "end_position": "all_fours",
+  "targets": [
+   "glutes",
+   "hips"
+  ],
+  "unilateral": true,
+  "description": "Start on hands and knees with one leg extended straight back at hip height. Draw small circles with the leg, then reverse the direction."
+ },
+ {
+  "id": "kneeling-leg-cross-tap",
+  "name": "Kneeling Leg Cross Tap",
+  "aliases": [
+   "Kneeling Leg Side-to-Side Tap",
+   "Kneeling Side Tap and Kick",
+   "Rainbow Leg Sweep"
+  ],
+  "kind": "strength",
+  "position": "all_fours",
+  "end_position": "all_fours",
+  "targets": [
+   "glutes",
+   "outer_thighs",
+   "hips"
+  ],
+  "unilateral": true,
+  "description": "Start on hands and knees with one leg lifted straight back. Swing it across to tap the toes on the floor past one side of the mat, lift it, and tap on the other side, kicking it up high as it passes the center if you like."
+ },
+ {
+  "id": "kneeling-oblique-knee-crunch",
+  "name": "Kneeling Oblique Knee Crunch",
+  "aliases": [],
+  "kind": "strength",
+  "position": "all_fours",
+  "end_position": "all_fours",
+  "targets": [
+   "obliques",
+   "core",
+   "hips"
+  ],
+  "unilateral": true,
+  "description": "Start on hands and knees with one leg extended back. Bend that knee and bring it out to the side toward the elbow on the same side, then extend the leg straight back again."
+ },
+ {
+  "id": "pilates-push-up",
+  "name": "Pilates Push-Up",
+  "aliases": [],
+  "kind": "strength",
+  "position": "all_fours",
+  "end_position": "all_fours",
+  "targets": [
+   "arms",
+   "chest",
+   "core"
+  ],
+  "unilateral": true,
+  "description": "Start on hands and knees with one leg extended straight back. Bend the elbows straight back along the ribs to lower the chest toward the mat, then press back up."
+ },
+ {
+  "id": "kneeling-triceps-push-up",
+  "name": "Kneeling Triceps Push-Up",
+  "aliases": [],
+  "kind": "strength",
+  "position": "kneeling",
+  "end_position": "kneeling",
+  "targets": [
+   "arms",
+   "chest",
+   "core"
+  ],
+  "unilateral": false,
+  "description": "Start in a plank on the knees with the hands under the shoulders and the feet lifted or the ankles crossed. Bend the elbows straight back close to the ribs to lower the chest toward the mat, then press back up."
+ },
+ {
+  "id": "quadruped-tricep-push-up",
+  "name": "Quadruped Tricep Push-Up",
+  "aliases": [],
+  "kind": "strength",
+  "position": "all_fours",
+  "end_position": "all_fours",
+  "targets": [
+   "arms",
+   "core",
+   "glutes"
+  ],
+  "unilateral": true,
+  "description": "Start on hands and knees with one leg extended straight back. Do one push-up with the elbows close to the ribs, then tuck the extended knee in toward the chest and extend it back out."
+ },
+ {
+  "id": "lifted-knee-hip-rotation",
+  "name": "Lifted-Knee Hip Rotation",
+  "aliases": [],
+  "kind": "strength",
+  "position": "all_fours",
+  "end_position": "all_fours",
+  "targets": [
+   "glutes",
+   "hips"
+  ],
+  "unilateral": true,
+  "description": "Start on hands and knees with one bent knee lifted at hip height behind you. Rotate the hip to open the knee slightly out to the side, then bring it back to center."
+ },
+ {
+  "id": "wrist-stretch",
+  "name": "Wrist Stretch",
+  "aliases": [],
+  "kind": "stretch",
+  "position": "all_fours",
+  "end_position": "all_fours",
+  "targets": [
+   "wrists",
+   "arms"
+  ],
+  "unilateral": false,
+  "description": "Start on hands and knees and turn the hands so the backs of the hands or the palms face up with the fingers toward the knees. Shift some weight onto the hands and rock gently."
+ },
+ {
+  "id": "dolphin-dive-to-upward-dog",
+  "name": "Dolphin Dive to Upward Dog",
+  "aliases": [],
+  "kind": "strength",
+  "position": "downward_dog",
+  "end_position": "downward_dog",
+  "targets": [
+   "shoulders",
+   "chest",
+   "arms",
+   "spine"
+  ],
+  "unilateral": false,
+  "description": "From Downward-Facing Dog, lower the elbows to the mat as the chest dives forward. Plant the hands, press up into Upward-Facing Dog, then push back to Downward-Facing Dog."
+ },
+ {
+  "id": "dolphin-pose",
+  "name": "Dolphin Pose",
+  "aliases": [],
+  "kind": "yoga_pose",
+  "position": "downward_dog",
+  "end_position": "downward_dog",
+  "targets": [
+   "shoulders",
+   "hamstrings",
+   "upper_back"
+  ],
+  "unilateral": false,
+  "description": "Start on the forearms and knees, then lift the hips high so the body makes an upside-down V, like Downward-Facing Dog on the forearms. Hold."
+ },
+ {
+  "id": "dolphin-to-downward-dog",
+  "name": "Dolphin to Downward Dog",
+  "aliases": [],
+  "kind": "strength",
+  "position": "downward_dog",
+  "end_position": "downward_dog",
+  "targets": [
+   "shoulders",
+   "arms",
+   "core"
+  ],
+  "unilateral": false,
+  "description": "From Downward-Facing Dog, lower one elbow and then the other to the mat into Dolphin Pose. Press back up onto one hand and then the other."
+ },
+ {
+  "id": "downward-dog-hop-forward-with-arm-reach",
+  "name": "Downward Dog Hop Forward with Arm Reach",
+  "aliases": [],
+  "kind": "cardio",
+  "position": "downward_dog",
+  "end_position": "downward_dog",
+  "targets": [
+   "full_body",
+   "shoulders"
+  ],
+  "unilateral": false,
+  "description": "From Downward-Facing Dog, hop the feet to the front of the mat and reach both arms forward. Plant the hands, jump back to plank and press back to Downward-Facing Dog."
+ },
+ {
+  "id": "downward-dog-knee-drop",
+  "name": "Downward Dog Knee Drop",
+  "aliases": [],
+  "kind": "strength",
+  "position": "downward_dog",
+  "end_position": "downward_dog",
+  "targets": [
+   "shoulders",
+   "core",
+   "hamstrings"
+  ],
+  "unilateral": false,
+  "description": "From Downward-Facing Dog, exhale and drop the knees to the mat, then inhale and straighten the legs back up into Downward-Facing Dog."
+ },
+ {
+  "id": "downward-dog-opposite-ankle-tap",
+  "name": "Downward Dog Opposite Ankle Tap",
+  "aliases": [
+   "Plank Cross-Body Ankle Reach"
+  ],
+  "kind": "strength",
+  "position": "downward_dog",
+  "end_position": "downward_dog",
+  "targets": [
+   "core",
+   "obliques",
+   "shoulders"
+  ],
+  "unilateral": false,
+  "description": "From Downward-Facing Dog or with the hips lifted from plank, reach one hand back under the body to tap the opposite ankle or knee. Return to high plank, lift the hips again and reach with the other hand."
+ },
+ {
+  "id": "downward-dog-to-bear-hover",
+  "name": "Downward Dog to Bear Hover",
+  "aliases": [
+   "Bear Knee Tap to Downward Dog",
+   "Bear to Bent-Knee Downward Dog"
+  ],
+  "kind": "strength",
+  "position": "downward_dog",
+  "end_position": "downward_dog",
+  "targets": [
+   "core",
+   "shoulders",
+   "quads"
+  ],
+  "unilateral": false,
+  "description": "From Downward-Facing Dog, lift the heels and shift forward into a bear position with the knees hovering just off the mat, tapping the knees down if you like. Press back into Downward-Facing Dog with straight or bent knees."
+ },
+ {
+  "id": "downward-dog-to-plank-wave",
+  "name": "Downward Dog to Plank Wave",
+  "aliases": [
+   "Downward Dog to Plank Roll",
+   "Plank Body Wave"
+  ],
+  "kind": "mobility",
+  "position": "downward_dog",
+  "end_position": "downward_dog",
+  "targets": [
+   "spine",
+   "core",
+   "shoulders"
+  ],
+  "unilateral": false,
+  "description": "From Downward-Facing Dog, tuck the chin and roll forward through the spine into a high plank, with the head coming up last. Lead with the hips to wave back into Downward-Facing Dog."
+ },
+ {
+  "id": "downward-dog-to-push-up",
+  "name": "Downward Dog to Push-Up",
+  "aliases": [
+   "Hover Knee Dive to Push-Up"
+  ],
+  "kind": "strength",
+  "position": "downward_dog",
+  "end_position": "downward_dog",
+  "targets": [
+   "chest",
+   "arms",
+   "shoulders",
+   "core"
+  ],
+  "unilateral": false,
+  "description": "From Downward-Facing Dog, shift forward into plank, lower into a push-up and press back up, then return to Downward-Facing Dog."
+ },
+ {
+  "id": "downward-dog-to-upward-dog-wave",
+  "name": "Downward Dog to Upward Dog Wave",
+  "aliases": [],
+  "kind": "mobility",
+  "position": "downward_dog",
+  "end_position": "downward_dog",
+  "targets": [
+   "spine",
+   "shoulders",
+   "chest"
+  ],
+  "unilateral": false,
+  "description": "From Downward-Facing Dog, round forward through plank and let the belly drop into Upward-Facing Dog with the feet in place. Then press back into Downward-Facing Dog."
+ },
+ {
+  "id": "downward-facing-dog",
+  "name": "Downward-Facing Dog",
+  "aliases": [
+   "Downward Dog Pedal",
+   "Downward-Facing Dog Heel Raise",
+   "Downward Dog Heel Raise"
+  ],
+  "kind": "yoga_pose",
+  "position": "downward_dog",
+  "end_position": "downward_dog",
+  "targets": [
+   "hamstrings",
+   "calves",
+   "shoulders",
+   "spine"
+  ],
+  "unilateral": false,
+  "description": "With the hands and feet on the mat, lift the hips up and back so the body makes an upside-down V. Press the chest toward the thighs and the heels toward the mat."
+ },
+ {
+  "id": "twisted-downward-dog",
+  "name": "Twisted Downward Dog",
+  "aliases": [
+   "Downward-Facing Dog Twist"
+  ],
+  "kind": "yoga_pose",
+  "position": "downward_dog",
+  "end_position": "downward_dog",
+  "targets": [
+   "spine",
+   "obliques",
+   "hamstrings"
+  ],
+  "unilateral": true,
+  "description": "From Downward-Facing Dog, reach one hand back to hold the outside of the opposite ankle or knee. Turn the chest open and look up under the arm."
+ },
+ {
+  "id": "jump-forward-roll-back-and-stand-up",
+  "name": "Jump Forward, Roll Back and Stand Up",
+  "aliases": [],
+  "kind": "cardio",
+  "position": "downward_dog",
+  "end_position": "downward_dog",
+  "targets": [
+   "full_body",
+   "core"
+  ],
+  "unilateral": false,
+  "description": "From Downward-Facing Dog, jump the feet to the front of the mat and sit back into a backward roll. Roll forward and stand up, then plant the hands, jump back to plank and return to Downward-Facing Dog."
+ },
+ {
+  "id": "pike-push-up",
+  "name": "Pike Push-Up",
+  "aliases": [],
+  "kind": "strength",
+  "position": "downward_dog",
+  "end_position": "downward_dog",
+  "targets": [
+   "shoulders",
+   "arms"
+  ],
+  "unilateral": false,
+  "description": "From Downward-Facing Dog, rise onto the tips of the toes. Bend the elbows to lower the head toward the mat, then push back up."
+ },
+ {
+  "id": "three-legged-dog",
+  "name": "Three-Legged Dog",
+  "aliases": [
+   "Three-Legged Downward Dog"
+  ],
+  "kind": "yoga_pose",
+  "position": "downward_dog",
+  "end_position": "downward_dog",
+  "targets": [
+   "hamstrings",
+   "hips",
+   "shoulders"
+  ],
+  "unilateral": true,
+  "description": "From Downward-Facing Dog, lift one leg up behind you toward the ceiling. Keep it straight, or bend the knee and open the hip toward the sky."
+ },
+ {
+  "id": "three-legged-dog-knee-circles",
+  "name": "Three-Legged Dog Knee Circles",
+  "aliases": [],
+  "kind": "mobility",
+  "position": "downward_dog",
+  "end_position": "downward_dog",
+  "targets": [
+   "hips",
+   "glutes"
+  ],
+  "unilateral": true,
+  "description": "In Three-Legged Dog with the top knee bent, draw circles with the lifted knee to move the hip joint."
+ },
+ {
+  "id": "three-legged-dog-knee-drive",
+  "name": "Three-Legged Dog Knee Drive",
+  "aliases": [
+   "Three-Legged Dog Knee Tuck",
+   "Three-Legged Dog Knee to Elbow"
+  ],
+  "kind": "strength",
+  "position": "plank",
+  "end_position": "plank",
+  "targets": [
+   "core",
+   "obliques",
+   "shoulders"
+  ],
+  "unilateral": true,
+  "description": "From Three-Legged Dog, shift forward to plank and bring the lifted knee to the elbow on the same side, then reach the leg back up. Next bring the knee across to the opposite elbow and reach back up, and keep alternating."
+ },
+ {
+  "id": "three-legged-dog-knee-to-chest",
+  "name": "Three-Legged Dog Knee to Chest",
+  "aliases": [],
+  "kind": "strength",
+  "position": "downward_dog",
+  "end_position": "downward_dog",
+  "targets": [
+   "core",
+   "shoulders",
+   "hips"
+  ],
+  "unilateral": true,
+  "description": "From Three-Legged Dog, shift forward into plank and draw the lifted knee to the chest. Then push back and reach the leg up again."
+ },
+ {
+  "id": "three-legged-dog-to-high-lunge-flow",
+  "name": "Three-Legged Dog to High Lunge Flow",
+  "aliases": [
+   "Plank Knee Drive to High Lunge"
+  ],
+  "kind": "strength",
+  "position": "downward_dog",
+  "end_position": "downward_dog",
+  "targets": [
+   "full_body",
+   "core",
+   "quads"
+  ],
+  "unilateral": true,
+  "description": "From Three-Legged Dog, shift into plank and draw the knee to the chest, extend back to Three-Legged Dog, then step the foot between the hands and rise into a high lunge. Place the hands down and repeat."
+ },
+ {
+  "id": "three-legged-dog-to-warrior-ii",
+  "name": "Three-Legged Dog to Warrior II",
+  "aliases": [],
+  "kind": "yoga_pose",
+  "position": "downward_dog",
+  "end_position": "standing",
+  "targets": [
+   "hips",
+   "quads",
+   "shoulders"
+  ],
+  "unilateral": true,
+  "description": "From Downward-Facing Dog, lift one leg toward the sky, bend the knee and step that foot to the front of the mat. Turn the back foot out and open into Warrior II."
+ },
+ {
+  "id": "angel-arm-pumps",
+  "name": "Angel Arm Pumps",
+  "aliases": [
+   "V Arm Hold"
+  ],
+  "kind": "strength",
+  "position": "kneeling",
+  "end_position": "kneeling",
+  "targets": [
+   "shoulders",
+   "arms"
+  ],
+  "unilateral": false,
+  "description": "Lift both straight arms overhead into a wide V with the palms up. Hold, or pump the arms upward in small fast pulses."
+ },
+ {
+  "id": "breath-of-fire",
+  "name": "Breath of Fire",
+  "aliases": [],
+  "kind": "breath",
+  "position": "kneeling",
+  "end_position": "kneeling",
+  "targets": [
+   "core"
+  ],
+  "unilateral": false,
+  "description": "Sit tall with the hands on the belly. Inhale through the nose, then exhale in short, sharp bursts through the nose by snapping the belly in."
+ },
+ {
+  "id": "childs-pose",
+  "name": "Child's Pose",
+  "aliases": [],
+  "kind": "rest",
+  "position": "kneeling",
+  "end_position": "kneeling",
+  "targets": [
+   "lower_back",
+   "hips",
+   "shoulders"
+  ],
+  "unilateral": false,
+  "description": "Kneel and sit the hips back toward the heels. Rest the chest on the thighs and the forehead on the mat, with the arms reaching forward or resting by the sides."
+ },
+ {
+  "id": "childs-pose-to-cobra",
+  "name": "Child's Pose to Cobra",
+  "aliases": [],
+  "kind": "mobility",
+  "position": "kneeling",
+  "end_position": "kneeling",
+  "targets": [
+   "spine",
+   "lower_back",
+   "chest"
+  ],
+  "unilateral": false,
+  "description": "From Child's Pose, shift the weight forward and lower the chest to the mat, then lift into Baby Cobra. Lower down and press back into Child's Pose."
+ },
+ {
+  "id": "childs-pose-to-downward-dog",
+  "name": "Child's Pose to Downward Dog",
+  "aliases": [],
+  "kind": "stretch",
+  "position": "kneeling",
+  "end_position": "downward_dog",
+  "targets": [
+   "hamstrings",
+   "shoulders",
+   "spine"
+  ],
+  "unilateral": false,
+  "description": "From Child's Pose, tuck the toes, lift the knees and press the hips up and back into Downward-Facing Dog."
+ },
+ {
+  "id": "childs-pose-to-kneeling-chest-opener",
+  "name": "Child's Pose to Kneeling Chest Opener",
+  "aliases": [],
+  "kind": "mobility",
+  "position": "kneeling",
+  "end_position": "kneeling",
+  "targets": [
+   "chest",
+   "shoulders",
+   "upper_back"
+  ],
+  "unilateral": false,
+  "description": "With the hands clasped behind the back, lift up to kneeling and draw the shoulders back to open the chest. Fold back down into Child's Pose with the arms reaching up, and repeat."
+ },
+ {
+  "id": "childs-pose-to-upward-facing-dog",
+  "name": "Child's Pose to Upward-Facing Dog",
+  "aliases": [
+   "Child's Pose to Upward-Facing Dog Flow"
+  ],
+  "kind": "mobility",
+  "position": "kneeling",
+  "end_position": "kneeling",
+  "targets": [
+   "spine",
+   "chest",
+   "shoulders"
+  ],
+  "unilateral": false,
+  "description": "From Child's Pose, round the spine and shift the hips forward to open into Upward-Facing Dog. Bend the knees and sit back into Child's Pose, and repeat."
+ },
+ {
+  "id": "cow-face-arms",
+  "name": "Cow Face Arms",
+  "aliases": [],
+  "kind": "stretch",
+  "position": "kneeling",
+  "end_position": "kneeling",
+  "targets": [
+   "shoulders",
+   "arms",
+   "chest"
+  ],
+  "unilateral": true,
+  "description": "Reach one hand behind and up the back. Lift the other arm overhead, bend the elbow and reach down toward the lower hand, holding the fingers if you can."
+ },
+ {
+  "id": "puppy-pose",
+  "name": "Puppy Pose",
+  "aliases": [
+   "Extended Puppy Pose"
+  ],
+  "kind": "stretch",
+  "position": "kneeling",
+  "end_position": "kneeling",
+  "targets": [
+   "shoulders",
+   "upper_back",
+   "spine"
+  ],
+  "unilateral": false,
+  "description": "Kneel with the hips over the knees and walk the hands forward. Let the chest sink toward the mat and rest the forehead or chin down."
+ },
+ {
+  "id": "figure-four-childs-pose",
+  "name": "Figure Four Child's Pose",
+  "aliases": [],
+  "kind": "stretch",
+  "position": "plank",
+  "end_position": "kneeling",
+  "targets": [
+   "glutes",
+   "hips"
+  ],
+  "unilateral": true,
+  "description": "From plank, draw one knee to the chest, then place that ankle across the back of the other knee. Bend the supporting knee and sit back toward the heel with the ankle staying on the knee."
+ },
+ {
+  "id": "half-split",
+  "name": "Half Split",
+  "aliases": [
+   "Low Lunge to Half Split"
+  ],
+  "kind": "stretch",
+  "position": "kneeling",
+  "end_position": "kneeling",
+  "targets": [
+   "hamstrings",
+   "calves"
+  ],
+  "unilateral": true,
+  "description": "From a low lunge with the back knee down, shift the hips back over the back knee and straighten the front leg. Place the hands beside the front leg and fold the chest over the thigh. Hold, or flow between the low lunge and the half split with the breath."
+ },
+ {
+  "id": "hero-pose",
+  "name": "Hero Pose",
+  "aliases": [
+   "Kneeling Chest Opener",
+   "Kneeling Rest",
+   "Toe Squat"
+  ],
+  "kind": "rest",
+  "position": "kneeling",
+  "end_position": "kneeling",
+  "targets": [
+   "quads",
+   "ankles"
+  ],
+  "unilateral": false,
+  "description": "Kneel with the knees and feet together and sit back on the heels, with the tops of the feet down or the toes tucked under. Rest the hands on the knees or open the chest with the hands clasped behind the back, sit tall and breathe deeply."
+ },
+ {
+  "id": "kneeling-leg-kickback",
+  "name": "Kneeling Leg Kickback",
+  "aliases": [],
+  "kind": "strength",
+  "position": "kneeling",
+  "end_position": "kneeling",
+  "targets": [
+   "glutes",
+   "hamstrings"
+  ],
+  "unilateral": true,
+  "description": "From side kneeling, pivot on the bottom knee to face the mat with the supporting hand down. Lower the free leg, then kick it back and up behind you."
+ },
+ {
+  "id": "kneeling-overhead-reach",
+  "name": "Kneeling Overhead Reach",
+  "aliases": [
+   "Overhead Reach Breath"
+  ],
+  "kind": "breath",
+  "position": "kneeling",
+  "end_position": "kneeling",
+  "targets": [
+   "shoulders",
+   "spine"
+  ],
+  "unilateral": false,
+  "description": "Kneel or sit tall. Breathe in as you raise the arms overhead, then breathe out and bring the hands together at the heart."
+ },
+ {
+  "id": "kneeling-reach-to-childs-pose-with-cactus-arms",
+  "name": "Kneeling Reach to Child's Pose with Cactus Arms",
+  "aliases": [],
+  "kind": "mobility",
+  "position": "kneeling",
+  "end_position": "kneeling",
+  "targets": [
+   "upper_back",
+   "shoulders",
+   "spine"
+  ],
+  "unilateral": false,
+  "description": "Sit on the heels and reach both arms up. Exhale and fold into Child's Pose, inhale back up, then bend the elbows into a cactus shape and squeeze the shoulder blades while looking up."
+ },
+ {
+  "id": "kneeling-side-bend",
+  "name": "Kneeling Side Bend",
+  "aliases": [],
+  "kind": "strength",
+  "position": "kneeling",
+  "end_position": "kneeling",
+  "targets": [
+   "obliques",
+   "inner_thighs",
+   "core"
+  ],
+  "unilateral": true,
+  "description": "Kneel tall and extend one leg straight out to the side with the foot on the mat. Reach both arms overhead with the fingers interlaced, bend sideways away from the extended leg, then lift back to center."
+ },
+ {
+  "id": "kneeling-side-leg-bend-and-extend",
+  "name": "Kneeling Side Leg Bend and Extend",
+  "aliases": [],
+  "kind": "strength",
+  "position": "side_plank",
+  "end_position": "side_plank",
+  "targets": [
+   "outer_thighs",
+   "glutes"
+  ],
+  "unilateral": true,
+  "description": "In a kneeling side plank with the top leg lifted, bend the top knee and bring it beside the bottom knee. Open the knee back out at hip height and kick the leg straight."
+ },
+ {
+  "id": "kneeling-side-plank-leg-lift",
+  "name": "Kneeling Side Plank Leg Lift",
+  "aliases": [
+   "Kneeling Side Leg Lift"
+  ],
+  "kind": "strength",
+  "position": "side_plank",
+  "end_position": "side_plank",
+  "targets": [
+   "outer_thighs",
+   "glutes",
+   "obliques"
+  ],
+  "unilateral": true,
+  "description": "Come into a side plank on the bottom knee and hand with the top leg straight at hip height. Lift and lower the top leg, pulse it up, or hold it lifted."
+ },
+ {
+  "id": "kneeling-side-leg-kick",
+  "name": "Kneeling Side Leg Kick",
+  "aliases": [],
+  "kind": "strength",
+  "position": "kneeling",
+  "end_position": "kneeling",
+  "targets": [
+   "outer_thighs",
+   "glutes",
+   "obliques"
+  ],
+  "unilateral": true,
+  "description": "Kneel upright with the arms out wide and one leg extended straight out to the side. Lower the opposite hand to the floor as you kick the straight leg up high, then come back up to upright kneeling."
+ },
+ {
+  "id": "kneeling-side-stretch",
+  "name": "Kneeling Side Stretch",
+  "aliases": [],
+  "kind": "stretch",
+  "position": "kneeling",
+  "end_position": "kneeling",
+  "targets": [
+   "obliques",
+   "inner_thighs"
+  ],
+  "unilateral": true,
+  "description": "In side kneeling with the bottom hand on the mat, extend the top leg to the side with the foot on the floor. Reach the top arm long over the head to stretch the side of the body."
+ },
+ {
+  "id": "kneeling-side-to-side-rock",
+  "name": "Kneeling Side-to-Side Rock",
+  "aliases": [],
+  "kind": "mobility",
+  "position": "kneeling",
+  "end_position": "kneeling",
+  "targets": [
+   "hips",
+   "lower_back"
+  ],
+  "unilateral": false,
+  "description": "Kneel with the hands on either side of the knees. Rock gently to shift the weight onto one leg, then over to the other, in time with the breath."
+ },
+ {
+  "id": "lateral-arm-reach",
+  "name": "Lateral Arm Reach",
+  "aliases": [],
+  "kind": "strength",
+  "position": "kneeling",
+  "end_position": "kneeling",
+  "targets": [
+   "shoulders",
+   "obliques"
+  ],
+  "unilateral": false,
+  "description": "Kneel with both arms straight out to the sides at shoulder height. Reach the arms out toward one side, return to center, and repeat."
+ },
+ {
+  "id": "lizard-pose",
+  "name": "Lizard Pose",
+  "aliases": [],
+  "kind": "stretch",
+  "position": "kneeling",
+  "end_position": "kneeling",
+  "targets": [
+   "hips",
+   "quads",
+   "hamstrings"
+  ],
+  "unilateral": true,
+  "description": "From a lunge, place both hands inside the front foot and lower the back knee to the mat. Let the hips sink, and lower onto the forearms if you can."
+ },
+ {
+  "id": "low-lunge",
+  "name": "Low Lunge",
+  "aliases": [],
+  "kind": "stretch",
+  "position": "kneeling",
+  "end_position": "kneeling",
+  "targets": [
+   "hips",
+   "quads"
+  ],
+  "unilateral": true,
+  "description": "Step one foot forward between the hands and lower the back knee to the mat. Lift the chest, reach the arms up if you like, and let the hips move forward."
+ },
+ {
+  "id": "low-lunge-kickback",
+  "name": "Low Lunge Kickback",
+  "aliases": [],
+  "kind": "strength",
+  "position": "kneeling",
+  "end_position": "kneeling",
+  "targets": [
+   "glutes",
+   "hamstrings",
+   "quads"
+  ],
+  "unilateral": true,
+  "description": "From a low lunge with the arms up, shift the weight onto the front foot and kick the back leg up behind you. Lower the back knee to land in the low lunge again."
+ },
+ {
+  "id": "low-lunge-quad-stretch",
+  "name": "Low Lunge Quad Stretch",
+  "aliases": [],
+  "kind": "stretch",
+  "position": "kneeling",
+  "end_position": "kneeling",
+  "targets": [
+   "quads",
+   "hips"
+  ],
+  "unilateral": true,
+  "description": "From a low lunge, reach back with one hand for the back foot and bend the back knee. Pull the heel toward the glute and press the hips down."
+ },
+ {
+  "id": "neck-extension",
+  "name": "Neck Extension",
+  "aliases": [],
+  "kind": "stretch",
+  "position": "kneeling",
+  "end_position": "kneeling",
+  "targets": [
+   "neck"
+  ],
+  "unilateral": false,
+  "description": "Sit tall on the heels and gently tip the head back to look up, then bring it back to center."
+ },
+ {
+  "id": "overhead-triceps-stretch",
+  "name": "Overhead Triceps Stretch",
+  "aliases": [],
+  "kind": "stretch",
+  "position": "kneeling",
+  "end_position": "kneeling",
+  "targets": [
+   "arms",
+   "shoulders"
+  ],
+  "unilateral": true,
+  "description": "Raise one arm, bend the elbow so the hand drops behind the head, and use the other hand to ease the elbow back."
+ },
+ {
+  "id": "side-kneeling-quad-stretch",
+  "name": "Side Kneeling Quad Stretch",
+  "aliases": [],
+  "kind": "stretch",
+  "position": "kneeling",
+  "end_position": "kneeling",
+  "targets": [
+   "quads",
+   "chest"
+  ],
+  "unilateral": true,
+  "description": "Balance on the bottom knee and hand. Bend the top knee and hold that foot with the top hand, pull the heel toward the glute, then press the foot away to open the chest."
+ },
+ {
+  "id": "donkey-kick-hop",
+  "name": "Donkey Kick Hop",
+  "aliases": [],
+  "kind": "strength",
+  "position": "other",
+  "end_position": "other",
+  "targets": [
+   "shoulders",
+   "arms",
+   "core"
+  ],
+  "unilateral": false,
+  "description": "Crouch with the hands flat on the mat. Jump the hips and feet up so the weight is on the arms, then land lightly on the toes."
+ },
+ {
+  "id": "burpee",
+  "name": "Burpee",
+  "aliases": [],
+  "kind": "cardio",
+  "position": "plank",
+  "end_position": "plank",
+  "targets": [
+   "full_body",
+   "quads",
+   "core"
+  ],
+  "unilateral": false,
+  "description": "From high plank, jump the feet forward to the hands and jump up toward the sky. Place the hands down and jump back to plank, adding a jump out and in if you like."
+ },
+ {
+  "id": "chaturanga",
+  "name": "Chaturanga",
+  "aliases": [],
+  "kind": "strength",
+  "position": "plank",
+  "end_position": "plank",
+  "targets": [
+   "arms",
+   "chest",
+   "core"
+  ],
+  "unilateral": false,
+  "description": "From high plank, bend the elbows close to the ribs and lower the body to hover in a straight line just above the mat. Hold."
+ },
+ {
+  "id": "childs-pose-to-plank",
+  "name": "Child's Pose to Plank",
+  "aliases": [],
+  "kind": "strength",
+  "position": "plank",
+  "end_position": "plank",
+  "targets": [
+   "core",
+   "shoulders"
+  ],
+  "unilateral": false,
+  "description": "From high plank, bend the knees and push the hips back toward the heels. Then press forward quickly into high plank again."
+ },
+ {
+  "id": "plank-cross-body-knee-tuck",
+  "name": "Plank Cross-Body Knee Tuck",
+  "aliases": [
+   "Cross-Body Mountain Climber",
+   "Plank Knee to Opposite Elbow"
+  ],
+  "kind": "strength",
+  "position": "plank",
+  "end_position": "plank",
+  "targets": [
+   "obliques",
+   "core",
+   "shoulders"
+  ],
+  "unilateral": false,
+  "description": "In high plank, draw one knee across the body toward the opposite elbow and step it back. Switch to the other knee, slowly or at a quick tempo."
+ },
+ {
+  "id": "dolphin-hip-dip",
+  "name": "Dolphin Hip Dip",
+  "aliases": [],
+  "kind": "strength",
+  "position": "plank",
+  "end_position": "plank",
+  "targets": [
+   "obliques",
+   "core",
+   "shoulders"
+  ],
+  "unilateral": false,
+  "description": "From a forearm plank, lift the hips into Dolphin Pose and return to the plank. Then drop the hips toward the mat to one side and the other side, and come back to center."
+ },
+ {
+  "id": "dolphin-plank",
+  "name": "Dolphin Plank",
+  "aliases": [
+   "Dolphin Plank Pike",
+   "Dolphin Push-Up",
+   "Dolphin to Forearm Plank",
+   "Forearm Plank to Dolphin"
+  ],
+  "kind": "strength",
+  "position": "plank",
+  "end_position": "plank",
+  "targets": [
+   "shoulders",
+   "core",
+   "upper_back"
+  ],
+  "unilateral": false,
+  "description": "From a forearm plank, lift the hips up into Dolphin Pose. Then shift forward and lower back into the forearm plank, and repeat."
+ },
+ {
+  "id": "dolphin-to-plank-with-leg-kicks",
+  "name": "Dolphin to Plank with Leg Kicks",
+  "aliases": [],
+  "kind": "strength",
+  "position": "plank",
+  "end_position": "plank",
+  "targets": [
+   "shoulders",
+   "core",
+   "glutes"
+  ],
+  "unilateral": false,
+  "description": "From a forearm plank, lift the hips into Dolphin Pose and return to the plank. Kick one leg up, then the other, and repeat the sequence."
+ },
+ {
+  "id": "plank-to-downward-dog-flow",
+  "name": "Plank to Downward Dog Flow",
+  "aliases": [
+   "Downward Dog to Plank",
+   "Downward Dog to Plank Knee Hover"
+  ],
+  "kind": "strength",
+  "position": "plank",
+  "end_position": "plank",
+  "targets": [
+   "core",
+   "shoulders",
+   "hamstrings"
+  ],
+  "unilateral": false,
+  "description": "From high plank, push the hips up and back into Downward-Facing Dog. Shift forward to plank again with the shoulders over the wrists, one move per breath."
+ },
+ {
+  "id": "forearm-plank",
+  "name": "Forearm Plank",
+  "aliases": [],
+  "kind": "strength",
+  "position": "plank",
+  "end_position": "plank",
+  "targets": [
+   "core",
+   "shoulders"
+  ],
+  "unilateral": false,
+  "description": "Hold a straight-body plank on the forearms and toes, with the elbows under the shoulders."
+ },
+ {
+  "id": "forearm-plank-double-knee-tap",
+  "name": "Forearm Plank Double Knee Tap",
+  "aliases": [],
+  "kind": "strength",
+  "position": "plank",
+  "end_position": "plank",
+  "targets": [
+   "core",
+   "shoulders"
+  ],
+  "unilateral": false,
+  "description": "From a forearm plank, lower both knees together to tap the mat, then lift back up to plank."
+ },
+ {
+  "id": "forearm-plank-hip-dip",
+  "name": "Forearm Plank Hip Dip",
+  "aliases": [
+   "Forearm Plank Knee Tap and Hip Dip"
+  ],
+  "kind": "strength",
+  "position": "plank",
+  "end_position": "plank",
+  "targets": [
+   "obliques",
+   "core"
+  ],
+  "unilateral": true,
+  "description": "In a forearm plank, rotate the hips to dip one hip toward the mat, then come back up. Dip the same side or alternate sides, and add a knee tap if you like."
+ },
+ {
+  "id": "forearm-plank-hip-dip-with-knee-tap",
+  "name": "Forearm Plank Hip Dip with Knee Tap",
+  "aliases": [],
+  "kind": "strength",
+  "position": "plank",
+  "end_position": "plank",
+  "targets": [
+   "obliques",
+   "core"
+  ],
+  "unilateral": false,
+  "description": "In a forearm plank, dip the hips to one side, back to center, to the other side and back to center. Then tap both knees to the mat and lift them again."
+ },
+ {
+  "id": "forearm-plank-knee-tap",
+  "name": "Forearm Plank Knee Tap",
+  "aliases": [],
+  "kind": "strength",
+  "position": "plank",
+  "end_position": "plank",
+  "targets": [
+   "core",
+   "shoulders",
+   "quads"
+  ],
+  "unilateral": false,
+  "description": "In a forearm plank, tap one knee to the floor and lift it back to plank, then tap the other knee."
+ },
+ {
+  "id": "forearm-plank-knee-to-elbow",
+  "name": "Forearm Plank Knee to Elbow",
+  "aliases": [],
+  "kind": "strength",
+  "position": "plank",
+  "end_position": "plank",
+  "targets": [
+   "obliques",
+   "core"
+  ],
+  "unilateral": false,
+  "description": "In a forearm plank, draw one knee out to the side toward the elbow on the same side, step it back, and repeat with the other knee."
+ },
+ {
+  "id": "forearm-plank-rock",
+  "name": "Forearm Plank Rock",
+  "aliases": [],
+  "kind": "strength",
+  "position": "plank",
+  "end_position": "plank",
+  "targets": [
+   "core",
+   "shoulders"
+  ],
+  "unilateral": false,
+  "description": "In a forearm plank, shift the body weight slightly forward over the elbows and then back over the toes."
+ },
+ {
+  "id": "high-plank",
+  "name": "High Plank",
+  "aliases": [
+   "Plank"
+  ],
+  "kind": "strength",
+  "position": "plank",
+  "end_position": "plank",
+  "targets": [
+   "core",
+   "shoulders",
+   "arms"
+  ],
+  "unilateral": false,
+  "description": "Hold a straight-arm plank with the hands under the shoulders and the body in a straight line from head to heels."
+ },
+ {
+  "id": "plank-hop-to-half-lift",
+  "name": "Plank Hop to Half Lift",
+  "aliases": [
+   "Hop Forward to Halfway Lift",
+   "Jump In and Out with Arm Reach"
+  ],
+  "kind": "cardio",
+  "position": "plank",
+  "end_position": "plank",
+  "targets": [
+   "full_body",
+   "core",
+   "hamstrings"
+  ],
+  "unilateral": false,
+  "description": "From high plank, bend the knees and hop the feet forward to the hands. Lift halfway with a flat back or reach the arms forward, then place the hands down and hop back to plank."
+ },
+ {
+  "id": "low-lunge-switch-hop",
+  "name": "Low Lunge Switch Hop",
+  "aliases": [
+   "Lunge Switch",
+   "Lizard Hop"
+  ],
+  "kind": "cardio",
+  "position": "plank",
+  "end_position": "plank",
+  "targets": [
+   "quads",
+   "hips",
+   "core"
+  ],
+  "unilateral": false,
+  "description": "With the hands on the mat in a low lunge, hop to switch the feet so the back foot lands between or outside the hands and the front foot goes back. Keep switching."
+ },
+ {
+  "id": "mountain-climber",
+  "name": "Mountain Climber",
+  "aliases": [
+   "Slow Mountain Climber"
+  ],
+  "kind": "cardio",
+  "position": "plank",
+  "end_position": "plank",
+  "targets": [
+   "core",
+   "shoulders",
+   "hips"
+  ],
+  "unilateral": false,
+  "description": "From high plank, drive one knee toward the chest and step it back, then drive the other knee in. Move slowly or at a fast running pace."
+ },
+ {
+  "id": "plank-circles",
+  "name": "Plank Circles",
+  "aliases": [],
+  "kind": "strength",
+  "position": "plank",
+  "end_position": "plank",
+  "targets": [
+   "core",
+   "shoulders"
+  ],
+  "unilateral": true,
+  "description": "Hold a straight high plank and circle the body in small circles over the hands, one way and then the other."
+ },
+ {
+  "id": "plank-double-knee-tap",
+  "name": "Plank Double Knee Tap",
+  "aliases": [
+   "Plank Knee Drops"
+  ],
+  "kind": "strength",
+  "position": "plank",
+  "end_position": "plank",
+  "targets": [
+   "core",
+   "shoulders"
+  ],
+  "unilateral": false,
+  "description": "From high plank, bend both knees to tap them lightly on the mat, then straighten the legs back into plank."
+ },
+ {
+  "id": "plank-hand-walk",
+  "name": "Plank Hand Walk",
+  "aliases": [],
+  "kind": "strength",
+  "position": "plank",
+  "end_position": "plank",
+  "targets": [
+   "core",
+   "shoulders",
+   "hamstrings"
+  ],
+  "unilateral": false,
+  "description": "From high plank, walk the hands back toward the feet in small steps, then walk them forward to plank again."
+ },
+ {
+  "id": "plank-jack",
+  "name": "Plank Jack",
+  "aliases": [
+   "Plank Step-Out"
+  ],
+  "kind": "cardio",
+  "position": "plank",
+  "end_position": "plank",
+  "targets": [
+   "core",
+   "shoulders",
+   "outer_thighs"
+  ],
+  "unilateral": false,
+  "description": "From high plank, hop both feet out wide, then hop them back together, or step them out and in one at a time."
+ },
+ {
+  "id": "plank-knee-drive",
+  "name": "Plank Knee Drive",
+  "aliases": [
+   "Plank Knee Tuck",
+   "Plank Knee to Chest",
+   "Plank Knee-to-Chest",
+   "Plank Knee Pumps"
+  ],
+  "kind": "strength",
+  "position": "plank",
+  "end_position": "plank",
+  "targets": [
+   "core",
+   "hips",
+   "shoulders"
+  ],
+  "unilateral": true,
+  "description": "In high plank, draw one knee in toward the chest. Hold it, pulse it closer, or drive it in and step it back."
+ },
+ {
+  "id": "plank-knee-tap",
+  "name": "Plank Knee Tap",
+  "aliases": [
+   "Plank Single Knee Tap"
+  ],
+  "kind": "strength",
+  "position": "plank",
+  "end_position": "plank",
+  "targets": [
+   "core",
+   "quads",
+   "shoulders"
+  ],
+  "unilateral": false,
+  "description": "In high plank, lower one knee to tap the floor and straighten back to plank, then tap the other knee."
+ },
+ {
+  "id": "plank-knee-tap-to-chest",
+  "name": "Plank Knee Tap to Chest",
+  "aliases": [],
+  "kind": "strength",
+  "position": "plank",
+  "end_position": "plank",
+  "targets": [
+   "core",
+   "hips"
+  ],
+  "unilateral": true,
+  "description": "In high plank with one knee drawn to the chest, lower that knee to tap the floor, then draw it back up to the chest."
+ },
+ {
+  "id": "plank-knee-tuck-and-spider-knee",
+  "name": "Plank Knee Tuck and Spider Knee",
+  "aliases": [],
+  "kind": "strength",
+  "position": "plank",
+  "end_position": "plank",
+  "targets": [
+   "core",
+   "obliques"
+  ],
+  "unilateral": true,
+  "description": "In high plank, draw one knee to the chest and return. Then draw the same knee out to the side toward the elbow on the same side and return."
+ },
+ {
+  "id": "plank-knee-tuck-to-kickback",
+  "name": "Plank Knee Tuck to Kickback",
+  "aliases": [],
+  "kind": "strength",
+  "position": "plank",
+  "end_position": "plank",
+  "targets": [
+   "core",
+   "glutes"
+  ],
+  "unilateral": true,
+  "description": "In high plank, point the working foot and draw that knee to the chest. Then kick the leg up behind you using the glute."
+ },
+ {
+  "id": "twisting-sit-back-to-plank",
+  "name": "Twisting Sit-Back to Plank",
+  "aliases": [
+   "Plank Knee Twist"
+  ],
+  "kind": "strength",
+  "position": "plank",
+  "end_position": "plank",
+  "targets": [
+   "obliques",
+   "core",
+   "shoulders"
+  ],
+  "unilateral": false,
+  "description": "From high plank, bend the knees and sit the hips back while twisting so the knees point to one side. Shoot forward into plank, then twist to the other side."
+ },
+ {
+  "id": "plank-knee-to-elbow",
+  "name": "Plank Knee to Elbow",
+  "aliases": [
+   "Plank Knee to Elbow Taps"
+  ],
+  "kind": "strength",
+  "position": "plank",
+  "end_position": "plank",
+  "targets": [
+   "obliques",
+   "core",
+   "shoulders"
+  ],
+  "unilateral": true,
+  "description": "In high plank, lift one knee under the body. Touch it to the elbow on the same side, then bring it across to the other elbow, and keep switching."
+ },
+ {
+  "id": "plank-knee-to-same-side-elbow",
+  "name": "Plank Knee to Same-Side Elbow",
+  "aliases": [],
+  "kind": "strength",
+  "position": "plank",
+  "end_position": "plank",
+  "targets": [
+   "obliques",
+   "core"
+  ],
+  "unilateral": false,
+  "description": "From high plank, draw one knee out to the side toward the elbow on the same side, return to plank, and repeat with the other knee."
+ },
+ {
+  "id": "plank-knee-to-tricep",
+  "name": "Plank Knee to Tricep",
+  "aliases": [
+   "Plank Knee to Triceps Tap"
+  ],
+  "kind": "strength",
+  "position": "plank",
+  "end_position": "plank",
+  "targets": [
+   "core",
+   "obliques",
+   "shoulders"
+  ],
+  "unilateral": true,
+  "description": "In high plank, draw one knee up to the back of the upper arm on the same side. Then lower the knee to tap near the wrist, and keep alternating without putting the foot down."
+ },
+ {
+  "id": "plank-leg-kick-and-cross",
+  "name": "Plank Leg Kick and Cross",
+  "aliases": [],
+  "kind": "strength",
+  "position": "plank",
+  "end_position": "plank",
+  "targets": [
+   "glutes",
+   "core",
+   "obliques"
+  ],
+  "unilateral": true,
+  "description": "From high plank, kick one leg up, cross it under the body to the other side, kick it up again and return to plank."
+ },
+ {
+  "id": "plank-leg-lift",
+  "name": "Plank Leg Lift",
+  "aliases": [
+   "Single-Leg Plank",
+   "Plank Glute Kickback"
+  ],
+  "kind": "strength",
+  "position": "plank",
+  "end_position": "plank",
+  "targets": [
+   "core",
+   "glutes",
+   "shoulders"
+  ],
+  "unilateral": true,
+  "description": "Hold a high plank and lift one straight leg off the mat behind you. Hold it, lower and lift it, or kick it up and back."
+ },
+ {
+  "id": "plank-rock",
+  "name": "Plank Rock",
+  "aliases": [
+   "Plank Lean"
+  ],
+  "kind": "strength",
+  "position": "plank",
+  "end_position": "plank",
+  "targets": [
+   "core",
+   "shoulders"
+  ],
+  "unilateral": false,
+  "description": "In high plank, shift the body weight forward over the hands and back, rising onto the tips of the toes if you like, or hold the forward lean with the shoulders past the wrists."
+ },
+ {
+  "id": "plank-shoulder-tap",
+  "name": "Plank Shoulder Tap",
+  "aliases": [],
+  "kind": "strength",
+  "position": "plank",
+  "end_position": "plank",
+  "targets": [
+   "core",
+   "shoulders"
+  ],
+  "unilateral": false,
+  "description": "In high plank, lift one hand to tap the opposite shoulder, put it down, then tap with the other hand. Keep the hips still."
+ },
+ {
+  "id": "plank-side-jump-in",
+  "name": "Plank Side Jump-In",
+  "aliases": [],
+  "kind": "cardio",
+  "position": "plank",
+  "end_position": "plank",
+  "targets": [
+   "obliques",
+   "core",
+   "shoulders"
+  ],
+  "unilateral": false,
+  "description": "From high plank, hop both feet in toward one hand so the knees come near that elbow, then hop back to plank. Repeat to the other side."
+ },
+ {
+  "id": "plank-up-down",
+  "name": "Plank Up-Down",
+  "aliases": [
+   "Up-Down Plank"
+  ],
+  "kind": "strength",
+  "position": "plank",
+  "end_position": "plank",
+  "targets": [
+   "arms",
+   "shoulders",
+   "core"
+  ],
+  "unilateral": false,
+  "description": "From high plank, lower one forearm and then the other to the mat. Press back up one hand at a time to high plank, keeping the hips steady."
+ },
+ {
+  "id": "plank-up-down-to-side-plank",
+  "name": "Plank Up-Down to Side Plank",
+  "aliases": [],
+  "kind": "strength",
+  "position": "plank",
+  "end_position": "plank",
+  "targets": [
+   "arms",
+   "shoulders",
+   "obliques"
+  ],
+  "unilateral": false,
+  "description": "From high plank, lower to the forearms one at a time and press back up to the hands. Then open into a side plank with the top arm up, and repeat leading with the other arm."
+ },
+ {
+  "id": "high-lunge-to-single-leg-plank",
+  "name": "High Lunge to Single-Leg Plank",
+  "aliases": [
+   "Plank to Crescent Lunge"
+  ],
+  "kind": "strength",
+  "position": "plank",
+  "end_position": "plank",
+  "targets": [
+   "quads",
+   "glutes",
+   "core"
+  ],
+  "unilateral": true,
+  "description": "From high plank, step one foot forward between the hands and rise into a high lunge with the arms up. Put the hands down and step back to plank, lifting the same leg behind you."
+ },
+ {
+  "id": "plank-to-side-plank",
+  "name": "Plank to Side Plank",
+  "aliases": [],
+  "kind": "strength",
+  "position": "plank",
+  "end_position": "plank",
+  "targets": [
+   "obliques",
+   "core",
+   "shoulders"
+  ],
+  "unilateral": false,
+  "description": "From high plank, open into a side plank on one hand, return to plank, then open to the other side and return."
+ },
+ {
+  "id": "plank-to-squat-hop",
+  "name": "Plank to Squat Hop",
+  "aliases": [
+   "Plank to Yogi Squat Jump"
+  ],
+  "kind": "cardio",
+  "position": "plank",
+  "end_position": "plank",
+  "targets": [
+   "quads",
+   "glutes",
+   "full_body"
+  ],
+  "unilateral": false,
+  "description": "From plank, hop or step the feet forward outside the hands into a deep squat. Rise up with the arms or onto the toes, lower back into the squat, then put the hands down and hop back to plank."
+ },
+ {
+  "id": "push-up",
+  "name": "Push-Up",
+  "aliases": [
+   "Tricep Push-Up",
+   "Chaturanga Push-Up"
+  ],
+  "kind": "strength",
+  "position": "plank",
+  "end_position": "plank",
+  "targets": [
+   "chest",
+   "arms",
+   "shoulders",
+   "core"
+  ],
+  "unilateral": false,
+  "description": "From high plank on the toes, bend the elbows to lower the chest toward the mat, then press back up. The elbows can open slightly or bend straight back along the ribs."
+ },
+ {
+  "id": "twisted-forearm-plank",
+  "name": "Twisted Forearm Plank",
+  "aliases": [],
+  "kind": "strength",
+  "position": "plank",
+  "end_position": "plank",
+  "targets": [
+   "obliques",
+   "core"
+  ],
+  "unilateral": true,
+  "description": "In a forearm plank, lift one foot off the floor and twist the hips slightly so you balance on the other leg. Hold."
+ },
+ {
+  "id": "upward-dog-push-up",
+  "name": "Upward Dog Push-Up",
+  "aliases": [
+   "Upward Dog to Low Plank"
+  ],
+  "kind": "strength",
+  "position": "plank",
+  "end_position": "plank",
+  "targets": [
+   "arms",
+   "chest",
+   "spine"
+  ],
+  "unilateral": false,
+  "description": "From Upward-Facing Dog, tuck the toes under and lower into a low plank with the elbows bent. Push back up into Upward-Facing Dog."
+ },
+ {
+  "id": "vinyasa",
+  "name": "Vinyasa",
+  "aliases": [],
+  "kind": "yoga_pose",
+  "position": "plank",
+  "end_position": "downward_dog",
+  "targets": [
+   "full_body",
+   "arms",
+   "spine"
+  ],
+  "unilateral": false,
+  "description": "From plank, lower down through Chaturanga. Breathe in to Upward-Facing Dog, then breathe out and lift the hips back to Downward-Facing Dog."
+ },
+ {
+  "id": "cobra-pose",
+  "name": "Cobra Pose",
+  "aliases": [
+   "Baby Cobra"
+  ],
+  "kind": "stretch",
+  "position": "prone",
+  "end_position": "prone",
+  "targets": [
+   "spine",
+   "chest",
+   "lower_back"
+  ],
+  "unilateral": false,
+  "description": "Lie on the belly with the hands under the shoulders. Press into the hands to lift the chest into a gentle backbend with the elbows bent and the hips down, or lift only a little with almost no weight in the hands."
+ },
+ {
+  "id": "bow-pose",
+  "name": "Bow Pose",
+  "aliases": [],
+  "kind": "yoga_pose",
+  "position": "prone",
+  "end_position": "prone",
+  "targets": [
+   "spine",
+   "quads",
+   "chest",
+   "shoulders"
+  ],
+  "unilateral": false,
+  "description": "Lie on the belly, bend the knees and hold the ankles with the hands. Kick the feet into the hands to lift the chest and thighs off the mat."
+ },
+ {
+  "id": "prone-heel-beats",
+  "name": "Prone Heel Beats",
+  "aliases": [
+   "Heel Beats",
+   "Prone Leg Lift with Heel Touch"
+  ],
+  "kind": "strength",
+  "position": "prone",
+  "end_position": "prone",
+  "targets": [
+   "glutes",
+   "hamstrings",
+   "inner_thighs"
+  ],
+  "unilateral": false,
+  "description": "Lie on the belly and lift the straight legs off the mat. Open the heels slightly and beat them together quickly."
+ },
+ {
+  "id": "pigeon-pose",
+  "name": "Pigeon Pose",
+  "aliases": [],
+  "kind": "stretch",
+  "position": "prone",
+  "end_position": "prone",
+  "targets": [
+   "hips",
+   "glutes"
+  ],
+  "unilateral": true,
+  "description": "From Downward-Facing Dog, bring one knee forward toward the wrist on the same side and lower the hips, with the back leg extended behind. Fold forward over the front leg."
+ },
+ {
+  "id": "prone-arm-pull-back",
+  "name": "Prone Arm Pull-Back",
+  "aliases": [],
+  "kind": "strength",
+  "position": "prone",
+  "end_position": "prone",
+  "targets": [
+   "upper_back",
+   "shoulders"
+  ],
+  "unilateral": false,
+  "description": "Lie on the belly with the chest lifted and the arms reaching forward. Bend the elbows to pull them back and squeeze the shoulder blades, then reach forward again."
+ },
+ {
+  "id": "prone-arm-pulses",
+  "name": "Prone Arm Pulses",
+  "aliases": [],
+  "kind": "strength",
+  "position": "prone",
+  "end_position": "prone",
+  "targets": [
+   "upper_back",
+   "shoulders"
+  ],
+  "unilateral": false,
+  "description": "Lie on the belly and hold the chest lifted with the arms extended off the mat. Pump the arms in small movements."
+ },
+ {
+  "id": "prone-arm-sweep",
+  "name": "Prone Arm Sweep",
+  "aliases": [],
+  "kind": "strength",
+  "position": "prone",
+  "end_position": "prone",
+  "targets": [
+   "upper_back",
+   "shoulders"
+  ],
+  "unilateral": false,
+  "description": "Lie on the belly and hold the chest lifted. Reach both arms forward, then sweep them back in toward the body and forward again, keeping them off the mat."
+ },
+ {
+  "id": "prone-bent-knee-leg-lift",
+  "name": "Prone Bent-Knee Leg Lift",
+  "aliases": [],
+  "kind": "strength",
+  "position": "prone",
+  "end_position": "prone",
+  "targets": [
+   "glutes",
+   "hamstrings"
+  ],
+  "unilateral": true,
+  "description": "Lie on the belly with one knee bent to 90 degrees and the foot flexed. Lift that thigh off the mat using the glute, then lower it."
+ },
+ {
+  "id": "prone-chest-lift",
+  "name": "Prone Chest Lift",
+  "aliases": [],
+  "kind": "strength",
+  "position": "prone",
+  "end_position": "prone",
+  "targets": [
+   "lower_back",
+   "upper_back"
+  ],
+  "unilateral": false,
+  "description": "Lie on the belly with the forehead on the stacked hands. Lift the chest and upper body off the mat, then lower."
+ },
+ {
+  "id": "prone-frog-lift",
+  "name": "Prone Frog Lift",
+  "aliases": [],
+  "kind": "strength",
+  "position": "prone",
+  "end_position": "prone",
+  "targets": [
+   "glutes",
+   "hamstrings"
+  ],
+  "unilateral": false,
+  "description": "Lie on the belly with the knees bent and apart and the heels together. Lift the thighs off the mat and hold or lift and lower."
+ },
+ {
+  "id": "prone-leg-crisscross",
+  "name": "Prone Leg Crisscross",
+  "aliases": [],
+  "kind": "strength",
+  "position": "prone",
+  "end_position": "prone",
+  "targets": [
+   "glutes",
+   "inner_thighs",
+   "hamstrings"
+  ],
+  "unilateral": false,
+  "description": "Lie on the belly with the legs lifted. Cross the legs over each other, switching which leg is on top each time."
+ },
+ {
+  "id": "prone-opposite-arm-and-leg-lift",
+  "name": "Prone Opposite Arm and Leg Lift",
+  "aliases": [],
+  "kind": "strength",
+  "position": "prone",
+  "end_position": "prone",
+  "targets": [
+   "lower_back",
+   "glutes",
+   "shoulders"
+  ],
+  "unilateral": true,
+  "description": "Lie on the belly with the arms reaching forward and the legs long. Lift one arm and the opposite leg and hold, then lower and switch."
+ },
+ {
+  "id": "prone-quad-stretch",
+  "name": "Prone Quad Stretch",
+  "aliases": [],
+  "kind": "stretch",
+  "position": "prone",
+  "end_position": "prone",
+  "targets": [
+   "quads",
+   "hips"
+  ],
+  "unilateral": true,
+  "description": "Lie flat on the belly. Reach back for one ankle and pull the heel toward the glute."
+ },
+ {
+  "id": "prone-single-leg-lift",
+  "name": "Prone Single Leg Lift",
+  "aliases": [],
+  "kind": "strength",
+  "position": "prone",
+  "end_position": "prone",
+  "targets": [
+   "glutes",
+   "hamstrings"
+  ],
+  "unilateral": true,
+  "description": "Lie on the belly with the forehead on the mat and the arms by the sides. Lift one straight leg off the mat and hold."
+ },
+ {
+  "id": "prone-star-jack",
+  "name": "Prone Star Jack",
+  "aliases": [],
+  "kind": "strength",
+  "position": "prone",
+  "end_position": "prone",
+  "targets": [
+   "upper_back",
+   "glutes",
+   "shoulders"
+  ],
+  "unilateral": false,
+  "description": "Lie on the belly with the arms and legs lifted. Sweep the arms and legs out wide into a star shape, then bring them back together."
+ },
+ {
+  "id": "sphinx-pose",
+  "name": "Sphinx Pose",
+  "aliases": [],
+  "kind": "stretch",
+  "position": "prone",
+  "end_position": "prone",
+  "targets": [
+   "lower_back",
+   "spine",
+   "chest"
+  ],
+  "unilateral": false,
+  "description": "Lie on the belly and come up onto the forearms with the elbows under the shoulders. Press into the forearms, lengthen the neck and lift the chest."
+ },
+ {
+  "id": "superman",
+  "name": "Superman",
+  "aliases": [
+   "Superman Hold",
+   "Locust Pose"
+  ],
+  "kind": "strength",
+  "position": "prone",
+  "end_position": "prone",
+  "targets": [
+   "lower_back",
+   "glutes",
+   "upper_back"
+  ],
+  "unilateral": false,
+  "description": "Lie on the belly with the arms reaching forward past the head or back along the body. Lift the arms, chest and legs off the mat as high as you can, and hold."
+ },
+ {
+  "id": "swimming",
+  "name": "Swimming",
+  "aliases": [],
+  "kind": "strength",
+  "position": "prone",
+  "end_position": "prone",
+  "targets": [
+   "lower_back",
+   "glutes",
+   "shoulders"
+  ],
+  "unilateral": false,
+  "description": "Lie on the belly with the arms and legs lifted. Flutter the opposite arms and legs up and down quickly, as if swimming."
+ },
+ {
+  "id": "upward-dog-to-downward-dog",
+  "name": "Upward Dog to Downward Dog",
+  "aliases": [
+   "Upward Dog to Downward Dog Flow"
+  ],
+  "kind": "yoga_pose",
+  "position": "prone",
+  "end_position": "downward_dog",
+  "targets": [
+   "spine",
+   "shoulders",
+   "hamstrings"
+  ],
+  "unilateral": false,
+  "description": "From lying on the belly, press up into Upward-Facing Dog. Exhale, tuck the toes and push back into Downward-Facing Dog."
+ },
+ {
+  "id": "upward-facing-dog",
+  "name": "Upward-Facing Dog",
+  "aliases": [],
+  "kind": "yoga_pose",
+  "position": "prone",
+  "end_position": "prone",
+  "targets": [
+   "spine",
+   "chest",
+   "shoulders"
+  ],
+  "unilateral": false,
+  "description": "Lie on the belly with the hands under the shoulders. Straighten the arms to lift the chest and thighs off the mat, with the tops of the feet down and the chest open."
+ },
+ {
+  "id": "upward-facing-dog-knee-drive",
+  "name": "Upward-Facing Dog Knee Drive",
+  "aliases": [],
+  "kind": "strength",
+  "position": "prone",
+  "end_position": "prone",
+  "targets": [
+   "core",
+   "hips",
+   "arms"
+  ],
+  "unilateral": false,
+  "description": "Hold Upward-Facing Dog with the toes tucked under. Pull one knee in toward the chest, return, and switch knees."
+ },
+ {
+  "id": "boat-pose",
+  "name": "Boat Pose",
+  "aliases": [],
+  "kind": "strength",
+  "position": "seated",
+  "end_position": "seated",
+  "targets": [
+   "core",
+   "hips"
+  ],
+  "unilateral": false,
+  "description": "Sit and lean back to balance on the sit bones with the legs lifted, bent or straight. Reach the arms forward and keep the chest lifted."
+ },
+ {
+  "id": "boat-to-low-boat",
+  "name": "Boat to Low Boat",
+  "aliases": [
+   "Boat Pose Crunch",
+   "Boat Pose Leg Extension",
+   "Boat Pose Tuck",
+   "Boat to Canoe"
+  ],
+  "kind": "strength",
+  "position": "seated",
+  "end_position": "seated",
+  "targets": [
+   "core",
+   "hips"
+  ],
+  "unilateral": false,
+  "description": "From Boat Pose, lean back and extend the legs long into a low hollow shape with the feet off the floor. Then draw the knees and chest back in to Boat Pose."
+ },
+ {
+  "id": "boat-pose-single-leg-lift",
+  "name": "Boat Pose Single-Leg Lift",
+  "aliases": [],
+  "kind": "strength",
+  "position": "seated",
+  "end_position": "seated",
+  "targets": [
+   "core",
+   "hips",
+   "quads"
+  ],
+  "unilateral": true,
+  "description": "Balance on the sit bones holding one bent knee with both hands. Lift the other straight leg up and down."
+ },
+ {
+  "id": "boat-pose-toe-tap",
+  "name": "Boat Pose Toe Tap",
+  "aliases": [],
+  "kind": "strength",
+  "position": "seated",
+  "end_position": "seated",
+  "targets": [
+   "core",
+   "obliques"
+  ],
+  "unilateral": false,
+  "description": "In Boat Pose, lower one foot to tap the toes on the mat and lift it back, then tap the other foot."
+ },
+ {
+  "id": "boat-toe-tap",
+  "name": "Boat Toe Tap",
+  "aliases": [],
+  "kind": "strength",
+  "position": "seated",
+  "end_position": "seated",
+  "targets": [
+   "core",
+   "hips"
+  ],
+  "unilateral": false,
+  "description": "Lean back into Boat Pose with the arms reaching forward. Lower both feet to tap the toes on the floor, then lift them back up."
+ },
+ {
+  "id": "bound-angle-pose",
+  "name": "Bound Angle Pose",
+  "aliases": [
+   "Butterfly Pose"
+  ],
+  "kind": "stretch",
+  "position": "seated",
+  "end_position": "seated",
+  "targets": [
+   "hips",
+   "inner_thighs",
+   "lower_back"
+  ],
+  "unilateral": false,
+  "description": "Sit with the soles of the feet together and the knees open. Lift the chest, then fold forward toward the floor."
+ },
+ {
+  "id": "c-curve-alternating-foot-lift",
+  "name": "C-Curve Alternating Foot Lift",
+  "aliases": [
+   "Seated Alternating Leg Lift",
+   "Seated Knee Lift",
+   "Seated Knee to Elbow"
+  ],
+  "kind": "strength",
+  "position": "seated",
+  "end_position": "seated",
+  "targets": [
+   "core",
+   "hips"
+  ],
+  "unilateral": false,
+  "description": "Sit with the spine slightly rounded back, the arms reaching forward or folded, and the feet on the floor. Lift one foot off the floor, a little or with the knee toward the chest, put it down, then lift the other."
+ },
+ {
+  "id": "can-can",
+  "name": "Can Can",
+  "aliases": [],
+  "kind": "strength",
+  "position": "seated",
+  "end_position": "seated",
+  "targets": [
+   "obliques",
+   "core"
+  ],
+  "unilateral": false,
+  "description": "Lean back onto the elbows with the knees bent toward the chest and the feet lifted. Take both knees to one side, then to the other side."
+ },
+ {
+  "id": "cross-body-shoulder-stretch",
+  "name": "Cross-Body Shoulder Stretch",
+  "aliases": [],
+  "kind": "stretch",
+  "position": "seated",
+  "end_position": "seated",
+  "targets": [
+   "shoulders",
+   "upper_back"
+  ],
+  "unilateral": true,
+  "description": "Bring one straight arm across the chest. Use the other arm to pull it gently toward the body."
+ },
+ {
+  "id": "seated-overhead-reach",
+  "name": "Seated Overhead Reach",
+  "aliases": [
+   "Seated Arm Raise",
+   "Seated Breath with Arm Raises",
+   "Seated Breathing"
+  ],
+  "kind": "breath",
+  "position": "seated",
+  "end_position": "seated",
+  "targets": [
+   "shoulders",
+   "spine"
+  ],
+  "unilateral": false,
+  "description": "Sit tall with the legs crossed. Breathe in and sweep both arms up overhead, then breathe out and bring the hands down to the heart."
+ },
+ {
+  "id": "easy-pose",
+  "name": "Easy Pose",
+  "aliases": [
+   "Seated Breath",
+   "Seated Deep Breath",
+   "Seated Meditation"
+  ],
+  "kind": "breath",
+  "position": "seated",
+  "end_position": "seated",
+  "targets": [
+   "spine",
+   "hips"
+  ],
+  "unilateral": false,
+  "description": "Sit tall with the legs crossed and the hands resting on the knees or together at the heart. Stay still and take slow, deep breaths in and out."
+ },
+ {
+  "id": "fire-log-pose",
+  "name": "Fire Log Pose",
+  "aliases": [],
+  "kind": "stretch",
+  "position": "seated",
+  "end_position": "seated",
+  "targets": [
+   "hips",
+   "glutes"
+  ],
+  "unilateral": true,
+  "description": "Sit with one shin bent in front at 90 degrees. Stack the other shin on top so the ankle rests on the bottom knee, and gently press the top knee down."
+ },
+ {
+  "id": "goal-post-arm-pulse",
+  "name": "Goal Post Arm Pulse",
+  "aliases": [
+   "Bent-Arm Elbow Pulses"
+  ],
+  "kind": "strength",
+  "position": "seated",
+  "end_position": "seated",
+  "targets": [
+   "shoulders",
+   "upper_back"
+  ],
+  "unilateral": false,
+  "description": "Lift the elbows to shoulder height and bend them so the forearms point up, like a goal post. Lift the elbows in small fast pulses."
+ },
+ {
+  "id": "shoulder-external-rotation",
+  "name": "Shoulder External Rotation",
+  "aliases": [
+   "Goal Post Shoulder Rotation"
+  ],
+  "kind": "strength",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+   "shoulders",
+   "upper_back"
+  ],
+  "unilateral": false,
+  "description": "Lift the elbows to shoulder height and bend them to 90 degrees. Rotate at the shoulders to bring the forearms down until the palms face down, then rotate them back up."
+ },
+ {
+  "id": "half-roll-back",
+  "name": "Half Roll-Back",
+  "aliases": [
+   "Half Roll Back",
+   "Half Roll-Back Hold",
+   "Seated C-Curve Hold"
+  ],
+  "kind": "strength",
+  "position": "seated",
+  "end_position": "seated",
+  "targets": [
+   "core"
+  ],
+  "unilateral": false,
+  "description": "Sit with the knees bent and the arms reaching forward. Round the spine and roll back a little or about halfway, and hold there without letting the back touch the floor."
+ },
+ {
+  "id": "half-roll-back-arm-chops",
+  "name": "Half Roll Back Arm Chops",
+  "aliases": [
+   "Seated C-Curve Arm Lift"
+  ],
+  "kind": "strength",
+  "position": "seated",
+  "end_position": "seated",
+  "targets": [
+   "core",
+   "shoulders"
+  ],
+  "unilateral": false,
+  "description": "Roll back a little or about halfway with a rounded spine and hold. Lift the straight arms up and press or chop them back down to shoulder height."
+ },
+ {
+  "id": "leg-shake-out",
+  "name": "Leg Shake Out",
+  "aliases": [],
+  "kind": "mobility",
+  "position": "seated",
+  "end_position": "seated",
+  "targets": [
+   "quads",
+   "hamstrings",
+   "calves"
+  ],
+  "unilateral": false,
+  "description": "Sit with both legs extended forward and shake them loosely."
+ },
+ {
+  "id": "neck-pull",
+  "name": "Neck Pull",
+  "aliases": [],
+  "kind": "strength",
+  "position": "seated",
+  "end_position": "seated",
+  "targets": [
+   "core",
+   "spine",
+   "hamstrings"
+  ],
+  "unilateral": false,
+  "description": "Sit with the legs straight and the hands behind the head. Fold forward, roll up to a straight back, lean back with a flat back, then roll down to the mat and curl back up."
+ },
+ {
+  "id": "neck-rolls",
+  "name": "Neck Rolls",
+  "aliases": [
+   "Neck Roll"
+  ],
+  "kind": "mobility",
+  "position": "seated",
+  "end_position": "seated",
+  "targets": [
+   "neck"
+  ],
+  "unilateral": false,
+  "description": "Sit tall with the hands on the knees. Roll the head slowly in a big circle one way, then the other way."
+ },
+ {
+  "id": "overhead-reach-and-behind-back-clasp",
+  "name": "Overhead Reach and Behind-Back Clasp",
+  "aliases": [],
+  "kind": "stretch",
+  "position": "seated",
+  "end_position": "seated",
+  "targets": [
+   "shoulders",
+   "chest"
+  ],
+  "unilateral": false,
+  "description": "Stretch both arms up overhead, then bring them down behind you, clasp the fingers and open the chest."
+ },
+ {
+  "id": "seal",
+  "name": "Seal",
+  "aliases": [
+   "Pilates Seal"
+  ],
+  "kind": "strength",
+  "position": "seated",
+  "end_position": "seated",
+  "targets": [
+   "core",
+   "spine"
+  ],
+  "unilateral": false,
+  "description": "Sit with the knees open and the soles of the feet together. Thread the arms inside the legs to hold the ankles, roll back onto the shoulders, and roll up to balance on the sit bones."
+ },
+ {
+  "id": "reverse-fly-pulse",
+  "name": "Reverse Fly Pulse",
+  "aliases": [],
+  "kind": "strength",
+  "position": "seated",
+  "end_position": "seated",
+  "targets": [
+   "upper_back",
+   "shoulders"
+  ],
+  "unilateral": false,
+  "description": "Hold the arms straight out to the sides with the palms facing forward. Pulse the arms back in small movements as you squeeze the shoulder blades."
+ },
+ {
+  "id": "rear-arm-pulses",
+  "name": "Rear Arm Pulses",
+  "aliases": [
+   "Rear Arm Hold"
+  ],
+  "kind": "strength",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+   "shoulders",
+   "arms",
+   "upper_back"
+  ],
+  "unilateral": false,
+  "description": "Straighten both arms and reach them back behind the body. Hold them still, or press them back in small fast pulses."
+ },
+ {
+  "id": "lateral-arm-hold",
+  "name": "Lateral Arm Hold",
+  "aliases": [
+   "Lateral Arm Pulses"
+  ],
+  "kind": "strength",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+   "shoulders",
+   "arms"
+  ],
+  "unilateral": false,
+  "description": "Hold both arms straight out to the sides at shoulder height. Keep them still, or move them up and down a little in small fast pulses."
+ },
+ {
+  "id": "reverse-plank",
+  "name": "Reverse Plank",
+  "aliases": [
+   "Upward Plank",
+   "Upward Plank Pose"
+  ],
+  "kind": "strength",
+  "position": "seated",
+  "end_position": "seated",
+  "targets": [
+   "arms",
+   "glutes",
+   "hamstrings",
+   "shoulders"
+  ],
+  "unilateral": false,
+  "description": "Sit with the legs extended and the hands on the mat behind you. Lift the hips so the body forms a straight line facing up, and open the chest."
+ },
+ {
+  "id": "reverse-plank-knee-tuck-and-leg-extension",
+  "name": "Reverse Plank Knee Tuck and Leg Extension",
+  "aliases": [],
+  "kind": "strength",
+  "position": "seated",
+  "end_position": "seated",
+  "targets": [
+   "core",
+   "arms",
+   "glutes"
+  ],
+  "unilateral": true,
+  "description": "In reverse plank, draw one knee to the chest, extend the leg up, and lower it with control."
+ },
+ {
+  "id": "reverse-plank-and-roll-up-sequence",
+  "name": "Reverse Plank and Roll Up Sequence",
+  "aliases": [],
+  "kind": "mobility",
+  "position": "seated",
+  "end_position": "seated",
+  "targets": [
+   "arms",
+   "core",
+   "spine"
+  ],
+  "unilateral": false,
+  "description": "Sit tall with the hands behind you and lift the hips into a reverse plank, then lower. Roll down to the mat one vertebra at a time, roll back up to sitting, and fold forward."
+ },
+ {
+  "id": "reverse-tabletop",
+  "name": "Reverse Tabletop",
+  "aliases": [],
+  "kind": "strength",
+  "position": "seated",
+  "end_position": "seated",
+  "targets": [
+   "glutes",
+   "arms",
+   "shoulders"
+  ],
+  "unilateral": false,
+  "description": "Sit with the knees bent, the feet hip-width apart and the hands on the mat behind you. Press up to lift the hips until the body is flat like a table."
+ },
+ {
+  "id": "reverse-tabletop-tricep-dip",
+  "name": "Reverse Tabletop Tricep Dip",
+  "aliases": [],
+  "kind": "strength",
+  "position": "seated",
+  "end_position": "seated",
+  "targets": [
+   "arms",
+   "shoulders"
+  ],
+  "unilateral": false,
+  "description": "Sit with the feet planted and the hands behind you, and lift the hips into a reverse tabletop. Bend the elbows to lower the body, then straighten them."
+ },
+ {
+  "id": "rolling-like-a-ball",
+  "name": "Rolling Like a Ball",
+  "aliases": [
+   "Rock Up to Balance",
+   "Seated Balance Hold",
+   "Rolling Like a Ball to Boat",
+   "Rolling Boat",
+   "Rolling to Boat"
+  ],
+  "kind": "strength",
+  "position": "seated",
+  "end_position": "seated",
+  "targets": [
+   "core",
+   "spine"
+  ],
+  "unilateral": false,
+  "description": "Sit with the knees bent into the chest and hold the shins. Round the back and roll back onto the shoulders, then roll up again and balance on the sit bones, or in Boat Pose. You can also hold the balance without rolling."
+ },
+ {
+  "id": "rolling-like-a-ball-to-chair",
+  "name": "Rolling Like a Ball to Chair",
+  "aliases": [
+   "Roll Back to Chair Pose"
+  ],
+  "kind": "strength",
+  "position": "seated",
+  "end_position": "seated",
+  "targets": [
+   "core",
+   "quads",
+   "glutes"
+  ],
+  "unilateral": false,
+  "description": "Sit with the knees together and roll back onto the shoulders like a ball. Roll forward with momentum onto the feet and rise into Chair Pose, then sit and roll back again."
+ },
+ {
+  "id": "rolling-like-a-ball-with-leg-extension",
+  "name": "Rolling Like a Ball with Leg Extension",
+  "aliases": [],
+  "kind": "strength",
+  "position": "seated",
+  "end_position": "seated",
+  "targets": [
+   "core",
+   "spine"
+  ],
+  "unilateral": false,
+  "description": "Roll back like a ball and roll up to balance. Place the hands on the mat behind you or reach forward, extend the legs long into a low boat, draw them back in, and roll again."
+ },
+ {
+  "id": "roll-to-stand",
+  "name": "Roll to Stand",
+  "aliases": [],
+  "kind": "mobility",
+  "position": "seated",
+  "end_position": "standing",
+  "targets": [
+   "core",
+   "quads"
+  ],
+  "unilateral": false,
+  "description": "Roll back like a ball, then use the momentum to roll forward onto the feet and stand up into a forward fold."
+ },
+ {
+  "id": "roll-down",
+  "name": "Roll Down",
+  "aliases": [],
+  "kind": "strength",
+  "position": "seated",
+  "end_position": "supine",
+  "targets": [
+   "core",
+   "spine"
+  ],
+  "unilateral": false,
+  "description": "Sit with the knees bent and the arms reaching forward. On an exhale, roll the spine down to the mat slowly and with control."
+ },
+ {
+  "id": "roll-up",
+  "name": "Roll Up",
+  "aliases": [
+   "Roll-Up",
+   "Folded Roll-Up",
+   "Straight-Back Lean Back to Roll Down",
+   "Stepped Roll Down and Roll Up"
+  ],
+  "kind": "strength",
+  "position": "supine",
+  "end_position": "supine",
+  "targets": [
+   "core",
+   "spine",
+   "hamstrings"
+  ],
+  "unilateral": false,
+  "description": "Lie on the back with both legs on the mat and the arms reaching overhead. Sweep the arms forward and curl up one vertebra at a time to sitting, then roll back down with control, smoothly or in small steps."
+ },
+ {
+  "id": "single-leg-roll-up",
+  "name": "Single-Leg Roll-Up",
+  "aliases": [],
+  "kind": "strength",
+  "position": "supine",
+  "end_position": "supine",
+  "targets": [
+   "core",
+   "spine",
+   "hamstrings"
+  ],
+  "unilateral": true,
+  "description": "Lie on the back with one leg extended straight up toward the ceiling and the other leg on the mat or bent. Reach the arms overhead, then sweep them forward to roll up one vertebra at a time, and roll back down with control."
+ },
+ {
+  "id": "russian-twist",
+  "name": "Russian Twist",
+  "aliases": [
+   "Half Roll-Back Twist",
+   "Seated Oblique Twist"
+  ],
+  "kind": "strength",
+  "position": "seated",
+  "end_position": "seated",
+  "targets": [
+   "obliques",
+   "core"
+  ],
+  "unilateral": false,
+  "description": "Sit and lean back with the knees bent and the hands together in front of the chest. Twist the upper body to one side and then to the other."
+ },
+ {
+  "id": "seated-bicycle",
+  "name": "Seated Bicycle",
+  "aliases": [
+   "Boat Pose Heel Slide"
+  ],
+  "kind": "strength",
+  "position": "seated",
+  "end_position": "seated",
+  "targets": [
+   "core",
+   "hips",
+   "quads"
+  ],
+  "unilateral": false,
+  "description": "Balance on the sit bones with the feet lifted. Extend one leg straight while the other knee draws in, then switch legs."
+ },
+ {
+  "id": "seated-cat-cow",
+  "name": "Seated Cat-Cow",
+  "aliases": [
+   "Seated Butterfly Cat-Cow"
+  ],
+  "kind": "mobility",
+  "position": "seated",
+  "end_position": "seated",
+  "targets": [
+   "spine",
+   "upper_back"
+  ],
+  "unilateral": false,
+  "description": "Sit with the knees bent and the hands on the knees or behind them. Breathe in to open the chest and look up, then breathe out to round the back and tuck the chin."
+ },
+ {
+  "id": "seated-forward-fold",
+  "name": "Seated Forward Fold",
+  "aliases": [],
+  "kind": "stretch",
+  "position": "seated",
+  "end_position": "seated",
+  "targets": [
+   "hamstrings",
+   "lower_back",
+   "calves"
+  ],
+  "unilateral": false,
+  "description": "Sit with the legs extended. Fold the body forward over the legs and reach toward the toes."
+ },
+ {
+  "id": "seated-free-movement",
+  "name": "Seated Free Movement",
+  "aliases": [],
+  "kind": "mobility",
+  "position": "seated",
+  "end_position": "seated",
+  "targets": [
+   "full_body"
+  ],
+  "unilateral": false,
+  "description": "Sit at the center of the mat and move or stretch in whatever way feels good."
+ },
+ {
+  "id": "seated-row-and-reach",
+  "name": "Seated Row and Reach",
+  "aliases": [
+   "Forward Reach and Row"
+  ],
+  "kind": "strength",
+  "position": "seated",
+  "end_position": "seated",
+  "targets": [
+   "upper_back",
+   "shoulders"
+  ],
+  "unilateral": false,
+  "description": "Lean the upper body slightly forward with the arms reaching forward. Bend the elbows and pull them back as you squeeze the shoulder blades, then reach forward again."
+ },
+ {
+  "id": "seated-side-bend",
+  "name": "Seated Side Bend",
+  "aliases": [
+   "Seated Side Stretch"
+  ],
+  "kind": "stretch",
+  "position": "seated",
+  "end_position": "seated",
+  "targets": [
+   "obliques",
+   "spine"
+  ],
+  "unilateral": true,
+  "description": "Sit cross-legged and reach both arms up. Place one hand on the mat and lean the upper body to that side, reaching the other arm over the head."
+ },
+ {
+  "id": "seated-spinal-twist",
+  "name": "Seated Spinal Twist",
+  "aliases": [],
+  "kind": "stretch",
+  "position": "seated",
+  "end_position": "seated",
+  "targets": [
+   "spine",
+   "obliques",
+   "glutes"
+  ],
+  "unilateral": true,
+  "description": "Sit with one knee lifted and that foot planted on the floor. Hug the knee with the opposite arm, place the other hand behind you, and twist to look over the shoulder."
+ },
+ {
+  "id": "seated-twist",
+  "name": "Seated Twist",
+  "aliases": [],
+  "kind": "strength",
+  "position": "seated",
+  "end_position": "seated",
+  "targets": [
+   "obliques",
+   "core",
+   "spine"
+  ],
+  "unilateral": true,
+  "description": "Sit tall with the palms pressed together in front of the chest. Twist the upper body to one side, then return to center."
+ },
+ {
+  "id": "shoulder-circles",
+  "name": "Shoulder Circles",
+  "aliases": [],
+  "kind": "mobility",
+  "position": "seated",
+  "end_position": "seated",
+  "targets": [
+   "shoulders"
+  ],
+  "unilateral": false,
+  "description": "Sit tall and place each hand on the shoulder on the same side. Draw circles with the elbows."
+ },
+ {
+  "id": "shoulder-rolls",
+  "name": "Shoulder Rolls",
+  "aliases": [],
+  "kind": "mobility",
+  "position": "seated",
+  "end_position": "seated",
+  "targets": [
+   "shoulders",
+   "neck"
+  ],
+  "unilateral": false,
+  "description": "Sit tall and roll the shoulders backward and forward, together or one at a time."
+ },
+ {
+  "id": "clamshell",
+  "name": "Clamshell",
+  "aliases": [],
+  "kind": "strength",
+  "position": "side_lying",
+  "end_position": "side_lying",
+  "targets": [
+   "glutes",
+   "outer_thighs",
+   "hips"
+  ],
+  "unilateral": true,
+  "description": "Lie on the side with the knees bent and the feet together. Open the top knee while the feet stay touching, then close it, or hold it open."
+ },
+ {
+  "id": "clamshell-kick",
+  "name": "Clamshell Kick",
+  "aliases": [],
+  "kind": "strength",
+  "position": "side_lying",
+  "end_position": "side_lying",
+  "targets": [
+   "glutes",
+   "outer_thighs"
+  ],
+  "unilateral": true,
+  "description": "Lie on the side in the clamshell position. Open the top knee, straighten the top leg out, bend it back to touch the feet together and close the knees."
+ },
+ {
+  "id": "knee-to-toe-tap",
+  "name": "Knee-to-Toe Tap",
+  "aliases": [],
+  "kind": "strength",
+  "position": "side_lying",
+  "end_position": "side_lying",
+  "targets": [
+   "outer_thighs",
+   "glutes"
+  ],
+  "unilateral": true,
+  "description": "Lie on the side with the legs bent. Lift the top leg and tap its foot on the bottom knee, then arc it over and tap the bottom toes."
+ },
+ {
+  "id": "oblique-v-up",
+  "name": "Oblique V-Up",
+  "aliases": [],
+  "kind": "strength",
+  "position": "side_lying",
+  "end_position": "side_lying",
+  "targets": [
+   "obliques",
+   "core"
+  ],
+  "unilateral": true,
+  "description": "Sit on one hip, leaning on the bottom elbow, with the legs extended. Reach the top arm up, then lift the legs and crunch to touch the top elbow toward the knees."
+ },
+ {
+  "id": "side-lying-air-walk",
+  "name": "Side-Lying Air Walk",
+  "aliases": [
+   "Side-Lying Running Legs"
+  ],
+  "kind": "strength",
+  "position": "side_lying",
+  "end_position": "side_lying",
+  "targets": [
+   "obliques",
+   "outer_thighs",
+   "inner_thighs"
+  ],
+  "unilateral": true,
+  "description": "Lie on the side with both legs lifted off the mat. Swing the legs forward and back in opposite directions, as if walking or running."
+ },
+ {
+  "id": "side-lying-clam-crunch",
+  "name": "Side-Lying Clam Crunch",
+  "aliases": [],
+  "kind": "strength",
+  "position": "side_lying",
+  "end_position": "side_lying",
+  "targets": [
+   "obliques",
+   "glutes"
+  ],
+  "unilateral": true,
+  "description": "Lie on the side with the knees bent, the feet lifted and the top hand behind the head. Crunch the top elbow toward the top knee, then open them away from each other."
+ },
+ {
+  "id": "side-lying-double-leg-lift",
+  "name": "Side-Lying Double Leg Lift",
+  "aliases": [],
+  "kind": "strength",
+  "position": "side_lying",
+  "end_position": "side_lying",
+  "targets": [
+   "obliques",
+   "inner_thighs",
+   "outer_thighs"
+  ],
+  "unilateral": true,
+  "description": "Lie on the side with the legs straight and together. Lift both legs as high as you can, then lower them."
+ },
+ {
+  "id": "side-lying-front-toe-tap",
+  "name": "Side-Lying Front Toe Tap",
+  "aliases": [
+   "Side-Lying Leg Tap"
+  ],
+  "kind": "strength",
+  "position": "side_lying",
+  "end_position": "side_lying",
+  "targets": [
+   "outer_thighs",
+   "glutes",
+   "hips"
+  ],
+  "unilateral": true,
+  "description": "Lie on the side with the bottom knee bent and the straight top leg in front of the body. Tap the top toes to the floor, then lift the leg back up."
+ },
+ {
+  "id": "side-lying-hot-potato",
+  "name": "Side-Lying Hot Potato",
+  "aliases": [],
+  "kind": "strength",
+  "position": "side_lying",
+  "end_position": "side_lying",
+  "targets": [
+   "outer_thighs",
+   "glutes"
+  ],
+  "unilateral": true,
+  "description": "Lie on the side with the top leg lifted and the toes pointed. Tap the toes lightly on the floor in front, lift, then tap behind."
+ },
+ {
+  "id": "side-lying-inner-thigh-arc",
+  "name": "Side-Lying Inner Thigh Arc",
+  "aliases": [],
+  "kind": "strength",
+  "position": "side_lying",
+  "end_position": "side_lying",
+  "targets": [
+   "inner_thighs"
+  ],
+  "unilateral": true,
+  "description": "Lie on the side with the top leg bent in front and the bottom leg lifted. Dip the bottom foot down and up toward the front, then down and up toward the back, like drawing a smile."
+ },
+ {
+  "id": "side-lying-inner-thigh-lift",
+  "name": "Side-Lying Inner Thigh Lift",
+  "aliases": [],
+  "kind": "strength",
+  "position": "side_lying",
+  "end_position": "side_lying",
+  "targets": [
+   "inner_thighs"
+  ],
+  "unilateral": true,
+  "description": "Lie on the side with the top leg bent in front or behind. Lift the straight bottom leg off the mat and lower it, pulse it, or hold it."
+ },
+ {
+  "id": "side-lying-leg-lift",
+  "name": "Side-Lying Leg Lift",
+  "aliases": [
+   "Side-Lying Leg Kick"
+  ],
+  "kind": "strength",
+  "position": "side_lying",
+  "end_position": "side_lying",
+  "targets": [
+   "outer_thighs",
+   "glutes"
+  ],
+  "unilateral": true,
+  "description": "Lie on the side with the legs straight. Lift the top leg up as high as you can, then lower it with control."
+ },
+ {
+  "id": "side-lying-scissor-snip",
+  "name": "Side-Lying Scissor Snip",
+  "aliases": [
+   "Side-Lying Kick and Tap"
+  ],
+  "kind": "strength",
+  "position": "side_lying",
+  "end_position": "side_lying",
+  "targets": [
+   "inner_thighs",
+   "outer_thighs"
+  ],
+  "unilateral": true,
+  "description": "Lie on the side and lift the top leg. Keep it up while you lift the bottom leg to tap the feet together, then lower the bottom leg."
+ },
+ {
+  "id": "side-lying-tricep-push-up",
+  "name": "Side-Lying Tricep Push-Up",
+  "aliases": [],
+  "kind": "strength",
+  "position": "side_lying",
+  "end_position": "side_lying",
+  "targets": [
+   "arms",
+   "chest"
+  ],
+  "unilateral": true,
+  "description": "Lie on one side and wrap the bottom arm around the body. Place the top hand on the floor in front of the chest and press into it to lift the upper body, then lower."
+ },
+ {
+  "id": "forearm-side-plank-crunch",
+  "name": "Forearm Side Plank Crunch",
+  "aliases": [],
+  "kind": "strength",
+  "position": "side_plank",
+  "end_position": "side_plank",
+  "targets": [
+   "obliques",
+   "core"
+  ],
+  "unilateral": true,
+  "description": "Come into a side plank on one forearm, with the feet stacked or the bottom knee down. Place the top hand behind the head and crunch the top elbow toward the top knee, then open back out."
+ },
+ {
+  "id": "kneeling-side-leg-arc-tap",
+  "name": "Kneeling Side Leg Arc Tap",
+  "aliases": [],
+  "kind": "strength",
+  "position": "side_plank",
+  "end_position": "side_plank",
+  "targets": [
+   "outer_thighs",
+   "glutes"
+  ],
+  "unilateral": true,
+  "description": "In a kneeling side plank with the top leg lifted, carry the leg forward in an arc to tap the foot down in front, then lift it over and tap behind."
+ },
+ {
+  "id": "kneeling-side-plank",
+  "name": "Kneeling Side Plank",
+  "aliases": [],
+  "kind": "strength",
+  "position": "side_plank",
+  "end_position": "side_plank",
+  "targets": [
+   "obliques",
+   "core",
+   "shoulders"
+  ],
+  "unilateral": true,
+  "description": "Balance on one hand and the bottom knee with the hips lifted. Reach the top arm up, and lift the top leg if you like."
+ },
+ {
+  "id": "kneeling-side-plank-crunch",
+  "name": "Kneeling Side Plank Crunch",
+  "aliases": [
+   "Kneeling Side Plank Elbow to Knee Crunch"
+  ],
+  "kind": "strength",
+  "position": "side_plank",
+  "end_position": "side_plank",
+  "targets": [
+   "obliques",
+   "core"
+  ],
+  "unilateral": true,
+  "description": "In a kneeling side plank with the top leg lifted and the top arm overhead or behind the head, bend the top knee and crunch it toward the top elbow. Extend the arm and leg again."
+ },
+ {
+  "id": "kneeling-side-plank-hip-dip-and-leg-lift",
+  "name": "Kneeling Side Plank Hip Dip and Leg Lift",
+  "aliases": [],
+  "kind": "strength",
+  "position": "side_plank",
+  "end_position": "side_plank",
+  "targets": [
+   "obliques",
+   "outer_thighs"
+  ],
+  "unilateral": true,
+  "description": "In a side plank on the bottom knee and hand with the top leg extended, dip the hip toward the mat and lift it back up. Then lift the top leg."
+ },
+ {
+  "id": "kneeling-side-plank-knee-tuck",
+  "name": "Kneeling Side Plank Knee Tuck",
+  "aliases": [],
+  "kind": "strength",
+  "position": "side_plank",
+  "end_position": "side_plank",
+  "targets": [
+   "obliques",
+   "core",
+   "hips"
+  ],
+  "unilateral": true,
+  "description": "In a kneeling side plank with the top leg lifted at hip height, bend the knee in toward the belly, then press the leg back out straight."
+ },
+ {
+  "id": "kneeling-side-plank-leg-circles",
+  "name": "Kneeling Side Plank Leg Circles",
+  "aliases": [],
+  "kind": "strength",
+  "position": "side_plank",
+  "end_position": "side_plank",
+  "targets": [
+   "outer_thighs",
+   "glutes"
+  ],
+  "unilateral": true,
+  "description": "In a kneeling side plank, lift the top leg and draw circles with it."
+ },
+ {
+  "id": "kneeling-side-plank-leg-swing",
+  "name": "Kneeling Side Plank Leg Swing",
+  "aliases": [
+   "Side Plank Leg Swing"
+  ],
+  "kind": "strength",
+  "position": "side_plank",
+  "end_position": "side_plank",
+  "targets": [
+   "outer_thighs",
+   "glutes"
+  ],
+  "unilateral": true,
+  "description": "In a kneeling side plank with the top leg straight and lifted, swing the top leg forward and back, in small pulses or in a big swing that touches the toes to the top hand in front."
+ },
+ {
+  "id": "side-forearm-plank",
+  "name": "Side Forearm Plank",
+  "aliases": [],
+  "kind": "strength",
+  "position": "side_plank",
+  "end_position": "side_plank",
+  "targets": [
+   "obliques",
+   "core",
+   "shoulders"
+  ],
+  "unilateral": true,
+  "description": "Lie on one side propped on the forearm with the feet stacked. Lift the hips into a straight line and hold."
+ },
+ {
+  "id": "side-plank-hip-lift",
+  "name": "Side Plank Hip Lift",
+  "aliases": [
+   "Side Forearm Plank Hip Dip"
+  ],
+  "kind": "strength",
+  "position": "side_plank",
+  "end_position": "side_plank",
+  "targets": [
+   "obliques",
+   "core"
+  ],
+  "unilateral": true,
+  "description": "Come into a side plank on one forearm with the feet stacked or the bottom knee down. Lower the hips toward the mat and lift them back up, or pulse them up."
+ },
+ {
+  "id": "side-plank",
+  "name": "Side Plank",
+  "aliases": [],
+  "kind": "strength",
+  "position": "side_plank",
+  "end_position": "side_plank",
+  "targets": [
+   "obliques",
+   "core",
+   "shoulders"
+  ],
+  "unilateral": true,
+  "description": "Balance on one straight arm and the side of the bottom foot with the body in a straight line. Keep the hips lifted and reach the top arm up or place it on the hip."
+ },
+ {
+  "id": "side-plank-arm-circles",
+  "name": "Side Plank Arm Circles",
+  "aliases": [],
+  "kind": "strength",
+  "position": "side_plank",
+  "end_position": "side_plank",
+  "targets": [
+   "obliques",
+   "shoulders"
+  ],
+  "unilateral": true,
+  "description": "In a side plank on one hand with the top arm up, sweep the top arm forward, down in front of the body and around in a big circle."
+ },
+ {
+  "id": "side-plank-bottom-knee-tap",
+  "name": "Side Plank Bottom Knee Tap",
+  "aliases": [],
+  "kind": "strength",
+  "position": "side_plank",
+  "end_position": "side_plank",
+  "targets": [
+   "obliques",
+   "core"
+  ],
+  "unilateral": true,
+  "description": "Plant the top foot in front of you and extend the bottom leg into a side plank. Bend the bottom knee forward and touch it with the top hand, then extend back out."
+ },
+ {
+  "id": "side-plank-clamshell",
+  "name": "Side Plank Clamshell",
+  "aliases": [],
+  "kind": "strength",
+  "position": "side_plank",
+  "end_position": "side_plank",
+  "targets": [
+   "glutes",
+   "outer_thighs",
+   "obliques"
+  ],
+  "unilateral": true,
+  "description": "In a kneeling side plank on the forearm with both knees bent, open the top knee and reach the top arm to the sky. Hold, or close and open the knee."
+ },
+ {
+  "id": "side-plank-crunch",
+  "name": "Side Plank Crunch",
+  "aliases": [],
+  "kind": "strength",
+  "position": "side_plank",
+  "end_position": "side_plank",
+  "targets": [
+   "obliques",
+   "core"
+  ],
+  "unilateral": true,
+  "description": "Hold a side plank with the top arm up. Reach the top arm forward and bend the top knee toward the elbow, then open back out."
+ },
+ {
+  "id": "side-plank-hip-dip",
+  "name": "Side Plank Hip Dip",
+  "aliases": [],
+  "kind": "strength",
+  "position": "side_plank",
+  "end_position": "side_plank",
+  "targets": [
+   "obliques",
+   "core",
+   "shoulders"
+  ],
+  "unilateral": true,
+  "description": "In a straight-arm side plank, lower the hips toward the floor and lift them back up, in full dips or small fast pulses."
+ },
+ {
+  "id": "side-plank-knee-tuck",
+  "name": "Side Plank Knee Tuck",
+  "aliases": [],
+  "kind": "strength",
+  "position": "side_plank",
+  "end_position": "side_plank",
+  "targets": [
+   "obliques",
+   "core"
+  ],
+  "unilateral": true,
+  "description": "In a side plank on one hand, draw the top knee in toward the chest, then extend the leg back out and lower it."
+ },
+ {
+  "id": "side-plank-star",
+  "name": "Side Plank Star",
+  "aliases": [],
+  "kind": "strength",
+  "position": "side_plank",
+  "end_position": "side_plank",
+  "targets": [
+   "obliques",
+   "outer_thighs",
+   "shoulders"
+  ],
+  "unilateral": true,
+  "description": "In a side plank on the forearm and bottom knee, lift the top leg and reach the top arm to the sky. Hold."
+ },
+ {
+  "id": "side-plank-star-with-hand-tap",
+  "name": "Side Plank Star with Hand Tap",
+  "aliases": [],
+  "kind": "strength",
+  "position": "side_plank",
+  "end_position": "side_plank",
+  "targets": [
+   "obliques",
+   "outer_thighs",
+   "shoulders"
+  ],
+  "unilateral": true,
+  "description": "From plank, open into a side plank with the feet stacked. Tap the top hand to the mat, open back up, then lift the top leg into a star shape and lower it."
+ },
+ {
+  "id": "side-plank-thread-the-needle",
+  "name": "Side Plank Thread the Needle",
+  "aliases": [
+   "Side Plank Rotation",
+   "Side Plank Knuckle Tap"
+  ],
+  "kind": "strength",
+  "position": "side_plank",
+  "end_position": "side_plank",
+  "targets": [
+   "obliques",
+   "core",
+   "shoulders"
+  ],
+  "unilateral": true,
+  "description": "From a side plank with the top arm up, rotate the chest toward the floor and reach the top arm under the body, tap the knuckles on the mat in front, or aim the elbow down with the hand behind the head. Open back up to the sky."
+ },
+ {
+  "id": "wild-thing",
+  "name": "Wild Thing",
+  "aliases": [],
+  "kind": "yoga_pose",
+  "position": "side_plank",
+  "end_position": "side_plank",
+  "targets": [
+   "chest",
+   "shoulders",
+   "hips"
+  ],
+  "unilateral": true,
+  "description": "From Three-Legged Dog with the hip open, flip over onto one hand and plant the lifted foot behind you. Lift the hips and open the chest to the sky."
+ },
+ {
+  "id": "arm-circles-backward",
+  "name": "Arm Circles Backward",
+  "aliases": [],
+  "kind": "strength",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+   "shoulders",
+   "arms"
+  ],
+  "unilateral": false,
+  "description": "Hold both arms straight out to the sides at shoulder height. Draw small fast circles in the backward direction."
+ },
+ {
+  "id": "arm-circles-forward",
+  "name": "Arm Circles Forward",
+  "aliases": [],
+  "kind": "strength",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+   "shoulders",
+   "arms"
+  ],
+  "unilateral": false,
+  "description": "Hold both arms straight out to the sides at shoulder height. Draw small fast circles in the forward direction."
+ },
+ {
+  "id": "bent-arm-elbow-squeeze",
+  "name": "Bent-Arm Elbow Squeeze",
+  "aliases": [],
+  "kind": "strength",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+   "shoulders",
+   "chest",
+   "upper_back"
+  ],
+  "unilateral": false,
+  "description": "Lift the elbows to shoulder height and bend them to 90 degrees with the forearms pointing up. Bring the elbows together in front of the face, then open them wide to the sides."
+ },
+ {
+  "id": "bent-arm-elbow-squeeze-lift",
+  "name": "Bent-Arm Elbow Squeeze Lift",
+  "aliases": [],
+  "kind": "strength",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+   "shoulders",
+   "upper_back"
+  ],
+  "unilateral": false,
+  "description": "Bend the elbows and bring them together in front of the face with the forearms pointing up. Lift the elbows in small fast pulses."
+ },
+ {
+  "id": "boxer-squat-tap",
+  "name": "Boxer Squat Tap",
+  "aliases": [],
+  "kind": "cardio",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+   "quads",
+   "glutes"
+  ],
+  "unilateral": false,
+  "description": "Stand with the fingers interlaced behind the back. Bend the knees and drop low as if ducking under a rope, then come up and tap one foot out."
+ },
+ {
+  "id": "cactus-arm-squeeze",
+  "name": "Cactus Arm Squeeze",
+  "aliases": [],
+  "kind": "mobility",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+   "upper_back",
+   "shoulders"
+  ],
+  "unilateral": false,
+  "description": "Stand and inhale to reach both arms up. Exhale, bend the elbows down into a cactus shape and squeeze the shoulder blades together, bending the knees if you like."
+ },
+ {
+  "id": "calf-raise",
+  "name": "Calf Raise",
+  "aliases": [],
+  "kind": "strength",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+   "calves",
+   "ankles"
+  ],
+  "unilateral": false,
+  "description": "Stand tall with the arms at the sides or reaching up. Rise onto the balls of the feet, then lower the heels."
+ },
+ {
+  "id": "chair-pose",
+  "name": "Chair Pose",
+  "aliases": [
+   "Chair Squat",
+   "Chair Pose Squat"
+  ],
+  "kind": "yoga_pose",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+   "quads",
+   "glutes",
+   "core"
+  ],
+  "unilateral": false,
+  "description": "Stand with the feet together, bend the knees and sit the hips back as if into a chair. Reach the arms up or bring the hands to the heart and hold, or straighten and bend the knees in reps."
+ },
+ {
+  "id": "chair-pose-heel-raise",
+  "name": "Chair Pose Heel Raise",
+  "aliases": [],
+  "kind": "strength",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+   "quads",
+   "calves",
+   "upper_back"
+  ],
+  "unilateral": false,
+  "description": "Sit into Chair Pose with the arms up. Bend the elbows into cactus arms while lifting the heels, then return to the arms up and the heels down."
+ },
+ {
+  "id": "chair-pose-to-plank-hop",
+  "name": "Chair Pose to Plank Hop",
+  "aliases": [],
+  "kind": "cardio",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+   "full_body",
+   "quads",
+   "core"
+  ],
+  "unilateral": false,
+  "description": "Sit low into Chair Pose. Place the hands down and hop the feet back to plank, do a push-up if you like, then hop the feet forward and rise back into Chair Pose."
+ },
+ {
+  "id": "chair-to-plank-jack",
+  "name": "Chair to Plank Jack",
+  "aliases": [],
+  "kind": "cardio",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+   "full_body",
+   "quads",
+   "core"
+  ],
+  "unilateral": false,
+  "description": "Sit into Chair Pose. Put the hands down, hop back to plank, jump the feet out and in, then hop forward into Chair Pose again."
+ },
+ {
+  "id": "chair-to-warrior-i",
+  "name": "Chair to Warrior I",
+  "aliases": [],
+  "kind": "strength",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+   "quads",
+   "glutes",
+   "hips"
+  ],
+  "unilateral": true,
+  "description": "From Chair Pose with the hands at the heart, step one foot back into Warrior I. Step it forward to Chair Pose again and repeat."
+ },
+ {
+  "id": "chair-to-warrior-iii",
+  "name": "Chair to Warrior III",
+  "aliases": [],
+  "kind": "balance",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+   "glutes",
+   "hamstrings",
+   "core"
+  ],
+  "unilateral": true,
+  "description": "From Chair Pose, draw one knee toward the chest, then extend that leg back and reach the arms forward into Warrior III. Bring the knee back in and land both feet in Chair Pose."
+ },
+ {
+  "id": "clapping-lunge",
+  "name": "Clapping Lunge",
+  "aliases": [],
+  "kind": "strength",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+   "quads",
+   "glutes"
+  ],
+  "unilateral": true,
+  "description": "Stand in a split stance. Straighten both legs and clap the hands overhead, then bend both knees into a deep lunge and clap the hands under the front thigh."
+ },
+ {
+  "id": "high-lunge",
+  "name": "High Lunge",
+  "aliases": [
+   "Crescent Lunge",
+   "Split Squat",
+   "Lunge Squat",
+   "Crescent Lunge Squat",
+   "High Lunge Dip"
+  ],
+  "kind": "yoga_pose",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+   "quads",
+   "hips",
+   "glutes"
+  ],
+  "unilateral": true,
+  "description": "Step one foot forward and bend the front knee over the ankle, with the back leg straight and the back heel lifted. Reach both arms up and lift the chest. Hold, or bend and straighten both knees to lower the back knee toward the mat in reps."
+ },
+ {
+  "id": "crescent-lunge-knee-drive",
+  "name": "Crescent Lunge Knee Drive",
+  "aliases": [],
+  "kind": "strength",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+   "quads",
+   "glutes",
+   "core"
+  ],
+  "unilateral": true,
+  "description": "From a high lunge with the arms up, shift forward onto the front foot and drive the back knee up toward the chest as the arms come down. Step back into the lunge."
+ },
+ {
+  "id": "extended-side-angle",
+  "name": "Extended Side Angle",
+  "aliases": [],
+  "kind": "yoga_pose",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+   "quads",
+   "obliques",
+   "hips"
+  ],
+  "unilateral": true,
+  "description": "From Warrior II, rest the front forearm on the front thigh or the hand on the mat. Reach the top arm forward over the ear to make a long line from the back foot to the fingers."
+ },
+ {
+  "id": "extended-side-angle-to-peaceful-warrior",
+  "name": "Extended Side Angle to Peaceful Warrior",
+  "aliases": [],
+  "kind": "strength",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+   "quads",
+   "obliques"
+  ],
+  "unilateral": true,
+  "description": "Keep the front knee bent. Move between Extended Side Angle as you breathe in and Peaceful Warrior as you breathe out."
+ },
+ {
+  "id": "football-run-with-jump-turn",
+  "name": "Football Run with Jump Turn",
+  "aliases": [],
+  "kind": "cardio",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+   "quads",
+   "calves",
+   "full_body"
+  ],
+  "unilateral": false,
+  "description": "Stand with the knees bent and the hips low. Run fast on the spot with quick small steps, then jump and turn a quarter turn, and keep going."
+ },
+ {
+  "id": "forearm-rotation",
+  "name": "Forearm Rotation",
+  "aliases": [
+   "Fist Rotations"
+  ],
+  "kind": "strength",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+   "arms",
+   "wrists",
+   "shoulders"
+  ],
+  "unilateral": false,
+  "description": "Hold both arms straight out to the sides at shoulder height, with open hands or fists. Turn the palms up and then down by rotating the forearms, without moving the arms."
+ },
+ {
+  "id": "forward-fold-to-chair",
+  "name": "Forward Fold to Chair",
+  "aliases": [
+   "Forward Fold to Chair Pose"
+  ],
+  "kind": "yoga_pose",
+  "position": "downward_dog",
+  "end_position": "standing",
+  "targets": [
+   "quads",
+   "hamstrings",
+   "spine"
+  ],
+  "unilateral": false,
+  "description": "Hop the feet to the front of the mat, lift halfway and fold. Bend the knees and reach both arms up into Chair Pose."
+ },
+ {
+  "id": "forward-fold-to-standing-flow",
+  "name": "Forward Fold to Standing Flow",
+  "aliases": [
+   "Forward Fold to Lunge"
+  ],
+  "kind": "mobility",
+  "position": "downward_dog",
+  "end_position": "standing",
+  "targets": [
+   "hamstrings",
+   "spine",
+   "shoulders"
+  ],
+  "unilateral": false,
+  "description": "Hop or step the feet to the hands, lift halfway and fold. Roll up to standing and reach the arms up, then dive back down into the fold."
+ },
+ {
+  "id": "forward-fold-to-plank",
+  "name": "Forward Fold to Plank",
+  "aliases": [],
+  "kind": "yoga_pose",
+  "position": "plank",
+  "end_position": "plank",
+  "targets": [
+   "hamstrings",
+   "core"
+  ],
+  "unilateral": false,
+  "description": "Step the feet forward into a forward fold. Stand up reaching both arms up, dive back down, then step back to plank."
+ },
+ {
+  "id": "half-sun-salutation",
+  "name": "Half Sun Salutation",
+  "aliases": [],
+  "kind": "yoga_pose",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+   "hamstrings",
+   "spine",
+   "shoulders"
+  ],
+  "unilateral": false,
+  "description": "Stand tall and reach both arms up overhead. Fold forward, then lift halfway with a long, flat spine, and fold again or continue from there."
+ },
+ {
+  "id": "hop-forward-to-mountain-pose",
+  "name": "Hop Forward to Mountain Pose",
+  "aliases": [
+   "Forward Fold to Standing"
+  ],
+  "kind": "yoga_pose",
+  "position": "downward_dog",
+  "end_position": "standing",
+  "targets": [
+   "hamstrings",
+   "spine",
+   "shoulders"
+  ],
+  "unilateral": false,
+  "description": "From Downward-Facing Dog, bend the knees and hop the feet to the front of the mat. Lift halfway, fold, then rise to standing with the arms overhead and bring the hands down."
+ },
+ {
+  "id": "front-overhead-and-side-arm-raises",
+  "name": "Front, Overhead and Side Arm Raises",
+  "aliases": [],
+  "kind": "strength",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+   "shoulders",
+   "arms"
+  ],
+  "unilateral": false,
+  "description": "With straight arms, move through three positions: out to the sides, forward, and straight up. This can be done standing or in a lunge."
+ },
+ {
+  "id": "garland-pose",
+  "name": "Garland Pose",
+  "aliases": [],
+  "kind": "stretch",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+   "hips",
+   "inner_thighs",
+   "ankles"
+  ],
+  "unilateral": false,
+  "description": "Bring the feet forward into a deep squat with the heels down and the knees wide. Press the palms together and use the elbows to open the knees."
+ },
+ {
+  "id": "halfway-lift-to-forward-fold",
+  "name": "Halfway Lift to Forward Fold",
+  "aliases": [
+   "Half Lift to Forward Fold Flow"
+  ],
+  "kind": "stretch",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+   "hamstrings",
+   "spine"
+  ],
+  "unilateral": false,
+  "description": "From a forward fold, inhale and lift the chest halfway with a long, flat back. Exhale and fold back down, letting the upper body hang."
+ },
+ {
+  "id": "half-moon-pose",
+  "name": "Half Moon Pose",
+  "aliases": [],
+  "kind": "balance",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+   "glutes",
+   "hips",
+   "obliques"
+  ],
+  "unilateral": true,
+  "description": "From Warrior II, shift the weight onto the front foot and lift the back leg. Stack the hips with the bottom fingers on the mat and the top arm reaching up."
+ },
+ {
+  "id": "high-lunge-forward-dive",
+  "name": "High Lunge Forward Dive",
+  "aliases": [],
+  "kind": "strength",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+   "quads",
+   "glutes",
+   "lower_back"
+  ],
+  "unilateral": true,
+  "description": "Hold a high lunge. Breathe out and hinge the upper body forward with the arms reaching ahead, then breathe in and lift back up with the arms overhead."
+ },
+ {
+  "id": "high-lunge-twist",
+  "name": "High Lunge Twist",
+  "aliases": [],
+  "kind": "strength",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+   "obliques",
+   "quads",
+   "spine"
+  ],
+  "unilateral": true,
+  "description": "Hold a high lunge with the arms in a cactus shape. Twist the upper body toward the front leg, then return to center."
+ },
+ {
+  "id": "high-lunge-to-humble-warrior",
+  "name": "High Lunge to Humble Warrior",
+  "aliases": [],
+  "kind": "strength",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+   "quads",
+   "shoulders",
+   "hamstrings"
+  ],
+  "unilateral": true,
+  "description": "Hold a high lunge and interlace the fingers behind the back. Fold the chest down inside the front knee with the arms lifting, then bring the chest back up."
+ },
+ {
+  "id": "high-lunge-to-plank-knee-crunch",
+  "name": "High Lunge to Plank Knee Crunch",
+  "aliases": [],
+  "kind": "strength",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+   "core",
+   "quads"
+  ],
+  "unilateral": true,
+  "description": "From a high lunge, place the hands down and step the front foot back into plank. Draw that knee to the chest, extend it back, then step it forward and rise into the lunge."
+ },
+ {
+  "id": "inchworm",
+  "name": "Inchworm",
+  "aliases": [],
+  "kind": "mobility",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+   "hamstrings",
+   "core",
+   "shoulders"
+  ],
+  "unilateral": false,
+  "description": "Stand and fold forward with the hands on the mat. Walk the hands out to plank, then walk them back to the feet and stand up."
+ },
+ {
+  "id": "inchworm-to-calf-raise",
+  "name": "Inchworm to Calf Raise",
+  "aliases": [],
+  "kind": "mobility",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+   "hamstrings",
+   "core",
+   "calves"
+  ],
+  "unilateral": false,
+  "description": "Fold forward and walk the hands out to high plank. Walk the hands back, stand up with the arms overhead and do a few calf raises."
+ },
+ {
+  "id": "jump-squat",
+  "name": "Jump Squat",
+  "aliases": [
+   "Squat Jack"
+  ],
+  "kind": "cardio",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+   "quads",
+   "glutes",
+   "inner_thighs"
+  ],
+  "unilateral": false,
+  "description": "Stand with the feet together. Jump the feet out wide into a low squat, then jump them back together."
+ },
+ {
+  "id": "jumping-lunge",
+  "name": "Jumping Lunge",
+  "aliases": [],
+  "kind": "cardio",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+   "quads",
+   "glutes"
+  ],
+  "unilateral": true,
+  "description": "Stand in a lunge with one leg forward. Lower the back knee toward the ground, then jump up high and land softly in the same lunge."
+ },
+ {
+  "id": "knee-circle-burpee-with-push-up",
+  "name": "Knee Circle Burpee with Push-Up",
+  "aliases": [],
+  "kind": "cardio",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+   "full_body",
+   "hips",
+   "chest"
+  ],
+  "unilateral": false,
+  "description": "Stand and circle one knee out, then the other. Put the hands down, hop back to plank, do one push-up, and hop the feet forward again."
+ },
+ {
+  "id": "low-lunge-to-high-lunge",
+  "name": "Low Lunge to High Lunge",
+  "aliases": [],
+  "kind": "strength",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+   "quads",
+   "glutes"
+  ],
+  "unilateral": true,
+  "description": "Start in a low lunge with the back knee on the mat and the arms up. Lift the back knee off the mat into a high lunge, then lower it again."
+ },
+ {
+  "id": "lunge-step-back-to-high-lunge",
+  "name": "Lunge Step-Back to High Lunge",
+  "aliases": [],
+  "kind": "strength",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+   "quads",
+   "glutes"
+  ],
+  "unilateral": true,
+  "description": "From a high lunge, put the hands down and extend the front leg back so the other knee hovers above the mat. Step the foot forward again and lift the arms."
+ },
+ {
+  "id": "lunge-twist",
+  "name": "Lunge Twist",
+  "aliases": [],
+  "kind": "stretch",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+   "spine",
+   "obliques",
+   "hips"
+  ],
+  "unilateral": true,
+  "description": "From a lunge with the back leg straight, place the opposite hand on the mat inside the front foot. Reach the other arm up toward the sky to twist the chest open."
+ },
+ {
+  "id": "mountain-pose",
+  "name": "Mountain Pose",
+  "aliases": [
+   "Standing Breath"
+  ],
+  "kind": "breath",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+   "full_body"
+  ],
+  "unilateral": false,
+  "description": "Stand tall with the feet together and the arms by the sides. Roll the shoulders back, close the eyes if you like, and take slow deep breaths."
+ },
+ {
+  "id": "overhead-arm-hold",
+  "name": "Overhead Arm Hold",
+  "aliases": [],
+  "kind": "strength",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+   "shoulders",
+   "arms"
+  ],
+  "unilateral": false,
+  "description": "Reach both arms straight up overhead and hold them there."
+ },
+ {
+  "id": "upward-salute",
+  "name": "Upward Salute",
+  "aliases": [
+   "Standing Arm Raise",
+   "Standing Arm Raises with Breath",
+   "Standing Overhead Reach",
+   "Overhead Reach and Release"
+  ],
+  "kind": "breath",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+   "shoulders",
+   "spine"
+  ],
+  "unilateral": false,
+  "description": "Stand tall. Breathe in as you reach both arms up overhead, then breathe out as you lower the hands to the sides or to the heart."
+ },
+ {
+  "id": "peaceful-warrior",
+  "name": "Peaceful Warrior",
+  "aliases": [],
+  "kind": "yoga_pose",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+   "obliques",
+   "quads",
+   "hips"
+  ],
+  "unilateral": true,
+  "description": "From Warrior II, lower the back hand toward the back leg and sweep the front arm up and back overhead. Keep the front knee bent."
+ },
+ {
+  "id": "pistol-squat-roll-down",
+  "name": "Pistol Squat Roll Down",
+  "aliases": [],
+  "kind": "strength",
+  "position": "standing",
+  "end_position": "supine",
+  "targets": [
+   "quads",
+   "glutes",
+   "core"
+  ],
+  "unilateral": true,
+  "description": "Extend one leg in front of you as you squat down on the other leg. Hold the extended leg and lower the back down to the mat."
+ },
+ {
+  "id": "plie-squat",
+  "name": "Plié Squat",
+  "aliases": [
+   "Plié Squat Hold",
+   "Plié Squat Heel Raise"
+  ],
+  "kind": "strength",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+   "quads",
+   "inner_thighs",
+   "glutes"
+  ],
+  "unilateral": false,
+  "description": "Stand in a wide stance with the toes turned out. Bend the knees to squat down, keeping them over the toes, and stand back up, or hold low with the heels lifting."
+ },
+ {
+  "id": "pyramid-pose",
+  "name": "Pyramid Pose",
+  "aliases": [
+   "Lunge to Pyramid",
+   "High Lunge to Pyramid Pose"
+  ],
+  "kind": "stretch",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+   "hamstrings",
+   "hips"
+  ],
+  "unilateral": true,
+  "description": "Stand with one foot forward in a short stance and both legs straight. Lower the hands to the mat on either side of the front foot and fold the body down over the front leg. Hold, or bend the front knee into a lunge and straighten it again with the breath."
+ },
+ {
+  "id": "reach-row-and-external-rotation",
+  "name": "Reach, Row and External Rotation",
+  "aliases": [],
+  "kind": "strength",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+   "upper_back",
+   "shoulders"
+  ],
+  "unilateral": false,
+  "description": "Reach both arms forward with the palms down, pull the elbows back to 90 degrees, then rotate the forearms up to open. Repeat the three steps."
+ },
+ {
+  "id": "reverse-lunge",
+  "name": "Reverse Lunge",
+  "aliases": [],
+  "kind": "strength",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+   "quads",
+   "glutes",
+   "hamstrings"
+  ],
+  "unilateral": false,
+  "description": "Stand tall. Step one foot back into a lunge as both arms reach up, then step back to standing and switch legs."
+ },
+ {
+  "id": "revolved-chair",
+  "name": "Revolved Chair",
+  "aliases": [
+   "Twisted Chair",
+   "Twisted Chair Pose"
+  ],
+  "kind": "yoga_pose",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+   "obliques",
+   "quads",
+   "spine"
+  ],
+  "unilateral": true,
+  "description": "Sit low in Chair Pose with the feet and knees together. Press the palms together and twist to hook one elbow outside the opposite knee."
+ },
+ {
+  "id": "twisted-high-lunge",
+  "name": "Twisted High Lunge",
+  "aliases": [
+   "Revolved Crescent Lunge",
+   "Twisted Crescent Lunge"
+  ],
+  "kind": "yoga_pose",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+   "obliques",
+   "quads",
+   "spine"
+  ],
+  "unilateral": true,
+  "description": "From a high lunge, press the palms together at the chest. Twist toward the front leg and hook the opposite elbow outside the front knee."
+ },
+ {
+  "id": "revolved-triangle",
+  "name": "Revolved Triangle",
+  "aliases": [],
+  "kind": "yoga_pose",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+   "hamstrings",
+   "obliques",
+   "spine"
+  ],
+  "unilateral": true,
+  "description": "Stand in a short stance with both legs straight. Fold over the front leg, place the opposite hand by the outer edge of the front foot and reach the other arm up to the sky."
+ },
+ {
+  "id": "roll-up-to-standing",
+  "name": "Roll Up to Standing",
+  "aliases": [
+   "Wide Squat Roll-Up"
+  ],
+  "kind": "mobility",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+   "spine",
+   "hamstrings"
+  ],
+  "unilateral": false,
+  "description": "From a forward fold, bend the knees and slowly roll up one vertebra at a time to stand, with the head coming up last."
+ },
+ {
+  "id": "runners-lunge",
+  "name": "Runner's Lunge",
+  "aliases": [
+   "Lunge with Chest to Thigh"
+  ],
+  "kind": "stretch",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+   "hips",
+   "hamstrings",
+   "quads"
+  ],
+  "unilateral": true,
+  "description": "Step one foot back into a long lunge with the fingertips on the mat. Keep the front knee over the ankle and the back leg straight and strong."
+ },
+ {
+  "id": "side-lunge",
+  "name": "Side Lunge",
+  "aliases": [],
+  "kind": "strength",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+   "quads",
+   "inner_thighs",
+   "glutes"
+  ],
+  "unilateral": true,
+  "description": "Stand in a wide stance. Bend one knee to sink low into a side lunge with the other leg straight, then straighten it, keeping the feet in place."
+ },
+ {
+  "id": "side-lunge-stretch",
+  "name": "Side Lunge Stretch",
+  "aliases": [
+   "Side Lunge Pose",
+   "Skandasana"
+  ],
+  "kind": "stretch",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+   "inner_thighs",
+   "hamstrings",
+   "hips"
+  ],
+  "unilateral": true,
+  "description": "From a wide stance, sink into a deep side lunge with one knee bent and the other leg straight. Flex the foot of the straight leg and hold, with the hands on the floor or one arm reaching up."
+ },
+ {
+  "id": "side-lunge-pull-down",
+  "name": "Side Lunge Pull-Down",
+  "aliases": [],
+  "kind": "strength",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+   "upper_back",
+   "quads",
+   "inner_thighs"
+  ],
+  "unilateral": true,
+  "description": "Hold a low side lunge. Reach the arms forward, then pull the elbows back and down while squeezing the shoulder blades together."
+ },
+ {
+  "id": "side-lunge-with-knee-to-elbow-crunch",
+  "name": "Side Lunge with Knee-to-Elbow Crunch",
+  "aliases": [],
+  "kind": "cardio",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+   "obliques",
+   "quads",
+   "inner_thighs"
+  ],
+  "unilateral": true,
+  "description": "Stand with the hands behind the head. Lift one knee to the opposite elbow, then step that leg out to the side and sink low by bending the other knee."
+ },
+ {
+  "id": "single-leg-inchworm",
+  "name": "Single-Leg Inchworm",
+  "aliases": [],
+  "kind": "strength",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+   "core",
+   "hamstrings",
+   "shoulders"
+  ],
+  "unilateral": true,
+  "description": "Stand on one foot with the other knee lifted. Fold and walk the hands out to plank, draw the free knee to the chest and extend it back, then walk the hands back and stand on the same foot."
+ },
+ {
+  "id": "squat",
+  "name": "Squat",
+  "aliases": [
+   "Squat Hold",
+   "Three-Part Squat",
+   "Wide Squat"
+  ],
+  "kind": "strength",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+   "quads",
+   "glutes",
+   "core"
+  ],
+  "unilateral": false,
+  "description": "Stand with the feet hip-width apart or wider. Sit the hips back and down as if into a chair, then stand back up, or hold low."
+ },
+ {
+  "id": "squat-jump-with-heel-tap",
+  "name": "Squat Jump with Heel Tap",
+  "aliases": [],
+  "kind": "cardio",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+   "quads",
+   "glutes",
+   "calves"
+  ],
+  "unilateral": false,
+  "description": "From a squat, jump up high and tap the feet together in the air. Land softly back in the squat."
+ },
+ {
+  "id": "squat-to-tiptoe-reach",
+  "name": "Squat to Tiptoe Reach",
+  "aliases": [],
+  "kind": "strength",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+   "quads",
+   "calves",
+   "glutes"
+  ],
+  "unilateral": false,
+  "description": "From a deep squat with the palms together, stand up, reach the arms overhead and lift the heels. Exhale and sink back down into the squat."
+ },
+ {
+  "id": "standing-back-leg-lift",
+  "name": "Standing Back Leg Lift",
+  "aliases": [],
+  "kind": "balance",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+   "glutes",
+   "hamstrings"
+  ],
+  "unilateral": true,
+  "description": "Stand upright on one leg and extend the other leg behind you just off the mat. Pulse it up in small movements."
+ },
+ {
+  "id": "standing-backbend",
+  "name": "Standing Backbend",
+  "aliases": [],
+  "kind": "stretch",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+   "spine",
+   "chest",
+   "hips"
+  ],
+  "unilateral": false,
+  "description": "Stand with the arms up or the hands clasped behind the back. Push the hips forward and bend back slightly, looking up."
+ },
+ {
+  "id": "standing-forward-fold",
+  "name": "Standing Forward Fold",
+  "aliases": [
+   "Ragdoll Pose"
+  ],
+  "kind": "stretch",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+   "hamstrings",
+   "lower_back",
+   "calves"
+  ],
+  "unilateral": false,
+  "description": "Stand with the feet together and fold forward from the hips. Let the upper body hang toward the floor, with the knees soft if needed."
+ },
+ {
+  "id": "standing-knee-to-chest",
+  "name": "Standing Knee to Chest",
+  "aliases": [],
+  "kind": "balance",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+   "hips",
+   "glutes"
+  ],
+  "unilateral": true,
+  "description": "Stand on one leg and draw the other knee in toward the chest. Then lower the foot."
+ },
+ {
+  "id": "upward-salute-to-forward-fold-flow",
+  "name": "Upward Salute to Forward Fold Flow",
+  "aliases": [
+   "Standing Reach and Forward Fold"
+  ],
+  "kind": "mobility",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+   "spine",
+   "hamstrings",
+   "shoulders"
+  ],
+  "unilateral": false,
+  "description": "Stand with the feet together. Inhale and sweep the arms up, then exhale, bend the knees and fold forward. Roll up through the spine and reach up again."
+ },
+ {
+  "id": "standing-side-bend",
+  "name": "Standing Side Bend",
+  "aliases": [
+   "Standing Side Stretch"
+  ],
+  "kind": "stretch",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+   "obliques",
+   "spine"
+  ],
+  "unilateral": true,
+  "description": "Stand and reach the arms up with the fingers interlaced. Lean the upper body over to one side, then come back to center."
+ },
+ {
+  "id": "straight-arm-front-to-side-swings",
+  "name": "Straight-Arm Front to Side Swings",
+  "aliases": [],
+  "kind": "strength",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+   "shoulders",
+   "chest",
+   "upper_back"
+  ],
+  "unilateral": false,
+  "description": "Hold both arms straight at shoulder height. Bring them together in front of the chest, then open them out to the sides."
+ },
+ {
+  "id": "sun-salutation",
+  "name": "Sun Salutation",
+  "aliases": [
+   "Sun Salutation A",
+   "Chair to Downward Dog Vinyasa"
+  ],
+  "kind": "yoga_pose",
+  "position": "standing",
+  "end_position": "downward_dog",
+  "targets": [
+   "full_body",
+   "spine",
+   "hamstrings"
+  ],
+  "unilateral": false,
+  "description": "Stand and reach the arms up, or sit into Chair Pose, then fold forward, lift halfway, and step or hop back to plank. Lower through Chaturanga, open into Upward-Facing Dog and push back to Downward-Facing Dog."
+ },
+ {
+  "id": "sun-salutation-b",
+  "name": "Sun Salutation B",
+  "aliases": [],
+  "kind": "yoga_pose",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+   "full_body",
+   "quads",
+   "spine"
+  ],
+  "unilateral": false,
+  "description": "From Chair Pose, fold, lift halfway and step back through a vinyasa to Downward-Facing Dog. Step one foot forward into Warrior I, flow back to Downward-Facing Dog, repeat on the other side, then come forward to Chair Pose."
+ },
+ {
+  "id": "sun-salutation-to-high-lunge",
+  "name": "Sun Salutation to High Lunge",
+  "aliases": [],
+  "kind": "yoga_pose",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+   "full_body",
+   "quads",
+   "hips"
+  ],
+  "unilateral": true,
+  "description": "Reach up, fold forward and lift halfway. Then step one foot back into a high lunge and reach both arms up."
+ },
+ {
+  "id": "tiptoe-squat",
+  "name": "Tiptoe Squat",
+  "aliases": [],
+  "kind": "balance",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+   "quads",
+   "calves",
+   "ankles"
+  ],
+  "unilateral": false,
+  "description": "Lift the heels and reach the arms forward. Keeping the knees together, slowly lower the hips toward the heels and balance on the balls of the feet."
+ },
+ {
+  "id": "twisted-lunge-knee-crunch",
+  "name": "Twisted Lunge Knee Crunch",
+  "aliases": [],
+  "kind": "strength",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+   "obliques",
+   "core",
+   "quads"
+  ],
+  "unilateral": true,
+  "description": "From a twisted high lunge, draw the back knee forward to touch the top elbow. Then step the back leg out and reach the arm up again."
+ },
+ {
+  "id": "warrior-i",
+  "name": "Warrior I",
+  "aliases": [],
+  "kind": "yoga_pose",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+   "quads",
+   "hips",
+   "shoulders"
+  ],
+  "unilateral": true,
+  "description": "Step one foot forward and bend the front knee, with the back heel down and the back foot turned out. Square the hips forward and reach the arms overhead."
+ },
+ {
+  "id": "warrior-i-knee-to-elbow-twist",
+  "name": "Warrior I Knee to Elbow Twist",
+  "aliases": [],
+  "kind": "strength",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+   "obliques",
+   "core",
+   "quads"
+  ],
+  "unilateral": true,
+  "description": "From Warrior I with the hands behind the head, bring the back knee up as you twist to touch the opposite elbow to it. Step back into Warrior I."
+ },
+ {
+  "id": "warrior-ii",
+  "name": "Warrior II",
+  "aliases": [],
+  "kind": "yoga_pose",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+   "quads",
+   "hips",
+   "shoulders"
+  ],
+  "unilateral": true,
+  "description": "Stand with the feet wide, the front foot pointing forward and the back foot turned in. Bend the front knee over the ankle and stretch the arms out to the sides at shoulder height."
+ },
+ {
+  "id": "warrior-ii-oblique-crunch",
+  "name": "Warrior II Oblique Crunch",
+  "aliases": [
+   "Warrior II Side Crunch"
+  ],
+  "kind": "strength",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+   "obliques",
+   "quads"
+  ],
+  "unilateral": true,
+  "description": "In Warrior II with the hands behind the head, side-bend to bring the front elbow down toward the front knee. Lift back up to center."
+ },
+ {
+  "id": "warrior-ii-to-skandasana",
+  "name": "Warrior II to Skandasana",
+  "aliases": [],
+  "kind": "strength",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+   "quads",
+   "inner_thighs",
+   "hips"
+  ],
+  "unilateral": true,
+  "description": "From Warrior II, straighten the front leg and bend the back knee to shift into a deep side lunge with the hands on the mat. Push back into Warrior II."
+ },
+ {
+  "id": "warrior-iii",
+  "name": "Warrior III",
+  "aliases": [
+   "Warrior III Back Leg Pulse",
+   "Single-Leg Deadlift"
+  ],
+  "kind": "balance",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+   "glutes",
+   "hamstrings",
+   "core"
+  ],
+  "unilateral": true,
+  "description": "Balance on one leg with the body tipped forward and the other leg extended straight back, parallel to the floor. Hold, pulse the back leg up, or move in and out of the pose from a standing knee lift."
+ },
+ {
+  "id": "wide-legged-forward-fold",
+  "name": "Wide-Legged Forward Fold",
+  "aliases": [],
+  "kind": "stretch",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+   "hamstrings",
+   "inner_thighs",
+   "spine"
+  ],
+  "unilateral": false,
+  "description": "Stand with the feet wide and fold forward with the hands on the mat. Lengthen the back as you breathe in, then bring the head toward the floor as you breathe out."
+ },
+ {
+  "id": "wrist-flexion-and-extension",
+  "name": "Wrist Flexion and Extension",
+  "aliases": [],
+  "kind": "strength",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+   "wrists",
+   "arms"
+  ],
+  "unilateral": false,
+  "description": "Hold the arms straight out to the sides. Bend the hands up and down from the wrists in small pulses."
+ },
+ {
+  "id": "around-the-world-arm-circles",
+  "name": "Around the World Arm Circles",
+  "aliases": [],
+  "kind": "strength",
+  "position": "supine",
+  "end_position": "supine",
+  "targets": [
+   "core",
+   "shoulders"
+  ],
+  "unilateral": true,
+  "description": "Lie on the back with the head and shoulders lifted, one leg up and the other hovering. Sweep the straight arms in big circles around the body."
+ },
+ {
+  "id": "bicycle-crunch",
+  "name": "Bicycle Crunch",
+  "aliases": [
+   "Alternating Knee-to-Elbow Crunch"
+  ],
+  "kind": "strength",
+  "position": "supine",
+  "end_position": "supine",
+  "targets": [
+   "obliques",
+   "core"
+  ],
+  "unilateral": false,
+  "description": "Lie on the back with the hands behind the head and the shoulders lifted. Twist one elbow toward the opposite knee while the other leg extends, then switch."
+ },
+ {
+  "id": "bridge-hip-dip",
+  "name": "Bridge Hip Dip",
+  "aliases": [],
+  "kind": "strength",
+  "position": "supine",
+  "end_position": "supine",
+  "targets": [
+   "glutes",
+   "obliques"
+  ],
+  "unilateral": false,
+  "description": "Hold a high bridge, on the balls of the feet if you like. Dip the hips down toward one side and lift, then dip toward the other side."
+ },
+ {
+  "id": "bridge-march",
+  "name": "Bridge March",
+  "aliases": [],
+  "kind": "strength",
+  "position": "supine",
+  "end_position": "supine",
+  "targets": [
+   "glutes",
+   "hamstrings",
+   "core"
+  ],
+  "unilateral": false,
+  "description": "Hold the hips up in a bridge. Lift one knee toward the chest, put the foot down, and switch legs without letting the hips drop."
+ },
+ {
+  "id": "glute-bridge",
+  "name": "Glute Bridge",
+  "aliases": [
+   "Bridge Pose"
+  ],
+  "kind": "strength",
+  "position": "supine",
+  "end_position": "supine",
+  "targets": [
+   "glutes",
+   "hamstrings",
+   "lower_back"
+  ],
+  "unilateral": false,
+  "description": "Lie on the back with the knees bent and the feet flat on the mat. Press through the feet to lift the hips, then hold or lower and lift again."
+ },
+ {
+  "id": "bridge-to-crunch",
+  "name": "Bridge to Crunch",
+  "aliases": [],
+  "kind": "strength",
+  "position": "supine",
+  "end_position": "supine",
+  "targets": [
+   "glutes",
+   "core"
+  ],
+  "unilateral": false,
+  "description": "Lift the hips into a bridge as the arms reach overhead. Roll the spine down, then curl the head and shoulders up into a small crunch."
+ },
+ {
+  "id": "butterfly-bridge",
+  "name": "Butterfly Bridge",
+  "aliases": [
+   "Butterfly Bridge Knee Squeeze"
+  ],
+  "kind": "strength",
+  "position": "supine",
+  "end_position": "supine",
+  "targets": [
+   "glutes",
+   "inner_thighs"
+  ],
+  "unilateral": false,
+  "description": "Lie on the back with the soles of the feet together and the knees open. Lift the hips, close the knees together and open them wide, then lower the hips or stay lifted."
+ },
+ {
+  "id": "corkscrew",
+  "name": "Corkscrew",
+  "aliases": [],
+  "kind": "strength",
+  "position": "supine",
+  "end_position": "supine",
+  "targets": [
+   "core",
+   "obliques"
+  ],
+  "unilateral": true,
+  "description": "Lie back or lean on the elbows with both legs straight up. Draw a big circle with the legs together in one direction, then the other."
+ },
+ {
+  "id": "corpse-pose",
+  "name": "Corpse Pose",
+  "aliases": [
+   "Supine Rest",
+   "Full-Body Squeeze and Release"
+  ],
+  "kind": "rest",
+  "position": "supine",
+  "end_position": "supine",
+  "targets": [
+   "full_body"
+  ],
+  "unilateral": false,
+  "description": "Lie flat on the back with the arms by the sides, or with the knees bent. Close the eyes, breathe softly and let the body relax."
+ },
+ {
+  "id": "single-knee-oblique-twist",
+  "name": "Single-Knee Oblique Twist",
+  "aliases": [
+   "Twisting Crunch",
+   "Single-Leg Oblique Crunch",
+   "Criss-Cross Hold",
+   "Single-Leg Twist Crunch"
+  ],
+  "kind": "strength",
+  "position": "supine",
+  "end_position": "supine",
+  "targets": [
+   "obliques",
+   "core"
+  ],
+  "unilateral": true,
+  "description": "Lie on the back with the hands behind the head, one knee bent in and the other leg straight, low or pointing up. Curl up and twist the opposite elbow toward the bent knee, then lower slightly, or hold the twist."
+ },
+ {
+  "id": "cross-toe-reach",
+  "name": "Cross Toe Reach",
+  "aliases": [],
+  "kind": "strength",
+  "position": "supine",
+  "end_position": "supine",
+  "targets": [
+   "obliques",
+   "core"
+  ],
+  "unilateral": false,
+  "description": "Lie on the back with both legs straight up and the hands behind the head. Crunch up and reach one hand toward the opposite foot, then switch."
+ },
+ {
+  "id": "crunch",
+  "name": "Crunch",
+  "aliases": [
+   "Tabletop Crunch",
+   "Crunch Pulse",
+   "Frog-Leg Crunch",
+   "Vertical Leg Crunch",
+   "Butterfly Crunch Reach"
+  ],
+  "kind": "strength",
+  "position": "supine",
+  "end_position": "supine",
+  "targets": [
+   "core"
+  ],
+  "unilateral": false,
+  "description": "Lie on the back with the hands behind the head or the arms reaching forward. The legs can be bent, in tabletop, straight up, or in a diamond. Curl the head and shoulders up and lower them again, or pulse at the top."
+ },
+ {
+  "id": "crunch-to-single-leg-bridge",
+  "name": "Crunch to Single-Leg Bridge",
+  "aliases": [],
+  "kind": "strength",
+  "position": "supine",
+  "end_position": "supine",
+  "targets": [
+   "core",
+   "glutes"
+  ],
+  "unilateral": true,
+  "description": "With one leg pointing up, plant the other foot and lift the hips into a single-leg bridge. Lower the hips, curl the head and shoulders up and extend the bottom leg to hover, then repeat."
+ },
+ {
+  "id": "dead-bug",
+  "name": "Dead Bug",
+  "aliases": [],
+  "kind": "strength",
+  "position": "supine",
+  "end_position": "supine",
+  "targets": [
+   "core"
+  ],
+  "unilateral": false,
+  "description": "Lie on the back with the legs in tabletop and the arms up. Extend one leg long as the opposite arm reaches overhead, then return to center and switch."
+ },
+ {
+  "id": "single-toe-tap",
+  "name": "Single Toe Tap",
+  "aliases": [
+   "Dead Bug Toe Tap"
+  ],
+  "kind": "strength",
+  "position": "supine",
+  "end_position": "supine",
+  "targets": [
+   "core"
+  ],
+  "unilateral": false,
+  "description": "Lie on the back with the legs in tabletop and the arms reaching up. Lower one foot to tap the floor while the opposite arm reaches overhead, then return to center and switch."
+ },
+ {
+  "id": "double-leg-lower",
+  "name": "Double Leg Lower",
+  "aliases": [
+   "Leg Lower",
+   "Leg Lowers",
+   "Slow Double Leg Lower",
+   "Leg Raise",
+   "Supine Leg Hover"
+  ],
+  "kind": "strength",
+  "position": "supine",
+  "end_position": "supine",
+  "targets": [
+   "core",
+   "hips"
+  ],
+  "unilateral": false,
+  "description": "Lie on the back with both straight legs pointing up. Lower the legs toward the mat with control, then lift them back up, or hold them just above the floor."
+ },
+ {
+  "id": "double-leg-stretch",
+  "name": "Double Leg Stretch",
+  "aliases": [
+   "Double-Leg Stretch",
+   "Double Leg Extension"
+  ],
+  "kind": "strength",
+  "position": "supine",
+  "end_position": "supine",
+  "targets": [
+   "core"
+  ],
+  "unilateral": false,
+  "description": "Lie on the back with the head and shoulders lifted and the knees hugged in. Extend the arms and legs away from the body, then circle the arms around and draw the knees back in."
+ },
+ {
+  "id": "double-toe-tap",
+  "name": "Double Toe Tap",
+  "aliases": [],
+  "kind": "strength",
+  "position": "supine",
+  "end_position": "supine",
+  "targets": [
+   "core"
+  ],
+  "unilateral": false,
+  "description": "Lie on the back with the legs in tabletop. Lower both feet together to touch the toes to the floor, then lift them back up."
+ },
+ {
+  "id": "eagle-crunch",
+  "name": "Eagle Crunch",
+  "aliases": [],
+  "kind": "strength",
+  "position": "supine",
+  "end_position": "supine",
+  "targets": [
+   "core",
+   "obliques"
+  ],
+  "unilateral": true,
+  "description": "Lie on the back with one knee crossed over the other and the arms wrapped in eagle arms. Reach the toes and fingers out, then crunch to touch the elbows to the knees."
+ },
+ {
+  "id": "figure-four-oblique-crunch",
+  "name": "Figure-Four Oblique Crunch",
+  "aliases": [],
+  "kind": "strength",
+  "position": "supine",
+  "end_position": "supine",
+  "targets": [
+   "obliques",
+   "core"
+  ],
+  "unilateral": true,
+  "description": "Lie on the back with one foot flat and the other ankle crossed over that knee, hands behind the head. Crunch up and twist the opposite elbow toward the crossed knee, then lower."
+ },
+ {
+  "id": "foot-flex-and-point",
+  "name": "Foot Flex and Point",
+  "aliases": [],
+  "kind": "strength",
+  "position": "supine",
+  "end_position": "supine",
+  "targets": [
+   "ankles",
+   "core",
+   "calves"
+  ],
+  "unilateral": false,
+  "description": "Lean back on the forearms with the straight legs lifted and hold. Flex both feet, then point them, in a steady count."
+ },
+ {
+  "id": "frog-crunch",
+  "name": "Frog Crunch",
+  "aliases": [],
+  "kind": "strength",
+  "position": "supine",
+  "end_position": "supine",
+  "targets": [
+   "core",
+   "inner_thighs"
+  ],
+  "unilateral": false,
+  "description": "Lie with the hands behind the head, the heels together and the knees open. Extend the legs out, then crunch up and bring the knees toward the elbows."
+ },
+ {
+  "id": "happy-baby",
+  "name": "Happy Baby",
+  "aliases": [
+   "Happy Baby Pose"
+  ],
+  "kind": "stretch",
+  "position": "supine",
+  "end_position": "supine",
+  "targets": [
+   "hips",
+   "inner_thighs",
+   "lower_back"
+  ],
+  "unilateral": false,
+  "description": "Lie on the back, bend the knees toward the armpits and hold the outsides of the feet. Pull the knees toward the mat and rock gently if you like."
+ },
+ {
+  "id": "hundred",
+  "name": "Hundred",
+  "aliases": [
+   "The Hundred"
+  ],
+  "kind": "strength",
+  "position": "supine",
+  "end_position": "supine",
+  "targets": [
+   "core",
+   "shoulders"
+  ],
+  "unilateral": false,
+  "description": "Lie on the back with the head and shoulders lifted and the legs in tabletop or extended. Pump the straight arms up and down, inhaling for five pumps and exhaling for five."
+ },
+ {
+  "id": "rib-cage-breathing",
+  "name": "Rib Cage Breathing",
+  "aliases": [
+   "Imprint Breathing",
+   "Supine Belly Breathing",
+   "Supine Tabletop Breath"
+  ],
+  "kind": "breath",
+  "position": "supine",
+  "end_position": "supine",
+  "targets": [
+   "core",
+   "lower_back"
+  ],
+  "unilateral": false,
+  "description": "Lie on the back with the knees bent or the legs in tabletop and the hands on the ribs. Inhale and let the ribs expand, then exhale, draw the ribs in and press the lower back gently into the mat."
+ },
+ {
+  "id": "knees-to-chest-pose",
+  "name": "Knees-to-Chest Pose",
+  "aliases": [
+   "Knees to Chest",
+   "Knees-to-Chest",
+   "Knees-to-Chest Hug",
+   "Knees to Chest Rock",
+   "Knees-to-Chest Rock",
+   "Knees-to-Chest Full-Body Squeeze",
+   "Knee Circles"
+  ],
+  "kind": "stretch",
+  "position": "supine",
+  "end_position": "supine",
+  "targets": [
+   "lower_back",
+   "hips"
+  ],
+  "unilateral": false,
+  "description": "Lie on the back and hug both knees into the chest. Rest there, rock gently from side to side, or circle the knees."
+ },
+ {
+  "id": "knee-tuck-to-leg-extension",
+  "name": "Knee Tuck to Leg Extension",
+  "aliases": [
+   "Supine Leg Extension and Raise",
+   "Supine Knee Tuck and Leg Extension",
+   "Leg Lower and Tuck"
+  ],
+  "kind": "strength",
+  "position": "supine",
+  "end_position": "supine",
+  "targets": [
+   "core",
+   "hips"
+  ],
+  "unilateral": false,
+  "description": "Lie on the back with the hands by the sides or under the hips. Bend the knees into the chest, push the legs out long and low, then raise the straight legs up toward the sky and bend them back in."
+ },
+ {
+  "id": "leg-crisscross",
+  "name": "Leg Crisscross",
+  "aliases": [
+   "Leg Criss-Cross",
+   "Scissor Cross",
+   "Legs-Up Heel Cross",
+   "Crisscross Leg Lower"
+  ],
+  "kind": "strength",
+  "position": "supine",
+  "end_position": "supine",
+  "targets": [
+   "inner_thighs",
+   "core"
+  ],
+  "unilateral": false,
+  "description": "Lie on the back with the straight legs lifted. Open the legs slightly and cross the ankles over each other quickly, switching which leg is on top."
+ },
+ {
+  "id": "leg-extension-with-crisscross",
+  "name": "Leg Extension with Crisscross",
+  "aliases": [],
+  "kind": "strength",
+  "position": "supine",
+  "end_position": "supine",
+  "targets": [
+   "core",
+   "inner_thighs"
+  ],
+  "unilateral": false,
+  "description": "Lie on the back with the knees in. Extend both legs out low, cross the legs over each other a few times, then bend the knees back in."
+ },
+ {
+  "id": "leg-lower-to-hip-lift",
+  "name": "Leg Lower to Hip Lift",
+  "aliases": [],
+  "kind": "strength",
+  "position": "supine",
+  "end_position": "supine",
+  "targets": [
+   "core"
+  ],
+  "unilateral": false,
+  "description": "Lie on the back with the legs straight up. Lower the legs, bring them back up, then lift the hips off the floor as if taking the feet over the head."
+ },
+ {
+  "id": "leg-open-and-close",
+  "name": "Leg Open and Close",
+  "aliases": [
+   "Supine Straddle Stretch"
+  ],
+  "kind": "strength",
+  "position": "supine",
+  "end_position": "supine",
+  "targets": [
+   "inner_thighs",
+   "outer_thighs",
+   "core"
+  ],
+  "unilateral": false,
+  "description": "Lie on the back with the straight legs lifted and the feet flexed. Open the legs wide to the sides, then bring them back together, or hold them open."
+ },
+ {
+  "id": "oblique-crunch-reach",
+  "name": "Oblique Crunch Reach",
+  "aliases": [],
+  "kind": "strength",
+  "position": "supine",
+  "end_position": "supine",
+  "targets": [
+   "obliques",
+   "core"
+  ],
+  "unilateral": true,
+  "description": "Lie on the back with the fingers interlaced and the index fingers pointing. Curl up and reach the hands toward one front corner of the mat, then reach back up."
+ },
+ {
+  "id": "oblique-side-reach",
+  "name": "Oblique Side Reach",
+  "aliases": [],
+  "kind": "strength",
+  "position": "supine",
+  "end_position": "supine",
+  "targets": [
+   "obliques",
+   "core"
+  ],
+  "unilateral": false,
+  "description": "Lie on the back with the soles of the feet together and the knees open. Lift the upper body and reach both hands past one side of the legs, then past the other side."
+ },
+ {
+  "id": "open-knee-hip-stretch",
+  "name": "Open Knee Hip Stretch",
+  "aliases": [],
+  "kind": "stretch",
+  "position": "supine",
+  "end_position": "supine",
+  "targets": [
+   "hips",
+   "inner_thighs"
+  ],
+  "unilateral": true,
+  "description": "Lie on the back. Open one bent knee out to the side and pull it up toward the shoulder on the same side."
+ },
+ {
+  "id": "pelvic-tilt",
+  "name": "Pelvic Tilt",
+  "aliases": [
+   "Spinal Imprint"
+  ],
+  "kind": "mobility",
+  "position": "supine",
+  "end_position": "supine",
+  "targets": [
+   "lower_back",
+   "core"
+  ],
+  "unilateral": false,
+  "description": "Lie on the back with the knees bent. Breathe in and gently arch the lower back, then breathe out and press the lower back into the mat."
+ },
+ {
+  "id": "plow-pose",
+  "name": "Plow Pose",
+  "aliases": [
+   "Plow Prep Lift"
+  ],
+  "kind": "yoga_pose",
+  "position": "supine",
+  "end_position": "supine",
+  "targets": [
+   "spine",
+   "hamstrings",
+   "neck"
+  ],
+  "unilateral": false,
+  "description": "Lie on the back, lift the hips and bring the legs over the head until the toes reach toward the mat behind you, with the arms on the mat. Hold, or lift into it and lower slowly as a prep."
+ },
+ {
+  "id": "reclined-bound-angle-pose",
+  "name": "Reclined Bound Angle Pose",
+  "aliases": [
+   "Reclined Butterfly"
+  ],
+  "kind": "stretch",
+  "position": "supine",
+  "end_position": "supine",
+  "targets": [
+   "hips",
+   "inner_thighs"
+  ],
+  "unilateral": false,
+  "description": "Lie on the back, bring the soles of the feet together and let the knees fall open. Rest the hands on the belly, the hips or the mat and breathe deeply."
+ },
+ {
+  "id": "reverse-crunch",
+  "name": "Reverse Crunch",
+  "aliases": [],
+  "kind": "strength",
+  "position": "supine",
+  "end_position": "supine",
+  "targets": [
+   "core"
+  ],
+  "unilateral": false,
+  "description": "Lie on the back with the legs straight up. Lift the hips a little off the mat and lower them."
+ },
+ {
+  "id": "reverse-crunch-with-leg-extension",
+  "name": "Reverse Crunch with Leg Extension",
+  "aliases": [],
+  "kind": "strength",
+  "position": "supine",
+  "end_position": "supine",
+  "targets": [
+   "core"
+  ],
+  "unilateral": false,
+  "description": "Lie on the back with the shoulder blades lifted and the hands under the glutes. Curl the knees in and lift the hips slightly, then extend the legs away."
+ },
+ {
+  "id": "roll-over",
+  "name": "Roll Over",
+  "aliases": [],
+  "kind": "strength",
+  "position": "supine",
+  "end_position": "supine",
+  "targets": [
+   "core",
+   "spine"
+  ],
+  "unilateral": false,
+  "description": "Lie on the back with the hands under the sit bones. Lift the hips and take the legs over the head, open the legs and roll the spine down with control, then bring the feet together."
+ },
+ {
+  "id": "scissors",
+  "name": "Scissors",
+  "aliases": [
+   "Single Straight Leg Stretch",
+   "Single Straight-Leg Stretch",
+   "Scissor Kick",
+   "Scissor Crunch"
+  ],
+  "kind": "strength",
+  "position": "supine",
+  "end_position": "supine",
+  "targets": [
+   "core",
+   "hamstrings"
+  ],
+  "unilateral": false,
+  "description": "Lie on the back with the head and shoulders lifted and both legs straight, one up and one low. Pull the top leg toward you, then switch legs in a scissor motion."
+ },
+ {
+  "id": "side-to-side-hip-lift",
+  "name": "Side-to-Side Hip Lift",
+  "aliases": [],
+  "kind": "strength",
+  "position": "supine",
+  "end_position": "supine",
+  "targets": [
+   "core",
+   "obliques"
+  ],
+  "unilateral": false,
+  "description": "Lie on the back with both legs raised and the ankles crossed. Lift the hips a little off the mat and shift them from one side to the other."
+ },
+ {
+  "id": "single-knee-to-chest",
+  "name": "Single Knee to Chest",
+  "aliases": [],
+  "kind": "stretch",
+  "position": "supine",
+  "end_position": "supine",
+  "targets": [
+   "lower_back",
+   "hips",
+   "glutes"
+  ],
+  "unilateral": true,
+  "description": "Lie on the back with one leg extended on the mat. Pull the other knee into the chest and rock it gently if you like."
+ },
+ {
+  "id": "single-leg-circle",
+  "name": "Single-Leg Circle",
+  "aliases": [
+   "Single Leg Circle"
+  ],
+  "kind": "strength",
+  "position": "supine",
+  "end_position": "supine",
+  "targets": [
+   "hips",
+   "core"
+  ],
+  "unilateral": true,
+  "description": "Lie on the back with one leg on the mat and the other straight up. Draw circles with the raised leg across the body and around, then reverse."
+ },
+ {
+  "id": "single-leg-extension-and-double-toe-tap",
+  "name": "Single Leg Extension and Double Toe Tap",
+  "aliases": [],
+  "kind": "strength",
+  "position": "supine",
+  "end_position": "supine",
+  "targets": [
+   "core"
+  ],
+  "unilateral": false,
+  "description": "Lie on the back with the legs in tabletop and the head lifted. Extend one leg at a time and bring it back in, then lower both feet together to tap the mat."
+ },
+ {
+  "id": "single-leg-extension-with-overhead-reach",
+  "name": "Single Leg Extension with Overhead Reach",
+  "aliases": [],
+  "kind": "strength",
+  "position": "supine",
+  "end_position": "supine",
+  "targets": [
+   "core",
+   "shoulders"
+  ],
+  "unilateral": false,
+  "description": "Lie on the back with the legs in tabletop and the arms reaching up. Extend one leg out as both arms reach overhead, then return to center and switch legs."
+ },
+ {
+  "id": "single-leg-lower-and-lift",
+  "name": "Single Leg Lower and Lift",
+  "aliases": [],
+  "kind": "strength",
+  "position": "supine",
+  "end_position": "supine",
+  "targets": [
+   "core",
+   "hips"
+  ],
+  "unilateral": false,
+  "description": "With the shoulder blades lifted, extend one leg out long and low, lift it straight up and lower it again, then bend it in. Repeat with the other leg."
+ },
+ {
+  "id": "single-leg-stretch",
+  "name": "Single Leg Stretch",
+  "aliases": [
+   "Single Leg Switch",
+   "Single-Leg Stretch",
+   "Alternating Knee-In Crunch"
+  ],
+  "kind": "strength",
+  "position": "supine",
+  "end_position": "supine",
+  "targets": [
+   "core"
+  ],
+  "unilateral": false,
+  "description": "Lie on the back with the head and shoulders lifted. Pull one knee in to the chest while the other leg extends long, then switch legs."
+ },
+ {
+  "id": "single-leg-glute-bridge",
+  "name": "Single-Leg Glute Bridge",
+  "aliases": [
+   "Single-Leg Bridge",
+   "Figure-Four Bridge"
+  ],
+  "kind": "strength",
+  "position": "supine",
+  "end_position": "supine",
+  "targets": [
+   "glutes",
+   "hamstrings"
+  ],
+  "unilateral": true,
+  "description": "Lie on the back with one foot on the mat and the other leg lifted, bent or straight. Lift the hips into a bridge, then hold, pulse, or lower and lift."
+ },
+ {
+  "id": "single-leg-bridge-kick",
+  "name": "Single-Leg Bridge Kick",
+  "aliases": [],
+  "kind": "strength",
+  "position": "supine",
+  "end_position": "supine",
+  "targets": [
+   "glutes",
+   "hamstrings"
+  ],
+  "unilateral": true,
+  "description": "Hold a single-leg bridge. Lower the lifted leg until the knees line up, then kick it back up toward the ceiling."
+ },
+ {
+  "id": "single-leg-bridge-knee-tuck-and-extension",
+  "name": "Single-Leg Bridge Knee Tuck and Extension",
+  "aliases": [],
+  "kind": "strength",
+  "position": "supine",
+  "end_position": "supine",
+  "targets": [
+   "glutes",
+   "core"
+  ],
+  "unilateral": true,
+  "description": "In a single-leg bridge, bend the lifted knee into the chest, extend the leg up to the sky, then lower it straight to hover above the floor."
+ },
+ {
+  "id": "single-leg-bridge-twist-crunch",
+  "name": "Single-Leg Bridge Twist Crunch",
+  "aliases": [],
+  "kind": "strength",
+  "position": "supine",
+  "end_position": "supine",
+  "targets": [
+   "glutes",
+   "obliques"
+  ],
+  "unilateral": true,
+  "description": "From a bridge, shift onto one foot and extend the other leg low. Kick the leg up and twist to touch the opposite elbow to the knee, then open out and lift the hips high."
+ },
+ {
+  "id": "single-leg-bridge-with-leg-kick",
+  "name": "Single-Leg Bridge with Leg Kick",
+  "aliases": [],
+  "kind": "strength",
+  "position": "supine",
+  "end_position": "supine",
+  "targets": [
+   "glutes",
+   "hamstrings",
+   "core"
+  ],
+  "unilateral": true,
+  "description": "Lie down with one foot on the mat and the other leg pointing up. Lower the straight leg and kick it up, then lift the hips into a single-leg bridge and lower them."
+ },
+ {
+  "id": "single-leg-crunch",
+  "name": "Single-Leg Crunch",
+  "aliases": [
+   "Clap Crunch",
+   "Single Leg Crunch with Overhead Clap"
+  ],
+  "kind": "strength",
+  "position": "supine",
+  "end_position": "supine",
+  "targets": [
+   "core"
+  ],
+  "unilateral": true,
+  "description": "Lie on the back with the hands behind the head, one knee hugged in and the other leg straight up or at an angle. Crunch up toward the lifted leg, then lower down."
+ },
+ {
+  "id": "single-leg-raise",
+  "name": "Single-Leg Raise",
+  "aliases": [
+   "Alternating Leg Raise"
+  ],
+  "kind": "strength",
+  "position": "supine",
+  "end_position": "supine",
+  "targets": [
+   "core",
+   "hips"
+  ],
+  "unilateral": true,
+  "description": "Lie flat on the back. Lift one straight leg up to vertical and lower it without touching the floor, on the same leg or alternating legs."
+ },
+ {
+  "id": "single-leg-raise-crunch",
+  "name": "Single-Leg Raise Crunch",
+  "aliases": [],
+  "kind": "strength",
+  "position": "supine",
+  "end_position": "supine",
+  "targets": [
+   "core"
+  ],
+  "unilateral": true,
+  "description": "Lie flat on the back with the hands behind the head. Lift one straight leg to vertical as you curl the upper body toward it, then lower both together."
+ },
+ {
+  "id": "supine-toe-tap",
+  "name": "Supine Toe Tap",
+  "aliases": [
+   "Single-Leg Toe Tap"
+  ],
+  "kind": "strength",
+  "position": "supine",
+  "end_position": "supine",
+  "targets": [
+   "core"
+  ],
+  "unilateral": false,
+  "description": "Lie on the back with the legs in tabletop and the arms down. Lower one foot to tap the toes on the mat, lift it back, then tap the other foot."
+ },
+ {
+  "id": "single-to-double-leg-stretch",
+  "name": "Single-to-Double Leg Stretch",
+  "aliases": [],
+  "kind": "strength",
+  "position": "supine",
+  "end_position": "supine",
+  "targets": [
+   "core"
+  ],
+  "unilateral": false,
+  "description": "Lie on the back with the legs in tabletop and the hands behind the head. Extend one leg and return it, then the other, then extend both legs together and pull them back in."
+ },
+ {
+  "id": "starfish-crunch",
+  "name": "Starfish Crunch",
+  "aliases": [],
+  "kind": "strength",
+  "position": "supine",
+  "end_position": "supine",
+  "targets": [
+   "core"
+  ],
+  "unilateral": false,
+  "description": "Lie on the back with the arms and legs spread wide. Crunch up into a ball hugging the knees, then open back out with control."
+ },
+ {
+  "id": "supine-full-body-stretch",
+  "name": "Supine Full-Body Stretch",
+  "aliases": [],
+  "kind": "stretch",
+  "position": "supine",
+  "end_position": "supine",
+  "targets": [
+   "full_body",
+   "spine"
+  ],
+  "unilateral": false,
+  "description": "Lie on the back, reach the arms overhead and stretch the whole body long from the fingers to the toes."
+ },
+ {
+  "id": "supine-hamstring-stretch",
+  "name": "Supine Hamstring Stretch",
+  "aliases": [
+   "Supine Single-Leg Hamstring Stretch"
+  ],
+  "kind": "stretch",
+  "position": "supine",
+  "end_position": "supine",
+  "targets": [
+   "hamstrings",
+   "calves"
+  ],
+  "unilateral": true,
+  "description": "Lie on the back and raise one straight leg. Hold the back of the thigh or the ankle and pull the leg gently toward you, with the other leg on or just above the mat."
+ },
+ {
+  "id": "windshield-wipers",
+  "name": "Windshield Wipers",
+  "aliases": [
+   "Supine Knee Drops"
+  ],
+  "kind": "strength",
+  "position": "supine",
+  "end_position": "supine",
+  "targets": [
+   "obliques",
+   "core"
+  ],
+  "unilateral": false,
+  "description": "Lie on the back with the legs in tabletop and the arms out to the sides. Lower both knees to one side, bring them back to center, then lower them to the other side."
+ },
+ {
+  "id": "supine-knee-press",
+  "name": "Supine Knee Press",
+  "aliases": [],
+  "kind": "strength",
+  "position": "supine",
+  "end_position": "supine",
+  "targets": [
+   "core"
+  ],
+  "unilateral": false,
+  "description": "Lie with the legs in tabletop. Lift the shoulder blades and push the hands into the knees while the knees push back toward the hands."
+ },
+ {
+  "id": "supine-knee-tuck",
+  "name": "Supine Knee Tuck",
+  "aliases": [
+   "Single-Leg Extension Crunch"
+  ],
+  "kind": "strength",
+  "position": "supine",
+  "end_position": "supine",
+  "targets": [
+   "core"
+  ],
+  "unilateral": true,
+  "description": "Lie on the back with the head and shoulders lifted and one leg straight up or hovering. Draw the other knee in toward the chest and extend it back out to hover, with the arms overhead or reaching as the leg extends."
+ },
+ {
+  "id": "supine-leg-lift-with-arm-circle",
+  "name": "Supine Leg Lift with Arm Circle",
+  "aliases": [],
+  "kind": "strength",
+  "position": "supine",
+  "end_position": "supine",
+  "targets": [
+   "core",
+   "shoulders"
+  ],
+  "unilateral": true,
+  "description": "Lie on the back with one knee bent. Lift the other straight leg while the arms sweep in a big circle overhead and around."
+ },
+ {
+  "id": "supine-legs-up-stretch",
+  "name": "Supine Legs-Up Stretch",
+  "aliases": [],
+  "kind": "stretch",
+  "position": "supine",
+  "end_position": "supine",
+  "targets": [
+   "hamstrings"
+  ],
+  "unilateral": false,
+  "description": "Lie on the back and extend both legs straight up to the sky. Hold, and rub the backs of the legs with the hands."
+ },
+ {
+  "id": "supine-spinal-twist",
+  "name": "Supine Spinal Twist",
+  "aliases": [
+   "Windshield Wiper Knees"
+  ],
+  "kind": "stretch",
+  "position": "supine",
+  "end_position": "supine",
+  "targets": [
+   "spine",
+   "lower_back",
+   "obliques"
+  ],
+  "unilateral": true,
+  "description": "Lie on the back with the arms open. Let both bent knees drop to one side and turn the head the other way, and hold, or sway the knees from side to side with the feet on the mat."
+ },
+ {
+  "id": "supine-tabletop-hold",
+  "name": "Supine Tabletop Hold",
+  "aliases": [],
+  "kind": "strength",
+  "position": "supine",
+  "end_position": "supine",
+  "targets": [
+   "core"
+  ],
+  "unilateral": false,
+  "description": "Lie on the back with the knees bent to 90 degrees over the hips and the arms reaching up. Hold."
+ },
+ {
+  "id": "supported-bridge",
+  "name": "Supported Bridge",
+  "aliases": [],
+  "kind": "yoga_pose",
+  "position": "supine",
+  "end_position": "supine",
+  "targets": [
+   "lower_back",
+   "hips"
+  ],
+  "unilateral": false,
+  "description": "Lie on the back with the feet on the mat. Lift the hips and slide a block under the sacrum, then rest the hips on it."
+ },
+ {
+  "id": "tabletop-leg-extension",
+  "name": "Tabletop Leg Extension",
+  "aliases": [],
+  "kind": "strength",
+  "position": "supine",
+  "end_position": "supine",
+  "targets": [
+   "core"
+  ],
+  "unilateral": false,
+  "description": "Lie on the back with the legs in tabletop and the arms reaching up. Straighten one leg out long, bring it back in, then extend the other leg."
+ },
+ {
+  "id": "teaser",
+  "name": "Teaser",
+  "aliases": [],
+  "kind": "strength",
+  "position": "supine",
+  "end_position": "supine",
+  "targets": [
+   "core",
+   "hips"
+  ],
+  "unilateral": false,
+  "description": "Lie on the back. Breathe out and roll up into a V shape with the legs lifted and the arms reaching toward the feet, then lower down with control."
+ },
+ {
+  "id": "toe-tap",
+  "name": "Toe Tap",
+  "aliases": [],
+  "kind": "strength",
+  "position": "supine",
+  "end_position": "supine",
+  "targets": [
+   "core"
+  ],
+  "unilateral": false,
+  "description": "Lie on the back with the legs in tabletop and the arms up. Tap one toe down as the opposite arm reaches overhead and switch, then lower both feet and both arms together."
+ },
+ {
+  "id": "toe-tap-to-leg-extension",
+  "name": "Toe Tap to Leg Extension",
+  "aliases": [],
+  "kind": "strength",
+  "position": "supine",
+  "end_position": "supine",
+  "targets": [
+   "core"
+  ],
+  "unilateral": false,
+  "description": "Start in tabletop on the back. Tap one foot to the mat, extend both legs out, bend both knees back in, and switch sides."
+ },
+ {
+  "id": "twisted-single-toe-tap",
+  "name": "Twisted Single Toe Tap",
+  "aliases": [
+   "Toe Tap with Twist"
+  ],
+  "kind": "strength",
+  "position": "supine",
+  "end_position": "supine",
+  "targets": [
+   "obliques",
+   "core"
+  ],
+  "unilateral": false,
+  "description": "Lie on the back with the legs in tabletop and the hands behind the head. Lower one foot to tap the mat while you twist the opposite elbow toward the other knee, then switch."
+ },
+ {
+  "id": "twisted-crunch",
+  "name": "Twisted Crunch",
+  "aliases": [
+   "Twisted Single-Leg Raise",
+   "Twisted Crunch Leg Lower",
+   "Single Leg Lower"
+  ],
+  "kind": "strength",
+  "position": "supine",
+  "end_position": "supine",
+  "targets": [
+   "obliques",
+   "core"
+  ],
+  "unilateral": true,
+  "description": "Lie on the back, curl up and twist to one side, with one leg extended up or one knee bent in. Hold the twist with the hands reaching across or behind the head, and raise or lower the other straight leg if you like."
+ },
+ {
+  "id": "wheel-pose",
+  "name": "Wheel Pose",
+  "aliases": [],
+  "kind": "yoga_pose",
+  "position": "supine",
+  "end_position": "supine",
+  "targets": [
+   "spine",
+   "shoulders",
+   "chest"
+  ],
+  "unilateral": false,
+  "description": "Lie on the back with the feet flat and the hands beside the head. Press through the hands and feet to lift the whole body into a backbend and hold."
+ }
+]

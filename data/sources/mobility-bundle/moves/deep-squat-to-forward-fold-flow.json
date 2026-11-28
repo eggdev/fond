@@ -1,0 +1,38 @@
+{
+  "id": "deep-squat-to-forward-fold-flow",
+  "name": "Deep Squat to Forward Fold Flow",
+  "kind": "mobility",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+    "hamstrings",
+    "calves",
+    "ankles",
+    "hips",
+    "lower_back"
+  ],
+  "unilateral": false,
+  "description": "Sit in a deep squat with both hands flat on the mat in front of the feet. Keep the hands down and lift the hips until the legs are almost straight in a forward fold. Bend the knees and lower back into the squat, lifting the chest.",
+  "cues": [
+    "Keep the hands planted the whole time.",
+    "Let the head hang in the fold.",
+    "Move smoothly with the breath."
+  ],
+  "mode": "reps",
+  "rep_s": 4.2,
+  "equipment": [],
+  "videos": [
+    "571316b8fa86442c8bdaf6c2e2ee4e17"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "mobility",
+    "limits": ""
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": "squat-raises"
+  },
+  "confidence": "high",
+  "notes": "Filmed from the front. Same movement as squat-raises. About 4.2 s per rep. In the squat the coach lifts the chest and looks forward a little more than the figure does."
+}

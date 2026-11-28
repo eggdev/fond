@@ -1,0 +1,19 @@
+{
+  "id": "midline-banded-lunge",
+  "name": "Midline Banded Lunge",
+  "kind": "strength",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": ["knees", "quads", "glutes", "hips"],
+  "unilateral": true,
+  "description": "Stand in a split stance with a band looped around the front knee and pulling it sideways, hands on the hips. Lower slowly straight down until the back knee nearly touches the floor, keeping the front knee pointing forward against the band, then rise back up.",
+  "cues": ["Do not let the band pull the knee inward or outward.", "Lower slowly and stay tall.", "Keep the weight on the front foot."],
+  "mode": "reps",
+  "rep_s": 4.5,
+  "equipment": ["band"],
+  "videos": ["3e7c0787a423408f8a50dd71b9822d99"],
+  "animation": {"status": "done", "motion": "own", "limits": ""},
+  "same_as": {"library_id": null, "mobility_id": null},
+  "confidence": "medium",
+  "notes": "Gym clip with captions, a narrator inset and cuts between a side and a front view. The band runs from a rack to the front knee. The written tips describe stepping back into each lunge, but the clip shows a split squat with the feet staying in place, so the motion follows the clip. Slow, about 4.5 s per rep. The band is not drawn."
+}

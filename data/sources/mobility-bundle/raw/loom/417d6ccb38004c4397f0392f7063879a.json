@@ -1,0 +1,25 @@
+{
+ "provider": "loom",
+ "id": "417d6ccb38004c4397f0392f7063879a",
+ "share_url": "https://www.loom.com/share/417d6ccb38004c4397f0392f7063879a",
+ "oembed_url": "https://www.loom.com/v1/oembed?url=https%3A%2F%2Fwww.loom.com%2Fshare%2F417d6ccb38004c4397f0392f7063879a",
+ "fetched_at": "2026-11-16T15:18:02Z",
+ "status": "ok",
+ "http_status": 200,
+ "error": null,
+ "blocks_linking": 1,
+ "oembed": {
+  "type": "video",
+  "version": "1.0",
+  "html": "<iframe src=\"https://www.loom.com/embed/417d6ccb38004c4397f0392f7063879a\" frameborder=\"0\" width=\"3840\" height=\"2880\" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>",
+  "height": 2880,
+  "width": 3840,
+  "provider_name": "Loom",
+  "provider_url": "https://www.loom.com",
+  "thumbnail_height": 2880,
+  "thumbnail_width": 3840,
+  "thumbnail_url": "https://cdn.loom.com/sessions/thumbnails/417d6ccb38004c4397f0392f7063879a-00001.gif",
+  "duration": 36.231667,
+  "title": "Table Top Kick Back + Out (L)"
+ }
+}

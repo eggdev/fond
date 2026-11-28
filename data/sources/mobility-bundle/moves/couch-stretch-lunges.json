@@ -1,0 +1,19 @@
+{
+  "id": "couch-stretch-lunges",
+  "name": "Couch Stretch Lunge",
+  "kind": "mobility",
+  "position": "kneeling",
+  "end_position": "kneeling",
+  "targets": ["hip_flexors", "quads", "hips", "knees"],
+  "unilateral": true,
+  "description": "Kneel with the back knee at the base of a box or wall and the back shin standing straight up against it, the front foot flat well ahead. From upright with the hips back toward the box, slide the hips forward over the front foot, then return to the upright start.",
+  "cues": ["Keep the chest tall the whole time.", "Hands stay on the hips.", "Move slowly through the full range."],
+  "mode": "reps",
+  "rep_s": 3.0,
+  "equipment": ["box"],
+  "videos": ["58e07125cd07477e935086ae2e481d79"],
+  "animation": {"status": "done", "motion": "mobility", "limits": ""},
+  "same_as": {"library_id": null, "mobility_id": "couch-stretch-wall-lunges"},
+  "confidence": "high",
+  "notes": "Filmed from a front angle in a gym, with the back shin against a wooden box and the hands on the hips. About 3 s per rep. Same movement as couch-stretch-wall-lunges (and couch-stretch-lunges-full-range), so it uses that motion. The box is not drawn."
+}

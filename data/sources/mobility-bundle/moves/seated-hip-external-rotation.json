@@ -1,0 +1,19 @@
+{
+  "id": "seated-hip-external-rotation",
+  "name": "Seated Hip External Rotation",
+  "kind": "mobility",
+  "position": "seated",
+  "end_position": "seated",
+  "targets": ["hips", "glutes", "outer_thighs"],
+  "unilateral": true,
+  "description": "Sit upright on a box or bench with the knees bent to a right angle, feet on the floor and hands on the edge beside the hips. Keep one knee where it is and lift that foot, swinging it inward past the other shin as far as the hip allows. Bring it back to the floor and repeat.",
+  "cues": ["The knee stays still; only the shin swings.", "Sit tall and keep the hips level.", "Pause briefly at the end of the swing."],
+  "mode": "reps",
+  "rep_s": 3.5,
+  "equipment": ["box"],
+  "videos": ["78f9b1b283e74ea1824e3ec954ab8a9b"],
+  "animation": {"status": "done", "motion": "own", "limits": ""},
+  "same_as": {"library_id": null, "mobility_id": null},
+  "confidence": "medium",
+  "notes": "Gym clip with burned-in captions and a narrator inset; the coach sits on a 50 cm box, filmed from the front and the side. The box is not drawn, so the figure's hips float at box height. Each swing takes about 3 to 4 s with a short hold. seated-up-internal-rotation is the opposite swing (foot outward) from the same seat."
+}

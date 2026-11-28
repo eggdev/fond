@@ -1,0 +1,37 @@
+{
+  "id": "bear-sit-rocking",
+  "name": "Bear Sit Rocking",
+  "kind": "mobility",
+  "position": "seated",
+  "end_position": "seated",
+  "targets": [
+    "inner_thighs",
+    "hips",
+    "hamstrings",
+    "lower_back"
+  ],
+  "unilateral": false,
+  "description": "Sit on the floor with the legs straight and spread very wide, hands on the mat in front of the hips. Tip the hips and chest forward toward the floor between the legs, letting the elbows bend, then rock back up to sitting tall.",
+  "cues": [
+    "Keep the legs straight with the toes up.",
+    "Lead the rock with the hips, not just the head.",
+    "Stay relaxed and rhythmic."
+  ],
+  "mode": "reps",
+  "rep_s": 2.6,
+  "equipment": [],
+  "videos": [
+    "b1421b3e86a44ed5a660001dd5d43241"
+  ],
+  "animation": {
+    "status": "approximate",
+    "motion": "own",
+    "limits": "The figure tips forward with a straight back and a fixed pelvis; the coach rolls the pelvis forward and rounds the back a little."
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "Filmed from the front. About 2.6 s per rock forward and back. The coach's legs are spread wider than the figure's (about 130 degrees between them)."
+}

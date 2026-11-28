@@ -1,0 +1,25 @@
+{
+ "provider": "loom",
+ "id": "60bcead0db5c4f72840fc7caab96e96a",
+ "share_url": "https://www.loom.com/share/60bcead0db5c4f72840fc7caab96e96a",
+ "oembed_url": "https://www.loom.com/v1/oembed?url=https%3A%2F%2Fwww.loom.com%2Fshare%2F60bcead0db5c4f72840fc7caab96e96a",
+ "fetched_at": "2026-11-16T15:18:31Z",
+ "status": "ok",
+ "http_status": 200,
+ "error": null,
+ "blocks_linking": 1,
+ "oembed": {
+  "type": "video",
+  "version": "1.0",
+  "html": "<iframe src=\"https://www.loom.com/embed/60bcead0db5c4f72840fc7caab96e96a\" frameborder=\"0\" width=\"3840\" height=\"2880\" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>",
+  "height": 2880,
+  "width": 3840,
+  "provider_name": "Loom",
+  "provider_url": "https://www.loom.com",
+  "thumbnail_height": 2880,
+  "thumbnail_width": 3840,
+  "thumbnail_url": "https://cdn.loom.com/sessions/thumbnails/60bcead0db5c4f72840fc7caab96e96a-00001.gif",
+  "duration": 20.473333,
+  "title": "90/90 Get Ups (L)"
+ }
+}

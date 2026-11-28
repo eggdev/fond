@@ -1,0 +1,25 @@
+{
+ "provider": "loom",
+ "id": "ec1a7d78665345af8fc9417858b1d64c",
+ "share_url": "https://www.loom.com/share/ec1a7d78665345af8fc9417858b1d64c",
+ "oembed_url": "https://www.loom.com/v1/oembed?url=https%3A%2F%2Fwww.loom.com%2Fshare%2Fec1a7d78665345af8fc9417858b1d64c",
+ "fetched_at": "2026-11-16T15:20:22Z",
+ "status": "ok",
+ "http_status": 200,
+ "error": null,
+ "blocks_linking": 3,
+ "oembed": {
+  "type": "video",
+  "version": "1.0",
+  "html": "<iframe src=\"https://www.loom.com/embed/ec1a7d78665345af8fc9417858b1d64c\" frameborder=\"0\" width=\"2560\" height=\"1920\" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>",
+  "height": 1920,
+  "width": 2560,
+  "provider_name": "Loom",
+  "provider_url": "https://www.loom.com",
+  "thumbnail_height": 1920,
+  "thumbnail_width": 2560,
+  "thumbnail_url": "https://cdn.loom.com/sessions/thumbnails/ec1a7d78665345af8fc9417858b1d64c-373c8d728cc5aed3.gif",
+  "duration": 26.433333,
+  "title": "Active Hang"
+ }
+}

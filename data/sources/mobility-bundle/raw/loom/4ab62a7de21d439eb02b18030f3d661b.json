@@ -1,0 +1,25 @@
+{
+ "provider": "loom",
+ "id": "4ab62a7de21d439eb02b18030f3d661b",
+ "share_url": "https://www.loom.com/share/4ab62a7de21d439eb02b18030f3d661b",
+ "oembed_url": "https://www.loom.com/v1/oembed?url=https%3A%2F%2Fwww.loom.com%2Fshare%2F4ab62a7de21d439eb02b18030f3d661b",
+ "fetched_at": "2026-11-16T15:18:10Z",
+ "status": "ok",
+ "http_status": 200,
+ "error": null,
+ "blocks_linking": 5,
+ "oembed": {
+  "type": "video",
+  "version": "1.0",
+  "html": "<iframe src=\"https://www.loom.com/embed/4ab62a7de21d439eb02b18030f3d661b\" frameborder=\"0\" width=\"2560\" height=\"1920\" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>",
+  "height": 1920,
+  "width": 2560,
+  "provider_name": "Loom",
+  "provider_url": "https://www.loom.com",
+  "thumbnail_height": 1920,
+  "thumbnail_width": 2560,
+  "thumbnail_url": "https://cdn.loom.com/sessions/thumbnails/4ab62a7de21d439eb02b18030f3d661b-8f50bcef5992c2cd.gif",
+  "duration": 50.633333,
+  "title": "Couch stretch lunges weighted"
+ }
+}

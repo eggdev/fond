@@ -1,0 +1,39 @@
+{
+  "id": "couch-stretch-wall-lunges",
+  "name": "Couch Stretch Wall Lunge",
+  "kind": "stretch",
+  "position": "kneeling",
+  "end_position": "kneeling",
+  "targets": [
+    "hip_flexors",
+    "quads",
+    "hips"
+  ],
+  "unilateral": true,
+  "description": "Kneel with the back knee at the foot of a wall and the back shin straight up against it, front foot flat ahead. From upright with the hips back, which gives the deepest stretch, glide the hips forward with a slight lean, then come back to tall.",
+  "cues": [
+    "Keep the back shin against the wall.",
+    "Squeeze the glute of the kneeling leg.",
+    "Return to a tall chest each rep."
+  ],
+  "mode": "reps",
+  "rep_s": 3.0,
+  "equipment": [
+    "wall"
+  ],
+  "videos": [
+    "0e52cadc0bdd4eac89e21f6c47f8d6ea",
+    "80dc56c5667b4d65878a7c432dfe861d"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "own",
+    "limits": ""
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "Filmed from a front angle. About 3 s per rep. The coach lets the arms hang and sometimes touches the floor beside the back knee; the motion keeps the hands on the hips. The wall is not drawn."
+}

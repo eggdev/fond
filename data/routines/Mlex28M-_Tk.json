@@ -1,0 +1,393 @@
+{
+  "video_id": "Mlex28M-_Tk",
+  "title": "Best Arm Toning Exercises For Summer ♥ 5 Minutes Miracle | Mantinani",
+  "url": "https://www.youtube.com/watch?v=Mlex28M-_Tk",
+  "duration_s": 397,
+  "workout_start_s": 66,
+  "workout_end_s": 363,
+  "style": "pilates",
+  "focus": [
+    "arms",
+    "shoulders",
+    "core"
+  ],
+  "equipment": [],
+  "notes": "The arm moves are done kneeling at the center of the mat. The routine ends with knee push-ups and shoulder taps in a plank.",
+  "segments": [
+    {
+      "n": 1,
+      "start_s": 66,
+      "end_s": 74,
+      "phase": "warmup",
+      "name": "Overhead Reach Breath",
+      "exercise_id": "kneeling-overhead-reach",
+      "kind": "breath",
+      "mode": "reps",
+      "position": "kneeling",
+      "side": "both",
+      "reps": 1,
+      "targets": [
+        "shoulders",
+        "spine"
+      ],
+      "description": "Kneel tall. Breathe in and reach both arms up overhead, then breathe out and lower the arms with the palms facing down.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 2,
+      "start_s": 74,
+      "end_s": 91,
+      "phase": "main",
+      "name": "Arm Circles Forward",
+      "exercise_id": "arm-circles-forward",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "kneeling",
+      "side": "both",
+      "reps": 20,
+      "targets": [
+        "shoulders",
+        "arms"
+      ],
+      "description": "With both arms straight out to the sides at shoulder height and the palms down, draw small fast circles in the forward direction.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 3,
+      "start_s": 91,
+      "end_s": 104,
+      "phase": "main",
+      "name": "Arm Circles Backward",
+      "exercise_id": "arm-circles-backward",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "kneeling",
+      "side": "both",
+      "reps": 20,
+      "targets": [
+        "shoulders",
+        "arms"
+      ],
+      "description": "With both arms straight out to the sides at shoulder height, draw small fast circles in the backward direction.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 4,
+      "start_s": 106,
+      "end_s": 131,
+      "phase": "main",
+      "name": "Lateral Arm Reach",
+      "exercise_id": "lateral-arm-reach",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "kneeling",
+      "side": "alternating",
+      "reps": 8,
+      "targets": [
+        "shoulders",
+        "arms",
+        "obliques"
+      ],
+      "description": "Kneel with both arms straight out to the sides at shoulder height. Reach the arms out toward one side, return to center, and repeat.",
+      "cues": [
+        "Keep the arms in one straight line"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "n": 5,
+      "start_s": 131,
+      "end_s": 138,
+      "phase": "main",
+      "name": "V Arm Hold",
+      "exercise_id": "angel-arm-pumps",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "kneeling",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "shoulders",
+        "arms"
+      ],
+      "description": "Turn the palms up and lift both straight arms into a V shape above the head. Hold for one breath.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 6,
+      "start_s": 138,
+      "end_s": 171,
+      "phase": "main",
+      "name": "Front, Overhead and Side Arm Raises",
+      "exercise_id": "front-overhead-and-side-arm-raises",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "kneeling",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "shoulders",
+        "arms",
+        "upper_back"
+      ],
+      "description": "With straight arms, move through three positions in a loop: arms straight up, arms forward at shoulder height, then arms out to the sides at shoulder height.",
+      "cues": [
+        "Press the arms out to the sides with power",
+        "Keep the core tight"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 7,
+      "start_s": 171,
+      "end_s": 183,
+      "phase": "main",
+      "name": "Wrist Flexion and Extension",
+      "exercise_id": "wrist-flexion-and-extension",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "kneeling",
+      "side": "both",
+      "reps": 10,
+      "variation": "arms held straight out to the sides",
+      "targets": [
+        "wrists",
+        "arms",
+        "shoulders"
+      ],
+      "description": "Hold both arms straight out to the sides at shoulder height. Turn the palms down, then up, moving only from the wrists.",
+      "cues": [
+        "Keep the arms in one straight line"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 8,
+      "start_s": 183,
+      "end_s": 195,
+      "phase": "main",
+      "name": "Angel Arm Pumps",
+      "exercise_id": "angel-arm-pumps",
+      "kind": "strength",
+      "mode": "pulse",
+      "position": "kneeling",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "shoulders",
+        "arms"
+      ],
+      "description": "Lift both straight arms up into a high V. Pump the arms upward in small fast pulses.",
+      "cues": [],
+      "confidence": "low"
+    },
+    {
+      "n": 9,
+      "start_s": 195,
+      "end_s": 228,
+      "phase": "main",
+      "name": "Bent-Arm Elbow Squeeze",
+      "exercise_id": "bent-arm-elbow-squeeze",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "kneeling",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "shoulders",
+        "chest",
+        "upper_back"
+      ],
+      "description": "Lift the elbows to shoulder height and bend them to 90 degrees with the forearms pointing up. Bring the elbows together in front of the face, then open them wide to the sides.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 10,
+      "start_s": 228,
+      "end_s": 237,
+      "phase": "main",
+      "name": "Arm Circles Forward",
+      "exercise_id": "arm-circles-forward",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "kneeling",
+      "side": "both",
+      "reps": 20,
+      "variation": "hands in fists",
+      "targets": [
+        "shoulders",
+        "arms"
+      ],
+      "description": "With both arms straight out to the sides at shoulder height and the hands in fists, draw small fast circles in the forward direction.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 11,
+      "start_s": 237,
+      "end_s": 249,
+      "phase": "main",
+      "name": "Arm Circles Backward",
+      "exercise_id": "arm-circles-backward",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "kneeling",
+      "side": "both",
+      "reps": 20,
+      "variation": "hands in fists",
+      "targets": [
+        "shoulders",
+        "arms"
+      ],
+      "description": "With both arms straight out to the sides at shoulder height and the hands in fists, draw small fast circles in the backward direction.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 12,
+      "start_s": 249,
+      "end_s": 260,
+      "phase": "main",
+      "name": "Lateral Arm Hold",
+      "exercise_id": "lateral-arm-hold",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "kneeling",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "shoulders",
+        "arms"
+      ],
+      "description": "Open the hands and hold both arms still, straight out to the sides at shoulder height.",
+      "cues": [
+        "Drop the shoulders down",
+        "Pull the belly button toward the spine",
+        "Take a deep breath in"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 13,
+      "start_s": 260,
+      "end_s": 272,
+      "phase": "main",
+      "name": "Angel Arm Pumps",
+      "exercise_id": "angel-arm-pumps",
+      "kind": "strength",
+      "mode": "pulse",
+      "position": "kneeling",
+      "side": "both",
+      "reps": 20,
+      "targets": [
+        "shoulders",
+        "arms"
+      ],
+      "description": "Lift both straight arms up into a high V. Pump the arms upward in small fast pulses.",
+      "cues": [],
+      "confidence": "low"
+    },
+    {
+      "n": 14,
+      "start_s": 272,
+      "end_s": 284,
+      "phase": "main",
+      "name": "V Arm Hold",
+      "exercise_id": "angel-arm-pumps",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "kneeling",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "shoulders",
+        "arms"
+      ],
+      "description": "Keep both straight arms lifted and hold them still, then reach up to the sky and lower the arms all the way down.",
+      "cues": [
+        "Do not drop the arms",
+        "Breathe in deeply and breathe out"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "n": 15,
+      "start_s": 284,
+      "end_s": 325,
+      "phase": "main",
+      "name": "Kneeling Triceps Push-Up",
+      "exercise_id": "kneeling-triceps-push-up",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "plank",
+      "side": "both",
+      "reps": 15,
+      "variation": "on the knees, elbows close to the body",
+      "targets": [
+        "arms",
+        "chest",
+        "shoulders"
+      ],
+      "description": "Come onto the hands and knees with the hands close together. Bend the elbows close to the sides to lower the chest, then push back up.",
+      "cues": [
+        "Keep the elbows close to the body",
+        "Keep the hands close together"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 16,
+      "start_s": 325,
+      "end_s": 335,
+      "phase": "main",
+      "name": "Plank",
+      "exercise_id": "high-plank",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "plank",
+      "side": "both",
+      "reps": null,
+      "variation": "on the hands",
+      "targets": [
+        "core",
+        "shoulders",
+        "arms"
+      ],
+      "description": "Tuck the toes and lift the knees off the mat into a high plank on the hands. Hold.",
+      "cues": [
+        "Engage the core"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 17,
+      "start_s": 337,
+      "end_s": 363,
+      "phase": "main",
+      "name": "Plank Shoulder Tap",
+      "exercise_id": "plank-shoulder-tap",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "plank",
+      "side": "alternating",
+      "reps": 20,
+      "targets": [
+        "core",
+        "shoulders",
+        "arms"
+      ],
+      "description": "In a high plank with the feet slightly apart, lift one hand to tap the opposite shoulder, then switch hands.",
+      "cues": [
+        "Open the feet a little for balance",
+        "Keep the core strong",
+        "Shift the weight from one hand to the other"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "id": "staggered-stance-rdl-with-leg-lift",
+  "name": "Staggered Stance RDL With Leg Lift",
+  "kind": "mobility",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+    "hamstrings",
+    "glutes",
+    "lower_back"
+  ],
+  "unilateral": false,
+  "description": "Stand with one foot slightly forward and the other back on its toes, hands on the hips. Hinge forward with a flat back and soft knees, and at the bottom lift the back foot off the floor behind you with the knee bent. Put the foot down again, stand up, and switch legs.",
+  "cues": [
+    "Keep the hips level as the foot lifts.",
+    "Lift the foot gently; it is a balance, not a kick."
+  ],
+  "mode": "reps",
+  "rep_s": 10.6,
+  "equipment": [],
+  "videos": [
+    "47c99b04820b443d9cfe2b265e3bb2bf"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "own",
+    "limits": ""
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "Filmed from the side outdoors. About 5.3 s per rep, including a short balance with the foot lifted. The coach's text says the legs alternate; the side view does not show it clearly, so rep_s counts one rep on each leg. Built on the staggered-rdl motion with an added lift keyframe."
+}

@@ -1,0 +1,23 @@
+{
+  "id": "wrist-twisters",
+  "name": "Wrist Twisters",
+  "kind": "mobility",
+  "position": "all_fours",
+  "end_position": "all_fours",
+  "targets": ["wrists", "elbows", "arms"],
+  "unilateral": false,
+  "description": "Kneel on all fours with the palms flat and the fingers spread. Keeping the hands fixed on the mat, twist both arms so the elbows turn out to the sides and then back toward the knees, in a steady rhythm.",
+  "cues": ["Keep the whole palm pressed into the mat.", "Let the twist come from the shoulders down to the wrists.", "Move smoothly and stay within a comfortable range."],
+  "mode": "reps",
+  "rep_s": 1.4,
+  "equipment": [],
+  "videos": ["e06b8d5882e747ca9625587ea15595c1"],
+  "animation": {
+    "status": "approximate",
+    "motion": "own",
+    "limits": "The figure cannot twist the forearm or show the wrist; the arm twist is drawn as the elbows swinging between pointing back and pointing out with a slight bend."
+  },
+  "same_as": {"library_id": null, "mobility_id": null},
+  "confidence": "low",
+  "notes": "Filmed from the front in a gym, with the hair often hiding the arms. About 1.2 to 1.5 s per twist out and back, done for 60 s. The coach's body also sways a little from side to side, which the figure does not show."
+}

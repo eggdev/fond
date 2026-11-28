@@ -1,0 +1,38 @@
+{
+  "id": "cossack-squat-with-rotation",
+  "name": "Cossack Squat with Rotation",
+  "kind": "mobility",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+    "inner_thighs",
+    "hamstrings",
+    "upper_back",
+    "hips",
+    "shoulders"
+  ],
+  "unilateral": false,
+  "description": "Start in a very wide fold with the hands on the mat. Sink into a deep bend over one leg, keep the opposite hand down and turn the chest toward the bent knee while the other arm reaches up to the ceiling. Bring the hand back down, rise through the fold and repeat on the other side.",
+  "cues": [
+    "Keep the straight leg long, toes up.",
+    "Follow the top hand with your eyes.",
+    "Breathe out as you turn."
+  ],
+  "mode": "flow",
+  "rep_s": 11,
+  "equipment": [],
+  "videos": [
+    "b0b31dee8c6d4253842aed82abf0c3b4"
+  ],
+  "animation": {
+    "status": "approximate",
+    "motion": "own",
+    "limits": "The spine stays straight, so the twist is shown as a turn of the whole chest."
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "Filmed from the front. About 5.5 s per side, 11 s for both. The arm that reaches up is on the side of the bent leg; the other hand stays on the mat near the bent foot. Built from the cossack-squat-flow keyframes."
+}

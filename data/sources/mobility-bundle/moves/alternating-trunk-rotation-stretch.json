@@ -1,0 +1,37 @@
+{
+  "id": "alternating-trunk-rotation-stretch",
+  "name": "Alternating Trunk Rotation Stretch",
+  "kind": "stretch",
+  "position": "seated",
+  "end_position": "seated",
+  "targets": [
+    "spine",
+    "obliques",
+    "lower_back",
+    "glutes"
+  ],
+  "unilateral": false,
+  "description": "Sit with one leg straight and the other knee bent, foot flat on the mat. Turn the chest toward the bent knee, hook the opposite elbow outside it and place the other hand on the mat behind you. Sit tall in the twist, then turn back, swap the legs and twist to the other side.",
+  "cues": [
+    "Grow tall through the spine before you turn.",
+    "Use the elbow on the knee to ease a little further.",
+    "Unwind slowly before changing legs."
+  ],
+  "mode": "flow",
+  "rep_s": 13.0,
+  "equipment": [],
+  "videos": [
+    "e197164907c2439fa6f0ec4a26821d4e"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "own",
+    "limits": "The twist is drawn as a turn of the whole trunk; the spine itself does not rotate."
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "Filmed from the front at an angle. About 6.5 s per side including a short hold, with the legs swapped between sides, so about 13 s for both sides. The dose is given per side, but the clip always alternates, so unilateral is false."
+}

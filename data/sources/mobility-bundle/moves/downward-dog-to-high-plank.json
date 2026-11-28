@@ -1,0 +1,19 @@
+{
+  "id": "downward-dog-to-high-plank",
+  "name": "Downward Dog to High Plank",
+  "kind": "mobility",
+  "position": "plank",
+  "end_position": "plank",
+  "targets": ["shoulders", "hamstrings", "calves", "core"],
+  "unilateral": false,
+  "description": "Start in downward dog with the hips high. Roll the body forward until the shoulders are over the hands in a straight-arm plank, then push the hips up and back into the dog again. Hands and feet do not move.",
+  "cues": ["Move slowly and smoothly between the two shapes.", "Breathe in at the top, breathe out in the plank.", "Keep the body long in the plank."],
+  "mode": "flow",
+  "rep_s": 4.4,
+  "equipment": [],
+  "videos": ["1a2da2578dd84b45a4e37eae9379f236"],
+  "animation": {"status": "done", "motion": "own", "limits": ""},
+  "same_as": {"library_id": "plank-to-downward-dog-flow", "mobility_id": null},
+  "confidence": "high",
+  "notes": "Filmed from the side. One plank-to-dog-to-plank pass takes about 4.4 s, done for one minute. The coach's shoulders travel slightly past the hands in the plank. The first-library plank-to-downward-dog-flow has no motion file."
+}

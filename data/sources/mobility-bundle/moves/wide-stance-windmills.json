@@ -1,0 +1,39 @@
+{
+  "id": "wide-stance-windmills",
+  "name": "Wide Stance Windmills",
+  "kind": "mobility",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+    "spine",
+    "hamstrings",
+    "inner_thighs",
+    "obliques",
+    "shoulders"
+  ],
+  "unilateral": false,
+  "description": "Stand with the feet very wide and the legs straight, folding forward from the hips. Sway the trunk down toward one foot, hold that ankle with the hand on the same side and turn the chest open as the other arm reaches for the ceiling. Fold back through the middle and repeat to the other side.",
+  "cues": [
+    "Watch the top hand as it rises.",
+    "Keep both legs long.",
+    "Use the grip on the ankle to turn a little further."
+  ],
+  "mode": "flow",
+  "rep_s": 7.0,
+  "equipment": [],
+  "videos": [
+    "afc0a5d3c41d49c29c4a4064af1505df",
+    "1a11d9edad3749d18e1290a2e9ce2512"
+  ],
+  "animation": {
+    "status": "approximate",
+    "motion": "own",
+    "limits": "The torso is one straight bone, so the twist and the side bend of the spine are shown as a tilt and turn of the whole trunk; the grip on the ankle is not drawn."
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "Both clips are filmed from the front with the mat running across the picture. About 3.2 to 3.6 s per side, so about 7 s for both sides. In the clips the chest turns a little further on one side than the other; the motion shows the same turn on both sides."
+}

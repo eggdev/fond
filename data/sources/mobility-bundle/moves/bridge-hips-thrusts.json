@@ -1,0 +1,36 @@
+{
+  "id": "bridge-hips-thrusts",
+  "name": "Bridge Hip Thrusts",
+  "kind": "strength",
+  "position": "supine",
+  "end_position": "supine",
+  "targets": [
+    "glutes",
+    "hamstrings",
+    "lower_back"
+  ],
+  "unilateral": false,
+  "description": "Lie on your back with the knees bent and the feet flat. Tilt the pelvis back, then drive the hips up until the body is straight from the shoulders to the knees, squeeze the glutes and hold for a moment. Lower slowly.",
+  "cues": [
+    "Tuck the tailbone before lifting.",
+    "Hold and squeeze at the top.",
+    "Push through the heels."
+  ],
+  "mode": "reps",
+  "rep_s": 3.7,
+  "equipment": [],
+  "videos": [
+    "d65fc3cb840b4986979548c26109b10d"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "library",
+    "limits": "The coach keeps the hands behind the head; the library figure has the arms by the sides."
+  },
+  "same_as": {
+    "library_id": "glute-bridge",
+    "mobility_id": null
+  },
+  "confidence": "high",
+  "notes": "Filmed from the side at an angle. About 3.7 s per rep. The dose says each side, but both legs work together, so unilateral is false."
+}

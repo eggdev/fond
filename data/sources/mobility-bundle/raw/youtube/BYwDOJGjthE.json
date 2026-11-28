@@ -1,0 +1,26 @@
+{
+ "provider": "youtube",
+ "id": "BYwDOJGjthE",
+ "share_url": "https://www.youtube.com/watch?v=BYwDOJGjthE",
+ "oembed_url": "https://www.youtube.com/oembed?format=json&url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DBYwDOJGjthE",
+ "fetched_at": "2026-11-16T15:20:40Z",
+ "status": "ok",
+ "http_status": 200,
+ "error": null,
+ "blocks_linking": 1,
+ "oembed": {
+  "title": "Day 22 - 30 Full Body Mobility Follow Along | 30 Day Mobility Challenge",
+  "author_name": "Elastaboy 😎",
+  "author_url": "https://www.youtube.com/@elastaboy_",
+  "type": "video",
+  "height": 113,
+  "width": 200,
+  "version": "1.0",
+  "provider_name": "YouTube",
+  "provider_url": "https://www.youtube.com/",
+  "thumbnail_height": 360,
+  "thumbnail_width": 480,
+  "thumbnail_url": "https://i.ytimg.com/vi/BYwDOJGjthE/hqdefault.jpg",
+  "html": "<iframe width=\"200\" height=\"113\" src=\"https://www.youtube.com/embed/BYwDOJGjthE?feature=oembed\" frameborder=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen title=\"Day 22 - 30 Full Body Mobility Follow Along | 30 Day Mobility Challenge\"></iframe>"
+ }
+}

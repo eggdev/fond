@@ -1,0 +1,35 @@
+{
+  "id": "staggered-good-mornings",
+  "name": "Staggered Good Mornings",
+  "kind": "mobility",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+    "hamstrings",
+    "glutes",
+    "lower_back"
+  ],
+  "unilateral": true,
+  "description": "Stand with one foot in front and the other back on its toes near the front heel, hands on the hips and knees soft. Push the hips back and lower the chest with a flat back, feeling the stretch in the back of the front leg, then stand up tall.",
+  "cues": [
+    "Keep most of the weight on the front leg.",
+    "Keep the back long as you lower."
+  ],
+  "mode": "reps",
+  "rep_s": 3.85,
+  "equipment": [],
+  "videos": [
+    "25bab10e5245402899e4dd67ddc45c95"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "mobility",
+    "limits": ""
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": "staggered-rdl"
+  },
+  "confidence": "high",
+  "notes": "Filmed from the front at an angle. About 3.85 s per rep, ten reps per side. Same stance, hands and depth as staggered-rdl, so it uses that motion; its preview was checked against this clip."
+}

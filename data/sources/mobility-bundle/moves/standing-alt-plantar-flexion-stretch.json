@@ -1,0 +1,23 @@
+{
+  "id": "standing-alt-plantar-flexion-stretch",
+  "name": "Standing Alternating Plantar Flexion Stretch",
+  "kind": "mobility",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": ["ankles", "feet", "shins", "calves"],
+  "unilateral": false,
+  "description": "Stand tall with the feet under the hips. Bend one knee forward and peel the heel up until you rest on the tips of the toes with the foot fully pointed, stretching the top of the foot and ankle. Lower the foot flat and repeat with the other foot.",
+  "cues": ["Keep the weight on the flat standing foot.", "Point the foot as far as it goes before lowering.", "Move slowly, one foot at a time."],
+  "mode": "reps",
+  "rep_s": 5.2,
+  "equipment": [],
+  "videos": ["1419957f13c44159b2ef04252ee214eb"],
+  "animation": {
+    "status": "done",
+    "motion": "own",
+    "limits": "The figure has no toe joint, so the foot is drawn as one straight piece in line with the shin."
+  },
+  "same_as": {"library_id": null, "mobility_id": null},
+  "confidence": "medium",
+  "notes": "Filmed at an angle from the front. Each foot is pointed for about 1 s, about 2.6 s per foot. The coach's written text describes a calf-style heel lift with a straight knee; the clip shows the knee bending and the foot pointing onto the toe tips, so the card follows the clip."
+}

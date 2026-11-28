@@ -1,0 +1,23 @@
+{
+  "id": "standing-hand-pull-aparts",
+  "name": "Standing Hand Pull Aparts",
+  "kind": "mobility",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": ["shoulders", "upper_back", "arms", "chest"],
+  "unilateral": false,
+  "description": "Stand tall with the fingers laced together in front of the chest. Straighten the arms forward to shoulder height, letting the shoulders reach forward and the upper back round, then bend the elbows to bring the hands back to the chest. Keep trying to pull the hands apart the whole time.",
+  "cues": ["Pull the laced hands against each other throughout.", "Let the shoulder blades spread as the arms reach.", "Move slowly in both directions."],
+  "mode": "reps",
+  "rep_s": 6,
+  "equipment": [],
+  "videos": ["a62a5099f9b44baca5ff316595c2a713"],
+  "animation": {
+    "status": "done",
+    "motion": "own",
+    "limits": "The rounding of the upper back and the pull between the hands are not visible; the shoulders only move a little forward."
+  },
+  "same_as": {"library_id": null, "mobility_id": null},
+  "confidence": "high",
+  "notes": "Filmed at an angle from the front. Slow tempo: about 6 s per reach and return, with a pause at full reach."
+}

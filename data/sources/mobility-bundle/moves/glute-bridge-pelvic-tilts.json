@@ -1,0 +1,37 @@
+{
+  "id": "glute-bridge-pelvic-tilts",
+  "name": "Glute Bridge Pelvic Tilts",
+  "kind": "mobility",
+  "position": "supine",
+  "end_position": "supine",
+  "targets": [
+    "glutes",
+    "lower_back",
+    "core",
+    "hips"
+  ],
+  "unilateral": false,
+  "description": "Lie on your back with the knees bent and the feet flat, hands on the hips. Tuck the tailbone under to flatten the lower back and let the hips rise only a little off the mat, squeezing the glutes. Lower slowly and let the back return to neutral.",
+  "cues": [
+    "Keep the movement small and slow.",
+    "Squeeze the glutes as the hips rise.",
+    "Flatten the lower back before lifting."
+  ],
+  "mode": "reps",
+  "rep_s": 3.0,
+  "equipment": [],
+  "videos": [
+    "3d01108441624165b7860a0e362103ca"
+  ],
+  "animation": {
+    "status": "approximate",
+    "motion": "own",
+    "limits": "The spine is straight, so the pelvic tilt and the flattening of the lower back show only as a small hip lift."
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "Edited clip with talking-head inserts, filmed from the side. About 3 s per rep. It is a low partial bridge, not a full glute bridge."
+}

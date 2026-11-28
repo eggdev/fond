@@ -1,0 +1,38 @@
+{
+  "id": "staggered-rdl-knees-bent",
+  "name": "Staggered RDL Knees Bent",
+  "kind": "mobility",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+    "hamstrings",
+    "glutes",
+    "hips",
+    "lower_back"
+  ],
+  "unilateral": true,
+  "description": "Stand with one foot in front and the other foot back on its toes, both knees bent a little and the hands on the hips. Hinge forward at the hips with a flat back, keeping the weight in the front leg, then stand back up.",
+  "cues": [
+    "Keep the knee bend the same all the way down.",
+    "Most of the weight stays on the front foot.",
+    "Lead with the hips, not the head."
+  ],
+  "mode": "reps",
+  "rep_s": 3.7,
+  "equipment": [],
+  "videos": [
+    "cda434980b324b72b3e8ffcecdebbb21",
+    "5f735a0ab9684e77b41065b644617dde"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "mobility",
+    "limits": ""
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": "staggered-rdl"
+  },
+  "confidence": "medium",
+  "notes": "Same two clips as staggered-rdl, so it uses that motion; the coach's knees are bent in those clips, which fits this name."
+}

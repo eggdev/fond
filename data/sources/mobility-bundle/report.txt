@@ -1,0 +1,118 @@
+Mobility bundle: build report
+Raw copy fetched 2026-11-16T15:26:56Z; built from data/sources/mobility-bundle/raw
+
+Programs: 11; days (database rows): 212; exercise entries: 1485
+Unique exercises: 327; unique Loom videos used by exercises: 374; YouTube follow-along videos: 15
+Total Loom video time (each unique video once): 2 h 5 min 33 s from 374 of 374 videos with a known duration
+Exercise entries with no video: 0
+Videos not on Loom inside exercises: 0
+
+Per program
+- 30 Day Mobility Challenge Part 1 (MARCH) [30-day-mobility-challenge-part-1-march]
+    days: 30 (unit: day); exercise slots per day: 5 slots x 30 days
+    exercise entries: 150; with no video: 0; follow-along videos: 0
+    days with exercises whose format could not be parsed: 0
+    layout: has_exercise_videos, has_round_checklist
+- 30 Day Mobility Challenge Part 2 (APRIL) [30-day-mobility-challenge-part-2-april]
+    days: 30 (unit: day); exercise slots per day: 5 slots x 30 days
+    exercise entries: 150; with no video: 0; follow-along videos: 0
+    days with exercises whose format could not be parsed: 0
+    layout: has_exercise_videos, has_round_checklist
+- 36 EXERCISES to Reverse Lower Back Pain & Stiffness (APRIL) [36-exercises-to-reverse-lower-back-pain-stiffness-april]
+    days: 12 (unit: day); exercise slots per day: 3 slots x 12 days
+    exercise entries: 36; with no video: 0; follow-along videos: 0
+    days with exercises whose format could not be parsed: 0
+    layout: has_exercise_videos, has_round_checklist
+- BETTER MOBILITY = BETTER SEX (MAY) [better-mobility-better-sex-may]
+    days: 31 (unit: day); exercise slots per day: 0 slots x 31 days
+    exercise entries: 0; with no video: 0; follow-along videos: 30
+    days with exercises whose format could not be parsed: 0
+    layout: has_follow_along_videos
+- BUTTERY HIPS IN 30 DAYS CHALLENGE (JUNE) [buttery-hips-in-30-days-challenge-june]
+    days: 5 (unit: week); exercise slots per day: 0 slots x 5 days
+    exercise entries: 0; with no video: 0; follow-along videos: 4
+    days with exercises whose format could not be parsed: 0
+    layout: has_follow_along_videos
+- 30 Day Mobility Challenge Part 1 (VIDEO FOLLOW ALONG) (JULY) [30-day-mobility-challenge-part-1-video-follow-along-july]
+    days: 4 (unit: week); exercise slots per day: 5 slots x 4 days
+    exercise entries: 34; with no video: 0; follow-along videos: 4
+    days with exercises whose format could not be parsed: 0
+    layout: has_exercise_videos, has_follow_along_videos, has_options_per_slot, has_round_checklist
+- RUNNERS MOBILITY & STRENGTHENING CHALLENGE (AUGUST) [runners-mobility-strengthening-challenge-august]
+    days: 4 (unit: week); exercise slots per day: 6 slots x 4 days
+    exercise entries: 24; with no video: 0; follow-along videos: 0
+    days with exercises whose format could not be parsed: 0
+    layout: has_exercise_videos, has_round_checklist
+- BEGINNER 30 DAY MOBILITY CHALLENGE (SEPTEMBER) [beginner-30-day-mobility-challenge-september]
+    days: 4 (unit: week); exercise slots per day: 12 slots x 4 days
+    exercise entries: 48; with no video: 0; follow-along videos: 0
+    days with exercises whose format could not be parsed: 0
+    layout: has_exercise_videos, has_sections, has_round_checklist
+- 30 DAY MOBILITY RESURRECTION CHALLENGE (OCTOBER) [30-day-mobility-resurrection-challenge-october]
+    days: 30 (unit: day); exercise slots per day: 14 slots x 4 days, 15 slots x 24 days, 16 slots x 2 days
+    exercise entries: 448; with no video: 0; follow-along videos: 0
+    days with exercises whose format could not be parsed: 0
+    layout: has_exercise_videos, has_sections, has_round_checklist
+- DAILY BASICS MOBILITY CHALLENGE (NOVEMBER) [daily-basics-mobility-challenge-november]
+    days: 31 (unit: day); exercise slots per day: 0 slots x 1 days, 12 slots x 30 days
+    exercise entries: 360; with no video: 0; follow-along videos: 0
+    days with exercises whose format could not be parsed: 0
+    layout: has_exercise_videos, has_sections, has_round_checklist
+- December 30 Day Mobility Challenge (DECEMBER) [december-30-day-mobility-challenge-december]
+    days: 31 (unit: day); exercise slots per day: 7 slots x 17 days, 8 slots x 13 days, 12 slots x 1 days
+    exercise entries: 235; with no video: 0; follow-along videos: 0
+    days with exercises whose format could not be parsed: 0
+    layout: has_exercise_videos, has_sections, has_exercise_groups, has_round_checklist
+
+Raw content not in the built days (independent check of every page in the raw copy):
+  total: video 0, exercise_heading 0, embed 0, text 0
+  30-day-mobility-challenge-part-1-march: video 0, exercise_heading 0, embed 0, text 0
+  30-day-mobility-challenge-part-2-april: video 0, exercise_heading 0, embed 0, text 0
+  36-exercises-to-reverse-lower-back-pain-stiffness-april: video 0, exercise_heading 0, embed 0, text 0
+  better-mobility-better-sex-may: video 0, exercise_heading 0, embed 0, text 0
+  buttery-hips-in-30-days-challenge-june: video 0, exercise_heading 0, embed 0, text 0
+  30-day-mobility-challenge-part-1-video-follow-along-july: video 0, exercise_heading 0, embed 0, text 0
+  runners-mobility-strengthening-challenge-august: video 0, exercise_heading 0, embed 0, text 0
+  beginner-30-day-mobility-challenge-september: video 0, exercise_heading 0, embed 0, text 0
+  30-day-mobility-resurrection-challenge-october: video 0, exercise_heading 0, embed 0, text 0
+  daily-basics-mobility-challenge-november: video 0, exercise_heading 0, embed 0, text 0
+  december-30-day-mobility-challenge-december: video 0, exercise_heading 0, embed 0, text 0
+  Not checked on purpose: empty blocks, layout blocks (columns, synced-block wrappers, copy markers),
+  the page title. Each loss found is listed below with its block id.
+
+Things that did not fit the parser (program / page title (Notion page id): what was found)
+- 30-day-mobility-challenge-part-2-april / '1st Day' (fca0b7ea-4429-43b0-a863-ccf0dc9ff7fc): exercise numbers are not in page order: [2, 1, 3, 4, 5]
+- better-mobility-better-sex-may, 30 pages: block 8df6cd49-a0b8-4254-a3aa-f6450367d4a0 (a synced block or child) is not in the raw copy; the server returned no content for it
+    pages: '1st Day' (5c2c2254-5c21-4d0d-9959-de699aabe889), '2nd Day' (5e6b4d0b-85b9-45fc-8ff6-67410498bb09), '3rd Day' (9cf38b3e-c5ab-43a9-a773-1c3db2fa0427), '4th Day' (b7554d38-1eb1-43d6-942a-2dbdf680c1aa), '5th Day' (4eaaab5b-8294-48d7-a993-96c0fd6fb54d), '6th Day' (dd9cc052-6368-4b86-b6cd-e4f73b30a9ac), '7th Day' (1ad46c84-661d-45d1-8ad1-92388819edfc), '8th Day' (8e150451-1bb2-4d8b-9e6d-36191436e94e), '9th Day' (b524e783-b5ef-4554-8a0d-36ec55e57f07), '10th Day' (5366afd4-8e5e-4239-91fc-1e7cd2bfeed8), '11th Day' (4346897a-c60b-4592-a619-ec194bd68405), '12th Day' (6d0d7893-6906-47d1-a8ef-8c9280af038f), '13th Day' (05bc947b-958c-476c-8847-05c3ef601b8f), '14th Day' (2819b565-73d8-41df-9839-7ab15c53ebbb), '15th Day' (7825fe63-8e4e-47da-a42f-ad6c91805034), '16th Day' (e6e56abb-fb71-4695-95da-65c516a97ba9), '17th Day' (cdf95847-4bef-4bb8-8113-4f579bc4eb64), '18th Day' (b136cc3a-56a5-45af-85d2-9e135772af00), '19th Day' (1ccebf68-2961-4cdd-a562-b3e7e1d84241), '20th Day' (2bb53dd4-a36f-49e0-8590-1ad8b379e087), '21st Day' (9412cd75-18f2-41b3-82ac-55b045d220e2), '22nd Day' (4eec2780-1816-4604-8f33-42d719fa8364), '23rd Day' (0cca6b74-666b-4fbb-b1b9-24e4236527ba), '24th Day' (554f8ca2-7fc0-48f6-bfa3-e6b1e8722f05), '25th Day' (b3202c90-e1ec-4a94-943d-fee5e7b212cd), '26th Day' (fa646b04-589d-4fb6-9738-1d6d2211d00b), '27th Day' (e80b1e52-8f31-48b5-aa39-d5593881120a), '28th Day' (26500c9e-97a5-48ad-97e3-909d76feb9b5), '29th Day' (c60aa4e0-5631-4417-84af-dc6399e8544e), '30th Day' (d44f32fa-f93e-4b90-882c-2ae882dd1a74)
+- better-mobility-better-sex-may / '' (02047a59-60bf-447f-bb42-440334d6ef26): the page is empty
+- buttery-hips-in-30-days-challenge-june / '' (fe178250-9278-4c50-a503-50f5b154167a): the page is empty
+- 30-day-mobility-challenge-part-1-video-follow-along-july / 'Days 15 - 21' (65e2f547-8b61-4c1b-872e-f88c0d1919e0): heading 'Hindu Squat Knee Taps' inside exercise 'Exercise 1: Hindu Squat Knee Taps' has no video; ignored as a repeated label
+- 30-day-mobility-resurrection-challenge-october, 2 pages: the page states 5 exercises; the parser found 6
+    pages: '20th Day' (10e4c084-505e-8055-a5fb-e3debe6eadfc), '27th Day' (10e4c084-505e-80a5-9952-c280ebd19ec7)
+- daily-basics-mobility-challenge-november / '' (166c91ea-b7d8-81b1-b114-cba0bcbcd214): the page is empty
+- december-30-day-mobility-challenge-december, 17 pages: the page states 5 exercises; the parser found 4
+    pages: 'Day 32: Hip Stability & Pelvic Alignment TEST' (30a4c084-505e-8056-8a8d-d5e7523d8f2f), 'Day 34: Knee Integrity & Load Alignment' (2f84c084-505e-8083-8d02-fda6a03bc499), 'Day 35: Shoulder Packing & Rotator Strength' (2fd4c084-505e-80a5-9755-fbd05af7978a), 'Day 37: Active Recovery & Isometric Reset' (2fd4c084-505e-809c-a91f-ee6bf20bb6be), 'Day 39: Hip Stability & Pelvic Alignment TEST' (30a4c084-505e-8063-b31c-f38c74fd7904), 'Day 41: Knee Integrity & Load Alignment' (30a4c084-505e-80c8-a28a-c27d43787035), 'Day 42: Shoulder Packing & Rotator Strength' (30a4c084-505e-80be-967b-fc3ea8f085b0), 'Day 44: Active Recovery & Isometric Reset' (30a4c084-505e-8067-a332-c45c062dd1e8), 'Day 46: Hip Stability & Pelvic Alignment' (30a4c084-505e-8094-9678-c38ab598015e), 'Day 48: Knee Integrity & Load Alignment' (3064c084-505e-8033-814d-c3a3e7b5ccb2), 'Day 49: Shoulder Packing & Rotator Strength' (3064c084-505e-8084-9135-ee2e646beeff), 'Day 51: Active Recovery & Isometric Reset' (3064c084-505e-8033-8b41-ce6a9952daee), 'Day 53: Hip Stability & Pelvic Alignment' (30a4c084-505e-80b2-b045-fd2928272533), 'Day 55: Knee Integrity & Load Alignment' (3064c084-505e-803b-9ac9-d302ef5a73d6), 'Day 56: Shoulder Packing & Rotator Strength' (30a4c084-505e-8074-9264-e0ba5843911d), 'Day 58: Active Recovery & Isometric Reset' (3064c084-505e-803b-b555-fead58931fba), 'Day 60: Active Recovery & Isometric Reset' (30a4c084-505e-80fb-9337-cb26b02d936a)
+
+Programs with no exercise videos keep their content in generic form (follow_along_videos, intro_source, notes_source):
+- BETTER MOBILITY = BETTER SEX (MAY)
+- BUTTERY HIPS IN 30 DAYS CHALLENGE (JUNE)
+
+Not fetchable in the raw copy (from manifest.json):
+- block 8df6cd49-a0b8-4254-a3aa-f6450367d4a0: the server returned no content for it (tried spaces ['ef6f339f-ce89-4dde-bf4a-93cdc72e0f81', '019b632e-922c-48ad-af10-8a1b2eba47a8']); probably deleted or not shared (found in pointer in afac3fe7-63a1-4cf9-b608-2c6307dc9f01)
+Video metadata missing or failed: 0
+
+Overlap with the first source (data/exercises.json), by normalised name or alias: 3 of 327 unique exercises
+- Cat Cow [cat-cow] -> cat-cow
+- Seated Forward Fold [seated-forward-fold] -> seated-forward-fold
+- Seated Spinal Twist [seated-spinal-twist] -> seated-spinal-twist
+Possible further matches, NOT counted above (same words once plural endings are removed): 8
+- Bird-Dogs [bird-dogs] ~ bird-dog
+- Cat-Cows [cat-cows] ~ cat-cow
+- Kneeling Side bends [kneeling-side-bends] ~ kneeling-side-bend
+- Pelvic Tilts [pelvic-tilts] ~ pelvic-tilt
+- Quadruped Leg Extensions [quadruped-leg-extensions] ~ kneeling-leg-lift
+- Side Planks [side-planks] ~ side-plank
+- Single Leg Raises [single-leg-raises] ~ single-leg-raise
+- Standing Side Bends [standing-side-bends] ~ standing-side-bend
+
+Hints: 37 exercises share a video with another exercise (same_video_as); 56 exercises have more than one video (often one per side)

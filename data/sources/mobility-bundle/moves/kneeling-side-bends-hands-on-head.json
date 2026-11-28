@@ -1,0 +1,35 @@
+{
+  "id": "kneeling-side-bends-hands-on-head",
+  "name": "Kneeling Side Bends with Hands on Head",
+  "kind": "mobility",
+  "position": "kneeling",
+  "end_position": "kneeling",
+  "targets": [
+    "obliques",
+    "spine"
+  ],
+  "unilateral": false,
+  "description": "Sit back on the heels with both hands resting behind the head and the elbows wide. Bend the trunk straight over to one side, come back up tall, then bend to the other side.",
+  "cues": [
+    "Keep the elbows open wide.",
+    "Bend sideways, not forward.",
+    "Lift tall through the middle each time."
+  ],
+  "mode": "flow",
+  "rep_s": 8.4,
+  "equipment": [],
+  "videos": [
+    "a4be1279a483403088a268fd6610cdcf"
+  ],
+  "animation": {
+    "status": "approximate",
+    "motion": "own",
+    "limits": "The torso is one straight bone, so the side bend is a tilt of the whole trunk from the hips; the person curves the spine."
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "Filmed from the front. About 4.2 s per side, so 8.4 s for both. The same bend standing is wide-stance-side-bends-hands-on-head."
+}

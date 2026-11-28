@@ -1,0 +1,25 @@
+{
+ "provider": "loom",
+ "id": "785d65eb8f694d39b46ce1c26784606b",
+ "share_url": "https://www.loom.com/share/785d65eb8f694d39b46ce1c26784606b",
+ "oembed_url": "https://www.loom.com/v1/oembed?url=https%3A%2F%2Fwww.loom.com%2Fshare%2F785d65eb8f694d39b46ce1c26784606b",
+ "fetched_at": "2026-11-16T15:18:49Z",
+ "status": "ok",
+ "http_status": 200,
+ "error": null,
+ "blocks_linking": 6,
+ "oembed": {
+  "type": "video",
+  "version": "1.0",
+  "html": "<iframe src=\"https://www.loom.com/embed/785d65eb8f694d39b46ce1c26784606b\" frameborder=\"0\" width=\"3840\" height=\"2880\" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>",
+  "height": 2880,
+  "width": 3840,
+  "provider_name": "Loom",
+  "provider_url": "https://www.loom.com",
+  "thumbnail_height": 2880,
+  "thumbnail_width": 3840,
+  "thumbnail_url": "https://cdn.loom.com/sessions/thumbnails/785d65eb8f694d39b46ce1c26784606b-9d029cce72b70b3d.gif",
+  "duration": 20.965,
+  "title": "Forward Fold Sways"
+ }
+}

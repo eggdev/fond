@@ -1,0 +1,37 @@
+{
+  "id": "kneeling-crab-rotation",
+  "name": "Kneeling Crab Rotation",
+  "kind": "mobility",
+  "position": "kneeling",
+  "end_position": "kneeling",
+  "targets": [
+    "upper_back",
+    "spine",
+    "shoulders",
+    "hip_flexors"
+  ],
+  "unilateral": false,
+  "description": "Kneel and sit back with both hands on the mat behind you. Drive the hips up and forward while one arm sweeps up and over the head, turning the chest to the ceiling, then lower back down and reach with the other arm.",
+  "cues": [
+    "Squeeze the glutes as the hips lift.",
+    "Follow the reaching hand with the eyes.",
+    "Keep the movement smooth and controlled."
+  ],
+  "mode": "flow",
+  "rep_s": 7.5,
+  "equipment": [],
+  "videos": [
+    "9f312f029f6f491ca09957b44f313356"
+  ],
+  "animation": {
+    "status": "approximate",
+    "motion": "mobility",
+    "limits": "The torso is one straight bone, so the back bend at the top shows only as a trunk tilted back."
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": "alternating-kneeling-crab-reaches"
+  },
+  "confidence": "medium",
+  "notes": "Filmed from the side at an angle. The coach alternates sides, about 3.7 s per reach. Same movement as alternating-kneeling-crab-reaches, whose motion this card uses."
+}

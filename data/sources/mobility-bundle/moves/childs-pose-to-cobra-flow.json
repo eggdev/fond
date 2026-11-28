@@ -1,0 +1,19 @@
+{
+  "id": "childs-pose-to-cobra-flow",
+  "name": "Child's Pose to Cobra Flow",
+  "kind": "mobility",
+  "position": "kneeling",
+  "end_position": "kneeling",
+  "targets": ["spine", "lower_back", "chest", "shoulders", "hips"],
+  "unilateral": false,
+  "description": "Start in child's pose with the hips on the heels and the arms reaching forward on the mat. Keep the hands where they are and roll forward through hands and knees, letting the hips sink toward the mat as the chest lifts high on long arms. Then push back through hands and knees to child's pose.",
+  "cues": ["Keep the hands planted in one place.", "Breathe in as you come forward, out as you sit back.", "Relax the shoulders away from the ears at the top."],
+  "mode": "flow",
+  "rep_s": 6.5,
+  "equipment": [],
+  "videos": ["4498c25a9c4a4402bb4d3df7f6457d08"],
+  "animation": {"status": "done", "motion": "own", "limits": "The back bend at the top is drawn as a straight torso; the real spine arches."},
+  "same_as": {"library_id": "childs-pose-to-cobra", "mobility_id": null},
+  "confidence": "high",
+  "notes": "Filmed from the side, about 6.5 s per round. The coach passes through hands and knees rather than lowering the chest to the mat first, so it is close to, but not exactly, the library move; childs-pose-to-upward-facing-dog is also similar. The knees stay down at the top."
+}

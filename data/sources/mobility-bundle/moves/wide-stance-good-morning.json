@@ -1,0 +1,37 @@
+{
+  "id": "wide-stance-good-morning",
+  "name": "Wide Stance Good Morning",
+  "kind": "mobility",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+    "hamstrings",
+    "inner_thighs",
+    "lower_back",
+    "glutes"
+  ],
+  "unilateral": false,
+  "description": "Stand with the feet very wide, legs straight and hands on the hips. Send the hips back and tip the chest forward with a flat back until it is about level with the floor, then stand back up tall.",
+  "cues": [
+    "Keep the knees straight but not locked hard.",
+    "Go only as low as the back stays flat.",
+    "Keep the neck long."
+  ],
+  "mode": "reps",
+  "rep_s": 4,
+  "equipment": [],
+  "videos": [
+    "174ecb9735db4b98970b713873a53a71"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "own",
+    "limits": ""
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "Filmed from the front at a slight angle; about 4 s per rep with a short pause at the bottom."
+}

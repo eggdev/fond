@@ -1,0 +1,23 @@
+{
+  "id": "chair-pose-thoracic-rotations",
+  "name": "Chair Pose Thoracic Rotations",
+  "kind": "mobility",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": ["upper_back", "spine", "obliques", "quads", "glutes"],
+  "unilateral": false,
+  "description": "Sink into a chair pose with the feet hip-width apart, hips pushed back and the chest leaning forward, palms pressed together in front of the chest. Turn the upper body to one side until the lower elbow hooks outside the opposite knee and the top elbow points to the ceiling, then come back through the middle and turn to the other side.",
+  "cues": ["Keep the hips square and the knees level as you turn.", "Keep the palms pressed together.", "Look up past the top elbow at the end of each turn."],
+  "mode": "reps",
+  "rep_s": 8.5,
+  "equipment": [],
+  "videos": ["312528cc9e9b4e42bfc90c6758c5947c"],
+  "animation": {
+    "status": "approximate",
+    "motion": "own",
+    "limits": "The torso is one straight bone turning about its own axis; the person also rounds and twists through the upper back, and the elbow does not press against the knee."
+  },
+  "same_as": {"library_id": "chair-pose", "mobility_id": null},
+  "confidence": "medium",
+  "notes": "Filmed from the front. About 8.5 s for one turn to each side, with a short hold at each side, done for 1 minute. The library chair-pose is the static pose with the arms up; this adds the prayer-hands twist, so it has its own motion."
+}

@@ -1,0 +1,38 @@
+{
+  "id": "low-lunge-to-triangle",
+  "name": "Low Lunge to Triangle",
+  "kind": "mobility",
+  "position": "plank",
+  "end_position": "plank",
+  "targets": [
+    "hamstrings",
+    "hip_flexors",
+    "hips",
+    "calves"
+  ],
+  "unilateral": true,
+  "description": "Sink into the deepest lunge you can with both hands on the floor, the front foot between them and the back leg long on the toes. Pause, then press the hips up and back until both legs are nearly straight and the chest folds toward the front thigh. Lower back into the deep lunge.",
+  "cues": [
+    "Sit low enough that the front thigh rests on the calf.",
+    "Pause for a moment at the bottom.",
+    "Reach the chest toward the front thigh at the top."
+  ],
+  "mode": "reps",
+  "rep_s": 3.4,
+  "equipment": [],
+  "videos": [
+    "c529c6d4120c488cbc3e0544afaa0e53",
+    "9ad574a7e357444abee4511c8865f305"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "own",
+    "limits": "The back stays straight in the top position; the coach rounds it slightly as the chest folds."
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "Filmed from a front angle, one clip per side. About 3.4 s per rep with a short pause low. The top position the coach calls a triangle is a standing pyramid shape with the hands kept on the floor, not the yoga triangle pose."
+}

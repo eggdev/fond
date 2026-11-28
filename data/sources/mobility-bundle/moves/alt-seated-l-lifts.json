@@ -1,0 +1,19 @@
+{
+  "id": "alt-seated-l-lifts",
+  "name": "Alternating Seated Leg Lifts",
+  "kind": "mobility",
+  "position": "seated",
+  "end_position": "seated",
+  "targets": ["hip_flexors", "quads", "core", "hamstrings"],
+  "unilateral": false,
+  "description": "Sit tall with both legs straight out in front and the hands pressed into the mat beside the thighs. Raise one straight leg as high as you can, lower it with control, then raise the other leg.",
+  "cues": ["Keep the lifting knee locked and the foot flexed.", "Stay tall; do not lean back to lift higher.", "Lower the leg slowly instead of dropping it."],
+  "mode": "reps",
+  "rep_s": 4.8,
+  "equipment": [],
+  "videos": ["5b8897b9abe344daae6d83f19b98163d"],
+  "animation": {"status": "done", "motion": "own", "limits": ""},
+  "same_as": {"library_id": null, "mobility_id": null},
+  "confidence": "high",
+  "notes": "Filmed from the side. Each lift takes about 2.4 s and the legs take turns, so one left-and-right pass is about 4.8 s. The hands sit on the mat level with the thighs, not behind the hips. seated-leg-lifts is the same lift done on one side at a time and uses this motion."
+}

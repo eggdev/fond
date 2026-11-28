@@ -1,0 +1,37 @@
+{
+  "id": "forward-fold-tibialis-raises",
+  "name": "Forward Fold Tibialis Raises (Easy)",
+  "kind": "stretch",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+    "hamstrings",
+    "shins",
+    "calves",
+    "feet"
+  ],
+  "unilateral": false,
+  "description": "Hang in a forward fold with the legs straight and the hands flat on the floor ahead of the feet. Pull the toes up toward the shins so the weight rolls back onto the heels, then lower them, keeping the thighs firm.",
+  "cues": [
+    "Keep the head and neck relaxed.",
+    "Keep the knees straight.",
+    "Lower the toes with control."
+  ],
+  "mode": "reps",
+  "rep_s": 2.5,
+  "equipment": [],
+  "videos": [
+    "0d02bd7eb5344938a47aedf98a380fee"
+  ],
+  "animation": {
+    "status": "approximate",
+    "motion": "mobility",
+    "limits": "The spine is one straight segment, so the rounded back is drawn as a deep hinge at the hips. The foot has no heel, so the toe lift is small on screen."
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": "forward-fold-tibialias-raises"
+  },
+  "confidence": "medium",
+  "notes": "Same clip as forward-fold-tibialias-raises (a spelling variant), so it uses that motion."
+}

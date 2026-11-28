@@ -1,0 +1,38 @@
+{
+  "id": "table-top-kick-back-out",
+  "name": "Table Top Kick Back and Out",
+  "kind": "mobility",
+  "position": "all_fours",
+  "end_position": "all_fours",
+  "targets": [
+    "glutes",
+    "hips",
+    "outer_thighs",
+    "core"
+  ],
+  "unilateral": true,
+  "description": "Start on hands and knees. Kick one straight leg back and up, swing it out wide to the side and down until the toes lightly touch the mat, lift it back up behind you, then bend the knee and return to all fours.",
+  "cues": [
+    "Tap the foot down gently.",
+    "Keep the hands planted and the trunk still.",
+    "Move the leg slowly through the whole arc."
+  ],
+  "mode": "reps",
+  "rep_s": 6.4,
+  "equipment": [],
+  "videos": [
+    "1e5ea6e5b0c44d6b9114904725efbe20",
+    "417d6ccb38004c4397f0392f7063879a"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "own",
+    "limits": "The coach's hips turn a little as the leg swings out; the figure keeps them square."
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "Two clips, one per side, filmed from the side at an angle; one rep takes about 6 to 7 s with a short pause behind the body. The side tap is foreshortened in the clips, so its exact position is estimated."
+}

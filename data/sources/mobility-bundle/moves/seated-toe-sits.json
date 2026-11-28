@@ -1,0 +1,19 @@
+{
+  "id": "seated-toe-sits",
+  "name": "Kneeling Toe Sits",
+  "kind": "mobility",
+  "position": "kneeling",
+  "end_position": "kneeling",
+  "targets": ["feet", "ankles", "shins"],
+  "unilateral": false,
+  "description": "Kneel tall with the toes curled under so the balls of the feet take weight. Lower the hips back until you sit on the heels, lean the chest back slightly to stretch the soles and toes, then lift back up to tall kneeling.",
+  "cues": ["Keep the toes tucked the whole time.", "Sit back only as far as the feet allow.", "Rise with the hips, not by leaning forward."],
+  "mode": "reps",
+  "rep_s": 4,
+  "equipment": [],
+  "videos": ["f87d122847f1476cb6991b2d4ec3c3c9"],
+  "animation": {"status": "done", "motion": "own", "limits": "The toes are one short line, so the bend of the toes under the foot is only hinted."},
+  "same_as": {"library_id": null, "mobility_id": null},
+  "confidence": "high",
+  "notes": "Filmed from behind at an angle. The coach sits down and comes up about every 4 s. Despite the name, the move is done kneeling, not seated."
+}

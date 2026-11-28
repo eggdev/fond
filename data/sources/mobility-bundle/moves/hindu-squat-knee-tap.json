@@ -1,0 +1,38 @@
+{
+  "id": "hindu-squat-knee-tap",
+  "name": "Hindu Squat Knee Tap",
+  "kind": "mobility",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+    "quads",
+    "knees",
+    "ankles",
+    "feet",
+    "calves"
+  ],
+  "unilateral": false,
+  "description": "From standing, rise onto the balls of the feet and squat all the way down with the heels high. Let the knees roll forward until they touch the mat, then roll back into the squat on the toes. Stand up and repeat.",
+  "cues": [
+    "Stay on the balls of the feet.",
+    "Lower the knees gently.",
+    "Reach the arms forward for balance."
+  ],
+  "mode": "reps",
+  "rep_s": 5.1,
+  "equipment": [],
+  "videos": [
+    "86ad981225f849b0893a5a4acd1d0772"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "own",
+    "limits": ""
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "Filmed from the side at an angle. About 5.1 s per rep. The coach lets the arms hang down by the sides while the knees touch and reaches them forward in the squat."
+}

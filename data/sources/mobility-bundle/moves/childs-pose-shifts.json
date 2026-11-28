@@ -1,0 +1,38 @@
+{
+  "id": "childs-pose-shifts",
+  "name": "Child's Pose Shifts",
+  "kind": "stretch",
+  "position": "kneeling",
+  "end_position": "kneeling",
+  "targets": [
+    "upper_back",
+    "shoulders",
+    "obliques",
+    "lower_back"
+  ],
+  "unilateral": false,
+  "description": "Sit back into child's pose with the arms stretched forward on the mat. Walk both hands over to one side and sink the chest toward the floor to feel a stretch along the opposite side of the back. Bring the hands through the middle and over to the other side.",
+  "cues": [
+    "Keep the hips heavy on the heels.",
+    "Press the palms into the mat and reach long.",
+    "Breathe into the side that stretches."
+  ],
+  "mode": "flow",
+  "rep_s": 9,
+  "equipment": [],
+  "videos": [
+    "d8e8f5bce2dc46d3bc4c5ee5438cc7bb",
+    "e37946f39c9e4507a2f485df918ed5c1"
+  ],
+  "animation": {
+    "status": "approximate",
+    "motion": "own",
+    "limits": "The torso is one straight bone, so the side bend of the spine shows only as the hands and chest moving to the side; the person curves the back sideways."
+  },
+  "same_as": {
+    "library_id": "childs-pose",
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "Two clips, both filmed from the front at an angle. The coach shifts from one side to the other with a short hold, about 4.5 s per side. The library childs-pose is the still pose this flow starts from."
+}

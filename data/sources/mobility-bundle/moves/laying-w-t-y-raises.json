@@ -1,0 +1,35 @@
+{
+  "id": "laying-w-t-y-raises",
+  "name": "Lying W-T-Y Raises",
+  "kind": "mobility",
+  "position": "prone",
+  "end_position": "prone",
+  "targets": [
+    "upper_back",
+    "shoulders"
+  ],
+  "unilateral": false,
+  "description": "Lie face down with the arms bent in a W and the hands on the mat beside the head, thumbs up. Lift the chest a little and straighten the arms up and forward into a Y, off the mat. Lower back to the W.",
+  "cues": [
+    "Point the thumbs up.",
+    "Keep the neck long and the eyes down.",
+    "Lift from the upper back, not the lower back."
+  ],
+  "mode": "reps",
+  "rep_s": 2.9,
+  "equipment": [],
+  "videos": [
+    "c13b77e917b847d79d3854893d31ab85"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "own",
+    "limits": "The thumbs-up hand turn is not visible."
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "Filmed from the side. The clip moves between the W and the Y only; no separate T is shown, so the motion has no T. About 2.9 s per rep."
+}

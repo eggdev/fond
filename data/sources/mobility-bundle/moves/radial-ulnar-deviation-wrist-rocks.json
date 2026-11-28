@@ -1,0 +1,36 @@
+{
+  "id": "radial-ulnar-deviation-wrist-rocks",
+  "name": "Radial and Ulnar Wrist Rocks",
+  "kind": "mobility",
+  "position": "all_fours",
+  "end_position": "all_fours",
+  "unilateral": false,
+  "mode": "reps",
+  "equipment": [],
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "targets": [
+    "wrists",
+    "arms",
+    "shoulders"
+  ],
+  "description": "Kneel on all fours with the hands balled into fists on the mat under the shoulders. Rock the body forward over the fists so the wrists tip toward the little-finger side, then rock back with the elbows softening so they tip toward the thumb side.",
+  "cues": [
+    "Move slowly and stay in a pain-free range.",
+    "Keep the fists in the same spot.",
+    "Pause briefly at each end."
+  ],
+  "rep_s": 4,
+  "videos": [
+    "6ca45243165744dcbf4169a036654b69"
+  ],
+  "animation": {
+    "status": "approximate",
+    "motion": "own",
+    "limits": "The figure has no wrists or fists; it shows only the rock of the body forward and back over the hands. The side-to-side tilt of the wrists cannot be drawn."
+  },
+  "confidence": "medium",
+  "notes": "Filmed from the side. About 4 s per rock forward and back, done for 60 s. The fists are on their knuckles with the thumbs forward; the figure's hands are points on the mat."
+}

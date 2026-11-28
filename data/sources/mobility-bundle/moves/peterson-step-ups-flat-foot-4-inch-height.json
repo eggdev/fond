@@ -1,0 +1,39 @@
+{
+  "id": "peterson-step-ups-flat-foot-4-inch-height",
+  "name": "Peterson Step-Up",
+  "kind": "strength",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+    "knees",
+    "quads",
+    "glutes",
+    "ankles"
+  ],
+  "unilateral": true,
+  "description": "Stand on one foot on a low step with the foot flat and the arms a little out to the sides. Bend the standing knee forward over the toes and lower the hips until the toes of the free foot touch the floor beside the step. Straighten the standing leg to come back up.",
+  "cues": [
+    "Keep the standing heel down.",
+    "Push the knee forward over the toes.",
+    "Tap the floor lightly with the free foot."
+  ],
+  "mode": "reps",
+  "rep_s": 1.8,
+  "equipment": [
+    "step"
+  ],
+  "videos": [
+    "a18ca11a4d2b4053ade74ae2bd358b45"
+  ],
+  "animation": {
+    "status": "approximate",
+    "motion": "own",
+    "limits": "The step is not drawn, so the free foot taps the floor level with the standing foot and the drop looks smaller."
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "Filmed from the front at an angle; the clip works the left leg on a plate about 10 cm high. About 1.8 s per rep, 20 per side. peterson-step-ups-flat-foot-6-inch-height uses this motion. barbell-peterson-step-up (another batch) is the same step with a bar, but its free foot hangs behind; here it reaches down in front."
+}

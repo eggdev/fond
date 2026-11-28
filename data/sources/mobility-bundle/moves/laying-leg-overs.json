@@ -1,0 +1,39 @@
+{
+  "id": "laying-leg-overs",
+  "name": "Lying Leg Overs",
+  "kind": "mobility",
+  "position": "prone",
+  "end_position": "prone",
+  "targets": [
+    "hips",
+    "spine",
+    "lower_back",
+    "hip_flexors",
+    "chest"
+  ],
+  "unilateral": false,
+  "description": "Lie face down with the hands planted beside the head. Bend one knee and swing that leg up and back across the body so the foot reaches for the floor on the other side, letting the hip lift. Bring it back the same way and switch legs.",
+  "cues": [
+    "Keep the chest and hands on the mat.",
+    "Let the hip rise, but reach only as far as is comfortable.",
+    "Move slowly and alternate legs."
+  ],
+  "mode": "reps",
+  "rep_s": 6.0,
+  "equipment": [],
+  "videos": [
+    "c082bb0ea3ba49fd801390a85207ba77",
+    "50b2a40d9b114a5b83f0d98a872bc9e0"
+  ],
+  "animation": {
+    "status": "approximate",
+    "motion": "own",
+    "limits": "The spine is straight, so the twist shows only as the hip lifting; the foot reaches toward the other side but the real rotation is deeper."
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "Often called a prone scorpion. One clip is filmed from the head end, one from the side. About 3 s per leg, 6 s for both. The same clip c082bb0e is also linked to deep-squat-rotation."
+}

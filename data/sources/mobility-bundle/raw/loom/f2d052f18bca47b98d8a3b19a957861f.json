@@ -1,0 +1,25 @@
+{
+ "provider": "loom",
+ "id": "f2d052f18bca47b98d8a3b19a957861f",
+ "share_url": "https://www.loom.com/share/f2d052f18bca47b98d8a3b19a957861f",
+ "oembed_url": "https://www.loom.com/v1/oembed?url=https%3A%2F%2Fwww.loom.com%2Fshare%2Ff2d052f18bca47b98d8a3b19a957861f",
+ "fetched_at": "2026-11-16T15:20:28Z",
+ "status": "ok",
+ "http_status": 200,
+ "error": null,
+ "blocks_linking": 1,
+ "oembed": {
+  "type": "video",
+  "version": "1.0",
+  "html": "<iframe src=\"https://www.loom.com/embed/f2d052f18bca47b98d8a3b19a957861f\" frameborder=\"0\" width=\"3840\" height=\"2880\" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>",
+  "height": 2880,
+  "width": 3840,
+  "provider_name": "Loom",
+  "provider_url": "https://www.loom.com",
+  "thumbnail_height": 2880,
+  "thumbnail_width": 3840,
+  "thumbnail_url": "https://cdn.loom.com/sessions/thumbnails/f2d052f18bca47b98d8a3b19a957861f-876b33df14ce972c.gif",
+  "duration": 14.558333,
+  "title": "Wall tibialias raises 2 ft from wall"
+ }
+}

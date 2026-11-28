@@ -1,0 +1,38 @@
+{
+  "id": "unassisted-cossack-low-shifts",
+  "name": "Unassisted Cossack Low Shifts",
+  "kind": "mobility",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+    "inner_thighs",
+    "hips",
+    "hamstrings",
+    "ankles",
+    "knees"
+  ],
+  "unilateral": false,
+  "description": "Stand with the feet very wide and the palms together in front of the chest. Sink low over one bent leg while the other leg stays straight with the toes pointing up. Stay low and slide the hips across to bend the other leg.",
+  "cues": [
+    "Take a wider stance than feels natural.",
+    "Stay as low as you can between the sides.",
+    "The heel of the bent leg may lift."
+  ],
+  "mode": "flow",
+  "rep_s": 7,
+  "equipment": [],
+  "videos": [
+    "405704ffb45e49e9a745d7225b630a3f"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "own",
+    "limits": ""
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "Filmed at an angle from the front. About 3.5 s per side, 7 s for both. The figure keeps the heel of the bent leg down; in the clip it sometimes lifts."
+}

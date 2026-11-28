@@ -1,0 +1,38 @@
+{
+  "id": "shoulder-snow-angles-against-wall",
+  "name": "Wall Snow Angels",
+  "kind": "mobility",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+    "shoulders",
+    "upper_back",
+    "chest"
+  ],
+  "unilateral": false,
+  "description": "Stand with your back flat against a wall and both arms straight up overhead. Sweep the straight arms slowly out to the sides and down until the hands reach the thighs, then sweep them back up overhead, keeping the back and arms close to the wall.",
+  "cues": [
+    "Move slowly through the whole range.",
+    "Keep the back flat on the wall.",
+    "Keep the arms straight."
+  ],
+  "mode": "reps",
+  "rep_s": 7.6,
+  "equipment": [
+    "wall"
+  ],
+  "videos": [
+    "5a00c05d614046a3aa49f5077ab64fef"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "own",
+    "limits": ""
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "high",
+  "notes": "Filmed from the front. About 7.6 s for one sweep down and back up, done for 1 minute. The wall is not drawn; the arms stay in the plane of the back."
+}

@@ -1,0 +1,44 @@
+{
+ "exercise_id": "foot-drags",
+ "note": "Test fixture: the left foot steps 50 cm forward without lifting, so it drags along the floor (a fault).",
+ "sides": "none",
+ "loop": "pingpong",
+ "cycle_s": 2,
+ "camera": "side",
+ "keyframes": [
+  {
+   "t": 0,
+   "base": "standing"
+  },
+  {
+   "t": 1,
+   "base": "standing",
+   "joints": {
+    "ankle_l": [
+     0.5,
+     0.07,
+     -0.1
+    ],
+    "toe_l": [
+     0.652,
+     0.02,
+     -0.108
+    ],
+    "knee_l": [
+     0.507,
+     0.489,
+     -0.095
+    ],
+    "hip_l": [
+     0,
+     0.929,
+     -0.09
+    ]
+   },
+   "contacts": [
+    "ankle_r",
+    "toe_r"
+   ]
+  }
+ ]
+}

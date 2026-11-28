@@ -1,0 +1,19 @@
+{
+  "id": "cobra-neck-circles",
+  "name": "Cobra Neck Circles",
+  "kind": "mobility",
+  "position": "prone",
+  "end_position": "prone",
+  "targets": ["neck", "spine", "chest", "shoulders"],
+  "unilateral": false,
+  "description": "Lie face down and press up into a tall cobra with nearly straight arms, the hips and legs staying on the mat. Keep the body still and roll the head around in a slow circle: chin toward the chest, ear toward a shoulder, face up to the ceiling, ear toward the other shoulder. Switch direction now and then.",
+  "cues": ["Let the arms carry you so the shoulders stay low.", "Keep the circle smooth, with no jerks.", "Shrink the circle if the neck pinches."],
+  "mode": "reps",
+  "rep_s": 9,
+  "equipment": [],
+  "videos": ["4d9b3c77ea4f4f63aff0303f5f5213b3"],
+  "animation": {"status": "approximate", "motion": "own", "limits": "The figure has no neck: the head tilts as one piece from the top of the chest, so the circle looks stiffer than a real neck roll."},
+  "same_as": {"library_id": null, "mobility_id": null},
+  "confidence": "medium",
+  "notes": "Filmed from a front-side angle. About 4.3 s per circle; rep_s counts one circle each way. The 10 s clip does not show a change of direction. Same movement as upwards-dog-neck-circles, but faster, so it has its own motion file with the same keyframes and a shorter cycle."
+}

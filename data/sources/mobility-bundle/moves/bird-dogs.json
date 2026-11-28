@@ -1,0 +1,37 @@
+{
+  "id": "bird-dogs",
+  "name": "Bird Dog",
+  "kind": "mobility",
+  "position": "all_fours",
+  "end_position": "all_fours",
+  "targets": [
+    "core",
+    "lower_back",
+    "glutes",
+    "shoulders"
+  ],
+  "unilateral": false,
+  "description": "Start on hands and knees with a flat back. Reach one arm forward and the opposite leg straight back until both are level with the body, then bring them back down and switch sides.",
+  "cues": [
+    "Keep the hips level as the leg reaches back.",
+    "Reach long rather than high.",
+    "Move slowly and pause at full reach."
+  ],
+  "mode": "reps",
+  "rep_s": 7.2,
+  "equipment": [],
+  "videos": [
+    "dbc373632e824d63a68f2b3a39c17680"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "library",
+    "limits": ""
+  },
+  "same_as": {
+    "library_id": "bird-dog",
+    "mobility_id": null
+  },
+  "confidence": "high",
+  "notes": "Filmed from the side at an angle. The coach alternates sides with no pause, about 3.6 s per reach, so 7.2 s for both sides. The first library's bird-dog motion matches the reach and plays alternating sides in turn."
+}

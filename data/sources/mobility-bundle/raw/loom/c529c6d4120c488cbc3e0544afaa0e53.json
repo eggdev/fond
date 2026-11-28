@@ -1,0 +1,25 @@
+{
+ "provider": "loom",
+ "id": "c529c6d4120c488cbc3e0544afaa0e53",
+ "share_url": "https://www.loom.com/share/c529c6d4120c488cbc3e0544afaa0e53",
+ "oembed_url": "https://www.loom.com/v1/oembed?url=https%3A%2F%2Fwww.loom.com%2Fshare%2Fc529c6d4120c488cbc3e0544afaa0e53",
+ "fetched_at": "2026-11-16T15:19:56Z",
+ "status": "ok",
+ "http_status": 200,
+ "error": null,
+ "blocks_linking": 1,
+ "oembed": {
+  "type": "video",
+  "version": "1.0",
+  "html": "<iframe src=\"https://www.loom.com/embed/c529c6d4120c488cbc3e0544afaa0e53\" frameborder=\"0\" width=\"3840\" height=\"2880\" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>",
+  "height": 2880,
+  "width": 3840,
+  "provider_name": "Loom",
+  "provider_url": "https://www.loom.com",
+  "thumbnail_height": 2880,
+  "thumbnail_width": 3840,
+  "thumbnail_url": "https://cdn.loom.com/sessions/thumbnails/c529c6d4120c488cbc3e0544afaa0e53-00001.gif",
+  "duration": 19.98,
+  "title": "Low Lunge To Triangle (L)"
+ }
+}

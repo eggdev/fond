@@ -1,0 +1,40 @@
+{
+  "id": "the-patrick-step",
+  "name": "Patrick Step",
+  "kind": "strength",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+    "knees",
+    "quads",
+    "ankles",
+    "shins"
+  ],
+  "unilateral": true,
+  "description": "Stand on a low step on one leg with the other leg held straight out in front. Bend the standing knee forward over the toes until the heel of the front foot touches the floor, then straighten the standing leg to lift it again.",
+  "cues": [
+    "Lower slowly and keep control.",
+    "Keep the knee tracking over the middle toes.",
+    "Touch the heel lightly; do not rest on it."
+  ],
+  "mode": "reps",
+  "rep_s": 2.5,
+  "equipment": [
+    "step",
+    "dumbbell"
+  ],
+  "videos": [
+    "e75e051e27164129a8a08c1034a18096"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "own",
+    "limits": ""
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "Gym-style clip with captions and a narrator, mostly side and front close-ups of the legs. About 2.5 s per rep. Light dumbbells held at the sides; the step and the weights are not drawn, so the heel taps at the level of the standing foot."
+}

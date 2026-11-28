@@ -1,0 +1,25 @@
+{
+ "provider": "loom",
+ "id": "4b4f93b4973b462b97e54175e3e57c96",
+ "share_url": "https://www.loom.com/share/4b4f93b4973b462b97e54175e3e57c96",
+ "oembed_url": "https://www.loom.com/v1/oembed?url=https%3A%2F%2Fwww.loom.com%2Fshare%2F4b4f93b4973b462b97e54175e3e57c96",
+ "fetched_at": "2026-11-16T15:18:11Z",
+ "status": "ok",
+ "http_status": 200,
+ "error": null,
+ "blocks_linking": 1,
+ "oembed": {
+  "type": "video",
+  "version": "1.0",
+  "html": "<iframe src=\"https://www.loom.com/embed/4b4f93b4973b462b97e54175e3e57c96\" frameborder=\"0\" width=\"1920\" height=\"1440\" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>",
+  "height": 1440,
+  "width": 1920,
+  "provider_name": "Loom",
+  "provider_url": "https://www.loom.com",
+  "thumbnail_height": 1440,
+  "thumbnail_width": 1920,
+  "thumbnail_url": "https://cdn.loom.com/sessions/thumbnails/4b4f93b4973b462b97e54175e3e57c96-00001.gif",
+  "duration": 24.135,
+  "title": "Assisted Squat Raises"
+ }
+}

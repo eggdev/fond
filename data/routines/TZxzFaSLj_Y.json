@@ -1,0 +1,878 @@
+{
+  "video_id": "TZxzFaSLj_Y",
+  "title": "Pilates 15 Min Full Body Burn ♥ Tools For A New You | FOCUS",
+  "url": "https://www.youtube.com/watch?v=TZxzFaSLj_Y",
+  "duration_s": 1020,
+  "workout_start_s": 105,
+  "workout_end_s": 984,
+  "style": "pilates",
+  "focus": [
+    "core",
+    "glutes",
+    "obliques"
+  ],
+  "equipment": [],
+  "notes": "Opens with a talk on focus and goal setting (0:05 to 1:31), which is not part of the workout. The glute and side-bend series on all fours is done once per side, then the twisting core series on the back is done once per side.",
+  "segments": [
+    {
+      "n": 1,
+      "start_s": 105,
+      "end_s": 134,
+      "phase": "warmup",
+      "name": "Inchworm",
+      "exercise_id": "inchworm",
+      "kind": "mobility",
+      "mode": "flow",
+      "position": "standing",
+      "side": "both",
+      "reps": null,
+      "sequence": [
+        "Upward Salute",
+        "Standing Forward Fold",
+        "Plank",
+        "Standing Forward Fold",
+        "Mountain Pose"
+      ],
+      "targets": [
+        "hamstrings",
+        "core",
+        "shoulders"
+      ],
+      "description": "Stand with the feet together and reach the arms up. Fold forward, walk the hands out to a high plank and hold a breath, then walk the hands back to the feet and come up tall.",
+      "cues": [
+        "Draw the navel to the spine in plank"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 2,
+      "start_s": 134,
+      "end_s": 148,
+      "phase": "warmup",
+      "name": "Calf Raise",
+      "exercise_id": "calf-raise",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "standing",
+      "side": "both",
+      "reps": 8,
+      "variation": "arms reaching overhead",
+      "targets": [
+        "calves",
+        "ankles"
+      ],
+      "description": "Stand tall with the arms reaching up. Rise onto the balls of the feet, then lower the heels.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 3,
+      "start_s": 148,
+      "end_s": 161,
+      "phase": "warmup",
+      "name": "Inchworm",
+      "exercise_id": "inchworm",
+      "kind": "mobility",
+      "mode": "flow",
+      "position": "standing",
+      "side": "both",
+      "reps": null,
+      "sequence": [
+        "Standing Forward Fold",
+        "Plank",
+        "Standing Forward Fold",
+        "Mountain Pose"
+      ],
+      "targets": [
+        "hamstrings",
+        "core",
+        "shoulders"
+      ],
+      "description": "Fold forward, walk the hands out to a high plank and hold a breath, then walk the hands back to the feet and roll up to standing.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 4,
+      "start_s": 161,
+      "end_s": 175,
+      "phase": "warmup",
+      "name": "Calf Raise",
+      "exercise_id": "calf-raise",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "standing",
+      "side": "both",
+      "reps": 8,
+      "variation": "arms reaching overhead",
+      "targets": [
+        "calves",
+        "ankles"
+      ],
+      "description": "Stand tall with the arms reaching up. Rise onto the balls of the feet, then lower the heels.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 5,
+      "start_s": 175,
+      "end_s": 179,
+      "phase": "warmup",
+      "name": "Calf Raise",
+      "exercise_id": "calf-raise",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "standing",
+      "side": "both",
+      "reps": null,
+      "variation": "arms reaching overhead",
+      "targets": [
+        "calves",
+        "ankles"
+      ],
+      "description": "Lift the heels and hold at the top of the calf raise.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 6,
+      "start_s": 179,
+      "end_s": 219,
+      "phase": "warmup",
+      "name": "Plank Shoulder Tap",
+      "exercise_id": "plank-shoulder-tap",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "plank",
+      "side": "alternating",
+      "reps": null,
+      "targets": [
+        "core",
+        "shoulders",
+        "arms"
+      ],
+      "description": "Walk out to a high plank. Lift one hand and tap the opposite shoulder, put it down and tap with the other hand. Hold the plank briefly at the end.",
+      "cues": [
+        "Pull the navel to the spine",
+        "Shift the weight gently from side to side"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 7,
+      "start_s": 219,
+      "end_s": 231,
+      "phase": "warmup",
+      "name": "Child's Pose",
+      "exercise_id": "childs-pose",
+      "kind": "rest",
+      "mode": "hold",
+      "position": "kneeling",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "shoulders",
+        "lower_back"
+      ],
+      "description": "Drop to the knees and sit back toward the heels, reaching the arms to the top of the mat.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 8,
+      "start_s": 231,
+      "end_s": 251,
+      "phase": "warmup",
+      "name": "Cat-Cow",
+      "exercise_id": "cat-cow",
+      "kind": "mobility",
+      "mode": "reps",
+      "position": "all_fours",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "spine",
+        "lower_back"
+      ],
+      "description": "On all fours, inhale to arch the back and exhale to round the spine.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 9,
+      "start_s": 251,
+      "end_s": 279,
+      "phase": "main",
+      "name": "Fire Hydrant Circle",
+      "exercise_id": "forearm-fire-hydrant-circle",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "all_fours",
+      "side": "side_a",
+      "reps": 8,
+      "variation": "on the forearms, circling forward",
+      "targets": [
+        "glutes",
+        "hips",
+        "outer_thighs"
+      ],
+      "description": "On the forearms and knees, extend one leg back. Lift it, bend the knee, and draw a big circle with the knee out to the side and around.",
+      "cues": [
+        "Make the circle big"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 10,
+      "start_s": 279,
+      "end_s": 297,
+      "phase": "main",
+      "name": "Fire Hydrant Circle",
+      "exercise_id": "forearm-fire-hydrant-circle",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "all_fours",
+      "side": "side_a",
+      "reps": 8,
+      "variation": "on the forearms, circling backward",
+      "targets": [
+        "glutes",
+        "hips",
+        "outer_thighs"
+      ],
+      "description": "On the forearms and knees, draw big circles with the bent knee in the reverse direction.",
+      "cues": [
+        "Lift the knee up high"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 11,
+      "start_s": 297,
+      "end_s": 319,
+      "phase": "main",
+      "name": "Straight-Leg Glute Kickback",
+      "exercise_id": "straight-leg-glute-kickback",
+      "kind": "strength",
+      "mode": "pulse",
+      "position": "all_fours",
+      "side": "side_a",
+      "reps": 10,
+      "variation": "on the forearms",
+      "targets": [
+        "glutes",
+        "hamstrings"
+      ],
+      "description": "On the forearms and knees, extend the working leg straight up behind you and pump it toward the sky in small lifts.",
+      "cues": [
+        "Keep the knee straight"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 12,
+      "start_s": 319,
+      "end_s": 337,
+      "phase": "main",
+      "name": "Kneeling Side Stretch",
+      "exercise_id": "kneeling-side-stretch",
+      "kind": "stretch",
+      "mode": "hold",
+      "position": "kneeling",
+      "side": "side_a",
+      "reps": null,
+      "targets": [
+        "obliques",
+        "shoulders"
+      ],
+      "description": "Come up onto the hands with the working leg extended. Flex that foot and pivot open to the side, reaching the top arm toward the front of the mat while the extended foot reaches toward the back.",
+      "cues": [],
+      "confidence": "medium"
+    },
+    {
+      "n": 13,
+      "start_s": 337,
+      "end_s": 375,
+      "phase": "main",
+      "name": "Kneeling Side Bend",
+      "exercise_id": "kneeling-side-bend",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "kneeling",
+      "side": "side_a",
+      "reps": null,
+      "targets": [
+        "obliques",
+        "core"
+      ],
+      "description": "Come up onto the kneeling knee with the other leg extended to the side. Reach both arms up with the fingers interlaced and index fingers pointing up, bend sideways over the extended leg, then pull back up to upright.",
+      "cues": [
+        "Stretch as far as you can, then contract the side to come up"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "n": 14,
+      "start_s": 375,
+      "end_s": 386,
+      "phase": "main",
+      "name": "Kneeling Side Stretch",
+      "exercise_id": "kneeling-side-stretch",
+      "kind": "stretch",
+      "mode": "hold",
+      "position": "kneeling",
+      "side": "side_a",
+      "reps": null,
+      "targets": [
+        "obliques",
+        "shoulders"
+      ],
+      "description": "Lower the hand back to the mat and reach the top arm long toward the front of the mat with the extended leg reaching back.",
+      "cues": [],
+      "confidence": "medium"
+    },
+    {
+      "n": 15,
+      "start_s": 386,
+      "end_s": 397,
+      "phase": "main",
+      "name": "Child's Pose",
+      "exercise_id": "childs-pose",
+      "kind": "rest",
+      "mode": "hold",
+      "position": "kneeling",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "lower_back",
+        "shoulders"
+      ],
+      "description": "Return to all fours and sit back into child's pose to catch your breath.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 16,
+      "start_s": 397,
+      "end_s": 418,
+      "phase": "main",
+      "name": "Fire Hydrant Circle",
+      "exercise_id": "forearm-fire-hydrant-circle",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "all_fours",
+      "side": "side_b",
+      "reps": 8,
+      "variation": "on the forearms, circling forward",
+      "targets": [
+        "glutes",
+        "hips",
+        "outer_thighs"
+      ],
+      "description": "On the forearms and knees, extend the other leg back. Lift it, bend the knee, and draw a big circle with the knee out to the side and around.",
+      "cues": [
+        "Make the circle big"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 17,
+      "start_s": 418,
+      "end_s": 436,
+      "phase": "main",
+      "name": "Fire Hydrant Circle",
+      "exercise_id": "forearm-fire-hydrant-circle",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "all_fours",
+      "side": "side_b",
+      "reps": 8,
+      "variation": "on the forearms, circling backward",
+      "targets": [
+        "glutes",
+        "hips",
+        "outer_thighs"
+      ],
+      "description": "On the forearms and knees, draw big circles with the bent knee in the reverse direction.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 18,
+      "start_s": 436,
+      "end_s": 457,
+      "phase": "main",
+      "name": "Straight-Leg Glute Kickback",
+      "exercise_id": "straight-leg-glute-kickback",
+      "kind": "strength",
+      "mode": "pulse",
+      "position": "all_fours",
+      "side": "side_b",
+      "reps": 10,
+      "variation": "on the forearms",
+      "targets": [
+        "glutes",
+        "hamstrings"
+      ],
+      "description": "On the forearms and knees, extend the working leg straight up behind you and pump it toward the sky in small lifts.",
+      "cues": [
+        "Lift from the glute"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 19,
+      "start_s": 457,
+      "end_s": 489,
+      "phase": "main",
+      "name": "Kneeling Side Stretch",
+      "exercise_id": "kneeling-side-stretch",
+      "kind": "stretch",
+      "mode": "hold",
+      "position": "kneeling",
+      "side": "side_b",
+      "reps": null,
+      "targets": [
+        "obliques",
+        "shoulders"
+      ],
+      "description": "Come up onto the hands, pivot on the knee and open to the side, reaching the top arm toward the front of the mat while the extended leg reaches toward the back.",
+      "cues": [
+        "Make one long line from hand to foot",
+        "Breathe into the side of the body"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "n": 20,
+      "start_s": 489,
+      "end_s": 530,
+      "phase": "main",
+      "name": "Kneeling Side Bend",
+      "exercise_id": "kneeling-side-bend",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "kneeling",
+      "side": "side_b",
+      "reps": 10,
+      "targets": [
+        "obliques",
+        "core"
+      ],
+      "description": "Come up onto the kneeling knee with the other leg extended to the side. Reach both arms up with the fingers interlaced, bend sideways over the extended leg, then pull back up to upright.",
+      "cues": [
+        "Reach, then contract the side muscles to come up"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "n": 21,
+      "start_s": 530,
+      "end_s": 542,
+      "phase": "main",
+      "name": "Kneeling Side Stretch",
+      "exercise_id": "kneeling-side-stretch",
+      "kind": "stretch",
+      "mode": "hold",
+      "position": "kneeling",
+      "side": "side_b",
+      "reps": null,
+      "targets": [
+        "obliques",
+        "shoulders"
+      ],
+      "description": "Lower the hand back to the mat and reach the top arm as far away as possible, making a straight line with the extended leg.",
+      "cues": [],
+      "confidence": "medium"
+    },
+    {
+      "n": 22,
+      "start_s": 545,
+      "end_s": 591,
+      "phase": "main",
+      "name": "Plank Knee Twist",
+      "exercise_id": "twisting-sit-back-to-plank",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "plank",
+      "side": "alternating",
+      "reps": null,
+      "targets": [
+        "obliques",
+        "core",
+        "shoulders"
+      ],
+      "description": "From high plank, bend both knees and draw the hips back, turning the knees toward one corner of the mat and the hips the other way. Push back out to plank, then twist to the other side.",
+      "cues": [],
+      "confidence": "medium"
+    },
+    {
+      "n": 23,
+      "start_s": 591,
+      "end_s": 611,
+      "phase": "main",
+      "name": "Vinyasa",
+      "exercise_id": "vinyasa",
+      "kind": "yoga_pose",
+      "mode": "flow",
+      "position": "plank",
+      "side": "both",
+      "reps": null,
+      "sequence": [
+        "Plank",
+        "Chaturanga",
+        "Upward-Facing Dog",
+        "Downward-Facing Dog"
+      ],
+      "targets": [
+        "arms",
+        "chest",
+        "core",
+        "spine"
+      ],
+      "description": "From plank, lower through chaturanga, open into upward-facing dog, then press back to downward dog and breathe.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 24,
+      "start_s": 619,
+      "end_s": 631,
+      "phase": "main",
+      "name": "Roll Down",
+      "exercise_id": "roll-down",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "seated",
+      "side": "both",
+      "reps": 1,
+      "targets": [
+        "core",
+        "spine"
+      ],
+      "description": "Sit with the knees bent and the arms reaching forward. On an exhale, roll the spine down to the mat slowly and with control.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 25,
+      "start_s": 631,
+      "end_s": 702,
+      "phase": "main",
+      "name": "The Hundred",
+      "exercise_id": "hundred",
+      "kind": "strength",
+      "mode": "pulse",
+      "position": "supine",
+      "side": "both",
+      "reps": 100,
+      "targets": [
+        "core",
+        "shoulders"
+      ],
+      "description": "With the legs in tabletop or extended in Pilates stance, curl the head and shoulders up. Pump the straight arms up and down, inhaling for five pumps and exhaling for five.",
+      "cues": [
+        "Breathe deeply through the nose",
+        "Keep the arms strong"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 26,
+      "start_s": 702,
+      "end_s": 715,
+      "phase": "main",
+      "name": "Legs-Up Heel Cross",
+      "exercise_id": "leg-crisscross",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "alternating",
+      "reps": 20,
+      "targets": [
+        "inner_thighs",
+        "core"
+      ],
+      "description": "Lie on the back with both legs raised toward the ceiling. Open and cross the legs quickly, changing which heel is in front each time.",
+      "cues": [],
+      "confidence": "medium"
+    },
+    {
+      "n": 27,
+      "start_s": 715,
+      "end_s": 721,
+      "phase": "main",
+      "name": "Supine Straddle Stretch",
+      "exercise_id": "leg-open-and-close",
+      "kind": "stretch",
+      "mode": "hold",
+      "position": "supine",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "inner_thighs",
+        "hips"
+      ],
+      "description": "With the legs raised, open them wide to the sides and hold.",
+      "cues": [],
+      "confidence": "high",
+      "variation": "held open as a stretch"
+    },
+    {
+      "n": 28,
+      "start_s": 721,
+      "end_s": 735,
+      "phase": "main",
+      "name": "Legs-Up Heel Cross",
+      "exercise_id": "leg-crisscross",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "alternating",
+      "reps": 20,
+      "targets": [
+        "inner_thighs",
+        "core"
+      ],
+      "description": "Bring the raised legs back together, then open and cross them quickly, changing which heel is in front each time.",
+      "cues": [],
+      "confidence": "medium"
+    },
+    {
+      "n": 29,
+      "start_s": 735,
+      "end_s": 775,
+      "phase": "main",
+      "name": "Double Leg Stretch",
+      "exercise_id": "double-leg-stretch",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "core"
+      ],
+      "description": "Curl up into a small ball with the knees in. Inhale to extend the legs out and reach the arms overhead, exhale to bring them back in.",
+      "cues": [
+        "Press the lower back into the mat",
+        "Raise the legs higher if the back starts to arch"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 30,
+      "start_s": 775,
+      "end_s": 802,
+      "phase": "main",
+      "name": "Single-Knee Oblique Twist",
+      "exercise_id": "single-knee-oblique-twist",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "side_a",
+      "reps": 7,
+      "targets": [
+        "obliques",
+        "core"
+      ],
+      "description": "Lie on the back with the hands behind the head, one leg extended and the other knee drawn in. Curl up and twist to touch the opposite elbow to the bent knee, then open back to center.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 31,
+      "start_s": 802,
+      "end_s": 839,
+      "phase": "main",
+      "name": "Single Leg Lower",
+      "exercise_id": "twisted-crunch",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "side_a",
+      "reps": null,
+      "variation": "upper body held in a twist; with straight-leg lowers",
+      "targets": [
+        "core",
+        "obliques",
+        "hamstrings"
+      ],
+      "description": "Keep the elbow twisted toward the bent knee. Lift the straight leg up to the sky, flex the foot and lower it slowly, then point the foot and lift it back up.",
+      "cues": [
+        "Stay in the twisted position",
+        "Move the leg with control"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 32,
+      "start_s": 839,
+      "end_s": 855,
+      "phase": "main",
+      "name": "Bicycle Crunch",
+      "exercise_id": "bicycle-crunch",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "alternating",
+      "reps": 10,
+      "targets": [
+        "obliques",
+        "core"
+      ],
+      "description": "With the hands behind the head, twist one elbow toward the opposite knee as the other leg extends, then switch sides in a pedaling motion.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 33,
+      "start_s": 855,
+      "end_s": 880,
+      "phase": "main",
+      "name": "Single-Knee Oblique Twist",
+      "exercise_id": "single-knee-oblique-twist",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "side_b",
+      "reps": null,
+      "targets": [
+        "obliques",
+        "core"
+      ],
+      "description": "Lie on the back with the hands behind the head, the other leg now extended and the opposite knee drawn in. Curl up and twist to touch the opposite elbow to the bent knee, then open back to center.",
+      "cues": [
+        "Keep the straight leg hovering, or rest it on the floor if that is too hard"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 34,
+      "start_s": 880,
+      "end_s": 918,
+      "phase": "main",
+      "name": "Single Leg Lower",
+      "exercise_id": "twisted-crunch",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "side_b",
+      "reps": null,
+      "variation": "upper body held in a twist; with straight-leg lowers",
+      "targets": [
+        "core",
+        "obliques",
+        "hamstrings"
+      ],
+      "description": "Keep the elbow twisted toward the bent knee. Lift the straight leg up to the sky, flex the foot and lower it slowly, then point the foot and lift it back up.",
+      "cues": [
+        "Do not kick the leg",
+        "Stay twisted in the upper body"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 35,
+      "start_s": 918,
+      "end_s": 932,
+      "phase": "main",
+      "name": "Bicycle Crunch",
+      "exercise_id": "bicycle-crunch",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "alternating",
+      "reps": 10,
+      "targets": [
+        "obliques",
+        "core"
+      ],
+      "description": "With the hands behind the head, twist one elbow toward the opposite knee as the other leg extends, then switch sides in a pedaling motion.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 36,
+      "start_s": 934,
+      "end_s": 938,
+      "phase": "cooldown",
+      "name": "Knees-to-Chest Hug",
+      "exercise_id": "knees-to-chest-pose",
+      "kind": "stretch",
+      "mode": "hold",
+      "position": "supine",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "lower_back"
+      ],
+      "description": "Lying on the back, hug both knees into the chest.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 37,
+      "start_s": 938,
+      "end_s": 948,
+      "phase": "cooldown",
+      "name": "Supine Full-Body Stretch",
+      "exercise_id": "supine-full-body-stretch",
+      "kind": "stretch",
+      "mode": "hold",
+      "position": "supine",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "full_body",
+        "spine"
+      ],
+      "description": "Lying on the back, reach the arms overhead and the legs long in opposite directions for a big stretch.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 38,
+      "start_s": 948,
+      "end_s": 968,
+      "phase": "cooldown",
+      "name": "Reverse Tabletop",
+      "exercise_id": "reverse-tabletop",
+      "kind": "yoga_pose",
+      "mode": "hold",
+      "position": "seated",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "glutes",
+        "shoulders",
+        "chest"
+      ],
+      "description": "Roll up to sitting and reach the arms up. Place the hands behind you, squeeze the glutes and lift the hips so the body faces the sky, then hold.",
+      "cues": [
+        "Squeeze the glutes"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "n": 39,
+      "start_s": 972,
+      "end_s": 984,
+      "phase": "cooldown",
+      "name": "Seated Overhead Reach",
+      "exercise_id": "seated-overhead-reach",
+      "kind": "breath",
+      "mode": "hold",
+      "position": "seated",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "spine",
+        "shoulders"
+      ],
+      "description": "Sit up tall. Take a big breath in reaching the arms up, then exhale and bring the hands to the heart.",
+      "cues": [],
+      "confidence": "high"
+    }
+  ]
+}

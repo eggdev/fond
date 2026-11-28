@@ -1,0 +1,25 @@
+{
+ "provider": "loom",
+ "id": "5e059b88ba7a4aeab9c3a1fb6fedd44b",
+ "share_url": "https://www.loom.com/share/5e059b88ba7a4aeab9c3a1fb6fedd44b",
+ "oembed_url": "https://www.loom.com/v1/oembed?url=https%3A%2F%2Fwww.loom.com%2Fshare%2F5e059b88ba7a4aeab9c3a1fb6fedd44b",
+ "fetched_at": "2026-11-16T15:18:30Z",
+ "status": "ok",
+ "http_status": 200,
+ "error": null,
+ "blocks_linking": 1,
+ "oembed": {
+  "type": "video",
+  "version": "1.0",
+  "html": "<iframe src=\"https://www.loom.com/embed/5e059b88ba7a4aeab9c3a1fb6fedd44b\" frameborder=\"0\" width=\"3840\" height=\"2880\" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>",
+  "height": 2880,
+  "width": 3840,
+  "provider_name": "Loom",
+  "provider_url": "https://www.loom.com",
+  "thumbnail_height": 2880,
+  "thumbnail_width": 3840,
+  "thumbnail_url": "https://cdn.loom.com/sessions/thumbnails/5e059b88ba7a4aeab9c3a1fb6fedd44b-62db552b1d42b04a.gif",
+  "duration": 13.491667,
+  "title": "Deep Squat Neck Tilts"
+ }
+}

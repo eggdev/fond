@@ -1,0 +1,19 @@
+{
+  "id": "bodyweight-good-mornings",
+  "name": "Bodyweight Good Morning",
+  "kind": "mobility",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": ["hamstrings", "lower_back", "glutes", "hips"],
+  "unilateral": false,
+  "description": "Stand with the feet hip-width apart and the hands resting on the hips. Send the hips back and tip the chest forward with a long, flat back and slightly bent knees until the torso is about level with the floor. Drive the hips forward to stand tall again.",
+  "cues": ["Move from the hips, not the lower back.", "Keep a soft bend in the knees.", "Stop when the hamstrings feel a stretch."],
+  "mode": "reps",
+  "rep_s": 3,
+  "equipment": [],
+  "videos": ["a243b5206acd4b90b22398f443695a04"],
+  "animation": {"status": "done", "motion": "own", "limits": ""},
+  "same_as": {"library_id": null, "mobility_id": null},
+  "confidence": "high",
+  "notes": "Filmed from the side. About 2.7 s per rep with a brief pause at the bottom; the coach lets the head hang a little at the bottom. standing-good-mornings and standing-good-morning are the same movement and use this motion."
+}

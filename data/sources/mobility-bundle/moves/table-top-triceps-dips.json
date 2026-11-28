@@ -1,0 +1,23 @@
+{
+  "id": "table-top-triceps-dips",
+  "name": "Table Top Triceps Dips",
+  "kind": "strength",
+  "position": "all_fours",
+  "end_position": "all_fours",
+  "targets": ["arms", "elbows", "shoulders", "chest"],
+  "unilateral": false,
+  "description": "Start on hands and knees with the hands under the shoulders and the knees under the hips. Bend the elbows straight back, close to the sides, to lower the chest and face toward the mat while the hips stay above the knees. Press through the palms to straighten the arms again.",
+  "cues": ["Point the elbows back, not out.", "Keep the hips stacked over the knees.", "Lower slowly and press up with control."],
+  "mode": "reps",
+  "rep_s": 4,
+  "equipment": [],
+  "videos": ["736c2cbe07d8484c98083439f0afcc6e"],
+  "animation": {
+    "status": "done",
+    "motion": "own",
+    "limits": ""
+  },
+  "same_as": {"library_id": null, "mobility_id": null},
+  "confidence": "high",
+  "notes": "Filmed from the side, about 4 s per rep. Similar to the library kneeling-triceps-push-up, but that move starts from a knee plank with the hips forward; here the hips stay back over the knees."
+}

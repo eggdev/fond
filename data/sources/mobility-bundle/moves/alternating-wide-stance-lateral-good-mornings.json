@@ -1,0 +1,37 @@
+{
+  "id": "alternating-wide-stance-lateral-good-mornings",
+  "name": "Alternating Wide Stance Lateral Good Mornings",
+  "kind": "mobility",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+    "hamstrings",
+    "obliques",
+    "inner_thighs",
+    "hips"
+  ],
+  "unilateral": false,
+  "description": "Stand with the feet very wide and the legs straight. Tip the upper body over to one side so that hand slides down the inside of the leg toward the ankle, while the other arm rises to point at the ceiling and the eyes look up at it. Come back up the way you went down, then go to the other side.",
+  "cues": [
+    "Keep both legs straight.",
+    "Let the top arm reach straight up.",
+    "Rise slowly along the same path."
+  ],
+  "mode": "reps",
+  "rep_s": 11.0,
+  "equipment": [],
+  "videos": [
+    "4541a67e2c9e47ae830c5898164377c8"
+  ],
+  "animation": {
+    "status": "approximate",
+    "motion": "own",
+    "limits": "The torso is one straight bone, so the sideways bend is a tilt from the hips; the coach curves and slightly turns the spine and reaches lower."
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "Filmed from the front. About 5.5 s per side with a short pause at the bottom, so about 11 s for both sides; the coach alternates sides every rep. Close to wide-stance-lateral-reaches, but that motion stops at the knee with the top arm over the head, while here the hand goes to the ankle and the top arm points straight up, so this card has its own motion."
+}

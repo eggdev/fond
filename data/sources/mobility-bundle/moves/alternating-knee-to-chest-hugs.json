@@ -1,0 +1,23 @@
+{
+  "id": "alternating-knee-to-chest-hugs",
+  "name": "Alternating Knee-to-Chest Hugs",
+  "kind": "stretch",
+  "position": "supine",
+  "end_position": "supine",
+  "targets": ["lower_back", "glutes", "hips"],
+  "unilateral": false,
+  "description": "Lie on your back with both legs long on the mat. Draw one knee up toward the chest, wrap both hands around the shin just below the knee and hug it in for a couple of breaths, then lower the leg and bring the other knee in.",
+  "cues": ["Keep the other leg relaxed and long on the mat.", "Keep the head and shoulders resting down.", "Ease the knee a little closer as you breathe out."],
+  "mode": "reps",
+  "rep_s": 10,
+  "equipment": [],
+  "videos": ["76e15094f1114abdb827be4dc219c40d"],
+  "animation": {
+    "status": "done",
+    "motion": "own",
+    "limits": "The small circling of the hugged knee during the hold is shown only as a slight extra pull."
+  },
+  "same_as": {"library_id": null, "mobility_id": null},
+  "confidence": "high",
+  "notes": "Filmed from the side at an angle. About 5 s per side (pull in, short hold, release), 10 per side. The library knees-to-chest-pose hugs both knees at once, so it is not linked. knee-to-chest-stretch (another batch) may be the same single-knee hug held longer."
+}

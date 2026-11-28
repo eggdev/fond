@@ -1,0 +1,19 @@
+{
+  "id": "cobra-push-up",
+  "name": "Cobra Push-Up",
+  "kind": "mobility",
+  "position": "prone",
+  "end_position": "prone",
+  "targets": ["spine", "lower_back", "chest", "shoulders", "arms"],
+  "unilateral": false,
+  "description": "Lie on the stomach with the toes tucked and the palms on the mat near the chest. Press the chest up into a tall cobra with the arms nearly straight while the hips stay down, then bend the elbows and lower until the face is close to the mat.",
+  "cues": ["Grow tall through the spine at the top.", "Keep the hips heavy on the floor.", "Lower slowly, without dropping."],
+  "mode": "reps",
+  "rep_s": 4.5,
+  "equipment": [],
+  "videos": ["720ab8cf9b2d4aa297476fa51e7f2d7b"],
+  "animation": {"status": "done", "motion": "mobility", "limits": "The back bend is drawn as a straight torso tilted up from the hips; the real spine arches. At the bottom the elbows point back and out rather than up."},
+  "same_as": {"library_id": null, "mobility_id": "cobra-push-ups-on-toes"},
+  "confidence": "high",
+  "notes": "Filmed from a front-side angle, about 4.5 s per rep. The coach's text mentions the hands by the sides, but the clip shows the hands planted near the chest, toes tucked, the same as cobra-push-ups-on-toes, whose motion it uses."
+}

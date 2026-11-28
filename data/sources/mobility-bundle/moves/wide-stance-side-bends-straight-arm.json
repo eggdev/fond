@@ -1,0 +1,23 @@
+{
+  "id": "wide-stance-side-bends-straight-arm",
+  "name": "Wide Stance Side Bends with Straight Arms",
+  "kind": "mobility",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": ["obliques", "spine", "shoulders", "upper_back"],
+  "unilateral": false,
+  "description": "Stand with the feet very wide and both arms straight overhead, hands clasped. Lean the upper body and arms directly over to one side as far as is comfortable, rise back to the middle, then lean to the other side.",
+  "cues": ["Bend straight sideways, not forward.", "Keep the elbows locked so the arms add to the stretch.", "Keep both feet flat and the legs straight."],
+  "mode": "reps",
+  "rep_s": 6.6,
+  "equipment": [],
+  "videos": ["14730352f3cc414591f2d37caf2a3d28"],
+  "animation": {
+    "status": "approximate",
+    "motion": "own",
+    "limits": "The torso is one straight bone, so the side bend is a tilt from the hips; the person curves the spine sideways."
+  },
+  "same_as": {"library_id": null, "mobility_id": null},
+  "confidence": "high",
+  "notes": "Filmed from the front. About 6.6 s for one bend to each side, with no real pause in the middle. Same bend as wide-stance-side-bends-hands-on-head, but with the arms straight overhead, so it has its own motion."
+}

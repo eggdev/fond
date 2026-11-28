@@ -1,0 +1,52 @@
+Workout: 20.0 min, focus full body, seed 7
+Total 20:10 (47 steps), pacing continuous
+
+  #  time           phase     move                                  side         mode        dur  position               link
+-----------------------------------------------------------------------------------------------------------------------------
+  1  00:00-00:20    warmup    Hero Pose                             both         hold        20s  kneeling               start
+  2  00:20-00:38    warmup    Child's Pose                          both         hold        18s  kneeling               observed 4x
+  3  00:38-01:14    warmup    Child's Pose to Upward-Facing Dog     both         flow        36s  kneeling               observed 2x
+  4  01:14-01:23    warmup    Upward-Facing Dog                     both         hold         9s  prone                  observed 1x
+  5  01:23-01:40    warmup    Upward Dog to Downward Dog            both         flow        17s  prone>downward_dog     same position
+  6  01:40-01:53    warmup    Downward-Facing Dog                   both         hold        13s  downward_dog           same position
+  7  01:53-02:10    main      Dolphin to Downward Dog               both         reps        17s  downward_dog           observed 1x
+  8  02:10-02:18    main      Three-Legged Dog                      side_a       hold         8s  downward_dog           same position
+  9  02:18-02:26    main      Three-Legged Dog                      side_b       hold         8s  downward_dog           observed 2x
+ 10  02:26-02:50    main      Plank Knee to Elbow                   side_a       reps x8     24s  plank                  observed 2x
+ 11  02:50-03:14    main      Plank Knee to Elbow                   side_b       reps x8     24s  plank                  observed 1x
+ 12  03:14-03:31    main      Vinyasa                               both         flow        17s  plank>downward_dog     observed 6x
+ 13  03:31-03:47    main      Forward Fold to Chair                 both         flow        16s  downward_dog>standing  observed 5x
+ 14  03:47-04:01    main      Chair Pose                            both         hold        14s  standing               observed 1x
+ 15  04:01-04:29    main      Sun Salutation                        both         flow        28s  standing>downward_dog  observed 1x
+ 16  04:29-05:35    main      Three-Legged Dog to High Lunge Flow   side_a       flow        66s  downward_dog           same position
+ 17  05:35-06:41    main      Three-Legged Dog to High Lunge Flow   side_b       flow        66s  downward_dog           same position
+ 18  06:41-07:22    main      Downward Dog Opposite Ankle Tap       alternating  reps        41s  downward_dog           same position
+ 19  07:22-08:12    main      Fire Hydrant to Donkey Kick           side_a       reps        50s  all_fours              downward_dog -> all_fours (12x)
+ 20  08:12-08:24    main      Kneeling Leg Circle                   side_a       reps x10    12s  all_fours              same position
+ 21  08:24-08:49    main      Pilates Push-Up                       side_a       reps x8     25s  all_fours              observed 1x
+ 22  08:49-09:07    main      Kneeling Leg Lift                     side_a       pulse x20   18s  all_fours              observed 2x
+ 23  09:07-09:57    main      Fire Hydrant to Donkey Kick           side_b       reps        50s  all_fours              observed 2x
+ 24  09:57-10:09    main      Kneeling Leg Circle                   side_b       reps x10    12s  all_fours              same position
+ 25  10:09-10:34    main      Pilates Push-Up                       side_b       reps x8     25s  all_fours              observed 1x
+ 26  10:34-10:52    main      Kneeling Leg Lift                     side_b       pulse x20   18s  all_fours              observed 2x
+ 27  10:52-11:07    main      High Plank                            both         hold        15s  plank                  observed 2x
+ 28  11:07-11:33    main      Plank Up-Down                         both         reps        26s  plank                  observed 1x
+ 29  11:33-11:48    main      Forearm Plank                         both         hold        15s  plank                  observed 2x
+ 30  11:48-12:27    main      Upward Dog Push-Up                    both         reps        39s  plank                  observed 1x
+ 31  12:27-13:12    main      Kneeling Side Plank Crunch            side_a       reps x11    45s  side_plank             plank -> side_plank (17x)
+ 32  13:12-13:31    main      Kneeling Side Plank Leg Lift          side_a       pulse x16   19s  side_plank             observed 2x
+ 33  13:31-14:17    main      Kneeling Side Leg Arc Tap             side_a       reps        46s  side_plank             observed 2x
+ 34  14:17-15:02    main      Kneeling Side Plank Crunch            side_b       reps x11    45s  side_plank             same position
+ 35  15:02-15:21    main      Kneeling Side Plank Leg Lift          side_b       pulse x16   19s  side_plank             observed 2x
+ 36  15:21-16:07    main      Kneeling Side Leg Arc Tap             side_b       reps        46s  side_plank             observed 2x
+ 37  16:07-16:47    main      Oblique V-Up                          side_a       reps        40s  side_lying             side_plank -> side_lying (5x)
+ 38  16:47-17:11    main      Side-Lying Leg Lift                   side_a       reps x10    24s  side_lying             same position
+ 39  17:11-17:51    main      Oblique V-Up                          side_b       reps        40s  side_lying             same position
+ 40  17:51-18:15    main      Side-Lying Leg Lift                   side_b       reps x10    24s  side_lying             same position
+ 41  18:15-18:28    cooldown  Kneeling Overhead Reach               both         hold        13s  kneeling               side_lying -> kneeling (5x)
+ 42  18:28-18:35    cooldown  Neck Extension                        both         hold         7s  kneeling               same position
+ 43  18:35-19:05    cooldown  Breath of Fire                        both         reps x20    30s  kneeling               same position
+ 44  19:05-19:25    cooldown  Hero Pose                             both         hold        20s  kneeling               observed 2x
+ 45  19:25-19:43    cooldown  Child's Pose                          both         hold        18s  kneeling               observed 4x
+ 46  19:43-19:55    cooldown  Seated Overhead Reach                 both         reps x2     12s  seated                 observed 16x
+ 47  19:55-20:10    cooldown  Easy Pose                             both         hold        15s  seated                 same position

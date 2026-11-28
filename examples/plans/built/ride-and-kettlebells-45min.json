@@ -1,0 +1,2736 @@
+{
+ "title": "Ride and kettlebell circuit, 45 minutes",
+ "note": "Made by scripts/plan_to_workout.py from the session plan ride-and-kettlebells-45min.json. The checker's estimate of the session is 45:36; the times of steps that wait for 'done' and of clock blocks are estimates.",
+ "request": null,
+ "pacing": "self_paced",
+ "total_s": 2736,
+ "steps": [
+  {
+   "n": 1,
+   "start_s": 10,
+   "end_s": 160,
+   "phase": "warmup",
+   "exercise_id": "bike-erg",
+   "name": "Warm up spin",
+   "kind": "cardio",
+   "mode": "work_time",
+   "side": "both",
+   "reps": null,
+   "position": "on_machine",
+   "end_position": "on_machine",
+   "targets": [
+    "quads",
+    "glutes",
+    "hamstrings",
+    "calves"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "start",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Spin easy with light resistance. Let the legs and the breathing warm up.",
+   "pace": "timed",
+   "amount": "2:30",
+   "section": "Peloton: 20 minute intervals",
+   "cues": [
+    "Easy spin. Sit tall and find a smooth pedal stroke."
+   ],
+   "load": "Seated · 85–95 rpm · resistance 20–28 · easy",
+   "ride": {
+    "type": "warm_up",
+    "position": "seated",
+    "cadence_rpm": [
+     85,
+     95
+    ],
+    "resistance": [
+     20,
+     28
+    ],
+    "effort": "easy"
+   }
+  },
+  {
+   "n": 2,
+   "start_s": 160,
+   "end_s": 175,
+   "phase": "warmup",
+   "exercise_id": "bike-erg",
+   "name": "Spin-up",
+   "kind": "cardio",
+   "mode": "work_time",
+   "side": "both",
+   "reps": null,
+   "position": "on_machine",
+   "end_position": "on_machine",
+   "targets": [
+    "quads",
+    "glutes",
+    "hamstrings",
+    "calves"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Spin easy with light resistance. Let the legs and the breathing warm up.",
+   "pace": "timed",
+   "amount": "0:15",
+   "section": "Peloton: 20 minute intervals",
+   "cues": [
+    "Quick light legs."
+   ],
+   "load": "Seated · 95–105 rpm · resistance 22–28 · easy",
+   "round": 1,
+   "ride": {
+    "type": "warm_up",
+    "position": "seated",
+    "cadence_rpm": [
+     95,
+     105
+    ],
+    "resistance": [
+     22,
+     28
+    ],
+    "effort": "easy"
+   }
+  },
+  {
+   "n": 3,
+   "start_s": 175,
+   "end_s": 205,
+   "phase": "warmup",
+   "exercise_id": "bike-erg",
+   "name": "Warm up spin",
+   "kind": "cardio",
+   "mode": "work_time",
+   "side": "both",
+   "reps": null,
+   "position": "on_machine",
+   "end_position": "on_machine",
+   "targets": [
+    "quads",
+    "glutes",
+    "hamstrings",
+    "calves"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Spin easy with light resistance. Let the legs and the breathing warm up.",
+   "pace": "timed",
+   "amount": "0:30",
+   "section": "Peloton: 20 minute intervals",
+   "cues": [
+    "Back to easy."
+   ],
+   "load": "Seated · 85–95 rpm · resistance 20–28 · easy",
+   "round": 1,
+   "ride": {
+    "type": "warm_up",
+    "position": "seated",
+    "cadence_rpm": [
+     85,
+     95
+    ],
+    "resistance": [
+     20,
+     28
+    ],
+    "effort": "easy"
+   }
+  },
+  {
+   "n": 4,
+   "start_s": 205,
+   "end_s": 220,
+   "phase": "warmup",
+   "exercise_id": "bike-erg",
+   "name": "Spin-up",
+   "kind": "cardio",
+   "mode": "work_time",
+   "side": "both",
+   "reps": null,
+   "position": "on_machine",
+   "end_position": "on_machine",
+   "targets": [
+    "quads",
+    "glutes",
+    "hamstrings",
+    "calves"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Spin easy with light resistance. Let the legs and the breathing warm up.",
+   "pace": "timed",
+   "amount": "0:15",
+   "section": "Peloton: 20 minute intervals",
+   "cues": [
+    "Quick light legs."
+   ],
+   "load": "Seated · 95–105 rpm · resistance 22–28 · easy",
+   "round": 2,
+   "ride": {
+    "type": "warm_up",
+    "position": "seated",
+    "cadence_rpm": [
+     95,
+     105
+    ],
+    "resistance": [
+     22,
+     28
+    ],
+    "effort": "easy"
+   }
+  },
+  {
+   "n": 5,
+   "start_s": 220,
+   "end_s": 250,
+   "phase": "warmup",
+   "exercise_id": "bike-erg",
+   "name": "Warm up spin",
+   "kind": "cardio",
+   "mode": "work_time",
+   "side": "both",
+   "reps": null,
+   "position": "on_machine",
+   "end_position": "on_machine",
+   "targets": [
+    "quads",
+    "glutes",
+    "hamstrings",
+    "calves"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Spin easy with light resistance. Let the legs and the breathing warm up.",
+   "pace": "timed",
+   "amount": "0:30",
+   "section": "Peloton: 20 minute intervals",
+   "cues": [
+    "Back to easy."
+   ],
+   "load": "Seated · 85–95 rpm · resistance 20–28 · easy",
+   "round": 2,
+   "ride": {
+    "type": "warm_up",
+    "position": "seated",
+    "cadence_rpm": [
+     85,
+     95
+    ],
+    "resistance": [
+     20,
+     28
+    ],
+    "effort": "easy"
+   }
+  },
+  {
+   "n": 6,
+   "start_s": 250,
+   "end_s": 400,
+   "phase": "main",
+   "exercise_id": "bike-erg",
+   "name": "Flat road",
+   "kind": "cardio",
+   "mode": "work_time",
+   "side": "both",
+   "reps": null,
+   "position": "on_machine",
+   "end_position": "on_machine",
+   "targets": [
+    "quads",
+    "glutes",
+    "hamstrings",
+    "calves"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "A flat road: a steady cadence against moderate resistance.",
+   "pace": "timed",
+   "amount": "2:30",
+   "section": "Peloton: 20 minute intervals",
+   "cues": [
+    "Add resistance to a steady road you could ride for a long time."
+   ],
+   "load": "Seated · 85–95 rpm · resistance 30–38 · moderate",
+   "ride": {
+    "type": "flat",
+    "position": "seated",
+    "cadence_rpm": [
+     85,
+     95
+    ],
+    "resistance": [
+     30,
+     38
+    ],
+    "effort": "moderate"
+   }
+  },
+  {
+   "n": 7,
+   "start_s": 400,
+   "end_s": 460,
+   "phase": "main",
+   "exercise_id": "bike-erg",
+   "name": "Push",
+   "kind": "cardio",
+   "mode": "work_time",
+   "side": "both",
+   "reps": null,
+   "position": "on_machine",
+   "end_position": "on_machine",
+   "targets": [
+    "quads",
+    "glutes",
+    "hamstrings",
+    "calves"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "A flat road: a steady cadence against moderate resistance.",
+   "pace": "timed",
+   "amount": "1:00",
+   "section": "Peloton: 20 minute intervals",
+   "cues": [
+    "Add resistance and hold the cadence: hard, but steady."
+   ],
+   "load": "Seated · 90–100 rpm · resistance 36–42 · hard",
+   "round": 1,
+   "ride": {
+    "type": "flat",
+    "position": "seated",
+    "cadence_rpm": [
+     90,
+     100
+    ],
+    "resistance": [
+     36,
+     42
+    ],
+    "effort": "hard"
+   }
+  },
+  {
+   "n": 8,
+   "start_s": 460,
+   "end_s": 520,
+   "phase": "main",
+   "exercise_id": "bike-erg",
+   "name": "Recovery",
+   "kind": "cardio",
+   "mode": "work_time",
+   "side": "both",
+   "reps": null,
+   "position": "on_machine",
+   "end_position": "on_machine",
+   "targets": [
+    "quads",
+    "glutes",
+    "hamstrings",
+    "calves"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Recover: light resistance and an easy cadence. Keep the legs turning.",
+   "pace": "timed",
+   "amount": "1:00",
+   "section": "Peloton: 20 minute intervals",
+   "cues": [
+    "Drop the resistance and breathe."
+   ],
+   "load": "Seated · 80–90 rpm · resistance 22–28 · easy",
+   "round": 1,
+   "ride": {
+    "type": "recovery",
+    "position": "seated",
+    "cadence_rpm": [
+     80,
+     90
+    ],
+    "resistance": [
+     22,
+     28
+    ],
+    "effort": "easy"
+   }
+  },
+  {
+   "n": 9,
+   "start_s": 520,
+   "end_s": 580,
+   "phase": "main",
+   "exercise_id": "bike-erg",
+   "name": "Push",
+   "kind": "cardio",
+   "mode": "work_time",
+   "side": "both",
+   "reps": null,
+   "position": "on_machine",
+   "end_position": "on_machine",
+   "targets": [
+    "quads",
+    "glutes",
+    "hamstrings",
+    "calves"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "A flat road: a steady cadence against moderate resistance.",
+   "pace": "timed",
+   "amount": "1:00",
+   "section": "Peloton: 20 minute intervals",
+   "cues": [
+    "Add resistance and hold the cadence: hard, but steady."
+   ],
+   "load": "Seated · 90–100 rpm · resistance 36–42 · hard",
+   "round": 2,
+   "ride": {
+    "type": "flat",
+    "position": "seated",
+    "cadence_rpm": [
+     90,
+     100
+    ],
+    "resistance": [
+     36,
+     42
+    ],
+    "effort": "hard"
+   }
+  },
+  {
+   "n": 10,
+   "start_s": 580,
+   "end_s": 640,
+   "phase": "main",
+   "exercise_id": "bike-erg",
+   "name": "Recovery",
+   "kind": "cardio",
+   "mode": "work_time",
+   "side": "both",
+   "reps": null,
+   "position": "on_machine",
+   "end_position": "on_machine",
+   "targets": [
+    "quads",
+    "glutes",
+    "hamstrings",
+    "calves"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Recover: light resistance and an easy cadence. Keep the legs turning.",
+   "pace": "timed",
+   "amount": "1:00",
+   "section": "Peloton: 20 minute intervals",
+   "cues": [
+    "Drop the resistance and breathe."
+   ],
+   "load": "Seated · 80–90 rpm · resistance 22–28 · easy",
+   "round": 2,
+   "ride": {
+    "type": "recovery",
+    "position": "seated",
+    "cadence_rpm": [
+     80,
+     90
+    ],
+    "resistance": [
+     22,
+     28
+    ],
+    "effort": "easy"
+   }
+  },
+  {
+   "n": 11,
+   "start_s": 640,
+   "end_s": 700,
+   "phase": "main",
+   "exercise_id": "bike-erg",
+   "name": "Push",
+   "kind": "cardio",
+   "mode": "work_time",
+   "side": "both",
+   "reps": null,
+   "position": "on_machine",
+   "end_position": "on_machine",
+   "targets": [
+    "quads",
+    "glutes",
+    "hamstrings",
+    "calves"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "A flat road: a steady cadence against moderate resistance.",
+   "pace": "timed",
+   "amount": "1:00",
+   "section": "Peloton: 20 minute intervals",
+   "cues": [
+    "Add resistance and hold the cadence: hard, but steady."
+   ],
+   "load": "Seated · 90–100 rpm · resistance 36–42 · hard",
+   "round": 3,
+   "ride": {
+    "type": "flat",
+    "position": "seated",
+    "cadence_rpm": [
+     90,
+     100
+    ],
+    "resistance": [
+     36,
+     42
+    ],
+    "effort": "hard"
+   }
+  },
+  {
+   "n": 12,
+   "start_s": 700,
+   "end_s": 760,
+   "phase": "main",
+   "exercise_id": "bike-erg",
+   "name": "Recovery",
+   "kind": "cardio",
+   "mode": "work_time",
+   "side": "both",
+   "reps": null,
+   "position": "on_machine",
+   "end_position": "on_machine",
+   "targets": [
+    "quads",
+    "glutes",
+    "hamstrings",
+    "calves"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Recover: light resistance and an easy cadence. Keep the legs turning.",
+   "pace": "timed",
+   "amount": "1:00",
+   "section": "Peloton: 20 minute intervals",
+   "cues": [
+    "Drop the resistance and breathe."
+   ],
+   "load": "Seated · 80–90 rpm · resistance 22–28 · easy",
+   "round": 3,
+   "ride": {
+    "type": "recovery",
+    "position": "seated",
+    "cadence_rpm": [
+     80,
+     90
+    ],
+    "resistance": [
+     22,
+     28
+    ],
+    "effort": "easy"
+   }
+  },
+  {
+   "n": 13,
+   "start_s": 760,
+   "end_s": 820,
+   "phase": "main",
+   "exercise_id": "bike-erg",
+   "name": "Push",
+   "kind": "cardio",
+   "mode": "work_time",
+   "side": "both",
+   "reps": null,
+   "position": "on_machine",
+   "end_position": "on_machine",
+   "targets": [
+    "quads",
+    "glutes",
+    "hamstrings",
+    "calves"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "A flat road: a steady cadence against moderate resistance.",
+   "pace": "timed",
+   "amount": "1:00",
+   "section": "Peloton: 20 minute intervals",
+   "cues": [
+    "Add resistance and hold the cadence: hard, but steady."
+   ],
+   "load": "Seated · 90–100 rpm · resistance 36–42 · hard",
+   "round": 4,
+   "ride": {
+    "type": "flat",
+    "position": "seated",
+    "cadence_rpm": [
+     90,
+     100
+    ],
+    "resistance": [
+     36,
+     42
+    ],
+    "effort": "hard"
+   }
+  },
+  {
+   "n": 14,
+   "start_s": 820,
+   "end_s": 880,
+   "phase": "main",
+   "exercise_id": "bike-erg",
+   "name": "Recovery",
+   "kind": "cardio",
+   "mode": "work_time",
+   "side": "both",
+   "reps": null,
+   "position": "on_machine",
+   "end_position": "on_machine",
+   "targets": [
+    "quads",
+    "glutes",
+    "hamstrings",
+    "calves"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Recover: light resistance and an easy cadence. Keep the legs turning.",
+   "pace": "timed",
+   "amount": "1:00",
+   "section": "Peloton: 20 minute intervals",
+   "cues": [
+    "Drop the resistance and breathe."
+   ],
+   "load": "Seated · 80–90 rpm · resistance 22–28 · easy",
+   "round": 4,
+   "ride": {
+    "type": "recovery",
+    "position": "seated",
+    "cadence_rpm": [
+     80,
+     90
+    ],
+    "resistance": [
+     22,
+     28
+    ],
+    "effort": "easy"
+   }
+  },
+  {
+   "n": 15,
+   "start_s": 880,
+   "end_s": 940,
+   "phase": "main",
+   "exercise_id": "bike-erg",
+   "name": "Push",
+   "kind": "cardio",
+   "mode": "work_time",
+   "side": "both",
+   "reps": null,
+   "position": "on_machine",
+   "end_position": "on_machine",
+   "targets": [
+    "quads",
+    "glutes",
+    "hamstrings",
+    "calves"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "A flat road: a steady cadence against moderate resistance.",
+   "pace": "timed",
+   "amount": "1:00",
+   "section": "Peloton: 20 minute intervals",
+   "cues": [
+    "Add resistance and hold the cadence: hard, but steady."
+   ],
+   "load": "Seated · 90–100 rpm · resistance 36–42 · hard",
+   "round": 5,
+   "ride": {
+    "type": "flat",
+    "position": "seated",
+    "cadence_rpm": [
+     90,
+     100
+    ],
+    "resistance": [
+     36,
+     42
+    ],
+    "effort": "hard"
+   }
+  },
+  {
+   "n": 16,
+   "start_s": 940,
+   "end_s": 1000,
+   "phase": "main",
+   "exercise_id": "bike-erg",
+   "name": "Recovery",
+   "kind": "cardio",
+   "mode": "work_time",
+   "side": "both",
+   "reps": null,
+   "position": "on_machine",
+   "end_position": "on_machine",
+   "targets": [
+    "quads",
+    "glutes",
+    "hamstrings",
+    "calves"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Recover: light resistance and an easy cadence. Keep the legs turning.",
+   "pace": "timed",
+   "amount": "1:00",
+   "section": "Peloton: 20 minute intervals",
+   "cues": [
+    "Drop the resistance and breathe."
+   ],
+   "load": "Seated · 80–90 rpm · resistance 22–28 · easy",
+   "round": 5,
+   "ride": {
+    "type": "recovery",
+    "position": "seated",
+    "cadence_rpm": [
+     80,
+     90
+    ],
+    "resistance": [
+     22,
+     28
+    ],
+    "effort": "easy"
+   }
+  },
+  {
+   "n": 17,
+   "start_s": 1000,
+   "end_s": 1060,
+   "phase": "main",
+   "exercise_id": "bike-erg",
+   "name": "Hill to finish",
+   "kind": "cardio",
+   "mode": "work_time",
+   "side": "both",
+   "reps": null,
+   "position": "on_machine",
+   "end_position": "on_machine",
+   "targets": [
+    "quads",
+    "glutes",
+    "hamstrings",
+    "calves"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "A climb: heavy resistance and a slower, strong cadence. Stand out of the saddle with the hips over the pedals.",
+   "pace": "timed",
+   "amount": "1:00",
+   "section": "Peloton: 20 minute intervals",
+   "cues": [
+    "Stand and climb to the top."
+   ],
+   "load": "Standing · 65–75 rpm · resistance 48–55 · hard",
+   "ride": {
+    "type": "climb",
+    "position": "standing",
+    "cadence_rpm": [
+     65,
+     75
+    ],
+    "resistance": [
+     48,
+     55
+    ],
+    "effort": "hard"
+   }
+  },
+  {
+   "n": 18,
+   "start_s": 1060,
+   "end_s": 1120,
+   "phase": "main",
+   "exercise_id": "bike-erg",
+   "name": "Recovery",
+   "kind": "cardio",
+   "mode": "work_time",
+   "side": "both",
+   "reps": null,
+   "position": "on_machine",
+   "end_position": "on_machine",
+   "targets": [
+    "quads",
+    "glutes",
+    "hamstrings",
+    "calves"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Recover: light resistance and an easy cadence. Keep the legs turning.",
+   "pace": "timed",
+   "amount": "1:00",
+   "section": "Peloton: 20 minute intervals",
+   "cues": [
+    "Sit down and let the legs spin."
+   ],
+   "load": "Seated · 80–90 rpm · resistance 20–28 · easy",
+   "ride": {
+    "type": "recovery",
+    "position": "seated",
+    "cadence_rpm": [
+     80,
+     90
+    ],
+    "resistance": [
+     20,
+     28
+    ],
+    "effort": "easy"
+   }
+  },
+  {
+   "n": 19,
+   "start_s": 1120,
+   "end_s": 1200,
+   "phase": "main",
+   "exercise_id": "bike-erg",
+   "name": "Spin out",
+   "kind": "cardio",
+   "mode": "work_time",
+   "side": "both",
+   "reps": null,
+   "position": "on_machine",
+   "end_position": "on_machine",
+   "targets": [
+    "quads",
+    "glutes",
+    "hamstrings",
+    "calves"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Cool down: spin easy with light resistance and let the breathing settle.",
+   "pace": "timed",
+   "amount": "1:20",
+   "section": "Peloton: 20 minute intervals",
+   "cues": [
+    "Slow down before you get off the bike."
+   ],
+   "load": "Seated · 75–90 rpm · resistance 18–25 · easy",
+   "ride": {
+    "type": "cool_down",
+    "position": "seated",
+    "cadence_rpm": [
+     75,
+     90
+    ],
+    "resistance": [
+     18,
+     25
+    ],
+    "effort": "easy"
+   }
+  },
+  {
+   "n": 20,
+   "start_s": 1200,
+   "end_s": 1290,
+   "phase": "main",
+   "exercise_id": "rest",
+   "name": "Rest",
+   "kind": "rest",
+   "mode": "hold",
+   "side": "both",
+   "reps": null,
+   "position": "on_machine",
+   "end_position": "on_machine",
+   "targets": [],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Rest and breathe. Get ready for the next move.",
+   "rest": true,
+   "pace": "timed",
+   "section": "Peloton: 20 minute intervals"
+  },
+  {
+   "n": 21,
+   "start_s": 1310,
+   "end_s": 1328,
+   "phase": "main",
+   "exercise_id": "single-arm-kettlebell-front-squat",
+   "name": "Single Arm Kettlebell Front Squat",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "side_a",
+   "reps": 6,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [
+    "quads",
+    "glutes",
+    "core",
+    "obliques",
+    "upper_back"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "position_change",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Stand with a kettlebell resting in the front rack on one shoulder, feet a little wider than the hips. Squat down until the hips are below the knees, keeping the chest up and the trunk straight. Stand back up, do all reps, then switch sides.",
+   "pace": "waits",
+   "amount": "6 reps",
+   "section": "Kettlebell circuit: squat, press, swing, row, core",
+   "cues": [
+    "Keep the elbow of the bell arm tight to the ribs.",
+    "Do not lean away from the bell.",
+    "Press the knees out in line with the toes."
+   ],
+   "load": "moderate: a kettlebell you could squat 10 times",
+   "round": 1
+  },
+  {
+   "n": 22,
+   "start_s": 1328,
+   "end_s": 1346,
+   "phase": "main",
+   "exercise_id": "single-arm-kettlebell-front-squat",
+   "name": "Single Arm Kettlebell Front Squat",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "side_b",
+   "reps": 6,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [
+    "quads",
+    "glutes",
+    "core",
+    "obliques",
+    "upper_back"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Stand with a kettlebell resting in the front rack on one shoulder, feet a little wider than the hips. Squat down until the hips are below the knees, keeping the chest up and the trunk straight. Stand back up, do all reps, then switch sides.",
+   "pace": "waits",
+   "amount": "6 reps",
+   "section": "Kettlebell circuit: squat, press, swing, row, core",
+   "cues": [
+    "Keep the elbow of the bell arm tight to the ribs.",
+    "Do not lean away from the bell.",
+    "Press the knees out in line with the toes."
+   ],
+   "load": "moderate: a kettlebell you could squat 10 times",
+   "round": 1
+  },
+  {
+   "n": 23,
+   "start_s": 1346,
+   "end_s": 1361,
+   "phase": "main",
+   "exercise_id": "rest",
+   "name": "Rest",
+   "kind": "rest",
+   "mode": "hold",
+   "side": "both",
+   "reps": null,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Rest and breathe. Get ready for the next move.",
+   "rest": true,
+   "pace": "timed",
+   "section": "Kettlebell circuit: squat, press, swing, row, core",
+   "round": 1
+  },
+  {
+   "n": 24,
+   "start_s": 1361,
+   "end_s": 1385,
+   "phase": "main",
+   "exercise_id": "single-arm-press",
+   "name": "Single Arm Strict Press",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "side_a",
+   "reps": 8,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [
+    "shoulders",
+    "triceps",
+    "core",
+    "upper_back"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Stand tall with one dumbbell or kettlebell held at the shoulder, elbow in front. Press it straight up until the arm is locked overhead, without bending the knees. Lower it back to the shoulder, finish the set, then change arms.",
+   "pace": "waits",
+   "amount": "8 reps",
+   "section": "Kettlebell circuit: squat, press, swing, row, core",
+   "cues": [
+    "Keep your legs straight; only the arm moves.",
+    "Squeeze your glutes and keep your ribs down.",
+    "Finish with the biceps next to your ear."
+   ],
+   "load": "moderate: a kettlebell you can press 8 times with 2 left",
+   "round": 1
+  },
+  {
+   "n": 25,
+   "start_s": 1385,
+   "end_s": 1409,
+   "phase": "main",
+   "exercise_id": "single-arm-press",
+   "name": "Single Arm Strict Press",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "side_b",
+   "reps": 8,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [
+    "shoulders",
+    "triceps",
+    "core",
+    "upper_back"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Stand tall with one dumbbell or kettlebell held at the shoulder, elbow in front. Press it straight up until the arm is locked overhead, without bending the knees. Lower it back to the shoulder, finish the set, then change arms.",
+   "pace": "waits",
+   "amount": "8 reps",
+   "section": "Kettlebell circuit: squat, press, swing, row, core",
+   "cues": [
+    "Keep your legs straight; only the arm moves.",
+    "Squeeze your glutes and keep your ribs down.",
+    "Finish with the biceps next to your ear."
+   ],
+   "load": "moderate: a kettlebell you can press 8 times with 2 left",
+   "round": 1
+  },
+  {
+   "n": 26,
+   "start_s": 1409,
+   "end_s": 1424,
+   "phase": "main",
+   "exercise_id": "rest",
+   "name": "Rest",
+   "kind": "rest",
+   "mode": "hold",
+   "side": "both",
+   "reps": null,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Rest and breathe. Get ready for the next move.",
+   "rest": true,
+   "pace": "timed",
+   "section": "Kettlebell circuit: squat, press, swing, row, core",
+   "round": 1
+  },
+  {
+   "n": 27,
+   "start_s": 1424,
+   "end_s": 1454,
+   "phase": "main",
+   "exercise_id": "russian-kettlebell-swing",
+   "name": "Russian Kettlebell Swing",
+   "kind": "power",
+   "mode": "reps",
+   "side": "both",
+   "reps": 15,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [
+    "glutes",
+    "hamstrings",
+    "core",
+    "lower_back",
+    "forearms"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Stand with feet a little wider than the hips and hold a kettlebell with both hands. Hike it back between the legs, then snap the hips forward so the bell floats up to chest or eye height on straight arms. Let it fall back between the legs and go straight into the next swing.",
+   "pace": "waits",
+   "amount": "15 reps",
+   "section": "Kettlebell circuit: squat, press, swing, row, core",
+   "cues": [
+    "Drive the swing with the hips; the arms only guide the bell.",
+    "Keep the back flat at the bottom.",
+    "Stand tall and squeeze the glutes at the top."
+   ],
+   "load": "moderate to heavy: your heavier kettlebell if the swing stays crisp",
+   "round": 1
+  },
+  {
+   "n": 28,
+   "start_s": 1454,
+   "end_s": 1469,
+   "phase": "main",
+   "exercise_id": "rest",
+   "name": "Rest",
+   "kind": "rest",
+   "mode": "hold",
+   "side": "both",
+   "reps": null,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Rest and breathe. Get ready for the next move.",
+   "rest": true,
+   "pace": "timed",
+   "section": "Kettlebell circuit: squat, press, swing, row, core",
+   "round": 1
+  },
+  {
+   "n": 29,
+   "start_s": 1469,
+   "end_s": 1505,
+   "phase": "main",
+   "exercise_id": "bent-over-kettlebell-row",
+   "name": "Bent Over Kettlebell Row",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "both",
+   "reps": 12,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [
+    "lats",
+    "upper_back",
+    "biceps",
+    "lower_back",
+    "shoulders"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Hold a kettlebell in each hand and hinge forward at the hips until your trunk is close to flat, knees soft and back straight. Pull the kettlebells up to your lower ribs, squeezing the shoulder blades together. Lower them until the arms are straight.",
+   "pace": "waits",
+   "amount": "12 reps",
+   "section": "Kettlebell circuit: squat, press, swing, row, core",
+   "cues": [
+    "Keep the back flat and the neck long.",
+    "Pull the elbows back toward your hips.",
+    "Do not stand up as you pull."
+   ],
+   "load": "moderate: one kettlebell in each hand",
+   "round": 1
+  },
+  {
+   "n": 30,
+   "start_s": 1505,
+   "end_s": 1520,
+   "phase": "main",
+   "exercise_id": "rest",
+   "name": "Rest",
+   "kind": "rest",
+   "mode": "hold",
+   "side": "both",
+   "reps": null,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Rest and breathe. Get ready for the next move.",
+   "rest": true,
+   "pace": "timed",
+   "section": "Kettlebell circuit: squat, press, swing, row, core",
+   "round": 1
+  },
+  {
+   "n": 31,
+   "start_s": 1520,
+   "end_s": 1544,
+   "phase": "main",
+   "exercise_id": "plank-pull-through",
+   "name": "Plank Pull Through",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "alternating",
+   "reps": 6,
+   "position": "plank",
+   "end_position": "plank",
+   "targets": [
+    "core",
+    "obliques",
+    "shoulders",
+    "chest"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "position_change",
+    "evidence": 53,
+    "videos": 26
+   },
+   "description": "Hold a high plank on your hands with a dumbbell or kettlebell on the floor beside one hand. Reach under your body with the opposite hand, take hold of the weight and drag it through to the other side. Switch hands and drag it back, keeping the hips square to the floor.",
+   "pace": "waits",
+   "amount": "6 reps each side",
+   "section": "Kettlebell circuit: squat, press, swing, row, core",
+   "cues": [
+    "Feet a bit wider than hips for a steady base.",
+    "Keep the hips level as one hand leaves the floor.",
+    "Squeeze the glutes and brace the belly."
+   ],
+   "load": "light kettlebell",
+   "round": 1
+  },
+  {
+   "n": 32,
+   "start_s": 1544,
+   "end_s": 1619,
+   "phase": "main",
+   "exercise_id": "rest",
+   "name": "Rest",
+   "kind": "rest",
+   "mode": "hold",
+   "side": "both",
+   "reps": null,
+   "position": "plank",
+   "end_position": "plank",
+   "targets": [],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Rest and breathe. Get ready for the next move.",
+   "rest": true,
+   "pace": "timed",
+   "section": "Kettlebell circuit: squat, press, swing, row, core",
+   "round": 1
+  },
+  {
+   "n": 33,
+   "start_s": 1619,
+   "end_s": 1637,
+   "phase": "main",
+   "exercise_id": "single-arm-kettlebell-front-squat",
+   "name": "Single Arm Kettlebell Front Squat",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "side_a",
+   "reps": 6,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [
+    "quads",
+    "glutes",
+    "core",
+    "obliques",
+    "upper_back"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "position_change",
+    "evidence": 25,
+    "videos": 15
+   },
+   "description": "Stand with a kettlebell resting in the front rack on one shoulder, feet a little wider than the hips. Squat down until the hips are below the knees, keeping the chest up and the trunk straight. Stand back up, do all reps, then switch sides.",
+   "pace": "waits",
+   "amount": "6 reps",
+   "section": "Kettlebell circuit: squat, press, swing, row, core",
+   "cues": [
+    "Keep the elbow of the bell arm tight to the ribs.",
+    "Do not lean away from the bell.",
+    "Press the knees out in line with the toes."
+   ],
+   "load": "moderate: a kettlebell you could squat 10 times",
+   "round": 2
+  },
+  {
+   "n": 34,
+   "start_s": 1637,
+   "end_s": 1655,
+   "phase": "main",
+   "exercise_id": "single-arm-kettlebell-front-squat",
+   "name": "Single Arm Kettlebell Front Squat",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "side_b",
+   "reps": 6,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [
+    "quads",
+    "glutes",
+    "core",
+    "obliques",
+    "upper_back"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Stand with a kettlebell resting in the front rack on one shoulder, feet a little wider than the hips. Squat down until the hips are below the knees, keeping the chest up and the trunk straight. Stand back up, do all reps, then switch sides.",
+   "pace": "waits",
+   "amount": "6 reps",
+   "section": "Kettlebell circuit: squat, press, swing, row, core",
+   "cues": [
+    "Keep the elbow of the bell arm tight to the ribs.",
+    "Do not lean away from the bell.",
+    "Press the knees out in line with the toes."
+   ],
+   "load": "moderate: a kettlebell you could squat 10 times",
+   "round": 2
+  },
+  {
+   "n": 35,
+   "start_s": 1655,
+   "end_s": 1670,
+   "phase": "main",
+   "exercise_id": "rest",
+   "name": "Rest",
+   "kind": "rest",
+   "mode": "hold",
+   "side": "both",
+   "reps": null,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Rest and breathe. Get ready for the next move.",
+   "rest": true,
+   "pace": "timed",
+   "section": "Kettlebell circuit: squat, press, swing, row, core",
+   "round": 2
+  },
+  {
+   "n": 36,
+   "start_s": 1670,
+   "end_s": 1694,
+   "phase": "main",
+   "exercise_id": "single-arm-press",
+   "name": "Single Arm Strict Press",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "side_a",
+   "reps": 8,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [
+    "shoulders",
+    "triceps",
+    "core",
+    "upper_back"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Stand tall with one dumbbell or kettlebell held at the shoulder, elbow in front. Press it straight up until the arm is locked overhead, without bending the knees. Lower it back to the shoulder, finish the set, then change arms.",
+   "pace": "waits",
+   "amount": "8 reps",
+   "section": "Kettlebell circuit: squat, press, swing, row, core",
+   "cues": [
+    "Keep your legs straight; only the arm moves.",
+    "Squeeze your glutes and keep your ribs down.",
+    "Finish with the biceps next to your ear."
+   ],
+   "load": "moderate: a kettlebell you can press 8 times with 2 left",
+   "round": 2
+  },
+  {
+   "n": 37,
+   "start_s": 1694,
+   "end_s": 1718,
+   "phase": "main",
+   "exercise_id": "single-arm-press",
+   "name": "Single Arm Strict Press",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "side_b",
+   "reps": 8,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [
+    "shoulders",
+    "triceps",
+    "core",
+    "upper_back"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Stand tall with one dumbbell or kettlebell held at the shoulder, elbow in front. Press it straight up until the arm is locked overhead, without bending the knees. Lower it back to the shoulder, finish the set, then change arms.",
+   "pace": "waits",
+   "amount": "8 reps",
+   "section": "Kettlebell circuit: squat, press, swing, row, core",
+   "cues": [
+    "Keep your legs straight; only the arm moves.",
+    "Squeeze your glutes and keep your ribs down.",
+    "Finish with the biceps next to your ear."
+   ],
+   "load": "moderate: a kettlebell you can press 8 times with 2 left",
+   "round": 2
+  },
+  {
+   "n": 38,
+   "start_s": 1718,
+   "end_s": 1733,
+   "phase": "main",
+   "exercise_id": "rest",
+   "name": "Rest",
+   "kind": "rest",
+   "mode": "hold",
+   "side": "both",
+   "reps": null,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Rest and breathe. Get ready for the next move.",
+   "rest": true,
+   "pace": "timed",
+   "section": "Kettlebell circuit: squat, press, swing, row, core",
+   "round": 2
+  },
+  {
+   "n": 39,
+   "start_s": 1733,
+   "end_s": 1763,
+   "phase": "main",
+   "exercise_id": "russian-kettlebell-swing",
+   "name": "Russian Kettlebell Swing",
+   "kind": "power",
+   "mode": "reps",
+   "side": "both",
+   "reps": 15,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [
+    "glutes",
+    "hamstrings",
+    "core",
+    "lower_back",
+    "forearms"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Stand with feet a little wider than the hips and hold a kettlebell with both hands. Hike it back between the legs, then snap the hips forward so the bell floats up to chest or eye height on straight arms. Let it fall back between the legs and go straight into the next swing.",
+   "pace": "waits",
+   "amount": "15 reps",
+   "section": "Kettlebell circuit: squat, press, swing, row, core",
+   "cues": [
+    "Drive the swing with the hips; the arms only guide the bell.",
+    "Keep the back flat at the bottom.",
+    "Stand tall and squeeze the glutes at the top."
+   ],
+   "load": "moderate to heavy: your heavier kettlebell if the swing stays crisp",
+   "round": 2
+  },
+  {
+   "n": 40,
+   "start_s": 1763,
+   "end_s": 1778,
+   "phase": "main",
+   "exercise_id": "rest",
+   "name": "Rest",
+   "kind": "rest",
+   "mode": "hold",
+   "side": "both",
+   "reps": null,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Rest and breathe. Get ready for the next move.",
+   "rest": true,
+   "pace": "timed",
+   "section": "Kettlebell circuit: squat, press, swing, row, core",
+   "round": 2
+  },
+  {
+   "n": 41,
+   "start_s": 1778,
+   "end_s": 1814,
+   "phase": "main",
+   "exercise_id": "bent-over-kettlebell-row",
+   "name": "Bent Over Kettlebell Row",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "both",
+   "reps": 12,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [
+    "lats",
+    "upper_back",
+    "biceps",
+    "lower_back",
+    "shoulders"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Hold a kettlebell in each hand and hinge forward at the hips until your trunk is close to flat, knees soft and back straight. Pull the kettlebells up to your lower ribs, squeezing the shoulder blades together. Lower them until the arms are straight.",
+   "pace": "waits",
+   "amount": "12 reps",
+   "section": "Kettlebell circuit: squat, press, swing, row, core",
+   "cues": [
+    "Keep the back flat and the neck long.",
+    "Pull the elbows back toward your hips.",
+    "Do not stand up as you pull."
+   ],
+   "load": "moderate: one kettlebell in each hand",
+   "round": 2
+  },
+  {
+   "n": 42,
+   "start_s": 1814,
+   "end_s": 1829,
+   "phase": "main",
+   "exercise_id": "rest",
+   "name": "Rest",
+   "kind": "rest",
+   "mode": "hold",
+   "side": "both",
+   "reps": null,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Rest and breathe. Get ready for the next move.",
+   "rest": true,
+   "pace": "timed",
+   "section": "Kettlebell circuit: squat, press, swing, row, core",
+   "round": 2
+  },
+  {
+   "n": 43,
+   "start_s": 1829,
+   "end_s": 1853,
+   "phase": "main",
+   "exercise_id": "plank-pull-through",
+   "name": "Plank Pull Through",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "alternating",
+   "reps": 6,
+   "position": "plank",
+   "end_position": "plank",
+   "targets": [
+    "core",
+    "obliques",
+    "shoulders",
+    "chest"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "position_change",
+    "evidence": 53,
+    "videos": 26
+   },
+   "description": "Hold a high plank on your hands with a dumbbell or kettlebell on the floor beside one hand. Reach under your body with the opposite hand, take hold of the weight and drag it through to the other side. Switch hands and drag it back, keeping the hips square to the floor.",
+   "pace": "waits",
+   "amount": "6 reps each side",
+   "section": "Kettlebell circuit: squat, press, swing, row, core",
+   "cues": [
+    "Feet a bit wider than hips for a steady base.",
+    "Keep the hips level as one hand leaves the floor.",
+    "Squeeze the glutes and brace the belly."
+   ],
+   "load": "light kettlebell",
+   "round": 2
+  },
+  {
+   "n": 44,
+   "start_s": 1853,
+   "end_s": 1928,
+   "phase": "main",
+   "exercise_id": "rest",
+   "name": "Rest",
+   "kind": "rest",
+   "mode": "hold",
+   "side": "both",
+   "reps": null,
+   "position": "plank",
+   "end_position": "plank",
+   "targets": [],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Rest and breathe. Get ready for the next move.",
+   "rest": true,
+   "pace": "timed",
+   "section": "Kettlebell circuit: squat, press, swing, row, core",
+   "round": 2
+  },
+  {
+   "n": 45,
+   "start_s": 1928,
+   "end_s": 1946,
+   "phase": "main",
+   "exercise_id": "single-arm-kettlebell-front-squat",
+   "name": "Single Arm Kettlebell Front Squat",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "side_a",
+   "reps": 6,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [
+    "quads",
+    "glutes",
+    "core",
+    "obliques",
+    "upper_back"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "position_change",
+    "evidence": 25,
+    "videos": 15
+   },
+   "description": "Stand with a kettlebell resting in the front rack on one shoulder, feet a little wider than the hips. Squat down until the hips are below the knees, keeping the chest up and the trunk straight. Stand back up, do all reps, then switch sides.",
+   "pace": "waits",
+   "amount": "6 reps",
+   "section": "Kettlebell circuit: squat, press, swing, row, core",
+   "cues": [
+    "Keep the elbow of the bell arm tight to the ribs.",
+    "Do not lean away from the bell.",
+    "Press the knees out in line with the toes."
+   ],
+   "load": "moderate: a kettlebell you could squat 10 times",
+   "round": 3
+  },
+  {
+   "n": 46,
+   "start_s": 1946,
+   "end_s": 1964,
+   "phase": "main",
+   "exercise_id": "single-arm-kettlebell-front-squat",
+   "name": "Single Arm Kettlebell Front Squat",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "side_b",
+   "reps": 6,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [
+    "quads",
+    "glutes",
+    "core",
+    "obliques",
+    "upper_back"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Stand with a kettlebell resting in the front rack on one shoulder, feet a little wider than the hips. Squat down until the hips are below the knees, keeping the chest up and the trunk straight. Stand back up, do all reps, then switch sides.",
+   "pace": "waits",
+   "amount": "6 reps",
+   "section": "Kettlebell circuit: squat, press, swing, row, core",
+   "cues": [
+    "Keep the elbow of the bell arm tight to the ribs.",
+    "Do not lean away from the bell.",
+    "Press the knees out in line with the toes."
+   ],
+   "load": "moderate: a kettlebell you could squat 10 times",
+   "round": 3
+  },
+  {
+   "n": 47,
+   "start_s": 1964,
+   "end_s": 1979,
+   "phase": "main",
+   "exercise_id": "rest",
+   "name": "Rest",
+   "kind": "rest",
+   "mode": "hold",
+   "side": "both",
+   "reps": null,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Rest and breathe. Get ready for the next move.",
+   "rest": true,
+   "pace": "timed",
+   "section": "Kettlebell circuit: squat, press, swing, row, core",
+   "round": 3
+  },
+  {
+   "n": 48,
+   "start_s": 1979,
+   "end_s": 2003,
+   "phase": "main",
+   "exercise_id": "single-arm-press",
+   "name": "Single Arm Strict Press",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "side_a",
+   "reps": 8,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [
+    "shoulders",
+    "triceps",
+    "core",
+    "upper_back"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Stand tall with one dumbbell or kettlebell held at the shoulder, elbow in front. Press it straight up until the arm is locked overhead, without bending the knees. Lower it back to the shoulder, finish the set, then change arms.",
+   "pace": "waits",
+   "amount": "8 reps",
+   "section": "Kettlebell circuit: squat, press, swing, row, core",
+   "cues": [
+    "Keep your legs straight; only the arm moves.",
+    "Squeeze your glutes and keep your ribs down.",
+    "Finish with the biceps next to your ear."
+   ],
+   "load": "moderate: a kettlebell you can press 8 times with 2 left",
+   "round": 3
+  },
+  {
+   "n": 49,
+   "start_s": 2003,
+   "end_s": 2027,
+   "phase": "main",
+   "exercise_id": "single-arm-press",
+   "name": "Single Arm Strict Press",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "side_b",
+   "reps": 8,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [
+    "shoulders",
+    "triceps",
+    "core",
+    "upper_back"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Stand tall with one dumbbell or kettlebell held at the shoulder, elbow in front. Press it straight up until the arm is locked overhead, without bending the knees. Lower it back to the shoulder, finish the set, then change arms.",
+   "pace": "waits",
+   "amount": "8 reps",
+   "section": "Kettlebell circuit: squat, press, swing, row, core",
+   "cues": [
+    "Keep your legs straight; only the arm moves.",
+    "Squeeze your glutes and keep your ribs down.",
+    "Finish with the biceps next to your ear."
+   ],
+   "load": "moderate: a kettlebell you can press 8 times with 2 left",
+   "round": 3
+  },
+  {
+   "n": 50,
+   "start_s": 2027,
+   "end_s": 2042,
+   "phase": "main",
+   "exercise_id": "rest",
+   "name": "Rest",
+   "kind": "rest",
+   "mode": "hold",
+   "side": "both",
+   "reps": null,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Rest and breathe. Get ready for the next move.",
+   "rest": true,
+   "pace": "timed",
+   "section": "Kettlebell circuit: squat, press, swing, row, core",
+   "round": 3
+  },
+  {
+   "n": 51,
+   "start_s": 2042,
+   "end_s": 2072,
+   "phase": "main",
+   "exercise_id": "russian-kettlebell-swing",
+   "name": "Russian Kettlebell Swing",
+   "kind": "power",
+   "mode": "reps",
+   "side": "both",
+   "reps": 15,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [
+    "glutes",
+    "hamstrings",
+    "core",
+    "lower_back",
+    "forearms"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Stand with feet a little wider than the hips and hold a kettlebell with both hands. Hike it back between the legs, then snap the hips forward so the bell floats up to chest or eye height on straight arms. Let it fall back between the legs and go straight into the next swing.",
+   "pace": "waits",
+   "amount": "15 reps",
+   "section": "Kettlebell circuit: squat, press, swing, row, core",
+   "cues": [
+    "Drive the swing with the hips; the arms only guide the bell.",
+    "Keep the back flat at the bottom.",
+    "Stand tall and squeeze the glutes at the top."
+   ],
+   "load": "moderate to heavy: your heavier kettlebell if the swing stays crisp",
+   "round": 3
+  },
+  {
+   "n": 52,
+   "start_s": 2072,
+   "end_s": 2087,
+   "phase": "main",
+   "exercise_id": "rest",
+   "name": "Rest",
+   "kind": "rest",
+   "mode": "hold",
+   "side": "both",
+   "reps": null,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Rest and breathe. Get ready for the next move.",
+   "rest": true,
+   "pace": "timed",
+   "section": "Kettlebell circuit: squat, press, swing, row, core",
+   "round": 3
+  },
+  {
+   "n": 53,
+   "start_s": 2087,
+   "end_s": 2123,
+   "phase": "main",
+   "exercise_id": "bent-over-kettlebell-row",
+   "name": "Bent Over Kettlebell Row",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "both",
+   "reps": 12,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [
+    "lats",
+    "upper_back",
+    "biceps",
+    "lower_back",
+    "shoulders"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Hold a kettlebell in each hand and hinge forward at the hips until your trunk is close to flat, knees soft and back straight. Pull the kettlebells up to your lower ribs, squeezing the shoulder blades together. Lower them until the arms are straight.",
+   "pace": "waits",
+   "amount": "12 reps",
+   "section": "Kettlebell circuit: squat, press, swing, row, core",
+   "cues": [
+    "Keep the back flat and the neck long.",
+    "Pull the elbows back toward your hips.",
+    "Do not stand up as you pull."
+   ],
+   "load": "moderate: one kettlebell in each hand",
+   "round": 3
+  },
+  {
+   "n": 54,
+   "start_s": 2123,
+   "end_s": 2138,
+   "phase": "main",
+   "exercise_id": "rest",
+   "name": "Rest",
+   "kind": "rest",
+   "mode": "hold",
+   "side": "both",
+   "reps": null,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Rest and breathe. Get ready for the next move.",
+   "rest": true,
+   "pace": "timed",
+   "section": "Kettlebell circuit: squat, press, swing, row, core",
+   "round": 3
+  },
+  {
+   "n": 55,
+   "start_s": 2138,
+   "end_s": 2162,
+   "phase": "main",
+   "exercise_id": "plank-pull-through",
+   "name": "Plank Pull Through",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "alternating",
+   "reps": 6,
+   "position": "plank",
+   "end_position": "plank",
+   "targets": [
+    "core",
+    "obliques",
+    "shoulders",
+    "chest"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "position_change",
+    "evidence": 53,
+    "videos": 26
+   },
+   "description": "Hold a high plank on your hands with a dumbbell or kettlebell on the floor beside one hand. Reach under your body with the opposite hand, take hold of the weight and drag it through to the other side. Switch hands and drag it back, keeping the hips square to the floor.",
+   "pace": "waits",
+   "amount": "6 reps each side",
+   "section": "Kettlebell circuit: squat, press, swing, row, core",
+   "cues": [
+    "Feet a bit wider than hips for a steady base.",
+    "Keep the hips level as one hand leaves the floor.",
+    "Squeeze the glutes and brace the belly."
+   ],
+   "load": "light kettlebell",
+   "round": 3
+  },
+  {
+   "n": 56,
+   "start_s": 2162,
+   "end_s": 2237,
+   "phase": "main",
+   "exercise_id": "rest",
+   "name": "Rest",
+   "kind": "rest",
+   "mode": "hold",
+   "side": "both",
+   "reps": null,
+   "position": "plank",
+   "end_position": "plank",
+   "targets": [],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Rest and breathe. Get ready for the next move.",
+   "rest": true,
+   "pace": "timed",
+   "section": "Kettlebell circuit: squat, press, swing, row, core",
+   "round": 3
+  },
+  {
+   "n": 57,
+   "start_s": 2237,
+   "end_s": 2255,
+   "phase": "main",
+   "exercise_id": "single-arm-kettlebell-front-squat",
+   "name": "Single Arm Kettlebell Front Squat",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "side_a",
+   "reps": 6,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [
+    "quads",
+    "glutes",
+    "core",
+    "obliques",
+    "upper_back"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "position_change",
+    "evidence": 25,
+    "videos": 15
+   },
+   "description": "Stand with a kettlebell resting in the front rack on one shoulder, feet a little wider than the hips. Squat down until the hips are below the knees, keeping the chest up and the trunk straight. Stand back up, do all reps, then switch sides.",
+   "pace": "waits",
+   "amount": "6 reps",
+   "section": "Kettlebell circuit: squat, press, swing, row, core",
+   "cues": [
+    "Keep the elbow of the bell arm tight to the ribs.",
+    "Do not lean away from the bell.",
+    "Press the knees out in line with the toes."
+   ],
+   "load": "moderate: a kettlebell you could squat 10 times",
+   "round": 4
+  },
+  {
+   "n": 58,
+   "start_s": 2255,
+   "end_s": 2273,
+   "phase": "main",
+   "exercise_id": "single-arm-kettlebell-front-squat",
+   "name": "Single Arm Kettlebell Front Squat",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "side_b",
+   "reps": 6,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [
+    "quads",
+    "glutes",
+    "core",
+    "obliques",
+    "upper_back"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Stand with a kettlebell resting in the front rack on one shoulder, feet a little wider than the hips. Squat down until the hips are below the knees, keeping the chest up and the trunk straight. Stand back up, do all reps, then switch sides.",
+   "pace": "waits",
+   "amount": "6 reps",
+   "section": "Kettlebell circuit: squat, press, swing, row, core",
+   "cues": [
+    "Keep the elbow of the bell arm tight to the ribs.",
+    "Do not lean away from the bell.",
+    "Press the knees out in line with the toes."
+   ],
+   "load": "moderate: a kettlebell you could squat 10 times",
+   "round": 4
+  },
+  {
+   "n": 59,
+   "start_s": 2273,
+   "end_s": 2288,
+   "phase": "main",
+   "exercise_id": "rest",
+   "name": "Rest",
+   "kind": "rest",
+   "mode": "hold",
+   "side": "both",
+   "reps": null,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Rest and breathe. Get ready for the next move.",
+   "rest": true,
+   "pace": "timed",
+   "section": "Kettlebell circuit: squat, press, swing, row, core",
+   "round": 4
+  },
+  {
+   "n": 60,
+   "start_s": 2288,
+   "end_s": 2312,
+   "phase": "main",
+   "exercise_id": "single-arm-press",
+   "name": "Single Arm Strict Press",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "side_a",
+   "reps": 8,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [
+    "shoulders",
+    "triceps",
+    "core",
+    "upper_back"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Stand tall with one dumbbell or kettlebell held at the shoulder, elbow in front. Press it straight up until the arm is locked overhead, without bending the knees. Lower it back to the shoulder, finish the set, then change arms.",
+   "pace": "waits",
+   "amount": "8 reps",
+   "section": "Kettlebell circuit: squat, press, swing, row, core",
+   "cues": [
+    "Keep your legs straight; only the arm moves.",
+    "Squeeze your glutes and keep your ribs down.",
+    "Finish with the biceps next to your ear."
+   ],
+   "load": "moderate: a kettlebell you can press 8 times with 2 left",
+   "round": 4
+  },
+  {
+   "n": 61,
+   "start_s": 2312,
+   "end_s": 2336,
+   "phase": "main",
+   "exercise_id": "single-arm-press",
+   "name": "Single Arm Strict Press",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "side_b",
+   "reps": 8,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [
+    "shoulders",
+    "triceps",
+    "core",
+    "upper_back"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Stand tall with one dumbbell or kettlebell held at the shoulder, elbow in front. Press it straight up until the arm is locked overhead, without bending the knees. Lower it back to the shoulder, finish the set, then change arms.",
+   "pace": "waits",
+   "amount": "8 reps",
+   "section": "Kettlebell circuit: squat, press, swing, row, core",
+   "cues": [
+    "Keep your legs straight; only the arm moves.",
+    "Squeeze your glutes and keep your ribs down.",
+    "Finish with the biceps next to your ear."
+   ],
+   "load": "moderate: a kettlebell you can press 8 times with 2 left",
+   "round": 4
+  },
+  {
+   "n": 62,
+   "start_s": 2336,
+   "end_s": 2351,
+   "phase": "main",
+   "exercise_id": "rest",
+   "name": "Rest",
+   "kind": "rest",
+   "mode": "hold",
+   "side": "both",
+   "reps": null,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Rest and breathe. Get ready for the next move.",
+   "rest": true,
+   "pace": "timed",
+   "section": "Kettlebell circuit: squat, press, swing, row, core",
+   "round": 4
+  },
+  {
+   "n": 63,
+   "start_s": 2351,
+   "end_s": 2381,
+   "phase": "main",
+   "exercise_id": "russian-kettlebell-swing",
+   "name": "Russian Kettlebell Swing",
+   "kind": "power",
+   "mode": "reps",
+   "side": "both",
+   "reps": 15,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [
+    "glutes",
+    "hamstrings",
+    "core",
+    "lower_back",
+    "forearms"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Stand with feet a little wider than the hips and hold a kettlebell with both hands. Hike it back between the legs, then snap the hips forward so the bell floats up to chest or eye height on straight arms. Let it fall back between the legs and go straight into the next swing.",
+   "pace": "waits",
+   "amount": "15 reps",
+   "section": "Kettlebell circuit: squat, press, swing, row, core",
+   "cues": [
+    "Drive the swing with the hips; the arms only guide the bell.",
+    "Keep the back flat at the bottom.",
+    "Stand tall and squeeze the glutes at the top."
+   ],
+   "load": "moderate to heavy: your heavier kettlebell if the swing stays crisp",
+   "round": 4
+  },
+  {
+   "n": 64,
+   "start_s": 2381,
+   "end_s": 2396,
+   "phase": "main",
+   "exercise_id": "rest",
+   "name": "Rest",
+   "kind": "rest",
+   "mode": "hold",
+   "side": "both",
+   "reps": null,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Rest and breathe. Get ready for the next move.",
+   "rest": true,
+   "pace": "timed",
+   "section": "Kettlebell circuit: squat, press, swing, row, core",
+   "round": 4
+  },
+  {
+   "n": 65,
+   "start_s": 2396,
+   "end_s": 2432,
+   "phase": "main",
+   "exercise_id": "bent-over-kettlebell-row",
+   "name": "Bent Over Kettlebell Row",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "both",
+   "reps": 12,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [
+    "lats",
+    "upper_back",
+    "biceps",
+    "lower_back",
+    "shoulders"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Hold a kettlebell in each hand and hinge forward at the hips until your trunk is close to flat, knees soft and back straight. Pull the kettlebells up to your lower ribs, squeezing the shoulder blades together. Lower them until the arms are straight.",
+   "pace": "waits",
+   "amount": "12 reps",
+   "section": "Kettlebell circuit: squat, press, swing, row, core",
+   "cues": [
+    "Keep the back flat and the neck long.",
+    "Pull the elbows back toward your hips.",
+    "Do not stand up as you pull."
+   ],
+   "load": "moderate: one kettlebell in each hand",
+   "round": 4
+  },
+  {
+   "n": 66,
+   "start_s": 2432,
+   "end_s": 2447,
+   "phase": "main",
+   "exercise_id": "rest",
+   "name": "Rest",
+   "kind": "rest",
+   "mode": "hold",
+   "side": "both",
+   "reps": null,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Rest and breathe. Get ready for the next move.",
+   "rest": true,
+   "pace": "timed",
+   "section": "Kettlebell circuit: squat, press, swing, row, core",
+   "round": 4
+  },
+  {
+   "n": 67,
+   "start_s": 2447,
+   "end_s": 2471,
+   "phase": "main",
+   "exercise_id": "plank-pull-through",
+   "name": "Plank Pull Through",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "alternating",
+   "reps": 6,
+   "position": "plank",
+   "end_position": "plank",
+   "targets": [
+    "core",
+    "obliques",
+    "shoulders",
+    "chest"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "position_change",
+    "evidence": 53,
+    "videos": 26
+   },
+   "description": "Hold a high plank on your hands with a dumbbell or kettlebell on the floor beside one hand. Reach under your body with the opposite hand, take hold of the weight and drag it through to the other side. Switch hands and drag it back, keeping the hips square to the floor.",
+   "pace": "waits",
+   "amount": "6 reps each side",
+   "section": "Kettlebell circuit: squat, press, swing, row, core",
+   "cues": [
+    "Feet a bit wider than hips for a steady base.",
+    "Keep the hips level as one hand leaves the floor.",
+    "Squeeze the glutes and brace the belly."
+   ],
+   "load": "light kettlebell",
+   "round": 4
+  },
+  {
+   "n": 68,
+   "start_s": 2471,
+   "end_s": 2511,
+   "phase": "cooldown",
+   "exercise_id": "standing-forward-fold",
+   "name": "Standing Forward Fold",
+   "kind": "stretch",
+   "mode": "hold",
+   "side": "both",
+   "reps": null,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [
+    "hamstrings",
+    "lower_back",
+    "calves",
+    "spine"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "position_change",
+    "evidence": 25,
+    "videos": 15
+   },
+   "description": "Stand with the feet together or hip-width apart. Bend forward from the hips and let the upper body hang toward the floor, with the knees soft if the hamstrings are tight. Hold, or slide the hands down and up the legs in slow reps, then roll up to stand.",
+   "pace": "timed",
+   "amount": "0:40",
+   "section": "Cool down: hips, legs and back",
+   "cues": [
+    "Fold from the hips, not from the lower back.",
+    "Let the head and neck hang loose.",
+    "Bend the knees as much as you need."
+   ]
+  },
+  {
+   "n": 69,
+   "start_s": 2516,
+   "end_s": 2546,
+   "phase": "cooldown",
+   "exercise_id": "low-lunge",
+   "name": "Low Lunge",
+   "kind": "yoga_pose",
+   "mode": "hold",
+   "side": "side_a",
+   "reps": null,
+   "position": "kneeling",
+   "end_position": "kneeling",
+   "targets": [
+    "hip_flexors",
+    "quads",
+    "hips",
+    "glutes"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "position_change",
+    "evidence": 9,
+    "videos": 5
+   },
+   "description": "Step one foot forward between the hands and lower the back knee to the mat. Lift the chest, reach the arms up if you are steady, and let the hips move forward. Hold, then change sides.",
+   "pace": "timed",
+   "amount": "0:30",
+   "section": "Cool down: hips, legs and back",
+   "cues": [
+    "Find your balance before you lift the arms.",
+    "Let the hips sink forward to stretch the front of the back hip.",
+    "Keep the front knee over the ankle."
+   ]
+  },
+  {
+   "n": 70,
+   "start_s": 2546,
+   "end_s": 2576,
+   "phase": "cooldown",
+   "exercise_id": "low-lunge",
+   "name": "Low Lunge",
+   "kind": "yoga_pose",
+   "mode": "hold",
+   "side": "side_b",
+   "reps": null,
+   "position": "kneeling",
+   "end_position": "kneeling",
+   "targets": [
+    "hip_flexors",
+    "quads",
+    "hips",
+    "glutes"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Step one foot forward between the hands and lower the back knee to the mat. Lift the chest, reach the arms up if you are steady, and let the hips move forward. Hold, then change sides.",
+   "pace": "timed",
+   "amount": "0:30",
+   "section": "Cool down: hips, legs and back",
+   "cues": [
+    "Find your balance before you lift the arms.",
+    "Let the hips sink forward to stretch the front of the back hip.",
+    "Keep the front knee over the ankle."
+   ]
+  },
+  {
+   "n": 71,
+   "start_s": 2581,
+   "end_s": 2621,
+   "phase": "cooldown",
+   "exercise_id": "downward-facing-dog",
+   "name": "Downward-Facing Dog",
+   "kind": "yoga_pose",
+   "mode": "hold",
+   "side": "both",
+   "reps": null,
+   "position": "downward_dog",
+   "end_position": "downward_dog",
+   "targets": [
+    "hamstrings",
+    "calves",
+    "shoulders",
+    "spine",
+    "upper_back",
+    "wrists"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "position_change",
+    "evidence": 15,
+    "videos": 14
+   },
+   "description": "Start on hands and knees, tuck the toes and lift the hips up and back so the body makes an upside-down V. Press the chest toward the thighs and the heels toward the mat. Hold, or pedal the feet or lift the heels in small reps.",
+   "pace": "timed",
+   "amount": "0:40",
+   "section": "Cool down: hips, legs and back",
+   "cues": [
+    "Spread the fingers and push the floor away.",
+    "Draw the shoulders away from the ears.",
+    "Bend the knees to keep the back long."
+   ]
+  },
+  {
+   "n": 72,
+   "start_s": 2626,
+   "end_s": 2671,
+   "phase": "cooldown",
+   "exercise_id": "childs-pose",
+   "name": "Child's Pose",
+   "kind": "rest",
+   "mode": "hold",
+   "side": "both",
+   "reps": null,
+   "position": "kneeling",
+   "end_position": "kneeling",
+   "targets": [
+    "lower_back",
+    "hips",
+    "shoulders",
+    "lats"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "position_change",
+    "evidence": 29,
+    "videos": 23
+   },
+   "description": "Kneel and sit the hips back toward the heels. Rest the chest on the thighs and the forehead on the floor. Reach the arms forward or rest them by the sides, and breathe slowly.",
+   "pace": "timed",
+   "amount": "0:45",
+   "section": "Cool down: hips, legs and back",
+   "cues": [
+    "Let the hips sink toward the heels.",
+    "Let the lower back relax with each breath out.",
+    "Widen the knees if the belly feels squashed."
+   ]
+  },
+  {
+   "n": 73,
+   "start_s": 2676,
+   "end_s": 2706,
+   "phase": "cooldown",
+   "exercise_id": "supine-spinal-twist",
+   "name": "Supine Spinal Twist",
+   "kind": "stretch",
+   "mode": "hold",
+   "side": "side_a",
+   "reps": null,
+   "position": "supine",
+   "end_position": "supine",
+   "targets": [
+    "spine",
+    "lower_back",
+    "obliques",
+    "glutes",
+    "chest"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "position_change",
+    "evidence": 3,
+    "videos": 3
+   },
+   "description": "Lie on your back with the knees bent, the feet on the mat and the arms open wide. Let both knees drop to one side and turn the head the other way, then hold. Change sides, or sway the knees slowly from side to side.",
+   "pace": "timed",
+   "amount": "0:30",
+   "section": "Cool down: hips, legs and back",
+   "cues": [
+    "Keep both shoulders on the mat.",
+    "Keep the knees and feet together.",
+    "Breathe out to let the knees sink lower."
+   ]
+  },
+  {
+   "n": 74,
+   "start_s": 2706,
+   "end_s": 2736,
+   "phase": "cooldown",
+   "exercise_id": "supine-spinal-twist",
+   "name": "Supine Spinal Twist",
+   "kind": "stretch",
+   "mode": "hold",
+   "side": "side_b",
+   "reps": null,
+   "position": "supine",
+   "end_position": "supine",
+   "targets": [
+    "spine",
+    "lower_back",
+    "obliques",
+    "glutes",
+    "chest"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Lie on your back with the knees bent, the feet on the mat and the arms open wide. Let both knees drop to one side and turn the head the other way, then hold. Change sides, or sway the knees slowly from side to side.",
+   "pace": "timed",
+   "amount": "0:30",
+   "section": "Cool down: hips, legs and back",
+   "cues": [
+    "Keep both shoulders on the mat.",
+    "Keep the knees and feet together.",
+    "Breathe out to let the knees sink lower."
+   ]
+  }
+ ]
+}

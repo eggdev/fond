@@ -1,0 +1,38 @@
+{
+  "id": "runners-lunge-rotations",
+  "name": "Runner's Lunge Rotations",
+  "kind": "mobility",
+  "position": "plank",
+  "end_position": "plank",
+  "targets": [
+    "hips",
+    "hip_flexors",
+    "upper_back",
+    "spine",
+    "glutes"
+  ],
+  "unilateral": false,
+  "description": "From a plank, bring one foot up beside the same hand into a runner's lunge. Rotate the chest open and raise that arm toward the ceiling, lower it, step back and repeat on the other side.",
+  "cues": [
+    "Keep the supporting hand under the shoulder.",
+    "Open the chest toward the ceiling.",
+    "Step back with control."
+  ],
+  "mode": "flow",
+  "rep_s": 9.9,
+  "equipment": [],
+  "videos": [
+    "eb390528dcc9402fb1656b763af7ba07"
+  ],
+  "animation": {
+    "status": "approximate",
+    "motion": "mobility",
+    "limits": "The chest turns as one straight piece and the head does not follow the hand."
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": "worlds-greatest-stretch-flow"
+  },
+  "confidence": "high",
+  "notes": "Filmed from the side. About 5 s per side, alternating. Same flow as worlds-greatest-stretch-flow, whose preview matches the clip."
+}

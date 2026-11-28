@@ -1,0 +1,227 @@
+Silver tier build report
+========================
+
+Source exercises in: 1648
+  playlist: 393
+  mobility-bundle: 327
+  sugarwod-catalyst: 928
+Silver records out: 1385
+Records made from more than one source exercise: 190
+  sugarwod-catalyst only: 91
+  mobility-bundle only: 41
+  playlist + sugarwod-catalyst: 22
+  playlist + mobility-bundle: 16
+  mobility-bundle + sugarwod-catalyst: 11
+  playlist + mobility-bundle + sugarwod-catalyst: 8
+  playlist only: 1
+Records that join two sources or more: 57
+
+Gym written names left out of aliases (folds into a more generic exercise): 38
+
+Ids named in links.json that differ from the default id: 107
+  air-bike
+  atg-split-squat
+  banded-strict-pull-up
+  banded-terminal-knee-extension
+  cossack-squat-flow
+  dead-hang
+  deep-squat-knee-taps
+  deep-squat-rotations
+  deep-squat-shifts
+  downward-dog-pedal
+  dual-ankle-circles
+  dumbbell-bench-press
+  dumbbell-bent-over-row
+  dumbbell-box-step-over
+  dumbbell-box-step-up
+  dumbbell-bulgarian-split-squat
+  dumbbell-deadlift
+  dumbbell-front-rack-lunge
+  dumbbell-front-rack-walking-lunge
+  dumbbell-front-squat
+  dumbbell-hang-clean-and-press
+  dumbbell-hang-power-clean
+  dumbbell-lunge
+  dumbbell-power-clean
+  dumbbell-push-jerk
+  dumbbell-push-press
+  dumbbell-reverse-lunge
+  dumbbell-romanian-deadlift
+  dumbbell-walking-lunge
+  farmer-carry
+  farmer-hold
+  forward-fold-tibialis-raises
+  frog-pose-shifts
+  front-rack-carry
+  goblet-squat
+  goblet-thruster
+  goblet-walking-lunge
+  heel-elevated-goblet-squat
+  hip-flexor-lunge
+  incline-dumbbell-curl
+  jefferson-curl-bodyweight
+  kb-tibialis-raise-heels-on-box
+  kettlebell-strict-press
+  kip-swing
+  kneeling-side-bends
+  kneeling-tibialis-lean-back
+  kneeling-toe-sits
+  low-lunge-glute-contract-relax
+  lying-90-90-elbow-touches
+  lying-banded-single-leg-knee-drive
+  lying-chicken-wings
+  lying-figure-4-pull-ins
+  lying-head-turns
+  lying-scapula-retraction-external-rotation
+  lying-shoulder-pull-throughs
+  lying-w-t-y-raises
+  medicine-ball-box-step-over
+  pigeon-good-morning-hands-on-head
+  pigeon-good-mornings-assisted
+  plank-burpee
+  plank-knee-tuck-to-kickback
+  plank-pull-through
+  prone-snow-angel
+  quarter-couch-stretch-lunge-box
+  quarter-couch-stretch-lunge-wall
+  reverse-nordic-curl
+  sandbag-carry
+  sandbag-walking-lunge
+  scap-pull-up
+  scorpion
+  seated-ankle-circles
+  seated-leg-lifts
+  shoulder-extension-wall-half-squats
+  single-arm-dumbbell-high-pull
+  single-arm-kettlebell-push-press
+  single-arm-overhead-carry
+  single-arm-overhead-lunge
+  single-arm-overhead-squat
+  single-arm-overhead-walking-lunge
+  single-arm-press
+  single-leg-bent-knee-calf-raise
+  single-leg-bent-knee-calf-raise-wall-assisted
+  single-leg-box-tibialis-raise
+  snatch
+  snatch-grip-deadlift
+  spinal-roll-back
+  split-jerk
+  squat-jack
+  squat-prayer-stretch
+  squat-raises
+  staggered-rdl
+  strict-handstand-push-up
+  strict-pull-up
+  suitcase-deadlift
+  superman-gym
+  table-top-forward-hip-rotation
+  triangle-rdl
+  unassisted-90-90-switches
+  upward-dog-neck-circles
+  wall-angel
+  wall-sit-tibialis-raise
+  wall-tibialis-raise
+  weighted-ghd-sit-up
+  weighted-russian-twist
+  weighted-sit-up
+  weighted-v-up
+  worlds-greatest-stretch-flow
+
+Animation: done 763, approximate 179, none 443
+
+Hand-written attributes: complete 1385, missing 0
+
+Warnings
+--------
+Low confidence (check before use): 44
+  angel-press
+  banded-adduction-from-squat
+  banded-hip-extension
+  banded-leg-extension
+  banded-overhead-opener
+  banded-reverse-hyper
+  banded-sissy-squat
+  banded-tricep-extension
+  burpee-pull-over
+  cuff-raise
+  double-depth-drop-to-box-jump
+  double-dumbbell-chinese-row
+  double-dumbbell-russian-step-up
+  dumbbell-arnold-row
+  dumbbell-hollow-hold-press
+  dumbbell-snatch-grip-shrug
+  dumbbell-squat
+  farmer-press
+  ghd-hamstring-extension
+  iso-bicep-curl
+  kettlebell-arms-out-squat-hold
+  kettlebell-squat-clean
+  kip-flow-drill
+  landmine-standing-woodchopper-press
+  lateral-pvc-hurdle
+  leg-lift-over-ball
+  low-box-lever-progression
+  medicine-ball-knee-tuck
+  offset-dumbbell-carry
+  pike-up
+  plank-burpee
+  plate-front-raise-drop-catch
+  plate-pinch-push-up
+  prison-burpee
+  pvc-flagpole-stretch
+  pvc-sit-up
+  russian-kettlebell-deadlift
+  seated-dumbbell-leg-raise
+  single-arm-dumbbell-chinese-row
+  single-leg-dumbbell-reverse-lunge-to-box-step-up
+  single-leg-hip-extension
+  sled-pull
+  standing-dumbbell-chest-fly
+  weighted-child-pose
+No animation: 443 (the 30 most used are listed)
+  row (1137)
+  run (889)
+  air-bike (817)
+  front-squat (483)
+  double-under (467)
+  toes-to-bar (380)
+  wall-ball (365)
+  thruster (224)
+  power-clean (217)
+  back-squat (215)
+  hang-power-clean (209)
+  ski-erg (195)
+  strict-pull-up (195)
+  clean (187)
+  power-snatch (160)
+  single-under (147)
+  box-jump-over (134)
+  kip-swing (130)
+  strict-press (130)
+  bar-muscle-up (124)
+  push-press (124)
+  push-jerk (122)
+  cardio-machine-of-choice (119)
+  box-step-up (118)
+  hang-clean (115)
+  scap-pull-up (115)
+  snatch (110)
+  shuttle-run (99)
+  clean-and-jerk (97)
+  chest-to-bar-pull-up (96)
+Needs equipment but has no substitutes: 0
+No substitute works without the main item: 13 (the first substitute must)
+  banded-bar-muscle-up (main item pull_up_bar)
+  banded-lat-pull-down (main item band)
+  banded-seated-lat-pulldown (main item band)
+  banded-straight-arm-pulldown (main item band)
+  bar-muscle-up (main item pull_up_bar)
+  false-grip-hang (main item rings)
+  jumping-bar-muscle-up (main item pull_up_bar)
+  muscle-up (main item rings)
+  ring-muscle-up (main item rings)
+  ring-support-hold (main item rings)
+  shrug (main item dumbbell)
+  straight-arm-banded-pulldown-from-knee (main item band)
+  vested-bar-muscle-up (main item pull_up_bar)
+A substitute needs equipment that the exercise does not: 0 (the exercise needs none)

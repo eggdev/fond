@@ -1,0 +1,151 @@
+{
+ "title": "Upper body and core circuits, 35 minutes",
+ "request": {
+  "minutes": 35,
+  "focus": [
+   "upper",
+   "core"
+  ],
+  "style": "two circuits, upper body and core, moderate, quiet for an apartment, no jumping",
+  "notes": "Quiet and no jumping: impact none, no dropping weights, no fast feet. Moderate: intensity at most 2. Defaults used: skill at most 2; equipment from the profile (dumbbells, kettlebell, band). 35 minutes sits between the 30 and 40 rows: warm up about 5 to 6 minutes, cool down about 4 to 5. Loads in effort words: the profile has no weights. Main exercises of the last two sessions left out."
+ },
+ "blocks": [
+  {
+   "kind": "warm_up",
+   "title": "Warm up: shoulders and trunk",
+   "rounds": 2,
+   "items": [
+    {
+     "exercise_id": "arm-circles-forward",
+     "mode": "reps",
+     "reps": 15
+    },
+    {
+     "exercise_id": "banded-pass-through",
+     "mode": "reps",
+     "reps": 10
+    },
+    {
+     "exercise_id": "torso-twists",
+     "mode": "work_time",
+     "work_s": 30
+    },
+    {
+     "exercise_id": "standing-hand-pull-aparts",
+     "mode": "reps",
+     "reps": 10
+    },
+    {
+     "exercise_id": "high-plank",
+     "mode": "hold",
+     "hold_s": 20
+    }
+   ]
+  },
+  {
+   "kind": "circuit",
+   "title": "Circuit A: row, press, core, floor press",
+   "rounds": 3,
+   "rest_between_items_s": 15,
+   "rest_between_rounds_s": 60,
+   "items": [
+    {
+     "exercise_id": "single-arm-dumbbell-row",
+     "mode": "reps",
+     "reps": 8,
+     "load_note": "moderate: a weight you can row 12 times with 2 left; brace the free hand on your knee"
+    },
+    {
+     "exercise_id": "single-arm-press",
+     "mode": "reps",
+     "reps": 8,
+     "load_note": "moderate: a weight you can press 10 times with 2 left"
+    },
+    {
+     "exercise_id": "single-leg-v-up",
+     "mode": "reps",
+     "reps": 8
+    },
+    {
+     "exercise_id": "dumbbell-floor-press",
+     "mode": "reps",
+     "reps": 10,
+     "load_note": "moderate; lower the arms gently to the floor"
+    }
+   ]
+  },
+  {
+   "kind": "circuit",
+   "title": "Circuit B: upper back, arms and core",
+   "rounds": 3,
+   "rest_between_items_s": 15,
+   "rest_between_rounds_s": 60,
+   "items": [
+    {
+     "exercise_id": "dumbbell-rear-delt-fly",
+     "mode": "reps",
+     "reps": 10,
+     "load_note": "light"
+    },
+    {
+     "exercise_id": "dumbbell-curl",
+     "mode": "reps",
+     "reps": 10,
+     "load_note": "light to moderate"
+    },
+    {
+     "exercise_id": "farmer-hold",
+     "mode": "hold",
+     "hold_s": 30,
+     "load_note": "heavy: the heaviest pair you can hold with good posture; set them down quietly"
+    },
+    {
+     "exercise_id": "hand-release-push-up",
+     "mode": "reps",
+     "reps": 8
+    },
+    {
+     "exercise_id": "side-plank-hip-dip",
+     "mode": "reps",
+     "reps": 8
+    }
+   ]
+  },
+  {
+   "kind": "cool_down",
+   "title": "Cool down: stretch shoulders, chest and trunk",
+   "items": [
+    {
+     "exercise_id": "puppy-pose",
+     "mode": "hold",
+     "hold_s": 40
+    },
+    {
+     "exercise_id": "kneeling-side-stretch",
+     "mode": "hold",
+     "hold_s": 25
+    },
+    {
+     "exercise_id": "cobra-pose",
+     "mode": "hold",
+     "hold_s": 30
+    },
+    {
+     "exercise_id": "cross-body-shoulder-stretch",
+     "mode": "hold",
+     "hold_s": 25
+    },
+    {
+     "exercise_id": "supine-spinal-twist",
+     "mode": "hold",
+     "hold_s": 25
+    },
+    {
+     "exercise_id": "corpse-pose",
+     "mode": "hold",
+     "hold_s": 45
+    }
+   ]
+  }
+ ]
+}

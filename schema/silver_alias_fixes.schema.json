@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "silver_alias_fixes.schema.json",
+  "title": "data/silver/curation/alias_fixes.json",
+  "description": "Aliases that the silver build moves or drops after it collects them from the sources. Each case comes from a source's own name list and is confirmed by hand. The build fails when 'from' does not hold the alias or an id does not exist.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "move"
+  ],
+  "properties": {
+    "about": {
+      "type": "string"
+    },
+    "move": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "alias",
+          "from",
+          "to"
+        ],
+        "properties": {
+          "alias": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The alias as written (case does not matter)."
+          },
+          "from": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+            "description": "The silver id that holds the alias now."
+          },
+          "to": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+            "description": "The silver id that gets the alias, or null to drop it."
+          }
+        }
+      }
+    }
+  }
+}

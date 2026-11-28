@@ -1,0 +1,40 @@
+{
+  "id": "wall-lunge-rotations-hands-on-head",
+  "name": "Wall Lunge Rotations, Hands on Head",
+  "kind": "mobility",
+  "position": "kneeling",
+  "end_position": "kneeling",
+  "targets": [
+    "upper_back",
+    "spine",
+    "hip_flexors",
+    "shoulders"
+  ],
+  "unilateral": true,
+  "description": "Half kneel beside a wall with the hands behind the head and the elbows wide. Turn the chest to face the wall, then turn all the way round to face the other way, keeping the hips still, and come back.",
+  "cues": [
+    "Keep the elbows pulled back.",
+    "Stay tall through the spine.",
+    "Turn from the upper back, not the hips."
+  ],
+  "mode": "reps",
+  "rep_s": 7.5,
+  "equipment": [
+    "wall"
+  ],
+  "videos": [
+    "d112681be00945d6a1001334d43ab0cf",
+    "467ade5d729848be877f806889861c92"
+  ],
+  "animation": {
+    "status": "approximate",
+    "motion": "own",
+    "limits": "The torso turns as one straight piece about the hips; the person also rotates through the spine and turns the head further than the figure can."
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "Filmed from the front with the wall behind and the front-leg side toward it. About 7.5 s for one turn to the wall and round to the other side and back. The wall is not drawn. The figure faces the wall at keyframe 0."
+}

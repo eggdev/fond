@@ -1,0 +1,25 @@
+{
+ "provider": "loom",
+ "id": "8e83e4a628ef4e5f9f8a82eb965ff93f",
+ "share_url": "https://www.loom.com/share/8e83e4a628ef4e5f9f8a82eb965ff93f",
+ "oembed_url": "https://www.loom.com/v1/oembed?url=https%3A%2F%2Fwww.loom.com%2Fshare%2F8e83e4a628ef4e5f9f8a82eb965ff93f",
+ "fetched_at": "2026-11-16T15:19:11Z",
+ "status": "ok",
+ "http_status": 200,
+ "error": null,
+ "blocks_linking": 1,
+ "oembed": {
+  "type": "video",
+  "version": "1.0",
+  "html": "<iframe src=\"https://www.loom.com/embed/8e83e4a628ef4e5f9f8a82eb965ff93f\" frameborder=\"0\" width=\"3840\" height=\"2880\" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>",
+  "height": 2880,
+  "width": 3840,
+  "provider_name": "Loom",
+  "provider_url": "https://www.loom.com",
+  "thumbnail_height": 2880,
+  "thumbnail_width": 3840,
+  "thumbnail_url": "https://cdn.loom.com/sessions/thumbnails/8e83e4a628ef4e5f9f8a82eb965ff93f-e42873445dca8eef.gif",
+  "duration": 15.693333,
+  "title": "Thread the Needle"
+ }
+}

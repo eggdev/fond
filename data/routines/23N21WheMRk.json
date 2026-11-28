@@ -1,0 +1,610 @@
+{
+  "video_id": "23N21WheMRk",
+  "title": "Pilates Home Workout | Tone Your Core & Waistline In Record Time",
+  "url": "https://www.youtube.com/watch?v=23N21WheMRk",
+  "duration_s": 924,
+  "workout_start_s": 76,
+  "workout_end_s": 879,
+  "style": "pilates",
+  "focus": [
+    "core",
+    "obliques",
+    "glutes"
+  ],
+  "equipment": [],
+  "notes": "The side-lying block (clamshell, double leg lifts, top leg lifts, running legs) runs on one side and then the other. The instructor does not name the sides.",
+  "segments": [
+    {
+      "n": 1,
+      "start_s": 76,
+      "end_s": 141,
+      "phase": "warmup",
+      "name": "Inchworm",
+      "exercise_id": "inchworm",
+      "kind": "strength",
+      "mode": "flow",
+      "position": "standing",
+      "side": "both",
+      "reps": null,
+      "sequence": [
+        "Upward Salute",
+        "Standing Forward Fold",
+        "High Plank",
+        "Standing Forward Fold",
+        "Roll Up to Standing"
+      ],
+      "targets": [
+        "core",
+        "shoulders",
+        "hamstrings"
+      ],
+      "description": "Stand with the feet together at the back of the mat. Inhale and reach the arms up, exhale and dive down, then walk the hands out to a plank. Walk the hands back to the feet and roll up to standing.",
+      "cues": [
+        "Pull the navel into the spine in the plank",
+        "Keep the shoulders above the wrists"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 2,
+      "start_s": 141,
+      "end_s": 160,
+      "phase": "warmup",
+      "name": "Plank Rock",
+      "exercise_id": "plank-rock",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "plank",
+      "side": "both",
+      "reps": 10,
+      "targets": [
+        "core",
+        "shoulders"
+      ],
+      "description": "In a high plank, shift the body weight forward over the hands, then shift it back.",
+      "cues": [
+        "Keep a straight back"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 3,
+      "start_s": 160,
+      "end_s": 176,
+      "phase": "warmup",
+      "name": "Inchworm",
+      "exercise_id": "inchworm",
+      "kind": "strength",
+      "mode": "flow",
+      "position": "standing",
+      "side": "both",
+      "reps": null,
+      "sequence": [
+        "Standing Forward Fold",
+        "Roll Up to Standing",
+        "Upward Salute",
+        "Standing Forward Fold",
+        "High Plank"
+      ],
+      "targets": [
+        "core",
+        "shoulders",
+        "hamstrings"
+      ],
+      "description": "Walk the hands back to the feet and roll up to standing. Inhale, exhale and dive down, then walk the hands forward to a plank.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 4,
+      "start_s": 176,
+      "end_s": 196,
+      "phase": "warmup",
+      "name": "Plank Rock",
+      "exercise_id": "plank-rock",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "plank",
+      "side": "both",
+      "reps": 10,
+      "variation": "rising onto the tiptoes",
+      "targets": [
+        "core",
+        "shoulders",
+        "calves"
+      ],
+      "description": "In a high plank, reach the body forward and come higher onto the tiptoes, then push the heels back.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 5,
+      "start_s": 204,
+      "end_s": 241,
+      "phase": "main",
+      "name": "Rolling Like a Ball",
+      "exercise_id": "rolling-like-a-ball",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "seated",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "core",
+        "spine"
+      ],
+      "description": "Sit with the heels close to the body and hold the front of the ankles. Round the spine and roll back, then roll up and balance without the feet touching the floor.",
+      "cues": [
+        "Keep the spine rounded",
+        "Flex the feet so they do not touch the floor",
+        "Engage the core to hold the balance"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 6,
+      "start_s": 241,
+      "end_s": 253,
+      "phase": "main",
+      "name": "Boat Pose",
+      "exercise_id": "boat-pose",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "seated",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "core",
+        "hips"
+      ],
+      "description": "Point the toes and lift the feet higher, balancing on the sit bones with the arms reaching forward. Then lower down slowly.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 7,
+      "start_s": 253,
+      "end_s": 294,
+      "phase": "main",
+      "name": "Single Leg Stretch",
+      "exercise_id": "single-leg-stretch",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "alternating",
+      "reps": null,
+      "variation": "double pull on each knee",
+      "targets": [
+        "core"
+      ],
+      "description": "Lie on the back with the head and shoulders lifted. Pull one knee to the chest twice while the other leg extends, then switch legs.",
+      "cues": [
+        "Inhale for two pulls, exhale for two pulls"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 8,
+      "start_s": 295,
+      "end_s": 345,
+      "phase": "main",
+      "name": "Double Leg Lower",
+      "exercise_id": "double-leg-lower",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "both",
+      "reps": null,
+      "variation": "Pilates stance, hands behind the head",
+      "targets": [
+        "core"
+      ],
+      "description": "Lie on the back with straight legs lifted, heels together and toes apart, hands behind the head and elbows wide. Inhale and lower the legs, exhale and lift them back up.",
+      "cues": [
+        "Pull the navel into the spine",
+        "Do not let the back arch as the legs lower",
+        "Lower only as far as the core can hold"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 9,
+      "start_s": 345,
+      "end_s": 414,
+      "phase": "main",
+      "name": "The Hundred",
+      "exercise_id": "hundred",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "both",
+      "reps": 100,
+      "variation": "one leg opens to the side in the second half",
+      "targets": [
+        "core",
+        "inner_thighs"
+      ],
+      "description": "Lie on the back with the head and shoulders lifted, legs straight and together and arms reaching forward. Pump the arms up and down, inhaling for five pumps and exhaling for five. Halfway through, open one leg out to the side and back, then the other leg.",
+      "cues": [
+        "Bend the knees for an easier version"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 10,
+      "start_s": 420,
+      "end_s": 464,
+      "phase": "main",
+      "name": "Double Leg Stretch",
+      "exercise_id": "double-leg-stretch",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "core"
+      ],
+      "description": "Lie on the back curled into a ball with the head lifted. Inhale and extend the legs while the arms sweep out or overhead, then exhale and circle the arms around as the knees come back in.",
+      "cues": [
+        "Do not let the back arch",
+        "Keep the navel pulled into the spine",
+        "Raise the legs higher if needed"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 11,
+      "start_s": 464,
+      "end_s": 475,
+      "phase": "main",
+      "name": "Seated Cat-Cow",
+      "exercise_id": "seated-cat-cow",
+      "kind": "mobility",
+      "mode": "flow",
+      "position": "seated",
+      "side": "both",
+      "reps": null,
+      "sequence": [
+        "Seated Back Arch",
+        "Seated Spine Round"
+      ],
+      "targets": [
+        "spine"
+      ],
+      "description": "Hold the backs of the knees and roll up to sitting. Lift the chest and look up, then exhale and round the spine.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 12,
+      "start_s": 475,
+      "end_s": 490,
+      "phase": "main",
+      "name": "Can Can",
+      "exercise_id": "can-can",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "seated",
+      "side": "alternating",
+      "reps": null,
+      "variation": "knee sways only",
+      "targets": [
+        "obliques",
+        "core"
+      ],
+      "description": "Lean back onto the elbows with the knees bent toward the chest and the feet lifted. Take both knees to one side, then to the other side.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 13,
+      "start_s": 490,
+      "end_s": 533,
+      "phase": "main",
+      "name": "Can Can",
+      "exercise_id": "can-can",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "seated",
+      "side": "alternating",
+      "reps": null,
+      "targets": [
+        "obliques",
+        "core"
+      ],
+      "description": "Lean back on the elbows with the knees bent and the feet lifted. Sway the knees to one side and the other side, then extend the legs out on the diagonal and bring them back in. Repeat, starting on the other side.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 14,
+      "start_s": 533,
+      "end_s": 553,
+      "phase": "main",
+      "name": "Corkscrew",
+      "exercise_id": "corkscrew",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "both",
+      "reps": 5,
+      "targets": [
+        "core",
+        "obliques"
+      ],
+      "description": "Lean back on the elbows with both legs straight up toward the sky. Draw a big circle with the legs together in one direction.",
+      "cues": [
+        "Lie all the way down on the back if needed"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 15,
+      "start_s": 553,
+      "end_s": 575,
+      "phase": "main",
+      "name": "Corkscrew",
+      "exercise_id": "corkscrew",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "both",
+      "reps": 5,
+      "variation": "reverse direction",
+      "targets": [
+        "core",
+        "obliques"
+      ],
+      "description": "Stop at center and circle the legs together in the other direction.",
+      "cues": [
+        "Make the circle as big as you can"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 16,
+      "start_s": 584,
+      "end_s": 628,
+      "phase": "main",
+      "name": "Clamshell",
+      "exercise_id": "clamshell",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "side_lying",
+      "side": "side_a",
+      "reps": null,
+      "variation": "feet lifted",
+      "targets": [
+        "glutes",
+        "hips"
+      ],
+      "description": "Lie on one side with the hands behind the head, knees bent and together and feet lifted off the mat. Keep the toes touching and open the top knee, then close it.",
+      "cues": [
+        "Keep the toes connected; the heels can come apart"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 17,
+      "start_s": 628,
+      "end_s": 657,
+      "phase": "main",
+      "name": "Side-Lying Double Leg Lift",
+      "exercise_id": "side-lying-double-leg-lift",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "side_lying",
+      "side": "side_a",
+      "reps": 5,
+      "targets": [
+        "obliques",
+        "inner_thighs",
+        "outer_thighs"
+      ],
+      "description": "Lying on the side, straighten both legs together with the top hand on the floor and the bottom arm extended. Lift both legs off the mat and lower them.",
+      "cues": [
+        "Keep the feet slightly forward and the hips slightly back for balance",
+        "Make sure both legs lift"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 18,
+      "start_s": 657,
+      "end_s": 674,
+      "phase": "main",
+      "name": "Side-Lying Leg Lift",
+      "exercise_id": "side-lying-leg-lift",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "side_lying",
+      "side": "side_a",
+      "reps": null,
+      "variation": "bottom leg hovering",
+      "targets": [
+        "outer_thighs",
+        "obliques"
+      ],
+      "description": "Lying on the side with both legs lifted, keep the bottom foot off the ground and lift and lower the top leg.",
+      "cues": [
+        "Support the head with the hand or keep it down"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "n": 19,
+      "start_s": 674,
+      "end_s": 690,
+      "phase": "main",
+      "name": "Side-Lying Running Legs",
+      "exercise_id": "side-lying-air-walk",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "side_lying",
+      "side": "side_a",
+      "reps": null,
+      "targets": [
+        "obliques",
+        "core",
+        "hips"
+      ],
+      "description": "Lying on the side with both legs lifted off the mat, move the legs forward and back in small fast steps, like running in place.",
+      "cues": [
+        "Keep the core strong",
+        "Keep the movements small"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 20,
+      "start_s": 697,
+      "end_s": 745,
+      "phase": "main",
+      "name": "Clamshell",
+      "exercise_id": "clamshell",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "side_lying",
+      "side": "side_b",
+      "reps": null,
+      "variation": "feet lifted",
+      "targets": [
+        "glutes",
+        "hips"
+      ],
+      "description": "Lie on the other side with the knees bent and the feet together and lifted off the mat. Open the top knee, then close it.",
+      "cues": [
+        "Keep the toes connected",
+        "Keep the upper body still"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 21,
+      "start_s": 745,
+      "end_s": 779,
+      "phase": "main",
+      "name": "Side-Lying Double Leg Lift",
+      "exercise_id": "side-lying-double-leg-lift",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "side_lying",
+      "side": "side_b",
+      "reps": null,
+      "targets": [
+        "obliques",
+        "inner_thighs",
+        "outer_thighs"
+      ],
+      "description": "Lying on the side, extend both legs so both feet are off the ground. Lower the legs together and lift them up again.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 22,
+      "start_s": 779,
+      "end_s": 800,
+      "phase": "main",
+      "name": "Side-Lying Leg Lift",
+      "exercise_id": "side-lying-leg-lift",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "side_lying",
+      "side": "side_b",
+      "reps": 10,
+      "variation": "bottom leg hovering",
+      "targets": [
+        "outer_thighs",
+        "obliques"
+      ],
+      "description": "Lying on the side, hold both feet off the ground and lift and lower only the top leg.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 23,
+      "start_s": 800,
+      "end_s": 816,
+      "phase": "main",
+      "name": "Side-Lying Running Legs",
+      "exercise_id": "side-lying-air-walk",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "side_lying",
+      "side": "side_b",
+      "reps": null,
+      "targets": [
+        "obliques",
+        "core",
+        "hips"
+      ],
+      "description": "Lying on the side with both legs off the mat, move the legs forward and back like running in place.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 24,
+      "start_s": 826,
+      "end_s": 851,
+      "phase": "cooldown",
+      "name": "Sphinx Pose",
+      "exercise_id": "sphinx-pose",
+      "kind": "stretch",
+      "mode": "hold",
+      "position": "prone",
+      "side": "both",
+      "reps": null,
+      "variation": "hands in fists",
+      "targets": [
+        "core",
+        "spine"
+      ],
+      "description": "Lie on the belly and come up onto the forearms with the elbows under the shoulders. Press into the elbows, lengthen the neck and look up to stretch the belly.",
+      "cues": [
+        "Press into the elbows",
+        "Lengthen the front of the body"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 25,
+      "start_s": 861,
+      "end_s": 873,
+      "phase": "cooldown",
+      "name": "Child's Pose",
+      "exercise_id": "childs-pose",
+      "kind": "rest",
+      "mode": "hold",
+      "position": "kneeling",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "lower_back",
+        "spine"
+      ],
+      "description": "Kneel and sit the hips back toward the heels, folding the upper body forward to rest. Take a deep breath.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 26,
+      "start_s": 873,
+      "end_s": 879,
+      "phase": "cooldown",
+      "name": "Seated Breathing",
+      "exercise_id": "seated-overhead-reach",
+      "kind": "breath",
+      "mode": "hold",
+      "position": "seated",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "spine"
+      ],
+      "description": "Come up to sitting, inhale and reach both arms up, then exhale and bring the hands to the heart.",
+      "cues": [],
+      "confidence": "high"
+    }
+  ]
+}

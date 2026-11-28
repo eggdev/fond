@@ -1,0 +1,25 @@
+{
+ "provider": "loom",
+ "id": "2fbeced1e21e4e8db60322ae5260e8d7",
+ "share_url": "https://www.loom.com/share/2fbeced1e21e4e8db60322ae5260e8d7",
+ "oembed_url": "https://www.loom.com/v1/oembed?url=https%3A%2F%2Fwww.loom.com%2Fshare%2F2fbeced1e21e4e8db60322ae5260e8d7",
+ "fetched_at": "2026-11-16T15:17:49Z",
+ "status": "ok",
+ "http_status": 200,
+ "error": null,
+ "blocks_linking": 1,
+ "oembed": {
+  "type": "video",
+  "version": "1.0",
+  "html": "<iframe src=\"https://www.loom.com/embed/2fbeced1e21e4e8db60322ae5260e8d7\" frameborder=\"0\" width=\"3840\" height=\"2880\" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>",
+  "height": 2880,
+  "width": 3840,
+  "provider_name": "Loom",
+  "provider_url": "https://www.loom.com",
+  "thumbnail_height": 2880,
+  "thumbnail_width": 3840,
+  "thumbnail_url": "https://cdn.loom.com/sessions/thumbnails/2fbeced1e21e4e8db60322ae5260e8d7-62c87bb148bf4b6a.gif",
+  "duration": 15.166667,
+  "title": "Dynamic Hip Flexor Stretch L"
+ }
+}

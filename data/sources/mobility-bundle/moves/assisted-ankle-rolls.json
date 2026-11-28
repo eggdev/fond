@@ -1,0 +1,38 @@
+{
+  "id": "assisted-ankle-rolls",
+  "name": "Assisted Ankle Rolls",
+  "kind": "mobility",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+    "ankles",
+    "feet",
+    "shins",
+    "calves",
+    "knees"
+  ],
+  "unilateral": false,
+  "description": "Squat low with the hands reaching to the mat in front. Roll forward onto the balls of the feet so the heels lift high and the knees sink toward the floor, leaning on the hands. Roll back into the squat with the heels down and the toes pulled up.",
+  "cues": [
+    "Use the hands to control how much weight goes forward.",
+    "Pull the toes up hard as you sit back.",
+    "Roll slowly through the whole foot."
+  ],
+  "mode": "reps",
+  "rep_s": 4.8,
+  "equipment": [],
+  "videos": [
+    "c184ad232dc34906ad6272bdd97db3fe"
+  ],
+  "animation": {
+    "status": "approximate",
+    "motion": "own",
+    "limits": "The foot is one short line with no heel, so the roll through the foot and the toe pull are small on screen; the back stays straight."
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "Filmed from the side at an angle. About 4.8 s for one roll forward and back. Close to knee-over-toe-rocks, but here the knees hover above the mat and the hands bear weight, so it has its own motion."
+}

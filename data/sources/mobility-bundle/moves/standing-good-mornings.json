@@ -1,0 +1,19 @@
+{
+  "id": "standing-good-mornings",
+  "name": "Standing Good Morning",
+  "kind": "mobility",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": ["hamstrings", "lower_back", "glutes", "hips"],
+  "unilateral": false,
+  "description": "Stand tall with the feet about hip-width apart and both hands on the hips. Push the hips back and lower the chest with a flat back and soft knees until the torso is close to level. Squeeze the glutes to return to standing.",
+  "cues": ["Keep the back long as you tip forward.", "Let the hips travel back, not down.", "Move slowly in both directions."],
+  "mode": "reps",
+  "rep_s": 3.5,
+  "equipment": [],
+  "videos": ["739696faac2d4997abf40027fe2950fd", "a243b5206acd4b90b22398f443695a04"],
+  "animation": {"status": "done", "motion": "mobility", "limits": ""},
+  "same_as": {"library_id": null, "mobility_id": "bodyweight-good-mornings"},
+  "confidence": "high",
+  "notes": "Both clips show the same hinge with the hands on the hips, filmed from the side; the main clip runs about 3.5 s per rep. The coach's tips for this entry describe a leg circle that the clips do not show; the card follows the clips."
+}

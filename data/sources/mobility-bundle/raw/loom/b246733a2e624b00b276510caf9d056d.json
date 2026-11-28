@@ -1,0 +1,25 @@
+{
+ "provider": "loom",
+ "id": "b246733a2e624b00b276510caf9d056d",
+ "share_url": "https://www.loom.com/share/b246733a2e624b00b276510caf9d056d",
+ "oembed_url": "https://www.loom.com/v1/oembed?url=https%3A%2F%2Fwww.loom.com%2Fshare%2Fb246733a2e624b00b276510caf9d056d",
+ "fetched_at": "2026-11-16T15:19:41Z",
+ "status": "ok",
+ "http_status": 200,
+ "error": null,
+ "blocks_linking": 1,
+ "oembed": {
+  "type": "video",
+  "version": "1.0",
+  "html": "<iframe src=\"https://www.loom.com/embed/b246733a2e624b00b276510caf9d056d\" frameborder=\"0\" width=\"3840\" height=\"2880\" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>",
+  "height": 2880,
+  "width": 3840,
+  "provider_name": "Loom",
+  "provider_url": "https://www.loom.com",
+  "thumbnail_height": 2880,
+  "thumbnail_width": 3840,
+  "thumbnail_url": "https://cdn.loom.com/sessions/thumbnails/b246733a2e624b00b276510caf9d056d-2b930a8c81f7d201.gif",
+  "duration": 16.666667,
+  "title": "Horse Squat"
+ }
+}

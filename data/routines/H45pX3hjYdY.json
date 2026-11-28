@@ -1,0 +1,373 @@
+{
+  "video_id": "H45pX3hjYdY",
+  "title": "Best 5 Min Plank Workout For Tighter Waist | + Quick Ten Day Abs Challenge! Who's In?!",
+  "url": "https://www.youtube.com/watch?v=H45pX3hjYdY",
+  "duration_s": 481,
+  "workout_start_s": 59,
+  "workout_end_s": 424,
+  "style": "pilates",
+  "focus": [
+    "core",
+    "obliques",
+    "shoulders"
+  ],
+  "equipment": [],
+  "notes": "A short plank series. The final one-minute plank is not named clearly; the instructor says to drop to the elbows after it, so it is recorded as a high plank.",
+  "segments": [
+    {
+      "n": 1,
+      "start_s": 59,
+      "end_s": 83,
+      "phase": "warmup",
+      "name": "Downward-Facing Dog",
+      "exercise_id": "downward-facing-dog",
+      "kind": "yoga_pose",
+      "mode": "hold",
+      "position": "downward_dog",
+      "side": "both",
+      "reps": null,
+      "variation": "with wrist rolls",
+      "targets": [
+        "hamstrings",
+        "calves",
+        "shoulders",
+        "wrists"
+      ],
+      "description": "From hands and knees, lift the hips up and back into an inverted V. Straighten the arms and let the heels sink toward the mat. Roll out one wrist at a time.",
+      "cues": [
+        "Extend through the elbows",
+        "Let the heels drop toward the mat"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 2,
+      "start_s": 83,
+      "end_s": 107,
+      "phase": "main",
+      "name": "High Plank",
+      "exercise_id": "high-plank",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "plank",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "core",
+        "shoulders",
+        "full_body"
+      ],
+      "description": "Shift forward from Downward-Facing Dog into a straight-arm plank. Hold the body in one straight line from head to heels.",
+      "cues": [
+        "Pull the navel toward the spine",
+        "Keep the shoulders over the wrists",
+        "Feet can be slightly apart"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 3,
+      "start_s": 107,
+      "end_s": 154,
+      "phase": "main",
+      "name": "Plank Knee to Elbow",
+      "exercise_id": "plank-knee-to-elbow",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "plank",
+      "side": "alternating",
+      "reps": null,
+      "targets": [
+        "obliques",
+        "core",
+        "shoulders"
+      ],
+      "description": "From a high plank, bring the right knee to the outside of the right elbow and step it back. Repeat with the left knee to the left elbow, and keep alternating.",
+      "cues": [
+        "Try to touch the knee to the elbow",
+        "Stay strong in the plank between reps"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 4,
+      "start_s": 154,
+      "end_s": 193,
+      "phase": "main",
+      "name": "Side Plank Knuckle Tap",
+      "exercise_id": "side-plank-thread-the-needle",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "side_plank",
+      "side": "side_a",
+      "reps": null,
+      "targets": [
+        "obliques",
+        "core",
+        "shoulders"
+      ],
+      "description": "From a straight-arm side plank with the top arm reaching up, rotate the torso and tap the knuckles of the top hand to the mat in front of you. Then reach the arm back up to the sky.",
+      "cues": [
+        "Feet can be stacked or staggered",
+        "Keep the hips stacked"
+      ],
+      "confidence": "high",
+      "variation": "knuckles tap the mat in front"
+    },
+    {
+      "n": 5,
+      "start_s": 193,
+      "end_s": 232,
+      "phase": "main",
+      "name": "Side Plank Knuckle Tap",
+      "exercise_id": "side-plank-thread-the-needle",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "side_plank",
+      "side": "side_b",
+      "reps": null,
+      "targets": [
+        "obliques",
+        "core",
+        "shoulders"
+      ],
+      "description": "From a straight-arm side plank with the top arm reaching up, rotate the torso and tap the knuckles of the top hand to the mat in front of you. Then reach the arm back up to the sky.",
+      "cues": [
+        "Move with control",
+        "Do not let the hips sink toward the mat"
+      ],
+      "confidence": "high",
+      "variation": "knuckles tap the mat in front"
+    },
+    {
+      "n": 6,
+      "start_s": 232,
+      "end_s": 238,
+      "phase": "main",
+      "name": "Side Plank",
+      "exercise_id": "side-plank",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "side_plank",
+      "side": "side_b",
+      "reps": null,
+      "targets": [
+        "obliques",
+        "core",
+        "shoulders"
+      ],
+      "description": "Hold a straight-arm side plank with the top arm reaching up and the hips lifted.",
+      "cues": [
+        "Breathe in and out"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 7,
+      "start_s": 238,
+      "end_s": 264,
+      "phase": "main",
+      "name": "Plank Up-Down",
+      "exercise_id": "plank-up-down",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "plank",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "shoulders",
+        "arms",
+        "core"
+      ],
+      "description": "From a high plank, lower one forearm and then the other to the mat. Press back up one hand at a time to high plank, and repeat.",
+      "cues": [
+        "Alternate which elbow goes down first",
+        "Keep the body stable",
+        "Work from the upper body"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 8,
+      "start_s": 264,
+      "end_s": 281,
+      "phase": "main",
+      "name": "Forearm Plank",
+      "exercise_id": "forearm-plank",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "plank",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "core",
+        "shoulders"
+      ],
+      "description": "Hold a plank on the forearms with the body in one straight line from head to heels.",
+      "cues": [
+        "Breathe deeply",
+        "Pull the navel toward the spine"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 9,
+      "start_s": 281,
+      "end_s": 303,
+      "phase": "main",
+      "name": "Side Forearm Plank Hip Dip",
+      "exercise_id": "side-plank-hip-lift",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "side_plank",
+      "side": "side_a",
+      "reps": null,
+      "variation": "hand behind the head",
+      "targets": [
+        "obliques",
+        "core"
+      ],
+      "description": "Lie on one side propped on the forearm with the feet stacked and the top hand behind the head. Lift into a side plank, then lower the hips a little toward the mat and lift them again.",
+      "cues": [
+        "Keep the hip movement small",
+        "Stack the feet"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 10,
+      "start_s": 303,
+      "end_s": 306,
+      "phase": "main",
+      "name": "Side Forearm Plank",
+      "exercise_id": "side-forearm-plank",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "side_plank",
+      "side": "side_a",
+      "reps": null,
+      "variation": "hand behind the head",
+      "targets": [
+        "obliques",
+        "core"
+      ],
+      "description": "Hold the side plank on the forearm with the hips lifted and the top hand behind the head.",
+      "cues": [
+        "Take a deep breath in"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 11,
+      "start_s": 306,
+      "end_s": 332,
+      "phase": "main",
+      "name": "Side Forearm Plank Hip Dip",
+      "exercise_id": "side-plank-hip-lift",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "side_plank",
+      "side": "side_b",
+      "reps": 10,
+      "variation": "hand behind the head",
+      "targets": [
+        "obliques",
+        "core"
+      ],
+      "description": "Lie on one side propped on the forearm with the feet stacked and the top hand behind the head. Lift into a side plank, then lower the hips a little toward the mat and lift them again.",
+      "cues": [
+        "Keep the hips and shoulders facing the same direction"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 12,
+      "start_s": 332,
+      "end_s": 361,
+      "phase": "main",
+      "name": "Plank Up-Down",
+      "exercise_id": "plank-up-down",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "plank",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "shoulders",
+        "arms",
+        "core"
+      ],
+      "description": "From a high plank, lower one forearm and then the other to the mat. Press back up one hand at a time to high plank, and repeat.",
+      "cues": [
+        "Keep the body as still as possible"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 13,
+      "start_s": 361,
+      "end_s": 406,
+      "phase": "main",
+      "name": "High Plank",
+      "exercise_id": "high-plank",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "plank",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "core",
+        "shoulders",
+        "full_body"
+      ],
+      "description": "Hold a straight-arm plank with the body in one straight line from head to heels for about one minute.",
+      "cues": [
+        "Pull the navel toward the spine",
+        "Breathe in through the nose and out through the mouth"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "n": 14,
+      "start_s": 406,
+      "end_s": 417,
+      "phase": "cooldown",
+      "name": "Child's Pose",
+      "exercise_id": "childs-pose",
+      "kind": "rest",
+      "mode": "hold",
+      "position": "kneeling",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "shoulders",
+        "lower_back"
+      ],
+      "description": "Lower to the elbows, then sit the hips back toward the heels with the arms reaching forward and the forehead down.",
+      "cues": [
+        "Stretch out the shoulders"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 15,
+      "start_s": 417,
+      "end_s": 424,
+      "phase": "cooldown",
+      "name": "Seated Overhead Reach",
+      "exercise_id": "seated-overhead-reach",
+      "kind": "stretch",
+      "mode": "reps",
+      "position": "seated",
+      "side": "both",
+      "reps": 1,
+      "targets": [
+        "shoulders",
+        "spine"
+      ],
+      "description": "Roll up to a seated position. Reach both arms up to the sky, then bring the hands down.",
+      "cues": [],
+      "confidence": "high"
+    }
+  ]
+}

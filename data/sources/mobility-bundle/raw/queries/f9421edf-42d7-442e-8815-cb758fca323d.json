@@ -1,0 +1,99 @@
+{
+ "collection_id": "f9421edf-42d7-442e-8815-cb758fca323d",
+ "space_id": "ef6f339f-ce89-4dde-bf4a-93cdc72e0f81",
+ "view_id": "166c91ea-b7d8-81c2-8c24-000cb26dbd28",
+ "fetched_at": "2026-11-16T15:10:45Z",
+ "row_ids": [
+  "e90e9062-2aa8-4976-917f-fd00c74ab838",
+  "6982d10b-42f9-4ddf-a338-b2dfd31167de",
+  "323cd698-4252-428d-b1a2-8ab347528809",
+  "42e89914-590a-4fd9-8b9a-0c0132bf2cb8",
+  "4e91989d-9e17-4e07-907f-237ec7ff2321",
+  "dff567e2-539d-4b87-a14f-bcff1450ec92",
+  "c49aaea1-3873-4b83-b7fe-9f7af4053a48",
+  "23c1d164-f06a-4f96-8ced-1a6d8f63719c",
+  "343db959-b512-4f08-bb3b-4f8111f5c313",
+  "b0f43906-c2c6-4e3e-864f-4878c2aaae9a",
+  "d6f663f8-146a-41ab-8731-e1b90e390717",
+  "f57ff13a-936a-4944-914e-599bc46107ca"
+ ],
+ "total": 12,
+ "has_more": false,
+ "error": null,
+ "groups": [
+  {
+   "view_id": "166c91ea-b7d8-81c2-8c24-000cb26dbd28",
+   "group_by": {
+    "sort": {
+     "type": "manual"
+    },
+    "type": "multi_select",
+    "property": "[_eA",
+    "hideEmptyGroups": true
+   },
+   "error": null,
+   "groups": [
+    {
+     "value": {
+      "type": "multi_select",
+      "value": "Week 1"
+     },
+     "row_ids": [
+      "6982d10b-42f9-4ddf-a338-b2dfd31167de",
+      "42e89914-590a-4fd9-8b9a-0c0132bf2cb8",
+      "f57ff13a-936a-4944-914e-599bc46107ca"
+     ],
+     "has_more": false,
+     "count": 3
+    },
+    {
+     "value": {
+      "type": "multi_select",
+      "value": "Week 2"
+     },
+     "row_ids": [
+      "323cd698-4252-428d-b1a2-8ab347528809",
+      "b0f43906-c2c6-4e3e-864f-4878c2aaae9a",
+      "d6f663f8-146a-41ab-8731-e1b90e390717"
+     ],
+     "has_more": false,
+     "count": 3
+    },
+    {
+     "value": {
+      "type": "multi_select",
+      "value": "Week 3"
+     },
+     "row_ids": [
+      "e90e9062-2aa8-4976-917f-fd00c74ab838",
+      "4e91989d-9e17-4e07-907f-237ec7ff2321",
+      "23c1d164-f06a-4f96-8ced-1a6d8f63719c"
+     ],
+     "has_more": false,
+     "count": 3
+    },
+    {
+     "value": {
+      "type": "multi_select",
+      "value": "Week 4"
+     },
+     "row_ids": [
+      "dff567e2-539d-4b87-a14f-bcff1450ec92",
+      "c49aaea1-3873-4b83-b7fe-9f7af4053a48",
+      "343db959-b512-4f08-bb3b-4f8111f5c313"
+     ],
+     "has_more": false,
+     "count": 3
+    },
+    {
+     "value": {
+      "type": "multi_select"
+     },
+     "row_ids": [],
+     "has_more": null,
+     "count": null
+    }
+   ]
+  }
+ ]
+}

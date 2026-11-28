@@ -1,0 +1,2489 @@
+{
+ "supine-chinese-plank": {
+  "kind": "strength",
+  "patterns": [
+   "core_brace",
+   "bridge"
+  ],
+  "targets": {
+   "primary": [
+    "glutes",
+    "hamstrings",
+    "core"
+   ],
+   "secondary": [
+    "lower_back"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "on_bench",
+  "end_position": "on_bench",
+  "side_mode": "alternating",
+  "dose_modes": [
+   "work_time"
+  ],
+  "default_mode": "work_time",
+  "typical": {
+   "work_s": [
+    20,
+    40
+   ]
+  },
+  "rep_s": null,
+  "setup_s": 30,
+  "load": "bodyweight",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "bench",
+     "count": 2
+    }
+   ],
+   [
+    {
+     "item": "chair",
+     "count": 2
+    }
+   ]
+  ],
+  "substitutes": [
+   "reverse-plank",
+   "bridge-march"
+  ],
+  "related": [],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Lie face up with the upper back on one bench and the heels on a second bench, then lift the hips so the body makes a straight line in the gap. Keep the hips up and lift one heel a little off the bench, set it down, then lift the other, marching for the set time.",
+  "cues": [
+   "Squeeze the glutes to keep the hips level.",
+   "Lift each heel only a few centimetres.",
+   "Keep the ribs down and the body long."
+  ],
+  "confidence": "medium",
+  "notes": "Only a name in the gym data. Read as a face-up plank between two benches (upper back on one, heels on the other) with alternating heel lifts."
+ },
+ "toe-engaged-calf-raises": {
+  "kind": "strength",
+  "patterns": [
+   "isolation_lower"
+  ],
+  "targets": {
+   "primary": [
+    "calves"
+   ],
+   "secondary": [
+    "feet",
+    "ankles"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    10,
+    20
+   ]
+  },
+  "rep_s": 3.5,
+  "setup_s": 10,
+  "load": "bodyweight",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "step",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "calf-raise",
+   "single-leg-calf-raise"
+  ],
+  "related": [
+   "calf-raise"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Stand with the balls of both feet on the edge of a step and let the heels drop below it. Press the toes into the step and rise as high as you can, then lower slowly until the heels are below the step again.",
+  "cues": [
+   "Press hard through the big toes as you rise.",
+   "Hold the top for a moment.",
+   "Take two to three seconds to lower."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "couch-rdl": {
+  "kind": "stretch",
+  "patterns": [
+   "stretch",
+   "hinge"
+  ],
+  "targets": {
+   "primary": [
+    "hamstrings"
+   ],
+   "secondary": [
+    "calves",
+    "glutes"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "cool_down"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    12
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 10,
+  "load": "none",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "couch",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "chair",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "supine-hamstring-stretch",
+   "single-leg-romanian-deadlift"
+  ],
+  "related": [
+   "couch-rdl-higher"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Stand facing a couch or chair and rest one heel on the seat with that leg straight. With the hands on the hips, hinge forward from the hips with a long back until the back of the raised leg stretches, then stand tall again. Do all reps on one leg, then switch.",
+  "cues": [
+   "Keep both knees straight but not locked.",
+   "Fold from the hips, not by rounding the back.",
+   "Stop where the stretch is strong but not painful."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "couch-rdl-higher": {
+  "kind": "stretch",
+  "patterns": [
+   "stretch",
+   "hinge"
+  ],
+  "targets": {
+   "primary": [
+    "hamstrings"
+   ],
+   "secondary": [
+    "calves",
+    "glutes"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "cool_down"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    12
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 10,
+  "load": "none",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "couch",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "box",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "supine-hamstring-stretch",
+   "couch-rdl"
+  ],
+  "related": [],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 2,
+  "description": "Stand facing a support about hip height, such as the arm of a couch or a high box, and rest one heel on it with that leg straight. With the hands on the hips, hinge forward over the raised leg with a long back until the hamstring stretches, then stand tall again.",
+  "cues": [
+   "Keep the standing leg straight and the hips square.",
+   "Lead with the chest, not the head.",
+   "Choose a lower support if you cannot stay upright at the start."
+  ],
+  "confidence": "high",
+  "notes": "Needs a support at about hip height; the vocabulary has no table or counter, so couch and box are given."
+ },
+ "quarter-couch-stretch-lunge-box": {
+  "kind": "stretch",
+  "patterns": [
+   "stretch"
+  ],
+  "targets": {
+   "primary": [
+    "hip_flexors",
+    "quads"
+   ],
+   "secondary": [
+    "glutes",
+    "hips"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "cool_down"
+  ],
+  "position": "kneeling",
+  "end_position": "kneeling",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    12
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 10,
+  "load": "none",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "box",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "wall",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "couch",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "quarter-couch-stretch-lunge-wall",
+   "hip-flexor-lunge",
+   "low-lunge-quad-stretch"
+  ],
+  "related": [
+   "couch-stretch-wall-lunges"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Kneel with the back knee a short way out from a box and the back shin leaning up against it, the front foot flat ahead. Glide the hips forward and down until you feel a stretch in the front of the back thigh, then return to upright.",
+  "cues": [
+   "Move the knee farther from the box if the stretch is too strong.",
+   "Keep the chest up.",
+   "Squeeze the glute of the kneeling leg as you move forward."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "back-bend-wall-touches": {
+  "kind": "mobility",
+  "patterns": [
+   "joint_mobility"
+  ],
+  "targets": {
+   "primary": [
+    "spine",
+    "upper_back",
+    "hip_flexors"
+   ],
+   "secondary": [
+    "chest",
+    "shoulders"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "cool_down"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    6,
+    10
+   ]
+  },
+  "rep_s": 4.4,
+  "setup_s": 0,
+  "load": "none",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "wall",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "cobra-pose",
+   "cat-cow"
+  ],
+  "related": [],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 2,
+  "description": "Stand a step or two in front of a wall with your back to it. Raise both arms overhead and arch backward, pushing the hips forward and softening the knees, until the hands touch the wall behind you. Press away from the wall and return to standing tall.",
+  "cues": [
+   "Push the hips forward as you arch.",
+   "Look back toward the wall.",
+   "Stand farther from the wall only when the bend feels easy."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "lateral-side-bends-against-wall": {
+  "kind": "mobility",
+  "patterns": [
+   "joint_mobility"
+  ],
+  "targets": {
+   "primary": [
+    "obliques",
+    "spine"
+   ],
+   "secondary": [
+    "inner_thighs",
+    "lats"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "cool_down"
+  ],
+  "position": "seated",
+  "end_position": "seated",
+  "side_mode": "alternating",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    5,
+    10
+   ]
+  },
+  "rep_s": 4,
+  "setup_s": 0,
+  "load": "none",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "wall",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "seated-side-bend",
+   "wide-stance-side-bends-hands-on-head"
+  ],
+  "related": [],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Sit tall with the back against a wall, legs straight and spread wide, hands behind the head and elbows out. Bend the upper body sideways toward one leg as far as is comfortable, come back to upright, then bend to the other side.",
+  "cues": [
+   "Keep the back and head in contact with the wall.",
+   "Bend to the side, not forward.",
+   "Sit tall before each bend."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "scapular-wall-slide": {
+  "kind": "mobility",
+  "patterns": [
+   "joint_mobility"
+  ],
+  "targets": {
+   "primary": [
+    "shoulders",
+    "upper_back"
+   ],
+   "secondary": [
+    "traps"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "cool_down"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    15
+   ]
+  },
+  "rep_s": 4,
+  "setup_s": 0,
+  "load": "none",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "wall",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "prone-y-t-w",
+   "lying-scapula-retraction-external-rotation"
+  ],
+  "related": [
+   "wall-angel"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Stand facing a wall with the forearms on it, elbows at shoulder height and a little narrower than the shoulders. Slide the forearms up the wall while the shoulder blades move up and around the ribs, then slide back down to the start.",
+  "cues": [
+   "Push the forearms lightly into the wall the whole time.",
+   "Keep the ribs down; do not arch the low back.",
+   "Let the shoulder blades glide; do not shrug to the ears."
+  ],
+  "confidence": "medium",
+  "notes": "Gym name only. Read as the face-the-wall forearm slide; some coaches use the name for the back-to-wall goal-post slide, which is close to wall angel."
+ },
+ "shoulder-extension-wall-half-squats": {
+  "kind": "mobility",
+  "patterns": [
+   "stretch"
+  ],
+  "targets": {
+   "primary": [
+    "shoulders",
+    "chest"
+   ],
+   "secondary": [
+    "biceps",
+    "quads"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "cool_down"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    12
+   ]
+  },
+  "rep_s": 3.3,
+  "setup_s": 0,
+  "load": "none",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "wall",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "behind-back-shoulder-extension-lifts",
+   "overhead-reach-and-behind-back-clasp"
+  ],
+  "related": [],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Stand a short step in front of a wall, facing away from it, and reach both hands back and up to press the palms on the wall. Keep the hands there and bend the knees to a half squat, which draws the arms further behind you. Straighten the legs and repeat.",
+  "cues": [
+   "Bring the hands closer together to make it harder.",
+   "Keep each rep slow and controlled.",
+   "Keep the chest up as you bend the knees."
+  ],
+  "confidence": "high",
+  "notes": "Merged from: Shoulder Extension Knee Taps."
+ },
+ "squat-therapy": {
+  "kind": "mobility",
+  "patterns": [
+   "squat"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "hips",
+    "ankles",
+    "core"
+   ]
+  },
+  "fits": [
+   "warm_up"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    15
+   ]
+  },
+  "rep_s": 4,
+  "setup_s": 20,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "box",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "wall",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "squat"
+  ],
+  "related": [
+   "wall-facing-squat",
+   "squat"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Stand in front of a low box with the feet about shoulder width apart and the arms reaching forward. Sit the hips back and down slowly until you lightly touch the box, then stand up. Some coaches do it facing a wall instead, to keep the chest upright.",
+  "cues": [
+   "Sit back first, then bend the knees.",
+   "Keep the heels down and the knees in line with the toes.",
+   "Touch the box lightly; do not sit and relax."
+  ],
+  "confidence": "medium",
+  "notes": "Gym name only; the gym lists box or wall. Described as the slow squat to a box target."
+ },
+ "standing-lateral-knee-drive-extension": {
+  "kind": "mobility",
+  "patterns": [
+   "joint_mobility",
+   "balance"
+  ],
+  "targets": {
+   "primary": [
+    "hip_flexors",
+    "hips"
+   ],
+   "secondary": [
+    "quads",
+    "outer_thighs"
+   ]
+  },
+  "fits": [
+   "warm_up"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    6,
+    10
+   ]
+  },
+  "rep_s": 4.1,
+  "setup_s": 0,
+  "load": "none",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "wall",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "standing-knee-drive-extension"
+  ],
+  "related": [
+   "standing-knee-drive-extension"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Stand tall with one hand on a wall for balance. Lift the outside knee up and out to the side as high as it goes, then straighten the knee so the leg reaches out sideways while the thigh stays high. Bend the knee and lower the foot to the floor.",
+  "cues": [
+   "Keep the thigh high while the leg straightens.",
+   "Tighten the front of the thigh when the leg is straight.",
+   "Stay tall and do not lean away from the leg."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "wall-angel": {
+  "kind": "mobility",
+  "patterns": [
+   "joint_mobility"
+  ],
+  "targets": {
+   "primary": [
+    "shoulders",
+    "upper_back"
+   ],
+   "secondary": [
+    "chest"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "cool_down"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps",
+   "work_time"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    12
+   ],
+   "work_s": [
+    45,
+    60
+   ]
+  },
+  "rep_s": 6,
+  "setup_s": 0,
+  "load": "none",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "wall",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "prone-y-t-w"
+  ],
+  "related": [],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Stand with your back flat against a wall and both arms reaching up overhead against it. Sweep the arms slowly out to the sides and down, keeping them close to the wall, then sweep them back up overhead.",
+  "cues": [
+   "Keep the low back and head on the wall.",
+   "Move slowly through the whole range.",
+   "Only go as far as the arms can stay near the wall."
+  ],
+  "confidence": "high",
+  "notes": "The mobility card uses straight arms; the gym's wall angel is usually done with bent elbows (goal-post arms). Both are the same drill."
+ },
+ "wall-cobra-push-ups": {
+  "kind": "mobility",
+  "patterns": [
+   "joint_mobility"
+  ],
+  "targets": {
+   "primary": [
+    "spine",
+    "lower_back",
+    "hip_flexors"
+   ],
+   "secondary": [
+    "quads",
+    "chest",
+    "shoulders"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "cool_down"
+  ],
+  "position": "prone",
+  "end_position": "prone",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    6,
+    10
+   ]
+  },
+  "rep_s": 5,
+  "setup_s": 0,
+  "load": "none",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "wall",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "cobra-push-up",
+   "cobra-pose"
+  ],
+  "related": [],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 2,
+  "description": "Lie face down with the knees near a wall and the shins resting up against it. With the hands under the shoulders, press the chest up into a high cobra while the hips stay down, then lower slowly. The bent knees add a stretch to the front of the thighs.",
+  "cues": [
+   "Move the knees away from the wall if the stretch is too strong.",
+   "Keep the shoulders away from the ears.",
+   "Squeeze the glutes as you press up."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "wall-facing-hip-rotation": {
+  "kind": "mobility",
+  "patterns": [
+   "joint_mobility"
+  ],
+  "targets": {
+   "primary": [
+    "hips",
+    "glutes"
+   ],
+   "secondary": [
+    "hip_flexors",
+    "inner_thighs"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "cool_down"
+  ],
+  "position": "kneeling",
+  "end_position": "kneeling",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    5,
+    8
+   ]
+  },
+  "rep_s": 6.8,
+  "setup_s": 0,
+  "load": "none",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "wall",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "90-90-hip-switches"
+  ],
+  "related": [],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Kneel facing a wall with both hands on it for balance. Lift one knee off the floor, carry the bent leg out to the side and round to the front until the foot touches down ahead of you, then reverse the same path and set the knee back down.",
+  "cues": [
+   "Keep the knee bent at a right angle the whole way.",
+   "Make the circle as big as the hip allows.",
+   "Keep the chest facing the wall."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "wall-facing-squat": {
+  "kind": "mobility",
+  "patterns": [
+   "squat"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "glutes",
+    "hips"
+   ],
+   "secondary": [
+    "upper_back",
+    "ankles",
+    "core"
+   ]
+  },
+  "fits": [
+   "warm_up"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    5,
+    10
+   ]
+  },
+  "rep_s": 5,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "wall",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "squat",
+   "squat-therapy"
+  ],
+  "related": [
+   "squat-therapy"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 2,
+  "description": "Stand facing a wall with the toes a hand's width or more from it and the arms reaching up. Squat down slowly as low as you can without the knees, face or hands touching the wall, then stand back up.",
+  "cues": [
+   "Start farther from the wall and move closer as you improve.",
+   "Keep the chest tall and the knees pushing out.",
+   "Lower slowly, over three to five seconds."
+  ],
+  "confidence": "high",
+  "notes": "Gym name only, but the drill is well known."
+ },
+ "wall-lunge-rotations": {
+  "kind": "mobility",
+  "patterns": [
+   "joint_mobility"
+  ],
+  "targets": {
+   "primary": [
+    "upper_back",
+    "spine"
+   ],
+   "secondary": [
+    "chest",
+    "shoulders",
+    "hip_flexors"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "cool_down"
+  ],
+  "position": "kneeling",
+  "end_position": "kneeling",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    6,
+    10
+   ]
+  },
+  "rep_s": 3.5,
+  "setup_s": 0,
+  "load": "none",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "wall",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "thread-the-needle",
+   "kneeling-torso-twists"
+  ],
+  "related": [
+   "wall-lunge-rotations-hands-on-head"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Kneel on one knee side-on to a wall, the knee next to it and the front foot flat ahead, with both arms reaching forward at shoulder height. Turn the chest away from the wall and open the outer arm back toward the wall behind you, then turn back to the start.",
+  "cues": [
+   "Keep the hips facing forward as the chest turns.",
+   "Follow the moving hand with your eyes.",
+   "Keep both arms long."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "wall-lunge-rotations-hands-on-head": {
+  "kind": "mobility",
+  "patterns": [
+   "joint_mobility"
+  ],
+  "targets": {
+   "primary": [
+    "upper_back",
+    "spine"
+   ],
+   "secondary": [
+    "hip_flexors",
+    "shoulders"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "cool_down"
+  ],
+  "position": "kneeling",
+  "end_position": "kneeling",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    5,
+    8
+   ]
+  },
+  "rep_s": 6,
+  "setup_s": 0,
+  "load": "none",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "wall",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "kneeling-torso-twists",
+   "thread-the-needle"
+  ],
+  "related": [],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Half kneel beside a wall with the hands behind the head and the elbows wide. Turn the chest to face the wall, then turn all the way round to face the other way while the hips stay still, and come back.",
+  "cues": [
+   "Keep the elbows pulled back.",
+   "Sit tall through the spine.",
+   "Turn from the upper back, not the hips."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "wall-thoracic-arches": {
+  "kind": "mobility",
+  "patterns": [
+   "joint_mobility"
+  ],
+  "targets": {
+   "primary": [
+    "upper_back",
+    "spine",
+    "shoulders"
+   ],
+   "secondary": [
+    "chest",
+    "lats"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "cool_down"
+  ],
+  "position": "kneeling",
+  "end_position": "kneeling",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    6,
+    10
+   ]
+  },
+  "rep_s": 4,
+  "setup_s": 0,
+  "load": "none",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "wall",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "puppy-pose",
+   "cat-cow"
+  ],
+  "related": [],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Kneel facing a wall with the knees a little away from it and press both palms high on the wall, arms straight. Let the chest sink down between the arms while the hips stay above the knees, then ease back up to a neutral back.",
+  "cues": [
+   "Keep the arms long and the hands still.",
+   "Let the head drop between the arms at the bottom.",
+   "Breathe out as the chest sinks."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "wall-twists": {
+  "kind": "mobility",
+  "patterns": [
+   "joint_mobility"
+  ],
+  "targets": {
+   "primary": [
+    "spine",
+    "obliques"
+   ],
+   "secondary": [
+    "upper_back",
+    "shoulders"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "cool_down"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "alternating",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    6,
+    10
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 0,
+  "load": "none",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "wall",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "torso-twists",
+   "kneeling-torso-twists"
+  ],
+  "related": [],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Stand a short step in front of a wall with your back to it and the feet apart. Turn the upper body to one side until both palms can tap the wall behind you, then turn back through the middle and round to the other side.",
+  "cues": [
+   "Let the hips and back heel turn a little with the chest.",
+   "Look over the shoulder toward the wall.",
+   "Stand farther from the wall to make the turn bigger."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "wall-assisted-sl-rdl": {
+  "kind": "mobility",
+  "patterns": [
+   "hinge",
+   "balance"
+  ],
+  "targets": {
+   "primary": [
+    "hamstrings",
+    "glutes"
+   ],
+   "secondary": [
+    "lower_back",
+    "hips"
+   ]
+  },
+  "fits": [
+   "warm_up"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    6,
+    10
+   ]
+  },
+  "rep_s": 4,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "wall",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "single-leg-romanian-deadlift"
+  ],
+  "related": [],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Face a wall with both hands on it and stand on one leg, the other foot just off the floor behind. Hinge forward at the hips while the free leg stays straight and rises behind you until the body is close to level, then come back up.",
+  "cues": [
+   "Keep the standing knee slightly bent.",
+   "Reach the back heel away from you.",
+   "Use the wall for balance only."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "burpee-wall-walk": {
+  "kind": "cardio",
+  "patterns": [
+   "push_vertical",
+   "jump"
+  ],
+  "targets": {
+   "primary": [
+    "shoulders",
+    "core",
+    "quads"
+   ],
+   "secondary": [
+    "triceps",
+    "chest"
+   ]
+  },
+  "fits": [
+   "conditioning"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    3,
+    6
+   ]
+  },
+  "rep_s": 10,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "wall",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "burpee",
+   "inchworm"
+  ],
+  "related": [
+   "wall-walk",
+   "burpee"
+  ],
+  "intensity": 3,
+  "impact": "high",
+  "skill": 2,
+  "description": "Stand facing away from a wall. Do a burpee with the feet near the wall, then from the bottom of the burpee walk the feet up the wall and the hands toward it until the body is nearly upside down. Walk back down, jump up and start the next rep.",
+  "cues": [
+   "Keep the core tight when the feet are on the wall.",
+   "Walk the hands back out before the feet come down.",
+   "Stop the wall walk part when the shoulders tire."
+  ],
+  "confidence": "medium",
+  "notes": "Gym name only. Read as a burpee followed by one wall walk."
+ },
+ "handstand-hold": {
+  "kind": "skill",
+  "patterns": [
+   "hang_support"
+  ],
+  "targets": {
+   "primary": [
+    "shoulders",
+    "core"
+   ],
+   "secondary": [
+    "triceps",
+    "upper_back",
+    "wrists"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "strength_sets"
+  ],
+  "position": "inverted",
+  "end_position": "inverted",
+  "side_mode": "both",
+  "dose_modes": [
+   "hold"
+  ],
+  "default_mode": "hold",
+  "typical": {
+   "hold_s": [
+    20,
+    45
+   ]
+  },
+  "rep_s": null,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "wall",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "pike-push-up",
+   "wall-facing-handstand-hold"
+  ],
+  "related": [
+   "freestanding-handstand-hold",
+   "wall-facing-handstand-hold"
+  ],
+  "intensity": 2,
+  "impact": "low",
+  "skill": 2,
+  "description": "Place the hands on the floor about a hand's width from a wall and kick up so the heels rest on the wall. Hold the handstand with straight arms and a tight body, then step down one leg at a time.",
+  "cues": [
+   "Push the floor away and keep the arms locked.",
+   "Squeeze the legs together and the ribs in.",
+   "Spread the fingers to help balance."
+  ],
+  "confidence": "high",
+  "notes": "Back-to-wall handstand hold, kicked up. Skill 2 because it needs practice and shoulder strength."
+ },
+ "handstand-kick-up": {
+  "kind": "skill",
+  "patterns": [
+   "hang_support"
+  ],
+  "targets": {
+   "primary": [
+    "shoulders",
+    "core"
+   ],
+   "secondary": [
+    "triceps",
+    "wrists"
+   ]
+  },
+  "fits": [
+   "warm_up"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    3,
+    6
+   ]
+  },
+  "rep_s": 4,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "wall",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "pike-push-up"
+  ],
+  "related": [
+   "handstand-hold"
+  ],
+  "intensity": 2,
+  "impact": "low",
+  "skill": 2,
+  "description": "Stand facing a wall a step back, reach the hands down to the floor near the wall and swing one leg up while the other pushes off. Let the heels touch the wall in a handstand for a moment, then step down.",
+  "cues": [
+   "Keep the arms straight as you kick.",
+   "Kick with control; do not slam into the wall.",
+   "Look at the floor between the hands."
+  ],
+  "confidence": "medium",
+  "notes": "Gym name only; read as kicking up to a wall handstand, the entry for the handstand hold."
+ },
+ "handstand-push-up": {
+  "kind": "skill",
+  "patterns": [
+   "push_vertical"
+  ],
+  "targets": {
+   "primary": [
+    "shoulders",
+    "triceps"
+   ],
+   "secondary": [
+    "core",
+    "upper_back"
+   ]
+  },
+  "fits": [
+   "strength_sets",
+   "conditioning"
+  ],
+  "position": "inverted",
+  "end_position": "inverted",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    3,
+    10
+   ]
+  },
+  "rep_s": 2.5,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "wall",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "pike-push-up",
+   "box-handstand-push-up",
+   "dumbbell-z-press"
+  ],
+  "related": [
+   "strict-handstand-push-up",
+   "wall-facing-handstand-push-up"
+  ],
+  "intensity": 3,
+  "impact": "low",
+  "skill": 3,
+  "description": "Kick up into a handstand with the back to a wall, hands just wider than the shoulders. Bend the arms to lower the head to the floor, then press back up to straight arms; the kipping version uses a leg drive to help.",
+  "cues": [
+   "Make a triangle with the head and hands at the bottom.",
+   "Keep the elbows from flaring wide.",
+   "Lower under control; do not drop onto the head."
+  ],
+  "confidence": "high",
+  "notes": "The gym folded kipping and strict-or-kipping handstand push ups into this record; strict-handstand-push-up is its own record."
+ },
+ "handstand-shoulder-tap": {
+  "kind": "skill",
+  "patterns": [
+   "hang_support",
+   "core_brace"
+  ],
+  "targets": {
+   "primary": [
+    "shoulders",
+    "core"
+   ],
+   "secondary": [
+    "triceps",
+    "wrists"
+   ]
+  },
+  "fits": [
+   "strength_sets"
+  ],
+  "position": "inverted",
+  "end_position": "inverted",
+  "side_mode": "alternating",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    4,
+    10
+   ]
+  },
+  "rep_s": 1.5,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "wall",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "shoulder-tap-feet-on-box",
+   "plank-shoulder-tap"
+  ],
+  "related": [
+   "wall-facing-shoulder-tap"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 3,
+  "description": "Hold a handstand against a wall. Shift the weight onto one hand, lift the other hand to tap the opposite shoulder, put it back down, then tap with the other hand.",
+  "cues": [
+   "Shift the weight slowly before each tap.",
+   "Keep the body tight and the hips still.",
+   "Keep the standing arm locked."
+  ],
+  "confidence": "medium",
+  "notes": "Gym name only; could be done back to the wall or facing it. wall-facing-shoulder-tap is the facing version."
+ },
+ "strict-handstand-push-up": {
+  "kind": "strength",
+  "patterns": [
+   "push_vertical"
+  ],
+  "targets": {
+   "primary": [
+    "shoulders",
+    "triceps"
+   ],
+   "secondary": [
+    "core",
+    "upper_back"
+   ]
+  },
+  "fits": [
+   "strength_sets",
+   "conditioning"
+  ],
+  "position": "inverted",
+  "end_position": "inverted",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    2,
+    8
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "wall",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "pike-push-up",
+   "box-handstand-push-up",
+   "dumbbell-z-press"
+  ],
+  "related": [
+   "deficit-strict-handstand-push-up",
+   "wall-facing-handstand-push-up"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 3,
+  "description": "Kick up into a handstand with the back to a wall and the hands just wider than the shoulders. Lower the head to the floor with control, then press back up to straight arms without any swing of the legs.",
+  "cues": [
+   "Keep the legs still and together.",
+   "Make a triangle with the head and hands at the bottom.",
+   "Brace the core so the back does not arch."
+  ],
+  "confidence": "high",
+  "notes": "Merged from: Handstand Push Up Negative."
+ },
+ "wall-facing-handstand-hold": {
+  "kind": "skill",
+  "patterns": [
+   "hang_support"
+  ],
+  "targets": {
+   "primary": [
+    "shoulders",
+    "core"
+   ],
+   "secondary": [
+    "triceps",
+    "upper_back"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "strength_sets"
+  ],
+  "position": "inverted",
+  "end_position": "inverted",
+  "side_mode": "both",
+  "dose_modes": [
+   "hold"
+  ],
+  "default_mode": "hold",
+  "typical": {
+   "hold_s": [
+    20,
+    45
+   ]
+  },
+  "rep_s": null,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "wall",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "pike-push-up",
+   "handstand-hold"
+  ],
+  "related": [],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Start face down with the feet against a wall, then walk the feet up the wall and the hands in until the chest is close to the wall. Hold the straight-arm handstand, then walk the hands out and the feet down.",
+  "cues": [
+   "Push tall through the shoulders.",
+   "Point the toes and squeeze the glutes.",
+   "Pull the ribs in so the back stays flat."
+  ],
+  "confidence": "high",
+  "notes": "Merged from: Wall Walk Hold."
+ },
+ "wall-facing-handstand-push-up": {
+  "kind": "strength",
+  "patterns": [
+   "push_vertical"
+  ],
+  "targets": {
+   "primary": [
+    "shoulders",
+    "triceps"
+   ],
+   "secondary": [
+    "core",
+    "upper_back"
+   ]
+  },
+  "fits": [
+   "strength_sets",
+   "conditioning"
+  ],
+  "position": "inverted",
+  "end_position": "inverted",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    2,
+    8
+   ]
+  },
+  "rep_s": 3.5,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "wall",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "pike-push-up",
+   "box-handstand-push-up",
+   "dumbbell-z-press"
+  ],
+  "related": [
+   "strict-handstand-push-up"
+  ],
+  "intensity": 3,
+  "impact": "none",
+  "skill": 3,
+  "description": "Walk up into a handstand with the chest facing the wall and the hands close to it. Lower the head to the floor with control, keeping the body straight, then press back up to straight arms.",
+  "cues": [
+   "Keep the body straight; do not pike at the hips.",
+   "Lower the nose and forehead toward the floor slowly.",
+   "Push the floor away hard at the top."
+  ],
+  "confidence": "high",
+  "notes": "The gym's common loads for this item are probably from a paired lift in the same workout part. Merged from: Wall Facing Strict Handstand Push Up."
+ },
+ "wall-facing-shoulder-tap": {
+  "kind": "skill",
+  "patterns": [
+   "hang_support",
+   "core_brace"
+  ],
+  "targets": {
+   "primary": [
+    "shoulders",
+    "core"
+   ],
+   "secondary": [
+    "triceps",
+    "wrists"
+   ]
+  },
+  "fits": [
+   "strength_sets"
+  ],
+  "position": "inverted",
+  "end_position": "prone",
+  "side_mode": "alternating",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    4,
+    10
+   ]
+  },
+  "rep_s": 1.5,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "wall",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "shoulder-tap-feet-on-box",
+   "plank-shoulder-tap"
+  ],
+  "related": [
+   "wall-walk-shoulder-tap"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 3,
+  "description": "Walk up into a handstand with the chest facing the wall. Shift the weight onto one hand, lift the other to tap the opposite shoulder, put it back, then tap with the other hand. Walk down when the set is done.",
+  "cues": [
+   "Shift the weight before you lift a hand.",
+   "Keep the hips and legs still.",
+   "Start farther from the wall if balance is hard."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "wall-walk": {
+  "kind": "skill",
+  "patterns": [
+   "push_vertical",
+   "hang_support"
+  ],
+  "targets": {
+   "primary": [
+    "shoulders",
+    "core"
+   ],
+   "secondary": [
+    "triceps",
+    "chest",
+    "upper_back"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "strength_sets",
+   "conditioning"
+  ],
+  "position": "prone",
+  "end_position": "prone",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    3,
+    6
+   ]
+  },
+  "rep_s": 8,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "wall",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "inchworm",
+   "pike-push-up"
+  ],
+  "related": [
+   "wall-facing-handstand-hold",
+   "wall-walk-shoulder-tap",
+   "handstand-walk"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Lie face down with the feet against a wall and the hands by the chest. Press up and walk the feet up the wall while the hands walk toward it until the chest is close to the wall, then walk the hands out and the feet down back to lying.",
+  "cues": [
+   "Keep the core tight so the back does not sag.",
+   "Take small hand steps near the wall.",
+   "Walk down with control; do not drop."
+  ],
+  "confidence": "high",
+  "notes": "Gym common loads probably belong to a paired lift. Skill 2: a person must practise before doing many. Merged from: Wall Walk Negative."
+ },
+ "wall-walk-kick-up-partial": {
+  "kind": "skill",
+  "patterns": [
+   "push_vertical",
+   "hang_support"
+  ],
+  "targets": {
+   "primary": [
+    "shoulders",
+    "core"
+   ],
+   "secondary": [
+    "triceps"
+   ]
+  },
+  "fits": [
+   "warm_up"
+  ],
+  "position": "prone",
+  "end_position": "prone",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    3,
+    5
+   ]
+  },
+  "rep_s": 5,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "wall",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "inchworm",
+   "pike-push-up"
+  ],
+  "related": [
+   "wall-walk",
+   "handstand-kick-up"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Lie face down with the feet against a wall. Walk the feet part of the way up the wall and the hands part of the way in, only as far as you can control, then walk back down. Some coaches pair it with a few practice kick ups.",
+  "cues": [
+   "Go only as high as you can control.",
+   "Keep the arms straight and the core tight.",
+   "Add a little height each rep."
+  ],
+  "confidence": "medium",
+  "notes": "Gym name only; a scaled warm-up version of the wall walk."
+ },
+ "wall-walk-shoulder-tap": {
+  "kind": "skill",
+  "patterns": [
+   "push_vertical",
+   "hang_support"
+  ],
+  "targets": {
+   "primary": [
+    "shoulders",
+    "core"
+   ],
+   "secondary": [
+    "triceps",
+    "upper_back"
+   ]
+  },
+  "fits": [
+   "strength_sets"
+  ],
+  "position": "prone",
+  "end_position": "prone",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    3,
+    5
+   ]
+  },
+  "rep_s": 12,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "wall",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "inchworm",
+   "plank-shoulder-tap"
+  ],
+  "related": [],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 3,
+  "description": "Do a wall walk up to the chest-to-wall handstand. At the top, tap each shoulder with the opposite hand, two times each side, then walk back down to lying.",
+  "cues": [
+   "Shift the weight before you lift a hand.",
+   "Keep the hips still during the taps.",
+   "Walk down with control."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "single-leg-wall-sit": {
+  "kind": "strength",
+  "patterns": [
+   "lunge"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "calves",
+    "core"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "hold"
+  ],
+  "default_mode": "hold",
+  "typical": {
+   "hold_s": [
+    15,
+    30
+   ]
+  },
+  "rep_s": null,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "wall",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "squat-hold"
+  ],
+  "related": [
+   "wall-sit"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Sit back against a wall with the knees bent to about a right angle, as in a wall sit. Lift one foot off the floor and hold the position on the other leg, then switch legs.",
+  "cues": [
+   "Keep the back flat on the wall.",
+   "Keep the standing knee over the ankle.",
+   "Move the feet less far out if the knee hurts."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "single-leg-bent-knee-calf-raise-wall-assisted": {
+  "kind": "strength",
+  "patterns": [
+   "isolation_lower"
+  ],
+  "targets": {
+   "primary": [
+    "calves"
+   ],
+   "secondary": [
+    "ankles",
+    "feet"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    10,
+    20
+   ]
+  },
+  "rep_s": 1.5,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "wall",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "single-leg-bent-knee-calf-raise",
+   "single-leg-calf-raise"
+  ],
+  "related": [
+   "bent-knee-calf-raises-wall-assisted",
+   "single-leg-bent-knee-calf-raise"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Lean into a wall with straight arms and the hands at shoulder height, standing on one leg with the knee bent. Rise onto the ball of the foot as high as you can, then lower the heel, keeping the same knee bend.",
+  "cues": [
+   "Keep the knee bent the same amount all set.",
+   "Rise as high as you can.",
+   "Lower the heel with control."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "wall-tibialis-raises-single-leg-1-ft-from-wall": {
+  "kind": "strength",
+  "patterns": [
+   "isolation_lower"
+  ],
+  "targets": {
+   "primary": [
+    "shins"
+   ],
+   "secondary": [
+    "ankles",
+    "feet"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    10,
+    20
+   ]
+  },
+  "rep_s": 1.5,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "wall",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "forward-fold-tibialis-raises"
+  ],
+  "related": [
+   "wall-tibialis-raise"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Lean your back against a wall with the feet about 30 cm in front of it. With the weight on one foot and that heel planted, pull the toes and the front of the foot up toward the shin, then lower them with control.",
+  "cues": [
+   "Keep the working heel pressed into the floor.",
+   "Lift the toes as high as they go.",
+   "Step the feet farther from the wall to make it harder."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "bent-knee-calf-raises-wall-assisted": {
+  "kind": "strength",
+  "patterns": [
+   "isolation_lower"
+  ],
+  "targets": {
+   "primary": [
+    "calves"
+   ],
+   "secondary": [
+    "ankles"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    15,
+    25
+   ]
+  },
+  "rep_s": 1.5,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "wall",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "bent-knee-calf-raises-unassisted",
+   "calf-raise"
+  ],
+  "related": [
+   "bent-knee-calf-raises-unassisted",
+   "bent-knee-calf-raises"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Stand with the feet well back from a wall and lean into it with straight arms, hands at shoulder height. With the knees bent, rise onto the balls of both feet, then lower the heels, keeping the same knee bend.",
+  "cues": [
+   "Keep the knee bend the same all set.",
+   "Rise as high as you can.",
+   "Let the wall take some of your weight."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "wall-sit": {
+  "kind": "strength",
+  "patterns": [
+   "squat"
+  ],
+  "targets": {
+   "primary": [
+    "quads"
+   ],
+   "secondary": [
+    "glutes",
+    "calves"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "strength_sets",
+   "conditioning"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "hold"
+  ],
+  "default_mode": "hold",
+  "typical": {
+   "hold_s": [
+    30,
+    60
+   ]
+  },
+  "rep_s": null,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "wall",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "squat-hold",
+   "squat"
+  ],
+  "related": [
+   "weighted-wall-sit",
+   "medicine-ball-hugging-wall-sit"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Stand with your back against a wall and walk the feet out about half a metre. Slide down until the thighs are about level with the floor and the knees are over the ankles, then hold.",
+  "cues": [
+   "Press the whole back into the wall.",
+   "Keep the knees over the ankles.",
+   "Breathe steadily through the hold."
+  ],
+  "confidence": "high",
+  "notes": "The gym once measured it by distance; that is not a real dose for a held sit."
+ },
+ "wall-sit-calf-raises": {
+  "kind": "strength",
+  "patterns": [
+   "isolation_lower",
+   "squat"
+  ],
+  "targets": {
+   "primary": [
+    "calves",
+    "quads"
+   ],
+   "secondary": [
+    "ankles"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    10,
+    20
+   ]
+  },
+  "rep_s": 2.8,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "wall",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "calf-raise"
+  ],
+  "related": [
+   "wall-sit"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Slide down a wall until the knees are bent to about a right angle, feet flat and hip-width apart. Keeping the sit, lift both heels as high as you can, then lower them back down slowly.",
+  "cues": [
+   "Keep the back flat on the wall.",
+   "Hold the knee bend steady while the heels move.",
+   "Lower the heels slowly."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "wall-sit-tibialis-raise": {
+  "kind": "strength",
+  "patterns": [
+   "isolation_lower",
+   "squat"
+  ],
+  "targets": {
+   "primary": [
+    "shins",
+    "quads"
+   ],
+   "secondary": [
+    "ankles"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    15,
+    25
+   ]
+  },
+  "rep_s": 1.8,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "wall",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "forward-fold-tibialis-raises"
+  ],
+  "related": [
+   "wall-sit",
+   "wall-tibialis-raise"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Slide down a wall until the thighs are about level and the knees are over the ankles. Holding that seat, pull the front of both feet up toward the shins with the heels on the floor, then lower the toes slowly.",
+  "cues": [
+   "Keep the heels heavy on the floor.",
+   "Lift the toes as high as they will go.",
+   "Stay low in the sit for the whole set."
+  ],
+  "confidence": "high",
+  "notes": ""
+ }
+}

@@ -1,0 +1,36 @@
+{
+  "id": "wide-stance-alternating-ankle-rolls",
+  "name": "Wide Stance Alternating Ankle Rolls",
+  "kind": "mobility",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+    "ankles",
+    "feet",
+    "shins"
+  ],
+  "unilateral": false,
+  "description": "Stand with the feet very wide and fold forward until the hands rest on the mat. Slowly roll one foot onto its outside edge, return it to flat, then roll the other foot out. Keep switching sides.",
+  "cues": [
+    "Roll only as far as is comfortable.",
+    "Keep the hands on the mat for balance.",
+    "Feel the stretch along the outer shin."
+  ],
+  "mode": "reps",
+  "rep_s": 8,
+  "equipment": [],
+  "videos": [
+    "5cfd28f11a314ca68aae7222afea8a97"
+  ],
+  "animation": {
+    "status": "approximate",
+    "motion": "own",
+    "limits": "The foot is one line and cannot tilt onto its outer edge; the roll is suggested by the ankle and knee dropping outward and the toe turning in. The back is drawn straight."
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "low",
+  "notes": "Filmed from the side, close on the near foot; the far foot is hard to see. About 4 s per side, 8 s for both. The figure shows little here, so a written cue matters more than the animation."
+}

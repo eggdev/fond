@@ -1,0 +1,788 @@
+{
+  "video_id": "Ez_VWhR2Hkw",
+  "title": "20 Min Arm & Upper Body Workout For Definition & Strength | NO Equipment + 14 Day Challenge",
+  "url": "https://www.youtube.com/watch?v=Ez_VWhR2Hkw",
+  "duration_s": 1312,
+  "workout_start_s": 93,
+  "workout_end_s": 1228,
+  "style": "fusion",
+  "focus": [
+    "arms",
+    "shoulders",
+    "core",
+    "upper_back"
+  ],
+  "equipment": [],
+  "notes": "Challenge format: the instructor asks you to note how many reps you manage on each exercise and beat it next time, so most rep counts are not stated. Short Child's Pose and stretch breaks sit between the hard exercises.",
+  "segments": [
+    {
+      "n": 1,
+      "start_s": 93,
+      "end_s": 121,
+      "phase": "warmup",
+      "name": "Child's Pose",
+      "exercise_id": "childs-pose",
+      "kind": "rest",
+      "mode": "hold",
+      "position": "kneeling",
+      "side": "both",
+      "reps": null,
+      "variation": "rocking the shoulders",
+      "targets": [
+        "shoulders",
+        "spine"
+      ],
+      "description": "From kneeling, inhale and raise the arms overhead, then exhale and fold forward with the palms on the mat. Gently rock the shoulders back and forth.",
+      "cues": [
+        "Breathe consciously"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 2,
+      "start_s": 121,
+      "end_s": 149,
+      "phase": "warmup",
+      "name": "Child's Pose",
+      "exercise_id": "childs-pose",
+      "kind": "stretch",
+      "mode": "hold",
+      "position": "kneeling",
+      "side": "both",
+      "reps": null,
+      "variation": "hands clasped behind the back and pulled forward",
+      "targets": [
+        "shoulders",
+        "chest"
+      ],
+      "description": "In Child's Pose, clasp the hands behind the back and pull the straight arms up and over toward the front of the mat. Rock gently from side to side, letting one shoulder drop toward the mat and then the other.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 3,
+      "start_s": 149,
+      "end_s": 162,
+      "phase": "warmup",
+      "name": "Child's Pose",
+      "exercise_id": "childs-pose",
+      "kind": "rest",
+      "mode": "hold",
+      "position": "kneeling",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "spine",
+        "shoulders"
+      ],
+      "description": "Sit the hips back toward the heels with the palms on the mat in front and the forehead down. Take a few conscious breaths.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 4,
+      "start_s": 162,
+      "end_s": 194,
+      "phase": "warmup",
+      "name": "Upward-Facing Dog",
+      "exercise_id": "upward-facing-dog",
+      "kind": "yoga_pose",
+      "mode": "hold",
+      "position": "prone",
+      "side": "both",
+      "reps": null,
+      "variation": "rocking forward and back on the toes",
+      "targets": [
+        "spine",
+        "chest",
+        "arms"
+      ],
+      "description": "Move forward into Upward-Facing Dog with straight arms. Tuck the toes and lift the legs a few centimetres off the mat, then gently rock forward and back with only the hands and toes touching.",
+      "cues": [
+        "Keep the arms locked",
+        "Breathe gently"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 5,
+      "start_s": 194,
+      "end_s": 216,
+      "phase": "warmup",
+      "name": "Downward-Facing Dog",
+      "exercise_id": "downward-facing-dog",
+      "kind": "yoga_pose",
+      "mode": "hold",
+      "position": "downward_dog",
+      "side": "both",
+      "reps": null,
+      "variation": "optional pedaling of the feet or small pulses",
+      "targets": [
+        "hamstrings",
+        "shoulders",
+        "calves"
+      ],
+      "description": "Press back into an inverted V shape with the hips high. Pedal the feet or pulse the chest toward the mat if you like, or stay still.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 6,
+      "start_s": 216,
+      "end_s": 258,
+      "phase": "main",
+      "name": "Pike Push-Up",
+      "exercise_id": "pike-push-up",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "downward_dog",
+      "side": "both",
+      "reps": 7,
+      "variation": "on the tips of the toes",
+      "targets": [
+        "shoulders",
+        "arms"
+      ],
+      "description": "From Downward-Facing Dog, rise onto the tips of the toes. Bend the elbows to lower the head toward the mat, then press back up.",
+      "cues": [
+        "Inhale down, exhale up",
+        "Stop when you need to and note how far you got"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 7,
+      "start_s": 258,
+      "end_s": 281,
+      "phase": "main",
+      "name": "Bear Plank",
+      "exercise_id": "bear-plank",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "all_fours",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "core",
+        "shoulders",
+        "arms"
+      ],
+      "description": "On hands and toes with the knees bent under the hips, hover the knees just off the mat and hold.",
+      "cues": [
+        "Do not let the knees touch",
+        "Engage the core, shoulders and triceps"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 8,
+      "start_s": 281,
+      "end_s": 315,
+      "phase": "main",
+      "name": "Bear Plank Jack",
+      "exercise_id": "bear-plank-jack",
+      "kind": "cardio",
+      "mode": "reps",
+      "position": "all_fours",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "core",
+        "shoulders",
+        "full_body"
+      ],
+      "description": "From the hovering bear position, jump the feet out wide and then back in, keeping the knees off the mat.",
+      "cues": [
+        "Land as lightly as possible on the toes",
+        "Exhale as you jump"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "n": 9,
+      "start_s": 315,
+      "end_s": 364,
+      "phase": "main",
+      "name": "Plank Up-Down",
+      "exercise_id": "plank-up-down",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "plank",
+      "side": "alternating",
+      "reps": null,
+      "targets": [
+        "arms",
+        "shoulders",
+        "core"
+      ],
+      "description": "From high plank, lower one forearm and then the other to the mat. Press back up one hand at a time to high plank. Change the leading arm each time.",
+      "cues": [
+        "Breathe out as you lower, breathe in as you lift"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 10,
+      "start_s": 364,
+      "end_s": 373,
+      "phase": "main",
+      "name": "Child's Pose",
+      "exercise_id": "childs-pose",
+      "kind": "rest",
+      "mode": "hold",
+      "position": "kneeling",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "spine",
+        "shoulders"
+      ],
+      "description": "Drop the knees and sit the hips back toward the heels with the arms forward. Take a breath.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 11,
+      "start_s": 373,
+      "end_s": 399,
+      "phase": "main",
+      "name": "Shoulder Rolls",
+      "exercise_id": "shoulder-rolls",
+      "kind": "mobility",
+      "mode": "reps",
+      "position": "kneeling",
+      "side": "both",
+      "reps": null,
+      "variation": "hands clasped behind the back",
+      "targets": [
+        "shoulders"
+      ],
+      "description": "Sit up on the heels and clasp the fingers behind the back. Roll the shoulders backward a few times, then forward.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 12,
+      "start_s": 399,
+      "end_s": 455,
+      "phase": "main",
+      "name": "Downward Dog Hop Forward with Arm Reach",
+      "exercise_id": "downward-dog-hop-forward-with-arm-reach",
+      "kind": "cardio",
+      "mode": "reps",
+      "position": "downward_dog",
+      "side": "both",
+      "reps": 5,
+      "targets": [
+        "full_body",
+        "shoulders",
+        "core"
+      ],
+      "description": "From Downward-Facing Dog, hop the feet to the front of the mat and reach both arms forward. Plant the hands, jump back to plank and press back to Downward-Facing Dog.",
+      "cues": [
+        "Land lightly on the toes",
+        "Hold as much weight in the arms as you can"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 13,
+      "start_s": 455,
+      "end_s": 475,
+      "phase": "main",
+      "name": "Downward-Facing Dog",
+      "exercise_id": "downward-facing-dog",
+      "kind": "rest",
+      "mode": "hold",
+      "position": "downward_dog",
+      "side": "both",
+      "reps": null,
+      "variation": "pedaling the feet",
+      "targets": [
+        "hamstrings",
+        "calves",
+        "shoulders"
+      ],
+      "description": "Rest in Downward-Facing Dog and pedal the feet by bending one knee and then the other.",
+      "cues": [
+        "Reconnect to the breath"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 14,
+      "start_s": 475,
+      "end_s": 570,
+      "phase": "main",
+      "name": "Dolphin Dive to Upward Dog",
+      "exercise_id": "dolphin-dive-to-upward-dog",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "downward_dog",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "shoulders",
+        "arms",
+        "chest",
+        "core"
+      ],
+      "description": "From Downward-Facing Dog, shift the weight forward and lower onto the forearms. Press back up onto the palms and sweep the body forward into Upward-Facing Dog, then push back to Downward-Facing Dog.",
+      "cues": [
+        "Do not let the chest touch the mat",
+        "Only hands and feet touch the mat",
+        "Move slowly and watch your form"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 15,
+      "start_s": 570,
+      "end_s": 596,
+      "phase": "main",
+      "name": "Child's Pose",
+      "exercise_id": "childs-pose",
+      "kind": "stretch",
+      "mode": "hold",
+      "position": "kneeling",
+      "side": "both",
+      "reps": null,
+      "variation": "hands clasped behind the back",
+      "targets": [
+        "shoulders",
+        "spine"
+      ],
+      "description": "Sit the hips back toward the heels, clasp the fingers behind the back and rock the shoulders gently.",
+      "cues": [
+        "Breathe a little deeper each time"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 16,
+      "start_s": 604,
+      "end_s": 673,
+      "phase": "main",
+      "name": "Jump Forward, Roll Back and Stand Up",
+      "exercise_id": "jump-forward-roll-back-and-stand-up",
+      "kind": "cardio",
+      "mode": "reps",
+      "position": "downward_dog",
+      "side": "both",
+      "reps": 5,
+      "targets": [
+        "full_body",
+        "core",
+        "quads"
+      ],
+      "description": "From Downward-Facing Dog, jump the feet to the front of the mat and sit back into a backward roll. Roll forward and try to stand up, then plant the hands, jump back to plank and return to Downward-Facing Dog.",
+      "cues": [
+        "Keep the weight on the arms as you jump",
+        "Use the hands to get up if you need to"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 17,
+      "start_s": 673,
+      "end_s": 681,
+      "phase": "main",
+      "name": "Downward-Facing Dog",
+      "exercise_id": "downward-facing-dog",
+      "kind": "rest",
+      "mode": "hold",
+      "position": "downward_dog",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "hamstrings",
+        "shoulders",
+        "calves"
+      ],
+      "description": "Hold an inverted V shape with the hips high and take a quick breath.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 18,
+      "start_s": 681,
+      "end_s": 709,
+      "phase": "main",
+      "name": "Toe Squat",
+      "exercise_id": "hero-pose",
+      "kind": "stretch",
+      "mode": "hold",
+      "position": "kneeling",
+      "side": "both",
+      "reps": null,
+      "variation": "hands at the heart, then arms forward; toes tucked under",
+      "targets": [
+        "ankles",
+        "core"
+      ],
+      "description": "Walk the hands back and kneel with the toes tucked under, sitting back on the heels. Bring the hands to the heart, then extend the arms forward.",
+      "cues": [
+        "Engage the core",
+        "Breathe consciously"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 19,
+      "start_s": 709,
+      "end_s": 764,
+      "phase": "main",
+      "name": "Donkey Kick Hop",
+      "exercise_id": "donkey-kick-hop",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "other",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "shoulders",
+        "arms",
+        "core"
+      ],
+      "description": "Crouch with the hands flat on the mat. Jump the hips and feet up so the weight is on the arms, hold as long and as high as you can, then land lightly on the toes.",
+      "cues": [
+        "Do not flip over",
+        "Land as lightly as possible",
+        "Find a rhythm with the breath"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "n": 20,
+      "start_s": 768,
+      "end_s": 803,
+      "phase": "main",
+      "name": "Cow Face Arms",
+      "exercise_id": "cow-face-arms",
+      "kind": "stretch",
+      "mode": "hold",
+      "position": "kneeling",
+      "side": "left",
+      "reps": null,
+      "targets": [
+        "shoulders",
+        "arms"
+      ],
+      "description": "Kneeling, reach the left hand behind and up the back. Lift the right arm overhead, bend it and reach down toward the left fingers, holding them if you can.",
+      "cues": [
+        "Use a belt or your clothing if the hands do not meet"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 21,
+      "start_s": 803,
+      "end_s": 844,
+      "phase": "main",
+      "name": "Cow Face Arms",
+      "exercise_id": "cow-face-arms",
+      "kind": "stretch",
+      "mode": "hold",
+      "position": "kneeling",
+      "side": "right",
+      "reps": null,
+      "targets": [
+        "shoulders",
+        "arms"
+      ],
+      "description": "Kneeling, reach the right hand behind and up the middle of the back. Lift the left arm overhead, bend it and reach down toward the right fingers.",
+      "cues": [
+        "Pull gently",
+        "Let go if it hurts"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 22,
+      "start_s": 848,
+      "end_s": 856,
+      "phase": "main",
+      "name": "Overhead Triceps Stretch",
+      "exercise_id": "overhead-triceps-stretch",
+      "kind": "stretch",
+      "mode": "hold",
+      "position": "kneeling",
+      "side": "side_a",
+      "reps": null,
+      "targets": [
+        "arms",
+        "shoulders"
+      ],
+      "description": "Raise one arm, bend the elbow so the hand drops behind the head, and use the other hand to ease the elbow back. Rock gently into the stretch.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 23,
+      "start_s": 856,
+      "end_s": 866,
+      "phase": "main",
+      "name": "Overhead Triceps Stretch",
+      "exercise_id": "overhead-triceps-stretch",
+      "kind": "stretch",
+      "mode": "hold",
+      "position": "kneeling",
+      "side": "side_b",
+      "reps": null,
+      "targets": [
+        "arms",
+        "shoulders"
+      ],
+      "description": "Raise one arm, bend the elbow so the hand drops behind the head, and use the other hand to ease the elbow back. Rock gently into the stretch.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 24,
+      "start_s": 866,
+      "end_s": 904,
+      "phase": "main",
+      "name": "Plank Lean",
+      "exercise_id": "plank-rock",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "plank",
+      "side": "both",
+      "reps": null,
+      "variation": "on the tips of the toes; held forward on the tips of the toes (planche lean)",
+      "targets": [
+        "shoulders",
+        "wrists",
+        "core"
+      ],
+      "description": "From high plank, rise onto the tips of the toes and shift the body forward so the shoulders move past the wrists. Hold.",
+      "cues": [
+        "Hold a normal plank if the wrists hurt",
+        "Squeeze the glutes and hamstrings tight"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 25,
+      "start_s": 904,
+      "end_s": 950,
+      "phase": "main",
+      "name": "Dolphin to Forearm Plank",
+      "exercise_id": "dolphin-plank",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "plank",
+      "side": "both",
+      "reps": 10,
+      "targets": [
+        "shoulders",
+        "arms",
+        "core",
+        "upper_back"
+      ],
+      "description": "From Downward-Facing Dog, lower onto the forearms. Exhale and shift forward into a forearm plank, then inhale and push the hips back up.",
+      "cues": [
+        "Exhale forward, inhale back",
+        "Keep the body hovering"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 26,
+      "start_s": 950,
+      "end_s": 964,
+      "phase": "main",
+      "name": "Forearm Plank",
+      "exercise_id": "forearm-plank",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "plank",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "core",
+        "shoulders"
+      ],
+      "description": "Hold a straight-body plank on the forearms and toes.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 27,
+      "start_s": 964,
+      "end_s": 1011,
+      "phase": "main",
+      "name": "Upward Dog to Low Plank",
+      "exercise_id": "upward-dog-push-up",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "plank",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "arms",
+        "chest",
+        "spine"
+      ],
+      "description": "Lie down with the hands beside the body, tuck the toes and press up into Upward-Facing Dog. Exhale and lower into a flat low plank, then inhale back up to Upward-Facing Dog.",
+      "cues": [
+        "Engage the triceps",
+        "Take a deep stretch in each Upward Dog"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "n": 28,
+      "start_s": 1011,
+      "end_s": 1035,
+      "phase": "main",
+      "name": "Child's Pose",
+      "exercise_id": "childs-pose",
+      "kind": "stretch",
+      "mode": "hold",
+      "position": "kneeling",
+      "side": "both",
+      "reps": null,
+      "variation": "hands clasped behind the back, pulling on each wrist",
+      "targets": [
+        "shoulders",
+        "spine"
+      ],
+      "description": "Sit back into Child's Pose. Reach the arms back and clasp the hands, then hold one wrist and pull it, and switch to pull the other.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 29,
+      "start_s": 1035,
+      "end_s": 1067,
+      "phase": "main",
+      "name": "Bridge Pose",
+      "exercise_id": "glute-bridge",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "supine",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "glutes",
+        "hamstrings",
+        "lower_back"
+      ],
+      "description": "Lie on the back with the knees bent, feet flat and arms flat by the sides. Lift the hips off the mat and hold.",
+      "cues": [
+        "Engage the glutes and hamstrings"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 30,
+      "start_s": 1067,
+      "end_s": 1106,
+      "phase": "main",
+      "name": "Wheel Pose",
+      "exercise_id": "wheel-pose",
+      "kind": "yoga_pose",
+      "mode": "hold",
+      "position": "supine",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "spine",
+        "shoulders",
+        "chest",
+        "arms"
+      ],
+      "description": "From the bridge, place the hands beside the head with the fingers toward the shoulders. Press through the hands and feet to lift the whole body into a backbend and hold.",
+      "cues": [
+        "Drop out at any point if needed"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 31,
+      "start_s": 1106,
+      "end_s": 1137,
+      "phase": "cooldown",
+      "name": "Knees-to-Chest Pose",
+      "exercise_id": "knees-to-chest-pose",
+      "kind": "stretch",
+      "mode": "hold",
+      "position": "supine",
+      "side": "both",
+      "reps": null,
+      "variation": "curled into a ball, optional rocking",
+      "targets": [
+        "lower_back",
+        "spine"
+      ],
+      "description": "Lie on the back and hug the knees in tightly, curling into a ball. Rest the head on the mat and rock gently if it feels good.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 32,
+      "start_s": 1137,
+      "end_s": 1177,
+      "phase": "cooldown",
+      "name": "Reclined Bound Angle Pose",
+      "exercise_id": "reclined-bound-angle-pose",
+      "kind": "stretch",
+      "mode": "hold",
+      "position": "supine",
+      "side": "both",
+      "reps": null,
+      "variation": "hands pressing into the hip creases",
+      "targets": [
+        "hips",
+        "inner_thighs",
+        "lower_back"
+      ],
+      "description": "Bring the soles of the feet together with the knees open. Place the hands where the hips meet the legs, lie back and press gently with the hands to create space at the base of the spine.",
+      "cues": [
+        "Press gently with each breath",
+        "Try different points of pressure"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 33,
+      "start_s": 1193,
+      "end_s": 1210,
+      "phase": "cooldown",
+      "name": "Seated Free Movement",
+      "exercise_id": "seated-free-movement",
+      "kind": "mobility",
+      "mode": "hold",
+      "position": "seated",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "full_body"
+      ],
+      "description": "Sit at the center of the mat and move or stretch in whatever way the body asks for.",
+      "cues": [],
+      "confidence": "low"
+    },
+    {
+      "n": 34,
+      "start_s": 1210,
+      "end_s": 1228,
+      "phase": "cooldown",
+      "name": "Seated Breath with Arm Raises",
+      "exercise_id": "seated-overhead-reach",
+      "kind": "breath",
+      "mode": "reps",
+      "position": "seated",
+      "side": "both",
+      "reps": 1,
+      "targets": [
+        "shoulders",
+        "spine"
+      ],
+      "description": "Sitting tall, inhale and stretch both arms up overhead, then exhale and bring the hands down to the heart.",
+      "cues": [],
+      "confidence": "high"
+    }
+  ]
+}

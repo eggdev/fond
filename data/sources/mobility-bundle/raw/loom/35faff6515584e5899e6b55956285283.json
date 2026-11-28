@@ -1,0 +1,25 @@
+{
+ "provider": "loom",
+ "id": "35faff6515584e5899e6b55956285283",
+ "share_url": "https://www.loom.com/share/35faff6515584e5899e6b55956285283",
+ "oembed_url": "https://www.loom.com/v1/oembed?url=https%3A%2F%2Fwww.loom.com%2Fshare%2F35faff6515584e5899e6b55956285283",
+ "fetched_at": "2026-11-16T15:17:52Z",
+ "status": "ok",
+ "http_status": 200,
+ "error": null,
+ "blocks_linking": 4,
+ "oembed": {
+  "type": "video",
+  "version": "1.0",
+  "html": "<iframe src=\"https://www.loom.com/embed/35faff6515584e5899e6b55956285283\" frameborder=\"0\" width=\"3840\" height=\"2880\" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>",
+  "height": 2880,
+  "width": 3840,
+  "provider_name": "Loom",
+  "provider_url": "https://www.loom.com",
+  "thumbnail_height": 2880,
+  "thumbnail_width": 3840,
+  "thumbnail_url": "https://cdn.loom.com/sessions/thumbnails/35faff6515584e5899e6b55956285283-9d44ff79070b359a.gif",
+  "duration": 15.765,
+  "title": "Laying 90_90 Elbow Touches"
+ }
+}

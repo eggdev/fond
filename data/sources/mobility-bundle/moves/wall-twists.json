@@ -1,0 +1,23 @@
+{
+  "id": "wall-twists",
+  "name": "Wall Twists",
+  "kind": "mobility",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": ["spine", "obliques", "upper_back", "shoulders"],
+  "unilateral": false,
+  "description": "Stand a short step in front of a wall with your back to it and the feet apart. Turn the upper body around to one side until both palms can tap the wall behind you, then turn back through the middle and around to the other side.",
+  "cues": ["Let the hips and back heel turn a little with the chest.", "Look over the shoulder toward the wall.", "Stand farther from the wall to make the turn harder."],
+  "mode": "reps",
+  "rep_s": 4.2,
+  "equipment": ["wall"],
+  "videos": ["a5708a2511814c9faf16d448c6a8774d"],
+  "animation": {
+    "status": "done",
+    "motion": "own",
+    "limits": "The wall is not drawn; the hands stop where it would be. The heel pivot of the clip is not shown."
+  },
+  "same_as": {"library_id": null, "mobility_id": null},
+  "confidence": "medium",
+  "notes": "Filmed from the front at an angle. About 4.2 s for one turn to each side, done for 60 s. The figure turns about 120 degrees (chest and hips together); the coach turns a little further. Similar to torso-twists, but slower and with both hands reaching to a wall."
+}

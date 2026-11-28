@@ -1,0 +1,38 @@
+{
+  "id": "deep-squat-hold-with-toe-taps",
+  "name": "Deep Squat Hold with Toe Taps",
+  "kind": "mobility",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+    "inner_thighs",
+    "hamstrings",
+    "hips",
+    "ankles",
+    "knees"
+  ],
+  "unilateral": false,
+  "description": "Sit in a deep squat with both hands on the mat in front. Shift the weight onto one foot and slide the other leg straight out to the side until the heel taps the mat, toes up. Draw it back into the squat and tap out with the other leg.",
+  "cues": [
+    "Stay low on the standing leg.",
+    "Straighten the tapping leg fully.",
+    "Use the hands for balance."
+  ],
+  "mode": "flow",
+  "rep_s": 7.4,
+  "equipment": [],
+  "videos": [
+    "798f3eab4df844c0b3969353d31a1fec"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "own",
+    "limits": ""
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "Filmed from the front. About 3.7 s per side, 7.4 s for both."
+}

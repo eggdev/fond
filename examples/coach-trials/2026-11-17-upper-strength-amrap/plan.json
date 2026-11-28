@@ -1,0 +1,32 @@
+{
+ "title": "Upper body strength and AMRAP, 50 minutes",
+ "request": {"minutes": 50, "focus": ["upper"], "style": "strength sets for upper body, then a 12 minute AMRAP to finish, hard, legs done yesterday",
+             "notes": "Defaults used: impact at most low (legs worked yesterday, so no jumping even though the session is hard), skill at most 2, equipment from the profile, no bike. Loads in effort words: the profile has no weights. Minutes split from the 45 minute row (warm up 7, cool down 5). The AMRAP is exactly 12 minutes; the strength sets fill the rest. Pushes are paired with pulls; no vertical pulling is possible without a pull-up bar."},
+ "blocks": [
+  {"kind": "warm_up", "title": "Warm up: shoulders and push-ups", "rounds": 3,
+   "items": [{"exercise_id": "arm-circles-backward", "mode": "reps", "reps": 15},
+             {"exercise_id": "banded-pass-through", "mode": "reps", "reps": 10},
+             {"exercise_id": "banded-pull-apart", "mode": "reps", "reps": 15},
+             {"exercise_id": "inch-worm-push-up", "mode": "reps", "reps": 5}]},
+  {"kind": "strength_sets", "title": "Floor press and one-arm row", "sets": 4, "rest_s": 90,
+   "items": [{"exercise_id": "dumbbell-floor-press", "mode": "reps", "reps": 8, "load_note": "heavy: a weight you can press 10 times, stop at 8"},
+             {"exercise_id": "single-arm-dumbbell-row", "mode": "reps", "reps": 8, "load_note": "heavy: a weight you can row 10 times; brace the free hand on your knee"}]},
+  {"kind": "strength_sets", "title": "Kneeling press and gorilla row", "sets": 4, "rest_s": 90,
+   "items": [{"exercise_id": "half-kneeling-dumbbell-strict-press", "mode": "reps", "reps": 8, "load_note": "heavy: a weight you can press 10 times with each arm"},
+             {"exercise_id": "kettlebell-gorilla-row", "mode": "reps", "reps": 8, "load_note": "heavy: two kettlebells you can row 10 times each side"}]},
+  {"kind": "strength_sets", "title": "Curl and triceps extension", "sets": 3, "rest_s": 60,
+   "items": [{"exercise_id": "dumbbell-hammer-curl", "mode": "reps", "reps": 10, "load_note": "moderate to heavy: hard by the last rep"},
+             {"exercise_id": "dumbbell-overhead-tricep-extension", "mode": "reps", "reps": 10, "load_note": "moderate to heavy: one dumbbell, hard by the last rep"}]},
+  {"kind": "conditioning", "title": "12 minute AMRAP finisher", "format": "amrap", "duration_s": 720,
+   "items": [{"exercise_id": "hand-release-push-up", "mode": "reps", "reps": 10},
+             {"exercise_id": "banded-pull-apart", "mode": "reps", "reps": 20},
+             {"exercise_id": "burpee-no-jump", "mode": "reps", "reps": 8},
+             {"exercise_id": "mountain-climber", "mode": "reps", "reps": 15}]},
+  {"kind": "cool_down", "title": "Cool down: chest, shoulders, arms",
+   "items": [{"exercise_id": "wall-shoulder-extension", "mode": "reps", "reps": 10},
+             {"exercise_id": "puppy-pose", "mode": "hold", "hold_s": 60},
+             {"exercise_id": "overhead-triceps-stretch", "mode": "hold", "hold_s": 30},
+             {"exercise_id": "upward-facing-dog", "mode": "hold", "hold_s": 20},
+             {"exercise_id": "corpse-pose", "mode": "hold", "hold_s": 60}]}
+ ]
+}

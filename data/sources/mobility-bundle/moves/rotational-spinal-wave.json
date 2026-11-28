@@ -1,0 +1,37 @@
+{
+  "id": "rotational-spinal-wave",
+  "name": "Rotational Spinal Wave",
+  "kind": "mobility",
+  "position": "all_fours",
+  "end_position": "all_fours",
+  "targets": [
+    "spine",
+    "upper_back",
+    "lower_back",
+    "neck"
+  ],
+  "unilateral": false,
+  "description": "Start on hands and knees. Tuck the chin and round the back while the hips press back, then let the hips glide forward past the knees as the chest sinks low ahead of the hands. Lift the chest first to curl back into the rounded shape, letting the trunk turn a little as it moves.",
+  "cues": [
+    "Let the movement start at the head and travel down the spine.",
+    "Keep the hands and knees planted.",
+    "Move smoothly, like a wave, without pausing."
+  ],
+  "mode": "flow",
+  "rep_s": 5.1,
+  "equipment": [],
+  "videos": [
+    "a75d1f8e6d3543ec887417e9052c1469"
+  ],
+  "animation": {
+    "status": "approximate",
+    "motion": "own",
+    "limits": "The torso is one straight bone, so the wave through the spine shows only as the hips rocking back and forward and the chest rising and sinking. The slight twist of the trunk is not drawn."
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "Gym clip filmed at an angle from the front-side. About 5 s per wave, always in the same direction. The twist the name refers to is small in the clip; the wave forward and back is the main movement. Related to cat-cow, but circular and with a forward glide of the hips."
+}

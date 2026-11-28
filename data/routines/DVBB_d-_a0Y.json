@@ -1,0 +1,582 @@
+{
+  "video_id": "DVBB_d-_a0Y",
+  "title": "15 Min Abs & Core Pilates Workout For Results| Day 2: Blissful Body Bootcamp",
+  "url": "https://www.youtube.com/watch?v=DVBB_d-_a0Y",
+  "duration_s": 1024,
+  "workout_start_s": 96,
+  "workout_end_s": 905,
+  "style": "pilates",
+  "focus": [
+    "core",
+    "obliques",
+    "shoulders"
+  ],
+  "equipment": [],
+  "notes": "Mostly supine core work, then a forearm plank series and a downward dog knee-to-elbow series. Day 2 of a 7-day bootcamp series. An app message runs before the workout and from 15:22 to the end.",
+  "segments": [
+    {
+      "n": 1,
+      "start_s": 96,
+      "end_s": 120,
+      "phase": "warmup",
+      "name": "Supine Belly Breathing",
+      "exercise_id": "rib-cage-breathing",
+      "kind": "breath",
+      "mode": "hold",
+      "position": "supine",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "core"
+      ],
+      "description": "Lie on the back with the shoulders relaxed. Inhale into the belly, then exhale, pull the navel to the spine and press the lower back into the mat.",
+      "cues": [
+        "Press the lower back into the mat on the exhale"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 2,
+      "start_s": 120,
+      "end_s": 178,
+      "phase": "main",
+      "name": "Single Toe Tap",
+      "exercise_id": "single-toe-tap",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "alternating",
+      "reps": null,
+      "variation": "opposite arm reaches overhead",
+      "targets": [
+        "core"
+      ],
+      "description": "Lie on the back with the knees bent at 90 degrees over the hips and the arms reaching up. Lower one foot to tap the floor while the opposite arm reaches overhead, then return to center and switch sides.",
+      "cues": [
+        "Keep the lower back pressed into the mat",
+        "Keep the hands down to modify"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 3,
+      "start_s": 178,
+      "end_s": 236,
+      "phase": "main",
+      "name": "Dead Bug",
+      "exercise_id": "dead-bug",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "alternating",
+      "reps": null,
+      "targets": [
+        "core"
+      ],
+      "description": "From the supine tabletop with the arms up, extend one leg out long as the opposite arm reaches overhead. Return to center and switch sides.",
+      "cues": [
+        "Do not let the back arch",
+        "If the back lifts, keep the leg higher"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 4,
+      "start_s": 236,
+      "end_s": 271,
+      "phase": "main",
+      "name": "Double Leg Extension",
+      "exercise_id": "double-leg-stretch",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "core"
+      ],
+      "description": "From the supine tabletop with the arms down, keep the head down or lift the shoulder blades. Press both legs out long, then bring the knees back in.",
+      "cues": [
+        "Pull the navel into the spine",
+        "Use the hands to keep the back grounded",
+        "Do not lower the legs too far"
+      ],
+      "confidence": "high",
+      "variation": "legs only, head down, hands at the sides"
+    },
+    {
+      "n": 5,
+      "start_s": 271,
+      "end_s": 306,
+      "phase": "main",
+      "name": "Double Leg Stretch",
+      "exercise_id": "double-leg-stretch",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "both",
+      "reps": 10,
+      "targets": [
+        "core"
+      ],
+      "description": "With the shoulder blades lifted and the knees in, inhale and extend the legs as the arms reach overhead. Exhale and bring the knees in and the arms forward.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 6,
+      "start_s": 306,
+      "end_s": 354,
+      "phase": "main",
+      "name": "Single Leg Lower and Lift",
+      "exercise_id": "single-leg-lower-and-lift",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "alternating",
+      "reps": null,
+      "targets": [
+        "core"
+      ],
+      "description": "With the shoulder blades lifted, extend one leg out long and low, lift it straight up to the sky, lower it again and bend it back in. Then repeat with the other leg.",
+      "cues": [
+        "Keep the shoulder blades off the mat",
+        "Keep the leg straight as it lifts"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "n": 7,
+      "start_s": 360,
+      "end_s": 380,
+      "phase": "main",
+      "name": "Scissors",
+      "exercise_id": "scissors",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "alternating",
+      "reps": 20,
+      "targets": [
+        "core",
+        "hamstrings"
+      ],
+      "description": "With the head and shoulders lifted, reach both legs out and switch them one at a time, pulling one leg up while the other lowers.",
+      "cues": [
+        "Use the hands on the legs if needed"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "n": 8,
+      "start_s": 382,
+      "end_s": 435,
+      "phase": "main",
+      "name": "Eagle Crunch",
+      "exercise_id": "eagle-crunch",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "right",
+      "reps": 10,
+      "targets": [
+        "core",
+        "obliques"
+      ],
+      "description": "Lie on the back, cross the right knee over the left and wrap the arms in eagle arms with the left elbow under the right. Reach the toes and fingers out to tap the mat, then exhale and crunch to touch the elbows to the knees.",
+      "cues": [
+        "On the last rep, hold and lift as high as you can"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 9,
+      "start_s": 435,
+      "end_s": 476,
+      "phase": "main",
+      "name": "Corkscrew",
+      "exercise_id": "corkscrew",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "right",
+      "reps": 8,
+      "variation": "ankles crossed",
+      "targets": [
+        "obliques",
+        "core"
+      ],
+      "description": "Lie on the back with the legs straight up and the right foot crossed over the left ankle. Lower the legs to the left and draw a big circle around.",
+      "cues": [
+        "Drop the head if it is easier on the neck"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 10,
+      "start_s": 476,
+      "end_s": 517,
+      "phase": "main",
+      "name": "Eagle Crunch",
+      "exercise_id": "eagle-crunch",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "left",
+      "reps": 10,
+      "targets": [
+        "core",
+        "obliques"
+      ],
+      "description": "Lie on the back, cross the left knee over the right and wrap the arms in eagle arms. Tap the toes and fingers toward the mat, then crunch up to touch the elbows to the knees.",
+      "cues": [
+        "On the last rep, hold and try to connect the elbows and knees"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 11,
+      "start_s": 517,
+      "end_s": 548,
+      "phase": "main",
+      "name": "Corkscrew",
+      "exercise_id": "corkscrew",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "left",
+      "reps": 8,
+      "variation": "ankles crossed",
+      "targets": [
+        "obliques",
+        "core"
+      ],
+      "description": "Lie on the back with the legs straight up and the left ankle crossed over the right. Lower the legs to the right and draw a big circle around.",
+      "cues": [
+        "Make the circle big",
+        "Rest the head if needed"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 12,
+      "start_s": 553,
+      "end_s": 587,
+      "phase": "main",
+      "name": "Rolling to Boat",
+      "exercise_id": "rolling-like-a-ball",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "seated",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "core",
+        "spine"
+      ],
+      "description": "Hug the knees, then hold under the knees and rock back and up into boat posture. Hold the balance before you rock again.",
+      "cues": [
+        "Use the strength of the core to stop and hold"
+      ],
+      "confidence": "medium",
+      "variation": "balancing in Boat Pose at the top"
+    },
+    {
+      "n": 13,
+      "start_s": 587,
+      "end_s": 595,
+      "phase": "main",
+      "name": "Boat Pose",
+      "exercise_id": "boat-pose",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "seated",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "core",
+        "hips"
+      ],
+      "description": "Balance on the sit bones with the legs lifted and the arms reaching forward.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 14,
+      "start_s": 595,
+      "end_s": 626,
+      "phase": "main",
+      "name": "Boat to Canoe",
+      "exercise_id": "boat-to-low-boat",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "seated",
+      "side": "both",
+      "reps": 10,
+      "targets": [
+        "core"
+      ],
+      "description": "From boat pose, lean back and extend the legs long into a low canoe shape, then bring the knees back in to boat. For an easier version, tap the toes down instead. Hold at the end.",
+      "cues": [
+        "Use the lower abs"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "n": 15,
+      "start_s": 641,
+      "end_s": 654,
+      "phase": "main",
+      "name": "Forearm Plank",
+      "exercise_id": "forearm-plank",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "plank",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "core",
+        "shoulders"
+      ],
+      "description": "Come onto the elbows and extend both legs back into a forearm plank.",
+      "cues": [
+        "Pull the navel into the spine",
+        "Keep the shoulders right over the elbows"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 16,
+      "start_s": 654,
+      "end_s": 692,
+      "phase": "main",
+      "name": "Forearm Plank Knee Tap",
+      "exercise_id": "forearm-plank-knee-tap",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "plank",
+      "side": "alternating",
+      "reps": null,
+      "targets": [
+        "core",
+        "shoulders"
+      ],
+      "description": "In a forearm plank, tap one knee to the floor and lift it back to plank, then tap the other knee.",
+      "cues": [
+        "Keep breathing"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 17,
+      "start_s": 692,
+      "end_s": 718,
+      "phase": "main",
+      "name": "Forearm Plank Knee Tap and Hip Dip",
+      "exercise_id": "forearm-plank-hip-dip",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "plank",
+      "side": "alternating",
+      "reps": null,
+      "targets": [
+        "core",
+        "obliques",
+        "shoulders"
+      ],
+      "description": "In a forearm plank, tap the right knee to the floor, then dip the right hip toward the floor. Repeat with the left knee and the left hip.",
+      "cues": [],
+      "confidence": "high",
+      "variation": "with a knee tap"
+    },
+    {
+      "n": 18,
+      "start_s": 718,
+      "end_s": 731,
+      "phase": "main",
+      "name": "Forearm Plank Hip Dip",
+      "exercise_id": "forearm-plank-hip-dip",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "plank",
+      "side": "right",
+      "reps": 10,
+      "targets": [
+        "obliques",
+        "core"
+      ],
+      "description": "In a forearm plank, rotate to dip the right hip toward the floor, then lift back to center.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 19,
+      "start_s": 731,
+      "end_s": 741,
+      "phase": "main",
+      "name": "Forearm Plank Hip Dip",
+      "exercise_id": "forearm-plank-hip-dip",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "plank",
+      "side": "alternating",
+      "reps": 10,
+      "targets": [
+        "obliques",
+        "core"
+      ],
+      "description": "In a forearm plank, dip the hips from the right side to the left side.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 20,
+      "start_s": 741,
+      "end_s": 755,
+      "phase": "main",
+      "name": "Forearm Plank Hip Dip",
+      "exercise_id": "forearm-plank-hip-dip",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "plank",
+      "side": "left",
+      "reps": 10,
+      "targets": [
+        "obliques",
+        "core"
+      ],
+      "description": "In a forearm plank, rotate to dip the left hip toward the floor, then lift back to center.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 21,
+      "start_s": 755,
+      "end_s": 772,
+      "phase": "main",
+      "name": "Forearm Plank Hip Dip",
+      "exercise_id": "forearm-plank-hip-dip",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "plank",
+      "side": "alternating",
+      "reps": 10,
+      "targets": [
+        "obliques",
+        "core"
+      ],
+      "description": "In a forearm plank, dip the hips from the right side to the left side.",
+      "cues": [
+        "Keep breathing"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 22,
+      "start_s": 772,
+      "end_s": 779,
+      "phase": "main",
+      "name": "Forearm Plank",
+      "exercise_id": "forearm-plank",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "plank",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "core",
+        "shoulders"
+      ],
+      "description": "Hold a still forearm plank for five seconds.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 23,
+      "start_s": 790,
+      "end_s": 796,
+      "phase": "main",
+      "name": "Downward-Facing Dog",
+      "exercise_id": "downward-facing-dog",
+      "kind": "yoga_pose",
+      "mode": "hold",
+      "position": "downward_dog",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "hamstrings",
+        "shoulders",
+        "calves"
+      ],
+      "description": "Place the hands on the mat, tuck the toes and lift the hips into an inverted V shape.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 24,
+      "start_s": 796,
+      "end_s": 848,
+      "phase": "main",
+      "name": "Plank Knee to Elbow",
+      "exercise_id": "plank-knee-to-elbow",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "plank",
+      "side": "right",
+      "reps": 8,
+      "variation": "one knee to both elbows, then three-legged dog",
+      "targets": [
+        "core",
+        "obliques",
+        "shoulders"
+      ],
+      "description": "From downward dog, lift the right leg, then shift forward into a plank and touch the right knee to the right elbow and then the left elbow. Push back up into three-legged dog. On the next rep, touch the left elbow first.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 25,
+      "start_s": 848,
+      "end_s": 897,
+      "phase": "main",
+      "name": "Plank Knee to Elbow",
+      "exercise_id": "plank-knee-to-elbow",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "plank",
+      "side": "left",
+      "reps": null,
+      "variation": "one knee to both elbows, then three-legged dog",
+      "targets": [
+        "core",
+        "obliques",
+        "shoulders"
+      ],
+      "description": "From downward dog, lift the left leg, then shift forward into a plank and touch the left knee to the left elbow and then the right elbow. Push back up into three-legged dog. On the next rep, touch the right elbow first.",
+      "cues": [
+        "Engage the shoulders as well as the core"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 26,
+      "start_s": 897,
+      "end_s": 905,
+      "phase": "cooldown",
+      "name": "Downward-Facing Dog",
+      "exercise_id": "downward-facing-dog",
+      "kind": "yoga_pose",
+      "mode": "hold",
+      "position": "downward_dog",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "hamstrings",
+        "shoulders"
+      ],
+      "description": "Lower the lifted foot and rest in an inverted V shape for a breath, then come down to the knees.",
+      "cues": [],
+      "confidence": "medium"
+    }
+  ]
+}

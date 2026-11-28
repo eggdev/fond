@@ -1,0 +1,23 @@
+{
+  "id": "behind-back-shoulder-extension-lifts",
+  "name": "Behind Back Shoulder Extension Lifts",
+  "kind": "mobility",
+  "position": "kneeling",
+  "end_position": "kneeling",
+  "targets": ["shoulders", "chest", "arms", "upper_back"],
+  "unilateral": false,
+  "description": "Kneel and sit back on the heels with the fingers laced together behind the hips. Keeping the elbows locked, raise the joined hands up and away from the back as high as they will go, pause for a moment, then lower them back down.",
+  "cues": ["Keep the arms straight the whole time.", "Let the chest tip forward only a little.", "Hold a towel between the hands if the fingers cannot reach."],
+  "mode": "reps",
+  "rep_s": 3.8,
+  "equipment": [],
+  "videos": ["7d32e735fe904d6583262ed5720fd639"],
+  "animation": {
+    "status": "done",
+    "motion": "own",
+    "limits": "The laced fingers are drawn as two hands close together behind the body."
+  },
+  "same_as": {"library_id": null, "mobility_id": null},
+  "confidence": "high",
+  "notes": "Filmed from behind at an angle. About 3.8 s per lift with a short pause at the top, done for 60 s. The arms reach about 70 degrees behind vertical at the top."
+}

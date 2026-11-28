@@ -1,0 +1,38 @@
+{
+  "id": "unassisted-90-90-switches",
+  "name": "Unassisted 90/90 Switches",
+  "kind": "mobility",
+  "position": "seated",
+  "end_position": "seated",
+  "targets": [
+    "hips",
+    "glutes",
+    "inner_thighs",
+    "outer_thighs",
+    "core"
+  ],
+  "unilateral": false,
+  "description": "Sit with the feet wide and the knees up, palms pressed together in front of the chest. Without using the hands, lower both knees to one side into a 90/90, lift them back through the middle and lower them to the other side.",
+  "cues": [
+    "Open the outside leg first.",
+    "Keep the back long and the chest proud.",
+    "Keep space between the knees."
+  ],
+  "mode": "flow",
+  "rep_s": 9.8,
+  "equipment": [],
+  "videos": [
+    "8bc5579a3a6a4c5b9fbb1143afe68544"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "own",
+    "limits": "The torso stays upright; in the clip it turns a little toward the front knee in each 90/90."
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "Filmed from the front, about 4.9 s per side. The legs follow the checked 90-90-transition keyframes; only the arms and torso differ. 90-90-switches uses the same clip."
+}

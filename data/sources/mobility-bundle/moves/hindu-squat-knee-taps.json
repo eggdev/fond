@@ -1,0 +1,39 @@
+{
+  "id": "hindu-squat-knee-taps",
+  "name": "Hindu Squat Knee Taps",
+  "kind": "mobility",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+    "quads",
+    "knees",
+    "ankles",
+    "feet",
+    "calves"
+  ],
+  "unilateral": false,
+  "description": "Stand tall, then squat down on the balls of the feet until the hips meet the heels. Roll the knees forward to tap the mat, roll back into the toe squat and stand up.",
+  "cues": [
+    "Keep the heels lifted the whole way down.",
+    "Tap the knees softly.",
+    "Use the arms to balance."
+  ],
+  "mode": "reps",
+  "rep_s": 4.9,
+  "equipment": [],
+  "videos": [
+    "86ad981225f849b0893a5a4acd1d0772",
+    "4d21a888f036464596901befaf6ddffb"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "mobility",
+    "limits": ""
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": "hindu-squat-knee-tap"
+  },
+  "confidence": "medium",
+  "notes": "Same movement as hindu-squat-knee-tap; clip 4d21a888... is a second take at about 4.9 s per rep."
+}

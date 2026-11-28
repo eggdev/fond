@@ -1,0 +1,25 @@
+{
+ "provider": "loom",
+ "id": "9fef3143a8294906926501bfec39937d",
+ "share_url": "https://www.loom.com/share/9fef3143a8294906926501bfec39937d",
+ "oembed_url": "https://www.loom.com/v1/oembed?url=https%3A%2F%2Fwww.loom.com%2Fshare%2F9fef3143a8294906926501bfec39937d",
+ "fetched_at": "2026-11-16T15:19:27Z",
+ "status": "ok",
+ "http_status": 200,
+ "error": null,
+ "blocks_linking": 1,
+ "oembed": {
+  "type": "video",
+  "version": "1.0",
+  "html": "<iframe src=\"https://www.loom.com/embed/9fef3143a8294906926501bfec39937d\" frameborder=\"0\" width=\"3840\" height=\"2880\" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>",
+  "height": 2880,
+  "width": 3840,
+  "provider_name": "Loom",
+  "provider_url": "https://www.loom.com",
+  "thumbnail_height": 2880,
+  "thumbnail_width": 3840,
+  "thumbnail_url": "https://cdn.loom.com/sessions/thumbnails/9fef3143a8294906926501bfec39937d-95eae0b7697d0e72.gif",
+  "duration": 16.366667,
+  "title": "Kneeling Lateral Lunges (L)"
+ }
+}

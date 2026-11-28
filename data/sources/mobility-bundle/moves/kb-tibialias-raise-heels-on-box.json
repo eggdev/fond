@@ -1,0 +1,39 @@
+{
+  "id": "kb-tibialias-raise-heels-on-box",
+  "name": "Kettlebell Tibialis Raise",
+  "kind": "strength",
+  "position": "seated",
+  "end_position": "seated",
+  "targets": [
+    "shins",
+    "ankles",
+    "feet"
+  ],
+  "unilateral": false,
+  "description": "Sit on a box with the knees bent, the heels resting on its edge and a kettlebell hooked over both feet. Keeping the heels down, pull the toes up toward the shins as far as you can, hold for a moment, then lower them slowly.",
+  "cues": [
+    "Keep the heels planted on the box.",
+    "Pause at the top of each lift.",
+    "Start light and add weight over time."
+  ],
+  "mode": "reps",
+  "rep_s": 3,
+  "equipment": [
+    "box",
+    "kettlebell"
+  ],
+  "videos": [
+    "0db7155f06e74c7a9d531a916e85c8da"
+  ],
+  "animation": {
+    "status": "approximate",
+    "motion": "own",
+    "limits": "The box and kettlebell are not drawn, so the toes cannot sink below the heels at the bottom; the foot is one short line, so the lift is small on screen."
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "Filmed from the side and the front. About 3 s per rep with a short pause at the top. kb-tibialis-raise-heels-on-box uses the same clip and points here."
+}

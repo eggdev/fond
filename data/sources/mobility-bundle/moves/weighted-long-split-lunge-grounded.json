@@ -1,0 +1,19 @@
+{
+  "id": "weighted-long-split-lunge-grounded",
+  "name": "Weighted Long Split Lunge",
+  "kind": "strength",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": ["quads", "knees", "glutes", "hip_flexors", "ankles"],
+  "unilateral": true,
+  "description": "Stand in a long split stance with both feet on the floor, the back leg far behind on the ball of the foot, a kettlebell hanging in one hand. Sink the hips slowly down and forward until the front knee passes the toes and the back knee nears the floor, then drive back up through the front foot.",
+  "cues": ["Lower under control.", "Keep the front heel planted.", "Stay tall through the chest."],
+  "mode": "reps",
+  "rep_s": 3.3,
+  "equipment": ["kettlebell"],
+  "videos": ["051ecc9cbceb4724b7fe86bea69dc4fe"],
+  "animation": {"status": "done", "motion": "mobility", "limits": ""},
+  "same_as": {"library_id": null, "mobility_id": "atg-split-squads-grounded"},
+  "confidence": "medium",
+  "notes": "Gym clip with captions, a narrator inset and cuts between angles. The coach holds one kettlebell low between the legs and keeps the other arm bent in front for balance; the shared motion lets both arms hang and does not draw the weight. About 3 to 3.5 s per rep. Same leg movement as atg-split-squads-grounded, so it uses that motion."
+}

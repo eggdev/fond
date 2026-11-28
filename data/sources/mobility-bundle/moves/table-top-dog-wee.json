@@ -1,0 +1,37 @@
+{
+  "id": "table-top-dog-wee",
+  "name": "Table Top Dog Wee",
+  "kind": "mobility",
+  "position": "all_fours",
+  "end_position": "all_fours",
+  "targets": [
+    "glutes",
+    "hips",
+    "outer_thighs"
+  ],
+  "unilateral": true,
+  "description": "Start on hands and knees. Keep one knee bent at a right angle and lift that leg out to the side until the knee is at hip height, with the foot flexed, then lower the knee back to the mat.",
+  "cues": [
+    "Keep the knee and foot at the same height as you lift.",
+    "Keep the foot flexed.",
+    "Keep the arms straight and the trunk still."
+  ],
+  "mode": "reps",
+  "rep_s": 2.6,
+  "equipment": [],
+  "videos": [
+    "ba1ec66ab4a241598a2fd6b170391b90",
+    "958eede732ce45ba953249c6094be6b2"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "own",
+    "limits": "The coach's pelvis tips a little toward the lifted leg; the figure keeps it level."
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "Two clips, one per side, about 2.6 s per lift. Clip ba1e (filmed from behind) shows the bent-knee side lift only, which the motion follows. Clip 958e adds a kick of the straight leg out and back after each lift, like alternating-dog-wees; that version is not animated here."
+}

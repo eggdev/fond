@@ -1,0 +1,37 @@
+{
+  "id": "deep-squat-prayer-stretch",
+  "name": "Deep Squat Prayer Stretch",
+  "kind": "mobility",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+    "hips",
+    "inner_thighs",
+    "ankles",
+    "knees"
+  ],
+  "unilateral": false,
+  "description": "Sit in a deep squat with the heels flat and the palms together, elbows inside the knees. Press the joined hands down and forward so the elbows spread the knees wider, then draw the hands back up toward the chin.",
+  "cues": [
+    "Keep the heels flat on the mat.",
+    "Lift the chest as the elbows press out.",
+    "Keep the back long."
+  ],
+  "mode": "reps",
+  "rep_s": 2.6,
+  "equipment": [],
+  "videos": [
+    "0fc8a1c80f044d118e66535e11b4b452"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "mobility",
+    "limits": "The press of the elbows on the knees is not drawn; the knees open only a little."
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": "squat-prayer-stretch"
+  },
+  "confidence": "medium",
+  "notes": "December gym clip, filmed from the front. About 2.6 s per press. Same movement as squat-prayer-stretch (3 s per press in its clip)."
+}

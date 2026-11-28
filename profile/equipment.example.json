@@ -1,0 +1,174 @@
+{
+ "about": "An example profile for a modest home set. Copy it to profile/equipment.json and change the counts to what you own. Every word of data/silver/vocab.json equipment is listed; 0 means not owned. A band needs an anchor (a fixed point to tie it to) for many exercises: this example has none.",
+ "items": {
+  "dumbbell": {
+   "count": 4,
+   "weights_lb": [
+    15,
+    15,
+    25,
+    25
+   ],
+   "note": "Two pairs: 15 lb and 25 lb."
+  },
+  "kettlebell": {
+   "count": 1,
+   "weights_lb": [
+    35
+   ]
+  },
+  "barbell": {
+   "count": 0
+  },
+  "plates": {
+   "count": 0
+  },
+  "plate": {
+   "count": 0
+  },
+  "ez_bar": {
+   "count": 0
+  },
+  "medicine_ball": {
+   "count": 0
+  },
+  "slam_ball": {
+   "count": 0
+  },
+  "sandbag": {
+   "count": 0
+  },
+  "weight_vest": {
+   "count": 0
+  },
+  "any_weight": {
+   "count": 0
+  },
+  "band": {
+   "count": 1,
+   "note": "One long band, medium."
+  },
+  "mini_band": {
+   "count": 1
+  },
+  "jump_rope": {
+   "count": 1
+  },
+  "pvc_pipe": {
+   "count": 0
+  },
+  "foam_roller": {
+   "count": 0
+  },
+  "sliders": {
+   "count": 0
+  },
+  "stability_ball": {
+   "count": 0
+  },
+  "abmat": {
+   "count": 0
+  },
+  "yoga_block": {
+   "count": 0
+  },
+  "wedge": {
+   "count": 0
+  },
+  "small_ball": {
+   "count": 0
+  },
+  "bench": {
+   "count": 1,
+   "note": "Flat bench."
+  },
+  "incline_bench": {
+   "count": 0
+  },
+  "box": {
+   "count": 1,
+   "note": "20 inch plyo box."
+  },
+  "step": {
+   "count": 0
+  },
+  "chair": {
+   "count": 1
+  },
+  "couch": {
+   "count": 1
+  },
+  "rack": {
+   "count": 0
+  },
+  "pull_up_bar": {
+   "count": 1,
+   "note": "In a door frame."
+  },
+  "rings": {
+   "count": 0
+  },
+  "dip_bars": {
+   "count": 0
+  },
+  "parallettes": {
+   "count": 0
+  },
+  "climbing_rope": {
+   "count": 0
+  },
+  "pegboard": {
+   "count": 0
+  },
+  "landmine": {
+   "count": 0
+  },
+  "wall": {
+   "count": 1
+  },
+  "anchor": {
+   "count": 0
+  },
+  "foot_anchor": {
+   "count": 0
+  },
+  "rower": {
+   "count": 0
+  },
+  "bike_erg": {
+   "count": 0
+  },
+  "air_bike": {
+   "count": 0
+  },
+  "ski_erg": {
+   "count": 0
+  },
+  "treadmill": {
+   "count": 0
+  },
+  "cable_machine": {
+   "count": 0
+  },
+  "ghd": {
+   "count": 0
+  },
+  "reverse_hyper": {
+   "count": 0
+  },
+  "leg_machine": {
+   "count": 0
+  },
+  "sled": {
+   "count": 0
+  },
+  "run_route": {
+   "count": 1,
+   "note": "The block around the house."
+  },
+  "open_floor": {
+   "count": 1,
+   "note": "The hall: about 8 metres."
+  }
+ }
+}

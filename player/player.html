@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5f4ef">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#121211">
+<title>{{TITLE}}</title>
+<style>
+{{STYLE}}
+</style>
+</head>
+<body>
+<main class="player" id="player" data-status="ready" data-open="false">
+  <section class="stage" id="stage" aria-label="Animated figure">
+    <canvas class="figure" id="figure" aria-hidden="true"></canvas>
+    <div class="fallback" id="fallback" hidden>
+      <p class="label">No animation for this move yet</p>
+      <p class="fallback-text" id="fallback-text"></p>
+    </div>
+    <div class="blocklist" id="blocklist" hidden>
+      <p class="label" id="blocklist-title"></p>
+      <ol class="blocklist-items" id="blocklist-items"></ol>
+    </div>
+    <div class="restnote" id="restnote" hidden>
+      <p class="label">Up next</p>
+      <p class="restnote-name" id="restnote-name"></p>
+    </div>
+    <div class="paused" id="paused" hidden>
+      <p class="label" id="paused-label">Paused</p>
+      <div class="paused-row">
+        <button type="button" class="round-btn" data-action="previous" aria-label="Previous move">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M18 6 10 12l8 6zM6 6v12"/></svg>
+        </button>
+        <button type="button" class="round-btn round-btn-main" data-action="resume" aria-label="Resume">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M8 5.5v13l10.5-6.5z"/></svg>
+        </button>
+        <button type="button" class="round-btn" data-action="next" aria-label="Next move">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="m6 6 8 6-8 6zM18 6v12"/></svg>
+        </button>
+      </div>
+      <button type="button" class="voice" role="switch" aria-checked="false">Read move names aloud</button>
+    </div>
+  </section>
+
+  <header class="top" id="top">
+    <div class="top-main">
+      <div class="progress" id="progress" role="progressbar" aria-label="Workout progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+      <div class="top-row">
+        <p class="num" id="count"></p>
+        <p class="num" id="time-left"></p>
+      </div>
+    </div>
+    <button type="button" class="icon-btn top-pause" data-action="toggle" aria-label="Pause">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="icon-pause" d="M8 5v14M16 5v14"/><path class="fill icon-play" d="M8 5.5v13l10.5-6.5z"/></svg>
+    </button>
+  </header>
+
+  <div class="scrim" id="scrim" aria-hidden="true"></div>
+
+  <section class="sheet" id="sheet" aria-label="Current move">
+    <div class="grab" id="grab" aria-hidden="true"><span class="handle"></span></div>
+    <div class="peek" id="peek">
+      <p class="meta"><span class="swatch" id="swatch" hidden></span><span class="meta-text" id="meta"></span></p>
+      <div class="name-box"><h1 class="name" id="name"></h1></div>
+      <div class="row">
+        <button type="button" class="icon-btn row-overview" data-action="overview" aria-label="Overview" aria-expanded="false" aria-controls="overview">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></svg>
+        </button>
+        <div class="measure-wrap">
+          <p class="measure num" id="measure"></p>
+          <p class="measure-sub num" id="measure-sub"></p>
+        </div>
+        <div class="action-slot">
+          <button type="button" class="icon-btn row-next" data-action="next" aria-label="Next move">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+          </button>
+          <button type="button" class="pill" data-action="complete" id="done">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Done</span>
+          </button>
+          <button type="button" class="pill" data-action="start" id="start">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M8 5.5v13l10.5-6.5z"/></svg><span>Start</span>
+          </button>
+          <button type="button" class="pill" data-action="again" id="again">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.6M4 4v4h4"/></svg><span>Start again</span>
+          </button>
+        </div>
+      </div>
+      <div class="bar" id="bar" aria-hidden="true"><span class="bar-fill" id="bar-fill"></span></div>
+      <p class="upnext" id="upnext"></p>
+      <p class="cue" id="cue"></p>
+      <div class="controls">
+        <button type="button" class="icon-btn" data-action="overview" aria-label="Overview" aria-expanded="false" aria-controls="overview">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></svg>
+        </button>
+        <button type="button" class="icon-btn" data-action="previous" aria-label="Previous move">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M18 6 10 12l8 6zM6 6v12"/></svg>
+        </button>
+        <button type="button" class="round-btn round-btn-main controls-toggle" data-action="toggle" aria-label="Start">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path class="icon-pause" d="M8 5v14M16 5v14"/><path class="fill icon-play" d="M8 5.5v13l10.5-6.5z"/></svg>
+        </button>
+        <button type="button" class="icon-btn" data-action="next" aria-label="Next move">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="m6 6 8 6-8 6zM18 6v12"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="overview" id="overview" inert>
+      <div class="overview-head" id="overview-head">
+        <div class="overview-title-block">
+          <h2 class="overview-title">Overview</h2>
+          <p class="overview-sub" id="overview-sub"></p>
+        </div>
+        <button type="button" class="icon-btn" data-action="close" aria-label="Close overview">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <div class="overview-list" id="overview-list">
+        <div class="overview-settings">
+          <button type="button" class="voice" role="switch" aria-checked="false">Read move names aloud</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <p class="visually-hidden" id="announce" aria-live="polite"></p>
+</main>
+<script type="application/json" id="workout-data">{{DATA}}</script>
+<script>
+{{RIDE_JS}}
+</script>
+<script>
+{{MOTION_JS}}
+</script>
+<script>
+{{SESSION_JS}}
+</script>
+<script>
+{{FIGURE_JS}}
+</script>
+<script>
+{{PLAYER_JS}}
+</script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+{
+  "id": "atg-split-squats-box-or-chair-elevated",
+  "name": "ATG Split Squat Box Elevated",
+  "kind": "strength",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+    "knees",
+    "quads",
+    "hip_flexors",
+    "ankles",
+    "glutes"
+  ],
+  "unilateral": true,
+  "description": "Place the front foot on a box about 45 cm high and step the other leg far back onto the ball of the foot. Sink the hips and let the front knee travel well past the toes until the front heel nearly meets the hips. Press back up.",
+  "cues": [
+    "Keep the front heel down.",
+    "Let the knee go forward past the toes.",
+    "Stay tall through the chest."
+  ],
+  "mode": "reps",
+  "rep_s": 2.8,
+  "equipment": [
+    "box",
+    "chair"
+  ],
+  "videos": [
+    "fc48d8ee6f704776b563e53418098248"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "own",
+    "limits": ""
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "Filmed from the side at an angle, about 2.8 s per rep. Uses a box; a chair works too. The step is not drawn, so the front foot rests in the air at its height. The three ATG split squat cards differ only in the step height."
+}

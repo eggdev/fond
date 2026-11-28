@@ -1,0 +1,2731 @@
+{
+ "medicine-ball-walking-lunge": {
+  "kind": "strength",
+  "patterns": [
+   "lunge"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "hamstrings",
+    "core"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "alternating",
+  "dose_modes": [
+   "reps",
+   "distance"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    12
+   ],
+   "distance_m": [
+    10,
+    30
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "medicine_ball",
+     "count": 1
+    },
+    {
+     "item": "open_floor",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "walking-lunge",
+   "goblet-walking-lunge"
+  ],
+  "related": [
+   "walking-lunge",
+   "overhead-lunge-medicine-ball"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Stand tall and hold a medicine ball against your chest with both hands. Take a long step forward and lower until both knees are bent near 90 degrees, then push up and bring the back foot through into the next step. Keep walking forward, changing legs each step.",
+  "cues": [
+   "Keep the ball close to your chest the whole time.",
+   "Let the back knee come down softly toward the floor.",
+   "Push through the whole front foot to stand up."
+  ],
+  "confidence": "medium",
+  "notes": ""
+ },
+ "medicine-ball-hugging-wall-sit": {
+  "kind": "strength",
+  "patterns": [
+   "squat"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "core"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "hold"
+  ],
+  "default_mode": "hold",
+  "typical": {
+   "hold_s": [
+    30,
+    60
+   ]
+  },
+  "rep_s": null,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "medicine_ball",
+     "count": 1
+    },
+    {
+     "item": "wall",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "wall-sit"
+  ],
+  "related": [
+   "wall-sit",
+   "weighted-wall-sit"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Hug a medicine ball to your chest and lean your back flat against a wall. Walk the feet forward and slide down until the thighs are about level with the floor. Hold this position, then slide back up to stand.",
+  "cues": [
+   "Keep the knees over the ankles, not past the toes.",
+   "Press the whole back into the wall.",
+   "Squeeze the ball and breathe steadily."
+  ],
+  "confidence": "medium",
+  "notes": ""
+ },
+ "ping-pong-wall-ball": {
+  "kind": "power",
+  "patterns": [
+   "squat",
+   "push_vertical"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "glutes",
+    "shoulders"
+   ],
+   "secondary": [
+    "core",
+    "triceps"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "conditioning"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    10,
+    20
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "medicine_ball",
+     "count": 1
+    },
+    {
+     "item": "wall",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "dumbbell-thruster",
+   "wall-ball",
+   "medicine-ball-thruster"
+  ],
+  "related": [
+   "wall-ball"
+  ],
+  "intensity": 3,
+  "impact": "low",
+  "skill": 2,
+  "description": "Two people stand side by side facing a wall, one with a medicine ball. The first squats and throws the ball to a target on the wall; the partner catches it on the way down, squats and throws it back up. You keep taking turns, so each person catches and throws every other rep.",
+  "cues": [
+   "Move into the catch early so the ball does not hit the floor.",
+   "Drop into the squat as you catch the ball.",
+   "Drive up through the legs and let the arms finish the throw."
+  ],
+  "confidence": "medium",
+  "notes": "A partner wall ball: every gym part with it names a team of two, and the ball is the usual 20/14 lb. Not possible alone; a solo person does wall-ball."
+ },
+ "wall-ball": {
+  "kind": "power",
+  "patterns": [
+   "squat",
+   "push_vertical"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "glutes",
+    "shoulders"
+   ],
+   "secondary": [
+    "core",
+    "triceps"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "conditioning"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps",
+   "work_time"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    10,
+    20
+   ],
+   "work_s": [
+    30,
+    60
+   ]
+  },
+  "rep_s": 2,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "medicine_ball",
+     "count": 1
+    },
+    {
+     "item": "wall",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "dumbbell-thruster",
+   "medicine-ball-thruster",
+   "squat"
+  ],
+  "related": [
+   "medicine-ball-thruster",
+   "medicine-ball-squat"
+  ],
+  "intensity": 3,
+  "impact": "low",
+  "skill": 2,
+  "description": "Stand about an arm's length from a wall and hold a medicine ball at your chest. Squat down until the hips are below the knees, then stand up fast and throw the ball to a target high on the wall. Catch the ball as it comes down and go straight into the next squat.",
+  "cues": [
+   "Keep the elbows under the ball and the chest up.",
+   "Use the drive of the legs to throw the ball.",
+   "Catch the ball high and ride it down into the squat."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "weighted-ghd-sit-up": {
+  "kind": "strength",
+  "patterns": [
+   "core_flex"
+  ],
+  "targets": {
+   "primary": [
+    "core",
+    "hip_flexors"
+   ],
+   "secondary": [
+    "quads"
+   ]
+  },
+  "fits": [
+   "strength_sets",
+   "circuit"
+  ],
+  "position": "on_machine",
+  "end_position": "on_machine",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    15
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 30,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "ghd",
+     "count": 1
+    },
+    {
+     "item": "medicine_ball",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "ghd",
+     "count": 1
+    },
+    {
+     "item": "plate",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "weighted-sit-up",
+   "ghd-sit-up",
+   "weighted-ab-mat-sit-up"
+  ],
+  "related": [
+   "ghd-sit-up"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Sit on a GHD machine with the feet hooked under the pads and hold a medicine ball at your chest. Lean back under control until the trunk is about level with the floor or lower, then sit up by bending at the hips and straightening the knees. Finish sitting upright with the ball in front of you.",
+  "cues": [
+   "Lower yourself with control; do not drop back.",
+   "Kick the knees straight to start the sit up.",
+   "Keep the ball close so it does not pull you backward."
+  ],
+  "confidence": "high",
+  "notes": "Merged from: Weighted GHD Sit Up, Weighted GHD Sit Up With Medicine Ball."
+ },
+ "medicine-ball-hamstring-curl": {
+  "kind": "strength",
+  "patterns": [
+   "isolation_lower",
+   "bridge"
+  ],
+  "targets": {
+   "primary": [
+    "hamstrings"
+   ],
+   "secondary": [
+    "glutes",
+    "core"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "supine",
+  "end_position": "supine",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    15
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 10,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "stability_ball",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "banded-hamstring-curl",
+   "hamstring-curl-slider",
+   "glute-bridge"
+  ],
+  "related": [
+   "hamstring-curl-slider",
+   "foam-roller-hamstring-curl",
+   "ring-hamstring-curl"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Lie on your back with the heels on a stability ball and the arms flat on the floor. Lift the hips so the body is straight from shoulders to heels, then bend the knees to roll the ball toward you. Straighten the legs to roll it back out while keeping the hips up.",
+  "cues": [
+   "Keep the hips high as the ball rolls in.",
+   "Press the arms into the floor for balance.",
+   "Roll the ball out slowly."
+  ],
+  "confidence": "medium",
+  "notes": "The id says medicine ball, but the gym lists a stability ball and the move needs a ball that rolls; written for a stability ball."
+ },
+ "leg-lift-over-ball": {
+  "kind": "strength",
+  "patterns": [
+   "core_flex"
+  ],
+  "targets": {
+   "primary": [
+    "hip_flexors",
+    "core"
+   ],
+   "secondary": [
+    "quads",
+    "obliques"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit"
+  ],
+  "position": "seated",
+  "end_position": "seated",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    6,
+    12
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 10,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "seated-leg-lifts",
+   "double-leg-lower"
+  ],
+  "related": [
+   "seated-leg-lifts"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Sit on the floor with the legs straight together and a ball or kettlebell beside one knee. Lean back slightly on your hands, lift both legs and carry them over the ball to the other side, then lift them back over. Each trip over and back is one rep.",
+  "cues": [
+   "Keep the knees straight and the toes pointed.",
+   "Sit tall; do not round far back.",
+   "Lift high enough that the heels clear the ball."
+  ],
+  "confidence": "low",
+  "notes": "Unclear: the gym names give no position. Written as the seated compression drill (lift the legs over a ball beside you); it may instead be done lying on the back. The ball or kettlebell is only an obstacle to clear; any low object will do, so no equipment is listed."
+ },
+ "plank-up-feet-on-medicine-ball": {
+  "kind": "strength",
+  "patterns": [
+   "core_brace",
+   "push_vertical"
+  ],
+  "targets": {
+   "primary": [
+    "core",
+    "triceps",
+    "shoulders"
+   ],
+   "secondary": [
+    "chest"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "plank",
+  "end_position": "plank",
+  "side_mode": "alternating",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    5,
+    10
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 10,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "medicine_ball",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "plank-up-down"
+  ],
+  "related": [
+   "plank-up-down",
+   "plank-feet-on-ball"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Start in a forearm plank with the toes or shins resting on a medicine ball. Press up onto one hand and then the other until you are in a straight-arm plank, then lower back to the forearms one arm at a time. Change the lead arm each rep.",
+  "cues": [
+   "Keep the hips level as you move each arm.",
+   "Squeeze the legs together to keep the ball still.",
+   "Place each hand right under its shoulder."
+  ],
+  "confidence": "medium",
+  "notes": ""
+ },
+ "plank-feet-on-ball": {
+  "kind": "strength",
+  "patterns": [
+   "core_brace"
+  ],
+  "targets": {
+   "primary": [
+    "core"
+   ],
+   "secondary": [
+    "shoulders",
+    "glutes"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit"
+  ],
+  "position": "plank",
+  "end_position": "plank",
+  "side_mode": "both",
+  "dose_modes": [
+   "hold"
+  ],
+  "default_mode": "hold",
+  "typical": {
+   "hold_s": [
+    20,
+    45
+   ]
+  },
+  "rep_s": null,
+  "setup_s": 10,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "stability_ball",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "medicine_ball",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "plank",
+   "high-plank"
+  ],
+  "related": [
+   "plank",
+   "plank-up-feet-on-medicine-ball"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Place your hands on the floor under the shoulders and put the feet or shins on a ball behind you. Hold the body in a straight line from head to heels. Keep the ball still for the whole hold, then lower the knees to the floor.",
+  "cues": [
+   "Brace the stomach as if about to be poked.",
+   "Do not let the hips sag or lift high.",
+   "Keep the ball still under your feet."
+  ],
+  "confidence": "medium",
+  "notes": "The kind of ball is not stated; a stability ball is usual, a medicine ball is the harder option."
+ },
+ "reverse-sled-drag": {
+  "kind": "strength",
+  "patterns": [
+   "locomotion"
+  ],
+  "targets": {
+   "primary": [
+    "quads"
+   ],
+   "secondary": [
+    "glutes",
+    "calves",
+    "forearms"
+   ]
+  },
+  "fits": [
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "distance"
+  ],
+  "default_mode": "distance",
+  "typical": {
+   "distance_m": [
+    20,
+    40
+   ]
+  },
+  "rep_s": null,
+  "setup_s": 60,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "sled",
+     "count": 1
+    },
+    {
+     "item": "open_floor",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "dumbbell-walking-lunge",
+   "plate-push"
+  ],
+  "related": [
+   "sled-drag"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Face a loaded sled and hold the straps or handles with straight arms. Sit the hips down a little and walk backward in short steps, dragging the sled toward you. Keep going for the set distance.",
+  "cues": [
+   "Stay low with the knees bent.",
+   "Push through the balls of the feet.",
+   "Keep the arms long and the chest up."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "sandbag-bearhug-banded-side-step": {
+  "kind": "strength",
+  "patterns": [
+   "isolation_lower",
+   "carry"
+  ],
+  "targets": {
+   "primary": [
+    "glutes",
+    "outer_thighs"
+   ],
+   "secondary": [
+    "core",
+    "upper_back",
+    "quads"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "either",
+  "dose_modes": [
+   "work_time",
+   "reps"
+  ],
+  "default_mode": "work_time",
+  "typical": {
+   "work_s": [
+    30,
+    45
+   ],
+   "reps": [
+    10,
+    15
+   ]
+  },
+  "rep_s": 2,
+  "setup_s": 20,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "sandbag",
+     "count": 1
+    },
+    {
+     "item": "mini_band",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "banded-lateral-step",
+   "banded-monster-walk"
+  ],
+  "related": [
+   "banded-lateral-step",
+   "sandbag-carry"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Put a short loop band around the legs and hug a sandbag to your chest. Bend the knees a little and step sideways, keeping tension on the band. Take several steps one way and then come back the other way.",
+  "cues": [
+   "Keep the feet apart so the band stays tight.",
+   "Stay in a half squat; do not bob up and down.",
+   "Hug the bag tight and keep the chest up."
+  ],
+  "confidence": "medium",
+  "notes": "The gym lists a band; written as a short loop band around the legs, which a side step needs."
+ },
+ "sandbag-carry": {
+  "kind": "strength",
+  "patterns": [
+   "carry"
+  ],
+  "targets": {
+   "primary": [
+    "core",
+    "upper_back"
+   ],
+   "secondary": [
+    "biceps",
+    "quads",
+    "glutes",
+    "lower_back"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "strength_sets",
+   "conditioning"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "distance"
+  ],
+  "default_mode": "distance",
+  "typical": {
+   "distance_m": [
+    20,
+    50
+   ]
+  },
+  "rep_s": null,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "sandbag",
+     "count": 1
+    },
+    {
+     "item": "open_floor",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "front-rack-carry",
+   "farmer-carry"
+  ],
+  "related": [
+   "sandbag-hug-hold",
+   "sandbag-bear-hug-march",
+   "sandbag-gut-carry",
+   "sandbag-shoulder-carry"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Pick up a sandbag and hug it tight to your chest with both arms wrapped around it. Stand tall and walk forward for the set distance. Set the bag down with a flat back at the end.",
+  "cues": [
+   "Wrap the arms around the bag and lock the hands.",
+   "Keep the bag high against the chest.",
+   "Walk with short, steady steps."
+  ],
+  "confidence": "high",
+  "notes": "Merged from: Sandbag Carry."
+ },
+ "sandbag-bear-hug-march": {
+  "kind": "strength",
+  "patterns": [
+   "carry"
+  ],
+  "targets": {
+   "primary": [
+    "core",
+    "hip_flexors"
+   ],
+   "secondary": [
+    "upper_back",
+    "biceps",
+    "glutes"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "alternating",
+  "dose_modes": [
+   "reps",
+   "work_time"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    10,
+    20
+   ],
+   "work_s": [
+    30,
+    45
+   ]
+  },
+  "rep_s": 2,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "sandbag",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "double-kettlebell-front-rack-hold",
+   "dumbbell-front-rack-hold"
+  ],
+  "related": [
+   "sandbag-hug-hold"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Hug a sandbag tight to your chest and stand tall. March in place, lifting one knee to hip height and then the other. Keep the trunk still while the legs move.",
+  "cues": [
+   "Do not lean back as the knee comes up.",
+   "Lift each knee to hip height.",
+   "Keep the bag pinned to the chest."
+  ],
+  "confidence": "medium",
+  "notes": ""
+ },
+ "sandbag-clean": {
+  "kind": "power",
+  "patterns": [
+   "olympic",
+   "hinge"
+  ],
+  "targets": {
+   "primary": [
+    "glutes",
+    "hamstrings",
+    "lower_back"
+   ],
+   "secondary": [
+    "quads",
+    "upper_back",
+    "biceps",
+    "core"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "strength_sets",
+   "conditioning"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    5,
+    10
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "sandbag",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "dumbbell-power-clean",
+   "medicine-ball-clean",
+   "sandbag-deadlift"
+  ],
+  "related": [
+   "sandbag-clean-over-shoulder",
+   "sandbag-clean-over-box",
+   "medicine-ball-clean"
+  ],
+  "intensity": 2,
+  "impact": "low",
+  "skill": 2,
+  "description": "Stand over a sandbag with the feet hip width apart, hinge and grip it from underneath. Pull it up to the lap, then drive the hips forward hard and pop the bag up to rest high on your chest with the arms wrapped under it. Stand tall, then lower the bag back to the floor.",
+  "cues": [
+   "Keep the back flat when you pick up the bag.",
+   "Use a fast hip drive, not the arms, to lift it.",
+   "Catch the bag high on the chest with the elbows under it."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "sandbag-clean-over-box": {
+  "kind": "power",
+  "patterns": [
+   "olympic",
+   "hinge"
+  ],
+  "targets": {
+   "primary": [
+    "glutes",
+    "hamstrings",
+    "lower_back"
+   ],
+   "secondary": [
+    "quads",
+    "upper_back",
+    "core"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "conditioning"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    5,
+    10
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 20,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "sandbag",
+     "count": 1
+    },
+    {
+     "item": "box",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "dumbbell-power-clean",
+   "sandbag-clean",
+   "medicine-ball-clean"
+  ],
+  "related": [
+   "sandbag-clean"
+  ],
+  "intensity": 3,
+  "impact": "low",
+  "skill": 2,
+  "description": "Stand next to a box with a sandbag on the floor in front of you. Clean the bag up to your chest and then push or toss it over the box so it lands on the other side. Move around to the bag and repeat from that side.",
+  "cues": [
+   "Keep the back flat on every pick up.",
+   "Use the hips to lift the bag, then push it over.",
+   "Step around the box quickly but under control."
+  ],
+  "confidence": "medium",
+  "notes": "The exact rule for getting to the other side (step around or jump over) is not given."
+ },
+ "sandbag-clean-over-shoulder": {
+  "kind": "power",
+  "patterns": [
+   "olympic",
+   "hinge"
+  ],
+  "targets": {
+   "primary": [
+    "glutes",
+    "hamstrings",
+    "lower_back"
+   ],
+   "secondary": [
+    "quads",
+    "upper_back",
+    "traps",
+    "core"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets",
+   "conditioning"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "alternating",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    3,
+    8
+   ]
+  },
+  "rep_s": 4,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "sandbag",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "dumbbell-power-clean",
+   "sandbag-clean",
+   "medicine-ball-clean"
+  ],
+  "related": [
+   "sandbag-shoulder-carry"
+  ],
+  "intensity": 3,
+  "impact": "low",
+  "skill": 2,
+  "description": "Stand over a sandbag, squat down and wrap your arms around it. Lift it to your lap, then drive the hips forward and toss the bag over one shoulder so it drops behind you. Turn to the bag and repeat, sending it over the other shoulder.",
+  "cues": [
+   "Get the bag to the lap first, then explode up.",
+   "Finish with the hips fully open.",
+   "Change shoulders every rep."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "sandbag-deadlift": {
+  "kind": "strength",
+  "patterns": [
+   "hinge"
+  ],
+  "targets": {
+   "primary": [
+    "glutes",
+    "hamstrings"
+   ],
+   "secondary": [
+    "lower_back",
+    "forearms",
+    "quads",
+    "upper_back"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    12
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "sandbag",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "kettlebell-deadlift",
+   "dumbbell-deadlift",
+   "bodyweight-good-mornings"
+  ],
+  "related": [
+   "sandbag-clean"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Stand with a sandbag on the floor between or in front of your feet. Push the hips back, bend the knees and grip the handles or the bag with a flat back. Stand up by driving the hips forward, then lower the bag back down the same way.",
+  "cues": [
+   "Keep the bag close to your legs.",
+   "Keep the back flat from start to finish.",
+   "Squeeze the glutes at the top."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "sandbag-front-rack-walk": {
+  "kind": "strength",
+  "patterns": [
+   "carry"
+  ],
+  "targets": {
+   "primary": [
+    "core",
+    "upper_back"
+   ],
+   "secondary": [
+    "biceps",
+    "shoulders",
+    "quads"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "distance",
+   "hold"
+  ],
+  "default_mode": "distance",
+  "typical": {
+   "distance_m": [
+    20,
+    50
+   ],
+   "hold_s": [
+    20,
+    45
+   ]
+  },
+  "rep_s": null,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "sandbag",
+     "count": 1
+    },
+    {
+     "item": "open_floor",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "front-rack-carry"
+  ],
+  "related": [
+   "sandbag-carry",
+   "sandbag-front-squat"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Clean a sandbag up so it rests on your forearms high against the chest, elbows in front. Stand tall and walk for the set distance, or stand still and hold it. Lower the bag to the floor with control at the end.",
+  "cues": [
+   "Keep the elbows high so the bag stays up.",
+   "Do not lean back to hold the weight.",
+   "Breathe behind a tight stomach."
+  ],
+  "confidence": "medium",
+  "notes": "The gym also uses the name for a standing hold, so both distance and hold are given. Close to sandbag-carry; the grip differs."
+ },
+ "sandbag-front-squat": {
+  "kind": "strength",
+  "patterns": [
+   "squat"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "core",
+    "upper_back"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "strength_sets",
+   "conditioning"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    15
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "sandbag",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "goblet-squat",
+   "squat"
+  ],
+  "related": [
+   "sandbag-squat"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Hold a sandbag high on your chest, resting on the forearms with the elbows forward. Squat down until the hips are below the knees, keeping the chest up. Stand back up to full height.",
+  "cues": [
+   "Keep the elbows up so the bag does not pull you forward.",
+   "Push the knees out over the toes.",
+   "Drive up through the whole foot."
+  ],
+  "confidence": "high",
+  "notes": "Close to sandbag-squat, which the gym also calls the bear hug squat; the hold differs."
+ },
+ "sandbag-gut-carry": {
+  "kind": "strength",
+  "patterns": [
+   "carry"
+  ],
+  "targets": {
+   "primary": [
+    "core",
+    "biceps"
+   ],
+   "secondary": [
+    "upper_back",
+    "lower_back",
+    "forearms",
+    "quads"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "strength_sets",
+   "conditioning"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "distance"
+  ],
+  "default_mode": "distance",
+  "typical": {
+   "distance_m": [
+    20,
+    50
+   ]
+  },
+  "rep_s": null,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "sandbag",
+     "count": 1
+    },
+    {
+     "item": "open_floor",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "front-rack-carry",
+   "farmer-carry"
+  ],
+  "related": [
+   "sandbag-carry"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Pick up a sandbag and hold it low against your stomach, with the arms curled under it. Stand tall and walk forward for the set distance. Set the bag down with a flat back.",
+  "cues": [
+   "Curl the bag in tight to the body.",
+   "Do not lean back to balance the weight.",
+   "Keep the steps short and quick."
+  ],
+  "confidence": "medium",
+  "notes": ""
+ },
+ "sandbag-hug-hold": {
+  "kind": "strength",
+  "patterns": [
+   "carry"
+  ],
+  "targets": {
+   "primary": [
+    "core",
+    "upper_back"
+   ],
+   "secondary": [
+    "biceps",
+    "lower_back"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "hold"
+  ],
+  "default_mode": "hold",
+  "typical": {
+   "hold_s": [
+    20,
+    45
+   ]
+  },
+  "rep_s": null,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "sandbag",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "double-kettlebell-front-rack-hold",
+   "dumbbell-front-rack-hold",
+   "farmer-hold"
+  ],
+  "related": [
+   "sandbag-carry"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Pick up a sandbag and hug it tight to your chest with both arms. Stand tall and hold still for the set time. Lower the bag to the floor with a flat back.",
+  "cues": [
+   "Lock the hands around the bag.",
+   "Stand tall with the ribs down.",
+   "Breathe slowly and stay braced."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "sandbag-reverse-lunge": {
+  "kind": "strength",
+  "patterns": [
+   "lunge"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "hamstrings",
+    "core",
+    "upper_back"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "either",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    6,
+    12
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "sandbag",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "goblet-reverse-lunge",
+   "dumbbell-reverse-lunge",
+   "reverse-lunge"
+  ],
+  "related": [
+   "sandbag-walking-lunge"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Stand tall and hug a sandbag to your chest. Step one foot back and lower until the back knee nearly touches the floor, then push through the front foot to return to standing. Repeat on the other leg, or do all reps on one side first.",
+  "cues": [
+   "Take a long enough step back to keep the front shin upright.",
+   "Keep the bag high and the chest up.",
+   "Push up through the front heel."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "sandbag-shoulder-carry": {
+  "kind": "strength",
+  "patterns": [
+   "carry"
+  ],
+  "targets": {
+   "primary": [
+    "core",
+    "obliques",
+    "upper_back"
+   ],
+   "secondary": [
+    "traps",
+    "quads",
+    "glutes"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets",
+   "conditioning"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "distance"
+  ],
+  "default_mode": "distance",
+  "typical": {
+   "distance_m": [
+    20,
+    50
+   ]
+  },
+  "rep_s": null,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "sandbag",
+     "count": 1
+    },
+    {
+     "item": "open_floor",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "offset-dumbbell-carry",
+   "offset-carry",
+   "dumbbell-suitcase-carry"
+  ],
+  "related": [
+   "sandbag-clean-over-shoulder",
+   "sandbag-carry"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Lift a sandbag onto one shoulder and hold it there with both hands. Stand tall and walk for the set distance, then move the bag to the other shoulder and walk again. Keep the trunk straight under the uneven load.",
+  "cues": [
+   "Do not lean away from the bag.",
+   "Hold the bag tight so it does not slide.",
+   "Change shoulders halfway through."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "sandbag-shoulder-lunge": {
+  "kind": "strength",
+  "patterns": [
+   "lunge"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "core",
+    "obliques",
+    "hamstrings"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "alternating",
+  "dose_modes": [
+   "distance",
+   "reps"
+  ],
+  "default_mode": "distance",
+  "typical": {
+   "distance_m": [
+    10,
+    30
+   ],
+   "reps": [
+    6,
+    12
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "sandbag",
+     "count": 1
+    },
+    {
+     "item": "open_floor",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "single-arm-dumbbell-front-rack-walking-lunge",
+   "dumbbell-walking-lunge",
+   "walking-lunge"
+  ],
+  "related": [
+   "sandbag-walking-lunge",
+   "sandbag-shoulder-carry"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Put a sandbag on one shoulder and hold it with both hands. Walk forward in lunges, lowering the back knee toward the floor on each step. Move the bag to the other shoulder halfway through the distance.",
+  "cues": [
+   "Keep the trunk upright; do not lean away from the bag.",
+   "Lower the back knee with control.",
+   "Change shoulders halfway."
+  ],
+  "confidence": "medium",
+  "notes": ""
+ },
+ "sandbag-squat": {
+  "kind": "strength",
+  "patterns": [
+   "squat"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "core",
+    "upper_back",
+    "biceps"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets",
+   "conditioning"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    15
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "sandbag",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "goblet-squat",
+   "squat"
+  ],
+  "related": [
+   "sandbag-carry"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Hug a sandbag tight to your chest with both arms wrapped around it. Squat down until the hips are below the knees, keeping the chest up. Stand back up to full height.",
+  "cues": [
+   "Keep the bag pinned high on the chest.",
+   "Sit between the heels with the knees out.",
+   "Stand all the way up each rep."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "sandbag-walking-lunge": {
+  "kind": "strength",
+  "patterns": [
+   "lunge"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "hamstrings",
+    "core",
+    "upper_back"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "strength_sets",
+   "conditioning"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "alternating",
+  "dose_modes": [
+   "distance",
+   "reps"
+  ],
+  "default_mode": "distance",
+  "typical": {
+   "distance_m": [
+    10,
+    30
+   ],
+   "reps": [
+    6,
+    12
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "sandbag",
+     "count": 1
+    },
+    {
+     "item": "open_floor",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "goblet-walking-lunge",
+   "dumbbell-walking-lunge",
+   "walking-lunge"
+  ],
+  "related": [
+   "sandbag-reverse-lunge",
+   "sandbag-shoulder-lunge"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Hug a sandbag to your chest or hold it on your shoulders. Step forward and lower until both knees are bent near 90 degrees, then stand and bring the back foot through into the next step. Keep walking forward for the set distance.",
+  "cues": [
+   "Keep the trunk upright.",
+   "Lower the back knee softly toward the floor.",
+   "Push through the front heel to stand."
+  ],
+  "confidence": "high",
+  "notes": "Merged from: Sandbag Lunge."
+ },
+ "sled-drag": {
+  "kind": "strength",
+  "patterns": [
+   "locomotion"
+  ],
+  "targets": {
+   "primary": [
+    "glutes",
+    "quads"
+   ],
+   "secondary": [
+    "hamstrings",
+    "calves",
+    "core"
+   ]
+  },
+  "fits": [
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "distance"
+  ],
+  "default_mode": "distance",
+  "typical": {
+   "distance_m": [
+    20,
+    40
+   ]
+  },
+  "rep_s": null,
+  "setup_s": 60,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "sled",
+     "count": 1
+    },
+    {
+     "item": "open_floor",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "dumbbell-walking-lunge",
+   "plate-push"
+  ],
+  "related": [
+   "sled-push",
+   "sled-pull"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Clip a loaded sled to a harness or hold its straps behind you. Lean forward and walk with strong steps, pulling the sled behind you. Keep going for the set distance.",
+  "cues": [
+   "Lean forward from the ankles.",
+   "Drive each step through the whole foot.",
+   "Keep the stomach tight."
+  ],
+  "confidence": "medium",
+  "notes": "Written as a forward drag facing away from the sled; reverse-sled-drag is the backward version."
+ },
+ "sled-pull": {
+  "kind": "strength",
+  "patterns": [
+   "pull_horizontal"
+  ],
+  "targets": {
+   "primary": [
+    "lats",
+    "upper_back",
+    "biceps"
+   ],
+   "secondary": [
+    "forearms",
+    "core",
+    "lower_back"
+   ]
+  },
+  "fits": [
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "alternating",
+  "dose_modes": [
+   "distance"
+  ],
+  "default_mode": "distance",
+  "typical": {
+   "distance_m": [
+    15,
+    30
+   ]
+  },
+  "rep_s": null,
+  "setup_s": 60,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "sled",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "banded-bent-over-row",
+   "single-arm-dumbbell-row",
+   "kettlebell-gorilla-row"
+  ],
+  "related": [
+   "sled-push"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Stand facing a loaded sled that is tied to a long rope. With the knees bent and the back flat, pull the rope in hand over hand so the sled slides toward you. Keep pulling until the sled reaches you.",
+  "cues": [
+   "Sit the hips back and keep the back flat.",
+   "Pull each hand all the way to the hip.",
+   "Keep the rope moving without long stops."
+  ],
+  "confidence": "low",
+  "notes": "The aliases mix two movements: a hand-over-hand rope pull (written here) and a sprint pulling the sled behind (see sled-drag). The rope has no word in the equipment list."
+ },
+ "sled-push": {
+  "kind": "strength",
+  "patterns": [
+   "locomotion",
+   "push_horizontal"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "glutes",
+    "calves"
+   ],
+   "secondary": [
+    "shoulders",
+    "chest",
+    "triceps",
+    "core"
+   ]
+  },
+  "fits": [
+   "strength_sets",
+   "conditioning"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "distance"
+  ],
+  "default_mode": "distance",
+  "typical": {
+   "distance_m": [
+    15,
+    40
+   ]
+  },
+  "rep_s": null,
+  "setup_s": 60,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "sled",
+     "count": 1
+    },
+    {
+     "item": "open_floor",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "dumbbell-walking-lunge",
+   "plate-push"
+  ],
+  "related": [
+   "plate-push"
+  ],
+  "intensity": 3,
+  "impact": "none",
+  "skill": 1,
+  "description": "Hold the upright poles of a loaded sled with the arms bent or straight and lean in at a low angle. Drive the legs in short, powerful steps to push the sled forward. Keep pushing for the set distance.",
+  "cues": [
+   "Keep the body in a straight line from head to heel.",
+   "Drive through the balls of the feet.",
+   "Keep the arms firm so the legs do the work."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "burpee-over-sandbag": {
+  "kind": "cardio",
+  "patterns": [
+   "jump",
+   "push_horizontal"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "chest",
+    "glutes"
+   ],
+   "secondary": [
+    "triceps",
+    "shoulders",
+    "core",
+    "calves"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "conditioning"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    5,
+    15
+   ]
+  },
+  "rep_s": 4,
+  "setup_s": 10,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "burpee-over-line",
+   "burpee"
+  ],
+  "related": [
+   "lateral-burpee-over-sandbag",
+   "burpee-over-dumbbell",
+   "burpee-over-kettlebell"
+  ],
+  "intensity": 3,
+  "impact": "high",
+  "skill": 1,
+  "description": "Stand facing a sandbag lying on the floor. Drop to the floor in front of it, touch the chest down, then push up, jump the feet in and jump over the bag. Turn around and repeat from the other side.",
+  "cues": [
+   "Land softly on bent knees.",
+   "Keep the hips in line with the body at the bottom.",
+   "Use the arms to help the jump."
+  ],
+  "confidence": "high",
+  "notes": "The sandbag is only an obstacle to clear; any low object will do, so no equipment is listed."
+ },
+ "lateral-burpee-over-sandbag": {
+  "kind": "cardio",
+  "patterns": [
+   "jump",
+   "push_horizontal"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "chest",
+    "glutes"
+   ],
+   "secondary": [
+    "triceps",
+    "shoulders",
+    "core",
+    "calves"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "conditioning"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    5,
+    15
+   ]
+  },
+  "rep_s": 4,
+  "setup_s": 10,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "burpee-over-line",
+   "burpee"
+  ],
+  "related": [
+   "burpee-over-sandbag",
+   "lateral-burpee-over-dumbbell",
+   "lateral-burpee-over-kettlebell"
+  ],
+  "intensity": 3,
+  "impact": "high",
+  "skill": 1,
+  "description": "Stand beside a sandbag lying on the floor, side on to it. Drop down with the chest to the floor parallel to the bag, push up, jump the feet in and jump sideways over the bag with both feet. Go straight into the next burpee on the other side.",
+  "cues": [
+   "Keep the body parallel to the bag.",
+   "Jump off both feet and land on both feet.",
+   "Bend the knees to land softly."
+  ],
+  "confidence": "high",
+  "notes": "The sandbag is only an obstacle to clear; any low object will do, so no equipment is listed."
+ },
+ "weighted-run": {
+  "kind": "cardio",
+  "patterns": [
+   "locomotion"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "glutes",
+    "calves"
+   ],
+   "secondary": [
+    "hamstrings",
+    "core"
+   ]
+  },
+  "fits": [
+   "conditioning"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "distance"
+  ],
+  "default_mode": "distance",
+  "typical": {
+   "distance_m": [
+    200,
+    800
+   ]
+  },
+  "rep_s": null,
+  "setup_s": 30,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "weight_vest",
+     "count": 1
+    },
+    {
+     "item": "run_route",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "run",
+   "medicine-ball-run"
+  ],
+  "related": [
+   "run"
+  ],
+  "intensity": 3,
+  "impact": "low",
+  "skill": 1,
+  "description": "Put on a weight vest and fasten it so it sits tight. Run the set distance at a steady, hard pace. Slow to a walk at the end to recover.",
+  "cues": [
+   "Fasten the vest tight so it does not bounce.",
+   "Take shorter, quicker steps than usual.",
+   "Stay tall and keep the arms relaxed."
+  ],
+  "confidence": "medium",
+  "notes": "The gym lists a weight vest; it may also have meant running with a carried weight."
+ },
+ "weighted-child-pose": {
+  "kind": "stretch",
+  "patterns": [
+   "stretch"
+  ],
+  "targets": {
+   "primary": [
+    "lower_back",
+    "hips"
+   ],
+   "secondary": [
+    "lats",
+    "glutes"
+   ]
+  },
+  "fits": [
+   "hold_sequence",
+   "cool_down"
+  ],
+  "position": "kneeling",
+  "end_position": "kneeling",
+  "side_mode": "both",
+  "dose_modes": [
+   "hold"
+  ],
+  "default_mode": "hold",
+  "typical": {
+   "hold_s": [
+    30,
+    60
+   ]
+  },
+  "rep_s": null,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "plate",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "any_weight",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "childs-pose"
+  ],
+  "related": [
+   "childs-pose"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Kneel and sit the hips back toward the heels with the arms reaching forward on the floor. Have a partner set a light plate on your lower back, over the hips, or place it there before you sink back. Relax under the weight and let it ease the hips down for the hold.",
+  "cues": [
+   "Use a light plate; the stretch should stay gentle.",
+   "Breathe out slowly and let the hips sink.",
+   "Keep the arms long on the floor."
+  ],
+  "confidence": "low",
+  "notes": "Where the weight goes is not stated: written with the plate on the lower back; the gym may mean holding a plate in the outstretched hands for a lat stretch."
+ },
+ "cuff-raise": {
+  "kind": "strength",
+  "patterns": [
+   "isolation_upper"
+  ],
+  "targets": {
+   "primary": [
+    "shoulders"
+   ],
+   "secondary": [
+    "upper_back"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    10,
+    15
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "dumbbell",
+     "count": 2
+    }
+   ],
+   [
+    {
+     "item": "any_weight",
+     "count": 2
+    }
+   ]
+  ],
+  "substitutes": [
+   "banded-external-rotation",
+   "dumbbell-external-rotation",
+   "shoulder-external-rotation"
+  ],
+  "related": [
+   "dumbbell-external-rotation"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Stand holding a light weight in each hand with the upper arms out to the sides at shoulder height and the elbows bent to 90 degrees, forearms pointing down. Rotate at the shoulders to lift the forearms until they point up. Lower them back down slowly.",
+  "cues": [
+   "Use a very light weight.",
+   "Keep the elbows at shoulder height the whole time.",
+   "Move slowly in both directions."
+  ],
+  "confidence": "low",
+  "notes": "Unclear from the name; read as a rotator cuff raise (external rotation with the arms out to the sides)."
+ },
+ "floor-plate-press": {
+  "kind": "strength",
+  "patterns": [
+   "push_horizontal"
+  ],
+  "targets": {
+   "primary": [
+    "chest",
+    "triceps"
+   ],
+   "secondary": [
+    "shoulders"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "supine",
+  "end_position": "supine",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    10,
+    20
+   ]
+  },
+  "rep_s": 2,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "plate",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "any_weight",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "dumbbell-floor-press",
+   "push-up"
+  ],
+  "related": [
+   "barbell-floor-press",
+   "dumbbell-floor-press"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Lie on your back with the knees bent and hold a weight plate with both hands at your chest. Press the plate straight up until the arms are straight. Lower it back to the chest with control.",
+  "cues": [
+   "Keep the elbows at about 45 degrees from the body.",
+   "Press straight up over the chest.",
+   "Keep the feet flat and the back still."
+  ],
+  "confidence": "medium",
+  "notes": ""
+ },
+ "overhead-plate-sit-up": {
+  "kind": "strength",
+  "patterns": [
+   "core_flex"
+  ],
+  "targets": {
+   "primary": [
+    "core",
+    "hip_flexors"
+   ],
+   "secondary": [
+    "shoulders"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets",
+   "conditioning"
+  ],
+  "position": "supine",
+  "end_position": "supine",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    10,
+    20
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "plate",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "any_weight",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "weighted-sit-up",
+   "medicine-ball-overhead-reaching-sit-up",
+   "sit-up"
+  ],
+  "related": [
+   "weighted-sit-up"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Lie on your back with the knees bent and hold a weight plate with straight arms above your face. Sit all the way up while keeping the plate locked out over your head. Roll back down with control until the shoulders touch the floor.",
+  "cues": [
+   "Keep the arms straight and the plate over the shoulders.",
+   "Lead with the chest, not the arms.",
+   "Lower down slowly."
+  ],
+  "confidence": "medium",
+  "notes": ""
+ },
+ "plate-curl": {
+  "kind": "strength",
+  "patterns": [
+   "isolation_upper"
+  ],
+  "targets": {
+   "primary": [
+    "biceps"
+   ],
+   "secondary": [
+    "forearms"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    10,
+    15
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "plate",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "dumbbell-curl",
+   "banded-curl"
+  ],
+  "related": [
+   "dumbbell-curl"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Stand tall and hold a weight plate at your thighs with a hand on each side of it. Bend the elbows to curl the plate up toward your chest. Lower it slowly back down.",
+  "cues": [
+   "Keep the elbows at your sides.",
+   "Do not swing the body.",
+   "Squeeze the plate hard with both hands."
+  ],
+  "confidence": "medium",
+  "notes": ""
+ },
+ "plate-deadlift": {
+  "kind": "strength",
+  "patterns": [
+   "hinge"
+  ],
+  "targets": {
+   "primary": [
+    "hamstrings",
+    "glutes"
+   ],
+   "secondary": [
+    "lower_back",
+    "forearms"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    10,
+    15
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "plate",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "dumbbell-deadlift",
+   "kettlebell-deadlift",
+   "bodyweight-good-mornings"
+  ],
+  "related": [
+   "sandbag-deadlift"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Stand with a weight plate on the floor in front of your feet. Hinge at the hips, bend the knees and grip the plate on both sides with a flat back. Stand up by driving the hips forward, then lower the plate back to the floor.",
+  "cues": [
+   "Hinge from the hips and keep the back flat.",
+   "Keep the plate close to the legs.",
+   "Stand fully tall at the top."
+  ],
+  "confidence": "medium",
+  "notes": ""
+ },
+ "plate-front-raise": {
+  "kind": "strength",
+  "patterns": [
+   "isolation_upper"
+  ],
+  "targets": {
+   "primary": [
+    "shoulders"
+   ],
+   "secondary": [
+    "upper_back",
+    "core"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    10,
+    15
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "plate",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "dumbbell-front-raise"
+  ],
+  "related": [
+   "standing-single-arm-plate-front-raise",
+   "plate-front-raise-drop-catch",
+   "dumbbell-front-raise"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Stand tall and hold a weight plate at your thighs with a hand on each side. Keep the arms almost straight and raise the plate in front of you to shoulder height or a little above. Lower it slowly back to the thighs.",
+  "cues": [
+   "Do not lean back or swing.",
+   "Keep a soft bend in the elbows.",
+   "Lower the plate slower than you lift it."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "plate-front-raise-drop-catch": {
+  "kind": "strength",
+  "patterns": [
+   "isolation_upper"
+  ],
+  "targets": {
+   "primary": [
+    "shoulders"
+   ],
+   "secondary": [
+    "forearms",
+    "upper_back"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    6,
+    10
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "plate",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "dumbbell-front-raise",
+   "plate-front-raise"
+  ],
+  "related": [],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 2,
+  "description": "Stand tall and hold a light weight plate in front of your thighs with a hand on each side. Raise it to shoulder height with nearly straight arms, let go for a moment so it drops a short way, and catch it again. Lower the plate back to the thighs.",
+  "cues": [
+   "Use a light plate.",
+   "Let it drop only a few centimetres before you catch it.",
+   "Keep the arms up at shoulder height for the catch."
+  ],
+  "confidence": "low",
+  "notes": "The drop and catch is read from the name only; check how the gym does it."
+ }
+}

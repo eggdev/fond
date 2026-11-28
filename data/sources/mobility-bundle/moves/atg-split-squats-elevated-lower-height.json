@@ -1,0 +1,40 @@
+{
+  "id": "atg-split-squats-elevated-lower-height",
+  "name": "ATG Split Squat Low Elevation",
+  "kind": "strength",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+    "knees",
+    "quads",
+    "hip_flexors",
+    "ankles",
+    "glutes"
+  ],
+  "unilateral": true,
+  "description": "Place the front foot on a stack of plates about 20 cm high and step the other leg far back onto the ball of the foot. Sink the hips and let the front knee travel well past the toes until the front heel nearly meets the hips. Press back up.",
+  "cues": [
+    "Keep the front heel down.",
+    "Let the knee go forward past the toes.",
+    "Stay tall through the chest."
+  ],
+  "mode": "reps",
+  "rep_s": 2.7,
+  "equipment": [
+    "weight"
+  ],
+  "videos": [
+    "c693708aa7a042d480f811c05bd063f0"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "own",
+    "limits": ""
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "Filmed from the side at an angle, about 2.7 s per rep. The step is a stack of weight plates. The step is not drawn, so the front foot rests in the air at its height. The three ATG split squat cards differ only in the step height."
+}

@@ -1,0 +1,39 @@
+{
+  "id": "kneeling-cable-anchored-rotation",
+  "name": "Kneeling Cable Anchored Rotation",
+  "kind": "strength",
+  "position": "kneeling",
+  "end_position": "kneeling",
+  "targets": [
+    "obliques",
+    "core",
+    "shoulders",
+    "hips"
+  ],
+  "unilateral": true,
+  "description": "Kneel tall on one knee beside a cable stack, with the leg nearest the cable stretched out to the side and that foot pressed flat. Hold the handle in both hands with the arms long, then turn the chest and arms away from the cable across the body. Return slowly toward the cable.",
+  "cues": [
+    "Keep the hips still and square; turn from the trunk.",
+    "Keep the arms long and the handle at chest height.",
+    "Control the return."
+  ],
+  "mode": "reps",
+  "rep_s": 2.6,
+  "equipment": [
+    "cable"
+  ],
+  "videos": [
+    "4ba61712e94c4d8d90be8f4ce6b30919"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "own",
+    "limits": "The cable and handle are not drawn."
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "Filmed from the front and at angles, about 2.5 to 3 s per turn and return. A band could replace the cable. The extended leg is on the cable side in the clip."
+}

@@ -1,0 +1,25 @@
+{
+ "provider": "loom",
+ "id": "50beae4284644b7ab16a39fb245e919d",
+ "share_url": "https://www.loom.com/share/50beae4284644b7ab16a39fb245e919d",
+ "oembed_url": "https://www.loom.com/v1/oembed?url=https%3A%2F%2Fwww.loom.com%2Fshare%2F50beae4284644b7ab16a39fb245e919d",
+ "fetched_at": "2026-11-16T15:18:18Z",
+ "status": "ok",
+ "http_status": 200,
+ "error": null,
+ "blocks_linking": 4,
+ "oembed": {
+  "type": "video",
+  "version": "1.0",
+  "html": "<iframe src=\"https://www.loom.com/embed/50beae4284644b7ab16a39fb245e919d\" frameborder=\"0\" width=\"1920\" height=\"1440\" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>",
+  "height": 1440,
+  "width": 1920,
+  "provider_name": "Loom",
+  "provider_url": "https://www.loom.com",
+  "thumbnail_height": 1440,
+  "thumbnail_width": 1920,
+  "thumbnail_url": "https://cdn.loom.com/sessions/thumbnails/50beae4284644b7ab16a39fb245e919d-00001.gif",
+  "duration": 21.061667,
+  "title": "Assisted Cossack Squats"
+ }
+}

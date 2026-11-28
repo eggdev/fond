@@ -1,0 +1,705 @@
+{
+  "video_id": "w2TfswY2_rg",
+  "title": "30 Min Yoga For Tight & Sore Hips, Glutes, Hamstrings, & Quads | Post Workout Yoga  ➤ Day 13",
+  "url": "https://www.youtube.com/watch?v=w2TfswY2_rg",
+  "duration_s": 1744,
+  "workout_start_s": 116,
+  "workout_end_s": 1648,
+  "style": "yoga",
+  "focus": [
+    "hips",
+    "glutes",
+    "hamstrings"
+  ],
+  "equipment": [],
+  "notes": "Slow hip-opening practice with long holds. Each side runs crossed-leg downward dog, figure four child's pose, lizard, pigeon, fire log and a seated twist, linked by short vinyasas. A pillow or block under the hip in pigeon is optional.",
+  "segments": [
+    {
+      "n": 1,
+      "start_s": 116,
+      "end_s": 211,
+      "phase": "warmup",
+      "name": "Child's Pose",
+      "exercise_id": "childs-pose",
+      "kind": "rest",
+      "mode": "hold",
+      "position": "kneeling",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "lower_back",
+        "hips",
+        "shoulders"
+      ],
+      "description": "Kneel at the back of the mat with the knees slightly apart. Sit back toward the heels, reach the arms forward and rest the chest down toward the floor.",
+      "cues": [
+        "Breathe in deeply and exhale slowly to sink deeper"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 2,
+      "start_s": 211,
+      "end_s": 232,
+      "phase": "warmup",
+      "name": "Downward-Facing Dog",
+      "exercise_id": "downward-facing-dog",
+      "kind": "yoga_pose",
+      "mode": "hold",
+      "position": "downward_dog",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "hamstrings",
+        "calves",
+        "shoulders"
+      ],
+      "description": "From all fours, tuck the toes under, press into the hands and feet and lift the hips up and back into an upside-down V shape.",
+      "cues": [
+        "Drop the shoulders away from the ears"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 3,
+      "start_s": 232,
+      "end_s": 255,
+      "phase": "warmup",
+      "name": "Downward-Facing Dog",
+      "exercise_id": "downward-facing-dog",
+      "kind": "mobility",
+      "mode": "reps",
+      "position": "downward_dog",
+      "side": "alternating",
+      "reps": null,
+      "variation": "pedaling the feet and rocking side to side",
+      "targets": [
+        "hamstrings",
+        "calves"
+      ],
+      "description": "In downward-facing dog, bend one knee and then the other to walk out the legs, and rock the hips gently from side to side.",
+      "cues": [
+        "Move in any way that releases the backs of the legs"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 4,
+      "start_s": 255,
+      "end_s": 284,
+      "phase": "warmup",
+      "name": "Downward-Facing Dog",
+      "exercise_id": "downward-facing-dog",
+      "kind": "yoga_pose",
+      "mode": "hold",
+      "position": "downward_dog",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "hamstrings",
+        "calves",
+        "shoulders"
+      ],
+      "description": "Hold downward-facing dog with the hips high and the legs reaching long.",
+      "cues": [
+        "Drop the shoulders away from the ears",
+        "Spread the fingers wide",
+        "Let the chest sink toward the mat on each exhale"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 5,
+      "start_s": 284,
+      "end_s": 313,
+      "phase": "warmup",
+      "name": "Vinyasa",
+      "exercise_id": "vinyasa",
+      "kind": "yoga_pose",
+      "mode": "flow",
+      "position": "plank",
+      "side": "both",
+      "reps": null,
+      "sequence": [
+        "Plank",
+        "Chaturanga",
+        "Upward-Facing Dog",
+        "Downward-Facing Dog"
+      ],
+      "targets": [
+        "arms",
+        "chest",
+        "core",
+        "spine"
+      ],
+      "description": "Shift forward from downward dog into plank, lower down through chaturanga, open the chest into upward-facing dog, then press back to downward dog.",
+      "cues": [
+        "Lower with knees, chest and chin if chaturanga is too hard",
+        "Lengthen the neck in upward dog"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 6,
+      "start_s": 313,
+      "end_s": 355,
+      "phase": "main",
+      "name": "Downward-Facing Dog",
+      "exercise_id": "downward-facing-dog",
+      "kind": "stretch",
+      "mode": "hold",
+      "position": "downward_dog",
+      "side": "right",
+      "reps": null,
+      "variation": "one foot crossed over behind the other leg",
+      "targets": [
+        "calves",
+        "hamstrings"
+      ],
+      "description": "From downward dog, lift one leg, bend the knee and cross that foot over the standing leg. Rest the ball of the crossed foot on the mat and sink the standing heel toward the floor.",
+      "cues": [
+        "Keep the hips square",
+        "Let the chest sink toward the mat"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 7,
+      "start_s": 355,
+      "end_s": 422,
+      "phase": "main",
+      "name": "Figure Four Child's Pose",
+      "exercise_id": "figure-four-childs-pose",
+      "kind": "stretch",
+      "mode": "hold",
+      "position": "kneeling",
+      "side": "right",
+      "reps": null,
+      "targets": [
+        "glutes",
+        "hips"
+      ],
+      "description": "From plank, draw one knee to the chest, then push back and place that ankle on top of the other knee. Bend the standing knee and sit back toward the heel with the ankle staying on the knee.",
+      "cues": [
+        "Keep the ankle resting on top of the knee"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 8,
+      "start_s": 422,
+      "end_s": 443,
+      "phase": "main",
+      "name": "Vinyasa",
+      "exercise_id": "vinyasa",
+      "kind": "yoga_pose",
+      "mode": "flow",
+      "position": "plank",
+      "side": "both",
+      "reps": null,
+      "variation": "with a knee-to-chest from plank",
+      "sequence": [
+        "Downward-Facing Dog",
+        "Plank",
+        "Knee to Chest",
+        "Plank",
+        "Chaturanga",
+        "Upward-Facing Dog",
+        "Downward-Facing Dog"
+      ],
+      "targets": [
+        "arms",
+        "chest",
+        "core",
+        "spine"
+      ],
+      "description": "Press up to downward dog and shift into plank. Draw one knee to the chest and step it back, lower through chaturanga, lift into upward dog and press back to downward dog.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 9,
+      "start_s": 443,
+      "end_s": 490,
+      "phase": "main",
+      "name": "Downward-Facing Dog",
+      "exercise_id": "downward-facing-dog",
+      "kind": "stretch",
+      "mode": "hold",
+      "position": "downward_dog",
+      "side": "left",
+      "reps": null,
+      "variation": "one foot crossed over behind the other leg",
+      "targets": [
+        "calves",
+        "hamstrings"
+      ],
+      "description": "From downward dog, lift one leg, bend the knee and cross that foot over the standing leg. Rest the ball of the crossed foot on the mat and sink the standing heel toward the floor.",
+      "cues": [
+        "Keep the hips square",
+        "Release deeper on each exhale"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 10,
+      "start_s": 490,
+      "end_s": 537,
+      "phase": "main",
+      "name": "Figure Four Child's Pose",
+      "exercise_id": "figure-four-childs-pose",
+      "kind": "stretch",
+      "mode": "hold",
+      "position": "kneeling",
+      "side": "left",
+      "reps": null,
+      "targets": [
+        "glutes",
+        "hips",
+        "lower_back"
+      ],
+      "description": "From plank, draw one knee to the chest, then push back and place that ankle on top of the other knee. Bend the standing knee and sit back toward the heel with the ankle staying on the knee.",
+      "cues": [
+        "Flex the crossed foot",
+        "Sit back as far toward the heel as you can"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 11,
+      "start_s": 537,
+      "end_s": 557,
+      "phase": "main",
+      "name": "Vinyasa",
+      "exercise_id": "vinyasa",
+      "kind": "yoga_pose",
+      "mode": "flow",
+      "position": "plank",
+      "side": "both",
+      "reps": null,
+      "variation": "with a knee-to-chest from plank",
+      "sequence": [
+        "Plank",
+        "Knee to Chest",
+        "Plank",
+        "Chaturanga",
+        "Upward-Facing Dog",
+        "Downward-Facing Dog"
+      ],
+      "targets": [
+        "arms",
+        "chest",
+        "core",
+        "spine"
+      ],
+      "description": "Come into plank and draw one knee to the chest, step it back, lower through chaturanga, lift into upward dog and press back to downward dog.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 12,
+      "start_s": 557,
+      "end_s": 568,
+      "phase": "main",
+      "name": "Three-Legged Dog",
+      "exercise_id": "three-legged-dog",
+      "kind": "yoga_pose",
+      "mode": "hold",
+      "position": "downward_dog",
+      "side": "right",
+      "reps": null,
+      "targets": [
+        "hamstrings",
+        "glutes",
+        "shoulders"
+      ],
+      "description": "From downward dog, reach one straight leg up toward the sky and hold it there.",
+      "cues": [
+        "Lift as high as you can without worrying about the height"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 13,
+      "start_s": 568,
+      "end_s": 600,
+      "phase": "main",
+      "name": "Lizard Pose",
+      "exercise_id": "lizard-pose",
+      "kind": "yoga_pose",
+      "mode": "hold",
+      "position": "standing",
+      "side": "right",
+      "reps": null,
+      "variation": "back knee lifted, hands on the mat",
+      "targets": [
+        "hips",
+        "inner_thighs",
+        "quads"
+      ],
+      "description": "From three-legged dog, bend the lifted knee and step that foot forward to the outside edge of the same hand. Keep both hands down inside the front foot and the back knee off the mat.",
+      "cues": [
+        "Rock gently side to side or hold still, whichever feels best"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 14,
+      "start_s": 600,
+      "end_s": 717,
+      "phase": "main",
+      "name": "Lizard Pose",
+      "exercise_id": "lizard-pose",
+      "kind": "yoga_pose",
+      "mode": "hold",
+      "position": "kneeling",
+      "side": "right",
+      "reps": null,
+      "variation": "back knee down, front foot rolled to its outer edge, on the forearms",
+      "targets": [
+        "hips",
+        "inner_thighs",
+        "quads"
+      ],
+      "description": "In lizard pose, lower the back knee to the mat. Roll the front foot onto its outer edge so the front knee falls open, and lower down onto the forearms if you can.",
+      "cues": [
+        "Let the pelvis sink to stretch the front of the back hip",
+        "Stay on the hands if that feels deeper or easier",
+        "Close the eyes and breathe slowly"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 15,
+      "start_s": 717,
+      "end_s": 872,
+      "phase": "main",
+      "name": "Pigeon Pose",
+      "exercise_id": "pigeon-pose",
+      "kind": "yoga_pose",
+      "mode": "hold",
+      "position": "other",
+      "side": "right",
+      "reps": null,
+      "targets": [
+        "glutes",
+        "hips"
+      ],
+      "description": "From lizard, lift the back knee and walk the front foot across toward the other side of the mat. Lower the front knee down with the shin angled across the mat and the back leg long behind, then fold forward onto the forearms or further.",
+      "cues": [
+        "Put a pillow, block or book under the hip if it stays high",
+        "Relax deeper into the pose on each exhale",
+        "Breathe into the areas that feel tight"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 16,
+      "start_s": 875,
+      "end_s": 983,
+      "phase": "main",
+      "name": "Fire Log Pose",
+      "exercise_id": "fire-log-pose",
+      "kind": "yoga_pose",
+      "mode": "hold",
+      "position": "seated",
+      "side": "left",
+      "reps": null,
+      "targets": [
+        "glutes",
+        "hips",
+        "outer_thighs"
+      ],
+      "description": "Sit with the bottom shin bent in front at 90 degrees. Swing the other leg around and stack that shin on top so the ankle rests on the bottom knee, then use the hand to press the top knee down.",
+      "cues": [
+        "Aim to bring both knees down",
+        "If both knees are down, fold the chest forward over the legs"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 17,
+      "start_s": 983,
+      "end_s": 1030,
+      "phase": "main",
+      "name": "Seated Spinal Twist",
+      "exercise_id": "seated-spinal-twist",
+      "kind": "yoga_pose",
+      "mode": "hold",
+      "position": "seated",
+      "side": "left",
+      "reps": null,
+      "variation": "hugging the bent knee",
+      "targets": [
+        "spine",
+        "lower_back",
+        "obliques"
+      ],
+      "description": "Sitting, lift the top knee and plant that foot on the floor. Hug the knee with the opposite arm, place the same-side hand behind the back and look over that shoulder.",
+      "cues": [
+        "Pull the knee in toward the body",
+        "Keep the back arm close to the body",
+        "Hook the elbow outside the knee or bind for a deeper version"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 18,
+      "start_s": 1030,
+      "end_s": 1049,
+      "phase": "main",
+      "name": "Vinyasa",
+      "exercise_id": "vinyasa",
+      "kind": "yoga_pose",
+      "mode": "flow",
+      "position": "plank",
+      "side": "both",
+      "reps": null,
+      "sequence": [
+        "Plank",
+        "Chaturanga",
+        "Upward-Facing Dog",
+        "Downward-Facing Dog"
+      ],
+      "targets": [
+        "arms",
+        "chest",
+        "core",
+        "spine"
+      ],
+      "description": "Extend the top leg, swing it around and place the hands down. Press into plank, lower through chaturanga, lift into upward dog and press back to downward dog.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 19,
+      "start_s": 1049,
+      "end_s": 1055,
+      "phase": "main",
+      "name": "Three-Legged Dog",
+      "exercise_id": "three-legged-dog",
+      "kind": "yoga_pose",
+      "mode": "hold",
+      "position": "downward_dog",
+      "side": "left",
+      "reps": null,
+      "targets": [
+        "hamstrings",
+        "glutes",
+        "shoulders"
+      ],
+      "description": "From downward dog, reach one straight leg up toward the sky and hold it there.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 20,
+      "start_s": 1055,
+      "end_s": 1077,
+      "phase": "main",
+      "name": "Lizard Pose",
+      "exercise_id": "lizard-pose",
+      "kind": "yoga_pose",
+      "mode": "hold",
+      "position": "standing",
+      "side": "left",
+      "reps": null,
+      "variation": "back knee lifted, hands on the mat",
+      "targets": [
+        "hips",
+        "inner_thighs",
+        "quads"
+      ],
+      "description": "From three-legged dog, bend the lifted knee and step that foot forward to the outside edge of the mat. Keep both hands down inside the front foot and let the hips sink.",
+      "cues": [
+        "Walk the foot out to the edge of the mat",
+        "Move around to find the tight spots in the hip"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 21,
+      "start_s": 1077,
+      "end_s": 1167,
+      "phase": "main",
+      "name": "Lizard Pose",
+      "exercise_id": "lizard-pose",
+      "kind": "yoga_pose",
+      "mode": "hold",
+      "position": "kneeling",
+      "side": "left",
+      "reps": null,
+      "variation": "back knee down, front foot rolled to its outer edge, on the forearms",
+      "targets": [
+        "hips",
+        "inner_thighs",
+        "quads"
+      ],
+      "description": "In lizard pose, lower the back knee to the mat. Roll the front foot onto its outer edge so the front knee falls open, and lower down onto the forearms if you can.",
+      "cues": [
+        "Stay on the hands if the forearms are too deep",
+        "Use ujjayi breathing: exhale through the back of the throat with a soft sound"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 22,
+      "start_s": 1167,
+      "end_s": 1301,
+      "phase": "main",
+      "name": "Pigeon Pose",
+      "exercise_id": "pigeon-pose",
+      "kind": "yoga_pose",
+      "mode": "hold",
+      "position": "other",
+      "side": "left",
+      "reps": null,
+      "targets": [
+        "glutes",
+        "hips"
+      ],
+      "description": "From lizard, lift the back knee and walk the front foot across toward the other side of the mat. Lower the front knee down with the heel drawn toward the opposite hip and the back leg long behind, then fold forward onto the forearms or further.",
+      "cues": [
+        "Keep the back leg along the center of the mat",
+        "Put a prop under the hip if needed"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 23,
+      "start_s": 1301,
+      "end_s": 1419,
+      "phase": "main",
+      "name": "Fire Log Pose",
+      "exercise_id": "fire-log-pose",
+      "kind": "yoga_pose",
+      "mode": "hold",
+      "position": "seated",
+      "side": "right",
+      "reps": null,
+      "targets": [
+        "glutes",
+        "hips",
+        "outer_thighs"
+      ],
+      "description": "Sit with the bottom shin bent in front at 90 degrees. Swing the other leg around and stack that shin on top so the ankle rests on the bottom knee, then use the hand to press the top knee down.",
+      "cues": [
+        "Ground both sit bones before going further",
+        "If both knees are down, fold the body forward"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 24,
+      "start_s": 1419,
+      "end_s": 1454,
+      "phase": "main",
+      "name": "Seated Spinal Twist",
+      "exercise_id": "seated-spinal-twist",
+      "kind": "yoga_pose",
+      "mode": "hold",
+      "position": "seated",
+      "side": "right",
+      "reps": null,
+      "variation": "hugging the bent knee",
+      "targets": [
+        "spine",
+        "lower_back",
+        "obliques"
+      ],
+      "description": "Sitting, lift the top knee and plant that foot on the floor. Hug the knee with the opposite arm, place the same-side hand behind the back and look over that shoulder.",
+      "cues": [
+        "Do not force the twist"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 25,
+      "start_s": 1458,
+      "end_s": 1466,
+      "phase": "cooldown",
+      "name": "Leg Shake Out",
+      "exercise_id": "leg-shake-out",
+      "kind": "mobility",
+      "mode": "reps",
+      "position": "seated",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "quads",
+        "hamstrings"
+      ],
+      "description": "Sit with both legs extended forward and shake them loosely.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 26,
+      "start_s": 1466,
+      "end_s": 1476,
+      "phase": "cooldown",
+      "name": "Reverse Plank",
+      "exercise_id": "reverse-plank",
+      "kind": "yoga_pose",
+      "mode": "hold",
+      "position": "seated",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "glutes",
+        "shoulders",
+        "chest"
+      ],
+      "description": "Sit with the legs straight and the hands planted behind you. Point the toes, squeeze the glutes and lift the hips up high, opening the chest.",
+      "cues": [
+        "Point the toes",
+        "Squeeze the glutes"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 27,
+      "start_s": 1479,
+      "end_s": 1594,
+      "phase": "cooldown",
+      "name": "Corpse Pose",
+      "exercise_id": "corpse-pose",
+      "kind": "rest",
+      "mode": "hold",
+      "position": "supine",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "full_body"
+      ],
+      "description": "Lie flat on the back with the arms and legs relaxed and breathe deeply.",
+      "cues": [
+        "Breathe into the belly, ribs and chest"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 28,
+      "start_s": 1605,
+      "end_s": 1648,
+      "phase": "cooldown",
+      "name": "Easy Pose",
+      "exercise_id": "easy-pose",
+      "kind": "breath",
+      "mode": "hold",
+      "position": "seated",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "spine",
+        "neck"
+      ],
+      "description": "Sit cross-legged with the hands on the knees. Take a deep breath in, exhale fully, then bring the palms together at the heart and bow the head.",
+      "cues": [
+        "Drop the shoulders away from the ears",
+        "Lengthen the neck"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

@@ -1,0 +1,588 @@
+{
+  "video_id": "AhITIKFruHM",
+  "title": "Challenge Your Waistline ♥ Abs & Core Workout Plan",
+  "url": "https://www.youtube.com/watch?v=AhITIKFruHM",
+  "duration_s": 736,
+  "workout_start_s": 69,
+  "workout_end_s": 677,
+  "style": "pilates",
+  "focus": [
+    "core",
+    "obliques",
+    "shoulders"
+  ],
+  "equipment": [],
+  "notes": "Fast Pilates core sequence done mostly on the back, followed by forearm plank work. The YouTube chapter titles give rep targets (for example Rolling Like a Ball x8, Folded Roll Up x5); reps are filled in only where the narration states or counts them. The instructor suggests repeating the whole routine two or three times, but the video runs it once.",
+  "segments": [
+    {
+      "n": 1,
+      "start_s": 69,
+      "end_s": 104,
+      "phase": "main",
+      "name": "Rolling Like a Ball",
+      "exercise_id": "rolling-like-a-ball",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "seated",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "core",
+        "spine"
+      ],
+      "description": "Sit with the knees bent into the chest and hold under the knees. Round the back and roll back onto the shoulders, then roll up again and balance on the sit bones.",
+      "cues": [
+        "Do not let the feet touch the ground",
+        "Use the core to come up and hold the balance"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 2,
+      "start_s": 104,
+      "end_s": 113,
+      "phase": "main",
+      "name": "Boat Pose",
+      "exercise_id": "boat-pose",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "seated",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "core"
+      ],
+      "description": "Balance on the sit bones with the legs lifted and the back straight. Release the hands and reach the arms forward.",
+      "cues": [
+        "Keep breathing"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 3,
+      "start_s": 113,
+      "end_s": 137,
+      "phase": "main",
+      "name": "Boat Pose Leg Extension",
+      "exercise_id": "boat-to-low-boat",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "seated",
+      "side": "both",
+      "reps": 10,
+      "targets": [
+        "core"
+      ],
+      "description": "From Boat Pose, lean back and extend the legs long, then pull the knees back in toward the chest. Keep the feet off the floor.",
+      "cues": [
+        "Put the hands down to modify",
+        "Slow the pace if you need to"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "n": 4,
+      "start_s": 137,
+      "end_s": 157,
+      "phase": "main",
+      "name": "Seated Bicycle",
+      "exercise_id": "seated-bicycle",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "seated",
+      "side": "alternating",
+      "reps": 16,
+      "targets": [
+        "core",
+        "quads"
+      ],
+      "description": "Balance on the sit bones with the feet lifted. Extend one knee straight while the other knee draws in, then switch legs.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 5,
+      "start_s": 159,
+      "end_s": 182,
+      "phase": "main",
+      "name": "Single-Leg Crunch",
+      "exercise_id": "single-leg-crunch",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "right",
+      "reps": 8,
+      "targets": [
+        "core"
+      ],
+      "description": "Lie on the back with the hands behind the head, one knee hugged in toward the chest and the other leg straight up. Crunch up toward the lifted leg, then lower down.",
+      "cues": [
+        "Keep the other knee close to the chest",
+        "Point the elbows out to the sides to support the neck"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "n": 6,
+      "start_s": 182,
+      "end_s": 202,
+      "phase": "main",
+      "name": "Bicycle Crunch",
+      "exercise_id": "bicycle-crunch",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "alternating",
+      "reps": 16,
+      "targets": [
+        "obliques",
+        "core"
+      ],
+      "description": "Lie on the back with the hands behind the head and the shoulders lifted. Draw one knee in while the other leg extends, and rotate the opposite elbow toward the bent knee. Switch sides each rep.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 7,
+      "start_s": 202,
+      "end_s": 244,
+      "phase": "main",
+      "name": "Folded Roll-Up",
+      "exercise_id": "roll-up",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "both",
+      "reps": 5,
+      "targets": [
+        "core",
+        "spine",
+        "hamstrings"
+      ],
+      "description": "Lie on the back with the legs and arms extended. Roll up and over into a seated forward fold, lift to a straight back, then round down one vertebra at a time.",
+      "cues": [
+        "Keep the tempo up",
+        "Lengthen the spine at the top"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 8,
+      "start_s": 244,
+      "end_s": 270,
+      "phase": "main",
+      "name": "Single-Leg Crunch",
+      "exercise_id": "single-leg-crunch",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "left",
+      "reps": 8,
+      "targets": [
+        "core"
+      ],
+      "description": "Lie on the back with the hands behind the head, one knee hugged in toward the chest and the other leg straight up. Crunch up toward the lifted leg, then lower down.",
+      "cues": [
+        "Keep the elbows pointing out to the sides"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 9,
+      "start_s": 270,
+      "end_s": 288,
+      "phase": "main",
+      "name": "Bicycle Crunch",
+      "exercise_id": "bicycle-crunch",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "alternating",
+      "reps": 16,
+      "targets": [
+        "obliques",
+        "core"
+      ],
+      "description": "Lie on the back with the hands behind the head and the shoulders lifted. Draw one knee in while the other leg extends, and rotate the opposite elbow toward the bent knee. Switch sides each rep.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 10,
+      "start_s": 288,
+      "end_s": 306,
+      "phase": "main",
+      "name": "Glute Bridge",
+      "exercise_id": "glute-bridge",
+      "kind": "stretch",
+      "mode": "hold",
+      "position": "supine",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "glutes",
+        "core",
+        "spine"
+      ],
+      "description": "Hug the knees in briefly, then place the feet on the mat and lift the hips into a bridge. Hold, then lower slowly back down.",
+      "cues": [
+        "Engage the core and glutes"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 11,
+      "start_s": 306,
+      "end_s": 337,
+      "phase": "main",
+      "name": "Scissor Kick",
+      "exercise_id": "scissors",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "alternating",
+      "reps": null,
+      "variation": "slow, with a hold on each switch",
+      "targets": [
+        "core",
+        "hamstrings"
+      ],
+      "description": "Lie on the back with the legs straight and lift the head and shoulders. Lift one leg up while the other hovers near the floor, hold, then switch legs slowly.",
+      "cues": [
+        "Keep the shoulders off the ground",
+        "Keep the head down to modify",
+        "Move slowly with control"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 12,
+      "start_s": 337,
+      "end_s": 353,
+      "phase": "main",
+      "name": "Around the World Arm Circles",
+      "exercise_id": "around-the-world-arm-circles",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "side_a",
+      "reps": null,
+      "variation": "one leg up, the other hovering",
+      "targets": [
+        "core",
+        "shoulders"
+      ],
+      "description": "Hold the scissor position with one leg up and the other hovering, shoulders lifted. Sweep the straight arms in big circles around the body.",
+      "cues": [
+        "Keep the legs straight",
+        "Bend the top knee if the legs tire"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "n": 13,
+      "start_s": 353,
+      "end_s": 366,
+      "phase": "main",
+      "name": "Scissor Kick",
+      "exercise_id": "scissors",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "alternating",
+      "reps": 8,
+      "targets": [
+        "core",
+        "hamstrings"
+      ],
+      "description": "Lie on the back with the legs straight and lift the head and shoulders. Switch the legs in a scissor motion at a faster pace, one up and one hovering.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 14,
+      "start_s": 366,
+      "end_s": 390,
+      "phase": "main",
+      "name": "Around the World Arm Circles",
+      "exercise_id": "around-the-world-arm-circles",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "side_b",
+      "reps": null,
+      "variation": "one leg up, the other hovering",
+      "targets": [
+        "core",
+        "shoulders"
+      ],
+      "description": "Hold the scissor position with the opposite leg up and the other hovering, shoulders lifted. Sweep the straight arms in big circles around the body.",
+      "cues": [
+        "Keep the lower leg hovering above the ground"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "n": 15,
+      "start_s": 390,
+      "end_s": 400,
+      "phase": "main",
+      "name": "Scissor Kick",
+      "exercise_id": "scissors",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "alternating",
+      "reps": 8,
+      "targets": [
+        "core",
+        "hamstrings"
+      ],
+      "description": "Lie on the back with the legs straight and lift the head and shoulders. Switch the legs in a scissor motion at a faster pace, one up and one hovering.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 16,
+      "start_s": 400,
+      "end_s": 436,
+      "phase": "main",
+      "name": "Cross Toe Reach",
+      "exercise_id": "cross-toe-reach",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "alternating",
+      "reps": null,
+      "targets": [
+        "obliques",
+        "core"
+      ],
+      "description": "Lie on the back with both legs straight up and the hands behind the head. Crunch up and reach one hand toward the opposite foot's pinky toe, then return to center and switch.",
+      "cues": [
+        "Keep the shoulders off the mat",
+        "Try to touch the fingers to the toes"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 17,
+      "start_s": 436,
+      "end_s": 458,
+      "phase": "main",
+      "name": "Leg Lower",
+      "exercise_id": "double-leg-lower",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "both",
+      "reps": null,
+      "variation": "small range",
+      "targets": [
+        "core"
+      ],
+      "description": "Lie on the back with both legs straight up and the toes pointed. Lower the legs a short way and lift them back up.",
+      "cues": [
+        "Keep the lower back on the mat",
+        "Keep the movement small"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 18,
+      "start_s": 462,
+      "end_s": 495,
+      "phase": "main",
+      "name": "Leg Lower",
+      "exercise_id": "double-leg-lower",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "both",
+      "reps": null,
+      "variation": "full range, hands under the tailbone",
+      "targets": [
+        "core"
+      ],
+      "description": "Lie on the back with the hands under the tailbone and both legs straight up. Flex the feet and lower the legs as far as you can, then point the toes and lift back up.",
+      "cues": [
+        "Stop lowering if the lower back starts to arch"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 19,
+      "start_s": 495,
+      "end_s": 511,
+      "phase": "main",
+      "name": "Scissor Cross",
+      "exercise_id": "leg-crisscross",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "alternating",
+      "reps": 20,
+      "targets": [
+        "core",
+        "inner_thighs"
+      ],
+      "description": "Lie on the back with the legs lifted and straight. Cross and uncross the ankles quickly, switching which leg is on top.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 20,
+      "start_s": 511,
+      "end_s": 525,
+      "phase": "main",
+      "name": "Rolling Like a Ball",
+      "exercise_id": "rolling-like-a-ball",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "seated",
+      "side": "both",
+      "reps": 4,
+      "targets": [
+        "core",
+        "spine"
+      ],
+      "description": "Sit with the knees bent into the chest and hold under the knees. Round the back and roll back onto the shoulders, then roll up again and balance on the sit bones.",
+      "cues": [
+        "Keep the core engaged as you come up"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 21,
+      "start_s": 525,
+      "end_s": 536,
+      "phase": "main",
+      "name": "Boat Pose",
+      "exercise_id": "boat-pose",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "seated",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "core"
+      ],
+      "description": "Balance on the sit bones with the legs lifted and the arms reaching forward.",
+      "cues": [
+        "Find your balance",
+        "Keep breathing"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 22,
+      "start_s": 541,
+      "end_s": 564,
+      "phase": "main",
+      "name": "Forearm Plank",
+      "exercise_id": "forearm-plank",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "plank",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "core",
+        "shoulders"
+      ],
+      "description": "Come into a high plank on the hands, then lower onto the forearms. Hold the body in one straight line for about 30 seconds.",
+      "cues": [
+        "Imagine a ruler lying along the back",
+        "Focus on the breath"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 23,
+      "start_s": 564,
+      "end_s": 623,
+      "phase": "main",
+      "name": "Dolphin to Plank with Leg Kicks",
+      "exercise_id": "dolphin-to-plank-with-leg-kicks",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "plank",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "core",
+        "shoulders",
+        "glutes"
+      ],
+      "description": "From a forearm plank, lift the hips up into Dolphin Pose, then return to the plank. Kick the right leg up, then the left leg, and repeat the sequence.",
+      "cues": [
+        "Inhale into Dolphin, exhale back to plank",
+        "Squeeze the glutes on each kick"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 24,
+      "start_s": 623,
+      "end_s": 644,
+      "phase": "main",
+      "name": "Forearm Plank Hip Dip",
+      "exercise_id": "forearm-plank-hip-dip",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "plank",
+      "side": "alternating",
+      "reps": 20,
+      "targets": [
+        "obliques",
+        "core"
+      ],
+      "description": "From a forearm plank, rotate the hips to lower one hip toward the floor, then rotate to lower the other.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 25,
+      "start_s": 644,
+      "end_s": 670,
+      "phase": "main",
+      "name": "Forearm Plank",
+      "exercise_id": "forearm-plank",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "plank",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "core",
+        "shoulders"
+      ],
+      "description": "Hold a forearm plank for about 30 seconds with the body in one straight line.",
+      "cues": [
+        "Inhale through the nose, exhale through the mouth"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "n": 26,
+      "start_s": 670,
+      "end_s": 677,
+      "phase": "cooldown",
+      "name": "Baby Cobra",
+      "exercise_id": "cobra-pose",
+      "kind": "stretch",
+      "mode": "hold",
+      "position": "prone",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "core",
+        "spine"
+      ],
+      "description": "Lower onto the belly with the hands under the shoulders. Lift the chest a little off the mat to stretch the abs, then come up to sitting.",
+      "cues": [],
+      "confidence": "high",
+      "variation": "small lift with little weight in the hands (Baby Cobra)"
+    }
+  ]
+}

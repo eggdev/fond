@@ -1,0 +1,6843 @@
+{
+ "about": "Which source exercises are one silver exercise. See data/silver/SILVER.md, 'curation/links.json'. Every source exercise not listed here is its own silver record with the default id and the source name.",
+ "records": [
+  {
+   "id": "90-90-hip-switches",
+   "name": "90/90 Hip Switches",
+   "sources": [
+    {
+     "source": "mobility-bundle",
+     "id": "90-90-hip-switches"
+    },
+    {
+     "source": "mobility-bundle",
+     "id": "90-90-transition"
+    },
+    {
+     "source": "mobility-bundle",
+     "id": "assisted-90-90-switches"
+    }
+   ],
+   "related": [
+    "unassisted-90-90-switches"
+   ],
+   "merge_note": "Same movement with the hands behind; cards link to 90-90-transition."
+  },
+  {
+   "id": "90-90-hip-switches-with-forward-fold",
+   "name": "90/90 Hip Switches with Forward Fold",
+   "sources": [
+    {
+     "source": "mobility-bundle",
+     "id": "90-90-hip-switches-with-forward-fold"
+    }
+   ],
+   "related": [
+    "alternating-90-90-pigeon-good-mornings-assisted"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "90-90-pigeon-good-morning",
+   "name": "90/90 Pigeon Good Morning",
+   "sources": [
+    {
+     "source": "mobility-bundle",
+     "id": "90-90-pigeon-good-morning"
+    },
+    {
+     "source": "mobility-bundle",
+     "id": "90-90-pigeon-good-mornings"
+    }
+   ],
+   "related": [
+    "90-90-pigeon-good-mornings-assisted"
+   ],
+   "merge_note": "Same name and movement; mobility_id link."
+  },
+  {
+   "id": "90-90-pigeon-good-mornings-assisted",
+   "name": "90/90 Pigeon Good Morning Assisted",
+   "sources": [
+    {
+     "source": "mobility-bundle",
+     "id": "90-90-pigeon-good-mornings-assisted"
+    }
+   ],
+   "related": [
+    "90-90-pigeon-good-morning"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "active-hang",
+   "name": "Active Hang",
+   "sources": [
+    {
+     "source": "mobility-bundle",
+     "id": "active-hang"
+    }
+   ],
+   "related": [
+    "dead-hang"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "active-pigeon-hold",
+   "name": "Active Pigeon Hold",
+   "sources": [
+    {
+     "source": "mobility-bundle",
+     "id": "active-pigeon-hold"
+    }
+   ],
+   "related": [
+    "pigeon-pose"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "air-bike",
+   "name": "Air Bike",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "assault-bike"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "echo-bike"
+    }
+   ],
+   "related": [],
+   "merge_note": "Echo and Assault are two brands of one fan bike (vocab air_bike)."
+  },
+  {
+   "id": "alternating-90-90-pigeon-good-mornings-assisted",
+   "name": "Alternating 90/90 Pigeon Good Morning Assisted",
+   "sources": [
+    {
+     "source": "mobility-bundle",
+     "id": "alternating-90-90-pigeon-good-mornings-assisted"
+    }
+   ],
+   "related": [
+    "90-90-hip-switches-with-forward-fold"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "alternating-knee-to-chest-hugs",
+   "name": "Alternating Knee-to-Chest Hugs",
+   "sources": [
+    {
+     "source": "mobility-bundle",
+     "id": "alternating-knee-to-chest-hugs"
+    }
+   ],
+   "related": [
+    "single-knee-to-chest"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "alternating-kneeling-crab-reaches",
+   "name": "Alternating Kneeling Crab Reaches",
+   "sources": [
+    {
+     "source": "mobility-bundle",
+     "id": "alternating-kneeling-crab-reaches"
+    },
+    {
+     "source": "mobility-bundle",
+     "id": "kneeling-crab-rotation"
+    }
+   ],
+   "related": [],
+   "merge_note": "Same movement; mobility_id link."
+  },
+  {
+   "id": "american-kettlebell-swing",
+   "name": "American Kettlebell Swing",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "american-kettlebell-swing"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "kettlebell-swing-to-overhead"
+    }
+   ],
+   "related": [],
+   "merge_note": "A swing to overhead is the American swing."
+  },
+  {
+   "id": "anchored-db-side-shoulder-external-rotation",
+   "name": "Anchored Dumbbell Shoulder External Rotation",
+   "sources": [
+    {
+     "source": "mobility-bundle",
+     "id": "anchored-db-side-shoulder-external-rotation"
+    }
+   ],
+   "related": [
+    "dumbbell-external-rotation",
+    "shoulder-external-rotation"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "angel-press",
+   "name": "Angel Press",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "angel-press"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "double-dumbbell-angel-press"
+    }
+   ],
+   "related": [],
+   "merge_note": "Two names for one two-dumbbell movement."
+  },
+  {
+   "id": "arch-body-rock",
+   "name": "Arch Body Rock",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "arch-body-rock"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "superman-arch-rock"
+    }
+   ],
+   "related": [],
+   "merge_note": "Two names for one rock."
+  },
+  {
+   "id": "arm-circle",
+   "name": "Arm Circle",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "arm-circle"
+    }
+   ],
+   "related": [
+    "arm-circles-backward",
+    "arm-circles-forward"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "arm-circles-backward",
+   "name": "Arm Circles Backward",
+   "sources": [
+    {
+     "source": "playlist",
+     "id": "arm-circles-backward"
+    }
+   ],
+   "related": [
+    "arm-circle",
+    "arm-circles-forward",
+    "controlled-arm-circles-backward"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "arm-circles-forward",
+   "name": "Arm Circles Forward",
+   "sources": [
+    {
+     "source": "playlist",
+     "id": "arm-circles-forward"
+    }
+   ],
+   "related": [
+    "arm-circle",
+    "arm-circles-backward",
+    "controlled-arm-circles-forward"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "around-the-worlds",
+   "name": "Around the Worlds",
+   "sources": [
+    {
+     "source": "mobility-bundle",
+     "id": "around-the-worlds"
+    }
+   ],
+   "related": [
+    "prone-snow-angel"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "assisted-deep-squat-internal-rotations",
+   "name": "Assisted Deep Squat Knee Taps",
+   "sources": [
+    {
+     "source": "mobility-bundle",
+     "id": "assisted-deep-squat-internal-rotations"
+    },
+    {
+     "source": "mobility-bundle",
+     "id": "assisted-deep-squat-knee-taps"
+    },
+    {
+     "source": "mobility-bundle",
+     "id": "deep-squat-knee-taps-hand-assistance"
+    }
+   ],
+   "related": [
+    "deep-squat-knee-taps-wall-or-chair-assisted"
+   ],
+   "merge_note": "Hands on the floor, one knee in and down, alternating."
+  },
+  {
+   "id": "atg-split-squat",
+   "name": "ATG Split Squat",
+   "sources": [
+    {
+     "source": "mobility-bundle",
+     "id": "atg-split-squads-grounded"
+    }
+   ],
+   "related": [
+    "front-foot-elevated-split-squat",
+    "weighted-long-split-lunge-grounded"
+   ],
+   "merge_note": "Spelling."
+  },
+  {
+   "id": "atg-split-squats-elevated-lower-height",
+   "name": "ATG Split Squat Low Elevation",
+   "sources": [
+    {
+     "source": "mobility-bundle",
+     "id": "atg-split-squats-elevated-lower-height"
+    }
+   ],
+   "related": [
+    "front-foot-elevated-split-squat"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "back-rack-reverse-lunge",
+   "name": "Back Rack Reverse Lunge",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "back-rack-reverse-lunge"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "barbell-reverse-lunge"
+    }
+   ],
+   "related": [],
+   "merge_note": "The barbell reverse lunge is done with the bar on the back."
+  },
+  {
+   "id": "back-squat",
+   "name": "Back Squat",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "back-squat"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "pause-back-squat"
+    }
+   ],
+   "related": [],
+   "merge_note": "A pause is not another exercise."
+  },
+  {
+   "id": "band-hip-hinge",
+   "name": "Banded Hip Hinge",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "band-hip-hinge"
+    }
+   ],
+   "related": [
+    "banded-hip-extension"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "banded-bird-dog",
+   "name": "Banded Bird Dog",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "banded-bird-dog"
+    }
+   ],
+   "related": [
+    "bird-dog"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "banded-clamshell",
+   "name": "Banded Clamshell",
+   "sources": [
+    {
+     "source": "mobility-bundle",
+     "id": "banded-clamshell"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "banded-clamshell"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "banded-clamshell-hold"
+    }
+   ],
+   "related": [
+    "clamshell"
+   ],
+   "merge_note": "A pause is not another exercise."
+  },
+  {
+   "id": "banded-face-pull",
+   "name": "Banded Face Pull",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "banded-face-pull"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "face-pull-from-rig"
+    }
+   ],
+   "related": [],
+   "merge_note": "The rig is only the anchor."
+  },
+  {
+   "id": "banded-glute-bridge",
+   "name": "Banded Glute Bridge",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "banded-glute-bridge"
+    }
+   ],
+   "related": [
+    "glute-bridge"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "banded-hip-extension",
+   "name": "Banded Hip Extension",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "banded-hip-extension"
+    }
+   ],
+   "related": [
+    "band-hip-hinge"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "banded-lat-pull-down",
+   "name": "Banded Lat Pulldown",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "banded-lat-pull-down"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "tall-kneeling-band-lat-pulldown"
+    }
+   ],
+   "related": [],
+   "merge_note": "Tall kneeling is the usual way."
+  },
+  {
+   "id": "banded-overhead-tricep-extension",
+   "name": "Banded Overhead Tricep Extension",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "banded-overhead-tricep-extension"
+    }
+   ],
+   "related": [
+    "banded-tricep-extension",
+    "banded-tricep-pushdown"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "banded-pull-apart",
+   "name": "Banded Pull Apart",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "banded-pull-apart"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "pronated-banded-pull-apart"
+    }
+   ],
+   "related": [],
+   "merge_note": "The overhand grip is the normal pull apart grip."
+  },
+  {
+   "id": "banded-strict-pull-up",
+   "name": "Banded Strict Pull Up",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "assisted-strict-pull-up"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "banded-strict-pull-up"
+    }
+   ],
+   "related": [],
+   "merge_note": "The gym lists a band as the assistance in both."
+  },
+  {
+   "id": "banded-terminal-knee-extension",
+   "name": "Banded Terminal Knee Extension",
+   "sources": [
+    {
+     "source": "mobility-bundle",
+     "id": "banded-terminal-knee-extensions"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "banded-terminal-knee-extension"
+    }
+   ],
+   "related": [],
+   "merge_note": "Singular like the name."
+  },
+  {
+   "id": "banded-tricep-extension",
+   "name": "Banded Tricep Extension",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "banded-tricep-extension"
+    }
+   ],
+   "related": [
+    "banded-overhead-tricep-extension",
+    "banded-tricep-pushdown"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "banded-tricep-pushdown",
+   "name": "Banded Tricep Pushdown",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "banded-tricep-pushdown"
+    }
+   ],
+   "related": [
+    "banded-overhead-tricep-extension",
+    "banded-tricep-extension"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "bar-facing-burpee",
+   "name": "Bar Facing Burpee",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "bar-facing-burpee"
+    }
+   ],
+   "related": [
+    "burpee-over-bar",
+    "lateral-burpee-over-bar"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "bar-muscle-up",
+   "name": "Bar Muscle Up",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "bar-muscle-up"
+    }
+   ],
+   "related": [
+    "muscle-up",
+    "ring-muscle-up"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "barbell-clean-to-press",
+   "name": "Barbell Clean to Press",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "barbell-clean-to-press"
+    }
+   ],
+   "related": [
+    "muscle-clean-and-press"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "barbell-high-pull-from-below-knee",
+   "name": "Barbell High Pull From Below Knee",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "barbell-high-pull-from-below-knee"
+    }
+   ],
+   "related": [
+    "clean-high-pull",
+    "high-pull"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "barbell-landmine-rotation",
+   "name": "Landmine Rotation",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "barbell-landmine-rotation"
+    }
+   ],
+   "related": [
+    "landmine-russian-twist"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "barbell-shrug",
+   "name": "Barbell Shrug",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "barbell-shrug"
+    }
+   ],
+   "related": [
+    "dumbbell-shrug",
+    "shrug"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "bench-press",
+   "name": "Bench Press",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "bench-press"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "bench-press-negative"
+    }
+   ],
+   "related": [],
+   "merge_note": "A slow negative is a tempo."
+  },
+  {
+   "id": "bent-knee-calf-raises",
+   "name": "Bent Knee Calf Raises",
+   "sources": [
+    {
+     "source": "mobility-bundle",
+     "id": "bent-knee-calf-raises"
+    }
+   ],
+   "related": [
+    "bent-knee-calf-raises-unassisted",
+    "bent-knee-calf-raises-wall-assisted"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "bent-knee-calf-raises-unassisted",
+   "name": "Bent Knee Calf Raises (Unassisted)",
+   "sources": [
+    {
+     "source": "mobility-bundle",
+     "id": "bent-knee-calf-raises-unassisted"
+    }
+   ],
+   "related": [
+    "bent-knee-calf-raises",
+    "bent-knee-calf-raises-wall-assisted"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "bent-knee-calf-raises-wall-assisted",
+   "name": "Wall Assisted Bent Knee Calf Raises",
+   "sources": [
+    {
+     "source": "mobility-bundle",
+     "id": "bent-knee-calf-raises-wall-assisted"
+    }
+   ],
+   "related": [
+    "bent-knee-calf-raises",
+    "bent-knee-calf-raises-unassisted"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "bicycle-crunch",
+   "name": "Bicycle Crunch",
+   "sources": [
+    {
+     "source": "playlist",
+     "id": "bicycle-crunch"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "bicycle-crunch"
+    }
+   ],
+   "related": [],
+   "merge_note": "Same exercise."
+  },
+  {
+   "id": "bird-dog",
+   "name": "Bird Dog",
+   "sources": [
+    {
+     "source": "playlist",
+     "id": "bird-dog"
+    },
+    {
+     "source": "mobility-bundle",
+     "id": "bird-dogs"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "bird-dog"
+    }
+   ],
+   "related": [
+    "banded-bird-dog"
+   ],
+   "merge_note": "Same name and movement; playlist holds it, mobility and gym alternate sides for reps (a dose difference)."
+  },
+  {
+   "id": "bodyweight-good-mornings",
+   "name": "Bodyweight Good Morning",
+   "sources": [
+    {
+     "source": "mobility-bundle",
+     "id": "bodyweight-good-mornings"
+    },
+    {
+     "source": "mobility-bundle",
+     "id": "standing-good-morning"
+    },
+    {
+     "source": "mobility-bundle",
+     "id": "standing-good-mornings"
+    }
+   ],
+   "related": [
+    "good-morning"
+   ],
+   "merge_note": "Hands on hips hip hinge; same clips."
+  },
+  {
+   "id": "box-handstand-push-up",
+   "name": "Box Handstand Push Up",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "box-handstand-push-up"
+    }
+   ],
+   "related": [
+    "pike-deficit-handstand-push-up"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "box-step-up",
+   "name": "Box Step Up",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "box-step-up"
+    }
+   ],
+   "related": [
+    "single-leg-box-step-up"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "bridge-march",
+   "name": "Glute Bridge March",
+   "sources": [
+    {
+     "source": "playlist",
+     "id": "bridge-march"
+    },
+    {
+     "source": "mobility-bundle",
+     "id": "bridge-hold-leg-lifts"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "glute-bridge-march"
+    }
+   ],
+   "related": [],
+   "merge_note": "Hold a bridge and lift one knee at a time; same description in all three."
+  },
+  {
+   "id": "bulgarian-split-squat",
+   "name": "Bulgarian Split Squat",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "bulgarian-split-squat"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "pulsing-bulgarian-split-squat"
+    }
+   ],
+   "related": [],
+   "merge_note": "A pulse is a tempo."
+  },
+  {
+   "id": "burpee",
+   "name": "Burpee",
+   "sources": [
+    {
+     "source": "playlist",
+     "id": "burpee"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "burpee"
+    }
+   ],
+   "related": [],
+   "merge_note": "Same exercise."
+  },
+  {
+   "id": "burpee-no-jump",
+   "name": "Burpee No Jump",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "burpee-no-jump"
+    }
+   ],
+   "related": [
+    "down-up"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "burpee-over-bar",
+   "name": "Burpee Over Bar",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "burpee-over-bar"
+    }
+   ],
+   "related": [
+    "bar-facing-burpee",
+    "lateral-burpee-over-bar"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "burpee-over-dumbbell",
+   "name": "Burpee Over Dumbbell",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "burpee-over-dumbbell"
+    }
+   ],
+   "related": [
+    "dumbbell-facing-burpee",
+    "lateral-burpee-over-dumbbell"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "burpee-over-line",
+   "name": "Burpee Over Line",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "burpee-over-line"
+    }
+   ],
+   "related": [
+    "line-facing-burpee"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "burpee-pull-up",
+   "name": "Burpee Pull Up",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "burpee-pull-up"
+    }
+   ],
+   "related": [
+    "plank-burpee-pull-up"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "burpee-to-bar",
+   "name": "Burpee to Bar",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "burpee-to-bar"
+    }
+   ],
+   "related": [
+    "burpee-to-target"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "burpee-to-target",
+   "name": "Burpee to Target",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "burpee-to-target"
+    }
+   ],
+   "related": [
+    "burpee-to-bar"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "c-curve-alternating-foot-lift",
+   "name": "C-Curve Alternating Foot Lift",
+   "sources": [
+    {
+     "source": "playlist",
+     "id": "c-curve-alternating-foot-lift"
+    }
+   ],
+   "related": [
+    "seated-leg-lifts"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "calf-raise",
+   "name": "Calf Raise",
+   "sources": [
+    {
+     "source": "playlist",
+     "id": "calf-raise"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "standing-calf-raise"
+    }
+   ],
+   "related": [],
+   "merge_note": "Standing bodyweight calf raise."
+  },
+  {
+   "id": "cat-cow",
+   "name": "Cat-Cow",
+   "sources": [
+    {
+     "source": "playlist",
+     "id": "cat-cow"
+    },
+    {
+     "source": "mobility-bundle",
+     "id": "cat-cow"
+    },
+    {
+     "source": "mobility-bundle",
+     "id": "cat-cow-stretch"
+    },
+    {
+     "source": "mobility-bundle",
+     "id": "cat-cows"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "cat-cow"
+    }
+   ],
+   "related": [],
+   "merge_note": "Same name everywhere; every mobility card names playlist cat-cow in same_as.library_id."
+  },
+  {
+   "id": "chair-pose",
+   "name": "Chair Pose",
+   "sources": [
+    {
+     "source": "playlist",
+     "id": "chair-pose"
+    }
+   ],
+   "related": [
+    "chair-pose-thoracic-rotations"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "chair-pose-thoracic-rotations",
+   "name": "Chair Pose Thoracic Rotations",
+   "sources": [
+    {
+     "source": "mobility-bundle",
+     "id": "chair-pose-thoracic-rotations"
+    }
+   ],
+   "related": [
+    "chair-pose"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "chest-supported-dumbbell-row",
+   "name": "Chest Supported Dumbbell Row",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "chest-supported-dumbbell-row"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "dumbbell-bench-supported-row"
+    }
+   ],
+   "related": [],
+   "merge_note": "Two names for one row."
+  },
+  {
+   "id": "childs-pose",
+   "name": "Child's Pose",
+   "sources": [
+    {
+     "source": "playlist",
+     "id": "childs-pose"
+    }
+   ],
+   "related": [
+    "childs-pose-shifts"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "childs-pose-shifts",
+   "name": "Child's Pose Shifts",
+   "sources": [
+    {
+     "source": "mobility-bundle",
+     "id": "childs-pose-shifts"
+    }
+   ],
+   "related": [
+    "childs-pose"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "childs-pose-to-cobra",
+   "name": "Child's Pose to Cobra",
+   "sources": [
+    {
+     "source": "playlist",
+     "id": "childs-pose-to-cobra"
+    },
+    {
+     "source": "mobility-bundle",
+     "id": "childs-pose-to-cobra-flow"
+    }
+   ],
+   "related": [],
+   "merge_note": "Child's pose forward into a cobra and back; mobility card names the playlist move and notes it passes through all fours."
+  },
+  {
+   "id": "clamshell",
+   "name": "Clamshell",
+   "sources": [
+    {
+     "source": "playlist",
+     "id": "clamshell"
+    }
+   ],
+   "related": [
+    "banded-clamshell"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "clean",
+   "name": "Clean",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "clean"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "pause-squat-clean"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "squat-clean"
+    }
+   ],
+   "related": [],
+   "merge_note": "In this gym a clean is received in a full squat; a pause is not another exercise."
+  },
+  {
+   "id": "clean-and-jerk",
+   "name": "Clean and Jerk",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "clean-and-jerk"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "squat-clean-and-jerk"
+    }
+   ],
+   "related": [],
+   "merge_note": "A clean is a squat clean in this gym."
+  },
+  {
+   "id": "clean-deadlift",
+   "name": "Clean Deadlift",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "clean-deadlift"
+    }
+   ],
+   "related": [
+    "clean-deadlift-to-mid-thigh",
+    "clean-lift-off"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "clean-deadlift-to-mid-thigh",
+   "name": "Clean Deadlift to Mid Thigh",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "clean-deadlift-to-mid-thigh"
+    }
+   ],
+   "related": [
+    "clean-deadlift",
+    "clean-lift-off"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "clean-high-pull",
+   "name": "Clean High Pull",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "clean-high-pull"
+    }
+   ],
+   "related": [
+    "barbell-high-pull-from-below-knee",
+    "high-pull"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "clean-lift-off",
+   "name": "Clean Lift-Off",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "clean-lift-off"
+    }
+   ],
+   "related": [
+    "clean-deadlift",
+    "clean-deadlift-to-mid-thigh"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "close-grip-dumbbell-bench-press",
+   "name": "Close Grip Dumbbell Bench Press",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "close-grip-dumbbell-bench-press"
+    }
+   ],
+   "related": [
+    "dumbbell-squeeze-press"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "close-grip-dumbbell-floor-press",
+   "name": "Close Grip Dumbbell Floor Press",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "close-grip-dumbbell-floor-press"
+    }
+   ],
+   "related": [
+    "dumbbell-squeeze-floor-press"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "cobra-pose",
+   "name": "Cobra Pose",
+   "sources": [
+    {
+     "source": "playlist",
+     "id": "cobra-pose"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "cobra-stretch"
+    }
+   ],
+   "related": [
+    "cobra-push-up"
+   ],
+   "merge_note": "The gym's cobra stretch is the held cobra."
+  },
+  {
+   "id": "cobra-push-up",
+   "name": "Cobra Push-Up",
+   "sources": [
+    {
+     "source": "mobility-bundle",
+     "id": "cobra-push-up"
+    },
+    {
+     "source": "mobility-bundle",
+     "id": "cobra-push-ups"
+    },
+    {
+     "source": "mobility-bundle",
+     "id": "cobra-push-ups-on-toes"
+    },
+    {
+     "source": "mobility-bundle",
+     "id": "dynamic-cobra"
+    },
+    {
+     "source": "mobility-bundle",
+     "id": "dynamic-cobras"
+    }
+   ],
+   "related": [
+    "cobra-pose"
+   ],
+   "merge_note": "Only the foot position differs."
+  },
+  {
+   "id": "controlled-arm-circles-backward",
+   "name": "Controlled Arm Circles Backward",
+   "sources": [
+    {
+     "source": "mobility-bundle",
+     "id": "controlled-arm-circles-backward"
+    }
+   ],
+   "related": [
+    "arm-circles-backward"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "controlled-arm-circles-forward",
+   "name": "Controlled Arm Circles Forward",
+   "sources": [
+    {
+     "source": "mobility-bundle",
+     "id": "controlled-arm-circles-forward"
+    }
+   ],
+   "related": [
+    "arm-circles-forward"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "cossack-low-shifts",
+   "name": "Cossack Low Shifts",
+   "sources": [
+    {
+     "source": "mobility-bundle",
+     "id": "cossack-low-shifts"
+    },
+    {
+     "source": "mobility-bundle",
+     "id": "low-unassisted-cossack-shifts"
+    },
+    {
+     "source": "mobility-bundle",
+     "id": "unassisted-cossack-low-shifts"
+    }
+   ],
+   "related": [],
+   "merge_note": "Id like the name."
+  },
+  {
+   "id": "cossack-squat-flow",
+   "name": "Cossack Squat Flow",
+   "sources": [
+    {
+     "source": "mobility-bundle",
+     "id": "assisted-cossack-squats"
+    },
+    {
+     "source": "mobility-bundle",
+     "id": "cossack-squat-flow"
+    }
+   ],
+   "related": [
+    "cossack-squat-to-stand"
+   ],
+   "merge_note": "Both cards describe the same hands-down flow; mobility_id link."
+  },
+  {
+   "id": "cossack-squat-to-stand",
+   "name": "Cossack Squat",
+   "sources": [
+    {
+     "source": "mobility-bundle",
+     "id": "cossack-squat-to-stand"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "cossack-squat"
+    }
+   ],
+   "related": [
+    "cossack-squat-flow"
+   ],
+   "merge_note": "Wide stance, sit deep over one leg, stand between sides."
+  },
+  {
+   "id": "couch-stretch",
+   "name": "Couch Stretch",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "couch-stretch"
+    }
+   ],
+   "related": [
+    "couch-stretch-wall-lunges"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "couch-stretch-lunges",
+   "name": "Couch Stretch Lunge",
+   "sources": [
+    {
+     "source": "mobility-bundle",
+     "id": "couch-stretch-lunges"
+    },
+    {
+     "source": "mobility-bundle",
+     "id": "couch-stretch-lunges-full-range"
+    }
+   ],
+   "related": [
+    "couch-stretch-lunges-weighted",
+    "couch-stretch-wall-lunges"
+   ],
+   "merge_note": "Both with the back shin on a box; the card notes they are the same movement."
+  },
+  {
+   "id": "couch-stretch-lunges-weighted",
+   "name": "Weighted Couch Stretch Lunge",
+   "sources": [
+    {
+     "source": "mobility-bundle",
+     "id": "couch-stretch-lunges-weighted"
+    }
+   ],
+   "related": [
+    "couch-stretch-lunges"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "couch-stretch-wall-lunges",
+   "name": "Couch Stretch Lunge at a Wall",
+   "sources": [
+    {
+     "source": "mobility-bundle",
+     "id": "couch-stretch-wall-lunges"
+    }
+   ],
+   "related": [
+    "couch-stretch",
+    "couch-stretch-lunges"
+   ],
+   "merge_note": "Tells it apart from the box version."
+  },
+  {
+   "id": "dead-bug",
+   "name": "Dead Bug",
+   "sources": [
+    {
+     "source": "playlist",
+     "id": "dead-bug"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "dead-bug"
+    }
+   ],
+   "related": [],
+   "merge_note": "Same exercise; banded and weighted stay apart."
+  },
+  {
+   "id": "dead-hang",
+   "name": "Dead Hang",
+   "sources": [
+    {
+     "source": "mobility-bundle",
+     "id": "passive-hangs"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "dead-hang"
+    }
+   ],
+   "related": [
+    "active-hang"
+   ],
+   "merge_note": "Plain common id."
+  },
+  {
+   "id": "deep-squat-hold-with-shift",
+   "name": "Deep Squat Hold with Shift",
+   "sources": [
+    {
+     "source": "mobility-bundle",
+     "id": "deep-squat-hold-with-shift"
+    }
+   ],
+   "related": [
+    "deep-squat-shifts"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "deep-squat-internal-rotations",
+   "name": "Deep Squat Internal Rotations",
+   "sources": [
+    {
+     "source": "mobility-bundle",
+     "id": "deep-squat-internal-rotations"
+    }
+   ],
+   "related": [
+    "deep-squat-knee-taps"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "deep-squat-knee-taps",
+   "name": "Deep Squat Knee Taps",
+   "sources": [
+    {
+     "source": "mobility-bundle",
+     "id": "deep-squat-alternating-knee-tap"
+    },
+    {
+     "source": "mobility-bundle",
+     "id": "deep-squat-knee-taps"
+    }
+   ],
+   "related": [
+    "deep-squat-internal-rotations",
+    "deep-squat-knee-taps-no-assistance"
+   ],
+   "merge_note": "Only the arm position differs."
+  },
+  {
+   "id": "deep-squat-knee-taps-no-assistance",
+   "name": "Deep Squat Double Knee Drop",
+   "sources": [
+    {
+     "source": "mobility-bundle",
+     "id": "deep-squat-knee-taps-no-assistance"
+    }
+   ],
+   "related": [
+    "deep-squat-knee-taps",
+    "deep-squat-knee-taps-wall-or-chair-assisted"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "deep-squat-knee-taps-wall-or-chair-assisted",
+   "name": "Supported Deep Squat Double Knee Drop",
+   "sources": [
+    {
+     "source": "mobility-bundle",
+     "id": "deep-squat-knee-taps-wall-or-chair-assisted"
+    }
+   ],
+   "related": [
+    "assisted-deep-squat-internal-rotations",
+    "deep-squat-knee-taps-no-assistance"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "deep-squat-rotations",
+   "name": "Deep Squat Rotations",
+   "sources": [
+    {
+     "source": "mobility-bundle",
+     "id": "deep-squat-hold-with-reach"
+    },
+    {
+     "source": "mobility-bundle",
+     "id": "deep-squat-rotation"
+    },
+    {
+     "source": "mobility-bundle",
+     "id": "deep-squat-rotations"
+    },
+    {
+     "source": "mobility-bundle",
+     "id": "deep-squat-with-thoracic-rotation"
+    }
+   ],
+   "related": [],
+   "merge_note": "Hand at the opposite ankle, turn and reach up; mobility_id link."
+  },
+  {
+   "id": "deep-squat-shifts",
+   "name": "Deep Squat Shifts",
+   "sources": [
+    {
+     "source": "mobility-bundle",
+     "id": "deep-squat-rocks"
+    },
+    {
+     "source": "mobility-bundle",
+     "id": "deep-squat-shifts"
+    }
+   ],
+   "related": [
+    "deep-squat-hold-with-shift",
+    "toe-to-heel-rocking"
+   ],
+   "merge_note": "Side to side weight shift in a deep squat, palms together."
+  },
+  {
+   "id": "donkey-kick",
+   "name": "Donkey Kick",
+   "sources": [
+    {
+     "source": "playlist",
+     "id": "donkey-kick"
+    }
+   ],
+   "related": [
+    "glute-kickback",
+    "kneeling-leg-kickback",
+    "straight-leg-glute-kickback"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "double-kettlebell-front-rack-walk",
+   "name": "Double Kettlebell Front Rack Walk",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "double-kettlebell-front-rack-walk"
+    }
+   ],
+   "related": [
+    "front-rack-carry"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "double-leg-lower",
+   "name": "Double Leg Lower",
+   "sources": [
+    {
+     "source": "playlist",
+     "id": "double-leg-lower"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "leg-lift"
+    }
+   ],
+   "related": [],
+   "merge_note": "A lying leg lift with both legs is the double leg lower."
+  },
+  {
+   "id": "down-up",
+   "name": "Down Up",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "down-up"
+    }
+   ],
+   "related": [
+    "burpee-no-jump"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "downward-dog-calf-raises",
+   "name": "Downward Dog Calf Raises",
+   "sources": [
+    {
+     "source": "mobility-bundle",
+     "id": "downward-dog-calf-raises"
+    }
+   ],
+   "related": [
+    "downward-facing-dog"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "downward-dog-leg-lifts",
+   "name": "Downward Dog Leg Lifts",
+   "sources": [
+    {
+     "source": "mobility-bundle",
+     "id": "downward-dog-leg-lifts"
+    },
+    {
+     "source": "mobility-bundle",
+     "id": "downward-dog-with-alternating-leg-lift"
+    },
+    {
+     "source": "mobility-bundle",
+     "id": "single-leg-downward-dog"
+    }
+   ],
+   "related": [
+    "downward-facing-dog",
+    "three-legged-dog"
+   ],
+   "merge_note": "The playlist holds the pose; the mobility cards lift the legs in alternating reps."
+  },
+  {
+   "id": "downward-dog-opposite-ankle-tap",
+   "name": "Downward Dog Opposite Ankle Tap",
+   "sources": [
+    {
+     "source": "playlist",
+     "id": "downward-dog-opposite-ankle-tap"
+    },
+    {
+     "source": "mobility-bundle",
+     "id": "high-plank-ankle-touches"
+    }
+   ],
+   "related": [
+    "high-plank-toe-touches"
+   ],
+   "merge_note": "From plank, pike the hips and reach under to the opposite ankle; library_id given."
+  },
+  {
+   "id": "downward-dog-pedal",
+   "name": "Downward Dog Pedal",
+   "sources": [
+    {
+     "source": "mobility-bundle",
+     "id": "downward-dog-walk-outs"
+    },
+    {
+     "source": "mobility-bundle",
+     "id": "downward-dog-with-calf-march"
+    },
+    {
+     "source": "mobility-bundle",
+     "id": "downward-walk-outs"
+    }
+   ],
+   "related": [
+    "downward-facing-dog"
+   ],
+   "merge_note": "Id like the name."
+  },
+  {
+   "id": "downward-dog-to-plank-wave",
+   "name": "Downward Dog to Plank Wave",
+   "sources": [
+    {
+     "source": "playlist",
+     "id": "downward-dog-to-plank-wave"
+    }
+   ],
+   "related": [
+    "plank-to-downward-dog-flow"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "downward-dog-to-push-up",
+   "name": "Downward Dog to Push-Up",
+   "sources": [
+    {
+     "source": "playlist",
+     "id": "downward-dog-to-push-up"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "push-up-to-downward-dog"
+    }
+   ],
+   "related": [],
+   "merge_note": "Push-up and downward dog linked; the gym writes the two in the other order."
+  },
+  {
+   "id": "downward-dog-to-upward-dog-wave",
+   "name": "Downward Dog to Upward Dog",
+   "sources": [
+    {
+     "source": "playlist",
+     "id": "downward-dog-to-upward-dog-wave"
+    },
+    {
+     "source": "mobility-bundle",
+     "id": "downward-dog-to-cobra-flow"
+    },
+    {
+     "source": "mobility-bundle",
+     "id": "downward-upward-dog"
+    },
+    {
+     "source": "mobility-bundle",
+     "id": "dynamic-downward-dog-to-cobra-flow"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "downward-dog-to-cobra"
+    }
+   ],
+   "related": [
+    "upward-dog-to-downward-dog"
+   ],
+   "merge_note": "Roll forward from downward dog into a low cobra or upward dog and press back; mobility cards name the playlist wave."
+  },
+  {
+   "id": "downward-facing-dog",
+   "name": "Downward-Facing Dog",
+   "sources": [
+    {
+     "source": "playlist",
+     "id": "downward-facing-dog"
+    }
+   ],
+   "related": [
+    "downward-dog-calf-raises",
+    "downward-dog-pedal",
+    "three-legged-dog"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "dual-ankle-circles",
+   "name": "Dual Ankle Circles",
+   "sources": [
+    {
+     "source": "mobility-bundle",
+     "id": "dual-ankle-cars"
+    }
+   ],
+   "related": [],
+   "merge_note": "Id like the name."
+  },
+  {
+   "id": "dumbbell-bench-press",
+   "name": "Dumbbell Bench Press",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "dumbbell-1-1-2-bench-press"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "dumbbell-bench-press"
+    }
+   ],
+   "related": [],
+   "merge_note": "1-1-2 is a rep scheme."
+  },
+  {
+   "id": "dumbbell-bent-over-row",
+   "name": "Dumbbell Bent Over Row",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "double-dumbbell-bent-over-row"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "dumbbell-bent-over-row"
+    }
+   ],
+   "related": [],
+   "merge_note": "Two dumbbells in both."
+  },
+  {
+   "id": "dumbbell-box-step-over",
+   "name": "Dumbbell Box Step Over",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "double-dumbbell-box-step-over"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "dumbbell-box-step-over"
+    }
+   ],
+   "related": [],
+   "merge_note": "Two dumbbells; one dumbbell kept as a second option."
+  },
+  {
+   "id": "dumbbell-box-step-up",
+   "name": "Dumbbell Box Step Up",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "double-dumbbell-box-step-up"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "dumbbell-box-step-up"
+    }
+   ],
+   "related": [],
+   "merge_note": "Two dumbbells; one dumbbell kept as a second option."
+  },
+  {
+   "id": "dumbbell-bulgarian-split-squat",
+   "name": "Dumbbell Bulgarian Split Squat",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "double-dumbbell-bulgarian-split-squat"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "dumbbell-bulgarian-split-squat"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "dumbbell-pulsing-bulgarian-split-squat"
+    }
+   ],
+   "related": [],
+   "merge_note": "Two dumbbells in both; a pulse is a tempo."
+  },
+  {
+   "id": "dumbbell-curl",
+   "name": "Dumbbell Curl",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "dumbbell-curl"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "dumbbell-hang-curl"
+    }
+   ],
+   "related": [],
+   "merge_note": "The gym programs the hang curl as a plain accessory curl next to presses and pull ups."
+  },
+  {
+   "id": "dumbbell-deadlift",
+   "name": "Dumbbell Deadlift",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "double-dumbbell-deadlift"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "dumbbell-deadlift"
+    }
+   ],
+   "related": [],
+   "merge_note": "Plain 'DB' means two dumbbells here; load per implement, not one-sided."
+  },
+  {
+   "id": "dumbbell-external-rotation",
+   "name": "Dumbbell External Rotation",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "dumbbell-external-rotation"
+    }
+   ],
+   "related": [
+    "anchored-db-side-shoulder-external-rotation"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "dumbbell-facing-burpee",
+   "name": "Dumbbell Facing Burpee",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "dumbbell-facing-burpee"
+    }
+   ],
+   "related": [
+    "burpee-over-dumbbell",
+    "lateral-burpee-over-dumbbell"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "dumbbell-front-rack-lunge",
+   "name": "Dumbbell Front Rack Lunge",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "double-dumbbell-front-rack-lunge"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "dumbbell-front-rack-lunge"
+    }
+   ],
+   "related": [],
+   "merge_note": "Two dumbbells in both."
+  },
+  {
+   "id": "dumbbell-front-rack-walking-lunge",
+   "name": "Dumbbell Front Rack Walking Lunge",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "double-dumbbell-front-rack-walking-lunge"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "dumbbell-front-rack-walking-lunge"
+    }
+   ],
+   "related": [],
+   "merge_note": "Two dumbbells in both."
+  },
+  {
+   "id": "dumbbell-front-squat",
+   "name": "Dumbbell Front Squat",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "double-dumbbell-front-squat"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "dumbbell-front-squat"
+    }
+   ],
+   "related": [
+    "dumbbell-squat"
+   ],
+   "merge_note": "Two dumbbells in both."
+  },
+  {
+   "id": "dumbbell-hang-clean",
+   "name": "Dumbbell Hang Clean",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "dumbbell-hang-clean"
+    }
+   ],
+   "related": [
+    "dumbbell-hang-power-clean"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "dumbbell-hang-clean-and-press",
+   "name": "Dumbbell Hang Clean and Press",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "double-dumbbell-hang-clean-and-press"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "dumbbell-hang-clean-and-press"
+    }
+   ],
+   "related": [],
+   "merge_note": "Two dumbbells in both."
+  },
+  {
+   "id": "dumbbell-hang-power-clean",
+   "name": "Dumbbell Hang Power Clean",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "double-dumbbell-hang-power-clean"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "dumbbell-hang-power-clean"
+    }
+   ],
+   "related": [
+    "dumbbell-hang-clean"
+   ],
+   "merge_note": "Two dumbbells in both."
+  },
+  {
+   "id": "dumbbell-lunge",
+   "name": "Dumbbell Lunge",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "double-dumbbell-farmer-lunge"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "dumbbell-lunge"
+    }
+   ],
+   "related": [],
+   "merge_note": "Forward lunge in place with two dumbbells at the sides."
+  },
+  {
+   "id": "dumbbell-oblique-side-bend",
+   "name": "Dumbbell Side Bend",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "dumbbell-oblique-side-bend"
+    }
+   ],
+   "related": [
+    "standing-side-bend"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "dumbbell-overhead-tricep-extension",
+   "name": "Dumbbell Overhead Tricep Extension",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "dumbbell-overhead-tricep-extension"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "dumbbell-tricep-extension"
+    }
+   ],
+   "related": [
+    "dumbbell-skull-crusher"
+   ],
+   "merge_note": "The plain tricep extension is the overhead one."
+  },
+  {
+   "id": "dumbbell-power-clean",
+   "name": "Dumbbell Power Clean",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "double-dumbbell-power-clean"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "dumbbell-power-clean"
+    }
+   ],
+   "related": [],
+   "merge_note": "Two dumbbells in both."
+  },
+  {
+   "id": "dumbbell-push-jerk",
+   "name": "Dumbbell Push Jerk",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "double-dumbbell-push-jerk"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "dumbbell-push-jerk"
+    }
+   ],
+   "related": [],
+   "merge_note": "Two dumbbells in both."
+  },
+  {
+   "id": "dumbbell-push-press",
+   "name": "Dumbbell Push Press",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "double-dumbbell-push-press"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "dumbbell-push-press"
+    }
+   ],
+   "related": [],
+   "merge_note": "Two dumbbells in both."
+  },
+  {
+   "id": "dumbbell-reverse-lunge",
+   "name": "Dumbbell Reverse Lunge",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "double-dumbbell-farmer-reverse-lunge"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "double-dumbbell-reverse-lunge"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "dumbbell-reverse-lunge"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "weighted-step-back-lunge"
+    }
+   ],
+   "related": [],
+   "merge_note": "Reverse lunge with a weight at each side; 'farmer' and 'weighted step back' name the same hold."
+  },
+  {
+   "id": "dumbbell-romanian-deadlift",
+   "name": "Dumbbell Romanian Deadlift",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "double-dumbbell-romanian-deadlift"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "dumbbell-romanian-deadlift"
+    }
+   ],
+   "related": [],
+   "merge_note": "Two dumbbells in both."
+  },
+  {
+   "id": "dumbbell-shrug",
+   "name": "Dumbbell Shrug",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "dumbbell-shrug"
+    }
+   ],
+   "related": [
+    "barbell-shrug",
+    "shrug"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "dumbbell-skull-crusher",
+   "name": "Dumbbell Skull Crusher",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "dumbbell-skull-crusher"
+    }
+   ],
+   "related": [
+    "dumbbell-overhead-tricep-extension"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "dumbbell-squat",
+   "name": "Dumbbell Squat",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "dumbbell-squat"
+    }
+   ],
+   "related": [
+    "dumbbell-front-squat"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "dumbbell-squeeze-floor-press",
+   "name": "Dumbbell Squeeze Floor Press",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "dumbbell-squeeze-floor-press"
+    }
+   ],
+   "related": [
+    "close-grip-dumbbell-floor-press"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "dumbbell-squeeze-press",
+   "name": "Dumbbell Squeeze Press",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "dumbbell-squeeze-press"
+    }
+   ],
+   "related": [
+    "close-grip-dumbbell-bench-press"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "dumbbell-walking-lunge",
+   "name": "Dumbbell Walking Lunge",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "double-dumbbell-walking-lunge"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "dumbbell-walking-lunge"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "farmer-lunge"
+    }
+   ],
+   "related": [],
+   "merge_note": "Walking lunge with two dumbbells at the sides."
+  },
+  {
+   "id": "dumbbell-z-press",
+   "name": "Dumbbell Z Press",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "dumbbell-z-press"
+    }
+   ],
+   "related": [
+    "straddle-seated-dumbbell-z-press"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "dynamic-frogger-stretch",
+   "name": "Dynamic Frogger Stretch",
+   "sources": [
+    {
+     "source": "mobility-bundle",
+     "id": "dynamic-frogger-stretch"
+    }
+   ],
+   "related": [
+    "frog-pose-shifts"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "dynamic-half-squat-to-forward-fold",
+   "name": "Half Squat to Forward Fold",
+   "sources": [
+    {
+     "source": "mobility-bundle",
+     "id": "dynamic-half-squat-to-forward-fold"
+    }
+   ],
+   "related": [
+    "squat-raises"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "dynamic-pigeon-lunges",
+   "name": "Dynamic Pigeon Lunge",
+   "sources": [
+    {
+     "source": "mobility-bundle",
+     "id": "dynamic-pigeon-lunges"
+    },
+    {
+     "source": "mobility-bundle",
+     "id": "dynamic-table-top-pigeon-lunges"
+    }
+   ],
+   "related": [],
+   "merge_note": "The two cards describe one movement."
+  },
+  {
+   "id": "farmer-carry",
+   "name": "Farmer Carry",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "double-kettlebell-farmer-carry"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "dumbbell-farmer-carry"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "farmer-carry"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "kettlebell-farmer-carry"
+    }
+   ],
+   "related": [],
+   "merge_note": "Two weights at the sides, dumbbells or kettlebells."
+  },
+  {
+   "id": "farmer-hold",
+   "name": "Farmer Hold",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "double-kettlebell-farmer-hold"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "farmer-hold"
+    }
+   ],
+   "related": [],
+   "merge_note": "Two weights at the sides."
+  },
+  {
+   "id": "fire-hydrant-circles",
+   "name": "Fire Hydrant Circles",
+   "sources": [
+    {
+     "source": "playlist",
+     "id": "fire-hydrant-circles"
+    }
+   ],
+   "related": [
+    "table-top-forward-hip-rotation"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "fire-hydrant-kick",
+   "name": "Fire Hydrant Kick",
+   "sources": [
+    {
+     "source": "playlist",
+     "id": "fire-hydrant-kick"
+    },
+    {
+     "source": "mobility-bundle",
+     "id": "alternating-dog-wees"
+    }
+   ],
+   "related": [],
+   "merge_note": "Knee out to the side, then kick the leg straight out; the mobility version alternates sides. library_id given."
+  },
+  {
+   "id": "flutter-kick",
+   "name": "Flutter Kick",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "flutter-kick"
+    }
+   ],
+   "related": [
+    "leg-crisscross",
+    "scissor-kick"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "forearm-plank",
+   "name": "Forearm Plank",
+   "sources": [
+    {
+     "source": "playlist",
+     "id": "forearm-plank"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "forearm-plank"
+    }
+   ],
+   "related": [
+    "high-plank",
+    "plank"
+   ],
+   "merge_note": "Same name and position."
+  },
+  {
+   "id": "forward-fold-tibialis-raises",
+   "name": "Forward Fold Tibialis Raise",
+   "sources": [
+    {
+     "source": "mobility-bundle",
+     "id": "forward-fold-tibialias-raises"
+    },
+    {
+     "source": "mobility-bundle",
+     "id": "forward-fold-tibialis-raises"
+    }
+   ],
+   "related": [],
+   "merge_note": "Same clip; spelling variant."
+  },
+  {
+   "id": "forward-fold-to-standing-flow",
+   "name": "Forward Fold to Standing Flow",
+   "sources": [
+    {
+     "source": "playlist",
+     "id": "forward-fold-to-standing-flow"
+    }
+   ],
+   "related": [
+    "hop-forward-to-mountain-pose"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "frankenstein-kick",
+   "name": "Frankenstein Kick",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "frankenstein-kick"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "leg-high-kick"
+    }
+   ],
+   "related": [],
+   "merge_note": "Both are a straight-leg kick up toward the hand, alternating."
+  },
+  {
+   "id": "frog-pose-shifts",
+   "name": "Frog Pose Shifts",
+   "sources": [
+    {
+     "source": "mobility-bundle",
+     "id": "dynamic-frog-stretch"
+    },
+    {
+     "source": "mobility-bundle",
+     "id": "frog-pose-shifts"
+    }
+   ],
+   "related": [
+    "dynamic-frogger-stretch"
+   ],
+   "merge_note": "Both rock the hips on the forearms in frog position."
+  },
+  {
+   "id": "front-foot-elevated-reverse-lunge",
+   "name": "Front Foot Elevated Reverse Lunge",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "front-foot-elevated-reverse-lunge"
+    }
+   ],
+   "related": [
+    "weighted-reverse-lunge-deficit"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "front-foot-elevated-split-squat",
+   "name": "Front Foot Elevated Split Squat",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "front-foot-elevated-split-squat"
+    }
+   ],
+   "related": [
+    "atg-split-squat",
+    "atg-split-squats-elevated-lower-height"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "front-rack-carry",
+   "name": "Front Rack Carry",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "double-kettlebell-front-rack-carry"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "dumbbell-front-rack-carry"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "front-rack-carry"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "kettlebell-front-rack-walk"
+    }
+   ],
+   "related": [
+    "double-kettlebell-front-rack-walk"
+   ],
+   "merge_note": "Two weights in the front rack, walked."
+  },
+  {
+   "id": "front-squat",
+   "name": "Front Squat",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "front-squat"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "one-and-a-quarter-front-squat"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "pause-front-squat"
+    }
+   ],
+   "related": [],
+   "merge_note": "A rep scheme or a pause is not another exercise."
+  },
+  {
+   "id": "garland-pose",
+   "name": "Garland Pose",
+   "sources": [
+    {
+     "source": "playlist",
+     "id": "garland-pose"
+    },
+    {
+     "source": "mobility-bundle",
+     "id": "deep-squat-hold"
+    }
+   ],
+   "related": [
+    "squat-hold",
+    "squat-prayer-stretch"
+   ],
+   "merge_note": "Deep squat, heels down, palms together, elbows press the knees out, held: the two descriptions match."
+  },
+  {
+   "id": "ghd-hamstring-extension",
+   "name": "GHD Hamstring Extension",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "ghd-hamstring-extension"
+    }
+   ],
+   "related": [
+    "glute-ham-raise"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "glute-bridge",
+   "name": "Glute Bridge",
+   "sources": [
+    {
+     "source": "playlist",
+     "id": "glute-bridge"
+    },
+    {
+     "source": "mobility-bundle",
+     "id": "bridge-hips-thrusts"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "glute-bridge"
+    }
+   ],
+   "related": [
+    "banded-glute-bridge",
+    "weighted-glute-bridge"
+   ],
+   "merge_note": "Hips lift from the floor with both feet down; mobility card names playlist glute-bridge."
+  },
+  {
+   "id": "glute-bridge-pelvic-tilts",
+   "name": "Glute Bridge Pelvic Tilts",
+   "sources": [
+    {
+     "source": "mobility-bundle",
+     "id": "glute-bridge-pelvic-tilts"
+    }
+   ],
+   "related": [
+    "pelvic-tilt"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "glute-ham-raise",
+   "name": "Glute Ham Raise",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "glute-ham-raise"
+    }
+   ],
+   "related": [
+    "ghd-hamstring-extension"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "glute-kickback",
+   "name": "Glute Kickback",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "glute-kickback"
+    }
+   ],
+   "related": [
+    "donkey-kick",
+    "kneeling-leg-kickback",
+    "straight-leg-glute-kickback"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "goblet-box-step-up",
+   "name": "Goblet Box Step Up",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "goblet-box-step-up"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "kettlebell-box-step-up"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "single-dumbbell-box-step-up"
+    }
+   ],
+   "related": [],
+   "merge_note": "Step up with one weight at the chest."
+  },
+  {
+   "id": "goblet-cyclist-squat",
+   "name": "Goblet Cyclist Squat",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "goblet-cyclist-squat"
+    }
+   ],
+   "related": [
+    "heel-elevated-goblet-squat"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "goblet-lunge",
+   "name": "Goblet Lunge",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "goblet-lunge"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "kettlebell-goblet-lunge"
+    }
+   ],
+   "related": [
+    "goblet-reverse-lunge"
+   ],
+   "merge_note": "One weight at the chest."
+  },
+  {
+   "id": "goblet-reverse-lunge",
+   "name": "Goblet Reverse Lunge",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "goblet-reverse-lunge"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "kettlebell-reverse-lunge"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "single-dumbbell-goblet-reverse-lunge"
+    }
+   ],
+   "related": [
+    "goblet-lunge"
+   ],
+   "merge_note": "One weight at the chest, dumbbell or kettlebell."
+  },
+  {
+   "id": "goblet-squat",
+   "name": "Goblet Squat",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "dumbbell-goblet-squat"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "goblet-pause-squat"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "goblet-squat"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "kettlebell-goblet-squat"
+    }
+   ],
+   "related": [],
+   "merge_note": "One weight held at the chest: dumbbell or kettlebell; a pause is not another exercise."
+  },
+  {
+   "id": "goblet-thruster",
+   "name": "Goblet Thruster",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "goblet-squat-to-thruster"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "kettlebell-thruster"
+    }
+   ],
+   "related": [],
+   "merge_note": "One weight from the chest: goblet squat then press; the kettlebell record is called 'Goblet Kettlebell Thrusters'."
+  },
+  {
+   "id": "goblet-walking-lunge",
+   "name": "Goblet Walking Lunge",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "goblet-front-rack-lunge"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "goblet-walking-lunge"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "kettlebell-goblet-walking-lunge"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "kettlebell-walking-lunge"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "single-dumbbell-walking-lunge"
+    }
+   ],
+   "related": [],
+   "merge_note": "Walking lunge with one weight held at the chest."
+  },
+  {
+   "id": "good-morning",
+   "name": "Good Morning",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "good-morning"
+    }
+   ],
+   "related": [
+    "bodyweight-good-mornings"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "half-kneeling-anti-rotation-press",
+   "name": "Half Kneeling Anti-Rotation Press",
+   "sources": [
+    {
+     "source": "mobility-bundle",
+     "id": "half-kneeling-anti-rotation-press"
+    }
+   ],
+   "related": [
+    "standing-banded-pallof-press"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "half-sun-salutation",
+   "name": "Half Sun Salutation",
+   "sources": [
+    {
+     "source": "playlist",
+     "id": "half-sun-salutation"
+    }
+   ],
+   "related": [
+    "halfway-lift-to-forward-fold",
+    "upward-salute-to-forward-fold-flow"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "halfway-lift-to-forward-fold",
+   "name": "Halfway Lift to Forward Fold",
+   "sources": [
+    {
+     "source": "playlist",
+     "id": "halfway-lift-to-forward-fold"
+    }
+   ],
+   "related": [
+    "half-sun-salutation",
+    "upward-salute-to-forward-fold-flow"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "hand-release-push-up",
+   "name": "Hand Release Push Up",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "hand-release-push-up"
+    }
+   ],
+   "related": [
+    "push-up"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "hang-clean",
+   "name": "Hang Clean",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "hang-clean"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "hang-squat-clean"
+    }
+   ],
+   "related": [],
+   "merge_note": "A clean is a squat clean in this gym."
+  },
+  {
+   "id": "hang-muscle-snatch",
+   "name": "Hang Muscle Snatch",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "hang-muscle-snatch"
+    }
+   ],
+   "related": [
+    "high-hang-muscle-snatch"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "hang-snatch",
+   "name": "Hang Snatch",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "hang-snatch"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "hang-squat-snatch"
+    }
+   ],
+   "related": [],
+   "merge_note": "A snatch is a squat snatch in this gym."
+  },
+  {
+   "id": "hanging-knee-raise",
+   "name": "Hanging Knee Raise",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "hanging-knee-raise"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "strict-knees-to-chest"
+    }
+   ],
+   "related": [
+    "knees-to-chest-pose"
+   ],
+   "merge_note": "A hanging knee raise is done strict; the gym also writes 'Strict Hanging Knee Raises'."
+  },
+  {
+   "id": "heel-elevated-goblet-squat",
+   "name": "Heel Elevated Goblet Squat",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "goblet-squat-wedge"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "heel-elevated-goblet-squat"
+    }
+   ],
+   "related": [
+    "goblet-cyclist-squat"
+   ],
+   "merge_note": "A wedge board is one way to raise the heels."
+  },
+  {
+   "id": "high-hang-clean",
+   "name": "High Hang Clean",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "high-hang-clean"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "high-hang-squat-clean"
+    }
+   ],
+   "related": [],
+   "merge_note": "A clean is a squat clean in this gym."
+  },
+  {
+   "id": "high-hang-muscle-snatch",
+   "name": "High Hang Muscle Snatch",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "high-hang-muscle-snatch"
+    }
+   ],
+   "related": [
+    "hang-muscle-snatch"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "high-hang-snatch",
+   "name": "High Hang Snatch",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "high-hang-snatch"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "high-hang-squat-snatch"
+    }
+   ],
+   "related": [],
+   "merge_note": "A snatch is a squat snatch in this gym."
+  },
+  {
+   "id": "high-lunge",
+   "name": "High Lunge",
+   "sources": [
+    {
+     "source": "playlist",
+     "id": "high-lunge"
+    }
+   ],
+   "related": [
+    "lunge"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "high-lunge-twist",
+   "name": "High Lunge Twist",
+   "sources": [
+    {
+     "source": "playlist",
+     "id": "high-lunge-twist"
+    }
+   ],
+   "related": [
+    "twisted-high-lunge"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "high-plank",
+   "name": "High Plank",
+   "sources": [
+    {
+     "source": "playlist",
+     "id": "high-plank"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "high-plank"
+    }
+   ],
+   "related": [
+    "forearm-plank",
+    "plank"
+   ],
+   "merge_note": "Plank on the hands; gym aliases say on hands."
+  },
+  {
+   "id": "high-plank-toe-touches",
+   "name": "High Plank Toe Touches",
+   "sources": [
+    {
+     "source": "mobility-bundle",
+     "id": "high-plank-toe-touches"
+    }
+   ],
+   "related": [
+    "downward-dog-opposite-ankle-tap"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "high-pull",
+   "name": "High Pull",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "high-pull"
+    }
+   ],
+   "related": [
+    "barbell-high-pull-from-below-knee",
+    "clean-high-pull"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "hindu-squat-knee-tap",
+   "name": "Hindu Squat Knee Tap",
+   "sources": [
+    {
+     "source": "mobility-bundle",
+     "id": "hindu-squat-knee-tap"
+    },
+    {
+     "source": "mobility-bundle",
+     "id": "hindu-squat-knee-taps"
+    }
+   ],
+   "related": [],
+   "merge_note": "Same clip."
+  },
+  {
+   "id": "hip-flexor-compression-lift",
+   "name": "Hip Flexor Compression Lift",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "hip-flexor-compression-lift"
+    }
+   ],
+   "related": [
+    "seated-leg-lifts"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "hip-flexor-lunge",
+   "name": "Hip Flexor Lunge",
+   "sources": [
+    {
+     "source": "mobility-bundle",
+     "id": "dynamic-hip-flexor-stretch"
+    },
+    {
+     "source": "mobility-bundle",
+     "id": "hip-flexor-lunge"
+    },
+    {
+     "source": "mobility-bundle",
+     "id": "hip-flexor-lunges"
+    }
+   ],
+   "related": [],
+   "merge_note": "Half kneeling, rock the hips forward and back; chained mobility_id links."
+  },
+  {
+   "id": "hop-forward-to-mountain-pose",
+   "name": "Hop Forward to Mountain Pose",
+   "sources": [
+    {
+     "source": "playlist",
+     "id": "hop-forward-to-mountain-pose"
+    }
+   ],
+   "related": [
+    "forward-fold-to-standing-flow"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "horse-squats-hold",
+   "name": "Horse Squats with Hold",
+   "sources": [
+    {
+     "source": "mobility-bundle",
+     "id": "horse-squats-hold"
+    }
+   ],
+   "related": [
+    "plie-squat"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "inch-worm-push-up",
+   "name": "Inch Worm With Push Up",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "inch-worm-push-up"
+    }
+   ],
+   "related": [
+    "inchworm"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "inchworm",
+   "name": "Inchworm",
+   "sources": [
+    {
+     "source": "playlist",
+     "id": "inchworm"
+    },
+    {
+     "source": "mobility-bundle",
+     "id": "toe-touch-walkouts"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "inch-worm"
+    }
+   ],
+   "related": [
+    "inch-worm-push-up"
+   ],
+   "merge_note": "Hands walk out from a forward fold to high plank and back."
+  },
+  {
+   "id": "incline-dumbbell-curl",
+   "name": "Incline Dumbbell Curl",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "incline-bench-dumbbell-bicep-curl"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "incline-dumbbell-curl"
+    }
+   ],
+   "related": [],
+   "merge_note": "Two names for one curl."
+  },
+  {
+   "id": "jefferson-curl-bodyweight",
+   "name": "Bodyweight Jefferson Curl",
+   "sources": [
+    {
+     "source": "mobility-bundle",
+     "id": "forward-fold-to-standing-reach"
+    },
+    {
+     "source": "mobility-bundle",
+     "id": "full-body-roll-up"
+    },
+    {
+     "source": "mobility-bundle",
+     "id": "jefferson-curl-bodyweight"
+    },
+    {
+     "source": "mobility-bundle",
+     "id": "spinal-flexion-rollups"
+    }
+   ],
+   "related": [],
+   "merge_note": "A standing roll down one section of the spine at a time; only the arm position differs."
+  },
+  {
+   "id": "jerk",
+   "name": "Jerk",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "jerk"
+    }
+   ],
+   "related": [
+    "split-jerk"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "jump-squat",
+   "name": "Jump Squat",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "jump-squat"
+    }
+   ],
+   "related": [
+    "squat-jack"
+   ],
+   "merge_note": "The playlist move jumps the feet out wide (a squat jack); the gym move is a vertical jump."
+  },
+  {
+   "id": "jumping-lunge",
+   "name": "Jumping Lunge",
+   "sources": [
+    {
+     "source": "playlist",
+     "id": "jumping-lunge"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "jumping-lunge"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "split-squat-jump"
+    }
+   ],
+   "related": [],
+   "merge_note": "Two names for one jump."
+  },
+  {
+   "id": "kb-tibialis-raise-heels-on-box",
+   "name": "Kettlebell Tibialis Raise",
+   "sources": [
+    {
+     "source": "mobility-bundle",
+     "id": "kb-tibialias-raise-heels-on-box"
+    },
+    {
+     "source": "mobility-bundle",
+     "id": "kb-tibialis-raise-heels-on-box"
+    }
+   ],
+   "related": [
+    "wall-tibialis-raise"
+   ],
+   "merge_note": "Same clip; spelling variant."
+  },
+  {
+   "id": "kettlebell-deadlift",
+   "name": "Kettlebell Deadlift",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "kettlebell-deadlift"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "single-kettlebell-deadlift"
+    }
+   ],
+   "related": [
+    "russian-kettlebell-deadlift"
+   ],
+   "merge_note": "One kettlebell between the feet, two hands."
+  },
+  {
+   "id": "kettlebell-hang-snatch",
+   "name": "Kettlebell Hang Snatch",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "kettlebell-hang-snatch"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "single-arm-kettlebell-hang-snatch"
+    }
+   ],
+   "related": [],
+   "merge_note": "The gym marks both one-armed."
+  },
+  {
+   "id": "kettlebell-strict-press",
+   "name": "Kettlebell Strict Press",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "kettlebell-press"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "kettlebell-strict-press"
+    }
+   ],
+   "related": [],
+   "merge_note": "A kettlebell press is strict."
+  },
+  {
+   "id": "kip-swing",
+   "name": "Kip Swing",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "hollow-arch-swing"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "kip-swing"
+    }
+   ],
+   "related": [],
+   "merge_note": "A hollow to arch swing is the kip swing."
+  },
+  {
+   "id": "knee-tuck-to-leg-extension",
+   "name": "Knee Tuck to Leg Extension",
+   "sources": [
+    {
+     "source": "playlist",
+     "id": "knee-tuck-to-leg-extension"
+    }
+   ],
+   "related": [
+    "reverse-crunch-with-leg-extension"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "kneeling-lateral-lunges",
+   "name": "Kneeling Lateral Lunge",
+   "sources": [
+    {
+     "source": "mobility-bundle",
+     "id": "kneeling-lateral-lunges"
+    },
+    {
+     "source": "mobility-bundle",
+     "id": "kneeling-side-lunge"
+    }
+   ],
+   "related": [],
+   "merge_note": "Same movement; mobility_id link."
+  },
+  {
+   "id": "kneeling-leg-kickback",
+   "name": "Kneeling Leg Kickback",
+   "sources": [
+    {
+     "source": "playlist",
+     "id": "kneeling-leg-kickback"
+    }
+   ],
+   "related": [
+    "donkey-kick",
+    "glute-kickback",
+    "straight-leg-glute-kickback"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "kneeling-leg-lift",
+   "name": "Kneeling Leg Lift",
+   "sources": [
+    {
+     "source": "playlist",
+     "id": "kneeling-leg-lift"
+    }
+   ],
+   "related": [
+    "quadruped-leg-extensions"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "kneeling-side-bend",
+   "name": "Kneeling Side Bend",
+   "sources": [
+    {
+     "source": "playlist",
+     "id": "kneeling-side-bend"
+    }
+   ],
+   "related": [
+    "kneeling-side-bends"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "kneeling-side-bends",
+   "name": "Kneeling Side Bends",
+   "sources": [
+    {
+     "source": "mobility-bundle",
+     "id": "kneeling-lateral-reaches"
+    },
+    {
+     "source": "mobility-bundle",
+     "id": "kneeling-side-bends"
+    }
+   ],
+   "related": [
+    "kneeling-side-bend"
+   ],
+   "merge_note": "The two cards describe one movement."
+  },
+  {
+   "id": "kneeling-tibialis-lean-back",
+   "name": "Kneeling Tibialis Lean Backs",
+   "sources": [
+    {
+     "source": "mobility-bundle",
+     "id": "kneeling-tibialias-lean-backs"
+    }
+   ],
+   "related": [],
+   "merge_note": "Spelling."
+  },
+  {
+   "id": "kneeling-toe-sits",
+   "name": "Kneeling Toe Sits",
+   "sources": [
+    {
+     "source": "mobility-bundle",
+     "id": "kneeling-toe-sit-get-ups"
+    },
+    {
+     "source": "mobility-bundle",
+     "id": "seated-toe-sits"
+    }
+   ],
+   "related": [],
+   "merge_note": "The two cards describe one movement."
+  },
+  {
+   "id": "kneeling-triceps-push-up",
+   "name": "Kneeling Triceps Push-Up",
+   "sources": [
+    {
+     "source": "playlist",
+     "id": "kneeling-triceps-push-up"
+    }
+   ],
+   "related": [
+    "tricep-push-up"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "knees-to-chest-pose",
+   "name": "Knees-to-Chest Pose",
+   "sources": [
+    {
+     "source": "playlist",
+     "id": "knees-to-chest-pose"
+    }
+   ],
+   "related": [
+    "hanging-knee-raise",
+    "single-knee-to-chest"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "landmine-russian-twist",
+   "name": "Landmine Russian Twist",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "landmine-russian-twist"
+    }
+   ],
+   "related": [
+    "barbell-landmine-rotation"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "lateral-burpee-over-bar",
+   "name": "Lateral Burpee Over Bar",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "lateral-burpee-over-bar"
+    }
+   ],
+   "related": [
+    "bar-facing-burpee",
+    "burpee-over-bar"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "lateral-burpee-over-dumbbell",
+   "name": "Lateral Burpee Over Dumbbell",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "lateral-burpee-over-dumbbell"
+    }
+   ],
+   "related": [
+    "burpee-over-dumbbell",
+    "dumbbell-facing-burpee"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "leg-crisscross",
+   "name": "Leg Crisscross",
+   "sources": [
+    {
+     "source": "playlist",
+     "id": "leg-crisscross"
+    }
+   ],
+   "related": [
+    "flutter-kick",
+    "scissor-kick"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "leg-swings",
+   "name": "Leg Swing",
+   "sources": [
+    {
+     "source": "mobility-bundle",
+     "id": "leg-swings"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "single-leg-swing"
+    }
+   ],
+   "related": [],
+   "merge_note": "Standing forward and back leg swing."
+  },
+  {
+   "id": "line-facing-burpee",
+   "name": "Line Facing Burpee",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "line-facing-burpee"
+    }
+   ],
+   "related": [
+    "burpee-over-line"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "lizard-pose",
+   "name": "Lizard Pose",
+   "sources": [
+    {
+     "source": "playlist",
+     "id": "lizard-pose"
+    }
+   ],
+   "related": [
+    "spiderman-stretch"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "low-lunge-glute-contract-relax",
+   "name": "Low Lunge Glute Contract and Relax",
+   "sources": [
+    {
+     "source": "mobility-bundle",
+     "id": "deep-lunge-glute-contractions"
+    },
+    {
+     "source": "mobility-bundle",
+     "id": "low-lunge-glute-contract-relax"
+    }
+   ],
+   "related": [],
+   "merge_note": "Same movement; mobility_id link."
+  },
+  {
+   "id": "lunge",
+   "name": "Lunge",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "lunge"
+    }
+   ],
+   "related": [
+    "high-lunge"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "lunge-overhead-stretch",
+   "name": "Lunge With Overhead Stretch",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "lunge-overhead-stretch"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "walking-lunge-samson-stretch"
+    }
+   ],
+   "related": [],
+   "merge_note": "The Samson stretch is a lunge with the arms overhead."
+  },
+  {
+   "id": "lunge-stretch",
+   "name": "Lunge Stretch",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "lunge-stretch"
+    }
+   ],
+   "related": [
+    "lunge-twist",
+    "lunge-with-twist"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "lunge-twist",
+   "name": "Lunge Twist",
+   "sources": [
+    {
+     "source": "playlist",
+     "id": "lunge-twist"
+    }
+   ],
+   "related": [
+    "lunge-stretch",
+    "lunge-with-twist"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "lunge-with-twist",
+   "name": "Lunge With Twist",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "lunge-with-twist"
+    }
+   ],
+   "related": [
+    "lunge-stretch",
+    "lunge-twist"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "lying-90-90-elbow-touches",
+   "name": "Lying 90/90 Elbow Touches",
+   "sources": [
+    {
+     "source": "mobility-bundle",
+     "id": "laying-90-90-elbow-touches"
+    }
+   ],
+   "related": [],
+   "merge_note": "Spelling."
+  },
+  {
+   "id": "lying-banded-single-leg-knee-drive",
+   "name": "Lying Banded Single Leg Knee Drive",
+   "sources": [
+    {
+     "source": "mobility-bundle",
+     "id": "laying-banded-single-leg-knee-drive"
+    }
+   ],
+   "related": [],
+   "merge_note": "Spelling."
+  },
+  {
+   "id": "lying-chicken-wings",
+   "name": "Lying Chicken Wings",
+   "sources": [
+    {
+     "source": "mobility-bundle",
+     "id": "laying-chicken-wings"
+    }
+   ],
+   "related": [],
+   "merge_note": "Spelling."
+  },
+  {
+   "id": "lying-figure-4-pull-ins",
+   "name": "Lying Figure 4 Pull-Ins",
+   "sources": [
+    {
+     "source": "mobility-bundle",
+     "id": "laying-figure-4-pull-ins"
+    }
+   ],
+   "related": [],
+   "merge_note": "Spelling."
+  },
+  {
+   "id": "lying-head-turns",
+   "name": "Lying Head Turns",
+   "sources": [
+    {
+     "source": "mobility-bundle",
+     "id": "laying-head-turns"
+    }
+   ],
+   "related": [],
+   "merge_note": "Spelling."
+  },
+  {
+   "id": "lying-scapula-retraction-external-rotation",
+   "name": "Lying Scapula Retraction and External Rotation",
+   "sources": [
+    {
+     "source": "mobility-bundle",
+     "id": "laying-scapula-retraction-external-rotation"
+    }
+   ],
+   "related": [],
+   "merge_note": "Spelling."
+  },
+  {
+   "id": "lying-shoulder-pull-throughs",
+   "name": "Lying Shoulder Pull Throughs",
+   "sources": [
+    {
+     "source": "mobility-bundle",
+     "id": "laying-shoulder-pull-throughs"
+    }
+   ],
+   "related": [],
+   "merge_note": "Spelling."
+  },
+  {
+   "id": "lying-w-t-y-raises",
+   "name": "Lying W-T-Y Raises",
+   "sources": [
+    {
+     "source": "mobility-bundle",
+     "id": "laying-w-t-y-raises"
+    }
+   ],
+   "related": [
+    "prone-y-t-w"
+   ],
+   "merge_note": "Spelling."
+  },
+  {
+   "id": "medicine-ball-box-step-over",
+   "name": "Medicine Ball Box Step Over",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "box-step-over-with-wall-ball"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "medicine-ball-box-step-over"
+    }
+   ],
+   "related": [],
+   "merge_note": "The wall ball is the ball held while stepping."
+  },
+  {
+   "id": "medicine-ball-run",
+   "name": "Medicine Ball Run",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "medicine-ball-run"
+    }
+   ],
+   "related": [
+    "weighted-run"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "medicine-ball-squat",
+   "name": "Medicine Ball Squat",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "medicine-ball-squat"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "wall-ball-front-squat"
+    }
+   ],
+   "related": [],
+   "merge_note": "A squat with the ball at the chest."
+  },
+  {
+   "id": "mini-band-wall-slide",
+   "name": "Mini Band Wall Slide",
+   "sources": [
+    {
+     "source": "mobility-bundle",
+     "id": "mini-band-wall-slide"
+    }
+   ],
+   "related": [
+    "scapular-wall-slide"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "mountain-climber",
+   "name": "Mountain Climber",
+   "sources": [
+    {
+     "source": "playlist",
+     "id": "mountain-climber"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "mountain-climber"
+    }
+   ],
+   "related": [],
+   "merge_note": "Same exercise."
+  },
+  {
+   "id": "muscle-clean-and-press",
+   "name": "Muscle Clean and Press",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "muscle-clean-and-press"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "muscle-clean-and-strict-press"
+    }
+   ],
+   "related": [
+    "barbell-clean-to-press"
+   ],
+   "merge_note": "The press after a muscle clean is strict in both."
+  },
+  {
+   "id": "muscle-up",
+   "name": "Muscle Up",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "muscle-up"
+    }
+   ],
+   "related": [
+    "bar-muscle-up",
+    "ring-muscle-up"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "offset-carry",
+   "name": "Offset Carry",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "offset-carry"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "offset-kettlebell-carry"
+    }
+   ],
+   "related": [
+    "offset-dumbbell-carry"
+   ],
+   "merge_note": "One weight overhead, one at the side; both aliases say so."
+  },
+  {
+   "id": "offset-dumbbell-carry",
+   "name": "Offset Dumbbell Carry",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "offset-dumbbell-carry"
+    }
+   ],
+   "related": [
+    "offset-carry"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "overhead-squat",
+   "name": "Overhead Squat",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "overhead-squat"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "pause-overhead-squat"
+    }
+   ],
+   "related": [],
+   "merge_note": "A pause is not another exercise."
+  },
+  {
+   "id": "p-bar-dip",
+   "name": "Parallel Bar Dip",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "p-bar-dip"
+    }
+   ],
+   "related": [
+    "strict-dip",
+    "strict-ring-dip"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "pelvic-tilt",
+   "name": "Pelvic Tilt",
+   "sources": [
+    {
+     "source": "playlist",
+     "id": "pelvic-tilt"
+    },
+    {
+     "source": "mobility-bundle",
+     "id": "pelvic-tilts"
+    }
+   ],
+   "related": [
+    "glute-bridge-pelvic-tilts"
+   ],
+   "merge_note": "Lying with knees bent, rock the pelvis to flatten and arch the lower back; the mobility version lifts the hips a little."
+  },
+  {
+   "id": "peterson-step-ups-6-inch-height-tippy-toes-to-flat-foot-wall-assistance",
+   "name": "Peterson Step-Up on Toes, Wall Assisted",
+   "sources": [
+    {
+     "source": "mobility-bundle",
+     "id": "peterson-step-ups-6-inch-height-tippy-toes-to-flat-foot-wall-assistance"
+    }
+   ],
+   "related": [
+    "peterson-step-ups-6-inch-height-tippy-toes-to-flat-footed-no-assistance"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "peterson-step-ups-6-inch-height-tippy-toes-to-flat-footed-no-assistance",
+   "name": "Peterson Step-Up on Toes",
+   "sources": [
+    {
+     "source": "mobility-bundle",
+     "id": "peterson-step-ups-6-inch-height-tippy-toes-to-flat-footed-no-assistance"
+    }
+   ],
+   "related": [
+    "peterson-step-ups-6-inch-height-tippy-toes-to-flat-foot-wall-assistance"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "peterson-step-ups-flat-foot-4-inch-height",
+   "name": "Peterson Step-Up",
+   "sources": [
+    {
+     "source": "mobility-bundle",
+     "id": "peterson-step-ups-flat-foot-4-inch-height"
+    },
+    {
+     "source": "mobility-bundle",
+     "id": "peterson-step-ups-flat-foot-6-inch-height"
+    }
+   ],
+   "related": [],
+   "merge_note": "Same movement on a higher step; step height is an amount, not another exercise."
+  },
+  {
+   "id": "pigeon-good-morning-hands-on-head",
+   "name": "Pigeon Good Morning Hands on Head",
+   "sources": [
+    {
+     "source": "mobility-bundle",
+     "id": "full-pigeon-good-morning"
+    },
+    {
+     "source": "mobility-bundle",
+     "id": "pigeon-good-morning-hands-on-head"
+    }
+   ],
+   "related": [],
+   "merge_note": "Card says the clip is the hands-on-head pigeon good morning, slower."
+  },
+  {
+   "id": "pigeon-good-mornings-assisted",
+   "name": "Assisted Pigeon Good Morning",
+   "sources": [
+    {
+     "source": "mobility-bundle",
+     "id": "assisted-pigeon-good-mornings"
+    },
+    {
+     "source": "mobility-bundle",
+     "id": "pigeon-good-mornings-assisted"
+    }
+   ],
+   "related": [
+    "pigeon-good-mornings-hands-on-hips"
+   ],
+   "merge_note": "Same clips (same_video_as)."
+  },
+  {
+   "id": "pigeon-good-mornings-hands-on-hips",
+   "name": "Pigeon Good Morning Hands on Hips",
+   "sources": [
+    {
+     "source": "mobility-bundle",
+     "id": "pigeon-good-mornings-hands-on-hips"
+    }
+   ],
+   "related": [
+    "pigeon-good-mornings-assisted"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "pigeon-pose",
+   "name": "Pigeon Pose",
+   "sources": [
+    {
+     "source": "playlist",
+     "id": "pigeon-pose"
+    }
+   ],
+   "related": [
+    "active-pigeon-hold"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "pike-deficit-handstand-push-up",
+   "name": "Pike Deficit Handstand Push Up",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "pike-deficit-handstand-push-up"
+    }
+   ],
+   "related": [
+    "box-handstand-push-up"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "pike-push-up",
+   "name": "Pike Push-Up",
+   "sources": [
+    {
+     "source": "playlist",
+     "id": "pike-push-up"
+    },
+    {
+     "source": "mobility-bundle",
+     "id": "downward-dog-shoulder-press"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "pike-press"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "pike-push-up"
+    }
+   ],
+   "related": [],
+   "merge_note": "A bodyweight pike press is the pike push-up."
+  },
+  {
+   "id": "ping-pong-wall-ball",
+   "name": "Ping Pong Wall Ball",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "ping-pong-wall-ball"
+    }
+   ],
+   "related": [
+    "wall-ball"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "plank",
+   "name": "Plank",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "plank"
+    }
+   ],
+   "related": [
+    "forearm-plank",
+    "high-plank"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "plank-burpee",
+   "name": "Plank Burpee",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "burpee-to-plank"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "plank-burpee"
+    }
+   ],
+   "related": [],
+   "merge_note": "Both are a burpee to a high plank with no chest to the floor and no jump."
+  },
+  {
+   "id": "plank-burpee-pull-up",
+   "name": "Plank Burpee Pull Up",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "plank-burpee-pull-up"
+    }
+   ],
+   "related": [
+    "burpee-pull-up"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "plank-cross-body-knee-tuck",
+   "name": "Plank Cross-Body Knee Tuck",
+   "sources": [
+    {
+     "source": "playlist",
+     "id": "plank-cross-body-knee-tuck"
+    }
+   ],
+   "related": [
+    "plank-knee-to-elbow",
+    "plank-knee-to-same-side-elbow"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "plank-knee-to-elbow",
+   "name": "Plank Knee to Elbow",
+   "sources": [
+    {
+     "source": "playlist",
+     "id": "plank-knee-to-elbow"
+    }
+   ],
+   "related": [
+    "plank-cross-body-knee-tuck",
+    "plank-knee-to-same-side-elbow"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "plank-knee-to-same-side-elbow",
+   "name": "Plank Knee to Same-Side Elbow",
+   "sources": [
+    {
+     "source": "playlist",
+     "id": "plank-knee-to-same-side-elbow"
+    }
+   ],
+   "related": [
+    "plank-cross-body-knee-tuck",
+    "plank-knee-to-elbow"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "plank-knee-tuck-to-kickback",
+   "name": "Plank Knee Tuck to Kickback",
+   "sources": [
+    {
+     "source": "playlist",
+     "id": "kickback-to-plank-knee-tuck"
+    },
+    {
+     "source": "playlist",
+     "id": "plank-knee-tuck-to-kickback"
+    }
+   ],
+   "related": [],
+   "merge_note": "The same two parts in a loop; the start point differs."
+  },
+  {
+   "id": "plank-pull-through",
+   "name": "Plank Pull Through",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "dumbbell-plank-slide"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "kettlebell-slide-from-plank"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "plank-dumbbell-pull-through"
+    }
+   ],
+   "related": [],
+   "merge_note": "Drag a weight under the body from a plank; dumbbell or kettlebell."
+  },
+  {
+   "id": "plank-shoulder-tap",
+   "name": "Plank Shoulder Tap",
+   "sources": [
+    {
+     "source": "playlist",
+     "id": "plank-shoulder-tap"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "shoulder-tap"
+    }
+   ],
+   "related": [],
+   "merge_note": "The gym's 'Shoulder Tap from Plank'."
+  },
+  {
+   "id": "plank-to-downward-dog-flow",
+   "name": "Plank to Downward Dog",
+   "sources": [
+    {
+     "source": "playlist",
+     "id": "plank-to-downward-dog-flow"
+    },
+    {
+     "source": "mobility-bundle",
+     "id": "downward-dog-to-high-plank"
+    }
+   ],
+   "related": [
+    "downward-dog-to-plank-wave"
+   ],
+   "merge_note": "Move between high plank and downward dog with hands and feet fixed; library_id given."
+  },
+  {
+   "id": "plank-up-down",
+   "name": "Plank Up-Down",
+   "sources": [
+    {
+     "source": "playlist",
+     "id": "plank-up-down"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "plank-up"
+    }
+   ],
+   "related": [],
+   "merge_note": "The gym's Plank Ups: hands to forearms and back."
+  },
+  {
+   "id": "plie-squat",
+   "name": "Plié Squat",
+   "sources": [
+    {
+     "source": "playlist",
+     "id": "plie-squat"
+    },
+    {
+     "source": "mobility-bundle",
+     "id": "horse-squat"
+    },
+    {
+     "source": "mobility-bundle",
+     "id": "horse-squats"
+    }
+   ],
+   "related": [
+    "horse-squats-hold",
+    "squat"
+   ],
+   "merge_note": "Very wide stance, toes turned out, squat to thighs level. Horse squat and plié squat are one body movement."
+  },
+  {
+   "id": "plow-pose",
+   "name": "Plow Pose",
+   "sources": [
+    {
+     "source": "playlist",
+     "id": "plow-pose"
+    }
+   ],
+   "related": [
+    "spinal-roll-back"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "prone-opposite-arm-and-leg-lift",
+   "name": "Prone Opposite Arm and Leg Lift",
+   "sources": [
+    {
+     "source": "playlist",
+     "id": "prone-opposite-arm-and-leg-lift"
+    },
+    {
+     "source": "mobility-bundle",
+     "id": "front-laying-opposite-lim-hyper-extensions"
+    }
+   ],
+   "related": [],
+   "merge_note": "Same movement and same card name; library_id given."
+  },
+  {
+   "id": "prone-snow-angel",
+   "name": "Prone Snow Angel",
+   "sources": [
+    {
+     "source": "mobility-bundle",
+     "id": "laying-shoulder-snow-angles"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "reverse-snow-angel"
+    }
+   ],
+   "related": [
+    "around-the-worlds"
+   ],
+   "merge_note": "Id like the name."
+  },
+  {
+   "id": "prone-y-raise",
+   "name": "Dumbbell Prone Y Raise",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "prone-y-raise"
+    }
+   ],
+   "related": [
+    "prone-y-raises"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "prone-y-raises",
+   "name": "Prone Y Raise",
+   "sources": [
+    {
+     "source": "mobility-bundle",
+     "id": "prone-y-raises"
+    }
+   ],
+   "related": [
+    "prone-y-raise"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "prone-y-t-w",
+   "name": "Prone Y T W",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "prone-y-t-w"
+    }
+   ],
+   "related": [
+    "lying-w-t-y-raises"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "push-up",
+   "name": "Push-Up",
+   "sources": [
+    {
+     "source": "playlist",
+     "id": "push-up"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "push-up"
+    }
+   ],
+   "related": [
+    "hand-release-push-up"
+   ],
+   "merge_note": "Same exercise; variants stay apart."
+  },
+  {
+   "id": "quadruped-leg-extensions",
+   "name": "Quadruped Leg Extensions",
+   "sources": [
+    {
+     "source": "mobility-bundle",
+     "id": "quadruped-leg-extensions"
+    }
+   ],
+   "related": [
+    "kneeling-leg-lift"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "quadruped-tricep-push-up",
+   "name": "Quadruped Tricep Push-Up",
+   "sources": [
+    {
+     "source": "playlist",
+     "id": "quadruped-tricep-push-up"
+    }
+   ],
+   "related": [
+    "table-top-triceps-dips"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "quarter-couch-stretch-lunge-box",
+   "name": "Quarter Couch Stretch Lunge at a Box",
+   "sources": [
+    {
+     "source": "mobility-bundle",
+     "id": "1-4-couch-stretch-lunges"
+    }
+   ],
+   "related": [
+    "quarter-couch-stretch-lunge-wall"
+   ],
+   "merge_note": "Readable id."
+  },
+  {
+   "id": "quarter-couch-stretch-lunge-wall",
+   "name": "Quarter Couch Stretch Lunge at a Wall",
+   "sources": [
+    {
+     "source": "mobility-bundle",
+     "id": "1-4-couch-stretch-hip-flexor-lunges"
+    },
+    {
+     "source": "mobility-bundle",
+     "id": "regressed-couch-stretch-hip-flexor-lunges"
+    }
+   ],
+   "related": [
+    "quarter-couch-stretch-lunge-box"
+   ],
+   "merge_note": "Readable id."
+  },
+  {
+   "id": "rack-jerk",
+   "name": "Jerk From Rack",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "rack-jerk"
+    }
+   ],
+   "related": [
+    "split-jerk-from-rack"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "reverse-crunch-with-leg-extension",
+   "name": "Reverse Crunch with Leg Extension",
+   "sources": [
+    {
+     "source": "playlist",
+     "id": "reverse-crunch-with-leg-extension"
+    }
+   ],
+   "related": [
+    "knee-tuck-to-leg-extension"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "reverse-lunge",
+   "name": "Reverse Lunge",
+   "sources": [
+    {
+     "source": "playlist",
+     "id": "reverse-lunge"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "reverse-lunge"
+    }
+   ],
+   "related": [],
+   "merge_note": "Bodyweight reverse lunge; loaded versions stay apart."
+  },
+  {
+   "id": "reverse-nordic-curl",
+   "name": "Reverse Nordic Curl",
+   "sources": [
+    {
+     "source": "mobility-bundle",
+     "id": "reverse-nordic-curl-or-kneeling-squats"
+    }
+   ],
+   "related": [],
+   "merge_note": "Id like the name."
+  },
+  {
+   "id": "reverse-tabletop-tricep-dip",
+   "name": "Reverse Tabletop Tricep Dip",
+   "sources": [
+    {
+     "source": "playlist",
+     "id": "reverse-tabletop-tricep-dip"
+    }
+   ],
+   "related": [
+    "table-top-triceps-dips"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "ring-dip",
+   "name": "Ring Dip",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "ring-dip"
+    }
+   ],
+   "related": [
+    "strict-ring-dip"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "ring-muscle-up",
+   "name": "Ring Muscle Up",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "ring-muscle-up"
+    }
+   ],
+   "related": [
+    "bar-muscle-up",
+    "muscle-up"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "ring-row",
+   "name": "Ring Row",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "ring-row"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "strict-ring-row"
+    }
+   ],
+   "related": [],
+   "merge_note": "A ring row is done strict."
+  },
+  {
+   "id": "roll-over",
+   "name": "Roll Over",
+   "sources": [
+    {
+     "source": "playlist",
+     "id": "roll-over"
+    }
+   ],
+   "related": [
+    "spinal-roll-back"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "romanian-deadlift",
+   "name": "Romanian Deadlift",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "romanian-deadlift"
+    }
+   ],
+   "related": [
+    "stiff-legged-deadlift"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "russian-kettlebell-deadlift",
+   "name": "Russian Kettlebell Deadlift",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "russian-kettlebell-deadlift"
+    }
+   ],
+   "related": [
+    "kettlebell-deadlift"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "russian-twist",
+   "name": "Russian Twist",
+   "sources": [
+    {
+     "source": "playlist",
+     "id": "russian-twist"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "russian-twist"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "seated-russian-twist"
+    }
+   ],
+   "related": [],
+   "merge_note": "A Russian twist is seated."
+  },
+  {
+   "id": "sandbag-carry",
+   "name": "Sandbag Carry",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "sandbag-bear-hug-carry"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "sandbag-carry"
+    }
+   ],
+   "related": [],
+   "merge_note": "The bear hug is the usual sandbag hold."
+  },
+  {
+   "id": "sandbag-walking-lunge",
+   "name": "Sandbag Walking Lunge",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "sandbag-lunge"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "sandbag-walking-lunge"
+    }
+   ],
+   "related": [],
+   "merge_note": "The gym measures the sandbag lunge by distance."
+  },
+  {
+   "id": "scap-pull-up",
+   "name": "Scap Pull Up",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "hanging-scap-shrug"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "scap-pull-up"
+    }
+   ],
+   "related": [],
+   "merge_note": "Two names for one hanging scapula pull."
+  },
+  {
+   "id": "scapular-push-ups",
+   "name": "Forearm Scapular Push-Up",
+   "sources": [
+    {
+     "source": "mobility-bundle",
+     "id": "scapular-push-ups"
+    }
+   ],
+   "related": [
+    "serratus-push-up"
+   ],
+   "merge_note": "Avoids the same display name as the high plank scapular-push-up record."
+  },
+  {
+   "id": "scapular-wall-slide",
+   "name": "Scapular Wall Slide",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "scapular-wall-slide"
+    }
+   ],
+   "related": [
+    "mini-band-wall-slide"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "scissor-kick",
+   "name": "Scissor Kick",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "scissor-kick"
+    }
+   ],
+   "related": [
+    "flutter-kick",
+    "leg-crisscross",
+    "scissors"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "scissors",
+   "name": "Scissors",
+   "sources": [
+    {
+     "source": "playlist",
+     "id": "scissors"
+    }
+   ],
+   "related": [
+    "scissor-kick"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "scorpion",
+   "name": "Scorpion",
+   "sources": [
+    {
+     "source": "mobility-bundle",
+     "id": "laying-leg-overs"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "scorpion"
+    }
+   ],
+   "related": [],
+   "merge_note": "Prone leg over to the other side: the same move."
+  },
+  {
+   "id": "seated-ankle-circles",
+   "name": "Seated Ankle Circles",
+   "sources": [
+    {
+     "source": "mobility-bundle",
+     "id": "seated-ankle-cars"
+    }
+   ],
+   "related": [],
+   "merge_note": "Id like the name."
+  },
+  {
+   "id": "seated-forward-fold",
+   "name": "Seated Forward Fold",
+   "sources": [
+    {
+     "source": "playlist",
+     "id": "seated-forward-fold"
+    },
+    {
+     "source": "mobility-bundle",
+     "id": "seated-forward-fold"
+    }
+   ],
+   "related": [],
+   "merge_note": "Same pose; playlist holds, the mobility clip folds and rises (a dose difference)."
+  },
+  {
+   "id": "seated-good-morning",
+   "name": "Barbell Seated Good Morning",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "seated-good-morning"
+    }
+   ],
+   "related": [
+    "seated-good-morning-hand-supported"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "seated-good-morning-hand-supported",
+   "name": "Seated Good Morning",
+   "sources": [
+    {
+     "source": "mobility-bundle",
+     "id": "seated-good-morning-hand-supported"
+    }
+   ],
+   "related": [
+    "seated-good-morning"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "seated-leg-lifts",
+   "name": "Seated Leg Lift",
+   "sources": [
+    {
+     "source": "mobility-bundle",
+     "id": "alt-seated-l-lifts"
+    },
+    {
+     "source": "mobility-bundle",
+     "id": "seated-leg-lifts"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "seated-leg-lift"
+    }
+   ],
+   "related": [
+    "c-curve-alternating-foot-lift",
+    "hip-flexor-compression-lift"
+   ],
+   "merge_note": "Seated, hands beside the hips, lift one straight leg. One side or alternating is a dose choice."
+  },
+  {
+   "id": "seated-spinal-twist",
+   "name": "Seated Spinal Twist",
+   "sources": [
+    {
+     "source": "playlist",
+     "id": "seated-spinal-twist"
+    },
+    {
+     "source": "mobility-bundle",
+     "id": "alternating-trunk-rotation-stretch"
+    },
+    {
+     "source": "mobility-bundle",
+     "id": "seated-spinal-twist"
+    }
+   ],
+   "related": [],
+   "merge_note": "The card describes the same twist."
+  },
+  {
+   "id": "serratus-push-up",
+   "name": "Scapular Push-Up",
+   "sources": [
+    {
+     "source": "mobility-bundle",
+     "id": "serratus-push-up"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "scap-push-up"
+    }
+   ],
+   "related": [
+    "scapular-push-ups"
+   ],
+   "merge_note": "High plank with straight arms, the shoulder blades meet and spread. The forearm version stays apart."
+  },
+  {
+   "id": "shoulder-extension-wall-half-squats",
+   "name": "Shoulder Extension Wall Half Squats",
+   "sources": [
+    {
+     "source": "mobility-bundle",
+     "id": "shoulder-extension-knee-taps"
+    },
+    {
+     "source": "mobility-bundle",
+     "id": "shoulder-extension-wall-half-squats"
+    }
+   ],
+   "related": [
+    "wall-shoulder-extension"
+   ],
+   "merge_note": "Same clip, same card movement."
+  },
+  {
+   "id": "shoulder-external-rotation",
+   "name": "Shoulder External Rotation",
+   "sources": [
+    {
+     "source": "playlist",
+     "id": "shoulder-external-rotation"
+    }
+   ],
+   "related": [
+    "anchored-db-side-shoulder-external-rotation"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "shrug",
+   "name": "Shrug",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "shrug"
+    }
+   ],
+   "related": [
+    "barbell-shrug",
+    "dumbbell-shrug"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "side-forearm-plank",
+   "name": "Side Forearm Plank",
+   "sources": [
+    {
+     "source": "playlist",
+     "id": "side-forearm-plank"
+    },
+    {
+     "source": "mobility-bundle",
+     "id": "side-planks"
+    }
+   ],
+   "related": [],
+   "merge_note": "Side plank on the forearm, held; library_id given."
+  },
+  {
+   "id": "side-lunge",
+   "name": "Side Lunge",
+   "sources": [
+    {
+     "source": "playlist",
+     "id": "side-lunge"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "lateral-lunge"
+    }
+   ],
+   "related": [],
+   "merge_note": "Side lunge and lateral lunge, bodyweight."
+  },
+  {
+   "id": "side-lying-banded-hip-abduction",
+   "name": "Side Lying Banded Hip Abduction",
+   "sources": [
+    {
+     "source": "mobility-bundle",
+     "id": "side-lying-banded-hip-abduction"
+    }
+   ],
+   "related": [
+    "side-lying-leg-lift"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "side-lying-leg-lift",
+   "name": "Side-Lying Leg Lift",
+   "sources": [
+    {
+     "source": "playlist",
+     "id": "side-lying-leg-lift"
+    }
+   ],
+   "related": [
+    "side-lying-banded-hip-abduction"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "side-plank",
+   "name": "Side Plank",
+   "sources": [
+    {
+     "source": "playlist",
+     "id": "side-plank"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "side-plank"
+    }
+   ],
+   "related": [],
+   "merge_note": "Same name; the gym does not say hand or forearm, the playlist one is on the hand."
+  },
+  {
+   "id": "side-plank-dumbbell-row",
+   "name": "Side Plank With Dumbbell Row",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "side-plank-dumbbell-row"
+    }
+   ],
+   "related": [
+    "side-plank-row"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "side-plank-hip-dip",
+   "name": "Side Plank Hip Dip",
+   "sources": [
+    {
+     "source": "playlist",
+     "id": "side-plank-hip-dip"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "side-plank-dip"
+    }
+   ],
+   "related": [
+    "side-plank-hip-drop",
+    "side-plank-hip-lift"
+   ],
+   "merge_note": "Lower and lift the hips in a side plank; the gym does not say hand or forearm."
+  },
+  {
+   "id": "side-plank-hip-drop",
+   "name": "Side Plank Hip Drop",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "side-plank-hip-drop"
+    }
+   ],
+   "related": [
+    "side-plank-hip-dip",
+    "side-plank-hip-lift"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "side-plank-hip-lift",
+   "name": "Side Plank Hip Lift",
+   "sources": [
+    {
+     "source": "playlist",
+     "id": "side-plank-hip-lift"
+    }
+   ],
+   "related": [
+    "side-plank-hip-dip",
+    "side-plank-hip-drop"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "side-plank-row",
+   "name": "Side Plank Row",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "side-plank-row"
+    }
+   ],
+   "related": [
+    "side-plank-dumbbell-row"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "side-plank-thread-the-needle",
+   "name": "Side Plank Thread the Needle",
+   "sources": [
+    {
+     "source": "playlist",
+     "id": "side-plank-thread-the-needle"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "side-plank-reach-under"
+    }
+   ],
+   "related": [],
+   "merge_note": "The reach under is the thread the needle."
+  },
+  {
+   "id": "single-arm-dumbbell-hang-clean",
+   "name": "Single Arm Dumbbell Hang Clean",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "single-arm-dumbbell-hang-clean"
+    }
+   ],
+   "related": [
+    "single-arm-hang-clean"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "single-arm-dumbbell-high-pull",
+   "name": "Single Arm Dumbbell High Pull",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "dumbbell-high-pull"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "single-arm-dumbbell-high-pull"
+    }
+   ],
+   "related": [],
+   "merge_note": "One dumbbell that changes hands: the same pull."
+  },
+  {
+   "id": "single-arm-hang-clean",
+   "name": "Single Arm Hang Clean",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "single-arm-hang-clean"
+    }
+   ],
+   "related": [
+    "single-arm-dumbbell-hang-clean"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "single-arm-kettlebell-front-squat",
+   "name": "Single Arm Kettlebell Front Squat",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "single-arm-kettlebell-front-squat"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "single-arm-kettlebell-goblet-squat"
+    }
+   ],
+   "related": [],
+   "merge_note": "A one-hand 'goblet' hold is the one-arm front rack."
+  },
+  {
+   "id": "single-arm-kettlebell-push-press",
+   "name": "Single Arm Kettlebell Push Press",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "kettlebell-push-press"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "single-arm-kettlebell-push-press"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "single-kettlebell-push-press"
+    }
+   ],
+   "related": [],
+   "merge_note": "One bell, one arm; a two-bell push press is its own record."
+  },
+  {
+   "id": "single-arm-overhead-carry",
+   "name": "Single Arm Overhead Carry",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "dumbbell-overhead-walk"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "overhead-kettlebell-carry"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "single-arm-overhead-carry"
+    }
+   ],
+   "related": [],
+   "merge_note": "One weight overhead, walked; two-weight versions are their own records."
+  },
+  {
+   "id": "single-arm-overhead-lunge",
+   "name": "Single Arm Overhead Lunge",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "single-arm-overhead-dumbbell-lunge"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "single-arm-overhead-lunge"
+    }
+   ],
+   "related": [],
+   "merge_note": "One weight overhead, dumbbell or kettlebell."
+  },
+  {
+   "id": "single-arm-overhead-squat",
+   "name": "Single Arm Overhead Squat",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "single-arm-dumbbell-overhead-squat"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "single-arm-overhead-squat"
+    }
+   ],
+   "related": [],
+   "merge_note": "One weight overhead, dumbbell or kettlebell."
+  },
+  {
+   "id": "single-arm-overhead-walking-lunge",
+   "name": "Single Arm Overhead Walking Lunge",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "single-arm-dumbbell-overhead-walking-lunge"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "single-arm-overhead-walking-lunge"
+    }
+   ],
+   "related": [],
+   "merge_note": "One weight overhead."
+  },
+  {
+   "id": "single-arm-press",
+   "name": "Single Arm Strict Press",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "single-arm-dumbbell-strict-press"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "single-arm-kettlebell-strict-press"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "single-arm-press"
+    }
+   ],
+   "related": [],
+   "merge_note": "One-arm strict press from the shoulder; the weight is held the same way."
+  },
+  {
+   "id": "single-knee-to-chest",
+   "name": "Single Knee to Chest",
+   "sources": [
+    {
+     "source": "playlist",
+     "id": "single-knee-to-chest"
+    },
+    {
+     "source": "mobility-bundle",
+     "id": "knee-to-chest-stretch"
+    }
+   ],
+   "related": [
+    "alternating-knee-to-chest-hugs",
+    "knees-to-chest-pose"
+   ],
+   "merge_note": "Lying, hug one knee to the chest with the other leg long."
+  },
+  {
+   "id": "single-leg-bench-hip-thrust",
+   "name": "Single Leg Bench Hip Thrust",
+   "sources": [
+    {
+     "source": "mobility-bundle",
+     "id": "single-leg-bench-hip-thrust"
+    }
+   ],
+   "related": [
+    "single-leg-glute-bridge",
+    "single-leg-hip-thrust"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "single-leg-bent-knee-calf-raise",
+   "name": "Single Leg Bent Knee Calf Raises",
+   "sources": [
+    {
+     "source": "mobility-bundle",
+     "id": "single-leg-bent-knee-calf-raises-x-unassisted"
+    }
+   ],
+   "related": [
+    "single-leg-calf-raise"
+   ],
+   "merge_note": "Readable id."
+  },
+  {
+   "id": "single-leg-bent-knee-calf-raise-wall-assisted",
+   "name": "Single-Leg Bent-Knee Calf Raise, Wall Assisted",
+   "sources": [
+    {
+     "source": "mobility-bundle",
+     "id": "single-leg-ben-knee-calf-raises-x-wall-assisted"
+    }
+   ],
+   "related": [],
+   "merge_note": "Spelling."
+  },
+  {
+   "id": "single-leg-box-step-up",
+   "name": "Single Leg Box Step Up",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "single-leg-box-step-up"
+    }
+   ],
+   "related": [
+    "box-step-up"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "single-leg-box-tibialis-raise",
+   "name": "Single Leg Box Tibialis Raise",
+   "sources": [
+    {
+     "source": "mobility-bundle",
+     "id": "single-leg-box-tibialias-raise"
+    }
+   ],
+   "related": [],
+   "merge_note": "Spelling."
+  },
+  {
+   "id": "single-leg-calf-raise",
+   "name": "Single Leg Calf Raise",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "single-leg-calf-raise"
+    }
+   ],
+   "related": [
+    "single-leg-bent-knee-calf-raise"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "single-leg-extension-with-overhead-reach",
+   "name": "Single Leg Extension with Overhead Reach",
+   "sources": [
+    {
+     "source": "playlist",
+     "id": "single-leg-extension-with-overhead-reach"
+    }
+   ],
+   "related": [
+    "supine-knee-tuck"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "single-leg-glute-bridge",
+   "name": "Single-Leg Glute Bridge",
+   "sources": [
+    {
+     "source": "playlist",
+     "id": "single-leg-glute-bridge"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "single-leg-glute-bridge"
+    }
+   ],
+   "related": [
+    "single-leg-bench-hip-thrust",
+    "single-leg-hip-extension"
+   ],
+   "merge_note": "Same exercise."
+  },
+  {
+   "id": "single-leg-hip-extension",
+   "name": "Single Leg Hip Extension",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "single-leg-hip-extension"
+    }
+   ],
+   "related": [
+    "single-leg-glute-bridge"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "single-leg-hip-thrust",
+   "name": "Single Leg Hip Thrust",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "single-leg-hip-thrust"
+    }
+   ],
+   "related": [
+    "single-leg-bench-hip-thrust"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "single-leg-kettlebell-romanian-deadlift",
+   "name": "Single Leg Kettlebell Romanian Deadlift",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "single-leg-kettlebell-romanian-deadlift"
+    }
+   ],
+   "related": [
+    "single-leg-rdl-box-variation"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "single-leg-raise",
+   "name": "Single-Leg Raise",
+   "sources": [
+    {
+     "source": "playlist",
+     "id": "single-leg-raise"
+    },
+    {
+     "source": "mobility-bundle",
+     "id": "single-leg-raises"
+    }
+   ],
+   "related": [],
+   "merge_note": "Lying, raise and lower one straight leg, alternating; same range."
+  },
+  {
+   "id": "single-leg-raise-crunch",
+   "name": "Single-Leg Raise Crunch",
+   "sources": [
+    {
+     "source": "playlist",
+     "id": "single-leg-raise-crunch"
+    }
+   ],
+   "related": [
+    "single-leg-v-up"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "single-leg-rdl-box-variation",
+   "name": "Single Leg RDL Box Variation",
+   "sources": [
+    {
+     "source": "mobility-bundle",
+     "id": "single-leg-rdl-box-variation"
+    }
+   ],
+   "related": [
+    "single-leg-kettlebell-romanian-deadlift"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "single-leg-romanian-deadlift",
+   "name": "Single Leg Romanian Deadlift",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "single-leg-romanian-deadlift"
+    }
+   ],
+   "related": [
+    "single-leg-touchdown",
+    "wall-assisted-sl-rdl",
+    "warrior-iii"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "single-leg-touchdown",
+   "name": "Single Leg Touchdown",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "single-leg-touchdown"
+    }
+   ],
+   "related": [
+    "single-leg-romanian-deadlift"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "single-leg-v-up",
+   "name": "Single Leg V Up",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "single-leg-v-up"
+    }
+   ],
+   "related": [
+    "single-leg-raise-crunch"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "single-toe-tap",
+   "name": "Single Toe Tap",
+   "sources": [
+    {
+     "source": "playlist",
+     "id": "single-toe-tap"
+    }
+   ],
+   "related": [
+    "supine-toe-tap",
+    "toe-tap"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "sit-up",
+   "name": "Sit Up",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "sit-up"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "strict-sit-up"
+    }
+   ],
+   "related": [],
+   "merge_note": "Strict is a manner of the same sit up."
+  },
+  {
+   "id": "snatch",
+   "name": "Snatch",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "pause-overhead-snatch"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "pause-snatch"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "pause-squat-snatch"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "snatch"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "squat-snatch"
+    }
+   ],
+   "related": [],
+   "merge_note": "In this gym a snatch is received in a full squat; a pause is not another exercise."
+  },
+  {
+   "id": "snatch-grip-deadlift",
+   "name": "Snatch Grip Deadlift",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "snatch-deadlift"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "snatch-grip-deadlift"
+    }
+   ],
+   "related": [],
+   "merge_note": "Two gym names for the deadlift with a snatch grip."
+  },
+  {
+   "id": "spiderman-stretch",
+   "name": "Spiderman Stretch",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "spiderman-stretch"
+    }
+   ],
+   "related": [
+    "lizard-pose"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "spinal-roll-back",
+   "name": "Spinal Roll Backs",
+   "sources": [
+    {
+     "source": "mobility-bundle",
+     "id": "seated-spinal-rolls-backs"
+    }
+   ],
+   "related": [
+    "plow-pose",
+    "roll-over"
+   ],
+   "merge_note": "Spelling."
+  },
+  {
+   "id": "spinal-twist-holds",
+   "name": "Spinal Twist Hold",
+   "sources": [
+    {
+     "source": "mobility-bundle",
+     "id": "spinal-twist-holds"
+    }
+   ],
+   "related": [
+    "supine-spinal-twist"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "split-jerk",
+   "name": "Split Jerk",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "pause-split-jerk"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "split-jerk"
+    }
+   ],
+   "related": [
+    "jerk"
+   ],
+   "merge_note": "A pause is not another exercise."
+  },
+  {
+   "id": "split-jerk-from-rack",
+   "name": "Split Jerk From Rack",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "split-jerk-from-rack"
+    }
+   ],
+   "related": [
+    "rack-jerk"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "squat",
+   "name": "Bodyweight Squat",
+   "sources": [
+    {
+     "source": "playlist",
+     "id": "squat"
+    },
+    {
+     "source": "mobility-bundle",
+     "id": "bodyweight-squats"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "air-squat"
+    }
+   ],
+   "related": [
+    "plie-squat",
+    "squat-hold"
+   ],
+   "merge_note": "Bodyweight squat; the gym calls it Air Squat. Mobility card names playlist squat in library_id."
+  },
+  {
+   "id": "squat-hold",
+   "name": "Squat Hold",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "squat-hold"
+    }
+   ],
+   "related": [
+    "garland-pose",
+    "squat"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "squat-jack",
+   "name": "Squat Jack",
+   "sources": [
+    {
+     "source": "playlist",
+     "id": "jump-squat"
+    }
+   ],
+   "related": [
+    "jump-squat"
+   ],
+   "merge_note": "The playlist move jumps the feet out wide (a squat jack); the gym move is a vertical jump."
+  },
+  {
+   "id": "squat-prayer-stretch",
+   "name": "Squat Prayer Stretch",
+   "sources": [
+    {
+     "source": "mobility-bundle",
+     "id": "deep-squat-prayer-stretch"
+    },
+    {
+     "source": "mobility-bundle",
+     "id": "squat-prayer-stretch"
+    }
+   ],
+   "related": [
+    "garland-pose"
+   ],
+   "merge_note": "Same movement; mobility_id link."
+  },
+  {
+   "id": "squat-raises",
+   "name": "Squat Raises",
+   "sources": [
+    {
+     "source": "mobility-bundle",
+     "id": "deep-squat-raises"
+    },
+    {
+     "source": "mobility-bundle",
+     "id": "deep-squat-to-forward-fold-flow"
+    },
+    {
+     "source": "mobility-bundle",
+     "id": "squat-raises"
+    }
+   ],
+   "related": [
+    "dynamic-half-squat-to-forward-fold"
+   ],
+   "merge_note": "Hands down, deep squat to straight legs and back; mobility_id link."
+  },
+  {
+   "id": "staggered-rdl",
+   "name": "Staggered Stance RDL",
+   "sources": [
+    {
+     "source": "mobility-bundle",
+     "id": "staggered-good-mornings"
+    },
+    {
+     "source": "mobility-bundle",
+     "id": "staggered-rdl"
+    },
+    {
+     "source": "mobility-bundle",
+     "id": "staggered-rdl-knees-bent"
+    },
+    {
+     "source": "mobility-bundle",
+     "id": "staggered-stance-rdl"
+    }
+   ],
+   "related": [
+    "staggered-stance-good-morning"
+   ],
+   "merge_note": "Bodyweight hinge with one foot back on its toes, hands on hips; mobility_id links."
+  },
+  {
+   "id": "staggered-stance-good-morning",
+   "name": "Staggered Stance Good Morning",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "staggered-stance-good-morning"
+    }
+   ],
+   "related": [
+    "staggered-rdl"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "standing-banded-pallof-press",
+   "name": "Standing Banded Pallof Press",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "standing-banded-pallof-press"
+    }
+   ],
+   "related": [
+    "half-kneeling-anti-rotation-press",
+    "standing-cable-pallof-press"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "standing-cable-pallof-press",
+   "name": "Standing Cable Pallof Press",
+   "sources": [
+    {
+     "source": "mobility-bundle",
+     "id": "standing-cable-pallof-press"
+    }
+   ],
+   "related": [
+    "standing-banded-pallof-press"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "standing-forward-fold",
+   "name": "Standing Forward Fold",
+   "sources": [
+    {
+     "source": "playlist",
+     "id": "standing-forward-fold"
+    },
+    {
+     "source": "mobility-bundle",
+     "id": "standing-forward-fold-hold"
+    },
+    {
+     "source": "mobility-bundle",
+     "id": "toe-touch-progression"
+    }
+   ],
+   "related": [],
+   "merge_note": "A held fold with the hands at the ankles."
+  },
+  {
+   "id": "standing-side-bend",
+   "name": "Standing Side Bend",
+   "sources": [
+    {
+     "source": "playlist",
+     "id": "standing-side-bend"
+    },
+    {
+     "source": "mobility-bundle",
+     "id": "standing-side-bends"
+    }
+   ],
+   "related": [
+    "dumbbell-oblique-side-bend"
+   ],
+   "merge_note": "Fingers laced overhead, lean to the side; playlist holds, mobility alternates (dose)."
+  },
+  {
+   "id": "stiff-legged-deadlift",
+   "name": "Stiff Legged Deadlift",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "stiff-legged-deadlift"
+    }
+   ],
+   "related": [
+    "romanian-deadlift"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "straddle-seated-dumbbell-z-press",
+   "name": "Straddle Seated Dumbbell Z Press",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "straddle-seated-dumbbell-z-press"
+    }
+   ],
+   "related": [
+    "dumbbell-z-press"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "straight-leg-glute-kickback",
+   "name": "Straight-Leg Glute Kickback",
+   "sources": [
+    {
+     "source": "playlist",
+     "id": "straight-leg-glute-kickback"
+    }
+   ],
+   "related": [
+    "donkey-kick",
+    "glute-kickback",
+    "kneeling-leg-kickback"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "strict-dip",
+   "name": "Strict Dip (Bars or Rings Not Stated)",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "strict-dip"
+    }
+   ],
+   "related": [
+    "p-bar-dip",
+    "strict-ring-dip"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "strict-handstand-push-up",
+   "name": "Strict Handstand Push Up",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "handstand-push-up-negative"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "strict-handstand-push-up"
+    }
+   ],
+   "related": [],
+   "merge_note": "A negative is a rep scheme."
+  },
+  {
+   "id": "strict-pull-up",
+   "name": "Strict Pull Up",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "pull-up-negative"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "strict-pull-up"
+    }
+   ],
+   "related": [],
+   "merge_note": "A negative is a rep scheme."
+  },
+  {
+   "id": "strict-ring-dip",
+   "name": "Strict Ring Dip",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "strict-ring-dip"
+    }
+   ],
+   "related": [
+    "p-bar-dip",
+    "ring-dip",
+    "strict-dip"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "suitcase-deadlift",
+   "name": "Suitcase Deadlift",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "dumbbell-suitcase-deadlift"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "kettlebell-suitcase-deadlift"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "single-arm-dumbbell-deadlift"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "single-arm-kettlebell-deadlift"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "single-arm-kettlebell-suitcase-deadlift"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "single-arm-suitcase-deadlift"
+    }
+   ],
+   "related": [],
+   "merge_note": "One weight at the side; the gym's own rule reads a single arm deadlift as the suitcase deadlift."
+  },
+  {
+   "id": "superman",
+   "name": "Superman Hold",
+   "sources": [
+    {
+     "source": "playlist",
+     "id": "superman"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "superman-hold"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "superman-pulse"
+    }
+   ],
+   "related": [
+    "superman-gym"
+   ],
+   "merge_note": "A pulse is not another exercise."
+  },
+  {
+   "id": "superman-gym",
+   "name": "Superman",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "superman"
+    }
+   ],
+   "related": [
+    "superman"
+   ],
+   "merge_note": "The slug superman belongs to 'Superman Hold', a different exercise."
+  },
+  {
+   "id": "supine-knee-tuck",
+   "name": "Supine Knee Tuck",
+   "sources": [
+    {
+     "source": "playlist",
+     "id": "supine-knee-tuck"
+    }
+   ],
+   "related": [
+    "single-leg-extension-with-overhead-reach"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "supine-spinal-twist",
+   "name": "Supine Spinal Twist",
+   "sources": [
+    {
+     "source": "playlist",
+     "id": "supine-spinal-twist"
+    }
+   ],
+   "related": [
+    "spinal-twist-holds"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "supine-toe-tap",
+   "name": "Supine Toe Tap",
+   "sources": [
+    {
+     "source": "playlist",
+     "id": "supine-toe-tap"
+    }
+   ],
+   "related": [
+    "single-toe-tap",
+    "toe-tap"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "table-top-forward-hip-rotation",
+   "name": "Table Top Forward Hip Rotation",
+   "sources": [
+    {
+     "source": "mobility-bundle",
+     "id": "table-top-dynamic-hip-circles"
+    },
+    {
+     "source": "mobility-bundle",
+     "id": "table-top-forward-hip-rotation"
+    }
+   ],
+   "related": [
+    "fire-hydrant-circles"
+   ],
+   "merge_note": "Same bent-knee circle; mobility_id link."
+  },
+  {
+   "id": "table-top-triceps-dips",
+   "name": "Table Top Triceps Dips",
+   "sources": [
+    {
+     "source": "mobility-bundle",
+     "id": "table-top-triceps-dips"
+    }
+   ],
+   "related": [
+    "quadruped-tricep-push-up",
+    "reverse-tabletop-tricep-dip"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "three-legged-dog",
+   "name": "Three-Legged Dog",
+   "sources": [
+    {
+     "source": "playlist",
+     "id": "three-legged-dog"
+    }
+   ],
+   "related": [
+    "downward-dog-leg-lifts",
+    "downward-facing-dog"
+   ],
+   "merge_note": "The playlist holds the pose; the mobility cards lift the legs in alternating reps."
+  },
+  {
+   "id": "toe-tap",
+   "name": "Toe Tap",
+   "sources": [
+    {
+     "source": "playlist",
+     "id": "toe-tap"
+    }
+   ],
+   "related": [
+    "single-toe-tap",
+    "supine-toe-tap"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "toe-to-heel-rocking",
+   "name": "Toe-to-Heel Rocking",
+   "sources": [
+    {
+     "source": "mobility-bundle",
+     "id": "toe-to-heel-rocking"
+    }
+   ],
+   "related": [
+    "deep-squat-shifts"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "triangle-rdl",
+   "name": "Triangle RDL",
+   "sources": [
+    {
+     "source": "mobility-bundle",
+     "id": "triangle-good-morning"
+    },
+    {
+     "source": "mobility-bundle",
+     "id": "triangle-rdl"
+    }
+   ],
+   "related": [],
+   "merge_note": "Bodyweight hinge in a long split stance; only the arm position differs."
+  },
+  {
+   "id": "tricep-push-up",
+   "name": "Tricep Push Up",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "tricep-push-up"
+    }
+   ],
+   "related": [
+    "kneeling-triceps-push-up"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "twisted-high-lunge",
+   "name": "Twisted High Lunge",
+   "sources": [
+    {
+     "source": "playlist",
+     "id": "twisted-high-lunge"
+    }
+   ],
+   "related": [
+    "high-lunge-twist"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "unassisted-90-90-switches",
+   "name": "Unassisted 90/90 Switches",
+   "sources": [
+    {
+     "source": "mobility-bundle",
+     "id": "90-90-switches"
+    },
+    {
+     "source": "mobility-bundle",
+     "id": "unassisted-90-90-switches"
+    }
+   ],
+   "related": [
+    "90-90-hip-switches"
+   ],
+   "merge_note": "Same clip (same_video_as)."
+  },
+  {
+   "id": "upward-dog-neck-circles",
+   "name": "Upward Dog Neck Circles",
+   "sources": [
+    {
+     "source": "mobility-bundle",
+     "id": "upward-dog-neck-rotations"
+    },
+    {
+     "source": "mobility-bundle",
+     "id": "upwards-dog-neck-circles"
+    }
+   ],
+   "related": [],
+   "merge_note": "Spelling."
+  },
+  {
+   "id": "upward-dog-to-downward-dog",
+   "name": "Upward Dog to Downward Dog",
+   "sources": [
+    {
+     "source": "playlist",
+     "id": "upward-dog-to-downward-dog"
+    }
+   ],
+   "related": [
+    "downward-dog-to-upward-dog-wave"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "upward-salute-to-forward-fold-flow",
+   "name": "Upward Salute to Forward Fold Flow",
+   "sources": [
+    {
+     "source": "playlist",
+     "id": "upward-salute-to-forward-fold-flow"
+    }
+   ],
+   "related": [
+    "half-sun-salutation",
+    "halfway-lift-to-forward-fold"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "wall-angel",
+   "name": "Wall Angel",
+   "sources": [
+    {
+     "source": "mobility-bundle",
+     "id": "shoulder-snow-angles-against-wall"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "wall-angel"
+    }
+   ],
+   "related": [],
+   "merge_note": "Id like the name."
+  },
+  {
+   "id": "wall-assisted-sl-rdl",
+   "name": "Wall-Assisted Single-Leg RDL",
+   "sources": [
+    {
+     "source": "mobility-bundle",
+     "id": "wall-assisted-sl-rdl"
+    }
+   ],
+   "related": [
+    "single-leg-romanian-deadlift"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "wall-ball",
+   "name": "Wall Ball",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "wall-ball"
+    }
+   ],
+   "related": [
+    "ping-pong-wall-ball"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "wall-facing-handstand-hold",
+   "name": "Wall Facing Handstand Hold",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "wall-facing-handstand-hold"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "wall-walk-hold"
+    }
+   ],
+   "related": [],
+   "merge_note": "The hold at the top of a wall walk."
+  },
+  {
+   "id": "wall-facing-handstand-push-up",
+   "name": "Wall Facing Handstand Push Up",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "wall-facing-handstand-push-up"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "wall-facing-strict-handstand-push-up"
+    }
+   ],
+   "related": [],
+   "merge_note": "Wall-facing handstand push ups are strict."
+  },
+  {
+   "id": "wall-shoulder-extension",
+   "name": "Wall Shoulder Extension",
+   "sources": [
+    {
+     "source": "mobility-bundle",
+     "id": "wall-shoulder-extension"
+    }
+   ],
+   "related": [
+    "shoulder-extension-wall-half-squats"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "wall-sit-calf-raises",
+   "name": "Wall Sit Calf Raises",
+   "sources": [
+    {
+     "source": "mobility-bundle",
+     "id": "wall-sit-calf-raises"
+    }
+   ],
+   "related": [
+    "weighted-wall-sit-calf-raises"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "wall-sit-tibialis-raise",
+   "name": "Wall Sit Tibialis Raise",
+   "sources": [
+    {
+     "source": "mobility-bundle",
+     "id": "wall-sit-tibialias-raises"
+    },
+    {
+     "source": "mobility-bundle",
+     "id": "wall-sit-tibialis-raise"
+    }
+   ],
+   "related": [],
+   "merge_note": "Same clip; spelling variant."
+  },
+  {
+   "id": "wall-tibialis-raise",
+   "name": "Wall Tibialis Raise",
+   "sources": [
+    {
+     "source": "mobility-bundle",
+     "id": "wall-tibialias-raises"
+    },
+    {
+     "source": "mobility-bundle",
+     "id": "wall-tibialis-raises-1-5ft-from-wall"
+    },
+    {
+     "source": "mobility-bundle",
+     "id": "wall-tibialis-raises-2-ft-from-wall"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "tib-raise"
+    }
+   ],
+   "related": [
+    "kb-tibialis-raise-heels-on-box"
+   ],
+   "merge_note": "Only the distance from the wall differs."
+  },
+  {
+   "id": "wall-tibialis-raises-single-leg-1-ft-from-wall",
+   "name": "Single-Leg Wall Tibialis Raise",
+   "sources": [
+    {
+     "source": "mobility-bundle",
+     "id": "wall-tibialis-raises-single-leg-1-ft-from-wall"
+    },
+    {
+     "source": "mobility-bundle",
+     "id": "wall-tibialis-raises-single-leg-1ft-from-wall"
+    }
+   ],
+   "related": [],
+   "merge_note": "Same clip."
+  },
+  {
+   "id": "wall-walk",
+   "name": "Wall Walk",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "wall-walk"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "wall-walk-negative"
+    }
+   ],
+   "related": [],
+   "merge_note": "A negative is a rep scheme."
+  },
+  {
+   "id": "warrior-iii",
+   "name": "Warrior III",
+   "sources": [
+    {
+     "source": "playlist",
+     "id": "warrior-iii"
+    }
+   ],
+   "related": [
+    "single-leg-romanian-deadlift"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "weighted-ghd-sit-up",
+   "name": "Weighted GHD Sit Up",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "medicine-ball-ghd-sit-up"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "weighted-ghd-sit-up"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "weighted-ghd-sit-up-medicine-ball"
+    }
+   ],
+   "related": [],
+   "merge_note": "The weight is held the same way (ball or plate at the chest)."
+  },
+  {
+   "id": "weighted-glute-bridge",
+   "name": "Weighted Glute Bridge",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "weighted-glute-bridge"
+    }
+   ],
+   "related": [
+    "glute-bridge"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "weighted-inverted-row",
+   "name": "Weighted Inverted Row",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "weighted-inverted-row"
+    }
+   ],
+   "related": [
+    "weighted-ring-row"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "weighted-long-split-lunge-grounded",
+   "name": "Weighted Long Split Lunge",
+   "sources": [
+    {
+     "source": "mobility-bundle",
+     "id": "weighted-long-split-lunge-grounded"
+    }
+   ],
+   "related": [
+    "atg-split-squat"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "weighted-reverse-lunge-deficit",
+   "name": "Weighted Deficit Reverse Lunge",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "weighted-reverse-lunge-deficit"
+    }
+   ],
+   "related": [
+    "front-foot-elevated-reverse-lunge"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "weighted-ring-row",
+   "name": "Weighted Ring Row",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "weighted-ring-row"
+    }
+   ],
+   "related": [
+    "weighted-inverted-row"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "weighted-run",
+   "name": "Weighted Run",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "weighted-run"
+    }
+   ],
+   "related": [
+    "medicine-ball-run"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "weighted-russian-twist",
+   "name": "Weighted Russian Twist",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "medicine-ball-russian-twist"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "weighted-russian-twist"
+    }
+   ],
+   "related": [],
+   "merge_note": "A Russian twist holding a weight."
+  },
+  {
+   "id": "weighted-side-forearm-plank",
+   "name": "Weighted Side Forearm Plank",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "weighted-side-forearm-plank"
+    }
+   ],
+   "related": [
+    "weighted-side-plank"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "weighted-side-plank",
+   "name": "Weighted Side Plank",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "weighted-side-plank"
+    }
+   ],
+   "related": [
+    "weighted-side-forearm-plank"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "weighted-sit-up",
+   "name": "Weighted Sit Up",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "medicine-ball-sit-up"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "plate-sit-up"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "weighted-dumbbell-sit-up"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "weighted-sit-up"
+    }
+   ],
+   "related": [],
+   "merge_note": "A sit up holding a weight at the chest: plate, dumbbell or ball."
+  },
+  {
+   "id": "weighted-v-up",
+   "name": "Weighted V Up",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "toe-to-dumbbell-v-up"
+    },
+    {
+     "source": "sugarwod-catalyst",
+     "id": "weighted-v-up"
+    }
+   ],
+   "related": [],
+   "merge_note": "A V up holding a weight."
+  },
+  {
+   "id": "weighted-wall-sit-calf-raises",
+   "name": "Weighted Wall Sit Calf Raises",
+   "sources": [
+    {
+     "source": "mobility-bundle",
+     "id": "weighted-wall-sit-calf-raises"
+    }
+   ],
+   "related": [
+    "wall-sit-calf-raises"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "wide-stance-lateral-reaches",
+   "name": "Wide Stance Lateral Reaches",
+   "sources": [
+    {
+     "source": "mobility-bundle",
+     "id": "wide-stance-lateral-reaches"
+    },
+    {
+     "source": "mobility-bundle",
+     "id": "windmill-pose"
+    }
+   ],
+   "related": [],
+   "merge_note": "The cards describe one movement."
+  },
+  {
+   "id": "windshield-wipers",
+   "name": "Windshield Wipers",
+   "sources": [
+    {
+     "source": "playlist",
+     "id": "windshield-wipers"
+    },
+    {
+     "source": "mobility-bundle",
+     "id": "laying-tucked-spinal-twists"
+    },
+    {
+     "source": "mobility-bundle",
+     "id": "laying-tucked-window-wipers"
+    }
+   ],
+   "related": [],
+   "merge_note": "Knees over the hips, lower both to one side and back; mobility cards name playlist windshield-wipers."
+  },
+  {
+   "id": "worlds-greatest-stretch",
+   "name": "World's Greatest Stretch",
+   "sources": [
+    {
+     "source": "sugarwod-catalyst",
+     "id": "worlds-greatest-stretch"
+    }
+   ],
+   "related": [
+    "worlds-greatest-stretch-flow"
+   ],
+   "merge_note": ""
+  },
+  {
+   "id": "worlds-greatest-stretch-flow",
+   "name": "World's Greatest Stretch Flow",
+   "sources": [
+    {
+     "source": "mobility-bundle",
+     "id": "deep-lunge-with-spinal-twist-alternate-sides"
+    },
+    {
+     "source": "mobility-bundle",
+     "id": "runners-lunge-rotations"
+    },
+    {
+     "source": "mobility-bundle",
+     "id": "worlds-greatest-stretch-flow"
+    }
+   ],
+   "related": [
+    "worlds-greatest-stretch",
+    "worlds-greatest-stretch-with-rotation"
+   ],
+   "merge_note": "Plank, step to a lunge outside the hand, turn and reach up, alternate; mobility_id link."
+  },
+  {
+   "id": "worlds-greatest-stretch-with-rotation",
+   "name": "World's Greatest Stretch with Rotation",
+   "sources": [
+    {
+     "source": "mobility-bundle",
+     "id": "worlds-greatest-stretch-with-rotation"
+    }
+   ],
+   "related": [
+    "worlds-greatest-stretch-flow"
+   ],
+   "merge_note": ""
+  }
+ ]
+}

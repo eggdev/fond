@@ -1,0 +1,19 @@
+{
+  "id": "regressed-couch-stretch-hip-flexor-lunges",
+  "name": "Regressed Couch Stretch Lunge",
+  "kind": "mobility",
+  "position": "kneeling",
+  "end_position": "kneeling",
+  "targets": ["hip_flexors", "quads", "hips", "glutes"],
+  "unilateral": true,
+  "description": "Kneel with the back knee a short step out from a wall or couch so the back shin leans up against it at an angle, front foot flat ahead and hands on the hips. Shift the hips forward and down until the front knee passes the toes, then move back to upright.",
+  "cues": ["Squeeze the back glute as the hips go forward.", "Keep the chest tall.", "Move the knee closer to the wall when this gets easy."],
+  "mode": "reps",
+  "rep_s": 3.7,
+  "equipment": ["wall"],
+  "videos": ["1bea30cc9ab54144b2a7884dfa25a04b"],
+  "animation": {"status": "done", "motion": "mobility", "limits": ""},
+  "same_as": {"library_id": null, "mobility_id": "1-4-couch-stretch-lunges"},
+  "confidence": "medium",
+  "notes": "Filmed from a front angle at home; the wall or couch behind the back foot is out of view. About 3.5 to 4 s per rep, hands on the hips. Same movement as 1-4-couch-stretch-lunges and 1-4-couch-stretch-hip-flexor-lunges, so it uses that motion. The wall is not drawn."
+}

@@ -1,0 +1,38 @@
+{
+  "id": "deep-squat-ankle-dorsiflexion-rocking",
+  "name": "Deep Squat Ankle Rocking",
+  "kind": "mobility",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+    "ankles",
+    "calves",
+    "hips",
+    "knees",
+    "feet"
+  ],
+  "unilateral": false,
+  "description": "Sit in a deep squat with the heels down and both hands on the mat in front. Rock the hips and chest over one foot so that knee travels forward past the toes while the heel stays flat. Rock back through the middle and over to the other foot.",
+  "cues": [
+    "Keep both heels on the floor.",
+    "Let the chest follow the knee.",
+    "Move slowly and stay low."
+  ],
+  "mode": "flow",
+  "rep_s": 5.5,
+  "equipment": [],
+  "videos": [
+    "16965bbc588b4af1a3c97fc87b0b1567"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "own",
+    "limits": ""
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "Filmed from the front. About 5.5 s for both sides. The coach's text mentions elbows inside the knees, but the clip shows the hands on the mat; the card follows the clip. Close to deep-squat-hold-with-shift, but here the knee on the side the hips move toward drives forward over its foot, so it has its own motion."
+}

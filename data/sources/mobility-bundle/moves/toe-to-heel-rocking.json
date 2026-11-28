@@ -1,0 +1,38 @@
+{
+  "id": "toe-to-heel-rocking",
+  "name": "Toe-to-Heel Rocking",
+  "kind": "mobility",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+    "ankles",
+    "feet",
+    "calves",
+    "shins",
+    "hips"
+  ],
+  "unilateral": false,
+  "description": "Sit low in a deep squat. Rock your weight forward onto the balls of the feet so the heels lift and the hands come down to the mat in front, then rock back onto the heels so the toes lift and the arms reach forward for balance.",
+  "cues": [
+    "Move slowly and keep the squat low the whole time.",
+    "Let the knees travel forward over the toes as you rock forward.",
+    "Breathe out as you sit back onto the heels."
+  ],
+  "mode": "reps",
+  "rep_s": 3,
+  "equipment": [],
+  "videos": [
+    "c3b47ef1d9f443079096d4c6bc9d1c8d"
+  ],
+  "animation": {
+    "status": "approximate",
+    "motion": "own",
+    "limits": "The foot is one short line with no heel, so the heel lift and the toe lift are small on screen; the spine stays straight where the coach rounds it forward."
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "Filmed from the side. About 3 s for one rock forward and back. Done for one minute in the programs."
+}

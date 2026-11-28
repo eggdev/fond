@@ -1,0 +1,19 @@
+{
+  "id": "high-plank-ankle-touches",
+  "name": "High Plank Ankle Touches",
+  "kind": "mobility",
+  "position": "plank",
+  "end_position": "plank",
+  "targets": ["hamstrings", "shoulders", "core", "calves"],
+  "unilateral": false,
+  "description": "Begin in a high plank. Drive the hips up and back into a pike, and as they rise, reach one hand back under the body to tap the opposite ankle. Return the hand to the mat, lower into the plank, and tap with the other hand next time.",
+  "cues": ["Push the hips high before you reach.", "Keep the supporting arm long and strong.", "Bend the knees a little if the ankle is out of reach."],
+  "mode": "reps",
+  "rep_s": 7.5,
+  "equipment": [],
+  "videos": ["7b29e2c2d6294a16bf28807e9ed5f9f1"],
+  "animation": {"status": "approximate", "motion": "own", "limits": "The figure's torso cannot fold deeply, so its hand reaches the opposite shin just below the knee rather than the ankle; the coach's back also rounds."},
+  "same_as": {"library_id": "downward-dog-opposite-ankle-tap", "mobility_id": null},
+  "confidence": "medium",
+  "notes": "Filmed from the side. About 3.75 s from plank to touch and back to plank, so 7.5 s for both hands. The first-library downward-dog-opposite-ankle-tap has no motion file."
+}

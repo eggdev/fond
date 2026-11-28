@@ -1,0 +1,38 @@
+{
+  "id": "leg-swings",
+  "name": "Leg Swings",
+  "kind": "mobility",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+    "hips",
+    "hamstrings",
+    "hip_flexors",
+    "glutes"
+  ],
+  "unilateral": true,
+  "description": "Stand tall on one leg. Swing the other leg forward and up as high as is comfortable, then let it swing back behind you, like a pendulum, keeping the leg long. Repeat the swing in a steady rhythm.",
+  "cues": [
+    "Keep the chest tall while the leg swings.",
+    "Let the swing grow higher little by little.",
+    "Use the arms for balance."
+  ],
+  "mode": "reps",
+  "rep_s": 1.4,
+  "equipment": [],
+  "videos": [
+    "7777afaa03c74073bb797f4ffdd8081b",
+    "eda02896c8834be2aa514a4b8682d93d"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "own",
+    "limits": "The arms stay out for balance; in the video they swing loosely with the leg."
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "high",
+  "notes": "Two clips, one per leg, filmed from the front at an angle, no support held. About 1.4 s for one swing forward and back; done for 30 s per side in warm ups."
+}

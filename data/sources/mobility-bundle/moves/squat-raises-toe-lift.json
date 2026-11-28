@@ -1,0 +1,38 @@
+{
+  "id": "squat-raises-toe-lift",
+  "name": "Squat Raises with Toe Lift",
+  "kind": "mobility",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+    "hamstrings",
+    "calves",
+    "shins",
+    "ankles",
+    "hips"
+  ],
+  "unilateral": false,
+  "description": "Crouch in a deep squat with both hands flat on the mat in front of the feet. Keep the hands down and push the hips up until the legs are straight, lifting the toes off the mat at the top. Lower the toes and sink back into the squat.",
+  "cues": [
+    "Keep the hands planted the whole time.",
+    "Pull the toes up hard once the legs are straight.",
+    "Keep the heels on the mat."
+  ],
+  "mode": "reps",
+  "rep_s": 3.0,
+  "equipment": [],
+  "videos": [
+    "43e806f6c9dc45c3827ed5817757f756"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "own",
+    "limits": ""
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "Filmed from the side. About 3 s per rep. Same keyframes as squat-raises with a toe lift added at the top; it has its own file because of the toe lift and the faster tempo."
+}

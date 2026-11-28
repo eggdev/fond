@@ -1,0 +1,37 @@
+{
+  "id": "kneeling-hip-flexor-stretch-with-reach",
+  "name": "Kneeling Hip Flexor Stretch with Reach",
+  "kind": "stretch",
+  "position": "kneeling",
+  "end_position": "kneeling",
+  "targets": [
+    "hip_flexors",
+    "quads",
+    "obliques",
+    "shoulders"
+  ],
+  "unilateral": true,
+  "description": "Half kneel with one hand on the hip and the other hand raised in front of the face. Press the hips forward while the raised arm reaches up and over toward the front-leg side in a side bend, then come back to the start.",
+  "cues": [
+    "Reach long through the side of the body.",
+    "Breathe out as you lean.",
+    "Keep the back glute tight."
+  ],
+  "mode": "reps",
+  "rep_s": 3.9,
+  "equipment": [],
+  "videos": [
+    "4e181c9b896f4261aa07672cb19e215e"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "own",
+    "limits": "The side bend is drawn as a straight torso tilting; the real spine curves."
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "Filmed from the front at an angle. About 3.9 s per rep. The reaching arm is on the kneeling side, the side bend goes toward the front leg."
+}

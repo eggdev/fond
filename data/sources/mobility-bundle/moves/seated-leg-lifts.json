@@ -1,0 +1,19 @@
+{
+  "id": "seated-leg-lifts",
+  "name": "Seated Leg Lifts",
+  "kind": "mobility",
+  "position": "seated",
+  "end_position": "seated",
+  "targets": ["hip_flexors", "quads", "core", "hamstrings"],
+  "unilateral": true,
+  "description": "Sit with both legs straight and the hands planted on the mat beside the thighs. Lift one straight leg off the mat as high as it will go, then set it down softly. Repeat with the same leg, then change sides.",
+  "cues": ["Keep the knee straight and the toes pulled back.", "Planting the hands further forward makes it harder.", "Touch the mat lightly between lifts."],
+  "mode": "reps",
+  "rep_s": 2.5,
+  "equipment": [],
+  "videos": ["f4a7c3e0447544deaa3efc0597865fa5", "944870d082a147818338e9923e825144"],
+  "animation": {"status": "done", "motion": "mobility", "limits": ""},
+  "same_as": {"library_id": null, "mobility_id": "alt-seated-l-lifts"},
+  "confidence": "high",
+  "notes": "Two clips, one per leg, filmed from a front angle; a lift every 2.4 to 2.6 s. It is the same lift as alt-seated-l-lifts, done on one side for the whole set, so it uses that motion."
+}

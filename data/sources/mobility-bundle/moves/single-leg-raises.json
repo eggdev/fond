@@ -1,0 +1,36 @@
+{
+  "id": "single-leg-raises",
+  "name": "Single Leg Raises",
+  "kind": "strength",
+  "position": "supine",
+  "end_position": "supine",
+  "targets": [
+    "core",
+    "hip_flexors",
+    "hamstrings"
+  ],
+  "unilateral": false,
+  "description": "Lie on your back with both straight legs pointing up. Lower one leg slowly toward the mat, stopping before it touches, then lift it back up. Switch legs each time.",
+  "cues": [
+    "Keep the lower back pressed into the mat.",
+    "Keep both legs straight.",
+    "Lower slowly."
+  ],
+  "mode": "reps",
+  "rep_s": 5.0,
+  "equipment": [],
+  "videos": [
+    "1d3fe789c3af4a8390c2fe01f85ef159"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "own",
+    "limits": ""
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "Filmed from the side. About 2.5 s per leg, 5 s for both. The program text asks for the head and shoulders lifted, but the clip keeps them on the mat, so the motion does too. The library single-leg-raise starts from the floor instead of from vertical legs, so it is not linked."
+}

@@ -1,0 +1,36 @@
+{
+  "id": "laying-chicken-wings",
+  "name": "Lying Chicken Wings",
+  "kind": "mobility",
+  "position": "prone",
+  "end_position": "prone",
+  "targets": [
+    "upper_back",
+    "shoulders"
+  ],
+  "unilateral": false,
+  "description": "Lie face down with the fists resting on the lower back and the elbows bent out to the sides. Squeeze the shoulder blades together and lift the elbows as high as they go, pause, then lower them.",
+  "cues": [
+    "Pull the shoulders away from the ears.",
+    "Pause at the top.",
+    "Keep the forehead or cheek down."
+  ],
+  "mode": "reps",
+  "rep_s": 3.4,
+  "equipment": [],
+  "videos": [
+    "013fbdf53a124e30b71f92a8a30c732c",
+    "48bd07cc893c4ee8a4a0db522c4444f0"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "own",
+    "limits": "The shoulder blade squeeze itself is not visible on the figure."
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "high",
+  "notes": "Both clips filmed from the side. About 3.4 s per lift with a short hold at the top."
+}

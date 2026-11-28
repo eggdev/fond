@@ -1,0 +1,1214 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "session_plan.schema.json",
+ "title": "Session plan",
+ "description": "A workout plan for one session, written by the planning program (the coach). scripts/validate_session.py checks it against this schema, data/silver/block_kinds.json (the limits of each kind of block), data/silver/exercises.json and the owner's equipment profile. The rules are in data/silver/SILVER.md, 'Blocks, plans and the checker'.",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "title",
+  "request",
+  "blocks"
+ ],
+ "properties": {
+  "title": {
+   "type": "string",
+   "minLength": 1,
+   "description": "A short name for the session, for example \"Dumbbell circuits, 40 minutes\"."
+  },
+  "request": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "minutes",
+    "focus"
+   ],
+   "description": "What was asked for.",
+   "properties": {
+    "minutes": {
+     "type": "number",
+     "exclusiveMinimum": 0,
+     "description": "The asked length in minutes. The checker's estimate of the session must be within 15 percent of it."
+    },
+    "focus": {
+     "type": "array",
+     "uniqueItems": true,
+     "items": {
+      "enum": [
+       "neck",
+       "shoulders",
+       "chest",
+       "upper_back",
+       "traps",
+       "lats",
+       "biceps",
+       "triceps",
+       "forearms",
+       "wrists",
+       "elbows",
+       "core",
+       "obliques",
+       "lower_back",
+       "spine",
+       "hips",
+       "hip_flexors",
+       "glutes",
+       "quads",
+       "hamstrings",
+       "inner_thighs",
+       "outer_thighs",
+       "knees",
+       "calves",
+       "shins",
+       "ankles",
+       "feet",
+       "upper",
+       "lower",
+       "full"
+      ]
+     },
+     "description": "Body areas (vocab.json body_areas) or regions (upper, lower, core, full) the session should work most. Empty for a balanced session."
+    },
+    "style": {
+     "type": "string",
+     "description": "Optional. The style asked for, in free words, for example \"slow mat flow\"."
+    },
+    "notes": {
+     "type": "string",
+     "description": "Optional. Anything else asked for or decided."
+    }
+   }
+  },
+  "blocks": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "$ref": "#/$defs/block"
+   },
+   "description": "The blocks in order: warm_up, one or more main blocks, cool_down. A ride block may take the place of the warm_up or the cool_down."
+  }
+ },
+ "$defs": {
+  "item": {
+   "type": "object",
+   "description": "One exercise with its amount: exactly one amount field, the one of its mode.",
+   "additionalProperties": false,
+   "required": [
+    "exercise_id",
+    "mode"
+   ],
+   "properties": {
+    "exercise_id": {
+     "type": "string",
+     "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+     "description": "The id of an exercise in data/silver/exercises.json. Its fits must list this block's kind, and the equipment profile must allow it."
+    },
+    "sides": {
+     "enum": [
+      "both",
+      "alternating",
+      "each"
+     ],
+     "description": "Optional. How the sides are worked. both: the exercise has no side (only for side_mode both). alternating: the sides take turns rep by rep. each: all the work on one side, then the same on the other side. Default from the exercise's side_mode: both -> both, alternating -> alternating, one_then_other and either -> each. For an exercise with sides, reps and hold_s are per side; work_s is per side only with each."
+    },
+    "load_note": {
+     "type": "string",
+     "minLength": 1,
+     "description": "Optional. The load in words for the person, for example \"light\" or \"two 25 lb dumbbells\"."
+    },
+    "equipment_option": {
+     "type": "integer",
+     "minimum": 0,
+     "description": "Optional. The 0-based index of the exercise's equipment option used. Default: the first option the profile allows."
+    },
+    "mode": {
+     "enum": [
+      "reps",
+      "hold",
+      "work_time",
+      "distance",
+      "calories"
+     ],
+     "description": "How the amount is stated: reps (reps), hold (hold_s), work_time (work_s), distance (distance_m) or calories (calories). It must be one of the exercise's dose_modes and allowed in the block kind (data/silver/block_kinds.json)."
+    },
+    "reps": {
+     "type": "integer",
+     "minimum": 1,
+     "description": "Repetitions, for mode reps. Per side for an exercise with sides."
+    },
+    "hold_s": {
+     "type": "integer",
+     "minimum": 1,
+     "description": "Seconds to hold still, for mode hold. Per side for an exercise with sides."
+    },
+    "work_s": {
+     "type": "integer",
+     "minimum": 1,
+     "description": "Seconds of continuous work, for mode work_time. Per side only when sides is each."
+    },
+    "distance_m": {
+     "type": "integer",
+     "minimum": 1,
+     "description": "Metres, for mode distance. A total."
+    },
+    "calories": {
+     "type": "integer",
+     "minimum": 1,
+     "description": "Calories on a machine, for mode calories. A total."
+    },
+    "ride": {
+     "$ref": "#/$defs/ride",
+     "description": "Optional, only on an item of bike-erg or bike: the riding targets of this item (position, cadence, resistance, effort). The page shows them and the figure pedals at that cadence."
+    }
+   },
+   "allOf": [
+    {
+     "if": {
+      "properties": {
+       "mode": {
+        "const": "reps"
+       }
+      },
+      "required": [
+       "mode"
+      ]
+     },
+     "then": {
+      "required": [
+       "reps"
+      ],
+      "properties": {
+       "hold_s": false,
+       "work_s": false,
+       "distance_m": false,
+       "calories": false
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "mode": {
+        "const": "hold"
+       }
+      },
+      "required": [
+       "mode"
+      ]
+     },
+     "then": {
+      "required": [
+       "hold_s"
+      ],
+      "properties": {
+       "reps": false,
+       "work_s": false,
+       "distance_m": false,
+       "calories": false
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "mode": {
+        "const": "work_time"
+       }
+      },
+      "required": [
+       "mode"
+      ]
+     },
+     "then": {
+      "required": [
+       "work_s"
+      ],
+      "properties": {
+       "reps": false,
+       "hold_s": false,
+       "distance_m": false,
+       "calories": false
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "mode": {
+        "const": "distance"
+       }
+      },
+      "required": [
+       "mode"
+      ]
+     },
+     "then": {
+      "required": [
+       "distance_m"
+      ],
+      "properties": {
+       "reps": false,
+       "hold_s": false,
+       "work_s": false,
+       "calories": false
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "mode": {
+        "const": "calories"
+       }
+      },
+      "required": [
+       "mode"
+      ]
+     },
+     "then": {
+      "required": [
+       "calories"
+      ],
+      "properties": {
+       "reps": false,
+       "hold_s": false,
+       "work_s": false,
+       "distance_m": false
+      }
+     }
+    }
+   ]
+  },
+  "bare_item": {
+   "type": "object",
+   "description": "One exercise without an amount: the block gives it (the rep scheme of a for_time block, or work_s of an intervals block).",
+   "additionalProperties": false,
+   "required": [
+    "exercise_id",
+    "mode"
+   ],
+   "properties": {
+    "exercise_id": {
+     "type": "string",
+     "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+     "description": "The id of an exercise in data/silver/exercises.json. Its fits must list this block's kind, and the equipment profile must allow it."
+    },
+    "sides": {
+     "enum": [
+      "both",
+      "alternating",
+      "each"
+     ],
+     "description": "Optional. How the sides are worked. both: the exercise has no side (only for side_mode both). alternating: the sides take turns rep by rep. each: all the work on one side, then the same on the other side. Default from the exercise's side_mode: both -> both, alternating -> alternating, one_then_other and either -> each. For an exercise with sides, reps and hold_s are per side; work_s is per side only with each."
+    },
+    "load_note": {
+     "type": "string",
+     "minLength": 1,
+     "description": "Optional. The load in words for the person, for example \"light\" or \"two 25 lb dumbbells\"."
+    },
+    "equipment_option": {
+     "type": "integer",
+     "minimum": 0,
+     "description": "Optional. The 0-based index of the exercise's equipment option used. Default: the first option the profile allows."
+    },
+    "mode": {
+     "enum": [
+      "reps",
+      "work_time"
+     ],
+     "description": "reps: as many reps as the block asks for (rep scheme) or as possible in the interval. work_time: keep moving for the interval (intervals only)."
+    },
+    "ride": {
+     "$ref": "#/$defs/ride",
+     "description": "Optional, only on an item of bike-erg or bike: the riding targets of this item (position, cadence, resistance, effort). The page shows them and the figure pedals at that cadence."
+    }
+   }
+  },
+  "warm_up_block": {
+   "type": "object",
+   "description": "The first block: prepares the joints and raises the pulse. Items follow each other with no rest.",
+   "additionalProperties": false,
+   "required": [
+    "kind",
+    "items"
+   ],
+   "properties": {
+    "kind": {
+     "const": "warm_up"
+    },
+    "title": {
+     "type": "string",
+     "minLength": 1,
+     "description": "Optional. A short name for the block, for example \"Dumbbell circuit A\"."
+    },
+    "rounds": {
+     "type": "integer",
+     "minimum": 1,
+     "description": "Optional, default 1. How many times the list of items is done (1 to 3)."
+    },
+    "rest_after_s": {
+     "type": "integer",
+     "minimum": 0,
+     "description": "Optional. A rest in seconds after this block, before the next block (0 to 300; not on the last block). It counts toward the session's length, not the block's. The page shows it as a rest step."
+    },
+    "items": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "$ref": "#/$defs/item"
+     },
+     "description": "The exercises of the block, in order. How many: see items in data/silver/block_kinds.json."
+    }
+   }
+  },
+  "flow_block": {
+   "type": "object",
+   "description": "One continuous sequence on a mat with no rest and no equipment. Each item starts in the position where the previous one ended, or the change between the two positions is natural (data/silver/position_transitions.json). An exercise may come back, but not twice in a row.",
+   "additionalProperties": false,
+   "required": [
+    "kind",
+    "items"
+   ],
+   "properties": {
+    "kind": {
+     "const": "flow"
+    },
+    "title": {
+     "type": "string",
+     "minLength": 1,
+     "description": "Optional. A short name for the block, for example \"Dumbbell circuit A\"."
+    },
+    "rest_after_s": {
+     "type": "integer",
+     "minimum": 0,
+     "description": "Optional. A rest in seconds after this block, before the next block (0 to 300; not on the last block). It counts toward the session's length, not the block's. The page shows it as a rest step."
+    },
+    "items": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "$ref": "#/$defs/item"
+     },
+     "description": "The exercises of the block, in order. How many: see items in data/silver/block_kinds.json."
+    }
+   }
+  },
+  "circuit_block": {
+   "type": "object",
+   "description": "A few exercises one after the other, for several rounds, with short rests. At most 3 different equipment items.",
+   "additionalProperties": false,
+   "required": [
+    "kind",
+    "rounds",
+    "rest_between_items_s",
+    "rest_between_rounds_s",
+    "items"
+   ],
+   "properties": {
+    "kind": {
+     "const": "circuit"
+    },
+    "title": {
+     "type": "string",
+     "minLength": 1,
+     "description": "Optional. A short name for the block, for example \"Dumbbell circuit A\"."
+    },
+    "rounds": {
+     "type": "integer",
+     "minimum": 1,
+     "description": "How many times the list of items is done (2 to 6)."
+    },
+    "rest_between_items_s": {
+     "type": "integer",
+     "minimum": 0,
+     "description": "Seconds of rest after each item except the last of a round (0 to 30)."
+    },
+    "rest_between_rounds_s": {
+     "type": "integer",
+     "minimum": 0,
+     "description": "Seconds of rest after each round except the last (0 to 120)."
+    },
+    "rest_after_s": {
+     "type": "integer",
+     "minimum": 0,
+     "description": "Optional. A rest in seconds after this block, before the next block (0 to 300; not on the last block). It counts toward the session's length, not the block's. The page shows it as a rest step."
+    },
+    "items": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "$ref": "#/$defs/item"
+     },
+     "description": "The exercises of the block, in order. How many: see items in data/silver/block_kinds.json."
+    }
+   }
+  },
+  "strength_sets_block": {
+   "type": "object",
+   "description": "Sets of one strength exercise, or of two done in turn (a superset), with rest between sets.",
+   "additionalProperties": false,
+   "required": [
+    "kind",
+    "sets",
+    "rest_s",
+    "items"
+   ],
+   "properties": {
+    "kind": {
+     "const": "strength_sets"
+    },
+    "title": {
+     "type": "string",
+     "minLength": 1,
+     "description": "Optional. A short name for the block, for example \"Dumbbell circuit A\"."
+    },
+    "sets": {
+     "type": "integer",
+     "minimum": 1,
+     "description": "How many sets (2 to 6). In a superset one set is one go of each item."
+    },
+    "rest_s": {
+     "type": "integer",
+     "minimum": 0,
+     "description": "Seconds of rest after each set except the last (30 to 180)."
+    },
+    "rest_after_s": {
+     "type": "integer",
+     "minimum": 0,
+     "description": "Optional. A rest in seconds after this block, before the next block (0 to 300; not on the last block). It counts toward the session's length, not the block's. The page shows it as a rest step."
+    },
+    "items": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "$ref": "#/$defs/item"
+     },
+     "description": "One exercise, or two done in turn. How many: see items in data/silver/block_kinds.json."
+    }
+   }
+  },
+  "amrap_block": {
+   "type": "object",
+   "description": "As many rounds as possible of the items in duration_s. Items by reps, calories or distance.",
+   "additionalProperties": false,
+   "required": [
+    "kind",
+    "format",
+    "duration_s",
+    "items"
+   ],
+   "properties": {
+    "kind": {
+     "const": "conditioning"
+    },
+    "title": {
+     "type": "string",
+     "minLength": 1,
+     "description": "Optional. A short name for the block, for example \"Dumbbell circuit A\"."
+    },
+    "format": {
+     "const": "amrap"
+    },
+    "duration_s": {
+     "type": "integer",
+     "minimum": 0,
+     "description": "The length of the block in seconds (180 to 1800)."
+    },
+    "rest_after_s": {
+     "type": "integer",
+     "minimum": 0,
+     "description": "Optional. A rest in seconds after this block, before the next block (0 to 300; not on the last block). It counts toward the session's length, not the block's. The page shows it as a rest step."
+    },
+    "items": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "$ref": "#/$defs/item"
+     },
+     "description": "The exercises of the block, in order. How many: see items in data/silver/block_kinds.json."
+    }
+   }
+  },
+  "for_time_block": {
+   "type": "object",
+   "description": "The work done as fast as possible: rounds of the items with their amounts, or a rep scheme (each item done for the first number of reps, then the next, as in 21-15-9; the items then have mode reps and no amount). Give rounds or rep_scheme, not both.",
+   "additionalProperties": false,
+   "required": [
+    "kind",
+    "format",
+    "items"
+   ],
+   "properties": {
+    "kind": {
+     "const": "conditioning"
+    },
+    "title": {
+     "type": "string",
+     "minLength": 1,
+     "description": "Optional. A short name for the block, for example \"Dumbbell circuit A\"."
+    },
+    "format": {
+     "const": "for_time"
+    },
+    "rounds": {
+     "type": "integer",
+     "minimum": 1,
+     "description": "How many rounds of the items (1 to 10)."
+    },
+    "rep_scheme": {
+     "type": "array",
+     "minItems": 2,
+     "items": {
+      "type": "integer",
+      "minimum": 1
+     },
+     "description": "Reps of every item in each round, for example [21, 15, 9]."
+    },
+    "time_cap_s": {
+     "type": "integer",
+     "minimum": 0,
+     "description": "Optional. The longest time allowed, in seconds (120 to 2400)."
+    },
+    "rest_after_s": {
+     "type": "integer",
+     "minimum": 0,
+     "description": "Optional. A rest in seconds after this block, before the next block (0 to 300; not on the last block). It counts toward the session's length, not the block's. The page shows it as a rest step."
+    },
+    "items": {
+     "type": "array",
+     "minItems": 1,
+     "description": "The exercises, in order. With rep_scheme they have no amount."
+    }
+   },
+   "if": {
+    "required": [
+     "rep_scheme"
+    ]
+   },
+   "then": {
+    "properties": {
+     "rounds": false,
+     "items": {
+      "items": {
+       "$ref": "#/$defs/bare_item"
+      }
+     }
+    }
+   },
+   "else": {
+    "required": [
+     "rounds"
+    ],
+    "properties": {
+     "items": {
+      "items": {
+       "$ref": "#/$defs/item"
+      }
+     }
+    }
+   }
+  },
+  "emom_block": {
+   "type": "object",
+   "description": "Every interval_s seconds the work starts again; the rest of the interval is rest. All items are done in each interval, or one per interval in turn when alternate is true.",
+   "additionalProperties": false,
+   "required": [
+    "kind",
+    "format",
+    "interval_s",
+    "duration_s",
+    "items"
+   ],
+   "properties": {
+    "kind": {
+     "const": "conditioning"
+    },
+    "title": {
+     "type": "string",
+     "minLength": 1,
+     "description": "Optional. A short name for the block, for example \"Dumbbell circuit A\"."
+    },
+    "format": {
+     "const": "emom"
+    },
+    "interval_s": {
+     "type": "integer",
+     "minimum": 0,
+     "description": "The length of one interval in seconds (30 to 300)."
+    },
+    "duration_s": {
+     "type": "integer",
+     "minimum": 0,
+     "description": "The length of the block in seconds, a whole number of intervals (240 to 2400)."
+    },
+    "alternate": {
+     "type": "boolean",
+     "description": "Optional, default false. true: one item per interval, in turn."
+    },
+    "rest_after_s": {
+     "type": "integer",
+     "minimum": 0,
+     "description": "Optional. A rest in seconds after this block, before the next block (0 to 300; not on the last block). It counts toward the session's length, not the block's. The page shows it as a rest step."
+    },
+    "items": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "$ref": "#/$defs/item"
+     },
+     "description": "The exercises of the block, in order. How many: see items in data/silver/block_kinds.json."
+    }
+   }
+  },
+  "intervals_block": {
+   "type": "object",
+   "description": "Work work_s seconds and rest rest_s seconds, once for every item, for rounds rounds. The items have no amount.",
+   "additionalProperties": false,
+   "required": [
+    "kind",
+    "format",
+    "work_s",
+    "rest_s",
+    "rounds",
+    "items"
+   ],
+   "properties": {
+    "kind": {
+     "const": "conditioning"
+    },
+    "title": {
+     "type": "string",
+     "minLength": 1,
+     "description": "Optional. A short name for the block, for example \"Dumbbell circuit A\"."
+    },
+    "format": {
+     "const": "intervals"
+    },
+    "work_s": {
+     "type": "integer",
+     "minimum": 0,
+     "description": "Seconds of work in one interval (10 to 300)."
+    },
+    "rest_s": {
+     "type": "integer",
+     "minimum": 0,
+     "description": "Seconds of rest after each interval (0 to 300)."
+    },
+    "rounds": {
+     "type": "integer",
+     "minimum": 1,
+     "description": "How many times the list of items is done (1 to 12)."
+    },
+    "rest_after_s": {
+     "type": "integer",
+     "minimum": 0,
+     "description": "Optional. A rest in seconds after this block, before the next block (0 to 300; not on the last block). It counts toward the session's length, not the block's. The page shows it as a rest step."
+    },
+    "items": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "$ref": "#/$defs/bare_item"
+     },
+     "description": "The exercises of the block, in order. How many: see items in data/silver/block_kinds.json."
+    }
+   }
+  },
+  "conditioning_block": {
+   "type": "object",
+   "description": "Hard work against a clock. format chooses the shape of the block.",
+   "required": [
+    "format"
+   ],
+   "properties": {
+    "format": {
+     "enum": [
+      "amrap",
+      "for_time",
+      "emom",
+      "intervals"
+     ],
+     "description": "amrap, for_time, emom or intervals."
+    }
+   },
+   "allOf": [
+    {
+     "if": {
+      "properties": {
+       "format": {
+        "const": "amrap"
+       }
+      },
+      "required": [
+       "format"
+      ]
+     },
+     "then": {
+      "$ref": "#/$defs/amrap_block"
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "format": {
+        "const": "for_time"
+       }
+      },
+      "required": [
+       "format"
+      ]
+     },
+     "then": {
+      "$ref": "#/$defs/for_time_block"
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "format": {
+        "const": "emom"
+       }
+      },
+      "required": [
+       "format"
+      ]
+     },
+     "then": {
+      "$ref": "#/$defs/emom_block"
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "format": {
+        "const": "intervals"
+       }
+      },
+      "required": [
+       "format"
+      ]
+     },
+     "then": {
+      "$ref": "#/$defs/intervals_block"
+     }
+    }
+   ]
+  },
+  "hold_sequence_block": {
+   "type": "object",
+   "description": "A series of held stretches or poses: every item has mode hold and hold_s from 20 to 120 (per side for an exercise with sides).",
+   "additionalProperties": false,
+   "required": [
+    "kind",
+    "items"
+   ],
+   "properties": {
+    "kind": {
+     "const": "hold_sequence"
+    },
+    "title": {
+     "type": "string",
+     "minLength": 1,
+     "description": "Optional. A short name for the block, for example \"Dumbbell circuit A\"."
+    },
+    "rest_after_s": {
+     "type": "integer",
+     "minimum": 0,
+     "description": "Optional. A rest in seconds after this block, before the next block (0 to 300; not on the last block). It counts toward the session's length, not the block's. The page shows it as a rest step."
+    },
+    "items": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "$ref": "#/$defs/item"
+     },
+     "description": "The exercises of the block, in order. How many: see items in data/silver/block_kinds.json."
+    }
+   }
+  },
+  "cool_down_block": {
+   "type": "object",
+   "description": "The last block: gentle stretches, holds, slow mobility moves and breathing.",
+   "additionalProperties": false,
+   "required": [
+    "kind",
+    "items"
+   ],
+   "properties": {
+    "kind": {
+     "const": "cool_down"
+    },
+    "title": {
+     "type": "string",
+     "minLength": 1,
+     "description": "Optional. A short name for the block, for example \"Dumbbell circuit A\"."
+    },
+    "rest_after_s": {
+     "type": "integer",
+     "minimum": 0,
+     "description": "Optional. A rest in seconds after this block, before the next block (0 to 300; not on the last block). It counts toward the session's length, not the block's. The page shows it as a rest step."
+    },
+    "items": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "$ref": "#/$defs/item"
+     },
+     "description": "The exercises of the block, in order. How many: see items in data/silver/block_kinds.json."
+    }
+   }
+  },
+  "ride": {
+   "type": "object",
+   "description": "Targets for riding the bike: the same object as the step field ride of schema/workout.schema.json. On a plan item it is optional and allowed only for the bike exercises of block_kinds.json kinds.ride.exercises (bike-erg, bike).",
+   "additionalProperties": false,
+   "required": [
+    "type",
+    "position",
+    "cadence_rpm",
+    "effort"
+   ],
+   "properties": {
+    "type": {
+     "enum": [
+      "warm_up",
+      "flat",
+      "climb",
+      "sprint",
+      "recovery",
+      "cool_down"
+     ],
+     "description": "The kind of riding: warm_up, flat (a flat road), climb, sprint, recovery or cool_down."
+    },
+    "position": {
+     "enum": [
+      "seated",
+      "standing"
+     ],
+     "description": "seated, or standing (out of the saddle)."
+    },
+    "cadence_rpm": {
+     "type": "array",
+     "minItems": 2,
+     "maxItems": 2,
+     "items": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "description": "[low, high] pedal turns per minute (40 to 130, low <= high, at most 20 apart)."
+    },
+    "resistance": {
+     "type": "array",
+     "minItems": 2,
+     "maxItems": 2,
+     "items": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "description": "Optional. [low, high] on the bike's resistance scale (0 to 100, low <= high, at most 15 apart). The rider adjusts it; the numbers are starting points."
+    },
+    "effort": {
+     "enum": [
+      "easy",
+      "moderate",
+      "hard",
+      "all_out"
+     ],
+     "description": "How hard it should feel: easy, moderate, hard or all_out."
+    }
+   }
+  },
+  "ride_segment": {
+   "type": "object",
+   "description": "One stretch of riding with one set of targets: the ride object's fields, plus seconds, and an optional name and cue.",
+   "additionalProperties": false,
+   "required": [
+    "type",
+    "position",
+    "cadence_rpm",
+    "effort",
+    "seconds"
+   ],
+   "properties": {
+    "type": {
+     "enum": [
+      "warm_up",
+      "flat",
+      "climb",
+      "sprint",
+      "recovery",
+      "cool_down"
+     ],
+     "description": "The kind of riding: warm_up, flat (a flat road), climb, sprint, recovery or cool_down."
+    },
+    "position": {
+     "enum": [
+      "seated",
+      "standing"
+     ],
+     "description": "seated, or standing (out of the saddle)."
+    },
+    "cadence_rpm": {
+     "type": "array",
+     "minItems": 2,
+     "maxItems": 2,
+     "items": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "description": "[low, high] pedal turns per minute (40 to 130, low <= high, at most 20 apart)."
+    },
+    "resistance": {
+     "type": "array",
+     "minItems": 2,
+     "maxItems": 2,
+     "items": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "description": "Optional. [low, high] on the bike's resistance scale (0 to 100, low <= high, at most 15 apart). The rider adjusts it; the numbers are starting points."
+    },
+    "effort": {
+     "enum": [
+      "easy",
+      "moderate",
+      "hard",
+      "all_out"
+     ],
+     "description": "How hard it should feel: easy, moderate, hard or all_out."
+    },
+    "seconds": {
+     "type": "integer",
+     "minimum": 1,
+     "description": "The length of the segment in seconds (10 to 1200)."
+    },
+    "name": {
+     "type": "string",
+     "minLength": 1,
+     "description": "Optional. The name the rider sees, for example \"Seated climb\". Default from type and position."
+    },
+    "cue": {
+     "type": "string",
+     "minLength": 1,
+     "description": "Optional. One or two short sentences of coaching for this segment: what to feel or do."
+    }
+   }
+  },
+  "ride_repeat": {
+   "type": "object",
+   "description": "A repeat group: its segments ridden repeat times in a row (2 to 20), for example 8 times 20 s sprint and 10 s recovery. One level only: a group holds segments, not groups.",
+   "additionalProperties": false,
+   "required": [
+    "repeat",
+    "segments"
+   ],
+   "properties": {
+    "repeat": {
+     "type": "integer",
+     "minimum": 1,
+     "description": "How many times the segments are ridden (2 to 20)."
+    },
+    "segments": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "$ref": "#/$defs/ride_segment"
+     },
+     "description": "The segments of one round, in order (1 to 10)."
+    }
+   }
+  },
+  "ride_block": {
+   "type": "object",
+   "description": "An indoor cycling class on the bike: segments with a position, a cadence, a resistance and an effort, ridden one after the other with no gap. Recovery is a segment, because the rider keeps pedalling; the block has no items, rounds or rests of its own. A main block; it may stand first in place of the warm_up, or last in place of the cool_down (block_kinds.json session.ride_opens and ride_closes).",
+   "additionalProperties": false,
+   "required": [
+    "kind",
+    "segments"
+   ],
+   "properties": {
+    "kind": {
+     "const": "ride"
+    },
+    "title": {
+     "type": "string",
+     "minLength": 1,
+     "description": "Optional. A short name for the block, for example \"Dumbbell circuit A\"."
+    },
+    "exercise_id": {
+     "type": "string",
+     "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+     "description": "Optional, default bike-erg. The bike exercise of every segment: one of block_kinds.json kinds.ride.exercises, and the profile must allow it."
+    },
+    "rest_after_s": {
+     "type": "integer",
+     "minimum": 0,
+     "description": "Optional. A rest in seconds after this block, before the next block (0 to 300; not on the last block). It counts toward the session's length, not the block's. The page shows it as a rest step."
+    },
+    "segments": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "type": "object",
+      "if": {
+       "required": [
+        "repeat"
+       ]
+      },
+      "then": {
+       "$ref": "#/$defs/ride_repeat"
+      },
+      "else": {
+       "$ref": "#/$defs/ride_segment"
+      }
+     },
+     "description": "The segments in order (1 to 60 entries). An entry with repeat is a repeat group."
+    }
+   }
+  },
+  "block": {
+   "type": "object",
+   "description": "One block of the session. kind chooses which fields the block has.",
+   "required": [
+    "kind"
+   ],
+   "properties": {
+    "kind": {
+     "enum": [
+      "warm_up",
+      "flow",
+      "circuit",
+      "strength_sets",
+      "conditioning",
+      "hold_sequence",
+      "cool_down",
+      "ride"
+     ],
+     "description": "warm_up (first block), cool_down (last block), or a main block: flow, circuit, strength_sets, conditioning, hold_sequence, ride (a ride may also stand first or last)."
+    }
+   },
+   "allOf": [
+    {
+     "if": {
+      "properties": {
+       "kind": {
+        "const": "warm_up"
+       }
+      },
+      "required": [
+       "kind"
+      ]
+     },
+     "then": {
+      "$ref": "#/$defs/warm_up_block"
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "kind": {
+        "const": "flow"
+       }
+      },
+      "required": [
+       "kind"
+      ]
+     },
+     "then": {
+      "$ref": "#/$defs/flow_block"
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "kind": {
+        "const": "circuit"
+       }
+      },
+      "required": [
+       "kind"
+      ]
+     },
+     "then": {
+      "$ref": "#/$defs/circuit_block"
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "kind": {
+        "const": "strength_sets"
+       }
+      },
+      "required": [
+       "kind"
+      ]
+     },
+     "then": {
+      "$ref": "#/$defs/strength_sets_block"
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "kind": {
+        "const": "conditioning"
+       }
+      },
+      "required": [
+       "kind"
+      ]
+     },
+     "then": {
+      "$ref": "#/$defs/conditioning_block"
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "kind": {
+        "const": "hold_sequence"
+       }
+      },
+      "required": [
+       "kind"
+      ]
+     },
+     "then": {
+      "$ref": "#/$defs/hold_sequence_block"
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "kind": {
+        "const": "cool_down"
+       }
+      },
+      "required": [
+       "kind"
+      ]
+     },
+     "then": {
+      "$ref": "#/$defs/cool_down_block"
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "kind": {
+        "const": "ride"
+       }
+      },
+      "required": [
+       "kind"
+      ]
+     },
+     "then": {
+      "$ref": "#/$defs/ride_block"
+     }
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,746 @@
+{
+  "video_id": "HhjqG_teDFo",
+  "title": "The BEST Abs Workout Ever | 15 Minutes to Core Strength & Definition (Triple 🐶 Dare: Don't Give Up!)",
+  "url": "https://www.youtube.com/watch?v=HhjqG_teDFo",
+  "duration_s": 921,
+  "workout_start_s": 64,
+  "workout_end_s": 896,
+  "style": "pilates",
+  "focus": [
+    "core",
+    "obliques",
+    "shoulders"
+  ],
+  "equipment": [],
+  "notes": "A plank series (1:04-4:40) is followed by a mat core series on the back. The automatic captions include many music tags and some garbled words.",
+  "segments": [
+    {
+      "n": 1,
+      "start_s": 64,
+      "end_s": 79,
+      "phase": "warmup",
+      "name": "Child's Pose",
+      "exercise_id": "childs-pose",
+      "kind": "rest",
+      "mode": "hold",
+      "position": "kneeling",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "lower_back",
+        "shoulders"
+      ],
+      "description": "Walk the hands forward and sit the hips back toward the heels. Take a deep breath.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 2,
+      "start_s": 79,
+      "end_s": 106,
+      "phase": "warmup",
+      "name": "Plank Rock",
+      "exercise_id": "plank-rock",
+      "kind": "mobility",
+      "mode": "reps",
+      "position": "plank",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "core",
+        "shoulders",
+        "wrists"
+      ],
+      "description": "Tuck the toes and lift into a high plank with the shoulders over the wrists. Rock the body forward and back on the toes.",
+      "cues": [
+        "Keep the shoulders over the wrists",
+        "Draw the navel toward the spine"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 3,
+      "start_s": 106,
+      "end_s": 125,
+      "phase": "main",
+      "name": "Mountain Climber",
+      "exercise_id": "mountain-climber",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "plank",
+      "side": "alternating",
+      "reps": null,
+      "variation": "slow, stepping",
+      "targets": [
+        "core",
+        "hips",
+        "shoulders"
+      ],
+      "description": "From high plank, bring the right knee to the chest and step it back, then bring the left knee in and step it back. Keep alternating at a slow pace.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 4,
+      "start_s": 125,
+      "end_s": 150,
+      "phase": "main",
+      "name": "Plank Double Knee Tap",
+      "exercise_id": "plank-double-knee-tap",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "plank",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "core",
+        "shoulders"
+      ],
+      "description": "From high plank, bend both knees to tap them lightly on the ground, then straighten back into plank.",
+      "cues": [
+        "Pull the belly button toward the spine"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 5,
+      "start_s": 150,
+      "end_s": 170,
+      "phase": "main",
+      "name": "Forearm Plank Rock",
+      "exercise_id": "forearm-plank-rock",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "plank",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "core",
+        "shoulders"
+      ],
+      "description": "Lower onto the forearms into a forearm plank. Shift the weight slightly forward and back.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 6,
+      "start_s": 170,
+      "end_s": 191,
+      "phase": "main",
+      "name": "Plank Single Knee Tap",
+      "exercise_id": "plank-knee-tap",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "plank",
+      "side": "alternating",
+      "reps": 10,
+      "targets": [
+        "core",
+        "shoulders"
+      ],
+      "description": "Hold a plank and bend one knee to tap it gently on the mat, then straighten it and switch right away to the other knee.",
+      "cues": [
+        "Stay in your plank",
+        "Tap gently and switch right away"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "n": 7,
+      "start_s": 191,
+      "end_s": 217,
+      "phase": "main",
+      "name": "Side Plank Hip Lift",
+      "exercise_id": "side-plank-hip-lift",
+      "kind": "strength",
+      "mode": "pulse",
+      "position": "side_plank",
+      "side": "left",
+      "reps": null,
+      "variation": "on the forearm",
+      "targets": [
+        "obliques",
+        "core",
+        "shoulders"
+      ],
+      "description": "From high plank, turn onto the left forearm with the feet stacked and the right arm up or on the hip. Pulse the hips up in small movements.",
+      "cues": [
+        "Bring the bottom knee down to make it easier"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 8,
+      "start_s": 217,
+      "end_s": 225,
+      "phase": "main",
+      "name": "Side Forearm Plank",
+      "exercise_id": "side-forearm-plank",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "side_plank",
+      "side": "left",
+      "reps": null,
+      "variation": "on the forearm",
+      "targets": [
+        "obliques",
+        "core",
+        "shoulders"
+      ],
+      "description": "Hold the forearm side plank with the top arm reaching up and take a deep breath.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 9,
+      "start_s": 225,
+      "end_s": 245,
+      "phase": "main",
+      "name": "Side Plank Hip Lift",
+      "exercise_id": "side-plank-hip-lift",
+      "kind": "strength",
+      "mode": "pulse",
+      "position": "side_plank",
+      "side": "right",
+      "reps": 10,
+      "variation": "on the forearm",
+      "targets": [
+        "obliques",
+        "core",
+        "shoulders"
+      ],
+      "description": "Turn onto the right forearm with the feet stacked or the bottom knee bent, and the left hand on the hip. Pulse the hips up in small movements.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 10,
+      "start_s": 245,
+      "end_s": 255,
+      "phase": "main",
+      "name": "Side Forearm Plank",
+      "exercise_id": "side-forearm-plank",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "side_plank",
+      "side": "right",
+      "reps": null,
+      "variation": "on the forearm",
+      "targets": [
+        "obliques",
+        "core",
+        "shoulders"
+      ],
+      "description": "Hold the forearm side plank with the left arm reaching up and breathe.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 11,
+      "start_s": 255,
+      "end_s": 275,
+      "phase": "main",
+      "name": "Forearm Plank",
+      "exercise_id": "forearm-plank",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "plank",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "core",
+        "shoulders"
+      ],
+      "description": "Come back onto both forearms and hold a forearm plank.",
+      "cues": [
+        "Pull the navel toward the spine"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 12,
+      "start_s": 275,
+      "end_s": 280,
+      "phase": "main",
+      "name": "Child's Pose",
+      "exercise_id": "childs-pose",
+      "kind": "rest",
+      "mode": "hold",
+      "position": "kneeling",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "lower_back",
+        "shoulders"
+      ],
+      "description": "Drop the knees and sit back into Child's Pose for a moment.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 13,
+      "start_s": 289,
+      "end_s": 338,
+      "phase": "main",
+      "name": "Single Leg Extension with Overhead Reach",
+      "exercise_id": "single-leg-extension-with-overhead-reach",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "alternating",
+      "reps": null,
+      "targets": [
+        "core",
+        "hips"
+      ],
+      "description": "Lie on the back with the legs in tabletop and the arms reaching up. Extend one leg out as both arms reach overhead, then return to center and switch legs.",
+      "cues": [
+        "Pull the navel toward the spine and the ribs in",
+        "Lift the head and shoulder blades for more intensity"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 14,
+      "start_s": 338,
+      "end_s": 373,
+      "phase": "main",
+      "name": "Double Leg Stretch",
+      "exercise_id": "double-leg-stretch",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "both",
+      "reps": 9,
+      "targets": [
+        "core",
+        "hips"
+      ],
+      "description": "Lift the head and shoulders and hold the knees. Extend both arms and legs, circle the arms out wide, and pull the knees back in.",
+      "cues": [
+        "Raise the legs higher if the lower back lifts"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 15,
+      "start_s": 373,
+      "end_s": 408,
+      "phase": "main",
+      "name": "Bicycle Crunch",
+      "exercise_id": "bicycle-crunch",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "alternating",
+      "reps": null,
+      "variation": "slow",
+      "targets": [
+        "core",
+        "obliques"
+      ],
+      "description": "With the hands behind the head, extend one leg and bring the opposite elbow toward the bent knee. Return to center and switch sides slowly.",
+      "cues": [
+        "Move slowly"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 16,
+      "start_s": 408,
+      "end_s": 435,
+      "phase": "main",
+      "name": "Bicycle Crunch",
+      "exercise_id": "bicycle-crunch",
+      "kind": "strength",
+      "mode": "pulse",
+      "position": "supine",
+      "side": "alternating",
+      "reps": null,
+      "variation": "double twist pulse with a pause",
+      "targets": [
+        "obliques",
+        "core"
+      ],
+      "description": "In the bicycle position, twist toward one knee and pulse the twist twice, then pause. Switch sides and repeat.",
+      "cues": [],
+      "confidence": "medium"
+    },
+    {
+      "n": 17,
+      "start_s": 435,
+      "end_s": 453,
+      "phase": "main",
+      "name": "Twisted Crunch",
+      "exercise_id": "twisted-crunch",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "supine",
+      "side": "right",
+      "reps": null,
+      "variation": "top leg extended up, hands reaching to the front corner",
+      "targets": [
+        "obliques",
+        "core"
+      ],
+      "description": "Hold the twisted crunch and extend the top leg up. Interlace the hands with the index fingers pointing and reach them across toward the front corner of the mat.",
+      "cues": [],
+      "confidence": "medium"
+    },
+    {
+      "n": 18,
+      "start_s": 453,
+      "end_s": 481,
+      "phase": "main",
+      "name": "Twisted Crunch",
+      "exercise_id": "twisted-crunch",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "right",
+      "reps": null,
+      "variation": "with bottom leg raises",
+      "targets": [
+        "core",
+        "obliques",
+        "hips"
+      ],
+      "description": "Keep the twisted crunch and the top leg up. Raise the bottom leg up to meet it, then lower it slowly.",
+      "cues": [
+        "Breathe out as the leg rises, breathe in as it lowers"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "n": 19,
+      "start_s": 481,
+      "end_s": 505,
+      "phase": "main",
+      "name": "Bicycle Crunch",
+      "exercise_id": "bicycle-crunch",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "alternating",
+      "reps": 20,
+      "targets": [
+        "core",
+        "obliques"
+      ],
+      "description": "Bend the top knee back in with the hands behind the head. Bring one elbow toward the opposite knee while the other leg extends, then switch.",
+      "cues": [
+        "Do not rush"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 20,
+      "start_s": 505,
+      "end_s": 517,
+      "phase": "main",
+      "name": "Twisted Crunch",
+      "exercise_id": "twisted-crunch",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "supine",
+      "side": "left",
+      "reps": null,
+      "variation": "top leg extended up, hands reaching to the front corner",
+      "targets": [
+        "obliques",
+        "core"
+      ],
+      "description": "Twist to the other side and extend the left leg up to the sky. Reach the pointed hands toward the front left corner of the mat.",
+      "cues": [],
+      "confidence": "medium"
+    },
+    {
+      "n": 21,
+      "start_s": 517,
+      "end_s": 550,
+      "phase": "main",
+      "name": "Twisted Crunch",
+      "exercise_id": "twisted-crunch",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "left",
+      "reps": null,
+      "variation": "with bottom leg raises",
+      "targets": [
+        "core",
+        "obliques",
+        "hips"
+      ],
+      "description": "Keep the twisted crunch and the left leg up. Raise the bottom leg up, then lower it slowly.",
+      "cues": [
+        "Breathe out as the leg rises, breathe in as it lowers",
+        "Keep reaching toward the front left corner"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "n": 22,
+      "start_s": 550,
+      "end_s": 581,
+      "phase": "main",
+      "name": "Scissors",
+      "exercise_id": "scissors",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "alternating",
+      "reps": 20,
+      "targets": [
+        "core",
+        "hamstrings"
+      ],
+      "description": "With the arms forward or the head down, raise both straight legs and switch them past each other like scissors.",
+      "cues": [
+        "Open the legs wide",
+        "Drop the head and shoulders if needed"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 23,
+      "start_s": 585,
+      "end_s": 622,
+      "phase": "main",
+      "name": "Supine Leg Extension and Raise",
+      "exercise_id": "knee-tuck-to-leg-extension",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "both",
+      "reps": null,
+      "variation": "hands under the hips",
+      "targets": [
+        "core",
+        "hips"
+      ],
+      "description": "Lie on the back with the hands under the sit bones. Bend the knees in, push the legs out long and low, raise the straight legs up to the sky, then bend the knees again.",
+      "cues": [
+        "Keep the lower back on the floor",
+        "Do not lower the legs so far that the back arches"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "n": 24,
+      "start_s": 622,
+      "end_s": 706,
+      "phase": "main",
+      "name": "Supine Leg Extension and Raise",
+      "exercise_id": "knee-tuck-to-leg-extension",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "both",
+      "reps": null,
+      "variation": "with criss-cross legs on the way up",
+      "targets": [
+        "core",
+        "inner_thighs",
+        "hips"
+      ],
+      "description": "Bend the knees in and push the legs out low. Cross the legs over each other about six times as they rise to the sky, then bend the knees again.",
+      "cues": [
+        "Rest the head on the ground if the neck gets tired",
+        "Keep the lower back grounded"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 25,
+      "start_s": 706,
+      "end_s": 730,
+      "phase": "main",
+      "name": "Supine Knee Press",
+      "exercise_id": "supine-knee-press",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "supine",
+      "side": "side_a",
+      "reps": null,
+      "targets": [
+        "core"
+      ],
+      "description": "Lie with the legs in tabletop. Cross the wrists, lift the shoulder blades and push the hands into the knees while the knees push back toward the body.",
+      "cues": [
+        "Lift the shoulder blades off the mat"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 26,
+      "start_s": 730,
+      "end_s": 752,
+      "phase": "main",
+      "name": "Supine Knee Press",
+      "exercise_id": "supine-knee-press",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "supine",
+      "side": "side_b",
+      "reps": null,
+      "targets": [
+        "core"
+      ],
+      "description": "Switch which wrist is on top. Push the hands into the knees while the knees push back toward the body.",
+      "cues": [
+        "Work the legs against the arms"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 27,
+      "start_s": 752,
+      "end_s": 778,
+      "phase": "main",
+      "name": "Rolling Like a Ball",
+      "exercise_id": "rolling-like-a-ball",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "seated",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "core",
+        "spine"
+      ],
+      "description": "Hold behind the knees and balance in a seated ball shape. Round the spine and roll back, then roll up to balance again.",
+      "cues": [
+        "Keep the spine round",
+        "Roll through each vertebra"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 28,
+      "start_s": 778,
+      "end_s": 791,
+      "phase": "main",
+      "name": "Boat Pose",
+      "exercise_id": "boat-pose",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "seated",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "core",
+        "hips"
+      ],
+      "description": "Balance on the sit bones with the feet lifted and hold.",
+      "cues": [
+        "Keep the shoulders down, away from the ears"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 29,
+      "start_s": 791,
+      "end_s": 814,
+      "phase": "main",
+      "name": "Boat to Low Boat",
+      "exercise_id": "boat-to-low-boat",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "seated",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "core",
+        "hips"
+      ],
+      "description": "From Boat Pose, extend the legs and lean back into a low hollow shape, then draw back into Boat Pose.",
+      "cues": [
+        "Keep the hands on the mat behind you for support if needed"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "n": 30,
+      "start_s": 814,
+      "end_s": 845,
+      "phase": "main",
+      "name": "Russian Twist",
+      "exercise_id": "russian-twist",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "seated",
+      "side": "alternating",
+      "reps": 10,
+      "targets": [
+        "obliques",
+        "core"
+      ],
+      "description": "Hold Boat Pose with the hands together, or put the feet on the ground to make it easier. Twist the torso from side to side.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 31,
+      "start_s": 845,
+      "end_s": 858,
+      "phase": "main",
+      "name": "Russian Twist",
+      "exercise_id": "russian-twist",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "seated",
+      "side": "alternating",
+      "reps": 10,
+      "variation": "faster",
+      "targets": [
+        "obliques",
+        "core"
+      ],
+      "description": "Keep twisting from side to side at a faster speed.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 32,
+      "start_s": 860,
+      "end_s": 881,
+      "phase": "cooldown",
+      "name": "Bridge Pose",
+      "exercise_id": "glute-bridge",
+      "kind": "yoga_pose",
+      "mode": "hold",
+      "position": "supine",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "glutes",
+        "spine",
+        "core"
+      ],
+      "description": "Lie on the back with the feet planted and the hands by the sides. Lift the hips as high as you can and relax the head and belly.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 33,
+      "start_s": 886,
+      "end_s": 896,
+      "phase": "cooldown",
+      "name": "Seated Overhead Reach",
+      "exercise_id": "seated-overhead-reach",
+      "kind": "breath",
+      "mode": "hold",
+      "position": "seated",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "spine",
+        "shoulders"
+      ],
+      "description": "Sit up and take a big breath in as you reach both arms up. Breathe out and bring the hands to the heart.",
+      "cues": [],
+      "confidence": "high"
+    }
+  ]
+}

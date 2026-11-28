@@ -1,0 +1,25 @@
+{
+ "provider": "loom",
+ "id": "c3b47ef1d9f443079096d4c6bc9d1c8d",
+ "share_url": "https://www.loom.com/share/c3b47ef1d9f443079096d4c6bc9d1c8d",
+ "oembed_url": "https://www.loom.com/v1/oembed?url=https%3A%2F%2Fwww.loom.com%2Fshare%2Fc3b47ef1d9f443079096d4c6bc9d1c8d",
+ "fetched_at": "2026-11-16T15:19:54Z",
+ "status": "ok",
+ "http_status": 200,
+ "error": null,
+ "blocks_linking": 1,
+ "oembed": {
+  "type": "video",
+  "version": "1.0",
+  "html": "<iframe src=\"https://www.loom.com/embed/c3b47ef1d9f443079096d4c6bc9d1c8d\" frameborder=\"0\" width=\"3840\" height=\"2880\" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>",
+  "height": 2880,
+  "width": 3840,
+  "provider_name": "Loom",
+  "provider_url": "https://www.loom.com",
+  "thumbnail_height": 2880,
+  "thumbnail_width": 3840,
+  "thumbnail_url": "https://cdn.loom.com/sessions/thumbnails/c3b47ef1d9f443079096d4c6bc9d1c8d-b90549399a62872e.gif",
+  "duration": 16.833333,
+  "title": "Toe-to-Heel Rocking"
+ }
+}

@@ -1,0 +1,64 @@
+{
+ "exercise_id": "foot-lifted",
+ "note": "Test fixture: the same step as foot-drags with a middle keyframe that lifts the foot 12 cm (no fault).",
+ "sides": "none",
+ "loop": "pingpong",
+ "cycle_s": 2,
+ "camera": "side",
+ "keyframes": [
+  {
+   "t": 0,
+   "base": "standing"
+  },
+  {
+   "t": 0.5,
+   "base": "standing",
+   "joints": {
+    "ankle_l": [
+     0.25,
+     0.19,
+     -0.1
+    ],
+    "toe_l": [
+     0.402,
+     0.14,
+     -0.108
+    ],
+    "knee_l": [
+     0.277,
+     0.549,
+     -0.095
+    ]
+   },
+   "contacts": [
+    "ankle_r",
+    "toe_r"
+   ]
+  },
+  {
+   "t": 1,
+   "base": "standing",
+   "joints": {
+    "ankle_l": [
+     0.5,
+     0.07,
+     -0.1
+    ],
+    "toe_l": [
+     0.652,
+     0.02,
+     -0.108
+    ],
+    "knee_l": [
+     0.507,
+     0.489,
+     -0.095
+    ]
+   },
+   "contacts": [
+    "ankle_r",
+    "toe_r"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+  "id": "deep-lunge-with-spinal-twist-alternate-sides",
+  "name": "Deep Lunge with Spinal Twist",
+  "kind": "mobility",
+  "position": "plank",
+  "end_position": "plank",
+  "targets": [
+    "hips",
+    "hip_flexors",
+    "upper_back",
+    "spine",
+    "shoulders"
+  ],
+  "unilateral": false,
+  "description": "From a high plank, step one foot up outside the same hand into a deep lunge. Turn the chest open and reach that arm to the ceiling while the other hand stays down, then return the hand, step back to plank and switch sides.",
+  "cues": [
+    "Keep the back leg straight.",
+    "Look up at the top hand.",
+    "Turn through the upper back."
+  ],
+  "mode": "flow",
+  "rep_s": 9.0,
+  "equipment": [],
+  "videos": [
+    "e11bcef106ea4c5ab1729c5d6748eed6"
+  ],
+  "animation": {
+    "status": "approximate",
+    "motion": "mobility",
+    "limits": "The chest turns as one straight piece and the head does not follow the hand."
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": "worlds-greatest-stretch-flow"
+  },
+  "confidence": "high",
+  "notes": "Filmed from the side. About 4.5 s per side, 9 s for both; it is the same flow as worlds-greatest-stretch-flow, whose preview matches the clip."
+}

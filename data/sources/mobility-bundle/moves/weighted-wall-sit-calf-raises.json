@@ -1,0 +1,23 @@
+{
+  "id": "weighted-wall-sit-calf-raises",
+  "name": "Weighted Wall Sit Calf Raises",
+  "kind": "strength",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": ["calves", "ankles", "quads"],
+  "unilateral": false,
+  "description": "Sit against a wall with the thighs about level and a weight plate resting across the lap. Keep the sit and rise onto the balls of both feet as high as you can, then let the heels come back down slowly.",
+  "cues": ["Keep the knees bent the same amount all the way.", "Pause briefly with the heels at the top.", "Lower the heels slowly rather than dropping them."],
+  "mode": "reps",
+  "rep_s": 2.8,
+  "equipment": ["wall", "weight"],
+  "videos": ["84c5f051a4d8422da63b9918d0fa05d2"],
+  "animation": {
+    "status": "done",
+    "motion": "mobility",
+    "limits": "The wall and the weight plate are not drawn; the arms hang by the sides instead of steadying the plate."
+  },
+  "same_as": {"library_id": null, "mobility_id": "wall-sit-calf-raises"},
+  "confidence": "high",
+  "notes": "Gym clip with captions and a narrator inset; front, side and close-up views of the feet. About 2.5 to 3 s per raise, 3 sets of 15. Same body movement as wall-sit-calf-raises with a plate on the thighs, so it uses that motion."
+}

@@ -1,0 +1,38 @@
+{
+  "id": "low-unassisted-cossack-shifts",
+  "name": "Low Cossack Shifts",
+  "kind": "mobility",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+    "inner_thighs",
+    "hips",
+    "hamstrings",
+    "ankles",
+    "glutes"
+  ],
+  "unilateral": false,
+  "description": "Take a very wide stance with the palms together in front of the chest. Bend deeply over one leg while the other stays straight with its toes pointing up. Without coming up, slide the hips across to bend the other leg.",
+  "cues": [
+    "Stay as low as you can with control.",
+    "Keep the heel of the bent leg down.",
+    "Put a hand down if you need support."
+  ],
+  "mode": "flow",
+  "rep_s": 6.0,
+  "equipment": [],
+  "videos": [
+    "31bdbb8cfffc49c29c5289473b90b607"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "mobility",
+    "limits": ""
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": "unassisted-cossack-low-shifts"
+  },
+  "confidence": "medium",
+  "notes": "Filmed at an angle from the front. About 3 s per side, 6 s for both. Same movement as unassisted-cossack-low-shifts (7 s for both sides)."
+}

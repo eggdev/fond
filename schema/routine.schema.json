@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "routine.schema.json",
+  "title": "Routine",
+  "description": "The exercise timeline of one workout video. Intro and outro talk are left out. All times are whole seconds from the start of the source video.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["video_id", "title", "url", "duration_s", "workout_start_s", "workout_end_s", "style", "focus", "equipment", "segments"],
+  "properties": {
+    "video_id": { "type": "string" },
+    "title": { "type": "string" },
+    "url": { "type": "string" },
+    "duration_s": { "type": "integer", "minimum": 1 },
+    "workout_start_s": { "type": "integer", "minimum": 0, "description": "When the first movement instruction starts. Everything before it is intro." },
+    "workout_end_s": { "type": "integer", "minimum": 0, "description": "When the last movement ends. Everything after it is outro." },
+    "style": { "enum": ["pilates", "yoga", "cardio", "hiit", "strength", "stretch", "fusion"] },
+    "focus": { "type": "array", "items": { "$ref": "#/$defs/target" }, "minItems": 1, "uniqueItems": true },
+    "equipment": { "type": "array", "items": { "type": "string" }, "description": "Empty when only a mat and body weight are used." },
+    "notes": { "type": "string", "description": "Anything a reader must know about this routine, for example a repeated circuit structure or a gap in the captions." },
+    "segments": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/segment" } }
+  },
+  "$defs": {
+    "target": {
+      "enum": ["full_body", "core", "obliques", "lower_back", "upper_back", "chest", "shoulders", "arms", "wrists", "neck", "hips", "glutes", "quads", "hamstrings", "inner_thighs", "outer_thighs", "calves", "ankles", "spine"]
+    },
+    "segment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["n", "start_s", "end_s", "phase", "name", "kind", "mode", "position", "side", "reps", "targets", "description", "cues", "confidence"],
+      "properties": {
+        "n": { "type": "integer", "minimum": 1, "description": "1-based order in the routine." },
+        "start_s": { "type": "integer", "minimum": 0 },
+        "end_s": { "type": "integer", "minimum": 1 },
+        "phase": { "enum": ["warmup", "main", "cooldown"] },
+        "name": { "type": "string", "minLength": 3, "description": "The common name of the move in Title Case. Do not put the side, the rep count or the set number in the name." },
+        "exercise_id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "description": "Id of the move in data/exercises.json. Added by the library build step, not by extraction." },
+        "kind": { "enum": ["strength", "cardio", "yoga_pose", "stretch", "mobility", "balance", "breath", "rest"], "description": "What the move is for." },
+        "mode": { "enum": ["reps", "pulse", "hold", "flow"], "description": "How the move is done. reps: full repetitions. pulse: small fast repetitions at the end of the range. hold: stay still. flow: move through several linked poses." },
+        "position": { "enum": ["standing", "kneeling", "all_fours", "plank", "side_plank", "downward_dog", "seated", "supine", "prone", "side_lying", "other"], "description": "The body position the move is done from. supine is on the back, prone is on the front." },
+        "side": { "enum": ["both", "alternating", "left", "right", "side_a", "side_b"], "description": "both: the two sides work together or the move has no side. alternating: sides switch each repetition. left and right: one side only, when the narration names the side. side_a and side_b: one side only, when the narration does not name it. side_a is the side done first." },
+        "reps": { "type": ["integer", "null"], "minimum": 1, "description": "Repetition count, only when the narration counts or states it. Otherwise null." },
+        "variation": { "type": "string", "description": "How this segment differs from the plain move, for example 'with a twist' or 'leg lifted'." },
+        "sequence": { "type": "array", "items": { "type": "string" }, "minItems": 2, "description": "For mode flow only: the linked poses in order." },
+        "targets": { "type": "array", "items": { "$ref": "#/$defs/target" }, "minItems": 1, "uniqueItems": true },
+        "description": { "type": "string", "minLength": 10, "description": "How to do the move, in one to three plain sentences that a person who has not seen the video can follow." },
+        "cues": { "type": "array", "items": { "type": "string" }, "maxItems": 4, "description": "Short technique reminders. No motivation talk." },
+        "confidence": { "enum": ["high", "medium", "low"], "description": "How sure the extraction is about what the move is. low means the narration did not describe the move clearly." }
+      }
+    }
+  }
+}

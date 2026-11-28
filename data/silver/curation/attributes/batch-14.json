@@ -1,0 +1,2936 @@
+{
+ "weighted-glute-bridge": {
+  "kind": "strength",
+  "patterns": [
+   "bridge"
+  ],
+  "targets": {
+   "primary": [
+    "glutes",
+    "hamstrings"
+   ],
+   "secondary": [
+    "core"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "supine",
+  "end_position": "supine",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    10,
+    20
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "any_weight",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "glute-bridge",
+   "banded-glute-bridge",
+   "single-leg-glute-bridge"
+  ],
+  "related": [
+   "dumbbell-hip-thrust",
+   "single-leg-kettlebell-glute-bridge"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Lie on your back with the knees bent, feet flat on the floor and a weight such as a kettlebell or dumbbell resting on the hips. Hold the weight in place with both hands and push through the heels to lift the hips until the body is straight from knees to shoulders. Lower the hips back to the floor under control.",
+  "cues": [
+   "Push through the heels, not the toes.",
+   "Squeeze the glutes hard at the top.",
+   "Keep the ribs down so the lower back does not arch."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "weighted-hollow-hold": {
+  "kind": "strength",
+  "patterns": [
+   "core_brace"
+  ],
+  "targets": {
+   "primary": [
+    "core"
+   ],
+   "secondary": [
+    "hip_flexors",
+    "shoulders"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "supine",
+  "end_position": "supine",
+  "side_mode": "both",
+  "dose_modes": [
+   "hold"
+  ],
+  "default_mode": "hold",
+  "typical": {
+   "hold_s": [
+    20,
+    40
+   ]
+  },
+  "rep_s": null,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "any_weight",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "hollow-hold",
+   "dead-bug-hold"
+  ],
+  "related": [
+   "hollow-hold",
+   "dumbbell-hollow-hold-press",
+   "weighted-hollow-rock"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Lie on your back holding a light plate or dumbbell with both hands over the chest. Press the lower back into the floor, lift the shoulders and the straight legs a little off the floor and reach the weight back past the head. Hold this shallow banana shape still for the set time, then lower down.",
+  "cues": [
+   "Keep the lower back pressed into the floor the whole time.",
+   "Bring the arms or legs higher if the back starts to lift.",
+   "Breathe in short breaths without letting the belly push out."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "weighted-hollow-rock": {
+  "kind": "strength",
+  "patterns": [
+   "core_brace"
+  ],
+  "targets": {
+   "primary": [
+    "core"
+   ],
+   "secondary": [
+    "hip_flexors",
+    "shoulders"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "supine",
+  "end_position": "supine",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    10,
+    20
+   ]
+  },
+  "rep_s": 1.5,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "any_weight",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "hollow-rock",
+   "hollow-hold"
+  ],
+  "related": [
+   "hollow-rock"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Lie on your back in a hollow hold with a light plate or dumbbell held in both hands past the head. Keep the body locked in that shape and rock back and forth from the upper back to the hips. Each rock forward and back counts as one rep.",
+  "cues": [
+   "Keep the body rigid; the rock comes from the shape, not from bending.",
+   "Keep the arms by the ears with the weight.",
+   "Stop the set when the lower back starts to arch."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "weighted-plank": {
+  "kind": "strength",
+  "patterns": [
+   "core_brace"
+  ],
+  "targets": {
+   "primary": [
+    "core"
+   ],
+   "secondary": [
+    "shoulders",
+    "glutes"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets",
+   "conditioning"
+  ],
+  "position": "plank",
+  "end_position": "plank",
+  "side_mode": "both",
+  "dose_modes": [
+   "hold"
+  ],
+  "default_mode": "hold",
+  "typical": {
+   "hold_s": [
+    30,
+    60
+   ]
+  },
+  "rep_s": null,
+  "setup_s": 20,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "weight_vest",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "plate",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "sandbag",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "forearm-plank",
+   "plank"
+  ],
+  "related": [
+   "forearm-plank",
+   "plank"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Get into a plank on the forearms and toes wearing a weight vest, or with a weight plate placed flat across the upper back by a partner. Hold the body in a straight line from head to heels for the set time. Lower the knees to finish, and slide the plate off if you used one.",
+  "cues": [
+   "Keep the plate on the upper back, not on the lower back.",
+   "Squeeze the glutes and brace the belly.",
+   "Do not let the hips sag or pike up."
+  ],
+  "confidence": "high",
+  "notes": "Gym does not say forearm or straight-arm plank; written as a forearm plank. A weight vest is the usual way to do it alone, so it is the first option; a plate on the back needs a helper."
+ },
+ "weighted-russian-twist": {
+  "kind": "strength",
+  "patterns": [
+   "rotation"
+  ],
+  "targets": {
+   "primary": [
+    "obliques",
+    "core"
+   ],
+   "secondary": [
+    "hip_flexors"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets",
+   "warm_up",
+   "conditioning"
+  ],
+  "position": "seated",
+  "end_position": "seated",
+  "side_mode": "alternating",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    15
+   ]
+  },
+  "rep_s": 1.5,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "kettlebell",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "dumbbell",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "medicine_ball",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "any_weight",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "russian-twist"
+  ],
+  "related": [
+   "russian-twist",
+   "landmine-russian-twist"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Sit on the floor with the knees bent and lean the trunk back a little, holding a kettlebell or dumbbell in both hands in front of the chest. Turn the shoulders to bring the weight beside one hip, then turn to the other side. Keep the feet on the floor, or lift them for a harder version.",
+  "cues": [
+   "Turn from the ribs, not only from the arms.",
+   "Keep the chest up and the back long.",
+   "Move the weight under control from side to side."
+  ],
+  "confidence": "high",
+  "notes": "Merged from: Medicine Ball Russian Twist."
+ },
+ "weighted-side-forearm-plank": {
+  "kind": "strength",
+  "patterns": [
+   "core_brace"
+  ],
+  "targets": {
+   "primary": [
+    "obliques",
+    "core"
+   ],
+   "secondary": [
+    "shoulders",
+    "glutes"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "side_plank",
+  "end_position": "side_plank",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "hold"
+  ],
+  "default_mode": "hold",
+  "typical": {
+   "hold_s": [
+    20,
+    45
+   ]
+  },
+  "rep_s": null,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "dumbbell",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "plate",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "kettlebell",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "side-forearm-plank",
+   "side-plank"
+  ],
+  "related": [
+   "side-forearm-plank",
+   "weighted-side-plank"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Lie on one side propped on the forearm with the elbow under the shoulder and the feet stacked. Rest a dumbbell or plate on the top hip and hold it there with the top hand, then lift the hips until the body is straight. Hold for the set time, lower, and repeat on the other side.",
+  "cues": [
+   "Keep the elbow right under the shoulder.",
+   "Push the hips up and slightly forward.",
+   "Keep the head in line with the spine."
+  ],
+  "confidence": "high",
+  "notes": "Maybe the same exercise as weighted-side-plank (batch 33) if that one is also done on the forearm."
+ },
+ "weighted-sit-up": {
+  "kind": "strength",
+  "patterns": [
+   "core_flex"
+  ],
+  "targets": {
+   "primary": [
+    "core"
+   ],
+   "secondary": [
+    "hip_flexors",
+    "obliques"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets",
+   "conditioning",
+   "warm_up"
+  ],
+  "position": "supine",
+  "end_position": "supine",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    10,
+    20
+   ]
+  },
+  "rep_s": 2.5,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "plate",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "dumbbell",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "kettlebell",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "medicine_ball",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "any_weight",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "sit-up",
+   "crunch",
+   "abmat-sit-up"
+  ],
+  "related": [
+   "sit-up",
+   "weighted-ab-mat-sit-up",
+   "overhead-plate-sit-up",
+   "ghd-sit-up"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Lie on your back with the knees bent and the feet flat, holding a weight against the chest: a plate, a dumbbell, a kettlebell or a medicine ball. Curl the trunk up off the floor until you sit tall, then roll back down under control until the shoulders touch the floor.",
+  "cues": [
+   "Hold the weight tight to the chest.",
+   "Breathe out as you sit up.",
+   "Lower slowly instead of falling back."
+  ],
+  "confidence": "high",
+  "notes": "Merged from: Medicine Ball Sit Up, Plate Sit Up, Weighted Dumbbell Sit Up."
+ },
+ "weighted-v-up": {
+  "kind": "strength",
+  "patterns": [
+   "core_flex"
+  ],
+  "targets": {
+   "primary": [
+    "core",
+    "hip_flexors"
+   ],
+   "secondary": [
+    "quads"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets",
+   "conditioning"
+  ],
+  "position": "supine",
+  "end_position": "supine",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    15
+   ]
+  },
+  "rep_s": 2.5,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "dumbbell",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "medicine_ball",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "plate",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "v-up",
+   "single-leg-v-up"
+  ],
+  "related": [
+   "v-up",
+   "medicine-ball-single-leg-v-up",
+   "dumbbell-toe-tap"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Lie on your back with the legs long and a light dumbbell or ball held in both hands past the head. Lift the straight arms and the straight legs at the same time so the weight meets the shins over the hips, balancing on the seat. Lower both back down under control.",
+  "cues": [
+   "Keep the arms and legs as straight as you can.",
+   "Lift the chest, do not only nod the head.",
+   "Lower slowly to keep tension in the belly."
+  ],
+  "confidence": "high",
+  "notes": "Merged from: Toe to Dumbbell V Up."
+ },
+ "weighted-vest-box-step-up": {
+  "kind": "strength",
+  "patterns": [
+   "lunge"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "hamstrings",
+    "calves"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets",
+   "conditioning"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "either",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    12
+   ]
+  },
+  "rep_s": 2.5,
+  "setup_s": 30,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "weight_vest",
+     "count": 1
+    },
+    {
+     "item": "box",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "box-step-up",
+   "dumbbell-box-step-up",
+   "goblet-box-step-up"
+  ],
+  "related": [
+   "box-step-up"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Wear a weighted vest and stand facing a box. Place one whole foot on the box and push through that heel to stand up on top, then step back down one foot at a time. Alternate legs or finish all reps on one leg first.",
+  "cues": [
+   "Push through the heel of the foot on the box.",
+   "Stand fully tall on top before stepping down.",
+   "Keep the knee in line with the toes."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "weighted-wall-sit-calf-raises": {
+  "kind": "strength",
+  "patterns": [
+   "isolation_lower"
+  ],
+  "targets": {
+   "primary": [
+    "calves"
+   ],
+   "secondary": [
+    "quads",
+    "ankles"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    10,
+    20
+   ]
+  },
+  "rep_s": 2.8,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "wall",
+     "count": 1
+    },
+    {
+     "item": "plate",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "wall",
+     "count": 1
+    },
+    {
+     "item": "dumbbell",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "wall",
+     "count": 1
+    },
+    {
+     "item": "kettlebell",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "calf-raise",
+   "wall-sit-calf-raises"
+  ],
+  "related": [
+   "weighted-wall-sit"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Sit against a wall with the thighs about level and a weight plate resting across the lap. Keep the sit and rise onto the balls of both feet as high as you can, then let the heels come back down slowly.",
+  "cues": [
+   "Keep the knee bend the same through the whole set.",
+   "Hold the top for a moment.",
+   "Lower the heels slowly; do not drop them."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "assault-runner": {
+  "kind": "cardio",
+  "patterns": [
+   "locomotion",
+   "machine_cardio"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "hamstrings",
+    "calves"
+   ],
+   "secondary": [
+    "glutes",
+    "core"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "conditioning"
+  ],
+  "position": "on_machine",
+  "end_position": "on_machine",
+  "side_mode": "both",
+  "dose_modes": [
+   "distance",
+   "calories",
+   "work_time"
+  ],
+  "default_mode": "distance",
+  "typical": {
+   "distance_m": [
+    200,
+    800
+   ],
+   "calories": [
+    10,
+    20
+   ],
+   "work_s": [
+    60,
+    300
+   ]
+  },
+  "rep_s": null,
+  "setup_s": 10,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "treadmill",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "run",
+   "bike-erg",
+   "row"
+  ],
+  "related": [
+   "run"
+  ],
+  "intensity": 2,
+  "impact": "low",
+  "skill": 1,
+  "description": "Step onto a curved, motor-free treadmill and hold the rails until the belt starts to move. Run on the front of the curve; your own stride drives the belt, and moving further forward makes it go faster. Step back toward the low part of the curve to slow down.",
+  "cues": [
+   "Stay on the front of the curve to keep the belt moving.",
+   "Land under the hips with short, quick steps.",
+   "Hold the rails only to start and stop."
+  ],
+  "confidence": "medium",
+  "notes": "A curved manual treadmill; mapped to the equipment word treadmill. Gym also swapped it for bike erg or ski erg."
+ },
+ "bike": {
+  "kind": "cardio",
+  "patterns": [
+   "machine_cardio"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "hamstrings",
+    "calves"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "conditioning"
+  ],
+  "position": "on_machine",
+  "end_position": "on_machine",
+  "side_mode": "both",
+  "dose_modes": [
+   "calories",
+   "work_time",
+   "distance"
+  ],
+  "default_mode": "calories",
+  "typical": {
+   "calories": [
+    10,
+    25
+   ],
+   "work_s": [
+    60,
+    600
+   ],
+   "distance_m": [
+    1000,
+    4000
+   ]
+  },
+  "rep_s": null,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "bike_erg",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "air_bike",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "run",
+   "row",
+   "ski-erg"
+  ],
+  "related": [
+   "bike-erg",
+   "air-bike"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Sit on any stationary bike with the seat set so the knee stays a little bent at the bottom of the stroke. Pedal at the pace the workout asks for, from an easy spin to a hard sprint.",
+  "cues": [
+   "Set the seat height before you start.",
+   "Keep the upper body quiet and push through the whole pedal stroke.",
+   "Match the pace to the goal: easy means you can still talk."
+  ],
+  "confidence": "high",
+  "notes": "The gym did not say which bike. The usual way is a bike erg; any fan bike also works."
+ },
+ "bike-erg": {
+  "kind": "cardio",
+  "patterns": [
+   "machine_cardio"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "hamstrings",
+    "calves"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "conditioning"
+  ],
+  "position": "on_machine",
+  "end_position": "on_machine",
+  "side_mode": "both",
+  "dose_modes": [
+   "calories",
+   "distance",
+   "work_time"
+  ],
+  "default_mode": "calories",
+  "typical": {
+   "calories": [
+    10,
+    25
+   ],
+   "distance_m": [
+    1000,
+    4000
+   ],
+   "work_s": [
+    60,
+    600
+   ]
+  },
+  "rep_s": null,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "bike_erg",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "run",
+   "row",
+   "ski-erg"
+  ],
+  "related": [
+   "bike",
+   "air-bike"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Sit on a stationary bike with the saddle set so the knee stays a little bent at the bottom of the stroke. Pedal at the cadence and resistance the workout asks for, from an easy spin to a hard climb or sprint. Turn the resistance control up for climbs and down to recover. Some parts are ridden standing, out of the saddle.",
+  "cues": [
+   "Set the saddle height and secure your feet on the pedals before you start.",
+   "Push down and pull through the bottom of each pedal stroke.",
+   "Keep the hips steady on the saddle unless the workout says to stand."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "cable-chest-fly": {
+  "kind": "strength",
+  "patterns": [
+   "isolation_upper"
+  ],
+  "targets": {
+   "primary": [
+    "chest"
+   ],
+   "secondary": [
+    "shoulders"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    10,
+    15
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 30,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "cable_machine",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "banded-cable-chest-fly",
+   "standing-dumbbell-chest-fly",
+   "dumbbell-fly"
+  ],
+  "related": [
+   "banded-cable-chest-fly",
+   "dumbbell-fly"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Stand between two cable pulleys set at about shoulder height, a handle in each hand and one foot a little in front. With a slight bend in the elbows, bring the hands together in front of the chest in a wide arc. Open the arms back out slowly until you feel a stretch across the chest.",
+  "cues": [
+   "Keep the same small bend in the elbows.",
+   "Squeeze the chest as the hands meet.",
+   "Return slowly; do not let the cables pull the arms back."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "cable-oblique-crunch": {
+  "kind": "strength",
+  "patterns": [
+   "rotation"
+  ],
+  "targets": {
+   "primary": [
+    "obliques"
+   ],
+   "secondary": [
+    "core"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    10,
+    15
+   ]
+  },
+  "rep_s": 2.5,
+  "setup_s": 30,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "cable_machine",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "band",
+     "count": 1
+    },
+    {
+     "item": "anchor",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "banded-oblique-crunch",
+   "dumbbell-oblique-side-bend"
+  ],
+  "related": [
+   "banded-oblique-crunch"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Stand side-on to a high cable pulley and hold the handle with the near hand beside the head. Bend the trunk down and sideways away from the cable, closing the ribs toward the far hip. Return slowly to standing tall, finish the set, then change sides.",
+  "cues": [
+   "Bend to the side; do not turn or lean forward.",
+   "Keep the hips still.",
+   "Breathe out as you crunch down."
+  ],
+  "confidence": "medium",
+  "notes": "The name is not specific; written as a standing side crunch at a high pulley. It may be meant as a kneeling cable crunch with a twist."
+ },
+ "cable-tricep-pushdown": {
+  "kind": "strength",
+  "patterns": [
+   "isolation_upper"
+  ],
+  "targets": {
+   "primary": [
+    "triceps"
+   ],
+   "secondary": [
+    "forearms"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    10,
+    15
+   ]
+  },
+  "rep_s": 2.5,
+  "setup_s": 30,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "cable_machine",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "band",
+     "count": 1
+    },
+    {
+     "item": "anchor",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "banded-tricep-pushdown",
+   "dumbbell-tricep-kickback",
+   "dumbbell-overhead-tricep-extension"
+  ],
+  "related": [
+   "banded-tricep-pushdown"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Stand facing a high cable pulley with a rope or bar attachment, elbows bent and tucked at your sides. Push the handle down until the arms are straight, then let it rise slowly back to about chest height.",
+  "cues": [
+   "Keep the elbows pinned to the sides.",
+   "Straighten the arms fully at the bottom.",
+   "Only the forearms move."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "air-bike": {
+  "kind": "cardio",
+  "patterns": [
+   "machine_cardio"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "hamstrings",
+    "shoulders",
+    "chest",
+    "upper_back"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "conditioning"
+  ],
+  "position": "on_machine",
+  "end_position": "on_machine",
+  "side_mode": "both",
+  "dose_modes": [
+   "calories",
+   "work_time",
+   "distance"
+  ],
+  "default_mode": "calories",
+  "typical": {
+   "calories": [
+    10,
+    20
+   ],
+   "work_s": [
+    60,
+    300
+   ],
+   "distance_m": [
+    1000,
+    3000
+   ]
+  },
+  "rep_s": null,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "air_bike",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "run",
+   "bike-erg",
+   "row"
+  ],
+  "related": [
+   "bike"
+  ],
+  "intensity": 3,
+  "impact": "none",
+  "skill": 1,
+  "description": "Sit on a fan bike with the hands on the moving handles. Push and pull with the arms while you pedal with the legs, and keep going for the set calories, distance or time.",
+  "cues": [
+   "Let the legs do most of the work.",
+   "Use the arms to add power in sprints.",
+   "Start a long piece at a pace you can hold."
+  ],
+  "confidence": "high",
+  "notes": "Echo and Assault bikes are both fan bikes. The gym also uses it often as an easy warm-up spin; intensity 3 is for its usual hard efforts."
+ },
+ "reverse-hyper": {
+  "kind": "strength",
+  "patterns": [
+   "core_extend",
+   "hinge"
+  ],
+  "targets": {
+   "primary": [
+    "glutes",
+    "hamstrings",
+    "lower_back"
+   ],
+   "secondary": []
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "on_machine",
+  "end_position": "on_machine",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    10,
+    15
+   ]
+  },
+  "rep_s": 2.5,
+  "setup_s": 20,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "reverse_hyper",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "superman-gym",
+   "banded-reverse-hyper",
+   "superman"
+  ],
+  "related": [
+   "banded-reverse-hyper"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Lie face down on a reverse hyper machine with the hips at the edge of the pad, the legs hanging down and the feet in the strap. Hold the handles and swing the straight legs up behind you until they are level with the body. Let them lower back down under control.",
+  "cues": [
+   "Lift with the glutes, not by flinging the legs.",
+   "Hold the handles firmly so the upper body stays still.",
+   "Control the swing on the way down."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "row": {
+  "kind": "cardio",
+  "patterns": [
+   "machine_cardio"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "glutes",
+    "upper_back"
+   ],
+   "secondary": [
+    "hamstrings",
+    "lats",
+    "biceps",
+    "core"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "conditioning"
+  ],
+  "position": "on_machine",
+  "end_position": "on_machine",
+  "side_mode": "both",
+  "dose_modes": [
+   "calories",
+   "distance",
+   "work_time"
+  ],
+  "default_mode": "calories",
+  "typical": {
+   "calories": [
+    10,
+    25
+   ],
+   "distance_m": [
+    250,
+    2000
+   ],
+   "work_s": [
+    60,
+    600
+   ]
+  },
+  "rep_s": null,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "rower",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "run",
+   "bike-erg",
+   "ski-erg"
+  ],
+  "related": [],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Sit on a rowing machine with the feet strapped in and the handle in both hands. Push with the legs, then swing the trunk back and pull the handle to the bottom of the ribs. Reverse the order to return: arms out, lean forward, then bend the knees.",
+  "cues": [
+   "Legs, then back, then arms on the drive.",
+   "Arms, then back, then legs on the way forward.",
+   "Keep the handle moving in a straight line."
+  ],
+  "confidence": "high",
+  "notes": "A few gym parts give this item barbell loads (115/135 lb); those likely meant a barbell row, not the rower. Skill 2 for the stroke order."
+ },
+ "ski-erg": {
+  "kind": "cardio",
+  "patterns": [
+   "machine_cardio"
+  ],
+  "targets": {
+   "primary": [
+    "lats",
+    "triceps",
+    "core"
+   ],
+   "secondary": [
+    "shoulders",
+    "glutes",
+    "hamstrings"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "conditioning"
+  ],
+  "position": "on_machine",
+  "end_position": "on_machine",
+  "side_mode": "both",
+  "dose_modes": [
+   "calories",
+   "distance",
+   "work_time"
+  ],
+  "default_mode": "calories",
+  "typical": {
+   "calories": [
+    10,
+    20
+   ],
+   "distance_m": [
+    250,
+    1000
+   ],
+   "work_s": [
+    60,
+    300
+   ]
+  },
+  "rep_s": null,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "ski_erg",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "run",
+   "row",
+   "bike-erg"
+  ],
+  "related": [],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Stand facing a ski erg with a handle in each hand above the head. Pull both handles down past the hips while you hinge at the hips and bend the knees a little. Stand back up and let the arms rise for the next pull.",
+  "cues": [
+   "Start the pull with the lats, arms nearly straight.",
+   "Hinge at the hips; do not crunch the back.",
+   "Finish with the hands past the hips."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "back-extension": {
+  "kind": "strength",
+  "patterns": [
+   "core_extend",
+   "hinge"
+  ],
+  "targets": {
+   "primary": [
+    "lower_back",
+    "glutes",
+    "hamstrings"
+   ],
+   "secondary": []
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "on_machine",
+  "end_position": "on_machine",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    10,
+    15
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 20,
+  "load": "bodyweight",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "ghd",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "superman-gym",
+   "superman"
+  ],
+  "related": [
+   "weighted-back-extension",
+   "ghd-hip-extension"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Set yourself on a GHD or back extension bench with the hips on the pad and the feet hooked under the rollers. Lower the trunk toward the floor, rounding the back a little, then lift it back up until the body is straight.",
+  "cues": [
+   "Move slowly on the way down.",
+   "Stop at a straight line; do not arch past it.",
+   "Cross the arms on the chest or hold them by the head."
+  ],
+  "confidence": "high",
+  "notes": "A 45-degree back extension bench is not in the vocabulary; mapped to ghd. Close to ghd-hip-extension; the difference is a rounded spine against a flat back."
+ },
+ "ghd-hamstring-extension": {
+  "kind": "strength",
+  "patterns": [
+   "isolation_lower",
+   "hinge"
+  ],
+  "targets": {
+   "primary": [
+    "hamstrings",
+    "glutes"
+   ],
+   "secondary": [
+    "lower_back"
+   ]
+  },
+  "fits": [
+   "strength_sets"
+  ],
+  "position": "on_machine",
+  "end_position": "on_machine",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    5,
+    10
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 20,
+  "load": "bodyweight",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "ghd",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "kneeling-hamstring-curl",
+   "nordic-hamstring-curl",
+   "hamstring-curl-slider"
+  ],
+  "related": [
+   "glute-ham-raise"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Set yourself on a GHD with the thighs on the pad and the feet locked under the rollers. From a body bent forward at the hip, lift the trunk to straight, then press the feet into the plate and bend the knees to pull the body upright. Lower back down slowly.",
+  "cues": [
+   "Push the feet into the foot plate to use the hamstrings.",
+   "Keep the body straight from knees to head.",
+   "Lower slowly."
+  ],
+  "confidence": "low",
+  "notes": "Unclear: it may be the same as glute-ham-raise (the gym swaps both for nordic-hamstring-curl) or a hip extension done with the hamstrings. Written as a hip extension that ends in a knee curl."
+ },
+ "ghd-hip-extension": {
+  "kind": "strength",
+  "patterns": [
+   "hinge",
+   "core_extend"
+  ],
+  "targets": {
+   "primary": [
+    "glutes",
+    "hamstrings"
+   ],
+   "secondary": [
+    "lower_back"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "on_machine",
+  "end_position": "on_machine",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    10,
+    15
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 20,
+  "load": "bodyweight",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "ghd",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "superman-gym",
+   "weighted-glute-bridge"
+  ],
+  "related": [
+   "front-loaded-hip-extension"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Set yourself face down on a GHD with the hip bones just past the front of the pad and the feet locked in. Keep the back flat and bend at the hips to lower the trunk toward the floor. Squeeze the glutes and hamstrings to lift the trunk back up level with the legs.",
+  "cues": [
+   "Keep the back flat; move only at the hips.",
+   "Lift with the glutes, not the lower back.",
+   "Stop when the body is straight."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "ghd-sit-up": {
+  "kind": "strength",
+  "patterns": [
+   "core_flex"
+  ],
+  "targets": {
+   "primary": [
+    "core",
+    "hip_flexors"
+   ],
+   "secondary": [
+    "quads"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets",
+   "conditioning"
+  ],
+  "position": "on_machine",
+  "end_position": "on_machine",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    10,
+    20
+   ]
+  },
+  "rep_s": 2,
+  "setup_s": 20,
+  "load": "bodyweight",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "ghd",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "sit-up",
+   "abmat-sit-up",
+   "v-up"
+  ],
+  "related": [
+   "weighted-ghd-sit-up"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Sit on a GHD with the seat on the pad and the feet locked under the rollers, knees a little bent. Lean back until the trunk is level or lower, reaching the arms overhead. Kick the legs straight and sit up quickly to touch the foot plate.",
+  "cues": [
+   "Build up the number of reps slowly; this move gets very sore.",
+   "Straighten the knees to drive the sit up.",
+   "Keep the chin tucked as you lean back."
+  ],
+  "confidence": "high",
+  "notes": "High volume of GHD sit-ups can cause severe soreness in new users."
+ },
+ "glute-ham-raise": {
+  "kind": "strength",
+  "patterns": [
+   "isolation_lower"
+  ],
+  "targets": {
+   "primary": [
+    "hamstrings",
+    "glutes"
+   ],
+   "secondary": [
+    "calves",
+    "lower_back"
+   ]
+  },
+  "fits": [
+   "strength_sets"
+  ],
+  "position": "on_machine",
+  "end_position": "on_machine",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    5,
+    10
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 20,
+  "load": "bodyweight",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "ghd",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "banded-hamstring-curl",
+   "nordic-hamstring-curl",
+   "hamstring-curl-slider"
+  ],
+  "related": [
+   "ghd-hamstring-extension"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Set yourself on a GHD with the knees just behind the pad and the feet locked into the foot plate. Keep the body straight from knees to head and lower it toward the floor by straightening the knees. Press the toes into the plate and curl the body back up to upright.",
+  "cues": [
+   "Keep the hips straight; do not bend at the waist.",
+   "Pull with the hamstrings to come back up.",
+   "Use the hands lightly on the pad at first if needed."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "burpee-over-erg": {
+  "kind": "cardio",
+  "patterns": [
+   "jump",
+   "push_horizontal"
+  ],
+  "targets": {
+   "primary": [
+    "chest",
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "triceps",
+    "shoulders",
+    "core",
+    "calves"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "conditioning"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    5,
+    15
+   ]
+  },
+  "rep_s": 3.5,
+  "setup_s": 10,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "burpee-over-line",
+   "burpee-over-dumbbell",
+   "burpee"
+  ],
+  "related": [
+   "burpee"
+  ],
+  "intensity": 3,
+  "impact": "high",
+  "skill": 1,
+  "description": "Stand beside a rowing machine. Drop the chest to the floor in a burpee, push back up and jump with both feet over the rail of the rower. Land on the other side and do the next burpee facing the rower again.",
+  "cues": [
+   "Land softly with bent knees.",
+   "Jump with both feet at once.",
+   "Keep a steady pace you can hold."
+  ],
+  "confidence": "high",
+  "notes": "The rower is only an obstacle to clear; any low object will do, so no equipment is listed."
+ },
+ "kneeling-cable-anchored-rotation": {
+  "kind": "strength",
+  "patterns": [
+   "rotation"
+  ],
+  "targets": {
+   "primary": [
+    "obliques",
+    "core"
+   ],
+   "secondary": [
+    "shoulders",
+    "hips"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "kneeling",
+  "end_position": "kneeling",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    12
+   ]
+  },
+  "rep_s": 2.6,
+  "setup_s": 30,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "cable_machine",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "band",
+     "count": 1
+    },
+    {
+     "item": "anchor",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "half-kneeling-anti-rotation-press",
+   "weighted-russian-twist"
+  ],
+  "related": [],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Kneel tall on one knee beside a cable stack, with the leg nearest the cable stretched out to the side and that foot pressed flat. Hold the handle in both hands with the arms long, then turn the chest and arms away from the cable across the body. Return slowly toward the cable.",
+  "cues": [
+   "Turn from the trunk and keep the hips square.",
+   "Keep the handle at chest height with long arms.",
+   "Take two counts to come back."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "side-lying-hip-flexor-cable-knee-drives": {
+  "kind": "strength",
+  "patterns": [
+   "isolation_lower"
+  ],
+  "targets": {
+   "primary": [
+    "hip_flexors"
+   ],
+   "secondary": [
+    "core",
+    "hips"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "side_lying",
+  "end_position": "side_lying",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    10,
+    15
+   ]
+  },
+  "rep_s": 2,
+  "setup_s": 30,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "cable_machine",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "band",
+     "count": 1
+    },
+    {
+     "item": "anchor",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "lying-banded-single-leg-knee-drive",
+   "standing-knee-drive-extension"
+  ],
+  "related": [
+   "lying-banded-single-leg-knee-drive"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Lie on your side with the head resting on the bottom arm, facing away from a low cable pulley or a band anchored near the floor, with its strap around the top ankle. Pull the top knee forward toward the chest, bending it as it comes in. Let the pull take the leg back out long, slowly and under control.",
+  "cues": [
+   "Keep the hips stacked and the trunk still.",
+   "Let the leg go back slowly; do not let the cable snap it out.",
+   "Do not rock the upper body to help."
+  ],
+  "confidence": "high",
+  "notes": "The cable or band is anchored low, at about ankle height, behind the feet, so it pulls the leg back into a long line."
+ },
+ "standing-cable-pallof-press": {
+  "kind": "strength",
+  "patterns": [
+   "core_brace"
+  ],
+  "targets": {
+   "primary": [
+    "core",
+    "obliques"
+   ],
+   "secondary": [
+    "shoulders"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    12
+   ]
+  },
+  "rep_s": 2.3,
+  "setup_s": 30,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "cable_machine",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "band",
+     "count": 1
+    },
+    {
+     "item": "anchor",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "standing-banded-pallof-press",
+   "half-kneeling-anti-rotation-press"
+  ],
+  "related": [
+   "half-kneeling-anti-rotation-press"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Stand side-on to a cable set at chest height, feet wide and knees soft, holding the handle against the chest with both hands. Push the handle straight out in front until the arms are long, without letting the cable turn your body, then draw it back to the chest.",
+  "cues": [
+   "Face straight ahead with chest and hips.",
+   "Brace the belly and squeeze the glutes.",
+   "Press out and come back slowly."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "banded-ab-crunch": {
+  "kind": "strength",
+  "patterns": [
+   "core_flex"
+  ],
+  "targets": {
+   "primary": [
+    "core"
+   ],
+   "secondary": [
+    "obliques"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "kneeling",
+  "end_position": "kneeling",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    10,
+    20
+   ]
+  },
+  "rep_s": 2.5,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "band",
+     "count": 1
+    },
+    {
+     "item": "anchor",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "crunch",
+   "sit-up"
+  ],
+  "related": [
+   "crunch"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Tie a band to a high anchor and kneel facing it, holding the band beside the head with both hands. Curl the trunk down, bringing the elbows toward the thighs against the band. Uncurl slowly back to tall kneeling.",
+  "cues": [
+   "Curl the spine; do not just sit the hips back.",
+   "Keep the hands fixed by the head.",
+   "Breathe out as you crunch."
+  ],
+  "confidence": "medium",
+  "notes": "The gym gives only the name; written as a kneeling band crunch from a high anchor. It may be a lying crunch with a band anchored behind."
+ },
+ "banded-adduction": {
+  "kind": "strength",
+  "patterns": [
+   "isolation_lower"
+  ],
+  "targets": {
+   "primary": [
+    "inner_thighs"
+   ],
+   "secondary": [
+    "core"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    10,
+    15
+   ]
+  },
+  "rep_s": 2,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "band",
+     "count": 1
+    },
+    {
+     "item": "anchor",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "side-lying-inner-thigh-lift",
+   "copenhagen-plank"
+  ],
+  "related": [
+   "side-lying-inner-thigh-lift"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Tie a band to a low anchor and loop it around one ankle, standing side-on with that leg nearest the anchor. Pull the banded leg in across the front of the standing leg, then let it go back out slowly. Finish the set and change sides.",
+  "cues": [
+   "Stand tall and hold something for balance if needed.",
+   "Move the leg, not the trunk.",
+   "Control the leg as it goes back out."
+  ],
+  "confidence": "medium",
+  "notes": ""
+ },
+ "banded-adduction-from-squat": {
+  "kind": "strength",
+  "patterns": [
+   "isolation_lower",
+   "squat"
+  ],
+  "targets": {
+   "primary": [
+    "inner_thighs"
+   ],
+   "secondary": [
+    "quads",
+    "glutes"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    10,
+    15
+   ]
+  },
+  "rep_s": 2,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "band",
+     "count": 1
+    },
+    {
+     "item": "anchor",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "plie-squat",
+   "banded-adduction"
+  ],
+  "related": [
+   "banded-adduction"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Tie a band to a low anchor at the side and loop it around the near knee, then sit into a wide half squat. Hold the squat and squeeze the banded knee in toward the midline against the band, then let it open back out slowly.",
+  "cues": [
+   "Keep the chest up and the squat depth the same.",
+   "Move only the knee in and out.",
+   "Keep both feet flat."
+  ],
+  "confidence": "low",
+  "notes": "Only the name is known; the band set-up is a guess. The gym gives it per side, so one leg works at a time."
+ },
+ "banded-air-squat": {
+  "kind": "strength",
+  "patterns": [
+   "squat"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "outer_thighs",
+    "core"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    10,
+    20
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "mini_band",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "band",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "squat"
+  ],
+  "related": [
+   "squat"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Stand with a small loop band just above the knees and the feet about shoulder width apart. Sit the hips back and down into a squat while pushing the knees out against the band, then stand back up.",
+  "cues": [
+   "Push the knees out over the toes the whole time.",
+   "Keep the heels on the floor.",
+   "Stand all the way up and squeeze the glutes."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "banded-bent-over-row": {
+  "kind": "strength",
+  "patterns": [
+   "pull_horizontal"
+  ],
+  "targets": {
+   "primary": [
+    "lats",
+    "upper_back"
+   ],
+   "secondary": [
+    "biceps",
+    "lower_back"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    10,
+    15
+   ]
+  },
+  "rep_s": 2.5,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "band",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "dumbbell-bent-over-row",
+   "banded-seated-single-arm-row"
+  ],
+  "related": [
+   "dumbbell-bent-over-row"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Stand on the middle of a band with the feet hip width apart and hold one end in each hand. Hinge forward at the hips with a flat back until the trunk is well forward. Pull both hands up to the lower ribs, squeezing the shoulder blades together, then lower slowly.",
+  "cues": [
+   "Keep the back flat and the neck long.",
+   "Pull the elbows back close to the body.",
+   "Pause with the shoulder blades squeezed."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "banded-bird-dog": {
+  "kind": "strength",
+  "patterns": [
+   "core_brace"
+  ],
+  "targets": {
+   "primary": [
+    "core",
+    "glutes"
+   ],
+   "secondary": [
+    "lower_back",
+    "shoulders"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit"
+  ],
+  "position": "all_fours",
+  "end_position": "all_fours",
+  "side_mode": "alternating",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    6,
+    10
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "mini_band",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "band",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "bird-dog"
+  ],
+  "related": [],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Kneel on all fours with a small loop band around the feet or from one hand to the opposite foot. Reach one arm forward and push the opposite leg back against the band until both are level with the body. Bring them back in and switch sides.",
+  "cues": [
+   "Keep the hips level; do not turn them open.",
+   "Push the heel back, not up.",
+   "Keep the back flat like a table."
+  ],
+  "confidence": "medium",
+  "notes": "The band position is not stated; written with a loop band at the feet."
+ },
+ "banded-cable-chest-fly": {
+  "kind": "strength",
+  "patterns": [
+   "isolation_upper"
+  ],
+  "targets": {
+   "primary": [
+    "chest"
+   ],
+   "secondary": [
+    "shoulders"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    12,
+    20
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "band",
+     "count": 1
+    },
+    {
+     "item": "anchor",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "standing-dumbbell-chest-fly",
+   "dumbbell-fly"
+  ],
+  "related": [],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Tie a band around a post behind you at chest height and hold one end in each hand, arms out wide. Step forward until the band is tight, then bring the hands together in front of the chest in a wide arc with soft elbows. Let the arms open back out slowly.",
+  "cues": [
+   "Keep a small bend in the elbows.",
+   "Squeeze the chest as the hands meet.",
+   "Stand tall; do not lean into the band."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "banded-curl": {
+  "kind": "strength",
+  "patterns": [
+   "isolation_upper"
+  ],
+  "targets": {
+   "primary": [
+    "biceps"
+   ],
+   "secondary": [
+    "forearms"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    12,
+    20
+   ]
+  },
+  "rep_s": 2.5,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "band",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "dumbbell-curl",
+   "banded-hammer-curl"
+  ],
+  "related": [
+   "banded-hammer-curl",
+   "dumbbell-curl"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Stand on the middle of a band with the feet hip width apart, holding one end in each hand with the palms facing forward. Bend the elbows to curl the hands up to the shoulders, then lower them slowly until the arms are straight.",
+  "cues": [
+   "Keep the elbows at your sides.",
+   "Do not swing the body.",
+   "Lower slowly against the band."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "banded-dead-bug": {
+  "kind": "strength",
+  "patterns": [
+   "core_brace"
+  ],
+  "targets": {
+   "primary": [
+    "core"
+   ],
+   "secondary": [
+    "hip_flexors",
+    "shoulders"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit"
+  ],
+  "position": "supine",
+  "end_position": "supine",
+  "side_mode": "alternating",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    6,
+    10
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "band",
+     "count": 1
+    },
+    {
+     "item": "anchor",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "mini_band",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "dead-bug",
+   "dead-bug-hold"
+  ],
+  "related": [
+   "dead-bug",
+   "weighted-dead-bug"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Lie on your back with a band tied to an anchor behind the head, holding it with straight arms above the chest, and the knees bent over the hips. Keep the band tight and the lower back pressed down while you straighten one leg toward the floor. Bring it back and switch legs.",
+  "cues": [
+   "Keep the lower back flat on the floor.",
+   "Keep the arms straight and pulling on the band.",
+   "Move the leg slowly and breathe out as it goes."
+  ],
+  "confidence": "medium",
+  "notes": "The band position is not stated; written with a band anchored behind the head. A loop band around the feet is the second option."
+ },
+ "banded-external-rotation": {
+  "kind": "strength",
+  "patterns": [
+   "isolation_upper"
+  ],
+  "targets": {
+   "primary": [
+    "shoulders"
+   ],
+   "secondary": [
+    "upper_back"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    10,
+    15
+   ]
+  },
+  "rep_s": 2.5,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "band",
+     "count": 1
+    },
+    {
+     "item": "anchor",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "dumbbell-external-rotation",
+   "shoulder-external-rotation"
+  ],
+  "related": [
+   "dumbbell-external-rotation"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Tie a band at elbow height and stand side-on to it, holding the band in the far hand with the elbow bent to 90 degrees and tucked at the side. Turn the forearm out away from the body, keeping the elbow in place, then let it come back slowly. Finish the set and change sides.",
+  "cues": [
+   "Keep the elbow pinned to the side.",
+   "Move slowly; this is a small muscle.",
+   "Keep the wrist straight."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "banded-face-pull": {
+  "kind": "strength",
+  "patterns": [
+   "pull_horizontal"
+  ],
+  "targets": {
+   "primary": [
+    "upper_back",
+    "shoulders"
+   ],
+   "secondary": [
+    "traps",
+    "biceps"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    12,
+    20
+   ]
+  },
+  "rep_s": 2.5,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "band",
+     "count": 1
+    },
+    {
+     "item": "anchor",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "dumbbell-rear-delt-fly",
+   "banded-pull-apart",
+   "reverse-fly-pulse"
+  ],
+  "related": [
+   "banded-face-pull-from-squat",
+   "banded-face-pull-external-rotation"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Tie a band at about head height and hold one side in each hand, arms straight, standing back until it is tight. Pull the hands toward the face with the elbows high and wide, ending with the hands beside the ears. Straighten the arms slowly.",
+  "cues": [
+   "Keep the elbows at shoulder height or higher.",
+   "Squeeze the shoulder blades together at the end.",
+   "Do not lean back to pull."
+  ],
+  "confidence": "high",
+  "notes": "Merged from: Banded Face Pull From Rig."
+ },
+ "banded-face-pull-external-rotation": {
+  "kind": "strength",
+  "patterns": [
+   "pull_horizontal",
+   "isolation_upper"
+  ],
+  "targets": {
+   "primary": [
+    "upper_back",
+    "shoulders"
+   ],
+   "secondary": [
+    "traps"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    10,
+    15
+   ]
+  },
+  "rep_s": 3.5,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "band",
+     "count": 1
+    },
+    {
+     "item": "anchor",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "prone-y-t-w",
+   "banded-face-pull",
+   "banded-external-rotation"
+  ],
+  "related": [
+   "banded-external-rotation"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Tie a band at about head height and hold one side in each hand with straight arms. Pull the hands toward the face with the elbows high, then turn the forearms up so the hands finish above the elbows, like a goalpost. Reverse the motion slowly back to straight arms.",
+  "cues": [
+   "Pull first, then rotate.",
+   "Keep the elbows high as the hands turn up.",
+   "Return under control."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "band-pulled-face-pull-apart": {
+  "kind": "strength",
+  "patterns": [
+   "pull_horizontal"
+  ],
+  "targets": {
+   "primary": [
+    "upper_back",
+    "shoulders"
+   ],
+   "secondary": [
+    "traps"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    12,
+    20
+   ]
+  },
+  "rep_s": 2.5,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "band",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "standing-hand-pull-aparts",
+   "banded-pull-apart"
+  ],
+  "related": [
+   "banded-pull-apart",
+   "banded-face-pull"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Stand holding a band in both hands in front of the face, arms nearly straight and hands about shoulder width apart. Pull the hands apart and back toward the face, bending the elbows out wide, until the band touches near the nose. Return slowly to the start.",
+  "cues": [
+   "Keep the elbows high and wide.",
+   "Squeeze the shoulder blades together.",
+   "Do not shrug the shoulders up."
+  ],
+  "confidence": "medium",
+  "notes": "Only the name is known; written as a pull-apart at face height without an anchor. Close to banded-pull-apart."
+ }
+}

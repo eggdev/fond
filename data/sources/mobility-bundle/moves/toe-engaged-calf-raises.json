@@ -1,0 +1,38 @@
+{
+  "id": "toe-engaged-calf-raises",
+  "name": "Toe Engaged Calf Raises",
+  "kind": "strength",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+    "calves",
+    "feet",
+    "ankles"
+  ],
+  "unilateral": false,
+  "description": "Stand with the balls of both feet on a step edge and the knees softly bent. Let the heels sink below the step, then press the toes down hard and rise as high as you can onto them before lowering slowly back down.",
+  "cues": [
+    "Grip the step with the toes as you rise.",
+    "Pause briefly at the top.",
+    "Take two or three seconds to lower."
+  ],
+  "mode": "reps",
+  "rep_s": 3.5,
+  "equipment": [
+    "step"
+  ],
+  "videos": [
+    "7468c329153848e7940375ed79e5b1a8"
+  ],
+  "animation": {
+    "status": "approximate",
+    "motion": "own",
+    "limits": "No step is drawn, so the heels cannot sink below the toes; the bottom shows the toes tipped up instead. The toe grip cannot be shown."
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "Close-up of the lower legs, filmed from the side and the front. The coach stands on a ledge with the heels free; the written cues only say stand tall, so the step is taken from the clip. About 3.5 s per rep."
+}

@@ -1,0 +1,23 @@
+{
+  "id": "cat-cow-stretch",
+  "name": "Cat-Cow Stretch",
+  "kind": "mobility",
+  "position": "all_fours",
+  "end_position": "all_fours",
+  "targets": ["spine", "lower_back", "upper_back", "neck"],
+  "unilateral": false,
+  "description": "Kneel on all fours with the hands below the shoulders and the knees below the hips. Drop the belly and look forward to arch the back, then push the hands into the mat and round the back up while the head drops between the arms. Keep moving between the two shapes in time with the breath.",
+  "cues": ["Breathe in as you arch, out as you round.", "Spread the movement along the whole back.", "Keep the arms long."],
+  "mode": "flow",
+  "rep_s": 6,
+  "equipment": [],
+  "videos": ["53ece57059874dadbbf722277a61e628"],
+  "animation": {
+    "status": "approximate",
+    "motion": "mobility",
+    "limits": "The torso is one straight bone, so the arch and the rounding of the spine show only as a tilt of the trunk and a lift or drop of the head."
+  },
+  "same_as": {"library_id": "cat-cow", "mobility_id": "cat-cow"},
+  "confidence": "high",
+  "notes": "Filmed from the side. The same movement as cat-cow, a little faster here (about 6 s per arch and rounding), done for one minute."
+}

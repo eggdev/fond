@@ -1,0 +1,25 @@
+{
+ "provider": "loom",
+ "id": "b8b5199a42a24b8fbe1fc936aa53f2d8",
+ "share_url": "https://www.loom.com/share/b8b5199a42a24b8fbe1fc936aa53f2d8",
+ "oembed_url": "https://www.loom.com/v1/oembed?url=https%3A%2F%2Fwww.loom.com%2Fshare%2Fb8b5199a42a24b8fbe1fc936aa53f2d8",
+ "fetched_at": "2026-11-16T15:19:45Z",
+ "status": "ok",
+ "http_status": 200,
+ "error": null,
+ "blocks_linking": 5,
+ "oembed": {
+  "type": "video",
+  "version": "1.0",
+  "html": "<iframe src=\"https://www.loom.com/embed/b8b5199a42a24b8fbe1fc936aa53f2d8\" frameborder=\"0\" width=\"2560\" height=\"1920\" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>",
+  "height": 1920,
+  "width": 2560,
+  "provider_name": "Loom",
+  "provider_url": "https://www.loom.com",
+  "thumbnail_height": 1920,
+  "thumbnail_width": 2560,
+  "thumbnail_url": "https://cdn.loom.com/sessions/thumbnails/b8b5199a42a24b8fbe1fc936aa53f2d8-b6bb701e2a6314a0.gif",
+  "duration": 27.3,
+  "title": "Standing cable pallof press"
+ }
+}

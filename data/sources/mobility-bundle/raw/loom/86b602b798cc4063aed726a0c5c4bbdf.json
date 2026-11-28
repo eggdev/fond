@@ -1,0 +1,25 @@
+{
+ "provider": "loom",
+ "id": "86b602b798cc4063aed726a0c5c4bbdf",
+ "share_url": "https://www.loom.com/share/86b602b798cc4063aed726a0c5c4bbdf",
+ "oembed_url": "https://www.loom.com/v1/oembed?url=https%3A%2F%2Fwww.loom.com%2Fshare%2F86b602b798cc4063aed726a0c5c4bbdf",
+ "fetched_at": "2026-11-16T15:19:05Z",
+ "status": "ok",
+ "http_status": 200,
+ "error": null,
+ "blocks_linking": 3,
+ "oembed": {
+  "type": "video",
+  "version": "1.0",
+  "html": "<iframe src=\"https://www.loom.com/embed/86b602b798cc4063aed726a0c5c4bbdf\" frameborder=\"0\" width=\"2560\" height=\"1920\" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>",
+  "height": 1920,
+  "width": 2560,
+  "provider_name": "Loom",
+  "provider_url": "https://www.loom.com",
+  "thumbnail_height": 1920,
+  "thumbnail_width": 2560,
+  "thumbnail_url": "https://cdn.loom.com/sessions/thumbnails/86b602b798cc4063aed726a0c5c4bbdf-9680e0fb8ce85d17.gif",
+  "duration": 25.9,
+  "title": "Prone Y raises"
+ }
+}

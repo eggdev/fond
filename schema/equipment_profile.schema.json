@@ -1,0 +1,107 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "equipment_profile.schema.json",
+ "title": "Equipment profile",
+ "description": "What the owner has at home: places, fixtures, furniture and equipment, each with a count. An exercise is available when one of its equipment options has every item here with a count at least as high (data/silver/block_kinds.json, equipment_counts_as, lets some items stand in for others). An item that is not listed counts 0.",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "items"
+ ],
+ "properties": {
+  "about": {
+   "type": "string",
+   "description": "Free text for people."
+  },
+  "items": {
+   "type": "object",
+   "propertyNames": {
+    "enum": [
+     "dumbbell",
+     "kettlebell",
+     "barbell",
+     "plates",
+     "plate",
+     "ez_bar",
+     "medicine_ball",
+     "slam_ball",
+     "sandbag",
+     "weight_vest",
+     "any_weight",
+     "band",
+     "mini_band",
+     "jump_rope",
+     "pvc_pipe",
+     "foam_roller",
+     "sliders",
+     "stability_ball",
+     "abmat",
+     "yoga_block",
+     "wedge",
+     "small_ball",
+     "bench",
+     "incline_bench",
+     "box",
+     "step",
+     "chair",
+     "couch",
+     "rack",
+     "pull_up_bar",
+     "rings",
+     "dip_bars",
+     "parallettes",
+     "climbing_rope",
+     "pegboard",
+     "landmine",
+     "wall",
+     "anchor",
+     "foot_anchor",
+     "rower",
+     "bike_erg",
+     "air_bike",
+     "ski_erg",
+     "treadmill",
+     "cable_machine",
+     "ghd",
+     "reverse_hyper",
+     "leg_machine",
+     "sled",
+     "run_route",
+     "open_floor"
+    ]
+   },
+   "additionalProperties": {
+    "$ref": "#/$defs/item"
+   },
+   "description": "Keyed by a word of vocab.json equipment."
+  }
+ },
+ "$defs": {
+  "item": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "count"
+   ],
+   "properties": {
+    "count": {
+     "type": "integer",
+     "minimum": 0,
+     "description": "How many the owner has. 1 for a place or fixture that is there (wall, open_floor, run_route, anchor)."
+    },
+    "weights_lb": {
+     "type": "array",
+     "items": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "description": "Optional, for weights: the weight of each one owned, in pounds, one number per item (so as many numbers as count)."
+    },
+    "note": {
+     "type": "string",
+     "description": "Optional. Free text, for example the band's resistance."
+    }
+   }
+  }
+ }
+}

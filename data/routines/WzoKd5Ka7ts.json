@@ -1,0 +1,932 @@
+{
+  "video_id": "WzoKd5Ka7ts",
+  "title": "15 Min Yoga Workout + Pilates | Quick Full Body Tone, Stretch, & Strengthen",
+  "url": "https://www.youtube.com/watch?v=WzoKd5Ka7ts",
+  "duration_s": 944,
+  "workout_start_s": 46,
+  "workout_end_s": 849,
+  "style": "fusion",
+  "focus": [
+    "core",
+    "obliques",
+    "hamstrings",
+    "quads"
+  ],
+  "equipment": [],
+  "notes": "The standing series (side plank, lunge to pyramid, split squats) is done twice: first on the right hand, then on the left hand. The narration does not say which leg is forward in the lunges. A promotion for a free program runs after the workout from 14:31.",
+  "segments": [
+    {
+      "n": 1,
+      "start_s": 46,
+      "end_s": 61,
+      "phase": "warmup",
+      "name": "Knees-to-Chest",
+      "exercise_id": "knees-to-chest-pose",
+      "kind": "rest",
+      "mode": "hold",
+      "position": "supine",
+      "side": "both",
+      "reps": null,
+      "variation": "rocking side to side",
+      "targets": [
+        "lower_back"
+      ],
+      "description": "Lie on the back and hug both knees into the chest. Close the eyes and rock gently from side to side to massage the lower back.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 2,
+      "start_s": 61,
+      "end_s": 71,
+      "phase": "warmup",
+      "name": "Supine Legs-Up Stretch",
+      "exercise_id": "supine-legs-up-stretch",
+      "kind": "stretch",
+      "mode": "hold",
+      "position": "supine",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "hamstrings"
+      ],
+      "description": "Lying on the back, extend both legs straight up to the sky. Rub the backs of the hamstrings with the hands.",
+      "cues": [],
+      "confidence": "medium"
+    },
+    {
+      "n": 3,
+      "start_s": 71,
+      "end_s": 116,
+      "phase": "main",
+      "name": "Alternating Knee-In Crunch",
+      "exercise_id": "single-leg-stretch",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "alternating",
+      "reps": null,
+      "targets": [
+        "core",
+        "hips"
+      ],
+      "description": "Lie on the back with the hands behind the head and the toes pointed. Lower one straight leg while you draw the other knee in and crunch up, then return to center and switch.",
+      "cues": [
+        "Skip the crunch and only move the legs to make it easier"
+      ],
+      "confidence": "high",
+      "variation": "hands behind the head, lowering between switches"
+    },
+    {
+      "n": 4,
+      "start_s": 116,
+      "end_s": 131,
+      "phase": "main",
+      "name": "Twisting Crunch",
+      "exercise_id": "single-knee-oblique-twist",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "side_a",
+      "reps": 6,
+      "variation": "other leg extended and hovering",
+      "targets": [
+        "obliques",
+        "core"
+      ],
+      "description": "Lie on the back with the hands behind the head, one knee drawn in and the other leg straight and hovering. Twist to bring the opposite elbow toward the bent knee, then lower slightly and repeat on the same side.",
+      "cues": [
+        "Keep the other leg hovering above the mat"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 5,
+      "start_s": 131,
+      "end_s": 142,
+      "phase": "main",
+      "name": "Bicycle Crunch",
+      "exercise_id": "bicycle-crunch",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "alternating",
+      "reps": 10,
+      "targets": [
+        "obliques",
+        "core"
+      ],
+      "description": "Lie on the back with the hands behind the head. Draw one knee in and twist the opposite elbow toward it while the other leg extends, then switch.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 6,
+      "start_s": 142,
+      "end_s": 163,
+      "phase": "main",
+      "name": "Twisting Crunch",
+      "exercise_id": "single-knee-oblique-twist",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "side_b",
+      "reps": null,
+      "variation": "other leg extended and hovering",
+      "targets": [
+        "obliques",
+        "core"
+      ],
+      "description": "Pause on the other side with that knee drawn in and the other leg straight and hovering. Twist to bring the opposite elbow toward the bent knee, then lower slightly and repeat.",
+      "cues": [
+        "Try to touch the elbow to the knee",
+        "Keep the other leg extended and hovering"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 7,
+      "start_s": 163,
+      "end_s": 204,
+      "phase": "cooldown",
+      "name": "Supine Spinal Twist",
+      "exercise_id": "supine-spinal-twist",
+      "kind": "stretch",
+      "mode": "hold",
+      "position": "supine",
+      "side": "side_a",
+      "reps": null,
+      "targets": [
+        "spine",
+        "lower_back",
+        "obliques"
+      ],
+      "description": "Lie on the back and pull one knee into the chest. Guide it across the body and extend the other arm out to the side, looking over that shoulder if comfortable.",
+      "cues": [
+        "Close the eyes and breathe"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 8,
+      "start_s": 204,
+      "end_s": 249,
+      "phase": "cooldown",
+      "name": "Supine Spinal Twist",
+      "exercise_id": "supine-spinal-twist",
+      "kind": "stretch",
+      "mode": "hold",
+      "position": "supine",
+      "side": "side_b",
+      "reps": null,
+      "targets": [
+        "spine",
+        "lower_back",
+        "obliques"
+      ],
+      "description": "Bring the other knee into the chest and push it across the body. Extend the opposite arm out to the side and hold.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 9,
+      "start_s": 257,
+      "end_s": 287,
+      "phase": "main",
+      "name": "Double Leg Stretch",
+      "exercise_id": "double-leg-stretch",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "core",
+        "hips",
+        "shoulders"
+      ],
+      "description": "Lie on the back with the knees drawn in and the head lifted. Extend both arms and legs out, then pull back into a ball.",
+      "cues": [
+        "Keep the lower back on the mat",
+        "Keep the legs higher if the back lifts"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 10,
+      "start_s": 287,
+      "end_s": 296,
+      "phase": "main",
+      "name": "Rolling Like a Ball",
+      "exercise_id": "rolling-like-a-ball",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "seated",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "core",
+        "spine"
+      ],
+      "description": "Hold the knees in a tight ball. Roll back onto the shoulders, then roll up to balance on the sit bones.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 11,
+      "start_s": 296,
+      "end_s": 327,
+      "phase": "main",
+      "name": "Boat Pose",
+      "exercise_id": "boat-pose",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "seated",
+      "side": "both",
+      "reps": null,
+      "variation": "arms extended forward",
+      "targets": [
+        "core",
+        "hips"
+      ],
+      "description": "Balance on the sit bones with the legs lifted and the chest open. Hold the backs of the knees, or reach the arms forward for a harder version.",
+      "cues": [
+        "Hold the backs of the knees to make it easier",
+        "Breathe deeply"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 12,
+      "start_s": 327,
+      "end_s": 345,
+      "phase": "cooldown",
+      "name": "Seated Butterfly Cat-Cow",
+      "exercise_id": "seated-cat-cow",
+      "kind": "mobility",
+      "mode": "flow",
+      "position": "seated",
+      "side": "both",
+      "reps": null,
+      "sequence": [
+        "Seated Cat",
+        "Seated Cow"
+      ],
+      "targets": [
+        "spine",
+        "hips"
+      ],
+      "description": "Sit with the soles of the feet together and the knees open. Round the spine and pull the chin to the chest, then lift and open the chest.",
+      "cues": [],
+      "confidence": "high",
+      "variation": "soles of the feet together, knees open"
+    },
+    {
+      "n": 13,
+      "start_s": 345,
+      "end_s": 365,
+      "phase": "cooldown",
+      "name": "Bound Angle Pose",
+      "exercise_id": "bound-angle-pose",
+      "kind": "stretch",
+      "mode": "hold",
+      "position": "seated",
+      "side": "both",
+      "reps": null,
+      "variation": "folding forward",
+      "targets": [
+        "hips",
+        "inner_thighs",
+        "lower_back"
+      ],
+      "description": "With the soles of the feet together and the knees open, fold forward and bring the forehead toward the floor.",
+      "cues": [
+        "Take a deep breath in and a long breath out"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 14,
+      "start_s": 369,
+      "end_s": 408,
+      "phase": "main",
+      "name": "Rolling Like a Ball to Chair",
+      "exercise_id": "rolling-like-a-ball-to-chair",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "seated",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "core",
+        "quads",
+        "glutes"
+      ],
+      "description": "Sit with the knees together and roll back like a ball. Roll forward with momentum and come up onto the feet into chair pose with the arms up.",
+      "cues": [
+        "Use the hands on the mat for support at first",
+        "To progress, roll up without the hands"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 15,
+      "start_s": 408,
+      "end_s": 415,
+      "phase": "main",
+      "name": "Chair Pose",
+      "exercise_id": "chair-pose",
+      "kind": "yoga_pose",
+      "mode": "hold",
+      "position": "standing",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "quads",
+        "glutes",
+        "shoulders"
+      ],
+      "description": "Hold chair pose with the knees bent, the hips low and the arms reaching up.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 16,
+      "start_s": 415,
+      "end_s": 421,
+      "phase": "main",
+      "name": "Vinyasa",
+      "exercise_id": "vinyasa",
+      "kind": "yoga_pose",
+      "mode": "flow",
+      "position": "standing",
+      "side": "both",
+      "reps": null,
+      "sequence": [
+        "Standing Forward Fold",
+        "Half Forward Fold",
+        "High Plank"
+      ],
+      "targets": [
+        "hamstrings",
+        "spine"
+      ],
+      "description": "Fold forward, lift halfway, then take two steps back into a high plank.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 17,
+      "start_s": 421,
+      "end_s": 436,
+      "phase": "main",
+      "name": "Plank Rock",
+      "exercise_id": "plank-rock",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "plank",
+      "side": "both",
+      "reps": 10,
+      "targets": [
+        "core",
+        "shoulders"
+      ],
+      "description": "In a high plank, rock the body forward over the hands and then back.",
+      "cues": [
+        "Pull the navel to the spine"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 18,
+      "start_s": 436,
+      "end_s": 450,
+      "phase": "main",
+      "name": "Mountain Climber",
+      "exercise_id": "mountain-climber",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "plank",
+      "side": "alternating",
+      "reps": null,
+      "variation": "slow motion",
+      "targets": [
+        "core",
+        "hips",
+        "shoulders"
+      ],
+      "description": "In a high plank, slowly draw one knee in toward the chest and step it back, then switch.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 19,
+      "start_s": 450,
+      "end_s": 469,
+      "phase": "main",
+      "name": "Vinyasa",
+      "exercise_id": "vinyasa",
+      "kind": "yoga_pose",
+      "mode": "flow",
+      "position": "plank",
+      "side": "both",
+      "reps": null,
+      "sequence": [
+        "Chaturanga",
+        "Upward-Facing Dog",
+        "Child's Pose"
+      ],
+      "targets": [
+        "arms",
+        "chest",
+        "spine"
+      ],
+      "description": "Lower into chaturanga, open into upward-facing dog, then bend the knees and push back into child's pose with a rounded spine.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 20,
+      "start_s": 469,
+      "end_s": 502,
+      "phase": "main",
+      "name": "Kneeling Triceps Push-Up",
+      "exercise_id": "kneeling-triceps-push-up",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "plank",
+      "side": "both",
+      "reps": 10,
+      "variation": "on the knees, elbows pointing back",
+      "targets": [
+        "arms",
+        "chest",
+        "shoulders"
+      ],
+      "description": "Come onto the knees and shift the hips forward. Bend the elbows straight back toward the back of the mat to lower, then push up.",
+      "cues": [
+        "Point the elbows to the back of the mat",
+        "Use the triceps rather than the chest"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 21,
+      "start_s": 505,
+      "end_s": 519,
+      "phase": "main",
+      "name": "Downward-Facing Dog",
+      "exercise_id": "downward-facing-dog",
+      "kind": "yoga_pose",
+      "mode": "hold",
+      "position": "downward_dog",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "hamstrings",
+        "calves",
+        "shoulders"
+      ],
+      "description": "Tuck the toes, pass through plank and lift the hips into downward-facing dog. Breathe and feel the stretch in the backs of the legs.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 22,
+      "start_s": 522,
+      "end_s": 547,
+      "phase": "main",
+      "name": "Side Plank Hip Dip",
+      "exercise_id": "side-plank-hip-dip",
+      "kind": "strength",
+      "mode": "pulse",
+      "position": "side_plank",
+      "side": "right",
+      "reps": null,
+      "targets": [
+        "obliques",
+        "core",
+        "shoulders"
+      ],
+      "description": "From high plank, open into side plank on the right hand with the feet stacked. Dip the hips a little toward the mat and lift them back up in small pulses.",
+      "cues": [
+        "Lower the bottom knee to the mat to make it easier"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 23,
+      "start_s": 547,
+      "end_s": 558,
+      "phase": "main",
+      "name": "Side Plank",
+      "exercise_id": "side-plank",
+      "kind": "yoga_pose",
+      "mode": "hold",
+      "position": "side_plank",
+      "side": "right",
+      "reps": null,
+      "variation": "holding the top big toe, top leg extended",
+      "targets": [
+        "obliques",
+        "hamstrings",
+        "shoulders"
+      ],
+      "description": "In side plank, reach the top arm up, draw the top knee forward and hold the big toe with two fingers. Try to straighten the top leg.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 24,
+      "start_s": 558,
+      "end_s": 586,
+      "phase": "main",
+      "name": "Lunge to Pyramid",
+      "exercise_id": "pyramid-pose",
+      "kind": "stretch",
+      "mode": "reps",
+      "position": "standing",
+      "side": "side_a",
+      "reps": null,
+      "targets": [
+        "hamstrings",
+        "hips",
+        "quads"
+      ],
+      "description": "Come into a lunge with the hands on the mat and the front knee bent. Breathe out, shift the hips back and straighten the front leg, then come forward into the lunge again.",
+      "cues": [
+        "Move with the breath"
+      ],
+      "confidence": "high",
+      "variation": "flowing between lunge and pyramid with the breath"
+    },
+    {
+      "n": 25,
+      "start_s": 586,
+      "end_s": 601,
+      "phase": "main",
+      "name": "Pyramid Pose",
+      "exercise_id": "pyramid-pose",
+      "kind": "stretch",
+      "mode": "hold",
+      "position": "standing",
+      "side": "side_a",
+      "reps": null,
+      "variation": "front foot flexed",
+      "targets": [
+        "hamstrings",
+        "calves",
+        "hips"
+      ],
+      "description": "Hold with the front leg straight and the torso folded over it. Flex the front foot to deepen the calf stretch, or keep it on the mat.",
+      "cues": [
+        "Pull the front hip back",
+        "Push the back hip slightly forward"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 26,
+      "start_s": 601,
+      "end_s": 611,
+      "phase": "main",
+      "name": "Crescent Lunge",
+      "exercise_id": "high-lunge",
+      "kind": "yoga_pose",
+      "mode": "hold",
+      "position": "standing",
+      "side": "side_a",
+      "reps": null,
+      "targets": [
+        "quads",
+        "hips",
+        "shoulders"
+      ],
+      "description": "Bend the front knee and lift into a high lunge with both arms reaching to the sky. Find your balance.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 27,
+      "start_s": 611,
+      "end_s": 632,
+      "phase": "main",
+      "name": "Split Squat",
+      "exercise_id": "high-lunge",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "standing",
+      "side": "side_a",
+      "reps": null,
+      "variation": "arms overhead; bending and straightening both knees in reps",
+      "targets": [
+        "quads",
+        "glutes",
+        "hamstrings"
+      ],
+      "description": "From the high lunge, straighten both legs, then bend both knees to lower until the back knee hovers just above the floor.",
+      "cues": [
+        "The back knee hovers and does not touch the floor"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 28,
+      "start_s": 632,
+      "end_s": 643,
+      "phase": "main",
+      "name": "Crescent Lunge",
+      "exercise_id": "high-lunge",
+      "kind": "yoga_pose",
+      "mode": "hold",
+      "position": "standing",
+      "side": "side_a",
+      "reps": null,
+      "variation": "hands clasped behind the back",
+      "targets": [
+        "quads",
+        "chest",
+        "hips"
+      ],
+      "description": "Hold the lunge with the back leg straight. Interlace the fingers behind the back and open the chest.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 29,
+      "start_s": 645,
+      "end_s": 660,
+      "phase": "main",
+      "name": "Vinyasa",
+      "exercise_id": "vinyasa",
+      "kind": "yoga_pose",
+      "mode": "flow",
+      "position": "plank",
+      "side": "both",
+      "reps": null,
+      "sequence": [
+        "High Plank",
+        "Chaturanga",
+        "Upward-Facing Dog",
+        "Downward-Facing Dog"
+      ],
+      "targets": [
+        "arms",
+        "chest",
+        "spine"
+      ],
+      "description": "Step back to plank, lower into chaturanga, open into upward-facing dog and push back into downward-facing dog.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 30,
+      "start_s": 666,
+      "end_s": 691,
+      "phase": "main",
+      "name": "Side Plank Hip Dip",
+      "exercise_id": "side-plank-hip-dip",
+      "kind": "strength",
+      "mode": "pulse",
+      "position": "side_plank",
+      "side": "left",
+      "reps": 20,
+      "targets": [
+        "obliques",
+        "core",
+        "shoulders"
+      ],
+      "description": "From high plank, open into side plank on the left hand with the feet stacked. Dip the hips a little toward the mat and lift them back up in small pulses.",
+      "cues": [
+        "Lower the bottom knee to modify",
+        "Engage the side body"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 31,
+      "start_s": 691,
+      "end_s": 703,
+      "phase": "main",
+      "name": "Side Plank",
+      "exercise_id": "side-plank",
+      "kind": "yoga_pose",
+      "mode": "hold",
+      "position": "side_plank",
+      "side": "left",
+      "reps": null,
+      "variation": "holding the top big toe, top leg extended",
+      "targets": [
+        "obliques",
+        "hamstrings",
+        "shoulders"
+      ],
+      "description": "In side plank, reach the top arm up, bend the top knee and hold the big toe with two fingers. Try to straighten the top leg.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 32,
+      "start_s": 703,
+      "end_s": 727,
+      "phase": "main",
+      "name": "Lunge to Pyramid",
+      "exercise_id": "pyramid-pose",
+      "kind": "stretch",
+      "mode": "reps",
+      "position": "standing",
+      "side": "side_b",
+      "reps": null,
+      "targets": [
+        "hamstrings",
+        "hips",
+        "quads"
+      ],
+      "description": "Come into a lunge with the hands on the mat and the front knee bent. Shift the hips back and straighten both knees with the front foot flexed, then come forward into the lunge again.",
+      "cues": [
+        "Move with the breath",
+        "Flex the front foot"
+      ],
+      "confidence": "high",
+      "variation": "flowing between lunge and pyramid with the breath"
+    },
+    {
+      "n": 33,
+      "start_s": 727,
+      "end_s": 740,
+      "phase": "main",
+      "name": "Pyramid Pose",
+      "exercise_id": "pyramid-pose",
+      "kind": "stretch",
+      "mode": "hold",
+      "position": "standing",
+      "side": "side_b",
+      "reps": null,
+      "targets": [
+        "hamstrings",
+        "calves",
+        "hips"
+      ],
+      "description": "Hold with the front leg straight and fold from the hips, bringing the forehead toward the knee or shin.",
+      "cues": [
+        "Fold from the hips"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 34,
+      "start_s": 740,
+      "end_s": 747,
+      "phase": "main",
+      "name": "Crescent Lunge",
+      "exercise_id": "high-lunge",
+      "kind": "yoga_pose",
+      "mode": "hold",
+      "position": "standing",
+      "side": "side_b",
+      "reps": null,
+      "targets": [
+        "quads",
+        "hips",
+        "shoulders"
+      ],
+      "description": "Bend the front knee and lift into a high lunge with both arms reaching to the sky.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 35,
+      "start_s": 747,
+      "end_s": 768,
+      "phase": "main",
+      "name": "Split Squat",
+      "exercise_id": "high-lunge",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "standing",
+      "side": "side_b",
+      "reps": null,
+      "variation": "arms overhead; bending and straightening both knees in reps",
+      "targets": [
+        "quads",
+        "glutes",
+        "hamstrings"
+      ],
+      "description": "From the high lunge, straighten the front knee, then bend both knees to lower until the back knee hovers just above the mat.",
+      "cues": [
+        "The back knee hovers above the mat"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 36,
+      "start_s": 768,
+      "end_s": 775,
+      "phase": "main",
+      "name": "Crescent Lunge",
+      "exercise_id": "high-lunge",
+      "kind": "yoga_pose",
+      "mode": "hold",
+      "position": "standing",
+      "side": "side_b",
+      "reps": null,
+      "targets": [
+        "quads",
+        "hips",
+        "shoulders"
+      ],
+      "description": "Hold the high lunge with the back knee straight.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 37,
+      "start_s": 777,
+      "end_s": 790,
+      "phase": "main",
+      "name": "Vinyasa",
+      "exercise_id": "vinyasa",
+      "kind": "yoga_pose",
+      "mode": "flow",
+      "position": "plank",
+      "side": "both",
+      "reps": null,
+      "sequence": [
+        "High Plank",
+        "Chaturanga",
+        "Upward-Facing Dog",
+        "Downward-Facing Dog"
+      ],
+      "targets": [
+        "arms",
+        "chest",
+        "spine"
+      ],
+      "description": "Step back to plank, lower into chaturanga, open into upward-facing dog and push back into downward-facing dog.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 38,
+      "start_s": 790,
+      "end_s": 804,
+      "phase": "cooldown",
+      "name": "Downward-Facing Dog",
+      "exercise_id": "downward-facing-dog",
+      "kind": "yoga_pose",
+      "mode": "hold",
+      "position": "downward_dog",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "hamstrings",
+        "calves",
+        "shoulders"
+      ],
+      "description": "Stay in downward-facing dog and breathe deeply for a few breaths.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 39,
+      "start_s": 806,
+      "end_s": 839,
+      "phase": "cooldown",
+      "name": "Child's Pose",
+      "exercise_id": "childs-pose",
+      "kind": "rest",
+      "mode": "hold",
+      "position": "kneeling",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "lower_back",
+        "shoulders",
+        "spine"
+      ],
+      "description": "Lower the knees to the mat and sit back on the heels with the chest down. Relax the shoulders and spine and breathe.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 40,
+      "start_s": 839,
+      "end_s": 849,
+      "phase": "cooldown",
+      "name": "Seated Overhead Reach",
+      "exercise_id": "seated-overhead-reach",
+      "kind": "breath",
+      "mode": "hold",
+      "position": "seated",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "spine",
+        "shoulders"
+      ],
+      "description": "Come up to sitting and reach both arms up to the sky, then bring the hands to the heart.",
+      "cues": [],
+      "confidence": "high"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "id": "wall-shoulder-extension",
+  "name": "Wall Shoulder Extension",
+  "kind": "stretch",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+    "shoulders",
+    "chest",
+    "arms",
+    "quads"
+  ],
+  "unilateral": false,
+  "description": "Stand a step in front of a wall, facing away, and reach both straight arms back and wide to place the hands on the wall at about head height. Keep the hands there and bend the knees, sitting the hips back toward the wall until you feel a strong pull in the front of the shoulders, then straighten the legs.",
+  "cues": [
+    "Keep the arms straight.",
+    "Place the hands higher for a deeper stretch.",
+    "Move slowly in and out of the bend."
+  ],
+  "mode": "reps",
+  "rep_s": 3.7,
+  "equipment": [
+    "wall"
+  ],
+  "videos": [
+    "3aac9771982e4bc3a9139ffc3257dfce"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "own",
+    "limits": "The wall is not drawn; the hands stay where it would be."
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "Filmed from the front at an angle. About 3.7 s per rep, done for 1 minute. Close to shoulder-extension-wall-half-squats (another batch), but here the arms are straight and much wider and the squat goes deeper, so it has its own motion."
+}

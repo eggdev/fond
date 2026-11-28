@@ -1,0 +1,37 @@
+{
+  "id": "dynamic-pigeon-lunges",
+  "name": "Dynamic Pigeon Lunge",
+  "kind": "mobility",
+  "position": "all_fours",
+  "end_position": "all_fours",
+  "targets": [
+    "hips",
+    "glutes",
+    "hip_flexors",
+    "outer_thighs"
+  ],
+  "unilateral": false,
+  "description": "From all fours, slide one leg straight back onto the toes while the other knee comes forward and its shin angles under the body. Let the hips sink back and down toward the floor, then return to all fours and switch legs.",
+  "cues": [
+    "Keep the hands planted.",
+    "Move slowly into the low position.",
+    "Breathe out as the hips sink."
+  ],
+  "mode": "flow",
+  "rep_s": 5.5,
+  "equipment": [],
+  "videos": [
+    "1ae486677c6a493e965f0dd5a32e1d9d"
+  ],
+  "animation": {
+    "status": "approximate",
+    "motion": "own",
+    "limits": "The front shin and hip turn of the pigeon are simplified; the figure cannot round and lengthen the spine as the coach does."
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "Filmed from the side. The sides alternate without a pause, about 2.75 s per side. In the low position the coach's arms reach long and the chest drops close to the floor; the figure keeps the arms almost straight."
+}

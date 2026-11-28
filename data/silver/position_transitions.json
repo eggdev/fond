@@ -1,0 +1,2236 @@
+{
+ "about": "How long a change from one body position (the outer key) to another (the inner key) takes, and whether it is natural: a direct change with no third position in between. A flow may only chain natural changes. Made by scripts/build_position_transitions.py from data/transitions.json and data/silver/curation/position_judgement.json; do not edit by hand. See data/silver/SILVER.md, 'Blocks, plans and the checker'.",
+ "rule": {
+  "min_count": 3,
+  "min_videos": 2,
+  "observed_base_s": 2,
+  "observed_max_s": 6,
+  "unknown_s": 10
+ },
+ "positions": [
+  "standing",
+  "deep_squat",
+  "kneeling",
+  "all_fours",
+  "plank",
+  "side_plank",
+  "downward_dog",
+  "seated",
+  "supine",
+  "prone",
+  "side_lying",
+  "hanging",
+  "support",
+  "inverted",
+  "on_bench",
+  "on_machine",
+  "other"
+ ],
+ "pairs": {
+  "standing": {
+   "standing": {
+    "seconds": 0,
+    "natural": true,
+    "basis": "same"
+   },
+   "deep_squat": {
+    "seconds": 2,
+    "natural": true,
+    "basis": "judgement",
+    "why": "Squat down."
+   },
+   "kneeling": {
+    "seconds": 2,
+    "natural": true,
+    "basis": "observed",
+    "count": 9,
+    "videos": 5
+   },
+   "all_fours": {
+    "seconds": 4,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "downward_dog"
+    ]
+   },
+   "plank": {
+    "seconds": 2,
+    "natural": true,
+    "basis": "observed",
+    "count": 53,
+    "videos": 26
+   },
+   "side_plank": {
+    "seconds": 4,
+    "natural": false,
+    "basis": "judgement",
+    "via": [
+     "downward_dog"
+    ],
+    "count": 4,
+    "videos": 2,
+    "why": "Side plank is reached from a plank, not from standing."
+   },
+   "downward_dog": {
+    "seconds": 2,
+    "natural": true,
+    "basis": "observed",
+    "count": 10,
+    "videos": 8
+   },
+   "seated": {
+    "seconds": 2,
+    "natural": true,
+    "basis": "observed",
+    "count": 6,
+    "videos": 6
+   },
+   "supine": {
+    "seconds": 4,
+    "natural": false,
+    "basis": "judgement",
+    "via": [
+     "seated"
+    ],
+    "count": 4,
+    "videos": 4,
+    "why": "Lying down from standing goes through sitting."
+   },
+   "prone": {
+    "seconds": 4,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "downward_dog"
+    ]
+   },
+   "side_lying": {
+    "seconds": 4,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "kneeling"
+    ]
+   },
+   "hanging": {
+    "seconds": 3,
+    "natural": true,
+    "basis": "judgement",
+    "why": "Reach or jump up to the bar; drop down."
+   },
+   "support": {
+    "seconds": 3,
+    "natural": true,
+    "basis": "judgement",
+    "why": "Jump or press up onto the bars or box; step down."
+   },
+   "inverted": {
+    "seconds": 4,
+    "natural": true,
+    "basis": "judgement",
+    "why": "Kick up to a handstand; step down."
+   },
+   "on_bench": {
+    "seconds": 3,
+    "natural": true,
+    "basis": "judgement",
+    "why": "Sit or lie down on the bench; stand up."
+   },
+   "on_machine": {
+    "seconds": 5,
+    "natural": true,
+    "basis": "judgement",
+    "why": "Get on or off the machine and set the straps."
+   },
+   "other": {
+    "seconds": 10,
+    "natural": false,
+    "basis": "derived",
+    "via": []
+   }
+  },
+  "deep_squat": {
+   "standing": {
+    "seconds": 2,
+    "natural": true,
+    "basis": "judgement",
+    "why": "Squat down."
+   },
+   "deep_squat": {
+    "seconds": 0,
+    "natural": true,
+    "basis": "same"
+   },
+   "kneeling": {
+    "seconds": 3,
+    "natural": true,
+    "basis": "judgement",
+    "why": "Lower one or both knees."
+   },
+   "all_fours": {
+    "seconds": 3,
+    "natural": true,
+    "basis": "judgement",
+    "why": "Hands down, knees down."
+   },
+   "plank": {
+    "seconds": 3,
+    "natural": true,
+    "basis": "judgement",
+    "why": "Hands down, step or jump the feet back (as in a burpee)."
+   },
+   "side_plank": {
+    "seconds": 5,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "all_fours"
+    ]
+   },
+   "downward_dog": {
+    "seconds": 3,
+    "natural": true,
+    "basis": "judgement",
+    "why": "Walk the hands out or the feet in."
+   },
+   "seated": {
+    "seconds": 3,
+    "natural": true,
+    "basis": "judgement",
+    "why": "Sit back onto the floor."
+   },
+   "supine": {
+    "seconds": 5,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "seated"
+    ]
+   },
+   "prone": {
+    "seconds": 5,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "downward_dog"
+    ]
+   },
+   "side_lying": {
+    "seconds": 5,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "kneeling"
+    ]
+   },
+   "hanging": {
+    "seconds": 5,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "standing"
+    ]
+   },
+   "support": {
+    "seconds": 5,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "standing"
+    ]
+   },
+   "inverted": {
+    "seconds": 6,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "standing"
+    ]
+   },
+   "on_bench": {
+    "seconds": 5,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "standing"
+    ]
+   },
+   "on_machine": {
+    "seconds": 7,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "standing"
+    ]
+   },
+   "other": {
+    "seconds": 10,
+    "natural": false,
+    "basis": "derived",
+    "via": []
+   }
+  },
+  "kneeling": {
+   "standing": {
+    "seconds": 2,
+    "natural": true,
+    "basis": "observed",
+    "count": 5,
+    "videos": 4
+   },
+   "deep_squat": {
+    "seconds": 3,
+    "natural": true,
+    "basis": "judgement",
+    "why": "Lower one or both knees."
+   },
+   "kneeling": {
+    "seconds": 0,
+    "natural": true,
+    "basis": "same"
+   },
+   "all_fours": {
+    "seconds": 2,
+    "natural": true,
+    "basis": "observed",
+    "count": 23,
+    "videos": 16
+   },
+   "plank": {
+    "seconds": 2,
+    "natural": true,
+    "basis": "observed",
+    "count": 20,
+    "videos": 16
+   },
+   "side_plank": {
+    "seconds": 2,
+    "natural": true,
+    "basis": "observed",
+    "count": 3,
+    "videos": 2
+   },
+   "downward_dog": {
+    "seconds": 2,
+    "natural": true,
+    "basis": "observed",
+    "count": 15,
+    "videos": 14
+   },
+   "seated": {
+    "seconds": 2,
+    "natural": true,
+    "basis": "observed",
+    "count": 21,
+    "videos": 21
+   },
+   "supine": {
+    "seconds": 4,
+    "natural": false,
+    "basis": "judgement",
+    "via": [
+     "seated"
+    ],
+    "count": 3,
+    "videos": 3,
+    "why": "From kneeling a person sits to one side before lying back."
+   },
+   "prone": {
+    "seconds": 2,
+    "natural": true,
+    "basis": "observed",
+    "count": 8,
+    "videos": 7
+   },
+   "side_lying": {
+    "seconds": 2,
+    "natural": true,
+    "basis": "observed",
+    "count": 7,
+    "videos": 5
+   },
+   "hanging": {
+    "seconds": 5,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "standing"
+    ]
+   },
+   "support": {
+    "seconds": 5,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "seated"
+    ]
+   },
+   "inverted": {
+    "seconds": 5,
+    "natural": true,
+    "basis": "judgement",
+    "why": "Forearms and head down, lift into a headstand; come down to kneel."
+   },
+   "on_bench": {
+    "seconds": 5,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "standing"
+    ]
+   },
+   "on_machine": {
+    "seconds": 7,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "standing"
+    ]
+   },
+   "other": {
+    "seconds": 10,
+    "natural": false,
+    "basis": "judgement",
+    "via": [],
+    "count": 3,
+    "videos": 2,
+    "why": "other is not one position, so no change into it is known to be direct."
+   }
+  },
+  "all_fours": {
+   "standing": {
+    "seconds": 4,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "downward_dog"
+    ],
+    "count": 2,
+    "videos": 1
+   },
+   "deep_squat": {
+    "seconds": 3,
+    "natural": true,
+    "basis": "judgement",
+    "why": "Hands down, knees down."
+   },
+   "kneeling": {
+    "seconds": 2,
+    "natural": true,
+    "basis": "observed",
+    "count": 13,
+    "videos": 8
+   },
+   "all_fours": {
+    "seconds": 0,
+    "natural": true,
+    "basis": "same"
+   },
+   "plank": {
+    "seconds": 2,
+    "natural": true,
+    "basis": "observed",
+    "count": 14,
+    "videos": 11
+   },
+   "side_plank": {
+    "seconds": 2,
+    "natural": true,
+    "basis": "observed",
+    "count": 4,
+    "videos": 2
+   },
+   "downward_dog": {
+    "seconds": 2,
+    "natural": true,
+    "basis": "observed",
+    "count": 15,
+    "videos": 11
+   },
+   "seated": {
+    "seconds": 4,
+    "natural": true,
+    "basis": "judgement",
+    "count": 2,
+    "videos": 2,
+    "why": "Sit the hips to one side and swing the legs round."
+   },
+   "supine": {
+    "seconds": 5,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "side_lying"
+    ]
+   },
+   "prone": {
+    "seconds": 3,
+    "natural": true,
+    "basis": "judgement",
+    "count": 2,
+    "videos": 1,
+    "why": "Slide the hips forward and lower the chest to the floor."
+   },
+   "side_lying": {
+    "seconds": 3,
+    "natural": true,
+    "basis": "judgement",
+    "why": "Lower one hip to the floor and lie on the side."
+   },
+   "hanging": {
+    "seconds": 7,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "downward_dog",
+     "standing"
+    ]
+   },
+   "support": {
+    "seconds": 7,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "seated"
+    ]
+   },
+   "inverted": {
+    "seconds": 6,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "downward_dog"
+    ]
+   },
+   "on_bench": {
+    "seconds": 7,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "downward_dog",
+     "standing"
+    ]
+   },
+   "on_machine": {
+    "seconds": 9,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "downward_dog",
+     "standing"
+    ]
+   },
+   "other": {
+    "seconds": 10,
+    "natural": false,
+    "basis": "derived",
+    "via": [],
+    "count": 1,
+    "videos": 1
+   }
+  },
+  "plank": {
+   "standing": {
+    "seconds": 2,
+    "natural": true,
+    "basis": "observed",
+    "count": 25,
+    "videos": 15
+   },
+   "deep_squat": {
+    "seconds": 3,
+    "natural": true,
+    "basis": "judgement",
+    "why": "Hands down, step or jump the feet back (as in a burpee)."
+   },
+   "kneeling": {
+    "seconds": 2,
+    "natural": true,
+    "basis": "observed",
+    "count": 21,
+    "videos": 17
+   },
+   "all_fours": {
+    "seconds": 2,
+    "natural": true,
+    "basis": "observed",
+    "count": 7,
+    "videos": 5
+   },
+   "plank": {
+    "seconds": 0,
+    "natural": true,
+    "basis": "same"
+   },
+   "side_plank": {
+    "seconds": 2,
+    "natural": true,
+    "basis": "observed",
+    "count": 17,
+    "videos": 10
+   },
+   "downward_dog": {
+    "seconds": 2,
+    "natural": true,
+    "basis": "observed",
+    "count": 39,
+    "videos": 21
+   },
+   "seated": {
+    "seconds": 4,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "kneeling"
+    ],
+    "count": 2,
+    "videos": 2
+   },
+   "supine": {
+    "seconds": 6,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "prone"
+    ],
+    "count": 6,
+    "videos": 1
+   },
+   "prone": {
+    "seconds": 2,
+    "natural": true,
+    "basis": "observed",
+    "count": 19,
+    "videos": 16
+   },
+   "side_lying": {
+    "seconds": 4,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "kneeling"
+    ],
+    "count": 1,
+    "videos": 1
+   },
+   "hanging": {
+    "seconds": 5,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "standing"
+    ]
+   },
+   "support": {
+    "seconds": 5,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "standing"
+    ]
+   },
+   "inverted": {
+    "seconds": 6,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "downward_dog"
+    ]
+   },
+   "on_bench": {
+    "seconds": 5,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "standing"
+    ]
+   },
+   "on_machine": {
+    "seconds": 7,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "standing"
+    ]
+   },
+   "other": {
+    "seconds": 10,
+    "natural": false,
+    "basis": "derived",
+    "via": []
+   }
+  },
+  "side_plank": {
+   "standing": {
+    "seconds": 4,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "kneeling"
+    ],
+    "count": 2,
+    "videos": 1
+   },
+   "deep_squat": {
+    "seconds": 5,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "all_fours"
+    ]
+   },
+   "kneeling": {
+    "seconds": 2,
+    "natural": true,
+    "basis": "observed",
+    "count": 8,
+    "videos": 5
+   },
+   "all_fours": {
+    "seconds": 2,
+    "natural": true,
+    "basis": "observed",
+    "count": 4,
+    "videos": 2
+   },
+   "plank": {
+    "seconds": 2,
+    "natural": true,
+    "basis": "observed",
+    "count": 29,
+    "videos": 14
+   },
+   "side_plank": {
+    "seconds": 0,
+    "natural": true,
+    "basis": "same"
+   },
+   "downward_dog": {
+    "seconds": 3,
+    "natural": true,
+    "basis": "judgement",
+    "count": 2,
+    "videos": 1,
+    "why": "Turn the hips back up into Downward Dog; a common yoga link."
+   },
+   "seated": {
+    "seconds": 4,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "kneeling"
+    ],
+    "count": 1,
+    "videos": 1
+   },
+   "supine": {
+    "seconds": 6,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "side_lying"
+    ],
+    "count": 1,
+    "videos": 1
+   },
+   "prone": {
+    "seconds": 4,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "kneeling"
+    ],
+    "count": 1,
+    "videos": 1
+   },
+   "side_lying": {
+    "seconds": 4,
+    "natural": true,
+    "basis": "observed",
+    "count": 5,
+    "videos": 3
+   },
+   "hanging": {
+    "seconds": 7,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "kneeling",
+     "standing"
+    ]
+   },
+   "support": {
+    "seconds": 7,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "kneeling",
+     "seated"
+    ]
+   },
+   "inverted": {
+    "seconds": 7,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "downward_dog"
+    ]
+   },
+   "on_bench": {
+    "seconds": 7,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "kneeling",
+     "standing"
+    ]
+   },
+   "on_machine": {
+    "seconds": 9,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "kneeling",
+     "standing"
+    ]
+   },
+   "other": {
+    "seconds": 10,
+    "natural": false,
+    "basis": "derived",
+    "via": []
+   }
+  },
+  "downward_dog": {
+   "standing": {
+    "seconds": 2,
+    "natural": true,
+    "basis": "observed",
+    "count": 71,
+    "videos": 25
+   },
+   "deep_squat": {
+    "seconds": 3,
+    "natural": true,
+    "basis": "judgement",
+    "why": "Walk the hands out or the feet in."
+   },
+   "kneeling": {
+    "seconds": 2,
+    "natural": true,
+    "basis": "observed",
+    "count": 29,
+    "videos": 23
+   },
+   "all_fours": {
+    "seconds": 2,
+    "natural": true,
+    "basis": "observed",
+    "count": 12,
+    "videos": 11
+   },
+   "plank": {
+    "seconds": 2,
+    "natural": true,
+    "basis": "observed",
+    "count": 80,
+    "videos": 34
+   },
+   "side_plank": {
+    "seconds": 2,
+    "natural": true,
+    "basis": "observed",
+    "count": 13,
+    "videos": 7
+   },
+   "downward_dog": {
+    "seconds": 0,
+    "natural": true,
+    "basis": "same"
+   },
+   "seated": {
+    "seconds": 5,
+    "natural": true,
+    "basis": "observed",
+    "count": 9,
+    "videos": 9
+   },
+   "supine": {
+    "seconds": 6,
+    "natural": false,
+    "basis": "judgement",
+    "via": [
+     "prone"
+    ],
+    "count": 4,
+    "videos": 4,
+    "why": "Lying on the back from Downward Dog means sitting down first; the videos show it 4 times with a pause."
+   },
+   "prone": {
+    "seconds": 2,
+    "natural": true,
+    "basis": "observed",
+    "count": 7,
+    "videos": 5
+   },
+   "side_lying": {
+    "seconds": 4,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "kneeling"
+    ]
+   },
+   "hanging": {
+    "seconds": 5,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "standing"
+    ]
+   },
+   "support": {
+    "seconds": 5,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "standing"
+    ]
+   },
+   "inverted": {
+    "seconds": 4,
+    "natural": true,
+    "basis": "judgement",
+    "why": "Walk the feet in and lift into a headstand or handstand; lower to the dog."
+   },
+   "on_bench": {
+    "seconds": 5,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "standing"
+    ]
+   },
+   "on_machine": {
+    "seconds": 7,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "standing"
+    ]
+   },
+   "other": {
+    "seconds": 10,
+    "natural": false,
+    "basis": "derived",
+    "via": []
+   }
+  },
+  "seated": {
+   "standing": {
+    "seconds": 2,
+    "natural": true,
+    "basis": "observed",
+    "count": 6,
+    "videos": 5
+   },
+   "deep_squat": {
+    "seconds": 4,
+    "natural": true,
+    "basis": "judgement",
+    "why": "Rock forward onto the feet."
+   },
+   "kneeling": {
+    "seconds": 2,
+    "natural": true,
+    "basis": "observed",
+    "count": 3,
+    "videos": 3
+   },
+   "all_fours": {
+    "seconds": 6,
+    "natural": true,
+    "basis": "observed",
+    "count": 4,
+    "videos": 4
+   },
+   "plank": {
+    "seconds": 5,
+    "natural": true,
+    "basis": "observed",
+    "count": 11,
+    "videos": 11
+   },
+   "side_plank": {
+    "seconds": 4,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "downward_dog"
+    ],
+    "count": 1,
+    "videos": 1
+   },
+   "downward_dog": {
+    "seconds": 2,
+    "natural": true,
+    "basis": "observed",
+    "count": 3,
+    "videos": 2
+   },
+   "seated": {
+    "seconds": 0,
+    "natural": true,
+    "basis": "same"
+   },
+   "supine": {
+    "seconds": 2,
+    "natural": true,
+    "basis": "observed",
+    "count": 39,
+    "videos": 31
+   },
+   "prone": {
+    "seconds": 4,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "downward_dog"
+    ]
+   },
+   "side_lying": {
+    "seconds": 3,
+    "natural": true,
+    "basis": "judgement",
+    "count": 1,
+    "videos": 1,
+    "why": "Lean onto one elbow and lie down on the side."
+   },
+   "hanging": {
+    "seconds": 5,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "standing"
+    ]
+   },
+   "support": {
+    "seconds": 3,
+    "natural": true,
+    "basis": "judgement",
+    "why": "Press the hands down and lift the body (L-sit); sit down."
+   },
+   "inverted": {
+    "seconds": 6,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "downward_dog"
+    ]
+   },
+   "on_bench": {
+    "seconds": 5,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "standing"
+    ]
+   },
+   "on_machine": {
+    "seconds": 7,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "standing"
+    ]
+   },
+   "other": {
+    "seconds": 10,
+    "natural": false,
+    "basis": "derived",
+    "via": []
+   }
+  },
+  "supine": {
+   "standing": {
+    "seconds": 4,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "seated"
+    ],
+    "count": 2,
+    "videos": 1
+   },
+   "deep_squat": {
+    "seconds": 6,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "seated"
+    ]
+   },
+   "kneeling": {
+    "seconds": 4,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "seated"
+    ],
+    "count": 1,
+    "videos": 1
+   },
+   "all_fours": {
+    "seconds": 6,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "seated",
+     "downward_dog"
+    ]
+   },
+   "plank": {
+    "seconds": 6,
+    "natural": false,
+    "basis": "judgement",
+    "via": [
+     "prone"
+    ],
+    "count": 11,
+    "videos": 5,
+    "why": "From the back a person rolls over (prone) or sits up first; observed in one video mostly."
+   },
+   "side_plank": {
+    "seconds": 6,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "seated",
+     "downward_dog"
+    ],
+    "count": 2,
+    "videos": 2
+   },
+   "downward_dog": {
+    "seconds": 4,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "seated"
+    ]
+   },
+   "seated": {
+    "seconds": 2,
+    "natural": true,
+    "basis": "observed",
+    "count": 52,
+    "videos": 41
+   },
+   "supine": {
+    "seconds": 0,
+    "natural": true,
+    "basis": "same"
+   },
+   "prone": {
+    "seconds": 4,
+    "natural": true,
+    "basis": "judgement",
+    "count": 2,
+    "videos": 2,
+    "why": "Roll over."
+   },
+   "side_lying": {
+    "seconds": 6,
+    "natural": true,
+    "basis": "observed",
+    "count": 7,
+    "videos": 5
+   },
+   "hanging": {
+    "seconds": 7,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "seated",
+     "standing"
+    ]
+   },
+   "support": {
+    "seconds": 5,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "seated"
+    ]
+   },
+   "inverted": {
+    "seconds": 4,
+    "natural": true,
+    "basis": "judgement",
+    "why": "Roll the legs over into a shoulder stand or plough; roll down."
+   },
+   "on_bench": {
+    "seconds": 7,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "seated",
+     "standing"
+    ]
+   },
+   "on_machine": {
+    "seconds": 9,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "seated",
+     "standing"
+    ]
+   },
+   "other": {
+    "seconds": 10,
+    "natural": false,
+    "basis": "derived",
+    "via": []
+   }
+  },
+  "prone": {
+   "standing": {
+    "seconds": 4,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "downward_dog"
+    ]
+   },
+   "deep_squat": {
+    "seconds": 5,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "downward_dog"
+    ]
+   },
+   "kneeling": {
+    "seconds": 3,
+    "natural": true,
+    "basis": "observed",
+    "count": 19,
+    "videos": 18
+   },
+   "all_fours": {
+    "seconds": 3,
+    "natural": true,
+    "basis": "judgement",
+    "count": 2,
+    "videos": 1,
+    "why": "Press up onto the hands and pull the knees under the hips."
+   },
+   "plank": {
+    "seconds": 2,
+    "natural": true,
+    "basis": "observed",
+    "count": 3,
+    "videos": 3
+   },
+   "side_plank": {
+    "seconds": 4,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "downward_dog"
+    ]
+   },
+   "downward_dog": {
+    "seconds": 2,
+    "natural": true,
+    "basis": "observed",
+    "count": 11,
+    "videos": 9
+   },
+   "seated": {
+    "seconds": 5,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "kneeling"
+    ]
+   },
+   "supine": {
+    "seconds": 4,
+    "natural": true,
+    "basis": "judgement",
+    "count": 2,
+    "videos": 2,
+    "why": "Roll over."
+   },
+   "prone": {
+    "seconds": 0,
+    "natural": true,
+    "basis": "same"
+   },
+   "side_lying": {
+    "seconds": 3,
+    "natural": true,
+    "basis": "judgement",
+    "why": "Roll onto one side."
+   },
+   "hanging": {
+    "seconds": 7,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "downward_dog",
+     "standing"
+    ]
+   },
+   "support": {
+    "seconds": 7,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "downward_dog",
+     "standing"
+    ]
+   },
+   "inverted": {
+    "seconds": 6,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "downward_dog"
+    ]
+   },
+   "on_bench": {
+    "seconds": 7,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "downward_dog",
+     "standing"
+    ]
+   },
+   "on_machine": {
+    "seconds": 9,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "downward_dog",
+     "standing"
+    ]
+   },
+   "other": {
+    "seconds": 10,
+    "natural": false,
+    "basis": "derived",
+    "via": []
+   }
+  },
+  "side_lying": {
+   "standing": {
+    "seconds": 6,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "side_plank",
+     "kneeling"
+    ]
+   },
+   "deep_squat": {
+    "seconds": 6,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "all_fours"
+    ]
+   },
+   "kneeling": {
+    "seconds": 5,
+    "natural": true,
+    "basis": "observed",
+    "count": 5,
+    "videos": 3
+   },
+   "all_fours": {
+    "seconds": 3,
+    "natural": true,
+    "basis": "judgement",
+    "why": "Push up onto the hands and knees."
+   },
+   "plank": {
+    "seconds": 4,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "side_plank"
+    ]
+   },
+   "side_plank": {
+    "seconds": 2,
+    "natural": true,
+    "basis": "observed",
+    "count": 8,
+    "videos": 5
+   },
+   "downward_dog": {
+    "seconds": 5,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "all_fours"
+    ]
+   },
+   "seated": {
+    "seconds": 6,
+    "natural": true,
+    "basis": "observed",
+    "count": 3,
+    "videos": 3
+   },
+   "supine": {
+    "seconds": 2,
+    "natural": true,
+    "basis": "judgement",
+    "count": 2,
+    "videos": 1,
+    "why": "Roll onto the back."
+   },
+   "prone": {
+    "seconds": 6,
+    "natural": true,
+    "basis": "observed",
+    "count": 3,
+    "videos": 3
+   },
+   "side_lying": {
+    "seconds": 0,
+    "natural": true,
+    "basis": "same"
+   },
+   "hanging": {
+    "seconds": 9,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "side_plank",
+     "kneeling",
+     "standing"
+    ]
+   },
+   "support": {
+    "seconds": 7,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "supine",
+     "seated"
+    ]
+   },
+   "inverted": {
+    "seconds": 6,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "supine"
+    ]
+   },
+   "on_bench": {
+    "seconds": 9,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "side_plank",
+     "kneeling",
+     "standing"
+    ]
+   },
+   "on_machine": {
+    "seconds": 11,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "side_plank",
+     "kneeling",
+     "standing"
+    ]
+   },
+   "other": {
+    "seconds": 10,
+    "natural": false,
+    "basis": "derived",
+    "via": []
+   }
+  },
+  "hanging": {
+   "standing": {
+    "seconds": 3,
+    "natural": true,
+    "basis": "judgement",
+    "why": "Reach or jump up to the bar; drop down."
+   },
+   "deep_squat": {
+    "seconds": 5,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "standing"
+    ]
+   },
+   "kneeling": {
+    "seconds": 5,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "standing"
+    ]
+   },
+   "all_fours": {
+    "seconds": 7,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "standing",
+     "downward_dog"
+    ]
+   },
+   "plank": {
+    "seconds": 5,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "standing"
+    ]
+   },
+   "side_plank": {
+    "seconds": 7,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "standing",
+     "downward_dog"
+    ]
+   },
+   "downward_dog": {
+    "seconds": 5,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "standing"
+    ]
+   },
+   "seated": {
+    "seconds": 5,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "standing"
+    ]
+   },
+   "supine": {
+    "seconds": 7,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "standing",
+     "seated"
+    ]
+   },
+   "prone": {
+    "seconds": 7,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "standing",
+     "downward_dog"
+    ]
+   },
+   "side_lying": {
+    "seconds": 7,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "standing",
+     "kneeling"
+    ]
+   },
+   "hanging": {
+    "seconds": 0,
+    "natural": true,
+    "basis": "same"
+   },
+   "support": {
+    "seconds": 6,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "standing"
+    ]
+   },
+   "inverted": {
+    "seconds": 7,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "standing"
+    ]
+   },
+   "on_bench": {
+    "seconds": 6,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "standing"
+    ]
+   },
+   "on_machine": {
+    "seconds": 8,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "standing"
+    ]
+   },
+   "other": {
+    "seconds": 10,
+    "natural": false,
+    "basis": "derived",
+    "via": []
+   }
+  },
+  "support": {
+   "standing": {
+    "seconds": 3,
+    "natural": true,
+    "basis": "judgement",
+    "why": "Jump or press up onto the bars or box; step down."
+   },
+   "deep_squat": {
+    "seconds": 5,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "standing"
+    ]
+   },
+   "kneeling": {
+    "seconds": 5,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "seated"
+    ]
+   },
+   "all_fours": {
+    "seconds": 7,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "seated",
+     "downward_dog"
+    ]
+   },
+   "plank": {
+    "seconds": 5,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "standing"
+    ]
+   },
+   "side_plank": {
+    "seconds": 7,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "seated",
+     "downward_dog"
+    ]
+   },
+   "downward_dog": {
+    "seconds": 5,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "seated"
+    ]
+   },
+   "seated": {
+    "seconds": 3,
+    "natural": true,
+    "basis": "judgement",
+    "why": "Press the hands down and lift the body (L-sit); sit down."
+   },
+   "supine": {
+    "seconds": 5,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "seated"
+    ]
+   },
+   "prone": {
+    "seconds": 7,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "seated",
+     "downward_dog"
+    ]
+   },
+   "side_lying": {
+    "seconds": 6,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "seated"
+    ]
+   },
+   "hanging": {
+    "seconds": 6,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "standing"
+    ]
+   },
+   "support": {
+    "seconds": 0,
+    "natural": true,
+    "basis": "same"
+   },
+   "inverted": {
+    "seconds": 7,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "standing"
+    ]
+   },
+   "on_bench": {
+    "seconds": 3,
+    "natural": true,
+    "basis": "judgement",
+    "why": "Hands on the bench edge, slide off into the dip support; sit back."
+   },
+   "on_machine": {
+    "seconds": 8,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "standing"
+    ]
+   },
+   "other": {
+    "seconds": 10,
+    "natural": false,
+    "basis": "derived",
+    "via": []
+   }
+  },
+  "inverted": {
+   "standing": {
+    "seconds": 4,
+    "natural": true,
+    "basis": "judgement",
+    "why": "Kick up to a handstand; step down."
+   },
+   "deep_squat": {
+    "seconds": 6,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "standing"
+    ]
+   },
+   "kneeling": {
+    "seconds": 5,
+    "natural": true,
+    "basis": "judgement",
+    "why": "Forearms and head down, lift into a headstand; come down to kneel."
+   },
+   "all_fours": {
+    "seconds": 6,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "downward_dog"
+    ]
+   },
+   "plank": {
+    "seconds": 6,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "downward_dog"
+    ]
+   },
+   "side_plank": {
+    "seconds": 6,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "downward_dog"
+    ]
+   },
+   "downward_dog": {
+    "seconds": 4,
+    "natural": true,
+    "basis": "judgement",
+    "why": "Walk the feet in and lift into a headstand or handstand; lower to the dog."
+   },
+   "seated": {
+    "seconds": 6,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "standing"
+    ]
+   },
+   "supine": {
+    "seconds": 4,
+    "natural": true,
+    "basis": "judgement",
+    "why": "Roll the legs over into a shoulder stand or plough; roll down."
+   },
+   "prone": {
+    "seconds": 6,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "downward_dog"
+    ]
+   },
+   "side_lying": {
+    "seconds": 7,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "kneeling"
+    ]
+   },
+   "hanging": {
+    "seconds": 7,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "standing"
+    ]
+   },
+   "support": {
+    "seconds": 7,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "standing"
+    ]
+   },
+   "inverted": {
+    "seconds": 0,
+    "natural": true,
+    "basis": "same"
+   },
+   "on_bench": {
+    "seconds": 7,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "standing"
+    ]
+   },
+   "on_machine": {
+    "seconds": 9,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "standing"
+    ]
+   },
+   "other": {
+    "seconds": 10,
+    "natural": false,
+    "basis": "derived",
+    "via": []
+   }
+  },
+  "on_bench": {
+   "standing": {
+    "seconds": 3,
+    "natural": true,
+    "basis": "judgement",
+    "why": "Sit or lie down on the bench; stand up."
+   },
+   "deep_squat": {
+    "seconds": 5,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "standing"
+    ]
+   },
+   "kneeling": {
+    "seconds": 5,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "standing"
+    ]
+   },
+   "all_fours": {
+    "seconds": 7,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "standing",
+     "downward_dog"
+    ]
+   },
+   "plank": {
+    "seconds": 5,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "standing"
+    ]
+   },
+   "side_plank": {
+    "seconds": 7,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "standing",
+     "downward_dog"
+    ]
+   },
+   "downward_dog": {
+    "seconds": 5,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "standing"
+    ]
+   },
+   "seated": {
+    "seconds": 5,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "standing"
+    ]
+   },
+   "supine": {
+    "seconds": 7,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "standing",
+     "seated"
+    ]
+   },
+   "prone": {
+    "seconds": 7,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "standing",
+     "downward_dog"
+    ]
+   },
+   "side_lying": {
+    "seconds": 7,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "standing",
+     "kneeling"
+    ]
+   },
+   "hanging": {
+    "seconds": 6,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "standing"
+    ]
+   },
+   "support": {
+    "seconds": 3,
+    "natural": true,
+    "basis": "judgement",
+    "why": "Hands on the bench edge, slide off into the dip support; sit back."
+   },
+   "inverted": {
+    "seconds": 7,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "standing"
+    ]
+   },
+   "on_bench": {
+    "seconds": 0,
+    "natural": true,
+    "basis": "same"
+   },
+   "on_machine": {
+    "seconds": 8,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "standing"
+    ]
+   },
+   "other": {
+    "seconds": 10,
+    "natural": false,
+    "basis": "derived",
+    "via": []
+   }
+  },
+  "on_machine": {
+   "standing": {
+    "seconds": 5,
+    "natural": true,
+    "basis": "judgement",
+    "why": "Get on or off the machine and set the straps."
+   },
+   "deep_squat": {
+    "seconds": 7,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "standing"
+    ]
+   },
+   "kneeling": {
+    "seconds": 7,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "standing"
+    ]
+   },
+   "all_fours": {
+    "seconds": 9,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "standing",
+     "downward_dog"
+    ]
+   },
+   "plank": {
+    "seconds": 7,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "standing"
+    ]
+   },
+   "side_plank": {
+    "seconds": 9,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "standing",
+     "downward_dog"
+    ]
+   },
+   "downward_dog": {
+    "seconds": 7,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "standing"
+    ]
+   },
+   "seated": {
+    "seconds": 7,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "standing"
+    ]
+   },
+   "supine": {
+    "seconds": 9,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "standing",
+     "seated"
+    ]
+   },
+   "prone": {
+    "seconds": 9,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "standing",
+     "downward_dog"
+    ]
+   },
+   "side_lying": {
+    "seconds": 9,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "standing",
+     "kneeling"
+    ]
+   },
+   "hanging": {
+    "seconds": 8,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "standing"
+    ]
+   },
+   "support": {
+    "seconds": 8,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "standing"
+    ]
+   },
+   "inverted": {
+    "seconds": 9,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "standing"
+    ]
+   },
+   "on_bench": {
+    "seconds": 8,
+    "natural": false,
+    "basis": "derived",
+    "via": [
+     "standing"
+    ]
+   },
+   "on_machine": {
+    "seconds": 0,
+    "natural": true,
+    "basis": "same"
+   },
+   "other": {
+    "seconds": 10,
+    "natural": false,
+    "basis": "derived",
+    "via": []
+   }
+  },
+  "other": {
+   "standing": {
+    "seconds": 10,
+    "natural": false,
+    "basis": "derived",
+    "via": []
+   },
+   "deep_squat": {
+    "seconds": 10,
+    "natural": false,
+    "basis": "derived",
+    "via": []
+   },
+   "kneeling": {
+    "seconds": 10,
+    "natural": false,
+    "basis": "derived",
+    "via": [],
+    "count": 1,
+    "videos": 1
+   },
+   "all_fours": {
+    "seconds": 10,
+    "natural": false,
+    "basis": "derived",
+    "via": []
+   },
+   "plank": {
+    "seconds": 10,
+    "natural": false,
+    "basis": "derived",
+    "via": []
+   },
+   "side_plank": {
+    "seconds": 10,
+    "natural": false,
+    "basis": "derived",
+    "via": []
+   },
+   "downward_dog": {
+    "seconds": 10,
+    "natural": false,
+    "basis": "derived",
+    "via": [],
+    "count": 1,
+    "videos": 1
+   },
+   "seated": {
+    "seconds": 10,
+    "natural": false,
+    "basis": "derived",
+    "via": [],
+    "count": 2,
+    "videos": 1
+   },
+   "supine": {
+    "seconds": 10,
+    "natural": false,
+    "basis": "derived",
+    "via": []
+   },
+   "prone": {
+    "seconds": 10,
+    "natural": false,
+    "basis": "derived",
+    "via": []
+   },
+   "side_lying": {
+    "seconds": 10,
+    "natural": false,
+    "basis": "derived",
+    "via": []
+   },
+   "hanging": {
+    "seconds": 10,
+    "natural": false,
+    "basis": "derived",
+    "via": []
+   },
+   "support": {
+    "seconds": 10,
+    "natural": false,
+    "basis": "derived",
+    "via": []
+   },
+   "inverted": {
+    "seconds": 10,
+    "natural": false,
+    "basis": "derived",
+    "via": []
+   },
+   "on_bench": {
+    "seconds": 10,
+    "natural": false,
+    "basis": "derived",
+    "via": []
+   },
+   "on_machine": {
+    "seconds": 10,
+    "natural": false,
+    "basis": "derived",
+    "via": []
+   },
+   "other": {
+    "seconds": 0,
+    "natural": true,
+    "basis": "same"
+   }
+  }
+ }
+}

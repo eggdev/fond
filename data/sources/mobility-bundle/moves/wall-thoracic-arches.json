@@ -1,0 +1,39 @@
+{
+  "id": "wall-thoracic-arches",
+  "name": "Wall Thoracic Arches",
+  "kind": "mobility",
+  "position": "kneeling",
+  "end_position": "kneeling",
+  "targets": [
+    "upper_back",
+    "spine",
+    "shoulders",
+    "chest"
+  ],
+  "unilateral": false,
+  "description": "Kneel facing a wall with the knees a little away from it and press both palms high on the wall, arms straight. Let the chest drop down between the arms toward the floor while the hips stay above the knees and the backside pushes out, then ease back up to a neutral back.",
+  "cues": [
+    "Keep the arms long and the hands still on the wall.",
+    "Let the head hang between the arms at the bottom.",
+    "Breathe out as the chest sinks."
+  ],
+  "mode": "reps",
+  "rep_s": 3.9,
+  "equipment": [
+    "wall"
+  ],
+  "videos": [
+    "763ca32be1634418b7f4259f7b97a584"
+  ],
+  "animation": {
+    "status": "approximate",
+    "motion": "own",
+    "limits": "The torso is one straight bone, so the arch of the upper back is drawn as the whole torso tilting down from the hips; the person bends through the upper spine."
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "Filmed from the side. About 3.9 s per rep, done for 60 s. The wall is not drawn; the hands stop in the air where the wall would be."
+}

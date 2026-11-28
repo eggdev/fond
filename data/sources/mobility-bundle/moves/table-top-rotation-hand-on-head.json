@@ -1,0 +1,37 @@
+{
+  "id": "table-top-rotation-hand-on-head",
+  "name": "Table Top Rotation with Hand on Head",
+  "kind": "mobility",
+  "position": "all_fours",
+  "end_position": "all_fours",
+  "targets": [
+    "upper_back",
+    "spine",
+    "shoulders",
+    "obliques"
+  ],
+  "unilateral": true,
+  "description": "Start on hands and knees with one hand resting on the back of the head. Turn the chest down so that elbow drops toward the supporting wrist, then turn the other way and open the elbow up toward the ceiling, following it with the eyes.",
+  "cues": [
+    "Keep the hips square over the knees.",
+    "Let the chest lead the turn, not just the arm.",
+    "Breathe out as you open up."
+  ],
+  "mode": "reps",
+  "rep_s": 3.5,
+  "equipment": [],
+  "videos": [
+    "2535175fe3a84e00b1f730bef520a8ce"
+  ],
+  "animation": {
+    "status": "approximate",
+    "motion": "own",
+    "limits": "The torso is one straight bone, so the turn of the upper back is shown as a roll of the whole trunk; the person twists through the spine and the hips stay still."
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "Gym clip with captions and a narrator inset; filmed from the side. About 3.5 s from one elbow-down to the next, done for reps on each side. Related to thread-the-needle, which ends with the arm threaded under the body instead of the elbow pointing down."
+}

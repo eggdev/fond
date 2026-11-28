@@ -1,0 +1,19 @@
+{
+  "id": "forward-fold-to-standing-reach",
+  "name": "Forward Fold to Standing Reach",
+  "kind": "mobility",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": ["hamstrings", "spine", "lower_back", "upper_back"],
+  "unilateral": false,
+  "description": "Stand tall with the hands clasped behind the head and the elbows wide. Drop the chin, then curl the spine down slowly until the head hangs near the knees with the legs almost straight. Uncurl back up to standing, lifting the head last.",
+  "cues": ["Lead with the chin and curl down slowly.", "Keep the legs as straight as is comfortable.", "Stack up through the spine on the way back."],
+  "mode": "reps",
+  "rep_s": 6.5,
+  "equipment": [],
+  "videos": ["858c7a83bfbb40a28dab5a14a335e3a7"],
+  "animation": {"status": "approximate", "motion": "own", "limits": "The spine is one straight segment, so the curl down and back up is drawn as a hinge at the hips with the head dropping first."},
+  "same_as": {"library_id": null, "mobility_id": null},
+  "confidence": "medium",
+  "notes": "Filmed from the side, about 6.5 s per rep. The clip shows a hands-behind-the-head roll-down (like a bodyweight Jefferson curl), not the fold and overhead reach the name and coach text describe; the card and motion follow the clip. Done for 30 s."
+}

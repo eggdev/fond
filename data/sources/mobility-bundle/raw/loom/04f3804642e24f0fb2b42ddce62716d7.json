@@ -1,0 +1,25 @@
+{
+ "provider": "loom",
+ "id": "04f3804642e24f0fb2b42ddce62716d7",
+ "share_url": "https://www.loom.com/share/04f3804642e24f0fb2b42ddce62716d7",
+ "oembed_url": "https://www.loom.com/v1/oembed?url=https%3A%2F%2Fwww.loom.com%2Fshare%2F04f3804642e24f0fb2b42ddce62716d7",
+ "fetched_at": "2026-11-16T15:17:20Z",
+ "status": "ok",
+ "http_status": 200,
+ "error": null,
+ "blocks_linking": 1,
+ "oembed": {
+  "type": "video",
+  "version": "1.0",
+  "html": "<iframe src=\"https://www.loom.com/embed/04f3804642e24f0fb2b42ddce62716d7\" frameborder=\"0\" width=\"3840\" height=\"2880\" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>",
+  "height": 2880,
+  "width": 3840,
+  "provider_name": "Loom",
+  "provider_url": "https://www.loom.com",
+  "thumbnail_height": 2880,
+  "thumbnail_width": 3840,
+  "thumbnail_url": "https://cdn.loom.com/sessions/thumbnails/04f3804642e24f0fb2b42ddce62716d7-00001.gif",
+  "duration": 21.668333,
+  "title": "Standing Lateral Knee Drive + Extension (R)"
+ }
+}

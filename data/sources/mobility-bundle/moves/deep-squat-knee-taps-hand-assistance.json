@@ -1,0 +1,37 @@
+{
+  "id": "deep-squat-knee-taps-hand-assistance",
+  "name": "Deep Squat Knee Taps with Hand Support",
+  "kind": "mobility",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+    "hips",
+    "knees",
+    "ankles",
+    "inner_thighs"
+  ],
+  "unilateral": false,
+  "description": "Sit in a deep squat with both hands on the floor in front. Turn one knee inward and lower it to the floor, then lift it back to the squat. Alternate knees.",
+  "cues": [
+    "Lean on the hands for balance.",
+    "Lower the knee gently.",
+    "Keep both feet planted."
+  ],
+  "mode": "reps",
+  "rep_s": 5.8,
+  "equipment": [],
+  "videos": [
+    "c926964f69c244009b6bb1c9201b1b36"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "mobility",
+    "limits": ""
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": "assisted-deep-squat-internal-rotations"
+  },
+  "confidence": "medium",
+  "notes": "Filmed in a gym from the front, about 2.9 s per knee. The dose says each side, but the knees always alternate, so unilateral is false. Same movement as assisted-deep-squat-internal-rotations and assisted-deep-squat-knee-taps."
+}

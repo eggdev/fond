@@ -1,0 +1,25 @@
+{
+ "provider": "loom",
+ "id": "c250f3cd6c574765ae7feb5b271a8230",
+ "share_url": "https://www.loom.com/share/c250f3cd6c574765ae7feb5b271a8230",
+ "oembed_url": "https://www.loom.com/v1/oembed?url=https%3A%2F%2Fwww.loom.com%2Fshare%2Fc250f3cd6c574765ae7feb5b271a8230",
+ "fetched_at": "2026-11-16T15:19:52Z",
+ "status": "ok",
+ "http_status": 200,
+ "error": null,
+ "blocks_linking": 3,
+ "oembed": {
+  "type": "video",
+  "version": "1.0",
+  "html": "<iframe src=\"https://www.loom.com/embed/c250f3cd6c574765ae7feb5b271a8230\" frameborder=\"0\" width=\"1706\" height=\"1280\" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>",
+  "height": 1280,
+  "width": 1706,
+  "provider_name": "Loom",
+  "provider_url": "https://www.loom.com",
+  "thumbnail_height": 1280,
+  "thumbnail_width": 1706,
+  "thumbnail_url": "https://cdn.loom.com/sessions/thumbnails/c250f3cd6c574765ae7feb5b271a8230-af1e330e99942d01.gif",
+  "duration": 27.433333,
+  "title": "Seated straight leg hip rotations"
+ }
+}

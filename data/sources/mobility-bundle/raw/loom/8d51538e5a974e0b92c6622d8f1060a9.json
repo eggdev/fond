@@ -1,0 +1,25 @@
+{
+ "provider": "loom",
+ "id": "8d51538e5a974e0b92c6622d8f1060a9",
+ "share_url": "https://www.loom.com/share/8d51538e5a974e0b92c6622d8f1060a9",
+ "oembed_url": "https://www.loom.com/v1/oembed?url=https%3A%2F%2Fwww.loom.com%2Fshare%2F8d51538e5a974e0b92c6622d8f1060a9",
+ "fetched_at": "2026-11-16T15:19:10Z",
+ "status": "ok",
+ "http_status": 200,
+ "error": null,
+ "blocks_linking": 1,
+ "oembed": {
+  "type": "video",
+  "version": "1.0",
+  "html": "<iframe src=\"https://www.loom.com/embed/8d51538e5a974e0b92c6622d8f1060a9\" frameborder=\"0\" width=\"1920\" height=\"1440\" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>",
+  "height": 1440,
+  "width": 1920,
+  "provider_name": "Loom",
+  "provider_url": "https://www.loom.com",
+  "thumbnail_height": 1440,
+  "thumbnail_width": 1920,
+  "thumbnail_url": "https://cdn.loom.com/sessions/thumbnails/8d51538e5a974e0b92c6622d8f1060a9-00001.gif",
+  "duration": 13.473333,
+  "title": "Dynamic Wall Calf Stretch (R)"
+ }
+}

@@ -1,0 +1,685 @@
+{
+ "title": "Bodyweight AMRAP, 20 minutes",
+ "note": "Made by scripts/plan_to_workout.py from the session plan bodyweight-amrap-20min.json. The checker's estimate of the session is 19:38; the times of steps that wait for 'done' and of clock blocks are estimates.",
+ "request": null,
+ "pacing": "self_paced",
+ "total_s": 1178,
+ "steps": [
+  {
+   "n": 1,
+   "start_s": 0,
+   "end_s": 40,
+   "phase": "warmup",
+   "exercise_id": "jumping-jack",
+   "name": "Jumping Jack",
+   "kind": "cardio",
+   "mode": "work_time",
+   "side": "both",
+   "reps": null,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [
+    "calves",
+    "shoulders",
+    "outer_thighs",
+    "inner_thighs"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "start",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Stand with the feet together and the arms by the sides. Jump the feet out wide while you swing the arms up overhead. Jump back to the start and keep going at a steady rhythm.",
+   "pace": "timed",
+   "amount": "0:40",
+   "section": "Warm up",
+   "cues": [
+    "Land softly on the balls of the feet.",
+    "Keep a steady rhythm.",
+    "Bring the arms all the way up each time."
+   ]
+  },
+  {
+   "n": 2,
+   "start_s": 45,
+   "end_s": 87,
+   "phase": "warmup",
+   "exercise_id": "alt-gate-openers",
+   "name": "Alternating Gate Openers",
+   "kind": "mobility",
+   "mode": "reps",
+   "side": "alternating",
+   "reps": 6,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [
+    "hips",
+    "glutes",
+    "inner_thighs",
+    "hip_flexors"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Stand on one leg and lift the other knee in front to hip height. Swing the bent knee out to the side as wide as you can, like a gate opening, then lower the foot. Repeat with the other leg.",
+   "pace": "timed",
+   "amount": "6 reps each side",
+   "section": "Warm up",
+   "cues": [
+    "Keep the lifted knee bent to a right angle.",
+    "Make the arc as wide as you can.",
+    "Stand tall on the supporting leg."
+   ]
+  },
+  {
+   "n": 3,
+   "start_s": 92,
+   "end_s": 127,
+   "phase": "warmup",
+   "exercise_id": "inchworm",
+   "name": "Inchworm",
+   "kind": "mobility",
+   "mode": "reps",
+   "side": "both",
+   "reps": 5,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [
+    "hamstrings",
+    "core",
+    "shoulders",
+    "calves",
+    "chest"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Stand and fold forward with the hands on the mat in front of the feet. Walk the hands forward step by step to a high plank. Walk them back toward the feet and stand up.",
+   "pace": "timed",
+   "amount": "5 reps",
+   "section": "Warm up",
+   "cues": [
+    "Keep the knees as straight as is comfortable.",
+    "Take small, even steps with the hands.",
+    "Hold the hips level when you reach the plank."
+   ]
+  },
+  {
+   "n": 4,
+   "start_s": 132,
+   "end_s": 168,
+   "phase": "warmup",
+   "exercise_id": "glute-bridge",
+   "name": "Glute Bridge",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "both",
+   "reps": 12,
+   "position": "supine",
+   "end_position": "supine",
+   "targets": [
+    "glutes",
+    "hamstrings",
+    "lower_back",
+    "core"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "position_change",
+    "evidence": 4,
+    "videos": 4
+   },
+   "description": "Lie on the back with the knees bent and the feet flat on the mat, hip width apart. Tuck the pelvis and press through the heels to lift the hips until the body is straight from the shoulders to the knees. Squeeze the glutes at the top, then lower slowly, or hold the top position.",
+   "pace": "timed",
+   "amount": "12 reps",
+   "section": "Warm up",
+   "cues": [
+    "Push through the heels.",
+    "Squeeze the glutes hard at the top.",
+    "Keep the ribs down so the lower back does not arch."
+   ]
+  },
+  {
+   "n": 5,
+   "start_s": 173,
+   "end_s": 203,
+   "phase": "warmup",
+   "exercise_id": "squat",
+   "name": "Bodyweight Squat",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "both",
+   "reps": 12,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [
+    "quads",
+    "glutes",
+    "hamstrings",
+    "core"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "position_change",
+    "evidence": 2,
+    "videos": 1
+   },
+   "description": "Stand with the feet hip-width apart or a little wider and the toes turned slightly out. Send the hips back and down until the thighs are about level with the floor, then stand up tall. You can also hold the low position.",
+   "pace": "timed",
+   "amount": "12 reps",
+   "section": "Warm up",
+   "cues": [
+    "Push the knees out in line with the toes.",
+    "Keep the heels flat on the floor.",
+    "Keep the chest up and the back long.",
+    "Squeeze the glutes at the top."
+   ]
+  },
+  {
+   "n": 6,
+   "start_s": 203,
+   "end_s": 221,
+   "phase": "main",
+   "exercise_id": "burpee",
+   "name": "Burpee",
+   "kind": "cardio",
+   "mode": "reps",
+   "side": "both",
+   "reps": 6,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [
+    "quads",
+    "chest",
+    "core",
+    "shoulders",
+    "triceps",
+    "glutes",
+    "calves"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Stand tall, then squat down and put the hands on the floor. Jump or step the feet back to a plank, lower the chest to the floor and push back up. Jump the feet back to the hands, stand up and finish with a small jump and a clap overhead.",
+   "pace": "waits",
+   "amount": "6 reps",
+   "section": "12 minute AMRAP",
+   "cues": [
+    "Land softly with bent knees.",
+    "Keep the body in one straight line in the plank.",
+    "Step the feet back and forward instead of jumping to make it easier."
+   ],
+   "clock": {
+    "id": 2,
+    "kind": "amrap",
+    "length_s": 720,
+    "list": [
+     "6 reps · Burpee",
+     "15 reps · Bodyweight Squat",
+     "10 reps · Push-Up",
+     "8 reps each side · Lunge",
+     "15 reps · Hollow Rock"
+    ],
+    "at": 0
+   }
+  },
+  {
+   "n": 7,
+   "start_s": 221,
+   "end_s": 258,
+   "phase": "main",
+   "exercise_id": "squat",
+   "name": "Bodyweight Squat",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "both",
+   "reps": 15,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [
+    "quads",
+    "glutes",
+    "hamstrings",
+    "core"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Stand with the feet hip-width apart or a little wider and the toes turned slightly out. Send the hips back and down until the thighs are about level with the floor, then stand up tall. You can also hold the low position.",
+   "pace": "waits",
+   "amount": "15 reps",
+   "section": "12 minute AMRAP",
+   "cues": [
+    "Push the knees out in line with the toes.",
+    "Keep the heels flat on the floor.",
+    "Keep the chest up and the back long.",
+    "Squeeze the glutes at the top."
+   ],
+   "clock": {
+    "id": 2,
+    "kind": "amrap",
+    "length_s": 720,
+    "list": [
+     "6 reps · Burpee",
+     "15 reps · Bodyweight Squat",
+     "10 reps · Push-Up",
+     "8 reps each side · Lunge",
+     "15 reps · Hollow Rock"
+    ],
+    "at": 1
+   }
+  },
+  {
+   "n": 8,
+   "start_s": 258,
+   "end_s": 278,
+   "phase": "main",
+   "exercise_id": "push-up",
+   "name": "Push-Up",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "both",
+   "reps": 10,
+   "position": "plank",
+   "end_position": "plank",
+   "targets": [
+    "chest",
+    "triceps",
+    "shoulders",
+    "core"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "position_change",
+    "evidence": 53,
+    "videos": 26
+   },
+   "description": "Start in a high plank with the hands a little wider than the shoulders. Bend the elbows to lower the chest close to the floor, then press back up to straight arms. Keep the body in one straight line.",
+   "pace": "waits",
+   "amount": "10 reps",
+   "section": "12 minute AMRAP",
+   "cues": [
+    "Keep the body straight from head to heels.",
+    "Let the elbows point back at an angle, not straight out.",
+    "Drop to the knees if you cannot keep the line."
+   ],
+   "clock": {
+    "id": 2,
+    "kind": "amrap",
+    "length_s": 720,
+    "list": [
+     "6 reps · Burpee",
+     "15 reps · Bodyweight Squat",
+     "10 reps · Push-Up",
+     "8 reps each side · Lunge",
+     "15 reps · Hollow Rock"
+    ],
+    "at": 2
+   }
+  },
+  {
+   "n": 9,
+   "start_s": 278,
+   "end_s": 302,
+   "phase": "main",
+   "exercise_id": "lunge",
+   "name": "Lunge",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "side_a",
+   "reps": 8,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [
+    "quads",
+    "glutes",
+    "hamstrings",
+    "core",
+    "calves"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "position_change",
+    "evidence": 25,
+    "videos": 15
+   },
+   "description": "Stand tall with the feet hip width apart. Step one foot forward and bend both knees until the back knee is just above the floor. Push off the front foot to stand again, then step with the other leg.",
+   "pace": "waits",
+   "amount": "8 reps",
+   "section": "12 minute AMRAP",
+   "cues": [
+    "Keep the chest up.",
+    "Keep the front knee in line with the toes.",
+    "Push through the whole front foot to stand."
+   ],
+   "clock": {
+    "id": 2,
+    "kind": "amrap",
+    "length_s": 720,
+    "list": [
+     "6 reps · Burpee",
+     "15 reps · Bodyweight Squat",
+     "10 reps · Push-Up",
+     "8 reps each side · Lunge",
+     "15 reps · Hollow Rock"
+    ],
+    "at": 3
+   }
+  },
+  {
+   "n": 10,
+   "start_s": 302,
+   "end_s": 326,
+   "phase": "main",
+   "exercise_id": "lunge",
+   "name": "Lunge",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "side_b",
+   "reps": 8,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [
+    "quads",
+    "glutes",
+    "hamstrings",
+    "core",
+    "calves"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Stand tall with the feet hip width apart. Step one foot forward and bend both knees until the back knee is just above the floor. Push off the front foot to stand again, then step with the other leg.",
+   "pace": "waits",
+   "amount": "8 reps",
+   "section": "12 minute AMRAP",
+   "cues": [
+    "Keep the chest up.",
+    "Keep the front knee in line with the toes.",
+    "Push through the whole front foot to stand."
+   ],
+   "clock": {
+    "id": 2,
+    "kind": "amrap",
+    "length_s": 720,
+    "list": [
+     "6 reps · Burpee",
+     "15 reps · Bodyweight Squat",
+     "10 reps · Push-Up",
+     "8 reps each side · Lunge",
+     "15 reps · Hollow Rock"
+    ],
+    "at": 3
+   }
+  },
+  {
+   "n": 11,
+   "start_s": 326,
+   "end_s": 342,
+   "phase": "main",
+   "exercise_id": "hollow-rock",
+   "name": "Hollow Rock",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "both",
+   "reps": 15,
+   "position": "supine",
+   "end_position": "supine",
+   "targets": [
+    "core",
+    "hip_flexors"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "position_change",
+    "evidence": 4,
+    "videos": 4
+   },
+   "description": "Lie on the back and lift into a hollow hold, with the shoulders and legs off the floor and the lower back pressed down. Keep that shape and rock from the upper back to the hips and back again.",
+   "pace": "waits",
+   "amount": "15 reps",
+   "section": "12 minute AMRAP",
+   "cues": [
+    "Hold the shape; the body moves as one piece.",
+    "Do not let the legs or shoulders touch down.",
+    "Keep the arms by the ears."
+   ],
+   "clock": {
+    "id": 2,
+    "kind": "amrap",
+    "length_s": 720,
+    "list": [
+     "6 reps · Burpee",
+     "15 reps · Bodyweight Squat",
+     "10 reps · Push-Up",
+     "8 reps each side · Lunge",
+     "15 reps · Hollow Rock"
+    ],
+    "at": 4
+   }
+  },
+  {
+   "n": 12,
+   "start_s": 923,
+   "end_s": 968,
+   "phase": "cooldown",
+   "exercise_id": "childs-pose",
+   "name": "Child's Pose",
+   "kind": "rest",
+   "mode": "hold",
+   "side": "both",
+   "reps": null,
+   "position": "kneeling",
+   "end_position": "kneeling",
+   "targets": [
+    "lower_back",
+    "hips",
+    "shoulders",
+    "lats"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "position_change",
+    "evidence": 1,
+    "videos": 1
+   },
+   "description": "Kneel and sit the hips back toward the heels. Rest the chest on the thighs and the forehead on the floor. Reach the arms forward or rest them by the sides, and breathe slowly.",
+   "pace": "timed",
+   "amount": "0:45",
+   "section": "Cool down",
+   "cues": [
+    "Let the hips sink toward the heels.",
+    "Let the lower back relax with each breath out.",
+    "Widen the knees if the belly feels squashed."
+   ]
+  },
+  {
+   "n": 13,
+   "start_s": 973,
+   "end_s": 1018,
+   "phase": "cooldown",
+   "exercise_id": "pigeon-pose",
+   "name": "Pigeon Pose",
+   "kind": "yoga_pose",
+   "mode": "hold",
+   "side": "side_a",
+   "reps": null,
+   "position": "prone",
+   "end_position": "prone",
+   "targets": [
+    "hips",
+    "glutes",
+    "hip_flexors"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "position_change",
+    "evidence": 8,
+    "videos": 7
+   },
+   "description": "From downward-facing dog, bring one knee forward behind the wrist on the same side and lower the hips, with the back leg long behind. Square the hips and fold forward over the front leg. Hold, then change sides.",
+   "pace": "timed",
+   "amount": "0:45",
+   "section": "Cool down",
+   "cues": [
+    "Keep the back leg in line with the body.",
+    "Put a cushion under the front hip if it stays high.",
+    "Relax a little deeper on each breath out."
+   ]
+  },
+  {
+   "n": 14,
+   "start_s": 1018,
+   "end_s": 1063,
+   "phase": "cooldown",
+   "exercise_id": "pigeon-pose",
+   "name": "Pigeon Pose",
+   "kind": "yoga_pose",
+   "mode": "hold",
+   "side": "side_b",
+   "reps": null,
+   "position": "prone",
+   "end_position": "prone",
+   "targets": [
+    "hips",
+    "glutes",
+    "hip_flexors"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "From downward-facing dog, bring one knee forward behind the wrist on the same side and lower the hips, with the back leg long behind. Square the hips and fold forward over the front leg. Hold, then change sides.",
+   "pace": "timed",
+   "amount": "0:45",
+   "section": "Cool down",
+   "cues": [
+    "Keep the back leg in line with the body.",
+    "Put a cushion under the front hip if it stays high.",
+    "Relax a little deeper on each breath out."
+   ]
+  },
+  {
+   "n": 15,
+   "start_s": 1068,
+   "end_s": 1098,
+   "phase": "cooldown",
+   "exercise_id": "supine-spinal-twist",
+   "name": "Supine Spinal Twist",
+   "kind": "stretch",
+   "mode": "hold",
+   "side": "side_a",
+   "reps": null,
+   "position": "supine",
+   "end_position": "supine",
+   "targets": [
+    "spine",
+    "lower_back",
+    "obliques",
+    "glutes",
+    "chest"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "position_change",
+    "evidence": 2,
+    "videos": 2
+   },
+   "description": "Lie on your back with the knees bent, the feet on the mat and the arms open wide. Let both knees drop to one side and turn the head the other way, then hold. Change sides, or sway the knees slowly from side to side.",
+   "pace": "timed",
+   "amount": "0:30",
+   "section": "Cool down",
+   "cues": [
+    "Keep both shoulders on the mat.",
+    "Keep the knees and feet together.",
+    "Breathe out to let the knees sink lower."
+   ]
+  },
+  {
+   "n": 16,
+   "start_s": 1098,
+   "end_s": 1128,
+   "phase": "cooldown",
+   "exercise_id": "supine-spinal-twist",
+   "name": "Supine Spinal Twist",
+   "kind": "stretch",
+   "mode": "hold",
+   "side": "side_b",
+   "reps": null,
+   "position": "supine",
+   "end_position": "supine",
+   "targets": [
+    "spine",
+    "lower_back",
+    "obliques",
+    "glutes",
+    "chest"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Lie on your back with the knees bent, the feet on the mat and the arms open wide. Let both knees drop to one side and turn the head the other way, then hold. Change sides, or sway the knees slowly from side to side.",
+   "pace": "timed",
+   "amount": "0:30",
+   "section": "Cool down",
+   "cues": [
+    "Keep both shoulders on the mat.",
+    "Keep the knees and feet together.",
+    "Breathe out to let the knees sink lower."
+   ]
+  },
+  {
+   "n": 17,
+   "start_s": 1133,
+   "end_s": 1178,
+   "phase": "cooldown",
+   "exercise_id": "corpse-pose",
+   "name": "Corpse Pose",
+   "kind": "rest",
+   "mode": "hold",
+   "side": "both",
+   "reps": null,
+   "position": "supine",
+   "end_position": "supine",
+   "targets": [
+    "spine"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Lie flat on the back with the arms by the sides and the palms up, or with the knees bent. Close the eyes and breathe softly. Let every part of the body go heavy and relax.",
+   "pace": "timed",
+   "amount": "0:45",
+   "section": "Cool down",
+   "cues": [
+    "Let the feet fall open and the palms face up.",
+    "Relax the face, the jaw and the shoulders.",
+    "Let each breath out be slow and long."
+   ]
+  }
+ ]
+}

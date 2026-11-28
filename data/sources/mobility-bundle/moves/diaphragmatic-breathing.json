@@ -1,0 +1,34 @@
+{
+  "id": "diaphragmatic-breathing",
+  "name": "Diaphragmatic Breathing",
+  "kind": "breath",
+  "position": "seated",
+  "end_position": "seated",
+  "targets": [
+    "core"
+  ],
+  "unilateral": false,
+  "description": "Sit cross-legged and tall with the hands resting on the feet or knees. Breathe in slowly through the nose so the belly swells, then breathe out slowly and let it fall, with the chest and shoulders quiet.",
+  "cues": [
+    "Let the belly move, not the chest.",
+    "Make each breath out longer than the breath in.",
+    "Keep the shoulders soft."
+  ],
+  "mode": "hold",
+  "rep_s": null,
+  "equipment": [],
+  "videos": [
+    "7fab9e8b5f4244ac879087e1bc40a626"
+  ],
+  "animation": {
+    "status": "none",
+    "motion": null,
+    "limits": "The only movement is breathing; a still seated figure would show nothing useful and the belly cannot move on the figure."
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "high",
+  "notes": "Filmed from the front, seated cross-legged on a table, hands on the feet. The text mentions one hand on the chest and one on the belly; the clip keeps both hands low, so the card follows the clip. A seated_cross_legged hold could be used if a figure is wanted."
+}

@@ -1,0 +1,25 @@
+{
+ "provider": "loom",
+ "id": "c9ac3c82235b41a6af81dee0fbec2bb9",
+ "share_url": "https://www.loom.com/share/c9ac3c82235b41a6af81dee0fbec2bb9",
+ "oembed_url": "https://www.loom.com/v1/oembed?url=https%3A%2F%2Fwww.loom.com%2Fshare%2Fc9ac3c82235b41a6af81dee0fbec2bb9",
+ "fetched_at": "2026-11-16T15:20:01Z",
+ "status": "ok",
+ "http_status": 200,
+ "error": null,
+ "blocks_linking": 4,
+ "oembed": {
+  "type": "video",
+  "version": "1.0",
+  "html": "<iframe src=\"https://www.loom.com/embed/c9ac3c82235b41a6af81dee0fbec2bb9\" frameborder=\"0\" width=\"1920\" height=\"1440\" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>",
+  "height": 1440,
+  "width": 1920,
+  "provider_name": "Loom",
+  "provider_url": "https://www.loom.com",
+  "thumbnail_height": 1440,
+  "thumbnail_width": 1920,
+  "thumbnail_url": "https://cdn.loom.com/sessions/thumbnails/c9ac3c82235b41a6af81dee0fbec2bb9-00001.gif",
+  "duration": 24.18,
+  "title": "Cobra Lateral Shifts "
+ }
+}

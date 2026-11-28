@@ -1,0 +1,221 @@
+{
+  "video_id": "r1FNRH-mG2E",
+  "title": "Best Arm Tone & Definition Class ♥ 5 Minute Miracle",
+  "url": "https://www.youtube.com/watch?v=r1FNRH-mG2E",
+  "duration_s": 290,
+  "workout_start_s": 34,
+  "workout_end_s": 235,
+  "style": "pilates",
+  "focus": [
+    "shoulders",
+    "arms",
+    "chest",
+    "upper_back"
+  ],
+  "equipment": [],
+  "notes": "Short arm routine with no equipment. The arms stay lifted for the whole workout. The narration does not say whether it is done standing or seated; standing is assumed.",
+  "segments": [
+    {
+      "n": 1,
+      "start_s": 34,
+      "end_s": 63,
+      "phase": "main",
+      "name": "Arm Circles Forward",
+      "exercise_id": "arm-circles-forward",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "standing",
+      "side": "both",
+      "reps": 20,
+      "variation": "hands in fists",
+      "targets": [
+        "shoulders",
+        "arms"
+      ],
+      "description": "Extend both arms out to the sides at shoulder height with tight fists. Draw small circles in the forward direction.",
+      "cues": [
+        "Drop the shoulders away from the ears",
+        "Keep the elbows as straight as possible"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 2,
+      "start_s": 63,
+      "end_s": 75,
+      "phase": "main",
+      "name": "Arm Circles Backward",
+      "exercise_id": "arm-circles-backward",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "standing",
+      "side": "both",
+      "reps": 20,
+      "variation": "hands in fists",
+      "targets": [
+        "shoulders",
+        "arms"
+      ],
+      "description": "With both arms out to the sides at shoulder height and the hands in fists, draw small circles in the backward direction.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 3,
+      "start_s": 75,
+      "end_s": 84,
+      "phase": "main",
+      "name": "Lateral Arm Hold",
+      "exercise_id": "lateral-arm-hold",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "standing",
+      "side": "both",
+      "reps": null,
+      "variation": "hands in fists",
+      "targets": [
+        "shoulders",
+        "arms"
+      ],
+      "description": "Hold both arms still, straight out to the sides at shoulder height.",
+      "cues": [
+        "Do not drop the arms",
+        "Breathe"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 4,
+      "start_s": 84,
+      "end_s": 105,
+      "phase": "main",
+      "name": "Rear Arm Pulses",
+      "exercise_id": "rear-arm-pulses",
+      "kind": "strength",
+      "mode": "pulse",
+      "position": "standing",
+      "side": "both",
+      "reps": 20,
+      "targets": [
+        "upper_back",
+        "shoulders",
+        "arms"
+      ],
+      "description": "Reach both straight arms back behind the body. Press them back in small pulses.",
+      "cues": [
+        "Squeeze the shoulder blades together"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 5,
+      "start_s": 105,
+      "end_s": 143,
+      "phase": "main",
+      "name": "Shoulder External Rotation",
+      "exercise_id": "shoulder-external-rotation",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "standing",
+      "side": "both",
+      "reps": 20,
+      "variation": "elbows bent at shoulder height",
+      "targets": [
+        "shoulders",
+        "upper_back"
+      ],
+      "description": "Open the hands and bend the elbows with the upper arms out at shoulder height and the forearms pointing up. Rotate the forearms down until the hands point toward the floor, then rotate them back up.",
+      "cues": [
+        "Keep the upper arms lifted"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "n": 6,
+      "start_s": 143,
+      "end_s": 176,
+      "phase": "main",
+      "name": "Bent-Arm Elbow Squeeze",
+      "exercise_id": "bent-arm-elbow-squeeze",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "standing",
+      "side": "both",
+      "reps": 20,
+      "targets": [
+        "chest",
+        "shoulders",
+        "upper_back"
+      ],
+      "description": "With the elbows bent and lifted to shoulder height and the forearms pointing up, bring the elbows together in front of the face, then open them wide to the sides.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 7,
+      "start_s": 176,
+      "end_s": 180,
+      "phase": "main",
+      "name": "Lateral Arm Hold",
+      "exercise_id": "lateral-arm-hold",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "standing",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "shoulders",
+        "arms"
+      ],
+      "description": "Open the arms straight out to the sides at shoulder height and hold.",
+      "cues": [
+        "Breathe"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 8,
+      "start_s": 180,
+      "end_s": 216,
+      "phase": "main",
+      "name": "Front, Overhead and Side Arm Raises",
+      "exercise_id": "front-overhead-and-side-arm-raises",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "standing",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "shoulders",
+        "arms",
+        "upper_back"
+      ],
+      "description": "With straight arms, move through three positions in a loop: arms straight up to the sky, arms forward at center, then arms out to the sides at shoulder height.",
+      "cues": [
+        "Keep the elbows as straight as possible",
+        "Do not drop the arms down"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "n": 9,
+      "start_s": 216,
+      "end_s": 235,
+      "phase": "main",
+      "name": "Angel Arm Pumps",
+      "exercise_id": "angel-arm-pumps",
+      "kind": "strength",
+      "mode": "pulse",
+      "position": "standing",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "shoulders",
+        "upper_back"
+      ],
+      "description": "Hold both straight arms out to the sides. Pump them upward in small fast pulses.",
+      "cues": [],
+      "confidence": "medium"
+    }
+  ]
+}

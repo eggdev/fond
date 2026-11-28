@@ -1,0 +1,743 @@
+{
+ "title": "Strength circuit (sample)",
+ "note": "SAMPLE DATA, written by hand. It does not come from the source videos and was not made by scripts/compose_workout.py. It is the only self-paced workout in the project, kept to exercise that path in the player and the tests. The times of a rep step are an estimate.",
+ "request": null,
+ "pacing": "self_paced",
+ "total_s": 975,
+ "steps": [
+  {
+   "n": 1,
+   "start_s": 0,
+   "end_s": 30,
+   "phase": "warmup",
+   "exercise_id": "squat",
+   "name": "Squat",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "both",
+   "reps": 10,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [
+    "quads",
+    "glutes",
+    "core"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "start",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Stand with the feet hip-width apart or wider. Sit the hips back and down as if into a chair, then stand back up, or hold low."
+  },
+  {
+   "n": 2,
+   "start_s": 35,
+   "end_s": 65,
+   "phase": "warmup",
+   "exercise_id": "high-plank",
+   "name": "High Plank",
+   "kind": "strength",
+   "mode": "hold",
+   "side": "both",
+   "reps": null,
+   "position": "plank",
+   "end_position": "plank",
+   "targets": [
+    "core",
+    "shoulders",
+    "arms"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "position_change",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Hold a straight-arm plank with the hands under the shoulders and the body in a straight line from head to heels."
+  },
+  {
+   "n": 3,
+   "start_s": 65,
+   "end_s": 95,
+   "phase": "warmup",
+   "exercise_id": "mountain-climber",
+   "name": "Mountain Climber",
+   "kind": "cardio",
+   "mode": "reps",
+   "side": "alternating",
+   "reps": 20,
+   "position": "plank",
+   "end_position": "plank",
+   "targets": [
+    "core",
+    "shoulders",
+    "hips"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "From high plank, drive one knee toward the chest and step it back, then drive the other knee in. Move slowly or at a fast running pace."
+  },
+  {
+   "n": 4,
+   "start_s": 100,
+   "end_s": 145,
+   "phase": "main",
+   "exercise_id": "squat",
+   "name": "Squat",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "both",
+   "reps": 12,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [
+    "quads",
+    "glutes",
+    "core"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "position_change",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Stand with the feet hip-width apart or wider. Sit the hips back and down as if into a chair, then stand back up, or hold low.",
+   "load": "2 × 15 lb",
+   "round": 1
+  },
+  {
+   "n": 5,
+   "start_s": 145,
+   "end_s": 165,
+   "phase": "main",
+   "exercise_id": "recover",
+   "name": "Recover",
+   "kind": "rest",
+   "mode": "hold",
+   "side": "both",
+   "reps": null,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Rest. Breathe, shake out the arms and legs, and get ready for the next move.",
+   "round": 1,
+   "rest": true
+  },
+  {
+   "n": 6,
+   "start_s": 170,
+   "end_s": 205,
+   "phase": "main",
+   "exercise_id": "push-up",
+   "name": "Push-Up",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "both",
+   "reps": 10,
+   "position": "plank",
+   "end_position": "plank",
+   "targets": [
+    "chest",
+    "arms",
+    "shoulders",
+    "core"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "position_change",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "From high plank on the toes, bend the elbows to lower the chest toward the mat, then press back up. The elbows can open slightly or bend straight back along the ribs.",
+   "round": 1
+  },
+  {
+   "n": 7,
+   "start_s": 205,
+   "end_s": 225,
+   "phase": "main",
+   "exercise_id": "recover",
+   "name": "Recover",
+   "kind": "rest",
+   "mode": "hold",
+   "side": "both",
+   "reps": null,
+   "position": "plank",
+   "end_position": "plank",
+   "targets": [],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Rest. Breathe, shake out the arms and legs, and get ready for the next move.",
+   "round": 1,
+   "rest": true
+  },
+  {
+   "n": 8,
+   "start_s": 230,
+   "end_s": 275,
+   "phase": "main",
+   "exercise_id": "glute-bridge",
+   "name": "Glute Bridge",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "both",
+   "reps": 15,
+   "position": "supine",
+   "end_position": "supine",
+   "targets": [
+    "glutes",
+    "hamstrings",
+    "lower_back"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "position_change",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Lie on the back with the knees bent and the feet flat on the mat. Press through the feet to lift the hips, then hold or lower and lift again.",
+   "load": "1 × 35 lb",
+   "round": 1
+  },
+  {
+   "n": 9,
+   "start_s": 275,
+   "end_s": 305,
+   "phase": "main",
+   "exercise_id": "glute-bridge",
+   "name": "Glute Bridge",
+   "kind": "strength",
+   "mode": "hold",
+   "side": "both",
+   "reps": null,
+   "position": "supine",
+   "end_position": "supine",
+   "targets": [
+    "glutes",
+    "hamstrings",
+    "lower_back"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Lie on the back with the knees bent and the feet flat on the mat. Press through the feet to lift the hips, then hold or lower and lift again.",
+   "load": "1 × 35 lb",
+   "round": 1
+  },
+  {
+   "n": 10,
+   "start_s": 305,
+   "end_s": 350,
+   "phase": "main",
+   "exercise_id": "recover",
+   "name": "Recover",
+   "kind": "rest",
+   "mode": "hold",
+   "side": "both",
+   "reps": null,
+   "position": "supine",
+   "end_position": "supine",
+   "targets": [],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Rest. Breathe, shake out the arms and legs, and get ready for the next move.",
+   "round": 1,
+   "rest": true
+  },
+  {
+   "n": 11,
+   "start_s": 355,
+   "end_s": 395,
+   "phase": "main",
+   "exercise_id": "squat",
+   "name": "Squat",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "both",
+   "reps": 10,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [
+    "quads",
+    "glutes",
+    "core"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "position_change",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Stand with the feet hip-width apart or wider. Sit the hips back and down as if into a chair, then stand back up, or hold low.",
+   "load": "2 × 20 lb",
+   "round": 2
+  },
+  {
+   "n": 12,
+   "start_s": 395,
+   "end_s": 415,
+   "phase": "main",
+   "exercise_id": "recover",
+   "name": "Recover",
+   "kind": "rest",
+   "mode": "hold",
+   "side": "both",
+   "reps": null,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Rest. Breathe, shake out the arms and legs, and get ready for the next move.",
+   "round": 2,
+   "rest": true
+  },
+  {
+   "n": 13,
+   "start_s": 420,
+   "end_s": 455,
+   "phase": "main",
+   "exercise_id": "push-up",
+   "name": "Push-Up",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "both",
+   "reps": 10,
+   "position": "plank",
+   "end_position": "plank",
+   "targets": [
+    "chest",
+    "arms",
+    "shoulders",
+    "core"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "position_change",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "From high plank on the toes, bend the elbows to lower the chest toward the mat, then press back up. The elbows can open slightly or bend straight back along the ribs.",
+   "round": 2
+  },
+  {
+   "n": 14,
+   "start_s": 455,
+   "end_s": 475,
+   "phase": "main",
+   "exercise_id": "recover",
+   "name": "Recover",
+   "kind": "rest",
+   "mode": "hold",
+   "side": "both",
+   "reps": null,
+   "position": "plank",
+   "end_position": "plank",
+   "targets": [],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Rest. Breathe, shake out the arms and legs, and get ready for the next move.",
+   "round": 2,
+   "rest": true
+  },
+  {
+   "n": 15,
+   "start_s": 480,
+   "end_s": 520,
+   "phase": "main",
+   "exercise_id": "glute-bridge",
+   "name": "Glute Bridge",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "both",
+   "reps": 12,
+   "position": "supine",
+   "end_position": "supine",
+   "targets": [
+    "glutes",
+    "hamstrings",
+    "lower_back"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "position_change",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Lie on the back with the knees bent and the feet flat on the mat. Press through the feet to lift the hips, then hold or lower and lift again.",
+   "load": "1 × 45 lb",
+   "round": 2
+  },
+  {
+   "n": 16,
+   "start_s": 520,
+   "end_s": 550,
+   "phase": "main",
+   "exercise_id": "glute-bridge",
+   "name": "Glute Bridge",
+   "kind": "strength",
+   "mode": "hold",
+   "side": "both",
+   "reps": null,
+   "position": "supine",
+   "end_position": "supine",
+   "targets": [
+    "glutes",
+    "hamstrings",
+    "lower_back"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Lie on the back with the knees bent and the feet flat on the mat. Press through the feet to lift the hips, then hold or lower and lift again.",
+   "load": "1 × 45 lb",
+   "round": 2
+  },
+  {
+   "n": 17,
+   "start_s": 550,
+   "end_s": 595,
+   "phase": "main",
+   "exercise_id": "recover",
+   "name": "Recover",
+   "kind": "rest",
+   "mode": "hold",
+   "side": "both",
+   "reps": null,
+   "position": "supine",
+   "end_position": "supine",
+   "targets": [],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Rest. Breathe, shake out the arms and legs, and get ready for the next move.",
+   "round": 2,
+   "rest": true
+  },
+  {
+   "n": 18,
+   "start_s": 600,
+   "end_s": 635,
+   "phase": "main",
+   "exercise_id": "squat",
+   "name": "Squat",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "both",
+   "reps": 8,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [
+    "quads",
+    "glutes",
+    "core"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "position_change",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Stand with the feet hip-width apart or wider. Sit the hips back and down as if into a chair, then stand back up, or hold low.",
+   "load": "2 × 25 lb",
+   "round": 3
+  },
+  {
+   "n": 19,
+   "start_s": 635,
+   "end_s": 655,
+   "phase": "main",
+   "exercise_id": "recover",
+   "name": "Recover",
+   "kind": "rest",
+   "mode": "hold",
+   "side": "both",
+   "reps": null,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Rest. Breathe, shake out the arms and legs, and get ready for the next move.",
+   "round": 3,
+   "rest": true
+  },
+  {
+   "n": 20,
+   "start_s": 660,
+   "end_s": 690,
+   "phase": "main",
+   "exercise_id": "push-up",
+   "name": "Push-Up",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "both",
+   "reps": 8,
+   "position": "plank",
+   "end_position": "plank",
+   "targets": [
+    "chest",
+    "arms",
+    "shoulders",
+    "core"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "position_change",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "From high plank on the toes, bend the elbows to lower the chest toward the mat, then press back up. The elbows can open slightly or bend straight back along the ribs.",
+   "round": 3
+  },
+  {
+   "n": 21,
+   "start_s": 690,
+   "end_s": 710,
+   "phase": "main",
+   "exercise_id": "recover",
+   "name": "Recover",
+   "kind": "rest",
+   "mode": "hold",
+   "side": "both",
+   "reps": null,
+   "position": "plank",
+   "end_position": "plank",
+   "targets": [],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Rest. Breathe, shake out the arms and legs, and get ready for the next move.",
+   "round": 3,
+   "rest": true
+  },
+  {
+   "n": 22,
+   "start_s": 715,
+   "end_s": 750,
+   "phase": "main",
+   "exercise_id": "glute-bridge",
+   "name": "Glute Bridge",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "both",
+   "reps": 10,
+   "position": "supine",
+   "end_position": "supine",
+   "targets": [
+    "glutes",
+    "hamstrings",
+    "lower_back"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "position_change",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Lie on the back with the knees bent and the feet flat on the mat. Press through the feet to lift the hips, then hold or lower and lift again.",
+   "load": "1 × 55 lb",
+   "round": 3
+  },
+  {
+   "n": 23,
+   "start_s": 750,
+   "end_s": 780,
+   "phase": "main",
+   "exercise_id": "glute-bridge",
+   "name": "Glute Bridge",
+   "kind": "strength",
+   "mode": "hold",
+   "side": "both",
+   "reps": null,
+   "position": "supine",
+   "end_position": "supine",
+   "targets": [
+    "glutes",
+    "hamstrings",
+    "lower_back"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Lie on the back with the knees bent and the feet flat on the mat. Press through the feet to lift the hips, then hold or lower and lift again.",
+   "load": "1 × 55 lb",
+   "round": 3
+  },
+  {
+   "n": 24,
+   "start_s": 785,
+   "end_s": 815,
+   "phase": "main",
+   "exercise_id": "jump-squat",
+   "name": "Jump Squat",
+   "kind": "cardio",
+   "mode": "reps",
+   "side": "both",
+   "reps": 12,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [
+    "quads",
+    "glutes",
+    "inner_thighs"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "position_change",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Stand with the feet together. Jump the feet out wide into a low squat, then jump them back together."
+  },
+  {
+   "n": 25,
+   "start_s": 820,
+   "end_s": 865,
+   "phase": "main",
+   "exercise_id": "high-plank",
+   "name": "High Plank",
+   "kind": "strength",
+   "mode": "hold",
+   "side": "both",
+   "reps": null,
+   "position": "plank",
+   "end_position": "plank",
+   "targets": [
+    "core",
+    "shoulders",
+    "arms"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "position_change",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Hold a straight-arm plank with the hands under the shoulders and the body in a straight line from head to heels."
+  },
+  {
+   "n": 26,
+   "start_s": 870,
+   "end_s": 910,
+   "phase": "cooldown",
+   "exercise_id": "childs-pose",
+   "name": "Child's Pose",
+   "kind": "rest",
+   "mode": "hold",
+   "side": "both",
+   "reps": null,
+   "position": "kneeling",
+   "end_position": "kneeling",
+   "targets": [
+    "lower_back",
+    "hips",
+    "shoulders"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "position_change",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Kneel and sit the hips back toward the heels. Rest the chest on the thighs and the forehead on the mat, with the arms reaching forward or resting by the sides."
+  },
+  {
+   "n": 27,
+   "start_s": 915,
+   "end_s": 945,
+   "phase": "cooldown",
+   "exercise_id": "supine-hamstring-stretch",
+   "name": "Supine Hamstring Stretch",
+   "kind": "stretch",
+   "mode": "hold",
+   "side": "side_a",
+   "reps": null,
+   "position": "supine",
+   "end_position": "supine",
+   "targets": [
+    "hamstrings",
+    "calves"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "position_change",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Lie on the back and raise one straight leg. Hold the back of the thigh or the ankle and pull the leg gently toward you, with the other leg on or just above the mat."
+  },
+  {
+   "n": 28,
+   "start_s": 945,
+   "end_s": 975,
+   "phase": "cooldown",
+   "exercise_id": "supine-hamstring-stretch",
+   "name": "Supine Hamstring Stretch",
+   "kind": "stretch",
+   "mode": "hold",
+   "side": "side_b",
+   "reps": null,
+   "position": "supine",
+   "end_position": "supine",
+   "targets": [
+    "hamstrings",
+    "calves"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Lie on the back and raise one straight leg. Hold the back of the thigh or the ankle and pull the leg gently toward you, with the other leg on or just above the mat."
+  }
+ ]
+}

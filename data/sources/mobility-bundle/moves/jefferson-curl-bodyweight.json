@@ -1,0 +1,37 @@
+{
+  "id": "jefferson-curl-bodyweight",
+  "name": "Bodyweight Jefferson Curl",
+  "kind": "mobility",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+    "spine",
+    "hamstrings",
+    "lower_back",
+    "upper_back"
+  ],
+  "unilateral": false,
+  "description": "Stand tall with the fingers laced behind the head and the elbows out. Tuck the chin and curl forward one section of the spine at a time until the head hangs low by the shins, legs nearly straight. Pause, then uncurl slowly from the lower back up, with the head coming up last.",
+  "cues": [
+    "Go slowly and feel each part of the back bend.",
+    "Let the arms add a little weight, do not pull the head.",
+    "Keep the knees soft but mostly straight."
+  ],
+  "mode": "reps",
+  "rep_s": 11,
+  "equipment": [],
+  "videos": [
+    "b3233a8a26754104841824b8a87ba414"
+  ],
+  "animation": {
+    "status": "approximate",
+    "motion": "own",
+    "limits": "The spine is one straight segment, so the curl down and up is drawn as a hip hinge with the head dropping first."
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "Filmed from the side. A slow version, about 11 s per rep with a short pause at the bottom; at the top the coach lifts the chest slightly. The clip of forward-fold-to-standing-reach shows the same roll-down at a faster tempo; this card has its own motion only because the cycle time differs."
+}

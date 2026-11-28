@@ -1,0 +1,2462 @@
+{
+ "can-can": {
+  "kind": "strength",
+  "patterns": [
+   "rotation"
+  ],
+  "targets": {
+   "primary": [
+    "obliques",
+    "core"
+   ],
+   "secondary": [
+    "hip_flexors"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "circuit"
+  ],
+  "position": "seated",
+  "end_position": "seated",
+  "side_mode": "alternating",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    6,
+    12
+   ]
+  },
+  "rep_s": 2,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "russian-twist",
+   "windshield-wipers"
+  ],
+  "related": [],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Sit and lean back onto the forearms, with the knees bent toward the chest and the feet off the floor. Sway both knees together down to one side, then lift them through the middle and over to the other side.",
+  "cues": [
+   "Keep the feet off the floor the whole time.",
+   "Move the knees together as one unit.",
+   "Turn from the waist, not from the shoulders."
+  ],
+  "confidence": "medium",
+  "notes": ""
+ },
+ "chair-pose-heel-raise": {
+  "kind": "strength",
+  "patterns": [
+   "squat",
+   "isolation_lower"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "calves"
+   ],
+   "secondary": [
+    "glutes",
+    "upper_back"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "circuit"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    15
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "chair-pose",
+   "tiptoe-squat"
+  ],
+  "related": [
+   "chair-pose"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Sit back into Chair Pose with the knees bent and the arms reaching up. Lift the heels and at the same time pull the elbows down into cactus arms, then lower the heels and reach the arms up again.",
+  "cues": [
+   "Stay low in the squat as the heels lift.",
+   "Squeeze the shoulder blades together on the cactus arms.",
+   "Keep the weight over the balls of the feet."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "chair-to-warrior-i": {
+  "kind": "strength",
+  "patterns": [
+   "lunge",
+   "pose_flow"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "hips",
+    "hip_flexors"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "circuit"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "work_time",
+   "reps"
+  ],
+  "default_mode": "work_time",
+  "typical": {
+   "work_s": [
+    20,
+    40
+   ],
+   "reps": [
+    5,
+    10
+   ]
+  },
+  "rep_s": 4,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "reverse-lunge",
+   "chair-pose"
+  ],
+  "related": [
+   "chair-pose",
+   "warrior-i"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Start in Chair Pose with the hands together at the chest. Step one foot back into Warrior I, then step it forward to Chair Pose again. Repeat on the same leg, then change sides.",
+  "cues": [
+   "Stay low as you step back and forward.",
+   "Square the hips to the front in Warrior I.",
+   "Keep the front knee over the ankle."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "chaturanga": {
+  "kind": "strength",
+  "patterns": [
+   "push_horizontal",
+   "core_brace"
+  ],
+  "targets": {
+   "primary": [
+    "triceps",
+    "chest",
+    "core"
+   ],
+   "secondary": [
+    "shoulders"
+   ]
+  },
+  "fits": [
+   "flow",
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "plank",
+  "end_position": "plank",
+  "side_mode": "both",
+  "dose_modes": [
+   "hold"
+  ],
+  "default_mode": "hold",
+  "typical": {
+   "hold_s": [
+    5,
+    15
+   ]
+  },
+  "rep_s": null,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "high-plank",
+   "push-up"
+  ],
+  "related": [
+   "push-up"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Start in a high plank. Bend the elbows straight back along the ribs and lower the body as one straight line until it hovers just above the mat. Hold there, then press back up or lower to the mat.",
+  "cues": [
+   "Keep the elbows tight against the ribs.",
+   "Stop when the elbows reach about a right angle.",
+   "Keep the hips in line with the shoulders."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "childs-pose-to-plank": {
+  "kind": "strength",
+  "patterns": [
+   "core_brace"
+  ],
+  "targets": {
+   "primary": [
+    "core",
+    "shoulders"
+   ],
+   "secondary": [
+    "triceps",
+    "hips"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "circuit",
+   "conditioning"
+  ],
+  "position": "plank",
+  "end_position": "plank",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    12
+   ]
+  },
+  "rep_s": 2,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "plank-rock"
+  ],
+  "related": [
+   "childs-pose"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Start in a high plank. Bend the knees and push the hips back toward the heels into Child's Pose, keeping the hands in place. Then drive forward quickly into the high plank again.",
+  "cues": [
+   "Sit the hips as close to the heels as you can.",
+   "Push forward with power into the plank.",
+   "Keep the hands fixed on the mat."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "clamshell": {
+  "kind": "strength",
+  "patterns": [
+   "isolation_lower"
+  ],
+  "targets": {
+   "primary": [
+    "glutes",
+    "outer_thighs"
+   ],
+   "secondary": [
+    "hips"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "circuit"
+  ],
+  "position": "side_lying",
+  "end_position": "side_lying",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "reps",
+   "hold"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    10,
+    20
+   ],
+   "hold_s": [
+    15,
+    30
+   ]
+  },
+  "rep_s": 2,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": true,
+  "equipment": [],
+  "substitutes": [
+   "side-lying-leg-lift",
+   "fire-hydrant-kick"
+  ],
+  "related": [],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Lie on one side with the knees bent and the feet together. Keep the feet touching and lift the top knee open, then close it slowly, or hold it open. Do all the reps on one side, then change sides.",
+  "cues": [
+   "Keep the feet together as the knee opens.",
+   "Do not let the top hip roll back.",
+   "Open only as far as the pelvis stays still."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "clamshell-kick": {
+  "kind": "strength",
+  "patterns": [
+   "isolation_lower"
+  ],
+  "targets": {
+   "primary": [
+    "glutes",
+    "outer_thighs"
+   ],
+   "secondary": [
+    "hips",
+    "quads"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "circuit"
+  ],
+  "position": "side_lying",
+  "end_position": "side_lying",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    15
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "clamshell"
+  ],
+  "related": [
+   "clamshell"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Lie on one side in the clamshell position with the knees bent. Open the top knee, straighten the top leg out long, then bend it back so the feet meet and close the knees.",
+  "cues": [
+   "Straighten the leg with control, do not swing it.",
+   "Keep the upper body still.",
+   "Keep the hips stacked."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "clapping-lunge": {
+  "kind": "strength",
+  "patterns": [
+   "lunge"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "hamstrings",
+    "calves"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "circuit"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    10,
+    15
+   ]
+  },
+  "rep_s": 2,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "lunge",
+   "reverse-lunge"
+  ],
+  "related": [],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Stand in a long split stance. Straighten both legs and clap the hands overhead, then bend both knees into a deep lunge and clap the hands under the front thigh. Do all the reps, then change legs.",
+  "cues": [
+   "Lower the back knee close to the floor.",
+   "Breathe in as you rise and out as you lower.",
+   "Keep the chest up as you clap under the leg."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "corkscrew": {
+  "kind": "strength",
+  "patterns": [
+   "rotation",
+   "core_brace"
+  ],
+  "targets": {
+   "primary": [
+    "core",
+    "obliques"
+   ],
+   "secondary": [
+    "hip_flexors"
+   ]
+  },
+  "fits": [
+   "flow",
+   "circuit"
+  ],
+  "position": "supine",
+  "end_position": "supine",
+  "side_mode": "alternating",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    3,
+    6
+   ]
+  },
+  "rep_s": 4,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "windshield-wipers",
+   "double-leg-lower"
+  ],
+  "related": [],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Lie on the back, or lean on the forearms, with both legs straight up and together. Draw a big circle with the legs in one direction, then circle the other way.",
+  "cues": [
+   "Keep the legs pressed together.",
+   "Make the circle only as big as the lower back stays steady.",
+   "Bend the knees a little to make it easier."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "crab-walk": {
+  "kind": "strength",
+  "patterns": [
+   "locomotion"
+  ],
+  "targets": {
+   "primary": [
+    "shoulders",
+    "triceps"
+   ],
+   "secondary": [
+    "glutes",
+    "core",
+    "hamstrings"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "conditioning"
+  ],
+  "position": "other",
+  "end_position": "other",
+  "side_mode": "both",
+  "dose_modes": [
+   "distance",
+   "work_time"
+  ],
+  "default_mode": "distance",
+  "typical": {
+   "distance_m": [
+    10,
+    20
+   ],
+   "work_s": [
+    20,
+    40
+   ]
+  },
+  "rep_s": null,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "open_floor",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "reverse-tabletop"
+  ],
+  "related": [],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Sit on the floor with the hands behind the hips and the feet flat, then lift the hips. Walk on the hands and feet, feet first or hands first, and keep the hips off the floor.",
+  "cues": [
+   "Keep the hips lifted the whole time.",
+   "Point the fingers toward the feet or out to the sides.",
+   "Take small, quick steps with hands and feet."
+  ],
+  "confidence": "medium",
+  "notes": "Position is a reverse tabletop on hands and feet, face up; no position word fits, so 'other' is used."
+ },
+ "crescent-lunge-knee-drive": {
+  "kind": "strength",
+  "patterns": [
+   "lunge",
+   "balance"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "core",
+    "hip_flexors",
+    "calves"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "circuit"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    12
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "high-lunge",
+   "reverse-lunge"
+  ],
+  "related": [
+   "high-lunge"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Start in a high lunge with the arms up. Shift the weight onto the front foot and drive the back knee up toward the chest as the arms come down. Step the foot back into the lunge and reach the arms up again.",
+  "cues": [
+   "Keep most of the weight on the front foot.",
+   "Brace the core as the knee comes up.",
+   "Sink low each time you return to the lunge."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "cross-toe-reach": {
+  "kind": "strength",
+  "patterns": [
+   "core_flex",
+   "rotation"
+  ],
+  "targets": {
+   "primary": [
+    "obliques",
+    "core"
+   ],
+   "secondary": []
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "circuit"
+  ],
+  "position": "supine",
+  "end_position": "supine",
+  "side_mode": "alternating",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    12
+   ]
+  },
+  "rep_s": 2,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "crunch",
+   "oblique-crunch-reach"
+  ],
+  "related": [],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Lie on the back with both legs straight up and the hands behind the head. Curl up and reach one hand toward the opposite foot, lower, then reach with the other hand.",
+  "cues": [
+   "Keep the shoulder blades off the mat between reps.",
+   "Turn the chest toward the leg as you reach.",
+   "Keep the legs still and vertical."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "crunch": {
+  "kind": "strength",
+  "patterns": [
+   "core_flex"
+  ],
+  "targets": {
+   "primary": [
+    "core"
+   ],
+   "secondary": []
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "circuit"
+  ],
+  "position": "supine",
+  "end_position": "supine",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps",
+   "work_time"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    12,
+    20
+   ],
+   "work_s": [
+    20,
+    40
+   ]
+  },
+  "rep_s": 2,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": true,
+  "equipment": [],
+  "substitutes": [
+   "reverse-crunch"
+  ],
+  "related": [
+   "sit-up",
+   "bicycle-crunch",
+   "banded-ab-crunch"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Lie on the back with the hands behind the head or the arms reaching forward; the legs can be bent, in tabletop or straight up. Curl the head and shoulders up off the mat, then lower them, or stay up and pulse.",
+  "cues": [
+   "Lift from the stomach, not by pulling the neck.",
+   "Breathe out as you curl up.",
+   "Lift the shoulder blades clear of the mat."
+  ],
+  "confidence": "high",
+  "notes": "Merges several leg positions (tabletop, frog, vertical legs, butterfly) as variations."
+ },
+ "crunch-to-single-leg-bridge": {
+  "kind": "strength",
+  "patterns": [
+   "bridge",
+   "core_flex"
+  ],
+  "targets": {
+   "primary": [
+    "glutes",
+    "core"
+   ],
+   "secondary": [
+    "hamstrings"
+   ]
+  },
+  "fits": [
+   "flow",
+   "circuit"
+  ],
+  "position": "supine",
+  "end_position": "supine",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    6,
+    10
+   ]
+  },
+  "rep_s": 5,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "single-leg-glute-bridge",
+   "crunch"
+  ],
+  "related": [
+   "single-leg-glute-bridge",
+   "crunch"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Lie on the back with one foot flat and the other leg pointing up. Lift the hips into a single-leg bridge and lower them. Then curl the head and shoulders up and stretch the bottom leg out to hover, and repeat.",
+  "cues": [
+   "Move one part of the body at a time.",
+   "Push the hips high on the bridge.",
+   "Lift the shoulder blades off the mat on each crunch."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "dead-bug": {
+  "kind": "strength",
+  "patterns": [
+   "core_brace"
+  ],
+  "targets": {
+   "primary": [
+    "core"
+   ],
+   "secondary": [
+    "hip_flexors"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "circuit"
+  ],
+  "position": "supine",
+  "end_position": "supine",
+  "side_mode": "alternating",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    6,
+    12
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": true,
+  "equipment": [],
+  "substitutes": [
+   "dead-bug-hold"
+  ],
+  "related": [
+   "dead-bug-hold",
+   "weighted-dead-bug",
+   "banded-dead-bug"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Lie on the back with the knees over the hips in tabletop and the arms reaching up. Stretch one leg out long as the opposite arm reaches overhead, return to the middle, and switch sides.",
+  "cues": [
+   "Press the lower back into the mat.",
+   "Breathe out as the arm and leg reach away.",
+   "Keep the moving leg high if the back starts to lift."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "dead-bug-hold": {
+  "kind": "strength",
+  "patterns": [
+   "core_brace"
+  ],
+  "targets": {
+   "primary": [
+    "core"
+   ],
+   "secondary": [
+    "hip_flexors"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "circuit"
+  ],
+  "position": "supine",
+  "end_position": "supine",
+  "side_mode": "both",
+  "dose_modes": [
+   "hold"
+  ],
+  "default_mode": "hold",
+  "typical": {
+   "hold_s": [
+    20,
+    45
+   ]
+  },
+  "rep_s": null,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "supine-tabletop-hold",
+   "dead-bug"
+  ],
+  "related": [],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Lie on the back with the knees over the hips in tabletop and the arms reaching straight up. Press the lower back into the mat and hold. To make it harder, reach the legs and arms further away.",
+  "cues": [
+   "Keep the lower back flat on the mat.",
+   "Breathe slowly while you hold.",
+   "Pull the ribs down toward the hips."
+  ],
+  "confidence": "medium",
+  "notes": "The gym gives only the name; the exact hold (tabletop or arms and legs extended) is not stated."
+ },
+ "diagonal-skater-jump": {
+  "kind": "power",
+  "patterns": [
+   "jump",
+   "lunge"
+  ],
+  "targets": {
+   "primary": [
+    "glutes",
+    "quads"
+   ],
+   "secondary": [
+    "calves",
+    "outer_thighs",
+    "core"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "conditioning"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "alternating",
+  "dose_modes": [
+   "reps",
+   "work_time"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    15
+   ],
+   "work_s": [
+    20,
+    40
+   ]
+  },
+  "rep_s": 1.5,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [],
+  "related": [],
+  "intensity": 3,
+  "impact": "high",
+  "skill": 1,
+  "description": "Stand on one leg. Jump sideways and a little forward onto the other foot, land softly on that leg, then jump back diagonally to the first foot. Keep moving from side to side.",
+  "cues": [
+   "Land softly on a bent knee.",
+   "Push off hard from the outside of the foot.",
+   "Hold each landing for a moment before the next jump."
+  ],
+  "confidence": "medium",
+  "notes": "The alias 'Skater Jumps, Rebound' suggests a fast bounce between landings; both are kept here."
+ },
+ "diamond-push-up": {
+  "kind": "strength",
+  "patterns": [
+   "push_horizontal"
+  ],
+  "targets": {
+   "primary": [
+    "triceps",
+    "chest"
+   ],
+   "secondary": [
+    "shoulders",
+    "core"
+   ]
+  },
+  "fits": [
+   "flow",
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "plank",
+  "end_position": "plank",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    5,
+    12
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": true,
+  "equipment": [],
+  "substitutes": [
+   "tricep-push-up",
+   "push-up"
+  ],
+  "related": [
+   "push-up"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Start in a high plank with the hands close together under the chest, thumbs and index fingers forming a diamond. Lower the chest to the hands, then press back up to the plank.",
+  "cues": [
+   "Keep the elbows close to the body.",
+   "Keep the body in one straight line.",
+   "Drop to the knees if the full version is too hard."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "dive-bomber-push-up": {
+  "kind": "strength",
+  "patterns": [
+   "push_horizontal"
+  ],
+  "targets": {
+   "primary": [
+    "chest",
+    "shoulders",
+    "triceps"
+   ],
+   "secondary": [
+    "core",
+    "lower_back"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "downward_dog",
+  "end_position": "downward_dog",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    5,
+    10
+   ]
+  },
+  "rep_s": 4,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "downward-dog-to-push-up",
+   "pike-push-up"
+  ],
+  "related": [
+   "downward-dog-to-push-up",
+   "dolphin-dive-to-upward-dog"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Start in Downward-Facing Dog with the hands a little wider than the shoulders. Bend the elbows and swoop the chest down close to the floor and forward until the arms are straight and the chest lifts in an upward dog. Push the hips back up to the start.",
+  "cues": [
+   "Keep the chest close to the floor as you swoop through.",
+   "Lead with the head and chest.",
+   "Move slowly and keep the core firm."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "dolphin-dive-to-upward-dog": {
+  "kind": "strength",
+  "patterns": [
+   "push_horizontal",
+   "push_vertical"
+  ],
+  "targets": {
+   "primary": [
+    "shoulders",
+    "chest",
+    "triceps"
+   ],
+   "secondary": [
+    "spine",
+    "core"
+   ]
+  },
+  "fits": [
+   "flow",
+   "circuit"
+  ],
+  "position": "downward_dog",
+  "end_position": "downward_dog",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    5,
+    10
+   ]
+  },
+  "rep_s": 6,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "dive-bomber-push-up",
+   "dolphin-plank"
+  ],
+  "related": [],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "From Downward-Facing Dog, lower the elbows to the mat and dive the chest forward low over the hands. Plant the hands, press up into Upward-Facing Dog, then push back to Downward-Facing Dog.",
+  "cues": [
+   "Keep the body off the mat; only hands and feet touch.",
+   "Breathe out as you dive, in as you rise.",
+   "Move slowly and keep control."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "dolphin-hip-dip": {
+  "kind": "strength",
+  "patterns": [
+   "core_brace",
+   "rotation"
+  ],
+  "targets": {
+   "primary": [
+    "obliques",
+    "core",
+    "shoulders"
+   ],
+   "secondary": []
+  },
+  "fits": [
+   "flow",
+   "circuit"
+  ],
+  "position": "plank",
+  "end_position": "plank",
+  "side_mode": "alternating",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    5,
+    10
+   ]
+  },
+  "rep_s": 4,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "forearm-plank-hip-dip",
+   "dolphin-plank"
+  ],
+  "related": [
+   "forearm-plank-hip-dip",
+   "dolphin-plank"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Start in a forearm plank. Lift the hips into Dolphin Pose and lower back to the plank. Then dip the hips toward the mat on one side, then the other side, and return to the middle.",
+  "cues": [
+   "Dip the hip as low as you can with control.",
+   "Keep the shoulders over the elbows.",
+   "Keep the core tight through the whole sequence."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "dolphin-plank": {
+  "kind": "strength",
+  "patterns": [
+   "core_brace",
+   "push_vertical"
+  ],
+  "targets": {
+   "primary": [
+    "shoulders",
+    "core"
+   ],
+   "secondary": [
+    "upper_back",
+    "hamstrings"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "circuit"
+  ],
+  "position": "plank",
+  "end_position": "plank",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    12
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "forearm-plank-rock",
+   "forearm-plank"
+  ],
+  "related": [
+   "dolphin-pose",
+   "forearm-plank"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Start in a forearm plank. Lift the hips up and back into Dolphin Pose, then shift forward and lower back into the forearm plank.",
+  "cues": [
+   "Keep the shoulders over the elbows in the plank.",
+   "Breathe out as you shift forward.",
+   "Push the forearms into the mat to lift the hips."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "dolphin-to-downward-dog": {
+  "kind": "strength",
+  "patterns": [
+   "push_vertical",
+   "core_brace"
+  ],
+  "targets": {
+   "primary": [
+    "shoulders",
+    "triceps",
+    "core"
+   ],
+   "secondary": []
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "circuit"
+  ],
+  "position": "downward_dog",
+  "end_position": "downward_dog",
+  "side_mode": "alternating",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    5,
+    10
+   ]
+  },
+  "rep_s": 4,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "plank-up-down",
+   "dolphin-plank"
+  ],
+  "related": [
+   "plank-up-down",
+   "dolphin-pose"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Start in Downward-Facing Dog. Lower one elbow and then the other to the mat into Dolphin Pose, then press back up onto one hand and then the other. Change the leading arm each time.",
+  "cues": [
+   "Keep the hips high as you change levels.",
+   "Do not let the hips sway side to side.",
+   "Place each elbow under its shoulder."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "dolphin-to-plank-with-leg-kicks": {
+  "kind": "strength",
+  "patterns": [
+   "core_brace"
+  ],
+  "targets": {
+   "primary": [
+    "shoulders",
+    "core",
+    "glutes"
+   ],
+   "secondary": [
+    "hamstrings"
+   ]
+  },
+  "fits": [
+   "flow",
+   "circuit"
+  ],
+  "position": "plank",
+  "end_position": "plank",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    5,
+    10
+   ]
+  },
+  "rep_s": 5,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "dolphin-plank",
+   "plank-leg-lift"
+  ],
+  "related": [
+   "dolphin-plank"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Start in a forearm plank. Lift the hips into Dolphin Pose and return to the plank. Kick one straight leg up behind you, then the other, and repeat the sequence.",
+  "cues": [
+   "Breathe in as you lift into Dolphin, out as you return.",
+   "Squeeze the glute on each kick.",
+   "Keep the hips level as the leg lifts."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "donkey-kick": {
+  "kind": "strength",
+  "patterns": [
+   "isolation_lower"
+  ],
+  "targets": {
+   "primary": [
+    "glutes"
+   ],
+   "secondary": [
+    "hamstrings",
+    "core"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "circuit"
+  ],
+  "position": "all_fours",
+  "end_position": "all_fours",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "reps",
+   "hold",
+   "work_time"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    12,
+    20
+   ],
+   "hold_s": [
+    10,
+    30
+   ],
+   "work_s": [
+    20,
+    40
+   ]
+  },
+  "rep_s": 2,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": true,
+  "equipment": [],
+  "substitutes": [
+   "glute-kickback",
+   "kneeling-leg-kickback"
+  ],
+  "related": [],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Start on hands and knees. Keep one knee bent with the foot flexed and lift that thigh up behind you to hip height or a little higher. Lower it and lift again, or hold at the top or pulse. Do all the reps, then change legs.",
+  "cues": [
+   "Lift with the glute, not the lower back.",
+   "Keep the hips square to the floor.",
+   "Keep the foot flexed toward the ceiling."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "donkey-kick-hop": {
+  "kind": "skill",
+  "patterns": [
+   "jump",
+   "hang_support"
+  ],
+  "targets": {
+   "primary": [
+    "shoulders",
+    "triceps",
+    "core"
+   ],
+   "secondary": [
+    "wrists"
+   ]
+  },
+  "fits": [
+   "circuit"
+  ],
+  "position": "deep_squat",
+  "end_position": "deep_squat",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    6,
+    12
+   ]
+  },
+  "rep_s": 2,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [],
+  "related": [],
+  "intensity": 2,
+  "impact": "high",
+  "skill": 2,
+  "description": "Crouch low with the hands flat on the mat in front of the feet. Jump the hips and feet up so the weight goes onto the straight arms, then land lightly back on the toes.",
+  "cues": [
+   "Kick up only as high as you can control.",
+   "Keep the arms straight and the shoulders over the hands.",
+   "Land softly on the balls of the feet."
+  ],
+  "confidence": "medium",
+  "notes": "A handstand drill with a small hop; kept out of conditioning because of the risk of tipping over when tired."
+ },
+ "double-leg-lower": {
+  "kind": "strength",
+  "patterns": [
+   "core_flex"
+  ],
+  "targets": {
+   "primary": [
+    "core",
+    "hip_flexors"
+   ],
+   "secondary": []
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "circuit"
+  ],
+  "position": "supine",
+  "end_position": "supine",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps",
+   "hold"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    6,
+    12
+   ],
+   "hold_s": [
+    15,
+    30
+   ]
+  },
+  "rep_s": 4,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "double-toe-tap",
+   "single-leg-raise"
+  ],
+  "related": [],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Lie on the back with both straight legs pointing up. Lower the legs slowly toward the mat, then lift them back up, or hold them just above the floor.",
+  "cues": [
+   "Keep the lower back pressed into the mat.",
+   "Lower only as far as the back stays flat.",
+   "Keep the knees straight."
+  ],
+  "confidence": "high",
+  "notes": "Merged from: Leg Lift."
+ },
+ "double-leg-stretch": {
+  "kind": "strength",
+  "patterns": [
+   "core_flex",
+   "core_brace"
+  ],
+  "targets": {
+   "primary": [
+    "core"
+   ],
+   "secondary": [
+    "hip_flexors"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "circuit"
+  ],
+  "position": "supine",
+  "end_position": "supine",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    6,
+    10
+   ]
+  },
+  "rep_s": 4,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "dead-bug",
+   "crunch"
+  ],
+  "related": [],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Lie on the back with the head and shoulders lifted and the knees hugged in. Stretch the arms and legs out away from the body, then circle the arms around to the sides and pull the knees back in.",
+  "cues": [
+   "Keep the upper back off the mat.",
+   "Breathe in as you reach out, out as you pull in.",
+   "Lift the legs higher if the lower back arches."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "double-toe-tap": {
+  "kind": "strength",
+  "patterns": [
+   "core_flex"
+  ],
+  "targets": {
+   "primary": [
+    "core"
+   ],
+   "secondary": [
+    "hip_flexors"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "circuit"
+  ],
+  "position": "supine",
+  "end_position": "supine",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    15
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "single-toe-tap",
+   "toe-tap"
+  ],
+  "related": [
+   "single-toe-tap",
+   "double-leg-lower"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Lie on the back with the legs in tabletop. Lower both feet together to tap the toes on the floor, then lift them back to tabletop.",
+  "cues": [
+   "Keep the lower back on the mat.",
+   "Lower only halfway if the back starts to arch.",
+   "Breathe out as the legs lift."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "down-up": {
+  "kind": "cardio",
+  "patterns": [
+   "squat",
+   "core_brace"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "shoulders",
+    "core"
+   ],
+   "secondary": [
+    "glutes",
+    "chest"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "conditioning"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    5,
+    15
+   ]
+  },
+  "rep_s": 2.5,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "burpee-no-jump"
+  ],
+  "related": [
+   "burpee",
+   "burpee-no-jump"
+  ],
+  "intensity": 2,
+  "impact": "low",
+  "skill": 1,
+  "description": "Stand tall. Squat, put the hands on the floor, step or jump the feet back and lower the body to lie flat on the floor. Push up, bring the feet back under you and stand up.",
+  "cues": [
+   "Lower the chest to the floor with control.",
+   "Keep a steady rhythm.",
+   "Stand all the way up at the top."
+  ],
+  "confidence": "medium",
+  "notes": "A burpee without the jump and without a push up. May be the same exercise as burpee-no-jump."
+ },
+ "downward-dog-knee-drop": {
+  "kind": "mobility",
+  "patterns": [
+   "pose_flow"
+  ],
+  "targets": {
+   "primary": [
+    "shoulders",
+    "hamstrings"
+   ],
+   "secondary": [
+    "core",
+    "calves"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "cool_down"
+  ],
+  "position": "downward_dog",
+  "end_position": "downward_dog",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    6,
+    10
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "downward-facing-dog"
+  ],
+  "related": [
+   "downward-facing-dog"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Start in Downward-Facing Dog. Breathe out and drop the knees gently to the mat, then breathe in and straighten the legs to lift back into Downward-Facing Dog.",
+  "cues": [
+   "Breathe out as the knees drop and in as the legs straighten.",
+   "Keep the hands pressed into the mat.",
+   "Move smoothly, without a pause."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "downward-dog-opposite-ankle-tap": {
+  "kind": "strength",
+  "patterns": [
+   "core_brace",
+   "rotation"
+  ],
+  "targets": {
+   "primary": [
+    "core",
+    "obliques",
+    "shoulders"
+   ],
+   "secondary": [
+    "hamstrings",
+    "calves"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "circuit"
+  ],
+  "position": "plank",
+  "end_position": "plank",
+  "side_mode": "alternating",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    5,
+    10
+   ]
+  },
+  "rep_s": 4,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "plank-shoulder-tap"
+  ],
+  "related": [
+   "high-plank-toe-touches"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Start in a high plank. Push the hips up and back into a pike and reach one hand back under the body to tap the opposite ankle or shin. Return the hand, lower into the plank, and reach with the other hand next time.",
+  "cues": [
+   "Lift the hips high before you reach.",
+   "Keep the supporting arm long and strong.",
+   "Bend the knees a little if the ankle is out of reach."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "downward-dog-to-bear-hover": {
+  "kind": "strength",
+  "patterns": [
+   "core_brace",
+   "pose_flow"
+  ],
+  "targets": {
+   "primary": [
+    "core",
+    "shoulders"
+   ],
+   "secondary": [
+    "quads",
+    "hamstrings"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "circuit"
+  ],
+  "position": "downward_dog",
+  "end_position": "downward_dog",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    5,
+    10
+   ]
+  },
+  "rep_s": 4,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "bear-plank",
+   "downward-facing-dog"
+  ],
+  "related": [
+   "bear-plank"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Start in Downward-Facing Dog. Lift the heels and shift forward into a bear position with the knees hovering just above the mat. Press back into Downward-Facing Dog with straight or bent knees.",
+  "cues": [
+   "Keep the knees low and still in the hover.",
+   "Pull the belly in toward the spine.",
+   "Press the heels toward the floor in Downward-Facing Dog."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "downward-dog-to-push-up": {
+  "kind": "strength",
+  "patterns": [
+   "push_horizontal"
+  ],
+  "targets": {
+   "primary": [
+    "chest",
+    "triceps",
+    "shoulders"
+   ],
+   "secondary": [
+    "core"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "circuit"
+  ],
+  "position": "downward_dog",
+  "end_position": "downward_dog",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    5,
+    10
+   ]
+  },
+  "rep_s": 5,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "push-up",
+   "plank-to-downward-dog-flow"
+  ],
+  "related": [
+   "push-up"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Start in Downward-Facing Dog. Shift forward into a high plank, lower into a push up and press back up, then push the hips back to Downward-Facing Dog.",
+  "cues": [
+   "Link each part of the move to a breath.",
+   "Keep the body straight in the push up.",
+   "Drop the knees for the push up if needed."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "eagle-crunch": {
+  "kind": "strength",
+  "patterns": [
+   "core_flex"
+  ],
+  "targets": {
+   "primary": [
+    "core"
+   ],
+   "secondary": [
+    "obliques",
+    "hip_flexors"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "circuit"
+  ],
+  "position": "supine",
+  "end_position": "supine",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    12
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "crunch"
+  ],
+  "related": [],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Lie on the back with one knee crossed over the other and the arms wrapped in eagle arms. Reach the arms and legs out long, then crunch up to bring the elbows to the knees. Change the crossed leg and arm for the second set.",
+  "cues": [
+   "Curl the upper back off the mat as you crunch.",
+   "Try to touch the elbows to the knees.",
+   "Keep the legs off the floor as they reach out."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "extended-plank": {
+  "kind": "strength",
+  "patterns": [
+   "core_brace"
+  ],
+  "targets": {
+   "primary": [
+    "core"
+   ],
+   "secondary": [
+    "shoulders",
+    "lats",
+    "glutes"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "plank",
+  "end_position": "plank",
+  "side_mode": "both",
+  "dose_modes": [
+   "hold"
+  ],
+  "default_mode": "hold",
+  "typical": {
+   "hold_s": [
+    15,
+    40
+   ]
+  },
+  "rep_s": null,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "high-plank",
+   "forearm-plank"
+  ],
+  "related": [
+   "plank",
+   "high-plank"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Start in a high plank, then walk the hands forward past the head so the body is long and low. Hold the straight body line without letting the hips sag.",
+  "cues": [
+   "Squeeze the glutes and brace the stomach.",
+   "Walk the hands only as far as the back stays flat.",
+   "Breathe steadily during the hold."
+  ],
+  "confidence": "medium",
+  "notes": "The gym gives only the name; read as a long-lever plank with the hands in front of the head."
+ },
+ "extended-side-angle-to-peaceful-warrior": {
+  "kind": "yoga_pose",
+  "patterns": [
+   "pose_flow",
+   "lunge"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "obliques"
+   ],
+   "secondary": [
+    "inner_thighs",
+    "hips",
+    "shoulders"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "work_time",
+   "reps"
+  ],
+  "default_mode": "work_time",
+  "typical": {
+   "work_s": [
+    20,
+    40
+   ],
+   "reps": [
+    4,
+    8
+   ]
+  },
+  "rep_s": 4,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "extended-side-angle",
+   "peaceful-warrior"
+  ],
+  "related": [
+   "extended-side-angle",
+   "peaceful-warrior"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Stand in a wide stance with the front knee bent over the ankle. Breathe in into Extended Side Angle, leaning over the front leg with the top arm reaching long, then breathe out and lift up and back into Peaceful Warrior. Keep the front knee bent the whole time, then change sides.",
+  "cues": [
+   "Keep the front knee bent throughout.",
+   "Move with the breath.",
+   "Feel the side of the waist work as you lift."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "figure-four-oblique-crunch": {
+  "kind": "strength",
+  "patterns": [
+   "core_flex",
+   "rotation"
+  ],
+  "targets": {
+   "primary": [
+    "obliques",
+    "core"
+   ],
+   "secondary": []
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "circuit"
+  ],
+  "position": "supine",
+  "end_position": "supine",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    10,
+    15
+   ]
+  },
+  "rep_s": 2,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "bicycle-crunch",
+   "crunch"
+  ],
+  "related": [],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Lie on the back with one foot flat and the other ankle crossed over that knee, hands behind the head. Curl up and turn the opposite elbow toward the crossed knee, then lower. Do all the reps, then change sides.",
+  "cues": [
+   "Turn the chest toward the knee.",
+   "Keep the grounded foot flat on the mat.",
+   "Do not pull on the neck."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "fire-hydrant-circles": {
+  "kind": "strength",
+  "patterns": [
+   "isolation_lower",
+   "joint_mobility"
+  ],
+  "targets": {
+   "primary": [
+    "glutes",
+    "outer_thighs",
+    "hips"
+   ],
+   "secondary": []
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "circuit"
+  ],
+  "position": "all_fours",
+  "end_position": "all_fours",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    12
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "fire-hydrant-kick",
+   "table-top-dog-wee"
+  ],
+  "related": [
+   "fire-hydrant-kick"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Start on hands and knees. Lift one bent knee out to the side and draw big circles with it, then reverse the direction. Change legs.",
+  "cues": [
+   "Draw a full, round circle with the knee.",
+   "Keep the shoulders and the standing knee still.",
+   "Keep the knee bent at a right angle."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "fire-hydrant-kick": {
+  "kind": "strength",
+  "patterns": [
+   "isolation_lower"
+  ],
+  "targets": {
+   "primary": [
+    "glutes",
+    "outer_thighs"
+   ],
+   "secondary": [
+    "hips",
+    "core"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "circuit"
+  ],
+  "position": "all_fours",
+  "end_position": "all_fours",
+  "side_mode": "either",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    15
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "table-top-dog-wee",
+   "fire-hydrant-circles"
+  ],
+  "related": [],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Start on hands and knees. Lift one bent knee out to the side, kick that leg straight out to the side at about hip height, then bend it back in and lower the knee. Repeat on the same leg or switch legs each time.",
+  "cues": [
+   "Keep the shoulders square to the floor.",
+   "Open the hip to lift the knee; do not lean.",
+   "Move with control, not momentum."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "fire-hydrant-to-donkey-kick": {
+  "kind": "strength",
+  "patterns": [
+   "isolation_lower"
+  ],
+  "targets": {
+   "primary": [
+    "glutes",
+    "outer_thighs"
+   ],
+   "secondary": [
+    "hamstrings",
+    "hips"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "circuit"
+  ],
+  "position": "all_fours",
+  "end_position": "all_fours",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    12
+   ]
+  },
+  "rep_s": 4,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": true,
+  "equipment": [],
+  "substitutes": [
+   "donkey-kick",
+   "table-top-dog-wee"
+  ],
+  "related": [
+   "donkey-kick",
+   "fire-hydrant-kick"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Start on hands and knees or on the forearms. Lift one bent knee out to the side and lower it, then press that foot up toward the ceiling with the knee still bent. Do all the reps, then change legs.",
+  "cues": [
+   "Lift the knee high to the side.",
+   "Press the foot straight up on the kick.",
+   "Keep the hips level."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "flutter-kick": {
+  "kind": "strength",
+  "patterns": [
+   "core_brace"
+  ],
+  "targets": {
+   "primary": [
+    "core",
+    "hip_flexors"
+   ],
+   "secondary": []
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "circuit"
+  ],
+  "position": "supine",
+  "end_position": "supine",
+  "side_mode": "alternating",
+  "dose_modes": [
+   "reps",
+   "work_time"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    10,
+    20
+   ],
+   "work_s": [
+    20,
+    40
+   ]
+  },
+  "rep_s": 1,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "scissor-kick"
+  ],
+  "related": [],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Lie on the back with the legs straight and lifted a little off the floor. Kick the legs up and down in small, quick, alternating movements.",
+  "cues": [
+   "Press the lower back into the floor.",
+   "Keep the legs straight and the kicks small.",
+   "Raise the legs higher to make it easier."
+  ],
+  "confidence": "medium",
+  "notes": ""
+ },
+ "foot-flex-and-point": {
+  "kind": "strength",
+  "patterns": [
+   "core_brace",
+   "joint_mobility"
+  ],
+  "targets": {
+   "primary": [
+    "core",
+    "ankles"
+   ],
+   "secondary": [
+    "hip_flexors",
+    "calves"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "circuit"
+  ],
+  "position": "supine",
+  "end_position": "supine",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps",
+   "work_time"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    10,
+    20
+   ],
+   "work_s": [
+    20,
+    40
+   ]
+  },
+  "rep_s": 2,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [],
+  "related": [],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Lean back on the forearms with both straight legs lifted off the mat and hold them there. Flex both feet toward you, then point them away, in a steady rhythm.",
+  "cues": [
+   "Keep the legs still while the feet move.",
+   "Breathe evenly in time with the count.",
+   "Lift the legs higher to make the hold easier."
+  ],
+  "confidence": "medium",
+  "notes": ""
+ }
+}

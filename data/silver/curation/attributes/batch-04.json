@@ -1,0 +1,2379 @@
+{
+ "stiff-legged-deadlift": {
+  "kind": "strength",
+  "patterns": [
+   "hinge"
+  ],
+  "targets": {
+   "primary": [
+    "hamstrings",
+    "glutes"
+   ],
+   "secondary": [
+    "lower_back",
+    "forearms"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    6,
+    12
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 30,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "barbell",
+     "count": 1
+    },
+    {
+     "item": "plates",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "dumbbell-romanian-deadlift",
+   "dumbbell-deadlift",
+   "kettlebell-romanian-deadlift"
+  ],
+  "related": [
+   "deadlift"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Stand with a barbell in front of the thighs and the knees almost straight. Push the hips back and lower the bar close to the legs as far as your hamstrings allow, keeping the knees nearly locked. Drive the hips forward to stand tall again.",
+  "cues": [
+   "Keep the knees soft but almost straight.",
+   "Keep the bar close to your legs.",
+   "Keep your back flat and stop before it rounds."
+  ],
+  "confidence": "high",
+  "notes": "Close to romanian-deadlift; the difference is straighter knees and, for some coaches, a start from the floor."
+ },
+ "straddle-seated-barbell-press": {
+  "kind": "strength",
+  "patterns": [
+   "push_vertical"
+  ],
+  "targets": {
+   "primary": [
+    "shoulders",
+    "triceps"
+   ],
+   "secondary": [
+    "upper_back",
+    "core"
+   ]
+  },
+  "fits": [
+   "strength_sets"
+  ],
+  "position": "seated",
+  "end_position": "seated",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    6,
+    10
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 30,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "barbell",
+     "count": 1
+    },
+    {
+     "item": "plates",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "straddle-seated-dumbbell-z-press",
+   "dumbbell-z-press",
+   "seated-dumbbell-strict-press"
+  ],
+  "related": [
+   "strict-press",
+   "straddle-seated-dumbbell-z-press"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Sit on the floor with the legs spread wide and straight, holding a barbell on the front of the shoulders. Press the bar straight overhead until the arms lock, keeping the trunk upright. Lower it back to the shoulders under control.",
+  "cues": [
+   "Sit tall on your sit bones and do not lean back.",
+   "Move your head back so the bar travels straight up.",
+   "Brace your trunk before each press."
+  ],
+  "confidence": "medium",
+  "notes": "Needs open hips and hamstrings to sit upright; the bar is usually handed over or cleaned before sitting."
+ },
+ "strict-press": {
+  "kind": "strength",
+  "patterns": [
+   "push_vertical"
+  ],
+  "targets": {
+   "primary": [
+    "shoulders",
+    "triceps"
+   ],
+   "secondary": [
+    "upper_back",
+    "core",
+    "traps"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    5,
+    10
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 30,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "barbell",
+     "count": 1
+    },
+    {
+     "item": "plates",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "dumbbell-strict-press",
+   "kettlebell-strict-press",
+   "pike-push-up"
+  ],
+  "related": [],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Stand with the feet hip width apart and a barbell resting on the front of the shoulders. Press the bar straight overhead with the arms only until the elbows lock. Lower it back to the shoulders under control.",
+  "cues": [
+   "Keep the legs straight; there is no dip or drive.",
+   "Squeeze the glutes so the lower back does not arch.",
+   "Push your head through the arms at the top."
+  ],
+  "confidence": "high",
+  "notes": "The gym used it very often with an empty bar as a warm-up."
+ },
+ "sumo-deadlift": {
+  "kind": "strength",
+  "patterns": [
+   "hinge"
+  ],
+  "targets": {
+   "primary": [
+    "glutes",
+    "hamstrings",
+    "inner_thighs"
+   ],
+   "secondary": [
+    "quads",
+    "lower_back",
+    "forearms"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    3,
+    8
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 30,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "barbell",
+     "count": 1
+    },
+    {
+     "item": "plates",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "sumo-double-dumbbell-deadlift",
+   "kettlebell-sumo-deadlift",
+   "dumbbell-deadlift"
+  ],
+  "related": [
+   "deadlift",
+   "kettlebell-sumo-deadlift"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Stand with the feet wide and the toes turned out, the barbell over the middle of the feet. Bend down and grip the bar between the legs, then push the floor away and stand up with the bar. Lower it back to the floor along the same path.",
+  "cues": [
+   "Push the knees out over the toes.",
+   "Keep the chest up and the back flat.",
+   "Keep the bar close to the body all the way."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "sumo-deadlift-high-pull": {
+  "kind": "power",
+  "patterns": [
+   "olympic",
+   "hinge"
+  ],
+  "targets": {
+   "primary": [
+    "glutes",
+    "hamstrings",
+    "traps"
+   ],
+   "secondary": [
+    "shoulders",
+    "upper_back",
+    "quads",
+    "lower_back"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "conditioning"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    15
+   ]
+  },
+  "rep_s": 2,
+  "setup_s": 30,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "barbell",
+     "count": 1
+    },
+    {
+     "item": "plates",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "kettlebell-sumo-deadlift-high-pull",
+   "single-arm-dumbbell-high-pull",
+   "sumo-double-dumbbell-deadlift"
+  ],
+  "related": [
+   "sumo-deadlift",
+   "kettlebell-sumo-deadlift-high-pull"
+  ],
+  "intensity": 3,
+  "impact": "none",
+  "skill": 2,
+  "description": "Stand with the feet wide and the toes out, holding a barbell with a narrow grip between the legs. Stand up fast and use that drive to pull the bar up the body until the hands reach the chin, elbows high. Lower the bar back to the hips and then to the floor.",
+  "cues": [
+   "Drive with the legs first, then pull with the arms.",
+   "Keep the elbows higher than the hands at the top.",
+   "Keep the back flat when you lower the bar."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "supinated-barbell-row": {
+  "kind": "strength",
+  "patterns": [
+   "pull_horizontal"
+  ],
+  "targets": {
+   "primary": [
+    "lats",
+    "upper_back"
+   ],
+   "secondary": [
+    "biceps",
+    "lower_back",
+    "forearms"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    12
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 30,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "barbell",
+     "count": 1
+    },
+    {
+     "item": "plates",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "dumbbell-bent-over-row",
+   "pendlay-row"
+  ],
+  "related": [
+   "barbell-bent-over-row"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Hold a barbell with the palms facing forward, a little wider than the hips. Hinge forward until the trunk is close to level and let the bar hang. Pull the bar to the belly button and lower it under control.",
+  "cues": [
+   "Keep the back flat and the hips still.",
+   "Drive the elbows back past the body.",
+   "Pause briefly with the bar at the belly."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "tall-snatch-pull": {
+  "kind": "power",
+  "patterns": [
+   "olympic"
+  ],
+  "targets": {
+   "primary": [
+    "traps",
+    "shoulders"
+   ],
+   "secondary": [
+    "upper_back",
+    "calves",
+    "core"
+   ]
+  },
+  "fits": [
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    3,
+    6
+   ]
+  },
+  "rep_s": 2,
+  "setup_s": 30,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "barbell",
+     "count": 1
+    },
+    {
+     "item": "plates",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "single-arm-dumbbell-high-pull",
+   "snatch-high-pull"
+  ],
+  "related": [],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 2,
+  "description": "Stand tall with a wide snatch grip on a barbell at the hips. Rise onto the balls of the feet and pull the elbows up and out so the bar travels close to the body up to the chest. Lower the bar back to the hips and repeat.",
+  "cues": [
+   "Start from standing tall; do not dip.",
+   "Lead with the elbows, high and out to the sides.",
+   "Keep the bar close to the body."
+  ],
+  "confidence": "medium",
+  "notes": "A light snatch technique drill; intensity is low because the load is light."
+ },
+ "thruster": {
+  "kind": "strength",
+  "patterns": [
+   "squat",
+   "push_vertical"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "glutes",
+    "shoulders"
+   ],
+   "secondary": [
+    "triceps",
+    "core",
+    "upper_back"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets",
+   "conditioning"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    6,
+    15
+   ]
+  },
+  "rep_s": 2.5,
+  "setup_s": 30,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "barbell",
+     "count": 1
+    },
+    {
+     "item": "plates",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "dumbbell-thruster",
+   "goblet-thruster",
+   "medicine-ball-thruster"
+  ],
+  "related": [],
+  "intensity": 3,
+  "impact": "none",
+  "skill": 2,
+  "description": "Hold a barbell on the front of the shoulders with the elbows forward. Squat down until the hips are below the knees, then stand up fast and use that drive to press the bar overhead in one movement. Bring the bar back to the shoulders as you drop into the next squat.",
+  "cues": [
+   "Keep the elbows high in the squat.",
+   "Do not stop at the top of the squat; let the legs start the press.",
+   "Lock the arms with the bar over your heels."
+  ],
+  "confidence": "high",
+  "notes": "The gym also used it with an empty bar in warm-ups; at the usual load it is hard on breathing, so warm_up is left out."
+ },
+ "toe-elevated-romanian-deadlift": {
+  "kind": "strength",
+  "patterns": [
+   "hinge"
+  ],
+  "targets": {
+   "primary": [
+    "hamstrings",
+    "glutes"
+   ],
+   "secondary": [
+    "lower_back",
+    "calves",
+    "forearms"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    6,
+    12
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 30,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "barbell",
+     "count": 1
+    },
+    {
+     "item": "plates",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "dumbbell-romanian-deadlift",
+   "toe-elevated-double-dumbbell-romanian-deadlift"
+  ],
+  "related": [
+   "romanian-deadlift",
+   "toe-elevated-double-dumbbell-romanian-deadlift"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Stand with the balls of the feet on a small plate and the heels on the floor, holding a barbell at the hips. Push the hips back and lower the bar along the thighs until you feel a strong stretch in the backs of the legs. Drive the hips forward to stand tall again.",
+  "cues": [
+   "Keep your weight in the heels.",
+   "Keep the bar touching your legs.",
+   "Keep the back flat and the knees soft."
+  ],
+  "confidence": "high",
+  "notes": "A small plate under the toes is enough; it comes with the plates already listed."
+ },
+ "top-down-position-clean": {
+  "kind": "power",
+  "patterns": [
+   "olympic"
+  ],
+  "targets": {
+   "primary": [
+    "glutes",
+    "hamstrings",
+    "traps"
+   ],
+   "secondary": [
+    "quads",
+    "shoulders",
+    "upper_back"
+   ]
+  },
+  "fits": [
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    1,
+    3
+   ]
+  },
+  "rep_s": 5,
+  "setup_s": 30,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "barbell",
+     "count": 1
+    },
+    {
+     "item": "plates",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "dumbbell-power-clean",
+   "dumbbell-hang-power-clean"
+  ],
+  "related": [
+   "clean",
+   "hang-clean"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 3,
+  "description": "Stand with a barbell at the hips. Do one clean from the hip, then lower the bar to mid thigh and clean from there, then lower it to just below the knee and clean from there. Each clean ends with the bar on the front of the shoulders.",
+  "cues": [
+   "Pause in each start position before you pull.",
+   "Keep the bar close to the body on every pull.",
+   "Finish each pull with the hips before you drop under the bar."
+  ],
+  "confidence": "medium",
+  "notes": "A clean complex from the hip down to below the knee; the gym programs it as position work next to high hang and hang cleans. One rep is the whole sequence."
+ },
+ "wide-grip-barbell-bicep-curl": {
+  "kind": "strength",
+  "patterns": [
+   "isolation_upper"
+  ],
+  "targets": {
+   "primary": [
+    "biceps"
+   ],
+   "secondary": [
+    "forearms"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    15
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 20,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "barbell",
+     "count": 1
+    },
+    {
+     "item": "plates",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "dumbbell-curl",
+   "barbell-curl",
+   "banded-curl"
+  ],
+  "related": [
+   "barbell-curl"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Stand tall holding a barbell with the palms facing forward and the hands wider than the shoulders. Bend the elbows to curl the bar up to the chest. Lower it slowly until the arms are straight.",
+  "cues": [
+   "Keep the elbows at your sides.",
+   "Do not swing the hips to lift the bar.",
+   "Lower the bar slowly."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "wide-grip-bench-press": {
+  "kind": "strength",
+  "patterns": [
+   "push_horizontal"
+  ],
+  "targets": {
+   "primary": [
+    "chest",
+    "shoulders"
+   ],
+   "secondary": [
+    "triceps"
+   ]
+  },
+  "fits": [
+   "strength_sets"
+  ],
+  "position": "on_bench",
+  "end_position": "on_bench",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    5,
+    12
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 60,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "barbell",
+     "count": 1
+    },
+    {
+     "item": "plates",
+     "count": 1
+    },
+    {
+     "item": "bench",
+     "count": 1
+    },
+    {
+     "item": "rack",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "dumbbell-bench-press",
+   "dumbbell-floor-press",
+   "push-up"
+  ],
+  "related": [
+   "bench-press",
+   "close-grip-bench-press"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Lie on a bench with the eyes under a racked barbell and grip it clearly wider than a normal bench grip. Lift the bar out and lower it to the middle of the chest. Press it back up until the arms are straight.",
+  "cues": [
+   "Keep the shoulder blades pulled together on the bench.",
+   "Keep the feet flat on the floor.",
+   "Touch the chest lightly; do not bounce."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "b-stance-hip-thrust": {
+  "kind": "strength",
+  "patterns": [
+   "bridge"
+  ],
+  "targets": {
+   "primary": [
+    "glutes"
+   ],
+   "secondary": [
+    "hamstrings",
+    "core"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "on_bench",
+  "end_position": "on_bench",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    12
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 30,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "barbell",
+     "count": 1
+    },
+    {
+     "item": "plates",
+     "count": 1
+    },
+    {
+     "item": "bench",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "dumbbell",
+     "count": 1
+    },
+    {
+     "item": "bench",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "single-leg-hip-thrust",
+   "dumbbell-hip-thrust",
+   "single-leg-glute-bridge"
+  ],
+  "related": [
+   "barbell-hip-thrust",
+   "single-leg-hip-thrust"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Sit on the floor with the upper back against a bench and a weight across the hips. Put one foot flat under the knee and the other heel a little forward, with only light weight on it. Drive through the main foot to lift the hips until the body is straight from shoulders to knee, then lower.",
+  "cues": [
+   "Push mostly through the heel of the working foot.",
+   "Keep the chin tucked and the ribs down.",
+   "Squeeze the glute hard at the top."
+  ],
+  "confidence": "high",
+  "notes": "One leg does most of the work; the other foot only helps balance."
+ },
+ "landmine-row": {
+  "kind": "strength",
+  "patterns": [
+   "pull_horizontal"
+  ],
+  "targets": {
+   "primary": [
+    "lats",
+    "upper_back"
+   ],
+   "secondary": [
+    "biceps",
+    "lower_back",
+    "forearms"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    12
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 30,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "barbell",
+     "count": 1
+    },
+    {
+     "item": "plates",
+     "count": 1
+    },
+    {
+     "item": "landmine",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "dumbbell-bent-over-row",
+   "bent-over-kettlebell-row"
+  ],
+  "related": [
+   "single-arm-landmine-press"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Stand over the loaded end of a barbell fixed in a landmine, one foot on each side of the bar. Hinge forward with a flat back and hold the bar end with both hands just behind the plates. Pull the bar to the chest and lower it until the arms are straight.",
+  "cues": [
+   "Keep the chest proud and the back flat.",
+   "Pull the elbows back close to the body.",
+   "Keep the hips still."
+  ],
+  "confidence": "medium",
+  "notes": "Read as the two-hand T-bar style row the gym facts state (not one-sided)."
+ },
+ "landmine-russian-twist": {
+  "kind": "strength",
+  "patterns": [
+   "rotation"
+  ],
+  "targets": {
+   "primary": [
+    "obliques",
+    "core"
+   ],
+   "secondary": [
+    "shoulders",
+    "hips"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "alternating",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    6,
+    12
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 30,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "barbell",
+     "count": 1
+    },
+    {
+     "item": "plates",
+     "count": 1
+    },
+    {
+     "item": "landmine",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "weighted-russian-twist",
+   "russian-twist"
+  ],
+  "related": [
+   "barbell-landmine-rotation"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Stand facing a barbell fixed in a landmine and hold the free end at arm's length in front of the chest. Turn the trunk and hips to swing the bar end down to one hip, then sweep it over to the other hip in an arc. Keep the arms long through the whole movement.",
+  "cues": [
+   "Pivot on the back foot as you turn.",
+   "Keep the arms long and move from the trunk.",
+   "Control the bar as it crosses the top."
+  ],
+  "confidence": "medium",
+  "notes": "Read as the standing landmine rotation. It may be the same exercise as barbell-landmine-rotation. reps are per side; the bar moves from one hip to the other and back."
+ },
+ "reverse-curl": {
+  "kind": "strength",
+  "patterns": [
+   "isolation_upper"
+  ],
+  "targets": {
+   "primary": [
+    "forearms",
+    "biceps"
+   ],
+   "secondary": []
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    15
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "barbell",
+     "count": 1
+    },
+    {
+     "item": "plates",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "ez_bar",
+     "count": 1
+    },
+    {
+     "item": "plates",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "dumbbell",
+     "count": 2
+    }
+   ]
+  ],
+  "substitutes": [
+   "dumbbell-reverse-curl",
+   "banded-reverse-curl"
+  ],
+  "related": [
+   "dumbbell-reverse-curl"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Stand tall holding a bar with the palms facing down and the hands shoulder width apart. Bend the elbows to curl the bar up to the chest, keeping the palms down. Lower it slowly until the arms are straight.",
+  "cues": [
+   "Keep the wrists straight, in line with the forearms.",
+   "Keep the elbows at your sides.",
+   "Use a lighter weight than for a normal curl."
+  ],
+  "confidence": "high",
+  "notes": "The gym facts allow a barbell or dumbbells."
+ },
+ "barbell-back-rack-hip-extension": {
+  "kind": "strength",
+  "patterns": [
+   "core_extend"
+  ],
+  "targets": {
+   "primary": [
+    "glutes",
+    "hamstrings",
+    "lower_back"
+   ],
+   "secondary": [
+    "upper_back"
+   ]
+  },
+  "fits": [
+   "strength_sets"
+  ],
+  "position": "on_machine",
+  "end_position": "on_machine",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    12
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 60,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "ghd",
+     "count": 1
+    },
+    {
+     "item": "barbell",
+     "count": 1
+    },
+    {
+     "item": "plates",
+     "count": 1
+    },
+    {
+     "item": "rack",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "superman",
+   "weighted-back-extension",
+   "back-extension"
+  ],
+  "related": [
+   "ghd-hip-extension"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Set yourself face down on a glute-ham machine with the hips on the pad and a light barbell across the upper back. Bend at the hips to lower the trunk toward the floor with a flat back. Squeeze the glutes to lift the trunk back until the body is in a straight line.",
+  "cues": [
+   "Keep the back flat; the hips do the bending.",
+   "Hold the bar tight to the upper back.",
+   "Stop when the body is straight; do not arch."
+  ],
+  "confidence": "medium",
+  "notes": "The rack follows the back-rack rule; with a very light bar a partner can hand it over instead."
+ },
+ "barbell-sorensen-hold": {
+  "kind": "strength",
+  "patterns": [
+   "core_extend"
+  ],
+  "targets": {
+   "primary": [
+    "lower_back",
+    "glutes"
+   ],
+   "secondary": [
+    "hamstrings",
+    "upper_back"
+   ]
+  },
+  "fits": [
+   "strength_sets"
+  ],
+  "position": "on_machine",
+  "end_position": "on_machine",
+  "side_mode": "both",
+  "dose_modes": [
+   "hold"
+  ],
+  "default_mode": "hold",
+  "typical": {
+   "hold_s": [
+    20,
+    45
+   ]
+  },
+  "rep_s": null,
+  "setup_s": 60,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "ghd",
+     "count": 1
+    },
+    {
+     "item": "barbell",
+     "count": 1
+    },
+    {
+     "item": "plates",
+     "count": 1
+    },
+    {
+     "item": "rack",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "superman",
+   "weighted-back-extension",
+   "back-extension"
+  ],
+  "related": [
+   "barbell-back-rack-hip-extension"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 2,
+  "description": "Set yourself face down on a glute-ham machine with the hips on the pad and a light barbell across the upper back. Lift the trunk until the body is straight and level with the floor. Hold that position for the set time.",
+  "cues": [
+   "Keep the body in one straight line.",
+   "Squeeze the glutes and the backs of the legs.",
+   "Breathe slowly while you hold."
+  ],
+  "confidence": "medium",
+  "notes": "The rack follows the back-rack rule; with a very light bar a partner can hand it over instead."
+ },
+ "bar-facing-burpee": {
+  "kind": "cardio",
+  "patterns": [
+   "jump",
+   "push_horizontal"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "chest",
+    "shoulders"
+   ],
+   "secondary": [
+    "glutes",
+    "triceps",
+    "core",
+    "calves"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "conditioning"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    20
+   ]
+  },
+  "rep_s": 4,
+  "setup_s": 20,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "barbell",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "line-facing-burpee",
+   "burpee"
+  ],
+  "related": [
+   "burpee-over-bar",
+   "lateral-burpee-over-bar"
+  ],
+  "intensity": 3,
+  "impact": "high",
+  "skill": 1,
+  "description": "Stand facing a barbell on the floor, the bar across your path. Drop to the floor, bring the chest down, push back up and jump the feet in. Jump over the bar with both feet together, turn around and do the next rep facing the bar.",
+  "cues": [
+   "Land the chest and thighs on the floor each rep.",
+   "Take off and land with both feet together.",
+   "Turn while you jump to save time."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "barbell-peterson-step-up": {
+  "kind": "strength",
+  "patterns": [
+   "lunge"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "knees"
+   ],
+   "secondary": [
+    "glutes",
+    "ankles"
+   ]
+  },
+  "fits": [
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    12
+   ]
+  },
+  "rep_s": 2.6,
+  "setup_s": 60,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "barbell",
+     "count": 1
+    },
+    {
+     "item": "plates",
+     "count": 1
+    },
+    {
+     "item": "step",
+     "count": 1
+    },
+    {
+     "item": "rack",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "peterson-step-ups-flat-foot-4-inch-height"
+  ],
+  "related": [
+   "peterson-step-ups-flat-foot-4-inch-height"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Stand with one foot on a low step and a barbell across the upper back. Bend the standing knee so it moves forward over the toes while the other foot lowers beside the step and lightly touches down. Push through the standing leg to rise and bring the free foot back up.",
+  "cues": [
+   "Let the knee move forward past the toes.",
+   "Stay tall through the chest.",
+   "Lower slowly and only tap the floor."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "burpee-over-bar": {
+  "kind": "cardio",
+  "patterns": [
+   "jump",
+   "push_horizontal"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "chest",
+    "shoulders"
+   ],
+   "secondary": [
+    "glutes",
+    "triceps",
+    "core",
+    "calves"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "conditioning"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    20
+   ]
+  },
+  "rep_s": 4,
+  "setup_s": 20,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "barbell",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "burpee-over-line",
+   "burpee"
+  ],
+  "related": [
+   "lateral-burpee-over-bar"
+  ],
+  "intensity": 3,
+  "impact": "high",
+  "skill": 1,
+  "description": "Stand next to a barbell on the floor. Drop to the floor, bring the chest down, push back up and jump the feet in. Jump over the bar with both feet and do the next rep on the other side.",
+  "cues": [
+   "Land the chest and thighs on the floor each rep.",
+   "Jump with both feet at the same time.",
+   "Keep a steady rhythm rather than sprinting."
+  ],
+  "confidence": "medium",
+  "notes": "The name does not say whether the person faces the bar or stands beside it; it may be the same exercise as bar-facing-burpee or lateral-burpee-over-bar."
+ },
+ "lateral-barbell-hop": {
+  "kind": "cardio",
+  "patterns": [
+   "jump"
+  ],
+  "targets": {
+   "primary": [
+    "calves",
+    "quads"
+   ],
+   "secondary": [
+    "glutes",
+    "ankles",
+    "core"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "conditioning"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps",
+   "work_time"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    10,
+    30
+   ],
+   "work_s": [
+    20,
+    45
+   ]
+  },
+  "rep_s": 1,
+  "setup_s": 20,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "barbell",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "lateral-ski-hop",
+   "lateral-plate-hop"
+  ],
+  "related": [],
+  "intensity": 2,
+  "impact": "high",
+  "skill": 1,
+  "description": "Stand beside a barbell lying on the floor with the feet together. Hop sideways over the bar with both feet and land softly, then hop straight back. Keep hopping from side to side.",
+  "cues": [
+   "Stay on the balls of your feet.",
+   "Keep the hops small and quick.",
+   "Land softly with the knees bent."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "lateral-burpee-over-bar": {
+  "kind": "cardio",
+  "patterns": [
+   "jump",
+   "push_horizontal"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "chest",
+    "shoulders"
+   ],
+   "secondary": [
+    "glutes",
+    "triceps",
+    "core",
+    "calves"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "conditioning"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    20
+   ]
+  },
+  "rep_s": 4,
+  "setup_s": 20,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "barbell",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "burpee-over-line",
+   "burpee"
+  ],
+  "related": [],
+  "intensity": 3,
+  "impact": "high",
+  "skill": 1,
+  "description": "Stand beside a barbell on the floor, parallel to it. Drop to the floor next to the bar, bring the chest down, push back up and jump the feet in. Jump sideways over the bar with both feet and do the next rep on the other side.",
+  "cues": [
+   "Lie down parallel to the bar each rep.",
+   "Jump sideways with both feet together.",
+   "Keep a steady rhythm rather than sprinting."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "chest-supported-dumbbell-row": {
+  "kind": "strength",
+  "patterns": [
+   "pull_horizontal"
+  ],
+  "targets": {
+   "primary": [
+    "lats",
+    "upper_back"
+   ],
+   "secondary": [
+    "biceps",
+    "shoulders"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "on_bench",
+  "end_position": "on_bench",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    12
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 20,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "dumbbell",
+     "count": 2
+    },
+    {
+     "item": "incline_bench",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "banded-bent-over-row",
+   "dumbbell-bent-over-row",
+   "seal-row"
+  ],
+  "related": [
+   "seal-row",
+   "dumbbell-bent-over-row"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Lie face down on an incline bench with a dumbbell in each hand and the arms hanging straight down. Pull the dumbbells up beside the ribs, squeezing the shoulder blades together. Lower them slowly until the arms are straight.",
+  "cues": [
+   "Keep the chest on the bench.",
+   "Pull the elbows back, not out.",
+   "Pause for a moment at the top."
+  ],
+  "confidence": "high",
+  "notes": "Merged from: Dumbbell Bench Supported Row."
+ },
+ "close-grip-dumbbell-bench-press": {
+  "kind": "strength",
+  "patterns": [
+   "push_horizontal"
+  ],
+  "targets": {
+   "primary": [
+    "triceps",
+    "chest"
+   ],
+   "secondary": [
+    "shoulders"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "on_bench",
+  "end_position": "on_bench",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    12
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 20,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "dumbbell",
+     "count": 2
+    },
+    {
+     "item": "bench",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "tricep-push-up",
+   "close-grip-dumbbell-floor-press",
+   "dumbbell-squeeze-press"
+  ],
+  "related": [
+   "dumbbell-bench-press",
+   "close-grip-bench-press"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Lie on a flat bench holding two dumbbells over the chest with the palms facing each other and the dumbbells close together. Lower them to the middle of the chest, keeping the elbows close to the body. Press them back up until the arms are straight.",
+  "cues": [
+   "Keep the elbows tucked close to the ribs.",
+   "Keep the dumbbells close together all the way.",
+   "Keep the feet flat on the floor."
+  ],
+  "confidence": "medium",
+  "notes": "May be the same exercise as dumbbell-squeeze-press if the gym pressed the dumbbells together."
+ },
+ "close-grip-dumbbell-floor-press": {
+  "kind": "strength",
+  "patterns": [
+   "push_horizontal"
+  ],
+  "targets": {
+   "primary": [
+    "triceps",
+    "chest"
+   ],
+   "secondary": [
+    "shoulders"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "supine",
+  "end_position": "supine",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    12
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "dumbbell",
+     "count": 2
+    }
+   ]
+  ],
+  "substitutes": [
+   "tricep-push-up",
+   "dumbbell-squeeze-floor-press",
+   "diamond-push-up"
+  ],
+  "related": [
+   "dumbbell-floor-press",
+   "close-grip-dumbbell-bench-press"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Lie on your back on the floor with the knees bent, holding two dumbbells over the chest with the palms facing each other. Lower them until the upper arms touch the floor, keeping the elbows close to the body. Press them back up until the arms are straight.",
+  "cues": [
+   "Keep the elbows tucked close to the ribs.",
+   "Let the upper arms touch the floor softly.",
+   "Keep the dumbbells close together."
+  ],
+  "confidence": "medium",
+  "notes": "May be the same exercise as dumbbell-squeeze-floor-press."
+ },
+ "cross-body-hammer-curl": {
+  "kind": "strength",
+  "patterns": [
+   "isolation_upper"
+  ],
+  "targets": {
+   "primary": [
+    "forearms",
+    "biceps"
+   ],
+   "secondary": []
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "either",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    12
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "dumbbell",
+     "count": 2
+    }
+   ],
+   [
+    {
+     "item": "dumbbell",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "banded-hammer-curl",
+   "dumbbell-hammer-curl"
+  ],
+  "related": [
+   "dumbbell-hammer-curl"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Stand tall with a dumbbell in each hand at your sides, the palms facing in. Curl one dumbbell up and across the body toward the opposite shoulder, keeping the palm facing in. Lower it slowly and repeat with the other arm.",
+  "cues": [
+   "Keep the upper arm close to the body.",
+   "Keep the thumb on top the whole way.",
+   "Do not swing the trunk."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "devil-press": {
+  "kind": "power",
+  "patterns": [
+   "olympic",
+   "push_horizontal"
+  ],
+  "targets": {
+   "primary": [
+    "glutes",
+    "hamstrings",
+    "shoulders"
+   ],
+   "secondary": [
+    "chest",
+    "triceps",
+    "core",
+    "upper_back"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "conditioning"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    5,
+    15
+   ]
+  },
+  "rep_s": 4,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "dumbbell",
+     "count": 2
+    }
+   ]
+  ],
+  "substitutes": [
+   "burpee",
+   "single-arm-devil-press",
+   "dumbbell-burpee-deadlift"
+  ],
+  "related": [],
+  "intensity": 3,
+  "impact": "low",
+  "skill": 2,
+  "description": "Stand with a dumbbell on the floor on each side of you. Drop into a burpee with the hands on the dumbbells, chest to the floor, then jump the feet in. Swing both dumbbells from the floor to straight arms overhead in one movement, then bring them back to the floor.",
+  "cues": [
+   "Keep the back flat as you swing the dumbbells up.",
+   "Drive with the hips, not the arms.",
+   "Lock the arms overhead before you start down."
+  ],
+  "confidence": "high",
+  "notes": "Some aliases say double dumbbell; it is always done with two dumbbells."
+ },
+ "angel-press": {
+  "kind": "power",
+  "patterns": [
+   "olympic",
+   "hinge"
+  ],
+  "targets": {
+   "primary": [
+    "glutes",
+    "hamstrings",
+    "shoulders"
+   ],
+   "secondary": [
+    "upper_back",
+    "traps",
+    "core"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "conditioning"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    6,
+    15
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "dumbbell",
+     "count": 2
+    }
+   ]
+  ],
+  "substitutes": [
+   "kettlebell-snatch",
+   "double-dumbbell-snatch",
+   "dumbbell-snatch"
+  ],
+  "related": [
+   "devil-press"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Stand with a dumbbell on the floor at each side of the feet. Hinge down, grip both dumbbells and, in one smooth movement, swing them from the floor up to straight arms overhead. Lower them back to the floor with control.",
+  "cues": [
+   "Keep the back flat when you bend down.",
+   "Drive with the hips and let the dumbbells float up.",
+   "Lock the arms overhead before you lower."
+  ],
+  "confidence": "low",
+  "notes": "Read as a devil press without the burpee; no source describes it. Merged from: Angel Press."
+ },
+ "dumbbell-box-step-over": {
+  "kind": "strength",
+  "patterns": [
+   "lunge"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "hamstrings",
+    "calves",
+    "forearms"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "conditioning"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "alternating",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    6,
+    12
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 20,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "dumbbell",
+     "count": 2
+    },
+    {
+     "item": "box",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "box-step-over",
+   "single-dumbbell-box-step-over",
+   "box-step-up"
+  ],
+  "related": [
+   "box-step-over",
+   "dumbbell-box-step-up",
+   "single-dumbbell-box-step-over"
+  ],
+  "intensity": 2,
+  "impact": "low",
+  "skill": 1,
+  "description": "Stand facing a box with a dumbbell in each hand at your sides. Step up onto the box with one foot, bring the other foot up and stand tall on top. Step down off the far side, turn around and repeat, alternating the leading leg.",
+  "cues": [
+   "Put the whole foot on the box.",
+   "Drive through the top leg; do not push off the bottom foot.",
+   "Step down under control."
+  ],
+  "confidence": "high",
+  "notes": "Reps are per side. Two dumbbells: a separate one-dumbbell record exists (single-dumbbell-box-step-over). Merged from: Dumbbell Box Step Over."
+ },
+ "double-dumbbell-chinese-row": {
+  "kind": "strength",
+  "patterns": [
+   "pull_horizontal"
+  ],
+  "targets": {
+   "primary": [
+    "upper_back",
+    "shoulders"
+   ],
+   "secondary": [
+    "lats",
+    "traps",
+    "biceps"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    12
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "dumbbell",
+     "count": 2
+    }
+   ]
+  ],
+  "substitutes": [
+   "banded-face-pull",
+   "dumbbell-bent-over-row"
+  ],
+  "related": [
+   "single-arm-dumbbell-chinese-row"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Hold a dumbbell in each hand and hinge forward with a flat back, the arms hanging straight. Pull the dumbbells up with the elbows wide, out to the sides, until the upper arms are level with the shoulders. Lower them slowly.",
+  "cues": [
+   "Keep the elbows wide and in line with the shoulders.",
+   "Squeeze the shoulder blades together at the top.",
+   "Keep the back flat and the hips still."
+  ],
+  "confidence": "low",
+  "notes": "No source describes a Chinese row. Read as a bent-over row with the elbows wide for the upper back and rear shoulders. A reader should check this."
+ },
+ "double-dumbbell-clean-and-jerk": {
+  "kind": "power",
+  "patterns": [
+   "olympic",
+   "push_vertical"
+  ],
+  "targets": {
+   "primary": [
+    "glutes",
+    "quads",
+    "shoulders"
+   ],
+   "secondary": [
+    "hamstrings",
+    "triceps",
+    "traps",
+    "core"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets",
+   "conditioning"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    5,
+    12
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "dumbbell",
+     "count": 2
+    }
+   ]
+  ],
+  "substitutes": [
+   "double-kettlebell-clean-and-jerk",
+   "dumbbell-hang-clean-and-press",
+   "dumbbell-push-jerk"
+  ],
+  "related": [
+   "dumbbell-power-clean"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Stand with a dumbbell on the floor at each side of the feet. Pull both dumbbells up fast and catch them on the shoulders, then dip at the knees and drive them overhead until the arms lock. Lower them to the shoulders and back to the floor.",
+  "cues": [
+   "Drive with the legs for both the clean and the jerk.",
+   "Catch the dumbbells softly on the shoulders.",
+   "Keep the back flat when you lower them."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "double-dumbbell-cluster": {
+  "kind": "power",
+  "patterns": [
+   "olympic",
+   "push_vertical"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "glutes",
+    "shoulders"
+   ],
+   "secondary": [
+    "hamstrings",
+    "triceps",
+    "core",
+    "upper_back"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets",
+   "conditioning"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    5,
+    12
+   ]
+  },
+  "rep_s": 3.5,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "dumbbell",
+     "count": 2
+    }
+   ]
+  ],
+  "substitutes": [
+   "double-kettlebell-thruster",
+   "dumbbell-thruster",
+   "double-dumbbell-squat-clean"
+  ],
+  "related": [
+   "dumbbell-thruster",
+   "double-dumbbell-squat-clean"
+  ],
+  "intensity": 3,
+  "impact": "none",
+  "skill": 2,
+  "description": "Stand with a dumbbell on the floor at each side of the feet. Clean both dumbbells to the shoulders and catch them in a full squat, then stand up hard and use that drive to press them overhead in one movement. Lower them to the shoulders and back to the floor.",
+  "cues": [
+   "Catch the dumbbells in the squat with the elbows forward.",
+   "Do not stop at the top of the squat.",
+   "Lock the arms overhead before you lower."
+  ],
+  "confidence": "high",
+  "notes": "A cluster is a squat clean followed by a thruster."
+ },
+ "double-dumbbell-walking-death-march": {
+  "kind": "strength",
+  "patterns": [
+   "lunge",
+   "locomotion"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "glutes",
+    "hamstrings"
+   ],
+   "secondary": [
+    "hip_flexors",
+    "core",
+    "forearms"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "alternating",
+  "dose_modes": [
+   "reps",
+   "distance"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    6,
+    12
+   ],
+   "distance_m": [
+    10,
+    30
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "dumbbell",
+     "count": 2
+    },
+    {
+     "item": "open_floor",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "walking-lunge",
+   "dumbbell-walking-lunge"
+  ],
+  "related": [
+   "medicine-ball-death-march",
+   "dumbbell-walking-lunge"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Stand tall with a dumbbell in each hand at your sides. Kick one straight leg up in front of you, then step it forward and drop into a lunge until the back knee nearly touches the floor. Stand up and repeat with the other leg as you travel forward.",
+  "cues": [
+   "Keep the kicking leg straight.",
+   "Keep the trunk tall as you lunge.",
+   "Step long enough that the front knee stays over the foot."
+  ],
+  "confidence": "medium",
+  "notes": "Read as a walking lunge with a straight-leg kick before each step. reps are per side."
+ }
+}

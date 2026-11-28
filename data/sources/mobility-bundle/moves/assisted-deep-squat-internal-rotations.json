@@ -1,0 +1,37 @@
+{
+  "id": "assisted-deep-squat-internal-rotations",
+  "name": "Assisted Deep Squat Internal Rotations",
+  "kind": "mobility",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+    "hips",
+    "knees",
+    "ankles",
+    "inner_thighs"
+  ],
+  "unilateral": false,
+  "description": "Sit in a deep squat and lean forward to rest both hands on the mat in front. Turn one knee inward and lower it toward the mat while that foot stays down, then lift it back up. Repeat with the other knee.",
+  "cues": [
+    "Let the hands carry some of your weight.",
+    "Lower the knee only as far as is comfortable.",
+    "Keep the other foot flat on the mat."
+  ],
+  "mode": "reps",
+  "rep_s": 5.7,
+  "equipment": [],
+  "videos": [
+    "dd2bee56a1b145a0a3c57bf14ab131d8"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "own",
+    "limits": ""
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "Filmed from the front. One knee drops about every 2.8 s, so about 5.7 s for both sides. Same knee drop as assisted-deep-squat-knee-taps (rep about 7 s there); the poses are copied from that motion at this clip's tempo. deep-squat-knee-taps-hand-assistance uses this motion."
+}

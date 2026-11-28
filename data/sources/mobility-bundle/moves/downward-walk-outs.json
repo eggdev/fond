@@ -1,0 +1,19 @@
+{
+  "id": "downward-walk-outs",
+  "name": "Downward Dog Walk Outs",
+  "kind": "mobility",
+  "position": "downward_dog",
+  "end_position": "downward_dog",
+  "targets": ["calves", "hamstrings", "ankles", "shoulders"],
+  "unilateral": false,
+  "description": "Hold a downward dog with the hands and the balls of the feet planted. Bend one knee and lift that heel while the other leg straightens and its heel sinks toward the mat, then switch legs in a steady pedalling rhythm.",
+  "cues": ["Keep the hips high and the arms long.", "Sink the straight leg's heel as low as it will go.", "Keep the feet in the same spot."],
+  "mode": "reps",
+  "rep_s": 3,
+  "equipment": [],
+  "videos": ["2377435b81f14d4faea73dfb247002c1", "723b23aef66b4332a468b8b87a5c6a5e"],
+  "animation": {"status": "done", "motion": "own", "limits": "The coach's back rounds a little; the figure keeps a straight torso."},
+  "same_as": {"library_id": null, "mobility_id": null},
+  "confidence": "high",
+  "notes": "Both clips show the same pedalling of the feet in downward dog, filmed from the side. The main clip takes about 1.5 s per side (3 s for both); the second clip is a little faster. downward-dog-walk-outs uses the second clip and points here."
+}

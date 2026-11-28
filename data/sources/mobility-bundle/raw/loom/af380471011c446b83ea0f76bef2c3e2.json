@@ -1,0 +1,25 @@
+{
+ "provider": "loom",
+ "id": "af380471011c446b83ea0f76bef2c3e2",
+ "share_url": "https://www.loom.com/share/af380471011c446b83ea0f76bef2c3e2",
+ "oembed_url": "https://www.loom.com/v1/oembed?url=https%3A%2F%2Fwww.loom.com%2Fshare%2Faf380471011c446b83ea0f76bef2c3e2",
+ "fetched_at": "2026-11-16T15:19:38Z",
+ "status": "ok",
+ "http_status": 200,
+ "error": null,
+ "blocks_linking": 2,
+ "oembed": {
+  "type": "video",
+  "version": "1.0",
+  "html": "<iframe src=\"https://www.loom.com/embed/af380471011c446b83ea0f76bef2c3e2\" frameborder=\"0\" width=\"3840\" height=\"2880\" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>",
+  "height": 2880,
+  "width": 3840,
+  "provider_name": "Loom",
+  "provider_url": "https://www.loom.com",
+  "thumbnail_height": 2880,
+  "thumbnail_width": 3840,
+  "thumbnail_url": "https://cdn.loom.com/sessions/thumbnails/af380471011c446b83ea0f76bef2c3e2-2496bb0a0be98876.gif",
+  "duration": 13.766667,
+  "title": "Kneeling Lateral Reaches"
+ }
+}

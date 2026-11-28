@@ -1,0 +1,23 @@
+{
+  "id": "single-leg-balance-drill",
+  "name": "Single Leg Balance",
+  "kind": "balance",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": ["ankles", "feet", "glutes", "core"],
+  "unilateral": true,
+  "description": "Stand on one bare foot with the knee slightly soft. Bend the other knee so that foot lifts off the floor behind you, and let the arms drift out to the sides. Stay steady for the whole set, then change legs.",
+  "cues": ["Spread the toes and press the whole foot into the floor.", "Keep the hips level.", "Make it harder with a cushion or a wobble board."],
+  "mode": "hold",
+  "rep_s": null,
+  "equipment": [],
+  "videos": ["9b63a7a2e6954d459f0553c70e6b4dfa"],
+  "animation": {
+    "status": "done",
+    "motion": "own",
+    "limits": "Small balance corrections of the foot and arms are not shown."
+  },
+  "same_as": {"library_id": null, "mobility_id": null},
+  "confidence": "high",
+  "notes": "Filmed from the front and the side, then a harder version on a balance dome (not drawn). Done as 20 to 30 s holds per side."
+}

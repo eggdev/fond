@@ -1,0 +1,40 @@
+{
+  "id": "extended-knee-flexes",
+  "name": "Extended Knee Flexes",
+  "kind": "mobility",
+  "position": "seated",
+  "end_position": "seated",
+  "targets": [
+    "knees",
+    "quads",
+    "ankles",
+    "calves",
+    "shins"
+  ],
+  "unilateral": true,
+  "description": "Sit tall with the legs straight and a foam roller under both knees, hands on the mat behind. Press one knee down into the roller so the leg straightens and the heel lifts. At the top, point the toes away and then pull them back toward you, then lower the heel slowly to the mat.",
+  "cues": [
+    "Squeeze the front of the thigh to lock the knee straight.",
+    "Point and flex the foot slowly through its full range.",
+    "Stay in a range that causes no knee pain."
+  ],
+  "mode": "reps",
+  "rep_s": 9,
+  "equipment": [
+    "other"
+  ],
+  "videos": [
+    "f7f103aaa9264da9a827286adeb04bdd"
+  ],
+  "animation": {
+    "status": "approximate",
+    "motion": "own",
+    "limits": "The roller is not drawn, and the foot is one short line, so the point and flex at the top is small on screen."
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "Equipment other: a foam roller under the knees. The written cue describes a knee bend, but the clip shows the knee straightening off the roller with ankle point and flex at the top, so the card follows the clip. One rep takes about 9 s. The second listed clip is the wall sit calf raise video and was not used."
+}

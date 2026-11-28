@@ -1,0 +1,38 @@
+{
+  "id": "bent-knee-calf-raises",
+  "name": "Bent Knee Calf Raises",
+  "kind": "strength",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+    "calves",
+    "ankles",
+    "feet"
+  ],
+  "unilateral": false,
+  "description": "Lean forward with both hands resting on a bench and the knees softly bent. Push up onto the balls of the feet as high as you can, pause briefly, then lower the heels back to the floor while the knees stay bent.",
+  "cues": [
+    "Keep the same knee bend from bottom to top.",
+    "Rise straight up over the big toes.",
+    "Lower slowly rather than dropping."
+  ],
+  "mode": "reps",
+  "rep_s": 2.8,
+  "equipment": [
+    "bench"
+  ],
+  "videos": [
+    "855409351d36461294180e6951d4c06c"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "own",
+    "limits": "The bench is not drawn; the hands rest in the air where its top would be. The foot is one short line, so the heel lift is small on screen."
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "Filmed from the side. About 2.8 s per raise. The bent knees shift the work to the lower calf (soleus). bent-knee-calf-raises-unassisted is the same raise with the hands on the hips, so it has its own motion."
+}

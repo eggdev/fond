@@ -1,0 +1,35 @@
+{
+  "id": "short-foot-exercise",
+  "name": "Short Foot Exercise",
+  "kind": "mobility",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+    "feet",
+    "ankles"
+  ],
+  "unilateral": true,
+  "description": "Stand barefoot with the foot flat and the toes relaxed. Draw the ball of the foot back toward the heel so the arch lifts and the foot gets a little shorter, without curling or lifting the toes. Hold briefly, then relax.",
+  "cues": [
+    "Keep the toes long and flat on the floor.",
+    "Think of doming the arch, not gripping.",
+    "Keep the heel and the ball of the foot down."
+  ],
+  "mode": "reps",
+  "rep_s": 4,
+  "equipment": [],
+  "videos": [
+    "5839de5517c14557968ac6394f3dd292"
+  ],
+  "animation": {
+    "status": "none",
+    "motion": null,
+    "limits": "The whole movement is the arch lifting inside the foot, and the figure's foot is one straight line. A standing figure that does not move would not help anyone follow the exercise."
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "Close-up of one foot from the side and the front. The arch lift is small even in the clip. rep_s is an estimate of a short squeeze and release, about 4 s."
+}

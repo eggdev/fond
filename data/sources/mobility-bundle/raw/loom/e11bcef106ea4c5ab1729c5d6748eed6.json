@@ -1,0 +1,25 @@
+{
+ "provider": "loom",
+ "id": "e11bcef106ea4c5ab1729c5d6748eed6",
+ "share_url": "https://www.loom.com/share/e11bcef106ea4c5ab1729c5d6748eed6",
+ "oembed_url": "https://www.loom.com/v1/oembed?url=https%3A%2F%2Fwww.loom.com%2Fshare%2Fe11bcef106ea4c5ab1729c5d6748eed6",
+ "fetched_at": "2026-11-16T15:20:15Z",
+ "status": "ok",
+ "http_status": 200,
+ "error": null,
+ "blocks_linking": 4,
+ "oembed": {
+  "type": "video",
+  "version": "1.0",
+  "html": "<iframe src=\"https://www.loom.com/embed/e11bcef106ea4c5ab1729c5d6748eed6\" frameborder=\"0\" width=\"3840\" height=\"2880\" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>",
+  "height": 2880,
+  "width": 3840,
+  "provider_name": "Loom",
+  "provider_url": "https://www.loom.com",
+  "thumbnail_height": 2880,
+  "thumbnail_width": 3840,
+  "thumbnail_url": "https://cdn.loom.com/sessions/thumbnails/e11bcef106ea4c5ab1729c5d6748eed6-86106e714596f1de.gif",
+  "duration": 17.3,
+  "title": "Deep Lunge with Spinal Twist"
+ }
+}

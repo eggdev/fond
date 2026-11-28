@@ -1,0 +1,883 @@
+{
+  "video_id": "c-5WsFKlKDk",
+  "title": "Brazilian Butt Lift Challenge ♥ The Perfect Butt Workout",
+  "url": "https://www.youtube.com/watch?v=c-5WsFKlKDk",
+  "duration_s": 888,
+  "workout_start_s": 57,
+  "workout_end_s": 821,
+  "style": "pilates",
+  "focus": [
+    "glutes",
+    "outer_thighs",
+    "hamstrings",
+    "quads"
+  ],
+  "equipment": [],
+  "notes": "The bridge, side-lying and all-fours leg series are done first on the left leg, then on the right leg. In week two of the challenge the instructor asks viewers to repeat the whole video a second time. The side-lying leg lifts are matched to sides by the order of the series; the narration names the leg only for the bridge and all-fours moves.",
+  "segments": [
+    {
+      "n": 1,
+      "start_s": 57,
+      "end_s": 102,
+      "phase": "warmup",
+      "name": "Squat",
+      "exercise_id": "squat",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "standing",
+      "side": "both",
+      "reps": null,
+      "variation": "feet close together, arms reaching overhead",
+      "targets": [
+        "quads",
+        "glutes",
+        "core"
+      ],
+      "description": "Stand with the feet about 15 centimetres apart and the arms reaching up. Breathe out and sit the hips back and down into a deep squat, then stand back up.",
+      "cues": [
+        "Sit back as if into a chair behind you",
+        "Draw the navel to the spine as you come up",
+        "Keep the fingers reaching to the sky"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 2,
+      "start_s": 106,
+      "end_s": 143,
+      "phase": "main",
+      "name": "Glute Bridge",
+      "exercise_id": "glute-bridge",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "both",
+      "reps": 12,
+      "variation": "arms lift and lower with the hips",
+      "targets": [
+        "glutes",
+        "hamstrings",
+        "lower_back"
+      ],
+      "description": "Lie on the back with the knees bent, feet on the mat and arms by the sides, palms up. Breathe out and lift the hips into a bridge while the hands sweep down toward the hips, then lower.",
+      "cues": [
+        "Squeeze the glutes at the top",
+        "Think of touching the hips with the fingers"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 3,
+      "start_s": 143,
+      "end_s": 157,
+      "phase": "main",
+      "name": "Single-Leg Glute Bridge",
+      "exercise_id": "single-leg-glute-bridge",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "supine",
+      "side": "left",
+      "reps": null,
+      "variation": "lifted leg pointing to the ceiling",
+      "targets": [
+        "glutes",
+        "hamstrings"
+      ],
+      "description": "Hold the hips up in a bridge. Extend one leg straight up toward the ceiling with the toes pointed and hold.",
+      "cues": [
+        "Squeeze the glutes",
+        "Reach the toes toward the ceiling"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 4,
+      "start_s": 157,
+      "end_s": 174,
+      "phase": "main",
+      "name": "Single-Leg Bridge Kick",
+      "exercise_id": "single-leg-bridge-kick",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "left",
+      "reps": 8,
+      "targets": [
+        "glutes",
+        "hamstrings",
+        "core"
+      ],
+      "description": "Keep the hips lifted in a single-leg bridge. Flex the foot and lower the lifted leg until the knees line up, then point the toes and kick the leg back up to the ceiling.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 5,
+      "start_s": 174,
+      "end_s": 194,
+      "phase": "main",
+      "name": "Single-Leg Glute Bridge",
+      "exercise_id": "single-leg-glute-bridge",
+      "kind": "strength",
+      "mode": "pulse",
+      "position": "supine",
+      "side": "left",
+      "reps": 16,
+      "variation": "lifted leg pointing to the ceiling",
+      "targets": [
+        "glutes",
+        "hamstrings"
+      ],
+      "description": "Hold the single-leg bridge with the free leg reaching up. Pulse the pelvis up in small movements.",
+      "cues": [
+        "Keep lifting the hips"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 6,
+      "start_s": 194,
+      "end_s": 207,
+      "phase": "main",
+      "name": "Single-Leg Glute Bridge",
+      "exercise_id": "single-leg-glute-bridge",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "supine",
+      "side": "right",
+      "reps": null,
+      "variation": "lifted leg pointing to the ceiling",
+      "targets": [
+        "glutes",
+        "hamstrings"
+      ],
+      "description": "Hold the hips up in a bridge. Extend one leg straight up toward the ceiling with the toes pointed and hold.",
+      "cues": [
+        "Lift the hips as high as you can",
+        "Reach the toes toward the ceiling"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 7,
+      "start_s": 207,
+      "end_s": 224,
+      "phase": "main",
+      "name": "Single-Leg Bridge Kick",
+      "exercise_id": "single-leg-bridge-kick",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "right",
+      "reps": null,
+      "targets": [
+        "glutes",
+        "hamstrings",
+        "core"
+      ],
+      "description": "Keep the hips lifted in a single-leg bridge. Flex the foot and lower the lifted leg until the knees line up, then point the toes and kick the leg back up to the ceiling.",
+      "cues": [
+        "Do not let the hips drop toward the floor"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 8,
+      "start_s": 224,
+      "end_s": 242,
+      "phase": "main",
+      "name": "Single-Leg Glute Bridge",
+      "exercise_id": "single-leg-glute-bridge",
+      "kind": "strength",
+      "mode": "pulse",
+      "position": "supine",
+      "side": "right",
+      "reps": 16,
+      "variation": "lifted leg pointing to the ceiling",
+      "targets": [
+        "glutes",
+        "hamstrings"
+      ],
+      "description": "Hold the single-leg bridge with the free leg reaching up. Pulse the pelvis up in small movements.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 9,
+      "start_s": 252,
+      "end_s": 284,
+      "phase": "main",
+      "name": "Side-Lying Leg Lift",
+      "exercise_id": "side-lying-leg-lift",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "side_lying",
+      "side": "side_a",
+      "reps": null,
+      "targets": [
+        "outer_thighs",
+        "glutes"
+      ],
+      "description": "Lie on the side with the head resting on the hand, the bottom knee bent forward and the top leg straight. Lift the top leg up and lower it.",
+      "cues": [
+        "Keep the hips square and the knee facing forward",
+        "Relax the body and work only the leg",
+        "Draw the navel to the spine"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 10,
+      "start_s": 284,
+      "end_s": 300,
+      "phase": "main",
+      "name": "Kneeling Side Plank Leg Lift",
+      "exercise_id": "kneeling-side-plank-leg-lift",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "side_plank",
+      "side": "side_a",
+      "reps": null,
+      "targets": [
+        "outer_thighs",
+        "glutes",
+        "obliques"
+      ],
+      "description": "Lift up into a side plank on the bottom knee and hand. Kick the straight top leg up and lower it.",
+      "cues": [
+        "Kick high without opening the hips",
+        "Keep the top knee facing forward"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 11,
+      "start_s": 300,
+      "end_s": 306,
+      "phase": "main",
+      "name": "Kneeling Side Plank Leg Lift",
+      "exercise_id": "kneeling-side-plank-leg-lift",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "side_plank",
+      "side": "side_a",
+      "reps": null,
+      "targets": [
+        "outer_thighs",
+        "glutes",
+        "obliques"
+      ],
+      "description": "In a kneeling side plank, hold the top leg lifted and reach the top arm up.",
+      "cues": [
+        "Reach the top fingers up"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 12,
+      "start_s": 306,
+      "end_s": 319,
+      "phase": "main",
+      "name": "Kneeling Side Plank Leg Lift",
+      "exercise_id": "kneeling-side-plank-leg-lift",
+      "kind": "strength",
+      "mode": "pulse",
+      "position": "side_plank",
+      "side": "side_a",
+      "reps": null,
+      "targets": [
+        "outer_thighs",
+        "glutes",
+        "obliques"
+      ],
+      "description": "In a kneeling side plank, flex the foot of the lifted top leg and pulse it up in small movements.",
+      "cues": [
+        "Flex the foot"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 13,
+      "start_s": 322,
+      "end_s": 341,
+      "phase": "main",
+      "name": "Straight-Leg Kickback",
+      "exercise_id": "kneeling-leg-lift",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "all_fours",
+      "side": "left",
+      "reps": null,
+      "variation": "toe tap between kicks; full kicks with a toe tap between",
+      "targets": [
+        "glutes",
+        "hamstrings"
+      ],
+      "description": "On hands and knees, extend one leg straight back. Tap the toes to the floor, then kick the straight leg up toward the ceiling.",
+      "cues": [
+        "Let the glute do all the work"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 14,
+      "start_s": 341,
+      "end_s": 375,
+      "phase": "main",
+      "name": "Quadruped Knee Cross and Lift",
+      "exercise_id": "bent-knee-leg-lift-and-cross",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "all_fours",
+      "side": "left",
+      "reps": null,
+      "targets": [
+        "glutes",
+        "hips"
+      ],
+      "description": "On hands and knees, bend the working knee and flex the foot. Lift the knee and thigh up behind you, then bring the knee down and across behind the other knee.",
+      "cues": [
+        "Lift the knee as high as you can each time"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "n": 15,
+      "start_s": 375,
+      "end_s": 388,
+      "phase": "main",
+      "name": "Donkey Kick",
+      "exercise_id": "donkey-kick",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "all_fours",
+      "side": "left",
+      "reps": null,
+      "targets": [
+        "glutes",
+        "hamstrings"
+      ],
+      "description": "On hands and knees, keep the knee bent and the foot flexed. Lift the thigh up behind you as high as you can and hold.",
+      "cues": [
+        "Draw the navel to the spine",
+        "Lift the knee as high as you can"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 16,
+      "start_s": 388,
+      "end_s": 399,
+      "phase": "main",
+      "name": "Donkey Kick",
+      "exercise_id": "donkey-kick",
+      "kind": "strength",
+      "mode": "pulse",
+      "position": "all_fours",
+      "side": "left",
+      "reps": null,
+      "targets": [
+        "glutes",
+        "hamstrings"
+      ],
+      "description": "On hands and knees with the knee bent and the thigh lifted, pulse the leg up in small movements.",
+      "cues": [
+        "Use the glute to do the work"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 17,
+      "start_s": 399,
+      "end_s": 439,
+      "phase": "main",
+      "name": "Fire Hydrant Kick",
+      "exercise_id": "fire-hydrant-kick",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "all_fours",
+      "side": "left",
+      "reps": null,
+      "targets": [
+        "glutes",
+        "outer_thighs",
+        "hips"
+      ],
+      "description": "On hands and knees, lift the bent knee out to the side. Straighten the leg out to the side as if kicking something, bend it back in, and lower the knee.",
+      "cues": [
+        "Keep the shoulders square",
+        "Keep the upper body still"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 18,
+      "start_s": 439,
+      "end_s": 460,
+      "phase": "main",
+      "name": "Fire Hydrant Circles",
+      "exercise_id": "fire-hydrant-circles",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "all_fours",
+      "side": "left",
+      "reps": null,
+      "targets": [
+        "glutes",
+        "hips",
+        "outer_thighs"
+      ],
+      "description": "On hands and knees, draw a circle with the bent knee: lift it out to the side, up, and back down.",
+      "cues": [
+        "Draw a full circle with the knee"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 19,
+      "start_s": 460,
+      "end_s": 480,
+      "phase": "main",
+      "name": "Fire Hydrant Circles",
+      "exercise_id": "fire-hydrant-circles",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "all_fours",
+      "side": "left",
+      "reps": null,
+      "variation": "reverse direction",
+      "targets": [
+        "glutes",
+        "hips",
+        "outer_thighs"
+      ],
+      "description": "On hands and knees, draw a circle with the bent knee in the opposite direction: lift it up, out to the side, and back down.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 20,
+      "start_s": 480,
+      "end_s": 490,
+      "phase": "main",
+      "name": "Child's Pose",
+      "exercise_id": "childs-pose",
+      "kind": "rest",
+      "mode": "hold",
+      "position": "kneeling",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "lower_back",
+        "hips"
+      ],
+      "description": "Lower the knees and sit the hips back toward the heels, resting the chest down with the arms forward.",
+      "cues": [
+        "Breathe"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 21,
+      "start_s": 490,
+      "end_s": 525,
+      "phase": "main",
+      "name": "Side-Lying Leg Lift",
+      "exercise_id": "side-lying-leg-lift",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "side_lying",
+      "side": "side_b",
+      "reps": null,
+      "targets": [
+        "outer_thighs",
+        "glutes"
+      ],
+      "description": "Lie on the other side with the head resting on the hand, the bottom knee bent forward and the top leg straight. Lift the top leg up and lower it.",
+      "cues": [
+        "Rest the head in the hand and work only the top leg"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 22,
+      "start_s": 525,
+      "end_s": 544,
+      "phase": "main",
+      "name": "Kneeling Side Plank Leg Lift",
+      "exercise_id": "kneeling-side-plank-leg-lift",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "side_plank",
+      "side": "side_b",
+      "reps": null,
+      "targets": [
+        "outer_thighs",
+        "glutes",
+        "obliques"
+      ],
+      "description": "Lift up into a side plank on the bottom knee and hand. Kick the straight top leg up and lower it.",
+      "cues": [
+        "Keep the abdominals engaged"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 23,
+      "start_s": 544,
+      "end_s": 549,
+      "phase": "main",
+      "name": "Kneeling Side Plank Leg Lift",
+      "exercise_id": "kneeling-side-plank-leg-lift",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "side_plank",
+      "side": "side_b",
+      "reps": null,
+      "targets": [
+        "outer_thighs",
+        "glutes",
+        "obliques"
+      ],
+      "description": "In a kneeling side plank, flex the foot and hold the top leg lifted.",
+      "cues": [
+        "Do not let the leg drop"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 24,
+      "start_s": 549,
+      "end_s": 562,
+      "phase": "main",
+      "name": "Kneeling Side Plank Leg Lift",
+      "exercise_id": "kneeling-side-plank-leg-lift",
+      "kind": "strength",
+      "mode": "pulse",
+      "position": "side_plank",
+      "side": "side_b",
+      "reps": 16,
+      "targets": [
+        "outer_thighs",
+        "glutes",
+        "obliques"
+      ],
+      "description": "In a kneeling side plank, flex the foot of the lifted top leg and pulse it up in small movements.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 25,
+      "start_s": 562,
+      "end_s": 578,
+      "phase": "main",
+      "name": "Straight-Leg Kickback",
+      "exercise_id": "kneeling-leg-lift",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "all_fours",
+      "side": "right",
+      "reps": null,
+      "variation": "toe tap between kicks; full kicks with a toe tap between",
+      "targets": [
+        "glutes",
+        "hamstrings"
+      ],
+      "description": "On hands and knees, extend one leg straight back. Tap the toes to the floor, then kick the straight leg up toward the ceiling.",
+      "cues": [
+        "Use the glute to lift the leg"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "n": 26,
+      "start_s": 578,
+      "end_s": 613,
+      "phase": "main",
+      "name": "Quadruped Knee Cross and Lift",
+      "exercise_id": "bent-knee-leg-lift-and-cross",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "all_fours",
+      "side": "right",
+      "reps": null,
+      "targets": [
+        "glutes",
+        "hips"
+      ],
+      "description": "On hands and knees, bend the working knee and flex the foot. Lift the knee and thigh up behind you, then bring the knee down and across behind the other knee.",
+      "cues": [
+        "Lift the knee as high as you can each time",
+        "Keep breathing"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "n": 27,
+      "start_s": 613,
+      "end_s": 625,
+      "phase": "main",
+      "name": "Donkey Kick",
+      "exercise_id": "donkey-kick",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "all_fours",
+      "side": "right",
+      "reps": null,
+      "targets": [
+        "glutes",
+        "hamstrings"
+      ],
+      "description": "On hands and knees, keep the knee bent and the foot flexed. Lift the thigh up behind you as high as you can and hold.",
+      "cues": [
+        "Flex the foot",
+        "Lift the knee as high as you can"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 28,
+      "start_s": 625,
+      "end_s": 636,
+      "phase": "main",
+      "name": "Donkey Kick",
+      "exercise_id": "donkey-kick",
+      "kind": "strength",
+      "mode": "pulse",
+      "position": "all_fours",
+      "side": "right",
+      "reps": 16,
+      "targets": [
+        "glutes",
+        "hamstrings"
+      ],
+      "description": "On hands and knees with the knee bent and the thigh lifted, pulse the leg up in small movements.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 29,
+      "start_s": 636,
+      "end_s": 666,
+      "phase": "main",
+      "name": "Fire Hydrant Kick",
+      "exercise_id": "fire-hydrant-kick",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "all_fours",
+      "side": "right",
+      "reps": null,
+      "targets": [
+        "glutes",
+        "outer_thighs",
+        "hips"
+      ],
+      "description": "On hands and knees, lift the bent knee out to the side. Straighten the leg out to the side, bend it back in, and lower the knee.",
+      "cues": [
+        "Open the knee as high to the side as you can"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 30,
+      "start_s": 666,
+      "end_s": 686,
+      "phase": "main",
+      "name": "Fire Hydrant Circles",
+      "exercise_id": "fire-hydrant-circles",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "all_fours",
+      "side": "right",
+      "reps": null,
+      "targets": [
+        "glutes",
+        "hips",
+        "outer_thighs"
+      ],
+      "description": "On hands and knees, draw a circle with the bent knee: lift it out to the side, up, and back down.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 31,
+      "start_s": 686,
+      "end_s": 708,
+      "phase": "main",
+      "name": "Fire Hydrant Circles",
+      "exercise_id": "fire-hydrant-circles",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "all_fours",
+      "side": "right",
+      "reps": null,
+      "variation": "reverse direction",
+      "targets": [
+        "glutes",
+        "hips",
+        "outer_thighs"
+      ],
+      "description": "On hands and knees, draw a circle with the bent knee in the opposite direction: lift it up, out to the side, and back down.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 32,
+      "start_s": 708,
+      "end_s": 719,
+      "phase": "main",
+      "name": "Child's Pose",
+      "exercise_id": "childs-pose",
+      "kind": "rest",
+      "mode": "hold",
+      "position": "kneeling",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "lower_back",
+        "hips"
+      ],
+      "description": "Lower the knees and sit the hips back toward the heels, resting the chest down with the arms forward.",
+      "cues": [
+        "Breathe in, then breathe out and let go"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 33,
+      "start_s": 722,
+      "end_s": 735,
+      "phase": "main",
+      "name": "Downward-Facing Dog",
+      "exercise_id": "downward-facing-dog",
+      "kind": "yoga_pose",
+      "mode": "hold",
+      "position": "downward_dog",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "hamstrings",
+        "calves",
+        "shoulders"
+      ],
+      "description": "From all fours, tuck the toes and lift the hips up and back so the body makes an upside-down V.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 34,
+      "start_s": 735,
+      "end_s": 773,
+      "phase": "main",
+      "name": "Wide Squat",
+      "exercise_id": "squat",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "standing",
+      "side": "both",
+      "reps": null,
+      "variation": "hands on hips, glute squeeze at the top; feet wide",
+      "targets": [
+        "glutes",
+        "quads",
+        "inner_thighs"
+      ],
+      "description": "Stand with the feet wide, near the edges of the mat, and the hands on the hips. Squat down, then stand up and squeeze the glutes as you push the pelvis slightly forward.",
+      "cues": [
+        "Squeeze the glutes as you come up",
+        "Bring the pelvis forward at the top"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 35,
+      "start_s": 773,
+      "end_s": 788,
+      "phase": "main",
+      "name": "Wide Squat",
+      "exercise_id": "squat",
+      "kind": "strength",
+      "mode": "hold",
+      "variation": "arms reaching overhead; feet wide",
+      "position": "standing",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "quads",
+        "glutes"
+      ],
+      "description": "Sit down into the wide squat and hold it with the arms reaching up.",
+      "cues": [
+        "Sit back as if into a chair behind you"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 36,
+      "start_s": 788,
+      "end_s": 808,
+      "phase": "main",
+      "name": "Jump Squat",
+      "exercise_id": "jump-squat",
+      "kind": "cardio",
+      "mode": "reps",
+      "position": "standing",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "quads",
+        "glutes",
+        "calves"
+      ],
+      "description": "From the squat, jump straight up as high as you can, then land softly back down into the squat.",
+      "cues": [
+        "Jump high and land right into the squat"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 37,
+      "start_s": 808,
+      "end_s": 814,
+      "phase": "cooldown",
+      "name": "Downward-Facing Dog",
+      "exercise_id": "downward-facing-dog",
+      "kind": "yoga_pose",
+      "mode": "hold",
+      "position": "downward_dog",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "hamstrings",
+        "calves",
+        "shoulders"
+      ],
+      "description": "Place the hands on the mat and lift the hips up and back so the body makes an upside-down V.",
+      "cues": [
+        "Catch your breath"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 38,
+      "start_s": 814,
+      "end_s": 821,
+      "phase": "cooldown",
+      "name": "Downward Dog Pedal",
+      "exercise_id": "downward-facing-dog",
+      "kind": "stretch",
+      "mode": "reps",
+      "position": "downward_dog",
+      "side": "alternating",
+      "reps": null,
+      "targets": [
+        "calves",
+        "hamstrings"
+      ],
+      "description": "In Downward-Facing Dog, bend one knee and press the opposite heel toward the floor, then switch, as if walking on the spot.",
+      "cues": [],
+      "confidence": "high",
+      "variation": "pedaling the feet"
+    }
+  ]
+}

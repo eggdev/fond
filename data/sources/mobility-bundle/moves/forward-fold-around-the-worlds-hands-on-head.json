@@ -1,0 +1,36 @@
+{
+  "id": "forward-fold-around-the-worlds-hands-on-head",
+  "name": "Forward Fold Around the Worlds",
+  "kind": "mobility",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+    "spine",
+    "hamstrings",
+    "obliques",
+    "lower_back"
+  ],
+  "unilateral": false,
+  "description": "Stand with the hands behind the head. Bend the upper body over to one side, roll it down and across through a deep forward fold, and rise up on the other side to stand tall, tracing a big circle. Do the next circle in the opposite direction.",
+  "cues": [
+    "Keep the hands on the head the whole time.",
+    "Move slowly and make the circle as big as is comfortable."
+  ],
+  "mode": "flow",
+  "rep_s": 13.2,
+  "equipment": [],
+  "videos": [
+    "8ae23bd162e84c40963dffb4129de32f"
+  ],
+  "animation": {
+    "status": "approximate",
+    "motion": "own",
+    "limits": "The spine is one straight bone, so the rounded back in the fold and the side bends are drawn as tilts of a straight trunk."
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "Filmed from the front at a slight angle. About 6.6 s per circle, and the direction changes every circle, so 13.2 s for one circle each way. Done for time (60 s). The coach keeps the knees nearly straight."
+}

@@ -1,0 +1,609 @@
+SugarWOD source (Catalyst gym): build report
+Private copy of the gym's programming. Do not publish or share.
+
+Raw file pulled: 2026-11-16T20:14:22.711Z
+Dates: 2023-04-24 to 2026-11-16
+Workout parts: 4635  Days (date and track): 1394  Different dates: 1216
+  track 'Build': 4426 parts, 2023-04-24 to 2026-11-16
+  track 'Build - Accessory': 209 parts, 2025-11-17 to 2026-07-24
+Tracks that could not be read:
+  - AJ HYROX Program (IlOjsASVvk): No access to this track.
+  - Hyrox Program (tNvkBSJvNq): No access to this track.
+  - Operation: Tree Trunks (G74DwYxmbv): No access to this track.
+  - Quads For Gods (Ym2m0jdqO6): No access to this track.
+  - Workout of the Day (Lcld5myUGi): readable, but has no workouts
+
+Kinds:
+  warm_up        1169   named 0
+  strength        858   named 10
+  conditioning   1425   named 1197
+  accessory       481   named 17
+  extra_work      606   named 0
+  skill            51   named 1
+  video             8   named 0
+  other            37   named 0
+  named in total: 1225
+Formats:
+  not_timed            1728
+  for_time              815
+  amrap                 673
+  unknown               551
+  emom                  422
+  sets_for_load         208
+  intervals             146
+  rounds_for_quality     55
+  max_effort             37
+Estimated duration: 1917 of 4635 parts (duration 1304, target time 496, time cap 117)
+
+Description lines (non-blank): 27786
+  format         5233  18.8%
+  block_label    1560  5.6%
+  item          16601  59.7%
+  set_spec        830  3.0%
+  rest            868  3.1%
+  note           2165  7.8%
+  unparsed        529  1.9%
+
+Items (exercise uses, alternatives included): 17732
+  resolved to an exercise: 17703  99.8%
+  unresolved:              29  0.2%
+  main items only (no alternatives): 17375 of 17404 resolved, 99.8%
+Unique exercises: 928
+  dumbbell             187
+  barbell              144
+  bodyweight           120
+  gymnastics           106
+  core                  69
+  kettlebell            66
+  band                  59
+  mobility              49
+  other                 43
+  sandbag_sled_carry    41
+  medicine_ball         24
+  machine               12
+  monostructural         8
+Exercises linked to a SugarWOD movement: 118
+
+Most used exercises:
+   1137  Row [row]
+    889  Run [run]
+    815  Echo Bike [echo-bike]
+    487  Air Squat [air-squat]
+    467  Double Under [double-under]
+    458  Front Squat [front-squat]
+    402  Bike Erg [bike-erg]
+    380  Toes to Bar [toes-to-bar]
+    365  Wall Ball [wall-ball]
+    290  Deadlift [deadlift]
+    282  Push Up [push-up]
+    230  Pull Up [pull-up]
+    224  Thruster [thruster]
+    217  Power Clean [power-clean]
+    212  Back Squat [back-squat]
+    209  Hang Power Clean [hang-power-clean]
+    195  Ski Erg [ski-erg]
+    193  Burpee [burpee]
+    191  Strict Pull Up [strict-pull-up]
+    166  Bike (Machine Not Stated) [bike]
+    165  Kettlebell Swing [kettlebell-swing]
+    160  Power Snatch [power-snatch]
+    149  Dumbbell Snatch [dumbbell-snatch]
+    147  Single Under [single-under]
+    145  Squat Clean [squat-clean]
+    134  Box Jump Over [box-jump-over]
+    130  Strict Press [strict-press]
+    128  Kip Swing [kip-swing]
+    127  Bench Press [bench-press]
+    124  Bar Muscle Up [bar-muscle-up]
+    124  Push Press [push-press]
+    123  Hand Release Push Up [hand-release-push-up]
+    122  Push Jerk [push-jerk]
+    119  Cardio Machine (Athlete's Choice) [cardio-machine-of-choice]
+    118  Box Step Up [box-step-up]
+    115  Reverse Lunge [reverse-lunge]
+    112  Scap Pull Up [scap-pull-up]
+    102  Wall Walk [wall-walk]
+     99  Shuttle Run [shuttle-run]
+     99  V Up [v-up]
+
+Unresolved names (normalised name: count; one written form; why it stays unresolved): 11 different, 29 uses
+    14  ''  (as written: '')
+        why: an effort or amount line with no name ('0:30 @ Max Effort', 'Max Calories'), in a part that names no machine or more than one; 'Moderate' with RPM is here too
+     4  'sprint'  (as written: 'Sprint')
+        why: '0:30 Sprint @ 110+ RPM': RPM means a bike, but the part names no bike
+     2  'cindy round'  (as written: 'Cindy Rounds')
+        why: the benchmark 'Cindy'; expanding it would add items that the text does not list
+     2  'step'  (as written: 'Steps')
+        why: '10 Steps Left/Right' in a banded warm-up: a lateral walk or a monster walk, not named
+     1  'barbell'  (as written: 'Barbell')
+        why: '9 Barbell (95/65)': the barbell movement changes by round and is not named on the line
+     1  'barbell movement'  (as written: 'Barbell Movement Reps')
+        why: the barbell movement is given in a footnote and changes by round
+     1  'both machine'  (as written: 'Both Machines')
+        why: '250m on Both Machines': the machines are not named
+     1  'cindy with thruster'  (as written: 'Cindy, with Thrusters')
+        why: the benchmark 'Cindy'; expanding it would add items that the text does not list
+     1  'first'  (as written: 'The First')
+        why: 'The First 45 Cals' is the only line of a warm-up; no machine is named
+     1  'hand power snatch'  (as written: 'Hand Power Snatches')
+        why: 'Hand Power Snatches': 'hang' or 'one hand' is not clear
+     1  'round of cindy'  (as written: 'Alternating Rounds of Cindy')
+        why: the benchmark 'Cindy'; expanding it would add items that the text does not list
+
+Unparsed lines by shape (digits shown as 9): 529 lines, 410 shapes
+     8  At 9k Switch To 9 Damper
+     6  Station 9: (9 Teams)
+     5  (Build)
+     5  -Full Recovery-
+     5  Min 9–9: 9%
+     4  -
+     4  9 In-House Event 9
+     4  At 9:9 Mark
+     4  Round 9: 9/9/9
+     4  Wear a Ruck Pack (9/9 lb)
+     3  (Including 9:9)
+     3  (Swap)
+     3  -Straight Into-
+     3  -Straight into-
+     3  And in the remaining time
+     3  Cardio**
+     3  Complete a plank hold
+     3  Echo - 9/9 = Erg 9/9
+     3  Floor
+     3  Gymnastics Focus
+     3  In Remaining Time
+     3  Murph Prep Week 9
+     3  Set 9- 9% of above number
+     3  Set of 9 = 9x (9PC+9HSC+9FS)
+     3  Upper
+     3  and so on...
+     3  etc...
+     2  (9 Pull ups sub for 9 BMU)
+     2  - Floor
+     2  - High Plank Hands On and Off Plates
+     2  - One Works, One Rest -
+     2  ------------------
+     2  ----------------------------
+     2  -same time as 9m interval-
+     2  9- The Year
+     2  9-9-9*
+     2  9. 9.9%
+     2  9RM Attempt Plan
+     2  ADV - 9’ HSW
+     2  Arm Pump
+     2  At 9:9-9:9 Mark
+     2  Back + Grip
+     2  Back Squat - 9 Rep Max Test
+     2  Bodybuilding
+     2  Building in weight
+     2  Even Rounds: 9 Double Unders
+     2  FLOW
+     2  FUNCTIONAL PUMP
+     2  Final Murph Prep
+     2  Flow
+     2  Hyrox - Aerobic Development Week 9
+     2  In a 9 Minute Window
+     2  In a 9 minute window
+     2  Karen
+     2  Learn more about Chad9X here → https://chad9x.com/
+     2  Learn more about the CrossFit Games → https://cf.games/games-learn-more
+     2  Lower Body
+     2  Murph Prep - Day 9
+     2  Murph Prep - Week 9
+     2  OR
+     2  Odd Rounds: 9/9 Calorie Echo Bike
+     2  Partner 9: Lunge-Lunge-Air Squat
+     2  Register today → https://chad9x.com/
+     2  Rowing Distance From Above
+     2  Set of 9 = 9x (9SC + 9HSC)
+     2  Snatch Complex
+     2  Starts at 9:9, then 9:9, 9:9, 9:9
+     2  Sweet Spots -
+     2  Vertical drive, no arm bend
+     2  Video by Hamilton Roads Productions
+     2  View workouts → https://www.crossfit.com/workout?utm_source=social&utm_medium=yo
+     2  With a 9lb Plate
+     2  —
+     1  (9-9-9-9-9 - Women Calories)
+     1  (9-9in deficit)
+     1  (9/9) - scale accordingly
+     1  (9:9 Work/Rest)
+     1  (9:9, 9:9, 9:9, 9:9, 9:9)
+     1  (As few breaks as possible)
+     1  (Bodyweight+)
+     1  (Build over sets)
+     1  (Build slightly heavier than Week 9)
+     1  (Build throughout)
+     1  (Building in sets)
+     1  (Building)
+     1  (Increasing)
+     1  (Ladies - 9-9-9-9-9)
+     1  (Non working partner on recovery bike)
+     1  (Oly Accessory – Clean Focus)
+     1  (Remove Vest)
+     1  (Slightly heavier than Week 9)
+     1  (Smooth, repeatable)
+     1  (Split however)
+     1  (Switch)
+     1  (Target: 9-9sec of work)
+     1  (Target: Sub 9:9)
+     1  (Vested)
+     1  (Weighted if possible)
+     1  (alternate rounds with partner)
+     1  (building)
+     1  (example, 9x9s, 9x9s, 9x9s)
+     1  (no rest between rounds)
+     1  (scale BMU to strict pull ups)
+     1  (stand on band thats wrapped around bar)
+     1  - 9% or so
+     1  - Build Over Sets
+     1  - Build over sets
+     1  - Build over sets, but no failure
+     1  - Build to moderate, no max
+     1  - Build until max
+     1  - GHD Work
+     1  - Handstand Walking
+     1  - Hang Release Push Ups
+     1  - Heavier and more technical competition-style metcons
+     1  - High Hang
+     1  - High Hang (pockets)
+     1  - High Knees In Place
+     1  - Increase Load Per Set
+     1  - Lying Lat Pull Down In Hollow Position
+     1  - Mid Hang
+     1  - Mid Hang (thighs)
+     1  - Rope Climbs / Legless Rope Climbs
+     1  - Set 9: Cross Overs
+     1  - SkiErg / BikeErg Capacity
+     1  - With Remaining Time-
+     1  - add weight to all of these
+     1  - workout finishes with 9 DU
+     1  --
+     1  -In Remaining Time And For Final Score-
+     1  -Increase both movements in weight each set
+     1  -Lateral Up/Overs
+     1  -OR-
+     1  ....
+     1  9 Rep Max Bench Retest
+     1  9 Rep Max Retest
+     1  9-9
+     1  9-9-9-9-9 - Womens Calories
+     1  9-9-9-9-9ft
+     1  9. 9.9-9.9%
+     1  9...9...9...9...9...etc
+     1  9:9 GATE
+     1  9:9 rest
+     1  9nd = 9:9
+     1  9nd Break = 9 Prison Burpees
+     1  9nd Round
+     1  9nd Score = Total Bike Calories (in notes)
+     1  9st = 9:9
+     1  9st Break = 9 Prison Burpees
+     1  9st Score = Chipper Time
+     1  9th Break = 9 Prison Burpees
+     1  :)))
+     1  @ 9-9% of 9RM (not 9rm)
+     1  @ 9-9% of 9RM Clean
+     1  @ 9–9% of 9RM Clean
+     1  @ Easy Paces
+     1  @ Moderate Pace
+     1  Accumulate
+     1  Accumulation
+     1  Add load/remove assistance from last week as able
+     1  Aerobic Capacity – 9k Run Progression (Week 9)
+     1  After each set → :9 Hand-Plank Hold
+     1  All sets at 9-9% of 9RM Clean
+     1  Annie
+     1  Arms
+     1  Arms Focus
+     1  As Many Echo Bike Calories As Possible
+     1  Ascending Double Unders
+     1  Ascending Ladder -
+     1  Ascending Prison Karen
+     1  Assault Bike Cals = 9|9
+     1  At 9-9-9-Go
+     1  At 9:9 (until 9:9)
+     1  At 9:9 - 9:9
+     1  At the 9:9...
+     1  BMU Scales =
+     1  Back Pump
+     1  Back Squat Wave Load
+     1  Back Squat Waves
+     1  Band under butt.
+     1  Banded 9 Cone Drill
+     1  Banded Glute Drill
+     1  Banded Monster Walk 9 Corners
+     1  Banded Side Steps – 9x9 steps
+     1  Begin Working Sets.
+     1  BikeErg Threshold Ladder (Zone 9→9)
+     1  BikeErg Wattage Progression (Goal: Build sustainable power output)
+     1  Box: 9/9
+     1  Bronze - Over 9:9
+     1  Build over set
+     1  Build over sets
+     1  Build to around 9-9%
+     1  Build to first workout weight (9/9)
+     1  Calorie Echo Bike From Above
+     1  Chest + Tricep Pump
+     1  Chest and Triceps
+     1  Chest/Tricep Pump
+     1  Chipping away at 9 Step Ups
+     1  Cindy =
+     1  Clean Complex
+     1  Cluster Squat Cleans Sets 9.9
+     1  Copenhagen Side Plank Hold x:9/side
+     1  DT =
+     1  DT = 9,9,9 Deadlifts, Hang Cleans, Jerks (9/9)
+     1  Death
+     1  Death By A Rope Climb + Chin Ups
+     1  Death by Wall Facing Strict Handstand Push Ups
+     1  Density work
+     1  Descend under control.
+     1  Double Dumbbell Lunge (Feet- 9s/9s)
+     1  Double Rep DT
+     1  Double Unders From Above
+     1  Dumbbells: 9x9/9
+     1  Each partner completes "Fran"
+     1  Each: 9 Squat Cleans With Empty Bar
+     1  Easy = conversational pace (active recovery)
+     1  Etc....
+     1  Even Rounds: 9/9 Calorie Echo Bike
+     1  Even Sets: 9/9 Calorie Row
+     1  Even Sets: Max Front Squats (9/9)
+     1  Explosive Stand/Push
+     1  Extra Lifting
+     1  Extra Work – Skill Cycling
+     1  Farmer Hold Accumulation
+     1  Fast but relaxed pacing
+     1  Feet on box, controlled turnover
+     1  Female Calories: 9-9-9
+     1  Fight Club
+     1  Final Set: 9m sprint @ max effort
+     1  Fittest of the Coast Qualifier 9.9
+     1  Floating (9in off ground)
+     1  For Completion
+     1  For Total Rep/Rounds
+     1  For Total Reps
+     1  For Total Rounds/Reps
+     1  For more details go to: https://games.crossfit.com/workouts/open/9/9
+     1  For more information visit: https://games.crossfit.com/workouts/open/9/9
+     1  For other scaling options: https://games.crossfit.com/workouts/open/9
+     1  Fran
+     1  Fran = 9,9,9 Thrusters (9/9), Pull Ups
+     1  From Rack
+     1  Front Squat Volume
+     1  Full Recovery
+     1  Gold - Sub 9:9
+     1  Grace
+     1  HSPU Progression
+     1  Heavier overload.
+     1  Heavy 9 RPM
+     1  Heavy doubles followed by repeatable volume
+     1  Heavy/light contrast sets
+     1  Hey Guys,
+     1  Hey Team!
+     1  Hold Dumbbell Anywhere
+     1  In Remaining Time,
+     1  In remaining time
+     1  Increase each set
+     1  Increase if possible
+     1  Increase weight as reps decrease
+     1  Increase weight each set
+     1  Isabel
+     1  KB Suitcase March x9ft/side
+     1  L Pull-up + Scaling Options
+     1  Load: 9-9%
+     1  Lower
+     1  Lower Body Focus
+     1  Lower Body Focus -
+     1  Lunge Length of Gym
+     1  M/F Teams = 9 Cals
+     1  MASTERS MEN - includes Masters Men 9+
+     1  MASTERS WOMEN - includes Masters Women 9+
+     1  Machine Ladder
+     1  Machine Sprint Ladder
+     1  Main Workout
+     1  Men throw 9-lb. ball to 9-ft. target
+     1  Midline
+     1  Midline & Stability Builder
+     1  Min 9: Easy
+     1  Min 9: Hard
+     1  Min 9: Moderate
+     1  Min 9–9: 9% effort
+     1  Minute 9 - Active Recovery Ski Erg
+     1  Missed Bench Press Progression from Memorial Day
+     1  Mix 9-9 Strict Pull Ups Between Each Set
+     1  Mixed Modal Threshold
+     1  Moderate Weight
+     1  Moderate hard pace, not race pace
+     1  Moderate-hard = ~9–9% of 9k pace
+     1  Monday Murph Prep
+     1  Movement 9*
+     1  Murph Prep
+     1  Murph Prep Part 9
+     1  Normal tempo
+     1  ONLY score 9m Run
+     1  Odd Object
+     1  Odd Object Focus
+     1  Odd Rounds: 9 Double Unders
+     1  Odd Sets: 9/9 Calorie Echo Bike
+     1  Odd Sets: Max Thrusters (9/9)
+     1  Olympic Lifting
+     1  One Works One Rest
+     1  One Works, One Rests
+     1  One partner starts on bike, the other doesn't
+     1  One works, one rests
+     1  Or
+     1  Other partner hangs from the rig
+     1  Other partner holds barbell in Deadlift (9/9)
+     1  PARTNER RELAY
+     1  Partner 9: (with empty bar)
+     1  Partner 9: Chips through
+     1  Pause 9 second just below knee
+     1  Pause squats
+     1  Paused Deadlifts
+     1  Perform
+     1  Posterior + Grip Finisher
+     1  Posterior Chain
+     1  Posterior Chain Overload
+     1  Previously "My Boo" from Feb 9th 9
+     1  Previously tested March 9th
+     1  Primer Round
+     1  Prison Burpee = 9 Push Ups At Bottom/Rep
+     1  Push Jerk Wave - Week 9
+     1  Put 9k row time in comments
+     1  Put ADV in notes
+     1  Re-Test Day
+     1  Recovery Walk back to bike erg
+     1  Remaining Time Max Calorie Echo Bike
+     1  Remaining Time Pick Machine For Recovery Calories
+     1  Repeat for 9 total waves
+     1  Reset
+     1  Reset feet every rep
+     1  Rounds 9-9: 9 Hang Clean and Jerks
+     1  Rounds 9-9: 9 Thrusters
+     1  Rowing Capacity Test
+     1  Run 9m with a plate or dumbbell (9/9)
+     1  Same rep strict pull ups between sets
+     1  Sandbag Carry = Double KB Front Rack Carry
+     1  Sandbag Gut Hold (9/9)
+     1  See Details In Workout Prep Notes
+     1  See Workout Notes For More Info
+     1  See notes for workout flow
+     1  Set 9/9/9 - 9m Run
+     1  Set 9: Easy Pace
+     1  Set 9: KB in Front Rack
+     1  Set 9: Medium Pace
+     1  Set 9–9: aim for negative split
+     1  Set 9–9: hold Week 9 pace
+     1  Set of 9 = 9x(9SC + 9HSC)
+     1  Shoulder & Arm
+     1  Shoulder Pump
+     1  Shoulder/Arm Density
+     1  Silver - Sub 9:9
+     1  Single Arm DB Suitcase Hold Walk x9ft/arm
+     1  Single Arm Overhead Reverse Lunge In Place (9/9)
+     1  Snatch Position Drills (hip, hang, mid-thigh)
+     1  Speed Deadlift
+     1  Squat Clean Waves
+     1  Squat Primer
+     1  Stagger athletes at stations
+     1  Station 9 - Banded Yo-Yo Curls
+     1  Station 9 - Banded Yo-Yo Curls, Left Arm
+     1  Station 9 - Banded Yo-Yo Curls, Right Arm
+     1  Stay sub 9% of 9RM Deadlift
+     1  Straight Sets @9% of 9RM
+     1  Suggested Warm Up
+     1  TBD
+     1  Take 9:9 to establish a 9RM Push Jerk
+     1  Take a fkn Day off
+     1  Tall Kneeling Landmine Press
+     1  The
+     1  The Performance Test
+     1  Tighten your abs.
+     1  Track 9 — Bar Flow
+     1  Track 9 — Barbell + Rig Flow (Advanced)
+     1  Track 9 — Barbell/Rig Flow (Light Skill Work)
+     1  Track 9 — Strength-Based
+     1  Track 9 — Strength-Based Gymnastics
+     1  Track 9 — Strength-Focused
+     1  Track A - Strength Based
+     1  Track A- Cardio
+     1  Track B - Unbroken Flow
+     1  Track B- Core
+     1  Unilateral Focus
+     1  Unilateral Strength
+     1  Upper Body Focus -
+     1  Upper Day
+     1  Vertical dip, controlled drive
+     1  Very heavy singles.
+     1  Video: https://www.youtube.com/watch?v=b9ZI9K9PADw&feature=youtu.be
+     1  Walking Lunge To Bike Ergs
+     1  Walking Lunge To Rig
+     1  Warm Up Deadlift In Remaining Time
+     1  Waterfall Style
+     1  Wave sets
+     1  Wear a 9lb Vest
+     1  Wear a vest
+     1  Wear a weighted vest
+     1  With Empty Barbell
+     1  With a 9 Second eccentric (lowering) phase
+     1  Women throw 9-lb ball to 9-ft. target
+     1  Zone 9
+     1  Zone 9: 9-9 Min Machine
+     1  directly below for the full write up
+     1  https://games.crossfit.com/workouts/open/9?division=9
+     1  or
+     1  “Cindy Ladder + Thrusters”
+     1  ♀ 9, 9 lb (9, 9 kg)
+     1  ♂ 9, 9 lb (9, 9 kg)
+     1  ♂ 9, 9, 9 lb (9,9,9 kg)
+     1  💀 Sunday — 9RM deadlifts + Drop Sets
+     1  💪 Bodybuilding — chest, biceps, triceps, legs
+     1  🔥 Friday — Hero Workout
+
+Trust flag (parse_check): 2991 clean, 1644 review
+  'review' means: do not use the structured data of the part without reading its text.
+  warm_up       clean   977   review   192
+  strength      clean   436   review   422
+  conditioning  clean   824   review   601
+  accessory     clean   356   review   125
+  extra_work    clean   355   review   251
+  skill         clean    25   review    26
+  video         clean     5   review     3
+  other         clean    13   review    24
+  Reasons (parts; a part can have several):
+      380  unparsed_line: a line the parser could not read
+       17  unresolved_item: an item or alternative with no exercise
+      305  note_with_exercise: a note line with a number and a known exercise name
+      169  note_with_structure: a note line that looks like rounds, sets, an interval, a repeat, a time, a cap or a target
+       25  label_with_exercise: a block label with a number and a known exercise name
+      224  block_without_items: a block with a label or a format but no items
+       53  no_items: no items in a part that is not an announcement or a video
+      166  item_without_amount: an item with no amount while other items of the part have one
+      270  detail_with_digits: leftover bracket text with digits on an item
+      120  timed_without_duration: an AMRAP, EMOM, interval or Tabata block with no duration
+      149  several_timed_blocks: more than one timed block, so the part's format holds only the first
+       47  set_specs_not_tied: set lines that could not be tied to one item
+      223  exercise_from_title: an item whose exercise comes from the title or a note, not from an item line
+       17  choice: option blocks: only one of them is done
+        1  repeat_over_blocks: a 'Repeat' line in a part with more than one block
+       90  rest_inside_sequence: a rest line between the items of one block
+      177  name_with_digits: an item name that still holds digits or symbols, a sign of a misread amount
+        3  distance_on_rep_exercise: a distance on an exercise that is counted in reps
+       13  label_with_structure: a block label that states rounds, sets or a time, but the block has no format
+       49  shared_amount_split: one line split into several exercises that share one amount
+       24  title_exercise_missing: the title names an exercise that no item uses
+       12  no_amount_anywhere: items, but no amount, rounds, sets or set lines anywhere in the part
+        1  format_bracket_with_amounts: a format line with a bracket that gives other amounts (for women, scaled, Rx)
+       24  remaining_time_block: a block done 'in the remaining time' or 'after each set' of another block; blocks do not nest
+       44  scheme_after_items: a rep scheme that starts a block after other items; the two may be done together, round by round
+        8  example_after_items: item lines after an 'Example:' line; they show the work again, so they are not more work
+        1  doubtful_name: an exercise whose name is doubtful in this text (listed in exercise_names.json 'doubtful')
+       73  label_block_after_format: a labelled block with no format right after a block with rounds, sets or a timed format; it may belong to that block
+       10  sets_and_rounds: a block with both sets and rounds that differ; one of them may be inside the other
+       11  sets_inside_rounds: an item with its own sets inside a block that has rounds or sets, after other items
+        6  format_words_dropped: a format line with a word such as 'Max' or 'Weighted' that no field took
+       14  count_on_machine_or_hold: a bare count on a machine ('15/12 Echo Bike') or on a hold; the unit is not stated
+        9  percent_of_other_weight: a percent of another weight ('70% of complex weight'), kept as text, not as a load
+        8  alternation_by_round: items done in turn by odd and even rounds or sets ('Odd rounds: Bike'); the rule is only in details
+        5  superset_split: a 'Superset' label starts a second block; the blocks are done in turn, not one after the other
+        2  bare_time_header: a bare time line ('8:00') gives the block a duration but not how it is done
+        4  same_time_work: work done at the same time by partners ('Both working at same time') is stored as a sequence
+
+Alias check: 0 written names to look at
+  An alias is listed when it has a word that changes the exercise (single arm, double, strict, hang, an
+  implement and similar) that the exercise's name, equipment or implied_words do not have, or when it starts
+  with a digit, a symbol or a function word. Each listed case was read; the ones left are explained in SOURCE.md.
+
+Notes on counting:
+  - A line counts as blank when it holds only spaces or invisible characters (zero-width space and similar). 6 raw lines hold only invisible characters; they are not in 'lines'.
+  - Items include alternatives ('or' choices). An item is resolved when it has an exercise_id. 405 items name no exercise themselves; their exercise comes from the block label or the title (exercise_from_label). 226 items are not in the description at all; the title names the exercise (from_title).
+  - additionalNotes: 27 records have the flag, 4 have text. coachesNotes: 0 have text. athletesNotes: 1130 have text.
+
+Checks run by the build (all passed, or the build would have stopped):
+  - every raw workout id appears exactly once in workouts.json
+  - for every workout, the non-blank raw description lines equal the text_source of its lines, in order
+  - every exercise_id used exists in exercises.json; every exercise has a use; ids are unique
+  - workouts.json matches schema/sugarwod_source.schema.json
+  - exercises.json matches the same schema ($defs/exercises_file)

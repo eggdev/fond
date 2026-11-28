@@ -1,0 +1,19 @@
+{
+  "id": "dynamic-hip-flexor-stretch",
+  "name": "Dynamic Hip Flexor Stretch",
+  "kind": "stretch",
+  "position": "kneeling",
+  "end_position": "kneeling",
+  "targets": ["hip_flexors", "quads", "hips"],
+  "unilateral": true,
+  "description": "Kneel on one knee with the other foot flat in front and the back toes tucked under, hands on the hips. Rock the hips forward until you feel a stretch at the front of the back hip, with the front knee moving past the toes, then rock back to the start. Repeat smoothly, then change legs.",
+  "cues": ["Keep the chest tall as the hips move.", "Tighten the glute of the back leg.", "Breathe out as you rock forward."],
+  "mode": "reps",
+  "rep_s": 3.1,
+  "equipment": [],
+  "videos": ["2fbeced1e21e4e8db60322ae5260e8d7"],
+  "animation": {"status": "done", "motion": "own", "limits": ""},
+  "same_as": {"library_id": null, "mobility_id": null},
+  "confidence": "high",
+  "notes": "Filmed from the side. About 3.1 s per rock. The coach keeps the hands on the hips in this clip; the written tips also mention reaching one arm up, which the clip does not show, so the motion leaves it out. Programs use it for 30 s each side."
+}

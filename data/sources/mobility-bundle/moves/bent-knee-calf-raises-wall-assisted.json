@@ -1,0 +1,23 @@
+{
+  "id": "bent-knee-calf-raises-wall-assisted",
+  "name": "Wall Assisted Bent Knee Calf Raises",
+  "kind": "strength",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": ["calves", "ankles"],
+  "unilateral": false,
+  "description": "Stand with the feet well back from a wall and lean into it with straight arms, hands at shoulder height, letting the head drop between the arms. With the knees bent, push up onto the balls of both feet, then lower the heels, keeping the same knee bend throughout.",
+  "cues": ["Keep the knees bent the same amount the whole time.", "Rise as high as you can onto the balls of the feet.", "Let the wall take some of your weight."],
+  "mode": "reps",
+  "rep_s": 1.3,
+  "equipment": ["wall"],
+  "videos": ["d0222f72925a40a08e5913ac2c6c3797"],
+  "animation": {
+    "status": "done",
+    "motion": "own",
+    "limits": "The wall is not drawn; the hands stay where it would be. The foot is one short line, so the heel lift is small on screen."
+  },
+  "same_as": {"library_id": null, "mobility_id": null},
+  "confidence": "medium",
+  "notes": "Filmed from the side at an angle. A quick tempo of about 1.3 s per raise, 20 reps. Same raise as bent-knee-calf-raises (hands on a bench) but leaning on a wall with the body more inclined, so it has its own motion."
+}

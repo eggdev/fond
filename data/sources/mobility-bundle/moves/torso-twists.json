@@ -1,0 +1,23 @@
+{
+  "id": "torso-twists",
+  "name": "Torso Twists",
+  "kind": "mobility",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": ["spine", "obliques", "upper_back", "shoulders"],
+  "unilateral": false,
+  "description": "Stand with the feet wide and the arms loosely bent in front of the chest. Turn the upper body as far as it goes to one side, then swing it back through the middle and around to the other side, keeping a steady, relaxed rhythm.",
+  "cues": ["Let the arms follow the turn loosely.", "Keep the hips facing forward as much as possible.", "Let the head turn with the chest."],
+  "mode": "reps",
+  "rep_s": 2.1,
+  "equipment": [],
+  "videos": ["970d0172c9464bc8bda84969159c7f55"],
+  "animation": {
+    "status": "done",
+    "motion": "own",
+    "limits": "The hips stay square; in the video they turn a little and the back heel pivots."
+  },
+  "same_as": {"library_id": null, "mobility_id": null},
+  "confidence": "high",
+  "notes": "Filmed from the front. About 2.1 s for a turn to each side; done for 30 s in warm ups. The coach turns so far that the back almost faces the camera; the figure turns about 70 degrees."
+}

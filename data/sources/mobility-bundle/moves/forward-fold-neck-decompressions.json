@@ -1,0 +1,37 @@
+{
+  "id": "forward-fold-neck-decompressions",
+  "name": "Forward Fold Neck Decompressions",
+  "kind": "stretch",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+    "neck",
+    "hamstrings",
+    "upper_back",
+    "lower_back"
+  ],
+  "unilateral": false,
+  "description": "Fold forward with bent knees, the chest close to the thighs, and clasp the hands on the back of the head. Straighten the legs so the hips rise and the head hangs lower, then bend the knees again and draw the head in toward the knees.",
+  "cues": [
+    "Let the weight of the arms rest on the head, do not yank.",
+    "Move slowly between bent and straight legs.",
+    "Keep the neck relaxed."
+  ],
+  "mode": "reps",
+  "rep_s": 4.6,
+  "equipment": [],
+  "videos": [
+    "21106ba676834c7d84e92c87b5240eb8"
+  ],
+  "animation": {
+    "status": "approximate",
+    "motion": "own",
+    "limits": "The spine and neck are straight segments, so the rounded back and the head pressed toward the knees are drawn as a deep hip hinge with the head tipped down."
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "Filmed at an angle from the front. About 4.6 s from bent knees to straight legs and back. The hands stay clasped behind the head the whole time."
+}

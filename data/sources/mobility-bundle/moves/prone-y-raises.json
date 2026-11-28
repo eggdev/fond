@@ -1,0 +1,19 @@
+{
+  "id": "prone-y-raises",
+  "name": "Prone Y Raise",
+  "kind": "strength",
+  "position": "prone",
+  "end_position": "prone",
+  "targets": ["upper_back", "shoulders"],
+  "unilateral": false,
+  "description": "Lie on the stomach with the forehead resting on the mat and both arms long, angled forward and outward like the letter Y, thumbs pointing up. Raise both straight arms a little way off the floor by drawing the shoulder blades back and down, pause, then lower slowly.",
+  "cues": ["Leave the forehead on the mat.", "Lift from the shoulder blades, not the neck.", "Move slowly on the way up and down."],
+  "mode": "reps",
+  "rep_s": 2.5,
+  "equipment": [],
+  "videos": ["86b602b798cc4063aed726a0c5c4bbdf"],
+  "animation": {"status": "done", "motion": "own", "limits": "The thumbs-up hand turn and the shoulder blade movement are not visible on the figure."},
+  "same_as": {"library_id": null, "mobility_id": null},
+  "confidence": "medium",
+  "notes": "Filmed from behind and from above the head, with talking over it, so the tempo is an estimate. The coach holds light dumbbells, then shows that beginners can do it with no weight; the weights are not drawn and are left out of equipment. Programs use 3 x 12 reps."
+}

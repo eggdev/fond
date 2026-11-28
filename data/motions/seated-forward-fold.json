@@ -1,0 +1,63 @@
+{
+  "exercise_id": "seated-forward-fold",
+  "note": "Sitting with straight legs, the body folds forward from the hips and the hands reach to the feet. The torso is one straight segment, so the fold is shown as a hinge at the hips with the head dropping toward the knees.",
+  "sides": "none",
+  "loop": "hold",
+  "cycle_s": 4.5,
+  "camera": "side",
+  "keyframes": [
+    {
+      "t": 0,
+      "base": "seated",
+      "joints": {
+        "chest": [
+          0.411,
+          0.283,
+          0.0
+        ],
+        "head": [
+          0.641,
+          0.291,
+          0.0
+        ],
+        "shoulder_l": [
+          0.411,
+          0.283,
+          -0.18
+        ],
+        "shoulder_r": [
+          0.411,
+          0.283,
+          0.18
+        ],
+        "hand_l": [
+          0.9,
+          0.13,
+          -0.11
+        ],
+        "elbow_l": [
+          0.634,
+          0.101,
+          -0.148
+        ],
+        "hand_r": [
+          0.9,
+          0.13,
+          0.11
+        ],
+        "elbow_r": [
+          0.634,
+          0.101,
+          0.148
+        ]
+      },
+      "contacts": [
+        "pelvis",
+        "hip_l",
+        "hip_r",
+        "ankle_l",
+        "ankle_r"
+      ]
+    }
+  ]
+}

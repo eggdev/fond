@@ -1,0 +1,36 @@
+{
+  "id": "controlled-arm-circles-forward",
+  "name": "Controlled Arm Circles Forward",
+  "kind": "mobility",
+  "position": "kneeling",
+  "end_position": "kneeling",
+  "targets": [
+    "shoulders",
+    "upper_back",
+    "chest"
+  ],
+  "unilateral": false,
+  "mode": "reps",
+  "equipment": [],
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "high",
+  "description": "Kneel tall with the thighs upright. Keeping both arms straight, take them from overhead down in front of the body, past the hips, then out to the sides and back up overhead, in big slow circles.",
+  "cues": [
+    "Keep the arms long and straight.",
+    "Move slowly and keep the circle smooth.",
+    "Keep the ribs down and the trunk still."
+  ],
+  "rep_s": 2.6,
+  "videos": [
+    "6e7cc35f6f9746509d9225f951fc7d7d"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "own",
+    "limits": ""
+  },
+  "notes": "Filmed from the front. About 2.6 s per circle, done for 30 s in a warm-up. The reverse of controlled-arm-circles-backward. The library has arm-circles-forward, a standing move without a motion file; not linked for the same reason."
+}

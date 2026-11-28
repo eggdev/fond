@@ -1,0 +1,38 @@
+{
+  "id": "active-hang",
+  "name": "Active Hang",
+  "kind": "strength",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+    "shoulders",
+    "upper_back",
+    "arms"
+  ],
+  "unilateral": false,
+  "description": "Grip a pull-up bar a little wider than the shoulders and hang with the arms straight. Without bending the elbows, draw the shoulders down away from the ears and slightly back so the body lifts a little, and hold that position.",
+  "cues": [
+    "Keep the elbows straight; the shoulders do the work.",
+    "Keep the ribs down and the legs quiet.",
+    "Rest the feet on a box if a full hang is too hard."
+  ],
+  "mode": "hold",
+  "rep_s": null,
+  "equipment": [
+    "bar"
+  ],
+  "videos": [
+    "ec1a7d78665345af8fc9417858b1d64c"
+  ],
+  "animation": {
+    "status": "approximate",
+    "motion": "own",
+    "limits": "The figure shows the hang with straight arms only; it has no shoulder blades, so the pull of the shoulders down and back is not visible. The bar is not drawn."
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "Filmed from behind and in front. Held for 3 sets of 30 s. The coach also shows an easier version with the feet on a box and the knees bent; the figure shows the full hang."
+}

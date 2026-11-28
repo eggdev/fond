@@ -1,0 +1,25 @@
+{
+ "provider": "loom",
+ "id": "0a2dc02ca2314c438648c9bd5125f482",
+ "share_url": "https://www.loom.com/share/0a2dc02ca2314c438648c9bd5125f482",
+ "oembed_url": "https://www.loom.com/v1/oembed?url=https%3A%2F%2Fwww.loom.com%2Fshare%2F0a2dc02ca2314c438648c9bd5125f482",
+ "fetched_at": "2026-11-16T15:17:23Z",
+ "status": "ok",
+ "http_status": 200,
+ "error": null,
+ "blocks_linking": 1,
+ "oembed": {
+  "type": "video",
+  "version": "1.0",
+  "html": "<iframe src=\"https://www.loom.com/embed/0a2dc02ca2314c438648c9bd5125f482\" frameborder=\"0\" width=\"3840\" height=\"2880\" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>",
+  "height": 2880,
+  "width": 3840,
+  "provider_name": "Loom",
+  "provider_url": "https://www.loom.com",
+  "thumbnail_height": 2880,
+  "thumbnail_width": 3840,
+  "thumbnail_url": "https://cdn.loom.com/sessions/thumbnails/0a2dc02ca2314c438648c9bd5125f482-00001.gif",
+  "duration": 18.813333,
+  "title": "Deep lunge Glute Contractions (R)"
+ }
+}

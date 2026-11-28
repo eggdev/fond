@@ -1,0 +1,19 @@
+{
+  "id": "seated-straight-leg-hip-rotations",
+  "name": "Seated Straight Leg Hip Rotations",
+  "kind": "mobility",
+  "position": "seated",
+  "end_position": "seated",
+  "targets": ["hips", "glutes", "inner_thighs", "outer_thighs"],
+  "unilateral": true,
+  "description": "Sit with both legs straight out in front and the hands on the mat by the hips. Keeping one leg long and resting on the floor, roll it inward from the hip so the toes point toward the other foot, then roll it outward so the toes fall to the side.",
+  "cues": ["Turn from the hip, not just the ankle.", "Keep the knee straight the whole time.", "Move slowly through the full range."],
+  "mode": "reps",
+  "rep_s": 2.8,
+  "equipment": [],
+  "videos": ["c250f3cd6c574765ae7feb5b271a8230"],
+  "animation": {"status": "approximate", "motion": "own", "limits": "The figure cannot turn the thigh or knee on its long axis, so only the foot swings from pointing inward to pointing outward."},
+  "same_as": {"library_id": null, "mobility_id": null},
+  "confidence": "medium",
+  "notes": "Gym clip with captions and a narrator inset, cut between side and front views; the coach rolls the left leg in and out about every 2.5 to 3 s while the leg stays on the floor."
+}

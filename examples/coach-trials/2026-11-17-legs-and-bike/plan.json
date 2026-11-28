@@ -1,0 +1,42 @@
+{
+ "title": "Leg strength and bike intervals, 45 minutes",
+ "request": {"minutes": 45, "focus": ["lower"], "style": "strength sets for legs, then 10 minutes on the bike against the clock, hard",
+             "notes": "Defaults used: skill at most 2. Loads in effort words: the profile records no weights. Strength: front squat, then a split squat and Romanian deadlift superset, then a glute bridge and wall sit calf raise superset. Bike: 10 rounds of 40 s hard and 20 s easy, exactly 10 minutes. The warm up is off the bike, because the bike block comes last."},
+ "blocks": [
+  {"kind": "warm_up", "title": "Warm up", "rounds": 2,
+   "items": [
+    {"exercise_id": "squat", "mode": "reps", "reps": 10},
+    {"exercise_id": "reverse-lunge", "mode": "reps", "reps": 6},
+    {"exercise_id": "leg-swings", "mode": "reps", "reps": 10},
+    {"exercise_id": "bodyweight-good-mornings", "mode": "reps", "reps": 10},
+    {"exercise_id": "inchworm", "mode": "reps", "reps": 4},
+    {"exercise_id": "glute-bridge", "mode": "reps", "reps": 10}
+   ]},
+  {"kind": "strength_sets", "title": "Front squat", "sets": 4, "rest_s": 90,
+   "items": [
+    {"exercise_id": "dumbbell-front-squat", "mode": "reps", "reps": 8, "load_note": "heavy: a pair you could lift 10 times, no more"}
+   ]},
+  {"kind": "strength_sets", "title": "Split squat and Romanian deadlift", "sets": 4, "rest_s": 90,
+   "items": [
+    {"exercise_id": "dumbbell-split-squat", "mode": "reps", "reps": 8, "load_note": "moderate to heavy pair"},
+    {"exercise_id": "kettlebell-romanian-deadlift", "mode": "reps", "reps": 10, "load_note": "your heaviest kettlebell"}
+   ]},
+  {"kind": "strength_sets", "title": "Glute bridge and calf raise", "sets": 3, "rest_s": 60,
+   "items": [
+    {"exercise_id": "weighted-glute-bridge", "mode": "reps", "reps": 12, "load_note": "heavy dumbbell or kettlebell on the hips"},
+    {"exercise_id": "weighted-wall-sit-calf-raises", "mode": "reps", "reps": 15, "load_note": "one moderate dumbbell", "equipment_option": 1}
+   ]},
+  {"kind": "conditioning", "title": "Bike intervals", "format": "intervals", "work_s": 40, "rest_s": 20, "rounds": 10,
+   "items": [
+    {"exercise_id": "bike-erg", "mode": "work_time", "load_note": "hard: about 8 of 10 effort; keep pedalling easy in each 20 s rest"}
+   ]},
+  {"kind": "cool_down", "title": "Cool down",
+   "items": [
+    {"exercise_id": "downward-facing-dog", "mode": "hold", "hold_s": 40},
+    {"exercise_id": "low-lunge", "mode": "hold", "hold_s": 30},
+    {"exercise_id": "pigeon-pose", "mode": "hold", "hold_s": 30},
+    {"exercise_id": "supine-hamstring-stretch", "mode": "hold", "hold_s": 30},
+    {"exercise_id": "corpse-pose", "mode": "hold", "hold_s": 45}
+   ]}
+ ]
+}

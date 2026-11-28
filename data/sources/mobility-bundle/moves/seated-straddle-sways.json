@@ -1,0 +1,19 @@
+{
+  "id": "seated-straddle-sways",
+  "name": "Seated Straddle Sways",
+  "kind": "mobility",
+  "position": "seated",
+  "end_position": "seated",
+  "targets": ["hamstrings", "inner_thighs", "lower_back", "obliques"],
+  "unilateral": false,
+  "description": "Sit with the legs spread as wide as is comfortable and the knees straight. Fold the chest over one leg and reach both hands toward that foot, sweep back up through the centre, then fold over the other leg in one smooth sway.",
+  "cues": ["Keep both knees straight and the toes up.", "Lengthen the spine as you reach.", "Breathe out each time you fold."],
+  "mode": "flow",
+  "rep_s": 5.2,
+  "equipment": [],
+  "videos": ["9cbe9f1299ae4ebcb036fc36420f5181"],
+  "animation": {"status": "approximate", "motion": "own", "limits": "The back stays straight, so the fold over each leg is a hinge at the hips; the coach also rounds the spine to bring the head close to the knee."},
+  "same_as": {"library_id": null, "mobility_id": null},
+  "confidence": "medium",
+  "notes": "Filmed from the front for a minute. The coach sways from one foot to the other without stopping, about 5.2 s for a left-and-right pass. The coach's straddle is wider than the figure's."
+}

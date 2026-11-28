@@ -1,0 +1,817 @@
+{
+  "video_id": "cTnuFALyLcA",
+  "title": "Pilates Butt & Thigh Workout  | 10 Day Challenge For LOWER BODY RESULTS",
+  "url": "https://www.youtube.com/watch?v=cTnuFALyLcA",
+  "duration_s": 1327,
+  "workout_start_s": 64,
+  "workout_end_s": 1284,
+  "style": "pilates",
+  "focus": [
+    "glutes",
+    "hamstrings",
+    "outer_thighs",
+    "hips"
+  ],
+  "equipment": [],
+  "notes": "The single-leg bridge series and the side-lying series are done once for each leg. In single-leg and side-lying moves, side names the working (lifted) leg: the right leg works first in the bridge series, and the instructor lies on the right side first, so the left leg works first in the side-lying series.",
+  "segments": [
+    {
+      "n": 1,
+      "start_s": 64,
+      "end_s": 122,
+      "phase": "warmup",
+      "name": "Glute Bridge",
+      "exercise_id": "glute-bridge",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "both",
+      "reps": null,
+      "variation": "rolling down one vertebra at a time",
+      "targets": [
+        "glutes",
+        "hamstrings",
+        "spine"
+      ],
+      "description": "Lie on the back with the feet close to the hips. Breathe out, pull the belly button in, tilt the pelvis and lift the hips up. Squeeze the glutes, then roll down from the mid back to the lower back to the hips.",
+      "cues": [
+        "Pull the belly button to the spine",
+        "Squeeze the glutes at the top",
+        "Lower one vertebra at a time"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 2,
+      "start_s": 122,
+      "end_s": 171,
+      "phase": "warmup",
+      "name": "Bridge to Crunch",
+      "exercise_id": "bridge-to-crunch",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "glutes",
+        "core",
+        "hamstrings"
+      ],
+      "description": "Lift the hips into a bridge while you reach the arms up and over the head. Roll the spine down, then press the hands down and curl the head and shoulders up into a small crunch.",
+      "cues": [
+        "Lift the pelvis as high as you can",
+        "Squeeze the glutes and hamstrings"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 3,
+      "start_s": 171,
+      "end_s": 238,
+      "phase": "main",
+      "name": "Hundred",
+      "exercise_id": "hundred",
+      "kind": "strength",
+      "mode": "pulse",
+      "position": "supine",
+      "side": "both",
+      "reps": 100,
+      "variation": "feet on the floor or legs in tabletop",
+      "targets": [
+        "core",
+        "shoulders"
+      ],
+      "description": "Lie on the back with the head and shoulders lifted, feet on the floor or legs in tabletop. Pump the straight arms up and down, breathing in for five pumps and out for five, for one hundred pumps.",
+      "cues": [
+        "Keep the shoulder blades off the mat",
+        "Keep the arms strong"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 4,
+      "start_s": 238,
+      "end_s": 248,
+      "phase": "main",
+      "name": "Glute Bridge",
+      "exercise_id": "glute-bridge",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "supine",
+      "side": "both",
+      "reps": null,
+      "variation": "arms overhead",
+      "targets": [
+        "glutes",
+        "hamstrings",
+        "core"
+      ],
+      "description": "Put the feet down and lift the hips into a bridge with the arms reaching overhead. Hold and breathe deeply.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 5,
+      "start_s": 248,
+      "end_s": 263,
+      "phase": "main",
+      "name": "Single-Leg Glute Bridge",
+      "exercise_id": "single-leg-glute-bridge",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "supine",
+      "side": "right",
+      "reps": null,
+      "variation": "extended leg hovering low",
+      "targets": [
+        "glutes",
+        "hamstrings"
+      ],
+      "description": "In a bridge with the arms by the sides, extend the right leg and hover it a few centimetres above the floor. Hold with the hips level.",
+      "cues": [
+        "Keep the hips square"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 6,
+      "start_s": 263,
+      "end_s": 282,
+      "phase": "main",
+      "name": "Single-Leg Bridge Knee Tuck and Extension",
+      "exercise_id": "single-leg-bridge-knee-tuck-and-extension",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "right",
+      "reps": null,
+      "targets": [
+        "glutes",
+        "hamstrings",
+        "core"
+      ],
+      "description": "In a single-leg bridge, bend the right knee into the chest, extend the leg up to the sky, then lower it straight to hover just above the floor.",
+      "cues": [
+        "Do not let the hips drop"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 7,
+      "start_s": 282,
+      "end_s": 302,
+      "phase": "main",
+      "name": "Single-Leg Bridge Knee Tuck and Extension",
+      "exercise_id": "single-leg-bridge-knee-tuck-and-extension",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "right",
+      "reps": null,
+      "variation": "reversed",
+      "targets": [
+        "glutes",
+        "hamstrings",
+        "core"
+      ],
+      "description": "In a single-leg bridge, kick the straight right leg up, bend the knee in, then extend it with control to hover low above the floor.",
+      "cues": [
+        "Move with control"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 8,
+      "start_s": 302,
+      "end_s": 327,
+      "phase": "main",
+      "name": "Single-Leg Glute Bridge",
+      "exercise_id": "single-leg-glute-bridge",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "supine",
+      "side": "right",
+      "reps": null,
+      "variation": "extended leg hovering low",
+      "targets": [
+        "glutes",
+        "hamstrings"
+      ],
+      "description": "Hold the single-leg bridge with the right leg extended and hovering low.",
+      "cues": [
+        "Do not let the hips drop",
+        "Keep the hips square",
+        "Keep breathing"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 9,
+      "start_s": 327,
+      "end_s": 356,
+      "phase": "main",
+      "name": "Single-Leg Bridge Kick",
+      "exercise_id": "single-leg-bridge-kick",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "right",
+      "reps": 10,
+      "targets": [
+        "glutes",
+        "hamstrings",
+        "quads"
+      ],
+      "description": "In a single-leg bridge with the right leg pointing up and the hips high, lower the straight leg until the knees meet, then kick it back up.",
+      "cues": [
+        "Lift the hips as high as you can",
+        "Bring the knees together at the bottom"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 10,
+      "start_s": 359,
+      "end_s": 410,
+      "phase": "main",
+      "name": "Side-Lying Leg Lift",
+      "exercise_id": "side-lying-leg-lift",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "side_lying",
+      "side": "left",
+      "reps": null,
+      "variation": "foot flexed",
+      "targets": [
+        "outer_thighs",
+        "glutes",
+        "hips"
+      ],
+      "description": "Lie on the right side with the head resting on the hand and the feet slightly forward. Flex the top foot and lift the top leg, then lower it.",
+      "cues": [
+        "Do not let the knee turn up to the sky",
+        "Keep the hips facing forward",
+        "The leg does not need to go high"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 11,
+      "start_s": 410,
+      "end_s": 445,
+      "phase": "main",
+      "name": "Side-Lying Hot Potato",
+      "exercise_id": "side-lying-hot-potato",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "side_lying",
+      "side": "left",
+      "reps": null,
+      "targets": [
+        "outer_thighs",
+        "glutes"
+      ],
+      "description": "Lying on the side with the top leg lifted and the toes pointed, tap the toes on the floor in front, lift, then tap behind. Touch the floor lightly as if it were hot.",
+      "cues": [
+        "Keep the upper body still",
+        "Engage the core"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 12,
+      "start_s": 445,
+      "end_s": 484,
+      "phase": "main",
+      "name": "Side-Lying Leg Tap",
+      "exercise_id": "side-lying-front-toe-tap",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "side_lying",
+      "side": "left",
+      "reps": null,
+      "variation": "top leg forward, bottom knee bent",
+      "targets": [
+        "glutes",
+        "outer_thighs"
+      ],
+      "description": "Bend the bottom knee and bring the straight top leg forward toward the body. Flex the foot, tap the toes to the floor and lift the leg straight back up.",
+      "cues": [
+        "Tap gently and lift right away",
+        "Breathe deeply through the burn"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 13,
+      "start_s": 484,
+      "end_s": 549,
+      "phase": "main",
+      "name": "Side-Lying Clam Crunch",
+      "exercise_id": "side-lying-clam-crunch",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "side_lying",
+      "side": "left",
+      "reps": null,
+      "variation": "feet lifted",
+      "targets": [
+        "glutes",
+        "obliques",
+        "hips"
+      ],
+      "description": "Lie on the side with the knees bent and the feet together and lifted off the mat, the top hand behind the head. Crunch the top elbow toward the top knee, then open the knee and elbow away from each other at the same time.",
+      "cues": [
+        "Keep the big toes touching",
+        "Breathe out as you open"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 14,
+      "start_s": 549,
+      "end_s": 584,
+      "phase": "main",
+      "name": "Kneeling Side Plank Leg Lift",
+      "exercise_id": "kneeling-side-plank-leg-lift",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "side_plank",
+      "side": "left",
+      "reps": null,
+      "targets": [
+        "outer_thighs",
+        "glutes",
+        "obliques"
+      ],
+      "description": "Come up onto the bottom knee and hand into a kneeling side plank with the top leg straight and the top arm reaching up. Lift the straight top leg up and lower it.",
+      "cues": [
+        "Pull the belly button to the spine"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 15,
+      "start_s": 584,
+      "end_s": 622,
+      "phase": "main",
+      "name": "Kneeling Side Plank Leg Swing",
+      "exercise_id": "kneeling-side-plank-leg-swing",
+      "kind": "strength",
+      "mode": "pulse",
+      "position": "side_plank",
+      "side": "left",
+      "reps": null,
+      "variation": "foot flexed, hand on hip",
+      "targets": [
+        "glutes",
+        "outer_thighs",
+        "hips"
+      ],
+      "description": "In the kneeling side plank with the top leg lifted and the foot flexed, put the top hand on the hip. Pulse the leg a little forward, then a little back.",
+      "cues": [
+        "Keep the leg at the same height"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 16,
+      "start_s": 622,
+      "end_s": 636,
+      "phase": "main",
+      "name": "Kneeling Side Plank",
+      "exercise_id": "kneeling-side-plank",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "side_plank",
+      "side": "left",
+      "reps": null,
+      "variation": "top leg lifted, top arm reaching up",
+      "targets": [
+        "outer_thighs",
+        "obliques",
+        "shoulders"
+      ],
+      "description": "Bring the leg back to center, reach the top arm up and hold the top leg lifted.",
+      "cues": [
+        "Keep lifting the leg"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 17,
+      "start_s": 655,
+      "end_s": 689,
+      "phase": "main",
+      "name": "Single-Leg Glute Bridge",
+      "exercise_id": "single-leg-glute-bridge",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "supine",
+      "side": "left",
+      "reps": null,
+      "variation": "extended leg hovering low",
+      "targets": [
+        "glutes",
+        "hamstrings"
+      ],
+      "description": "Lie on the back with the feet near the hips and lift into a bridge. Extend the left leg and hover it low above the floor, and hold with the hips square.",
+      "cues": [
+        "Keep the hips square",
+        "Keep breathing"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 18,
+      "start_s": 689,
+      "end_s": 708,
+      "phase": "main",
+      "name": "Single-Leg Bridge Knee Tuck and Extension",
+      "exercise_id": "single-leg-bridge-knee-tuck-and-extension",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "left",
+      "reps": null,
+      "targets": [
+        "glutes",
+        "hamstrings",
+        "core"
+      ],
+      "description": "In a single-leg bridge, bend the left knee into the chest, extend the leg up, then lower it to hover just above the floor.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 19,
+      "start_s": 708,
+      "end_s": 724,
+      "phase": "main",
+      "name": "Single-Leg Bridge Knee Tuck and Extension",
+      "exercise_id": "single-leg-bridge-knee-tuck-and-extension",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "left",
+      "reps": 4,
+      "variation": "reversed",
+      "targets": [
+        "glutes",
+        "hamstrings",
+        "core"
+      ],
+      "description": "In a single-leg bridge, kick the straight left leg up, bend the knee in, then extend it to hover low.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 20,
+      "start_s": 724,
+      "end_s": 745,
+      "phase": "main",
+      "name": "Single-Leg Glute Bridge",
+      "exercise_id": "single-leg-glute-bridge",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "supine",
+      "side": "left",
+      "reps": null,
+      "variation": "extended leg hovering low",
+      "targets": [
+        "glutes",
+        "hamstrings"
+      ],
+      "description": "Hold the single-leg bridge with the left leg extended and hovering low.",
+      "cues": [
+        "Notice the work in the supporting leg"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 21,
+      "start_s": 745,
+      "end_s": 777,
+      "phase": "main",
+      "name": "Single-Leg Bridge Kick",
+      "exercise_id": "single-leg-bridge-kick",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "left",
+      "reps": null,
+      "targets": [
+        "glutes",
+        "hamstrings",
+        "quads"
+      ],
+      "description": "In a single-leg bridge with the left leg pointing up and the hips high, lower the straight leg until the knees meet, then kick it back up.",
+      "cues": [
+        "Lift the hips as high as you can",
+        "Straighten the knee as much as you can"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 22,
+      "start_s": 786,
+      "end_s": 833,
+      "phase": "main",
+      "name": "Side-Lying Leg Lift",
+      "exercise_id": "side-lying-leg-lift",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "side_lying",
+      "side": "right",
+      "reps": null,
+      "variation": "foot flexed",
+      "targets": [
+        "outer_thighs",
+        "glutes",
+        "hips"
+      ],
+      "description": "Lie on the left side with the head resting on the hand and the feet slightly forward. Flex the top foot and lift the right leg, then lower it.",
+      "cues": [
+        "Keep both knees facing the same direction",
+        "Height is not important"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 23,
+      "start_s": 833,
+      "end_s": 885,
+      "phase": "main",
+      "name": "Side-Lying Hot Potato",
+      "exercise_id": "side-lying-hot-potato",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "side_lying",
+      "side": "right",
+      "reps": null,
+      "targets": [
+        "outer_thighs",
+        "glutes"
+      ],
+      "description": "Lying on the side with the top leg lifted and the toes pointed, tap the toes on the floor in front, lift, then tap behind.",
+      "cues": [
+        "Keep the lower leg completely still",
+        "Keep everything engaged"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 24,
+      "start_s": 885,
+      "end_s": 913,
+      "phase": "main",
+      "name": "Side-Lying Leg Tap",
+      "exercise_id": "side-lying-front-toe-tap",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "side_lying",
+      "side": "right",
+      "reps": null,
+      "variation": "top leg forward, bottom knee bent",
+      "targets": [
+        "glutes",
+        "outer_thighs"
+      ],
+      "description": "Bend the bottom knee and bring the straight top leg forward close to the chest. Flex the foot, tap the floor lightly and lift the leg back up.",
+      "cues": [
+        "Do not lift the leg too high"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 25,
+      "start_s": 913,
+      "end_s": 969,
+      "phase": "main",
+      "name": "Side-Lying Clam Crunch",
+      "exercise_id": "side-lying-clam-crunch",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "side_lying",
+      "side": "right",
+      "reps": null,
+      "variation": "feet lifted",
+      "targets": [
+        "glutes",
+        "obliques",
+        "hips"
+      ],
+      "description": "Lie on the side with the knees bent and the knees and feet together, the hands behind the head. Open the top knee and elbow away from each other, then close them together.",
+      "cues": [
+        "Move the elbow and knee at the same time"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 26,
+      "start_s": 972,
+      "end_s": 1012,
+      "phase": "main",
+      "name": "Kneeling Side Plank Leg Lift",
+      "exercise_id": "kneeling-side-plank-leg-lift",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "side_plank",
+      "side": "right",
+      "reps": null,
+      "targets": [
+        "outer_thighs",
+        "glutes",
+        "obliques"
+      ],
+      "description": "Come up onto the bottom knee and hand into a kneeling side plank with the top leg straight and the top arm reaching up. Lift the straight top leg up and lower it with control.",
+      "cues": [
+        "Pull the navel to the spine"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 27,
+      "start_s": 1012,
+      "end_s": 1047,
+      "phase": "main",
+      "name": "Kneeling Side Plank Leg Swing",
+      "exercise_id": "kneeling-side-plank-leg-swing",
+      "kind": "strength",
+      "mode": "pulse",
+      "position": "side_plank",
+      "side": "right",
+      "reps": null,
+      "variation": "foot flexed, hand on hip",
+      "targets": [
+        "glutes",
+        "outer_thighs",
+        "hips"
+      ],
+      "description": "In the kneeling side plank with the top leg lifted and the foot flexed, put the top hand on the hip. Pulse the leg a little forward, then a little back.",
+      "cues": [
+        "Move only from the hip",
+        "Keep the body still"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 28,
+      "start_s": 1047,
+      "end_s": 1059,
+      "phase": "main",
+      "name": "Kneeling Side Plank",
+      "exercise_id": "kneeling-side-plank",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "side_plank",
+      "side": "right",
+      "reps": null,
+      "variation": "top leg lifted, top arm reaching up",
+      "targets": [
+        "outer_thighs",
+        "obliques",
+        "shoulders"
+      ],
+      "description": "Bring the leg back to center, reach the top arm up and hold the top leg lifted.",
+      "cues": [
+        "Do not let the leg drop"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 29,
+      "start_s": 1074,
+      "end_s": 1104,
+      "phase": "main",
+      "name": "Child's Pose",
+      "exercise_id": "childs-pose",
+      "kind": "rest",
+      "mode": "hold",
+      "position": "kneeling",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "lower_back",
+        "shoulders",
+        "hips"
+      ],
+      "description": "From plank, drop the knees and sit back into child's pose to stretch the shoulders and back.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 30,
+      "start_s": 1111,
+      "end_s": 1171,
+      "phase": "main",
+      "name": "Prone Leg Lift with Heel Touch",
+      "exercise_id": "prone-heel-beats",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "prone",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "glutes",
+        "hamstrings",
+        "lower_back"
+      ],
+      "description": "Lie on the front with the forehead on the stacked hands and the feet apart. Lift both legs, bring the heels together, open the legs, then lower them.",
+      "cues": [
+        "Work from the glutes",
+        "Keep the forehead on the mat"
+      ],
+      "confidence": "high",
+      "variation": "slow, lifting and lowering the legs with each heel touch"
+    },
+    {
+      "n": 31,
+      "start_s": 1171,
+      "end_s": 1218,
+      "phase": "main",
+      "name": "Prone Frog Lift",
+      "exercise_id": "prone-frog-lift",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "prone",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "glutes",
+        "hamstrings"
+      ],
+      "description": "Lying on the front, bend the knees with the feet together and the knees apart. Lift the thighs off the floor, then lower them.",
+      "cues": [
+        "Squeeze the glutes",
+        "Keep the knees open",
+        "Lifting only the knees is fine"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 32,
+      "start_s": 1218,
+      "end_s": 1246,
+      "phase": "main",
+      "name": "Superman",
+      "exercise_id": "superman",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "prone",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "lower_back",
+        "glutes",
+        "upper_back"
+      ],
+      "description": "Extend the legs and keep the thighs off the floor. Reach the arms forward and lift the arms and legs as high as you can, then hold.",
+      "cues": [
+        "Lift as high as you can"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 33,
+      "start_s": 1250,
+      "end_s": 1272,
+      "phase": "cooldown",
+      "name": "Child's Pose",
+      "exercise_id": "childs-pose",
+      "kind": "rest",
+      "mode": "hold",
+      "position": "kneeling",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "lower_back",
+        "spine"
+      ],
+      "description": "Come up to the knees, round the spine and sit back into child's pose with the forehead on the floor.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 34,
+      "start_s": 1272,
+      "end_s": 1284,
+      "phase": "cooldown",
+      "name": "Seated Overhead Reach",
+      "exercise_id": "seated-overhead-reach",
+      "kind": "breath",
+      "mode": "hold",
+      "position": "seated",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "spine",
+        "shoulders"
+      ],
+      "description": "Roll up to sitting and reach both arms up to the sky, then breathe out and bring the palms together at the heart.",
+      "cues": [],
+      "confidence": "high"
+    }
+  ]
+}

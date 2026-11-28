@@ -1,0 +1,66 @@
+{
+ "exercise_id": "planted-hands-slide",
+ "note": "Test fixture: plank with both planted hands sliding 12 cm forward between the two keyframes (a fault).",
+ "sides": "none",
+ "loop": "pingpong",
+ "cycle_s": 2,
+ "camera": "side",
+ "keyframes": [
+  {
+   "t": 0,
+   "base": "high_plank"
+  },
+  {
+   "t": 1,
+   "base": "high_plank",
+   "shift": {
+    "hand_l": [
+     0.12,
+     0,
+     0
+    ],
+    "hand_r": [
+     0.12,
+     0,
+     0
+    ],
+    "elbow_l": [
+     0.12,
+     0,
+     0
+    ],
+    "elbow_r": [
+     0.12,
+     0,
+     0
+    ],
+    "chest": [
+     0.12,
+     0,
+     0
+    ],
+    "shoulder_l": [
+     0.12,
+     0,
+     0
+    ],
+    "shoulder_r": [
+     0.12,
+     0,
+     0
+    ],
+    "head": [
+     0.12,
+     0,
+     0
+    ]
+   },
+   "contacts": [
+    "hand_l",
+    "hand_r",
+    "toe_l",
+    "toe_r"
+   ]
+  }
+ ]
+}

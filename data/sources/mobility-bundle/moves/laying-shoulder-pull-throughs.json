@@ -1,0 +1,35 @@
+{
+  "id": "laying-shoulder-pull-throughs",
+  "name": "Lying Shoulder Pull Throughs",
+  "kind": "mobility",
+  "position": "prone",
+  "end_position": "prone",
+  "targets": [
+    "shoulders",
+    "upper_back"
+  ],
+  "unilateral": false,
+  "description": "Lie face down with the hands beside the hips, just off the mat. Bend the elbows and draw the hands up past the shoulders to beside the head, then reach the arms straight forward. Return the same way to the hips.",
+  "cues": [
+    "Keep the hands off the mat the whole time.",
+    "Move slowly through the whole path.",
+    "Keep the shoulders away from the ears."
+  ],
+  "mode": "reps",
+  "rep_s": 9.0,
+  "equipment": [],
+  "videos": [
+    "4c22f1d7451142958b1fb39d13af9b44"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "own",
+    "limits": "Turning of the palms is not shown."
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "Filmed from the side. About 9 s for the way forward and back. The coach sometimes lets the hands brush the mat in front; the motion keeps them just off it."
+}

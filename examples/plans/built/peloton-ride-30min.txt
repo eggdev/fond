@@ -1,0 +1,30 @@
+Hills and sprints ride, 30 minutes
+
+Length: 30:30 (checker's estimate 30:40). 'waits' steps wait for Done; their times are estimates.
+
+  n   start    len  pace   section                      rnd  move                                 side        amount             load
+-------------------------------------------------------------------------------------------------------------------------------------
+     ride: Hills and sprints, 30:30 in 23 segments, no stops (load: position · cadence · resistance · effort)
+  1    0:10   3:00  timed  Hills and sprints                 Warm up spin                         both        3:00               Seated · 85–95 rpm · resistance 20–28 · easy
+  2    3:10   0:20  timed  Hills and sprints              1  Spin-up                              both        0:20               Seated · 95–105 rpm · resistance 22–28 · easy
+  3    3:30   0:40  timed  Hills and sprints              1  Warm up spin                         both        0:40               Seated · 85–95 rpm · resistance 20–28 · easy
+  4    4:10   0:20  timed  Hills and sprints              2  Spin-up                              both        0:20               Seated · 95–105 rpm · resistance 22–28 · easy
+  5    4:30   0:40  timed  Hills and sprints              2  Warm up spin                         both        0:40               Seated · 85–95 rpm · resistance 20–28 · easy
+  6    5:10   3:00  timed  Hills and sprints                 Settle in                            both        3:00               Seated · 85–95 rpm · resistance 30–38 · moderate
+  7    8:10   2:00  timed  Hills and sprints                 Seated climb                         both        2:00               Seated · 70–80 rpm · resistance 40–48 · moderate
+  8   10:10   2:00  timed  Hills and sprints                 Seated climb                         both        2:00               Seated · 65–75 rpm · resistance 45–52 · hard
+  9   12:10   1:00  timed  Hills and sprints                 Standing climb                       both        1:00               Standing · 60–70 rpm · resistance 50–58 · hard
+ 10   13:10   2:00  timed  Hills and sprints                 Recovery                             both        2:00               Seated · 80–90 rpm · resistance 20–28 · easy
+ 11   15:10   0:30  timed  Hills and sprints              1  Sprint                               both        0:30               Seated · 100–115 rpm · resistance 32–40 · hard
+ 12   15:40   1:00  timed  Hills and sprints              1  Recovery                             both        1:00               Seated · 75–85 rpm · resistance 20–26 · easy
+ 13   16:40   0:30  timed  Hills and sprints              2  Sprint                               both        0:30               Seated · 100–115 rpm · resistance 32–40 · hard
+ 14   17:10   1:00  timed  Hills and sprints              2  Recovery                             both        1:00               Seated · 75–85 rpm · resistance 20–26 · easy
+ 15   18:10   0:30  timed  Hills and sprints              3  Sprint                               both        0:30               Seated · 100–115 rpm · resistance 32–40 · hard
+ 16   18:40   1:00  timed  Hills and sprints              3  Recovery                             both        1:00               Seated · 75–85 rpm · resistance 20–26 · easy
+ 17   19:40   0:30  timed  Hills and sprints              4  Sprint                               both        0:30               Seated · 100–115 rpm · resistance 32–40 · hard
+ 18   20:10   1:00  timed  Hills and sprints              4  Recovery                             both        1:00               Seated · 75–85 rpm · resistance 20–26 · easy
+ 19   21:10   2:00  timed  Hills and sprints                 Flat road                            both        2:00               Seated · 85–95 rpm · resistance 32–38 · moderate
+ 20   23:10   1:30  timed  Hills and sprints                 Last hill, seated                    both        1:30               Seated · 65–75 rpm · resistance 48–55 · hard
+ 21   24:40   1:00  timed  Hills and sprints                 Last hill, standing                  both        1:00               Standing · 60–70 rpm · resistance 55–62 · hard
+ 22   25:40   2:00  timed  Hills and sprints                 Recovery                             both        2:00               Seated · 80–90 rpm · resistance 20–26 · easy
+ 23   27:40   3:00  timed  Hills and sprints                 Cool down spin                       both        3:00               Seated · 75–90 rpm · resistance 18–25 · easy

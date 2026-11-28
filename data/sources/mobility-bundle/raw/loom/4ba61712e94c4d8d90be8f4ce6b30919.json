@@ -1,0 +1,25 @@
+{
+ "provider": "loom",
+ "id": "4ba61712e94c4d8d90be8f4ce6b30919",
+ "share_url": "https://www.loom.com/share/4ba61712e94c4d8d90be8f4ce6b30919",
+ "oembed_url": "https://www.loom.com/v1/oembed?url=https%3A%2F%2Fwww.loom.com%2Fshare%2F4ba61712e94c4d8d90be8f4ce6b30919",
+ "fetched_at": "2026-11-16T15:18:12Z",
+ "status": "ok",
+ "http_status": 200,
+ "error": null,
+ "blocks_linking": 3,
+ "oembed": {
+  "type": "video",
+  "version": "1.0",
+  "html": "<iframe src=\"https://www.loom.com/embed/4ba61712e94c4d8d90be8f4ce6b30919\" frameborder=\"0\" width=\"1706\" height=\"1280\" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>",
+  "height": 1280,
+  "width": 1706,
+  "provider_name": "Loom",
+  "provider_url": "https://www.loom.com",
+  "thumbnail_height": 1280,
+  "thumbnail_width": 1706,
+  "thumbnail_url": "https://cdn.loom.com/sessions/thumbnails/4ba61712e94c4d8d90be8f4ce6b30919-f41962bcfef75924.gif",
+  "duration": 32.7,
+  "title": "Kneeling Cable Anchored Rotation"
+ }
+}

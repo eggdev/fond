@@ -1,0 +1,26 @@
+{
+ "provider": "youtube",
+ "id": "R7Xd1DEI-1w",
+ "share_url": "https://www.youtube.com/watch?v=R7Xd1DEI-1w",
+ "oembed_url": "https://www.youtube.com/oembed?format=json&url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DR7Xd1DEI-1w",
+ "fetched_at": "2026-11-16T15:20:42Z",
+ "status": "ok",
+ "http_status": 200,
+ "error": null,
+ "blocks_linking": 1,
+ "oembed": {
+  "title": "Days 1 - 7 Full Body Mobility Follow Along | 30 Day Mobility Challenge",
+  "author_name": "Elastaboy 😎",
+  "author_url": "https://www.youtube.com/@elastaboy_",
+  "type": "video",
+  "height": 113,
+  "width": 200,
+  "version": "1.0",
+  "provider_name": "YouTube",
+  "provider_url": "https://www.youtube.com/",
+  "thumbnail_height": 360,
+  "thumbnail_width": 480,
+  "thumbnail_url": "https://i.ytimg.com/vi/R7Xd1DEI-1w/hqdefault.jpg",
+  "html": "<iframe width=\"200\" height=\"113\" src=\"https://www.youtube.com/embed/R7Xd1DEI-1w?feature=oembed\" frameborder=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen title=\"Days 1 - 7 Full Body Mobility Follow Along | 30 Day Mobility Challenge\"></iframe>"
+ }
+}

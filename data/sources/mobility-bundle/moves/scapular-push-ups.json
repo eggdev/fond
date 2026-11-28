@@ -1,0 +1,19 @@
+{
+  "id": "scapular-push-ups",
+  "name": "Scapular Push-Up",
+  "kind": "mobility",
+  "position": "plank",
+  "end_position": "plank",
+  "targets": ["shoulders", "upper_back", "chest", "core"],
+  "unilateral": false,
+  "description": "Hold a plank on the forearms and toes. Without bending the arms more, let the chest drop a few centimetres between the shoulder blades, then press the forearms into the mat so the upper back rounds up and the shoulder blades slide apart.",
+  "cues": ["The movement comes from the shoulder blades, not the elbows.", "Keep the hips in line with the body.", "Push the floor away at the top."],
+  "mode": "reps",
+  "rep_s": 2.2,
+  "equipment": [],
+  "videos": ["56021e0095844ed685524576e0dbf91a"],
+  "animation": {"status": "approximate", "motion": "own", "limits": "The figure has no shoulder blades or upper-back curve; the chest only sinks and rises between fixed shoulder joints."},
+  "same_as": {"library_id": null, "mobility_id": null},
+  "confidence": "medium",
+  "notes": "Filmed from the side. The clip shows it on the forearms, although the coach's text describes a straight-arm plank; the motion follows the clip. About 2.2 s per rep. serratus-push-up is the straight-arm version."
+}

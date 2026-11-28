@@ -1,0 +1,39 @@
+{
+  "id": "seated-good-morning-hand-supported",
+  "name": "Seated Good Morning",
+  "kind": "mobility",
+  "position": "seated",
+  "end_position": "seated",
+  "targets": [
+    "lower_back",
+    "hamstrings",
+    "glutes",
+    "hips"
+  ],
+  "unilateral": false,
+  "description": "Sit near the edge of a couch with the knees bent to about a right angle and the feet wide and turned out a little. Hinge forward from the hips with a long back until the fingertips touch the floor between the feet, then come back up to sitting tall.",
+  "cues": [
+    "Keep the back long as you lean.",
+    "Touch the floor lightly, do not rest on it.",
+    "Move slowly on the way up."
+  ],
+  "mode": "reps",
+  "rep_s": 4.6,
+  "equipment": [
+    "couch"
+  ],
+  "videos": [
+    "6922fa021766431da284cf44cf265589"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "own",
+    "limits": ""
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "Filmed at an angle from the front. About 4.6 s per rep with a short pause at the bottom. The couch is not drawn; the hips stay at seat height. Between reps the hands rest on or near the knees."
+}

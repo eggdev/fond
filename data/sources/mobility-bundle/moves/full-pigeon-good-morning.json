@@ -1,0 +1,39 @@
+{
+  "id": "full-pigeon-good-morning",
+  "name": "Full Pigeon Good Morning",
+  "kind": "mobility",
+  "position": "seated",
+  "end_position": "seated",
+  "targets": [
+    "glutes",
+    "hips",
+    "outer_thighs",
+    "hip_flexors",
+    "lower_back",
+    "core"
+  ],
+  "unilateral": true,
+  "description": "From pigeon with the front shin across the mat and the back leg long, place the hands behind the head. Fold the upright torso forward over the front leg with a long back, then press back up to tall sitting.",
+  "cues": [
+    "Keep the chest lifted as you fold.",
+    "Drive the front shin into the floor.",
+    "Go only as deep as the hip allows."
+  ],
+  "mode": "reps",
+  "rep_s": 4.8,
+  "equipment": [],
+  "videos": [
+    "706b690b63f543119c461bc56d2509b7"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "mobility",
+    "limits": "The spine is drawn straight; the person arches the upper back at the top and rounds slightly at the bottom."
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": "pigeon-good-morning-hands-on-head"
+  },
+  "confidence": "medium",
+  "notes": "The clip mixes views from behind and from the side with a talking-head overlay; the movement is the hands-on-head pigeon good morning at a slower pace, about 4.8 s per rep. Done for 10 to 12 reps each side."
+}

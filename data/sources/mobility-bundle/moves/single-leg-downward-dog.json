@@ -1,0 +1,37 @@
+{
+  "id": "single-leg-downward-dog",
+  "name": "Single Leg Downward Dog",
+  "kind": "mobility",
+  "position": "downward_dog",
+  "end_position": "downward_dog",
+  "targets": [
+    "hamstrings",
+    "calves",
+    "glutes",
+    "shoulders"
+  ],
+  "unilateral": false,
+  "description": "From downward dog, raise one straight leg up and back while pressing the standing heel toward the floor. Lower the foot, settle both feet, and raise the other leg.",
+  "cues": [
+    "Keep the hips facing the mat.",
+    "Push the floor away through the shoulders.",
+    "Breathe steadily as you switch."
+  ],
+  "mode": "reps",
+  "rep_s": 6,
+  "equipment": [],
+  "videos": [
+    "eab31ca1dfd7400bb94a824b3105a6e1"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "mobility",
+    "limits": "Between lifts the coach bends the knees briefly; the figure goes straight from leg to leg."
+  },
+  "same_as": {
+    "library_id": "three-legged-dog",
+    "mobility_id": "downward-dog-leg-lifts"
+  },
+  "confidence": "medium",
+  "notes": "Filmed from the side, done for one minute. The coach's text says to hold each lift, but the clip shows a lift about every 3 s with no long hold, so the card follows the clip. Same lift as downward-dog-leg-lifts; the shared motion uses 3.5 s per lift, between the tempos of the clips that use it."
+}

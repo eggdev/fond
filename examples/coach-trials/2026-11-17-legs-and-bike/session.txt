@@ -1,0 +1,80 @@
+Leg strength and bike intervals, 45 minutes
+
+Length: 44:45 (checker's estimate 44:45). 'waits' steps wait for Done; their times are estimates.
+
+  n   start    len  pace   section                      rnd  move                                 side        amount             load
+-------------------------------------------------------------------------------------------------------------------------------------
+  1    0:00   0:25  timed  Warm up                        1  Bodyweight Squat                     both        10 reps            
+  2    0:30   0:18  timed  Warm up                        1  Reverse Lunge                        side_a      6 reps             
+  3    0:48   0:18  timed  Warm up                        1  Reverse Lunge                        side_b      6 reps             
+  4    1:11   0:15  timed  Warm up                        1  Leg Swing                            side_a      10 reps            
+  5    1:26   0:15  timed  Warm up                        1  Leg Swing                            side_b      10 reps            
+  6    1:46   0:30  timed  Warm up                        1  Bodyweight Good Morning              both        10 reps            
+  7    2:21   0:28  timed  Warm up                        1  Inchworm                             both        4 reps             
+  8    2:54   0:30  timed  Warm up                        1  Glute Bridge                         both        10 reps            
+  9    3:29   0:25  timed  Warm up                        2  Bodyweight Squat                     both        10 reps            
+ 10    3:59   0:18  timed  Warm up                        2  Reverse Lunge                        side_a      6 reps             
+ 11    4:17   0:18  timed  Warm up                        2  Reverse Lunge                        side_b      6 reps             
+ 12    4:40   0:15  timed  Warm up                        2  Leg Swing                            side_a      10 reps            
+ 13    4:55   0:15  timed  Warm up                        2  Leg Swing                            side_b      10 reps            
+ 14    5:15   0:30  timed  Warm up                        2  Bodyweight Good Morning              both        10 reps            
+ 15    5:50   0:28  timed  Warm up                        2  Inchworm                             both        4 reps             
+ 16    6:23   0:30  timed  Warm up                        2  Glute Bridge                         both        10 reps            
+ 17    7:03   0:24  waits  Front squat                    1  Dumbbell Front Squat                 both        8 reps             heavy: a pair you could lift 10 times, no more
+ 18    7:27   1:30  timed  Front squat                    1  Rest                                 both                           
+ 19    8:57   0:24  waits  Front squat                    2  Dumbbell Front Squat                 both        8 reps             heavy: a pair you could lift 10 times, no more
+ 20    9:21   1:30  timed  Front squat                    2  Rest                                 both                           
+ 21   10:51   0:24  waits  Front squat                    3  Dumbbell Front Squat                 both        8 reps             heavy: a pair you could lift 10 times, no more
+ 22   11:15   1:30  timed  Front squat                    3  Rest                                 both                           
+ 23   12:45   0:24  waits  Front squat                    4  Dumbbell Front Squat                 both        8 reps             heavy: a pair you could lift 10 times, no more
+ 24   13:29   0:24  waits  Split squat and Romanian dea   1  Dumbbell Split Squat                 side_a      8 reps             moderate to heavy pair
+ 25   13:53   0:24  waits  Split squat and Romanian dea   1  Dumbbell Split Squat                 side_b      8 reps             moderate to heavy pair
+ 26   14:22   0:30  waits  Split squat and Romanian dea   1  Kettlebell Romanian Deadlift         both        10 reps            your heaviest kettlebell
+ 27   14:52   1:30  timed  Split squat and Romanian dea   1  Rest                                 both                           
+ 28   16:22   0:24  waits  Split squat and Romanian dea   2  Dumbbell Split Squat                 side_a      8 reps             moderate to heavy pair
+ 29   16:46   0:24  waits  Split squat and Romanian dea   2  Dumbbell Split Squat                 side_b      8 reps             moderate to heavy pair
+ 30   17:15   0:30  waits  Split squat and Romanian dea   2  Kettlebell Romanian Deadlift         both        10 reps            your heaviest kettlebell
+ 31   17:45   1:30  timed  Split squat and Romanian dea   2  Rest                                 both                           
+ 32   19:15   0:24  waits  Split squat and Romanian dea   3  Dumbbell Split Squat                 side_a      8 reps             moderate to heavy pair
+ 33   19:39   0:24  waits  Split squat and Romanian dea   3  Dumbbell Split Squat                 side_b      8 reps             moderate to heavy pair
+ 34   20:08   0:30  waits  Split squat and Romanian dea   3  Kettlebell Romanian Deadlift         both        10 reps            your heaviest kettlebell
+ 35   20:38   1:30  timed  Split squat and Romanian dea   3  Rest                                 both                           
+ 36   22:08   0:24  waits  Split squat and Romanian dea   4  Dumbbell Split Squat                 side_a      8 reps             moderate to heavy pair
+ 37   22:32   0:24  waits  Split squat and Romanian dea   4  Dumbbell Split Squat                 side_b      8 reps             moderate to heavy pair
+ 38   23:01   0:30  waits  Split squat and Romanian dea   4  Kettlebell Romanian Deadlift         both        10 reps            your heaviest kettlebell
+ 39   23:51   0:36  waits  Glute bridge and calf raise    1  Weighted Glute Bridge                both        12 reps            heavy dumbbell or kettlebell on the hips
+ 40   24:32   0:42  waits  Glute bridge and calf raise    1  Weighted Wall Sit Calf Raises        both        15 reps            one moderate dumbbell
+ 41   25:14   1:00  timed  Glute bridge and calf raise    1  Rest                                 both                           
+ 42   26:14   0:36  waits  Glute bridge and calf raise    2  Weighted Glute Bridge                both        12 reps            heavy dumbbell or kettlebell on the hips
+ 43   26:55   0:42  waits  Glute bridge and calf raise    2  Weighted Wall Sit Calf Raises        both        15 reps            one moderate dumbbell
+ 44   27:37   1:00  timed  Glute bridge and calf raise    2  Rest                                 both                           
+ 45   28:37   0:36  waits  Glute bridge and calf raise    3  Weighted Glute Bridge                both        12 reps            heavy dumbbell or kettlebell on the hips
+ 46   29:18   0:42  waits  Glute bridge and calf raise    3  Weighted Wall Sit Calf Raises        both        15 reps            one moderate dumbbell
+ 47   30:00   0:40  timed  Bike intervals                 1  Bike Erg                             both        0:40               hard: about 8 of 10 effort; keep pedalling easy in each 20 s rest
+ 48   30:40   0:20  timed  Bike intervals                 1  Rest                                 both                           
+ 49   31:00   0:40  timed  Bike intervals                 2  Bike Erg                             both        0:40               hard: about 8 of 10 effort; keep pedalling easy in each 20 s rest
+ 50   31:40   0:20  timed  Bike intervals                 2  Rest                                 both                           
+ 51   32:00   0:40  timed  Bike intervals                 3  Bike Erg                             both        0:40               hard: about 8 of 10 effort; keep pedalling easy in each 20 s rest
+ 52   32:40   0:20  timed  Bike intervals                 3  Rest                                 both                           
+ 53   33:00   0:40  timed  Bike intervals                 4  Bike Erg                             both        0:40               hard: about 8 of 10 effort; keep pedalling easy in each 20 s rest
+ 54   33:40   0:20  timed  Bike intervals                 4  Rest                                 both                           
+ 55   34:00   0:40  timed  Bike intervals                 5  Bike Erg                             both        0:40               hard: about 8 of 10 effort; keep pedalling easy in each 20 s rest
+ 56   34:40   0:20  timed  Bike intervals                 5  Rest                                 both                           
+ 57   35:00   0:40  timed  Bike intervals                 6  Bike Erg                             both        0:40               hard: about 8 of 10 effort; keep pedalling easy in each 20 s rest
+ 58   35:40   0:20  timed  Bike intervals                 6  Rest                                 both                           
+ 59   36:00   0:40  timed  Bike intervals                 7  Bike Erg                             both        0:40               hard: about 8 of 10 effort; keep pedalling easy in each 20 s rest
+ 60   36:40   0:20  timed  Bike intervals                 7  Rest                                 both                           
+ 61   37:00   0:40  timed  Bike intervals                 8  Bike Erg                             both        0:40               hard: about 8 of 10 effort; keep pedalling easy in each 20 s rest
+ 62   37:40   0:20  timed  Bike intervals                 8  Rest                                 both                           
+ 63   38:00   0:40  timed  Bike intervals                 9  Bike Erg                             both        0:40               hard: about 8 of 10 effort; keep pedalling easy in each 20 s rest
+ 64   38:40   0:20  timed  Bike intervals                 9  Rest                                 both                           
+ 65   39:00   0:40  timed  Bike intervals                10  Bike Erg                             both        0:40               hard: about 8 of 10 effort; keep pedalling easy in each 20 s rest
+ 66   39:40   0:20  timed  Bike intervals                10  Rest                                 both                           
+ 67   40:00   0:40  timed  Cool down                         Downward-Facing Dog                  both        0:40               
+ 68   40:45   0:30  timed  Cool down                         Low Lunge                            side_a      0:30               
+ 69   41:15   0:30  timed  Cool down                         Low Lunge                            side_b      0:30               
+ 70   41:50   0:30  timed  Cool down                         Pigeon Pose                          side_a      0:30               
+ 71   42:20   0:30  timed  Cool down                         Pigeon Pose                          side_b      0:30               
+ 72   42:55   0:30  timed  Cool down                         Supine Hamstring Stretch             side_a      0:30               
+ 73   43:25   0:30  timed  Cool down                         Supine Hamstring Stretch             side_b      0:30               
+ 74   44:00   0:45  timed  Cool down                         Corpse Pose                          both        0:45               

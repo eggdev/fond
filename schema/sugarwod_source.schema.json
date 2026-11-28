@@ -1,0 +1,1542 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "sugarwod_source.schema.json",
+  "title": "SugarWOD source (Catalyst gym): workouts.json",
+  "description": "The structured copy of every scheduled workout part of the gym, built by scripts/build_sugarwod_source.py from data/sources/sugarwod-catalyst/raw/sugarwod-raw.json. Fields whose names end in _source are the gym's own words, verbatim. $defs/exercises_file describes exercises.json. The build script checks both files against this schema with its own small validator, so the schema uses only: type, enum, const, pattern, minimum, required, properties, additionalProperties, items, minItems, maxItems and $ref.",
+  "type": "object",
+  "required": [
+    "source",
+    "tracks",
+    "days",
+    "workouts"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "source": {
+      "type": "object",
+      "required": [
+        "name",
+        "gym",
+        "app",
+        "pulled_at",
+        "first_date",
+        "last_date",
+        "counts",
+        "refused_tracks",
+        "empty_tracks"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "const": "sugarwod-catalyst"
+        },
+        "gym": {
+          "type": "string"
+        },
+        "app": {
+          "type": "string"
+        },
+        "pulled_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "When the browser crawl finished (UTC), from the raw file."
+        },
+        "pull_started_at": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "first_date": {
+          "$ref": "#/$defs/date"
+        },
+        "last_date": {
+          "$ref": "#/$defs/date"
+        },
+        "weeks_asked_per_track": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "counts": {
+          "type": "object",
+          "required": [
+            "workouts",
+            "days",
+            "dates",
+            "lines",
+            "lines_by_role",
+            "items",
+            "items_resolved",
+            "exercises"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "workouts": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "days": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "dates": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "lines": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "lines_by_role": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "format",
+                "block_label",
+                "item",
+                "set_spec",
+                "rest",
+                "note",
+                "unparsed"
+              ],
+              "properties": {
+                "format": {
+                  "type": "integer"
+                },
+                "block_label": {
+                  "type": "integer"
+                },
+                "item": {
+                  "type": "integer"
+                },
+                "set_spec": {
+                  "type": "integer"
+                },
+                "rest": {
+                  "type": "integer"
+                },
+                "note": {
+                  "type": "integer"
+                },
+                "unparsed": {
+                  "type": "integer"
+                }
+              }
+            },
+            "items": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Items and their alternatives."
+            },
+            "items_resolved": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "exercises": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "refused_tracks": {
+          "type": "array",
+          "description": "Tracks the signed-in account may not read.",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "name",
+              "reason"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "name": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "reason": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "empty_tracks": {
+          "type": "array",
+          "description": "Tracks that could be read but hold no workouts.",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "name"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "name": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "tracks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "workout_count",
+          "first_date",
+          "last_date"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "workout_count": {
+            "type": "integer"
+          },
+          "first_date": {
+            "$ref": "#/$defs/date"
+          },
+          "last_date": {
+            "$ref": "#/$defs/date"
+          }
+        }
+      }
+    },
+    "days": {
+      "type": "array",
+      "description": "One entry per date and track: the whole session, as the ordered list of its workout parts.",
+      "items": {
+        "type": "object",
+        "required": [
+          "date",
+          "track",
+          "workout_ids",
+          "review_count"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "date": {
+            "$ref": "#/$defs/date"
+          },
+          "track": {
+            "type": "string"
+          },
+          "workout_ids": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          },
+          "review_count": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "How many parts of this session have parse_check status 'review'."
+          }
+        }
+      }
+    },
+    "workouts": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/workout"
+      }
+    }
+  },
+  "$defs": {
+    "date": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "pair": {
+      "type": "object",
+      "required": [
+        "male",
+        "female"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "male": {
+          "type": "number"
+        },
+        "female": {
+          "type": "number"
+        }
+      }
+    },
+    "range": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "number"
+      }
+    },
+    "workout": {
+      "type": "object",
+      "required": [
+        "id",
+        "date",
+        "track",
+        "order",
+        "title",
+        "sugarwod_type",
+        "kind",
+        "named",
+        "score_type",
+        "is_benchmark",
+        "is_barbell_lift",
+        "sugarwod_library_id",
+        "sugarwod_movement_ids",
+        "format",
+        "estimated_minutes",
+        "estimated_from",
+        "blocks",
+        "set_specs",
+        "lines",
+        "description_source",
+        "parse_check"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "The SugarWOD id of the workout part."
+        },
+        "date": {
+          "$ref": "#/$defs/date"
+        },
+        "track": {
+          "type": "string"
+        },
+        "order": {
+          "type": "number",
+          "description": "SugarWOD whiteboardDisplayOrder: the order of the part in its day."
+        },
+        "title": {
+          "type": "string"
+        },
+        "sugarwod_type": {
+          "enum": [
+            "workout",
+            "video"
+          ]
+        },
+        "kind": {
+          "enum": [
+            "warm_up",
+            "strength",
+            "conditioning",
+            "accessory",
+            "extra_work",
+            "skill",
+            "video",
+            "other"
+          ]
+        },
+        "named": {
+          "type": "boolean",
+          "description": "True when the title is a proper name of a workout, not a generic label."
+        },
+        "score_type": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "SugarWOD resultTypeName; null when SugarWOD gives none."
+        },
+        "is_benchmark": {
+          "type": "boolean"
+        },
+        "is_barbell_lift": {
+          "type": "boolean"
+        },
+        "sugarwod_library_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "sugarwod_movement_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Ids in aux.movements of the raw file. SugarWOD's own tagging; often incomplete."
+        },
+        "format": {
+          "$ref": "#/$defs/workout_format"
+        },
+        "estimated_minutes": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "estimated_from": {
+          "enum": [
+            "duration",
+            "target_time",
+            "time_cap",
+            null
+          ]
+        },
+        "blocks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/block"
+          }
+        },
+        "set_specs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/set_spec_with_block"
+          }
+        },
+        "lines": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/line"
+          }
+        },
+        "description_source": {
+          "type": "string"
+        },
+        "athlete_notes_source": {
+          "type": "string"
+        },
+        "additional_notes_source": {
+          "type": "string"
+        },
+        "coaches_notes_source": {
+          "type": "string"
+        },
+        "athlete_notes": {
+          "type": "object",
+          "description": "Pieces of the athlete notes that are clearly marked.",
+          "additionalProperties": false,
+          "properties": {
+            "target_time_s": {
+              "$ref": "#/$defs/target"
+            },
+            "time_cap_s": {
+              "type": "integer"
+            },
+            "stimulus_source": {
+              "type": "string"
+            },
+            "scaling_source": {
+              "type": "string"
+            }
+          }
+        },
+        "video": {
+          "type": "object",
+          "required": [
+            "youtube_id",
+            "url"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "youtube_id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "url": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        },
+        "parse_check": {
+          "type": "object",
+          "required": [
+            "status",
+            "reasons"
+          ],
+          "additionalProperties": false,
+          "description": "A trust flag. 'review' means: do not use the structured data of this part without reading its text. 'clean' means that no mechanical reason applies.",
+          "properties": {
+            "status": {
+              "enum": [
+                "clean",
+                "review"
+              ]
+            },
+            "reasons": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "unparsed_line",
+                  "unresolved_item",
+                  "note_with_exercise",
+                  "note_with_structure",
+                  "label_with_exercise",
+                  "block_without_items",
+                  "no_items",
+                  "item_without_amount",
+                  "detail_with_digits",
+                  "timed_without_duration",
+                  "several_timed_blocks",
+                  "estimate_above_cap",
+                  "set_specs_not_tied",
+                  "exercise_from_title",
+                  "choice",
+                  "repeat_over_blocks",
+                  "rest_inside_sequence",
+                  "name_with_digits",
+                  "distance_on_rep_exercise",
+                  "label_with_structure",
+                  "shared_amount_split",
+                  "title_exercise_missing",
+                  "no_amount_anywhere",
+                  "format_bracket_with_amounts",
+                  "remaining_time_block",
+                  "scheme_after_items",
+                  "example_after_items",
+                  "doubtful_name",
+                  "label_block_after_format",
+                  "sets_and_rounds",
+                  "sets_inside_rounds",
+                  "format_words_dropped",
+                  "count_on_machine_or_hold",
+                  "percent_of_other_weight",
+                  "alternation_by_round",
+                  "superset_split",
+                  "bare_time_header",
+                  "same_time_work"
+                ]
+              },
+              "description": "Why the part needs a reader. Empty when status is 'clean'."
+            }
+          }
+        }
+      }
+    },
+    "target": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "[low, high] in seconds. A single stated time gives [t, t]; 'Sub 12:00' gives [null, 720].",
+      "items": {
+        "type": [
+          "integer",
+          "null"
+        ]
+      }
+    },
+    "format_types": {
+      "enum": [
+        "for_time",
+        "amrap",
+        "emom",
+        "intervals",
+        "tabata",
+        "max_effort",
+        "sets_for_load",
+        "rounds_for_quality",
+        "not_timed",
+        "unknown"
+      ]
+    },
+    "workout_format": {
+      "type": "object",
+      "required": [
+        "type",
+        "rounds",
+        "sets",
+        "reps_scheme",
+        "duration_s",
+        "interval_s",
+        "work_s",
+        "time_cap_s",
+        "target_time_s",
+        "rest_s",
+        "team_size",
+        "rest_between_s"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "$ref": "#/$defs/format_types"
+        },
+        "rounds": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "sets": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "reps_scheme": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "duration_s": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "interval_s": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "work_s": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "time_cap_s": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "target_time_s": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "description": "[low, high] in seconds, as in $defs/target."
+        },
+        "rest_s": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "team_size": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "rest_between_s": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      }
+    },
+    "block_format": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "$ref": "#/$defs/format_types"
+        },
+        "rounds": {
+          "type": "integer"
+        },
+        "sets": {
+          "type": "integer"
+        },
+        "reps": {
+          "type": "integer"
+        },
+        "reps_max": {
+          "type": "integer"
+        },
+        "reps_scheme": {
+          "type": "string"
+        },
+        "duration_s": {
+          "type": "integer"
+        },
+        "interval_s": {
+          "type": "integer"
+        },
+        "work_s": {
+          "type": "integer"
+        },
+        "time_cap_s": {
+          "type": "integer"
+        },
+        "rest_s": {
+          "type": "integer"
+        },
+        "team_size": {
+          "type": "integer"
+        },
+        "rounds_each": {
+          "type": "integer",
+          "description": "Rounds each partner does, as in '8 Rounds (4 each)'."
+        },
+        "repeat": {
+          "type": "integer",
+          "description": "How many times the block is done in total, when a 'Repeat' line follows a block that already has rounds or sets ('3 Rounds' ... 'Repeat' = 2)."
+        },
+        "until_reps": {
+          "type": "integer",
+          "description": "The intervals go on until this many reps are done ('1:00 on/1:00 off until 75 reps')."
+        },
+        "sets_range": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          },
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "A range of sets ('2-3 Sets'). sets is then absent."
+        },
+        "rounds_range": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          },
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "A range of rounds ('3-4 Rounds'). rounds is then absent."
+        },
+        "station_s": {
+          "type": "integer",
+          "description": "Time at each station ('3x 1:00/Station')."
+        },
+        "stations": {
+          "type": "integer",
+          "description": "The number of stations, one work interval each ('10:00 on/3:00 off x 3 Stations'). It is not a round count."
+        },
+        "until_calories": {
+          "type": "integer",
+          "description": "The intervals go on until this many calories are done (the male value of '100/80')."
+        },
+        "sets_each": {
+          "type": "integer",
+          "description": "Sets each partner does, as in '6 Sets Each'."
+        },
+        "work_rest_ratio": {
+          "type": "string",
+          "description": "Work and rest in turn, as in '(Rest 1:1)': rest as long as the partner works."
+        },
+        "duration_s_range": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          },
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "A stated range of time, as in '30–35 Minutes'. duration_s is then the middle."
+        }
+      }
+    },
+    "block": {
+      "type": "object",
+      "required": [
+        "items"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "label_source": {
+          "type": "string"
+        },
+        "rounds": {
+          "type": "integer"
+        },
+        "sets": {
+          "type": "integer"
+        },
+        "format": {
+          "$ref": "#/$defs/block_format"
+        },
+        "rest_s": {
+          "type": "integer"
+        },
+        "window": {
+          "type": "object",
+          "required": [
+            "start_s"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "start_s": {
+              "type": "integer"
+            },
+            "end_s": {
+              "type": "integer"
+            }
+          }
+        },
+        "set_specs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/set_spec"
+          }
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/item"
+          }
+        },
+        "rest_between_s": {
+          "type": "integer",
+          "description": "Rest between sets or rounds, when the block also states a rest inside a set (rest_s)."
+        },
+        "rest_s_range": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          },
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "A rest written as a range ('Rest 60-90 seconds', 'rest 1:30-2:00'). rest_s is then always the low end."
+        },
+        "choice": {
+          "const": true,
+          "description": "The block is one option of a choice ('Option A', 'Option B'): only one option of a choice_group is done."
+        },
+        "choice_group": {
+          "type": "integer",
+          "description": "Blocks with the same number are options of one choice."
+        },
+        "rest_slots": {
+          "type": "array",
+          "description": "Rest turns of a rotation, as in 'Minute 5: Rest'. position is the place in the rotation, counted from 1.",
+          "items": {
+            "type": "object",
+            "required": [
+              "label_source",
+              "position"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "label_source": {
+                "type": "string"
+              },
+              "position": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    "set_spec": {
+      "type": "object",
+      "required": [
+        "set",
+        "reps",
+        "percent"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "set": {
+          "type": "integer"
+        },
+        "reps": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "percent": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "percent_max": {
+          "type": "number"
+        }
+      }
+    },
+    "set_spec_with_block": {
+      "type": "object",
+      "required": [
+        "set",
+        "reps",
+        "percent",
+        "block"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "set": {
+          "type": "integer"
+        },
+        "reps": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "percent": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "percent_max": {
+          "type": "number"
+        },
+        "block": {
+          "type": "integer",
+          "description": "Index of the block in blocks."
+        }
+      }
+    },
+    "line": {
+      "type": "object",
+      "required": [
+        "n",
+        "role",
+        "text_source"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "n": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "role": {
+          "enum": [
+            "format",
+            "block_label",
+            "item",
+            "set_spec",
+            "rest",
+            "note",
+            "unparsed"
+          ]
+        },
+        "text_source": {
+          "type": "string"
+        }
+      }
+    },
+    "load": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "rx_male": {
+          "type": "number"
+        },
+        "rx_female": {
+          "type": "number"
+        },
+        "unit": {
+          "enum": [
+            "lb",
+            "kg",
+            "pood"
+          ]
+        },
+        "per_implement": {
+          "type": "boolean",
+          "description": "The load is per dumbbell or kettlebell."
+        },
+        "implements": {
+          "type": "integer",
+          "description": "Number of implements, as in '2x50/35'."
+        },
+        "percent": {
+          "type": "number"
+        },
+        "percent_max": {
+          "type": "number"
+        },
+        "percent_of_rm": {
+          "type": "integer",
+          "description": "The rep max that percent refers to, when it is not the 1RM ('85% of 5RM' = 5)."
+        }
+      }
+    },
+    "alternative": {
+      "type": "object",
+      "required": [
+        "exercise_id",
+        "name_source"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "exercise_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "unresolved": {
+          "const": true
+        },
+        "name_source": {
+          "type": "string"
+        },
+        "label_source": {
+          "type": "string"
+        },
+        "rep_max": {
+          "type": "integer"
+        },
+        "reps": {
+          "type": "number"
+        },
+        "reps_range": {
+          "$ref": "#/$defs/range"
+        },
+        "reps_scheme": {
+          "type": "string"
+        },
+        "sets": {
+          "type": "integer"
+        },
+        "calories": {
+          "type": "number"
+        },
+        "calories_range": {
+          "$ref": "#/$defs/range"
+        },
+        "distance_m": {
+          "type": "number"
+        },
+        "distance_m_range": {
+          "$ref": "#/$defs/range"
+        },
+        "distance_stated": {
+          "type": "object",
+          "required": [
+            "value",
+            "unit"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "value": {
+              "type": "number"
+            },
+            "unit": {
+              "type": "string"
+            }
+          }
+        },
+        "duration_s": {
+          "type": "integer"
+        },
+        "duration_s_range": {
+          "$ref": "#/$defs/range"
+        },
+        "max": {
+          "const": true
+        },
+        "per_side": {
+          "const": true
+        },
+        "measure": {
+          "enum": [
+            "reps",
+            "calories",
+            "distance",
+            "time"
+          ]
+        },
+        "male_female": {
+          "type": "object",
+          "required": [
+            "field",
+            "male",
+            "female"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "field": {
+              "enum": [
+                "reps",
+                "calories",
+                "distance_m",
+                "duration_s"
+              ]
+            },
+            "male": {
+              "type": "number"
+            },
+            "female": {
+              "type": "number"
+            }
+          }
+        },
+        "load": {
+          "$ref": "#/$defs/load"
+        },
+        "height_in": {
+          "$ref": "#/$defs/pair"
+        },
+        "target_ft": {
+          "$ref": "#/$defs/pair"
+        },
+        "modifiers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "complex_group": {
+          "type": "integer"
+        },
+        "exercise_from_label": {
+          "const": true
+        },
+        "from_title": {
+          "const": true
+        },
+        "details_source": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "footnote": {
+          "const": true,
+          "description": "The item comes from a footnote or note line ('*200m Run after each round')."
+        },
+        "from_note": {
+          "const": true,
+          "description": "The item is not in an item line; a note names the exercise ('% is based on 1RM Clean')."
+        },
+        "percent_of_max_reps": {
+          "type": "number",
+          "description": "A share of the athlete's own max reps ('50% of Max Ring Muscle Ups'), not a load."
+        },
+        "generic_match": {
+          "const": true,
+          "description": "The exercise is more general than the written name: a variant (grip, stance, width, tempo, pause, intensity, added weight or where the load is held), whose extra words are kept in modifiers ('Wide Grip Strict Pull Up' is strict-pull-up with 'wide grip')."
+        }
+      }
+    },
+    "item": {
+      "type": "object",
+      "required": [
+        "line",
+        "exercise_id",
+        "name_source"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "line": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "The n of the line the item comes from."
+        },
+        "exercise_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "unresolved": {
+          "const": true
+        },
+        "name_source": {
+          "type": "string"
+        },
+        "label_source": {
+          "type": "string"
+        },
+        "rep_max": {
+          "type": "integer"
+        },
+        "reps": {
+          "type": "number"
+        },
+        "reps_range": {
+          "$ref": "#/$defs/range"
+        },
+        "reps_scheme": {
+          "type": "string"
+        },
+        "sets": {
+          "type": "integer"
+        },
+        "calories": {
+          "type": "number"
+        },
+        "calories_range": {
+          "$ref": "#/$defs/range"
+        },
+        "distance_m": {
+          "type": "number"
+        },
+        "distance_m_range": {
+          "$ref": "#/$defs/range"
+        },
+        "distance_stated": {
+          "type": "object",
+          "required": [
+            "value",
+            "unit"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "value": {
+              "type": "number"
+            },
+            "unit": {
+              "type": "string"
+            }
+          }
+        },
+        "duration_s": {
+          "type": "integer"
+        },
+        "duration_s_range": {
+          "$ref": "#/$defs/range"
+        },
+        "max": {
+          "const": true
+        },
+        "per_side": {
+          "const": true
+        },
+        "measure": {
+          "enum": [
+            "reps",
+            "calories",
+            "distance",
+            "time"
+          ]
+        },
+        "male_female": {
+          "type": "object",
+          "required": [
+            "field",
+            "male",
+            "female"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "field": {
+              "enum": [
+                "reps",
+                "calories",
+                "distance_m",
+                "duration_s"
+              ]
+            },
+            "male": {
+              "type": "number"
+            },
+            "female": {
+              "type": "number"
+            }
+          }
+        },
+        "load": {
+          "$ref": "#/$defs/load"
+        },
+        "height_in": {
+          "$ref": "#/$defs/pair"
+        },
+        "target_ft": {
+          "$ref": "#/$defs/pair"
+        },
+        "modifiers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "complex_group": {
+          "type": "integer",
+          "description": "Items with the same number form one complex ('1 Power Clean + 1 Jerk')."
+        },
+        "exercise_from_label": {
+          "const": true,
+          "description": "The line names no exercise; it comes from the block label or the title."
+        },
+        "from_title": {
+          "const": true,
+          "description": "The item is not in the description; the title names the exercise."
+        },
+        "details_source": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "alternatives": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/alternative"
+          }
+        },
+        "footnote": {
+          "const": true,
+          "description": "The item comes from a footnote or note line ('*200m Run after each round')."
+        },
+        "from_note": {
+          "const": true,
+          "description": "The item is not in an item line; a note names the exercise ('% is based on 1RM Clean')."
+        },
+        "percent_of_max_reps": {
+          "type": "number",
+          "description": "A share of the athlete's own max reps ('50% of Max Ring Muscle Ups'), not a load."
+        },
+        "generic_match": {
+          "const": true,
+          "description": "The exercise is more general than the written name: a variant (grip, stance, width, tempo, pause, intensity, added weight or where the load is held), whose extra words are kept in modifiers ('Wide Grip Strict Pull Up' is strict-pull-up with 'wide grip')."
+        }
+      }
+    },
+    "exercises_file": {
+      "type": "object",
+      "required": [
+        "id_namespace",
+        "about",
+        "pulled_at",
+        "exercise_count",
+        "exercises"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id_namespace": {
+          "const": "sugarwod-catalyst"
+        },
+        "about": {
+          "type": "string"
+        },
+        "pulled_at": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "exercise_count": {
+          "type": "integer"
+        },
+        "exercises": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/exercise"
+          }
+        }
+      }
+    },
+    "exercise": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "aliases",
+        "category",
+        "equipment",
+        "unilateral",
+        "measures",
+        "common_loads",
+        "use_count",
+        "alternative_use_count",
+        "workout_count",
+        "first_date",
+        "last_date",
+        "in_kinds",
+        "sugarwod_movement"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "name": {
+          "type": "string"
+        },
+        "aliases": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "count"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "count": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          }
+        },
+        "category": {
+          "enum": [
+            "barbell",
+            "dumbbell",
+            "kettlebell",
+            "gymnastics",
+            "bodyweight",
+            "monostructural",
+            "machine",
+            "band",
+            "medicine_ball",
+            "sandbag_sled_carry",
+            "core",
+            "mobility",
+            "other"
+          ]
+        },
+        "equipment": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "unilateral": {
+          "type": "boolean"
+        },
+        "measures": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "reps": {
+              "type": "integer"
+            },
+            "calories": {
+              "type": "integer"
+            },
+            "distance": {
+              "type": "integer"
+            },
+            "time": {
+              "type": "integer"
+            },
+            "load": {
+              "type": "integer"
+            }
+          }
+        },
+        "common_loads": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "rx_male",
+              "rx_female",
+              "unit",
+              "count"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "rx_male": {
+                "type": "number"
+              },
+              "rx_female": {
+                "type": "number"
+              },
+              "unit": {
+                "enum": [
+                  "lb",
+                  "kg",
+                  "pood"
+                ]
+              },
+              "per_implement": {
+                "const": true
+              },
+              "count": {
+                "type": "integer"
+              }
+            }
+          }
+        },
+        "use_count": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "alternative_use_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "workout_count": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "first_date": {
+          "$ref": "#/$defs/date"
+        },
+        "last_date": {
+          "$ref": "#/$defs/date"
+        },
+        "in_kinds": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer"
+          }
+        },
+        "sugarwod_movement": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "required": [
+            "id",
+            "name",
+            "video_ids"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "name": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "video_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

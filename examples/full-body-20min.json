@@ -1,0 +1,1213 @@
+{
+ "request": {
+  "minutes": 20.0,
+  "focus": [],
+  "style": null,
+  "seed": 7
+ },
+ "pacing": "continuous",
+ "total_s": 1210,
+ "steps": [
+  {
+   "n": 1,
+   "start_s": 0,
+   "end_s": 20,
+   "phase": "warmup",
+   "exercise_id": "hero-pose",
+   "name": "Hero Pose",
+   "kind": "rest",
+   "mode": "hold",
+   "side": "both",
+   "reps": null,
+   "position": "kneeling",
+   "end_position": "kneeling",
+   "targets": [
+    "quads",
+    "ankles"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "start",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Kneel with the knees and feet together and sit back on the heels, with the tops of the feet down or the toes tucked under. Rest the hands on the knees or open the chest with the hands clasped behind the back, sit tall and breathe deeply."
+  },
+  {
+   "n": 2,
+   "start_s": 20,
+   "end_s": 38,
+   "phase": "warmup",
+   "exercise_id": "childs-pose",
+   "name": "Child's Pose",
+   "kind": "rest",
+   "mode": "hold",
+   "side": "both",
+   "reps": null,
+   "position": "kneeling",
+   "end_position": "kneeling",
+   "targets": [
+    "lower_back",
+    "hips",
+    "shoulders"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "observed",
+    "evidence": 4,
+    "videos": 3
+   },
+   "description": "Kneel and sit the hips back toward the heels. Rest the chest on the thighs and the forehead on the mat, with the arms reaching forward or resting by the sides."
+  },
+  {
+   "n": 3,
+   "start_s": 38,
+   "end_s": 74,
+   "phase": "warmup",
+   "exercise_id": "childs-pose-to-upward-facing-dog",
+   "name": "Child's Pose to Upward-Facing Dog",
+   "kind": "mobility",
+   "mode": "flow",
+   "side": "both",
+   "reps": null,
+   "position": "kneeling",
+   "end_position": "kneeling",
+   "targets": [
+    "spine",
+    "chest",
+    "shoulders"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "observed",
+    "evidence": 2,
+    "videos": 2
+   },
+   "description": "From Child's Pose, round the spine and shift the hips forward to open into Upward-Facing Dog. Bend the knees and sit back into Child's Pose, and repeat."
+  },
+  {
+   "n": 4,
+   "start_s": 74,
+   "end_s": 83,
+   "phase": "warmup",
+   "exercise_id": "upward-facing-dog",
+   "name": "Upward-Facing Dog",
+   "kind": "yoga_pose",
+   "mode": "hold",
+   "side": "both",
+   "reps": null,
+   "position": "prone",
+   "end_position": "prone",
+   "targets": [
+    "spine",
+    "chest",
+    "shoulders"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "observed",
+    "evidence": 1,
+    "videos": 1
+   },
+   "description": "Lie on the belly with the hands under the shoulders. Straighten the arms to lift the chest and thighs off the mat, with the tops of the feet down and the chest open."
+  },
+  {
+   "n": 5,
+   "start_s": 83,
+   "end_s": 100,
+   "phase": "warmup",
+   "exercise_id": "upward-dog-to-downward-dog",
+   "name": "Upward Dog to Downward Dog",
+   "kind": "yoga_pose",
+   "mode": "flow",
+   "side": "both",
+   "reps": null,
+   "position": "prone",
+   "end_position": "downward_dog",
+   "targets": [
+    "spine",
+    "shoulders",
+    "hamstrings"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 36,
+    "videos": 12
+   },
+   "description": "From lying on the belly, press up into Upward-Facing Dog. Exhale, tuck the toes and push back into Downward-Facing Dog."
+  },
+  {
+   "n": 6,
+   "start_s": 100,
+   "end_s": 113,
+   "phase": "warmup",
+   "exercise_id": "downward-facing-dog",
+   "name": "Downward-Facing Dog",
+   "kind": "yoga_pose",
+   "mode": "hold",
+   "side": "both",
+   "reps": null,
+   "position": "downward_dog",
+   "end_position": "downward_dog",
+   "targets": [
+    "hamstrings",
+    "calves",
+    "shoulders",
+    "spine"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 118,
+    "videos": 32
+   },
+   "description": "With the hands and feet on the mat, lift the hips up and back so the body makes an upside-down V. Press the chest toward the thighs and the heels toward the mat."
+  },
+  {
+   "n": 7,
+   "start_s": 113,
+   "end_s": 130,
+   "phase": "main",
+   "exercise_id": "dolphin-to-downward-dog",
+   "name": "Dolphin to Downward Dog",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "both",
+   "reps": null,
+   "position": "downward_dog",
+   "end_position": "downward_dog",
+   "targets": [
+    "shoulders",
+    "arms",
+    "core"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "observed",
+    "evidence": 1,
+    "videos": 1
+   },
+   "description": "From Downward-Facing Dog, lower one elbow and then the other to the mat into Dolphin Pose. Press back up onto one hand and then the other."
+  },
+  {
+   "n": 8,
+   "start_s": 130,
+   "end_s": 138,
+   "phase": "main",
+   "exercise_id": "three-legged-dog",
+   "name": "Three-Legged Dog",
+   "kind": "yoga_pose",
+   "mode": "hold",
+   "side": "side_a",
+   "reps": null,
+   "position": "downward_dog",
+   "end_position": "downward_dog",
+   "targets": [
+    "hamstrings",
+    "hips",
+    "shoulders"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 118,
+    "videos": 32
+   },
+   "description": "From Downward-Facing Dog, lift one leg up behind you toward the ceiling. Keep it straight, or bend the knee and open the hip toward the sky."
+  },
+  {
+   "n": 9,
+   "start_s": 138,
+   "end_s": 146,
+   "phase": "main",
+   "exercise_id": "three-legged-dog",
+   "name": "Three-Legged Dog",
+   "kind": "yoga_pose",
+   "mode": "hold",
+   "side": "side_b",
+   "reps": null,
+   "position": "downward_dog",
+   "end_position": "downward_dog",
+   "targets": [
+    "hamstrings",
+    "hips",
+    "shoulders"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "observed",
+    "evidence": 2,
+    "videos": 1
+   },
+   "description": "From Downward-Facing Dog, lift one leg up behind you toward the ceiling. Keep it straight, or bend the knee and open the hip toward the sky."
+  },
+  {
+   "n": 10,
+   "start_s": 146,
+   "end_s": 170,
+   "phase": "main",
+   "exercise_id": "plank-knee-to-elbow",
+   "name": "Plank Knee to Elbow",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "side_a",
+   "reps": 8,
+   "position": "plank",
+   "end_position": "plank",
+   "targets": [
+    "obliques",
+    "core",
+    "shoulders"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "observed",
+    "evidence": 2,
+    "videos": 1
+   },
+   "description": "In high plank, lift one knee under the body. Touch it to the elbow on the same side, then bring it across to the other elbow, and keep switching."
+  },
+  {
+   "n": 11,
+   "start_s": 170,
+   "end_s": 194,
+   "phase": "main",
+   "exercise_id": "plank-knee-to-elbow",
+   "name": "Plank Knee to Elbow",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "side_b",
+   "reps": 8,
+   "position": "plank",
+   "end_position": "plank",
+   "targets": [
+    "obliques",
+    "core",
+    "shoulders"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "observed",
+    "evidence": 1,
+    "videos": 1
+   },
+   "description": "In high plank, lift one knee under the body. Touch it to the elbow on the same side, then bring it across to the other elbow, and keep switching."
+  },
+  {
+   "n": 12,
+   "start_s": 194,
+   "end_s": 211,
+   "phase": "main",
+   "exercise_id": "vinyasa",
+   "name": "Vinyasa",
+   "kind": "yoga_pose",
+   "mode": "flow",
+   "side": "both",
+   "reps": null,
+   "position": "plank",
+   "end_position": "downward_dog",
+   "targets": [
+    "full_body",
+    "arms",
+    "spine"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "observed",
+    "evidence": 6,
+    "videos": 4
+   },
+   "description": "From plank, lower down through Chaturanga. Breathe in to Upward-Facing Dog, then breathe out and lift the hips back to Downward-Facing Dog."
+  },
+  {
+   "n": 13,
+   "start_s": 211,
+   "end_s": 227,
+   "phase": "main",
+   "exercise_id": "forward-fold-to-chair",
+   "name": "Forward Fold to Chair",
+   "kind": "yoga_pose",
+   "mode": "flow",
+   "side": "both",
+   "reps": null,
+   "position": "downward_dog",
+   "end_position": "standing",
+   "targets": [
+    "quads",
+    "hamstrings",
+    "spine"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "observed",
+    "evidence": 5,
+    "videos": 3
+   },
+   "description": "Hop the feet to the front of the mat, lift halfway and fold. Bend the knees and reach both arms up into Chair Pose."
+  },
+  {
+   "n": 14,
+   "start_s": 227,
+   "end_s": 241,
+   "phase": "main",
+   "exercise_id": "chair-pose",
+   "name": "Chair Pose",
+   "kind": "yoga_pose",
+   "mode": "hold",
+   "side": "both",
+   "reps": null,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [
+    "quads",
+    "glutes",
+    "core"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "observed",
+    "evidence": 1,
+    "videos": 1
+   },
+   "description": "Stand with the feet together, bend the knees and sit the hips back as if into a chair. Reach the arms up or bring the hands to the heart and hold, or straighten and bend the knees in reps."
+  },
+  {
+   "n": 15,
+   "start_s": 241,
+   "end_s": 269,
+   "phase": "main",
+   "exercise_id": "sun-salutation",
+   "name": "Sun Salutation",
+   "kind": "yoga_pose",
+   "mode": "flow",
+   "side": "both",
+   "reps": null,
+   "position": "standing",
+   "end_position": "downward_dog",
+   "targets": [
+    "full_body",
+    "spine",
+    "hamstrings"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "observed",
+    "evidence": 1,
+    "videos": 1
+   },
+   "description": "Stand and reach the arms up, or sit into Chair Pose, then fold forward, lift halfway, and step or hop back to plank. Lower through Chaturanga, open into Upward-Facing Dog and push back to Downward-Facing Dog."
+  },
+  {
+   "n": 16,
+   "start_s": 269,
+   "end_s": 335,
+   "phase": "main",
+   "exercise_id": "three-legged-dog-to-high-lunge-flow",
+   "name": "Three-Legged Dog to High Lunge Flow",
+   "kind": "strength",
+   "mode": "flow",
+   "side": "side_a",
+   "reps": null,
+   "position": "downward_dog",
+   "end_position": "downward_dog",
+   "targets": [
+    "full_body",
+    "core",
+    "quads"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 118,
+    "videos": 32
+   },
+   "description": "From Three-Legged Dog, shift into plank and draw the knee to the chest, extend back to Three-Legged Dog, then step the foot between the hands and rise into a high lunge. Place the hands down and repeat."
+  },
+  {
+   "n": 17,
+   "start_s": 335,
+   "end_s": 401,
+   "phase": "main",
+   "exercise_id": "three-legged-dog-to-high-lunge-flow",
+   "name": "Three-Legged Dog to High Lunge Flow",
+   "kind": "strength",
+   "mode": "flow",
+   "side": "side_b",
+   "reps": null,
+   "position": "downward_dog",
+   "end_position": "downward_dog",
+   "targets": [
+    "full_body",
+    "core",
+    "quads"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 118,
+    "videos": 32
+   },
+   "description": "From Three-Legged Dog, shift into plank and draw the knee to the chest, extend back to Three-Legged Dog, then step the foot between the hands and rise into a high lunge. Place the hands down and repeat."
+  },
+  {
+   "n": 18,
+   "start_s": 401,
+   "end_s": 442,
+   "phase": "main",
+   "exercise_id": "downward-dog-opposite-ankle-tap",
+   "name": "Downward Dog Opposite Ankle Tap",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "alternating",
+   "reps": null,
+   "position": "downward_dog",
+   "end_position": "downward_dog",
+   "targets": [
+    "core",
+    "obliques",
+    "shoulders"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 118,
+    "videos": 32
+   },
+   "description": "From Downward-Facing Dog or with the hips lifted from plank, reach one hand back under the body to tap the opposite ankle or knee. Return to high plank, lift the hips again and reach with the other hand."
+  },
+  {
+   "n": 19,
+   "start_s": 442,
+   "end_s": 492,
+   "phase": "main",
+   "exercise_id": "fire-hydrant-to-donkey-kick",
+   "name": "Fire Hydrant to Donkey Kick",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "side_a",
+   "reps": null,
+   "position": "all_fours",
+   "end_position": "all_fours",
+   "targets": [
+    "glutes",
+    "outer_thighs",
+    "hips"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "position_change",
+    "evidence": 12,
+    "videos": 11
+   },
+   "description": "Start on the forearms or hands and knees. Lift one bent knee out to the side and lower it, then press that foot up toward the ceiling with the knee still bent."
+  },
+  {
+   "n": 20,
+   "start_s": 492,
+   "end_s": 504,
+   "phase": "main",
+   "exercise_id": "kneeling-leg-circle",
+   "name": "Kneeling Leg Circle",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "side_a",
+   "reps": 10,
+   "position": "all_fours",
+   "end_position": "all_fours",
+   "targets": [
+    "glutes",
+    "hips"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 149,
+    "videos": 26
+   },
+   "description": "Start on hands and knees with one leg extended straight back at hip height. Draw small circles with the leg, then reverse the direction."
+  },
+  {
+   "n": 21,
+   "start_s": 504,
+   "end_s": 529,
+   "phase": "main",
+   "exercise_id": "pilates-push-up",
+   "name": "Pilates Push-Up",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "side_a",
+   "reps": 8,
+   "position": "all_fours",
+   "end_position": "all_fours",
+   "targets": [
+    "arms",
+    "chest",
+    "core"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "observed",
+    "evidence": 1,
+    "videos": 1
+   },
+   "description": "Start on hands and knees with one leg extended straight back. Bend the elbows straight back along the ribs to lower the chest toward the mat, then press back up."
+  },
+  {
+   "n": 22,
+   "start_s": 529,
+   "end_s": 547,
+   "phase": "main",
+   "exercise_id": "kneeling-leg-lift",
+   "name": "Kneeling Leg Lift",
+   "kind": "strength",
+   "mode": "pulse",
+   "side": "side_a",
+   "reps": 20,
+   "position": "all_fours",
+   "end_position": "all_fours",
+   "targets": [
+    "glutes",
+    "hamstrings"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "observed",
+    "evidence": 2,
+    "videos": 1
+   },
+   "description": "Start on hands and knees and extend one leg straight back at hip height. Hold it, pulse it up in small movements, or tap the toes down and kick the straight leg up high, with the foot pointed or flexed."
+  },
+  {
+   "n": 23,
+   "start_s": 547,
+   "end_s": 597,
+   "phase": "main",
+   "exercise_id": "fire-hydrant-to-donkey-kick",
+   "name": "Fire Hydrant to Donkey Kick",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "side_b",
+   "reps": null,
+   "position": "all_fours",
+   "end_position": "all_fours",
+   "targets": [
+    "glutes",
+    "outer_thighs",
+    "hips"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "observed",
+    "evidence": 2,
+    "videos": 1
+   },
+   "description": "Start on the forearms or hands and knees. Lift one bent knee out to the side and lower it, then press that foot up toward the ceiling with the knee still bent."
+  },
+  {
+   "n": 24,
+   "start_s": 597,
+   "end_s": 609,
+   "phase": "main",
+   "exercise_id": "kneeling-leg-circle",
+   "name": "Kneeling Leg Circle",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "side_b",
+   "reps": 10,
+   "position": "all_fours",
+   "end_position": "all_fours",
+   "targets": [
+    "glutes",
+    "hips"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 149,
+    "videos": 26
+   },
+   "description": "Start on hands and knees with one leg extended straight back at hip height. Draw small circles with the leg, then reverse the direction."
+  },
+  {
+   "n": 25,
+   "start_s": 609,
+   "end_s": 634,
+   "phase": "main",
+   "exercise_id": "pilates-push-up",
+   "name": "Pilates Push-Up",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "side_b",
+   "reps": 8,
+   "position": "all_fours",
+   "end_position": "all_fours",
+   "targets": [
+    "arms",
+    "chest",
+    "core"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "observed",
+    "evidence": 1,
+    "videos": 1
+   },
+   "description": "Start on hands and knees with one leg extended straight back. Bend the elbows straight back along the ribs to lower the chest toward the mat, then press back up."
+  },
+  {
+   "n": 26,
+   "start_s": 634,
+   "end_s": 652,
+   "phase": "main",
+   "exercise_id": "kneeling-leg-lift",
+   "name": "Kneeling Leg Lift",
+   "kind": "strength",
+   "mode": "pulse",
+   "side": "side_b",
+   "reps": 20,
+   "position": "all_fours",
+   "end_position": "all_fours",
+   "targets": [
+    "glutes",
+    "hamstrings"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "observed",
+    "evidence": 2,
+    "videos": 1
+   },
+   "description": "Start on hands and knees and extend one leg straight back at hip height. Hold it, pulse it up in small movements, or tap the toes down and kick the straight leg up high, with the foot pointed or flexed."
+  },
+  {
+   "n": 27,
+   "start_s": 652,
+   "end_s": 667,
+   "phase": "main",
+   "exercise_id": "high-plank",
+   "name": "High Plank",
+   "kind": "strength",
+   "mode": "hold",
+   "side": "both",
+   "reps": null,
+   "position": "plank",
+   "end_position": "plank",
+   "targets": [
+    "core",
+    "shoulders",
+    "arms"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "observed",
+    "evidence": 2,
+    "videos": 1
+   },
+   "description": "Hold a straight-arm plank with the hands under the shoulders and the body in a straight line from head to heels."
+  },
+  {
+   "n": 28,
+   "start_s": 667,
+   "end_s": 693,
+   "phase": "main",
+   "exercise_id": "plank-up-down",
+   "name": "Plank Up-Down",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "both",
+   "reps": null,
+   "position": "plank",
+   "end_position": "plank",
+   "targets": [
+    "arms",
+    "shoulders",
+    "core"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "observed",
+    "evidence": 1,
+    "videos": 1
+   },
+   "description": "From high plank, lower one forearm and then the other to the mat. Press back up one hand at a time to high plank, keeping the hips steady."
+  },
+  {
+   "n": 29,
+   "start_s": 693,
+   "end_s": 708,
+   "phase": "main",
+   "exercise_id": "forearm-plank",
+   "name": "Forearm Plank",
+   "kind": "strength",
+   "mode": "hold",
+   "side": "both",
+   "reps": null,
+   "position": "plank",
+   "end_position": "plank",
+   "targets": [
+    "core",
+    "shoulders"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "observed",
+    "evidence": 2,
+    "videos": 2
+   },
+   "description": "Hold a straight-body plank on the forearms and toes, with the elbows under the shoulders."
+  },
+  {
+   "n": 30,
+   "start_s": 708,
+   "end_s": 747,
+   "phase": "main",
+   "exercise_id": "upward-dog-push-up",
+   "name": "Upward Dog Push-Up",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "both",
+   "reps": null,
+   "position": "plank",
+   "end_position": "plank",
+   "targets": [
+    "arms",
+    "chest",
+    "spine"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "observed",
+    "evidence": 1,
+    "videos": 1
+   },
+   "description": "From Upward-Facing Dog, tuck the toes under and lower into a low plank with the elbows bent. Push back up into Upward-Facing Dog."
+  },
+  {
+   "n": 31,
+   "start_s": 747,
+   "end_s": 792,
+   "phase": "main",
+   "exercise_id": "kneeling-side-plank-crunch",
+   "name": "Kneeling Side Plank Crunch",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "side_a",
+   "reps": 11,
+   "position": "side_plank",
+   "end_position": "side_plank",
+   "targets": [
+    "obliques",
+    "core"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "position_change",
+    "evidence": 17,
+    "videos": 10
+   },
+   "description": "In a kneeling side plank with the top leg lifted and the top arm overhead or behind the head, bend the top knee and crunch it toward the top elbow. Extend the arm and leg again."
+  },
+  {
+   "n": 32,
+   "start_s": 792,
+   "end_s": 811,
+   "phase": "main",
+   "exercise_id": "kneeling-side-plank-leg-lift",
+   "name": "Kneeling Side Plank Leg Lift",
+   "kind": "strength",
+   "mode": "pulse",
+   "side": "side_a",
+   "reps": 16,
+   "position": "side_plank",
+   "end_position": "side_plank",
+   "targets": [
+    "outer_thighs",
+    "glutes",
+    "obliques"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "observed",
+    "evidence": 2,
+    "videos": 1
+   },
+   "description": "Come into a side plank on the bottom knee and hand with the top leg straight at hip height. Lift and lower the top leg, pulse it up, or hold it lifted."
+  },
+  {
+   "n": 33,
+   "start_s": 811,
+   "end_s": 857,
+   "phase": "main",
+   "exercise_id": "kneeling-side-leg-arc-tap",
+   "name": "Kneeling Side Leg Arc Tap",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "side_a",
+   "reps": null,
+   "position": "side_plank",
+   "end_position": "side_plank",
+   "targets": [
+    "outer_thighs",
+    "glutes"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "observed",
+    "evidence": 2,
+    "videos": 1
+   },
+   "description": "In a kneeling side plank with the top leg lifted, carry the leg forward in an arc to tap the foot down in front, then lift it over and tap behind."
+  },
+  {
+   "n": 34,
+   "start_s": 857,
+   "end_s": 902,
+   "phase": "main",
+   "exercise_id": "kneeling-side-plank-crunch",
+   "name": "Kneeling Side Plank Crunch",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "side_b",
+   "reps": 11,
+   "position": "side_plank",
+   "end_position": "side_plank",
+   "targets": [
+    "obliques",
+    "core"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 87,
+    "videos": 23
+   },
+   "description": "In a kneeling side plank with the top leg lifted and the top arm overhead or behind the head, bend the top knee and crunch it toward the top elbow. Extend the arm and leg again."
+  },
+  {
+   "n": 35,
+   "start_s": 902,
+   "end_s": 921,
+   "phase": "main",
+   "exercise_id": "kneeling-side-plank-leg-lift",
+   "name": "Kneeling Side Plank Leg Lift",
+   "kind": "strength",
+   "mode": "pulse",
+   "side": "side_b",
+   "reps": 16,
+   "position": "side_plank",
+   "end_position": "side_plank",
+   "targets": [
+    "outer_thighs",
+    "glutes",
+    "obliques"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "observed",
+    "evidence": 2,
+    "videos": 1
+   },
+   "description": "Come into a side plank on the bottom knee and hand with the top leg straight at hip height. Lift and lower the top leg, pulse it up, or hold it lifted."
+  },
+  {
+   "n": 36,
+   "start_s": 921,
+   "end_s": 967,
+   "phase": "main",
+   "exercise_id": "kneeling-side-leg-arc-tap",
+   "name": "Kneeling Side Leg Arc Tap",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "side_b",
+   "reps": null,
+   "position": "side_plank",
+   "end_position": "side_plank",
+   "targets": [
+    "outer_thighs",
+    "glutes"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "observed",
+    "evidence": 2,
+    "videos": 1
+   },
+   "description": "In a kneeling side plank with the top leg lifted, carry the leg forward in an arc to tap the foot down in front, then lift it over and tap behind."
+  },
+  {
+   "n": 37,
+   "start_s": 967,
+   "end_s": 1007,
+   "phase": "main",
+   "exercise_id": "oblique-v-up",
+   "name": "Oblique V-Up",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "side_a",
+   "reps": null,
+   "position": "side_lying",
+   "end_position": "side_lying",
+   "targets": [
+    "obliques",
+    "core"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "position_change",
+    "evidence": 5,
+    "videos": 3
+   },
+   "description": "Sit on one hip, leaning on the bottom elbow, with the legs extended. Reach the top arm up, then lift the legs and crunch to touch the top elbow toward the knees."
+  },
+  {
+   "n": 38,
+   "start_s": 1007,
+   "end_s": 1031,
+   "phase": "main",
+   "exercise_id": "side-lying-leg-lift",
+   "name": "Side-Lying Leg Lift",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "side_a",
+   "reps": 10,
+   "position": "side_lying",
+   "end_position": "side_lying",
+   "targets": [
+    "outer_thighs",
+    "glutes"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 60,
+    "videos": 9
+   },
+   "description": "Lie on the side with the legs straight. Lift the top leg up as high as you can, then lower it with control."
+  },
+  {
+   "n": 39,
+   "start_s": 1031,
+   "end_s": 1071,
+   "phase": "main",
+   "exercise_id": "oblique-v-up",
+   "name": "Oblique V-Up",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "side_b",
+   "reps": null,
+   "position": "side_lying",
+   "end_position": "side_lying",
+   "targets": [
+    "obliques",
+    "core"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 60,
+    "videos": 9
+   },
+   "description": "Sit on one hip, leaning on the bottom elbow, with the legs extended. Reach the top arm up, then lift the legs and crunch to touch the top elbow toward the knees."
+  },
+  {
+   "n": 40,
+   "start_s": 1071,
+   "end_s": 1095,
+   "phase": "main",
+   "exercise_id": "side-lying-leg-lift",
+   "name": "Side-Lying Leg Lift",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "side_b",
+   "reps": 10,
+   "position": "side_lying",
+   "end_position": "side_lying",
+   "targets": [
+    "outer_thighs",
+    "glutes"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 60,
+    "videos": 9
+   },
+   "description": "Lie on the side with the legs straight. Lift the top leg up as high as you can, then lower it with control."
+  },
+  {
+   "n": 41,
+   "start_s": 1095,
+   "end_s": 1108,
+   "phase": "cooldown",
+   "exercise_id": "kneeling-overhead-reach",
+   "name": "Kneeling Overhead Reach",
+   "kind": "breath",
+   "mode": "hold",
+   "side": "both",
+   "reps": null,
+   "position": "kneeling",
+   "end_position": "kneeling",
+   "targets": [
+    "shoulders",
+    "spine"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "position_change",
+    "evidence": 5,
+    "videos": 3
+   },
+   "description": "Kneel or sit tall. Breathe in as you raise the arms overhead, then breathe out and bring the hands together at the heart."
+  },
+  {
+   "n": 42,
+   "start_s": 1108,
+   "end_s": 1115,
+   "phase": "cooldown",
+   "exercise_id": "neck-extension",
+   "name": "Neck Extension",
+   "kind": "stretch",
+   "mode": "hold",
+   "side": "both",
+   "reps": null,
+   "position": "kneeling",
+   "end_position": "kneeling",
+   "targets": [
+    "neck"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 96,
+    "videos": 29
+   },
+   "description": "Sit tall on the heels and gently tip the head back to look up, then bring it back to center."
+  },
+  {
+   "n": 43,
+   "start_s": 1115,
+   "end_s": 1145,
+   "phase": "cooldown",
+   "exercise_id": "breath-of-fire",
+   "name": "Breath of Fire",
+   "kind": "breath",
+   "mode": "reps",
+   "side": "both",
+   "reps": 20,
+   "position": "kneeling",
+   "end_position": "kneeling",
+   "targets": [
+    "core"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 96,
+    "videos": 29
+   },
+   "description": "Sit tall with the hands on the belly. Inhale through the nose, then exhale in short, sharp bursts through the nose by snapping the belly in."
+  },
+  {
+   "n": 44,
+   "start_s": 1145,
+   "end_s": 1165,
+   "phase": "cooldown",
+   "exercise_id": "hero-pose",
+   "name": "Hero Pose",
+   "kind": "rest",
+   "mode": "hold",
+   "side": "both",
+   "reps": null,
+   "position": "kneeling",
+   "end_position": "kneeling",
+   "targets": [
+    "quads",
+    "ankles"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "observed",
+    "evidence": 2,
+    "videos": 1
+   },
+   "description": "Kneel with the knees and feet together and sit back on the heels, with the tops of the feet down or the toes tucked under. Rest the hands on the knees or open the chest with the hands clasped behind the back, sit tall and breathe deeply."
+  },
+  {
+   "n": 45,
+   "start_s": 1165,
+   "end_s": 1183,
+   "phase": "cooldown",
+   "exercise_id": "childs-pose",
+   "name": "Child's Pose",
+   "kind": "rest",
+   "mode": "hold",
+   "side": "both",
+   "reps": null,
+   "position": "kneeling",
+   "end_position": "kneeling",
+   "targets": [
+    "lower_back",
+    "hips",
+    "shoulders"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "observed",
+    "evidence": 4,
+    "videos": 3
+   },
+   "description": "Kneel and sit the hips back toward the heels. Rest the chest on the thighs and the forehead on the mat, with the arms reaching forward or resting by the sides."
+  },
+  {
+   "n": 46,
+   "start_s": 1183,
+   "end_s": 1195,
+   "phase": "cooldown",
+   "exercise_id": "seated-overhead-reach",
+   "name": "Seated Overhead Reach",
+   "kind": "breath",
+   "mode": "reps",
+   "side": "both",
+   "reps": 2,
+   "position": "seated",
+   "end_position": "seated",
+   "targets": [
+    "shoulders",
+    "spine"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "observed",
+    "evidence": 16,
+    "videos": 16
+   },
+   "description": "Sit tall with the legs crossed. Breathe in and sweep both arms up overhead, then breathe out and bring the hands down to the heart."
+  },
+  {
+   "n": 47,
+   "start_s": 1195,
+   "end_s": 1210,
+   "phase": "cooldown",
+   "exercise_id": "easy-pose",
+   "name": "Easy Pose",
+   "kind": "breath",
+   "mode": "hold",
+   "side": "both",
+   "reps": null,
+   "position": "seated",
+   "end_position": "seated",
+   "targets": [
+    "spine",
+    "hips"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 137,
+    "videos": 40
+   },
+   "description": "Sit tall with the legs crossed and the hands resting on the knees or together at the heart. Stay still and take slow, deep breaths in and out."
+  }
+ ]
+}

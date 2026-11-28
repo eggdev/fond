@@ -1,0 +1,25 @@
+{
+ "provider": "loom",
+ "id": "ecb42de58d0041e2aae594895ce6f92e",
+ "share_url": "https://www.loom.com/share/ecb42de58d0041e2aae594895ce6f92e",
+ "oembed_url": "https://www.loom.com/v1/oembed?url=https%3A%2F%2Fwww.loom.com%2Fshare%2Fecb42de58d0041e2aae594895ce6f92e",
+ "fetched_at": "2026-11-16T15:20:23Z",
+ "status": "ok",
+ "http_status": 200,
+ "error": null,
+ "blocks_linking": 4,
+ "oembed": {
+  "type": "video",
+  "version": "1.0",
+  "html": "<iframe src=\"https://www.loom.com/embed/ecb42de58d0041e2aae594895ce6f92e\" frameborder=\"0\" width=\"3840\" height=\"2880\" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>",
+  "height": 2880,
+  "width": 3840,
+  "provider_name": "Loom",
+  "provider_url": "https://www.loom.com",
+  "thumbnail_height": 2880,
+  "thumbnail_width": 3840,
+  "thumbnail_url": "https://cdn.loom.com/sessions/thumbnails/ecb42de58d0041e2aae594895ce6f92e-4864e940f7f7f2aa.gif",
+  "duration": 15.933333,
+  "title": "Knee Over Toe Rocks_"
+ }
+}

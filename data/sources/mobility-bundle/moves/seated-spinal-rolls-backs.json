@@ -1,0 +1,19 @@
+{
+  "id": "seated-spinal-rolls-backs",
+  "name": "Spinal Roll Backs",
+  "kind": "mobility",
+  "position": "supine",
+  "end_position": "supine",
+  "targets": ["spine", "lower_back", "upper_back", "hamstrings"],
+  "unilateral": false,
+  "description": "Lie on your back with the knees bent, feet on the mat and arms flat beside you. Pull the knees in and roll the hips up and over until the legs straighten above your head and the toes reach the floor behind it. Roll back down slowly until the feet return to the mat.",
+  "cues": ["Press the arms into the mat to control the roll.", "Let the head and neck stay soft.", "Reach the feet as far past the head as you can."],
+  "mode": "reps",
+  "rep_s": 4.6,
+  "equipment": [],
+  "videos": ["00303073aba74ae097aedb9d2b71c56d"],
+  "animation": {"status": "approximate", "motion": "own", "limits": "The torso is one straight segment, so the figure cannot round the spine one section at a time as it rolls; it pivots on the shoulders instead."},
+  "same_as": {"library_id": "plow-pose", "mobility_id": null},
+  "confidence": "medium",
+  "notes": "Filmed from a side angle. Despite the name, the move starts lying down, not seated. About 4.6 s per roll with a short pause in the plough. The library plow-pose is the held end position and has no motion file."
+}

@@ -1,0 +1,37 @@
+{
+  "id": "toe-touch-walkouts",
+  "name": "Toe Touch Walkouts",
+  "kind": "mobility",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+    "hamstrings",
+    "shoulders",
+    "core",
+    "calves"
+  ],
+  "unilateral": false,
+  "description": "Start folded forward with nearly straight legs and the hands on the mat in front of the feet. Walk the hands forward step by step until you reach a high plank, then walk them back toward the feet into the fold again.",
+  "cues": [
+    "Hold the knees nearly straight throughout.",
+    "Take small, even hand steps.",
+    "Keep the hips level in the plank."
+  ],
+  "mode": "flow",
+  "rep_s": 6.1,
+  "equipment": [],
+  "videos": [
+    "caaa43f32a264aa4a01a01c2d9cbc848"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "own",
+    "limits": ""
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "Filmed from the side. About 6 s for one walk out and back; the coach stays folded at the feet and does not stand up between reps. The feet stay planted throughout. Done for one minute."
+}

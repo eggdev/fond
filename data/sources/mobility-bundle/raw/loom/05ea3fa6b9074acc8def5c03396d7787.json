@@ -1,0 +1,25 @@
+{
+ "provider": "loom",
+ "id": "05ea3fa6b9074acc8def5c03396d7787",
+ "share_url": "https://www.loom.com/share/05ea3fa6b9074acc8def5c03396d7787",
+ "oembed_url": "https://www.loom.com/v1/oembed?url=https%3A%2F%2Fwww.loom.com%2Fshare%2F05ea3fa6b9074acc8def5c03396d7787",
+ "fetched_at": "2026-11-16T15:17:21Z",
+ "status": "ok",
+ "http_status": 200,
+ "error": null,
+ "blocks_linking": 1,
+ "oembed": {
+  "type": "video",
+  "version": "1.0",
+  "html": "<iframe src=\"https://www.loom.com/embed/05ea3fa6b9074acc8def5c03396d7787\" frameborder=\"0\" width=\"3840\" height=\"2880\" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>",
+  "height": 2880,
+  "width": 3840,
+  "provider_name": "Loom",
+  "provider_url": "https://www.loom.com",
+  "thumbnail_height": 2880,
+  "thumbnail_width": 3840,
+  "thumbnail_url": "https://cdn.loom.com/sessions/thumbnails/05ea3fa6b9074acc8def5c03396d7787-00001.gif",
+  "duration": 21.82,
+  "title": "Hamstring Walks"
+ }
+}

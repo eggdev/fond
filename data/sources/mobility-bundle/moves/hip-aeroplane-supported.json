@@ -1,0 +1,23 @@
+{
+  "id": "hip-aeroplane-supported",
+  "name": "Supported Hip Aeroplane",
+  "kind": "balance",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": ["glutes", "hips", "hamstrings", "outer_thighs"],
+  "unilateral": true,
+  "description": "Stand on one leg and fold forward until the hands rest on the floor, with the other leg reaching straight back. Roll the hips open so the back leg swings up and out to the side toward the sky, then roll them closed until the hips face the floor again.",
+  "cues": ["Let the hands take only a little weight.", "Turn from the standing hip, not from the back.", "Keep the lifted leg long."],
+  "mode": "reps",
+  "rep_s": 4,
+  "equipment": [],
+  "videos": ["fcc01f314f404711b143d957f93600bd"],
+  "animation": {
+    "status": "approximate",
+    "motion": "own",
+    "limits": "Only the pelvis and leg roll open; in the video the chest also turns, and the standing knee bends slightly."
+  },
+  "same_as": {"library_id": null, "mobility_id": null},
+  "confidence": "medium",
+  "notes": "Filmed from behind and the side. The coach supports himself with the hands on the floor; he says a chair or wall also works (not drawn). About 4 s per open and close; 3 x 10 per side. The tempo is an estimate, because the clip mixes reps with talking."
+}

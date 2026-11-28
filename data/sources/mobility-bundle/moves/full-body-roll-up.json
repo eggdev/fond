@@ -1,0 +1,37 @@
+{
+  "id": "full-body-roll-up",
+  "name": "Full Body Roll-Up",
+  "kind": "mobility",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+    "spine",
+    "hamstrings",
+    "lower_back",
+    "upper_back"
+  ],
+  "unilateral": false,
+  "description": "Stand tall with the arms folded across the chest. Drop the chin and curl down slowly, one part of the back after another, until the head hangs near the shins with the legs almost straight. Uncurl the same way, stacking the spine back up with the head arriving last.",
+  "cues": [
+    "Move with slow, steady breaths.",
+    "Let the head lead on the way down and follow on the way up.",
+    "Keep the knees soft but mostly straight."
+  ],
+  "mode": "reps",
+  "rep_s": 8.0,
+  "equipment": [],
+  "videos": [
+    "18b545ccbbd4406fb833a2aabef5f980"
+  ],
+  "animation": {
+    "status": "approximate",
+    "motion": "own",
+    "limits": "The spine is one straight segment, so the curl down and up is drawn as a hinge at the hips with the head dropping first."
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "Filmed from the side, about 8 s per roll down and up. The coach's text mentions reaching overhead at the top, but in the clip the arms stay folded on the chest the whole time, so the motion keeps them folded. Same path as jefferson-curl-bodyweight with different arms."
+}

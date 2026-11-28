@@ -1,0 +1,25 @@
+{
+ "note": "Test fixture: a one-sided file whose left knee bends backward; side_b mirrors it (a fault).",
+ "sides": "one",
+ "loop": "pingpong",
+ "cycle_s": 2,
+ "camera": "side",
+ "exercise_id": "one-sided-knee",
+ "keyframes": [
+  {
+   "t": 0,
+   "base": "standing"
+  },
+  {
+   "t": 1,
+   "base": "standing",
+   "joints": {
+    "knee_l": [
+     -0.063,
+     0.489,
+     -0.095
+    ]
+   }
+  }
+ ]
+}

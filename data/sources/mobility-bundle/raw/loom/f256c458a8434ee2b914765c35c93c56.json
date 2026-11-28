@@ -1,0 +1,25 @@
+{
+ "provider": "loom",
+ "id": "f256c458a8434ee2b914765c35c93c56",
+ "share_url": "https://www.loom.com/share/f256c458a8434ee2b914765c35c93c56",
+ "oembed_url": "https://www.loom.com/v1/oembed?url=https%3A%2F%2Fwww.loom.com%2Fshare%2Ff256c458a8434ee2b914765c35c93c56",
+ "fetched_at": "2026-11-16T15:20:27Z",
+ "status": "ok",
+ "http_status": 200,
+ "error": null,
+ "blocks_linking": 1,
+ "oembed": {
+  "type": "video",
+  "version": "1.0",
+  "html": "<iframe src=\"https://www.loom.com/embed/f256c458a8434ee2b914765c35c93c56\" frameborder=\"0\" width=\"3840\" height=\"2880\" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>",
+  "height": 2880,
+  "width": 3840,
+  "provider_name": "Loom",
+  "provider_url": "https://www.loom.com",
+  "thumbnail_height": 2880,
+  "thumbnail_width": 3840,
+  "thumbnail_url": "https://cdn.loom.com/sessions/thumbnails/f256c458a8434ee2b914765c35c93c56-00001.gif",
+  "duration": 12.896667,
+  "title": "Hip Flexor Lunges (L)"
+ }
+}

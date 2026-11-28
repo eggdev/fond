@@ -1,0 +1,826 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "motion.schema.json",
+  "title": "Motion",
+  "description": "How the animated figure does one move: data/motions/<exercise_id>.json. Units are metres and seconds. World axes: y is up, the floor is y = 0, the mat runs along x, and a standing figure at the origin faces +x, so its right side is +z and its left side is -z. A one-sided move is written for the figure's LEFT side (the step sides side_a and left); the player shows the mirror image for side_b and right. 'Left side' means: the left leg (or the left arm, when no leg works) is the one that steps forward, lifts or leads; in a side position (side plank, side lying) the figure rests on its left side. The pose math is in player/motion.js.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "exercise_id",
+    "sides",
+    "loop",
+    "cycle_s",
+    "note"
+  ],
+  "properties": {
+    "exercise_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "description": "Id of the move in data/exercises.json. Must equal the file name without .json."
+    },
+    "note": {
+      "type": "string",
+      "minLength": 10,
+      "description": "One or two sentences for the next author: what the motion shows, and any choice that is not obvious (for example which variation of the move it shows)."
+    },
+    "generator": {
+      "enum": [
+        "ride"
+      ],
+      "description": "Instead of keyframes, the pose is computed by code. ride: a rider pedalling a stationary bike (player/ride.js), for the bike exercises bike-erg and bike. The crank angle, the position (seated or standing) and the posture come from the workout step's ride object; a step without one rides seated at 80 rpm, moderate effort. A file with a generator has no keyframes, hold_key, pulse, side_switch_via or props; its sides is none, its loop cycle, and its cycle_s the time of one crank turn at 80 rpm (0.75). Only the engine's maintainer writes such a file."
+    },
+    "sides": {
+      "enum": [
+        "none",
+        "one",
+        "both"
+      ],
+      "description": "Which sides of the body the keyframes show. none: the move has no side; both sides do the same (a squat, a plank). one: the keyframes show the move on the figure's LEFT side only; the player shows the mirror image for the right side, and plays left, right, left ... for an alternating step. both: one cycle contains the left side and then the right side (keyframes with t below 0.5 are the left side, from 0.5 on the right side), as in a bicycle crunch; the loop must be cycle. For a step on one side the player then plays the left half (mirrored for the right side), so the pose at t = 0.5 should equal the pose at t = 0 (a neutral pose such as a plank) for the halves to loop cleanly. Choose both only when the move is mostly done alternating."
+    },
+    "loop": {
+      "enum": [
+        "cycle",
+        "pingpong",
+        "hold",
+        "once"
+      ],
+      "description": "How the keyframes play. cycle: from the first keyframe through the others and back to the first, repeated (reps, pulses, alternating moves). pingpong: forward through the keyframes to the last, then backward to the first, repeated; cycle_s covers the way there and back. hold: the first keyframe stays still with a slight breathing movement; other keyframes are not allowed. once: forward through the keyframes one time, then the last pose holds with breathing (a move that travels from one position to another)."
+    },
+    "cycle_s": {
+      "type": "number",
+      "minimum": 0.3,
+      "maximum": 30,
+      "description": "Seconds for one full cycle at natural tempo: one rep (both sides when sides is both), one there-and-back for pingpong, the whole sequence for once. For hold it is the length of one breath cycle shown in previews and is otherwise not used. A controlled rep takes 2 to 4 seconds; a fast pump (the Hundred) about 0.5 seconds; a flow played once 5 to 20 seconds."
+    },
+    "camera": {
+      "enum": [
+        "side",
+        "front",
+        "three_quarter"
+      ],
+      "description": "The direction the player prefers to show the move from. side: from the figure's right side (when the figure faces +x); front: from in front of a standing figure; three_quarter: in between. Default side."
+    },
+    "hold_key": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Index of the keyframe the figure stays at when a workout step uses this move in mode hold (and, unless pulse.at_key says otherwise, where it pulses in mode pulse). Default: the first keyframe for loop hold, the last for once, and otherwise the keyframe farthest from the first (the end of the range of motion)."
+    },
+    "pulse": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "How a step in mode pulse looks: a small fast movement from one keyframe part of the way toward another keyframe, and back.",
+      "properties": {
+        "at_key": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Index of the keyframe the pulse starts from, normally the end of the range of motion. Default: hold_key. Use it when the move is held in one place and pulsed in another (a high lunge is held high and pulsed low)."
+        },
+        "toward_key": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Index of the keyframe the pulse moves toward. Default: keyframe 0 (keyframe 1 when at_key is 0)."
+        },
+        "amplitude": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1,
+          "description": "Share of the distance to toward_key that one pulse covers. Default 0.3."
+        },
+        "cycle_s": {
+          "type": "number",
+          "minimum": 0.3,
+          "maximum": 1.5,
+          "description": "Seconds for one pulse. Default 0.8."
+        }
+      }
+    },
+    "side_switch_via": {
+      "$ref": "#/$defs/base_pose_name",
+      "description": "For a one-sided move only: a base pose the figure passes through when it changes from side_a to side_b, because the direct blend would turn the body over and collapse (for example high_plank between the two sides of a side plank)."
+    },
+    "keyframes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/keyframe"
+      },
+      "description": "The key poses in time order. The first keyframe has t = 0. For pingpong and once the last keyframe has t = 1."
+    },
+    "props": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 8,
+      "items": {
+        "$ref": "#/$defs/prop"
+      },
+      "description": "Optional. The equipment of the move: objects held in the hands, objects standing in the world, and bands. A file without props works exactly as a floor exercise without equipment. Held props (barbell, pvc, dumbbell, kettlebell, ball, plate) follow the hands and change nothing in the pose. Static props (box, bench, step, bar, rings, parallel_bars, wall) stand still in the world; a keyframe contact 'joint@id' says that the joint rests on, hangs from or touches the prop with that id. On a side_b step the player shows the mirror image of the props too (z negated, left and right hands swapped). See prompts/author_motion.md, section 'Equipment'."
+    }
+  },
+  "$defs": {
+    "joint": {
+      "enum": [
+        "pelvis",
+        "chest",
+        "head",
+        "shoulder_l",
+        "elbow_l",
+        "hand_l",
+        "hip_l",
+        "knee_l",
+        "ankle_l",
+        "toe_l",
+        "shoulder_r",
+        "elbow_r",
+        "hand_r",
+        "hip_r",
+        "knee_r",
+        "ankle_r",
+        "toe_r"
+      ],
+      "description": "A joint of the figure. _l is the figure's left side, _r its right side. head is the centre of the head; hand is the wrist and palm; toe is the tip of the foot."
+    },
+    "base_pose_name": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(_[a-z0-9]+)*$",
+      "description": "Name of a pose in data/motions/base_poses.json."
+    },
+    "point": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -3,
+        "maximum": 3
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "A position or an offset [x, y, z] in metres."
+    },
+    "keyframe": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "t",
+        "base"
+      ],
+      "description": "One key pose: a base pose plus changes to some joints. The engine then rescales every bone to its fixed length (walking out from the pelvis) and moves the figure up or down so its lowest point rests on the floor, so authored positions only need to be close.",
+      "properties": {
+        "t": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Position in the cycle, from 0 (start) to 1 (end of the cycle). For pingpong it is the position on the way there."
+        },
+        "base": {
+          "$ref": "#/$defs/base_pose_name",
+          "description": "The base pose this keyframe starts from."
+        },
+        "joints": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/joint"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/point"
+          },
+          "description": "New absolute positions for some joints, in the same coordinates as the base pose. A joint may appear in joints or in shift, not both."
+        },
+        "shift": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/joint"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/point"
+          },
+          "description": "Offsets added to the base pose position of some joints, for example {\"pelvis\": [0, 0.2, 0]} to lift the hips 20 cm. Children do not follow automatically: move them too."
+        },
+        "contacts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/contact"
+          },
+          "uniqueItems": true,
+          "description": "The joints that touch something in this keyframe. A joint name alone means the floor; 'joint@id' means the static prop with that id (a box, bench or step top, parallel bars, a bar or rings the hand holds, or a wall the joint touches). The validator warns when a floor contact ends up above the floor; in a file with props, every contact that is missed is an error. Default: the base pose's contacts without the joints this keyframe moves."
+        },
+        "ease": {
+          "enum": [
+            "linear",
+            "ease_in",
+            "ease_out",
+            "ease_in_out"
+          ],
+          "description": "Speed curve of the movement from the previous keyframe into this one. ease_in_out (the default) starts and ends slowly, like a controlled rep; linear keeps a steady speed, for a keyframe that a flow passes through without stopping."
+        },
+        "airborne": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1,
+          "description": "For jumps only: the lowest point of the body is this many metres above the floor in this keyframe. Without it the figure always rests on the floor."
+        }
+      }
+    },
+    "base_pose_file": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "poses"
+      ],
+      "description": "data/motions/base_poses.json: the named poses that every keyframe builds on.",
+      "properties": {
+        "poses": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/base_pose_name"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/base_pose"
+          },
+          "description": "Base poses by name."
+        }
+      }
+    },
+    "base_pose": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "description",
+        "contacts",
+        "joints"
+      ],
+      "description": "One base pose. Its joints are bone-correct and rest on the floor.",
+      "properties": {
+        "description": {
+          "type": "string",
+          "minLength": 10,
+          "description": "What the pose is, in one plain sentence, and where the head points when it is not obvious."
+        },
+        "contacts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/joint"
+          },
+          "uniqueItems": true,
+          "description": "The joints that touch the floor."
+        },
+        "joints": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/joint"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/point"
+          },
+          "minProperties": 17,
+          "description": "The position of every joint."
+        }
+      }
+    },
+    "contact": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/joint"
+        },
+        {
+          "type": "string",
+          "pattern": "^(pelvis|chest|head|shoulder_l|elbow_l|hand_l|hip_l|knee_l|ankle_l|toe_l|shoulder_r|elbow_r|hand_r|hip_r|knee_r|ankle_r|toe_r)@[a-z][a-z0-9_]*$"
+        }
+      ],
+      "description": "A joint that touches the floor ('ankle_l'), or a joint and the id of the prop it touches ('ankle_l@box', 'hand_r@bar')."
+    },
+    "prop": {
+      "description": "One piece of equipment. 'type' says what it is; each type has its own fields.",
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "type"
+          ],
+          "description": "A barbell through both hands: a bar of `length` along the line from the left hand to the right hand, centred between the hands, with plates near its ends. Also for a bar on the back or the front of the shoulders: put the hands where they hold the bar.",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]*$",
+              "description": "Name of the prop in this file, used in contacts as joint@id. Unique in the file."
+            },
+            "type": {
+              "const": "barbell"
+            },
+            "length": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 3,
+              "description": "Bar length in metres. Default 2.2."
+            },
+            "plates": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 0.3,
+              "description": "Radius of the plates in metres; 0 for an empty bar. Default 0.225 (a full-size plate: the bar centre is 0.225 m above the floor when it rests there)."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "type"
+          ],
+          "description": "A plain pipe or stick through both hands, as a barbell with no plates. Default length 1.5 m.",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]*$",
+              "description": "Name of the prop in this file, used in contacts as joint@id. Unique in the file."
+            },
+            "type": {
+              "const": "pvc"
+            },
+            "length": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 3,
+              "description": "Length in metres. Default 1.5."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "type",
+            "hand"
+          ],
+          "description": "A dumbbell in one hand, its handle centred on the hand.",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]*$",
+              "description": "Name of the prop in this file, used in contacts as joint@id. Unique in the file."
+            },
+            "type": {
+              "const": "dumbbell"
+            },
+            "hand": {
+              "enum": [
+                "left",
+                "right"
+              ],
+              "description": "The hand that holds it (the figure's left or right)."
+            },
+            "grip": {
+              "enum": [
+                "neutral",
+                "across"
+              ],
+              "description": "neutral (default): the handle points along the body's forward direction (palms facing in); across: along the line of the shoulders (palms forward or back)."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "type",
+            "hand"
+          ],
+          "description": "A kettlebell hanging from one hand or from both hands: the handle is at the hand (or between the hands for both) and the bell continues the line of the forearm.",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]*$",
+              "description": "Name of the prop in this file, used in contacts as joint@id. Unique in the file."
+            },
+            "type": {
+              "const": "kettlebell"
+            },
+            "hand": {
+              "enum": [
+                "left",
+                "right",
+                "both"
+              ],
+              "description": "The hand that holds it, or both hands together on the handle."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "type"
+          ],
+          "description": "A ball held in both hands, centred between them. Put the hands on the sides of the ball: about two radii apart.",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]*$",
+              "description": "Name of the prop in this file, used in contacts as joint@id. Unique in the file."
+            },
+            "type": {
+              "const": "ball"
+            },
+            "radius": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 0.4,
+              "description": "Radius in metres. Default 0.17 (a wall ball)."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "type"
+          ],
+          "description": "A weight plate held in both hands, centred between them, its face toward the front of the body.",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]*$",
+              "description": "Name of the prop in this file, used in contacts as joint@id. Unique in the file."
+            },
+            "type": {
+              "const": "plate"
+            },
+            "radius": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 0.3,
+              "description": "Radius in metres. Default 0.225."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "type",
+            "from",
+            "to"
+          ],
+          "description": "A resistance band: a straight line between two anchors. An anchor is a joint (it follows the joint) or a fixed point in the world.",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]*$",
+              "description": "Name of the prop in this file, used in contacts as joint@id. Unique in the file."
+            },
+            "type": {
+              "const": "band"
+            },
+            "from": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/joint"
+                },
+                {
+                  "$ref": "#/$defs/point"
+                }
+              ],
+              "description": "A joint the end follows, or a fixed point [x, y, z]."
+            },
+            "to": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/joint"
+                },
+                {
+                  "$ref": "#/$defs/point"
+                }
+              ],
+              "description": "A joint the end follows, or a fixed point [x, y, z]."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "type",
+            "at"
+          ],
+          "description": "A box standing on the floor (a plyo box). Its top carries the joints over it: feet stand, hips sit, hands push on it.",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]*$",
+              "description": "Name of the prop in this file, used in contacts as joint@id. Unique in the file."
+            },
+            "type": {
+              "const": "box"
+            },
+            "at": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "minimum": -3,
+                "maximum": 3
+              },
+              "minItems": 2,
+              "maxItems": 2,
+              "description": "[x, z]: the centre of the block's footprint on the floor, in metres."
+            },
+            "size": {
+              "$ref": "#/$defs/block_size",
+              "description": "[length along x, height, width along z] in metres. Default [0.6, 0.5, 0.75]."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "type",
+            "at"
+          ],
+          "description": "A flat bench standing on the floor, drawn as a top on two legs. Its top carries the joints over it (lying, sitting, a hand or knee on it).",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]*$",
+              "description": "Name of the prop in this file, used in contacts as joint@id. Unique in the file."
+            },
+            "type": {
+              "const": "bench"
+            },
+            "at": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "minimum": -3,
+                "maximum": 3
+              },
+              "minItems": 2,
+              "maxItems": 2,
+              "description": "[x, z]: the centre of the block's footprint on the floor, in metres."
+            },
+            "size": {
+              "$ref": "#/$defs/block_size",
+              "description": "[length along x, height, width along z] in metres. Default [1.2, 0.43, 0.3]."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "type",
+            "at"
+          ],
+          "description": "A low step or platform on the floor. Its top carries the joints over it.",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]*$",
+              "description": "Name of the prop in this file, used in contacts as joint@id. Unique in the file."
+            },
+            "type": {
+              "const": "step"
+            },
+            "at": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "minimum": -3,
+                "maximum": 3
+              },
+              "minItems": 2,
+              "maxItems": 2,
+              "description": "[x, z]: the centre of the block's footprint on the floor, in metres."
+            },
+            "size": {
+              "$ref": "#/$defs/block_size",
+              "description": "[length along x, height, width along z] in metres. Default [0.8, 0.15, 0.35]."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "type",
+            "at"
+          ],
+          "description": "A fixed horizontal bar across the figure (along z), for pull ups and hangs: the hands hold it. Drawn on two posts.",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]*$",
+              "description": "Name of the prop in this file, used in contacts as joint@id. Unique in the file."
+            },
+            "type": {
+              "const": "bar"
+            },
+            "at": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "minimum": -3,
+                "maximum": 3
+              },
+              "minItems": 3,
+              "maxItems": 3,
+              "description": "[x, y, z]: the centre of the bar; y is its height in metres (a pull up bar is about 2.4)."
+            },
+            "length": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 3,
+              "description": "Length in metres. Default 1.2."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "type",
+            "at"
+          ],
+          "description": "Two gymnastic rings hanging side by side (along z). The hands hold the lowest point of each ring.",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]*$",
+              "description": "Name of the prop in this file, used in contacts as joint@id. Unique in the file."
+            },
+            "type": {
+              "const": "rings"
+            },
+            "at": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "minimum": -3,
+                "maximum": 3
+              },
+              "minItems": 3,
+              "maxItems": 3,
+              "description": "[x, y, z]: the point midway between the two grips; y is the height of the grips."
+            },
+            "spread": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 1.5,
+              "description": "Distance between the two grips along z, in metres. Default 0.5."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "type",
+            "at"
+          ],
+          "description": "Two parallel bars along x (parallettes when low, dip bars when high). Their tops carry the hands on them.",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]*$",
+              "description": "Name of the prop in this file, used in contacts as joint@id. Unique in the file."
+            },
+            "type": {
+              "const": "parallel_bars"
+            },
+            "at": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "minimum": -3,
+                "maximum": 3
+              },
+              "minItems": 3,
+              "maxItems": 3,
+              "description": "[x, y, z]: the point midway between the bars; y is the height of the bars (parallettes about 0.15, dip bars about 1.2)."
+            },
+            "spread": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 1.5,
+              "description": "Distance between the bars along z, in metres. Default 0.5."
+            },
+            "length": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 2,
+              "description": "Length of each bar along x, in metres. Default 0.5."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "type",
+            "x",
+            "faces"
+          ],
+          "description": "A wall: the vertical plane x = `x`, facing the figure. Joints can touch it (contacts joint@id) but it carries no weight; the validator fails a joint behind it.",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]*$",
+              "description": "Name of the prop in this file, used in contacts as joint@id. Unique in the file."
+            },
+            "type": {
+              "const": "wall"
+            },
+            "x": {
+              "type": "number",
+              "minimum": -3,
+              "maximum": 3,
+              "description": "Position of the wall's surface along x, in metres."
+            },
+            "faces": {
+              "enum": [
+                "+x",
+                "-x"
+              ],
+              "description": "The direction the wall's surface faces, toward the figure: +x when the wall is behind (at lower x than) the figure, -x when it is ahead."
+            }
+          }
+        }
+      ]
+    },
+    "block_size": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "exclusiveMinimum": 0,
+        "maximum": 3
+      },
+      "minItems": 3,
+      "maxItems": 3
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "required": [
+          "generator"
+        ]
+      },
+      "then": {
+        "properties": {
+          "sides": {
+            "const": "none"
+          },
+          "loop": {
+            "const": "cycle"
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "keyframes"
+              ]
+            },
+            {
+              "required": [
+                "hold_key"
+              ]
+            },
+            {
+              "required": [
+                "pulse"
+              ]
+            },
+            {
+              "required": [
+                "side_switch_via"
+              ]
+            },
+            {
+              "required": [
+                "props"
+              ]
+            }
+          ]
+        }
+      },
+      "else": {
+        "required": [
+          "keyframes"
+        ]
+      }
+    }
+  ]
+}

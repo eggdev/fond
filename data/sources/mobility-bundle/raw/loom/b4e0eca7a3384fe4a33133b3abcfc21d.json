@@ -1,0 +1,25 @@
+{
+ "provider": "loom",
+ "id": "b4e0eca7a3384fe4a33133b3abcfc21d",
+ "share_url": "https://www.loom.com/share/b4e0eca7a3384fe4a33133b3abcfc21d",
+ "oembed_url": "https://www.loom.com/v1/oembed?url=https%3A%2F%2Fwww.loom.com%2Fshare%2Fb4e0eca7a3384fe4a33133b3abcfc21d",
+ "fetched_at": "2026-11-16T15:19:43Z",
+ "status": "ok",
+ "http_status": 200,
+ "error": null,
+ "blocks_linking": 4,
+ "oembed": {
+  "type": "video",
+  "version": "1.0",
+  "html": "<iframe src=\"https://www.loom.com/embed/b4e0eca7a3384fe4a33133b3abcfc21d\" frameborder=\"0\" width=\"3840\" height=\"2880\" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>",
+  "height": 2880,
+  "width": 3840,
+  "provider_name": "Loom",
+  "provider_url": "https://www.loom.com",
+  "thumbnail_height": 2880,
+  "thumbnail_width": 3840,
+  "thumbnail_url": "https://cdn.loom.com/sessions/thumbnails/b4e0eca7a3384fe4a33133b3abcfc21d-6f4e75dd3f0f1302.gif",
+  "duration": 18.5,
+  "title": "Standing Figure 8s_"
+ }
+}

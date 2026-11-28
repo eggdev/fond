@@ -1,0 +1,37 @@
+{
+  "id": "banded-terminal-knee-extensions",
+  "name": "Banded Terminal Knee Extension",
+  "kind": "strength",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+    "knees",
+    "quads"
+  ],
+  "unilateral": true,
+  "description": "Stand with a band looped behind one knee and anchored in front, holding a rack for balance. Let the knee bend forward a little with the heel down, then push it back until the leg is fully straight and squeeze the thigh for a moment before the next rep.",
+  "cues": [
+    "Keep the heel of the working foot down.",
+    "Lock the knee out fully and squeeze the thigh.",
+    "Shorten the bend if the knee hurts."
+  ],
+  "mode": "reps",
+  "rep_s": 4,
+  "equipment": [
+    "band"
+  ],
+  "videos": [
+    "bce18a5893e84793aeb120f9c9daf7fa"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "own",
+    "limits": ""
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "Filmed from the side and the front. About 4 s per rep including a short hold at lockout, 15 reps per side. The band and the rack are not drawn. The coach works the right leg in the clip; the motion shows the left and the player mirrors it."
+}

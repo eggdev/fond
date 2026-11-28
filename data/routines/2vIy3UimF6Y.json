@@ -1,0 +1,492 @@
+{
+  "video_id": "2vIy3UimF6Y",
+  "title": "10 Min Fat Burning Workout ♥ One Week Cardio Challenge For Results",
+  "url": "https://www.youtube.com/watch?v=2vIy3UimF6Y",
+  "duration_s": 730,
+  "workout_start_s": 88,
+  "workout_end_s": 706,
+  "style": "cardio",
+  "focus": [
+    "full_body",
+    "quads",
+    "core",
+    "glutes"
+  ],
+  "equipment": [],
+  "notes": "After the squat jacks, one block runs on each side: split squats with a pulse, 45 seconds of mountain climbers, a three-legged dog to high lunge flow and plank knee taps. The split squats name no side (side_a and side_b). The three-legged dog flow and knee taps start with the left leg, which the instructor names. Short gaps in the captions during the timed cardio intervals (about 3:26 to 3:39, 5:29 to 5:44 and 9:06 to 9:23) are assumed to be the same move continuing.",
+  "segments": [
+    {
+      "n": 1,
+      "start_s": 88,
+      "end_s": 109,
+      "phase": "warmup",
+      "name": "Standing Side Bend",
+      "exercise_id": "standing-side-bend",
+      "kind": "stretch",
+      "mode": "hold",
+      "position": "standing",
+      "side": "side_a",
+      "reps": null,
+      "variation": "wide stance, fingers interlaced overhead",
+      "targets": [
+        "obliques",
+        "shoulders",
+        "spine"
+      ],
+      "description": "Stand with the feet wide and reach the arms up with the fingers interlaced and the elbows straight. Lean the upper body over to one side.",
+      "cues": [
+        "Keep the shoulders and hips facing forward"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 2,
+      "start_s": 109,
+      "end_s": 122,
+      "phase": "warmup",
+      "name": "Standing Side Bend",
+      "exercise_id": "standing-side-bend",
+      "kind": "stretch",
+      "mode": "hold",
+      "position": "standing",
+      "side": "side_b",
+      "reps": null,
+      "variation": "wide stance, fingers interlaced overhead",
+      "targets": [
+        "obliques",
+        "shoulders",
+        "spine"
+      ],
+      "description": "With the arms still overhead and the fingers interlaced, lean the upper body over to the other side.",
+      "cues": [
+        "Lengthen through the side body"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 3,
+      "start_s": 124,
+      "end_s": 151,
+      "phase": "warmup",
+      "name": "Wide-Legged Forward Fold",
+      "exercise_id": "wide-legged-forward-fold",
+      "kind": "stretch",
+      "mode": "reps",
+      "position": "standing",
+      "side": "both",
+      "reps": 3,
+      "variation": "lengthening up and folding down with the breath",
+      "targets": [
+        "hamstrings",
+        "inner_thighs",
+        "lower_back"
+      ],
+      "description": "With the feet wide, fold forward and place the hands on the mat. Inhale and straighten the arms to lengthen the back, then exhale and bring the forehead toward the floor.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 4,
+      "start_s": 151,
+      "end_s": 162,
+      "phase": "warmup",
+      "name": "Wide-Legged Forward Fold",
+      "exercise_id": "wide-legged-forward-fold",
+      "kind": "stretch",
+      "mode": "hold",
+      "position": "standing",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "hamstrings",
+        "inner_thighs"
+      ],
+      "description": "Hold the wide-legged fold with the head down, then slowly come up.",
+      "cues": [
+        "Breathe deeply"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 5,
+      "start_s": 163,
+      "end_s": 230,
+      "phase": "main",
+      "name": "Squat Jack",
+      "exercise_id": "jump-squat",
+      "kind": "cardio",
+      "mode": "reps",
+      "position": "standing",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "quads",
+        "glutes",
+        "calves"
+      ],
+      "description": "Start with the feet together and the palms pressed together in front of the chest. Jump the feet out wide into a deep squat, then jump them back together. Continue for one minute.",
+      "cues": [
+        "Get low into a deep squat",
+        "Go at your own pace",
+        "Keep breathing"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 6,
+      "start_s": 230,
+      "end_s": 247,
+      "phase": "main",
+      "name": "High Lunge",
+      "exercise_id": "high-lunge",
+      "kind": "yoga_pose",
+      "mode": "hold",
+      "position": "standing",
+      "side": "side_a",
+      "reps": null,
+      "targets": [
+        "quads",
+        "glutes",
+        "core"
+      ],
+      "description": "Take a big step back with one foot into a high lunge and reach the arms up. Calm the breath.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 7,
+      "start_s": 247,
+      "end_s": 273,
+      "phase": "main",
+      "name": "Split Squat",
+      "exercise_id": "high-lunge",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "standing",
+      "side": "side_a",
+      "reps": null,
+      "targets": [
+        "quads",
+        "glutes",
+        "core"
+      ],
+      "description": "In a split stance with the arms up, straighten the front leg, then bend both knees to lower the back knee until it hovers just above the mat.",
+      "cues": [
+        "Bring the back knee as low as possible",
+        "Move with control",
+        "Keep the core engaged"
+      ],
+      "confidence": "high",
+      "variation": "bending and straightening both knees in reps"
+    },
+    {
+      "n": 8,
+      "start_s": 273,
+      "end_s": 284,
+      "phase": "main",
+      "name": "Split Squat",
+      "exercise_id": "high-lunge",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "standing",
+      "side": "side_a",
+      "reps": null,
+      "targets": [
+        "quads",
+        "glutes"
+      ],
+      "description": "Lower into the split squat with the back knee hovering above the floor and hold.",
+      "cues": [
+        "See how low you can go"
+      ],
+      "confidence": "high",
+      "variation": "bending and straightening both knees in reps"
+    },
+    {
+      "n": 9,
+      "start_s": 284,
+      "end_s": 295,
+      "phase": "main",
+      "name": "Split Squat",
+      "exercise_id": "high-lunge",
+      "kind": "strength",
+      "mode": "pulse",
+      "position": "standing",
+      "side": "side_a",
+      "reps": 10,
+      "variation": "hands behind the head; bending and straightening both knees in reps",
+      "targets": [
+        "quads",
+        "glutes"
+      ],
+      "description": "With the hands behind the head and the elbows bent, pulse up and down a few centimetres from the low split squat.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 10,
+      "start_s": 295,
+      "end_s": 352,
+      "phase": "main",
+      "name": "Mountain Climber",
+      "exercise_id": "mountain-climber",
+      "kind": "cardio",
+      "mode": "reps",
+      "position": "plank",
+      "side": "alternating",
+      "reps": null,
+      "targets": [
+        "core",
+        "shoulders",
+        "hips"
+      ],
+      "description": "From high plank, drive one knee toward the chest and switch legs quickly, as if running in place. Step one knee in at a time to make it easier. Continue for 45 seconds.",
+      "cues": [
+        "Bring the knees high",
+        "Keep breathing"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 11,
+      "start_s": 352,
+      "end_s": 427,
+      "phase": "main",
+      "name": "Three-Legged Dog to High Lunge Flow",
+      "exercise_id": "three-legged-dog-to-high-lunge-flow",
+      "kind": "strength",
+      "mode": "flow",
+      "position": "downward_dog",
+      "side": "left",
+      "reps": null,
+      "sequence": [
+        "Three-Legged Dog",
+        "Plank Knee to Chest",
+        "Three-Legged Dog",
+        "High Lunge",
+        "High Lunge with Cactus Arms"
+      ],
+      "targets": [
+        "core",
+        "quads",
+        "upper_back"
+      ],
+      "description": "From Downward-Facing Dog, lift the left leg. Shift into plank and draw the knee to the chest, extend back to Three-Legged Dog, then step the foot between the hands and rise into a high lunge. Bend the elbows down into cactus arms twice, then place the hands down and repeat.",
+      "cues": [
+        "Squeeze the shoulder blades in cactus arms",
+        "Find a steady rhythm"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 12,
+      "start_s": 427,
+      "end_s": 460,
+      "phase": "main",
+      "name": "Plank Knee Tap to Chest",
+      "exercise_id": "plank-knee-tap-to-chest",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "plank",
+      "side": "left",
+      "reps": 19,
+      "targets": [
+        "core",
+        "hips",
+        "shoulders"
+      ],
+      "description": "In plank with the left knee drawn to the chest, lower the knee to tap the floor, then draw it back up to the chest.",
+      "cues": [],
+      "confidence": "medium"
+    },
+    {
+      "n": 13,
+      "start_s": 460,
+      "end_s": 474,
+      "phase": "main",
+      "name": "Hop Forward to Mountain Pose",
+      "exercise_id": "hop-forward-to-mountain-pose",
+      "kind": "yoga_pose",
+      "mode": "flow",
+      "position": "standing",
+      "side": "both",
+      "reps": null,
+      "sequence": [
+        "Three-Legged Dog",
+        "Downward-Facing Dog",
+        "Upward Salute"
+      ],
+      "targets": [
+        "hamstrings",
+        "shoulders"
+      ],
+      "description": "Extend back into Three-Legged Dog, lower into Downward-Facing Dog, bend the knees and hop to the top of the mat, then reach the arms up.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 14,
+      "start_s": 474,
+      "end_s": 505,
+      "phase": "main",
+      "name": "Split Squat",
+      "exercise_id": "high-lunge",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "standing",
+      "side": "side_b",
+      "reps": 10,
+      "targets": [
+        "quads",
+        "glutes",
+        "core"
+      ],
+      "description": "Step into a high lunge on the other leg. Straighten the front leg, then bend both knees to lower the back knee until it hovers just above the mat.",
+      "cues": [
+        "Bring the back knee nice and low"
+      ],
+      "confidence": "high",
+      "variation": "bending and straightening both knees in reps"
+    },
+    {
+      "n": 15,
+      "start_s": 505,
+      "end_s": 519,
+      "phase": "main",
+      "name": "Split Squat",
+      "exercise_id": "high-lunge",
+      "kind": "strength",
+      "mode": "pulse",
+      "position": "standing",
+      "side": "side_b",
+      "reps": 10,
+      "variation": "hands behind the head; bending and straightening both knees in reps",
+      "targets": [
+        "quads",
+        "glutes"
+      ],
+      "description": "Hover the back knee and place the hands behind the head. Pulse up and down a few centimetres from the low split squat.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 16,
+      "start_s": 526,
+      "end_s": 572,
+      "phase": "main",
+      "name": "Mountain Climber",
+      "exercise_id": "mountain-climber",
+      "kind": "cardio",
+      "mode": "reps",
+      "position": "plank",
+      "side": "alternating",
+      "reps": null,
+      "targets": [
+        "core",
+        "shoulders",
+        "hips"
+      ],
+      "description": "Step back into high plank and drive the knees toward the chest one after the other as fast as you can.",
+      "cues": [
+        "Bring the knees high",
+        "Slow down to modify or speed up to raise the heart rate"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 17,
+      "start_s": 573,
+      "end_s": 647,
+      "phase": "main",
+      "name": "Three-Legged Dog to High Lunge Flow",
+      "exercise_id": "three-legged-dog-to-high-lunge-flow",
+      "kind": "strength",
+      "mode": "flow",
+      "position": "downward_dog",
+      "side": "right",
+      "reps": null,
+      "sequence": [
+        "Three-Legged Dog",
+        "Plank Knee to Chest",
+        "Three-Legged Dog",
+        "High Lunge",
+        "High Lunge with Cactus Arms"
+      ],
+      "targets": [
+        "core",
+        "quads",
+        "upper_back"
+      ],
+      "description": "From Downward-Facing Dog, lift the other leg. Shift into plank and draw the knee to the chest, extend back to Three-Legged Dog, then step the foot between the hands and rise into a high lunge. Bend the elbows down into cactus arms twice, then place the hands down and repeat.",
+      "cues": [
+        "Squeeze the shoulder blades",
+        "Move with control"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 18,
+      "start_s": 647,
+      "end_s": 677,
+      "phase": "main",
+      "name": "Plank Knee Tap to Chest",
+      "exercise_id": "plank-knee-tap-to-chest",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "plank",
+      "side": "right",
+      "reps": 20,
+      "targets": [
+        "core",
+        "hips",
+        "shoulders"
+      ],
+      "description": "In plank with the knee drawn to the chest, lower the knee to tap the floor, then draw it back up to the chest.",
+      "cues": [
+        "Bring the knee as high as you can"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "n": 19,
+      "start_s": 677,
+      "end_s": 684,
+      "phase": "cooldown",
+      "name": "Downward-Facing Dog",
+      "exercise_id": "downward-facing-dog",
+      "kind": "yoga_pose",
+      "mode": "hold",
+      "position": "downward_dog",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "hamstrings",
+        "shoulders",
+        "calves"
+      ],
+      "description": "Lift into Downward-Facing Dog and take a breath.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 20,
+      "start_s": 690,
+      "end_s": 706,
+      "phase": "cooldown",
+      "name": "Upward Salute",
+      "exercise_id": "upward-salute",
+      "kind": "breath",
+      "mode": "reps",
+      "position": "standing",
+      "side": "both",
+      "reps": 2,
+      "targets": [
+        "shoulders",
+        "spine"
+      ],
+      "description": "Step or hop to the front of the mat and stand. Inhale and reach the arms up, then exhale and bring the hands to the heart.",
+      "cues": [],
+      "confidence": "high"
+    }
+  ]
+}

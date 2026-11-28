@@ -1,0 +1,25 @@
+{
+ "provider": "loom",
+ "id": "6dd7a9b2a468437a803b90be08d85450",
+ "share_url": "https://www.loom.com/share/6dd7a9b2a468437a803b90be08d85450",
+ "oembed_url": "https://www.loom.com/v1/oembed?url=https%3A%2F%2Fwww.loom.com%2Fshare%2F6dd7a9b2a468437a803b90be08d85450",
+ "fetched_at": "2026-11-16T15:18:38Z",
+ "status": "ok",
+ "http_status": 200,
+ "error": null,
+ "blocks_linking": 2,
+ "oembed": {
+  "type": "video",
+  "version": "1.0",
+  "html": "<iframe src=\"https://www.loom.com/embed/6dd7a9b2a468437a803b90be08d85450\" frameborder=\"0\" width=\"1706\" height=\"1280\" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>",
+  "height": 1280,
+  "width": 1706,
+  "provider_name": "Loom",
+  "provider_url": "https://www.loom.com",
+  "thumbnail_height": 1280,
+  "thumbnail_width": 1706,
+  "thumbnail_url": "https://cdn.loom.com/sessions/thumbnails/6dd7a9b2a468437a803b90be08d85450-e2ef30245b9b7f18.gif",
+  "duration": 14.8,
+  "title": "Barbell Peterson Step Up"
+ }
+}

@@ -1,0 +1,608 @@
+{
+  "video_id": "FuVs2EZ0mBY",
+  "title": "Postnatal Yoga Workout | 10 Min Fun Post Pregnancy Fitness With BABY!",
+  "url": "https://www.youtube.com/watch?v=FuVs2EZ0mBY",
+  "duration_s": 893,
+  "workout_start_s": 103,
+  "workout_end_s": 806,
+  "style": "fusion",
+  "focus": [
+    "core",
+    "glutes",
+    "arms"
+  ],
+  "equipment": [
+    "baby",
+    "blanket"
+  ],
+  "notes": "A postnatal class done with a baby. The baby lies on a blanket in front of the mat for the all-fours work and sits on the hips or in the arms as added weight for the seated core work, bridges and roll-ups. Much of the narration is talk with the baby. The first single-leg bridge side is not named; it is recorded as left because the second side is named as the right leg.",
+  "segments": [
+    {
+      "n": 1,
+      "start_s": 103,
+      "end_s": 137,
+      "phase": "warmup",
+      "name": "Child's Pose",
+      "exercise_id": "childs-pose",
+      "kind": "rest",
+      "mode": "hold",
+      "position": "kneeling",
+      "side": "both",
+      "reps": null,
+      "variation": "wide knees, on the forearms",
+      "targets": [
+        "lower_back",
+        "hips",
+        "shoulders"
+      ],
+      "description": "Kneel with the knees wide and sit the hips back toward the heels. Reach forward and rest on the forearms, or lower into a full Child's Pose.",
+      "cues": [
+        "Take deep breaths"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 2,
+      "start_s": 137,
+      "end_s": 162,
+      "phase": "warmup",
+      "name": "Cat-Cow",
+      "exercise_id": "cat-cow",
+      "kind": "mobility",
+      "mode": "flow",
+      "position": "all_fours",
+      "side": "both",
+      "reps": null,
+      "sequence": [
+        "Cow Pose",
+        "Cat Pose"
+      ],
+      "targets": [
+        "spine",
+        "lower_back"
+      ],
+      "description": "On hands and knees, inhale to arch the back and lift the gaze. Exhale to round the spine and release.",
+      "cues": [
+        "Inhale to arch, exhale to release"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 3,
+      "start_s": 162,
+      "end_s": 199,
+      "phase": "main",
+      "name": "Bird Dog",
+      "exercise_id": "bird-dog",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "all_fours",
+      "side": "right",
+      "reps": null,
+      "targets": [
+        "core",
+        "glutes",
+        "lower_back"
+      ],
+      "description": "From hands and knees, extend one leg straight back at hip height. Reach the opposite arm forward, or use that hand to play with the baby, and hold.",
+      "cues": [
+        "Pull the navel toward the spine",
+        "Keep the hips square"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 4,
+      "start_s": 199,
+      "end_s": 225,
+      "phase": "main",
+      "name": "Pilates Push-Up",
+      "exercise_id": "pilates-push-up",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "all_fours",
+      "side": "right",
+      "reps": 8,
+      "variation": "on the knees with one leg extended back",
+      "targets": [
+        "arms",
+        "chest",
+        "core"
+      ],
+      "description": "Stay on the hands and one knee with the other leg extended back. Keep the elbows close to the ribs and bend them to lower the chest toward the floor, then press back up.",
+      "cues": [
+        "Draw the elbows in"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 5,
+      "start_s": 225,
+      "end_s": 241,
+      "phase": "main",
+      "name": "Kneeling Leg Lift",
+      "exercise_id": "kneeling-leg-lift",
+      "kind": "strength",
+      "mode": "pulse",
+      "position": "all_fours",
+      "side": "right",
+      "reps": 20,
+      "variation": "leg extended straight back",
+      "targets": [
+        "glutes",
+        "hamstrings"
+      ],
+      "description": "On hands and one knee with the other leg extended straight back, pulse the extended leg up in small movements.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 6,
+      "start_s": 241,
+      "end_s": 253,
+      "phase": "main",
+      "name": "High Plank",
+      "exercise_id": "high-plank",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "plank",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "core",
+        "shoulders"
+      ],
+      "description": "Step both feet back into a straight-arm plank and hold.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 7,
+      "start_s": 253,
+      "end_s": 264,
+      "phase": "main",
+      "name": "Downward-Facing Dog",
+      "exercise_id": "downward-facing-dog",
+      "kind": "yoga_pose",
+      "mode": "hold",
+      "position": "downward_dog",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "hamstrings",
+        "calves",
+        "shoulders"
+      ],
+      "description": "From plank, push the hips up and back into an inverted V and hold.",
+      "cues": [
+        "Breathe deeply"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 8,
+      "start_s": 264,
+      "end_s": 300,
+      "phase": "main",
+      "name": "Bird Dog",
+      "exercise_id": "bird-dog",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "all_fours",
+      "side": "left",
+      "reps": null,
+      "targets": [
+        "core",
+        "glutes",
+        "lower_back"
+      ],
+      "description": "From hands and knees, extend one leg straight back at hip height. Reach the opposite arm forward, or use that hand to play with the baby, and hold.",
+      "cues": [
+        "Pull the navel toward the spine"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 9,
+      "start_s": 300,
+      "end_s": 331,
+      "phase": "main",
+      "name": "Pilates Push-Up",
+      "exercise_id": "pilates-push-up",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "all_fours",
+      "side": "left",
+      "reps": 8,
+      "variation": "on the knees with one leg extended back",
+      "targets": [
+        "arms",
+        "chest",
+        "core"
+      ],
+      "description": "Stay on the hands and one knee with the other leg extended back. Keep the elbows close to the ribs and bend them to lower the chest toward the floor, then press back up.",
+      "cues": [
+        "Pull the elbows in to work the triceps"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 10,
+      "start_s": 331,
+      "end_s": 349,
+      "phase": "main",
+      "name": "Kneeling Leg Lift",
+      "exercise_id": "kneeling-leg-lift",
+      "kind": "strength",
+      "mode": "pulse",
+      "position": "all_fours",
+      "side": "left",
+      "reps": 20,
+      "variation": "leg extended straight back",
+      "targets": [
+        "glutes",
+        "hamstrings"
+      ],
+      "description": "On hands and one knee with the other leg extended straight back, pulse the extended leg up in small movements.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 11,
+      "start_s": 349,
+      "end_s": 363,
+      "phase": "main",
+      "name": "High Plank",
+      "exercise_id": "high-plank",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "plank",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "core",
+        "shoulders"
+      ],
+      "description": "Flex the foot, tuck the toes and step back into a straight-arm plank. Hold for about 10 seconds.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 12,
+      "start_s": 363,
+      "end_s": 378,
+      "phase": "main",
+      "name": "Downward-Facing Dog",
+      "exercise_id": "downward-facing-dog",
+      "kind": "yoga_pose",
+      "mode": "hold",
+      "position": "downward_dog",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "hamstrings",
+        "calves",
+        "shoulders"
+      ],
+      "description": "From plank, push the hips up and back into an inverted V and hold.",
+      "cues": [
+        "Feel the stretch in the backs of the legs"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 13,
+      "start_s": 389,
+      "end_s": 418,
+      "phase": "main",
+      "name": "Seated C-Curve Hold",
+      "exercise_id": "half-roll-back",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "seated",
+      "side": "both",
+      "reps": null,
+      "variation": "holding the baby on the hips; small range, a slight C-curve",
+      "targets": [
+        "core"
+      ],
+      "description": "Sit tall with the feet on the floor and the baby on the hips. Pull the navel in and round the spine slightly backward. Keep the feet down, or lift the toes or the legs into Boat Pose if you are ready.",
+      "cues": [
+        "Keep the feet grounded early in postpartum recovery"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "n": 14,
+      "start_s": 418,
+      "end_s": 448,
+      "phase": "main",
+      "name": "Seated Alternating Leg Lift",
+      "exercise_id": "c-curve-alternating-foot-lift",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "seated",
+      "side": "alternating",
+      "reps": null,
+      "variation": "holding the baby on the hips",
+      "targets": [
+        "core",
+        "quads"
+      ],
+      "description": "Hold the slightly rounded seated position with the baby on the hips. Lift one foot off the floor and lower it, then lift the other.",
+      "cues": [
+        "Keep the core engaged"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 15,
+      "start_s": 448,
+      "end_s": 462,
+      "phase": "main",
+      "name": "Boat Pose",
+      "exercise_id": "boat-pose",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "seated",
+      "side": "both",
+      "reps": null,
+      "variation": "holding the baby, feet down to modify",
+      "targets": [
+        "core"
+      ],
+      "description": "Balance on the sit bones holding the baby. Lift the legs into full Boat Pose, or keep the feet on the floor.",
+      "cues": [],
+      "confidence": "medium"
+    },
+    {
+      "n": 16,
+      "start_s": 462,
+      "end_s": 489,
+      "phase": "main",
+      "name": "Russian Twist",
+      "exercise_id": "russian-twist",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "seated",
+      "side": "alternating",
+      "reps": 10,
+      "variation": "holding the baby",
+      "targets": [
+        "obliques",
+        "core"
+      ],
+      "description": "Sit leaning back slightly, in Boat Pose or with the feet down, holding the baby. Rotate to place the baby toward the right hip, bring it back through center, then rotate to the left.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 17,
+      "start_s": 496,
+      "end_s": 569,
+      "phase": "main",
+      "name": "Glute Bridge",
+      "exercise_id": "glute-bridge",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "both",
+      "reps": 10,
+      "variation": "baby sitting on the hips, hold at the top",
+      "targets": [
+        "glutes",
+        "hamstrings"
+      ],
+      "description": "Lie on the back with the knees bent, feet flat, and the baby sitting on the hips. Lift the hips, squeeze the glutes and hold briefly, then lower slowly.",
+      "cues": [
+        "Squeeze the glutes at the top",
+        "Lower slowly"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 18,
+      "start_s": 569,
+      "end_s": 589,
+      "phase": "main",
+      "name": "Glute Bridge",
+      "exercise_id": "glute-bridge",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "supine",
+      "side": "both",
+      "reps": null,
+      "variation": "baby sitting on the hips",
+      "targets": [
+        "glutes",
+        "hamstrings"
+      ],
+      "description": "Hold the hips lifted in a bridge with the baby on the hips. Optionally lift the baby up a little with the arms.",
+      "cues": [
+        "Squeeze the glutes",
+        "Feel the hamstrings work"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 19,
+      "start_s": 589,
+      "end_s": 596,
+      "phase": "main",
+      "name": "Single-Leg Bridge",
+      "exercise_id": "single-leg-glute-bridge",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "supine",
+      "side": "left",
+      "reps": null,
+      "variation": "baby sitting on the hips",
+      "targets": [
+        "glutes",
+        "hamstrings"
+      ],
+      "description": "In the bridge, lift one foot off the ground and hold the hips level.",
+      "cues": [],
+      "confidence": "medium"
+    },
+    {
+      "n": 20,
+      "start_s": 596,
+      "end_s": 606,
+      "phase": "main",
+      "name": "Single-Leg Bridge",
+      "exercise_id": "single-leg-glute-bridge",
+      "kind": "strength",
+      "mode": "pulse",
+      "position": "supine",
+      "side": "left",
+      "reps": 10,
+      "variation": "baby sitting on the hips",
+      "targets": [
+        "glutes",
+        "hamstrings"
+      ],
+      "description": "With one foot lifted in the bridge, pulse the hips up in small movements.",
+      "cues": [],
+      "confidence": "medium"
+    },
+    {
+      "n": 21,
+      "start_s": 617,
+      "end_s": 621,
+      "phase": "main",
+      "name": "Single-Leg Bridge",
+      "exercise_id": "single-leg-glute-bridge",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "supine",
+      "side": "right",
+      "reps": null,
+      "variation": "baby sitting on the hips",
+      "targets": [
+        "glutes",
+        "hamstrings"
+      ],
+      "description": "In the bridge, lift the other foot off the ground and hold the hips level.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 22,
+      "start_s": 621,
+      "end_s": 630,
+      "phase": "main",
+      "name": "Single-Leg Bridge",
+      "exercise_id": "single-leg-glute-bridge",
+      "kind": "strength",
+      "mode": "pulse",
+      "position": "supine",
+      "side": "right",
+      "reps": 10,
+      "variation": "baby sitting on the hips",
+      "targets": [
+        "glutes",
+        "hamstrings"
+      ],
+      "description": "With one foot lifted in the bridge, pulse the hips up in small movements.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 23,
+      "start_s": 630,
+      "end_s": 640,
+      "phase": "main",
+      "name": "Glute Bridge",
+      "exercise_id": "glute-bridge",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "supine",
+      "side": "both",
+      "reps": null,
+      "variation": "with glute squeezes",
+      "targets": [
+        "glutes",
+        "hamstrings"
+      ],
+      "description": "Put both feet down, lift the hips a little higher, and squeeze the glutes several times before lowering slowly.",
+      "cues": [
+        "Lift a little higher"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 24,
+      "start_s": 642,
+      "end_s": 665,
+      "phase": "cooldown",
+      "name": "Reclined Bound Angle Pose",
+      "exercise_id": "reclined-bound-angle-pose",
+      "kind": "stretch",
+      "mode": "hold",
+      "position": "supine",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "hips",
+        "inner_thighs"
+      ],
+      "description": "Lying on the back, bring the soles of the feet together and let the knees fall open. Hold the baby on top of you and breathe.",
+      "cues": [
+        "Rest the head down if the neck is tired",
+        "Breathe deeply"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 25,
+      "start_s": 665,
+      "end_s": 743,
+      "phase": "main",
+      "name": "Roll-Up",
+      "exercise_id": "roll-up",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "both",
+      "reps": null,
+      "variation": "knees bent, holding the baby and lifting it at the top",
+      "targets": [
+        "core",
+        "arms",
+        "spine"
+      ],
+      "description": "Lie on the back with the knees together and the feet apart, holding the baby on the chest. Curl up slowly to sitting and lift the baby up and down, then roll back down one vertebra at a time.",
+      "cues": [
+        "Round through the spine",
+        "Keep the chin tucked",
+        "Roll down one vertebra at a time"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 26,
+      "start_s": 749,
+      "end_s": 806,
+      "phase": "cooldown",
+      "name": "Seated Forward Fold",
+      "exercise_id": "seated-forward-fold",
+      "kind": "stretch",
+      "mode": "hold",
+      "position": "seated",
+      "side": "both",
+      "reps": null,
+      "variation": "feet flexed",
+      "targets": [
+        "hamstrings",
+        "lower_back"
+      ],
+      "description": "Sit with the legs extended and the feet flexed. Fold the body forward over the legs and reach toward the toes.",
+      "cues": [
+        "Go deeper if the baby is calm",
+        "Breathe slowly"
+      ],
+      "confidence": "medium"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "bodyweight-squats",
+  "name": "Bodyweight Squat",
+  "kind": "strength",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": ["quads", "glutes", "hips", "knees", "ankles"],
+  "unilateral": false,
+  "description": "Stand with the feet wider than the hips and the toes turned out, hands loosely joined in front of the hips. Bend the knees and send the hips back and down until the thighs are about level with the floor, then stand up tall again.",
+  "cues": ["Push the knees out in line with the toes.", "Keep the heels flat on the floor.", "Lean the chest forward a little, but keep the back long."],
+  "mode": "reps",
+  "rep_s": 2.5,
+  "equipment": [],
+  "videos": ["4094fd62535e434bb6838195080ce890"],
+  "animation": {"status": "done", "motion": "own", "limits": ""},
+  "same_as": {"library_id": "squat", "mobility_id": null},
+  "confidence": "high",
+  "notes": "Same move as the library squat, but the coach uses a wider stance with the toes out and keeps the hands joined low in front instead of reaching forward, so the motion is its own. Filmed from the front; about 2.5 s per rep."
+}

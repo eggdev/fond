@@ -1,0 +1,81 @@
+Ride and kettlebell circuit, 45 minutes
+
+Length: 45:26 (checker's estimate 45:36). 'waits' steps wait for Done; their times are estimates.
+
+  n   start    len  pace   section                      rnd  move                                 side        amount             load
+-------------------------------------------------------------------------------------------------------------------------------------
+     ride: Peloton: 20 minute intervals, 19:50 in 19 segments, no stops (load: position · cadence · resistance · effort)
+  1    0:10   2:30  timed  Peloton: 20 minute intervals      Warm up spin                         both        2:30               Seated · 85–95 rpm · resistance 20–28 · easy
+  2    2:40   0:15  timed  Peloton: 20 minute intervals   1  Spin-up                              both        0:15               Seated · 95–105 rpm · resistance 22–28 · easy
+  3    2:55   0:30  timed  Peloton: 20 minute intervals   1  Warm up spin                         both        0:30               Seated · 85–95 rpm · resistance 20–28 · easy
+  4    3:25   0:15  timed  Peloton: 20 minute intervals   2  Spin-up                              both        0:15               Seated · 95–105 rpm · resistance 22–28 · easy
+  5    3:40   0:30  timed  Peloton: 20 minute intervals   2  Warm up spin                         both        0:30               Seated · 85–95 rpm · resistance 20–28 · easy
+  6    4:10   2:30  timed  Peloton: 20 minute intervals      Flat road                            both        2:30               Seated · 85–95 rpm · resistance 30–38 · moderate
+  7    6:40   1:00  timed  Peloton: 20 minute intervals   1  Push                                 both        1:00               Seated · 90–100 rpm · resistance 36–42 · hard
+  8    7:40   1:00  timed  Peloton: 20 minute intervals   1  Recovery                             both        1:00               Seated · 80–90 rpm · resistance 22–28 · easy
+  9    8:40   1:00  timed  Peloton: 20 minute intervals   2  Push                                 both        1:00               Seated · 90–100 rpm · resistance 36–42 · hard
+ 10    9:40   1:00  timed  Peloton: 20 minute intervals   2  Recovery                             both        1:00               Seated · 80–90 rpm · resistance 22–28 · easy
+ 11   10:40   1:00  timed  Peloton: 20 minute intervals   3  Push                                 both        1:00               Seated · 90–100 rpm · resistance 36–42 · hard
+ 12   11:40   1:00  timed  Peloton: 20 minute intervals   3  Recovery                             both        1:00               Seated · 80–90 rpm · resistance 22–28 · easy
+ 13   12:40   1:00  timed  Peloton: 20 minute intervals   4  Push                                 both        1:00               Seated · 90–100 rpm · resistance 36–42 · hard
+ 14   13:40   1:00  timed  Peloton: 20 minute intervals   4  Recovery                             both        1:00               Seated · 80–90 rpm · resistance 22–28 · easy
+ 15   14:40   1:00  timed  Peloton: 20 minute intervals   5  Push                                 both        1:00               Seated · 90–100 rpm · resistance 36–42 · hard
+ 16   15:40   1:00  timed  Peloton: 20 minute intervals   5  Recovery                             both        1:00               Seated · 80–90 rpm · resistance 22–28 · easy
+ 17   16:40   1:00  timed  Peloton: 20 minute intervals      Hill to finish                       both        1:00               Standing · 65–75 rpm · resistance 48–55 · hard
+ 18   17:40   1:00  timed  Peloton: 20 minute intervals      Recovery                             both        1:00               Seated · 80–90 rpm · resistance 20–28 · easy
+ 19   18:40   1:20  timed  Peloton: 20 minute intervals      Spin out                             both        1:20               Seated · 75–90 rpm · resistance 18–25 · easy
+ 20   20:00   1:30  timed  Peloton: 20 minute intervals      Rest                                 both                           
+ 21   21:50   0:18  waits  Kettlebell circuit: squat, p   1  Single Arm Kettlebell Front Squat    side_a      6 reps             moderate: a kettlebell you could squat 10 times
+ 22   22:08   0:18  waits  Kettlebell circuit: squat, p   1  Single Arm Kettlebell Front Squat    side_b      6 reps             moderate: a kettlebell you could squat 10 times
+ 23   22:26   0:15  timed  Kettlebell circuit: squat, p   1  Rest                                 both                           
+ 24   22:41   0:24  waits  Kettlebell circuit: squat, p   1  Single Arm Strict Press              side_a      8 reps             moderate: a kettlebell you can press 8 times with 2 left
+ 25   23:05   0:24  waits  Kettlebell circuit: squat, p   1  Single Arm Strict Press              side_b      8 reps             moderate: a kettlebell you can press 8 times with 2 left
+ 26   23:29   0:15  timed  Kettlebell circuit: squat, p   1  Rest                                 both                           
+ 27   23:44   0:30  waits  Kettlebell circuit: squat, p   1  Russian Kettlebell Swing             both        15 reps            moderate to heavy: your heavier kettlebell if the swing stays crisp
+ 28   24:14   0:15  timed  Kettlebell circuit: squat, p   1  Rest                                 both                           
+ 29   24:29   0:36  waits  Kettlebell circuit: squat, p   1  Bent Over Kettlebell Row             both        12 reps            moderate: one kettlebell in each hand
+ 30   25:05   0:15  timed  Kettlebell circuit: squat, p   1  Rest                                 both                           
+ 31   25:20   0:24  waits  Kettlebell circuit: squat, p   1  Plank Pull Through                   alternating 6 reps each side   light kettlebell
+ 32   25:44   1:15  timed  Kettlebell circuit: squat, p   1  Rest                                 both                           
+ 33   26:59   0:18  waits  Kettlebell circuit: squat, p   2  Single Arm Kettlebell Front Squat    side_a      6 reps             moderate: a kettlebell you could squat 10 times
+ 34   27:17   0:18  waits  Kettlebell circuit: squat, p   2  Single Arm Kettlebell Front Squat    side_b      6 reps             moderate: a kettlebell you could squat 10 times
+ 35   27:35   0:15  timed  Kettlebell circuit: squat, p   2  Rest                                 both                           
+ 36   27:50   0:24  waits  Kettlebell circuit: squat, p   2  Single Arm Strict Press              side_a      8 reps             moderate: a kettlebell you can press 8 times with 2 left
+ 37   28:14   0:24  waits  Kettlebell circuit: squat, p   2  Single Arm Strict Press              side_b      8 reps             moderate: a kettlebell you can press 8 times with 2 left
+ 38   28:38   0:15  timed  Kettlebell circuit: squat, p   2  Rest                                 both                           
+ 39   28:53   0:30  waits  Kettlebell circuit: squat, p   2  Russian Kettlebell Swing             both        15 reps            moderate to heavy: your heavier kettlebell if the swing stays crisp
+ 40   29:23   0:15  timed  Kettlebell circuit: squat, p   2  Rest                                 both                           
+ 41   29:38   0:36  waits  Kettlebell circuit: squat, p   2  Bent Over Kettlebell Row             both        12 reps            moderate: one kettlebell in each hand
+ 42   30:14   0:15  timed  Kettlebell circuit: squat, p   2  Rest                                 both                           
+ 43   30:29   0:24  waits  Kettlebell circuit: squat, p   2  Plank Pull Through                   alternating 6 reps each side   light kettlebell
+ 44   30:53   1:15  timed  Kettlebell circuit: squat, p   2  Rest                                 both                           
+ 45   32:08   0:18  waits  Kettlebell circuit: squat, p   3  Single Arm Kettlebell Front Squat    side_a      6 reps             moderate: a kettlebell you could squat 10 times
+ 46   32:26   0:18  waits  Kettlebell circuit: squat, p   3  Single Arm Kettlebell Front Squat    side_b      6 reps             moderate: a kettlebell you could squat 10 times
+ 47   32:44   0:15  timed  Kettlebell circuit: squat, p   3  Rest                                 both                           
+ 48   32:59   0:24  waits  Kettlebell circuit: squat, p   3  Single Arm Strict Press              side_a      8 reps             moderate: a kettlebell you can press 8 times with 2 left
+ 49   33:23   0:24  waits  Kettlebell circuit: squat, p   3  Single Arm Strict Press              side_b      8 reps             moderate: a kettlebell you can press 8 times with 2 left
+ 50   33:47   0:15  timed  Kettlebell circuit: squat, p   3  Rest                                 both                           
+ 51   34:02   0:30  waits  Kettlebell circuit: squat, p   3  Russian Kettlebell Swing             both        15 reps            moderate to heavy: your heavier kettlebell if the swing stays crisp
+ 52   34:32   0:15  timed  Kettlebell circuit: squat, p   3  Rest                                 both                           
+ 53   34:47   0:36  waits  Kettlebell circuit: squat, p   3  Bent Over Kettlebell Row             both        12 reps            moderate: one kettlebell in each hand
+ 54   35:23   0:15  timed  Kettlebell circuit: squat, p   3  Rest                                 both                           
+ 55   35:38   0:24  waits  Kettlebell circuit: squat, p   3  Plank Pull Through                   alternating 6 reps each side   light kettlebell
+ 56   36:02   1:15  timed  Kettlebell circuit: squat, p   3  Rest                                 both                           
+ 57   37:17   0:18  waits  Kettlebell circuit: squat, p   4  Single Arm Kettlebell Front Squat    side_a      6 reps             moderate: a kettlebell you could squat 10 times
+ 58   37:35   0:18  waits  Kettlebell circuit: squat, p   4  Single Arm Kettlebell Front Squat    side_b      6 reps             moderate: a kettlebell you could squat 10 times
+ 59   37:53   0:15  timed  Kettlebell circuit: squat, p   4  Rest                                 both                           
+ 60   38:08   0:24  waits  Kettlebell circuit: squat, p   4  Single Arm Strict Press              side_a      8 reps             moderate: a kettlebell you can press 8 times with 2 left
+ 61   38:32   0:24  waits  Kettlebell circuit: squat, p   4  Single Arm Strict Press              side_b      8 reps             moderate: a kettlebell you can press 8 times with 2 left
+ 62   38:56   0:15  timed  Kettlebell circuit: squat, p   4  Rest                                 both                           
+ 63   39:11   0:30  waits  Kettlebell circuit: squat, p   4  Russian Kettlebell Swing             both        15 reps            moderate to heavy: your heavier kettlebell if the swing stays crisp
+ 64   39:41   0:15  timed  Kettlebell circuit: squat, p   4  Rest                                 both                           
+ 65   39:56   0:36  waits  Kettlebell circuit: squat, p   4  Bent Over Kettlebell Row             both        12 reps            moderate: one kettlebell in each hand
+ 66   40:32   0:15  timed  Kettlebell circuit: squat, p   4  Rest                                 both                           
+ 67   40:47   0:24  waits  Kettlebell circuit: squat, p   4  Plank Pull Through                   alternating 6 reps each side   light kettlebell
+ 68   41:11   0:40  timed  Cool down: hips, legs and ba      Standing Forward Fold                both        0:40               
+ 69   41:56   0:30  timed  Cool down: hips, legs and ba      Low Lunge                            side_a      0:30               
+ 70   42:26   0:30  timed  Cool down: hips, legs and ba      Low Lunge                            side_b      0:30               
+ 71   43:01   0:40  timed  Cool down: hips, legs and ba      Downward-Facing Dog                  both        0:40               
+ 72   43:46   0:45  timed  Cool down: hips, legs and ba      Child's Pose                         both        0:45               
+ 73   44:36   0:30  timed  Cool down: hips, legs and ba      Supine Spinal Twist                  side_a      0:30               
+ 74   45:06   0:30  timed  Cool down: hips, legs and ba      Supine Spinal Twist                  side_b      0:30               

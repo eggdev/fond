@@ -1,0 +1,39 @@
+{
+  "id": "downward-dog-squats",
+  "name": "Downward Dog Squats",
+  "kind": "mobility",
+  "position": "downward_dog",
+  "end_position": "downward_dog",
+  "targets": [
+    "calves",
+    "ankles",
+    "hamstrings",
+    "knees",
+    "shoulders"
+  ],
+  "unilateral": false,
+  "description": "Start in downward dog. Bend both knees all the way and come up onto the balls of the feet so the hips drop low behind the hands. Press the legs straight again and push the heels toward the mat.",
+  "cues": [
+    "Keep the hands pressed into the mat.",
+    "Bend the knees fully at the bottom.",
+    "Lock the knees out at the top."
+  ],
+  "mode": "reps",
+  "rep_s": 4.0,
+  "equipment": [],
+  "videos": [
+    "bc571d200ae441c3a2879dd9e37e4017",
+    "8d1427a572b84a54853e05c2893126b2"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "own",
+    "limits": ""
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "Filmed from the side. About 4.2 s per rep in the main clip and 3.4 s in the other. In the main clip the hips sink almost onto the heels; the figure cannot reach that low with the hands planted, so its bottom position is a little higher. The coach's text also mentions a plank, but the clips show only downward dog and the squat."
+}

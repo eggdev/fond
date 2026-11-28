@@ -1,0 +1,2603 @@
+{
+ "wall-tibialis-raise": {
+  "kind": "strength",
+  "patterns": [
+   "isolation_lower"
+  ],
+  "targets": {
+   "primary": [
+    "shins"
+   ],
+   "secondary": [
+    "ankles"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    15,
+    25
+   ]
+  },
+  "rep_s": 2,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "wall",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "kneeling-tibialis-lean-back",
+   "forward-fold-tibialis-raises"
+  ],
+  "related": [],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Lean your back and hands on a wall with the feet a short step in front of it and the legs straight. Keep the heels down and pull the toes and the front of both feet up toward the shins. Lower them slowly and repeat.",
+  "cues": [
+   "Keep both heels on the floor the whole time.",
+   "Lift the toes as high as they go.",
+   "Step the feet closer to the wall to make it easier."
+  ],
+  "confidence": "high",
+  "notes": "Merged from: Wall Tibialis Raise, Feet 45 cm Out, Wall Tibialis Raise, Feet Farther Out."
+ },
+ "assisted-couch-stretch-wall-pulses": {
+  "kind": "stretch",
+  "patterns": [
+   "stretch"
+  ],
+  "targets": {
+   "primary": [
+    "hip_flexors",
+    "quads"
+   ],
+   "secondary": [
+    "hips",
+    "glutes"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "cool_down"
+  ],
+  "position": "kneeling",
+  "end_position": "kneeling",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "reps",
+   "work_time"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    12
+   ],
+   "work_s": [
+    30,
+    60
+   ]
+  },
+  "rep_s": 3.3,
+  "setup_s": 0,
+  "load": "none",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "wall",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "hip-flexor-lunge",
+   "low-lunge-quad-stretch"
+  ],
+  "related": [
+   "couch-stretch"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Kneel with the back shin up against a wall and the front foot flat ahead, leaning forward with both hands on the floor. Rock the hips back toward the wall to deepen the stretch, then ease forward again. Keep the pulses slow and steady, then change legs.",
+  "cues": [
+   "Let the hands carry some of your weight.",
+   "Squeeze the back glute at the deepest point.",
+   "Move smoothly without bouncing."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "couch-stretch-flat-wall-pulses": {
+  "kind": "stretch",
+  "patterns": [
+   "stretch"
+  ],
+  "targets": {
+   "primary": [
+    "hip_flexors",
+    "quads"
+   ],
+   "secondary": [
+    "hips",
+    "glutes"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "cool_down"
+  ],
+  "position": "kneeling",
+  "end_position": "kneeling",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "work_time"
+  ],
+  "default_mode": "work_time",
+  "typical": {
+   "work_s": [
+    30,
+    60
+   ]
+  },
+  "rep_s": null,
+  "setup_s": 0,
+  "load": "none",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "wall",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "quarter-couch-stretch-lunge-wall",
+   "hip-flexor-lunge",
+   "low-lunge-quad-stretch"
+  ],
+  "related": [
+   "couch-stretch"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 2,
+  "description": "Kneel with the back knee in the corner of the wall and floor and that shin flat up the wall, front foot flat ahead. Stay tall and pulse the hips a short way forward and back in a steady rhythm. Change legs after the set.",
+  "cues": [
+   "Keep the glute of the kneeling leg tight.",
+   "Keep the chest upright.",
+   "Put a hand on the wall for balance if you need it."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "couch-stretch-wall-lunges": {
+  "kind": "stretch",
+  "patterns": [
+   "stretch"
+  ],
+  "targets": {
+   "primary": [
+    "hip_flexors",
+    "quads"
+   ],
+   "secondary": [
+    "hips",
+    "glutes"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "cool_down"
+  ],
+  "position": "kneeling",
+  "end_position": "kneeling",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    6,
+    10
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 0,
+  "load": "none",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "wall",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "couch",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "quarter-couch-stretch-lunge-wall",
+   "hip-flexor-lunge",
+   "low-lunge-quad-stretch"
+  ],
+  "related": [],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 2,
+  "description": "Kneel with the back knee at the foot of a wall and the back shin straight up against it, front foot flat ahead. Start tall with the hips back, where the stretch is deepest, then glide the hips forward with a slight lean. Come back to tall and repeat.",
+  "cues": [
+   "Keep the back shin on the wall.",
+   "Squeeze the glute of the kneeling leg.",
+   "Return to a tall chest on every rep."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "couch-stretch-wall-glute-contractions": {
+  "kind": "stretch",
+  "patterns": [
+   "stretch"
+  ],
+  "targets": {
+   "primary": [
+    "hip_flexors",
+    "quads"
+   ],
+   "secondary": [
+    "glutes",
+    "hips"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "hold_sequence",
+   "cool_down"
+  ],
+  "position": "kneeling",
+  "end_position": "kneeling",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "hold",
+   "reps"
+  ],
+  "default_mode": "hold",
+  "typical": {
+   "hold_s": [
+    30,
+    60
+   ],
+   "reps": [
+    6,
+    10
+   ]
+  },
+  "rep_s": 4,
+  "setup_s": 0,
+  "load": "none",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "wall",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "hip-flexor-lunge",
+   "low-lunge-quad-stretch"
+  ],
+  "related": [
+   "couch-stretch"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 2,
+  "description": "Kneel with the back knee at the foot of a wall and the back shin flat against it, front foot flat ahead and the trunk upright. Stay in the stretch and squeeze the glute of the kneeling leg for about two seconds, then relax for two. Keep repeating for the set, then change legs.",
+  "cues": [
+   "Stay tall through the chest.",
+   "Squeeze hard, then let go fully.",
+   "Keep the back shin on the wall."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "dynamic-wall-calf-stretch": {
+  "kind": "stretch",
+  "patterns": [
+   "stretch"
+  ],
+  "targets": {
+   "primary": [
+    "calves"
+   ],
+   "secondary": [
+    "ankles"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "cool_down"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    10,
+    15
+   ]
+  },
+  "rep_s": 2.5,
+  "setup_s": 0,
+  "load": "none",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "wall",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "calf-stretch"
+  ],
+  "related": [],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Face a wall with both hands on it. Put one heel on the floor near the wall with the ball of that foot up against the wall, and keep the other leg straight behind. Rock the hips and chest toward the wall to stretch the front calf, then ease back, in a steady rhythm.",
+  "cues": [
+   "Keep the front heel on the floor.",
+   "Bend the front knee toward the wall as you lean in.",
+   "Move in and out smoothly."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "quarter-couch-stretch-lunge-wall": {
+  "kind": "stretch",
+  "patterns": [
+   "stretch"
+  ],
+  "targets": {
+   "primary": [
+    "hip_flexors",
+    "quads"
+   ],
+   "secondary": [
+    "hips",
+    "glutes"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "cool_down"
+  ],
+  "position": "kneeling",
+  "end_position": "kneeling",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    10,
+    15
+   ]
+  },
+  "rep_s": 3.5,
+  "setup_s": 0,
+  "load": "none",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "wall",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "couch",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "hip-flexor-lunge",
+   "low-lunge-quad-stretch"
+  ],
+  "related": [
+   "couch-stretch-wall-lunges"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Kneel with the back knee a short step out from a wall or couch so the back shin leans against it at an angle, front foot flat ahead. Keep the chest tall and shift the hips forward until the front knee passes the toes. Move back to upright and repeat, then change legs.",
+  "cues": [
+   "Squeeze the back glute as the hips go forward.",
+   "Keep the chest tall.",
+   "Move the knee closer to the wall when this gets easy."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "wall-figure-4-pulses": {
+  "kind": "stretch",
+  "patterns": [
+   "stretch"
+  ],
+  "targets": {
+   "primary": [
+    "glutes",
+    "hips"
+   ],
+   "secondary": [
+    "outer_thighs"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "cool_down"
+  ],
+  "position": "supine",
+  "end_position": "supine",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "work_time",
+   "reps"
+  ],
+  "default_mode": "work_time",
+  "typical": {
+   "work_s": [
+    45,
+    60
+   ],
+   "reps": [
+    15,
+    25
+   ]
+  },
+  "rep_s": 1.5,
+  "setup_s": 0,
+  "load": "none",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "wall",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "lying-figure-4-pull-ins"
+  ],
+  "related": [
+   "lying-figure-4-pull-ins"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Lie on your back near a wall with one foot flat on the wall, hip and knee bent to about a right angle. Cross the other ankle over the bent knee, hold the crossed leg and draw its knee gently toward your chest. Ease off and repeat in a steady rhythm, then change sides.",
+  "cues": [
+   "Keep the foot on the wall still.",
+   "Keep the head and back on the mat.",
+   "Pull gently and never force the knee."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "wall-shoulder-extension": {
+  "kind": "stretch",
+  "patterns": [
+   "stretch"
+  ],
+  "targets": {
+   "primary": [
+    "shoulders",
+    "chest"
+   ],
+   "secondary": [
+    "biceps",
+    "quads"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "cool_down"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps",
+   "work_time"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    12
+   ],
+   "work_s": [
+    45,
+    60
+   ]
+  },
+  "rep_s": 3.7,
+  "setup_s": 0,
+  "load": "none",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "wall",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "overhead-reach-and-behind-back-clasp",
+   "shoulder-extension-wall-half-squats"
+  ],
+  "related": [
+   "shoulder-extension-wall-half-squats"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Stand a step in front of a wall, facing away, and reach both straight arms back to place the hands on the wall at about head height. Keep the hands there and bend the knees, sitting the hips toward the wall until you feel a strong pull in the front of the shoulders. Straighten the legs and repeat.",
+  "cues": [
+   "Keep the arms straight.",
+   "Move slowly into and out of the bend.",
+   "Place the hands higher for a deeper stretch."
+  ],
+  "confidence": "high",
+  "notes": "Looks like the same exercise as shoulder-extension-wall-half-squats; a possible merge."
+ },
+ "extended-knee-flexes": {
+  "kind": "mobility",
+  "patterns": [
+   "isolation_lower",
+   "joint_mobility"
+  ],
+  "targets": {
+   "primary": [
+    "knees",
+    "quads"
+   ],
+   "secondary": [
+    "ankles",
+    "calves",
+    "shins"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "cool_down"
+  ],
+  "position": "seated",
+  "end_position": "seated",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    6,
+    10
+   ]
+  },
+  "rep_s": 9,
+  "setup_s": 10,
+  "load": "none",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "foam_roller",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "standing-knee-drive-extension",
+   "knee-over-toe-rocks"
+  ],
+  "related": [],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Sit tall with the legs straight, a foam roller under the knees and the hands on the mat behind you. Press one knee down into the roller so the leg locks straight and the heel lifts. At the top, point the toes away and pull them back, then lower the heel slowly.",
+  "cues": [
+   "Tighten the front of the thigh to lock the knee.",
+   "Point and flex the foot slowly through its full range.",
+   "Stay in a range with no knee pain."
+  ],
+  "confidence": "medium",
+  "notes": "The source lists the equipment as 'other'; the description names a foam roller. A rolled towel also works."
+ },
+ "lateral-pvc-hurdle": {
+  "kind": "mobility",
+  "patterns": [
+   "joint_mobility"
+  ],
+  "targets": {
+   "primary": [
+    "hips",
+    "hip_flexors"
+   ],
+   "secondary": [
+    "glutes",
+    "core"
+   ]
+  },
+  "fits": [
+   "warm_up"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "alternating",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    6,
+    10
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 30,
+  "load": "none",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "pvc_pipe",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "alt-gate-openers",
+   "lifted-knee-hip-rotation"
+  ],
+  "related": [],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Set a PVC pipe across two supports at about knee height and stand side-on to it. Lift the near knee high, open the hip and step sideways over the pipe, then bring the other leg over. Step back over leading with the other leg.",
+  "cues": [
+   "Lift the knee high so the foot clears the pipe.",
+   "Keep the chest up and the hips level.",
+   "Move slowly and under control."
+  ],
+  "confidence": "low",
+  "notes": "Read from the name only: taken as a slow lateral step over a raised pipe for hip mobility. It may instead be a lateral jump over a pipe on the floor. The pipe needs two supports (cones, chairs or boxes) that vocab cannot state."
+ },
+ "pvc-around-the-world": {
+  "kind": "mobility",
+  "patterns": [
+   "joint_mobility"
+  ],
+  "targets": {
+   "primary": [
+    "shoulders"
+   ],
+   "secondary": [
+    "upper_back",
+    "chest"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "cool_down"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    6,
+    10
+   ]
+  },
+  "rep_s": 4,
+  "setup_s": 10,
+  "load": "none",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "pvc_pipe",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "banded-pass-through",
+   "pvc-pass-through",
+   "around-the-world-arm-circles"
+  ],
+  "related": [
+   "pvc-pass-through"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Stand tall and hold a PVC pipe in a wide grip in front of the hips. Raise it overhead and keep going in a big circle, tipping one end down behind the back and the other up, then bring it back over the head to the front. Change the direction on each rep.",
+  "cues": [
+   "Use a grip wide enough to keep the arms straight.",
+   "Keep the ribs down as the pipe goes overhead.",
+   "Move slowly through the tight spots."
+  ],
+  "confidence": "medium",
+  "notes": "Gym name only. Read as a wide-grip pipe circle around the head and shoulders; gyms differ in how they do it."
+ },
+ "pvc-behind-the-neck-press-from-squat": {
+  "kind": "mobility",
+  "patterns": [
+   "push_vertical",
+   "squat"
+  ],
+  "targets": {
+   "primary": [
+    "shoulders",
+    "upper_back"
+   ],
+   "secondary": [
+    "triceps",
+    "hips",
+    "ankles",
+    "core"
+   ]
+  },
+  "fits": [
+   "warm_up"
+  ],
+  "position": "deep_squat",
+  "end_position": "deep_squat",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    5,
+    10
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 10,
+  "load": "none",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "pvc_pipe",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "deep-squat-y-raises",
+   "pvc-overhead-squat"
+  ],
+  "related": [],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 2,
+  "description": "Sit in the bottom of a full squat with a PVC pipe across your upper back in a wide grip. Stay low and press the pipe straight up until the arms lock, then lower it back behind the neck. Repeat without leaving the squat.",
+  "cues": [
+   "Keep the chest up and the heels down.",
+   "Press the pipe straight up over the back of the head.",
+   "Keep the trunk still while the arms move."
+  ],
+  "confidence": "medium",
+  "notes": "This is a Sots press done with a PVC pipe. Skill 2 because many adults cannot sit in a deep squat with the arms overhead."
+ },
+ "pvc-flagpole-stretch": {
+  "kind": "stretch",
+  "patterns": [
+   "stretch"
+  ],
+  "targets": {
+   "primary": [
+    "lats"
+   ],
+   "secondary": [
+    "obliques",
+    "shoulders"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "hold_sequence",
+   "cool_down"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "hold"
+  ],
+  "default_mode": "hold",
+  "typical": {
+   "hold_s": [
+    20,
+    40
+   ]
+  },
+  "rep_s": null,
+  "setup_s": 10,
+  "load": "none",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "pvc_pipe",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "banded-lat-stretch",
+   "kneeling-side-stretch",
+   "standing-side-bend"
+  ],
+  "related": [],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Stand beside a PVC pipe held upright with its end on the floor, and hold it high with both hands. Push the hips away from the pipe so the body bends into a curve and the side under the top arm stretches. Hold, then change sides.",
+  "cues": [
+   "Keep the arms long and the grip high.",
+   "Push the hips out, not forward.",
+   "Breathe into the stretched side."
+  ],
+  "confidence": "low",
+  "notes": "Gym name only, measured in time. Read as a standing side and lat stretch on an upright pipe; check what the gym means."
+ },
+ "pvc-bar-muscle-snatch": {
+  "kind": "skill",
+  "patterns": [
+   "olympic"
+  ],
+  "targets": {
+   "primary": [
+    "shoulders",
+    "upper_back"
+   ],
+   "secondary": [
+    "traps",
+    "hips",
+    "triceps"
+   ]
+  },
+  "fits": [
+   "warm_up"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    5,
+    10
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "pvc_pipe",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "barbell",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "dumbbell-muscle-snatch"
+  ],
+  "related": [
+   "muscle-snatch"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 2,
+  "description": "Stand with a PVC pipe or an empty bar at the hips in a wide snatch grip. Extend the hips, pull the pipe up close to the body with the elbows high, then turn the arms over and punch it to locked arms overhead. The knees do not bend again on the way up.",
+  "cues": [
+   "Keep the pipe close to the body.",
+   "Lift the elbows high and out before you turn over.",
+   "Finish with the arms locked and the pipe over the back of the head."
+  ],
+  "confidence": "high",
+  "notes": "Light technique version of muscle-snatch; the gym alias also allows an empty bar, which is the second equipment option."
+ },
+ "pvc-overhead-squat": {
+  "kind": "mobility",
+  "patterns": [
+   "squat"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "glutes",
+    "shoulders"
+   ],
+   "secondary": [
+    "upper_back",
+    "core",
+    "ankles"
+   ]
+  },
+  "fits": [
+   "warm_up"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    15
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 10,
+  "load": "none",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "pvc_pipe",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "squat",
+   "deep-squat-y-raises"
+  ],
+  "related": [
+   "dumbbell-overhead-squat"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 2,
+  "description": "Stand with the feet about shoulder width apart and hold a PVC pipe overhead in a wide grip with locked arms. Sit down into a full squat while the pipe stays over the middle of the feet. Stand back up with the arms still locked.",
+  "cues": [
+   "Push the pipe up toward the ceiling the whole time.",
+   "Keep the heels down and the chest up.",
+   "Let the knees track over the toes."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "pvc-pass-through": {
+  "kind": "mobility",
+  "patterns": [
+   "joint_mobility"
+  ],
+  "targets": {
+   "primary": [
+    "shoulders",
+    "chest"
+   ],
+   "secondary": [
+    "upper_back"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "cool_down"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    10,
+    15
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 10,
+  "load": "none",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "pvc_pipe",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "banded-pass-through",
+   "around-the-world-arm-circles"
+  ],
+  "related": [
+   "banded-pass-through"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Stand tall and hold a PVC pipe in front of the hips in a very wide grip. Keep the arms straight and lift the pipe up over the head and down behind the back until it touches the buttocks. Bring it back the same way.",
+  "cues": [
+   "Widen the grip if the arms have to bend.",
+   "Keep the ribs down and do not arch the back.",
+   "Move slowly through the full circle."
+  ],
+  "confidence": "high",
+  "notes": "The gym also writes 'PVC Pass Throughs in Bottom of Squat'; that variant is folded in here."
+ },
+ "pvc-pass-through-on-stomach": {
+  "kind": "mobility",
+  "patterns": [
+   "joint_mobility"
+  ],
+  "targets": {
+   "primary": [
+    "shoulders",
+    "upper_back"
+   ],
+   "secondary": [
+    "chest",
+    "lower_back"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "cool_down"
+  ],
+  "position": "prone",
+  "end_position": "prone",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    12
+   ]
+  },
+  "rep_s": 4,
+  "setup_s": 10,
+  "load": "none",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "pvc_pipe",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "prone-snow-angel",
+   "prone-arm-sweep"
+  ],
+  "related": [
+   "pvc-pass-through"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 2,
+  "description": "Lie face down with a PVC pipe held in a wide grip on the floor in front of the head. Lift the pipe and the chest a little, then carry the pipe over the head and down behind you to the lower back with straight arms. Bring it back the same way.",
+  "cues": [
+   "Use a wide grip so the arms stay straight.",
+   "Keep the forehead low and the neck long.",
+   "Go only as far as the shoulders allow."
+  ],
+  "confidence": "medium",
+  "notes": "Gym name only; read as a pass through done lying face down."
+ },
+ "abmat-sit-up": {
+  "kind": "strength",
+  "patterns": [
+   "core_flex"
+  ],
+  "targets": {
+   "primary": [
+    "core"
+   ],
+   "secondary": [
+    "hip_flexors"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "conditioning"
+  ],
+  "position": "supine",
+  "end_position": "supine",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    15,
+    30
+   ]
+  },
+  "rep_s": 2,
+  "setup_s": 10,
+  "load": "bodyweight",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "abmat",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "sit-up",
+   "crunch"
+  ],
+  "related": [
+   "weighted-ab-mat-sit-up",
+   "sit-up",
+   "ghd-sit-up"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Lie on your back with an AbMat under the lower back, the soles of the feet together and the knees falling out. Reach the arms overhead to the floor, then swing them forward and sit all the way up to touch the floor past the feet. Roll back down until the hands touch the floor behind you.",
+  "cues": [
+   "Use the arm swing to start each rep.",
+   "Touch the floor past the feet at the top.",
+   "Roll down with control over the AbMat."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "foam-roller-hamstring-curl": {
+  "kind": "strength",
+  "patterns": [
+   "isolation_lower",
+   "bridge"
+  ],
+  "targets": {
+   "primary": [
+    "hamstrings",
+    "glutes"
+   ],
+   "secondary": [
+    "core",
+    "calves"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "supine",
+  "end_position": "supine",
+  "side_mode": "both",
+  "dose_modes": [
+   "work_time",
+   "reps"
+  ],
+  "default_mode": "work_time",
+  "typical": {
+   "work_s": [
+    30,
+    45
+   ],
+   "reps": [
+    8,
+    15
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 10,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "foam_roller",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "glute-bridge",
+   "hamstring-curl-slider"
+  ],
+  "related": [
+   "hamstring-curl-slider",
+   "medicine-ball-hamstring-curl"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Lie on your back with the heels on a foam roller and the legs nearly straight. Lift the hips into a bridge, then pull the heels toward the buttocks so the roller rolls in. Roll it back out to straight legs while the hips stay up.",
+  "cues": [
+   "Keep the hips high through every rep.",
+   "Pull with the backs of the legs, not the lower back.",
+   "Roll out slowly."
+  ],
+  "confidence": "medium",
+  "notes": "Gym name only, measured mostly in time."
+ },
+ "pvc-sit-up": {
+  "kind": "strength",
+  "patterns": [
+   "core_flex"
+  ],
+  "targets": {
+   "primary": [
+    "core"
+   ],
+   "secondary": [
+    "hip_flexors",
+    "shoulders"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "conditioning"
+  ],
+  "position": "supine",
+  "end_position": "supine",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    10,
+    20
+   ]
+  },
+  "rep_s": 2.5,
+  "setup_s": 10,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "pvc_pipe",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "sit-up",
+   "crunch"
+  ],
+  "related": [
+   "sit-up",
+   "overhead-plate-sit-up"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Lie on your back with the knees bent and hold a PVC pipe overhead with straight arms. Sit all the way up while the arms and pipe stay in line with the ears, until the pipe is over the hips. Roll back down with control.",
+  "cues": [
+   "Keep the arms straight beside the ears.",
+   "Sit up in one smooth motion.",
+   "Lower the back slowly to the floor."
+  ],
+  "confidence": "low",
+  "notes": "Gym name only, used once. Read as a sit up with the pipe held overhead; it may be a different drill."
+ },
+ "hamstring-curl-slider": {
+  "kind": "strength",
+  "patterns": [
+   "isolation_lower",
+   "bridge"
+  ],
+  "targets": {
+   "primary": [
+    "hamstrings",
+    "glutes"
+   ],
+   "secondary": [
+    "core",
+    "calves"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "supine",
+  "end_position": "supine",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    12
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 10,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "sliders",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "glute-bridge",
+   "foam-roller-hamstring-curl"
+  ],
+  "related": [
+   "foam-roller-hamstring-curl",
+   "medicine-ball-hamstring-curl"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Lie on your back with the knees bent and the heels on sliders. Lift the hips into a bridge, then slide the heels away until the legs are nearly straight. Pull the heels back in while the hips stay up.",
+  "cues": [
+   "Keep the hips lifted the whole time.",
+   "Slide out slowly and pull in hard.",
+   "Do half the range if the hamstrings cramp."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "bear-plank-opposite-arm-and-leg-lift": {
+  "kind": "balance",
+  "patterns": [
+   "core_brace",
+   "balance"
+  ],
+  "targets": {
+   "primary": [
+    "core",
+    "shoulders"
+   ],
+   "secondary": [
+    "glutes",
+    "lower_back"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "circuit"
+  ],
+  "position": "all_fours",
+  "end_position": "all_fours",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "hold",
+   "reps"
+  ],
+  "default_mode": "hold",
+  "typical": {
+   "hold_s": [
+    15,
+    30
+   ],
+   "reps": [
+    6,
+    10
+   ]
+  },
+  "rep_s": 4,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "bird-dog",
+   "bear-plank"
+  ],
+  "related": [
+   "bird-dog"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Start on hands and knees with the toes tucked and lift the knees to hover just above the mat. Reach one hand forward and stretch the opposite leg back, and hold your balance. Return the hand and foot to the mat and change sides.",
+  "cues": [
+   "Keep the back flat and the hips level.",
+   "Look at the floor to help the balance.",
+   "Reach farther to make it harder."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "bird-dog": {
+  "kind": "balance",
+  "patterns": [
+   "core_brace",
+   "balance"
+  ],
+  "targets": {
+   "primary": [
+    "core",
+    "glutes"
+   ],
+   "secondary": [
+    "lower_back",
+    "shoulders"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "circuit",
+   "cool_down"
+  ],
+  "position": "all_fours",
+  "end_position": "all_fours",
+  "side_mode": "either",
+  "dose_modes": [
+   "reps",
+   "hold"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    12
+   ],
+   "hold_s": [
+    15,
+    30
+   ]
+  },
+  "rep_s": 4,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "prone-opposite-arm-and-leg-lift",
+   "dead-bug"
+  ],
+  "related": [
+   "bear-plank-opposite-arm-and-leg-lift"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Start on hands and knees with a flat back. Reach one arm forward and the opposite leg straight back until both are level with the body. Pause, bring them back down and switch sides, or hold one side for the set.",
+  "cues": [
+   "Keep the hips level as the leg reaches back.",
+   "Reach long rather than high.",
+   "Move slowly and pause at full reach."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "chair-to-warrior-iii": {
+  "kind": "balance",
+  "patterns": [
+   "balance",
+   "hinge"
+  ],
+  "targets": {
+   "primary": [
+    "glutes",
+    "hamstrings",
+    "core"
+   ],
+   "secondary": [
+    "quads",
+    "ankles"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "circuit"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    5,
+    8
+   ]
+  },
+  "rep_s": 5,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "warrior-iii",
+   "chair-pose"
+  ],
+  "related": [
+   "warrior-iii",
+   "chair-pose"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Start in Chair Pose with the knees bent and the arms reaching up. Draw one knee toward the chest, then tip forward and extend that leg straight back into Warrior III. Bring the knee back in and land both feet in Chair Pose again.",
+  "cues": [
+   "Move slowly and with control.",
+   "Keep the hips square to the floor.",
+   "If you lose the balance, reset and carry on."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "half-moon-pose": {
+  "kind": "yoga_pose",
+  "patterns": [
+   "pose_flow",
+   "balance"
+  ],
+  "targets": {
+   "primary": [
+    "glutes",
+    "hips",
+    "obliques"
+   ],
+   "secondary": [
+    "hamstrings",
+    "core",
+    "ankles"
+   ]
+  },
+  "fits": [
+   "flow",
+   "hold_sequence"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "hold"
+  ],
+  "default_mode": "hold",
+  "typical": {
+   "hold_s": [
+    20,
+    40
+   ]
+  },
+  "rep_s": null,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "warrior-ii",
+   "standing-back-leg-lift"
+  ],
+  "related": [],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 2,
+  "description": "From Warrior II, shift the weight onto the front foot and place the fingertips of that side on the mat ahead. Lift the back leg to hip height and stack the hips on top of each other, with the top arm reaching up. Hold, then step back down.",
+  "cues": [
+   "Flex the lifted foot.",
+   "Open the chest toward the side.",
+   "Rest the hand on a block if the floor is too far."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "single-leg-balance-drill": {
+  "kind": "balance",
+  "patterns": [
+   "balance"
+  ],
+  "targets": {
+   "primary": [
+    "ankles",
+    "feet"
+   ],
+   "secondary": [
+    "glutes",
+    "core"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "hold_sequence"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "hold"
+  ],
+  "default_mode": "hold",
+  "typical": {
+   "hold_s": [
+    30,
+    60
+   ]
+  },
+  "rep_s": null,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [],
+  "related": [],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Stand on one bare foot with the knee slightly soft. Bend the other knee so that foot lifts off the floor behind you, and let the arms drift out to the sides. Stay steady for the whole set, then change legs.",
+  "cues": [
+   "Spread the toes and press the whole foot into the floor.",
+   "Keep the hips level.",
+   "Stand on a cushion to make it harder."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "standing-back-leg-lift": {
+  "kind": "balance",
+  "patterns": [
+   "isolation_lower",
+   "balance"
+  ],
+  "targets": {
+   "primary": [
+    "glutes"
+   ],
+   "secondary": [
+    "hamstrings",
+    "core",
+    "ankles"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "circuit"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "hold",
+   "work_time"
+  ],
+  "default_mode": "hold",
+  "typical": {
+   "hold_s": [
+    10,
+    20
+   ],
+   "work_s": [
+    15,
+    30
+   ]
+  },
+  "rep_s": null,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "single-leg-balance-drill"
+  ],
+  "related": [],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Stand tall on one leg and reach the other leg straight back with the foot just off the mat. Hold it there, or pulse it up a little at a time. Lower the foot and change legs.",
+  "cues": [
+   "Keep the trunk upright.",
+   "Squeeze the glute of the lifted leg.",
+   "The height does not matter; keep the foot off the mat."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "standing-knee-to-chest": {
+  "kind": "balance",
+  "patterns": [
+   "balance",
+   "stretch"
+  ],
+  "targets": {
+   "primary": [
+    "hips",
+    "glutes"
+   ],
+   "secondary": [
+    "ankles",
+    "core"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "cool_down"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "either",
+  "dose_modes": [
+   "hold",
+   "reps"
+  ],
+  "default_mode": "hold",
+  "typical": {
+   "hold_s": [
+    10,
+    20
+   ],
+   "reps": [
+    6,
+    10
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "single-knee-to-chest"
+  ],
+  "related": [
+   "single-knee-to-chest"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Stand tall on one leg. Lift the other knee and hug it toward the chest with both hands. Hold, then lower the foot and change legs, or alternate legs each rep.",
+  "cues": [
+   "Stand tall through the standing leg.",
+   "Pull the knee in without rounding the back.",
+   "Fix your eyes on one point for balance."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "hip-aeroplane-supported": {
+  "kind": "balance",
+  "patterns": [
+   "joint_mobility",
+   "balance"
+  ],
+  "targets": {
+   "primary": [
+    "glutes",
+    "hips"
+   ],
+   "secondary": [
+    "hamstrings",
+    "outer_thighs",
+    "core"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    5,
+    8
+   ]
+  },
+  "rep_s": 4,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [],
+  "related": [],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 2,
+  "description": "Stand on one leg and fold forward until the hands rest on the floor, with the other leg reaching straight back. Roll the hips open so the back leg swings up and out toward the ceiling, then roll them closed until the hips face the floor again.",
+  "cues": [
+   "Let the hands take only a little weight.",
+   "Turn from the standing hip, not from the back.",
+   "Keep the lifted leg long."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "tiptoe-squat": {
+  "kind": "balance",
+  "patterns": [
+   "balance",
+   "squat"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "calves"
+   ],
+   "secondary": [
+    "ankles",
+    "feet",
+    "core"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow"
+  ],
+  "position": "deep_squat",
+  "end_position": "deep_squat",
+  "side_mode": "both",
+  "dose_modes": [
+   "hold"
+  ],
+  "default_mode": "hold",
+  "typical": {
+   "hold_s": [
+    15,
+    30
+   ]
+  },
+  "rep_s": null,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "chair-pose-heel-raise",
+   "chair-pose"
+  ],
+  "related": [],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 2,
+  "description": "Stand with the feet and knees together, lift the heels and reach the arms forward. Slowly lower the hips toward the heels and balance on the balls of the feet. Hold, then rise back up with control.",
+  "cues": [
+   "Keep the knees together.",
+   "Lower slowly.",
+   "Keep the chest lifted and the core tight."
+  ],
+  "confidence": "high",
+  "notes": "The hold is at the bottom of the squat, on the toes: deep_squat."
+ },
+ "warrior-iii": {
+  "kind": "balance",
+  "patterns": [
+   "balance",
+   "hinge"
+  ],
+  "targets": {
+   "primary": [
+    "glutes",
+    "hamstrings",
+    "core"
+   ],
+   "secondary": [
+    "ankles",
+    "lower_back"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "circuit",
+   "hold_sequence"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "hold",
+   "reps",
+   "work_time"
+  ],
+  "default_mode": "hold",
+  "typical": {
+   "hold_s": [
+    15,
+    30
+   ],
+   "reps": [
+    6,
+    10
+   ],
+   "work_s": [
+    20,
+    30
+   ]
+  },
+  "rep_s": 4,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "standing-back-leg-lift",
+   "single-leg-balance-drill"
+  ],
+  "related": [],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Stand on one leg and tip the body forward while the other leg reaches straight back, until body and leg are level with the floor. Hold, pulse the back leg, or move in and out of the pose from a standing knee lift. Change legs after the set.",
+  "cues": [
+   "Keep the hips square to the floor.",
+   "Reach long through the head and the back heel.",
+   "Tighten the core to help the balance."
+  ],
+  "confidence": "high",
+  "notes": "The playlist alias 'Single-Leg Deadlift' is the bodyweight version; the loaded version stays in single-leg-romanian-deadlift."
+ },
+ "breath-of-fire": {
+  "kind": "breath",
+  "patterns": [
+   "breath"
+  ],
+  "targets": {
+   "primary": [
+    "core"
+   ],
+   "secondary": []
+  },
+  "fits": [
+   "warm_up",
+   "flow"
+  ],
+  "position": "kneeling",
+  "end_position": "kneeling",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps",
+   "work_time"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    20,
+    50
+   ],
+   "work_s": [
+    30,
+    60
+   ]
+  },
+  "rep_s": 0.5,
+  "setup_s": 0,
+  "load": "none",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "diaphragmatic-breathing"
+  ],
+  "related": [],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 2,
+  "description": "Sit tall on the heels with the hands on the belly. Breathe in through the nose, then breathe out in short, sharp bursts through the nose by snapping the belly in. Let each breath in happen on its own between the bursts.",
+  "cues": [
+   "Snap the belly in on each breath out.",
+   "Keep the bursts quick and even.",
+   "Sit cross-legged if kneeling hurts the knees."
+  ],
+  "confidence": "high",
+  "notes": "Energising breath; not given cool_down on purpose."
+ },
+ "diaphragmatic-breathing": {
+  "kind": "breath",
+  "patterns": [
+   "breath"
+  ],
+  "targets": {
+   "primary": [
+    "core"
+   ],
+   "secondary": []
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "hold_sequence",
+   "cool_down"
+  ],
+  "position": "seated",
+  "end_position": "seated",
+  "side_mode": "both",
+  "dose_modes": [
+   "hold"
+  ],
+  "default_mode": "hold",
+  "typical": {
+   "hold_s": [
+    60,
+    120
+   ]
+  },
+  "rep_s": null,
+  "setup_s": 0,
+  "load": "none",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "rib-cage-breathing",
+   "easy-pose"
+  ],
+  "related": [],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Sit cross-legged and tall with the hands on the knees. Breathe in slowly through the nose so the belly swells, then breathe out slowly and let it fall, with the chest and shoulders quiet.",
+  "cues": [
+   "Let the belly move, not the chest.",
+   "Make each breath out longer than the breath in.",
+   "Keep the shoulders soft."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "easy-pose": {
+  "kind": "breath",
+  "patterns": [
+   "breath",
+   "pose_flow"
+  ],
+  "targets": {
+   "primary": [
+    "hips",
+    "spine"
+   ],
+   "secondary": []
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "hold_sequence",
+   "cool_down"
+  ],
+  "position": "seated",
+  "end_position": "seated",
+  "side_mode": "both",
+  "dose_modes": [
+   "hold"
+  ],
+  "default_mode": "hold",
+  "typical": {
+   "hold_s": [
+    30,
+    90
+   ]
+  },
+  "rep_s": null,
+  "setup_s": 0,
+  "load": "none",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "diaphragmatic-breathing"
+  ],
+  "related": [],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Sit tall with the legs crossed and the hands on the knees or together at the heart. Stay still and take slow, deep breaths in and out.",
+  "cues": [
+   "Drop the shoulders away from the ears.",
+   "Lengthen the neck and the spine.",
+   "Close the eyes if you like."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "kneeling-overhead-reach": {
+  "kind": "breath",
+  "patterns": [
+   "breath",
+   "stretch"
+  ],
+  "targets": {
+   "primary": [
+    "shoulders",
+    "spine"
+   ],
+   "secondary": []
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "cool_down"
+  ],
+  "position": "kneeling",
+  "end_position": "kneeling",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps",
+   "hold"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    3,
+    6
+   ],
+   "hold_s": [
+    10,
+    20
+   ]
+  },
+  "rep_s": 5,
+  "setup_s": 0,
+  "load": "none",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "seated-overhead-reach",
+   "upward-salute"
+  ],
+  "related": [
+   "seated-overhead-reach",
+   "upward-salute"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Kneel tall, or sit on the heels. Breathe in as you raise both arms overhead and grow tall, then breathe out and bring the hands together at the heart.",
+  "cues": [
+   "Fill the lungs as the arms go up.",
+   "Reach as high as you can.",
+   "Breathe out slowly as the hands come down."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "mountain-pose": {
+  "kind": "breath",
+  "patterns": [
+   "breath",
+   "pose_flow"
+  ],
+  "targets": {
+   "primary": [
+    "core",
+    "spine"
+   ],
+   "secondary": [
+    "feet",
+    "shoulders"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "hold_sequence",
+   "cool_down"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "hold"
+  ],
+  "default_mode": "hold",
+  "typical": {
+   "hold_s": [
+    15,
+    45
+   ]
+  },
+  "rep_s": null,
+  "setup_s": 0,
+  "load": "none",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "upward-salute"
+  ],
+  "related": [],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Stand tall with the feet together and the arms by the sides. Roll the shoulders back, close the eyes if you like, and take slow, deep breaths.",
+  "cues": [
+   "Press evenly through both feet.",
+   "Drop the shoulders away from the ears.",
+   "Stand tall through the crown of the head."
+  ],
+  "confidence": "high",
+  "notes": "The source target 'full_body' was replaced by core and spine."
+ },
+ "rib-cage-breathing": {
+  "kind": "breath",
+  "patterns": [
+   "breath",
+   "core_brace"
+  ],
+  "targets": {
+   "primary": [
+    "core"
+   ],
+   "secondary": [
+    "lower_back"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "hold_sequence",
+   "cool_down"
+  ],
+  "position": "supine",
+  "end_position": "supine",
+  "side_mode": "both",
+  "dose_modes": [
+   "hold",
+   "reps"
+  ],
+  "default_mode": "hold",
+  "typical": {
+   "hold_s": [
+    30,
+    60
+   ],
+   "reps": [
+    5,
+    10
+   ]
+  },
+  "rep_s": 6,
+  "setup_s": 0,
+  "load": "none",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "diaphragmatic-breathing"
+  ],
+  "related": [],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Lie on your back with the knees bent, or the legs in tabletop, and the hands on the ribs. Breathe in and let the ribs widen, then breathe out, draw the ribs in and press the lower back gently into the mat.",
+  "cues": [
+   "Feel the ribs move under the hands.",
+   "Press the lower back down as you breathe out.",
+   "Do not force a full pelvic tuck."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "seated-overhead-reach": {
+  "kind": "breath",
+  "patterns": [
+   "breath",
+   "stretch"
+  ],
+  "targets": {
+   "primary": [
+    "shoulders",
+    "spine"
+   ],
+   "secondary": []
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "cool_down"
+  ],
+  "position": "seated",
+  "end_position": "seated",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps",
+   "hold"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    3,
+    6
+   ],
+   "hold_s": [
+    10,
+    20
+   ]
+  },
+  "rep_s": 5,
+  "setup_s": 0,
+  "load": "none",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "kneeling-overhead-reach",
+   "upward-salute"
+  ],
+  "related": [
+   "upward-salute"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Sit tall with the legs crossed. Breathe in and sweep both arms up overhead, then breathe out and bring the hands down to the heart.",
+  "cues": [
+   "Sit up tall on the sit bones.",
+   "Reach a little higher on each breath.",
+   "Fill the lungs fully on the breath in."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "upward-salute": {
+  "kind": "breath",
+  "patterns": [
+   "breath",
+   "stretch"
+  ],
+  "targets": {
+   "primary": [
+    "shoulders",
+    "spine"
+   ],
+   "secondary": []
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "cool_down"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps",
+   "hold",
+   "work_time"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    3,
+    6
+   ],
+   "hold_s": [
+    10,
+    20
+   ],
+   "work_s": [
+    20,
+    40
+   ]
+  },
+  "rep_s": 5,
+  "setup_s": 0,
+  "load": "none",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "seated-overhead-reach",
+   "kneeling-overhead-reach"
+  ],
+  "related": [],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Stand tall with the arms by the sides. Breathe in as you reach both arms up overhead, then breathe out as you lower the hands to the sides or to the heart.",
+  "cues": [
+   "Take big, full breaths.",
+   "Breathe out as the arms come down.",
+   "Keep the shoulders away from the ears."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "bear-plank-jack": {
+  "kind": "cardio",
+  "patterns": [
+   "jump",
+   "core_brace"
+  ],
+  "targets": {
+   "primary": [
+    "core",
+    "shoulders"
+   ],
+   "secondary": [
+    "outer_thighs",
+    "inner_thighs",
+    "quads"
+   ]
+  },
+  "fits": [
+   "flow",
+   "circuit",
+   "conditioning"
+  ],
+  "position": "all_fours",
+  "end_position": "all_fours",
+  "side_mode": "both",
+  "dose_modes": [
+   "work_time",
+   "reps"
+  ],
+  "default_mode": "work_time",
+  "typical": {
+   "work_s": [
+    20,
+    40
+   ],
+   "reps": [
+    10,
+    20
+   ]
+  },
+  "rep_s": 1,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "bear-plank",
+   "plank-jack"
+  ],
+  "related": [
+   "plank-jack"
+  ],
+  "intensity": 3,
+  "impact": "low",
+  "skill": 1,
+  "description": "Start on hands and knees with the toes tucked and lift the knees to hover just above the mat. Jump both feet out wide and back in while the knees stay off the mat and the back stays flat.",
+  "cues": [
+   "Land softly on the toes.",
+   "Keep the knees hovering the whole time.",
+   "Breathe out as you jump."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "boxer-squat-tap": {
+  "kind": "cardio",
+  "patterns": [
+   "squat"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "hamstrings",
+    "calves",
+    "core"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "circuit",
+   "conditioning"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "alternating",
+  "dose_modes": [
+   "work_time",
+   "reps"
+  ],
+  "default_mode": "work_time",
+  "typical": {
+   "work_s": [
+    30,
+    60
+   ],
+   "reps": [
+    10,
+    20
+   ]
+  },
+  "rep_s": 2,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "squat"
+  ],
+  "related": [],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Stand with the feet apart and the fingers laced behind the back. Bend the knees and drop low, as if ducking under a rope, then stand up and tap one foot out to the side. Repeat and tap the other foot.",
+  "cues": [
+   "Sink as low as you can.",
+   "Tap the toe each time you come up.",
+   "Speed up once the move feels smooth."
+  ],
+  "confidence": "medium",
+  "notes": "The playlist description does not say which way the foot taps; read as a tap out to the side, alternating."
+ }
+}

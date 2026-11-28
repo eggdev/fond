@@ -1,0 +1,1061 @@
+{
+  "video_id": "epxu0eFPjRM",
+  "title": "Yogalates: Pilates Yoga Fusion ♥ Yoga Workout",
+  "url": "https://www.youtube.com/watch?v=epxu0eFPjRM",
+  "duration_s": 1292,
+  "workout_start_s": 68,
+  "workout_end_s": 1226,
+  "style": "fusion",
+  "focus": [
+    "glutes",
+    "hamstrings",
+    "core",
+    "hips"
+  ],
+  "equipment": [],
+  "notes": "The first block (half roll back hold, hamstring stretch, single-leg bridge lifts, tiptoe bridge hold, bridge pulses, hip stretches, twist, single leg stretch work, seated forward fold) runs with the left leg first and then the right leg. On the first side the leg switches are done with bent knees; on the second side with straight legs. For the single-leg bridge moves, the side is the lifted leg.",
+  "segments": [
+    {
+      "n": 1,
+      "start_s": 68,
+      "end_s": 92,
+      "phase": "warmup",
+      "name": "Seated Cat-Cow",
+      "exercise_id": "seated-cat-cow",
+      "kind": "mobility",
+      "mode": "reps",
+      "position": "seated",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "spine",
+        "upper_back"
+      ],
+      "description": "Sit tall on the mat. Round the spine and tuck the chin, then arch the back and open the upper back. Repeat with the breath and hold the arch for a few seconds.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 2,
+      "start_s": 92,
+      "end_s": 121,
+      "phase": "main",
+      "name": "Half Roll Back",
+      "exercise_id": "half-roll-back",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "seated",
+      "side": "left",
+      "reps": null,
+      "variation": "one leg extended",
+      "targets": [
+        "core",
+        "quads"
+      ],
+      "description": "Sit with the knees bent and reach the arms forward. Hollow the belly, round the spine and lean back about halfway. Extend the left leg straight and hold.",
+      "cues": [
+        "Keep the shoulders down",
+        "Engage the thigh of the lifted leg"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 3,
+      "start_s": 121,
+      "end_s": 143,
+      "phase": "main",
+      "name": "Supine Hamstring Stretch",
+      "exercise_id": "supine-hamstring-stretch",
+      "kind": "stretch",
+      "mode": "hold",
+      "position": "supine",
+      "side": "left",
+      "reps": null,
+      "targets": [
+        "hamstrings"
+      ],
+      "description": "Hold the left leg at the knee or ankle and draw it toward the body, then roll the back slowly down to the mat. Keep holding the leg to stretch the hamstring.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 4,
+      "start_s": 143,
+      "end_s": 172,
+      "phase": "main",
+      "name": "Single-Leg Glute Bridge",
+      "exercise_id": "single-leg-glute-bridge",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "left",
+      "reps": 8,
+      "variation": "arms reaching up",
+      "targets": [
+        "glutes",
+        "hamstrings"
+      ],
+      "description": "Lie on the back with the right foot planted and the left leg extended up. Reach the arms up, lift the pelvis, then lower it.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 5,
+      "start_s": 172,
+      "end_s": 187,
+      "phase": "main",
+      "name": "Single-Leg Glute Bridge",
+      "exercise_id": "single-leg-glute-bridge",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "supine",
+      "side": "left",
+      "reps": null,
+      "variation": "standing heel lifted",
+      "targets": [
+        "hamstrings",
+        "calves",
+        "glutes"
+      ],
+      "description": "Hold the single-leg bridge at the top with the left leg up. Lift the heel of the standing foot so you balance on the toes.",
+      "cues": [
+        "Do not drop the lifted leg"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 6,
+      "start_s": 187,
+      "end_s": 207,
+      "phase": "main",
+      "name": "Single-Leg Glute Bridge",
+      "exercise_id": "single-leg-glute-bridge",
+      "kind": "strength",
+      "mode": "pulse",
+      "position": "supine",
+      "side": "left",
+      "reps": 16,
+      "variation": "lifted knee bent",
+      "targets": [
+        "glutes",
+        "hamstrings"
+      ],
+      "description": "Lower the standing heel and bend the lifted left knee. Keep the hips high and pulse them up in small movements.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 7,
+      "start_s": 207,
+      "end_s": 225,
+      "phase": "main",
+      "name": "Single Knee to Chest",
+      "exercise_id": "single-knee-to-chest",
+      "kind": "stretch",
+      "mode": "hold",
+      "position": "supine",
+      "side": "left",
+      "reps": null,
+      "targets": [
+        "hips",
+        "lower_back"
+      ],
+      "description": "Lower the hips, extend the right leg on the mat and pull the left knee into the chest. Rock the knee gently side to side if it feels good.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 8,
+      "start_s": 225,
+      "end_s": 236,
+      "phase": "main",
+      "name": "Open Knee Hip Stretch",
+      "exercise_id": "open-knee-hip-stretch",
+      "kind": "stretch",
+      "mode": "hold",
+      "position": "supine",
+      "side": "left",
+      "reps": null,
+      "targets": [
+        "hips"
+      ],
+      "description": "Lying on the back, open the bent left knee out to the side and pull it up toward the left shoulder.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 9,
+      "start_s": 236,
+      "end_s": 251,
+      "phase": "main",
+      "name": "Supine Spinal Twist",
+      "exercise_id": "supine-spinal-twist",
+      "kind": "stretch",
+      "mode": "hold",
+      "position": "supine",
+      "side": "left",
+      "reps": null,
+      "targets": [
+        "spine",
+        "lower_back",
+        "hips"
+      ],
+      "description": "Lying on the back, take the bent left knee across the body and turn the head to look the other way. Breathe deeply.",
+      "cues": [],
+      "confidence": "medium"
+    },
+    {
+      "n": 10,
+      "start_s": 251,
+      "end_s": 281,
+      "phase": "main",
+      "name": "Scissors",
+      "exercise_id": "scissors",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "supine",
+      "side": "left",
+      "reps": null,
+      "targets": [
+        "core",
+        "hamstrings"
+      ],
+      "description": "Lie on the back, extend the left leg up and pull it toward you as you lift the head and shoulders. Lift the right leg slightly off the ground and hold.",
+      "cues": [
+        "Reach the forehead toward the knee",
+        "Pull the leg in as far as possible"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 11,
+      "start_s": 281,
+      "end_s": 306,
+      "phase": "main",
+      "name": "Single Leg Stretch",
+      "exercise_id": "single-leg-stretch",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "alternating",
+      "reps": 16,
+      "targets": [
+        "core"
+      ],
+      "description": "With the head and shoulders lifted, draw one bent knee into the chest while the other leg extends, then switch legs.",
+      "cues": [
+        "Do not rush"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 12,
+      "start_s": 306,
+      "end_s": 354,
+      "phase": "main",
+      "name": "Seated Forward Fold",
+      "exercise_id": "seated-forward-fold",
+      "kind": "stretch",
+      "mode": "hold",
+      "position": "seated",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "hamstrings",
+        "lower_back"
+      ],
+      "description": "Reach the arms overhead and roll up to sit with straight legs. Exhale and fold forward, holding the big toes, the ankles or behind the knees.",
+      "cues": [
+        "Fold from the hips, not the lower back",
+        "Bend the knees slightly if needed",
+        "Sink a little deeper with each exhale"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 13,
+      "start_s": 357,
+      "end_s": 378,
+      "phase": "main",
+      "name": "Reverse Plank",
+      "exercise_id": "reverse-plank",
+      "kind": "yoga_pose",
+      "mode": "hold",
+      "position": "seated",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "glutes",
+        "shoulders",
+        "hamstrings"
+      ],
+      "description": "Sit with the legs extended and the hands on the mat behind you. Lift the pelvis so the body forms a line facing up and let the head drop back.",
+      "cues": [
+        "Squeeze the glutes"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 14,
+      "start_s": 378,
+      "end_s": 404,
+      "phase": "main",
+      "name": "Half Roll Back",
+      "exercise_id": "half-roll-back",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "seated",
+      "side": "right",
+      "reps": null,
+      "variation": "one leg extended",
+      "targets": [
+        "core",
+        "quads"
+      ],
+      "description": "Sit with the knees bent and reach the arms forward. Scoop the belly, round the spine and lean back halfway. Extend the right leg straight and hold.",
+      "cues": [
+        "Keep the shoulders down",
+        "Squeeze the knees together"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 15,
+      "start_s": 404,
+      "end_s": 430,
+      "phase": "main",
+      "name": "Supine Hamstring Stretch",
+      "exercise_id": "supine-hamstring-stretch",
+      "kind": "stretch",
+      "mode": "hold",
+      "position": "supine",
+      "side": "right",
+      "reps": null,
+      "targets": [
+        "hamstrings"
+      ],
+      "description": "Hold the right leg and pull it up, then roll slowly down to the floor with control. Once on the back, extend the leg up and stretch it.",
+      "cues": [
+        "Bend the knee or keep it straight on the way down"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 16,
+      "start_s": 430,
+      "end_s": 455,
+      "phase": "main",
+      "name": "Single-Leg Glute Bridge",
+      "exercise_id": "single-leg-glute-bridge",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "right",
+      "reps": 8,
+      "variation": "arms reaching up",
+      "targets": [
+        "glutes",
+        "hamstrings"
+      ],
+      "description": "Lie on the back with the left foot planted and the right leg extended up with the toes pointed. Reach the arms up, lift the pelvis, then lower it.",
+      "cues": [
+        "Lift the hips as high as you can",
+        "Squeeze the glutes"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 17,
+      "start_s": 455,
+      "end_s": 472,
+      "phase": "main",
+      "name": "Single-Leg Glute Bridge",
+      "exercise_id": "single-leg-glute-bridge",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "supine",
+      "side": "right",
+      "reps": null,
+      "variation": "standing heel lifted",
+      "targets": [
+        "hamstrings",
+        "calves",
+        "glutes"
+      ],
+      "description": "Hold the single-leg bridge at the top with the right leg up. Lift the heel of the standing foot so you balance on the toes.",
+      "cues": [
+        "Lift the hips as high as you can toward the sky"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 18,
+      "start_s": 472,
+      "end_s": 494,
+      "phase": "main",
+      "name": "Single-Leg Glute Bridge",
+      "exercise_id": "single-leg-glute-bridge",
+      "kind": "strength",
+      "mode": "pulse",
+      "position": "supine",
+      "side": "right",
+      "reps": 16,
+      "variation": "lifted knee bent",
+      "targets": [
+        "glutes",
+        "hamstrings"
+      ],
+      "description": "Bend the lifted right knee toward the chest and lower the standing heel. Keep the hips high and pulse them up in small movements.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 19,
+      "start_s": 494,
+      "end_s": 508,
+      "phase": "main",
+      "name": "Single Knee to Chest",
+      "exercise_id": "single-knee-to-chest",
+      "kind": "stretch",
+      "mode": "hold",
+      "position": "supine",
+      "side": "right",
+      "reps": null,
+      "targets": [
+        "hips",
+        "lower_back"
+      ],
+      "description": "Lower the hips, extend the left leg on the mat and pull the right knee into the chest. Rock the knee gently if it feels good.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 20,
+      "start_s": 508,
+      "end_s": 536,
+      "phase": "main",
+      "name": "Open Knee Hip Stretch",
+      "exercise_id": "open-knee-hip-stretch",
+      "kind": "stretch",
+      "mode": "hold",
+      "position": "supine",
+      "side": "right",
+      "reps": null,
+      "targets": [
+        "hips"
+      ],
+      "description": "Lying on the back, hug the bent right knee and pull it out to the side toward the shoulder. Take deep breaths.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 21,
+      "start_s": 536,
+      "end_s": 562,
+      "phase": "main",
+      "name": "Supine Spinal Twist",
+      "exercise_id": "supine-spinal-twist",
+      "kind": "stretch",
+      "mode": "hold",
+      "position": "supine",
+      "side": "right",
+      "reps": null,
+      "targets": [
+        "spine",
+        "lower_back",
+        "hips"
+      ],
+      "description": "Lying on the back, take the bent right knee across the body and open the right arm out to the side. Look over the right shoulder and breathe.",
+      "cues": [
+        "Let go of tension with each exhale"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 22,
+      "start_s": 562,
+      "end_s": 585,
+      "phase": "main",
+      "name": "Scissors",
+      "exercise_id": "scissors",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "supine",
+      "side": "right",
+      "reps": null,
+      "targets": [
+        "core",
+        "hamstrings"
+      ],
+      "description": "Lie on the back, extend the right leg up and pull it close as you lift the head and shoulders. Lift the left leg off the mat and hold.",
+      "cues": [
+        "Reach the forehead toward the knee"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 23,
+      "start_s": 585,
+      "end_s": 614,
+      "phase": "main",
+      "name": "Scissors",
+      "exercise_id": "scissors",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "alternating",
+      "reps": 16,
+      "targets": [
+        "core",
+        "hamstrings"
+      ],
+      "description": "With the head and shoulders lifted and both legs straight, pull one leg toward you while the other hovers low, then switch the legs.",
+      "cues": [
+        "Drop the head down to modify"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 24,
+      "start_s": 614,
+      "end_s": 655,
+      "phase": "main",
+      "name": "Seated Forward Fold",
+      "exercise_id": "seated-forward-fold",
+      "kind": "stretch",
+      "mode": "hold",
+      "position": "seated",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "hamstrings",
+        "lower_back"
+      ],
+      "description": "Lower down, reach the arms overhead and roll up to sit with straight legs. Fold forward over the legs and breathe.",
+      "cues": [
+        "Fold from the hips, not the back",
+        "Bend the knees if you have to"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 25,
+      "start_s": 662,
+      "end_s": 708,
+      "phase": "main",
+      "name": "Seated Side Bend",
+      "exercise_id": "seated-side-bend",
+      "kind": "stretch",
+      "mode": "hold",
+      "position": "seated",
+      "side": "side_a",
+      "reps": null,
+      "targets": [
+        "obliques",
+        "spine"
+      ],
+      "description": "Sit with the legs crossed. Reach the arms overhead, then lean the upper body over to one side and reach as far as you can.",
+      "cues": [
+        "Keep both sit bones grounded"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 26,
+      "start_s": 708,
+      "end_s": 747,
+      "phase": "main",
+      "name": "Seated Side Bend",
+      "exercise_id": "seated-side-bend",
+      "kind": "stretch",
+      "mode": "hold",
+      "position": "seated",
+      "side": "side_b",
+      "reps": null,
+      "targets": [
+        "obliques",
+        "spine"
+      ],
+      "description": "Sitting cross-legged, come back to center and lean the upper body over to the other side with the arm reaching overhead.",
+      "cues": [
+        "Stay grounded through the sit bones"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 27,
+      "start_s": 749,
+      "end_s": 786,
+      "phase": "main",
+      "name": "Boat Toe Tap",
+      "exercise_id": "boat-toe-tap",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "seated",
+      "side": "both",
+      "reps": 12,
+      "targets": [
+        "core",
+        "hips"
+      ],
+      "description": "Reach the arms forward, hollow the belly and lean back into boat pose. Tap the toes down to the floor and lift them back up.",
+      "cues": [
+        "Place the hands on the floor to make it easier"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "n": 28,
+      "start_s": 786,
+      "end_s": 800,
+      "phase": "main",
+      "name": "Boat Pose",
+      "exercise_id": "boat-pose",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "seated",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "core",
+        "hips"
+      ],
+      "description": "Balance on the sit bones with the feet lifted and the body in a V shape. Hold and breathe.",
+      "cues": [
+        "Relax the shoulders away from the ears",
+        "Keep the feet up"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 29,
+      "start_s": 800,
+      "end_s": 824,
+      "phase": "main",
+      "name": "Cat-Cow",
+      "exercise_id": "cat-cow",
+      "kind": "mobility",
+      "mode": "reps",
+      "position": "all_fours",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "spine"
+      ],
+      "description": "Come to hands and knees. Round the spine up, then arch the back and let the belly sink down. Repeat slowly.",
+      "cues": [
+        "Let go of tension in the spine"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 30,
+      "start_s": 824,
+      "end_s": 844,
+      "phase": "main",
+      "name": "Downward-Facing Dog",
+      "exercise_id": "downward-facing-dog",
+      "kind": "yoga_pose",
+      "mode": "hold",
+      "position": "downward_dog",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "hamstrings",
+        "shoulders",
+        "calves"
+      ],
+      "description": "Tuck the toes and lift the hips into an inverted V shape. Release tension in the hips, hamstrings and shoulders.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 31,
+      "start_s": 844,
+      "end_s": 865,
+      "phase": "main",
+      "name": "High Plank",
+      "exercise_id": "high-plank",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "plank",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "core",
+        "shoulders"
+      ],
+      "description": "Walk the feet a little closer, then roll forward through the spine into a high plank with the shoulders over the wrists. Hold.",
+      "cues": [
+        "Move slowly through each vertebra",
+        "Pull the belly button into the spine"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 32,
+      "start_s": 865,
+      "end_s": 873,
+      "phase": "main",
+      "name": "Downward-Facing Dog",
+      "exercise_id": "downward-facing-dog",
+      "kind": "yoga_pose",
+      "mode": "hold",
+      "position": "downward_dog",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "hamstrings",
+        "shoulders",
+        "calves"
+      ],
+      "description": "Push back slowly from plank into an inverted V shape.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 33,
+      "start_s": 873,
+      "end_s": 888,
+      "phase": "main",
+      "name": "Chaturanga Push-Up",
+      "exercise_id": "push-up",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "plank",
+      "side": "both",
+      "reps": 4,
+      "targets": [
+        "arms",
+        "chest",
+        "core"
+      ],
+      "description": "Roll forward into a plank. Bend the elbows close to the body to lower down, then press back up.",
+      "cues": [
+        "Drop to the knees to modify"
+      ],
+      "confidence": "high",
+      "variation": "elbows bent straight back along the body"
+    },
+    {
+      "n": 34,
+      "start_s": 888,
+      "end_s": 905,
+      "phase": "main",
+      "name": "Vinyasa",
+      "exercise_id": "vinyasa",
+      "kind": "yoga_pose",
+      "mode": "flow",
+      "position": "plank",
+      "side": "both",
+      "reps": null,
+      "sequence": [
+        "Chaturanga",
+        "Upward-Facing Dog",
+        "Downward-Facing Dog"
+      ],
+      "targets": [
+        "arms",
+        "chest",
+        "spine"
+      ],
+      "description": "Lower through chaturanga, open into upward-facing dog and hold briefly, then push back into downward dog.",
+      "cues": [
+        "Relax the shoulders in upward dog"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 35,
+      "start_s": 905,
+      "end_s": 914,
+      "phase": "main",
+      "name": "Three-Legged Downward Dog",
+      "exercise_id": "three-legged-dog",
+      "kind": "yoga_pose",
+      "mode": "hold",
+      "position": "downward_dog",
+      "side": "right",
+      "reps": null,
+      "targets": [
+        "hamstrings",
+        "glutes",
+        "shoulders"
+      ],
+      "description": "From downward dog, reach the right leg up to the sky and hold.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 36,
+      "start_s": 914,
+      "end_s": 960,
+      "phase": "main",
+      "name": "Plank Knee to Elbow",
+      "exercise_id": "plank-knee-to-elbow",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "plank",
+      "side": "right",
+      "reps": 8,
+      "variation": "same-side elbow, then opposite elbow, with a leg lift between",
+      "targets": [
+        "core",
+        "obliques",
+        "shoulders"
+      ],
+      "description": "From three-legged dog, come forward into a plank and touch the right knee to the right elbow. Reach the leg back up, then come forward and cross the right knee to the left elbow.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 37,
+      "start_s": 960,
+      "end_s": 973,
+      "phase": "main",
+      "name": "Vinyasa",
+      "exercise_id": "vinyasa",
+      "kind": "yoga_pose",
+      "mode": "flow",
+      "position": "plank",
+      "side": "both",
+      "reps": null,
+      "sequence": [
+        "High Plank",
+        "Chaturanga",
+        "Upward-Facing Dog",
+        "Downward-Facing Dog"
+      ],
+      "targets": [
+        "arms",
+        "chest",
+        "spine"
+      ],
+      "description": "Release the foot, roll through to plank, lower through chaturanga, open into upward dog and push back to downward dog.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 38,
+      "start_s": 973,
+      "end_s": 980,
+      "phase": "main",
+      "name": "Three-Legged Downward Dog",
+      "exercise_id": "three-legged-dog",
+      "kind": "yoga_pose",
+      "mode": "hold",
+      "position": "downward_dog",
+      "side": "left",
+      "reps": null,
+      "targets": [
+        "hamstrings",
+        "glutes",
+        "shoulders"
+      ],
+      "description": "From downward dog, reach the left leg up to the sky and hold.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 39,
+      "start_s": 980,
+      "end_s": 1023,
+      "phase": "main",
+      "name": "Plank Knee to Elbow",
+      "exercise_id": "plank-knee-to-elbow",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "plank",
+      "side": "left",
+      "reps": 8,
+      "variation": "same-side elbow, then opposite elbow, with a leg lift between",
+      "targets": [
+        "core",
+        "obliques",
+        "shoulders"
+      ],
+      "description": "From three-legged dog, come forward into a plank and touch the left knee to the left elbow. Reach the leg back up, then come forward and cross the left knee to the right elbow.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 40,
+      "start_s": 1023,
+      "end_s": 1041,
+      "phase": "main",
+      "name": "Vinyasa",
+      "exercise_id": "vinyasa",
+      "kind": "yoga_pose",
+      "mode": "flow",
+      "position": "plank",
+      "side": "both",
+      "reps": null,
+      "sequence": [
+        "Downward-Facing Dog",
+        "High Plank",
+        "Chaturanga",
+        "Upward-Facing Dog",
+        "Downward-Facing Dog"
+      ],
+      "targets": [
+        "arms",
+        "chest",
+        "spine"
+      ],
+      "description": "Release the foot to downward dog, roll forward to plank, lower through chaturanga, open into upward dog and push back to downward dog. Walk out the legs to release tension.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 41,
+      "start_s": 1041,
+      "end_s": 1093,
+      "phase": "cooldown",
+      "name": "Pigeon Pose",
+      "exercise_id": "pigeon-pose",
+      "kind": "stretch",
+      "mode": "hold",
+      "position": "prone",
+      "side": "right",
+      "reps": null,
+      "targets": [
+        "hips",
+        "glutes"
+      ],
+      "description": "From downward dog, lift the right leg, then bring the right knee forward toward the right thumb. Square the hips and lower the upper body down over the front leg.",
+      "cues": [
+        "Square off the hips",
+        "Breathe slowly to calm the heart rate"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 42,
+      "start_s": 1093,
+      "end_s": 1108,
+      "phase": "cooldown",
+      "name": "Vinyasa",
+      "exercise_id": "vinyasa",
+      "kind": "yoga_pose",
+      "mode": "flow",
+      "position": "plank",
+      "side": "both",
+      "reps": null,
+      "sequence": [
+        "Downward-Facing Dog",
+        "Chaturanga",
+        "Upward-Facing Dog",
+        "Downward-Facing Dog"
+      ],
+      "targets": [
+        "arms",
+        "chest",
+        "spine"
+      ],
+      "description": "Lift the body, tuck the toes and press back to downward dog. Flow through chaturanga and upward dog back to downward dog.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 43,
+      "start_s": 1108,
+      "end_s": 1165,
+      "phase": "cooldown",
+      "name": "Pigeon Pose",
+      "exercise_id": "pigeon-pose",
+      "kind": "stretch",
+      "mode": "hold",
+      "position": "prone",
+      "side": "left",
+      "reps": null,
+      "targets": [
+        "hips",
+        "glutes"
+      ],
+      "description": "From downward dog, lift the left leg, bend the knee and bring it forward toward the left thumb. Square the hips and let the body melt down toward the ground.",
+      "cues": [
+        "Place a pillow or block under the hip if it sits high"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 44,
+      "start_s": 1165,
+      "end_s": 1179,
+      "phase": "cooldown",
+      "name": "Downward-Facing Dog",
+      "exercise_id": "downward-facing-dog",
+      "kind": "yoga_pose",
+      "mode": "hold",
+      "position": "downward_dog",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "hamstrings",
+        "shoulders",
+        "calves"
+      ],
+      "description": "Lift the body and step back into an inverted V shape. Take a deep breath and open through the shoulders.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 45,
+      "start_s": 1179,
+      "end_s": 1193,
+      "phase": "cooldown",
+      "name": "Child's Pose",
+      "exercise_id": "childs-pose",
+      "kind": "rest",
+      "mode": "hold",
+      "position": "kneeling",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "lower_back",
+        "hips"
+      ],
+      "description": "Lower the knees to the mat and sit the hips back toward the heels with the forehead down. Breathe deeply.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 46,
+      "start_s": 1198,
+      "end_s": 1213,
+      "phase": "cooldown",
+      "name": "Neck Roll",
+      "exercise_id": "neck-rolls",
+      "kind": "mobility",
+      "mode": "reps",
+      "position": "seated",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "neck"
+      ],
+      "description": "Sit cross-legged with the hands on the knees. Roll the head in a big circle to one side, then to the other side.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 47,
+      "start_s": 1215,
+      "end_s": 1226,
+      "phase": "cooldown",
+      "name": "Seated Breathing",
+      "exercise_id": "seated-overhead-reach",
+      "kind": "breath",
+      "mode": "hold",
+      "position": "seated",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "spine"
+      ],
+      "description": "Sitting cross-legged, inhale and reach the arms up, then exhale and bring the hands down to the heart.",
+      "cues": [],
+      "confidence": "high"
+    }
+  ]
+}

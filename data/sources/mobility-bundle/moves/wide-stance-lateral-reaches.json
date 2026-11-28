@@ -1,0 +1,23 @@
+{
+  "id": "wide-stance-lateral-reaches",
+  "name": "Wide Stance Lateral Reaches",
+  "kind": "mobility",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": ["obliques", "spine", "inner_thighs", "shoulders"],
+  "unilateral": false,
+  "description": "Stand with the feet very wide and the legs straight. Bend sideways to one side, sliding the lower hand down the leg toward the knee while the other arm sweeps up and over the head. Rise through the middle and bend to the other side.",
+  "cues": ["Bend only sideways; do not let the chest turn toward the floor.", "Let the lower hand on the leg take some weight.", "Keep both feet flat."],
+  "mode": "reps",
+  "rep_s": 7.5,
+  "equipment": [],
+  "videos": ["9a1880a0e25a415b86b1ab2935b2064a"],
+  "animation": {
+    "status": "approximate",
+    "motion": "own",
+    "limits": "The torso is one straight bone, so the side bend is a tilt from the hips; the person curves the spine sideways, and the figure tilts a little further so that its hand reaches the knee."
+  },
+  "same_as": {"library_id": null, "mobility_id": null},
+  "confidence": "high",
+  "notes": "Filmed from the front. About 7.5 s for one reach to each side, with a short pause at the bottom. Close to wide-stance-side-bends-hands-on-head, which keeps both hands on the head."
+}

@@ -1,0 +1,38 @@
+{
+  "id": "low-lunge-glute-contract-relax",
+  "name": "Low Lunge Glute Contract and Relax",
+  "kind": "stretch",
+  "position": "kneeling",
+  "end_position": "kneeling",
+  "targets": [
+    "hip_flexors",
+    "glutes",
+    "quads",
+    "hips"
+  ],
+  "unilateral": true,
+  "description": "Sink into a very deep lunge so the front thigh rests on the calf, fingertips on the floor beside the front foot and the back leg long on the toes. Squeeze the back glute so the back knee lifts a little off the floor, then relax and let it lower.",
+  "cues": [
+    "Let the front heel lift if it needs to.",
+    "Keep the chest up.",
+    "Lift the back knee only slightly."
+  ],
+  "mode": "reps",
+  "rep_s": 3.0,
+  "equipment": [],
+  "videos": [
+    "c6e4c2bcc3084a459812890bb50a8db5",
+    "65e0c25cae0348f7972e4e9f14308c69"
+  ],
+  "animation": {
+    "status": "approximate",
+    "motion": "own",
+    "limits": "The glute squeeze itself cannot be shown; the figure shows only the small lift of the back knee."
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "Filmed from a front angle. The lift is small, about one squeeze every 1.5 s with a relax in between. Two other listed clips were not used; one caption mentions a foot on a wall, which belongs to a calf move. The position is kneeling as the nearest; the back knee is just off the floor."
+}

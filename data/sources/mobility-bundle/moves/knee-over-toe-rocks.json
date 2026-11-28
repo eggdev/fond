@@ -1,0 +1,38 @@
+{
+  "id": "knee-over-toe-rocks",
+  "name": "Knee Over Toe Rocks",
+  "kind": "mobility",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+    "knees",
+    "ankles",
+    "quads",
+    "feet",
+    "shins"
+  ],
+  "unilateral": false,
+  "description": "Sit in a deep squat with the heels down and the arms reaching forward. Rock forward so the knees slide well past the toes and come down to the mat while the heels lift and the hands land in front of you. Push back to the squat and repeat.",
+  "cues": [
+    "Keep the toes where they are as you rock.",
+    "Lower the knees gently to the mat.",
+    "Use the hands to control how far you go."
+  ],
+  "mode": "reps",
+  "rep_s": 3.9,
+  "equipment": [],
+  "videos": [
+    "ecb42de58d0041e2aae594895ce6f92e"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "own",
+    "limits": "The back is drawn straight; the coach rounds it slightly in the forward position. The foot is one short line, so the bend at the toes is hard to see."
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "Filmed from the side. About 4 s for one rock forward and back. Part of the written tips (kicks and leg circles) belongs to other moves and is not shown in the clip."
+}

@@ -1,0 +1,38 @@
+{
+  "id": "seated-good-morning-hands-on-head",
+  "name": "Seated Good Morning Hands On Head",
+  "kind": "mobility",
+  "position": "seated",
+  "end_position": "seated",
+  "targets": [
+    "hamstrings",
+    "lower_back",
+    "glutes",
+    "hips"
+  ],
+  "unilateral": false,
+  "description": "Sit near the edge of a couch with the knees bent to about a right angle, feet wide and turned out a little, hands behind the head. Hinge forward from the hips with a long, flat back as far as it stays flat, then return to sitting tall.",
+  "cues": [
+    "Lead with the chest, not the head.",
+    "Stop before the back starts to round."
+  ],
+  "mode": "reps",
+  "rep_s": 5.3,
+  "equipment": [
+    "couch"
+  ],
+  "videos": [
+    "295ccdaacb444112bcb6e1db2577a9aa"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "own",
+    "limits": ""
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "high",
+  "notes": "Filmed from the front at an angle. About 5.3 s per rep with a short pause at the bottom. The couch is not drawn; the hips stay at seat height. Same hinge as seated-good-morning-hand-supported, but the hands stay on the head and do not reach the floor, so it has its own motion."
+}

@@ -1,0 +1,38 @@
+{
+  "id": "wall-figure-4-pulses",
+  "name": "Wall Figure-4 Pulses",
+  "kind": "stretch",
+  "position": "supine",
+  "end_position": "supine",
+  "targets": [
+    "glutes",
+    "hips",
+    "outer_thighs"
+  ],
+  "unilateral": true,
+  "description": "Lie on your back near a wall with one foot flat on the wall and that hip and knee bent to about a right angle. Cross the other ankle over the bent knee. Hold the crossed leg and draw its knee gently toward your chest, ease off, and repeat in a steady rhythm.",
+  "cues": [
+    "Keep the foot on the wall still.",
+    "Keep the head and back on the mat.",
+    "Pull gently; do not force the knee."
+  ],
+  "mode": "reps",
+  "rep_s": 1.5,
+  "equipment": [
+    "wall"
+  ],
+  "videos": [
+    "b62b528a84b44ae689599e7980781938"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "own",
+    "limits": "The wall is not drawn; the right foot rests where it would be. The hands only reach toward the knee and shin; they do not grip."
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "Filmed from the side at an angle. About 1.5 s per pulse, done for 60 s per side. Close to laying-figure-4-pull-ins, but here the lower foot stays on the wall and only the crossed leg is pulled. In the clip it is hard to see whether the hands pull or press the crossed knee; the coach's tips say pull, so the figure pulls."
+}

@@ -1,0 +1,23 @@
+{
+  "id": "single-leg-bench-hip-thrust",
+  "name": "Single Leg Bench Hip Thrust",
+  "kind": "strength",
+  "position": "supine",
+  "end_position": "supine",
+  "targets": ["glutes", "hamstrings", "core"],
+  "unilateral": true,
+  "description": "Lie on your back on the floor with one heel resting on the edge of a bench and the other knee pulled up toward the chest. Drive through the heel to lift the hips until the body is straight from the shoulders to the knee, squeeze the glute at the top, then lower slowly.",
+  "cues": ["Push through the heel, not the toes.", "Keep the hips level as they rise.", "Do not arch the lower back at the top."],
+  "mode": "reps",
+  "rep_s": 3.5,
+  "equipment": ["bench"],
+  "videos": ["9d0ba345127342678fcc5937478c6c54"],
+  "animation": {
+    "status": "done",
+    "motion": "own",
+    "limits": "The bench is not drawn, so the heel rests in the air at bench height."
+  },
+  "same_as": {"library_id": "single-leg-glute-bridge", "mobility_id": null},
+  "confidence": "medium",
+  "notes": "Filmed from the side and close up. About 3.5 s per rep with a short squeeze at the top; 3 x 10 per side. The coach's written cue puts the upper back on the bench, but the clip shows the shoulders on the floor and the heel on the bench, so the card follows the clip. Related to the library single-leg-glute-bridge (foot on the mat), which is why that id is set; the motion is its own because of the raised heel."
+}

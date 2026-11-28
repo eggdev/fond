@@ -1,0 +1,37 @@
+{
+  "id": "deep-squat-hold",
+  "name": "Deep Squat Hold",
+  "kind": "stretch",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+    "hips",
+    "ankles",
+    "inner_thighs",
+    "lower_back"
+  ],
+  "unilateral": false,
+  "description": "Sit in a deep squat with the feet flat and the chest lifted. Press the palms together in front of the chest and use the elbows to push the knees outward. Stay there and breathe.",
+  "cues": [
+    "Keep the heels on the mat if you can.",
+    "Do not turn the feet out too far.",
+    "Lengthen the spine."
+  ],
+  "mode": "hold",
+  "rep_s": null,
+  "equipment": [],
+  "videos": [
+    "77e62cc9d4884ec9b62a69e50b022da3"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "own",
+    "limits": ""
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "high",
+  "notes": "Filmed from the front; a short clip of the held position."
+}

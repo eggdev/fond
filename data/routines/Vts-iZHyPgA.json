@@ -1,0 +1,489 @@
+{
+  "video_id": "Vts-iZHyPgA",
+  "title": "14 Day Booty Challenge For Glorious Results ♥ Want To Tone & Lift You Butt? Let’s Go!",
+  "url": "https://www.youtube.com/watch?v=Vts-iZHyPgA",
+  "duration_s": 801,
+  "workout_start_s": 109,
+  "workout_end_s": 770,
+  "style": "pilates",
+  "focus": [
+    "glutes",
+    "hamstrings",
+    "quads"
+  ],
+  "equipment": [],
+  "notes": "Part of a 14-day challenge. The same glute series is done on the right leg (2:25 to 7:26) and then the left leg (7:35 to 11:50). Sponsor message from 0:58 to 1:44.",
+  "segments": [
+    {
+      "n": 1,
+      "start_s": 109,
+      "end_s": 127,
+      "phase": "warmup",
+      "name": "Child's Pose",
+      "exercise_id": "childs-pose",
+      "kind": "rest",
+      "mode": "hold",
+      "position": "kneeling",
+      "side": "both",
+      "reps": null,
+      "variation": "arms extended forward",
+      "targets": [
+        "spine",
+        "shoulders"
+      ],
+      "description": "Sit back toward the heels, reach the arms forward and rest the forehead on the mat. Breathe.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 2,
+      "start_s": 127,
+      "end_s": 145,
+      "phase": "warmup",
+      "name": "Downward-Facing Dog",
+      "exercise_id": "downward-facing-dog",
+      "kind": "yoga_pose",
+      "mode": "hold",
+      "position": "downward_dog",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "hamstrings",
+        "calves",
+        "shoulders"
+      ],
+      "description": "Come to all fours, tuck the toes, move through plank and lift the hips up and back into an inverted V shape.",
+      "cues": [
+        "Let the heels drop toward the mat"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 3,
+      "start_s": 145,
+      "end_s": 196,
+      "phase": "main",
+      "name": "Plank Leg Kick and Cross",
+      "exercise_id": "plank-leg-kick-and-cross",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "plank",
+      "side": "right",
+      "reps": null,
+      "targets": [
+        "glutes",
+        "core",
+        "shoulders"
+      ],
+      "description": "From high plank, kick the right leg up, cross it under and over to the other side, kick it up again and return to plank.",
+      "cues": [
+        "Do not let the hips rise too high",
+        "Drive the kick from the glute",
+        "Drop the knee to the floor if the wrists get tired"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 4,
+      "start_s": 196,
+      "end_s": 253,
+      "phase": "main",
+      "name": "Kneeling Knee Tuck to Leg Kick",
+      "exercise_id": "kneeling-knee-to-forehead-kickback",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "all_fours",
+      "side": "right",
+      "reps": null,
+      "targets": [
+        "glutes",
+        "hamstrings",
+        "core"
+      ],
+      "description": "On all fours with the left knee down, draw the right knee to the chest and round the spine. Extend the leg back, flex the foot, tap the toe on the mat and kick the leg up.",
+      "cues": [
+        "Flex the foot as soon as the leg extends",
+        "Kick with power from the glute",
+        "Use the core to draw the knee in"
+      ],
+      "confidence": "high",
+      "variation": "toe tap before the kick"
+    },
+    {
+      "n": 5,
+      "start_s": 253,
+      "end_s": 284,
+      "phase": "main",
+      "name": "Kneeling Leg Side-to-Side Tap",
+      "exercise_id": "kneeling-leg-cross-tap",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "all_fours",
+      "side": "right",
+      "reps": null,
+      "variation": "on the hands",
+      "targets": [
+        "glutes",
+        "outer_thighs"
+      ],
+      "description": "On all fours with the right leg lifted straight, swing it across to tap the floor past one side of the mat, lift it, then tap the floor on the other side.",
+      "cues": [
+        "The straight leg does not touch the mat"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 6,
+      "start_s": 284,
+      "end_s": 307,
+      "phase": "main",
+      "name": "Kneeling Leg Side-to-Side Tap",
+      "exercise_id": "kneeling-leg-cross-tap",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "all_fours",
+      "side": "right",
+      "reps": null,
+      "variation": "on the forearms",
+      "targets": [
+        "glutes",
+        "outer_thighs"
+      ],
+      "description": "Lower onto the forearms and keep swinging the straight right leg from side to side, tapping the floor past each side of the mat.",
+      "cues": [
+        "The forearms give the wrists a rest"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 7,
+      "start_s": 307,
+      "end_s": 325,
+      "phase": "main",
+      "name": "Straight-Leg Glute Kickback",
+      "exercise_id": "straight-leg-glute-kickback",
+      "kind": "strength",
+      "mode": "pulse",
+      "position": "all_fours",
+      "side": "right",
+      "reps": 10,
+      "variation": "leg crossed behind the other leg",
+      "targets": [
+        "glutes"
+      ],
+      "description": "On the forearms and one knee, cross the straight right leg over behind the other leg and pulse it up in small movements.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 8,
+      "start_s": 325,
+      "end_s": 355,
+      "phase": "main",
+      "name": "Kneeling Side Leg Lift",
+      "exercise_id": "kneeling-side-plank-leg-lift",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "all_fours",
+      "side": "right",
+      "reps": null,
+      "targets": [
+        "glutes",
+        "outer_thighs"
+      ],
+      "description": "On the forearms and one knee, take the straight right leg out to the side as far as possible with the foot flexed. Tap the floor, then lift the leg as high as you can.",
+      "cues": [
+        "Even a small lift still works the glutes"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 9,
+      "start_s": 355,
+      "end_s": 437,
+      "phase": "main",
+      "name": "Lunge Step-Back to High Lunge",
+      "exercise_id": "lunge-step-back-to-high-lunge",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "standing",
+      "side": "right",
+      "reps": null,
+      "targets": [
+        "glutes",
+        "quads",
+        "hamstrings"
+      ],
+      "description": "Step the right foot forward between the hands and rise into a high lunge with the arms up. Put the hands down, extend the right leg back so the left knee hovers above the mat, then step the right foot forward and lift the arms again.",
+      "cues": [
+        "Keep the back knee hovering to work the quads",
+        "Lift the chest"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 10,
+      "start_s": 446,
+      "end_s": 455,
+      "phase": "main",
+      "name": "Downward-Facing Dog",
+      "exercise_id": "downward-facing-dog",
+      "kind": "rest",
+      "mode": "hold",
+      "position": "downward_dog",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "hamstrings",
+        "calves",
+        "shoulders"
+      ],
+      "description": "Press back into Downward-Facing Dog and rest for a moment.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 11,
+      "start_s": 455,
+      "end_s": 500,
+      "phase": "main",
+      "name": "Plank Leg Kick and Cross",
+      "exercise_id": "plank-leg-kick-and-cross",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "plank",
+      "side": "left",
+      "reps": null,
+      "targets": [
+        "glutes",
+        "core",
+        "shoulders"
+      ],
+      "description": "From high plank, kick the left leg up, cross it to the other side, kick it up again and return to plank.",
+      "cues": [
+        "You can tap the toes beside the mat instead of returning to plank",
+        "Use the glute to do the work"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 12,
+      "start_s": 500,
+      "end_s": 554,
+      "phase": "main",
+      "name": "Kneeling Knee Tuck to Leg Kick",
+      "exercise_id": "kneeling-knee-to-forehead-kickback",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "all_fours",
+      "side": "left",
+      "reps": null,
+      "targets": [
+        "glutes",
+        "hamstrings",
+        "core"
+      ],
+      "description": "On all fours with the right knee down, draw the left knee to the chest and round the spine. Extend the leg back, flex the foot, tap the toe on the mat and kick the leg up.",
+      "cues": [
+        "Kick as high as you can",
+        "Use the glute"
+      ],
+      "confidence": "high",
+      "variation": "toe tap before the kick"
+    },
+    {
+      "n": 13,
+      "start_s": 554,
+      "end_s": 575,
+      "phase": "main",
+      "name": "Kneeling Leg Side-to-Side Tap",
+      "exercise_id": "kneeling-leg-cross-tap",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "all_fours",
+      "side": "left",
+      "reps": null,
+      "variation": "on the hands",
+      "targets": [
+        "glutes",
+        "outer_thighs"
+      ],
+      "description": "On all fours with the left leg lifted straight, swing it across to tap the floor outside one side of the mat, lift it, then tap the floor on the other side.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 14,
+      "start_s": 575,
+      "end_s": 593,
+      "phase": "main",
+      "name": "Kneeling Leg Side-to-Side Tap",
+      "exercise_id": "kneeling-leg-cross-tap",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "all_fours",
+      "side": "left",
+      "reps": null,
+      "variation": "on the forearms",
+      "targets": [
+        "glutes",
+        "outer_thighs"
+      ],
+      "description": "Lower onto the forearms and keep swinging the straight left leg from side to side, tapping the floor past each side of the mat.",
+      "cues": [
+        "Lift the leg as high as you can"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 15,
+      "start_s": 593,
+      "end_s": 608,
+      "phase": "main",
+      "name": "Straight-Leg Glute Kickback",
+      "exercise_id": "straight-leg-glute-kickback",
+      "kind": "strength",
+      "mode": "pulse",
+      "position": "all_fours",
+      "side": "left",
+      "reps": 10,
+      "variation": "leg crossed behind the other leg",
+      "targets": [
+        "glutes"
+      ],
+      "description": "On the forearms and one knee, cross the straight left leg over behind the other leg and pulse it up in small movements.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 16,
+      "start_s": 608,
+      "end_s": 626,
+      "phase": "main",
+      "name": "Kneeling Side Leg Lift",
+      "exercise_id": "kneeling-side-plank-leg-lift",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "all_fours",
+      "side": "left",
+      "reps": 10,
+      "targets": [
+        "glutes",
+        "outer_thighs"
+      ],
+      "description": "On the forearms and one knee, take the straight left leg out to the side with the foot flexed. Tap the floor, then lift the leg as high as you can.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 17,
+      "start_s": 630,
+      "end_s": 704,
+      "phase": "main",
+      "name": "Lunge Step-Back to High Lunge",
+      "exercise_id": "lunge-step-back-to-high-lunge",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "standing",
+      "side": "left",
+      "reps": null,
+      "targets": [
+        "glutes",
+        "quads",
+        "hamstrings"
+      ],
+      "description": "Step the left foot forward between the hands and rise into a high lunge with the arms up. Put the hands down, extend the left leg back so the right knee hovers above the mat, then step the left foot forward and lift the arms again.",
+      "cues": [
+        "Do half the reps at a slower pace if needed",
+        "Keep breathing"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 18,
+      "start_s": 704,
+      "end_s": 710,
+      "phase": "main",
+      "name": "Single-Leg Plank",
+      "exercise_id": "plank-leg-lift",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "plank",
+      "side": "left",
+      "reps": null,
+      "targets": [
+        "core",
+        "glutes",
+        "shoulders"
+      ],
+      "description": "In high plank, lift one foot off the mat and hold.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 19,
+      "start_s": 710,
+      "end_s": 726,
+      "phase": "cooldown",
+      "name": "Downward-Facing Dog",
+      "exercise_id": "downward-facing-dog",
+      "kind": "stretch",
+      "mode": "hold",
+      "position": "downward_dog",
+      "side": "both",
+      "reps": null,
+      "variation": "pedaling the feet",
+      "targets": [
+        "hamstrings",
+        "calves"
+      ],
+      "description": "Press back into Downward-Facing Dog. Pedal the feet to stretch the hamstrings, then press the heels toward the mat.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 20,
+      "start_s": 726,
+      "end_s": 751,
+      "phase": "cooldown",
+      "name": "Child's Pose",
+      "exercise_id": "childs-pose",
+      "kind": "rest",
+      "mode": "hold",
+      "position": "kneeling",
+      "side": "both",
+      "reps": null,
+      "variation": "arms extended forward",
+      "targets": [
+        "spine",
+        "shoulders",
+        "wrists"
+      ],
+      "description": "Drop to the knees and sit the hips back toward the heels with the arms stretched forward. Breathe deeply.",
+      "cues": [
+        "Let the hips sink to the heels"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 21,
+      "start_s": 756,
+      "end_s": 770,
+      "phase": "cooldown",
+      "name": "Kneeling Overhead Reach",
+      "exercise_id": "kneeling-overhead-reach",
+      "kind": "breath",
+      "mode": "reps",
+      "position": "kneeling",
+      "side": "both",
+      "reps": 2,
+      "targets": [
+        "shoulders",
+        "spine"
+      ],
+      "description": "Kneel upright. Inhale and reach both arms up with the hands together, then exhale and bring the hands to the heart or down by the sides.",
+      "cues": [],
+      "confidence": "high"
+    }
+  ]
+}

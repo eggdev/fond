@@ -1,0 +1,19 @@
+{
+  "id": "atg-split-squads-grounded",
+  "name": "ATG Split Squat",
+  "kind": "strength",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": ["knees", "quads", "hip_flexors", "ankles", "glutes"],
+  "unilateral": true,
+  "description": "Stand in a long split stance with the front foot flat on the floor and the back leg far behind on the ball of the foot. Sink the hips down and forward so the front knee moves well past the toes and the back knee comes close to the floor. Press back up to the tall split stance.",
+  "cues": ["Keep the whole front foot on the floor.", "Let the front knee go past the toes.", "Keep the chest tall and the arms relaxed."],
+  "mode": "reps",
+  "rep_s": 2.8,
+  "equipment": [],
+  "videos": ["c5cc61fae2f4484fa08f57361b95c0c2"],
+  "animation": {"status": "done", "motion": "own", "limits": ""},
+  "same_as": {"library_id": null, "mobility_id": null},
+  "confidence": "high",
+  "notes": "Filmed from the front at an angle in a gym, the right leg in front. About 2.6 to 3 s per rep, with a short pause at the bottom. The floor version of the elevated ATG split squat cards (atg-split-squats-elevated-*), which have the front foot on a step."
+}

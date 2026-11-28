@@ -1,0 +1,429 @@
+{
+ "request": {
+  "minutes": 5.0,
+  "focus": [],
+  "style": null,
+  "seed": 4
+ },
+ "pacing": "continuous",
+ "total_s": 294,
+ "steps": [
+  {
+   "n": 1,
+   "start_s": 0,
+   "end_s": 18,
+   "phase": "warmup",
+   "exercise_id": "childs-pose",
+   "name": "Child's Pose",
+   "kind": "rest",
+   "mode": "hold",
+   "side": "both",
+   "reps": null,
+   "position": "kneeling",
+   "end_position": "kneeling",
+   "targets": [
+    "lower_back",
+    "hips",
+    "shoulders"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "start",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Kneel and sit the hips back toward the heels. Rest the chest on the thighs and the forehead on the mat, with the arms reaching forward or resting by the sides."
+  },
+  {
+   "n": 2,
+   "start_s": 18,
+   "end_s": 38,
+   "phase": "warmup",
+   "exercise_id": "hero-pose",
+   "name": "Hero Pose",
+   "kind": "rest",
+   "mode": "hold",
+   "side": "both",
+   "reps": null,
+   "position": "kneeling",
+   "end_position": "kneeling",
+   "targets": [
+    "quads",
+    "ankles"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "observed",
+    "evidence": 2,
+    "videos": 2
+   },
+   "description": "Kneel with the knees and feet together and sit back on the heels, with the tops of the feet down or the toes tucked under. Rest the hands on the knees or open the chest with the hands clasped behind the back, sit tall and breathe deeply."
+  },
+  {
+   "n": 3,
+   "start_s": 38,
+   "end_s": 65,
+   "phase": "main",
+   "exercise_id": "lizard-pose",
+   "name": "Lizard Pose",
+   "kind": "stretch",
+   "mode": "hold",
+   "side": "side_a",
+   "reps": null,
+   "position": "kneeling",
+   "end_position": "kneeling",
+   "targets": [
+    "hips",
+    "quads",
+    "hamstrings"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 96,
+    "videos": 29
+   },
+   "description": "From a lunge, place both hands inside the front foot and lower the back knee to the mat. Let the hips sink, and lower onto the forearms if you can."
+  },
+  {
+   "n": 4,
+   "start_s": 65,
+   "end_s": 92,
+   "phase": "main",
+   "exercise_id": "lizard-pose",
+   "name": "Lizard Pose",
+   "kind": "stretch",
+   "mode": "hold",
+   "side": "side_b",
+   "reps": null,
+   "position": "kneeling",
+   "end_position": "kneeling",
+   "targets": [
+    "hips",
+    "quads",
+    "hamstrings"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "observed",
+    "evidence": 7,
+    "videos": 3
+   },
+   "description": "From a lunge, place both hands inside the front foot and lower the back knee to the mat. Let the hips sink, and lower onto the forearms if you can."
+  },
+  {
+   "n": 5,
+   "start_s": 92,
+   "end_s": 116,
+   "phase": "main",
+   "exercise_id": "plank-knee-to-elbow",
+   "name": "Plank Knee to Elbow",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "side_a",
+   "reps": 8,
+   "position": "plank",
+   "end_position": "plank",
+   "targets": [
+    "obliques",
+    "core",
+    "shoulders"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "observed",
+    "evidence": 2,
+    "videos": 1
+   },
+   "description": "In high plank, lift one knee under the body. Touch it to the elbow on the same side, then bring it across to the other elbow, and keep switching."
+  },
+  {
+   "n": 6,
+   "start_s": 116,
+   "end_s": 140,
+   "phase": "main",
+   "exercise_id": "plank-knee-to-elbow",
+   "name": "Plank Knee to Elbow",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "side_b",
+   "reps": 8,
+   "position": "plank",
+   "end_position": "plank",
+   "targets": [
+    "obliques",
+    "core",
+    "shoulders"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "observed",
+    "evidence": 1,
+    "videos": 1
+   },
+   "description": "In high plank, lift one knee under the body. Touch it to the elbow on the same side, then bring it across to the other elbow, and keep switching."
+  },
+  {
+   "n": 7,
+   "start_s": 140,
+   "end_s": 159,
+   "phase": "main",
+   "exercise_id": "bird-dog",
+   "name": "Bird Dog",
+   "kind": "balance",
+   "mode": "hold",
+   "side": "side_a",
+   "reps": null,
+   "position": "all_fours",
+   "end_position": "all_fours",
+   "targets": [
+    "core",
+    "glutes",
+    "lower_back",
+    "shoulders"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "position_change",
+    "evidence": 7,
+    "videos": 5
+   },
+   "description": "Start on hands and knees. Extend one leg straight back at hip height and reach the opposite arm forward, keeping the back flat, and hold."
+  },
+  {
+   "n": 8,
+   "start_s": 159,
+   "end_s": 178,
+   "phase": "main",
+   "exercise_id": "bird-dog",
+   "name": "Bird Dog",
+   "kind": "balance",
+   "mode": "hold",
+   "side": "side_b",
+   "reps": null,
+   "position": "all_fours",
+   "end_position": "all_fours",
+   "targets": [
+    "core",
+    "glutes",
+    "lower_back",
+    "shoulders"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "observed",
+    "evidence": 5,
+    "videos": 2
+   },
+   "description": "Start on hands and knees. Extend one leg straight back at hip height and reach the opposite arm forward, keeping the back flat, and hold."
+  },
+  {
+   "n": 9,
+   "start_s": 178,
+   "end_s": 194,
+   "phase": "main",
+   "exercise_id": "bear-plank",
+   "name": "Bear Plank",
+   "kind": "strength",
+   "mode": "hold",
+   "side": "both",
+   "reps": null,
+   "position": "all_fours",
+   "end_position": "all_fours",
+   "targets": [
+    "core",
+    "shoulders",
+    "quads"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 149,
+    "videos": 26
+   },
+   "description": "Start on hands and knees with the toes tucked under. Lift the knees just off the mat so they hover under the hips, keep the back flat, and hold or lift and lower the knees."
+  },
+  {
+   "n": 10,
+   "start_s": 194,
+   "end_s": 202,
+   "phase": "main",
+   "exercise_id": "three-legged-dog",
+   "name": "Three-Legged Dog",
+   "kind": "yoga_pose",
+   "mode": "hold",
+   "side": "side_a",
+   "reps": null,
+   "position": "downward_dog",
+   "end_position": "downward_dog",
+   "targets": [
+    "hamstrings",
+    "hips",
+    "shoulders"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "observed",
+    "evidence": 4,
+    "videos": 2
+   },
+   "description": "From Downward-Facing Dog, lift one leg up behind you toward the ceiling. Keep it straight, or bend the knee and open the hip toward the sky."
+  },
+  {
+   "n": 11,
+   "start_s": 202,
+   "end_s": 210,
+   "phase": "main",
+   "exercise_id": "three-legged-dog",
+   "name": "Three-Legged Dog",
+   "kind": "yoga_pose",
+   "mode": "hold",
+   "side": "side_b",
+   "reps": null,
+   "position": "downward_dog",
+   "end_position": "downward_dog",
+   "targets": [
+    "hamstrings",
+    "hips",
+    "shoulders"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "observed",
+    "evidence": 2,
+    "videos": 1
+   },
+   "description": "From Downward-Facing Dog, lift one leg up behind you toward the ceiling. Keep it straight, or bend the knee and open the hip toward the sky."
+  },
+  {
+   "n": 12,
+   "start_s": 210,
+   "end_s": 223,
+   "phase": "main",
+   "exercise_id": "downward-facing-dog",
+   "name": "Downward-Facing Dog",
+   "kind": "yoga_pose",
+   "mode": "hold",
+   "side": "both",
+   "reps": null,
+   "position": "downward_dog",
+   "end_position": "downward_dog",
+   "targets": [
+    "hamstrings",
+    "calves",
+    "shoulders",
+    "spine"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "observed",
+    "evidence": 3,
+    "videos": 2
+   },
+   "description": "With the hands and feet on the mat, lift the hips up and back so the body makes an upside-down V. Press the chest toward the thighs and the heels toward the mat."
+  },
+  {
+   "n": 13,
+   "start_s": 223,
+   "end_s": 239,
+   "phase": "main",
+   "exercise_id": "hop-forward-to-mountain-pose",
+   "name": "Hop Forward to Mountain Pose",
+   "kind": "yoga_pose",
+   "mode": "flow",
+   "side": "both",
+   "reps": null,
+   "position": "downward_dog",
+   "end_position": "standing",
+   "targets": [
+    "hamstrings",
+    "spine",
+    "shoulders"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "observed",
+    "evidence": 2,
+    "videos": 2
+   },
+   "description": "From Downward-Facing Dog, bend the knees and hop the feet to the front of the mat. Lift halfway, fold, then rise to standing with the arms overhead and bring the hands down."
+  },
+  {
+   "n": 14,
+   "start_s": 239,
+   "end_s": 253,
+   "phase": "main",
+   "exercise_id": "chair-pose",
+   "name": "Chair Pose",
+   "kind": "yoga_pose",
+   "mode": "hold",
+   "side": "both",
+   "reps": null,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [
+    "quads",
+    "glutes",
+    "core"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "observed",
+    "evidence": 5,
+    "videos": 4
+   },
+   "description": "Stand with the feet together, bend the knees and sit the hips back as if into a chair. Reach the arms up or bring the hands to the heart and hold, or straighten and bend the knees in reps."
+  },
+  {
+   "n": 15,
+   "start_s": 253,
+   "end_s": 281,
+   "phase": "main",
+   "exercise_id": "sun-salutation",
+   "name": "Sun Salutation",
+   "kind": "yoga_pose",
+   "mode": "flow",
+   "side": "both",
+   "reps": null,
+   "position": "standing",
+   "end_position": "downward_dog",
+   "targets": [
+    "full_body",
+    "spine",
+    "hamstrings"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "observed",
+    "evidence": 1,
+    "videos": 1
+   },
+   "description": "Stand and reach the arms up, or sit into Chair Pose, then fold forward, lift halfway, and step or hop back to plank. Lower through Chaturanga, open into Upward-Facing Dog and push back to Downward-Facing Dog."
+  },
+  {
+   "n": 16,
+   "start_s": 281,
+   "end_s": 294,
+   "phase": "cooldown",
+   "exercise_id": "kneeling-overhead-reach",
+   "name": "Kneeling Overhead Reach",
+   "kind": "breath",
+   "mode": "hold",
+   "side": "both",
+   "reps": null,
+   "position": "kneeling",
+   "end_position": "kneeling",
+   "targets": [
+    "shoulders",
+    "spine"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "position_change",
+    "evidence": 29,
+    "videos": 23
+   },
+   "description": "Kneel or sit tall. Breathe in as you raise the arms overhead, then breathe out and bring the hands together at the heart."
+  }
+ ]
+}

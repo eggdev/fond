@@ -1,0 +1,33 @@
+{
+  "id": "laying-head-turns",
+  "name": "Lying Head Turns",
+  "kind": "mobility",
+  "position": "prone",
+  "end_position": "prone",
+  "targets": [
+    "neck"
+  ],
+  "unilateral": false,
+  "description": "Lie face down with the arms by the sides. Lift the head a little off the mat, turn it to look toward one side, then return to the middle and lower. Repeat to the other side.",
+  "cues": [
+    "Lift only a little.",
+    "Turn slowly and smoothly."
+  ],
+  "mode": "reps",
+  "rep_s": 9.4,
+  "equipment": [],
+  "videos": [
+    "55a4d9149834493cb20a5ef06586a23a"
+  ],
+  "animation": {
+    "status": "approximate",
+    "motion": "own",
+    "limits": "The figure cannot turn its head; it only shows the head lifting and lowering. The turn to each side is missing."
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "low",
+  "notes": "Filmed from the side, close to the head. About 4.7 s per lift with one turn each, so 9.4 s for both sides. The motion shows two identical lifts per 9.4 s cycle."
+}

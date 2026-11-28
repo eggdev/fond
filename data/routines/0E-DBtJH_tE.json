@@ -1,0 +1,820 @@
+{
+  "video_id": "0E-DBtJH_tE",
+  "title": "15 Min Pilates Yoga Workout | Core/Abs Exercises + Full Body Stretch",
+  "url": "https://www.youtube.com/watch?v=0E-DBtJH_tE",
+  "duration_s": 1113,
+  "workout_start_s": 113,
+  "workout_end_s": 1023,
+  "style": "fusion",
+  "focus": [
+    "core",
+    "obliques",
+    "glutes",
+    "inner_thighs"
+  ],
+  "equipment": [
+    "yoga block"
+  ],
+  "notes": "Uses one or two yoga blocks (thick books or no block also work). The block is squeezed between the thighs in the warm-up, held in the hands for the double leg stretch, and placed under the sacrum for the leg lowers and plow.",
+  "segments": [
+    {
+      "n": 1,
+      "start_s": 113,
+      "end_s": 196,
+      "phase": "warmup",
+      "name": "Seated Cat-Cow",
+      "exercise_id": "seated-cat-cow",
+      "kind": "mobility",
+      "mode": "reps",
+      "position": "seated",
+      "side": "both",
+      "reps": null,
+      "variation": "block squeezed between the thighs",
+      "targets": [
+        "spine",
+        "inner_thighs"
+      ],
+      "description": "Sit with the knees bent, a block between the thighs and the hands on the knees. Breathe in, open the chest and look up. Breathe out, straighten the elbows, round the back and tuck the chin.",
+      "cues": [
+        "Squeeze the block to activate the inner thighs",
+        "Drop the shoulders away from the ears",
+        "Focus on the breath"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 2,
+      "start_s": 196,
+      "end_s": 268,
+      "phase": "warmup",
+      "name": "Double Toe Tap",
+      "exercise_id": "double-toe-tap",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "both",
+      "reps": null,
+      "variation": "block between the thighs",
+      "targets": [
+        "core",
+        "hips"
+      ],
+      "description": "Roll down to the back and lift the legs into tabletop with the knees bent at 90 degrees. Breathe in and lower both feet to tap the mat, then breathe out and lift them back to tabletop.",
+      "cues": [
+        "Do not let the lower back arch when the legs drop",
+        "Pull the navel into the spine"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 3,
+      "start_s": 268,
+      "end_s": 337,
+      "phase": "warmup",
+      "name": "Windshield Wipers",
+      "exercise_id": "windshield-wipers",
+      "kind": "mobility",
+      "mode": "reps",
+      "position": "supine",
+      "side": "alternating",
+      "reps": null,
+      "variation": "knees bent in tabletop",
+      "targets": [
+        "obliques",
+        "spine",
+        "core"
+      ],
+      "description": "Lie on the back with the legs in tabletop and the arms out to the sides. Lower both knees to one side, bring them back to center with the obliques, then lower them to the other side.",
+      "cues": [
+        "Keep the shoulders on the mat",
+        "Move slowly and with control"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 4,
+      "start_s": 337,
+      "end_s": 357,
+      "phase": "warmup",
+      "name": "Supine Hamstring Stretch",
+      "exercise_id": "supine-hamstring-stretch",
+      "kind": "stretch",
+      "mode": "hold",
+      "variation": "both legs together, arms overhead",
+      "position": "supine",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "hamstrings",
+        "calves"
+      ],
+      "description": "Lying on the back, reach the arms overhead and extend both legs straight up toward the sky with the feet flexed.",
+      "cues": [
+        "Flex the feet"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 5,
+      "start_s": 357,
+      "end_s": 420,
+      "phase": "main",
+      "name": "Double Leg Stretch",
+      "exercise_id": "double-leg-stretch",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "both",
+      "reps": 14,
+      "variation": "holding a block",
+      "targets": [
+        "core",
+        "hips",
+        "shoulders"
+      ],
+      "description": "Hold the block with both hands, curl the head and shoulders up and draw the knees in, reaching the block toward the feet. Breathe in and extend the legs and arms away from the body, then breathe out and curl back into a small ball.",
+      "cues": [
+        "Do not arch the lower back when the legs extend"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 6,
+      "start_s": 420,
+      "end_s": 446,
+      "phase": "main",
+      "name": "Glute Bridge",
+      "exercise_id": "glute-bridge",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "supine",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "glutes",
+        "hamstrings"
+      ],
+      "description": "Plant the feet on the mat and lift the hips into a bridge. Slide the block under the tailbone while the hips are up.",
+      "cues": [
+        "Squeeze the glutes",
+        "Keep the heels grounded"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 7,
+      "start_s": 446,
+      "end_s": 456,
+      "phase": "main",
+      "name": "Supported Bridge",
+      "exercise_id": "supported-bridge",
+      "kind": "yoga_pose",
+      "mode": "hold",
+      "position": "supine",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "lower_back",
+        "hips"
+      ],
+      "description": "Lower the hips slowly so the sacrum rests on top of the block, with the feet on the mat.",
+      "cues": [
+        "Land the sacrum right on the block"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 8,
+      "start_s": 456,
+      "end_s": 511,
+      "phase": "main",
+      "name": "Leg Lowers",
+      "exercise_id": "double-leg-lower",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "both",
+      "reps": null,
+      "variation": "sacrum supported on a block",
+      "targets": [
+        "core",
+        "hips"
+      ],
+      "description": "With the sacrum on the block, hold the block and extend both legs together toward the sky. Lower the legs for two counts on the breath in and lift them for two counts on the breath out.",
+      "cues": [
+        "Pull the navel into the spine",
+        "Without a block, keep the back flat on the floor"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 9,
+      "start_s": 511,
+      "end_s": 545,
+      "phase": "main",
+      "name": "Plow Prep Lift",
+      "exercise_id": "plow-pose",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "core",
+        "lower_back"
+      ],
+      "description": "With the sacrum on the block and the feet flexed, lift the legs and hips up and back so the feet move over the head. Lower back down slowly with control.",
+      "cues": [
+        "Lower with control"
+      ],
+      "confidence": "medium",
+      "variation": "prep: block under the sacrum, lifting and lowering"
+    },
+    {
+      "n": 10,
+      "start_s": 545,
+      "end_s": 570,
+      "phase": "main",
+      "name": "Plow Pose",
+      "exercise_id": "plow-pose",
+      "kind": "yoga_pose",
+      "mode": "hold",
+      "position": "supine",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "upper_back",
+        "spine",
+        "hamstrings"
+      ],
+      "description": "Lift the hips and bring the legs over the head until the toes reach toward the mat behind you. Extend the arms on the mat or hold the block.",
+      "cues": [
+        "Breathe into the stretch in the upper back"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 11,
+      "start_s": 570,
+      "end_s": 579,
+      "phase": "main",
+      "name": "Supported Bridge",
+      "exercise_id": "supported-bridge",
+      "kind": "yoga_pose",
+      "mode": "hold",
+      "position": "supine",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "lower_back",
+        "hips"
+      ],
+      "description": "Roll down with control and rest the hips back on the block.",
+      "cues": [
+        "Release with control"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 12,
+      "start_s": 579,
+      "end_s": 595,
+      "phase": "main",
+      "name": "Glute Bridge",
+      "exercise_id": "glute-bridge",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "supine",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "glutes",
+        "hamstrings"
+      ],
+      "description": "Bend the knees, plant the feet and lift the hips up into a bridge. Remove the block from under you and reach it toward the ceiling.",
+      "cues": [
+        "Squeeze the glutes as much as you can"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 13,
+      "start_s": 595,
+      "end_s": 628,
+      "phase": "main",
+      "name": "Bridge March",
+      "exercise_id": "bridge-march",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "alternating",
+      "reps": null,
+      "targets": [
+        "glutes",
+        "hamstrings",
+        "core"
+      ],
+      "description": "Hold the hips up in a bridge with the block reaching up. Lift one knee in, put the foot down, and repeat with the other leg.",
+      "cues": [
+        "Do not let the hips drop"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 14,
+      "start_s": 628,
+      "end_s": 646,
+      "phase": "main",
+      "name": "Single-Leg Glute Bridge",
+      "exercise_id": "single-leg-glute-bridge",
+      "kind": "strength",
+      "mode": "pulse",
+      "position": "supine",
+      "side": "side_a",
+      "reps": 10,
+      "targets": [
+        "glutes",
+        "hamstrings"
+      ],
+      "description": "Hold the bridge with one foot on the mat and the other leg reaching up, bent or straight. Pulse the hips up in small movements.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 15,
+      "start_s": 646,
+      "end_s": 661,
+      "phase": "main",
+      "name": "Single-Leg Glute Bridge",
+      "exercise_id": "single-leg-glute-bridge",
+      "kind": "strength",
+      "mode": "pulse",
+      "position": "supine",
+      "side": "side_b",
+      "reps": 10,
+      "targets": [
+        "glutes",
+        "hamstrings"
+      ],
+      "description": "Hold the bridge with one foot on the mat and the other leg reaching up, bent or straight. Pulse the hips up in small movements.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 16,
+      "start_s": 661,
+      "end_s": 691,
+      "phase": "main",
+      "name": "Single Straight Leg Stretch",
+      "exercise_id": "scissors",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "alternating",
+      "reps": 20,
+      "targets": [
+        "core",
+        "hamstrings"
+      ],
+      "description": "Lie on the back with the head and shoulders lifted. Lift one straight leg toward the face while the other straight leg hovers low, then switch legs in a scissor motion.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 17,
+      "start_s": 691,
+      "end_s": 702,
+      "phase": "main",
+      "name": "Rock Up to Balance",
+      "exercise_id": "rolling-like-a-ball",
+      "kind": "balance",
+      "mode": "reps",
+      "position": "seated",
+      "side": "both",
+      "reps": 1,
+      "targets": [
+        "core",
+        "spine"
+      ],
+      "description": "Bend the knees and curl into a small ball. Rock back and then rock up to balance on the sit bones.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 18,
+      "start_s": 702,
+      "end_s": 719,
+      "phase": "main",
+      "name": "Boat Pose",
+      "exercise_id": "boat-pose",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "seated",
+      "side": "both",
+      "reps": null,
+      "variation": "palms together at the chest",
+      "targets": [
+        "core",
+        "hips"
+      ],
+      "description": "Balance on the sit bones with the knees bent and the feet lifted, palms pressed together at the chest. Keep the feet on the mat to make it easier.",
+      "cues": [
+        "Ground the sit bones"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 19,
+      "start_s": 719,
+      "end_s": 748,
+      "phase": "main",
+      "name": "Russian Twist",
+      "exercise_id": "russian-twist",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "seated",
+      "side": "alternating",
+      "reps": null,
+      "variation": "palms together at the chest",
+      "targets": [
+        "obliques",
+        "core"
+      ],
+      "description": "From Boat Pose, twist the upper body to one side, back to center, and to the other side. Speed up to double time for the second half.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 20,
+      "start_s": 748,
+      "end_s": 763,
+      "phase": "main",
+      "name": "Russian Twist",
+      "exercise_id": "russian-twist",
+      "kind": "strength",
+      "mode": "pulse",
+      "position": "seated",
+      "side": "right",
+      "reps": 10,
+      "variation": "elbow taps to the mat",
+      "targets": [
+        "obliques",
+        "core"
+      ],
+      "description": "Hold the twist to one side and pump that elbow down toward the mat in small movements.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 21,
+      "start_s": 763,
+      "end_s": 778,
+      "phase": "main",
+      "name": "Russian Twist",
+      "exercise_id": "russian-twist",
+      "kind": "strength",
+      "mode": "pulse",
+      "position": "seated",
+      "side": "left",
+      "reps": 10,
+      "variation": "elbow taps to the mat",
+      "targets": [
+        "obliques",
+        "core"
+      ],
+      "description": "Hold the twist to one side and pump that elbow down toward the mat in small movements.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 22,
+      "start_s": 780,
+      "end_s": 793,
+      "phase": "main",
+      "name": "High Plank",
+      "exercise_id": "high-plank",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "plank",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "core",
+        "shoulders"
+      ],
+      "description": "Cross the ankles, roll over to hands and knees, and step back into a high plank. Hold.",
+      "cues": [
+        "Pull the navel into the spine"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 23,
+      "start_s": 793,
+      "end_s": 802,
+      "phase": "main",
+      "name": "Downward Dog Pedal",
+      "exercise_id": "downward-facing-dog",
+      "kind": "stretch",
+      "mode": "reps",
+      "position": "downward_dog",
+      "side": "alternating",
+      "reps": null,
+      "targets": [
+        "calves",
+        "hamstrings"
+      ],
+      "description": "Push back into Downward-Facing Dog. Bend one knee and press the opposite heel down, then switch, as if walking on the spot.",
+      "cues": [],
+      "confidence": "high",
+      "variation": "pedaling the feet"
+    },
+    {
+      "n": 24,
+      "start_s": 802,
+      "end_s": 852,
+      "phase": "main",
+      "name": "Vinyasa",
+      "exercise_id": "vinyasa",
+      "kind": "yoga_pose",
+      "mode": "flow",
+      "position": "plank",
+      "side": "both",
+      "reps": 4,
+      "variation": "two knee drives in plank",
+      "sequence": [
+        "Plank",
+        "Knee to Chest",
+        "Knee to Chest",
+        "Chaturanga",
+        "Upward-Facing Dog",
+        "Downward-Facing Dog"
+      ],
+      "targets": [
+        "core",
+        "arms",
+        "chest",
+        "spine"
+      ],
+      "description": "From Downward-Facing Dog, shift forward to plank. Drive one knee in, then the other, lower through Chaturanga, lift into Upward-Facing Dog, and push back to Downward-Facing Dog.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 25,
+      "start_s": 852,
+      "end_s": 866,
+      "phase": "main",
+      "name": "Downward-Facing Dog",
+      "exercise_id": "downward-facing-dog",
+      "kind": "yoga_pose",
+      "mode": "hold",
+      "position": "downward_dog",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "hamstrings",
+        "calves",
+        "shoulders"
+      ],
+      "description": "With hands and feet on the mat, lift the hips up and back so the body makes an upside-down V. Hold for two breaths.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 26,
+      "start_s": 866,
+      "end_s": 878,
+      "phase": "main",
+      "name": "Mountain Climber",
+      "exercise_id": "mountain-climber",
+      "kind": "cardio",
+      "mode": "reps",
+      "position": "plank",
+      "side": "alternating",
+      "reps": 10,
+      "targets": [
+        "core",
+        "hips",
+        "shoulders"
+      ],
+      "description": "From high plank, drive the knees toward the chest one after the other at a fast pace.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 27,
+      "start_s": 878,
+      "end_s": 888,
+      "phase": "main",
+      "name": "High Plank",
+      "exercise_id": "high-plank",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "plank",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "core",
+        "shoulders"
+      ],
+      "description": "Hold a high plank with the body in a straight line.",
+      "cues": [
+        "Breathe"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 28,
+      "start_s": 888,
+      "end_s": 917,
+      "phase": "main",
+      "name": "Forearm Plank Hip Dip",
+      "exercise_id": "forearm-plank-hip-dip",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "plank",
+      "side": "alternating",
+      "reps": null,
+      "targets": [
+        "obliques",
+        "core"
+      ],
+      "description": "Come down to a forearm plank. Rotate to dip one hip toward the mat, return to center, then dip the other hip.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 29,
+      "start_s": 917,
+      "end_s": 928,
+      "phase": "main",
+      "name": "Forearm Plank Hip Dip",
+      "exercise_id": "forearm-plank-hip-dip",
+      "kind": "strength",
+      "mode": "pulse",
+      "position": "plank",
+      "side": "right",
+      "reps": 10,
+      "targets": [
+        "obliques",
+        "core"
+      ],
+      "description": "In a forearm plank, dip one hip toward the mat and pump it down in small movements.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 30,
+      "start_s": 928,
+      "end_s": 940,
+      "phase": "main",
+      "name": "Forearm Plank Hip Dip",
+      "exercise_id": "forearm-plank-hip-dip",
+      "kind": "strength",
+      "mode": "pulse",
+      "position": "plank",
+      "side": "left",
+      "reps": 10,
+      "targets": [
+        "obliques",
+        "core"
+      ],
+      "description": "In a forearm plank, dip one hip toward the mat and pump it down in small movements.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 31,
+      "start_s": 940,
+      "end_s": 951,
+      "phase": "main",
+      "name": "Baby Cobra",
+      "exercise_id": "cobra-pose",
+      "kind": "stretch",
+      "mode": "hold",
+      "position": "prone",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "spine",
+        "core"
+      ],
+      "description": "Drop the belly to the mat and lift the chest slightly, looking up.",
+      "cues": [
+        "Breathe in"
+      ],
+      "confidence": "high",
+      "variation": "small lift with little weight in the hands (Baby Cobra)"
+    },
+    {
+      "n": 32,
+      "start_s": 951,
+      "end_s": 969,
+      "phase": "main",
+      "name": "Prone Heel Beats",
+      "exercise_id": "prone-heel-beats",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "prone",
+      "side": "both",
+      "reps": 20,
+      "targets": [
+        "glutes",
+        "hamstrings",
+        "lower_back"
+      ],
+      "description": "Lie on the stomach and lift the thighs off the mat. Open the heels slightly and beat them together quickly.",
+      "cues": [
+        "Lift the thighs off the mat"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 33,
+      "start_s": 969,
+      "end_s": 981,
+      "phase": "main",
+      "name": "Prone Leg Crisscross",
+      "exercise_id": "prone-leg-crisscross",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "prone",
+      "side": "both",
+      "reps": 20,
+      "targets": [
+        "glutes",
+        "inner_thighs",
+        "lower_back"
+      ],
+      "description": "Lie on the stomach with the legs lifted. Cross the legs over each other, switching which leg is on top each time.",
+      "cues": [],
+      "confidence": "medium"
+    },
+    {
+      "n": 34,
+      "start_s": 981,
+      "end_s": 993,
+      "phase": "main",
+      "name": "Locust Pose",
+      "exercise_id": "superman",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "prone",
+      "side": "both",
+      "reps": null,
+      "variation": "legs apart; arms reaching back along the body (Locust Pose)",
+      "targets": [
+        "lower_back",
+        "glutes",
+        "upper_back"
+      ],
+      "description": "Lying on the stomach, open the legs and lift them. Reach the arms back behind you and lift the chest. Hold.",
+      "cues": [
+        "Lift even higher at the end"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 35,
+      "start_s": 993,
+      "end_s": 1014,
+      "phase": "cooldown",
+      "name": "Child's Pose",
+      "exercise_id": "childs-pose",
+      "kind": "rest",
+      "mode": "hold",
+      "position": "kneeling",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "lower_back",
+        "hips"
+      ],
+      "description": "Come up to the knees and sit the hips back toward the heels, resting the chest down.",
+      "cues": [
+        "Breathe it out"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 36,
+      "start_s": 1016,
+      "end_s": 1023,
+      "phase": "cooldown",
+      "name": "Seated Deep Breath",
+      "exercise_id": "easy-pose",
+      "kind": "breath",
+      "mode": "hold",
+      "position": "seated",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "spine"
+      ],
+      "description": "Come up to sitting. Take a deep breath in and breathe out slowly.",
+      "cues": [],
+      "confidence": "high"
+    }
+  ]
+}

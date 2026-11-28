@@ -1,0 +1,38 @@
+{
+  "id": "assisted-cossack-low-shifts",
+  "name": "Assisted Cossack Low Shifts",
+  "kind": "mobility",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+    "inner_thighs",
+    "hips",
+    "hamstrings",
+    "ankles",
+    "knees"
+  ],
+  "unilateral": false,
+  "description": "Set the feet very wide and place both hands on the mat in front. Sink low over one bent leg with the other leg straight and its toes up. Keep the hips low and move across to the other leg, using the hands for support.",
+  "cues": [
+    "Go wider with the feet than you expect.",
+    "Lean on the hands as much as you need.",
+    "Aim for the full depth on each side."
+  ],
+  "mode": "flow",
+  "rep_s": 7,
+  "equipment": [],
+  "videos": [
+    "30beb6683c0040f5b7bba2016f93cd13"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "own",
+    "limits": ""
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "Filmed at an angle from the front. About 7 s for both sides. In the clip the coach moves the hands a little between sides; the figure keeps them planted. Clip 405704ff... is the unassisted version."
+}

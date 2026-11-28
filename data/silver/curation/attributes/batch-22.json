@@ -1,0 +1,2467 @@
+{
+ "behind-back-shoulder-extension-lifts": {
+  "kind": "mobility",
+  "patterns": [
+   "joint_mobility",
+   "stretch"
+  ],
+  "targets": {
+   "primary": [
+    "shoulders",
+    "chest"
+   ],
+   "secondary": [
+    "upper_back",
+    "biceps"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "cool_down"
+  ],
+  "position": "kneeling",
+  "end_position": "kneeling",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    12
+   ]
+  },
+  "rep_s": 4,
+  "setup_s": 0,
+  "load": "none",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [],
+  "related": [],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Kneel and sit back on the heels with the fingers laced together behind the hips. Keep the arms straight and lift the joined hands up and away from the back as high as they go. Pause for a moment, then lower the hands back to the hips.",
+  "cues": [
+   "Keep the elbows straight for the whole set.",
+   "Let the chest tip forward only a little.",
+   "Hold a towel between the hands if the fingers do not meet."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "bodyweight-good-mornings": {
+  "kind": "mobility",
+  "patterns": [
+   "hinge"
+  ],
+  "targets": {
+   "primary": [
+    "hamstrings",
+    "glutes"
+   ],
+   "secondary": [
+    "lower_back",
+    "hips"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    10,
+    15
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": true,
+  "equipment": [],
+  "substitutes": [],
+  "related": [
+   "dumbbell-good-morning",
+   "wide-stance-good-morning"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Stand with the feet hip-width apart and the hands on the hips. Push the hips back and tip the chest forward with a long, flat back and soft knees until the trunk is nearly level with the floor. Drive the hips forward to stand tall again.",
+  "cues": [
+   "Move from the hips, not from the lower back.",
+   "Keep a small bend in the knees.",
+   "Stop when you feel a stretch in the backs of the legs."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "jefferson-curl-bodyweight": {
+  "kind": "mobility",
+  "patterns": [
+   "joint_mobility",
+   "stretch"
+  ],
+  "targets": {
+   "primary": [
+    "spine",
+    "hamstrings"
+   ],
+   "secondary": [
+    "lower_back",
+    "upper_back"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "cool_down"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    5,
+    8
+   ]
+  },
+  "rep_s": 10,
+  "setup_s": 0,
+  "load": "none",
+  "loadable": true,
+  "equipment": [],
+  "substitutes": [
+   "roll-up-to-standing",
+   "standing-forward-fold"
+  ],
+  "related": [
+   "roll-up-to-standing"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Stand tall with the hands resting on the back of the head. Tuck the chin and roll the spine down one part at a time until the head hangs low near the knees, with the legs nearly straight. Pause, then roll up slowly from the lower back, with the head coming up last.",
+  "cues": [
+   "Move slowly and feel each part of the back bend.",
+   "Let the hands rest on the head; do not pull it down.",
+   "Keep the knees soft but mostly straight."
+  ],
+  "confidence": "high",
+  "notes": "Merged from: Forward Fold to Standing Reach, Full Body Roll-Up."
+ },
+ "boot-strapper": {
+  "kind": "mobility",
+  "patterns": [
+   "stretch",
+   "squat"
+  ],
+  "targets": {
+   "primary": [
+    "hamstrings",
+    "hips"
+   ],
+   "secondary": [
+    "glutes",
+    "lower_back",
+    "ankles"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "cool_down"
+  ],
+  "position": "deep_squat",
+  "end_position": "deep_squat",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    12
+   ]
+  },
+  "rep_s": 4,
+  "setup_s": 0,
+  "load": "none",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "dynamic-half-squat-to-forward-fold"
+  ],
+  "related": [
+   "dynamic-half-squat-to-forward-fold"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 2,
+  "description": "Squat down low and hold the toes or the fronts of the shoes, with the elbows inside the knees. Keep hold of the feet and lift the hips up until the legs are nearly straight and the backs of the legs stretch. Sink back into the squat and repeat.",
+  "cues": [
+   "Keep hold of the feet for the whole set.",
+   "Push the knees out with the elbows at the bottom.",
+   "Straighten the legs only as far as the hamstrings allow."
+  ],
+  "confidence": "medium",
+  "notes": "Gym record with a name only; worked out as the common squat-to-hamstring-stretch drill."
+ },
+ "butt-kick": {
+  "kind": "cardio",
+  "patterns": [
+   "locomotion"
+  ],
+  "targets": {
+   "primary": [
+    "hamstrings"
+   ],
+   "secondary": [
+    "calves",
+    "quads",
+    "hip_flexors"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "conditioning"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "alternating",
+  "dose_modes": [
+   "work_time",
+   "reps"
+  ],
+  "default_mode": "work_time",
+  "typical": {
+   "work_s": [
+    20,
+    40
+   ],
+   "reps": [
+    10,
+    20
+   ]
+  },
+  "rep_s": 0.5,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "high-knee",
+   "jumping-jack"
+  ],
+  "related": [],
+  "intensity": 2,
+  "impact": "low",
+  "skill": 1,
+  "description": "Stand tall with the arms bent at the sides. Jog lightly on the spot and kick each heel up toward the buttock in turn. Keep a quick, light rhythm until the time is up.",
+  "cues": [
+   "Land softly on the balls of the feet.",
+   "Bring the heel up under the hip, not out to the side.",
+   "Swing the arms as in a run."
+  ],
+  "confidence": "medium",
+  "notes": "The gym also does it over a distance; distance mode is left out because the drill is done in place."
+ },
+ "cactus-arm-squeeze": {
+  "kind": "mobility",
+  "patterns": [
+   "joint_mobility"
+  ],
+  "targets": {
+   "primary": [
+    "upper_back",
+    "shoulders"
+   ],
+   "secondary": []
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "cool_down"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps",
+   "work_time"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    12
+   ],
+   "work_s": [
+    30,
+    45
+   ]
+  },
+  "rep_s": 4,
+  "setup_s": 0,
+  "load": "none",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "kneeling-reach-to-childs-pose-with-cactus-arms"
+  ],
+  "related": [],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Stand tall and breathe in as you reach both arms up overhead. Breathe out and pull the elbows down to the sides into a cactus shape, squeezing the shoulder blades together. You may bend the knees a little as the arms come down.",
+  "cues": [
+   "Squeeze the shoulder blades together as the elbows drop.",
+   "Keep the elbows at about shoulder height at the bottom.",
+   "Move with the breath."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "calf-stretch": {
+  "kind": "stretch",
+  "patterns": [
+   "stretch"
+  ],
+  "targets": {
+   "primary": [
+    "calves"
+   ],
+   "secondary": [
+    "ankles"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "hold_sequence",
+   "cool_down"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "hold"
+  ],
+  "default_mode": "hold",
+  "typical": {
+   "hold_s": [
+    30,
+    60
+   ]
+  },
+  "rep_s": null,
+  "setup_s": 0,
+  "load": "none",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "downward-facing-dog",
+   "downward-dog-calf-raises"
+  ],
+  "related": [
+   "dynamic-wall-calf-stretch"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Stand in a split stance with one foot a long step behind the other, both feet pointing forward. Keep the back leg straight and press its heel into the floor while you bend the front knee and lean forward. Hold, then change legs.",
+  "cues": [
+   "Keep the back heel on the floor.",
+   "Point both feet straight ahead.",
+   "Put the hands on a wall or on the front thigh if that helps."
+  ],
+  "confidence": "medium",
+  "notes": "Gym record with a name only; written as a standing split-stance calf stretch that needs no wall."
+ },
+ "cat-cow": {
+  "kind": "mobility",
+  "patterns": [
+   "joint_mobility"
+  ],
+  "targets": {
+   "primary": [
+    "spine",
+    "lower_back"
+   ],
+   "secondary": [
+    "upper_back",
+    "neck"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "cool_down"
+  ],
+  "position": "all_fours",
+  "end_position": "all_fours",
+  "side_mode": "both",
+  "dose_modes": [
+   "work_time",
+   "reps"
+  ],
+  "default_mode": "work_time",
+  "typical": {
+   "work_s": [
+    30,
+    60
+   ],
+   "reps": [
+    5,
+    10
+   ]
+  },
+  "rep_s": 6,
+  "setup_s": 0,
+  "load": "none",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "seated-cat-cow"
+  ],
+  "related": [
+   "seated-cat-cow"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Start on hands and knees with the hands under the shoulders and the knees under the hips. Breathe in, let the belly sink and lift the chest and gaze to arch the back. Breathe out, push the floor away and round the whole back up while the head hangs, then keep moving between the two shapes.",
+  "cues": [
+   "Breathe in to arch and out to round.",
+   "Move the whole spine, not only the neck.",
+   "Keep the arms straight and the hips over the knees."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "chair-pose-thoracic-rotations": {
+  "kind": "mobility",
+  "patterns": [
+   "joint_mobility",
+   "squat"
+  ],
+  "targets": {
+   "primary": [
+    "upper_back",
+    "spine"
+   ],
+   "secondary": [
+    "obliques",
+    "quads",
+    "glutes"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "alternating",
+  "dose_modes": [
+   "reps",
+   "work_time"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    4,
+    8
+   ],
+   "work_s": [
+    45,
+    60
+   ]
+  },
+  "rep_s": 5,
+  "setup_s": 0,
+  "load": "none",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "deep-squat-rotations"
+  ],
+  "related": [],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Sink into chair pose with the feet hip-width apart, the hips back, the chest forward and the palms pressed together. Turn the upper body to one side until the lower elbow hooks outside the opposite knee and the top elbow points up. Come back through the middle and turn to the other side.",
+  "cues": [
+   "Keep the knees level as you turn.",
+   "Keep the palms pressed together.",
+   "Look up past the top elbow at the end of each turn."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "childs-pose-to-cobra": {
+  "kind": "mobility",
+  "patterns": [
+   "pose_flow"
+  ],
+  "targets": {
+   "primary": [
+    "spine",
+    "lower_back"
+   ],
+   "secondary": [
+    "chest",
+    "shoulders",
+    "hips"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "cool_down"
+  ],
+  "position": "kneeling",
+  "end_position": "kneeling",
+  "side_mode": "both",
+  "dose_modes": [
+   "work_time",
+   "reps"
+  ],
+  "default_mode": "work_time",
+  "typical": {
+   "work_s": [
+    45,
+    75
+   ],
+   "reps": [
+    4,
+    8
+   ]
+  },
+  "rep_s": 6.5,
+  "setup_s": 0,
+  "load": "none",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "childs-pose-to-upward-facing-dog",
+   "cat-cow"
+  ],
+  "related": [
+   "childs-pose",
+   "cobra-pose"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Start in child's pose with the hips on the heels and the arms reaching forward on the mat. Keep the hands in place, shift forward through hands and knees and let the hips sink as the chest lifts into a low cobra. Push back through hands and knees to child's pose.",
+  "cues": [
+   "Keep the hands planted in one place.",
+   "Breathe in as you come forward and out as you sit back.",
+   "Keep the shoulders away from the ears at the top."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "childs-pose-to-kneeling-chest-opener": {
+  "kind": "mobility",
+  "patterns": [
+   "pose_flow",
+   "stretch"
+  ],
+  "targets": {
+   "primary": [
+    "chest",
+    "shoulders"
+   ],
+   "secondary": [
+    "upper_back"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "cool_down"
+  ],
+  "position": "kneeling",
+  "end_position": "kneeling",
+  "side_mode": "both",
+  "dose_modes": [
+   "work_time",
+   "reps"
+  ],
+  "default_mode": "work_time",
+  "typical": {
+   "work_s": [
+    30,
+    60
+   ],
+   "reps": [
+    5,
+    8
+   ]
+  },
+  "rep_s": 6,
+  "setup_s": 0,
+  "load": "none",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "behind-back-shoulder-extension-lifts"
+  ],
+  "related": [
+   "childs-pose"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Kneel with the hands clasped behind the back. Rise up to tall kneeling and draw the shoulders back to open the chest. Fold forward into child's pose and let the clasped arms lift up behind you, then rise again.",
+  "cues": [
+   "Open the chest as you come up.",
+   "Keep the hands clasped the whole time.",
+   "Make the movement smooth."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "childs-pose-to-upward-facing-dog": {
+  "kind": "mobility",
+  "patterns": [
+   "pose_flow"
+  ],
+  "targets": {
+   "primary": [
+    "spine",
+    "chest"
+   ],
+   "secondary": [
+    "shoulders",
+    "lower_back",
+    "hip_flexors"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "cool_down"
+  ],
+  "position": "kneeling",
+  "end_position": "kneeling",
+  "side_mode": "both",
+  "dose_modes": [
+   "work_time",
+   "reps"
+  ],
+  "default_mode": "work_time",
+  "typical": {
+   "work_s": [
+    30,
+    60
+   ],
+   "reps": [
+    4,
+    8
+   ]
+  },
+  "rep_s": 6,
+  "setup_s": 0,
+  "load": "none",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "childs-pose-to-cobra"
+  ],
+  "related": [
+   "childs-pose",
+   "upward-facing-dog",
+   "childs-pose-to-cobra"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Start in child's pose with the arms reaching forward. Shift the hips forward and down and press up on straight arms into upward-facing dog, the chest lifted and the thighs low. Bend the knees and sit back into child's pose, then repeat.",
+  "cues": [
+   "Keep the shoulders away from the ears in upward dog.",
+   "Press the tops of the feet into the mat.",
+   "Lift the thighs off the mat if you can."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "cobra-lateral-shifts": {
+  "kind": "mobility",
+  "patterns": [
+   "joint_mobility"
+  ],
+  "targets": {
+   "primary": [
+    "lower_back",
+    "obliques"
+   ],
+   "secondary": [
+    "spine",
+    "hips"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "cool_down"
+  ],
+  "position": "prone",
+  "end_position": "prone",
+  "side_mode": "alternating",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    4,
+    8
+   ]
+  },
+  "rep_s": 5,
+  "setup_s": 0,
+  "load": "none",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "cobra-pose"
+  ],
+  "related": [
+   "cobra-pose"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Lie face down and press up into a cobra with the hands planted and the arms long. Slide the hips over to one side so the weight rolls onto the outside of that hip, letting the legs follow. Move back through the middle and over to the other side, with the chest staying above the hands.",
+  "cues": [
+   "Move slowly and feel the side of the waist open.",
+   "Keep the arms long and the shoulders down.",
+   "Go only as far as feels easy on the lower back."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "cobra-neck-circles": {
+  "kind": "mobility",
+  "patterns": [
+   "joint_mobility"
+  ],
+  "targets": {
+   "primary": [
+    "neck"
+   ],
+   "secondary": [
+    "lower_back",
+    "chest"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "cool_down"
+  ],
+  "position": "prone",
+  "end_position": "prone",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    3,
+    6
+   ]
+  },
+  "rep_s": 9,
+  "setup_s": 0,
+  "load": "none",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "neck-rolls",
+   "upward-dog-neck-circles"
+  ],
+  "related": [
+   "upward-dog-neck-circles",
+   "cobra-neck-tilts",
+   "cobra-pose"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Lie face down and press up into a tall cobra on nearly straight arms, the hips and legs on the mat. Keep the body still and roll the head in a slow circle: chin down, ear toward a shoulder, face up, ear toward the other shoulder. Change direction halfway.",
+  "cues": [
+   "Let the arms hold you up so the shoulders stay low.",
+   "Keep the circle smooth.",
+   "Make the circle smaller if the neck pinches."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "cobra-neck-tilts": {
+  "kind": "mobility",
+  "patterns": [
+   "joint_mobility",
+   "stretch"
+  ],
+  "targets": {
+   "primary": [
+    "neck"
+   ],
+   "secondary": [
+    "lower_back",
+    "chest"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "cool_down"
+  ],
+  "position": "prone",
+  "end_position": "prone",
+  "side_mode": "alternating",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    4,
+    8
+   ]
+  },
+  "rep_s": 4,
+  "setup_s": 0,
+  "load": "none",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "deep-squat-neck-tilts",
+   "neck-rolls"
+  ],
+  "related": [
+   "cobra-neck-circles",
+   "deep-squat-neck-tilts",
+   "cobra-pose"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Lie face down and press up into a tall cobra on nearly straight arms, the hips and legs on the mat. Keep the chest lifted and let one ear drop gently toward its shoulder. Bring the head back to the middle and tip it to the other side.",
+  "cues": [
+   "Press the floor away so the shoulders stay low.",
+   "Tip the head softly; do not force it.",
+   "Keep the face pointing forward as the ear drops."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "cobra-push-up": {
+  "kind": "mobility",
+  "patterns": [
+   "joint_mobility",
+   "push_horizontal"
+  ],
+  "targets": {
+   "primary": [
+    "spine",
+    "lower_back"
+   ],
+   "secondary": [
+    "chest",
+    "shoulders",
+    "triceps"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow"
+  ],
+  "position": "prone",
+  "end_position": "prone",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    12
+   ]
+  },
+  "rep_s": 4,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "cobra-pose"
+  ],
+  "related": [
+   "upward-dog-push-up",
+   "wall-cobra-push-ups"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Lie face down with the toes tucked under and the hands flat beside the chest. Press up until the arms are almost straight and the chest is high, with the hips staying on the mat. Bend the elbows and lower until the chest nearly touches the mat, then press up again.",
+  "cues": [
+   "Keep the hips on the floor the whole time.",
+   "Keep the neck long and the shoulders low.",
+   "Lower slowly; do not drop."
+  ],
+  "confidence": "high",
+  "notes": "Merged from: Cobra Push-Up."
+ },
+ "controlled-arm-circles-backward": {
+  "kind": "mobility",
+  "patterns": [
+   "joint_mobility"
+  ],
+  "targets": {
+   "primary": [
+    "shoulders"
+   ],
+   "secondary": [
+    "upper_back",
+    "chest"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "cool_down"
+  ],
+  "position": "kneeling",
+  "end_position": "kneeling",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps",
+   "work_time"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    12
+   ],
+   "work_s": [
+    30,
+    45
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 0,
+  "load": "none",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "arm-circles-backward"
+  ],
+  "related": [],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Kneel tall with the thighs upright. Keep both arms straight and raise them overhead, then let them travel back, down past the hips and forward again. Draw big, slow circles with both arms together.",
+  "cues": [
+   "Keep the elbows straight.",
+   "Make the circles as big as the shoulders allow.",
+   "Stay tall and do not arch the lower back."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "controlled-arm-circles-forward": {
+  "kind": "mobility",
+  "patterns": [
+   "joint_mobility"
+  ],
+  "targets": {
+   "primary": [
+    "shoulders"
+   ],
+   "secondary": [
+    "upper_back",
+    "chest"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "cool_down"
+  ],
+  "position": "kneeling",
+  "end_position": "kneeling",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps",
+   "work_time"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    12
+   ],
+   "work_s": [
+    30,
+    45
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 0,
+  "load": "none",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "arm-circles-forward"
+  ],
+  "related": [],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Kneel tall with the thighs upright. Keep both arms straight and take them from overhead down in front of the body, past the hips, out to the sides and back up. Draw big, slow circles with both arms together.",
+  "cues": [
+   "Keep the arms long and straight.",
+   "Keep the circle slow and smooth.",
+   "Keep the ribs down and the trunk still."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "cossack-low-shifts": {
+  "kind": "mobility",
+  "patterns": [
+   "lunge",
+   "stretch"
+  ],
+  "targets": {
+   "primary": [
+    "inner_thighs",
+    "hips"
+   ],
+   "secondary": [
+    "hamstrings",
+    "quads",
+    "glutes",
+    "ankles"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "alternating",
+  "dose_modes": [
+   "work_time",
+   "reps"
+  ],
+  "default_mode": "work_time",
+  "typical": {
+   "work_s": [
+    30,
+    60
+   ],
+   "reps": [
+    4,
+    8
+   ]
+  },
+  "rep_s": 5,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "assisted-cossack-low-shifts",
+   "cossack-squat-flow"
+  ],
+  "related": [
+   "assisted-cossack-low-shifts",
+   "cossack-squat-to-stand"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 2,
+  "description": "Stand with the feet very wide and the palms together in front of the chest. Sink low over one bent leg while the other leg stays straight with the toes pointing up. Stay low and slide the hips across to bend the other leg.",
+  "cues": [
+   "Take a wider stance than feels natural.",
+   "Stay as low as you can between the sides.",
+   "Put a hand on the mat if you lose balance."
+  ],
+  "confidence": "high",
+  "notes": "Skill 2: it stays in a deep side squat with no hand support."
+ },
+ "cossack-squat-to-stand": {
+  "kind": "strength",
+  "patterns": [
+   "lunge"
+  ],
+  "targets": {
+   "primary": [
+    "inner_thighs",
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "hamstrings",
+    "hips",
+    "ankles"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "either",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    5,
+    10
+   ]
+  },
+  "rep_s": 4,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": true,
+  "equipment": [],
+  "substitutes": [
+   "side-lunge",
+   "cossack-squat-flow"
+  ],
+  "related": [
+   "side-lunge",
+   "barbell-cossack-squat"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 2,
+  "description": "Stand with the feet very wide and the palms together at the chest. Bend one knee and sit deep over that leg while the other leg stays straight with the toes up. Push back up to standing tall, then lower over the other leg.",
+  "cues": [
+   "Keep the chest lifted on the way down.",
+   "Keep the straight leg fully straight.",
+   "Keep the heel of the bent leg on the floor."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "cossack-squat-flow": {
+  "kind": "mobility",
+  "patterns": [
+   "lunge",
+   "stretch"
+  ],
+  "targets": {
+   "primary": [
+    "inner_thighs",
+    "hamstrings",
+    "hips"
+   ],
+   "secondary": [
+    "glutes",
+    "ankles"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "cool_down"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "alternating",
+  "dose_modes": [
+   "work_time",
+   "reps"
+  ],
+  "default_mode": "work_time",
+  "typical": {
+   "work_s": [
+    30,
+    60
+   ],
+   "reps": [
+    4,
+    8
+   ]
+  },
+  "rep_s": 5,
+  "setup_s": 0,
+  "load": "none",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "side-lunge-stretch"
+  ],
+  "related": [
+   "assisted-cossack-low-shifts"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 2,
+  "description": "Stand very wide and put both hands on the mat in front. Sink into a deep bend over one leg while the other leg stays straight with the toes up. Push back up through the middle with the legs nearly straight, then sink over the other leg.",
+  "cues": [
+   "Keep the straight leg fully straight.",
+   "Keep the hands on the mat for support.",
+   "Breathe out as you sink to each side."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "cossack-squat-with-rotation": {
+  "kind": "mobility",
+  "patterns": [
+   "lunge",
+   "joint_mobility"
+  ],
+  "targets": {
+   "primary": [
+    "inner_thighs",
+    "hamstrings",
+    "upper_back"
+   ],
+   "secondary": [
+    "hips",
+    "shoulders",
+    "spine"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "alternating",
+  "dose_modes": [
+   "work_time",
+   "reps"
+  ],
+  "default_mode": "work_time",
+  "typical": {
+   "work_s": [
+    45,
+    60
+   ],
+   "reps": [
+    3,
+    6
+   ]
+  },
+  "rep_s": 8,
+  "setup_s": 0,
+  "load": "none",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "cossack-squat-flow",
+   "worlds-greatest-stretch-flow"
+  ],
+  "related": [
+   "cossack-squat-flow"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 2,
+  "description": "Stand very wide and fold forward with both hands on the mat. Sink into a deep bend over one leg, keep the opposite hand down and turn the chest toward the bent knee as the other arm reaches up. Bring the hand back down, rise through the middle and repeat on the other side.",
+  "cues": [
+   "Keep the straight leg long with the toes up.",
+   "Follow the top hand with the eyes.",
+   "Breathe out as you turn."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "couch-stretch": {
+  "kind": "stretch",
+  "patterns": [
+   "stretch"
+  ],
+  "targets": {
+   "primary": [
+    "hip_flexors",
+    "quads"
+   ],
+   "secondary": [
+    "hips",
+    "glutes"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "hold_sequence",
+   "cool_down"
+  ],
+  "position": "kneeling",
+  "end_position": "kneeling",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "hold"
+  ],
+  "default_mode": "hold",
+  "typical": {
+   "hold_s": [
+    60,
+    120
+   ]
+  },
+  "rep_s": null,
+  "setup_s": 10,
+  "load": "none",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "couch",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "wall",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "low-lunge-quad-stretch",
+   "side-kneeling-quad-stretch",
+   "prone-quad-stretch"
+  ],
+  "related": [
+   "couch-stretch-lunges",
+   "low-lunge-quad-stretch"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Kneel with your back to a couch or a wall and slide one knee back into the corner so that shin rests up against it. Step the other foot forward into a lunge and lift the chest up tall. Squeeze the glute of the back leg and hold, then change sides.",
+  "cues": [
+   "Squeeze the glute of the back leg.",
+   "Keep the ribs down; do not arch the lower back.",
+   "Pad the back knee if it presses hard on the floor."
+  ],
+  "confidence": "medium",
+  "notes": "Gym record with a name only. Its alias 'Weighted Couch Stretch' is a weighted version; by the merge rules it should be a separate record."
+ },
+ "deep-ankle-rockers": {
+  "kind": "mobility",
+  "patterns": [
+   "joint_mobility"
+  ],
+  "targets": {
+   "primary": [
+    "ankles",
+    "calves"
+   ],
+   "secondary": [
+    "knees",
+    "hips"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "cool_down"
+  ],
+  "position": "kneeling",
+  "end_position": "kneeling",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    10,
+    15
+   ]
+  },
+  "rep_s": 2.5,
+  "setup_s": 0,
+  "load": "none",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "deep-squat-ankle-dorsiflexion-rocking"
+  ],
+  "related": [
+   "deep-squat-ankle-dorsiflexion-rocking"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Kneel on one knee with the other foot flat on the mat close beside it and the hands on the mat in front. Rock forward so the front knee slides well past the toes while that heel stays down. Rock back and sit the hips toward the back heel.",
+  "cues": [
+   "Keep the front heel pressed into the floor.",
+   "Rock forward until you feel the stretch at the ankle.",
+   "Let the hands take some weight for balance."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "deep-runners-lunge-circles": {
+  "kind": "mobility",
+  "patterns": [
+   "joint_mobility",
+   "stretch"
+  ],
+  "targets": {
+   "primary": [
+    "hips",
+    "hip_flexors",
+    "inner_thighs"
+   ],
+   "secondary": [
+    "glutes"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "cool_down"
+  ],
+  "position": "plank",
+  "end_position": "plank",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    5,
+    8
+   ]
+  },
+  "rep_s": 4,
+  "setup_s": 0,
+  "load": "none",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "runners-lunge",
+   "worlds-greatest-stretch-flow"
+  ],
+  "related": [
+   "runners-lunge"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Step into a long lunge with the front foot outside the hands and the back leg straight on its toes, then lower onto the forearms. Keep the forearms and feet in place and move the hips in slow circles: forward, up, back and down. Circle both ways, then change legs.",
+  "cues": [
+   "Stay on straight arms if the forearms are too deep.",
+   "Keep the back leg long.",
+   "Circle in both directions."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "deep-squat-ankle-dorsiflexion-rocking": {
+  "kind": "mobility",
+  "patterns": [
+   "joint_mobility"
+  ],
+  "targets": {
+   "primary": [
+    "ankles",
+    "calves"
+   ],
+   "secondary": [
+    "hips",
+    "knees",
+    "feet"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "cool_down"
+  ],
+  "position": "deep_squat",
+  "end_position": "deep_squat",
+  "side_mode": "alternating",
+  "dose_modes": [
+   "work_time",
+   "reps"
+  ],
+  "default_mode": "work_time",
+  "typical": {
+   "work_s": [
+    30,
+    60
+   ],
+   "reps": [
+    5,
+    10
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 0,
+  "load": "none",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "deep-ankle-rockers"
+  ],
+  "related": [
+   "deep-ankle-rockers"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 2,
+  "description": "Sit in a deep squat with the heels down and both hands on the mat in front. Rock the hips and chest over one foot so that knee travels forward past the toes while the heel stays flat. Rock back through the middle and over to the other foot.",
+  "cues": [
+   "Keep both heels on the floor.",
+   "Let the chest follow the knee.",
+   "Move slowly and stay low."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "deep-squat-ankle-turn-outs": {
+  "kind": "mobility",
+  "patterns": [
+   "joint_mobility"
+  ],
+  "targets": {
+   "primary": [
+    "ankles",
+    "feet"
+   ],
+   "secondary": [
+    "hips",
+    "calves"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "cool_down"
+  ],
+  "position": "deep_squat",
+  "end_position": "deep_squat",
+  "side_mode": "alternating",
+  "dose_modes": [
+   "work_time",
+   "reps"
+  ],
+  "default_mode": "work_time",
+  "typical": {
+   "work_s": [
+    30,
+    60
+   ],
+   "reps": [
+    5,
+    8
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 0,
+  "load": "none",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "deep-squat-ankle-dorsiflexion-rocking"
+  ],
+  "related": [],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 2,
+  "description": "Sit in a deep squat and walk the hands forward on the mat so the back rounds. Roll one foot onto its outer edge so the knee falls outward, then set the foot flat again. Repeat with the other foot.",
+  "cues": [
+   "Let the back round and relax.",
+   "Roll the foot slowly onto its edge.",
+   "Keep the hands reaching forward."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "deep-squat-circles": {
+  "kind": "mobility",
+  "patterns": [
+   "joint_mobility"
+  ],
+  "targets": {
+   "primary": [
+    "hips",
+    "ankles"
+   ],
+   "secondary": [
+    "knees",
+    "calves",
+    "inner_thighs"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "cool_down"
+  ],
+  "position": "deep_squat",
+  "end_position": "deep_squat",
+  "side_mode": "both",
+  "dose_modes": [
+   "work_time",
+   "reps"
+  ],
+  "default_mode": "work_time",
+  "typical": {
+   "work_s": [
+    30,
+    60
+   ],
+   "reps": [
+    4,
+    8
+   ]
+  },
+  "rep_s": 4,
+  "setup_s": 0,
+  "load": "none",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "deep-squat-shifts",
+   "squat-hold"
+  ],
+  "related": [],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 2,
+  "description": "Sit in a deep squat with the heels down and the hands resting on the mat in front. Move the hips and chest slowly around in a flat circle: forward over the toes, to one side, back, and to the other side. Circle one way for half the time, then the other way.",
+  "cues": [
+   "Keep the shoulders relaxed.",
+   "Keep the heels down as you circle.",
+   "Make the circle smooth and even."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "deep-squat-hold-with-shift": {
+  "kind": "mobility",
+  "patterns": [
+   "joint_mobility"
+  ],
+  "targets": {
+   "primary": [
+    "hips",
+    "ankles"
+   ],
+   "secondary": [
+    "knees",
+    "calves",
+    "feet"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "cool_down"
+  ],
+  "position": "deep_squat",
+  "end_position": "deep_squat",
+  "side_mode": "alternating",
+  "dose_modes": [
+   "work_time",
+   "reps"
+  ],
+  "default_mode": "work_time",
+  "typical": {
+   "work_s": [
+    30,
+    60
+   ],
+   "reps": [
+    5,
+    8
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 0,
+  "load": "none",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "deep-squat-shifts",
+   "squat-hold"
+  ],
+  "related": [
+   "deep-squat-shifts"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 2,
+  "description": "Sit in a deep squat with the feet flat and both hands on the mat in front. Move the hips toward one foot so the other knee drops forward and in. Shift across to the other side, staying as low as you can.",
+  "cues": [
+   "Keep the heels down where you can.",
+   "Use the hands for balance.",
+   "Track the knees over the toes."
+  ],
+  "confidence": "high",
+  "notes": "Looks like the same move as deep-squat-shifts and deep-squat-shifts (here the hands are on the mat): a weight shift from side to side in a deep squat. A possible missed merge."
+ },
+ "deep-squat-hold-with-toe-taps": {
+  "kind": "mobility",
+  "patterns": [
+   "joint_mobility",
+   "stretch"
+  ],
+  "targets": {
+   "primary": [
+    "inner_thighs",
+    "hips"
+   ],
+   "secondary": [
+    "hamstrings",
+    "quads",
+    "ankles"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "cool_down"
+  ],
+  "position": "deep_squat",
+  "end_position": "deep_squat",
+  "side_mode": "alternating",
+  "dose_modes": [
+   "work_time",
+   "reps"
+  ],
+  "default_mode": "work_time",
+  "typical": {
+   "work_s": [
+    30,
+    60
+   ],
+   "reps": [
+    5,
+    8
+   ]
+  },
+  "rep_s": 4,
+  "setup_s": 0,
+  "load": "none",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "cossack-squat-flow",
+   "deep-squat-hold-with-shift"
+  ],
+  "related": [],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 2,
+  "description": "Sit in a deep squat with both hands on the mat in front. Shift the weight onto one foot and slide the other leg straight out to the side until its heel taps the mat with the toes up. Draw it back into the squat and tap out with the other leg.",
+  "cues": [
+   "Stay low on the bent leg.",
+   "Straighten the tapping leg fully.",
+   "Use the hands for balance."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "deep-squat-internal-rotations": {
+  "kind": "mobility",
+  "patterns": [
+   "joint_mobility"
+  ],
+  "targets": {
+   "primary": [
+    "hips"
+   ],
+   "secondary": [
+    "knees",
+    "ankles",
+    "inner_thighs"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "cool_down"
+  ],
+  "position": "deep_squat",
+  "end_position": "deep_squat",
+  "side_mode": "alternating",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    4,
+    8
+   ]
+  },
+  "rep_s": 4,
+  "setup_s": 0,
+  "load": "none",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "assisted-deep-squat-internal-rotations"
+  ],
+  "related": [
+   "assisted-deep-squat-internal-rotations"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 2,
+  "description": "Sit in a deep squat with the chest tall and the palms joined in front of the face, elbows up. Turn one knee inward and lower it toward the mat while the foot stays in place, then bring it back up. Change knees each time.",
+  "cues": [
+   "Keep the chest lifted.",
+   "Go only as low as you can control.",
+   "Keep the feet in place."
+  ],
+  "confidence": "high",
+  "notes": "The source calls it difficult; it has no hand support."
+ },
+ "deep-squat-knee-taps": {
+  "kind": "mobility",
+  "patterns": [
+   "joint_mobility"
+  ],
+  "targets": {
+   "primary": [
+    "ankles",
+    "hips"
+   ],
+   "secondary": [
+    "knees",
+    "calves",
+    "feet"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "cool_down"
+  ],
+  "position": "deep_squat",
+  "end_position": "deep_squat",
+  "side_mode": "alternating",
+  "dose_modes": [
+   "work_time",
+   "reps"
+  ],
+  "default_mode": "work_time",
+  "typical": {
+   "work_s": [
+    30,
+    60
+   ],
+   "reps": [
+    5,
+    10
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 0,
+  "load": "none",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "assisted-deep-squat-internal-rotations"
+  ],
+  "related": [
+   "assisted-deep-squat-internal-rotations"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 2,
+  "description": "Sit in a deep squat with the palms together in front of the chest. Lower one knee forward until it touches the mat, letting that heel rise onto the toes. Lift back into the squat and lower the other knee.",
+  "cues": [
+   "Shift the weight back a little as the knee lowers.",
+   "Touch the mat lightly.",
+   "Keep the other heel down."
+  ],
+  "confidence": "high",
+  "notes": "Merged from: Deep Squat Alternating Knee Tap."
+ },
+ "deep-squat-knee-taps-no-assistance": {
+  "kind": "mobility",
+  "patterns": [
+   "joint_mobility",
+   "squat"
+  ],
+  "targets": {
+   "primary": [
+    "knees",
+    "quads",
+    "ankles"
+   ],
+   "secondary": [
+    "feet",
+    "hips"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow"
+  ],
+  "position": "deep_squat",
+  "end_position": "deep_squat",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    12
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "tiptoe-squat",
+   "deep-squat-knee-taps"
+  ],
+  "related": [
+   "tiptoe-squat"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 2,
+  "description": "Sink into a full squat on the balls of the feet with the heels lifted and the arms reaching forward. Let both knees travel forward and down until they rest on the mat, opening the arms out for balance. Lift the knees back up into the toe squat.",
+  "cues": [
+   "Stay on the balls of the feet the whole time.",
+   "Lower the knees slowly; do not drop them.",
+   "Use the arms to keep your balance."
+  ],
+  "confidence": "medium",
+  "notes": "Both knees go down together, unlike deep-squat-knee-taps, which shares its display name. One of the two should get a telling name."
+ },
+ "deep-squat-neck-rotations": {
+  "kind": "mobility",
+  "patterns": [
+   "joint_mobility"
+  ],
+  "targets": {
+   "primary": [
+    "neck"
+   ],
+   "secondary": [
+    "hips",
+    "ankles"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "cool_down"
+  ],
+  "position": "deep_squat",
+  "end_position": "deep_squat",
+  "side_mode": "both",
+  "dose_modes": [
+   "work_time",
+   "reps"
+  ],
+  "default_mode": "work_time",
+  "typical": {
+   "work_s": [
+    30,
+    60
+   ],
+   "reps": [
+    2,
+    4
+   ]
+  },
+  "rep_s": 10,
+  "setup_s": 0,
+  "load": "none",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "neck-rolls",
+   "cobra-neck-circles"
+  ],
+  "related": [
+   "neck-rolls",
+   "deep-squat-neck-tilts"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 2,
+  "description": "Settle into a deep squat with the hands joined in front. Roll the head slowly in a full circle: chin down, ear toward one shoulder, head back, then ear toward the other shoulder. After each circle, change direction.",
+  "cues": [
+   "Move slowly and smoothly.",
+   "Keep the squat steady while the head moves.",
+   "Keep the shoulders relaxed."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "deep-squat-neck-tilts": {
+  "kind": "mobility",
+  "patterns": [
+   "joint_mobility",
+   "stretch"
+  ],
+  "targets": {
+   "primary": [
+    "neck"
+   ],
+   "secondary": [
+    "upper_back",
+    "hips",
+    "ankles"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "cool_down"
+  ],
+  "position": "deep_squat",
+  "end_position": "deep_squat",
+  "side_mode": "alternating",
+  "dose_modes": [
+   "work_time",
+   "reps"
+  ],
+  "default_mode": "work_time",
+  "typical": {
+   "work_s": [
+    45,
+    60
+   ],
+   "reps": [
+    4,
+    6
+   ]
+  },
+  "rep_s": 4,
+  "setup_s": 0,
+  "load": "none",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "cobra-neck-tilts",
+   "neck-rolls"
+  ],
+  "related": [
+   "deep-squat-neck-rotations"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 2,
+  "description": "Sit in a deep squat with the palms pressed together at the chest. Tip the head so one ear drops toward its shoulder and pause. Come back to the middle and tip to the other side.",
+  "cues": [
+   "Keep the shoulders level and down.",
+   "Let the head hang gently; do not pull it.",
+   "Breathe slowly through each tilt."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "deep-squat-push-outs": {
+  "kind": "mobility",
+  "patterns": [
+   "joint_mobility",
+   "stretch"
+  ],
+  "targets": {
+   "primary": [
+    "hips",
+    "inner_thighs"
+   ],
+   "secondary": [
+    "ankles",
+    "upper_back"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "cool_down"
+  ],
+  "position": "deep_squat",
+  "end_position": "deep_squat",
+  "side_mode": "alternating",
+  "dose_modes": [
+   "work_time",
+   "reps"
+  ],
+  "default_mode": "work_time",
+  "typical": {
+   "work_s": [
+    30,
+    60
+   ],
+   "reps": [
+    4,
+    8
+   ]
+  },
+  "rep_s": 4,
+  "setup_s": 0,
+  "load": "none",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "squat-prayer-stretch",
+   "garland-pose"
+  ],
+  "related": [
+   "squat-prayer-stretch"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 2,
+  "description": "Sit in a deep squat and put one hand on the inside of the same knee. Straighten that arm to push the knee outward while the chest leans away to the other side. Come back to the middle and repeat with the other knee.",
+  "cues": [
+   "Keep both heels on the mat.",
+   "Push the knee out with a straight arm.",
+   "Keep the spine long as you lean."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "deep-squat-rotations": {
+  "kind": "mobility",
+  "patterns": [
+   "joint_mobility"
+  ],
+  "targets": {
+   "primary": [
+    "upper_back",
+    "spine"
+   ],
+   "secondary": [
+    "hips",
+    "shoulders",
+    "ankles"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "cool_down"
+  ],
+  "position": "deep_squat",
+  "end_position": "deep_squat",
+  "side_mode": "alternating",
+  "dose_modes": [
+   "work_time",
+   "reps"
+  ],
+  "default_mode": "work_time",
+  "typical": {
+   "work_s": [
+    45,
+    60
+   ],
+   "reps": [
+    4,
+    8
+   ]
+  },
+  "rep_s": 5,
+  "setup_s": 0,
+  "load": "none",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "chair-pose-thoracic-rotations",
+   "cossack-squat-with-rotation"
+  ],
+  "related": [],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 2,
+  "description": "Sit in a deep squat and hold one ankle with the opposite hand, the arm inside the knee. Turn the chest the other way and reach the free arm straight up, with the eyes on the hand. Lower the arm, come back to the middle and turn to the other side.",
+  "cues": [
+   "Press the holding arm against the knee to turn further.",
+   "Keep the hips low and still.",
+   "Follow the top hand with the eyes."
+  ],
+  "confidence": "high",
+  "notes": "All four source cards say the holding hand takes the opposite ankle from inside the knee; the clip frames do not show clearly otherwise, so that reading is kept."
+ },
+ "deep-squat-shifts": {
+  "kind": "mobility",
+  "patterns": [
+   "joint_mobility"
+  ],
+  "targets": {
+   "primary": [
+    "hips",
+    "ankles"
+   ],
+   "secondary": [
+    "knees",
+    "calves",
+    "feet"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "cool_down"
+  ],
+  "position": "deep_squat",
+  "end_position": "deep_squat",
+  "side_mode": "alternating",
+  "dose_modes": [
+   "work_time",
+   "reps"
+  ],
+  "default_mode": "work_time",
+  "typical": {
+   "work_s": [
+    30,
+    60
+   ],
+   "reps": [
+    5,
+    8
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 0,
+  "load": "none",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "deep-squat-hold-with-shift",
+   "squat-hold"
+  ],
+  "related": [
+   "deep-squat-hold-with-shift"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 2,
+  "description": "Sit in a deep squat with the heels down and the palms pressed together in front of the chest. Ease the hips toward one foot so the other knee dips forward and in and its heel lifts a little. Pass back through the middle and ease over to the other side.",
+  "cues": [
+   "Keep the movement small and gentle.",
+   "Stay low the whole time.",
+   "Let the ankles open up a little at a time."
+  ],
+  "confidence": "high",
+  "notes": "Merged from: Deep Squat Rocks."
+ },
+ "deep-squat-y-raises": {
+  "kind": "mobility",
+  "patterns": [
+   "joint_mobility"
+  ],
+  "targets": {
+   "primary": [
+    "shoulders",
+    "upper_back"
+   ],
+   "secondary": [
+    "spine",
+    "hips"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "cool_down"
+  ],
+  "position": "deep_squat",
+  "end_position": "deep_squat",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    12
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 0,
+  "load": "none",
+  "loadable": true,
+  "equipment": [],
+  "substitutes": [
+   "cactus-arm-squeeze"
+  ],
+  "related": [
+   "lying-w-t-y-raises"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 2,
+  "description": "Sit in a deep squat with the heels down and the chest upright. Start with the straight arms low in front, thumbs up, then sweep them up past shoulder height into a Y overhead. Pause briefly and lower them again.",
+  "cues": [
+   "Lead with the thumbs pointing up.",
+   "Keep the chest tall as the arms rise.",
+   "Pause a moment at the top."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "downward-dog-calf-raises": {
+  "kind": "mobility",
+  "patterns": [
+   "isolation_lower",
+   "stretch"
+  ],
+  "targets": {
+   "primary": [
+    "calves",
+    "ankles"
+   ],
+   "secondary": [
+    "hamstrings",
+    "shoulders"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "cool_down"
+  ],
+  "position": "downward_dog",
+  "end_position": "downward_dog",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps",
+   "work_time"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    10,
+    15
+   ],
+   "work_s": [
+    45,
+    60
+   ]
+  },
+  "rep_s": 3.5,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "downward-dog-pedal",
+   "calf-raise"
+  ],
+  "related": [
+   "calf-raise"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Start in downward dog with the hands pressing down and the hips high. Rise onto the balls of both feet so the heels lift high, then lower the heels slowly toward the mat. Keep the arms straight the whole time.",
+  "cues": [
+   "Lift and lower both heels together.",
+   "Lower slowly to feel the calf stretch.",
+   "Keep the hips lifted."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "downward-dog-pedal": {
+  "kind": "mobility",
+  "patterns": [
+   "stretch"
+  ],
+  "targets": {
+   "primary": [
+    "calves",
+    "hamstrings"
+   ],
+   "secondary": [
+    "ankles",
+    "shoulders"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "cool_down"
+  ],
+  "position": "downward_dog",
+  "end_position": "downward_dog",
+  "side_mode": "alternating",
+  "dose_modes": [
+   "reps",
+   "work_time"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    12
+   ],
+   "work_s": [
+    30,
+    60
+   ]
+  },
+  "rep_s": 1.5,
+  "setup_s": 0,
+  "load": "none",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "downward-dog-calf-raises",
+   "downward-facing-dog"
+  ],
+  "related": [],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Start in downward dog with the hands and the balls of the feet planted. Bend one knee and lift that heel while the other leg straightens and its heel sinks toward the mat. Change legs again and again in a steady pedalling rhythm.",
+  "cues": [
+   "Keep the hips high and the arms long.",
+   "Sink the heel of the straight leg as low as it goes.",
+   "Keep the feet in the same spot."
+  ],
+  "confidence": "high",
+  "notes": ""
+ }
+}

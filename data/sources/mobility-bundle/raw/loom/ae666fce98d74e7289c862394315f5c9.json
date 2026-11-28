@@ -1,0 +1,25 @@
+{
+ "provider": "loom",
+ "id": "ae666fce98d74e7289c862394315f5c9",
+ "share_url": "https://www.loom.com/share/ae666fce98d74e7289c862394315f5c9",
+ "oembed_url": "https://www.loom.com/v1/oembed?url=https%3A%2F%2Fwww.loom.com%2Fshare%2Fae666fce98d74e7289c862394315f5c9",
+ "fetched_at": "2026-11-16T15:19:38Z",
+ "status": "ok",
+ "http_status": 200,
+ "error": null,
+ "blocks_linking": 2,
+ "oembed": {
+  "type": "video",
+  "version": "1.0",
+  "html": "<iframe src=\"https://www.loom.com/embed/ae666fce98d74e7289c862394315f5c9\" frameborder=\"0\" width=\"3840\" height=\"2880\" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>",
+  "height": 2880,
+  "width": 3840,
+  "provider_name": "Loom",
+  "provider_url": "https://www.loom.com",
+  "thumbnail_height": 2880,
+  "thumbnail_width": 3840,
+  "thumbnail_url": "https://cdn.loom.com/sessions/thumbnails/ae666fce98d74e7289c862394315f5c9-00001.gif",
+  "duration": 16.471667,
+  "title": "Pigeon Good Mornings - Hands on Hips (R)"
+ }
+}

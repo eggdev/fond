@@ -1,0 +1,578 @@
+{
+  "video_id": "I-VrNwLFCjM",
+  "title": "Pilates Full Body Workout | Quick, Easy, & Effective in 15 MIN 🔥",
+  "url": "https://www.youtube.com/watch?v=I-VrNwLFCjM",
+  "duration_s": 1156,
+  "workout_start_s": 89,
+  "workout_end_s": 1110,
+  "style": "pilates",
+  "focus": [
+    "core",
+    "glutes",
+    "arms"
+  ],
+  "equipment": [],
+  "notes": "First class of a 7-day beginner Pilates series, focused on basics such as the spinal imprint. Captions are automatic and contain many [music] tags.",
+  "segments": [
+    {
+      "n": 1,
+      "start_s": 89,
+      "end_s": 153,
+      "phase": "warmup",
+      "name": "Seated Cat-Cow",
+      "exercise_id": "seated-cat-cow",
+      "kind": "mobility",
+      "mode": "reps",
+      "position": "seated",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "spine",
+        "upper_back",
+        "core"
+      ],
+      "description": "Sit with the knees bent, the feet on the floor and the hands under the knees. Inhale to arch the back and look up, then exhale to tuck the chin and round the back into a C-shape.",
+      "cues": [
+        "Pull the navel to the spine when rounding",
+        "Keep the neck long and the shoulders down"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 2,
+      "start_s": 153,
+      "end_s": 206,
+      "phase": "warmup",
+      "name": "C-Curve Alternating Foot Lift",
+      "exercise_id": "c-curve-alternating-foot-lift",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "seated",
+      "side": "alternating",
+      "reps": null,
+      "targets": [
+        "core"
+      ],
+      "description": "Sit in a rounded C-curve with the arms reaching forward and the feet on the floor. Lift one foot a little off the floor, put it down, then lift the other.",
+      "cues": [
+        "Drop the shoulders away from the ears",
+        "Move slowly and with control",
+        "Feel the core switch on as each foot lifts"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 3,
+      "start_s": 206,
+      "end_s": 298,
+      "phase": "main",
+      "name": "Roll Up",
+      "exercise_id": "roll-up",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "seated",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "core",
+        "spine"
+      ],
+      "description": "Sit with the knees bent and the arms reaching forward. Round the spine and lower down one vertebra at a time, reach the arms overhead, then tuck the chin and roll back up to sitting.",
+      "cues": [
+        "Lower one vertebra at a time, head down last",
+        "Use the hands behind the thighs to help if the full roll up is too hard"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 4,
+      "start_s": 298,
+      "end_s": 364,
+      "phase": "main",
+      "name": "Imprint Breathing",
+      "exercise_id": "rib-cage-breathing",
+      "kind": "breath",
+      "mode": "reps",
+      "position": "supine",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "core",
+        "lower_back"
+      ],
+      "description": "Lie on the back with the knees bent and the arms by the sides. Inhale and let the ribs and belly expand, then exhale, draw the ribs in and pull the navel down so the lower back presses gently toward the mat.",
+      "cues": [
+        "Do not force a full pelvic tuck",
+        "Do not let the back arch"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 5,
+      "start_s": 364,
+      "end_s": 434,
+      "phase": "main",
+      "name": "Single-Leg Toe Tap",
+      "exercise_id": "supine-toe-tap",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "alternating",
+      "reps": null,
+      "targets": [
+        "core"
+      ],
+      "description": "Lie on the back with the legs in tabletop, knees and feet together and the arms down. Lower one foot to tap the toes on the mat, lift it back up, then tap the other foot.",
+      "cues": [
+        "Inhale to tap, exhale to lift",
+        "Keep the lower back from arching off the mat"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 6,
+      "start_s": 434,
+      "end_s": 484,
+      "phase": "main",
+      "name": "Double Toe Tap",
+      "exercise_id": "double-toe-tap",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "core"
+      ],
+      "description": "From tabletop, lower both feet together to tap the toes on the mat, then lift them back to tabletop.",
+      "cues": [
+        "Only lower halfway if the lower back starts to arch",
+        "Inhale down, exhale up"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 7,
+      "start_s": 484,
+      "end_s": 511,
+      "phase": "main",
+      "name": "Tabletop Leg Extension",
+      "exercise_id": "tabletop-leg-extension",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "alternating",
+      "reps": null,
+      "targets": [
+        "core"
+      ],
+      "description": "Lie in tabletop with the arms reaching up. Straighten one leg out long, bring it back in, then extend the other leg.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 8,
+      "start_s": 511,
+      "end_s": 546,
+      "phase": "main",
+      "name": "Dead Bug",
+      "exercise_id": "dead-bug",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "alternating",
+      "reps": null,
+      "targets": [
+        "core"
+      ],
+      "description": "Lie in tabletop with the arms reaching up. Extend one leg out while reaching the opposite arm overhead, return both to center, then switch sides.",
+      "cues": [
+        "Inhale as you extend, exhale back to center"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 9,
+      "start_s": 546,
+      "end_s": 607,
+      "phase": "main",
+      "name": "The Hundred",
+      "exercise_id": "hundred",
+      "kind": "strength",
+      "mode": "pulse",
+      "position": "supine",
+      "side": "both",
+      "reps": 100,
+      "targets": [
+        "core",
+        "shoulders"
+      ],
+      "description": "Lie in tabletop and curl the head and shoulders up, looking forward. Reach the arms long by the sides and pump them up and down, inhaling for five pumps and exhaling for five.",
+      "cues": [
+        "Pull the navel to the spine"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 10,
+      "start_s": 607,
+      "end_s": 673,
+      "phase": "main",
+      "name": "Glute Bridge",
+      "exercise_id": "glute-bridge",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "glutes",
+        "hamstrings",
+        "lower_back"
+      ],
+      "description": "Lie with the knees bent, the feet on the mat and the hands down. Tuck the tailbone and lift the hips into a bridge, squeeze and hold briefly, then roll down through the mid back, lower back and tailbone.",
+      "cues": [
+        "Squeeze the glutes at the top",
+        "Roll down one section of the spine at a time"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 11,
+      "start_s": 673,
+      "end_s": 682,
+      "phase": "main",
+      "name": "Glute Bridge",
+      "exercise_id": "glute-bridge",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "supine",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "glutes",
+        "hamstrings"
+      ],
+      "description": "Lift into the bridge and hold the hips up.",
+      "cues": [
+        "Squeeze the glutes",
+        "Lift the arms a little off the mat for an extra challenge"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 12,
+      "start_s": 682,
+      "end_s": 712,
+      "phase": "main",
+      "name": "Bridge March",
+      "exercise_id": "bridge-march",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "alternating",
+      "reps": null,
+      "targets": [
+        "glutes",
+        "hamstrings",
+        "core"
+      ],
+      "description": "Holding the bridge, shift the weight onto one foot and lift the other knee up. Step it down and lift the other knee.",
+      "cues": [
+        "Keep the hips level as the weight shifts"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 13,
+      "start_s": 712,
+      "end_s": 728,
+      "phase": "main",
+      "name": "Single-Leg Glute Bridge",
+      "exercise_id": "single-leg-glute-bridge",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "supine",
+      "side": "left",
+      "reps": null,
+      "targets": [
+        "glutes",
+        "hamstrings"
+      ],
+      "description": "Holding the bridge, draw one knee toward the chest and then point that leg straight up. Lift the hips as high as you can and hold.",
+      "cues": [
+        "Lift the hips higher as you hold"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 14,
+      "start_s": 728,
+      "end_s": 743,
+      "phase": "main",
+      "name": "Single-Leg Glute Bridge",
+      "exercise_id": "single-leg-glute-bridge",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "supine",
+      "side": "right",
+      "reps": null,
+      "targets": [
+        "glutes",
+        "hamstrings"
+      ],
+      "description": "Holding the bridge, draw one knee toward the chest and then point that leg straight up. Lift the hips as high as you can and hold.",
+      "cues": [
+        "Lift the hips higher as you hold"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 15,
+      "start_s": 751,
+      "end_s": 801,
+      "phase": "main",
+      "name": "Single Leg Stretch",
+      "exercise_id": "single-leg-stretch",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "alternating",
+      "reps": null,
+      "variation": "two pulses per leg",
+      "targets": [
+        "core"
+      ],
+      "description": "Curl the head and shoulders up with the knees in. Extend one leg long while holding the bent knee with the outside hand and the ankle with the inside hand, pulse the knee in twice, then switch legs.",
+      "cues": [
+        "Tuck the chin",
+        "Drop the shoulders away from the ears"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 16,
+      "start_s": 801,
+      "end_s": 854,
+      "phase": "main",
+      "name": "Double Leg Stretch",
+      "exercise_id": "double-leg-stretch",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "both",
+      "reps": 10,
+      "targets": [
+        "core",
+        "shoulders"
+      ],
+      "description": "Curl up with the knees in toward the chest. Inhale to extend both legs out and reach the arms overhead, then exhale to circle the arms around and hug the knees back in.",
+      "cues": [
+        "Beginners can keep the head down and only extend the legs"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 17,
+      "start_s": 854,
+      "end_s": 894,
+      "phase": "main",
+      "name": "Rolling Like a Ball",
+      "exercise_id": "rolling-like-a-ball",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "seated",
+      "side": "both",
+      "reps": 6,
+      "targets": [
+        "core",
+        "spine"
+      ],
+      "description": "Hold the ankles with the knees pulled in close and the spine rounded. Roll back onto the upper back, then roll up to balance at center without letting the toes touch the floor.",
+      "cues": [
+        "Keep the spine curved",
+        "Find your balance at the top"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 18,
+      "start_s": 894,
+      "end_s": 913,
+      "phase": "main",
+      "name": "Boat Pose",
+      "exercise_id": "boat-pose",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "seated",
+      "side": "both",
+      "reps": null,
+      "variation": "legs extended into a teaser optional",
+      "targets": [
+        "core",
+        "hips"
+      ],
+      "description": "Balance on the sit bones with the legs lifted and the arms reaching forward. For a full teaser, straighten the legs.",
+      "cues": [
+        "Drop the shoulders away from the ears"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 19,
+      "start_s": 915,
+      "end_s": 947,
+      "phase": "main",
+      "name": "Cat-Cow",
+      "exercise_id": "cat-cow",
+      "kind": "mobility",
+      "mode": "reps",
+      "position": "all_fours",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "spine",
+        "core"
+      ],
+      "description": "On hands and knees, inhale to arch the spine and open the chest, then exhale to round the back.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 20,
+      "start_s": 947,
+      "end_s": 1015,
+      "phase": "main",
+      "name": "Quadruped Tricep Push-Up",
+      "exercise_id": "quadruped-tricep-push-up",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "all_fours",
+      "side": "right",
+      "reps": null,
+      "variation": "one leg extended, with a knee tuck after each push-up",
+      "targets": [
+        "arms",
+        "core",
+        "glutes"
+      ],
+      "description": "On hands and knees with a neutral spine, extend one leg straight back. Bend the elbows straight back along the ribs to lower the chest, press up, then tuck the extended knee in toward the chest and extend it back out.",
+      "cues": [
+        "Keep the hips square",
+        "Point the elbows toward the back of the mat",
+        "Pull the navel to the spine"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 21,
+      "start_s": 1015,
+      "end_s": 1023,
+      "phase": "main",
+      "name": "Quadruped Leg Extension",
+      "exercise_id": "kneeling-leg-lift",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "all_fours",
+      "side": "right",
+      "reps": null,
+      "targets": [
+        "glutes",
+        "core"
+      ],
+      "description": "On hands and knees, hold one leg straight out behind you at hip height.",
+      "cues": [
+        "Pull the navel to the spine"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 22,
+      "start_s": 1023,
+      "end_s": 1077,
+      "phase": "main",
+      "name": "Quadruped Tricep Push-Up",
+      "exercise_id": "quadruped-tricep-push-up",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "all_fours",
+      "side": "left",
+      "reps": null,
+      "variation": "one leg extended, with a knee tuck after each push-up",
+      "targets": [
+        "arms",
+        "core",
+        "glutes"
+      ],
+      "description": "On hands and knees with a neutral spine, extend one leg straight back. Bend the elbows straight back along the ribs to lower the chest, press up, then tuck the extended knee in toward the chest and extend it back out.",
+      "cues": [
+        "Keep the hips square",
+        "Keep the core engaged and squeeze the glutes"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 23,
+      "start_s": 1077,
+      "end_s": 1084,
+      "phase": "main",
+      "name": "Quadruped Leg Extension",
+      "exercise_id": "kneeling-leg-lift",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "all_fours",
+      "side": "left",
+      "reps": null,
+      "targets": [
+        "glutes",
+        "core"
+      ],
+      "description": "On hands and knees, hold one leg straight out behind you at hip height.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 24,
+      "start_s": 1084,
+      "end_s": 1098,
+      "phase": "cooldown",
+      "name": "Child's Pose",
+      "exercise_id": "childs-pose",
+      "kind": "rest",
+      "mode": "hold",
+      "position": "kneeling",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "lower_back",
+        "hips",
+        "wrists"
+      ],
+      "description": "Sit the hips back onto the heels with the arms reaching forward and the chest relaxed down. Take a deep breath.",
+      "cues": [
+        "Relax the fingers"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 25,
+      "start_s": 1098,
+      "end_s": 1110,
+      "phase": "cooldown",
+      "name": "Kneeling Overhead Reach",
+      "exercise_id": "kneeling-overhead-reach",
+      "kind": "stretch",
+      "mode": "hold",
+      "position": "kneeling",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "spine",
+        "shoulders"
+      ],
+      "description": "Roll up to kneeling, reach both arms up to the sky with a big breath in, then bring the hands to the heart.",
+      "cues": [],
+      "confidence": "high"
+    }
+  ]
+}

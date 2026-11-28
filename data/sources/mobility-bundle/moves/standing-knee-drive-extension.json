@@ -1,0 +1,39 @@
+{
+  "id": "standing-knee-drive-extension",
+  "name": "Standing Knee Drive and Extension",
+  "kind": "mobility",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+    "hip_flexors",
+    "quads",
+    "knees",
+    "hips",
+    "core"
+  ],
+  "unilateral": true,
+  "description": "Stand tall on one leg and drive the other knee up to hip height with the toes pointed. Straighten the knee so the leg reaches forward while keeping the thigh as high as you can, hold for a moment, then bend the knee and lower the foot.",
+  "cues": [
+    "Keep the thigh high as the leg straightens.",
+    "Squeeze the front of the thigh at full extension.",
+    "Lower with control rather than dropping the foot."
+  ],
+  "mode": "reps",
+  "rep_s": 4.1,
+  "equipment": [],
+  "videos": [
+    "bd7db17c89f043d6b43996bc13be83a9",
+    "c488641c3c9c4b9398c9bab35b967bb0"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "own",
+    "limits": ""
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "high",
+  "notes": "Filmed from the front at an angle; one clip per side. About 4 s per rep with a short hold when the leg is straight. standing-lateral-knee-drive-extension is the same pattern out to the side."
+}

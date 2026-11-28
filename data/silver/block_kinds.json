@@ -1,0 +1,238 @@
+{
+  "about": "The rules of each kind of block in a session plan, and of the session as a whole. scripts/validate_session.py reads every number here; data/silver/SILVER.md ('Blocks, plans and the checker') explains them. Times are seconds. A range [low, high] includes both ends.",
+  "session": {
+    "first": ["warm_up"],
+    "main": ["flow", "circuit", "strength_sets", "conditioning", "hold_sequence", "ride"],
+    "last": ["cool_down"],
+    "main_blocks": [1, 6],
+    "minutes_tolerance": 0.15,
+    "rest_after_s": [0, 300],
+    "about_rest_after_s": "Optional rest_after_s on any block but the last: a rest in seconds after the block, before the next one starts. It counts toward the session's length, not toward the block's own length limits.",
+    "ride_opens": {"type": "warm_up", "min_s": 180, "effort": "easy"},
+    "ride_closes": {"type": "cool_down", "min_s": 120, "effort": "easy"},
+    "about_ride_opens": "A ride block may stand first in place of the warm_up when its first segments are warm_up segments of at least min_s seconds in all, at the effort given (ride_opens). It may stand last in place of the cool_down when its last segments are cool_down segments of at least min_s seconds (ride_closes). It is still a main block. So a session may be one ride block alone, or a ride and a cool_down of stretches.",
+    "note": "The first block is a warm_up and the last block is a cool_down, with one or more main blocks between them; a ride block may take the place of either (ride_opens, ride_closes). One block has one kind, so a flow and circuits can be in one session only as separate blocks."
+  },
+  "timing": {
+    "change_s": 5,
+    "about_change_s": "The time to move from one item to the next in every block except a flow, and from one round to the next. Where the block gives a rest, the gap is the rest or change_s, whichever is longer. In a flow the gap is the position change from position_transitions.json.",
+    "distance_s_per_m": {
+      "about": "Seconds per metre for an item with mode distance. The first rule that matches is used: the exercise id, then an item of the equipment option used (in this order), then the first pattern of the exercise, then the default.",
+      "by_id": {"run": 0.36, "walk": 0.72, "weighted-run": 0.42, "medicine-ball-run": 0.42, "shuttle-run": 0.5, "handstand-walk": 3.0, "burpee-broad-jump": 3.0},
+      "by_item": {"rower": 0.26, "ski_erg": 0.28, "bike_erg": 0.12, "air_bike": 0.15, "treadmill": 0.36, "run_route": 0.36, "sled": 2.0},
+      "by_pattern": {"carry": 1.0, "lunge": 2.0, "locomotion": 1.5, "jump": 3.0},
+      "default": 1.5
+    },
+    "calorie_s": {
+      "about": "Seconds per calorie for an item with mode calories (15 calories a minute by default).",
+      "by_item": {"air_bike": 3.0},
+      "default": 4.0
+    }
+  },
+  "amount_limits": {
+    "about": "Sane limits for one amount in any block. A block kind may narrow them (item_amount_limits).",
+    "reps": [1, 100],
+    "hold_s": [5, 300],
+    "work_s": [5, 900],
+    "distance_m": [5, 5000],
+    "calories": [1, 150]
+  },
+  "equipment_counts_as": {
+    "about": "An item of the profile also counts as these items of an exercise's equipment: any dumbbell, kettlebell or other weight is 'any_weight'; an incline bench lies flat and is a 'bench'; a box or a bench is a 'step'; a couch is a 'foot_anchor'. The counts add up.",
+    "any_weight": ["dumbbell", "kettlebell", "plate", "medicine_ball", "slam_ball", "sandbag"],
+    "bench": ["incline_bench"],
+    "step": ["box", "bench"],
+    "foot_anchor": ["couch"]
+  },
+  "warnings": {
+    "typical_factor": 2,
+    "region_share": 0.7,
+    "intense_in_a_row": 3
+  },
+  "kinds": {
+    "warm_up": {
+      "purpose": "Prepares the joints and raises the pulse before the main part.",
+      "where": "first",
+      "pacing": "timed",
+      "modes": ["reps", "hold", "work_time"],
+      "items": [4, 10],
+      "fields": {
+        "rounds": {"range": [1, 3], "required": false, "default": 1, "about": "How many times the list of items is done."}
+      },
+      "total_s": [180, 720],
+      "exercise_rule": "fits",
+      "repeat": "never"
+    },
+    "flow": {
+      "purpose": "One continuous sequence on a mat, each exercise starting where the last one ended, with no rest and no equipment.",
+      "where": "main",
+      "pacing": "timed",
+      "modes": ["work_time", "hold", "reps"],
+      "items": [6, 40],
+      "fields": {},
+      "total_s": [240, 2700],
+      "exercise_rule": "fits",
+      "no_equipment": true,
+      "position_chain": true,
+      "repeat": "not_in_a_row"
+    },
+    "circuit": {
+      "purpose": "A few exercises done one after the other, for several rounds, with short rests.",
+      "where": "main",
+      "pacing": "self_paced",
+      "modes": ["reps", "work_time", "hold"],
+      "items": [3, 8],
+      "fields": {
+        "rounds": {"range": [2, 6], "required": true, "about": "How many times the list of items is done."},
+        "rest_between_items_s": {"range": [0, 30], "required": true, "about": "Rest after each item, except the last item of a round."},
+        "rest_between_rounds_s": {"range": [0, 120], "required": true, "about": "Rest after each round, except the last."}
+      },
+      "total_s": [240, 2100],
+      "exercise_rule": "fits",
+      "max_equipment_items": 3,
+      "max_setup_s": 30,
+      "repeat": "never"
+    },
+    "strength_sets": {
+      "purpose": "Sets of one strength exercise, or two done in turn (a superset), with rest between sets.",
+      "where": "main",
+      "pacing": "self_paced",
+      "modes": ["reps", "hold"],
+      "items": [1, 2],
+      "fields": {
+        "sets": {"range": [2, 6], "required": true, "about": "How many sets. In a superset one set is one go of each of the two items."},
+        "rest_s": {"range": [30, 180], "required": true, "about": "Rest after each set, except the last."}
+      },
+      "total_s": [120, 1500],
+      "exercise_rule": "fits",
+      "repeat": "never"
+    },
+    "conditioning": {
+      "purpose": "Hard work against a clock: as many rounds as possible, for time, every minute on the minute, or intervals.",
+      "where": "main",
+      "pacing": "clock",
+      "items": [1, 6],
+      "total_s": [120, 2400],
+      "exercise_rule": "fits",
+      "repeat": "never",
+      "formats": {
+        "amrap": {
+          "about": "As many rounds as possible of the items in duration_s. The block lasts duration_s.",
+          "modes": ["reps", "calories", "distance"],
+          "item_amount": "required",
+          "fields": {
+            "duration_s": {"range": [180, 1800], "required": true, "about": "The length of the block."}
+          }
+        },
+        "for_time": {
+          "about": "The work is done as fast as possible. Either rounds of the items with their amounts, or a rep scheme: every item is done for the first number of reps, then the second, and so on (21-15-9). The block lasts the estimated time, at most time_cap_s.",
+          "modes": ["reps", "calories", "distance"],
+          "item_amount": "required, except with rep_scheme: then every item has mode reps and no amount",
+          "one_of": ["rounds", "rep_scheme"],
+          "fields": {
+            "rounds": {"range": [1, 10], "required": false, "about": "How many rounds of the items."},
+            "rep_scheme": {"length": [2, 10], "range": [1, 100], "required": false, "about": "Reps of every item in each round, for example [21, 15, 9]."},
+            "time_cap_s": {"range": [120, 2400], "required": false, "about": "The longest time allowed."}
+          }
+        },
+        "emom": {
+          "about": "Every interval_s seconds the person starts the work again and rests for what is left of the interval. The items are all done in each interval, or one item per interval in turn when alternate is true. The block lasts duration_s.",
+          "modes": ["reps", "calories", "distance", "work_time", "hold"],
+          "item_amount": "required",
+          "fields": {
+            "interval_s": {"range": [30, 300], "required": true, "about": "The length of one interval."},
+            "duration_s": {"range": [240, 2400], "required": true, "about": "The length of the block, a whole number of intervals."},
+            "alternate": {"required": false, "default": false, "about": "true: one item per interval, in turn."}
+          }
+        },
+        "intervals": {
+          "about": "Work work_s, rest rest_s, once for every item in a round, for rounds rounds (Tabata: 20 s on, 10 s off). The items have no amount: the person keeps moving (work_time) or does as many reps as they can (reps) for work_s. The block lasts rounds x items x (work_s + rest_s).",
+          "modes": ["reps", "work_time"],
+          "item_amount": "none",
+          "fields": {
+            "work_s": {"range": [10, 300], "required": true, "about": "Work time of one interval."},
+            "rest_s": {"range": [0, 300], "required": true, "about": "Rest after each interval."},
+            "rounds": {"range": [1, 12], "required": true, "about": "How many times the list of items is done."}
+          }
+        }
+      }
+    },
+    "hold_sequence": {
+      "purpose": "A series of held stretches or poses of 20 seconds or more each.",
+      "where": "main",
+      "pacing": "timed",
+      "modes": ["hold"],
+      "items": [3, 12],
+      "item_amount_limits": {"hold_s": [20, 120]},
+      "fields": {},
+      "total_s": [180, 1500],
+      "exercise_rule": "fits",
+      "repeat": "never"
+    },
+    "cool_down": {
+      "purpose": "Brings the breathing down: gentle stretches, holds, slow mobility moves and breathing.",
+      "where": "last",
+      "pacing": "timed",
+      "modes": ["hold", "work_time", "reps"],
+      "items": [3, 10],
+      "fields": {},
+      "total_s": [180, 720],
+      "exercise_rule": "fits",
+      "repeat": "never"
+    },
+    "ride": {
+      "purpose": "An indoor cycling class: a row of ride segments on the bike, each with a riding position, a cadence, a resistance and an effort. The rider keeps pedalling the whole time, so recovery is a segment, not a rest.",
+      "where": "main",
+      "pacing": "timed",
+      "fields": {
+        "exercise_id": {"required": false, "default": "bike-erg", "about": "The bike exercise of every segment: one of exercises."},
+        "segments": {"required": true, "about": "The segments in order. A repeat group {repeat, segments} stands for its segments done repeat times."}
+      },
+      "total_s": [300, 5400],
+      "about_total_s": "The block's length: the sum of the segments' seconds (repeat groups counted repeat times) plus the exercise's setup_s once, to get on the bike. No change time between segments.",
+      "exercise_rule": "list",
+      "exercises": ["bike-erg", "bike"],
+      "about_exercises": "The exercises a ride block may name, and the only exercises an item may give a ride object to in other blocks.",
+      "repeat": "never",
+      "entries": [1, 60],
+      "repeat_group": {"repeat": [2, 20], "segments": [1, 10]},
+      "segment": {
+        "seconds": [10, 1200],
+        "cadence_rpm": [40, 130],
+        "resistance": [0, 100],
+        "max_cadence_spread": 20,
+        "max_resistance_spread": 15,
+        "standing_max_cadence": 100,
+        "max_seconds_by_type": {"sprint": 90},
+        "max_seconds_by_effort": {"all_out": 60},
+        "efforts_by_type": {"warm_up": ["easy"], "recovery": ["easy", "moderate"], "cool_down": ["easy"]},
+        "about": "Errors. cadence_rpm and resistance are [low, high] with low <= high; the high end may be at most max_cadence_spread (rpm) or max_resistance_spread above the low end. A standing segment has cadence high at most standing_max_cadence. A segment type or an effort may have a longest length. A type may allow only some efforts. warm_up segments come only before the first other segment, cool_down segments only after the last other segment."
+      },
+      "warnings": {
+        "standing_min_resistance": 40,
+        "standing_max_cadence": 85,
+        "seated_min_cadence": 60,
+        "climb_max_cadence": 85,
+        "climb_min_resistance": 40,
+        "sprint_min_cadence": 95,
+        "recover_after": {"types": ["sprint"], "efforts": ["all_out"], "share": 0.5, "effort": "easy"},
+        "hard_efforts": ["hard", "all_out"],
+        "hard_share": 0.5,
+        "max_segment_s": 480,
+        "variety_min_ride_s": 600,
+        "variety_min_different": 4,
+        "about": "Warnings. Standing: resistance low under standing_min_resistance, or no resistance; cadence high above standing_max_cadence. Seated: cadence low under seated_min_cadence. A climb: cadence high above climb_max_cadence or resistance high under climb_min_resistance. A sprint: cadence low under sprint_min_cadence. A segment of a recover_after type or effort that is not followed by a segment at effort recover_after.effort of at least share of its length. More than hard_share of the ride's seconds at hard_efforts. A segment longer than max_segment_s. A ride longer than variety_min_ride_s with fewer than variety_min_different different segments (type, position, cadence, resistance and effort). A first segment that is not easy when no bike work comes earlier in the session."
+      },
+      "typical": {
+        "about": "Usual targets of each kind of segment (cadence in rpm, resistance on the 0 to 100 scale), for the coach's instructions. Indoor-cycling practice; the resistance numbers are starting points the rider adjusts.",
+        "warm_up": {"cadence_rpm": [80, 95], "resistance": [20, 30]},
+        "flat": {"cadence_rpm": [80, 100], "resistance": [28, 40]},
+        "climb_seated": {"cadence_rpm": [60, 80], "resistance": [40, 60]},
+        "climb_standing": {"cadence_rpm": [60, 75], "resistance": [45, 65]},
+        "sprint": {"cadence_rpm": [100, 120], "resistance": [30, 45]},
+        "recovery": {"cadence_rpm": [70, 90], "resistance": [20, 30]},
+        "cool_down": {"cadence_rpm": [80, 95], "resistance": [20, 30]}
+      }
+    }
+  }
+}

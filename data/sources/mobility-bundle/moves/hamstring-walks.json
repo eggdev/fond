@@ -1,0 +1,36 @@
+{
+  "id": "hamstring-walks",
+  "name": "Hamstring Walks",
+  "kind": "mobility",
+  "position": "seated",
+  "end_position": "seated",
+  "targets": [
+    "hamstrings",
+    "glutes",
+    "hips",
+    "lower_back"
+  ],
+  "unilateral": false,
+  "description": "Sit tall with both legs straight out in front and the palms together at the chest. Shift the weight onto one buttock and slide the other hip and leg forward, then do the same with the other side, walking forward on the seat for a few steps. Walk back the same way.",
+  "cues": [
+    "Sit tall instead of slumping.",
+    "Keep the legs straight and the feet relaxed."
+  ],
+  "mode": "flow",
+  "rep_s": 1.3,
+  "equipment": [],
+  "videos": [
+    "05ea3fa6b9074acc8def5c03396d7787"
+  ],
+  "animation": {
+    "status": "approximate",
+    "motion": "own",
+    "limits": "The figure steps in place; it does not travel forward and back along the mat as the coach does."
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "Filmed from the front at an angle. About 0.65 s per step, so 1.3 s for one step with each side. Done for 60 s, about six steps forward and six back."
+}

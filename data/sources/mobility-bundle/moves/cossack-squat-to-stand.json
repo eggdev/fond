@@ -1,0 +1,39 @@
+{
+  "id": "cossack-squat-to-stand",
+  "name": "Cossack Squat to Stand",
+  "kind": "mobility",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+    "inner_thighs",
+    "hamstrings",
+    "quads",
+    "glutes",
+    "hips",
+    "ankles"
+  ],
+  "unilateral": false,
+  "description": "Stand with the feet very wide and the palms pressed together at the chest. Lower into a deep bend over one leg while the other leg stays straight with the toes pointing up. Push back up to standing tall, then lower over the other leg.",
+  "cues": [
+    "Keep the chest lifted on the way down.",
+    "Keep the straight leg fully straight.",
+    "Stand all the way up between sides."
+  ],
+  "mode": "flow",
+  "rep_s": 7.5,
+  "equipment": [],
+  "videos": [
+    "af45abeee06a457da2311ab50d195b27"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "own",
+    "limits": ""
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "Filmed from the front. About 3.8 s per side, 7.5 s for both. In the clip the coach sometimes drops the hands to the sides at the top; the figure keeps them together."
+}

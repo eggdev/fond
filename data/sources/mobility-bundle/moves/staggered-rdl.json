@@ -1,0 +1,38 @@
+{
+  "id": "staggered-rdl",
+  "name": "Staggered RDL",
+  "kind": "mobility",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+    "hamstrings",
+    "glutes",
+    "hips",
+    "lower_back"
+  ],
+  "unilateral": true,
+  "description": "Stand with one foot in front and the other foot back on its toes beside the front heel, hands on the hips. Push the hips back and tip the chest forward with a long back and a soft front knee until you feel the back of the front leg stretch, then stand tall.",
+  "cues": [
+    "Keep most of the weight on the front foot.",
+    "Use the back foot only for balance.",
+    "Keep the neck in line with the back."
+  ],
+  "mode": "reps",
+  "rep_s": 3.7,
+  "equipment": [],
+  "videos": [
+    "cda434980b324b72b3e8ffcecdebbb21",
+    "5f735a0ab9684e77b41065b644617dde"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "own",
+    "limits": ""
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "Two clips, one per side, filmed at an angle; about 3.5 to 3.8 s per rep. The same clips are used by staggered-rdl-knees-bent, which points here. The coach keeps the knees clearly bent in both clips."
+}

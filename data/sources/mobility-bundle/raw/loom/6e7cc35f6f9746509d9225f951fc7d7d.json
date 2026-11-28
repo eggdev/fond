@@ -1,0 +1,25 @@
+{
+ "provider": "loom",
+ "id": "6e7cc35f6f9746509d9225f951fc7d7d",
+ "share_url": "https://www.loom.com/share/6e7cc35f6f9746509d9225f951fc7d7d",
+ "oembed_url": "https://www.loom.com/v1/oembed?url=https%3A%2F%2Fwww.loom.com%2Fshare%2F6e7cc35f6f9746509d9225f951fc7d7d",
+ "fetched_at": "2026-11-16T15:18:39Z",
+ "status": "ok",
+ "http_status": 200,
+ "error": null,
+ "blocks_linking": 4,
+ "oembed": {
+  "type": "video",
+  "version": "1.0",
+  "html": "<iframe src=\"https://www.loom.com/embed/6e7cc35f6f9746509d9225f951fc7d7d\" frameborder=\"0\" width=\"3840\" height=\"2880\" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>",
+  "height": 2880,
+  "width": 3840,
+  "provider_name": "Loom",
+  "provider_url": "https://www.loom.com",
+  "thumbnail_height": 2880,
+  "thumbnail_width": 3840,
+  "thumbnail_url": "https://cdn.loom.com/sessions/thumbnails/6e7cc35f6f9746509d9225f951fc7d7d-f4687c88069f68af.gif",
+  "duration": 11.04,
+  "title": "Controlled Arm Circles Forward Warm Up"
+ }
+}

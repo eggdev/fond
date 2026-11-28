@@ -1,0 +1,37 @@
+{
+  "id": "downward-dog-shoulder-press",
+  "name": "Downward Dog Shoulder Press",
+  "kind": "strength",
+  "position": "downward_dog",
+  "end_position": "downward_dog",
+  "targets": [
+    "shoulders",
+    "arms",
+    "upper_back",
+    "core"
+  ],
+  "unilateral": false,
+  "description": "From downward dog, bend the elbows and lower the top of the head toward the mat between the hands, letting the hips drift slightly forward. Push through the hands to straighten the arms and return to the dog.",
+  "cues": [
+    "Keep the hips high throughout.",
+    "Lower under control, press up smoothly.",
+    "Keep the elbows pointing back, not flaring wide."
+  ],
+  "mode": "reps",
+  "rep_s": 4.1,
+  "equipment": [],
+  "videos": [
+    "f238f636cd52441ca749ea60fedbee7d"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "own",
+    "limits": "The coach's upper back rounds slightly at the bottom; the figure keeps a straight torso."
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "high",
+  "notes": "Filmed from the side, done for one minute. About 4.1 s per press, down and up. This is a pike push-up from downward dog."
+}

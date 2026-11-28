@@ -1,0 +1,2633 @@
+{
+ "title": "Upper body and core circuits, 35 minutes",
+ "note": "Made by scripts/plan_to_workout.py from the session plan plan.json. The checker's estimate of the session is 36:02; the times of steps that wait for 'done' and of clock blocks are estimates.",
+ "request": null,
+ "pacing": "self_paced",
+ "total_s": 2162,
+ "steps": [
+  {
+   "n": 1,
+   "start_s": 10,
+   "end_s": 25,
+   "phase": "warmup",
+   "exercise_id": "arm-circles-forward",
+   "name": "Arm Circles Forward",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "both",
+   "reps": 15,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [
+    "shoulders",
+    "upper_back",
+    "traps"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "start",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Stand tall and lift both straight arms out to the sides at shoulder height. Draw small, quick circles forward with the hands.",
+   "pace": "timed",
+   "amount": "15 reps",
+   "section": "Warm up: shoulders and trunk",
+   "cues": [
+    "Keep the circles small and even.",
+    "Keep the elbows as straight as you can.",
+    "Keep the shoulders down and the neck long."
+   ],
+   "round": 1
+  },
+  {
+   "n": 2,
+   "start_s": 30,
+   "end_s": 60,
+   "phase": "warmup",
+   "exercise_id": "banded-pass-through",
+   "name": "Banded Pass Through",
+   "kind": "mobility",
+   "mode": "reps",
+   "side": "both",
+   "reps": 10,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [
+    "shoulders",
+    "chest",
+    "upper_back"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Stand tall and hold a band in front of the hips with a wide grip. Keeping the arms straight, lift the band up over the head and down behind the body until it touches the lower back. Bring it back over the head to the front and repeat.",
+   "pace": "timed",
+   "amount": "10 reps",
+   "section": "Warm up: shoulders and trunk",
+   "cues": [
+    "Keep the arms straight the whole time.",
+    "Take a wider grip if the shoulders bend the elbows.",
+    "Keep the ribs down as the band goes overhead."
+   ],
+   "round": 1
+  },
+  {
+   "n": 3,
+   "start_s": 65,
+   "end_s": 95,
+   "phase": "warmup",
+   "exercise_id": "torso-twists",
+   "name": "Torso Twists",
+   "kind": "mobility",
+   "mode": "work_time",
+   "side": "alternating",
+   "reps": null,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [
+    "spine",
+    "obliques",
+    "upper_back",
+    "shoulders"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Stand with the feet wide and the arms loosely bent in front of the chest. Turn the upper body as far as it goes to one side, then swing back through the middle to the other side. Keep a steady, relaxed rhythm.",
+   "pace": "timed",
+   "amount": "0:30",
+   "section": "Warm up: shoulders and trunk",
+   "cues": [
+    "Let the arms follow the turn loosely.",
+    "Keep the hips facing forward.",
+    "Turn the head with the chest."
+   ],
+   "round": 1
+  },
+  {
+   "n": 4,
+   "start_s": 100,
+   "end_s": 160,
+   "phase": "warmup",
+   "exercise_id": "standing-hand-pull-aparts",
+   "name": "Standing Hand Pull Aparts",
+   "kind": "mobility",
+   "mode": "reps",
+   "side": "both",
+   "reps": 10,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [
+    "upper_back",
+    "shoulders",
+    "chest"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Stand tall with the fingers laced together in front of the chest. Push the arms forward to shoulder height and let the upper back round, then bend the elbows to bring the hands back to the chest. Pull the hands against each other the whole time.",
+   "pace": "timed",
+   "amount": "10 reps",
+   "section": "Warm up: shoulders and trunk",
+   "cues": [
+    "Try to pull the laced hands apart for the whole set.",
+    "Let the shoulder blades spread as the arms reach forward.",
+    "Move slowly in both directions."
+   ],
+   "round": 1
+  },
+  {
+   "n": 5,
+   "start_s": 165,
+   "end_s": 185,
+   "phase": "warmup",
+   "exercise_id": "high-plank",
+   "name": "High Plank",
+   "kind": "strength",
+   "mode": "hold",
+   "side": "both",
+   "reps": null,
+   "position": "plank",
+   "end_position": "plank",
+   "targets": [
+    "core",
+    "shoulders",
+    "triceps",
+    "glutes"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "position_change",
+    "evidence": 53,
+    "videos": 26
+   },
+   "description": "Start on the hands and toes with the hands under the shoulders and the arms straight. Keep the body in a straight line from the head to the heels and hold. Put the knees down to make it easier.",
+   "pace": "timed",
+   "amount": "0:20",
+   "section": "Warm up: shoulders and trunk",
+   "cues": [
+    "Keep the shoulders over the wrists.",
+    "Pull the belly in and squeeze the glutes.",
+    "Breathe steadily through the hold."
+   ],
+   "round": 1
+  },
+  {
+   "n": 6,
+   "start_s": 190,
+   "end_s": 205,
+   "phase": "warmup",
+   "exercise_id": "arm-circles-forward",
+   "name": "Arm Circles Forward",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "both",
+   "reps": 15,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [
+    "shoulders",
+    "upper_back",
+    "traps"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "position_change",
+    "evidence": 25,
+    "videos": 15
+   },
+   "description": "Stand tall and lift both straight arms out to the sides at shoulder height. Draw small, quick circles forward with the hands.",
+   "pace": "timed",
+   "amount": "15 reps",
+   "section": "Warm up: shoulders and trunk",
+   "cues": [
+    "Keep the circles small and even.",
+    "Keep the elbows as straight as you can.",
+    "Keep the shoulders down and the neck long."
+   ],
+   "round": 2
+  },
+  {
+   "n": 7,
+   "start_s": 210,
+   "end_s": 240,
+   "phase": "warmup",
+   "exercise_id": "banded-pass-through",
+   "name": "Banded Pass Through",
+   "kind": "mobility",
+   "mode": "reps",
+   "side": "both",
+   "reps": 10,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [
+    "shoulders",
+    "chest",
+    "upper_back"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Stand tall and hold a band in front of the hips with a wide grip. Keeping the arms straight, lift the band up over the head and down behind the body until it touches the lower back. Bring it back over the head to the front and repeat.",
+   "pace": "timed",
+   "amount": "10 reps",
+   "section": "Warm up: shoulders and trunk",
+   "cues": [
+    "Keep the arms straight the whole time.",
+    "Take a wider grip if the shoulders bend the elbows.",
+    "Keep the ribs down as the band goes overhead."
+   ],
+   "round": 2
+  },
+  {
+   "n": 8,
+   "start_s": 245,
+   "end_s": 275,
+   "phase": "warmup",
+   "exercise_id": "torso-twists",
+   "name": "Torso Twists",
+   "kind": "mobility",
+   "mode": "work_time",
+   "side": "alternating",
+   "reps": null,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [
+    "spine",
+    "obliques",
+    "upper_back",
+    "shoulders"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Stand with the feet wide and the arms loosely bent in front of the chest. Turn the upper body as far as it goes to one side, then swing back through the middle to the other side. Keep a steady, relaxed rhythm.",
+   "pace": "timed",
+   "amount": "0:30",
+   "section": "Warm up: shoulders and trunk",
+   "cues": [
+    "Let the arms follow the turn loosely.",
+    "Keep the hips facing forward.",
+    "Turn the head with the chest."
+   ],
+   "round": 2
+  },
+  {
+   "n": 9,
+   "start_s": 280,
+   "end_s": 340,
+   "phase": "warmup",
+   "exercise_id": "standing-hand-pull-aparts",
+   "name": "Standing Hand Pull Aparts",
+   "kind": "mobility",
+   "mode": "reps",
+   "side": "both",
+   "reps": 10,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [
+    "upper_back",
+    "shoulders",
+    "chest"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Stand tall with the fingers laced together in front of the chest. Push the arms forward to shoulder height and let the upper back round, then bend the elbows to bring the hands back to the chest. Pull the hands against each other the whole time.",
+   "pace": "timed",
+   "amount": "10 reps",
+   "section": "Warm up: shoulders and trunk",
+   "cues": [
+    "Try to pull the laced hands apart for the whole set.",
+    "Let the shoulder blades spread as the arms reach forward.",
+    "Move slowly in both directions."
+   ],
+   "round": 2
+  },
+  {
+   "n": 10,
+   "start_s": 345,
+   "end_s": 365,
+   "phase": "warmup",
+   "exercise_id": "high-plank",
+   "name": "High Plank",
+   "kind": "strength",
+   "mode": "hold",
+   "side": "both",
+   "reps": null,
+   "position": "plank",
+   "end_position": "plank",
+   "targets": [
+    "core",
+    "shoulders",
+    "triceps",
+    "glutes"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "position_change",
+    "evidence": 53,
+    "videos": 26
+   },
+   "description": "Start on the hands and toes with the hands under the shoulders and the arms straight. Keep the body in a straight line from the head to the heels and hold. Put the knees down to make it easier.",
+   "pace": "timed",
+   "amount": "0:20",
+   "section": "Warm up: shoulders and trunk",
+   "cues": [
+    "Keep the shoulders over the wrists.",
+    "Pull the belly in and squeeze the glutes.",
+    "Breathe steadily through the hold."
+   ],
+   "round": 2
+  },
+  {
+   "n": 11,
+   "start_s": 395,
+   "end_s": 419,
+   "phase": "main",
+   "exercise_id": "single-arm-dumbbell-row",
+   "name": "Single Arm Dumbbell Row",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "side_a",
+   "reps": 8,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [
+    "lats",
+    "upper_back",
+    "biceps",
+    "shoulders",
+    "core"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "position_change",
+    "evidence": 25,
+    "videos": 15
+   },
+   "description": "Put one hand and the same knee on a bench, with the other foot on the floor, and hold a dumbbell in the free hand with the arm hanging straight. Pull the dumbbell up toward your hip, keeping the elbow close to your side. Lower it until the arm is straight, finish the set, then change sides.",
+   "pace": "waits",
+   "amount": "8 reps",
+   "section": "Circuit A: row, press, core, floor press",
+   "cues": [
+    "Keep your back flat and level, like a table.",
+    "Pull the elbow toward your hip, not straight up to the shoulder.",
+    "Do not twist your trunk to lift the weight."
+   ],
+   "load": "moderate: a weight you can row 12 times with 2 left; brace the free hand on your knee",
+   "round": 1
+  },
+  {
+   "n": 12,
+   "start_s": 419,
+   "end_s": 443,
+   "phase": "main",
+   "exercise_id": "single-arm-dumbbell-row",
+   "name": "Single Arm Dumbbell Row",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "side_b",
+   "reps": 8,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [
+    "lats",
+    "upper_back",
+    "biceps",
+    "shoulders",
+    "core"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Put one hand and the same knee on a bench, with the other foot on the floor, and hold a dumbbell in the free hand with the arm hanging straight. Pull the dumbbell up toward your hip, keeping the elbow close to your side. Lower it until the arm is straight, finish the set, then change sides.",
+   "pace": "waits",
+   "amount": "8 reps",
+   "section": "Circuit A: row, press, core, floor press",
+   "cues": [
+    "Keep your back flat and level, like a table.",
+    "Pull the elbow toward your hip, not straight up to the shoulder.",
+    "Do not twist your trunk to lift the weight."
+   ],
+   "load": "moderate: a weight you can row 12 times with 2 left; brace the free hand on your knee",
+   "round": 1
+  },
+  {
+   "n": 13,
+   "start_s": 443,
+   "end_s": 458,
+   "phase": "main",
+   "exercise_id": "rest",
+   "name": "Rest",
+   "kind": "rest",
+   "mode": "hold",
+   "side": "both",
+   "reps": null,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Rest and breathe. Get ready for the next move.",
+   "rest": true,
+   "pace": "timed",
+   "section": "Circuit A: row, press, core, floor press",
+   "round": 1
+  },
+  {
+   "n": 14,
+   "start_s": 458,
+   "end_s": 482,
+   "phase": "main",
+   "exercise_id": "single-arm-press",
+   "name": "Single Arm Strict Press",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "side_a",
+   "reps": 8,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [
+    "shoulders",
+    "triceps",
+    "core",
+    "upper_back"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Stand tall with one dumbbell or kettlebell held at the shoulder, elbow in front. Press it straight up until the arm is locked overhead, without bending the knees. Lower it back to the shoulder, finish the set, then change arms.",
+   "pace": "waits",
+   "amount": "8 reps",
+   "section": "Circuit A: row, press, core, floor press",
+   "cues": [
+    "Keep your legs straight; only the arm moves.",
+    "Squeeze your glutes and keep your ribs down.",
+    "Finish with the biceps next to your ear."
+   ],
+   "load": "moderate: a weight you can press 10 times with 2 left",
+   "round": 1
+  },
+  {
+   "n": 15,
+   "start_s": 482,
+   "end_s": 506,
+   "phase": "main",
+   "exercise_id": "single-arm-press",
+   "name": "Single Arm Strict Press",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "side_b",
+   "reps": 8,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [
+    "shoulders",
+    "triceps",
+    "core",
+    "upper_back"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Stand tall with one dumbbell or kettlebell held at the shoulder, elbow in front. Press it straight up until the arm is locked overhead, without bending the knees. Lower it back to the shoulder, finish the set, then change arms.",
+   "pace": "waits",
+   "amount": "8 reps",
+   "section": "Circuit A: row, press, core, floor press",
+   "cues": [
+    "Keep your legs straight; only the arm moves.",
+    "Squeeze your glutes and keep your ribs down.",
+    "Finish with the biceps next to your ear."
+   ],
+   "load": "moderate: a weight you can press 10 times with 2 left",
+   "round": 1
+  },
+  {
+   "n": 16,
+   "start_s": 506,
+   "end_s": 521,
+   "phase": "main",
+   "exercise_id": "rest",
+   "name": "Rest",
+   "kind": "rest",
+   "mode": "hold",
+   "side": "both",
+   "reps": null,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Rest and breathe. Get ready for the next move.",
+   "rest": true,
+   "pace": "timed",
+   "section": "Circuit A: row, press, core, floor press",
+   "round": 1
+  },
+  {
+   "n": 17,
+   "start_s": 521,
+   "end_s": 553,
+   "phase": "main",
+   "exercise_id": "single-leg-v-up",
+   "name": "Single Leg V Up",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "alternating",
+   "reps": 8,
+   "position": "supine",
+   "end_position": "supine",
+   "targets": [
+    "core",
+    "hip_flexors"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "position_change",
+    "evidence": 4,
+    "videos": 4
+   },
+   "description": "Lie on the back with the legs straight and the arms reaching overhead. Lift one straight leg and the upper body at the same time, and reach both hands toward that foot. Lower down with control and repeat with the other leg.",
+   "pace": "waits",
+   "amount": "8 reps each side",
+   "section": "Circuit A: row, press, core, floor press",
+   "cues": [
+    "Keep both legs straight.",
+    "Reach the hands past the knee to the shin or foot.",
+    "Lower slowly, do not drop back."
+   ],
+   "round": 1
+  },
+  {
+   "n": 18,
+   "start_s": 553,
+   "end_s": 568,
+   "phase": "main",
+   "exercise_id": "rest",
+   "name": "Rest",
+   "kind": "rest",
+   "mode": "hold",
+   "side": "both",
+   "reps": null,
+   "position": "supine",
+   "end_position": "supine",
+   "targets": [],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Rest and breathe. Get ready for the next move.",
+   "rest": true,
+   "pace": "timed",
+   "section": "Circuit A: row, press, core, floor press",
+   "round": 1
+  },
+  {
+   "n": 19,
+   "start_s": 568,
+   "end_s": 598,
+   "phase": "main",
+   "exercise_id": "dumbbell-floor-press",
+   "name": "Dumbbell Floor Press",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "both",
+   "reps": 10,
+   "position": "supine",
+   "end_position": "supine",
+   "targets": [
+    "chest",
+    "triceps",
+    "shoulders",
+    "core"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Lie on your back with the knees bent and a dumbbell in each hand above the chest. Lower the weights until the backs of the upper arms touch the floor. Pause briefly, then press back up to straight arms.",
+   "pace": "waits",
+   "amount": "10 reps",
+   "section": "Circuit A: row, press, core, floor press",
+   "cues": [
+    "Let the upper arms rest on the floor for a moment without bouncing.",
+    "Keep the elbows at about 45 degrees from the body.",
+    "Press the weights up over the chest, not over the face."
+   ],
+   "load": "moderate; lower the arms gently to the floor",
+   "round": 1
+  },
+  {
+   "n": 20,
+   "start_s": 598,
+   "end_s": 658,
+   "phase": "main",
+   "exercise_id": "rest",
+   "name": "Rest",
+   "kind": "rest",
+   "mode": "hold",
+   "side": "both",
+   "reps": null,
+   "position": "supine",
+   "end_position": "supine",
+   "targets": [],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Rest and breathe. Get ready for the next move.",
+   "rest": true,
+   "pace": "timed",
+   "section": "Circuit A: row, press, core, floor press",
+   "round": 1
+  },
+  {
+   "n": 21,
+   "start_s": 658,
+   "end_s": 682,
+   "phase": "main",
+   "exercise_id": "single-arm-dumbbell-row",
+   "name": "Single Arm Dumbbell Row",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "side_a",
+   "reps": 8,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [
+    "lats",
+    "upper_back",
+    "biceps",
+    "shoulders",
+    "core"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "position_change",
+    "evidence": 2,
+    "videos": 1
+   },
+   "description": "Put one hand and the same knee on a bench, with the other foot on the floor, and hold a dumbbell in the free hand with the arm hanging straight. Pull the dumbbell up toward your hip, keeping the elbow close to your side. Lower it until the arm is straight, finish the set, then change sides.",
+   "pace": "waits",
+   "amount": "8 reps",
+   "section": "Circuit A: row, press, core, floor press",
+   "cues": [
+    "Keep your back flat and level, like a table.",
+    "Pull the elbow toward your hip, not straight up to the shoulder.",
+    "Do not twist your trunk to lift the weight."
+   ],
+   "load": "moderate: a weight you can row 12 times with 2 left; brace the free hand on your knee",
+   "round": 2
+  },
+  {
+   "n": 22,
+   "start_s": 682,
+   "end_s": 706,
+   "phase": "main",
+   "exercise_id": "single-arm-dumbbell-row",
+   "name": "Single Arm Dumbbell Row",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "side_b",
+   "reps": 8,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [
+    "lats",
+    "upper_back",
+    "biceps",
+    "shoulders",
+    "core"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Put one hand and the same knee on a bench, with the other foot on the floor, and hold a dumbbell in the free hand with the arm hanging straight. Pull the dumbbell up toward your hip, keeping the elbow close to your side. Lower it until the arm is straight, finish the set, then change sides.",
+   "pace": "waits",
+   "amount": "8 reps",
+   "section": "Circuit A: row, press, core, floor press",
+   "cues": [
+    "Keep your back flat and level, like a table.",
+    "Pull the elbow toward your hip, not straight up to the shoulder.",
+    "Do not twist your trunk to lift the weight."
+   ],
+   "load": "moderate: a weight you can row 12 times with 2 left; brace the free hand on your knee",
+   "round": 2
+  },
+  {
+   "n": 23,
+   "start_s": 706,
+   "end_s": 721,
+   "phase": "main",
+   "exercise_id": "rest",
+   "name": "Rest",
+   "kind": "rest",
+   "mode": "hold",
+   "side": "both",
+   "reps": null,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Rest and breathe. Get ready for the next move.",
+   "rest": true,
+   "pace": "timed",
+   "section": "Circuit A: row, press, core, floor press",
+   "round": 2
+  },
+  {
+   "n": 24,
+   "start_s": 721,
+   "end_s": 745,
+   "phase": "main",
+   "exercise_id": "single-arm-press",
+   "name": "Single Arm Strict Press",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "side_a",
+   "reps": 8,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [
+    "shoulders",
+    "triceps",
+    "core",
+    "upper_back"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Stand tall with one dumbbell or kettlebell held at the shoulder, elbow in front. Press it straight up until the arm is locked overhead, without bending the knees. Lower it back to the shoulder, finish the set, then change arms.",
+   "pace": "waits",
+   "amount": "8 reps",
+   "section": "Circuit A: row, press, core, floor press",
+   "cues": [
+    "Keep your legs straight; only the arm moves.",
+    "Squeeze your glutes and keep your ribs down.",
+    "Finish with the biceps next to your ear."
+   ],
+   "load": "moderate: a weight you can press 10 times with 2 left",
+   "round": 2
+  },
+  {
+   "n": 25,
+   "start_s": 745,
+   "end_s": 769,
+   "phase": "main",
+   "exercise_id": "single-arm-press",
+   "name": "Single Arm Strict Press",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "side_b",
+   "reps": 8,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [
+    "shoulders",
+    "triceps",
+    "core",
+    "upper_back"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Stand tall with one dumbbell or kettlebell held at the shoulder, elbow in front. Press it straight up until the arm is locked overhead, without bending the knees. Lower it back to the shoulder, finish the set, then change arms.",
+   "pace": "waits",
+   "amount": "8 reps",
+   "section": "Circuit A: row, press, core, floor press",
+   "cues": [
+    "Keep your legs straight; only the arm moves.",
+    "Squeeze your glutes and keep your ribs down.",
+    "Finish with the biceps next to your ear."
+   ],
+   "load": "moderate: a weight you can press 10 times with 2 left",
+   "round": 2
+  },
+  {
+   "n": 26,
+   "start_s": 769,
+   "end_s": 784,
+   "phase": "main",
+   "exercise_id": "rest",
+   "name": "Rest",
+   "kind": "rest",
+   "mode": "hold",
+   "side": "both",
+   "reps": null,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Rest and breathe. Get ready for the next move.",
+   "rest": true,
+   "pace": "timed",
+   "section": "Circuit A: row, press, core, floor press",
+   "round": 2
+  },
+  {
+   "n": 27,
+   "start_s": 784,
+   "end_s": 816,
+   "phase": "main",
+   "exercise_id": "single-leg-v-up",
+   "name": "Single Leg V Up",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "alternating",
+   "reps": 8,
+   "position": "supine",
+   "end_position": "supine",
+   "targets": [
+    "core",
+    "hip_flexors"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "position_change",
+    "evidence": 4,
+    "videos": 4
+   },
+   "description": "Lie on the back with the legs straight and the arms reaching overhead. Lift one straight leg and the upper body at the same time, and reach both hands toward that foot. Lower down with control and repeat with the other leg.",
+   "pace": "waits",
+   "amount": "8 reps each side",
+   "section": "Circuit A: row, press, core, floor press",
+   "cues": [
+    "Keep both legs straight.",
+    "Reach the hands past the knee to the shin or foot.",
+    "Lower slowly, do not drop back."
+   ],
+   "round": 2
+  },
+  {
+   "n": 28,
+   "start_s": 816,
+   "end_s": 831,
+   "phase": "main",
+   "exercise_id": "rest",
+   "name": "Rest",
+   "kind": "rest",
+   "mode": "hold",
+   "side": "both",
+   "reps": null,
+   "position": "supine",
+   "end_position": "supine",
+   "targets": [],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Rest and breathe. Get ready for the next move.",
+   "rest": true,
+   "pace": "timed",
+   "section": "Circuit A: row, press, core, floor press",
+   "round": 2
+  },
+  {
+   "n": 29,
+   "start_s": 831,
+   "end_s": 861,
+   "phase": "main",
+   "exercise_id": "dumbbell-floor-press",
+   "name": "Dumbbell Floor Press",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "both",
+   "reps": 10,
+   "position": "supine",
+   "end_position": "supine",
+   "targets": [
+    "chest",
+    "triceps",
+    "shoulders",
+    "core"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Lie on your back with the knees bent and a dumbbell in each hand above the chest. Lower the weights until the backs of the upper arms touch the floor. Pause briefly, then press back up to straight arms.",
+   "pace": "waits",
+   "amount": "10 reps",
+   "section": "Circuit A: row, press, core, floor press",
+   "cues": [
+    "Let the upper arms rest on the floor for a moment without bouncing.",
+    "Keep the elbows at about 45 degrees from the body.",
+    "Press the weights up over the chest, not over the face."
+   ],
+   "load": "moderate; lower the arms gently to the floor",
+   "round": 2
+  },
+  {
+   "n": 30,
+   "start_s": 861,
+   "end_s": 921,
+   "phase": "main",
+   "exercise_id": "rest",
+   "name": "Rest",
+   "kind": "rest",
+   "mode": "hold",
+   "side": "both",
+   "reps": null,
+   "position": "supine",
+   "end_position": "supine",
+   "targets": [],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Rest and breathe. Get ready for the next move.",
+   "rest": true,
+   "pace": "timed",
+   "section": "Circuit A: row, press, core, floor press",
+   "round": 2
+  },
+  {
+   "n": 31,
+   "start_s": 921,
+   "end_s": 945,
+   "phase": "main",
+   "exercise_id": "single-arm-dumbbell-row",
+   "name": "Single Arm Dumbbell Row",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "side_a",
+   "reps": 8,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [
+    "lats",
+    "upper_back",
+    "biceps",
+    "shoulders",
+    "core"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "position_change",
+    "evidence": 2,
+    "videos": 1
+   },
+   "description": "Put one hand and the same knee on a bench, with the other foot on the floor, and hold a dumbbell in the free hand with the arm hanging straight. Pull the dumbbell up toward your hip, keeping the elbow close to your side. Lower it until the arm is straight, finish the set, then change sides.",
+   "pace": "waits",
+   "amount": "8 reps",
+   "section": "Circuit A: row, press, core, floor press",
+   "cues": [
+    "Keep your back flat and level, like a table.",
+    "Pull the elbow toward your hip, not straight up to the shoulder.",
+    "Do not twist your trunk to lift the weight."
+   ],
+   "load": "moderate: a weight you can row 12 times with 2 left; brace the free hand on your knee",
+   "round": 3
+  },
+  {
+   "n": 32,
+   "start_s": 945,
+   "end_s": 969,
+   "phase": "main",
+   "exercise_id": "single-arm-dumbbell-row",
+   "name": "Single Arm Dumbbell Row",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "side_b",
+   "reps": 8,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [
+    "lats",
+    "upper_back",
+    "biceps",
+    "shoulders",
+    "core"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Put one hand and the same knee on a bench, with the other foot on the floor, and hold a dumbbell in the free hand with the arm hanging straight. Pull the dumbbell up toward your hip, keeping the elbow close to your side. Lower it until the arm is straight, finish the set, then change sides.",
+   "pace": "waits",
+   "amount": "8 reps",
+   "section": "Circuit A: row, press, core, floor press",
+   "cues": [
+    "Keep your back flat and level, like a table.",
+    "Pull the elbow toward your hip, not straight up to the shoulder.",
+    "Do not twist your trunk to lift the weight."
+   ],
+   "load": "moderate: a weight you can row 12 times with 2 left; brace the free hand on your knee",
+   "round": 3
+  },
+  {
+   "n": 33,
+   "start_s": 969,
+   "end_s": 984,
+   "phase": "main",
+   "exercise_id": "rest",
+   "name": "Rest",
+   "kind": "rest",
+   "mode": "hold",
+   "side": "both",
+   "reps": null,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Rest and breathe. Get ready for the next move.",
+   "rest": true,
+   "pace": "timed",
+   "section": "Circuit A: row, press, core, floor press",
+   "round": 3
+  },
+  {
+   "n": 34,
+   "start_s": 984,
+   "end_s": 1008,
+   "phase": "main",
+   "exercise_id": "single-arm-press",
+   "name": "Single Arm Strict Press",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "side_a",
+   "reps": 8,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [
+    "shoulders",
+    "triceps",
+    "core",
+    "upper_back"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Stand tall with one dumbbell or kettlebell held at the shoulder, elbow in front. Press it straight up until the arm is locked overhead, without bending the knees. Lower it back to the shoulder, finish the set, then change arms.",
+   "pace": "waits",
+   "amount": "8 reps",
+   "section": "Circuit A: row, press, core, floor press",
+   "cues": [
+    "Keep your legs straight; only the arm moves.",
+    "Squeeze your glutes and keep your ribs down.",
+    "Finish with the biceps next to your ear."
+   ],
+   "load": "moderate: a weight you can press 10 times with 2 left",
+   "round": 3
+  },
+  {
+   "n": 35,
+   "start_s": 1008,
+   "end_s": 1032,
+   "phase": "main",
+   "exercise_id": "single-arm-press",
+   "name": "Single Arm Strict Press",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "side_b",
+   "reps": 8,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [
+    "shoulders",
+    "triceps",
+    "core",
+    "upper_back"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Stand tall with one dumbbell or kettlebell held at the shoulder, elbow in front. Press it straight up until the arm is locked overhead, without bending the knees. Lower it back to the shoulder, finish the set, then change arms.",
+   "pace": "waits",
+   "amount": "8 reps",
+   "section": "Circuit A: row, press, core, floor press",
+   "cues": [
+    "Keep your legs straight; only the arm moves.",
+    "Squeeze your glutes and keep your ribs down.",
+    "Finish with the biceps next to your ear."
+   ],
+   "load": "moderate: a weight you can press 10 times with 2 left",
+   "round": 3
+  },
+  {
+   "n": 36,
+   "start_s": 1032,
+   "end_s": 1047,
+   "phase": "main",
+   "exercise_id": "rest",
+   "name": "Rest",
+   "kind": "rest",
+   "mode": "hold",
+   "side": "both",
+   "reps": null,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Rest and breathe. Get ready for the next move.",
+   "rest": true,
+   "pace": "timed",
+   "section": "Circuit A: row, press, core, floor press",
+   "round": 3
+  },
+  {
+   "n": 37,
+   "start_s": 1047,
+   "end_s": 1079,
+   "phase": "main",
+   "exercise_id": "single-leg-v-up",
+   "name": "Single Leg V Up",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "alternating",
+   "reps": 8,
+   "position": "supine",
+   "end_position": "supine",
+   "targets": [
+    "core",
+    "hip_flexors"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "position_change",
+    "evidence": 4,
+    "videos": 4
+   },
+   "description": "Lie on the back with the legs straight and the arms reaching overhead. Lift one straight leg and the upper body at the same time, and reach both hands toward that foot. Lower down with control and repeat with the other leg.",
+   "pace": "waits",
+   "amount": "8 reps each side",
+   "section": "Circuit A: row, press, core, floor press",
+   "cues": [
+    "Keep both legs straight.",
+    "Reach the hands past the knee to the shin or foot.",
+    "Lower slowly, do not drop back."
+   ],
+   "round": 3
+  },
+  {
+   "n": 38,
+   "start_s": 1079,
+   "end_s": 1094,
+   "phase": "main",
+   "exercise_id": "rest",
+   "name": "Rest",
+   "kind": "rest",
+   "mode": "hold",
+   "side": "both",
+   "reps": null,
+   "position": "supine",
+   "end_position": "supine",
+   "targets": [],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Rest and breathe. Get ready for the next move.",
+   "rest": true,
+   "pace": "timed",
+   "section": "Circuit A: row, press, core, floor press",
+   "round": 3
+  },
+  {
+   "n": 39,
+   "start_s": 1094,
+   "end_s": 1124,
+   "phase": "main",
+   "exercise_id": "dumbbell-floor-press",
+   "name": "Dumbbell Floor Press",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "both",
+   "reps": 10,
+   "position": "supine",
+   "end_position": "supine",
+   "targets": [
+    "chest",
+    "triceps",
+    "shoulders",
+    "core"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Lie on your back with the knees bent and a dumbbell in each hand above the chest. Lower the weights until the backs of the upper arms touch the floor. Pause briefly, then press back up to straight arms.",
+   "pace": "waits",
+   "amount": "10 reps",
+   "section": "Circuit A: row, press, core, floor press",
+   "cues": [
+    "Let the upper arms rest on the floor for a moment without bouncing.",
+    "Keep the elbows at about 45 degrees from the body.",
+    "Press the weights up over the chest, not over the face."
+   ],
+   "load": "moderate; lower the arms gently to the floor",
+   "round": 3
+  },
+  {
+   "n": 40,
+   "start_s": 1134,
+   "end_s": 1164,
+   "phase": "main",
+   "exercise_id": "dumbbell-rear-delt-fly",
+   "name": "Dumbbell Rear Delt Fly",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "both",
+   "reps": 10,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [
+    "shoulders",
+    "upper_back",
+    "traps"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "position_change",
+    "evidence": 2,
+    "videos": 1
+   },
+   "description": "Hold a light dumbbell in each hand and hinge forward at the hips with a flat back, arms hanging below the chest. Raise the arms out to the sides until they are level with the body. Lower them slowly.",
+   "pace": "waits",
+   "amount": "10 reps",
+   "section": "Circuit B: upper back, arms and core",
+   "cues": [
+    "Keep a small bend in the elbows.",
+    "Squeeze the shoulder blades together at the top.",
+    "Keep the back flat and the neck long.",
+    "Use a light weight and move slowly."
+   ],
+   "load": "light",
+   "round": 1
+  },
+  {
+   "n": 41,
+   "start_s": 1164,
+   "end_s": 1179,
+   "phase": "main",
+   "exercise_id": "rest",
+   "name": "Rest",
+   "kind": "rest",
+   "mode": "hold",
+   "side": "both",
+   "reps": null,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Rest and breathe. Get ready for the next move.",
+   "rest": true,
+   "pace": "timed",
+   "section": "Circuit B: upper back, arms and core",
+   "round": 1
+  },
+  {
+   "n": 42,
+   "start_s": 1179,
+   "end_s": 1209,
+   "phase": "main",
+   "exercise_id": "dumbbell-curl",
+   "name": "Dumbbell Curl",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "both",
+   "reps": 10,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [
+    "biceps",
+    "forearms"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Stand tall with a dumbbell in each hand, arms straight and palms facing forward. Bend at the elbows to curl the weights up toward the shoulders. Lower them slowly until the arms are straight again.",
+   "pace": "waits",
+   "amount": "10 reps",
+   "section": "Circuit B: upper back, arms and core",
+   "cues": [
+    "Keep the elbows pinned at your sides.",
+    "Do not swing the body to lift the weights.",
+    "Lower slowly, taking about as long as the lift."
+   ],
+   "load": "light to moderate",
+   "round": 1
+  },
+  {
+   "n": 43,
+   "start_s": 1209,
+   "end_s": 1224,
+   "phase": "main",
+   "exercise_id": "rest",
+   "name": "Rest",
+   "kind": "rest",
+   "mode": "hold",
+   "side": "both",
+   "reps": null,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Rest and breathe. Get ready for the next move.",
+   "rest": true,
+   "pace": "timed",
+   "section": "Circuit B: upper back, arms and core",
+   "round": 1
+  },
+  {
+   "n": 44,
+   "start_s": 1224,
+   "end_s": 1254,
+   "phase": "main",
+   "exercise_id": "farmer-hold",
+   "name": "Farmer Hold",
+   "kind": "strength",
+   "mode": "hold",
+   "side": "both",
+   "reps": null,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [
+    "forearms",
+    "traps",
+    "core",
+    "shoulders",
+    "upper_back"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Pick up a heavy dumbbell or kettlebell in each hand and stand tall with the arms straight at your sides. Hold still for the set time. Set the weights down with a flat back.",
+   "pace": "timed",
+   "amount": "0:30",
+   "section": "Circuit B: upper back, arms and core",
+   "cues": [
+    "Stand tall with the shoulders pulled down and back.",
+    "Squeeze the handles as hard as you can.",
+    "Keep breathing behind a braced belly."
+   ],
+   "load": "heavy: the heaviest pair you can hold with good posture; set them down quietly",
+   "round": 1
+  },
+  {
+   "n": 45,
+   "start_s": 1254,
+   "end_s": 1269,
+   "phase": "main",
+   "exercise_id": "rest",
+   "name": "Rest",
+   "kind": "rest",
+   "mode": "hold",
+   "side": "both",
+   "reps": null,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Rest and breathe. Get ready for the next move.",
+   "rest": true,
+   "pace": "timed",
+   "section": "Circuit B: upper back, arms and core",
+   "round": 1
+  },
+  {
+   "n": 46,
+   "start_s": 1269,
+   "end_s": 1293,
+   "phase": "main",
+   "exercise_id": "hand-release-push-up",
+   "name": "Hand Release Push Up",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "both",
+   "reps": 8,
+   "position": "plank",
+   "end_position": "plank",
+   "targets": [
+    "chest",
+    "triceps",
+    "shoulders",
+    "core"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "position_change",
+    "evidence": 53,
+    "videos": 26
+   },
+   "description": "Start in a high plank with the hands under the shoulders. Lower the body all the way to the floor and lift the hands off the floor for a moment. Put the hands back down and push up to the plank in one straight line.",
+   "pace": "waits",
+   "amount": "8 reps",
+   "section": "Circuit B: upper back, arms and core",
+   "cues": [
+    "Lift the hands fully off the floor at the bottom.",
+    "Push the chest and hips up together.",
+    "Keep the elbows angled back, not out wide."
+   ],
+   "round": 1
+  },
+  {
+   "n": 47,
+   "start_s": 1293,
+   "end_s": 1308,
+   "phase": "main",
+   "exercise_id": "rest",
+   "name": "Rest",
+   "kind": "rest",
+   "mode": "hold",
+   "side": "both",
+   "reps": null,
+   "position": "plank",
+   "end_position": "plank",
+   "targets": [],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Rest and breathe. Get ready for the next move.",
+   "rest": true,
+   "pace": "timed",
+   "section": "Circuit B: upper back, arms and core",
+   "round": 1
+  },
+  {
+   "n": 48,
+   "start_s": 1308,
+   "end_s": 1324,
+   "phase": "main",
+   "exercise_id": "side-plank-hip-dip",
+   "name": "Side Plank Hip Dip",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "side_a",
+   "reps": 8,
+   "position": "side_plank",
+   "end_position": "side_plank",
+   "targets": [
+    "obliques",
+    "core",
+    "shoulders"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "position_change",
+    "evidence": 17,
+    "videos": 10
+   },
+   "description": "Come into a side plank on one straight arm with the feet stacked. Lower the hips toward the floor and lift them back up above the line of the body. Do full dips or small quick pulses, then change sides.",
+   "pace": "waits",
+   "amount": "8 reps",
+   "section": "Circuit B: upper back, arms and core",
+   "cues": [
+    "Lift the hips a little higher each time.",
+    "Keep the hips and shoulders facing forward.",
+    "Lower the bottom knee to make it easier."
+   ],
+   "round": 1
+  },
+  {
+   "n": 49,
+   "start_s": 1324,
+   "end_s": 1340,
+   "phase": "main",
+   "exercise_id": "side-plank-hip-dip",
+   "name": "Side Plank Hip Dip",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "side_b",
+   "reps": 8,
+   "position": "side_plank",
+   "end_position": "side_plank",
+   "targets": [
+    "obliques",
+    "core",
+    "shoulders"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Come into a side plank on one straight arm with the feet stacked. Lower the hips toward the floor and lift them back up above the line of the body. Do full dips or small quick pulses, then change sides.",
+   "pace": "waits",
+   "amount": "8 reps",
+   "section": "Circuit B: upper back, arms and core",
+   "cues": [
+    "Lift the hips a little higher each time.",
+    "Keep the hips and shoulders facing forward.",
+    "Lower the bottom knee to make it easier."
+   ],
+   "round": 1
+  },
+  {
+   "n": 50,
+   "start_s": 1340,
+   "end_s": 1400,
+   "phase": "main",
+   "exercise_id": "rest",
+   "name": "Rest",
+   "kind": "rest",
+   "mode": "hold",
+   "side": "both",
+   "reps": null,
+   "position": "side_plank",
+   "end_position": "side_plank",
+   "targets": [],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Rest and breathe. Get ready for the next move.",
+   "rest": true,
+   "pace": "timed",
+   "section": "Circuit B: upper back, arms and core",
+   "round": 1
+  },
+  {
+   "n": 51,
+   "start_s": 1400,
+   "end_s": 1430,
+   "phase": "main",
+   "exercise_id": "dumbbell-rear-delt-fly",
+   "name": "Dumbbell Rear Delt Fly",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "both",
+   "reps": 10,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [
+    "shoulders",
+    "upper_back",
+    "traps"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "position_change",
+    "evidence": 2,
+    "videos": 1
+   },
+   "description": "Hold a light dumbbell in each hand and hinge forward at the hips with a flat back, arms hanging below the chest. Raise the arms out to the sides until they are level with the body. Lower them slowly.",
+   "pace": "waits",
+   "amount": "10 reps",
+   "section": "Circuit B: upper back, arms and core",
+   "cues": [
+    "Keep a small bend in the elbows.",
+    "Squeeze the shoulder blades together at the top.",
+    "Keep the back flat and the neck long.",
+    "Use a light weight and move slowly."
+   ],
+   "load": "light",
+   "round": 2
+  },
+  {
+   "n": 52,
+   "start_s": 1430,
+   "end_s": 1445,
+   "phase": "main",
+   "exercise_id": "rest",
+   "name": "Rest",
+   "kind": "rest",
+   "mode": "hold",
+   "side": "both",
+   "reps": null,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Rest and breathe. Get ready for the next move.",
+   "rest": true,
+   "pace": "timed",
+   "section": "Circuit B: upper back, arms and core",
+   "round": 2
+  },
+  {
+   "n": 53,
+   "start_s": 1445,
+   "end_s": 1475,
+   "phase": "main",
+   "exercise_id": "dumbbell-curl",
+   "name": "Dumbbell Curl",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "both",
+   "reps": 10,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [
+    "biceps",
+    "forearms"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Stand tall with a dumbbell in each hand, arms straight and palms facing forward. Bend at the elbows to curl the weights up toward the shoulders. Lower them slowly until the arms are straight again.",
+   "pace": "waits",
+   "amount": "10 reps",
+   "section": "Circuit B: upper back, arms and core",
+   "cues": [
+    "Keep the elbows pinned at your sides.",
+    "Do not swing the body to lift the weights.",
+    "Lower slowly, taking about as long as the lift."
+   ],
+   "load": "light to moderate",
+   "round": 2
+  },
+  {
+   "n": 54,
+   "start_s": 1475,
+   "end_s": 1490,
+   "phase": "main",
+   "exercise_id": "rest",
+   "name": "Rest",
+   "kind": "rest",
+   "mode": "hold",
+   "side": "both",
+   "reps": null,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Rest and breathe. Get ready for the next move.",
+   "rest": true,
+   "pace": "timed",
+   "section": "Circuit B: upper back, arms and core",
+   "round": 2
+  },
+  {
+   "n": 55,
+   "start_s": 1490,
+   "end_s": 1520,
+   "phase": "main",
+   "exercise_id": "farmer-hold",
+   "name": "Farmer Hold",
+   "kind": "strength",
+   "mode": "hold",
+   "side": "both",
+   "reps": null,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [
+    "forearms",
+    "traps",
+    "core",
+    "shoulders",
+    "upper_back"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Pick up a heavy dumbbell or kettlebell in each hand and stand tall with the arms straight at your sides. Hold still for the set time. Set the weights down with a flat back.",
+   "pace": "timed",
+   "amount": "0:30",
+   "section": "Circuit B: upper back, arms and core",
+   "cues": [
+    "Stand tall with the shoulders pulled down and back.",
+    "Squeeze the handles as hard as you can.",
+    "Keep breathing behind a braced belly."
+   ],
+   "load": "heavy: the heaviest pair you can hold with good posture; set them down quietly",
+   "round": 2
+  },
+  {
+   "n": 56,
+   "start_s": 1520,
+   "end_s": 1535,
+   "phase": "main",
+   "exercise_id": "rest",
+   "name": "Rest",
+   "kind": "rest",
+   "mode": "hold",
+   "side": "both",
+   "reps": null,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Rest and breathe. Get ready for the next move.",
+   "rest": true,
+   "pace": "timed",
+   "section": "Circuit B: upper back, arms and core",
+   "round": 2
+  },
+  {
+   "n": 57,
+   "start_s": 1535,
+   "end_s": 1559,
+   "phase": "main",
+   "exercise_id": "hand-release-push-up",
+   "name": "Hand Release Push Up",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "both",
+   "reps": 8,
+   "position": "plank",
+   "end_position": "plank",
+   "targets": [
+    "chest",
+    "triceps",
+    "shoulders",
+    "core"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "position_change",
+    "evidence": 53,
+    "videos": 26
+   },
+   "description": "Start in a high plank with the hands under the shoulders. Lower the body all the way to the floor and lift the hands off the floor for a moment. Put the hands back down and push up to the plank in one straight line.",
+   "pace": "waits",
+   "amount": "8 reps",
+   "section": "Circuit B: upper back, arms and core",
+   "cues": [
+    "Lift the hands fully off the floor at the bottom.",
+    "Push the chest and hips up together.",
+    "Keep the elbows angled back, not out wide."
+   ],
+   "round": 2
+  },
+  {
+   "n": 58,
+   "start_s": 1559,
+   "end_s": 1574,
+   "phase": "main",
+   "exercise_id": "rest",
+   "name": "Rest",
+   "kind": "rest",
+   "mode": "hold",
+   "side": "both",
+   "reps": null,
+   "position": "plank",
+   "end_position": "plank",
+   "targets": [],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Rest and breathe. Get ready for the next move.",
+   "rest": true,
+   "pace": "timed",
+   "section": "Circuit B: upper back, arms and core",
+   "round": 2
+  },
+  {
+   "n": 59,
+   "start_s": 1574,
+   "end_s": 1590,
+   "phase": "main",
+   "exercise_id": "side-plank-hip-dip",
+   "name": "Side Plank Hip Dip",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "side_a",
+   "reps": 8,
+   "position": "side_plank",
+   "end_position": "side_plank",
+   "targets": [
+    "obliques",
+    "core",
+    "shoulders"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "position_change",
+    "evidence": 17,
+    "videos": 10
+   },
+   "description": "Come into a side plank on one straight arm with the feet stacked. Lower the hips toward the floor and lift them back up above the line of the body. Do full dips or small quick pulses, then change sides.",
+   "pace": "waits",
+   "amount": "8 reps",
+   "section": "Circuit B: upper back, arms and core",
+   "cues": [
+    "Lift the hips a little higher each time.",
+    "Keep the hips and shoulders facing forward.",
+    "Lower the bottom knee to make it easier."
+   ],
+   "round": 2
+  },
+  {
+   "n": 60,
+   "start_s": 1590,
+   "end_s": 1606,
+   "phase": "main",
+   "exercise_id": "side-plank-hip-dip",
+   "name": "Side Plank Hip Dip",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "side_b",
+   "reps": 8,
+   "position": "side_plank",
+   "end_position": "side_plank",
+   "targets": [
+    "obliques",
+    "core",
+    "shoulders"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Come into a side plank on one straight arm with the feet stacked. Lower the hips toward the floor and lift them back up above the line of the body. Do full dips or small quick pulses, then change sides.",
+   "pace": "waits",
+   "amount": "8 reps",
+   "section": "Circuit B: upper back, arms and core",
+   "cues": [
+    "Lift the hips a little higher each time.",
+    "Keep the hips and shoulders facing forward.",
+    "Lower the bottom knee to make it easier."
+   ],
+   "round": 2
+  },
+  {
+   "n": 61,
+   "start_s": 1606,
+   "end_s": 1666,
+   "phase": "main",
+   "exercise_id": "rest",
+   "name": "Rest",
+   "kind": "rest",
+   "mode": "hold",
+   "side": "both",
+   "reps": null,
+   "position": "side_plank",
+   "end_position": "side_plank",
+   "targets": [],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Rest and breathe. Get ready for the next move.",
+   "rest": true,
+   "pace": "timed",
+   "section": "Circuit B: upper back, arms and core",
+   "round": 2
+  },
+  {
+   "n": 62,
+   "start_s": 1666,
+   "end_s": 1696,
+   "phase": "main",
+   "exercise_id": "dumbbell-rear-delt-fly",
+   "name": "Dumbbell Rear Delt Fly",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "both",
+   "reps": 10,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [
+    "shoulders",
+    "upper_back",
+    "traps"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "position_change",
+    "evidence": 2,
+    "videos": 1
+   },
+   "description": "Hold a light dumbbell in each hand and hinge forward at the hips with a flat back, arms hanging below the chest. Raise the arms out to the sides until they are level with the body. Lower them slowly.",
+   "pace": "waits",
+   "amount": "10 reps",
+   "section": "Circuit B: upper back, arms and core",
+   "cues": [
+    "Keep a small bend in the elbows.",
+    "Squeeze the shoulder blades together at the top.",
+    "Keep the back flat and the neck long.",
+    "Use a light weight and move slowly."
+   ],
+   "load": "light",
+   "round": 3
+  },
+  {
+   "n": 63,
+   "start_s": 1696,
+   "end_s": 1711,
+   "phase": "main",
+   "exercise_id": "rest",
+   "name": "Rest",
+   "kind": "rest",
+   "mode": "hold",
+   "side": "both",
+   "reps": null,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Rest and breathe. Get ready for the next move.",
+   "rest": true,
+   "pace": "timed",
+   "section": "Circuit B: upper back, arms and core",
+   "round": 3
+  },
+  {
+   "n": 64,
+   "start_s": 1711,
+   "end_s": 1741,
+   "phase": "main",
+   "exercise_id": "dumbbell-curl",
+   "name": "Dumbbell Curl",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "both",
+   "reps": 10,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [
+    "biceps",
+    "forearms"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Stand tall with a dumbbell in each hand, arms straight and palms facing forward. Bend at the elbows to curl the weights up toward the shoulders. Lower them slowly until the arms are straight again.",
+   "pace": "waits",
+   "amount": "10 reps",
+   "section": "Circuit B: upper back, arms and core",
+   "cues": [
+    "Keep the elbows pinned at your sides.",
+    "Do not swing the body to lift the weights.",
+    "Lower slowly, taking about as long as the lift."
+   ],
+   "load": "light to moderate",
+   "round": 3
+  },
+  {
+   "n": 65,
+   "start_s": 1741,
+   "end_s": 1756,
+   "phase": "main",
+   "exercise_id": "rest",
+   "name": "Rest",
+   "kind": "rest",
+   "mode": "hold",
+   "side": "both",
+   "reps": null,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Rest and breathe. Get ready for the next move.",
+   "rest": true,
+   "pace": "timed",
+   "section": "Circuit B: upper back, arms and core",
+   "round": 3
+  },
+  {
+   "n": 66,
+   "start_s": 1756,
+   "end_s": 1786,
+   "phase": "main",
+   "exercise_id": "farmer-hold",
+   "name": "Farmer Hold",
+   "kind": "strength",
+   "mode": "hold",
+   "side": "both",
+   "reps": null,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [
+    "forearms",
+    "traps",
+    "core",
+    "shoulders",
+    "upper_back"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Pick up a heavy dumbbell or kettlebell in each hand and stand tall with the arms straight at your sides. Hold still for the set time. Set the weights down with a flat back.",
+   "pace": "timed",
+   "amount": "0:30",
+   "section": "Circuit B: upper back, arms and core",
+   "cues": [
+    "Stand tall with the shoulders pulled down and back.",
+    "Squeeze the handles as hard as you can.",
+    "Keep breathing behind a braced belly."
+   ],
+   "load": "heavy: the heaviest pair you can hold with good posture; set them down quietly",
+   "round": 3
+  },
+  {
+   "n": 67,
+   "start_s": 1786,
+   "end_s": 1801,
+   "phase": "main",
+   "exercise_id": "rest",
+   "name": "Rest",
+   "kind": "rest",
+   "mode": "hold",
+   "side": "both",
+   "reps": null,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Rest and breathe. Get ready for the next move.",
+   "rest": true,
+   "pace": "timed",
+   "section": "Circuit B: upper back, arms and core",
+   "round": 3
+  },
+  {
+   "n": 68,
+   "start_s": 1801,
+   "end_s": 1825,
+   "phase": "main",
+   "exercise_id": "hand-release-push-up",
+   "name": "Hand Release Push Up",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "both",
+   "reps": 8,
+   "position": "plank",
+   "end_position": "plank",
+   "targets": [
+    "chest",
+    "triceps",
+    "shoulders",
+    "core"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "position_change",
+    "evidence": 53,
+    "videos": 26
+   },
+   "description": "Start in a high plank with the hands under the shoulders. Lower the body all the way to the floor and lift the hands off the floor for a moment. Put the hands back down and push up to the plank in one straight line.",
+   "pace": "waits",
+   "amount": "8 reps",
+   "section": "Circuit B: upper back, arms and core",
+   "cues": [
+    "Lift the hands fully off the floor at the bottom.",
+    "Push the chest and hips up together.",
+    "Keep the elbows angled back, not out wide."
+   ],
+   "round": 3
+  },
+  {
+   "n": 69,
+   "start_s": 1825,
+   "end_s": 1840,
+   "phase": "main",
+   "exercise_id": "rest",
+   "name": "Rest",
+   "kind": "rest",
+   "mode": "hold",
+   "side": "both",
+   "reps": null,
+   "position": "plank",
+   "end_position": "plank",
+   "targets": [],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Rest and breathe. Get ready for the next move.",
+   "rest": true,
+   "pace": "timed",
+   "section": "Circuit B: upper back, arms and core",
+   "round": 3
+  },
+  {
+   "n": 70,
+   "start_s": 1840,
+   "end_s": 1856,
+   "phase": "main",
+   "exercise_id": "side-plank-hip-dip",
+   "name": "Side Plank Hip Dip",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "side_a",
+   "reps": 8,
+   "position": "side_plank",
+   "end_position": "side_plank",
+   "targets": [
+    "obliques",
+    "core",
+    "shoulders"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "position_change",
+    "evidence": 17,
+    "videos": 10
+   },
+   "description": "Come into a side plank on one straight arm with the feet stacked. Lower the hips toward the floor and lift them back up above the line of the body. Do full dips or small quick pulses, then change sides.",
+   "pace": "waits",
+   "amount": "8 reps",
+   "section": "Circuit B: upper back, arms and core",
+   "cues": [
+    "Lift the hips a little higher each time.",
+    "Keep the hips and shoulders facing forward.",
+    "Lower the bottom knee to make it easier."
+   ],
+   "round": 3
+  },
+  {
+   "n": 71,
+   "start_s": 1856,
+   "end_s": 1872,
+   "phase": "main",
+   "exercise_id": "side-plank-hip-dip",
+   "name": "Side Plank Hip Dip",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "side_b",
+   "reps": 8,
+   "position": "side_plank",
+   "end_position": "side_plank",
+   "targets": [
+    "obliques",
+    "core",
+    "shoulders"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Come into a side plank on one straight arm with the feet stacked. Lower the hips toward the floor and lift them back up above the line of the body. Do full dips or small quick pulses, then change sides.",
+   "pace": "waits",
+   "amount": "8 reps",
+   "section": "Circuit B: upper back, arms and core",
+   "cues": [
+    "Lift the hips a little higher each time.",
+    "Keep the hips and shoulders facing forward.",
+    "Lower the bottom knee to make it easier."
+   ],
+   "round": 3
+  },
+  {
+   "n": 72,
+   "start_s": 1872,
+   "end_s": 1912,
+   "phase": "cooldown",
+   "exercise_id": "puppy-pose",
+   "name": "Puppy Pose",
+   "kind": "yoga_pose",
+   "mode": "hold",
+   "side": "both",
+   "reps": null,
+   "position": "kneeling",
+   "end_position": "kneeling",
+   "targets": [
+    "shoulders",
+    "upper_back",
+    "lats",
+    "spine",
+    "chest"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "position_change",
+    "evidence": 8,
+    "videos": 5
+   },
+   "description": "Kneel on all fours with the hips over the knees. Walk the hands forward and let the chest sink toward the mat, resting the forehead or chin down. Keep the hips high and hold.",
+   "pace": "timed",
+   "amount": "0:40",
+   "section": "Cool down: stretch shoulders, chest and trunk",
+   "cues": [
+    "Keep the hips stacked over the knees.",
+    "Reach the arms long and press the palms down.",
+    "Let the chest melt lower on each breath out."
+   ]
+  },
+  {
+   "n": 73,
+   "start_s": 1917,
+   "end_s": 1942,
+   "phase": "cooldown",
+   "exercise_id": "kneeling-side-stretch",
+   "name": "Kneeling Side Stretch",
+   "kind": "stretch",
+   "mode": "hold",
+   "side": "side_a",
+   "reps": null,
+   "position": "kneeling",
+   "end_position": "kneeling",
+   "targets": [
+    "obliques",
+    "lats",
+    "inner_thighs"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Kneel on one knee, put the hand on that side on the mat and stretch the other leg out to the side with the foot down. Reach the top arm over the head so the body makes one long curved line. Hold, then change sides.",
+   "pace": "timed",
+   "amount": "0:25",
+   "section": "Cool down: stretch shoulders, chest and trunk",
+   "cues": [
+    "Make one long line from the hand to the foot.",
+    "Breathe into the stretched side.",
+    "Keep the hips stacked, not rolled forward."
+   ]
+  },
+  {
+   "n": 74,
+   "start_s": 1942,
+   "end_s": 1967,
+   "phase": "cooldown",
+   "exercise_id": "kneeling-side-stretch",
+   "name": "Kneeling Side Stretch",
+   "kind": "stretch",
+   "mode": "hold",
+   "side": "side_b",
+   "reps": null,
+   "position": "kneeling",
+   "end_position": "kneeling",
+   "targets": [
+    "obliques",
+    "lats",
+    "inner_thighs"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Kneel on one knee, put the hand on that side on the mat and stretch the other leg out to the side with the foot down. Reach the top arm over the head so the body makes one long curved line. Hold, then change sides.",
+   "pace": "timed",
+   "amount": "0:25",
+   "section": "Cool down: stretch shoulders, chest and trunk",
+   "cues": [
+    "Make one long line from the hand to the foot.",
+    "Breathe into the stretched side.",
+    "Keep the hips stacked, not rolled forward."
+   ]
+  },
+  {
+   "n": 75,
+   "start_s": 1972,
+   "end_s": 2002,
+   "phase": "cooldown",
+   "exercise_id": "cobra-pose",
+   "name": "Cobra Pose",
+   "kind": "yoga_pose",
+   "mode": "hold",
+   "side": "both",
+   "reps": null,
+   "position": "prone",
+   "end_position": "prone",
+   "targets": [
+    "spine",
+    "lower_back",
+    "chest",
+    "core"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "position_change",
+    "evidence": 8,
+    "videos": 7
+   },
+   "description": "Lie face down with the hands under the shoulders and the legs long. Press into the hands to lift the chest into a gentle backbend, with the elbows still bent and the hips on the mat. Hold, or lower and lift again with the breath.",
+   "pace": "timed",
+   "amount": "0:30",
+   "section": "Cool down: stretch shoulders, chest and trunk",
+   "cues": [
+    "Keep the hips and legs on the mat.",
+    "Draw the shoulders down away from the ears.",
+    "Lift only as high as the lower back is comfortable."
+   ]
+  },
+  {
+   "n": 76,
+   "start_s": 2007,
+   "end_s": 2032,
+   "phase": "cooldown",
+   "exercise_id": "cross-body-shoulder-stretch",
+   "name": "Cross-Body Shoulder Stretch",
+   "kind": "stretch",
+   "mode": "hold",
+   "side": "side_a",
+   "reps": null,
+   "position": "seated",
+   "end_position": "seated",
+   "targets": [
+    "shoulders",
+    "upper_back"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "position_change",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Sit or stand tall. Bring one straight arm across the chest and hold it above the elbow with the other hand. Pull it gently toward the body, hold, then change arms.",
+   "pace": "timed",
+   "amount": "0:25",
+   "section": "Cool down: stretch shoulders, chest and trunk",
+   "cues": [
+    "Keep the shoulder of the stretched arm down.",
+    "Hold above the elbow, not on the joint.",
+    "Ease a little further on each breath out."
+   ]
+  },
+  {
+   "n": 77,
+   "start_s": 2032,
+   "end_s": 2057,
+   "phase": "cooldown",
+   "exercise_id": "cross-body-shoulder-stretch",
+   "name": "Cross-Body Shoulder Stretch",
+   "kind": "stretch",
+   "mode": "hold",
+   "side": "side_b",
+   "reps": null,
+   "position": "seated",
+   "end_position": "seated",
+   "targets": [
+    "shoulders",
+    "upper_back"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Sit or stand tall. Bring one straight arm across the chest and hold it above the elbow with the other hand. Pull it gently toward the body, hold, then change arms.",
+   "pace": "timed",
+   "amount": "0:25",
+   "section": "Cool down: stretch shoulders, chest and trunk",
+   "cues": [
+    "Keep the shoulder of the stretched arm down.",
+    "Hold above the elbow, not on the joint.",
+    "Ease a little further on each breath out."
+   ]
+  },
+  {
+   "n": 78,
+   "start_s": 2062,
+   "end_s": 2087,
+   "phase": "cooldown",
+   "exercise_id": "supine-spinal-twist",
+   "name": "Supine Spinal Twist",
+   "kind": "stretch",
+   "mode": "hold",
+   "side": "side_a",
+   "reps": null,
+   "position": "supine",
+   "end_position": "supine",
+   "targets": [
+    "spine",
+    "lower_back",
+    "obliques",
+    "glutes",
+    "chest"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "position_change",
+    "evidence": 39,
+    "videos": 31
+   },
+   "description": "Lie on your back with the knees bent, the feet on the mat and the arms open wide. Let both knees drop to one side and turn the head the other way, then hold. Change sides, or sway the knees slowly from side to side.",
+   "pace": "timed",
+   "amount": "0:25",
+   "section": "Cool down: stretch shoulders, chest and trunk",
+   "cues": [
+    "Keep both shoulders on the mat.",
+    "Keep the knees and feet together.",
+    "Breathe out to let the knees sink lower."
+   ]
+  },
+  {
+   "n": 79,
+   "start_s": 2087,
+   "end_s": 2112,
+   "phase": "cooldown",
+   "exercise_id": "supine-spinal-twist",
+   "name": "Supine Spinal Twist",
+   "kind": "stretch",
+   "mode": "hold",
+   "side": "side_b",
+   "reps": null,
+   "position": "supine",
+   "end_position": "supine",
+   "targets": [
+    "spine",
+    "lower_back",
+    "obliques",
+    "glutes",
+    "chest"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Lie on your back with the knees bent, the feet on the mat and the arms open wide. Let both knees drop to one side and turn the head the other way, then hold. Change sides, or sway the knees slowly from side to side.",
+   "pace": "timed",
+   "amount": "0:25",
+   "section": "Cool down: stretch shoulders, chest and trunk",
+   "cues": [
+    "Keep both shoulders on the mat.",
+    "Keep the knees and feet together.",
+    "Breathe out to let the knees sink lower."
+   ]
+  },
+  {
+   "n": 80,
+   "start_s": 2117,
+   "end_s": 2162,
+   "phase": "cooldown",
+   "exercise_id": "corpse-pose",
+   "name": "Corpse Pose",
+   "kind": "rest",
+   "mode": "hold",
+   "side": "both",
+   "reps": null,
+   "position": "supine",
+   "end_position": "supine",
+   "targets": [
+    "spine"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Lie flat on the back with the arms by the sides and the palms up, or with the knees bent. Close the eyes and breathe softly. Let every part of the body go heavy and relax.",
+   "pace": "timed",
+   "amount": "0:45",
+   "section": "Cool down: stretch shoulders, chest and trunk",
+   "cues": [
+    "Let the feet fall open and the palms face up.",
+    "Relax the face, the jaw and the shoulders.",
+    "Let each breath out be slow and long."
+   ]
+  }
+ ]
+}

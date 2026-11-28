@@ -1,0 +1,2580 @@
+{
+ "single-knee-to-chest": {
+  "kind": "stretch",
+  "patterns": [
+   "stretch"
+  ],
+  "targets": {
+   "primary": [
+    "lower_back",
+    "glutes"
+   ],
+   "secondary": [
+    "hips"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "hold_sequence",
+   "cool_down"
+  ],
+  "position": "supine",
+  "end_position": "supine",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "hold"
+  ],
+  "default_mode": "hold",
+  "typical": {
+   "hold_s": [
+    20,
+    60
+   ]
+  },
+  "rep_s": null,
+  "setup_s": 0,
+  "load": "none",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "alternating-knee-to-chest-hugs",
+   "knees-to-chest-pose"
+  ],
+  "related": [],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Lie on your back with both legs long on the mat. Bring one knee up, hold the shin just below the knee with both hands and draw it in toward the chest. Stay there, then lower the leg and change sides.",
+  "cues": [
+   "Keep the straight leg relaxed on the mat.",
+   "Keep the head and shoulders down.",
+   "Breathe out to let the knee come a little closer."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "sphinx-pose": {
+  "kind": "stretch",
+  "patterns": [
+   "stretch"
+  ],
+  "targets": {
+   "primary": [
+    "lower_back",
+    "spine"
+   ],
+   "secondary": [
+    "chest",
+    "shoulders"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "hold_sequence",
+   "cool_down"
+  ],
+  "position": "prone",
+  "end_position": "prone",
+  "side_mode": "both",
+  "dose_modes": [
+   "hold"
+  ],
+  "default_mode": "hold",
+  "typical": {
+   "hold_s": [
+    20,
+    60
+   ]
+  },
+  "rep_s": null,
+  "setup_s": 0,
+  "load": "none",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "cobra-pose"
+  ],
+  "related": [
+   "cobra-pose",
+   "upward-facing-dog"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Lie on your belly with the legs long. Come up onto the forearms with the elbows under the shoulders and the forearms parallel. Press into the forearms, lift the chest and keep the neck long while you hold.",
+  "cues": [
+   "Press the forearms into the mat to lift the chest.",
+   "Draw the shoulders away from the ears.",
+   "Keep the lower back soft and do not force the arch."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "spinal-twist-holds": {
+  "kind": "stretch",
+  "patterns": [
+   "stretch"
+  ],
+  "targets": {
+   "primary": [
+    "spine",
+    "lower_back"
+   ],
+   "secondary": [
+    "glutes",
+    "obliques",
+    "chest"
+   ]
+  },
+  "fits": [
+   "flow",
+   "hold_sequence",
+   "cool_down"
+  ],
+  "position": "supine",
+  "end_position": "supine",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "hold"
+  ],
+  "default_mode": "hold",
+  "typical": {
+   "hold_s": [
+    30,
+    60
+   ]
+  },
+  "rep_s": null,
+  "setup_s": 0,
+  "load": "none",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "supine-spinal-twist"
+  ],
+  "related": [],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Lie on your back with the arms out wide. Bend one knee and let it fall across the straight leg toward the floor on the other side, so the hips turn while both shoulders stay down. Hold and breathe, then change sides.",
+  "cues": [
+   "Keep both shoulder blades on the mat.",
+   "Let the knee sink by its own weight.",
+   "Keep the bottom leg long and relaxed."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "standing-backbend": {
+  "kind": "stretch",
+  "patterns": [
+   "stretch"
+  ],
+  "targets": {
+   "primary": [
+    "spine",
+    "chest"
+   ],
+   "secondary": [
+    "hip_flexors",
+    "shoulders"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "hold_sequence",
+   "cool_down"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "hold"
+  ],
+  "default_mode": "hold",
+  "typical": {
+   "hold_s": [
+    10,
+    30
+   ]
+  },
+  "rep_s": null,
+  "setup_s": 0,
+  "load": "none",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "sphinx-pose"
+  ],
+  "related": [],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Stand tall with the feet hip-width apart and the arms reaching up, or the hands clasped behind the back. Push the hips a little forward, lift the chest and bend back gently while you look up. Hold briefly, then come back to standing.",
+  "cues": [
+   "Lift the chest up before you bend back.",
+   "Squeeze the glutes to protect the lower back.",
+   "Keep the bend small and comfortable."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "standing-forward-fold": {
+  "kind": "stretch",
+  "patterns": [
+   "stretch"
+  ],
+  "targets": {
+   "primary": [
+    "hamstrings",
+    "lower_back"
+   ],
+   "secondary": [
+    "calves",
+    "spine"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "hold_sequence",
+   "cool_down"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "hold",
+   "reps"
+  ],
+  "default_mode": "hold",
+  "typical": {
+   "hold_s": [
+    20,
+    60
+   ],
+   "reps": [
+    5,
+    10
+   ]
+  },
+  "rep_s": 6,
+  "setup_s": 0,
+  "load": "none",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "seated-forward-fold"
+  ],
+  "related": [
+   "wide-legged-forward-fold",
+   "seated-forward-fold"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Stand with the feet together or hip-width apart. Bend forward from the hips and let the upper body hang toward the floor, with the knees soft if the hamstrings are tight. Hold, or slide the hands down and up the legs in slow reps, then roll up to stand.",
+  "cues": [
+   "Fold from the hips, not from the lower back.",
+   "Let the head and neck hang loose.",
+   "Bend the knees as much as you need."
+  ],
+  "confidence": "high",
+  "notes": "Merged from: Toe Touch Progression."
+ },
+ "standing-side-bend": {
+  "kind": "stretch",
+  "patterns": [
+   "stretch"
+  ],
+  "targets": {
+   "primary": [
+    "obliques",
+    "spine"
+   ],
+   "secondary": [
+    "lats",
+    "shoulders"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "hold_sequence",
+   "cool_down"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "either",
+  "dose_modes": [
+   "hold",
+   "reps"
+  ],
+  "default_mode": "hold",
+  "typical": {
+   "hold_s": [
+    15,
+    30
+   ],
+   "reps": [
+    5,
+    10
+   ]
+  },
+  "rep_s": 4,
+  "setup_s": 0,
+  "load": "none",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "kneeling-side-stretch",
+   "seated-side-bend"
+  ],
+  "related": [],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Stand with the feet hip-width apart and the fingers laced above the head. Lean the upper body straight over to one side and hold, or come back through the middle and lean to the other side in slow reps. Return to standing tall.",
+  "cues": [
+   "Bend only to the side, without turning or leaning forward.",
+   "Keep the hips over the feet.",
+   "Reach long through the arms as you bend."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "supine-full-body-stretch": {
+  "kind": "stretch",
+  "patterns": [
+   "stretch"
+  ],
+  "targets": {
+   "primary": [
+    "spine",
+    "lats"
+   ],
+   "secondary": [
+    "shoulders",
+    "core",
+    "hip_flexors"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "hold_sequence",
+   "cool_down"
+  ],
+  "position": "supine",
+  "end_position": "supine",
+  "side_mode": "both",
+  "dose_modes": [
+   "hold"
+  ],
+  "default_mode": "hold",
+  "typical": {
+   "hold_s": [
+    10,
+    30
+   ]
+  },
+  "rep_s": null,
+  "setup_s": 0,
+  "load": "none",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [],
+  "related": [],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Lie on your back with the legs long. Reach the arms overhead on the mat and stretch long, pushing the fingers and the heels away from each other. Hold and breathe, then relax.",
+  "cues": [
+   "Reach the hands and the feet in opposite directions.",
+   "Breathe slowly into the belly.",
+   "Keep the lower back gently on the mat."
+  ],
+  "confidence": "high",
+  "notes": "Sources gave full_body as a target; replaced by spine, lats, shoulders, core and hip_flexors."
+ },
+ "supine-hamstring-stretch": {
+  "kind": "stretch",
+  "patterns": [
+   "stretch"
+  ],
+  "targets": {
+   "primary": [
+    "hamstrings"
+   ],
+   "secondary": [
+    "calves"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "hold_sequence",
+   "cool_down"
+  ],
+  "position": "supine",
+  "end_position": "supine",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "hold"
+  ],
+  "default_mode": "hold",
+  "typical": {
+   "hold_s": [
+    20,
+    45
+   ]
+  },
+  "rep_s": null,
+  "setup_s": 0,
+  "load": "none",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "supine-legs-up-stretch",
+   "seated-forward-fold"
+  ],
+  "related": [],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Lie on your back and raise one straight leg toward the ceiling. Hold the back of the thigh or the calf and draw the leg gently toward you, with the other leg on the mat or just above it. Hold, then change legs.",
+  "cues": [
+   "Flex the foot of the raised leg.",
+   "Keep the hips flat on the mat.",
+   "Bend the raised knee slightly if the stretch is too strong."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "supine-legs-up-stretch": {
+  "kind": "stretch",
+  "patterns": [
+   "stretch"
+  ],
+  "targets": {
+   "primary": [
+    "hamstrings"
+   ],
+   "secondary": [
+    "calves",
+    "lower_back"
+   ]
+  },
+  "fits": [
+   "flow",
+   "hold_sequence",
+   "cool_down"
+  ],
+  "position": "supine",
+  "end_position": "supine",
+  "side_mode": "both",
+  "dose_modes": [
+   "hold"
+  ],
+  "default_mode": "hold",
+  "typical": {
+   "hold_s": [
+    20,
+    45
+   ]
+  },
+  "rep_s": null,
+  "setup_s": 0,
+  "load": "none",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "supine-hamstring-stretch"
+  ],
+  "related": [],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Lie on your back and lift both straight legs up toward the ceiling. Hold the backs of the legs, or rub them gently with the hands, while the hips stay on the mat. Lower the legs slowly to finish.",
+  "cues": [
+   "Keep the lower back and hips on the mat.",
+   "Flex the feet to feel more stretch.",
+   "Bend the knees a little if the legs shake."
+  ],
+  "confidence": "medium",
+  "notes": "Only one short source segment; dose and targets worked out from the name and description."
+ },
+ "supine-spinal-twist": {
+  "kind": "stretch",
+  "patterns": [
+   "stretch"
+  ],
+  "targets": {
+   "primary": [
+    "spine",
+    "lower_back",
+    "obliques"
+   ],
+   "secondary": [
+    "glutes",
+    "chest"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "hold_sequence",
+   "cool_down"
+  ],
+  "position": "supine",
+  "end_position": "supine",
+  "side_mode": "either",
+  "dose_modes": [
+   "hold",
+   "reps"
+  ],
+  "default_mode": "hold",
+  "typical": {
+   "hold_s": [
+    20,
+    60
+   ],
+   "reps": [
+    6,
+    10
+   ]
+  },
+  "rep_s": 4,
+  "setup_s": 0,
+  "load": "none",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "spinal-twist-holds"
+  ],
+  "related": [],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Lie on your back with the knees bent, the feet on the mat and the arms open wide. Let both knees drop to one side and turn the head the other way, then hold. Change sides, or sway the knees slowly from side to side.",
+  "cues": [
+   "Keep both shoulders on the mat.",
+   "Keep the knees and feet together.",
+   "Breathe out to let the knees sink lower."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "wide-legged-forward-fold": {
+  "kind": "stretch",
+  "patterns": [
+   "stretch"
+  ],
+  "targets": {
+   "primary": [
+    "hamstrings",
+    "inner_thighs"
+   ],
+   "secondary": [
+    "spine",
+    "lower_back"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "hold_sequence",
+   "cool_down"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "hold",
+   "reps"
+  ],
+  "default_mode": "hold",
+  "typical": {
+   "hold_s": [
+    20,
+    60
+   ],
+   "reps": [
+    3,
+    6
+   ]
+  },
+  "rep_s": 6,
+  "setup_s": 0,
+  "load": "none",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "standing-forward-fold"
+  ],
+  "related": [],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Stand with the feet wide apart and the toes pointing forward. Fold forward from the hips and put the hands on the mat. Hold, or lengthen the back as you breathe in and lower the head toward the floor as you breathe out.",
+  "cues": [
+   "Keep the feet parallel and the weight even.",
+   "Fold from the hips with a long spine.",
+   "Let the head hang toward the floor."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "wrist-stretch": {
+  "kind": "stretch",
+  "patterns": [
+   "stretch"
+  ],
+  "targets": {
+   "primary": [
+    "wrists",
+    "forearms"
+   ],
+   "secondary": []
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "hold_sequence",
+   "cool_down"
+  ],
+  "position": "all_fours",
+  "end_position": "all_fours",
+  "side_mode": "both",
+  "dose_modes": [
+   "hold"
+  ],
+  "default_mode": "hold",
+  "typical": {
+   "hold_s": [
+    15,
+    30
+   ]
+  },
+  "rep_s": null,
+  "setup_s": 0,
+  "load": "none",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [],
+  "related": [],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Start on hands and knees. Turn the hands so the fingers point toward the knees, with the palms or the backs of the hands on the mat. Shift some weight back toward the knees and rock gently, then hold.",
+  "cues": [
+   "Move the weight slowly onto the hands.",
+   "Keep the shoulders over the wrists or slightly behind.",
+   "Bend the elbows a little for more forearm stretch."
+  ],
+  "confidence": "high",
+  "notes": "Source target arms replaced by wrists and forearms."
+ },
+ "bow-pose": {
+  "kind": "yoga_pose",
+  "patterns": [
+   "pose_flow",
+   "core_extend"
+  ],
+  "targets": {
+   "primary": [
+    "spine",
+    "quads",
+    "chest"
+   ],
+   "secondary": [
+    "shoulders",
+    "hip_flexors",
+    "glutes",
+    "lower_back"
+   ]
+  },
+  "fits": [
+   "flow",
+   "hold_sequence"
+  ],
+  "position": "prone",
+  "end_position": "prone",
+  "side_mode": "both",
+  "dose_modes": [
+   "hold"
+  ],
+  "default_mode": "hold",
+  "typical": {
+   "hold_s": [
+    15,
+    30
+   ]
+  },
+  "rep_s": null,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "cobra-pose",
+   "superman"
+  ],
+  "related": [],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 2,
+  "description": "Lie on your belly, bend the knees and reach back to hold the ankles. Kick the feet back into the hands to lift the chest and the thighs off the mat. Hold, then release the feet and lower down.",
+  "cues": [
+   "Kick the feet into the hands to lift.",
+   "Keep the knees about hip-width apart.",
+   "Hold one foot at a time if both is too much."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "chair-pose": {
+  "kind": "yoga_pose",
+  "patterns": [
+   "squat",
+   "pose_flow"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "core",
+    "shoulders",
+    "calves"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "hold_sequence"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "hold",
+   "reps",
+   "work_time"
+  ],
+  "default_mode": "hold",
+  "typical": {
+   "hold_s": [
+    20,
+    45
+   ],
+   "reps": [
+    10,
+    15
+   ],
+   "work_s": [
+    20,
+    40
+   ]
+  },
+  "rep_s": 2,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": true,
+  "equipment": [],
+  "substitutes": [
+   "squat",
+   "horse-squats-hold"
+  ],
+  "related": [
+   "revolved-chair",
+   "chair-pose-heel-raise",
+   "squat"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Stand with the feet together. Bend the knees and sit the hips back as if onto a chair, and reach the arms up beside the ears. Hold, or straighten and bend the knees in reps or small pulses.",
+  "cues": [
+   "Sit the hips back and keep the weight in the heels.",
+   "Keep the knees and feet together.",
+   "Lift the chest and reach up with the arms."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "dolphin-pose": {
+  "kind": "yoga_pose",
+  "patterns": [
+   "pose_flow",
+   "stretch"
+  ],
+  "targets": {
+   "primary": [
+    "shoulders",
+    "hamstrings"
+   ],
+   "secondary": [
+    "upper_back",
+    "core",
+    "calves"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "hold_sequence"
+  ],
+  "position": "downward_dog",
+  "end_position": "downward_dog",
+  "side_mode": "both",
+  "dose_modes": [
+   "hold"
+  ],
+  "default_mode": "hold",
+  "typical": {
+   "hold_s": [
+    20,
+    45
+   ]
+  },
+  "rep_s": null,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "downward-facing-dog",
+   "puppy-pose"
+  ],
+  "related": [
+   "dolphin-plank",
+   "dolphin-to-downward-dog",
+   "downward-facing-dog"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 2,
+  "description": "Start on the forearms and knees with the elbows under the shoulders. Tuck the toes and lift the hips high, so the body makes an upside-down V on the forearms. Hold, pressing the chest gently toward the legs.",
+  "cues": [
+   "Press the forearms firmly into the mat.",
+   "Keep the elbows under the shoulders.",
+   "Bend the knees if the back rounds."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "downward-facing-dog": {
+  "kind": "yoga_pose",
+  "patterns": [
+   "pose_flow",
+   "stretch"
+  ],
+  "targets": {
+   "primary": [
+    "hamstrings",
+    "calves",
+    "shoulders"
+   ],
+   "secondary": [
+    "spine",
+    "upper_back",
+    "wrists"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "hold_sequence",
+   "cool_down"
+  ],
+  "position": "downward_dog",
+  "end_position": "downward_dog",
+  "side_mode": "both",
+  "dose_modes": [
+   "hold",
+   "reps",
+   "work_time"
+  ],
+  "default_mode": "hold",
+  "typical": {
+   "hold_s": [
+    20,
+    60
+   ],
+   "reps": [
+    4,
+    10
+   ],
+   "work_s": [
+    20,
+    40
+   ]
+  },
+  "rep_s": 2,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "puppy-pose"
+  ],
+  "related": [],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Start on hands and knees, tuck the toes and lift the hips up and back so the body makes an upside-down V. Press the chest toward the thighs and the heels toward the mat. Hold, or pedal the feet or lift the heels in small reps.",
+  "cues": [
+   "Spread the fingers and push the floor away.",
+   "Draw the shoulders away from the ears.",
+   "Bend the knees to keep the back long."
+  ],
+  "confidence": "high",
+  "notes": "The alias Downward Dog Pedal also names downward-dog-pedal; the pedaling version may belong there."
+ },
+ "extended-side-angle": {
+  "kind": "yoga_pose",
+  "patterns": [
+   "pose_flow",
+   "stretch"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "obliques",
+    "hips"
+   ],
+   "secondary": [
+    "glutes",
+    "inner_thighs",
+    "shoulders"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "hold_sequence"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "hold"
+  ],
+  "default_mode": "hold",
+  "typical": {
+   "hold_s": [
+    15,
+    30
+   ]
+  },
+  "rep_s": null,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "peaceful-warrior",
+   "warrior-ii"
+  ],
+  "related": [
+   "extended-side-angle-to-peaceful-warrior",
+   "warrior-ii"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Start in Warrior II with the front knee bent over the ankle. Rest the front forearm on the front thigh, or the hand on the mat, and reach the top arm forward over the ear. Hold the long line from the back foot to the fingers, then change sides.",
+  "cues": [
+   "Keep the front knee over the ankle.",
+   "Press the outer edge of the back foot down.",
+   "Turn the chest up toward the ceiling."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "forward-fold-to-chair": {
+  "kind": "yoga_pose",
+  "patterns": [
+   "pose_flow",
+   "squat"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "hamstrings"
+   ],
+   "secondary": [
+    "glutes",
+    "spine"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow"
+  ],
+  "position": "downward_dog",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "work_time"
+  ],
+  "default_mode": "work_time",
+  "typical": {
+   "work_s": [
+    10,
+    20
+   ]
+  },
+  "rep_s": null,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "hop-forward-to-mountain-pose"
+  ],
+  "related": [
+   "chair-pose"
+  ],
+  "intensity": 1,
+  "impact": "low",
+  "skill": 1,
+  "description": "From Downward-Facing Dog, step or hop the feet to the hands. Lift halfway with a flat back and fold again. Then bend the knees, sit the hips back and reach both arms up into Chair Pose.",
+  "cues": [
+   "Land softly if you hop.",
+   "Lengthen the spine on the halfway lift.",
+   "Sit low in the chair with the weight in the heels."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "forward-fold-to-plank": {
+  "kind": "yoga_pose",
+  "patterns": [
+   "pose_flow"
+  ],
+  "targets": {
+   "primary": [
+    "hamstrings",
+    "core"
+   ],
+   "secondary": [
+    "shoulders",
+    "spine"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow"
+  ],
+  "position": "plank",
+  "end_position": "plank",
+  "side_mode": "both",
+  "dose_modes": [
+   "work_time"
+  ],
+  "default_mode": "work_time",
+  "typical": {
+   "work_s": [
+    15,
+    30
+   ]
+  },
+  "rep_s": null,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "inchworm"
+  ],
+  "related": [],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Start in plank. Step the feet up to the hands into a forward fold, then roll up to stand and reach both arms overhead. Fold back down, put the hands on the mat and step back to plank.",
+  "cues": [
+   "Bend the knees as much as you need in the fold.",
+   "Step back one foot at a time to a firm plank.",
+   "Keep the shoulders over the wrists in plank."
+  ],
+  "confidence": "medium",
+  "notes": "Only two short source segments; read as a plank-to-stand transition."
+ },
+ "half-sun-salutation": {
+  "kind": "yoga_pose",
+  "patterns": [
+   "pose_flow"
+  ],
+  "targets": {
+   "primary": [
+    "hamstrings",
+    "spine"
+   ],
+   "secondary": [
+    "shoulders",
+    "lower_back"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "cool_down"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "work_time",
+   "reps"
+  ],
+  "default_mode": "work_time",
+  "typical": {
+   "work_s": [
+    15,
+    40
+   ],
+   "reps": [
+    3,
+    6
+   ]
+  },
+  "rep_s": 8,
+  "setup_s": 0,
+  "load": "none",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "halfway-lift-to-forward-fold",
+   "upward-salute-to-forward-fold-flow"
+  ],
+  "related": [
+   "halfway-lift-to-forward-fold",
+   "upward-salute-to-forward-fold-flow",
+   "sun-salutation"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Stand tall and sweep both arms up overhead. Fold forward from the hips, then lift halfway with a long, flat back and the hands on the shins. Fold again, then roll up to stand with the arms overhead.",
+  "cues": [
+   "Move with the breath: in to lift, out to fold.",
+   "Keep the back flat on the halfway lift.",
+   "Bend the knees to protect the lower back."
+  ],
+  "confidence": "high",
+  "notes": "Close to upward-salute-to-forward-fold-flow; a later pass may merge them."
+ },
+ "high-lunge": {
+  "kind": "yoga_pose",
+  "patterns": [
+   "lunge",
+   "pose_flow"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "glutes",
+    "hip_flexors"
+   ],
+   "secondary": [
+    "hamstrings",
+    "core",
+    "shoulders"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "hold_sequence"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "hold",
+   "reps",
+   "work_time"
+  ],
+  "default_mode": "hold",
+  "typical": {
+   "hold_s": [
+    20,
+    45
+   ],
+   "reps": [
+    8,
+    12
+   ],
+   "work_s": [
+    20,
+    40
+   ]
+  },
+  "rep_s": 2,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": true,
+  "equipment": [],
+  "substitutes": [
+   "lunge",
+   "low-lunge"
+  ],
+  "related": [
+   "crescent-lunge-knee-drive",
+   "twisted-high-lunge",
+   "warrior-i"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Step one foot forward into a long stance, with the front knee bent over the ankle and the back heel lifted. Reach both arms up and lift the chest. Hold, or bend and straighten both knees to lower the back knee toward the mat, then change sides.",
+  "cues": [
+   "Keep the front knee over the ankle.",
+   "Keep the hips square to the front.",
+   "Let the back knee hover without touching the floor."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "hop-forward-to-mountain-pose": {
+  "kind": "yoga_pose",
+  "patterns": [
+   "pose_flow"
+  ],
+  "targets": {
+   "primary": [
+    "hamstrings",
+    "spine"
+   ],
+   "secondary": [
+    "shoulders",
+    "calves"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow"
+  ],
+  "position": "downward_dog",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "work_time"
+  ],
+  "default_mode": "work_time",
+  "typical": {
+   "work_s": [
+    10,
+    20
+   ]
+  },
+  "rep_s": null,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "forward-fold-to-standing-flow"
+  ],
+  "related": [
+   "forward-fold-to-standing-flow",
+   "mountain-pose"
+  ],
+  "intensity": 1,
+  "impact": "low",
+  "skill": 1,
+  "description": "From Downward-Facing Dog, bend the knees and hop or step the feet to the hands. Lift halfway with a flat back, fold, then roll up to stand with the arms overhead. Bring the hands down to finish in Mountain Pose.",
+  "cues": [
+   "Bend the knees before you hop.",
+   "Land softly and quietly.",
+   "Roll up slowly through the spine."
+  ],
+  "confidence": "high",
+  "notes": "Close to forward-fold-to-standing-flow; a later pass may merge them."
+ },
+ "kneeling-dancer-pose": {
+  "kind": "yoga_pose",
+  "patterns": [
+   "pose_flow",
+   "stretch"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "hip_flexors",
+    "shoulders"
+   ],
+   "secondary": [
+    "glutes",
+    "core"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "hold_sequence",
+   "cool_down"
+  ],
+  "position": "all_fours",
+  "end_position": "all_fours",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "hold"
+  ],
+  "default_mode": "hold",
+  "typical": {
+   "hold_s": [
+    15,
+    40
+   ]
+  },
+  "rep_s": null,
+  "setup_s": 0,
+  "load": "none",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "prone-quad-stretch",
+   "side-kneeling-quad-stretch"
+  ],
+  "related": [],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Start on hands and knees. Bend one knee and reach the opposite hand back to hold that ankle. Kick the foot into the hand to lift the knee and foot up, hold, then change sides.",
+  "cues": [
+   "Keep the shoulders square to the floor.",
+   "Kick the foot into the hand to lift.",
+   "Press the standing hand firmly into the mat."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "peaceful-warrior": {
+  "kind": "yoga_pose",
+  "patterns": [
+   "pose_flow",
+   "stretch"
+  ],
+  "targets": {
+   "primary": [
+    "obliques",
+    "quads",
+    "hips"
+   ],
+   "secondary": [
+    "lats",
+    "shoulders",
+    "inner_thighs"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "hold_sequence"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "hold"
+  ],
+  "default_mode": "hold",
+  "typical": {
+   "hold_s": [
+    15,
+    30
+   ]
+  },
+  "rep_s": null,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "extended-side-angle",
+   "warrior-ii"
+  ],
+  "related": [
+   "extended-side-angle-to-peaceful-warrior",
+   "warrior-ii"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Start in Warrior II. Slide the back hand down the back leg and sweep the front arm up and back over the head. Keep the front knee bent while you hold, then change sides.",
+  "cues": [
+   "Keep the front knee bent over the ankle.",
+   "Rest the back hand lightly on the leg.",
+   "Reach long through the side of the body."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "plow-pose": {
+  "kind": "yoga_pose",
+  "patterns": [
+   "pose_flow",
+   "stretch"
+  ],
+  "targets": {
+   "primary": [
+    "spine",
+    "hamstrings",
+    "neck"
+   ],
+   "secondary": [
+    "upper_back",
+    "lower_back",
+    "shoulders"
+   ]
+  },
+  "fits": [
+   "flow",
+   "hold_sequence",
+   "cool_down"
+  ],
+  "position": "supine",
+  "end_position": "supine",
+  "side_mode": "both",
+  "dose_modes": [
+   "hold",
+   "reps"
+  ],
+  "default_mode": "hold",
+  "typical": {
+   "hold_s": [
+    20,
+    60
+   ],
+   "reps": [
+    3,
+    6
+   ]
+  },
+  "rep_s": 5,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "supine-legs-up-stretch",
+   "spinal-roll-back"
+  ],
+  "related": [],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 2,
+  "description": "Lie on your back with the arms on the mat beside you. Lift the hips and bring the legs up and over the head until the toes reach toward the floor behind you. Hold, then roll down slowly one vertebra at a time.",
+  "cues": [
+   "Keep the weight on the shoulders, not the neck.",
+   "Do not turn the head while in the pose.",
+   "Roll down slowly with control."
+  ],
+  "confidence": "high",
+  "notes": "The source prep version uses a block under the sacrum; not listed as equipment."
+ },
+ "revolved-chair": {
+  "kind": "yoga_pose",
+  "patterns": [
+   "pose_flow",
+   "squat"
+  ],
+  "targets": {
+   "primary": [
+    "obliques",
+    "quads",
+    "spine"
+   ],
+   "secondary": [
+    "glutes",
+    "upper_back"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "hold_sequence"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "hold"
+  ],
+  "default_mode": "hold",
+  "typical": {
+   "hold_s": [
+    15,
+    30
+   ]
+  },
+  "rep_s": null,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "chair-pose"
+  ],
+  "related": [],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Sit low in Chair Pose with the feet and knees together. Press the palms together at the chest and twist to hook one elbow outside the opposite knee. Hold, come back to center and twist to the other side.",
+  "cues": [
+   "Keep the knees level and together.",
+   "Press the palms together to deepen the twist.",
+   "Look down for balance or up for more challenge."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "revolved-triangle": {
+  "kind": "yoga_pose",
+  "patterns": [
+   "pose_flow",
+   "stretch"
+  ],
+  "targets": {
+   "primary": [
+    "hamstrings",
+    "obliques",
+    "spine"
+   ],
+   "secondary": [
+    "glutes",
+    "shoulders"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "hold_sequence",
+   "cool_down"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "hold"
+  ],
+  "default_mode": "hold",
+  "typical": {
+   "hold_s": [
+    20,
+    40
+   ]
+  },
+  "rep_s": null,
+  "setup_s": 0,
+  "load": "none",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "pyramid-pose"
+  ],
+  "related": [],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 2,
+  "description": "Stand in a short stance with both legs straight and the hips facing forward. Fold over the front leg and put the opposite hand on the mat by the outside of the front foot. Reach the other arm up, turn the chest open and hold, then change sides.",
+  "cues": [
+   "Turn from the belly, not just the shoulders.",
+   "Keep both legs straight but not locked.",
+   "Put the hand on a higher point if the floor is too far."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "sun-salutation": {
+  "kind": "yoga_pose",
+  "patterns": [
+   "pose_flow"
+  ],
+  "targets": {
+   "primary": [
+    "hamstrings",
+    "spine",
+    "shoulders"
+   ],
+   "secondary": [
+    "chest",
+    "triceps",
+    "core",
+    "quads"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow"
+  ],
+  "position": "standing",
+  "end_position": "downward_dog",
+  "side_mode": "both",
+  "dose_modes": [
+   "work_time",
+   "reps"
+  ],
+  "default_mode": "work_time",
+  "typical": {
+   "work_s": [
+    30,
+    60
+   ],
+   "reps": [
+    2,
+    5
+   ]
+  },
+  "rep_s": 25,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "half-sun-salutation",
+   "vinyasa"
+  ],
+  "related": [
+   "sun-salutation-b",
+   "sun-salutation-to-high-lunge",
+   "half-sun-salutation",
+   "vinyasa"
+  ],
+  "intensity": 2,
+  "impact": "low",
+  "skill": 2,
+  "description": "Stand and reach the arms up, then fold forward, lift halfway and step or hop back to plank. Lower through Chaturanga, press up into Upward-Facing Dog and push the hips back to Downward-Facing Dog.",
+  "cues": [
+   "Fold from the hips, not the waist.",
+   "Keep the shoulders over the wrists in plank.",
+   "Drop the knees to lower if needed.",
+   "Move with the breath."
+  ],
+  "confidence": "high",
+  "notes": "Alias Chair to Downward Dog Vinyasa is the variation that starts from Chair Pose."
+ },
+ "sun-salutation-b": {
+  "kind": "yoga_pose",
+  "patterns": [
+   "pose_flow",
+   "lunge"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "hamstrings",
+    "shoulders"
+   ],
+   "secondary": [
+    "spine",
+    "chest",
+    "triceps",
+    "core"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "work_time",
+   "reps"
+  ],
+  "default_mode": "work_time",
+  "typical": {
+   "work_s": [
+    60,
+    120
+   ],
+   "reps": [
+    1,
+    3
+   ]
+  },
+  "rep_s": 80,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "sun-salutation",
+   "half-sun-salutation"
+  ],
+  "related": [],
+  "intensity": 2,
+  "impact": "low",
+  "skill": 2,
+  "description": "From Chair Pose, fold, lift halfway and step back through a vinyasa to Downward-Facing Dog. Step one foot forward into Warrior I, flow back to Downward-Facing Dog and repeat on the other side. Step forward and rise into Chair Pose.",
+  "cues": [
+   "Sit low in the chair at the start and the end.",
+   "Keep the front knee over the ankle in Warrior I.",
+   "Drop the knees in the vinyasa if needed."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "sun-salutation-to-high-lunge": {
+  "kind": "yoga_pose",
+  "patterns": [
+   "pose_flow",
+   "lunge"
+  ],
+  "targets": {
+   "primary": [
+    "hamstrings",
+    "quads",
+    "hip_flexors"
+   ],
+   "secondary": [
+    "spine",
+    "glutes",
+    "shoulders"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "alternating",
+  "dose_modes": [
+   "work_time",
+   "reps"
+  ],
+  "default_mode": "work_time",
+  "typical": {
+   "work_s": [
+    15,
+    30
+   ],
+   "reps": [
+    2,
+    4
+   ]
+  },
+  "rep_s": 15,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "half-sun-salutation",
+   "high-lunge"
+  ],
+  "related": [
+   "high-lunge"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Stand and reach the arms up, fold forward and lift halfway. Put the hands on the mat and step one foot back into a high lunge, then reach both arms up. Step forward again and repeat with the other leg.",
+  "cues": [
+   "Bend the knees as you fold.",
+   "Keep the front knee over the ankle.",
+   "Find your balance before you reach up."
+  ],
+  "confidence": "medium",
+  "notes": "One source segment; side mode read as alternating sides each round."
+ },
+ "supported-bridge": {
+  "kind": "yoga_pose",
+  "patterns": [
+   "pose_flow",
+   "stretch"
+  ],
+  "targets": {
+   "primary": [
+    "lower_back",
+    "hip_flexors"
+   ],
+   "secondary": [
+    "glutes",
+    "spine"
+   ]
+  },
+  "fits": [
+   "hold_sequence",
+   "cool_down"
+  ],
+  "position": "supine",
+  "end_position": "supine",
+  "side_mode": "both",
+  "dose_modes": [
+   "hold"
+  ],
+  "default_mode": "hold",
+  "typical": {
+   "hold_s": [
+    30,
+    90
+   ]
+  },
+  "rep_s": null,
+  "setup_s": 10,
+  "load": "none",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "yoga_block",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "glute-bridge"
+  ],
+  "related": [],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Lie on your back with the knees bent and the feet flat on the mat. Lift the hips and slide a block under the flat bone at the base of the spine. Rest the hips on the block and relax, then lift, remove the block and lower down.",
+  "cues": [
+   "Place the block under the sacrum, not the lower back.",
+   "Let the hips rest their weight on the block.",
+   "Lift the hips before you remove the block."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "three-legged-dog": {
+  "kind": "yoga_pose",
+  "patterns": [
+   "pose_flow",
+   "stretch"
+  ],
+  "targets": {
+   "primary": [
+    "hamstrings",
+    "glutes",
+    "shoulders"
+   ],
+   "secondary": [
+    "calves",
+    "core",
+    "hips"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "hold_sequence"
+  ],
+  "position": "downward_dog",
+  "end_position": "downward_dog",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "hold"
+  ],
+  "default_mode": "hold",
+  "typical": {
+   "hold_s": [
+    10,
+    30
+   ]
+  },
+  "rep_s": null,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "downward-facing-dog"
+  ],
+  "related": [
+   "three-legged-dog-knee-circles",
+   "three-legged-dog-knee-drive",
+   "three-legged-dog-to-warrior-ii"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "From Downward-Facing Dog, lift one straight leg up behind you in line with the back and hold it there. You may bend the knee and open the hip toward the ceiling. Lower the foot and repeat on the other side.",
+  "cues": [
+   "Keep the shoulders square to the mat.",
+   "Press both hands firmly into the floor.",
+   "Reach the lifted heel long behind you."
+  ],
+  "confidence": "high",
+  "notes": "The held yoga pose. The repeated leg lift is downward-dog-leg-lifts."
+ },
+ "downward-dog-leg-lifts": {
+  "kind": "mobility",
+  "patterns": [
+   "hinge",
+   "joint_mobility"
+  ],
+  "targets": {
+   "primary": [
+    "hamstrings",
+    "glutes",
+    "shoulders"
+   ],
+   "secondary": [
+    "calves",
+    "core",
+    "hips"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow"
+  ],
+  "position": "downward_dog",
+  "end_position": "downward_dog",
+  "side_mode": "alternating",
+  "dose_modes": [
+   "reps",
+   "work_time"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    6,
+    10
+   ],
+   "work_s": [
+    30,
+    60
+   ]
+  },
+  "rep_s": 4,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "downward-facing-dog"
+  ],
+  "related": [
+   "three-legged-dog-knee-circles",
+   "three-legged-dog-knee-drive",
+   "three-legged-dog-to-warrior-ii"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "From Downward-Facing Dog, raise one straight leg up behind you as high as the hips allow, then set the foot back down. Lift the other leg next and keep alternating.",
+  "cues": [
+   "Keep the hips level as the leg rises.",
+   "Press the hands firmly into the mat.",
+   "Reach the heel of the standing leg toward the floor."
+  ],
+  "confidence": "high",
+  "notes": "The repeated leg lift. The held pose is three-legged-dog."
+ },
+ "three-legged-dog-to-warrior-ii": {
+  "kind": "yoga_pose",
+  "patterns": [
+   "pose_flow",
+   "lunge"
+  ],
+  "targets": {
+   "primary": [
+    "hips",
+    "quads",
+    "shoulders"
+   ],
+   "secondary": [
+    "hamstrings",
+    "glutes",
+    "inner_thighs"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow"
+  ],
+  "position": "downward_dog",
+  "end_position": "standing",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "work_time"
+  ],
+  "default_mode": "work_time",
+  "typical": {
+   "work_s": [
+    10,
+    20
+   ]
+  },
+  "rep_s": null,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "downward-dog-to-forward-lunge"
+  ],
+  "related": [
+   "warrior-ii"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 2,
+  "description": "From Downward-Facing Dog, lift one leg toward the ceiling. Bend the knee, swing it forward and step the foot between the hands. Turn the back heel down, rise up and open the arms into Warrior II.",
+  "cues": [
+   "Draw the knee to the chest before you step.",
+   "Help the foot forward with a hand if needed.",
+   "Rise up slowly with the core firm."
+  ],
+  "confidence": "medium",
+  "notes": "One source segment; read as one transition per side."
+ },
+ "twisted-downward-dog": {
+  "kind": "yoga_pose",
+  "patterns": [
+   "pose_flow",
+   "stretch"
+  ],
+  "targets": {
+   "primary": [
+    "spine",
+    "obliques",
+    "hamstrings"
+   ],
+   "secondary": [
+    "shoulders",
+    "calves"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "hold_sequence"
+  ],
+  "position": "downward_dog",
+  "end_position": "downward_dog",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "hold"
+  ],
+  "default_mode": "hold",
+  "typical": {
+   "hold_s": [
+    15,
+    30
+   ]
+  },
+  "rep_s": null,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "downward-facing-dog"
+  ],
+  "related": [],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 2,
+  "description": "Start in Downward-Facing Dog with the feet a little wider. Reach one hand back to hold the outside of the opposite ankle or knee. Turn the chest open, look up under the arm and hold, then change sides.",
+  "cues": [
+   "Widen the feet for more balance.",
+   "Hold the leg wherever it feels good.",
+   "Look up to deepen the twist."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "twisted-high-lunge": {
+  "kind": "yoga_pose",
+  "patterns": [
+   "pose_flow",
+   "lunge"
+  ],
+  "targets": {
+   "primary": [
+    "obliques",
+    "quads",
+    "spine"
+   ],
+   "secondary": [
+    "glutes",
+    "hip_flexors"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "hold_sequence"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "hold"
+  ],
+  "default_mode": "hold",
+  "typical": {
+   "hold_s": [
+    15,
+    30
+   ]
+  },
+  "rep_s": null,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "lunge-twist",
+   "high-lunge"
+  ],
+  "related": [
+   "high-lunge-twist"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 2,
+  "description": "Start in a high lunge with the back heel lifted. Press the palms together at the chest and twist toward the front leg. Hook the opposite elbow outside the front knee and hold, then change sides.",
+  "cues": [
+   "Keep the front knee over the ankle.",
+   "Twist from the middle of the back.",
+   "Drop the back knee for an easier version."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "upward-dog-to-downward-dog": {
+  "kind": "yoga_pose",
+  "patterns": [
+   "pose_flow"
+  ],
+  "targets": {
+   "primary": [
+    "spine",
+    "shoulders",
+    "hamstrings"
+   ],
+   "secondary": [
+    "chest",
+    "calves",
+    "core"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow"
+  ],
+  "position": "prone",
+  "end_position": "downward_dog",
+  "side_mode": "both",
+  "dose_modes": [
+   "work_time",
+   "reps"
+  ],
+  "default_mode": "work_time",
+  "typical": {
+   "work_s": [
+    15,
+    30
+   ],
+   "reps": [
+    3,
+    8
+   ]
+  },
+  "rep_s": 5,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "downward-dog-to-upward-dog-wave"
+  ],
+  "related": [],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Lie on your belly with the hands under the shoulders. Straighten the arms to lift the chest into Upward-Facing Dog. Breathe out, tuck the toes and push the hips up and back into Downward-Facing Dog.",
+  "cues": [
+   "Open the chest in the upward dog.",
+   "Push the floor away as the hips lift.",
+   "Press the heels down in the downward dog."
+  ],
+  "confidence": "high",
+  "notes": "Close to downward-dog-to-upward-dog-wave; a later pass may merge them."
+ },
+ "upward-facing-dog": {
+  "kind": "yoga_pose",
+  "patterns": [
+   "pose_flow",
+   "stretch"
+  ],
+  "targets": {
+   "primary": [
+    "spine",
+    "chest"
+   ],
+   "secondary": [
+    "shoulders",
+    "triceps",
+    "hip_flexors"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "hold_sequence",
+   "cool_down"
+  ],
+  "position": "prone",
+  "end_position": "prone",
+  "side_mode": "both",
+  "dose_modes": [
+   "hold"
+  ],
+  "default_mode": "hold",
+  "typical": {
+   "hold_s": [
+    10,
+    30
+   ]
+  },
+  "rep_s": null,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "cobra-pose",
+   "sphinx-pose"
+  ],
+  "related": [
+   "cobra-pose"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Lie on your belly with the hands under the shoulders and the tops of the feet on the mat. Straighten the arms to lift the chest and the thighs off the floor. Hold with the chest open, then lower down.",
+  "cues": [
+   "Push the floor away with straight arms.",
+   "Draw the shoulders down away from the ears.",
+   "Keep the thighs lifted and the legs firm."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "vinyasa": {
+  "kind": "yoga_pose",
+  "patterns": [
+   "pose_flow",
+   "push_horizontal"
+  ],
+  "targets": {
+   "primary": [
+    "triceps",
+    "chest",
+    "spine"
+   ],
+   "secondary": [
+    "shoulders",
+    "core",
+    "hamstrings"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow"
+  ],
+  "position": "plank",
+  "end_position": "downward_dog",
+  "side_mode": "both",
+  "dose_modes": [
+   "work_time",
+   "reps"
+  ],
+  "default_mode": "work_time",
+  "typical": {
+   "work_s": [
+    10,
+    20
+   ],
+   "reps": [
+    2,
+    6
+   ]
+  },
+  "rep_s": 12,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "upward-dog-to-downward-dog"
+  ],
+  "related": [
+   "chaturanga",
+   "upward-dog-to-downward-dog"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Start in plank. Lower slowly through Chaturanga with the elbows close to the ribs. Breathe in and press up into Upward-Facing Dog, then breathe out and lift the hips back to Downward-Facing Dog.",
+  "cues": [
+   "Keep the elbows close to the body as you lower.",
+   "Drop the knees to lower if needed.",
+   "Relax the shoulders away from the ears in upward dog."
+  ],
+  "confidence": "high",
+  "notes": "Source target arms replaced by triceps; full_body replaced by real areas."
+ },
+ "warrior-i": {
+  "kind": "yoga_pose",
+  "patterns": [
+   "lunge",
+   "pose_flow"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "hip_flexors",
+    "glutes"
+   ],
+   "secondary": [
+    "shoulders",
+    "calves",
+    "core"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "hold_sequence"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "hold"
+  ],
+  "default_mode": "hold",
+  "typical": {
+   "hold_s": [
+    15,
+    45
+   ]
+  },
+  "rep_s": null,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "high-lunge"
+  ],
+  "related": [
+   "chair-to-warrior-i",
+   "warrior-i-knee-to-elbow-twist",
+   "warrior-ii"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Step one foot forward into a long stance, with the back heel down and the back foot turned out. Bend the front knee over the ankle, face the hips forward and reach the arms overhead. Hold, then change sides.",
+  "cues": [
+   "Bend the front knee deeply.",
+   "Press the back heel into the floor.",
+   "Turn the hips toward the front."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "warrior-ii": {
+  "kind": "yoga_pose",
+  "patterns": [
+   "lunge",
+   "pose_flow"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "glutes",
+    "inner_thighs"
+   ],
+   "secondary": [
+    "shoulders",
+    "hips",
+    "core"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "hold_sequence"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "hold"
+  ],
+  "default_mode": "hold",
+  "typical": {
+   "hold_s": [
+    20,
+    45
+   ]
+  },
+  "rep_s": null,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "high-lunge"
+  ],
+  "related": [
+   "warrior-ii-to-skandasana",
+   "warrior-ii-oblique-crunch",
+   "peaceful-warrior"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Stand with the feet wide, the front foot pointing forward and the back foot turned in. Bend the front knee over the ankle and stretch the arms out to the sides at shoulder height. Look over the front hand and hold, then change sides.",
+  "cues": [
+   "Keep the front knee over the ankle.",
+   "Keep the trunk upright over the hips.",
+   "Reach out through both arms."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "wheel-pose": {
+  "kind": "yoga_pose",
+  "patterns": [
+   "pose_flow",
+   "stretch"
+  ],
+  "targets": {
+   "primary": [
+    "spine",
+    "shoulders",
+    "chest"
+   ],
+   "secondary": [
+    "hip_flexors",
+    "quads",
+    "triceps",
+    "glutes"
+   ]
+  },
+  "fits": [
+   "flow",
+   "hold_sequence"
+  ],
+  "position": "supine",
+  "end_position": "supine",
+  "side_mode": "both",
+  "dose_modes": [
+   "hold"
+  ],
+  "default_mode": "hold",
+  "typical": {
+   "hold_s": [
+    10,
+    30
+   ]
+  },
+  "rep_s": null,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "glute-bridge",
+   "bow-pose"
+  ],
+  "related": [],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 3,
+  "description": "Lie on your back with the feet flat near the hips and the hands beside the head, fingers toward the shoulders. Press through the hands and feet to lift the hips and the chest into a full backbend. Hold, then tuck the chin and lower down slowly.",
+  "cues": [
+   "Keep the knees pointing forward.",
+   "Press evenly through the hands and the feet.",
+   "Come down at any time if you feel strain."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "wild-thing": {
+  "kind": "yoga_pose",
+  "patterns": [
+   "pose_flow",
+   "stretch"
+  ],
+  "targets": {
+   "primary": [
+    "chest",
+    "shoulders",
+    "hip_flexors"
+   ],
+   "secondary": [
+    "obliques",
+    "glutes",
+    "spine",
+    "triceps"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "hold_sequence"
+  ],
+  "position": "side_plank",
+  "end_position": "side_plank",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "hold",
+   "reps"
+  ],
+  "default_mode": "hold",
+  "typical": {
+   "hold_s": [
+    10,
+    30
+   ],
+   "reps": [
+    3,
+    6
+   ]
+  },
+  "rep_s": 4,
+  "setup_s": 0,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "three-legged-dog"
+  ],
+  "related": [
+   "three-legged-dog"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 2,
+  "description": "From Three-Legged Dog with the hip open, flip onto one hand and set the lifted foot down behind you. Lift the hips and open the chest toward the ceiling, reaching the free arm long. Hold, or lower and lift in slow reps, then change sides.",
+  "cues": [
+   "Press the bottom hand firmly into the mat.",
+   "Lift the hips high.",
+   "Reach the top arm long over the head."
+  ],
+  "confidence": "high",
+  "notes": ""
+ }
+}

@@ -1,0 +1,19 @@
+{
+  "id": "wall-assisted-sl-rdl",
+  "name": "Wall-Assisted Single-Leg RDL",
+  "kind": "mobility",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": ["hamstrings", "glutes", "hips", "lower_back"],
+  "unilateral": true,
+  "description": "Face a wall with both hands on it and balance on one leg, the other foot lifted just behind. Hinge forward at the hips while the free leg stays straight and swings up behind until the body forms a T, then come back up to the start.",
+  "cues": ["Keep the standing knee slightly bent.", "Reach the back heel away to keep that leg straight.", "Use the wall only for balance."],
+  "mode": "reps",
+  "rep_s": 4,
+  "equipment": ["wall"],
+  "videos": ["7df5d4b91b16404d952dc45b84b7a566", "a8dcdf948456412ca2b1e0a500d27c99"],
+  "animation": {"status": "done", "motion": "own", "limits": ""},
+  "same_as": {"library_id": null, "mobility_id": null},
+  "confidence": "medium",
+  "notes": "Both clips are filmed from the side, one per leg, about 4 s per rep. The wall is not drawn; the hands rest where it would be and slide down it as the torso lowers. The coach lifts the back leg a little above hip height at the bottom."
+}

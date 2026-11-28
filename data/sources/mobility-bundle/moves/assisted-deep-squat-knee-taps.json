@@ -1,0 +1,39 @@
+{
+  "id": "assisted-deep-squat-knee-taps",
+  "name": "Assisted Deep Squat Knee Taps",
+  "kind": "mobility",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+    "ankles",
+    "hips",
+    "feet",
+    "knees",
+    "calves"
+  ],
+  "unilateral": false,
+  "description": "From a deep squat, lean forward and place both hands on the mat in front of you. Lower one knee forward and in until it touches the mat, the heel coming up, then lift it back to the squat. Repeat with the other knee.",
+  "cues": [
+    "Let the hands take some of the weight.",
+    "Lower the knee with control; do not drop onto it.",
+    "Keep the other foot flat."
+  ],
+  "mode": "flow",
+  "rep_s": 7,
+  "equipment": [],
+  "videos": [
+    "118bf4d915f340e98b260c5325dca6d4",
+    "25eec529ffc74e9598d63f5508421b40"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "own",
+    "limits": ""
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "Filmed at an angle from the front. One knee touches about every 3.5 s, so about 7 s for both sides. Unlike deep-squat-shifts, the knee goes all the way to the mat and the hands stay down, so it has its own motion. A third clip (f84fb6cc...) was not downloaded."
+}

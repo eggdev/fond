@@ -1,0 +1,3539 @@
+{
+  "downward-facing-dog": {
+    "status": "standard",
+    "system": "yoga",
+    "standard_name": "Downward-Facing Dog",
+    "sanskrit_name": "Adho Mukha Svanasana",
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Downward_Dog_Pose",
+    "difference": ""
+  },
+  "vinyasa": {
+    "status": "standard",
+    "system": "yoga",
+    "standard_name": "Vinyasa",
+    "sanskrit_name": "Vinyasa",
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Viny%C4%81sa",
+    "difference": "The reference defines a vinyasa as any breath-linked transition between poses; our move is the specific Chaturanga, Upward Dog, Downward Dog sequence that is most often meant by the word."
+  },
+  "childs-pose": {
+    "status": "standard",
+    "system": "yoga",
+    "standard_name": "Child's Pose",
+    "sanskrit_name": "Balasana",
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Balasana",
+    "difference": ""
+  },
+  "kneeling-side-plank-leg-lift": {
+    "status": "variation",
+    "system": "pilates",
+    "standard_name": "Side Kick Kneeling",
+    "sanskrit_name": null,
+    "source": "Pilates Anytime",
+    "url": "https://www.pilatesanytime.com/exercise-view/6170/video/Pilates-Side-Kick-Kneeling-by-Ashley-Hoffman",
+    "difference": "The top leg lifts and lowers, pulses or holds at hip height instead of swinging forward and back, and the top hand is not placed behind the head."
+  },
+  "high-lunge": {
+    "status": "standard",
+    "system": "yoga",
+    "standard_name": "High Lunge (Crescent Lunge)",
+    "sanskrit_name": null,
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Anjaneyasana",
+    "difference": ""
+  },
+  "single-leg-glute-bridge": {
+    "status": "standard",
+    "system": "fitness",
+    "standard_name": "Single Leg Glute Bridge",
+    "sanskrit_name": null,
+    "source": "free-exercise-db",
+    "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Single_Leg_Glute_Bridge.json",
+    "difference": ""
+  },
+  "seated-overhead-reach": {
+    "status": "variation",
+    "system": "yoga",
+    "standard_name": "Upward Salute",
+    "sanskrit_name": "Urdhva Hastasana",
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Tadasana",
+    "difference": "Done sitting cross-legged instead of standing, with the hands coming back to the heart on each exhale."
+  },
+  "high-plank": {
+    "status": "standard",
+    "system": "fitness",
+    "standard_name": "High plank",
+    "sanskrit_name": null,
+    "source": "wger",
+    "url": "https://wger.de/api/v2/exerciseinfo/1001/",
+    "difference": ""
+  },
+  "scissors": {
+    "status": "standard",
+    "system": "pilates",
+    "standard_name": "Scissors (Single Straight Leg Stretch)",
+    "sanskrit_name": null,
+    "source": "Pilates Anytime",
+    "url": "https://www.pilatesanytime.com/exercise-view/5597/video/Pilates-Scissors-by-Mychele-Sims",
+    "difference": ""
+  },
+  "three-legged-dog": {
+    "status": "variation",
+    "system": "yoga",
+    "standard_name": "Downward-Facing Dog",
+    "sanskrit_name": "Adho Mukha Svanasana",
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Downward_Dog_Pose",
+    "difference": "One leg is lifted toward the ceiling, straight or with the knee bent and the hip opened."
+  },
+  "boat-pose": {
+    "status": "standard",
+    "system": "yoga",
+    "standard_name": "Boat Pose",
+    "sanskrit_name": "Navasana",
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Navasana",
+    "difference": ""
+  },
+  "forearm-plank": {
+    "status": "standard",
+    "system": "fitness",
+    "standard_name": "Plank",
+    "sanskrit_name": null,
+    "source": "free-exercise-db",
+    "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Plank.json",
+    "difference": ""
+  },
+  "glute-bridge": {
+    "status": "standard",
+    "system": "fitness",
+    "standard_name": "Butt Lift (Bridge)",
+    "sanskrit_name": null,
+    "source": "free-exercise-db",
+    "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Butt_Lift_Bridge.json",
+    "difference": ""
+  },
+  "hundred": {
+    "status": "standard",
+    "system": "pilates",
+    "standard_name": "The Hundred",
+    "sanskrit_name": null,
+    "source": "Pilates Anytime",
+    "url": "https://www.pilatesanytime.com/exercise-view/5798/video/Pilates-Hundred-by-Meredith-Rogers",
+    "difference": ""
+  },
+  "forearm-plank-hip-dip": {
+    "status": "variation",
+    "system": "fitness",
+    "standard_name": "Plank",
+    "sanskrit_name": null,
+    "source": "free-exercise-db",
+    "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Plank.json",
+    "difference": "The hips rotate to dip toward the mat on one side or alternate sides instead of the body staying still."
+  },
+  "knees-to-chest-pose": {
+    "status": "standard",
+    "system": "fitness",
+    "standard_name": "Hug Knees To Chest",
+    "sanskrit_name": null,
+    "source": "free-exercise-db",
+    "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Hug_Knees_To_Chest.json",
+    "difference": ""
+  },
+  "side-lying-inner-thigh-lift": {
+    "status": "standard",
+    "system": "fitness",
+    "standard_name": "Side-Lying Leg Raise (inner thigh)",
+    "sanskrit_name": null,
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Leg_raise",
+    "difference": ""
+  },
+  "standing-forward-fold": {
+    "status": "standard",
+    "system": "yoga",
+    "standard_name": "Standing Forward Bend",
+    "sanskrit_name": "Uttanasana",
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Uttanasana",
+    "difference": ""
+  },
+  "sun-salutation": {
+    "status": "standard",
+    "system": "yoga",
+    "standard_name": "Sun Salutation A",
+    "sanskrit_name": "Surya Namaskar A",
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Sun_Salutation",
+    "difference": "Our sequence adds a halfway lift and ends in Downward-Facing Dog; the reference sequence returns to standing."
+  },
+  "bird-dog": {
+    "status": "standard",
+    "system": "fitness",
+    "standard_name": "Bird Dog",
+    "sanskrit_name": null,
+    "source": "wger",
+    "url": "https://wger.de/api/v2/exerciseinfo/1572/",
+    "difference": ""
+  },
+  "side-plank": {
+    "status": "standard",
+    "system": "yoga",
+    "standard_name": "Side Plank",
+    "sanskrit_name": "Vasisthasana",
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Utthita_Vasisthasana",
+    "difference": ""
+  },
+  "supine-hamstring-stretch": {
+    "status": "standard",
+    "system": "yoga",
+    "standard_name": "Reclining Hand-to-Big-Toe Pose",
+    "sanskrit_name": "Supta Padangusthasana",
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Shavasana",
+    "difference": ""
+  },
+  "bicycle-crunch": {
+    "status": "standard",
+    "system": "fitness",
+    "standard_name": "Air Bike (bicycle crunch)",
+    "sanskrit_name": null,
+    "source": "free-exercise-db",
+    "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Air_Bike.json",
+    "difference": ""
+  },
+  "mountain-climber": {
+    "status": "standard",
+    "system": "fitness",
+    "standard_name": "Mountain Climbers",
+    "sanskrit_name": null,
+    "source": "free-exercise-db",
+    "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Mountain_Climbers.json",
+    "difference": ""
+  },
+  "double-leg-stretch": {
+    "status": "standard",
+    "system": "pilates",
+    "standard_name": "Double Leg Stretch",
+    "sanskrit_name": null,
+    "source": "Pilates Anytime",
+    "url": "https://www.pilatesanytime.com/exercise-view/5590/video/Pilates-Double-Leg-Stretch-by-Meredith-Rogers",
+    "difference": ""
+  },
+  "chair-pose": {
+    "status": "standard",
+    "system": "yoga",
+    "standard_name": "Chair Pose",
+    "sanskrit_name": "Utkatasana",
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Utkatasana",
+    "difference": "Our move keeps the feet together; the reference has the knees hip-width apart."
+  },
+  "plank-knee-drive": {
+    "status": "variation",
+    "system": "fitness",
+    "standard_name": "Mountain Climbers",
+    "sanskrit_name": null,
+    "source": "free-exercise-db",
+    "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Mountain_Climbers.json",
+    "difference": "One knee at a time is drawn in and held, pulsed or stepped back, instead of the legs switching quickly."
+  },
+  "plank-knee-to-elbow": {
+    "status": "variation",
+    "system": "fitness",
+    "standard_name": "Spider Crawl",
+    "sanskrit_name": null,
+    "source": "free-exercise-db",
+    "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Spider_Crawl.json",
+    "difference": "Done from a straight-arm plank, and the same knee also crosses under the body to the opposite elbow."
+  },
+  "bear-plank": {
+    "status": "standard",
+    "system": "fitness",
+    "standard_name": "Bear Plank (Bear Hold)",
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": ""
+  },
+  "twisted-high-lunge": {
+    "status": "standard",
+    "system": "yoga",
+    "standard_name": "Revolved Side Angle Pose (preparatory form)",
+    "sanskrit_name": "Parivritta Parshvakonasana",
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Utthita_Parshvakonasana",
+    "difference": "The back heel is lifted as in a high lunge and the palms stay together at the chest; the reference's full pose then takes the hand to the floor."
+  },
+  "hop-forward-to-mountain-pose": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "A transition from Downward-Facing Dog through a hop, halfway lift and fold to standing, not a single published exercise."
+  },
+  "roll-up": {
+    "status": "standard",
+    "system": "pilates",
+    "standard_name": "Roll Up",
+    "sanskrit_name": null,
+    "source": "Pilates Anytime",
+    "url": "https://www.pilatesanytime.com/blog/mat/the-34-pilates-mat-exercises-",
+    "difference": ""
+  },
+  "rolling-like-a-ball": {
+    "status": "standard",
+    "system": "pilates",
+    "standard_name": "Rolling Like a Ball",
+    "sanskrit_name": null,
+    "source": "Pilates Anytime",
+    "url": "https://www.pilatesanytime.com/exercise-view/5800/video/Pilates-Rolling-Like-a-Ball-by-Meredith-Rogers",
+    "difference": ""
+  },
+  "single-leg-stretch": {
+    "status": "standard",
+    "system": "pilates",
+    "standard_name": "Single Leg Stretch",
+    "sanskrit_name": null,
+    "source": "Pilates Anytime",
+    "url": "https://www.pilatesanytime.com/exercise-view/5599/video/Pilates-Single-Leg-Stretch-by-Mychele-Sims",
+    "difference": ""
+  },
+  "kneeling-leg-circle": {
+    "status": "variation",
+    "system": "fitness",
+    "standard_name": "Rear Leg Raises",
+    "sanskrit_name": null,
+    "source": "free-exercise-db",
+    "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Rear_Leg_Raises.json",
+    "difference": "The extended leg stays at hip height and draws small circles instead of lifting and lowering."
+  },
+  "kneeling-overhead-reach": {
+    "status": "variation",
+    "system": "yoga",
+    "standard_name": "Upward Salute",
+    "sanskrit_name": "Urdhva Hastasana",
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Tadasana",
+    "difference": "Done kneeling or sitting instead of standing, with the hands coming back to the heart on each exhale."
+  },
+  "single-leg-circle": {
+    "status": "standard",
+    "system": "pilates",
+    "standard_name": "One Leg Circle (Single Leg Circle)",
+    "sanskrit_name": null,
+    "source": "Pilates Anytime",
+    "url": "https://www.pilatesanytime.com/exercise-view/5637/video/Pilates-Single-Leg-Circle-by-Sarah-Bertucelli",
+    "difference": ""
+  },
+  "side-lying-leg-lift": {
+    "status": "standard",
+    "system": "fitness",
+    "standard_name": "Side Lying Hip Abduction",
+    "sanskrit_name": null,
+    "source": "wger",
+    "url": "https://wger.de/api/v2/exerciseinfo/1202/",
+    "difference": "Our description keeps both legs straight; the reference bends the bottom leg for support."
+  },
+  "lizard-pose": {
+    "status": "standard",
+    "system": "yoga",
+    "standard_name": "Lizard Pose",
+    "sanskrit_name": "Utthan Pristhasana",
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Anjaneyasana",
+    "difference": ""
+  },
+  "pilates-push-up": {
+    "status": "variation",
+    "system": "fitness",
+    "standard_name": "Triceps push up",
+    "sanskrit_name": null,
+    "source": "wger",
+    "url": "https://wger.de/api/v2/exerciseinfo/2684/",
+    "difference": "Done on hands and knees with one leg extended straight back, instead of from a full plank on the toes."
+  },
+  "side-plank-hip-dip": {
+    "status": "variation",
+    "system": "fitness",
+    "standard_name": "Dynamic side plank",
+    "sanskrit_name": null,
+    "source": "wger",
+    "url": "https://wger.de/api/v2/exerciseinfo/1288/",
+    "difference": "Done on a straight supporting arm instead of the forearm, sometimes as small fast pulses."
+  },
+  "side-plank-hip-lift": {
+    "status": "standard",
+    "system": "fitness",
+    "standard_name": "Dynamic side plank",
+    "sanskrit_name": null,
+    "source": "wger",
+    "url": "https://wger.de/api/v2/exerciseinfo/1288/",
+    "difference": ""
+  },
+  "warrior-iii": {
+    "status": "standard",
+    "system": "yoga",
+    "standard_name": "Warrior III",
+    "sanskrit_name": "Virabhadrasana III",
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Virabhadrasana",
+    "difference": ""
+  },
+  "dolphin-plank": {
+    "status": "standard",
+    "system": "yoga",
+    "standard_name": "Dolphin exercise (Dolphin Pose to low plank)",
+    "sanskrit_name": "Ardha Pincha Mayurasana",
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Scorpion_pose",
+    "difference": ""
+  },
+  "double-leg-lower": {
+    "status": "standard",
+    "system": "pilates",
+    "standard_name": "Double Straight Leg Stretch (Lower and Lift)",
+    "sanskrit_name": null,
+    "source": "Pilates Anytime",
+    "url": "https://www.pilatesanytime.com/exercise-view/6198/video/Pilates-Double-Straight-Leg-Stretch-by-Mychele-Sims",
+    "difference": ""
+  },
+  "upward-facing-dog": {
+    "status": "standard",
+    "system": "yoga",
+    "standard_name": "Upward-Facing Dog",
+    "sanskrit_name": "Urdhva Mukha Svanasana",
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Cobra_pose",
+    "difference": ""
+  },
+  "revolved-chair": {
+    "status": "standard",
+    "system": "yoga",
+    "standard_name": "Revolved Chair Pose",
+    "sanskrit_name": "Parivritta Utkatasana",
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Utkatasana",
+    "difference": ""
+  },
+  "cat-cow": {
+    "status": "standard",
+    "system": "yoga",
+    "standard_name": "Cat/Cow",
+    "sanskrit_name": "Bidalasana / Bitilasana",
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Cat/Cow_pose",
+    "difference": ""
+  },
+  "pyramid-pose": {
+    "status": "standard",
+    "system": "yoga",
+    "standard_name": "Intense Side Stretch Pose (Pyramid)",
+    "sanskrit_name": "Parshvottanasana",
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Parshvottanasana",
+    "difference": ""
+  },
+  "russian-twist": {
+    "status": "standard",
+    "system": "fitness",
+    "standard_name": "Russian Twist",
+    "sanskrit_name": null,
+    "source": "free-exercise-db",
+    "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Russian_Twist.json",
+    "difference": ""
+  },
+  "seated-forward-fold": {
+    "status": "standard",
+    "system": "yoga",
+    "standard_name": "Seated Forward Bend",
+    "sanskrit_name": "Paschimottanasana",
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Paschimottanasana",
+    "difference": ""
+  },
+  "boat-to-low-boat": {
+    "status": "variation",
+    "system": "yoga",
+    "standard_name": "Boat Pose",
+    "sanskrit_name": "Navasana",
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Navasana",
+    "difference": "The body moves repeatedly between Boat Pose and a lower, longer half-boat shape (Ardha Navasana) instead of holding one shape."
+  },
+  "corpse-pose": {
+    "status": "standard",
+    "system": "yoga",
+    "standard_name": "Corpse Pose",
+    "sanskrit_name": "Shavasana",
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Shavasana",
+    "difference": ""
+  },
+  "donkey-kick": {
+    "status": "standard",
+    "system": "fitness",
+    "standard_name": "Glute Kickback",
+    "sanskrit_name": null,
+    "source": "free-exercise-db",
+    "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Glute_Kickback.json",
+    "difference": ""
+  },
+  "plank-cross-body-knee-tuck": {
+    "status": "standard",
+    "system": "fitness",
+    "standard_name": "Black Widow Knee Slides (cross-body knee to elbow)",
+    "sanskrit_name": null,
+    "source": "wger",
+    "url": "https://wger.de/api/v2/exerciseinfo/1475/",
+    "difference": ""
+  },
+  "single-knee-oblique-twist": {
+    "status": "variation",
+    "system": "fitness",
+    "standard_name": "Air Bike (bicycle crunch)",
+    "sanskrit_name": null,
+    "source": "free-exercise-db",
+    "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Air_Bike.json",
+    "difference": "The twist is held or pulsed toward one bent knee instead of alternating sides in a pedalling motion."
+  },
+  "single-leg-crunch": {
+    "status": "variation",
+    "system": "fitness",
+    "standard_name": "Crunches",
+    "sanskrit_name": null,
+    "source": "free-exercise-db",
+    "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Crunches.json",
+    "difference": "One knee is hugged in and the other leg is raised, and the crunch reaches toward the raised leg, instead of both feet on the floor."
+  },
+  "straight-leg-glute-kickback": {
+    "status": "variation",
+    "system": "fitness",
+    "standard_name": "Rear Leg Raises",
+    "sanskrit_name": null,
+    "source": "free-exercise-db",
+    "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Rear_Leg_Raises.json",
+    "difference": "Done on the forearms and knees with the leg already straight, as small pulses upward."
+  },
+  "arm-circles-backward": {
+    "status": "standard",
+    "system": "fitness",
+    "standard_name": "Arm Circles",
+    "sanskrit_name": null,
+    "source": "free-exercise-db",
+    "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Arm_Circles.json",
+    "difference": ""
+  },
+  "arm-circles-forward": {
+    "status": "standard",
+    "system": "fitness",
+    "standard_name": "Arm Circles",
+    "sanskrit_name": null,
+    "source": "free-exercise-db",
+    "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Arm_Circles.json",
+    "difference": ""
+  },
+  "corkscrew": {
+    "status": "variation",
+    "system": "pilates",
+    "standard_name": "Corkscrew",
+    "sanskrit_name": null,
+    "source": "Pilates Anytime",
+    "url": "https://www.pilatesanytime.com/exercise-view/6427/video/Pilates-Corkscrew-by-Meredith-Rogers",
+    "difference": "The legs circle while the body stays on the back or leans on the elbows, without rolling over onto the shoulders."
+  },
+  "leg-crisscross": {
+    "status": "variation",
+    "system": "fitness",
+    "standard_name": "Scissor Kick",
+    "sanskrit_name": null,
+    "source": "free-exercise-db",
+    "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Scissor_Kick.json",
+    "difference": "The legs cross over each other sideways instead of moving up and down."
+  },
+  "low-lunge": {
+    "status": "standard",
+    "system": "yoga",
+    "standard_name": "Low Lunge (Crescent Moon Pose)",
+    "sanskrit_name": "Anjaneyasana",
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Anjaneyasana",
+    "difference": ""
+  },
+  "side-lunge-stretch": {
+    "status": "standard",
+    "system": "yoga",
+    "standard_name": "Side Lunge Pose",
+    "sanskrit_name": "Skandasana",
+    "source": null,
+    "url": null,
+    "difference": ""
+  },
+  "supine-full-body-stretch": {
+    "status": "standard",
+    "system": "yoga",
+    "standard_name": "Stick Pose",
+    "sanskrit_name": "Yashtikasana",
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Shavasana",
+    "difference": ""
+  },
+  "crunch": {
+    "status": "standard",
+    "system": "fitness",
+    "standard_name": "Crunches",
+    "sanskrit_name": null,
+    "source": "free-exercise-db",
+    "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Crunches.json",
+    "difference": ""
+  },
+  "kneeling-leg-cross-tap": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "A quadruped straight-leg sweep that taps the toes past each side of the mat; no published exercise matches it."
+  },
+  "kneeling-leg-lift": {
+    "status": "standard",
+    "system": "fitness",
+    "standard_name": "Rear Leg Raises",
+    "sanskrit_name": null,
+    "source": "free-exercise-db",
+    "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Rear_Leg_Raises.json",
+    "difference": "Our move holds or pulses the leg at hip height; the reference lifts and lowers it."
+  },
+  "kneeling-side-plank-crunch": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "Combines a kneeling side plank with an elbow-to-knee crunch of the top leg; no published exercise matches it."
+  },
+  "seated-cat-cow": {
+    "status": "variation",
+    "system": "yoga",
+    "standard_name": "Cat/Cow",
+    "sanskrit_name": "Bidalasana / Bitilasana",
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Cat/Cow_pose",
+    "difference": "Done sitting with the hands on the knees instead of on hands and knees."
+  },
+  "side-lying-double-leg-lift": {
+    "status": "variation",
+    "system": "fitness",
+    "standard_name": "Side Lying Hip Abduction",
+    "sanskrit_name": null,
+    "source": "wger",
+    "url": "https://wger.de/api/v2/exerciseinfo/1202/",
+    "difference": "Both legs lift together instead of only the top leg."
+  },
+  "single-leg-bridge-kick": {
+    "status": "standard",
+    "system": "pilates",
+    "standard_name": "Shoulder Bridge",
+    "sanskrit_name": null,
+    "source": "Pilates Anytime",
+    "url": "https://www.pilatesanytime.com/exercise-view/5634/video/Pilates-Shoulder-Bridge-by-Sarah-Bertucelli",
+    "difference": "Our move lowers the lifted leg only until the knees line up; the reference lowers it toward the floor."
+  },
+  "sphinx-pose": {
+    "status": "standard",
+    "system": "yoga",
+    "standard_name": "Sphinx Pose",
+    "sanskrit_name": "Salamba Bhujangasana",
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Cobra_pose",
+    "difference": ""
+  },
+  "standing-side-bend": {
+    "status": "standard",
+    "system": "yoga",
+    "standard_name": "Side Stretch Pose",
+    "sanskrit_name": "Parshvasana",
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Tadasana",
+    "difference": ""
+  },
+  "supine-spinal-twist": {
+    "status": "standard",
+    "system": "yoga",
+    "standard_name": "Revolved Abdomen Pose (Belly Twist)",
+    "sanskrit_name": "Jathara Parivartanasana",
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Jathara_Parivartanasana",
+    "difference": ""
+  },
+  "three-legged-dog-knee-drive": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "A flow from Three-Legged Dog into plank with alternating same-side and cross-body knee drives; no single published exercise matches it."
+  },
+  "warrior-ii": {
+    "status": "standard",
+    "system": "yoga",
+    "standard_name": "Warrior II",
+    "sanskrit_name": "Virabhadrasana II",
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Virabhadrasana",
+    "difference": ""
+  },
+  "warrior-ii-oblique-crunch": {
+    "status": "variation",
+    "system": "yoga",
+    "standard_name": "Warrior II",
+    "sanskrit_name": "Virabhadrasana II",
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Virabhadrasana",
+    "difference": "The hands are behind the head and the body side-bends repeatedly to bring the front elbow toward the front knee."
+  },
+  "half-roll-back": {
+    "status": "variation",
+    "system": "pilates",
+    "standard_name": "Roll Up",
+    "sanskrit_name": null,
+    "source": "Pilates Anytime",
+    "url": "https://www.pilatesanytime.com/blog/mat/the-34-pilates-mat-exercises-",
+    "difference": "Starts sitting with the knees bent and rolls back only halfway, then holds, instead of rolling fully down and up."
+  },
+  "inchworm": {
+    "status": "standard",
+    "system": "fitness",
+    "standard_name": "Inchworm",
+    "sanskrit_name": null,
+    "source": "free-exercise-db",
+    "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Inchworm.json",
+    "difference": "The reference walks the feet up to the hands to finish; our move walks the hands back to the feet."
+  },
+  "lateral-arm-hold": {
+    "status": "variation",
+    "system": "fitness",
+    "standard_name": "Arm Raises (T/Y/I)",
+    "sanskrit_name": null,
+    "source": "wger",
+    "url": "https://wger.de/api/v2/exerciseinfo/1606/",
+    "difference": "The arms are held in the T position or pulsed there instead of being raised and lowered."
+  },
+  "push-up": {
+    "status": "standard",
+    "system": "fitness",
+    "standard_name": "Pushups",
+    "sanskrit_name": null,
+    "source": "free-exercise-db",
+    "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Pushups.json",
+    "difference": ""
+  },
+  "reverse-plank": {
+    "status": "standard",
+    "system": "yoga",
+    "standard_name": "Reverse Plank (Upward Plank)",
+    "sanskrit_name": "Purvottanasana",
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Chaturanga_Dandasana",
+    "difference": ""
+  },
+  "squat": {
+    "status": "standard",
+    "system": "fitness",
+    "standard_name": "Bodyweight Squat",
+    "sanskrit_name": null,
+    "source": "free-exercise-db",
+    "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Bodyweight_Squat.json",
+    "difference": ""
+  },
+  "bent-arm-elbow-squeeze": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "A goal-post arm opening and closing drill typical of barre classes; no published exercise matches it."
+  },
+  "bent-knee-leg-lift-and-cross": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "A quadruped bent-knee lift that crosses behind the supporting knee; no published exercise matches it."
+  },
+  "bird-dog-crunch": {
+    "status": "variation",
+    "system": "fitness",
+    "standard_name": "Bird Dog",
+    "sanskrit_name": null,
+    "source": "wger",
+    "url": "https://wger.de/api/v2/exerciseinfo/1572/",
+    "difference": "The extended elbow and knee are drawn together under the body between extensions."
+  },
+  "breath-of-fire": {
+    "status": "standard",
+    "system": "yoga",
+    "standard_name": "Kapalabhati",
+    "sanskrit_name": "Kapalabhati",
+    "source": null,
+    "url": null,
+    "difference": "The instructor calls this Breath of Fire, but the technique described (short, sharp nasal exhales driven by the belly) is Kapalabhati."
+  },
+  "calf-raise": {
+    "status": "standard",
+    "system": "fitness",
+    "standard_name": "Calf Raise (straight-knee)",
+    "sanskrit_name": null,
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Calf_raises",
+    "difference": ""
+  },
+  "clamshell": {
+    "status": "standard",
+    "system": "fitness",
+    "standard_name": "Clamshell",
+    "sanskrit_name": null,
+    "source": "wger",
+    "url": "https://wger.de/api/v2/exerciseinfo/1823/",
+    "difference": ""
+  },
+  "double-toe-tap": {
+    "status": "variation",
+    "system": "fitness",
+    "standard_name": "Toe Taps",
+    "sanskrit_name": null,
+    "source": "wger",
+    "url": "https://wger.de/api/v2/exerciseinfo/1425/",
+    "difference": "Both feet lower and tap the floor together instead of one at a time."
+  },
+  "forearm-fire-hydrant-circle": {
+    "status": "variation",
+    "system": "fitness",
+    "standard_name": "Hip Circles (prone) (fire hydrant circles)",
+    "sanskrit_name": null,
+    "source": "free-exercise-db",
+    "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Hip_Circles_prone.json",
+    "difference": "Done on the forearms and knees instead of the hands and knees."
+  },
+  "forearm-plank-knee-tap": {
+    "status": "variation",
+    "system": "fitness",
+    "standard_name": "Plank",
+    "sanskrit_name": null,
+    "source": "free-exercise-db",
+    "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Plank.json",
+    "difference": "The knees tap the floor one at a time."
+  },
+  "front-overhead-and-side-arm-raises": {
+    "status": "variation",
+    "system": "fitness",
+    "standard_name": "Arm Raises (T/Y/I)",
+    "sanskrit_name": null,
+    "source": "wger",
+    "url": "https://wger.de/api/v2/exerciseinfo/1606/",
+    "difference": "The arms move to the sides, to the front and overhead, so a forward raise replaces the Y position; it can also be done in a lunge."
+  },
+  "kneeling-side-plank": {
+    "status": "variation",
+    "system": "yoga",
+    "standard_name": "Side Plank",
+    "sanskrit_name": "Vasisthasana",
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Utthita_Vasisthasana",
+    "difference": "The bottom knee is on the floor instead of the bottom foot."
+  },
+  "kneeling-side-stretch": {
+    "status": "variation",
+    "system": "yoga",
+    "standard_name": "Gate Pose",
+    "sanskrit_name": "Parighasana",
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Parighasana",
+    "difference": "The body leans away from the extended leg onto the bottom hand, instead of bending over the extended leg."
+  },
+  "pigeon-pose": {
+    "status": "standard",
+    "system": "yoga",
+    "standard_name": "Sleeping Pigeon (One-Legged King Pigeon variation)",
+    "sanskrit_name": "Eka Pada Rajakapotasana",
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Eka_Pada_Rajakapotasana",
+    "difference": ""
+  },
+  "plank-shoulder-tap": {
+    "status": "standard",
+    "system": "fitness",
+    "standard_name": "Plank Shoulder Taps",
+    "sanskrit_name": null,
+    "source": "wger",
+    "url": "https://wger.de/api/v2/exerciseinfo/1091/",
+    "difference": ""
+  },
+  "prone-bent-knee-leg-lift": {
+    "status": "variation",
+    "system": "fitness",
+    "standard_name": "Glute Kickback",
+    "sanskrit_name": null,
+    "source": "free-exercise-db",
+    "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Glute_Kickback.json",
+    "difference": "Done lying face down instead of on hands and knees."
+  },
+  "roll-up-to-standing": {
+    "status": "standard",
+    "system": "fitness",
+    "standard_name": "Roll Down (standing)",
+    "sanskrit_name": null,
+    "source": "wger",
+    "url": "https://wger.de/api/v2/exerciseinfo/1399/",
+    "difference": "Our move is only the rolling-up half of the reference, starting from a forward fold."
+  },
+  "seated-side-bend": {
+    "status": "variation",
+    "system": "fitness",
+    "standard_name": "Seated Overhead Stretch",
+    "sanskrit_name": null,
+    "source": "free-exercise-db",
+    "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Seated_Overhead_Stretch.json",
+    "difference": "The legs are crossed instead of soles together, and the top arm reaches over the head instead of the hand resting behind the head."
+  },
+  "side-lunge": {
+    "status": "standard",
+    "system": "fitness",
+    "standard_name": "Side split squats (side lunge)",
+    "sanskrit_name": null,
+    "source": "wger",
+    "url": "https://wger.de/api/v2/exerciseinfo/986/",
+    "difference": ""
+  },
+  "superman": {
+    "status": "standard",
+    "system": "fitness",
+    "standard_name": "Superman",
+    "sanskrit_name": null,
+    "source": "free-exercise-db",
+    "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Superman.json",
+    "difference": ""
+  },
+  "three-legged-dog-knee-to-chest": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "A flow between Three-Legged Dog and a plank knee drive, not a single published exercise."
+  },
+  "twisted-crunch": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "A held twisting curl-up with one leg raised and the hands reaching diagonally; no published exercise matches it."
+  },
+  "upward-salute": {
+    "status": "standard",
+    "system": "yoga",
+    "standard_name": "Upward Salute",
+    "sanskrit_name": "Urdhva Hastasana",
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Tadasana",
+    "difference": ""
+  },
+  "wild-thing": {
+    "status": "standard",
+    "system": "yoga",
+    "standard_name": "Wild Thing",
+    "sanskrit_name": "Camatkarasana",
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Utthita_Vasisthasana",
+    "difference": ""
+  },
+  "angel-arm-pumps": {
+    "status": "variation",
+    "system": "fitness",
+    "standard_name": "Arm Raises (T/Y/I)",
+    "sanskrit_name": null,
+    "source": "wger",
+    "url": "https://wger.de/api/v2/exerciseinfo/1606/",
+    "difference": "The arms are held in the Y position with palms up and pumped upward in small pulses."
+  },
+  "dead-bug": {
+    "status": "standard",
+    "system": "fitness",
+    "standard_name": "Dead Bug",
+    "sanskrit_name": null,
+    "source": "free-exercise-db",
+    "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Dead_Bug.json",
+    "difference": ""
+  },
+  "downward-dog-to-plank-wave": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "A rolling transition between Downward-Facing Dog and plank, not a single published exercise."
+  },
+  "easy-pose": {
+    "status": "standard",
+    "system": "yoga",
+    "standard_name": "Easy Pose",
+    "sanskrit_name": "Sukhasana",
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Lotus_position",
+    "difference": ""
+  },
+  "forward-fold-to-chair": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "A transition from a hop forward through the fold into Chair Pose, not a single published exercise."
+  },
+  "forward-fold-to-standing-flow": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "A repeated transition between the forward fold and standing, not a single published exercise."
+  },
+  "half-sun-salutation": {
+    "status": "variation",
+    "system": "yoga",
+    "standard_name": "Sun Salutation A",
+    "sanskrit_name": "Surya Namaskar A",
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Sun_Salutation",
+    "difference": "Only the standing part of the sequence: arms up, fold and halfway lift, without stepping back to plank."
+  },
+  "happy-baby": {
+    "status": "standard",
+    "system": "yoga",
+    "standard_name": "Happy Baby",
+    "sanskrit_name": "Ananda Balasana",
+    "source": "wger",
+    "url": "https://wger.de/api/v2/exerciseinfo/2656/",
+    "difference": ""
+  },
+  "knee-tuck-to-leg-extension": {
+    "status": "variation",
+    "system": "fitness",
+    "standard_name": "Leg Pull-In",
+    "sanskrit_name": null,
+    "source": "free-exercise-db",
+    "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Leg_Pull-In.json",
+    "difference": "After the legs extend long and low, they also rise straight up toward the ceiling before the knees bend in again."
+  },
+  "kneeling-triceps-push-up": {
+    "status": "variation",
+    "system": "fitness",
+    "standard_name": "Triceps push up",
+    "sanskrit_name": null,
+    "source": "wger",
+    "url": "https://wger.de/api/v2/exerciseinfo/2684/",
+    "difference": "Done with the knees down instead of on the toes."
+  },
+  "mountain-pose": {
+    "status": "standard",
+    "system": "yoga",
+    "standard_name": "Mountain Pose",
+    "sanskrit_name": "Tadasana",
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Tadasana",
+    "difference": ""
+  },
+  "plank-leg-lift": {
+    "status": "standard",
+    "system": "fitness",
+    "standard_name": "Plank with Alternating Leg Lift",
+    "sanskrit_name": null,
+    "source": "wger",
+    "url": "https://wger.de/api/v2/exerciseinfo/1410/",
+    "difference": ""
+  },
+  "plank-up-down": {
+    "status": "standard",
+    "system": "fitness",
+    "standard_name": "Plank Up-Down",
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": ""
+  },
+  "reverse-tabletop": {
+    "status": "variation",
+    "system": "yoga",
+    "standard_name": "Reverse Plank (Upward Plank)",
+    "sanskrit_name": "Purvottanasana",
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Chaturanga_Dandasana",
+    "difference": "The knees are bent with the feet flat, so the body forms a flat table instead of a straight line."
+  },
+  "warrior-i": {
+    "status": "standard",
+    "system": "yoga",
+    "standard_name": "Warrior I",
+    "sanskrit_name": "Virabhadrasana I",
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Virabhadrasana",
+    "difference": ""
+  },
+  "bow-pose": {
+    "status": "standard",
+    "system": "yoga",
+    "standard_name": "Bow Pose",
+    "sanskrit_name": "Dhanurasana",
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Dhanurasana",
+    "difference": ""
+  },
+  "bridge-march": {
+    "status": "variation",
+    "system": "fitness",
+    "standard_name": "Butt Lift (Bridge)",
+    "sanskrit_name": null,
+    "source": "free-exercise-db",
+    "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Butt_Lift_Bridge.json",
+    "difference": "The hips stay lifted while the knees lift toward the chest one at a time."
+  },
+  "butterfly-bridge": {
+    "status": "variation",
+    "system": "fitness",
+    "standard_name": "Butt Lift (Bridge)",
+    "sanskrit_name": null,
+    "source": "free-exercise-db",
+    "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Butt_Lift_Bridge.json",
+    "difference": "The soles of the feet are together with the knees open, and the knees close and open while the hips are lifted."
+  },
+  "crescent-lunge-knee-drive": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "A repeated transition from a high lunge to a standing knee drive, not a single published exercise."
+  },
+  "cross-body-shoulder-stretch": {
+    "status": "standard",
+    "system": "fitness",
+    "standard_name": "Cross-Body Stretch",
+    "sanskrit_name": null,
+    "source": "wger",
+    "url": "https://wger.de/api/v2/exerciseinfo/2685/",
+    "difference": ""
+  },
+  "fire-hydrant-circles": {
+    "status": "standard",
+    "system": "fitness",
+    "standard_name": "Hip Circles (prone) (fire hydrant circles)",
+    "sanskrit_name": null,
+    "source": "free-exercise-db",
+    "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Hip_Circles_prone.json",
+    "difference": ""
+  },
+  "half-split": {
+    "status": "standard",
+    "system": "yoga",
+    "standard_name": "Half Split",
+    "sanskrit_name": "Ardha Hanumanasana",
+    "source": null,
+    "url": null,
+    "difference": ""
+  },
+  "hero-pose": {
+    "status": "standard",
+    "system": "yoga",
+    "standard_name": "Thunderbolt Pose",
+    "sanskrit_name": "Vajrasana",
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Vajrasana_(yoga)",
+    "difference": "The instructor calls this Hero Pose, but sitting on the heels with knees and feet together is Thunderbolt Pose (Vajrasana); in the reference, Hero Pose (Virasana) sits between the feet."
+  },
+  "high-lunge-to-single-leg-plank": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "A transition between plank and high lunge with a leg lift, not a single published exercise."
+  },
+  "high-lunge-twist": {
+    "status": "variation",
+    "system": "yoga",
+    "standard_name": "High Lunge (Crescent Lunge)",
+    "sanskrit_name": null,
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Anjaneyasana",
+    "difference": "The arms are in a cactus shape and the upper body twists toward the front leg and back repeatedly."
+  },
+  "jump-squat": {
+    "status": "standard",
+    "system": "fitness",
+    "standard_name": "Power Jack (Jumping Jack variant)",
+    "sanskrit_name": null,
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Jumping_jack",
+    "difference": "The instructor calls this Jump Squat; in fitness references a jump squat is a vertical jump from a squat, while jumping out into a wide squat and back is a power jack (squat jack)."
+  },
+  "kneeling-side-bend": {
+    "status": "variation",
+    "system": "yoga",
+    "standard_name": "Gate Pose",
+    "sanskrit_name": "Parighasana",
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Parighasana",
+    "difference": "The arms reach overhead with the fingers interlaced and the body bends away from the extended leg repeatedly, instead of bending over it."
+  },
+  "low-lunge-switch-hop": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "A hand-supported hop that switches the feet between low lunges; no published exercise matches it."
+  },
+  "low-lunge-to-high-lunge": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "A repeated transition between a low lunge and a high lunge, not a single published exercise."
+  },
+  "oblique-crunch-reach": {
+    "status": "variation",
+    "system": "fitness",
+    "standard_name": "Crunches",
+    "sanskrit_name": null,
+    "source": "free-exercise-db",
+    "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Crunches.json",
+    "difference": "The hands reach diagonally toward one front corner of the mat instead of curling straight up."
+  },
+  "plank-knee-tap": {
+    "status": "variation",
+    "system": "fitness",
+    "standard_name": "High plank",
+    "sanskrit_name": null,
+    "source": "wger",
+    "url": "https://wger.de/api/v2/exerciseinfo/1001/",
+    "difference": "The knees tap the floor one at a time."
+  },
+  "plank-knee-to-tricep": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "A plank knee drive to the back of the arm alternated with a knee tap near the wrist; no published exercise matches it."
+  },
+  "plank-rock": {
+    "status": "standard",
+    "system": "fitness",
+    "standard_name": "Planche Lean Hold",
+    "sanskrit_name": null,
+    "source": "wger",
+    "url": "https://wger.de/api/v2/exerciseinfo/2532/",
+    "difference": "The reference holds the forward lean. Here the body usually rocks forward and back, and holding the lean is an option."
+  },
+  "prone-heel-beats": {
+    "status": "standard",
+    "system": "pilates",
+    "standard_name": "Heel Beats (prone)",
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": ""
+  },
+  "prone-opposite-arm-and-leg-lift": {
+    "status": "standard",
+    "system": "yoga",
+    "standard_name": "Half Locust Pose",
+    "sanskrit_name": "Ardha Salabhasana",
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Salabhasana",
+    "difference": ""
+  },
+  "rear-arm-pulses": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "A standing arm-pulse drill with the straight arms reaching behind the body, typical of barre; no published exercise matches it."
+  },
+  "reclined-bound-angle-pose": {
+    "status": "standard",
+    "system": "yoga",
+    "standard_name": "Reclining Bound Angle Pose",
+    "sanskrit_name": "Supta Baddha Konasana",
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Baddha_Konasana",
+    "difference": ""
+  },
+  "reverse-lunge": {
+    "status": "standard",
+    "system": "fitness",
+    "standard_name": "Reverse lunges",
+    "sanskrit_name": null,
+    "source": "wger",
+    "url": "https://wger.de/api/v2/exerciseinfo/999/",
+    "difference": ""
+  },
+  "rib-cage-breathing": {
+    "status": "variation",
+    "system": "fitness",
+    "standard_name": "Diaphragmatic Breathing",
+    "sanskrit_name": null,
+    "source": "wger",
+    "url": "https://wger.de/api/v2/exerciseinfo/1940/",
+    "difference": "The breath expands the sides of the ribs instead of the belly, and the lower back presses gently into the mat on the exhale."
+  },
+  "seal": {
+    "status": "standard",
+    "system": "pilates",
+    "standard_name": "Seal",
+    "sanskrit_name": null,
+    "source": "Pilates Anytime",
+    "url": "https://www.pilatesanytime.com/exercise-view/6428/video/Pilates-Seal-by-Meredith-Rogers",
+    "difference": "The reference adds three foot claps at each end of the roll; our description does not mention them."
+  },
+  "seated-twist": {
+    "status": "variation",
+    "system": "pilates",
+    "standard_name": "Spine Twist",
+    "sanskrit_name": null,
+    "source": "Pilates Anytime",
+    "url": "https://www.pilatesanytime.com/exercise-view/6196/video/Pilates-Spine-Twist-by-Mychele-Sims",
+    "difference": "The palms are pressed together in front of the chest instead of the arms reaching out to the sides."
+  },
+  "shoulder-external-rotation": {
+    "status": "variation",
+    "system": "fitness",
+    "standard_name": "External Rotation",
+    "sanskrit_name": null,
+    "source": "free-exercise-db",
+    "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/External_Rotation.json",
+    "difference": "Done standing with both arms in a goal-post position and no weight, instead of side-lying with a dumbbell."
+  },
+  "shoulder-rolls": {
+    "status": "standard",
+    "system": "fitness",
+    "standard_name": "Shoulder Circles",
+    "sanskrit_name": null,
+    "source": "free-exercise-db",
+    "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Shoulder_Circles.json",
+    "difference": ""
+  },
+  "side-lying-air-walk": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "A side-lying walking motion with both legs lifted; no published exercise matches it."
+  },
+  "side-lying-front-toe-tap": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "A side-lying tap of the top leg in front of the body; no published exercise matches it."
+  },
+  "side-plank-clamshell": {
+    "status": "variation",
+    "system": "fitness",
+    "standard_name": "Clamshell",
+    "sanskrit_name": null,
+    "source": "wger",
+    "url": "https://wger.de/api/v2/exerciseinfo/1823/",
+    "difference": "Done from a kneeling forearm side plank with the hips lifted and the top arm reaching up."
+  },
+  "side-plank-crunch": {
+    "status": "variation",
+    "system": "yoga",
+    "standard_name": "Side Plank",
+    "sanskrit_name": "Vasisthasana",
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Utthita_Vasisthasana",
+    "difference": "The top arm and top knee draw together in a crunch and open out again."
+  },
+  "side-plank-thread-the-needle": {
+    "status": "variation",
+    "system": "yoga",
+    "standard_name": "Side Plank",
+    "sanskrit_name": "Vasisthasana",
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Utthita_Vasisthasana",
+    "difference": "The top arm sweeps down and threads under the body, then opens back up."
+  },
+  "single-leg-bridge-knee-tuck-and-extension": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "A single-leg bridge combined with a knee tuck, leg extension and leg lower; no published exercise matches it."
+  },
+  "single-leg-roll-up": {
+    "status": "variation",
+    "system": "pilates",
+    "standard_name": "Roll Up",
+    "sanskrit_name": null,
+    "source": "Pilates Anytime",
+    "url": "https://www.pilatesanytime.com/blog/mat/the-34-pilates-mat-exercises-",
+    "difference": "One leg points toward the ceiling during the roll-up."
+  },
+  "single-toe-tap": {
+    "status": "variation",
+    "system": "fitness",
+    "standard_name": "Dead Bug",
+    "sanskrit_name": null,
+    "source": "free-exercise-db",
+    "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Dead_Bug.json",
+    "difference": "The working leg stays bent and lowers to tap the floor instead of extending straight."
+  },
+  "twisted-downward-dog": {
+    "status": "variation",
+    "system": "yoga",
+    "standard_name": "Downward-Facing Dog",
+    "sanskrit_name": "Adho Mukha Svanasana",
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Downward_Dog_Pose",
+    "difference": "One hand reaches back to hold the opposite ankle or knee and the chest turns open."
+  },
+  "twisted-lunge-knee-crunch": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "A twisted high lunge combined with a back-knee crunch; no published exercise matches it."
+  },
+  "upward-dog-to-downward-dog": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "A transition between two poses, not a single published exercise."
+  },
+  "bent-arm-elbow-squeeze-lift": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "A goal-post arm pulse drill typical of barre classes; no published exercise matches it."
+  },
+  "bound-angle-pose": {
+    "status": "standard",
+    "system": "yoga",
+    "standard_name": "Bound Angle Pose",
+    "sanskrit_name": "Baddha Konasana",
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Baddha_Konasana",
+    "difference": "Our move also folds forward toward the floor; the reference pose sits upright and lists the forward bend as a variation."
+  },
+  "downward-dog-to-upward-dog-wave": {
+    "status": "variation",
+    "system": "fitness",
+    "standard_name": "Hindu Pushups",
+    "sanskrit_name": null,
+    "source": "wger",
+    "url": "https://wger.de/api/v2/exerciseinfo/1080/",
+    "difference": "The arms stay straight and the body rolls through plank instead of the chest diving low with bent elbows."
+  },
+  "halfway-lift-to-forward-fold": {
+    "status": "variation",
+    "system": "yoga",
+    "standard_name": "Halfway Lift",
+    "sanskrit_name": "Ardha Uttanasana",
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Uttanasana",
+    "difference": "The body moves repeatedly between the halfway lift and the full forward fold."
+  },
+  "plank-jack": {
+    "status": "standard",
+    "system": "fitness",
+    "standard_name": "Plank Jacks",
+    "sanskrit_name": null,
+    "source": "wger",
+    "url": "https://wger.de/api/v2/exerciseinfo/1489/",
+    "difference": ""
+  },
+  "plank-to-downward-dog-flow": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "A repeated transition between plank and Downward-Facing Dog, not a single published exercise."
+  },
+  "plank-to-squat-hop": {
+    "status": "variation",
+    "system": "fitness",
+    "standard_name": "Groiners",
+    "sanskrit_name": null,
+    "source": "free-exercise-db",
+    "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Groiners.json",
+    "difference": "The feet land outside the hands in a deep squat with an arm or tiptoe rise before hopping back."
+  },
+  "plie-squat": {
+    "status": "standard",
+    "system": "fitness",
+    "standard_name": "Plie Dumbbell Squat",
+    "sanskrit_name": null,
+    "source": "free-exercise-db",
+    "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Plie_Dumbbell_Squat.json",
+    "difference": "The reference holds a dumbbell; our move uses body weight only."
+  },
+  "prone-frog-lift": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "A prone thigh lift with the knees bent apart and heels together; no published definition was found."
+  },
+  "puppy-pose": {
+    "status": "standard",
+    "system": "yoga",
+    "standard_name": "Extended Puppy Pose",
+    "sanskrit_name": "Uttana Shishosana",
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Balasana",
+    "difference": ""
+  },
+  "roll-down": {
+    "status": "variation",
+    "system": "pilates",
+    "standard_name": "Roll Up",
+    "sanskrit_name": null,
+    "source": "Pilates Anytime",
+    "url": "https://www.pilatesanytime.com/blog/mat/the-34-pilates-mat-exercises-",
+    "difference": "Only the rolling-down phase, starting from sitting with the knees bent."
+  },
+  "seated-row-and-reach": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "A seated bodyweight reach-and-row arm drill; no published exercise matches it."
+  },
+  "side-lying-tricep-push-up": {
+    "status": "standard",
+    "system": "fitness",
+    "standard_name": "Side-Lying Triceps Push-Up",
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": ""
+  },
+  "standing-back-leg-lift": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "A standing straight-leg pulse behind the body, typical of barre; no published exercise matches it."
+  },
+  "upward-salute-to-forward-fold-flow": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "A repeated transition between Upward Salute and the forward fold, not a single published exercise."
+  },
+  "wrist-flexion-and-extension": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "An arm-held wrist pulse drill; no published exercise matches it."
+  },
+  "wrist-stretch": {
+    "status": "standard",
+    "system": "fitness",
+    "standard_name": "Kneeling Forearm Stretch",
+    "sanskrit_name": null,
+    "source": "free-exercise-db",
+    "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Kneeling_Forearm_Stretch.json",
+    "difference": ""
+  },
+  "around-the-world-arm-circles": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "A supine arm-circle drill held in a crunch with one leg up; no published exercise matches it."
+  },
+  "bear-knee-tuck-and-kick": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "A bear-position knee tuck combined with a leg kick; no published exercise matches it."
+  },
+  "bear-plank-opposite-arm-and-leg-lift": {
+    "status": "variation",
+    "system": "fitness",
+    "standard_name": "Bird Dog",
+    "sanskrit_name": null,
+    "source": "wger",
+    "url": "https://wger.de/api/v2/exerciseinfo/1572/",
+    "difference": "The knees hover off the floor in a bear plank while the opposite arm and leg lift."
+  },
+  "bird-dog-side-reach-and-push-up": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "Combines a bird dog side reach with a one-leg push-up; no published exercise matches it."
+  },
+  "boat-pose-single-leg-lift": {
+    "status": "variation",
+    "system": "yoga",
+    "standard_name": "Boat Pose",
+    "sanskrit_name": "Navasana",
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Navasana",
+    "difference": "The hands hold one bent knee while the other straight leg lifts and lowers."
+  },
+  "c-curve-alternating-foot-lift": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "A seated rounded-spine march; no published exercise matches it."
+  },
+  "can-can": {
+    "status": "variation",
+    "system": "pilates",
+    "standard_name": "Hip Twist",
+    "sanskrit_name": null,
+    "source": "Pilates Anytime",
+    "url": "https://www.pilatesanytime.com/blog/mat/the-34-pilates-mat-exercises-",
+    "difference": "The knees are bent and swing from side to side instead of the straight legs circling."
+  },
+  "chair-to-warrior-i": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "A repeated transition between Chair Pose and Warrior I, not a single published exercise."
+  },
+  "chair-to-warrior-iii": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "A repeated transition between Chair Pose and Warrior III, not a single published exercise."
+  },
+  "chaturanga": {
+    "status": "standard",
+    "system": "yoga",
+    "standard_name": "Four-Limbed Staff Pose (Low Plank)",
+    "sanskrit_name": "Chaturanga Dandasana",
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Chaturanga_Dandasana",
+    "difference": ""
+  },
+  "childs-pose-to-downward-dog": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "A transition between two poses, not a single published exercise."
+  },
+  "childs-pose-to-upward-facing-dog": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "A repeated transition between two poses, not a single published exercise."
+  },
+  "clamshell-kick": {
+    "status": "variation",
+    "system": "fitness",
+    "standard_name": "Clamshell",
+    "sanskrit_name": null,
+    "source": "wger",
+    "url": "https://wger.de/api/v2/exerciseinfo/1823/",
+    "difference": "After the knee opens, the top leg straightens out and bends back in before closing."
+  },
+  "clapping-lunge": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "A split-stance lunge with overhead and under-thigh claps; no published exercise matches it."
+  },
+  "cobra-pose": {
+    "status": "standard",
+    "system": "yoga",
+    "standard_name": "Cobra Pose",
+    "sanskrit_name": "Bhujangasana",
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Cobra_pose",
+    "difference": "Our move keeps the elbows bent in a gentle backbend; the reference's full pose straightens the arms."
+  },
+  "cow-face-arms": {
+    "status": "variation",
+    "system": "yoga",
+    "standard_name": "Cow Face Pose",
+    "sanskrit_name": "Gomukhasana",
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Gomukhasana",
+    "difference": "Only the arm position of the pose is used, without the crossed-leg seat."
+  },
+  "crunch-to-single-leg-bridge": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "Alternates a single-leg bridge with a crunch; no published exercise matches it."
+  },
+  "dolphin-dive-to-upward-dog": {
+    "status": "variation",
+    "system": "fitness",
+    "standard_name": "Hindu Pushups",
+    "sanskrit_name": null,
+    "source": "wger",
+    "url": "https://wger.de/api/v2/exerciseinfo/1080/",
+    "difference": "The elbows lower to the mat as the chest dives forward, before pressing up into Upward-Facing Dog."
+  },
+  "eagle-crunch": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "A crunch with eagle-wrapped arms and legs; no published exercise matches it."
+  },
+  "extended-side-angle": {
+    "status": "standard",
+    "system": "yoga",
+    "standard_name": "Extended Side Angle Pose",
+    "sanskrit_name": "Utthita Parshvakonasana",
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Utthita_Parshvakonasana",
+    "difference": ""
+  },
+  "extended-side-angle-to-peaceful-warrior": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "A repeated transition between two poses, not a single published exercise."
+  },
+  "figure-four-childs-pose": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "A figure-four hip stretch entered from plank and sat back toward the heel; no published exercise matches it."
+  },
+  "figure-four-oblique-crunch": {
+    "status": "standard",
+    "system": "fitness",
+    "standard_name": "Elbow to Knee",
+    "sanskrit_name": null,
+    "source": "free-exercise-db",
+    "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Elbow_to_Knee.json",
+    "difference": ""
+  },
+  "fire-hydrant-kick": {
+    "status": "variation",
+    "system": "fitness",
+    "standard_name": "Fire Hydrant",
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "The knee lifts out to the side and the leg then straightens out to the side in a kick."
+  },
+  "fire-hydrant-to-donkey-kick": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "Combines a fire hydrant with a donkey kick; no single published exercise matches it."
+  },
+  "fire-log-pose": {
+    "status": "standard",
+    "system": "yoga",
+    "standard_name": "Fire Log Pose",
+    "sanskrit_name": "Agnistambhasana",
+    "source": null,
+    "url": null,
+    "difference": ""
+  },
+  "football-run-with-jump-turn": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "A fast on-the-spot run with quarter-turn jumps; no published exercise matches it."
+  },
+  "forearm-side-plank-crunch": {
+    "status": "variation",
+    "system": "fitness",
+    "standard_name": "Side Plank (forearm)",
+    "sanskrit_name": null,
+    "source": "wger",
+    "url": "https://wger.de/api/v2/exerciseinfo/580/",
+    "difference": "The top hand is behind the head and the top elbow crunches toward the top knee."
+  },
+  "forward-fold-to-plank": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "A transition from the forward fold to plank, not a single published exercise."
+  },
+  "frog-crunch": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "A frog-leg extension combined with a knee-to-elbow crunch; no published exercise matches it."
+  },
+  "garland-pose": {
+    "status": "standard",
+    "system": "yoga",
+    "standard_name": "Garland Pose (squat)",
+    "sanskrit_name": "Malasana / Upaveshasana",
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Malasana",
+    "difference": ""
+  },
+  "goal-post-arm-pulse": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "A goal-post arm pulse drill typical of barre classes; no published exercise matches it."
+  },
+  "half-moon-pose": {
+    "status": "standard",
+    "system": "yoga",
+    "standard_name": "Half Moon Pose",
+    "sanskrit_name": "Ardha Chandrasana",
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Ardha_chandrasana",
+    "difference": "Our move enters from Warrior II; the reference enters from Triangle Pose."
+  },
+  "high-lunge-forward-dive": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "A repeated forward hinge from a high lunge; no published exercise matches it."
+  },
+  "high-lunge-to-humble-warrior": {
+    "status": "variation",
+    "system": "yoga",
+    "standard_name": "Humble Warrior",
+    "sanskrit_name": "Baddha Virabhadrasana",
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Virabhadrasana",
+    "difference": "Done from a high lunge with the back heel lifted, moving in and out of the fold instead of holding it."
+  },
+  "high-lunge-to-plank-knee-crunch": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "A transition between high lunge and plank with a knee crunch, not a single published exercise."
+  },
+  "jumping-lunge": {
+    "status": "standard",
+    "system": "fitness",
+    "standard_name": "Split Jump",
+    "sanskrit_name": null,
+    "source": "free-exercise-db",
+    "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Split_Jump.json",
+    "difference": ""
+  },
+  "kickback-to-plank-knee-tuck": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "Combines a quadruped kickback with a knee tuck into a plank; no published exercise matches it."
+  },
+  "knee-to-toe-tap": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "A side-lying top-foot tap between the bottom knee and toes; no published exercise matches it."
+  },
+  "kneeling-cross-behind-kickback": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "A quadruped leg that crosses behind the supporting knee and extends back; no published exercise matches it."
+  },
+  "kneeling-dancer-pose": {
+    "status": "variation",
+    "system": "yoga",
+    "standard_name": "Tiger Pose",
+    "sanskrit_name": "Vyaghrasana",
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Cat/Cow_pose",
+    "difference": "The opposite hand holds the lifted ankle and pulls the knee and foot up."
+  },
+  "kneeling-hamstring-curl": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "A quadruped hamstring curl of the extended leg; no published exercise matches it."
+  },
+  "kneeling-knee-to-forehead-kickback": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "A quadruped knee-to-forehead tuck with a kick back; no published exercise matches it."
+  },
+  "kneeling-leg-kickback": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "A pivot from side kneeling to a kickback; no published exercise matches it."
+  },
+  "kneeling-oblique-knee-crunch": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "A quadruped knee drawn out to the same-side elbow; no published exercise matches it."
+  },
+  "kneeling-side-leg-arc-tap": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "A kneeling side plank leg arc with front and back taps; no published exercise matches it."
+  },
+  "kneeling-side-leg-bend-and-extend": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "A kneeling side plank knee bend and kick; no published exercise matches it."
+  },
+  "kneeling-side-leg-kick": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "An upright kneeling side kick that tips onto one hand; no published exercise matches it."
+  },
+  "kneeling-side-plank-hip-dip-and-leg-lift": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "Combines a kneeling side plank hip dip with a leg lift; no published exercise matches it."
+  },
+  "kneeling-side-plank-knee-tuck": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "A kneeling side plank with a top-knee tuck; no published exercise matches it."
+  },
+  "kneeling-side-plank-leg-circles": {
+    "status": "variation",
+    "system": "pilates",
+    "standard_name": "Side Kick Kneeling",
+    "sanskrit_name": null,
+    "source": "Pilates Anytime",
+    "url": "https://www.pilatesanytime.com/exercise-view/6170/video/Pilates-Side-Kick-Kneeling-by-Ashley-Hoffman",
+    "difference": "The lifted top leg draws circles instead of swinging forward and back."
+  },
+  "kneeling-side-plank-leg-swing": {
+    "status": "variation",
+    "system": "pilates",
+    "standard_name": "Side Kick Kneeling",
+    "sanskrit_name": null,
+    "source": "Pilates Anytime",
+    "url": "https://www.pilatesanytime.com/exercise-view/6170/video/Pilates-Side-Kick-Kneeling-by-Ashley-Hoffman",
+    "difference": "The top leg makes small pulses forward and back with the hand on the hip, instead of full swings with the hand behind the head."
+  },
+  "lifted-knee-hip-rotation": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "A quadruped bent-knee hip rotation; no published exercise matches it."
+  },
+  "low-lunge-kickback": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "A kick from a low lunge back to the lunge; no published exercise matches it."
+  },
+  "low-lunge-quad-stretch": {
+    "status": "variation",
+    "system": "yoga",
+    "standard_name": "Low Lunge (Crescent Moon Pose)",
+    "sanskrit_name": "Anjaneyasana",
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Anjaneyasana",
+    "difference": "One hand reaches back to hold the back foot and pull the heel toward the glute."
+  },
+  "lunge-step-back-to-high-lunge": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "A transition between a high lunge and a hands-down lunge with a step back, not a single published exercise."
+  },
+  "lunge-twist": {
+    "status": "variation",
+    "system": "yoga",
+    "standard_name": "High Lunge (Crescent Lunge)",
+    "sanskrit_name": null,
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Anjaneyasana",
+    "difference": "One hand is placed on the mat inside the front foot and the other arm reaches up to twist the chest open."
+  },
+  "neck-rolls": {
+    "status": "standard",
+    "system": "fitness",
+    "standard_name": "Neck circles",
+    "sanskrit_name": null,
+    "source": "wger",
+    "url": "https://wger.de/api/v2/exerciseinfo/1015/",
+    "difference": ""
+  },
+  "oblique-side-reach": {
+    "status": "variation",
+    "system": "fitness",
+    "standard_name": "Alternate Heel Touchers",
+    "sanskrit_name": null,
+    "source": "free-exercise-db",
+    "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Alternate_Heel_Touchers.json",
+    "difference": "The soles of the feet are together with the knees open, and the hands reach past the legs instead of toward the heels."
+  },
+  "oblique-v-up": {
+    "status": "standard",
+    "system": "fitness",
+    "standard_name": "Oblique V-Up",
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": ""
+  },
+  "open-knee-hip-stretch": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "A supine pull of one bent knee out toward the shoulder; no published exercise matches it."
+  },
+  "overhead-arm-hold": {
+    "status": "variation",
+    "system": "fitness",
+    "standard_name": "Arm Raises (T/Y/I)",
+    "sanskrit_name": null,
+    "source": "wger",
+    "url": "https://wger.de/api/v2/exerciseinfo/1606/",
+    "difference": "The arms are held in the overhead (I) position instead of raised and lowered."
+  },
+  "overhead-triceps-stretch": {
+    "status": "standard",
+    "system": "fitness",
+    "standard_name": "Triceps Stretch",
+    "sanskrit_name": null,
+    "source": "free-exercise-db",
+    "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Triceps_Stretch.json",
+    "difference": ""
+  },
+  "peaceful-warrior": {
+    "status": "standard",
+    "system": "yoga",
+    "standard_name": "Reverse Warrior",
+    "sanskrit_name": "Viparita Virabhadrasana",
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Virabhadrasana",
+    "difference": ""
+  },
+  "pike-push-up": {
+    "status": "standard",
+    "system": "fitness",
+    "standard_name": "Pike Push Ups",
+    "sanskrit_name": null,
+    "source": "wger",
+    "url": "https://wger.de/api/v2/exerciseinfo/454/",
+    "difference": ""
+  },
+  "pistol-squat-roll-down": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "A single-leg squat that rolls down to the mat; no published exercise matches it."
+  },
+  "plank-circles": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "A high plank in which the body circles over the hands; no published exercise matches it."
+  },
+  "plank-double-knee-tap": {
+    "status": "variation",
+    "system": "fitness",
+    "standard_name": "High plank",
+    "sanskrit_name": null,
+    "source": "wger",
+    "url": "https://wger.de/api/v2/exerciseinfo/1001/",
+    "difference": "Both knees bend to tap the mat together and straighten again."
+  },
+  "plank-hop-to-half-lift": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "A hop from plank to a halfway lift and back, not a single published exercise."
+  },
+  "plank-knee-tap-to-chest": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "A plank knee tuck alternated with a knee tap to the floor; no published exercise matches it."
+  },
+  "plank-knee-to-same-side-elbow": {
+    "status": "variation",
+    "system": "fitness",
+    "standard_name": "Spider Crawl",
+    "sanskrit_name": null,
+    "source": "free-exercise-db",
+    "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Spider_Crawl.json",
+    "difference": "Done from a straight-arm plank instead of with the elbows bent to 90 degrees."
+  },
+  "plank-knee-tuck-and-spider-knee": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "Combines a plank knee tuck with a same-side knee to elbow; no single published exercise matches it."
+  },
+  "plank-knee-tuck-to-kickback": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "Combines a plank knee tuck with a kick back; no single published exercise matches it."
+  },
+  "plank-leg-kick-and-cross": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "A plank leg kick that crosses under the body; no published exercise matches it."
+  },
+  "prone-quad-stretch": {
+    "status": "variation",
+    "system": "fitness",
+    "standard_name": "Lying Prone Quadriceps",
+    "sanskrit_name": null,
+    "source": "free-exercise-db",
+    "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Lying_Prone_Quadriceps.json",
+    "difference": "The person holds and pulls their own ankle instead of a partner holding it."
+  },
+  "prone-single-leg-lift": {
+    "status": "variation",
+    "system": "yoga",
+    "standard_name": "Locust Pose",
+    "sanskrit_name": "Salabhasana",
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Salabhasana",
+    "difference": "Only one straight leg lifts while the chest and arms stay down."
+  },
+  "quadruped-tricep-push-up": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "Combines a one-leg triceps push-up with a knee tuck; no single published exercise matches it."
+  },
+  "reverse-crunch": {
+    "status": "variation",
+    "system": "fitness",
+    "standard_name": "Reverse Crunch",
+    "sanskrit_name": null,
+    "source": "free-exercise-db",
+    "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Reverse_Crunch.json",
+    "difference": "The legs stay straight up toward the ceiling while the hips lift a little, instead of starting with the knees bent."
+  },
+  "reverse-plank-knee-tuck-and-leg-extension": {
+    "status": "variation",
+    "system": "pilates",
+    "standard_name": "Leg Pull Back",
+    "sanskrit_name": null,
+    "source": "Pilates Anytime",
+    "url": "https://www.pilatesanytime.com/exercise-view/6169/video/Pilates-Leg-Pull-Back-by-Ashley-Hoffman",
+    "difference": "The knee draws in to the chest before the leg extends up."
+  },
+  "reverse-tabletop-tricep-dip": {
+    "status": "standard",
+    "system": "fitness",
+    "standard_name": "Floor dips",
+    "sanskrit_name": null,
+    "source": "wger",
+    "url": "https://wger.de/api/v2/exerciseinfo/1000/",
+    "difference": ""
+  },
+  "revolved-triangle": {
+    "status": "standard",
+    "system": "yoga",
+    "standard_name": "Revolved Triangle Pose",
+    "sanskrit_name": "Parivritta Trikonasana",
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Trikonasana",
+    "difference": ""
+  },
+  "roll-over": {
+    "status": "standard",
+    "system": "pilates",
+    "standard_name": "Roll Over",
+    "sanskrit_name": null,
+    "source": "Pilates Anytime",
+    "url": "https://www.pilatesanytime.com/exercise-view/5799/video/Pilates-Roll-Over-by-Meredith-Rogers",
+    "difference": "Our move places the hands under the sit bones; the reference keeps the arms on the mat by the sides."
+  },
+  "rolling-like-a-ball-to-chair": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "A roll back that rolls forward onto the feet into Chair Pose; no published exercise matches it."
+  },
+  "rolling-like-a-ball-with-leg-extension": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "Combines Rolling Like a Ball with a low-boat leg extension; no single published exercise matches it."
+  },
+  "runners-lunge": {
+    "status": "standard",
+    "system": "fitness",
+    "standard_name": "Runner's Stretch",
+    "sanskrit_name": null,
+    "source": "free-exercise-db",
+    "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Runners_Stretch.json",
+    "difference": ""
+  },
+  "seated-bicycle": {
+    "status": "variation",
+    "system": "fitness",
+    "standard_name": "Seated Knee Tuck",
+    "sanskrit_name": null,
+    "source": "wger",
+    "url": "https://wger.de/api/v2/exerciseinfo/1105/",
+    "difference": "The legs alternate in a pedalling motion while balancing on the sit bones."
+  },
+  "seated-spinal-twist": {
+    "status": "standard",
+    "system": "yoga",
+    "standard_name": "Half Lord of the Fishes Pose",
+    "sanskrit_name": "Ardha Matsyendrasana",
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Matsyendrasana",
+    "difference": "Our description does not say that the planted foot crosses outside the other leg, as it does in the reference."
+  },
+  "side-forearm-plank": {
+    "status": "standard",
+    "system": "fitness",
+    "standard_name": "Side Plank (forearm)",
+    "sanskrit_name": null,
+    "source": "wger",
+    "url": "https://wger.de/api/v2/exerciseinfo/580/",
+    "difference": ""
+  },
+  "side-kneeling-quad-stretch": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "A side-kneeling quad stretch with a chest opening; no published exercise matches it."
+  },
+  "side-lunge-pull-down": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "A held side lunge with a row-like arm pull-down; no published exercise matches it."
+  },
+  "side-lunge-with-knee-to-elbow-crunch": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "Combines a standing knee-to-elbow crunch with a side lunge; no single published exercise matches it."
+  },
+  "side-lying-clam-crunch": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "A side-lying elbow-to-knee crunch with the feet lifted; no published exercise matches it."
+  },
+  "side-lying-hot-potato": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "A side-lying top-leg toe tap in front and behind; no published exercise matches it."
+  },
+  "side-lying-inner-thigh-arc": {
+    "status": "variation",
+    "system": "fitness",
+    "standard_name": "Side-Lying Leg Raise (inner thigh)",
+    "sanskrit_name": null,
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Leg_raise",
+    "difference": "The lifted bottom leg draws a smile-shaped arc forward and back instead of lifting straight up."
+  },
+  "side-lying-scissor-snip": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "A side-lying move where the bottom leg lifts to meet the held top leg; no published exercise matches it."
+  },
+  "side-plank-arm-circles": {
+    "status": "variation",
+    "system": "yoga",
+    "standard_name": "Side Plank",
+    "sanskrit_name": "Vasisthasana",
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Utthita_Vasisthasana",
+    "difference": "The top arm sweeps in big circles."
+  },
+  "side-plank-bottom-knee-tap": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "A side plank with the top foot planted in front and the bottom knee tapping the top hand; no published exercise matches it."
+  },
+  "side-plank-knee-tuck": {
+    "status": "variation",
+    "system": "yoga",
+    "standard_name": "Side Plank",
+    "sanskrit_name": "Vasisthasana",
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Utthita_Vasisthasana",
+    "difference": "The top knee draws in toward the chest and extends again."
+  },
+  "side-plank-star-with-hand-tap": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "Combines a plank-to-side-plank opening, a hand tap and a star leg lift; no single published exercise matches it."
+  },
+  "single-knee-to-chest": {
+    "status": "standard",
+    "system": "yoga",
+    "standard_name": "Wind-Relieving Pose",
+    "sanskrit_name": "Pavanamuktasana",
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Shavasana",
+    "difference": ""
+  },
+  "single-leg-bridge-twist-crunch": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "Combines a single-leg bridge with a twisting crunch; no single published exercise matches it."
+  },
+  "single-leg-bridge-with-leg-kick": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "Combines a straight-leg kick with a single-leg bridge; no single published exercise matches it."
+  },
+  "single-leg-inchworm": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "An inchworm on one leg with a plank knee tuck; no published exercise matches it."
+  },
+  "single-leg-raise-crunch": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "A crunch that lifts one straight leg to meet the upper body; no published exercise matches it."
+  },
+  "single-to-double-leg-stretch": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "Combines single-leg and double-leg extensions with the hands behind the head; no single published exercise matches it."
+  },
+  "squat-jump-with-heel-tap": {
+    "status": "variation",
+    "system": "fitness",
+    "standard_name": "Freehand Jump Squat",
+    "sanskrit_name": null,
+    "source": "free-exercise-db",
+    "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Freehand_Jump_Squat.json",
+    "difference": "The heels tap together in the air before landing back in the squat."
+  },
+  "standing-backbend": {
+    "status": "standard",
+    "system": "yoga",
+    "standard_name": "Standing Back Bend",
+    "sanskrit_name": "Anuvittasana",
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Tadasana",
+    "difference": ""
+  },
+  "standing-knee-to-chest": {
+    "status": "variation",
+    "system": "yoga",
+    "standard_name": "Wind-Relieving Pose",
+    "sanskrit_name": "Pavanamuktasana",
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Shavasana",
+    "difference": "Done standing on one leg instead of lying on the back."
+  },
+  "supine-knee-press": {
+    "status": "variation",
+    "system": "fitness",
+    "standard_name": "Double-Leg Abdominal Press",
+    "sanskrit_name": null,
+    "source": "wger",
+    "url": "https://wger.de/api/v2/exerciseinfo/1827/",
+    "difference": "The shoulder blades lift off the mat while the hands and knees press against each other."
+  },
+  "supine-leg-lift-with-arm-circle": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "A single straight-leg lift combined with a big arm circle; no published exercise matches it."
+  },
+  "supine-toe-tap": {
+    "status": "standard",
+    "system": "fitness",
+    "standard_name": "Toe Taps",
+    "sanskrit_name": null,
+    "source": "wger",
+    "url": "https://wger.de/api/v2/exerciseinfo/1425/",
+    "difference": ""
+  },
+  "supported-bridge": {
+    "status": "variation",
+    "system": "yoga",
+    "standard_name": "Bridge Pose",
+    "sanskrit_name": "Setu Bandha Sarvangasana",
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Setu_Bandha_Sarvangasana",
+    "difference": "The hips rest on a block under the sacrum instead of being held up by the legs."
+  },
+  "teaser": {
+    "status": "standard",
+    "system": "pilates",
+    "standard_name": "Teaser",
+    "sanskrit_name": null,
+    "source": "Pilates Anytime",
+    "url": "https://www.pilatesanytime.com/exercise-view/5595/video/Pilates-Teaser-by-Mychele-Sims",
+    "difference": ""
+  },
+  "three-legged-dog-knee-circles": {
+    "status": "variation",
+    "system": "yoga",
+    "standard_name": "Downward-Facing Dog",
+    "sanskrit_name": "Adho Mukha Svanasana",
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Downward_Dog_Pose",
+    "difference": "One leg is lifted with the knee bent and draws circles to move the hip."
+  },
+  "three-legged-dog-to-high-lunge-flow": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "A flow from Three-Legged Dog through a knee drive into a high lunge, not a single published exercise."
+  },
+  "tiptoe-squat": {
+    "status": "standard",
+    "system": "yoga",
+    "standard_name": "Tiptoe Pose",
+    "sanskrit_name": "Prapadasana",
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Malasana",
+    "difference": ""
+  },
+  "twisted-forearm-plank": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "A forearm plank on one leg with the hips twisted; no published exercise matches it."
+  },
+  "twisted-single-toe-tap": {
+    "status": "variation",
+    "system": "fitness",
+    "standard_name": "Toe Taps",
+    "sanskrit_name": null,
+    "source": "wger",
+    "url": "https://wger.de/api/v2/exerciseinfo/1425/",
+    "difference": "The hands are behind the head and the opposite elbow twists toward the other knee as each foot taps."
+  },
+  "twisting-sit-back-to-plank": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "A sit-back from plank with the knees twisting to one side; no published exercise matches it."
+  },
+  "upward-dog-push-up": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "A repeated transition between Upward-Facing Dog and a low plank, not a single published exercise."
+  },
+  "warrior-i-knee-to-elbow-twist": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "A transition from Warrior I to a twisting standing knee-to-elbow crunch; no published exercise matches it."
+  },
+  "warrior-ii-to-skandasana": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "A repeated transition between Warrior II and a deep side lunge, not a single published exercise."
+  },
+  "wide-legged-forward-fold": {
+    "status": "standard",
+    "system": "yoga",
+    "standard_name": "Wide Stance Forward Bend",
+    "sanskrit_name": "Prasarita Padottanasana",
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Prasarita_Padottanasana",
+    "difference": ""
+  },
+  "windshield-wipers": {
+    "status": "variation",
+    "system": "yoga",
+    "standard_name": "Revolved Abdomen Pose (Belly Twist)",
+    "sanskrit_name": "Jathara Parivartanasana",
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Jathara_Parivartanasana",
+    "difference": "The bent knees in tabletop move from side to side continuously as a core exercise instead of resting in the twist."
+  },
+  "all-fours-rocking": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "A gentle forward-and-back rock on hands and knees; no published exercise matches it."
+  },
+  "bear-hover-to-cow": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "Alternates a bear hover with a kneeling Cow arch; no published exercise matches it."
+  },
+  "bear-plank-jack": {
+    "status": "variation",
+    "system": "fitness",
+    "standard_name": "Plank Jacks",
+    "sanskrit_name": null,
+    "source": "wger",
+    "url": "https://wger.de/api/v2/exerciseinfo/1489/",
+    "difference": "Done from a bear plank with the knees hovering instead of a straight plank."
+  },
+  "bear-shoulder-tap": {
+    "status": "variation",
+    "system": "fitness",
+    "standard_name": "Plank Shoulder Taps",
+    "sanskrit_name": null,
+    "source": "wger",
+    "url": "https://wger.de/api/v2/exerciseinfo/1091/",
+    "difference": "Done from a bear plank with the knees hovering instead of a straight plank."
+  },
+  "bear-to-plank-step-back": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "A repeated transition between a bear plank and a high plank, not a single published exercise."
+  },
+  "bear-to-plank-to-downward-dog-flow": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "A flow through bear plank, plank and Downward-Facing Dog, not a single published exercise."
+  },
+  "boat-pose-toe-tap": {
+    "status": "variation",
+    "system": "yoga",
+    "standard_name": "Boat Pose",
+    "sanskrit_name": "Navasana",
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Navasana",
+    "difference": "One foot at a time lowers to tap the mat."
+  },
+  "boat-toe-tap": {
+    "status": "variation",
+    "system": "yoga",
+    "standard_name": "Boat Pose",
+    "sanskrit_name": "Navasana",
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Navasana",
+    "difference": "Both feet lower together to tap the floor."
+  },
+  "boxer-squat-tap": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "A ducking squat with a side foot tap; no published exercise matches it."
+  },
+  "bridge-hip-dip": {
+    "status": "variation",
+    "system": "fitness",
+    "standard_name": "Butt Lift (Bridge)",
+    "sanskrit_name": null,
+    "source": "free-exercise-db",
+    "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Butt_Lift_Bridge.json",
+    "difference": "The lifted hips dip toward one side and then the other."
+  },
+  "bridge-to-crunch": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "Alternates a bridge with a crunch; no single published exercise matches it."
+  },
+  "burpee": {
+    "status": "standard",
+    "system": "fitness",
+    "standard_name": "Burpee",
+    "sanskrit_name": null,
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Burpee_(exercise)",
+    "difference": "Our move starts and ends in plank and adds a jump; the reference four-count burpee starts standing with no jump, though it notes jumping variants."
+  },
+  "cactus-arm-squeeze": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "A standing arm sweep into cactus arms with a shoulder-blade squeeze; no published exercise matches it."
+  },
+  "chair-pose-heel-raise": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "Chair Pose combined with heel raises and cactus arms; no published exercise matches it."
+  },
+  "chair-pose-to-plank-hop": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "A repeated hop between Chair Pose and plank, not a single published exercise."
+  },
+  "chair-to-plank-jack": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "Combines Chair Pose, a hop back and a plank jack; no single published exercise matches it."
+  },
+  "childs-pose-to-cobra": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "A repeated transition between two poses, not a single published exercise."
+  },
+  "childs-pose-to-kneeling-chest-opener": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "A repeated transition between two poses, not a single published exercise."
+  },
+  "childs-pose-to-plank": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "A repeated transition between plank and a sit-back, not a single published exercise."
+  },
+  "cross-toe-reach": {
+    "status": "variation",
+    "system": "fitness",
+    "standard_name": "Toe Touchers",
+    "sanskrit_name": null,
+    "source": "free-exercise-db",
+    "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Toe_Touchers.json",
+    "difference": "One hand reaches toward the opposite foot, alternating, with the other hand behind the head."
+  },
+  "dolphin-hip-dip": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "Combines the Dolphin plank exercise with side-to-side hip dips; no single published exercise matches it."
+  },
+  "dolphin-pose": {
+    "status": "standard",
+    "system": "yoga",
+    "standard_name": "Dolphin Pose",
+    "sanskrit_name": "Ardha Pincha Mayurasana",
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Scorpion_pose",
+    "difference": ""
+  },
+  "dolphin-to-downward-dog": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "A repeated transition between Dolphin Pose and Downward-Facing Dog, not a single published exercise."
+  },
+  "dolphin-to-plank-with-leg-kicks": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "Combines the Dolphin plank exercise with leg kicks; no single published exercise matches it."
+  },
+  "donkey-kick-hop": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "A hand-supported hop of the hips and feet; no published definition was found, and it differs from the quadruped Donkey Kick."
+  },
+  "downward-dog-hop-forward-with-arm-reach": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "A hop forward from Downward-Facing Dog with an arm reach and jump back, not a single published exercise."
+  },
+  "downward-dog-knee-drop": {
+    "status": "variation",
+    "system": "yoga",
+    "standard_name": "Downward-Facing Dog",
+    "sanskrit_name": "Adho Mukha Svanasana",
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Downward_Dog_Pose",
+    "difference": "Both knees drop to the mat and the legs straighten again repeatedly."
+  },
+  "downward-dog-opposite-ankle-tap": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "A repeated twisting ankle tap that passes through plank; no published exercise matches it."
+  },
+  "downward-dog-to-bear-hover": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "A repeated transition between two positions, not a single published exercise."
+  },
+  "downward-dog-to-push-up": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "A transition from Downward-Facing Dog through a push-up, not a single published exercise."
+  },
+  "foot-flex-and-point": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "A held leg lift with flexing and pointing feet; no published exercise matches it."
+  },
+  "forearm-plank-double-knee-tap": {
+    "status": "variation",
+    "system": "fitness",
+    "standard_name": "Plank",
+    "sanskrit_name": null,
+    "source": "free-exercise-db",
+    "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Plank.json",
+    "difference": "Both knees tap the mat together and lift again."
+  },
+  "forearm-plank-hip-dip-with-knee-tap": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "Combines forearm plank hip dips with knee taps; no single published exercise matches it."
+  },
+  "forearm-plank-knee-to-elbow": {
+    "status": "variation",
+    "system": "fitness",
+    "standard_name": "Spider Crawl",
+    "sanskrit_name": null,
+    "source": "free-exercise-db",
+    "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Spider_Crawl.json",
+    "difference": "Done on the forearms instead of the hands."
+  },
+  "forearm-plank-rock": {
+    "status": "variation",
+    "system": "fitness",
+    "standard_name": "Plank",
+    "sanskrit_name": null,
+    "source": "free-exercise-db",
+    "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Plank.json",
+    "difference": "The body weight shifts forward over the elbows and back over the toes."
+  },
+  "forearm-rotation": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "An arm-held palm-turning drill; no published exercise matches it."
+  },
+  "half-roll-back-arm-chops": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "A held half roll-back with arm chops; no published exercise matches it."
+  },
+  "inchworm-to-calf-raise": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "Combines an inchworm with calf raises; no single published exercise matches it."
+  },
+  "jump-forward-roll-back-and-stand-up": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "A jump forward, backward roll and stand-up sequence; no published exercise matches it."
+  },
+  "kick-through-toe-touch": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "A rotating kick-through toe touch from a bear position; no published definition was found."
+  },
+  "knee-circle-burpee-with-push-up": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "Combines standing knee circles with a burpee and push-up; no single published exercise matches it."
+  },
+  "kneeling-reach-to-childs-pose-with-cactus-arms": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "A flow between kneeling reach, Child's Pose and cactus arms, not a single published exercise."
+  },
+  "kneeling-side-to-side-rock": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "A gentle kneeling weight shift; no published exercise matches it."
+  },
+  "lateral-arm-reach": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "A kneeling sideways arm reach drill; no published exercise matches it."
+  },
+  "leg-extension-with-crisscross": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "Combines a double leg extension with leg crossing; no single published exercise matches it."
+  },
+  "leg-lower-to-hip-lift": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "Combines a leg lower with a hip lift; no single published exercise matches it."
+  },
+  "leg-open-and-close": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "A supine straight-leg opening and closing with flexed feet; no published exercise matches it."
+  },
+  "leg-shake-out": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "An unstructured shaking of the legs, not an exercise."
+  },
+  "neck-extension": {
+    "status": "variation",
+    "system": "fitness",
+    "standard_name": "Front neck stretch",
+    "sanskrit_name": null,
+    "source": "wger",
+    "url": "https://wger.de/api/v2/exerciseinfo/1011/",
+    "difference": "Done sitting on the heels, tipping the head back without the mouth opening."
+  },
+  "neck-pull": {
+    "status": "standard",
+    "system": "pilates",
+    "standard_name": "Neck Pull",
+    "sanskrit_name": null,
+    "source": "Pilates Anytime",
+    "url": "https://www.pilatesanytime.com/exercise-view/6426/video/Pilates-Neck-Pull-by-Meredith-Rogers",
+    "difference": ""
+  },
+  "overhead-reach-and-behind-back-clasp": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "A seated arm reach followed by a behind-the-back clasp; no published exercise matches it."
+  },
+  "pelvic-tilt": {
+    "status": "standard",
+    "system": "fitness",
+    "standard_name": "Posterior Pelvic Tilt",
+    "sanskrit_name": null,
+    "source": "wger",
+    "url": "https://wger.de/api/v2/exerciseinfo/2488/",
+    "difference": "The move often also arches the lower back on the inhale before pressing it into the mat on the exhale."
+  },
+  "plank-hand-walk": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "A plank in which the hands walk back toward the feet and forward again; no published exercise matches it."
+  },
+  "plank-side-jump-in": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "A plank hop of both feet toward one hand; no published exercise matches it."
+  },
+  "plank-to-side-plank": {
+    "status": "variation",
+    "system": "fitness",
+    "standard_name": "Push Up to Side Plank",
+    "sanskrit_name": null,
+    "source": "free-exercise-db",
+    "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Push_Up_to_Side_Plank.json",
+    "difference": "Opens into the side plank without a push-up in between."
+  },
+  "plank-up-down-to-side-plank": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "Combines a plank up-down with a side plank opening; no single published exercise matches it."
+  },
+  "plow-pose": {
+    "status": "standard",
+    "system": "yoga",
+    "standard_name": "Plough Pose",
+    "sanskrit_name": "Halasana",
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Halasana",
+    "difference": ""
+  },
+  "prone-arm-pull-back": {
+    "status": "variation",
+    "system": "fitness",
+    "standard_name": "YWTs",
+    "sanskrit_name": null,
+    "source": "wger",
+    "url": "https://wger.de/api/v2/exerciseinfo/1083/",
+    "difference": "The arms move between a forward reach and a pulled-back W position, without the T position or long holds."
+  },
+  "prone-arm-pulses": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "A prone chest-lift with small arm pumps; no published exercise matches it."
+  },
+  "prone-arm-sweep": {
+    "status": "standard",
+    "system": "fitness",
+    "standard_name": "Reverse Snow Angel",
+    "sanskrit_name": null,
+    "source": "wger",
+    "url": "https://wger.de/api/v2/exerciseinfo/1215/",
+    "difference": ""
+  },
+  "prone-chest-lift": {
+    "status": "standard",
+    "system": "fitness",
+    "standard_name": "Lower Back Curl",
+    "sanskrit_name": null,
+    "source": "free-exercise-db",
+    "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Lower_Back_Curl.json",
+    "difference": "Our move rests the forehead on the stacked hands; the reference keeps the arms out to the sides."
+  },
+  "prone-leg-crisscross": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "A prone leg crossing with the legs lifted; no published exercise matches it."
+  },
+  "prone-star-jack": {
+    "status": "variation",
+    "system": "fitness",
+    "standard_name": "Superman",
+    "sanskrit_name": null,
+    "source": "free-exercise-db",
+    "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Superman.json",
+    "difference": "The lifted arms and legs sweep out wide into a star and back together."
+  },
+  "reach-row-and-external-rotation": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "A three-step standing reach, row and rotation drill; no published exercise matches it."
+  },
+  "reverse-crunch-with-leg-extension": {
+    "status": "variation",
+    "system": "fitness",
+    "standard_name": "Reverse Crunch",
+    "sanskrit_name": null,
+    "source": "free-exercise-db",
+    "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Reverse_Crunch.json",
+    "difference": "The shoulder blades stay lifted and the legs extend away after each curl."
+  },
+  "reverse-fly-pulse": {
+    "status": "variation",
+    "system": "fitness",
+    "standard_name": "Reverse Flyes",
+    "sanskrit_name": null,
+    "source": "free-exercise-db",
+    "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Reverse_Flyes.json",
+    "difference": "Done seated or standing without weights, as small pulses with the arms held out to the sides."
+  },
+  "reverse-plank-and-roll-up-sequence": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "A sequence of reverse plank, roll down, roll up and fold, not a single published exercise."
+  },
+  "roll-to-stand": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "A roll back that uses momentum to stand up into a forward fold; no published exercise matches it."
+  },
+  "seated-free-movement": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "Unstructured free movement, not an exercise."
+  },
+  "shoulder-circles": {
+    "status": "standard",
+    "system": "fitness",
+    "standard_name": "Elbow Circles",
+    "sanskrit_name": null,
+    "source": "free-exercise-db",
+    "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Elbow_Circles.json",
+    "difference": ""
+  },
+  "side-plank-star": {
+    "status": "variation",
+    "system": "yoga",
+    "standard_name": "Side Plank",
+    "sanskrit_name": "Vasisthasana",
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Utthita_Vasisthasana",
+    "difference": "Done on the forearm and bottom knee, with the top leg lifted and the top arm reaching up."
+  },
+  "side-to-side-hip-lift": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "A supine hip lift that shifts from side to side with the legs raised; no published exercise matches it."
+  },
+  "single-leg-extension-and-double-toe-tap": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "Combines single leg extensions with a double toe tap; no single published exercise matches it."
+  },
+  "single-leg-extension-with-overhead-reach": {
+    "status": "variation",
+    "system": "fitness",
+    "standard_name": "Dead Bug",
+    "sanskrit_name": null,
+    "source": "free-exercise-db",
+    "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Dead_Bug.json",
+    "difference": "Both arms reach overhead together as one leg extends, instead of only the opposite arm."
+  },
+  "single-leg-lower-and-lift": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "A single-leg extend, lift, lower and tuck sequence with the shoulder blades lifted; no published exercise matches it."
+  },
+  "single-leg-raise": {
+    "status": "variation",
+    "system": "fitness",
+    "standard_name": "Lying Leg Raise",
+    "sanskrit_name": null,
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Leg_raise",
+    "difference": "Only one straight leg lifts, repeated on the same side, with the arms out to the sides."
+  },
+  "squat-to-tiptoe-reach": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "A deep squat that rises to a tiptoe arm reach; no published exercise matches it."
+  },
+  "starfish-crunch": {
+    "status": "variation",
+    "system": "fitness",
+    "standard_name": "Cocoons",
+    "sanskrit_name": null,
+    "source": "free-exercise-db",
+    "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Cocoons.json",
+    "difference": "The arms and legs start spread wide in a star and the body crunches into a ball hugging the knees."
+  },
+  "straight-arm-front-to-side-swings": {
+    "status": "standard",
+    "system": "fitness",
+    "standard_name": "Dynamic Chest Stretch",
+    "sanskrit_name": null,
+    "source": "free-exercise-db",
+    "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Dynamic_Chest_Stretch.json",
+    "difference": ""
+  },
+  "sun-salutation-b": {
+    "status": "standard",
+    "system": "yoga",
+    "standard_name": "Sun Salutation B",
+    "sanskrit_name": "Surya Namaskar B",
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Sun_Salutation",
+    "difference": ""
+  },
+  "sun-salutation-to-high-lunge": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "A partial sun salutation that ends in a high lunge, not a single published sequence."
+  },
+  "supine-knee-tuck": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "A head-lifted knee tuck with the other leg held up; no published exercise matches it."
+  },
+  "supine-legs-up-stretch": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "A supine legs-up hold with rubbing of the legs; no published exercise matches it."
+  },
+  "supine-tabletop-hold": {
+    "status": "variation",
+    "system": "fitness",
+    "standard_name": "Dead Bug",
+    "sanskrit_name": null,
+    "source": "free-exercise-db",
+    "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Dead_Bug.json",
+    "difference": "The start position is held without moving the arms or legs."
+  },
+  "swimming": {
+    "status": "standard",
+    "system": "pilates",
+    "standard_name": "Swimming",
+    "sanskrit_name": null,
+    "source": "Pilates Anytime",
+    "url": "https://www.pilatesanytime.com/exercise-view/6167/video/Pilates-Swimming-by-Ashley-Hoffman",
+    "difference": ""
+  },
+  "tabletop-leg-extension": {
+    "status": "variation",
+    "system": "fitness",
+    "standard_name": "Dead Bug",
+    "sanskrit_name": null,
+    "source": "free-exercise-db",
+    "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Dead_Bug.json",
+    "difference": "The arms stay still reaching up while the legs extend one at a time."
+  },
+  "three-legged-dog-to-warrior-ii": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "A transition from Three-Legged Dog to Warrior II, not a single published exercise."
+  },
+  "toe-tap": {
+    "status": "variation",
+    "system": "fitness",
+    "standard_name": "Toe Taps",
+    "sanskrit_name": null,
+    "source": "wger",
+    "url": "https://wger.de/api/v2/exerciseinfo/1425/",
+    "difference": "The opposite arm reaches overhead as each foot taps, and then both feet and arms lower together."
+  },
+  "toe-tap-to-leg-extension": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "Combines a single toe tap with a double leg extension; no single published exercise matches it."
+  },
+  "upward-facing-dog-knee-drive": {
+    "status": "custom",
+    "system": null,
+    "standard_name": null,
+    "sanskrit_name": null,
+    "source": null,
+    "url": null,
+    "difference": "Knee drives while holding Upward-Facing Dog on tucked toes; no published exercise matches it."
+  },
+  "wheel-pose": {
+    "status": "standard",
+    "system": "yoga",
+    "standard_name": "Wheel Pose (Upward-Facing Bow)",
+    "sanskrit_name": "Urdhva Dhanurasana",
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Chakrasana",
+    "difference": ""
+  }
+}

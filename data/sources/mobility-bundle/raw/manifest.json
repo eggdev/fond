@@ -1,0 +1,146 @@
+{
+ "root_id": "166c91ea-b7d8-80a1-bb85-c751e9c70ca9",
+ "source_url": "https://www.notion.so/166c91eab7d880a1bb85c751e9c70ca9",
+ "run_at": "2026-11-16T15:26:56Z",
+ "finished_at": "2026-11-16T15:26:57Z",
+ "records_fetched_between": [
+  "2026-11-16T15:10:31Z",
+  "2026-11-16T15:12:10Z"
+ ],
+ "spaces": [
+  "019b632e-922c-48ad-af10-8a1b2eba47a8",
+  "ef6f339f-ce89-4dde-bf4a-93cdc72e0f81"
+ ],
+ "counts_by_table": {
+  "block": 9980,
+  "collection": 11,
+  "collection_view": 13
+ },
+ "counts_by_block_type": {
+  "bulleted_list": 1042,
+  "callout": 427,
+  "collection_view": 13,
+  "column": 563,
+  "column_list": 179,
+  "copy_indicator": 27,
+  "embed": 2,
+  "header": 167,
+  "numbered_list": 13,
+  "page": 224,
+  "quote": 179,
+  "sub_header": 306,
+  "sub_sub_header": 1659,
+  "text": 887,
+  "to_do": 2682,
+  "toggle": 11,
+  "transclusion_container": 143,
+  "transclusion_reference": 427,
+  "video": 1029
+ },
+ "counts_by_space": {
+  "019b632e-922c-48ad-af10-8a1b2eba47a8": 1287,
+  "ef6f339f-ce89-4dde-bf4a-93cdc72e0f81": 8717
+ },
+ "collections": [
+  {
+   "id": "1434c084-505e-81a3-b5cf-000b40188b69",
+   "rows": 31,
+   "server_count": 31,
+   "grouped_views": [
+    "1434c084-505e-8170-86a3-000c0bd4e7aa",
+    "166c91ea-b7d8-8118-b622-000c3c600a65"
+   ]
+  },
+  {
+   "id": "166c91ea-b7d8-8181-9349-000b43b2d436",
+   "rows": 31,
+   "server_count": 31,
+   "grouped_views": [
+    "166c91ea-b7d8-81ea-8182-000c50200e18"
+   ]
+  },
+  {
+   "id": "68f0b114-e836-4c67-8755-801a25656c0d",
+   "rows": 30,
+   "server_count": 30,
+   "grouped_views": [
+    "166c91ea-b7d8-81de-9829-000cf24b6ebb"
+   ]
+  },
+  {
+   "id": "6de6ccde-696c-4d17-b5a6-8f5d47fedda8",
+   "rows": 5,
+   "server_count": 5,
+   "grouped_views": [
+    "166c91ea-b7d8-8101-9edf-000cba080f5b"
+   ]
+  },
+  {
+   "id": "7b608ca1-7f82-4b43-a4a2-53345974b5ea",
+   "rows": 4,
+   "server_count": 4,
+   "grouped_views": [
+    "166c91ea-b7d8-81d5-9dd6-000c0c1ff17f"
+   ]
+  },
+  {
+   "id": "824f57c3-9f4d-4a70-bc93-8801d4a56810",
+   "rows": 4,
+   "server_count": 4,
+   "grouped_views": [
+    "166c91ea-b7d8-815d-966f-000cb1213fb7"
+   ]
+  },
+  {
+   "id": "8d5cd51e-d8a0-4d30-b09e-2dc8c2ae6a79",
+   "rows": 4,
+   "server_count": 4,
+   "grouped_views": [
+    "166c91ea-b7d8-81a3-8545-000cbd08fa53",
+    "74b0cab1-bb20-4c78-a896-03ca66974392"
+   ]
+  },
+  {
+   "id": "b6826fc3-86eb-4819-b858-79c321b6ccc7",
+   "rows": 31,
+   "server_count": 31,
+   "grouped_views": [
+    "166c91ea-b7d8-81fa-bd91-000cd423870e"
+   ]
+  },
+  {
+   "id": "f9421edf-42d7-442e-8815-cb758fca323d",
+   "rows": 12,
+   "server_count": 12,
+   "grouped_views": [
+    "166c91ea-b7d8-81c2-8c24-000cb26dbd28"
+   ]
+  },
+  {
+   "id": "fb991467-d33a-46df-a779-83f056080fc5",
+   "rows": 30,
+   "server_count": 30,
+   "grouped_views": [
+    "166c91ea-b7d8-81ac-a017-000c68358aaf"
+   ]
+  },
+  {
+   "id": "fff4c084-505e-8119-aeea-000bcf80af4a",
+   "rows": 30,
+   "server_count": 30,
+   "grouped_views": [
+    "166c91ea-b7d8-81b8-8ca2-000c8d39ad63"
+   ]
+  }
+ ],
+ "not_fetchable": [
+  {
+   "table": "block",
+   "id": "8df6cd49-a0b8-4254-a3aa-f6450367d4a0",
+   "found_in": "pointer in afac3fe7-63a1-4cf9-b608-2c6307dc9f01",
+   "reason": "the server returned no content for it (tried spaces ['ef6f339f-ce89-4dde-bf4a-93cdc72e0f81', '019b632e-922c-48ad-af10-8a1b2eba47a8']); probably deleted or not shared"
+  }
+ ],
+ "skipped_outside_spaces": [],
+ "completeness_problems": []
+}

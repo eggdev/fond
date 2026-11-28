@@ -1,0 +1,39 @@
+{
+  "id": "assisted-pigeon-good-mornings",
+  "name": "Assisted Pigeon Good Morning",
+  "kind": "mobility",
+  "position": "seated",
+  "end_position": "seated",
+  "targets": [
+    "glutes",
+    "hips",
+    "outer_thighs",
+    "hip_flexors",
+    "lower_back"
+  ],
+  "unilateral": true,
+  "description": "Sit in pigeon with the front shin across the mat, the back leg long behind and the hands resting on the front leg. Keeping the back long, tip the chest forward over the front shin until the head nearly reaches the mat, then sit back up tall.",
+  "cues": [
+    "Lead with the chest, not the head.",
+    "Press the front shin into the mat.",
+    "Let the hands take some weight if needed."
+  ],
+  "mode": "reps",
+  "rep_s": 3.8,
+  "equipment": [],
+  "videos": [
+    "9b8ed98496ce405e91702efed5d1da4b",
+    "25ce1eaac01447b0a4ad838408e3f42f"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "mobility",
+    "limits": "The spine is drawn straight; at the bottom the person lets the upper back round a little and the head drops to the mat."
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": "pigeon-good-mornings-assisted"
+  },
+  "confidence": "high",
+  "notes": "Same clips and movement as pigeon-good-mornings-assisted; uses its motion."
+}

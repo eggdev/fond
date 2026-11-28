@@ -1,0 +1,38 @@
+{
+  "id": "triangle-rdl",
+  "name": "Triangle RDL",
+  "kind": "mobility",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+    "hamstrings",
+    "glutes",
+    "hips",
+    "lower_back"
+  ],
+  "unilateral": true,
+  "description": "Stand with one foot forward and the other a long step back, back foot angled out a little, both legs straight and hands on the hips. Hinge forward over the front leg with a flat back as far as it stays flat, then rise back up.",
+  "cues": [
+    "Keep both knees straight.",
+    "Keep the hips high and level.",
+    "Stop when the back starts to round."
+  ],
+  "mode": "reps",
+  "rep_s": 4,
+  "equipment": [],
+  "videos": [
+    "66abfc6c27cf46e595f5bbd96b24bc62",
+    "712dda13577845e5a9fd193491a798c5"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "own",
+    "limits": ""
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "Two clips, one per side, filmed at an angle; about 4 s per rep with a short pause at the bottom. The first library's pyramid-pose is a held version of this stance, so it is not linked."
+}

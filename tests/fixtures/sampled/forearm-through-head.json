@@ -1,0 +1,30 @@
+{
+ "note": "Test fixture: the left hand is placed at the centre of the head, so the forearm passes through it (a fault).",
+ "sides": "none",
+ "loop": "pingpong",
+ "cycle_s": 2,
+ "camera": "side",
+ "exercise_id": "forearm-through-head",
+ "keyframes": [
+  {
+   "t": 0,
+   "base": "standing"
+  },
+  {
+   "t": 1,
+   "base": "standing",
+   "joints": {
+    "elbow_l": [
+     0.2,
+     1.55,
+     -0.12
+    ],
+    "hand_l": [
+     0,
+     1.609,
+     0
+    ]
+   }
+  }
+ ]
+}

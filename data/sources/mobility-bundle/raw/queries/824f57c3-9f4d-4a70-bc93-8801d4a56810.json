@@ -1,0 +1,83 @@
+{
+ "collection_id": "824f57c3-9f4d-4a70-bc93-8801d4a56810",
+ "space_id": "ef6f339f-ce89-4dde-bf4a-93cdc72e0f81",
+ "view_id": "166c91ea-b7d8-815d-966f-000cb1213fb7",
+ "fetched_at": "2026-11-16T15:10:42Z",
+ "row_ids": [
+  "a6c981f5-aab3-4373-bdd7-4ded06b03f85",
+  "64f08afc-5da6-47a8-9729-76032731eb17",
+  "65e2f547-8b61-4c1b-872e-f88c0d1919e0",
+  "c2a23622-fbe4-433b-831d-9e6eac322258"
+ ],
+ "total": 4,
+ "has_more": false,
+ "error": null,
+ "groups": [
+  {
+   "view_id": "166c91ea-b7d8-815d-966f-000cb1213fb7",
+   "group_by": {
+    "sort": {
+     "type": "manual"
+    },
+    "type": "multi_select",
+    "property": "[_eA",
+    "hideEmptyGroups": true
+   },
+   "error": null,
+   "groups": [
+    {
+     "value": {
+      "type": "multi_select",
+      "value": "Week 1"
+     },
+     "row_ids": [
+      "a6c981f5-aab3-4373-bdd7-4ded06b03f85"
+     ],
+     "has_more": false,
+     "count": 1
+    },
+    {
+     "value": {
+      "type": "multi_select",
+      "value": "Week 2"
+     },
+     "row_ids": [
+      "c2a23622-fbe4-433b-831d-9e6eac322258"
+     ],
+     "has_more": false,
+     "count": 1
+    },
+    {
+     "value": {
+      "type": "multi_select",
+      "value": "Week 3"
+     },
+     "row_ids": [
+      "65e2f547-8b61-4c1b-872e-f88c0d1919e0"
+     ],
+     "has_more": false,
+     "count": 1
+    },
+    {
+     "value": {
+      "type": "multi_select",
+      "value": "Week 4"
+     },
+     "row_ids": [
+      "64f08afc-5da6-47a8-9729-76032731eb17"
+     ],
+     "has_more": false,
+     "count": 1
+    },
+    {
+     "value": {
+      "type": "multi_select"
+     },
+     "row_ids": [],
+     "has_more": null,
+     "count": null
+    }
+   ]
+  }
+ ]
+}

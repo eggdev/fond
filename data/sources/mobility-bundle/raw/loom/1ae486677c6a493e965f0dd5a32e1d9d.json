@@ -1,0 +1,25 @@
+{
+ "provider": "loom",
+ "id": "1ae486677c6a493e965f0dd5a32e1d9d",
+ "share_url": "https://www.loom.com/share/1ae486677c6a493e965f0dd5a32e1d9d",
+ "oembed_url": "https://www.loom.com/v1/oembed?url=https%3A%2F%2Fwww.loom.com%2Fshare%2F1ae486677c6a493e965f0dd5a32e1d9d",
+ "fetched_at": "2026-11-16T15:17:35Z",
+ "status": "ok",
+ "http_status": 200,
+ "error": null,
+ "blocks_linking": 4,
+ "oembed": {
+  "type": "video",
+  "version": "1.0",
+  "html": "<iframe src=\"https://www.loom.com/embed/1ae486677c6a493e965f0dd5a32e1d9d\" frameborder=\"0\" width=\"3840\" height=\"2880\" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>",
+  "height": 2880,
+  "width": 3840,
+  "provider_name": "Loom",
+  "provider_url": "https://www.loom.com",
+  "thumbnail_height": 2880,
+  "thumbnail_width": 3840,
+  "thumbnail_url": "https://cdn.loom.com/sessions/thumbnails/1ae486677c6a493e965f0dd5a32e1d9d-74d442a94d65fefc.gif",
+  "duration": 15.1,
+  "title": "Dynamic Pigeon Lunges_"
+ }
+}

@@ -1,0 +1,19 @@
+{
+  "id": "dynamic-cobra",
+  "name": "Dynamic Cobra",
+  "kind": "mobility",
+  "position": "prone",
+  "end_position": "prone",
+  "targets": ["spine", "lower_back", "chest", "shoulders", "arms"],
+  "unilateral": false,
+  "description": "Lie face down with the toes tucked and the hands planted beside the chest. Bend the elbows to bring the chest and face down close to the mat, then press up into a tall cobra with the arms almost straight while the hips stay down. Keep moving smoothly between the low and the high position.",
+  "cues": ["Keep the hips on the floor the whole time.", "Lift the chest tall and proud at the top.", "Keep a steady, even rhythm."],
+  "mode": "reps",
+  "rep_s": 3.9,
+  "equipment": [],
+  "videos": ["b13b8c05494e458ab39c7a2917cc766e"],
+  "animation": {"status": "done", "motion": "mobility", "limits": "The back bend is drawn as a straight torso tilted up from the hips; the real spine arches. At the bottom the elbows point back and out rather than up."},
+  "same_as": {"library_id": null, "mobility_id": "dynamic-cobras"},
+  "confidence": "high",
+  "notes": "Another name for dynamic-cobras, with the same clip. It points at dynamic-cobras, which uses the motion of cobra-push-ups-on-toes."
+}

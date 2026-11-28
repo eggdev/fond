@@ -1,0 +1,1194 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "silver_exercise.schema.json",
+  "title": "data/silver/exercises.json",
+  "description": "The silver tier: one record per exercise across the three sources. Made by scripts/build_silver.py. The hand-written fields use the same definitions as silver_attributes.schema.json (copied into $defs here).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "about",
+    "exercise_count",
+    "exercises"
+  ],
+  "properties": {
+    "about": {
+      "type": "string"
+    },
+    "exercise_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "exercises": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/exercise"
+      }
+    }
+  },
+  "$defs": {
+    "exercise": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "aliases",
+        "sources",
+        "usage",
+        "attributes",
+        "region",
+        "common_loads",
+        "animation",
+        "unilateral",
+        "kind",
+        "patterns",
+        "targets",
+        "fits",
+        "position",
+        "end_position",
+        "side_mode",
+        "dose_modes",
+        "default_mode",
+        "typical",
+        "rep_s",
+        "setup_s",
+        "load",
+        "loadable",
+        "equipment",
+        "substitutes",
+        "related",
+        "intensity",
+        "impact",
+        "skill",
+        "description",
+        "cues",
+        "confidence",
+        "notes"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "description": "The default id rule, or any slug named in curation/links.json."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Unique across the tier."
+        },
+        "aliases": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "source",
+              "id"
+            ],
+            "properties": {
+              "source": {
+                "enum": [
+                  "playlist",
+                  "mobility-bundle",
+                  "sugarwod-catalyst"
+                ]
+              },
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+              }
+            }
+          }
+        },
+        "usage": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "How often each source uses the exercise. For ranking only.",
+          "properties": {
+            "playlist": {
+              "type": "object",
+              "description": "The usage block of data/exercises.json, copied."
+            },
+            "mobility-bundle": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "program_days",
+                "programs",
+                "uses"
+              ],
+              "properties": {
+                "program_days": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "programs": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "uses": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              }
+            },
+            "sugarwod-catalyst": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "use_count",
+                "alternative_use_count",
+                "workout_count",
+                "in_kinds",
+                "measures"
+              ],
+              "properties": {
+                "use_count": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "alternative_use_count": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "workout_count": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "in_kinds": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "integer"
+                  }
+                },
+                "measures": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "integer"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "attributes": {
+          "enum": [
+            "complete",
+            "missing"
+          ],
+          "description": "missing: no curation attribute record yet; every hand-written field is null."
+        },
+        "region": {
+          "enum": [
+            "upper",
+            "core",
+            "lower",
+            "full",
+            null
+          ],
+          "description": "Worked out from targets.primary with vocab.regions: full when they hold an upper and a lower area, else the region of the first one. Null when attributes are missing."
+        },
+        "common_loads": {
+          "type": "array",
+          "description": "The gym's common_loads, copied."
+        },
+        "related": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+          },
+          "uniqueItems": true,
+          "description": "Union of curation/links.json related (both ways) and the attribute related."
+        },
+        "animation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "status"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "done",
+                "approximate",
+                "none"
+              ]
+            },
+            "source": {
+              "enum": [
+                "playlist",
+                "mobility-bundle",
+                "silver"
+              ],
+              "description": "The source whose motions directory holds the file; silver is data/silver/motions."
+            },
+            "motion_id": {
+              "type": "string",
+              "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+            },
+            "path": {
+              "type": "string",
+              "description": "The motion file, relative to the project root."
+            },
+            "limits": {
+              "type": "string"
+            }
+          },
+          "if": {
+            "properties": {
+              "status": {
+                "const": "none"
+              }
+            }
+          },
+          "then": {
+            "maxProperties": 1
+          },
+          "else": {
+            "required": [
+              "status",
+              "source",
+              "motion_id",
+              "path",
+              "limits"
+            ]
+          }
+        },
+        "kind": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/attributes/properties/kind"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "patterns": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/attributes/properties/patterns"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "targets": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/attributes/properties/targets"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "fits": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/attributes/properties/fits"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "position": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/attributes/properties/position"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "end_position": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/attributes/properties/end_position"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "side_mode": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/attributes/properties/side_mode"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "dose_modes": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/attributes/properties/dose_modes"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "default_mode": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/attributes/properties/default_mode"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "typical": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/attributes/properties/typical"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "rep_s": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/attributes/properties/rep_s"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "setup_s": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/attributes/properties/setup_s"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "load": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/attributes/properties/load"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "loadable": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/attributes/properties/loadable"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "equipment": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/attributes/properties/equipment"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "substitutes": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/attributes/properties/substitutes"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "intensity": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/attributes/properties/intensity"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "impact": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/attributes/properties/impact"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "skill": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/attributes/properties/skill"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "description": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/attributes/properties/description"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "cues": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/attributes/properties/cues"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "confidence": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/attributes/properties/confidence"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/attributes/properties/notes"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "unilateral": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/attributes/properties/unilateral"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "if": {
+        "properties": {
+          "attributes": {
+            "const": "complete"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "kind": {
+            "not": {
+              "type": "null"
+            }
+          },
+          "patterns": {
+            "not": {
+              "type": "null"
+            }
+          },
+          "targets": {
+            "not": {
+              "type": "null"
+            }
+          },
+          "fits": {
+            "not": {
+              "type": "null"
+            }
+          },
+          "position": {
+            "not": {
+              "type": "null"
+            }
+          },
+          "end_position": {
+            "not": {
+              "type": "null"
+            }
+          },
+          "side_mode": {
+            "not": {
+              "type": "null"
+            }
+          },
+          "dose_modes": {
+            "not": {
+              "type": "null"
+            }
+          },
+          "default_mode": {
+            "not": {
+              "type": "null"
+            }
+          },
+          "typical": {
+            "not": {
+              "type": "null"
+            }
+          },
+          "setup_s": {
+            "not": {
+              "type": "null"
+            }
+          },
+          "load": {
+            "not": {
+              "type": "null"
+            }
+          },
+          "loadable": {
+            "not": {
+              "type": "null"
+            }
+          },
+          "equipment": {
+            "not": {
+              "type": "null"
+            }
+          },
+          "substitutes": {
+            "not": {
+              "type": "null"
+            }
+          },
+          "related": {
+            "not": {
+              "type": "null"
+            }
+          },
+          "intensity": {
+            "not": {
+              "type": "null"
+            }
+          },
+          "impact": {
+            "not": {
+              "type": "null"
+            }
+          },
+          "skill": {
+            "not": {
+              "type": "null"
+            }
+          },
+          "description": {
+            "not": {
+              "type": "null"
+            }
+          },
+          "cues": {
+            "not": {
+              "type": "null"
+            }
+          },
+          "confidence": {
+            "not": {
+              "type": "null"
+            }
+          },
+          "notes": {
+            "not": {
+              "type": "null"
+            }
+          },
+          "unilateral": {
+            "not": {
+              "type": "null"
+            }
+          },
+          "region": {
+            "not": {
+              "type": "null"
+            }
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "kind": {
+            "type": "null"
+          },
+          "patterns": {
+            "type": "null"
+          },
+          "targets": {
+            "type": "null"
+          },
+          "fits": {
+            "type": "null"
+          },
+          "position": {
+            "type": "null"
+          },
+          "end_position": {
+            "type": "null"
+          },
+          "side_mode": {
+            "type": "null"
+          },
+          "dose_modes": {
+            "type": "null"
+          },
+          "default_mode": {
+            "type": "null"
+          },
+          "typical": {
+            "type": "null"
+          },
+          "rep_s": {
+            "type": "null"
+          },
+          "setup_s": {
+            "type": "null"
+          },
+          "load": {
+            "type": "null"
+          },
+          "loadable": {
+            "type": "null"
+          },
+          "equipment": {
+            "type": "null"
+          },
+          "substitutes": {
+            "type": "null"
+          },
+          "intensity": {
+            "type": "null"
+          },
+          "impact": {
+            "type": "null"
+          },
+          "skill": {
+            "type": "null"
+          },
+          "description": {
+            "type": "null"
+          },
+          "cues": {
+            "type": "null"
+          },
+          "confidence": {
+            "type": "null"
+          },
+          "notes": {
+            "type": "null"
+          },
+          "unilateral": {
+            "type": "null"
+          },
+          "region": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "kind": {
+      "enum": [
+        "strength",
+        "power",
+        "cardio",
+        "skill",
+        "mobility",
+        "stretch",
+        "yoga_pose",
+        "balance",
+        "breath",
+        "rest"
+      ],
+      "description": "What sort of exercise it is (vocab.kinds)."
+    },
+    "pattern": {
+      "enum": [
+        "squat",
+        "lunge",
+        "hinge",
+        "bridge",
+        "push_horizontal",
+        "push_vertical",
+        "pull_horizontal",
+        "pull_vertical",
+        "olympic",
+        "carry",
+        "core_brace",
+        "core_flex",
+        "core_extend",
+        "rotation",
+        "jump",
+        "locomotion",
+        "machine_cardio",
+        "isolation_upper",
+        "isolation_lower",
+        "hang_support",
+        "balance",
+        "joint_mobility",
+        "stretch",
+        "pose_flow",
+        "breath",
+        "rest"
+      ]
+    },
+    "body_area": {
+      "enum": [
+        "neck",
+        "shoulders",
+        "chest",
+        "upper_back",
+        "traps",
+        "lats",
+        "biceps",
+        "triceps",
+        "forearms",
+        "wrists",
+        "elbows",
+        "core",
+        "obliques",
+        "lower_back",
+        "spine",
+        "hips",
+        "hip_flexors",
+        "glutes",
+        "quads",
+        "hamstrings",
+        "inner_thighs",
+        "outer_thighs",
+        "knees",
+        "calves",
+        "shins",
+        "ankles",
+        "feet"
+      ]
+    },
+    "block_kind": {
+      "enum": [
+        "warm_up",
+        "flow",
+        "circuit",
+        "strength_sets",
+        "conditioning",
+        "hold_sequence",
+        "cool_down"
+      ]
+    },
+    "position": {
+      "enum": [
+        "standing",
+        "deep_squat",
+        "kneeling",
+        "all_fours",
+        "plank",
+        "side_plank",
+        "downward_dog",
+        "seated",
+        "supine",
+        "prone",
+        "side_lying",
+        "hanging",
+        "support",
+        "inverted",
+        "on_bench",
+        "on_machine",
+        "other"
+      ]
+    },
+    "dose_mode": {
+      "enum": [
+        "reps",
+        "hold",
+        "work_time",
+        "distance",
+        "calories"
+      ]
+    },
+    "side_mode": {
+      "enum": [
+        "both",
+        "alternating",
+        "one_then_other",
+        "either"
+      ],
+      "description": "How the sides work (vocab.side_modes)."
+    },
+    "equipment_item": {
+      "enum": [
+        "dumbbell",
+        "kettlebell",
+        "barbell",
+        "plates",
+        "plate",
+        "ez_bar",
+        "medicine_ball",
+        "slam_ball",
+        "sandbag",
+        "weight_vest",
+        "any_weight",
+        "band",
+        "mini_band",
+        "jump_rope",
+        "pvc_pipe",
+        "foam_roller",
+        "sliders",
+        "stability_ball",
+        "abmat",
+        "yoga_block",
+        "wedge",
+        "small_ball",
+        "bench",
+        "incline_bench",
+        "box",
+        "step",
+        "chair",
+        "couch",
+        "rack",
+        "pull_up_bar",
+        "rings",
+        "dip_bars",
+        "parallettes",
+        "climbing_rope",
+        "pegboard",
+        "landmine",
+        "wall",
+        "anchor",
+        "foot_anchor",
+        "rower",
+        "bike_erg",
+        "air_bike",
+        "ski_erg",
+        "treadmill",
+        "cable_machine",
+        "ghd",
+        "reverse_hyper",
+        "leg_machine",
+        "sled",
+        "run_route",
+        "open_floor"
+      ]
+    },
+    "attributes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "patterns",
+        "targets",
+        "fits",
+        "position",
+        "end_position",
+        "side_mode",
+        "dose_modes",
+        "default_mode",
+        "typical",
+        "rep_s",
+        "setup_s",
+        "load",
+        "loadable",
+        "equipment",
+        "substitutes",
+        "related",
+        "intensity",
+        "impact",
+        "skill",
+        "description",
+        "cues",
+        "confidence",
+        "notes"
+      ],
+      "description": "The hand-written fields (marked A in data/silver/SILVER.md) of one silver exercise.",
+      "properties": {
+        "kind": {
+          "$ref": "#/$defs/kind"
+        },
+        "patterns": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/pattern"
+          },
+          "minItems": 1,
+          "maxItems": 2,
+          "uniqueItems": true,
+          "description": "The movement pattern; the first is the main one."
+        },
+        "targets": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "primary",
+            "secondary"
+          ],
+          "properties": {
+            "primary": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/body_area"
+              },
+              "minItems": 1,
+              "maxItems": 3,
+              "uniqueItems": true,
+              "description": "The 1 to 3 areas that do most of the work or get most of the stretch."
+            },
+            "secondary": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/body_area"
+              },
+              "uniqueItems": true,
+              "description": "Other areas that clearly work."
+            }
+          }
+        },
+        "fits": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/block_kind"
+          },
+          "uniqueItems": true,
+          "description": "The kinds of block the exercise may be used in (SILVER.md, 'Rules for fits'). warm_up: intensity and skill 2 or less; with load external only when the gym used it in a warm up or its usual way is loaded by a band, a mini band or a PVC pipe alone. circuit: kind strength, power, cardio, skill or balance, skill 2 or less, setup_s 30 or less. cool_down: intensity 1. flow: no equipment, setup_s 0. hold_sequence: has the mode hold, typical.hold_s reaches 20 and kind stretch, yoga_pose, mobility, balance, rest or breath (a strength hold fits circuit or strength_sets)."
+        },
+        "position": {
+          "$ref": "#/$defs/position"
+        },
+        "end_position": {
+          "$ref": "#/$defs/position"
+        },
+        "side_mode": {
+          "$ref": "#/$defs/side_mode"
+        },
+        "unilateral": {
+          "type": "boolean",
+          "description": "Not required and no longer written: the build works it out as side_mode != both. Accepted during the change when it agrees with side_mode."
+        },
+        "dose_modes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/dose_mode"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "default_mode": {
+          "$ref": "#/$defs/dose_mode",
+          "description": "Must be one of dose_modes."
+        },
+        "typical": {
+          "type": "object",
+          "additionalProperties": false,
+          "minProperties": 1,
+          "description": "A usual amount for one set, per mode. reps and hold_s are per side for every side_mode except both. work_s is one continuous stretch of work: for alternating and either both sides share it; for one_then_other it is the time on one side. distance_m and calories are totals. rep_s is one rep on one side. reps for reps, hold_s for hold, work_s for work_time, distance_m for distance, calories for calories. Must hold the default mode.",
+          "properties": {
+            "reps": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "minimum": 0
+              },
+              "minItems": 2,
+              "maxItems": 2,
+              "description": "[low, high]."
+            },
+            "hold_s": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "minimum": 0
+              },
+              "minItems": 2,
+              "maxItems": 2,
+              "description": "[low, high]."
+            },
+            "work_s": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "minimum": 0
+              },
+              "minItems": 2,
+              "maxItems": 2,
+              "description": "[low, high]."
+            },
+            "distance_m": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "minimum": 0
+              },
+              "minItems": 2,
+              "maxItems": 2,
+              "description": "[low, high]."
+            },
+            "calories": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "minimum": 0
+              },
+              "minItems": 2,
+              "maxItems": 2,
+              "description": "[low, high]."
+            }
+          }
+        },
+        "rep_s": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0,
+          "description": "reps and hold_s are per side for every side_mode except both. work_s is one continuous stretch of work: for alternating and either both sides share it; for one_then_other it is the time on one side. distance_m and calories are totals. rep_s is one rep on one side. Null only when reps is not a dose mode."
+        },
+        "setup_s": {
+          "enum": [
+            0,
+            10,
+            20,
+            30,
+            60,
+            120
+          ],
+          "description": "Seconds to get ready before the first rep, for the usual way (the first equipment option)."
+        },
+        "load": {
+          "enum": [
+            "none",
+            "bodyweight",
+            "external",
+            "assisted"
+          ]
+        },
+        "loadable": {
+          "type": "boolean",
+          "description": "True when a person can hold or add weight to make it harder. Link a separate weighted record in related."
+        },
+        "equipment": {
+          "type": "array",
+          "description": "Options; each option is a list of items that are all needed. Empty: nothing is needed. The first option is the usual way. plates always has count 1 (a set of plates) and is listed only with barbell or ez_bar; plate is one plate (the count is the number of plates). rack also when the usual working weight is more than a person can lift into position (a quarter squat). rack when the bar sits on the upper back at a working load, for a bench press and for a lift named from rack; a front-rack or overhead lift from the floor lists no rack. incline_bench, not bench, when the tilt is needed. open_floor only when the exercise travels.",
+          "items": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "item",
+                "count"
+              ],
+              "properties": {
+                "item": {
+                  "$ref": "#/$defs/equipment_item"
+                },
+                "count": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            }
+          }
+        },
+        "substitutes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/slug"
+          },
+          "maxItems": 3,
+          "uniqueItems": true,
+          "description": "Up to 3 silver ids that train the same pattern, best first. With equipment: a substitute uses other, lighter or no equipment, likely at home. Without equipment: up to 2 easier or very similar no-equipment exercises, or empty."
+        },
+        "related": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/slug"
+          },
+          "uniqueItems": true,
+          "description": "Close relatives kept apart. One direction is enough; the build mirrors it."
+        },
+        "intensity": {
+          "enum": [
+            1,
+            2,
+            3
+          ],
+          "description": "1 can talk easily (stretches, mobility, light isolation, easy holds); 2 breathing clearly up (most strength sets and circuit moves); 3 breathing hard (burpees, thrusters, sprints, fast jumps)."
+        },
+        "impact": {
+          "enum": [
+            "none",
+            "low",
+            "high"
+          ]
+        },
+        "skill": {
+          "enum": [
+            1,
+            2,
+            3
+          ],
+          "description": "1 anyone after reading the description, 2 needs practice or a range of motion many adults lack, 3 advanced."
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "cues": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 2,
+          "maxItems": 4
+        },
+        "confidence": {
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

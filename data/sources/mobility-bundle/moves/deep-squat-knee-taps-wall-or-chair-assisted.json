@@ -1,0 +1,41 @@
+{
+  "id": "deep-squat-knee-taps-wall-or-chair-assisted",
+  "name": "Assisted Deep Squat Knee Taps",
+  "kind": "mobility",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+    "knees",
+    "ankles",
+    "quads",
+    "feet",
+    "hips"
+  ],
+  "unilateral": false,
+  "description": "Crouch on the balls of the feet beside a box or chair and rest one hand on it. Lower both knees forward to the mat while the free arm opens out to the side, then rise back into the toe squat.",
+  "cues": [
+    "Use the support only as much as you need.",
+    "Keep the heels up the whole time.",
+    "Move slowly in both directions."
+  ],
+  "mode": "reps",
+  "rep_s": 3.2,
+  "equipment": [
+    "box",
+    "chair"
+  ],
+  "videos": [
+    "369a3b5c12dd469fa67ca613f65595a6"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "mobility",
+    "limits": "The box or chair is not drawn; the figure's arms move freely instead of one hand resting on the support."
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": "deep-squat-knee-taps-no-assistance"
+  },
+  "confidence": "medium",
+  "notes": "Same movement and tempo as deep-squat-knee-taps-no-assistance (about 3.2 s per tap), with one hand on a box. The clip uses a box; the name allows a chair or wall."
+}

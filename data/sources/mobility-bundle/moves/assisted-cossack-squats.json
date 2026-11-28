@@ -1,0 +1,38 @@
+{
+  "id": "assisted-cossack-squats",
+  "name": "Assisted Cossack Squats",
+  "kind": "mobility",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+    "inner_thighs",
+    "hamstrings",
+    "hips",
+    "ankles",
+    "knees"
+  ],
+  "unilateral": false,
+  "description": "Take a very wide stance and put both hands on the mat in front. Bend one knee fully and sit down beside that heel while the other leg stays straight with the toes up. Press back up into a wide fold with the legs nearly straight, then sink to the other side.",
+  "cues": [
+    "Go wider than feels natural.",
+    "Sink until the calf meets the back of the thigh.",
+    "Let the heel lift if it needs to."
+  ],
+  "mode": "flow",
+  "rep_s": 8,
+  "equipment": [],
+  "videos": [
+    "50beae4284644b7ab16a39fb245e919d"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "mobility",
+    "limits": ""
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": "cossack-squat-flow"
+  },
+  "confidence": "medium",
+  "notes": "Filmed from the front at an angle. Same movement as cossack-squat-flow: the hips rise into a wide fold between the sides and the hands stay down. About 4 s per side, 8 s for both. The figure keeps the heel of the bent leg down; the coach lets it lift at times."
+}

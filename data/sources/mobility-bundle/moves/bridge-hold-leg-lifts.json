@@ -1,0 +1,36 @@
+{
+  "id": "bridge-hold-leg-lifts",
+  "name": "Bridge Hold Leg Lifts",
+  "kind": "strength",
+  "position": "supine",
+  "end_position": "supine",
+  "targets": [
+    "glutes",
+    "core",
+    "hamstrings",
+    "hip_flexors"
+  ],
+  "unilateral": false,
+  "description": "Lift the hips into a bridge and keep them there. Raise one knee toward the chest, place the foot back down, then raise the other, keeping the hips level and high.",
+  "cues": [
+    "Keep the hips high and level.",
+    "Move the leg slowly."
+  ],
+  "mode": "reps",
+  "rep_s": 7.5,
+  "equipment": [],
+  "videos": [
+    "07bd8735c97e42e2947a90324f63a7e4"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "own",
+    "limits": ""
+  },
+  "same_as": {
+    "library_id": "bridge-march",
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "Filmed from the side. One lift takes about 3.7 s, so 7.5 s for both legs. The dose counts each side, but the clip always alternates, so unilateral is false. The library bridge-march has no motion file."
+}

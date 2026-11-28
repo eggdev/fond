@@ -1,0 +1,19 @@
+{
+  "id": "seated-internal-hip-rotations",
+  "name": "Seated Internal Hip Rotations",
+  "kind": "mobility",
+  "position": "seated",
+  "end_position": "seated",
+  "targets": ["hips", "glutes", "inner_thighs"],
+  "unilateral": false,
+  "description": "Sit on the mat with the knees bent, the feet planted wider than the hips and the hands on the floor behind you. Let one knee fall inward toward the mat while that foot stays down, lift it back to the middle, then let the other knee fall in.",
+  "cues": ["Keep the chest tall and the feet planted.", "Let the knee sink only as far as the hip allows.", "Bring the knee back up with control."],
+  "mode": "reps",
+  "rep_s": 6.4,
+  "equipment": [],
+  "videos": ["3866805560bc48bfa36220d45a5f7fb9"],
+  "animation": {"status": "done", "motion": "own", "limits": ""},
+  "same_as": {"library_id": null, "mobility_id": null},
+  "confidence": "high",
+  "notes": "Filmed from the front. Each knee drop and return takes about 3.2 s and the sides take turns, so a left-and-right pass is about 6.4 s. It is the inward half of the 90/90 transition with only one knee moving; the other knee stays up."
+}

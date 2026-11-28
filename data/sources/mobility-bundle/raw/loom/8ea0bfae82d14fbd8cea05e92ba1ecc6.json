@@ -1,0 +1,25 @@
+{
+ "provider": "loom",
+ "id": "8ea0bfae82d14fbd8cea05e92ba1ecc6",
+ "share_url": "https://www.loom.com/share/8ea0bfae82d14fbd8cea05e92ba1ecc6",
+ "oembed_url": "https://www.loom.com/v1/oembed?url=https%3A%2F%2Fwww.loom.com%2Fshare%2F8ea0bfae82d14fbd8cea05e92ba1ecc6",
+ "fetched_at": "2026-11-16T15:19:12Z",
+ "status": "ok",
+ "http_status": 200,
+ "error": null,
+ "blocks_linking": 1,
+ "oembed": {
+  "type": "video",
+  "version": "1.0",
+  "html": "<iframe src=\"https://www.loom.com/embed/8ea0bfae82d14fbd8cea05e92ba1ecc6\" frameborder=\"0\" width=\"2560\" height=\"1920\" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>",
+  "height": 1920,
+  "width": 2560,
+  "provider_name": "Loom",
+  "provider_url": "https://www.loom.com",
+  "thumbnail_height": 1920,
+  "thumbnail_width": 2560,
+  "thumbnail_url": "https://cdn.loom.com/sessions/thumbnails/8ea0bfae82d14fbd8cea05e92ba1ecc6-8eed829242460851.gif",
+  "duration": 24.533333,
+  "title": "Laying banded single leg knee drive"
+ }
+}

@@ -1,0 +1,38 @@
+{
+  "id": "side-lying-banded-hip-abduction",
+  "name": "Side Lying Banded Hip Abduction",
+  "kind": "strength",
+  "position": "side_lying",
+  "end_position": "side_lying",
+  "targets": [
+    "glutes",
+    "outer_thighs",
+    "hips"
+  ],
+  "unilateral": true,
+  "description": "Lie on your side with the legs straight and a band around the thighs, head resting on the lower arm. Lift the top leg up against the band, keeping the hips stacked, then lower it slowly.",
+  "cues": [
+    "Do not roll the hips back.",
+    "Lead with the heel.",
+    "Lower slowly, without swinging."
+  ],
+  "mode": "reps",
+  "rep_s": 2.5,
+  "equipment": [
+    "band"
+  ],
+  "videos": [
+    "50b8423c3ede476eb6166655daf3fcb7"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "library",
+    "limits": ""
+  },
+  "same_as": {
+    "library_id": "side-lying-leg-lift",
+    "mobility_id": null
+  },
+  "confidence": "high",
+  "notes": "Edited clip from several angles. About 2.5 s per lift. The band around the thighs is not drawn. The top hand rests on the hip as in the library motion."
+}

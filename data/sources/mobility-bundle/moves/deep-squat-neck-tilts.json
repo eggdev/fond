@@ -1,0 +1,37 @@
+{
+  "id": "deep-squat-neck-tilts",
+  "name": "Deep Squat Neck Tilts",
+  "kind": "mobility",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+    "neck",
+    "upper_back",
+    "hips",
+    "ankles"
+  ],
+  "unilateral": false,
+  "description": "Hold a deep squat with the palms pressed together at the chest. Tip the head so one ear drops toward its shoulder, pause, come back to the middle and tip to the other side.",
+  "cues": [
+    "Keep the shoulders level and down.",
+    "Let the head hang gently; do not pull it.",
+    "Breathe slowly through each tilt."
+  ],
+  "mode": "flow",
+  "rep_s": 6.2,
+  "equipment": [],
+  "videos": [
+    "5e059b88ba7a4aeab9c3a1fb6fedd44b"
+  ],
+  "animation": {
+    "status": "approximate",
+    "motion": "own",
+    "limits": "The figure has no neck: the head tips as one piece from the top of the chest, so the side bend looks stiff."
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "Filmed from the front. About 3 s per side with a short pause, 6.2 s for both sides. The coach's tip text describes a different move (wall angels); the card follows the clip."
+}

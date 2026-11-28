@@ -1,0 +1,36 @@
+{
+ "title": "Ride and kettlebell circuit, 45 minutes",
+ "request": {"minutes": 45, "focus": [], "style": "20 minutes on the Peloton, then kettlebells", "notes": "Defaults used: moderate effort, impact at most low, skill at most 2. The ride opens the session with its own warm up, so there is no warm up block. Then one kettlebell circuit for the upper body and the hinge, and stretches off the bike. Loads in effort words: the profile has no kettlebell weights. Resistance numbers are starting points."},
+ "blocks": [
+  {"kind": "ride", "title": "Peloton: 20 minute intervals", "rest_after_s": 90,
+   "segments": [
+    {"type": "warm_up", "position": "seated", "cadence_rpm": [85, 95], "resistance": [20, 28], "effort": "easy", "seconds": 150, "cue": "Easy spin. Sit tall and find a smooth pedal stroke."},
+    {"repeat": 2, "segments": [
+      {"type": "warm_up", "position": "seated", "cadence_rpm": [95, 105], "resistance": [22, 28], "effort": "easy", "seconds": 15, "name": "Spin-up", "cue": "Quick light legs."},
+      {"type": "warm_up", "position": "seated", "cadence_rpm": [85, 95], "resistance": [20, 28], "effort": "easy", "seconds": 30, "cue": "Back to easy."}]},
+    {"type": "flat", "position": "seated", "cadence_rpm": [85, 95], "resistance": [30, 38], "effort": "moderate", "seconds": 150, "cue": "Add resistance to a steady road you could ride for a long time."},
+    {"repeat": 5, "segments": [
+      {"type": "flat", "position": "seated", "cadence_rpm": [90, 100], "resistance": [36, 42], "effort": "hard", "seconds": 60, "name": "Push", "cue": "Add resistance and hold the cadence: hard, but steady."},
+      {"type": "recovery", "position": "seated", "cadence_rpm": [80, 90], "resistance": [22, 28], "effort": "easy", "seconds": 60, "cue": "Drop the resistance and breathe."}]},
+    {"type": "climb", "position": "standing", "cadence_rpm": [65, 75], "resistance": [48, 55], "effort": "hard", "seconds": 60, "name": "Hill to finish", "cue": "Stand and climb to the top."},
+    {"type": "recovery", "position": "seated", "cadence_rpm": [80, 90], "resistance": [20, 28], "effort": "easy", "seconds": 60, "cue": "Sit down and let the legs spin."},
+    {"type": "cool_down", "position": "seated", "cadence_rpm": [75, 90], "resistance": [18, 25], "effort": "easy", "seconds": 80, "name": "Spin out", "cue": "Slow down before you get off the bike."}
+   ]},
+  {"kind": "circuit", "title": "Kettlebell circuit: squat, press, swing, row, core", "rounds": 4, "rest_between_items_s": 15, "rest_between_rounds_s": 75,
+   "items": [
+    {"exercise_id": "single-arm-kettlebell-front-squat", "mode": "reps", "reps": 6, "load_note": "moderate: a kettlebell you could squat 10 times"},
+    {"exercise_id": "single-arm-press", "mode": "reps", "reps": 8, "equipment_option": 1, "load_note": "moderate: a kettlebell you can press 8 times with 2 left"},
+    {"exercise_id": "russian-kettlebell-swing", "mode": "reps", "reps": 15, "load_note": "moderate to heavy: your heavier kettlebell if the swing stays crisp"},
+    {"exercise_id": "bent-over-kettlebell-row", "mode": "reps", "reps": 12, "load_note": "moderate: one kettlebell in each hand"},
+    {"exercise_id": "plank-pull-through", "mode": "reps", "reps": 6, "equipment_option": 1, "load_note": "light kettlebell"}
+   ]},
+  {"kind": "cool_down", "title": "Cool down: hips, legs and back",
+   "items": [
+    {"exercise_id": "standing-forward-fold", "mode": "hold", "hold_s": 40},
+    {"exercise_id": "low-lunge", "mode": "hold", "hold_s": 30},
+    {"exercise_id": "downward-facing-dog", "mode": "hold", "hold_s": 40},
+    {"exercise_id": "childs-pose", "mode": "hold", "hold_s": 45},
+    {"exercise_id": "supine-spinal-twist", "mode": "hold", "hold_s": 30}
+   ]}
+ ]
+}

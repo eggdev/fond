@@ -1,0 +1,26 @@
+{
+ "exercise_id": "elbow-backward",
+ "note": "Test fixture: standing hold with the old standing arm, elbow in front of the shoulder-hand line (a fault).",
+ "sides": "none",
+ "loop": "hold",
+ "cycle_s": 4.5,
+ "camera": "side",
+ "keyframes": [
+  {
+   "t": 0,
+   "base": "standing",
+   "joints": {
+    "elbow_l": [
+     0.079,
+     1.102,
+     -0.206
+    ],
+    "hand_l": [
+     0.02,
+     0.839,
+     -0.23
+    ]
+   }
+  }
+ ]
+}

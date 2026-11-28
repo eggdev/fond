@@ -1,0 +1,35 @@
+{
+  "id": "dynamic-frogger-stretch",
+  "name": "Dynamic Frogger Stretch",
+  "kind": "mobility",
+  "position": "all_fours",
+  "end_position": "all_fours",
+  "targets": [
+    "inner_thighs",
+    "hips",
+    "hip_flexors"
+  ],
+  "unilateral": false,
+  "description": "Kneel with the knees spread wide and the shins pointing back, hands planted on the mat ahead and the chest low. Rock the hips back toward the heels, then forward past the knees, in a quick, steady rhythm.",
+  "cues": [
+    "Keep the hands planted and the chest low.",
+    "Push the knees wide as the hips rock back."
+  ],
+  "mode": "reps",
+  "rep_s": 1.8,
+  "equipment": [],
+  "videos": [
+    "8333563260d849c2920e4e90d20d3b35"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "own",
+    "limits": ""
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "Gym clip filmed from the front at an angle; about 1.8 s per rock. The coach's text mentions a deep squat with the elbows pushing the knees, but the clip shows a frog rock on the hands, which the motion follows. Close to dynamic-frog-stretch, which rests on the forearms."
+}

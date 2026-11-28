@@ -1,0 +1,19 @@
+{
+  "id": "bodyweight-long-split-lunge",
+  "name": "Bodyweight Long Split Lunge",
+  "kind": "strength",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": ["quads", "knees", "hip_flexors", "ankles", "glutes"],
+  "unilateral": true,
+  "description": "Stand side-on to a wall with one hand on it for balance, the front foot on a low step and the back leg far behind on the ball of the foot. Lower the hips down and forward until the front knee travels over the toes and the back knee is close to the floor, then press back up.",
+  "cues": ["Keep the front heel down on the step.", "Lower slowly and stay tall.", "Use the wall only for balance."],
+  "mode": "reps",
+  "rep_s": 3.0,
+  "equipment": ["step", "wall"],
+  "videos": ["70d796b675d84f0f999c68370f3d4f5b"],
+  "animation": {"status": "done", "motion": "own", "limits": ""},
+  "same_as": {"library_id": null, "mobility_id": null},
+  "confidence": "medium",
+  "notes": "Gym clip with captions, a narrator inset and cuts between a side and a front view. The clip shows the front foot on a low aerobic step (about 15 cm) and the hand of the front-leg side on a wall; the written name and tips do not mention them, so the card follows the clip. About 3 s per rep. Step and wall are not drawn. Close to atg-split-squats-elevated-even-lower-height, which has no wall hand and a lower step."
+}

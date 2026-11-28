@@ -1,0 +1,36 @@
+{
+  "id": "around-the-worlds",
+  "name": "Around the Worlds",
+  "kind": "mobility",
+  "position": "prone",
+  "end_position": "prone",
+  "targets": [
+    "shoulders",
+    "upper_back",
+    "chest"
+  ],
+  "unilateral": false,
+  "description": "Lie face down with the chest slightly raised and both arms stretched out in front, lifted off the mat. Sweep the straight arms out to the sides and down toward the hips, then bend the elbows so the hands meet on the lower back. Reverse the path to return the arms overhead.",
+  "cues": [
+    "Keep the arms off the floor all the way round.",
+    "Move slowly and keep the neck long.",
+    "Squeeze the shoulder blades as the hands reach the back."
+  ],
+  "mode": "reps",
+  "rep_s": 8.7,
+  "equipment": [],
+  "videos": [
+    "f12286f455f74766a984b02727ff4f22"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "own",
+    "limits": "The turn of the upper arm and the palm direction during the sweep are not visible."
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "Filmed from the head end. One full pass (overhead to lower back and back again) takes about 8.7 s. Similar shape to prone-shoulder-hand-touches, but here both arms move together and start overhead, so it has its own motion."
+}

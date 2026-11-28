@@ -1,0 +1,25 @@
+{
+ "provider": "loom",
+ "id": "3e7c0787a423408f8a50dd71b9822d99",
+ "share_url": "https://www.loom.com/share/3e7c0787a423408f8a50dd71b9822d99",
+ "oembed_url": "https://www.loom.com/v1/oembed?url=https%3A%2F%2Fwww.loom.com%2Fshare%2F3e7c0787a423408f8a50dd71b9822d99",
+ "fetched_at": "2026-11-16T15:18:00Z",
+ "status": "ok",
+ "http_status": 200,
+ "error": null,
+ "blocks_linking": 1,
+ "oembed": {
+  "type": "video",
+  "version": "1.0",
+  "html": "<iframe src=\"https://www.loom.com/embed/3e7c0787a423408f8a50dd71b9822d99\" frameborder=\"0\" width=\"2560\" height=\"1920\" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>",
+  "height": 1920,
+  "width": 2560,
+  "provider_name": "Loom",
+  "provider_url": "https://www.loom.com",
+  "thumbnail_height": 1920,
+  "thumbnail_width": 2560,
+  "thumbnail_url": "https://cdn.loom.com/sessions/thumbnails/3e7c0787a423408f8a50dd71b9822d99-b3ba3bbc4d7e7514.gif",
+  "duration": 51.033333,
+  "title": "Midline Banded Lunge"
+ }
+}

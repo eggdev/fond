@@ -1,0 +1,137 @@
+{
+ "collection_id": "166c91ea-b7d8-8181-9349-000b43b2d436",
+ "space_id": "019b632e-922c-48ad-af10-8a1b2eba47a8",
+ "view_id": "166c91ea-b7d8-81ea-8182-000c50200e18",
+ "fetched_at": "2026-11-16T15:10:37Z",
+ "row_ids": [
+  "166c91ea-b7d8-811b-a794-d59ce25cee5c",
+  "166c91ea-b7d8-819c-908b-e1acf883d23c",
+  "166c91ea-b7d8-81bd-838d-d2d62a289a8e",
+  "166c91ea-b7d8-81ee-9ac3-eb1acce0b199",
+  "166c91ea-b7d8-816f-b59a-f9edb7d60e36",
+  "166c91ea-b7d8-8157-a0a6-f254cad1dc25",
+  "166c91ea-b7d8-8153-aa98-c3c8a68f6859",
+  "166c91ea-b7d8-8118-a893-db8099da408e",
+  "166c91ea-b7d8-8188-b45b-d553b1df0a4b",
+  "166c91ea-b7d8-8119-bbee-ceebfb0cd8c2",
+  "166c91ea-b7d8-8127-b234-e779e7151ed6",
+  "166c91ea-b7d8-81bd-b8f9-d141a5769110",
+  "166c91ea-b7d8-815d-827f-f85f9ec1b33a",
+  "166c91ea-b7d8-8171-a8ec-f63c0e5429ec",
+  "166c91ea-b7d8-815f-a559-ed7dbcced0ca",
+  "166c91ea-b7d8-8145-b3b4-c7c6518c7baa",
+  "166c91ea-b7d8-8144-95b3-e490de365670",
+  "166c91ea-b7d8-81f0-88a2-c84edbfb8cfc",
+  "166c91ea-b7d8-81dd-8186-eb79b6f5ee76",
+  "166c91ea-b7d8-81f7-9a93-d418737f6b58",
+  "166c91ea-b7d8-8139-b614-eb73e500a341",
+  "166c91ea-b7d8-8107-b66e-dff8499e7d3a",
+  "166c91ea-b7d8-8168-a2e4-e5cdb99b61ee",
+  "166c91ea-b7d8-8180-a038-d11653bc248d",
+  "166c91ea-b7d8-81ae-93dd-d1eb6fe026cc",
+  "166c91ea-b7d8-812e-a657-e78dbddad28b",
+  "166c91ea-b7d8-8139-b2eb-d7ccab4923a0",
+  "166c91ea-b7d8-8121-b010-f350634353de",
+  "166c91ea-b7d8-8159-b9e7-fd5271cfbf54",
+  "166c91ea-b7d8-81d7-aa5b-cce78b0b6e20",
+  "166c91ea-b7d8-81b1-b114-cba0bcbcd214"
+ ],
+ "total": 31,
+ "has_more": false,
+ "error": null,
+ "groups": [
+  {
+   "view_id": "166c91ea-b7d8-81ea-8182-000c50200e18",
+   "group_by": {
+    "sort": {
+     "type": "manual"
+    },
+    "type": "multi_select",
+    "property": "[_eA",
+    "hideEmptyGroups": true
+   },
+   "error": null,
+   "groups": [
+    {
+     "value": {
+      "type": "multi_select",
+      "value": "Week 1"
+     },
+     "row_ids": [
+      "166c91ea-b7d8-811b-a794-d59ce25cee5c",
+      "166c91ea-b7d8-816f-b59a-f9edb7d60e36",
+      "166c91ea-b7d8-815f-a559-ed7dbcced0ca",
+      "166c91ea-b7d8-8145-b3b4-c7c6518c7baa",
+      "166c91ea-b7d8-8144-95b3-e490de365670",
+      "166c91ea-b7d8-8139-b614-eb73e500a341",
+      "166c91ea-b7d8-81ae-93dd-d1eb6fe026cc",
+      "166c91ea-b7d8-81b1-b114-cba0bcbcd214"
+     ],
+     "has_more": false,
+     "count": 8
+    },
+    {
+     "value": {
+      "type": "multi_select",
+      "value": "Week 2"
+     },
+     "row_ids": [
+      "166c91ea-b7d8-819c-908b-e1acf883d23c",
+      "166c91ea-b7d8-81ee-9ac3-eb1acce0b199",
+      "166c91ea-b7d8-8188-b45b-d553b1df0a4b",
+      "166c91ea-b7d8-8127-b234-e779e7151ed6",
+      "166c91ea-b7d8-81f0-88a2-c84edbfb8cfc",
+      "166c91ea-b7d8-8107-b66e-dff8499e7d3a",
+      "166c91ea-b7d8-812e-a657-e78dbddad28b"
+     ],
+     "has_more": false,
+     "count": 7
+    },
+    {
+     "value": {
+      "type": "multi_select",
+      "value": "Week 3"
+     },
+     "row_ids": [
+      "166c91ea-b7d8-81bd-838d-d2d62a289a8e",
+      "166c91ea-b7d8-8118-a893-db8099da408e",
+      "166c91ea-b7d8-8119-bbee-ceebfb0cd8c2",
+      "166c91ea-b7d8-81bd-b8f9-d141a5769110",
+      "166c91ea-b7d8-81dd-8186-eb79b6f5ee76",
+      "166c91ea-b7d8-8168-a2e4-e5cdb99b61ee",
+      "166c91ea-b7d8-8139-b2eb-d7ccab4923a0"
+     ],
+     "has_more": false,
+     "count": 7
+    },
+    {
+     "value": {
+      "type": "multi_select",
+      "value": "Week 4"
+     },
+     "row_ids": [
+      "166c91ea-b7d8-8157-a0a6-f254cad1dc25",
+      "166c91ea-b7d8-8153-aa98-c3c8a68f6859",
+      "166c91ea-b7d8-815d-827f-f85f9ec1b33a",
+      "166c91ea-b7d8-8171-a8ec-f63c0e5429ec",
+      "166c91ea-b7d8-81f7-9a93-d418737f6b58",
+      "166c91ea-b7d8-8180-a038-d11653bc248d",
+      "166c91ea-b7d8-8121-b010-f350634353de",
+      "166c91ea-b7d8-8159-b9e7-fd5271cfbf54",
+      "166c91ea-b7d8-81d7-aa5b-cce78b0b6e20"
+     ],
+     "has_more": false,
+     "count": 9
+    },
+    {
+     "value": {
+      "type": "multi_select"
+     },
+     "row_ids": [],
+     "has_more": null,
+     "count": null
+    }
+   ]
+  }
+ ]
+}

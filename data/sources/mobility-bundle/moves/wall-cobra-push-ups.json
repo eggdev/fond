@@ -1,0 +1,26 @@
+{
+  "id": "wall-cobra-push-ups",
+  "name": "Wall Cobra Push-Up",
+  "kind": "mobility",
+  "position": "prone",
+  "end_position": "prone",
+  "targets": ["spine", "lower_back", "quads", "hip_flexors", "chest", "shoulders"],
+  "unilateral": false,
+  "description": "Lie face down with the knees near a wall and the shins resting straight up against it. With the hands under the shoulders, press the chest up into a high cobra while the hips stay down, then lower slowly. Bent knees add a stretch to the front of the thighs.",
+  "cues": ["Move the knees away from the wall if the stretch is too strong.", "Keep the shoulders away from the ears.", "Keep the glutes tight on every rep."],
+  "mode": "reps",
+  "rep_s": 5,
+  "equipment": ["wall"],
+  "videos": ["2553f3f4bf81462ba6495e6f7e214d81"],
+  "animation": {
+    "status": "done",
+    "motion": "own",
+    "limits": "The back bend is drawn as a straight torso tilted up from the hips."
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "Same press as cobra-push-ups but with the shins on a wall; slower, about 5 s per rep with a pause at the top. Filmed from the side. The motion was made from the cobra-push-ups motion with the knees bent. The wall is not drawn, so the raised shins seem to float."
+}

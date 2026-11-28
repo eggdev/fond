@@ -1,0 +1,718 @@
+{
+  "video_id": "gfMJlEb9KK0",
+  "title": "20 Min Pilates Workout For Thighs, Butt & Legs | Sculpt Graceful Curves & Strength FAST",
+  "url": "https://www.youtube.com/watch?v=gfMJlEb9KK0",
+  "duration_s": 1302,
+  "workout_start_s": 104,
+  "workout_end_s": 1150,
+  "style": "pilates",
+  "focus": [
+    "inner_thighs",
+    "outer_thighs",
+    "glutes",
+    "core"
+  ],
+  "equipment": [],
+  "notes": "An app advertisement runs from 0:00 to 0:13 and from 1:14 to 1:39. The side-lying and kneeling leg series is done on one side, then repeated on the other side in reverse order. The instructor does not name the first side; on the second side she kneels on the right knee. An apparel message and an unrelated film trailer follow the workout from 19:55.",
+  "segments": [
+    {
+      "n": 1,
+      "start_s": 104,
+      "end_s": 157,
+      "phase": "warmup",
+      "name": "Seated Forward Fold",
+      "exercise_id": "seated-forward-fold",
+      "kind": "stretch",
+      "mode": "hold",
+      "position": "seated",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "hamstrings",
+        "lower_back"
+      ],
+      "description": "Sit at the front of the mat with both legs straight in front. Inhale to lengthen, then exhale and fold forward, holding the toes, the ankles or under the knees.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 2,
+      "start_s": 157,
+      "end_s": 219,
+      "phase": "warmup",
+      "name": "Roll Up",
+      "exercise_id": "roll-up",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "seated",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "core",
+        "spine"
+      ],
+      "description": "From sitting with straight legs, roll down one vertebra at a time to lie on the back. Inhale, then exhale, reach the arms forward, tuck the chin and roll back up to fold over the legs. Roll down slowly again.",
+      "cues": [
+        "Keep the legs straight",
+        "Move with control and precision"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 3,
+      "start_s": 219,
+      "end_s": 241,
+      "phase": "main",
+      "name": "Supine Hamstring Stretch",
+      "exercise_id": "supine-hamstring-stretch",
+      "kind": "stretch",
+      "mode": "hold",
+      "position": "supine",
+      "side": "left",
+      "reps": null,
+      "targets": [
+        "hamstrings",
+        "calves"
+      ],
+      "description": "Lie on the back and pull the left knee into the chest. Hold under the knee and extend the leg up to the sky.",
+      "cues": [
+        "Flex the foot to feel it deeper in the calf"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 4,
+      "start_s": 241,
+      "end_s": 282,
+      "phase": "main",
+      "name": "Single Leg Circle",
+      "exercise_id": "single-leg-circle",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "left",
+      "reps": null,
+      "variation": "circling outward first",
+      "targets": [
+        "inner_thighs",
+        "hips",
+        "core"
+      ],
+      "description": "Lie on the back with the arms open and the left leg pointing up, turned out from the hip. Circle the leg out, down and around back to center.",
+      "cues": [
+        "Turn the knee out so the heel comes toward the face",
+        "Keep the hips still",
+        "Do not arch the back off the mat"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 5,
+      "start_s": 282,
+      "end_s": 302,
+      "phase": "main",
+      "name": "Single Leg Circle",
+      "exercise_id": "single-leg-circle",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "left",
+      "reps": 5,
+      "variation": "crossing the body first",
+      "targets": [
+        "inner_thighs",
+        "hips",
+        "core"
+      ],
+      "description": "Lie on the back with the arms open and the left leg pointing up. Circle the leg across the body, down and around back to center.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 6,
+      "start_s": 302,
+      "end_s": 314,
+      "phase": "main",
+      "name": "Supine Hamstring Stretch",
+      "exercise_id": "supine-hamstring-stretch",
+      "kind": "stretch",
+      "mode": "hold",
+      "position": "supine",
+      "side": "right",
+      "reps": null,
+      "targets": [
+        "hamstrings"
+      ],
+      "description": "Lie on the back, pull the right knee into the chest and extend the leg up. Hold for a breath or two.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 7,
+      "start_s": 314,
+      "end_s": 336,
+      "phase": "main",
+      "name": "Single Leg Circle",
+      "exercise_id": "single-leg-circle",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "right",
+      "reps": 3,
+      "variation": "circling outward first",
+      "targets": [
+        "inner_thighs",
+        "hips",
+        "core"
+      ],
+      "description": "Lie on the back with the arms open and the right leg pointing up. Circle the leg out, down and around back to center.",
+      "cues": [
+        "Keep the hips still",
+        "Move only from the hip socket"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 8,
+      "start_s": 336,
+      "end_s": 353,
+      "phase": "main",
+      "name": "Single Leg Circle",
+      "exercise_id": "single-leg-circle",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "right",
+      "reps": 4,
+      "variation": "crossing the body first",
+      "targets": [
+        "inner_thighs",
+        "hips",
+        "core"
+      ],
+      "description": "Lie on the back with the arms open and the right leg pointing up. Circle the leg across the body, down and around back to center.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 9,
+      "start_s": 358,
+      "end_s": 435,
+      "phase": "main",
+      "name": "Butterfly Bridge",
+      "exercise_id": "butterfly-bridge",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "both",
+      "reps": null,
+      "variation": "knees close and open at the top",
+      "targets": [
+        "glutes",
+        "inner_thighs",
+        "hamstrings"
+      ],
+      "description": "Lie on the back with the soles of the feet together and the knees open wide. Lift the hips as high as you can, bring the knees together, open them wide again, then lower the hips.",
+      "cues": [
+        "Squeeze the glutes as you lift",
+        "Move with control; do not rush",
+        "Keep the weight on the outer edges of the feet so the soles stay together"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 10,
+      "start_s": 435,
+      "end_s": 450,
+      "phase": "main",
+      "name": "Butterfly Bridge Knee Squeeze",
+      "exercise_id": "butterfly-bridge",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "both",
+      "reps": 10,
+      "targets": [
+        "inner_thighs",
+        "glutes"
+      ],
+      "description": "Hold the hips lifted with the soles of the feet together. Close the knees together and open them wide again.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 11,
+      "start_s": 450,
+      "end_s": 470,
+      "phase": "main",
+      "name": "Butterfly Bridge",
+      "exercise_id": "butterfly-bridge",
+      "kind": "strength",
+      "mode": "pulse",
+      "position": "supine",
+      "side": "both",
+      "reps": 16,
+      "targets": [
+        "glutes",
+        "inner_thighs"
+      ],
+      "description": "Keep the hips lifted with the soles together and the knees open, arms down by the sides. Pulse the hips up in small movements.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 12,
+      "start_s": 477,
+      "end_s": 531,
+      "phase": "main",
+      "name": "Side-Lying Inner Thigh Lift",
+      "exercise_id": "side-lying-inner-thigh-lift",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "side_lying",
+      "side": "side_a",
+      "reps": null,
+      "targets": [
+        "inner_thighs",
+        "core"
+      ],
+      "description": "Lie on one side with the top leg bent and resting in front of the body and the bottom leg straight. With the front hand on the mat, lift the bottom leg a little and lower it.",
+      "cues": [
+        "Pull the navel to the spine",
+        "Keep the movement very small"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 13,
+      "start_s": 531,
+      "end_s": 555,
+      "phase": "main",
+      "name": "Side-Lying Inner Thigh Arc",
+      "exercise_id": "side-lying-inner-thigh-arc",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "side_lying",
+      "side": "side_a",
+      "reps": 10,
+      "targets": [
+        "inner_thighs",
+        "core"
+      ],
+      "description": "Lying on the side with the top leg bent in front, keep the bottom leg lifted. Dip the foot down and up toward the front corner of the mat, then down and up toward the back, like drawing a smile.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 14,
+      "start_s": 555,
+      "end_s": 568,
+      "phase": "main",
+      "name": "Side-Lying Inner Thigh Lift",
+      "exercise_id": "side-lying-inner-thigh-lift",
+      "kind": "strength",
+      "mode": "pulse",
+      "position": "side_lying",
+      "side": "side_a",
+      "reps": 20,
+      "targets": [
+        "inner_thighs"
+      ],
+      "description": "Lying on the side with the top leg bent in front, hold the bottom leg lifted and pump it up in tiny pulses.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 15,
+      "start_s": 568,
+      "end_s": 616,
+      "phase": "main",
+      "name": "Side-Lying Double Leg Lift",
+      "exercise_id": "side-lying-double-leg-lift",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "side_lying",
+      "side": "side_a",
+      "reps": null,
+      "variation": "top leg lifts first, bottom leg joins",
+      "targets": [
+        "inner_thighs",
+        "obliques",
+        "outer_thighs"
+      ],
+      "description": "Lie on the side with both legs straight. Lift the top leg, lift the bottom leg to meet it, then lower both legs together.",
+      "cues": [
+        "Feel the side abs engage as you lift"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 16,
+      "start_s": 616,
+      "end_s": 640,
+      "phase": "main",
+      "name": "Side-Lying Leg Lift",
+      "exercise_id": "side-lying-leg-lift",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "side_lying",
+      "side": "side_a",
+      "reps": 10,
+      "targets": [
+        "outer_thighs",
+        "glutes"
+      ],
+      "description": "Lie on the side with both legs straight. Kick the top leg up high, then lower it with control.",
+      "cues": [
+        "Lower with control",
+        "Stay centered"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 17,
+      "start_s": 642,
+      "end_s": 676,
+      "phase": "main",
+      "name": "Kneeling Side Leg Lift",
+      "exercise_id": "kneeling-side-plank-leg-lift",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "kneeling",
+      "side": "side_a",
+      "reps": 10,
+      "variation": "hand behind the head",
+      "targets": [
+        "outer_thighs",
+        "glutes",
+        "obliques"
+      ],
+      "description": "Come up onto the bottom knee and hand with the top leg extended straight out to the side. Place the free hand behind the head. Lift the top leg and lower it.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 18,
+      "start_s": 676,
+      "end_s": 700,
+      "phase": "main",
+      "name": "Kneeling Side Leg Lift",
+      "exercise_id": "kneeling-side-plank-leg-lift",
+      "kind": "strength",
+      "mode": "pulse",
+      "position": "kneeling",
+      "side": "side_a",
+      "reps": 10,
+      "variation": "double pump at the top, arm extended",
+      "targets": [
+        "outer_thighs",
+        "glutes",
+        "obliques"
+      ],
+      "description": "On the bottom knee and hand with the top leg extended to the side and the top arm reaching long, lift the leg with two small pumps at the top, then lower it.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 19,
+      "start_s": 700,
+      "end_s": 738,
+      "phase": "main",
+      "name": "Kneeling Side Leg Bend and Extend",
+      "exercise_id": "kneeling-side-leg-bend-and-extend",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "kneeling",
+      "side": "side_a",
+      "reps": null,
+      "targets": [
+        "outer_thighs",
+        "glutes",
+        "quads"
+      ],
+      "description": "On the bottom knee and hand with the top leg lifted, bend the top knee and bring it beside the bottom knee. Open the knee back out at hip height and kick the leg straight.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 20,
+      "start_s": 738,
+      "end_s": 747,
+      "phase": "main",
+      "name": "Kneeling Side Leg Lift",
+      "exercise_id": "kneeling-side-plank-leg-lift",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "kneeling",
+      "side": "side_a",
+      "reps": null,
+      "variation": "arm extended",
+      "targets": [
+        "outer_thighs",
+        "glutes",
+        "obliques"
+      ],
+      "description": "On the bottom knee and hand, hold the top leg straight and lifted with the top arm reaching long for five seconds.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 21,
+      "start_s": 757,
+      "end_s": 793,
+      "phase": "main",
+      "name": "Kneeling Side Leg Bend and Extend",
+      "exercise_id": "kneeling-side-leg-bend-and-extend",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "kneeling",
+      "side": "side_b",
+      "reps": null,
+      "targets": [
+        "outer_thighs",
+        "glutes",
+        "quads"
+      ],
+      "description": "Kneel on the right knee and hand with the top leg lifted. Bend the top knee and bring it beside the bottom knee, then open it back out at hip height and kick the leg straight.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 22,
+      "start_s": 793,
+      "end_s": 799,
+      "phase": "main",
+      "name": "Kneeling Side Leg Lift",
+      "exercise_id": "kneeling-side-plank-leg-lift",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "kneeling",
+      "side": "side_b",
+      "reps": null,
+      "targets": [
+        "outer_thighs",
+        "glutes",
+        "obliques"
+      ],
+      "description": "On the bottom knee and hand, hold the top leg straight and lifted for five seconds.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 23,
+      "start_s": 799,
+      "end_s": 826,
+      "phase": "main",
+      "name": "Kneeling Side Leg Lift",
+      "exercise_id": "kneeling-side-plank-leg-lift",
+      "kind": "strength",
+      "mode": "pulse",
+      "position": "kneeling",
+      "side": "side_b",
+      "reps": null,
+      "variation": "toe tap, then double pump at the top",
+      "targets": [
+        "outer_thighs",
+        "glutes",
+        "obliques"
+      ],
+      "description": "On the bottom knee and hand with the free hand behind the head, tap the toe of the top leg on the mat. Lift the leg and pump it twice at the top.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 24,
+      "start_s": 826,
+      "end_s": 847,
+      "phase": "main",
+      "name": "Kneeling Side Leg Lift",
+      "exercise_id": "kneeling-side-plank-leg-lift",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "kneeling",
+      "side": "side_b",
+      "reps": 10,
+      "variation": "hand behind the head",
+      "targets": [
+        "outer_thighs",
+        "glutes",
+        "obliques"
+      ],
+      "description": "On the bottom knee and hand with the top leg extended to the side, lift the top leg and lower it in single lifts.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 25,
+      "start_s": 856,
+      "end_s": 890,
+      "phase": "main",
+      "name": "Side-Lying Leg Lift",
+      "exercise_id": "side-lying-leg-lift",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "side_lying",
+      "side": "side_b",
+      "reps": 10,
+      "targets": [
+        "outer_thighs",
+        "glutes",
+        "inner_thighs"
+      ],
+      "description": "Lie on the side aligned along the mat with the front hand on the floor. Kick the top leg up high, then lower it with control.",
+      "cues": [
+        "Engage the inner thigh as the leg comes down"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 26,
+      "start_s": 890,
+      "end_s": 931,
+      "phase": "main",
+      "name": "Side-Lying Double Leg Lift",
+      "exercise_id": "side-lying-double-leg-lift",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "side_lying",
+      "side": "side_b",
+      "reps": null,
+      "variation": "top leg lifts first, bottom leg joins",
+      "targets": [
+        "inner_thighs",
+        "obliques",
+        "outer_thighs"
+      ],
+      "description": "Lie on the side with both legs straight and the front hand on the floor. Lift the top leg a little, lift the bottom leg to meet it, then lower both legs together.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 27,
+      "start_s": 931,
+      "end_s": 937,
+      "phase": "main",
+      "name": "Side-Lying Double Leg Lift",
+      "exercise_id": "side-lying-double-leg-lift",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "side_lying",
+      "side": "side_b",
+      "reps": null,
+      "targets": [
+        "inner_thighs",
+        "obliques"
+      ],
+      "description": "Lie on the side and hold both straight legs lifted together off the mat.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 28,
+      "start_s": 937,
+      "end_s": 980,
+      "phase": "main",
+      "name": "Side-Lying Inner Thigh Lift",
+      "exercise_id": "side-lying-inner-thigh-lift",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "side_lying",
+      "side": "side_b",
+      "reps": null,
+      "targets": [
+        "inner_thighs",
+        "core"
+      ],
+      "description": "Lie on the side with the top leg bent and resting in front and the bottom leg straight along the center of the mat. Lift the bottom leg and lower it.",
+      "cues": [
+        "Lift as high as you can from the inner thigh"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 29,
+      "start_s": 980,
+      "end_s": 998,
+      "phase": "main",
+      "name": "Side-Lying Inner Thigh Lift",
+      "exercise_id": "side-lying-inner-thigh-lift",
+      "kind": "strength",
+      "mode": "pulse",
+      "position": "side_lying",
+      "side": "side_b",
+      "reps": 20,
+      "targets": [
+        "inner_thighs"
+      ],
+      "description": "Lying on the side with the top leg bent in front, hold the bottom leg lifted and pulse it up in small movements.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 30,
+      "start_s": 998,
+      "end_s": 1019,
+      "phase": "main",
+      "name": "Side-Lying Inner Thigh Arc",
+      "exercise_id": "side-lying-inner-thigh-arc",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "side_lying",
+      "side": "side_b",
+      "reps": 10,
+      "targets": [
+        "inner_thighs",
+        "core"
+      ],
+      "description": "Lying on the side with the top leg bent in front, keep the bottom leg lifted. Sweep the foot forward, down and back, like drawing a smile.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 31,
+      "start_s": 1031,
+      "end_s": 1135,
+      "phase": "cooldown",
+      "name": "Neck Pull",
+      "exercise_id": "neck-pull",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "seated",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "core",
+        "hamstrings",
+        "spine"
+      ],
+      "description": "Sit with the legs straight and the hands behind the head. Fold forward with the elbows in to stretch, roll up one vertebra at a time to a straight back, open the elbows and slowly lean back, then roll down to the mat. Exhale and curl back up.",
+      "cues": [
+        "Pull the elbows in as you fold forward",
+        "Engage the core as you lean back",
+        "On the last one, hold the forward stretch longer"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 32,
+      "start_s": 1135,
+      "end_s": 1150,
+      "phase": "cooldown",
+      "name": "Supine Full-Body Stretch",
+      "exercise_id": "supine-full-body-stretch",
+      "kind": "stretch",
+      "mode": "hold",
+      "position": "supine",
+      "side": "both",
+      "reps": null,
+      "variation": "knees can bend and fall open",
+      "targets": [
+        "full_body",
+        "inner_thighs"
+      ],
+      "description": "Lie on the back and reach the arms overhead for a big stretch. You can bend the knees and let them fall open to stretch the inner thighs.",
+      "cues": [],
+      "confidence": "medium"
+    }
+  ]
+}

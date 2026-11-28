@@ -1,0 +1,39 @@
+{
+  "id": "shoulder-extension-wall-half-squats",
+  "name": "Shoulder Extension Wall Half Squats",
+  "kind": "mobility",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+    "shoulders",
+    "chest",
+    "arms",
+    "quads"
+  ],
+  "unilateral": false,
+  "description": "Stand a short step in front of a wall, facing away from it, and reach both hands back and up to press the palms on the wall. Keep the hands there and bend the knees to a half squat, which pulls the arms further behind you. Straighten the legs and repeat.",
+  "cues": [
+    "Hands closer together makes it harder.",
+    "Move slowly and with control.",
+    "Stop short of sharp shoulder pain."
+  ],
+  "mode": "reps",
+  "rep_s": 3.3,
+  "equipment": [
+    "wall"
+  ],
+  "videos": [
+    "3c482338af964142bb81666f43444e14"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "own",
+    "limits": ""
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "Filmed from behind at an angle. About 3.3 s per rep. The wall is not drawn; the hands stay where it would be. The figure's arms are slightly bent at the top and straight at the bottom."
+}

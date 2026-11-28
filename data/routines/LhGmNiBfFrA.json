@@ -1,0 +1,426 @@
+{
+  "video_id": "LhGmNiBfFrA",
+  "title": "Ultimate Pilates 10 Minute Workout | Gym Is Cancelled But Your Fitness Is Not",
+  "url": "https://www.youtube.com/watch?v=LhGmNiBfFrA",
+  "duration_s": 826,
+  "workout_start_s": 95,
+  "workout_end_s": 686,
+  "style": "pilates",
+  "focus": [
+    "core",
+    "glutes",
+    "hamstrings",
+    "calves"
+  ],
+  "equipment": [],
+  "notes": "The roll-up, single-leg bridge and scissors series is done first with the left leg (3:39 to 6:20) and then with the right leg (6:24 to 9:25). A trailer for a different program plays from 12:27.",
+  "segments": [
+    {
+      "n": 1,
+      "start_s": 95,
+      "end_s": 108,
+      "phase": "warmup",
+      "name": "Rib Cage Breathing",
+      "exercise_id": "rib-cage-breathing",
+      "kind": "breath",
+      "mode": "hold",
+      "position": "supine",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "core"
+      ],
+      "description": "Lie on the back with the hands on the ribs. Inhale deeply, then exhale and press the spine into the floor.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 2,
+      "start_s": 108,
+      "end_s": 174,
+      "phase": "main",
+      "name": "Hundred",
+      "exercise_id": "hundred",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "both",
+      "reps": 100,
+      "targets": [
+        "core",
+        "shoulders"
+      ],
+      "description": "Lie on the back with the legs in tabletop or extended. Curl the head and shoulders up, reach the arms forward just off the mat and pump them up and down, inhaling for five beats and exhaling for five.",
+      "cues": [
+        "Extend the legs to make it harder"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 3,
+      "start_s": 174,
+      "end_s": 219,
+      "phase": "main",
+      "name": "Double Leg Stretch",
+      "exercise_id": "double-leg-stretch",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "both",
+      "reps": 10,
+      "targets": [
+        "core"
+      ],
+      "description": "Curl into a small ball with the knees to the chest and the head lifted. Inhale and extend the legs and arms away from each other, then exhale, circle the arms around and draw the knees back in.",
+      "cues": [
+        "Do not let the lower back arch as the legs extend",
+        "Pull the navel into the spine"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 4,
+      "start_s": 219,
+      "end_s": 290,
+      "phase": "main",
+      "name": "Single-Leg Roll-Up",
+      "exercise_id": "single-leg-roll-up",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "left",
+      "reps": null,
+      "targets": [
+        "core",
+        "quads",
+        "hamstrings"
+      ],
+      "description": "Lie on the back with the feet planted, then extend the left leg up with the knees side by side. Reach the arms overhead, exhale and sweep them forward to roll up, then roll back down one vertebra at a time.",
+      "cues": [
+        "Keep the lifted leg straight to engage the quad",
+        "Use the momentum of the arms",
+        "Try to touch the toes at the top"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 5,
+      "start_s": 290,
+      "end_s": 323,
+      "phase": "main",
+      "name": "Single-Leg Bridge Kick",
+      "exercise_id": "single-leg-bridge-kick",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "left",
+      "reps": null,
+      "targets": [
+        "glutes",
+        "hamstrings"
+      ],
+      "description": "With the arms by the sides and one foot planted close to the hips, lift the pelvis as high as you can with the left leg straight. Lower the straight leg toward the floor, then kick it back up.",
+      "cues": [
+        "Keep both hips lifted the whole time",
+        "Kick with power"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 6,
+      "start_s": 323,
+      "end_s": 342,
+      "phase": "main",
+      "name": "Single-Leg Bridge",
+      "exercise_id": "single-leg-glute-bridge",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "left",
+      "reps": null,
+      "variation": "flex and point the lifted foot",
+      "targets": [
+        "calves",
+        "glutes",
+        "hamstrings"
+      ],
+      "description": "Hold the single-leg bridge with the left leg reaching straight up. Flex and point the lifted foot.",
+      "cues": [
+        "Reach the top foot toward the ceiling",
+        "Keep the hips high"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 7,
+      "start_s": 342,
+      "end_s": 360,
+      "phase": "main",
+      "name": "Single-Leg Bridge",
+      "exercise_id": "single-leg-glute-bridge",
+      "kind": "strength",
+      "mode": "pulse",
+      "position": "supine",
+      "side": "left",
+      "reps": null,
+      "variation": "hip pulses with the left leg lifted",
+      "targets": [
+        "glutes",
+        "hamstrings"
+      ],
+      "description": "Keeping the left leg lifted, pulse the hips up in small movements.",
+      "cues": [
+        "Top foot flexed or pointed"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 8,
+      "start_s": 360,
+      "end_s": 380,
+      "phase": "main",
+      "name": "Scissors",
+      "exercise_id": "scissors",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "alternating",
+      "reps": 10,
+      "targets": [
+        "core",
+        "hamstrings"
+      ],
+      "description": "Lower the hips, curl the chest up with the arms reaching forward and extend both legs straight, one up and one low. Switch the legs in a scissor motion.",
+      "cues": [
+        "Keep the legs straight"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 9,
+      "start_s": 384,
+      "end_s": 450,
+      "phase": "main",
+      "name": "Single-Leg Roll-Up",
+      "exercise_id": "single-leg-roll-up",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "right",
+      "reps": null,
+      "targets": [
+        "core",
+        "quads",
+        "hamstrings"
+      ],
+      "description": "Lie on the back with the feet planted, then extend the right leg up with the knees side by side. Reach the arms overhead, exhale and press them forward to roll up, then roll back down one vertebra at a time.",
+      "cues": [
+        "Keep the lifted leg extended",
+        "Move slow and controlled"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 10,
+      "start_s": 450,
+      "end_s": 486,
+      "phase": "main",
+      "name": "Single-Leg Bridge Kick",
+      "exercise_id": "single-leg-bridge-kick",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "right",
+      "reps": null,
+      "targets": [
+        "glutes",
+        "hamstrings",
+        "quads"
+      ],
+      "description": "With the arms by the sides and one foot planted close to the hips, lift the hips as high as you can with the right leg straight. Lower the straight leg, then kick it back up.",
+      "cues": [
+        "Keep both hips lifted"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 11,
+      "start_s": 486,
+      "end_s": 509,
+      "phase": "main",
+      "name": "Single-Leg Bridge",
+      "exercise_id": "single-leg-glute-bridge",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "right",
+      "reps": null,
+      "variation": "flex and point the lifted foot",
+      "targets": [
+        "calves",
+        "glutes",
+        "hamstrings"
+      ],
+      "description": "Hold the single-leg bridge with the right leg reaching straight up. Flex and point the lifted foot.",
+      "cues": [
+        "Keep lifting the hips toward the sky"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 12,
+      "start_s": 509,
+      "end_s": 528,
+      "phase": "main",
+      "name": "Single-Leg Bridge",
+      "exercise_id": "single-leg-glute-bridge",
+      "kind": "strength",
+      "mode": "pulse",
+      "position": "supine",
+      "side": "right",
+      "reps": null,
+      "variation": "hip pulses with the right leg lifted",
+      "targets": [
+        "glutes",
+        "hamstrings"
+      ],
+      "description": "Keeping the right leg lifted, lower the hips a little and pulse them back up.",
+      "cues": [
+        "See how high you can lift the hips"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 13,
+      "start_s": 528,
+      "end_s": 565,
+      "phase": "main",
+      "name": "Scissors",
+      "exercise_id": "scissors",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "alternating",
+      "reps": 20,
+      "targets": [
+        "core",
+        "hamstrings"
+      ],
+      "description": "Curl the chest up with the arms reaching forward and extend both legs straight, one up and one low. Switch the legs in a scissor motion.",
+      "cues": [
+        "Open the legs wide",
+        "Breathe"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 14,
+      "start_s": 565,
+      "end_s": 602,
+      "phase": "main",
+      "name": "Double Leg Lower",
+      "exercise_id": "double-leg-lower",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "both",
+      "reps": null,
+      "variation": "Pilates stance, hands behind the head",
+      "targets": [
+        "core"
+      ],
+      "description": "Lie on the back with the legs straight up, heels together and toes apart, and the hands behind the head. Lower both legs partway toward the floor, then lift them back up.",
+      "cues": [
+        "Lift the shoulders for more challenge",
+        "Only lower as far as the lower back stays on the floor"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 15,
+      "start_s": 602,
+      "end_s": 608,
+      "phase": "cooldown",
+      "name": "Knees-to-Chest Pose",
+      "exercise_id": "knees-to-chest-pose",
+      "kind": "rest",
+      "mode": "hold",
+      "position": "supine",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "lower_back"
+      ],
+      "description": "Bend the knees into the chest and hug them.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 16,
+      "start_s": 614,
+      "end_s": 645,
+      "phase": "cooldown",
+      "name": "Reverse Tabletop",
+      "exercise_id": "reverse-tabletop",
+      "kind": "stretch",
+      "mode": "hold",
+      "position": "seated",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "glutes",
+        "chest",
+        "shoulders"
+      ],
+      "description": "Sit with the feet hip-width apart and the hands on the mat behind you. Press up to lift the hips until the body is flat like a table.",
+      "cues": [
+        "Keep the head neutral or let it drop back",
+        "Squeeze the glutes and lift the hips"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 17,
+      "start_s": 645,
+      "end_s": 670,
+      "phase": "cooldown",
+      "name": "Upward Plank Pose",
+      "exercise_id": "reverse-plank",
+      "kind": "stretch",
+      "mode": "hold",
+      "position": "seated",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "chest",
+        "shoulders",
+        "glutes"
+      ],
+      "description": "From reverse tabletop, straighten the legs with the feet together and lift the hips high in a straight line. Open the chest and drop the head back.",
+      "cues": [
+        "Squeeze the glutes"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 18,
+      "start_s": 674,
+      "end_s": 686,
+      "phase": "cooldown",
+      "name": "Seated Breath with Arm Raises",
+      "exercise_id": "seated-overhead-reach",
+      "kind": "breath",
+      "mode": "reps",
+      "position": "seated",
+      "side": "both",
+      "reps": 1,
+      "targets": [
+        "shoulders",
+        "spine"
+      ],
+      "description": "Sit at the center of the mat. Inhale and reach both arms up, then exhale and bring the hands to the heart.",
+      "cues": [],
+      "confidence": "high"
+    }
+  ]
+}

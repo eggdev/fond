@@ -1,0 +1,36 @@
+{
+  "id": "knee-to-chest-stretch",
+  "name": "Knee-to-Chest Stretch",
+  "kind": "stretch",
+  "position": "supine",
+  "end_position": "supine",
+  "targets": [
+    "lower_back",
+    "glutes",
+    "hips"
+  ],
+  "unilateral": true,
+  "description": "Lie on your back with both legs long. Bring one knee up to your chest, wrap both arms around the shin just under the knee and pull it in snugly. Stay there, letting the knee drift a little in different directions, then lower it and switch legs.",
+  "cues": [
+    "Keep the other leg relaxed on the mat.",
+    "Keep the head and shoulders down.",
+    "Breathe slowly into the stretch."
+  ],
+  "mode": "hold",
+  "rep_s": null,
+  "equipment": [],
+  "videos": [
+    "9b38b49d26844adeadfc37a946ebfe08"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "own",
+    "limits": "The small shifts of the hugged knee during the hold are not shown."
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "high",
+  "notes": "Filmed from the side at an angle. Held 60 s per side; the coach keeps the knee hugged and moves it slightly. Same hug as alternating-knee-to-chest-hugs, but held on one side; that motion is a sides-both alternating cycle with no one-sided hold, so this card has its own one-sided hold built from its hug pose."
+}

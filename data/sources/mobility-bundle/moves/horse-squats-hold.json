@@ -1,0 +1,37 @@
+{
+  "id": "horse-squats-hold",
+  "name": "Horse Squats with Hold",
+  "kind": "strength",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+    "inner_thighs",
+    "hips",
+    "quads",
+    "glutes"
+  ],
+  "unilateral": false,
+  "description": "Stand in a very wide stance with the toes turned out and the palms pressed together at the chest. Lower the hips as deep as you can with a straight back and stay there for two or three seconds. Stand back up and repeat.",
+  "cues": [
+    "Keep the back straight at the bottom.",
+    "Push the knees out over the toes.",
+    "Breathe during the pause."
+  ],
+  "mode": "reps",
+  "rep_s": 4.5,
+  "equipment": [],
+  "videos": [
+    "695f1e80f57f4bda9fcdd62d4c156cd5"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "own",
+    "limits": ""
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "Filmed from the front at an angle, about 4.5 s per rep with roughly 2 s at the bottom. Legs reuse the horse-squat poses; the hands are held together at the chest instead of hanging."
+}

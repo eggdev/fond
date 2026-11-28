@@ -1,0 +1,2795 @@
+{
+ "banded-face-pull-from-squat": {
+  "kind": "strength",
+  "patterns": [
+   "pull_horizontal"
+  ],
+  "targets": {
+   "primary": [
+    "shoulders",
+    "upper_back"
+   ],
+   "secondary": [
+    "traps",
+    "hips",
+    "ankles"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit"
+  ],
+  "position": "deep_squat",
+  "end_position": "deep_squat",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    5,
+    10
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 20,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "band",
+     "count": 1
+    },
+    {
+     "item": "anchor",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "deep-squat-y-raises",
+   "banded-face-pull",
+   "banded-pull-apart"
+  ],
+  "related": [
+   "banded-face-pull"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 2,
+  "description": "Tie a band at about chest height, hold one end in each hand and sit down into the bottom of a squat facing the anchor. Keep the chest up and pull the hands toward the face with the elbows high and wide. Straighten the arms again while you stay in the squat.",
+  "cues": [
+   "Keep the heels down and the chest up the whole set.",
+   "Lead the pull with the elbows, not the hands.",
+   "Pause for a second with the shoulder blades squeezed."
+  ],
+  "confidence": "medium",
+  "notes": "Read as a warm-up drill: face pulls while you hold the bottom of a squat. Anchor height is a guess."
+ },
+ "banded-glute-bridge": {
+  "kind": "strength",
+  "patterns": [
+   "bridge"
+  ],
+  "targets": {
+   "primary": [
+    "glutes"
+   ],
+   "secondary": [
+    "hamstrings",
+    "outer_thighs",
+    "core"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "supine",
+  "end_position": "supine",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps",
+   "hold"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    12,
+    20
+   ],
+   "hold_s": [
+    20,
+    40
+   ]
+  },
+  "rep_s": 2,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "mini_band",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "band",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "glute-bridge",
+   "single-leg-glute-bridge"
+  ],
+  "related": [
+   "weighted-glute-bridge",
+   "single-leg-banded-glute-bridge"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Lie on the back with the knees bent, the feet flat and a loop band just above the knees. Push the knees out against the band and drive the hips up until the body is straight from knees to shoulders. Lower the hips with control and repeat.",
+  "cues": [
+   "Keep the knees pressed out against the band.",
+   "Push through the heels.",
+   "Squeeze the glutes at the top without arching the lower back."
+  ],
+  "confidence": "high",
+  "notes": "The gym also loops a long band over the hips; that is the second equipment option."
+ },
+ "banded-glute-kickback": {
+  "kind": "strength",
+  "patterns": [
+   "isolation_lower"
+  ],
+  "targets": {
+   "primary": [
+    "glutes"
+   ],
+   "secondary": [
+    "hamstrings",
+    "core"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "all_fours",
+  "end_position": "all_fours",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    12,
+    20
+   ]
+  },
+  "rep_s": 2,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "mini_band",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "band",
+     "count": 1
+    },
+    {
+     "item": "anchor",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "glute-kickback",
+   "donkey-kick"
+  ],
+  "related": [
+   "glute-kickback"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Start on hands and knees with a loop band around both feet or just above the knees. Push one leg back and up against the band until the thigh is in line with the body. Bring the knee back under the hip and finish all reps before you change legs.",
+  "cues": [
+   "Keep the hips level; do not twist open.",
+   "Move from the hip, not the lower back.",
+   "Pause and squeeze the glute at the top."
+  ],
+  "confidence": "medium",
+  "notes": "Can also be done standing with a band anchored low; position and option one are a guess."
+ },
+ "banded-good-morning": {
+  "kind": "strength",
+  "patterns": [
+   "hinge"
+  ],
+  "targets": {
+   "primary": [
+    "hamstrings",
+    "glutes"
+   ],
+   "secondary": [
+    "lower_back",
+    "core"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "conditioning"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    10,
+    15
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "band",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "bodyweight-good-mornings",
+   "dumbbell-good-morning"
+  ],
+  "related": [
+   "good-morning",
+   "bodyweight-good-mornings"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Stand on the middle of a long band with the feet hip width apart and loop the top of it behind the neck onto the upper back. With soft knees, push the hips back and lower the chest toward the floor with a flat back. Drive the hips forward to stand tall against the band.",
+  "cues": [
+   "Keep the back flat from head to hips.",
+   "Push the hips back, do not bend the knees more.",
+   "Stop when you feel the hamstrings stretch."
+  ],
+  "confidence": "high",
+  "notes": "Alias 'Knee Banded Good Mornings' may be a mini band around the knees instead; folded in here."
+ },
+ "banded-hammer-curl": {
+  "kind": "strength",
+  "patterns": [
+   "isolation_upper"
+  ],
+  "targets": {
+   "primary": [
+    "biceps",
+    "forearms"
+   ],
+   "secondary": []
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    10,
+    15
+   ]
+  },
+  "rep_s": 2,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "band",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "dumbbell-hammer-curl",
+   "banded-curl"
+  ],
+  "related": [
+   "dumbbell-hammer-curl",
+   "banded-curl"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Stand on the middle of a band and hold one end in each hand with the palms facing each other. Bend the elbows to bring the hands up to the shoulders, keeping the palms facing in. Lower the hands slowly until the arms are straight.",
+  "cues": [
+   "Keep the elbows at your sides.",
+   "Do not swing the body.",
+   "Lower slower than you lift."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "banded-hamstring-curl": {
+  "kind": "strength",
+  "patterns": [
+   "isolation_lower"
+  ],
+  "targets": {
+   "primary": [
+    "hamstrings"
+   ],
+   "secondary": [
+    "calves"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    10,
+    15
+   ]
+  },
+  "rep_s": 2,
+  "setup_s": 20,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "band",
+     "count": 1
+    },
+    {
+     "item": "anchor",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "mini_band",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "kneeling-hamstring-curl",
+   "prone-banded-hamstring-curl",
+   "seated-banded-hamstring-curl"
+  ],
+  "related": [
+   "prone-banded-hamstring-curl",
+   "seated-banded-hamstring-curl"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Tie a band low in front of you and loop the other end around one ankle; hold something for balance if needed. Bend the knee to pull the heel up toward the glute against the band. Lower the foot with control, finish the set and change legs.",
+  "cues": [
+   "Keep the knees side by side.",
+   "Do not let the hips move forward.",
+   "Control the band on the way down."
+  ],
+  "confidence": "medium",
+  "notes": "Read as the standing version (alias); the gym marks it two-sided, but a standing curl works one leg at a time."
+ },
+ "banded-hip-extension": {
+  "kind": "strength",
+  "patterns": [
+   "hinge"
+  ],
+  "targets": {
+   "primary": [
+    "glutes",
+    "hamstrings"
+   ],
+   "secondary": [
+    "lower_back"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    10,
+    15
+   ]
+  },
+  "rep_s": 2,
+  "setup_s": 20,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "band",
+     "count": 1
+    },
+    {
+     "item": "anchor",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "bodyweight-good-mornings",
+   "band-hip-hinge",
+   "banded-pull-through"
+  ],
+  "related": [
+   "band-hip-hinge"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Tie a band low behind you and loop it around the front of the hips, then step forward until it pulls. Push the hips back into a hinge with a flat back and let the band pull them. Drive the hips forward to stand tall and squeeze the glutes.",
+  "cues": [
+   "Keep the back flat.",
+   "Finish tall with the glutes tight.",
+   "Do not lean back at the top."
+  ],
+  "confidence": "low",
+  "notes": "Unclear: the gym gives only the name. Read as a standing hip extension against a band around the hips, which makes it the same as band-hip-hinge. It may instead be a hip extension on a bench or a quadruped kickback."
+ },
+ "band-hip-hinge": {
+  "kind": "strength",
+  "patterns": [
+   "hinge"
+  ],
+  "targets": {
+   "primary": [
+    "glutes",
+    "hamstrings"
+   ],
+   "secondary": [
+    "lower_back",
+    "core"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    10,
+    15
+   ]
+  },
+  "rep_s": 2,
+  "setup_s": 20,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "band",
+     "count": 1
+    },
+    {
+     "item": "anchor",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "bodyweight-good-mornings",
+   "banded-pull-through"
+  ],
+  "related": [
+   "banded-pull-through"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Tie a band low behind you, loop it around the front of the hips and step forward until it is tight. Let the band pull the hips back as you hinge forward with a flat back and soft knees. Drive the hips forward to stand tall.",
+  "cues": [
+   "Reach the hips back as if closing a door with them.",
+   "Keep the shins nearly vertical.",
+   "Squeeze the glutes to finish."
+  ],
+  "confidence": "medium",
+  "notes": "Band position is a guess; the gym swapped it with banded-pull-through."
+ },
+ "banded-lateral-raise": {
+  "kind": "strength",
+  "patterns": [
+   "isolation_upper"
+  ],
+  "targets": {
+   "primary": [
+    "shoulders"
+   ],
+   "secondary": [
+    "traps"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    12,
+    20
+   ]
+  },
+  "rep_s": 2,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "band",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "dumbbell-lateral-raise",
+   "single-arm-dumbbell-lateral-raise"
+  ],
+  "related": [
+   "dumbbell-lateral-raise"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Stand on the middle of a band and hold one end in each hand at your sides. With a small bend in the elbows, raise the arms out to the sides to shoulder height. Lower them slowly to your sides.",
+  "cues": [
+   "Lead with the elbows.",
+   "Stop at shoulder height.",
+   "Keep the shoulders away from the ears."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "banded-lateral-step": {
+  "kind": "strength",
+  "patterns": [
+   "isolation_lower",
+   "locomotion"
+  ],
+  "targets": {
+   "primary": [
+    "glutes",
+    "outer_thighs"
+   ],
+   "secondary": [
+    "quads"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "reps",
+   "work_time"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    10,
+    15
+   ],
+   "work_s": [
+    20,
+    30
+   ]
+  },
+  "rep_s": 1.5,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "mini_band",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "band",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "side-lying-leg-lift",
+   "clamshell"
+  ],
+  "related": [
+   "banded-monster-walk",
+   "sandbag-bearhug-banded-side-step"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Put a loop band around the legs above the knees or at the ankles and stand in a quarter squat. Step sideways with one foot against the band, then bring the other foot in without letting the band go slack. Take all steps one way, then come back the other way.",
+  "cues": [
+   "Stay low in the quarter squat.",
+   "Keep the toes pointing forward.",
+   "Keep tension on the band at every step."
+  ],
+  "confidence": "high",
+  "notes": "Reps are steps each way. Kept without a distance mode: a few steps each way fit in a small room."
+ },
+ "banded-leg-extension": {
+  "kind": "strength",
+  "patterns": [
+   "isolation_lower"
+  ],
+  "targets": {
+   "primary": [
+    "quads"
+   ],
+   "secondary": []
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "on_bench",
+  "end_position": "on_bench",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    12,
+    20
+   ]
+  },
+  "rep_s": 2,
+  "setup_s": 20,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "band",
+     "count": 1
+    },
+    {
+     "item": "bench",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "band",
+     "count": 1
+    },
+    {
+     "item": "chair",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "reverse-nordic-curl",
+   "seated-leg-extension"
+  ],
+  "related": [
+   "seated-leg-extension"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Sit on a bench with one end of a band tied to the bench leg behind you and the loop around one ankle. Straighten the knee to lift the foot forward until the leg is straight. Lower the foot with control, finish the set and change legs.",
+  "cues": [
+   "Sit tall and hold the bench.",
+   "Pause with the leg straight.",
+   "Lower slowly against the band."
+  ],
+  "confidence": "low",
+  "notes": "Unclear: may be a standing terminal knee extension with the band behind the knee instead of a seated extension."
+ },
+ "banded-monster-walk": {
+  "kind": "strength",
+  "patterns": [
+   "isolation_lower",
+   "locomotion"
+  ],
+  "targets": {
+   "primary": [
+    "glutes",
+    "outer_thighs"
+   ],
+   "secondary": [
+    "quads"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "conditioning"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "alternating",
+  "dose_modes": [
+   "distance",
+   "reps"
+  ],
+  "default_mode": "distance",
+  "typical": {
+   "distance_m": [
+    10,
+    20
+   ],
+   "reps": [
+    10,
+    15
+   ]
+  },
+  "rep_s": 1.5,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "mini_band",
+     "count": 1
+    },
+    {
+     "item": "open_floor",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "band",
+     "count": 1
+    },
+    {
+     "item": "open_floor",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "side-lying-leg-lift",
+   "clamshell"
+  ],
+  "related": [],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Put a loop band around the legs above the knees or at the ankles and stand in a quarter squat with the feet wide. Walk forward with wide diagonal steps, keeping the band tight, then walk backward the same way. Stay low the whole time.",
+  "cues": [
+   "Keep the feet wider than the hips.",
+   "Do not let the knees cave in.",
+   "Take short, controlled steps."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "banded-oblique-crunch": {
+  "kind": "strength",
+  "patterns": [
+   "rotation"
+  ],
+  "targets": {
+   "primary": [
+    "obliques"
+   ],
+   "secondary": [
+    "core"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "kneeling",
+  "end_position": "kneeling",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    10,
+    15
+   ]
+  },
+  "rep_s": 2,
+  "setup_s": 20,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "band",
+     "count": 1
+    },
+    {
+     "item": "anchor",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "dumbbell-oblique-side-bend",
+   "kneeling-oblique-knee-crunch"
+  ],
+  "related": [
+   "cable-oblique-crunch"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Tie a band high, kneel beside it and hold the band with both hands next to the head on the anchor side. Crunch the trunk down and across toward the opposite hip, bending the ribs toward the pelvis. Rise back up with control, finish the set and change sides.",
+  "cues": [
+   "Move from the trunk, not the arms.",
+   "Keep the hips still.",
+   "Breathe out as you crunch."
+  ],
+  "confidence": "medium",
+  "notes": "Read from the gym's swap with cable-oblique-crunch; kneeling is a guess, standing works too."
+ },
+ "banded-overhead-tricep-extension": {
+  "kind": "strength",
+  "patterns": [
+   "isolation_upper"
+  ],
+  "targets": {
+   "primary": [
+    "triceps"
+   ],
+   "secondary": []
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    12,
+    20
+   ]
+  },
+  "rep_s": 2,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "band",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "dumbbell-overhead-tricep-extension",
+   "kettlebell-overhead-tricep-extension",
+   "banded-tricep-pushdown"
+  ],
+  "related": [
+   "dumbbell-overhead-tricep-extension"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Stand on one end of a band, pass it behind the back and hold it with both hands behind the head, elbows pointing up. Straighten the arms overhead against the band. Bend the elbows to lower the hands behind the head again.",
+  "cues": [
+   "Keep the elbows close to the head.",
+   "Only the forearms move.",
+   "Keep the ribs down."
+  ],
+  "confidence": "medium",
+  "notes": ""
+ },
+ "banded-pull-apart": {
+  "kind": "strength",
+  "patterns": [
+   "isolation_upper"
+  ],
+  "targets": {
+   "primary": [
+    "shoulders",
+    "upper_back"
+   ],
+   "secondary": [
+    "traps"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "conditioning"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps",
+   "work_time"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    15,
+    25
+   ],
+   "work_s": [
+    30,
+    45
+   ]
+  },
+  "rep_s": 1.5,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "band",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "standing-hand-pull-aparts",
+   "dumbbell-rear-delt-fly",
+   "reverse-fly-pulse"
+  ],
+  "related": [
+   "supinated-banded-pull-apart",
+   "band-pulled-face-pull-apart"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Stand tall and hold a band in front of the chest with both hands, arms straight and about shoulder width apart. Pull the hands apart and out to the sides until the band touches the chest. Bring the hands back together with control.",
+  "cues": [
+   "Keep the arms straight.",
+   "Squeeze the shoulder blades together.",
+   "Keep the shoulders down and the ribs in."
+  ],
+  "confidence": "high",
+  "notes": "Merged from: Pronated Grip Banded Pull Apart."
+ },
+ "banded-pull-through": {
+  "kind": "strength",
+  "patterns": [
+   "hinge"
+  ],
+  "targets": {
+   "primary": [
+    "glutes",
+    "hamstrings"
+   ],
+   "secondary": [
+    "lower_back",
+    "core"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    10,
+    15
+   ]
+  },
+  "rep_s": 2,
+  "setup_s": 20,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "band",
+     "count": 1
+    },
+    {
+     "item": "anchor",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "bodyweight-good-mornings",
+   "band-hip-hinge",
+   "banded-good-morning"
+  ],
+  "related": [],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Tie a band low behind you, face away from it and hold the band with both hands between the legs. Push the hips back and let the hands travel back through the legs with a flat back. Drive the hips forward to stand tall and squeeze the glutes.",
+  "cues": [
+   "Hinge at the hips, not the knees.",
+   "Keep the arms long; they only hold the band.",
+   "Finish tall without leaning back."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "banded-push-up": {
+  "kind": "strength",
+  "patterns": [
+   "push_horizontal"
+  ],
+  "targets": {
+   "primary": [
+    "chest",
+    "triceps"
+   ],
+   "secondary": [
+    "shoulders",
+    "core"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "plank",
+  "end_position": "plank",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    6,
+    12
+   ]
+  },
+  "rep_s": 2,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "band",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "push-up"
+  ],
+  "related": [
+   "push-up"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Hold one end of a band in each hand with the band across the upper back and set up in a high plank, hands on the band ends. Lower the chest to the floor with the elbows at about 45 degrees. Push back up to straight arms against the band.",
+  "cues": [
+   "Keep the body in one straight line.",
+   "Press the floor away at the top.",
+   "Use a lighter band if the reps get short."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "banded-reverse-curl": {
+  "kind": "strength",
+  "patterns": [
+   "isolation_upper"
+  ],
+  "targets": {
+   "primary": [
+    "forearms",
+    "biceps"
+   ],
+   "secondary": []
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    12,
+    15
+   ]
+  },
+  "rep_s": 2,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "band",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "dumbbell-reverse-curl",
+   "banded-hammer-curl"
+  ],
+  "related": [
+   "dumbbell-reverse-curl"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Stand on the middle of a band and hold one end in each hand with the palms facing back. Bend the elbows to bring the hands up to the shoulders, keeping the palms facing down. Lower the hands slowly to the thighs.",
+  "cues": [
+   "Keep the wrists straight.",
+   "Keep the elbows at your sides.",
+   "Lower slowly."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "banded-reverse-hyper": {
+  "kind": "strength",
+  "patterns": [
+   "core_extend"
+  ],
+  "targets": {
+   "primary": [
+    "glutes",
+    "hamstrings"
+   ],
+   "secondary": [
+    "lower_back"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "on_bench",
+  "end_position": "on_bench",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    10,
+    15
+   ]
+  },
+  "rep_s": 2,
+  "setup_s": 30,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "band",
+     "count": 1
+    },
+    {
+     "item": "bench",
+     "count": 1
+    },
+    {
+     "item": "anchor",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "band",
+     "count": 1
+    },
+    {
+     "item": "box",
+     "count": 1
+    },
+    {
+     "item": "anchor",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "superman-gym",
+   "banded-glute-kickback"
+  ],
+  "related": [
+   "reverse-hyper"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Lie face down on a bench or box with the hips at the edge and a band from a low anchor looped around the ankles. Keep the legs straight and lift them up behind you until they are in line with the body. Lower the legs with control.",
+  "cues": [
+   "Hold the bench firmly.",
+   "Lift with the glutes, not by arching the back hard.",
+   "Lower slowly."
+  ],
+  "confidence": "low",
+  "notes": "Unclear: may be the reverse hyper machine with a band added. Read as a home version on a bench."
+ },
+ "banded-seated-lat-pulldown": {
+  "kind": "strength",
+  "patterns": [
+   "pull_vertical"
+  ],
+  "targets": {
+   "primary": [
+    "lats",
+    "upper_back"
+   ],
+   "secondary": [
+    "biceps"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "seated",
+  "end_position": "seated",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    10,
+    15
+   ]
+  },
+  "rep_s": 2,
+  "setup_s": 20,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "band",
+     "count": 1
+    },
+    {
+     "item": "anchor",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "band",
+     "count": 1
+    },
+    {
+     "item": "pull_up_bar",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "banded-straight-arm-pulldown",
+   "pullover"
+  ],
+  "related": [
+   "banded-lat-pull-down"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Tie a band high above you, sit on the floor under it and hold one end in each hand with the arms straight overhead. Pull the elbows down to the sides until the hands reach the shoulders. Let the arms go back up with control.",
+  "cues": [
+   "Pull the shoulder blades down first.",
+   "Drive the elbows toward the hips.",
+   "Sit tall; do not round the back."
+  ],
+  "confidence": "medium",
+  "notes": ""
+ },
+ "banded-seated-single-arm-row": {
+  "kind": "strength",
+  "patterns": [
+   "pull_horizontal"
+  ],
+  "targets": {
+   "primary": [
+    "lats",
+    "upper_back"
+   ],
+   "secondary": [
+    "biceps"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "seated",
+  "end_position": "seated",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    10,
+    15
+   ]
+  },
+  "rep_s": 2,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "band",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "single-arm-dumbbell-row",
+   "banded-bent-over-row"
+  ],
+  "related": [
+   "single-arm-dumbbell-row"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Sit on the floor with the legs straight, loop a band around the feet and hold it in one hand with the arm straight. Pull the elbow back past the side of the body, squeezing the shoulder blade back. Straighten the arm with control, finish the set and change arms.",
+  "cues": [
+   "Sit tall.",
+   "Do not turn the trunk to pull.",
+   "Pull the elbow close to the ribs."
+  ],
+  "confidence": "medium",
+  "notes": ""
+ },
+ "banded-sissy-squat": {
+  "kind": "strength",
+  "patterns": [
+   "squat"
+  ],
+  "targets": {
+   "primary": [
+    "quads"
+   ],
+   "secondary": [
+    "hip_flexors",
+    "core"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    12
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 20,
+  "load": "assisted",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "band",
+     "count": 1
+    },
+    {
+     "item": "anchor",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "wall-sit",
+   "squat"
+  ],
+  "related": [
+   "sissy-squat"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Tie a band at chest height in front of you and hold it with both hands. Rise onto the toes, push the knees forward and lean the body back in one line from knees to head as you lower. Go as low as you control, then push through the toes to stand up.",
+  "cues": [
+   "Keep the hips straight; the body leans back as one piece.",
+   "Let the band take some weight.",
+   "Lower only as far as the knees feel good."
+  ],
+  "confidence": "low",
+  "notes": "Unclear whether the band assists (held for balance, as written) or loads the knees. The gym swapped it with seated-leg-extension."
+ },
+ "banded-skullcrusher": {
+  "kind": "strength",
+  "patterns": [
+   "isolation_upper"
+  ],
+  "targets": {
+   "primary": [
+    "triceps"
+   ],
+   "secondary": []
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "supine",
+  "end_position": "supine",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    12,
+    20
+   ]
+  },
+  "rep_s": 2,
+  "setup_s": 20,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "band",
+     "count": 1
+    },
+    {
+     "item": "anchor",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "dumbbell-skull-crusher",
+   "banded-overhead-tricep-extension"
+  ],
+  "related": [
+   "dumbbell-skull-crusher"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Lie on the back with the head toward a low anchor and hold the band with both hands, arms pointing up. Bend the elbows to bring the hands toward the forehead against the band. Straighten the arms again.",
+  "cues": [
+   "Keep the upper arms still.",
+   "Point the elbows at the ceiling.",
+   "Move slowly both ways."
+  ],
+  "confidence": "medium",
+  "notes": ""
+ },
+ "banded-straight-arm-pulldown": {
+  "kind": "strength",
+  "patterns": [
+   "isolation_upper",
+   "pull_vertical"
+  ],
+  "targets": {
+   "primary": [
+    "lats"
+   ],
+   "secondary": [
+    "upper_back",
+    "triceps",
+    "core"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    12,
+    15
+   ]
+  },
+  "rep_s": 2,
+  "setup_s": 20,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "band",
+     "count": 1
+    },
+    {
+     "item": "anchor",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "pullover",
+   "straight-arm-banded-pulldown-from-knee"
+  ],
+  "related": [
+   "straight-arm-banded-pulldown-from-knee"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Tie a band high in front of you, step back and hold it with both hands, arms straight up in front at eye height. Keep the arms straight and push the hands down in an arc to the thighs. Let the arms rise back up with control.",
+  "cues": [
+   "Keep the elbows locked.",
+   "Hinge forward a little and brace the trunk.",
+   "Squeeze the lats at the bottom."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "banded-strict-press": {
+  "kind": "strength",
+  "patterns": [
+   "push_vertical"
+  ],
+  "targets": {
+   "primary": [
+    "shoulders",
+    "triceps"
+   ],
+   "secondary": [
+    "upper_back",
+    "core"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    15
+   ]
+  },
+  "rep_s": 2,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "band",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "dumbbell-strict-press",
+   "kettlebell-strict-press"
+  ],
+  "related": [
+   "strict-press",
+   "single-arm-banded-strict-press"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Stand on the middle of a band and hold one end in each hand at the shoulders. Press both hands straight overhead until the arms are locked. Lower the hands back to the shoulders with control.",
+  "cues": [
+   "Squeeze the glutes and keep the ribs down.",
+   "Push the head through at the top.",
+   "Lower slowly."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "banded-thruster": {
+  "kind": "strength",
+  "patterns": [
+   "squat",
+   "push_vertical"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "glutes",
+    "shoulders"
+   ],
+   "secondary": [
+    "triceps",
+    "core"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    10,
+    15
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "band",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "dumbbell-thruster",
+   "goblet-thruster",
+   "squat"
+  ],
+  "related": [
+   "thruster"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Stand on the middle of a band with the feet shoulder width apart and hold the ends at the shoulders. Squat down, then stand up fast and use that drive to press the hands overhead. Lower the hands to the shoulders as you go into the next squat.",
+  "cues": [
+   "Keep the elbows up in the squat.",
+   "Press as the hips reach the top.",
+   "Keep the heels down."
+  ],
+  "confidence": "medium",
+  "notes": ""
+ },
+ "banded-tricep-extension": {
+  "kind": "strength",
+  "patterns": [
+   "isolation_upper"
+  ],
+  "targets": {
+   "primary": [
+    "triceps"
+   ],
+   "secondary": []
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    12,
+    20
+   ]
+  },
+  "rep_s": 2,
+  "setup_s": 20,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "band",
+     "count": 1
+    },
+    {
+     "item": "anchor",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "dumbbell-overhead-tricep-extension",
+   "banded-overhead-tricep-extension"
+  ],
+  "related": [
+   "dumbbell-overhead-tricep-extension"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Tie a band high behind you, face away and hold it with both hands behind the head, elbows pointing forward. Straighten the arms forward and up against the band. Bend the elbows to bring the hands back behind the head.",
+  "cues": [
+   "Keep the elbows still and close.",
+   "Brace the trunk in a small split stance.",
+   "Control the return."
+  ],
+  "confidence": "low",
+  "notes": "Unclear which tricep extension the gym means; read as a cable-style overhead extension with a high anchor. May be the same as banded-overhead-tricep-extension or banded-tricep-pushdown."
+ },
+ "banded-tricep-kickback": {
+  "kind": "strength",
+  "patterns": [
+   "isolation_upper"
+  ],
+  "targets": {
+   "primary": [
+    "triceps"
+   ],
+   "secondary": []
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    12,
+    15
+   ]
+  },
+  "rep_s": 2,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "band",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "dumbbell-tricep-kickback"
+  ],
+  "related": [
+   "dumbbell-tricep-kickback"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Stand on one end of a band, hinge forward with a flat back and hold the band in one hand with the upper arm against the side. Straighten the elbow to push the hand back until the arm is straight. Bend the elbow again, finish the set and change arms.",
+  "cues": [
+   "Keep the upper arm still against the body.",
+   "Pause with the arm straight.",
+   "Keep the back flat."
+  ],
+  "confidence": "medium",
+  "notes": ""
+ },
+ "banded-tricep-push-up": {
+  "kind": "strength",
+  "patterns": [
+   "push_horizontal"
+  ],
+  "targets": {
+   "primary": [
+    "triceps",
+    "chest"
+   ],
+   "secondary": [
+    "shoulders",
+    "core"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "plank",
+  "end_position": "plank",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    6,
+    10
+   ]
+  },
+  "rep_s": 2,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "band",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "tricep-push-up"
+  ],
+  "related": [
+   "tricep-push-up",
+   "banded-push-up"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Hold one end of a band in each hand with the band across the upper back and set up in a high plank, hands under the shoulders. Lower the chest with the elbows brushing the ribs. Push back up to straight arms against the band.",
+  "cues": [
+   "Keep the elbows close to the body.",
+   "Hold a straight line from head to heels.",
+   "Lock the arms at the top."
+  ],
+  "confidence": "medium",
+  "notes": ""
+ },
+ "banded-tricep-pushdown": {
+  "kind": "strength",
+  "patterns": [
+   "isolation_upper"
+  ],
+  "targets": {
+   "primary": [
+    "triceps"
+   ],
+   "secondary": []
+  },
+  "fits": [
+   "circuit",
+   "strength_sets",
+   "conditioning"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    12,
+    20
+   ]
+  },
+  "rep_s": 1.5,
+  "setup_s": 20,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "band",
+     "count": 1
+    },
+    {
+     "item": "anchor",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "band",
+     "count": 1
+    },
+    {
+     "item": "pull_up_bar",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "dumbbell-tricep-kickback",
+   "banded-tricep-kickback"
+  ],
+  "related": [
+   "cable-tricep-pushdown"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Tie a band high in front of you and hold it with both hands at chest height, elbows at the sides. Push the hands down until the arms are straight. Let the hands come back up to chest height without moving the elbows.",
+  "cues": [
+   "Pin the elbows to the sides.",
+   "Lock the arms at the bottom.",
+   "Stand tall with the trunk braced."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "banded-upright-row": {
+  "kind": "strength",
+  "patterns": [
+   "isolation_upper"
+  ],
+  "targets": {
+   "primary": [
+    "shoulders",
+    "traps"
+   ],
+   "secondary": [
+    "biceps"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    10,
+    15
+   ]
+  },
+  "rep_s": 2,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "band",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "dumbbell-upright-row",
+   "single-arm-dumbbell-upright-row"
+  ],
+  "related": [
+   "dumbbell-upright-row"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Stand on the middle of a band and hold one end in each hand in front of the thighs. Pull the hands straight up along the body to chest height, leading with the elbows. Lower the hands with control.",
+  "cues": [
+   "Keep the elbows higher than the hands.",
+   "Stop at chest height if the shoulders pinch.",
+   "Stand tall."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "straight-arm-banded-pulldown-from-knee": {
+  "kind": "strength",
+  "patterns": [
+   "isolation_upper",
+   "pull_vertical"
+  ],
+  "targets": {
+   "primary": [
+    "lats"
+   ],
+   "secondary": [
+    "upper_back",
+    "triceps",
+    "core"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "kneeling",
+  "end_position": "kneeling",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    12,
+    15
+   ]
+  },
+  "rep_s": 2,
+  "setup_s": 20,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "band",
+     "count": 1
+    },
+    {
+     "item": "anchor",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "banded-straight-arm-pulldown",
+   "pullover"
+  ],
+  "related": [],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Tie a band high in front of you, kneel tall facing it and hold it with both hands, arms straight up in front. Keep the arms straight and push the hands down in an arc to the thighs. Let the arms rise back up with control.",
+  "cues": [
+   "Keep the elbows locked.",
+   "Kneel tall with the glutes tight.",
+   "Do not shrug the shoulders."
+  ],
+  "confidence": "medium",
+  "notes": ""
+ },
+ "prone-banded-hamstring-curl": {
+  "kind": "strength",
+  "patterns": [
+   "isolation_lower"
+  ],
+  "targets": {
+   "primary": [
+    "hamstrings"
+   ],
+   "secondary": [
+    "calves"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "prone",
+  "end_position": "prone",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps",
+   "work_time"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    10,
+    15
+   ],
+   "work_s": [
+    30,
+    45
+   ]
+  },
+  "rep_s": 2,
+  "setup_s": 20,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "band",
+     "count": 1
+    },
+    {
+     "item": "anchor",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "kneeling-hamstring-curl",
+   "hamstring-curl-slider"
+  ],
+  "related": [
+   "prone-single-leg-banded-hamstring-curl"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Lie face down with a band tied low in front of the feet and looped around both ankles. Bend the knees to pull the heels toward the glutes against the band. Lower the feet slowly to the floor.",
+  "cues": [
+   "Keep the hips pressed into the floor.",
+   "Pull the heels all the way in.",
+   "Lower slowly."
+  ],
+  "confidence": "medium",
+  "notes": ""
+ },
+ "prone-single-leg-banded-hamstring-curl": {
+  "kind": "strength",
+  "patterns": [
+   "isolation_lower"
+  ],
+  "targets": {
+   "primary": [
+    "hamstrings"
+   ],
+   "secondary": [
+    "calves"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "prone",
+  "end_position": "prone",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    10,
+    15
+   ]
+  },
+  "rep_s": 2,
+  "setup_s": 20,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "band",
+     "count": 1
+    },
+    {
+     "item": "anchor",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "mini_band",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "kneeling-hamstring-curl",
+   "prone-banded-hamstring-curl"
+  ],
+  "related": [],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Lie face down with a band tied low in front of the feet and looped around one ankle. Bend that knee to pull the heel toward the glute against the band. Lower the foot slowly, finish the set and change legs.",
+  "cues": [
+   "Keep the hips pressed into the floor.",
+   "Keep the other leg long and still.",
+   "Lower slowly."
+  ],
+  "confidence": "medium",
+  "notes": ""
+ },
+ "seated-banded-hamstring-curl": {
+  "kind": "strength",
+  "patterns": [
+   "isolation_lower"
+  ],
+  "targets": {
+   "primary": [
+    "hamstrings"
+   ],
+   "secondary": [
+    "calves"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "on_bench",
+  "end_position": "on_bench",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    12,
+    15
+   ]
+  },
+  "rep_s": 2,
+  "setup_s": 30,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "band",
+     "count": 1
+    },
+    {
+     "item": "anchor",
+     "count": 1
+    },
+    {
+     "item": "bench",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "band",
+     "count": 1
+    },
+    {
+     "item": "anchor",
+     "count": 1
+    },
+    {
+     "item": "chair",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "kneeling-hamstring-curl",
+   "prone-banded-hamstring-curl"
+  ],
+  "related": [],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Sit on a bench or chair facing a low anchor, with a band looped around both ankles and the legs nearly straight. Bend the knees to pull the heels back under the seat against the band. Let the feet go forward again with control.",
+  "cues": [
+   "Sit tall and hold the seat.",
+   "Pull the heels as far back as you can.",
+   "Resist the band on the way out."
+  ],
+  "confidence": "medium",
+  "notes": ""
+ },
+ "single-arm-banded-strict-press": {
+  "kind": "strength",
+  "patterns": [
+   "push_vertical"
+  ],
+  "targets": {
+   "primary": [
+    "shoulders",
+    "triceps"
+   ],
+   "secondary": [
+    "core",
+    "obliques"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    12
+   ]
+  },
+  "rep_s": 2,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "band",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "single-arm-press"
+  ],
+  "related": [
+   "single-arm-press"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Stand on one end of a band and hold the other end in one hand at the shoulder. Press the hand straight overhead until the arm is locked, without leaning to the side. Lower it back to the shoulder, finish the set and change arms.",
+  "cues": [
+   "Keep the trunk upright.",
+   "Squeeze the glutes.",
+   "Lock the arm beside the ear."
+  ],
+  "confidence": "medium",
+  "notes": ""
+ },
+ "single-leg-banded-glute-bridge": {
+  "kind": "strength",
+  "patterns": [
+   "bridge"
+  ],
+  "targets": {
+   "primary": [
+    "glutes"
+   ],
+   "secondary": [
+    "hamstrings",
+    "outer_thighs",
+    "core"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "supine",
+  "end_position": "supine",
+  "side_mode": "either",
+  "dose_modes": [
+   "hold",
+   "reps"
+  ],
+  "default_mode": "hold",
+  "typical": {
+   "hold_s": [
+    20,
+    40
+   ],
+   "reps": [
+    8,
+    12
+   ]
+  },
+  "rep_s": 2,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "mini_band",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "single-leg-glute-bridge",
+   "glute-bridge"
+  ],
+  "related": [
+   "single-leg-glute-bridge"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Lie on the back with the knees bent, a loop band above the knees and one foot lifted off the floor. Push through the heel on the floor to lift the hips until the body is straight from knee to shoulder, pressing the knees out. Hold or lower and repeat, then change legs.",
+  "cues": [
+   "Keep the hips level.",
+   "Push the knees out against the band.",
+   "Squeeze the glute of the working leg."
+  ],
+  "confidence": "medium",
+  "notes": ""
+ },
+ "standing-banded-pallof-press": {
+  "kind": "strength",
+  "patterns": [
+   "core_brace"
+  ],
+  "targets": {
+   "primary": [
+    "obliques",
+    "core"
+   ],
+   "secondary": [
+    "shoulders"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "reps",
+   "hold"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    12
+   ],
+   "hold_s": [
+    10,
+    20
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 20,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "band",
+     "count": 1
+    },
+    {
+     "item": "anchor",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "side-plank",
+   "half-kneeling-anti-rotation-press"
+  ],
+  "related": [],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Stand side-on to a band tied at chest height and hold it with both hands at the middle of the chest. Press the hands straight forward and do not let the band turn the body. Bring the hands back to the chest, finish the set and change sides.",
+  "cues": [
+   "Keep the hips and shoulders square to the front.",
+   "Brace the trunk before each press.",
+   "Pause with the arms straight."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "supinated-banded-pull-apart": {
+  "kind": "strength",
+  "patterns": [
+   "isolation_upper"
+  ],
+  "targets": {
+   "primary": [
+    "shoulders",
+    "upper_back"
+   ],
+   "secondary": [
+    "traps"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    15,
+    25
+   ]
+  },
+  "rep_s": 1.5,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "band",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "standing-hand-pull-aparts",
+   "dumbbell-rear-delt-fly",
+   "reverse-fly-pulse"
+  ],
+  "related": [
+   "banded-pull-apart"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Stand tall and hold a band in front of the chest with an underhand grip, palms up, arms straight. Pull the hands apart and out to the sides until the band touches the chest. Bring the hands back together with control.",
+  "cues": [
+   "Keep the palms facing up.",
+   "Keep the arms straight.",
+   "Keep the ribs down; do not arch."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "banded-lat-pull-down": {
+  "kind": "strength",
+  "patterns": [
+   "pull_vertical"
+  ],
+  "targets": {
+   "primary": [
+    "lats",
+    "upper_back"
+   ],
+   "secondary": [
+    "biceps",
+    "core"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "kneeling",
+  "end_position": "kneeling",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    10,
+    15
+   ]
+  },
+  "rep_s": 2,
+  "setup_s": 20,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "band",
+     "count": 1
+    },
+    {
+     "item": "anchor",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "band",
+     "count": 1
+    },
+    {
+     "item": "pull_up_bar",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "banded-straight-arm-pulldown",
+   "pullover"
+  ],
+  "related": [
+   "banded-seated-lat-pulldown"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Tie a band high above you and kneel tall under it, hips straight, holding one end in each hand overhead. Pull the elbows down to the sides until the hands reach the shoulders. Let the arms go back up with control.",
+  "cues": [
+   "Keep the hips straight and the glutes tight.",
+   "Pull the shoulder blades down first.",
+   "Do not lean back."
+  ],
+  "confidence": "high",
+  "notes": "Merged from: Banded Lat Pull Down."
+ },
+ "banded-assist-ankle-pulse": {
+  "kind": "mobility",
+  "patterns": [
+   "joint_mobility"
+  ],
+  "targets": {
+   "primary": [
+    "ankles",
+    "calves"
+   ],
+   "secondary": []
+  },
+  "fits": [
+   "warm_up",
+   "cool_down"
+  ],
+  "position": "kneeling",
+  "end_position": "kneeling",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "work_time"
+  ],
+  "default_mode": "work_time",
+  "typical": {
+   "work_s": [
+    30,
+    60
+   ]
+  },
+  "rep_s": null,
+  "setup_s": 20,
+  "load": "none",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "band",
+     "count": 1
+    },
+    {
+     "item": "anchor",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "deep-ankle-rockers"
+  ],
+  "related": [
+   "deep-ankle-rockers"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Tie a band low behind you, loop it around the front of one ankle and kneel on the other knee with the banded foot flat in front. Pulse the front knee forward over the toes and back while the band pulls the ankle back. Keep the heel down, then change sides.",
+  "cues": [
+   "Keep the front heel on the floor.",
+   "Push the knee forward over the little toes.",
+   "Move in small, easy pulses."
+  ],
+  "confidence": "medium",
+  "notes": "Band position is the usual ankle mobilisation setup; the gym gives only the name."
+ }
+}

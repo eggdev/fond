@@ -1,0 +1,41 @@
+{
+  "id": "wall-lunge-rotations",
+  "name": "Wall Lunge Rotation",
+  "kind": "mobility",
+  "position": "kneeling",
+  "end_position": "kneeling",
+  "targets": [
+    "upper_back",
+    "spine",
+    "shoulders",
+    "chest",
+    "hip_flexors"
+  ],
+  "unilateral": true,
+  "description": "Kneel on one knee side-on to a wall, the knee on the floor next to it, the front foot flat ahead, and reach both arms forward at shoulder height. Turn the chest away from the wall and sweep the outer arm open and back until it heads toward the wall behind you, then turn back to the start.",
+  "cues": [
+    "Keep the hips facing forward as the chest turns.",
+    "Follow the moving hand with the eyes.",
+    "Keep both arms long."
+  ],
+  "mode": "reps",
+  "rep_s": 3.5,
+  "equipment": [
+    "wall"
+  ],
+  "videos": [
+    "81926cf036644e8a81105efb8c6dca38",
+    "9ca6f8d267ed4ded84fefa663cbe2439"
+  ],
+  "animation": {
+    "status": "approximate",
+    "motion": "own",
+    "limits": "The figure turns the chest as one block about 75 degrees; the coach's upper back twists further and the head follows the hand."
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "low",
+  "notes": "Filmed from the side, one clip per side. About 3.5 s per rep. The coach kneels side-on to the wall with the top of the back foot on the mat. The first clip only shows the turn away from the wall; the second also shows turns to face the wall, so the exact path is uncertain. The written tips speak of facing the wall. Related: wall-lunge-rotations-hands-on-head. The wall is not drawn."
+}

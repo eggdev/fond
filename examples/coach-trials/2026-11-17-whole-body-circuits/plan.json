@@ -1,0 +1,40 @@
+{
+ "title": "Whole body circuits, 40 minutes",
+ "request": {"minutes": 40, "focus": [], "style": "circuits, whole body, moderate",
+             "notes": "Defaults used: impact at most low, skill at most 2, no bike (no conditioning asked). Loads in effort words: the profile records no weights. Circuit A: squat, press, hinge, push, trunk. Circuit B: swing, row, lunge, pull apart, side plank. Two pushes and two pulls."},
+ "blocks": [
+  {"kind": "warm_up", "title": "Warm up", "rounds": 2,
+   "items": [
+    {"exercise_id": "arm-circles-forward", "mode": "reps", "reps": 20},
+    {"exercise_id": "squat", "mode": "reps", "reps": 10},
+    {"exercise_id": "bodyweight-good-mornings", "mode": "reps", "reps": 10},
+    {"exercise_id": "reverse-lunge", "mode": "reps", "reps": 5},
+    {"exercise_id": "inchworm", "mode": "reps", "reps": 4}
+   ]},
+  {"kind": "circuit", "title": "Circuit A: squat, press, hinge, push", "rounds": 3, "rest_between_items_s": 15, "rest_between_rounds_s": 75,
+   "items": [
+    {"exercise_id": "goblet-squat", "mode": "reps", "reps": 12, "load_note": "moderate: a weight you could lift 15 times"},
+    {"exercise_id": "dumbbell-strict-press", "mode": "reps", "reps": 10, "load_note": "light to moderate pair"},
+    {"exercise_id": "dumbbell-romanian-deadlift", "mode": "reps", "reps": 10, "load_note": "moderate to heavy pair"},
+    {"exercise_id": "push-up", "mode": "reps", "reps": 10},
+    {"exercise_id": "dead-bug", "mode": "reps", "reps": 8}
+   ]},
+  {"kind": "circuit", "title": "Circuit B: swing, row, lunge, pull", "rounds": 3, "rest_between_items_s": 15, "rest_between_rounds_s": 75,
+   "items": [
+    {"exercise_id": "kettlebell-swing", "mode": "reps", "reps": 15, "load_note": "moderate kettlebell, swing to chest height"},
+    {"exercise_id": "dumbbell-bent-over-row", "mode": "reps", "reps": 10, "load_note": "moderate to heavy pair"},
+    {"exercise_id": "dumbbell-reverse-lunge", "mode": "reps", "reps": 8, "load_note": "light to moderate pair"},
+    {"exercise_id": "band-pulled-face-pull-apart", "mode": "reps", "reps": 15, "load_note": "a light band"},
+    {"exercise_id": "side-plank", "mode": "hold", "hold_s": 30}
+   ]},
+  {"kind": "cool_down", "title": "Cool down",
+   "items": [
+    {"exercise_id": "standing-forward-fold", "mode": "hold", "hold_s": 40},
+    {"exercise_id": "low-lunge", "mode": "hold", "hold_s": 30},
+    {"exercise_id": "downward-dog-to-upward-dog-wave", "mode": "reps", "reps": 5},
+    {"exercise_id": "pigeon-pose", "mode": "hold", "hold_s": 30},
+    {"exercise_id": "childs-pose", "mode": "hold", "hold_s": 45},
+    {"exercise_id": "corpse-pose", "mode": "hold", "hold_s": 45}
+   ]}
+ ]
+}

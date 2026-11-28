@@ -1,0 +1,519 @@
+{
+  "video_id": "laxxGDWRteU",
+  "title": "Ultimate Pilates 14 Day Challenge | Define Your Abs & Core + FREE schedule",
+  "url": "https://www.youtube.com/watch?v=laxxGDWRteU",
+  "duration_s": 870,
+  "workout_start_s": 80,
+  "workout_end_s": 801,
+  "style": "pilates",
+  "focus": [
+    "core",
+    "obliques",
+    "hips"
+  ],
+  "equipment": [],
+  "notes": "Mat Pilates core routine, mostly lying on the back. The single-leg extension crunch and single-leg stretch pair is done first with the left leg working, then with the right leg working.",
+  "segments": [
+    {
+      "n": 1,
+      "start_s": 80,
+      "end_s": 102,
+      "phase": "warmup",
+      "name": "Spinal Imprint",
+      "exercise_id": "pelvic-tilt",
+      "kind": "mobility",
+      "mode": "hold",
+      "position": "supine",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "core",
+        "lower_back"
+      ],
+      "description": "Lie on the back with the knees bent. Press the lower back into the mat so no space is left under it. Draw the ribs in and pull the navel toward the spine.",
+      "cues": [
+        "Check with the hands that there is no space under the back",
+        "Draw the ribs in"
+      ],
+      "confidence": "high",
+      "variation": "pressing the lower back down only"
+    },
+    {
+      "n": 2,
+      "start_s": 102,
+      "end_s": 172,
+      "phase": "main",
+      "name": "Dead Bug",
+      "exercise_id": "dead-bug",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "alternating",
+      "reps": null,
+      "targets": [
+        "core",
+        "hips",
+        "shoulders"
+      ],
+      "description": "Lie on the back with the legs in tabletop and the arms reaching up. Breathe in and extend one leg long while the opposite arm reaches overhead, then breathe out and return to center. Switch sides.",
+      "cues": [
+        "Keep the lower back on the mat",
+        "Extend the leg higher if the back starts to lift",
+        "Lift the shoulder blades for more challenge"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 3,
+      "start_s": 172,
+      "end_s": 206,
+      "phase": "main",
+      "name": "Double Leg Stretch",
+      "exercise_id": "double-leg-stretch",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "both",
+      "reps": null,
+      "variation": "feet flexed, arms reaching forward",
+      "targets": [
+        "core",
+        "hips"
+      ],
+      "description": "Lift the head and shoulders with the knees drawn in. Breathe in and extend both legs and arms away from the body, then breathe out and draw the knees back in.",
+      "cues": [
+        "Do not let the lower back arch",
+        "Press the spine into the floor"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 4,
+      "start_s": 206,
+      "end_s": 265,
+      "phase": "main",
+      "name": "The Hundred",
+      "exercise_id": "hundred",
+      "kind": "strength",
+      "mode": "pulse",
+      "position": "supine",
+      "side": "both",
+      "reps": 100,
+      "targets": [
+        "core",
+        "shoulders"
+      ],
+      "description": "Lift the head and shoulders and extend the legs in Pilates stance with the heels together. Pump the straight arms up and down, breathing in for five pumps and out for five pumps.",
+      "cues": [
+        "Bend the knees to make it easier",
+        "Press the belly button toward the back",
+        "Keep the arms strong"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 5,
+      "start_s": 265,
+      "end_s": 303,
+      "phase": "main",
+      "name": "Frog Crunch",
+      "exercise_id": "frog-crunch",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "core",
+        "inner_thighs"
+      ],
+      "description": "Lie with the hands behind the head, the heels together and the knees open. Breathe in and extend the legs out, then breathe out, crunch up and bring the knees to the elbows.",
+      "cues": [
+        "Try to touch the elbows to the knees",
+        "Keep the heels touching the whole time"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 6,
+      "start_s": 303,
+      "end_s": 332,
+      "phase": "main",
+      "name": "Oblique Side Reach",
+      "exercise_id": "oblique-side-reach",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "alternating",
+      "reps": null,
+      "targets": [
+        "obliques",
+        "core"
+      ],
+      "description": "Keep the head and shoulders lifted with the knees apart and toes pointed. Reach both arms past one side of the body, then past the other side.",
+      "cues": [
+        "Reach as if to touch something at the front of the mat"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "n": 7,
+      "start_s": 332,
+      "end_s": 393,
+      "phase": "main",
+      "name": "Seal",
+      "exercise_id": "seal",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "seated",
+      "side": "both",
+      "reps": null,
+      "variation": "balance hold at the top",
+      "targets": [
+        "core",
+        "spine"
+      ],
+      "description": "Sit with the knees bent, thread the arms through the legs and hold the ankles. Round the spine and rock back, then rock up to balance on the sit bones and hold for a moment.",
+      "cues": [
+        "Do not touch the feet to the ground as you come up",
+        "Roll through each vertebra",
+        "Use the core to find stability"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 8,
+      "start_s": 393,
+      "end_s": 420,
+      "phase": "main",
+      "name": "Boat Pose",
+      "exercise_id": "boat-pose",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "seated",
+      "side": "both",
+      "reps": null,
+      "variation": "knees bent, arms along the legs",
+      "targets": [
+        "core",
+        "hips"
+      ],
+      "description": "Balance on the sit bones with the knees and feet together and lifted. Let go of the ankles and reach the arms forward along the sides of the legs.",
+      "cues": [
+        "Pull the navel to the spine",
+        "Keep the shoulders down, away from the ears"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 9,
+      "start_s": 424,
+      "end_s": 468,
+      "phase": "main",
+      "name": "Single-Leg Extension Crunch",
+      "exercise_id": "supine-knee-tuck",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "left",
+      "reps": 10,
+      "targets": [
+        "core",
+        "hips"
+      ],
+      "description": "Lie on the back with the shoulder blades lifted and one leg hovering just off the mat. Hug the other knee to the chest, then extend that leg to meet the hovering leg as the arms reach overhead. Pull the knee back in.",
+      "cues": [
+        "Bring the forehead toward the knee",
+        "Grab the knee each time it comes in"
+      ],
+      "confidence": "high",
+      "variation": "arms reach overhead as the leg extends, other leg hovering"
+    },
+    {
+      "n": 10,
+      "start_s": 468,
+      "end_s": 483,
+      "phase": "main",
+      "name": "Single Leg Stretch",
+      "exercise_id": "single-leg-stretch",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "alternating",
+      "reps": 10,
+      "targets": [
+        "core",
+        "hips"
+      ],
+      "description": "With the head and shoulders lifted, pull one knee in to the chest while the other leg extends long, then switch legs.",
+      "cues": [
+        "Keep breathing"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 11,
+      "start_s": 483,
+      "end_s": 493,
+      "phase": "main",
+      "name": "Supine Rest",
+      "exercise_id": "corpse-pose",
+      "kind": "rest",
+      "mode": "hold",
+      "position": "supine",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "core"
+      ],
+      "description": "Lower the head to the mat with one knee hugged in and catch your breath.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 12,
+      "start_s": 493,
+      "end_s": 530,
+      "phase": "main",
+      "name": "Single-Leg Extension Crunch",
+      "exercise_id": "supine-knee-tuck",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "right",
+      "reps": 10,
+      "targets": [
+        "core",
+        "hips"
+      ],
+      "description": "Lie on the back with the shoulder blades lifted and one leg hovering just off the mat. Hug the other knee to the chest, then extend that leg to meet the hovering leg as the arms reach overhead. Pull the knee back in.",
+      "cues": [
+        "Reach the arms overhead as the leg extends"
+      ],
+      "confidence": "high",
+      "variation": "arms reach overhead as the leg extends, other leg hovering"
+    },
+    {
+      "n": 13,
+      "start_s": 530,
+      "end_s": 557,
+      "phase": "main",
+      "name": "Single Leg Stretch",
+      "exercise_id": "single-leg-stretch",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "alternating",
+      "reps": 20,
+      "targets": [
+        "core",
+        "hips"
+      ],
+      "description": "With the head and shoulders lifted, pull one knee in to the chest while the other leg extends long, then switch legs.",
+      "cues": [
+        "Pull the knee in",
+        "Keep breathing"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 14,
+      "start_s": 557,
+      "end_s": 569,
+      "phase": "main",
+      "name": "Knees-to-Chest Pose",
+      "exercise_id": "knees-to-chest-pose",
+      "kind": "rest",
+      "mode": "hold",
+      "position": "supine",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "lower_back",
+        "hips"
+      ],
+      "description": "Lower the head to the mat, flex the feet, and pull both knees into the chest.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 15,
+      "start_s": 569,
+      "end_s": 578,
+      "phase": "main",
+      "name": "Roll Up",
+      "exercise_id": "roll-up",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "both",
+      "reps": 1,
+      "targets": [
+        "core",
+        "spine"
+      ],
+      "description": "Lie with the legs extended and the arms overhead. Push the arms forward and roll the spine up off the mat to sitting, reaching toward the feet.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 16,
+      "start_s": 578,
+      "end_s": 597,
+      "phase": "main",
+      "name": "Seated Forward Fold",
+      "exercise_id": "seated-forward-fold",
+      "kind": "stretch",
+      "mode": "hold",
+      "position": "seated",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "hamstrings",
+        "lower_back"
+      ],
+      "description": "Sit with the legs straight in front and fold the chest forward over the legs.",
+      "cues": [
+        "Fold from the hips",
+        "Keep the feet flexed"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 17,
+      "start_s": 597,
+      "end_s": 679,
+      "phase": "main",
+      "name": "Straight-Back Lean Back to Roll Down",
+      "exercise_id": "roll-up",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "seated",
+      "side": "both",
+      "reps": 5,
+      "targets": [
+        "core",
+        "spine",
+        "hips"
+      ],
+      "description": "Sit tall with a straight back and the legs extended. Lean back slowly with a flat back as far as you can hold, then round the spine and roll all the way down. Reach the arms overhead and roll back up to sitting.",
+      "cues": [
+        "Pull the navel to the spine",
+        "Hold for a second before you round",
+        "Keep the feet flexed"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 18,
+      "start_s": 679,
+      "end_s": 690,
+      "phase": "main",
+      "name": "Boat Pose",
+      "exercise_id": "boat-pose",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "seated",
+      "side": "both",
+      "reps": null,
+      "variation": "legs straight or knees bent",
+      "targets": [
+        "core",
+        "hips"
+      ],
+      "description": "Sit up and lift the legs to balance on the sit bones in a V shape, with the legs straight or the knees bent.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 19,
+      "start_s": 694,
+      "end_s": 753,
+      "phase": "main",
+      "name": "Forearm Plank",
+      "exercise_id": "forearm-plank",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "plank",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "core",
+        "shoulders",
+        "quads"
+      ],
+      "description": "Come onto the forearms with the shoulders above the elbows and extend both legs back. Hold the body in a straight line.",
+      "cues": [
+        "Keep the shoulders above the elbows",
+        "Pull the belly button toward the spine",
+        "Keep breathing"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 20,
+      "start_s": 753,
+      "end_s": 780,
+      "phase": "cooldown",
+      "name": "Sphinx Pose",
+      "exercise_id": "sphinx-pose",
+      "kind": "stretch",
+      "mode": "hold",
+      "position": "prone",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "spine",
+        "core",
+        "lower_back"
+      ],
+      "description": "Lower the belly to the mat and relax the legs. Stay propped on the forearms with the chest lifted.",
+      "cues": [
+        "Let the shoulders drop away from the ears",
+        "Lengthen the neck"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 21,
+      "start_s": 784,
+      "end_s": 793,
+      "phase": "cooldown",
+      "name": "Child's Pose",
+      "exercise_id": "childs-pose",
+      "kind": "rest",
+      "mode": "hold",
+      "position": "kneeling",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "lower_back",
+        "spine"
+      ],
+      "description": "Push back to the knees and sit the hips toward the heels, rounding the spine with the chest resting down.",
+      "cues": [
+        "Round the spine"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 22,
+      "start_s": 793,
+      "end_s": 801,
+      "phase": "cooldown",
+      "name": "Seated Deep Breath",
+      "exercise_id": "easy-pose",
+      "kind": "breath",
+      "mode": "hold",
+      "position": "seated",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "spine"
+      ],
+      "description": "Come up to sitting. Take a deep breath in and breathe out slowly.",
+      "cues": [],
+      "confidence": "high"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "downward-upward-dog",
+  "name": "Downward and Upward Dog",
+  "kind": "mobility",
+  "position": "downward_dog",
+  "end_position": "downward_dog",
+  "targets": ["spine", "hamstrings", "calves", "shoulders", "chest", "lower_back"],
+  "unilateral": false,
+  "description": "From downward dog, with the legs as straight as possible and the chest pressing toward the thighs, move forward through a plank and lower the hips so the chest lifts and opens on long arms. Pause, then push the hips back up into downward dog and repeat.",
+  "cues": ["Push the floor away so the shoulders stay low in both shapes.", "Keep the legs long in downward dog.", "Pause briefly in each position."],
+  "mode": "flow",
+  "rep_s": 7.5,
+  "equipment": [],
+  "videos": ["a608d9152c7b42e28788a22bda246be8"],
+  "animation": {"status": "done", "motion": "mobility", "limits": "The back bend in the cobra is drawn as a straight torso; the real spine arches."},
+  "same_as": {"library_id": "downward-dog-to-upward-dog-wave", "mobility_id": "downward-dog-to-cobra-flow"},
+  "confidence": "high",
+  "notes": "Filmed from a side angle, about 7.5 s per round with a short pause in each shape. The toes stay tucked and the hips sink close to the mat, so the front shape is between a cobra and an upward dog. Same movement as downward-dog-to-cobra-flow, whose motion it uses."
+}

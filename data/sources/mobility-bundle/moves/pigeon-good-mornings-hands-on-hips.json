@@ -1,0 +1,39 @@
+{
+  "id": "pigeon-good-mornings-hands-on-hips",
+  "name": "Pigeon Good Morning Hands on Hips",
+  "kind": "mobility",
+  "position": "seated",
+  "end_position": "seated",
+  "targets": [
+    "glutes",
+    "hips",
+    "outer_thighs",
+    "hip_flexors",
+    "lower_back"
+  ],
+  "unilateral": true,
+  "description": "Sit in pigeon with the front shin across the mat, the back leg straight behind and both hands on the hips. Lean the long torso forward over the front leg until the head is close to the mat, then rise back to upright.",
+  "cues": [
+    "Keep the hands on the hips the whole time.",
+    "Move from the hips, not the neck.",
+    "Press the front leg into the mat."
+  ],
+  "mode": "reps",
+  "rep_s": 3.6,
+  "equipment": [],
+  "videos": [
+    "952eccbf409f419881632f272083a341",
+    "ae666fce98d74e7289c862394315f5c9"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "own",
+    "limits": "The spine is drawn straight; at the bottom the person lets the upper back round a little and the head drops to the mat."
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "high",
+  "notes": "Two side-on clips, one per side, about 3.5 s per rep."
+}

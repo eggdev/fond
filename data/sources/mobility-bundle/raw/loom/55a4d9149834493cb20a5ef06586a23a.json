@@ -1,0 +1,25 @@
+{
+ "provider": "loom",
+ "id": "55a4d9149834493cb20a5ef06586a23a",
+ "share_url": "https://www.loom.com/share/55a4d9149834493cb20a5ef06586a23a",
+ "oembed_url": "https://www.loom.com/v1/oembed?url=https%3A%2F%2Fwww.loom.com%2Fshare%2F55a4d9149834493cb20a5ef06586a23a",
+ "fetched_at": "2026-11-16T15:18:21Z",
+ "status": "ok",
+ "http_status": 200,
+ "error": null,
+ "blocks_linking": 2,
+ "oembed": {
+  "type": "video",
+  "version": "1.0",
+  "html": "<iframe src=\"https://www.loom.com/embed/55a4d9149834493cb20a5ef06586a23a\" frameborder=\"0\" width=\"1920\" height=\"1440\" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>",
+  "height": 1440,
+  "width": 1920,
+  "provider_name": "Loom",
+  "provider_url": "https://www.loom.com",
+  "thumbnail_height": 1440,
+  "thumbnail_width": 1920,
+  "thumbnail_url": "https://cdn.loom.com/sessions/thumbnails/55a4d9149834493cb20a5ef06586a23a-00001.gif",
+  "duration": 27.898333,
+  "title": "Laying Head Turns"
+ }
+}

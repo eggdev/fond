@@ -1,0 +1,37 @@
+{
+  "id": "forward-fold-tibialias-raises",
+  "name": "Forward Fold Tibialis Raises",
+  "kind": "stretch",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+    "hamstrings",
+    "shins",
+    "calves",
+    "feet"
+  ],
+  "unilateral": false,
+  "description": "Fold forward with straight legs and the palms flat on the mat in front of the feet. Tighten the thighs and lift the toes and front of both feet off the floor, rocking onto the heels, then set the toes down again.",
+  "cues": [
+    "Tuck the chin in the fold.",
+    "Squeeze the front of the thighs.",
+    "Lift the toes as high as you can."
+  ],
+  "mode": "reps",
+  "rep_s": 2.5,
+  "equipment": [],
+  "videos": [
+    "0d02bd7eb5344938a47aedf98a380fee"
+  ],
+  "animation": {
+    "status": "approximate",
+    "motion": "own",
+    "limits": "The spine is one straight segment, so the rounded back is drawn as a deep hinge at the hips. The foot has no heel, so the toe lift is small on screen."
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "Filmed from the front; the toe lift is clear in close-ups, about 2.5 s per lift. The same clip is used by forward-fold-tibialis-raises, which points here."
+}

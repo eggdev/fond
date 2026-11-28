@@ -1,0 +1,40 @@
+{
+  "id": "barbell-peterson-step-up",
+  "name": "Barbell Peterson Step-Up",
+  "kind": "strength",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+    "quads",
+    "knees",
+    "glutes",
+    "ankles"
+  ],
+  "unilateral": true,
+  "description": "Stand with one foot on a low platform and a barbell across the upper back. Bend the standing knee so it travels forward over the toes while the other foot lowers beside the platform and lightly touches down. Push through the standing leg to rise and bring the free foot back up.",
+  "cues": [
+    "Let the knee travel forward past the toes.",
+    "Stay tall through the chest.",
+    "Lower slowly and tap lightly."
+  ],
+  "mode": "reps",
+  "rep_s": 2.6,
+  "equipment": [
+    "barbell",
+    "step"
+  ],
+  "videos": [
+    "6dd7a9b2a468437a803b90be08d85450"
+  ],
+  "animation": {
+    "status": "approximate",
+    "motion": "own",
+    "limits": "Without the platform the free foot cannot drop below the standing foot, so it hangs just behind with the knee bent instead of reaching down past the platform edge."
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "Gym clip with captions and a narrator in the corner, filmed from the front with close-ups of the legs. About 2.6 s per rep. The platform (a stack of plates) and the bar are not drawn, so the free foot touches down at the level of the standing foot. The clip shows the standing heel rising a little at the bottom; the figure keeps it down."
+}

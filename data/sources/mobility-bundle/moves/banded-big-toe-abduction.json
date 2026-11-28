@@ -1,0 +1,23 @@
+{
+  "id": "banded-big-toe-abduction",
+  "name": "Banded Big Toe Abduction",
+  "kind": "strength",
+  "position": "seated",
+  "end_position": "seated",
+  "targets": ["feet"],
+  "unilateral": true,
+  "description": "Sit on a bench with the feet flat and a light band looped around one big toe, the other end held out to the side so it pulls the toe inward. Keeping the heel and the ball of the foot down, move the big toe outward away from the other toes against the band, then let it return slowly.",
+  "cues": ["Keep the heel and the ball of the foot on the floor.", "Move only the big toe, not the whole foot.", "Use less band tension if the toe barely moves."],
+  "mode": "reps",
+  "rep_s": 2.5,
+  "equipment": ["band", "bench"],
+  "videos": ["a50eb7cb37b046639d6b81ba50474776"],
+  "animation": {
+    "status": "none",
+    "motion": null,
+    "limits": "The whole movement is the big toe moving sideways; the figure has no toes, so an animation would show a person sitting still."
+  },
+  "same_as": {"library_id": null, "mobility_id": null},
+  "confidence": "medium",
+  "notes": "Gym clip with captions and a narrator inset; seated on a bench, filmed from the front with close-ups of the foot. The toe movement is small, so the tempo of about 2 to 3 s per rep is an estimate. 3 sets of 12 per side."
+}

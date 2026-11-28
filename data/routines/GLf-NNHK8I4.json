@@ -1,0 +1,399 @@
+{
+  "video_id": "GLf-NNHK8I4",
+  "title": "BEST 10 MIN INNER THIGH WORKOUT |  Do This Everyday For 10 Days To Tighten & Tone FAST 🔥",
+  "url": "https://www.youtube.com/watch?v=GLf-NNHK8I4",
+  "duration_s": 545,
+  "workout_start_s": 55,
+  "workout_end_s": 512,
+  "style": "pilates",
+  "focus": [
+    "inner_thighs",
+    "outer_thighs",
+    "obliques"
+  ],
+  "equipment": [],
+  "notes": "The same block runs on each side: kneeling side plank work for the top leg (right leg first), then side-lying inner thigh work for the bottom leg. The kneeling side plank position is inferred: the instructor says to come to the left side with the right leg extended, then to come down onto the hip for the inner thigh moves. On the second side the instructor names the extended right leg as the inner thigh leg, so the first side's inner thigh leg is recorded as the left leg.",
+  "segments": [
+    {
+      "n": 1,
+      "start_s": 55,
+      "end_s": 117,
+      "phase": "main",
+      "name": "Kneeling Side Plank Hip Dip and Leg Lift",
+      "exercise_id": "kneeling-side-plank-hip-dip-and-leg-lift",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "side_plank",
+      "side": "right",
+      "reps": null,
+      "variation": "on the bottom knee",
+      "targets": [
+        "obliques",
+        "outer_thighs",
+        "glutes"
+      ],
+      "description": "Come into a side plank on the left side, supported on the bottom knee and hand, with the right leg extended long. Dip the hip down toward the mat, lift it back up, then lift the top leg. Toward the end, add a kick at the top.",
+      "cues": [
+        "Keep the lifted knee pointing forward",
+        "Keep the hips and knees facing the same direction"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "n": 2,
+      "start_s": 117,
+      "end_s": 148,
+      "phase": "main",
+      "name": "Kneeling Side Plank Knee Tuck",
+      "exercise_id": "kneeling-side-plank-knee-tuck",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "side_plank",
+      "side": "right",
+      "reps": null,
+      "variation": "on the bottom knee, top hand on the waist",
+      "targets": [
+        "obliques",
+        "outer_thighs",
+        "core"
+      ],
+      "description": "In the kneeling side plank with the top leg lifted at hip height and the top hand on the waist, bend the knee in toward the belly, then press the leg back out straight.",
+      "cues": [
+        "Do not lose the height of the leg",
+        "Flex or point the foot, whichever feels better"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 3,
+      "start_s": 148,
+      "end_s": 169,
+      "phase": "main",
+      "name": "Kneeling Side Leg Lift",
+      "exercise_id": "kneeling-side-plank-leg-lift",
+      "kind": "strength",
+      "mode": "pulse",
+      "position": "side_plank",
+      "side": "right",
+      "reps": 20,
+      "targets": [
+        "outer_thighs",
+        "glutes"
+      ],
+      "description": "In the kneeling side plank, keep the top leg straight and lifted and pump it up in small movements.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 4,
+      "start_s": 169,
+      "end_s": 183,
+      "phase": "main",
+      "name": "Kneeling Side Leg Lift",
+      "exercise_id": "kneeling-side-plank-leg-lift",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "side_plank",
+      "side": "right",
+      "reps": null,
+      "variation": "top arm reaching up",
+      "targets": [
+        "outer_thighs",
+        "glutes",
+        "obliques"
+      ],
+      "description": "In the kneeling side plank, reach the top arm up to the sky and hold the top leg lifted.",
+      "cues": [
+        "Do not drop the leg",
+        "Breathe through it"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 5,
+      "start_s": 184,
+      "end_s": 217,
+      "phase": "main",
+      "name": "Side-Lying Inner Thigh Lift",
+      "exercise_id": "side-lying-inner-thigh-lift",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "side_lying",
+      "side": "left",
+      "reps": null,
+      "variation": "top leg bent behind",
+      "targets": [
+        "inner_thighs"
+      ],
+      "description": "Sit down onto the hip. Bend the top leg and place it behind you with the knee facing up, and set the bottom leg straight and slightly forward on a diagonal. Lift the straight bottom leg and lower it.",
+      "cues": [
+        "Keep the hips square; do not fall back",
+        "Rest the top arm on the knee"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 6,
+      "start_s": 217,
+      "end_s": 226,
+      "phase": "main",
+      "name": "Side-Lying Inner Thigh Lift",
+      "exercise_id": "side-lying-inner-thigh-lift",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "side_lying",
+      "side": "left",
+      "reps": null,
+      "variation": "top leg bent behind",
+      "targets": [
+        "inner_thighs"
+      ],
+      "description": "With the top leg bent behind you, hold the straight bottom leg lifted.",
+      "cues": [
+        "Keep the hips and shoulders square to the front"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 7,
+      "start_s": 226,
+      "end_s": 247,
+      "phase": "main",
+      "name": "Side-Lying Inner Thigh Lift",
+      "exercise_id": "side-lying-inner-thigh-lift",
+      "kind": "strength",
+      "mode": "pulse",
+      "position": "side_lying",
+      "side": "left",
+      "reps": 20,
+      "variation": "top leg bent behind, foot flexed",
+      "targets": [
+        "inner_thighs"
+      ],
+      "description": "With the top leg bent behind you, flex the foot of the lifted bottom leg and pump it up in small movements.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 8,
+      "start_s": 247,
+      "end_s": 282,
+      "phase": "main",
+      "name": "Side-Lying Inner Thigh Lift",
+      "exercise_id": "side-lying-inner-thigh-lift",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "side_lying",
+      "side": "left",
+      "reps": null,
+      "variation": "top foot in front, top arm reaching up",
+      "targets": [
+        "inner_thighs"
+      ],
+      "description": "Point the toes and bring the top knee and foot in front of the body. Reach the top arm up and lift the bottom leg as high as you can.",
+      "cues": [
+        "Use the inner thigh to do the work"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "n": 9,
+      "start_s": 287,
+      "end_s": 343,
+      "phase": "main",
+      "name": "Kneeling Side Plank Hip Dip and Leg Lift",
+      "exercise_id": "kneeling-side-plank-hip-dip-and-leg-lift",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "side_plank",
+      "side": "left",
+      "reps": null,
+      "variation": "on the bottom knee",
+      "targets": [
+        "obliques",
+        "outer_thighs",
+        "glutes"
+      ],
+      "description": "Switch sides into a side plank on the right knee and hand with the left leg extended long. Dip the hips down, lift them back up, then lift the straight top leg. Toward the end, add a kick at the top.",
+      "cues": [
+        "Move with control",
+        "Keep the core engaged"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "n": 10,
+      "start_s": 343,
+      "end_s": 374,
+      "phase": "main",
+      "name": "Kneeling Side Plank Knee Tuck",
+      "exercise_id": "kneeling-side-plank-knee-tuck",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "side_plank",
+      "side": "left",
+      "reps": null,
+      "variation": "on the bottom knee, top hand on the waist",
+      "targets": [
+        "obliques",
+        "outer_thighs",
+        "core"
+      ],
+      "description": "In the kneeling side plank with the top leg lifted and the top hand on the waist, bend the knee in toward the rib cage, then press the leg back out straight.",
+      "cues": [
+        "Keep the leg from dropping below horizontal"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 11,
+      "start_s": 374,
+      "end_s": 394,
+      "phase": "main",
+      "name": "Kneeling Side Leg Lift",
+      "exercise_id": "kneeling-side-plank-leg-lift",
+      "kind": "strength",
+      "mode": "pulse",
+      "position": "side_plank",
+      "side": "left",
+      "reps": 20,
+      "variation": "foot flexed",
+      "targets": [
+        "outer_thighs",
+        "glutes"
+      ],
+      "description": "In the kneeling side plank, flex the foot of the lifted top leg and pulse it up in small movements.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 12,
+      "start_s": 394,
+      "end_s": 407,
+      "phase": "main",
+      "name": "Kneeling Side Leg Lift",
+      "exercise_id": "kneeling-side-plank-leg-lift",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "side_plank",
+      "side": "left",
+      "reps": null,
+      "variation": "top arm reaching up",
+      "targets": [
+        "outer_thighs",
+        "glutes",
+        "obliques"
+      ],
+      "description": "Point the toes, reach the top arm up to the sky and hold the top leg lifted.",
+      "cues": [
+        "Pull the navel into the spine"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 13,
+      "start_s": 407,
+      "end_s": 435,
+      "phase": "main",
+      "name": "Side-Lying Inner Thigh Lift",
+      "exercise_id": "side-lying-inner-thigh-lift",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "side_lying",
+      "side": "right",
+      "reps": null,
+      "variation": "top leg bent behind",
+      "targets": [
+        "inner_thighs"
+      ],
+      "description": "Come down onto the elbow with the top knee bent behind the front leg and pointing up. Point the straight right leg toward the front corner of the mat, lift it and lower it.",
+      "cues": [
+        "Do not sink back",
+        "Keep the hips and shoulders square"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 14,
+      "start_s": 435,
+      "end_s": 444,
+      "phase": "main",
+      "name": "Side-Lying Inner Thigh Lift",
+      "exercise_id": "side-lying-inner-thigh-lift",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "side_lying",
+      "side": "right",
+      "reps": null,
+      "variation": "top leg bent behind",
+      "targets": [
+        "inner_thighs"
+      ],
+      "description": "With the top leg bent behind you, hold the straight bottom leg lifted.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 15,
+      "start_s": 444,
+      "end_s": 466,
+      "phase": "main",
+      "name": "Side-Lying Inner Thigh Lift",
+      "exercise_id": "side-lying-inner-thigh-lift",
+      "kind": "strength",
+      "mode": "pulse",
+      "position": "side_lying",
+      "side": "right",
+      "reps": 20,
+      "variation": "top leg bent behind",
+      "targets": [
+        "inner_thighs"
+      ],
+      "description": "With the top leg bent behind you, pulse the lifted bottom leg up in small movements.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 16,
+      "start_s": 466,
+      "end_s": 501,
+      "phase": "main",
+      "name": "Side-Lying Inner Thigh Lift",
+      "exercise_id": "side-lying-inner-thigh-lift",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "side_lying",
+      "side": "right",
+      "reps": null,
+      "variation": "top foot in front, top arm reaching up",
+      "targets": [
+        "inner_thighs"
+      ],
+      "description": "Bring the top knee in and place the foot on the mat in front of the body. Hold the straight bottom leg as high as you can, then reach the top arm up to the sky.",
+      "cues": [
+        "Keep the body in a straight line",
+        "Do not lean back"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 17,
+      "start_s": 502,
+      "end_s": 512,
+      "phase": "cooldown",
+      "name": "Seated Breathing",
+      "exercise_id": "seated-overhead-reach",
+      "kind": "breath",
+      "mode": "hold",
+      "position": "seated",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "spine"
+      ],
+      "description": "Sit at the center of the mat, reach both arms up and take a deep breath, then exhale.",
+      "cues": [],
+      "confidence": "high"
+    }
+  ]
+}

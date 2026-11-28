@@ -1,0 +1,38 @@
+{
+  "id": "cossack-low-shifts",
+  "name": "Cossack Low Shifts",
+  "kind": "mobility",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+    "inner_thighs",
+    "hips",
+    "hamstrings",
+    "ankles",
+    "knees"
+  ],
+  "unilateral": false,
+  "description": "Take a very wide stance and drop low over one bent leg, the other leg straight with the toes up. Without rising, move the hips over to the other side. Put a hand down for balance if needed.",
+  "cues": [
+    "Keep the movement slow and controlled.",
+    "Stay low as you change sides.",
+    "Use a hand on the mat if you lose balance."
+  ],
+  "mode": "flow",
+  "rep_s": 7,
+  "equipment": [],
+  "videos": [
+    "405704ffb45e49e9a745d7225b630a3f"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "mobility",
+    "limits": ""
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": "unassisted-cossack-low-shifts"
+  },
+  "confidence": "medium",
+  "notes": "Uses the same clip as unassisted-cossack-low-shifts, so it uses that motion."
+}

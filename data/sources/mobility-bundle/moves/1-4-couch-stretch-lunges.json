@@ -1,0 +1,38 @@
+{
+  "id": "1-4-couch-stretch-lunges",
+  "name": "Quarter Couch Stretch Lunge",
+  "kind": "stretch",
+  "position": "kneeling",
+  "end_position": "kneeling",
+  "targets": [
+    "hip_flexors",
+    "quads",
+    "hips"
+  ],
+  "unilateral": true,
+  "description": "Kneel with the back knee a short way out from a box or wall and the back shin leaning up against it, front foot flat ahead. Glide the hips forward and down until the front knee passes the toes, then come back to upright.",
+  "cues": [
+    "Move the knee further out if the stretch is too strong.",
+    "Keep the chest lifted.",
+    "Squeeze the glute of the kneeling leg."
+  ],
+  "mode": "reps",
+  "rep_s": 3.0,
+  "equipment": [
+    "box"
+  ],
+  "videos": [
+    "3fbb1bbe516f4c79a80aa8d8989ab5ab"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "mobility",
+    "limits": "The coach lets the hands hang and touch the floor at the low point; the figure keeps them on the hips."
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": "1-4-couch-stretch-hip-flexor-lunges"
+  },
+  "confidence": "medium",
+  "notes": "Filmed from a front angle in a gym, the back shin against a wooden box. About 2.8 to 3 s per rep. Same movement as 1-4-couch-stretch-hip-flexor-lunges, so it uses that motion."
+}

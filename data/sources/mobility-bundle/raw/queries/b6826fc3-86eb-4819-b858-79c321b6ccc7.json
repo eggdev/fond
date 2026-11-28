@@ -1,0 +1,136 @@
+{
+ "collection_id": "b6826fc3-86eb-4819-b858-79c321b6ccc7",
+ "space_id": "ef6f339f-ce89-4dde-bf4a-93cdc72e0f81",
+ "view_id": "166c91ea-b7d8-81fa-bd91-000cd423870e",
+ "fetched_at": "2026-11-16T15:10:44Z",
+ "row_ids": [
+  "d44f32fa-f93e-4b90-882c-2ae882dd1a74",
+  "c60aa4e0-5631-4417-84af-dc6399e8544e",
+  "26500c9e-97a5-48ad-97e3-909d76feb9b5",
+  "e80b1e52-8f31-48b5-aa39-d5593881120a",
+  "fa646b04-589d-4fb6-9738-1d6d2211d00b",
+  "b3202c90-e1ec-4a94-943d-fee5e7b212cd",
+  "554f8ca2-7fc0-48f6-bfa3-e6b1e8722f05",
+  "0cca6b74-666b-4fbb-b1b9-24e4236527ba",
+  "4eec2780-1816-4604-8f33-42d719fa8364",
+  "9412cd75-18f2-41b3-82ac-55b045d220e2",
+  "2bb53dd4-a36f-49e0-8590-1ad8b379e087",
+  "1ccebf68-2961-4cdd-a562-b3e7e1d84241",
+  "b136cc3a-56a5-45af-85d2-9e135772af00",
+  "cdf95847-4bef-4bb8-8113-4f579bc4eb64",
+  "e6e56abb-fb71-4695-95da-65c516a97ba9",
+  "7825fe63-8e4e-47da-a42f-ad6c91805034",
+  "2819b565-73d8-41df-9839-7ab15c53ebbb",
+  "05bc947b-958c-476c-8847-05c3ef601b8f",
+  "6d0d7893-6906-47d1-a8ef-8c9280af038f",
+  "4346897a-c60b-4592-a619-ec194bd68405",
+  "5366afd4-8e5e-4239-91fc-1e7cd2bfeed8",
+  "b524e783-b5ef-4554-8a0d-36ec55e57f07",
+  "8e150451-1bb2-4d8b-9e6d-36191436e94e",
+  "02047a59-60bf-447f-bb42-440334d6ef26",
+  "b7554d38-1eb1-43d6-942a-2dbdf680c1aa",
+  "4eaaab5b-8294-48d7-a993-96c0fd6fb54d",
+  "9cf38b3e-c5ab-43a9-a773-1c3db2fa0427",
+  "dd9cc052-6368-4b86-b6cd-e4f73b30a9ac",
+  "1ad46c84-661d-45d1-8ad1-92388819edfc",
+  "5c2c2254-5c21-4d0d-9959-de699aabe889",
+  "5e6b4d0b-85b9-45fc-8ff6-67410498bb09"
+ ],
+ "total": 31,
+ "has_more": false,
+ "error": null,
+ "groups": [
+  {
+   "view_id": "166c91ea-b7d8-81fa-bd91-000cd423870e",
+   "group_by": {
+    "sort": {
+     "type": "manual"
+    },
+    "type": "multi_select",
+    "property": "[_eA",
+    "hideEmptyGroups": true
+   },
+   "error": null,
+   "groups": [
+    {
+     "value": {
+      "type": "multi_select",
+      "value": "Week 1"
+     },
+     "row_ids": [
+      "b7554d38-1eb1-43d6-942a-2dbdf680c1aa",
+      "4eaaab5b-8294-48d7-a993-96c0fd6fb54d",
+      "9cf38b3e-c5ab-43a9-a773-1c3db2fa0427",
+      "dd9cc052-6368-4b86-b6cd-e4f73b30a9ac",
+      "1ad46c84-661d-45d1-8ad1-92388819edfc",
+      "5c2c2254-5c21-4d0d-9959-de699aabe889",
+      "5e6b4d0b-85b9-45fc-8ff6-67410498bb09"
+     ],
+     "has_more": false,
+     "count": 7
+    },
+    {
+     "value": {
+      "type": "multi_select",
+      "value": "Week 2"
+     },
+     "row_ids": [
+      "2819b565-73d8-41df-9839-7ab15c53ebbb",
+      "05bc947b-958c-476c-8847-05c3ef601b8f",
+      "6d0d7893-6906-47d1-a8ef-8c9280af038f",
+      "4346897a-c60b-4592-a619-ec194bd68405",
+      "5366afd4-8e5e-4239-91fc-1e7cd2bfeed8",
+      "b524e783-b5ef-4554-8a0d-36ec55e57f07",
+      "8e150451-1bb2-4d8b-9e6d-36191436e94e"
+     ],
+     "has_more": false,
+     "count": 7
+    },
+    {
+     "value": {
+      "type": "multi_select",
+      "value": "Week 3"
+     },
+     "row_ids": [
+      "9412cd75-18f2-41b3-82ac-55b045d220e2",
+      "2bb53dd4-a36f-49e0-8590-1ad8b379e087",
+      "1ccebf68-2961-4cdd-a562-b3e7e1d84241",
+      "b136cc3a-56a5-45af-85d2-9e135772af00",
+      "cdf95847-4bef-4bb8-8113-4f579bc4eb64",
+      "e6e56abb-fb71-4695-95da-65c516a97ba9",
+      "7825fe63-8e4e-47da-a42f-ad6c91805034"
+     ],
+     "has_more": false,
+     "count": 7
+    },
+    {
+     "value": {
+      "type": "multi_select",
+      "value": "Week 4"
+     },
+     "row_ids": [
+      "d44f32fa-f93e-4b90-882c-2ae882dd1a74",
+      "c60aa4e0-5631-4417-84af-dc6399e8544e",
+      "26500c9e-97a5-48ad-97e3-909d76feb9b5",
+      "e80b1e52-8f31-48b5-aa39-d5593881120a",
+      "fa646b04-589d-4fb6-9738-1d6d2211d00b",
+      "b3202c90-e1ec-4a94-943d-fee5e7b212cd",
+      "554f8ca2-7fc0-48f6-bfa3-e6b1e8722f05",
+      "0cca6b74-666b-4fbb-b1b9-24e4236527ba",
+      "4eec2780-1816-4604-8f33-42d719fa8364"
+     ],
+     "has_more": false,
+     "count": 9
+    },
+    {
+     "value": {
+      "type": "multi_select"
+     },
+     "row_ids": [],
+     "has_more": null,
+     "count": null
+    }
+   ]
+  }
+ ]
+}

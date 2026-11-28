@@ -1,0 +1,39 @@
+{
+  "id": "90-90-pigeon-good-mornings-assisted",
+  "name": "90/90 Pigeon Good Morning Assisted",
+  "kind": "mobility",
+  "position": "seated",
+  "end_position": "seated",
+  "targets": [
+    "hips",
+    "glutes",
+    "inner_thighs",
+    "outer_thighs",
+    "lower_back"
+  ],
+  "unilateral": true,
+  "description": "Sit with the front shin across the body and the back leg reaching behind, and take hold of the front foot with both hands. Holding the foot the whole time, hinge the chest down over the front shin toward the foot, then pull gently on the foot to sit back up tall.",
+  "cues": [
+    "The grip on the foot steadies you and sets the depth.",
+    "Lead with the chest so the back stays long.",
+    "Let the hips stay down on the mat."
+  ],
+  "mode": "reps",
+  "rep_s": 3.7,
+  "equipment": [],
+  "videos": [
+    "9fbdeee07d7b4a23a38415735f14ddcd",
+    "da9a7e43c17e421da6938c5c74e10e6f"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "mobility",
+    "limits": "The spine is drawn straight; at the bottom the person lets the upper back round a little and the head drops to the mat."
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": "90-90-pigeon-good-morning"
+  },
+  "confidence": "high",
+  "notes": "Its clips show the 90/90 forward hinge with both hands holding the front foot from start to finish, which is the assistance; about 3.7 s per rep. It uses the motion of 90-90-pigeon-good-morning, whose hands slide from the shin onto the mat ahead instead of holding the foot; the hinge, depth and tempo match."
+}

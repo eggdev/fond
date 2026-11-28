@@ -1,0 +1,37 @@
+{
+  "id": "laying-banded-single-leg-knee-drive",
+  "name": "Lying Banded Single Leg Knee Drive",
+  "kind": "strength",
+  "position": "supine",
+  "end_position": "supine",
+  "targets": [
+    "hip_flexors",
+    "core"
+  ],
+  "unilateral": true,
+  "description": "Lie on your back with the arms out to the sides and a band from an anchor past the feet looped over one foot. Drive that knee up toward the chest against the band while the other leg stays long, then push the leg back out with control.",
+  "cues": [
+    "Keep the lower back flat on the mat.",
+    "Control the leg on the way out.",
+    "Keep the other leg still."
+  ],
+  "mode": "reps",
+  "rep_s": 2.0,
+  "equipment": [
+    "band"
+  ],
+  "videos": [
+    "8ea0bfae82d14fbd8cea05e92ba1ecc6"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "own",
+    "limits": ""
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "Edited clip with close-ups. About 2 s per rep. The band and its anchor are not drawn. In some shots the resting leg is bent with the foot flat; the motion keeps it straight."
+}

@@ -1,0 +1,25 @@
+{
+ "provider": "loom",
+ "id": "9b63a7a2e6954d459f0553c70e6b4dfa",
+ "share_url": "https://www.loom.com/share/9b63a7a2e6954d459f0553c70e6b4dfa",
+ "oembed_url": "https://www.loom.com/v1/oembed?url=https%3A%2F%2Fwww.loom.com%2Fshare%2F9b63a7a2e6954d459f0553c70e6b4dfa",
+ "fetched_at": "2026-11-16T15:19:22Z",
+ "status": "ok",
+ "http_status": 200,
+ "error": null,
+ "blocks_linking": 4,
+ "oembed": {
+  "type": "video",
+  "version": "1.0",
+  "html": "<iframe src=\"https://www.loom.com/embed/9b63a7a2e6954d459f0553c70e6b4dfa\" frameborder=\"0\" width=\"1706\" height=\"1280\" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>",
+  "height": 1280,
+  "width": 1706,
+  "provider_name": "Loom",
+  "provider_url": "https://www.loom.com",
+  "thumbnail_height": 1280,
+  "thumbnail_width": 1706,
+  "thumbnail_url": "https://cdn.loom.com/sessions/thumbnails/9b63a7a2e6954d459f0553c70e6b4dfa-696f9b69cb2ae18a.gif",
+  "duration": 44.766667,
+  "title": "Single leg balance drill"
+ }
+}

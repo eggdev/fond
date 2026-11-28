@@ -1,0 +1,36 @@
+{
+  "id": "kneeling-side-bends",
+  "name": "Kneeling Side Bends",
+  "kind": "mobility",
+  "position": "kneeling",
+  "end_position": "kneeling",
+  "targets": [
+    "obliques",
+    "spine",
+    "shoulders"
+  ],
+  "unilateral": false,
+  "description": "Sit back on the heels with the trunk tall. Bend straight over to one side, letting that hand slide down to the mat as the other arm sweeps over the head, then come back up and bend to the other side.",
+  "cues": [
+    "Bend straight sideways without leaning forward.",
+    "Keep the shoulders square to the front.",
+    "Reach long through the top arm."
+  ],
+  "mode": "flow",
+  "rep_s": 7,
+  "equipment": [],
+  "videos": [
+    "7258b980a8414604b584b143eac7226f"
+  ],
+  "animation": {
+    "status": "approximate",
+    "motion": "own",
+    "limits": "The torso is one straight bone, so the side bend is a tilt of the whole trunk from the hips; the person curves the spine."
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "Filmed from the front. About 3.5 s per side with a short pause, so 7 s for both sides. Same movement as kneeling-lateral-reaches but slower, so it has its own file with the same keyframes and this tempo."
+}

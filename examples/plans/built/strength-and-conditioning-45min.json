@@ -1,0 +1,1607 @@
+{
+ "title": "Strength sets and a short finisher, 45 minutes",
+ "note": "Made by scripts/plan_to_workout.py from the session plan strength-and-conditioning-45min.json. The checker's estimate of the session is 45:18; the times of steps that wait for 'done' and of clock blocks are estimates.",
+ "request": null,
+ "pacing": "self_paced",
+ "total_s": 2718,
+ "steps": [
+  {
+   "n": 1,
+   "start_s": 0,
+   "end_s": 30,
+   "phase": "warmup",
+   "exercise_id": "jumping-jack",
+   "name": "Jumping Jack",
+   "kind": "cardio",
+   "mode": "work_time",
+   "side": "both",
+   "reps": null,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [
+    "calves",
+    "shoulders",
+    "outer_thighs",
+    "inner_thighs"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "start",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Stand with the feet together and the arms by the sides. Jump the feet out wide while you swing the arms up overhead. Jump back to the start and keep going at a steady rhythm.",
+   "pace": "timed",
+   "amount": "0:30",
+   "section": "Warm up",
+   "cues": [
+    "Land softly on the balls of the feet.",
+    "Keep a steady rhythm.",
+    "Bring the arms all the way up each time."
+   ],
+   "round": 1
+  },
+  {
+   "n": 2,
+   "start_s": 35,
+   "end_s": 60,
+   "phase": "warmup",
+   "exercise_id": "squat",
+   "name": "Bodyweight Squat",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "both",
+   "reps": 10,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [
+    "quads",
+    "glutes",
+    "hamstrings",
+    "core"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Stand with the feet hip-width apart or a little wider and the toes turned slightly out. Send the hips back and down until the thighs are about level with the floor, then stand up tall. You can also hold the low position.",
+   "pace": "timed",
+   "amount": "10 reps",
+   "section": "Warm up",
+   "cues": [
+    "Push the knees out in line with the toes.",
+    "Keep the heels flat on the floor.",
+    "Keep the chest up and the back long.",
+    "Squeeze the glutes at the top."
+   ],
+   "round": 1
+  },
+  {
+   "n": 3,
+   "start_s": 65,
+   "end_s": 93,
+   "phase": "warmup",
+   "exercise_id": "inchworm",
+   "name": "Inchworm",
+   "kind": "mobility",
+   "mode": "reps",
+   "side": "both",
+   "reps": 4,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [
+    "hamstrings",
+    "core",
+    "shoulders",
+    "calves",
+    "chest"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Stand and fold forward with the hands on the mat in front of the feet. Walk the hands forward step by step to a high plank. Walk them back toward the feet and stand up.",
+   "pace": "timed",
+   "amount": "4 reps",
+   "section": "Warm up",
+   "cues": [
+    "Keep the knees as straight as is comfortable.",
+    "Take small, even steps with the hands.",
+    "Hold the hips level when you reach the plank."
+   ],
+   "round": 1
+  },
+  {
+   "n": 4,
+   "start_s": 98,
+   "end_s": 134,
+   "phase": "warmup",
+   "exercise_id": "glute-bridge",
+   "name": "Glute Bridge",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "both",
+   "reps": 12,
+   "position": "supine",
+   "end_position": "supine",
+   "targets": [
+    "glutes",
+    "hamstrings",
+    "lower_back",
+    "core"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "position_change",
+    "evidence": 4,
+    "videos": 4
+   },
+   "description": "Lie on the back with the knees bent and the feet flat on the mat, hip width apart. Tuck the pelvis and press through the heels to lift the hips until the body is straight from the shoulders to the knees. Squeeze the glutes at the top, then lower slowly, or hold the top position.",
+   "pace": "timed",
+   "amount": "12 reps",
+   "section": "Warm up",
+   "cues": [
+    "Push through the heels.",
+    "Squeeze the glutes hard at the top.",
+    "Keep the ribs down so the lower back does not arch."
+   ],
+   "round": 1
+  },
+  {
+   "n": 5,
+   "start_s": 139,
+   "end_s": 169,
+   "phase": "warmup",
+   "exercise_id": "jumping-jack",
+   "name": "Jumping Jack",
+   "kind": "cardio",
+   "mode": "work_time",
+   "side": "both",
+   "reps": null,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [
+    "calves",
+    "shoulders",
+    "outer_thighs",
+    "inner_thighs"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "position_change",
+    "evidence": 2,
+    "videos": 1
+   },
+   "description": "Stand with the feet together and the arms by the sides. Jump the feet out wide while you swing the arms up overhead. Jump back to the start and keep going at a steady rhythm.",
+   "pace": "timed",
+   "amount": "0:30",
+   "section": "Warm up",
+   "cues": [
+    "Land softly on the balls of the feet.",
+    "Keep a steady rhythm.",
+    "Bring the arms all the way up each time."
+   ],
+   "round": 2
+  },
+  {
+   "n": 6,
+   "start_s": 174,
+   "end_s": 199,
+   "phase": "warmup",
+   "exercise_id": "squat",
+   "name": "Bodyweight Squat",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "both",
+   "reps": 10,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [
+    "quads",
+    "glutes",
+    "hamstrings",
+    "core"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Stand with the feet hip-width apart or a little wider and the toes turned slightly out. Send the hips back and down until the thighs are about level with the floor, then stand up tall. You can also hold the low position.",
+   "pace": "timed",
+   "amount": "10 reps",
+   "section": "Warm up",
+   "cues": [
+    "Push the knees out in line with the toes.",
+    "Keep the heels flat on the floor.",
+    "Keep the chest up and the back long.",
+    "Squeeze the glutes at the top."
+   ],
+   "round": 2
+  },
+  {
+   "n": 7,
+   "start_s": 204,
+   "end_s": 232,
+   "phase": "warmup",
+   "exercise_id": "inchworm",
+   "name": "Inchworm",
+   "kind": "mobility",
+   "mode": "reps",
+   "side": "both",
+   "reps": 4,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [
+    "hamstrings",
+    "core",
+    "shoulders",
+    "calves",
+    "chest"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Stand and fold forward with the hands on the mat in front of the feet. Walk the hands forward step by step to a high plank. Walk them back toward the feet and stand up.",
+   "pace": "timed",
+   "amount": "4 reps",
+   "section": "Warm up",
+   "cues": [
+    "Keep the knees as straight as is comfortable.",
+    "Take small, even steps with the hands.",
+    "Hold the hips level when you reach the plank."
+   ],
+   "round": 2
+  },
+  {
+   "n": 8,
+   "start_s": 237,
+   "end_s": 273,
+   "phase": "warmup",
+   "exercise_id": "glute-bridge",
+   "name": "Glute Bridge",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "both",
+   "reps": 12,
+   "position": "supine",
+   "end_position": "supine",
+   "targets": [
+    "glutes",
+    "hamstrings",
+    "lower_back",
+    "core"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "position_change",
+    "evidence": 4,
+    "videos": 4
+   },
+   "description": "Lie on the back with the knees bent and the feet flat on the mat, hip width apart. Tuck the pelvis and press through the heels to lift the hips until the body is straight from the shoulders to the knees. Squeeze the glutes at the top, then lower slowly, or hold the top position.",
+   "pace": "timed",
+   "amount": "12 reps",
+   "section": "Warm up",
+   "cues": [
+    "Push through the heels.",
+    "Squeeze the glutes hard at the top.",
+    "Keep the ribs down so the lower back does not arch."
+   ],
+   "round": 2
+  },
+  {
+   "n": 9,
+   "start_s": 283,
+   "end_s": 313,
+   "phase": "main",
+   "exercise_id": "goblet-squat",
+   "name": "Goblet Squat",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "both",
+   "reps": 10,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [
+    "quads",
+    "glutes",
+    "core",
+    "inner_thighs",
+    "upper_back"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "position_change",
+    "evidence": 2,
+    "videos": 1
+   },
+   "description": "Stand with your feet about shoulder width apart, holding one dumbbell or kettlebell upright at your chest with both hands. Push your hips back and bend your knees to squat down until your hips are below your knees. Drive through your feet to stand up again.",
+   "pace": "waits",
+   "amount": "10 reps",
+   "section": "Goblet squat",
+   "cues": [
+    "Keep the weight against your chest and your elbows pointing down.",
+    "Push the knees out in line with the toes.",
+    "Keep your heels on the floor and your chest up."
+   ],
+   "load": "the 35 lb kettlebell",
+   "round": 1
+  },
+  {
+   "n": 10,
+   "start_s": 313,
+   "end_s": 433,
+   "phase": "main",
+   "exercise_id": "rest",
+   "name": "Rest",
+   "kind": "rest",
+   "mode": "hold",
+   "side": "both",
+   "reps": null,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Rest and breathe. Get ready for the next move.",
+   "rest": true,
+   "pace": "timed",
+   "section": "Goblet squat",
+   "round": 1
+  },
+  {
+   "n": 11,
+   "start_s": 433,
+   "end_s": 463,
+   "phase": "main",
+   "exercise_id": "goblet-squat",
+   "name": "Goblet Squat",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "both",
+   "reps": 10,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [
+    "quads",
+    "glutes",
+    "core",
+    "inner_thighs",
+    "upper_back"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Stand with your feet about shoulder width apart, holding one dumbbell or kettlebell upright at your chest with both hands. Push your hips back and bend your knees to squat down until your hips are below your knees. Drive through your feet to stand up again.",
+   "pace": "waits",
+   "amount": "10 reps",
+   "section": "Goblet squat",
+   "cues": [
+    "Keep the weight against your chest and your elbows pointing down.",
+    "Push the knees out in line with the toes.",
+    "Keep your heels on the floor and your chest up."
+   ],
+   "load": "the 35 lb kettlebell",
+   "round": 2
+  },
+  {
+   "n": 12,
+   "start_s": 463,
+   "end_s": 583,
+   "phase": "main",
+   "exercise_id": "rest",
+   "name": "Rest",
+   "kind": "rest",
+   "mode": "hold",
+   "side": "both",
+   "reps": null,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Rest and breathe. Get ready for the next move.",
+   "rest": true,
+   "pace": "timed",
+   "section": "Goblet squat",
+   "round": 2
+  },
+  {
+   "n": 13,
+   "start_s": 583,
+   "end_s": 613,
+   "phase": "main",
+   "exercise_id": "goblet-squat",
+   "name": "Goblet Squat",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "both",
+   "reps": 10,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [
+    "quads",
+    "glutes",
+    "core",
+    "inner_thighs",
+    "upper_back"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Stand with your feet about shoulder width apart, holding one dumbbell or kettlebell upright at your chest with both hands. Push your hips back and bend your knees to squat down until your hips are below your knees. Drive through your feet to stand up again.",
+   "pace": "waits",
+   "amount": "10 reps",
+   "section": "Goblet squat",
+   "cues": [
+    "Keep the weight against your chest and your elbows pointing down.",
+    "Push the knees out in line with the toes.",
+    "Keep your heels on the floor and your chest up."
+   ],
+   "load": "the 35 lb kettlebell",
+   "round": 3
+  },
+  {
+   "n": 14,
+   "start_s": 613,
+   "end_s": 733,
+   "phase": "main",
+   "exercise_id": "rest",
+   "name": "Rest",
+   "kind": "rest",
+   "mode": "hold",
+   "side": "both",
+   "reps": null,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Rest and breathe. Get ready for the next move.",
+   "rest": true,
+   "pace": "timed",
+   "section": "Goblet squat",
+   "round": 3
+  },
+  {
+   "n": 15,
+   "start_s": 733,
+   "end_s": 763,
+   "phase": "main",
+   "exercise_id": "goblet-squat",
+   "name": "Goblet Squat",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "both",
+   "reps": 10,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [
+    "quads",
+    "glutes",
+    "core",
+    "inner_thighs",
+    "upper_back"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Stand with your feet about shoulder width apart, holding one dumbbell or kettlebell upright at your chest with both hands. Push your hips back and bend your knees to squat down until your hips are below your knees. Drive through your feet to stand up again.",
+   "pace": "waits",
+   "amount": "10 reps",
+   "section": "Goblet squat",
+   "cues": [
+    "Keep the weight against your chest and your elbows pointing down.",
+    "Push the knees out in line with the toes.",
+    "Keep your heels on the floor and your chest up."
+   ],
+   "load": "the 35 lb kettlebell",
+   "round": 4
+  },
+  {
+   "n": 16,
+   "start_s": 793,
+   "end_s": 823,
+   "phase": "main",
+   "exercise_id": "dumbbell-bench-press",
+   "name": "Dumbbell Bench Press",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "both",
+   "reps": 10,
+   "position": "on_bench",
+   "end_position": "on_bench",
+   "targets": [
+    "chest",
+    "triceps",
+    "shoulders",
+    "core"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "position_change",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Lie on a flat bench with a dumbbell in each hand above the chest, arms straight. Lower the dumbbells to the sides of the chest with the elbows angled out a little. Press them back up until the arms are straight.",
+   "pace": "waits",
+   "amount": "10 reps",
+   "section": "Bench press and pull up superset",
+   "cues": [
+    "Plant the feet and keep the shoulder blades pulled back into the bench.",
+    "Lower under control to chest height.",
+    "Press up and slightly in so the weights meet over the chest."
+   ],
+   "load": "two 25 lb dumbbells",
+   "round": 1,
+   "figure_pose": "bench_seated"
+  },
+  {
+   "n": 17,
+   "start_s": 828,
+   "end_s": 838,
+   "phase": "main",
+   "exercise_id": "pull-up",
+   "name": "Pull Up",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "both",
+   "reps": 5,
+   "position": "hanging",
+   "end_position": "hanging",
+   "targets": [
+    "lats",
+    "upper_back",
+    "biceps",
+    "forearms",
+    "shoulders",
+    "core"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "position_change",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Hang from a bar with the hands a little wider than the shoulders, palms facing away. Pull the body up until the chin is over the bar; a swing of the hips (a kip) may help. Lower back to straight arms.",
+   "pace": "waits",
+   "amount": "5 reps",
+   "section": "Bench press and pull up superset",
+   "cues": [
+    "Start each rep from a full hang.",
+    "Get the chin clearly over the bar.",
+    "Keep the swing controlled so you can link the reps."
+   ],
+   "round": 1
+  },
+  {
+   "n": 18,
+   "start_s": 838,
+   "end_s": 958,
+   "phase": "main",
+   "exercise_id": "rest",
+   "name": "Rest",
+   "kind": "rest",
+   "mode": "hold",
+   "side": "both",
+   "reps": null,
+   "position": "hanging",
+   "end_position": "hanging",
+   "targets": [],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Rest and breathe. Get ready for the next move.",
+   "rest": true,
+   "pace": "timed",
+   "section": "Bench press and pull up superset",
+   "round": 1
+  },
+  {
+   "n": 19,
+   "start_s": 958,
+   "end_s": 988,
+   "phase": "main",
+   "exercise_id": "dumbbell-bench-press",
+   "name": "Dumbbell Bench Press",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "both",
+   "reps": 10,
+   "position": "on_bench",
+   "end_position": "on_bench",
+   "targets": [
+    "chest",
+    "triceps",
+    "shoulders",
+    "core"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "position_change",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Lie on a flat bench with a dumbbell in each hand above the chest, arms straight. Lower the dumbbells to the sides of the chest with the elbows angled out a little. Press them back up until the arms are straight.",
+   "pace": "waits",
+   "amount": "10 reps",
+   "section": "Bench press and pull up superset",
+   "cues": [
+    "Plant the feet and keep the shoulder blades pulled back into the bench.",
+    "Lower under control to chest height.",
+    "Press up and slightly in so the weights meet over the chest."
+   ],
+   "load": "two 25 lb dumbbells",
+   "round": 2,
+   "figure_pose": "bench_seated"
+  },
+  {
+   "n": 20,
+   "start_s": 993,
+   "end_s": 1003,
+   "phase": "main",
+   "exercise_id": "pull-up",
+   "name": "Pull Up",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "both",
+   "reps": 5,
+   "position": "hanging",
+   "end_position": "hanging",
+   "targets": [
+    "lats",
+    "upper_back",
+    "biceps",
+    "forearms",
+    "shoulders",
+    "core"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "position_change",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Hang from a bar with the hands a little wider than the shoulders, palms facing away. Pull the body up until the chin is over the bar; a swing of the hips (a kip) may help. Lower back to straight arms.",
+   "pace": "waits",
+   "amount": "5 reps",
+   "section": "Bench press and pull up superset",
+   "cues": [
+    "Start each rep from a full hang.",
+    "Get the chin clearly over the bar.",
+    "Keep the swing controlled so you can link the reps."
+   ],
+   "round": 2
+  },
+  {
+   "n": 21,
+   "start_s": 1003,
+   "end_s": 1123,
+   "phase": "main",
+   "exercise_id": "rest",
+   "name": "Rest",
+   "kind": "rest",
+   "mode": "hold",
+   "side": "both",
+   "reps": null,
+   "position": "hanging",
+   "end_position": "hanging",
+   "targets": [],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Rest and breathe. Get ready for the next move.",
+   "rest": true,
+   "pace": "timed",
+   "section": "Bench press and pull up superset",
+   "round": 2
+  },
+  {
+   "n": 22,
+   "start_s": 1123,
+   "end_s": 1153,
+   "phase": "main",
+   "exercise_id": "dumbbell-bench-press",
+   "name": "Dumbbell Bench Press",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "both",
+   "reps": 10,
+   "position": "on_bench",
+   "end_position": "on_bench",
+   "targets": [
+    "chest",
+    "triceps",
+    "shoulders",
+    "core"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "position_change",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Lie on a flat bench with a dumbbell in each hand above the chest, arms straight. Lower the dumbbells to the sides of the chest with the elbows angled out a little. Press them back up until the arms are straight.",
+   "pace": "waits",
+   "amount": "10 reps",
+   "section": "Bench press and pull up superset",
+   "cues": [
+    "Plant the feet and keep the shoulder blades pulled back into the bench.",
+    "Lower under control to chest height.",
+    "Press up and slightly in so the weights meet over the chest."
+   ],
+   "load": "two 25 lb dumbbells",
+   "round": 3,
+   "figure_pose": "bench_seated"
+  },
+  {
+   "n": 23,
+   "start_s": 1158,
+   "end_s": 1168,
+   "phase": "main",
+   "exercise_id": "pull-up",
+   "name": "Pull Up",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "both",
+   "reps": 5,
+   "position": "hanging",
+   "end_position": "hanging",
+   "targets": [
+    "lats",
+    "upper_back",
+    "biceps",
+    "forearms",
+    "shoulders",
+    "core"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "position_change",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Hang from a bar with the hands a little wider than the shoulders, palms facing away. Pull the body up until the chin is over the bar; a swing of the hips (a kip) may help. Lower back to straight arms.",
+   "pace": "waits",
+   "amount": "5 reps",
+   "section": "Bench press and pull up superset",
+   "cues": [
+    "Start each rep from a full hang.",
+    "Get the chin clearly over the bar.",
+    "Keep the swing controlled so you can link the reps."
+   ],
+   "round": 3
+  },
+  {
+   "n": 24,
+   "start_s": 1168,
+   "end_s": 1288,
+   "phase": "main",
+   "exercise_id": "rest",
+   "name": "Rest",
+   "kind": "rest",
+   "mode": "hold",
+   "side": "both",
+   "reps": null,
+   "position": "hanging",
+   "end_position": "hanging",
+   "targets": [],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Rest and breathe. Get ready for the next move.",
+   "rest": true,
+   "pace": "timed",
+   "section": "Bench press and pull up superset",
+   "round": 3
+  },
+  {
+   "n": 25,
+   "start_s": 1288,
+   "end_s": 1318,
+   "phase": "main",
+   "exercise_id": "dumbbell-bench-press",
+   "name": "Dumbbell Bench Press",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "both",
+   "reps": 10,
+   "position": "on_bench",
+   "end_position": "on_bench",
+   "targets": [
+    "chest",
+    "triceps",
+    "shoulders",
+    "core"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "position_change",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Lie on a flat bench with a dumbbell in each hand above the chest, arms straight. Lower the dumbbells to the sides of the chest with the elbows angled out a little. Press them back up until the arms are straight.",
+   "pace": "waits",
+   "amount": "10 reps",
+   "section": "Bench press and pull up superset",
+   "cues": [
+    "Plant the feet and keep the shoulder blades pulled back into the bench.",
+    "Lower under control to chest height.",
+    "Press up and slightly in so the weights meet over the chest."
+   ],
+   "load": "two 25 lb dumbbells",
+   "round": 4,
+   "figure_pose": "bench_seated"
+  },
+  {
+   "n": 26,
+   "start_s": 1323,
+   "end_s": 1333,
+   "phase": "main",
+   "exercise_id": "pull-up",
+   "name": "Pull Up",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "both",
+   "reps": 5,
+   "position": "hanging",
+   "end_position": "hanging",
+   "targets": [
+    "lats",
+    "upper_back",
+    "biceps",
+    "forearms",
+    "shoulders",
+    "core"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "position_change",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Hang from a bar with the hands a little wider than the shoulders, palms facing away. Pull the body up until the chin is over the bar; a swing of the hips (a kip) may help. Lower back to straight arms.",
+   "pace": "waits",
+   "amount": "5 reps",
+   "section": "Bench press and pull up superset",
+   "cues": [
+    "Start each rep from a full hang.",
+    "Get the chin clearly over the bar.",
+    "Keep the swing controlled so you can link the reps."
+   ],
+   "round": 4
+  },
+  {
+   "n": 27,
+   "start_s": 1333,
+   "end_s": 1453,
+   "phase": "main",
+   "exercise_id": "rest",
+   "name": "Rest",
+   "kind": "rest",
+   "mode": "hold",
+   "side": "both",
+   "reps": null,
+   "position": "hanging",
+   "end_position": "hanging",
+   "targets": [],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Rest and breathe. Get ready for the next move.",
+   "rest": true,
+   "pace": "timed",
+   "section": "Bench press and pull up superset",
+   "round": 4
+  },
+  {
+   "n": 28,
+   "start_s": 1453,
+   "end_s": 1483,
+   "phase": "main",
+   "exercise_id": "dumbbell-bench-press",
+   "name": "Dumbbell Bench Press",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "both",
+   "reps": 10,
+   "position": "on_bench",
+   "end_position": "on_bench",
+   "targets": [
+    "chest",
+    "triceps",
+    "shoulders",
+    "core"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "position_change",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Lie on a flat bench with a dumbbell in each hand above the chest, arms straight. Lower the dumbbells to the sides of the chest with the elbows angled out a little. Press them back up until the arms are straight.",
+   "pace": "waits",
+   "amount": "10 reps",
+   "section": "Bench press and pull up superset",
+   "cues": [
+    "Plant the feet and keep the shoulder blades pulled back into the bench.",
+    "Lower under control to chest height.",
+    "Press up and slightly in so the weights meet over the chest."
+   ],
+   "load": "two 25 lb dumbbells",
+   "round": 5,
+   "figure_pose": "bench_seated"
+  },
+  {
+   "n": 29,
+   "start_s": 1488,
+   "end_s": 1498,
+   "phase": "main",
+   "exercise_id": "pull-up",
+   "name": "Pull Up",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "both",
+   "reps": 5,
+   "position": "hanging",
+   "end_position": "hanging",
+   "targets": [
+    "lats",
+    "upper_back",
+    "biceps",
+    "forearms",
+    "shoulders",
+    "core"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "position_change",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Hang from a bar with the hands a little wider than the shoulders, palms facing away. Pull the body up until the chin is over the bar; a swing of the hips (a kip) may help. Lower back to straight arms.",
+   "pace": "waits",
+   "amount": "5 reps",
+   "section": "Bench press and pull up superset",
+   "cues": [
+    "Start each rep from a full hang.",
+    "Get the chin clearly over the bar.",
+    "Keep the swing controlled so you can link the reps."
+   ],
+   "round": 5
+  },
+  {
+   "n": 30,
+   "start_s": 1508,
+   "end_s": 1538,
+   "phase": "main",
+   "exercise_id": "dumbbell-romanian-deadlift",
+   "name": "Dumbbell Romanian Deadlift",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "both",
+   "reps": 10,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [
+    "hamstrings",
+    "glutes",
+    "lower_back",
+    "forearms",
+    "core"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "position_change",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Stand tall with a dumbbell in each hand in front of the thighs. Push the hips back and slide the dumbbells down the front of the legs, knees soft, until you feel a stretch in the backs of the legs. Drive the hips forward to stand up.",
+   "pace": "waits",
+   "amount": "10 reps",
+   "section": "Romanian deadlift",
+   "cues": [
+    "Keep the back flat from start to finish.",
+    "Push the hips back; do not squat down.",
+    "Keep the dumbbells close to the legs.",
+    "Squeeze the glutes to finish."
+   ],
+   "load": "two 25 lb dumbbells",
+   "round": 1
+  },
+  {
+   "n": 31,
+   "start_s": 1538,
+   "end_s": 1658,
+   "phase": "main",
+   "exercise_id": "rest",
+   "name": "Rest",
+   "kind": "rest",
+   "mode": "hold",
+   "side": "both",
+   "reps": null,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Rest and breathe. Get ready for the next move.",
+   "rest": true,
+   "pace": "timed",
+   "section": "Romanian deadlift",
+   "round": 1
+  },
+  {
+   "n": 32,
+   "start_s": 1658,
+   "end_s": 1688,
+   "phase": "main",
+   "exercise_id": "dumbbell-romanian-deadlift",
+   "name": "Dumbbell Romanian Deadlift",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "both",
+   "reps": 10,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [
+    "hamstrings",
+    "glutes",
+    "lower_back",
+    "forearms",
+    "core"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Stand tall with a dumbbell in each hand in front of the thighs. Push the hips back and slide the dumbbells down the front of the legs, knees soft, until you feel a stretch in the backs of the legs. Drive the hips forward to stand up.",
+   "pace": "waits",
+   "amount": "10 reps",
+   "section": "Romanian deadlift",
+   "cues": [
+    "Keep the back flat from start to finish.",
+    "Push the hips back; do not squat down.",
+    "Keep the dumbbells close to the legs.",
+    "Squeeze the glutes to finish."
+   ],
+   "load": "two 25 lb dumbbells",
+   "round": 2
+  },
+  {
+   "n": 33,
+   "start_s": 1688,
+   "end_s": 1808,
+   "phase": "main",
+   "exercise_id": "rest",
+   "name": "Rest",
+   "kind": "rest",
+   "mode": "hold",
+   "side": "both",
+   "reps": null,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Rest and breathe. Get ready for the next move.",
+   "rest": true,
+   "pace": "timed",
+   "section": "Romanian deadlift",
+   "round": 2
+  },
+  {
+   "n": 34,
+   "start_s": 1808,
+   "end_s": 1838,
+   "phase": "main",
+   "exercise_id": "dumbbell-romanian-deadlift",
+   "name": "Dumbbell Romanian Deadlift",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "both",
+   "reps": 10,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [
+    "hamstrings",
+    "glutes",
+    "lower_back",
+    "forearms",
+    "core"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Stand tall with a dumbbell in each hand in front of the thighs. Push the hips back and slide the dumbbells down the front of the legs, knees soft, until you feel a stretch in the backs of the legs. Drive the hips forward to stand up.",
+   "pace": "waits",
+   "amount": "10 reps",
+   "section": "Romanian deadlift",
+   "cues": [
+    "Keep the back flat from start to finish.",
+    "Push the hips back; do not squat down.",
+    "Keep the dumbbells close to the legs.",
+    "Squeeze the glutes to finish."
+   ],
+   "load": "two 25 lb dumbbells",
+   "round": 3
+  },
+  {
+   "n": 35,
+   "start_s": 1838,
+   "end_s": 1958,
+   "phase": "main",
+   "exercise_id": "rest",
+   "name": "Rest",
+   "kind": "rest",
+   "mode": "hold",
+   "side": "both",
+   "reps": null,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Rest and breathe. Get ready for the next move.",
+   "rest": true,
+   "pace": "timed",
+   "section": "Romanian deadlift",
+   "round": 3
+  },
+  {
+   "n": 36,
+   "start_s": 1958,
+   "end_s": 1988,
+   "phase": "main",
+   "exercise_id": "dumbbell-romanian-deadlift",
+   "name": "Dumbbell Romanian Deadlift",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "both",
+   "reps": 10,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [
+    "hamstrings",
+    "glutes",
+    "lower_back",
+    "forearms",
+    "core"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Stand tall with a dumbbell in each hand in front of the thighs. Push the hips back and slide the dumbbells down the front of the legs, knees soft, until you feel a stretch in the backs of the legs. Drive the hips forward to stand up.",
+   "pace": "waits",
+   "amount": "10 reps",
+   "section": "Romanian deadlift",
+   "cues": [
+    "Keep the back flat from start to finish.",
+    "Push the hips back; do not squat down.",
+    "Keep the dumbbells close to the legs.",
+    "Squeeze the glutes to finish."
+   ],
+   "load": "two 25 lb dumbbells",
+   "round": 4
+  },
+  {
+   "n": 37,
+   "start_s": 1988,
+   "end_s": 2018,
+   "phase": "main",
+   "exercise_id": "kettlebell-swing",
+   "name": "Kettlebell Swing",
+   "kind": "power",
+   "mode": "reps",
+   "side": "both",
+   "reps": 15,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [
+    "glutes",
+    "hamstrings",
+    "shoulders",
+    "core",
+    "lower_back",
+    "forearms"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Stand with feet a little wider than the hips and hold a kettlebell with both hands. Hike it back between the legs, then snap the hips forward so the bell swings up to eye level or overhead. Let it fall back between the legs and go straight into the next swing.",
+   "pace": "waits",
+   "amount": "15 reps",
+   "section": "Finisher",
+   "cues": [
+    "Drive the swing with the hips, not the arms.",
+    "Keep the back flat as the bell passes between the legs.",
+    "Squeeze the glutes and brace at the top of each swing."
+   ],
+   "load": "the 35 lb kettlebell",
+   "clock": {
+    "id": 5,
+    "kind": "amrap",
+    "length_s": 480,
+    "list": [
+     "15 reps · Kettlebell Swing",
+     "6 reps each side · Box Step Up",
+     "8 reps · Push-Up"
+    ],
+    "at": 0
+   }
+  },
+  {
+   "n": 38,
+   "start_s": 2018,
+   "end_s": 2033,
+   "phase": "main",
+   "exercise_id": "box-step-up",
+   "name": "Box Step Up",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "side_a",
+   "reps": 6,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [
+    "quads",
+    "glutes",
+    "hamstrings",
+    "calves"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Stand facing a box. Place one foot flat on top and push through it to stand up on the box, bringing the other foot up. Step back down one foot at a time, then repeat with the same leg or switch legs.",
+   "pace": "waits",
+   "amount": "6 reps",
+   "section": "Finisher",
+   "cues": [
+    "Drive through the heel of the foot on the box.",
+    "Stand fully upright at the top.",
+    "Step down with control, do not drop."
+   ],
+   "figure_pose": "standing",
+   "clock": {
+    "id": 5,
+    "kind": "amrap",
+    "length_s": 480,
+    "list": [
+     "15 reps · Kettlebell Swing",
+     "6 reps each side · Box Step Up",
+     "8 reps · Push-Up"
+    ],
+    "at": 1
+   }
+  },
+  {
+   "n": 39,
+   "start_s": 2033,
+   "end_s": 2048,
+   "phase": "main",
+   "exercise_id": "box-step-up",
+   "name": "Box Step Up",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "side_b",
+   "reps": 6,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [
+    "quads",
+    "glutes",
+    "hamstrings",
+    "calves"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Stand facing a box. Place one foot flat on top and push through it to stand up on the box, bringing the other foot up. Step back down one foot at a time, then repeat with the same leg or switch legs.",
+   "pace": "waits",
+   "amount": "6 reps",
+   "section": "Finisher",
+   "cues": [
+    "Drive through the heel of the foot on the box.",
+    "Stand fully upright at the top.",
+    "Step down with control, do not drop."
+   ],
+   "figure_pose": "standing",
+   "clock": {
+    "id": 5,
+    "kind": "amrap",
+    "length_s": 480,
+    "list": [
+     "15 reps · Kettlebell Swing",
+     "6 reps each side · Box Step Up",
+     "8 reps · Push-Up"
+    ],
+    "at": 1
+   }
+  },
+  {
+   "n": 40,
+   "start_s": 2048,
+   "end_s": 2064,
+   "phase": "main",
+   "exercise_id": "push-up",
+   "name": "Push-Up",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "both",
+   "reps": 8,
+   "position": "plank",
+   "end_position": "plank",
+   "targets": [
+    "chest",
+    "triceps",
+    "shoulders",
+    "core"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "position_change",
+    "evidence": 53,
+    "videos": 26
+   },
+   "description": "Start in a high plank with the hands a little wider than the shoulders. Bend the elbows to lower the chest close to the floor, then press back up to straight arms. Keep the body in one straight line.",
+   "pace": "waits",
+   "amount": "8 reps",
+   "section": "Finisher",
+   "cues": [
+    "Keep the body straight from head to heels.",
+    "Let the elbows point back at an angle, not straight out.",
+    "Drop to the knees if you cannot keep the line."
+   ],
+   "clock": {
+    "id": 5,
+    "kind": "amrap",
+    "length_s": 480,
+    "list": [
+     "15 reps · Kettlebell Swing",
+     "6 reps each side · Box Step Up",
+     "8 reps · Push-Up"
+    ],
+    "at": 2
+   }
+  },
+  {
+   "n": 41,
+   "start_s": 2468,
+   "end_s": 2513,
+   "phase": "cooldown",
+   "exercise_id": "childs-pose",
+   "name": "Child's Pose",
+   "kind": "rest",
+   "mode": "hold",
+   "side": "both",
+   "reps": null,
+   "position": "kneeling",
+   "end_position": "kneeling",
+   "targets": [
+    "lower_back",
+    "hips",
+    "shoulders",
+    "lats"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "position_change",
+    "evidence": 21,
+    "videos": 17
+   },
+   "description": "Kneel and sit the hips back toward the heels. Rest the chest on the thighs and the forehead on the floor. Reach the arms forward or rest them by the sides, and breathe slowly.",
+   "pace": "timed",
+   "amount": "0:45",
+   "section": "Cool down",
+   "cues": [
+    "Let the hips sink toward the heels.",
+    "Let the lower back relax with each breath out.",
+    "Widen the knees if the belly feels squashed."
+   ]
+  },
+  {
+   "n": 42,
+   "start_s": 2518,
+   "end_s": 2563,
+   "phase": "cooldown",
+   "exercise_id": "pigeon-pose",
+   "name": "Pigeon Pose",
+   "kind": "yoga_pose",
+   "mode": "hold",
+   "side": "side_a",
+   "reps": null,
+   "position": "prone",
+   "end_position": "prone",
+   "targets": [
+    "hips",
+    "glutes",
+    "hip_flexors"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "position_change",
+    "evidence": 8,
+    "videos": 7
+   },
+   "description": "From downward-facing dog, bring one knee forward behind the wrist on the same side and lower the hips, with the back leg long behind. Square the hips and fold forward over the front leg. Hold, then change sides.",
+   "pace": "timed",
+   "amount": "0:45",
+   "section": "Cool down",
+   "cues": [
+    "Keep the back leg in line with the body.",
+    "Put a cushion under the front hip if it stays high.",
+    "Relax a little deeper on each breath out."
+   ]
+  },
+  {
+   "n": 43,
+   "start_s": 2563,
+   "end_s": 2608,
+   "phase": "cooldown",
+   "exercise_id": "pigeon-pose",
+   "name": "Pigeon Pose",
+   "kind": "yoga_pose",
+   "mode": "hold",
+   "side": "side_b",
+   "reps": null,
+   "position": "prone",
+   "end_position": "prone",
+   "targets": [
+    "hips",
+    "glutes",
+    "hip_flexors"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "From downward-facing dog, bring one knee forward behind the wrist on the same side and lower the hips, with the back leg long behind. Square the hips and fold forward over the front leg. Hold, then change sides.",
+   "pace": "timed",
+   "amount": "0:45",
+   "section": "Cool down",
+   "cues": [
+    "Keep the back leg in line with the body.",
+    "Put a cushion under the front hip if it stays high.",
+    "Relax a little deeper on each breath out."
+   ]
+  },
+  {
+   "n": 44,
+   "start_s": 2613,
+   "end_s": 2653,
+   "phase": "cooldown",
+   "exercise_id": "knees-to-chest-pose",
+   "name": "Knees-to-Chest Pose",
+   "kind": "stretch",
+   "mode": "hold",
+   "side": "both",
+   "reps": null,
+   "position": "supine",
+   "end_position": "supine",
+   "targets": [
+    "lower_back",
+    "hips",
+    "glutes"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "position_change",
+    "evidence": 2,
+    "videos": 2
+   },
+   "description": "Lie on the back and hug both knees into the chest. Rest there, or rock gently from side to side or circle the knees to massage the lower back.",
+   "pace": "timed",
+   "amount": "0:40",
+   "section": "Cool down",
+   "cues": [
+    "Relax the shoulders and the neck.",
+    "Keep the movement small and slow.",
+    "Breathe out fully to let the back soften."
+   ]
+  },
+  {
+   "n": 45,
+   "start_s": 2658,
+   "end_s": 2718,
+   "phase": "cooldown",
+   "exercise_id": "corpse-pose",
+   "name": "Corpse Pose",
+   "kind": "rest",
+   "mode": "hold",
+   "side": "both",
+   "reps": null,
+   "position": "supine",
+   "end_position": "supine",
+   "targets": [
+    "spine"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Lie flat on the back with the arms by the sides and the palms up, or with the knees bent. Close the eyes and breathe softly. Let every part of the body go heavy and relax.",
+   "pace": "timed",
+   "amount": "1:00",
+   "section": "Cool down",
+   "cues": [
+    "Let the feet fall open and the palms face up.",
+    "Relax the face, the jaw and the shoulders.",
+    "Let each breath out be slow and long."
+   ]
+  }
+ ]
+}

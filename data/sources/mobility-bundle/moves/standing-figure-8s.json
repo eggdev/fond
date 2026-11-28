@@ -1,0 +1,23 @@
+{
+  "id": "standing-figure-8s",
+  "name": "Standing Figure 8s",
+  "kind": "mobility",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": ["spine", "obliques", "lower_back", "upper_back"],
+  "unilateral": false,
+  "description": "Stand with the feet hip-width apart and the arms hanging loose. Lead with the chest and draw a slow figure 8: dip and bend to one side, lift and turn the chest open, pass through the middle, then make the same loop on the other side.",
+  "cues": ["Keep the feet and hips still; move from the waist up.", "Let the chest lead and the head follow.", "Keep the movement smooth, with no stops."],
+  "mode": "flow",
+  "rep_s": 5.3,
+  "equipment": [],
+  "videos": ["b4e0eca7a3384fe4a33133b3abcfc21d"],
+  "animation": {
+    "status": "approximate",
+    "motion": "own",
+    "limits": "The torso is one straight bone, so the waves of the spine are shown as tilts and turns of the whole torso from the hips."
+  },
+  "same_as": {"library_id": null, "mobility_id": null},
+  "confidence": "medium",
+  "notes": "Filmed from the front at an angle. About 5.3 s for one full figure 8 (one loop per side). The exact path of the chest is loose in the video; the motion uses four points per loop."
+}

@@ -1,0 +1,19 @@
+{
+  "id": "high-plank-toe-touches",
+  "name": "High Plank Toe Touches",
+  "kind": "mobility",
+  "position": "plank",
+  "end_position": "plank",
+  "targets": ["hamstrings", "shoulders", "core", "calves"],
+  "unilateral": false,
+  "description": "Start in a high plank with the feet set wide. Push the hips up and back into a pike while one hand lifts and reaches under the body toward the opposite shin or foot. Lower back into the plank and repeat with the other hand.",
+  "cues": ["Drive the hips high as the hand reaches back.", "Keep the supporting arm straight and strong.", "Press the heels toward the floor in the pike."],
+  "mode": "reps",
+  "rep_s": 7.1,
+  "equipment": [],
+  "videos": ["beea107675ad4ae4b4711f59cea8ffe7"],
+  "animation": {"status": "done", "motion": "own", "limits": "The reaching hand stops near the opposite shin; the coach, who is very flexible, often touches the ankle."},
+  "same_as": {"library_id": null, "mobility_id": null},
+  "confidence": "medium",
+  "notes": "Filmed from the side. One touch every 3.5 s, so about 7 s for both sides. The coach keeps the feet wide and in place and rises onto the balls of the feet in the pike."
+}

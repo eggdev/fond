@@ -1,0 +1,624 @@
+{
+  "title": "Day 31: Foot Mechanics & Single Leg Balance · December 30 Day Mobility Challenge",
+  "note": "Made by scripts/mobility_day_to_workout.py from december-30-day-mobility-challenge-december, december-30-day-mobility-challenge-december--day-31. Pacing self_paced: the day has rep counts. Left out: Main Workout: the group names (Single, Triple Set); a group plays as rounds of its moves, a \"Single\" group as sets of one move after another; the coach's notes, captions and tips (not shown in the app). Link evidence is 0: these steps do not come from the videos of data/exercises.json.",
+  "request": null,
+  "pacing": "self_paced",
+  "total_s": 933,
+  "steps": [
+    {
+      "n": 1,
+      "start_s": 0,
+      "end_s": 30,
+      "phase": "warmup",
+      "exercise_id": "standing-good-mornings",
+      "name": "Standing Good Morning",
+      "kind": "mobility",
+      "mode": "flow",
+      "side": "both",
+      "reps": null,
+      "position": "standing",
+      "end_position": "standing",
+      "targets": [
+        "hamstrings",
+        "lower_back",
+        "glutes",
+        "hips"
+      ],
+      "bridge": false,
+      "description": "Stand tall with the feet about hip-width apart and both hands on the hips. Push the hips back and lower the chest with a flat back and soft knees until the torso is close to level. Squeeze the glutes to return to standing.",
+      "link": {
+        "kind": "start",
+        "evidence": 0,
+        "videos": 0
+      }
+    },
+    {
+      "n": 2,
+      "start_s": 35,
+      "end_s": 65,
+      "phase": "warmup",
+      "exercise_id": "downward-walk-outs",
+      "name": "Downward Dog Walk Outs",
+      "kind": "mobility",
+      "mode": "flow",
+      "side": "both",
+      "reps": null,
+      "position": "downward_dog",
+      "end_position": "downward_dog",
+      "targets": [
+        "calves",
+        "hamstrings",
+        "ankles",
+        "shoulders"
+      ],
+      "bridge": false,
+      "description": "Hold a downward dog with the hands and the balls of the feet planted. Bend one knee and lift that heel while the other leg straightens and its heel sinks toward the mat, then switch legs in a steady pedalling rhythm.",
+      "link": {
+        "kind": "position_change",
+        "evidence": 0,
+        "videos": 0
+      }
+    },
+    {
+      "n": 3,
+      "start_s": 70,
+      "end_s": 130,
+      "phase": "main",
+      "exercise_id": "short-foot-exercise",
+      "name": "Short Foot Exercise",
+      "kind": "mobility",
+      "mode": "reps",
+      "side": "both",
+      "reps": 15,
+      "position": "standing",
+      "end_position": "standing",
+      "targets": [
+        "ankles"
+      ],
+      "bridge": false,
+      "description": "Stand barefoot with the foot flat and the toes relaxed. Draw the ball of the foot back toward the heel so the arch lifts and the foot gets a little shorter, without curling or lifting the toes. Hold briefly, then relax.",
+      "round": 1,
+      "link": {
+        "kind": "position_change",
+        "evidence": 0,
+        "videos": 0
+      }
+    },
+    {
+      "n": 4,
+      "start_s": 135,
+      "end_s": 163,
+      "phase": "main",
+      "exercise_id": "single-leg-box-tibialias-raise",
+      "name": "Single Leg Box Tibialis Raise",
+      "kind": "strength",
+      "mode": "reps",
+      "side": "side_a",
+      "reps": 12,
+      "position": "kneeling",
+      "end_position": "kneeling",
+      "targets": [
+        "ankles"
+      ],
+      "bridge": false,
+      "description": "Kneel on one knee beside a box and rest the other heel on the box top with the toes past the edge and a band looped around them. Let the toes sink down, then pull them up toward the shin against the band, pause, and lower with control.",
+      "round": 1,
+      "link": {
+        "kind": "position_change",
+        "evidence": 0,
+        "videos": 0
+      }
+    },
+    {
+      "n": 5,
+      "start_s": 163,
+      "end_s": 191,
+      "phase": "main",
+      "exercise_id": "single-leg-box-tibialias-raise",
+      "name": "Single Leg Box Tibialis Raise",
+      "kind": "strength",
+      "mode": "reps",
+      "side": "side_b",
+      "reps": 12,
+      "position": "kneeling",
+      "end_position": "kneeling",
+      "targets": [
+        "ankles"
+      ],
+      "bridge": false,
+      "description": "Kneel on one knee beside a box and rest the other heel on the box top with the toes past the edge and a band looped around them. Let the toes sink down, then pull them up toward the shin against the band, pause, and lower with control.",
+      "round": 1,
+      "link": {
+        "kind": "same_position",
+        "evidence": 0,
+        "videos": 0
+      }
+    },
+    {
+      "n": 6,
+      "start_s": 196,
+      "end_s": 216,
+      "phase": "main",
+      "exercise_id": "single-leg-balance-drill",
+      "name": "Single Leg Balance",
+      "kind": "balance",
+      "mode": "hold",
+      "side": "side_a",
+      "reps": null,
+      "position": "standing",
+      "end_position": "standing",
+      "targets": [
+        "ankles",
+        "glutes",
+        "core"
+      ],
+      "bridge": false,
+      "description": "Stand on one bare foot with the knee slightly soft. Bend the other knee so that foot lifts off the floor behind you, and let the arms drift out to the sides. Stay steady for the whole set, then change legs.",
+      "round": 1,
+      "link": {
+        "kind": "position_change",
+        "evidence": 0,
+        "videos": 0
+      }
+    },
+    {
+      "n": 7,
+      "start_s": 216,
+      "end_s": 236,
+      "phase": "main",
+      "exercise_id": "single-leg-balance-drill",
+      "name": "Single Leg Balance",
+      "kind": "balance",
+      "mode": "hold",
+      "side": "side_b",
+      "reps": null,
+      "position": "standing",
+      "end_position": "standing",
+      "targets": [
+        "ankles",
+        "glutes",
+        "core"
+      ],
+      "bridge": false,
+      "description": "Stand on one bare foot with the knee slightly soft. Bend the other knee so that foot lifts off the floor behind you, and let the arms drift out to the sides. Stay steady for the whole set, then change legs.",
+      "round": 1,
+      "link": {
+        "kind": "same_position",
+        "evidence": 0,
+        "videos": 0
+      }
+    },
+    {
+      "n": 8,
+      "start_s": 236,
+      "end_s": 296,
+      "phase": "main",
+      "exercise_id": "short-foot-exercise",
+      "name": "Short Foot Exercise",
+      "kind": "mobility",
+      "mode": "reps",
+      "side": "both",
+      "reps": 15,
+      "position": "standing",
+      "end_position": "standing",
+      "targets": [
+        "ankles"
+      ],
+      "bridge": false,
+      "description": "Stand barefoot with the foot flat and the toes relaxed. Draw the ball of the foot back toward the heel so the arch lifts and the foot gets a little shorter, without curling or lifting the toes. Hold briefly, then relax.",
+      "round": 2,
+      "link": {
+        "kind": "same_position",
+        "evidence": 0,
+        "videos": 0
+      }
+    },
+    {
+      "n": 9,
+      "start_s": 301,
+      "end_s": 329,
+      "phase": "main",
+      "exercise_id": "single-leg-box-tibialias-raise",
+      "name": "Single Leg Box Tibialis Raise",
+      "kind": "strength",
+      "mode": "reps",
+      "side": "side_a",
+      "reps": 12,
+      "position": "kneeling",
+      "end_position": "kneeling",
+      "targets": [
+        "ankles"
+      ],
+      "bridge": false,
+      "description": "Kneel on one knee beside a box and rest the other heel on the box top with the toes past the edge and a band looped around them. Let the toes sink down, then pull them up toward the shin against the band, pause, and lower with control.",
+      "round": 2,
+      "link": {
+        "kind": "position_change",
+        "evidence": 0,
+        "videos": 0
+      }
+    },
+    {
+      "n": 10,
+      "start_s": 329,
+      "end_s": 357,
+      "phase": "main",
+      "exercise_id": "single-leg-box-tibialias-raise",
+      "name": "Single Leg Box Tibialis Raise",
+      "kind": "strength",
+      "mode": "reps",
+      "side": "side_b",
+      "reps": 12,
+      "position": "kneeling",
+      "end_position": "kneeling",
+      "targets": [
+        "ankles"
+      ],
+      "bridge": false,
+      "description": "Kneel on one knee beside a box and rest the other heel on the box top with the toes past the edge and a band looped around them. Let the toes sink down, then pull them up toward the shin against the band, pause, and lower with control.",
+      "round": 2,
+      "link": {
+        "kind": "same_position",
+        "evidence": 0,
+        "videos": 0
+      }
+    },
+    {
+      "n": 11,
+      "start_s": 362,
+      "end_s": 382,
+      "phase": "main",
+      "exercise_id": "single-leg-balance-drill",
+      "name": "Single Leg Balance",
+      "kind": "balance",
+      "mode": "hold",
+      "side": "side_a",
+      "reps": null,
+      "position": "standing",
+      "end_position": "standing",
+      "targets": [
+        "ankles",
+        "glutes",
+        "core"
+      ],
+      "bridge": false,
+      "description": "Stand on one bare foot with the knee slightly soft. Bend the other knee so that foot lifts off the floor behind you, and let the arms drift out to the sides. Stay steady for the whole set, then change legs.",
+      "round": 2,
+      "link": {
+        "kind": "position_change",
+        "evidence": 0,
+        "videos": 0
+      }
+    },
+    {
+      "n": 12,
+      "start_s": 382,
+      "end_s": 402,
+      "phase": "main",
+      "exercise_id": "single-leg-balance-drill",
+      "name": "Single Leg Balance",
+      "kind": "balance",
+      "mode": "hold",
+      "side": "side_b",
+      "reps": null,
+      "position": "standing",
+      "end_position": "standing",
+      "targets": [
+        "ankles",
+        "glutes",
+        "core"
+      ],
+      "bridge": false,
+      "description": "Stand on one bare foot with the knee slightly soft. Bend the other knee so that foot lifts off the floor behind you, and let the arms drift out to the sides. Stay steady for the whole set, then change legs.",
+      "round": 2,
+      "link": {
+        "kind": "same_position",
+        "evidence": 0,
+        "videos": 0
+      }
+    },
+    {
+      "n": 13,
+      "start_s": 402,
+      "end_s": 462,
+      "phase": "main",
+      "exercise_id": "short-foot-exercise",
+      "name": "Short Foot Exercise",
+      "kind": "mobility",
+      "mode": "reps",
+      "side": "both",
+      "reps": 15,
+      "position": "standing",
+      "end_position": "standing",
+      "targets": [
+        "ankles"
+      ],
+      "bridge": false,
+      "description": "Stand barefoot with the foot flat and the toes relaxed. Draw the ball of the foot back toward the heel so the arch lifts and the foot gets a little shorter, without curling or lifting the toes. Hold briefly, then relax.",
+      "round": 3,
+      "link": {
+        "kind": "same_position",
+        "evidence": 0,
+        "videos": 0
+      }
+    },
+    {
+      "n": 14,
+      "start_s": 467,
+      "end_s": 495,
+      "phase": "main",
+      "exercise_id": "single-leg-box-tibialias-raise",
+      "name": "Single Leg Box Tibialis Raise",
+      "kind": "strength",
+      "mode": "reps",
+      "side": "side_a",
+      "reps": 12,
+      "position": "kneeling",
+      "end_position": "kneeling",
+      "targets": [
+        "ankles"
+      ],
+      "bridge": false,
+      "description": "Kneel on one knee beside a box and rest the other heel on the box top with the toes past the edge and a band looped around them. Let the toes sink down, then pull them up toward the shin against the band, pause, and lower with control.",
+      "round": 3,
+      "link": {
+        "kind": "position_change",
+        "evidence": 0,
+        "videos": 0
+      }
+    },
+    {
+      "n": 15,
+      "start_s": 495,
+      "end_s": 523,
+      "phase": "main",
+      "exercise_id": "single-leg-box-tibialias-raise",
+      "name": "Single Leg Box Tibialis Raise",
+      "kind": "strength",
+      "mode": "reps",
+      "side": "side_b",
+      "reps": 12,
+      "position": "kneeling",
+      "end_position": "kneeling",
+      "targets": [
+        "ankles"
+      ],
+      "bridge": false,
+      "description": "Kneel on one knee beside a box and rest the other heel on the box top with the toes past the edge and a band looped around them. Let the toes sink down, then pull them up toward the shin against the band, pause, and lower with control.",
+      "round": 3,
+      "link": {
+        "kind": "same_position",
+        "evidence": 0,
+        "videos": 0
+      }
+    },
+    {
+      "n": 16,
+      "start_s": 528,
+      "end_s": 548,
+      "phase": "main",
+      "exercise_id": "single-leg-balance-drill",
+      "name": "Single Leg Balance",
+      "kind": "balance",
+      "mode": "hold",
+      "side": "side_a",
+      "reps": null,
+      "position": "standing",
+      "end_position": "standing",
+      "targets": [
+        "ankles",
+        "glutes",
+        "core"
+      ],
+      "bridge": false,
+      "description": "Stand on one bare foot with the knee slightly soft. Bend the other knee so that foot lifts off the floor behind you, and let the arms drift out to the sides. Stay steady for the whole set, then change legs.",
+      "round": 3,
+      "link": {
+        "kind": "position_change",
+        "evidence": 0,
+        "videos": 0
+      }
+    },
+    {
+      "n": 17,
+      "start_s": 548,
+      "end_s": 568,
+      "phase": "main",
+      "exercise_id": "single-leg-balance-drill",
+      "name": "Single Leg Balance",
+      "kind": "balance",
+      "mode": "hold",
+      "side": "side_b",
+      "reps": null,
+      "position": "standing",
+      "end_position": "standing",
+      "targets": [
+        "ankles",
+        "glutes",
+        "core"
+      ],
+      "bridge": false,
+      "description": "Stand on one bare foot with the knee slightly soft. Bend the other knee so that foot lifts off the floor behind you, and let the arms drift out to the sides. Stay steady for the whole set, then change legs.",
+      "round": 3,
+      "link": {
+        "kind": "same_position",
+        "evidence": 0,
+        "videos": 0
+      }
+    },
+    {
+      "n": 18,
+      "start_s": 568,
+      "end_s": 621,
+      "phase": "main",
+      "exercise_id": "toe-engaged-calf-raises",
+      "name": "Toe Engaged Calf Raises",
+      "kind": "strength",
+      "mode": "reps",
+      "side": "both",
+      "reps": 15,
+      "position": "standing",
+      "end_position": "standing",
+      "targets": [
+        "calves",
+        "ankles"
+      ],
+      "bridge": false,
+      "description": "Stand with the balls of both feet on a step edge and the knees softly bent. Let the heels sink below the step, then press the toes down hard and rise as high as you can onto them before lowering slowly back down.",
+      "link": {
+        "kind": "same_position",
+        "evidence": 0,
+        "videos": 0
+      }
+    },
+    {
+      "n": 19,
+      "start_s": 621,
+      "end_s": 674,
+      "phase": "main",
+      "exercise_id": "toe-engaged-calf-raises",
+      "name": "Toe Engaged Calf Raises",
+      "kind": "strength",
+      "mode": "reps",
+      "side": "both",
+      "reps": 15,
+      "position": "standing",
+      "end_position": "standing",
+      "targets": [
+        "calves",
+        "ankles"
+      ],
+      "bridge": false,
+      "description": "Stand with the balls of both feet on a step edge and the knees softly bent. Let the heels sink below the step, then press the toes down hard and rise as high as you can onto them before lowering slowly back down.",
+      "link": {
+        "kind": "same_position",
+        "evidence": 0,
+        "videos": 0
+      }
+    },
+    {
+      "n": 20,
+      "start_s": 674,
+      "end_s": 727,
+      "phase": "main",
+      "exercise_id": "toe-engaged-calf-raises",
+      "name": "Toe Engaged Calf Raises",
+      "kind": "strength",
+      "mode": "reps",
+      "side": "both",
+      "reps": 15,
+      "position": "standing",
+      "end_position": "standing",
+      "targets": [
+        "calves",
+        "ankles"
+      ],
+      "bridge": false,
+      "description": "Stand with the balls of both feet on a step edge and the knees softly bent. Let the heels sink below the step, then press the toes down hard and rise as high as you can onto them before lowering slowly back down.",
+      "link": {
+        "kind": "same_position",
+        "evidence": 0,
+        "videos": 0
+      }
+    },
+    {
+      "n": 21,
+      "start_s": 727,
+      "end_s": 754,
+      "phase": "main",
+      "exercise_id": "wall-sit-tibialis-raise",
+      "name": "Wall Sit Tibialis Raise",
+      "kind": "strength",
+      "mode": "reps",
+      "side": "both",
+      "reps": 15,
+      "position": "standing",
+      "end_position": "standing",
+      "targets": [
+        "ankles",
+        "quads"
+      ],
+      "bridge": false,
+      "description": "Sit back against a wall with the thighs level and the shins upright. Keep the heels down and raise the toes and the front of both feet toward the shins, then let them come back down under control.",
+      "link": {
+        "kind": "same_position",
+        "evidence": 0,
+        "videos": 0
+      }
+    },
+    {
+      "n": 22,
+      "start_s": 754,
+      "end_s": 781,
+      "phase": "main",
+      "exercise_id": "wall-sit-tibialis-raise",
+      "name": "Wall Sit Tibialis Raise",
+      "kind": "strength",
+      "mode": "reps",
+      "side": "both",
+      "reps": 15,
+      "position": "standing",
+      "end_position": "standing",
+      "targets": [
+        "ankles",
+        "quads"
+      ],
+      "bridge": false,
+      "description": "Sit back against a wall with the thighs level and the shins upright. Keep the heels down and raise the toes and the front of both feet toward the shins, then let them come back down under control.",
+      "link": {
+        "kind": "same_position",
+        "evidence": 0,
+        "videos": 0
+      }
+    },
+    {
+      "n": 23,
+      "start_s": 781,
+      "end_s": 808,
+      "phase": "main",
+      "exercise_id": "wall-sit-tibialis-raise",
+      "name": "Wall Sit Tibialis Raise",
+      "kind": "strength",
+      "mode": "reps",
+      "side": "both",
+      "reps": 15,
+      "position": "standing",
+      "end_position": "standing",
+      "targets": [
+        "ankles",
+        "quads"
+      ],
+      "bridge": false,
+      "description": "Sit back against a wall with the thighs level and the shins upright. Keep the heels down and raise the toes and the front of both feet toward the shins, then let them come back down under control.",
+      "link": {
+        "kind": "same_position",
+        "evidence": 0,
+        "videos": 0
+      }
+    },
+    {
+      "n": 24,
+      "start_s": 813,
+      "end_s": 933,
+      "phase": "cooldown",
+      "exercise_id": "diaphragmatic-breathing",
+      "name": "Diaphragmatic Breathing",
+      "kind": "breath",
+      "mode": "hold",
+      "side": "both",
+      "reps": null,
+      "position": "seated",
+      "end_position": "seated",
+      "targets": [
+        "core"
+      ],
+      "bridge": false,
+      "description": "Sit cross-legged and tall with the hands resting on the feet or knees. Breathe in slowly through the nose so the belly swells, then breathe out slowly and let it fall, with the chest and shoulders quiet.",
+      "link": {
+        "kind": "position_change",
+        "evidence": 0,
+        "videos": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,414 @@
+{
+  "title": "8th Day · 30 Day Mobility Challenge Part 1",
+  "note": "Made by scripts/mobility_day_to_workout.py from 30-day-mobility-challenge-part-1-march, 30-day-mobility-challenge-part-1-march--day-08. Pacing continuous: every step is timed. Left out: the coach's notes, captions and tips (not shown in the app). Link evidence is 0: these steps do not come from the videos of data/exercises.json.",
+  "request": null,
+  "pacing": "continuous",
+  "total_s": 900,
+  "steps": [
+    {
+      "n": 1,
+      "start_s": 0,
+      "end_s": 60,
+      "phase": "main",
+      "exercise_id": "1-4-couch-stretch-hip-flexor-lunges",
+      "name": "Quarter Couch Stretch Hip Flexor Lunge",
+      "kind": "stretch",
+      "mode": "flow",
+      "side": "side_a",
+      "reps": null,
+      "position": "kneeling",
+      "end_position": "kneeling",
+      "targets": [
+        "hips",
+        "quads"
+      ],
+      "bridge": false,
+      "description": "Kneel with the back knee a short way out from a wall and the back shin leaning up against it, front foot flat ahead. Keep the chest tall and shift the hips forward until the front knee passes the toes, then move back to upright.",
+      "round": 1,
+      "link": {
+        "kind": "start",
+        "evidence": 0,
+        "videos": 0
+      }
+    },
+    {
+      "n": 2,
+      "start_s": 60,
+      "end_s": 120,
+      "phase": "main",
+      "exercise_id": "1-4-couch-stretch-hip-flexor-lunges",
+      "name": "Quarter Couch Stretch Hip Flexor Lunge",
+      "kind": "stretch",
+      "mode": "flow",
+      "side": "side_b",
+      "reps": null,
+      "position": "kneeling",
+      "end_position": "kneeling",
+      "targets": [
+        "hips",
+        "quads"
+      ],
+      "bridge": false,
+      "description": "Kneel with the back knee a short way out from a wall and the back shin leaning up against it, front foot flat ahead. Keep the chest tall and shift the hips forward until the front knee passes the toes, then move back to upright.",
+      "round": 1,
+      "link": {
+        "kind": "same_position",
+        "evidence": 0,
+        "videos": 0
+      }
+    },
+    {
+      "n": 3,
+      "start_s": 120,
+      "end_s": 180,
+      "phase": "main",
+      "exercise_id": "unassisted-90-90-switches",
+      "name": "Unassisted 90/90 Switches",
+      "kind": "mobility",
+      "mode": "flow",
+      "side": "both",
+      "reps": null,
+      "position": "seated",
+      "end_position": "seated",
+      "targets": [
+        "hips",
+        "glutes",
+        "inner_thighs",
+        "outer_thighs",
+        "core"
+      ],
+      "bridge": false,
+      "description": "Sit with the feet wide and the knees up, palms pressed together in front of the chest. Without using the hands, lower both knees to one side into a 90/90, lift them back through the middle and lower them to the other side.",
+      "round": 1,
+      "link": {
+        "kind": "position_change",
+        "evidence": 0,
+        "videos": 0
+      }
+    },
+    {
+      "n": 4,
+      "start_s": 180,
+      "end_s": 240,
+      "phase": "main",
+      "exercise_id": "table-top-forward-hip-rotation",
+      "name": "Table Top Forward Hip Rotation",
+      "kind": "mobility",
+      "mode": "flow",
+      "side": "side_a",
+      "reps": null,
+      "position": "all_fours",
+      "end_position": "all_fours",
+      "targets": [
+        "hips",
+        "glutes",
+        "core"
+      ],
+      "bridge": false,
+      "description": "From hands and knees, keep one knee bent at a right angle and kick that leg up and back so the sole faces the ceiling. Swing the bent leg out wide to the side, bring the knee forward toward the elbow, then set it down and start the next circle.",
+      "round": 1,
+      "link": {
+        "kind": "position_change",
+        "evidence": 0,
+        "videos": 0
+      }
+    },
+    {
+      "n": 5,
+      "start_s": 240,
+      "end_s": 300,
+      "phase": "main",
+      "exercise_id": "table-top-forward-hip-rotation",
+      "name": "Table Top Forward Hip Rotation",
+      "kind": "mobility",
+      "mode": "flow",
+      "side": "side_b",
+      "reps": null,
+      "position": "all_fours",
+      "end_position": "all_fours",
+      "targets": [
+        "hips",
+        "glutes",
+        "core"
+      ],
+      "bridge": false,
+      "description": "From hands and knees, keep one knee bent at a right angle and kick that leg up and back so the sole faces the ceiling. Swing the bent leg out wide to the side, bring the knee forward toward the elbow, then set it down and start the next circle.",
+      "round": 1,
+      "link": {
+        "kind": "same_position",
+        "evidence": 0,
+        "videos": 0
+      }
+    },
+    {
+      "n": 6,
+      "start_s": 300,
+      "end_s": 360,
+      "phase": "main",
+      "exercise_id": "1-4-couch-stretch-hip-flexor-lunges",
+      "name": "Quarter Couch Stretch Hip Flexor Lunge",
+      "kind": "stretch",
+      "mode": "flow",
+      "side": "side_a",
+      "reps": null,
+      "position": "kneeling",
+      "end_position": "kneeling",
+      "targets": [
+        "hips",
+        "quads"
+      ],
+      "bridge": false,
+      "description": "Kneel with the back knee a short way out from a wall and the back shin leaning up against it, front foot flat ahead. Keep the chest tall and shift the hips forward until the front knee passes the toes, then move back to upright.",
+      "round": 2,
+      "link": {
+        "kind": "position_change",
+        "evidence": 0,
+        "videos": 0
+      }
+    },
+    {
+      "n": 7,
+      "start_s": 360,
+      "end_s": 420,
+      "phase": "main",
+      "exercise_id": "1-4-couch-stretch-hip-flexor-lunges",
+      "name": "Quarter Couch Stretch Hip Flexor Lunge",
+      "kind": "stretch",
+      "mode": "flow",
+      "side": "side_b",
+      "reps": null,
+      "position": "kneeling",
+      "end_position": "kneeling",
+      "targets": [
+        "hips",
+        "quads"
+      ],
+      "bridge": false,
+      "description": "Kneel with the back knee a short way out from a wall and the back shin leaning up against it, front foot flat ahead. Keep the chest tall and shift the hips forward until the front knee passes the toes, then move back to upright.",
+      "round": 2,
+      "link": {
+        "kind": "same_position",
+        "evidence": 0,
+        "videos": 0
+      }
+    },
+    {
+      "n": 8,
+      "start_s": 420,
+      "end_s": 480,
+      "phase": "main",
+      "exercise_id": "unassisted-90-90-switches",
+      "name": "Unassisted 90/90 Switches",
+      "kind": "mobility",
+      "mode": "flow",
+      "side": "both",
+      "reps": null,
+      "position": "seated",
+      "end_position": "seated",
+      "targets": [
+        "hips",
+        "glutes",
+        "inner_thighs",
+        "outer_thighs",
+        "core"
+      ],
+      "bridge": false,
+      "description": "Sit with the feet wide and the knees up, palms pressed together in front of the chest. Without using the hands, lower both knees to one side into a 90/90, lift them back through the middle and lower them to the other side.",
+      "round": 2,
+      "link": {
+        "kind": "position_change",
+        "evidence": 0,
+        "videos": 0
+      }
+    },
+    {
+      "n": 9,
+      "start_s": 480,
+      "end_s": 540,
+      "phase": "main",
+      "exercise_id": "table-top-forward-hip-rotation",
+      "name": "Table Top Forward Hip Rotation",
+      "kind": "mobility",
+      "mode": "flow",
+      "side": "side_a",
+      "reps": null,
+      "position": "all_fours",
+      "end_position": "all_fours",
+      "targets": [
+        "hips",
+        "glutes",
+        "core"
+      ],
+      "bridge": false,
+      "description": "From hands and knees, keep one knee bent at a right angle and kick that leg up and back so the sole faces the ceiling. Swing the bent leg out wide to the side, bring the knee forward toward the elbow, then set it down and start the next circle.",
+      "round": 2,
+      "link": {
+        "kind": "position_change",
+        "evidence": 0,
+        "videos": 0
+      }
+    },
+    {
+      "n": 10,
+      "start_s": 540,
+      "end_s": 600,
+      "phase": "main",
+      "exercise_id": "table-top-forward-hip-rotation",
+      "name": "Table Top Forward Hip Rotation",
+      "kind": "mobility",
+      "mode": "flow",
+      "side": "side_b",
+      "reps": null,
+      "position": "all_fours",
+      "end_position": "all_fours",
+      "targets": [
+        "hips",
+        "glutes",
+        "core"
+      ],
+      "bridge": false,
+      "description": "From hands and knees, keep one knee bent at a right angle and kick that leg up and back so the sole faces the ceiling. Swing the bent leg out wide to the side, bring the knee forward toward the elbow, then set it down and start the next circle.",
+      "round": 2,
+      "link": {
+        "kind": "same_position",
+        "evidence": 0,
+        "videos": 0
+      }
+    },
+    {
+      "n": 11,
+      "start_s": 600,
+      "end_s": 660,
+      "phase": "main",
+      "exercise_id": "1-4-couch-stretch-hip-flexor-lunges",
+      "name": "Quarter Couch Stretch Hip Flexor Lunge",
+      "kind": "stretch",
+      "mode": "flow",
+      "side": "side_a",
+      "reps": null,
+      "position": "kneeling",
+      "end_position": "kneeling",
+      "targets": [
+        "hips",
+        "quads"
+      ],
+      "bridge": false,
+      "description": "Kneel with the back knee a short way out from a wall and the back shin leaning up against it, front foot flat ahead. Keep the chest tall and shift the hips forward until the front knee passes the toes, then move back to upright.",
+      "round": 3,
+      "link": {
+        "kind": "position_change",
+        "evidence": 0,
+        "videos": 0
+      }
+    },
+    {
+      "n": 12,
+      "start_s": 660,
+      "end_s": 720,
+      "phase": "main",
+      "exercise_id": "1-4-couch-stretch-hip-flexor-lunges",
+      "name": "Quarter Couch Stretch Hip Flexor Lunge",
+      "kind": "stretch",
+      "mode": "flow",
+      "side": "side_b",
+      "reps": null,
+      "position": "kneeling",
+      "end_position": "kneeling",
+      "targets": [
+        "hips",
+        "quads"
+      ],
+      "bridge": false,
+      "description": "Kneel with the back knee a short way out from a wall and the back shin leaning up against it, front foot flat ahead. Keep the chest tall and shift the hips forward until the front knee passes the toes, then move back to upright.",
+      "round": 3,
+      "link": {
+        "kind": "same_position",
+        "evidence": 0,
+        "videos": 0
+      }
+    },
+    {
+      "n": 13,
+      "start_s": 720,
+      "end_s": 780,
+      "phase": "main",
+      "exercise_id": "unassisted-90-90-switches",
+      "name": "Unassisted 90/90 Switches",
+      "kind": "mobility",
+      "mode": "flow",
+      "side": "both",
+      "reps": null,
+      "position": "seated",
+      "end_position": "seated",
+      "targets": [
+        "hips",
+        "glutes",
+        "inner_thighs",
+        "outer_thighs",
+        "core"
+      ],
+      "bridge": false,
+      "description": "Sit with the feet wide and the knees up, palms pressed together in front of the chest. Without using the hands, lower both knees to one side into a 90/90, lift them back through the middle and lower them to the other side.",
+      "round": 3,
+      "link": {
+        "kind": "position_change",
+        "evidence": 0,
+        "videos": 0
+      }
+    },
+    {
+      "n": 14,
+      "start_s": 780,
+      "end_s": 840,
+      "phase": "main",
+      "exercise_id": "table-top-forward-hip-rotation",
+      "name": "Table Top Forward Hip Rotation",
+      "kind": "mobility",
+      "mode": "flow",
+      "side": "side_a",
+      "reps": null,
+      "position": "all_fours",
+      "end_position": "all_fours",
+      "targets": [
+        "hips",
+        "glutes",
+        "core"
+      ],
+      "bridge": false,
+      "description": "From hands and knees, keep one knee bent at a right angle and kick that leg up and back so the sole faces the ceiling. Swing the bent leg out wide to the side, bring the knee forward toward the elbow, then set it down and start the next circle.",
+      "round": 3,
+      "link": {
+        "kind": "position_change",
+        "evidence": 0,
+        "videos": 0
+      }
+    },
+    {
+      "n": 15,
+      "start_s": 840,
+      "end_s": 900,
+      "phase": "main",
+      "exercise_id": "table-top-forward-hip-rotation",
+      "name": "Table Top Forward Hip Rotation",
+      "kind": "mobility",
+      "mode": "flow",
+      "side": "side_b",
+      "reps": null,
+      "position": "all_fours",
+      "end_position": "all_fours",
+      "targets": [
+        "hips",
+        "glutes",
+        "core"
+      ],
+      "bridge": false,
+      "description": "From hands and knees, keep one knee bent at a right angle and kick that leg up and back so the sole faces the ceiling. Swing the bent leg out wide to the side, bring the knee forward toward the elbow, then set it down and start the next circle.",
+      "round": 3,
+      "link": {
+        "kind": "same_position",
+        "evidence": 0,
+        "videos": 0
+      }
+    }
+  ]
+}

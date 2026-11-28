@@ -1,0 +1,26 @@
+{
+ "provider": "youtube",
+ "id": "JzsCVrB6Ndo",
+ "share_url": "https://www.youtube.com/watch?v=JzsCVrB6Ndo",
+ "oembed_url": "https://www.youtube.com/oembed?format=json&url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DJzsCVrB6Ndo",
+ "fetched_at": "2026-11-16T15:20:41Z",
+ "status": "ok",
+ "http_status": 200,
+ "error": null,
+ "blocks_linking": 1,
+ "oembed": {
+  "title": "Stiff Hips Intensive | Day 1",
+  "author_name": "Elastaboy 😎",
+  "author_url": "https://www.youtube.com/@elastaboy_",
+  "type": "video",
+  "height": 113,
+  "width": 200,
+  "version": "1.0",
+  "provider_name": "YouTube",
+  "provider_url": "https://www.youtube.com/",
+  "thumbnail_height": 360,
+  "thumbnail_width": 480,
+  "thumbnail_url": "https://i.ytimg.com/vi/JzsCVrB6Ndo/hqdefault.jpg",
+  "html": "<iframe width=\"200\" height=\"113\" src=\"https://www.youtube.com/embed/JzsCVrB6Ndo?feature=oembed\" frameborder=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen title=\"Stiff Hips Intensive | Day 1\"></iframe>"
+ }
+}

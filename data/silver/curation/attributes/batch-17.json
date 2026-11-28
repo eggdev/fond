@@ -1,0 +1,2732 @@
+{
+ "muscle-up": {
+  "kind": "skill",
+  "patterns": [
+   "pull_vertical",
+   "push_vertical"
+  ],
+  "targets": {
+   "primary": [
+    "lats",
+    "triceps",
+    "shoulders"
+   ],
+   "secondary": [
+    "biceps",
+    "chest",
+    "core",
+    "forearms"
+   ]
+  },
+  "fits": [
+   "strength_sets",
+   "conditioning"
+  ],
+  "position": "hanging",
+  "end_position": "support",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    1,
+    5
+   ]
+  },
+  "rep_s": 4,
+  "setup_s": 10,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "rings",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "pull_up_bar",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "jumping-bar-muscle-up",
+   "chest-to-bar-pull-up",
+   "strict-pull-up"
+  ],
+  "related": [
+   "ring-muscle-up",
+   "bar-muscle-up"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 3,
+  "description": "Hang from rings or a bar with a firm grip. Pull hard so the chest rises to the hands, then turn the wrists and lean the chest over them. Press down until the arms are straight in a support above the rings or bar, then lower back to the hang.",
+  "cues": [
+   "Pull the rings or bar to the lower chest, not to the chin.",
+   "Move the chest over the hands fast at the top of the pull.",
+   "Lock the elbows at the top before you lower."
+  ],
+  "confidence": "medium",
+  "notes": "Generic gym record: rings or bar not stated. It may be the same exercise as ring-muscle-up or bar-muscle-up."
+ },
+ "p-bar-dip": {
+  "kind": "strength",
+  "patterns": [
+   "push_vertical"
+  ],
+  "targets": {
+   "primary": [
+    "triceps",
+    "chest",
+    "shoulders"
+   ],
+   "secondary": [
+    "core"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "support",
+  "end_position": "support",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    5,
+    12
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 10,
+  "load": "bodyweight",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "dip_bars",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "box-dip",
+   "reverse-tabletop-tricep-dip",
+   "tricep-push-up"
+  ],
+  "related": [
+   "ring-dip",
+   "weighted-dip",
+   "strict-dip"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Hold yourself up on two parallel bars with straight arms and the legs hanging below. Bend the elbows and lower the body until the shoulders are a little below the elbows. Press back up to straight arms.",
+  "cues": [
+   "Lean the chest a little forward as you go down.",
+   "Keep the shoulders down, away from the ears.",
+   "Stop the descent before the shoulders hurt."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "pegboard": {
+  "kind": "skill",
+  "patterns": [
+   "pull_vertical"
+  ],
+  "targets": {
+   "primary": [
+    "lats",
+    "biceps",
+    "forearms"
+   ],
+   "secondary": [
+    "shoulders",
+    "upper_back",
+    "core"
+   ]
+  },
+  "fits": [
+   "strength_sets",
+   "conditioning"
+  ],
+  "position": "hanging",
+  "end_position": "hanging",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    1,
+    3
+   ]
+  },
+  "rep_s": 20,
+  "setup_s": 10,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "pegboard",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "banded-lat-pull-down",
+   "strict-pull-up",
+   "chest-to-bar-pull-up"
+  ],
+  "related": [
+   "rope-climb"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 3,
+  "description": "Hang from a wall-mounted board with a wooden peg in each hand and the legs free. Pull up on one arm, move the other peg into the next hole higher up, and keep moving one peg at a time to the top. Come down the same way, peg by peg.",
+  "cues": [
+   "Pull with the back and keep the elbows close to the body.",
+   "Move a peg only when the other arm holds you firmly.",
+   "Keep the legs still and the core tight."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "plank-burpee-pull-up": {
+  "kind": "cardio",
+  "patterns": [
+   "jump",
+   "pull_vertical"
+  ],
+  "targets": {
+   "primary": [
+    "lats",
+    "quads",
+    "core"
+   ],
+   "secondary": [
+    "biceps",
+    "shoulders",
+    "glutes"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "conditioning"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    5,
+    12
+   ]
+  },
+  "rep_s": 4,
+  "setup_s": 10,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "pull_up_bar",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "burpee",
+   "burpee-no-jump"
+  ],
+  "related": [
+   "burpee-pull-up",
+   "burpee-to-jumping-pull-up"
+  ],
+  "intensity": 3,
+  "impact": "high",
+  "skill": 2,
+  "description": "Stand under a pull-up bar. Put the hands on the floor and jump the feet back to a plank, without lowering the chest to the floor, then jump the feet back in. Jump up to the bar, do one pull up, and drop back to the floor.",
+  "cues": [
+   "Hold a straight plank for a moment before you jump the feet in.",
+   "Land softly with bent knees after the pull up.",
+   "Keep a steady pace you can repeat."
+  ],
+  "confidence": "medium",
+  "notes": "Read as a burpee without the chest touching the floor, then a pull up. It may be the same exercise as burpee-pull-up."
+ },
+ "plank-on-low-ring": {
+  "kind": "strength",
+  "patterns": [
+   "core_brace"
+  ],
+  "targets": {
+   "primary": [
+    "core",
+    "shoulders"
+   ],
+   "secondary": [
+    "chest",
+    "triceps",
+    "glutes"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "plank",
+  "end_position": "plank",
+  "side_mode": "both",
+  "dose_modes": [
+   "hold"
+  ],
+  "default_mode": "hold",
+  "typical": {
+   "hold_s": [
+    20,
+    45
+   ]
+  },
+  "rep_s": null,
+  "setup_s": 30,
+  "load": "bodyweight",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "rings",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "high-plank",
+   "plank"
+  ],
+  "related": [
+   "high-plank"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Set two rings a few centimetres above the floor and hold one in each hand. Walk the feet back into a straight-arm plank so the rings carry the upper body. Hold still while the rings try to move.",
+  "cues": [
+   "Keep the rings under the shoulders and close together.",
+   "Squeeze the glutes and keep the hips level.",
+   "Press the floor away through the rings."
+  ],
+  "confidence": "medium",
+  "notes": ""
+ },
+ "pull-up": {
+  "kind": "strength",
+  "patterns": [
+   "pull_vertical"
+  ],
+  "targets": {
+   "primary": [
+    "lats",
+    "upper_back",
+    "biceps"
+   ],
+   "secondary": [
+    "forearms",
+    "shoulders",
+    "core"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets",
+   "conditioning"
+  ],
+  "position": "hanging",
+  "end_position": "hanging",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    5,
+    15
+   ]
+  },
+  "rep_s": 2,
+  "setup_s": 10,
+  "load": "bodyweight",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "pull_up_bar",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "banded-lat-pull-down",
+   "ring-row"
+  ],
+  "related": [
+   "strict-pull-up",
+   "kip-swing",
+   "chest-to-bar-pull-up",
+   "weighted-pull-up"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Hang from a bar with the hands a little wider than the shoulders, palms facing away. Pull the body up until the chin is over the bar; a swing of the hips (a kip) may help. Lower back to straight arms.",
+  "cues": [
+   "Start each rep from a full hang.",
+   "Get the chin clearly over the bar.",
+   "Keep the swing controlled so you can link the reps."
+  ],
+  "confidence": "high",
+  "notes": "The gym's general pull up: aliases include kipping pull ups, so a kip is allowed. strict-pull-up is the strict version."
+ },
+ "ring-dip": {
+  "kind": "strength",
+  "patterns": [
+   "push_vertical"
+  ],
+  "targets": {
+   "primary": [
+    "triceps",
+    "chest",
+    "shoulders"
+   ],
+   "secondary": [
+    "core",
+    "forearms"
+   ]
+  },
+  "fits": [
+   "strength_sets",
+   "conditioning"
+  ],
+  "position": "support",
+  "end_position": "support",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    3,
+    10
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 10,
+  "load": "bodyweight",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "rings",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "box-dip",
+   "p-bar-dip",
+   "reverse-tabletop-tricep-dip"
+  ],
+  "related": [
+   "strict-ring-dip",
+   "weighted-ring-dip"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 3,
+  "description": "Hold yourself up above two rings with straight arms, the rings close to the hips. Bend the elbows and lower until the shoulders are below the elbows. Press back up to straight arms with the rings held still.",
+  "cues": [
+   "Keep the rings close to the body.",
+   "Turn the rings out a little at the top.",
+   "Lower under control; do not bounce at the bottom."
+  ],
+  "confidence": "high",
+  "notes": "May be the same exercise as strict-ring-dip; the gym may also have allowed a kip here."
+ },
+ "ring-hamstring-curl": {
+  "kind": "strength",
+  "patterns": [
+   "isolation_lower"
+  ],
+  "targets": {
+   "primary": [
+    "hamstrings",
+    "glutes"
+   ],
+   "secondary": [
+    "core",
+    "calves"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "supine",
+  "end_position": "supine",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps",
+   "work_time"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    6,
+    12
+   ],
+   "work_s": [
+    30,
+    45
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 30,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "rings",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "hamstring-walkout",
+   "hamstring-curl-slider",
+   "medicine-ball-hamstring-curl"
+  ],
+  "related": [],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Lie on the back with the heels in two rings that hang just above the floor. Lift the hips so the body is straight from shoulders to heels. Pull the heels toward the hips, then push them away again while the hips stay up.",
+  "cues": [
+   "Keep the hips high for the whole set.",
+   "Move the heels slowly in both directions.",
+   "Press the shoulders into the floor."
+  ],
+  "confidence": "medium",
+  "notes": ""
+ },
+ "ring-muscle-up": {
+  "kind": "skill",
+  "patterns": [
+   "pull_vertical",
+   "push_vertical"
+  ],
+  "targets": {
+   "primary": [
+    "lats",
+    "triceps",
+    "shoulders"
+   ],
+   "secondary": [
+    "biceps",
+    "chest",
+    "core",
+    "forearms"
+   ]
+  },
+  "fits": [
+   "strength_sets",
+   "conditioning"
+  ],
+  "position": "hanging",
+  "end_position": "support",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    1,
+    5
+   ]
+  },
+  "rep_s": 4,
+  "setup_s": 10,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "rings",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "bar-muscle-up",
+   "chest-to-bar-pull-up",
+   "strict-pull-up"
+  ],
+  "related": [
+   "bar-muscle-up"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 3,
+  "description": "Hang from two rings with a false grip, the wrists over the rings. Swing or pull the hips up, pull the rings to the chest, and quickly turn the chest over the hands. Press out of the dip to a straight-arm support, then lower back to the hang.",
+  "cues": [
+   "Keep the rings close to the body during the pull.",
+   "Move fast from the pull into the dip.",
+   "Finish with locked elbows above the rings."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "ring-push-up": {
+  "kind": "strength",
+  "patterns": [
+   "push_horizontal"
+  ],
+  "targets": {
+   "primary": [
+    "chest",
+    "triceps",
+    "shoulders"
+   ],
+   "secondary": [
+    "core"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "plank",
+  "end_position": "plank",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    6,
+    15
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 30,
+  "load": "bodyweight",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "rings",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "push-up",
+   "banded-push-up"
+  ],
+  "related": [
+   "push-up"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Set two rings a little above the floor and hold one in each hand in a straight-arm plank. Lower the chest between the rings while keeping them steady. Press back up to straight arms.",
+  "cues": [
+   "Keep the rings from moving apart.",
+   "Hold the body in one straight line.",
+   "Turn the rings out a little at the top."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "ring-row": {
+  "kind": "strength",
+  "patterns": [
+   "pull_horizontal"
+  ],
+  "targets": {
+   "primary": [
+    "lats",
+    "upper_back",
+    "biceps"
+   ],
+   "secondary": [
+    "forearms",
+    "core"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "hanging",
+  "end_position": "hanging",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    15
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 20,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "rings",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "banded-bent-over-row",
+   "dumbbell-bent-over-row",
+   "single-arm-dumbbell-row"
+  ],
+  "related": [
+   "feet-elevated-ring-row",
+   "single-arm-ring-row",
+   "weighted-ring-row"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Hold two rings at about waist height and walk the feet forward until the body leans back on straight arms, heels on the floor. Keep the body straight and pull the chest up to the rings. Lower back to straight arms.",
+  "cues": [
+   "Keep a straight line from head to heels.",
+   "Squeeze the shoulder blades together at the top.",
+   "Walk the feet forward to make it harder."
+  ],
+  "confidence": "high",
+  "notes": "Bodyweight row under rings. Position 'hanging' means the body hangs from the rings with the heels on the floor. Merged from: Strict Ring Row."
+ },
+ "ring-row-hold": {
+  "kind": "strength",
+  "patterns": [
+   "pull_horizontal"
+  ],
+  "targets": {
+   "primary": [
+    "upper_back",
+    "lats",
+    "biceps"
+   ],
+   "secondary": [
+    "forearms",
+    "core"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "hanging",
+  "end_position": "hanging",
+  "side_mode": "both",
+  "dose_modes": [
+   "hold"
+  ],
+  "default_mode": "hold",
+  "typical": {
+   "hold_s": [
+    10,
+    30
+   ]
+  },
+  "rep_s": null,
+  "setup_s": 20,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "rings",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "banded-bent-over-row",
+   "dumbbell-bent-over-row"
+  ],
+  "related": [
+   "ring-row"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Hold two rings and lean back with straight arms and the heels on the floor. Pull the chest up to the rings. Hold that top position with the body straight.",
+  "cues": [
+   "Keep the elbows tight to the ribs.",
+   "Hold the shoulder blades squeezed together.",
+   "Keep the hips up in line with the body."
+  ],
+  "confidence": "medium",
+  "notes": ""
+ },
+ "ring-support-hold": {
+  "kind": "strength",
+  "patterns": [
+   "hang_support"
+  ],
+  "targets": {
+   "primary": [
+    "triceps",
+    "shoulders",
+    "core"
+   ],
+   "secondary": [
+    "chest",
+    "forearms"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "support",
+  "end_position": "support",
+  "side_mode": "both",
+  "dose_modes": [
+   "hold"
+  ],
+  "default_mode": "hold",
+  "typical": {
+   "hold_s": [
+    10,
+    30
+   ]
+  },
+  "rep_s": null,
+  "setup_s": 10,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "rings",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "l-sit"
+  ],
+  "related": [
+   "ring-dip",
+   "ring-support-tuck-up"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Jump or press up so you are above two rings with straight arms, the rings beside the hips. Hold the body still with the legs together below you. Step or drop down at the end.",
+  "cues": [
+   "Lock the elbows and keep them straight.",
+   "Turn the rings out a little.",
+   "Push the shoulders down away from the ears."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "ring-support-tuck-up": {
+  "kind": "strength",
+  "patterns": [
+   "core_flex",
+   "hang_support"
+  ],
+  "targets": {
+   "primary": [
+    "core",
+    "hip_flexors",
+    "triceps"
+   ],
+   "secondary": [
+    "shoulders",
+    "chest"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets",
+   "conditioning"
+  ],
+  "position": "support",
+  "end_position": "support",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    5,
+    10
+   ]
+  },
+  "rep_s": 2,
+  "setup_s": 10,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "rings",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "tuck-up",
+   "supine-knee-tuck"
+  ],
+  "related": [],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Hold a straight-arm support above two rings with the legs hanging. Pull the knees up toward the chest while the arms stay straight. Lower the legs back down under control.",
+  "cues": [
+   "Keep the arms locked for the whole set.",
+   "Lift the knees as high as you can.",
+   "Keep the rings close to the hips."
+  ],
+  "confidence": "medium",
+  "notes": "Read as knee tucks from a ring support hold."
+ },
+ "ring-tricep-extension": {
+  "kind": "strength",
+  "patterns": [
+   "isolation_upper"
+  ],
+  "targets": {
+   "primary": [
+    "triceps"
+   ],
+   "secondary": [
+    "core",
+    "shoulders"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    12
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 20,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "rings",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "banded-tricep-extension",
+   "banded-overhead-tricep-extension",
+   "dumbbell-skull-crusher"
+  ],
+  "related": [],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Hold two rings at about chest height and lean forward with straight arms, the body in a straight line. Bend only the elbows so the head moves down between the rings and the hands come next to the forehead. Straighten the elbows to return.",
+  "cues": [
+   "Keep the elbows pointing forward.",
+   "Hold the body straight like a standing plank.",
+   "Step the feet back to make it harder."
+  ],
+  "confidence": "medium",
+  "notes": ""
+ },
+ "rope-climb": {
+  "kind": "skill",
+  "patterns": [
+   "pull_vertical"
+  ],
+  "targets": {
+   "primary": [
+    "lats",
+    "biceps",
+    "forearms"
+   ],
+   "secondary": [
+    "upper_back",
+    "core",
+    "quads"
+   ]
+  },
+  "fits": [
+   "strength_sets",
+   "conditioning"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    1,
+    3
+   ]
+  },
+  "rep_s": 20,
+  "setup_s": 10,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "climbing_rope",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "banded-lat-pull-down",
+   "strict-pull-up",
+   "ring-row"
+  ],
+  "related": [
+   "legless-rope-climb",
+   "seated-legless-rope-climb",
+   "pegboard"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Grab a hanging rope above the head and lift the knees. Lock the rope between the feet, stand up on it, and reach the hands higher. Repeat to the top, then come down hand under hand with the feet controlling the speed.",
+  "cues": [
+   "Pinch the rope firmly between the feet.",
+   "Drive with the legs, not just the arms.",
+   "Climb down slowly; never slide down."
+  ],
+  "confidence": "high",
+  "notes": "Not marked circuit on purpose: climbing a rope when tired is a fall risk."
+ },
+ "scap-pull-up": {
+  "kind": "strength",
+  "patterns": [
+   "pull_vertical"
+  ],
+  "targets": {
+   "primary": [
+    "upper_back",
+    "lats"
+   ],
+   "secondary": [
+    "traps",
+    "shoulders",
+    "forearms"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit"
+  ],
+  "position": "hanging",
+  "end_position": "hanging",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    12
+   ]
+  },
+  "rep_s": 2,
+  "setup_s": 10,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "pull_up_bar",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "banded-straight-arm-pulldown",
+   "active-hang"
+  ],
+  "related": [
+   "active-hang",
+   "pull-up"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Hang from a bar with straight arms and relaxed shoulders. Without bending the elbows, pull the shoulder blades down and back so the body rises a few centimetres. Relax back into the hang.",
+  "cues": [
+   "Keep the elbows straight all the time.",
+   "Move only the shoulder blades.",
+   "Pause for a moment at the top."
+  ],
+  "confidence": "high",
+  "notes": "Merged from: Hanging Scap Shrug."
+ },
+ "seated-legless-rope-climb": {
+  "kind": "skill",
+  "patterns": [
+   "pull_vertical"
+  ],
+  "targets": {
+   "primary": [
+    "lats",
+    "biceps",
+    "forearms"
+   ],
+   "secondary": [
+    "core",
+    "upper_back"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "seated",
+  "end_position": "seated",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    2,
+    5
+   ]
+  },
+  "rep_s": 10,
+  "setup_s": 10,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "climbing_rope",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "banded-lat-pull-down",
+   "ring-row"
+  ],
+  "related": [
+   "legless-rope-climb"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Sit on the floor under a hanging rope and grab it high with both hands. Pull hand over hand with the arms only until the hips leave the floor and you come up to standing. Go back down hand under hand to sitting.",
+  "cues": [
+   "Do not use the legs to push.",
+   "Keep the hands close together on the rope.",
+   "Lower under control."
+  ],
+  "confidence": "medium",
+  "notes": "Read as hand-over-hand pulls from sitting to standing on a rope, the legs kept out of it."
+ },
+ "single-arm-ring-row": {
+  "kind": "strength",
+  "patterns": [
+   "pull_horizontal"
+  ],
+  "targets": {
+   "primary": [
+    "lats",
+    "upper_back",
+    "biceps"
+   ],
+   "secondary": [
+    "core",
+    "obliques",
+    "forearms"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "hanging",
+  "end_position": "hanging",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    5,
+    10
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 20,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "rings",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "single-arm-dumbbell-row",
+   "banded-seated-single-arm-row"
+  ],
+  "related": [
+   "ring-row"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Hold one ring (or both rings together) in one hand and lean back with a straight arm, heels on the floor. Pull the chest up to the hand without letting the body twist. Lower back to a straight arm, then do the other side.",
+  "cues": [
+   "Keep the hips and shoulders square to the rings.",
+   "Pull the elbow back close to the ribs.",
+   "Stand more upright to make it easier."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "straight-leg-kip": {
+  "kind": "skill",
+  "patterns": [
+   "core_flex",
+   "hang_support"
+  ],
+  "targets": {
+   "primary": [
+    "core",
+    "hip_flexors",
+    "lats"
+   ],
+   "secondary": [
+    "shoulders",
+    "forearms"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit"
+  ],
+  "position": "hanging",
+  "end_position": "hanging",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    5,
+    10
+   ]
+  },
+  "rep_s": 2,
+  "setup_s": 10,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "pull_up_bar",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "v-up",
+   "hollow-rock"
+  ],
+  "related": [
+   "kip-swing",
+   "toes-to-bar"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Hang from a bar and start a small hollow-to-arch swing. As you swing forward, press the bar down with straight arms and lift the straight legs up toward the bar. Let the legs fall back into the swing and repeat.",
+  "cues": [
+   "Keep the legs straight and together.",
+   "Push the bar down with straight arms.",
+   "Control the swing between reps."
+  ],
+  "confidence": "medium",
+  "notes": "Read as a toes-to-bar drill with straight legs; the gym puts it in warm ups next to kip swings, hanging knee raises and toes to bar."
+ },
+ "strict-chest-to-bar-pull-up": {
+  "kind": "strength",
+  "patterns": [
+   "pull_vertical"
+  ],
+  "targets": {
+   "primary": [
+    "lats",
+    "upper_back",
+    "biceps"
+   ],
+   "secondary": [
+    "forearms",
+    "core"
+   ]
+  },
+  "fits": [
+   "strength_sets",
+   "conditioning"
+  ],
+  "position": "hanging",
+  "end_position": "hanging",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    3,
+    8
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 10,
+  "load": "bodyweight",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "pull_up_bar",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "banded-lat-pull-down",
+   "ring-row"
+  ],
+  "related": [
+   "strict-pull-up",
+   "chest-to-bar-pull-up",
+   "weighted-chest-to-bar-pull-up"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Hang from a bar with straight arms and the legs still. Pull without any swing until the chest touches the bar. Lower slowly to straight arms.",
+  "cues": [
+   "Lead with the chest, not the chin.",
+   "Keep the legs quiet and together.",
+   "Pull the elbows down and back."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "strict-pull-up": {
+  "kind": "strength",
+  "patterns": [
+   "pull_vertical"
+  ],
+  "targets": {
+   "primary": [
+    "lats",
+    "upper_back",
+    "biceps"
+   ],
+   "secondary": [
+    "forearms",
+    "shoulders",
+    "core"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "strength_sets",
+   "conditioning"
+  ],
+  "position": "hanging",
+  "end_position": "hanging",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    3,
+    10
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 10,
+  "load": "bodyweight",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "pull_up_bar",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "banded-lat-pull-down",
+   "banded-seated-lat-pulldown",
+   "ring-row"
+  ],
+  "related": [
+   "weighted-pull-up",
+   "banded-strict-pull-up",
+   "wide-grip-pull-up",
+   "strict-ring-pull-up"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Hang from a bar with the hands a little wider than the shoulders, palms facing away, and the legs still. Pull without any swing until the chin is over the bar. Lower slowly to straight arms.",
+  "cues": [
+   "Start each rep from straight arms.",
+   "Pull the elbows down toward the ribs.",
+   "Keep the legs still and the core tight."
+  ],
+  "confidence": "high",
+  "notes": "Merged from: Pull Up Negative."
+ },
+ "strict-ring-dip": {
+  "kind": "strength",
+  "patterns": [
+   "push_vertical"
+  ],
+  "targets": {
+   "primary": [
+    "triceps",
+    "chest",
+    "shoulders"
+   ],
+   "secondary": [
+    "core",
+    "forearms"
+   ]
+  },
+  "fits": [
+   "strength_sets",
+   "conditioning"
+  ],
+  "position": "support",
+  "end_position": "support",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    3,
+    8
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 10,
+  "load": "bodyweight",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "rings",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "box-dip",
+   "p-bar-dip",
+   "reverse-tabletop-tricep-dip"
+  ],
+  "related": [
+   "weighted-ring-dip"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 3,
+  "description": "Hold a straight-arm support above two rings with the legs still. Bend the elbows and lower until the shoulders pass below the elbows. Press back up to straight arms without any kick of the legs.",
+  "cues": [
+   "Keep the rings close to the ribs.",
+   "Lower slowly and pause at the bottom.",
+   "Lock the elbows at the top."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "strict-ring-pull-up": {
+  "kind": "strength",
+  "patterns": [
+   "pull_vertical"
+  ],
+  "targets": {
+   "primary": [
+    "lats",
+    "upper_back",
+    "biceps"
+   ],
+   "secondary": [
+    "forearms",
+    "core"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "hanging",
+  "end_position": "hanging",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    3,
+    8
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 20,
+  "load": "bodyweight",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "rings",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "banded-lat-pull-down",
+   "ring-row"
+  ],
+  "related": [
+   "strict-pull-up"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Hang from two rings set high, arms straight and legs still. Pull up without any swing until the chin is above the rings, letting the palms turn to face each other. Lower slowly to straight arms.",
+  "cues": [
+   "Keep the rings steady and close to the body.",
+   "Pull the elbows down to the ribs.",
+   "Do not swing the legs."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "strict-toes-to-bar": {
+  "kind": "strength",
+  "patterns": [
+   "core_flex"
+  ],
+  "targets": {
+   "primary": [
+    "core",
+    "hip_flexors"
+   ],
+   "secondary": [
+    "lats",
+    "forearms",
+    "hamstrings"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "hanging",
+  "end_position": "hanging",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    5,
+    10
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 10,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "pull_up_bar",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "v-up",
+   "tuck-up"
+  ],
+  "related": [
+   "toes-to-bar",
+   "hanging-leg-raise"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Hang from a bar with straight arms and the body still. Without swinging, lift the legs until the toes touch the bar. Lower the legs slowly back down.",
+  "cues": [
+   "Press the bar down with straight arms as the legs rise.",
+   "Lift the legs together, knees as straight as you can.",
+   "Stop the swing before each rep."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "toes-to-bar": {
+  "kind": "strength",
+  "patterns": [
+   "core_flex"
+  ],
+  "targets": {
+   "primary": [
+    "core",
+    "hip_flexors",
+    "lats"
+   ],
+   "secondary": [
+    "forearms",
+    "shoulders"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "conditioning"
+  ],
+  "position": "hanging",
+  "end_position": "hanging",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    20
+   ]
+  },
+  "rep_s": 2,
+  "setup_s": 10,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "pull_up_bar",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "v-up",
+   "tuck-up",
+   "hollow-rock"
+  ],
+  "related": [
+   "kip-swing",
+   "hanging-knee-raise",
+   "toes-to-rings"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Hang from a bar with straight arms. Use a hollow-to-arch swing, then lift the legs so both feet touch the bar. Let the legs fall back into the swing and link the next rep.",
+  "cues": [
+   "Push the bar down as the feet rise.",
+   "Touch the bar with both feet at once.",
+   "Keep the swing small and in rhythm."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "toes-to-rings": {
+  "kind": "strength",
+  "patterns": [
+   "core_flex"
+  ],
+  "targets": {
+   "primary": [
+    "core",
+    "hip_flexors",
+    "lats"
+   ],
+   "secondary": [
+    "forearms",
+    "shoulders"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "conditioning"
+  ],
+  "position": "hanging",
+  "end_position": "hanging",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    5,
+    15
+   ]
+  },
+  "rep_s": 2,
+  "setup_s": 20,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "rings",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "v-up",
+   "tuck-up"
+  ],
+  "related": [],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Hang from two rings with straight arms. Lift the legs so both feet touch the rings, keeping the rings as still as you can. Lower the legs under control and repeat.",
+  "cues": [
+   "Press the rings down and slightly apart as the feet rise.",
+   "Touch the rings with both feet.",
+   "Stop the rings from swinging between reps."
+  ],
+  "confidence": "medium",
+  "notes": ""
+ },
+ "weighted-ring-row": {
+  "kind": "strength",
+  "patterns": [
+   "pull_horizontal"
+  ],
+  "targets": {
+   "primary": [
+    "lats",
+    "upper_back",
+    "biceps"
+   ],
+   "secondary": [
+    "forearms",
+    "core"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "hanging",
+  "end_position": "hanging",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    6,
+    12
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 20,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "rings",
+     "count": 1
+    },
+    {
+     "item": "weight_vest",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "rings",
+     "count": 1
+    },
+    {
+     "item": "any_weight",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "dumbbell-bent-over-row",
+   "single-arm-dumbbell-row",
+   "banded-bent-over-row"
+  ],
+  "related": [
+   "ring-row",
+   "weighted-inverted-row"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Wear a weight vest, or rest a plate on the chest, and hold two rings while leaning back on straight arms. Pull the chest up to the rings with the body straight. Lower back to straight arms.",
+  "cues": [
+   "Keep the weight still on the body.",
+   "Keep the hips up in line.",
+   "Squeeze the shoulder blades at the top."
+  ],
+  "confidence": "medium",
+  "notes": "The load is assumed to be a vest or a plate on the chest."
+ },
+ "wide-grip-pull-up": {
+  "kind": "strength",
+  "patterns": [
+   "pull_vertical"
+  ],
+  "targets": {
+   "primary": [
+    "lats",
+    "upper_back"
+   ],
+   "secondary": [
+    "biceps",
+    "forearms",
+    "core"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "hanging",
+  "end_position": "hanging",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    3,
+    8
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 10,
+  "load": "bodyweight",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "pull_up_bar",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "banded-lat-pull-down",
+   "ring-row"
+  ],
+  "related": [
+   "strict-pull-up"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Hang from a bar with the hands well wider than the shoulders, palms facing away. Pull up until the chin is over the bar. Lower slowly to straight arms.",
+  "cues": [
+   "Pull the elbows down and out to the sides.",
+   "Keep the chest up toward the bar.",
+   "Avoid any swing."
+  ],
+  "confidence": "medium",
+  "notes": "Assumed strict."
+ },
+ "active-hang": {
+  "kind": "strength",
+  "patterns": [
+   "hang_support"
+  ],
+  "targets": {
+   "primary": [
+    "shoulders",
+    "upper_back"
+   ],
+   "secondary": [
+    "lats",
+    "forearms"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit"
+  ],
+  "position": "hanging",
+  "end_position": "hanging",
+  "side_mode": "both",
+  "dose_modes": [
+   "hold"
+  ],
+  "default_mode": "hold",
+  "typical": {
+   "hold_s": [
+    15,
+    30
+   ]
+  },
+  "rep_s": null,
+  "setup_s": 10,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "pull_up_bar",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "banded-straight-arm-pulldown"
+  ],
+  "related": [
+   "scap-pull-up"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Grip a pull-up bar a little wider than the shoulders and hang with the arms straight. Without bending the elbows, draw the shoulders down away from the ears and slightly back so the body lifts a little, and hold that position.",
+  "cues": [
+   "Hold the shoulder blades down for the whole hold.",
+   "Keep the arms straight; do not pull with the elbows.",
+   "Put a box under the feet if a full hang is too much."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "burpee-to-jumping-pull-up": {
+  "kind": "cardio",
+  "patterns": [
+   "jump",
+   "pull_vertical"
+  ],
+  "targets": {
+   "primary": [
+    "lats",
+    "quads",
+    "chest"
+   ],
+   "secondary": [
+    "biceps",
+    "glutes",
+    "core",
+    "triceps"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "conditioning"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    5,
+    12
+   ]
+  },
+  "rep_s": 4,
+  "setup_s": 10,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "pull_up_bar",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "burpee",
+   "burpee-no-jump"
+  ],
+  "related": [
+   "burpee-pull-up",
+   "plank-burpee-pull-up"
+  ],
+  "intensity": 3,
+  "impact": "high",
+  "skill": 1,
+  "description": "Stand under a low pull-up bar. Do a burpee: hands down, feet back, chest to the floor, then feet in. Jump up, catch the bar, and use the jump to help pull the chin over it, then drop down.",
+  "cues": [
+   "Use the legs to drive the pull.",
+   "Land with soft, bent knees.",
+   "Choose a bar you can reach with a small jump."
+  ],
+  "confidence": "medium",
+  "notes": ""
+ },
+ "close-grip-parallette-tricep-push-up": {
+  "kind": "strength",
+  "patterns": [
+   "push_horizontal"
+  ],
+  "targets": {
+   "primary": [
+    "triceps",
+    "chest"
+   ],
+   "secondary": [
+    "shoulders",
+    "core"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "plank",
+  "end_position": "plank",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    6,
+    12
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 10,
+  "load": "bodyweight",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "parallettes",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "tricep-push-up",
+   "diamond-push-up",
+   "kneeling-triceps-push-up"
+  ],
+  "related": [
+   "tricep-push-up"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Set two parallettes close together and hold them in a straight-arm plank. Lower the chest between the handles with the elbows staying close to the ribs. Press back up to straight arms.",
+  "cues": [
+   "Keep the elbows tight to the body.",
+   "Lower until the chest is level with the hands.",
+   "Keep the body in one line."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "dead-hang": {
+  "kind": "stretch",
+  "patterns": [
+   "hang_support",
+   "stretch"
+  ],
+  "targets": {
+   "primary": [
+    "shoulders",
+    "lats",
+    "spine"
+   ],
+   "secondary": [
+    "forearms",
+    "upper_back"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "hold_sequence",
+   "cool_down"
+  ],
+  "position": "hanging",
+  "end_position": "hanging",
+  "side_mode": "both",
+  "dose_modes": [
+   "hold"
+  ],
+  "default_mode": "hold",
+  "typical": {
+   "hold_s": [
+    20,
+    60
+   ]
+  },
+  "rep_s": null,
+  "setup_s": 10,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "pull_up_bar",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "banded-lat-stretch"
+  ],
+  "related": [],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Hold a pull-up bar with both hands a little wider than the shoulders and let the body hang with straight arms. Let the shoulders rise toward the ears and the whole body relax and lengthen, and breathe while hanging.",
+  "cues": [
+   "Let the body go heavy below the hands.",
+   "Breathe slowly through the nose.",
+   "Keep the toes on a box to take some weight if needed."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "crossover": {
+  "kind": "skill",
+  "patterns": [
+   "jump"
+  ],
+  "targets": {
+   "primary": [
+    "calves",
+    "ankles"
+   ],
+   "secondary": [
+    "shoulders",
+    "forearms",
+    "core"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "conditioning"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps",
+   "work_time"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    10,
+    30
+   ],
+   "work_s": [
+    30,
+    60
+   ]
+  },
+  "rep_s": 0.5,
+  "setup_s": 10,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "jump_rope",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "jumping-jack",
+   "single-under"
+  ],
+  "related": [
+   "single-under",
+   "double-under"
+  ],
+  "intensity": 2,
+  "impact": "low",
+  "skill": 2,
+  "description": "Skip a rope with small jumps. On one turn, cross the arms in front of the body so the rope passes through a loop. Uncross on the next turn and keep alternating.",
+  "cues": [
+   "Cross the arms deep, at the elbows.",
+   "Keep the jumps small and on the balls of the feet.",
+   "Keep the hands at hip height."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "double-under": {
+  "kind": "skill",
+  "patterns": [
+   "jump"
+  ],
+  "targets": {
+   "primary": [
+    "calves",
+    "ankles"
+   ],
+   "secondary": [
+    "shoulders",
+    "forearms",
+    "core"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "conditioning"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps",
+   "work_time"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    20,
+    50
+   ],
+   "work_s": [
+    30,
+    60
+   ]
+  },
+  "rep_s": 0.5,
+  "setup_s": 10,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "jump_rope",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "jumping-jack",
+   "single-under"
+  ],
+  "related": [
+   "single-under"
+  ],
+  "intensity": 3,
+  "impact": "low",
+  "skill": 2,
+  "description": "Hold a jump rope with the hands by the hips. Jump a little higher than for a normal skip and spin the rope fast so it passes under the feet twice in one jump. Land on the balls of the feet and go straight into the next jump.",
+  "cues": [
+   "Turn the rope with the wrists, not the arms.",
+   "Keep the body tall and the legs nearly straight.",
+   "Keep a steady rhythm."
+  ],
+  "confidence": "high",
+  "notes": "Skill rated 2, but many adults need weeks of practice; intensity 3 because sets are fast."
+ },
+ "single-under": {
+  "kind": "cardio",
+  "patterns": [
+   "jump"
+  ],
+  "targets": {
+   "primary": [
+    "calves",
+    "ankles"
+   ],
+   "secondary": [
+    "shoulders",
+    "forearms"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "conditioning"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps",
+   "work_time"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    50,
+    100
+   ],
+   "work_s": [
+    30,
+    90
+   ]
+  },
+  "rep_s": 0.5,
+  "setup_s": 10,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "jump_rope",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "jumping-jack",
+   "high-knee"
+  ],
+  "related": [],
+  "intensity": 2,
+  "impact": "low",
+  "skill": 1,
+  "description": "Hold a jump rope with the hands near the hips. Turn the rope over the head and make a small jump as it comes to the feet. Keep jumping once for each turn of the rope.",
+  "cues": [
+   "Jump just high enough to clear the rope.",
+   "Turn the rope with the wrists.",
+   "Stay light on the balls of the feet."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "deep-squat-knee-taps-wall-or-chair-assisted": {
+  "kind": "mobility",
+  "patterns": [
+   "joint_mobility"
+  ],
+  "targets": {
+   "primary": [
+    "knees",
+    "ankles",
+    "quads"
+   ],
+   "secondary": [
+    "feet",
+    "hips"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "cool_down"
+  ],
+  "position": "deep_squat",
+  "end_position": "deep_squat",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    12
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 10,
+  "load": "none",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "chair",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "box",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "wall",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "assisted-deep-squat-internal-rotations"
+  ],
+  "related": [
+   "assisted-deep-squat-internal-rotations"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 2,
+  "description": "Crouch in a deep squat on the balls of the feet beside a chair, box or wall and rest one hand on it. Lower both knees forward to the floor while the free arm opens to the side. Rise back into the toe squat.",
+  "cues": [
+   "Use the support only as much as you need.",
+   "Keep the heels lifted the whole time.",
+   "Lower and lift the knees slowly."
+  ],
+  "confidence": "high",
+  "notes": "Not the same as assisted-deep-squat-internal-rotations, which taps one knee at a time with the hands on the floor."
+ },
+ "couch-stretch-lunges": {
+  "kind": "mobility",
+  "patterns": [
+   "stretch",
+   "lunge"
+  ],
+  "targets": {
+   "primary": [
+    "hip_flexors",
+    "quads"
+   ],
+   "secondary": [
+    "hips",
+    "glutes",
+    "knees"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "cool_down"
+  ],
+  "position": "kneeling",
+  "end_position": "kneeling",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    15
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 20,
+  "load": "none",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "box",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "couch",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "kneeling-hip-flexor-stretch-with-reach"
+  ],
+  "related": [],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 2,
+  "description": "Kneel with the back knee at the base of a box or couch and the back shin straight up against it, the front foot flat well ahead. From upright with the hips back toward the support, slide the hips forward and down over the front foot; go as far as a hand touching the floor for the full range. Return to upright, then switch legs.",
+  "cues": [
+   "Keep the back shin against the support.",
+   "Squeeze the glute of the back leg as the hips move forward.",
+   "Finish each rep with the chest tall."
+  ],
+  "confidence": "high",
+  "notes": "Two mobility cards merged: the plain and the full range version. The full range is part of the description."
+ },
+ "couch-stretch-lunges-hand-assisted": {
+  "kind": "mobility",
+  "patterns": [
+   "stretch",
+   "lunge"
+  ],
+  "targets": {
+   "primary": [
+    "hip_flexors",
+    "quads"
+   ],
+   "secondary": [
+    "hips",
+    "knees"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "cool_down"
+  ],
+  "position": "kneeling",
+  "end_position": "kneeling",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    12
+   ]
+  },
+  "rep_s": 3.3,
+  "setup_s": 20,
+  "load": "none",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "box",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "couch",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "kneeling-hip-flexor-stretch-with-reach"
+  ],
+  "related": [
+   "couch-stretch-lunges"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Kneel with the back knee at the base of a box or wall and the back shin straight up against it, the front foot flat ahead and both hands on the floor in front of it. Let the hips sink forward and down so the chest lifts a little while the hands keep you supported, then move the hips back and fold forward again.",
+  "cues": [
+   "Let the hands carry as much weight as you need.",
+   "Move the hips slowly forward and back.",
+   "Breathe out as the hips sink."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "seated-ankle-circles": {
+  "kind": "mobility",
+  "patterns": [
+   "joint_mobility"
+  ],
+  "targets": {
+   "primary": [
+    "ankles"
+   ],
+   "secondary": [
+    "feet",
+    "shins",
+    "calves"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "flow",
+   "cool_down"
+  ],
+  "position": "seated",
+  "end_position": "seated",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    5,
+    10
+   ]
+  },
+  "rep_s": 3.5,
+  "setup_s": 0,
+  "load": "none",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "dual-ankle-circles"
+  ],
+  "related": [],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Sit with one knee bent up, holding that shin with both hands so the foot floats just above the floor. Turn the foot through the largest circle you can, moving only at the ankle, then circle the other way. Switch feet.",
+  "cues": [
+   "Keep the shin still in the hands.",
+   "Reach every edge of the circle.",
+   "Go slowly, one circle every few seconds."
+  ],
+  "confidence": "high",
+  "notes": "The card lists a box for back support; it is optional, so no equipment is listed."
+ },
+ "seated-good-morning-hand-supported": {
+  "kind": "mobility",
+  "patterns": [
+   "hinge"
+  ],
+  "targets": {
+   "primary": [
+    "hamstrings",
+    "lower_back"
+   ],
+   "secondary": [
+    "glutes",
+    "hips"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "cool_down"
+  ],
+  "position": "on_bench",
+  "end_position": "on_bench",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    12
+   ]
+  },
+  "rep_s": 4.5,
+  "setup_s": 10,
+  "load": "none",
+  "loadable": false,
+  "equipment": [
+   [
+    {
+     "item": "couch",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "chair",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "bench",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "bodyweight-good-mornings"
+  ],
+  "related": [
+   "seated-good-morning-hands-on-head"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Sit near the edge of a couch with the knees bent to about a right angle and the feet wide and turned out a little. Hinge forward from the hips with a long back until the fingertips touch the floor between the feet, then come back up to sitting tall.",
+  "cues": [
+   "Lead with the chest and keep the back long.",
+   "Let the fingertips only brush the floor.",
+   "Come up slowly."
+  ],
+  "confidence": "high",
+  "notes": ""
+ }
+}

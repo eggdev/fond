@@ -1,0 +1,19 @@
+{
+  "id": "frog-pose-shift-alt-leg-lift",
+  "name": "Frog Pose Shift with Alternating Leg Lift",
+  "kind": "mobility",
+  "position": "all_fours",
+  "end_position": "all_fours",
+  "targets": ["hips", "inner_thighs", "glutes", "core"],
+  "unilateral": false,
+  "description": "Rest on the forearms with the knees wide and the shins pointing back in frog pose. Rock the hips forward and, as you arrive, raise one foot toward the ceiling while that knee stays on the mat. Lower the foot as you rock back, then lift the other foot on the next rock forward.",
+  "cues": ["Keep a right angle at the lifting knee.", "Keep the knee of the lifting leg on the mat.", "Move slowly and keep the back long."],
+  "mode": "flow",
+  "rep_s": 5.4,
+  "equipment": [],
+  "videos": ["e20ac4ad5cd14811a30a8d09afd76541"],
+  "animation": {"status": "done", "motion": "own", "limits": ""},
+  "same_as": {"library_id": null, "mobility_id": null},
+  "confidence": "medium",
+  "notes": "Filmed from the side at an angle; about 2.7 s per rock with one foot lift, alternating sides, so 5.4 s for both. A harder version of dynamic-frog-stretch."
+}

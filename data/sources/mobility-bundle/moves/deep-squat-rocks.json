@@ -1,0 +1,38 @@
+{
+  "id": "deep-squat-rocks",
+  "name": "Deep Squat Rocks",
+  "kind": "mobility",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+    "ankles",
+    "hips",
+    "calves",
+    "knees",
+    "feet"
+  ],
+  "unilateral": false,
+  "description": "Sit in a deep squat with the heels down and the palms together at the chest. Rock the hips over toward one foot so the other knee drops forward and in, then rock across to the other side, staying low.",
+  "cues": [
+    "Keep both heels down.",
+    "Stay as low as you can.",
+    "Keep the rocking smooth and steady."
+  ],
+  "mode": "flow",
+  "rep_s": 3.4,
+  "equipment": [],
+  "videos": [
+    "ff47a3d86c01486e8da4995a022a7d2b"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "own",
+    "limits": ""
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "Filmed from the front. About 3.4 s for both sides. Same movement as deep-squat-shifts, but faster, so it has its own motion file with the same keyframes and a shorter cycle."
+}

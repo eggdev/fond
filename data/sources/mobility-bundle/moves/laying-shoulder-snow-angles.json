@@ -1,0 +1,35 @@
+{
+  "id": "laying-shoulder-snow-angles",
+  "name": "Lying Shoulder Snow Angels",
+  "kind": "mobility",
+  "position": "prone",
+  "end_position": "prone",
+  "targets": [
+    "shoulders",
+    "upper_back"
+  ],
+  "unilateral": false,
+  "description": "Lie face down with the straight arms hovering beside the hips. Sweep the arms out to the sides and on overhead until the hands nearly meet in front of the head, then sweep them back the same way.",
+  "cues": [
+    "Keep the arms off the mat.",
+    "Turn the thumbs up as the arms pass the shoulders.",
+    "Move slowly."
+  ],
+  "mode": "reps",
+  "rep_s": 10.0,
+  "equipment": [],
+  "videos": [
+    "15292b754d494148b4ff7d74a4b96a7a"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "own",
+    "limits": "The turn of the hands from pinky up to thumb up is not visible."
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "Filmed from the side. About 10 s for the way overhead and back. In the clip the hands sometimes touch the mat in front; the motion keeps them just above."
+}

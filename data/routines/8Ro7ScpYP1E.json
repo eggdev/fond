@@ -1,0 +1,1294 @@
+{
+  "video_id": "8Ro7ScpYP1E",
+  "title": "30 Min Pilates FULL BODY Workout | Tone, Strengthen, & Burn Calories 🔥",
+  "url": "https://www.youtube.com/watch?v=8Ro7ScpYP1E",
+  "duration_s": 1873,
+  "workout_start_s": 101,
+  "workout_end_s": 1801,
+  "style": "pilates",
+  "focus": [
+    "core",
+    "glutes",
+    "hamstrings",
+    "obliques"
+  ],
+  "equipment": [],
+  "notes": "The kneeling glute block (cross-behind kickbacks, leg circles, Pilates push-ups, oblique knee crunches, tap and kick, hamstring curls, push-ups) and the seated block (one-leg roll ups, twists, single leg circles, twist crunches) are done first on the right leg and then on the left leg. Kneeling leg moves use the side of the lifted leg. A sales message for a bootcamp program follows the workout from 30:14.",
+  "segments": [
+    {
+      "n": 1,
+      "start_s": 101,
+      "end_s": 139,
+      "phase": "warmup",
+      "name": "Standing Reach and Forward Fold",
+      "exercise_id": "upward-salute-to-forward-fold-flow",
+      "kind": "mobility",
+      "mode": "flow",
+      "position": "standing",
+      "side": "both",
+      "reps": null,
+      "sequence": [
+        "Upward Salute",
+        "Standing Forward Fold",
+        "Roll Up to Standing"
+      ],
+      "targets": [
+        "spine",
+        "hamstrings",
+        "shoulders"
+      ],
+      "description": "Stand with the feet together. Inhale and reach both arms up, then exhale, bend the knees and fold forward. Roll up through the spine and reach up again.",
+      "cues": [
+        "Drop the shoulders away from the ears",
+        "Link each movement to the breath"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 2,
+      "start_s": 139,
+      "end_s": 180,
+      "phase": "warmup",
+      "name": "Inchworm",
+      "exercise_id": "inchworm",
+      "kind": "strength",
+      "mode": "flow",
+      "position": "standing",
+      "side": "both",
+      "reps": null,
+      "sequence": [
+        "Upward Salute",
+        "Standing Forward Fold",
+        "High Plank",
+        "Standing Forward Fold"
+      ],
+      "targets": [
+        "core",
+        "shoulders",
+        "hamstrings"
+      ],
+      "description": "From standing, fold forward and walk the hands out to a high plank. Hold briefly, walk the hands back to the feet and stand up with the arms overhead.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 3,
+      "start_s": 180,
+      "end_s": 238,
+      "phase": "main",
+      "name": "Single-Leg Inchworm",
+      "exercise_id": "single-leg-inchworm",
+      "kind": "strength",
+      "mode": "flow",
+      "position": "standing",
+      "side": "left",
+      "reps": null,
+      "variation": "with a knee to chest in the plank",
+      "sequence": [
+        "Standing Knee Lift",
+        "Standing Forward Fold",
+        "High Plank",
+        "Plank Knee Drive",
+        "Standing Forward Fold"
+      ],
+      "targets": [
+        "core",
+        "shoulders",
+        "hamstrings"
+      ],
+      "description": "Stand on the right foot with the left knee lifted and the arms up. Fold and walk the hands out to a plank, draw the left knee to the chest and extend it back, then walk the hands back and stand on the right foot again.",
+      "cues": [
+        "Try to keep the whole movement on one foot",
+        "Find your balance before you reach up"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 4,
+      "start_s": 238,
+      "end_s": 246,
+      "phase": "main",
+      "name": "Plank Knee Drive",
+      "exercise_id": "plank-knee-drive",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "plank",
+      "side": "left",
+      "reps": 3,
+      "targets": [
+        "core",
+        "shoulders"
+      ],
+      "description": "In a high plank, draw the left knee in toward the chest, then extend the leg back to the plank.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 5,
+      "start_s": 254,
+      "end_s": 312,
+      "phase": "main",
+      "name": "Single-Leg Inchworm",
+      "exercise_id": "single-leg-inchworm",
+      "kind": "strength",
+      "mode": "flow",
+      "position": "standing",
+      "side": "right",
+      "reps": null,
+      "variation": "with a knee to chest in the plank",
+      "sequence": [
+        "Standing Knee Lift",
+        "Standing Forward Fold",
+        "High Plank",
+        "Plank Knee Drive",
+        "Standing Forward Fold"
+      ],
+      "targets": [
+        "core",
+        "shoulders",
+        "hamstrings"
+      ],
+      "description": "Stand on the left foot with the right knee lifted and the arms up. Fold and walk the hands out to a plank, draw the right knee to the chest and extend it back, then walk the hands back and stand on the left foot again.",
+      "cues": [
+        "Lift the knee to the height of the belly button",
+        "Find your balance before you walk forward"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 6,
+      "start_s": 312,
+      "end_s": 328,
+      "phase": "main",
+      "name": "Plank Knee Drive",
+      "exercise_id": "plank-knee-drive",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "plank",
+      "side": "right",
+      "reps": 4,
+      "targets": [
+        "core",
+        "shoulders"
+      ],
+      "description": "In a high plank, draw the right knee in toward the chest, then extend the leg back to the plank.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 7,
+      "start_s": 335,
+      "end_s": 362,
+      "phase": "main",
+      "name": "Plank Shoulder Tap",
+      "exercise_id": "plank-shoulder-tap",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "plank",
+      "side": "alternating",
+      "reps": null,
+      "targets": [
+        "core",
+        "shoulders"
+      ],
+      "description": "Fold forward and walk into a high plank with the feet hip-width apart. Lift one hand to tap the opposite shoulder, then switch hands.",
+      "cues": [
+        "Open the feet hip-width apart",
+        "Shift the weight only slightly from side to side"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 8,
+      "start_s": 362,
+      "end_s": 403,
+      "phase": "main",
+      "name": "Kneeling Cross-Behind Kickback",
+      "exercise_id": "kneeling-cross-behind-kickback",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "all_fours",
+      "side": "right",
+      "reps": 10,
+      "targets": [
+        "glutes",
+        "hamstrings",
+        "core"
+      ],
+      "description": "From all fours, extend the right leg straight back at hip height. Bend the knee and cross it behind the standing leg, then extend the leg straight back again.",
+      "cues": [
+        "Keep both hands on the mat",
+        "Pull the navel toward the spine"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 9,
+      "start_s": 403,
+      "end_s": 415,
+      "phase": "main",
+      "name": "Kneeling Leg Circle",
+      "exercise_id": "kneeling-leg-circle",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "all_fours",
+      "side": "right",
+      "reps": 10,
+      "variation": "circling outward",
+      "targets": [
+        "glutes",
+        "hips",
+        "core"
+      ],
+      "description": "From all fours with the right leg extended back at hip height, draw small circles with the leg, moving outward.",
+      "cues": [
+        "Keep the core steady"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 10,
+      "start_s": 415,
+      "end_s": 428,
+      "phase": "main",
+      "name": "Kneeling Leg Circle",
+      "exercise_id": "kneeling-leg-circle",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "all_fours",
+      "side": "right",
+      "reps": 10,
+      "variation": "circling inward",
+      "targets": [
+        "glutes",
+        "hips",
+        "core"
+      ],
+      "description": "From all fours with the right leg extended back at hip height, draw small circles with the leg in the reverse direction.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 11,
+      "start_s": 428,
+      "end_s": 452,
+      "phase": "main",
+      "name": "Kneeling Oblique Knee Crunch",
+      "exercise_id": "kneeling-oblique-knee-crunch",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "all_fours",
+      "side": "right",
+      "reps": null,
+      "targets": [
+        "obliques",
+        "glutes",
+        "core"
+      ],
+      "description": "From all fours with the right leg extended back, bend the knee and bring it out to the side toward the right elbow or shoulder. Then extend the leg straight back again.",
+      "cues": [
+        "Extend the leg fully to work the glute"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 12,
+      "start_s": 452,
+      "end_s": 465,
+      "phase": "main",
+      "name": "Pilates Push-Up",
+      "exercise_id": "pilates-push-up",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "all_fours",
+      "side": "right",
+      "reps": 5,
+      "variation": "one leg extended back",
+      "targets": [
+        "arms",
+        "chest",
+        "core"
+      ],
+      "description": "From all fours with the right leg extended back, bend the elbows straight back along the body to lower the chest, then press back up.",
+      "cues": [
+        "Point the elbows to the back of the mat"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 13,
+      "start_s": 465,
+      "end_s": 495,
+      "phase": "main",
+      "name": "Kneeling Side Tap and Kick",
+      "exercise_id": "kneeling-leg-cross-tap",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "all_fours",
+      "side": "right",
+      "reps": null,
+      "targets": [
+        "glutes",
+        "hips",
+        "core"
+      ],
+      "description": "From all fours with the right leg extended back, tap the foot on the floor outside one edge of the mat, then sweep it across and tap outside the other edge. Kick the leg up each time it passes the center.",
+      "cues": [
+        "Keep the belly button pulled toward the spine",
+        "Work from the glute",
+        "Kick up without losing the alignment"
+      ],
+      "confidence": "high",
+      "variation": "kicking the leg up high as it passes the center"
+    },
+    {
+      "n": 14,
+      "start_s": 495,
+      "end_s": 534,
+      "phase": "main",
+      "name": "Kneeling Hamstring Curl",
+      "exercise_id": "kneeling-hamstring-curl",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "all_fours",
+      "side": "right",
+      "reps": null,
+      "targets": [
+        "hamstrings",
+        "glutes",
+        "core"
+      ],
+      "description": "From all fours with the right leg extended back at hip height, flex the foot and bend the knee to bring the heel toward the glute. Point the foot and extend the leg back out.",
+      "cues": [
+        "Do not lose the height of the leg",
+        "Keep the core and shoulders engaged"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 15,
+      "start_s": 534,
+      "end_s": 548,
+      "phase": "main",
+      "name": "Pilates Push-Up",
+      "exercise_id": "pilates-push-up",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "all_fours",
+      "side": "right",
+      "reps": 5,
+      "variation": "one leg extended back",
+      "targets": [
+        "arms",
+        "chest",
+        "core"
+      ],
+      "description": "From all fours with the right leg extended back, bend the elbows straight back along the body to lower the chest, then press back up.",
+      "cues": [
+        "Try to bring the chest close to the ground"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 16,
+      "start_s": 566,
+      "end_s": 614,
+      "phase": "main",
+      "name": "Single-Leg Roll-Up",
+      "exercise_id": "single-leg-roll-up",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "seated",
+      "side": "left",
+      "reps": null,
+      "targets": [
+        "core",
+        "spine"
+      ],
+      "description": "Sit with the left leg extended up and the hands holding the ankle or heel, the foot pointed and turned out. Roll down one vertebra at a time with the arms reaching overhead, then roll back up to sitting.",
+      "cues": [
+        "Keep the knees together",
+        "For an easier version, keep both feet on the floor with the knees bent",
+        "Lower one vertebra at a time"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "n": 17,
+      "start_s": 614,
+      "end_s": 635,
+      "phase": "main",
+      "name": "Seated Twist",
+      "exercise_id": "seated-twist",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "seated",
+      "side": "left",
+      "reps": 10,
+      "variation": "palms together, one leg lifted",
+      "targets": [
+        "obliques",
+        "core"
+      ],
+      "description": "Sit tall with the palms pressed together in front of the chest. Twist the upper body to the left, then return to center.",
+      "cues": [],
+      "confidence": "medium"
+    },
+    {
+      "n": 18,
+      "start_s": 635,
+      "end_s": 651,
+      "phase": "main",
+      "name": "Supine Hamstring Stretch",
+      "exercise_id": "supine-hamstring-stretch",
+      "kind": "stretch",
+      "mode": "hold",
+      "position": "supine",
+      "side": "left",
+      "reps": null,
+      "targets": [
+        "hamstrings",
+        "calves"
+      ],
+      "description": "Lie on the back with the right leg long on the mat. Hold the straight left leg and pull it toward the body. Flex and point the foot a few times.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 19,
+      "start_s": 651,
+      "end_s": 675,
+      "phase": "main",
+      "name": "Single Leg Circle",
+      "exercise_id": "single-leg-circle",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "left",
+      "reps": null,
+      "variation": "crossing the body first",
+      "targets": [
+        "core",
+        "hips",
+        "inner_thighs"
+      ],
+      "description": "Lie on the back with the arms open on the mat and the left leg lifted, slightly turned out. Take the leg across the body and around in a big circle.",
+      "cues": [
+        "Keep the hips completely still",
+        "Move the leg from the hip joint"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 20,
+      "start_s": 675,
+      "end_s": 692,
+      "phase": "main",
+      "name": "Single Leg Circle",
+      "exercise_id": "single-leg-circle",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "left",
+      "reps": 5,
+      "variation": "circling outward first",
+      "targets": [
+        "core",
+        "hips",
+        "inner_thighs"
+      ],
+      "description": "Lie on the back with the arms open and the left leg lifted. Circle the leg out, down and around back to center.",
+      "cues": [
+        "Engage the core and exhale on each circle",
+        "Make the circle smaller if needed"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 21,
+      "start_s": 692,
+      "end_s": 701,
+      "phase": "main",
+      "name": "Supine Hamstring Stretch",
+      "exercise_id": "supine-hamstring-stretch",
+      "kind": "stretch",
+      "mode": "hold",
+      "position": "supine",
+      "side": "left",
+      "reps": null,
+      "targets": [
+        "hamstrings"
+      ],
+      "description": "Lying on the back, hold the straight left leg and pull it closer toward the forehead.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 22,
+      "start_s": 701,
+      "end_s": 744,
+      "phase": "main",
+      "name": "Single-Leg Twist Crunch",
+      "exercise_id": "single-knee-oblique-twist",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "right",
+      "reps": 12,
+      "targets": [
+        "obliques",
+        "core"
+      ],
+      "description": "Lie on the back with the left leg lifted toward the ceiling and the right leg straight just above the mat, head and shoulders lifted. Bend the right knee in and twist the upper body to the right, then extend the leg again. For more challenge, lower the left leg as you twist and lift it as you open.",
+      "cues": [
+        "Arms reach forward, or hands behind the head for more challenge"
+      ],
+      "confidence": "medium",
+      "variation": "other leg pointing up, the bent knee extends between reps"
+    },
+    {
+      "n": 23,
+      "start_s": 758,
+      "end_s": 772,
+      "phase": "main",
+      "name": "Low Lunge",
+      "exercise_id": "low-lunge",
+      "kind": "stretch",
+      "mode": "hold",
+      "position": "kneeling",
+      "side": "right",
+      "reps": null,
+      "targets": [
+        "hips",
+        "quads"
+      ],
+      "description": "Step the left leg back with the knee on the mat and the right foot forward. Sink the hips and breathe.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 24,
+      "start_s": 772,
+      "end_s": 778,
+      "phase": "main",
+      "name": "Downward-Facing Dog",
+      "exercise_id": "downward-facing-dog",
+      "kind": "yoga_pose",
+      "mode": "hold",
+      "position": "downward_dog",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "hamstrings",
+        "shoulders",
+        "calves"
+      ],
+      "description": "Lift the back knee and step back into an inverted V shape with the hips high. Breathe in and out.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 25,
+      "start_s": 778,
+      "end_s": 813,
+      "phase": "main",
+      "name": "Kneeling Cross-Behind Kickback",
+      "exercise_id": "kneeling-cross-behind-kickback",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "all_fours",
+      "side": "left",
+      "reps": 10,
+      "targets": [
+        "glutes",
+        "hamstrings",
+        "core"
+      ],
+      "description": "From all fours, extend the left leg straight back at hip height. Bend the knee and cross it behind the standing leg, then extend the leg straight back again.",
+      "cues": [
+        "Keep the hands grounded on the mat"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 26,
+      "start_s": 813,
+      "end_s": 827,
+      "phase": "main",
+      "name": "Kneeling Leg Circle",
+      "exercise_id": "kneeling-leg-circle",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "all_fours",
+      "side": "left",
+      "reps": null,
+      "variation": "circling outward",
+      "targets": [
+        "glutes",
+        "hips",
+        "core"
+      ],
+      "description": "From all fours with the left leg extended back at hip height, draw small circles with the leg, moving outward.",
+      "cues": [
+        "Do the work from the glute"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 27,
+      "start_s": 827,
+      "end_s": 842,
+      "phase": "main",
+      "name": "Kneeling Leg Circle",
+      "exercise_id": "kneeling-leg-circle",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "all_fours",
+      "side": "left",
+      "reps": 10,
+      "variation": "circling inward",
+      "targets": [
+        "glutes",
+        "hips",
+        "core"
+      ],
+      "description": "From all fours with the left leg extended back at hip height, draw small circles with the leg in the reverse direction.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 28,
+      "start_s": 842,
+      "end_s": 853,
+      "phase": "main",
+      "name": "Pilates Push-Up",
+      "exercise_id": "pilates-push-up",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "all_fours",
+      "side": "left",
+      "reps": 5,
+      "variation": "one leg extended back",
+      "targets": [
+        "arms",
+        "chest",
+        "core"
+      ],
+      "description": "From all fours with the left leg extended back, bend the elbows straight back along the body to lower the chest, then press back up.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 29,
+      "start_s": 853,
+      "end_s": 885,
+      "phase": "main",
+      "name": "Kneeling Oblique Knee Crunch",
+      "exercise_id": "kneeling-oblique-knee-crunch",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "all_fours",
+      "side": "left",
+      "reps": null,
+      "targets": [
+        "obliques",
+        "glutes",
+        "core"
+      ],
+      "description": "From all fours with the left leg extended back, bend the knee and bring it out to the side toward the left shoulder. Then extend the leg straight back again.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 30,
+      "start_s": 885,
+      "end_s": 919,
+      "phase": "main",
+      "name": "Kneeling Side Tap and Kick",
+      "exercise_id": "kneeling-leg-cross-tap",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "all_fours",
+      "side": "left",
+      "reps": null,
+      "targets": [
+        "glutes",
+        "hips",
+        "core"
+      ],
+      "description": "From all fours with the left leg extended back, tap the foot on the floor outside one edge of the mat, then sweep it across and tap outside the other edge. Kick the leg up each time it passes the center.",
+      "cues": [
+        "Keep control and stability in the body",
+        "Keep the core engaged"
+      ],
+      "confidence": "high",
+      "variation": "kicking the leg up high as it passes the center"
+    },
+    {
+      "n": 31,
+      "start_s": 919,
+      "end_s": 959,
+      "phase": "main",
+      "name": "Kneeling Hamstring Curl",
+      "exercise_id": "kneeling-hamstring-curl",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "all_fours",
+      "side": "left",
+      "reps": null,
+      "targets": [
+        "hamstrings",
+        "glutes",
+        "core"
+      ],
+      "description": "From all fours with the left leg extended back at hip height, flex the foot and bend the knee to bring the heel toward the glute. Point the foot and extend the leg back out.",
+      "cues": [
+        "Keep the elbows straight",
+        "Bend with control",
+        "Do not lose the height of the leg"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 32,
+      "start_s": 959,
+      "end_s": 972,
+      "phase": "main",
+      "name": "Pilates Push-Up",
+      "exercise_id": "pilates-push-up",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "all_fours",
+      "side": "left",
+      "reps": 5,
+      "variation": "one leg extended back",
+      "targets": [
+        "arms",
+        "chest",
+        "core"
+      ],
+      "description": "From all fours with the left leg extended back, bend the elbows straight back along the body to lower the chest, then press back up.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 33,
+      "start_s": 972,
+      "end_s": 985,
+      "phase": "main",
+      "name": "Low Lunge",
+      "exercise_id": "low-lunge",
+      "kind": "stretch",
+      "mode": "hold",
+      "position": "kneeling",
+      "side": "left",
+      "reps": null,
+      "targets": [
+        "hips",
+        "quads"
+      ],
+      "description": "Step the left foot to the front of the mat and keep the back knee on the ground. Sink the hips and take a breath.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 34,
+      "start_s": 987,
+      "end_s": 1070,
+      "phase": "main",
+      "name": "Single-Leg Roll-Up",
+      "exercise_id": "single-leg-roll-up",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "seated",
+      "side": "right",
+      "reps": null,
+      "targets": [
+        "core",
+        "spine"
+      ],
+      "description": "Sit with the right leg extended up and the hands holding the ankle or heel, the heel turned up. Roll down one vertebra at a time with the arms reaching overhead, then roll back up to sitting.",
+      "cues": [
+        "Connect the knees together",
+        "For an easier version, keep both feet on the mat with the knees bent and together",
+        "Let the core do all the work"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "n": 35,
+      "start_s": 1070,
+      "end_s": 1086,
+      "phase": "main",
+      "name": "Seated Twist",
+      "exercise_id": "seated-twist",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "seated",
+      "side": "right",
+      "reps": 10,
+      "variation": "palms together, one leg lifted",
+      "targets": [
+        "obliques",
+        "core"
+      ],
+      "description": "Sit tall with the palms pressed together in front of the chest. Twist the upper body to the right, then return to center.",
+      "cues": [],
+      "confidence": "medium"
+    },
+    {
+      "n": 36,
+      "start_s": 1086,
+      "end_s": 1104,
+      "phase": "main",
+      "name": "Supine Hamstring Stretch",
+      "exercise_id": "supine-hamstring-stretch",
+      "kind": "stretch",
+      "mode": "hold",
+      "position": "supine",
+      "side": "right",
+      "reps": null,
+      "targets": [
+        "hamstrings",
+        "calves"
+      ],
+      "description": "Lie on the back and hold the straight right leg. Pull it toward the body and flex and point the foot.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 37,
+      "start_s": 1104,
+      "end_s": 1127,
+      "phase": "main",
+      "name": "Single Leg Circle",
+      "exercise_id": "single-leg-circle",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "right",
+      "reps": null,
+      "variation": "crossing the body first",
+      "targets": [
+        "core",
+        "hips",
+        "inner_thighs"
+      ],
+      "description": "Lie on the back with the arms open on the mat and the right leg lifted. Take the leg across to the left and around in a big circle.",
+      "cues": [
+        "Keep the core engaged",
+        "Move the leg from the hip joint"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 38,
+      "start_s": 1127,
+      "end_s": 1145,
+      "phase": "main",
+      "name": "Single Leg Circle",
+      "exercise_id": "single-leg-circle",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "right",
+      "reps": 5,
+      "variation": "circling outward first",
+      "targets": [
+        "core",
+        "hips",
+        "inner_thighs"
+      ],
+      "description": "Lie on the back with the arms open and the right leg lifted. Circle the leg out, down and around back to center.",
+      "cues": [
+        "Keep the shoulders still and grounded",
+        "Do the work from the core"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 39,
+      "start_s": 1145,
+      "end_s": 1153,
+      "phase": "main",
+      "name": "Supine Hamstring Stretch",
+      "exercise_id": "supine-hamstring-stretch",
+      "kind": "stretch",
+      "mode": "hold",
+      "position": "supine",
+      "side": "right",
+      "reps": null,
+      "targets": [
+        "hamstrings"
+      ],
+      "description": "Lying on the back, hold the straight right leg, lift the upper body and pull the leg closer toward the forehead.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 40,
+      "start_s": 1153,
+      "end_s": 1207,
+      "phase": "main",
+      "name": "Single-Leg Twist Crunch",
+      "exercise_id": "single-knee-oblique-twist",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "left",
+      "reps": null,
+      "targets": [
+        "obliques",
+        "core"
+      ],
+      "description": "Lie on the back with the right leg lifted toward the ceiling and the left leg straight just above the mat, head and shoulders lifted. Bend the left knee in and twist the upper body to the left, then extend the leg again. For more challenge, lower the right leg as you twist.",
+      "cues": [
+        "For an easier version, bend and extend the leg without the twist",
+        "Arms reach forward, or hands behind the head with elbows open"
+      ],
+      "confidence": "medium",
+      "variation": "other leg pointing up, the bent knee extends between reps"
+    },
+    {
+      "n": 41,
+      "start_s": 1207,
+      "end_s": 1248,
+      "phase": "main",
+      "name": "Scissors",
+      "exercise_id": "scissors",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "alternating",
+      "reps": null,
+      "variation": "double pulse on each leg",
+      "targets": [
+        "core",
+        "hamstrings"
+      ],
+      "description": "Lie on the back with the head and shoulders lifted and both legs straight. Pull one leg toward you with two pulses, then switch legs in a scissor motion.",
+      "cues": [
+        "Inhale for two pulses, exhale for two pulses",
+        "Open the legs wide"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 42,
+      "start_s": 1258,
+      "end_s": 1326,
+      "phase": "main",
+      "name": "Leg Lower and Tuck",
+      "exercise_id": "knee-tuck-to-leg-extension",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "core"
+      ],
+      "description": "Lie on the back with the hands under the sit bones and both legs lifted. With the feet flexed, lower the straight legs toward the floor, then point the feet, bend the knees into the chest and extend the legs back up.",
+      "cues": [
+        "Keep the lower back on the mat",
+        "Only lower as far as the back stays down",
+        "Use the hands under the glutes for support"
+      ],
+      "confidence": "high",
+      "variation": "reverse direction"
+    },
+    {
+      "n": 43,
+      "start_s": 1326,
+      "end_s": 1366,
+      "phase": "main",
+      "name": "Double Leg Lower",
+      "exercise_id": "double-leg-lower",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "both",
+      "reps": null,
+      "variation": "Pilates stance with the head and shoulders lifted",
+      "targets": [
+        "core"
+      ],
+      "description": "Lie on the back with straight legs lifted, heels together and toes apart. Lift the head and shoulders. Lower the straight legs a little and lift them back up.",
+      "cues": [
+        "Keep the knees straight the whole time",
+        "Keep the lower back pressed into the mat",
+        "A small range is fine"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 44,
+      "start_s": 1368,
+      "end_s": 1377,
+      "phase": "main",
+      "name": "Knees to Chest",
+      "exercise_id": "knees-to-chest-pose",
+      "kind": "rest",
+      "mode": "hold",
+      "position": "supine",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "lower_back"
+      ],
+      "description": "Lie on the back with the head down and hug both knees into the chest.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 45,
+      "start_s": 1381,
+      "end_s": 1419,
+      "phase": "main",
+      "name": "Roll Over",
+      "exercise_id": "roll-over",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "both",
+      "reps": null,
+      "variation": "legs draw a heart shape",
+      "targets": [
+        "core",
+        "spine"
+      ],
+      "description": "Lie on the back with the hands under the sit bones. Lift the hips and take the legs over the head toward a plow position, open the legs and lower the spine with control, then bring the feet together. The legs trace the shape of a heart.",
+      "cues": [
+        "Lower the spine with control"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "n": 46,
+      "start_s": 1419,
+      "end_s": 1459,
+      "phase": "main",
+      "name": "Roll Over",
+      "exercise_id": "roll-over",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "both",
+      "reps": null,
+      "variation": "legs draw a heart shape, reversed",
+      "targets": [
+        "core",
+        "spine"
+      ],
+      "description": "Lie on the back with the hands under the sit bones. Open the legs as they lift over the head toward a plow position, then bring the feet together and lower the spine slowly.",
+      "cues": [
+        "Lower slowly and with control"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "n": 47,
+      "start_s": 1461,
+      "end_s": 1505,
+      "phase": "main",
+      "name": "Double Leg Stretch",
+      "exercise_id": "double-leg-stretch",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "both",
+      "reps": 10,
+      "targets": [
+        "core"
+      ],
+      "description": "Lie on the back with the knees in and the upper back lifted, arms reaching forward. Inhale and extend the legs and arms, then exhale, circle the arms around and draw the knees back in.",
+      "cues": [
+        "Keep the upper back off the mat"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 48,
+      "start_s": 1505,
+      "end_s": 1554,
+      "phase": "main",
+      "name": "Supine Knee Drops",
+      "exercise_id": "windshield-wipers",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "alternating",
+      "reps": null,
+      "targets": [
+        "obliques",
+        "core"
+      ],
+      "description": "Lie on the back with the knees bent into the chest and the arms out to the sides. Lower both knees to one side as far as you can control, bring them back to center, then lower them to the other side.",
+      "cues": [
+        "Keep the back grounded",
+        "Use the obliques to move; it is not a full twist"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 49,
+      "start_s": 1554,
+      "end_s": 1603,
+      "phase": "cooldown",
+      "name": "Supine Spinal Twist",
+      "exercise_id": "supine-spinal-twist",
+      "kind": "stretch",
+      "mode": "hold",
+      "position": "supine",
+      "side": "left",
+      "reps": null,
+      "targets": [
+        "spine",
+        "lower_back",
+        "obliques"
+      ],
+      "description": "Lying on the back with the arms open, let both knees drop to the left and turn the head to look to the right. Relax and breathe.",
+      "cues": [
+        "Breathe deeply into the body"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 50,
+      "start_s": 1603,
+      "end_s": 1648,
+      "phase": "cooldown",
+      "name": "Supine Spinal Twist",
+      "exercise_id": "supine-spinal-twist",
+      "kind": "stretch",
+      "mode": "hold",
+      "position": "supine",
+      "side": "right",
+      "reps": null,
+      "targets": [
+        "spine",
+        "lower_back",
+        "obliques"
+      ],
+      "description": "Lying on the back with the arms open, bring the knees through center and let them drop to the right. Turn the head to look over the other shoulder.",
+      "cues": [
+        "Keep the knees and feet together",
+        "Close the eyes and focus on the breath"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 51,
+      "start_s": 1658,
+      "end_s": 1684,
+      "phase": "main",
+      "name": "Glute Bridge",
+      "exercise_id": "glute-bridge",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "supine",
+      "side": "both",
+      "reps": null,
+      "variation": "heels lifted, arms reaching up",
+      "targets": [
+        "glutes",
+        "hamstrings",
+        "calves"
+      ],
+      "description": "Lie on the back with the feet planted. Lift the hips as high as you can, then lift the heels to balance on the balls of the feet and reach the arms up to the sky.",
+      "cues": [
+        "Lift the hips and pelvis as high as you can"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 52,
+      "start_s": 1684,
+      "end_s": 1709,
+      "phase": "main",
+      "name": "Bridge Hip Dip",
+      "exercise_id": "bridge-hip-dip",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "alternating",
+      "reps": null,
+      "variation": "heels lifted, arms reaching up",
+      "targets": [
+        "glutes",
+        "obliques",
+        "hamstrings"
+      ],
+      "description": "Hold a high bridge on the balls of the feet. Dip the hips down toward one side and lift, then dip toward the other side, as if drawing a smile with the hips.",
+      "cues": [
+        "Push the hips to the side each time you lift"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 53,
+      "start_s": 1709,
+      "end_s": 1735,
+      "phase": "main",
+      "name": "Glute Bridge",
+      "exercise_id": "glute-bridge",
+      "kind": "strength",
+      "mode": "pulse",
+      "position": "supine",
+      "side": "both",
+      "reps": 20,
+      "variation": "heels lifted, arms reaching up",
+      "targets": [
+        "glutes",
+        "hamstrings"
+      ],
+      "description": "Hold a high bridge at center on the balls of the feet. Pulse the hips up in small movements.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 54,
+      "start_s": 1746,
+      "end_s": 1768,
+      "phase": "cooldown",
+      "name": "Reverse Plank",
+      "exercise_id": "reverse-plank",
+      "kind": "yoga_pose",
+      "mode": "hold",
+      "position": "seated",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "shoulders",
+        "glutes",
+        "core"
+      ],
+      "description": "Sit with the legs extended and the hands on the mat behind you. Lift the hips and chest so the body forms a straight line facing up, and let the head drop back.",
+      "cues": [
+        "Stretch out the front of the body"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 55,
+      "start_s": 1771,
+      "end_s": 1801,
+      "phase": "cooldown",
+      "name": "Seated Breathing",
+      "exercise_id": "seated-overhead-reach",
+      "kind": "breath",
+      "mode": "hold",
+      "position": "seated",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "spine"
+      ],
+      "description": "Reach the arms up, then sit cross-legged with the hands at the heart. Close the eyes and take a few deep breaths in through the nose and out through the mouth.",
+      "cues": [
+        "Optionally reach the arms overhead for one last stretch"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

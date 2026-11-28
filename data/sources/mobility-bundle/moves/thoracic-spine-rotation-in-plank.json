@@ -1,0 +1,38 @@
+{
+  "id": "thoracic-spine-rotation-in-plank",
+  "name": "Thoracic Spine Rotation in Plank",
+  "kind": "mobility",
+  "position": "plank",
+  "end_position": "plank",
+  "targets": [
+    "upper_back",
+    "spine",
+    "obliques",
+    "shoulders",
+    "core"
+  ],
+  "unilateral": false,
+  "description": "Hold a forearm plank with the feet a little apart. Turn the chest to one side, lifting that arm off the mat and reaching it to the ceiling while the other forearm holds you up. Turn back down into the plank and open to the other side.",
+  "cues": [
+    "Follow the top hand with your eyes.",
+    "Keep the hips lifted as you turn.",
+    "Move slowly and breathe out as you open."
+  ],
+  "mode": "reps",
+  "rep_s": 6.9,
+  "equipment": [],
+  "videos": [
+    "a9f5276004d44d4996e0e7c71202d352"
+  ],
+  "animation": {
+    "status": "approximate",
+    "motion": "own",
+    "limits": "The figure's chest turns as one block and the head stays facing forward; the coach twists through the upper back and looks up at the hand."
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "Filmed from the side, done for one minute. About 3.5 s per side, so 6.9 s for both. The coach's feet are a bit wider than hip width and roll onto their edges as he opens; the figure's feet stay put."
+}

@@ -1,0 +1,25 @@
+{
+ "exercise_id": "knee-backward",
+ "note": "Test fixture: the left knee is pushed 7 cm behind the hip-ankle line, so it bends backward (a fault).",
+ "sides": "none",
+ "loop": "pingpong",
+ "cycle_s": 2,
+ "camera": "side",
+ "keyframes": [
+  {
+   "t": 0,
+   "base": "standing"
+  },
+  {
+   "t": 1,
+   "base": "standing",
+   "joints": {
+    "knee_l": [
+     -0.063,
+     0.489,
+     -0.095
+    ]
+   }
+  }
+ ]
+}

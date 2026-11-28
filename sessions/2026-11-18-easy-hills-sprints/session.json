@@ -1,0 +1,1680 @@
+{
+ "title": "Easy hills and sprints ride, 45 minutes",
+ "note": "Made by scripts/plan_to_workout.py from the session plan plan.json. The checker's estimate of the session is 44:50; the times of steps that wait for 'done' and of clock blocks are estimates.",
+ "request": null,
+ "pacing": "self_paced",
+ "total_s": 2690,
+ "steps": [
+  {
+   "n": 1,
+   "start_s": 10,
+   "end_s": 190,
+   "phase": "warmup",
+   "exercise_id": "bike-erg",
+   "name": "Warm up spin",
+   "kind": "cardio",
+   "mode": "work_time",
+   "side": "both",
+   "reps": null,
+   "position": "on_machine",
+   "end_position": "on_machine",
+   "targets": [
+    "quads",
+    "glutes",
+    "hamstrings",
+    "calves"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "start",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Spin easy with light resistance. Let the legs and the breathing warm up.",
+   "pace": "timed",
+   "amount": "3:00",
+   "section": "Ride: easy hills and sprints, two waves",
+   "cues": [
+    "Easy legs. Let the breathing settle."
+   ],
+   "load": "Seated · 85–95 rpm · resistance 20–28 · easy",
+   "ride": {
+    "type": "warm_up",
+    "position": "seated",
+    "cadence_rpm": [
+     85,
+     95
+    ],
+    "resistance": [
+     20,
+     28
+    ],
+    "effort": "easy"
+   }
+  },
+  {
+   "n": 2,
+   "start_s": 190,
+   "end_s": 210,
+   "phase": "warmup",
+   "exercise_id": "bike-erg",
+   "name": "Spin-up",
+   "kind": "cardio",
+   "mode": "work_time",
+   "side": "both",
+   "reps": null,
+   "position": "on_machine",
+   "end_position": "on_machine",
+   "targets": [
+    "quads",
+    "glutes",
+    "hamstrings",
+    "calves"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Spin easy with light resistance. Let the legs and the breathing warm up.",
+   "pace": "timed",
+   "amount": "0:20",
+   "section": "Ride: easy hills and sprints, two waves",
+   "cues": [
+    "Quick light legs for 20 seconds. Stay relaxed."
+   ],
+   "load": "Seated · 95–105 rpm · resistance 22–28 · easy",
+   "round": 1,
+   "ride": {
+    "type": "warm_up",
+    "position": "seated",
+    "cadence_rpm": [
+     95,
+     105
+    ],
+    "resistance": [
+     22,
+     28
+    ],
+    "effort": "easy"
+   }
+  },
+  {
+   "n": 3,
+   "start_s": 210,
+   "end_s": 250,
+   "phase": "warmup",
+   "exercise_id": "bike-erg",
+   "name": "Warm up spin",
+   "kind": "cardio",
+   "mode": "work_time",
+   "side": "both",
+   "reps": null,
+   "position": "on_machine",
+   "end_position": "on_machine",
+   "targets": [
+    "quads",
+    "glutes",
+    "hamstrings",
+    "calves"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Spin easy with light resistance. Let the legs and the breathing warm up.",
+   "pace": "timed",
+   "amount": "0:40",
+   "section": "Ride: easy hills and sprints, two waves",
+   "cues": [
+    "Back to an easy spin."
+   ],
+   "load": "Seated · 85–95 rpm · resistance 20–28 · easy",
+   "round": 1,
+   "ride": {
+    "type": "warm_up",
+    "position": "seated",
+    "cadence_rpm": [
+     85,
+     95
+    ],
+    "resistance": [
+     20,
+     28
+    ],
+    "effort": "easy"
+   }
+  },
+  {
+   "n": 4,
+   "start_s": 250,
+   "end_s": 270,
+   "phase": "warmup",
+   "exercise_id": "bike-erg",
+   "name": "Spin-up",
+   "kind": "cardio",
+   "mode": "work_time",
+   "side": "both",
+   "reps": null,
+   "position": "on_machine",
+   "end_position": "on_machine",
+   "targets": [
+    "quads",
+    "glutes",
+    "hamstrings",
+    "calves"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Spin easy with light resistance. Let the legs and the breathing warm up.",
+   "pace": "timed",
+   "amount": "0:20",
+   "section": "Ride: easy hills and sprints, two waves",
+   "cues": [
+    "Quick light legs for 20 seconds. Stay relaxed."
+   ],
+   "load": "Seated · 95–105 rpm · resistance 22–28 · easy",
+   "round": 2,
+   "ride": {
+    "type": "warm_up",
+    "position": "seated",
+    "cadence_rpm": [
+     95,
+     105
+    ],
+    "resistance": [
+     22,
+     28
+    ],
+    "effort": "easy"
+   }
+  },
+  {
+   "n": 5,
+   "start_s": 270,
+   "end_s": 310,
+   "phase": "warmup",
+   "exercise_id": "bike-erg",
+   "name": "Warm up spin",
+   "kind": "cardio",
+   "mode": "work_time",
+   "side": "both",
+   "reps": null,
+   "position": "on_machine",
+   "end_position": "on_machine",
+   "targets": [
+    "quads",
+    "glutes",
+    "hamstrings",
+    "calves"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Spin easy with light resistance. Let the legs and the breathing warm up.",
+   "pace": "timed",
+   "amount": "0:40",
+   "section": "Ride: easy hills and sprints, two waves",
+   "cues": [
+    "Back to an easy spin."
+   ],
+   "load": "Seated · 85–95 rpm · resistance 20–28 · easy",
+   "round": 2,
+   "ride": {
+    "type": "warm_up",
+    "position": "seated",
+    "cadence_rpm": [
+     85,
+     95
+    ],
+    "resistance": [
+     20,
+     28
+    ],
+    "effort": "easy"
+   }
+  },
+  {
+   "n": 6,
+   "start_s": 310,
+   "end_s": 460,
+   "phase": "main",
+   "exercise_id": "bike-erg",
+   "name": "Flat road",
+   "kind": "cardio",
+   "mode": "work_time",
+   "side": "both",
+   "reps": null,
+   "position": "on_machine",
+   "end_position": "on_machine",
+   "targets": [
+    "quads",
+    "glutes",
+    "hamstrings",
+    "calves"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "A flat road: a steady cadence against moderate resistance.",
+   "pace": "timed",
+   "amount": "2:30",
+   "section": "Ride: easy hills and sprints, two waves",
+   "cues": [
+    "Add a little resistance until the road feels real. You can still talk in full sentences."
+   ],
+   "load": "Seated · 85–95 rpm · resistance 28–34 · easy",
+   "ride": {
+    "type": "flat",
+    "position": "seated",
+    "cadence_rpm": [
+     85,
+     95
+    ],
+    "resistance": [
+     28,
+     34
+    ],
+    "effort": "easy"
+   }
+  },
+  {
+   "n": 7,
+   "start_s": 460,
+   "end_s": 580,
+   "phase": "main",
+   "exercise_id": "bike-erg",
+   "name": "First hill: the foot",
+   "kind": "cardio",
+   "mode": "work_time",
+   "side": "both",
+   "reps": null,
+   "position": "on_machine",
+   "end_position": "on_machine",
+   "targets": [
+    "quads",
+    "glutes",
+    "hamstrings",
+    "calves"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "A climb: heavy resistance and a slower, strong cadence.",
+   "pace": "timed",
+   "amount": "2:00",
+   "section": "Ride: easy hills and sprints, two waves",
+   "cues": [
+    "Turn the resistance up and slow the legs. Stay in the saddle."
+   ],
+   "load": "Seated · 70–80 rpm · resistance 40–45 · moderate",
+   "ride": {
+    "type": "climb",
+    "position": "seated",
+    "cadence_rpm": [
+     70,
+     80
+    ],
+    "resistance": [
+     40,
+     45
+    ],
+    "effort": "moderate"
+   }
+  },
+  {
+   "n": 8,
+   "start_s": 580,
+   "end_s": 700,
+   "phase": "main",
+   "exercise_id": "bike-erg",
+   "name": "First hill: the middle",
+   "kind": "cardio",
+   "mode": "work_time",
+   "side": "both",
+   "reps": null,
+   "position": "on_machine",
+   "end_position": "on_machine",
+   "targets": [
+    "quads",
+    "glutes",
+    "hamstrings",
+    "calves"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "A climb: heavy resistance and a slower, strong cadence.",
+   "pace": "timed",
+   "amount": "2:00",
+   "section": "Ride: easy hills and sprints, two waves",
+   "cues": [
+    "A little heavier. Push down through the whole stroke and keep the shoulders loose."
+   ],
+   "load": "Seated · 65–75 rpm · resistance 42–48 · moderate",
+   "ride": {
+    "type": "climb",
+    "position": "seated",
+    "cadence_rpm": [
+     65,
+     75
+    ],
+    "resistance": [
+     42,
+     48
+    ],
+    "effort": "moderate"
+   }
+  },
+  {
+   "n": 9,
+   "start_s": 700,
+   "end_s": 760,
+   "phase": "main",
+   "exercise_id": "bike-erg",
+   "name": "First hill: the crest",
+   "kind": "cardio",
+   "mode": "work_time",
+   "side": "both",
+   "reps": null,
+   "position": "on_machine",
+   "end_position": "on_machine",
+   "targets": [
+    "quads",
+    "glutes",
+    "hamstrings",
+    "calves"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "A climb: heavy resistance and a slower, strong cadence.",
+   "pace": "timed",
+   "amount": "1:00",
+   "section": "Ride: easy hills and sprints, two waves",
+   "cues": [
+    "Ease the resistance a touch and lift the cadence over the top."
+   ],
+   "load": "Seated · 75–85 rpm · resistance 40–44 · moderate",
+   "ride": {
+    "type": "climb",
+    "position": "seated",
+    "cadence_rpm": [
+     75,
+     85
+    ],
+    "resistance": [
+     40,
+     44
+    ],
+    "effort": "moderate"
+   }
+  },
+  {
+   "n": 10,
+   "start_s": 760,
+   "end_s": 880,
+   "phase": "main",
+   "exercise_id": "bike-erg",
+   "name": "Recovery",
+   "kind": "cardio",
+   "mode": "work_time",
+   "side": "both",
+   "reps": null,
+   "position": "on_machine",
+   "end_position": "on_machine",
+   "targets": [
+    "quads",
+    "glutes",
+    "hamstrings",
+    "calves"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Recover: light resistance and an easy cadence. Keep the legs turning.",
+   "pace": "timed",
+   "amount": "2:00",
+   "section": "Ride: easy hills and sprints, two waves",
+   "cues": [
+    "Drop the resistance and breathe. Let the legs spin."
+   ],
+   "load": "Seated · 80–90 rpm · resistance 20–26 · easy",
+   "ride": {
+    "type": "recovery",
+    "position": "seated",
+    "cadence_rpm": [
+     80,
+     90
+    ],
+    "resistance": [
+     20,
+     26
+    ],
+    "effort": "easy"
+   }
+  },
+  {
+   "n": 11,
+   "start_s": 880,
+   "end_s": 900,
+   "phase": "main",
+   "exercise_id": "bike-erg",
+   "name": "Quick legs",
+   "kind": "cardio",
+   "mode": "work_time",
+   "side": "both",
+   "reps": null,
+   "position": "on_machine",
+   "end_position": "on_machine",
+   "targets": [
+    "quads",
+    "glutes",
+    "hamstrings",
+    "calves"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "A sprint: fast legs against moderate resistance, as hard as the effort asks.",
+   "pace": "timed",
+   "amount": "0:20",
+   "section": "Ride: easy hills and sprints, two waves",
+   "cues": [
+    "Fast, smooth legs for 20 seconds. Quick, not all out. Do not bounce in the saddle."
+   ],
+   "load": "Seated · 100–110 rpm · resistance 30–36 · moderate",
+   "round": 1,
+   "ride": {
+    "type": "sprint",
+    "position": "seated",
+    "cadence_rpm": [
+     100,
+     110
+    ],
+    "resistance": [
+     30,
+     36
+    ],
+    "effort": "moderate"
+   }
+  },
+  {
+   "n": 12,
+   "start_s": 900,
+   "end_s": 970,
+   "phase": "main",
+   "exercise_id": "bike-erg",
+   "name": "Recovery",
+   "kind": "cardio",
+   "mode": "work_time",
+   "side": "both",
+   "reps": null,
+   "position": "on_machine",
+   "end_position": "on_machine",
+   "targets": [
+    "quads",
+    "glutes",
+    "hamstrings",
+    "calves"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Recover: light resistance and an easy cadence. Keep the legs turning.",
+   "pace": "timed",
+   "amount": "1:10",
+   "section": "Ride: easy hills and sprints, two waves",
+   "cues": [
+    "Drop the resistance and slow down. Breathe out long."
+   ],
+   "load": "Seated · 75–85 rpm · resistance 20–26 · easy",
+   "round": 1,
+   "ride": {
+    "type": "recovery",
+    "position": "seated",
+    "cadence_rpm": [
+     75,
+     85
+    ],
+    "resistance": [
+     20,
+     26
+    ],
+    "effort": "easy"
+   }
+  },
+  {
+   "n": 13,
+   "start_s": 970,
+   "end_s": 990,
+   "phase": "main",
+   "exercise_id": "bike-erg",
+   "name": "Quick legs",
+   "kind": "cardio",
+   "mode": "work_time",
+   "side": "both",
+   "reps": null,
+   "position": "on_machine",
+   "end_position": "on_machine",
+   "targets": [
+    "quads",
+    "glutes",
+    "hamstrings",
+    "calves"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "A sprint: fast legs against moderate resistance, as hard as the effort asks.",
+   "pace": "timed",
+   "amount": "0:20",
+   "section": "Ride: easy hills and sprints, two waves",
+   "cues": [
+    "Fast, smooth legs for 20 seconds. Quick, not all out. Do not bounce in the saddle."
+   ],
+   "load": "Seated · 100–110 rpm · resistance 30–36 · moderate",
+   "round": 2,
+   "ride": {
+    "type": "sprint",
+    "position": "seated",
+    "cadence_rpm": [
+     100,
+     110
+    ],
+    "resistance": [
+     30,
+     36
+    ],
+    "effort": "moderate"
+   }
+  },
+  {
+   "n": 14,
+   "start_s": 990,
+   "end_s": 1060,
+   "phase": "main",
+   "exercise_id": "bike-erg",
+   "name": "Recovery",
+   "kind": "cardio",
+   "mode": "work_time",
+   "side": "both",
+   "reps": null,
+   "position": "on_machine",
+   "end_position": "on_machine",
+   "targets": [
+    "quads",
+    "glutes",
+    "hamstrings",
+    "calves"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Recover: light resistance and an easy cadence. Keep the legs turning.",
+   "pace": "timed",
+   "amount": "1:10",
+   "section": "Ride: easy hills and sprints, two waves",
+   "cues": [
+    "Drop the resistance and slow down. Breathe out long."
+   ],
+   "load": "Seated · 75–85 rpm · resistance 20–26 · easy",
+   "round": 2,
+   "ride": {
+    "type": "recovery",
+    "position": "seated",
+    "cadence_rpm": [
+     75,
+     85
+    ],
+    "resistance": [
+     20,
+     26
+    ],
+    "effort": "easy"
+   }
+  },
+  {
+   "n": 15,
+   "start_s": 1060,
+   "end_s": 1080,
+   "phase": "main",
+   "exercise_id": "bike-erg",
+   "name": "Quick legs",
+   "kind": "cardio",
+   "mode": "work_time",
+   "side": "both",
+   "reps": null,
+   "position": "on_machine",
+   "end_position": "on_machine",
+   "targets": [
+    "quads",
+    "glutes",
+    "hamstrings",
+    "calves"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "A sprint: fast legs against moderate resistance, as hard as the effort asks.",
+   "pace": "timed",
+   "amount": "0:20",
+   "section": "Ride: easy hills and sprints, two waves",
+   "cues": [
+    "Fast, smooth legs for 20 seconds. Quick, not all out. Do not bounce in the saddle."
+   ],
+   "load": "Seated · 100–110 rpm · resistance 30–36 · moderate",
+   "round": 3,
+   "ride": {
+    "type": "sprint",
+    "position": "seated",
+    "cadence_rpm": [
+     100,
+     110
+    ],
+    "resistance": [
+     30,
+     36
+    ],
+    "effort": "moderate"
+   }
+  },
+  {
+   "n": 16,
+   "start_s": 1080,
+   "end_s": 1150,
+   "phase": "main",
+   "exercise_id": "bike-erg",
+   "name": "Recovery",
+   "kind": "cardio",
+   "mode": "work_time",
+   "side": "both",
+   "reps": null,
+   "position": "on_machine",
+   "end_position": "on_machine",
+   "targets": [
+    "quads",
+    "glutes",
+    "hamstrings",
+    "calves"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Recover: light resistance and an easy cadence. Keep the legs turning.",
+   "pace": "timed",
+   "amount": "1:10",
+   "section": "Ride: easy hills and sprints, two waves",
+   "cues": [
+    "Drop the resistance and slow down. Breathe out long."
+   ],
+   "load": "Seated · 75–85 rpm · resistance 20–26 · easy",
+   "round": 3,
+   "ride": {
+    "type": "recovery",
+    "position": "seated",
+    "cadence_rpm": [
+     75,
+     85
+    ],
+    "resistance": [
+     20,
+     26
+    ],
+    "effort": "easy"
+   }
+  },
+  {
+   "n": 17,
+   "start_s": 1150,
+   "end_s": 1270,
+   "phase": "main",
+   "exercise_id": "bike-erg",
+   "name": "Flat road",
+   "kind": "cardio",
+   "mode": "work_time",
+   "side": "both",
+   "reps": null,
+   "position": "on_machine",
+   "end_position": "on_machine",
+   "targets": [
+    "quads",
+    "glutes",
+    "hamstrings",
+    "calves"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "A flat road: a steady cadence against moderate resistance.",
+   "pace": "timed",
+   "amount": "2:00",
+   "section": "Ride: easy hills and sprints, two waves",
+   "cues": [
+    "Steady road between the waves. Hold a smooth, even cadence."
+   ],
+   "load": "Seated · 90–100 rpm · resistance 28–34 · moderate",
+   "ride": {
+    "type": "flat",
+    "position": "seated",
+    "cadence_rpm": [
+     90,
+     100
+    ],
+    "resistance": [
+     28,
+     34
+    ],
+    "effort": "moderate"
+   }
+  },
+  {
+   "n": 18,
+   "start_s": 1270,
+   "end_s": 1390,
+   "phase": "main",
+   "exercise_id": "bike-erg",
+   "name": "Second hill: the foot",
+   "kind": "cardio",
+   "mode": "work_time",
+   "side": "both",
+   "reps": null,
+   "position": "on_machine",
+   "end_position": "on_machine",
+   "targets": [
+    "quads",
+    "glutes",
+    "hamstrings",
+    "calves"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "A climb: heavy resistance and a slower, strong cadence.",
+   "pace": "timed",
+   "amount": "2:00",
+   "section": "Ride: easy hills and sprints, two waves",
+   "cues": [
+    "The same hill, a little heavier. Settle into a slow, strong rhythm."
+   ],
+   "load": "Seated · 70–80 rpm · resistance 42–47 · moderate",
+   "ride": {
+    "type": "climb",
+    "position": "seated",
+    "cadence_rpm": [
+     70,
+     80
+    ],
+    "resistance": [
+     42,
+     47
+    ],
+    "effort": "moderate"
+   }
+  },
+  {
+   "n": 19,
+   "start_s": 1390,
+   "end_s": 1540,
+   "phase": "main",
+   "exercise_id": "bike-erg",
+   "name": "Second hill: the middle",
+   "kind": "cardio",
+   "mode": "work_time",
+   "side": "both",
+   "reps": null,
+   "position": "on_machine",
+   "end_position": "on_machine",
+   "targets": [
+    "quads",
+    "glutes",
+    "hamstrings",
+    "calves"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "A climb: heavy resistance and a slower, strong cadence.",
+   "pace": "timed",
+   "amount": "2:30",
+   "section": "Ride: easy hills and sprints, two waves",
+   "cues": [
+    "The heaviest part of the ride. You can still talk in short sentences. If not, turn it down."
+   ],
+   "load": "Seated · 65–75 rpm · resistance 44–50 · moderate",
+   "ride": {
+    "type": "climb",
+    "position": "seated",
+    "cadence_rpm": [
+     65,
+     75
+    ],
+    "resistance": [
+     44,
+     50
+    ],
+    "effort": "moderate"
+   }
+  },
+  {
+   "n": 20,
+   "start_s": 1540,
+   "end_s": 1600,
+   "phase": "main",
+   "exercise_id": "bike-erg",
+   "name": "Second hill: the crest",
+   "kind": "cardio",
+   "mode": "work_time",
+   "side": "both",
+   "reps": null,
+   "position": "on_machine",
+   "end_position": "on_machine",
+   "targets": [
+    "quads",
+    "glutes",
+    "hamstrings",
+    "calves"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "A climb: heavy resistance and a slower, strong cadence.",
+   "pace": "timed",
+   "amount": "1:00",
+   "section": "Ride: easy hills and sprints, two waves",
+   "cues": [
+    "Ease the resistance a touch and spin over the top."
+   ],
+   "load": "Seated · 75–85 rpm · resistance 40–45 · moderate",
+   "ride": {
+    "type": "climb",
+    "position": "seated",
+    "cadence_rpm": [
+     75,
+     85
+    ],
+    "resistance": [
+     40,
+     45
+    ],
+    "effort": "moderate"
+   }
+  },
+  {
+   "n": 21,
+   "start_s": 1600,
+   "end_s": 1720,
+   "phase": "main",
+   "exercise_id": "bike-erg",
+   "name": "Recovery",
+   "kind": "cardio",
+   "mode": "work_time",
+   "side": "both",
+   "reps": null,
+   "position": "on_machine",
+   "end_position": "on_machine",
+   "targets": [
+    "quads",
+    "glutes",
+    "hamstrings",
+    "calves"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Recover: light resistance and an easy cadence. Keep the legs turning.",
+   "pace": "timed",
+   "amount": "2:00",
+   "section": "Ride: easy hills and sprints, two waves",
+   "cues": [
+    "Sit tall, drop the resistance and breathe."
+   ],
+   "load": "Seated · 80–90 rpm · resistance 20–26 · easy",
+   "ride": {
+    "type": "recovery",
+    "position": "seated",
+    "cadence_rpm": [
+     80,
+     90
+    ],
+    "resistance": [
+     20,
+     26
+    ],
+    "effort": "easy"
+   }
+  },
+  {
+   "n": 22,
+   "start_s": 1720,
+   "end_s": 1740,
+   "phase": "main",
+   "exercise_id": "bike-erg",
+   "name": "Quick legs",
+   "kind": "cardio",
+   "mode": "work_time",
+   "side": "both",
+   "reps": null,
+   "position": "on_machine",
+   "end_position": "on_machine",
+   "targets": [
+    "quads",
+    "glutes",
+    "hamstrings",
+    "calves"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "A sprint: fast legs against moderate resistance, as hard as the effort asks.",
+   "pace": "timed",
+   "amount": "0:20",
+   "section": "Ride: easy hills and sprints, two waves",
+   "cues": [
+    "Fast, smooth legs again, with a little more resistance under you."
+   ],
+   "load": "Seated · 100–110 rpm · resistance 32–38 · moderate",
+   "round": 1,
+   "ride": {
+    "type": "sprint",
+    "position": "seated",
+    "cadence_rpm": [
+     100,
+     110
+    ],
+    "resistance": [
+     32,
+     38
+    ],
+    "effort": "moderate"
+   }
+  },
+  {
+   "n": 23,
+   "start_s": 1740,
+   "end_s": 1810,
+   "phase": "main",
+   "exercise_id": "bike-erg",
+   "name": "Recovery",
+   "kind": "cardio",
+   "mode": "work_time",
+   "side": "both",
+   "reps": null,
+   "position": "on_machine",
+   "end_position": "on_machine",
+   "targets": [
+    "quads",
+    "glutes",
+    "hamstrings",
+    "calves"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Recover: light resistance and an easy cadence. Keep the legs turning.",
+   "pace": "timed",
+   "amount": "1:10",
+   "section": "Ride: easy hills and sprints, two waves",
+   "cues": [
+    "Drop the resistance and let the breathing come down."
+   ],
+   "load": "Seated · 75–85 rpm · resistance 20–26 · easy",
+   "round": 1,
+   "ride": {
+    "type": "recovery",
+    "position": "seated",
+    "cadence_rpm": [
+     75,
+     85
+    ],
+    "resistance": [
+     20,
+     26
+    ],
+    "effort": "easy"
+   }
+  },
+  {
+   "n": 24,
+   "start_s": 1810,
+   "end_s": 1830,
+   "phase": "main",
+   "exercise_id": "bike-erg",
+   "name": "Quick legs",
+   "kind": "cardio",
+   "mode": "work_time",
+   "side": "both",
+   "reps": null,
+   "position": "on_machine",
+   "end_position": "on_machine",
+   "targets": [
+    "quads",
+    "glutes",
+    "hamstrings",
+    "calves"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "A sprint: fast legs against moderate resistance, as hard as the effort asks.",
+   "pace": "timed",
+   "amount": "0:20",
+   "section": "Ride: easy hills and sprints, two waves",
+   "cues": [
+    "Fast, smooth legs again, with a little more resistance under you."
+   ],
+   "load": "Seated · 100–110 rpm · resistance 32–38 · moderate",
+   "round": 2,
+   "ride": {
+    "type": "sprint",
+    "position": "seated",
+    "cadence_rpm": [
+     100,
+     110
+    ],
+    "resistance": [
+     32,
+     38
+    ],
+    "effort": "moderate"
+   }
+  },
+  {
+   "n": 25,
+   "start_s": 1830,
+   "end_s": 1900,
+   "phase": "main",
+   "exercise_id": "bike-erg",
+   "name": "Recovery",
+   "kind": "cardio",
+   "mode": "work_time",
+   "side": "both",
+   "reps": null,
+   "position": "on_machine",
+   "end_position": "on_machine",
+   "targets": [
+    "quads",
+    "glutes",
+    "hamstrings",
+    "calves"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Recover: light resistance and an easy cadence. Keep the legs turning.",
+   "pace": "timed",
+   "amount": "1:10",
+   "section": "Ride: easy hills and sprints, two waves",
+   "cues": [
+    "Drop the resistance and let the breathing come down."
+   ],
+   "load": "Seated · 75–85 rpm · resistance 20–26 · easy",
+   "round": 2,
+   "ride": {
+    "type": "recovery",
+    "position": "seated",
+    "cadence_rpm": [
+     75,
+     85
+    ],
+    "resistance": [
+     20,
+     26
+    ],
+    "effort": "easy"
+   }
+  },
+  {
+   "n": 26,
+   "start_s": 1900,
+   "end_s": 1920,
+   "phase": "main",
+   "exercise_id": "bike-erg",
+   "name": "Quick legs",
+   "kind": "cardio",
+   "mode": "work_time",
+   "side": "both",
+   "reps": null,
+   "position": "on_machine",
+   "end_position": "on_machine",
+   "targets": [
+    "quads",
+    "glutes",
+    "hamstrings",
+    "calves"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "A sprint: fast legs against moderate resistance, as hard as the effort asks.",
+   "pace": "timed",
+   "amount": "0:20",
+   "section": "Ride: easy hills and sprints, two waves",
+   "cues": [
+    "Fast, smooth legs again, with a little more resistance under you."
+   ],
+   "load": "Seated · 100–110 rpm · resistance 32–38 · moderate",
+   "round": 3,
+   "ride": {
+    "type": "sprint",
+    "position": "seated",
+    "cadence_rpm": [
+     100,
+     110
+    ],
+    "resistance": [
+     32,
+     38
+    ],
+    "effort": "moderate"
+   }
+  },
+  {
+   "n": 27,
+   "start_s": 1920,
+   "end_s": 1990,
+   "phase": "main",
+   "exercise_id": "bike-erg",
+   "name": "Recovery",
+   "kind": "cardio",
+   "mode": "work_time",
+   "side": "both",
+   "reps": null,
+   "position": "on_machine",
+   "end_position": "on_machine",
+   "targets": [
+    "quads",
+    "glutes",
+    "hamstrings",
+    "calves"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Recover: light resistance and an easy cadence. Keep the legs turning.",
+   "pace": "timed",
+   "amount": "1:10",
+   "section": "Ride: easy hills and sprints, two waves",
+   "cues": [
+    "Drop the resistance and let the breathing come down."
+   ],
+   "load": "Seated · 75–85 rpm · resistance 20–26 · easy",
+   "round": 3,
+   "ride": {
+    "type": "recovery",
+    "position": "seated",
+    "cadence_rpm": [
+     75,
+     85
+    ],
+    "resistance": [
+     20,
+     26
+    ],
+    "effort": "easy"
+   }
+  },
+  {
+   "n": 28,
+   "start_s": 1990,
+   "end_s": 2140,
+   "phase": "main",
+   "exercise_id": "bike-erg",
+   "name": "Last hill",
+   "kind": "cardio",
+   "mode": "work_time",
+   "side": "both",
+   "reps": null,
+   "position": "on_machine",
+   "end_position": "on_machine",
+   "targets": [
+    "quads",
+    "glutes",
+    "hamstrings",
+    "calves"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "A climb: heavy resistance and a slower, strong cadence.",
+   "pace": "timed",
+   "amount": "2:30",
+   "section": "Ride: easy hills and sprints, two waves",
+   "cues": [
+    "One last steady climb. Keep it smooth all the way to the top."
+   ],
+   "load": "Seated · 65–75 rpm · resistance 44–50 · moderate",
+   "ride": {
+    "type": "climb",
+    "position": "seated",
+    "cadence_rpm": [
+     65,
+     75
+    ],
+    "resistance": [
+     44,
+     50
+    ],
+    "effort": "moderate"
+   }
+  },
+  {
+   "n": 29,
+   "start_s": 2140,
+   "end_s": 2230,
+   "phase": "main",
+   "exercise_id": "bike-erg",
+   "name": "Recovery",
+   "kind": "cardio",
+   "mode": "work_time",
+   "side": "both",
+   "reps": null,
+   "position": "on_machine",
+   "end_position": "on_machine",
+   "targets": [
+    "quads",
+    "glutes",
+    "hamstrings",
+    "calves"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Recover: light resistance and an easy cadence. Keep the legs turning.",
+   "pace": "timed",
+   "amount": "1:30",
+   "section": "Ride: easy hills and sprints, two waves",
+   "cues": [
+    "The work is done. Drop the resistance and spin."
+   ],
+   "load": "Seated · 80–90 rpm · resistance 20–26 · easy",
+   "ride": {
+    "type": "recovery",
+    "position": "seated",
+    "cadence_rpm": [
+     80,
+     90
+    ],
+    "resistance": [
+     20,
+     26
+    ],
+    "effort": "easy"
+   }
+  },
+  {
+   "n": 30,
+   "start_s": 2230,
+   "end_s": 2410,
+   "phase": "cooldown",
+   "exercise_id": "bike-erg",
+   "name": "Cool down spin",
+   "kind": "cardio",
+   "mode": "work_time",
+   "side": "both",
+   "reps": null,
+   "position": "on_machine",
+   "end_position": "on_machine",
+   "targets": [
+    "quads",
+    "glutes",
+    "hamstrings",
+    "calves"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Cool down: spin easy with light resistance and let the breathing settle.",
+   "pace": "timed",
+   "amount": "3:00",
+   "section": "Ride: easy hills and sprints, two waves",
+   "cues": [
+    "Slow the legs a little at a time. Breathe in through the nose."
+   ],
+   "load": "Seated · 75–90 rpm · resistance 18–25 · easy",
+   "ride": {
+    "type": "cool_down",
+    "position": "seated",
+    "cadence_rpm": [
+     75,
+     90
+    ],
+    "resistance": [
+     18,
+     25
+    ],
+    "effort": "easy"
+   }
+  },
+  {
+   "n": 31,
+   "start_s": 2410,
+   "end_s": 2450,
+   "phase": "cooldown",
+   "exercise_id": "standing-forward-fold",
+   "name": "Standing Forward Fold",
+   "kind": "stretch",
+   "mode": "hold",
+   "side": "both",
+   "reps": null,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [
+    "hamstrings",
+    "lower_back",
+    "calves",
+    "spine"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "position_change",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Stand with the feet together or hip-width apart. Bend forward from the hips and let the upper body hang toward the floor, with the knees soft if the hamstrings are tight. Hold, or slide the hands down and up the legs in slow reps, then roll up to stand.",
+   "pace": "timed",
+   "amount": "0:40",
+   "section": "Cool down: stretches off the bike",
+   "cues": [
+    "Fold from the hips, not from the lower back.",
+    "Let the head and neck hang loose.",
+    "Bend the knees as much as you need."
+   ]
+  },
+  {
+   "n": 32,
+   "start_s": 2455,
+   "end_s": 2495,
+   "phase": "cooldown",
+   "exercise_id": "downward-facing-dog",
+   "name": "Downward-Facing Dog",
+   "kind": "yoga_pose",
+   "mode": "hold",
+   "side": "both",
+   "reps": null,
+   "position": "downward_dog",
+   "end_position": "downward_dog",
+   "targets": [
+    "hamstrings",
+    "calves",
+    "shoulders",
+    "spine",
+    "upper_back",
+    "wrists"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "position_change",
+    "evidence": 10,
+    "videos": 8
+   },
+   "description": "Start on hands and knees, tuck the toes and lift the hips up and back so the body makes an upside-down V. Press the chest toward the thighs and the heels toward the mat. Hold, or pedal the feet or lift the heels in small reps.",
+   "pace": "timed",
+   "amount": "0:40",
+   "section": "Cool down: stretches off the bike",
+   "cues": [
+    "Spread the fingers and push the floor away.",
+    "Draw the shoulders away from the ears.",
+    "Bend the knees to keep the back long."
+   ]
+  },
+  {
+   "n": 33,
+   "start_s": 2500,
+   "end_s": 2530,
+   "phase": "cooldown",
+   "exercise_id": "low-lunge",
+   "name": "Low Lunge",
+   "kind": "yoga_pose",
+   "mode": "hold",
+   "side": "side_a",
+   "reps": null,
+   "position": "kneeling",
+   "end_position": "kneeling",
+   "targets": [
+    "hip_flexors",
+    "quads",
+    "hips",
+    "glutes"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "position_change",
+    "evidence": 29,
+    "videos": 23
+   },
+   "description": "Step one foot forward between the hands and lower the back knee to the mat. Lift the chest, reach the arms up if you are steady, and let the hips move forward. Hold, then change sides.",
+   "pace": "timed",
+   "amount": "0:30",
+   "section": "Cool down: stretches off the bike",
+   "cues": [
+    "Find your balance before you lift the arms.",
+    "Let the hips sink forward to stretch the front of the back hip.",
+    "Keep the front knee over the ankle."
+   ]
+  },
+  {
+   "n": 34,
+   "start_s": 2530,
+   "end_s": 2560,
+   "phase": "cooldown",
+   "exercise_id": "low-lunge",
+   "name": "Low Lunge",
+   "kind": "yoga_pose",
+   "mode": "hold",
+   "side": "side_b",
+   "reps": null,
+   "position": "kneeling",
+   "end_position": "kneeling",
+   "targets": [
+    "hip_flexors",
+    "quads",
+    "hips",
+    "glutes"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Step one foot forward between the hands and lower the back knee to the mat. Lift the chest, reach the arms up if you are steady, and let the hips move forward. Hold, then change sides.",
+   "pace": "timed",
+   "amount": "0:30",
+   "section": "Cool down: stretches off the bike",
+   "cues": [
+    "Find your balance before you lift the arms.",
+    "Let the hips sink forward to stretch the front of the back hip.",
+    "Keep the front knee over the ankle."
+   ]
+  },
+  {
+   "n": 35,
+   "start_s": 2565,
+   "end_s": 2595,
+   "phase": "cooldown",
+   "exercise_id": "half-split",
+   "name": "Half Split",
+   "kind": "stretch",
+   "mode": "hold",
+   "side": "side_a",
+   "reps": null,
+   "position": "kneeling",
+   "end_position": "kneeling",
+   "targets": [
+    "hamstrings",
+    "calves",
+    "hips"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Start in a low lunge with the back knee on the mat. Shift the hips back over the back knee, straighten the front leg and flex the front foot. Put the hands beside the front leg and fold the chest over it, then hold or flow back to the lunge with the breath.",
+   "pace": "timed",
+   "amount": "0:30",
+   "section": "Cool down: stretches off the bike",
+   "cues": [
+    "Keep the hips square to the front.",
+    "Fold from the hips with a long back.",
+    "Bend the front knee slightly if the stretch is too strong."
+   ]
+  },
+  {
+   "n": 36,
+   "start_s": 2595,
+   "end_s": 2625,
+   "phase": "cooldown",
+   "exercise_id": "half-split",
+   "name": "Half Split",
+   "kind": "stretch",
+   "mode": "hold",
+   "side": "side_b",
+   "reps": null,
+   "position": "kneeling",
+   "end_position": "kneeling",
+   "targets": [
+    "hamstrings",
+    "calves",
+    "hips"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Start in a low lunge with the back knee on the mat. Shift the hips back over the back knee, straighten the front leg and flex the front foot. Put the hands beside the front leg and fold the chest over it, then hold or flow back to the lunge with the breath.",
+   "pace": "timed",
+   "amount": "0:30",
+   "section": "Cool down: stretches off the bike",
+   "cues": [
+    "Keep the hips square to the front.",
+    "Fold from the hips with a long back.",
+    "Bend the front knee slightly if the stretch is too strong."
+   ]
+  },
+  {
+   "n": 37,
+   "start_s": 2630,
+   "end_s": 2690,
+   "phase": "cooldown",
+   "exercise_id": "childs-pose",
+   "name": "Child's Pose",
+   "kind": "rest",
+   "mode": "hold",
+   "side": "both",
+   "reps": null,
+   "position": "kneeling",
+   "end_position": "kneeling",
+   "targets": [
+    "lower_back",
+    "hips",
+    "shoulders",
+    "lats"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Kneel and sit the hips back toward the heels. Rest the chest on the thighs and the forehead on the floor. Reach the arms forward or rest them by the sides, and breathe slowly.",
+   "pace": "timed",
+   "amount": "1:00",
+   "section": "Cool down: stretches off the bike",
+   "cues": [
+    "Let the hips sink toward the heels.",
+    "Let the lower back relax with each breath out.",
+    "Widen the knees if the belly feels squashed."
+   ]
+  }
+ ]
+}

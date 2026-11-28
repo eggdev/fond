@@ -1,0 +1,38 @@
+{
+  "id": "side-lying-hip-flexor-cable-knee-drives",
+  "name": "Side Lying Cable Knee Drive",
+  "kind": "strength",
+  "position": "side_lying",
+  "end_position": "side_lying",
+  "targets": [
+    "hip_flexors",
+    "core",
+    "hips"
+  ],
+  "unilateral": true,
+  "description": "Lie on your side with the head resting on the bottom arm and a cable strap around the top ankle. Pull the top knee forward toward the chest, bending it as it comes in, then slowly push the leg back out long against the cable.",
+  "cues": [
+    "Keep the hips stacked and the trunk still.",
+    "Return slowly so the cable never goes slack.",
+    "Avoid rocking the upper body."
+  ],
+  "mode": "reps",
+  "rep_s": 2.0,
+  "equipment": [
+    "cable"
+  ],
+  "videos": [
+    "c0aa298d2ba047d3b587ba0cc2ad4203"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "own",
+    "limits": ""
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "Gym clip with captions, a narrator inset and cuts between a side view and a view from above. About 2 s per rep. The cable is not drawn. The coach's bottom leg is slightly bent; the figure keeps it long."
+}

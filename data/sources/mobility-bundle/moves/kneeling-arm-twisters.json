@@ -1,0 +1,23 @@
+{
+  "id": "kneeling-arm-twisters",
+  "name": "Kneeling Arm Twisters",
+  "kind": "mobility",
+  "position": "kneeling",
+  "end_position": "kneeling",
+  "targets": ["shoulders", "arms", "upper_back", "neck"],
+  "unilateral": false,
+  "description": "Sit back on the heels and hold both arms straight out to the sides at shoulder height. Turn one arm so the palm faces up while the other turns palm down, letting the shoulders tip and the head tilt toward the lower hand. Then twist both arms the other way and repeat side to side.",
+  "cues": ["Keep the arms long and level with the shoulders.", "Turn the whole arm from the shoulder, not just the wrist.", "Sit tall on the heels."],
+  "mode": "flow",
+  "rep_s": 4.4,
+  "equipment": [],
+  "videos": ["810fa0add89a44209d28b26332892f8e"],
+  "animation": {
+    "status": "approximate",
+    "motion": "own",
+    "limits": "The figure has no hands or palms, so the twist of each arm about its length cannot be shown; it shows only the tipping of the shoulder line and the head tilt that go with it."
+  },
+  "same_as": {"library_id": null, "mobility_id": null},
+  "confidence": "low",
+  "notes": "Filmed from the front. The coach twists the arms in opposite directions and back without pausing, about 4 to 5 s for both directions; the exact rhythm is hard to read from the frames."
+}

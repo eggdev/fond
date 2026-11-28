@@ -1,0 +1,37 @@
+{
+  "id": "spinal-flexion-rollups",
+  "name": "Spinal Flexion Roll-Ups",
+  "kind": "mobility",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+    "spine",
+    "upper_back",
+    "lower_back",
+    "hamstrings"
+  ],
+  "unilateral": false,
+  "description": "Stand with the hands resting on the back of the head. Tuck the chin and roll the spine down from the top, rounding as much as possible until the head is low by the knees. Roll back up the same way until standing tall again.",
+  "cues": [
+    "Keep the chin tucked all the way down and up.",
+    "Round the back as far as it will go.",
+    "Move slowly, one part of the spine at a time."
+  ],
+  "mode": "reps",
+  "rep_s": 12.7,
+  "equipment": [],
+  "videos": [
+    "6913389ff1314d99bb7c49fd79bb607b"
+  ],
+  "animation": {
+    "status": "approximate",
+    "motion": "mobility",
+    "limits": "The spine is one straight segment, so the rounding down and up is drawn as a hinge at the hips with the head dropping first; the elbows point more forward in the clip."
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": "jefferson-curl-bodyweight"
+  },
+  "confidence": "medium",
+  "notes": "Filmed from the front at an angle, about 12 to 13 s per roll down and up. The jefferson-curl-bodyweight motion matches the start, the depth and the path, with the hands behind the head; it is a little faster (11 s)."
+}

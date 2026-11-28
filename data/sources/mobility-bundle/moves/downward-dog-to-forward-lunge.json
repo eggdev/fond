@@ -1,0 +1,38 @@
+{
+  "id": "downward-dog-to-forward-lunge",
+  "name": "Downward Dog to Forward Lunge",
+  "kind": "mobility",
+  "position": "downward_dog",
+  "end_position": "downward_dog",
+  "targets": [
+    "hamstrings",
+    "hip_flexors",
+    "hips",
+    "calves",
+    "shoulders"
+  ],
+  "unilateral": false,
+  "description": "Start in downward dog. Step one foot forward next to the hands into a low lunge with the back leg straight, pause briefly, then step back to downward dog and repeat with the other foot.",
+  "cues": [
+    "Lift the hips high in downward dog.",
+    "Place the foot right beside the hands.",
+    "Move with control."
+  ],
+  "mode": "flow",
+  "rep_s": 8.5,
+  "equipment": [],
+  "videos": [
+    "3b28bcd712a94b25b96d8170df4faaf3"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "own",
+    "limits": ""
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "high",
+  "notes": "Filmed from the side. About 4.2 s per side, 8.5 s for both. The coach steps the foot between or just inside the hands; the base runner's lunge places it just outside the left hand, which is close enough."
+}

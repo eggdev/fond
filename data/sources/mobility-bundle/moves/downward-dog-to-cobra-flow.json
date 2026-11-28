@@ -1,0 +1,19 @@
+{
+  "id": "downward-dog-to-cobra-flow",
+  "name": "Downward Dog to Cobra Flow",
+  "kind": "mobility",
+  "position": "downward_dog",
+  "end_position": "downward_dog",
+  "targets": ["spine", "hamstrings", "calves", "shoulders", "chest", "lower_back"],
+  "unilateral": false,
+  "description": "Begin in downward dog with the hips high. Roll forward through a plank and let the hips drop toward the mat as the chest lifts and the head looks up, with the toes still tucked. Push the hips back up through the plank into downward dog and keep flowing.",
+  "cues": ["Leave the hands and feet where they are.", "Breathe in going forward, out going back.", "Push the floor away in both shapes."],
+  "mode": "flow",
+  "rep_s": 7,
+  "equipment": [],
+  "videos": ["6e72b7cbefb543d3a8468c5fe5028def"],
+  "animation": {"status": "done", "motion": "own", "limits": "The back bend in the cobra is drawn as a straight torso; the real spine arches."},
+  "same_as": {"library_id": "downward-dog-to-upward-dog-wave", "mobility_id": null},
+  "confidence": "high",
+  "notes": "Filmed from the side, about 7 s per round. The toes stay tucked the whole time and the hips sink to just above the mat. The first-library downward-dog-to-upward-dog-wave is the same idea but has no motion file. dynamic-downward-dog-to-cobra-flow is the same movement, slightly faster."
+}

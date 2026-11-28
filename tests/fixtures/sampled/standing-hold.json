@@ -1,0 +1,14 @@
+{
+ "exercise_id": "standing-hold",
+ "note": "Test fixture: the standing base pose held, with nothing changed (no fault).",
+ "sides": "none",
+ "loop": "hold",
+ "cycle_s": 4.5,
+ "camera": "side",
+ "keyframes": [
+  {
+   "t": 0,
+   "base": "standing"
+  }
+ ]
+}

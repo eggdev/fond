@@ -1,0 +1,47 @@
+{
+ "title": "Mat flow, 30 minutes",
+ "request": {"minutes": 30, "focus": [], "style": "one continuous mat flow, no equipment", "notes": "Standing work first, then all fours, plank, prone and supine, so the flow only ever moves down or sideways."},
+ "blocks": [
+  {"kind": "warm_up", "title": "Wake up the joints",
+   "items": [
+    {"exercise_id": "torso-twists", "mode": "work_time", "work_s": 40},
+    {"exercise_id": "leg-swings", "mode": "reps", "reps": 10},
+    {"exercise_id": "alt-gate-openers", "mode": "reps", "reps": 6},
+    {"exercise_id": "squat", "mode": "reps", "reps": 10},
+    {"exercise_id": "inchworm", "mode": "reps", "reps": 5},
+    {"exercise_id": "elephant-walks", "mode": "work_time", "work_s": 40}
+   ]},
+  {"kind": "flow", "title": "Standing to floor flow",
+   "items": [
+    {"exercise_id": "sun-salutation", "mode": "work_time", "work_s": 90},
+    {"exercise_id": "downward-dog-pedal", "mode": "work_time", "work_s": 45},
+    {"exercise_id": "three-legged-dog", "mode": "hold", "hold_s": 20},
+    {"exercise_id": "vinyasa", "mode": "work_time", "work_s": 20},
+    {"exercise_id": "high-lunge", "mode": "hold", "hold_s": 40},
+    {"exercise_id": "warrior-iii", "mode": "hold", "hold_s": 25},
+    {"exercise_id": "chair-pose", "mode": "hold", "hold_s": 40},
+    {"exercise_id": "garland-pose", "mode": "hold", "hold_s": 45},
+    {"exercise_id": "deep-squat-rotations", "mode": "work_time", "work_s": 60},
+    {"exercise_id": "cat-cow", "mode": "work_time", "work_s": 60},
+    {"exercise_id": "bird-dog", "mode": "reps", "reps": 10},
+    {"exercise_id": "thread-the-needle", "mode": "hold", "hold_s": 30},
+    {"exercise_id": "forearm-plank", "mode": "hold", "hold_s": 45},
+    {"exercise_id": "side-plank", "mode": "hold", "hold_s": 30},
+    {"exercise_id": "childs-pose", "mode": "hold", "hold_s": 60},
+    {"exercise_id": "sphinx-pose", "mode": "hold", "hold_s": 45},
+    {"exercise_id": "prone-y-raises", "mode": "reps", "reps": 10},
+    {"exercise_id": "glute-bridge", "mode": "reps", "reps": 15},
+    {"exercise_id": "bridge-march", "mode": "reps", "reps": 8},
+    {"exercise_id": "dead-bug", "mode": "reps", "reps": 8},
+    {"exercise_id": "boat-pose", "mode": "hold", "hold_s": 30},
+    {"exercise_id": "seated-spinal-twist", "mode": "hold", "hold_s": 40}
+   ]},
+  {"kind": "cool_down", "title": "Lie down and let go",
+   "items": [
+    {"exercise_id": "knees-to-chest-pose", "mode": "hold", "hold_s": 40},
+    {"exercise_id": "supine-spinal-twist", "mode": "hold", "hold_s": 30},
+    {"exercise_id": "single-knee-to-chest", "mode": "hold", "hold_s": 30},
+    {"exercise_id": "corpse-pose", "mode": "hold", "hold_s": 90}
+   ]}
+ ]
+}

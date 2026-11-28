@@ -1,0 +1,19 @@
+{
+  "id": "prone-shoulder-hand-touches",
+  "name": "Prone Shoulder Hand Touches",
+  "kind": "mobility",
+  "position": "prone",
+  "end_position": "prone",
+  "targets": ["shoulders", "upper_back"],
+  "unilateral": false,
+  "description": "Lie face down with the forehead on the mat. Place one hand on the lower back and the other on the back of the neck. Sweep both arms out wide just above the floor, then bring them in again with the hands swapped, and keep alternating.",
+  "cues": ["Keep the forehead resting on the mat.", "Keep the arms off the floor as they sweep.", "Reach the low hand as high up the back as it goes."],
+  "mode": "reps",
+  "rep_s": 6.8,
+  "equipment": [],
+  "videos": ["dbafe68ec81646bb800fc31859c4ab4d"],
+  "animation": {"status": "approximate", "motion": "own", "limits": "The figure has no forearm or shoulder rotation, so the hand behind the back and the hand on the neck are only placed close to the body; the turn of the shoulder that is the point of the move is not visible."},
+  "same_as": {"library_id": null, "mobility_id": null},
+  "confidence": "medium",
+  "notes": "Filmed from above the feet with talking over it. About 3.4 s per swap, 6.8 s for both sides. The coach's written cue describes touching the shoulders with the chest lifted, but the clip shows the forehead down and the hands moving between the lower back and the neck; the card follows the clip."
+}

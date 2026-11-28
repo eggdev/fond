@@ -1,0 +1,39 @@
+{
+  "id": "peterson-step-ups-flat-foot-6-inch-height",
+  "name": "Peterson Step-Up, Higher Step",
+  "kind": "strength",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+    "knees",
+    "quads",
+    "glutes",
+    "ankles"
+  ],
+  "unilateral": true,
+  "description": "Stand on one foot on a step about 15 cm high, foot flat, arms slightly out for balance. Bend the standing knee forward over the toes and sink until the toes of the free foot reach the floor just in front of the step. Push through the standing foot to straighten up.",
+  "cues": [
+    "Keep the standing heel down.",
+    "Push the knee forward over the toes.",
+    "Keep the hips level."
+  ],
+  "mode": "reps",
+  "rep_s": 1.8,
+  "equipment": [
+    "step"
+  ],
+  "videos": [
+    "ef9341a911e94d5bb62c4eecc746aec4"
+  ],
+  "animation": {
+    "status": "approximate",
+    "motion": "mobility",
+    "limits": "The step is not drawn, so the free foot taps the floor level with the standing foot and the drop looks smaller."
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": "peterson-step-ups-flat-foot-4-inch-height"
+  },
+  "confidence": "medium",
+  "notes": "Filmed from the front; the clip works the left leg on a stack of plates. About 1.8 s per rep, 20 per side. Same movement as the 4-inch version on a higher step, so it uses that motion."
+}

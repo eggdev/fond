@@ -1,0 +1,228 @@
+{
+ "collection_id": "1434c084-505e-81a3-b5cf-000b40188b69",
+ "space_id": "ef6f339f-ce89-4dde-bf4a-93cdc72e0f81",
+ "view_id": "1434c084-505e-8170-86a3-000c0bd4e7aa",
+ "fetched_at": "2026-11-16T15:10:35Z",
+ "row_ids": [
+  "1434c084-505e-8196-aea3-d7f5f80dda4c",
+  "2f64c084-505e-805f-9de1-ebb3f8eec26e",
+  "30a4c084-505e-805f-bb36-ed282046bb04",
+  "30a4c084-505e-80fb-9337-cb26b02d936a",
+  "30a4c084-505e-8009-8b5f-feaf532bd895",
+  "30a4c084-505e-8074-9264-e0ba5843911d",
+  "30a4c084-505e-80aa-9c14-f1be94188407",
+  "30a4c084-505e-80ef-88a5-e352553c723e",
+  "30a4c084-505e-80b2-b045-fd2928272533",
+  "30a4c084-505e-8094-9678-c38ab598015e",
+  "30a4c084-505e-8001-87ed-ce2d17a86ce0",
+  "30a4c084-505e-80de-ae62-ecf8c0cbed25",
+  "30a4c084-505e-8063-b31c-f38c74fd7904",
+  "30a4c084-505e-8056-8a8d-d5e7523d8f2f",
+  "30a4c084-505e-8067-a332-c45c062dd1e8",
+  "30a4c084-505e-8082-8a2c-e61d0014087a",
+  "30a4c084-505e-80be-967b-fc3ea8f085b0",
+  "30a4c084-505e-80c8-a28a-c27d43787035",
+  "30a4c084-505e-8018-a03a-f966131632b2",
+  "3064c084-505e-803b-9ac9-d302ef5a73d6",
+  "3064c084-505e-80e3-a32f-fa9cf5f964ae",
+  "3064c084-505e-803b-b555-fead58931fba",
+  "3064c084-505e-8033-8b41-ce6a9952daee",
+  "3064c084-505e-8080-b105-e52589094c5d",
+  "3064c084-505e-8084-9135-ee2e646beeff",
+  "3064c084-505e-8033-814d-c3a3e7b5ccb2",
+  "3064c084-505e-80c8-a3db-f1b9725623fb",
+  "2fd4c084-505e-809c-a91f-ee6bf20bb6be",
+  "2fd4c084-505e-8038-b5a9-fba6cfd4ff8b",
+  "2fd4c084-505e-80a5-9755-fbd05af7978a",
+  "2f84c084-505e-8083-8d02-fda6a03bc499"
+ ],
+ "total": 31,
+ "has_more": false,
+ "error": null,
+ "groups": [
+  {
+   "view_id": "1434c084-505e-8170-86a3-000c0bd4e7aa",
+   "group_by": {
+    "sort": {
+     "type": "manual"
+    },
+    "type": "multi_select",
+    "property": "[_eA",
+    "hideEmptyGroups": true
+   },
+   "error": null,
+   "groups": [
+    {
+     "value": {
+      "type": "multi_select",
+      "value": "Week 1"
+     },
+     "row_ids": [
+      "2f64c084-505e-805f-9de1-ebb3f8eec26e",
+      "30a4c084-505e-80de-ae62-ecf8c0cbed25",
+      "30a4c084-505e-8056-8a8d-d5e7523d8f2f",
+      "2fd4c084-505e-809c-a91f-ee6bf20bb6be",
+      "2fd4c084-505e-8038-b5a9-fba6cfd4ff8b",
+      "2fd4c084-505e-80a5-9755-fbd05af7978a",
+      "2f84c084-505e-8083-8d02-fda6a03bc499"
+     ],
+     "has_more": false,
+     "count": 7
+    },
+    {
+     "value": {
+      "type": "multi_select",
+      "value": "Week 2"
+     },
+     "row_ids": [
+      "30a4c084-505e-8009-8b5f-feaf532bd895",
+      "30a4c084-505e-8063-b31c-f38c74fd7904",
+      "30a4c084-505e-8067-a332-c45c062dd1e8",
+      "30a4c084-505e-8082-8a2c-e61d0014087a",
+      "30a4c084-505e-80be-967b-fc3ea8f085b0",
+      "30a4c084-505e-80c8-a28a-c27d43787035",
+      "30a4c084-505e-8018-a03a-f966131632b2"
+     ],
+     "has_more": false,
+     "count": 7
+    },
+    {
+     "value": {
+      "type": "multi_select",
+      "value": "Week 3"
+     },
+     "row_ids": [
+      "30a4c084-505e-80ef-88a5-e352553c723e",
+      "30a4c084-505e-8094-9678-c38ab598015e",
+      "3064c084-505e-8033-8b41-ce6a9952daee",
+      "3064c084-505e-8080-b105-e52589094c5d",
+      "3064c084-505e-8084-9135-ee2e646beeff",
+      "3064c084-505e-8033-814d-c3a3e7b5ccb2",
+      "3064c084-505e-80c8-a3db-f1b9725623fb"
+     ],
+     "has_more": false,
+     "count": 7
+    },
+    {
+     "value": {
+      "type": "multi_select",
+      "value": "Week 4"
+     },
+     "row_ids": [
+      "30a4c084-505e-805f-bb36-ed282046bb04",
+      "30a4c084-505e-80fb-9337-cb26b02d936a",
+      "30a4c084-505e-8074-9264-e0ba5843911d",
+      "30a4c084-505e-80aa-9c14-f1be94188407",
+      "30a4c084-505e-80b2-b045-fd2928272533",
+      "30a4c084-505e-8001-87ed-ce2d17a86ce0",
+      "3064c084-505e-803b-9ac9-d302ef5a73d6",
+      "3064c084-505e-80e3-a32f-fa9cf5f964ae",
+      "3064c084-505e-803b-b555-fead58931fba"
+     ],
+     "has_more": false,
+     "count": 9
+    },
+    {
+     "value": {
+      "type": "multi_select"
+     },
+     "row_ids": [],
+     "has_more": null,
+     "count": null
+    }
+   ]
+  },
+  {
+   "view_id": "166c91ea-b7d8-8118-b622-000c3c600a65",
+   "group_by": {
+    "sort": {
+     "type": "manual"
+    },
+    "type": "multi_select",
+    "property": "[_eA",
+    "hideEmptyGroups": true
+   },
+   "error": null,
+   "groups": [
+    {
+     "value": {
+      "type": "multi_select",
+      "value": "Week 1"
+     },
+     "row_ids": [
+      "30a4c084-505e-80de-ae62-ecf8c0cbed25",
+      "30a4c084-505e-8056-8a8d-d5e7523d8f2f",
+      "2fd4c084-505e-809c-a91f-ee6bf20bb6be",
+      "2fd4c084-505e-8038-b5a9-fba6cfd4ff8b",
+      "2fd4c084-505e-80a5-9755-fbd05af7978a",
+      "2f84c084-505e-8083-8d02-fda6a03bc499",
+      "2f64c084-505e-805f-9de1-ebb3f8eec26e"
+     ],
+     "has_more": false,
+     "count": 7
+    },
+    {
+     "value": {
+      "type": "multi_select",
+      "value": "Week 2"
+     },
+     "row_ids": [
+      "30a4c084-505e-8009-8b5f-feaf532bd895",
+      "30a4c084-505e-8063-b31c-f38c74fd7904",
+      "30a4c084-505e-8067-a332-c45c062dd1e8",
+      "30a4c084-505e-8082-8a2c-e61d0014087a",
+      "30a4c084-505e-80be-967b-fc3ea8f085b0",
+      "30a4c084-505e-80c8-a28a-c27d43787035",
+      "30a4c084-505e-8018-a03a-f966131632b2"
+     ],
+     "has_more": false,
+     "count": 7
+    },
+    {
+     "value": {
+      "type": "multi_select",
+      "value": "Week 3"
+     },
+     "row_ids": [
+      "30a4c084-505e-80ef-88a5-e352553c723e",
+      "30a4c084-505e-8094-9678-c38ab598015e",
+      "3064c084-505e-8033-8b41-ce6a9952daee",
+      "3064c084-505e-8080-b105-e52589094c5d",
+      "3064c084-505e-8084-9135-ee2e646beeff",
+      "3064c084-505e-8033-814d-c3a3e7b5ccb2",
+      "3064c084-505e-80c8-a3db-f1b9725623fb"
+     ],
+     "has_more": false,
+     "count": 7
+    },
+    {
+     "value": {
+      "type": "multi_select",
+      "value": "Week 4"
+     },
+     "row_ids": [
+      "30a4c084-505e-805f-bb36-ed282046bb04",
+      "30a4c084-505e-80fb-9337-cb26b02d936a",
+      "30a4c084-505e-8074-9264-e0ba5843911d",
+      "30a4c084-505e-80aa-9c14-f1be94188407",
+      "30a4c084-505e-80b2-b045-fd2928272533",
+      "30a4c084-505e-8001-87ed-ce2d17a86ce0",
+      "3064c084-505e-803b-9ac9-d302ef5a73d6",
+      "3064c084-505e-80e3-a32f-fa9cf5f964ae",
+      "3064c084-505e-803b-b555-fead58931fba"
+     ],
+     "has_more": false,
+     "count": 9
+    },
+    {
+     "value": {
+      "type": "multi_select"
+     },
+     "row_ids": [],
+     "has_more": null,
+     "count": null
+    }
+   ]
+  }
+ ]
+}

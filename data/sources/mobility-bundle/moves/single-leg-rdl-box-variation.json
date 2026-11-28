@@ -1,0 +1,40 @@
+{
+  "id": "single-leg-rdl-box-variation",
+  "name": "Single Leg RDL Box Variation",
+  "kind": "strength",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+    "hamstrings",
+    "glutes",
+    "hips",
+    "lower_back"
+  ],
+  "unilateral": true,
+  "description": "Stand on one leg with the top of the other foot resting on a box behind you, a kettlebell hanging in the hand. Push the hips back and lower the chest toward level with a flat back while the weight travels down beside the standing leg, then drive the hips forward to stand.",
+  "cues": [
+    "Keep the hips square to the front.",
+    "Keep a soft bend in the standing knee.",
+    "Push the hips back, not the chest down."
+  ],
+  "mode": "reps",
+  "rep_s": 3.2,
+  "equipment": [
+    "box",
+    "kettlebell"
+  ],
+  "videos": [
+    "6440688fafee441080590221009af1c3"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "own",
+    "limits": ""
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "Gym clip filmed from behind at an angle, with captions and the narrator's face over the lower corner. About 3 s per rep. The box and kettlebell are not drawn: the back foot rests in the air where the box top would be, and both arms hang as if holding the weight. The coach holds the kettlebell in one hand and says it can also be done without weight."
+}

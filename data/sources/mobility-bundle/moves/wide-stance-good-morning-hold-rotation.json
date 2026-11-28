@@ -1,0 +1,37 @@
+{
+  "id": "wide-stance-good-morning-hold-rotation",
+  "name": "Wide Stance Good Morning Hold With Rotation",
+  "kind": "mobility",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+    "hamstrings",
+    "upper_back",
+    "spine",
+    "inner_thighs"
+  ],
+  "unilateral": false,
+  "description": "Stand with the feet very wide and hinge forward with straight legs and a flat back until the fingertips touch the floor between the feet. Staying folded, turn the chest open and reach one arm up to the ceiling, then bring it back down and reach up with the other arm.",
+  "cues": [
+    "Only touch the floor lightly.",
+    "Follow the top hand with the eyes.",
+    "Keep the hips still as the chest turns."
+  ],
+  "mode": "reps",
+  "rep_s": 7.4,
+  "equipment": [],
+  "videos": [
+    "019f96ddadf042a6b05af710036499be"
+  ],
+  "animation": {
+    "status": "approximate",
+    "motion": "own",
+    "limits": "The trunk is one straight bone, so the turn of the upper back is shown as a turn of the whole trunk."
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "Filmed from the front. About 3.7 s per arm, so 7.4 s for one reach with each arm; the coach stays folded the whole set. Similar to wide-stance-windmills, but there the trunk sways to one foot and holds the ankle, while here the chest stays in the middle with the hand on the floor, so it has its own motion."
+}

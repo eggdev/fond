@@ -1,0 +1,847 @@
+/*
+ * Workout player. On a phone (the "Stage" layout, see
+ * docs/decisions/2026-11-13-workout-screen.md) the figure fills the screen,
+ * a segmented progress line sits at the top and one small sheet at the
+ * bottom holds the move and its measure; the sheet pulls up into the
+ * overview. On a wide screen the figure is large on the left and the same
+ * information is a column on the right, in type readable from two metres.
+ *
+ * The design numbers (sheet height, timings, curve) live in DESIGN in
+ * player.js, which writes them to the custom properties used below.
+ *
+ * Accent: ink (--text) is the one accent; primary buttons are ink on paper.
+ * Blue and orange mean the left and right side of the body, never accent.
+ */
+:root {
+  --bg: #f5f4ef;
+  --surface: #ebe9e1;
+  --sheet: #fcfbf8;
+  --sheet-fill: #ebe9e1; /* buttons and tiles that sit on the sheet */
+  --text: #1b1b19;
+  --muted: #5f5e58;
+  --faint: #8a8880;
+  --line: #d6d3c8;
+  --track: rgb(27 27 25 / 0.12);
+  --mat: #dcd9cd;
+  --figure: #1b1b19;
+  --left: #1d5fd6;
+  --right: #d4520c;
+  --prop: #8c897e; /* equipment outlines: quieter than the figure */
+  --prop-fill: #e7e4da;
+  --progress-done: #1b1b19;
+  --scrim: rgb(20 20 18 / 0.32);
+  --hairline-color: rgb(0 0 0 / 0.08);
+  --elevation-sheet:
+    0 0 0 1px rgb(0 0 0 / 0.04),
+    0 -1px 3px rgb(0 0 0 / 0.04),
+    0 -8px 24px -6px rgb(0 0 0 / 0.10);
+  --focus: #1b1b19;
+  --on-accent: #f5f4ef;
+  --hairline: 1px;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --pad: 20px;
+  /* Stacking, lowest first. Only .player's own layers use these steps. */
+  --z-raised: 1;  /* above its siblings: notes over the figure, sticky list heads */
+  --z-top: 2;     /* progress line and pause button */
+  --z-scrim: 3;
+  --z-sheet: 4;
+  --z-panel: 5;   /* the overview panel on a wide screen */
+  color-scheme: light dark;
+}
+@media only screen and (min-resolution: 2dppx) {
+  :root { --hairline: 0.5px; }
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121211;
+    --surface: #1d1d1b;
+    --sheet: #1f1f1d;
+    --sheet-fill: #2b2a27; /* --surface is too close to the dark sheet to show on it */
+    --text: #f1f0ea;
+    --muted: #a9a8a0;
+    --faint: #7c7b74;
+    --line: #34332f;
+    --track: rgb(241 240 234 / 0.16);
+    --mat: #2a2926;
+    --figure: #f1f0ea;
+    --left: #6f9dff;
+    --right: #ff8f52;
+    --prop: #7c7a72;
+    --prop-fill: #2c2b28;
+    --progress-done: #f1f0ea;
+    --scrim: rgb(0 0 0 / 0.5);
+    --hairline-color: #2e2d2a;
+    --elevation-sheet: 0 0 0 1px rgb(255 255 255 / 0.08);
+    --focus: #f1f0ea;
+    --on-accent: #121211;
+  }
+}
+
+* { box-sizing: border-box; }
+html {
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+html, body {
+  margin: 0;
+  height: 100%;
+  overscroll-behavior: none;
+}
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+p, h1, h2, h3, ol { margin: 0; padding: 0; }
+h1, h2, h3 { text-wrap: balance; }
+/* Elements with display rules below must still hide with the hidden attribute. */
+[hidden] { display: none !important; }
+.num { font-variant-numeric: tabular-nums; }
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.label {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.player {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  isolation: isolate;
+  /* An app surface: a double tap must not zoom, and a long press or a drag
+     must not select text or open the callout. Child gesture surfaces narrow
+     touch-action further. */
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* --- Icons and buttons ---------------------------------------------------- */
+svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+svg .fill { fill: currentColor; }
+button {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+  transition: transform 150ms var(--ease-out), background-color 150ms ease-out;
+}
+button:active { transform: scale(0.96); }
+button:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.icon-btn {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--text);
+}
+.pill {
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 18px 0 14px;
+  border-radius: 22px;
+  background: var(--text);
+  color: var(--on-accent);
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.pill svg { width: 18px; height: 18px; }
+.round-btn {
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--sheet);
+  color: var(--text);
+  box-shadow: var(--elevation-sheet);
+}
+.round-btn svg { width: 20px; height: 20px; }
+.round-btn-main {
+  width: 76px;
+  height: 76px;
+  background: var(--text);
+  color: var(--on-accent);
+}
+.round-btn-main svg { width: 30px; height: 30px; }
+/* Play and pause share one button; the player's state picks the icon. */
+.icon-play { display: none; }
+.player:is([data-status="ready"], [data-status="finished"], [data-paused="true"]) .icon-play { display: inline; }
+.player:is([data-status="ready"], [data-status="finished"], [data-paused="true"]) .icon-pause { display: none; }
+.voice {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px 0 10px;
+  border-radius: 22px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 14px;
+  transition: transform 150ms var(--ease-out), color 150ms ease-out;
+}
+.voice::before {
+  content: "";
+  width: 34px;
+  height: 20px;
+  flex: none;
+  border-radius: 10px;
+  background: var(--line) radial-gradient(circle at 10px 10px, var(--sheet) 7px, transparent 7.5px);
+}
+.voice[aria-checked="true"] { color: var(--text); }
+.voice[aria-checked="true"]::before {
+  background: var(--text) radial-gradient(circle at 24px 10px, var(--on-accent) 7px, transparent 7.5px);
+}
+@media (hover: hover) and (pointer: fine) {
+  .icon-btn:hover { background: color-mix(in srgb, var(--surface) 88%, var(--text)); }
+  .sheet .icon-btn:hover { background: color-mix(in srgb, var(--sheet-fill) 88%, var(--text)); }
+  .pill:hover { background: color-mix(in srgb, var(--text) 86%, var(--bg)); }
+  .voice:hover { color: var(--text); }
+  .item-btn:hover { background: color-mix(in srgb, var(--sheet) 70%, var(--sheet-fill)); }
+}
+
+/* --- Stage: the figure -------------------------------------------------- */
+.stage {
+  position: absolute;
+  inset: 0;
+  --figure-head: var(--bg);
+}
+.figure {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  transition: opacity 300ms var(--ease-out);
+}
+/* On a rest step the figure shows where the next move starts: a preview, so quieter. */
+.player[data-rest="true"] .figure { opacity: 0.4; }
+.fallback {
+  position: absolute;
+  z-index: var(--z-raised);
+  left: 32px;
+  right: 32px;
+  top: calc(var(--safe-top) + 72px);
+  bottom: calc(var(--peek) + 24px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  text-align: center;
+}
+.fallback-text {
+  max-width: 30ch;
+  font-size: 17px;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+/* A move with no animation drawn in a neutral pose: the note sits low, so
+   the still figure stays in view above it. */
+.fallback[data-neutral="true"] { justify-content: flex-end; gap: 0; }
+.fallback[data-neutral="true"] > * {
+  box-sizing: border-box;
+  width: min(100%, 32ch);
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  padding: 4px 14px 0;
+}
+.fallback[data-neutral="true"] > .label { border-radius: 12px 12px 0 0; padding-top: 10px; }
+/* Four lines at most; the overview has the whole description. The bottom
+   border, not padding, closes the box, so no clipped line shows in it. */
+.fallback[data-neutral="true"] > .fallback-text {
+  border-radius: 0 0 12px 12px;
+  border-bottom: 10px solid transparent;
+  background-clip: border-box;
+  font-size: 15px;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
+  overflow: hidden;
+}
+/* A clock block (amrap, for time, emom): its exercises, the current one in ink. */
+.blocklist {
+  position: absolute;
+  z-index: var(--z-raised);
+  left: var(--pad);
+  top: calc(var(--safe-top) + 80px);
+  max-width: min(60%, 320px);
+  display: grid;
+  gap: 6px;
+}
+.blocklist-items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 2px;
+  font-size: 15px;
+  line-height: 20px;
+  color: var(--muted);
+}
+.blocklist-items li[data-current="true"] { color: var(--text); font-weight: 600; }
+.restnote {
+  position: absolute;
+  z-index: var(--z-raised);
+  left: 32px;
+  right: 32px;
+  top: calc(var(--safe-top) + 104px);
+  display: grid;
+  gap: 6px;
+  justify-items: center;
+  text-align: center;
+}
+.restnote-name {
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.paused {
+  position: absolute;
+  z-index: var(--z-raised);
+  inset: 0 0 var(--peek);
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 20px;
+  background: color-mix(in srgb, var(--bg) 74%, transparent);
+}
+.paused-row { display: flex; align-items: center; gap: 24px; }
+
+/* --- Top: segmented progress line, time left, pause ---------------------- */
+.top {
+  position: absolute;
+  z-index: var(--z-top);
+  top: 0;
+  left: 0;
+  right: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 44px;
+  gap: 12px;
+  align-items: start;
+  padding: calc(var(--safe-top) + 6px) 12px 0 var(--pad);
+}
+.top-main { padding-top: 14px; min-width: 0; }
+.progress { display: flex; gap: 3px; height: 3px; }
+.segment {
+  flex-basis: 0;
+  min-width: 3px;
+  border-radius: 2px;
+  background: var(--track);
+  overflow: hidden;
+}
+.segment-fill, .bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--progress-done);
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+.top-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 8px;
+  font-size: 13px;
+  line-height: 16px;
+  color: var(--muted);
+}
+.top .icon-btn { background: color-mix(in srgb, var(--surface) 82%, transparent); }
+.player:is([data-status="ready"], [data-status="finished"]) .top-pause { visibility: hidden; }
+
+/* --- Sheet ----------------------------------------------------------------- */
+.scrim {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-scrim);
+  background: var(--scrim);
+  opacity: 0;
+  pointer-events: none;
+}
+.sheet {
+  position: absolute;
+  z-index: var(--z-sheet);
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--sheet-full);
+  border-radius: 24px 24px 0 0;
+  background: var(--sheet);
+  box-shadow: var(--elevation-sheet);
+  will-change: transform;
+}
+.sheet .icon-btn { background: var(--sheet-fill); }
+.grab {
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: none;
+  cursor: grab;
+}
+.handle {
+  width: 36px;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--line);
+}
+.peek {
+  position: absolute;
+  top: 22px;
+  left: 0;
+  right: 0;
+  height: calc(var(--peek) - 22px);
+  padding: 0 var(--pad) var(--safe-bottom);
+  display: flex;
+  flex-direction: column;
+  touch-action: none;
+  cursor: pointer;
+}
+.meta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 0;
+  height: 16px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.meta-text { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.swatch {
+  flex: none;
+  width: 14px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--left);
+}
+.swatch[data-side="right"] { background: var(--right); }
+.name-box {
+  margin-top: 4px;
+  min-height: 50px; /* two lines, so a long name never moves the sheet */
+  display: grid;
+  place-items: center;
+}
+.name {
+  font-size: 20px;
+  line-height: 25px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-align: center;
+  text-wrap: balance;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.row {
+  margin-top: 8px;
+  display: grid;
+  /* Equal side columns keep the measure centred; each side column still
+     grows to fit its button or pill (min auto), so a wide pill such as
+     "Start again" moves the measure over instead of covering it. */
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 8px;
+}
+.row-overview { justify-self: start; }
+.action-slot { justify-self: end; display: flex; }
+.measure-wrap { text-align: center; min-width: 0; }
+.measure {
+  font-size: 34px;
+  line-height: 36px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.measure-sub {
+  margin-top: 2px;
+  min-height: 16px; /* one line even when empty (before the start), so nothing below moves */
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.bar {
+  margin-top: 12px;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--track);
+  overflow: hidden;
+  visibility: hidden;
+}
+.player[data-status="active"] .bar { visibility: visible; }
+.upnext {
+  margin-top: 10px;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--muted);
+  text-align: center;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+/* On the narrowest phones the row is tight: the overview button, a time
+   such as "20:13" and the "Start again" pill only fit with less space. */
+@media (max-width: 359px) {
+  .row { column-gap: 4px; }
+  .action-slot .pill { padding: 0 14px 0 10px; }
+}
+/* The cue and the button row belong to the wide layout only. */
+.cue, .controls { display: none; }
+
+/* --- Overview ------------------------------------------------------------------- */
+.overview {
+  position: absolute;
+  top: 22px;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+}
+.overview-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 12px 12px var(--pad);
+  border-bottom: var(--hairline) solid var(--hairline-color);
+  touch-action: none;
+}
+.overview-title { font-size: 17px; line-height: 22px; font-weight: 600; }
+.overview-sub { font-size: 13px; line-height: 18px; color: var(--muted); }
+.overview-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-bottom: calc(var(--safe-bottom) + 16px);
+}
+.overview-settings { padding: 8px 10px 0; }
+.group-head {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-raised);
+  display: flex;
+  justify-content: space-between;
+  padding: 16px var(--pad) 6px;
+  background: var(--sheet);
+}
+.items { list-style: none; }
+.round-head {
+  padding: 12px var(--pad) 2px;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+}
+.item-btn {
+  width: 100%;
+  min-height: 62px;
+  display: grid;
+  grid-template-columns: 60px minmax(0, 1fr) 18px;
+  gap: 12px;
+  align-items: center;
+  padding: 7px var(--pad);
+  background: transparent;
+  text-align: left;
+}
+.item-btn:active { transform: none; background: var(--sheet-fill); }
+.thumb {
+  width: 60px;
+  height: 46px;
+  border-radius: 8px;
+  background: var(--sheet-fill);
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  --figure-head: var(--sheet-fill);
+}
+.thumb canvas { width: 100%; height: 100%; display: block; }
+.thumb svg { width: 20px; height: 20px; }
+.thumb[data-kind="none"] {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--faint);
+}
+.item-text { display: grid; gap: 2px; min-width: 0; }
+.item-name { font-size: 15px; line-height: 20px; font-weight: 600; }
+.item-sub {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--muted);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.item-mark { color: var(--faint); visibility: hidden; }
+.item-mark svg { width: 18px; height: 18px; }
+.item[data-state="past"] .item-name { color: var(--muted); }
+.item[data-state="past"] .item-mark { visibility: visible; }
+.item[data-state="current"] .item-btn { display: none; }
+
+/* The current move, opened in place. Radii: 18 outer, 8 padding, 10 inner. */
+.now {
+  margin: 6px 12px 8px;
+  padding: 8px;
+  border-radius: 18px;
+  background: var(--bg);
+  box-shadow: inset 0 0 0 1px var(--hairline-color);
+}
+.now-figure {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: 10px;
+  background: var(--surface);
+  overflow: hidden;
+  --figure-head: var(--surface);
+}
+.now-figure canvas { width: 100%; height: 100%; display: block; }
+.now-none {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  color: var(--muted);
+}
+.now-text { display: grid; gap: 2px; padding: 10px 8px 6px; }
+.now-label { color: var(--text); }
+.now-name { margin-top: 2px; font-size: 17px; line-height: 22px; font-weight: 600; text-wrap: balance; }
+.now-sub { font-size: 13px; line-height: 18px; color: var(--muted); }
+.now-cue {
+  white-space: pre-line;
+  margin-top: 6px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+
+/* --- Wide screens: figure on the left, information column on the right ----
+   The same elements as on a phone, placed in a grid. player.js reads
+   --layout to know which layout is on screen. A phone turned sideways gets
+   it too, as an opened folding phone would; 560px lets in the smallest
+   landscape phones (568px) and keeps every portrait phone on the Stage.
+
+   Sizes were made for a laptop and follow the width. To fit short screens
+   they also follow the height: a type size is
+   clamp(min(MIN, F vh), min(W vw, 1.6·W vh), MAX). The height term is 1.6
+   times the width term, so a 16:10 screen gets exactly the laptop size and
+   only a screen shorter than that gets less; the minimum gives way on short
+   screens too. Spacing and buttons are capped the same way. */
+@media (min-width: 900px), (orientation: landscape) and (min-width: 560px) {
+  :root { --layout: wide; --pad: 28px; --gap: min(14px, 2.2vh); }
+  .player {
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(min(340px, 50%), 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: min(20px, 3vh) min(32px, 4vw);
+    /* Clear of a notch or home indicator on a phone turned sideways. */
+    padding:
+      max(min(20px, 3vh), var(--safe-top))
+      max(min(32px, 4vw), var(--safe-right))
+      max(min(28px, 4vh), var(--safe-bottom))
+      max(min(32px, 4vw), var(--safe-left));
+  }
+  .top {
+    position: static;
+    grid-column: 1 / -1;
+    grid-template-columns: minmax(0, 1fr);
+    padding: 0;
+  }
+  .top-main { padding-top: 0; }
+  .progress { height: 6px; gap: 4px; }
+  .segment { border-radius: 3px; }
+  .top-row { margin-top: min(10px, 1.5vh); font-size: clamp(13px, 3.4vh, 18px); line-height: clamp(18px, 4.5vh, 24px); }
+  .top-pause { display: none; }
+
+  .stage {
+    position: relative;
+    inset: auto;
+    grid-column: 1;
+    grid-row: 2;
+    border-radius: 20px;
+    background: var(--surface);
+    overflow: hidden;
+    container-type: size;
+    --figure-head: var(--surface);
+  }
+  .fallback, .restnote { top: 15%; bottom: 15%; left: 10%; right: 10%; }
+  .blocklist { top: 6%; left: 6%; }
+  .blocklist-items { font-size: clamp(15px, 1.4vw, 19px); line-height: 1.35; }
+  .restnote { align-content: center; }
+  .fallback-text { font-size: clamp(min(1.3rem, 4.7vh), min(2.2vw, 3.52vh), 1.8rem); max-width: 32ch; }
+  .restnote-name { font-size: clamp(min(1.6rem, 6.25vh), min(2.6vw, 4.16vh), 2.4rem); line-height: 1.2; }
+  .paused { inset: 0; background: color-mix(in srgb, var(--surface) 74%, transparent); }
+  /* The small stage of a phone held sideways: the notes use more of it, and
+     the paused buttons shrink (never under 44px) to fit across it. */
+  @container (max-height: 360px) {
+    .fallback, .restnote { top: 6%; bottom: 6%; left: 6%; right: 6%; }
+    .fallback { gap: 8px; }
+    .fallback-text { line-height: 1.35; }
+  }
+  @container (max-width: 260px) {
+    .paused-row { gap: 12px; }
+    .paused .round-btn { width: 48px; height: 48px; }
+    .paused .round-btn-main { width: 64px; height: 64px; }
+  }
+
+  /* No stacking context of its own (z-index auto), so the panel inside it
+     stacks above the scrim and the scrim dims this whole column. */
+  .sheet {
+    position: relative;
+    z-index: auto;
+    grid-column: 2;
+    grid-row: 2;
+    height: auto;
+    min-height: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    transform: none !important;
+    will-change: auto;
+  }
+  .grab, .row-overview, .row-next { display: none; }
+  .peek {
+    position: static;
+    height: 100%;
+    padding: 0;
+    gap: var(--gap);
+    cursor: auto;
+    touch-action: auto;
+    opacity: 1 !important;
+    container-type: inline-size; /* not on .sheet: that would hold the fixed overview panel */
+  }
+  /* Nothing in the column shrinks (and so cuts its text); when a short
+     screen has no room, player.js hides the cue instead. */
+  .peek > * { flex-shrink: 0; }
+  .meta { justify-content: flex-start; height: auto; font-size: clamp(min(0.95rem, 3.4vh), min(1.2vw, 1.92vh), 1.15rem); letter-spacing: 0.08em; }
+  .meta-text { white-space: normal; } /* wraps in a narrow column instead of cutting off */
+  .swatch { width: 22px; height: 6px; border-radius: 3px; }
+  .name-box { display: block; place-items: normal; min-height: 0; margin: 0; }
+  .name {
+    font-size: clamp(min(2rem, 6.25vh), min(3.4vw, 5.44vh), 3.4rem);
+    line-height: 1.08;
+    font-weight: 700;
+    text-align: start;
+    display: block;
+    overflow: visible; /* no two-line clamp here, and the tight leading would cut descenders */
+  }
+  .row { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: min(12px, 2vh) 20px; margin: min(4px, 0.6vh) 0 0; }
+  .measure-wrap { text-align: start; }
+  .measure { font-size: clamp(min(4rem, 12.5vh), min(8vw, 12.8vh), 7.5rem); line-height: 1; font-weight: 700; }
+  .measure-sub { margin-top: min(6px, 1vh); min-height: 1.3em; font-size: clamp(min(1.05rem, 4vh), min(1.4vw, 2.24vh), 1.35rem); line-height: 1.3; }
+  .action-slot .pill { height: clamp(44px, 9vh, 56px); border-radius: 28px; padding: 0 24px 0 20px; font-size: clamp(15px, 3vh, 18px); }
+  .action-slot .pill svg { width: 22px; height: 22px; }
+  /* A narrow column cannot hold the measure and a pill side by side; the
+     pill then sits beside the line under the measure, not on a row of its own. */
+  @container (max-width: 340px) {
+    .row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 12px; }
+    .measure-wrap { display: contents; }
+    .measure { grid-column: 1 / -1; }
+    .action-slot { grid-column: 2; grid-row: 2; }
+  }
+  .bar { margin: 0; height: 4px; border-radius: 2px; }
+  .cue {
+    display: block;
+    font-size: clamp(min(1.1rem, 4vh), min(1.5vw, 2.4vh), 1.45rem);
+    line-height: 1.35;
+    color: var(--muted);
+    text-wrap: pretty;
+  }
+  .upnext {
+    order: 1;
+    margin: 0;
+    padding-top: var(--gap);
+    border-top: var(--hairline) solid var(--line);
+    text-align: start;
+    font-size: clamp(min(1.05rem, 4vh), min(1.4vw, 2.24vh), 1.35rem);
+    line-height: 1.35;
+    white-space: normal;
+  }
+  .controls {
+    order: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    margin-top: auto;
+  }
+  .controls .icon-btn { width: clamp(44px, 9vh, 56px); height: clamp(44px, 9vh, 56px); }
+  .controls .round-btn-main { width: clamp(48px, 12vh, 76px); height: clamp(48px, 12vh, 76px); }
+
+  /* The overview opens as a panel over the right-hand side. */
+  .overview {
+    position: fixed;
+    z-index: var(--z-panel);
+    top: 0;
+    bottom: 0;
+    left: auto;
+    right: 0;
+    width: min(460px, 100vw);
+    padding-top: min(20px, 3vh);
+    padding-right: var(--safe-right);
+    background: var(--sheet);
+    box-shadow: var(--elevation-sheet);
+    opacity: 1;
+    transform: translateX(calc(100% + 32px)); /* off screen, shadow included; inert while closed */
+  }
+  .item-name { font-size: 17px; line-height: 22px; }
+  .item-sub { font-size: 15px; line-height: 20px; }
+  /* On a short screen the opened move's figure gives way, so its name and
+     cue still show under it. */
+  .now-figure { width: 100%; max-height: 32vh; } /* the width keeps aspect-ratio from narrowing the box */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button, .voice, .figure { transition: none; }
+  button:active { transform: none; }
+}

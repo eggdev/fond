@@ -1,0 +1,2351 @@
+{
+ "kettlebell-hang-snatch": {
+  "kind": "power",
+  "patterns": [
+   "olympic"
+  ],
+  "targets": {
+   "primary": [
+    "glutes",
+    "hamstrings",
+    "shoulders"
+   ],
+   "secondary": [
+    "upper_back",
+    "core",
+    "forearms"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets",
+   "conditioning"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    5,
+    10
+   ]
+  },
+  "rep_s": 2,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "kettlebell",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "dumbbell",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "dumbbell-snatch",
+   "single-arm-kettlebell-swing",
+   "kettlebell-snatch"
+  ],
+  "related": [
+   "kettlebell-snatch"
+  ],
+  "intensity": 3,
+  "impact": "none",
+  "skill": 2,
+  "description": "Stand tall with one kettlebell hanging at arm's length in front of the thighs. Push the hips back to lower the bell to just above the knees, then snap the hips forward and pull the bell up close to the body, punching the hand through so it lands on the back of the wrist overhead. Lower it back to the hang and repeat, then change arms.",
+  "cues": [
+   "Start every rep from the hang, not from the floor.",
+   "Keep the bell close so it does not crash on the wrist.",
+   "Finish with the arm locked and the biceps by the ear."
+  ],
+  "confidence": "high",
+  "notes": "Merged from: Kettlebell Hang Snatch."
+ },
+ "single-arm-kettlebell-push-press": {
+  "kind": "strength",
+  "patterns": [
+   "push_vertical"
+  ],
+  "targets": {
+   "primary": [
+    "shoulders",
+    "triceps"
+   ],
+   "secondary": [
+    "quads",
+    "glutes",
+    "core"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "strength_sets",
+   "conditioning"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    6,
+    10
+   ]
+  },
+  "rep_s": 2,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "kettlebell",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "dumbbell",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "single-arm-dumbbell-push-press",
+   "single-arm-press"
+  ],
+  "related": [
+   "single-arm-dumbbell-push-press",
+   "double-kettlebell-push-press"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Stand with one kettlebell held in the rack position at the shoulder, the bell resting on the outside of the forearm. Bend the knees a little, then straighten the legs fast and use that drive to press the bell overhead until the arm is locked. Lower it back to the rack and repeat, then change arms.",
+  "cues": [
+   "Dip straight down with the heels flat.",
+   "Press while the legs are still driving.",
+   "Keep the ribs down when the arm is overhead."
+  ],
+  "confidence": "high",
+  "notes": "Merged from: Kettlebell Push Press, Single Kettlebell Push Press."
+ },
+ "single-arm-kettlebell-swing": {
+  "kind": "power",
+  "patterns": [
+   "hinge"
+  ],
+  "targets": {
+   "primary": [
+    "glutes",
+    "hamstrings"
+   ],
+   "secondary": [
+    "core",
+    "forearms",
+    "shoulders",
+    "lower_back"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "conditioning"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "either",
+  "dose_modes": [
+   "reps",
+   "work_time"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    15
+   ],
+   "work_s": [
+    30,
+    45
+   ]
+  },
+  "rep_s": 1.5,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "kettlebell",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "dumbbell",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "russian-kettlebell-swing",
+   "kettlebell-swing"
+  ],
+  "related": [
+   "kettlebell-swing",
+   "russian-kettlebell-swing"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Stand with the feet a little wider than the hips and one kettlebell held in one hand. Hike the bell back between the legs, then drive the hips forward hard so it floats up to chest height with a straight arm. Let it swing back down and repeat; switch hands at the top, or finish one side and then the other.",
+  "cues": [
+   "The power comes from the hips, not the arm.",
+   "Keep the back flat as the bell passes between the legs.",
+   "Do not let the shoulder twist with the bell."
+  ],
+  "confidence": "high",
+  "notes": "Many aliases are hand-to-hand alternating swings, so side_mode is either."
+ },
+ "single-arm-kettlebell-thruster": {
+  "kind": "strength",
+  "patterns": [
+   "squat",
+   "push_vertical"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "glutes",
+    "shoulders"
+   ],
+   "secondary": [
+    "triceps",
+    "core",
+    "obliques"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "strength_sets",
+   "conditioning"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    6,
+    10
+   ]
+  },
+  "rep_s": 2.5,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "kettlebell",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "dumbbell",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "single-arm-dumbbell-thruster",
+   "goblet-thruster"
+  ],
+  "related": [
+   "goblet-thruster",
+   "single-arm-dumbbell-thruster"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Stand with one kettlebell in the rack position at the shoulder. Squat down until the hips are below the knees, then stand up fast and use that drive to press the bell overhead in one movement. Bring it back to the shoulder as you go into the next squat, then change arms after the set.",
+  "cues": [
+   "Keep the elbow tight to the ribs in the squat.",
+   "Start the press as the hips reach full extension.",
+   "Keep the chest up and resist leaning to one side."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "single-kettlebell-bulgarian-split-squat": {
+  "kind": "strength",
+  "patterns": [
+   "lunge"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "hamstrings",
+    "hip_flexors",
+    "core"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    6,
+    12
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 20,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "kettlebell",
+     "count": 1
+    },
+    {
+     "item": "bench",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "dumbbell",
+     "count": 1
+    },
+    {
+     "item": "bench",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "kettlebell",
+     "count": 1
+    },
+    {
+     "item": "chair",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "dumbbell-bulgarian-split-squat",
+   "bulgarian-split-squat",
+   "dumbbell-split-squat"
+  ],
+  "related": [
+   "bulgarian-split-squat",
+   "dumbbell-bulgarian-split-squat",
+   "front-rack-bulgarian-split-squat"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Stand a long step in front of a bench with the top of the back foot resting on it, holding one kettlebell at the chest by the horns. Lower the hips straight down until the back knee is near the floor, then push through the front foot to stand. Do all reps on one leg, then change legs.",
+  "cues": [
+   "Keep most of the weight on the front foot.",
+   "Keep the chest tall behind the bell.",
+   "Lower slowly and do not let the front knee cave in."
+  ],
+  "confidence": "medium",
+  "notes": "The gym does not say how the bell is held; written as held at the chest."
+ },
+ "single-leg-kettlebell-glute-bridge": {
+  "kind": "strength",
+  "patterns": [
+   "bridge"
+  ],
+  "targets": {
+   "primary": [
+    "glutes",
+    "hamstrings"
+   ],
+   "secondary": [
+    "core",
+    "lower_back"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "supine",
+  "end_position": "supine",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "reps",
+   "hold"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    12
+   ],
+   "hold_s": [
+    15,
+    30
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "kettlebell",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "dumbbell",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "single-leg-glute-bridge",
+   "dumbbell-hip-thrust"
+  ],
+  "related": [
+   "single-leg-glute-bridge"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Lie on your back with one knee bent and that foot flat on the floor, the other leg lifted, and a kettlebell resting on the hips. Push through the heel of the planted foot to lift the hips until the body is straight from knee to shoulder. Lower slowly and repeat, then change legs.",
+  "cues": [
+   "Hold the bell steady with both hands.",
+   "Drive through the heel, not the toes.",
+   "Keep the hips level at the top."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "single-leg-kettlebell-romanian-deadlift": {
+  "kind": "strength",
+  "patterns": [
+   "hinge",
+   "balance"
+  ],
+  "targets": {
+   "primary": [
+    "hamstrings",
+    "glutes"
+   ],
+   "secondary": [
+    "lower_back",
+    "core",
+    "ankles"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    6,
+    10
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "kettlebell",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "dumbbell",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "single-leg-romanian-deadlift",
+   "single-leg-rdl-box-variation"
+  ],
+  "related": [
+   "single-leg-romanian-deadlift"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Stand on one leg with a kettlebell in the opposite hand. Hinge at the hip so the chest tips forward and the free leg reaches straight back, lowering the bell toward the floor with a flat back. Stand back up by driving the hips forward, then repeat and change legs.",
+  "cues": [
+   "Keep a soft bend in the standing knee.",
+   "Keep the hips square to the floor.",
+   "Move slowly enough to keep your balance."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "front-rack-carry": {
+  "kind": "strength",
+  "patterns": [
+   "carry"
+  ],
+  "targets": {
+   "primary": [
+    "core",
+    "upper_back"
+   ],
+   "secondary": [
+    "shoulders",
+    "biceps",
+    "forearms"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "strength_sets",
+   "conditioning"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "distance"
+  ],
+  "default_mode": "distance",
+  "typical": {
+   "distance_m": [
+    20,
+    60
+   ]
+  },
+  "rep_s": null,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "kettlebell",
+     "count": 2
+    },
+    {
+     "item": "open_floor",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "dumbbell",
+     "count": 2
+    },
+    {
+     "item": "open_floor",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "dumbbell-front-rack-hold",
+   "double-kettlebell-front-rack-hold",
+   "farmer-carry"
+  ],
+  "related": [
+   "double-kettlebell-front-rack-walk",
+   "dumbbell-front-rack-hold"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Hold two dumbbells or kettlebells at the shoulders in the front rack, elbows forward. Walk forward with steady steps for the set distance, keeping the trunk tall. Lower the weights with control at the end.",
+  "cues": [
+   "Keep the elbows tight and the wrists straight.",
+   "Stand tall; do not lean back.",
+   "Breathe in short breaths behind a braced trunk."
+  ],
+  "confidence": "high",
+  "notes": "Merged from: Dumbbell Front Rack Carry, Front Rack Carry, Kettlebell Front Rack Walk."
+ },
+ "double-kettlebell-front-rack-walk": {
+  "kind": "strength",
+  "patterns": [
+   "carry"
+  ],
+  "targets": {
+   "primary": [
+    "core",
+    "hip_flexors",
+    "upper_back"
+   ],
+   "secondary": [
+    "shoulders",
+    "biceps",
+    "quads"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "alternating",
+  "dose_modes": [
+   "reps",
+   "distance"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    10,
+    20
+   ],
+   "distance_m": [
+    10,
+    30
+   ]
+  },
+  "rep_s": 1.5,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "kettlebell",
+     "count": 2
+    }
+   ],
+   [
+    {
+     "item": "dumbbell",
+     "count": 2
+    }
+   ]
+  ],
+  "substitutes": [
+   "dumbbell-front-rack-hold",
+   "front-rack-carry"
+  ],
+  "related": [
+   "front-rack-carry"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Hold two kettlebells in the rack position at the shoulders. March by lifting one knee to hip height, setting the foot down, then lifting the other, in place or slowly moving forward. Keep the trunk still and upright the whole time.",
+  "cues": [
+   "Lift the knee without leaning back.",
+   "Keep the elbows tight to the ribs.",
+   "Set each foot down softly and under control."
+  ],
+  "confidence": "medium",
+  "notes": "The alias 'Front Rack Marches' suggests a high-knee march, written here as done in place (no open_floor). If it is a plain walk, it is the same exercise as front-rack-carry."
+ },
+ "double-overhead-kettlebell-carry": {
+  "kind": "strength",
+  "patterns": [
+   "carry"
+  ],
+  "targets": {
+   "primary": [
+    "shoulders",
+    "core"
+   ],
+   "secondary": [
+    "triceps",
+    "upper_back",
+    "traps"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "distance"
+  ],
+  "default_mode": "distance",
+  "typical": {
+   "distance_m": [
+    15,
+    40
+   ]
+  },
+  "rep_s": null,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "kettlebell",
+     "count": 2
+    },
+    {
+     "item": "open_floor",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "dumbbell",
+     "count": 2
+    },
+    {
+     "item": "open_floor",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "single-arm-overhead-carry"
+  ],
+  "related": [
+   "single-arm-overhead-carry"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Press two kettlebells overhead and lock both arms straight. Walk forward with short, steady steps while the bells stay over the shoulders. Bring them down to the shoulders and then to the floor at the end.",
+  "cues": [
+   "Lock the elbows and push up into the bells.",
+   "Keep the ribs down so the back does not arch.",
+   "Take short steps to keep the bells steady."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "burpee-over-kettlebell": {
+  "kind": "cardio",
+  "patterns": [
+   "jump",
+   "push_horizontal"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "chest",
+    "shoulders"
+   ],
+   "secondary": [
+    "core",
+    "triceps",
+    "glutes",
+    "calves"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "conditioning"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    5,
+    15
+   ]
+  },
+  "rep_s": 4,
+  "setup_s": 10,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "burpee",
+   "burpee-over-line"
+  ],
+  "related": [
+   "burpee-over-dumbbell",
+   "lateral-burpee-over-kettlebell"
+  ],
+  "intensity": 3,
+  "impact": "high",
+  "skill": 1,
+  "description": "Stand facing a kettlebell on the floor. Drop down, put your hands on the floor and jump the feet back to lower the chest to the floor. Push up, jump the feet back in, then jump over the kettlebell with both feet and turn to face it for the next rep.",
+  "cues": [
+   "Land softly with bent knees.",
+   "Keep the bell close so the jump stays short.",
+   "Keep a steady rhythm rather than rushing."
+  ],
+  "confidence": "medium",
+  "notes": "The gym does not say if the jump goes forward or sideways; lateral-burpee-over-kettlebell is the sideways version. The kettlebell is only an obstacle to clear; any low object will do, so no equipment is listed."
+ },
+ "kb-tibialis-raise-heels-on-box": {
+  "kind": "strength",
+  "patterns": [
+   "isolation_lower"
+  ],
+  "targets": {
+   "primary": [
+    "shins",
+    "ankles"
+   ],
+   "secondary": [
+    "feet"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "on_bench",
+  "end_position": "on_bench",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    10,
+    20
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 20,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "box",
+     "count": 1
+    },
+    {
+     "item": "kettlebell",
+     "count": 2
+    }
+   ],
+   [
+    {
+     "item": "box",
+     "count": 1
+    },
+    {
+     "item": "kettlebell",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "bench",
+     "count": 1
+    },
+    {
+     "item": "kettlebell",
+     "count": 2
+    }
+   ]
+  ],
+  "substitutes": [
+   "wall-tibialis-raise"
+  ],
+  "related": [],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Sit on top of a large box with the knees bent high and both heels on its front edge, so the front of each foot hangs off. Hook a light kettlebell over the toes of each foot and lean back on the hands. Keeping the heels on the box, pull the toes up toward the shins as far as you can, pause, then lower them slowly.",
+  "cues": [
+   "Lift with the front of the shins, not the knees.",
+   "Hold the top for a short count.",
+   "Lower slowly through the full range."
+  ],
+  "confidence": "high",
+  "notes": "The clip shows a deep plyo box: the person sits on its top and the heels rest on the front edge of the same box, with one kettlebell over each foot. One kettlebell over both feet also works. A chair is too small for it. Position on_bench: sitting on a box."
+ },
+ "lateral-burpee-over-kettlebell": {
+  "kind": "cardio",
+  "patterns": [
+   "jump",
+   "push_horizontal"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "chest",
+    "shoulders"
+   ],
+   "secondary": [
+    "core",
+    "triceps",
+    "glutes",
+    "calves"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "conditioning"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    5,
+    15
+   ]
+  },
+  "rep_s": 4,
+  "setup_s": 10,
+  "load": "bodyweight",
+  "loadable": false,
+  "equipment": [],
+  "substitutes": [
+   "burpee-over-line",
+   "burpee"
+  ],
+  "related": [
+   "lateral-burpee-over-dumbbell",
+   "burpee-over-kettlebell"
+  ],
+  "intensity": 3,
+  "impact": "high",
+  "skill": 1,
+  "description": "Stand beside a kettlebell on the floor. Drop down, put your hands on the floor and jump the feet back to lower the chest to the floor. Push up, jump the feet back in, then jump sideways over the bell with both feet and land ready for the next rep.",
+  "cues": [
+   "Keep the hips square as you jump sideways.",
+   "Land softly on both feet.",
+   "Stay close to the bell so the jump is short."
+  ],
+  "confidence": "high",
+  "notes": "The kettlebell is only an obstacle to clear; any low object will do, so no equipment is listed."
+ },
+ "single-leg-rdl-box-variation": {
+  "kind": "strength",
+  "patterns": [
+   "hinge"
+  ],
+  "targets": {
+   "primary": [
+    "hamstrings",
+    "glutes"
+   ],
+   "secondary": [
+    "lower_back",
+    "hips",
+    "core"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    6,
+    12
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 20,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "box",
+     "count": 1
+    },
+    {
+     "item": "kettlebell",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "bench",
+     "count": 1
+    },
+    {
+     "item": "kettlebell",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "chair",
+     "count": 1
+    },
+    {
+     "item": "dumbbell",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "single-leg-kettlebell-romanian-deadlift",
+   "single-leg-romanian-deadlift"
+  ],
+  "related": [],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Stand on one leg with the top of the other foot resting on a box behind you, a kettlebell hanging in one hand. Push the hips back and lower the chest toward level with a flat back while the weight travels down beside the standing leg, then drive the hips forward to stand. Do all reps on one leg, then change legs.",
+  "cues": [
+   "Keep the hips facing straight ahead.",
+   "Keep a slight bend in the standing knee.",
+   "Reach the hips back instead of folding the chest down."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "weighted-long-split-lunge-grounded": {
+  "kind": "strength",
+  "patterns": [
+   "lunge"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "knees"
+   ],
+   "secondary": [
+    "glutes",
+    "hip_flexors",
+    "ankles"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    6,
+    10
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "kettlebell",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "dumbbell",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "atg-split-squat",
+   "dumbbell-split-squat"
+  ],
+  "related": [],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Stand in a long split stance with both feet on the floor, the back leg far behind on the ball of the foot, a kettlebell hanging in one hand. Sink the hips slowly down and forward until the front knee passes the toes and the back knee nears the floor, then drive back up through the front foot. Do all reps on one side, then change legs.",
+  "cues": [
+   "Keep the whole front foot on the floor.",
+   "Let the front knee travel forward over the toes.",
+   "Stay tall and go only as deep as you control."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "couch-stretch-lunges-weighted": {
+  "kind": "stretch",
+  "patterns": [
+   "stretch"
+  ],
+  "targets": {
+   "primary": [
+    "hip_flexors",
+    "quads"
+   ],
+   "secondary": [
+    "shoulders",
+    "core",
+    "glutes"
+   ]
+  },
+  "fits": [
+   "cool_down"
+  ],
+  "position": "kneeling",
+  "end_position": "kneeling",
+  "side_mode": "one_then_other",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    6,
+    10
+   ]
+  },
+  "rep_s": 4,
+  "setup_s": 20,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "box",
+     "count": 1
+    },
+    {
+     "item": "kettlebell",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "wall",
+     "count": 1
+    },
+    {
+     "item": "kettlebell",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "couch",
+     "count": 1
+    },
+    {
+     "item": "dumbbell",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "couch-stretch-lunges",
+   "couch-stretch"
+  ],
+  "related": [],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 2,
+  "description": "Kneel with the back shin raised up against a box or wall and the front foot flat ahead. Hold a weight straight overhead with the arm on the back-leg side, keep the chest tall and slowly drive the hips forward, pause, then return. Do all reps on one side, then change sides.",
+  "cues": [
+   "Squeeze the glute of the back leg as you move forward.",
+   "Keep the ribs down under the weight.",
+   "Move slowly and pause in the stretch."
+  ],
+  "confidence": "high",
+  "notes": "Not given hold_sequence: the move is done for reps. Not given warm_up: it is loaded and no source shows it in a warm up; a slow stretch with a light weight fits cool_down."
+ },
+ "medicine-ball-box-step-over": {
+  "kind": "strength",
+  "patterns": [
+   "lunge"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "hamstrings",
+    "core",
+    "calves"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "conditioning"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "alternating",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    5,
+    12
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 20,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "medicine_ball",
+     "count": 1
+    },
+    {
+     "item": "box",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "dumbbell",
+     "count": 1
+    },
+    {
+     "item": "box",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "box-step-over",
+   "single-dumbbell-box-step-over"
+  ],
+  "related": [
+   "box-step-over"
+  ],
+  "intensity": 2,
+  "impact": "low",
+  "skill": 1,
+  "description": "Stand facing a box holding a medicine ball at the chest. Step up onto the box, stand tall, then step down on the other side. Turn and repeat with the other leg leading.",
+  "cues": [
+   "Drive through the heel of the top foot.",
+   "Step down under control, not with a drop.",
+   "Keep the ball tight to the body."
+  ],
+  "confidence": "high",
+  "notes": "reps are per leg. Merged from: Box Step Over With Wall Ball."
+ },
+ "medicine-ball-box-step-up": {
+  "kind": "strength",
+  "patterns": [
+   "lunge"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "hamstrings",
+    "core"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "either",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    6,
+    12
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 20,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "medicine_ball",
+     "count": 1
+    },
+    {
+     "item": "box",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "dumbbell",
+     "count": 1
+    },
+    {
+     "item": "box",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "box-step-up",
+   "goblet-box-step-up"
+  ],
+  "related": [
+   "box-step-up",
+   "medicine-ball-box-step-over"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Stand facing a box holding a medicine ball at the chest. Step up with one foot and stand tall on top, then step back down the way you came. Repeat on the same leg or switch legs each rep.",
+  "cues": [
+   "Push through the foot on the box, not the one on the floor.",
+   "Keep the chest up behind the ball.",
+   "Lower yourself slowly."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "medicine-ball-clean": {
+  "kind": "power",
+  "patterns": [
+   "olympic"
+  ],
+  "targets": {
+   "primary": [
+    "glutes",
+    "hamstrings",
+    "quads"
+   ],
+   "secondary": [
+    "upper_back",
+    "core",
+    "shoulders"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "conditioning"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    15
+   ]
+  },
+  "rep_s": 2,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "medicine_ball",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "slam_ball",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "dumbbell-power-clean",
+   "medicine-ball-squat-clean"
+  ],
+  "related": [
+   "medicine-ball-squat-clean"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Stand with a medicine ball on the floor between the feet. Squat down to grip it with flat back, then drive the hips up fast and pull the ball up close to the body, turning the hands under it to catch it at the chest in a quarter squat. Stand tall, lower the ball to the floor and repeat.",
+  "cues": [
+   "Let the hips do the work, then pull with the arms.",
+   "Keep the ball close to the body.",
+   "Drop the elbows under the ball to catch it."
+  ],
+  "confidence": "medium",
+  "notes": "The gym does not say how deep the catch is; written as a catch in a partial squat to tell it apart from medicine-ball-squat-clean."
+ },
+ "medicine-ball-death-march": {
+  "kind": "strength",
+  "patterns": [
+   "lunge",
+   "locomotion"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "glutes",
+    "hamstrings"
+   ],
+   "secondary": [
+    "hip_flexors",
+    "shoulders",
+    "core"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "alternating",
+  "dose_modes": [
+   "reps",
+   "distance"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    6,
+    12
+   ],
+   "distance_m": [
+    10,
+    30
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "medicine_ball",
+     "count": 1
+    },
+    {
+     "item": "open_floor",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "double-dumbbell-walking-death-march",
+   "walking-lunge"
+  ],
+  "related": [
+   "double-dumbbell-walking-death-march"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Stand tall holding a medicine ball out in front at shoulder height with straight arms. Kick one straight leg up to touch the ball, then step that foot forward and lower into a lunge until the back knee nearly touches the floor. Stand up and repeat with the other leg as you travel forward.",
+  "cues": [
+   "Kick only as high as you can with a straight leg.",
+   "Keep the arms straight and the chest up.",
+   "Lower the back knee softly."
+  ],
+  "confidence": "medium",
+  "notes": "Read as a walking lunge with a straight-leg kick up to the ball before each step. reps are per leg."
+ },
+ "medicine-ball-knee-tuck": {
+  "kind": "strength",
+  "patterns": [
+   "core_flex"
+  ],
+  "targets": {
+   "primary": [
+    "core",
+    "hip_flexors"
+   ],
+   "secondary": [
+    "obliques"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "seated",
+  "end_position": "seated",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    10,
+    20
+   ]
+  },
+  "rep_s": 2,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "medicine_ball",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "tuck-up",
+   "supine-knee-tuck"
+  ],
+  "related": [
+   "supine-knee-tuck"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Sit on the floor and lean back a little, holding a medicine ball at the chest with the feet just off the floor. Push the legs out straight, then pull the knees back in toward the ball. Repeat without letting the feet rest on the floor.",
+  "cues": [
+   "Keep the back long; do not round over the ball.",
+   "Move the legs slowly in both directions.",
+   "Breathe out as the knees come in."
+  ],
+  "confidence": "low",
+  "notes": "The gym gives only the name. It may instead be a knee tuck with the ball held between the feet, or a plank knee tuck with the feet on the ball. Check before use."
+ },
+ "overhead-lunge-medicine-ball": {
+  "kind": "strength",
+  "patterns": [
+   "lunge"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "glutes",
+    "shoulders"
+   ],
+   "secondary": [
+    "core",
+    "triceps",
+    "upper_back"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets",
+   "conditioning"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "either",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    6,
+    12
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "medicine_ball",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "any_weight",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "dumbbell-overhead-lunge",
+   "lunge"
+  ],
+  "related": [
+   "overhead-lunge",
+   "overhead-walking-lunge"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 2,
+  "description": "Stand tall holding a medicine ball straight overhead with locked arms. Step one foot forward and lower until the back knee nearly touches the floor, then push back to standing. Repeat on the other leg, keeping the ball over the head the whole time.",
+  "cues": [
+   "Keep the arms locked and the ball over the shoulders.",
+   "Keep the trunk upright; do not lean forward.",
+   "Step long enough that the front knee stays over the foot."
+  ],
+  "confidence": "medium",
+  "notes": "The gym does not say forward, reverse or walking; written as a forward lunge in place. Any one object held overhead in both hands will do. The dumbbell option was removed: dumbbell-overhead-lunge and single-arm-overhead-lunge are separate records."
+ },
+ "medicine-ball-overhead-reaching-sit-up": {
+  "kind": "strength",
+  "patterns": [
+   "core_flex"
+  ],
+  "targets": {
+   "primary": [
+    "core",
+    "hip_flexors"
+   ],
+   "secondary": [
+    "shoulders",
+    "obliques"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "conditioning"
+  ],
+  "position": "supine",
+  "end_position": "supine",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    10,
+    20
+   ]
+  },
+  "rep_s": 2.5,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "medicine_ball",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "sit-up",
+   "abmat-sit-up"
+  ],
+  "related": [
+   "weighted-sit-up"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Lie on your back with the knees bent, holding a medicine ball on the floor above your head with straight arms. Sit all the way up while keeping the arms straight, finishing with the ball reaching up over the head. Roll back down with control until the ball touches the floor behind you.",
+  "cues": [
+   "Keep the arms straight the whole time.",
+   "Curl up one part of the spine at a time.",
+   "Lower slowly rather than falling back."
+  ],
+  "confidence": "medium",
+  "notes": ""
+ },
+ "medicine-ball-press-to-target": {
+  "kind": "strength",
+  "patterns": [
+   "push_vertical"
+  ],
+  "targets": {
+   "primary": [
+    "shoulders",
+    "triceps"
+   ],
+   "secondary": [
+    "core",
+    "upper_back"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    10,
+    15
+   ]
+  },
+  "rep_s": 2,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "medicine_ball",
+     "count": 1
+    },
+    {
+     "item": "wall",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "dumbbell-strict-press",
+   "kettlebell-strict-press"
+  ],
+  "related": [
+   "wall-ball"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Stand facing a wall holding a medicine ball at the chest, with a target mark high on the wall above you. Press the ball straight up to touch the target, then bring it back to the chest. Repeat at a steady pace.",
+  "cues": [
+   "Keep the elbows under the ball at the chest.",
+   "Press straight up, not forward.",
+   "Keep the legs still; the arms do the work."
+  ],
+  "confidence": "medium",
+  "notes": "Read as a wall-ball drill: a strict press up to the target without a squat or a throw."
+ },
+ "medicine-ball-run": {
+  "kind": "cardio",
+  "patterns": [
+   "locomotion",
+   "carry"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "calves",
+    "core"
+   ],
+   "secondary": [
+    "glutes",
+    "hamstrings",
+    "shoulders",
+    "biceps"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "conditioning"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "distance"
+  ],
+  "default_mode": "distance",
+  "typical": {
+   "distance_m": [
+    200,
+    400
+   ]
+  },
+  "rep_s": null,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "medicine_ball",
+     "count": 1
+    },
+    {
+     "item": "run_route",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "run",
+   "weighted-run"
+  ],
+  "related": [
+   "run",
+   "weighted-run"
+  ],
+  "intensity": 3,
+  "impact": "low",
+  "skill": 1,
+  "description": "Hold a medicine ball against your chest with both arms. Run the set distance at a steady pace while keeping the ball tight to the body. Slow to a walk at the end.",
+  "cues": [
+   "Hug the ball close so it does not bounce.",
+   "Take short, quick steps.",
+   "Keep the trunk upright."
+  ],
+  "confidence": "medium",
+  "notes": "May be the same exercise as weighted-run when that run is done with a medicine ball."
+ },
+ "medicine-ball-single-leg-v-up": {
+  "kind": "strength",
+  "patterns": [
+   "core_flex"
+  ],
+  "targets": {
+   "primary": [
+    "core",
+    "hip_flexors"
+   ],
+   "secondary": [
+    "obliques",
+    "shoulders"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "supine",
+  "end_position": "supine",
+  "side_mode": "alternating",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    6,
+    12
+   ]
+  },
+  "rep_s": 2.5,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "medicine_ball",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "single-leg-v-up",
+   "v-up"
+  ],
+  "related": [
+   "single-leg-v-up",
+   "weighted-v-up"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Lie on your back with the legs straight, holding a medicine ball overhead with straight arms. Lift the trunk and one straight leg at the same time and touch the ball to the foot. Lower both back down with control and repeat with the other leg.",
+  "cues": [
+   "Keep the arms and the moving leg straight.",
+   "Press the resting leg into the floor.",
+   "Lower slowly to the floor."
+  ],
+  "confidence": "medium",
+  "notes": "reps are per leg."
+ },
+ "medicine-ball-squat": {
+  "kind": "strength",
+  "patterns": [
+   "squat"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "hamstrings",
+    "core",
+    "upper_back"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "strength_sets"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    10,
+    20
+   ]
+  },
+  "rep_s": 3,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "medicine_ball",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "dumbbell",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "kettlebell",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "goblet-squat",
+   "squat"
+  ],
+  "related": [
+   "wall-ball"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Stand with the feet about shoulder width apart, holding a medicine ball at the chest. Push the hips back and bend the knees to squat until the hips are below the knees. Stand back up and repeat.",
+  "cues": [
+   "Keep the chest up and the ball close.",
+   "Push the knees out over the toes.",
+   "Keep the heels on the floor."
+  ],
+  "confidence": "medium",
+  "notes": "Merged from: Wall Ball Front Squat."
+ },
+ "medicine-ball-squat-clean": {
+  "kind": "power",
+  "patterns": [
+   "olympic",
+   "squat"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "glutes",
+    "hamstrings"
+   ],
+   "secondary": [
+    "upper_back",
+    "core",
+    "shoulders"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "conditioning"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    15
+   ]
+  },
+  "rep_s": 2.5,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "medicine_ball",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "slam_ball",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "kettlebell-squat-clean",
+   "medicine-ball-clean"
+  ],
+  "related": [
+   "kettlebell-squat-clean"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Stand with a medicine ball on the floor between the feet. Grip it with a flat back, then drive the hips up and pull the ball up close to the body, dropping under it to catch it at the chest in a full squat. Stand up, lower the ball to the floor and repeat.",
+  "cues": [
+   "Extend the hips fully before you pull.",
+   "Catch the ball high on the chest with the elbows under it.",
+   "Sit straight down into the squat."
+  ],
+  "confidence": "high",
+  "notes": ""
+ },
+ "medicine-ball-squat-clean-and-hold": {
+  "kind": "power",
+  "patterns": [
+   "olympic",
+   "squat"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "glutes",
+    "hips"
+   ],
+   "secondary": [
+    "upper_back",
+    "core",
+    "ankles"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    5,
+    10
+   ]
+  },
+  "rep_s": 5,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "medicine_ball",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "medicine-ball-squat",
+   "medicine-ball-squat-clean"
+  ],
+  "related": [
+   "medicine-ball-squat-clean",
+   "medicine-ball-squat"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Do a medicine ball squat clean: pull the ball from the floor and catch it at the chest in a full squat. Stay at the bottom of the squat and hold for a few seconds with the chest up. Stand up, return the ball to the floor and repeat.",
+  "cues": [
+   "Sit tall in the bottom with the heels down.",
+   "Push the knees out with the elbows.",
+   "Keep the ball close to the chest during the hold."
+  ],
+  "confidence": "medium",
+  "notes": "The gym name joins squat cleans and a squat hold; it may be a warm-up pairing of two exercises rather than one. Written as a clean with a short hold at the bottom; rep_s includes the hold."
+ },
+ "medicine-ball-squat-press-out": {
+  "kind": "strength",
+  "patterns": [
+   "squat"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "shoulders",
+    "core",
+    "upper_back"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    8,
+    15
+   ]
+  },
+  "rep_s": 4,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "medicine_ball",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "any_weight",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "squat",
+   "squat-with-plate-press-out"
+  ],
+  "related": [
+   "squat-with-plate-press-out",
+   "medicine-ball-squat"
+  ],
+  "intensity": 1,
+  "impact": "none",
+  "skill": 1,
+  "description": "Stand with the feet about shoulder width apart, holding a medicine ball at the chest. Squat down, and at the bottom press the ball straight out in front of you until the arms are straight. Bring it back to the chest and stand up.",
+  "cues": [
+   "Press the ball out slowly and keep the chest up.",
+   "Stay deep while the arms move.",
+   "Keep the heels on the floor."
+  ],
+  "confidence": "medium",
+  "notes": "Where the press happens (bottom or top) is not stated; written as a press at the bottom, as a squat warm-up drill."
+ },
+ "medicine-ball-thruster": {
+  "kind": "strength",
+  "patterns": [
+   "squat",
+   "push_vertical"
+  ],
+  "targets": {
+   "primary": [
+    "quads",
+    "glutes",
+    "shoulders"
+   ],
+   "secondary": [
+    "triceps",
+    "core",
+    "upper_back"
+   ]
+  },
+  "fits": [
+   "warm_up",
+   "circuit",
+   "conditioning"
+  ],
+  "position": "standing",
+  "end_position": "standing",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    10,
+    20
+   ]
+  },
+  "rep_s": 2,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "medicine_ball",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "slam_ball",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "goblet-thruster",
+   "dumbbell-thruster"
+  ],
+  "related": [
+   "wall-ball"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Stand with the feet about shoulder width apart, holding a medicine ball at the chest with the elbows under it. Squat until the hips are below the knees, then stand up fast and press the ball straight overhead in one movement. Bring it back to the chest as you go into the next squat.",
+  "cues": [
+   "Drive up from the heels and press as the hips open.",
+   "Lock the arms with the ball over the head.",
+   "Keep the elbows under the ball at the chest."
+  ],
+  "confidence": "high",
+  "notes": "Like a wall ball without the throw."
+ },
+ "medicine-ball-toss-sit-up": {
+  "kind": "strength",
+  "patterns": [
+   "core_flex"
+  ],
+  "targets": {
+   "primary": [
+    "core",
+    "hip_flexors"
+   ],
+   "secondary": [
+    "shoulders",
+    "triceps",
+    "chest"
+   ]
+  },
+  "fits": [
+   "circuit",
+   "conditioning"
+  ],
+  "position": "supine",
+  "end_position": "supine",
+  "side_mode": "both",
+  "dose_modes": [
+   "reps"
+  ],
+  "default_mode": "reps",
+  "typical": {
+   "reps": [
+    10,
+    20
+   ]
+  },
+  "rep_s": 2.5,
+  "setup_s": 10,
+  "load": "external",
+  "loadable": true,
+  "equipment": [
+   [
+    {
+     "item": "medicine_ball",
+     "count": 1
+    },
+    {
+     "item": "wall",
+     "count": 1
+    }
+   ]
+  ],
+  "substitutes": [
+   "weighted-sit-up",
+   "sit-up"
+  ],
+  "related": [
+   "weighted-sit-up"
+  ],
+  "intensity": 2,
+  "impact": "none",
+  "skill": 1,
+  "description": "Lie on your back facing a wall, knees bent and feet near the wall, holding a medicine ball at the chest. Sit up and throw the ball against the wall with both hands as you rise, then catch it on the rebound. Roll back down with the ball and repeat.",
+  "cues": [
+   "Use the sit up to power the throw.",
+   "Catch the ball with soft elbows.",
+   "Lower back down with control."
+  ],
+  "confidence": "medium",
+  "notes": "May be done with a partner instead of a wall; written with a wall for home use."
+ }
+}

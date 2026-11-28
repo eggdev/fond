@@ -1,0 +1,19 @@
+{
+  "id": "side-planks",
+  "name": "Side Plank",
+  "kind": "strength",
+  "position": "side_plank",
+  "end_position": "side_plank",
+  "targets": ["obliques", "core", "shoulders", "hips"],
+  "unilateral": true,
+  "description": "Lie on one side propped on the forearm, elbow under the shoulder. Lift the hips so the body is straight from head to feet, reach the top arm toward the ceiling and hold, then change sides.",
+  "cues": ["Push the floor away with the bottom forearm.", "Keep the hips high and in line.", "Rest the bottom knee down to make it easier."],
+  "mode": "hold",
+  "rep_s": null,
+  "equipment": [],
+  "videos": ["37cee34657e24d9ca00aeaa05f593173"],
+  "animation": {"status": "done", "motion": "own", "limits": ""},
+  "same_as": {"library_id": "side-forearm-plank", "mobility_id": null},
+  "confidence": "high",
+  "notes": "Filmed from the front at an angle; the coach holds still on the right forearm with the feet stacked and the top arm up. Held 30 to 60 s per side. The first-library side-forearm-plank has no motion file."
+}

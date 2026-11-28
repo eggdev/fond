@@ -1,0 +1,34 @@
+{
+ "title": "Hip mobility with long holds, 25 minutes",
+ "request": {"minutes": 25, "focus": ["hips"], "style": "slow mobility, long holds", "notes": "Warm the hips with easy movement, then hold the big hip stretches. The couch stretch uses the couch."},
+ "blocks": [
+  {"kind": "warm_up", "title": "Move the hips",
+   "items": [
+    {"exercise_id": "cat-cow", "mode": "work_time", "work_s": 60},
+    {"exercise_id": "90-90-hip-switches", "mode": "work_time", "work_s": 45},
+    {"exercise_id": "leg-swings", "mode": "reps", "reps": 10},
+    {"exercise_id": "alt-gate-openers", "mode": "reps", "reps": 6},
+    {"exercise_id": "deep-squat-shifts", "mode": "work_time", "work_s": 45}
+   ]},
+  {"kind": "hold_sequence", "title": "Long hip holds",
+   "items": [
+    {"exercise_id": "couch-stretch", "mode": "hold", "hold_s": 75},
+    {"exercise_id": "lizard-pose", "mode": "hold", "hold_s": 45},
+    {"exercise_id": "half-split", "mode": "hold", "hold_s": 40},
+    {"exercise_id": "pigeon-pose", "mode": "hold", "hold_s": 75},
+    {"exercise_id": "garland-pose", "mode": "hold", "hold_s": 75},
+    {"exercise_id": "bound-angle-pose", "mode": "hold", "hold_s": 75},
+    {"exercise_id": "supine-hamstring-stretch", "mode": "hold", "hold_s": 40},
+    {"exercise_id": "happy-baby", "mode": "hold", "hold_s": 60},
+    {"exercise_id": "thread-the-needle", "mode": "hold", "hold_s": 30},
+    {"exercise_id": "puppy-pose", "mode": "hold", "hold_s": 60}
+   ]},
+  {"kind": "cool_down", "title": "Settle",
+   "items": [
+    {"exercise_id": "supine-spinal-twist", "mode": "hold", "hold_s": 30},
+    {"exercise_id": "knees-to-chest-pose", "mode": "hold", "hold_s": 40},
+    {"exercise_id": "reclined-bound-angle-pose", "mode": "hold", "hold_s": 60},
+    {"exercise_id": "corpse-pose", "mode": "hold", "hold_s": 90}
+   ]}
+ ]
+}

@@ -1,0 +1,697 @@
+{
+  "video_id": "W-Jqbw0BWX0",
+  "title": "10 Min Cardio Yoga Workout | The Only Full Body Workout You Need In A Pinch",
+  "url": "https://www.youtube.com/watch?v=W-Jqbw0BWX0",
+  "duration_s": 721,
+  "workout_start_s": 46,
+  "workout_end_s": 671,
+  "style": "fusion",
+  "focus": [
+    "full_body",
+    "quads",
+    "core",
+    "shoulders"
+  ],
+  "equipment": [],
+  "notes": "Cardio yoga that links sun salutation flows with toning moves. The chair squat and crescent lunge block is done first with the right leg stepping back, then with the left leg stepping back. Sides are named by the leg that steps back and drives up.",
+  "segments": [
+    {
+      "n": 1,
+      "start_s": 46,
+      "end_s": 66,
+      "phase": "warmup",
+      "name": "Seated Arm Raise",
+      "exercise_id": "seated-overhead-reach",
+      "kind": "breath",
+      "mode": "reps",
+      "position": "seated",
+      "side": "both",
+      "reps": 3,
+      "targets": [
+        "shoulders",
+        "spine"
+      ],
+      "description": "Sit tall at the back of the mat. Breathe in and reach both arms up, then breathe out and bring the hands to the heart.",
+      "cues": [
+        "Deepen each breath in"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 2,
+      "start_s": 66,
+      "end_s": 92,
+      "phase": "warmup",
+      "name": "Downward-Facing Dog",
+      "exercise_id": "downward-facing-dog",
+      "kind": "yoga_pose",
+      "mode": "hold",
+      "position": "downward_dog",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "hamstrings",
+        "calves",
+        "shoulders"
+      ],
+      "description": "Come to hands and knees, tuck the toes, and press the hips up and back so the body makes an upside-down V.",
+      "cues": [
+        "Stretch out the feet, ankles, backs of the legs and shoulders",
+        "Breathe deeply"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 3,
+      "start_s": 92,
+      "end_s": 137,
+      "phase": "main",
+      "name": "Plank to Side Plank",
+      "exercise_id": "plank-to-side-plank",
+      "kind": "strength",
+      "mode": "flow",
+      "position": "plank",
+      "side": "both",
+      "reps": null,
+      "sequence": [
+        "High Plank",
+        "Side Plank",
+        "High Plank",
+        "Side Plank",
+        "High Plank",
+        "Hips to Heels"
+      ],
+      "targets": [
+        "core",
+        "obliques",
+        "shoulders"
+      ],
+      "description": "Bend the knees and shoot forward into a high plank. Open into a side plank on one side, return to plank, open to the other side, return to plank, then bend the knees and sit the hips back toward the heels. Repeat.",
+      "cues": [
+        "Pull the navel in toward the spine",
+        "Keep breathing"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 4,
+      "start_s": 137,
+      "end_s": 153,
+      "phase": "main",
+      "name": "Vinyasa",
+      "exercise_id": "vinyasa",
+      "kind": "yoga_pose",
+      "mode": "flow",
+      "position": "plank",
+      "side": "both",
+      "reps": null,
+      "sequence": [
+        "Plank",
+        "Chaturanga",
+        "Upward-Facing Dog",
+        "Downward-Facing Dog"
+      ],
+      "targets": [
+        "arms",
+        "chest",
+        "spine",
+        "shoulders"
+      ],
+      "description": "From plank, lower down through Chaturanga. Breathe in to Upward-Facing Dog, then breathe out and push back to Downward-Facing Dog.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 5,
+      "start_s": 153,
+      "end_s": 175,
+      "phase": "main",
+      "name": "Hop Forward to Mountain Pose",
+      "exercise_id": "hop-forward-to-mountain-pose",
+      "kind": "yoga_pose",
+      "mode": "flow",
+      "position": "standing",
+      "side": "both",
+      "reps": null,
+      "sequence": [
+        "Hop Forward",
+        "Halfway Lift",
+        "Forward Fold",
+        "Upward Salute",
+        "Hands to Heart"
+      ],
+      "targets": [
+        "hamstrings",
+        "spine",
+        "shoulders"
+      ],
+      "description": "From Downward-Facing Dog, hop the feet to the front of the mat. Lift halfway with a long spine, fold forward, then stand up tall reaching the arms up and bring the hands to the heart.",
+      "cues": [
+        "Lengthen the spine on the halfway lift"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 6,
+      "start_s": 175,
+      "end_s": 236,
+      "phase": "main",
+      "name": "Chair Pose to Plank Hop",
+      "exercise_id": "chair-pose-to-plank-hop",
+      "kind": "cardio",
+      "mode": "reps",
+      "position": "standing",
+      "side": "both",
+      "reps": null,
+      "variation": "with a push-up",
+      "targets": [
+        "full_body",
+        "quads",
+        "chest",
+        "core"
+      ],
+      "description": "Sit low into Chair Pose with the arms up. Place the hands down and hop the feet back to plank, do one push-up, then hop the feet forward and rise back into Chair Pose.",
+      "cues": [
+        "Skip the push-up and just hold plank to make it easier",
+        "Keep the hips low in the chair",
+        "Feet can be together or slightly apart"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 7,
+      "start_s": 236,
+      "end_s": 241,
+      "phase": "main",
+      "name": "Vinyasa",
+      "exercise_id": "vinyasa",
+      "kind": "yoga_pose",
+      "mode": "flow",
+      "position": "plank",
+      "side": "both",
+      "reps": null,
+      "sequence": [
+        "Chaturanga",
+        "Upward-Facing Dog",
+        "Downward-Facing Dog"
+      ],
+      "targets": [
+        "arms",
+        "chest",
+        "spine",
+        "shoulders"
+      ],
+      "description": "From plank, lower down through Chaturanga. Breathe in to Upward-Facing Dog, then breathe out to Downward-Facing Dog.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 8,
+      "start_s": 241,
+      "end_s": 248,
+      "phase": "main",
+      "name": "Downward-Facing Dog",
+      "exercise_id": "downward-facing-dog",
+      "kind": "yoga_pose",
+      "mode": "hold",
+      "position": "downward_dog",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "hamstrings",
+        "calves",
+        "shoulders"
+      ],
+      "description": "With hands and feet on the mat, lift the hips up and back so the body makes an upside-down V.",
+      "cues": [
+        "Take a breath"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 9,
+      "start_s": 248,
+      "end_s": 293,
+      "phase": "main",
+      "name": "Chair Pose Squat",
+      "exercise_id": "chair-pose",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "standing",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "quads",
+        "glutes",
+        "core"
+      ],
+      "description": "Hop to the front of the mat and sit into Chair Pose. Bring the hands to the heart as you lower deeper, then rise up and reach both arms overhead.",
+      "cues": [
+        "Breathe with the movement",
+        "Keep the core strong"
+      ],
+      "confidence": "high",
+      "variation": "straightening and bending the knees in reps"
+    },
+    {
+      "n": 10,
+      "start_s": 293,
+      "end_s": 300,
+      "phase": "main",
+      "name": "Chair Pose",
+      "exercise_id": "chair-pose",
+      "kind": "yoga_pose",
+      "mode": "hold",
+      "position": "standing",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "quads",
+        "glutes"
+      ],
+      "description": "Hold a low squat with the feet together or slightly apart and the arms reaching up.",
+      "cues": [
+        "Stay low"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 11,
+      "start_s": 300,
+      "end_s": 348,
+      "phase": "main",
+      "name": "Crescent Lunge Knee Drive",
+      "exercise_id": "crescent-lunge-knee-drive",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "standing",
+      "side": "right",
+      "reps": null,
+      "targets": [
+        "quads",
+        "glutes",
+        "core",
+        "hips"
+      ],
+      "description": "Stand on one leg and lift the other knee. Step that foot back into a high lunge with the arms up, then shift forward and drive the knee up to the chest as the arms come down.",
+      "cues": [
+        "Put most of the weight in the front foot",
+        "Pull the navel in toward the spine",
+        "Get low in the lunge"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 12,
+      "start_s": 348,
+      "end_s": 358,
+      "phase": "main",
+      "name": "High Lunge",
+      "exercise_id": "high-lunge",
+      "kind": "yoga_pose",
+      "mode": "hold",
+      "position": "standing",
+      "side": "right",
+      "reps": null,
+      "targets": [
+        "quads",
+        "hips"
+      ],
+      "description": "Hold a high lunge with the back leg straight and both arms reaching up.",
+      "cues": [
+        "Breathe in deeply",
+        "Feel the stretch in the front of the back hip"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 13,
+      "start_s": 358,
+      "end_s": 374,
+      "phase": "main",
+      "name": "Lunge Squat",
+      "exercise_id": "high-lunge",
+      "kind": "strength",
+      "mode": "pulse",
+      "position": "standing",
+      "side": "right",
+      "reps": 10,
+      "variation": "cactus arms; bending and straightening both knees in reps",
+      "targets": [
+        "quads",
+        "glutes"
+      ],
+      "description": "From the high lunge, bend the elbows into cactus arms. Bend both knees and pump up and down in small movements with the back knee above the floor.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 14,
+      "start_s": 374,
+      "end_s": 395,
+      "phase": "main",
+      "name": "Vinyasa",
+      "exercise_id": "vinyasa",
+      "kind": "yoga_pose",
+      "mode": "flow",
+      "position": "plank",
+      "side": "both",
+      "reps": null,
+      "sequence": [
+        "High Lunge",
+        "Plank",
+        "Chaturanga",
+        "Upward-Facing Dog",
+        "Downward-Facing Dog"
+      ],
+      "targets": [
+        "arms",
+        "chest",
+        "spine",
+        "shoulders"
+      ],
+      "description": "From the high lunge, dive the arms down and step back to plank. Lower through Chaturanga, breathe in to Upward-Facing Dog, and push back to Downward-Facing Dog.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 15,
+      "start_s": 395,
+      "end_s": 403,
+      "phase": "main",
+      "name": "Downward-Facing Dog",
+      "exercise_id": "downward-facing-dog",
+      "kind": "yoga_pose",
+      "mode": "hold",
+      "position": "downward_dog",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "hamstrings",
+        "calves",
+        "shoulders"
+      ],
+      "description": "With hands and feet on the mat, lift the hips up and back so the body makes an upside-down V.",
+      "cues": [
+        "Take a deep breath in"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 16,
+      "start_s": 403,
+      "end_s": 420,
+      "phase": "main",
+      "name": "Hop Forward to Mountain Pose",
+      "exercise_id": "hop-forward-to-mountain-pose",
+      "kind": "yoga_pose",
+      "mode": "flow",
+      "position": "standing",
+      "side": "both",
+      "reps": null,
+      "sequence": [
+        "Hop Forward",
+        "Halfway Lift",
+        "Forward Fold",
+        "Upward Salute",
+        "Hands to Heart"
+      ],
+      "targets": [
+        "hamstrings",
+        "spine",
+        "shoulders"
+      ],
+      "description": "From Downward-Facing Dog, hop the feet to the front of the mat. Lift halfway with a long spine, fold forward, then stand up tall reaching the arms up and bring the hands to the heart.",
+      "cues": [
+        "Feel the stretch in the hamstrings"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 17,
+      "start_s": 420,
+      "end_s": 452,
+      "phase": "main",
+      "name": "Chair Pose Squat",
+      "exercise_id": "chair-pose",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "standing",
+      "side": "both",
+      "reps": 10,
+      "targets": [
+        "quads",
+        "glutes",
+        "core"
+      ],
+      "description": "Sit into Chair Pose. Bring the hands to the heart as you lower deeper, then rise up and reach both arms overhead.",
+      "cues": [
+        "Get low with the hips"
+      ],
+      "confidence": "high",
+      "variation": "straightening and bending the knees in reps"
+    },
+    {
+      "n": 18,
+      "start_s": 452,
+      "end_s": 506,
+      "phase": "main",
+      "name": "Crescent Lunge Knee Drive",
+      "exercise_id": "crescent-lunge-knee-drive",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "standing",
+      "side": "left",
+      "reps": null,
+      "targets": [
+        "quads",
+        "glutes",
+        "core",
+        "hips"
+      ],
+      "description": "Stand on one leg and lift the other knee. Step that foot back into a high lunge with the arms up, then shift forward and drive the knee up to the chest as the arms come down.",
+      "cues": [
+        "Put most of the weight in the front foot",
+        "Slow the tempo if needed and focus on form"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 19,
+      "start_s": 506,
+      "end_s": 513,
+      "phase": "main",
+      "name": "High Lunge",
+      "exercise_id": "high-lunge",
+      "kind": "yoga_pose",
+      "mode": "hold",
+      "position": "standing",
+      "side": "left",
+      "reps": null,
+      "targets": [
+        "quads",
+        "hips",
+        "chest"
+      ],
+      "description": "Hold a high lunge with the back leg straight and both arms reaching up.",
+      "cues": [
+        "Open the chest"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 20,
+      "start_s": 513,
+      "end_s": 532,
+      "phase": "main",
+      "name": "Lunge Squat",
+      "exercise_id": "high-lunge",
+      "kind": "strength",
+      "mode": "pulse",
+      "position": "standing",
+      "side": "left",
+      "reps": 10,
+      "variation": "cactus arms; bending and straightening both knees in reps",
+      "targets": [
+        "quads",
+        "glutes"
+      ],
+      "description": "From the high lunge, bend the elbows into cactus arms. Bend both knees and pump up and down in small movements with the back knee above the floor.",
+      "cues": [
+        "Keep the back knee above the floor"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 21,
+      "start_s": 532,
+      "end_s": 552,
+      "phase": "main",
+      "name": "Vinyasa",
+      "exercise_id": "vinyasa",
+      "kind": "yoga_pose",
+      "mode": "flow",
+      "position": "plank",
+      "side": "both",
+      "reps": null,
+      "sequence": [
+        "High Lunge",
+        "Plank",
+        "Chaturanga",
+        "Upward-Facing Dog",
+        "Downward-Facing Dog"
+      ],
+      "targets": [
+        "arms",
+        "chest",
+        "spine",
+        "shoulders"
+      ],
+      "description": "From the high lunge, dive the arms down and step back to plank. Lower through Chaturanga, breathe in to Upward-Facing Dog, and push back to Downward-Facing Dog.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 22,
+      "start_s": 552,
+      "end_s": 561,
+      "phase": "main",
+      "name": "Downward-Facing Dog",
+      "exercise_id": "downward-facing-dog",
+      "kind": "yoga_pose",
+      "mode": "hold",
+      "position": "downward_dog",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "hamstrings",
+        "calves",
+        "shoulders"
+      ],
+      "description": "With hands and feet on the mat, lift the hips up and back so the body makes an upside-down V.",
+      "cues": [
+        "Catch your breath"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 23,
+      "start_s": 561,
+      "end_s": 616,
+      "phase": "main",
+      "name": "Plank Knee to Elbow",
+      "exercise_id": "plank-knee-to-elbow",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "plank",
+      "side": "alternating",
+      "reps": null,
+      "variation": "or step the foot out to the side",
+      "targets": [
+        "core",
+        "obliques",
+        "shoulders"
+      ],
+      "description": "Hold a high plank. Bring one knee to the same-side elbow, return it, and repeat with the other leg. For an easier option, tap one foot out to the side and back instead.",
+      "cues": [
+        "Keep the shoulders over the wrists",
+        "Pull the belly button toward the spine",
+        "Keep a steady tempo"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 24,
+      "start_s": 616,
+      "end_s": 625,
+      "phase": "cooldown",
+      "name": "Vinyasa",
+      "exercise_id": "vinyasa",
+      "kind": "yoga_pose",
+      "mode": "flow",
+      "position": "plank",
+      "side": "both",
+      "reps": null,
+      "sequence": [
+        "Chaturanga",
+        "Upward-Facing Dog",
+        "Downward-Facing Dog"
+      ],
+      "targets": [
+        "arms",
+        "chest",
+        "spine",
+        "shoulders"
+      ],
+      "description": "From plank, lower down through Chaturanga. Breathe in to Upward-Facing Dog, then breathe out and lift the hips back to Downward-Facing Dog.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 25,
+      "start_s": 625,
+      "end_s": 644,
+      "phase": "cooldown",
+      "name": "Downward-Facing Dog",
+      "exercise_id": "downward-facing-dog",
+      "kind": "yoga_pose",
+      "mode": "hold",
+      "position": "downward_dog",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "hamstrings",
+        "calves",
+        "shoulders"
+      ],
+      "description": "With hands and feet on the mat, lift the hips up and back so the body makes an upside-down V.",
+      "cues": [
+        "Breathe deeply"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 26,
+      "start_s": 644,
+      "end_s": 660,
+      "phase": "cooldown",
+      "name": "Child's Pose",
+      "exercise_id": "childs-pose",
+      "kind": "rest",
+      "mode": "hold",
+      "position": "kneeling",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "lower_back",
+        "shoulders",
+        "hips"
+      ],
+      "description": "Drop the knees and sit the hips back toward the heels. Reach the fingers toward the front of the mat.",
+      "cues": [
+        "Reach the fingers forward to stretch the upper body"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 27,
+      "start_s": 664,
+      "end_s": 671,
+      "phase": "cooldown",
+      "name": "Seated Arm Raise",
+      "exercise_id": "seated-overhead-reach",
+      "kind": "breath",
+      "mode": "reps",
+      "position": "seated",
+      "side": "both",
+      "reps": 1,
+      "targets": [
+        "shoulders",
+        "spine"
+      ],
+      "description": "Sit tall. Breathe in and reach both arms up, then bring the hands down to the heart.",
+      "cues": [],
+      "confidence": "high"
+    }
+  ]
+}

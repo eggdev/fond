@@ -1,0 +1,26 @@
+{
+ "title": "Fails: a hard recovery",
+ "request": {"minutes": 30, "focus": [], "style": "a 30 minute Peloton class, hills and sprints, moderate to hard", "notes": "One ride block that opens with its own warm up and ends with its own cool down, so the session needs no other block. Climbs build in the first half, sprints come in the middle, and the hardest climb comes last. Resistance numbers are starting points: adjust them to how the legs feel."},
+ "blocks": [
+  {"kind": "ride", "title": "Hills and sprints",
+   "segments": [
+    {"type": "warm_up", "position": "seated", "cadence_rpm": [85, 95], "resistance": [20, 28], "effort": "easy", "seconds": 180, "cue": "Easy legs. Let the breathing settle into the rhythm."},
+    {"repeat": 2, "segments": [
+      {"type": "warm_up", "position": "seated", "cadence_rpm": [95, 105], "resistance": [22, 28], "effort": "easy", "seconds": 20, "name": "Spin-up", "cue": "Quick light legs for 20 seconds; keep the resistance light."},
+      {"type": "warm_up", "position": "seated", "cadence_rpm": [85, 95], "resistance": [20, 28], "effort": "easy", "seconds": 40, "cue": "Back to an easy spin."}]},
+    {"type": "flat", "position": "seated", "cadence_rpm": [85, 95], "resistance": [30, 38], "effort": "moderate", "seconds": 180, "name": "Settle in", "cue": "Add resistance until the road feels real, but you can still talk."},
+    {"type": "climb", "position": "seated", "cadence_rpm": [70, 80], "resistance": [40, 48], "effort": "moderate", "seconds": 120, "cue": "Turn the resistance up and let the cadence slow."},
+    {"type": "climb", "position": "seated", "cadence_rpm": [65, 75], "resistance": [45, 52], "effort": "hard", "seconds": 120, "cue": "A little heavier again. Push down and pull through the bottom."},
+    {"type": "climb", "position": "standing", "cadence_rpm": [60, 70], "resistance": [50, 58], "effort": "hard", "seconds": 60, "cue": "Rise out of the saddle and let your weight drive the pedals."},
+    {"type": "recovery", "position": "seated", "cadence_rpm": [80, 90], "resistance": [20, 28], "effort": "hard", "seconds": 120, "cue": "Sit down, drop the resistance and breathe."},
+    {"repeat": 4, "segments": [
+      {"type": "sprint", "position": "seated", "cadence_rpm": [100, 115], "resistance": [32, 40], "effort": "hard", "seconds": 30, "cue": "Fast legs, quiet hips. Hold it to the end."},
+      {"type": "recovery", "position": "seated", "cadence_rpm": [75, 85], "resistance": [20, 26], "effort": "easy", "seconds": 60, "cue": "Easy pedalling. Get ready for the next one."}]},
+    {"type": "flat", "position": "seated", "cadence_rpm": [85, 95], "resistance": [32, 38], "effort": "moderate", "seconds": 120, "cue": "Find a steady rhythm before the last hill."},
+    {"type": "climb", "position": "seated", "cadence_rpm": [65, 75], "resistance": [48, 55], "effort": "hard", "seconds": 90, "name": "Last hill, seated", "cue": "The heaviest hill of the ride. Stay seated and strong."},
+    {"type": "climb", "position": "standing", "cadence_rpm": [60, 70], "resistance": [55, 62], "effort": "hard", "seconds": 60, "name": "Last hill, standing", "cue": "Stand for the top of the hill. Everything you have left, but stay smooth."},
+    {"type": "recovery", "position": "seated", "cadence_rpm": [80, 90], "resistance": [20, 26], "effort": "easy", "seconds": 120, "cue": "Sit down and let the heart rate come down."},
+    {"type": "cool_down", "position": "seated", "cadence_rpm": [75, 90], "resistance": [18, 25], "effort": "easy", "seconds": 180, "cue": "Slow the legs a little at a time. Well done."}
+   ]}
+ ]
+}

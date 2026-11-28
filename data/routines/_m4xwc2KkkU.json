@@ -1,0 +1,677 @@
+{
+  "video_id": "_m4xwc2KkkU",
+  "title": "15 MIN Yoga Workout Class For The Entire Lower Body | Better Than The Gym ➤ Day 12",
+  "url": "https://www.youtube.com/watch?v=_m4xwc2KkkU",
+  "duration_s": 960,
+  "workout_start_s": 68,
+  "workout_end_s": 858,
+  "style": "yoga",
+  "focus": [
+    "quads",
+    "glutes",
+    "hips",
+    "calves",
+    "core"
+  ],
+  "equipment": [],
+  "notes": "Day 12 of a 14-day yoga series. Many moves are linked by a short vinyasa (chaturanga, upward dog, downward dog). The plank kickbacks use side_a and side_b because the kicking leg is not named; on the second side the modification drops the right knee. The high lunge block is done with the left foot forward first (right leg steps back), then the right foot forward. A program promotion follows the workout from 14:54.",
+  "segments": [
+    {
+      "n": 1,
+      "start_s": 68,
+      "end_s": 115,
+      "phase": "warmup",
+      "name": "Hero Pose",
+      "exercise_id": "hero-pose",
+      "kind": "breath",
+      "mode": "hold",
+      "position": "kneeling",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "quads",
+        "ankles"
+      ],
+      "description": "Kneel at the back of the mat with the knees and feet together and sit back. Rest the hands on the knees, close the eyes and take deep breaths into the belly.",
+      "cues": [
+        "Drop the shoulders away from the ears"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 2,
+      "start_s": 115,
+      "end_s": 136,
+      "phase": "warmup",
+      "name": "High Plank",
+      "exercise_id": "high-plank",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "plank",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "core",
+        "shoulders"
+      ],
+      "description": "Reach the arms up to the sky, then bring the hands down and walk them forward until you can lift the knees into a high plank. Hold.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 3,
+      "start_s": 136,
+      "end_s": 177,
+      "phase": "warmup",
+      "name": "Plank Hand Walk",
+      "exercise_id": "plank-hand-walk",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "plank",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "core",
+        "shoulders",
+        "quads"
+      ],
+      "description": "From a high plank, walk the hands back toward the feet in four small steps, then walk them forward in four steps to plank again.",
+      "cues": [
+        "Exhale as you walk forward to plank"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "n": 4,
+      "start_s": 177,
+      "end_s": 196,
+      "phase": "warmup",
+      "name": "Vinyasa",
+      "exercise_id": "vinyasa",
+      "kind": "yoga_pose",
+      "mode": "flow",
+      "position": "plank",
+      "side": "both",
+      "reps": null,
+      "sequence": [
+        "High Plank",
+        "Chaturanga",
+        "Upward-Facing Dog",
+        "Downward-Facing Dog"
+      ],
+      "targets": [
+        "arms",
+        "chest",
+        "core"
+      ],
+      "description": "In plank with the feet together, lower through chaturanga, open into upward-facing dog and push back to downward dog.",
+      "cues": [
+        "Drop the knees to the floor to modify the chaturanga"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 5,
+      "start_s": 196,
+      "end_s": 201,
+      "phase": "warmup",
+      "name": "Downward-Facing Dog",
+      "exercise_id": "downward-facing-dog",
+      "kind": "yoga_pose",
+      "mode": "hold",
+      "position": "downward_dog",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "hamstrings",
+        "calves",
+        "shoulders"
+      ],
+      "description": "Hold the inverted V shape and stretch out the feet and legs.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 6,
+      "start_s": 201,
+      "end_s": 236,
+      "phase": "main",
+      "name": "Plank Glute Kickback",
+      "exercise_id": "plank-leg-lift",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "plank",
+      "side": "side_a",
+      "reps": 10,
+      "targets": [
+        "glutes",
+        "core"
+      ],
+      "description": "Roll forward into a high plank. Lift one leg and kick it back and up, then return the foot to plank.",
+      "cues": [
+        "Work from the glute",
+        "Drop the other knee to the floor to modify"
+      ],
+      "confidence": "high",
+      "variation": "kicking the leg up"
+    },
+    {
+      "n": 7,
+      "start_s": 236,
+      "end_s": 249,
+      "phase": "main",
+      "name": "Vinyasa",
+      "exercise_id": "vinyasa",
+      "kind": "yoga_pose",
+      "mode": "flow",
+      "position": "plank",
+      "side": "both",
+      "reps": null,
+      "sequence": [
+        "Chaturanga",
+        "Upward-Facing Dog",
+        "Downward-Facing Dog",
+        "High Plank"
+      ],
+      "targets": [
+        "arms",
+        "chest",
+        "core"
+      ],
+      "description": "Lower through chaturanga, open into upward-facing dog, push back to downward dog and roll forward to plank.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 8,
+      "start_s": 249,
+      "end_s": 275,
+      "phase": "main",
+      "name": "Plank Glute Kickback",
+      "exercise_id": "plank-leg-lift",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "plank",
+      "side": "side_b",
+      "reps": 10,
+      "targets": [
+        "glutes",
+        "core"
+      ],
+      "description": "In a high plank, lift the other leg and kick it back and up, then return the foot to plank.",
+      "cues": [
+        "Work from the glute, not the back",
+        "Drop the right knee to the floor to modify"
+      ],
+      "confidence": "high",
+      "variation": "kicking the leg up"
+    },
+    {
+      "n": 9,
+      "start_s": 275,
+      "end_s": 290,
+      "phase": "main",
+      "name": "Vinyasa",
+      "exercise_id": "vinyasa",
+      "kind": "yoga_pose",
+      "mode": "flow",
+      "position": "plank",
+      "side": "both",
+      "reps": null,
+      "sequence": [
+        "Chaturanga",
+        "Upward-Facing Dog",
+        "Downward-Facing Dog"
+      ],
+      "targets": [
+        "arms",
+        "chest",
+        "core"
+      ],
+      "description": "Lower through chaturanga, open into upward-facing dog and push back to downward dog.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 10,
+      "start_s": 300,
+      "end_s": 352,
+      "phase": "main",
+      "name": "Plank to Squat Hop",
+      "exercise_id": "plank-to-squat-hop",
+      "kind": "cardio",
+      "mode": "reps",
+      "position": "plank",
+      "side": "both",
+      "reps": 4,
+      "targets": [
+        "quads",
+        "glutes",
+        "core"
+      ],
+      "description": "From plank, hop or step the feet forward outside the hands into a deep squat with the heels down. Rise up with the arms, come back down to the squat, put the hands down and hop or step back to plank.",
+      "cues": [
+        "Keep the feet wider if the heels do not reach the floor",
+        "Step instead of hopping for an easier version"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "n": 11,
+      "start_s": 352,
+      "end_s": 362,
+      "phase": "main",
+      "name": "Vinyasa",
+      "exercise_id": "vinyasa",
+      "kind": "yoga_pose",
+      "mode": "flow",
+      "position": "plank",
+      "side": "both",
+      "reps": null,
+      "sequence": [
+        "Chaturanga",
+        "Upward-Facing Dog",
+        "Downward-Facing Dog"
+      ],
+      "targets": [
+        "arms",
+        "chest",
+        "core"
+      ],
+      "description": "Lower through chaturanga, open into upward-facing dog and push back to downward dog.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 12,
+      "start_s": 362,
+      "end_s": 400,
+      "phase": "main",
+      "name": "Garland Pose",
+      "exercise_id": "garland-pose",
+      "kind": "yoga_pose",
+      "mode": "hold",
+      "position": "standing",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "hips",
+        "inner_thighs",
+        "ankles"
+      ],
+      "description": "Step or hop the feet forward into a deep squat with the heels down and the knees wide. Bring the palms together and breathe into the hips.",
+      "cues": [
+        "Place a rolled mat under the heels for support",
+        "Take the feet wider to avoid sinking too low"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 13,
+      "start_s": 400,
+      "end_s": 460,
+      "phase": "main",
+      "name": "Squat to Tiptoe Reach",
+      "exercise_id": "squat-to-tiptoe-reach",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "standing",
+      "side": "both",
+      "reps": 8,
+      "targets": [
+        "quads",
+        "glutes",
+        "calves"
+      ],
+      "description": "From the deep squat with the palms together, stand up, reach the arms overhead and lift the heels off the floor. Exhale and sink back down into the squat.",
+      "cues": [
+        "Come down only halfway to modify",
+        "Keep lifting the heels to work the calves"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 14,
+      "start_s": 460,
+      "end_s": 483,
+      "phase": "main",
+      "name": "Standing Forward Fold",
+      "exercise_id": "standing-forward-fold",
+      "kind": "stretch",
+      "mode": "hold",
+      "position": "standing",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "hamstrings",
+        "lower_back"
+      ],
+      "description": "Drop the hands, lift the hips and walk the feet to hip-width apart. Relax the upper body down, then bend the knees and roll up to standing.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 15,
+      "start_s": 483,
+      "end_s": 528,
+      "phase": "main",
+      "name": "High Lunge Dip",
+      "exercise_id": "high-lunge",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "standing",
+      "side": "left",
+      "reps": 10,
+      "variation": "arms reaching up; bending and straightening both knees in reps",
+      "targets": [
+        "quads",
+        "glutes"
+      ],
+      "description": "Reach the arms up, fold, then step the right leg back into a high lunge with the arms overhead. Straighten the front knee, then bend both knees to hover the back knee just off the floor.",
+      "cues": [
+        "Move with control"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 16,
+      "start_s": 528,
+      "end_s": 543,
+      "phase": "main",
+      "name": "High Lunge",
+      "exercise_id": "high-lunge",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "standing",
+      "side": "left",
+      "reps": null,
+      "variation": "back knee hovering low, arms out to the sides",
+      "targets": [
+        "quads",
+        "glutes"
+      ],
+      "description": "In the lunge with the left foot forward, bend both knees to hover the back knee low and hold with the arms out to the sides.",
+      "cues": [
+        "Get the back knee low"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 17,
+      "start_s": 543,
+      "end_s": 559,
+      "phase": "main",
+      "name": "High Lunge",
+      "exercise_id": "high-lunge",
+      "kind": "strength",
+      "mode": "pulse",
+      "position": "standing",
+      "side": "left",
+      "reps": 10,
+      "variation": "fingers interlaced overhead",
+      "targets": [
+        "quads",
+        "glutes"
+      ],
+      "description": "Staying low in the lunge with the left foot forward, interlace the fingers overhead with the index fingers pointing up. Pulse down in small movements.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 18,
+      "start_s": 559,
+      "end_s": 564,
+      "phase": "main",
+      "name": "High Lunge",
+      "exercise_id": "high-lunge",
+      "kind": "yoga_pose",
+      "mode": "hold",
+      "position": "standing",
+      "side": "left",
+      "reps": null,
+      "targets": [
+        "quads",
+        "hips"
+      ],
+      "description": "Straighten the back knee and sink a little deeper into the high lunge.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 19,
+      "start_s": 564,
+      "end_s": 587,
+      "phase": "main",
+      "name": "Vinyasa",
+      "exercise_id": "vinyasa",
+      "kind": "yoga_pose",
+      "mode": "flow",
+      "position": "downward_dog",
+      "side": "both",
+      "reps": null,
+      "sequence": [
+        "Downward-Facing Dog",
+        "High Plank",
+        "Chaturanga",
+        "Upward-Facing Dog",
+        "Downward-Facing Dog"
+      ],
+      "targets": [
+        "arms",
+        "chest",
+        "core"
+      ],
+      "description": "Drop the hands and step back to downward dog for a breath. Roll through to plank, lower through chaturanga, open into upward dog and push back to downward dog.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 20,
+      "start_s": 587,
+      "end_s": 616,
+      "phase": "main",
+      "name": "Forward Fold to Standing Flow",
+      "exercise_id": "forward-fold-to-standing-flow",
+      "kind": "mobility",
+      "mode": "flow",
+      "position": "standing",
+      "side": "both",
+      "reps": null,
+      "sequence": [
+        "Halfway Lift",
+        "Standing Forward Fold",
+        "Roll Up to Standing",
+        "Upward Salute",
+        "Standing Forward Fold",
+        "Halfway Lift"
+      ],
+      "targets": [
+        "hamstrings",
+        "spine"
+      ],
+      "description": "Hop or step the feet to the hands. Lift halfway, fold, then roll up to standing and reach the arms up. Dive back down to the fold and lift halfway again.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 21,
+      "start_s": 616,
+      "end_s": 653,
+      "phase": "main",
+      "name": "High Lunge Dip",
+      "exercise_id": "high-lunge",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "standing",
+      "side": "right",
+      "reps": 10,
+      "variation": "arms reaching up; bending and straightening both knees in reps",
+      "targets": [
+        "quads",
+        "glutes"
+      ],
+      "description": "Step the left foot back into a high lunge with the arms up. Straighten the front knee, then bend both knees to lower the back knee toward the floor.",
+      "cues": [
+        "Find your balance and focus",
+        "Get the back knee as low as you can without touching the floor"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 22,
+      "start_s": 653,
+      "end_s": 664,
+      "phase": "main",
+      "name": "High Lunge",
+      "exercise_id": "high-lunge",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "standing",
+      "side": "right",
+      "reps": null,
+      "variation": "back knee hovering low, arms out to the sides",
+      "targets": [
+        "quads",
+        "glutes"
+      ],
+      "description": "In the lunge with the right foot forward, hover the back knee low and hold with the arms out to the sides.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 23,
+      "start_s": 664,
+      "end_s": 679,
+      "phase": "main",
+      "name": "High Lunge",
+      "exercise_id": "high-lunge",
+      "kind": "strength",
+      "mode": "pulse",
+      "position": "standing",
+      "side": "right",
+      "reps": 10,
+      "variation": "fingers interlaced overhead",
+      "targets": [
+        "quads",
+        "glutes"
+      ],
+      "description": "Staying low in the lunge with the right foot forward, interlace the fingers overhead with the index fingers up. Pulse down in small movements.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 24,
+      "start_s": 679,
+      "end_s": 708,
+      "phase": "main",
+      "name": "Vinyasa",
+      "exercise_id": "vinyasa",
+      "kind": "yoga_pose",
+      "mode": "flow",
+      "position": "standing",
+      "side": "both",
+      "reps": null,
+      "sequence": [
+        "High Lunge",
+        "Downward-Facing Dog",
+        "High Plank",
+        "Chaturanga",
+        "Upward-Facing Dog",
+        "Downward-Facing Dog"
+      ],
+      "targets": [
+        "arms",
+        "chest",
+        "core"
+      ],
+      "description": "Straighten the back knee and open the body, then dive the hands down and step back to downward dog. Roll through to plank, lower through chaturanga, open into upward dog and push back to downward dog.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 25,
+      "start_s": 721,
+      "end_s": 776,
+      "phase": "main",
+      "name": "Plank to Squat Hop",
+      "exercise_id": "plank-to-squat-hop",
+      "kind": "cardio",
+      "mode": "reps",
+      "position": "plank",
+      "side": "both",
+      "reps": 8,
+      "targets": [
+        "quads",
+        "glutes",
+        "core"
+      ],
+      "description": "From plank, hop or step the feet forward into a deep squat, rise up, then come back down, put the hands down and hop or step back to plank.",
+      "cues": [
+        "Keep the legs wider to make it easier on the hips"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "n": 26,
+      "start_s": 776,
+      "end_s": 789,
+      "phase": "cooldown",
+      "name": "Downward-Facing Dog",
+      "exercise_id": "downward-facing-dog",
+      "kind": "yoga_pose",
+      "mode": "hold",
+      "position": "downward_dog",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "hamstrings",
+        "calves",
+        "shoulders"
+      ],
+      "description": "Lift the hips into an inverted V shape. Stretch and breathe.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 27,
+      "start_s": 789,
+      "end_s": 830,
+      "phase": "cooldown",
+      "name": "Child's Pose",
+      "exercise_id": "childs-pose",
+      "kind": "rest",
+      "mode": "hold",
+      "position": "kneeling",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "lower_back",
+        "hips"
+      ],
+      "description": "Drop the knees to the floor and sit the hips back toward the heels with the upper body folded forward. Rest and breathe.",
+      "cues": [
+        "Let go of tension in the body"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 28,
+      "start_s": 833,
+      "end_s": 858,
+      "phase": "cooldown",
+      "name": "Seated Breathing",
+      "exercise_id": "seated-overhead-reach",
+      "kind": "breath",
+      "mode": "reps",
+      "position": "seated",
+      "side": "both",
+      "reps": 2,
+      "targets": [
+        "spine"
+      ],
+      "description": "Roll up to sitting. Inhale and reach both arms up to the sky, then exhale and bring the hands to the heart. Finish with a gentle bow.",
+      "cues": [],
+      "confidence": "high"
+    }
+  ]
+}

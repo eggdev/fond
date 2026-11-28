@@ -1,0 +1,40 @@
+{
+  "id": "wall-facing-hip-rotation",
+  "name": "Wall Facing Hip Rotation",
+  "kind": "mobility",
+  "position": "kneeling",
+  "end_position": "kneeling",
+  "targets": [
+    "hips",
+    "glutes",
+    "hip_flexors",
+    "inner_thighs"
+  ],
+  "unilateral": true,
+  "description": "Kneel facing a wall with both hands on it for balance. Lift one leg up behind you with the knee bent to a right angle, carry it out to the side and round to the front until the foot touches down ahead of you, then reverse the same path and set the knee back down.",
+  "cues": [
+    "Keep the knee bent at a right angle the whole way.",
+    "Make the circle as big as the hip allows.",
+    "Keep the chest facing the wall."
+  ],
+  "mode": "reps",
+  "rep_s": 6.8,
+  "equipment": [
+    "wall"
+  ],
+  "videos": [
+    "535b25da2cc24f56917463052496aab2",
+    "3eae2d791f044761927db57ae052a952"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "own",
+    "limits": ""
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "Two clips, one per side, filmed from behind at an angle. About 6.8 s for the way forward and back, done for 60 s per side. The wall is not drawn; the hands stop where it would be. Related to fire-hydrant style hip circles, but done kneeling upright."
+}

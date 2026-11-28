@@ -1,0 +1,41 @@
+{
+  "id": "standing-lateral-knee-drive-extension",
+  "name": "Standing Lateral Knee Drive and Extension",
+  "kind": "mobility",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+    "hips",
+    "hip_flexors",
+    "quads",
+    "outer_thighs",
+    "knees"
+  ],
+  "unilateral": true,
+  "description": "Stand tall with one hand on a wall for balance. Lift the far knee up and out to the side as high as it goes, then straighten the knee so the leg reaches out sideways while keeping the thigh high. Bend the knee again and lower the foot to the floor.",
+  "cues": [
+    "Keep the thigh as high as you can while the leg straightens.",
+    "Tighten the front of the thigh when the leg is straight.",
+    "Stay tall; do not lean away from the leg."
+  ],
+  "mode": "reps",
+  "rep_s": 4.1,
+  "equipment": [
+    "wall"
+  ],
+  "videos": [
+    "839512cd2db04acc88ebfc554a697f0e",
+    "04f3804642e24f0fb2b42ddce62716d7"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "own",
+    "limits": "The wall is not drawn; the right hand rests in the air where it would be. The turn-out of the hip is shown only by the thigh pointing out to the side."
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "Filmed from the front; one clip per side. About 4 s per rep with a short hold at full extension. standing-knee-drive-extension is the same pattern straight forward."
+}

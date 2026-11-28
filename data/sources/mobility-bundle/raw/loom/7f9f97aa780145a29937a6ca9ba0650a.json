@@ -1,0 +1,25 @@
+{
+ "provider": "loom",
+ "id": "7f9f97aa780145a29937a6ca9ba0650a",
+ "share_url": "https://www.loom.com/share/7f9f97aa780145a29937a6ca9ba0650a",
+ "oembed_url": "https://www.loom.com/v1/oembed?url=https%3A%2F%2Fwww.loom.com%2Fshare%2F7f9f97aa780145a29937a6ca9ba0650a",
+ "fetched_at": "2026-11-16T15:18:54Z",
+ "status": "ok",
+ "http_status": 200,
+ "error": null,
+ "blocks_linking": 1,
+ "oembed": {
+  "type": "video",
+  "version": "1.0",
+  "html": "<iframe src=\"https://www.loom.com/embed/7f9f97aa780145a29937a6ca9ba0650a\" frameborder=\"0\" width=\"3840\" height=\"2880\" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>",
+  "height": 2880,
+  "width": 3840,
+  "provider_name": "Loom",
+  "provider_url": "https://www.loom.com",
+  "thumbnail_height": 2880,
+  "thumbnail_width": 3840,
+  "thumbnail_url": "https://cdn.loom.com/sessions/thumbnails/7f9f97aa780145a29937a6ca9ba0650a-00001.gif",
+  "duration": 18.115,
+  "title": "Couch RDL (L)"
+ }
+}

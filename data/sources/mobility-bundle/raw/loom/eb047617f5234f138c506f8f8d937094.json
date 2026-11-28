@@ -1,0 +1,25 @@
+{
+ "provider": "loom",
+ "id": "eb047617f5234f138c506f8f8d937094",
+ "share_url": "https://www.loom.com/share/eb047617f5234f138c506f8f8d937094",
+ "oembed_url": "https://www.loom.com/v1/oembed?url=https%3A%2F%2Fwww.loom.com%2Fshare%2Feb047617f5234f138c506f8f8d937094",
+ "fetched_at": "2026-11-16T15:20:21Z",
+ "status": "ok",
+ "http_status": 200,
+ "error": null,
+ "blocks_linking": 3,
+ "oembed": {
+  "type": "video",
+  "version": "1.0",
+  "html": "<iframe src=\"https://www.loom.com/embed/eb047617f5234f138c506f8f8d937094\" frameborder=\"0\" width=\"3840\" height=\"2880\" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>",
+  "height": 2880,
+  "width": 3840,
+  "provider_name": "Loom",
+  "provider_url": "https://www.loom.com",
+  "thumbnail_height": 2880,
+  "thumbnail_width": 3840,
+  "thumbnail_url": "https://cdn.loom.com/sessions/thumbnails/eb047617f5234f138c506f8f8d937094-00001.gif",
+  "duration": 18.263333,
+  "title": "Pigeon Good Mornings Hands On Head (L)"
+ }
+}

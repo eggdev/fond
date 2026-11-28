@@ -1,0 +1,23 @@
+{
+  "id": "wrist-walks-on-all-fours",
+  "name": "Wrist Walks on All Fours",
+  "kind": "mobility",
+  "position": "all_fours",
+  "end_position": "all_fours",
+  "targets": ["wrists", "arms", "shoulders"],
+  "unilateral": false,
+  "description": "Kneel on all fours with the toes tucked and lean the shoulders a little ahead of the hands. Lift one hand and set it back down in a new position, palm flat, fingers turned out or in, or on the back of the hand, then do the same with the other hand. Keep stepping the hands one after the other.",
+  "cues": ["Shift your weight only as far as the wrists allow.", "Change the hand position each time.", "Keep the elbows soft and the back flat."],
+  "mode": "flow",
+  "rep_s": 1.6,
+  "equipment": [],
+  "videos": ["e78465ecdf1d4cd083793743fea6035f"],
+  "animation": {
+    "status": "approximate",
+    "motion": "own",
+    "limits": "The figure has no hands or fingers, so the changing wrist positions, which are the point of the move, are not shown; it shows only the alternating lift and placement of the hands."
+  },
+  "same_as": {"library_id": null, "mobility_id": null},
+  "confidence": "low",
+  "notes": "Filmed from the side. The coach replaces a hand about every 0.8 s, alternating hands, so about 1.6 s for both. Consider showing this card with text cues, as the animation only gives the rhythm."
+}

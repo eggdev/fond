@@ -1,0 +1,38 @@
+{
+  "id": "wall-tibialis-raises-1-5ft-from-wall",
+  "name": "Wall Tibialis Raise",
+  "kind": "strength",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+    "shins",
+    "ankles",
+    "feet"
+  ],
+  "unilateral": false,
+  "description": "Lean your back on a wall with the feet about 45 cm in front of it, legs straight and hands resting on the wall beside the hips. Keeping the heels down, pull the toes and the front of both feet up toward the shins, then lower them.",
+  "cues": [
+    "Keep the heels on the floor.",
+    "Lift the toes as high as you can.",
+    "Keep the legs straight."
+  ],
+  "mode": "reps",
+  "rep_s": 1.5,
+  "equipment": [
+    "wall"
+  ],
+  "videos": [
+    "2c27a140200f40b1959c68137f741a4f"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "own",
+    "limits": "The wall is not drawn. The foot is one short line, so the toe lift is small on screen."
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "high",
+  "notes": "Filmed from the front. About 1.5 s per lift, 20 reps. Same lift as wall-tibialias-raises, but the feet are farther from the wall, so the body leans back more; it has its own motion. wall-tibialis-raises-2-ft-from-wall is the same with the feet farther out."
+}

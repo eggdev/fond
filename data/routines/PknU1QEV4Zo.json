@@ -1,0 +1,729 @@
+{
+  "video_id": "PknU1QEV4Zo",
+  "title": "Full Body Workout ♥  Quick Morning Wake Up Call",
+  "url": "https://www.youtube.com/watch?v=PknU1QEV4Zo",
+  "duration_s": 658,
+  "workout_start_s": 40,
+  "workout_end_s": 608,
+  "style": "fusion",
+  "focus": [
+    "full_body",
+    "glutes",
+    "core",
+    "arms"
+  ],
+  "equipment": [],
+  "notes": "The auto captions skip many counts and some instructions (short silent stretches of 10 to 17 seconds, for example 3:30 to 3:44 and 7:03 to 7:20), so several rep counts are unknown. The glute series from 4:38 is done with the left leg, then with the right leg from 6:55. The narration does not say clearly whether the glute kicks and the push-ups are done on the knees or from plank; the knees are assumed.",
+  "segments": [
+    {
+      "n": 1,
+      "start_s": 40,
+      "end_s": 68,
+      "phase": "warmup",
+      "name": "Standing Arm Raises with Breath",
+      "exercise_id": "upward-salute",
+      "kind": "breath",
+      "mode": "reps",
+      "position": "standing",
+      "side": "both",
+      "reps": 4,
+      "targets": [
+        "shoulders",
+        "full_body"
+      ],
+      "description": "Stand at the back of the mat with the feet together. Inhale and reach both arms up, then exhale and lower them.",
+      "cues": [
+        "Take big full breaths"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 2,
+      "start_s": 68,
+      "end_s": 134,
+      "phase": "warmup",
+      "name": "Inchworm to Calf Raise",
+      "exercise_id": "inchworm-to-calf-raise",
+      "kind": "mobility",
+      "mode": "flow",
+      "position": "standing",
+      "side": "both",
+      "reps": 4,
+      "sequence": [
+        "Upward Salute",
+        "Standing Forward Fold",
+        "Inchworm Walk-Out",
+        "High Plank",
+        "Inchworm Walk-Back",
+        "Calf Raise"
+      ],
+      "targets": [
+        "full_body",
+        "calves",
+        "hamstrings"
+      ],
+      "description": "Reach the arms up, fold forward and walk the hands out to high plank. Hold briefly, walk the hands back, stand up with the arms overhead and do four calf raises.",
+      "cues": [
+        "Draw the navel to the spine in plank",
+        "Calf raises strengthen the ankles"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 3,
+      "start_s": 134,
+      "end_s": 158,
+      "phase": "warmup",
+      "name": "High Plank",
+      "exercise_id": "high-plank",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "plank",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "core",
+        "shoulders"
+      ],
+      "description": "Fold forward, walk the hands out to a straight-arm plank and hold for about ten seconds.",
+      "cues": [
+        "Shoulders right above the wrists",
+        "Draw the navel into the spine"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 4,
+      "start_s": 158,
+      "end_s": 177,
+      "phase": "warmup",
+      "name": "Calf Raise",
+      "exercise_id": "calf-raise",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "standing",
+      "side": "both",
+      "reps": 10,
+      "variation": "arms overhead, fingers interlaced",
+      "targets": [
+        "calves",
+        "ankles"
+      ],
+      "description": "Walk the hands back and stand. Reach the arms overhead with the fingers interlaced and the index fingers pointing up. Rise onto the toes and lower.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 5,
+      "start_s": 177,
+      "end_s": 181,
+      "phase": "warmup",
+      "name": "Calf Raise",
+      "exercise_id": "calf-raise",
+      "kind": "balance",
+      "mode": "hold",
+      "position": "standing",
+      "side": "both",
+      "reps": null,
+      "variation": "arms overhead, fingers interlaced",
+      "targets": [
+        "calves",
+        "ankles"
+      ],
+      "description": "Stay high on the toes with the arms overhead and hold.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 6,
+      "start_s": 181,
+      "end_s": 191,
+      "phase": "warmup",
+      "name": "Calf Raise",
+      "exercise_id": "calf-raise",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "standing",
+      "side": "both",
+      "reps": 10,
+      "variation": "heels barely touch the floor",
+      "targets": [
+        "calves",
+        "ankles"
+      ],
+      "description": "With the arms overhead, lower the heels until they barely touch the floor, then rise back onto the toes.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 7,
+      "start_s": 197,
+      "end_s": 241,
+      "phase": "main",
+      "name": "Plank Double Step-In",
+      "exercise_id": "bear-to-plank-step-back",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "plank",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "core",
+        "shoulders",
+        "quads"
+      ],
+      "description": "From high plank, step one foot and then the other in toward the chest, keeping the knees low, then step both feet back out to plank.",
+      "cues": [
+        "Keep the knees low",
+        "Keep the back straight"
+      ],
+      "confidence": "medium",
+      "variation": "starting from plank"
+    },
+    {
+      "n": 8,
+      "start_s": 241,
+      "end_s": 258,
+      "phase": "main",
+      "name": "Mountain Climber",
+      "exercise_id": "mountain-climber",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "plank",
+      "side": "alternating",
+      "reps": 10,
+      "variation": "slow motion",
+      "targets": [
+        "core",
+        "shoulders"
+      ],
+      "description": "Hold high plank and slowly bring one knee to the chest, then the other.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 9,
+      "start_s": 258,
+      "end_s": 268,
+      "phase": "main",
+      "name": "Plank Knee Tuck",
+      "exercise_id": "plank-knee-drive",
+      "kind": "strength",
+      "mode": "pulse",
+      "position": "plank",
+      "side": "right",
+      "reps": 10,
+      "targets": [
+        "core",
+        "shoulders"
+      ],
+      "description": "In high plank, hold the right knee in toward the chest and pulse it closer in small movements.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 10,
+      "start_s": 268,
+      "end_s": 278,
+      "phase": "main",
+      "name": "Plank Knee Tuck",
+      "exercise_id": "plank-knee-drive",
+      "kind": "strength",
+      "mode": "pulse",
+      "position": "plank",
+      "side": "left",
+      "reps": 10,
+      "targets": [
+        "core",
+        "shoulders"
+      ],
+      "description": "In high plank, hold the left knee in toward the chest and pulse it closer in small movements.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 11,
+      "start_s": 278,
+      "end_s": 305,
+      "phase": "main",
+      "name": "Kneeling Leg Tap and Kick",
+      "exercise_id": "kneeling-leg-lift",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "all_fours",
+      "side": "left",
+      "reps": null,
+      "targets": [
+        "glutes",
+        "hamstrings"
+      ],
+      "description": "Extend the left leg straight back. Lower it to tap the toes on the mat, then kick it up as high as you can.",
+      "cues": [
+        "Keep the hips square",
+        "Draw the navel to the spine"
+      ],
+      "confidence": "medium",
+      "variation": "full kicks with a toe tap between"
+    },
+    {
+      "n": 12,
+      "start_s": 305,
+      "end_s": 317,
+      "phase": "main",
+      "name": "Kneeling Leg Circle",
+      "exercise_id": "kneeling-leg-circle",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "all_fours",
+      "side": "left",
+      "reps": 8,
+      "variation": "circling outward",
+      "targets": [
+        "glutes",
+        "outer_thighs"
+      ],
+      "description": "Hold the left leg lifted straight back and draw small circles with it in one direction.",
+      "cues": [
+        "Keep the left and right hips level"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "n": 13,
+      "start_s": 317,
+      "end_s": 327,
+      "phase": "main",
+      "name": "Kneeling Leg Circle",
+      "exercise_id": "kneeling-leg-circle",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "all_fours",
+      "side": "left",
+      "reps": null,
+      "variation": "circling inward",
+      "targets": [
+        "glutes",
+        "outer_thighs"
+      ],
+      "description": "Hold the left leg lifted straight back and reverse the direction of the circles.",
+      "cues": [],
+      "confidence": "medium"
+    },
+    {
+      "n": 14,
+      "start_s": 327,
+      "end_s": 335,
+      "phase": "main",
+      "name": "Bird Dog",
+      "exercise_id": "bird-dog",
+      "kind": "balance",
+      "mode": "hold",
+      "position": "all_fours",
+      "side": "left",
+      "reps": null,
+      "targets": [
+        "core",
+        "glutes",
+        "lower_back"
+      ],
+      "description": "With the left leg lifted straight back, reach the right arm forward and balance.",
+      "cues": [
+        "Draw the navel to the spine"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 15,
+      "start_s": 335,
+      "end_s": 347,
+      "phase": "main",
+      "name": "Bird Dog",
+      "exercise_id": "bird-dog",
+      "kind": "strength",
+      "mode": "pulse",
+      "position": "all_fours",
+      "side": "left",
+      "reps": null,
+      "targets": [
+        "glutes",
+        "lower_back",
+        "shoulders"
+      ],
+      "description": "Holding the bird dog, pulse the lifted arm and leg up together in small movements.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 16,
+      "start_s": 347,
+      "end_s": 375,
+      "phase": "main",
+      "name": "Kneeling Triceps Push-Up",
+      "exercise_id": "kneeling-triceps-push-up",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "kneeling",
+      "side": "both",
+      "reps": 8,
+      "targets": [
+        "arms",
+        "chest",
+        "core"
+      ],
+      "description": "Place both hands down and do push-ups with the elbows kept close to the body, pointing toward the back of the mat.",
+      "cues": [
+        "Keep the elbows close to work the triceps, not the chest"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "n": 17,
+      "start_s": 380,
+      "end_s": 393,
+      "phase": "main",
+      "name": "Prone Opposite Arm and Leg Lift",
+      "exercise_id": "prone-opposite-arm-and-leg-lift",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "prone",
+      "side": "left",
+      "reps": null,
+      "targets": [
+        "lower_back",
+        "glutes",
+        "upper_back"
+      ],
+      "description": "Lie on the belly with the left leg lifted, then reach the right arm forward off the mat and hold.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 18,
+      "start_s": 393,
+      "end_s": 407,
+      "phase": "main",
+      "name": "Superman Hold",
+      "exercise_id": "superman",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "prone",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "lower_back",
+        "glutes",
+        "upper_back"
+      ],
+      "description": "Add the other arm and leg so both arms and both legs are lifted off the mat. Hold and lift higher.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 19,
+      "start_s": 410,
+      "end_s": 415,
+      "phase": "main",
+      "name": "Child's Pose",
+      "exercise_id": "childs-pose",
+      "kind": "rest",
+      "mode": "hold",
+      "position": "kneeling",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "spine",
+        "lower_back"
+      ],
+      "description": "Press up and sit the hips back toward the heels for a short rest.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 20,
+      "start_s": 415,
+      "end_s": 440,
+      "phase": "main",
+      "name": "Kneeling Leg Tap and Kick",
+      "exercise_id": "kneeling-leg-lift",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "all_fours",
+      "side": "right",
+      "reps": null,
+      "targets": [
+        "glutes",
+        "hamstrings"
+      ],
+      "description": "Extend the right leg straight back. Lower it to tap the toes on the mat, then kick it up from the glute.",
+      "cues": [
+        "Keep the hips square"
+      ],
+      "confidence": "medium",
+      "variation": "full kicks with a toe tap between"
+    },
+    {
+      "n": 21,
+      "start_s": 440,
+      "end_s": 452,
+      "phase": "main",
+      "name": "Kneeling Leg Circle",
+      "exercise_id": "kneeling-leg-circle",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "all_fours",
+      "side": "right",
+      "reps": null,
+      "variation": "circling outward",
+      "targets": [
+        "glutes",
+        "outer_thighs"
+      ],
+      "description": "Hold the right leg lifted straight back and draw small circles with it in one direction.",
+      "cues": [
+        "Draw the navel to the spine"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "n": 22,
+      "start_s": 452,
+      "end_s": 464,
+      "phase": "main",
+      "name": "Kneeling Leg Circle",
+      "exercise_id": "kneeling-leg-circle",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "all_fours",
+      "side": "right",
+      "reps": null,
+      "variation": "circling inward",
+      "targets": [
+        "glutes",
+        "outer_thighs"
+      ],
+      "description": "Hold the right leg lifted straight back and reverse the direction of the circles.",
+      "cues": [],
+      "confidence": "medium"
+    },
+    {
+      "n": 23,
+      "start_s": 464,
+      "end_s": 472,
+      "phase": "main",
+      "name": "Bird Dog",
+      "exercise_id": "bird-dog",
+      "kind": "balance",
+      "mode": "hold",
+      "position": "all_fours",
+      "side": "right",
+      "reps": null,
+      "targets": [
+        "core",
+        "glutes",
+        "lower_back"
+      ],
+      "description": "With the right leg lifted straight back, reach the left arm forward and balance.",
+      "cues": [
+        "Draw the navel to the spine"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 24,
+      "start_s": 472,
+      "end_s": 484,
+      "phase": "main",
+      "name": "Bird Dog",
+      "exercise_id": "bird-dog",
+      "kind": "strength",
+      "mode": "pulse",
+      "position": "all_fours",
+      "side": "right",
+      "reps": null,
+      "targets": [
+        "glutes",
+        "lower_back",
+        "shoulders"
+      ],
+      "description": "Holding the bird dog, pulse the lifted arm and leg up together in small movements.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 25,
+      "start_s": 484,
+      "end_s": 503,
+      "phase": "main",
+      "name": "Kneeling Triceps Push-Up",
+      "exercise_id": "kneeling-triceps-push-up",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "kneeling",
+      "side": "both",
+      "reps": 8,
+      "targets": [
+        "arms",
+        "chest",
+        "core"
+      ],
+      "description": "Place both hands down and do push-ups with the elbows kept close to the body.",
+      "cues": [
+        "Elbows in"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "n": 26,
+      "start_s": 503,
+      "end_s": 516,
+      "phase": "main",
+      "name": "Prone Opposite Arm and Leg Lift",
+      "exercise_id": "prone-opposite-arm-and-leg-lift",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "prone",
+      "side": "right",
+      "reps": null,
+      "targets": [
+        "lower_back",
+        "glutes",
+        "upper_back"
+      ],
+      "description": "Lie on the belly with the right leg lifted, then reach the left arm forward off the mat and hold.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 27,
+      "start_s": 516,
+      "end_s": 523,
+      "phase": "main",
+      "name": "Superman Hold",
+      "exercise_id": "superman",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "prone",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "lower_back",
+        "glutes",
+        "upper_back"
+      ],
+      "description": "Add the other arm and leg so both arms and both legs are lifted off the mat. Hold.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 28,
+      "start_s": 523,
+      "end_s": 540,
+      "phase": "main",
+      "name": "Prone Heel Beats",
+      "exercise_id": "prone-heel-beats",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "prone",
+      "side": "both",
+      "reps": 20,
+      "targets": [
+        "glutes",
+        "inner_thighs",
+        "lower_back"
+      ],
+      "description": "Holding the Superman position with the palms facing down, tap the heels together quickly.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 29,
+      "start_s": 540,
+      "end_s": 572,
+      "phase": "main",
+      "name": "Prone Arm Pull-Back",
+      "exercise_id": "prone-arm-pull-back",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "prone",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "upper_back",
+        "shoulders",
+        "lower_back"
+      ],
+      "description": "Lower the legs and keep the chest lifted. Bend the elbows to pull them back and squeeze the shoulder blades together, then extend the arms forward again.",
+      "cues": [
+        "Lift the upper body even higher",
+        "Squeeze the shoulder blades together"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 30,
+      "start_s": 574,
+      "end_s": 585,
+      "phase": "cooldown",
+      "name": "Child's Pose",
+      "exercise_id": "childs-pose",
+      "kind": "stretch",
+      "mode": "hold",
+      "position": "kneeling",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "spine",
+        "lower_back"
+      ],
+      "description": "Come up to the knees and sit back with the spine rounded to stretch the back.",
+      "cues": [],
+      "confidence": "medium"
+    },
+    {
+      "n": 31,
+      "start_s": 585,
+      "end_s": 594,
+      "phase": "cooldown",
+      "name": "Downward-Facing Dog",
+      "exercise_id": "downward-facing-dog",
+      "kind": "stretch",
+      "mode": "hold",
+      "position": "downward_dog",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "hamstrings",
+        "calves",
+        "shoulders"
+      ],
+      "description": "Come to hands and knees, tuck the toes and lift the hips into an inverted V shape to stretch the backs of the legs.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 32,
+      "start_s": 594,
+      "end_s": 608,
+      "phase": "cooldown",
+      "name": "Roll Up to Standing",
+      "exercise_id": "roll-up-to-standing",
+      "kind": "stretch",
+      "mode": "flow",
+      "position": "standing",
+      "side": "both",
+      "reps": null,
+      "sequence": [
+        "Walk Feet to Hands",
+        "Standing Forward Fold",
+        "Roll Up to Standing"
+      ],
+      "targets": [
+        "hamstrings",
+        "spine"
+      ],
+      "description": "Walk the feet to the hands, hang in a forward fold, then roll up to standing slowly over four counts.",
+      "cues": [],
+      "confidence": "high"
+    }
+  ]
+}

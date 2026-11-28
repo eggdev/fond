@@ -1,0 +1,19 @@
+{
+  "id": "dual-ankle-cars",
+  "name": "Dual Ankle Circles",
+  "kind": "mobility",
+  "position": "seated",
+  "end_position": "seated",
+  "targets": ["ankles", "feet", "shins", "calves"],
+  "unilateral": false,
+  "description": "Sit with the knees bent, the heels resting on the mat and the hands on the floor behind you. Draw slow, full circles with both feet at once: turn the toes in, point them down, turn them out and pull them up. Change direction after a few circles.",
+  "cues": ["Move only at the ankles; keep the legs still.", "Make each circle as big as you can.", "Go slowly enough to feel every part of the circle."],
+  "mode": "reps",
+  "rep_s": 3.3,
+  "equipment": [],
+  "videos": ["2eec352b65b74c22a03a364ba5b68404"],
+  "animation": {"status": "approximate", "motion": "own", "limits": "The foot is one short line, so the circle is small on screen, and the figure cannot roll the sole in and out; it shows the toes pointing in, down, out and up instead."},
+  "same_as": {"library_id": null, "mobility_id": null},
+  "confidence": "medium",
+  "notes": "CARs means controlled articular rotations. The coach's written tips say legs extended, but the clip shows the knees bent with the heels down, so the card follows the clip. Filmed from the front; one circle takes about 3.3 s. The feet circle as mirror images of each other."
+}

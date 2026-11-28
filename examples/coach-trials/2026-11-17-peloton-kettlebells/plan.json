@@ -1,0 +1,182 @@
+{
+ "title": "Peloton ride and kettlebell circuits, 60 minutes",
+ "request": {
+  "minutes": 60,
+  "focus": [],
+  "style": "20 min on the peloton then kettlebells, about an hour total",
+  "notes": "Defaults used: moderate effort, whole body focus balanced against the last sessions, kettlebell part as circuits, impact at most low, skill at most 2. The bike part is steady work (no 'against the clock' asked). Kettlebell part favours squat and push work and upper body, which had less time this week. Loads in effort words: the profile has no kettlebell weights."
+ },
+ "blocks": [
+  {
+   "kind": "warm_up",
+   "title": "Warm up: easy spin, then wake up the joints",
+   "rounds": 1,
+   "items": [
+    {
+     "exercise_id": "bike-erg",
+     "mode": "work_time",
+     "work_s": 180,
+     "load_note": "easy: about 3 to 4 of 10 effort, light resistance"
+    },
+    {
+     "exercise_id": "squat",
+     "mode": "reps",
+     "reps": 12
+    },
+    {
+     "exercise_id": "bodyweight-good-mornings",
+     "mode": "reps",
+     "reps": 12
+    },
+    {
+     "exercise_id": "arm-circles-forward",
+     "mode": "reps",
+     "reps": 20
+    },
+    {
+     "exercise_id": "inchworm",
+     "mode": "reps",
+     "reps": 5
+    },
+    {
+     "exercise_id": "push-up",
+     "mode": "reps",
+     "reps": 8
+    }
+   ]
+  },
+  {
+   "kind": "conditioning",
+   "title": "Peloton: 20 minutes steady",
+   "format": "intervals",
+   "work_s": 300,
+   "rest_s": 0,
+   "rounds": 4,
+   "items": [
+    {
+     "exercise_id": "bike-erg",
+     "mode": "work_time",
+     "load_note": "moderate: about 6 of 10 effort, a pace you could keep talking at in short sentences; go a little harder in each 5-minute part if you feel good"
+    }
+   ]
+  },
+  {
+   "kind": "circuit",
+   "title": "Circuit A: squat, press, swing, row, core",
+   "rounds": 3,
+   "rest_between_items_s": 15,
+   "rest_between_rounds_s": 75,
+   "items": [
+    {
+     "exercise_id": "single-arm-kettlebell-front-squat",
+     "mode": "reps",
+     "reps": 6,
+     "load_note": "moderate: a kettlebell you could squat 10 times"
+    },
+    {
+     "exercise_id": "single-arm-press",
+     "mode": "reps",
+     "reps": 8,
+     "equipment_option": 1,
+     "load_note": "moderate: a kettlebell you can press 8 times with 2 left"
+    },
+    {
+     "exercise_id": "russian-kettlebell-swing",
+     "mode": "reps",
+     "reps": 15,
+     "load_note": "moderate to heavy: your heavier kettlebell if the swing stays crisp"
+    },
+    {
+     "exercise_id": "bent-over-kettlebell-row",
+     "mode": "reps",
+     "reps": 12,
+     "load_note": "moderate: one kettlebell in each hand, 12 reps with 2 left"
+    },
+    {
+     "exercise_id": "plank-pull-through",
+     "mode": "reps",
+     "reps": 6,
+     "equipment_option": 1,
+     "load_note": "light kettlebell"
+    }
+   ]
+  },
+  {
+   "kind": "circuit",
+   "title": "Circuit B: thruster, row, windmill, press, twist",
+   "rounds": 3,
+   "rest_between_items_s": 15,
+   "rest_between_rounds_s": 75,
+   "items": [
+    {
+     "exercise_id": "goblet-thruster",
+     "mode": "reps",
+     "reps": 10,
+     "equipment_option": 1,
+     "load_note": "moderate: one kettlebell held by the horns, 10 reps with 2 left"
+    },
+    {
+     "exercise_id": "kettlebell-gorilla-row",
+     "mode": "reps",
+     "reps": 8,
+     "load_note": "moderate: two kettlebells"
+    },
+    {
+     "exercise_id": "kettlebell-windmill",
+     "mode": "reps",
+     "reps": 5,
+     "load_note": "light: your lighter kettlebell; go slow"
+    },
+    {
+     "exercise_id": "floor-plate-press",
+     "mode": "reps",
+     "reps": 15,
+     "equipment_option": 1,
+     "load_note": "moderate: one kettlebell held by the horns over the chest"
+    },
+    {
+     "exercise_id": "weighted-russian-twist",
+     "mode": "reps",
+     "reps": 10,
+     "load_note": "light kettlebell"
+    }
+   ]
+  },
+  {
+   "kind": "cool_down",
+   "title": "Cool down: stretch legs, hips and shoulders",
+   "items": [
+    {
+     "exercise_id": "standing-forward-fold",
+     "mode": "hold",
+     "hold_s": 40
+    },
+    {
+     "exercise_id": "downward-dog-to-upward-dog-wave",
+     "mode": "reps",
+     "reps": 6
+    },
+    {
+     "exercise_id": "low-lunge",
+     "mode": "hold",
+     "hold_s": 30
+    },
+    {
+     "exercise_id": "pigeon-pose",
+     "mode": "hold",
+     "hold_s": 45
+    },
+    {
+     "exercise_id": "cross-body-shoulder-stretch",
+     "mode": "hold",
+     "hold_s": 30
+    },
+    {
+     "exercise_id": "corpse-pose",
+     "mode": "hold",
+     "hold_s": 60
+    }
+   ]
+  }
+ ]
+}

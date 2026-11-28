@@ -1,0 +1,40 @@
+{
+  "id": "pigeon-good-morning-hands-on-head",
+  "name": "Pigeon Good Morning Hands on Head",
+  "kind": "mobility",
+  "position": "seated",
+  "end_position": "seated",
+  "targets": [
+    "glutes",
+    "hips",
+    "outer_thighs",
+    "hip_flexors",
+    "lower_back",
+    "core"
+  ],
+  "unilateral": true,
+  "description": "Sit in pigeon with the front shin across the mat and the back leg straight behind, fingers laced behind the head and elbows wide. Hinge the long torso forward over the front leg until the chest is low, then lift back up to tall sitting.",
+  "cues": [
+    "Keep the elbows open wide.",
+    "Hinge from the hips with a long back.",
+    "Push the front shin down as you rise."
+  ],
+  "mode": "reps",
+  "rep_s": 3.8,
+  "equipment": [],
+  "videos": [
+    "eb047617f5234f138c506f8f8d937094",
+    "b9fe045900f547e98f923a2865ce0a57"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "own",
+    "limits": "The spine is drawn straight; the person rounds the upper back a little at the bottom."
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "high",
+  "notes": "Two side-on clips, one per side, about 3.8 s per rep. The motion cycle is 4.2 s so that full-pigeon-good-morning (slower, about 4.8 s) can share it."
+}

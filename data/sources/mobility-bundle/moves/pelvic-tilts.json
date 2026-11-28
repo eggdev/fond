@@ -1,0 +1,37 @@
+{
+  "id": "pelvic-tilts",
+  "name": "Pelvic Tilts",
+  "kind": "mobility",
+  "position": "supine",
+  "end_position": "supine",
+  "targets": [
+    "lower_back",
+    "hips",
+    "core",
+    "glutes"
+  ],
+  "unilateral": false,
+  "description": "Lie on your back with the knees bent, feet flat and arms resting by your sides. Lift the hips just a few centimetres off the mat, then gently rock the pelvis back and forth, tucking the tailbone under and then letting the lower back arch a little.",
+  "cues": [
+    "Keep the hips only slightly off the mat.",
+    "Make the movement small and smooth.",
+    "Let the shoulders and arms stay relaxed."
+  ],
+  "mode": "reps",
+  "rep_s": 2.6,
+  "equipment": [],
+  "videos": [
+    "f38d2e16b173438f957b9073d8967a4c"
+  ],
+  "animation": {
+    "status": "approximate",
+    "motion": "own",
+    "limits": "The figure has no lower spine, so the tilt of the pelvis shows only as a small rise and fall of the hips while they stay off the mat."
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "Filmed from the side at an angle. About 2.6 s per rock. Similar to glute-bridge-pelvic-tilts, but here the arms rest on the mat and the hips stay lifted the whole time, so it has its own motion."
+}

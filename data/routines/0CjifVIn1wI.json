@@ -1,0 +1,796 @@
+{
+  "video_id": "0CjifVIn1wI",
+  "title": "Ultimate Workout Challenge ♥ Abs, Legs, & Butt",
+  "url": "https://www.youtube.com/watch?v=0CjifVIn1wI",
+  "duration_s": 885,
+  "workout_start_s": 69,
+  "workout_end_s": 832,
+  "style": "strength",
+  "focus": [
+    "glutes",
+    "quads",
+    "inner_thighs",
+    "core"
+  ],
+  "equipment": [],
+  "notes": "One leg circuit (side lunges, side lunge bends, inner thigh stretch, single-leg deadlifts, plank kickbacks, knee pulses, plank elbow touches) is done on one side, then squats, then the same circuit on the other side, then a core finish. The instructor mostly says 'one foot' and 'the other side'; she names the right knee only in the first single-leg deadlift, so side_a is probably the right leg. Some counts are lost under music in the auto captions.",
+  "segments": [
+    {
+      "n": 1,
+      "start_s": 69,
+      "end_s": 110,
+      "phase": "main",
+      "name": "Side Lunge",
+      "exercise_id": "side-lunge",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "standing",
+      "side": "side_a",
+      "reps": 10,
+      "targets": [
+        "quads",
+        "glutes",
+        "inner_thighs"
+      ],
+      "description": "Stand with the hands on the hips. Take a big step out to the side with one foot, bend that knee and sit the hips back low, then push back to the start.",
+      "cues": [
+        "Take your time",
+        "Get low with the hips"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 2,
+      "start_s": 110,
+      "end_s": 137,
+      "phase": "main",
+      "name": "Side Lunge",
+      "exercise_id": "side-lunge",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "standing",
+      "side": "side_a",
+      "reps": 8,
+      "variation": "staying in the wide stance with hands clasped behind the back",
+      "targets": [
+        "quads",
+        "glutes",
+        "inner_thighs"
+      ],
+      "description": "Stay in the wide side lunge stance and interlace the fingers behind the back. Bend the lunging knee to sink low, then straighten it, without bringing the feet together.",
+      "cues": [
+        "Get as low as you can"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "n": 3,
+      "start_s": 137,
+      "end_s": 158,
+      "phase": "main",
+      "name": "Side Lunge Stretch",
+      "exercise_id": "side-lunge-stretch",
+      "kind": "stretch",
+      "mode": "hold",
+      "position": "standing",
+      "side": "side_a",
+      "reps": null,
+      "targets": [
+        "inner_thighs",
+        "hips"
+      ],
+      "description": "Sink into a deep side lunge with the hands on the floor. Flex the foot of the straight leg and hold the stretch in the inner thigh.",
+      "cues": [
+        "Get a little lower on each exhale"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 4,
+      "start_s": 158,
+      "end_s": 207,
+      "phase": "main",
+      "name": "Single-Leg Deadlift",
+      "exercise_id": "warrior-iii",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "standing",
+      "side": "side_a",
+      "reps": 8,
+      "variation": "with knee drive; in reps, the knee drives forward between reps",
+      "targets": [
+        "glutes",
+        "hamstrings",
+        "core"
+      ],
+      "description": "Stand with the hands on the hips and lift one knee up in front. Hinge forward and extend that leg behind you into a Warrior III shape, then return the knee to the front.",
+      "cues": [
+        "Move slowly and with control",
+        "Engage the core for balance"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 5,
+      "start_s": 207,
+      "end_s": 225,
+      "phase": "main",
+      "name": "Single-Leg Deadlift",
+      "exercise_id": "warrior-iii",
+      "kind": "strength",
+      "mode": "pulse",
+      "position": "standing",
+      "side": "side_a",
+      "reps": 16,
+      "targets": [
+        "glutes",
+        "hamstrings"
+      ],
+      "description": "Hold the hinged Warrior III position and pulse the back leg up in small movements.",
+      "cues": [],
+      "confidence": "high",
+      "variation": "in reps, the knee drives forward between reps"
+    },
+    {
+      "n": 6,
+      "start_s": 225,
+      "end_s": 267,
+      "phase": "main",
+      "name": "Plank Knee Tuck to Kickback",
+      "exercise_id": "plank-knee-tuck-to-kickback",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "plank",
+      "side": "side_a",
+      "reps": 8,
+      "targets": [
+        "glutes",
+        "core",
+        "hamstrings"
+      ],
+      "description": "Place the hands down, step back into a lunge, then into high plank. Point the working foot, draw the knee to the chest, then kick the leg up behind you using the glute.",
+      "cues": [
+        "Kick from the glute",
+        "Keep the core strong"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 7,
+      "start_s": 267,
+      "end_s": 276,
+      "phase": "main",
+      "name": "Plank Knee to Chest",
+      "exercise_id": "plank-knee-drive",
+      "kind": "strength",
+      "mode": "pulse",
+      "position": "plank",
+      "side": "side_a",
+      "reps": 8,
+      "targets": [
+        "core",
+        "hips"
+      ],
+      "description": "In high plank, draw the knee toward the chest and pulse it higher in small movements.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 8,
+      "start_s": 276,
+      "end_s": 283,
+      "phase": "main",
+      "name": "Plank Knee to Chest",
+      "exercise_id": "plank-knee-drive",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "plank",
+      "side": "side_a",
+      "reps": null,
+      "targets": [
+        "core",
+        "hips"
+      ],
+      "description": "Hold the knee drawn as high toward the chest as possible while keeping the plank.",
+      "cues": [
+        "Bring the knee as high as possible"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 9,
+      "start_s": 283,
+      "end_s": 306,
+      "phase": "main",
+      "name": "Plank Knee to Elbow",
+      "exercise_id": "plank-knee-to-elbow",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "plank",
+      "side": "side_a",
+      "reps": 20,
+      "variation": "one knee to each elbow in turn",
+      "targets": [
+        "obliques",
+        "core",
+        "shoulders"
+      ],
+      "description": "In high plank, touch the working knee to one elbow, then bring the same knee across to the other elbow. Keep switching elbows.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 10,
+      "start_s": 306,
+      "end_s": 312,
+      "phase": "main",
+      "name": "High Plank",
+      "exercise_id": "high-plank",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "plank",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "core",
+        "shoulders"
+      ],
+      "description": "Extend the leg back and hold a straight-arm plank for a deep breath.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 11,
+      "start_s": 312,
+      "end_s": 324,
+      "phase": "main",
+      "name": "Downward-Facing Dog",
+      "exercise_id": "downward-facing-dog",
+      "kind": "stretch",
+      "mode": "hold",
+      "position": "downward_dog",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "shoulders",
+        "hamstrings",
+        "calves"
+      ],
+      "description": "Lift the hips up and back into Downward-Facing Dog and breathe.",
+      "cues": [
+        "Stretch out the shoulders"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 12,
+      "start_s": 324,
+      "end_s": 333,
+      "phase": "main",
+      "name": "Standing Forward Fold",
+      "exercise_id": "standing-forward-fold",
+      "kind": "stretch",
+      "mode": "hold",
+      "position": "standing",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "hamstrings",
+        "lower_back"
+      ],
+      "description": "Walk the hands back to the feet and hang in a forward fold.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 13,
+      "start_s": 336,
+      "end_s": 371,
+      "phase": "main",
+      "name": "Squat",
+      "exercise_id": "squat",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "standing",
+      "side": "both",
+      "reps": 10,
+      "targets": [
+        "quads",
+        "glutes"
+      ],
+      "description": "Stand with the feet hip width apart. Bend the knees and sit the hips back and down, then stand up and push the hips forward while squeezing the glutes.",
+      "cues": [
+        "Squeeze the glutes at the top like a small hip thrust",
+        "Get low with the hips"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 14,
+      "start_s": 371,
+      "end_s": 377,
+      "phase": "main",
+      "name": "Squat",
+      "exercise_id": "squat",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "standing",
+      "side": "both",
+      "reps": null,
+      "variation": "hands behind the head",
+      "targets": [
+        "quads",
+        "glutes",
+        "core"
+      ],
+      "description": "Hold the bottom of the squat with the hands behind the head and sink the hips even lower.",
+      "cues": [
+        "Pull the belly button to the spine"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 15,
+      "start_s": 377,
+      "end_s": 422,
+      "phase": "main",
+      "name": "Three-Part Squat",
+      "exercise_id": "squat",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "standing",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "quads",
+        "glutes"
+      ],
+      "description": "From the bottom of the squat, rise in three small steps to standing, then lower in three small steps back to the bottom.",
+      "cues": [
+        "Get low each time you reach the bottom"
+      ],
+      "confidence": "high",
+      "variation": "rising and lowering in three small steps"
+    },
+    {
+      "n": 16,
+      "start_s": 422,
+      "end_s": 433,
+      "phase": "main",
+      "name": "Squat",
+      "exercise_id": "squat",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "standing",
+      "side": "both",
+      "reps": null,
+      "variation": "arms up",
+      "targets": [
+        "quads",
+        "glutes"
+      ],
+      "description": "Hold a low squat with the arms reaching up.",
+      "cues": [
+        "Sink the hips even lower"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 17,
+      "start_s": 433,
+      "end_s": 439,
+      "phase": "main",
+      "name": "Standing Forward Fold",
+      "exercise_id": "standing-forward-fold",
+      "kind": "stretch",
+      "mode": "hold",
+      "position": "standing",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "hamstrings",
+        "lower_back"
+      ],
+      "description": "Release the hands down and hang in a forward fold, then come up with the arms overhead.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 18,
+      "start_s": 441,
+      "end_s": 476,
+      "phase": "main",
+      "name": "Side Lunge",
+      "exercise_id": "side-lunge",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "standing",
+      "side": "side_b",
+      "reps": 10,
+      "targets": [
+        "quads",
+        "glutes",
+        "inner_thighs"
+      ],
+      "description": "Stand with the hands on the hips. Take a big step out to the side with the other foot, bend that knee and sit the hips back low, then push back to the start.",
+      "cues": [
+        "Get really low with the hips"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 19,
+      "start_s": 476,
+      "end_s": 507,
+      "phase": "main",
+      "name": "Side Lunge",
+      "exercise_id": "side-lunge",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "standing",
+      "side": "side_b",
+      "reps": 8,
+      "variation": "staying in the wide stance with hands clasped behind the back",
+      "targets": [
+        "quads",
+        "glutes",
+        "inner_thighs"
+      ],
+      "description": "Stay in the wide side lunge stance and interlace the fingers behind the back. Bend the lunging knee to sink low, then straighten it, without bringing the feet together.",
+      "cues": [
+        "Get low with the chest and hips"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "n": 20,
+      "start_s": 507,
+      "end_s": 524,
+      "phase": "main",
+      "name": "Side Lunge Stretch",
+      "exercise_id": "side-lunge-stretch",
+      "kind": "stretch",
+      "mode": "hold",
+      "position": "standing",
+      "side": "side_b",
+      "reps": null,
+      "targets": [
+        "inner_thighs",
+        "hips"
+      ],
+      "description": "Flex the foot of the straight leg, bend the other knee and sink the hips as low as you can to stretch the inner thigh.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 21,
+      "start_s": 526,
+      "end_s": 562,
+      "phase": "main",
+      "name": "Single-Leg Deadlift",
+      "exercise_id": "warrior-iii",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "standing",
+      "side": "side_b",
+      "reps": 8,
+      "variation": "with knee drive; in reps, the knee drives forward between reps",
+      "targets": [
+        "glutes",
+        "hamstrings",
+        "core"
+      ],
+      "description": "Standing at the top of the mat, hinge forward and extend the other leg behind you into a Warrior III shape, then drive the knee up toward the belly button.",
+      "cues": [
+        "Draw the belly button to the spine as the knee comes in",
+        "If you lose balance, just come back in"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 22,
+      "start_s": 562,
+      "end_s": 582,
+      "phase": "main",
+      "name": "Single-Leg Deadlift",
+      "exercise_id": "warrior-iii",
+      "kind": "strength",
+      "mode": "pulse",
+      "position": "standing",
+      "side": "side_b",
+      "reps": 16,
+      "targets": [
+        "glutes",
+        "hamstrings"
+      ],
+      "description": "Hold the hinged Warrior III position with the toes pointed and pulse the back leg up in small movements.",
+      "cues": [],
+      "confidence": "high",
+      "variation": "in reps, the knee drives forward between reps"
+    },
+    {
+      "n": 23,
+      "start_s": 582,
+      "end_s": 622,
+      "phase": "main",
+      "name": "Plank Knee Tuck to Kickback",
+      "exercise_id": "plank-knee-tuck-to-kickback",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "plank",
+      "side": "side_b",
+      "reps": 8,
+      "targets": [
+        "glutes",
+        "core",
+        "hamstrings"
+      ],
+      "description": "Step back into a high lunge, place the palms down and step into high plank. Draw the working knee to the chest, then kick the leg up behind you using the glute.",
+      "cues": [
+        "Kick from the glute",
+        "Engage the core as the knee comes in"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 24,
+      "start_s": 622,
+      "end_s": 627,
+      "phase": "main",
+      "name": "Plank Knee to Chest",
+      "exercise_id": "plank-knee-drive",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "plank",
+      "side": "side_b",
+      "reps": null,
+      "targets": [
+        "core",
+        "hips"
+      ],
+      "description": "Hold the knee drawn as high toward the chest as possible while keeping the plank.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 25,
+      "start_s": 627,
+      "end_s": 638,
+      "phase": "main",
+      "name": "Plank Knee to Chest",
+      "exercise_id": "plank-knee-drive",
+      "kind": "strength",
+      "mode": "pulse",
+      "position": "plank",
+      "side": "side_b",
+      "reps": 8,
+      "targets": [
+        "core",
+        "hips"
+      ],
+      "description": "Pump the knee in toward the chest in small movements.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 26,
+      "start_s": 638,
+      "end_s": 663,
+      "phase": "main",
+      "name": "Plank Knee to Elbow",
+      "exercise_id": "plank-knee-to-elbow",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "plank",
+      "side": "side_b",
+      "reps": null,
+      "variation": "one knee to each elbow in turn",
+      "targets": [
+        "obliques",
+        "core",
+        "shoulders"
+      ],
+      "description": "In high plank, touch the working knee to one elbow, then bring the same knee across to the other elbow. Keep switching elbows.",
+      "cues": [
+        "Try to touch the elbow each time"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 27,
+      "start_s": 663,
+      "end_s": 669,
+      "phase": "main",
+      "name": "High Plank",
+      "exercise_id": "high-plank",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "plank",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "core",
+        "shoulders"
+      ],
+      "description": "Step the leg back and hold a straight-arm plank.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 28,
+      "start_s": 669,
+      "end_s": 678,
+      "phase": "main",
+      "name": "Downward-Facing Dog",
+      "exercise_id": "downward-facing-dog",
+      "kind": "stretch",
+      "mode": "reps",
+      "position": "downward_dog",
+      "side": "alternating",
+      "reps": null,
+      "variation": "pedaling the feet",
+      "targets": [
+        "hamstrings",
+        "calves",
+        "shoulders"
+      ],
+      "description": "Lift into Downward-Facing Dog and walk the dog out, bending one knee at a time.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 29,
+      "start_s": 681,
+      "end_s": 752,
+      "phase": "main",
+      "name": "Dolphin Hip Dip",
+      "exercise_id": "dolphin-hip-dip",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "plank",
+      "side": "both",
+      "reps": 10,
+      "targets": [
+        "obliques",
+        "core",
+        "shoulders"
+      ],
+      "description": "From high plank, lower onto the forearms. Lift the hips up into Dolphin Pose, return to forearm plank, then drop the right hip and the left hip toward the mat and come back to center.",
+      "cues": [
+        "Get the hip as low as you can",
+        "Keep the core engaged"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 30,
+      "start_s": 752,
+      "end_s": 756,
+      "phase": "main",
+      "name": "Forearm Plank",
+      "exercise_id": "forearm-plank",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "plank",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "core",
+        "shoulders"
+      ],
+      "description": "Hold a still forearm plank and breathe.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 31,
+      "start_s": 756,
+      "end_s": 792,
+      "phase": "main",
+      "name": "Plank Knee to Elbow",
+      "exercise_id": "plank-knee-to-elbow",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "plank",
+      "side": "alternating",
+      "reps": null,
+      "targets": [
+        "core",
+        "obliques",
+        "shoulders"
+      ],
+      "description": "Come up to high plank. Touch the right knee to the right elbow and step it back, then touch the left knee to the left elbow.",
+      "cues": [
+        "Bring the knee nice and high",
+        "Stay in the plank the whole time"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 32,
+      "start_s": 792,
+      "end_s": 797,
+      "phase": "main",
+      "name": "High Plank",
+      "exercise_id": "high-plank",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "plank",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "core",
+        "shoulders"
+      ],
+      "description": "Hold a straight-arm plank and breathe.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 33,
+      "start_s": 797,
+      "end_s": 809,
+      "phase": "cooldown",
+      "name": "Downward-Facing Dog",
+      "exercise_id": "downward-facing-dog",
+      "kind": "stretch",
+      "mode": "reps",
+      "position": "downward_dog",
+      "side": "alternating",
+      "reps": null,
+      "variation": "pedaling the feet",
+      "targets": [
+        "hamstrings",
+        "calves",
+        "shoulders"
+      ],
+      "description": "Lift into Downward-Facing Dog, let the heels sink lower and walk it out if that feels good.",
+      "cues": [
+        "Let the heels come down a little lower"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 34,
+      "start_s": 809,
+      "end_s": 825,
+      "phase": "cooldown",
+      "name": "Child's Pose",
+      "exercise_id": "childs-pose",
+      "kind": "rest",
+      "mode": "hold",
+      "position": "kneeling",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "lower_back",
+        "hips",
+        "shoulders"
+      ],
+      "description": "Lower both knees, sit the hips back toward the heels and reach the arms forward.",
+      "cues": [
+        "Let the hips sink to the heels"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 35,
+      "start_s": 825,
+      "end_s": 832,
+      "phase": "cooldown",
+      "name": "Neck Extension",
+      "exercise_id": "neck-extension",
+      "kind": "stretch",
+      "mode": "hold",
+      "position": "kneeling",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "neck"
+      ],
+      "description": "Come up to sit on the heels and gently tip the head back, then bring it back to center.",
+      "cues": [],
+      "confidence": "medium"
+    }
+  ]
+}

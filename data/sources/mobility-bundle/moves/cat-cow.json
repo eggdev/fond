@@ -1,0 +1,38 @@
+{
+  "id": "cat-cow",
+  "name": "Cat Cow",
+  "kind": "mobility",
+  "position": "all_fours",
+  "end_position": "all_fours",
+  "targets": [
+    "spine",
+    "lower_back",
+    "upper_back",
+    "neck"
+  ],
+  "unilateral": false,
+  "description": "Start on hands and knees with the hands under the shoulders and the knees under the hips. Let the belly sink and lift the chest and gaze to arch the back, then press the mat away, round the whole spine up and let the head hang. Move slowly between the two shapes.",
+  "cues": [
+    "Push the floor away as you round the back.",
+    "Move through the whole spine, not only the neck.",
+    "Keep the arms straight and the hips over the knees."
+  ],
+  "mode": "flow",
+  "rep_s": 7,
+  "equipment": [],
+  "videos": [
+    "914aeffd1eb94c6b98f01eae38f9254f",
+    "4536894163c8442282531d8b2f98c88c"
+  ],
+  "animation": {
+    "status": "approximate",
+    "motion": "own",
+    "limits": "The torso is one straight bone, so the arch and the rounding of the spine show only as a tilt of the trunk and a lift or drop of the head."
+  },
+  "same_as": {
+    "library_id": "cat-cow",
+    "mobility_id": null
+  },
+  "confidence": "high",
+  "notes": "Both clips are filmed from the side and show the classic cat-cow, about 7 s for one arch and one rounding. The card has its own motion, built from the first library's cat-cow (same_as.library_id) with the clips' 7 s tempo and a larger difference between the arch and the rounding. cat-cow-stretch is the same movement and points here."
+}

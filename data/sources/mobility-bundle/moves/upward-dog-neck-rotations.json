@@ -1,0 +1,19 @@
+{
+  "id": "upward-dog-neck-rotations",
+  "name": "Upward Dog Neck Rotations",
+  "kind": "mobility",
+  "position": "prone",
+  "end_position": "prone",
+  "targets": ["neck", "spine", "chest", "shoulders"],
+  "unilateral": false,
+  "description": "From lying face down, push up into a high chest lift on long arms while the hips and legs rest on the mat. Hold the back bend and slowly circle the head: down, to one side, back, to the other side. After a few rounds, circle the other way.",
+  "cues": ["Breathe slowly through each circle.", "Press the floor away so the shoulders do not creep up.", "Move the head with control, never fast."],
+  "mode": "reps",
+  "rep_s": 12,
+  "equipment": [],
+  "videos": ["859d936e59e14088a55fa86c74edf9d0"],
+  "animation": {"status": "approximate", "motion": "mobility", "limits": "The figure has no neck: the head tilts as one piece from the top of the chest, so the circle looks stiffer than a real neck roll."},
+  "same_as": {"library_id": null, "mobility_id": "upwards-dog-neck-circles"},
+  "confidence": "medium",
+  "notes": "Filmed from the side and slightly behind. The hips stay on the mat, so it is a high cobra rather than a true upward dog. About 5.5 to 6 s per circle, with a change of direction near the middle of the clip; rep_s counts one circle each way. Uses the motion of upwards-dog-neck-circles, checked against this clip."
+}

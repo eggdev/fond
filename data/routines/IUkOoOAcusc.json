@@ -1,0 +1,738 @@
+{
+  "video_id": "IUkOoOAcusc",
+  "title": "10 MIN Cardio Yoga | Full Body Workout For Results 🔥",
+  "url": "https://www.youtube.com/watch?v=IUkOoOAcusc",
+  "duration_s": 824,
+  "workout_start_s": 73,
+  "workout_end_s": 785,
+  "style": "yoga",
+  "focus": [
+    "full_body",
+    "core",
+    "quads"
+  ],
+  "equipment": [],
+  "notes": "Cardio yoga with no rest breaks; downward dog is the resting pose. Three rounds of four push-ups open the class. The lunge series (high lunge twists, twisted lunge knee crunches, lunge switch hops) is done on each side.",
+  "segments": [
+    {
+      "n": 1,
+      "start_s": 73,
+      "end_s": 91,
+      "phase": "warmup",
+      "name": "Sun Salutation A",
+      "exercise_id": "sun-salutation",
+      "kind": "yoga_pose",
+      "mode": "flow",
+      "position": "standing",
+      "side": "both",
+      "reps": null,
+      "variation": "first half only, ending in plank",
+      "sequence": [
+        "Upward Salute",
+        "Standing Forward Fold",
+        "Plank"
+      ],
+      "targets": [
+        "hamstrings",
+        "spine",
+        "shoulders"
+      ],
+      "description": "Stand with the feet together and reach both arms up. Fold all the way down, then step back into plank.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 2,
+      "start_s": 91,
+      "end_s": 110,
+      "phase": "warmup",
+      "name": "Tricep Push-Up",
+      "exercise_id": "push-up",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "plank",
+      "side": "both",
+      "reps": 4,
+      "targets": [
+        "arms",
+        "chest",
+        "core"
+      ],
+      "description": "From high plank, bend the elbows straight back toward the back of the mat to lower the chest all the way down, then push back up.",
+      "cues": [
+        "Point the elbows to the back of the mat"
+      ],
+      "confidence": "high",
+      "variation": "elbows bent straight back along the body"
+    },
+    {
+      "n": 3,
+      "start_s": 110,
+      "end_s": 124,
+      "phase": "warmup",
+      "name": "Forward Fold to Plank",
+      "exercise_id": "forward-fold-to-plank",
+      "kind": "yoga_pose",
+      "mode": "flow",
+      "position": "standing",
+      "side": "both",
+      "reps": null,
+      "sequence": [
+        "Standing Forward Fold",
+        "Upward Salute",
+        "Standing Forward Fold",
+        "Plank"
+      ],
+      "targets": [
+        "hamstrings",
+        "spine",
+        "shoulders"
+      ],
+      "description": "Step the feet forward one at a time into a forward fold. Stand up reaching both arms up, dive back down, then step back to plank.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 4,
+      "start_s": 124,
+      "end_s": 138,
+      "phase": "warmup",
+      "name": "Tricep Push-Up",
+      "exercise_id": "push-up",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "plank",
+      "side": "both",
+      "reps": 4,
+      "targets": [
+        "arms",
+        "chest",
+        "core"
+      ],
+      "description": "From high plank, bend the elbows straight back to lower the chest all the way down, then push back up.",
+      "cues": [
+        "Get nice and low"
+      ],
+      "confidence": "high",
+      "variation": "elbows bent straight back along the body"
+    },
+    {
+      "n": 5,
+      "start_s": 138,
+      "end_s": 160,
+      "phase": "warmup",
+      "name": "Forward Fold to Plank",
+      "exercise_id": "forward-fold-to-plank",
+      "kind": "yoga_pose",
+      "mode": "flow",
+      "position": "standing",
+      "side": "both",
+      "reps": null,
+      "sequence": [
+        "Standing Forward Fold",
+        "Roll Up",
+        "Upward Salute",
+        "Mountain Pose",
+        "Upward Salute",
+        "Standing Forward Fold",
+        "Plank"
+      ],
+      "targets": [
+        "hamstrings",
+        "spine",
+        "shoulders"
+      ],
+      "description": "Step forward into a fold and roll up to standing. Raise and lower the arms with the breath, then reach up, dive down into a fold and step back to plank.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 6,
+      "start_s": 160,
+      "end_s": 171,
+      "phase": "warmup",
+      "name": "Tricep Push-Up",
+      "exercise_id": "push-up",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "plank",
+      "side": "both",
+      "reps": 4,
+      "targets": [
+        "arms",
+        "chest",
+        "core"
+      ],
+      "description": "From high plank, bend the elbows straight back to lower the chest all the way down, then push back up. On the last one stay low and move into upward dog.",
+      "cues": [],
+      "confidence": "high",
+      "variation": "elbows bent straight back along the body"
+    },
+    {
+      "n": 7,
+      "start_s": 171,
+      "end_s": 190,
+      "phase": "warmup",
+      "name": "Upward Dog to Downward Dog",
+      "exercise_id": "upward-dog-to-downward-dog",
+      "kind": "yoga_pose",
+      "mode": "flow",
+      "position": "prone",
+      "side": "both",
+      "reps": null,
+      "sequence": [
+        "Upward-Facing Dog",
+        "Downward-Facing Dog"
+      ],
+      "targets": [
+        "spine",
+        "chest",
+        "hamstrings"
+      ],
+      "description": "From the bottom of the push-up, lift into upward-facing dog, then push back into downward dog and press the heels toward the mat.",
+      "cues": [
+        "Open through the chest",
+        "Press the heels down to stretch the backs of the legs"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 8,
+      "start_s": 190,
+      "end_s": 240,
+      "phase": "main",
+      "name": "Hop Forward to Halfway Lift",
+      "exercise_id": "plank-hop-to-half-lift",
+      "kind": "cardio",
+      "mode": "flow",
+      "position": "plank",
+      "side": "both",
+      "reps": 6,
+      "sequence": [
+        "Plank",
+        "Hop Forward",
+        "Halfway Lift",
+        "Hop Back",
+        "Plank",
+        "Downward-Facing Dog"
+      ],
+      "targets": [
+        "full_body",
+        "core",
+        "hamstrings"
+      ],
+      "description": "From plank, bend the knees and hop the feet forward between the hands, then straighten the legs into a halfway lift. Hop back to plank and lift into downward dog, then repeat.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 9,
+      "start_s": 240,
+      "end_s": 248,
+      "phase": "main",
+      "name": "Downward-Facing Dog",
+      "exercise_id": "downward-facing-dog",
+      "kind": "yoga_pose",
+      "mode": "hold",
+      "position": "downward_dog",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "hamstrings",
+        "calves",
+        "shoulders"
+      ],
+      "description": "Hold downward dog for two deep breaths.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 10,
+      "start_s": 248,
+      "end_s": 280,
+      "phase": "main",
+      "name": "Plank Jack",
+      "exercise_id": "plank-jack",
+      "kind": "cardio",
+      "mode": "reps",
+      "position": "plank",
+      "side": "both",
+      "reps": 14,
+      "targets": [
+        "core",
+        "shoulders",
+        "outer_thighs"
+      ],
+      "description": "From high plank, hop both feet out wide, then hop them back together.",
+      "cues": [
+        "Keep the shoulders right over the wrists"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 11,
+      "start_s": 280,
+      "end_s": 293,
+      "phase": "main",
+      "name": "Vinyasa",
+      "exercise_id": "vinyasa",
+      "kind": "yoga_pose",
+      "mode": "flow",
+      "position": "plank",
+      "side": "both",
+      "reps": null,
+      "sequence": [
+        "Chaturanga",
+        "Upward-Facing Dog",
+        "Downward-Facing Dog"
+      ],
+      "targets": [
+        "arms",
+        "chest",
+        "core",
+        "spine"
+      ],
+      "description": "Lower through chaturanga, open into upward-facing dog, then push back to downward dog.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 12,
+      "start_s": 293,
+      "end_s": 315,
+      "phase": "main",
+      "name": "Forward Fold to Lunge",
+      "exercise_id": "forward-fold-to-standing-flow",
+      "kind": "yoga_pose",
+      "mode": "flow",
+      "position": "standing",
+      "side": "both",
+      "reps": null,
+      "sequence": [
+        "Halfway Lift",
+        "Standing Forward Fold",
+        "Roll Up",
+        "Upward Salute",
+        "Hands to Heart",
+        "Standing Forward Fold"
+      ],
+      "targets": [
+        "hamstrings",
+        "spine",
+        "shoulders"
+      ],
+      "description": "Hop forward, lift halfway and fold, then roll up to standing. Reach the arms up, bring the hands to the heart, then dive back down into a fold.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 13,
+      "start_s": 315,
+      "end_s": 324,
+      "phase": "main",
+      "name": "Crescent Lunge",
+      "exercise_id": "high-lunge",
+      "kind": "yoga_pose",
+      "mode": "hold",
+      "position": "standing",
+      "side": "left",
+      "reps": null,
+      "targets": [
+        "quads",
+        "glutes",
+        "hips"
+      ],
+      "description": "Step the right foot back into a high lunge with the left foot in front and reach both arms up to the sky.",
+      "cues": [
+        "Find your balance"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 14,
+      "start_s": 324,
+      "end_s": 349,
+      "phase": "main",
+      "name": "High Lunge Twist",
+      "exercise_id": "high-lunge-twist",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "standing",
+      "side": "left",
+      "reps": null,
+      "targets": [
+        "obliques",
+        "quads",
+        "core"
+      ],
+      "description": "In the high lunge, open the arms out to the sides. Twist toward the front leg so the opposite arm comes forward, look over the shoulder, then return to center.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 15,
+      "start_s": 349,
+      "end_s": 362,
+      "phase": "main",
+      "name": "Twisted High Lunge",
+      "exercise_id": "twisted-high-lunge",
+      "kind": "yoga_pose",
+      "mode": "hold",
+      "position": "standing",
+      "side": "left",
+      "reps": null,
+      "targets": [
+        "obliques",
+        "quads",
+        "spine"
+      ],
+      "description": "Hold the twist, lower the forward arm to the mat and reach the other arm up to the sky.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 16,
+      "start_s": 362,
+      "end_s": 402,
+      "phase": "main",
+      "name": "Twisted Lunge Knee Crunch",
+      "exercise_id": "twisted-lunge-knee-crunch",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "standing",
+      "side": "left",
+      "reps": 10,
+      "targets": [
+        "core",
+        "obliques",
+        "quads"
+      ],
+      "description": "From the twisted high lunge, draw the back knee forward to touch the top elbow, then step the back leg out and reach the arm up again.",
+      "cues": [
+        "Engage the core",
+        "Keep the bottom hand grounded"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 17,
+      "start_s": 402,
+      "end_s": 421,
+      "phase": "main",
+      "name": "Crescent Lunge",
+      "exercise_id": "high-lunge",
+      "kind": "yoga_pose",
+      "mode": "hold",
+      "position": "standing",
+      "side": "left",
+      "reps": null,
+      "targets": [
+        "quads",
+        "glutes",
+        "hips"
+      ],
+      "description": "Release the hand to the floor, then swing both arms up into a high lunge and hold.",
+      "cues": [
+        "Feel the quads and glutes working"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 18,
+      "start_s": 421,
+      "end_s": 451,
+      "phase": "main",
+      "name": "Low Lunge Switch Hop",
+      "exercise_id": "low-lunge-switch-hop",
+      "kind": "cardio",
+      "mode": "reps",
+      "position": "plank",
+      "side": "alternating",
+      "reps": 9,
+      "targets": [
+        "quads",
+        "core",
+        "hips"
+      ],
+      "description": "With the hands on the mat in a low lunge, hop to switch the feet so the back foot lands between the hands and the front foot jumps back. For an easier version, step back to plank and step the other foot forward.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 19,
+      "start_s": 451,
+      "end_s": 462,
+      "phase": "main",
+      "name": "Crescent Lunge",
+      "exercise_id": "high-lunge",
+      "kind": "yoga_pose",
+      "mode": "hold",
+      "position": "standing",
+      "side": "right",
+      "reps": null,
+      "targets": [
+        "quads",
+        "glutes",
+        "hips"
+      ],
+      "description": "Land with the right foot forward, find your balance and reach both arms up into a high lunge.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 20,
+      "start_s": 462,
+      "end_s": 490,
+      "phase": "main",
+      "name": "High Lunge Twist",
+      "exercise_id": "high-lunge-twist",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "standing",
+      "side": "right",
+      "reps": 10,
+      "targets": [
+        "obliques",
+        "quads",
+        "core"
+      ],
+      "description": "In the high lunge, open the arms out to the sides. Twist toward the front leg so the opposite arm comes forward, then return to center.",
+      "cues": [
+        "Keep the front knee over the ankle",
+        "Keep the core strong"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 21,
+      "start_s": 490,
+      "end_s": 509,
+      "phase": "main",
+      "name": "Twisted High Lunge",
+      "exercise_id": "twisted-high-lunge",
+      "kind": "yoga_pose",
+      "mode": "hold",
+      "position": "standing",
+      "side": "right",
+      "reps": null,
+      "targets": [
+        "obliques",
+        "quads",
+        "spine"
+      ],
+      "description": "Twist toward the front leg, place the opposite hand on the mat and reach the other arm up to the sky.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 22,
+      "start_s": 509,
+      "end_s": 553,
+      "phase": "main",
+      "name": "Twisted Lunge Knee Crunch",
+      "exercise_id": "twisted-lunge-knee-crunch",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "standing",
+      "side": "right",
+      "reps": null,
+      "targets": [
+        "core",
+        "obliques",
+        "quads"
+      ],
+      "description": "From the twisted high lunge, draw the back knee forward to touch the top elbow, then step the back leg out and reach the arm up again.",
+      "cues": [
+        "Try to bring the knee to the chest",
+        "Keep the weight on the front foot and the bottom hand"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 23,
+      "start_s": 553,
+      "end_s": 567,
+      "phase": "main",
+      "name": "Crescent Lunge",
+      "exercise_id": "high-lunge",
+      "kind": "yoga_pose",
+      "mode": "hold",
+      "position": "standing",
+      "side": "right",
+      "reps": null,
+      "targets": [
+        "quads",
+        "glutes",
+        "hips"
+      ],
+      "description": "Sweep the arms in a big circle up to the sky and hold the high lunge.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 24,
+      "start_s": 567,
+      "end_s": 600,
+      "phase": "main",
+      "name": "Low Lunge Switch Hop",
+      "exercise_id": "low-lunge-switch-hop",
+      "kind": "cardio",
+      "mode": "reps",
+      "position": "plank",
+      "side": "alternating",
+      "reps": 10,
+      "targets": [
+        "quads",
+        "core",
+        "hips"
+      ],
+      "description": "With the hands on the mat in a low lunge, hop to switch the feet so the back foot lands between the hands and the front foot jumps back. For an easier version, step back to plank and step the other foot forward.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 25,
+      "start_s": 600,
+      "end_s": 627,
+      "phase": "main",
+      "name": "Sun Salutation A",
+      "exercise_id": "sun-salutation",
+      "kind": "yoga_pose",
+      "mode": "flow",
+      "position": "standing",
+      "side": "both",
+      "reps": null,
+      "sequence": [
+        "Roll Up",
+        "Upward Salute",
+        "Standing Forward Fold",
+        "Halfway Lift",
+        "Plank",
+        "Chaturanga",
+        "Upward-Facing Dog",
+        "Downward-Facing Dog"
+      ],
+      "targets": [
+        "full_body",
+        "hamstrings",
+        "arms"
+      ],
+      "description": "Step the back foot forward and roll up to standing with the arms up. Fold, lift halfway, hop back to plank, lower through chaturanga, open into upward dog and press back to downward dog.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 26,
+      "start_s": 627,
+      "end_s": 644,
+      "phase": "main",
+      "name": "Downward-Facing Dog",
+      "exercise_id": "downward-facing-dog",
+      "kind": "rest",
+      "mode": "hold",
+      "position": "downward_dog",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "hamstrings",
+        "calves",
+        "shoulders"
+      ],
+      "description": "Rest in downward dog and catch your breath.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 27,
+      "start_s": 652,
+      "end_s": 711,
+      "phase": "main",
+      "name": "Scissors",
+      "exercise_id": "scissors",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "alternating",
+      "reps": null,
+      "variation": "clapping between the legs and overhead",
+      "targets": [
+        "core",
+        "hamstrings",
+        "shoulders"
+      ],
+      "description": "Lie on the back with both legs straight and the shoulders lifted. Switch the legs like scissors while clapping the hands between the legs, then overhead, on alternate switches.",
+      "cues": [
+        "Keep the shoulders lifted off the mat",
+        "Look toward the front of the mat"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 28,
+      "start_s": 711,
+      "end_s": 746,
+      "phase": "main",
+      "name": "Mountain Climber",
+      "exercise_id": "mountain-climber",
+      "kind": "cardio",
+      "mode": "reps",
+      "position": "plank",
+      "side": "alternating",
+      "reps": null,
+      "targets": [
+        "core",
+        "hips",
+        "shoulders"
+      ],
+      "description": "From high plank, drive the knees toward the chest one after the other as fast as you can for 30 seconds. Hold a plank instead for an easier option.",
+      "cues": [
+        "Keep the shoulders above the wrists",
+        "Bring each knee all the way to the chest"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 29,
+      "start_s": 746,
+      "end_s": 775,
+      "phase": "cooldown",
+      "name": "Downward-Facing Dog",
+      "exercise_id": "downward-facing-dog",
+      "kind": "yoga_pose",
+      "mode": "hold",
+      "position": "downward_dog",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "hamstrings",
+        "calves",
+        "shoulders"
+      ],
+      "description": "Lift into downward dog and breathe. Stretch out as you like, or walk the hands back to the feet for a forward fold.",
+      "cues": [
+        "Move in whatever way feels good"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "n": 30,
+      "start_s": 775,
+      "end_s": 785,
+      "phase": "cooldown",
+      "name": "Upward Salute",
+      "exercise_id": "upward-salute",
+      "kind": "breath",
+      "mode": "hold",
+      "position": "standing",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "shoulders",
+        "spine"
+      ],
+      "description": "Roll up to standing, inhale and reach both arms up, then exhale and bring the hands to the heart.",
+      "cues": [],
+      "confidence": "high"
+    }
+  ]
+}

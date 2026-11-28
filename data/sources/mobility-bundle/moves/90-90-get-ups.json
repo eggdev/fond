@@ -1,0 +1,38 @@
+{
+  "id": "90-90-get-ups",
+  "name": "90/90 Get Ups",
+  "kind": "strength",
+  "position": "seated",
+  "end_position": "seated",
+  "targets": [
+    "glutes",
+    "hips",
+    "quads",
+    "hip_flexors"
+  ],
+  "unilateral": true,
+  "description": "Sit in 90/90 with the palms together in front of the chest. Squeeze the glutes to lift the hips off the mat until you kneel upright on the front shin and the back knee, then lower slowly back to sitting.",
+  "cues": [
+    "Drive the hips forward and up.",
+    "Keep the torso tall.",
+    "Lower under control."
+  ],
+  "mode": "reps",
+  "rep_s": 4.1,
+  "equipment": [],
+  "videos": [
+    "60bcead0db5c4f72840fc7caab96e96a",
+    "bdacb8f3e38c45168ca9f01f05cfd42a"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "own",
+    "limits": "The figure keeps the hips square; in the clip the hips turn toward the front knee at the top."
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "One clip repeats one side (about 4.1 s per rep, from the front); the other alternates sides with a 90/90 switch between get-ups. This file shows one side."
+}

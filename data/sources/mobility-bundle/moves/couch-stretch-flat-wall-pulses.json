@@ -1,0 +1,39 @@
+{
+  "id": "couch-stretch-flat-wall-pulses",
+  "name": "Couch Stretch Flat Wall Pulses",
+  "kind": "stretch",
+  "position": "kneeling",
+  "end_position": "kneeling",
+  "targets": [
+    "hip_flexors",
+    "quads",
+    "hips"
+  ],
+  "unilateral": true,
+  "description": "Kneel with the back knee against the foot of a wall and the back shin flat up the wall, front foot flat ahead. Stay tall and pulse the hips a short way forward and back in a steady rhythm.",
+  "cues": [
+    "Keep the glute of the kneeling leg tight.",
+    "Keep the chest upright.",
+    "Use a hand on the wall for balance if needed."
+  ],
+  "mode": "pulse",
+  "rep_s": 1.6,
+  "equipment": [
+    "wall"
+  ],
+  "videos": [
+    "f81b4f0931ba4ec78bf948af82fda08d",
+    "d99ad6c38c0a453ab5863904e3716e4a"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "own",
+    "limits": ""
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "Filmed from a front angle. Small forward and back pulses of about 1.5 to 2 s each. The coach keeps one hand on the wall behind for balance; the figure keeps both hands on the hips. The wall is not drawn. Same position as couch-stretch-wall-lunges with a shorter range."
+}

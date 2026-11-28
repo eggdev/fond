@@ -1,0 +1,38 @@
+{
+  "id": "mini-band-wall-slide",
+  "name": "Mini Band Wall Slide",
+  "kind": "mobility",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+    "shoulders",
+    "upper_back"
+  ],
+  "unilateral": false,
+  "description": "Stand facing a wall with a small band around the wrists and the forearms upright against the wall, elbows at shoulder height. Slide the arms up the wall until they are straight overhead, pressing the wrists apart against the band, then slide them back down with control.",
+  "cues": [
+    "Keep pressing out against the band the whole time.",
+    "Keep the ribs down as the arms rise.",
+    "Lower slowly."
+  ],
+  "mode": "reps",
+  "rep_s": 3.6,
+  "equipment": [
+    "wall",
+    "band"
+  ],
+  "videos": [
+    "7063c10f453541878a8fb6a1643579a6"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "own",
+    "limits": "The band and the outward press of the wrists are not drawn."
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "Gym clip with captions and a narrator's face in a corner, filmed from behind; the coach slides his forearms on a foam roller held against the wall. About 3.6 s per slide, done for 3 sets of 30 s. The figure leans in slightly from the ankles; the coach sometimes stands with one foot back."
+}

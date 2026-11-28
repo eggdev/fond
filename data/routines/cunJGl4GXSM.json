@@ -1,0 +1,820 @@
+{
+  "video_id": "cunJGl4GXSM",
+  "title": "The Perfect Fitness Challenge ♥ Perfect Days of Sweat- Pt 1: Cardio Workout",
+  "url": "https://www.youtube.com/watch?v=cunJGl4GXSM",
+  "duration_s": 1023,
+  "workout_start_s": 57,
+  "workout_end_s": 950,
+  "style": "cardio",
+  "focus": [
+    "quads",
+    "glutes",
+    "core",
+    "full_body"
+  ],
+  "equipment": [],
+  "notes": "Standing cardio and leg work, then plank cardio, then core work on the mat. The lunge jump, single-leg deadlift, Warrior III and lunge switch block runs twice, once per leg (5:11-7:13 and 7:13-9:16). The second round of lunge jumps is named as left leg forward, so the first round is marked as right. Outtakes and music follow the goodbye from 16:03 and are left out.",
+  "segments": [
+    {
+      "n": 1,
+      "start_s": 57,
+      "end_s": 96,
+      "phase": "main",
+      "name": "Side Lunge",
+      "exercise_id": "side-lunge",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "standing",
+      "side": "side_a",
+      "reps": 10,
+      "targets": [
+        "quads",
+        "glutes",
+        "inner_thighs"
+      ],
+      "description": "Take a big step out to the side and bend that knee to sink the hips low while the arms reach forward. Push back up to standing.",
+      "cues": [
+        "Get low with the hips",
+        "Reach the arms forward"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 2,
+      "start_s": 96,
+      "end_s": 124,
+      "phase": "main",
+      "name": "Side Lunge Pull-Down",
+      "exercise_id": "side-lunge-pull-down",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "standing",
+      "side": "side_a",
+      "reps": 8,
+      "targets": [
+        "upper_back",
+        "quads",
+        "glutes"
+      ],
+      "description": "Hold a low side lunge. Reach the arms forward, then pull the elbows back and down while squeezing the shoulder blades together.",
+      "cues": [
+        "Squeeze the shoulder blades together",
+        "Breathe out on each pull"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 3,
+      "start_s": 124,
+      "end_s": 161,
+      "phase": "main",
+      "name": "Side Lunge",
+      "exercise_id": "side-lunge",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "standing",
+      "side": "side_b",
+      "reps": 10,
+      "targets": [
+        "quads",
+        "glutes",
+        "inner_thighs"
+      ],
+      "description": "Take a big step out to the other side and bend that knee to sink the hips low while the arms reach forward. Push back up to standing.",
+      "cues": [
+        "Get low with the hips",
+        "Reach forward from the shoulders"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 4,
+      "start_s": 161,
+      "end_s": 188,
+      "phase": "main",
+      "name": "Side Lunge Pull-Down",
+      "exercise_id": "side-lunge-pull-down",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "standing",
+      "side": "side_b",
+      "reps": 8,
+      "targets": [
+        "upper_back",
+        "quads",
+        "glutes"
+      ],
+      "description": "Hold a low side lunge. Reach the arms forward, then pull the elbows back and down while squeezing the shoulder blades together.",
+      "cues": [
+        "Keep the hips as low as you can",
+        "Breathe out as you squeeze"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 5,
+      "start_s": 188,
+      "end_s": 216,
+      "phase": "main",
+      "name": "Squat Jump with Heel Tap",
+      "exercise_id": "squat-jump-with-heel-tap",
+      "kind": "cardio",
+      "mode": "reps",
+      "position": "standing",
+      "side": "both",
+      "reps": 10,
+      "targets": [
+        "quads",
+        "glutes",
+        "calves"
+      ],
+      "description": "From a squat, jump up high and tap the feet together in the air. Land softly back in a squat.",
+      "cues": [
+        "Jump high",
+        "Land low in the squat"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 6,
+      "start_s": 216,
+      "end_s": 242,
+      "phase": "main",
+      "name": "Squat",
+      "exercise_id": "squat",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "standing",
+      "side": "both",
+      "reps": 10,
+      "targets": [
+        "quads",
+        "glutes"
+      ],
+      "description": "Stand with the feet apart. Sit the hips back and down as if into a chair, then stand back up.",
+      "cues": [
+        "Sit back as if into a chair",
+        "Get low with the hips",
+        "Breathe out as you go down"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 7,
+      "start_s": 242,
+      "end_s": 269,
+      "phase": "main",
+      "name": "Squat Jump with Heel Tap",
+      "exercise_id": "squat-jump-with-heel-tap",
+      "kind": "cardio",
+      "mode": "reps",
+      "position": "standing",
+      "side": "both",
+      "reps": 10,
+      "targets": [
+        "quads",
+        "glutes",
+        "calves"
+      ],
+      "description": "From a squat, jump up high and tap the feet together in the air. Land softly back in a squat.",
+      "cues": [
+        "Jump high",
+        "Get low into the squat"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 8,
+      "start_s": 269,
+      "end_s": 311,
+      "phase": "main",
+      "name": "Squat",
+      "exercise_id": "squat",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "standing",
+      "side": "both",
+      "reps": 15,
+      "targets": [
+        "quads",
+        "glutes"
+      ],
+      "description": "Stand with the feet apart. Sit the hips back and down as if into a chair, then stand back up.",
+      "cues": [
+        "Keep the knees over the ankles",
+        "Sit back as if into a chair"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 9,
+      "start_s": 311,
+      "end_s": 341,
+      "phase": "main",
+      "name": "Jumping Lunge",
+      "exercise_id": "jumping-lunge",
+      "kind": "cardio",
+      "mode": "reps",
+      "position": "standing",
+      "side": "right",
+      "reps": 10,
+      "targets": [
+        "quads",
+        "glutes",
+        "calves"
+      ],
+      "description": "Stand in a lunge with one leg forward. Lower the back knee toward the ground, then jump up high and land back in the same lunge.",
+      "cues": [
+        "Lower the back knee as close to the ground as you can"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 10,
+      "start_s": 341,
+      "end_s": 374,
+      "phase": "main",
+      "name": "Single-Leg Deadlift",
+      "exercise_id": "warrior-iii",
+      "kind": "balance",
+      "mode": "reps",
+      "position": "standing",
+      "side": "side_a",
+      "reps": 8,
+      "variation": "with a knee drive; in reps, the knee drives forward between reps",
+      "targets": [
+        "glutes",
+        "hamstrings",
+        "core"
+      ],
+      "description": "Stand on one leg. Swing the other knee forward and up, then hinge forward at the hips as the leg kicks straight back behind you.",
+      "cues": [
+        "Move with control",
+        "Keep the hips square"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 11,
+      "start_s": 374,
+      "end_s": 393,
+      "phase": "main",
+      "name": "Warrior III",
+      "exercise_id": "warrior-iii",
+      "kind": "balance",
+      "mode": "hold",
+      "position": "standing",
+      "side": "side_a",
+      "reps": null,
+      "variation": "arms out to the sides, standing knee bent",
+      "targets": [
+        "glutes",
+        "hamstrings",
+        "core"
+      ],
+      "description": "Hinge forward on one leg with the back leg lifted straight behind you and the arms out to the sides. Hold for about 10 seconds.",
+      "cues": [
+        "Keep the standing knee bent",
+        "Keep the hips square",
+        "Lift the back leg with the glute"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 12,
+      "start_s": 393,
+      "end_s": 407,
+      "phase": "main",
+      "name": "Warrior III",
+      "exercise_id": "warrior-iii",
+      "kind": "strength",
+      "mode": "pulse",
+      "position": "standing",
+      "side": "side_a",
+      "reps": 10,
+      "variation": "back leg pulses",
+      "targets": [
+        "glutes",
+        "hamstrings"
+      ],
+      "description": "Stay in Warrior III and pulse the lifted back leg up in small movements.",
+      "cues": [
+        "Pulse from the glute"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 13,
+      "start_s": 407,
+      "end_s": 433,
+      "phase": "main",
+      "name": "Lunge Switch",
+      "exercise_id": "low-lunge-switch-hop",
+      "kind": "cardio",
+      "mode": "reps",
+      "position": "plank",
+      "side": "alternating",
+      "reps": 20,
+      "targets": [
+        "quads",
+        "hips",
+        "core"
+      ],
+      "description": "Come down to the mat in a low lunge with the hands on the floor. Switch the legs quickly so the other foot comes forward, and keep switching.",
+      "cues": [],
+      "confidence": "medium"
+    },
+    {
+      "n": 14,
+      "start_s": 433,
+      "end_s": 462,
+      "phase": "main",
+      "name": "Jumping Lunge",
+      "exercise_id": "jumping-lunge",
+      "kind": "cardio",
+      "mode": "reps",
+      "position": "standing",
+      "side": "left",
+      "reps": 10,
+      "targets": [
+        "quads",
+        "glutes",
+        "calves"
+      ],
+      "description": "Stand in a lunge with the left leg forward and the arms reaching up. Lower the back knee toward the ground, then jump up high and land back in the same lunge.",
+      "cues": [
+        "Lower the back knee close to the ground"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 15,
+      "start_s": 462,
+      "end_s": 499,
+      "phase": "main",
+      "name": "Single-Leg Deadlift",
+      "exercise_id": "warrior-iii",
+      "kind": "balance",
+      "mode": "reps",
+      "position": "standing",
+      "side": "side_b",
+      "reps": 8,
+      "variation": "with a knee drive; in reps, the knee drives forward between reps",
+      "targets": [
+        "glutes",
+        "hamstrings",
+        "core"
+      ],
+      "description": "Stand on the other leg. Swing the free knee up toward the belly button, then hinge forward at the hips as the leg kicks straight back behind you.",
+      "cues": [
+        "Keep the hips square",
+        "Keep the abs strong",
+        "Keep your balance"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 16,
+      "start_s": 499,
+      "end_s": 515,
+      "phase": "main",
+      "name": "Warrior III",
+      "exercise_id": "warrior-iii",
+      "kind": "balance",
+      "mode": "hold",
+      "position": "standing",
+      "side": "side_b",
+      "reps": null,
+      "variation": "arms out to the sides, standing knee bent",
+      "targets": [
+        "glutes",
+        "hamstrings",
+        "core"
+      ],
+      "description": "Hinge forward on the standing leg with the back leg lifted straight behind you and the arms out to the sides. Hold for about 10 seconds.",
+      "cues": [
+        "Keep the bottom knee bent",
+        "Do not hold your breath"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 17,
+      "start_s": 515,
+      "end_s": 530,
+      "phase": "main",
+      "name": "Warrior III",
+      "exercise_id": "warrior-iii",
+      "kind": "strength",
+      "mode": "pulse",
+      "position": "standing",
+      "side": "side_b",
+      "reps": 10,
+      "variation": "back leg pulses",
+      "targets": [
+        "glutes",
+        "hamstrings"
+      ],
+      "description": "Stay in Warrior III and pulse the lifted back leg up in small movements.",
+      "cues": [
+        "Pulse from the glutes"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 18,
+      "start_s": 530,
+      "end_s": 556,
+      "phase": "main",
+      "name": "Lunge Switch",
+      "exercise_id": "low-lunge-switch-hop",
+      "kind": "cardio",
+      "mode": "reps",
+      "position": "plank",
+      "side": "alternating",
+      "reps": 20,
+      "targets": [
+        "quads",
+        "hips",
+        "core"
+      ],
+      "description": "Come down to the mat in a low lunge with the hands on the floor. Switch the legs quickly so the other foot comes forward, and keep switching.",
+      "cues": [],
+      "confidence": "medium"
+    },
+    {
+      "n": 19,
+      "start_s": 556,
+      "end_s": 578,
+      "phase": "main",
+      "name": "Plank",
+      "exercise_id": "high-plank",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "plank",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "core",
+        "shoulders"
+      ],
+      "description": "Hold a high plank for 20 seconds and catch your breath.",
+      "cues": [
+        "Keep the shoulders over the wrists",
+        "Pull the belly button toward the spine"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 20,
+      "start_s": 578,
+      "end_s": 629,
+      "phase": "main",
+      "name": "Burpee",
+      "exercise_id": "burpee",
+      "kind": "cardio",
+      "mode": "reps",
+      "position": "plank",
+      "side": "both",
+      "reps": null,
+      "variation": "with a jump out and in from plank",
+      "targets": [
+        "full_body",
+        "quads",
+        "core"
+      ],
+      "description": "From plank, jump the feet out wide and back in, then jump them forward to the hands and jump up toward the sky. Place the hands down and jump back to plank.",
+      "cues": [],
+      "confidence": "medium"
+    },
+    {
+      "n": 21,
+      "start_s": 629,
+      "end_s": 646,
+      "phase": "main",
+      "name": "Plank Jack",
+      "exercise_id": "plank-jack",
+      "kind": "cardio",
+      "mode": "reps",
+      "position": "plank",
+      "side": "both",
+      "reps": 10,
+      "targets": [
+        "core",
+        "shoulders",
+        "outer_thighs"
+      ],
+      "description": "Hold a high plank and jump the feet out wide and back together, like a jumping jack on the floor.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 22,
+      "start_s": 646,
+      "end_s": 669,
+      "phase": "main",
+      "name": "Plank",
+      "exercise_id": "high-plank",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "plank",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "core",
+        "shoulders"
+      ],
+      "description": "Hold a high plank for 20 seconds and breathe.",
+      "cues": [
+        "Keep the shoulders over the wrists"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 23,
+      "start_s": 671,
+      "end_s": 696,
+      "phase": "main",
+      "name": "Football Run with Jump Turn",
+      "exercise_id": "football-run-with-jump-turn",
+      "kind": "cardio",
+      "mode": "reps",
+      "position": "standing",
+      "side": "right",
+      "reps": null,
+      "targets": [
+        "calves",
+        "quads",
+        "full_body"
+      ],
+      "description": "Stand with the knees bent and the hips low. Run fast on the spot with quick small steps, then jump and turn a quarter to the right. Keep repeating.",
+      "cues": [
+        "Move the feet fast",
+        "Keep the hips low"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 24,
+      "start_s": 696,
+      "end_s": 713,
+      "phase": "main",
+      "name": "Football Run with Jump Turn",
+      "exercise_id": "football-run-with-jump-turn",
+      "kind": "cardio",
+      "mode": "reps",
+      "position": "standing",
+      "side": "left",
+      "reps": null,
+      "targets": [
+        "calves",
+        "quads",
+        "full_body"
+      ],
+      "description": "Run fast on the spot with quick small steps and the hips low, then jump and turn a quarter to the left. Keep repeating.",
+      "cues": [
+        "Go as fast as you can"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 25,
+      "start_s": 724,
+      "end_s": 768,
+      "phase": "main",
+      "name": "Starfish Crunch",
+      "exercise_id": "starfish-crunch",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "both",
+      "reps": 10,
+      "targets": [
+        "core",
+        "hips"
+      ],
+      "description": "Lie on the back with the arms and legs spread wide like a starfish. Crunch up into a ball, hugging the knees in, then open back out with control.",
+      "cues": [
+        "Control the body on the way down"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 26,
+      "start_s": 768,
+      "end_s": 797,
+      "phase": "main",
+      "name": "Boat Pose",
+      "exercise_id": "boat-pose",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "seated",
+      "side": "both",
+      "reps": null,
+      "variation": "arms extended",
+      "targets": [
+        "core",
+        "hips"
+      ],
+      "description": "Balance on the sit bones with the feet lifted and the arms reaching forward. Hold for about 25 seconds.",
+      "cues": [
+        "Pull the belly button toward the spine",
+        "Keep the core engaged"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 27,
+      "start_s": 798,
+      "end_s": 830,
+      "phase": "main",
+      "name": "Bicycle Crunch",
+      "exercise_id": "bicycle-crunch",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "alternating",
+      "reps": 20,
+      "variation": "steady pace",
+      "targets": [
+        "core",
+        "obliques"
+      ],
+      "description": "Lie on the back with the hands behind the head. Bring one elbow toward the opposite knee while the other leg extends straight, then switch.",
+      "cues": [
+        "Extend the straight leg fully"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 28,
+      "start_s": 830,
+      "end_s": 847,
+      "phase": "main",
+      "name": "Bicycle Crunch",
+      "exercise_id": "bicycle-crunch",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "alternating",
+      "reps": 20,
+      "variation": "double time",
+      "targets": [
+        "core",
+        "obliques"
+      ],
+      "description": "Keep twisting elbow to opposite knee at twice the speed.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 29,
+      "start_s": 856,
+      "end_s": 874,
+      "phase": "main",
+      "name": "Mountain Climber",
+      "exercise_id": "mountain-climber",
+      "kind": "cardio",
+      "mode": "reps",
+      "position": "plank",
+      "side": "alternating",
+      "reps": 10,
+      "variation": "slow",
+      "targets": [
+        "core",
+        "hips",
+        "shoulders"
+      ],
+      "description": "Hold a plank and bring one knee toward the chest, then switch legs at a slow pace.",
+      "cues": [
+        "Pull the knee to the chest",
+        "Keep the shoulders over the elbows"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "n": 30,
+      "start_s": 874,
+      "end_s": 889,
+      "phase": "main",
+      "name": "Mountain Climber",
+      "exercise_id": "mountain-climber",
+      "kind": "cardio",
+      "mode": "reps",
+      "position": "plank",
+      "side": "alternating",
+      "reps": 20,
+      "variation": "fast",
+      "targets": [
+        "core",
+        "hips",
+        "shoulders"
+      ],
+      "description": "Hold a plank and switch the knees toward the chest as fast as you can.",
+      "cues": [
+        "Bring the knees up high"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 31,
+      "start_s": 891,
+      "end_s": 904,
+      "phase": "cooldown",
+      "name": "Standing Forward Fold",
+      "exercise_id": "standing-forward-fold",
+      "kind": "stretch",
+      "mode": "hold",
+      "position": "standing",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "hamstrings",
+        "lower_back"
+      ],
+      "description": "Walk the feet forward and fold over the legs. Let the body hang and breathe out.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 32,
+      "start_s": 904,
+      "end_s": 925,
+      "phase": "cooldown",
+      "name": "Standing Overhead Reach",
+      "exercise_id": "upward-salute",
+      "kind": "breath",
+      "mode": "reps",
+      "position": "standing",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "shoulders",
+        "spine"
+      ],
+      "description": "Come up to standing. Breathe in as you reach the arms up, then breathe out as you lower them. Repeat a few times to slow the heart rate.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 33,
+      "start_s": 925,
+      "end_s": 933,
+      "phase": "cooldown",
+      "name": "Standing Side Stretch",
+      "exercise_id": "standing-side-bend",
+      "kind": "stretch",
+      "mode": "hold",
+      "position": "standing",
+      "side": "side_a",
+      "reps": null,
+      "targets": [
+        "obliques",
+        "shoulders"
+      ],
+      "description": "Stand with the feet together and the arms overhead. Lean over to one side.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 34,
+      "start_s": 933,
+      "end_s": 941,
+      "phase": "cooldown",
+      "name": "Standing Side Stretch",
+      "exercise_id": "standing-side-bend",
+      "kind": "stretch",
+      "mode": "hold",
+      "position": "standing",
+      "side": "side_b",
+      "reps": null,
+      "targets": [
+        "obliques",
+        "shoulders"
+      ],
+      "description": "Stand with the feet together and the arms overhead. Lean over to the other side.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 35,
+      "start_s": 941,
+      "end_s": 950,
+      "phase": "cooldown",
+      "name": "Standing Backbend",
+      "exercise_id": "standing-backbend",
+      "kind": "stretch",
+      "mode": "hold",
+      "position": "standing",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "spine",
+        "chest"
+      ],
+      "description": "With the arms up, push the hips forward and bend back slightly, looking up to the sky.",
+      "cues": [],
+      "confidence": "high"
+    }
+  ]
+}

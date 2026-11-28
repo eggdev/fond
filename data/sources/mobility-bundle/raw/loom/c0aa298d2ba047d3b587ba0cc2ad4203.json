@@ -1,0 +1,25 @@
+{
+ "provider": "loom",
+ "id": "c0aa298d2ba047d3b587ba0cc2ad4203",
+ "share_url": "https://www.loom.com/share/c0aa298d2ba047d3b587ba0cc2ad4203",
+ "oembed_url": "https://www.loom.com/v1/oembed?url=https%3A%2F%2Fwww.loom.com%2Fshare%2Fc0aa298d2ba047d3b587ba0cc2ad4203",
+ "fetched_at": "2026-11-16T15:19:50Z",
+ "status": "ok",
+ "http_status": 200,
+ "error": null,
+ "blocks_linking": 2,
+ "oembed": {
+  "type": "video",
+  "version": "1.0",
+  "html": "<iframe src=\"https://www.loom.com/embed/c0aa298d2ba047d3b587ba0cc2ad4203\" frameborder=\"0\" width=\"1706\" height=\"1280\" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>",
+  "height": 1280,
+  "width": 1706,
+  "provider_name": "Loom",
+  "provider_url": "https://www.loom.com",
+  "thumbnail_height": 1280,
+  "thumbnail_width": 1706,
+  "thumbnail_url": "https://cdn.loom.com/sessions/thumbnails/c0aa298d2ba047d3b587ba0cc2ad4203-84bba340f3904405.gif",
+  "duration": 32.433333,
+  "title": "Side lying hip flexor cable knee drives"
+ }
+}

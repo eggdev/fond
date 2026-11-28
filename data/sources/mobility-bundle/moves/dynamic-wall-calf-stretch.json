@@ -1,0 +1,23 @@
+{
+  "id": "dynamic-wall-calf-stretch",
+  "name": "Dynamic Wall Calf Stretch",
+  "kind": "stretch",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": ["calves", "ankles"],
+  "unilateral": true,
+  "description": "Face a wall with both hands on it. Put one heel on the floor close to the wall and rest the ball of that foot up against the wall at an angle, with the other leg straight behind. Rock the hips and chest toward the wall to deepen the stretch in the front calf, then ease back, in a steady rhythm.",
+  "cues": ["Keep the front heel down on the floor.", "Lean in from the hips, bending the front knee toward the wall.", "Move in and out smoothly without bouncing hard."],
+  "mode": "reps",
+  "rep_s": 2.5,
+  "equipment": ["wall"],
+  "videos": ["8fa5063007934b338a982ad6e835bbbb", "8d51538e5a974e0b92c6622d8f1060a9"],
+  "animation": {
+    "status": "done",
+    "motion": "own",
+    "limits": "The wall is not drawn; the hands and the front toes stop where it would be."
+  },
+  "same_as": {"library_id": null, "mobility_id": null},
+  "confidence": "medium",
+  "notes": "Two clips, one per leg, filmed from behind at an angle. About 2.5 s per lean in and out. The foot rests on the wall at roughly 45 degrees."
+}

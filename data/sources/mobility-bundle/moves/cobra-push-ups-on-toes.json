@@ -1,0 +1,38 @@
+{
+  "id": "cobra-push-ups-on-toes",
+  "name": "Cobra Push-Up on Toes",
+  "kind": "mobility",
+  "position": "prone",
+  "end_position": "prone",
+  "targets": [
+    "spine",
+    "lower_back",
+    "chest",
+    "shoulders",
+    "arms"
+  ],
+  "unilateral": false,
+  "description": "Lie face down with the toes tucked under and the hands flat beside the chest. Lower until the chest nearly brushes the mat, then press up until the arms are almost straight and the chest is high, the hips staying on the floor and the eyes turning up. Lower again with control.",
+  "cues": [
+    "Stay long through the neck and keep the shoulders low.",
+    "Keep the hips resting on the mat.",
+    "Tighten the glutes at the top."
+  ],
+  "mode": "reps",
+  "rep_s": 4.6,
+  "equipment": [],
+  "videos": [
+    "94b75064c1d34966af32544ba8b878d9"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "own",
+    "limits": "The back bend is drawn as a straight torso tilted up from the hips; the real spine arches. At the bottom the elbows point back and out rather than up."
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "high",
+  "notes": "Filmed from the side, about 4.6 s per rep with a short pause at the top. Same press as cobra-push-ups, but with the toes tucked under and a deeper bottom, so it has its own motion. cobra-push-up uses this motion."
+}

@@ -1,0 +1,38 @@
+{
+  "id": "downward-dog-leg-lifts",
+  "name": "Downward Dog Leg Lifts",
+  "kind": "mobility",
+  "position": "downward_dog",
+  "end_position": "downward_dog",
+  "targets": [
+    "glutes",
+    "hamstrings",
+    "shoulders",
+    "core"
+  ],
+  "unilateral": false,
+  "description": "From downward dog, raise one straight leg up behind you as high as the hips allow, toes pointed, then bring it back down to the mat. Lift the other leg next and keep switching.",
+  "cues": [
+    "Keep both legs as straight as you can.",
+    "Point the toes of the lifted leg.",
+    "Keep pressing the hands into the mat."
+  ],
+  "mode": "reps",
+  "rep_s": 8.2,
+  "equipment": [],
+  "videos": [
+    "e984d716bdba46a089da44067e57131f",
+    "c9e60e5a37ee4744a72f409798ac2e71"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "own",
+    "limits": "The coach lifts the leg a little higher and opens the hip at the top; the figure keeps the hips square."
+  },
+  "same_as": {
+    "library_id": "three-legged-dog",
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "Both clips show the same take, filmed from the side: one lift about every 4.1 s, so about 8 s for both legs. Between lifts the coach briefly pedals the feet. The first-library three-legged-dog motion is a hold, so this card has its own lift-and-lower motion."
+}

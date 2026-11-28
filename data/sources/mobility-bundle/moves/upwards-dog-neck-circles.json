@@ -1,0 +1,19 @@
+{
+  "id": "upwards-dog-neck-circles",
+  "name": "Upward Dog Neck Circles",
+  "kind": "mobility",
+  "position": "prone",
+  "end_position": "prone",
+  "targets": ["neck", "spine", "chest", "shoulders"],
+  "unilateral": false,
+  "description": "Press up from lying face down into a high chest lift with straight arms, keeping the hips and legs on the mat. Hold this position and roll the head slowly in a wide circle: chin down, ear toward one shoulder, head back, ear toward the other shoulder. After a few circles, change direction.",
+  "cues": ["Move the head slowly and smoothly.", "Keep the arms long and the shoulders down.", "Make the circle smaller if the neck feels tight."],
+  "mode": "reps",
+  "rep_s": 13,
+  "equipment": [],
+  "videos": ["163cfe4384434bd8ac40796036b122d8"],
+  "animation": {"status": "approximate", "motion": "own", "limits": "The figure has no neck: the head tilts as one piece from the top of the chest, so the circle looks stiffer than a real neck roll and the head cannot turn."},
+  "same_as": {"library_id": null, "mobility_id": null},
+  "confidence": "medium",
+  "notes": "Despite the name, the coach keeps the hips and thighs on the mat (a high cobra), not a true upward dog. Filmed from the front at a distance. One circle takes about 6.5 s; rep_s counts one circle each way. Uses the top pose of cobra-push-ups."
+}

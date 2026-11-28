@@ -1,0 +1,37 @@
+{
+  "id": "squat-prayer-stretch",
+  "name": "Squat Prayer Stretch",
+  "kind": "mobility",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+    "inner_thighs",
+    "hips",
+    "ankles",
+    "knees"
+  ],
+  "unilateral": false,
+  "description": "Sit in a deep squat with the heels down and the palms together, elbows inside the knees. Push the joined hands down and forward so the elbows press the knees wider apart. Bring the hands back up toward the chin and repeat.",
+  "cues": [
+    "Keep the heels on the floor.",
+    "Keep the back long.",
+    "Press the knees out gently."
+  ],
+  "mode": "reps",
+  "rep_s": 3,
+  "equipment": [],
+  "videos": [
+    "8346e4ffebf248cda25a89bb3a09779a"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "own",
+    "limits": ""
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "Filmed from the front. The coach pulses the hands down and up about every 3 s rather than holding still, so the card uses reps; hold_key shows the pressed position for a held step."
+}

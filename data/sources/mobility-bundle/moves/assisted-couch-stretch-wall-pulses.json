@@ -1,0 +1,39 @@
+{
+  "id": "assisted-couch-stretch-wall-pulses",
+  "name": "Assisted Couch Stretch Wall Pulses",
+  "kind": "stretch",
+  "position": "kneeling",
+  "end_position": "kneeling",
+  "targets": [
+    "hip_flexors",
+    "quads",
+    "hips"
+  ],
+  "unilateral": true,
+  "description": "Kneel with the back shin up a wall and the front foot flat, leaning forward with both hands on the floor ahead. Rock the hips back toward the wall to deepen the stretch, then ease forward again, in slow steady pulses.",
+  "cues": [
+    "Squeeze the back glute at the deepest point.",
+    "Let the hands take some weight.",
+    "Keep the movement smooth."
+  ],
+  "mode": "reps",
+  "rep_s": 3.3,
+  "equipment": [
+    "wall"
+  ],
+  "videos": [
+    "7e8009418ef04f079e6abeb3839e7ec3",
+    "8c21ce6cb1e647be83e0a47e67ad7e80"
+  ],
+  "animation": {
+    "status": "approximate",
+    "motion": "own",
+    "limits": "The back is rounded over the front leg in the video; the figure keeps it straight. The rocking range is hard to read in the clip and is a best guess."
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "low",
+  "notes": "Filmed from a front angle with the head down, so the hip travel is hard to see; about 3.3 s per pulse. The wall is not drawn."
+}

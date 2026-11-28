@@ -1,0 +1,35 @@
+{
+  "id": "laying-90-90-elbow-touches",
+  "name": "Laying 90/90 Elbow Touches",
+  "kind": "mobility",
+  "position": "prone",
+  "end_position": "prone",
+  "targets": [
+    "shoulders",
+    "upper_back"
+  ],
+  "unilateral": false,
+  "description": "Lie face down with the forehead on the mat and the arms in a goalpost shape, elbows bent at right angles. Lift the elbows off the mat as high as you can while the hands stay down, then lower them.",
+  "cues": [
+    "Keep the forehead resting on the mat.",
+    "Squeeze the shoulder blades together.",
+    "Move slowly."
+  ],
+  "mode": "reps",
+  "rep_s": 3.2,
+  "equipment": [],
+  "videos": [
+    "35faff6515584e5899e6b55956285283"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "own",
+    "limits": "The movement of the shoulder blades is not shown."
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "Filmed from the head end, about 3.2 s per rep. The 90/90 in the name means the arm shape, not the hip position."
+}

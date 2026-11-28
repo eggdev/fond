@@ -1,0 +1,1779 @@
+{
+ "title": "Easy hip and back flow, 30 minutes",
+ "note": "Made by scripts/plan_to_workout.py from the session plan plan.json. The checker's estimate of the session is 30:20; the times of steps that wait for 'done' and of clock blocks are estimates.",
+ "request": null,
+ "pacing": "self_paced",
+ "total_s": 1820,
+ "steps": [
+  {
+   "n": 1,
+   "start_s": 0,
+   "end_s": 20,
+   "phase": "warmup",
+   "exercise_id": "upward-salute",
+   "name": "Upward Salute",
+   "kind": "breath",
+   "mode": "reps",
+   "side": "both",
+   "reps": 4,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [
+    "shoulders",
+    "spine"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "start",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Stand tall with the arms by the sides. Breathe in as you reach both arms up overhead, then breathe out as you lower the hands to the sides or to the heart.",
+   "pace": "timed",
+   "amount": "4 reps",
+   "section": "Warm up",
+   "cues": [
+    "Take big, full breaths.",
+    "Breathe out as the arms come down.",
+    "Keep the shoulders away from the ears."
+   ],
+   "round": 1
+  },
+  {
+   "n": 2,
+   "start_s": 25,
+   "end_s": 67,
+   "phase": "warmup",
+   "exercise_id": "alt-gate-openers",
+   "name": "Alternating Gate Openers",
+   "kind": "mobility",
+   "mode": "reps",
+   "side": "alternating",
+   "reps": 6,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [
+    "hips",
+    "glutes",
+    "inner_thighs",
+    "hip_flexors"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Stand on one leg and lift the other knee in front to hip height. Swing the bent knee out to the side as wide as you can, like a gate opening, then lower the foot. Repeat with the other leg.",
+   "pace": "timed",
+   "amount": "6 reps each side",
+   "section": "Warm up",
+   "cues": [
+    "Keep the lifted knee bent to a right angle.",
+    "Make the arc as wide as you can.",
+    "Stand tall on the supporting leg."
+   ],
+   "round": 1
+  },
+  {
+   "n": 3,
+   "start_s": 72,
+   "end_s": 87,
+   "phase": "warmup",
+   "exercise_id": "leg-swings",
+   "name": "Leg Swing",
+   "kind": "mobility",
+   "mode": "reps",
+   "side": "side_a",
+   "reps": 10,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [
+    "hips",
+    "hamstrings",
+    "hip_flexors",
+    "glutes"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Stand tall on one leg, with a hand on a wall if you need balance. Swing the other leg forward and up, then back behind you like a pendulum, keeping it long. Do all the swings on one leg, then change legs.",
+   "pace": "timed",
+   "amount": "10 reps",
+   "section": "Warm up",
+   "cues": [
+    "Keep the chest tall as the leg swings.",
+    "Let the swing grow higher little by little.",
+    "Keep the standing knee soft."
+   ],
+   "round": 1
+  },
+  {
+   "n": 4,
+   "start_s": 87,
+   "end_s": 102,
+   "phase": "warmup",
+   "exercise_id": "leg-swings",
+   "name": "Leg Swing",
+   "kind": "mobility",
+   "mode": "reps",
+   "side": "side_b",
+   "reps": 10,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [
+    "hips",
+    "hamstrings",
+    "hip_flexors",
+    "glutes"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Stand tall on one leg, with a hand on a wall if you need balance. Swing the other leg forward and up, then back behind you like a pendulum, keeping it long. Do all the swings on one leg, then change legs.",
+   "pace": "timed",
+   "amount": "10 reps",
+   "section": "Warm up",
+   "cues": [
+    "Keep the chest tall as the leg swings.",
+    "Let the swing grow higher little by little.",
+    "Keep the standing knee soft."
+   ],
+   "round": 1
+  },
+  {
+   "n": 5,
+   "start_s": 107,
+   "end_s": 137,
+   "phase": "warmup",
+   "exercise_id": "bodyweight-good-mornings",
+   "name": "Bodyweight Good Morning",
+   "kind": "mobility",
+   "mode": "reps",
+   "side": "both",
+   "reps": 10,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [
+    "hamstrings",
+    "glutes",
+    "lower_back",
+    "hips"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Stand with the feet hip-width apart and the hands on the hips. Push the hips back and tip the chest forward with a long, flat back and soft knees until the trunk is nearly level with the floor. Drive the hips forward to stand tall again.",
+   "pace": "timed",
+   "amount": "10 reps",
+   "section": "Warm up",
+   "cues": [
+    "Move from the hips, not from the lower back.",
+    "Keep a small bend in the knees.",
+    "Stop when you feel a stretch in the backs of the legs."
+   ],
+   "round": 1
+  },
+  {
+   "n": 6,
+   "start_s": 142,
+   "end_s": 167,
+   "phase": "warmup",
+   "exercise_id": "squat",
+   "name": "Bodyweight Squat",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "both",
+   "reps": 10,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [
+    "quads",
+    "glutes",
+    "hamstrings",
+    "core"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Stand with the feet hip-width apart or a little wider and the toes turned slightly out. Send the hips back and down until the thighs are about level with the floor, then stand up tall. You can also hold the low position.",
+   "pace": "timed",
+   "amount": "10 reps",
+   "section": "Warm up",
+   "cues": [
+    "Push the knees out in line with the toes.",
+    "Keep the heels flat on the floor.",
+    "Keep the chest up and the back long.",
+    "Squeeze the glutes at the top."
+   ],
+   "round": 1
+  },
+  {
+   "n": 7,
+   "start_s": 172,
+   "end_s": 192,
+   "phase": "warmup",
+   "exercise_id": "upward-salute",
+   "name": "Upward Salute",
+   "kind": "breath",
+   "mode": "reps",
+   "side": "both",
+   "reps": 4,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [
+    "shoulders",
+    "spine"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Stand tall with the arms by the sides. Breathe in as you reach both arms up overhead, then breathe out as you lower the hands to the sides or to the heart.",
+   "pace": "timed",
+   "amount": "4 reps",
+   "section": "Warm up",
+   "cues": [
+    "Take big, full breaths.",
+    "Breathe out as the arms come down.",
+    "Keep the shoulders away from the ears."
+   ],
+   "round": 2
+  },
+  {
+   "n": 8,
+   "start_s": 197,
+   "end_s": 239,
+   "phase": "warmup",
+   "exercise_id": "alt-gate-openers",
+   "name": "Alternating Gate Openers",
+   "kind": "mobility",
+   "mode": "reps",
+   "side": "alternating",
+   "reps": 6,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [
+    "hips",
+    "glutes",
+    "inner_thighs",
+    "hip_flexors"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Stand on one leg and lift the other knee in front to hip height. Swing the bent knee out to the side as wide as you can, like a gate opening, then lower the foot. Repeat with the other leg.",
+   "pace": "timed",
+   "amount": "6 reps each side",
+   "section": "Warm up",
+   "cues": [
+    "Keep the lifted knee bent to a right angle.",
+    "Make the arc as wide as you can.",
+    "Stand tall on the supporting leg."
+   ],
+   "round": 2
+  },
+  {
+   "n": 9,
+   "start_s": 244,
+   "end_s": 259,
+   "phase": "warmup",
+   "exercise_id": "leg-swings",
+   "name": "Leg Swing",
+   "kind": "mobility",
+   "mode": "reps",
+   "side": "side_a",
+   "reps": 10,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [
+    "hips",
+    "hamstrings",
+    "hip_flexors",
+    "glutes"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Stand tall on one leg, with a hand on a wall if you need balance. Swing the other leg forward and up, then back behind you like a pendulum, keeping it long. Do all the swings on one leg, then change legs.",
+   "pace": "timed",
+   "amount": "10 reps",
+   "section": "Warm up",
+   "cues": [
+    "Keep the chest tall as the leg swings.",
+    "Let the swing grow higher little by little.",
+    "Keep the standing knee soft."
+   ],
+   "round": 2
+  },
+  {
+   "n": 10,
+   "start_s": 259,
+   "end_s": 274,
+   "phase": "warmup",
+   "exercise_id": "leg-swings",
+   "name": "Leg Swing",
+   "kind": "mobility",
+   "mode": "reps",
+   "side": "side_b",
+   "reps": 10,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [
+    "hips",
+    "hamstrings",
+    "hip_flexors",
+    "glutes"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Stand tall on one leg, with a hand on a wall if you need balance. Swing the other leg forward and up, then back behind you like a pendulum, keeping it long. Do all the swings on one leg, then change legs.",
+   "pace": "timed",
+   "amount": "10 reps",
+   "section": "Warm up",
+   "cues": [
+    "Keep the chest tall as the leg swings.",
+    "Let the swing grow higher little by little.",
+    "Keep the standing knee soft."
+   ],
+   "round": 2
+  },
+  {
+   "n": 11,
+   "start_s": 279,
+   "end_s": 309,
+   "phase": "warmup",
+   "exercise_id": "bodyweight-good-mornings",
+   "name": "Bodyweight Good Morning",
+   "kind": "mobility",
+   "mode": "reps",
+   "side": "both",
+   "reps": 10,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [
+    "hamstrings",
+    "glutes",
+    "lower_back",
+    "hips"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Stand with the feet hip-width apart and the hands on the hips. Push the hips back and tip the chest forward with a long, flat back and soft knees until the trunk is nearly level with the floor. Drive the hips forward to stand tall again.",
+   "pace": "timed",
+   "amount": "10 reps",
+   "section": "Warm up",
+   "cues": [
+    "Move from the hips, not from the lower back.",
+    "Keep a small bend in the knees.",
+    "Stop when you feel a stretch in the backs of the legs."
+   ],
+   "round": 2
+  },
+  {
+   "n": 12,
+   "start_s": 314,
+   "end_s": 339,
+   "phase": "warmup",
+   "exercise_id": "squat",
+   "name": "Bodyweight Squat",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "both",
+   "reps": 10,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [
+    "quads",
+    "glutes",
+    "hamstrings",
+    "core"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Stand with the feet hip-width apart or a little wider and the toes turned slightly out. Send the hips back and down until the thighs are about level with the floor, then stand up tall. You can also hold the low position.",
+   "pace": "timed",
+   "amount": "10 reps",
+   "section": "Warm up",
+   "cues": [
+    "Push the knees out in line with the toes.",
+    "Keep the heels flat on the floor.",
+    "Keep the chest up and the back long.",
+    "Squeeze the glutes at the top."
+   ],
+   "round": 2
+  },
+  {
+   "n": 13,
+   "start_s": 339,
+   "end_s": 379,
+   "phase": "main",
+   "exercise_id": "half-sun-salutation",
+   "name": "Half Sun Salutation",
+   "kind": "yoga_pose",
+   "mode": "work_time",
+   "side": "both",
+   "reps": null,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [
+    "hamstrings",
+    "spine",
+    "shoulders",
+    "lower_back"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Stand tall and sweep both arms up overhead. Fold forward from the hips, then lift halfway with a long, flat back and the hands on the shins. Fold again, then roll up to stand with the arms overhead.",
+   "pace": "timed",
+   "amount": "0:40",
+   "section": "Hip and back flow",
+   "cues": [
+    "Move with the breath: in to lift, out to fold.",
+    "Keep the back flat on the halfway lift.",
+    "Bend the knees to protect the lower back."
+   ]
+  },
+  {
+   "n": 14,
+   "start_s": 379,
+   "end_s": 409,
+   "phase": "main",
+   "exercise_id": "warrior-ii",
+   "name": "Warrior II",
+   "kind": "yoga_pose",
+   "mode": "hold",
+   "side": "side_a",
+   "reps": null,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [
+    "quads",
+    "glutes",
+    "inner_thighs",
+    "shoulders",
+    "hips",
+    "core"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Stand with the feet wide, the front foot pointing forward and the back foot turned in. Bend the front knee over the ankle and stretch the arms out to the sides at shoulder height. Look over the front hand and hold, then change sides.",
+   "pace": "timed",
+   "amount": "0:30",
+   "section": "Hip and back flow",
+   "cues": [
+    "Keep the front knee over the ankle.",
+    "Keep the trunk upright over the hips.",
+    "Reach out through both arms."
+   ]
+  },
+  {
+   "n": 15,
+   "start_s": 409,
+   "end_s": 439,
+   "phase": "main",
+   "exercise_id": "warrior-ii",
+   "name": "Warrior II",
+   "kind": "yoga_pose",
+   "mode": "hold",
+   "side": "side_b",
+   "reps": null,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [
+    "quads",
+    "glutes",
+    "inner_thighs",
+    "shoulders",
+    "hips",
+    "core"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Stand with the feet wide, the front foot pointing forward and the back foot turned in. Bend the front knee over the ankle and stretch the arms out to the sides at shoulder height. Look over the front hand and hold, then change sides.",
+   "pace": "timed",
+   "amount": "0:30",
+   "section": "Hip and back flow",
+   "cues": [
+    "Keep the front knee over the ankle.",
+    "Keep the trunk upright over the hips.",
+    "Reach out through both arms."
+   ]
+  },
+  {
+   "n": 16,
+   "start_s": 439,
+   "end_s": 499,
+   "phase": "main",
+   "exercise_id": "cossack-low-shifts",
+   "name": "Cossack Low Shifts",
+   "kind": "mobility",
+   "mode": "work_time",
+   "side": "alternating",
+   "reps": null,
+   "position": "standing",
+   "end_position": "standing",
+   "targets": [
+    "inner_thighs",
+    "hips",
+    "hamstrings",
+    "quads",
+    "glutes",
+    "ankles"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Stand with the feet very wide and the palms together in front of the chest. Sink low over one bent leg while the other leg stays straight with the toes pointing up. Stay low and slide the hips across to bend the other leg.",
+   "pace": "timed",
+   "amount": "1:00",
+   "section": "Hip and back flow",
+   "cues": [
+    "Take a wider stance than feels natural.",
+    "Stay as low as you can between the sides.",
+    "Put a hand on the mat if you lose balance."
+   ]
+  },
+  {
+   "n": 17,
+   "start_s": 501,
+   "end_s": 551,
+   "phase": "main",
+   "exercise_id": "garland-pose",
+   "name": "Garland Pose",
+   "kind": "yoga_pose",
+   "mode": "hold",
+   "side": "both",
+   "reps": null,
+   "position": "deep_squat",
+   "end_position": "deep_squat",
+   "targets": [
+    "hips",
+    "inner_thighs",
+    "ankles",
+    "lower_back"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "position_change",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Stand with the feet a little wider than the hips and the toes turned slightly out. Sink into a deep squat with the heels down if you can, press the palms together and use the elbows to push the knees open. Keep the chest lifted and breathe.",
+   "pace": "timed",
+   "amount": "0:50",
+   "section": "Hip and back flow",
+   "cues": [
+    "Put a folded towel under the heels if they lift.",
+    "Lengthen the spine upward.",
+    "Push the knees out with the elbows."
+   ]
+  },
+  {
+   "n": 18,
+   "start_s": 551,
+   "end_s": 575,
+   "phase": "main",
+   "exercise_id": "squat-prayer-stretch",
+   "name": "Squat Prayer Stretch",
+   "kind": "stretch",
+   "mode": "reps",
+   "side": "both",
+   "reps": 8,
+   "position": "deep_squat",
+   "end_position": "deep_squat",
+   "targets": [
+    "hips",
+    "inner_thighs",
+    "ankles",
+    "lower_back"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Sit in a deep squat with the heels down and the palms together, elbows inside the knees. Push the joined hands down and forward so the elbows press the knees wider apart. Bring the hands back up toward the chin and repeat.",
+   "pace": "timed",
+   "amount": "8 reps",
+   "section": "Hip and back flow",
+   "cues": [
+    "Keep the heels on the floor.",
+    "Lift the chest as the knees open.",
+    "Press the knees out gently, without force."
+   ]
+  },
+  {
+   "n": 19,
+   "start_s": 575,
+   "end_s": 615,
+   "phase": "main",
+   "exercise_id": "deep-squat-shifts",
+   "name": "Deep Squat Shifts",
+   "kind": "mobility",
+   "mode": "work_time",
+   "side": "alternating",
+   "reps": null,
+   "position": "deep_squat",
+   "end_position": "deep_squat",
+   "targets": [
+    "hips",
+    "ankles",
+    "knees",
+    "calves",
+    "feet"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Sit in a deep squat with the heels down and the palms pressed together in front of the chest. Ease the hips toward one foot so the other knee dips forward and in and its heel lifts a little. Pass back through the middle and ease over to the other side.",
+   "pace": "timed",
+   "amount": "0:40",
+   "section": "Hip and back flow",
+   "cues": [
+    "Keep the movement small and gentle.",
+    "Stay low the whole time.",
+    "Let the ankles open up a little at a time."
+   ]
+  },
+  {
+   "n": 20,
+   "start_s": 618,
+   "end_s": 638,
+   "phase": "main",
+   "exercise_id": "three-legged-dog",
+   "name": "Three-Legged Dog",
+   "kind": "yoga_pose",
+   "mode": "hold",
+   "side": "side_a",
+   "reps": null,
+   "position": "downward_dog",
+   "end_position": "downward_dog",
+   "targets": [
+    "hamstrings",
+    "glutes",
+    "shoulders",
+    "calves",
+    "core",
+    "hips"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "position_change",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "From Downward-Facing Dog, lift one straight leg up behind you in line with the back and hold it there. You may bend the knee and open the hip toward the ceiling. Lower the foot and repeat on the other side.",
+   "pace": "timed",
+   "amount": "0:20",
+   "section": "Hip and back flow",
+   "cues": [
+    "Keep the shoulders square to the mat.",
+    "Press both hands firmly into the floor.",
+    "Reach the lifted heel long behind you."
+   ]
+  },
+  {
+   "n": 21,
+   "start_s": 638,
+   "end_s": 658,
+   "phase": "main",
+   "exercise_id": "three-legged-dog",
+   "name": "Three-Legged Dog",
+   "kind": "yoga_pose",
+   "mode": "hold",
+   "side": "side_b",
+   "reps": null,
+   "position": "downward_dog",
+   "end_position": "downward_dog",
+   "targets": [
+    "hamstrings",
+    "glutes",
+    "shoulders",
+    "calves",
+    "core",
+    "hips"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "From Downward-Facing Dog, lift one straight leg up behind you in line with the back and hold it there. You may bend the knee and open the hip toward the ceiling. Lower the foot and repeat on the other side.",
+   "pace": "timed",
+   "amount": "0:20",
+   "section": "Hip and back flow",
+   "cues": [
+    "Keep the shoulders square to the mat.",
+    "Press both hands firmly into the floor.",
+    "Reach the lifted heel long behind you."
+   ]
+  },
+  {
+   "n": 22,
+   "start_s": 658,
+   "end_s": 718,
+   "phase": "main",
+   "exercise_id": "worlds-greatest-stretch-with-rotation",
+   "name": "World's Greatest Stretch with Rotation",
+   "kind": "mobility",
+   "mode": "work_time",
+   "side": "alternating",
+   "reps": null,
+   "position": "downward_dog",
+   "end_position": "downward_dog",
+   "targets": [
+    "hip_flexors",
+    "hips",
+    "upper_back",
+    "spine",
+    "hamstrings",
+    "shoulders"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Start in downward dog. Step one foot up beside the same hand into a deep lunge, then turn the chest toward the front knee and reach that arm to the ceiling. Bring the hand back to the floor, step back to downward dog and continue with the other leg.",
+   "pace": "timed",
+   "amount": "1:00",
+   "section": "Hip and back flow",
+   "cues": [
+    "Put the front foot fully outside the hand.",
+    "Follow the top hand with the eyes.",
+    "Press the back heel away to keep the back leg long."
+   ]
+  },
+  {
+   "n": 23,
+   "start_s": 718,
+   "end_s": 782,
+   "phase": "main",
+   "exercise_id": "downward-dog-to-forward-lunge",
+   "name": "Downward Dog to Forward Lunge",
+   "kind": "mobility",
+   "mode": "reps",
+   "side": "alternating",
+   "reps": 4,
+   "position": "downward_dog",
+   "end_position": "downward_dog",
+   "targets": [
+    "hip_flexors",
+    "hamstrings",
+    "hips",
+    "calves",
+    "shoulders"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Start in downward dog. Step one foot forward next to the hands into a low lunge with the back leg straight and pause there. Step back to downward dog and repeat with the other foot.",
+   "pace": "timed",
+   "amount": "4 reps each side",
+   "section": "Hip and back flow",
+   "cues": [
+    "Lift the hips high before each step.",
+    "Land the front foot right between or beside the hands.",
+    "Use a hand to help the foot forward if it falls short."
+   ]
+  },
+  {
+   "n": 24,
+   "start_s": 784,
+   "end_s": 824,
+   "phase": "main",
+   "exercise_id": "lizard-pose",
+   "name": "Lizard Pose",
+   "kind": "yoga_pose",
+   "mode": "hold",
+   "side": "side_a",
+   "reps": null,
+   "position": "kneeling",
+   "end_position": "kneeling",
+   "targets": [
+    "hips",
+    "hip_flexors",
+    "hamstrings",
+    "inner_thighs",
+    "quads"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "position_change",
+    "evidence": 29,
+    "videos": 23
+   },
+   "description": "From a lunge, put both hands on the mat inside the front foot and lower the back knee. Let the hips sink forward and down, and lower onto the forearms if you can. Hold, then change sides.",
+   "pace": "timed",
+   "amount": "0:40",
+   "section": "Hip and back flow",
+   "cues": [
+    "Let the front knee open a little to the side.",
+    "Stay on the hands if the forearms are too much.",
+    "Breathe slowly and do not force the depth."
+   ]
+  },
+  {
+   "n": 25,
+   "start_s": 824,
+   "end_s": 864,
+   "phase": "main",
+   "exercise_id": "lizard-pose",
+   "name": "Lizard Pose",
+   "kind": "yoga_pose",
+   "mode": "hold",
+   "side": "side_b",
+   "reps": null,
+   "position": "kneeling",
+   "end_position": "kneeling",
+   "targets": [
+    "hips",
+    "hip_flexors",
+    "hamstrings",
+    "inner_thighs",
+    "quads"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "From a lunge, put both hands on the mat inside the front foot and lower the back knee. Let the hips sink forward and down, and lower onto the forearms if you can. Hold, then change sides.",
+   "pace": "timed",
+   "amount": "0:40",
+   "section": "Hip and back flow",
+   "cues": [
+    "Let the front knee open a little to the side.",
+    "Stay on the hands if the forearms are too much.",
+    "Breathe slowly and do not force the depth."
+   ]
+  },
+  {
+   "n": 26,
+   "start_s": 866,
+   "end_s": 926,
+   "phase": "main",
+   "exercise_id": "cat-cow",
+   "name": "Cat-Cow",
+   "kind": "mobility",
+   "mode": "work_time",
+   "side": "both",
+   "reps": null,
+   "position": "all_fours",
+   "end_position": "all_fours",
+   "targets": [
+    "spine",
+    "lower_back",
+    "upper_back",
+    "neck"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "position_change",
+    "evidence": 23,
+    "videos": 16
+   },
+   "description": "Start on hands and knees with the hands under the shoulders and the knees under the hips. Breathe in, let the belly sink and lift the chest and gaze to arch the back. Breathe out, push the floor away and round the whole back up while the head hangs, then keep moving between the two shapes.",
+   "pace": "timed",
+   "amount": "1:00",
+   "section": "Hip and back flow",
+   "cues": [
+    "Breathe in to arch and out to round.",
+    "Move the whole spine, not only the neck.",
+    "Keep the arms straight and the hips over the knees."
+   ]
+  },
+  {
+   "n": 27,
+   "start_s": 926,
+   "end_s": 947,
+   "phase": "main",
+   "exercise_id": "table-top-forward-hip-rotation",
+   "name": "Table Top Forward Hip Rotation",
+   "kind": "mobility",
+   "mode": "reps",
+   "side": "side_a",
+   "reps": 6,
+   "position": "all_fours",
+   "end_position": "all_fours",
+   "targets": [
+    "hips",
+    "glutes",
+    "hip_flexors",
+    "core"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Start on hands and knees. Keep one knee bent at a right angle, lift that leg up and back, swing it out wide to the side, then bring the knee forward toward the elbow before setting it down. Repeat the circle in the same direction, then switch legs.",
+   "pace": "timed",
+   "amount": "6 reps",
+   "section": "Hip and back flow",
+   "cues": [
+    "Draw the biggest circle you can control.",
+    "Keep the knee bent at about a right angle all the way round.",
+    "Keep the hips level and the arms still."
+   ]
+  },
+  {
+   "n": 28,
+   "start_s": 947,
+   "end_s": 968,
+   "phase": "main",
+   "exercise_id": "table-top-forward-hip-rotation",
+   "name": "Table Top Forward Hip Rotation",
+   "kind": "mobility",
+   "mode": "reps",
+   "side": "side_b",
+   "reps": 6,
+   "position": "all_fours",
+   "end_position": "all_fours",
+   "targets": [
+    "hips",
+    "glutes",
+    "hip_flexors",
+    "core"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Start on hands and knees. Keep one knee bent at a right angle, lift that leg up and back, swing it out wide to the side, then bring the knee forward toward the elbow before setting it down. Repeat the circle in the same direction, then switch legs.",
+   "pace": "timed",
+   "amount": "6 reps",
+   "section": "Hip and back flow",
+   "cues": [
+    "Draw the biggest circle you can control.",
+    "Keep the knee bent at about a right angle all the way round.",
+    "Keep the hips level and the arms still."
+   ]
+  },
+  {
+   "n": 29,
+   "start_s": 968,
+   "end_s": 992,
+   "phase": "main",
+   "exercise_id": "bird-dog",
+   "name": "Bird Dog",
+   "kind": "balance",
+   "mode": "reps",
+   "side": "side_a",
+   "reps": 6,
+   "position": "all_fours",
+   "end_position": "all_fours",
+   "targets": [
+    "core",
+    "glutes",
+    "lower_back",
+    "shoulders"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Start on hands and knees with a flat back. Reach one arm forward and the opposite leg straight back until both are level with the body. Pause, bring them back down and switch sides, or hold one side for the set.",
+   "pace": "timed",
+   "amount": "6 reps",
+   "section": "Hip and back flow",
+   "cues": [
+    "Keep the hips level as the leg reaches back.",
+    "Reach long rather than high.",
+    "Move slowly and pause at full reach."
+   ]
+  },
+  {
+   "n": 30,
+   "start_s": 992,
+   "end_s": 1016,
+   "phase": "main",
+   "exercise_id": "bird-dog",
+   "name": "Bird Dog",
+   "kind": "balance",
+   "mode": "reps",
+   "side": "side_b",
+   "reps": 6,
+   "position": "all_fours",
+   "end_position": "all_fours",
+   "targets": [
+    "core",
+    "glutes",
+    "lower_back",
+    "shoulders"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Start on hands and knees with a flat back. Reach one arm forward and the opposite leg straight back until both are level with the body. Pause, bring them back down and switch sides, or hold one side for the set.",
+   "pace": "timed",
+   "amount": "6 reps",
+   "section": "Hip and back flow",
+   "cues": [
+    "Keep the hips level as the leg reaches back.",
+    "Reach long rather than high.",
+    "Move slowly and pause at full reach."
+   ]
+  },
+  {
+   "n": 31,
+   "start_s": 1018,
+   "end_s": 1078,
+   "phase": "main",
+   "exercise_id": "childs-pose-to-cobra",
+   "name": "Child's Pose to Cobra",
+   "kind": "mobility",
+   "mode": "work_time",
+   "side": "both",
+   "reps": null,
+   "position": "kneeling",
+   "end_position": "kneeling",
+   "targets": [
+    "spine",
+    "lower_back",
+    "chest",
+    "shoulders",
+    "hips"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "position_change",
+    "evidence": 13,
+    "videos": 8
+   },
+   "description": "Start in child's pose with the hips on the heels and the arms reaching forward on the mat. Keep the hands in place, shift forward through hands and knees and let the hips sink as the chest lifts into a low cobra. Push back through hands and knees to child's pose.",
+   "pace": "timed",
+   "amount": "1:00",
+   "section": "Hip and back flow",
+   "cues": [
+    "Keep the hands planted in one place.",
+    "Breathe in as you come forward and out as you sit back.",
+    "Keep the shoulders away from the ears at the top."
+   ]
+  },
+  {
+   "n": 32,
+   "start_s": 1080,
+   "end_s": 1125,
+   "phase": "main",
+   "exercise_id": "sphinx-pose",
+   "name": "Sphinx Pose",
+   "kind": "stretch",
+   "mode": "hold",
+   "side": "both",
+   "reps": null,
+   "position": "prone",
+   "end_position": "prone",
+   "targets": [
+    "lower_back",
+    "spine",
+    "chest",
+    "shoulders"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "position_change",
+    "evidence": 8,
+    "videos": 7
+   },
+   "description": "Lie on your belly with the legs long. Come up onto the forearms with the elbows under the shoulders and the forearms parallel. Press into the forearms, lift the chest and keep the neck long while you hold.",
+   "pace": "timed",
+   "amount": "0:45",
+   "section": "Hip and back flow",
+   "cues": [
+    "Press the forearms into the mat to lift the chest.",
+    "Draw the shoulders away from the ears.",
+    "Keep the lower back soft and do not force the arch."
+   ]
+  },
+  {
+   "n": 33,
+   "start_s": 1125,
+   "end_s": 1150,
+   "phase": "main",
+   "exercise_id": "superman-gym",
+   "name": "Superman",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "both",
+   "reps": 10,
+   "position": "prone",
+   "end_position": "prone",
+   "targets": [
+    "lower_back",
+    "glutes",
+    "upper_back",
+    "hamstrings"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Lie face down with the arms stretched forward past the head and the legs long. Lift the arms, chest and legs off the floor at the same time, pause briefly, then lower them all back down. Repeat for reps.",
+   "pace": "timed",
+   "amount": "10 reps",
+   "section": "Hip and back flow",
+   "cues": [
+    "Lift arms and legs together.",
+    "Squeeze the buttocks as you lift.",
+    "Keep the neck long and look at the floor."
+   ]
+  },
+  {
+   "n": 34,
+   "start_s": 1150,
+   "end_s": 1170,
+   "phase": "main",
+   "exercise_id": "cobra-pose",
+   "name": "Cobra Pose",
+   "kind": "yoga_pose",
+   "mode": "hold",
+   "side": "both",
+   "reps": null,
+   "position": "prone",
+   "end_position": "prone",
+   "targets": [
+    "spine",
+    "lower_back",
+    "chest",
+    "core"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Lie face down with the hands under the shoulders and the legs long. Press into the hands to lift the chest into a gentle backbend, with the elbows still bent and the hips on the mat. Hold, or lower and lift again with the breath.",
+   "pace": "timed",
+   "amount": "0:20",
+   "section": "Hip and back flow",
+   "cues": [
+    "Keep the hips and legs on the mat.",
+    "Draw the shoulders down away from the ears.",
+    "Lift only as high as the lower back is comfortable."
+   ]
+  },
+  {
+   "n": 35,
+   "start_s": 1174,
+   "end_s": 1210,
+   "phase": "main",
+   "exercise_id": "glute-bridge",
+   "name": "Glute Bridge",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "both",
+   "reps": 12,
+   "position": "supine",
+   "end_position": "supine",
+   "targets": [
+    "glutes",
+    "hamstrings",
+    "lower_back",
+    "core"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "position_change",
+    "evidence": 2,
+    "videos": 2
+   },
+   "description": "Lie on the back with the knees bent and the feet flat on the mat, hip width apart. Tuck the pelvis and press through the heels to lift the hips until the body is straight from the shoulders to the knees. Squeeze the glutes at the top, then lower slowly, or hold the top position.",
+   "pace": "timed",
+   "amount": "12 reps",
+   "section": "Hip and back flow",
+   "cues": [
+    "Push through the heels.",
+    "Squeeze the glutes hard at the top.",
+    "Keep the ribs down so the lower back does not arch."
+   ]
+  },
+  {
+   "n": 36,
+   "start_s": 1210,
+   "end_s": 1225,
+   "phase": "main",
+   "exercise_id": "single-leg-circle",
+   "name": "Single-Leg Circle",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "side_a",
+   "reps": 5,
+   "position": "supine",
+   "end_position": "supine",
+   "targets": [
+    "hips",
+    "core",
+    "hip_flexors"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Lie on the back with one leg flat on the floor and the other leg straight up toward the ceiling. Draw circles with the raised leg, across the body and around. Reverse the direction, then switch legs.",
+   "pace": "timed",
+   "amount": "5 reps",
+   "section": "Hip and back flow",
+   "cues": [
+    "Keep the hips and shoulders still on the floor.",
+    "Move the leg from the hip joint.",
+    "Make the circle smaller if the hips rock."
+   ]
+  },
+  {
+   "n": 37,
+   "start_s": 1225,
+   "end_s": 1240,
+   "phase": "main",
+   "exercise_id": "single-leg-circle",
+   "name": "Single-Leg Circle",
+   "kind": "strength",
+   "mode": "reps",
+   "side": "side_b",
+   "reps": 5,
+   "position": "supine",
+   "end_position": "supine",
+   "targets": [
+    "hips",
+    "core",
+    "hip_flexors"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Lie on the back with one leg flat on the floor and the other leg straight up toward the ceiling. Draw circles with the raised leg, across the body and around. Reverse the direction, then switch legs.",
+   "pace": "timed",
+   "amount": "5 reps",
+   "section": "Hip and back flow",
+   "cues": [
+    "Keep the hips and shoulders still on the floor.",
+    "Move the leg from the hip joint.",
+    "Make the circle smaller if the hips rock."
+   ]
+  },
+  {
+   "n": 38,
+   "start_s": 1240,
+   "end_s": 1288,
+   "phase": "main",
+   "exercise_id": "windshield-wipers",
+   "name": "Windshield Wipers",
+   "kind": "mobility",
+   "mode": "reps",
+   "side": "alternating",
+   "reps": 6,
+   "position": "supine",
+   "end_position": "supine",
+   "targets": [
+    "obliques",
+    "spine",
+    "lower_back",
+    "hips",
+    "core"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Lie on the back with the arms out to the sides and the knees pulled in over the hips, feet off the mat. Lower both knees together to one side, bring them back through the middle, and lower them to the other side. Keep both shoulders on the mat.",
+   "pace": "timed",
+   "amount": "6 reps each side",
+   "section": "Hip and back flow",
+   "cues": [
+    "Keep both shoulders down.",
+    "Keep the knees together.",
+    "Move slowly and only as low as is comfortable."
+   ]
+  },
+  {
+   "n": 39,
+   "start_s": 1288,
+   "end_s": 1318,
+   "phase": "main",
+   "exercise_id": "single-knee-to-chest",
+   "name": "Single Knee to Chest",
+   "kind": "stretch",
+   "mode": "hold",
+   "side": "side_a",
+   "reps": null,
+   "position": "supine",
+   "end_position": "supine",
+   "targets": [
+    "lower_back",
+    "glutes",
+    "hips"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Lie on your back with both legs long on the mat. Bring one knee up, hold the shin just below the knee with both hands and draw it in toward the chest. Stay there, then lower the leg and change sides.",
+   "pace": "timed",
+   "amount": "0:30",
+   "section": "Hip and back flow",
+   "cues": [
+    "Keep the straight leg relaxed on the mat.",
+    "Keep the head and shoulders down.",
+    "Breathe out to let the knee come a little closer."
+   ]
+  },
+  {
+   "n": 40,
+   "start_s": 1318,
+   "end_s": 1348,
+   "phase": "main",
+   "exercise_id": "single-knee-to-chest",
+   "name": "Single Knee to Chest",
+   "kind": "stretch",
+   "mode": "hold",
+   "side": "side_b",
+   "reps": null,
+   "position": "supine",
+   "end_position": "supine",
+   "targets": [
+    "lower_back",
+    "glutes",
+    "hips"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Lie on your back with both legs long on the mat. Bring one knee up, hold the shin just below the knee with both hands and draw it in toward the chest. Stay there, then lower the leg and change sides.",
+   "pace": "timed",
+   "amount": "0:30",
+   "section": "Hip and back flow",
+   "cues": [
+    "Keep the straight leg relaxed on the mat.",
+    "Keep the head and shoulders down.",
+    "Breathe out to let the knee come a little closer."
+   ]
+  },
+  {
+   "n": 41,
+   "start_s": 1348,
+   "end_s": 1398,
+   "phase": "main",
+   "exercise_id": "happy-baby",
+   "name": "Happy Baby",
+   "kind": "yoga_pose",
+   "mode": "hold",
+   "side": "both",
+   "reps": null,
+   "position": "supine",
+   "end_position": "supine",
+   "targets": [
+    "hips",
+    "inner_thighs",
+    "lower_back",
+    "hamstrings"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Lie on the back and bend the knees toward the armpits. Hold the outsides of the feet with the soles facing up. Draw the knees down toward the mat and rock gently from side to side if it feels good.",
+   "pace": "timed",
+   "amount": "0:50",
+   "section": "Hip and back flow",
+   "cues": [
+    "Keep the head and the lower back on the mat.",
+    "Hold the shins if the feet are out of reach.",
+    "Relax the legs and breathe."
+   ]
+  },
+  {
+   "n": 42,
+   "start_s": 1400,
+   "end_s": 1460,
+   "phase": "main",
+   "exercise_id": "90-90-hip-switches",
+   "name": "90/90 Hip Switches",
+   "kind": "mobility",
+   "mode": "work_time",
+   "side": "alternating",
+   "reps": null,
+   "position": "seated",
+   "end_position": "seated",
+   "targets": [
+    "hips",
+    "glutes",
+    "inner_thighs",
+    "outer_thighs",
+    "core"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "position_change",
+    "evidence": 52,
+    "videos": 41
+   },
+   "description": "Sit with the feet planted wide and the hands on the mat behind you. Let both knees fall to one side into a 90/90 position, then lift them back through the middle and lower them to the other side.",
+   "pace": "timed",
+   "amount": "1:00",
+   "section": "Hip and back flow",
+   "cues": [
+    "Let the feet stay where they are.",
+    "Sit up tall between the hands.",
+    "Pass slowly through the middle each time."
+   ]
+  },
+  {
+   "n": 43,
+   "start_s": 1460,
+   "end_s": 1490,
+   "phase": "main",
+   "exercise_id": "seated-spinal-twist",
+   "name": "Seated Spinal Twist",
+   "kind": "stretch",
+   "mode": "hold",
+   "side": "side_a",
+   "reps": null,
+   "position": "seated",
+   "end_position": "seated",
+   "targets": [
+    "spine",
+    "obliques",
+    "glutes",
+    "lower_back"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Sit with the legs straight. Bend one knee and plant that foot outside the straight leg, hug the knee with the opposite arm and put the other hand on the mat behind you. Turn the chest and head toward the bent knee, hold, then unwind and change sides.",
+   "pace": "timed",
+   "amount": "0:30",
+   "section": "Hip and back flow",
+   "cues": [
+    "Sit up tall before you turn.",
+    "Breathe in to grow tall, breathe out to turn.",
+    "Do not force the twist with the arm."
+   ]
+  },
+  {
+   "n": 44,
+   "start_s": 1490,
+   "end_s": 1520,
+   "phase": "main",
+   "exercise_id": "seated-spinal-twist",
+   "name": "Seated Spinal Twist",
+   "kind": "stretch",
+   "mode": "hold",
+   "side": "side_b",
+   "reps": null,
+   "position": "seated",
+   "end_position": "seated",
+   "targets": [
+    "spine",
+    "obliques",
+    "glutes",
+    "lower_back"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Sit with the legs straight. Bend one knee and plant that foot outside the straight leg, hug the knee with the opposite arm and put the other hand on the mat behind you. Turn the chest and head toward the bent knee, hold, then unwind and change sides.",
+   "pace": "timed",
+   "amount": "0:30",
+   "section": "Hip and back flow",
+   "cues": [
+    "Sit up tall before you turn.",
+    "Breathe in to grow tall, breathe out to turn.",
+    "Do not force the twist with the arm."
+   ]
+  },
+  {
+   "n": 45,
+   "start_s": 1520,
+   "end_s": 1580,
+   "phase": "main",
+   "exercise_id": "bound-angle-pose",
+   "name": "Bound Angle Pose",
+   "kind": "yoga_pose",
+   "mode": "hold",
+   "side": "both",
+   "reps": null,
+   "position": "seated",
+   "end_position": "seated",
+   "targets": [
+    "inner_thighs",
+    "hips",
+    "lower_back"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Sit on the mat, bring the soles of the feet together and let the knees fall out to the sides. Hold the feet, lift the chest, and fold forward from the hips as far as is comfortable. Breathe slowly and stay there.",
+   "pace": "timed",
+   "amount": "1:00",
+   "section": "Hip and back flow",
+   "cues": [
+    "Sit on both sit bones evenly.",
+    "Lead the fold with the chest, not the head.",
+    "Let the knees drop by themselves; do not force them."
+   ]
+  },
+  {
+   "n": 46,
+   "start_s": 1580,
+   "end_s": 1625,
+   "phase": "cooldown",
+   "exercise_id": "knees-to-chest-pose",
+   "name": "Knees-to-Chest Pose",
+   "kind": "stretch",
+   "mode": "hold",
+   "side": "both",
+   "reps": null,
+   "position": "supine",
+   "end_position": "supine",
+   "targets": [
+    "lower_back",
+    "hips",
+    "glutes"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "position_change",
+    "evidence": 39,
+    "videos": 31
+   },
+   "description": "Lie on the back and hug both knees into the chest. Rest there, or rock gently from side to side or circle the knees to massage the lower back.",
+   "pace": "timed",
+   "amount": "0:45",
+   "section": "Cool down",
+   "cues": [
+    "Relax the shoulders and the neck.",
+    "Keep the movement small and slow.",
+    "Breathe out fully to let the back soften."
+   ]
+  },
+  {
+   "n": 47,
+   "start_s": 1630,
+   "end_s": 1660,
+   "phase": "cooldown",
+   "exercise_id": "supine-spinal-twist",
+   "name": "Supine Spinal Twist",
+   "kind": "stretch",
+   "mode": "hold",
+   "side": "side_a",
+   "reps": null,
+   "position": "supine",
+   "end_position": "supine",
+   "targets": [
+    "spine",
+    "lower_back",
+    "obliques",
+    "glutes",
+    "chest"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Lie on your back with the knees bent, the feet on the mat and the arms open wide. Let both knees drop to one side and turn the head the other way, then hold. Change sides, or sway the knees slowly from side to side.",
+   "pace": "timed",
+   "amount": "0:30",
+   "section": "Cool down",
+   "cues": [
+    "Keep both shoulders on the mat.",
+    "Keep the knees and feet together.",
+    "Breathe out to let the knees sink lower."
+   ]
+  },
+  {
+   "n": 48,
+   "start_s": 1660,
+   "end_s": 1690,
+   "phase": "cooldown",
+   "exercise_id": "supine-spinal-twist",
+   "name": "Supine Spinal Twist",
+   "kind": "stretch",
+   "mode": "hold",
+   "side": "side_b",
+   "reps": null,
+   "position": "supine",
+   "end_position": "supine",
+   "targets": [
+    "spine",
+    "lower_back",
+    "obliques",
+    "glutes",
+    "chest"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Lie on your back with the knees bent, the feet on the mat and the arms open wide. Let both knees drop to one side and turn the head the other way, then hold. Change sides, or sway the knees slowly from side to side.",
+   "pace": "timed",
+   "amount": "0:30",
+   "section": "Cool down",
+   "cues": [
+    "Keep both shoulders on the mat.",
+    "Keep the knees and feet together.",
+    "Breathe out to let the knees sink lower."
+   ]
+  },
+  {
+   "n": 49,
+   "start_s": 1695,
+   "end_s": 1755,
+   "phase": "cooldown",
+   "exercise_id": "reclined-bound-angle-pose",
+   "name": "Reclined Bound Angle Pose",
+   "kind": "yoga_pose",
+   "mode": "hold",
+   "side": "both",
+   "reps": null,
+   "position": "supine",
+   "end_position": "supine",
+   "targets": [
+    "inner_thighs",
+    "hips"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Lie on the back, bring the soles of the feet together and let the knees fall open. Rest the hands on the belly or the mat and breathe deeply.",
+   "pace": "timed",
+   "amount": "1:00",
+   "section": "Cool down",
+   "cues": [
+    "Put cushions under the knees if the stretch is strong.",
+    "Let the whole body relax into the mat.",
+    "Breathe slowly into the belly."
+   ]
+  },
+  {
+   "n": 50,
+   "start_s": 1760,
+   "end_s": 1820,
+   "phase": "cooldown",
+   "exercise_id": "corpse-pose",
+   "name": "Corpse Pose",
+   "kind": "rest",
+   "mode": "hold",
+   "side": "both",
+   "reps": null,
+   "position": "supine",
+   "end_position": "supine",
+   "targets": [
+    "spine"
+   ],
+   "bridge": false,
+   "link": {
+    "kind": "same_position",
+    "evidence": 0,
+    "videos": 0
+   },
+   "description": "Lie flat on the back with the arms by the sides and the palms up, or with the knees bent. Close the eyes and breathe softly. Let every part of the body go heavy and relax.",
+   "pace": "timed",
+   "amount": "1:00",
+   "section": "Cool down",
+   "cues": [
+    "Let the feet fall open and the palms face up.",
+    "Relax the face, the jaw and the shoulders.",
+    "Let each breath out be slow and long."
+   ]
+  }
+ ]
+}

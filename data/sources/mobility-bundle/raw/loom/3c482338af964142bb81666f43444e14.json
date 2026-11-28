@@ -1,0 +1,25 @@
+{
+ "provider": "loom",
+ "id": "3c482338af964142bb81666f43444e14",
+ "share_url": "https://www.loom.com/share/3c482338af964142bb81666f43444e14",
+ "oembed_url": "https://www.loom.com/v1/oembed?url=https%3A%2F%2Fwww.loom.com%2Fshare%2F3c482338af964142bb81666f43444e14",
+ "fetched_at": "2026-11-16T15:17:58Z",
+ "status": "ok",
+ "http_status": 200,
+ "error": null,
+ "blocks_linking": 4,
+ "oembed": {
+  "type": "video",
+  "version": "1.0",
+  "html": "<iframe src=\"https://www.loom.com/embed/3c482338af964142bb81666f43444e14\" frameborder=\"0\" width=\"3840\" height=\"2880\" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>",
+  "height": 2880,
+  "width": 3840,
+  "provider_name": "Loom",
+  "provider_url": "https://www.loom.com",
+  "thumbnail_height": 2880,
+  "thumbnail_width": 3840,
+  "thumbnail_url": "https://cdn.loom.com/sessions/thumbnails/3c482338af964142bb81666f43444e14-00001.gif",
+  "duration": 18.475,
+  "title": "Shoulder Extension Wall Half Squats"
+ }
+}

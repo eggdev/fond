@@ -1,0 +1,847 @@
+{
+  "video_id": "L7r2BSRYIWY",
+  "title": "The Perfect Workout ♥ Full Body Blast & Tone",
+  "url": "https://www.youtube.com/watch?v=L7r2BSRYIWY",
+  "duration_s": 888,
+  "workout_start_s": 39,
+  "workout_end_s": 811,
+  "style": "fusion",
+  "focus": [
+    "full_body",
+    "quads",
+    "obliques",
+    "shoulders"
+  ],
+  "equipment": [],
+  "notes": "No warm-up: the class starts directly with plié squats. Standing block (plié squat, lunge squat, plank) is done once per side. The auto captions miss many counts during short music breaks, so most rep counts are unknown. Unrelated behind-the-scenes chatter after 13:55.",
+  "segments": [
+    {
+      "n": 1,
+      "start_s": 39,
+      "end_s": 71,
+      "phase": "main",
+      "name": "Plié Squat",
+      "exercise_id": "plie-squat",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "standing",
+      "side": "both",
+      "reps": null,
+      "variation": "fingers interlaced, arms extended",
+      "targets": [
+        "quads",
+        "inner_thighs",
+        "glutes"
+      ],
+      "description": "Take a wide stance with the toes turned out. Interlace the fingers with the arms straight, squat down and stand back up.",
+      "cues": [
+        "Keep the knees pointing out over the toes"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 2,
+      "start_s": 71,
+      "end_s": 91,
+      "phase": "main",
+      "name": "Plié Squat Heel Raise",
+      "exercise_id": "plie-squat",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "standing",
+      "side": "alternating",
+      "reps": null,
+      "targets": [
+        "calves",
+        "quads",
+        "ankles"
+      ],
+      "description": "Hold a low plié squat. Lift one heel off the floor, lower it, then lift the other.",
+      "cues": [
+        "Stay low with the hips"
+      ],
+      "confidence": "high",
+      "variation": "held low, alternating heel lifts"
+    },
+    {
+      "n": 3,
+      "start_s": 91,
+      "end_s": 100,
+      "phase": "main",
+      "name": "Plié Squat Hold",
+      "exercise_id": "plie-squat",
+      "kind": "balance",
+      "mode": "hold",
+      "position": "standing",
+      "side": "both",
+      "reps": null,
+      "variation": "both heels lifted; held low with both heels lifted",
+      "targets": [
+        "calves",
+        "quads",
+        "core"
+      ],
+      "description": "In the low plié squat, lift both heels off the floor and balance on the balls of the feet.",
+      "cues": [
+        "Pull the belly button to the spine"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 4,
+      "start_s": 100,
+      "end_s": 113,
+      "phase": "main",
+      "name": "Plié Squat",
+      "exercise_id": "plie-squat",
+      "kind": "strength",
+      "mode": "pulse",
+      "position": "standing",
+      "side": "both",
+      "reps": 10,
+      "targets": [
+        "quads",
+        "inner_thighs",
+        "glutes"
+      ],
+      "description": "Lower the heels and pulse up and down in small movements at the bottom of the plié squat.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 5,
+      "start_s": 113,
+      "end_s": 145,
+      "phase": "main",
+      "name": "Lunge Squat",
+      "exercise_id": "high-lunge",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "standing",
+      "side": "right",
+      "reps": null,
+      "targets": [
+        "quads",
+        "glutes",
+        "hamstrings"
+      ],
+      "description": "Turn the right toes out and the left toes in to face a split stance, arms open to the sides. Bend both knees until the back knee is just above the ground, then come up.",
+      "cues": [
+        "The back knee comes an inch above the ground",
+        "The front knee does not pass the front toes"
+      ],
+      "confidence": "high",
+      "variation": "bending and straightening both knees in reps"
+    },
+    {
+      "n": 6,
+      "start_s": 145,
+      "end_s": 167,
+      "phase": "main",
+      "name": "Front, Overhead and Side Arm Raises",
+      "exercise_id": "front-overhead-and-side-arm-raises",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "standing",
+      "side": "right",
+      "reps": null,
+      "variation": "in a low lunge hold",
+      "targets": [
+        "shoulders",
+        "quads",
+        "arms"
+      ],
+      "description": "Hold the low lunge with the back knee near the floor. With straight arms, move through three positions: out to the sides, forward, and straight up.",
+      "cues": [
+        "Keep the back knee low",
+        "Work from the shoulders"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 7,
+      "start_s": 167,
+      "end_s": 175,
+      "phase": "main",
+      "name": "Lunge with Chest to Thigh",
+      "exercise_id": "runners-lunge",
+      "kind": "stretch",
+      "mode": "hold",
+      "position": "standing",
+      "side": "right",
+      "reps": null,
+      "targets": [
+        "hamstrings",
+        "quads"
+      ],
+      "description": "Straighten the back knee, fold the chest down toward the front thigh and reach the arms forward, then bring the hands to the mat.",
+      "cues": [],
+      "confidence": "medium",
+      "variation": "chest folded to the thigh, arms reaching forward"
+    },
+    {
+      "n": 8,
+      "start_s": 175,
+      "end_s": 182,
+      "phase": "main",
+      "name": "High Plank",
+      "exercise_id": "high-plank",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "plank",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "core",
+        "shoulders"
+      ],
+      "description": "Step back to a straight-arm plank and breathe.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 9,
+      "start_s": 182,
+      "end_s": 195,
+      "phase": "main",
+      "name": "Plank Knee to Opposite Elbow",
+      "exercise_id": "plank-cross-body-knee-tuck",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "plank",
+      "side": "alternating",
+      "reps": 10,
+      "targets": [
+        "obliques",
+        "core",
+        "shoulders"
+      ],
+      "description": "From high plank, draw one knee across toward the opposite elbow, step it back and switch sides.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 10,
+      "start_s": 195,
+      "end_s": 209,
+      "phase": "main",
+      "name": "Mountain Climber",
+      "exercise_id": "mountain-climber",
+      "kind": "cardio",
+      "mode": "reps",
+      "position": "plank",
+      "side": "alternating",
+      "reps": null,
+      "targets": [
+        "core",
+        "full_body",
+        "shoulders"
+      ],
+      "description": "From high plank, drive the knees toward the chest one after the other at a fast pace. Finish in plank.",
+      "cues": [
+        "Bring the knees high"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 11,
+      "start_s": 212,
+      "end_s": 234,
+      "phase": "main",
+      "name": "Plié Squat",
+      "exercise_id": "plie-squat",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "standing",
+      "side": "both",
+      "reps": null,
+      "variation": "arms out to the sides",
+      "targets": [
+        "quads",
+        "inner_thighs",
+        "glutes"
+      ],
+      "description": "Hop to the top of the mat and step into a wide stance with the toes turned out and the arms out to the sides. Squat down and stand back up.",
+      "cues": [
+        "Pull the belly button to the spine"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 12,
+      "start_s": 234,
+      "end_s": 247,
+      "phase": "main",
+      "name": "Arm Circles Forward",
+      "exercise_id": "arm-circles-forward",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "standing",
+      "side": "both",
+      "reps": null,
+      "variation": "in a plié squat hold",
+      "targets": [
+        "shoulders",
+        "quads"
+      ],
+      "description": "Hold a low plié squat with the arms straight out to the sides. Draw small circles forward with the arms.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 13,
+      "start_s": 247,
+      "end_s": 258,
+      "phase": "main",
+      "name": "Arm Circles Backward",
+      "exercise_id": "arm-circles-backward",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "standing",
+      "side": "both",
+      "reps": 10,
+      "variation": "in a plié squat hold",
+      "targets": [
+        "shoulders",
+        "quads"
+      ],
+      "description": "Hold a low plié squat with the arms straight out to the sides. Draw small circles backward with the arms.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 14,
+      "start_s": 258,
+      "end_s": 274,
+      "phase": "main",
+      "name": "Wrist Flexion and Extension",
+      "exercise_id": "wrist-flexion-and-extension",
+      "kind": "strength",
+      "mode": "pulse",
+      "position": "standing",
+      "side": "both",
+      "reps": null,
+      "variation": "in a plié squat hold, arms out to the sides",
+      "targets": [
+        "wrists",
+        "shoulders",
+        "quads"
+      ],
+      "description": "Hold the plié squat with the arms out to the sides. Pulse the hands up and down from the wrists.",
+      "cues": [
+        "Strengthens the wrists for planks"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 15,
+      "start_s": 274,
+      "end_s": 296,
+      "phase": "main",
+      "name": "Lunge Squat",
+      "exercise_id": "high-lunge",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "standing",
+      "side": "left",
+      "reps": null,
+      "variation": "arms up; bending and straightening both knees in reps",
+      "targets": [
+        "quads",
+        "glutes",
+        "hamstrings"
+      ],
+      "description": "Turn to face the other way in a split stance with the arms up. Bend both knees until the back knee is just above the floor, then come up.",
+      "cues": [
+        "Bottom knee low to the floor"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 16,
+      "start_s": 296,
+      "end_s": 321,
+      "phase": "main",
+      "name": "Front, Overhead and Side Arm Raises",
+      "exercise_id": "front-overhead-and-side-arm-raises",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "standing",
+      "side": "left",
+      "reps": null,
+      "variation": "in a low lunge hold",
+      "targets": [
+        "shoulders",
+        "quads",
+        "arms"
+      ],
+      "description": "Hold the low lunge with the back knee near the floor. With straight arms, move through three positions: forward, out to the sides, and straight up.",
+      "cues": [
+        "Pull the belly button to the spine"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 17,
+      "start_s": 321,
+      "end_s": 330,
+      "phase": "main",
+      "name": "Lunge Squat",
+      "exercise_id": "high-lunge",
+      "kind": "strength",
+      "mode": "pulse",
+      "position": "standing",
+      "side": "left",
+      "reps": null,
+      "variation": "arms up; bending and straightening both knees in reps",
+      "targets": [
+        "quads",
+        "glutes"
+      ],
+      "description": "In the low lunge with the arms reaching up, pulse up and down in small movements.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 18,
+      "start_s": 330,
+      "end_s": 335,
+      "phase": "main",
+      "name": "Lunge with Chest to Thigh",
+      "exercise_id": "runners-lunge",
+      "kind": "stretch",
+      "mode": "hold",
+      "position": "standing",
+      "side": "left",
+      "reps": null,
+      "targets": [
+        "hamstrings",
+        "quads"
+      ],
+      "description": "Straighten the back knee, fold the chest down toward the front thigh and hold, then bring the hands to the mat.",
+      "cues": [],
+      "confidence": "medium",
+      "variation": "chest folded to the thigh, arms reaching forward"
+    },
+    {
+      "n": 19,
+      "start_s": 335,
+      "end_s": 355,
+      "phase": "main",
+      "name": "Plank Knee to Same-Side Elbow",
+      "exercise_id": "plank-knee-to-same-side-elbow",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "plank",
+      "side": "alternating",
+      "reps": null,
+      "targets": [
+        "obliques",
+        "core",
+        "shoulders"
+      ],
+      "description": "From high plank, draw one knee out to the side to touch the elbow on the same side, step it back and switch sides.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 20,
+      "start_s": 355,
+      "end_s": 372,
+      "phase": "main",
+      "name": "Mountain Climber",
+      "exercise_id": "mountain-climber",
+      "kind": "cardio",
+      "mode": "reps",
+      "position": "plank",
+      "side": "alternating",
+      "reps": null,
+      "targets": [
+        "core",
+        "full_body",
+        "shoulders"
+      ],
+      "description": "From high plank, drive the knees toward the chest one after the other at a fast pace.",
+      "cues": [
+        "Bring the knees high"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 21,
+      "start_s": 372,
+      "end_s": 378,
+      "phase": "main",
+      "name": "High Plank",
+      "exercise_id": "high-plank",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "plank",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "core",
+        "shoulders"
+      ],
+      "description": "Hold a straight-arm plank and take a deep breath.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 22,
+      "start_s": 378,
+      "end_s": 411,
+      "phase": "main",
+      "name": "Oblique V-Up",
+      "exercise_id": "oblique-v-up",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "side_lying",
+      "side": "left",
+      "reps": null,
+      "targets": [
+        "obliques",
+        "core"
+      ],
+      "description": "Sit on the left hip, leaning on the bottom elbow, with the legs extended toward the front corner of the mat. Reach the top arm up, then lift the legs and crunch to touch the top elbow to the knees. Lower and extend again.",
+      "cues": [
+        "Keep the weight on one sit bone",
+        "Lift the legs high",
+        "Easier: keep the knees bent"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "n": 23,
+      "start_s": 411,
+      "end_s": 437,
+      "phase": "main",
+      "name": "Side Plank Rotation",
+      "exercise_id": "side-plank-thread-the-needle",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "side_plank",
+      "side": "left",
+      "reps": null,
+      "variation": "top hand behind the head; top hand behind the head, elbow aims at the floor",
+      "targets": [
+        "obliques",
+        "core",
+        "shoulders"
+      ],
+      "description": "Lift into a side plank on the bottom hand with the top hand behind the head. Rotate the chest down to aim the top elbow at the floor, then open back up.",
+      "cues": [
+        "Keep the bottom knee down to make it easier",
+        "Aim the elbow at the floor"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 24,
+      "start_s": 437,
+      "end_s": 450,
+      "phase": "main",
+      "name": "Side Plank Hip Dip",
+      "exercise_id": "side-plank-hip-dip",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "side_plank",
+      "side": "left",
+      "reps": null,
+      "variation": "top arm reaching up",
+      "targets": [
+        "obliques",
+        "core"
+      ],
+      "description": "In side plank with the top arm up, lower the hips toward the floor and lift them back up.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 25,
+      "start_s": 452,
+      "end_s": 498,
+      "phase": "main",
+      "name": "Oblique V-Up",
+      "exercise_id": "oblique-v-up",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "side_lying",
+      "side": "right",
+      "reps": null,
+      "targets": [
+        "obliques",
+        "core"
+      ],
+      "description": "Lean on the other elbow with the body slightly curved and the legs toward the front corner of the mat. Lift the legs and crunch to touch the top elbow to the knees, then lower.",
+      "cues": [
+        "Easier: keep the knees bent and the hand on the hip"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "n": 26,
+      "start_s": 498,
+      "end_s": 534,
+      "phase": "main",
+      "name": "Side Plank Rotation",
+      "exercise_id": "side-plank-thread-the-needle",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "side_plank",
+      "side": "right",
+      "reps": null,
+      "variation": "top hand behind the head; top hand behind the head, elbow aims at the floor",
+      "targets": [
+        "obliques",
+        "core",
+        "shoulders"
+      ],
+      "description": "Lift into a side plank with the top hand behind the head. Rotate the chest down to touch the top elbow toward the floor, then open back up.",
+      "cues": [
+        "Bend the bottom knee to make it easier"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 27,
+      "start_s": 534,
+      "end_s": 552,
+      "phase": "main",
+      "name": "Side Plank Hip Dip",
+      "exercise_id": "side-plank-hip-dip",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "side_plank",
+      "side": "right",
+      "reps": 10,
+      "variation": "top arm reaching up",
+      "targets": [
+        "obliques",
+        "core"
+      ],
+      "description": "In side plank with the top arm up, lower the hips toward the floor and lift them back up.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 28,
+      "start_s": 555,
+      "end_s": 586,
+      "phase": "main",
+      "name": "Prone Opposite Arm and Leg Lift",
+      "exercise_id": "prone-opposite-arm-and-leg-lift",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "prone",
+      "side": "alternating",
+      "reps": null,
+      "targets": [
+        "lower_back",
+        "glutes",
+        "upper_back"
+      ],
+      "description": "Lie on the front with the arms reaching forward and the legs long. Lift one arm and the opposite leg and hold, then lower and switch sides.",
+      "cues": [
+        "Keep the belly flat on the floor",
+        "Engage the back and glutes"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 29,
+      "start_s": 586,
+      "end_s": 597,
+      "phase": "main",
+      "name": "Superman Hold",
+      "exercise_id": "superman",
+      "kind": "strength",
+      "mode": "hold",
+      "position": "prone",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "lower_back",
+        "glutes",
+        "upper_back"
+      ],
+      "description": "Lying on the front, lift both arms and both legs off the floor and hold.",
+      "cues": [
+        "Engage the back muscles and glutes"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 30,
+      "start_s": 597,
+      "end_s": 613,
+      "phase": "main",
+      "name": "Prone Star Jack",
+      "exercise_id": "prone-star-jack",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "prone",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "upper_back",
+        "lower_back",
+        "glutes"
+      ],
+      "description": "Holding the arms and legs lifted, sweep the arms and legs out wide into a star shape, then bring them back together.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 31,
+      "start_s": 613,
+      "end_s": 630,
+      "phase": "main",
+      "name": "Swimming",
+      "exercise_id": "swimming",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "prone",
+      "side": "alternating",
+      "reps": null,
+      "targets": [
+        "lower_back",
+        "upper_back",
+        "glutes"
+      ],
+      "description": "Lying on the front with the arms and legs lifted, flutter the opposite arms and legs up and down quickly as if swimming.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 32,
+      "start_s": 632,
+      "end_s": 642,
+      "phase": "main",
+      "name": "Child's Pose to Downward Dog",
+      "exercise_id": "childs-pose-to-downward-dog",
+      "kind": "stretch",
+      "mode": "flow",
+      "position": "kneeling",
+      "side": "both",
+      "reps": null,
+      "sequence": [
+        "Child's Pose",
+        "Downward-Facing Dog"
+      ],
+      "targets": [
+        "spine",
+        "hamstrings",
+        "shoulders"
+      ],
+      "description": "Sit back into Child's Pose with the spine rounded, then tuck the toes and lift into Downward-Facing Dog for a breath.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 33,
+      "start_s": 650,
+      "end_s": 689,
+      "phase": "main",
+      "name": "Supine Knee Tuck and Leg Extension",
+      "exercise_id": "knee-tuck-to-leg-extension",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "both",
+      "reps": null,
+      "variation": "hands under the tailbone",
+      "targets": [
+        "core"
+      ],
+      "description": "Lie on the back with the hands under the tailbone and the legs straight up. Bend the knees into the chest, extend the legs out, then bring them back up to vertical.",
+      "cues": [
+        "Easier: bend the knees on the way up"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "n": 34,
+      "start_s": 691,
+      "end_s": 741,
+      "phase": "main",
+      "name": "Leg Lower to Hip Lift",
+      "exercise_id": "leg-lower-to-hip-lift",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "core"
+      ],
+      "description": "With the legs straight up, flex the feet and lower the legs, then point the toes, bring the legs back up and lift the hips off the floor as if bringing the feet over the head.",
+      "cues": [
+        "Exhale on the way up, inhale on the way down",
+        "Do only the leg movement if the hip lift is too hard"
+      ],
+      "confidence": "high"
+    },
+    {
+      "n": 35,
+      "start_s": 746,
+      "end_s": 779,
+      "phase": "main",
+      "name": "Double Leg Stretch",
+      "exercise_id": "double-leg-stretch",
+      "kind": "strength",
+      "mode": "reps",
+      "position": "supine",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "core"
+      ],
+      "description": "Hug the knees in with the head lifted. Inhale and extend the legs away, then exhale, sweep the arms out to the sides and draw the knees back in.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 36,
+      "start_s": 779,
+      "end_s": 789,
+      "phase": "cooldown",
+      "name": "Supine Full-Body Stretch",
+      "exercise_id": "supine-full-body-stretch",
+      "kind": "stretch",
+      "mode": "hold",
+      "position": "supine",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "full_body",
+        "spine"
+      ],
+      "description": "Lie flat with the legs long and the arms reaching overhead. Inhale through the nose and exhale slowly.",
+      "cues": [],
+      "confidence": "high"
+    },
+    {
+      "n": 37,
+      "start_s": 789,
+      "end_s": 811,
+      "phase": "cooldown",
+      "name": "Seated Forward Fold",
+      "exercise_id": "seated-forward-fold",
+      "kind": "stretch",
+      "mode": "hold",
+      "position": "seated",
+      "side": "both",
+      "reps": null,
+      "targets": [
+        "hamstrings",
+        "lower_back"
+      ],
+      "description": "Roll up to sitting with the legs straight in front and fold forward, bringing the head toward the knees.",
+      "cues": [
+        "Exhale long and slowly"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

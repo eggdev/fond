@@ -1,0 +1,38 @@
+{
+  "id": "horse-squat-with-overhead-reach",
+  "name": "Horse Squat with Overhead Reach",
+  "kind": "strength",
+  "position": "standing",
+  "end_position": "standing",
+  "targets": [
+    "inner_thighs",
+    "hips",
+    "quads",
+    "shoulders",
+    "glutes"
+  ],
+  "unilateral": false,
+  "description": "Hold a very wide, low squat with the toes turned out and the thighs about level. Let the straight arms hang in front, then sweep them out to the sides and up into a wide V overhead. Lower them back down the same way.",
+  "cues": [
+    "Keep the knees pushing out over the toes.",
+    "Stay low while the arms move.",
+    "Reach long through the fingertips."
+  ],
+  "mode": "reps",
+  "rep_s": 3.9,
+  "equipment": [],
+  "videos": [
+    "4bd37b5ca6d24a6689ae134e83b4633b"
+  ],
+  "animation": {
+    "status": "done",
+    "motion": "own",
+    "limits": ""
+  },
+  "same_as": {
+    "library_id": null,
+    "mobility_id": null
+  },
+  "confidence": "medium",
+  "notes": "Filmed from the front. About 3.9 s per reach. The legs hold the low position of horse-squat while only the arms move."
+}
