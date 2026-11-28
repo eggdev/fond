@@ -172,6 +172,12 @@
   }
 
   // The unit vector perpendicular to `a` that is closest to `hint`.
+  // 0 below lo, 1 above hi, a smooth S between.
+  function smoothstep(lo, hi, v) {
+    const t = clamp((v - lo) / (hi - lo), 0, 1);
+    return t * t * (3 - 2 * t);
+  }
+
   function perpendicularToward(a, hint) {
     const candidates = [hint, [0, -1, 0], [1, 0, 0], [0, 0, 1]];
     for (const c of candidates) {
@@ -277,18 +283,58 @@
   const BAR_SUPPORT_HALF_WIDTH = 0.05;
   // Rings: radius of the drawn ring; the hand holds its lowest point.
   const RING_RADIUS = 0.09;
-  // Held weights (metres).
-  const BARBELL_SLEEVE_M = 0.72;     // plates sit this far from the bar centre
+  // Held weights (metres). Drawn thicknesses are a little over life size,
+  // so a bar reads as a solid tube next to the figure's thick limbs.
+  const BARBELL_SLEEVE_M = 0.72;     // the inner face of a plate, from the bar centre
+  const BARBELL_BAR_M = 0.045;       // drawn thickness of a barbell
+  const PVC_BAR_M = 0.035;
+  const BARBELL_PLATE_M = 0.065;     // thickness of a plate on a barbell
+  // The bar lies across the fingers, a little beyond the hand joint along
+  // the forearm, so the drawn fist closes round it instead of poking past.
+  const BAR_IN_HAND_M = 0.03;
   const DUMBBELL_HALF_M = 0.17;      // half the length of a dumbbell
-  const DUMBBELL_HEAD_M = 0.1;       // length of each head
-  const DUMBBELL_HEAD_WIDTH_M = 0.09;
+  const DUMBBELL_HEAD_M = 0.075;     // length of each head
+  const DUMBBELL_HEAD_RADIUS_M = 0.06;
+  const DUMBBELL_HANDLE_M = 0.025;   // drawn thickness of the handle
   const KETTLEBELL_RADIUS = 0.1;
-  const KETTLEBELL_REACH_M = 0.16;   // handle to the centre of the bell
+  const KETTLEBELL_REACH_M = 0.15;   // handle to the centre of the bell
+  // The handle arch: half as wide as this (wider than a fist), reaching this
+  // far past the hand, and this thick.
+  const KETTLEBELL_HANDLE_HALF_M = 0.095;
+  const KETTLEBELL_HANDLE_PAST_M = 0.045;
+  const KETTLEBELL_HANDLE_M = 0.03;
+  const HELD_PLATE_M = 0.05;         // thickness of a plate held in the hands
+  const BAND_M = 0.02;               // drawn thickness of a band
+  // A kettlebell rolls over the hand as the forearm turns up through these
+  // heights of its direction (0 level, 1 straight up); held in one hand it
+  // then rests this much down and this much outside the hand. Held in both
+  // hands it stays in line with the arms once the hands are this far over
+  // the shoulders.
+  const KETTLEBELL_TURN = [0, 0.75];
+  const KETTLEBELL_REST_DOWN = 0.75;
+  const KETTLEBELL_REST_OUT = 0.65;
+  const KETTLEBELL_OVERHEAD_M = 0.25;
+  // A plate or ball held against the body is pushed out of the torso and
+  // the head in steps, at most this far in all.
+  const CLEAR_BODY_MAX_M = 0.3;
+  // The torso as player/figure.js draws it: half its width at the hips and
+  // at the shoulders, half its depth, and how far it reaches below the hips
+  // and above the chest (metres).
+  const TORSO_HALF_WIDTH_M = [0.145, 0.18];
+  const TORSO_HALF_DEPTH_M = 0.1;
+  const TORSO_BELOW_HIPS_M = 0.055;
+  const TORSO_ABOVE_CHEST_M = 0.085;
   // Drawn size of static props that are not blocks (metres).
   const WALL_HALF_WIDTH_M = 0.9;
   const WALL_HEIGHT_M = 2.4;
   const STRAP_LENGTH_M = 1.2;
   const POST_OVERHANG_M = 0.12;
+  // Drawn thickness of fixed bars, their posts, rings and ring straps: thick
+  // enough to read as solid next to the figure's limbs.
+  const FIXED_BAR_M = 0.045;
+  const FIXED_POST_M = 0.04;
+  const RING_M = 0.032;
+  const STRAP_M = 0.022;
 
   const propSpec = (prop) => Object.assign({}, PROP_DEFAULTS[prop.type], prop);
   const isStaticProp = (prop) => STATIC_TYPES.has(prop.type);
@@ -729,7 +775,11 @@
       // them with the pose turned by `heading` degrees.
       hasProps: Boolean(motion.props && motion.props.length),
       worldAt: (seconds) => worldOf(clip.propsAt(seconds)),
-      sceneAt: (seconds, heading = 0) => propScene(clip.propsAt(seconds), heading),
+      sceneAt: (seconds, heading = 0) => {
+        const scene = propScene(clip.propsAt(seconds), heading);
+        const handoff = clip.handoffAt ? clip.handoffAt(seconds) : null;
+        return scene && handoff !== null ? Object.assign(scene, { handoff }) : scene;
+      },
       alternates: content !== "none" && wantsBothSides,
       limb: content === "none" ? null : workingLimb(view, basePoses),
       camera: motion.camera || DEFAULT_CAMERA,
@@ -901,6 +951,12 @@
    * pose are skipped, so a rep that starts from a symmetric pose (a plank)
    * changes sides with no extra time.
    */
+  // The shortest time a weight takes to pass from one hand to the other.
+  const HANDOFF_MIN_S = 0.5;
+  // Share of the travel at each end over which a travelling weight moves out
+  // in front of the body and back to the hand.
+  const HANDOFF_EASE = 0.3;
+
   function alternatingClip(motion, basePoses, mode, durationS) {
     const left = sideClip(motion, basePoses, mode, false);
     const right = sideClip(motion, basePoses, mode, true);
@@ -935,17 +991,72 @@
     }
 
     const rightStart = sideS + toRightS;
-    // The props change sides halfway through each change.
+    /*
+     * The props change sides during each change. Fixed props (a box) change
+     * when the change's last leg starts, which is when the pose starts to
+     * rest on the new side's world. Held props change halfway, except a
+     * move's only one-handed weight: it travels to the other hand (handoffAt,
+     * read by propShapes) and belongs to the new side once it gets there. A
+     * weight in each hand does not travel: the two are one object mirrored.
+     * A band whose ends move to other points (tied to a post, or round a
+     * foot) is left out while the change lasts: it is re-tied on the other
+     * side, and would otherwise jump across the body.
+     */
     const leftProps = motion.props || [], rightProps = mirrorProps(motion.props);
+    const endsOf = (prop) => [prop.from, prop.to].map((a) => JSON.stringify(a)).sort().join();
+    const movingBand = (prop, i) => prop.type === "band" && endsOf(prop) !== endsOf(rightProps[i]);
+    const swapOf = (plan) => (plan ? plan.seconds - plan.legs[plan.legs.length - 1].seconds : 0);
+    const swapRight = swapOf(toRight), swapLeft = swapOf(toLeft);
+    const oneHanded = leftProps.filter((prop) => (prop.type === "dumbbell" || prop.type === "kettlebell") && prop.hand !== "both");
+    const travels = oneHanded.length === 1;
+    /*
+     * The time the weight travels: the change, or the last HANDOFF_MIN_S
+     * before the change ends when the change is shorter (a rep that starts
+     * from a pose with both sides alike changes in no time at all). Only
+     * changes that play: the change back to the left only in a loop, and it
+     * ends exactly at the end of the period, so at time 0 the weight is in
+     * the starting hand.
+     */
+    const windowOf = (endS, seconds) => [Math.max(0, endS - Math.max(seconds, HANDOFF_MIN_S)), endS];
+    const handRight = travels ? windowOf(sideS + toRightS, toRightS) : null;
+    const handLeft = travels && !playsOnce ? windowOf(periodS, toLeftS) : null;
+    const into = (t, w) => (w && t >= w[0] && t < w[1] ? smoothstep(w[0], w[1], t) : null);
+    // One list per mix of sides, made once, so the worlds built from them are too.
+    const mixes = new Map();
+    const mix = (fixedRight, heldRight, changing) => {
+      const key = `${fixedRight}${heldRight}${changing}`;
+      if (!mixes.has(key)) {
+        mixes.set(key, leftProps.map((prop, i) => {
+          if (changing && movingBand(prop, i)) return null;
+          return (isStaticProp(prop) ? fixedRight : heldRight) ? rightProps[i] : prop;
+        }).filter(Boolean));
+      }
+      return mixes.get(key);
+    };
     function propsAt(seconds) {
       let t = Math.max(0, seconds);
       if (!playsOnce) t %= periodS;
-      if (t < sideS + toRightS / 2) return leftProps;
-      return t < 2 * sideS + toRightS + toLeftS / 2 ? rightProps : leftProps;
+      // The travelling weight belongs to the side it set out from.
+      if (into(t, handRight) !== null) return mix(t >= sideS + swapRight, false, t >= sideS);
+      if (into(t, handLeft) !== null) return mix(t < 2 * sideS + toRightS + swapLeft, true, t >= 2 * sideS + toRightS);
+      if (t < sideS) return leftProps;
+      if (t < sideS + toRightS) return mix(t - sideS >= swapRight, travels || t - sideS >= toRightS / 2, true);
+      if (playsOnce || t < 2 * sideS + toRightS) return rightProps;
+      const u = t - 2 * sideS - toRightS;
+      return mix(u < swapLeft, !travels && u < toLeftS / 2, true);
+    }
+    // How far the move's only one-handed weight has travelled to the other
+    // hand: 0 to 1 while it travels, null otherwise.
+    function handoffAt(seconds) {
+      let t = Math.max(0, seconds);
+      if (!playsOnce) t %= periodS;
+      const right = into(t, handRight);
+      return right !== null ? right : into(t, handLeft);
     }
     return {
       playback: left.playback,
       propsAt,
+      handoffAt,
       repS: left.repS,
       spanS: playsOnce ? 2 * sideS + toRightS : periodS,
       keyTimes: left.keyTimes.concat(right.keyTimes.map((t) => t + rightStart)),
@@ -1237,7 +1348,7 @@
     }
     // Static props are drawn first, behind the figure, so a box or a bench
     // never hides the feet on it; held props sort with the figure's lines.
-    const shapes = propShapes(scene, pose).map((shape) => projectShape(shape, yawDegrees, pitchDegrees)).filter(Boolean);
+    const shapes = propShapes(scene, pose).flatMap((shape) => projectShape(shape, yawDegrees, pitchDegrees));
     const back = shapes.filter((item) => item.layer === "back").sort((x, y) => x.depth - y.depth);
     const front = items.concat(shapes.filter((item) => item.layer !== "back")).sort((x, y) => x.depth - y.depth);
     return { items: back.concat(front), mat };
@@ -1288,9 +1399,28 @@
     ];
   }
 
+  /*
+   * The blend of two lines (directions without a sign, such as a dumbbell's
+   * handle), w1 and w2 their weights: the angle between them is doubled,
+   * averaged and halved, so the sign of either line does not matter.
+   */
+  function blendLines(v1, w1, v2, w2) {
+    if (w2 <= 0) return v1;
+    if (w1 <= 0) return v2;
+    const c = dot(v1, v2);
+    const along = c < 0 ? scale(v2, -1) : v2;
+    const e = normalize(sub(along, scale(v1, Math.abs(c))));
+    if (!e) return v1;
+    const theta = Math.acos(clamp(Math.abs(c), 0, 1));
+    const phi = 0.5 * Math.atan2(w2 * Math.sin(2 * theta), w1 + w2 * Math.cos(2 * theta));
+    return add(scale(v1, Math.cos(phi)), scale(e, Math.sin(phi)));
+  }
+
   // The direction across a hand that a dumbbell's handle points: along the
   // body's forward direction (neutral grip) or along the shoulders (across),
-  // turned square to the forearm.
+  // turned square to the forearm. (Rules that also turn the handle up for an
+  // arm reaching forward were tried against every motion file: each one adds
+  // a jump somewhere else, so this simplest rule flips least.)
   function dumbbellAxis(pose, side, grip) {
     const forearm = normalize(sub(pose[`hand_${side}`], pose[`elbow_${side}`])) || [0, -1, 0];
     const across = normalize(sub(pose.shoulder_r, pose.shoulder_l)) || [0, 0, 1];
@@ -1299,60 +1429,146 @@
     return square(wanted) || square(grip === "across" ? bodyForward(pose) : across) || [1, 0, 0];
   }
 
-  // Shapes in world coordinates: { shape: line | poly | face | ball, layer }.
+  /*
+   * The direction from a kettlebell's handle to the centre of its bell. With
+   * the forearm pointing down or level (a deadlift, a swing, a row) the bell
+   * hangs on along the arm. With the forearm pointing up the bell rolls over
+   * the hand: held in one hand (a rack, a press, a snatch lockout) it rests
+   * on the outside of the forearm, below and outside the hand; held in both
+   * hands by the horns (a goblet, a curl) it hangs straight down, unless the
+   * hands are over the head (the top of an American swing), where it stays
+   * in line with the arms.
+   */
+  function kettlebellReach(pose, arms) {
+    const down = [0, -1, 0];
+    const forearm = normalize(arms.map((s) => sub(pose[`hand_${s}`], pose[`elbow_${s}`])).reduce(add)) || down;
+    const hand = scale(arms.map((s) => pose[`hand_${s}`]).reduce(add), 1 / arms.length);
+    let over;
+    if (arms.length === 2) {
+      const aboveShoulders = hand[1] - (pose.shoulder_l[1] + pose.shoulder_r[1]) / 2;
+      over = lerpVec(down, forearm, smoothstep(0, KETTLEBELL_OVERHEAD_M, aboveShoulders));
+    } else {
+      const side = arms[0];
+      const centre = lerpVec(pose.shoulder_l, pose.shoulder_r, 0.5);
+      const outward = sub(hand, centre);
+      const outside = normalize(sub(outward, scale(forearm, dot(outward, forearm)))) || normalize(sub(pose[`shoulder_${side}`], centre)) || [0, 0, 1];
+      over = add(scale(down, KETTLEBELL_REST_DOWN), scale(outside, KETTLEBELL_REST_OUT));
+    }
+    const up = smoothstep(KETTLEBELL_TURN[0], KETTLEBELL_TURN[1], forearm[1]);
+    return normalize(lerpVec(forearm, normalize(over) || down, up)) || down;
+  }
+
+  // Shapes in world coordinates: { shape: line | poly | face | ball |
+  // cylinder, layer }, with tone, group and solid where needed (see
+  // projectShape). A cylinder { a, b, r } is a solid disc or drum: a plate,
+  // a dumbbell head.
   function propShapes(scene, pose) {
     const shapes = [];
     const line = (a, b, width, layer = "held") => shapes.push({ shape: "line", a, b, width, layer });
     const poly = (points, fill, layer = "held", width = 0.02) => shapes.push({ shape: "poly", points, fill, layer, width });
     const ball = (c, r, layer = "held") => shapes.push({ shape: "ball", c, r, layer });
+    const cylinder = (a, b, r, layer = "held") => shapes.push({ shape: "cylinder", a, b, r, layer });
+    // The shapes of one piece: the first (a handle) ranks 0 and paints
+    // first, the rest rank 1 and paint far to near over it.
+    const grouped = (first, group) => shapes.slice(first).forEach((shape, i) => Object.assign(shape, { group, rank: i ? 1 : 0 }));
     const mid = lerpVec(pose.hand_l, pose.hand_r, 0.5);
-    const handOf = (hand) => (hand === "right" ? pose.hand_r : hand === "left" ? pose.hand_l : mid);
+    // During a change of sides (scene.handoff, 0 to 1) a weight held in one
+    // hand travels to the other hand (see alternatingClip).
+    const handoff = typeof scene.handoff === "number" ? scene.handoff : null;
+    const other = { l: "r", r: "l" };
+    const handOf = (hand) => {
+      if (hand === "both") return mid;
+      const side = hand === "right" ? "r" : "l";
+      return handoff === null ? pose[`hand_${side}`] : lerpVec(pose[`hand_${side}`], pose[`hand_${other[side]}`], handoff);
+    };
+    /*
+     * While it travels the weight passes in front of the body: it moves out
+     * along the body's forward direction until all its points (offsets
+     * around it, with thickness radius) are clear of the front of the
+     * torso, as far as the nearer hand needs, on a smooth arch that is full
+     * over the middle of the travel and zero at both hands, so the path has
+     * no step and never flips to the back.
+     */
+    const travelOut = (offsets, radius) => {
+      if (handoff === null) return [0, 0, 0];
+      const forward = bodyForward(pose);
+      const depthOf = (q) => dot(sub(q, pose.pelvis), forward);
+      const reach = Math.max(...offsets.map((o) => -dot(o, forward)));
+      const need = TORSO_HALF_DEPTH_M + radius + reach - Math.min(depthOf(pose.hand_l), depthOf(pose.hand_r));
+      const arch = Math.min(1, Math.sin(Math.PI * handoff) / Math.sin(Math.PI * HANDOFF_EASE));
+      return scale(forward, Math.max(0, need) * arch);
+    };
     const anchor = (a) => (typeof a === "string" ? pose[a] : turnPoint(a, scene.heading));
-    for (const p of scene.props) {
+    scene.props.forEach((p, index) => {
       const turn = (q) => turnPoint(q, scene.heading);
+      const firstShape = shapes.length;
       switch (p.type) {
         case "barbell":
         case "pvc": {
           const u = normalize(sub(pose.hand_r, pose.hand_l)) || [0, 0, 1];
-          line(add(mid, scale(u, -p.length / 2)), add(mid, scale(u, p.length / 2)), p.type === "pvc" ? 0.022 : 0.03);
+          const fingers = normalize(add(sub(pose.hand_l, pose.elbow_l), sub(pose.hand_r, pose.elbow_r)));
+          const c = fingers ? add(mid, scale(normalize(sub(fingers, scale(u, dot(fingers, u)))) || [0, 0, 0], BAR_IN_HAND_M)) : mid;
+          line(add(c, scale(u, -p.length / 2)), add(c, scale(u, p.length / 2)), p.type === "pvc" ? PVC_BAR_M : BARBELL_BAR_M);
           if (p.plates > 0) {
             for (const s of [-1, 1]) {
-              poly(circlePoints(add(mid, scale(u, s * BARBELL_SLEEVE_M)), u, p.plates), false, "held", 0.028);
-              poly(circlePoints(add(mid, scale(u, s * (BARBELL_SLEEVE_M + 0.08))), u, p.plates * 0.8), false, "held", 0.02);
+              const first = shapes.length;
+              cylinder(add(c, scale(u, s * BARBELL_SLEEVE_M)), add(c, scale(u, s * (BARBELL_SLEEVE_M + BARBELL_PLATE_M))), p.plates);
+              grouped(first, `plate_${index}_${s}`);
+              shapes[first].rank = 1;
             }
           }
           break;
         }
         case "dumbbell": {
           const side = p.hand === "right" ? "r" : "l";
-          const c = pose[`hand_${side}`];
-          const u = dumbbellAxis(pose, side, p.grip);
-          line(add(c, scale(u, -DUMBBELL_HALF_M)), add(c, scale(u, DUMBBELL_HALF_M)), 0.025);
+          const u = handoff === null ? dumbbellAxis(pose, side, p.grip)
+            : normalize(blendLines(dumbbellAxis(pose, side, p.grip), 1 - handoff, dumbbellAxis(pose, other[side], p.grip), handoff));
+          const at = handOf(p.hand);
+          const c = add(at, travelOut([scale(u, -DUMBBELL_HALF_M), [0, 0, 0], scale(u, DUMBBELL_HALF_M)], DUMBBELL_HEAD_RADIUS_M));
+          const first = shapes.length;
+          line(add(c, scale(u, -DUMBBELL_HALF_M)), add(c, scale(u, DUMBBELL_HALF_M)), DUMBBELL_HANDLE_M);
           for (const s of [-1, 1]) {
-            line(add(c, scale(u, s * (DUMBBELL_HALF_M - DUMBBELL_HEAD_M))), add(c, scale(u, s * DUMBBELL_HALF_M)), DUMBBELL_HEAD_WIDTH_M);
+            cylinder(add(c, scale(u, s * (DUMBBELL_HALF_M - DUMBBELL_HEAD_M))), add(c, scale(u, s * DUMBBELL_HALF_M)), DUMBBELL_HEAD_RADIUS_M);
           }
+          // One dumbbell paints as one piece: the heads over the handle.
+          grouped(first, `dumbbell_${index}`);
           break;
         }
         case "kettlebell": {
-          const handle = handOf(p.hand);
           const arms = p.hand === "both" ? ["l", "r"] : [p.hand === "right" ? "r" : "l"];
-          const reach = normalize(arms.map((s) => sub(pose[`hand_${s}`], pose[`elbow_${s}`])).reduce(add)) || [0, -1, 0];
+          const reach = handoff === null || arms.length === 2 ? kettlebellReach(pose, arms)
+            : normalize(lerpVec(kettlebellReach(pose, arms), kettlebellReach(pose, [other[arms[0]]]), handoff)) || [0, -1, 0];
+          const at = handOf(p.hand);
+          const handle = arms.length === 2 ? at : add(at, travelOut([[0, 0, 0], scale(reach, KETTLEBELL_REACH_M)], KETTLEBELL_RADIUS));
+          // The handle: an arch from the bell through the hand, drawn facing
+          // the camera (see projectShape), so it reads from every side.
           const centre = add(handle, scale(reach, KETTLEBELL_REACH_M));
-          line(handle, add(handle, scale(reach, KETTLEBELL_REACH_M - KETTLEBELL_RADIUS)), 0.03);
+          const first = shapes.length;
+          // Held in both hands it is wide enough to show outside both fists.
+          const half = arms.length === 2 ? Math.max(KETTLEBELL_HANDLE_HALF_M, length(sub(pose.hand_l, pose.hand_r)) / 2 + KETTLEBELL_HANDLE_HALF_M * 0.7) : KETTLEBELL_HANDLE_HALF_M;
+          shapes.push({ shape: "arch", hand: handle, bell: centre, r: KETTLEBELL_RADIUS, half, width: KETTLEBELL_HANDLE_M, layer: "held" });
           ball(centre, KETTLEBELL_RADIUS);
+          grouped(first, `kettlebell_${index}`);
           break;
         }
         case "ball":
-          ball(mid, p.radius);
+          ball(clearOfBody(pose, mid, [], p.radius), p.radius);
           break;
         case "plate": {
           const u = normalize(sub(pose.hand_r, pose.hand_l)) || [0, 0, 1];
           const n = normalize(sub(bodyForward(pose), scale(u, dot(bodyForward(pose), u)))) || [1, 0, 0];
-          poly(circlePoints(mid, n, p.radius), false, "held", 0.028);
+          const rim = circlePoints([0, 0, 0], n, p.radius, 16).concat([scale(n, HELD_PLATE_M / 2), scale(n, -HELD_PLATE_M / 2)]);
+          const c = clearOfBody(pose, mid, rim, HELD_PLATE_M / 2);
+          const first = shapes.length;
+          cylinder(add(c, scale(n, -HELD_PLATE_M / 2)), add(c, scale(n, HELD_PLATE_M / 2)), p.radius);
+          grouped(first, `plate_${index}`);
+          shapes[first].rank = 1;
           break;
         }
         case "band":
-          line(anchor(p.from), anchor(p.to), 0.015);
+          line(anchor(p.from), anchor(p.to), BAND_M);
+          // The joints it is tied to, so a painter can keep it behind them.
+          shapes[shapes.length - 1].joints = [p.from, p.to].filter((a) => typeof a === "string");
           break;
         case "box":
         case "bench":
@@ -1361,7 +1577,7 @@
           const [x, z] = p.at;
           const block = (x0, x1, y0, y1, z0, z1) => {
             for (const f of blockFaces(x0, x1, y0, y1, z0, z1)) {
-              shapes.push({ shape: "face", points: f.points.map(turn), normal: turn(f.normal), layer: "back" });
+              shapes.push({ shape: "face", points: f.points.map(turn), normal: turn(f.normal), layer: "back", solid: `${p.type}_${index}` });
             }
           };
           if (p.type === "bench") {
@@ -1377,10 +1593,10 @@
         }
         case "bar": {
           const [x, y, z] = p.at;
-          line(turn([x, y, z - p.length / 2]), turn([x, y, z + p.length / 2]), 0.04, "back");
+          line(turn([x, y, z - p.length / 2]), turn([x, y, z + p.length / 2]), FIXED_BAR_M, "back");
           for (const s of [-1, 1]) {
             const end = z + (s * p.length) / 2;
-            line(turn([x, 0, end]), turn([x, y + POST_OVERHANG_M, end]), 0.03, "back");
+            line(turn([x, 0, end]), turn([x, y + POST_OVERHANG_M, end]), FIXED_POST_M, "back");
           }
           break;
         }
@@ -1389,8 +1605,8 @@
           for (const s of [-1, 1]) {
             const zz = z + (s * p.spread) / 2;
             const centre = [x, y + RING_RADIUS, zz];
-            poly(circlePoints(centre, [0, 0, 1], RING_RADIUS, 16).map(turn), false, "back", 0.025);
-            line(turn([x, y + 2 * RING_RADIUS, zz]), turn([x, y + 2 * RING_RADIUS + STRAP_LENGTH_M, zz]), 0.015, "back");
+            poly(circlePoints(centre, [0, 0, 1], RING_RADIUS, 16).map(turn), false, "back", RING_M);
+            line(turn([x, y + 2 * RING_RADIUS, zz]), turn([x, y + 2 * RING_RADIUS + STRAP_LENGTH_M, zz]), STRAP_M, "back");
           }
           break;
         }
@@ -1398,10 +1614,10 @@
           const [x, y, z] = p.at;
           for (const s of [-1, 1]) {
             const zz = z + (s * p.spread) / 2;
-            line(turn([x - p.length / 2, y, zz]), turn([x + p.length / 2, y, zz]), 0.04, "back");
+            line(turn([x - p.length / 2, y, zz]), turn([x + p.length / 2, y, zz]), FIXED_BAR_M, "back");
             for (const e of [-1, 1]) {
               const xx = x + e * (p.length / 2 - 0.04);
-              line(turn([xx, 0, zz]), turn([xx, y, zz]), 0.03, "back");
+              line(turn([xx, 0, zz]), turn([xx, y, zz]), FIXED_POST_M, "back");
             }
           }
           break;
@@ -1410,10 +1626,13 @@
           // The bike stands where the rider module drew it; a bike shown
           // during a change of move keeps the heading of the ride step.
           const heading = p.heading !== undefined ? p.heading : scene.heading;
+          // The pedals sort with the figure (layer "held") but are part of
+          // the bike: every bike shape has the tone of fixed equipment.
+          // The flywheel guard is a solid disc the legs pass on either side of.
           for (const s of RIDER.bikeShapes(p.crank)) {
             const t = (q) => turnPoint(q, heading);
-            shapes.push(s.shape === "line" ? Object.assign({}, s, { a: t(s.a), b: t(s.b) })
-              : Object.assign({}, s, { points: s.points.map(t) }));
+            shapes.push(s.shape === "line" ? Object.assign({}, s, { a: t(s.a), b: t(s.b), tone: "fixed" })
+              : Object.assign({}, s, { points: s.points.map(t), tone: "fixed" }, s.fill ? { solid: `bike_${index}` } : {}));
           }
           break;
         }
@@ -1428,24 +1647,157 @@
         default:
           break;
       }
-    }
+      if (!isStaticProp(p) && p.type !== "band") liftOffFloor(shapes.slice(firstShape));
+    });
     return shapes;
   }
 
+  // The lowest point of a world shape.
+  function lowestOf(shape) {
+    if (shape.shape === "line") return Math.min(shape.a[1], shape.b[1]) - shape.width / 2;
+    if (shape.shape === "ball") return shape.c[1] - shape.r;
+    if (shape.shape === "arch") return shape.bell[1];
+    if (shape.shape === "cylinder") {
+      const axis = normalize(sub(shape.b, shape.a)) || [0, 1, 0];
+      return Math.min(shape.a[1], shape.b[1]) - shape.r * Math.sqrt(Math.max(0, 1 - axis[1] * axis[1]));
+    }
+    return Math.min(...shape.points.map((q) => q[1])) - (shape.width || 0) / 2;
+  }
+
+  // A held weight never sinks into the floor: where it would (a dumbbell in
+  // a hand on the floor, a barbell's plates at the bottom of a deadlift), all
+  // its shapes rise until it rests on the floor.
+  function liftOffFloor(shapes) {
+    if (!shapes.length) return;
+    const low = Math.min(...shapes.map(lowestOf));
+    if (low >= 0) return;
+    const up = (q) => [q[0], q[1] - low, q[2]];
+    for (const shape of shapes) {
+      for (const key of ["a", "b", "c", "hand", "bell"]) if (shape[key]) shape[key] = up(shape[key]);
+      if (shape.points) shape.points = shape.points.map(up);
+    }
+  }
+
   /*
-   * A prop shape projected for drawing, or null for a face the camera does
-   * not see. Items:
+   * Where to put a plate or a ball held against the body so that it does not
+   * pass into the torso or the head: the hands' midpoint, pushed along the
+   * body's forward direction out of the torso (drawn as a rounded block, see
+   * player/figure.js) and away from the head. offsets: points of the object
+   * relative to its centre (a plate's rim and faces); radius: their own
+   * thickness (a ball's radius, half a plate).
+   */
+  // How far point q (an object of thickness radius around it) is inside the
+  // torso block, signed by the side it is on (front positive, back
+  // negative), or 0 outside it.
+  function intoTorso(pose, q, radius) {
+    const across = normalize(sub(pose.shoulder_r, pose.shoulder_l)) || [0, 0, 1];
+    const spine = normalize(sub(pose.chest, pose.pelvis)) || [0, 1, 0];
+    const forward = normalize(cross(spine, across)) || [1, 0, 0];
+    const spineLength = length(sub(pose.chest, pose.pelvis));
+    const d = sub(q, pose.pelvis);
+    const x = Math.abs(dot(d, across)), y = dot(d, spine), z = dot(d, forward);
+    const half = TORSO_HALF_WIDTH_M[0] + (TORSO_HALF_WIDTH_M[1] - TORSO_HALF_WIDTH_M[0]) * clamp(y / spineLength, 0, 1);
+    const depth = Math.min(half + radius - x, y + TORSO_BELOW_HIPS_M + radius, spineLength + TORSO_ABOVE_CHEST_M + radius - y);
+    const through = TORSO_HALF_DEPTH_M + radius - Math.abs(z);
+    return depth > 0 && through > 0 ? through * (z < 0 ? -1 : 1) : 0;
+  }
+
+  function clearOfBody(pose, centre, offsets, radius) {
+    const forward = bodyForward(pose);
+    const points = offsets.length ? offsets : [[0, 0, 0]];
+    let c = centre, moved = 0;
+    for (let step = 0; step < 6 && moved < CLEAR_BODY_MAX_M; step += 1) {
+      let push = 0;
+      for (const o of points) {
+        const into = intoTorso(pose, add(c, o), radius);
+        if (Math.abs(into) > Math.abs(push)) push = into;
+      }
+      let dir = forward, amount = Math.abs(push);
+      if (push < 0) dir = scale(forward, -1);
+      const toHead = sub(c, pose.head);
+      const headInto = Math.max(...points.map((o) => HEAD_RADIUS + radius - length(sub(add(c, o), pose.head))));
+      if (headInto > amount) { dir = normalize(toHead) || [0, 1, 0]; amount = headInto; }
+      if (amount <= 1e-4) break;
+      const by = Math.min(amount, CLEAR_BODY_MAX_M - moved);
+      c = add(c, scale(dir, by));
+      moved += by;
+    }
+    return c;
+  }
+
+  /*
+   * A prop shape projected for drawing: a list of items, empty for a face the
+   * camera does not see. Items:
    *   { type: "prop", shape: "line", from, to, width, depth, layer }
    *   { type: "prop", shape: "poly", points, fill, width, depth, layer }
    * width is in metres; fill true means a light fill under the outline.
-   * layer "back" (static props) is drawn behind the figure.
+   * layer "back" (static props) is drawn behind the figure. A shape whose
+   * colour does not follow its layer (the bike's pedals) also carries tone:
+   * "fixed" or "held". Shapes that paint as one piece in their own order (a
+   * dumbbell, a kettlebell, a plate) carry the same group. The faces of one
+   * block, and the bike's flywheel guard, carry solid: a painter can put a
+   * body part in front of or behind the solid as a whole. A band carries the
+   * joints it is tied to. Every item also
+   * carries world: its shape in world coordinates (a line's ends a and b; a
+   * poly's points, with normal for a face), so a painter can sort and split
+   * it. A cylinder becomes two polys: its outline (the hull of its two end
+   * discs) and the end disc the camera sees. A kettlebell's handle becomes a
+   * poly with open: true (a U, not closed), facing the camera. A wall seen
+   * from behind carries seeThrough: true.
    */
   function projectShape(shape, yawDegrees, pitchDegrees) {
+    const items = projectShapeItems(shape, yawDegrees, pitchDegrees);
+    for (const item of items) {
+      if (shape.tone) item.tone = shape.tone;
+      if (shape.group) Object.assign(item, { group: shape.group, rank: shape.rank });
+      if (shape.solid) item.solid = shape.solid;
+      if (shape.joints) item.joints = shape.joints;
+    }
+    return items;
+  }
+
+  // The 2D convex hull of points, counter-clockwise (monotone chain).
+  function hull2(points) {
+    const ps = points.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+    if (ps.length < 3) return ps;
+    const turn = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+    const half = (list) => {
+      const out = [];
+      for (const q of list) {
+        while (out.length >= 2 && turn(out[out.length - 2], out[out.length - 1], q) <= 0) out.pop();
+        out.push(q);
+      }
+      out.pop();
+      return out;
+    };
+    return half(ps).concat(half(ps.reverse()));
+  }
+
+  function projectShapeItems(shape, yawDegrees, pitchDegrees) {
     const proj = (q) => projectPoint(q, yawDegrees, pitchDegrees);
     const meanDepth = (qs) => qs.reduce((sum, q) => sum + q[2], 0) / qs.length;
+    const yaw = (yawDegrees * Math.PI) / 180, pitch = (pitchDegrees * Math.PI) / 180;
+    const toCamera = [Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch)];
     if (shape.shape === "line") {
       const a = proj(shape.a), b = proj(shape.b);
-      return { type: "prop", shape: "line", from: a.slice(0, 2), to: b.slice(0, 2), width: shape.width, depth: (a[2] + b[2]) / 2, layer: shape.layer };
+      return [{ type: "prop", shape: "line", from: a.slice(0, 2), to: b.slice(0, 2), width: shape.width, depth: (a[2] + b[2]) / 2, layer: shape.layer, world: { a: shape.a, b: shape.b } }];
+    }
+    if (shape.shape === "arch") {
+      // A U in the screen plane: its ends sink into the top of the bell, its
+      // curve passes just beyond the hand.
+      const h = proj(shape.hand), b = proj(shape.bell);
+      let d = [h[0] - b[0], h[1] - b[1]];
+      const dl = Math.hypot(d[0], d[1]);
+      d = dl > 0.02 ? [d[0] / dl, d[1] / dl] : [0, 1];
+      const across = [-d[1], d[0]];
+      const base = [b[0] + d[0] * shape.r * 0.6, b[1] + d[1] * shape.r * 0.6];
+      const reach = Math.max(Math.hypot(h[0] - base[0], h[1] - base[1]) + KETTLEBELL_HANDLE_PAST_M, KETTLEBELL_HANDLE_HALF_M);
+      const points = Array.from({ length: 17 }, (_, i) => {
+        const a = (Math.PI * i) / 16;
+        const w = shape.half * Math.cos(a), l = reach * Math.sin(a);
+        return [base[0] + across[0] * w + d[0] * l, base[1] + across[1] * w + d[1] * l];
+      });
+      return [{ type: "prop", shape: "poly", points, fill: false, open: true, width: shape.width, depth: h[2], layer: shape.layer, world: { a: shape.bell, b: shape.hand } }];
     }
     if (shape.shape === "ball") {
       const c = proj(shape.c);
@@ -1453,19 +1805,35 @@
         const a = (2 * Math.PI * i) / 20;
         return [c[0] + shape.r * Math.cos(a), c[1] + shape.r * Math.sin(a)];
       });
-      return { type: "prop", shape: "poly", points, fill: true, width: 0.02, depth: c[2], layer: shape.layer };
+      return [{ type: "prop", shape: "poly", points, fill: true, width: 0.02, depth: c[2], layer: shape.layer, world: { c: shape.c, r: shape.r } }];
+    }
+    if (shape.shape === "cylinder") {
+      const axis = normalize(sub(shape.b, shape.a)) || [0, 0, 1];
+      const ends = [shape.a, shape.b].map((c) => circlePoints(c, axis, shape.r, 24));
+      const qs = ends.flat().map(proj);
+      const centre = lerpVec(shape.a, shape.b, 0.5);
+      const world = { a: shape.a, b: shape.b, r: shape.r };
+      const outline = { type: "prop", shape: "poly", points: hull2(qs.map((q) => q.slice(0, 2))), fill: true, width: 0.02, depth: proj(centre)[2], layer: shape.layer, world };
+      // The end facing the camera; none when the drum is seen edge on.
+      const facing = dot(axis, toCamera);
+      if (Math.abs(facing) < 0.02) return [outline];
+      const near = ends[facing > 0 ? 1 : 0].map(proj);
+      // Just nearer than the outline, so it paints right after it.
+      return [outline, { type: "prop", shape: "poly", points: near.map((q) => q.slice(0, 2)), fill: true, width: 0.02, depth: outline.depth + 1e-6, layer: shape.layer, world }];
     }
     if (shape.shape === "face") {
-      const yaw = (yawDegrees * Math.PI) / 180, pitch = (pitchDegrees * Math.PI) / 180;
-      const toCamera = [Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch)];
       const facing = dot(shape.normal, toCamera);
       // A face seen edge-on is drawn as its outline only when it is a wall.
-      if (facing <= 1e-6 && !shape.always) return null;
+      if (facing <= 1e-6 && !shape.always) return [];
       const qs = shape.points.map(proj);
-      return { type: "prop", shape: "poly", points: qs.map((q) => q.slice(0, 2)), fill: true, width: 0.015, depth: meanDepth(qs), layer: shape.layer };
+      // A wall seen from behind is see-through (seeThrough), so the figure
+      // in front of it on the far side makes sense.
+      const item = { type: "prop", shape: "poly", points: qs.map((q) => q.slice(0, 2)), fill: true, width: 0.015, depth: meanDepth(qs), layer: shape.layer, world: { points: shape.points, normal: shape.normal, wall: Boolean(shape.always) } };
+      if (shape.always && facing <= 1e-6) item.seeThrough = true;
+      return [item];
     }
     const qs = shape.points.map(proj);
-    return { type: "prop", shape: "poly", points: qs.map((q) => q.slice(0, 2)), fill: shape.fill, width: shape.width, depth: meanDepth(qs), layer: shape.layer };
+    return [{ type: "prop", shape: "poly", points: qs.map((q) => q.slice(0, 2)), fill: shape.fill, width: shape.width, depth: meanDepth(qs), layer: shape.layer, world: { points: shape.points } }];
   }
 
   // --- Checks for authors --------------------------------------------------
@@ -1501,12 +1869,12 @@
 
   // The public interface: what the player, player/motion_cli.js and checks use.
   return {
-    BONES, JOINTS, CONTACT_RADIUS, CAMERA_YAW, CAMERA_PITCH, PREVIEW_VIEWS,
+    BONES, JOINTS, CONTACT_RADIUS, HEAD_RADIUS, CAMERA_YAW, CAMERA_PITCH, PREVIEW_VIEWS,
     correctBones, ground, normalizePose, floorClearance, mirrorPose, blendOnFloor,
     meanJointDistance, resolveKeyframe, keyframeContacts, basePose, createClip, createTimeline, cameraYaw,
     projectPose, projectPoint, drawList, boneLengthErrors, kneeBends, jointClearances,
     PROP_DEFAULTS, propSpec, isStaticProp, parseContact, buildWorld, supportHeight, gripPoint, clearanceOf,
-    placePose, mirrorProps, propScene, rotateWorld,
+    placePose, mirrorProps, propScene, rotateWorld, propShapes,
     // The bike rider of the ride generator (player/ride.js), or null.
     RIDER, Ride,
   };

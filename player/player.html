@@ -4,8 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5f4ef">
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#121211">
+<!-- The browser bar: the page background where the split layout (player.css)
+     puts the progress line at the top; elsewhere the stage gradient reaches
+     the top edge, so its colour there (--stage-top a sixth of the way to
+     --stage-bottom). The first tag that matches wins. -->
+<meta name="theme-color" media="(prefers-color-scheme: light) and (min-width: 900px), (prefers-color-scheme: light) and (orientation: landscape) and (min-width: 560px)" content="#f5f4ef">
+<meta name="theme-color" media="(prefers-color-scheme: dark) and (min-width: 900px), (prefers-color-scheme: dark) and (orientation: landscape) and (min-width: 560px)" content="#121211">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ebeef2">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#2f4155">
 <title>{{TITLE}}</title>
 <style>
 {{STYLE}}

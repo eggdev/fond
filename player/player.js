@@ -211,6 +211,7 @@
   const figure = Figure.create($("figure"), session, timeline, {
     viewWidthM: DESIGN.figureWorldWidthM,
     catchUpMs: DESIGN.catchUpMs,
+    orbit: true,
     onMode: (mode, index) => {
       const view = views[index];
       const text = mode === "none" || (mode === "motion" && view.neutral);
@@ -506,6 +507,7 @@
     nowFigure = Figure.create(nowEl.canvas, session, timeline, {
       viewWidthM: 2.3,
       catchUpMs: DESIGN.catchUpMs,
+      orbit: true,
       region: { top: 0.08, bottom: 0.88, anchor: FIGURE_ANCHOR },
       onMode: (mode, index) => { nowEl.none.hidden = !((mode === "none" || views[index].neutral) && !views[index].rest); },
     });
