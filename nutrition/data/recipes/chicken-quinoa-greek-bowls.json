@@ -1,0 +1,35 @@
+{
+  "id": "chicken-quinoa-greek-bowls",
+  "name": "Greek chicken and quinoa bowls",
+  "servings": 4,
+  "minutes": {"active": 25, "total": 35},
+  "meals": ["lunch", "dinner"],
+  "cuisine": "mediterranean",
+  "protein": "chicken",
+  "keeps_days": 4,
+  "ingredients": [
+    {"item": "chicken-breast", "amount": 680, "unit": "g"},
+    {"item": "quinoa", "amount": 1, "unit": "cup"},
+    {"item": "olive-oil", "amount": 3, "unit": "tbsp"},
+    {"item": "lemon", "amount": 2, "unit": "each"},
+    {"item": "garlic", "amount": 2, "unit": "each"},
+    {"item": "oregano", "amount": 2, "unit": "tsp"},
+    {"item": "salt", "amount": 1.5, "unit": "tsp"},
+    {"item": "black-pepper", "amount": 0.5, "unit": "tsp"},
+    {"item": "cucumber", "amount": 1, "unit": "each"},
+    {"item": "cherry-tomatoes", "amount": 283, "unit": "g"},
+    {"item": "red-onion", "amount": 0.5, "unit": "each"},
+    {"item": "feta", "amount": 85, "unit": "g"},
+    {"item": "mixed-greens", "amount": 142, "unit": "g"}
+  ],
+  "steps": [
+    "Rinse the quinoa, then bring it to a boil with 2 cups (475 ml) water. Cover, simmer on low for 15 minutes, rest for 5 minutes, and fluff it.",
+    "Mix 1 tbsp of the oil, the juice of one lemon, the grated garlic, the oregano, 1 tsp of the salt and the pepper, and coat the chicken in it.",
+    "Cook the chicken in a skillet over medium-high heat for 5 to 6 minutes a side, until 74 °C (165 °F). Rest it for 5 minutes and slice it.",
+    "Whisk the rest of the oil with the juice of the second lemon and the rest of the salt for the dressing.",
+    "Chop the cucumber, halve the tomatoes and slice the onion thinly.",
+    "Pack the bowls with the greens, quinoa, chicken, vegetables and crumbled feta, with the dressing on the side."
+  ],
+  "notes": "Dress the bowls just before eating so the greens stay crisp.",
+  "source": "fond"
+}

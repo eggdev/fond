@@ -1,0 +1,38 @@
+{
+  "id": "mild-chicken-chickpea-curry",
+  "name": "Mild chicken and chickpea curry",
+  "servings": 4,
+  "minutes": {"active": 20, "total": 45},
+  "meals": ["dinner", "lunch"],
+  "cuisine": "indian",
+  "protein": "chicken",
+  "keeps_days": 4,
+  "ingredients": [
+    {"item": "chicken-thigh", "amount": 680, "unit": "g"},
+    {"item": "neutral-oil", "amount": 1, "unit": "tbsp"},
+    {"item": "yellow-onion", "amount": 1, "unit": "each"},
+    {"item": "garlic", "amount": 4, "unit": "each"},
+    {"item": "ginger", "amount": 1, "unit": "tbsp"},
+    {"item": "curry-powder", "amount": 1.5, "unit": "tbsp"},
+    {"item": "garam-masala", "amount": 1, "unit": "tsp"},
+    {"item": "turmeric", "amount": 0.5, "unit": "tsp"},
+    {"item": "canned-tomatoes", "amount": 411, "unit": "g"},
+    {"item": "chickpeas", "amount": 255, "unit": "g"},
+    {"item": "spinach", "amount": 140, "unit": "g"},
+    {"item": "greek-yogurt-2pct", "amount": 200, "unit": "g"},
+    {"item": "white-rice", "amount": 1, "unit": "cup"},
+    {"item": "salt", "amount": 1.5, "unit": "tsp"},
+    {"item": "cilantro", "amount": 0.25, "unit": "cup", "optional": true}
+  ],
+  "steps": [
+    "Rinse the rice, then bring it to a boil with 1½ cups (355 ml) water. Cover, simmer on low for 18 minutes, and rest it off the heat.",
+    "Cut the chicken into bite-size pieces.",
+    "Heat the oil in a large pot over medium heat and cook the chopped onion for 6 to 8 minutes, until soft and golden.",
+    "Add the grated garlic and ginger, the curry powder, garam masala and turmeric, and stir for 1 minute.",
+    "Add the chicken and stir to coat. Add the tomatoes and the salt, cover, and simmer for 15 minutes.",
+    "Stir in the drained chickpeas and the spinach and simmer uncovered for 5 minutes, until the chicken is cooked through and the sauce is thick.",
+    "Take the pot off the heat and stir in the yogurt. Serve over the rice, with cilantro if you like it."
+  ],
+  "notes": "Stir the yogurt in off the heat so it stays smooth. Use a curry powder labelled mild.",
+  "source": "fond"
+}

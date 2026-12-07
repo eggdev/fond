@@ -1,0 +1,34 @@
+{
+  "fresh": [
+    {"item": "eggs", "or": [], "optional": false, "note": "Two dozen for two people: breakfasts, frittata and hard-boiled snacks."},
+    {"item": "chicken-thigh", "or": ["chicken-breast"], "optional": false, "note": "About 1.5 lb. Freeze what you will not cook in 2 days."},
+    {"item": "salmon", "or": ["cod", "tofu"], "optional": true, "note": "One second protein for the week; tofu keeps longest."},
+    {"item": "greek-yogurt", "or": ["sour-cream"], "optional": false, "note": "Plain nonfat Greek yogurt does the work of sour cream and adds protein."},
+    {"item": "parmesan", "or": ["feta", "cheddar"], "optional": false, "note": "One hard or salty cheese for pasta, eggs and salads."},
+    {"item": "butter", "or": [], "optional": false, "note": "Keeps two months in the fridge."},
+    {"item": "broccoli", "or": ["green-beans"], "optional": false, "note": "The cooked green vegetable for the first dinners."},
+    {"item": "mixed-greens", "or": ["spinach"], "optional": false, "note": "Use within 5 days; spinach also cooks into eggs and pasta."},
+    {"item": "carrot", "or": [], "optional": false, "note": "Keeps 3 weeks in the fridge."},
+    {"item": "yellow-onion", "or": [], "optional": false, "note": "Buy 3. Keeps a month in a cool pantry."},
+    {"item": "lemon", "or": [], "optional": false, "note": "Buy 3. Juice and zest lift most of the first recipes."},
+    {"item": "scallions", "or": ["parsley"], "optional": true, "note": "A fresh topping; skip it if the week is tight."},
+    {"item": "frozen-peas", "or": ["frozen-mixed-vegetables"], "optional": true, "note": "A freezer backup vegetable that never goes to waste."}
+  ],
+  "staples": [
+    "olive-oil",
+    "neutral-oil",
+    "salt",
+    "black-pepper",
+    "garlic-powder",
+    "paprika",
+    "oregano",
+    "dijon",
+    "honey",
+    "soy-sauce",
+    "red-wine-vinegar",
+    "white-rice",
+    "pasta",
+    "black-beans",
+    "canned-tomatoes"
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "id": "miso-glazed-cod-bok-choy",
+  "name": "Miso-glazed cod with bok choy and edamame",
+  "servings": 4,
+  "minutes": {"active": 15, "total": 30},
+  "meals": ["dinner", "lunch"],
+  "cuisine": "japanese",
+  "protein": "fish",
+  "keeps_days": 3,
+  "ingredients": [
+    {"item": "cod", "amount": 800, "unit": "g"},
+    {"item": "miso", "amount": 3, "unit": "tbsp"},
+    {"item": "honey", "amount": 1, "unit": "tbsp"},
+    {"item": "soy-sauce", "amount": 1, "unit": "tbsp"},
+    {"item": "rice-vinegar", "amount": 1, "unit": "tbsp"},
+    {"item": "sesame-oil", "amount": 2, "unit": "tsp"},
+    {"item": "bok-choy", "amount": 450, "unit": "g"},
+    {"item": "edamame", "amount": 200, "unit": "g"},
+    {"item": "white-rice", "amount": 1.25, "unit": "cup"},
+    {"item": "scallions", "amount": 2, "unit": "each"}
+  ],
+  "steps": [
+    "Rinse the rice, then bring it to a boil with 2 cups (475 ml) water. Cover, simmer on low for 18 minutes, and rest it off the heat.",
+    "Heat the broiler with a rack 15 cm (6 in) below it, and line a sheet pan with foil.",
+    "Whisk the miso, honey, soy sauce and rice vinegar into a smooth glaze.",
+    "Pat the cod dry, lay it on the pan and spread the glaze over the top. Broil for 8 to 10 minutes, until browned in spots and the fish flakes at 63 °C (145 °F).",
+    "Meanwhile halve the bok choy lengthwise. Heat the sesame oil in a skillet over medium-high heat and cook the bok choy cut side down for 2 minutes. Add the edamame and 3 tbsp water, cover, and steam for 3 minutes.",
+    "Serve the cod over the rice with the bok choy and edamame, topped with the sliced scallions."
+  ],
+  "notes": "Salmon works the same way. Watch the glaze: it burns quickly under the broiler.",
+  "source": "fond"
+}

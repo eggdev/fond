@@ -1,0 +1,24 @@
+{
+  "id": "turkey-hummus-roll-ups",
+  "name": "Turkey and hummus roll-ups",
+  "servings": 2,
+  "minutes": {"active": 5, "total": 5},
+  "meals": ["snack", "lunch"],
+  "cuisine": "american",
+  "protein": "turkey",
+  "keeps_days": 1,
+  "ingredients": [
+    {"item": "flour-tortilla", "amount": 2, "unit": "each"},
+    {"item": "hummus", "amount": 60, "unit": "g"},
+    {"item": "deli-turkey", "amount": 170, "unit": "g"},
+    {"item": "spinach", "amount": 30, "unit": "g"},
+    {"item": "cucumber", "amount": 0.5, "unit": "each"}
+  ],
+  "steps": [
+    "Spread the hummus over the tortillas.",
+    "Layer the spinach and the turkey on top, and lay the cucumber, cut in thin strips, along one edge.",
+    "Roll each tortilla up tightly from the cucumber edge and cut it in half."
+  ],
+  "notes": "",
+  "source": "fond"
+}

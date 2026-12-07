@@ -1,0 +1,38 @@
+{
+ "id": "cilantro-chicken",
+ "name": "Cilantro lime chicken",
+ "servings": 2,
+ "minutes": {
+  "active": 15,
+  "total": 25
+ },
+ "meals": [
+  "dinner"
+ ],
+ "cuisine": "mexican",
+ "protein": "chicken",
+ "keeps_days": 3,
+ "ingredients": [
+  {
+   "item": "chicken-thigh",
+   "amount": 450,
+   "unit": "g"
+  },
+  {
+   "item": "cilantro",
+   "amount": 30,
+   "unit": "g"
+  },
+  {
+   "item": "lemon",
+   "amount": 1,
+   "unit": "each"
+  }
+ ],
+ "steps": [
+  "Step one of cilantro lime chicken.",
+  "Serve."
+ ],
+ "notes": "",
+ "source": "fond"
+}

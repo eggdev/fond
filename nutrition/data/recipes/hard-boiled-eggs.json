@@ -1,0 +1,22 @@
+{
+  "id": "hard-boiled-eggs",
+  "name": "Hard-boiled eggs",
+  "servings": 6,
+  "minutes": {"active": 5, "total": 25, "ahead": true},
+  "meals": ["snack", "breakfast"],
+  "cuisine": "american",
+  "protein": "eggs",
+  "keeps_days": 7,
+  "ingredients": [
+    {"item": "eggs", "amount": 12, "unit": "each"},
+    {"item": "salt", "amount": 0.5, "unit": "tsp", "optional": true}
+  ],
+  "steps": [
+    "Put the eggs in a pot in one layer and cover them with cold water by 2.5 cm (1 in).",
+    "Bring to a boil over high heat, then turn off the heat, cover, and leave for 11 minutes.",
+    "Move the eggs to a bowl of ice water for 5 minutes.",
+    "Refrigerate them unpeeled and peel each one when you eat it, with a pinch of salt."
+  ],
+  "notes": "One serving is two eggs. Hard-cooked eggs keep a week in the fridge.",
+  "source": "fond"
+}

@@ -1,0 +1,31 @@
+{
+  "id": "sirloin-potatoes-asparagus",
+  "name": "Seared sirloin with garlic potatoes and asparagus",
+  "servings": 4,
+  "minutes": {"active": 25, "total": 45},
+  "meals": ["dinner"],
+  "cuisine": "american",
+  "protein": "beef",
+  "keeps_days": 3,
+  "ingredients": [
+    {"item": "sirloin-steak", "amount": 680, "unit": "g"},
+    {"item": "baby-potatoes", "amount": 680, "unit": "g"},
+    {"item": "asparagus", "amount": 454, "unit": "g"},
+    {"item": "olive-oil", "amount": 2, "unit": "tbsp"},
+    {"item": "butter", "amount": 1, "unit": "tbsp"},
+    {"item": "garlic", "amount": 3, "unit": "each"},
+    {"item": "thyme", "amount": 0.5, "unit": "tsp"},
+    {"item": "salt", "amount": 1.5, "unit": "tsp"},
+    {"item": "black-pepper", "amount": 1, "unit": "tsp"}
+  ],
+  "steps": [
+    "Heat the oven to 220 °C (425 °F). Halve the potatoes, toss them with 1 tbsp of the oil, ½ tsp of the salt and the thyme, and roast for 30 minutes.",
+    "Season the steak all over with the rest of the salt and the pepper and leave it at room temperature while the potatoes roast.",
+    "Snap the woody ends off the asparagus, toss it with 1 tsp of the oil, and add it to the potato pan for the last 10 minutes.",
+    "Heat the rest of the oil in a heavy skillet over high heat until it shimmers. Sear the steak for 4 to 5 minutes a side, until 63 °C (145 °F) in the centre.",
+    "Turn the heat to low, add the butter and the smashed garlic, and spoon the butter over the steak for 1 minute. Rest the steak for 5 minutes, then slice it across the grain.",
+    "Serve with the potatoes and asparagus, with the garlic butter spooned over."
+  ],
+  "notes": "Take the steak off at 57 °C (135 °F) if you like it medium.",
+  "source": "fond"
+}

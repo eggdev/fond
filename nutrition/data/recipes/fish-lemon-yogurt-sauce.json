@@ -1,0 +1,34 @@
+{
+  "id": "fish-lemon-yogurt-sauce",
+  "name": "Fish with lemon-yogurt sauce",
+  "servings": 4,
+  "minutes": {"active": 20, "total": 35},
+  "meals": ["dinner", "lunch"],
+  "cuisine": "mediterranean",
+  "protein": "fish",
+  "keeps_days": 3,
+  "ingredients": [
+    {"item": "salmon", "amount": 680, "unit": "g"},
+    {"item": "baby-potatoes", "amount": 680, "unit": "g"},
+    {"item": "green-beans", "amount": 340, "unit": "g"},
+    {"item": "greek-yogurt", "amount": 200, "unit": "g"},
+    {"item": "lemon", "amount": 1, "unit": "each"},
+    {"item": "garlic", "amount": 1, "unit": "each"},
+    {"item": "parsley", "amount": 0.25, "unit": "cup"},
+    {"item": "olive-oil", "amount": 2, "unit": "tbsp"},
+    {"item": "paprika", "amount": 1, "unit": "tsp"},
+    {"item": "salt", "amount": 1.5, "unit": "tsp"},
+    {"item": "black-pepper", "amount": 0.5, "unit": "tsp"}
+  ],
+  "steps": [
+    "Heat the oven to 220 °C (425 °F).",
+    "Halve the potatoes, toss them with 1 tbsp of the oil and ½ tsp of the salt on a sheet pan, and roast for 15 minutes.",
+    "Pat the fish dry and season it with the paprika, ½ tsp of the salt and the pepper.",
+    "Push the potatoes to one side. Add the green beans tossed with the rest of the oil and a pinch of salt, and lay the fish on the pan skin side down.",
+    "Roast for 10 to 12 minutes, until the fish flakes easily and reaches 63 °C (145 °F).",
+    "Meanwhile stir the yogurt with the zest and juice of the lemon, the grated garlic, most of the chopped parsley and the rest of the salt.",
+    "Serve the fish and vegetables with the sauce spooned over and the rest of the parsley on top."
+  ],
+  "notes": "Cod works the same way and is leaner; it needs 8 to 10 minutes. Keep the sauce separate for leftovers.",
+  "source": "fond"
+}

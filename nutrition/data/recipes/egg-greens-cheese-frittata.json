@@ -1,0 +1,34 @@
+{
+  "id": "egg-greens-cheese-frittata",
+  "name": "Egg, greens and cheese frittata",
+  "servings": 4,
+  "minutes": {"active": 15, "total": 40},
+  "meals": ["breakfast", "lunch", "dinner"],
+  "cuisine": "italian",
+  "protein": "eggs",
+  "keeps_days": 4,
+  "ingredients": [
+    {"item": "eggs", "amount": 12, "unit": "each"},
+    {"item": "egg-whites", "amount": 1, "unit": "cup"},
+    {"item": "baby-potatoes", "amount": 450, "unit": "g"},
+    {"item": "spinach", "amount": 140, "unit": "g"},
+    {"item": "yellow-onion", "amount": 1, "unit": "each"},
+    {"item": "feta", "amount": 85, "unit": "g"},
+    {"item": "parmesan", "amount": 30, "unit": "g"},
+    {"item": "milk", "amount": 60, "unit": "ml"},
+    {"item": "olive-oil", "amount": 1, "unit": "tbsp"},
+    {"item": "salt", "amount": 1, "unit": "tsp"},
+    {"item": "black-pepper", "amount": 0.5, "unit": "tsp"}
+  ],
+  "steps": [
+    "Heat the oven to 190 °C (375 °F).",
+    "Slice the potatoes 5 mm (¼ in) thick. Microwave them in a covered bowl with a splash of water for 5 minutes, until just tender.",
+    "Whisk the eggs, egg whites, milk, half the parmesan, the salt and the pepper.",
+    "Heat the oil in a 25 cm (10 in) oven-safe nonstick skillet over medium heat. Cook the sliced onion for 5 minutes, add the potatoes and cook 3 minutes more.",
+    "Add the spinach a handful at a time and stir until it wilts.",
+    "Pour in the eggs, scatter the crumbled feta and the rest of the parmesan on top, and cook without stirring for 3 minutes, until the edges set.",
+    "Bake for 15 to 18 minutes, until the centre no longer jiggles. Rest 5 minutes and cut into 4 wedges."
+  ],
+  "notes": "Any greens work in place of the spinach (kale, chard, frozen spinach squeezed dry), and cheddar works in place of the feta. Good cold.",
+  "source": "fond"
+}

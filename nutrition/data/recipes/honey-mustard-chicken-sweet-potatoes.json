@@ -1,0 +1,32 @@
+{
+  "id": "honey-mustard-chicken-sweet-potatoes",
+  "name": "Honey-mustard chicken with sweet potatoes and green beans",
+  "servings": 4,
+  "minutes": {"active": 15, "total": 40},
+  "meals": ["dinner", "lunch"],
+  "cuisine": "american",
+  "protein": "chicken",
+  "keeps_days": 4,
+  "ingredients": [
+    {"item": "chicken-breast", "amount": 680, "unit": "g"},
+    {"item": "dijon", "amount": 3, "unit": "tbsp"},
+    {"item": "honey", "amount": 2, "unit": "tbsp"},
+    {"item": "olive-oil", "amount": 2, "unit": "tbsp"},
+    {"item": "garlic-powder", "amount": 1, "unit": "tsp"},
+    {"item": "paprika", "amount": 1, "unit": "tsp"},
+    {"item": "salt", "amount": 1, "unit": "tsp"},
+    {"item": "black-pepper", "amount": 0.5, "unit": "tsp"},
+    {"item": "sweet-potato", "amount": 680, "unit": "g"},
+    {"item": "green-beans", "amount": 340, "unit": "g"}
+  ],
+  "steps": [
+    "Heat the oven to 220 °C (425 °F).",
+    "Cut the sweet potatoes into 2 cm (¾ in) cubes, toss them with 1 tbsp of the oil and half the salt on a sheet pan, and roast for 15 minutes.",
+    "Whisk the Dijon, honey, the rest of the oil, the garlic powder, paprika, the rest of the salt and the pepper.",
+    "Pound the chicken to an even 2 cm (¾ in) thickness, or halve thick breasts. Coat it with two thirds of the sauce.",
+    "Push the sweet potatoes to one side, toss the green beans in the oil left on the pan, and add the chicken. Roast for 18 to 20 minutes, until the chicken reaches 74 °C (165 °F).",
+    "Brush the chicken with the rest of the sauce and rest it for 5 minutes before slicing."
+  ],
+  "notes": "",
+  "source": "fond"
+}

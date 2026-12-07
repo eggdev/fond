@@ -1,0 +1,49 @@
+{
+ "id": "beef-tacos",
+ "name": "Beef tacos with avocado",
+ "servings": 4,
+ "minutes": {
+  "active": 20,
+  "total": 30
+ },
+ "meals": [
+  "dinner"
+ ],
+ "cuisine": "mexican",
+ "protein": "beef",
+ "keeps_days": 3,
+ "ingredients": [
+  {
+   "item": "ground-beef",
+   "amount": 454,
+   "unit": "g"
+  },
+  {
+   "item": "tortillas",
+   "amount": 8,
+   "unit": "each"
+  },
+  {
+   "item": "avocado",
+   "amount": 2,
+   "unit": "each"
+  },
+  {
+   "item": "lemon",
+   "amount": 1,
+   "unit": "each"
+  },
+  {
+   "item": "cilantro",
+   "amount": 15,
+   "unit": "g",
+   "optional": true
+  }
+ ],
+ "steps": [
+  "Step one of beef tacos with avocado.",
+  "Serve."
+ ],
+ "notes": "",
+ "source": "fond"
+}

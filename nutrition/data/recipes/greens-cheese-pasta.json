@@ -1,0 +1,31 @@
+{
+  "id": "greens-cheese-pasta",
+  "name": "Greens and cheese pasta",
+  "servings": 4,
+  "minutes": {"active": 20, "total": 25},
+  "meals": ["dinner", "lunch"],
+  "cuisine": "italian",
+  "protein": "dairy",
+  "keeps_days": 3,
+  "ingredients": [
+    {"item": "pasta", "amount": 340, "unit": "g"},
+    {"item": "cottage-cheese", "amount": 450, "unit": "g"},
+    {"item": "mozzarella", "amount": 113, "unit": "g"},
+    {"item": "parmesan", "amount": 50, "unit": "g"},
+    {"item": "spinach", "amount": 280, "unit": "g"},
+    {"item": "garlic", "amount": 3, "unit": "each"},
+    {"item": "lemon", "amount": 1, "unit": "each"},
+    {"item": "olive-oil", "amount": 1, "unit": "tbsp"},
+    {"item": "salt", "amount": 1, "unit": "tsp"},
+    {"item": "black-pepper", "amount": 1, "unit": "tsp"}
+  ],
+  "steps": [
+    "Bring a large pot of well-salted water to a boil and cook the pasta until al dente. Save 1 cup (240 ml) of the cooking water before draining.",
+    "Meanwhile blend the cottage cheese, half the parmesan, the lemon zest and the pepper until smooth.",
+    "Warm the oil in a large skillet over medium-low heat. Cook the sliced garlic for 1 minute, until fragrant, then add the spinach and toss until it wilts.",
+    "Take the skillet off the heat. Add the drained pasta, the cottage cheese sauce, the shredded mozzarella and a splash of the cooking water, and toss until creamy, adding more water as needed.",
+    "Season with the lemon juice and the salt, and top with the rest of the parmesan."
+  ],
+  "notes": "Mixing off the heat keeps the cottage cheese sauce smooth. Kale with the ribs removed works in place of the spinach.",
+  "source": "fond"
+}

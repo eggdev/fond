@@ -1,0 +1,49 @@
+{
+  "people": 2,
+  "targets": {
+    "kcal": 2300,
+    "protein": 170
+  },
+  "meals": {
+    "breakfast": {
+      "time": "07:30",
+      "minutes": 10
+    },
+    "lunch": {
+      "time": "12:30",
+      "minutes": 15
+    },
+    "dinner": {
+      "time": "19:00",
+      "minutes": 45,
+      "weekend_minutes": 90
+    }
+  },
+  "plan_meals": [
+    "breakfast",
+    "lunch",
+    "dinner"
+  ],
+  "avoid": [
+    "pork"
+  ],
+  "allergies": [],
+  "heat": "mild",
+  "cuisines": [
+    "mediterranean",
+    "italian",
+    "mexican",
+    "american",
+    "japanese",
+    "korean",
+    "chinese",
+    "thai"
+  ],
+  "keep": {
+    "eggs": 12
+  },
+  "shop": {
+    "day": "sunday",
+    "time": "10:00"
+  }
+}

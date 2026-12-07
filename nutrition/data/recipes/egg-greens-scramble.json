@@ -1,0 +1,29 @@
+{
+  "id": "egg-greens-scramble",
+  "name": "Egg and greens scramble on toast",
+  "servings": 2,
+  "minutes": {"active": 10, "total": 10},
+  "meals": ["breakfast"],
+  "cuisine": "american",
+  "protein": "eggs",
+  "keeps_days": 1,
+  "ingredients": [
+    {"item": "eggs", "amount": 4, "unit": "each"},
+    {"item": "egg-whites", "amount": 0.5, "unit": "cup"},
+    {"item": "spinach", "amount": 60, "unit": "g"},
+    {"item": "feta", "amount": 30, "unit": "g"},
+    {"item": "butter", "amount": 1, "unit": "tsp"},
+    {"item": "whole-wheat-bread", "amount": 2, "unit": "each"},
+    {"item": "salt", "amount": 0.25, "unit": "tsp"},
+    {"item": "black-pepper", "amount": 0.25, "unit": "tsp"}
+  ],
+  "steps": [
+    "Whisk the eggs, egg whites, salt and pepper.",
+    "Put the bread in the toaster.",
+    "Melt the butter in a nonstick skillet over medium-low heat and wilt the spinach for 1 minute.",
+    "Pour in the eggs and stir slowly with a spatula for 2 to 3 minutes, until just set and still soft.",
+    "Fold in the crumbled feta off the heat and serve on the toast."
+  ],
+  "notes": "",
+  "source": "fond"
+}

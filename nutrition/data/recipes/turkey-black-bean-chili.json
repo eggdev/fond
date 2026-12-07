@@ -1,0 +1,37 @@
+{
+  "id": "turkey-black-bean-chili",
+  "name": "Turkey and black bean chili",
+  "servings": 4,
+  "minutes": {"active": 20, "total": 50},
+  "meals": ["dinner", "lunch"],
+  "cuisine": "american",
+  "protein": "turkey",
+  "keeps_days": 4,
+  "ingredients": [
+    {"item": "ground-turkey", "amount": 680, "unit": "g"},
+    {"item": "neutral-oil", "amount": 1, "unit": "tbsp"},
+    {"item": "yellow-onion", "amount": 1, "unit": "each"},
+    {"item": "bell-pepper", "amount": 1, "unit": "each"},
+    {"item": "garlic", "amount": 3, "unit": "each"},
+    {"item": "chili-powder", "amount": 2, "unit": "tbsp"},
+    {"item": "cumin", "amount": 2, "unit": "tsp"},
+    {"item": "oregano", "amount": 1, "unit": "tsp"},
+    {"item": "tomato-paste", "amount": 2, "unit": "tbsp"},
+    {"item": "canned-tomatoes", "amount": 822, "unit": "g"},
+    {"item": "black-beans", "amount": 255, "unit": "g"},
+    {"item": "kidney-beans", "amount": 255, "unit": "g"},
+    {"item": "chicken-broth", "amount": 1, "unit": "cup"},
+    {"item": "salt", "amount": 1, "unit": "tsp"},
+    {"item": "cheddar", "amount": 60, "unit": "g"},
+    {"item": "greek-yogurt", "amount": 120, "unit": "g"},
+    {"item": "scallions", "amount": 2, "unit": "each"}
+  ],
+  "steps": [
+    "Heat the oil in a large pot over medium-high heat and brown the turkey for 6 minutes, breaking it up.",
+    "Add the chopped onion and pepper and cook for 5 minutes, until soft. Add the minced garlic, chili powder, cumin, oregano and tomato paste and stir for 1 minute.",
+    "Add the tomatoes, the drained beans, the broth and the salt. Bring to a simmer, partly cover, and cook for 25 minutes, stirring now and then, until thick.",
+    "Taste and add salt if it needs it. Serve topped with the shredded cheddar, the yogurt and the sliced scallions."
+  ],
+  "notes": "Freezes well for 2 months without the toppings. Mild chili powder keeps the heat low.",
+  "source": "fond"
+}

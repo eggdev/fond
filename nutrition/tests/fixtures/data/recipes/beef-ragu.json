@@ -1,0 +1,43 @@
+{
+ "id": "beef-ragu",
+ "name": "Slow beef ragu over rice",
+ "servings": 6,
+ "minutes": {
+  "active": 30,
+  "total": 120
+ },
+ "meals": [
+  "dinner"
+ ],
+ "cuisine": "italian",
+ "protein": "beef",
+ "keeps_days": 5,
+ "ingredients": [
+  {
+   "item": "ground-beef",
+   "amount": 908,
+   "unit": "g"
+  },
+  {
+   "item": "milk",
+   "amount": 120,
+   "unit": "ml"
+  },
+  {
+   "item": "olive-oil",
+   "amount": 2,
+   "unit": "tbsp"
+  },
+  {
+   "item": "white-rice",
+   "amount": 2,
+   "unit": "cup"
+  }
+ ],
+ "steps": [
+  "Step one of slow beef ragu over rice.",
+  "Serve."
+ ],
+ "notes": "",
+ "source": "fond"
+}

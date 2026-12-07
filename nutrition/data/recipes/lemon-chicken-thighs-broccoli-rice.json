@@ -1,0 +1,31 @@
+{
+  "id": "lemon-chicken-thighs-broccoli-rice",
+  "name": "Lemon chicken thighs with broccoli and rice",
+  "servings": 4,
+  "minutes": {"active": 20, "total": 45},
+  "meals": ["dinner", "lunch"],
+  "cuisine": "mediterranean",
+  "protein": "chicken",
+  "keeps_days": 4,
+  "ingredients": [
+    {"item": "chicken-thigh", "amount": 680, "unit": "g"},
+    {"item": "broccoli", "amount": 450, "unit": "g"},
+    {"item": "white-rice", "amount": 1.5, "unit": "cup"},
+    {"item": "lemon", "amount": 2, "unit": "each"},
+    {"item": "olive-oil", "amount": 2, "unit": "tbsp"},
+    {"item": "garlic", "amount": 4, "unit": "each"},
+    {"item": "oregano", "amount": 1, "unit": "tsp"},
+    {"item": "salt", "amount": 1.5, "unit": "tsp"},
+    {"item": "black-pepper", "amount": 0.5, "unit": "tsp"}
+  ],
+  "steps": [
+    "Heat the oven to 220 °C (425 °F).",
+    "Rinse the rice, then bring it to a boil with 2¼ cups (530 ml) water and ½ tsp of the salt. Cover, simmer on low for 18 minutes, and rest it off the heat for 5 minutes.",
+    "Zest one lemon and juice both. Mix the zest, half the juice, 1 tbsp of the oil, the minced garlic, the oregano, 1 tsp of the salt and the pepper in a bowl, and toss the chicken in it.",
+    "Lay the chicken on one side of a sheet pan. Cut the broccoli into florets, toss them with the rest of the oil and a pinch of salt, and spread them on the other side.",
+    "Roast for 20 to 25 minutes, until the chicken reaches 74 °C (165 °F) and the broccoli is browned at the edges.",
+    "Pour the rest of the lemon juice over the pan and serve with the rice."
+  ],
+  "notes": "Reheat leftovers covered, with a splash of water over the rice.",
+  "source": "fond"
+}

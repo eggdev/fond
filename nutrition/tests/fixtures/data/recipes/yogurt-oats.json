@@ -1,0 +1,39 @@
+{
+ "id": "yogurt-oats",
+ "name": "Overnight yogurt oats",
+ "servings": 1,
+ "minutes": {
+  "active": 5,
+  "total": 480,
+  "ahead": true
+ },
+ "meals": [
+  "breakfast"
+ ],
+ "cuisine": "american",
+ "protein": "dairy",
+ "keeps_days": 3,
+ "ingredients": [
+  {
+   "item": "greek-yogurt",
+   "amount": 250,
+   "unit": "g"
+  },
+  {
+   "item": "blueberries",
+   "amount": 75,
+   "unit": "g"
+  },
+  {
+   "item": "milk",
+   "amount": 0.5,
+   "unit": "cup"
+  }
+ ],
+ "steps": [
+  "Stir the yogurt and milk in a jar.",
+  "Top with the berries and chill overnight."
+ ],
+ "notes": "",
+ "source": "fond"
+}

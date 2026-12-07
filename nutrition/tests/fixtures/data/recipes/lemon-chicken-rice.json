@@ -1,0 +1,49 @@
+{
+ "id": "lemon-chicken-rice",
+ "name": "Lemon chicken thighs with broccoli and rice",
+ "servings": 4,
+ "minutes": {
+  "active": 20,
+  "total": 45
+ },
+ "meals": [
+  "dinner",
+  "lunch"
+ ],
+ "cuisine": "mediterranean",
+ "protein": "chicken",
+ "keeps_days": 4,
+ "ingredients": [
+  {
+   "item": "chicken-thigh",
+   "amount": 680,
+   "unit": "g"
+  },
+  {
+   "item": "broccoli",
+   "amount": 450,
+   "unit": "g"
+  },
+  {
+   "item": "white-rice",
+   "amount": 1.5,
+   "unit": "cup"
+  },
+  {
+   "item": "lemon",
+   "amount": 2,
+   "unit": "each"
+  },
+  {
+   "item": "olive-oil",
+   "amount": 2,
+   "unit": "tbsp"
+  }
+ ],
+ "steps": [
+  "Step one of lemon chicken thighs with broccoli and rice.",
+  "Serve."
+ ],
+ "notes": "",
+ "source": "fond"
+}

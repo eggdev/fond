@@ -1,0 +1,37 @@
+{
+  "id": "sesame-ginger-tofu-stir-fry",
+  "name": "Sesame-ginger tofu stir-fry with brown rice",
+  "servings": 4,
+  "minutes": {"active": 25, "total": 50},
+  "meals": ["dinner", "lunch"],
+  "cuisine": "chinese",
+  "protein": "tofu",
+  "keeps_days": 4,
+  "ingredients": [
+    {"item": "tofu", "amount": 794, "unit": "g"},
+    {"item": "cornstarch", "amount": 2, "unit": "tbsp"},
+    {"item": "neutral-oil", "amount": 2, "unit": "tbsp"},
+    {"item": "broccoli", "amount": 454, "unit": "g"},
+    {"item": "bell-pepper", "amount": 1, "unit": "each"},
+    {"item": "edamame", "amount": 250, "unit": "g"},
+    {"item": "garlic", "amount": 3, "unit": "each"},
+    {"item": "ginger", "amount": 1, "unit": "tbsp"},
+    {"item": "soy-sauce", "amount": 3, "unit": "tbsp"},
+    {"item": "honey", "amount": 1, "unit": "tbsp"},
+    {"item": "rice-vinegar", "amount": 1, "unit": "tbsp"},
+    {"item": "sesame-oil", "amount": 1, "unit": "tsp"},
+    {"item": "brown-rice", "amount": 1, "unit": "cup"},
+    {"item": "scallions", "amount": 2, "unit": "each"},
+    {"item": "sesame-seeds", "amount": 1, "unit": "tsp"}
+  ],
+  "steps": [
+    "Rinse the rice, then bring it to a boil with 2 cups (475 ml) water. Cover, simmer on low for 40 minutes, and rest it off the heat for 10 minutes.",
+    "Press the tofu between towels under a heavy pan for 10 minutes, cut it into 2 cm (¾ in) cubes, and toss it with the cornstarch.",
+    "Whisk the soy sauce, honey, rice vinegar, sesame oil, grated garlic, grated ginger and 2 tbsp water.",
+    "Heat 1½ tbsp of the neutral oil in a large nonstick skillet over medium-high heat. Fry the tofu for 8 to 10 minutes, turning, until crisp on most sides, then lift it out.",
+    "Add the rest of the oil, the broccoli florets, the sliced pepper and 2 tbsp water, and cook for 4 minutes, until crisp-tender. Add the edamame for the last 2 minutes.",
+    "Return the tofu, pour in the sauce, and toss for 1 minute until glossy. Serve over the rice with the sliced scallions and sesame seeds."
+  ],
+  "notes": "",
+  "source": "fond"
+}

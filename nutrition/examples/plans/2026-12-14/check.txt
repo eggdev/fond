@@ -1,0 +1,146 @@
+plans/2026-12-14/plan.json: 2026-12-14 to 2026-12-20, shop on 2026-12-13
+ERRORS (0)
+WARNINGS (18)
+  [spoils before use] 2026-12-16 dinner: ground beef, 93% lean, raw bought on 2026-12-13 is good until 2026-12-15, but this meal needs it on 2026-12-16. Freeze it on the shop day (the grocery list says so), or buy it closer to the day.
+  [spoils before use] 2026-12-17 dinner: chicken thighs, boneless skinless, raw bought on 2026-12-13 is good until 2026-12-15, but this meal needs it on 2026-12-17. Freeze it on the shop day (the grocery list says so), or buy it closer to the day.
+  [spoils before use] 2026-12-19 dinner: shrimp, peeled and deveined, raw bought on 2026-12-13 is good until 2026-12-15, but this meal needs it on 2026-12-19. Freeze it on the shop day (the grocery list says so), or buy it closer to the day.
+  [spoils before use] 2026-12-19 dinner: sugar snap peas bought on 2026-12-13 is good until 2026-12-18, but this meal needs it on 2026-12-19. Freeze it on the shop day (the grocery list says so), or buy it closer to the day.
+  [spoils before use] 2026-12-20 breakfast: blueberries bought on 2026-12-13 is good until 2026-12-18, but this meal needs it on 2026-12-20. Freeze it on the shop day (the grocery list says so), or buy it closer to the day.
+  [spoils before use] 2026-12-20 breakfast: strawberries bought on 2026-12-13 is good until 2026-12-18, but this meal needs it on 2026-12-20. Freeze it on the shop day (the grocery list says so), or buy it closer to the day.
+  [spoils before use] 2026-12-20 dinner: ground turkey, 93% lean, raw bought on 2026-12-13 is good until 2026-12-15, but this meal needs it on 2026-12-20. Freeze it on the shop day (the grocery list says so), or buy it closer to the day.
+  [waste] bought on 2026-12-13: 12.5 of whole wheat bread spoils after 2026-12-18 and the plan does not use it
+  [waste] bought on 2026-12-13: 394 g of celery spoils after 2026-12-18 and the plan does not use it
+  [waste] bought on 2026-12-13: 36 g of mixed salad greens spoils after 2026-12-17 and the plan does not use it
+  [waste] bought on 2026-12-13: 3 of whole wheat pita, 6.5 inch spoils after 2026-12-18 and the plan does not use it
+  [waste] bought on 2026-12-13: 510 g of chicken thighs, boneless skinless, raw spoils after 2026-12-15 and the plan does not use it
+  [waste] bought on 2026-12-13: 346 g of broccoli spoils after 2026-12-18 and the plan does not use it
+  [waste] bought on 2026-12-13: 137 g of blueberries spoils after 2026-12-18 and the plan does not use it
+  [waste] bought on 2026-12-13: 362 g of cod fillets, raw spoils after 2026-12-15 and the plan does not use it
+  [waste] bought on 2026-12-13: 346 g of baby bok choy spoils after 2026-12-18 and the plan does not use it
+  [waste] bought on 2026-12-13: 166 g of cherry tomatoes spoils after 2026-12-18 and the plan does not use it
+  [waste] bought on 2026-12-13: 77 g of baby spinach spoils after 2026-12-18 and the plan does not use it
+SUMMARY
+Targets per day: 2300 kcal, 170 g protein (set in profile.json)
+  day                kcal      protein  carbs   fat  fiber
+  Mon 12-14    2259 (98%)   181 (107%)    255    62     35
+  Tue 12-15    2247 (98%)   184 (108%)    280    44     28
+  Wed 12-16   2336 (102%)   188 (110%)    287    48     26
+  Thu 12-17   2516 (109%)   204 (120%)    288    63     28
+  Fri 12-18    2236 (97%)    165 (97%)    269    56     29
+  Sat 12-19    2233 (97%)   181 (106%)    209    75     15
+  Sun 12-20    2288 (99%)   205 (121%)    215    75     40
+Pantry lots the plan uses:
+  lot 1 eggs, large (12): 5 on Mon 12-14 breakfast; 7 on Sat 12-19 breakfast
+  lot 2 feta cheese, crumbled (170 g): 38 g on Mon 12-14 breakfast
+  lot 3 Greek yogurt, plain, nonfat (500 g): 112 g on Mon 12-14 lunch; 388 g on Tue 12-15 breakfast
+  lot 4 baby spinach (142 g): 75 g on Mon 12-14 breakfast; 67 g on Wed 12-16 dinner
+  lot 5 bananas (3): 2 on Thu 12-17 breakfast; 1 on Thu 12-17 snack
+  lot 6 chicken thighs, boneless skinless, raw (680 g): 680 g on Mon 12-14 dinner
+  lot 7 broccoli (454 g): 454 g on Mon 12-14 dinner
+Grocery list (47 items):
+  Produce
+    baby bok choy: 2 × 1 lb (908 g), first needed Tue 12-15
+    baby spinach: 5 × 5 oz clamshell (710 g), first needed Wed 12-16
+    blueberries: 5 × 6 oz clamshell (850 g), first needed Tue 12-15, freeze 2 on the shop day
+    broccoli: 1 × 1 lb crowns (454 g), first needed Mon 12-14
+    carrots: 1 × 2 lb bag (907 g), first needed Wed 12-16
+    celery: 1 × 1 bunch (about 1 lb) (454 g), first needed Mon 12-14
+    cherry tomatoes: 2 × 10 oz pint (566 g), first needed Mon 12-14
+    cucumber: 2 × 1 cucumber, sold loose, first needed Mon 12-14
+    flat-leaf parsley: 1 × 1 bunch (60 g), first needed Mon 12-14
+    fresh ginger root: 1 × 1 knob (about 2 oz) (50 g), first needed Wed 12-16
+    garlic: 3 × 1 head (about 10 cloves) (150 g), first needed Mon 12-14
+    lemons: 5 × 1 lemon, sold loose, first needed Mon 12-14
+    limes: 2 × 1 lime, sold loose, first needed Sat 12-19
+    mixed salad greens: 1 × 5 oz clamshell (142 g), first needed Mon 12-14
+    red bell pepper: 2 × 1 pepper, sold loose, first needed Sat 12-19
+    red onion: 1 × 1 large onion, sold loose, first needed Mon 12-14
+    scallions: 2 × 1 bunch (about 6) (200 g), first needed Tue 12-15
+    strawberries: 1 × 1 lb clamshell (454 g), first needed Sun 12-20, freeze 1 on the shop day
+    sugar snap peas: 2 × 8 oz bag (454 g), first needed Sat 12-19, freeze 2 on the shop day
+    yellow onion: 4 × 1 large onion, sold loose, first needed Thu 12-17
+  Meat and seafood
+    chicken thighs, boneless skinless, raw: 3 × 1.5 lb pack (2040 g), first needed Mon 12-14, freeze 2 on the shop day
+    cod fillets, raw: 3 × 1 lb (1362 g), first needed Tue 12-15
+    ground beef, 93% lean, raw: 2 × 1 lb pack (908 g), first needed Wed 12-16, freeze 2 on the shop day
+    ground turkey, 93% lean, raw: 1 × 1 lb pack (454 g), first needed Sun 12-20, freeze 1 on the shop day
+    shrimp, peeled and deveined, raw: 2 × 1 lb (908 g), first needed Sat 12-19, freeze 2 on the shop day
+  Dairy and eggs
+    Greek yogurt, plain, 2% (low fat): 1 × 32 oz tub (907 g), first needed Thu 12-17
+    Greek yogurt, plain, nonfat: 2 × 32 oz tub (1814 g), first needed Tue 12-15
+    butter, salted: 1 × 1 lb (4 sticks) (454 g), first needed Mon 12-14
+    cheddar cheese: 1 × 8 oz block or bag (227 g), first needed Sun 12-20
+    cottage cheese, 2% milkfat: 3 × 16 oz tub (1362 g), first needed Fri 12-18
+    eggs, large: 2 × 1 dozen, first needed Sat 12-19, tops up the stock to 12
+    liquid egg whites: 1 × 16 oz carton (454 g), first needed Mon 12-14
+    milk, 2%: 2 × 1 quart (1892 ml), first needed Tue 12-15
+    mozzarella, part skim, low moisture: 1 × 8 oz block or bag (227 g), first needed Fri 12-18
+    parmesan cheese, wedge: 1 × 5 oz wedge (142 g), first needed Fri 12-18
+  Bakery
+    whole wheat bread: 1 × 1 loaf (about 20 slices), first needed Mon 12-14
+    whole wheat pita, 6.5 inch: 1 × 6-count pack, first needed Mon 12-14
+  Pantry
+    almonds, raw: 1 × 8 oz bag (227 g), first needed Sun 12-20
+    chia seeds: 1 × 12 oz bag (340 g), first needed Tue 12-15
+    coconut milk, canned: 1 × 13.5 oz can (400 ml), first needed Sat 12-19
+    light tuna, canned in water, drained: 3 × 5 oz can (about 4 oz drained), first needed Mon 12-14
+    maple syrup, pure: 1 × 12 oz bottle (355 ml), first needed Tue 12-15
+    peanut butter, smooth: 1 × 16 oz jar (454 g), first needed Thu 12-17
+    whey protein powder, unflavored or vanilla: 1 × 2 lb tub (907 g), first needed Tue 12-15
+    white miso paste: 1 × 14 oz tub (397 g), first needed Tue 12-15
+  Spices
+    sesame seeds: 1 × 2.5 oz jar (70 g), first needed Wed 12-16
+  Frozen
+    shelled edamame, frozen: 1 × 12 oz bag (340 g), first needed Tue 12-15
+Staples that are out: none
+Left in the pantry at the end (Sun 12-20):
+  chicken thighs, boneless skinless, raw (bought on 2026-12-13): 510 g, use by 2026-12-15, expired
+  cod fillets, raw (bought on 2026-12-13): 362 g, use by 2026-12-15, expired
+  red onion (bought on 2026-12-13): 0.62, use by 2026-12-15, expired
+  mixed salad greens (bought on 2026-12-13): 36 g, use by 2026-12-17, expired
+  baby bok choy (bought on 2026-12-13): 346 g, use by 2026-12-18, expired
+  baby spinach (bought on 2026-12-13): 77 g, use by 2026-12-18, expired
+  blueberries (bought on 2026-12-13): 137 g, use by 2026-12-18, expired
+  broccoli (bought on 2026-12-13): 346 g, use by 2026-12-18, expired
+  celery (bought on 2026-12-13): 394 g, use by 2026-12-18, expired
+  cherry tomatoes (bought on 2026-12-13): 166 g, use by 2026-12-18, expired
+  whole wheat bread (bought on 2026-12-13): 12.5, use by 2026-12-18, expired
+  whole wheat pita, 6.5 inch (bought on 2026-12-13): 3, use by 2026-12-18, expired
+  yellow onion (bought on 2026-12-13): 0.75, use by 2026-12-18, expired
+  flat-leaf parsley (bought on 2026-12-13): 38 g, use by 2026-12-20, use-soon
+  scallions (bought on 2026-12-13): 69 g, use by 2026-12-20, use-soon
+  coconut milk, canned (bought on 2026-12-13): 150 ml, use by 2026-12-20, use-soon
+  yellow onion (bought on 2026-12-13): 0.12, use by 2026-12-20, use-soon
+  feta cheese, crumbled (lot 2): 132 g, use by 2026-12-21, use-soon
+  liquid egg whites (bought on 2026-12-13): 302 g, use by 2026-12-21, use-soon
+  lemons (bought on 2026-12-13): 0.5, use by 2026-12-22, use-soon
+  milk, 2% (bought on 2026-12-13): 827 ml, use by 2026-12-23, fresh
+  red bell pepper (bought on 2026-12-13): 0.12, use by 2026-12-23, fresh
+  limes (bought on 2026-12-13): 0.75, use by 2026-12-23, fresh
+  Greek yogurt, plain, 2% (low fat) (bought on 2026-12-13): 657 g, use by 2026-12-24, fresh
+  cottage cheese, 2% milkfat (bought on 2026-12-13): 424 g, use by 2026-12-25, fresh
+  Greek yogurt, plain, nonfat (bought on 2026-12-13): 452 g, use by 2026-12-27, fresh
+  mozzarella, part skim, low moisture (bought on 2026-12-13): 86 g, use by 2026-12-28, fresh
+  garlic (bought on 2026-12-13): 28 g, use by 2026-12-29, fresh
+  carrots (bought on 2026-12-13): 754 g, use by 2027-01-03, fresh
+  fresh ginger root (bought on 2026-12-13): 27 g, use by 2027-01-10, fresh
+  maple syrup, pure (bought on 2026-12-13): 318 ml, use by 2027-01-14, fresh
+  parmesan cheese, wedge (bought on 2026-12-13): 80 g, use by 2027-01-15, fresh
+  cheddar cheese (bought on 2026-12-13): 190 g, use by 2027-01-17, fresh
+  eggs, large (bought on 2026-12-13): 7, use by 2027-01-17, fresh
+  eggs, large (bought on 2026-12-13): 12, use by 2027-01-17, fresh
+  butter, salted (bought on 2026-12-13): 448 g, use by 2027-02-11, fresh
+  chia seeds (bought on 2026-12-13): 315 g, use by 2027-03-15, fresh
+  sesame seeds (bought on 2026-12-13): 59 g, use by 2027-03-16, fresh
+  peanut butter, smooth (bought on 2026-12-13): 422 g, use by 2027-03-17, fresh
+  almonds, raw (bought on 2026-12-13): 190 g, use by 2027-03-20, fresh
+  ground beef, 93% lean, raw (bought on 2026-12-13): 58 g, use by 2027-04-12, frozen
+  ground turkey, 93% lean, raw (bought on 2026-12-13): 29 g, use by 2027-04-12, frozen
+  shrimp, peeled and deveined, raw (bought on 2026-12-13): 58 g, use by 2027-06-11, frozen
+  whey protein powder, unflavored or vanilla (bought on 2026-12-13): 772 g, use by 2027-06-13, fresh
+  white miso paste (bought on 2026-12-13): 333 g, use by 2027-06-13, fresh
+  blueberries (bought on 2026-12-13): 152 g, use by 2027-08-10, frozen
+  strawberries (bought on 2026-12-13): 266 g, use by 2027-08-10, frozen
+  sugar snap peas (bought on 2026-12-13): 170 g, use by 2027-08-10, frozen
+  shelled edamame, frozen (bought on 2026-12-13): 90 g, use by 2027-08-10, frozen
+  chicken thighs, boneless skinless, raw (bought on 2026-12-13): 510 g, use by 2027-09-09, frozen

@@ -1,0 +1,44 @@
+{
+ "id": "chicken-teriyaki",
+ "name": "Chicken teriyaki with broccoli",
+ "servings": 4,
+ "minutes": {
+  "active": 20,
+  "total": 30
+ },
+ "meals": [
+  "dinner",
+  "lunch"
+ ],
+ "cuisine": "japanese",
+ "protein": "chicken",
+ "keeps_days": 3,
+ "ingredients": [
+  {
+   "item": "chicken-thigh",
+   "amount": 680,
+   "unit": "g"
+  },
+  {
+   "item": "soy-sauce",
+   "amount": 4,
+   "unit": "tbsp"
+  },
+  {
+   "item": "broccoli",
+   "amount": 300,
+   "unit": "g"
+  },
+  {
+   "item": "white-rice",
+   "amount": 1.5,
+   "unit": "cup"
+  }
+ ],
+ "steps": [
+  "Step one of chicken teriyaki with broccoli.",
+  "Serve."
+ ],
+ "notes": "",
+ "source": "fond"
+}

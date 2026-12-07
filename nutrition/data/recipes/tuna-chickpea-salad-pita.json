@@ -1,0 +1,36 @@
+{
+  "id": "tuna-chickpea-salad-pita",
+  "name": "Tuna and chickpea salad with pita",
+  "servings": 4,
+  "minutes": {"active": 15, "total": 15},
+  "meals": ["lunch"],
+  "cuisine": "mediterranean",
+  "protein": "fish",
+  "keeps_days": 3,
+  "ingredients": [
+    {"item": "canned-tuna", "amount": 4, "unit": "each"},
+    {"item": "chickpeas", "amount": 255, "unit": "g"},
+    {"item": "greek-yogurt", "amount": 150, "unit": "g"},
+    {"item": "dijon", "amount": 1, "unit": "tbsp"},
+    {"item": "lemon", "amount": 1, "unit": "each"},
+    {"item": "olive-oil", "amount": 1, "unit": "tbsp"},
+    {"item": "celery", "amount": 2, "unit": "each"},
+    {"item": "red-onion", "amount": 0.5, "unit": "each"},
+    {"item": "parsley", "amount": 0.5, "unit": "cup"},
+    {"item": "cucumber", "amount": 1, "unit": "each"},
+    {"item": "cherry-tomatoes", "amount": 283, "unit": "g"},
+    {"item": "mixed-greens", "amount": 142, "unit": "g"},
+    {"item": "pita", "amount": 4, "unit": "each"},
+    {"item": "salt", "amount": 0.5, "unit": "tsp"},
+    {"item": "black-pepper", "amount": 0.5, "unit": "tsp"}
+  ],
+  "steps": [
+    "Drain the tuna and the chickpeas. Mash half the chickpeas lightly with a fork.",
+    "Stir the yogurt, Dijon, lemon zest and juice, oil, salt and pepper together in a large bowl.",
+    "Fold in the tuna, all the chickpeas, the diced celery, the finely chopped onion and the chopped parsley.",
+    "Chop the cucumber and halve the tomatoes, and keep them apart from the salad.",
+    "Pack the salad on the greens with the cucumber and tomatoes, and the pita on the side."
+  ],
+  "notes": "No cooking. Toast the pita just before eating.",
+  "source": "fond"
+}

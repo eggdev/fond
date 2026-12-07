@@ -1,0 +1,27 @@
+{
+  "id": "cottage-cheese-tomato-toast",
+  "name": "Cottage cheese toast with tomatoes",
+  "servings": 2,
+  "minutes": {"active": 5, "total": 5},
+  "meals": ["breakfast", "snack"],
+  "cuisine": "american",
+  "protein": "dairy",
+  "keeps_days": 1,
+  "ingredients": [
+    {"item": "whole-wheat-bread", "amount": 4, "unit": "each"},
+    {"item": "cottage-cheese", "amount": 300, "unit": "g"},
+    {"item": "cherry-tomatoes", "amount": 150, "unit": "g"},
+    {"item": "olive-oil", "amount": 1, "unit": "tsp"},
+    {"item": "salt", "amount": 0.25, "unit": "tsp"},
+    {"item": "black-pepper", "amount": 0.25, "unit": "tsp"},
+    {"item": "basil", "amount": 2, "unit": "tbsp", "optional": true}
+  ],
+  "steps": [
+    "Toast the bread.",
+    "Spread the cottage cheese thickly on the toast.",
+    "Halve the tomatoes and pile them on top.",
+    "Drizzle with the oil, season with the salt and pepper, and add torn basil if you have it."
+  ],
+  "notes": "",
+  "source": "fond"
+}

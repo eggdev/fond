@@ -1,0 +1,24 @@
+{
+  "id": "greek-yogurt-berry-bowl",
+  "name": "Greek yogurt bowl with berries and almonds",
+  "servings": 2,
+  "minutes": {"active": 5, "total": 5},
+  "meals": ["breakfast", "snack"],
+  "cuisine": "american",
+  "protein": "dairy",
+  "keeps_days": 1,
+  "ingredients": [
+    {"item": "greek-yogurt", "amount": 400, "unit": "g"},
+    {"item": "blueberries", "amount": 150, "unit": "g"},
+    {"item": "strawberries", "amount": 150, "unit": "g"},
+    {"item": "almonds", "amount": 30, "unit": "g"},
+    {"item": "honey", "amount": 2, "unit": "tsp"}
+  ],
+  "steps": [
+    "Divide the yogurt between two bowls.",
+    "Slice the strawberries and spoon them and the blueberries over the yogurt.",
+    "Chop the almonds roughly, scatter them on top, and drizzle with the honey."
+  ],
+  "notes": "Frozen berries work; thaw them overnight in the fridge.",
+  "source": "fond"
+}

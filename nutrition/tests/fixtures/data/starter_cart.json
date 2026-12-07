@@ -1,0 +1,30 @@
+{
+ "fresh": [
+  {
+   "item": "eggs",
+   "or": [],
+   "optional": false,
+   "note": "breakfast protein"
+  },
+  {
+   "item": "spinach",
+   "or": [
+    "broccoli"
+   ],
+   "optional": false,
+   "note": ""
+  },
+  {
+   "item": "blueberries",
+   "or": [],
+   "optional": true,
+   "note": "for yogurt"
+  }
+ ],
+ "staples": [
+  "white-rice",
+  "olive-oil",
+  "salt",
+  "soy-sauce"
+ ]
+}

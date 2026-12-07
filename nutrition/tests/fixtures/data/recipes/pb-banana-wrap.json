@@ -1,0 +1,39 @@
+{
+ "id": "pb-banana-wrap",
+ "name": "Peanut butter banana wrap",
+ "servings": 1,
+ "minutes": {
+  "active": 5,
+  "total": 5
+ },
+ "meals": [
+  "breakfast",
+  "snack"
+ ],
+ "cuisine": "american",
+ "protein": "none",
+ "keeps_days": 1,
+ "ingredients": [
+  {
+   "item": "tortillas",
+   "amount": 1,
+   "unit": "each"
+  },
+  {
+   "item": "peanut-butter",
+   "amount": 32,
+   "unit": "g"
+  },
+  {
+   "item": "banana",
+   "amount": 1,
+   "unit": "each"
+  }
+ ],
+ "steps": [
+  "Step one of peanut butter banana wrap.",
+  "Serve."
+ ],
+ "notes": "",
+ "source": "fond"
+}

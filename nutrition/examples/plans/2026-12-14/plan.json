@@ -1,0 +1,208 @@
+{
+ "start": "2026-12-14",
+ "days": 7,
+ "shop": "2026-12-13",
+ "notes": "The chicken goes first, on Monday; the spinach and broccoli by Wednesday; the bananas on Thursday.",
+ "meals": [
+  {
+   "date": "2026-12-14",
+   "meal": "breakfast",
+   "recipe": "egg-greens-scramble",
+   "servings": 2.5,
+   "portion": 1.5,
+   "why": "Uses the spinach before Wednesday."
+  },
+  {
+   "date": "2026-12-14",
+   "meal": "lunch",
+   "recipe": "tuna-chickpea-salad-pita",
+   "servings": 3,
+   "portion": 2
+  },
+  {
+   "date": "2026-12-14",
+   "meal": "dinner",
+   "recipe": "lemon-chicken-thighs-broccoli-rice",
+   "cook": 5,
+   "servings": 2.5,
+   "portion": 1.5,
+   "why": "The chicken is good only until today; uses the broccoli too."
+  },
+  {
+   "date": "2026-12-15",
+   "meal": "breakfast",
+   "recipe": "protein-overnight-oats",
+   "cook": 5,
+   "servings": 2.5,
+   "portion": 1.5
+  },
+  {
+   "date": "2026-12-15",
+   "meal": "lunch",
+   "leftovers": "2026-12-14 dinner",
+   "servings": 2.5,
+   "portion": 1.5
+  },
+  {
+   "date": "2026-12-15",
+   "meal": "dinner",
+   "recipe": "miso-glazed-cod-bok-choy",
+   "cook": 5,
+   "servings": 2.5,
+   "portion": 1.5
+  },
+  {
+   "date": "2026-12-16",
+   "meal": "breakfast",
+   "leftovers": "2026-12-15 breakfast",
+   "servings": 2.5,
+   "portion": 1.5
+  },
+  {
+   "date": "2026-12-16",
+   "meal": "lunch",
+   "leftovers": "2026-12-15 dinner",
+   "servings": 2.5,
+   "portion": 1.5
+  },
+  {
+   "date": "2026-12-16",
+   "meal": "dinner",
+   "recipe": "korean-beef-rice-bowls",
+   "cook": 5,
+   "servings": 2.5,
+   "portion": 1.5
+  },
+  {
+   "date": "2026-12-17",
+   "meal": "breakfast",
+   "recipe": "banana-peanut-butter-protein-shake",
+   "servings": 2,
+   "portion": 1,
+   "why": "The bananas are ripe."
+  },
+  {
+   "date": "2026-12-17",
+   "meal": "lunch",
+   "leftovers": "2026-12-16 dinner",
+   "servings": 2.5,
+   "portion": 1.5
+  },
+  {
+   "date": "2026-12-17",
+   "meal": "dinner",
+   "recipe": "mild-chicken-chickpea-curry",
+   "cook": 5,
+   "servings": 2.5,
+   "portion": 1.5
+  },
+  {
+   "date": "2026-12-17",
+   "meal": "snack",
+   "items": [
+    {
+     "item": "greek-yogurt",
+     "amount": 250,
+     "unit": "g"
+    },
+    {
+     "item": "banana",
+     "amount": 1,
+     "unit": "each"
+    }
+   ],
+   "servings": 1
+  },
+  {
+   "date": "2026-12-18",
+   "meal": "breakfast",
+   "recipe": "cottage-cheese-tomato-toast",
+   "servings": 2.5,
+   "portion": 1.5
+  },
+  {
+   "date": "2026-12-18",
+   "meal": "lunch",
+   "leftovers": "2026-12-17 dinner",
+   "servings": 2.5,
+   "portion": 1.5
+  },
+  {
+   "date": "2026-12-18",
+   "meal": "dinner",
+   "recipe": "greens-cheese-pasta",
+   "cook": 5,
+   "servings": 2.5,
+   "portion": 1.5
+  },
+  {
+   "date": "2026-12-19",
+   "meal": "breakfast",
+   "recipe": "hard-boiled-eggs",
+   "cook": 6,
+   "servings": 6,
+   "portion": 3
+  },
+  {
+   "date": "2026-12-19",
+   "meal": "lunch",
+   "leftovers": "2026-12-18 dinner",
+   "servings": 2.5,
+   "portion": 1.5
+  },
+  {
+   "date": "2026-12-19",
+   "meal": "dinner",
+   "recipe": "thai-coconut-shrimp-curry",
+   "cook": 5,
+   "servings": 2.5,
+   "portion": 1.5
+  },
+  {
+   "date": "2026-12-19",
+   "meal": "snack",
+   "items": [
+    {
+     "item": "greek-yogurt",
+     "amount": 250,
+     "unit": "g"
+    }
+   ],
+   "servings": 1
+  },
+  {
+   "date": "2026-12-20",
+   "meal": "breakfast",
+   "recipe": "greek-yogurt-berry-bowl",
+   "servings": 2.5,
+   "portion": 1.5
+  },
+  {
+   "date": "2026-12-20",
+   "meal": "lunch",
+   "leftovers": "2026-12-19 dinner",
+   "servings": 2.5,
+   "portion": 1.5
+  },
+  {
+   "date": "2026-12-20",
+   "meal": "dinner",
+   "recipe": "turkey-black-bean-chili",
+   "cook": 2.5,
+   "servings": 2.5,
+   "portion": 1.5
+  },
+  {
+   "date": "2026-12-20",
+   "meal": "snack",
+   "items": [
+    {
+     "item": "greek-yogurt",
+     "amount": 250,
+     "unit": "g"
+    }
+   ],
+   "servings": 1
+  }
+ ]
+}

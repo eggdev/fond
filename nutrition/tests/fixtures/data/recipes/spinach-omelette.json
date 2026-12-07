@@ -1,0 +1,48 @@
+{
+ "id": "spinach-omelette",
+ "name": "Spinach omelette",
+ "servings": 1,
+ "minutes": {
+  "active": 10,
+  "total": 10
+ },
+ "meals": [
+  "breakfast"
+ ],
+ "cuisine": "american",
+ "protein": "eggs",
+ "keeps_days": 1,
+ "ingredients": [
+  {
+   "item": "eggs",
+   "amount": 3,
+   "unit": "each"
+  },
+  {
+   "item": "spinach",
+   "amount": 60,
+   "unit": "g"
+  },
+  {
+   "item": "milk",
+   "amount": 2,
+   "unit": "tbsp"
+  },
+  {
+   "item": "olive-oil",
+   "amount": 1,
+   "unit": "tsp"
+  },
+  {
+   "item": "salt",
+   "amount": 0.25,
+   "unit": "tsp"
+  }
+ ],
+ "steps": [
+  "Step one of spinach omelette.",
+  "Serve."
+ ],
+ "notes": "",
+ "source": "fond"
+}

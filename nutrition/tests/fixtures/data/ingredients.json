@@ -1,0 +1,479 @@
+{
+ "ingredients": [
+  {
+   "id": "chicken-thigh",
+   "name": "chicken thighs, boneless skinless",
+   "aliases": [
+    "chicken thigh",
+    "chicken thighs"
+   ],
+   "tags": [
+    "poultry"
+   ],
+   "section": "meat-seafood",
+   "shelf": "protein:raw-meat",
+   "storage": "fridge",
+   "unit": "g",
+   "buy": {
+    "amount": 680,
+    "label": "1.5 lb pack"
+   },
+   "per_100g": {
+    "kcal": 121,
+    "protein": 19.7,
+    "carbs": 0,
+    "fat": 4.1,
+    "fiber": 0
+   },
+   "source": "test fixture"
+  },
+  {
+   "id": "ground-beef",
+   "name": "ground beef, 80% lean",
+   "aliases": [
+    "ground beef",
+    "beef mince"
+   ],
+   "tags": [
+    "meat",
+    "beef"
+   ],
+   "section": "meat-seafood",
+   "shelf": "protein:raw-meat",
+   "storage": "fridge",
+   "unit": "g",
+   "buy": {
+    "amount": 454,
+    "label": "1 lb pack"
+   },
+   "per_100g": {
+    "kcal": 254,
+    "protein": 17.2,
+    "carbs": 0,
+    "fat": 20,
+    "fiber": 0
+   },
+   "source": "test fixture"
+  },
+  {
+   "id": "broccoli",
+   "name": "broccoli",
+   "aliases": [
+    "broccoli crowns"
+   ],
+   "tags": [],
+   "section": "produce",
+   "shelf": "produce:crucifer",
+   "storage": "fridge",
+   "unit": "g",
+   "buy": {
+    "amount": 450,
+    "label": "1 lb bunch"
+   },
+   "per_100g": {
+    "kcal": 34,
+    "protein": 2.8,
+    "carbs": 6.6,
+    "fat": 0.4,
+    "fiber": 2.6
+   },
+   "source": "test fixture"
+  },
+  {
+   "id": "spinach",
+   "name": "baby spinach",
+   "aliases": [
+    "spinach"
+   ],
+   "tags": [],
+   "section": "produce",
+   "shelf": "produce:leafy",
+   "storage": "fridge",
+   "unit": "g",
+   "buy": {
+    "amount": 300,
+    "label": "10 oz bag"
+   },
+   "per_100g": {
+    "kcal": 23,
+    "protein": 2.9,
+    "carbs": 3.6,
+    "fat": 0.4,
+    "fiber": 2.2
+   },
+   "source": "test fixture"
+  },
+  {
+   "id": "cilantro",
+   "name": "cilantro",
+   "aliases": [
+    "coriander leaves"
+   ],
+   "tags": [],
+   "section": "produce",
+   "shelf": "produce:herb",
+   "storage": "fridge",
+   "unit": "g",
+   "buy": {
+    "amount": 30,
+    "label": "bunch"
+   },
+   "per_100g": {
+    "kcal": 23,
+    "protein": 2.1,
+    "carbs": 3.7,
+    "fat": 0.5,
+    "fiber": 2.8
+   },
+   "source": "test fixture"
+  },
+  {
+   "id": "lemon",
+   "name": "lemon",
+   "aliases": [
+    "lemons"
+   ],
+   "tags": [],
+   "section": "produce",
+   "shelf": "produce:citrus",
+   "storage": "counter",
+   "unit": "each",
+   "g_each": 85,
+   "buy": {
+    "amount": 1,
+    "label": "1 lemon"
+   },
+   "per_100g": {
+    "kcal": 29,
+    "protein": 1.1,
+    "carbs": 6.0,
+    "fat": 0.3,
+    "fiber": 2.8
+   },
+   "source": "test fixture"
+  },
+  {
+   "id": "avocado",
+   "name": "avocado",
+   "aliases": [
+    "avocados"
+   ],
+   "tags": [],
+   "section": "produce",
+   "shelf": "produce:ripening",
+   "storage": "counter",
+   "unit": "each",
+   "g_each": 150,
+   "ripens": 4,
+   "buy": {
+    "amount": 1,
+    "label": "1 avocado"
+   },
+   "per_100g": {
+    "kcal": 160,
+    "protein": 2,
+    "carbs": 8.5,
+    "fat": 14.7,
+    "fiber": 6.7
+   },
+   "source": "test fixture"
+  },
+  {
+   "id": "banana",
+   "name": "banana",
+   "aliases": [
+    "bananas"
+   ],
+   "tags": [],
+   "section": "produce",
+   "shelf": "produce:ripening",
+   "storage": "counter",
+   "unit": "each",
+   "g_each": 118,
+   "ripens": 3,
+   "buy": {
+    "amount": 3,
+    "label": "3 bananas"
+   },
+   "per_100g": {
+    "kcal": 89,
+    "protein": 1.1,
+    "carbs": 22.8,
+    "fat": 0.3,
+    "fiber": 2.6
+   },
+   "source": "test fixture"
+  },
+  {
+   "id": "blueberries",
+   "name": "blueberries",
+   "aliases": [
+    "blueberry"
+   ],
+   "tags": [],
+   "section": "produce",
+   "shelf": "produce:berries",
+   "storage": "fridge",
+   "unit": "g",
+   "buy": {
+    "amount": 170,
+    "label": "6 oz box"
+   },
+   "per_100g": {
+    "kcal": 57,
+    "protein": 0.7,
+    "carbs": 14.5,
+    "fat": 0.3,
+    "fiber": 2.4
+   },
+   "source": "test fixture"
+  },
+  {
+   "id": "eggs",
+   "name": "eggs, large",
+   "aliases": [
+    "egg",
+    "large eggs"
+   ],
+   "tags": [
+    "egg"
+   ],
+   "section": "dairy-eggs",
+   "shelf": "dairy:eggs",
+   "storage": "fridge",
+   "unit": "each",
+   "g_each": 50,
+   "buy": {
+    "amount": 12,
+    "label": "dozen"
+   },
+   "per_100g": {
+    "kcal": 143,
+    "protein": 12.6,
+    "carbs": 0.7,
+    "fat": 9.5,
+    "fiber": 0
+   },
+   "source": "test fixture"
+  },
+  {
+   "id": "greek-yogurt",
+   "name": "Greek yogurt, plain nonfat",
+   "aliases": [
+    "greek yogurt",
+    "yogurt"
+   ],
+   "tags": [
+    "milk"
+   ],
+   "section": "dairy-eggs",
+   "shelf": "dairy:yogurt",
+   "storage": "fridge",
+   "unit": "g",
+   "buy": {
+    "amount": 500,
+    "label": "500 g tub"
+   },
+   "per_100g": {
+    "kcal": 59,
+    "protein": 10.2,
+    "carbs": 3.6,
+    "fat": 0.4,
+    "fiber": 0
+   },
+   "source": "test fixture"
+  },
+  {
+   "id": "milk",
+   "name": "milk, whole",
+   "aliases": [
+    "whole milk"
+   ],
+   "tags": [
+    "milk"
+   ],
+   "section": "dairy-eggs",
+   "shelf": "dairy:milk",
+   "storage": "fridge",
+   "unit": "ml",
+   "g_per_ml": 1.03,
+   "buy": {
+    "amount": 1890,
+    "label": "half gallon"
+   },
+   "per_100g": {
+    "kcal": 61,
+    "protein": 3.2,
+    "carbs": 4.8,
+    "fat": 3.3,
+    "fiber": 0
+   },
+   "source": "test fixture"
+  },
+  {
+   "id": "tortillas",
+   "name": "flour tortillas",
+   "aliases": [
+    "tortilla",
+    "flour tortilla"
+   ],
+   "tags": [
+    "wheat",
+    "gluten"
+   ],
+   "section": "bakery",
+   "shelf": "bakery:bread",
+   "storage": "pantry",
+   "unit": "each",
+   "g_each": 45,
+   "buy": {
+    "amount": 10,
+    "label": "10 pack"
+   },
+   "per_100g": {
+    "kcal": 312,
+    "protein": 8.3,
+    "carbs": 52,
+    "fat": 7.5,
+    "fiber": 3.5
+   },
+   "source": "test fixture"
+  },
+  {
+   "id": "peanut-butter",
+   "name": "peanut butter",
+   "aliases": [
+    "pb"
+   ],
+   "tags": [
+    "peanut"
+   ],
+   "section": "pantry",
+   "shelf": "pantry:spread",
+   "storage": "pantry",
+   "unit": "g",
+   "buy": {
+    "amount": 454,
+    "label": "16 oz jar"
+   },
+   "per_100g": {
+    "kcal": 588,
+    "protein": 25,
+    "carbs": 20,
+    "fat": 50,
+    "fiber": 6
+   },
+   "source": "test fixture"
+  },
+  {
+   "id": "white-rice",
+   "name": "white rice, uncooked",
+   "aliases": [
+    "rice",
+    "white rice"
+   ],
+   "tags": [],
+   "section": "pantry",
+   "shelf": "pantry:grain",
+   "storage": "pantry",
+   "unit": "g",
+   "g_per_ml": 0.78,
+   "staple": true,
+   "buy": {
+    "amount": 907,
+    "label": "2 lb bag"
+   },
+   "per_100g": {
+    "kcal": 365,
+    "protein": 7.1,
+    "carbs": 80,
+    "fat": 0.7,
+    "fiber": 1.3
+   },
+   "source": "test fixture"
+  },
+  {
+   "id": "olive-oil",
+   "name": "olive oil",
+   "aliases": [
+    "oil",
+    "extra virgin olive oil"
+   ],
+   "tags": [],
+   "section": "pantry",
+   "shelf": "pantry:oil",
+   "storage": "pantry",
+   "unit": "ml",
+   "g_per_ml": 0.91,
+   "staple": true,
+   "buy": {
+    "amount": 500,
+    "label": "500 ml bottle"
+   },
+   "per_100g": {
+    "kcal": 884,
+    "protein": 0,
+    "carbs": 0,
+    "fat": 100,
+    "fiber": 0
+   },
+   "source": "test fixture"
+  },
+  {
+   "id": "salt",
+   "name": "salt",
+   "aliases": [
+    "kosher salt"
+   ],
+   "tags": [],
+   "section": "spices",
+   "shelf": "pantry:spice",
+   "storage": "pantry",
+   "unit": "g",
+   "g_per_ml": 1.2,
+   "staple": true,
+   "buy": {
+    "amount": 737,
+    "label": "26 oz box"
+   },
+   "per_100g": {
+    "kcal": 0,
+    "protein": 0,
+    "carbs": 0,
+    "fat": 0,
+    "fiber": 0
+   },
+   "source": "test fixture"
+  },
+  {
+   "id": "soy-sauce",
+   "name": "soy sauce",
+   "aliases": [
+    "shoyu"
+   ],
+   "tags": [
+    "soy",
+    "wheat",
+    "gluten"
+   ],
+   "section": "pantry",
+   "shelf": "pantry:sauce",
+   "storage": "pantry",
+   "unit": "ml",
+   "g_per_ml": 1.15,
+   "staple": true,
+   "buy": {
+    "amount": 296,
+    "label": "10 oz bottle"
+   },
+   "per_100g": {
+    "kcal": 53,
+    "protein": 8.1,
+    "carbs": 4.9,
+    "fat": 0.6,
+    "fiber": 0.8
+   },
+   "source": "test fixture"
+  }
+ ]
+}

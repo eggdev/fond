@@ -1,0 +1,35 @@
+{
+  "id": "teriyaki-chicken-rice-bowls",
+  "name": "Teriyaki chicken rice bowls",
+  "servings": 4,
+  "minutes": {"active": 20, "total": 35},
+  "meals": ["lunch", "dinner"],
+  "cuisine": "japanese",
+  "protein": "chicken",
+  "keeps_days": 4,
+  "ingredients": [
+    {"item": "chicken-thigh", "amount": 680, "unit": "g"},
+    {"item": "soy-sauce", "amount": 0.25, "unit": "cup"},
+    {"item": "honey", "amount": 2, "unit": "tbsp"},
+    {"item": "rice-vinegar", "amount": 1, "unit": "tbsp"},
+    {"item": "ginger", "amount": 1, "unit": "tbsp"},
+    {"item": "garlic", "amount": 2, "unit": "each"},
+    {"item": "cornstarch", "amount": 2, "unit": "tsp"},
+    {"item": "neutral-oil", "amount": 1, "unit": "tbsp"},
+    {"item": "white-rice", "amount": 1.25, "unit": "cup"},
+    {"item": "broccoli", "amount": 454, "unit": "g"},
+    {"item": "carrot", "amount": 2, "unit": "each"},
+    {"item": "scallions", "amount": 2, "unit": "each"},
+    {"item": "sesame-seeds", "amount": 1, "unit": "tsp"}
+  ],
+  "steps": [
+    "Rinse the rice, then bring it to a boil with 2 cups (475 ml) water. Cover, simmer on low for 18 minutes, and rest it off the heat.",
+    "Whisk the soy sauce, honey, rice vinegar, grated ginger, grated garlic, cornstarch and ¼ cup (60 ml) water.",
+    "Cut the chicken into bite-size pieces. Heat the oil in a large skillet over medium-high heat and cook the chicken for 6 to 7 minutes, until browned and cooked through.",
+    "Meanwhile cut the broccoli into florets and slice the carrots, and steam them for 4 minutes (or microwave them covered with 2 tbsp water).",
+    "Pour the sauce over the chicken and simmer for 1 to 2 minutes, until thick and glossy.",
+    "Pack the bowls with the rice, chicken and vegetables, topped with the sliced scallions and sesame seeds."
+  ],
+  "notes": "",
+  "source": "fond"
+}

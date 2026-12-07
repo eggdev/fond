@@ -1,0 +1,28 @@
+{
+  "id": "protein-overnight-oats",
+  "name": "Protein overnight oats with blueberries",
+  "servings": 2,
+  "minutes": {"active": 5, "total": 485, "ahead": true},
+  "meals": ["breakfast"],
+  "cuisine": "american",
+  "protein": "dairy",
+  "keeps_days": 4,
+  "ingredients": [
+    {"item": "rolled-oats", "amount": 1, "unit": "cup"},
+    {"item": "protein-powder", "amount": 1, "unit": "each"},
+    {"item": "chia-seeds", "amount": 1, "unit": "tbsp"},
+    {"item": "cinnamon", "amount": 0.5, "unit": "tsp"},
+    {"item": "milk", "amount": 1, "unit": "cup"},
+    {"item": "greek-yogurt", "amount": 170, "unit": "g"},
+    {"item": "maple-syrup", "amount": 1, "unit": "tbsp"},
+    {"item": "blueberries", "amount": 1, "unit": "cup"}
+  ],
+  "steps": [
+    "Stir the oats, protein powder, chia seeds and cinnamon in a bowl or two jars.",
+    "Whisk in the milk, yogurt and maple syrup until no dry powder is left.",
+    "Cover and refrigerate for at least 8 hours or overnight.",
+    "Stir in the morning, loosen with a splash of milk if it is thick, and top with the blueberries."
+  ],
+  "notes": "Made the night before: 5 minutes of work, then 8 hours in the fridge. Keeps 4 days, so a double batch covers the week.",
+  "source": "fond"
+}

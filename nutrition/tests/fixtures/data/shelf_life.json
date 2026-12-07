@@ -1,0 +1,92 @@
+{
+ "version": 1,
+ "use_soon_days": 2,
+ "classes": {
+  "protein:raw-meat": {
+   "fridge": 2,
+   "freezer": 180,
+   "thawed": 2,
+   "perishable": true
+  },
+  "produce:crucifer": {
+   "fridge": 5,
+   "perishable": true
+  },
+  "produce:leafy": {
+   "fridge": 5,
+   "perishable": true
+  },
+  "produce:herb": {
+   "fridge": 7,
+   "perishable": true
+  },
+  "produce:citrus": {
+   "counter": 7,
+   "fridge": 21,
+   "perishable": false
+  },
+  "produce:ripening": {
+   "counter": 10,
+   "fridge": 20,
+   "perishable": true
+  },
+  "produce:berries": {
+   "fridge": 7,
+   "freezer": 240,
+   "perishable": true
+  },
+  "dairy:eggs": {
+   "fridge": 35,
+   "perishable": true
+  },
+  "dairy:yogurt": {
+   "fridge": 14,
+   "opened": {
+    "fridge": 7
+   },
+   "perishable": true
+  },
+  "dairy:milk": {
+   "fridge": 10,
+   "freezer": 90,
+   "opened": {
+    "fridge": 7
+   },
+   "perishable": true
+  },
+  "bakery:bread": {
+   "pantry": 7,
+   "fridge": 14,
+   "freezer": 90,
+   "perishable": true
+  },
+  "pantry:grain": {
+   "pantry": 730,
+   "perishable": false
+  },
+  "pantry:oil": {
+   "pantry": 540,
+   "perishable": false
+  },
+  "pantry:spice": {
+   "pantry": 1825,
+   "perishable": false
+  },
+  "pantry:sauce": {
+   "pantry": 540,
+   "fridge": 540,
+   "opened": {
+    "fridge": 180,
+    "pantry": 60
+   },
+   "perishable": false
+  },
+  "pantry:spread": {
+   "pantry": 180,
+   "opened": {
+    "pantry": 90
+   },
+   "perishable": false
+  }
+ }
+}

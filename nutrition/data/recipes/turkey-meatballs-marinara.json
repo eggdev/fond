@@ -1,0 +1,34 @@
+{
+  "id": "turkey-meatballs-marinara",
+  "name": "Turkey meatballs in marinara with whole wheat pasta",
+  "servings": 4,
+  "minutes": {"active": 25, "total": 45},
+  "meals": ["dinner", "lunch"],
+  "cuisine": "italian",
+  "protein": "turkey",
+  "keeps_days": 4,
+  "ingredients": [
+    {"item": "ground-turkey", "amount": 680, "unit": "g"},
+    {"item": "breadcrumbs", "amount": 0.5, "unit": "cup"},
+    {"item": "eggs", "amount": 1, "unit": "each"},
+    {"item": "parmesan", "amount": 30, "unit": "g"},
+    {"item": "garlic", "amount": 2, "unit": "each"},
+    {"item": "italian-seasoning", "amount": 2, "unit": "tsp"},
+    {"item": "salt", "amount": 1, "unit": "tsp"},
+    {"item": "black-pepper", "amount": 0.5, "unit": "tsp"},
+    {"item": "olive-oil", "amount": 1, "unit": "tbsp"},
+    {"item": "marinara", "amount": 680, "unit": "g"},
+    {"item": "whole-wheat-pasta", "amount": 280, "unit": "g"},
+    {"item": "basil", "amount": 0.25, "unit": "cup", "optional": true}
+  ],
+  "steps": [
+    "Heat the oven to 220 °C (425 °F) and brush a sheet pan with the oil.",
+    "Mix the turkey, breadcrumbs, egg, grated parmesan, grated garlic, Italian seasoning, salt and pepper with your hands, just until combined. Roll into 20 balls.",
+    "Bake for 15 minutes, until browned and 74 °C (165 °F) in the centre.",
+    "Meanwhile cook the pasta in salted boiling water until al dente, and drain it.",
+    "Warm the marinara in a wide pan, add the meatballs and simmer for 5 minutes.",
+    "Serve the meatballs and sauce over the pasta, with torn basil if you have it."
+  ],
+  "notes": "The meatballs freeze well, cooked, for 2 months.",
+  "source": "fond"
+}

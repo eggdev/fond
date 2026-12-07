@@ -1,0 +1,35 @@
+{
+  "id": "sheet-pan-chicken-fajitas",
+  "name": "Sheet-pan chicken fajitas",
+  "servings": 4,
+  "minutes": {"active": 15, "total": 35},
+  "meals": ["dinner", "lunch"],
+  "cuisine": "mexican",
+  "protein": "chicken",
+  "keeps_days": 3,
+  "ingredients": [
+    {"item": "chicken-breast", "amount": 680, "unit": "g"},
+    {"item": "bell-pepper", "amount": 3, "unit": "each"},
+    {"item": "yellow-onion", "amount": 1, "unit": "each"},
+    {"item": "olive-oil", "amount": 2, "unit": "tbsp"},
+    {"item": "chili-powder", "amount": 2, "unit": "tsp"},
+    {"item": "cumin", "amount": 1, "unit": "tsp"},
+    {"item": "smoked-paprika", "amount": 1, "unit": "tsp"},
+    {"item": "garlic-powder", "amount": 1, "unit": "tsp"},
+    {"item": "salt", "amount": 1, "unit": "tsp"},
+    {"item": "lime", "amount": 2, "unit": "each"},
+    {"item": "flour-tortilla", "amount": 8, "unit": "each"},
+    {"item": "greek-yogurt", "amount": 120, "unit": "g"},
+    {"item": "cilantro", "amount": 0.25, "unit": "cup", "optional": true}
+  ],
+  "steps": [
+    "Heat the oven to 220 °C (425 °F).",
+    "Slice the chicken into thin strips, and the peppers and onion into strips about 1 cm (½ in) wide.",
+    "Toss everything with the oil, chili powder, cumin, smoked paprika, garlic powder and salt, and spread it over two sheet pans so nothing is crowded.",
+    "Roast for 18 to 20 minutes, stirring once, until the chicken reaches 74 °C (165 °F) and the peppers are soft and browned at the edges.",
+    "Squeeze one lime over the pans. Wrap the tortillas in foil and warm them in the oven for the last 5 minutes.",
+    "Serve in the tortillas with the yogurt, wedges of the second lime, and cilantro if you like it."
+  ],
+  "notes": "Greek yogurt stands in for sour cream. Mild chili powder keeps the heat low.",
+  "source": "fond"
+}

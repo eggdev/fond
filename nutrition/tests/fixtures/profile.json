@@ -1,0 +1,53 @@
+{
+  "people": 2,
+  "targets": {
+    "kcal": 2300,
+    "protein": 170
+  },
+  "body": {
+    "sex": "male",
+    "age": 35,
+    "height_cm": 180,
+    "weight_lb": 190,
+    "goal_weight_lb": 175,
+    "activity": 1.35,
+    "loss_lb_per_week": 0.5
+  },
+  "meals": {
+    "breakfast": {
+      "time": "07:30",
+      "minutes": 10
+    },
+    "lunch": {
+      "time": "12:30",
+      "minutes": 15
+    },
+    "dinner": {
+      "time": "18:30",
+      "minutes": 45,
+      "weekend_minutes": 90
+    }
+  },
+  "plan_meals": [
+    "breakfast",
+    "lunch",
+    "dinner"
+  ],
+  "avoid": [
+    "cilantro"
+  ],
+  "allergies": [],
+  "heat": "mild",
+  "cuisines": [
+    "mediterranean",
+    "american",
+    "mexican",
+    "japanese",
+    "italian"
+  ],
+  "keep": {},
+  "shop": {
+    "day": "sunday",
+    "time": "10:00"
+  }
+}

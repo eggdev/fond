@@ -1,4 +1,6 @@
-# fond
+# Fond: fitness
+
+The fitness channel of Fond. Every path and command in this file is relative to this folder: run commands from `fitness/`.
 
 A data set of the exercises done in a playlist of workout videos, in a format that a program can read.
 The purpose is to build new workout videos from the same moves.

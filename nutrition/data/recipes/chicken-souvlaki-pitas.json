@@ -1,0 +1,35 @@
+{
+  "id": "chicken-souvlaki-pitas",
+  "name": "Chicken souvlaki pitas with tzatziki",
+  "servings": 4,
+  "minutes": {"active": 25, "total": 45},
+  "meals": ["dinner", "lunch"],
+  "cuisine": "greek",
+  "protein": "chicken",
+  "keeps_days": 3,
+  "ingredients": [
+    {"item": "chicken-thigh", "amount": 680, "unit": "g"},
+    {"item": "olive-oil", "amount": 2, "unit": "tbsp"},
+    {"item": "lemon", "amount": 1, "unit": "each"},
+    {"item": "garlic", "amount": 3, "unit": "each"},
+    {"item": "oregano", "amount": 2, "unit": "tsp"},
+    {"item": "salt", "amount": 1, "unit": "tsp"},
+    {"item": "black-pepper", "amount": 0.5, "unit": "tsp"},
+    {"item": "greek-yogurt", "amount": 300, "unit": "g"},
+    {"item": "cucumber", "amount": 0.5, "unit": "each"},
+    {"item": "pita", "amount": 4, "unit": "each"},
+    {"item": "tomato", "amount": 2, "unit": "each"},
+    {"item": "red-onion", "amount": 0.5, "unit": "each"},
+    {"item": "romaine", "amount": 1, "unit": "each"}
+  ],
+  "steps": [
+    "Cut the chicken into 2.5 cm (1 in) pieces. Toss it with 1 tbsp of the oil, the juice of half the lemon, 2 grated garlic cloves, the oregano, the salt and the pepper, and leave it for 15 minutes (or up to a day in the fridge).",
+    "For the tzatziki, grate the cucumber, squeeze out the water in a clean towel, and stir it into the yogurt with the last garlic clove, grated, the rest of the lemon juice and a pinch of salt.",
+    "Heat the rest of the oil in a large skillet or grill pan over medium-high heat. Cook the chicken for 10 to 12 minutes, turning, until browned and 74 °C (165 °F) inside.",
+    "Warm the pitas in the pan or the oven.",
+    "Slice the tomatoes and onion thinly and shred the romaine.",
+    "Fill the pitas with the chicken, the vegetables and the tzatziki."
+  ],
+  "notes": "Chicken breast works too and cooks a minute or two faster. Store the tzatziki separately.",
+  "source": "fond"
+}
