@@ -340,8 +340,9 @@ def test_coach_prompt_example_plan_follows_the_schema():
 
 
 def test_slash_command_points_to_the_prompt():
-    text = (ROOT / ".claude" / "commands" / "coach.md").read_text()
-    assert "prompts/coach.md" in text and "$ARGUMENTS" in text
+    # The command lives at the repository root, one folder above fitness/.
+    text = (ROOT.parent / ".claude" / "commands" / "coach.md").read_text()
+    assert "fitness/prompts/coach.md" in text and "$ARGUMENTS" in text
 
 
 def test_coach_trials_pass_with_the_owners_profile(data):

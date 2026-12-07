@@ -8,9 +8,9 @@ node_modules/
 
 # The mobility bundle's exercise clips (1.5 GB) and the frame sheets cut from
 # them (250 MB). They are large binary files that the scripts fetch and build
-# again; data/sources/mobility-bundle/SOURCE.md says how.
-data/sources/mobility-bundle/videos/
-data/sources/mobility-bundle/frames/
+# again; fitness/data/sources/mobility-bundle/SOURCE.md says how.
+fitness/data/sources/mobility-bundle/videos/
+fitness/data/sources/mobility-bundle/frames/
 
 # Screen recordings of built pages.
 *.webm
