@@ -28,6 +28,7 @@
   "produce:ripening": {
    "counter": 10,
    "fridge": 20,
+   "freezer": 180,
    "perishable": true
   },
   "produce:berries": {

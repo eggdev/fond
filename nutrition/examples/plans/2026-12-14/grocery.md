@@ -6,7 +6,7 @@ Shop on Sunday 2026-12-13. 47 items.
 
 - [ ] baby bok choy: 2 × 1 lb (908 g), first needed Tue 12-15
 - [ ] baby spinach: 5 × 5 oz clamshell (710 g), first needed Wed 12-16
-- [ ] blueberries: 5 × 6 oz clamshell (850 g), first needed Tue 12-15, freeze 2 on the shop day
+- [ ] blueberries: 5 × 6 oz clamshell (850 g), first needed Mon 12-14, freeze 2 on the shop day
 - [ ] broccoli: 1 × 1 lb crowns (454 g), first needed Mon 12-14
 - [ ] carrots: 1 × 2 lb bag (907 g), first needed Wed 12-16
 - [ ] celery: 1 × 1 bunch (about 1 lb) (454 g), first needed Mon 12-14
@@ -36,13 +36,13 @@ Shop on Sunday 2026-12-13. 47 items.
 ## Dairy and eggs
 
 - [ ] Greek yogurt, plain, 2% (low fat): 1 × 32 oz tub (907 g), first needed Thu 12-17
-- [ ] Greek yogurt, plain, nonfat: 2 × 32 oz tub (1814 g), first needed Tue 12-15
+- [ ] Greek yogurt, plain, nonfat: 2 × 32 oz tub (1814 g), first needed Mon 12-14
 - [ ] butter, salted: 1 × 1 lb (4 sticks) (454 g), first needed Mon 12-14
 - [ ] cheddar cheese: 1 × 8 oz block or bag (227 g), first needed Sun 12-20
 - [ ] cottage cheese, 2% milkfat: 3 × 16 oz tub (1362 g), first needed Fri 12-18
-- [ ] eggs, large: 2 × 1 dozen, first needed Sat 12-19, tops up the stock to 12
+- [ ] eggs, large: 2 × 1 dozen, first needed Fri 12-18, tops up the stock to 12
 - [ ] liquid egg whites: 1 × 16 oz carton (454 g), first needed Mon 12-14
-- [ ] milk, 2%: 2 × 1 quart (1892 ml), first needed Tue 12-15
+- [ ] milk, 2%: 2 × 1 quart (1892 ml), first needed Mon 12-14
 - [ ] mozzarella, part skim, low moisture: 1 × 8 oz block or bag (227 g), first needed Fri 12-18
 - [ ] parmesan cheese, wedge: 1 × 5 oz wedge (142 g), first needed Fri 12-18
 
@@ -54,12 +54,12 @@ Shop on Sunday 2026-12-13. 47 items.
 ## Pantry
 
 - [ ] almonds, raw: 1 × 8 oz bag (227 g), first needed Sun 12-20
-- [ ] chia seeds: 1 × 12 oz bag (340 g), first needed Tue 12-15
+- [ ] chia seeds: 1 × 12 oz bag (340 g), first needed Mon 12-14
 - [ ] coconut milk, canned: 1 × 13.5 oz can (400 ml), first needed Sat 12-19
 - [ ] light tuna, canned in water, drained: 3 × 5 oz can (about 4 oz drained), first needed Mon 12-14
-- [ ] maple syrup, pure: 1 × 12 oz bottle (355 ml), first needed Tue 12-15
+- [ ] maple syrup, pure: 1 × 12 oz bottle (355 ml), first needed Mon 12-14
 - [ ] peanut butter, smooth: 1 × 16 oz jar (454 g), first needed Thu 12-17
-- [ ] whey protein powder, unflavored or vanilla: 1 × 2 lb tub (907 g), first needed Tue 12-15
+- [ ] whey protein powder, unflavored or vanilla: 1 × 2 lb tub (907 g), first needed Mon 12-14
 - [ ] white miso paste: 1 × 14 oz tub (397 g), first needed Tue 12-15
 
 ## Spices

@@ -114,12 +114,21 @@ place where opening shortens them. `thawed` gives the days in the fridge after t
 - the date it was opened + the opened days for that place (when the class has them),
 - the date printed on the package, when the owner gave one (`--use-by`).
 
-A lot that moves to another place starts a new clock there (`since` is the day it moved). A lot that moves to
-the freezer also drops its printed date: freezing stops it. A lot that moves from the freezer to the fridge
-gets `"thawed": true` and its clock uses the `thawed` days (or the fridge days when there is no `thawed`).
+A lot that moves to another place starts a new clock there (`since` is the day it moved). A lot that goes into
+the freezer, by a move or straight from `pantry add --storage freezer`, drops its printed date: freezing stops
+it. A lot that moves from the freezer to the fridge gets `"thawed": true` and its clock uses the `thawed` days
+(or the fridge days when there is no `thawed`). Moving an opened lot into or out of the freezer restarts its
+opened clock: the opened days count from the day of the move.
 
-The peak of a ripening food is the purchase date (`added`) + `ripens` days, or twice that in the fridge. A food
-in the freezer does not ripen.
+**Opening.** Taking part of a lot opens only the pack it came from. A food counted in pieces (`each`) is never
+opened: each piece is its own package. For a food counted in g or ml whose class has `opened` days, the whole
+`buy` packs left stay in the unopened lot, and the rest of the opened pack becomes a new lot, opened that day.
+`cook`, `pantry use` and the checker all work this way.
+
+**Ripening.** A ripening food gets its `peak` date when it is added: the day + `ripens` days, or twice that in
+the fridge. Moving it from the counter to the fridge doubles the days left to the peak; from the fridge to the
+counter halves them. The freezer pauses ripening: the lot keeps its days left (`ripen_left`) and goes on when it
+comes out. A lot past its peak stays past it.
 
 **The status of a lot**, on a given day, first match wins:
 
@@ -206,10 +215,23 @@ Conversions: 1 oz = 28.35 g, 1 lb = 453.6 g, 1 kg = 1000 g, 1 tsp = 4.93 ml, 1 t
 - `meals`: the clock time of each meal and the minutes there are to cook it. `weekend_minutes` applies on
   Saturday and Sunday.
 - `plan_meals`: the meals the chef plans each day. Every day of a plan must fill each of them.
-- `avoid` and `allergies`: words. A word names a food when it is the food's id, one of its aliases, one of its
-  `tags`, or a whole word of its name (`"peanut"` names peanut butter by its tag; `"cilantro"` names cilantro).
-  A plan or a recipe that uses such a food (not as an optional ingredient) is refused. These are hard rules. A
-  vegetarian diet is `"avoid": ["meat", "poultry", "seafood"]`.
+- `avoid` and `allergies`: words. Case, spaces and plurals do not matter (`"Peanuts"` is `peanut`, `"tree nuts"`
+  is `tree-nut`). A word names a food when it is the food's id, one of its `tags`, or whole words of its name or
+  of one of its aliases (`"peanut"` names peanut butter; `"coriander"` names cilantro by its alias "coriander
+  leaves"). A few words stand for tags:
+
+  | Word | Tags |
+  |---|---|
+  | `dairy` | `milk` |
+  | `nuts` | `tree-nut`, `peanut` |
+  | `red meat` | `meat` |
+  | `vegetarian` | `meat`, `poultry`, `seafood` |
+  | `vegan` | `meat`, `poultry`, `seafood`, `milk`, `egg` |
+
+  A plan or a recipe that uses such a food (not as an optional ingredient) is refused: by `check`, `recipe
+  check` and `cook`, which changes nothing and exits with 1. These are hard rules. A word that names no food and
+  no tag is an error in `check`, `recipe check`, `brief` and `cook`: a misspelled allergy must never let the
+  food through. Fix the word in `profile.json`.
 - `heat`: `mild`, `medium` or `hot`. A rule for the chef.
 - `keep`: foods (id, name or alias) to always have, with the least amount in the pantry unit. When the plan
   would leave less than that, still good, at the end of the week, the grocery list tops it up in whole `buy`
@@ -242,7 +264,7 @@ Every change is written to a new file and renamed over `pantry.json`, so a crash
 
 One JSON object per line, each with `date` and `event`: `added`, `used`, `discarded` (with the amount and the
 lot's status, to count waste), `out`, `restocked`, `shopped` (with `plan`), `cooked` (with `plan`, `meal`,
-`recipe`, the lots used, what was short, and `leftover_lot`), `ate` (with `plan`, `meal`, `portion` and the
+`recipe`, `made` (the day the food came out), the lots used, what was short, and `leftover_lot`), `ate` (with `plan`, `meal`, `portion` and the
 owner's `nutrition`: kcal, protein, carbs, fat and fiber) and `rated`. The `ate` lines are what fitness will
 read.
 
@@ -252,7 +274,8 @@ All commands: `python3 -I scripts/kitchen.py <command>`. Dates are `YYYY-MM-DD`;
 amount is a number and a unit: `680g`, `1.5 lb`, `2 cups`, `12` (pieces). A food is a catalog id, name or alias,
 or a part of one that names a single food; when it could be several foods, the error lists them. Each command
 that changes the pantry takes `--date DATE` for the day it happened. Exit codes: 0 done, 1 `check` or
-`recipe check` found errors, 2 bad input (the message says what to fix, and nothing is changed).
+`recipe check` found errors, or a command was refused by the profile's restrictions; 2 bad input. On 1 and 2
+the message says what to fix, and nothing is changed.
 
 | Command | What it does |
 |---|---|
@@ -260,7 +283,7 @@ that changes the pantry takes `--date DATE` for the day it happened. Exit codes:
 | `pantry add "FOOD AMOUNT" ... [--storage PLACE] [--date DATE] [--use-by DATE] [--opened]` | Adds one lot per argument. Without an amount, one `buy` amount. A staple is not counted: adding one marks it back in stock. |
 | `pantry use FOOD AMOUNT` | Takes an amount out, from the lot with the earliest use-by date first. Logged as `used`. |
 | `pantry discard LOT [AMOUNT]` | Throws out a lot, or part of it. Logged as `discarded` with the amount, so waste can be counted later. |
-| `pantry open LOT` / `pantry move LOT PLACE` / `pantry set LOT AMOUNT` | Mark opened; move to another storage place; correct the amount (also sets `checked`). |
+| `pantry open LOT` / `pantry move LOT PLACE [--amount AMOUNT]` / `pantry set LOT AMOUNT` | Mark opened; move to another storage place (`--amount` moves only that much, as a new lot: thaw 340 g of a 680 g pack); correct the amount (also sets `checked`). |
 | `pantry out FOOD` / `pantry restock FOOD` | Mark a staple as out, or as back in stock. |
 | `pantry check` | The lots to look at now: expired, use-soon, and perishable lots not checked for 7 days. |
 | `starter` | The starter cart and the staples, each marked as on hand or not. Changes nothing. |
@@ -272,29 +295,38 @@ that changes the pantry takes `--date DATE` for the day it happened. Exit codes:
 | `cook PLAN DATE MEAL` | Cooks or eats that meal of the plan: takes the ingredients out of the pantry, adds the extra servings as a leftover lot, logs the owner's portion and its nutrition. Refuses a meal that is already logged. |
 | `cook --recipe ID --servings N [--portion P] [--date DATE]` | Cooks N servings of a recipe that is not in a plan. The household (`people`) eats now; the rest becomes a leftover lot. |
 | `rate RECIPE 1-5 [--note TEXT]` | Logs a rating. |
-| `recipe check FILE_OR_ID [--servings N] [--max-minutes M] [--min-protein G] [--kcal LO-HI] [--uses FOOD ...] [--meal MEAL] [--on DATE]` | Checks one recipe (see "Checking a recipe"). Exits with 1 when there are errors. |
+| `recipe check FILE_OR_ID [--servings N] [--max-minutes M] [--min-protein G] [--kcal LO-HI] [--uses FOOD ...] [--meal MEAL] [--on DATE] [--days 7]` | Checks one recipe (see "Checking a recipe"). Exits with 1 when there are errors. |
 
 PLAN is a plan folder or its `plan.json`.
 
+A plan is known in the log by its folder, relative to this folder (`plans/2026-12-14`), or by its full path
+when it is elsewhere. `check`, `build` and `shop` skip the meals of the plan that the log already shows as
+cooked or eaten: their food is out of the pantry already, and the leftovers of a cooked meal are the real
+leftover lot that `cook` made.
+
 `shop` adds what the checker computes from the pantry at that moment; that is the list in `grocery.md` unless
 the pantry changed since `build`. Food the list says to freeze goes into the freezer. A food the list says to
-buy closer to the day is not added: add it with `pantry add` when you buy it.
+buy closer to the day is its own line, and it is not added: add it with `pantry add` when you buy it.
 
 `cook` takes each counted food (not optional, not a staple) from the lots still good on that day, earliest
-use-by first, and marks an unopened lot opened when its class has `opened` days. What the pantry lacks is
-reported, not refused. For a `leftovers` meal it takes the servings from the leftover lot that the cooked meal
-made (the `cooked` line of the log names it) or from `lot N`.
+use-by first; a frozen lot counts as thawed. It opens lots as "Opening" above says. For a made-ahead recipe the
+food comes out the evening before (the log's `cooked` line says `made`), and the leftovers keep from that day.
+What the pantry lacks is reported, not refused. For a `leftovers` meal it takes the servings from the leftover
+lot that the cooked meal made (the `cooked` line of the log names it) or from `lot N`; when the lot has fewer
+servings, it logs the nutrition of what was eaten. `cook` and `shop` write the log line before the pantry, so a
+crash in between leaves the food in the pantry and a rerun is refused, instead of taking the food twice.
 
 ### Checking a recipe
 
 `recipe check` checks a recipe file before it goes into the library or a plan. The chef writes new recipes
 this way. **Errors**: a field rule of "Recipes" above (the id must match the file name), an unknown food, an
-amount that does not convert, a food in the profile's `avoid` or `allergies`, and each criterion given that it
+amount that does not convert, a food in the profile's `avoid` or `allergies`, an `avoid` or `allergies` word
+that names nothing, and each criterion given that it
 misses: protein per serving below `--min-protein`, kcal per serving outside `--kcal`, total minutes above
 `--max-minutes`, a `--uses` food not in its ingredients, a `--meal` not in its `meals`. The plan checker uses
 the same rules for every recipe a plan names. **Summary**: nutrition per serving; for `--servings` (default its
-own), which lots on `--on` give each counted food and what would be bought; the priority lots it uses; the
-staples it needs, and which of them are out.
+own), which lots on `--on` give each counted food and what would be bought; the priority lots it uses (over
+`--days` days from `--on`, as in the brief); the staples it needs, and which of them are out.
 
 ## A plan: `plans/<start date>/plan.json`
 
@@ -323,7 +355,8 @@ A meal takes only the fields shown here, and one entry per meal and day (`breakf
 - `leftovers`: eat leftovers of an earlier cooked meal of this plan (`"DATE MEAL"`), or of a leftover lot in
   the pantry (`"lot 12"`).
 - `items`: simple foods with no recipe, eaten as they are (yogurt, fruit, a shake). The amounts are for the
-  whole meal; the owner's portion is the owner's share.
+  whole meal; the owner's portion is the owner's share. An optional `name` ("Greek yogurt with berries") is its
+  title in `menu.md` and on the calendar.
 - `out`: the meal is eaten away from home. No shopping and no nutrition for it.
 
 `servings` is how many servings are eaten at the meal (default: `people`). `portion` is how many of them the
@@ -332,10 +365,11 @@ owner eats (default 1). The owner's nutrition for the day is the sum of the port
 ## The checker
 
 `check` plays the week day by day against the pantry. Each meal takes its ingredients from the lots that are
-still good on that day, earliest use-by first. A shortfall of at most 3% of the needed amount counts as
-covered (5 oz of arugula is 141.75 g; a recipe that asks for 142 g does not buy another bag). What the pantry
-cannot give is bought on the `shop` date, in
-whole `buy` amounts. The bought food is then a lot like any other, so a food bought on Sunday and needed on
+still good on that day, earliest use-by first (a made-ahead recipe: the evening before). A shortfall of at
+most 3% of the needed amount counts as covered (5 oz of arugula is 141.75 g; a recipe that asks for 142 g does
+not buy another bag). What the pantry cannot give is bought on the `shop` date, in whole `buy` amounts, with the
+same 3% allowed (283.5 g short of a 283 g pint buys one pint). A meal that uses part of a frozen lot thaws only
+that part; the rest stays frozen. The bought food is then a lot like any other, so a food bought on Sunday and needed on
 Friday must still be good on Friday.
 
 **Errors** (the plan is refused):
@@ -343,12 +377,14 @@ Friday must still be good on Friday.
 - unknown recipe or food; an amount that does not convert; a field that is wrong or missing;
 - a date outside the plan; two entries for one meal; a planned meal (`plan_meals`) missing on a day;
 - leftovers that are not there yet, are eaten after they spoil, or are eaten more than were made;
-- a food in `avoid` or `allergies`.
+- a food in `avoid` or `allergies`, also in the recipe of a `"lot N"` leftover lot; a word in `avoid` or
+  `allergies` that names no food and no tag.
 
 **Warnings** (the plan can be built; fix them when you can):
 
-- **waste**: a perishable lot that spoils during the week with an amount the plan does not use (a crumb under
-  1% of a `buy` amount, or under a quarter serving of leftovers, does not count);
+- **waste**: a perishable lot that spoils during the week with an amount the plan does not use (less than
+  15 g or ml or 5% of a `buy` amount, whichever is more, less than half a piece, or less than a quarter serving
+  of leftovers, does not count);
 - **spoils before use**: a food bought on the shop date that is not good on the day it is needed. When its
   class has freezer days, the grocery list says to freeze it on the shop day and the checker plays it as frozen
   (the meal gets a thaw reminder). Otherwise the list says to buy it closer to the day, between the first day it
@@ -356,7 +392,9 @@ Friday must still be good on Friday.
 - **calories** outside 10% of the target, or **protein** below 90% of the target, on a day with no `out` meal;
 - **time**: a recipe's total minutes (its active minutes when it is made ahead) longer than the minutes the
   profile gives that meal on that day;
-- **variety**: one recipe cooked twice; one cuisine three cooked meals in a row; one protein on three days in a row.
+- **variety**: one recipe cooked twice; one cuisine three cooked meals in a row; one protein on three days in a row;
+- **meal**: a recipe planned at a meal that is not in its `meals` ("egg-greens-scramble is for breakfast, planned
+  at lunch").
 
 **Summary**: the owner's calories, protein, carbs, fat and fiber per day against the targets; the pantry lots
 the plan uses and when; the grocery list by store section, with the day each food is first needed; the
@@ -367,15 +405,18 @@ JSON object.
 
 - `check.txt`: the checker's report.
 - `grocery.md`: one checkbox per food, grouped by store section, with the packs to buy, the day it is first
-  needed, and when to freeze it or buy it later. Staples that are out are on it too.
-- `menu.md`: each day and meal with the recipe's ingredients scaled to the servings cooked (in kitchen units),
-  the steps, the owner's portion and its nutrition, the day's totals, and when to thaw.
+  needed, and how many to freeze on the shop day. What to buy closer to the day is a line of its own. Staples
+  that are out are on it too.
+- `menu.md`: each day and meal with the recipe's ingredients scaled to the servings cooked (whole grams and
+  millilitres, or the recipe's cups and spoons), the steps, the owner's portion and its nutrition, the day's
+  totals, and what to thaw: the amount, the lot, and the command (`pantry move 1 fridge --amount 340g`). A meal
+  already logged is marked "(logged)".
 - `week.ics` (RFC 5545, floating local times, stable ids so a new import replaces the old events): a cooking
   event per cooked meal that ends at the meal time and starts the recipe's total minutes before, with the
   ingredients and steps; for a made-ahead recipe, the work at 20:00 the evening before (its active minutes) and a
   short event at the meal; a short event for each leftovers or items meal; the shopping trip at the profile's
-  shop time on the shop date, with the list; and a thaw reminder at 20:00 the evening before any meal that uses
-  a frozen lot.
+  shop time on the shop date, with the list; and a thaw reminder at 20:00 the evening before the day a frozen
+  lot is cooked (for a made-ahead recipe, two evenings before the meal).
 
 ## The brief
 
@@ -392,8 +433,10 @@ JSON object.
   recipe.
 
 A priority lot is a lot that is still good on the start date and is use-soon, peak, or spoils by the last day.
-A food is covered when the pantry has the whole amount the recipe (as written) needs on the start date; the
-counted foods leave out staples and optional ingredients.
+The brief, its score and gaps, and `recipe check` use this one definition. A food is covered when the pantry has
+the whole amount the recipe (as written) needs on the start date; the counted foods leave out staples and
+optional ingredients. A food the pantry covers in part is listed as such ("chicken-thigh (lot 1 gives 400 g of
+680 g; buy the rest)"), not as one to buy.
 
 The score is a guide for the chef, not a rule:
 

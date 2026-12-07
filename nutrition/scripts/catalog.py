@@ -222,24 +222,82 @@ def friendly(amount: float, unit: str) -> str:
             text = "a pinch of" if unit == "tsp" else "1/4"
         return f"{text} {unit}" if unit != "cup" or amount <= 1.125 else f"{text} cups"
     if unit in ("g", "ml"):
-        shown = round(amount / 5) * 5 if amount >= 50 else round(amount)
-        return f"{number(max(shown, 1))} {unit}"
+        return f"{number(max(round(amount), 1))} {unit}"
     if unit == "each":
         return number(max(round(amount * 2) / 2, 0.5))
     return f"{number(round(amount, 2))} {unit}"
 
 
+SYNONYMS = {
+    "dairy": ["milk"],
+    "nut": ["tree-nut", "peanut"],
+    "tree-nut": ["tree-nut"],
+    "red-meat": ["meat"],
+    "vegetarian": ["meat", "poultry", "seafood"],
+    "vegan": ["meat", "poultry", "seafood", "milk", "egg"],
+}
+
+
+def singular(word: str) -> str:
+    if len(word) <= 3 or word.endswith("ss"):
+        return word
+    if word.endswith("ies"):
+        return word[:-3] + "y"
+    if word.endswith(("oes", "ses", "xes", "ches", "shes")):
+        return word[:-2]
+    return word[:-1] if word.endswith("s") else word
+
+
+def word_terms(word: str):
+    """(forms, tags) of a profile word: the word and its singular, matched against a food's id, tags, name and
+    aliases; and the tags its synonyms stand for, matched against tags only."""
+    key = "-".join(word.lower().split())
+    forms = list(dict.fromkeys(f for f in (key, singular(key)) if f))
+    tags = list(dict.fromkeys(t for f in forms for t in SYNONYMS.get(f, [])))
+    return forms, tags
+
+
+def term_matches(food: dict, term: str) -> bool:
+    if term == food["id"] or term in food.get("tags", []):
+        return True
+    phrase = re.compile(r"\b" + re.escape(term.replace("-", " ")) + r"(s|es)?\b")
+    texts = [food["name"].lower().replace("-", " "), *(a.lower().replace("-", " ") for a in food.get("aliases", []))]
+    return any(phrase.search(text) for text in texts)
+
+
 def matches_word(food: dict, word: str) -> bool:
-    """Whether a word from the profile's avoid or allergies list names this food: its id, an alias, a tag, or a
-    whole word of its name."""
-    word = " ".join(word.lower().split())
-    if not word:
-        return False
-    if word.replace(" ", "-") == food["id"] or word in (a.lower() for a in food.get("aliases", [])):
-        return True
-    if word in food.get("tags", []):
-        return True
-    return word in re.findall(r"[a-z0-9]+(?:[-'][a-z0-9]+)*", food["name"].lower())
+    """Whether a word from the profile's avoid or allergies list names this food: its id, a tag, or whole words of
+    its name or of an alias, after plurals and synonyms (README, "The owner's settings")."""
+    forms, tags = word_terms(word)
+    return any(term_matches(food, f) for f in forms) or any(t in food.get("tags", []) for t in tags)
+
+
+def profile_problems(cat, profile: dict) -> list:
+    """(rule, message) for each allergy or avoid word that names no food and no tag: a word that matches
+    nothing would let the food it meant through."""
+    problems = []
+    for key, label in (("allergies", "allergy"), ("avoid", "avoid")):
+        words = profile.get(key) or []
+        if not isinstance(words, list) or not all(isinstance(w, str) for w in words):
+            problems.append(("profile", f"profile.json {key} must be a list of words"))
+            continue
+        for word in words:
+            forms, tags = word_terms(word)
+            if any(t in TAGS for t in forms + tags) or any(matches_word(f, word) for f in cat["foods"].values()):
+                continue
+            problems.append(("profile", f"{label} word '{word}' matches no food or tag; use a food's name or one "
+                                        f"of: {', '.join(TAGS)}"))
+    return problems
+
+
+class Refused(InputError):
+    """A request the profile's restrictions forbid (exit code 1)."""
+
+
+def refuse_profile(cat, profile: dict):
+    problems = profile_problems(cat, profile)
+    if problems:
+        raise Refused("; ".join(m for _, m in problems))
 
 
 def kcal_problem(food: dict):

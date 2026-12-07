@@ -72,10 +72,11 @@ def pantry_add(cat, pantry, args, day):
         place = args.storage or food["storage"]
         pt.check_place(cat, item, place)
         use_by = pt.parse_date(args.use_by).isoformat() if args.use_by else None
-        lot = pt.new_lot(pantry, day, item=item, amount=round(quantity, 4), storage=place, use_by=use_by,
+        lot = pt.add_lot(cat, pantry, day, item, quantity, place, use_by=use_by,
                          opened=day.isoformat() if args.opened else None)
         lines.append(f"lot {lot['id']}: {fmt(cat, item, quantity)} {food['name']} {pt.place_phrase(place)}, "
-                     f"use by {pt.use_by(cat, lot)}")
+                     f"use by {pt.use_by(cat, lot)}"
+                     + (" (the printed date does not count in the freezer)" if use_by and place == "freezer" else ""))
         events.append(event(day, "added", lot=lot["id"], item=item, amount=lot["amount"], unit=food["unit"],
                             storage=place))
     return lines, events
@@ -149,6 +150,17 @@ def pantry_open(cat, pantry, args, day):
 
 def pantry_move(cat, pantry, args, day):
     lot = pt.find_lot(pantry, args.lot)
+    if args.amount:
+        if pt.is_leftover(lot):
+            raise InputError(f"lot {lot['id']} is leftovers; leftovers stay in the fridge")
+        quantity = lot_quantity(cat, lot, [args.amount])
+        if quantity > lot["amount"] + EPS:
+            raise InputError(f"lot {lot['id']} has only {pt.lot_amount(cat, lot)}")
+        if quantity < lot["amount"] - EPS:
+            pt.check_place(cat, lot["item"], args.place)
+            if args.place == lot["storage"]:
+                raise InputError(f"lot {lot['id']} is already in the {args.place}")
+            lot = pt.split_lot(pantry, lot, quantity)
     pt.move(cat, lot, args.place, day)
     where = pt.place_phrase(args.place)
     return [f"lot {lot['id']} ({pt.lot_name(cat, lot)}) is {where}; use by {pt.use_by(cat, lot)}"], []
@@ -224,9 +236,7 @@ def run_pantry(cat, kitchen, args):
         lines, events = pantry_use(cat, pantry, args.words, day)
     else:
         lines, events = handlers[args.action](cat, pantry, args, day)
-    pt.save_pantry(kitchen, pantry)
-    for ev in events:
-        pt.append_log(kitchen, ev)
+    commit(kitchen, pantry, events)
     say(lines)
     return 0
 
@@ -284,37 +294,49 @@ def run_brief(cat, kitchen, args):
     return 0
 
 
+def plan_state(cat, kitchen, plan_arg):
+    """(plan, plan key, profile, pantry, log, check result) for a plan argument."""
+    plan = week.load_plan(plan_arg)
+    key = week.plan_key(plan_arg)
+    profile, pantry, log = pt.load_profile(kitchen), pt.load_pantry(kitchen), pt.read_log(kitchen)
+    return plan, key, profile, pantry, log, week.check(cat, profile, pantry, plan, log, key)
+
+
 def run_check(cat, kitchen, args):
-    plan = week.load_plan(args.plan)
-    res = week.check(cat, pt.load_profile(kitchen), pt.load_pantry(kitchen), plan)
+    res = plan_state(cat, kitchen, args.plan)[-1]
     print(week.to_json(res) if args.json else week.report_text(res, str(week.plan_path(args.plan))), end="")
     return 1 if res["errors"] else 0
 
 
 def run_build(cat, kitchen, args):
-    res = week.build(cat, pt.load_profile(kitchen), pt.load_pantry(kitchen), week.plan_path(args.plan))
+    res = week.build(cat, pt.load_profile(kitchen), pt.load_pantry(kitchen), week.plan_path(args.plan),
+                     pt.read_log(kitchen))
     folder = week.plan_path(args.plan).parent
     say([f"wrote {folder}/check.txt, grocery.md, menu.md and week.ics",
          f"{len(res['records'])} meals, {len(res['grocery'])} grocery items, {len(res['warnings'])} warnings"])
     return 0
 
 
-def logged(log, plan_start, name, **match) -> list:
-    return [e for e in log if e.get("event") == name and e.get("plan") == plan_start
+def logged(log, plan_id, name, **match) -> list:
+    return [e for e in log if e.get("event") == name and e.get("plan") == plan_id
             and all(e.get(k) == v for k, v in match.items())]
+
+
+def commit(kitchen, pantry, events):
+    """Write the log first, then the pantry: a crash in between leaves food in the pantry that a rerun refuses to
+    take twice, rather than food taken out with nothing logged."""
+    for ev in events:
+        pt.append_log(kitchen, ev)
+    pt.save_pantry(kitchen, pantry)
 
 
 def run_shop(cat, kitchen, args):
     day = the_date(args.date)
-    plan = week.load_plan(args.plan)
-    log = pt.read_log(kitchen)
-    pantry = pt.load_pantry(kitchen)
-    res = week.check(cat, pt.load_profile(kitchen), pantry, plan)
+    plan, key, profile, pantry, log, res = plan_state(cat, kitchen, args.plan)
     if res["errors"]:
         raise InputError(f"the plan has {len(res['errors'])} errors; fix it before shopping (run check)")
-    start = res["start"].isoformat()
-    if logged(log, start, "shopped"):
-        raise InputError(f"the plan {start} was already shopped (see kitchen/log.jsonl); add more with pantry add")
+    if logged(log, key, "shopped"):
+        raise InputError(f"the plan {key} was already shopped (see kitchen/log.jsonl); add more with pantry add")
     lines, lots, restocked, later = [], [], [], []
     for line in res["grocery"]:
         item = line["item"]
@@ -325,19 +347,18 @@ def run_shop(cat, kitchen, args):
             lines.append(f"restocked {line['name']}")
             continue
         if line["late"]:
-            later.append(item)
-            lines.append(f"not added: {line['name']} is to be bought closer to the day; add it with pantry add "
-                         "when you buy it")
+            later.append({"item": item, "packs": line["packs"]})
+            lines.append(f"not added: {line['packs']} × {line['label']} {line['name']} to buy closer to the day; "
+                         "add it with pantry add when you buy it")
             continue
         fresh = line["packs"] - line["freeze_packs"]
         for packs, place in ((fresh, cat["foods"][item]["storage"]), (line["freeze_packs"], "freezer")):
             if packs:
-                lot = pt.new_lot(pantry, day, item=item, amount=packs * line["buy"], storage=place)
+                lot = pt.add_lot(cat, pantry, day, item, packs * line["buy"], place)
                 lots.append({"lot": lot["id"], "item": item, "amount": lot["amount"], "storage": place})
                 lines.append(f"lot {lot['id']}: {fmt(cat, item, lot['amount'])} {line['name']} "
                              f"{pt.place_phrase(place)}")
-    pt.save_pantry(kitchen, pantry)
-    pt.append_log(kitchen, event(day, "shopped", plan=start, lots=lots, restocked=restocked, later=later))
+    commit(kitchen, pantry, [event(day, "shopped", plan=key, lots=lots, restocked=restocked, later=later)])
     say(lines or ["nothing to buy"])
     return 0
 
@@ -346,23 +367,26 @@ def rounded(n: dict) -> dict:
     return {k: round(v, 1) for k, v in n.items()}
 
 
-def cook_recipe(cat, pantry, recipe, cook, day):
-    """Take a recipe's foods out of the pantry for `cook` servings. Returns (used, short, lines)."""
-    factor = cook / recipe["servings"]
+def take_foods(cat, pantry, needs, day):
+    """Take [(item, amount)] out of the pantry from lots good on the day (frozen lots count as thawed).
+    Returns (used, short, lines)."""
     used, short, lines = [], [], []
-    for ing in recipe["ingredients"]:
-        food = cat["foods"][ing["item"]]
-        if ing.get("optional") or food.get("staple"):
-            continue
-        need = catalog.ingredient_amount(cat, ing, factor)
-        taken, missing = pt.draw(cat, pantry, ing["item"], need, day)
+    for item, need in needs:
+        food = cat["foods"][item]
+        taken, missing = pt.draw(cat, pantry, item, need, day)
         for lot, part in taken:
-            used.append({"lot": lot["id"], "item": ing["item"], "amount": round(part, 4)})
-            lines.append(f"took {fmt(cat, ing['item'], part)} {food['name']} from lot {lot['id']}")
+            used.append({"lot": lot["id"], "item": item, "amount": round(part, 4)})
+            lines.append(f"took {fmt(cat, item, part)} {food['name']} from lot {lot['id']}")
         if missing:
-            short.append({"item": ing["item"], "amount": round(missing, 4)})
-            lines.append(f"short: {fmt(cat, ing['item'], missing)} {food['name']} was not in the pantry")
+            short.append({"item": item, "amount": round(missing, 4)})
+            lines.append(f"short: {fmt(cat, item, missing)} {food['name']} was not in the pantry")
     return used, short, lines
+
+
+def recipe_needs(cat, recipe, cook):
+    factor = cook / recipe["servings"]
+    return [(ing["item"], catalog.ingredient_amount(cat, ing, factor)) for ing in recipe["ingredients"]
+            if not ing.get("optional") and not cat["foods"][ing["item"]].get("staple")]
 
 
 def leftover_lot(pantry, recipe, servings, day):
@@ -370,8 +394,25 @@ def leftover_lot(pantry, recipe, servings, day):
                       use_by=(day + timedelta(days=recipe["keeps_days"])).isoformat())
 
 
+def usable_recipe(cat, profile, recipe_id):
+    """The recipe, after its rules and the profile's restrictions. A restriction refuses with exit code 1."""
+    recipe = cat["recipes"][recipe_id]
+    problems = catalog.recipe_problems(cat, recipe, profile)
+    hits = [m for rule, m in problems if rule in ("allergy", "avoid")]
+    if hits:
+        raise catalog.Refused(f"recipe {recipe_id}: " + "; ".join(hits))
+    if problems:
+        raise InputError(f"recipe {recipe_id}: {problems[0][1]}")
+    return recipe
+
+
+def portion_of(cat, recipe, portion):
+    return {k: v * portion for k, v in catalog.recipe_serving(cat, recipe).items()}
+
+
 def run_cook(cat, kitchen, args):
     profile = pt.load_profile(kitchen)
+    catalog.refuse_profile(cat, profile)
     pantry = pt.load_pantry(kitchen)
     if args.recipe:
         if args.target:
@@ -382,30 +423,28 @@ def run_cook(cat, kitchen, args):
     plan_arg, day_text, meal = args.target
     day = pt.parse_date(day_text)
     plan = week.load_plan(plan_arg)
+    key = week.plan_key(plan_arg)
     entry = week.find_entry(cat, profile, plan, day, meal)
-    start = plan["start"]
     log = pt.read_log(kitchen)
-    if logged(log, start, "cooked", date=day.isoformat(), meal=meal) or \
-            logged(log, start, "ate", date=day.isoformat(), meal=meal):
-        raise InputError(f"{day} {meal} of the plan {start} is already logged")
-    where = {"plan": start, "date": day.isoformat(), "meal": meal}
+    if logged(log, key, "cooked", date=day.isoformat(), meal=meal) or \
+            logged(log, key, "ate", date=day.isoformat(), meal=meal):
+        raise InputError(f"{day} {meal} of the plan {key} is already logged")
+    where = {"plan": key, "date": day.isoformat(), "meal": meal}
     events, lines = [], []
     if entry["kind"] == "out":
         raise InputError(f"{day} {meal} is eaten out ({entry['out']}); there is nothing to cook")
     if entry["kind"] == "recipe":
-        recipe = cat["recipes"][entry["recipe"]]
-        problems = catalog.recipe_problems(cat, recipe)
-        if problems:
-            raise InputError(f"recipe {recipe['id']}: {problems[0][1]}")
-        used, short, lines = cook_recipe(cat, pantry, recipe, entry["cook"], day)
+        recipe = usable_recipe(cat, profile, entry["recipe"])
+        made = day - timedelta(days=1) if recipe["minutes"].get("ahead") else day
+        used, short, lines = take_foods(cat, pantry, recipe_needs(cat, recipe, entry["cook"]), made)
         extra = entry["cook"] - entry["servings"]
-        lot = leftover_lot(pantry, recipe, extra, day) if extra > EPS else None
+        lot = leftover_lot(pantry, recipe, extra, made) if extra > EPS else None
         if lot:
             lines.append(f"lot {lot['id']}: {number(extra)} servings of leftovers, use by {lot['use_by']}")
+        eaten = portion_of(cat, recipe, entry["portion"])
         events.append(event(day, "cooked", **where, recipe=recipe["id"], cook=entry["cook"],
-                            servings=entry["servings"], used=used, short=short,
+                            servings=entry["servings"], made=made.isoformat(), used=used, short=short,
                             leftover_lot=lot["id"] if lot else None))
-        eaten = {k: v * entry["portion"] for k, v in catalog.recipe_serving(cat, recipe).items()}
         events.append(event(day, "ate", **where, recipe=recipe["id"], portion=entry["portion"],
                             nutrition=rounded(eaten)))
     elif entry["kind"] == "leftovers":
@@ -414,7 +453,7 @@ def run_cook(cat, kitchen, args):
             lot = pt.find_lot(pantry, ref[4:])
         else:
             ref_day, ref_meal = ref.split()
-            source = logged(log, start, "cooked", date=ref_day, meal=ref_meal)
+            source = logged(log, key, "cooked", date=ref_day, meal=ref_meal)
             if not source:
                 raise InputError(f"{ref} of this plan has not been cooked yet, so there are no leftovers from it")
             lot_id = source[-1].get("leftover_lot")
@@ -425,6 +464,7 @@ def run_cook(cat, kitchen, args):
                 raise InputError(f"the leftovers of {ref} (lot {lot_id}) are no longer in the pantry")
         if not pt.is_leftover(lot):
             raise InputError(f"lot {lot['id']} is not leftovers")
+        recipe = usable_recipe(cat, profile, lot["recipe"])
         if pt.use_by(cat, lot) < day:
             lines.append(f"warning: lot {lot['id']} was good until {pt.use_by(cat, lot)}")
         took = min(lot["servings"], entry["servings"])
@@ -434,33 +474,22 @@ def run_cook(cat, kitchen, args):
         if lot["servings"] <= EPS:
             pantry["lots"].remove(lot)
         lines.append(f"ate {number(took)} servings of leftovers from lot {lot['id']}")
-        recipe = cat["recipes"][lot["recipe"]]
-        eaten = {k: v * entry["portion"] for k, v in catalog.recipe_serving(cat, recipe).items()}
+        eaten = portion_of(cat, recipe, entry["portion"] * took / entry["servings"])
         events.append(event(day, "ate", **where, recipe=recipe["id"], lot=lot["id"], servings=took,
                             portion=entry["portion"], nutrition=rounded(eaten)))
     else:
-        eaten, used, short = catalog.zero(), [], []
+        eaten = catalog.zero()
         for it in entry["items"]:
-            food = cat["foods"][it["item"]]
-            if it["optional"]:
-                continue
-            catalog.add_nutrition(eaten, catalog.nutrition(cat, it["item"], it["amount"]),
-                                  entry["portion"] / entry["servings"])
-            if food.get("staple"):
-                continue
-            taken, missing = pt.draw(cat, pantry, it["item"], it["amount"], day)
-            for lot, part in taken:
-                used.append({"lot": lot["id"], "item": it["item"], "amount": round(part, 4)})
-                lines.append(f"took {fmt(cat, it['item'], part)} {food['name']} from lot {lot['id']}")
-            if missing:
-                short.append({"item": it["item"], "amount": round(missing, 4)})
-                lines.append(f"short: {fmt(cat, it['item'], missing)} {food['name']} was not in the pantry")
+            if not it["optional"]:
+                catalog.add_nutrition(eaten, catalog.nutrition(cat, it["item"], it["amount"]),
+                                      entry["portion"] / entry["servings"])
+        needs = [(it["item"], it["amount"]) for it in entry["items"]
+                 if not it["optional"] and not cat["foods"][it["item"]].get("staple")]
+        used, short, lines = take_foods(cat, pantry, needs, day)
         events.append(event(day, "ate", **where, items=[i["item"] for i in entry["items"]], used=used,
                             short=short, portion=entry["portion"], servings=entry["servings"],
                             nutrition=rounded(eaten)))
-    pt.save_pantry(kitchen, pantry)
-    for ev in events:
-        pt.append_log(kitchen, ev)
+    commit(kitchen, pantry, events)
     say(lines + [f"logged {day} {meal}: your portion {week.nutrition_line(eaten)}"])
     return 0
 
@@ -472,23 +501,19 @@ def cook_free(cat, kitchen, profile, pantry, args):
         raise InputError("--servings N is required: the servings to cook")
     if args.portion <= 0:
         raise InputError("--portion must be more than 0")
-    recipe = cat["recipes"][args.recipe]
-    problems = catalog.recipe_problems(cat, recipe)
-    if problems:
-        raise InputError(f"recipe {recipe['id']}: {problems[0][1]}")
+    recipe = usable_recipe(cat, profile, args.recipe)
     day = the_date(args.date)
-    used, short, lines = cook_recipe(cat, pantry, recipe, args.servings, day)
+    used, short, lines = take_foods(cat, pantry, recipe_needs(cat, recipe, args.servings), day)
     eaten_now = min(args.servings, max(profile.get("people", 1), args.portion))
     extra = args.servings - eaten_now
     lot = leftover_lot(pantry, recipe, extra, day) if extra > EPS else None
     if lot:
         lines.append(f"lot {lot['id']}: {number(extra)} servings of leftovers, use by {lot['use_by']}")
-    eaten = {k: v * args.portion for k, v in catalog.recipe_serving(cat, recipe).items()}
-    pt.save_pantry(kitchen, pantry)
-    pt.append_log(kitchen, event(day, "cooked", plan=None, recipe=recipe["id"], cook=args.servings,
-                                 servings=eaten_now, used=used, short=short, leftover_lot=lot["id"] if lot else None))
-    pt.append_log(kitchen, event(day, "ate", plan=None, recipe=recipe["id"], portion=args.portion,
-                                 nutrition=rounded(eaten)))
+    eaten = portion_of(cat, recipe, args.portion)
+    commit(kitchen, pantry, [
+        event(day, "cooked", plan=None, recipe=recipe["id"], cook=args.servings, servings=eaten_now, used=used,
+              short=short, leftover_lot=lot["id"] if lot else None),
+        event(day, "ate", plan=None, recipe=recipe["id"], portion=args.portion, nutrition=rounded(eaten))])
     say(lines + [f"logged {recipe['id']}: your portion {week.nutrition_line(eaten)}"])
     return 0
 
@@ -540,9 +565,11 @@ def run_recipe(cat, kitchen, args):
         criteria["meal"] = args.meal
     if args.servings is not None and args.servings <= 0:
         raise InputError("--servings must be more than 0")
+    if not 1 <= args.days <= week.MAX_DAYS:
+        raise InputError(f"--days must be from 1 to {week.MAX_DAYS}")
     profile = pt.load_profile(kitchen)
     res = week.recipe_report(cat, profile, pt.load_pantry(kitchen), recipe, file_id, the_date(args.on), criteria,
-                             args.servings)
+                             args.servings, args.days)
     print(week.recipe_report_text(cat, res), end="")
     return 1 if res["errors"] else 0
 
@@ -571,6 +598,7 @@ def build_parser():
     a = acts.add_parser("move", help="move a lot to another place")
     a.add_argument("lot")
     a.add_argument("place")
+    a.add_argument("--amount", help="move only this much (splits the lot), like 340g")
     a = acts.add_parser("set", help="correct the amount of a lot")
     a.add_argument("lot")
     a.add_argument("amount", nargs="+")
@@ -617,6 +645,7 @@ def build_parser():
     a.add_argument("--uses", nargs="+", help="foods it must use")
     a.add_argument("--meal", help="a meal it must suit")
     a.add_argument("--on", help="the pantry date (default today)")
+    a.add_argument("--days", type=int, default=7, help="the days in which a lot counts as priority (default 7)")
     return p
 
 
@@ -630,6 +659,9 @@ def main(argv=None) -> int:
     try:
         cat = catalog.load()
         return COMMANDS[args.command](cat, pt.kitchen_dir(), args)
+    except catalog.Refused as error:
+        print(f"refused: {error}", file=sys.stderr)
+        return 1
     except InputError as error:
         print(f"error: {error}", file=sys.stderr)
         return 2

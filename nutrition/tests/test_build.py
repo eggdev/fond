@@ -91,7 +91,8 @@ def test_menu_md(built, cat):
     assert "Your portion (1.5 of 2 servings): 853 kcal" in text
     assert "### Lunch, 12:30: leftovers of 2026-12-07 dinner: Lemon chicken" in text
     assert "### Lunch, 12:30: out: Lunch with Sam; tacos, maybe" in text
-    assert "Thaw the evening before: move chicken thighs, boneless skinless (lot 1) from the freezer" in text
+    assert ("Thaw on Sun 12-06 evening: move 680 g chicken thighs, boneless skinless from lot 1 to the fridge: "
+            "`pantry move 1 fridge`.") in text
     assert "cilantro" not in text
     assert re.search(r"Day total: \d+ kcal .*% of kcal", text)
 
@@ -170,3 +171,33 @@ def test_made_ahead_recipe_gets_an_evening_prep_event(cat, profile, tmp_path):
     assert (eat["DTSTART"], eat["DTEND"]) == ("20261207T073000", "20261207T074500")
     menu = (tmp_path / "menu.md").read_text()
     assert "Make it ahead, the evening before: 5 minutes of work, 480 minutes in all." in menu
+
+
+def test_items_meal_name_and_thaw_for_a_made_ahead_recipe(cat, profile, tmp_path):
+    profile["plan_meals"] = ["breakfast", "lunch"]
+    pantry = empty_pantry()
+    add_lot(pantry, "blueberries", 340, storage="freezer")
+    p = plan([meal("2026-12-07", "breakfast", recipe="yogurt-oats", servings=1),
+              meal("2026-12-07", "lunch", name="Yogurt and berries", servings=1,
+                   items=[{"item": "greek-yogurt", "amount": 200, "unit": "g"}])])
+    (tmp_path / "plan.json").write_text(json.dumps(p))
+    week.build(cat, profile, pantry, tmp_path / "plan.json")
+    found = {e["UID"]: e for e in events((tmp_path / "week.ics").read_bytes().decode())}
+    assert found["2026-12-07-2026-12-07-breakfast-thaw@fond-nutrition"]["DTSTART"] == "20261205T200000"
+    assert found["2026-12-07-2026-12-07-lunch@fond-nutrition"]["SUMMARY"] == "Lunch: Yogurt and berries"
+    menu = (tmp_path / "menu.md").read_text()
+    assert "### Lunch, 12:30: Yogurt and berries" in menu
+    assert ("Thaw on Sat 12-05 evening: move 75 g blueberries from lot 1 to the fridge: "
+            "`pantry move 1 fridge --amount 75g`.") in menu
+
+
+def test_one_piece_names():
+    assert week.one_piece("lemons") == "lemon"
+    assert week.one_piece("eggs, large") == "egg, large"
+    assert week.one_piece("light tuna, canned in water") == "light tuna, canned in water"
+
+
+def test_name_is_only_for_items_meals(cat, profile):
+    profile["plan_meals"] = ["dinner"]
+    res = week.check(cat, profile, empty_pantry(), plan([meal("2026-12-07", "dinner", out="x", name="Out")]))
+    assert "name is only for an items meal" in res["errors"][0]["message"]

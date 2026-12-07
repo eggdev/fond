@@ -1,6 +1,7 @@
 """The owner's state in kitchen/: the pantry (lots, their use-by dates and status), the profile and the log.
 Set FOND_KITCHEN to use another state folder (the tests do this)."""
 import json
+import math
 import os
 import sys
 from datetime import date, timedelta
@@ -121,14 +122,21 @@ def use_by(cat, lot) -> date:
     return min(dates)
 
 
+def ripen_factor(place: str) -> int:
+    return 2 if place == "fridge" else 1
+
+
 def peak(cat, lot):
-    """The day a ripening food is at its best: purchase + `ripens` days, doubled in the fridge."""
+    """The day a ripening food is at its best (the lot's `peak`, set when it is added and moved). None in the
+    freezer, where it does not ripen."""
     if is_leftover(lot) or lot["storage"] == "freezer":
         return None
+    if lot.get("peak"):
+        return parse_date(lot["peak"])
     ripens = cat["foods"][lot["item"]].get("ripens")
     if not ripens:
         return None
-    return parse_date(lot["added"]) + timedelta(days=ripens * (2 if lot["storage"] == "fridge" else 1))
+    return parse_date(lot["added"]) + timedelta(days=ripens * ripen_factor(lot["storage"]))
 
 
 def status(cat, lot, day: date) -> str:
@@ -181,6 +189,30 @@ def new_lot(pantry: dict, day: date, **fields) -> dict:
     return lot
 
 
+def add_lot(cat, pantry: dict, day: date, item: str, amount: float, storage: str, **fields) -> dict:
+    """A new lot of a food bought or found on `day`. A ripening food gets its peak date; a lot that goes straight
+    into the freezer keeps no printed date and keeps its ripening days for when it comes out."""
+    if storage == "freezer":
+        fields["use_by"] = None
+    lot = new_lot(pantry, day, item=item, amount=round(amount, 4), storage=storage, **fields)
+    ripens = cat["foods"][item].get("ripens")
+    if ripens:
+        if storage == "freezer":
+            lot["ripen_left"] = ripens
+        else:
+            lot["peak"] = (day + timedelta(days=ripens * ripen_factor(storage))).isoformat()
+    return lot
+
+
+def split_lot(pantry: dict, lot: dict, amount: float) -> dict:
+    """Take `amount` out of a lot into a new lot with the same fields and a new id."""
+    part = dict(lot, id=pantry["next_id"], amount=round(amount, 4))
+    pantry["next_id"] += 1
+    lot["amount"] = round(lot["amount"] - amount, 4)
+    pantry["lots"].append(part)
+    return part
+
+
 def find_lot(pantry: dict, lot_id) -> dict:
     try:
         lot_id = int(str(lot_id).removeprefix("lot").strip())
@@ -192,9 +224,22 @@ def find_lot(pantry: dict, lot_id) -> dict:
     raise InputError(f"there is no lot {lot_id} in the pantry (see `pantry list`)")
 
 
-def open_lot(cat, lot, day: date):
-    if not is_leftover(lot) and not lot.get("opened") and shelf_class(cat, lot).get("opened"):
+def open_lot(cat, pantry, lot, taken: float, day: date):
+    """Mark the opened part of a lot after `taken` came out of it. A food counted in pieces is never opened (each
+    piece is its own package). Otherwise only the partly used pack is opened: the whole packs left stay in the
+    unopened lot, and the rest of the opened pack becomes a new opened lot."""
+    food = cat["foods"][lot["item"]]
+    if lot.get("opened") or food["unit"] == "each" or not shelf_class(cat, lot).get("opened"):
+        return
+    pack = food["buy"]["amount"]
+    rest = (-taken) % pack
+    if rest < EPS or rest > pack - EPS:
+        return
+    rest = min(rest, lot["amount"])
+    if lot["amount"] - rest <= EPS:
         lot["opened"] = day.isoformat()
+    else:
+        split_lot(pantry, lot, rest)["opened"] = day.isoformat()
 
 
 DRAW_SLACK = 0.03  # share of a needed amount that may be missing and still count as covered
@@ -215,7 +260,7 @@ def draw(cat, pantry: dict, item: str, amount: float, day: date, good_only: bool
         left -= part
         taken.append((lot, part))
         if lot["amount"] > EPS:
-            open_lot(cat, lot, day)
+            open_lot(cat, pantry, lot, part, day)
     pantry["lots"] = [lot for lot in pantry["lots"] if is_leftover(lot) or lot["amount"] > EPS]
     # A shortfall within the slack is measuring noise (5 oz of arugula is 141.75 g, a recipe says 142 g),
     # not a reason to buy another pack.
@@ -223,16 +268,35 @@ def draw(cat, pantry: dict, item: str, amount: float, day: date, good_only: bool
 
 
 def move(cat, lot, place: str, day: date):
+    """Move a lot to another place: a new clock there. Into the freezer the printed date goes and the ripening
+    stops; out of it the opened clock starts again and the ripening goes on. Counter to fridge doubles the days
+    left to the peak; fridge to counter halves them. A lot past its peak stays past it."""
     if is_leftover(lot):
         raise InputError(f"lot {lot['id']} is leftovers; leftovers stay in the fridge")
     check_place(cat, lot["item"], place)
-    if place == lot["storage"]:
-        raise InputError(f"lot {lot['id']} is already in the {place}")
     before = lot["storage"]
+    if place == before:
+        raise InputError(f"lot {lot['id']} is already in the {place}")
+    best = peak(cat, lot)
     lot["storage"] = place
     lot["since"] = day.isoformat()
     lot["thawed"] = before == "freezer" and place == "fridge"
-    if place == "freezer":
-        lot["use_by"] = None
     if not lot["thawed"]:
         lot.pop("thawed")
+    if lot.get("opened") and "freezer" in (before, place):
+        lot["opened"] = day.isoformat()
+    if place == "freezer":
+        lot["use_by"] = None
+        if best is not None and best > day:
+            lot["ripen_left"] = math.ceil((best - day).days / ripen_factor(before))
+            lot.pop("peak", None)
+        elif best is not None:
+            lot["peak"] = best.isoformat()
+    elif before == "freezer":
+        if "ripen_left" in lot:
+            lot["peak"] = (day + timedelta(days=lot.pop("ripen_left") * ripen_factor(place))).isoformat()
+    elif best is not None:
+        left = (best - day).days
+        if left > 0:
+            left = math.ceil(left * ripen_factor(place) / ripen_factor(before))
+        lot["peak"] = (day + timedelta(days=left)).isoformat()

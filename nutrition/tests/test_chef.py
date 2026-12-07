@@ -8,7 +8,8 @@ from conftest import ROOT, load
 kitchen = load("kitchen")
 CHEF = (ROOT / "prompts" / "chef.md").read_text()
 COMMAND = (ROOT.parent / ".claude" / "commands" / "chef.md").read_text()
-DUMMY = {"<start>": "2026-12-08", "<days>": "7", "<id>": "chef-test", "<date>": "2026-12-08", "<meal>": "dinner"}
+DUMMY = {"<today>": "2026-12-07", "<start>": "2026-12-08", "<days>": "7", "<id>": "chef-test",
+         "<date>": "2026-12-08", "<meal>": "dinner"}
 
 
 def chef_commands():

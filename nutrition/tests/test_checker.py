@@ -88,7 +88,10 @@ def test_bought_food_that_spoils_before_use_is_frozen(cat, dinners):
     line = grocery(res)["chicken-thigh"]
     assert line["freeze_packs"] == 1 and line["first"] == D("2026-12-11")
     assert "freeze 1 on the shop day" in week.grocery_text(line)
-    assert res["records"][-1]["thaw"] == ["chicken thighs, boneless skinless (bought)"]
+    assert res["records"][-1]["thaw"] == [{"lot": res["records"][-1]["draws"][0]["lot"], "item": "chicken-thigh",
+                                           "amount": 450, "whole": False, "bought": True}]
+    assert week.thaw_text(cat, res["records"][-1]["thaw"][0]) == (
+        "move 450 g chicken thighs, boneless skinless (bought and frozen on the shop day) to the fridge")
     cilantro = [w for w in spoils if "cilantro" in w["message"]]
     assert not cilantro
 
@@ -108,7 +111,11 @@ def test_frozen_pantry_lot_gets_a_thaw_note(cat, dinners):
     pantry = empty_pantry()
     add_lot(pantry, "chicken-thigh", 680, storage="freezer")
     res = check(cat, dinners, pantry, plan([meal("2026-12-07", "dinner", recipe="chicken-teriyaki")]))
-    assert res["records"][0]["thaw"] == ["chicken thighs, boneless skinless (lot 1)"]
+    assert res["records"][0]["thaw"] == [{"lot": 1, "item": "chicken-thigh", "amount": 340, "whole": False,
+                                          "bought": False}]
+    assert week.thaw_text(cat, res["records"][0]["thaw"][0]) == (
+        "move 340 g chicken thighs, boneless skinless from lot 1 to the fridge: "
+        "`pantry move 1 fridge --amount 340g`")
     assert "chicken-thigh" not in grocery(res)
 
 
@@ -420,3 +427,109 @@ def test_made_ahead_recipe_counts_active_minutes(cat, profile):
     res = check(cat, profile, empty_pantry(), plan([meal("2026-12-07", "breakfast", recipe="yogurt-oats",
                                                          servings=1)]))
     assert warnings_of(res, "time") == []
+
+
+def test_a_profile_word_that_matches_nothing_is_an_error(cat, dinners):
+    dinners["allergies"] = ["peanutz"]
+    res = check(cat, dinners, empty_pantry(), plan([meal("2026-12-07", "dinner", out="x")]))
+    assert texts(res) == ["[profile] profile: allergy word 'peanutz' matches no food or tag; use a food's name or "
+                          "one of: " + ", ".join(catalog.TAGS)]
+
+
+def test_allergy_synonyms_reach_the_plan(cat, dinners):
+    dinners["allergies"] = ["dairy"]
+    res = check(cat, dinners, empty_pantry(), plan([meal("2026-12-07", "dinner", items=[
+        {"item": "greek-yogurt", "amount": 200, "unit": "g"}])]))
+    assert rules(res) == ["allergy"]
+
+
+def test_leftovers_from_a_pantry_lot_obey_the_restrictions(cat, dinners):
+    dinners["allergies"] = ["peanut"]
+    pantry = empty_pantry()
+    lot = week.new_lot(pantry, D("2026-12-06"), recipe="pb-banana-wrap", servings=2, use_by="2026-12-09")
+    res = check(cat, dinners, pantry, plan([meal("2026-12-07", "dinner", leftovers=f"lot {lot['id']}")]))
+    assert rules(res) == ["allergy"] and "pb-banana-wrap" in texts(res)[0]
+
+
+def test_a_recipe_at_a_meal_it_is_not_for_is_a_warning(cat, dinners):
+    res = check(cat, dinners, empty_pantry(), plan([meal("2026-12-07", "dinner", recipe="spinach-omelette",
+                                                         servings=1)]))
+    assert [w["message"] for w in warnings_of(res, "meal")] == ["spinach-omelette is for breakfast, planned at dinner"]
+
+
+def test_buying_respects_the_slack(cat, dinners):
+    res = check(cat, dinners, empty_pantry(), plan([meal("2026-12-07", "dinner", items=[
+        {"item": "blueberries", "amount": 175, "unit": "g"}])]))
+    assert grocery(res)["blueberries"]["packs"] == 1
+
+
+def test_late_purchases_are_their_own_grocery_line(cat, dinners):
+    meals = [meal(f"2026-12-{d:02d}", "dinner", out="away") for d in range(8, 13)]
+    meals += [meal("2026-12-07", "dinner", items=[{"item": "spinach", "amount": 250, "unit": "g"}]),
+              meal("2026-12-13", "dinner", items=[{"item": "spinach", "amount": 250, "unit": "g"}])]
+    res = check(cat, dinners, empty_pantry(), plan(meals, days=7))
+    lines = [line for line in res["grocery"] if line["item"] == "spinach"]
+    assert [(line["packs"], line["first"], line["late"]) for line in lines] == [
+        (1, D("2026-12-07"), []), (1, D("2026-12-13"), [(D("2026-12-08"), D("2026-12-13"))])]
+
+
+def test_waste_ignores_crumbs(cat, dinners):
+    pantry = empty_pantry()
+    add_lot(pantry, "spinach", 14, "2026-12-03")
+    add_lot(pantry, "broccoli", 23, "2026-12-03")
+    add_lot(pantry, "avocado", 0.4, "2026-11-29", storage="counter")
+    res = check(cat, dinners, pantry, plan([meal(f"2026-12-{d:02d}", "dinner", out="x") for d in (7, 8, 9)], days=3))
+    assert [w["where"] for w in warnings_of(res, "waste")] == ["lot 2"]
+
+
+def test_the_simulation_opens_only_the_partial_pack(cat, dinners):
+    pantry = empty_pantry()
+    add_lot(pantry, "greek-yogurt", 1000)
+    meals = [meal("2026-12-07", "dinner", items=[{"item": "greek-yogurt", "amount": 100, "unit": "g"}]),
+             *[meal(f"2026-12-{d:02d}", "dinner", out="x") for d in range(8, 15)],
+             meal("2026-12-15", "dinner", items=[{"item": "greek-yogurt", "amount": 500, "unit": "g"}])]
+    res = check(cat, dinners, pantry, plan(meals, days=9))
+    assert "greek-yogurt" not in grocery(res)
+    assert [w["where"] for w in warnings_of(res, "waste")] == ["lot 2"]
+
+
+def test_the_simulation_thaws_only_what_a_meal_needs(cat, dinners):
+    pantry = empty_pantry()
+    add_lot(pantry, "chicken-thigh", 680, storage="freezer")
+    meals = [meal("2026-12-07", "dinner", recipe="chicken-teriyaki"),
+             *[meal(f"2026-12-{d:02d}", "dinner", out="x") for d in range(8, 11)],
+             meal("2026-12-11", "dinner", recipe="chicken-teriyaki")]
+    res = check(cat, dinners, pantry, plan(meals, days=5))
+    first, last = res["records"][0], res["records"][-1]
+    assert first["thaw"][0]["whole"] is False and last["thaw"][0]["whole"] is True
+    assert "chicken-thigh" not in grocery(res)
+
+
+def test_meals_already_cooked_take_nothing_more(cat, dinners):
+    pantry = empty_pantry()
+    lot = week.new_lot(pantry, D("2026-12-07"), recipe="chicken-teriyaki", servings=2, use_by="2026-12-10")
+    p = plan([meal("2026-12-07", "dinner", recipe="chicken-teriyaki", cook=4, servings=2),
+              meal("2026-12-08", "dinner", leftovers="2026-12-07 dinner", servings=2)], days=2)
+    log = [{"date": "2026-12-07", "event": "cooked", "plan": "p", "meal": "dinner", "leftover_lot": lot["id"]},
+           {"date": "2026-12-07", "event": "ate", "plan": "p", "meal": "dinner"},
+           {"date": "2026-12-07", "event": "cooked", "plan": "other", "meal": "lunch"}]
+    res = week.check(cat, dinners, pantry, p, log, "p")
+    assert res["errors"] == [] and res["grocery"] == []
+    assert res["records"][0]["done"] and not res["records"][1]["done"]
+    assert res["records"][0]["draws"] == []
+    lot["servings"] = 1
+    res = week.check(cat, dinners, pantry, p, log, "p")
+    assert "only 1 are left" in texts(res)[0]
+    res = week.check(cat, dinners, pantry, p, log, "another plan")
+    assert {line["item"] for line in res["grocery"]} == {"chicken-thigh", "broccoli"}
+
+
+def test_made_ahead_food_comes_out_the_evening_before(cat, profile):
+    profile["plan_meals"] = ["breakfast"]
+    pantry = empty_pantry()
+    add_lot(pantry, "greek-yogurt", 500, "2026-11-22")
+    p = plan([meal("2026-12-07", "breakfast", recipe="yogurt-oats", servings=1)])
+    res = check(cat, profile, pantry, p)
+    assert res["records"][0]["cook_day"] == D("2026-12-06")
+    assert "greek-yogurt" not in grocery(res)
+    assert res["used"][0]["uses"][0]["amount"] == "250 g"

@@ -226,7 +226,8 @@ def test_shop_then_cook_the_week(run, kitchen, plan_dir):
     assert sorted(lot["item"] for lot in pantry["lots"]) == ["broccoli", "chicken-thigh", "eggs", "greek-yogurt",
                                                             "lemon"]
     shopped = log(kitchen)[-1]
-    assert shopped["event"] == "shopped" and shopped["plan"] == "2026-12-07" and shopped["restocked"] == ["soy-sauce"]
+    assert shopped["event"] == "shopped" and shopped["plan"] == str(plan_dir.resolve())
+    assert shopped["restocked"] == ["soy-sauce"]
     assert "already shopped" in run("shop", plan_dir, code=2).stderr
 
     assert "has not been cooked yet" in run("cook", plan_dir, "2026-12-08", "lunch", code=2).stderr
@@ -314,12 +315,141 @@ def test_shop_with_freezing_and_late_items(run, kitchen, tmp_path):
     folder = write_plan(tmp_path, plan(meals, days=7))
     out = run("shop", folder, "--date", "2026-12-06").stdout
     assert "chicken thighs, boneless skinless in the freezer" in out
-    assert "not added: broccoli" in out
+    assert "not added: 1 × 1 lb bunch broccoli to buy closer to the day" in out
     shopped = log(kitchen)[-1]
-    assert shopped["later"] == ["broccoli"]
+    assert shopped["later"] == [{"item": "broccoli", "packs": 1}]
     assert [lot["storage"] for lot in lots(kitchen)["lots"]] == ["freezer"]
 
 
 def test_shop_refuses_a_plan_with_errors(run, tmp_path):
     folder = write_plan(tmp_path, plan([meal("2026-12-07", "dinner", out="x")]))
     assert "fix it before shopping" in run("shop", folder, code=2).stderr
+
+
+def set_profile(kitchen, **changes):
+    profile = json.loads((kitchen / "profile.json").read_text())
+    profile.update(changes)
+    (kitchen / "profile.json").write_text(json.dumps(profile))
+
+
+def snapshot(kitchen):
+    return {name: (kitchen / name).read_text() if (kitchen / name).exists() else None
+            for name in ("pantry.json", "log.jsonl")}
+
+
+def test_cook_refuses_a_restricted_meal_and_changes_nothing(run, kitchen, tmp_path):
+    set_profile(kitchen, plan_meals=["dinner"], allergies=["peanuts"])
+    run("pantry", "add", "peanut butter", "bananas 3", "--date", "2026-12-06")
+    before = snapshot(kitchen)
+    folder = write_plan(tmp_path, plan([meal("2026-12-07", "dinner", recipe="pb-banana-wrap", servings=1)]))
+    proc = run("cook", folder, "2026-12-07", "dinner", code=1)
+    assert proc.stderr.startswith("refused: ") and "peanut-butter" in proc.stderr
+    proc = run("cook", "--recipe", "pb-banana-wrap", "--servings", "1", code=1)
+    assert "allergies" in proc.stderr
+    items = write_plan(tmp_path / "x", plan([meal("2026-12-07", "dinner", items=[
+        {"item": "peanut-butter", "amount": 30, "unit": "g"}])]))
+    assert run("cook", items, "2026-12-07", "dinner", code=1).stderr.startswith("refused: ")
+    assert snapshot(kitchen) == before
+
+
+def test_cook_refuses_leftovers_of_a_restricted_recipe(run, kitchen, tmp_path):
+    set_profile(kitchen, plan_meals=["dinner"])
+    run("cook", "--recipe", "pb-banana-wrap", "--servings", "3", "--date", "2026-12-06")
+    lot = lots(kitchen)["lots"][-1]["id"]
+    set_profile(kitchen, allergies=["peanut"])
+    folder = write_plan(tmp_path, plan([meal("2026-12-07", "dinner", leftovers=f"lot {lot}", servings=1)]))
+    assert "[allergy]" in run("check", folder, code=1).stdout
+    before = snapshot(kitchen)
+    run("cook", folder, "2026-12-07", "dinner", code=1)
+    assert snapshot(kitchen) == before
+
+
+def test_a_profile_word_that_matches_nothing_stops_cook_and_brief(run, kitchen):
+    set_profile(kitchen, allergies=["peanutz"])
+    assert "matches no food or tag" in run("cook", "--recipe", "beef-ragu", "--servings", "2", code=1).stderr
+    assert "matches no food or tag" in run("brief", code=1).stderr
+    assert "[profile]" in run("recipe", "check", "beef-ragu", code=1).stdout
+
+
+def test_pantry_move_part_of_a_lot(run, kitchen):
+    run("pantry", "add", "chicken thighs 680g", "--storage", "freezer", "--date", "2026-11-20")
+    out = run("pantry", "move", "1", "fridge", "--amount", "340g", "--date", "2026-12-06").stdout
+    assert "lot 2 (chicken thighs, boneless skinless) is in the fridge; use by 2026-12-08" in out
+    by_id = {lot["id"]: lot for lot in lots(kitchen)["lots"]}
+    assert (by_id[1]["amount"], by_id[1]["storage"]) == (340, "freezer")
+    assert (by_id[2]["amount"], by_id[2]["storage"], by_id[2]["thawed"]) == (340, "fridge", True)
+    assert "has only 340 g" in run("pantry", "move", "1", "fridge", "--amount", "1 kg", code=2).stderr
+
+
+def test_pantry_add_to_the_freezer_says_the_printed_date_is_dropped(run, kitchen):
+    out = run("pantry", "add", "chicken thighs 680g", "--storage", "freezer", "--use-by", "2026-12-09",
+              "--date", "2026-12-07").stdout
+    assert "(the printed date does not count in the freezer)" in out
+    assert lots(kitchen)["lots"][0]["use_by"] is None
+
+
+def test_check_after_cooking_skips_what_was_cooked(run, kitchen, tmp_path):
+    set_profile(kitchen, plan_meals=["dinner"])
+    run("pantry", "add", "chicken thighs 680g", "broccoli 450g", "lemon 2", "--date", "2026-12-06")
+    folder = write_plan(tmp_path, plan([meal("2026-12-07", "dinner", recipe="lemon-chicken-rice", cook=4,
+                                             servings=2),
+                                        meal("2026-12-08", "dinner", leftovers="2026-12-07 dinner", servings=2)],
+                                       days=2))
+    assert "Grocery list (0 items)" in run("check", folder).stdout
+    run("cook", folder, "2026-12-07", "dinner")
+    out = run("check", folder).stdout
+    assert "ERRORS (0)" in out and "Grocery list (0 items)" in out
+    run("cook", folder, "2026-12-08", "dinner")
+    assert "ERRORS (0)" in run("check", folder).stdout
+
+
+def test_cook_logs_the_log_before_the_pantry(kitchen, tmp_path, monkeypatch):
+    from conftest import FIXTURE_DATA, load
+    kitchen_mod = load("kitchen")
+    monkeypatch.setenv("FOND_KITCHEN", str(kitchen))
+    monkeypatch.setenv("FOND_DATA", str(FIXTURE_DATA))
+    assert kitchen_mod.main(["pantry", "add", "ground beef 1 lb", "--date", "2026-12-06"]) == 0
+    before = (kitchen / "pantry.json").read_text()
+
+    def crash(*args):
+        raise RuntimeError("disk full")
+    monkeypatch.setattr(kitchen_mod.pt, "save_pantry", crash)
+    with pytest.raises(RuntimeError):
+        kitchen_mod.main(["cook", "--recipe", "beef-ragu", "--servings", "2", "--date", "2026-12-07"])
+    assert (kitchen / "pantry.json").read_text() == before
+    assert [e["event"] for e in log(kitchen)][-2:] == ["cooked", "ate"]
+
+
+def test_short_leftovers_log_the_nutrition_of_what_was_eaten(run, kitchen, tmp_path):
+    set_profile(kitchen, plan_meals=["dinner"])
+    run("cook", "--recipe", "beef-ragu", "--servings", "3", "--date", "2026-12-06")
+    lot = lots(kitchen)["lots"][-1]
+    assert lot["servings"] == 1
+    folder = write_plan(tmp_path, plan([meal("2026-12-07", "dinner", leftovers=f"lot {lot['id']}", servings=2,
+                                             portion=2)]))
+    out = run("cook", folder, "2026-12-07", "dinner").stdout
+    assert "short: lot" in out
+    full = log(kitchen)[1]["nutrition"]["kcal"]
+    assert log(kitchen)[-1]["nutrition"]["kcal"] == pytest.approx(full, abs=0.2)
+
+
+def test_cook_a_made_ahead_recipe_takes_food_the_evening_before(run, kitchen, tmp_path):
+    set_profile(kitchen, plan_meals=["breakfast"])
+    run("pantry", "add", "greek yogurt 500g", "blueberries 170g", "milk 1 l", "--date", "2026-11-22")
+    folder = write_plan(tmp_path, plan([meal("2026-12-07", "breakfast", recipe="yogurt-oats", servings=1,
+                                             cook=2)]))
+    out = run("cook", folder, "2026-12-07", "breakfast").stdout
+    assert "took 500 g Greek yogurt" in out and "lot 4: 1 servings of leftovers, use by 2026-12-09" in out
+    cooked = log(kitchen)[-2]
+    assert cooked["made"] == "2026-12-06" and cooked["date"] == "2026-12-07"
+
+
+def test_plan_key_is_relative_to_the_nutrition_folder():
+    from conftest import ROOT
+    assert week_mod().plan_key(ROOT / "plans" / "2026-12-07") == "plans/2026-12-07"
+    assert week_mod().plan_key(ROOT / "plans" / "2026-12-07" / "plan.json") == "plans/2026-12-07"
+
+
+def week_mod():
+    from conftest import week
+    return week

@@ -34,17 +34,17 @@ Your portion (1.5 of 2.5 servings): 479 kcal · 39 g protein · 25 g carbs · 24
 Cook 3 servings. 15 minutes, 15 active. Start at 12:15.
 
 - 3 × light tuna, canned in water, drained
-- 190 g chickpeas, canned, drained
-- 110 g Greek yogurt, plain, nonfat
+- 191 g chickpeas, canned, drained
+- 112 g Greek yogurt, plain, nonfat
 - 3/4 tbsp Dijon mustard
-- 1 × lemons
+- 1 × lemon
 - 3/4 tbsp olive oil
 - 1.5 × celery
 - 0.5 × red onion
 - 1/2 cup flat-leaf parsley
 - 1 × cucumber
-- 210 g cherry tomatoes
-- 105 g mixed salad greens
+- 212 g cherry tomatoes
+- 106 g mixed salad greens
 - 3 × whole wheat pita, 6.5 inch
 - 1/2 tsp salt
 - 1/2 tsp black pepper, ground
@@ -64,7 +64,7 @@ Cook 5 servings: 2.5 now, 2.5 for leftovers (good until Fri 12-18). 45 minutes, 
 Why: The chicken is good only until today; uses the broccoli too.
 
 - 850 g chicken thighs, boneless skinless, raw
-- 560 g broccoli
+- 562 g broccoli
 - 2 cups white rice, long grain, dry
 - 2.5 × lemons
 - 2 1/2 tbsp olive oil
@@ -114,7 +114,7 @@ Your portion (1.5 of 2.5 servings): 866 kcal · 64 g protein · 103 g carbs · 2
 
 Cook 5 servings: 2.5 now, 2.5 for leftovers (good until Fri 12-18). 30 minutes, 15 active. Start at 18:30.
 
-Thaw the evening before: move shelled edamame, frozen (bought) from the freezer to the fridge.
+Thaw on Mon 12-14 evening: move 250 g shelled edamame, frozen (bought and frozen on the shop day) to the fridge.
 
 - 1000 g cod fillets, raw
 - 3 3/4 tbsp white miso paste
@@ -122,7 +122,7 @@ Thaw the evening before: move shelled edamame, frozen (bought) from the freezer 
 - 1 1/4 tbsp soy sauce, low sodium
 - 1 1/4 tbsp rice vinegar, unseasoned
 - 2 1/2 tsp toasted sesame oil
-- 560 g baby bok choy
+- 562 g baby bok choy
 - 250 g shelled edamame, frozen
 - 1 1/2 cups white rice, long grain, dry
 - 2.5 × scallions
@@ -152,7 +152,7 @@ Your portion (1.5 of 2.5 servings): 766 kcal · 74 g protein · 91 g carbs · 11
 
 Cook 5 servings: 2.5 now, 2.5 for leftovers (good until Sun 12-20). 30 minutes, 20 active. Start at 18:30.
 
-Thaw the evening before: move ground beef, 93% lean, raw (bought) from the freezer to the fridge.
+Thaw on Tue 12-15 evening: move 850 g ground beef, 93% lean, raw (bought and frozen on the shop day) to the fridge.
 
 - 850 g ground beef, 93% lean, raw
 - 2 cups white rice, long grain, dry
@@ -204,7 +204,7 @@ Your portion (1.5 of 2.5 servings): 954 kcal · 67 g protein · 110 g carbs · 2
 ### Snack, 15:30: Greek yogurt, plain, nonfat, bananas
 
 - 250 g Greek yogurt, plain, nonfat
-- 1 × bananas
+- 1 × banana
 
 Your portion: 253 kcal · 27 g protein · 36 g carbs · 1 g fat · 3 g fiber
 
@@ -212,7 +212,7 @@ Your portion: 253 kcal · 27 g protein · 36 g carbs · 1 g fat · 3 g fiber
 
 Cook 5 servings: 2.5 now, 2.5 for leftovers (good until Mon 12-21). 45 minutes, 20 active. Start at 18:15.
 
-Thaw the evening before: move chicken thighs, boneless skinless, raw (bought) from the freezer to the fridge.
+Thaw on Wed 12-16 evening: move 850 g chicken thighs, boneless skinless, raw (bought and frozen on the shop day) to the fridge.
 
 - 850 g chicken thighs, boneless skinless, raw
 - 1 1/4 tbsp neutral oil (canola or vegetable)
@@ -222,8 +222,8 @@ Thaw the evening before: move chicken thighs, boneless skinless, raw (bought) fr
 - 2 tbsp curry powder, mild
 - 1 1/4 tsp garam masala
 - 1/2 tsp turmeric, ground
-- 515 g diced tomatoes, canned
-- 320 g chickpeas, canned, drained
+- 514 g diced tomatoes, canned
+- 319 g chickpeas, canned, drained
 - 175 g baby spinach
 - 250 g Greek yogurt, plain, 2% (low fat)
 - 1 1/4 cups white rice, long grain, dry
@@ -250,7 +250,7 @@ Cook 2.5 servings. 5 minutes, 5 active. Start at 07:25.
 
 - 5 × whole wheat bread
 - 375 g cottage cheese, 2% milkfat
-- 190 g cherry tomatoes
+- 188 g cherry tomatoes
 - 1 1/4 tsp olive oil
 - 1/4 tsp salt
 - 1/4 tsp black pepper, ground
@@ -272,9 +272,9 @@ Your portion (1.5 of 2.5 servings): 881 kcal · 74 g protein · 98 g carbs · 21
 Cook 5 servings: 2.5 now, 2.5 for leftovers (good until Mon 12-21). 25 minutes, 20 active. Start at 18:35.
 
 - 425 g pasta, dry
-- 560 g cottage cheese, 2% milkfat
-- 140 g mozzarella, part skim, low moisture
-- 60 g parmesan cheese, wedge
+- 562 g cottage cheese, 2% milkfat
+- 141 g mozzarella, part skim, low moisture
+- 62 g parmesan cheese, wedge
 - 350 g baby spinach
 - 4 × garlic
 - 1 × lemons
@@ -322,7 +322,9 @@ Your portion: 148 kcal · 25 g protein · 9 g carbs · 1 g fat · 0 g fiber
 
 Cook 5 servings: 2.5 now, 2.5 for leftovers (good until Tue 12-22). 30 minutes, 20 active. Start at 18:30.
 
-Thaw the evening before: move shrimp, peeled and deveined, raw (bought), sugar snap peas (bought) from the freezer to the fridge.
+Thaw on Fri 12-18 evening: move 850 g shrimp, peeled and deveined, raw (bought and frozen on the shop day) to the fridge.
+
+Thaw on Fri 12-18 evening: move 284 g sugar snap peas (bought and frozen on the shop day) to the fridge.
 
 - 850 g shrimp, peeled and deveined, raw
 - 250 ml coconut milk, canned
@@ -336,7 +338,7 @@ Thaw the evening before: move shrimp, peeled and deveined, raw (bought), sugar s
 - 4 × garlic
 - 1 1/4 tbsp fresh ginger root
 - 1 × red bell pepper
-- 285 g sugar snap peas
+- 284 g sugar snap peas
 - 1 1/4 cups white rice, long grain, dry
 - 1/4 cup fresh basil (optional)
 
@@ -357,11 +359,13 @@ Day total: 2233 kcal · 181 g protein · 209 g carbs · 75 g fat · 15 g fiber (
 
 Cook 2.5 servings. 5 minutes, 5 active. Start at 07:25.
 
-Thaw the evening before: move blueberries (bought), strawberries (bought) from the freezer to the fridge.
+Thaw on Sat 12-19 evening: move 188 g blueberries (bought and frozen on the shop day) to the fridge.
+
+Thaw on Sat 12-19 evening: move 188 g strawberries (bought and frozen on the shop day) to the fridge.
 
 - 500 g Greek yogurt, plain, nonfat
-- 190 g blueberries
-- 190 g strawberries
+- 188 g blueberries
+- 188 g strawberries
 - 38 g almonds, raw
 - 2 1/2 tsp honey
 
@@ -385,7 +389,7 @@ Your portion: 148 kcal · 25 g protein · 9 g carbs · 1 g fat · 0 g fiber
 
 Cook 2.5 servings. 50 minutes, 20 active. Start at 18:10.
 
-Thaw the evening before: move ground turkey, 93% lean, raw (bought) from the freezer to the fridge.
+Thaw on Sat 12-19 evening: move 425 g ground turkey, 93% lean, raw (bought and frozen on the shop day) to the fridge.
 
 - 425 g ground turkey, 93% lean, raw
 - 1/2 tbsp neutral oil (canola or vegetable)
@@ -396,9 +400,9 @@ Thaw the evening before: move ground turkey, 93% lean, raw (bought) from the fre
 - 1 1/4 tsp cumin, ground
 - 1/2 tsp oregano, dried
 - 1 1/4 tbsp tomato paste
-- 515 g diced tomatoes, canned
-- 160 g black beans, canned, drained
-- 160 g red kidney beans, canned, drained
+- 514 g diced tomatoes, canned
+- 159 g black beans, canned, drained
+- 159 g red kidney beans, canned, drained
 - 1/2 cup chicken broth, low sodium
 - 1/2 tsp salt
 - 38 g cheddar cheese

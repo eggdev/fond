@@ -23,6 +23,10 @@ you used in the report.
 | Requests | "no fish this week", "one vegetarian dinner", "use up the spinach", "something Korean", "big batch for lunches" | None. |
 | Recipe criteria (recipe mode) | "30 min", "45 g protein", "under 600 kcal", "uses the spinach", "for breakfast" | Dinner, at most the profile's weekday dinner minutes, at least a quarter of the daily protein target per serving. |
 
+**Dates.** Work out today's date and every date of the request before any command, and pass them explicitly
+(`brief --start`, `recipe check --on`). Never rely on the machine's date when the request gives one. When the
+request gives no date, say in the report which dates you assumed.
+
 A request never changes the profile's `allergies` or `avoid`. Restrictions and targets come only from
 `kitchen/profile.json`. A request may add a restriction for this plan ("no fish this week"); it can never lift
 one.
@@ -37,7 +41,9 @@ one.
    ```
    It gives the targets, the meals to plan with their minutes, the pantry by priority, the leftovers, what was
    cooked lately and the ratings, the recipe library ranked by a score, and the gaps: priority lots that no
-   library recipe uses. A recipe listed under "Not allowed" or "with errors" is never planned.
+   library recipe uses. A recipe listed under "Not allowed" or "with errors" is never planned. If the brief
+   refuses because an `allergies` or `avoid` word matches no food, stop and tell the owner which word to fix in
+   `kitchen/profile.json`; never guess what the word meant.
 3. Do not read `data/ingredients.json` whole. Look a food up by id when you need it
    (`grep -n '"id": "spinach"' -A 12 data/ingredients.json`). Read a recipe file before you plan it.
 
@@ -51,9 +57,14 @@ Plan every meal of `plan_meals` on every day. Each meal is one of: `recipe`, `le
 - **Hit the numbers.** For each day, the owner's portions together give the kcal target ±10% and at least 90% of
   the protein target. Use `portion` (the owner may eat 1.5 servings) and simple `items` meals (Greek yogurt
   with fruit, eggs, cottage cheese) and a `snack` to close the gap. Amounts of an `items` meal are for the
-  whole meal; set `servings` to 1 when only the owner eats it.
-- **Plan leftovers.** Cook extra servings at dinner (`cook` more than `servings`) and eat them at a later lunch
-  as `leftovers`, within the recipe's `keeps_days`. Do not cook more than the plan eats.
+  whole meal; set `servings` to 1 when only the owner eats it. Give every `items` meal a short `name`
+  ("Greek yogurt with berries").
+- **Count servings.** At a shared meal, `servings` = the owner's `portion` + (`people` − 1): with 2 people and a
+  portion of 1.5, servings is 2.5. The leftovers are `cook` − `servings`. A fractional `cook` is fine: a 454 g
+  salmon lot in a recipe that uses 680 g for 4 servings is `cook` 2.67.
+- **Plan leftovers.** Cook extra servings at dinner (`cook` more than `servings`) and eat them at the next day's
+  lunch as `leftovers`, within the recipe's `keeps_days`. Do not cook more than the plan eats. The first day's
+  lunch has no leftovers yet: use a quick lunch recipe or a named `items` meal.
 - **Respect the rules.** Never a food in `avoid` or `allergies`. Keep the heat at the profile's level. A
   recipe's total minutes must fit the meal's minutes that day (weekend dinners have more), or its active
   minutes when it is made ahead.
@@ -62,6 +73,9 @@ Plan every meal of `plan_meals` on every day. Each meal is one of: `recipe`, `le
 - **Shop once.** Food bought on the shop day must still be good on the day it is cooked. Put the meals that
   need fresh fish, meat or leafy greens early in the week; the checker says when something must be frozen or
   bought later.
+- **Use the whole pack.** When a waste warning says part of a pack the plan buys will spoil, first try to use it
+  in another meal, a breakfast or a snack. Accept the warning only when that does not work, and explain it in the
+  report.
 - Give each cooked meal a short `why` when it rescues a lot or fills a gap.
 
 ## 4. Write a new recipe only when the pantry calls for it
@@ -114,12 +128,16 @@ Report in plain, short sentences:
 
 ## Recipe mode
 
-1. Turn the request into criteria: `--max-minutes`, `--min-protein` (grams per serving), `--kcal LO-HI` (per
+1. Run the brief for today and the next 7 days to see the priority lots and the gaps:
+   ```
+   python3 -I scripts/kitchen.py brief --start <today> --days 7
+   ```
+   Then turn the request into criteria: `--max-minutes`, `--min-protein` (grams per serving), `--kcal LO-HI` (per
    serving), `--uses FOOD` (one or more), `--meal MEAL`. Fill the defaults of step 1 for what it does not say.
    When it says "uses the spinach" and the pantry has spinach, build the recipe around that lot.
 2. Write the recipe as in step 4, then check it:
    ```
-   python3 -I scripts/kitchen.py recipe check data/recipes/<id>.json --max-minutes 30 --min-protein 45 --uses spinach --meal dinner
+   python3 -I scripts/kitchen.py recipe check data/recipes/<id>.json --on <today> --max-minutes 30 --min-protein 45 --uses spinach --meal dinner
    ```
    Fix every error and run it again. At most 5 rounds. If errors are left, delete the file you wrote and report
    what failed.

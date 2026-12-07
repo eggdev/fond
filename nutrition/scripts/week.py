@@ -11,14 +11,14 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from catalog import (EPS, MEALS, SECTIONS, InputError, add_nutrition, convert, fmt,  # noqa: E402
+from catalog import (EPS, MEALS, ROOT, SECTIONS, InputError, Refused, add_nutrition, convert, fmt,  # noqa: E402
                      friendly, ingredient_amount, nutrition, number, read_json, recipe_problems, recipe_serving,
-                     resolve, restricted, zero)
-from pantry import (draw, is_leftover, lot_amount, lot_name, new_lot, parse_date, perishable,  # noqa: E402
-                    place_days, priority, shelf_class, status, use_by)
+                     profile_problems, refuse_profile, resolve, restricted, singular, zero)
+from pantry import (DRAW_SLACK, add_lot, draw, is_leftover, lot_amount, lot_name, new_lot,  # noqa: E402
+                    parse_date, perishable, place_days, priority, shelf_class, status, use_by)
 
 DEFAULT_TIMES = {"breakfast": "07:30", "lunch": "12:30", "snack": "15:30", "dinner": "18:30"}
-ENTRY_FIELDS = {"date", "meal", "recipe", "cook", "servings", "portion", "why", "leftovers", "items", "out"}
+ENTRY_FIELDS = {"date", "meal", "recipe", "cook", "servings", "portion", "why", "leftovers", "items", "out", "name"}
 KINDS = ("recipe", "leftovers", "items", "out")
 SECTION_TITLES = {"produce": "Produce", "meat-seafood": "Meat and seafood", "dairy-eggs": "Dairy and eggs",
                   "bakery": "Bakery", "pantry": "Pantry", "spices": "Spices", "frozen": "Frozen"}
@@ -40,6 +40,15 @@ def is_number(x) -> bool:
 def plan_path(path) -> Path:
     path = Path(path)
     return path / "plan.json" if path.is_dir() or path.suffix != ".json" else path
+
+
+def plan_key(path) -> str:
+    """A plan's identity in the log: its folder relative to the nutrition folder, else its absolute path."""
+    folder = plan_path(path).resolve().parent
+    try:
+        return str(folder.relative_to(ROOT.resolve()))
+    except ValueError:
+        return str(folder)
 
 
 def load_plan(path) -> dict:
@@ -157,6 +166,9 @@ def validate_entry(cat, profile, raw, n, start, end, problems) -> dict:
     entry["why"] = raw.get("why", "")
     if "cook" in raw and kind != "recipe":
         bad("field", "cook is only for a recipe meal")
+    if "name" in raw and (kind != "items" or not isinstance(raw["name"], str) or not raw["name"].strip()):
+        bad("field", "name is only for an items meal, and must be a few words")
+    entry["name"] = raw.get("name")
 
     if kind == "recipe":
         rid = raw["recipe"]
@@ -249,6 +261,8 @@ def find_entry(cat, profile, plan, day: date, meal: str) -> dict:
     for n, raw in enumerate(plan["meals"], 1):
         if isinstance(raw, dict) and raw.get("date") == day.isoformat() and raw.get("meal") == meal:
             entry = validate_entry(cat, profile, raw, n, start, end, problems)
+            if any(p["rule"] in ("allergy", "avoid") for p in problems):
+                raise Refused(f"{day} {meal}: " + "; ".join(p["message"] for p in problems))
             if problems:
                 raise InputError(f"{day} {meal} is not valid: " + "; ".join(p["message"] for p in problems))
             return entry
@@ -257,8 +271,20 @@ def find_entry(cat, profile, plan, day: date, meal: str) -> dict:
 
 # ---- the checker ---------------------------------------------------------------------------------------------
 
-def check(cat, profile, pantry, plan) -> dict:
-    """Play the plan day by day against the pantry. Returns errors, warnings and the summary."""
+def done_meals(log, plan_id) -> dict:
+    """The meals of this plan already logged as cooked or eaten: {(date, meal): leftover lot id or None}."""
+    done = {}
+    for event in log:
+        if plan_id is not None and event.get("plan") == plan_id and event.get("event") in ("cooked", "ate"):
+            key = (parse_date(event["date"]), event.get("meal"))
+            done[key] = event.get("leftover_lot") if event["event"] == "cooked" else done.get(key)
+    return done
+
+
+def check(cat, profile, pantry, plan, log=(), plan_id=None) -> dict:
+    """Play the plan day by day against the pantry. Meals the log already shows as cooked or eaten for this plan
+    (plan_id) took their food out of the pantry already, so they take nothing more. Returns errors, warnings and
+    the summary."""
     res = {"errors": [], "warnings": [], "records": [], "days": [], "grocery": [], "used": [], "left": []}
     errors = res["errors"]
     header = plan_header(plan, errors)
@@ -271,6 +297,8 @@ def check(cat, profile, pantry, plan) -> dict:
     except InputError as error:
         errors.append(issue("profile", "targets", str(error)))
         res["targets"] = None
+    for rule, message in profile_problems(cat, profile):
+        errors.append(issue(rule, "profile", message))
 
     entries, seen = [], {}
     for n, raw in enumerate(plan["meals"], 1):
@@ -299,10 +327,13 @@ def check(cat, profile, pantry, plan) -> dict:
                 errors.append(issue(rule, entry["ref"], f"recipe {rid}: {message}"))
         if rid and checked_recipes[rid]:
             entry["bad"] = True
+        elif rid and entry["meal"] not in cat["recipes"][rid]["meals"]:
+            suits = ", ".join(cat["recipes"][rid]["meals"])
+            res["warnings"].append(issue("meal", entry["ref"], f"{rid} is for {suits}, planned at {entry['meal']}"))
 
     order = {m: clock(meal_time(profile, m)) for m in MEALS}
     entries.sort(key=lambda e: (e["date"], order[e["meal"]]))
-    simulate(cat, profile, pantry, res, entries, start, end, shop, order)
+    simulate(cat, profile, pantry, res, entries, start, end, shop, order, done_meals(log, plan_id))
     if res["targets"]:
         day_warnings(res)
     variety(cat, profile, res)
@@ -317,7 +348,20 @@ def lot_label(lot) -> str:
     return f"lot {lot['id']}"
 
 
-def simulate(cat, profile, pantry, res, entries, start, end, shop, order):
+def cook_day(cat, rec) -> date:
+    """The day a meal's food comes out of the pantry: the evening before for a made-ahead recipe."""
+    recipe = cat["recipes"].get(rec.get("recipe") or "")
+    ahead = rec["kind"] == "recipe" and recipe and recipe["minutes"].get("ahead")
+    return rec["date"] - timedelta(days=1) if ahead else rec["date"]
+
+
+def restriction_errors(cat, profile, recipe_id, where) -> list:
+    return [issue(rule, where, f"recipe {recipe_id}: {message}")
+            for rule, message in recipe_problems(cat, cat["recipes"][recipe_id], profile, recipe_id)
+            if rule in ("allergy", "avoid")]
+
+
+def simulate(cat, profile, pantry, res, entries, start, end, shop, order, done):
     errors, warnings = res["errors"], res["warnings"]
     sim = copy.deepcopy({"next_id": pantry["next_id"], "lots": pantry["lots"], "out": pantry.get("out", [])})
     initial = {lot["id"]: copy.deepcopy(lot) for lot in pantry["lots"]}
@@ -327,30 +371,34 @@ def simulate(cat, profile, pantry, res, entries, start, end, shop, order):
     cooked = {e["ref"]: e for e in entries if e.get("kind") == "recipe"}
     staples_needed = {}
 
-    def record(rec, lot, part):
+    def record(rec, lot, part, whole):
         rec["draws"].append({"lot": lot["id"], "item": lot["item"], "amount": part,
                              "frozen": lot["storage"] == "freezer", "bought": bool(lot.get("bought"))})
         if lot["storage"] == "freezer":
-            label = cat["foods"][lot["item"]]["name"] + (" (bought)" if lot.get("bought") else f" (lot {lot['id']})")
-            if label not in rec["thaw"]:
-                rec["thaw"].append(label)
+            rec["thaw"].append({"lot": lot["id"], "item": lot["item"], "amount": part, "whole": whole,
+                                "bought": bool(lot.get("bought"))})
         if lot["id"] in initial:
             used[lot["id"]].append((rec["date"], rec["meal"], part))
 
+    def take_from(rec, item, amount, day):
+        before = {lot["id"]: lot["amount"] for lot in sim["lots"] if lot.get("item") == item}
+        taken, short = draw(cat, sim, item, amount, day)
+        for lot, part in taken:
+            record(rec, lot, part, part >= before[lot["id"]] - EPS)
+        return short
+
     def take(rec, item, amount):
-        d = rec["date"]
+        d = rec["cook_day"]
         food = cat["foods"][item]
         if food.get("staple"):
             staples_needed.setdefault(item, d)
             return
-        taken, short = draw(cat, sim, item, amount, d)
-        for lot, part in taken:
-            record(rec, lot, part)
+        short = take_from(rec, item, amount, d)
         if not short:
             return
-        packs = math.ceil(short / food["buy"]["amount"] - 1e-9)
-        lot = new_lot(sim, shop, item=item, amount=packs * food["buy"]["amount"], storage=food["storage"],
-                      bought=True)
+        pack = food["buy"]["amount"]
+        packs = max(1, math.ceil((short - DRAW_SLACK * amount) / pack - 1e-9))
+        lot = add_lot(cat, sim, shop, item, packs * pack, food["storage"], bought=True)
         purchase = {"item": item, "packs": packs, "freeze": False, "late": None, "first": d, "keep": False}
         good_until = use_by(cat, lot)
         if good_until < d:
@@ -373,21 +421,22 @@ def simulate(cat, profile, pantry, res, entries, start, end, shop, order):
                                       f"needs it on {d}, and it cannot be frozen. Buy it closer to the day: "
                                       f"between {earliest} and {d}."))
         purchases.append(purchase)
-        taken, _ = draw(cat, sim, item, short, d)
-        for got, part in taken:
-            record(rec, got, part)
+        take_from(rec, item, short, d)
 
     for e in entries:
         if e["bad"] or e.get("kind") is None:
             continue
         d = e["date"]
+        is_done = (d, e["meal"]) in done
         rec = {"date": d, "meal": e["meal"], "ref": e["ref"], "time": meal_time(profile, e["meal"]),
                "kind": e["kind"], "servings": e["servings"], "portion": e["portion"], "why": e["why"],
-               "nutrition": zero(), "draws": [], "thaw": [], "ingredients": []}
+               "nutrition": zero(), "draws": [], "thaw": [], "ingredients": [], "done": is_done,
+               "recipe": e.get("recipe"), "name": e.get("name")}
+        rec["cook_day"] = cook_day(cat, rec)
         if e["kind"] == "recipe":
             recipe = cat["recipes"][e["recipe"]]
             factor = e["cook"] / recipe["servings"]
-            rec.update(recipe=e["recipe"], cook=e["cook"])
+            rec["cook"] = e["cook"]
             for ing in recipe["ingredients"]:
                 food = cat["foods"][ing["item"]]
                 amount = ingredient_amount(cat, ing, factor)
@@ -395,13 +444,18 @@ def simulate(cat, profile, pantry, res, entries, start, end, shop, order):
                                            "recipe_amount": ing["amount"] * factor,
                                            "optional": bool(ing.get("optional")),
                                            "staple": bool(food.get("staple"))})
-                if not ing.get("optional"):
+                if not ing.get("optional") and not is_done:
                     take(rec, ing["item"], amount)
             rec["nutrition"] = {k: v * e["portion"] for k, v in recipe_serving(cat, recipe).items()}
             if e["cook"] > e["servings"] + EPS:
-                made[e["ref"]] = new_lot(sim, d, recipe=e["recipe"], servings=e["cook"] - e["servings"],
-                                         use_by=(d + timedelta(days=recipe["keeps_days"])).isoformat(),
-                                         plan_meal=e["ref"])
+                keeps = (rec["cook_day"] + timedelta(days=recipe["keeps_days"])).isoformat()
+                real = next((x for x in sim["lots"] if x["id"] == done.get((d, e["meal"]))), None)
+                if is_done:
+                    made[e["ref"]] = real or {"id": None, "recipe": e["recipe"], "servings": 0, "use_by": keeps,
+                                              "storage": "fridge"}
+                else:
+                    made[e["ref"]] = new_lot(sim, rec["cook_day"], recipe=e["recipe"],
+                                             servings=e["cook"] - e["servings"], use_by=keeps, plan_meal=e["ref"])
         elif e["kind"] == "leftovers":
             ref = e["leftovers"]
             rec["leftovers"] = ref
@@ -409,8 +463,11 @@ def simulate(cat, profile, pantry, res, entries, start, end, shop, order):
                 lot_id = int(ref[4:])
                 lot = next((x for x in sim["lots"] if x["id"] == lot_id and is_leftover(x)), None)
                 if lot is None:
-                    errors.append(issue("leftovers", e["ref"], f"there is no leftover lot {lot_id} in the pantry"))
+                    if not is_done:
+                        errors.append(issue("leftovers", e["ref"], f"there is no leftover lot {lot_id} in the pantry"))
                     continue
+                if lot["recipe"] in cat["recipes"]:
+                    errors.extend(restriction_errors(cat, profile, lot["recipe"], e["ref"]))
                 name = f"lot {lot_id}"
             else:
                 lot = made.get(ref)
@@ -428,14 +485,15 @@ def simulate(cat, profile, pantry, res, entries, start, end, shop, order):
                                             f"{ref} makes no leftovers: it cooks {number(target['cook'])} servings "
                                             f"and eats {number(target['servings'])}; raise its cook"))
                     continue
-            if use_by(cat, lot) < d:
-                errors.append(issue("leftovers", e["ref"], f"{name} spoil after {use_by(cat, lot)}; this meal is "
-                                                           f"on {d}"))
-            if lot["servings"] + EPS < e["servings"]:
-                errors.append(issue("leftovers", e["ref"],
-                                    f"eats {number(e['servings'])} servings of {name}, but only "
-                                    f"{number(max(lot['servings'], 0))} are left"))
-            lot["servings"] = round(lot["servings"] - e["servings"], 4)
+            if not is_done:
+                if use_by(cat, lot) < d:
+                    errors.append(issue("leftovers", e["ref"], f"{name} spoil after {use_by(cat, lot)}; this meal "
+                                                               f"is on {d}"))
+                if lot["servings"] + EPS < e["servings"]:
+                    errors.append(issue("leftovers", e["ref"],
+                                        f"eats {number(e['servings'])} servings of {name}, but only "
+                                        f"{number(max(lot['servings'], 0))} are left"))
+                lot["servings"] = round(lot["servings"] - e["servings"], 4)
             recipe = cat["recipes"][lot["recipe"]]
             rec["recipe"] = lot["recipe"]
             rec["nutrition"] = {k: v * e["portion"] for k, v in recipe_serving(cat, recipe).items()}
@@ -444,7 +502,8 @@ def simulate(cat, profile, pantry, res, entries, start, end, shop, order):
                 food = cat["foods"][it["item"]]
                 rec["ingredients"].append({**it, "staple": bool(food.get("staple"))})
                 if not it["optional"]:
-                    take(rec, it["item"], it["amount"])
+                    if not is_done:
+                        take(rec, it["item"], it["amount"])
                     add_nutrition(rec["nutrition"], nutrition(cat, it["item"], it["amount"]),
                                   e["portion"] / e["servings"])
         else:
@@ -463,13 +522,13 @@ def simulate(cat, profile, pantry, res, entries, start, end, shop, order):
         have = sum(lot["amount"] for lot in sim["lots"] if lot.get("item") == item and use_by(cat, lot) >= end)
         if have + EPS < least:
             packs = math.ceil((least - have) / food["buy"]["amount"] - 1e-9)
-            new_lot(sim, shop, item=item, amount=packs * food["buy"]["amount"], storage=food["storage"], bought=True)
+            add_lot(cat, sim, shop, item, packs * food["buy"]["amount"], food["storage"], bought=True)
             purchases.append({"item": item, "packs": packs, "freeze": False, "late": None, "first": None,
                               "keep": least})
 
     for lot in sim["lots"]:
         amount = lot["servings"] if is_leftover(lot) else lot["amount"]
-        crumb = 0.25 if is_leftover(lot) else 0.01 * cat["foods"][lot["item"]]["buy"]["amount"]
+        crumb = 0.25 if is_leftover(lot) else waste_crumb(cat["foods"][lot["item"]])
         if amount < crumb or lot["storage"] == "freezer" or not perishable(cat, lot):
             continue
         ub = use_by(cat, lot)
@@ -491,11 +550,16 @@ def simulate(cat, profile, pantry, res, entries, start, end, shop, order):
                             "use_by": use_by(cat, lot), "status": status(cat, lot, end)})
 
 
+def waste_crumb(food) -> float:
+    """Less than this left of a food is not counted as waste."""
+    return 0.5 if food["unit"] == "each" else max(15, 0.05 * food["buy"]["amount"])
+
+
 def grocery_lines(cat, purchases, out, staples_needed) -> list:
     lines = {}
     for p in purchases:
         food = cat["foods"][p["item"]]
-        line = lines.setdefault(p["item"], {
+        line = lines.setdefault((p["item"], bool(p["late"])), {
             "item": p["item"], "name": food["name"], "section": food.get("section", "pantry"),
             "label": food["buy"].get("label", ""), "buy": food["buy"]["amount"], "unit": food["unit"],
             "packs": 0, "freeze_packs": 0, "first": None, "late": [], "keep": None, "staple": False})
@@ -512,14 +576,14 @@ def grocery_lines(cat, purchases, out, staples_needed) -> list:
         food = cat["foods"].get(item)
         if food is None:
             continue
-        lines[item] = {"item": item, "name": food["name"], "section": food.get("section", "pantry"),
+        lines[(item, False)] = {"item": item, "name": food["name"], "section": food.get("section", "pantry"),
                        "label": food["buy"].get("label", ""), "buy": food["buy"]["amount"], "unit": food["unit"],
                        "packs": 1, "freeze_packs": 0, "first": staples_needed.get(item), "late": [], "keep": None,
                        "staple": True}
     for line in lines.values():
         line["amount"] = line["packs"] * line["buy"]
     rank = {s: i for i, s in enumerate(SECTIONS)}
-    return sorted(lines.values(), key=lambda x: (rank.get(x["section"], len(rank)), x["name"]))
+    return sorted(lines.values(), key=lambda x: (rank.get(x["section"], len(rank)), x["name"], bool(x["late"])))
 
 
 def day_warnings(res):
@@ -704,11 +768,13 @@ def coverage(cat, pantry, recipe, day: date, factor: float = 1.0) -> list:
     return lines
 
 
-def recipe_report(cat, profile, pantry, recipe, file_id, day, criteria=None, servings=None) -> dict:
-    """The checks and summary of one recipe: the rules of a recipe, the profile's restrictions, the criteria."""
+def recipe_report(cat, profile, pantry, recipe, file_id, day, criteria=None, servings=None, days=7) -> dict:
+    """The checks and summary of one recipe: the rules of a recipe, the profile's restrictions, the criteria.
+    Priority lots are counted over `days` days from `day`."""
     criteria = criteria or {}
-    problems = [issue(rule, recipe.get("id", file_id) if isinstance(recipe, dict) else file_id, message)
-                for rule, message in recipe_problems(cat, recipe, profile, file_id)]
+    where = recipe.get("id", file_id) if isinstance(recipe, dict) else file_id
+    problems = [issue(rule, "profile", message) for rule, message in profile_problems(cat, profile)]
+    problems += [issue(rule, where, message) for rule, message in recipe_problems(cat, recipe, profile, file_id)]
     res = {"errors": problems, "warnings": [], "recipe": recipe, "day": day}
     if problems:
         return res
@@ -735,8 +801,7 @@ def recipe_report(cat, profile, pantry, recipe, file_id, day, criteria=None, ser
                                                f"{criteria['meal']}"))
     servings = servings or recipe["servings"]
     factor = servings / recipe["servings"]
-    end = day + timedelta(days=6)
-    rescue = {lot["id"] for lot in priority_lots(cat, pantry, day, end)}
+    rescue = {lot["id"] for lot in priority_lots(cat, pantry, day, day + timedelta(days=days - 1))}
     lots = {lot["id"]: lot for lot in pantry["lots"]}
     res.update(servings=servings, coverage=coverage(cat, pantry, recipe, day, factor),
                staples=[ing["item"] for ing in recipe["ingredients"]
@@ -774,6 +839,7 @@ def recipe_report_text(cat, res) -> str:
 
 def brief(cat, profile, pantry, log, start: date, days: int = 7) -> str:
     end = start + timedelta(days=days - 1)
+    refuse_profile(cat, profile)
     t = targets(profile)
     out = [f"# Brief: {start} to {end}", ""]
     out.append("## Targets and rules")
@@ -872,14 +938,19 @@ def brief(cat, profile, pantry, log, start: date, days: int = 7) -> str:
     out.append("")
     for score, rid, recipe, lines, share, uses, rating, cooked_on in ranked:
         serving = recipe_serving(cat, recipe)
-        missing = [line["item"] for line in lines if line["short"]]
+        missing = [line["item"] for line in lines if line["short"] and not line["lots"]]
+        partly = [f"{line['item']} (" + ", ".join(f"lot {i}" for i, _ in line["lots"])
+                  + f" gives {fmt(cat, line['item'], line['need'] - line['short'])} of "
+                  f"{fmt(cat, line['item'], line['need'])}; buy the rest)"
+                  for line in lines if line["short"] and line["lots"]]
         out.append(f"### {rid} (score {score:.1f})")
         out.append(f"- {recipe['name']}. Meals: {', '.join(recipe['meals'])}. Serves {number(recipe['servings'])}, "
                    f"{recipe['minutes']['total']} min ({recipe['minutes']['active']} active), {recipe['cuisine']}, "
                    f"{recipe['protein']}, keeps {recipe['keeps_days']} days.")
         out.append(f"- Per serving: {nutrition_line(serving)}.")
         out.append(f"- Pantry covers {sum(1 for line in lines if not line['short'])} of {len(lines)} counted foods"
-                   + (f"; to buy: {', '.join(missing)}." if missing else "."))
+                   + (f"; to buy: {', '.join(missing)}" if missing else "")
+                   + (f"; partly in the pantry: {'; '.join(partly)}" if partly else "") + ".")
         out.append("- Priority lots: " + (", ".join(f"lot {i} {lots[i]['item']}" for i in uses) or "none") + ".")
         out.append(f"- Last cooked: {cooked_on or 'never'}. Rating: "
                    + (f"{rating:.1f} ({len(ratings[rid])})" if rating is not None else "not rated") + ".")
@@ -918,11 +989,43 @@ def grocery_md(res) -> str:
     return "\n".join(out) + "\n"
 
 
+def one_piece(name: str) -> str:
+    """'lemons' -> 'lemon', 'eggs, large' -> 'egg, large': the name of a food for one piece."""
+    head, sep, rest = name.partition(",")
+    words = head.split()
+    if words:
+        words[-1] = singular(words[-1])
+    return " ".join(words) + sep + rest
+
+
 def ingredient_text(cat, ing) -> str:
     name = cat["foods"][ing["item"]]["name"]
     amount = friendly(ing["recipe_amount"], ing["unit"])
-    text = f"{amount} × {name}" if ing["unit"] == "each" else f"{amount} {name}"
+    if ing["unit"] == "each":
+        text = f"{amount} × {one_piece(name) if ing['recipe_amount'] <= 1 + EPS else name}"
+    else:
+        text = f"{amount} {name}"
     return text + (" (optional)" if ing["optional"] else "")
+
+
+def upper_first(text: str) -> str:
+    return text[:1].upper() + text[1:]
+
+
+def amount_arg(cat, item, amount) -> str:
+    unit = cat["foods"][item]["unit"]
+    return number(round(amount, 2)) if unit == "each" else f"{number(round(amount))}{unit}"
+
+
+def thaw_text(cat, t) -> str:
+    name = cat["foods"][t["item"]]["name"]
+    amount = fmt(cat, t["item"], t["amount"])
+    if t["bought"]:
+        return f"move {amount} {name} (bought and frozen on the shop day) to the fridge"
+    command = f"pantry move {t['lot']} fridge"
+    if not t["whole"]:
+        command += f" --amount {amount_arg(cat, t['item'], t['amount'])}"
+    return f"move {amount} {name} from lot {t['lot']} to the fridge: `{command}`"
 
 
 def meal_title(cat, rec) -> str:
@@ -930,7 +1033,7 @@ def meal_title(cat, rec) -> str:
         name = cat["recipes"][rec["recipe"]]["name"]
         return name if rec["kind"] == "recipe" else f"leftovers of {rec['leftovers']}: {name}"
     if rec["kind"] == "items":
-        return ", ".join(cat["foods"][i["item"]]["name"] for i in rec["ingredients"])
+        return rec.get("name") or ", ".join(cat["foods"][i["item"]]["name"] for i in rec["ingredients"])
     return f"out: {rec['out']}"
 
 
@@ -951,7 +1054,8 @@ def menu_md(cat, profile, res) -> str:
         d = res["start"] + timedelta(days=i)
         out += [f"## {long_day(d)}", ""]
         for rec in [r for r in res["records"] if r["date"] == d]:
-            out += [f"### {rec['meal'].capitalize()}, {rec['time']}: {meal_title(cat, rec)}", ""]
+            logged = " (logged)" if rec["done"] else ""
+            out += [f"### {rec['meal'].capitalize()}, {rec['time']}: {meal_title(cat, rec)}{logged}", ""]
             if rec["kind"] == "out":
                 continue
             if rec["kind"] == "recipe":
@@ -970,8 +1074,9 @@ def menu_md(cat, profile, res) -> str:
                     line += (f". {recipe['minutes']['total']} minutes, {recipe['minutes']['active']} active. "
                              f"Start at {begin // 60 % 24:02d}:{begin % 60:02d}.")
                 out += [line, ""]
-            if rec["thaw"]:
-                out += [f"Thaw the evening before: move {', '.join(rec['thaw'])} from the freezer to the fridge.", ""]
+            for thaw in rec["thaw"]:
+                out += [f"Thaw on {short_day(rec['cook_day'] - timedelta(days=1))} evening: "
+                        f"{thaw_text(cat, thaw)}.", ""]
             if rec["why"]:
                 out += [f"Why: {rec['why']}", ""]
             if rec["ingredients"]:
@@ -1057,9 +1162,9 @@ def ics(cat, profile, res) -> str:
             event(uid, rec["date"], at, at + 15, f"{rec['meal'].capitalize()}: {title}",
                   "\n".join([*ingredients, portion] if ingredients else [portion]))
         if rec["thaw"]:
-            event(f"{uid}-thaw", rec["date"] - timedelta(days=1), 20 * 60, 20 * 60 + 15,
+            event(f"{uid}-thaw", rec["cook_day"] - timedelta(days=1), 20 * 60, 20 * 60 + 15,
                   f"Thaw for {rec['meal']} {short_day(rec['date'])}",
-                  f"Move {', '.join(rec['thaw'])} from the freezer to the fridge for {title}.")
+                  "\n".join(upper_first(thaw_text(cat, t)) for t in rec["thaw"]) + f"\nFor {title}.")
     lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Fond//nutrition//EN", "CALSCALE:GREGORIAN",
              f"X-WR-CALNAME:{ics_escape(f'Fond meals {start}')}"]
     for e in events:
@@ -1068,9 +1173,9 @@ def ics(cat, profile, res) -> str:
     return "".join(ics_fold(line) + "\r\n" for line in lines)
 
 
-def build(cat, profile, pantry, plan_file: Path) -> dict:
+def build(cat, profile, pantry, plan_file: Path, log=()) -> dict:
     plan = load_plan(plan_file)
-    res = check(cat, profile, pantry, plan)
+    res = check(cat, profile, pantry, plan, log, plan_key(plan_file))
     folder = plan_path(plan_file).parent
     name = "/".join(plan_path(plan_file).parts[-3:])
     if res["errors"]:

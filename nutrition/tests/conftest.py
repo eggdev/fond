@@ -58,8 +58,8 @@ def add_lot(pantry, item, amount, day="2026-12-06", **fields):
     return pantry_mod.new_lot(pantry, D(day), item=item, amount=amount, **fields)
 
 
-def meal(day, name, **fields):
-    return {"date": day, "meal": name, **fields}
+def meal(day, which, **fields):
+    return {"date": day, "meal": which, **fields}
 
 
 def snack_day(day, kcal_heavy=False):

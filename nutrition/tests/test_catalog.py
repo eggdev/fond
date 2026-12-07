@@ -125,7 +125,8 @@ def test_friendly_amounts():
     assert catalog.friendly(0.75, "cup") == "3/4 cup"
     assert catalog.friendly(0.3, "tbsp") == "1/4 tbsp"
     assert catalog.friendly(0.05, "tsp") == "a pinch of tsp"
-    assert catalog.friendly(453.6, "g") == "455 g"
+    assert catalog.friendly(453.6, "g") == "454 g"
+    assert catalog.friendly(141.75, "g") == "142 g"
     assert catalog.friendly(12.4, "g") == "12 g"
     assert catalog.friendly(2.6, "each") == "2.5"
 
@@ -136,7 +137,7 @@ def test_friendly_amounts():
     ("coriander leaves", "cilantro", True),
     ("peanut", "peanut-butter", True),
     ("peanut butter", "peanut-butter", True),
-    ("peanuts", "peanut-butter", False),
+    ("peanuts", "peanut-butter", True),
     ("egg", "eggs", True),
     ("eggs", "eggs", True),
     ("beef", "ground-beef", True),
@@ -215,3 +216,44 @@ def test_made_ahead_minutes(cat):
     assert catalog.recipe_problems(cat, recipe, None, "yogurt-oats") == []
     recipe["minutes"]["ahead"] = "yes"
     assert catalog.recipe_problems(cat, recipe, None, "yogurt-oats")[0][1].startswith("minutes takes only")
+
+
+@pytest.mark.parametrize("word,food,hit", [
+    ("Peanuts", "peanut-butter", True),
+    ("nuts", "peanut-butter", True),
+    ("dairy", "greek-yogurt", True),
+    ("dairy", "milk", True),
+    ("vegan", "eggs", True),
+    ("vegan", "milk", True),
+    ("vegan", "chicken-thigh", True),
+    ("vegan", "spinach", False),
+    ("vegetarian", "ground-beef", True),
+    ("vegetarian", "eggs", False),
+    ("red meat", "ground-beef", True),
+    ("red meat", "chicken-thigh", False),
+    ("coriander", "cilantro", True),
+    ("EGGS ", "eggs", True),
+    ("lemons", "lemon", True),
+])
+def test_restriction_words_are_normalized_with_synonyms(cat, word, food, hit):
+    assert catalog.matches_word(cat["foods"][food], word) is hit
+
+
+def test_synonyms_match_tags_only_and_aliases_match_whole_words():
+    coconut = {"id": "coconut-milk", "name": "coconut milk, canned", "aliases": ["fresh coriander mix"], "tags": []}
+    assert not catalog.matches_word(coconut, "dairy")
+    assert catalog.matches_word(coconut, "milk")
+    assert catalog.matches_word(coconut, "coriander")
+    assert not catalog.matches_word(coconut, "corian")
+
+
+def test_profile_words_that_match_nothing_are_errors(cat):
+    assert catalog.profile_problems(cat, {"allergies": ["peanuts", "sesame", "tree nuts"], "avoid": ["dairy"]}) == []
+    problems = catalog.profile_problems(cat, {"allergies": ["peanutz"], "avoid": ["", "unicorn meat"]})
+    assert [m.split(" matches")[0] for _, m in problems] == ["allergy word 'peanutz'", "avoid word ''",
+                                                              "avoid word 'unicorn meat'"]
+    assert "tree-nut" in problems[0][1]
+    assert catalog.profile_problems(cat, {"allergies": "peanut"})[0][1] == \
+        "profile.json allergies must be a list of words"
+    with pytest.raises(catalog.Refused, match="peanutz"):
+        catalog.refuse_profile(cat, {"allergies": ["peanutz"]})

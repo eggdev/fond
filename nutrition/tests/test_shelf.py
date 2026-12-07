@@ -201,3 +201,72 @@ def test_draw_ignores_a_measuring_noise_shortfall(cat):
     pantry = {"next_id": 1, "lots": [lot_of("spinach", 100, "fridge", id=2)], "out": []}
     _, short = pt.draw(cat, pantry, "spinach", 142, D("2026-12-07"))
     assert short == 42
+
+
+def test_a_partly_used_pack_is_split_off_as_the_opened_lot(cat):
+    pantry = empty_pantry()
+    yogurt = add_lot(pantry, "greek-yogurt", 1000)
+    pt.draw(cat, pantry, "greek-yogurt", 100, D("2026-12-07"))
+    assert yogurt["amount"] == 500 and yogurt["opened"] is None
+    opened = pantry["lots"][-1]
+    assert opened["item"] == "greek-yogurt" and opened["amount"] == 400 and opened["opened"] == "2026-12-07"
+    assert pt.use_by(cat, opened) == D("2026-12-14") and pt.use_by(cat, yogurt) == D("2026-12-20")
+    pt.draw(cat, pantry, "greek-yogurt", 500, D("2026-12-08"))
+    assert [(lot["amount"], lot["opened"]) for lot in pantry["lots"]] == [(400, "2026-12-08")]
+
+
+def test_whole_packs_taken_leave_the_lot_unopened_and_a_lone_pack_opens(cat):
+    pantry = empty_pantry()
+    yogurt = add_lot(pantry, "greek-yogurt", 1000)
+    pt.draw(cat, pantry, "greek-yogurt", 500, D("2026-12-07"))
+    assert yogurt["amount"] == 500 and yogurt["opened"] is None and len(pantry["lots"]) == 1
+    pt.draw(cat, pantry, "greek-yogurt", 50, D("2026-12-07"))
+    assert yogurt["amount"] == 450 and yogurt["opened"] == "2026-12-07" and len(pantry["lots"]) == 1
+
+
+def test_pieces_are_never_opened(cat):
+    cat["shelf"]["classes"]["dairy:eggs"]["opened"] = {"fridge": 3}
+    pantry = empty_pantry()
+    eggs = add_lot(pantry, "eggs", 12)
+    pt.draw(cat, pantry, "eggs", 2, D("2026-12-07"))
+    assert eggs["opened"] is None and eggs["amount"] == 10 and len(pantry["lots"]) == 1
+
+
+def test_the_freezer_restarts_the_opened_clock(cat):
+    milk = lot_of("milk", 1890, "fridge", opened="2026-12-01")
+    assert pt.use_by(cat, milk) == D("2026-12-08")
+    pt.move(cat, milk, "freezer", D("2026-12-02"))
+    pt.move(cat, milk, "fridge", D("2026-12-20"))
+    assert milk["opened"] == "2026-12-20"
+    assert pt.use_by(cat, milk) == D("2026-12-27")
+
+
+def test_add_lot_straight_to_the_freezer_drops_the_printed_date(cat):
+    pantry = empty_pantry()
+    lot = pt.add_lot(cat, pantry, D("2026-12-07"), "chicken-thigh", 680, "freezer", use_by="2026-12-09")
+    assert lot["use_by"] is None and pt.status(cat, lot, D("2026-12-15")) == "frozen"
+
+
+def test_ripening_keeps_its_peak_through_moves(cat):
+    pantry = empty_pantry()
+    avocado = pt.add_lot(cat, pantry, D("2026-12-01"), "avocado", 2, "counter")
+    assert avocado["peak"] == "2026-12-05"
+    pt.move(cat, avocado, "fridge", D("2026-12-03"))
+    assert pt.peak(cat, avocado) == D("2026-12-07")
+    pt.move(cat, avocado, "counter", D("2026-12-05"))
+    assert pt.peak(cat, avocado) == D("2026-12-06")
+    pt.move(cat, avocado, "fridge", D("2026-12-08"))
+    assert pt.peak(cat, avocado) == D("2026-12-06")
+    assert pt.status(cat, avocado, D("2026-12-12")) == "fresh"
+
+
+def test_the_freezer_pauses_ripening(cat):
+    pantry = empty_pantry()
+    banana = pt.add_lot(cat, pantry, D("2026-12-01"), "banana", 3, "counter")
+    pt.move(cat, banana, "freezer", D("2026-12-02"))
+    assert banana["ripen_left"] == 2 and pt.peak(cat, banana) is None
+    pt.move(cat, banana, "counter", D("2026-12-20"))
+    assert pt.peak(cat, banana) == D("2026-12-22")
+    frozen = pt.add_lot(cat, pantry, D("2026-12-01"), "banana", 3, "freezer")
+    pt.move(cat, frozen, "fridge", D("2026-12-10"))
+    assert pt.peak(cat, frozen) == D("2026-12-16")

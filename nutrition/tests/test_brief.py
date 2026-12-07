@@ -128,3 +128,33 @@ def test_recipe_check_rule_errors_stop_the_summary(cat, profile):
     res = week.recipe_report(cat, profile, empty_pantry(), recipe, "cilantro-chicken", D("2026-12-07"))
     assert [e["rule"] for e in res["errors"]] == ["avoid"]
     assert "SUMMARY" not in week.recipe_report_text(cat, res)
+
+
+def test_brief_says_when_the_pantry_covers_a_food_in_part(cat, profile):
+    pantry = empty_pantry()
+    add_lot(pantry, "chicken-thigh", 400)
+    text = week.brief(cat, profile, pantry, [], D("2026-12-07"), 7)
+    teriyaki = text[text.index("### chicken-teriyaki"):].split("###")[1]
+    assert ("partly in the pantry: chicken-thigh (lot 1 gives 400 g of 680 g; buy the rest)" in teriyaki)
+    assert "to buy: broccoli;" in teriyaki
+
+
+def test_brief_refuses_a_profile_word_that_matches_nothing(cat, profile):
+    profile["allergies"] = ["peanutz"]
+    with pytest.raises(week.Refused, match="peanutz"):
+        week.brief(cat, profile, empty_pantry(), [], D("2026-12-07"), 7)
+
+
+def test_recipe_check_days_set_the_priority_window(cat, profile):
+    pantry = empty_pantry()
+    add_lot(pantry, "eggs", 12, "2026-11-10")
+    recipe = cat["recipes"]["spinach-omelette"]
+    week_res = week.recipe_report(cat, profile, pantry, recipe, "spinach-omelette", D("2026-12-07"))
+    long_res = week.recipe_report(cat, profile, pantry, recipe, "spinach-omelette", D("2026-12-07"), days=14)
+    assert week_res["rescues"] == [] and long_res["rescues"] == [1]
+
+
+def test_recipe_check_reports_profile_words(cat, profile):
+    profile["avoid"] = ["unicorn"]
+    res = week.recipe_report(cat, profile, empty_pantry(), cat["recipes"]["beef-ragu"], "beef-ragu", D("2026-12-07"))
+    assert [e["rule"] for e in res["errors"]] == ["profile"]
