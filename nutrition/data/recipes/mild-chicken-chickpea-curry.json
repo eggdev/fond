@@ -2,27 +2,99 @@
   "id": "mild-chicken-chickpea-curry",
   "name": "Mild chicken and chickpea curry",
   "servings": 4,
-  "minutes": {"active": 20, "total": 45},
-  "meals": ["dinner", "lunch"],
+  "minutes": {
+    "active": 20,
+    "total": 45
+  },
+  "meals": [
+    "dinner",
+    "lunch"
+  ],
   "cuisine": "indian",
   "protein": "chicken",
   "keeps_days": 4,
+  "equipment": [
+    "stovetop",
+    "saucepan",
+    "stockpot"
+  ],
   "ingredients": [
-    {"item": "chicken-thigh", "amount": 680, "unit": "g"},
-    {"item": "neutral-oil", "amount": 1, "unit": "tbsp"},
-    {"item": "yellow-onion", "amount": 1, "unit": "each"},
-    {"item": "garlic", "amount": 4, "unit": "each"},
-    {"item": "ginger", "amount": 1, "unit": "tbsp"},
-    {"item": "curry-powder", "amount": 1.5, "unit": "tbsp"},
-    {"item": "garam-masala", "amount": 1, "unit": "tsp"},
-    {"item": "turmeric", "amount": 0.5, "unit": "tsp"},
-    {"item": "canned-tomatoes", "amount": 411, "unit": "g"},
-    {"item": "chickpeas", "amount": 255, "unit": "g"},
-    {"item": "spinach", "amount": 140, "unit": "g"},
-    {"item": "greek-yogurt-2pct", "amount": 200, "unit": "g"},
-    {"item": "white-rice", "amount": 1, "unit": "cup"},
-    {"item": "salt", "amount": 1.5, "unit": "tsp"},
-    {"item": "cilantro", "amount": 0.25, "unit": "cup", "optional": true}
+    {
+      "item": "chicken-thigh",
+      "amount": 680,
+      "unit": "g"
+    },
+    {
+      "item": "neutral-oil",
+      "amount": 1,
+      "unit": "tbsp"
+    },
+    {
+      "item": "yellow-onion",
+      "amount": 1,
+      "unit": "each"
+    },
+    {
+      "item": "garlic",
+      "amount": 4,
+      "unit": "each"
+    },
+    {
+      "item": "ginger",
+      "amount": 1,
+      "unit": "tbsp"
+    },
+    {
+      "item": "curry-powder",
+      "amount": 1.5,
+      "unit": "tbsp"
+    },
+    {
+      "item": "garam-masala",
+      "amount": 1,
+      "unit": "tsp"
+    },
+    {
+      "item": "turmeric",
+      "amount": 0.5,
+      "unit": "tsp"
+    },
+    {
+      "item": "canned-tomatoes",
+      "amount": 411,
+      "unit": "g"
+    },
+    {
+      "item": "chickpeas",
+      "amount": 255,
+      "unit": "g"
+    },
+    {
+      "item": "spinach",
+      "amount": 140,
+      "unit": "g"
+    },
+    {
+      "item": "greek-yogurt-2pct",
+      "amount": 200,
+      "unit": "g"
+    },
+    {
+      "item": "white-rice",
+      "amount": 1,
+      "unit": "cup"
+    },
+    {
+      "item": "salt",
+      "amount": 1.5,
+      "unit": "tsp"
+    },
+    {
+      "item": "cilantro",
+      "amount": 0.25,
+      "unit": "cup",
+      "optional": true
+    }
   ],
   "steps": [
     "Rinse the rice, then bring it to a boil with 1½ cups (355 ml) water. Cover, simmer on low for 18 minutes, and rest it off the heat.",

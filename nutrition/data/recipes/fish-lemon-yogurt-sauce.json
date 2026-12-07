@@ -2,23 +2,77 @@
   "id": "fish-lemon-yogurt-sauce",
   "name": "Fish with lemon-yogurt sauce",
   "servings": 4,
-  "minutes": {"active": 20, "total": 35},
-  "meals": ["dinner", "lunch"],
+  "minutes": {
+    "active": 20,
+    "total": 35
+  },
+  "meals": [
+    "dinner",
+    "lunch"
+  ],
   "cuisine": "mediterranean",
   "protein": "fish",
   "keeps_days": 3,
+  "equipment": [
+    "oven",
+    "sheet-pan"
+  ],
   "ingredients": [
-    {"item": "salmon", "amount": 680, "unit": "g"},
-    {"item": "baby-potatoes", "amount": 680, "unit": "g"},
-    {"item": "green-beans", "amount": 340, "unit": "g"},
-    {"item": "greek-yogurt", "amount": 200, "unit": "g"},
-    {"item": "lemon", "amount": 1, "unit": "each"},
-    {"item": "garlic", "amount": 1, "unit": "each"},
-    {"item": "parsley", "amount": 0.25, "unit": "cup"},
-    {"item": "olive-oil", "amount": 2, "unit": "tbsp"},
-    {"item": "paprika", "amount": 1, "unit": "tsp"},
-    {"item": "salt", "amount": 1.5, "unit": "tsp"},
-    {"item": "black-pepper", "amount": 0.5, "unit": "tsp"}
+    {
+      "item": "salmon",
+      "amount": 680,
+      "unit": "g"
+    },
+    {
+      "item": "baby-potatoes",
+      "amount": 680,
+      "unit": "g"
+    },
+    {
+      "item": "green-beans",
+      "amount": 340,
+      "unit": "g"
+    },
+    {
+      "item": "greek-yogurt",
+      "amount": 200,
+      "unit": "g"
+    },
+    {
+      "item": "lemon",
+      "amount": 1,
+      "unit": "each"
+    },
+    {
+      "item": "garlic",
+      "amount": 1,
+      "unit": "each"
+    },
+    {
+      "item": "parsley",
+      "amount": 0.25,
+      "unit": "cup"
+    },
+    {
+      "item": "olive-oil",
+      "amount": 2,
+      "unit": "tbsp"
+    },
+    {
+      "item": "paprika",
+      "amount": 1,
+      "unit": "tsp"
+    },
+    {
+      "item": "salt",
+      "amount": 1.5,
+      "unit": "tsp"
+    },
+    {
+      "item": "black-pepper",
+      "amount": 0.5,
+      "unit": "tsp"
+    }
   ],
   "steps": [
     "Heat the oven to 220 °C (425 °F).",

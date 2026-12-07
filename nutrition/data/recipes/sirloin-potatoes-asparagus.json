@@ -2,21 +2,68 @@
   "id": "sirloin-potatoes-asparagus",
   "name": "Seared sirloin with garlic potatoes and asparagus",
   "servings": 4,
-  "minutes": {"active": 25, "total": 45},
-  "meals": ["dinner"],
+  "minutes": {
+    "active": 25,
+    "total": 45
+  },
+  "meals": [
+    "dinner"
+  ],
   "cuisine": "american",
   "protein": "beef",
   "keeps_days": 3,
+  "equipment": [
+    "oven",
+    "sheet-pan",
+    "stovetop",
+    "skillet"
+  ],
   "ingredients": [
-    {"item": "sirloin-steak", "amount": 680, "unit": "g"},
-    {"item": "baby-potatoes", "amount": 680, "unit": "g"},
-    {"item": "asparagus", "amount": 454, "unit": "g"},
-    {"item": "olive-oil", "amount": 2, "unit": "tbsp"},
-    {"item": "butter", "amount": 1, "unit": "tbsp"},
-    {"item": "garlic", "amount": 3, "unit": "each"},
-    {"item": "thyme", "amount": 0.5, "unit": "tsp"},
-    {"item": "salt", "amount": 1.5, "unit": "tsp"},
-    {"item": "black-pepper", "amount": 1, "unit": "tsp"}
+    {
+      "item": "sirloin-steak",
+      "amount": 680,
+      "unit": "g"
+    },
+    {
+      "item": "baby-potatoes",
+      "amount": 680,
+      "unit": "g"
+    },
+    {
+      "item": "asparagus",
+      "amount": 454,
+      "unit": "g"
+    },
+    {
+      "item": "olive-oil",
+      "amount": 2,
+      "unit": "tbsp"
+    },
+    {
+      "item": "butter",
+      "amount": 1,
+      "unit": "tbsp"
+    },
+    {
+      "item": "garlic",
+      "amount": 3,
+      "unit": "each"
+    },
+    {
+      "item": "thyme",
+      "amount": 0.5,
+      "unit": "tsp"
+    },
+    {
+      "item": "salt",
+      "amount": 1.5,
+      "unit": "tsp"
+    },
+    {
+      "item": "black-pepper",
+      "amount": 1,
+      "unit": "tsp"
+    }
   ],
   "steps": [
     "Heat the oven to 220 °C (425 °F). Halve the potatoes, toss them with 1 tbsp of the oil, ½ tsp of the salt and the thyme, and roast for 30 minutes.",

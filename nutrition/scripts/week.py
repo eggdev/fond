@@ -12,10 +12,10 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from catalog import (EPS, MEALS, ROOT, SECTIONS, InputError, Refused, add_nutrition, convert, fmt,  # noqa: E402
-                     friendly, ingredient_amount, nutrition, number, read_json, recipe_problems, recipe_serving,
-                     profile_problems, refuse_profile, resolve, restricted, singular, zero)
+                     friendly, ingredient_amount, missing_equipment, nutrition, number, read_json, recipe_problems,
+                     recipe_serving, profile_problems, refuse_profile, resolve, restricted, singular, zero)
 from pantry import (DRAW_SLACK, add_lot, draw, is_leftover, lot_amount, lot_name, new_lot,  # noqa: E402
-                    parse_date, perishable, place_days, priority, shelf_class, status, use_by)
+                    owned_equipment, parse_date, perishable, place_days, priority, shelf_class, status, use_by)
 
 DEFAULT_TIMES = {"breakfast": "07:30", "lunch": "12:30", "snack": "15:30", "dinner": "18:30"}
 ENTRY_FIELDS = {"date", "meal", "recipe", "cook", "servings", "portion", "why", "leftovers", "items", "out", "name"}
@@ -281,7 +281,7 @@ def done_meals(log, plan_id) -> dict:
     return done
 
 
-def check(cat, profile, pantry, plan, log=(), plan_id=None) -> dict:
+def check(cat, profile, pantry, plan, log=(), plan_id=None, equipment=None) -> dict:
     """Play the plan day by day against the pantry. Meals the log already shows as cooked or eaten for this plan
     (plan_id) took their food out of the pantry already, so they take nothing more. Returns errors, warnings and
     the summary."""
@@ -330,6 +330,11 @@ def check(cat, profile, pantry, plan, log=(), plan_id=None) -> dict:
         elif rid and entry["meal"] not in cat["recipes"][rid]["meals"]:
             suits = ", ".join(cat["recipes"][rid]["meals"])
             res["warnings"].append(issue("meal", entry["ref"], f"{rid} is for {suits}, planned at {entry['meal']}"))
+        if rid and not entry.get("bad") and equipment is not None:
+            miss = missing_equipment(cat, cat["recipes"][rid], owned_equipment(cat, equipment))
+            if miss:
+                res["warnings"].append(issue("equipment", entry["ref"],
+                                             f"{rid} needs equipment not in kitchen/equipment.json: {', '.join(miss)}"))
 
     order = {m: clock(meal_time(profile, m)) for m in MEALS}
     entries.sort(key=lambda e: (e["date"], order[e["meal"]]))
@@ -768,7 +773,8 @@ def coverage(cat, pantry, recipe, day: date, factor: float = 1.0) -> list:
     return lines
 
 
-def recipe_report(cat, profile, pantry, recipe, file_id, day, criteria=None, servings=None, days=7) -> dict:
+def recipe_report(cat, profile, pantry, recipe, file_id, day, criteria=None, servings=None, days=7,
+                  equipment=None) -> dict:
     """The checks and summary of one recipe: the rules of a recipe, the profile's restrictions, the criteria.
     Priority lots are counted over `days` days from `day`."""
     criteria = criteria or {}
@@ -779,6 +785,12 @@ def recipe_report(cat, profile, pantry, recipe, file_id, day, criteria=None, ser
     if problems:
         return res
     rid = recipe["id"]
+    if equipment is not None:
+        miss = missing_equipment(cat, recipe, owned_equipment(cat, equipment))
+        res["missing_equipment"] = miss
+        if miss:
+            res["warnings"].append(issue("equipment", rid,
+                                         f"needs equipment not in kitchen/equipment.json: {', '.join(miss)}"))
     serving = recipe_serving(cat, recipe)
     res["serving"] = serving
     if "min_protein" in criteria and serving["protein"] + EPS < criteria["min_protein"]:
@@ -814,6 +826,8 @@ def recipe_report(cat, profile, pantry, recipe, file_id, day, criteria=None, ser
 
 def recipe_report_text(cat, res) -> str:
     out = [f"ERRORS ({len(res['errors'])})"] + [f"  {issue_text(i)}" for i in res["errors"]]
+    if res.get("warnings"):
+        out += [f"WARNINGS ({len(res['warnings'])})"] + [f"  {issue_text(i)}" for i in res["warnings"]]
     if "serving" not in res:
         return "\n".join(out) + "\n"
     recipe = res["recipe"]
@@ -821,6 +835,10 @@ def recipe_report_text(cat, res) -> str:
     out.append(f"{recipe['id']}: {recipe['name']}. Serves {number(recipe['servings'])}, "
                f"{recipe['minutes']['total']} minutes ({recipe['minutes']['active']} active), "
                f"{recipe['cuisine']}, {recipe['protein']}, keeps {recipe['keeps_days']} days")
+    if recipe.get("equipment"):
+        miss = res.get("missing_equipment") or []
+        eq_note = f" (missing: {', '.join(miss)})" if miss else ""
+        out.append(f"Equipment: {', '.join(recipe['equipment'])}{eq_note}")
     out.append(f"Per serving: {nutrition_line(res['serving'])}")
     out.append(f"Pantry on {res['day']} for {number(res['servings'])} servings:")
     for line in res["coverage"]:
@@ -837,10 +855,11 @@ def recipe_report_text(cat, res) -> str:
     return "\n".join(out) + "\n"
 
 
-def brief(cat, profile, pantry, log, start: date, days: int = 7) -> str:
+def brief(cat, profile, pantry, log, start: date, days: int = 7, equipment=None, defaults=None) -> str:
     end = start + timedelta(days=days - 1)
     refuse_profile(cat, profile)
     t = targets(profile)
+    owned = owned_equipment(cat, equipment)
     out = [f"# Brief: {start} to {end}", ""]
     out.append("## Targets and rules")
     out.append(f"- Targets per day (the owner only): {t['kcal']} kcal, {t['protein']} g protein ({t['how']}).")
@@ -853,6 +872,13 @@ def brief(cat, profile, pantry, log, start: date, days: int = 7) -> str:
     out.append(f"- Cuisines the owner likes: {', '.join(profile.get('cuisines') or []) or 'any'}.")
     keep = profile.get("keep") or {}
     out.append(f"- Keep in stock: {', '.join(f'{k} {number(v)}' for k, v in keep.items()) or 'nothing'}.")
+    if owned is not None:
+        preset = f"preset {equipment['preset']}; " if equipment.get("preset") else ""
+        out.append(f"- Equipment ({preset}{len(owned)} items): {', '.join(sorted(owned)) or 'none'}.")
+    food_defaults = (defaults or {}).get("food") or {}
+    if food_defaults:
+        pairs = ", ".join(f"{k} -> {v}" for k, v in sorted(food_defaults.items()))
+        out.append(f"- Household food defaults: {pairs}.")
     out.append("")
     out.append("## Meals to plan")
     wanted = plan_meals(profile)
@@ -927,16 +953,18 @@ def brief(cat, profile, pantry, log, start: date, days: int = 7) -> str:
         uses = sorted({lot_id for line in lines for lot_id, _ in line["lots"] if lot_id in urgent})
         rating = sum(ratings[rid]) / len(ratings[rid]) if ratings.get(rid) else None
         cooked_on = last.get(rid)
+        miss_eq = missing_equipment(cat, recipe, owned) if owned is not None else []
         score = (2.0 * len(uses) + 1.5 * share + (0.3 * (rating - 3) if rating is not None else 0)
-                 - (1.0 if cooked_on and (start - cooked_on).days <= 7 else 0) + (0.2 if not cooked_on else 0))
-        ranked.append((score, rid, recipe, lines, share, uses, rating, cooked_on))
+                 - (1.0 if cooked_on and (start - cooked_on).days <= 7 else 0) + (0.2 if not cooked_on else 0)
+                 - (2.0 if miss_eq else 0))
+        ranked.append((score, rid, recipe, lines, share, uses, rating, cooked_on, miss_eq))
     ranked.sort(key=lambda r: (-r[0], r[1]))
     lots = {lot["id"]: lot for lot in pantry["lots"]}
     out.append("## Recipe library, ranked")
     out.append("score = 2.0 × priority lots used + 1.5 × pantry share + 0.3 × (rating − 3) − 1.0 if cooked in the "
                "last 7 days + 0.2 if never cooked. A guide, not a rule.")
     out.append("")
-    for score, rid, recipe, lines, share, uses, rating, cooked_on in ranked:
+    for score, rid, recipe, lines, share, uses, rating, cooked_on, miss_eq in ranked:
         serving = recipe_serving(cat, recipe)
         missing = [line["item"] for line in lines if line["short"] and not line["lots"]]
         partly = [f"{line['item']} (" + ", ".join(f"lot {i}" for i, _ in line["lots"])
@@ -952,6 +980,8 @@ def brief(cat, profile, pantry, log, start: date, days: int = 7) -> str:
                    + (f"; to buy: {', '.join(missing)}" if missing else "")
                    + (f"; partly in the pantry: {'; '.join(partly)}" if partly else "") + ".")
         out.append("- Priority lots: " + (", ".join(f"lot {i} {lots[i]['item']}" for i in uses) or "none") + ".")
+        if miss_eq:
+            out.append(f"- Missing equipment: {', '.join(miss_eq)}.")
         out.append(f"- Last cooked: {cooked_on or 'never'}. Rating: "
                    + (f"{rating:.1f} ({len(ratings[rid])})" if rating is not None else "not rated") + ".")
     if blocked:
@@ -1173,9 +1203,9 @@ def ics(cat, profile, res) -> str:
     return "".join(ics_fold(line) + "\r\n" for line in lines)
 
 
-def build(cat, profile, pantry, plan_file: Path, log=()) -> dict:
+def build(cat, profile, pantry, plan_file: Path, log=(), equipment=None) -> dict:
     plan = load_plan(plan_file)
-    res = check(cat, profile, pantry, plan, log, plan_key(plan_file))
+    res = check(cat, profile, pantry, plan, log, plan_key(plan_file), equipment=equipment)
     folder = plan_path(plan_file).parent
     name = "/".join(plan_path(plan_file).parts[-3:])
     if res["errors"]:

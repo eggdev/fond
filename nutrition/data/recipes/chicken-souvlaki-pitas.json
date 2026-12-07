@@ -2,25 +2,87 @@
   "id": "chicken-souvlaki-pitas",
   "name": "Chicken souvlaki pitas with tzatziki",
   "servings": 4,
-  "minutes": {"active": 25, "total": 45},
-  "meals": ["dinner", "lunch"],
+  "minutes": {
+    "active": 25,
+    "total": 45
+  },
+  "meals": [
+    "dinner",
+    "lunch"
+  ],
   "cuisine": "greek",
   "protein": "chicken",
   "keeps_days": 3,
+  "equipment": [
+    "stovetop",
+    "skillet"
+  ],
   "ingredients": [
-    {"item": "chicken-thigh", "amount": 680, "unit": "g"},
-    {"item": "olive-oil", "amount": 2, "unit": "tbsp"},
-    {"item": "lemon", "amount": 1, "unit": "each"},
-    {"item": "garlic", "amount": 3, "unit": "each"},
-    {"item": "oregano", "amount": 2, "unit": "tsp"},
-    {"item": "salt", "amount": 1, "unit": "tsp"},
-    {"item": "black-pepper", "amount": 0.5, "unit": "tsp"},
-    {"item": "greek-yogurt", "amount": 300, "unit": "g"},
-    {"item": "cucumber", "amount": 0.5, "unit": "each"},
-    {"item": "pita", "amount": 4, "unit": "each"},
-    {"item": "tomato", "amount": 2, "unit": "each"},
-    {"item": "red-onion", "amount": 0.5, "unit": "each"},
-    {"item": "romaine", "amount": 1, "unit": "each"}
+    {
+      "item": "chicken-thigh",
+      "amount": 680,
+      "unit": "g"
+    },
+    {
+      "item": "olive-oil",
+      "amount": 2,
+      "unit": "tbsp"
+    },
+    {
+      "item": "lemon",
+      "amount": 1,
+      "unit": "each"
+    },
+    {
+      "item": "garlic",
+      "amount": 3,
+      "unit": "each"
+    },
+    {
+      "item": "oregano",
+      "amount": 2,
+      "unit": "tsp"
+    },
+    {
+      "item": "salt",
+      "amount": 1,
+      "unit": "tsp"
+    },
+    {
+      "item": "black-pepper",
+      "amount": 0.5,
+      "unit": "tsp"
+    },
+    {
+      "item": "greek-yogurt",
+      "amount": 300,
+      "unit": "g"
+    },
+    {
+      "item": "cucumber",
+      "amount": 0.5,
+      "unit": "each"
+    },
+    {
+      "item": "pita",
+      "amount": 4,
+      "unit": "each"
+    },
+    {
+      "item": "tomato",
+      "amount": 2,
+      "unit": "each"
+    },
+    {
+      "item": "red-onion",
+      "amount": 0.5,
+      "unit": "each"
+    },
+    {
+      "item": "romaine",
+      "amount": 1,
+      "unit": "each"
+    }
   ],
   "steps": [
     "Cut the chicken into 2.5 cm (1 in) pieces. Toss it with 1 tbsp of the oil, the juice of half the lemon, 2 grated garlic cloves, the oregano, the salt and the pepper, and leave it for 15 minutes (or up to a day in the fridge).",

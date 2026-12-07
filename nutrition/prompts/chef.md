@@ -67,7 +67,8 @@ Plan every meal of `plan_meals` on every day. Each meal is one of: `recipe`, `le
   lunch has no leftovers yet: use a quick lunch recipe or a named `items` meal.
 - **Respect the rules.** Never a food in `avoid` or `allergies`. Keep the heat at the profile's level. A
   recipe's total minutes must fit the meal's minutes that day (weekend dinners have more), or its active
-  minutes when it is made ahead.
+  minutes when it is made ahead. When the brief lists `Equipment`, avoid recipes marked `Missing equipment`
+  unless there is no good substitute, and respect the household's food defaults when writing new recipes.
 - **Vary.** No recipe twice in a week unless the request asks for it. Not the same cuisine three cooked meals
   in a row, not the same protein three days in a row. Prefer the profile's cuisines.
 - **Shop once.** Food bought on the shop day must still be good on the day it is cooked. Put the meals that
@@ -85,7 +86,8 @@ asks for something the library cannot give. Then:
 
 1. Choose an id: lowercase words joined by `-`, not used by a file in `data/recipes/`.
 2. Write `data/recipes/<id>.json` in the format of README "Recipes", with `"source": "chef"`. Use only catalog
-   ids, and units that convert (a volume needs the food's `g_per_ml`, a count needs its `g_each`). Write plain
+   ids, and units that convert (a volume needs the food's `g_per_ml`, a count needs its `g_each`). Include
+   `"equipment"` using canonical ids from `data/equipment.json` that the kitchen actually owns. Write plain
    steps a home cook can follow. Never write nutrition numbers: they are computed. Set `keeps_days` honestly.
 3. Check it with the criteria it must meet (see "Recipe mode", step 2), and fix it until it is clean.
 

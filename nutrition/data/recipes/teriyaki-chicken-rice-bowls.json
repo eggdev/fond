@@ -2,25 +2,88 @@
   "id": "teriyaki-chicken-rice-bowls",
   "name": "Teriyaki chicken rice bowls",
   "servings": 4,
-  "minutes": {"active": 20, "total": 35},
-  "meals": ["lunch", "dinner"],
+  "minutes": {
+    "active": 20,
+    "total": 35
+  },
+  "meals": [
+    "lunch",
+    "dinner"
+  ],
   "cuisine": "japanese",
   "protein": "chicken",
   "keeps_days": 4,
+  "equipment": [
+    "stovetop",
+    "saucepan",
+    "skillet"
+  ],
   "ingredients": [
-    {"item": "chicken-thigh", "amount": 680, "unit": "g"},
-    {"item": "soy-sauce", "amount": 0.25, "unit": "cup"},
-    {"item": "honey", "amount": 2, "unit": "tbsp"},
-    {"item": "rice-vinegar", "amount": 1, "unit": "tbsp"},
-    {"item": "ginger", "amount": 1, "unit": "tbsp"},
-    {"item": "garlic", "amount": 2, "unit": "each"},
-    {"item": "cornstarch", "amount": 2, "unit": "tsp"},
-    {"item": "neutral-oil", "amount": 1, "unit": "tbsp"},
-    {"item": "white-rice", "amount": 1.25, "unit": "cup"},
-    {"item": "broccoli", "amount": 454, "unit": "g"},
-    {"item": "carrot", "amount": 2, "unit": "each"},
-    {"item": "scallions", "amount": 2, "unit": "each"},
-    {"item": "sesame-seeds", "amount": 1, "unit": "tsp"}
+    {
+      "item": "chicken-thigh",
+      "amount": 680,
+      "unit": "g"
+    },
+    {
+      "item": "soy-sauce",
+      "amount": 0.25,
+      "unit": "cup"
+    },
+    {
+      "item": "honey",
+      "amount": 2,
+      "unit": "tbsp"
+    },
+    {
+      "item": "rice-vinegar",
+      "amount": 1,
+      "unit": "tbsp"
+    },
+    {
+      "item": "ginger",
+      "amount": 1,
+      "unit": "tbsp"
+    },
+    {
+      "item": "garlic",
+      "amount": 2,
+      "unit": "each"
+    },
+    {
+      "item": "cornstarch",
+      "amount": 2,
+      "unit": "tsp"
+    },
+    {
+      "item": "neutral-oil",
+      "amount": 1,
+      "unit": "tbsp"
+    },
+    {
+      "item": "white-rice",
+      "amount": 1.25,
+      "unit": "cup"
+    },
+    {
+      "item": "broccoli",
+      "amount": 454,
+      "unit": "g"
+    },
+    {
+      "item": "carrot",
+      "amount": 2,
+      "unit": "each"
+    },
+    {
+      "item": "scallions",
+      "amount": 2,
+      "unit": "each"
+    },
+    {
+      "item": "sesame-seeds",
+      "amount": 1,
+      "unit": "tsp"
+    }
   ],
   "steps": [
     "Rinse the rice, then bring it to a boil with 2 cups (475 ml) water. Cover, simmer on low for 18 minutes, and rest it off the heat.",

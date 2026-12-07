@@ -11,6 +11,15 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from catalog import EPS, PLACES, ROOT, InputError, fmt, number, read_json  # noqa: E402
 
 STATUSES = ("expired", "use-soon", "peak", "ripening", "frozen", "fresh")
+LEVELS = {"full": 1.0, "mostly-full": 0.75, "half": 0.5, "low": 0.25}
+LEVEL_WORDS = {
+    "full": "full", "whole": "full", "unopened": "full",
+    "mostly-full": "mostly-full", "mostly full": "mostly-full", "3/4": "mostly-full",
+    "half": "half", "half-full": "half", "half full": "half", "1/2": "half",
+    "low": "low", "quarter": "low", "1/4": "low", "almost-empty": "low", "almost empty": "low",
+    "almost out": "low", "running low": "low",
+}
+HABIT_THRESHOLD = 3
 
 
 def kitchen_dir() -> Path:
@@ -53,6 +62,93 @@ def load_profile(folder: Path) -> dict:
     if not path.exists():
         raise InputError(f"{path} is missing. Write it first (README, \"The owner's settings\").")
     return read_json(path)
+
+
+def load_defaults(folder: Path) -> dict:
+    """Household resolution matrix: food overrides, storage preferences, default pack sizes, and choice history."""
+    path = Path(folder) / "defaults.json"
+    if not path.exists():
+        return {"version": 1, "food": {}, "storage": {}, "buy": {}, "history": {}}
+    data = read_json(path)
+    data.setdefault("version", 1)
+    for key in ("food", "storage", "buy", "history"):
+        data.setdefault(key, {})
+    return data
+
+
+def save_defaults(folder: Path, defaults: dict):
+    write_atomic(Path(folder) / "defaults.json", json.dumps(defaults, indent=2) + "\n")
+
+
+def default_storage(cat, item: str, defaults=None) -> str:
+    override = ((defaults or {}).get("storage") or {}).get(item)
+    return override if override else cat["foods"][item]["storage"]
+
+
+def default_buy_amount(cat, item: str, defaults=None) -> float:
+    override = ((defaults or {}).get("buy") or {}).get(item)
+    return float(override) if override else float(cat["foods"][item]["buy"]["amount"])
+
+
+def parse_level(text: str):
+    """Map a level phrase ('half', 'low', '3/4', 'full') to its canonical level name, or None."""
+    key = " ".join(text.lower().strip().split())
+    return LEVEL_WORDS.get(key)
+
+
+def level_amount(cat, item: str, level: str, defaults=None) -> float:
+    """Convert an approximate level ('full', 'mostly-full', 'half', 'low') to the food's pantry unit."""
+    canon = parse_level(level)
+    if canon is None:
+        raise InputError(f'unknown level "{level}"; use one of: {", ".join(LEVELS)}')
+    base = default_buy_amount(cat, item, defaults)
+    raw = base * LEVELS[canon]
+    if cat["foods"][item]["unit"] == "each":
+        return max(1.0, round(raw))
+    return round(raw, 2)
+
+
+def record_choice(cat, defaults: dict, concept_id: str, food_id: str):
+    """Record an explicit choice for a concept and return a promotion suggestion once it repeats."""
+    if not concept_id or concept_id not in (cat.get("concepts") or {}):
+        return None
+    hist = defaults.setdefault("history", {}).setdefault(concept_id, {})
+    hist[food_id] = int(hist.get(food_id, 0)) + 1
+    current_default = (defaults.get("food") or {}).get(concept_id) or cat["concepts"][concept_id]["default"]
+    if food_id != current_default and hist[food_id] >= HABIT_THRESHOLD:
+        return (f'suggestion: you have picked {food_id} for "{concept_id}" {hist[food_id]} times; '
+                f'run `defaults set {concept_id} {food_id}` to make it your default')
+    return None
+
+
+def load_equipment(folder: Path):
+    """Household equipment settings, or None when kitchen/equipment.json has not been configured yet."""
+    path = Path(folder) / "equipment.json"
+    if not path.exists():
+        return None
+    data = read_json(path)
+    data.setdefault("version", 1)
+    data.setdefault("preset", None)
+    data.setdefault("owned", [])
+    data.setdefault("excluded", [])
+    return data
+
+
+def save_equipment(folder: Path, eq: dict):
+    write_atomic(Path(folder) / "equipment.json", json.dumps(eq, indent=2) + "\n")
+
+
+def owned_equipment(cat, eq_state):
+    """Effective set of owned equipment ids, or None if equipment tracking is not configured."""
+    if eq_state is None:
+        return None
+    owned = set()
+    preset = eq_state.get("preset")
+    if preset:
+        owned.update((cat.get("equipment_presets") or {}).get(preset, []))
+    owned.update(eq_state.get("owned") or [])
+    owned.difference_update(eq_state.get("excluded") or [])
+    return owned
 
 
 def read_log(folder: Path) -> list:
@@ -171,7 +267,12 @@ def lot_amount(cat, lot) -> str:
     if is_leftover(lot):
         n = lot["servings"]
         return f"{number(n)} serving{'' if n == 1 else 's'}"
-    return fmt(cat, lot["item"], lot["amount"])
+    base = fmt(cat, lot["item"], lot["amount"])
+    if lot.get("level"):
+        return f"~{base} ({lot['level']})"
+    if lot.get("precision") == "estimated":
+        return f"~{base}"
+    return base
 
 
 def priority(cat, lots) -> list:

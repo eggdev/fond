@@ -2,25 +2,88 @@
   "id": "sheet-pan-chicken-fajitas",
   "name": "Sheet-pan chicken fajitas",
   "servings": 4,
-  "minutes": {"active": 15, "total": 35},
-  "meals": ["dinner", "lunch"],
+  "minutes": {
+    "active": 15,
+    "total": 35
+  },
+  "meals": [
+    "dinner",
+    "lunch"
+  ],
   "cuisine": "mexican",
   "protein": "chicken",
   "keeps_days": 3,
+  "equipment": [
+    "oven",
+    "sheet-pan"
+  ],
   "ingredients": [
-    {"item": "chicken-breast", "amount": 680, "unit": "g"},
-    {"item": "bell-pepper", "amount": 3, "unit": "each"},
-    {"item": "yellow-onion", "amount": 1, "unit": "each"},
-    {"item": "olive-oil", "amount": 2, "unit": "tbsp"},
-    {"item": "chili-powder", "amount": 2, "unit": "tsp"},
-    {"item": "cumin", "amount": 1, "unit": "tsp"},
-    {"item": "smoked-paprika", "amount": 1, "unit": "tsp"},
-    {"item": "garlic-powder", "amount": 1, "unit": "tsp"},
-    {"item": "salt", "amount": 1, "unit": "tsp"},
-    {"item": "lime", "amount": 2, "unit": "each"},
-    {"item": "flour-tortilla", "amount": 8, "unit": "each"},
-    {"item": "greek-yogurt", "amount": 120, "unit": "g"},
-    {"item": "cilantro", "amount": 0.25, "unit": "cup", "optional": true}
+    {
+      "item": "chicken-breast",
+      "amount": 680,
+      "unit": "g"
+    },
+    {
+      "item": "bell-pepper",
+      "amount": 3,
+      "unit": "each"
+    },
+    {
+      "item": "yellow-onion",
+      "amount": 1,
+      "unit": "each"
+    },
+    {
+      "item": "olive-oil",
+      "amount": 2,
+      "unit": "tbsp"
+    },
+    {
+      "item": "chili-powder",
+      "amount": 2,
+      "unit": "tsp"
+    },
+    {
+      "item": "cumin",
+      "amount": 1,
+      "unit": "tsp"
+    },
+    {
+      "item": "smoked-paprika",
+      "amount": 1,
+      "unit": "tsp"
+    },
+    {
+      "item": "garlic-powder",
+      "amount": 1,
+      "unit": "tsp"
+    },
+    {
+      "item": "salt",
+      "amount": 1,
+      "unit": "tsp"
+    },
+    {
+      "item": "lime",
+      "amount": 2,
+      "unit": "each"
+    },
+    {
+      "item": "flour-tortilla",
+      "amount": 8,
+      "unit": "each"
+    },
+    {
+      "item": "greek-yogurt",
+      "amount": 120,
+      "unit": "g"
+    },
+    {
+      "item": "cilantro",
+      "amount": 0.25,
+      "unit": "cup",
+      "optional": true
+    }
   ],
   "steps": [
     "Heat the oven to 220 °C (425 °F).",

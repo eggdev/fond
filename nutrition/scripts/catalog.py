@@ -57,31 +57,150 @@ def load(folder=None) -> dict:
     for food in foods.values():
         for key in (food["id"], food["name"], *food.get("aliases", [])):
             names.setdefault(" ".join(key.lower().split()), food["id"])
-    return {"dir": folder, "foods": foods, "shelf": shelf, "recipes": recipes, "names": names}
+
+    concepts, concept_names, food_concepts = {}, {}, {}
+    concepts_path = folder / "concepts.json"
+    if concepts_path.exists():
+        for c in read_json(concepts_path).get("concepts", []):
+            cid = c["id"]
+            concepts[cid] = c
+            for key in (cid, c["name"], *c.get("aliases", [])):
+                concept_names.setdefault(" ".join(key.lower().split()), cid)
+            for member in c.get("members", []):
+                food_concepts.setdefault(member, []).append(cid)
+
+    equipment, equipment_names, equipment_presets = {}, {}, {}
+    equipment_path = folder / "equipment.json"
+    if equipment_path.exists():
+        raw_eq = read_json(equipment_path)
+        equipment_presets = raw_eq.get("presets", {})
+        for eq in raw_eq.get("equipment", []):
+            eid = eq["id"]
+            equipment[eid] = eq
+            for key in (eid, eq["name"], *eq.get("aliases", [])):
+                equipment_names.setdefault(" ".join(key.lower().split()), eid)
+
+    return {
+        "dir": folder, "foods": foods, "shelf": shelf, "recipes": recipes, "names": names,
+        "concepts": concepts, "concept_names": concept_names, "food_concepts": food_concepts,
+        "equipment": equipment, "equipment_names": equipment_names, "equipment_presets": equipment_presets,
+    }
 
 
-def resolve(cat, text: str) -> str:
-    """The catalog id for a food the owner typed: an id, a name or an alias, or a unique part of one."""
+def _concept_for(cat, key: str):
+    cnames = cat.get("concept_names") or {}
+    return cnames.get(key) or cnames.get(singular(key))
+
+
+def resolve_detail(cat, text: str, defaults=None) -> dict:
+    """Resolve a food string to a canonical catalog id with explanation of how it resolved.
+    Precedence: household default matrix > exact food id > concept default (for generic concepts) >
+    exact name/alias > unique partial match."""
     key = " ".join(text.lower().split())
     if not key:
         raise InputError("no food given")
+    food_defaults = { " ".join(k.lower().split()): v for k, v in ((defaults or {}).get("food") or {}).items() }
+    cid = _concept_for(cat, key)
+    concept = cat.get("concepts", {}).get(cid) if cid else None
+
+    def _result(fid: str, how: str, used_cid=None):
+        if fid not in cat["foods"]:
+            raise InputError(f'default "{text}" points to unknown food "{fid}"')
+        c = cat.get("concepts", {}).get(used_cid) if used_cid else None
+        alts = [m for m in c.get("members", []) if m != fid] if c else []
+        primary_cid = used_cid or (cat.get("food_concepts", {}).get(fid) or [None])[0]
+        return {"item": fid, "how": how, "concept": primary_cid, "alternatives": alts}
+
+    # 1. Household default matrix (exact key or concept id)
+    if key in food_defaults:
+        return _result(food_defaults[key], "household_default", cid)
+    if cid and cid in food_defaults:
+        return _result(food_defaults[cid], "household_default", cid)
+
+    # 2. Exact food id
+    if key in cat["foods"]:
+        return _result(key, "explicit", cid)
+
+    # 3. Generic concept default (when the input names a multi-member concept, e.g. "chicken", "greens")
+    if concept and key not in cat["foods"]:
+        return _result(concept["default"], "concept_default", cid)
+
+    # 4. Exact name or alias in the catalog
     if key in cat["names"]:
-        return cat["names"][key]
+        return _result(cat["names"][key], "explicit")
+
+    # 5. Unique partial word match
     words = key.replace("-", " ").split()
     hits = sorted({fid for name, fid in cat["names"].items()
                    if all(word in name.replace("-", " ") for word in words)})
     if len(hits) == 1:
-        return hits[0]
+        return _result(hits[0], "partial")
     if hits:
         shown = ", ".join(f"{fid} ({cat['foods'][fid]['name']})" for fid in hits[:8])
         more = f" and {len(hits) - 8} more" if len(hits) > 8 else ""
         raise InputError(f'"{text}" could be several foods: {shown}{more}. Type the id.')
     close = []
-    for name in difflib.get_close_matches(key, list(cat["names"]), n=5, cutoff=0.6):
-        if cat["names"][name] not in close:
-            close.append(cat["names"][name])
+    candidates = list(cat["names"]) + list(cat.get("concept_names") or [])
+    for name in difflib.get_close_matches(key, candidates, n=5, cutoff=0.6):
+        fid = cat["names"].get(name) or cat["concepts"][cat["concept_names"][name]]["default"]
+        if fid not in close:
+            close.append(fid)
     hint = f" Did you mean: {', '.join(close)}?" if close else " Look it up in data/ingredients.json."
     raise InputError(f'unknown food "{text}".{hint}')
+
+
+def resolve(cat, text: str, defaults=None) -> str:
+    """The catalog id for a food the owner typed: an id, a name or an alias, a concept/default, or a unique part."""
+    return resolve_detail(cat, text, defaults=defaults)["item"]
+
+
+def resolve_equipment(cat, text: str) -> str:
+    """Resolve an equipment id, name or alias to a canonical equipment id."""
+    eq_map = cat.get("equipment_names") or {}
+    if not eq_map:
+        raise InputError("equipment catalog (data/equipment.json) is not loaded")
+    key = " ".join(text.lower().split())
+    if not key:
+        raise InputError("no equipment given")
+    if key in eq_map:
+        return eq_map[key]
+    words = key.replace("-", " ").split()
+    hits = sorted({eid for name, eid in eq_map.items() if all(w in name.replace("-", " ") for w in words)})
+    if len(hits) == 1:
+        return hits[0]
+    if hits:
+        raise InputError(f'"{text}" could be several equipment items: {", ".join(hits[:8])}. Type the id.')
+    close = list(dict.fromkeys(eq_map[n] for n in difflib.get_close_matches(key, list(eq_map), n=5, cutoff=0.6)))
+    hint = f" Did you mean: {', '.join(close)}?" if close else " Run `equipment list --all`."
+    raise InputError(f'unknown equipment "{text}".{hint}')
+
+
+def satisfied_equipment(cat, owned) -> set:
+    """All equipment ids satisfied by `owned`, including declared `satisfies` substitutes."""
+    eq_cat = cat.get("equipment") or {}
+    covered = set(owned)
+    for eid in list(owned):
+        for sub in (eq_cat.get(eid) or {}).get("satisfies", []):
+            covered.add(sub)
+    return covered
+
+
+def capabilities_of(cat, owned) -> set:
+    """Union of cooking capability tags provided by `owned` equipment."""
+    eq_cat = cat.get("equipment") or {}
+    caps = set()
+    for eid in owned:
+        caps.update((eq_cat.get(eid) or {}).get("capabilities", []))
+    return caps
+
+
+def missing_equipment(cat, recipe: dict, owned) -> list:
+    """Equipment ids required by `recipe` that `owned` (plus substitutes) do not cover."""
+    required = recipe.get("equipment") or []
+    if not required or owned is None:
+        return []
+    covered = satisfied_equipment(cat, owned)
+    return [eid for eid in required if eid not in covered]
 
 
 def unit_word(word: str) -> str:
@@ -369,6 +488,14 @@ def recipe_problems(cat, recipe, profile=None, file_id=None) -> list:
         bad("field", "steps must be a list of sentences")
     if not isinstance(recipe.get("source"), str) or not recipe.get("source"):
         bad("field", "source is missing (fond, chef, owner or a URL)")
+    if "equipment" in recipe:
+        eq_list = recipe["equipment"]
+        if not isinstance(eq_list, list) or not all(isinstance(e, str) for e in eq_list):
+            bad("field", "equipment must be a list of equipment ids")
+        elif cat.get("equipment"):
+            for eid in eq_list:
+                if eid not in cat["equipment"]:
+                    bad("unknown", f'equipment: unknown equipment "{eid}"')
     ingredients = recipe.get("ingredients")
     if not isinstance(ingredients, list) or not ingredients:
         bad("field", "ingredients must be a list")

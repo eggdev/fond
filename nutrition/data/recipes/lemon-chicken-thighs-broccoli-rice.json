@@ -2,21 +2,69 @@
   "id": "lemon-chicken-thighs-broccoli-rice",
   "name": "Lemon chicken thighs with broccoli and rice",
   "servings": 4,
-  "minutes": {"active": 20, "total": 45},
-  "meals": ["dinner", "lunch"],
+  "minutes": {
+    "active": 20,
+    "total": 45
+  },
+  "meals": [
+    "dinner",
+    "lunch"
+  ],
   "cuisine": "mediterranean",
   "protein": "chicken",
   "keeps_days": 4,
+  "equipment": [
+    "oven",
+    "sheet-pan",
+    "stovetop",
+    "saucepan"
+  ],
   "ingredients": [
-    {"item": "chicken-thigh", "amount": 680, "unit": "g"},
-    {"item": "broccoli", "amount": 450, "unit": "g"},
-    {"item": "white-rice", "amount": 1.5, "unit": "cup"},
-    {"item": "lemon", "amount": 2, "unit": "each"},
-    {"item": "olive-oil", "amount": 2, "unit": "tbsp"},
-    {"item": "garlic", "amount": 4, "unit": "each"},
-    {"item": "oregano", "amount": 1, "unit": "tsp"},
-    {"item": "salt", "amount": 1.5, "unit": "tsp"},
-    {"item": "black-pepper", "amount": 0.5, "unit": "tsp"}
+    {
+      "item": "chicken-thigh",
+      "amount": 680,
+      "unit": "g"
+    },
+    {
+      "item": "broccoli",
+      "amount": 450,
+      "unit": "g"
+    },
+    {
+      "item": "white-rice",
+      "amount": 1.5,
+      "unit": "cup"
+    },
+    {
+      "item": "lemon",
+      "amount": 2,
+      "unit": "each"
+    },
+    {
+      "item": "olive-oil",
+      "amount": 2,
+      "unit": "tbsp"
+    },
+    {
+      "item": "garlic",
+      "amount": 4,
+      "unit": "each"
+    },
+    {
+      "item": "oregano",
+      "amount": 1,
+      "unit": "tsp"
+    },
+    {
+      "item": "salt",
+      "amount": 1.5,
+      "unit": "tsp"
+    },
+    {
+      "item": "black-pepper",
+      "amount": 0.5,
+      "unit": "tsp"
+    }
   ],
   "steps": [
     "Heat the oven to 220 °C (425 °F).",

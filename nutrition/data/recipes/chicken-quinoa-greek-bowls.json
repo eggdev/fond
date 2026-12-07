@@ -2,25 +2,88 @@
   "id": "chicken-quinoa-greek-bowls",
   "name": "Greek chicken and quinoa bowls",
   "servings": 4,
-  "minutes": {"active": 25, "total": 35},
-  "meals": ["lunch", "dinner"],
+  "minutes": {
+    "active": 25,
+    "total": 35
+  },
+  "meals": [
+    "lunch",
+    "dinner"
+  ],
   "cuisine": "mediterranean",
   "protein": "chicken",
   "keeps_days": 4,
+  "equipment": [
+    "stovetop",
+    "saucepan",
+    "skillet"
+  ],
   "ingredients": [
-    {"item": "chicken-breast", "amount": 680, "unit": "g"},
-    {"item": "quinoa", "amount": 1, "unit": "cup"},
-    {"item": "olive-oil", "amount": 3, "unit": "tbsp"},
-    {"item": "lemon", "amount": 2, "unit": "each"},
-    {"item": "garlic", "amount": 2, "unit": "each"},
-    {"item": "oregano", "amount": 2, "unit": "tsp"},
-    {"item": "salt", "amount": 1.5, "unit": "tsp"},
-    {"item": "black-pepper", "amount": 0.5, "unit": "tsp"},
-    {"item": "cucumber", "amount": 1, "unit": "each"},
-    {"item": "cherry-tomatoes", "amount": 283, "unit": "g"},
-    {"item": "red-onion", "amount": 0.5, "unit": "each"},
-    {"item": "feta", "amount": 85, "unit": "g"},
-    {"item": "mixed-greens", "amount": 142, "unit": "g"}
+    {
+      "item": "chicken-breast",
+      "amount": 680,
+      "unit": "g"
+    },
+    {
+      "item": "quinoa",
+      "amount": 1,
+      "unit": "cup"
+    },
+    {
+      "item": "olive-oil",
+      "amount": 3,
+      "unit": "tbsp"
+    },
+    {
+      "item": "lemon",
+      "amount": 2,
+      "unit": "each"
+    },
+    {
+      "item": "garlic",
+      "amount": 2,
+      "unit": "each"
+    },
+    {
+      "item": "oregano",
+      "amount": 2,
+      "unit": "tsp"
+    },
+    {
+      "item": "salt",
+      "amount": 1.5,
+      "unit": "tsp"
+    },
+    {
+      "item": "black-pepper",
+      "amount": 0.5,
+      "unit": "tsp"
+    },
+    {
+      "item": "cucumber",
+      "amount": 1,
+      "unit": "each"
+    },
+    {
+      "item": "cherry-tomatoes",
+      "amount": 283,
+      "unit": "g"
+    },
+    {
+      "item": "red-onion",
+      "amount": 0.5,
+      "unit": "each"
+    },
+    {
+      "item": "feta",
+      "amount": 85,
+      "unit": "g"
+    },
+    {
+      "item": "mixed-greens",
+      "amount": 142,
+      "unit": "g"
+    }
   ],
   "steps": [
     "Rinse the quinoa, then bring it to a boil with 2 cups (475 ml) water. Cover, simmer on low for 15 minutes, rest for 5 minutes, and fluff it.",

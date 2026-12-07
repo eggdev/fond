@@ -2,14 +2,34 @@
   "id": "hard-boiled-eggs",
   "name": "Hard-boiled eggs",
   "servings": 6,
-  "minutes": {"active": 5, "total": 25, "ahead": true},
-  "meals": ["snack", "breakfast"],
+  "minutes": {
+    "active": 5,
+    "total": 25,
+    "ahead": true
+  },
+  "meals": [
+    "snack",
+    "breakfast"
+  ],
   "cuisine": "american",
   "protein": "eggs",
   "keeps_days": 7,
+  "equipment": [
+    "stovetop",
+    "saucepan"
+  ],
   "ingredients": [
-    {"item": "eggs", "amount": 12, "unit": "each"},
-    {"item": "salt", "amount": 0.5, "unit": "tsp", "optional": true}
+    {
+      "item": "eggs",
+      "amount": 12,
+      "unit": "each"
+    },
+    {
+      "item": "salt",
+      "amount": 0.5,
+      "unit": "tsp",
+      "optional": true
+    }
   ],
   "steps": [
     "Put the eggs in a pot in one layer and cover them with cold water by 2.5 cm (1 in).",

@@ -2,26 +2,93 @@
   "id": "turkey-burrito-bowls",
   "name": "Turkey burrito bowls",
   "servings": 4,
-  "minutes": {"active": 20, "total": 50},
-  "meals": ["lunch", "dinner"],
+  "minutes": {
+    "active": 20,
+    "total": 50
+  },
+  "meals": [
+    "lunch",
+    "dinner"
+  ],
   "cuisine": "mexican",
   "protein": "turkey",
   "keeps_days": 4,
+  "equipment": [
+    "stovetop",
+    "saucepan",
+    "skillet"
+  ],
   "ingredients": [
-    {"item": "ground-turkey", "amount": 680, "unit": "g"},
-    {"item": "brown-rice", "amount": 0.75, "unit": "cup"},
-    {"item": "black-beans", "amount": 255, "unit": "g"},
-    {"item": "frozen-corn", "amount": 1, "unit": "cup"},
-    {"item": "salsa", "amount": 1, "unit": "cup"},
-    {"item": "chili-powder", "amount": 1, "unit": "tbsp"},
-    {"item": "cumin", "amount": 1, "unit": "tsp"},
-    {"item": "garlic-powder", "amount": 1, "unit": "tsp"},
-    {"item": "salt", "amount": 1, "unit": "tsp"},
-    {"item": "neutral-oil", "amount": 1, "unit": "tsp"},
-    {"item": "cheddar", "amount": 60, "unit": "g"},
-    {"item": "romaine", "amount": 2, "unit": "each"},
-    {"item": "lime", "amount": 1, "unit": "each"},
-    {"item": "greek-yogurt", "amount": 120, "unit": "g"}
+    {
+      "item": "ground-turkey",
+      "amount": 680,
+      "unit": "g"
+    },
+    {
+      "item": "brown-rice",
+      "amount": 0.75,
+      "unit": "cup"
+    },
+    {
+      "item": "black-beans",
+      "amount": 255,
+      "unit": "g"
+    },
+    {
+      "item": "frozen-corn",
+      "amount": 1,
+      "unit": "cup"
+    },
+    {
+      "item": "salsa",
+      "amount": 1,
+      "unit": "cup"
+    },
+    {
+      "item": "chili-powder",
+      "amount": 1,
+      "unit": "tbsp"
+    },
+    {
+      "item": "cumin",
+      "amount": 1,
+      "unit": "tsp"
+    },
+    {
+      "item": "garlic-powder",
+      "amount": 1,
+      "unit": "tsp"
+    },
+    {
+      "item": "salt",
+      "amount": 1,
+      "unit": "tsp"
+    },
+    {
+      "item": "neutral-oil",
+      "amount": 1,
+      "unit": "tsp"
+    },
+    {
+      "item": "cheddar",
+      "amount": 60,
+      "unit": "g"
+    },
+    {
+      "item": "romaine",
+      "amount": 2,
+      "unit": "each"
+    },
+    {
+      "item": "lime",
+      "amount": 1,
+      "unit": "each"
+    },
+    {
+      "item": "greek-yogurt",
+      "amount": 120,
+      "unit": "g"
+    }
   ],
   "steps": [
     "Rinse the rice, then bring it to a boil with 1½ cups (355 ml) water. Cover, simmer on low for 40 minutes, and rest it off the heat for 10 minutes.",

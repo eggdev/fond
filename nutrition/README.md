@@ -29,14 +29,19 @@ it into any calendar app.
 | Path | What it holds |
 |---|---|
 | `data/ingredients.json` | The ingredient catalog: what each food is, where it is stored, how it is bought, and its nutrition. |
+| `data/concepts.json` | The parent → child food concept graph (e.g. `chicken` → `chicken-breast`, `chicken-thigh`) with global defaults. |
+| `data/equipment.json` | Canonical kitchen equipment, cooking capabilities, functional substitutes, and onboarding presets. |
 | `data/shelf_life.json` | How many days each kind of food stays good in each storage place, closed and opened. |
-| `data/recipes/<id>.json` | The recipe library. One file per recipe. |
+| `data/recipes/<id>.json` | The recipe library. One file per recipe (including canonical `equipment`). |
 | `data/starter_cart.json` | The first shopping list for an empty kitchen: about ten fresh items, and the staples to have. |
 | `kitchen/profile.json` | The owner's settings: people, targets, meal times, time to cook, foods to avoid, items to keep in stock. |
-| `kitchen/pantry.json` | What is in the house now: one entry (a "lot") per purchase. |
+| `kitchen/defaults.json` | The household resolution matrix: personal food defaults (`chicken -> chicken-thigh`), storage overrides, pack sizes, and learned choice history. |
+| `kitchen/equipment.json` | The kitchen's equipment preset plus added/excluded gear. |
+| `kitchen/pantry.json` | What is in the house now: one entry (a "lot") per purchase, with exact or approximate (`level`) precision. |
 | `kitchen/log.jsonl` | One line per event: cooked, ate, used, discarded, shopped, rated. It is the history. |
 | `plans/<start date>/` | One planned week: `plan.json`, `check.txt`, `grocery.md`, `menu.md`, `week.ics`. |
 | `prompts/chef.md` | The chef's rules. `/chef` in Claude Code follows them. |
+| `prompts/intake.md` | Level-1 intake rules. `/pantry` in Claude Code follows them. |
 | `scripts/` | The code. `kitchen.py` is the only command; the other files are its modules. |
 | `examples/` | A full example week built from an example pantry: `examples/kitchen/` (profile and pantry) and `examples/plans/2026-12-14/`. The tests rebuild it; after a change to the data or the code, rebuild it with `FOND_KITCHEN=examples/kitchen python3 -I scripts/kitchen.py build examples/plans/2026-12-14`. |
 | `tests/` | The tests. |
@@ -283,9 +288,12 @@ the message says what to fix, and nothing is changed.
 | `pantry add "FOOD AMOUNT" ... [--storage PLACE] [--date DATE] [--use-by DATE] [--opened]` | Adds one lot per argument. Without an amount, one `buy` amount. A staple is not counted: adding one marks it back in stock. |
 | `pantry use FOOD AMOUNT` | Takes an amount out, from the lot with the earliest use-by date first. Logged as `used`. |
 | `pantry discard LOT [AMOUNT]` | Throws out a lot, or part of it. Logged as `discarded` with the amount, so waste can be counted later. |
-| `pantry open LOT` / `pantry move LOT PLACE [--amount AMOUNT]` / `pantry set LOT AMOUNT` | Mark opened; move to another storage place (`--amount` moves only that much, as a new lot: thaw 340 g of a 680 g pack); correct the amount (also sets `checked`). |
+| `pantry open LOT` / `pantry move LOT PLACE [--amount AMOUNT]` / `pantry set LOT AMOUNT` | Mark opened; move to another storage place (`--amount` moves only that much, as a new lot: thaw 340 g of a 680 g pack); correct the amount or approximate level (`full`, `mostly-full`, `half`, `low`) (also sets `checked`). |
 | `pantry out FOOD` / `pantry restock FOOD` | Mark a staple as out, or as back in stock. |
 | `pantry check` | The lots to look at now: expired, use-soon, and perishable lots not checked for 7 days. |
+| `intake [ITEMS...] [--file PATH] [--stdin] [--storage PLACE] [--date DATE] [--apply] [--json]` | **L1 resolver:** parse messy shopping lists, receipts, or pantry dumps against the household defaults matrix and food graph. Dry-run preview by default; `--apply` writes to `pantry.json`. |
+| `defaults list` / `defaults set TERM FOOD` / `defaults unset TERM` / `defaults storage FOOD PLACE` / `defaults pack FOOD AMOUNT` | Manage the household resolution matrix (`kitchen/defaults.json`), e.g. `defaults set chicken chicken-thigh`. |
+| `equipment list [--all]` / `equipment preset NAME` / `equipment add ITEMS...` / `equipment remove ITEMS...` | Configure kitchen gear (`kitchen/equipment.json`) from a preset (`minimal`, `standard`, `well-equipped`) plus individual additions/removals. |
 | `starter` | The starter cart and the staples, each marked as on hand or not. Changes nothing. |
 | `targets` | The daily targets from `profile.json`, and how they were computed. |
 | `brief [--start DATE] [--days 7]` | The chef's brief for a week (see below). |

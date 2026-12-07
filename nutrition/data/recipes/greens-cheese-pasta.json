@@ -2,22 +2,74 @@
   "id": "greens-cheese-pasta",
   "name": "Greens and cheese pasta",
   "servings": 4,
-  "minutes": {"active": 20, "total": 25},
-  "meals": ["dinner", "lunch"],
+  "minutes": {
+    "active": 20,
+    "total": 25
+  },
+  "meals": [
+    "dinner",
+    "lunch"
+  ],
   "cuisine": "italian",
   "protein": "dairy",
   "keeps_days": 3,
+  "equipment": [
+    "stovetop",
+    "stockpot",
+    "skillet",
+    "blender"
+  ],
   "ingredients": [
-    {"item": "pasta", "amount": 340, "unit": "g"},
-    {"item": "cottage-cheese", "amount": 450, "unit": "g"},
-    {"item": "mozzarella", "amount": 113, "unit": "g"},
-    {"item": "parmesan", "amount": 50, "unit": "g"},
-    {"item": "spinach", "amount": 280, "unit": "g"},
-    {"item": "garlic", "amount": 3, "unit": "each"},
-    {"item": "lemon", "amount": 1, "unit": "each"},
-    {"item": "olive-oil", "amount": 1, "unit": "tbsp"},
-    {"item": "salt", "amount": 1, "unit": "tsp"},
-    {"item": "black-pepper", "amount": 1, "unit": "tsp"}
+    {
+      "item": "pasta",
+      "amount": 340,
+      "unit": "g"
+    },
+    {
+      "item": "cottage-cheese",
+      "amount": 450,
+      "unit": "g"
+    },
+    {
+      "item": "mozzarella",
+      "amount": 113,
+      "unit": "g"
+    },
+    {
+      "item": "parmesan",
+      "amount": 50,
+      "unit": "g"
+    },
+    {
+      "item": "spinach",
+      "amount": 280,
+      "unit": "g"
+    },
+    {
+      "item": "garlic",
+      "amount": 3,
+      "unit": "each"
+    },
+    {
+      "item": "lemon",
+      "amount": 1,
+      "unit": "each"
+    },
+    {
+      "item": "olive-oil",
+      "amount": 1,
+      "unit": "tbsp"
+    },
+    {
+      "item": "salt",
+      "amount": 1,
+      "unit": "tsp"
+    },
+    {
+      "item": "black-pepper",
+      "amount": 1,
+      "unit": "tsp"
+    }
   ],
   "steps": [
     "Bring a large pot of well-salted water to a boil and cook the pasta until al dente. Save 1 cup (240 ml) of the cooking water before draining.",

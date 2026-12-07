@@ -2,22 +2,73 @@
   "id": "spinach-feta-egg-muffins",
   "name": "Spinach and feta egg muffins",
   "servings": 6,
-  "minutes": {"active": 15, "total": 35, "ahead": true},
-  "meals": ["breakfast", "snack"],
+  "minutes": {
+    "active": 15,
+    "total": 35,
+    "ahead": true
+  },
+  "meals": [
+    "breakfast",
+    "snack"
+  ],
   "cuisine": "american",
   "protein": "eggs",
   "keeps_days": 4,
+  "equipment": [
+    "oven",
+    "muffin-tin"
+  ],
   "ingredients": [
-    {"item": "eggs", "amount": 12, "unit": "each"},
-    {"item": "egg-whites", "amount": 1, "unit": "cup"},
-    {"item": "spinach", "amount": 140, "unit": "g"},
-    {"item": "bell-pepper", "amount": 1, "unit": "each"},
-    {"item": "scallions", "amount": 3, "unit": "each"},
-    {"item": "feta", "amount": 85, "unit": "g"},
-    {"item": "milk", "amount": 0.25, "unit": "cup"},
-    {"item": "olive-oil", "amount": 1, "unit": "tsp"},
-    {"item": "salt", "amount": 0.5, "unit": "tsp"},
-    {"item": "black-pepper", "amount": 0.25, "unit": "tsp"}
+    {
+      "item": "eggs",
+      "amount": 12,
+      "unit": "each"
+    },
+    {
+      "item": "egg-whites",
+      "amount": 1,
+      "unit": "cup"
+    },
+    {
+      "item": "spinach",
+      "amount": 140,
+      "unit": "g"
+    },
+    {
+      "item": "bell-pepper",
+      "amount": 1,
+      "unit": "each"
+    },
+    {
+      "item": "scallions",
+      "amount": 3,
+      "unit": "each"
+    },
+    {
+      "item": "feta",
+      "amount": 85,
+      "unit": "g"
+    },
+    {
+      "item": "milk",
+      "amount": 0.25,
+      "unit": "cup"
+    },
+    {
+      "item": "olive-oil",
+      "amount": 1,
+      "unit": "tsp"
+    },
+    {
+      "item": "salt",
+      "amount": 0.5,
+      "unit": "tsp"
+    },
+    {
+      "item": "black-pepper",
+      "amount": 0.25,
+      "unit": "tsp"
+    }
   ],
   "steps": [
     "Heat the oven to 180 °C (350 °F) and oil a 12-cup muffin tin well.",

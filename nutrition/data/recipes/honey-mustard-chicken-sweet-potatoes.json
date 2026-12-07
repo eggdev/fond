@@ -2,22 +2,72 @@
   "id": "honey-mustard-chicken-sweet-potatoes",
   "name": "Honey-mustard chicken with sweet potatoes and green beans",
   "servings": 4,
-  "minutes": {"active": 15, "total": 40},
-  "meals": ["dinner", "lunch"],
+  "minutes": {
+    "active": 15,
+    "total": 40
+  },
+  "meals": [
+    "dinner",
+    "lunch"
+  ],
   "cuisine": "american",
   "protein": "chicken",
   "keeps_days": 4,
+  "equipment": [
+    "oven",
+    "sheet-pan"
+  ],
   "ingredients": [
-    {"item": "chicken-breast", "amount": 680, "unit": "g"},
-    {"item": "dijon", "amount": 3, "unit": "tbsp"},
-    {"item": "honey", "amount": 2, "unit": "tbsp"},
-    {"item": "olive-oil", "amount": 2, "unit": "tbsp"},
-    {"item": "garlic-powder", "amount": 1, "unit": "tsp"},
-    {"item": "paprika", "amount": 1, "unit": "tsp"},
-    {"item": "salt", "amount": 1, "unit": "tsp"},
-    {"item": "black-pepper", "amount": 0.5, "unit": "tsp"},
-    {"item": "sweet-potato", "amount": 680, "unit": "g"},
-    {"item": "green-beans", "amount": 340, "unit": "g"}
+    {
+      "item": "chicken-breast",
+      "amount": 680,
+      "unit": "g"
+    },
+    {
+      "item": "dijon",
+      "amount": 3,
+      "unit": "tbsp"
+    },
+    {
+      "item": "honey",
+      "amount": 2,
+      "unit": "tbsp"
+    },
+    {
+      "item": "olive-oil",
+      "amount": 2,
+      "unit": "tbsp"
+    },
+    {
+      "item": "garlic-powder",
+      "amount": 1,
+      "unit": "tsp"
+    },
+    {
+      "item": "paprika",
+      "amount": 1,
+      "unit": "tsp"
+    },
+    {
+      "item": "salt",
+      "amount": 1,
+      "unit": "tsp"
+    },
+    {
+      "item": "black-pepper",
+      "amount": 0.5,
+      "unit": "tsp"
+    },
+    {
+      "item": "sweet-potato",
+      "amount": 680,
+      "unit": "g"
+    },
+    {
+      "item": "green-beans",
+      "amount": 340,
+      "unit": "g"
+    }
   ],
   "steps": [
     "Heat the oven to 220 °C (425 °F).",

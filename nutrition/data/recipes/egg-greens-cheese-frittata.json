@@ -2,23 +2,79 @@
   "id": "egg-greens-cheese-frittata",
   "name": "Egg, greens and cheese frittata",
   "servings": 4,
-  "minutes": {"active": 15, "total": 40},
-  "meals": ["breakfast", "lunch", "dinner"],
+  "minutes": {
+    "active": 15,
+    "total": 40
+  },
+  "meals": [
+    "breakfast",
+    "lunch",
+    "dinner"
+  ],
   "cuisine": "italian",
   "protein": "eggs",
   "keeps_days": 4,
+  "equipment": [
+    "oven",
+    "stovetop",
+    "skillet"
+  ],
   "ingredients": [
-    {"item": "eggs", "amount": 12, "unit": "each"},
-    {"item": "egg-whites", "amount": 1, "unit": "cup"},
-    {"item": "baby-potatoes", "amount": 450, "unit": "g"},
-    {"item": "spinach", "amount": 140, "unit": "g"},
-    {"item": "yellow-onion", "amount": 1, "unit": "each"},
-    {"item": "feta", "amount": 85, "unit": "g"},
-    {"item": "parmesan", "amount": 30, "unit": "g"},
-    {"item": "milk", "amount": 60, "unit": "ml"},
-    {"item": "olive-oil", "amount": 1, "unit": "tbsp"},
-    {"item": "salt", "amount": 1, "unit": "tsp"},
-    {"item": "black-pepper", "amount": 0.5, "unit": "tsp"}
+    {
+      "item": "eggs",
+      "amount": 12,
+      "unit": "each"
+    },
+    {
+      "item": "egg-whites",
+      "amount": 1,
+      "unit": "cup"
+    },
+    {
+      "item": "baby-potatoes",
+      "amount": 450,
+      "unit": "g"
+    },
+    {
+      "item": "spinach",
+      "amount": 140,
+      "unit": "g"
+    },
+    {
+      "item": "yellow-onion",
+      "amount": 1,
+      "unit": "each"
+    },
+    {
+      "item": "feta",
+      "amount": 85,
+      "unit": "g"
+    },
+    {
+      "item": "parmesan",
+      "amount": 30,
+      "unit": "g"
+    },
+    {
+      "item": "milk",
+      "amount": 60,
+      "unit": "ml"
+    },
+    {
+      "item": "olive-oil",
+      "amount": 1,
+      "unit": "tbsp"
+    },
+    {
+      "item": "salt",
+      "amount": 1,
+      "unit": "tsp"
+    },
+    {
+      "item": "black-pepper",
+      "amount": 0.5,
+      "unit": "tsp"
+    }
   ],
   "steps": [
     "Heat the oven to 190 °C (375 °F).",

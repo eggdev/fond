@@ -2,25 +2,87 @@
   "id": "shrimp-tacos-lime-slaw",
   "name": "Shrimp tacos with lime slaw",
   "servings": 4,
-  "minutes": {"active": 25, "total": 25},
-  "meals": ["dinner"],
+  "minutes": {
+    "active": 25,
+    "total": 25
+  },
+  "meals": [
+    "dinner"
+  ],
   "cuisine": "mexican",
   "protein": "shrimp",
   "keeps_days": 2,
+  "equipment": [
+    "stovetop",
+    "skillet"
+  ],
   "ingredients": [
-    {"item": "shrimp", "amount": 680, "unit": "g"},
-    {"item": "chili-powder", "amount": 2, "unit": "tsp"},
-    {"item": "cumin", "amount": 1, "unit": "tsp"},
-    {"item": "garlic-powder", "amount": 0.5, "unit": "tsp"},
-    {"item": "salt", "amount": 1, "unit": "tsp"},
-    {"item": "neutral-oil", "amount": 1, "unit": "tbsp"},
-    {"item": "corn-tortilla", "amount": 12, "unit": "each"},
-    {"item": "cabbage", "amount": 300, "unit": "g"},
-    {"item": "lime", "amount": 2, "unit": "each"},
-    {"item": "greek-yogurt", "amount": 150, "unit": "g"},
-    {"item": "avocado", "amount": 1, "unit": "each"},
-    {"item": "salsa", "amount": 120, "unit": "g"},
-    {"item": "cilantro", "amount": 0.25, "unit": "cup", "optional": true}
+    {
+      "item": "shrimp",
+      "amount": 680,
+      "unit": "g"
+    },
+    {
+      "item": "chili-powder",
+      "amount": 2,
+      "unit": "tsp"
+    },
+    {
+      "item": "cumin",
+      "amount": 1,
+      "unit": "tsp"
+    },
+    {
+      "item": "garlic-powder",
+      "amount": 0.5,
+      "unit": "tsp"
+    },
+    {
+      "item": "salt",
+      "amount": 1,
+      "unit": "tsp"
+    },
+    {
+      "item": "neutral-oil",
+      "amount": 1,
+      "unit": "tbsp"
+    },
+    {
+      "item": "corn-tortilla",
+      "amount": 12,
+      "unit": "each"
+    },
+    {
+      "item": "cabbage",
+      "amount": 300,
+      "unit": "g"
+    },
+    {
+      "item": "lime",
+      "amount": 2,
+      "unit": "each"
+    },
+    {
+      "item": "greek-yogurt",
+      "amount": 150,
+      "unit": "g"
+    },
+    {
+      "item": "avocado",
+      "amount": 1,
+      "unit": "each"
+    },
+    {
+      "item": "salsa",
+      "amount": 120,
+      "unit": "g"
+    },
+    {
+      "item": "cilantro",
+      "amount": 0.25,
+      "unit": "cup",
+      "optional": true
+    }
   ],
   "steps": [
     "Toss the shrimp with the chili powder, cumin, garlic powder and ½ tsp of the salt.",

@@ -2,25 +2,88 @@
   "id": "korean-beef-rice-bowls",
   "name": "Korean-style beef bowls",
   "servings": 4,
-  "minutes": {"active": 20, "total": 30},
-  "meals": ["dinner", "lunch"],
+  "minutes": {
+    "active": 20,
+    "total": 30
+  },
+  "meals": [
+    "dinner",
+    "lunch"
+  ],
   "cuisine": "korean",
   "protein": "beef",
   "keeps_days": 4,
+  "equipment": [
+    "stovetop",
+    "saucepan",
+    "skillet"
+  ],
   "ingredients": [
-    {"item": "ground-beef", "amount": 680, "unit": "g"},
-    {"item": "white-rice", "amount": 1.5, "unit": "cup"},
-    {"item": "soy-sauce", "amount": 0.25, "unit": "cup"},
-    {"item": "brown-sugar", "amount": 2, "unit": "tbsp"},
-    {"item": "sesame-oil", "amount": 1, "unit": "tbsp"},
-    {"item": "garlic", "amount": 4, "unit": "each"},
-    {"item": "ginger", "amount": 1, "unit": "tbsp"},
-    {"item": "scallions", "amount": 4, "unit": "each"},
-    {"item": "carrot", "amount": 2, "unit": "each"},
-    {"item": "cucumber", "amount": 1, "unit": "each"},
-    {"item": "spinach", "amount": 140, "unit": "g"},
-    {"item": "rice-vinegar", "amount": 2, "unit": "tbsp"},
-    {"item": "sesame-seeds", "amount": 1, "unit": "tbsp"}
+    {
+      "item": "ground-beef",
+      "amount": 680,
+      "unit": "g"
+    },
+    {
+      "item": "white-rice",
+      "amount": 1.5,
+      "unit": "cup"
+    },
+    {
+      "item": "soy-sauce",
+      "amount": 0.25,
+      "unit": "cup"
+    },
+    {
+      "item": "brown-sugar",
+      "amount": 2,
+      "unit": "tbsp"
+    },
+    {
+      "item": "sesame-oil",
+      "amount": 1,
+      "unit": "tbsp"
+    },
+    {
+      "item": "garlic",
+      "amount": 4,
+      "unit": "each"
+    },
+    {
+      "item": "ginger",
+      "amount": 1,
+      "unit": "tbsp"
+    },
+    {
+      "item": "scallions",
+      "amount": 4,
+      "unit": "each"
+    },
+    {
+      "item": "carrot",
+      "amount": 2,
+      "unit": "each"
+    },
+    {
+      "item": "cucumber",
+      "amount": 1,
+      "unit": "each"
+    },
+    {
+      "item": "spinach",
+      "amount": 140,
+      "unit": "g"
+    },
+    {
+      "item": "rice-vinegar",
+      "amount": 2,
+      "unit": "tbsp"
+    },
+    {
+      "item": "sesame-seeds",
+      "amount": 1,
+      "unit": "tbsp"
+    }
   ],
   "steps": [
     "Rinse the rice, then bring it to a boil with 2¼ cups (530 ml) water. Cover, simmer on low for 18 minutes, and rest it off the heat for 5 minutes.",

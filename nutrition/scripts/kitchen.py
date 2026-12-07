@@ -6,12 +6,14 @@ State is read from kitchen/ (FOND_KITCHEN overrides it) and reference data from 
 Exit code: 0 when the command worked, 1 when `check` or `recipe check` found errors, 2 for bad input.
 """
 import argparse
+import json
 import sys
 from datetime import date, timedelta
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import catalog  # noqa: E402
+import intake  # noqa: E402
 import pantry as pt  # noqa: E402
 import week  # noqa: E402
 from catalog import EPS, InputError, fmt, number  # noqa: E402
@@ -54,12 +56,40 @@ def pantry_list(cat, pantry, day, show_all):
     return lines
 
 
-def pantry_add(cat, pantry, args, day):
+def _split_food_and_level(text: str):
+    """If text ends with a level word (e.g. 'spinach half', 'greek yogurt low'), return (food_text, level)."""
+    parts = text.strip().split()
+    if len(parts) >= 2:
+        for take in (2, 1):
+            if len(parts) > take:
+                lvl = pt.parse_level(" ".join(parts[-take:]))
+                if lvl is not None:
+                    return " ".join(parts[:-take]), lvl
+    return text.strip(), None
+
+
+def pantry_add(cat, pantry, args, day, defaults=None):
     lines, events = [], []
+    defaults_changed = False
     for text in args.items:
         food_text, amount, unit = catalog.split_food_amount(text)
-        item = catalog.resolve(cat, food_text)
+        level = None
+        if amount is None:
+            cand_food, cand_lvl = _split_food_and_level(food_text)
+            if cand_lvl is not None:
+                try:
+                    catalog.resolve(cat, cand_food, defaults=defaults)
+                    food_text, level = cand_food, cand_lvl
+                except InputError:
+                    pass
+        detail = catalog.resolve_detail(cat, food_text, defaults=defaults)
+        item = detail["item"]
         food = cat["foods"][item]
+        if detail.get("how") == "explicit" and detail.get("concept") and defaults is not None:
+            tip = pt.record_choice(cat, defaults, detail["concept"], item)
+            defaults_changed = True
+            if tip:
+                lines.append(tip)
         if food.get("staple"):
             if item in pantry["out"]:
                 pantry["out"].remove(item)
@@ -68,25 +98,34 @@ def pantry_add(cat, pantry, args, day):
             else:
                 lines.append(f"{food['name']} is a staple: it is assumed on hand and not counted; nothing added")
             continue
-        quantity = food["buy"]["amount"] if amount is None else catalog.convert(cat, item, amount, unit)
-        place = args.storage or food["storage"]
+        extra = {}
+        if level is not None:
+            quantity = pt.level_amount(cat, item, level, defaults)
+            extra["level"] = level
+            extra["precision"] = "estimated"
+        elif amount is None:
+            quantity = pt.default_buy_amount(cat, item, defaults)
+        else:
+            quantity = catalog.convert(cat, item, amount, unit)
+        place = args.storage or pt.default_storage(cat, item, defaults)
         pt.check_place(cat, item, place)
         use_by = pt.parse_date(args.use_by).isoformat() if args.use_by else None
-        lot = pt.add_lot(cat, pantry, day, item, quantity, place, use_by=use_by,
-                         opened=day.isoformat() if args.opened else None)
-        lines.append(f"lot {lot['id']}: {fmt(cat, item, quantity)} {food['name']} {pt.place_phrase(place)}, "
+        opened = day.isoformat() if (args.opened or (level in ("half", "low", "mostly-full")
+                                                     and cat["shelf"]["classes"][food["shelf"]].get("opened"))) else None
+        lot = pt.add_lot(cat, pantry, day, item, quantity, place, use_by=use_by, opened=opened, **extra)
+        lines.append(f"lot {lot['id']}: {pt.lot_amount(cat, lot)} {food['name']} {pt.place_phrase(place)}, "
                      f"use by {pt.use_by(cat, lot)}"
                      + (" (the printed date does not count in the freezer)" if use_by and place == "freezer" else ""))
         events.append(event(day, "added", lot=lot["id"], item=item, amount=lot["amount"], unit=food["unit"],
                             storage=place))
-    return lines, events
+    return lines, events, defaults_changed
 
 
-def pantry_use(cat, pantry, words, day):
+def pantry_use(cat, pantry, words, day, defaults=None):
     food_text, amount, unit = catalog.split_food_amount(" ".join(words))
     if amount is None:
         raise InputError('give a food and an amount, like: pantry use eggs 2, or pantry use "chicken thighs" 1 lb')
-    item = catalog.resolve(cat, food_text)
+    item = catalog.resolve(cat, food_text, defaults=defaults)
     food = cat["foods"][item]
     if food.get("staple"):
         raise InputError(f"{food['name']} is a staple and is not counted; use `pantry out {item}` when it runs out")
@@ -166,26 +205,35 @@ def pantry_move(cat, pantry, args, day):
     return [f"lot {lot['id']} ({pt.lot_name(cat, lot)}) is {where}; use by {pt.use_by(cat, lot)}"], []
 
 
-def pantry_set(cat, pantry, args, day):
+def pantry_set(cat, pantry, args, day, defaults=None):
     lot = pt.find_lot(pantry, args.lot)
-    quantity = lot_quantity(cat, lot, args.amount)
-    lot["servings" if pt.is_leftover(lot) else "amount"] = round(quantity, 4)
+    lvl = None if pt.is_leftover(lot) else pt.parse_level(" ".join(args.amount))
+    if lvl is not None:
+        quantity = pt.level_amount(cat, lot["item"], lvl, defaults)
+        lot["amount"] = round(quantity, 4)
+        lot["level"] = lvl
+        lot["precision"] = "estimated"
+    else:
+        quantity = lot_quantity(cat, lot, args.amount)
+        lot["servings" if pt.is_leftover(lot) else "amount"] = round(quantity, 4)
+        lot.pop("level", None)
+        lot.pop("precision", None)
     lot["checked"] = day.isoformat()
     return [f"lot {lot['id']} ({pt.lot_name(cat, lot)}) is now {pt.lot_amount(cat, lot)}"], []
 
 
-def staple(cat, text):
-    item = catalog.resolve(cat, text)
+def staple(cat, text, defaults=None):
+    item = catalog.resolve(cat, text, defaults=defaults)
     if not cat["foods"][item].get("staple"):
         raise InputError(f"{cat['foods'][item]['name']} is not a staple; the pantry counts it in lots "
                          "(use pantry use or pantry discard)")
     return item
 
 
-def pantry_out(cat, pantry, args, day):
+def pantry_out(cat, pantry, args, day, defaults=None):
     lines, events = [], []
     for text in args.foods:
-        item = staple(cat, text)
+        item = staple(cat, text, defaults=defaults)
         if item not in pantry["out"]:
             pantry["out"].append(item)
         lines.append(f"{item} is marked out; the next grocery list buys it")
@@ -193,10 +241,10 @@ def pantry_out(cat, pantry, args, day):
     return lines, events
 
 
-def pantry_restock(cat, pantry, args, day):
+def pantry_restock(cat, pantry, args, day, defaults=None):
     lines, events = [], []
     for text in args.foods:
-        item = staple(cat, text)
+        item = staple(cat, text, defaults=defaults)
         if item in pantry["out"]:
             pantry["out"].remove(item)
             lines.append(f"{item} is back in stock")
@@ -223,21 +271,227 @@ def pantry_check(cat, pantry, day):
 
 def run_pantry(cat, kitchen, args):
     pantry = pt.load_pantry(kitchen)
+    defaults = pt.load_defaults(kitchen)
     day = the_date(getattr(args, "date", None) or getattr(args, "on", None))
-    handlers = {"add": pantry_add, "discard": pantry_discard, "open": pantry_open, "move": pantry_move,
-                "set": pantry_set, "out": pantry_out, "restock": pantry_restock}
     if args.action == "list":
         say(pantry_list(cat, pantry, day, args.all))
         return 0
     if args.action == "check":
         say(pantry_check(cat, pantry, day))
         return 0
-    if args.action == "use":
-        lines, events = pantry_use(cat, pantry, args.words, day)
+    defaults_changed = False
+    if args.action == "add":
+        lines, events, defaults_changed = pantry_add(cat, pantry, args, day, defaults=defaults)
+    elif args.action == "use":
+        lines, events = pantry_use(cat, pantry, args.words, day, defaults=defaults)
+    elif args.action == "set":
+        lines, events = pantry_set(cat, pantry, args, day, defaults=defaults)
+    elif args.action == "out":
+        lines, events = pantry_out(cat, pantry, args, day, defaults=defaults)
+    elif args.action == "restock":
+        lines, events = pantry_restock(cat, pantry, args, day, defaults=defaults)
     else:
+        handlers = {"discard": pantry_discard, "open": pantry_open, "move": pantry_move}
         lines, events = handlers[args.action](cat, pantry, args, day)
     commit(kitchen, pantry, events)
+    if defaults_changed:
+        pt.save_defaults(kitchen, defaults)
     say(lines)
+    return 0
+
+
+# ---- defaults matrix, equipment, and L1 intake ------------------------------------------------------------
+
+def run_defaults(cat, kitchen, args):
+    defaults = pt.load_defaults(kitchen)
+    if args.action == "list":
+        lines = ["Household defaults (kitchen/defaults.json):"]
+        lines.append("  Food overrides:")
+        if defaults["food"]:
+            for k, v in sorted(defaults["food"].items()):
+                name = cat["foods"][v]["name"] if v in cat["foods"] else v
+                lines.append(f"    {k:<20} -> {v} ({name})")
+        else:
+            lines.append("    none (using global concept defaults)")
+        lines.append("  Storage overrides:")
+        if defaults["storage"]:
+            for k, v in sorted(defaults["storage"].items()):
+                lines.append(f"    {k:<20} -> {v}")
+        else:
+            lines.append("    none")
+        lines.append("  Pack size overrides:")
+        if defaults["buy"]:
+            for k, v in sorted(defaults["buy"].items()):
+                shown = fmt(cat, k, v) if k in cat["foods"] else str(v)
+                lines.append(f"    {k:<20} -> {shown}")
+        else:
+            lines.append("    none")
+        if cat.get("concepts"):
+            lines.append(f"Global concepts ({len(cat['concepts'])}):")
+            for cid, c in sorted(cat["concepts"].items()):
+                eff = defaults["food"].get(cid, c["default"])
+                tag = " (custom)" if cid in defaults["food"] else ""
+                members = ", ".join(c["members"])
+                lines.append(f"    {cid:<16} default={eff}{tag}  [{members}]")
+        say(lines)
+        return 0
+
+    if args.action == "set":
+        key = " ".join(args.term.lower().split())
+        cid = catalog._concept_for(cat, key) or key
+        # Resolve target food explicitly (ignoring any prior household override on the target term)
+        fid = catalog.resolve(cat, args.food)
+        defaults["food"][cid] = fid
+        pt.save_defaults(kitchen, defaults)
+        print(f'default "{cid}" -> {fid} ({cat["foods"][fid]["name"]})')
+        return 0
+
+    if args.action == "unset":
+        key = " ".join(args.term.lower().split())
+        cid = catalog._concept_for(cat, key) or key
+        removed = defaults["food"].pop(key, None) or defaults["food"].pop(cid, None)
+        if not removed:
+            raise InputError(f'no household food default for "{args.term}"')
+        pt.save_defaults(kitchen, defaults)
+        print(f'removed default for "{args.term}" (was {removed})')
+        return 0
+
+    if args.action == "storage":
+        fid = catalog.resolve(cat, args.food, defaults=defaults)
+        pt.check_place(cat, fid, args.place)
+        defaults["storage"][fid] = args.place
+        pt.save_defaults(kitchen, defaults)
+        print(f'default storage for {fid} -> {args.place}')
+        return 0
+
+    if args.action == "pack":
+        fid = catalog.resolve(cat, args.food, defaults=defaults)
+        val, unit = catalog.parse_amount(" ".join(args.amount))
+        qty = round(catalog.convert(cat, fid, val, unit), 4)
+        defaults["buy"][fid] = qty
+        pt.save_defaults(kitchen, defaults)
+        print(f'default pack for {fid} -> {fmt(cat, fid, qty)}')
+        return 0
+    return 0
+
+
+def run_equipment(cat, kitchen, args):
+    if not cat.get("equipment"):
+        raise InputError("equipment catalog (data/equipment.json) is not loaded")
+    eq = pt.load_equipment(kitchen)
+    if args.action == "list":
+        if eq is None:
+            lines = ["Kitchen equipment is not configured yet (using no equipment filter).",
+                     "Presets available: " + ", ".join(sorted(cat["equipment_presets"])),
+                     "Run `kitchen.py equipment preset standard` to start."]
+        else:
+            owned = pt.owned_equipment(cat, eq)
+            caps = catalog.capabilities_of(cat, owned)
+            preset = f"preset: {eq['preset']}, " if eq.get("preset") else ""
+            lines = [f"Kitchen equipment ({preset}{len(owned)} items):"]
+            by_cat = {}
+            for eid in sorted(owned):
+                item = cat["equipment"].get(eid, {"name": eid, "category": "other"})
+                by_cat.setdefault(item["category"], []).append(f"{eid} ({item['name']})")
+            for cname, items in sorted(by_cat.items()):
+                lines.append(f"  {cname}: {', '.join(items)}")
+            lines.append(f"Capabilities ({len(caps)}): {', '.join(sorted(caps))}")
+        if args.all:
+            lines.append(f"Full equipment catalog ({len(cat['equipment'])} items):")
+            for eid, item in sorted(cat["equipment"].items()):
+                lines.append(f"  {eid:<20} [{item['category']:<9}] {item['name']}")
+        say(lines)
+        return 0
+
+    if args.action == "preset":
+        if args.name not in cat["equipment_presets"]:
+            raise InputError(f'unknown preset "{args.name}"; use one of: {", ".join(sorted(cat["equipment_presets"]))}')
+        eq = {"version": 1, "preset": args.name, "owned": [], "excluded": []}
+        pt.save_equipment(kitchen, eq)
+        owned = pt.owned_equipment(cat, eq)
+        print(f"set kitchen equipment preset to {args.name} ({len(owned)} items)")
+        return 0
+
+    if eq is None:
+        eq = {"version": 1, "preset": "standard", "owned": [], "excluded": []}
+
+    if args.action == "add":
+        added = []
+        for raw in args.items:
+            eid = catalog.resolve_equipment(cat, raw)
+            if eid in eq["excluded"]:
+                eq["excluded"].remove(eid)
+            if eid not in pt.owned_equipment(cat, eq):
+                eq["owned"].append(eid)
+            added.append(eid)
+        pt.save_equipment(kitchen, eq)
+        print("added equipment: " + ", ".join(added))
+        return 0
+
+    if args.action == "remove":
+        removed = []
+        for raw in args.items:
+            eid = catalog.resolve_equipment(cat, raw)
+            if eid in eq["owned"]:
+                eq["owned"].remove(eid)
+            if eid in pt.owned_equipment(cat, eq) and eid not in eq["excluded"]:
+                eq["excluded"].append(eid)
+            removed.append(eid)
+        pt.save_equipment(kitchen, eq)
+        print("removed equipment: " + ", ".join(removed))
+        return 0
+    return 0
+
+
+def run_intake(cat, kitchen, args):
+    raw_lines = []
+    if args.file:
+        path = Path(args.file)
+        if not path.exists():
+            raise InputError(f"file not found: {path}")
+        raw_lines.extend(path.read_text().splitlines())
+    if args.stdin:
+        raw_lines.extend(sys.stdin.read().splitlines())
+    if args.items:
+        for chunk in args.items:
+            raw_lines.extend(chunk.splitlines())
+    if not raw_lines:
+        raise InputError('give items to parse, --file PATH, or --stdin (e.g. intake "2 lbs chicken" "dozen eggs")')
+    if args.storage and args.storage not in catalog.PLACES:
+        raise InputError(f'"{args.storage}" is not a storage place; use one of: {", ".join(catalog.PLACES)}')
+
+    day = the_date(args.date)
+    defaults = pt.load_defaults(kitchen)
+    entries = intake.parse_entries(cat, raw_lines, defaults=defaults, default_storage=args.storage)
+
+    if not args.apply:
+        if args.json:
+            print(json.dumps({"date": day.isoformat(), "applied": False, "entries": entries}, indent=2))
+        else:
+            say(intake.format_preview(cat, entries))
+            print("Dry run only. Re-run with --apply to save these changes to kitchen/pantry.json.")
+        return 0
+
+    pantry = pt.load_pantry(kitchen)
+    lines, events, suggestions, defaults_changed = intake.apply_entries(cat, pantry, defaults, entries, day)
+    commit(kitchen, pantry, events)
+    if defaults_changed:
+        pt.save_defaults(kitchen, defaults)
+    unresolved = [e for e in entries if e["status"] == "unresolved"]
+    if args.json:
+        print(json.dumps({
+            "date": day.isoformat(), "applied": True, "entries": entries,
+            "applied_lines": lines, "suggestions": suggestions,
+        }, indent=2))
+    else:
+        say(lines or ["nothing applied"])
+        for tip in suggestions:
+            print(tip)
+        if unresolved:
+            print(f"Unresolved ({len(unresolved)}, skipped):")
+            for e in unresolved:
+                cands = ", ".join(e.get("candidates") or []) or "none"
+                print(f"  ? {e['raw']!r} (close: {cands})")
     return 0
 
 
@@ -289,7 +543,8 @@ def run_brief(cat, kitchen, args):
     start = pt.parse_date(args.start) if args.start else today() + timedelta(days=1)
     if not 1 <= args.days <= week.MAX_DAYS:
         raise InputError(f"--days must be from 1 to {week.MAX_DAYS}")
-    print(week.brief(cat, pt.load_profile(kitchen), pt.load_pantry(kitchen), pt.read_log(kitchen), start, args.days),
+    print(week.brief(cat, pt.load_profile(kitchen), pt.load_pantry(kitchen), pt.read_log(kitchen), start, args.days,
+                     equipment=pt.load_equipment(kitchen), defaults=pt.load_defaults(kitchen)),
           end="")
     return 0
 
@@ -299,7 +554,8 @@ def plan_state(cat, kitchen, plan_arg):
     plan = week.load_plan(plan_arg)
     key = week.plan_key(plan_arg)
     profile, pantry, log = pt.load_profile(kitchen), pt.load_pantry(kitchen), pt.read_log(kitchen)
-    return plan, key, profile, pantry, log, week.check(cat, profile, pantry, plan, log, key)
+    eq = pt.load_equipment(kitchen)
+    return plan, key, profile, pantry, log, week.check(cat, profile, pantry, plan, log, key, equipment=eq)
 
 
 def run_check(cat, kitchen, args):
@@ -310,7 +566,7 @@ def run_check(cat, kitchen, args):
 
 def run_build(cat, kitchen, args):
     res = week.build(cat, pt.load_profile(kitchen), pt.load_pantry(kitchen), week.plan_path(args.plan),
-                     pt.read_log(kitchen))
+                     pt.read_log(kitchen), equipment=pt.load_equipment(kitchen))
     folder = week.plan_path(args.plan).parent
     say([f"wrote {folder}/check.txt, grocery.md, menu.md and week.ics",
          f"{len(res['records'])} meals, {len(res['grocery'])} grocery items, {len(res['warnings'])} warnings"])
@@ -558,7 +814,8 @@ def run_recipe(cat, kitchen, args):
     if args.kcal:
         criteria["kcal"] = kcal_range(args.kcal)
     if args.uses:
-        criteria["uses"] = [catalog.resolve(cat, food) for food in args.uses]
+        defaults = pt.load_defaults(kitchen)
+        criteria["uses"] = [catalog.resolve(cat, food, defaults=defaults) for food in args.uses]
     if args.meal:
         if args.meal not in catalog.MEALS:
             raise InputError(f'--meal must be one of {", ".join(catalog.MEALS)}')
@@ -569,7 +826,7 @@ def run_recipe(cat, kitchen, args):
         raise InputError(f"--days must be from 1 to {week.MAX_DAYS}")
     profile = pt.load_profile(kitchen)
     res = week.recipe_report(cat, profile, pt.load_pantry(kitchen), recipe, file_id, the_date(args.on), criteria,
-                             args.servings, args.days)
+                             args.servings, args.days, equipment=pt.load_equipment(kitchen))
     print(week.recipe_report_text(cat, res), end="")
     return 1 if res["errors"] else 0
 
@@ -646,12 +903,47 @@ def build_parser():
     a.add_argument("--meal", help="a meal it must suit")
     a.add_argument("--on", help="the pantry date (default today)")
     a.add_argument("--days", type=int, default=7, help="the days in which a lot counts as priority (default 7)")
+
+    defs = sub.add_parser("defaults", help="household resolution matrix (food, storage, pack overrides)")
+    dacts = defs.add_subparsers(dest="action", required=True)
+    dacts.add_parser("list", help="show household overrides and global food concepts")
+    a = dacts.add_parser("set", help="map a generic concept or term to a specific food: TERM FOOD")
+    a.add_argument("term")
+    a.add_argument("food")
+    a = dacts.add_parser("unset", help="remove a household food override: TERM")
+    a.add_argument("term")
+    a = dacts.add_parser("storage", help="set default storage place for a food: FOOD PLACE")
+    a.add_argument("food")
+    a.add_argument("place")
+    a = dacts.add_parser("pack", help="set default pack size for a food: FOOD AMOUNT")
+    a.add_argument("food")
+    a.add_argument("amount", nargs="+")
+
+    eqp = sub.add_parser("equipment", help="kitchen equipment and cooking capabilities")
+    eacts = eqp.add_subparsers(dest="action", required=True)
+    a = eacts.add_parser("list", help="list owned equipment and capabilities")
+    a.add_argument("--all", action="store_true", help="also list the full equipment catalog")
+    a = eacts.add_parser("preset", help="apply a kitchen preset (minimal, standard, well-equipped)")
+    a.add_argument("name")
+    a = eacts.add_parser("add", help="add equipment items by id, name or alias")
+    a.add_argument("items", nargs="+")
+    a = eacts.add_parser("remove", help="remove equipment items by id, name or alias")
+    a.add_argument("items", nargs="+")
+
+    ing = sub.add_parser("intake", help="L1 resolver: parse a shopping list, receipt, or pantry dump")
+    ing.add_argument("items", nargs="*", help="free-text items to resolve")
+    ing.add_argument("--file", help="read lines from a text or markdown file")
+    ing.add_argument("--stdin", action="store_true", help="read lines from standard input")
+    ing.add_argument("--storage", help="default storage place for items without an inline hint")
+    ing.add_argument("--date", help="the date items were bought/checked (default today)")
+    ing.add_argument("--apply", action="store_true", help="apply resolved items to kitchen/pantry.json")
+    ing.add_argument("--json", action="store_true", help="output structured JSON")
     return p
 
 
 COMMANDS = {"pantry": run_pantry, "starter": run_starter, "targets": run_targets, "brief": run_brief,
             "check": run_check, "build": run_build, "shop": run_shop, "cook": run_cook, "rate": run_rate,
-            "recipe": run_recipe}
+            "recipe": run_recipe, "defaults": run_defaults, "equipment": run_equipment, "intake": run_intake}
 
 
 def main(argv=None) -> int:

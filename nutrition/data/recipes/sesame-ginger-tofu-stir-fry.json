@@ -2,27 +2,98 @@
   "id": "sesame-ginger-tofu-stir-fry",
   "name": "Sesame-ginger tofu stir-fry with brown rice",
   "servings": 4,
-  "minutes": {"active": 25, "total": 50},
-  "meals": ["dinner", "lunch"],
+  "minutes": {
+    "active": 25,
+    "total": 50
+  },
+  "meals": [
+    "dinner",
+    "lunch"
+  ],
   "cuisine": "chinese",
   "protein": "tofu",
   "keeps_days": 4,
+  "equipment": [
+    "stovetop",
+    "saucepan",
+    "nonstick-skillet"
+  ],
   "ingredients": [
-    {"item": "tofu", "amount": 794, "unit": "g"},
-    {"item": "cornstarch", "amount": 2, "unit": "tbsp"},
-    {"item": "neutral-oil", "amount": 2, "unit": "tbsp"},
-    {"item": "broccoli", "amount": 454, "unit": "g"},
-    {"item": "bell-pepper", "amount": 1, "unit": "each"},
-    {"item": "edamame", "amount": 250, "unit": "g"},
-    {"item": "garlic", "amount": 3, "unit": "each"},
-    {"item": "ginger", "amount": 1, "unit": "tbsp"},
-    {"item": "soy-sauce", "amount": 3, "unit": "tbsp"},
-    {"item": "honey", "amount": 1, "unit": "tbsp"},
-    {"item": "rice-vinegar", "amount": 1, "unit": "tbsp"},
-    {"item": "sesame-oil", "amount": 1, "unit": "tsp"},
-    {"item": "brown-rice", "amount": 1, "unit": "cup"},
-    {"item": "scallions", "amount": 2, "unit": "each"},
-    {"item": "sesame-seeds", "amount": 1, "unit": "tsp"}
+    {
+      "item": "tofu",
+      "amount": 794,
+      "unit": "g"
+    },
+    {
+      "item": "cornstarch",
+      "amount": 2,
+      "unit": "tbsp"
+    },
+    {
+      "item": "neutral-oil",
+      "amount": 2,
+      "unit": "tbsp"
+    },
+    {
+      "item": "broccoli",
+      "amount": 454,
+      "unit": "g"
+    },
+    {
+      "item": "bell-pepper",
+      "amount": 1,
+      "unit": "each"
+    },
+    {
+      "item": "edamame",
+      "amount": 250,
+      "unit": "g"
+    },
+    {
+      "item": "garlic",
+      "amount": 3,
+      "unit": "each"
+    },
+    {
+      "item": "ginger",
+      "amount": 1,
+      "unit": "tbsp"
+    },
+    {
+      "item": "soy-sauce",
+      "amount": 3,
+      "unit": "tbsp"
+    },
+    {
+      "item": "honey",
+      "amount": 1,
+      "unit": "tbsp"
+    },
+    {
+      "item": "rice-vinegar",
+      "amount": 1,
+      "unit": "tbsp"
+    },
+    {
+      "item": "sesame-oil",
+      "amount": 1,
+      "unit": "tsp"
+    },
+    {
+      "item": "brown-rice",
+      "amount": 1,
+      "unit": "cup"
+    },
+    {
+      "item": "scallions",
+      "amount": 2,
+      "unit": "each"
+    },
+    {
+      "item": "sesame-seeds",
+      "amount": 1,
+      "unit": "tsp"
+    }
   ],
   "steps": [
     "Rinse the rice, then bring it to a boil with 2 cups (475 ml) water. Cover, simmer on low for 40 minutes, and rest it off the heat for 10 minutes.",

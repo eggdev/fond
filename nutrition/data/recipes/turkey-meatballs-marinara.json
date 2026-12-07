@@ -2,24 +2,86 @@
   "id": "turkey-meatballs-marinara",
   "name": "Turkey meatballs in marinara with whole wheat pasta",
   "servings": 4,
-  "minutes": {"active": 25, "total": 45},
-  "meals": ["dinner", "lunch"],
+  "minutes": {
+    "active": 25,
+    "total": 45
+  },
+  "meals": [
+    "dinner",
+    "lunch"
+  ],
   "cuisine": "italian",
   "protein": "turkey",
   "keeps_days": 4,
+  "equipment": [
+    "oven",
+    "sheet-pan",
+    "stovetop",
+    "stockpot",
+    "skillet"
+  ],
   "ingredients": [
-    {"item": "ground-turkey", "amount": 680, "unit": "g"},
-    {"item": "breadcrumbs", "amount": 0.5, "unit": "cup"},
-    {"item": "eggs", "amount": 1, "unit": "each"},
-    {"item": "parmesan", "amount": 30, "unit": "g"},
-    {"item": "garlic", "amount": 2, "unit": "each"},
-    {"item": "italian-seasoning", "amount": 2, "unit": "tsp"},
-    {"item": "salt", "amount": 1, "unit": "tsp"},
-    {"item": "black-pepper", "amount": 0.5, "unit": "tsp"},
-    {"item": "olive-oil", "amount": 1, "unit": "tbsp"},
-    {"item": "marinara", "amount": 680, "unit": "g"},
-    {"item": "whole-wheat-pasta", "amount": 280, "unit": "g"},
-    {"item": "basil", "amount": 0.25, "unit": "cup", "optional": true}
+    {
+      "item": "ground-turkey",
+      "amount": 680,
+      "unit": "g"
+    },
+    {
+      "item": "breadcrumbs",
+      "amount": 0.5,
+      "unit": "cup"
+    },
+    {
+      "item": "eggs",
+      "amount": 1,
+      "unit": "each"
+    },
+    {
+      "item": "parmesan",
+      "amount": 30,
+      "unit": "g"
+    },
+    {
+      "item": "garlic",
+      "amount": 2,
+      "unit": "each"
+    },
+    {
+      "item": "italian-seasoning",
+      "amount": 2,
+      "unit": "tsp"
+    },
+    {
+      "item": "salt",
+      "amount": 1,
+      "unit": "tsp"
+    },
+    {
+      "item": "black-pepper",
+      "amount": 0.5,
+      "unit": "tsp"
+    },
+    {
+      "item": "olive-oil",
+      "amount": 1,
+      "unit": "tbsp"
+    },
+    {
+      "item": "marinara",
+      "amount": 680,
+      "unit": "g"
+    },
+    {
+      "item": "whole-wheat-pasta",
+      "amount": 280,
+      "unit": "g"
+    },
+    {
+      "item": "basil",
+      "amount": 0.25,
+      "unit": "cup",
+      "optional": true
+    }
   ],
   "steps": [
     "Heat the oven to 220 °C (425 °F) and brush a sheet pan with the oil.",

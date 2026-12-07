@@ -1,0 +1,347 @@
+{
+  "version": 1,
+  "presets": {
+    "minimal": [
+      "stovetop",
+      "oven",
+      "microwave",
+      "skillet",
+      "saucepan",
+      "sheet-pan",
+      "cutting-board",
+      "chef-knife",
+      "mixing-bowl"
+    ],
+    "standard": [
+      "stovetop",
+      "oven",
+      "microwave",
+      "skillet",
+      "nonstick-skillet",
+      "saucepan",
+      "stockpot",
+      "sheet-pan",
+      "baking-dish",
+      "cutting-board",
+      "chef-knife",
+      "mixing-bowl",
+      "colander",
+      "whisk",
+      "spatula",
+      "tongs",
+      "measuring-cups",
+      "box-grater",
+      "meat-thermometer"
+    ],
+    "well-equipped": [
+      "stovetop",
+      "oven",
+      "microwave",
+      "air-fryer",
+      "blender",
+      "immersion-blender",
+      "food-processor",
+      "rice-cooker",
+      "slow-cooker",
+      "pressure-cooker",
+      "toaster",
+      "skillet",
+      "nonstick-skillet",
+      "cast-iron-skillet",
+      "saucepan",
+      "stockpot",
+      "dutch-oven",
+      "wok",
+      "sheet-pan",
+      "baking-dish",
+      "muffin-tin",
+      "loaf-pan",
+      "cutting-board",
+      "chef-knife",
+      "mixing-bowl",
+      "colander",
+      "whisk",
+      "spatula",
+      "tongs",
+      "measuring-cups",
+      "box-grater",
+      "microplane",
+      "meat-thermometer",
+      "kitchen-scale"
+    ]
+  },
+  "equipment": [
+    {
+      "id": "stovetop",
+      "name": "stovetop",
+      "category": "appliance",
+      "aliases": ["stove", "range", "burners", "cooktop", "gas stove", "induction cooktop"],
+      "capabilities": ["stovetop-heat"]
+    },
+    {
+      "id": "oven",
+      "name": "oven",
+      "category": "appliance",
+      "aliases": ["conventional oven", "convection oven", "broiler"],
+      "capabilities": ["bake", "roast", "broil"]
+    },
+    {
+      "id": "microwave",
+      "name": "microwave",
+      "category": "appliance",
+      "aliases": ["microwave oven"],
+      "capabilities": ["reheat", "quick-steam"]
+    },
+    {
+      "id": "toaster",
+      "name": "toaster",
+      "category": "appliance",
+      "aliases": ["toaster oven"],
+      "capabilities": ["toast"]
+    },
+    {
+      "id": "air-fryer",
+      "name": "air fryer",
+      "category": "appliance",
+      "aliases": ["airfryer"],
+      "capabilities": ["air-fry", "roast", "reheat"]
+    },
+    {
+      "id": "blender",
+      "name": "blender",
+      "category": "appliance",
+      "aliases": ["vitamix", "nutribullet", "smoothie blender", "countertop blender"],
+      "capabilities": ["blend", "emulsify", "puree"]
+    },
+    {
+      "id": "immersion-blender",
+      "name": "immersion blender",
+      "category": "appliance",
+      "aliases": ["stick blender", "hand blender"],
+      "capabilities": ["blend", "emulsify", "puree"],
+      "satisfies": ["blender"]
+    },
+    {
+      "id": "food-processor",
+      "name": "food processor",
+      "category": "appliance",
+      "aliases": ["cuisinart"],
+      "capabilities": ["chop", "puree", "emulsify", "shred"]
+    },
+    {
+      "id": "rice-cooker",
+      "name": "rice cooker",
+      "category": "appliance",
+      "aliases": ["zojirushi"],
+      "capabilities": ["cook-rice", "steam"]
+    },
+    {
+      "id": "slow-cooker",
+      "name": "slow cooker",
+      "category": "appliance",
+      "aliases": ["crockpot", "crock pot"],
+      "capabilities": ["slow-cook", "braise"]
+    },
+    {
+      "id": "pressure-cooker",
+      "name": "pressure cooker",
+      "category": "appliance",
+      "aliases": ["instant pot", "instapot", "electric pressure cooker"],
+      "capabilities": ["pressure-cook", "braise", "slow-cook", "cook-rice", "saute"]
+    },
+    {
+      "id": "grill",
+      "name": "outdoor grill",
+      "category": "appliance",
+      "aliases": ["bbq", "barbecue", "gas grill", "charcoal grill"],
+      "capabilities": ["grill", "sear"]
+    },
+    {
+      "id": "sous-vide",
+      "name": "sous vide circulator",
+      "category": "appliance",
+      "aliases": ["sous vide", "immersion circulator", "anova", "joule"],
+      "capabilities": ["sous-vide"]
+    },
+    {
+      "id": "stand-mixer",
+      "name": "stand mixer",
+      "category": "appliance",
+      "aliases": ["kitchenaid", "electric mixer"],
+      "capabilities": ["mix", "knead", "whip"]
+    },
+    {
+      "id": "skillet",
+      "name": "skillet",
+      "category": "cookware",
+      "aliases": ["frying pan", "saute pan", "stainless skillet", "pan"],
+      "capabilities": ["saute", "sear", "pan-fry"]
+    },
+    {
+      "id": "nonstick-skillet",
+      "name": "nonstick skillet",
+      "category": "cookware",
+      "aliases": ["nonstick pan", "non-stick skillet", "non-stick pan", "egg pan"],
+      "capabilities": ["saute", "nonstick-fry", "pan-fry"],
+      "satisfies": ["skillet"]
+    },
+    {
+      "id": "cast-iron-skillet",
+      "name": "cast iron skillet",
+      "category": "cookware",
+      "aliases": ["cast iron", "cast-iron pan", "lodge skillet"],
+      "capabilities": ["sear", "saute", "pan-fry", "oven-skillet"],
+      "satisfies": ["skillet"]
+    },
+    {
+      "id": "wok",
+      "name": "wok",
+      "category": "cookware",
+      "aliases": ["carbon steel wok", "stir fry pan"],
+      "capabilities": ["stir-fry", "saute", "steam"],
+      "satisfies": ["skillet"]
+    },
+    {
+      "id": "saucepan",
+      "name": "saucepan",
+      "category": "cookware",
+      "aliases": ["small pot", "medium pot", "sauce pot"],
+      "capabilities": ["boil", "simmer", "cook-rice"]
+    },
+    {
+      "id": "stockpot",
+      "name": "stockpot",
+      "category": "cookware",
+      "aliases": ["large pot", "pasta pot", "soup pot"],
+      "capabilities": ["boil", "simmer", "soup"],
+      "satisfies": ["saucepan"]
+    },
+    {
+      "id": "dutch-oven",
+      "name": "Dutch oven",
+      "category": "cookware",
+      "aliases": ["enameled dutch oven", "le creuset", "braiser"],
+      "capabilities": ["braise", "simmer", "boil", "soup", "sear", "oven-skillet"],
+      "satisfies": ["stockpot", "saucepan"]
+    },
+    {
+      "id": "grill-pan",
+      "name": "grill pan",
+      "category": "cookware",
+      "aliases": ["stovetop grill"],
+      "capabilities": ["grill", "sear"]
+    },
+    {
+      "id": "sheet-pan",
+      "name": "sheet pan",
+      "category": "bakeware",
+      "aliases": ["baking sheet", "cookie sheet", "rimless sheet pan", "half sheet pan"],
+      "capabilities": ["sheet-roast"]
+    },
+    {
+      "id": "baking-dish",
+      "name": "baking dish",
+      "category": "bakeware",
+      "aliases": ["casserole dish", "9x13 pan", "roasting pan", "oven dish"],
+      "capabilities": ["casserole-bake", "sheet-roast"]
+    },
+    {
+      "id": "muffin-tin",
+      "name": "muffin tin",
+      "category": "bakeware",
+      "aliases": ["muffin pan", "cupcake tin"],
+      "capabilities": ["muffin-bake"]
+    },
+    {
+      "id": "loaf-pan",
+      "name": "loaf pan",
+      "category": "bakeware",
+      "aliases": ["bread pan"],
+      "capabilities": ["loaf-bake"]
+    },
+    {
+      "id": "cutting-board",
+      "name": "cutting board",
+      "category": "prep",
+      "aliases": ["chopping board"],
+      "capabilities": ["prep-surface"]
+    },
+    {
+      "id": "chef-knife",
+      "name": "chef's knife",
+      "category": "prep",
+      "aliases": ["chef knife", "kitchen knife", "santoku"],
+      "capabilities": ["chop", "slice"]
+    },
+    {
+      "id": "mixing-bowl",
+      "name": "mixing bowl",
+      "category": "prep",
+      "aliases": ["bowls", "mixing bowls"],
+      "capabilities": ["mix-hand"]
+    },
+    {
+      "id": "colander",
+      "name": "colander",
+      "category": "prep",
+      "aliases": ["strainer", "mesh strainer", "sieve"],
+      "capabilities": ["drain"]
+    },
+    {
+      "id": "whisk",
+      "name": "whisk",
+      "category": "prep",
+      "aliases": ["wire whisk"],
+      "capabilities": ["whisk"]
+    },
+    {
+      "id": "spatula",
+      "name": "spatula",
+      "category": "prep",
+      "aliases": ["turner", "silicone spatula", "fish spatula"],
+      "capabilities": ["flip", "stir"]
+    },
+    {
+      "id": "tongs",
+      "name": "tongs",
+      "category": "prep",
+      "aliases": ["kitchen tongs"],
+      "capabilities": ["turn", "toss"]
+    },
+    {
+      "id": "measuring-cups",
+      "name": "measuring cups and spoons",
+      "category": "prep",
+      "aliases": ["measuring cups", "measuring spoons"],
+      "capabilities": ["measure-volume"]
+    },
+    {
+      "id": "box-grater",
+      "name": "box grater",
+      "category": "prep",
+      "aliases": ["grater", "cheese grater"],
+      "capabilities": ["grate", "shred"]
+    },
+    {
+      "id": "microplane",
+      "name": "microplane zester",
+      "category": "prep",
+      "aliases": ["zester", "microplane"],
+      "capabilities": ["zest", "grate"]
+    },
+    {
+      "id": "meat-thermometer",
+      "name": "instant-read thermometer",
+      "category": "prep",
+      "aliases": ["meat thermometer", "thermometer", "thermapen"],
+      "capabilities": ["measure-temp"]
+    },
+    {
+      "id": "kitchen-scale",
+      "name": "kitchen scale",
+      "category": "prep",
+      "aliases": ["food scale", "digital scale"],
+      "capabilities": ["weigh"]
+    }
+  ]
+}

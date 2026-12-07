@@ -153,3 +153,45 @@ def test_starter_cart(real):
         elif not real["foods"][item].get("staple"):
             missing.append(f"{item} (not marked staple)")
     assert missing == []
+
+
+def test_concepts_graph_is_valid(real):
+    assert real["concepts"], "data/concepts.json should define canonical food concepts"
+    problems = []
+    for cid, c in real["concepts"].items():
+        if not ID.fullmatch(cid):
+            problems.append(f"{cid}: invalid id")
+        if c["default"] not in real["foods"]:
+            problems.append(f"{cid}: default {c['default']!r} not in ingredients.json")
+        if c["default"] not in c["members"]:
+            problems.append(f"{cid}: default {c['default']!r} is not in members")
+        for m in c["members"]:
+            if m not in real["foods"]:
+                problems.append(f"{cid}: member {m!r} not in ingredients.json")
+    assert problems == []
+
+
+def test_equipment_catalog_is_valid(real):
+    assert real["equipment"], "data/equipment.json should define canonical equipment"
+    assert set(real["equipment_presets"]) >= {"minimal", "standard", "well-equipped"}
+    problems = []
+    for eid, eq in real["equipment"].items():
+        if not ID.fullmatch(eid):
+            problems.append(f"{eid}: invalid id")
+        if eq.get("category") not in ("appliance", "cookware", "bakeware", "prep"):
+            problems.append(f"{eid}: invalid category {eq.get('category')!r}")
+        for sub in eq.get("satisfies", []):
+            if sub not in real["equipment"]:
+                problems.append(f"{eid}: satisfies unknown equipment {sub!r}")
+    for preset, items in real["equipment_presets"].items():
+        for eid in items:
+            if eid not in real["equipment"]:
+                problems.append(f"preset {preset}: unknown equipment {eid!r}")
+    assert problems == []
+
+
+def test_every_recipe_has_valid_equipment_list(real):
+    for rid, recipe in real["recipes"].items():
+        assert isinstance(recipe.get("equipment"), list), f"{rid}: missing equipment list"
+        for eid in recipe["equipment"]:
+            assert eid in real["equipment"], f"{rid}: unknown equipment {eid!r}"

@@ -2,20 +2,59 @@
   "id": "protein-overnight-oats",
   "name": "Protein overnight oats with blueberries",
   "servings": 2,
-  "minutes": {"active": 5, "total": 485, "ahead": true},
-  "meals": ["breakfast"],
+  "minutes": {
+    "active": 5,
+    "total": 485,
+    "ahead": true
+  },
+  "meals": [
+    "breakfast"
+  ],
   "cuisine": "american",
   "protein": "dairy",
   "keeps_days": 4,
+  "equipment": [],
   "ingredients": [
-    {"item": "rolled-oats", "amount": 1, "unit": "cup"},
-    {"item": "protein-powder", "amount": 1, "unit": "each"},
-    {"item": "chia-seeds", "amount": 1, "unit": "tbsp"},
-    {"item": "cinnamon", "amount": 0.5, "unit": "tsp"},
-    {"item": "milk", "amount": 1, "unit": "cup"},
-    {"item": "greek-yogurt", "amount": 170, "unit": "g"},
-    {"item": "maple-syrup", "amount": 1, "unit": "tbsp"},
-    {"item": "blueberries", "amount": 1, "unit": "cup"}
+    {
+      "item": "rolled-oats",
+      "amount": 1,
+      "unit": "cup"
+    },
+    {
+      "item": "protein-powder",
+      "amount": 1,
+      "unit": "each"
+    },
+    {
+      "item": "chia-seeds",
+      "amount": 1,
+      "unit": "tbsp"
+    },
+    {
+      "item": "cinnamon",
+      "amount": 0.5,
+      "unit": "tsp"
+    },
+    {
+      "item": "milk",
+      "amount": 1,
+      "unit": "cup"
+    },
+    {
+      "item": "greek-yogurt",
+      "amount": 170,
+      "unit": "g"
+    },
+    {
+      "item": "maple-syrup",
+      "amount": 1,
+      "unit": "tbsp"
+    },
+    {
+      "item": "blueberries",
+      "amount": 1,
+      "unit": "cup"
+    }
   ],
   "steps": [
     "Stir the oats, protein powder, chia seeds and cinnamon in a bowl or two jars.",

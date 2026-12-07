@@ -2,27 +2,99 @@
   "id": "thai-coconut-shrimp-curry",
   "name": "Mild Thai-style coconut shrimp curry",
   "servings": 4,
-  "minutes": {"active": 20, "total": 30},
-  "meals": ["dinner", "lunch"],
+  "minutes": {
+    "active": 20,
+    "total": 30
+  },
+  "meals": [
+    "dinner",
+    "lunch"
+  ],
   "cuisine": "thai",
   "protein": "shrimp",
   "keeps_days": 3,
+  "equipment": [
+    "stovetop",
+    "saucepan",
+    "skillet"
+  ],
   "ingredients": [
-    {"item": "shrimp", "amount": 680, "unit": "g"},
-    {"item": "coconut-milk", "amount": 200, "unit": "ml"},
-    {"item": "chicken-broth", "amount": 0.5, "unit": "cup"},
-    {"item": "fish-sauce", "amount": 1.5, "unit": "tbsp"},
-    {"item": "brown-sugar", "amount": 1, "unit": "tbsp"},
-    {"item": "lime", "amount": 1, "unit": "each"},
-    {"item": "curry-powder", "amount": 1, "unit": "tbsp"},
-    {"item": "neutral-oil", "amount": 1, "unit": "tbsp"},
-    {"item": "yellow-onion", "amount": 1, "unit": "each"},
-    {"item": "garlic", "amount": 3, "unit": "each"},
-    {"item": "ginger", "amount": 1, "unit": "tbsp"},
-    {"item": "bell-pepper", "amount": 1, "unit": "each"},
-    {"item": "snap-peas", "amount": 227, "unit": "g"},
-    {"item": "white-rice", "amount": 1, "unit": "cup"},
-    {"item": "basil", "amount": 0.25, "unit": "cup", "optional": true}
+    {
+      "item": "shrimp",
+      "amount": 680,
+      "unit": "g"
+    },
+    {
+      "item": "coconut-milk",
+      "amount": 200,
+      "unit": "ml"
+    },
+    {
+      "item": "chicken-broth",
+      "amount": 0.5,
+      "unit": "cup"
+    },
+    {
+      "item": "fish-sauce",
+      "amount": 1.5,
+      "unit": "tbsp"
+    },
+    {
+      "item": "brown-sugar",
+      "amount": 1,
+      "unit": "tbsp"
+    },
+    {
+      "item": "lime",
+      "amount": 1,
+      "unit": "each"
+    },
+    {
+      "item": "curry-powder",
+      "amount": 1,
+      "unit": "tbsp"
+    },
+    {
+      "item": "neutral-oil",
+      "amount": 1,
+      "unit": "tbsp"
+    },
+    {
+      "item": "yellow-onion",
+      "amount": 1,
+      "unit": "each"
+    },
+    {
+      "item": "garlic",
+      "amount": 3,
+      "unit": "each"
+    },
+    {
+      "item": "ginger",
+      "amount": 1,
+      "unit": "tbsp"
+    },
+    {
+      "item": "bell-pepper",
+      "amount": 1,
+      "unit": "each"
+    },
+    {
+      "item": "snap-peas",
+      "amount": 227,
+      "unit": "g"
+    },
+    {
+      "item": "white-rice",
+      "amount": 1,
+      "unit": "cup"
+    },
+    {
+      "item": "basil",
+      "amount": 0.25,
+      "unit": "cup",
+      "optional": true
+    }
   ],
   "steps": [
     "Rinse the rice, then bring it to a boil with 1½ cups (355 ml) water. Cover, simmer on low for 18 minutes, and rest it off the heat.",

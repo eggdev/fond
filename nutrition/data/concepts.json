@@ -1,0 +1,264 @@
+{
+  "version": 1,
+  "concepts": [
+    {
+      "id": "chicken",
+      "name": "chicken",
+      "aliases": ["chkn", "chicken meat"],
+      "default": "chicken-breast",
+      "members": ["chicken-breast", "chicken-thigh"]
+    },
+    {
+      "id": "beef",
+      "name": "beef",
+      "aliases": ["red meat"],
+      "default": "ground-beef",
+      "members": ["ground-beef", "sirloin-steak", "flank-steak", "cooked-sirloin"]
+    },
+    {
+      "id": "steak",
+      "name": "steak",
+      "aliases": ["beef steak"],
+      "default": "sirloin-steak",
+      "members": ["sirloin-steak", "flank-steak", "cooked-sirloin"]
+    },
+    {
+      "id": "pork",
+      "name": "pork",
+      "aliases": [],
+      "default": "pork-tenderloin",
+      "members": ["pork-tenderloin", "pork-chop", "bacon"]
+    },
+    {
+      "id": "turkey",
+      "name": "turkey",
+      "aliases": [],
+      "default": "ground-turkey",
+      "members": ["ground-turkey", "deli-turkey"]
+    },
+    {
+      "id": "fish",
+      "name": "fish",
+      "aliases": ["fish fillet", "fish fillets"],
+      "default": "salmon",
+      "members": ["salmon", "marinated-salmon", "cod", "tilapia", "canned-tuna"]
+    },
+    {
+      "id": "white-fish",
+      "name": "white fish",
+      "aliases": ["mild fish"],
+      "default": "cod",
+      "members": ["cod", "tilapia"]
+    },
+    {
+      "id": "salmon",
+      "name": "salmon",
+      "aliases": [],
+      "default": "salmon",
+      "members": ["salmon", "marinated-salmon"]
+    },
+    {
+      "id": "shrimp",
+      "name": "shrimp",
+      "aliases": ["prawns"],
+      "default": "shrimp",
+      "members": ["shrimp", "frozen-shrimp"]
+    },
+    {
+      "id": "yogurt",
+      "name": "yogurt",
+      "aliases": ["greek yogurt", "plain yogurt"],
+      "default": "greek-yogurt",
+      "members": ["greek-yogurt", "greek-yogurt-2pct"]
+    },
+    {
+      "id": "cheese",
+      "name": "cheese",
+      "aliases": ["shredded cheese"],
+      "default": "cheddar",
+      "members": ["cheddar", "mozzarella", "parmesan", "feta", "pepper-jack", "cottage-cheese"]
+    },
+    {
+      "id": "onion",
+      "name": "onion",
+      "aliases": ["onions"],
+      "default": "yellow-onion",
+      "members": ["yellow-onion", "red-onion", "shallot"]
+    },
+    {
+      "id": "garlic",
+      "name": "garlic",
+      "aliases": [],
+      "default": "garlic",
+      "members": ["garlic", "peeled-garlic"]
+    },
+    {
+      "id": "greens",
+      "name": "greens",
+      "aliases": ["salad greens", "salad", "leafy greens", "salad mix"],
+      "default": "mixed-greens",
+      "members": ["mixed-greens", "spinach", "arugula", "kale", "romaine"]
+    },
+    {
+      "id": "spinach",
+      "name": "spinach",
+      "aliases": [],
+      "default": "spinach",
+      "members": ["spinach", "frozen-spinach"]
+    },
+    {
+      "id": "broccoli",
+      "name": "broccoli",
+      "aliases": [],
+      "default": "broccoli",
+      "members": ["broccoli", "frozen-broccoli"]
+    },
+    {
+      "id": "peppers",
+      "name": "peppers",
+      "aliases": ["sweet peppers", "bell peppers"],
+      "default": "bell-pepper",
+      "members": ["bell-pepper", "mini-sweet-peppers"]
+    },
+    {
+      "id": "tomatoes",
+      "name": "tomatoes",
+      "aliases": ["tomato"],
+      "default": "tomato",
+      "members": ["tomato", "cherry-tomatoes", "canned-tomatoes"]
+    },
+    {
+      "id": "potatoes",
+      "name": "potatoes",
+      "aliases": ["potato"],
+      "default": "potato",
+      "members": ["potato", "baby-potatoes", "sweet-potato"]
+    },
+    {
+      "id": "berries",
+      "name": "berries",
+      "aliases": ["fresh berries", "mixed berries"],
+      "default": "blueberries",
+      "members": ["blueberries", "strawberries", "raspberries", "frozen-blueberries", "frozen-strawberries"]
+    },
+    {
+      "id": "blueberries",
+      "name": "blueberries",
+      "aliases": [],
+      "default": "blueberries",
+      "members": ["blueberries", "frozen-blueberries"]
+    },
+    {
+      "id": "strawberries",
+      "name": "strawberries",
+      "aliases": [],
+      "default": "strawberries",
+      "members": ["strawberries", "frozen-strawberries"]
+    },
+    {
+      "id": "bread",
+      "name": "bread",
+      "aliases": ["loaf of bread"],
+      "default": "whole-wheat-bread",
+      "members": ["whole-wheat-bread", "pita"]
+    },
+    {
+      "id": "tortillas",
+      "name": "tortillas",
+      "aliases": ["tortilla", "wraps"],
+      "default": "flour-tortilla",
+      "members": ["flour-tortilla", "corn-tortilla"]
+    },
+    {
+      "id": "rice",
+      "name": "rice",
+      "aliases": [],
+      "default": "white-rice",
+      "members": ["white-rice", "brown-rice"]
+    },
+    {
+      "id": "pasta",
+      "name": "pasta",
+      "aliases": ["noodles"],
+      "default": "pasta",
+      "members": ["pasta", "whole-wheat-pasta"]
+    },
+    {
+      "id": "oil",
+      "name": "cooking oil",
+      "aliases": ["oil"],
+      "default": "olive-oil",
+      "members": ["olive-oil", "neutral-oil", "sesame-oil"]
+    },
+    {
+      "id": "mustard",
+      "name": "mustard",
+      "aliases": [],
+      "default": "dijon",
+      "members": ["dijon", "spicy-brown-mustard"]
+    },
+    {
+      "id": "vinegar",
+      "name": "vinegar",
+      "aliases": [],
+      "default": "red-wine-vinegar",
+      "members": ["red-wine-vinegar", "white-vinegar", "apple-cider-vinegar", "white-wine-vinegar", "rice-vinegar", "balsamic-vinegar"]
+    },
+    {
+      "id": "beans",
+      "name": "beans",
+      "aliases": ["canned beans"],
+      "default": "black-beans",
+      "members": ["black-beans", "chickpeas", "kidney-beans", "cannellini-beans", "pinto-beans"]
+    },
+    {
+      "id": "bouillon",
+      "name": "bouillon",
+      "aliases": ["stock base", "broth base"],
+      "default": "chicken-bouillon",
+      "members": ["chicken-bouillon", "beef-bouillon", "vegetable-bouillon"]
+    },
+    {
+      "id": "nuts",
+      "name": "nuts",
+      "aliases": ["mixed nuts"],
+      "default": "almonds",
+      "members": ["almonds", "walnuts"]
+    },
+    {
+      "id": "paprika",
+      "name": "paprika",
+      "aliases": [],
+      "default": "paprika",
+      "members": ["paprika", "smoked-paprika"]
+    },
+    {
+      "id": "sugar",
+      "name": "sugar",
+      "aliases": [],
+      "default": "sugar",
+      "members": ["sugar", "brown-sugar"]
+    },
+    {
+      "id": "ginger",
+      "name": "ginger",
+      "aliases": [],
+      "default": "ginger",
+      "members": ["ginger", "ground-ginger"]
+    },
+    {
+      "id": "citrus",
+      "name": "citrus",
+      "aliases": [],
+      "default": "lemon",
+      "members": ["lemon", "lime", "orange"]
+    },
+    {
+      "id": "frozen-veggies",
+      "name": "frozen vegetables",
+      "aliases": ["frozen veggies", "frozen veg"],
+      "default": "frozen-mixed-vegetables",
+      "members": ["frozen-mixed-vegetables", "frozen-peas", "frozen-broccoli", "frozen-spinach", "frozen-corn", "frozen-sweet-potato-brussels", "edamame"]
+    }
+  ]
+}
