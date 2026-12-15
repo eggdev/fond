@@ -1,0 +1,221 @@
+import * as CatalogTypes from '@features/fond/model/catalog-types';
+import type {
+  FondCatalogPayload,
+  FondIngredient,
+  FondProgram,
+  RecipeMatch,
+} from '@features/fond/model/catalog-types';
+import type { PantryZoneFilter } from '@features/fond/model/fond-messages';
+import type {
+  DailyCheckin,
+  HouseholdProfile,
+  MealVote,
+  PantryItem,
+  PantryLevel,
+  PantryStorage,
+} from '@repo/fond/contract/fond';
+import { Array } from 'effect';
+
+export const ZONE_ORDER: ReadonlyArray<PantryStorage> = ['freezer', 'fridge', 'pantry', 'counter'];
+
+export const ZONE_LABELS: Readonly<globalThis.Record<PantryStorage, string>> = {
+  freezer: 'Freezer',
+  fridge: 'Fridge',
+  pantry: 'Pantry',
+  counter: 'Counter',
+};
+
+export const LEVEL_LABELS: Readonly<globalThis.Record<PantryLevel, string>> = {
+  full: 'Full',
+  mostly: 'Mostly',
+  half: 'Half',
+  low: 'Low',
+  out: 'Out',
+};
+
+export const LEVEL_PILLS: ReadonlyArray<readonly [id: PantryLevel, label: string]> = [
+  ['full', 'Full'],
+  ['half', 'Half'],
+  ['low', 'Low'],
+  ['out', 'Out'],
+];
+
+export const WEEKDAY_ORDER: ReadonlyArray<string> = [
+  'monday',
+  'tuesday',
+  'wednesday',
+  'thursday',
+  'friday',
+  'saturday',
+  'sunday',
+];
+
+export const WEEKDAY_LABELS: Readonly<globalThis.Record<string, string>> = {
+  monday: 'Mon',
+  tuesday: 'Tue',
+  wednesday: 'Wed',
+  thursday: 'Thu',
+  friday: 'Fri',
+  saturday: 'Sat',
+  sunday: 'Sun',
+};
+
+export type FondViewState = {
+  readonly pantryItems: ReadonlyArray<PantryItem>;
+  readonly needsReviewItems: ReadonlyArray<PantryItem>;
+  readonly confirmedItems: ReadonlyArray<PantryItem>;
+  readonly visibleItems: ReadonlyArray<PantryItem>;
+  readonly zoneCounts: Readonly<globalThis.Record<PantryStorage, number>>;
+  readonly profiles: ReadonlyArray<HouseholdProfile>;
+  readonly activeProfile: HouseholdProfile | null;
+  readonly activeProfileId: string;
+  readonly todayDate: string;
+  readonly weekOf: string;
+  readonly todayCheckin: DailyCheckin | null;
+  readonly weekVotes: ReadonlyArray<MealVote>;
+  readonly recipeMatches: ReadonlyArray<RecipeMatch>;
+  readonly readyRecipesCount: number;
+  readonly almostReadyCount: number;
+  readonly ingredientMap: ReadonlyMap<string, FondIngredient>;
+  readonly activeProgram: FondProgram | null;
+  readonly isHouseholdEmpty: boolean;
+};
+
+export function resolveActiveProfileId(
+  selectedProfileId: string,
+  profiles: ReadonlyArray<HouseholdProfile>,
+): string {
+  if (selectedProfileId && profiles.some((profile) => profile.id === selectedProfileId)) {
+    return selectedProfileId;
+  }
+  const brendan = profiles.find((profile) => profile.id === 'brendan');
+  if (brendan) {
+    return brendan.id;
+  }
+  return profiles[0]?.id ?? 'brendan';
+}
+
+export function formatLotAmount(item: PantryItem): string {
+  const formatted = Number.isInteger(item.amount) ? String(item.amount) : item.amount.toFixed(1);
+  return `${formatted} ${item.unit}`;
+}
+
+export function itemCountLabel(count: number): string {
+  return count === 1 ? '1 item' : `${count} items`;
+}
+
+export function normalizeLevelPill(level: PantryLevel): PantryLevel {
+  return level === 'mostly' ? 'full' : level;
+}
+
+export function recipeHasAvoid(
+  recipe: RecipeMatch['recipe'],
+  avoidList: ReadonlyArray<string>,
+): string | null {
+  if (Array.isReadonlyArrayEmpty(avoidList)) {
+    return null;
+  }
+  const lowered = avoidList.map((entry) => entry.toLowerCase());
+  const protein = recipe.protein.toLowerCase();
+  for (const avoid of lowered) {
+    if (protein.includes(avoid)) {
+      return avoid;
+    }
+    if (recipe.ingredients.some((ing) => ing.item.toLowerCase().includes(avoid))) {
+      return avoid;
+    }
+  }
+  return null;
+}
+
+export function computeInitials(name: string): string {
+  const words = name.trim().split(/\s+/u).filter(Boolean);
+  if (Array.isReadonlyArrayEmpty(words)) {
+    return 'M';
+  }
+  if (words.length === 1) {
+    return (words[0] ?? 'M').slice(0, 2).toUpperCase();
+  }
+  return `${(words[0] ?? '').slice(0, 1)}${(words[1] ?? '').slice(0, 1)}`.toUpperCase();
+}
+
+export function deriveFondViewState(input: {
+  readonly pantryItems: ReadonlyArray<PantryItem>;
+  readonly profiles: ReadonlyArray<HouseholdProfile>;
+  readonly checkins: ReadonlyArray<DailyCheckin>;
+  readonly mealVotes: ReadonlyArray<MealVote>;
+  readonly catalog: FondCatalogPayload;
+  readonly selectedProfileId: string;
+  readonly zoneFilter: PantryZoneFilter;
+  readonly todayDate: string;
+  readonly weekOf: string;
+}): FondViewState {
+  const needsReviewItems = input.pantryItems.filter((item) => item.matchStatus === 'needs-review');
+  const confirmedItems = input.pantryItems.filter((item) => item.matchStatus !== 'needs-review');
+
+  const zoneCounts: globalThis.Record<PantryStorage, number> = {
+    freezer: 0,
+    fridge: 0,
+    pantry: 0,
+    counter: 0,
+  };
+  for (const item of confirmedItems) {
+    zoneCounts[item.storage] += 1;
+  }
+
+  const visibleItems = (() => {
+    if (input.zoneFilter === 'all') {
+      return confirmedItems;
+    }
+    if (input.zoneFilter === 'review') {
+      return needsReviewItems;
+    }
+    return confirmedItems.filter((item) => item.storage === input.zoneFilter);
+  })();
+
+  const activeProfileId = resolveActiveProfileId(input.selectedProfileId, input.profiles);
+  const activeProfile =
+    input.profiles.find((profile) => profile.id === activeProfileId) ?? input.profiles[0] ?? null;
+
+  const todayCheckin =
+    input.checkins.find(
+      (entry) => entry.profileId === activeProfileId && entry.date === input.todayDate,
+    ) ?? null;
+
+  const weekVotes = input.mealVotes.filter((vote) => vote.weekOf === input.weekOf);
+  const recipeMatches = CatalogTypes.scoreRecipesAgainstPantry(
+    input.catalog.recipes,
+    input.pantryItems,
+  );
+  const readyRecipesCount = recipeMatches.filter((match) => match.readyNow).length;
+  const almostReadyCount = recipeMatches.filter((match) => match.almostReady).length;
+  const ingredientMap = new Map(input.catalog.ingredients.map((ing) => [ing.id, ing]));
+
+  const desiredProgramId = activeProfile?.programId ?? 'shred-upper-lower-4day';
+  const activeProgram =
+    input.catalog.programs.find((program) => program.id === desiredProgramId) ??
+    input.catalog.programs[0] ??
+    null;
+
+  return {
+    pantryItems: input.pantryItems,
+    needsReviewItems,
+    confirmedItems,
+    visibleItems,
+    zoneCounts,
+    profiles: input.profiles,
+    activeProfile,
+    activeProfileId,
+    todayDate: input.todayDate,
+    weekOf: input.weekOf,
+    todayCheckin,
+    weekVotes,
+    recipeMatches,
+    readyRecipesCount,
+    almostReadyCount,
+    ingredientMap,
+    activeProgram,
+    isHouseholdEmpty:
+      Array.isReadonlyArrayEmpty(input.pantryItems) && Array.isReadonlyArrayEmpty(input.profiles),
+  };
+}

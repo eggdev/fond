@@ -1,0 +1,51 @@
+import { color, font, radius, size, space, text } from '@repo/design-system/ui/tokens.stylex';
+import * as stylex from '@stylexjs/stylex';
+
+export const aicssCodeBlock = stylex.create({
+  root: {
+    display: 'flex',
+    flexDirection: 'column',
+    borderRadius: radius.surface,
+    backgroundColor: color.surface,
+    borderWidth: size.hairline,
+    borderStyle: 'solid',
+    borderColor: color.line,
+    overflow: 'hidden',
+  },
+  head: {
+    display: 'flex',
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: space[2],
+    paddingInline: space[4],
+    paddingBlock: space[2],
+    borderBottomWidth: size.hairline,
+    borderBottomColor: color.line,
+  },
+  lang: { color: color.fg, fontFamily: font.mono, fontSize: text.caption },
+  body: { display: 'flex', flexDirection: 'column', paddingBlock: space[3] },
+  row: { display: 'flex', flexDirection: 'row' },
+  number: {
+    width: space[8],
+    paddingInline: space[2],
+    textAlign: 'right',
+    color: color.fgMuted,
+    fontFamily: font.mono,
+    fontSize: text.caption,
+    lineHeight: space[5],
+  },
+  code: {
+    flexGrow: 1,
+    flexShrink: 1,
+    flexBasis: 0,
+    minWidth: 0,
+    paddingInline: space[3],
+    borderLeftWidth: size.hairline,
+    borderLeftColor: color.line,
+    color: color.fg,
+    fontFamily: font.mono,
+    fontSize: text.caption,
+    lineHeight: space[5],
+  },
+});

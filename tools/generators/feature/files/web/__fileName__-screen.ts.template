@@ -1,0 +1,9 @@
+import * as <%= className %>Model from '@features/<%= fileName %>/model/<%= fileName %>';
+import { heading } from '@repo/design-system/ui/web/heading';
+import { screen } from '@repo/design-system/ui/web/screen';
+import { Html } from 'effect/ui/html';
+
+export const <%= className %>Screen = Html.component(<%= className %>Model.<%= propertyName %>Definition).make({
+  ...<%= className %>Model.<%= propertyName %>Logic,
+  view: (h) => screen(h).children(heading(h).children('<%= heading %>')),
+});

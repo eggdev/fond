@@ -1,0 +1,17 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "outDir": "out-tsc/spec",
+    "tsBuildInfoFile": "out-tsc/spec/tsconfig.spec.tsbuildinfo",
+    "lib": ["es2024", "dom", "dom.iterable"],
+    "types": ["bun"],
+    "exactOptionalPropertyTypes": true
+  },
+  "include": ["**/*.test.ts", "testing/**/*.ts"],
+  "exclude": ["node_modules", "out-tsc", "dist"],
+  "references": [
+    {
+      "path": "./tsconfig.lib.json"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "name": "@features/auth",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@effect/ui-native": "4.2.0",
+    "@repo/application": "workspace:*",
+    "@repo/design-system": "workspace:*",
+    "@repo/identity": "workspace:*",
+    "effect": "4.2.0"
+  },
+  "devDependencies": {
+    "@repo/journeys": "workspace:*"
+  },
+  "nx": {
+    "tags": [
+      "type:feature"
+    ],
+    "targets": {
+      "test": {
+        "executor": "nx:run-commands",
+        "options": {
+          "command": "bun tools/test-budget.ts 60 -- bun test features/auth"
+        }
+      }
+    }
+  }
+}

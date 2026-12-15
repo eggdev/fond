@@ -1,0 +1,25 @@
+{
+  "cli": {
+    "version": ">= 16.0.0",
+    "appVersionSource": "local"
+  },
+  "build": {
+    "production": {
+      "ios": {
+        "credentialsSource": "local",
+        "autoIncrement": false
+      },
+      "env": {
+        "EXPO_PUBLIC_API_ORIGIN": "https://dev-hub.taild8ff28.ts.net:8450"
+      }
+    }
+  },
+  "submit": {
+    "production": {
+      "ios": {
+        "ascAppId": "6847421679",
+        "appleTeamId": "K5KV63258Q"
+      }
+    }
+  }
+}

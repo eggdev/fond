@@ -1,0 +1,4 @@
+description: Local development machine. Replace with the machine that runs stage agents.
+machine: local
+t3_environment: local
+workspace: worktree

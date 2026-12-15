@@ -1,0 +1,134 @@
+{
+  "name": "@repo/cli",
+  "private": true,
+  "bin": {
+    "clutch": "src/main.ts"
+  },
+  "type": "module",
+  "dependencies": {
+    "@clack/prompts": "1.8.1",
+    "@repo/journeys": "workspace:*",
+    "effect": "4.2.0",
+    "yaml": "2.9.1"
+  },
+  "nx": {
+    "targets": {
+      "test": {
+        "executor": "nx:noop",
+        "dependsOn": [
+          "test-cli-tickets",
+          "test-cli-tickets-dispatch",
+          "test-cli-worktree",
+          "test-cli-doctor",
+          "test-cli-policy",
+          "test-cli-commands",
+          "test-cli-install"
+        ]
+      },
+      "test-cli-tickets": {
+        "executor": "nx:run-commands",
+        "cache": true,
+        "options": {
+          "command": "bun tools/test-budget.ts 60 -- bun test ./apps/cli/src/tickets --path-ignore-patterns 'apps/cli/src/tickets/dispatch.test.ts'"
+        },
+        "inputs": [
+          "default",
+          "{workspaceRoot}/bunfig.toml",
+          {
+            "env": "CI"
+          }
+        ]
+      },
+      "test-cli-tickets-dispatch": {
+        "executor": "nx:run-commands",
+        "cache": true,
+        "options": {
+          "command": "bun tools/test-budget.ts 60 -- bun test ./apps/cli/src/tickets/dispatch.test.ts"
+        },
+        "inputs": [
+          "default",
+          "{workspaceRoot}/bunfig.toml",
+          {
+            "env": "CI"
+          }
+        ]
+      },
+      "test-cli-worktree": {
+        "executor": "nx:run-commands",
+        "cache": true,
+        "options": {
+          "command": "bun tools/test-budget.ts 60 -- bun test ./apps/cli/src/worktree ./apps/cli/src/issues ./apps/cli/src/bench"
+        },
+        "inputs": [
+          "default",
+          "{workspaceRoot}/bunfig.toml",
+          "{workspaceRoot}/tools/github/branch-prefix.ts",
+          {
+            "env": "CI"
+          }
+        ]
+      },
+      "test-cli-doctor": {
+        "executor": "nx:run-commands",
+        "cache": true,
+        "options": {
+          "command": "bun tools/test-budget.ts 60 -- bun test ./apps/cli/src/doctor ./apps/cli/src/factory ./apps/cli/src/workflow"
+        },
+        "inputs": [
+          "default",
+          "{workspaceRoot}/**/*",
+          {
+            "env": "CI"
+          }
+        ]
+      },
+      "test-cli-policy": {
+        "executor": "nx:run-commands",
+        "cache": true,
+        "options": {
+          "command": "bun tools/test-budget.ts 60 -- bun test ./apps/cli/src/metrics ./apps/cli/src/risk ./apps/cli/src/score ./apps/cli/src/ratchet ./apps/cli/src/labels ./apps/cli/src/ruleset ./apps/cli/src/friction ./apps/cli/src/verify ./apps/cli/src/clutch-config"
+        },
+        "inputs": [
+          "default",
+          "{workspaceRoot}/bunfig.toml",
+          "{workspaceRoot}/.clutch/**/*",
+          "{workspaceRoot}/.github/rulesets/**/*",
+          "{workspaceRoot}/clutch.yaml",
+          "{workspaceRoot}/docs/contributing/journeys/core.md",
+          "{workspaceRoot}/tools/testing/**/*",
+          {
+            "env": "CI"
+          }
+        ]
+      },
+      "test-cli-commands": {
+        "executor": "nx:run-commands",
+        "cache": true,
+        "options": {
+          "command": "bun tools/test-budget.ts 60 -- bun test ./apps/cli/src --path-ignore-patterns 'apps/cli/src/{tickets,worktree,issues,bench,doctor,factory,workflow,metrics,risk,score,ratchet,labels,ruleset,friction,verify,clutch-config,install}/**' --path-ignore-patterns 'apps/cli/src/{install-template,install-decisions}.test.ts'"
+        },
+        "inputs": [
+          "default",
+          "{workspaceRoot}/**/*",
+          {
+            "env": "CI"
+          }
+        ]
+      },
+      "test-cli-install": {
+        "executor": "nx:run-commands",
+        "cache": true,
+        "options": {
+          "command": "bun tools/test-budget.ts 60 -- bun test ./apps/cli/src/install ./apps/cli/src/install-template.test.ts ./apps/cli/src/install-decisions.test.ts"
+        },
+        "inputs": [
+          "default",
+          "{workspaceRoot}/**/*",
+          {
+            "env": "CI"
+          }
+        ]
+      }
+    }
+  }
+}

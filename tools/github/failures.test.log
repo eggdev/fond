@@ -1,0 +1,32 @@
+[CI/validate] ⭐ Run Main validate
+[CI/validate]   ❓  ::group::❌ [2m> [22m[2mnx run[22m clutch:test
+[CI/validate]   | 
+[CI/validate]   | [2m> [22mbun tools/test-budget.ts 60 -- bun test tools --path-ignore-patterns 'tools/lint/**'
+[CI/validate]   | [2mFailed tasks:[22m
+[CI/validate]   | 
+[CI/validate]   | [2m-[22m fake:check-fails
+[CI/validate]   | Ran 842 tests across 120 files. [0m[2m[[1m39.30s[0m[2m][0m
+[CI/validate]   | Warning: command "bun tools/test-budget.ts 60 -- bun test tools --path-ignore-patterns 'tools/lint/**'" exited with non-zero status code
+[CI/validate]   ❓  ::endgroup::
+[CI/validate]   | [7m[1m[31m NX [39m[22m[27m  [31mRunning targets [1mtypecheck[22m, [1mtest[22m, [1mlint[22m, [1mformat-check[22m, [1mlint-policy-test[22m, [1mskill-tests[22m, [1maudit-prod[22m for 3 projects and [1m7[22m tasks they depend on failed[39m
+[CI/validate]   | 
+[CI/validate]   | [2mFailed tasks:[22m
+[CI/validate]   | 
+[CI/validate]   | [2m-[22m clutch:test
+[CI/validate]   ❓  ::group::❌ [2m> [22m[2mnx run[22m clutch:check-sentences
+[CI/validate]   | 
+[CI/validate]   | [2m> [22mbun tools/check-sentences.ts
+[CI/validate]   | 
+[CI/validate]   | [0m[31mSentence length check failed (1).
+[CI/validate]   | Split each sentence into sentences of 25 words or fewer. Keep every fact, number and condition. See docs/contributing/glossary.md#writing.
+[CI/validate]   | 
+[CI/validate]   | docs/contributing/setup/checks.md:111: 27 words, "A first screen of a client app that loads more modules befo…"[0m
+[CI/validate]   | Warning: command "bun tools/check-sentences.ts" exited with non-zero status code
+[CI/validate]   ❓  ::endgroup::
+[CI/validate]   | 
+[CI/validate]   | [2mFailed tasks:[22m
+[CI/validate]   | 
+[CI/validate]   | [2m-[22m clutch:check-sentences
+[CI/validate]   | 
+[CI/validate]   🚧  ::warning title=Observed check check-sentences::check-sentences would block: it exited with code 1. It is observed, so validate still passes.
+[CI/validate]   ❌  Failure - Main validate [1m24.407832153s]

@@ -1,0 +1,168 @@
+import type {
+  BlueprintPhase,
+  HouseholdRole,
+  MealVoteChoice,
+  PantryLevel,
+  PantryMatchStatus,
+  PantryStorage,
+} from '@repo/fond/contract/fond';
+import { Schema } from 'effect';
+
+const PantryStorageSchema = Schema.Literals(['freezer', 'fridge', 'pantry', 'counter']);
+const PantryLevelSchema = Schema.Literals(['full', 'mostly', 'half', 'low', 'out']);
+const PantryMatchStatusSchema = Schema.Literals(['verified', 'needs-review', 'custom']);
+const HouseholdRoleSchema = Schema.Literals(['owner', 'member']);
+const BlueprintPhaseSchema = Schema.Literals(['cut', 'recomp', 'bulk', 'maintain']);
+const MealVoteChoiceSchema = Schema.Literals(['yes', 'no', 'craving']);
+
+/** Raw SQLite row shape for `pantry_item`. */
+export const PantryItemDbRow = Schema.Struct({
+  id: Schema.String,
+  organization_id: Schema.String,
+  space_id: Schema.String,
+  item_id: Schema.String,
+  display_name: Schema.String,
+  raw_input: Schema.String,
+  storage: PantryStorageSchema,
+  amount: Schema.Number,
+  unit: Schema.String,
+  level: PantryLevelSchema,
+  match_status: PantryMatchStatusSchema,
+  suggested_item_id: Schema.NullOr(Schema.String),
+  suggested_name: Schema.NullOr(Schema.String),
+  confidence: Schema.NullOr(Schema.Number),
+  added_by: Schema.String,
+  use_by: Schema.NullOr(Schema.String),
+  created_at: Schema.Number,
+  updated_at: Schema.Number,
+});
+export type PantryItemDbRow = typeof PantryItemDbRow.Type;
+
+export type PantryItemRow = {
+  readonly id: string;
+  readonly organizationId: string;
+  readonly spaceId: string;
+  readonly itemId: string;
+  readonly displayName: string;
+  readonly rawInput: string;
+  readonly storage: PantryStorage;
+  readonly amount: number;
+  readonly unit: string;
+  readonly level: PantryLevel;
+  readonly matchStatus: PantryMatchStatus;
+  readonly suggestedItemId: string | null;
+  readonly suggestedName: string | null;
+  readonly confidence: number | null;
+  readonly addedBy: string;
+  readonly useBy: string | null;
+  readonly createdAt: Date;
+  readonly updatedAt: Date;
+};
+
+/** Raw SQLite row shape for `household_profile`. */
+export const HouseholdProfileDbRow = Schema.Struct({
+  id: Schema.String,
+  organization_id: Schema.String,
+  space_id: Schema.String,
+  name: Schema.String,
+  role: HouseholdRoleSchema,
+  initials: Schema.String,
+  color_slot: Schema.Number,
+  phase: BlueprintPhaseSchema,
+  kcal_target: Schema.Number,
+  protein_target: Schema.Number,
+  carbs_target: Schema.Number,
+  fat_target: Schema.Number,
+  training_kcal_target: Schema.Number,
+  rest_kcal_target: Schema.Number,
+  steps_daily: Schema.Number,
+  program_id: Schema.String,
+  avoid_list_json: Schema.String,
+  setup_complete: Schema.Number,
+  created_at: Schema.Number,
+  updated_at: Schema.Number,
+});
+export type HouseholdProfileDbRow = typeof HouseholdProfileDbRow.Type;
+
+export type HouseholdProfileRow = {
+  readonly id: string;
+  readonly organizationId: string;
+  readonly spaceId: string;
+  readonly name: string;
+  readonly role: HouseholdRole;
+  readonly initials: string;
+  readonly colorSlot: number;
+  readonly phase: BlueprintPhase;
+  readonly kcalTarget: number;
+  readonly proteinTarget: number;
+  readonly carbsTarget: number;
+  readonly fatTarget: number;
+  readonly trainingKcalTarget: number;
+  readonly restKcalTarget: number;
+  readonly stepsDaily: number;
+  readonly programId: string;
+  readonly avoidList: ReadonlyArray<string>;
+  readonly setupComplete: boolean;
+  readonly createdAt: Date;
+  readonly updatedAt: Date;
+};
+
+/** Raw SQLite row shape for `daily_checkin`. */
+export const DailyCheckinDbRow = Schema.Struct({
+  id: Schema.String,
+  organization_id: Schema.String,
+  space_id: Schema.String,
+  profile_id: Schema.String,
+  date: Schema.String,
+  weight_lb: Schema.NullOr(Schema.Number),
+  steps: Schema.NullOr(Schema.Number),
+  protein_hit: Schema.Number,
+  kcal_hit: Schema.Number,
+  creatine: Schema.Number,
+  sleep_hours: Schema.NullOr(Schema.Number),
+  workout_done: Schema.Number,
+  zone2_done: Schema.Number,
+  updated_at: Schema.Number,
+});
+export type DailyCheckinDbRow = typeof DailyCheckinDbRow.Type;
+
+export type DailyCheckinRow = {
+  readonly id: string;
+  readonly organizationId: string;
+  readonly spaceId: string;
+  readonly profileId: string;
+  readonly date: string;
+  readonly weightLb: number | null;
+  readonly steps: number | null;
+  readonly proteinHit: boolean;
+  readonly kcalHit: boolean;
+  readonly creatine: boolean;
+  readonly sleepHours: number | null;
+  readonly workoutDone: boolean;
+  readonly zone2Done: boolean;
+  readonly updatedAt: Date;
+};
+
+/** Raw SQLite row shape for `meal_vote`. */
+export const MealVoteDbRow = Schema.Struct({
+  id: Schema.String,
+  organization_id: Schema.String,
+  space_id: Schema.String,
+  week_of: Schema.String,
+  profile_id: Schema.String,
+  recipe_id: Schema.String,
+  vote: MealVoteChoiceSchema,
+  updated_at: Schema.Number,
+});
+export type MealVoteDbRow = typeof MealVoteDbRow.Type;
+
+export type MealVoteRow = {
+  readonly id: string;
+  readonly organizationId: string;
+  readonly spaceId: string;
+  readonly weekOf: string;
+  readonly profileId: string;
+  readonly recipeId: string;
+  readonly vote: MealVoteChoice;
+  readonly updatedAt: Date;
+};

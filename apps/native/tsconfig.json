@@ -1,0 +1,17 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "files": [],
+  "references": [
+    {
+      "path": "./tsconfig.lib.json"
+    }
+  ],
+  "compilerOptions": {
+    "paths": {
+      "@/*": ["./*"],
+      "@repo/*": ["../../packages/*"],
+      "@features/*": ["../../features/*"],
+      "@tools/*": ["../../tools/*"]
+    }
+  }
+}

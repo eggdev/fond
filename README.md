@@ -3,13 +3,13 @@
 Be fond of yourself. Fond ties the routines of a personal life together, one channel at a time. Each channel
 first works alone, as a prototype the owner uses every day. Then the channels are joined.
 
-| Channel | Folder | Status | What it does |
-|---|---|---|---|
-| Blueprint | [`blueprint/`](blueprint/README.md) | Active | The 90-day loop joining fitness and nutrition: daily check-ins, weight auto-recalibration, weekly household meal ballot, progressive overload tracking, live `.ics` calendar, and a phone-native Tailnet web UI. |
-| Fitness | [`fitness/`](fitness/README.md) | Done | A move library from workout videos, a gym's programming and a mobility program; a coach that plans sessions; a follow-along player. |
-| Nutrition | [`nutrition/`](nutrition/README.md) | Prototype | The kitchen: what food is in the house and how long it stays good, a week of meals that uses it first and meets the day's calories and protein, the grocery list, and the calendar. |
-| Dollars | [`dollars/`](dollars/README.md) | Planned | Money in and out, the cost of the kitchen, and budgets for the other channels. |
-| Operations | [`operations/`](operations/README.md) | Planned | The recurring work of running a home, and one calendar for every channel's plans. |
+| Channel    | Folder                                | Status    | What it does                                                                                                                                                                                                     |
+| ---------- | ------------------------------------- | --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Blueprint  | [`blueprint/`](blueprint/README.md)   | Active    | The 90-day loop joining fitness and nutrition: daily check-ins, weight auto-recalibration, weekly household meal ballot, progressive overload tracking, live `.ics` calendar, and a phone-native Tailnet web UI. |
+| Fitness    | [`fitness/`](fitness/README.md)       | Done      | A move library from workout videos, a gym's programming and a mobility program; a coach that plans sessions; a follow-along player.                                                                              |
+| Nutrition  | [`nutrition/`](nutrition/README.md)   | Prototype | The kitchen: what food is in the house and how long it stays good, a week of meals that uses it first and meets the day's calories and protein, the grocery list, and the calendar.                              |
+| Dollars    | [`dollars/`](dollars/README.md)       | Planned   | Money in and out, the cost of the kitchen, and budgets for the other channels.                                                                                                                                   |
+| Operations | [`operations/`](operations/README.md) | Planned   | The recurring work of running a home, and one calendar for every channel's plans.                                                                                                                                |
 
 Each folder has its own README, data, scripts and tests. Run a channel's commands from its folder.
 

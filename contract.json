@@ -1,0 +1,725 @@
+{
+  "version": 1,
+  "digest": "176448cf03261a93",
+  "since": null,
+  "breaks": [],
+  "records": [
+    {
+      "name": "DailyCheckin",
+      "contract": "fond",
+      "fields": {
+        "creatine": "boolean",
+        "date": {
+          "kind": "string",
+          "min": 1,
+          "max": 20
+        },
+        "id": "string",
+        "kcalHit": "boolean",
+        "profileId": {
+          "kind": "string",
+          "min": 1,
+          "max": 80
+        },
+        "proteinHit": "boolean",
+        "sleepHours": "number?",
+        "spaceId": "string",
+        "steps": "integer?",
+        "updatedAt": "string",
+        "weightLb": "number?",
+        "workoutDone": "boolean",
+        "zone2Done": "boolean"
+      },
+      "groups": ["space:{spaceId}"]
+    },
+    {
+      "name": "HouseholdProfile",
+      "contract": "fond",
+      "fields": {
+        "avoidList": {
+          "kind": "list",
+          "of": "string"
+        },
+        "carbsTarget": "integer",
+        "colorSlot": "integer",
+        "createdAt": "string",
+        "fatTarget": "integer",
+        "id": "string",
+        "initials": {
+          "kind": "string",
+          "min": 1,
+          "max": 4
+        },
+        "kcalTarget": "integer",
+        "name": {
+          "kind": "string",
+          "min": 1,
+          "max": 80
+        },
+        "phase": {
+          "kind": "enum",
+          "values": ["bulk", "cut", "maintain", "recomp"]
+        },
+        "programId": {
+          "kind": "string",
+          "min": 0,
+          "max": 80
+        },
+        "proteinTarget": "integer",
+        "restKcalTarget": "integer",
+        "role": {
+          "kind": "enum",
+          "values": ["member", "owner"]
+        },
+        "setupComplete": "boolean",
+        "spaceId": "string",
+        "stepsDaily": "integer",
+        "trainingKcalTarget": "integer",
+        "updatedAt": "string"
+      },
+      "groups": ["space:{spaceId}"]
+    },
+    {
+      "name": "MealVote",
+      "contract": "fond",
+      "fields": {
+        "id": "string",
+        "profileId": {
+          "kind": "string",
+          "min": 1,
+          "max": 80
+        },
+        "recipeId": {
+          "kind": "string",
+          "min": 1,
+          "max": 120
+        },
+        "spaceId": "string",
+        "updatedAt": "string",
+        "vote": {
+          "kind": "enum",
+          "values": ["craving", "no", "yes"]
+        },
+        "weekOf": {
+          "kind": "string",
+          "min": 1,
+          "max": 20
+        }
+      },
+      "groups": ["space:{spaceId}"]
+    },
+    {
+      "name": "Membership",
+      "contract": "access",
+      "fields": {
+        "id": "string",
+        "joinedAt": "string",
+        "spaceId": "string",
+        "userId": "string"
+      },
+      "groups": ["user:{userId}"]
+    },
+    {
+      "name": "Note",
+      "contract": "notes",
+      "fields": {
+        "createdAt": "string",
+        "id": "string",
+        "spaceId": "string",
+        "title": {
+          "kind": "string",
+          "min": 0,
+          "max": 200
+        },
+        "updatedAt": "string"
+      },
+      "groups": ["space:{spaceId}"]
+    },
+    {
+      "name": "PantryItem",
+      "contract": "fond",
+      "fields": {
+        "addedBy": {
+          "kind": "string",
+          "min": 0,
+          "max": 80
+        },
+        "amount": "number",
+        "confidence": "number?",
+        "createdAt": "string",
+        "displayName": {
+          "kind": "string",
+          "min": 1,
+          "max": 160
+        },
+        "id": "string",
+        "itemId": {
+          "kind": "string",
+          "min": 0,
+          "max": 120
+        },
+        "level": {
+          "kind": "enum",
+          "values": ["full", "half", "low", "mostly", "out"]
+        },
+        "matchStatus": {
+          "kind": "enum",
+          "values": ["custom", "needs-review", "verified"]
+        },
+        "rawInput": {
+          "kind": "string",
+          "min": 0,
+          "max": 200
+        },
+        "spaceId": "string",
+        "storage": {
+          "kind": "enum",
+          "values": ["counter", "freezer", "fridge", "pantry"]
+        },
+        "suggestedItemId": "string?",
+        "suggestedName": "string?",
+        "unit": {
+          "kind": "string",
+          "min": 0,
+          "max": 32
+        },
+        "updatedAt": "string",
+        "useBy": "string?"
+      },
+      "groups": ["space:{spaceId}"]
+    },
+    {
+      "name": "Space",
+      "contract": "access",
+      "fields": {
+        "createdAt": "string",
+        "id": "string",
+        "name": {
+          "kind": "string",
+          "min": 0,
+          "max": 80
+        },
+        "updatedAt": "string"
+      },
+      "groups": ["org:{organizationId}"]
+    },
+    {
+      "name": "SpaceNoteCount",
+      "contract": "notes",
+      "fields": {
+        "id": "string",
+        "noteCount": "number",
+        "spaceId": "string",
+        "updatedAt": "string"
+      },
+      "groups": ["space:{spaceId}"]
+    }
+  ],
+  "commands": [
+    {
+      "name": "access/create-space",
+      "contract": "access",
+      "input": {
+        "at": "now",
+        "id": "new-id",
+        "name": {
+          "kind": "string",
+          "min": 0,
+          "max": 80
+        }
+      },
+      "waits": "server",
+      "access": "organization",
+      "permission": null,
+      "refuses": ["name-missing"],
+      "tool": "none"
+    },
+    {
+      "name": "access/join-space",
+      "contract": "access",
+      "input": {
+        "at": "now",
+        "spaceId": "string"
+      },
+      "waits": "server",
+      "access": "organization",
+      "permission": null,
+      "refuses": ["general-space"],
+      "tool": "none"
+    },
+    {
+      "name": "access/leave-space",
+      "contract": "access",
+      "input": {
+        "spaceId": "string"
+      },
+      "waits": "server",
+      "access": "organization",
+      "permission": null,
+      "refuses": ["general-space", "not-a-member"],
+      "tool": "none"
+    },
+    {
+      "name": "fond/add-pantry-item",
+      "contract": "fond",
+      "input": {
+        "addedBy": {
+          "kind": "string",
+          "min": 0,
+          "max": 80
+        },
+        "amount": "number",
+        "at": "now",
+        "confidence": "number?",
+        "displayName": {
+          "kind": "string",
+          "min": 1,
+          "max": 160
+        },
+        "id": "new-id",
+        "itemId": {
+          "kind": "string",
+          "min": 0,
+          "max": 120
+        },
+        "level": {
+          "kind": "enum",
+          "values": ["full", "half", "low", "mostly", "out"]
+        },
+        "matchStatus": {
+          "kind": "enum",
+          "values": ["custom", "needs-review", "verified"]
+        },
+        "rawInput": {
+          "kind": "string",
+          "min": 0,
+          "max": 200
+        },
+        "spaceId": "string",
+        "storage": {
+          "kind": "enum",
+          "values": ["counter", "freezer", "fridge", "pantry"]
+        },
+        "suggestedItemId": "string?",
+        "suggestedName": "string?",
+        "unit": {
+          "kind": "string",
+          "min": 0,
+          "max": 32
+        },
+        "useBy": "string?"
+      },
+      "waits": "local",
+      "access": "group",
+      "permission": null,
+      "refuses": [],
+      "tool": {
+        "does": "adds",
+        "idempotent": true,
+        "closed": true,
+        "says": "Append one pantry lot to a household space without overwriting existing lots."
+      }
+    },
+    {
+      "name": "fond/cast-meal-vote",
+      "contract": "fond",
+      "input": {
+        "at": "now",
+        "id": "string",
+        "profileId": {
+          "kind": "string",
+          "min": 1,
+          "max": 80
+        },
+        "recipeId": {
+          "kind": "string",
+          "min": 1,
+          "max": 120
+        },
+        "spaceId": "string",
+        "vote": {
+          "kind": "enum",
+          "values": ["craving", "no", "yes"]
+        },
+        "weekOf": {
+          "kind": "string",
+          "min": 1,
+          "max": 20
+        }
+      },
+      "waits": "local",
+      "access": "group",
+      "permission": null,
+      "refuses": [],
+      "tool": {
+        "does": "changes",
+        "idempotent": true,
+        "closed": true,
+        "says": "Cast or update a household profile vote for a weekly meal candidate."
+      }
+    },
+    {
+      "name": "fond/remove-pantry-item",
+      "contract": "fond",
+      "input": {
+        "at": "now",
+        "id": "string"
+      },
+      "waits": "local",
+      "access": "group",
+      "permission": null,
+      "refuses": [],
+      "tool": {
+        "does": "removes",
+        "idempotent": true,
+        "closed": true,
+        "says": "Remove one pantry lot from a household space."
+      }
+    },
+    {
+      "name": "fond/save-checkin",
+      "contract": "fond",
+      "input": {
+        "at": "now",
+        "creatine": "boolean",
+        "date": {
+          "kind": "string",
+          "min": 1,
+          "max": 20
+        },
+        "id": "string",
+        "kcalHit": "boolean",
+        "profileId": {
+          "kind": "string",
+          "min": 1,
+          "max": 80
+        },
+        "proteinHit": "boolean",
+        "sleepHours": "number?",
+        "spaceId": "string",
+        "steps": "integer?",
+        "weightLb": "number?",
+        "workoutDone": "boolean",
+        "zone2Done": "boolean"
+      },
+      "waits": "local",
+      "access": "group",
+      "permission": null,
+      "refuses": [],
+      "tool": {
+        "does": "changes",
+        "idempotent": true,
+        "closed": true,
+        "says": "Save a profile daily habit and biometric check-in."
+      }
+    },
+    {
+      "name": "fond/update-pantry-item",
+      "contract": "fond",
+      "input": {
+        "amount": "number?",
+        "at": "now",
+        "confidence": "number?",
+        "displayName": {
+          "kind": "optional",
+          "of": {
+            "kind": "string",
+            "min": 1,
+            "max": 160
+          }
+        },
+        "id": "string",
+        "itemId": {
+          "kind": "optional",
+          "of": {
+            "kind": "string",
+            "min": 0,
+            "max": 120
+          }
+        },
+        "level": {
+          "kind": "optional",
+          "of": {
+            "kind": "enum",
+            "values": ["full", "half", "low", "mostly", "out"]
+          }
+        },
+        "matchStatus": {
+          "kind": "optional",
+          "of": {
+            "kind": "enum",
+            "values": ["custom", "needs-review", "verified"]
+          }
+        },
+        "storage": {
+          "kind": "optional",
+          "of": {
+            "kind": "enum",
+            "values": ["counter", "freezer", "fridge", "pantry"]
+          }
+        },
+        "suggestedItemId": "string?",
+        "suggestedName": "string?",
+        "unit": {
+          "kind": "optional",
+          "of": {
+            "kind": "string",
+            "min": 0,
+            "max": 32
+          }
+        },
+        "useBy": "string?"
+      },
+      "waits": "local",
+      "access": "group",
+      "permission": null,
+      "refuses": [],
+      "tool": {
+        "does": "changes",
+        "idempotent": true,
+        "closed": true,
+        "says": "Update stock level, storage, quantity, or catalog match on an existing pantry lot."
+      }
+    },
+    {
+      "name": "fond/upsert-profile",
+      "contract": "fond",
+      "input": {
+        "at": "now",
+        "avoidList": {
+          "kind": "list",
+          "of": "string"
+        },
+        "carbsTarget": "integer",
+        "colorSlot": "integer",
+        "fatTarget": "integer",
+        "id": "string",
+        "initials": {
+          "kind": "string",
+          "min": 1,
+          "max": 4
+        },
+        "kcalTarget": "integer",
+        "name": {
+          "kind": "string",
+          "min": 1,
+          "max": 80
+        },
+        "phase": {
+          "kind": "enum",
+          "values": ["bulk", "cut", "maintain", "recomp"]
+        },
+        "programId": {
+          "kind": "string",
+          "min": 0,
+          "max": 80
+        },
+        "proteinTarget": "integer",
+        "restKcalTarget": "integer",
+        "role": {
+          "kind": "enum",
+          "values": ["member", "owner"]
+        },
+        "setupComplete": "boolean",
+        "spaceId": "string",
+        "stepsDaily": "integer",
+        "trainingKcalTarget": "integer"
+      },
+      "waits": "local",
+      "access": "group",
+      "permission": null,
+      "refuses": [],
+      "tool": {
+        "does": "changes",
+        "idempotent": true,
+        "closed": true,
+        "says": "Create or update a household member profile and its nutrition and training targets."
+      }
+    },
+    {
+      "name": "notes/create",
+      "contract": "notes",
+      "input": {
+        "at": "now",
+        "id": "new-id",
+        "spaceId": "string",
+        "title": {
+          "kind": "string",
+          "min": 0,
+          "max": 200
+        }
+      },
+      "waits": "local",
+      "access": "group",
+      "permission": null,
+      "refuses": [],
+      "tool": {
+        "does": "adds",
+        "idempotent": true,
+        "closed": true,
+        "says": "Add a note to a space. Only a member of the space may add one."
+      }
+    },
+    {
+      "name": "notes/delete",
+      "contract": "notes",
+      "input": {
+        "at": "now",
+        "id": "string"
+      },
+      "waits": "local",
+      "access": "group",
+      "permission": null,
+      "refuses": [],
+      "tool": {
+        "does": "removes",
+        "idempotent": true,
+        "closed": true,
+        "says": "Delete a note from a space you may access."
+      }
+    },
+    {
+      "name": "notes/rename",
+      "contract": "notes",
+      "input": {
+        "at": "now",
+        "id": "string",
+        "title": {
+          "kind": "string",
+          "min": 0,
+          "max": 200
+        }
+      },
+      "waits": "local",
+      "access": "group",
+      "permission": null,
+      "refuses": [],
+      "tool": {
+        "does": "changes",
+        "idempotent": true,
+        "closed": true,
+        "says": "Change the title of a note. The last title that the server gets stands."
+      }
+    }
+  ],
+  "loads": [
+    {
+      "name": "fond/checkins-of-space",
+      "contract": "fond",
+      "record": "DailyCheckin",
+      "group": "space",
+      "tool": {
+        "says": "List daily check-ins of a household space.",
+        "fields": ["profileId", "date", "proteinHit", "workoutDone"]
+      }
+    },
+    {
+      "name": "fond/meal-votes-of-space",
+      "contract": "fond",
+      "record": "MealVote",
+      "group": "space",
+      "tool": {
+        "says": "List weekly meal votes of a household space.",
+        "fields": ["weekOf", "profileId", "recipeId", "vote"]
+      }
+    },
+    {
+      "name": "fond/pantry-of-space",
+      "contract": "fond",
+      "record": "PantryItem",
+      "group": "space",
+      "tool": {
+        "says": "List the pantry items of a household space.",
+        "fields": ["displayName", "storage", "level", "matchStatus"]
+      }
+    },
+    {
+      "name": "fond/profiles-of-space",
+      "contract": "fond",
+      "record": "HouseholdProfile",
+      "group": "space",
+      "tool": {
+        "says": "List the household profiles of a space.",
+        "fields": ["name", "phase", "kcalTarget", "proteinTarget", "programId"]
+      }
+    },
+    {
+      "name": "notes/of-space",
+      "contract": "notes",
+      "record": "Note",
+      "group": "space",
+      "tool": {
+        "says": "List the notes of a space, by the ID of the space.",
+        "fields": ["title"]
+      }
+    }
+  ],
+  "jobs": [
+    {
+      "name": "notes/count-notes",
+      "contract": "notes",
+      "payload": {
+        "spaceId": "string"
+      }
+    }
+  ],
+  "routes": [
+    {
+      "name": "fond/calendar",
+      "contract": "fond",
+      "method": "GET",
+      "path": "/api/fond/calendar.ics",
+      "body": "none",
+      "says": "Calendar apps subscribe to the household training and meal blueprint iCalendar feed."
+    },
+    {
+      "name": "fond/catalog",
+      "contract": "fond",
+      "method": "GET",
+      "path": "/api/fond/catalog",
+      "body": "none",
+      "says": "The Fond web and native clients fetch ingredients, concepts, recipes, programs, and snapshot data."
+    },
+    {
+      "name": "fond/parse-pantry",
+      "contract": "fond",
+      "method": "POST",
+      "path": "/api/fond/pantry/parse",
+      "body": {
+        "text": {
+          "kind": "string",
+          "min": 1,
+          "max": 4000
+        }
+      },
+      "says": "A household member pastes free-text pantry lines to parse and match against Fond ingredients."
+    },
+    {
+      "name": "fond/seed",
+      "contract": "fond",
+      "method": "POST",
+      "path": "/api/fond/seed",
+      "body": {
+        "spaceId": "string"
+      },
+      "says": "Seeds a household space idempotently from Fond pantry.json and profiles.json data."
+    },
+    {
+      "name": "notes/import-note",
+      "contract": "notes",
+      "method": "POST",
+      "path": "/webhooks/notes",
+      "body": {
+        "eventId": "string",
+        "organizationId": "string",
+        "title": {
+          "kind": "string",
+          "min": 0,
+          "max": 200
+        }
+      },
+      "says": "An outside system posts one note to import it, signed with the webhook secret."
+    }
+  ],
+  "workflows": []
+}

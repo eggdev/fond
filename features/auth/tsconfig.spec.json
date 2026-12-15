@@ -1,0 +1,29 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "outDir": "out-tsc/spec",
+    "tsBuildInfoFile": "out-tsc/spec/tsconfig.spec.tsbuildinfo",
+    "types": ["bun"],
+    "lib": ["es2024", "dom", "dom.iterable"]
+  },
+  "include": [
+    "**/*.test.ts",
+    "**/*.test.tsx",
+    "testing/**/*.ts",
+    "testing/**/*.tsx",
+    "journeys/**/*.pw.ts",
+    "journeys/**/*.journey.ts"
+  ],
+  "exclude": ["out-tsc/**", "node_modules/**"],
+  "references": [
+    {
+      "path": "./tsconfig.lib.json"
+    },
+    {
+      "path": "../../packages/identity/tsconfig.lib.json"
+    },
+    {
+      "path": "../../packages/journeys/tsconfig.spec.json"
+    }
+  ]
+}

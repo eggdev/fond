@@ -1,0 +1,33 @@
+{
+  "limit": 500,
+  "files": {
+    "packages/design-system/ui/native/styles/block-agent-approvals.ts": {
+      "lines": 545,
+      "reason": "Generated native StyleX output emitted by tools/design-tokens.ts from packages/design-system/ui/styles/block-agent-approvals.ts."
+    },
+    "packages/design-system/ui/native/styles/block-cart-drawer.ts": {
+      "lines": 530,
+      "reason": "Generated native StyleX output emitted by tools/design-tokens.ts from packages/design-system/ui/styles/block-cart-drawer.ts."
+    },
+    "packages/design-system/ui/native/styles/scheduling.ts": {
+      "lines": 515,
+      "reason": "Generated native StyleX output emitted by tools/design-tokens.ts from packages/design-system/ui/styles/scheduling.ts."
+    },
+    "tools/lint/import-policy.mjs": {
+      "lines": 730,
+      "reason": "One oxlint plugin. Its rules share the path model (tier, project, section), the package graph, the export counter and the registry loader, so a split would pass them between files."
+    },
+    "tools/lint/component-policy.mjs": {
+      "lines": 760,
+      "reason": "One oxlint plugin. Its six design-system rules share the system index, the baseline reader and the call walker, and a plugin cannot import another file of the repository (see layout-policy.mjs)."
+    },
+    "tools/lint/ui-mistakes-policy.mjs": {
+      "lines": 545,
+      "reason": "One oxlint plugin. Its five UI mistake rules share the call-chain walker and baseline reader, and a plugin cannot import another file of the repository."
+    },
+    "tools/lint/class-policy.mjs": {
+      "lines": 810,
+      "reason": "One oxlint plugin. Its token rules share the theme roles, the private variables, the color and size distance behind each suggestion and the baseline reader, and tools/style-tokens.ts imports its value rules. A plugin cannot import another file of the repository (see layout-policy.mjs)."
+    }
+  }
+}

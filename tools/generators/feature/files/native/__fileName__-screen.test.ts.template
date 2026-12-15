@@ -1,0 +1,18 @@
+import * as Native from '@effect/ui-native/Native';
+import { TestDevice } from '@effect/ui-native/testing';
+import { <%= className %>Screen } from '@features/<%= fileName %>/native/<%= fileName %>-screen';
+import * as Theme from '@repo/design-system/ui/native/theme';
+import { Effect, Layer, Schema } from 'effect';
+import { Locator, Play, TestHost } from 'effect/ui/testing';
+import { expect, test } from 'vitest';
+
+const Root = Native.component({ name: '<%= className %>Test', model: Schema.Null, message: Schema.Never }).make({
+  init: () => null, update: {},
+  view: (h) => Theme.NativeThemeProvider(h, { view: () => <%= className %>Screen(h, {}) }),
+});
+test('the native screen renders its heading', async () => {
+  await Effect.runPromise(Effect.scoped(Effect.gen(function* () {
+    const play = yield* Play.make(Root, {});
+    expect(play.root.all(Locator.text('<%= heading %>', { exact: true }))).toHaveLength(1);
+  })).pipe(Effect.provide(Layer.merge(TestHost.layer(), TestDevice.layer('ios')))));
+});

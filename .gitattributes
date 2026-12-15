@@ -1,0 +1,5 @@
+# The release generates the tracker on main from .clutch/issues. GitHub folds it in diffs.
+.clutch/TRACKER.md linguist-generated=true
+# Regenerate the design index automatically when two branches both touch it.
+.clutch/design-system.json merge=clutch-design-system
+

@@ -1,0 +1,182 @@
+import type {
+  DailyCheckin,
+  HouseholdProfile,
+  MealVote,
+  PantryItem,
+  PantryLevel,
+  PantryMatchStatus,
+  PantryStorage,
+} from '@repo/fond/contract/fond';
+
+export type AddPantryItemInput = {
+  readonly id: string;
+  readonly spaceId: string;
+  readonly itemId: string;
+  readonly displayName: string;
+  readonly rawInput: string;
+  readonly storage: PantryStorage;
+  readonly amount: number;
+  readonly unit: string;
+  readonly level: PantryLevel;
+  readonly matchStatus: PantryMatchStatus;
+  readonly suggestedItemId?: string | null;
+  readonly suggestedName?: string | null;
+  readonly confidence?: number | null;
+  readonly addedBy: string;
+  readonly useBy?: string | null;
+  readonly at: string;
+};
+
+export type UpdatePantryItemInput = {
+  readonly id: string;
+  readonly level?: PantryLevel | null;
+  readonly storage?: PantryStorage | null;
+  readonly amount?: number | null;
+  readonly unit?: string | null;
+  readonly displayName?: string | null;
+  readonly itemId?: string | null;
+  readonly matchStatus?: PantryMatchStatus | null;
+  readonly suggestedItemId?: string | null;
+  readonly suggestedName?: string | null;
+  readonly confidence?: number | null;
+  readonly useBy?: string | null;
+  readonly at: string;
+};
+
+export type UpsertProfileInput = Omit<HouseholdProfile, 'createdAt' | 'updatedAt'> & {
+  readonly at: string;
+};
+
+export type SaveCheckinInput = Omit<DailyCheckin, 'updatedAt'> & {
+  readonly at: string;
+};
+
+export type CastMealVoteInput = Omit<MealVote, 'updatedAt'> & {
+  readonly at: string;
+};
+
+/** Append-only create: a repeated ID keeps the existing lot unchanged. */
+export function createdPantryItem(
+  existing: PantryItem | undefined,
+  input: AddPantryItemInput,
+): PantryItem {
+  if (existing !== undefined) {
+    return existing;
+  }
+  return {
+    id: input.id,
+    spaceId: input.spaceId,
+    itemId: input.itemId,
+    displayName: input.displayName,
+    rawInput: input.rawInput,
+    storage: input.storage,
+    amount: input.amount,
+    unit: input.unit,
+    level: input.level,
+    matchStatus: input.matchStatus,
+    suggestedItemId: input.suggestedItemId ?? null,
+    suggestedName: input.suggestedName ?? null,
+    confidence: input.confidence ?? null,
+    addedBy: input.addedBy,
+    useBy: input.useBy ?? null,
+    createdAt: input.at,
+    updatedAt: input.at,
+  };
+}
+
+/** Updates provided fields on an existing pantry lot while preserving identity and creation time. */
+export function updatedPantryItem(existing: PantryItem, input: UpdatePantryItemInput): PantryItem {
+  return {
+    ...existing,
+    level: input.level ?? existing.level,
+    storage: input.storage ?? existing.storage,
+    amount: input.amount ?? existing.amount,
+    unit: input.unit ?? existing.unit,
+    displayName: input.displayName ?? existing.displayName,
+    itemId: input.itemId ?? existing.itemId,
+    matchStatus: input.matchStatus ?? existing.matchStatus,
+    suggestedItemId:
+      input.suggestedItemId === undefined
+        ? (existing.suggestedItemId ?? null)
+        : input.suggestedItemId,
+    suggestedName:
+      input.suggestedName === undefined ? (existing.suggestedName ?? null) : input.suggestedName,
+    confidence: input.confidence === undefined ? (existing.confidence ?? null) : input.confidence,
+    useBy: input.useBy === undefined ? (existing.useBy ?? null) : input.useBy,
+    updatedAt: input.at,
+  };
+}
+
+/** Removes the requested pantry lot and leaves any other lot untouched. */
+export function deletedPantryItem(
+  existing: PantryItem | undefined,
+  id: string,
+): PantryItem | undefined {
+  if (existing !== undefined && existing.id === id) {
+    return undefined;
+  }
+  return existing;
+}
+
+/** Upserts a household profile, preserving spaceId and createdAt when already present. */
+export function upsertedProfile(
+  existing: HouseholdProfile | undefined,
+  input: UpsertProfileInput,
+): HouseholdProfile {
+  return {
+    id: input.id,
+    spaceId: existing ? existing.spaceId : input.spaceId,
+    name: input.name,
+    role: input.role,
+    initials: input.initials,
+    colorSlot: input.colorSlot,
+    phase: input.phase,
+    kcalTarget: input.kcalTarget,
+    proteinTarget: input.proteinTarget,
+    carbsTarget: input.carbsTarget,
+    fatTarget: input.fatTarget,
+    trainingKcalTarget: input.trainingKcalTarget,
+    restKcalTarget: input.restKcalTarget,
+    stepsDaily: input.stepsDaily,
+    programId: input.programId,
+    avoidList: [...input.avoidList],
+    setupComplete: input.setupComplete,
+    createdAt: existing ? existing.createdAt : input.at,
+    updatedAt: input.at,
+  };
+}
+
+/** Upserts a daily check-in, preserving spaceId when already present. */
+export function savedCheckin(
+  existing: DailyCheckin | undefined,
+  input: SaveCheckinInput,
+): DailyCheckin {
+  return {
+    id: input.id,
+    spaceId: existing ? existing.spaceId : input.spaceId,
+    profileId: input.profileId,
+    date: input.date,
+    weightLb: input.weightLb ?? null,
+    steps: input.steps ?? null,
+    proteinHit: input.proteinHit,
+    kcalHit: input.kcalHit,
+    creatine: input.creatine,
+    sleepHours: input.sleepHours ?? null,
+    workoutDone: input.workoutDone,
+    zone2Done: input.zone2Done,
+    updatedAt: input.at,
+  };
+}
+
+/** Upserts a weekly meal vote, preserving spaceId when already present. */
+export function castVote(existing: MealVote | undefined, input: CastMealVoteInput): MealVote {
+  return {
+    id: input.id,
+    spaceId: existing ? existing.spaceId : input.spaceId,
+    weekOf: input.weekOf,
+    profileId: input.profileId,
+    recipeId: input.recipeId,
+    vote: input.vote,
+    updatedAt: input.at,
+  };
+}

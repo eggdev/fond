@@ -1,0 +1,102 @@
+import { color, font, radius, space, text } from '@repo/design-system/ui/tokens.stylex';
+import * as stylex from '@stylexjs/stylex';
+
+export const ixExpandingSearch = stylex.create({
+  root: {
+    position: 'relative',
+    display: 'flex',
+    flexDirection: 'row',
+    alignItems: 'center',
+    width: '100%',
+    height: space[10],
+  },
+  rootAlignLeft: {
+    justifyContent: 'flex-start',
+  },
+  rootAlignRight: {
+    justifyContent: 'flex-end',
+  },
+  shell: {
+    position: 'relative',
+    display: 'flex',
+    flexDirection: 'row',
+    alignItems: 'center',
+    height: space[10],
+    overflow: 'hidden',
+    borderRadius: radius.surface,
+    borderWidth: 2,
+    borderStyle: 'solid',
+  },
+  shellCollapsed: {
+    width: space[10],
+  },
+  shellExpanded: {
+    width: '100%',
+  },
+  shellIdle: {
+    borderColor: color.line,
+    backgroundColor: color.press,
+  },
+  shellFocused: {
+    borderColor: color.focus,
+    backgroundColor: color.surface,
+  },
+  disabled: {
+    opacity: 0.5,
+  },
+  trigger: {
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    width: space[9],
+    height: space[9],
+    flexShrink: 0,
+    padding: 0,
+    borderWidth: 0,
+    borderRadius: radius.control,
+    backgroundColor: color.transparent,
+    color: color.fgMuted,
+  },
+  input: {
+    flexGrow: 1,
+    flexShrink: 1,
+    minWidth: 0,
+    height: '100%',
+    paddingLeft: space[1],
+    paddingRight: space[2],
+    borderWidth: 0,
+    backgroundColor: color.transparent,
+    color: color.fg,
+    fontFamily: font.sans,
+    fontSize: text.caption,
+    lineHeight: space[5],
+  },
+  tools: {
+    display: 'flex',
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 'calc(var(--spacing) * 1.5)',
+    paddingRight: 'calc(var(--spacing) * 1.75)',
+    flexShrink: 0,
+  },
+  count: {
+    minWidth: space[6],
+    textAlign: 'right',
+    color: color.fgMuted,
+    fontFamily: font.mono,
+    fontSize: 'calc(var(--spacing) * 2.5)',
+    lineHeight: space[4],
+  },
+  clearButton: {
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    width: 'calc(var(--spacing) * 5.5)',
+    height: 'calc(var(--spacing) * 5.5)',
+    padding: 0,
+    borderWidth: 0,
+    borderRadius: radius.control,
+    backgroundColor: color.transparent,
+    color: color.fgMuted,
+  },
+});

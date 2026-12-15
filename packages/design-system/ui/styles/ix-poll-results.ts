@@ -1,0 +1,112 @@
+import { color, font, radius, space, text, weight } from '@repo/design-system/ui/tokens.stylex';
+import * as stylex from '@stylexjs/stylex';
+
+export const ixPollResults = stylex.create({
+  root: {
+    display: 'flex',
+    flexDirection: 'column',
+    width: '100%',
+  },
+  question: {
+    marginBottom: space[3],
+    color: color.fg,
+    fontFamily: font.sans,
+    fontSize: text.caption,
+    fontWeight: weight.medium,
+  },
+  list: {
+    display: 'flex',
+    flexDirection: 'column',
+    gap: space[2],
+  },
+  optionButton: {
+    position: 'relative',
+    display: 'flex',
+    flexDirection: 'row',
+    alignItems: 'center',
+    width: '100%',
+    height: space[9],
+    overflow: 'hidden',
+    borderRadius: radius.control,
+    borderWidth: 1,
+    borderStyle: 'solid',
+    borderColor: color.line,
+    backgroundColor: color.surface,
+    padding: 0,
+    textAlign: 'left',
+  },
+  optionButtonRevealed: {
+    backgroundColor: color.press,
+  },
+  barTrack: {
+    position: 'absolute',
+    top: space[1],
+    bottom: space[1],
+    left: space[1],
+    right: space[1],
+    overflow: 'hidden',
+    borderRadius: radius.control,
+  },
+  barFill: {
+    height: '100%',
+    borderRadius: radius.control,
+    backgroundColor: color.hover,
+  },
+  barFillMine: {
+    backgroundColor: color.infoTint,
+  },
+  rowBody: {
+    position: 'relative',
+    display: 'flex',
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: space[2],
+    width: '100%',
+    height: '100%',
+    paddingInline: space[3],
+  },
+  optionLabel: {
+    flexGrow: 1,
+    flexShrink: 1,
+    minWidth: 0,
+    color: color.fgMuted,
+    fontFamily: font.sans,
+    fontSize: text.caption,
+    fontWeight: weight.normal,
+  },
+  optionLabelWinner: {
+    color: color.fg,
+    fontWeight: weight.medium,
+  },
+  winnerIcon: {
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    width: space[4],
+    height: space[4],
+    flexShrink: 0,
+    color: color.accentText,
+  },
+  percent: {
+    flexShrink: 0,
+    minWidth: space[8],
+    color: color.fgMuted,
+    fontFamily: font.mono,
+    fontSize: text.caption,
+    fontWeight: weight.medium,
+    textAlign: 'right',
+  },
+  percentHidden: {
+    opacity: 0,
+  },
+  total: {
+    marginTop: space[2],
+    color: color.fgMuted,
+    fontFamily: font.mono,
+    fontSize: text.caption,
+    fontWeight: weight.normal,
+  },
+  totalHidden: {
+    opacity: 0,
+  },
+});

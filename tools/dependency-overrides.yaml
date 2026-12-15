@@ -1,0 +1,31 @@
+# Each key in the root package.json `overrides`. An override hides the choice
+# from the package that asked for another version, so each one says why it
+# exists and the event that removes it. tools/check-dependency-overrides.ts
+# checks this file. See docs/contributing/setup/dependencies.md#overrides.
+#
+# Fields: package, reason (the advisory or bug it closes), revisit (the event
+#         that removes the override).
+#
+# Example:
+#
+# - package: esbuild
+#   reason: >-
+#     Pins 0.28.2, above GHSA-xxxx-xxxx-xxxx. Vite pulls in an older copy.
+#   revisit: Vite depends on esbuild 0.28.2 or later.
+
+- package: undici
+  reason: >-
+    Pins 7.30.1, above GHSA-2m5v-pch6-74hx (TLS certificate validation bypass
+    in Agent), GHSA-4w7w-5xrc-9h26 and the other undici 7.29 advisories. Nx
+    pins undici to exactly 7.29.0, so `bun audit fix` cannot move it.
+  revisit: Nx depends on undici 7.30.1 or later.
+
+- package: minimatch
+  reason: >-
+    Pins 11.0.10, above GHSA-3924-r96c-gp9w (proto key bypasses cache-key
+    weighting in the shared matcher cache, fixed in 11.0.10),
+    GHSA-c859-jr93-m5j4 (minimatch.escape() matches the wrong input, fixed in
+    11.0.8) and GHSA-g3hv-75wg-m249 (globparts amplification DoS, fixed in
+    11.0.1). The 10.2 line has no fix. Nx, Expo and the ESLint plugins pin
+    10.x, so `bun audit fix` cannot move them.
+  revisit: Nx, Expo and ESLint depend on minimatch 11.0.10 or later.

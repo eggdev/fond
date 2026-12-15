@@ -1,0 +1,24 @@
+{
+  "name": "@repo/sync",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@effect/platform-bun": "4.2.0",
+    "@effect/sql-sqlite-bun": "4.2.0",
+    "@repo/identity": "workspace:*",
+    "effect": "4.2.0"
+  },
+  "nx": {
+    "tags": [
+      "type:package"
+    ],
+    "targets": {
+      "test": {
+        "executor": "nx:run-commands",
+        "options": {
+          "command": "bun tools/test-budget.ts 60 -- bun test packages/sync"
+        }
+      }
+    }
+  }
+}

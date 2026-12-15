@@ -1,0 +1,26 @@
+# Pinned upstream traits from devinjameson/effect-traits.
+# Traits listed under `heldBy` are enforced mechanically by Oxlint or repository checks;
+# apps/local-ci/src/review.ts loads the remaining judgment traits for TypeScript PR diffs.
+upstream:
+  repo: devinjameson/effect-traits
+  commit: 98fb619e64fd7ed4b3a37cef2b3584554473300a
+
+adapted:
+  split-large-components-by-role: Split shared cross-platform logic inside features/<name>/model/<component>/ while keeping platform views in web/ and native/.
+  import-modules-as-namespaces: Use Clutch direct file aliases (`import * as Foo from '@...'`) without folder barrels (`repo-imports/no-reexports` and `repo-imports/aliases-only` stay in force).
+
+skipped:
+  import-folders-through-barrels: Clutch keeps direct file aliases without barrels to preserve `check-bundle` (`max_modules`), `knip` dead-code precision, and per-file `repo-imports/server-only` boundaries across workspace packages.
+
+heldBy:
+  avoid-nested-ternaries: no-nested-ternary
+  dispatch-unions-exhaustively: repo-effect/no-switch
+  evolve-model-fields: repo-effect/evolve-model-fields
+  import-modules-as-namespaces: repo-imports/namespace-imports
+  keep-effect-import-names: repo-effect/keep-effect-import-names
+  prefer-effect-array-helpers: repo-effect/prefer-effect-array-helpers
+  prefer-union-variant-guards: repo-effect/prefer-union-variant-guards
+  read-time-and-randomness-through-effect: repo-determinism/no-ambient-time
+  render-optional-children-with-and: repo-effect/render-optional-children-with-and
+  reserve-pascal-case-for-components: repo-effect/pascal-case-components-only
+  use-null-for-a-model-without-state: repo-effect/use-null-for-stateless-model

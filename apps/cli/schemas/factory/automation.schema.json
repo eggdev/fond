@@ -1,0 +1,145 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "automation.md frontmatter",
+  "description": "What starts an agent without a person. The folder name is the automation name. The body of the file is the starting prompt. This schema checks the YAML frontmatter of automations/<name>/automation.md.",
+  "type": "object",
+  "properties": {
+    "description": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "One line that says what the automation does."
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "agent": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "description": "The name of a folder in agents/. A lowercase kebab-case name."
+    },
+    "trigger": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": ["schedule"]
+            },
+            "time": {
+              "type": "string",
+              "pattern": "^(?:[01]\\d|2[0-3]):[0-5]\\d$",
+              "description": "The runner's local time, as HH:MM."
+            },
+            "weekdays": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 6
+                  },
+                  "minItems": 1,
+                  "maxItems": 7,
+                  "uniqueItems": true,
+                  "description": "The days to run, 0 is Sunday. Leave it out for every day."
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": ["type", "time"],
+          "additionalProperties": false,
+          "description": "Runs at a time of day."
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": ["github"]
+            },
+            "event": {
+              "type": "string",
+              "pattern": "^[a-z][a-z_]*$",
+              "description": "The event, such as issue_labeled. Snake case."
+            },
+            "label": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "\\S",
+                  "description": "Only an issue or a PR with this label."
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": ["type", "event"],
+          "additionalProperties": false,
+          "description": "Runs on a GitHub event in a repository."
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": ["linear"]
+            },
+            "label": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "\\S",
+                  "description": "Only an issue with this label."
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": ["type"],
+          "additionalProperties": false,
+          "description": "Runs on a Linear issue."
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": ["webhook"]
+            }
+          },
+          "required": ["type"],
+          "additionalProperties": false,
+          "description": "Runs on a call to a webhook."
+        }
+      ],
+      "description": "What starts the agent. The type decides the other keys."
+    },
+    "enabled": {
+      "anyOf": [
+        {
+          "type": "boolean",
+          "description": "false stops the automation and keeps the file.",
+          "default": true
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": ["agent", "trigger"],
+  "additionalProperties": false
+}

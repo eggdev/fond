@@ -1,0 +1,334 @@
+name: CI
+
+# GitHub Actions runs this workflow. A PR runs validate on what it changes as the
+# required check before a merge.
+# journeys, secrets and commits run on each push to main, after the merge, where
+# the Sprig promoter verifies main and reverts a change that breaks it. See
+# docs/contributing/delivery.md#checks and decision record 0016.
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+  push:
+    branches: [main]
+  # Runs validate on a branch head that no pull_request event checked, such as
+  # a PR opened while Actions was off: gh workflow run ci.yml --ref <branch>.
+  workflow_dispatch:
+
+# A new push to a PR cancels its older run. A run on main that started
+# finishes. A run on main that still waits gives way to the run of a newer
+# push, so that commit has no checks of its own, and the promoter judges the
+# newer one.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+# Least privilege. A job that needs more grants it in its own permissions block.
+permissions:
+  contents: read
+
+env:
+  # Agents run validate with CI=1 too, so Nx test hashes match.
+  CI: 1
+
+jobs:
+  # Routes trusted repository jobs to Spark self-hosted runners when LINUX_RUNNER
+  # is set, keeping external fork PRs on GitHub-hosted ubuntu-24.04.
+  route:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      runner: ${{ steps.pick.outputs.runner }}
+      skip_upper_stack: ${{ steps.pick.outputs.skip_upper_stack }}
+    steps:
+      - id: pick
+        env:
+          LINUX_RUNNER_VAR: ${{ vars.LINUX_RUNNER }}
+          TRUSTED_RUNNER: ${{ github.event_name != 'pull_request' || (github.event.pull_request.head.repo.full_name == github.repository && (github.actor == 'eggdev' || github.actor == 'eggdev-clutch-bot[bot]')) }}
+          UPPER_STACK: ${{ github.event_name == 'pull_request' && github.base_ref != 'main' && vars.STACK_DEFER_UPPER == 'true' }}
+        run: |
+          runner='"ubuntu-24.04"'
+          if [ "$TRUSTED_RUNNER" = "true" ] && [ -n "$LINUX_RUNNER_VAR" ]; then
+            if echo "$LINUX_RUNNER_VAR" | jq -ce . >/dev/null 2>&1; then
+              runner="$(echo "$LINUX_RUNNER_VAR" | jq -c .)"
+            fi
+          fi
+          echo "runner=$runner" >> "$GITHUB_OUTPUT"
+          if [ "$UPPER_STACK" = "true" ]; then
+            echo "skip_upper_stack=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip_upper_stack=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  validate:
+    needs: [route]
+    if: needs.route.outputs.skip_upper_stack != 'true'
+    runs-on: ${{ fromJSON(needs.route.outputs.runner) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          # check-migrations compares with the base commit, so it needs history.
+          fetch-depth: 0
+      - uses: jdx/mise-action@6be3c7ed4c21d4f76b208d351d95aac273ebb76d # v5.2.4
+        with:
+          cache: ${{ runner.environment != 'self-hosted' }}
+      - name: Check review-helper Python prerequisite
+        run: python3 -c 'import sys; assert sys.version_info >= (3, 11), "Python 3.11+ is required"'
+      - name: Cache Bun packages and Nx outputs
+        if: env.ACT != 'true' && runner.environment != 'self-hosted'
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.bun/install/cache
+            .nx/cache
+            .data/proof-cache
+          key: validate-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('bun.lock') }}-${{ github.sha }}
+          restore-keys: |
+            validate-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('bun.lock') }}-
+            validate-${{ runner.os }}-${{ runner.arch }}-
+      - run: bun install --frozen-lockfile
+      # A project that declined the factory lists no proof, so it installs no Dafny and
+      # verifies nothing. tools/check-proofs.ts says the same when it runs.
+      - name: Find workflow proofs
+        id: proofs
+        run: |
+          if [ -f LemmaScript-files.txt ] && grep -qE '^\s*[^#[:space:]]' LemmaScript-files.txt; then
+            echo "listed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "listed=false" >> "$GITHUB_OUTPUT"
+            echo "No LemmaScript machine files configured; skipping proofs."
+          fi
+      - name: Cache Dafny 4.11.0 toolchain
+        if: steps.proofs.outputs.listed == 'true' && env.ACT != 'true' && runner.environment != 'self-hosted'
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/dafny
+          key: dafny-4.11.0-${{ runner.os }}-${{ runner.arch }}
+      - name: Install Dafny 4.11.0
+        if: steps.proofs.outputs.listed == 'true'
+        run: |
+          DAFNY_DIR="${DAFNY_TOOLCHAIN_DIR:-$HOME/.cache/dafny}"
+          if ! command -v z3 >/dev/null 2>&1; then
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends z3 libicu-dev
+          fi
+          if [ ! -x "$DAFNY_DIR/dafny" ]; then
+            mkdir -p "$DAFNY_DIR"
+            mise exec dotnet@8.0.415 -- dotnet tool install Dafny --version 4.11.0 --tool-path "$DAFNY_DIR"
+          fi
+          echo "$DAFNY_DIR" >> "$GITHUB_PATH"
+      - name: Verify workflow contracts
+        if: steps.proofs.outputs.listed == 'true'
+        run: |
+          mise exec dotnet@8.0.415 -- dafny --version
+          z3 --version
+          mise exec dotnet@8.0.415 -- bun run proof
+          git diff --exit-code -- '*.dfy' '*.dfy.gen'
+          test -z "$(git ls-files --others --exclude-standard -- '*.dfy' '*.dfy.gen')"
+      # A PR checks only what it affects, against its target branch. A push to
+      # main checks everything. validate --changed runs everything when the base
+      # is all zeros. The job keeps the name validate, so the ruleset matches.
+      - name: validate
+        env:
+          # A PR compares with its target branch. A push to main compares with
+          # the commit before the push.
+          CHECK_BASE: ${{ github.event_name == 'pull_request' && format('origin/{0}', github.base_ref) || github.event.before }}
+          SCOPE_BASE: ${{ github.event.pull_request.base.sha }}
+          SCOPE_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = "pull_request" ]; then
+            bun run validate --changed
+          else
+            bun run validate
+          fi
+      # The quarantined tests in tools/flaky-tests.json run here on their own,
+      # up to 3 times each. The step never fails the job, so a flaky test
+      # cannot block a merge, and its result shows in the job summary.
+      - name: quarantined tests
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        run: bun tools/run-quarantined.ts
+
+  # Checks each commit subject of a push to main against Conventional Commits.
+  # The commit-msg hook checks them too, but --no-verify or another machine
+  # skips it. A push names the commit before it; a run with no such commit,
+  # such as a local CI test of one commit, checks the commits that the pushed
+  # commit merged, or the pushed commit itself.
+  commits:
+    needs: [route]
+    if: github.event_name == 'push'
+    runs-on: ${{ fromJSON(needs.route.outputs.runner) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: jdx/mise-action@6be3c7ed4c21d4f76b208d351d95aac273ebb76d # v5.2.4
+        with:
+          install_args: bun
+          cache: ${{ runner.environment != 'self-hosted' }}
+      - name: Conventional commit subjects
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          base=HEAD^1
+          if git rev-parse --verify --quiet "$BEFORE^{commit}" >/dev/null; then
+            base="$BEFORE"
+          fi
+          status=0
+          for sha in $(git rev-list --no-merges "$base..HEAD"); do
+            git log -1 --format=%B "$sha" > "$RUNNER_TEMP/message"
+            bun tools/hooks/commit-msg.ts "$RUNNER_TEMP/message" || { echo "::error title=Commit $sha::The subject is not a Conventional Commit. Revert or fix forward on main."; status=1; }
+          done
+          exit "$status"
+
+  # Scans the commits of a push to main for secrets. Pre-commit scans each
+  # commit too, but a commit made with --no-verify or on another machine skips it.
+  secrets:
+    needs: [route]
+    if: github.event_name == 'push'
+    runs-on: ${{ fromJSON(needs.route.outputs.runner) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: jdx/mise-action@6be3c7ed4c21d4f76b208d351d95aac273ebb76d # v5.2.4
+        with:
+          install_args: gitleaks
+          cache: ${{ runner.environment != 'self-hosted' }}
+      - name: gitleaks
+        env:
+          CHECK_BASE: ${{ github.event.before }}
+        run: |
+          # A run with no commit before the push, such as local CI, scans the whole history.
+          if git rev-parse --verify --quiet "$CHECK_BASE^{commit}" >/dev/null; then
+            gitleaks git --redact --no-banner --log-opts="$CHECK_BASE..HEAD"
+          else
+            gitleaks git --redact --no-banner
+          fi
+
+  # Journeys drive the web app in a browser against the dev servers, so they
+  # run in their own job and not in validate. Each web journey runs on a phone
+  # (390 x 844), a tablet (820 x 1180) and a desktop (1440 x 900), on each push
+  # to main. A PR runs the journeys of its change in the session, at pr open.
+  # See docs/contributing/end-to-end-testing.md#devices.
+  journeys:
+    needs: [route]
+    if: github.event_name == 'push'
+    runs-on: ${{ fromJSON(needs.route.outputs.runner) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: jdx/mise-action@6be3c7ed4c21d4f76b208d351d95aac273ebb76d # v5.2.4
+        with:
+          cache: ${{ runner.environment != 'self-hosted' }}
+      - name: Cache Bun packages
+        if: env.ACT != 'true' && runner.environment != 'self-hosted'
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.bun/install/cache
+          key: bun-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('bun.lock') }}
+          restore-keys: |
+            bun-${{ runner.os }}-${{ runner.arch }}-
+      - run: bun install --frozen-lockfile
+      # Cache both browsers for each Playwright version.
+      - name: Read the Playwright version
+        id: playwright
+        run: echo "version=$(node -p "require('./node_modules/@playwright/test/package.json').version")" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        if: env.ACT != 'true' && runner.environment != 'self-hosted'
+        id: browsers
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-chromium-webkit-${{ runner.os }}-${{ runner.arch }}-${{ steps.playwright.outputs.version }}
+      - name: Install Chromium and WebKit
+        env:
+          CI_RUNNER: ${{ runner.environment }}
+          PLAYWRIGHT_VERSION: ${{ steps.playwright.outputs.version }}
+        run: |
+          # Check the exact revisions in the mounted cache and the libraries in the image.
+          if [ "$CI_RUNNER" = self-hosted ] && node -e '
+            const fs = require("node:fs");
+            const { chromium, webkit } = require("playwright-core");
+            if (require("playwright-core/package.json").version !== process.env.PLAYWRIGHT_VERSION) process.exit(1);
+            for (const browser of [chromium, webkit]) {
+              fs.accessSync(browser.executablePath(), fs.constants.X_OK);
+            }
+          ' && bunx playwright install-deps --dry-run chromium webkit; then
+            # Playwright also checks the headless shell and FFmpeg.
+            bunx playwright install chromium webkit
+          else
+            bunx playwright install --with-deps chromium webkit
+          fi
+      # Each test that needs a real Chromium: the page scripts of the journey kit, the
+      # service-worker upgrade test and each local database of the object pool.
+      - name: Run the browser tests
+        run: git ls-files -- 'packages/*.browser.test.ts' 'tools/**/*.browser.test.ts' | sed 's#^#./#' | xargs -r bun test
+      - run: bun tools/journeys/run.ts --all
+        env:
+          PORTLESS_STATE_DIR: ${{ runner.temp }}/clutch-portless
+      - name: Keep the traces of a failed journey
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: journey-traces
+          path: test-results/journeys
+          if-no-files-found: ignore
+      # One JSON file for each journey: layout shift, clicks and keys, axe
+      # results and timings on each device. See
+      # docs/contributing/end-to-end-testing.md#measures.
+      - name: Keep the measures
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: journey-measures-web
+          path: test-results/journeys/measures
+          if-no-files-found: ignore
+          retention-days: 14
+      # Each screenshot that `snap` took, at its baseline path. `bun run visual
+      # pull <pr>` copies the changed ones into the baselines. See
+      # docs/contributing/setup/verification.md#screenshots.
+      - name: Keep the screenshots
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: visual-screenshots
+          path: test-results/visual
+          if-no-files-found: ignore
+          retention-days: 14
+
+  # Which platforms the change reaches, by the reach rule in
+  # tools/journeys/reach.ts. No job runs a native journey for now: an agent
+  # runs one from its session on a device of the shared pool. CL-596 adds a
+  # native check to local CI, and that check reads these outputs. See
+  # docs/contributing/end-to-end-testing.md#native-journeys.
+  reach:
+    needs: [route]
+    runs-on: ${{ fromJSON(needs.route.outputs.runner) }}
+    timeout-minutes: 5
+    outputs:
+      native: ${{ steps.reach.outputs.native }}
+      ios: ${{ steps.reach.outputs.ios }}
+      android: ${{ steps.reach.outputs.android }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: jdx/mise-action@6be3c7ed4c21d4f76b208d351d95aac273ebb76d # v5.2.4
+        with:
+          cache: ${{ runner.environment != 'self-hosted' }}
+      - run: bun install --frozen-lockfile
+      - name: Compute the reach
+        id: reach
+        env:
+          BASE_REF: ${{ github.base_ref }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = "pull_request" ]; then
+            bun tools/journeys/reach.ts --base "origin/$BASE_REF" --head "$HEAD_SHA"
+          else
+            bun tools/journeys/reach.ts --main
+          fi

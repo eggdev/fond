@@ -1,0 +1,49 @@
+{
+  "generators": {
+    "package": {
+      "factory": "./package/generator.ts#packageGenerator",
+      "schema": "./package/schema.json",
+      "description": "A package with its contract and only the sections it needs, its first record and its primitive."
+    },
+    "feature": {
+      "factory": "./feature/generator.ts#featureGenerator",
+      "schema": "./feature/schema.json",
+      "description": "A feature with its gate, a screen, its route in the client app and its primitive."
+    },
+    "command": {
+      "factory": "./command/generator.ts#commandGenerator",
+      "schema": "./command/schema.json",
+      "description": "A command in the package contract, with its server change and, when it shows at once, its local change."
+    },
+    "record": {
+      "factory": "./record/generator.ts#recordGenerator",
+      "schema": "./record/schema.json",
+      "description": "A record in the package contract, and its table in repo/ when the package has one."
+    },
+    "job": {
+      "factory": "./job/generator.ts#jobGenerator",
+      "schema": "./job/schema.json",
+      "description": "A job in jobs/, registered in the package and in the server app."
+    },
+    "workflow": {
+      "factory": "./workflow/generator.ts#workflowGenerator",
+      "schema": "./workflow/schema.json",
+      "description": "A LemmaScript-verified factory workflow in factory/workflows/ with Dafny proofs."
+    },
+    "workflow-step": {
+      "factory": "./workflow-step/generator.ts#workflowStepGenerator",
+      "schema": "./workflow-step/schema.json",
+      "description": "Adds a step to an existing verified factory workflow and regenerates its Dafny proofs."
+    },
+    "app-workflow": {
+      "factory": "./app-workflow/generator.ts#appWorkflowGenerator",
+      "schema": "./app-workflow/schema.json",
+      "description": "A LemmaScript-verified application workflow in packages/<pkg>/workflows/ with Dafny proofs, Effect handlers and a synced UI query."
+    },
+    "packages": {
+      "factory": "./packages/generator.ts#packagesGenerator",
+      "schema": "./packages/schema.json",
+      "description": "Writes the app lists, packages.ts, from the packages that have runtime/client.ts or runtime/server.server.ts. Runs with nx sync."
+    }
+  }
+}

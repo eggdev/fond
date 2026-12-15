@@ -1,0 +1,33 @@
+type GaugeOrientation = 'arc' | 'linear';
+export type GaugeOptions = {
+  readonly activeGradient?: readonly [string, string];
+  readonly inactiveGradient?: readonly [string, string];
+  readonly activeFill?: string;
+  readonly inactiveFill?: string;
+  readonly activeFillOpacity?: number;
+  readonly inactiveFillOpacity?: number;
+  readonly notchLengthPercent?: number;
+  readonly notchWidthPercent?: number;
+  readonly linearHeight?: number;
+  /** The narrowest a responsive gauge draws, in pixels. */
+  readonly minWidth?: number;
+  readonly className?: string;
+  readonly key?: string;
+  readonly value: number;
+  readonly centerValue?: number;
+  readonly defaultLabel?: string;
+  readonly prefix?: string;
+  readonly suffix?: string;
+  readonly orientation?: GaugeOrientation;
+  readonly totalNotches?: number;
+  readonly spacing?: number;
+  readonly startAngle?: number;
+  readonly endAngle?: number;
+  readonly width?: number;
+  readonly height?: number;
+  readonly uniformWidth?: boolean;
+  readonly notchCornerRadius?: number;
+  readonly useGradient?: boolean;
+  readonly labelPlacement?: 'top' | 'bottom' | 'left' | 'right';
+  readonly labelAlign?: 'start' | 'center' | 'end';
+};

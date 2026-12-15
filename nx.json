@@ -1,0 +1,96 @@
+{
+  "$schema": "./node_modules/nx/schemas/nx-schema.json",
+  "analytics": false,
+  "neverConnectToCloud": true,
+  "parallel": 4,
+  "namedInputs": {
+    "default": ["{projectRoot}/**/*", "sharedGlobals"],
+    "production": ["default", "!{projectRoot}/**/?(*.)+(spec|test).[jt]s?(x)?(.snap)"],
+    "sharedGlobals": []
+  },
+  "plugins": [
+    {
+      "plugin": "@nx/js/typescript",
+      "options": {
+        "typecheck": { "targetName": "typecheck" },
+        "build": {
+          "targetName": "build",
+          "configName": "tsconfig.lib.json",
+          "buildDepsName": "build-deps",
+          "watchDepsName": "watch-deps"
+        },
+        "compiler": "tsrs"
+      }
+    },
+    {
+      "plugin": "@nx/oxlint",
+      "options": { "targetName": "lint" }
+    }
+  ],
+  "sync": { "applyChanges": true, "globalGenerators": ["@tools/generators:packages"] },
+  "targetDefaults": {
+    "typecheck": { "cache": true },
+    "lint": {
+      "cache": true,
+      "inputs": [
+        "default",
+        "{workspaceRoot}/oxlint.config.ts",
+        "{workspaceRoot}/stylelint.config.ts",
+        "{workspaceRoot}/tools/lint/**/*",
+        "{workspaceRoot}/docs/contributing/architecture/primitives.yaml",
+        "{workspaceRoot}/apps/*/package.json",
+        "{workspaceRoot}/features/*/package.json",
+        "{workspaceRoot}/packages/**/*",
+        {
+          "externalDependencies": [
+            "oxlint",
+            "ultracite",
+            "yaml",
+            "stylelint",
+            "stylelint-high-performance-animation"
+          ]
+        }
+      ]
+    },
+    "format-check": {
+      "cache": true,
+      "inputs": ["{workspaceRoot}/**/*"]
+    },
+    "test": {
+      "cache": true,
+      "inputs": [
+        "default",
+        "{workspaceRoot}/bunfig.toml",
+        "{workspaceRoot}/tools/testing/**/*",
+        { "env": "CI" }
+      ]
+    },
+    "test-tools-*": {
+      "cache": true,
+      "inputs": [
+        "default",
+        "{workspaceRoot}/bunfig.toml",
+        "{workspaceRoot}/tools/testing/**/*",
+        { "env": "CI" }
+      ]
+    },
+    "lint-policy-test": {
+      "cache": true,
+      "inputs": [
+        "default",
+        "{workspaceRoot}/bunfig.toml",
+        "{workspaceRoot}/tools/testing/**/*",
+        { "env": "CI" }
+      ]
+    },
+    "lint-policy-test-*": {
+      "cache": true,
+      "inputs": [
+        "default",
+        "{workspaceRoot}/bunfig.toml",
+        "{workspaceRoot}/tools/testing/**/*",
+        { "env": "CI" }
+      ]
+    }
+  }
+}

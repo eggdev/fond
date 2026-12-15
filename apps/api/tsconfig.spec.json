@@ -1,0 +1,27 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "outDir": "out-tsc/spec",
+    "tsBuildInfoFile": "out-tsc/spec/tsconfig.spec.tsbuildinfo",
+    "types": ["bun"]
+  },
+  "include": ["src/**/*.test.ts", "src/**/*.test.tsx", "src/test/**/*.ts"],
+  "exclude": ["out-tsc/**", "node_modules/**"],
+  "references": [
+    {
+      "path": "./tsconfig.lib.json"
+    },
+    {
+      "path": "../../packages/identity/tsconfig.spec.json"
+    },
+    {
+      "path": "../../packages/sync/tsconfig.spec.json"
+    },
+    {
+      "path": "../../packages/access/tsconfig.spec.json"
+    },
+    {
+      "path": "../../packages/notes/tsconfig.spec.json"
+    }
+  ]
+}

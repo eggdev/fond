@@ -1,0 +1,146 @@
+import * as Messages from '@features/fond/model/fond-messages';
+import * as Contract from '@repo/fond/contract/fond';
+import * as Client from '@repo/sync/ui/client';
+import { Effect, Match, Schema } from 'effect';
+import { Command } from 'effect/ui';
+
+export const FondMutationAction = Schema.Union([
+  Schema.Struct({
+    kind: Schema.Literal('confirm-match'),
+    id: Schema.String,
+    itemId: Schema.String,
+    displayName: Schema.String,
+  }),
+  Schema.Struct({
+    kind: Schema.Literal('keep-custom'),
+    id: Schema.String,
+  }),
+  Schema.Struct({
+    kind: Schema.Literal('set-level'),
+    id: Schema.String,
+    level: Messages.PantryLevelSchema,
+  }),
+  Schema.Struct({
+    kind: Schema.Literal('remove-pantry'),
+    id: Schema.String,
+  }),
+  Schema.Struct({
+    kind: Schema.Literal('save-checkin'),
+    id: Schema.String,
+    spaceId: Schema.String,
+    profileId: Schema.String,
+    date: Schema.String,
+    weightLb: Schema.NullOr(Schema.Number),
+    steps: Schema.NullOr(Schema.Number),
+    proteinHit: Schema.Boolean,
+    kcalHit: Schema.Boolean,
+    creatine: Schema.Boolean,
+    sleepHours: Schema.NullOr(Schema.Number),
+    workoutDone: Schema.Boolean,
+    zone2Done: Schema.Boolean,
+  }),
+  Schema.Struct({
+    kind: Schema.Literal('cast-vote'),
+    id: Schema.String,
+    spaceId: Schema.String,
+    weekOf: Schema.String,
+    profileId: Schema.String,
+    recipeId: Schema.String,
+    vote: Messages.MealVoteSchema,
+  }),
+  Schema.Struct({
+    kind: Schema.Literal('upsert-profile'),
+    id: Schema.String,
+    spaceId: Schema.String,
+    name: Schema.String,
+    initials: Schema.String,
+    colorSlot: Schema.Number,
+    kcalTarget: Schema.Number,
+    proteinTarget: Schema.Number,
+    carbsTarget: Schema.Number,
+    fatTarget: Schema.Number,
+    programId: Schema.String,
+  }),
+]);
+
+/** Dispatches local-first Fond sync commands to ClientSync. */
+export class RunFondMutation extends Command.Service<RunFondMutation>()('fond/RunFondMutation', {
+  args: { action: FondMutationAction },
+  mode: 'queue',
+}) {
+  static readonly layer = this.toLayer(
+    Effect.map(
+      Client.ClientSync,
+      (pool) =>
+        ({ action }) =>
+          Effect.sync(() => {
+            Match.value(action).pipe(
+              Match.discriminatorsExhaustive('kind')({
+                'confirm-match': ({ id, itemId, displayName }) => {
+                  pool.run(Contract.updatePantryItem, {
+                    id,
+                    itemId,
+                    displayName,
+                    matchStatus: 'verified',
+                    suggestedItemId: null,
+                    suggestedName: null,
+                  });
+                },
+                'keep-custom': ({ id }) => {
+                  pool.run(Contract.updatePantryItem, {
+                    id,
+                    matchStatus: 'custom',
+                    suggestedItemId: null,
+                    suggestedName: null,
+                  });
+                },
+                'set-level': ({ id, level }) => {
+                  pool.run(Contract.updatePantryItem, { id, level });
+                },
+                'remove-pantry': ({ id }) => {
+                  pool.run(Contract.removePantryItem, { id });
+                },
+                'save-checkin': ({ kind: _kind, ...input }) => {
+                  pool.run(Contract.saveCheckin, input);
+                },
+                'cast-vote': ({ kind: _kind, ...input }) => {
+                  pool.run(Contract.castMealVote, input);
+                },
+                'upsert-profile': ({
+                  id,
+                  spaceId,
+                  name,
+                  initials,
+                  colorSlot,
+                  kcalTarget,
+                  proteinTarget,
+                  carbsTarget,
+                  fatTarget,
+                  programId,
+                }) => {
+                  pool.run(Contract.upsertProfile, {
+                    id,
+                    spaceId,
+                    name,
+                    role: 'member',
+                    initials,
+                    colorSlot,
+                    phase: 'cut',
+                    kcalTarget,
+                    proteinTarget,
+                    carbsTarget,
+                    fatTarget,
+                    trainingKcalTarget: kcalTarget + 150,
+                    restKcalTarget: Math.max(1200, kcalTarget - 150),
+                    stepsDaily: 8000,
+                    programId,
+                    avoidList: [],
+                    setupComplete: true,
+                  });
+                },
+              }),
+            );
+          }),
+    ),
+  );
+}

@@ -1,0 +1,13 @@
+import * as Native from '@effect/ui-native/Native';
+import * as <%= className %>Model from '@features/<%= fileName %>/model/<%= fileName %>';
+import { heading } from '@repo/design-system/ui/native/heading';
+import { screen } from '@repo/design-system/ui/native/screen';
+import * as Theme from '@repo/design-system/ui/native/theme';
+
+export const <%= className %>Screen = Native.component({
+  ...<%= className %>Model.<%= propertyName %>Definition,
+  reads: Theme.nativeThemeReads,
+}).make({
+  ...<%= className %>Model.<%= propertyName %>Logic,
+  view: (h) => screen(h).children(heading(h).children('<%= heading %>')),
+});

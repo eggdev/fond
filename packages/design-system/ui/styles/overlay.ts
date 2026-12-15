@@ -1,0 +1,131 @@
+import { color, font, space, weight } from '@repo/design-system/ui/tokens.stylex';
+import * as stylex from '@stylexjs/stylex';
+
+export const overlay = stylex.create({
+  backdrop: {
+    position: 'fixed',
+    inset: 0,
+    backgroundColor: color.bg,
+    opacity: 0.8,
+    backdropFilter: 'blur(var(--spacing))',
+  },
+  viewport: {
+    position: 'fixed',
+    inset: 0,
+    display: 'flex',
+    flexDirection: 'column',
+    justifyContent: 'center',
+    alignItems: 'center',
+    pointerEvents: 'none',
+  },
+  panel: {
+    position: 'relative',
+    display: 'flex',
+    flexDirection: 'column',
+    width: '100%',
+    maxWidth: 'calc(var(--spacing) * 128)',
+    gap: space[4],
+    padding: space[6],
+    borderWidth: 1,
+    borderStyle: 'solid',
+    borderColor: color.line,
+    borderRadius: { default: 0, '@media (min-width: 640px)': 'var(--radius-control)' },
+    backgroundColor: color.bg,
+    color: color.fg,
+    boxShadow: 'var(--elevation-raised)',
+    pointerEvents: 'auto',
+    outlineStyle: 'none',
+  },
+  header: {
+    display: 'flex',
+    flexDirection: 'column',
+    gap: 'calc(var(--spacing) * 1.5)',
+    textAlign: 'left',
+  },
+  /** Alert and sheet headers stack their parts 8px apart. */
+  headerLoose: { gap: space[2] },
+  footer: {
+    display: 'flex',
+    flexDirection: { default: 'column-reverse', '@media (min-width: 640px)': 'row' },
+    justifyContent: 'flex-end',
+    gap: space[2],
+  },
+  title: {
+    fontFamily: font.sans,
+    fontSize: 'calc(var(--spacing) * 4.5)',
+    lineHeight: 'calc(var(--spacing) * 4.5)',
+    fontWeight: weight.semibold,
+    letterSpacing: 'calc(var(--spacing) * -0.1125)',
+    color: color.fg,
+  },
+  /** Alert and sheet titles keep Tailwind's `text-lg` line height and no tracking. */
+  titleLoose: { lineHeight: 'calc(var(--spacing) * 7)', letterSpacing: 0 },
+  description: {
+    fontFamily: font.sans,
+    fontSize: 'calc(var(--spacing) * 3.5)',
+    lineHeight: space[5],
+    color: color.fgMuted,
+  },
+  close: {
+    position: 'absolute',
+    right: space[4],
+    top: space[4],
+    color: color.fg,
+    opacity: { default: 0.7, ':hover': { default: null, '@media (hover: hover)': 1 } },
+  },
+  panelBody: { minHeight: 0 },
+  side: {
+    position: 'absolute',
+    padding: space[6],
+    gap: 0,
+    maxWidth: '100%',
+    borderWidth: 0,
+    borderRadius: 0,
+  },
+  left: {
+    top: 0,
+    left: 0,
+    bottom: 0,
+    width: '75%',
+    maxWidth: 'calc(var(--spacing) * 96)',
+    borderRightWidth: 1,
+  },
+  right: {
+    top: 0,
+    right: 0,
+    bottom: 0,
+    width: '75%',
+    maxWidth: 'calc(var(--spacing) * 96)',
+    borderLeftWidth: 1,
+  },
+  sideSm: { maxWidth: 'calc(var(--spacing) * 80)' },
+  sideLg: { maxWidth: 'calc(var(--spacing) * 128)' },
+  /** A `parent` overlay covers its positioned parent, not the screen. */
+  // In one pane: the layer covers the nearest positioned parent, not the screen.
+  inParent: { position: 'absolute', inset: 0 },
+  top: { left: 0, right: 0, top: 0, width: '100%', borderBottomWidth: 1 },
+  bottom: { left: 0, right: 0, bottom: 0, width: '100%', borderTopWidth: 1 },
+});
+/** @public */
+export const overlayNative = {
+  backdrop: {
+    position: 'absolute',
+    inset: null,
+    left: 0,
+    right: 0,
+    top: 0,
+    bottom: 0,
+    backdropFilter: null,
+  },
+  viewport: {
+    position: 'absolute',
+    inset: null,
+    left: 0,
+    right: 0,
+    top: 0,
+    bottom: 0,
+    pointerEvents: null,
+  },
+  panel: { pointerEvents: null },
+  inParent: { inset: null, left: 0, right: 0, top: 0, bottom: 0 },
+} as const;

@@ -1,0 +1,83 @@
+import {
+  color,
+  font,
+  radius,
+  size,
+  space,
+  text,
+  weight,
+} from '@repo/design-system/ui/tokens.stylex';
+import * as stylex from '@stylexjs/stylex';
+
+export const ixTreeView = stylex.create({
+  root: {
+    display: 'flex',
+    flexDirection: 'column',
+    width: '100%',
+    borderRadius: radius.control,
+    borderWidth: 1,
+    borderStyle: 'solid',
+    borderColor: color.line,
+    backgroundColor: color.surface,
+    padding: 'calc(var(--spacing) * 1.25)',
+  },
+  list: {
+    display: 'flex',
+    flexDirection: 'column',
+    padding: 0,
+    margin: 0,
+  },
+  item: {
+    display: 'flex',
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: space[1],
+    height: space[7],
+    paddingInline: 'calc(var(--spacing) * 1.5)',
+    borderRadius: radius.control,
+    backgroundColor: color.transparent,
+  },
+  itemSelected: {
+    backgroundColor: color.press,
+  },
+  caret: {
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    width: space[4],
+    height: space[4],
+    flexShrink: 0,
+    color: color.fgMuted,
+  },
+  label: {
+    flexGrow: 1,
+    flexShrink: 1,
+    minWidth: 0,
+    color: color.fgMuted,
+    fontFamily: font.sans,
+    fontSize: text.caption,
+    fontWeight: weight.normal,
+    lineHeight: space[5],
+  },
+  labelSelected: {
+    color: color.fg,
+    fontWeight: weight.medium,
+  },
+  meta: {
+    flexShrink: 0,
+    color: color.fgMuted,
+    fontFamily: font.mono,
+    fontSize: 'calc(var(--spacing) * 2.75)',
+    lineHeight: space[4],
+    opacity: 0.8,
+  },
+  group: {
+    display: 'flex',
+    flexDirection: 'column',
+    marginLeft: 'calc(var(--spacing) * 3.25)',
+    paddingLeft: 'calc(var(--spacing) * 1.75)',
+    borderLeftWidth: size.hairline,
+    borderStyle: 'solid',
+    borderLeftColor: color.line,
+  },
+});

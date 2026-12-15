@@ -1,0 +1,11 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "outDir": "out-tsc/lib",
+    "tsBuildInfoFile": "out-tsc/lib/tsconfig.lib.tsbuildinfo",
+    "types": ["bun"]
+  },
+  "include": ["**/*.ts"],
+  "exclude": ["**/*.test.ts", "testing/**", "out-tsc/**", "node_modules/**"],
+  "references": []
+}

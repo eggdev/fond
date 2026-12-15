@@ -1,0 +1,22 @@
+{
+  "name": "@repo/identity",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "better-auth": "1.7.29",
+    "effect": "4.2.0"
+  },
+  "nx": {
+    "tags": [
+      "type:package"
+    ],
+    "targets": {
+      "test": {
+        "executor": "nx:run-commands",
+        "options": {
+          "command": "bun tools/test-budget.ts 60 -- bun test packages/identity"
+        }
+      }
+    }
+  }
+}

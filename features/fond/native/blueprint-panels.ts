@@ -1,0 +1,309 @@
+import * as CatalogTypes from '@features/fond/model/catalog-types';
+import * as Messages from '@features/fond/model/fond-messages';
+import type { FondMessageType, FondModelType } from '@features/fond/model/fond-messages';
+import * as PantryState from '@features/fond/model/pantry-state';
+import type { FondViewState } from '@features/fond/model/pantry-state';
+import * as ProgramDetails from '@features/fond/model/program-details';
+import * as NativeTokens from '@repo/design-system/ui/native-tokens';
+import { badge } from '@repo/design-system/ui/native/badge';
+import { button } from '@repo/design-system/ui/native/button';
+import * as NativeCard from '@repo/design-system/ui/native/card';
+import * as NativeCheckbox from '@repo/design-system/ui/native/checkbox';
+import { emptyState } from '@repo/design-system/ui/native/empty-state';
+import * as NativeList from '@repo/design-system/ui/native/list';
+import { statCard } from '@repo/design-system/ui/native/stat-card';
+import { switchControl } from '@repo/design-system/ui/native/switch';
+import { textField } from '@repo/design-system/ui/native/text-field';
+import type { ThemedH } from '@repo/design-system/ui/native/theme';
+import * as Typography from '@repo/design-system/ui/native/typography';
+import type { DailyCheckin } from '@repo/fond/contract/fond';
+import { Array } from 'effect';
+import { Dumbbell, Flame, Footprints, Target } from 'lucide';
+
+type NativeFondH = ThemedH<FondMessageType>;
+
+type NativeTargets = {
+  readonly kcalTarget: number;
+  readonly trainingKcal: number;
+  readonly restKcal: number;
+  readonly proteinTarget: number;
+  readonly carbsTarget: number;
+  readonly fatTarget: number;
+  readonly stepsTarget: number;
+};
+
+function readNativeTargets(state: FondViewState): NativeTargets {
+  const profile = state.activeProfile;
+  const kcalTarget = profile?.kcalTarget ?? 2250;
+  return {
+    kcalTarget,
+    trainingKcal: profile?.trainingKcalTarget ?? kcalTarget,
+    restKcal: profile?.restKcalTarget ?? kcalTarget,
+    proteinTarget: profile?.proteinTarget ?? 175,
+    carbsTarget: profile?.carbsTarget ?? 215,
+    fatTarget: profile?.fatTarget ?? 70,
+    stepsTarget: profile?.stepsDaily ?? 8000,
+  };
+}
+
+function formatDraftValue(draft: string, saved: number | null | undefined): string {
+  if (draft.length > 0) {
+    return draft;
+  }
+  return saved === null || saved === undefined ? '' : String(saved);
+}
+
+function nativeHabitsCard(h: NativeFondH, checkin: DailyCheckin | null, targets: NativeTargets) {
+  const smallGap = NativeTokens.nativeMetrics.spacing * 2;
+  return NativeCard.card(h, { size: 'sm' }).children(
+    h.view.style({ gap: smallGap }).children(
+      Typography.h4(h).children('Daily habits'),
+      NativeCheckbox.checkbox(h, {
+        key: 'native-habit-protein',
+        label: `Protein hit (${targets.proteinTarget} g)`,
+        checked: checkin?.proteinHit ?? false,
+        onToggle: (value) =>
+          Messages.FondMessage.ToggledCheckinHabit({ field: 'proteinHit', value }),
+      }),
+      NativeCheckbox.checkbox(h, {
+        key: 'native-habit-kcal',
+        label: `Calories hit (${targets.kcalTarget} kcal)`,
+        checked: checkin?.kcalHit ?? false,
+        onToggle: (value) => Messages.FondMessage.ToggledCheckinHabit({ field: 'kcalHit', value }),
+      }),
+      switchControl(h, {
+        label: 'Creatine taken',
+        checked: checkin?.creatine ?? false,
+        onToggle: (value) => Messages.FondMessage.ToggledCheckinHabit({ field: 'creatine', value }),
+      }),
+      switchControl(h, {
+        label: 'Strength workout done',
+        checked: checkin?.workoutDone ?? false,
+        onToggle: (value) =>
+          Messages.FondMessage.ToggledCheckinHabit({ field: 'workoutDone', value }),
+      }),
+      switchControl(h, {
+        label: 'Zone 2 ride done',
+        checked: checkin?.zone2Done ?? false,
+        onToggle: (value) =>
+          Messages.FondMessage.ToggledCheckinHabit({ field: 'zone2Done', value }),
+      }),
+    ),
+  );
+}
+
+function nativeBiometricsCard(h: NativeFondH, model: FondModelType, checkin: DailyCheckin | null) {
+  const smallGap = NativeTokens.nativeMetrics.spacing * 2;
+  return NativeCard.card(h, { size: 'sm' }).children(
+    h.view.style({ gap: smallGap }).children(
+      Typography.h4(h).children('Biometrics & steps'),
+      textField(h, {
+        label: 'Weight (lb)',
+        value: formatDraftValue(model.weightDraft, checkin?.weightLb),
+        onUpdate: (value) => Messages.FondMessage.UpdatedWeightDraft({ value }),
+      }),
+      textField(h, {
+        label: 'Steps today',
+        value: formatDraftValue(model.stepsDraft, checkin?.steps),
+        onUpdate: (value) => Messages.FondMessage.UpdatedStepsDraft({ value }),
+      }),
+      button(h, {
+        label: 'Save check-in',
+        variant: 'primary',
+        size: 'sm',
+        onPress: Messages.FondMessage.SavedCheckinForm(),
+      }),
+    ),
+  );
+}
+
+export function nativeTodayPanel(h: NativeFondH, model: FondModelType, state: FondViewState) {
+  const gap = NativeTokens.nativeMetrics.spacing * 3;
+  const targets = readNativeTargets(state);
+  const loggedSteps = state.todayCheckin?.steps;
+  const stepsDescription =
+    loggedSteps !== null && loggedSteps !== undefined
+      ? `Logged ${loggedSteps.toLocaleString('en-US')}`
+      : 'Not logged yet';
+
+  return h.view.style({ gap }).children(
+    Typography.h3(h).children(`${state.activeProfile?.name ?? 'Household'} · ${state.todayDate}`),
+    statCard(h, {
+      label: 'Daily calories',
+      value: `${targets.kcalTarget} kcal`,
+      description: `Train ${targets.trainingKcal} · Rest ${targets.restKcal}`,
+      icon: Flame,
+    }),
+    statCard(h, {
+      label: 'Protein target',
+      value: `${targets.proteinTarget} g`,
+      description: `Carbs ${targets.carbsTarget}g · Fat ${targets.fatTarget}g`,
+      icon: Target,
+    }),
+    statCard(h, {
+      label: 'Daily steps',
+      value: targets.stepsTarget.toLocaleString('en-US'),
+      description: stepsDescription,
+      icon: Footprints,
+    }),
+    nativeHabitsCard(h, state.todayCheckin, targets),
+    nativeBiometricsCard(h, model, state.todayCheckin),
+  );
+}
+
+export function nativeMealsPanel(h: NativeFondH, state: FondViewState) {
+  const gap = NativeTokens.nativeMetrics.spacing * 3;
+  const smallGap = NativeTokens.nativeMetrics.spacing * 2;
+  const activeName = state.activeProfile?.name ?? state.activeProfileId;
+
+  return h.view.style({ gap }).children(
+    Typography.h3(h).children(`Meal ballot · Week of ${state.weekOf}`),
+    Typography.muted(h).children(
+      `Voting as ${activeName} · ${state.recipeMatches.length} recipes (${state.readyRecipesCount} ready now)`,
+    ),
+    Array.isReadonlyArrayEmpty(state.recipeMatches)
+      ? emptyState(h, {
+          title: 'No recipes loaded yet',
+          description: 'Reload the Fond catalog to browse recipes and vote for the week.',
+        })
+      : NativeList.list(h).children(
+          state.recipeMatches.map((match) => {
+            const { recipe } = match;
+            const macros = CatalogTypes.estimateRecipeMacros(recipe, state.ingredientMap);
+            const avoidHit = PantryState.recipeHasAvoid(
+              recipe,
+              state.activeProfile?.avoidList ?? [],
+            );
+            const myVote =
+              state.weekVotes.find(
+                (vote) => vote.recipeId === recipe.id && vote.profileId === state.activeProfileId,
+              )?.vote ?? null;
+
+            return NativeList.listItem(h)
+              .key(`native-recipe-${recipe.id}`)
+              .children(
+                h.view.style({ flex: 1, gap: smallGap }).children(
+                  Typography.p(h).children(recipe.name),
+                  Typography.muted(h).children(
+                    `${macros.protein} g P · ${macros.kcal} kcal · ${recipe.minutes.total} min`,
+                  ),
+                  h.view.style({ flexDirection: 'row', flexWrap: 'wrap', gap: smallGap }).children(
+                    badge(h, {
+                      label: match.readyNow ? 'Ready now' : `${match.missingCount} away`,
+                      variant: match.readyNow ? 'success-light' : 'secondary',
+                    }),
+                    avoidHit !== null &&
+                      badge(h, { label: `Avoid: ${avoidHit}`, variant: 'destructive-light' }),
+                  ),
+                  h.view.style({ flexDirection: 'row', flexWrap: 'wrap', gap: smallGap }).children(
+                    button(h, {
+                      label: 'Vote in',
+                      variant: myVote === 'yes' ? 'secondary' : 'outline',
+                      size: 'sm',
+                      onPress: Messages.FondMessage.CastMealVote({
+                        recipeId: recipe.id,
+                        vote: 'yes',
+                      }),
+                    }),
+                    button(h, {
+                      label: 'Craving',
+                      variant: myVote === 'craving' ? 'secondary' : 'outline',
+                      size: 'sm',
+                      onPress: Messages.FondMessage.CastMealVote({
+                        recipeId: recipe.id,
+                        vote: 'craving',
+                      }),
+                    }),
+                    button(h, {
+                      label: 'Pass',
+                      variant: myVote === 'no' ? 'destructive' : 'ghost',
+                      size: 'sm',
+                      onPress: Messages.FondMessage.CastMealVote({
+                        recipeId: recipe.id,
+                        vote: 'no',
+                      }),
+                    }),
+                  ),
+                ),
+              );
+          }),
+        ),
+  );
+}
+
+export function nativeTrainPanel(h: NativeFondH, state: FondViewState) {
+  const gap = NativeTokens.nativeMetrics.spacing * 3;
+  const smallGap = NativeTokens.nativeMetrics.spacing * 2;
+  const program = state.activeProgram;
+
+  if (!program) {
+    return emptyState(h, {
+      title: 'No training program loaded yet',
+      description: 'Reload the Fond catalog to view your assigned 4-day home program.',
+    });
+  }
+
+  const days = PantryState.WEEKDAY_ORDER.flatMap((weekday) => {
+    const key = program.schedule[weekday];
+    if (!key || key === 'rest') {
+      return [];
+    }
+    const day = program.days[key];
+    return day ? [{ weekday, day }] : [];
+  });
+
+  return h.view.style({ gap }).children(
+    statCard(h, {
+      label: `${state.activeProfile?.name ?? state.activeProfileId} program`,
+      value: program.name,
+      description: program.description,
+      icon: Dumbbell,
+    }),
+    days.map(({ weekday, day }) => {
+      const detail = ProgramDetails.PROGRAM_DAY_DETAILS[day.id];
+      return NativeCard.card(h, { size: 'sm' })
+        .key(`native-train-${weekday}-${day.id}`)
+        .children(
+          h.view.style({ gap: smallGap }).children(
+            h.view
+              .style({
+                flexDirection: 'row',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                gap: smallGap,
+              })
+              .children(
+                Typography.h4(h).children(
+                  `${PantryState.WEEKDAY_LABELS[weekday] ?? weekday} · ${day.name}`,
+                ),
+                badge(h, {
+                  label: day.optional === true ? 'Optional' : day.kind,
+                  variant: day.optional === true ? 'outline' : 'secondary',
+                }),
+              ),
+            detail !== undefined && Typography.muted(h).children(`Muscles: ${detail.muscles}`),
+            detail !== undefined &&
+              NativeList.list(h).children(
+                detail.exercises.map((ex) =>
+                  NativeList.listItem(h)
+                    .key(`${day.id}-${ex.name}`)
+                    .children(
+                      h.view
+                        .style({
+                          flex: 1,
+                          flexDirection: 'row',
+                          justifyContent: 'space-between',
+                          gap: smallGap,
+                        })
+                        .children(
+                          Typography.p(h).children(ex.name),
+                          Typography.muted(h).children(ex.setsReps),
+                        ),
+                    ),
+                ),
+              ),
+          ),
+        );
+    }),
+  );
+}
