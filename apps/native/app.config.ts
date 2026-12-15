@@ -30,11 +30,15 @@ export default function appConfig({ config }: ConfigContext): ExpoConfig {
     ios: {
       ...config.ios,
       bundleIdentifier: development ? 'dev.eggdev.fond.dev' : 'dev.eggdev.fond',
-      buildNumber: config.ios?.buildNumber ?? '8',
+      buildNumber: config.ios?.buildNumber ?? '9',
       usesAppleSignIn: true,
       infoPlist: {
         ...config.ios?.infoPlist,
         ITSAppUsesNonExemptEncryption: false,
+        NSCameraUsageDescription:
+          'Allow Fond to photograph meals and grocery receipts for automatic tracking.',
+        NSPhotoLibraryUsageDescription:
+          'Allow Fond to pick meal and grocery receipt photos from your library.',
       },
     },
     android: {

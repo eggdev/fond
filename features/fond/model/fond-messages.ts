@@ -48,6 +48,7 @@ export const FondMessage = UiSchema.TaggedEnum({
   UpdatedStepsDraft: { value: Schema.String },
   SavedCheckinForm: {},
   CastMealVote: { recipeId: Schema.String, vote: MealVoteSchema },
+  DeletedMealLog: { id: Schema.String },
   ToggledAddMember: { open: Schema.Boolean },
   UpdatedNewMemberName: { value: Schema.String },
   UpdatedNewMemberKcal: { value: Schema.String },

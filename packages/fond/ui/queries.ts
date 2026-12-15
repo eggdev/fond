@@ -2,6 +2,8 @@ import { DailyCheckinById } from '@repo/fond/ui/daily-checkin';
 import { DailyCheckinIds } from '@repo/fond/ui/daily-checkin-ids';
 import { HouseholdProfileById } from '@repo/fond/ui/household-profile';
 import { HouseholdProfileIds } from '@repo/fond/ui/household-profile-ids';
+import { MealLogById } from '@repo/fond/ui/meal-log';
+import { MealLogIds } from '@repo/fond/ui/meal-log-ids';
 import { MealVoteById } from '@repo/fond/ui/meal-vote';
 import { MealVoteIds } from '@repo/fond/ui/meal-vote-ids';
 import { PantryItemById } from '@repo/fond/ui/pantry-item';
@@ -18,4 +20,6 @@ export const FondQueriesLayer = Layer.mergeAll(
   DailyCheckinById.layer,
   MealVoteIds.layer,
   MealVoteById.layer,
+  MealLogIds.layer,
+  MealLogById.layer,
 );

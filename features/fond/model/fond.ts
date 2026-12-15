@@ -7,6 +7,7 @@ import * as UpdateHelpers from '@features/fond/model/fond-update-helpers';
 import { LoadAccountInfo } from '@features/fond/model/load-account-info';
 import { LoadCatalog } from '@features/fond/model/load-catalog';
 import { LoadFondGroups } from '@features/fond/model/load-fond-groups';
+import { MealLogsQuery } from '@features/fond/model/meal-logs-query';
 import { MealVotesQuery } from '@features/fond/model/meal-votes-query';
 import { PantryItemsQuery } from '@features/fond/model/pantry-items-query';
 import { ProfilesQuery } from '@features/fond/model/profiles-query';
@@ -39,6 +40,7 @@ export const fondDefinition = {
     profiles: { query: ProfilesQuery, args: () => ({ spaceId: SPACE_ID }) },
     checkins: { query: CheckinsQuery, args: () => ({ spaceId: SPACE_ID }) },
     mealVotes: { query: MealVotesQuery, args: () => ({ spaceId: SPACE_ID }) },
+    mealLogs: { query: MealLogsQuery, args: () => ({ spaceId: SPACE_ID }) },
     clock: { query: TodayClockQuery, args: () => ({}) },
     rejection: { query: LastRejection, args: () => ({}) },
   },
@@ -197,6 +199,9 @@ export const fondLogic = {
       );
     },
 
+    DeletedMealLog: ($: FondUpdate, { id }: { readonly id: string }) =>
+      $.run(FondMutations.RunFondMutation.make({ action: { kind: 'delete-meal', id } })),
+
     ToggledAddMember: ($: FondUpdate, { open }: { readonly open: boolean }) =>
       $.evolve({ addingMember: open, memberFormError: null }),
 
@@ -278,9 +283,7 @@ export const fondLogic = {
         joinHouseholdError: null,
         joinHouseholdSuccess: null,
       }).run(
-        AccountCommands.RunAccountAction.make({
-          action: { kind: 'join-household', inviteCode },
-        }),
+        AccountCommands.RunAccountAction.make({ action: { kind: 'join-household', inviteCode } }),
       );
     },
 
@@ -305,6 +308,7 @@ export const fondLayers = Layer.mergeAll(
   ProfilesQuery.layer,
   CheckinsQuery.layer,
   MealVotesQuery.layer,
+  MealLogsQuery.layer,
   TodayClockQuery.layer,
   LastRejection.layer,
   LoadCatalog.layer,

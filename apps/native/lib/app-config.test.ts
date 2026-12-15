@@ -14,7 +14,7 @@ test('Expo runtime configuration embeds the explicit API origin and preserves pr
     });
     expect(config.extra).toEqual({ apiOrigin: 'https://api.example.com', projectSetting: true });
     expect(config.ios?.usesAppleSignIn).toBe(true);
-    expect(config.ios?.buildNumber).toBe('8');
+    expect(config.ios?.buildNumber).toBe('9');
   } finally {
     if (previous === undefined) {
       delete process.env['EXPO_PUBLIC_API_ORIGIN'];

@@ -1,6 +1,7 @@
 import type {
   DailyCheckin,
   HouseholdProfile,
+  MealLog,
   MealVote,
   PantryItem,
   PantryLevel,
@@ -52,6 +53,10 @@ export type SaveCheckinInput = Omit<DailyCheckin, 'updatedAt'> & {
 };
 
 export type CastMealVoteInput = Omit<MealVote, 'updatedAt'> & {
+  readonly at: string;
+};
+
+export type LogMealInput = Omit<MealLog, 'createdAt' | 'updatedAt'> & {
   readonly at: string;
 };
 
@@ -179,4 +184,35 @@ export function castVote(existing: MealVote | undefined, input: CastMealVoteInpu
     vote: input.vote,
     updatedAt: input.at,
   };
+}
+
+/** Append-only meal log creation; a repeated ID keeps the existing meal unchanged. */
+export function createdMealLog(existing: MealLog | undefined, input: LogMealInput): MealLog {
+  if (existing !== undefined) {
+    return existing;
+  }
+  return {
+    id: input.id,
+    spaceId: input.spaceId,
+    profileId: input.profileId,
+    date: input.date,
+    mealSlot: input.mealSlot,
+    title: input.title,
+    notes: input.notes,
+    kcal: input.kcal,
+    proteinG: input.proteinG,
+    carbsG: input.carbsG,
+    fatG: input.fatG,
+    source: input.source,
+    createdAt: input.at,
+    updatedAt: input.at,
+  };
+}
+
+/** Removes the requested meal log and leaves any other meal log untouched. */
+export function deletedMealLog(existing: MealLog | undefined, id: string): MealLog | undefined {
+  if (existing !== undefined && existing.id === id) {
+    return undefined;
+  }
+  return existing;
 }

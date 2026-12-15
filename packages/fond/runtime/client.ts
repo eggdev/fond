@@ -1,4 +1,5 @@
 import * as BlueprintCommands from '@repo/fond/commands/blueprint';
+import * as MealsCommands from '@repo/fond/commands/meals';
 import * as PantryCommands from '@repo/fond/commands/pantry';
 import { upsertProfileLocal } from '@repo/fond/commands/profiles';
 import * as Contract from '@repo/fond/contract/fond';
@@ -15,4 +16,6 @@ export const fondClient = Define.clientPackage(Contract.fondContract, [
   upsertProfileLocal,
   BlueprintCommands.saveCheckinLocal,
   BlueprintCommands.castMealVoteLocal,
+  MealsCommands.logMealLocal,
+  MealsCommands.deleteMealLogLocal,
 ]);

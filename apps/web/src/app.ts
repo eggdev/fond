@@ -17,6 +17,7 @@ import { Html, HtmlSubscription } from 'effect/ui/html';
 
 import { LoadSession } from '@/src/load-session';
 import * as Navigation from '@/src/navigation';
+import * as QuickActions from '@/src/quick-actions';
 
 const FondScreen = Component.lazy('FondScreen', async () => {
   const feature = await import('@features/fond/web/fond-screen');
@@ -113,6 +114,7 @@ const AppMessage = UiSchema.TaggedEnum({
   LoadedSession: { user: Schema.Option(AuthTypes.AuthUser) },
   SelectedSection: { section: Navigation.WorkspaceSection },
   ClickedGallery: {},
+  ClickedQuickActions: {},
   ClickedReload: {},
   ClickedSignIn: {},
   ClickedSignUp: {},
@@ -133,12 +135,13 @@ export const App = Html.component({
   model: Schema.Struct({
     route: AppRoute,
     user: Schema.Option(AuthTypes.AuthUser),
+    quickActionsOpenSeq: Schema.Number,
   }),
   message: AppMessage,
 })
   .make({
     init: ($) =>
-      $.set({ route: $.props.route, user: Option.none() }).run(
+      $.set({ route: $.props.route, user: Option.none(), quickActionsOpenSeq: 0 }).run(
         LoadSession.make().pipe(Command.map((user) => AppMessage.LoadedSession({ user }))),
       ),
     update: {
@@ -147,6 +150,8 @@ export const App = Html.component({
       SelectedSection: ($, { section }) =>
         $.run(Router.push(AppRoute, Navigation.routeForSection(section)).pipe(Command.asNoop)),
       ClickedGallery: ($) => $.run(Router.push(AppRoute, AppRoute.Gallery()).pipe(Command.asNoop)),
+      ClickedQuickActions: ($) =>
+        $.evolve({ quickActionsOpenSeq: $.model.quickActionsOpenSeq + 1 }),
       ClickedReload: ($) => $.run(ReloadPage.make()),
       ClickedSignIn: ($) => $.run(OpenAuth.make({ mode: 'sign-in' })),
       ClickedSignUp: ($) => $.run(OpenAuth.make({ mode: 'sign-up' })),
@@ -167,9 +172,10 @@ export const App = Html.component({
       ]),
     ],
     head: ({ model }) => [Head.title(Navigation.titleFor(model.route))],
-    view: (h, { route, user }) => {
+    view: (h, { route, user, quickActionsOpenSeq }) => {
       const onReload = AppMessage.ClickedReload();
       const onSignIn = AppMessage.ClickedSignIn();
+      const onOpenQuickActions = AppMessage.ClickedQuickActions();
       const onSelectSection = (section: Navigation.WorkspaceSection) =>
         AppMessage.SelectedSection({ section });
 
@@ -231,22 +237,28 @@ export const App = Html.component({
         user,
         onSelectSection,
         onSelectGallery: AppMessage.ClickedGallery(),
+        onOpenQuickActions,
       };
 
-      return h.div
-        .class('flex min-h-dvh bg-bg text-fg')
-        .children(
-          skipLink(h),
-          reports,
-          Navigation.webSidebar(h, navOptions),
-          h.div
-            .class('flex min-w-0 flex-1 flex-col')
-            .children(
-              Navigation.webHeader(h, navOptions),
-              h.div.id('main').class('min-w-0 flex-1 pb-20 desktop:pb-0').children(content),
-              Navigation.webTabBar(h, route, onSelectSection),
-            ),
-        );
+      return h.div.class('flex min-h-dvh bg-bg text-fg').children(
+        skipLink(h),
+        reports,
+        Navigation.webSidebar(h, navOptions),
+        h.div
+          .class('flex min-w-0 flex-1 flex-col')
+          .children(
+            Navigation.webHeader(h, navOptions),
+            h.div.id('main').class('min-w-0 flex-1 pb-20 desktop:pb-0').children(content),
+            Navigation.webTabBar(h, route, onSelectSection, onOpenQuickActions),
+          ),
+        QuickActions.WebQuickActions(h, {
+          key: 'quick-actions',
+          props: { openSeq: quickActionsOpenSeq },
+          onEmit: {
+            RequestedAccount: () => AppMessage.SelectedSection({ section: 'account' }),
+          },
+        }),
+      );
     },
   })
   .pipe(

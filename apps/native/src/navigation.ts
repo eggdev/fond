@@ -8,8 +8,9 @@ import * as Theme from '@repo/design-system/ui/native/theme';
 import * as Typography from '@repo/design-system/ui/native/typography';
 import { Effect, Match, Schema } from 'effect';
 import { Command, Component, Router, UiSchema } from 'effect/ui';
-import { CalendarCheck, Dumbbell, Package, UserCircle, UtensilsCrossed } from 'lucide';
+import { CalendarCheck, Dumbbell, Package, Plus, UserCircle, UtensilsCrossed } from 'lucide';
 
+import * as FondNative from '@/lib/fond-native';
 import { OpenGallery } from '@/src/gallery';
 
 const isDev = typeof __DEV__ !== 'undefined' && __DEV__;
@@ -86,11 +87,13 @@ export class SwitchTab extends Command.Service<SwitchTab>()('native/SwitchTab', 
 const NavigationMessage = UiSchema.TaggedEnum({
   ClickedBack: {},
   ClickedGallery: {},
+  ClickedAccount: {},
 });
 
 /**
  * Shared native header bar. Shows a left-aligned route title, omits Back on tab
- * roots, shows Back before the title on nested routes, and keeps Gallery in `__DEV__`.
+ * roots, shows Back before the title on nested routes, keeps Account 1 tap away,
+ * and keeps Gallery in `__DEV__`.
  */
 export const Navigation = Native.component({
   name: 'Navigation',
@@ -98,6 +101,7 @@ export const Navigation = Native.component({
     title: Schema.String,
     canGoBack: Schema.Boolean,
     isTabRoot: Schema.Boolean,
+    activeTab: Schema.optional(Schema.NullOr(TabKey)),
     alert: Schema.optional(Schema.String),
   }),
   model: Schema.Null,
@@ -108,6 +112,7 @@ export const Navigation = Native.component({
     init: () => null,
     update: {
       ClickedGallery: ($) => $.run(OpenGallery.make({})),
+      ClickedAccount: ($) => $.run(SwitchTab.make({ tab: 'account' })),
       ClickedBack: ($) => $.run(Router.Back.make().pipe(Command.asNoop)),
     },
     view: (h) => {
@@ -147,58 +152,98 @@ export const Navigation = Native.component({
                 Typography.h4(h).children(h.props.title),
               ),
             h.props.isTabRoot &&
-              isDev &&
-              button(h, {
-                label: 'Gallery',
-                variant: 'ghost',
-                size: 'sm',
-                onPress: NavigationMessage.ClickedGallery(),
-              }).prop('accessibilityRole', 'link'),
+              h.view
+                .style({
+                  flexDirection: 'row',
+                  alignItems: 'center',
+                  gap: space * 2,
+                })
+                .children(
+                  isDev &&
+                    button(h, {
+                      label: 'Gallery',
+                      variant: 'ghost',
+                      size: 'sm',
+                      onPress: NavigationMessage.ClickedGallery(),
+                    }).prop('accessibilityRole', 'link'),
+                  button(h, {
+                    label: 'Account',
+                    icon: UserCircle,
+                    variant: h.props.activeTab === 'account' ? 'secondary' : 'ghost',
+                    size: 'sm',
+                    onPress: NavigationMessage.ClickedAccount(),
+                  }),
+                ),
           ),
       );
     },
   })
-  .pipe(Component.provide(Router.Back.layer), Component.provide(OpenGallery.layer));
+  .pipe(
+    Component.provide(Router.Back.layer),
+    Component.provide(OpenGallery.layer),
+    Component.provide(SwitchTab.layer),
+  );
 
 const TabBarMessage = UiSchema.TaggedEnum({
   SelectedTab: { tab: TabKey },
+  PressedQuickActions: {},
 });
+
+const TabBarEvents = UiSchema.TaggedEnum({
+  RequestedQuickActions: {},
+});
+
+const PlaySelectionHaptic = Command.make('native/PlaySelectionHaptic', {}, () =>
+  Effect.sync(() => FondNative.playHaptic('selection')).pipe(Effect.as(Component.noop)),
+);
 
 const TAB_ITEMS: ReadonlyArray<{
   readonly key: TabKey;
   readonly label: string;
   readonly icon: typeof CalendarCheck;
+  readonly systemImage: string;
 }> = [
-  { key: 'today', label: 'Today', icon: CalendarCheck },
-  { key: 'pantry', label: 'Pantry', icon: Package },
-  { key: 'meals', label: 'Meals', icon: UtensilsCrossed },
-  { key: 'train', label: 'Train', icon: Dumbbell },
-  { key: 'account', label: 'Account', icon: UserCircle },
+  { key: 'today', label: 'Today', icon: CalendarCheck, systemImage: 'calendar.badge.clock' },
+  { key: 'pantry', label: 'Pantry', icon: Package, systemImage: 'shippingbox' },
+  { key: 'meals', label: 'Meals', icon: UtensilsCrossed, systemImage: 'fork.knife' },
+  { key: 'train', label: 'Train', icon: Dumbbell, systemImage: 'dumbbell' },
 ];
 
-/** Docked native bottom tab bar rendered on tab-root routes. */
+/** Docked native bottom tab bar rendered on tab-root routes with Liquid Glass + Quick Actions action. */
 export const AppTabBar = Native.component({
   name: 'AppTabBar',
   props: Schema.Struct({ active: TabKey }),
   model: Schema.Null,
   message: TabBarMessage,
+  events: TabBarEvents,
   reads: Theme.nativeThemeReads,
 })
   .make({
     init: () => null,
     update: {
       SelectedTab: ($, { tab }) => $.run(SwitchTab.make({ tab })),
+      PressedQuickActions: ($) =>
+        $.emit(TabBarEvents.RequestedQuickActions()).run(PlaySelectionHaptic.make()),
     },
     view: (h) =>
       tabBar(h, {
         label: 'Primary navigation',
+        showLabels: true,
         items: TAB_ITEMS.map((item) => ({
           key: item.key,
           label: item.label,
           icon: item.icon,
+          systemImage: item.systemImage,
           active: h.props.active === item.key,
           onPress: TabBarMessage.SelectedTab({ tab: item.key }),
         })),
+        action: {
+          label: 'Quick actions',
+          icon: Plus,
+          systemImage: 'plus',
+          onPress: TabBarMessage.PressedQuickActions(),
+          testID: 'quick-actions',
+        },
       }),
   })
   .pipe(Component.provide(SwitchTab.layer));

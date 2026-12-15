@@ -1,9 +1,21 @@
 import { expect, test } from 'bun:test';
 
 import * as CatalogTypes from '@features/fond/model/catalog-types';
+import * as Fond from '@features/fond/model/fond';
+import * as Messages from '@features/fond/model/fond-messages';
 import * as PantryParser from '@features/fond/model/pantry-parser';
 import * as PantryState from '@features/fond/model/pantry-state';
-import type { HouseholdProfile, PantryItem } from '@repo/fond/contract/fond';
+import * as Contract from '@repo/fond/contract/fond';
+import type { HouseholdProfile, MealLog, PantryItem } from '@repo/fond/contract/fond';
+import { fondClient } from '@repo/fond/runtime/client';
+import * as Auth from '@repo/identity/ui/auth';
+import * as Define from '@repo/sync/contract/define';
+import * as Pool from '@repo/sync/runtime/pool';
+import * as PoolState from '@repo/sync/testing/pool-state';
+import * as Client from '@repo/sync/ui/client';
+import { Effect, Layer } from 'effect';
+import { Component } from 'effect/ui';
+import { TestHost } from 'effect/ui/testing';
 
 test('parsePantryLinesLocal verifies clean matches and flags ambiguous snacks for review', () => {
   const parsed = PantryParser.parsePantryLinesLocal(
@@ -153,6 +165,56 @@ test('deriveFondViewState separates review items, counts zones, and flags avoide
     profiles,
     checkins: [],
     mealVotes: [],
+    mealLogs: [
+      {
+        id: 'meal-1',
+        spaceId: 'general',
+        profileId: 'brendan',
+        date: '2026-12-15',
+        mealSlot: 'lunch',
+        title: 'Chicken rice bowl',
+        notes: '',
+        kcal: 640,
+        proteinG: 52,
+        carbsG: 65,
+        fatG: 16,
+        source: 'photo',
+        createdAt: '2026-12-15T12:00:00Z',
+        updatedAt: '2026-12-15T12:00:00Z',
+      },
+      {
+        id: 'meal-2',
+        spaceId: 'general',
+        profileId: 'brendan',
+        date: '2026-12-15',
+        mealSlot: 'snack',
+        title: 'Greek yogurt bowl',
+        notes: '',
+        kcal: 260,
+        proteinG: 24,
+        carbsG: 28,
+        fatG: 5,
+        source: 'manual',
+        createdAt: '2026-12-15T15:00:00Z',
+        updatedAt: '2026-12-15T15:00:00Z',
+      },
+      {
+        id: 'meal-other-day',
+        spaceId: 'general',
+        profileId: 'brendan',
+        date: '2026-12-14',
+        mealSlot: 'dinner',
+        title: 'Yesterday salmon',
+        notes: '',
+        kcal: 700,
+        proteinG: 48,
+        carbsG: 40,
+        fatG: 32,
+        source: 'manual',
+        createdAt: '2026-12-14T19:00:00Z',
+        updatedAt: '2026-12-14T19:00:00Z',
+      },
+    ] satisfies ReadonlyArray<MealLog>,
     catalog: CatalogTypes.FALLBACK_CATALOG,
     selectedProfileId: '',
     zoneFilter: 'all',
@@ -165,4 +227,59 @@ test('deriveFondViewState separates review items, counts zones, and flags avoide
   expect(state.zoneCounts.freezer).toBe(1);
   expect(state.activeProfileId).toBe('brendan');
   expect(state.isHouseholdEmpty).toBe(false);
+  expect(state.todayMeals).toHaveLength(2);
+  expect(state.todayMacros).toEqual({ kcal: 900, proteinG: 76, carbsG: 93, fatG: 21 });
+});
+
+test('FondScreen deletes a logged meal via DeletedMealLog mutation', async () => {
+  const client = Define.clientOf([fondClient]);
+  const pool = Pool.createPool(
+    client.commands,
+    {
+      records: client.contracts.flatMap((contract) => contract.records),
+      commands: client.contracts.flatMap((contract) => contract.commands),
+    },
+    { stamps: PoolState.testStamps() },
+  );
+  pool.run(Contract.logMeal, {
+    spaceId: 'general',
+    profileId: 'brendan',
+    date: '2026-12-15',
+    mealSlot: 'lunch',
+    title: 'Steak bowl',
+    notes: '',
+    kcal: 720,
+    proteinG: 56,
+    carbsG: 54,
+    fatG: 28,
+    source: 'photo',
+  });
+  const [mealId] = pool.ids(Contract.mealLogRecord);
+  expect(mealId).toBeDefined();
+
+  const FondHarness = Component.define(Fond.fondDefinition)
+    .make({
+      ...Fond.fondLogic,
+      view: (h, model) =>
+        h.el('div').children(String(Fond.fondContent(model, h.queries).state.todayMeals.length)),
+    })
+    .pipe(Component.provide(Fond.fondLayers));
+
+  await Effect.runPromise(
+    Effect.scoped(
+      Effect.gen(function* () {
+        const mounted = yield* TestHost.mount(FondHarness, { section: 'today' });
+        yield* TestHost.settle;
+        expect(pool.ids(Contract.mealLogRecord)).toHaveLength(1);
+
+        mounted.send(Messages.FondMessage.DeletedMealLog({ id: mealId ?? '' }));
+        yield* TestHost.settle;
+        expect(pool.ids(Contract.mealLogRecord)).toHaveLength(0);
+      }),
+    ).pipe(
+      Effect.provide(
+        Layer.mergeAll(TestHost.layer(), Client.ClientSync.layer(pool), Auth.AuthClientNoop),
+      ),
+    ),
+  );
 });

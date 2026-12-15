@@ -73,14 +73,23 @@
           }
         }
       ],
-      "expo-apple-authentication"
+      "expo-apple-authentication",
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "Allow Fond to photograph meals and grocery receipts for automatic tracking.",
+          "photosPermission": "Allow Fond to pick meal and grocery receipt photos from your library."
+        }
+      ]
     ],
     "ios": {
       "bundleIdentifier": "dev.eggdev.fond",
-      "buildNumber": "8",
+      "buildNumber": "9",
       "usesAppleSignIn": true,
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false,
+        "NSCameraUsageDescription": "Allow Fond to photograph meals and grocery receipts for automatic tracking.",
+        "NSPhotoLibraryUsageDescription": "Allow Fond to pick meal and grocery receipt photos from your library.",
         "NSAppTransportSecurity": {
           "NSAllowsLocalNetworking": true,
           "NSExceptionDomains": {

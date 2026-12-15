@@ -103,6 +103,7 @@ export class SeedHousehold extends Command.Service<SeedHousehold>()('fond/SeedHo
                     Client.loadGroup(Contract.profilesOf, spaceId),
                     Client.loadGroup(Contract.checkinsOf, spaceId),
                     Client.loadGroup(Contract.mealVotesOf, spaceId),
+                    Client.loadGroup(Contract.mealLogsOf, spaceId),
                   ],
                   { concurrency: 'unbounded' },
                 ).pipe(

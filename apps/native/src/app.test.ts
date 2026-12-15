@@ -88,9 +88,11 @@ test('native bottom tabs switch routes without Back history and Gallery hides ta
 
         yield* play.expect(button('Back')).toBeAbsent();
         yield* play.expect(tabBar).toExist();
-        for (const label of ['Today', 'Pantry', 'Meals', 'Train', 'Account']) {
+        for (const label of ['Today', 'Pantry', 'Meals', 'Train']) {
           yield* play.expect(tab(label)).toExist();
         }
+        yield* play.expect(button('Quick actions')).toExist();
+        yield* play.expect(button('Account')).toExist();
         expect(play.root.all(tab('Today'))[0]?.props?.['accessibilityState']).toEqual({
           selected: true,
         });
@@ -103,6 +105,48 @@ test('native bottom tabs switch routes without Back history and Gallery hides ta
         expect(play.root.all(tab('Pantry'))[0]?.props?.['accessibilityState']).toEqual({
           selected: true,
         });
+
+        // Header Account button jumps to Account while keeping the bottom tab bar mounted
+        yield* play.fire(button('Account'), 'press', {});
+        yield* TestHost.settle;
+        expect(router.location().route._tag).toBe('Account');
+        yield* play.expect(tabBar).toExist();
+
+        // Quick actions + opens the Neighborhood-style sheet and navigates across modes
+        yield* play.fire(button('Quick actions'), 'press', {});
+        yield* TestHost.settle;
+        yield* play.expect(Locator.text('Quick actions', { exact: true })).toExist();
+        yield* play.expect(button('Ask Fond Agent')).toExist();
+        yield* play.expect(button('Track meal')).toExist();
+        yield* play.expect(button('Add groceries')).toExist();
+        yield* play.expect(button('Agent chat')).toExist();
+
+        yield* play.fire(button('Track meal'), 'press', {});
+        yield* TestHost.settle;
+        yield* play.expect(button('Take photo')).toExist();
+        yield* play.expect(button('Parse with Neon')).toExist();
+
+        yield* play.fire(button('Back'), 'press', {});
+        yield* TestHost.settle;
+        yield* play.fire(button('Add groceries'), 'press', {});
+        yield* TestHost.settle;
+        yield* play.expect(button('Snap receipt')).toExist();
+        yield* play.expect(button('Scan groceries')).toExist();
+
+        yield* play.fire(button('Back'), 'press', {});
+        yield* TestHost.settle;
+        yield* play.fire(button('Ask Fond Agent'), 'press', {});
+        yield* TestHost.settle;
+        yield* play.expect(Locator.text('Fond Agent', { exact: true })).toExist();
+        yield* play.expect(button('Send')).toExist();
+
+        yield* play.fire(button('Close'), 'press', {});
+        yield* TestHost.settle;
+        yield* play.expect(Locator.text('Fond Agent', { exact: true })).toBeAbsent();
+
+        yield* play.fire(tab('Pantry'), 'press', {});
+        yield* TestHost.settle;
+        expect(router.location().route._tag).toBe('Pantry');
 
         yield* router.push(AppRoute.Gallery());
         yield* TestHost.settle;

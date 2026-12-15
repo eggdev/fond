@@ -2321,7 +2321,7 @@
     "@repo/design-system/ui/native/tab-bar": {
       "module": "packages/design-system/ui/tab-bar",
       "host": "native",
-      "components": { "tabBar": [] }
+      "components": { "tabBar": [{ "prop": "showLabels", "values": [] }] }
     },
     "@repo/design-system/ui/native/table": {
       "module": "packages/design-system/ui/table",
@@ -4863,7 +4863,7 @@
     "@repo/design-system/ui/web/tab-bar": {
       "module": "packages/design-system/ui/tab-bar",
       "host": "web",
-      "components": { "tabBar": [] }
+      "components": { "tabBar": [{ "prop": "showLabels", "values": [] }] }
     },
     "@repo/design-system/ui/web/table": {
       "module": "packages/design-system/ui/table",

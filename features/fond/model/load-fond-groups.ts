@@ -3,7 +3,7 @@ import * as Client from '@repo/sync/ui/client';
 import { Effect, Schema } from 'effect';
 import { Command } from 'effect/ui';
 
-/** Loads the four Fond sync groups for a household space on screen mount. */
+/** Loads the five Fond sync groups for a household space on screen mount. */
 export class LoadFondGroups extends Command.Service<LoadFondGroups>()('fond/LoadFondGroups', {
   args: { spaceId: Schema.String },
   mode: 'switch',
@@ -19,6 +19,7 @@ export class LoadFondGroups extends Command.Service<LoadFondGroups>()('fond/Load
               Client.loadGroup(Contract.profilesOf, spaceId),
               Client.loadGroup(Contract.checkinsOf, spaceId),
               Client.loadGroup(Contract.mealVotesOf, spaceId),
+              Client.loadGroup(Contract.mealLogsOf, spaceId),
             ],
             { concurrency: 'unbounded' },
           ).pipe(Effect.provideService(Client.ClientSync, pool), Effect.ignore),

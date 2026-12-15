@@ -31,6 +31,7 @@ function createLoadedPool() {
       Fond.profilesOf.group(Access.generalSpaceId),
       Fond.checkinsOf.group(Access.generalSpaceId),
       Fond.mealVotesOf.group(Access.generalSpaceId),
+      Fond.mealLogsOf.group(Access.generalSpaceId),
     ],
     meta: {},
     pending: [],
@@ -117,9 +118,12 @@ test('renders desktop sidebar, mobile bottom tabBar, main clearance, and switche
         '/pantry',
         '/meals',
         '/train',
-        '/account',
       ]);
       expect(tabLinks[0]?.attrs?.['aria-current']).toBe('page');
+      const tabActionButtons = Locator.elements(primaryNav).filter(
+        (node) => node.tag === 'button' && node.attrs?.['aria-label'] === 'Quick actions',
+      );
+      expect(tabActionButtons).toHaveLength(1);
 
       const sidebarNavLinks = linksIn(sidebar).filter(
         (node) => node.attrs?.['aria-label'] !== undefined,
@@ -180,6 +184,76 @@ test('header shows Sign in / Sign up when signed out and account link when signe
       expect(hrefs).not.toContain('/sign-in');
       expect(hrefs).not.toContain('/sign-up');
       expect(Locator.textOf(accountNav)).toContain('Brendan');
+    }),
+  );
+});
+
+test('opens Quick Actions from shell trigger, switches modes, and routes Account', async () => {
+  const tabQuickAction = Locator.make('tab bar quick actions button', (root) => {
+    const nav = Locator.elements(root).find(
+      (node) => node.tag === 'nav' && node.attrs?.['aria-label'] === 'Primary navigation',
+    );
+    return nav
+      ? Locator.elements(nav).filter(
+          (node) => node.tag === 'button' && node.attrs?.['aria-label'] === 'Quick actions',
+        )
+      : [];
+  });
+
+  await runWithShell('/today', Option.none(), (play) =>
+    Effect.gen(function* () {
+      expect(play.root.all(HtmlLocator.role('dialog'))).toHaveLength(0);
+
+      yield* play.fire(tabQuickAction, 'click');
+      yield* TestHost.settle;
+
+      const menuDialog = play.root.get(HtmlLocator.role('dialog', { name: 'Quick actions' }));
+      expect(Locator.textOf(menuDialog)).toContain('Ask Fond Agent');
+
+      yield* play.fire(HtmlLocator.role('button', { name: 'Track meal' }), 'click');
+      yield* TestHost.settle;
+      const mealDialog = play.root.get(HtmlLocator.role('dialog', { name: 'Track meal' }));
+      expect(Locator.textOf(mealDialog)).toContain('Parse with Neon');
+
+      yield* play.fire(HtmlLocator.role('button', { name: 'Back to quick actions' }), 'click');
+      yield* TestHost.settle;
+
+      yield* play.fire(HtmlLocator.role('button', { name: 'Add groceries' }), 'click');
+      yield* TestHost.settle;
+      const groceryDialog = play.root.get(HtmlLocator.role('dialog', { name: 'Add groceries' }));
+      expect(Locator.textOf(groceryDialog)).toContain('Scan groceries');
+
+      yield* play.fire(HtmlLocator.role('button', { name: 'Back to quick actions' }), 'click');
+      yield* TestHost.settle;
+
+      yield* play.fire(HtmlLocator.role('button', { name: 'Agent chat' }), 'click');
+      yield* TestHost.settle;
+      const chatDialog = play.root.get(HtmlLocator.role('dialog', { name: 'Fond Agent' }));
+      expect(Locator.textOf(chatDialog)).toContain('Try asking Fond Agent');
+
+      yield* play.fire(HtmlLocator.role('button', { name: 'Back to quick actions' }), 'click');
+      yield* TestHost.settle;
+
+      yield* play.fire(HtmlLocator.role('button', { name: 'Account' }), 'click');
+      yield* TestHost.settle;
+      expect(play.root.all(HtmlLocator.role('dialog'))).toHaveLength(0);
+      const sidebar = play.root.get(
+        HtmlLocator.role('complementary', { name: 'Workspace navigation' }),
+      );
+      const accountLink = linksIn(sidebar).find((node) => node.attrs?.['href'] === '/account');
+      expect(accountLink?.attrs?.['aria-current']).toBe('page');
+    }),
+  );
+});
+
+test('renders Today logged meals card with empty prompt and live macro progress', async () => {
+  await runWithShell('/today', Option.none(), (play) =>
+    Effect.sync(() => {
+      const main = play.root.get(byId('main'));
+      const text = Locator.textOf(main);
+      expect(text).toContain("Today's meals");
+      expect(text).toContain('0 / 2250 kcal · 0 / 175g P · 0g C · 0g F');
+      expect(text).toContain('No meals logged yet');
     }),
   );
 });

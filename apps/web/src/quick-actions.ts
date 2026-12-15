@@ -1,0 +1,371 @@
+import { LoadFondGroups } from '@features/fond/model/load-fond-groups';
+import { ParseMealPhoto } from '@features/fond/model/parse-meal-photo';
+import { ParseReceiptPhoto } from '@features/fond/model/parse-receipt-photo';
+import * as QuickActionsCommands from '@features/fond/model/quick-actions-commands';
+import * as QuickActionsLogic from '@features/fond/model/quick-actions-logic';
+import * as Types from '@features/fond/model/quick-actions-types';
+import * as Access from '@repo/access/contract/access';
+import { button } from '@repo/design-system/ui/web/button';
+import { Effect, Schema, Stream } from 'effect';
+import { Command, Component, Subscription, UiSchema } from 'effect/ui';
+import { Html } from 'effect/ui/html';
+import { Camera } from 'lucide';
+
+import * as ChatViews from '@/src/quick-actions-chat';
+import * as ActionViews from '@/src/quick-actions-views';
+
+const SPACE_ID = Access.generalSpaceId;
+
+const PhotoPickOutcome = UiSchema.TaggedEnum({
+  Selected: {
+    base64: Schema.String,
+    mimeType: Schema.String,
+    previewUri: Schema.String,
+    label: Schema.String,
+  },
+  Cancelled: {},
+  Failed: { error: Schema.String },
+});
+type PhotoPickOutcomeType = typeof PhotoPickOutcome.Type;
+
+function readFileAsDataUrl(file: File): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.addEventListener(
+      'load',
+      () =>
+        typeof reader.result === 'string'
+          ? resolve(reader.result)
+          : reject(new Error('Could not read selected image.')),
+      { once: true },
+    );
+    reader.addEventListener('error', () => reject(new Error('Could not read selected image.')), {
+      once: true,
+    });
+    reader.readAsDataURL(file);
+  });
+}
+
+async function decodeSelectedFile(file: File): Promise<PhotoPickOutcomeType> {
+  try {
+    const dataUrl = await readFileAsDataUrl(file);
+    const commaIndex = dataUrl.indexOf(',');
+    const base64 = commaIndex === -1 ? dataUrl : dataUrl.slice(commaIndex + 1);
+    return PhotoPickOutcome.Selected({
+      base64,
+      mimeType: file.type || 'image/jpeg',
+      previewUri: dataUrl,
+      label: file.name || 'Selected photo',
+    });
+  } catch (error: unknown) {
+    return PhotoPickOutcome.Failed({
+      error:
+        error instanceof Error
+          ? error.message
+          : 'Could not read image. Pick another photo and try again.',
+    });
+  }
+}
+
+function openBrowserImagePicker(): Promise<PhotoPickOutcomeType> {
+  if (typeof document === 'undefined') {
+    return Promise.resolve(PhotoPickOutcome.Cancelled());
+  }
+  return new Promise((resolve) => {
+    const fileEl = document.createElement('input');
+    fileEl.type = 'file';
+    fileEl.accept = 'image/*';
+    fileEl.setAttribute('capture', 'environment');
+    let settled = false;
+    const finish = (outcome: PhotoPickOutcomeType) => {
+      if (settled) {
+        return;
+      }
+      settled = true;
+      fileEl.remove();
+      resolve(outcome);
+    };
+    fileEl.addEventListener('cancel', () => finish(PhotoPickOutcome.Cancelled()), { once: true });
+    fileEl.addEventListener(
+      'change',
+      () => {
+        const file = fileEl.files?.[0];
+        if (!file) {
+          finish(PhotoPickOutcome.Cancelled());
+          return;
+        }
+        const handleFile = async () => finish(await decodeSelectedFile(file));
+        void handleFile();
+      },
+      { once: true },
+    );
+    fileEl.click();
+  });
+}
+
+/** Triggers a browser file/camera image picker and returns base64 + data URI. */
+export class PickWebPhoto extends Command.Service<PickWebPhoto>()('web/PickWebPhoto', {
+  success: PhotoPickOutcome,
+  mode: 'switch',
+}) {
+  static readonly layer = this.toLayer(
+    Effect.succeed(() => Effect.promise(() => openBrowserImagePicker())),
+  );
+}
+
+const PhotoPickerMessage = UiSchema.TaggedEnum({
+  Clicked: {},
+  Resolved: { outcome: PhotoPickOutcome },
+});
+
+const PhotoPickerEvents = UiSchema.TaggedEnum({
+  Picked: {
+    base64: Schema.String,
+    mimeType: Schema.String,
+    previewUri: Schema.String,
+    label: Schema.String,
+  },
+  Failed: { error: Schema.String },
+});
+
+const WebPhotoPicker = Html.component({
+  name: 'WebPhotoPicker',
+  props: Schema.Struct({
+    label: Schema.optional(Schema.String),
+    accessibleName: Schema.optional(Schema.String),
+    iconOnly: Schema.Boolean,
+    disabled: Schema.Boolean,
+  }),
+  model: Schema.Null,
+  message: PhotoPickerMessage,
+  events: PhotoPickerEvents,
+})
+  .make({
+    init: () => null,
+    update: {
+      Clicked: ($) =>
+        $.run(
+          PickWebPhoto.make().pipe(
+            Command.map((outcome) => PhotoPickerMessage.Resolved({ outcome })),
+          ),
+        ),
+      Resolved: ($, { outcome }) => {
+        if (outcome._tag === 'Selected') {
+          return $.emit(
+            PhotoPickerEvents.Picked({
+              base64: outcome.base64,
+              mimeType: outcome.mimeType,
+              previewUri: outcome.previewUri,
+              label: outcome.label,
+            }),
+          );
+        }
+        return outcome._tag === 'Failed'
+          ? $.emit(PhotoPickerEvents.Failed({ error: outcome.error }))
+          : $.model;
+      },
+    },
+    view: (h) =>
+      button(h, {
+        ...(h.props.label === undefined ? {} : { label: h.props.label }),
+        ...(h.props.accessibleName === undefined ? {} : { accessibleName: h.props.accessibleName }),
+        icon: Camera,
+        variant: 'secondary',
+        size: h.props.iconOnly ? 'icon-sm' : 'sm',
+        disabled: h.props.disabled,
+        onPress: PhotoPickerMessage.Clicked(),
+      }),
+  })
+  .pipe(Component.provide(PickWebPhoto.layer));
+
+function photoErrorMessage(
+  mode: Types.QuickActionSheetModeType,
+  error: string,
+): Types.QuickActionsMessageType {
+  if (mode === 'track-meal') {
+    return Types.QuickActionsMessage.MealParseFinished({
+      ok: false,
+      meal: null,
+      savedMealId: null,
+      runtime: null,
+      error,
+    });
+  }
+  if (mode === 'add-groceries') {
+    return Types.QuickActionsMessage.ReceiptParseFinished({
+      ok: false,
+      store: null,
+      items: [],
+      savedCount: 0,
+      runtime: null,
+      error,
+    });
+  }
+  return Types.QuickActionsMessage.AgentChatFinished({
+    ok: false,
+    reply: '',
+    executedActions: [],
+    model: null,
+    runtime: null,
+    error,
+  });
+}
+
+function photoButtonFor(
+  h: Html.H<Types.QuickActionsMessageType>,
+  mode: Types.QuickActionSheetModeType,
+  props: {
+    readonly label?: string;
+    readonly accessibleName?: string;
+    readonly iconOnly: boolean;
+    readonly disabled: boolean;
+  },
+) {
+  return WebPhotoPicker(h, {
+    key: `photo-picker-${mode}`,
+    props,
+    onEmit: {
+      Picked: (photo) => Types.QuickActionsMessage.SelectedPhoto(photo),
+      Failed: ({ error }) => photoErrorMessage(mode, error),
+    },
+  });
+}
+
+export const WebQuickActions = Html.component({
+  ...QuickActionsLogic.quickActionsDefinition,
+  name: 'WebQuickActions',
+  props: Schema.Struct({ activeProfileId: Schema.optional(Schema.String), openSeq: Schema.Number }),
+})
+  .make({
+    init: ($) =>
+      $.set(Types.initialQuickActionsModel).run(LoadFondGroups.make({ spaceId: SPACE_ID })),
+    update: {
+      ...QuickActionsLogic.quickActionsLogic.update,
+      SelectedPhoto: ($, payload) => {
+        const photoPatch = {
+          photoBase64: payload.base64,
+          photoMimeType: payload.mimeType,
+          photoPreviewUri: payload.previewUri,
+          photoLabel: payload.label,
+          mealError: null,
+          receiptError: null,
+          chatError: null,
+        };
+        const ctx = QuickActionsLogic.deriveQuickActionsContext(
+          $.model,
+          $.queries,
+          $.props.activeProfileId,
+        );
+        if ($.model.sheetMode === 'track-meal' && !$.model.mealParsing) {
+          return $.evolve({ ...photoPatch, mealParsing: true, mealSuccess: null }).run(
+            ParseMealPhoto.make({
+              spaceId: SPACE_ID,
+              profileId: ctx.activeProfileId,
+              date: ctx.todayDate,
+              mealSlot: $.model.mealSlot,
+              note: $.model.mealNote.trim(),
+              imageBase64: payload.base64,
+              mimeType: payload.mimeType,
+              autoSave: $.model.mealAutoSave,
+            }),
+          );
+        }
+        if ($.model.sheetMode === 'add-groceries' && !$.model.receiptParsing) {
+          return $.evolve({ ...photoPatch, receiptParsing: true, receiptSuccess: null }).run(
+            ParseReceiptPhoto.make({
+              spaceId: SPACE_ID,
+              addedBy: ctx.activeProfileId,
+              note: $.model.receiptNote.trim(),
+              imageBase64: payload.base64,
+              mimeType: payload.mimeType,
+              autoSave: false,
+            }),
+          );
+        }
+        return $.evolve(photoPatch);
+      },
+    },
+    subscriptions: ({ props }) => [
+      props.openSeq > 0 &&
+        Subscription.make('web-quick-actions-open', props.openSeq, () =>
+          Stream.make(Types.QuickActionsMessage.OpenedMenu()),
+        ),
+    ],
+    view: (h, model) => {
+      if (model.sheetMode === 'closed') {
+        return h.div.attr('hidden', '');
+      }
+      const ctx = QuickActionsLogic.deriveQuickActionsContext(
+        model,
+        h.queries,
+        h.props.activeProfileId,
+      );
+      const profileName = ctx.activeProfile?.name ?? 'Household';
+
+      const body = (() => {
+        if (model.sheetMode === 'track-meal') {
+          return ActionViews.renderTrackMealView(
+            h,
+            model,
+            photoButtonFor(h, 'track-meal', {
+              label: 'Take / upload photo',
+              iconOnly: false,
+              disabled: model.mealParsing,
+            }),
+          );
+        }
+        if (model.sheetMode === 'add-groceries') {
+          return ActionViews.renderAddGroceriesView(
+            h,
+            model,
+            ctx.selectedReceiptCount,
+            photoButtonFor(h, 'add-groceries', {
+              label: 'Take / upload receipt',
+              iconOnly: false,
+              disabled: model.receiptParsing,
+            }),
+          );
+        }
+        if (model.sheetMode === 'agent-chat') {
+          return ChatViews.renderAgentChatView(h, {
+            model,
+            activeProfileName: profileName,
+            photoButton: photoButtonFor(h, 'agent-chat', {
+              accessibleName: 'Attach photo',
+              iconOnly: true,
+              disabled: model.chatSending,
+            }),
+          });
+        }
+        return ChatViews.renderMenuView(h);
+      })();
+
+      return h.div
+        .class(
+          'fixed inset-0 z-50 flex items-end justify-center bg-bg/70 p-3 backdrop-blur-sm desktop:items-center',
+        )
+        .on('keydown', ({ key }) =>
+          key === 'Escape' ? Types.QuickActionsMessage.ClosedSheet() : undefined,
+        )
+        .children(
+          h.div
+            .attr('aria-hidden', 'true')
+            .class('fixed inset-0')
+            .on('click', Types.QuickActionsMessage.ClosedSheet()),
+          h.div
+            .attrs({
+              role: 'dialog',
+              'aria-modal': 'true',
+              'aria-label': ChatViews.MODE_TITLES[model.sheetMode],
+            })
+            .class(
+              'relative z-10 flex max-h-full w-full max-w-lg flex-col overflow-hidden rounded-surface border border-line bg-surface-raised shadow-raised',
+            )
+            .children(
+              ChatViews.renderSheetHeader(h, model.sheetMode, profileName),
+              h.div.class('min-h-0 flex-1 overflow-y-auto p-4').children(body),
+            ),
+        );
+    },
+  })
+  .pipe(Component.provide(QuickActionsCommands.QuickActionsCommandsLayer));

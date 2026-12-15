@@ -17,6 +17,7 @@ import { Command, Component, Router, RouterStack, UiSchema } from 'effect/ui';
 
 import { Gallery } from '@/src/gallery';
 import * as NavigationUi from '@/src/navigation';
+import { QuickActionsSheet } from '@/src/quick-actions';
 
 const NotFoundMessage = UiSchema.TaggedEnum({ ClickedHome: {} });
 const NotFound = Native.component({
@@ -48,8 +49,16 @@ const NotFound = Native.component({
     ),
 });
 
+const AppModel = Schema.Struct({
+  stack: RouterStack.Stack(AppRoute),
+  quickActionsOpen: Schema.Boolean,
+});
+
 const Message = UiSchema.TaggedEnum({
   Navigated: { navigation: RouterStack.Navigation(AppRoute) },
+  OpenedQuickActions: {},
+  ClosedQuickActions: {},
+  RequestedAccount: {},
 });
 
 export const App = Native.component({
@@ -58,18 +67,26 @@ export const App = Native.component({
   props: Schema.Struct({
     stack: RouterStack.Stack(AppRoute),
   }),
-  model: RouterStack.Stack(AppRoute),
+  model: AppModel,
   message: Message,
 })
   .make({
-    init: ($) => $.props.stack,
+    init: ($) => ({ stack: $.props.stack, quickActionsOpen: false }),
     update: {
-      Navigated: ($, { navigation }) => $.set(RouterStack.follow(AppRoute, $.model, navigation)),
+      Navigated: ($, { navigation }) =>
+        $.evolve({ stack: RouterStack.follow(AppRoute, $.model.stack, navigation) }),
+      OpenedQuickActions: ($) => $.evolve({ quickActionsOpen: true }),
+      ClosedQuickActions: ($) => $.evolve({ quickActionsOpen: false }),
+      RequestedAccount: ($) =>
+        $.evolve({ quickActionsOpen: false }).run(NavigationUi.SwitchTab.make({ tab: 'account' })),
     },
     subscriptions: ({ model }) => [
-      RouterStack.subscription(AppRoute, model, (navigation) => Message.Navigated({ navigation })),
+      RouterStack.subscription(AppRoute, model.stack, (navigation) =>
+        Message.Navigated({ navigation }),
+      ),
     ],
-    view: (h, stack) => {
+    view: (h, model) => {
+      const { stack } = model;
       const current = stack.at(-1) ?? stack[0];
       const activeTab = NavigationUi.activeTabForRoute(current.route);
 
@@ -81,6 +98,7 @@ export const App = Native.component({
                 title: NavigationUi.routeTitle(current.route),
                 canGoBack: stack.length > 1,
                 isTabRoot: activeTab !== null,
+                activeTab,
                 ...(AsyncResult.isSuccess(h.queries.reports) &&
                   h.queries.reports.value.length > 0 && {
                     alert: h.queries.reports.value.join(' '),
@@ -109,12 +127,25 @@ export const App = Native.component({
                   }),
                 ),
             }),
-            activeTab !== null && NavigationUi.AppTabBar(h, { props: { active: activeTab } }),
+            activeTab !== null &&
+              NavigationUi.AppTabBar(h, {
+                props: { active: activeTab },
+                onEmit: {
+                  RequestedQuickActions: () => Message.OpenedQuickActions(),
+                },
+              }),
+            QuickActionsSheet(h, {
+              props: { open: model.quickActionsOpen },
+              onEmit: {
+                Closed: () => Message.ClosedQuickActions(),
+                RequestedAccount: () => Message.RequestedAccount(),
+              },
+            }),
           ),
       });
     },
   })
-  .pipe(Component.provide(Reports.layer));
+  .pipe(Component.provide(Reports.layer), Component.provide(NavigationUi.SwitchTab.layer));
 
 /**
  * Runs `mount` under the app's Router for as long as the app runs.

@@ -24,6 +24,9 @@ const profileIdField = Fields.text({ max: 80, min: 1 });
 const dateField = Fields.text({ max: 20, min: 1 });
 const recipeIdField = Fields.text({ max: 120, min: 1 });
 const voteField = Fields.oneOf('yes', 'no', 'craving');
+const mealSlotField = Fields.oneOf('breakfast', 'lunch', 'dinner', 'snack');
+const mealLogSourceField = Fields.oneOf('photo', 'agent', 'manual', 'recipe');
+const mealNotesField = Fields.text({ max: 600 });
 
 export type PantryStorage = 'freezer' | 'fridge' | 'pantry' | 'counter';
 export type PantryLevel = 'full' | 'mostly' | 'half' | 'low' | 'out';
@@ -31,6 +34,8 @@ export type PantryMatchStatus = 'verified' | 'needs-review' | 'custom';
 export type HouseholdRole = 'owner' | 'member';
 export type BlueprintPhase = 'cut' | 'recomp' | 'bulk' | 'maintain';
 export type MealVoteChoice = 'yes' | 'no' | 'craving';
+export type MealSlot = 'breakfast' | 'lunch' | 'dinner' | 'snack';
+export type MealLogSource = 'photo' | 'agent' | 'manual' | 'recipe';
 
 const pantryFields = {
   itemId: itemIdField,
@@ -86,6 +91,19 @@ const mealVoteFields = {
   vote: voteField,
 } as const;
 
+const mealLogFields = {
+  profileId: profileIdField,
+  date: dateField,
+  mealSlot: mealSlotField,
+  title: displayNameField,
+  notes: mealNotesField,
+  kcal: 'integer',
+  proteinG: 'integer',
+  carbsG: 'integer',
+  fatG: 'integer',
+  source: mealLogSourceField,
+} as const;
+
 /** One tracked lot in the household kitchen pantry, scoped to a space. */
 export const pantryItemRecord = ContractRecord.record('PantryItem', {
   fields: {
@@ -125,6 +143,19 @@ export const mealVoteRecord = ContractRecord.record('MealVote', {
   groups: [Access.spaceGroup.by('spaceId')],
 });
 export type MealVote = RowOf<typeof mealVoteRecord>;
+
+/** One logged meal with calories and macros for a household profile. */
+export const mealLogRecord = ContractRecord.record('MealLog', {
+  fields: {
+    id: 'string',
+    spaceId: 'string',
+    ...mealLogFields,
+    createdAt: 'string',
+    updatedAt: 'string',
+  },
+  groups: [Access.spaceGroup.by('spaceId')],
+});
+export type MealLog = RowOf<typeof mealLogRecord>;
 
 export const pantryOf = ContractRecord.load(
   'fond/pantry-of-space',
@@ -170,6 +201,18 @@ export const mealVotesOf = ContractRecord.load(
     tool: {
       says: 'List weekly meal votes of a household space.',
       fields: ['weekOf', 'profileId', 'recipeId', 'vote'],
+    },
+  },
+);
+
+export const mealLogsOf = ContractRecord.load(
+  'fond/meal-logs-of-space',
+  mealLogRecord,
+  Access.spaceGroup,
+  {
+    tool: {
+      says: 'List logged meals of a household space.',
+      fields: ['profileId', 'date', 'mealSlot', 'title', 'kcal', 'proteinG'],
     },
   },
 );
@@ -272,6 +315,34 @@ export const castMealVote = ContractCommand.command('fond/cast-meal-vote', {
   },
 });
 
+/** Logs a meal with calories and macros for a household profile. */
+export const logMeal = ContractCommand.command('fond/log-meal', {
+  input: { id: 'new-id', spaceId: 'string', ...mealLogFields, at: 'now' },
+  waits: 'local',
+  access: 'group',
+  refuses: [],
+  tool: {
+    does: 'adds',
+    idempotent: true,
+    closed: true,
+    says: 'Log a meal with calories and macros for a household profile.',
+  },
+});
+
+/** Deletes one logged meal by ID. */
+export const deleteMealLog = ContractCommand.command('fond/delete-meal-log', {
+  input: { id: 'string', at: 'now' },
+  waits: 'local',
+  access: 'group',
+  refuses: [],
+  tool: {
+    does: 'removes',
+    idempotent: true,
+    closed: true,
+    says: 'Delete a logged meal by ID.',
+  },
+});
+
 export const fondCatalogRoute = route('fond/catalog', {
   method: 'GET',
   path: '/api/fond/catalog',
@@ -300,8 +371,35 @@ export const fondCalendarRoute = route('fond/calendar', {
   says: 'Calendar apps subscribe to the household training and meal blueprint iCalendar feed.',
 });
 
+export const fondParseMealPhotoRoute = route('fond/parse-meal-photo', {
+  method: 'POST',
+  path: '/api/fond/photo/meal',
+  body: 'none',
+  says: 'A household member uploads a meal photo or description for Gemini 4 Neon macro estimation and optional logging.',
+});
+
+export const fondParseReceiptPhotoRoute = route('fond/parse-receipt-photo', {
+  method: 'POST',
+  path: '/api/fond/photo/receipt',
+  body: 'none',
+  says: 'A household member uploads a grocery receipt or haul photo for Gemini 4 Neon extraction and pantry catalog matching.',
+});
+
+export const fondAgentChatRoute = route('fond/agent-chat', {
+  method: 'POST',
+  path: '/api/fond/agent/chat',
+  body: 'none',
+  says: 'A household member chats with the Gemini 4 Neon kitchen and nutrition coach to answer questions and take synced household actions.',
+});
+
 export const fondContract = Define.defineContract('fond', {
-  records: [pantryItemRecord, householdProfileRecord, dailyCheckinRecord, mealVoteRecord],
+  records: [
+    pantryItemRecord,
+    householdProfileRecord,
+    dailyCheckinRecord,
+    mealVoteRecord,
+    mealLogRecord,
+  ],
   commands: [
     addPantryItem,
     updatePantryItem,
@@ -309,9 +407,19 @@ export const fondContract = Define.defineContract('fond', {
     upsertProfile,
     saveCheckin,
     castMealVote,
+    logMeal,
+    deleteMealLog,
   ],
-  loads: [pantryOf, profilesOf, checkinsOf, mealVotesOf],
+  loads: [pantryOf, profilesOf, checkinsOf, mealVotesOf, mealLogsOf],
   jobs: [],
-  routes: [fondCatalogRoute, fondParsePantryRoute, fondSeedRoute, fondCalendarRoute],
+  routes: [
+    fondCatalogRoute,
+    fondParsePantryRoute,
+    fondSeedRoute,
+    fondCalendarRoute,
+    fondParseMealPhotoRoute,
+    fondParseReceiptPhotoRoute,
+    fondAgentChatRoute,
+  ],
   workflows: [],
 });

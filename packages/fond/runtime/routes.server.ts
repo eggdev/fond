@@ -15,7 +15,7 @@ import type { HttpServerRequest } from 'effect/http';
 
 const DEFAULT_ORGANIZATION_ID = 'org-dev';
 
-function resolveOrganizationId(
+export function resolveOrganizationId(
   request: HttpServerRequest.HttpServerRequest,
 ): Effect.Effect<Option.Option<string>> {
   return Effect.gen(function* () {

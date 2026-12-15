@@ -9,6 +9,7 @@ import type { PantryZoneFilter } from '@features/fond/model/fond-messages';
 import type {
   DailyCheckin,
   HouseholdProfile,
+  MealLog,
   MealVote,
   PantryItem,
   PantryLevel,
@@ -72,6 +73,13 @@ export type FondViewState = {
   readonly todayDate: string;
   readonly weekOf: string;
   readonly todayCheckin: DailyCheckin | null;
+  readonly todayMeals: ReadonlyArray<MealLog>;
+  readonly todayMacros: {
+    readonly kcal: number;
+    readonly proteinG: number;
+    readonly carbsG: number;
+    readonly fatG: number;
+  };
   readonly weekVotes: ReadonlyArray<MealVote>;
   readonly recipeMatches: ReadonlyArray<RecipeMatch>;
   readonly readyRecipesCount: number;
@@ -144,6 +152,7 @@ export function deriveFondViewState(input: {
   readonly profiles: ReadonlyArray<HouseholdProfile>;
   readonly checkins: ReadonlyArray<DailyCheckin>;
   readonly mealVotes: ReadonlyArray<MealVote>;
+  readonly mealLogs: ReadonlyArray<MealLog>;
   readonly catalog: FondCatalogPayload;
   readonly selectedProfileId: string;
   readonly zoneFilter: PantryZoneFilter;
@@ -182,6 +191,21 @@ export function deriveFondViewState(input: {
       (entry) => entry.profileId === activeProfileId && entry.date === input.todayDate,
     ) ?? null;
 
+  const todayMeals = input.mealLogs.filter(
+    (meal) => meal.profileId === activeProfileId && meal.date === input.todayDate,
+  );
+  let kcal = 0;
+  let proteinG = 0;
+  let carbsG = 0;
+  let fatG = 0;
+  for (const meal of todayMeals) {
+    kcal += meal.kcal;
+    proteinG += meal.proteinG;
+    carbsG += meal.carbsG;
+    fatG += meal.fatG;
+  }
+  const todayMacros = { kcal, proteinG, carbsG, fatG };
+
   const weekVotes = input.mealVotes.filter((vote) => vote.weekOf === input.weekOf);
   const recipeMatches = CatalogTypes.scoreRecipesAgainstPantry(
     input.catalog.recipes,
@@ -209,6 +233,8 @@ export function deriveFondViewState(input: {
     todayDate: input.todayDate,
     weekOf: input.weekOf,
     todayCheckin,
+    todayMeals,
+    todayMacros,
     weekVotes,
     recipeMatches,
     readyRecipesCount,

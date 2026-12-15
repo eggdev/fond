@@ -7,7 +7,16 @@ import { tabBar } from '@repo/design-system/ui/web/tab-bar';
 import type { AuthUser } from '@repo/identity/types/auth';
 import { Match, Option, Schema } from 'effect';
 import type { Html } from 'effect/ui/html';
-import { CalendarCheck, Dumbbell, LayoutGrid, Package, UserCircle, UtensilsCrossed } from 'lucide';
+import {
+  CalendarCheck,
+  Dumbbell,
+  LayoutGrid,
+  Package,
+  Plus,
+  Sparkles,
+  UserCircle,
+  UtensilsCrossed,
+} from 'lucide';
 
 export const APP_NAME = 'Fond';
 
@@ -28,6 +37,9 @@ export const WORKSPACE_DESTINATIONS: ReadonlyArray<WorkspaceDestination> = [
   { key: 'train', label: 'Train', icon: Dumbbell, href: AppRoute.Train.href() },
   { key: 'account', label: 'Account', icon: UserCircle, href: AppRoute.Account.href() },
 ];
+
+export const PRIMARY_TAB_DESTINATIONS: ReadonlyArray<WorkspaceDestination> =
+  WORKSPACE_DESTINATIONS.filter((dest) => dest.key !== 'account');
 
 export function routeForSection(section: WorkspaceSection): typeof AppRoute.Type {
   return Match.value(section).pipe(
@@ -109,6 +121,7 @@ type ShellNavHandlers<M> = {
   readonly user: Option.Option<AuthUser>;
   readonly onSelectSection: (section: WorkspaceSection) => M;
   readonly onSelectGallery: M;
+  readonly onOpenQuickActions: M;
 };
 
 export function webSidebar<M>(h: Html.H<M>, options: ShellNavHandlers<M>) {
@@ -211,6 +224,13 @@ export function webHeader<M>(h: Html.H<M>, options: ShellNavHandlers<M>) {
         .attr('aria-label', 'Account')
         .class('flex items-center gap-2')
         .children(
+          button(h, {
+            label: 'Quick actions',
+            icon: Sparkles,
+            variant: 'secondary',
+            size: 'sm',
+            onPress: options.onOpenQuickActions,
+          }),
           !isGallery &&
             button(h, {
               label: 'Gallery',
@@ -269,13 +289,14 @@ export function webTabBar<M>(
   h: Html.H<M>,
   route: typeof AppRoute.Type,
   onSelectSection: (section: WorkspaceSection) => M,
+  onOpenQuickActions: M,
 ) {
   const activeSection = activeSectionFor(route);
 
   return h.div.class('fixed inset-x-0 bottom-0 z-30 desktop:hidden').children(
     tabBar(h, {
       label: 'Primary navigation',
-      items: WORKSPACE_DESTINATIONS.map((dest) => ({
+      items: PRIMARY_TAB_DESTINATIONS.map((dest) => ({
         key: dest.key,
         label: dest.label,
         icon: dest.icon,
@@ -283,6 +304,11 @@ export function webTabBar<M>(
         href: dest.href,
         onPress: onSelectSection(dest.key),
       })),
+      action: {
+        label: 'Quick actions',
+        icon: Plus,
+        onPress: onOpenQuickActions,
+      },
     }),
   );
 }

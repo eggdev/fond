@@ -2,6 +2,7 @@ import * as Native from '@effect/ui-native/Native';
 import { TestDevice } from '@effect/ui-native/testing';
 import * as Fond from '@features/fond/model/fond';
 import { FondScreen } from '@features/fond/native/fond-screen';
+import * as Access from '@repo/access/contract/access';
 import * as Theme from '@repo/design-system/ui/native/theme';
 import * as Contract from '@repo/fond/contract/fond';
 import { fondClient } from '@repo/fond/runtime/client';
@@ -11,7 +12,7 @@ import * as Define from '@repo/sync/contract/define';
 import * as Pool from '@repo/sync/runtime/pool';
 import * as PoolState from '@repo/sync/testing/pool-state';
 import * as Client from '@repo/sync/ui/client';
-import { Effect, Layer, Option, Schema } from 'effect';
+import { Clock, Effect, Layer, Option, Schema } from 'effect';
 import { Locator, Play, TestHost } from 'effect/ui/testing';
 import { expect, test } from 'vitest';
 
@@ -192,6 +193,69 @@ test('the account section displays user and household info, validates invite cod
           TestDevice.layer('ios'),
           Client.ClientSync.layer(pool),
           mockAuthLayer,
+        ),
+      ),
+    ),
+  );
+});
+
+test("the today section renders Today's meals empty state, live macro totals, and meal removal", async () => {
+  const pool = createFondPool();
+  await Effect.runPromise(
+    Effect.scoped(
+      Effect.gen(function* () {
+        const nowMs = yield* Clock.currentTimeMillis;
+        const todayDate = new Date(nowMs).toISOString().slice(0, 10);
+        const play = yield* Play.make(Root, { section: 'today' });
+        yield* TestHost.settle;
+
+        expect(play.root.all(Locator.text("Today's meals", { exact: true }))).toHaveLength(1);
+        expect(
+          play.root.all(
+            Locator.text(
+              'No meals logged yet — tap + below to snap a meal photo or ask Fond Agent.',
+              { exact: true },
+            ),
+          ),
+        ).toHaveLength(1);
+
+        yield* Client.runCommand(Contract.logMeal, {
+          spaceId: Access.generalSpaceId,
+          profileId: 'brendan',
+          date: todayDate,
+          mealSlot: 'lunch',
+          title: 'Chicken rice bowl',
+          notes: 'Extra greens',
+          kcal: 540,
+          proteinG: 48,
+          carbsG: 52,
+          fatG: 14,
+          source: 'photo',
+        });
+        yield* TestHost.settle;
+
+        expect(play.root.all(Locator.text('Chicken rice bowl', { exact: true }))).toHaveLength(1);
+        expect(
+          play.root.all(
+            Locator.text('540 / 2250 kcal · 48 / 175g P · C 52g · F 14g', { exact: true }),
+          ),
+        ).toHaveLength(1);
+        expect(
+          play.root.all(Locator.text('540 kcal · 48g P · 52g C · 14g F', { exact: true })),
+        ).toHaveLength(1);
+
+        yield* play.fire(buttonByLabel('Remove Chicken rice bowl'), 'press', {});
+        yield* TestHost.settle;
+        expect(pool.ids(Contract.mealLogRecord)).toHaveLength(0);
+        expect(play.root.all(Locator.text('Chicken rice bowl', { exact: true }))).toHaveLength(0);
+      }),
+    ).pipe(
+      Effect.provide(
+        Layer.mergeAll(
+          TestHost.layer(),
+          TestDevice.layer('ios'),
+          Client.ClientSync.layer(pool),
+          Auth.AuthClientNoop,
         ),
       ),
     ),

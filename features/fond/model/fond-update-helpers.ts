@@ -4,6 +4,7 @@ import * as PantryState from '@features/fond/model/pantry-state';
 import type {
   DailyCheckin,
   HouseholdProfile,
+  MealLog,
   MealVote,
   PantryItem,
 } from '@repo/fond/contract/fond';
@@ -18,6 +19,7 @@ export type FondQuerySnapshot = {
   readonly profiles: AsyncResult.AsyncResult<ReadonlyArray<HouseholdProfile>, unknown>;
   readonly checkins: AsyncResult.AsyncResult<ReadonlyArray<DailyCheckin>, unknown>;
   readonly mealVotes: AsyncResult.AsyncResult<ReadonlyArray<MealVote>, unknown>;
+  readonly mealLogs: AsyncResult.AsyncResult<ReadonlyArray<MealLog>, unknown>;
   readonly clock: AsyncResult.AsyncResult<
     { readonly todayDate: string; readonly weekOf: string },
     unknown
@@ -52,6 +54,7 @@ export function deriveFondContent(model: FondModelType, queries: FondQuerySnapsh
   const profiles = AsyncResult.isSuccess(queries.profiles) ? queries.profiles.value : [];
   const checkins = AsyncResult.isSuccess(queries.checkins) ? queries.checkins.value : [];
   const mealVotes = AsyncResult.isSuccess(queries.mealVotes) ? queries.mealVotes.value : [];
+  const mealLogs = AsyncResult.isSuccess(queries.mealLogs) ? queries.mealLogs.value : [];
   const { todayDate, weekOf } = readClock(queries);
   const maybeRejection = AsyncResult.isSuccess(queries.rejection)
     ? Option.fromNullishOr(queries.rejection.value)
@@ -67,6 +70,7 @@ export function deriveFondContent(model: FondModelType, queries: FondQuerySnapsh
       profiles,
       checkins,
       mealVotes,
+      mealLogs,
       catalog: model.catalog,
       selectedProfileId: model.activeProfileId,
       zoneFilter: model.zoneFilter,

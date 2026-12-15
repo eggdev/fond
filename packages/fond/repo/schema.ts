@@ -1,6 +1,8 @@
 import type {
   BlueprintPhase,
   HouseholdRole,
+  MealLogSource,
+  MealSlot,
   MealVoteChoice,
   PantryLevel,
   PantryMatchStatus,
@@ -14,6 +16,8 @@ const PantryMatchStatusSchema = Schema.Literals(['verified', 'needs-review', 'cu
 const HouseholdRoleSchema = Schema.Literals(['owner', 'member']);
 const BlueprintPhaseSchema = Schema.Literals(['cut', 'recomp', 'bulk', 'maintain']);
 const MealVoteChoiceSchema = Schema.Literals(['yes', 'no', 'craving']);
+const MealSlotSchema = Schema.Literals(['breakfast', 'lunch', 'dinner', 'snack']);
+const MealLogSourceSchema = Schema.Literals(['photo', 'agent', 'manual', 'recipe']);
 
 /** Raw SQLite row shape for `pantry_item`. */
 export const PantryItemDbRow = Schema.Struct({
@@ -164,5 +168,43 @@ export type MealVoteRow = {
   readonly profileId: string;
   readonly recipeId: string;
   readonly vote: MealVoteChoice;
+  readonly updatedAt: Date;
+};
+
+/** Raw SQLite row shape for `meal_log`. */
+export const MealLogDbRow = Schema.Struct({
+  id: Schema.String,
+  organization_id: Schema.String,
+  space_id: Schema.String,
+  profile_id: Schema.String,
+  date: Schema.String,
+  meal_slot: MealSlotSchema,
+  title: Schema.String,
+  notes: Schema.String,
+  kcal: Schema.Number,
+  protein_g: Schema.Number,
+  carbs_g: Schema.Number,
+  fat_g: Schema.Number,
+  source: MealLogSourceSchema,
+  created_at: Schema.Number,
+  updated_at: Schema.Number,
+});
+export type MealLogDbRow = typeof MealLogDbRow.Type;
+
+export type MealLogRow = {
+  readonly id: string;
+  readonly organizationId: string;
+  readonly spaceId: string;
+  readonly profileId: string;
+  readonly date: string;
+  readonly mealSlot: MealSlot;
+  readonly title: string;
+  readonly notes: string;
+  readonly kcal: number;
+  readonly proteinG: number;
+  readonly carbsG: number;
+  readonly fatG: number;
+  readonly source: MealLogSource;
+  readonly createdAt: Date;
   readonly updatedAt: Date;
 };

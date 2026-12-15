@@ -1,7 +1,9 @@
 import * as BlueprintServer from '@repo/fond/commands/blueprint.server';
+import * as MealsServer from '@repo/fond/commands/meals.server';
 import * as PantryServer from '@repo/fond/commands/pantry.server';
 import { upsertProfileServer } from '@repo/fond/commands/profiles.server';
 import * as Contract from '@repo/fond/contract/fond';
+import * as AgentRoutes from '@repo/fond/runtime/agent-routes.server';
 import * as FondRoutes from '@repo/fond/runtime/routes.server';
 import type { SqlDatabase } from '@repo/sync/service/database';
 import { migratePackage } from '@repo/sync/service/migrations';
@@ -24,6 +26,8 @@ export const fondServer = ServerPackage.serverPackage(Contract.fondContract, {
     upsertProfileServer,
     BlueprintServer.saveCheckinServer,
     BlueprintServer.castMealVoteServer,
+    MealsServer.logMealServer,
+    MealsServer.deleteMealLogServer,
   ],
   jobs: [],
   routes: [
@@ -31,6 +35,9 @@ export const fondServer = ServerPackage.serverPackage(Contract.fondContract, {
     FondRoutes.fondParsePantryRouteHandler,
     FondRoutes.fondSeedRouteHandler,
     FondRoutes.fondCalendarRouteHandler,
+    AgentRoutes.fondParseMealPhotoRouteHandler,
+    AgentRoutes.fondParseReceiptPhotoRouteHandler,
+    AgentRoutes.fondAgentChatRouteHandler,
   ],
   migrate: migrateFond,
 });

@@ -11,12 +11,13 @@ import * as NativeCard from '@repo/design-system/ui/native/card';
 import * as NativeCheckbox from '@repo/design-system/ui/native/checkbox';
 import { emptyState } from '@repo/design-system/ui/native/empty-state';
 import * as NativeList from '@repo/design-system/ui/native/list';
+import { sectionHeader } from '@repo/design-system/ui/native/section-header';
 import { statCard } from '@repo/design-system/ui/native/stat-card';
 import { switchControl } from '@repo/design-system/ui/native/switch';
 import { textField } from '@repo/design-system/ui/native/text-field';
 import type { ThemedH } from '@repo/design-system/ui/native/theme';
 import * as Typography from '@repo/design-system/ui/native/typography';
-import type { DailyCheckin } from '@repo/fond/contract/fond';
+import type { DailyCheckin, MealLog } from '@repo/fond/contract/fond';
 import { Array } from 'effect';
 import { Dumbbell, Flame, Footprints, Target } from 'lucide';
 
@@ -117,6 +118,66 @@ function nativeBiometricsCard(h: NativeFondH, model: FondModelType, checkin: Dai
   );
 }
 
+function nativeMealRow(h: NativeFondH, meal: MealLog) {
+  const smallGap = NativeTokens.nativeMetrics.spacing * 2;
+  return NativeList.listItem(h)
+    .key(`native-meal-${meal.id}`)
+    .children(
+      h.view.style({ flex: 1, gap: smallGap }).children(
+        h.view
+          .style({
+            flexDirection: 'row',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: smallGap,
+          })
+          .children(
+            h.view
+              .style({ flex: 1, minWidth: 0, gap: NativeTokens.nativeMetrics.spacing })
+              .children(
+                Typography.p(h).children(meal.title),
+                h.view
+                  .style({ flexDirection: 'row', flexWrap: 'wrap', gap: smallGap })
+                  .children(
+                    badge(h, { label: meal.mealSlot, variant: 'secondary', size: 'sm' }),
+                    badge(h, { label: meal.source, variant: 'outline', size: 'sm' }),
+                  ),
+                Typography.muted(h).children(
+                  `${meal.kcal} kcal · ${meal.proteinG}g P · ${meal.carbsG}g C · ${meal.fatG}g F`,
+                ),
+              ),
+            button(h, {
+              label: 'Remove',
+              variant: 'ghost',
+              size: 'sm',
+              accessibleName: `Remove ${meal.title}`,
+              onPress: Messages.FondMessage.DeletedMealLog({ id: meal.id }),
+            }),
+          ),
+      ),
+    );
+}
+
+function nativeTodayMealsCard(h: NativeFondH, state: FondViewState, targets: NativeTargets) {
+  const smallGap = NativeTokens.nativeMetrics.spacing * 2;
+  const totals = `${state.todayMacros.kcal} / ${targets.kcalTarget} kcal · ${state.todayMacros.proteinG} / ${targets.proteinTarget}g P · C ${state.todayMacros.carbsG}g · F ${state.todayMacros.fatG}g`;
+
+  return NativeCard.card(h, { size: 'sm' }).children(
+    h.view.style({ gap: smallGap }).children(
+      sectionHeader(h, {
+        size: 'sm',
+        title: "Today's meals",
+        description: totals,
+      }),
+      Array.isReadonlyArrayEmpty(state.todayMeals)
+        ? Typography.muted(h).children(
+            'No meals logged yet — tap + below to snap a meal photo or ask Fond Agent.',
+          )
+        : NativeList.list(h).children(state.todayMeals.map((meal) => nativeMealRow(h, meal))),
+    ),
+  );
+}
+
 export function nativeTodayPanel(h: NativeFondH, model: FondModelType, state: FondViewState) {
   const gap = NativeTokens.nativeMetrics.spacing * 3;
   const targets = readNativeTargets(state);
@@ -146,6 +207,7 @@ export function nativeTodayPanel(h: NativeFondH, model: FondModelType, state: Fo
       description: stepsDescription,
       icon: Footprints,
     }),
+    nativeTodayMealsCard(h, state, targets),
     nativeHabitsCard(h, state.todayCheckin, targets),
     nativeBiometricsCard(h, model, state.todayCheckin),
   );

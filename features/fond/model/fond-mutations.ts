@@ -49,6 +49,10 @@ export const FondMutationAction = Schema.Union([
     vote: Messages.MealVoteSchema,
   }),
   Schema.Struct({
+    kind: Schema.Literal('delete-meal'),
+    id: Schema.String,
+  }),
+  Schema.Struct({
     kind: Schema.Literal('upsert-profile'),
     id: Schema.String,
     spaceId: Schema.String,
@@ -105,6 +109,9 @@ export class RunFondMutation extends Command.Service<RunFondMutation>()('fond/Ru
                 },
                 'cast-vote': ({ kind: _kind, ...input }) => {
                   pool.run(Contract.castMealVote, input);
+                },
+                'delete-meal': ({ id }) => {
+                  pool.run(Contract.deleteMealLog, { id });
                 },
                 'upsert-profile': ({
                   id,
