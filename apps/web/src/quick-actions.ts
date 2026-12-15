@@ -2,69 +2,68 @@ import { LoadFondGroups } from '@features/fond/model/load-fond-groups';
 import { ParseMealPhoto } from '@features/fond/model/parse-meal-photo';
 import { ParseReceiptPhoto } from '@features/fond/model/parse-receipt-photo';
 import * as QuickActionsCommands from '@features/fond/model/quick-actions-commands';
+import * as Helpers from '@features/fond/model/quick-actions-helpers';
 import * as QuickActionsLogic from '@features/fond/model/quick-actions-logic';
 import * as Types from '@features/fond/model/quick-actions-types';
 import * as Access from '@repo/access/contract/access';
 import { button } from '@repo/design-system/ui/web/button';
-import { Effect, Schema, Stream } from 'effect';
+import { icon as uiIcon } from '@repo/design-system/ui/web/icon';
+import { iconButton } from '@repo/design-system/ui/web/icon-button';
+import { Array, Effect, Schema, Stream } from 'effect';
 import { Command, Component, Subscription, UiSchema } from 'effect/ui';
 import { Html } from 'effect/ui/html';
-import { Camera } from 'lucide';
+import { Camera, ImagePlus } from 'lucide';
 
 import * as ChatViews from '@/src/quick-actions-chat';
 import * as ActionViews from '@/src/quick-actions-views';
 
 const SPACE_ID = Access.generalSpaceId;
+const READ_IMAGE_ERROR = 'Could not read image. Pick another photo and try again.';
 
+const PhotoFields = {
+  base64: Schema.String,
+  mimeType: Schema.String,
+  previewUri: Schema.String,
+  label: Schema.String,
+};
 const PhotoPickOutcome = UiSchema.TaggedEnum({
-  Selected: {
-    base64: Schema.String,
-    mimeType: Schema.String,
-    previewUri: Schema.String,
-    label: Schema.String,
-  },
+  Selected: PhotoFields,
   Cancelled: {},
   Failed: { error: Schema.String },
 });
 type PhotoPickOutcomeType = typeof PhotoPickOutcome.Type;
 
-function readFileAsDataUrl(file: File): Promise<string> {
-  return new Promise((resolve, reject) => {
+function decodeSelectedFile(file: File): Promise<PhotoPickOutcomeType> {
+  return new Promise((resolve) => {
     const reader = new FileReader();
     reader.addEventListener(
       'load',
-      () =>
-        typeof reader.result === 'string'
-          ? resolve(reader.result)
-          : reject(new Error('Could not read selected image.')),
+      () => {
+        if (typeof reader.result !== 'string') {
+          resolve(PhotoPickOutcome.Failed({ error: READ_IMAGE_ERROR }));
+          return;
+        }
+        const commaIndex = reader.result.indexOf(',');
+        resolve(
+          PhotoPickOutcome.Selected({
+            base64: commaIndex === -1 ? reader.result : reader.result.slice(commaIndex + 1),
+            mimeType: file.type || 'image/jpeg',
+            previewUri: reader.result,
+            label: file.name || 'Selected photo',
+          }),
+        );
+      },
       { once: true },
     );
-    reader.addEventListener('error', () => reject(new Error('Could not read selected image.')), {
-      once: true,
-    });
+    reader.addEventListener(
+      'error',
+      () => resolve(PhotoPickOutcome.Failed({ error: READ_IMAGE_ERROR })),
+      {
+        once: true,
+      },
+    );
     reader.readAsDataURL(file);
   });
-}
-
-async function decodeSelectedFile(file: File): Promise<PhotoPickOutcomeType> {
-  try {
-    const dataUrl = await readFileAsDataUrl(file);
-    const commaIndex = dataUrl.indexOf(',');
-    const base64 = commaIndex === -1 ? dataUrl : dataUrl.slice(commaIndex + 1);
-    return PhotoPickOutcome.Selected({
-      base64,
-      mimeType: file.type || 'image/jpeg',
-      previewUri: dataUrl,
-      label: file.name || 'Selected photo',
-    });
-  } catch (error: unknown) {
-    return PhotoPickOutcome.Failed({
-      error:
-        error instanceof Error
-          ? error.message
-          : 'Could not read image. Pick another photo and try again.',
-    });
-  }
 }
 
 function openBrowserImagePicker(): Promise<PhotoPickOutcomeType> {
@@ -78,12 +77,11 @@ function openBrowserImagePicker(): Promise<PhotoPickOutcomeType> {
     fileEl.setAttribute('capture', 'environment');
     let settled = false;
     const finish = (outcome: PhotoPickOutcomeType) => {
-      if (settled) {
-        return;
+      if (!settled) {
+        settled = true;
+        fileEl.remove();
+        resolve(outcome);
       }
-      settled = true;
-      fileEl.remove();
-      resolve(outcome);
     };
     fileEl.addEventListener('cancel', () => finish(PhotoPickOutcome.Cancelled()), { once: true });
     fileEl.addEventListener(
@@ -117,14 +115,8 @@ const PhotoPickerMessage = UiSchema.TaggedEnum({
   Clicked: {},
   Resolved: { outcome: PhotoPickOutcome },
 });
-
 const PhotoPickerEvents = UiSchema.TaggedEnum({
-  Picked: {
-    base64: Schema.String,
-    mimeType: Schema.String,
-    previewUri: Schema.String,
-    label: Schema.String,
-  },
+  Picked: PhotoFields,
   Failed: { error: Schema.String },
 });
 
@@ -133,7 +125,7 @@ const WebPhotoPicker = Html.component({
   props: Schema.Struct({
     label: Schema.optional(Schema.String),
     accessibleName: Schema.optional(Schema.String),
-    iconOnly: Schema.Boolean,
+    composerMode: Schema.Boolean,
     disabled: Schema.Boolean,
   }),
   model: Schema.Null,
@@ -166,15 +158,25 @@ const WebPhotoPicker = Html.component({
       },
     },
     view: (h) =>
-      button(h, {
-        ...(h.props.label === undefined ? {} : { label: h.props.label }),
-        ...(h.props.accessibleName === undefined ? {} : { accessibleName: h.props.accessibleName }),
-        icon: Camera,
-        variant: 'secondary',
-        size: h.props.iconOnly ? 'icon-sm' : 'sm',
-        disabled: h.props.disabled,
-        onPress: PhotoPickerMessage.Clicked(),
-      }),
+      h.props.composerMode
+        ? iconButton(h, {
+            variant: 'ghost',
+            size: 'sm',
+            ariaLabel: h.props.accessibleName ?? 'Attach photo',
+            disabled: h.props.disabled,
+            onPress: PhotoPickerMessage.Clicked(),
+          }).children(uiIcon(h, { icon: ImagePlus, size: 16 }))
+        : button(h, {
+            ...(h.props.label === undefined ? {} : { label: h.props.label }),
+            ...(h.props.accessibleName === undefined
+              ? {}
+              : { accessibleName: h.props.accessibleName }),
+            icon: Camera,
+            variant: 'secondary',
+            size: 'sm',
+            disabled: h.props.disabled,
+            onPress: PhotoPickerMessage.Clicked(),
+          }),
   })
   .pipe(Component.provide(PickWebPhoto.layer));
 
@@ -217,7 +219,7 @@ function photoButtonFor(
   props: {
     readonly label?: string;
     readonly accessibleName?: string;
-    readonly iconOnly: boolean;
+    readonly composerMode: boolean;
     readonly disabled: boolean;
   },
 ) {
@@ -242,15 +244,7 @@ export const WebQuickActions = Html.component({
     update: {
       ...QuickActionsLogic.quickActionsLogic.update,
       SelectedPhoto: ($, payload) => {
-        const photoPatch = {
-          photoBase64: payload.base64,
-          photoMimeType: payload.mimeType,
-          photoPreviewUri: payload.previewUri,
-          photoLabel: payload.label,
-          mealError: null,
-          receiptError: null,
-          chatError: null,
-        };
+        const photoPatch = Helpers.selectedPhotoPatch(payload);
         const ctx = QuickActionsLogic.deriveQuickActionsContext(
           $.model,
           $.queries,
@@ -301,6 +295,8 @@ export const WebQuickActions = Html.component({
         h.props.activeProfileId,
       );
       const profileName = ctx.activeProfile?.name ?? 'Household';
+      const isChat = model.sheetMode === 'agent-chat';
+      const hasMessages = Array.isReadonlyArrayNonEmpty(model.chatMessages);
 
       const body = (() => {
         if (model.sheetMode === 'track-meal') {
@@ -309,7 +305,7 @@ export const WebQuickActions = Html.component({
             model,
             photoButtonFor(h, 'track-meal', {
               label: 'Take / upload photo',
-              iconOnly: false,
+              composerMode: false,
               disabled: model.mealParsing,
             }),
           );
@@ -321,23 +317,23 @@ export const WebQuickActions = Html.component({
             ctx.selectedReceiptCount,
             photoButtonFor(h, 'add-groceries', {
               label: 'Take / upload receipt',
-              iconOnly: false,
+              composerMode: false,
               disabled: model.receiptParsing,
             }),
           );
         }
-        if (model.sheetMode === 'agent-chat') {
+        if (isChat) {
           return ChatViews.renderAgentChatView(h, {
             model,
             activeProfileName: profileName,
             photoButton: photoButtonFor(h, 'agent-chat', {
               accessibleName: 'Attach photo',
-              iconOnly: true,
+              composerMode: true,
               disabled: model.chatSending,
             }),
           });
         }
-        return ChatViews.renderMenuView(h);
+        return ChatViews.renderMenuView(h, ctx.openShoppingCount);
       })();
 
       return h.div
@@ -359,11 +355,20 @@ export const WebQuickActions = Html.component({
               'aria-label': ChatViews.MODE_TITLES[model.sheetMode],
             })
             .class(
-              'relative z-10 flex max-h-full w-full max-w-lg flex-col overflow-hidden rounded-surface border border-line bg-surface-raised shadow-raised',
+              isChat
+                ? 'relative z-10 flex max-h-full w-full max-w-lg flex-col overflow-hidden rounded-surface border border-line bg-surface shadow-raised'
+                : 'relative z-10 flex max-h-full w-full max-w-lg flex-col overflow-hidden rounded-surface border border-line bg-surface-raised shadow-raised',
             )
             .children(
-              ChatViews.renderSheetHeader(h, model.sheetMode, profileName),
-              h.div.class('min-h-0 flex-1 overflow-y-auto p-4').children(body),
+              ChatViews.renderSheetHeader(h, {
+                mode: model.sheetMode,
+                profileName,
+                openShoppingCount: ctx.openShoppingCount,
+                hasMessages,
+              }),
+              isChat
+                ? h.div.class('flex min-h-0 flex-1 flex-col overflow-hidden').children(body)
+                : h.div.class('min-h-0 flex-1 overflow-y-auto p-4').children(body),
             ),
         );
     },

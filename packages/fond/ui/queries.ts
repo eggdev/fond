@@ -8,6 +8,8 @@ import { MealVoteById } from '@repo/fond/ui/meal-vote';
 import { MealVoteIds } from '@repo/fond/ui/meal-vote-ids';
 import { PantryItemById } from '@repo/fond/ui/pantry-item';
 import { PantryItemIds } from '@repo/fond/ui/pantry-item-ids';
+import { ShoppingItemById } from '@repo/fond/ui/shopping-item';
+import { ShoppingItemIds } from '@repo/fond/ui/shopping-item-ids';
 import { Layer } from 'effect';
 
 /** Combined layer providing all Fond client stream queries over `ClientSync`. */
@@ -22,4 +24,6 @@ export const FondQueriesLayer = Layer.mergeAll(
   MealVoteById.layer,
   MealLogIds.layer,
   MealLogById.layer,
+  ShoppingItemIds.layer,
+  ShoppingItemById.layer,
 );

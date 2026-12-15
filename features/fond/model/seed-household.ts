@@ -80,7 +80,7 @@ function seedLocallyFromSnapshot(pool: SyncClient, spaceId: string, catalog: Fon
   }
 }
 
-/** Seeds a household space via POST /api/fond/seed and reloads the four Fond sync groups. */
+/** Seeds a household space via POST /api/fond/seed and reloads the six Fond sync groups. */
 export class SeedHousehold extends Command.Service<SeedHousehold>()('fond/SeedHousehold', {
   args: {
     spaceId: Schema.String,
@@ -104,6 +104,7 @@ export class SeedHousehold extends Command.Service<SeedHousehold>()('fond/SeedHo
                     Client.loadGroup(Contract.checkinsOf, spaceId),
                     Client.loadGroup(Contract.mealVotesOf, spaceId),
                     Client.loadGroup(Contract.mealLogsOf, spaceId),
+                    Client.loadGroup(Contract.shoppingListOf, spaceId),
                   ],
                   { concurrency: 'unbounded' },
                 ).pipe(

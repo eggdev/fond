@@ -14,6 +14,8 @@ import type {
   PantryItem,
   PantryLevel,
   PantryStorage,
+  ShoppingAisle,
+  ShoppingListItem,
 } from '@repo/fond/contract/fond';
 import { Array } from 'effect';
 
@@ -24,6 +26,32 @@ export const ZONE_LABELS: Readonly<globalThis.Record<PantryStorage, string>> = {
   fridge: 'Fridge',
   pantry: 'Pantry',
   counter: 'Counter',
+};
+
+export const AISLE_ORDER: ReadonlyArray<ShoppingAisle> = [
+  'produce',
+  'meat',
+  'dairy',
+  'pantry',
+  'frozen',
+  'bakery',
+  'other',
+];
+
+export const AISLE_LABELS: Readonly<globalThis.Record<ShoppingAisle, string>> = {
+  produce: 'Produce',
+  meat: 'Meat & Seafood',
+  dairy: 'Dairy',
+  pantry: 'Pantry',
+  frozen: 'Frozen',
+  bakery: 'Bakery',
+  other: 'Other',
+};
+
+export type ShoppingGroup = {
+  readonly aisle: ShoppingAisle;
+  readonly label: string;
+  readonly items: ReadonlyArray<ShoppingListItem>;
 };
 
 export const LEVEL_LABELS: Readonly<globalThis.Record<PantryLevel, string>> = {
@@ -87,6 +115,12 @@ export type FondViewState = {
   readonly ingredientMap: ReadonlyMap<string, FondIngredient>;
   readonly activeProgram: FondProgram | null;
   readonly isHouseholdEmpty: boolean;
+  readonly shoppingItems: ReadonlyArray<ShoppingListItem>;
+  readonly uncheckedShoppingCount: number;
+  readonly checkedShoppingCount: number;
+  readonly shoppingGroups: ReadonlyArray<ShoppingGroup>;
+  readonly openShoppingGroups: ReadonlyArray<ShoppingGroup>;
+  readonly checkedShoppingItems: ReadonlyArray<ShoppingListItem>;
 };
 
 export function resolveActiveProfileId(
@@ -153,6 +187,7 @@ export function deriveFondViewState(input: {
   readonly checkins: ReadonlyArray<DailyCheckin>;
   readonly mealVotes: ReadonlyArray<MealVote>;
   readonly mealLogs: ReadonlyArray<MealLog>;
+  readonly shoppingItems?: ReadonlyArray<ShoppingListItem>;
   readonly catalog: FondCatalogPayload;
   readonly selectedProfileId: string;
   readonly zoneFilter: PantryZoneFilter;
@@ -221,6 +256,15 @@ export function deriveFondViewState(input: {
     input.catalog.programs[0] ??
     null;
 
+  const shoppingItems = input.shoppingItems ?? [];
+  const openShoppingItems = shoppingItems.filter((item) => !item.checked);
+  const checkedShoppingItems = shoppingItems.filter((item) => item.checked);
+  const openShoppingGroups: ReadonlyArray<ShoppingGroup> = AISLE_ORDER.map((aisle) => ({
+    aisle,
+    label: AISLE_LABELS[aisle],
+    items: openShoppingItems.filter((item) => item.aisle === aisle),
+  })).filter((group) => Array.isReadonlyArrayNonEmpty(group.items));
+
   return {
     pantryItems: input.pantryItems,
     needsReviewItems,
@@ -243,5 +287,11 @@ export function deriveFondViewState(input: {
     activeProgram,
     isHouseholdEmpty:
       Array.isReadonlyArrayEmpty(input.pantryItems) && Array.isReadonlyArrayEmpty(input.profiles),
+    shoppingItems,
+    uncheckedShoppingCount: openShoppingItems.length,
+    checkedShoppingCount: checkedShoppingItems.length,
+    shoppingGroups: openShoppingGroups,
+    openShoppingGroups,
+    checkedShoppingItems,
   };
 }

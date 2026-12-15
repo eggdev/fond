@@ -11,6 +11,7 @@ import * as Pool from '@repo/sync/runtime/pool';
 import * as PoolState from '@repo/sync/testing/pool-state';
 import * as Client from '@repo/sync/ui/client';
 import { Effect, Layer } from 'effect';
+import type { Scope } from 'effect';
 import { Component } from 'effect/ui';
 import { TestHost } from 'effect/ui/testing';
 
@@ -25,7 +26,10 @@ afterEach(() => {
 const QuickActionsHarness = Component.define(Logic.quickActionsDefinition)
   .make({
     ...Logic.quickActionsLogic,
-    view: (h, model) => h.el('div').children(model.sheetMode),
+    view: (h, model) => {
+      const ctx = Logic.deriveQuickActionsContext(model, h.queries, h.props.activeProfileId);
+      return h.el('div').children(`${model.sheetMode}:${ctx.openShoppingCount}`);
+    },
   })
   .pipe(Component.provide(Commands.QuickActionsCommandsLayer));
 
@@ -41,6 +45,17 @@ function createFondPool() {
   );
 }
 
+function runWithPool<A>(
+  pool: ReturnType<typeof createFondPool>,
+  body: Effect.Effect<A, unknown, TestHost.TestHost | Client.ClientSync | Scope.Scope>,
+) {
+  return Effect.runPromise(
+    Effect.scoped(body).pipe(
+      Effect.provide(Layer.mergeAll(TestHost.layer(), Client.ClientSync.layer(pool))),
+    ),
+  );
+}
+
 type CapturedCall = {
   readonly url: string;
   readonly authHeader: string | null;
@@ -51,10 +66,7 @@ function extractRequestUrl(input: RequestInfo | URL): string {
   if (typeof input === 'string') {
     return input;
   }
-  if (input instanceof URL) {
-    return input.href;
-  }
-  return input.url;
+  return input instanceof URL ? input.href : input.url;
 }
 
 function stubJsonFetch(
@@ -73,36 +85,34 @@ function stubJsonFetch(
   return calls;
 }
 
-test('opens menu, switches across all quick-action sheets, and emits RequestedAccount', async () => {
+test('opens menu, switches sheets, and emits navigation events', async () => {
   const pool = createFondPool();
-  await Effect.runPromise(
-    Effect.scoped(
-      Effect.gen(function* () {
-        const qa = yield* TestHost.mount(QuickActionsHarness, {});
+  await runWithPool(
+    pool,
+    Effect.gen(function* () {
+      const qa = yield* TestHost.mount(QuickActionsHarness, {});
+      yield* TestHost.settle;
+      expect(qa.model()?.sheetMode).toBe('closed');
+      qa.send(Types.QuickActionsMessage.OpenedMenu());
+      yield* TestHost.settle;
+      expect(qa.model()?.sheetMode).toBe('menu');
+      for (const mode of ['track-meal', 'add-groceries', 'agent-chat'] as const) {
+        qa.send(Types.QuickActionsMessage.OpenedSheet({ mode }));
         yield* TestHost.settle;
-        expect(qa.model()?.sheetMode).toBe('closed');
-
-        qa.send(Types.QuickActionsMessage.OpenedMenu());
-        yield* TestHost.settle;
-        expect(qa.model()?.sheetMode).toBe('menu');
-
-        qa.send(Types.QuickActionsMessage.OpenedSheet({ mode: 'track-meal' }));
-        yield* TestHost.settle;
-        expect(qa.model()?.sheetMode).toBe('track-meal');
-
-        qa.send(Types.QuickActionsMessage.OpenedSheet({ mode: 'add-groceries' }));
-        yield* TestHost.settle;
-        expect(qa.model()?.sheetMode).toBe('add-groceries');
-
+        expect(qa.model()?.sheetMode).toBe(mode);
+      }
+      for (const msg of [
+        Types.QuickActionsMessage.TappedAccount(),
+        Types.QuickActionsMessage.TappedOpenShoppingList(),
+        Types.QuickActionsMessage.TappedOpenPantry(),
+        Types.QuickActionsMessage.TappedOpenToday(),
+      ]) {
         qa.send(Types.QuickActionsMessage.OpenedSheet({ mode: 'agent-chat' }));
-        yield* TestHost.settle;
-        expect(qa.model()?.sheetMode).toBe('agent-chat');
-
-        qa.send(Types.QuickActionsMessage.TappedAccount());
+        qa.send(msg);
         yield* TestHost.settle;
         expect(qa.model()?.sheetMode).toBe('closed');
-      }),
-    ).pipe(Effect.provide(Layer.mergeAll(TestHost.layer(), Client.ClientSync.layer(pool)))),
+      }
+    }),
   );
 });
 
@@ -130,55 +140,52 @@ test('parses meal photo with Bearer auth, edits title & macros, and saves synced
     },
   }));
 
-  await Effect.runPromise(
-    Effect.scoped(
-      Effect.gen(function* () {
-        const qa = yield* TestHost.mount(QuickActionsHarness, { activeProfileId: 'brendan' });
-        yield* TestHost.settle;
+  await runWithPool(
+    pool,
+    Effect.gen(function* () {
+      const qa = yield* TestHost.mount(QuickActionsHarness, { activeProfileId: 'brendan' });
+      yield* TestHost.settle;
 
-        qa.send(Types.QuickActionsMessage.OpenedSheet({ mode: 'track-meal' }));
-        qa.send(Types.QuickActionsMessage.SelectedMealSlot({ mealSlot: 'dinner' }));
-        qa.send(
-          Types.QuickActionsMessage.SelectedPhoto({
-            base64: 'YWJjMTIz',
-            mimeType: 'image/jpeg',
-            previewUri: 'data:image/jpeg;base64,YWJjMTIz',
-            label: 'salmon.jpg',
-          }),
-        );
-        qa.send(Types.QuickActionsMessage.UpdatedMealNote({ value: 'Dinner plate' }));
-        qa.send(Types.QuickActionsMessage.SubmittedMealParse());
-        yield* TestHost.settle;
+      qa.send(Types.QuickActionsMessage.OpenedSheet({ mode: 'track-meal' }));
+      qa.send(Types.QuickActionsMessage.SelectedMealSlot({ mealSlot: 'dinner' }));
+      qa.send(
+        Types.QuickActionsMessage.SelectedPhoto({
+          base64: 'YWJjMTIz',
+          mimeType: 'image/jpeg',
+          previewUri: 'data:image/jpeg;base64,YWJjMTIz',
+          label: 'salmon.jpg',
+        }),
+      );
+      qa.send(Types.QuickActionsMessage.UpdatedMealNote({ value: 'Dinner plate' }));
+      qa.send(Types.QuickActionsMessage.SubmittedMealParse());
+      yield* TestHost.settle;
 
-        expect(calls).toHaveLength(1);
-        expect(calls[0]?.url).toBe('https://fond.example.test/api/fond/photo/meal');
-        expect(calls[0]?.authHeader).toBe('Bearer tok-secret');
-        expect(qa.model()?.parsedMeal?.title).toBe('Grilled salmon plate');
-        expect(qa.model()?.mealRuntime).toBe('dgx-neon');
+      expect(calls).toHaveLength(1);
+      expect(calls[0]?.url).toBe('https://fond.example.test/api/fond/photo/meal');
+      expect(calls[0]?.authHeader).toBe('Bearer tok-secret');
+      expect(qa.model()?.parsedMeal?.title).toBe('Grilled salmon plate');
+      expect(qa.model()?.mealRuntime).toBe('dgx-neon');
 
-        qa.send(Types.QuickActionsMessage.EditedParsedMealTitle({ value: 'Salmon & Rice Bowl' }));
-        qa.send(Types.QuickActionsMessage.EditedParsedMealMacro({ field: 'kcal', value: '680' }));
-        qa.send(
-          Types.QuickActionsMessage.EditedParsedMealMacro({ field: 'proteinG', value: '52' }),
-        );
-        yield* TestHost.settle;
-        expect(qa.model()?.parsedMeal?.kcal).toBe(680);
-        expect(qa.model()?.parsedMeal?.proteinG).toBe(52);
+      qa.send(Types.QuickActionsMessage.EditedParsedMealTitle({ value: 'Salmon & Rice Bowl' }));
+      qa.send(Types.QuickActionsMessage.EditedParsedMealMacro({ field: 'kcal', value: '680' }));
+      qa.send(Types.QuickActionsMessage.EditedParsedMealMacro({ field: 'proteinG', value: '52' }));
+      yield* TestHost.settle;
+      expect(qa.model()?.parsedMeal?.kcal).toBe(680);
+      expect(qa.model()?.parsedMeal?.proteinG).toBe(52);
 
-        qa.send(Types.QuickActionsMessage.SubmittedSaveMeal());
-        yield* TestHost.settle;
+      qa.send(Types.QuickActionsMessage.SubmittedSaveMeal());
+      yield* TestHost.settle;
 
-        const mealIds = pool.ids(Contract.mealLogRecord);
-        expect(mealIds).toHaveLength(1);
-        const saved = pool.get(Contract.mealLogRecord, mealIds[0] ?? '');
-        expect(saved?.title).toBe('Salmon & Rice Bowl');
-        expect(saved?.kcal).toBe(680);
-        expect(saved?.proteinG).toBe(52);
-        expect(saved?.source).toBe('photo');
-        expect(qa.model()?.parsedMeal).toBeNull();
-        expect(qa.model()?.mealSuccess).toContain('Salmon & Rice Bowl');
-      }),
-    ).pipe(Effect.provide(Layer.mergeAll(TestHost.layer(), Client.ClientSync.layer(pool)))),
+      const mealIds = pool.ids(Contract.mealLogRecord);
+      expect(mealIds).toHaveLength(1);
+      const saved = pool.get(Contract.mealLogRecord, mealIds[0] ?? '');
+      expect(saved?.title).toBe('Salmon & Rice Bowl');
+      expect(saved?.kcal).toBe(680);
+      expect(saved?.proteinG).toBe(52);
+      expect(saved?.source).toBe('photo');
+      expect(qa.model()?.parsedMeal).toBeNull();
+      expect(qa.model()?.mealSuccess).toContain('Salmon & Rice Bowl');
+    }),
   );
 });
 
@@ -220,42 +227,49 @@ test('parses receipt photo, toggles item selection, and appends only selected pa
     },
   }));
 
-  await Effect.runPromise(
-    Effect.scoped(
-      Effect.gen(function* () {
-        const qa = yield* TestHost.mount(QuickActionsHarness, {});
-        yield* TestHost.settle;
-
-        qa.send(Types.QuickActionsMessage.OpenedSheet({ mode: 'add-groceries' }));
-        qa.send(Types.QuickActionsMessage.UpdatedReceiptNote({ value: 'Trader Joes run' }));
-        qa.send(Types.QuickActionsMessage.SubmittedReceiptParse());
-        yield* TestHost.settle;
-
-        expect(qa.model()?.receiptStore).toBe('Trader Joes');
-        expect(qa.model()?.parsedReceiptItems).toHaveLength(2);
-        expect(qa.model()?.parsedReceiptItems[0]?.rawInput).toBe('ORG CHKN BRST 1.5LB');
-        expect(qa.model()?.parsedReceiptItems.every((item) => item.selected)).toBe(true);
-
-        qa.send(Types.QuickActionsMessage.ToggledReceiptItem({ index: 1 }));
-        yield* TestHost.settle;
-        expect(qa.model()?.parsedReceiptItems[1]?.selected).toBe(false);
-
-        qa.send(Types.QuickActionsMessage.SubmittedSaveReceipt());
-        yield* TestHost.settle;
-
-        const lotIds = pool.ids(Contract.pantryItemRecord);
-        expect(lotIds).toHaveLength(1);
-        const lot = pool.get(Contract.pantryItemRecord, lotIds[0] ?? '');
-        expect(lot?.displayName).toBe('Chicken breast');
-        expect(qa.model()?.receiptSuccess).toBe('Added 1 item to pantry.');
-        expect(qa.model()?.parsedReceiptItems).toHaveLength(0);
-      }),
-    ).pipe(Effect.provide(Layer.mergeAll(TestHost.layer(), Client.ClientSync.layer(pool)))),
+  await runWithPool(
+    pool,
+    Effect.gen(function* () {
+      const qa = yield* TestHost.mount(QuickActionsHarness, {});
+      yield* TestHost.settle;
+      qa.send(Types.QuickActionsMessage.OpenedSheet({ mode: 'add-groceries' }));
+      qa.send(Types.QuickActionsMessage.UpdatedReceiptNote({ value: 'Trader Joes run' }));
+      qa.send(Types.QuickActionsMessage.SubmittedReceiptParse());
+      yield* TestHost.settle;
+      expect(qa.model()?.receiptStore).toBe('Trader Joes');
+      expect(qa.model()?.parsedReceiptItems).toHaveLength(2);
+      expect(qa.model()?.parsedReceiptItems[0]?.rawInput).toBe('ORG CHKN BRST 1.5LB');
+      expect(qa.model()?.parsedReceiptItems.every((item) => item.selected)).toBe(true);
+      qa.send(Types.QuickActionsMessage.ToggledReceiptItem({ index: 1 }));
+      yield* TestHost.settle;
+      expect(qa.model()?.parsedReceiptItems[1]?.selected).toBe(false);
+      qa.send(Types.QuickActionsMessage.SubmittedSaveReceipt());
+      yield* TestHost.settle;
+      const lotIds = pool.ids(Contract.pantryItemRecord);
+      expect(lotIds).toHaveLength(1);
+      const lot = pool.get(Contract.pantryItemRecord, lotIds[0] ?? '');
+      expect(lot?.displayName).toBe('Chicken breast');
+      expect(qa.model()?.receiptSuccess).toBe('Added 1 item to pantry.');
+      expect(qa.model()?.parsedReceiptItems).toHaveLength(0);
+    }),
   );
 });
 
-test('sends agent chat message and renders assistant reply with executed action receipts', async () => {
+test('sends agent chat message, keeps thread across sheet close, and tracks open shopping count', async () => {
   const pool = createFondPool();
+  const baseItem = { spaceId: 'general', quantity: '', note: '', addedBy: 'brendan' };
+  pool.run(Contract.addShoppingItem, {
+    ...baseItem,
+    name: 'Shaved steak',
+    aisle: 'meat',
+    checked: false,
+  });
+  pool.run(Contract.addShoppingItem, {
+    ...baseItem,
+    name: 'Limes',
+    aisle: 'produce',
+    checked: true,
+  });
   FondApiOrigin.setApiOrigin('https://fond.example.test');
   const calls = stubJsonFetch(() => ({
     status: 200,
@@ -270,30 +284,35 @@ test('sends agent chat message and renders assistant reply with executed action 
     },
   }));
 
-  await Effect.runPromise(
-    Effect.scoped(
-      Effect.gen(function* () {
-        const qa = yield* TestHost.mount(QuickActionsHarness, {});
-        yield* TestHost.settle;
+  await runWithPool(
+    pool,
+    Effect.gen(function* () {
+      const qa = yield* TestHost.mount(QuickActionsHarness, {});
+      yield* TestHost.settle;
+      expect(qa.text()).toBe('closed:1');
 
-        qa.send(Types.QuickActionsMessage.OpenedSheet({ mode: 'agent-chat' }));
-        qa.send(
-          Types.QuickActionsMessage.TappedStarterPrompt({
-            prompt: Logic.AGENT_STARTER_PROMPTS[2] ?? 'Log lunch',
-          }),
-        );
-        yield* TestHost.settle;
+      qa.send(Types.QuickActionsMessage.OpenedSheet({ mode: 'agent-chat' }));
+      qa.send(
+        Types.QuickActionsMessage.TappedStarterPrompt({
+          prompt: Logic.AGENT_STARTER_PROMPTS[2] ?? 'Log lunch',
+        }),
+      );
+      yield* TestHost.settle;
 
-        expect(calls).toHaveLength(1);
-        expect(calls[0]?.url).toBe('https://fond.example.test/api/fond/agent/chat');
-        const entries = qa.model()?.chatMessages ?? [];
-        expect(entries).toHaveLength(2);
-        expect(entries[0]?.role).toBe('user');
-        expect(entries[1]?.role).toBe('assistant');
-        expect(entries[1]?.content).toContain('Logged your chicken bowl');
-        expect(entries[1]?.actions).toHaveLength(2);
-        expect(entries[1]?.runtime).toBe('dgx-neon');
-      }),
-    ).pipe(Effect.provide(Layer.mergeAll(TestHost.layer(), Client.ClientSync.layer(pool)))),
+      expect(calls).toHaveLength(1);
+      expect(calls[0]?.url).toBe('https://fond.example.test/api/fond/agent/chat');
+      const entries = qa.model()?.chatMessages ?? [];
+      expect(entries).toHaveLength(2);
+      expect(entries[0]?.role).toBe('user');
+      expect(entries[1]?.role).toBe('assistant');
+      expect(entries[1]?.content).toContain('Logged your chicken bowl');
+      expect(entries[1]?.actions).toHaveLength(2);
+      expect(entries[1]?.runtime).toBe('dgx-neon');
+
+      qa.send(Types.QuickActionsMessage.ClosedSheet());
+      yield* TestHost.settle;
+      expect(qa.model()?.sheetMode).toBe('closed');
+      expect(qa.model()?.chatMessages).toHaveLength(2);
+    }),
   );
 });

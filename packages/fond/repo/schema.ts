@@ -7,6 +7,7 @@ import type {
   PantryLevel,
   PantryMatchStatus,
   PantryStorage,
+  ShoppingAisle,
 } from '@repo/fond/contract/fond';
 import { Schema } from 'effect';
 
@@ -18,6 +19,15 @@ const BlueprintPhaseSchema = Schema.Literals(['cut', 'recomp', 'bulk', 'maintain
 const MealVoteChoiceSchema = Schema.Literals(['yes', 'no', 'craving']);
 const MealSlotSchema = Schema.Literals(['breakfast', 'lunch', 'dinner', 'snack']);
 const MealLogSourceSchema = Schema.Literals(['photo', 'agent', 'manual', 'recipe']);
+const ShoppingAisleSchema = Schema.Literals([
+  'produce',
+  'meat',
+  'dairy',
+  'pantry',
+  'frozen',
+  'bakery',
+  'other',
+]);
 
 /** Raw SQLite row shape for `pantry_item`. */
 export const PantryItemDbRow = Schema.Struct({
@@ -205,6 +215,36 @@ export type MealLogRow = {
   readonly carbsG: number;
   readonly fatG: number;
   readonly source: MealLogSource;
+  readonly createdAt: Date;
+  readonly updatedAt: Date;
+};
+
+/** Raw SQLite row shape for `shopping_list_item`. */
+export const ShoppingListItemDbRow = Schema.Struct({
+  id: Schema.String,
+  organization_id: Schema.String,
+  space_id: Schema.String,
+  name: Schema.String,
+  quantity: Schema.String,
+  aisle: ShoppingAisleSchema,
+  checked: Schema.Number,
+  note: Schema.String,
+  added_by: Schema.String,
+  created_at: Schema.Number,
+  updated_at: Schema.Number,
+});
+export type ShoppingListItemDbRow = typeof ShoppingListItemDbRow.Type;
+
+export type ShoppingListItemRow = {
+  readonly id: string;
+  readonly organizationId: string;
+  readonly spaceId: string;
+  readonly name: string;
+  readonly quantity: string;
+  readonly aisle: ShoppingAisle;
+  readonly checked: boolean;
+  readonly note: string;
+  readonly addedBy: string;
   readonly createdAt: Date;
   readonly updatedAt: Date;
 };

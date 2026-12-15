@@ -1,5 +1,6 @@
 import { OpenAuth } from '@features/auth/gate';
 import * as Pages from '@features/auth/web/pages';
+import * as FondMessages from '@features/fond/model/fond-messages';
 import * as WebPages from '@features/notes/web/pages';
 import { AppRoute } from '@repo/application/ui/routes';
 import { appShortcuts } from '@repo/application/ui/shortcuts';
@@ -40,10 +41,19 @@ const fondLoading = <M>(h: Html.H<M>) =>
         ),
     );
 
-function fondPage<M>(h: Html.H<M>, onRetry: M, section: Navigation.WorkspaceSection, onSignIn: M) {
+function fondPage<M>(
+  h: Html.H<M>,
+  onRetry: M,
+  section: Navigation.WorkspaceSection,
+  onSignIn: M,
+  initialPantryTab: FondMessages.PantryTabType | null,
+) {
   return FondScreen(h, {
     key: 'fond',
-    props: { section },
+    props: {
+      section,
+      ...(initialPantryTab === null ? {} : { initialPantryTab }),
+    },
     onEmit: { RequestedSignIn: () => onSignIn },
     fallback: (result) =>
       AsyncResult.isFailure(result)
@@ -113,6 +123,7 @@ const AppMessage = UiSchema.TaggedEnum({
   ChangedRoute: { route: AppRoute },
   LoadedSession: { user: Schema.Option(AuthTypes.AuthUser) },
   SelectedSection: { section: Navigation.WorkspaceSection },
+  RequestedPantryTab: { tab: FondMessages.PantryTabSchema },
   ClickedGallery: {},
   ClickedQuickActions: {},
   ClickedReload: {},
@@ -136,22 +147,32 @@ export const App = Html.component({
     route: AppRoute,
     user: Schema.Option(AuthTypes.AuthUser),
     quickActionsOpenSeq: Schema.Number,
+    pantryTab: Schema.NullOr(FondMessages.PantryTabSchema),
   }),
   message: AppMessage,
 })
   .make({
     init: ($) =>
-      $.set({ route: $.props.route, user: Option.none(), quickActionsOpenSeq: 0 }).run(
-        LoadSession.make().pipe(Command.map((user) => AppMessage.LoadedSession({ user }))),
-      ),
+      $.set({
+        route: $.props.route,
+        user: Option.none(),
+        quickActionsOpenSeq: 0,
+        pantryTab: null,
+      }).run(LoadSession.make().pipe(Command.map((user) => AppMessage.LoadedSession({ user })))),
     update: {
       ChangedRoute: ($, { route }) => $.evolve({ route }),
       LoadedSession: ($, { user }) => $.evolve({ user }),
       SelectedSection: ($, { section }) =>
-        $.run(Router.push(AppRoute, Navigation.routeForSection(section)).pipe(Command.asNoop)),
+        $.evolve({ pantryTab: null }).run(
+          Router.push(AppRoute, Navigation.routeForSection(section)).pipe(Command.asNoop),
+        ),
+      RequestedPantryTab: ($, { tab }) =>
+        $.evolve({ pantryTab: tab }).run(
+          Router.push(AppRoute, AppRoute.Pantry()).pipe(Command.asNoop),
+        ),
       ClickedGallery: ($) => $.run(Router.push(AppRoute, AppRoute.Gallery()).pipe(Command.asNoop)),
       ClickedQuickActions: ($) =>
-        $.evolve({ quickActionsOpenSeq: $.model.quickActionsOpenSeq + 1 }),
+        $.evolve({ quickActionsOpenSeq: $.model.quickActionsOpenSeq + 1, pantryTab: null }),
       ClickedReload: ($) => $.run(ReloadPage.make()),
       ClickedSignIn: ($) => $.run(OpenAuth.make({ mode: 'sign-in' })),
       ClickedSignUp: ($) => $.run(OpenAuth.make({ mode: 'sign-up' })),
@@ -172,7 +193,7 @@ export const App = Html.component({
       ]),
     ],
     head: ({ model }) => [Head.title(Navigation.titleFor(model.route))],
-    view: (h, { route, user, quickActionsOpenSeq }) => {
+    view: (h, { route, user, quickActionsOpenSeq, pantryTab }) => {
       const onReload = AppMessage.ClickedReload();
       const onSignIn = AppMessage.ClickedSignIn();
       const onOpenQuickActions = AppMessage.ClickedQuickActions();
@@ -180,13 +201,13 @@ export const App = Html.component({
         AppMessage.SelectedSection({ section });
 
       const content = AppRoute.match(route, {
-        Home: () => fondPage(h, onReload, 'today', onSignIn),
-        Today: () => fondPage(h, onReload, 'today', onSignIn),
-        Pantry: () => fondPage(h, onReload, 'pantry', onSignIn),
-        Fond: () => fondPage(h, onReload, 'pantry', onSignIn),
-        Meals: () => fondPage(h, onReload, 'meals', onSignIn),
-        Train: () => fondPage(h, onReload, 'train', onSignIn),
-        Account: () => fondPage(h, onReload, 'account', onSignIn),
+        Home: () => fondPage(h, onReload, 'today', onSignIn, pantryTab),
+        Today: () => fondPage(h, onReload, 'today', onSignIn, pantryTab),
+        Pantry: () => fondPage(h, onReload, 'pantry', onSignIn, pantryTab),
+        Fond: () => fondPage(h, onReload, 'pantry', onSignIn, pantryTab),
+        Meals: () => fondPage(h, onReload, 'meals', onSignIn, pantryTab),
+        Train: () => fondPage(h, onReload, 'train', onSignIn, pantryTab),
+        Account: () => fondPage(h, onReload, 'account', onSignIn, pantryTab),
         Gallery: () => gallery(h, onReload),
         GalleryDemo: ({ params }) => gallery(h, onReload, params.name),
         Notes: ({ search }) => WebPages.notesPage(h, search.space),
@@ -256,6 +277,9 @@ export const App = Html.component({
           props: { openSeq: quickActionsOpenSeq },
           onEmit: {
             RequestedAccount: () => AppMessage.SelectedSection({ section: 'account' }),
+            RequestedShoppingList: () => AppMessage.RequestedPantryTab({ tab: 'shopping' }),
+            RequestedPantry: () => AppMessage.RequestedPantryTab({ tab: 'stock' }),
+            RequestedToday: () => AppMessage.SelectedSection({ section: 'today' }),
           },
         }),
       );

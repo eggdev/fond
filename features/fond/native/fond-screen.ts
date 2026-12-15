@@ -95,7 +95,9 @@ export const FondScreen = Native.component({
               heading(h).children(SECTION_HEADINGS[section]),
               section !== 'account' &&
                 Typography.muted(h).children(
-                  `${state.pantryItems.length} lots · ${state.recipeMatches.length} recipes`,
+                  section === 'pantry' && model.pantryTab === 'shopping'
+                    ? `${state.uncheckedShoppingCount} to buy · ${state.checkedShoppingCount} in cart`
+                    : `${state.pantryItems.length} lots · ${state.recipeMatches.length} recipes`,
                 ),
               showProfilePill &&
                 Array.isReadonlyArrayNonEmpty(state.profiles) &&

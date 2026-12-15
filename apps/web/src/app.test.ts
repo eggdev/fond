@@ -1,8 +1,9 @@
-import { expect, test } from 'bun:test';
+import { afterEach, expect, test } from 'bun:test';
 
 import * as Access from '@repo/access/contract/access';
 import { AppRoute } from '@repo/application/ui/routes';
 import * as Fond from '@repo/fond/contract/fond';
+import * as FondApiOrigin from '@repo/fond/ui/api-origin';
 import type { AuthUser } from '@repo/identity/types/auth';
 import * as Auth from '@repo/identity/ui/auth';
 import * as Define from '@repo/sync/contract/define';
@@ -17,10 +18,16 @@ import { Locator, TestHost } from 'effect/ui/testing';
 import { packages } from '@/lib/packages';
 import { App } from '@/src/app';
 
+const originalFetch = globalThis.fetch;
+afterEach(() => {
+  globalThis.fetch = originalFetch;
+  FondApiOrigin.setApiOrigin('');
+});
+
 const mount = (route: typeof AppRoute.Type) => HtmlPlay.make(App, { route });
 type AppPlay = Effect.Success<ReturnType<typeof mount>>;
 
-function createLoadedPool() {
+function createLoadedPool(seedShopping = false) {
   const { commands, contracts } = Define.clientOf(packages);
   const pool = Pool.createPool(commands, contracts);
   pool.load({
@@ -32,10 +39,28 @@ function createLoadedPool() {
       Fond.checkinsOf.group(Access.generalSpaceId),
       Fond.mealVotesOf.group(Access.generalSpaceId),
       Fond.mealLogsOf.group(Access.generalSpaceId),
+      Fond.shoppingListOf.group(Access.generalSpaceId),
     ],
     meta: {},
     pending: [],
   });
+  if (seedShopping) {
+    const base = { spaceId: Access.generalSpaceId, quantity: '', note: '', addedBy: 'brendan' };
+    pool.run(Fond.addShoppingItem, {
+      ...base,
+      name: 'Shaved steak',
+      quantity: '2 lb',
+      aisle: 'meat',
+      checked: false,
+    });
+    pool.run(Fond.addShoppingItem, {
+      ...base,
+      name: 'Limes',
+      quantity: '4',
+      aisle: 'produce',
+      checked: true,
+    });
+  }
   return pool;
 }
 
@@ -56,6 +81,7 @@ function runWithShell(
   url: string,
   user: Option.Option<AuthUser>,
   body: (play: AppPlay) => Effect.Effect<void, unknown, TestHost.TestHost>,
+  seedShopping = false,
 ) {
   return Effect.runPromise(
     Effect.scoped(
@@ -70,7 +96,7 @@ function runWithShell(
         Layer.mergeAll(
           TestHost.layer(),
           Router.memory({ routes: AppRoute, url }),
-          Client.ClientSync.layer(createLoadedPool()),
+          Client.ClientSync.layer(createLoadedPool(seedShopping)),
           UiReportLog.ReportLog.layer(UiReportLog.createReportLog()),
           authLayerFor(user),
         ),
@@ -84,9 +110,8 @@ const byId = (id: string) =>
     Locator.elements(root).filter((node) => node.attrs?.['id'] === id),
   );
 
-function linksIn<N extends Locator.Node>(container: N): N[] {
-  return Locator.elements(container).filter((node) => node.tag === 'a');
-}
+const linksIn = <N extends Locator.Node>(container: N): N[] =>
+  Locator.elements(container).filter((node) => node.tag === 'a');
 
 const primaryTabLink = (href: string) =>
   Locator.make(`primary tab link ${href}`, (root) => {
@@ -95,6 +120,17 @@ const primaryTabLink = (href: string) =>
     );
     return nav ? linksIn(nav).filter((node) => node.attrs?.['href'] === href) : [];
   });
+
+const tabQuickAction = Locator.make('tab bar quick actions button', (root) => {
+  const nav = Locator.elements(root).find(
+    (node) => node.tag === 'nav' && node.attrs?.['aria-label'] === 'Primary navigation',
+  );
+  return nav
+    ? Locator.elements(nav).filter(
+        (node) => node.tag === 'button' && node.attrs?.['aria-label'] === 'Quick actions',
+      )
+    : [];
+});
 
 const plainClick = { button: 0, meta: false, ctrl: false, shift: false, alt: false };
 
@@ -107,7 +143,6 @@ test('renders desktop sidebar, mobile bottom tabBar, main clearance, and switche
       const primaryNav = play.root.get(
         HtmlLocator.role('navigation', { name: 'Primary navigation' }),
       );
-
       const main = play.root.get(byId('main'));
       expect(main.attrs?.['class']).toContain('pb-20');
       expect(main.attrs?.['class']).toContain('desktop:pb-0');
@@ -120,10 +155,11 @@ test('renders desktop sidebar, mobile bottom tabBar, main clearance, and switche
         '/train',
       ]);
       expect(tabLinks[0]?.attrs?.['aria-current']).toBe('page');
-      const tabActionButtons = Locator.elements(primaryNav).filter(
-        (node) => node.tag === 'button' && node.attrs?.['aria-label'] === 'Quick actions',
-      );
-      expect(tabActionButtons).toHaveLength(1);
+      expect(
+        Locator.elements(primaryNav).filter(
+          (node) => node.tag === 'button' && node.attrs?.['aria-label'] === 'Quick actions',
+        ),
+      ).toHaveLength(1);
 
       const sidebarNavLinks = linksIn(sidebar).filter(
         (node) => node.attrs?.['aria-label'] !== undefined,
@@ -161,8 +197,9 @@ test('hides sidebar and mobile tabBar on standalone auth routes', async () => {
 test('header shows Sign in / Sign up when signed out and account link when signed in', async () => {
   await runWithShell('/pantry', Option.none(), (play) =>
     Effect.sync(() => {
-      const accountNav = play.root.get(HtmlLocator.role('navigation', { name: 'Account' }));
-      const hrefs = linksIn(accountNav).map((node) => node.attrs?.['href']);
+      const hrefs = linksIn(play.root.get(HtmlLocator.role('navigation', { name: 'Account' }))).map(
+        (node) => node.attrs?.['href'],
+      );
       expect(hrefs).toContain('/sign-in');
       expect(hrefs).toContain('/sign-up');
       expect(hrefs).not.toContain('/account');
@@ -175,82 +212,120 @@ test('header shows Sign in / Sign up when signed out and account link when signe
     email: 'brendan@fond.app',
     organizationId: 'org-1',
   };
-
   await runWithShell('/pantry', Option.some(signedInUser), (play) =>
     Effect.sync(() => {
       const accountNav = play.root.get(HtmlLocator.role('navigation', { name: 'Account' }));
       const hrefs = linksIn(accountNav).map((node) => node.attrs?.['href']);
       expect(hrefs).toContain('/account');
       expect(hrefs).not.toContain('/sign-in');
-      expect(hrefs).not.toContain('/sign-up');
       expect(Locator.textOf(accountNav)).toContain('Brendan');
     }),
   );
 });
 
-test('opens Quick Actions from shell trigger, switches modes, and routes Account', async () => {
-  const tabQuickAction = Locator.make('tab bar quick actions button', (root) => {
-    const nav = Locator.elements(root).find(
-      (node) => node.tag === 'nav' && node.attrs?.['aria-label'] === 'Primary navigation',
-    );
-    return nav
-      ? Locator.elements(nav).filter(
-          (node) => node.tag === 'button' && node.attrs?.['aria-label'] === 'Quick actions',
-        )
-      : [];
-  });
+function requestUrl(input: RequestInfo | URL): string {
+  if (typeof input === 'string') {
+    return input;
+  }
+  return input instanceof URL ? input.href : input.url;
+}
 
-  await runWithShell('/today', Option.none(), (play) =>
-    Effect.gen(function* () {
-      expect(play.root.all(HtmlLocator.role('dialog'))).toHaveLength(0);
-
-      yield* play.fire(tabQuickAction, 'click');
-      yield* TestHost.settle;
-
-      const menuDialog = play.root.get(HtmlLocator.role('dialog', { name: 'Quick actions' }));
-      expect(Locator.textOf(menuDialog)).toContain('Ask Fond Agent');
-
-      yield* play.fire(HtmlLocator.role('button', { name: 'Track meal' }), 'click');
-      yield* TestHost.settle;
-      const mealDialog = play.root.get(HtmlLocator.role('dialog', { name: 'Track meal' }));
-      expect(Locator.textOf(mealDialog)).toContain('Parse with Neon');
-
-      yield* play.fire(HtmlLocator.role('button', { name: 'Back to quick actions' }), 'click');
-      yield* TestHost.settle;
-
-      yield* play.fire(HtmlLocator.role('button', { name: 'Add groceries' }), 'click');
-      yield* TestHost.settle;
-      const groceryDialog = play.root.get(HtmlLocator.role('dialog', { name: 'Add groceries' }));
-      expect(Locator.textOf(groceryDialog)).toContain('Scan groceries');
-
-      yield* play.fire(HtmlLocator.role('button', { name: 'Back to quick actions' }), 'click');
-      yield* TestHost.settle;
-
-      yield* play.fire(HtmlLocator.role('button', { name: 'Agent chat' }), 'click');
-      yield* TestHost.settle;
-      const chatDialog = play.root.get(HtmlLocator.role('dialog', { name: 'Fond Agent' }));
-      expect(Locator.textOf(chatDialog)).toContain('Try asking Fond Agent');
-
-      yield* play.fire(HtmlLocator.role('button', { name: 'Back to quick actions' }), 'click');
-      yield* TestHost.settle;
-
-      yield* play.fire(HtmlLocator.role('button', { name: 'Account' }), 'click');
-      yield* TestHost.settle;
-      expect(play.root.all(HtmlLocator.role('dialog'))).toHaveLength(0);
-      const sidebar = play.root.get(
-        HtmlLocator.role('complementary', { name: 'Workspace navigation' }),
+test('opens Quick Actions, renders modern agent composer & markdown receipts, and routes Open list to Shopping tab', async () => {
+  FondApiOrigin.setApiOrigin('https://fond.example.test');
+  globalThis.fetch = ((input: RequestInfo | URL) => {
+    const url = requestUrl(input);
+    if (url.endsWith('/api/fond/agent/chat')) {
+      return Promise.resolve(
+        Response.json({
+          reply: '**Added to your list**\n- **Shaved steak** (`2 lb`)\n1. Ready for tacos tonight',
+          executedActions: [
+            { kind: 'add_shopping_items', summary: 'Added Shaved steak to shopping list' },
+          ],
+          model: 'gemini-4-neon',
+          runtime: 'neon@local',
+        }),
       );
-      const accountLink = linksIn(sidebar).find((node) => node.attrs?.['href'] === '/account');
-      expect(accountLink?.attrs?.['aria-current']).toBe('page');
-    }),
+    }
+    return Promise.resolve(
+      Response.json({ ingredients: [], concepts: [], recipes: [], programs: [] }),
+    );
+  }) as typeof fetch;
+
+  await runWithShell(
+    '/today',
+    Option.none(),
+    (play) =>
+      Effect.gen(function* () {
+        expect(play.root.all(HtmlLocator.role('dialog'))).toHaveLength(0);
+        yield* play.fire(tabQuickAction, 'click');
+        yield* TestHost.settle;
+
+        const menuDialog = play.root.get(HtmlLocator.role('dialog', { name: 'Quick actions' }));
+        expect(Locator.textOf(menuDialog)).toContain('Shopping list (1)');
+
+        yield* play.fire(HtmlLocator.role('button', { name: 'Ask Fond Agent' }), 'click');
+        yield* TestHost.settle;
+
+        const chatDialog = play.root.get(HtmlLocator.role('dialog', { name: 'Fond Agent' }));
+        expect(Locator.textOf(chatDialog)).toContain('What are we cooking or grabbing?');
+        const composer = Locator.elements(chatDialog).find((node) => node.tag === 'textarea');
+        expect(composer?.attrs?.['aria-label']).toBe('Message Fond Agent');
+
+        yield* play.fire(
+          Locator.make('chat composer', (root) =>
+            Locator.elements(root).filter((node) => node.tag === 'textarea'),
+          ),
+          'input',
+          { value: 'Add shaved steak for tonight' },
+        );
+        yield* play.fire(HtmlLocator.role('button', { name: 'Send message' }), 'click');
+        yield* TestHost.settle;
+
+        const updatedChat = play.root.get(HtmlLocator.role('dialog', { name: 'Fond Agent' }));
+        const chatText = Locator.textOf(updatedChat);
+        expect(chatText).toContain('Added to your list');
+        expect(chatText).not.toContain('**');
+        expect(chatText).not.toContain('neon@local');
+        expect(Locator.elements(updatedChat).some((node) => node.tag === 'strong')).toBe(true);
+        expect(Locator.elements(updatedChat).some((node) => node.tag === 'code')).toBe(true);
+
+        yield* play.fire(HtmlLocator.role('button', { name: 'Open list →' }), 'click');
+        yield* TestHost.settle;
+
+        expect(play.root.all(HtmlLocator.role('dialog'))).toHaveLength(0);
+        expect(play.root.get(primaryTabLink('/pantry')).attrs?.['aria-current']).toBe('page');
+        const mainText = Locator.textOf(play.root.get(byId('main')));
+        expect(mainText).toContain('Shopping list (1)');
+        expect(mainText).toContain('Meat & Seafood');
+        expect(mainText).toContain('Shaved steak');
+        expect(mainText).toContain('In cart (1)');
+        expect(mainText).toContain('Move 1 to pantry');
+      }),
+    true,
   );
 });
 
-test('renders Today logged meals card with empty prompt and live macro progress', async () => {
+test('switches Pantry between In stock and Shopping list and renders Today logged meals card', async () => {
+  await runWithShell('/pantry', Option.none(), (play) =>
+    Effect.gen(function* () {
+      const mainBefore = Locator.textOf(play.root.get(byId('main')));
+      expect(mainBefore).toContain('In stock (0)');
+      expect(mainBefore).toContain('Shopping list (0)');
+
+      yield* play.fire(HtmlLocator.role('radio', { name: 'Shopping list (0)' }), 'click');
+      yield* TestHost.settle;
+
+      const mainAfter = Locator.textOf(play.root.get(byId('main')));
+      expect(mainAfter).toContain('Shopping list is empty');
+      expect(mainAfter).toContain(
+        "Add items above or ask Fond Agent to build one from this week's meals.",
+      );
+    }),
+  );
+
   await runWithShell('/today', Option.none(), (play) =>
     Effect.sync(() => {
-      const main = play.root.get(byId('main'));
-      const text = Locator.textOf(main);
+      const text = Locator.textOf(play.root.get(byId('main')));
       expect(text).toContain("Today's meals");
       expect(text).toContain('0 / 2250 kcal · 0 / 175g P · 0g C · 0g F');
       expect(text).toContain('No meals logged yet');

@@ -30,6 +30,24 @@ const buttonByLabel = (label: string): Locator.Locator =>
     ),
   );
 
+const radioByLabel = (label: string): Locator.Locator =>
+  Locator.make(`radio ${label}`, (root) =>
+    Locator.elements(root).filter(
+      (node) =>
+        node.props?.['accessibilityRole'] === 'radio' &&
+        node.props?.['accessibilityLabel'] === label,
+    ),
+  );
+
+const checkboxByLabel = (label: string): Locator.Locator =>
+  Locator.make(`checkbox ${label}`, (root) =>
+    Locator.elements(root).filter(
+      (node) =>
+        node.props?.['accessibilityRole'] === 'checkbox' &&
+        node.props?.['accessibilityLabel'] === label,
+    ),
+  );
+
 const Root = Native.component({
   name: 'FondTest',
   props: Schema.Struct({ section: Schema.optional(Fond.FondSection) }),
@@ -248,6 +266,51 @@ test("the today section renders Today's meals empty state, live macro totals, an
         yield* TestHost.settle;
         expect(pool.ids(Contract.mealLogRecord)).toHaveLength(0);
         expect(play.root.all(Locator.text('Chicken rice bowl', { exact: true }))).toHaveLength(0);
+      }),
+    ).pipe(
+      Effect.provide(
+        Layer.mergeAll(
+          TestHost.layer(),
+          TestDevice.layer('ios'),
+          Client.ClientSync.layer(pool),
+          Auth.AuthClientNoop,
+        ),
+      ),
+    ),
+  );
+});
+
+test('the pantry shopping list tab adds items, checks them off, and moves checked items to pantry', async () => {
+  const pool = createFondPool();
+  await Effect.runPromise(
+    Effect.scoped(
+      Effect.gen(function* () {
+        const play = yield* Play.make(Root, { section: 'pantry' });
+        yield* TestHost.settle;
+
+        yield* play.fire(radioByLabel('Shopping list (0)'), 'press', {});
+        yield* TestHost.settle;
+        expect(play.root.all(Locator.text('Shopping list is empty', { exact: true }))).toHaveLength(
+          1,
+        );
+
+        const draft = field('Add to shopping list');
+        yield* play.fire(draft, 'input', { value: 'shaved steak, limes' });
+        yield* play.fire(buttonByLabel('Add'), 'press', {});
+        yield* TestHost.settle;
+
+        expect(pool.ids(Contract.shoppingListItemRecord)).toHaveLength(2);
+        expect(play.root.all(Locator.text('Meat & Seafood', { exact: true }))).toHaveLength(1);
+        expect(play.root.all(Locator.text('Produce', { exact: true }))).toHaveLength(1);
+
+        yield* play.fire(checkboxByLabel('Shaved steak'), 'press', {});
+        yield* TestHost.settle;
+        expect(play.root.all(Locator.text('In cart (1)', { exact: true }))).toHaveLength(1);
+
+        yield* play.fire(buttonByLabel('Move 1 to pantry'), 'press', {});
+        yield* TestHost.settle;
+        expect(pool.ids(Contract.pantryItemRecord)).toHaveLength(1);
+        expect(pool.ids(Contract.shoppingListItemRecord)).toHaveLength(1);
       }),
     ).pipe(
       Effect.provide(

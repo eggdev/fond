@@ -7,6 +7,7 @@ import type {
 import * as PantryState from '@features/fond/model/pantry-state';
 import type { FondViewState } from '@features/fond/model/pantry-state';
 import * as PantryRows from '@features/fond/web/pantry-rows';
+import * as ShoppingPanel from '@features/fond/web/shopping-panel';
 import * as WebAlert from '@repo/design-system/ui/web/alert';
 import { badge } from '@repo/design-system/ui/web/badge';
 import { button } from '@repo/design-system/ui/web/button';
@@ -24,6 +25,10 @@ import { CircleAlert, PackageOpen } from 'lucide';
 type FondH = Html.H<FondMessageType>;
 
 const SKELETON_WIDTHS = ['w-3/4', 'w-1/2', 'w-2/3', 'w-2/5'] as const;
+
+function parsePantryTab(value: string): Messages.PantryTabType {
+  return value === 'shopping' ? 'shopping' : 'stock';
+}
 
 function parseZoneFilter(value: string): PantryZoneFilter {
   const valid: ReadonlyArray<PantryZoneFilter> = [
@@ -92,6 +97,34 @@ export function pantryPanel(
   state: FondViewState,
   loadingSync: boolean,
 ) {
+  const tabOptions: ReadonlyArray<readonly [Messages.PantryTabType, string]> = [
+    ['stock', `In stock (${state.confirmedItems.length})`],
+    ['shopping', `Shopping list (${state.uncheckedShoppingCount})`],
+  ];
+
+  const pantryTabSwitcher = h.div.class('max-w-full overflow-x-auto').children(
+    toggleGroup(h, {
+      key: 'fond-pantry-tabs',
+      type: 'single',
+      variant: 'pill',
+      value: model.pantryTab,
+      onValueChange: (value) =>
+        typeof value === 'string' && value.length > 0
+          ? Messages.FondMessage.SelectedPantryTab({ tab: parsePantryTab(value) })
+          : undefined,
+      attrs: { 'aria-label': 'Pantry view' },
+      view: (g) =>
+        g.root().children(tabOptions.map(([id, label]) => g.item(id, { label }).children(label))),
+    }),
+  );
+
+  if (model.pantryTab === 'shopping') {
+    return h.section
+      .attr('aria-label', 'Pantry')
+      .class('flex flex-col gap-4')
+      .children(pantryTabSwitcher, ShoppingPanel.webShoppingPanel(h, model, state));
+  }
+
   const zoneOptions: ReadonlyArray<readonly [PantryZoneFilter, string]> = [
     ['all', `All (${state.confirmedItems.length})`],
     ['review', `Needs review (${state.needsReviewItems.length})`],
@@ -145,6 +178,7 @@ export function pantryPanel(
     .attr('aria-label', 'Pantry')
     .class('flex flex-col gap-4')
     .children(
+      pantryTabSwitcher,
       WebCard.card(h, { size: 'sm' }).children(
         h.div.class('flex flex-col gap-3').children(
           textArea(h, {

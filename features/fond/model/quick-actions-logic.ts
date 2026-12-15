@@ -7,6 +7,7 @@ import * as Types from '@features/fond/model/quick-actions-types';
 import { SaveLoggedMeal } from '@features/fond/model/save-logged-meal';
 import { SaveReceiptGroceries } from '@features/fond/model/save-receipt-groceries';
 import { SendAgentChat } from '@features/fond/model/send-agent-chat';
+import { ShoppingListQuery } from '@features/fond/model/shopping-list-query';
 import { TodayClockQuery } from '@features/fond/model/today-clock-query';
 import * as Access from '@repo/access/contract/access';
 import type { Update } from '@repo/application/ui/update';
@@ -14,16 +15,20 @@ import { Array, Schema } from 'effect';
 import { Component, UiSchema } from 'effect/ui';
 
 const SPACE_ID = Access.generalSpaceId;
+const CLOSED_PATCH = { ...Helpers.EMPTY_PHOTO, sheetMode: 'closed' as const };
 
 export const AGENT_STARTER_PROMPTS: ReadonlyArray<string> = [
-  'What high-protein dinner can we make from our pantry tonight?',
-  'How are my calories and protein tracking today?',
-  'Log a 40g protein chicken rice bowl for lunch',
-  'What groceries are running low this week?',
+  'Plan tonight and build my shopping list',
+  'What high-protein dinner can we make from our pantry?',
+  'Add shaved steak, chimichurri, slaw mix, and limes to my list',
+  'Log my meal or check off today’s habits',
 ];
 
 export const QuickActionsEvents = UiSchema.TaggedEnum({
   RequestedAccount: {},
+  RequestedShoppingList: {},
+  RequestedPantry: {},
+  RequestedToday: {},
 });
 
 export const quickActionsDefinition = {
@@ -34,6 +39,7 @@ export const quickActionsDefinition = {
   events: QuickActionsEvents,
   queries: {
     profiles: { query: ProfilesQuery, args: () => ({ spaceId: SPACE_ID }) },
+    shoppingList: { query: ShoppingListQuery, args: () => ({ spaceId: SPACE_ID }) },
     clock: { query: TodayClockQuery, args: () => ({}) },
   },
 };
@@ -65,15 +71,14 @@ function submitAgentChatTurn($: QuickActionsUpdate, rawText: string) {
     });
   }
   const { activeProfileId, todayDate } = readCtx($);
-  const { photoBase64, photoMimeType } = $.model;
   return $.evolve(turn.patch).run(
     SendAgentChat.make({
       spaceId: SPACE_ID,
       profileId: activeProfileId,
       date: todayDate,
       messages: turn.apiMessages,
-      imageBase64: photoBase64,
-      mimeType: photoMimeType,
+      imageBase64: $.model.photoBase64,
+      mimeType: $.model.photoMimeType,
     }),
   );
 }
@@ -84,61 +89,27 @@ export const quickActionsLogic = {
   ),
 
   update: {
-    OpenedMenu: ($: QuickActionsUpdate) =>
-      $.evolve({
-        ...Helpers.EMPTY_PHOTO,
-        sheetMode: 'menu',
-        mealError: null,
-        receiptError: null,
-        chatError: null,
-      }),
-
+    OpenedMenu: ($: QuickActionsUpdate) => $.evolve(Helpers.OPENED_MENU_PATCH),
     OpenedSheet: (
       $: QuickActionsUpdate,
       { mode }: typeof Types.QuickActionsMessage.cases.OpenedSheet.Type,
-    ) =>
-      $.evolve({
-        ...(mode === $.model.sheetMode ? {} : Helpers.EMPTY_PHOTO),
-        sheetMode: mode,
-        mealError: null,
-        mealSuccess: null,
-        receiptError: null,
-        receiptSuccess: null,
-        chatError: null,
-      }),
-
-    ClosedSheet: ($: QuickActionsUpdate) =>
-      $.evolve({ ...Helpers.EMPTY_PHOTO, sheetMode: 'closed' }),
-
+    ) => $.evolve(Helpers.openedSheetPatch($.model, mode)),
+    ClosedSheet: ($: QuickActionsUpdate) => $.evolve(CLOSED_PATCH),
     TappedAccount: ($: QuickActionsUpdate) =>
-      $.evolve({ ...Helpers.EMPTY_PHOTO, sheetMode: 'closed' }).emit(
-        QuickActionsEvents.RequestedAccount(),
-      ),
-
+      $.evolve(CLOSED_PATCH).emit(QuickActionsEvents.RequestedAccount()),
+    TappedOpenShoppingList: ($: QuickActionsUpdate) =>
+      $.evolve(CLOSED_PATCH).emit(QuickActionsEvents.RequestedShoppingList()),
+    TappedOpenPantry: ($: QuickActionsUpdate) =>
+      $.evolve(CLOSED_PATCH).emit(QuickActionsEvents.RequestedPantry()),
+    TappedOpenToday: ($: QuickActionsUpdate) =>
+      $.evolve(CLOSED_PATCH).emit(QuickActionsEvents.RequestedToday()),
     SelectedProfile: ($: QuickActionsUpdate, { profileId }: { readonly profileId: string }) =>
       $.evolve({ selectedProfileId: profileId }),
-
     SelectedPhoto: (
       $: QuickActionsUpdate,
-      {
-        base64,
-        mimeType,
-        previewUri,
-        label,
-      }: typeof Types.QuickActionsMessage.cases.SelectedPhoto.Type,
-    ) =>
-      $.evolve({
-        photoBase64: base64,
-        photoMimeType: mimeType,
-        photoPreviewUri: previewUri,
-        photoLabel: label,
-        mealError: null,
-        receiptError: null,
-        chatError: null,
-      }),
-
+      payload: typeof Types.QuickActionsMessage.cases.SelectedPhoto.Type,
+    ) => $.evolve(Helpers.selectedPhotoPatch(payload)),
     ClearedPhoto: ($: QuickActionsUpdate) => $.evolve(Helpers.EMPTY_PHOTO),
-
     SelectedMealSlot: (
       $: QuickActionsUpdate,
       { mealSlot }: typeof Types.QuickActionsMessage.cases.SelectedMealSlot.Type,
@@ -147,13 +118,10 @@ export const quickActionsLogic = {
         mealSlot,
         parsedMeal: $.model.parsedMeal ? { ...$.model.parsedMeal, mealSlot } : null,
       }),
-
     UpdatedMealNote: ($: QuickActionsUpdate, { value }: { readonly value: string }) =>
       $.evolve({ mealNote: value, mealError: null }),
-
     ToggledMealAutoSave: ($: QuickActionsUpdate, { enabled }: { readonly enabled: boolean }) =>
       $.evolve({ mealAutoSave: enabled }),
-
     SubmittedMealParse: ($: QuickActionsUpdate) => {
       if ($.model.mealParsing) {
         return $.model;
@@ -164,19 +132,11 @@ export const quickActionsLogic = {
       }
       const { activeProfileId, todayDate } = readCtx($);
       return $.evolve({ mealParsing: true, mealError: null, mealSuccess: null }).run(
-        ParseMealPhoto.make({
-          spaceId: SPACE_ID,
-          profileId: activeProfileId,
-          date: todayDate,
-          mealSlot: $.model.mealSlot,
-          note,
-          imageBase64: $.model.photoBase64,
-          mimeType: $.model.photoMimeType,
-          autoSave: $.model.mealAutoSave,
-        }),
+        ParseMealPhoto.make(
+          Helpers.buildParseMealInput(SPACE_ID, activeProfileId, todayDate, $.model, note),
+        ),
       );
     },
-
     MealParseFinished: (
       $: QuickActionsUpdate,
       {
@@ -196,12 +156,10 @@ export const quickActionsLogic = {
       const next = $.evolve(Helpers.mealParseSuccessPatch(meal, savedMealId, runtime));
       return savedMealId === null ? next : next.run(LoadFondGroups.make({ spaceId: SPACE_ID }));
     },
-
     EditedParsedMealTitle: ($: QuickActionsUpdate, { value }: { readonly value: string }) =>
       $.model.parsedMeal
         ? $.evolve({ parsedMeal: { ...$.model.parsedMeal, title: value }, mealError: null })
         : $.model,
-
     EditedParsedMealMacro: (
       $: QuickActionsUpdate,
       { field, value }: typeof Types.QuickActionsMessage.cases.EditedParsedMealMacro.Type,
@@ -212,7 +170,6 @@ export const quickActionsLogic = {
             mealError: null,
           })
         : $.model,
-
     SubmittedSaveMeal: ($: QuickActionsUpdate) => {
       const meal = $.model.parsedMeal;
       if ($.model.mealSaving || !meal) {
@@ -236,7 +193,6 @@ export const quickActionsLogic = {
         ),
       );
     },
-
     MealSaveFinished: (
       $: QuickActionsUpdate,
       { ok, title, error }: typeof Types.QuickActionsMessage.cases.MealSaveFinished.Type,
@@ -244,19 +200,9 @@ export const quickActionsLogic = {
       ok
         ? $.evolve(Helpers.mealSaveSuccessPatch(title))
         : $.evolve({ mealSaving: false, mealError: error ?? 'Could not save meal. Try again.' }),
-
-    ResetMealDraft: ($: QuickActionsUpdate) =>
-      $.evolve({
-        ...Helpers.EMPTY_PHOTO,
-        parsedMeal: null,
-        mealNote: '',
-        mealError: null,
-        mealSuccess: null,
-      }),
-
+    ResetMealDraft: ($: QuickActionsUpdate) => $.evolve(Helpers.RESET_MEAL_DRAFT_PATCH),
     UpdatedReceiptNote: ($: QuickActionsUpdate, { value }: { readonly value: string }) =>
       $.evolve({ receiptNote: value, receiptError: null }),
-
     SubmittedReceiptParse: ($: QuickActionsUpdate) => {
       if ($.model.receiptParsing) {
         return $.model;
@@ -267,17 +213,11 @@ export const quickActionsLogic = {
       }
       const { activeProfileId } = readCtx($);
       return $.evolve({ receiptParsing: true, receiptError: null, receiptSuccess: null }).run(
-        ParseReceiptPhoto.make({
-          spaceId: SPACE_ID,
-          addedBy: activeProfileId,
-          note,
-          imageBase64: $.model.photoBase64,
-          mimeType: $.model.photoMimeType,
-          autoSave: false,
-        }),
+        ParseReceiptPhoto.make(
+          Helpers.buildParseReceiptInput(SPACE_ID, activeProfileId, $.model, note),
+        ),
       );
     },
-
     ReceiptParseFinished: (
       $: QuickActionsUpdate,
       {
@@ -298,7 +238,6 @@ export const quickActionsLogic = {
       const next = $.evolve(Helpers.receiptParseSuccessPatch(store, items, savedCount, runtime));
       return savedCount > 0 ? next.run(LoadFondGroups.make({ spaceId: SPACE_ID })) : next;
     },
-
     ToggledReceiptItem: ($: QuickActionsUpdate, { index }: { readonly index: number }) =>
       $.evolve({
         parsedReceiptItems: $.model.parsedReceiptItems.map((item, idx) =>
@@ -306,7 +245,6 @@ export const quickActionsLogic = {
         ),
         receiptError: null,
       }),
-
     SubmittedSaveReceipt: ($: QuickActionsUpdate) => {
       if ($.model.receiptSaving) {
         return $.model;
@@ -322,7 +260,6 @@ export const quickActionsLogic = {
         SaveReceiptGroceries.make({ spaceId: SPACE_ID, addedBy: activeProfileId, items: selected }),
       );
     },
-
     ReceiptSaveFinished: (
       $: QuickActionsUpdate,
       { ok, savedCount, error }: typeof Types.QuickActionsMessage.cases.ReceiptSaveFinished.Type,
@@ -333,25 +270,12 @@ export const quickActionsLogic = {
             receiptSaving: false,
             receiptError: error ?? 'Could not add groceries. Try again.',
           }),
-
-    ResetReceiptDraft: ($: QuickActionsUpdate) =>
-      $.evolve({
-        ...Helpers.EMPTY_PHOTO,
-        parsedReceiptItems: [],
-        receiptStore: null,
-        receiptNote: '',
-        receiptError: null,
-        receiptSuccess: null,
-      }),
-
+    ResetReceiptDraft: ($: QuickActionsUpdate) => $.evolve(Helpers.RESET_RECEIPT_DRAFT_PATCH),
     UpdatedChatDraft: ($: QuickActionsUpdate, { value }: { readonly value: string }) =>
       $.evolve({ chatDraft: value, chatError: null }),
-
     TappedStarterPrompt: ($: QuickActionsUpdate, { prompt }: { readonly prompt: string }) =>
       submitAgentChatTurn($, prompt),
-
     SubmittedChatMessage: ($: QuickActionsUpdate) => submitAgentChatTurn($, $.model.chatDraft),
-
     AgentChatFinished: (
       $: QuickActionsUpdate,
       {
@@ -368,26 +292,11 @@ export const quickActionsLogic = {
           chatError: error ?? 'Fond coach could not reply. Try again.',
         });
       }
-      const assistantEntry: Types.AgentChatEntry = {
-        id: `msg-${$.model.nextChatSeq}`,
-        role: 'assistant',
-        content: reply,
-        hasPhoto: false,
-        actions: executedActions,
-        runtime,
-      };
-      const next = $.evolve({
-        chatSending: false,
-        chatError: null,
-        chatMessages: [...$.model.chatMessages, assistantEntry],
-        nextChatSeq: $.model.nextChatSeq + 1,
-      });
+      const next = $.evolve(Helpers.agentChatReplyPatch($.model, reply, executedActions, runtime));
       return Array.isReadonlyArrayNonEmpty(executedActions)
         ? next.run(LoadFondGroups.make({ spaceId: SPACE_ID }))
         : next;
     },
-
-    ClearedChat: ($: QuickActionsUpdate) =>
-      $.evolve({ ...Helpers.EMPTY_PHOTO, chatMessages: [], chatDraft: '', chatError: null }),
+    ClearedChat: ($: QuickActionsUpdate) => $.evolve(Helpers.CLEARED_CHAT_PATCH),
   },
 };

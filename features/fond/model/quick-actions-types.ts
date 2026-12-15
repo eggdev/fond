@@ -69,6 +69,9 @@ export const QuickActionsMessage = UiSchema.TaggedEnum({
   OpenedSheet: { mode: QuickActionSheetMode },
   ClosedSheet: {},
   TappedAccount: {},
+  TappedOpenShoppingList: {},
+  TappedOpenPantry: {},
+  TappedOpenToday: {},
   SelectedProfile: { profileId: Schema.String },
 
   SelectedPhoto: {

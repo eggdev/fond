@@ -5,6 +5,7 @@ import * as CheckinRepo from '@repo/fond/repo/daily-checkin';
 import * as MealLogRepo from '@repo/fond/repo/meal-log';
 import * as MealVoteRepo from '@repo/fond/repo/meal-vote';
 import * as PantryRepo from '@repo/fond/repo/pantry-item';
+import * as ShoppingRepo from '@repo/fond/repo/shopping-list';
 import * as AgentRoutes from '@repo/fond/runtime/agent-routes.server';
 import * as NeonAgent from '@repo/fond/service/neon-agent.server';
 import * as TestingFond from '@repo/fond/testing/fond';
@@ -267,4 +268,102 @@ test('POST /api/fond/agent/chat returns HTTP 502 cleanly on NeonAgentError', asy
   expect(res.status).toBe(502);
   const body = (await HttpServerResponse.toWeb(res).json()) as { error: string };
   expect(body.error).toBe('agy not logged in');
+});
+
+test('POST /api/fond/agent/chat executes add_shopping_items with dedup, toggle_shopping_item, and clear_checked_shopping_items', async () => {
+  let turnNumber = 0;
+  let secondTurnPrompt = '';
+  NeonAgent.setNeonRunnerForTests((input) => {
+    turnNumber += 1;
+    if (turnNumber === 1) {
+      return Effect.succeed({
+        text: JSON.stringify({
+          reply: 'Added shaved steak and limes to your household shopping list.',
+          actions: [
+            {
+              kind: 'add_shopping_items',
+              items: [
+                { name: 'Shaved steak', quantity: '1 lb', aisle: 'meat', note: 'for tacos' },
+                'limes',
+                { name: 'shaved steak', quantity: '2 lb', aisle: 'meat', note: 'duplicate' },
+              ],
+            },
+          ],
+        }),
+        model: 'gemini-4-neon-medium',
+        runtime: 'neon@local',
+      });
+    }
+    secondTurnPrompt = input.prompt;
+    return Effect.succeed({
+      text: JSON.stringify({
+        reply:
+          'Checked off shaved steak, cleared checked items, and skipped limes since it is already on your list.',
+        actions: [
+          { kind: 'add_shopping_items', items: ['Limes', 'Avocados'] },
+          { kind: 'toggle_shopping_item', name: 'steak', checked: true },
+          { kind: 'clear_checked_shopping_items' },
+        ],
+      }),
+      model: 'gemini-4-neon-medium',
+      runtime: 'neon@local',
+    });
+  });
+
+  const result = await Effect.runPromise(
+    Effect.gen(function* () {
+      const firstRes = yield* AgentRoutes.fondAgentChatRouteHandler.handle(
+        postRequest('http://api.test/api/fond/agent/chat', {
+          spaceId: 'general',
+          profileId: 'brendan',
+          date: '2026-12-15',
+          messages: [{ role: 'user', content: 'Add shaved steak and limes to the shopping list.' }],
+        }),
+      );
+      const db = yield* Database;
+      const afterFirst = yield* ShoppingRepo.listShoppingItems(db, 'org-agent-test', 'general');
+
+      const secondRes = yield* AgentRoutes.fondAgentChatRouteHandler.handle(
+        postRequest('http://api.test/api/fond/agent/chat', {
+          spaceId: 'general',
+          profileId: 'brendan',
+          date: '2026-12-15',
+          messages: [
+            { role: 'user', content: 'Add avocados, check off steak, and clear checked items.' },
+          ],
+        }),
+      );
+      const afterSecond = yield* ShoppingRepo.listShoppingItems(db, 'org-agent-test', 'general');
+      return { firstRes, afterFirst, secondRes, afterSecond };
+    }).pipe(Effect.provide(testLayer())),
+  );
+
+  expect(result.firstRes.status).toBe(200);
+  const firstJson = (await HttpServerResponse.toWeb(result.firstRes).json()) as {
+    executedActions: ReadonlyArray<{ kind: string; summary: string }>;
+  };
+  expect(firstJson.executedActions).toEqual([
+    { kind: 'add_shopping_items', summary: 'Added 2 items to shopping list' },
+  ]);
+  expect(result.afterFirst.map((i) => ({ name: i.name, aisle: i.aisle, qty: i.quantity }))).toEqual(
+    expect.arrayContaining([
+      { name: 'Shaved steak', aisle: 'meat', qty: '1 lb' },
+      { name: 'limes', aisle: 'produce', qty: '' },
+    ]),
+  );
+  expect(result.afterFirst).toHaveLength(2);
+
+  expect(secondTurnPrompt).toContain('1 lb Shaved steak [meat]');
+  expect(secondTurnPrompt).toContain('limes [produce]');
+
+  expect(result.secondRes.status).toBe(200);
+  const secondJson = (await HttpServerResponse.toWeb(result.secondRes).json()) as {
+    executedActions: ReadonlyArray<{ kind: string; summary: string }>;
+  };
+  expect(secondJson.executedActions).toEqual([
+    { kind: 'add_shopping_items', summary: 'Added Avocados to shopping list' },
+    { kind: 'toggle_shopping_item', summary: 'Checked off Shaved steak' },
+    { kind: 'clear_checked_shopping_items', summary: 'Cleared 1 checked item' },
+  ]);
+  expect(result.afterSecond.map((i) => i.name).toSorted()).toEqual(['Avocados', 'limes']);
 });

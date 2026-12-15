@@ -1,0 +1,191 @@
+import * as Messages from '@features/fond/model/fond-messages';
+import type { FondMessageType, FondModelType } from '@features/fond/model/fond-messages';
+import type { FondViewState, ShoppingGroup } from '@features/fond/model/pantry-state';
+import * as NativeTokens from '@repo/design-system/ui/native-tokens';
+import * as NativeAlert from '@repo/design-system/ui/native/alert';
+import { button } from '@repo/design-system/ui/native/button';
+import * as NativeCard from '@repo/design-system/ui/native/card';
+import * as NativeCheckbox from '@repo/design-system/ui/native/checkbox';
+import { emptyState } from '@repo/design-system/ui/native/empty-state';
+import { icon as uiIcon } from '@repo/design-system/ui/native/icon';
+import * as NativeList from '@repo/design-system/ui/native/list';
+import { textField } from '@repo/design-system/ui/native/text-field';
+import type { ThemedH } from '@repo/design-system/ui/native/theme';
+import * as Typography from '@repo/design-system/ui/native/typography';
+import type { ShoppingListItem } from '@repo/fond/contract/fond';
+import { Array } from 'effect';
+import { CheckCircle2, CircleAlert, ShoppingCart, Trash2 } from 'lucide';
+
+type NativeFondH = ThemedH<FondMessageType>;
+
+function itemSubtitle(item: ShoppingListItem): string {
+  return [item.quantity.trim(), item.note.trim()].filter(Boolean).join(' · ');
+}
+
+function shoppingItemRow(h: NativeFondH, item: ShoppingListItem, checked: boolean) {
+  const space = NativeTokens.nativeMetrics.spacing;
+  const subtitle = itemSubtitle(item);
+  const toggleKey = checked ? `shop-checked-${item.id}` : `shop-open-${item.id}`;
+
+  return NativeList.listItem(h)
+    .key(`native-shopping-row-${item.id}`)
+    .children(
+      h.view
+        .style({
+          flex: 1,
+          minWidth: 0,
+          flexDirection: 'row',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          gap: space * 2,
+          paddingVertical: space * 2,
+          ...(checked ? { opacity: 0.65 } : {}),
+        })
+        .children(
+          h.view.style({ flex: 1, minWidth: 0, gap: space * 0.5 }).children(
+            NativeCheckbox.checkbox(h, {
+              key: toggleKey,
+              label: item.name,
+              checked,
+              onToggle: (next) =>
+                Messages.FondMessage.ToggledShoppingItem({ id: item.id, checked: next }),
+            }),
+            subtitle.length > 0 &&
+              h.view
+                .style({ paddingLeft: space * 7 })
+                .children(Typography.muted(h).children(subtitle)),
+          ),
+          button(h, {
+            icon: Trash2,
+            accessibleName: `Remove ${item.name}`,
+            variant: 'ghost',
+            size: 'icon-sm',
+            onPress: Messages.FondMessage.RemovedShoppingItem({ id: item.id }),
+          }),
+        ),
+    );
+}
+
+function aisleGroupSection(h: NativeFondH, group: ShoppingGroup) {
+  const space = NativeTokens.nativeMetrics.spacing;
+  return h.view
+    .key(`native-shopping-group-${group.aisle}`)
+    .style({ gap: space * 1.5 })
+    .children(
+      h.view
+        .style({ paddingHorizontal: space })
+        .children(Typography.muted(h).children(group.label)),
+      NativeList.list(h).children(group.items.map((item) => shoppingItemRow(h, item, false))),
+    );
+}
+
+function checkedCartSection(h: NativeFondH, model: FondModelType, state: FondViewState) {
+  const space = NativeTokens.nativeMetrics.spacing;
+  return h.view.style({ gap: space * 2 }).children(
+    h.view
+      .style({
+        flexDirection: 'row',
+        flexWrap: 'wrap',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        gap: space * 2,
+      })
+      .children(
+        Typography.h4(h).children(`In cart (${state.checkedShoppingCount})`),
+        h.view.style({ flexDirection: 'row', alignItems: 'center', gap: space * 2 }).children(
+          button(h, {
+            label: 'Clear checked',
+            variant: 'ghost',
+            size: 'sm',
+            onPress: Messages.FondMessage.ClickedClearCheckedShopping(),
+          }),
+          button(h, {
+            label: `Move ${state.checkedShoppingCount} to pantry`,
+            variant: 'primary',
+            size: 'sm',
+            loading: model.movingShopping,
+            loadingLabel: 'Moving',
+            disabled: model.movingShopping,
+            onPress: Messages.FondMessage.ClickedMoveCheckedToPantry(),
+          }),
+        ),
+      ),
+    NativeList.list(h).children(
+      state.checkedShoppingItems.map((item) => shoppingItemRow(h, item, true)),
+    ),
+  );
+}
+
+/** Native Shopping List panel inside Pantry with quick-add, aisle groups, and in-cart pantry transfer. */
+export function nativeShoppingPanel(h: NativeFondH, model: FondModelType, state: FondViewState) {
+  const space = NativeTokens.nativeMetrics.spacing;
+  const { theme } = h.reads;
+  const hasChecked = state.checkedShoppingCount > 0;
+  const addVariant: 'primary' | 'secondary' = hasChecked ? 'secondary' : 'primary';
+
+  return h.view.style({ gap: space * 3 }).children(
+    NativeCard.card(h, { size: 'sm' }).children(
+      h.view.style({ gap: space * 2 }).children(
+        Typography.h4(h).children('Add to shopping list'),
+        textField(h, {
+          label: 'Add to shopping list',
+          value: model.shoppingDraft,
+          maxLength: 500,
+          onUpdate: (value) => Messages.FondMessage.UpdatedShoppingDraft({ value }),
+        })
+          .placeholder('shaved steak, limes, Greek yogurt')
+          .on('submit', Messages.FondMessage.SubmittedShoppingLines()),
+        h.view
+          .style({
+            flexDirection: 'row',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: space * 2,
+          })
+          .children(
+            Typography.muted(h).children(
+              `${state.uncheckedShoppingCount} to buy · ${state.checkedShoppingCount} in cart`,
+            ),
+            button(h, {
+              label: 'Add',
+              variant: addVariant,
+              size: 'sm',
+              loading: model.addingShopping,
+              loadingLabel: 'Adding',
+              disabled: model.shoppingDraft.trim().length === 0,
+              onPress: Messages.FondMessage.SubmittedShoppingLines(),
+            }),
+          ),
+        model.shoppingError !== null &&
+          NativeAlert.alert(h, {
+            variant: 'destructive',
+            size: 'sm',
+            icon: CircleAlert,
+            title: 'Could not update shopping list',
+            description: model.shoppingError,
+          }),
+        model.shoppingBanner !== null &&
+          NativeAlert.alert(h, {
+            variant: 'default',
+            tone: 'accent',
+            size: 'sm',
+            icon: CheckCircle2,
+            title: 'Shopping list updated',
+            description: model.shoppingBanner,
+          }),
+      ),
+    ),
+    Array.isReadonlyArrayEmpty(state.shoppingItems) &&
+      emptyState(h, {
+        icon: uiIcon(h, { icon: ShoppingCart, size: 24, color: theme.fgMuted }),
+        title: 'Shopping list is empty',
+        description: "Add items above or ask Fond Agent to build a list from this week's meals.",
+      }),
+    Array.isReadonlyArrayNonEmpty(state.openShoppingGroups) &&
+      h.view
+        .style({ gap: space * 3 })
+        .children(state.openShoppingGroups.map((group) => aisleGroupSection(h, group))),
+    Array.isReadonlyArrayNonEmpty(state.checkedShoppingItems) &&
+      checkedCartSection(h, model, state),
+  );
+}

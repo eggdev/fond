@@ -135,7 +135,9 @@ export const FondScreen = Html.component(Fond.fondDefinition)
                   h.span
                     .class('text-caption text-fg-muted tabular-nums')
                     .children(
-                      `${state.pantryItems.length} lots · ${state.recipeMatches.length} recipes`,
+                      section === 'pantry' && model.pantryTab === 'shopping'
+                        ? `${state.uncheckedShoppingCount} to buy · ${state.checkedShoppingCount} in cart`
+                        : `${state.pantryItems.length} lots · ${state.recipeMatches.length} recipes`,
                     ),
               ),
             showProfilePill &&

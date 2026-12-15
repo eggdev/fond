@@ -1,7 +1,8 @@
-import { Stack, StackSwipe, StackTransition } from '@effect/ui-native/kit';
+import { KeyboardAvoidingView, Stack, StackSwipe, StackTransition } from '@effect/ui-native/kit';
 import * as Native from '@effect/ui-native/Native';
 import * as NativeRouter from '@effect/ui-native/NativeRouter';
 import { AuthScreen } from '@features/auth/native/pages';
+import * as FondMessages from '@features/fond/model/fond-messages';
 import { FondScreen } from '@features/fond/native/fond-screen';
 import * as Pages from '@features/notes/native/pages';
 import { AppRoute } from '@repo/application/ui/routes';
@@ -17,7 +18,14 @@ import { Command, Component, Router, RouterStack, UiSchema } from 'effect/ui';
 
 import { Gallery } from '@/src/gallery';
 import * as NavigationUi from '@/src/navigation';
-import { QuickActionsSheet } from '@/src/quick-actions';
+import * as QuickActions from '@/src/quick-actions';
+
+const QuickActionsSheet = QuickActions.createQuickActionsSheet((h, content) =>
+  KeyboardAvoidingView(h, {
+    props: { behavior: 'padding' },
+    view: (avoiding) => avoiding.root(h.view.style({ flex: 1 })).children(content),
+  }),
+);
 
 const NotFoundMessage = UiSchema.TaggedEnum({ ClickedHome: {} });
 const NotFound = Native.component({
@@ -52,6 +60,7 @@ const NotFound = Native.component({
 const AppModel = Schema.Struct({
   stack: RouterStack.Stack(AppRoute),
   quickActionsOpen: Schema.Boolean,
+  pantryTab: FondMessages.PantryTabSchema,
 });
 
 const Message = UiSchema.TaggedEnum({
@@ -59,6 +68,9 @@ const Message = UiSchema.TaggedEnum({
   OpenedQuickActions: {},
   ClosedQuickActions: {},
   RequestedAccount: {},
+  RequestedShoppingList: {},
+  RequestedPantry: {},
+  RequestedToday: {},
 });
 
 export const App = Native.component({
@@ -71,7 +83,7 @@ export const App = Native.component({
   message: Message,
 })
   .make({
-    init: ($) => ({ stack: $.props.stack, quickActionsOpen: false }),
+    init: ($) => ({ stack: $.props.stack, quickActionsOpen: false, pantryTab: 'stock' }),
     update: {
       Navigated: ($, { navigation }) =>
         $.evolve({ stack: RouterStack.follow(AppRoute, $.model.stack, navigation) }),
@@ -79,6 +91,16 @@ export const App = Native.component({
       ClosedQuickActions: ($) => $.evolve({ quickActionsOpen: false }),
       RequestedAccount: ($) =>
         $.evolve({ quickActionsOpen: false }).run(NavigationUi.SwitchTab.make({ tab: 'account' })),
+      RequestedShoppingList: ($) =>
+        $.evolve({ quickActionsOpen: false, pantryTab: 'shopping' }).run(
+          NavigationUi.SwitchTab.make({ tab: 'pantry' }),
+        ),
+      RequestedPantry: ($) =>
+        $.evolve({ quickActionsOpen: false, pantryTab: 'stock' }).run(
+          NavigationUi.SwitchTab.make({ tab: 'pantry' }),
+        ),
+      RequestedToday: ($) =>
+        $.evolve({ quickActionsOpen: false }).run(NavigationUi.SwitchTab.make({ tab: 'today' })),
     },
     subscriptions: ({ model }) => [
       RouterStack.subscription(AppRoute, model.stack, (navigation) =>
@@ -113,8 +135,16 @@ export const App = Native.component({
                   AppRoute.match(route, {
                     Home: () => FondScreen(s, { key: 'today', props: { section: 'today' } }),
                     Today: () => FondScreen(s, { key: 'today', props: { section: 'today' } }),
-                    Pantry: () => FondScreen(s, { key: 'pantry', props: { section: 'pantry' } }),
-                    Fond: () => FondScreen(s, { key: 'pantry', props: { section: 'pantry' } }),
+                    Pantry: () =>
+                      FondScreen(s, {
+                        key: 'pantry',
+                        props: { section: 'pantry', initialPantryTab: model.pantryTab },
+                      }),
+                    Fond: () =>
+                      FondScreen(s, {
+                        key: 'pantry',
+                        props: { section: 'pantry', initialPantryTab: model.pantryTab },
+                      }),
                     Meals: () => FondScreen(s, { key: 'meals', props: { section: 'meals' } }),
                     Train: () => FondScreen(s, { key: 'train', props: { section: 'train' } }),
                     Account: () => FondScreen(s, { key: 'account', props: { section: 'account' } }),
@@ -139,6 +169,9 @@ export const App = Native.component({
               onEmit: {
                 Closed: () => Message.ClosedQuickActions(),
                 RequestedAccount: () => Message.RequestedAccount(),
+                RequestedShoppingList: () => Message.RequestedShoppingList(),
+                RequestedPantry: () => Message.RequestedPantry(),
+                RequestedToday: () => Message.RequestedToday(),
               },
             }),
           ),

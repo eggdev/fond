@@ -14,6 +14,9 @@ export const PantryZoneFilter = Schema.Literals([
 ]);
 export type PantryZoneFilter = typeof PantryZoneFilter.Type;
 
+export const PantryTabSchema = Schema.Literals(['stock', 'shopping']);
+export type PantryTabType = typeof PantryTabSchema.Type;
+
 export const PantryLevelSchema = Schema.Literals(['full', 'mostly', 'half', 'low', 'out']);
 export const MealVoteSchema = Schema.Literals(['yes', 'no', 'craving']);
 export const BlueprintPhaseSchema = Schema.Literals(['cut', 'recomp', 'bulk', 'maintain']);
@@ -24,6 +27,7 @@ export const FondCatalogSchema = Schema.declare(CatalogTypes.isFondCatalogPayloa
 export const FondMessage = UiSchema.TaggedEnum({
   SelectedProfile: { profileId: Schema.String },
   SelectedZone: { zone: PantryZoneFilter },
+  SelectedPantryTab: { tab: PantryTabSchema },
   UpdatedCaptureText: { text: Schema.String },
   SubmittedPantryLines: {},
   PantryAddFinished: { addedCount: Schema.Number, error: Schema.NullOr(Schema.String) },
@@ -35,6 +39,14 @@ export const FondMessage = UiSchema.TaggedEnum({
   KeptCustomPantryItem: { id: Schema.String },
   SetPantryLevel: { id: Schema.String, level: PantryLevelSchema },
   RemovedPantryItem: { id: Schema.String },
+  UpdatedShoppingDraft: { value: Schema.String },
+  SubmittedShoppingLines: {},
+  ShoppingAddFinished: { addedCount: Schema.Number, error: Schema.NullOr(Schema.String) },
+  ToggledShoppingItem: { id: Schema.String, checked: Schema.Boolean },
+  RemovedShoppingItem: { id: Schema.String },
+  ClickedMoveCheckedToPantry: {},
+  ShoppingMoveFinished: { movedCount: Schema.Number, error: Schema.NullOr(Schema.String) },
+  ClickedClearCheckedShopping: {},
   RequestedCatalogReload: {},
   CatalogLoaded: { catalog: FondCatalogSchema },
   CatalogFailed: { error: Schema.String },
@@ -73,9 +85,15 @@ export type FondMessageType = typeof FondMessage.Type;
 export const FondModel = Schema.Struct({
   activeProfileId: Schema.String,
   zoneFilter: PantryZoneFilter,
+  pantryTab: PantryTabSchema,
   captureText: Schema.String,
   addingPantry: Schema.Boolean,
   pantryAddError: Schema.NullOr(Schema.String),
+  shoppingDraft: Schema.String,
+  addingShopping: Schema.Boolean,
+  movingShopping: Schema.Boolean,
+  shoppingError: Schema.NullOr(Schema.String),
+  shoppingBanner: Schema.NullOr(Schema.String),
   catalogStatus: CatalogStatusSchema,
   catalogError: Schema.NullOr(Schema.String),
   catalog: FondCatalogSchema,
@@ -104,9 +122,15 @@ export type FondModelType = typeof FondModel.Type;
 export const initialFondModel: FondModelType = {
   activeProfileId: '',
   zoneFilter: 'all',
+  pantryTab: 'stock',
   captureText: '',
   addingPantry: false,
   pantryAddError: null,
+  shoppingDraft: '',
+  addingShopping: false,
+  movingShopping: false,
+  shoppingError: null,
+  shoppingBanner: null,
   catalogStatus: 'loading',
   catalogError: null,
   catalog: CatalogTypes.FALLBACK_CATALOG satisfies FondCatalogPayload,

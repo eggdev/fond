@@ -7,6 +7,7 @@ import type {
   MealLog,
   MealVote,
   PantryItem,
+  ShoppingListItem,
 } from '@repo/fond/contract/fond';
 import { Option } from 'effect';
 import { AsyncResult } from 'effect/reactivity';
@@ -20,6 +21,7 @@ export type FondQuerySnapshot = {
   readonly checkins: AsyncResult.AsyncResult<ReadonlyArray<DailyCheckin>, unknown>;
   readonly mealVotes: AsyncResult.AsyncResult<ReadonlyArray<MealVote>, unknown>;
   readonly mealLogs: AsyncResult.AsyncResult<ReadonlyArray<MealLog>, unknown>;
+  readonly shoppingList: AsyncResult.AsyncResult<ReadonlyArray<ShoppingListItem>, unknown>;
   readonly clock: AsyncResult.AsyncResult<
     { readonly todayDate: string; readonly weekOf: string },
     unknown
@@ -49,12 +51,117 @@ export function readCheckinSnapshot(
   return { profileId, todayDate, weekOf, existing, profiles };
 }
 
+export function readShoppingItems(queries: FondQuerySnapshot): ReadonlyArray<ShoppingListItem> {
+  return AsyncResult.isSuccess(queries.shoppingList) ? queries.shoppingList.value : [];
+}
+
+export function readOpenShoppingNames(queries: FondQuerySnapshot): ReadonlyArray<string> {
+  return readShoppingItems(queries)
+    .filter((item) => !item.checked)
+    .map((item) => item.name);
+}
+
+export function readCheckedShoppingItems(
+  queries: FondQuerySnapshot,
+): ReadonlyArray<ShoppingListItem> {
+  return readShoppingItems(queries).filter((item) => item.checked);
+}
+
+export function pantryAddFinishedPatch(
+  model: FondModelType,
+  addedCount: number,
+  error: string | null,
+) {
+  return {
+    addingPantry: false,
+    captureText: addedCount > 0 && error === null ? '' : model.captureText,
+    pantryAddError: error,
+  };
+}
+
+export function buildCastVoteAction(
+  spaceId: string,
+  snapshot: CheckinSnapshot,
+  recipeId: string,
+  vote: (typeof FondMessage.cases.CastMealVote.Type)['vote'],
+) {
+  return {
+    kind: 'cast-vote' as const,
+    id: `${snapshot.weekOf}:${snapshot.profileId}:${recipeId}`,
+    spaceId,
+    weekOf: snapshot.weekOf,
+    profileId: snapshot.profileId,
+    recipeId,
+    vote,
+  };
+}
+
+export function formatShoppingAddBanner(addedCount: number): string {
+  if (addedCount === 0) {
+    return 'Those items are already on your shopping list.';
+  }
+  return addedCount === 1
+    ? 'Added 1 item to your shopping list.'
+    : `Added ${addedCount} items to your shopping list.`;
+}
+
+export function formatShoppingMoveBanner(movedCount: number): string {
+  return movedCount === 1
+    ? 'Moved 1 item to your pantry.'
+    : `Moved ${movedCount} items to your pantry.`;
+}
+
+export function formatShoppingClearBanner(clearedCount: number): string {
+  return clearedCount === 1 ? 'Cleared 1 checked item.' : `Cleared ${clearedCount} checked items.`;
+}
+
+export function shoppingAddFinishedPatch(addedCount: number, error: string | null) {
+  if (error !== null) {
+    return { addingShopping: false, shoppingError: error, shoppingBanner: null };
+  }
+  return {
+    addingShopping: false,
+    shoppingDraft: '',
+    shoppingError: null,
+    shoppingBanner: formatShoppingAddBanner(addedCount),
+  };
+}
+
+export function shoppingMoveFinishedPatch(movedCount: number, error: string | null) {
+  if (error !== null) {
+    return { movingShopping: false, shoppingError: error, shoppingBanner: null };
+  }
+  return {
+    movingShopping: false,
+    shoppingError: null,
+    shoppingBanner: formatShoppingMoveBanner(movedCount),
+  };
+}
+
+export const ACCOUNT_SIGNED_OUT_PATCH = {
+  signingOut: false,
+  accountLoading: false,
+  accountUser: Option.none(),
+  householdInfo: Option.none(),
+  inviteCodeDraft: '',
+  joinHouseholdError: null,
+  joinHouseholdSuccess: null,
+} as const;
+
+export const ACCOUNT_JOIN_SUCCEEDED_PATCH = {
+  joiningHousehold: false,
+  inviteCodeDraft: '',
+  joinHouseholdError: null,
+  joinHouseholdSuccess: 'Joined household. Shared pantry and Blueprint data synced.',
+} as const;
+
 export function deriveFondContent(model: FondModelType, queries: FondQuerySnapshot) {
   const pantryItems = AsyncResult.isSuccess(queries.pantry) ? queries.pantry.value : [];
   const profiles = AsyncResult.isSuccess(queries.profiles) ? queries.profiles.value : [];
   const checkins = AsyncResult.isSuccess(queries.checkins) ? queries.checkins.value : [];
   const mealVotes = AsyncResult.isSuccess(queries.mealVotes) ? queries.mealVotes.value : [];
   const mealLogs = AsyncResult.isSuccess(queries.mealLogs) ? queries.mealLogs.value : [];
+  const shoppingItems = readShoppingItems(queries);
   const { todayDate, weekOf } = readClock(queries);
   const maybeRejection = AsyncResult.isSuccess(queries.rejection)
     ? Option.fromNullishOr(queries.rejection.value)
@@ -71,6 +178,7 @@ export function deriveFondContent(model: FondModelType, queries: FondQuerySnapsh
       checkins,
       mealVotes,
       mealLogs,
+      shoppingItems,
       catalog: model.catalog,
       selectedProfileId: model.activeProfileId,
       zoneFilter: model.zoneFilter,

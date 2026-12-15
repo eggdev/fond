@@ -30,6 +30,11 @@ const button = (label: string): Locator.Locator =>
     ),
   );
 
+const field = (label: string): Locator.Locator =>
+  Locator.make(`field ${label}`, (root) =>
+    Locator.elements(root).filter((node) => node.props?.['accessibilityLabel'] === label),
+  );
+
 const tab = (label: string): Locator.Locator =>
   Locator.make(`tab ${label}`, (root) =>
     Locator.elements(root).filter(
@@ -63,6 +68,8 @@ test('native bottom tabs switch routes without Back history and Gallery hides ta
       Fond.profilesOf.group(Access.generalSpaceId),
       Fond.checkinsOf.group(Access.generalSpaceId),
       Fond.mealVotesOf.group(Access.generalSpaceId),
+      Fond.mealLogsOf.group(Access.generalSpaceId),
+      Fond.shoppingListOf.group(Access.generalSpaceId),
     ],
     meta: {},
     pending: [],
@@ -112,14 +119,14 @@ test('native bottom tabs switch routes without Back history and Gallery hides ta
         expect(router.location().route._tag).toBe('Account');
         yield* play.expect(tabBar).toExist();
 
-        // Quick actions + opens the Neighborhood-style sheet and navigates across modes
+        // Quick actions + opens the sheet and navigates across modes & Shopping list
         yield* play.fire(button('Quick actions'), 'press', {});
         yield* TestHost.settle;
         yield* play.expect(Locator.text('Quick actions', { exact: true })).toExist();
         yield* play.expect(button('Ask Fond Agent')).toExist();
         yield* play.expect(button('Track meal')).toExist();
         yield* play.expect(button('Add groceries')).toExist();
-        yield* play.expect(button('Agent chat')).toExist();
+        yield* play.expect(button('Shopping list')).toExist();
 
         yield* play.fire(button('Track meal'), 'press', {});
         yield* TestHost.settle;
@@ -137,16 +144,25 @@ test('native bottom tabs switch routes without Back history and Gallery hides ta
         yield* TestHost.settle;
         yield* play.fire(button('Ask Fond Agent'), 'press', {});
         yield* TestHost.settle;
-        yield* play.expect(Locator.text('Fond Agent', { exact: true })).toExist();
-        yield* play.expect(button('Send')).toExist();
-
-        yield* play.fire(button('Close'), 'press', {});
+        yield* play
+          .expect(Locator.text('What are we cooking or grabbing?', { exact: true }))
+          .toExist();
+        yield* play.expect(field('Message Fond')).toExist();
+        expect(play.root.all(button('Send'))[0]?.props?.['accessibilityState']).toEqual({
+          disabled: true,
+        });
+        yield* play.fire(field('Message Fond'), 'input', { value: 'Plan dinner tonight' });
         yield* TestHost.settle;
-        yield* play.expect(Locator.text('Fond Agent', { exact: true })).toBeAbsent();
+        expect(play.root.all(button('Send'))[0]?.props?.['accessibilityState']).toEqual({
+          disabled: false,
+        });
 
-        yield* play.fire(tab('Pantry'), 'press', {});
+        yield* play.fire(button('Back'), 'press', {});
+        yield* TestHost.settle;
+        yield* play.fire(button('Shopping list'), 'press', {});
         yield* TestHost.settle;
         expect(router.location().route._tag).toBe('Pantry');
+        yield* play.expect(Locator.text('Shopping list is empty', { exact: true })).toExist();
 
         yield* router.push(AppRoute.Gallery());
         yield* TestHost.settle;

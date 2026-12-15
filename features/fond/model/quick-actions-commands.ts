@@ -5,6 +5,7 @@ import { ProfilesQuery } from '@features/fond/model/profiles-query';
 import { SaveLoggedMeal } from '@features/fond/model/save-logged-meal';
 import { SaveReceiptGroceries } from '@features/fond/model/save-receipt-groceries';
 import { SendAgentChat } from '@features/fond/model/send-agent-chat';
+import { ShoppingListQuery } from '@features/fond/model/shopping-list-query';
 import { TodayClockQuery } from '@features/fond/model/today-clock-query';
 import { FondQueriesLayer } from '@repo/fond/ui/queries';
 import { Layer } from 'effect';
@@ -13,6 +14,7 @@ import { Layer } from 'effect';
 export const QuickActionsCommandsLayer = Layer.mergeAll(
   FondQueriesLayer,
   ProfilesQuery.layer,
+  ShoppingListQuery.layer,
   TodayClockQuery.layer,
   LoadFondGroups.layer,
   ParseMealPhoto.layer,

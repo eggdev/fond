@@ -10,6 +10,7 @@ import { SaveLoggedMeal } from '@features/fond/model/save-logged-meal';
 import { SaveReceiptGroceries } from '@features/fond/model/save-receipt-groceries';
 import { SendAgentChat } from '@features/fond/model/send-agent-chat';
 import * as Access from '@repo/access/contract/access';
+import type { Update } from '@repo/application/ui/update';
 import * as NativeDrawer from '@repo/design-system/ui/native/drawer';
 import * as Theme from '@repo/design-system/ui/native/theme';
 import { Array, Effect, Layer, Schema } from 'effect';
@@ -22,6 +23,7 @@ import * as QuickActionsChat from '@/src/quick-actions-chat';
 import * as QuickActionsSheets from '@/src/quick-actions-sheets';
 
 const SPACE_ID = Access.generalSpaceId;
+const CLOSED_PATCH = { ...Helpers.EMPTY_PHOTO, sheetMode: 'closed' as const };
 const NativePhotoTarget = Schema.Literals(['meal', 'receipt', 'chat']);
 const NativePhotoSource = Schema.Literals(['camera', 'library']);
 
@@ -42,7 +44,14 @@ const NativePhotoMessage = UiSchema.TaggedEnum({
 const NativeQuickActionsMessage = Schema.Union([Types.QuickActionsMessage, NativePhotoMessage]);
 type NativeMessage = typeof NativeQuickActionsMessage.Type;
 
-const NativeQuickActionsEvents = UiSchema.TaggedEnum({ Closed: {}, RequestedAccount: {} });
+const NativeQuickActionsEvents = UiSchema.TaggedEnum({
+  Closed: {},
+  RequestedAccount: {},
+  RequestedShoppingList: {},
+  RequestedPantry: {},
+  RequestedToday: {},
+});
+
 const PlaySuccessHaptic = Command.make('native/PlaySuccessHaptic', {}, () =>
   Effect.sync(() => FondNative.playHaptic('success')).pipe(Effect.as(Component.noop)),
 );
@@ -77,58 +86,6 @@ export class CapturePhotoCommand extends Command.Service<CapturePhotoCommand>()(
   );
 }
 
-function makeParseMealCommand(
-  profileId: string,
-  date: string,
-  model: Types.QuickActionsModelType,
-  note: string,
-  imageBase64: string | null,
-  mimeType: string | null,
-) {
-  return ParseMealPhoto.make({
-    spaceId: SPACE_ID,
-    profileId,
-    date,
-    mealSlot: model.mealSlot,
-    note,
-    imageBase64,
-    mimeType,
-    autoSave: model.mealAutoSave,
-  }).pipe(Command.map(liftMsg));
-}
-
-function makeParseReceiptCommand(
-  addedBy: string,
-  note: string,
-  imageBase64: string | null,
-  mimeType: string | null,
-) {
-  return ParseReceiptPhoto.make({
-    spaceId: SPACE_ID,
-    addedBy,
-    note,
-    imageBase64,
-    mimeType,
-    autoSave: false,
-  }).pipe(Command.map(liftMsg));
-}
-
-function makeAgentChatCommand(
-  profileId: string,
-  date: string,
-  model: Types.QuickActionsModelType,
-  messages: ReadonlyArray<{ readonly role: 'user' | 'assistant'; readonly content: string }>,
-) {
-  return SendAgentChat.make({
-    spaceId: SPACE_ID,
-    profileId,
-    date,
-    messages,
-    imageBase64: model.photoBase64,
-    mimeType: model.photoMimeType,
-  }).pipe(Command.map(liftMsg));
-}
-
 const SheetDef = Native.component({
   name: 'NativeQuickActionsSheet',
   props: Schema.Struct({ open: Schema.Boolean, activeProfileId: Schema.optional(Schema.String) }),
@@ -138,352 +95,318 @@ const SheetDef = Native.component({
   queries: Logic.quickActionsDefinition.queries,
   reads: Theme.nativeThemeReads,
 });
+type SheetUpdate = Update<typeof SheetDef>;
+
+/** Optional keyboard-avoiding wrapper injected from the app shell for agent chat. */
+export type KeyboardAvoidWrap = <M, R>(
+  h: Native.H<M>,
+  content: Native.NoTextInput<M, R>,
+) => View.Child<M, R>;
 
 const sheetHandlers: QuickActionsSheets.QuickActionsHandlers<NativeMessage> = {
   send: liftMsg,
   capturePhoto: (target, source) => NativePhotoMessage.RequestedPhotoCapture({ target, source }),
 };
+const readCtx = ($: SheetUpdate) =>
+  Helpers.deriveQuickActionsContext($.model, $.queries, $.props.activeProfileId);
 
-/** Neighborhood-style Quick Actions bottom sheet hosting menu, Track meal, Add groceries, and Fond Agent chat. */
-export const QuickActionsSheet = SheetDef.make({
-  init: ($) =>
-    $.set(Types.initialQuickActionsModel).run(LoadFondGroups.make({ spaceId: SPACE_ID })),
-  update: {
-    OpenedMenu: ($) =>
-      $.evolve({
-        ...Helpers.EMPTY_PHOTO,
-        sheetMode: 'menu',
-        mealError: null,
-        receiptError: null,
-        chatError: null,
-      }),
-    OpenedSheet: ($, { mode }) =>
-      $.evolve({
-        ...(mode === $.model.sheetMode ? {} : Helpers.EMPTY_PHOTO),
-        sheetMode: mode,
-        mealError: null,
-        mealSuccess: null,
-        receiptError: null,
-        receiptSuccess: null,
-        chatError: null,
-      }),
-    ClosedSheet: ($) =>
-      $.evolve({ ...Helpers.EMPTY_PHOTO, sheetMode: 'closed' }).emit(
-        NativeQuickActionsEvents.Closed(),
-      ),
-    TappedAccount: ($) =>
-      $.evolve({ ...Helpers.EMPTY_PHOTO, sheetMode: 'closed' }).emit(
-        NativeQuickActionsEvents.RequestedAccount(),
-      ),
-    SelectedProfile: ($, { profileId }) => $.evolve({ selectedProfileId: profileId }),
-    SelectedPhoto: ($, { base64, mimeType, previewUri, label }) =>
-      $.evolve({
-        photoBase64: base64,
-        photoMimeType: mimeType,
-        photoPreviewUri: previewUri,
-        photoLabel: label,
-        mealError: null,
-        receiptError: null,
-        chatError: null,
-      }),
-    ClearedPhoto: ($) => $.evolve(Helpers.EMPTY_PHOTO),
-    RequestedPhotoCapture: ($, { target, source }) =>
-      $.run(
-        CapturePhotoCommand.make({ target, source }).pipe(Command.map((msg): NativeMessage => msg)),
-      ),
-    PhotoCaptureFinished: ($, msg) => {
-      if (msg.cancelled) {
-        return $.model;
-      }
-      if (!msg.ok || msg.base64 === null || msg.mimeType === null || msg.uri === null) {
-        const err = msg.error ?? 'Could not capture photo. Try again.';
-        if (msg.target === 'meal') {
-          return $.evolve({ mealError: err });
-        }
-        return msg.target === 'receipt'
-          ? $.evolve({ receiptError: err })
-          : $.evolve({ chatError: err });
-      }
-      const photo = {
-        photoBase64: msg.base64,
-        photoMimeType: msg.mimeType,
-        photoPreviewUri: msg.uri,
-        photoLabel: msg.source === 'camera' ? 'Camera photo' : 'Library photo',
-      };
-      const ctx = Helpers.deriveQuickActionsContext($.model, $.queries, $.props.activeProfileId);
-      if (msg.target === 'meal') {
-        return $.evolve({ ...photo, mealParsing: true, mealError: null, mealSuccess: null }).run(
-          makeParseMealCommand(
-            ctx.activeProfileId,
-            ctx.todayDate,
-            $.model,
-            $.model.mealNote.trim(),
-            msg.base64,
-            msg.mimeType,
-          ),
-        );
-      }
-      if (msg.target === 'receipt') {
-        return $.evolve({
-          ...photo,
-          receiptParsing: true,
-          receiptError: null,
-          receiptSuccess: null,
-        }).run(
-          makeParseReceiptCommand(
-            ctx.activeProfileId,
-            $.model.receiptNote.trim(),
-            msg.base64,
-            msg.mimeType,
-          ),
-        );
-      }
-      return $.evolve({ ...photo, chatError: null });
-    },
-    SelectedMealSlot: ($, { mealSlot }) =>
-      $.evolve({
-        mealSlot,
-        parsedMeal: $.model.parsedMeal ? { ...$.model.parsedMeal, mealSlot } : null,
-      }),
-    UpdatedMealNote: ($, { value }) => $.evolve({ mealNote: value, mealError: null }),
-    ToggledMealAutoSave: ($, { enabled }) => $.evolve({ mealAutoSave: enabled }),
-    SubmittedMealParse: ($) => {
-      const note = $.model.mealNote.trim();
-      if ($.model.mealParsing) {
-        return $.model;
-      }
-      if (!Helpers.hasPhotoAttachment($.model) && !note) {
-        return $.evolve({ mealError: 'Add a meal photo or describe what you ate first.' });
-      }
-      const ctx = Helpers.deriveQuickActionsContext($.model, $.queries, $.props.activeProfileId);
-      return $.evolve({ mealParsing: true, mealError: null, mealSuccess: null }).run(
-        makeParseMealCommand(
-          ctx.activeProfileId,
-          ctx.todayDate,
-          $.model,
-          note,
-          $.model.photoBase64,
-          $.model.photoMimeType,
-        ),
-      );
-    },
-    MealParseFinished: ($, { ok, meal, savedMealId, runtime, error }) => {
-      if (!ok || !meal) {
-        return $.evolve({
-          mealParsing: false,
-          mealError: error ?? 'Could not estimate this meal. Try again.',
-        });
-      }
-      const next = $.evolve(Helpers.mealParseSuccessPatch(meal, savedMealId, runtime));
-      return savedMealId === null
-        ? next
-        : next.run(LoadFondGroups.make({ spaceId: SPACE_ID })).run(PlaySuccessHaptic.make());
-    },
-    EditedParsedMealTitle: ($, { value }) =>
-      $.model.parsedMeal
-        ? $.evolve({ parsedMeal: { ...$.model.parsedMeal, title: value }, mealError: null })
-        : $.model,
-    EditedParsedMealMacro: ($, { field, value }) =>
-      $.model.parsedMeal
-        ? $.evolve({
-            parsedMeal: { ...$.model.parsedMeal, [field]: Helpers.parseNonNegativeInt(value) },
-            mealError: null,
-          })
-        : $.model,
-    SubmittedSaveMeal: ($) => {
-      const meal = $.model.parsedMeal;
-      if ($.model.mealSaving || !meal) {
-        return $.model;
-      }
-      const title = meal.title.trim();
-      if (!title) {
-        return $.evolve({ mealError: 'Enter a meal title before saving.' });
-      }
-      const ctx = Helpers.deriveQuickActionsContext($.model, $.queries, $.props.activeProfileId);
-      return $.evolve({ mealSaving: true, mealError: null, mealSuccess: null }).run(
-        SaveLoggedMeal.make(
-          Helpers.buildSaveMealInput(
-            SPACE_ID,
-            ctx.activeProfileId,
-            ctx.todayDate,
-            meal,
-            title,
-            Helpers.hasPhotoAttachment($.model),
-          ),
-        ).pipe(Command.map(liftMsg)),
-      );
-    },
-    MealSaveFinished: ($, { ok, title, error }) =>
-      ok
-        ? $.evolve(Helpers.mealSaveSuccessPatch(title)).run(PlaySuccessHaptic.make())
-        : $.evolve({ mealSaving: false, mealError: error ?? 'Could not save meal. Try again.' }),
-    ResetMealDraft: ($) =>
-      $.evolve({
-        ...Helpers.EMPTY_PHOTO,
-        parsedMeal: null,
-        mealNote: '',
-        mealError: null,
-        mealSuccess: null,
-      }),
-    UpdatedReceiptNote: ($, { value }) => $.evolve({ receiptNote: value, receiptError: null }),
-    SubmittedReceiptParse: ($) => {
-      const note = $.model.receiptNote.trim();
-      if ($.model.receiptParsing) {
-        return $.model;
-      }
-      if (!Helpers.hasPhotoAttachment($.model) && !note) {
-        return $.evolve({ receiptError: 'Add a receipt photo or list groceries first.' });
-      }
-      const ctx = Helpers.deriveQuickActionsContext($.model, $.queries, $.props.activeProfileId);
-      return $.evolve({ receiptParsing: true, receiptError: null, receiptSuccess: null }).run(
-        makeParseReceiptCommand(
-          ctx.activeProfileId,
-          note,
-          $.model.photoBase64,
-          $.model.photoMimeType,
-        ),
-      );
-    },
-    ReceiptParseFinished: ($, { ok, store, items, savedCount, runtime, error }) => {
-      if (!ok) {
-        return $.evolve({
-          receiptParsing: false,
-          receiptError: error ?? 'Could not parse receipt. Try again.',
-        });
-      }
-      const next = $.evolve(Helpers.receiptParseSuccessPatch(store, items, savedCount, runtime));
-      return savedCount > 0 ? next.run(LoadFondGroups.make({ spaceId: SPACE_ID })) : next;
-    },
-    ToggledReceiptItem: ($, { index }) =>
-      $.evolve({
-        parsedReceiptItems: $.model.parsedReceiptItems.map((item, idx) =>
-          idx === index ? { ...item, selected: !item.selected } : item,
-        ),
-        receiptError: null,
-      }),
-    SubmittedSaveReceipt: ($) => {
-      const selected = $.model.parsedReceiptItems.filter((item) => item.selected);
-      if ($.model.receiptSaving) {
-        return $.model;
-      }
-      if (Array.isReadonlyArrayEmpty(selected)) {
-        return $.evolve({
-          receiptError: 'Select at least one grocery item to add to your pantry.',
-        });
-      }
-      const ctx = Helpers.deriveQuickActionsContext($.model, $.queries, $.props.activeProfileId);
-      return $.evolve({ receiptSaving: true, receiptError: null, receiptSuccess: null }).run(
-        SaveReceiptGroceries.make({
-          spaceId: SPACE_ID,
-          addedBy: ctx.activeProfileId,
-          items: selected,
-        }).pipe(Command.map(liftMsg)),
-      );
-    },
-    ReceiptSaveFinished: ($, { ok, savedCount, error }) =>
-      ok
-        ? $.evolve(Helpers.receiptSaveSuccessPatch(savedCount)).run(PlaySuccessHaptic.make())
-        : $.evolve({
-            receiptSaving: false,
-            receiptError: error ?? 'Could not add groceries. Try again.',
-          }),
-    ResetReceiptDraft: ($) =>
-      $.evolve({
-        ...Helpers.EMPTY_PHOTO,
-        parsedReceiptItems: [],
-        receiptStore: null,
-        receiptNote: '',
-        receiptError: null,
-        receiptSuccess: null,
-      }),
-    UpdatedChatDraft: ($, { value }) => $.evolve({ chatDraft: value, chatError: null }),
-    TappedStarterPrompt: ($, { prompt }) => {
-      const turn = Helpers.buildChatTurn($.model, prompt);
-      if ($.model.chatSending || !turn.hasContent) {
-        return $.model;
-      }
-      const ctx = Helpers.deriveQuickActionsContext($.model, $.queries, $.props.activeProfileId);
-      return $.evolve(turn.patch).run(
-        makeAgentChatCommand(ctx.activeProfileId, ctx.todayDate, $.model, turn.apiMessages),
-      );
-    },
-    SubmittedChatMessage: ($) => {
-      if ($.model.chatSending) {
-        return $.model;
-      }
-      const turn = Helpers.buildChatTurn($.model, $.model.chatDraft);
-      if (!turn.hasContent) {
-        return $.evolve({
+function runParseMeal($: SheetUpdate, photo: Partial<Types.QuickActionsModelType>, note: string) {
+  const { activeProfileId, todayDate } = readCtx($);
+  return $.evolve({ ...photo, mealParsing: true, mealError: null, mealSuccess: null }).run(
+    ParseMealPhoto.make({
+      spaceId: SPACE_ID,
+      profileId: activeProfileId,
+      date: todayDate,
+      mealSlot: $.model.mealSlot,
+      note,
+      imageBase64: photo.photoBase64 ?? $.model.photoBase64,
+      mimeType: photo.photoMimeType ?? $.model.photoMimeType,
+      autoSave: $.model.mealAutoSave,
+    }).pipe(Command.map(liftMsg)),
+  );
+}
+
+function runParseReceipt(
+  $: SheetUpdate,
+  photo: Partial<Types.QuickActionsModelType>,
+  note: string,
+) {
+  const { activeProfileId } = readCtx($);
+  return $.evolve({ ...photo, receiptParsing: true, receiptError: null, receiptSuccess: null }).run(
+    ParseReceiptPhoto.make({
+      spaceId: SPACE_ID,
+      addedBy: activeProfileId,
+      note,
+      imageBase64: photo.photoBase64 ?? $.model.photoBase64,
+      mimeType: photo.photoMimeType ?? $.model.photoMimeType,
+      autoSave: false,
+    }).pipe(Command.map(liftMsg)),
+  );
+}
+
+function submitChatTurn($: SheetUpdate, rawText: string, rejectEmpty: boolean) {
+  if ($.model.chatSending) {
+    return $.model;
+  }
+  const turn = Helpers.buildChatTurn($.model, rawText);
+  if (!turn.hasContent) {
+    return rejectEmpty
+      ? $.evolve({
           chatError: 'Nothing to send yet. Enter a message or attach a photo and try again.',
-        });
-      }
-      const ctx = Helpers.deriveQuickActionsContext($.model, $.queries, $.props.activeProfileId);
-      return $.evolve(turn.patch).run(
-        makeAgentChatCommand(ctx.activeProfileId, ctx.todayDate, $.model, turn.apiMessages),
-      );
-    },
-    AgentChatFinished: ($, { ok, reply, executedActions, runtime, error }) => {
-      if (!ok) {
-        return $.evolve({
-          chatSending: false,
-          chatError: error ?? 'Fond coach could not reply. Try again.',
-        });
-      }
-      const entry: Types.AgentChatEntry = {
-        id: `msg-${$.model.nextChatSeq}`,
-        role: 'assistant',
-        content: reply,
-        hasPhoto: false,
-        actions: executedActions,
-        runtime,
-      };
-      const next = $.evolve({
-        chatSending: false,
-        chatError: null,
-        chatMessages: [...$.model.chatMessages, entry],
-        nextChatSeq: $.model.nextChatSeq + 1,
-      });
-      return Array.isReadonlyArrayNonEmpty(executedActions)
-        ? next.run(LoadFondGroups.make({ spaceId: SPACE_ID }))
-        : next;
-    },
-    ClearedChat: ($) =>
-      $.evolve({ ...Helpers.EMPTY_PHOTO, chatMessages: [], chatDraft: '', chatError: null }),
-  },
-  view: (h, model) => {
-    const mode = model.sheetMode === 'closed' ? 'menu' : model.sheetMode;
-    const isMenu = mode === 'menu';
-    const { selectedReceiptCount } = Logic.deriveQuickActionsContext(
-      model,
-      h.queries,
-      h.props.activeProfileId,
-    );
-    const body = () => {
-      if (mode === 'track-meal') {
-        return QuickActionsSheets.renderTrackMealSheet(h, model, sheetHandlers);
-      }
-      if (mode === 'add-groceries') {
-        return QuickActionsSheets.renderAddGroceriesSheet(
-          h,
-          model,
-          selectedReceiptCount,
-          sheetHandlers,
-        );
-      }
-      return mode === 'agent-chat'
-        ? QuickActionsChat.renderAgentChatSheet(h, model, sheetHandlers)
-        : QuickActionsChat.renderQuickActionsMenu(h, sheetHandlers);
-    };
+        })
+      : $.model;
+  }
+  const { activeProfileId, todayDate } = readCtx($);
+  return $.evolve(turn.patch).run(
+    SendAgentChat.make({
+      spaceId: SPACE_ID,
+      profileId: activeProfileId,
+      date: todayDate,
+      messages: turn.apiMessages,
+      imageBase64: $.model.photoBase64,
+      mimeType: $.model.photoMimeType,
+    }).pipe(Command.map(liftMsg)),
+  );
+}
 
-    return NativeDrawer.drawer<NativeMessage, View.Requirements<ReturnType<typeof body>>>(h, {
-      key: 'quick-actions-drawer',
-      open: h.props.open,
-      direction: 'bottom',
-      ...(isMenu ? {} : { snapPoints: [0.95] }),
-      onOpenChange: (open) => (open ? undefined : Types.QuickActionsMessage.ClosedSheet()),
-      view: (d) => h.view.children(d.content()?.children(body())),
-    });
-  },
-}).pipe(
-  Component.provide(Layer.mergeAll(Commands.QuickActionsCommandsLayer, CapturePhotoCommand.layer)),
-);
+function handlePhotoCaptured(
+  $: SheetUpdate,
+  msg: typeof NativePhotoMessage.cases.PhotoCaptureFinished.Type,
+) {
+  if (msg.cancelled) {
+    return $.model;
+  }
+  if (!msg.ok || msg.base64 === null || msg.mimeType === null || msg.uri === null) {
+    const err = msg.error ?? 'Could not capture photo. Try again.';
+    if (msg.target === 'meal') {
+      return $.evolve({ mealError: err });
+    }
+    return msg.target === 'receipt'
+      ? $.evolve({ receiptError: err })
+      : $.evolve({ chatError: err });
+  }
+  const photo = {
+    photoBase64: msg.base64,
+    photoMimeType: msg.mimeType,
+    photoPreviewUri: msg.uri,
+    photoLabel: msg.source === 'camera' ? 'Camera photo' : 'Library photo',
+  };
+  if (msg.target === 'meal') {
+    return runParseMeal($, photo, $.model.mealNote.trim());
+  }
+  return msg.target === 'receipt'
+    ? runParseReceipt($, photo, $.model.receiptNote.trim())
+    : $.evolve({ ...photo, chatError: null });
+}
+
+/** Creates the Quick Actions bottom sheet hosting menu, Track meal, Add groceries, and Fond Agent chat. */
+export function createQuickActionsSheet(avoidKeyboard?: KeyboardAvoidWrap) {
+  return SheetDef.make({
+    init: ($) =>
+      $.set(Types.initialQuickActionsModel).run(LoadFondGroups.make({ spaceId: SPACE_ID })),
+    update: {
+      OpenedMenu: ($) => $.evolve(Helpers.OPENED_MENU_PATCH),
+      OpenedSheet: ($, { mode }) => $.evolve(Helpers.openedSheetPatch($.model, mode)),
+      ClosedSheet: ($) => $.evolve(CLOSED_PATCH).emit(NativeQuickActionsEvents.Closed()),
+      TappedAccount: ($) =>
+        $.evolve(CLOSED_PATCH).emit(NativeQuickActionsEvents.RequestedAccount()),
+      TappedOpenShoppingList: ($) =>
+        $.evolve(CLOSED_PATCH).emit(NativeQuickActionsEvents.RequestedShoppingList()),
+      TappedOpenPantry: ($) =>
+        $.evolve(CLOSED_PATCH).emit(NativeQuickActionsEvents.RequestedPantry()),
+      TappedOpenToday: ($) =>
+        $.evolve(CLOSED_PATCH).emit(NativeQuickActionsEvents.RequestedToday()),
+      SelectedProfile: ($, { profileId }) => $.evolve({ selectedProfileId: profileId }),
+      SelectedPhoto: ($, payload) => $.evolve(Helpers.selectedPhotoPatch(payload)),
+      ClearedPhoto: ($) => $.evolve(Helpers.EMPTY_PHOTO),
+      RequestedPhotoCapture: ($, { target, source }) =>
+        $.run(
+          CapturePhotoCommand.make({ target, source }).pipe(Command.map((m): NativeMessage => m)),
+        ),
+      PhotoCaptureFinished: handlePhotoCaptured,
+      SelectedMealSlot: ($, { mealSlot }) =>
+        $.evolve({
+          mealSlot,
+          parsedMeal: $.model.parsedMeal ? { ...$.model.parsedMeal, mealSlot } : null,
+        }),
+      UpdatedMealNote: ($, { value }) => $.evolve({ mealNote: value, mealError: null }),
+      ToggledMealAutoSave: ($, { enabled }) => $.evolve({ mealAutoSave: enabled }),
+      SubmittedMealParse: ($) => {
+        const note = $.model.mealNote.trim();
+        if ($.model.mealParsing) {
+          return $.model;
+        }
+        return !Helpers.hasPhotoAttachment($.model) && !note
+          ? $.evolve({ mealError: 'Add a meal photo or describe what you ate first.' })
+          : runParseMeal($, {}, note);
+      },
+      MealParseFinished: ($, { ok, meal, savedMealId, runtime, error }) => {
+        if (!ok || !meal) {
+          return $.evolve({
+            mealParsing: false,
+            mealError: error ?? 'Could not estimate this meal. Try again.',
+          });
+        }
+        const next = $.evolve(Helpers.mealParseSuccessPatch(meal, savedMealId, runtime));
+        return savedMealId === null
+          ? next
+          : next.run(LoadFondGroups.make({ spaceId: SPACE_ID })).run(PlaySuccessHaptic.make());
+      },
+      EditedParsedMealTitle: ($, { value }) =>
+        $.model.parsedMeal
+          ? $.evolve({ parsedMeal: { ...$.model.parsedMeal, title: value }, mealError: null })
+          : $.model,
+      EditedParsedMealMacro: ($, { field, value }) =>
+        $.model.parsedMeal
+          ? $.evolve({
+              parsedMeal: { ...$.model.parsedMeal, [field]: Helpers.parseNonNegativeInt(value) },
+              mealError: null,
+            })
+          : $.model,
+      SubmittedSaveMeal: ($) => {
+        const meal = $.model.parsedMeal;
+        if ($.model.mealSaving || !meal) {
+          return $.model;
+        }
+        const title = meal.title.trim();
+        if (!title) {
+          return $.evolve({ mealError: 'Enter a meal title before saving.' });
+        }
+        const { activeProfileId, todayDate } = readCtx($);
+        return $.evolve({ mealSaving: true, mealError: null, mealSuccess: null }).run(
+          SaveLoggedMeal.make(
+            Helpers.buildSaveMealInput(
+              SPACE_ID,
+              activeProfileId,
+              todayDate,
+              meal,
+              title,
+              Helpers.hasPhotoAttachment($.model),
+            ),
+          ).pipe(Command.map(liftMsg)),
+        );
+      },
+      MealSaveFinished: ($, { ok, title, error }) =>
+        ok
+          ? $.evolve(Helpers.mealSaveSuccessPatch(title)).run(PlaySuccessHaptic.make())
+          : $.evolve({ mealSaving: false, mealError: error ?? 'Could not save meal. Try again.' }),
+      ResetMealDraft: ($) => $.evolve(Helpers.RESET_MEAL_DRAFT_PATCH),
+      UpdatedReceiptNote: ($, { value }) => $.evolve({ receiptNote: value, receiptError: null }),
+      SubmittedReceiptParse: ($) => {
+        const note = $.model.receiptNote.trim();
+        if ($.model.receiptParsing) {
+          return $.model;
+        }
+        return !Helpers.hasPhotoAttachment($.model) && !note
+          ? $.evolve({ receiptError: 'Add a receipt photo or list groceries first.' })
+          : runParseReceipt($, {}, note);
+      },
+      ReceiptParseFinished: ($, { ok, store, items, savedCount, runtime, error }) => {
+        if (!ok) {
+          return $.evolve({
+            receiptParsing: false,
+            receiptError: error ?? 'Could not parse receipt. Try again.',
+          });
+        }
+        const next = $.evolve(Helpers.receiptParseSuccessPatch(store, items, savedCount, runtime));
+        return savedCount > 0 ? next.run(LoadFondGroups.make({ spaceId: SPACE_ID })) : next;
+      },
+      ToggledReceiptItem: ($, { index }) =>
+        $.evolve({
+          parsedReceiptItems: $.model.parsedReceiptItems.map((item, idx) =>
+            idx === index ? { ...item, selected: !item.selected } : item,
+          ),
+          receiptError: null,
+        }),
+      SubmittedSaveReceipt: ($) => {
+        const selected = $.model.parsedReceiptItems.filter((item) => item.selected);
+        if ($.model.receiptSaving) {
+          return $.model;
+        }
+        if (Array.isReadonlyArrayEmpty(selected)) {
+          return $.evolve({
+            receiptError: 'Select at least one grocery item to add to your pantry.',
+          });
+        }
+        const { activeProfileId } = readCtx($);
+        return $.evolve({ receiptSaving: true, receiptError: null, receiptSuccess: null }).run(
+          SaveReceiptGroceries.make({
+            spaceId: SPACE_ID,
+            addedBy: activeProfileId,
+            items: selected,
+          }).pipe(Command.map(liftMsg)),
+        );
+      },
+      ReceiptSaveFinished: ($, { ok, savedCount, error }) =>
+        ok
+          ? $.evolve(Helpers.receiptSaveSuccessPatch(savedCount)).run(PlaySuccessHaptic.make())
+          : $.evolve({
+              receiptSaving: false,
+              receiptError: error ?? 'Could not add groceries. Try again.',
+            }),
+      ResetReceiptDraft: ($) => $.evolve(Helpers.RESET_RECEIPT_DRAFT_PATCH),
+      UpdatedChatDraft: ($, { value }) => $.evolve({ chatDraft: value, chatError: null }),
+      TappedStarterPrompt: ($, { prompt }) => submitChatTurn($, prompt, false),
+      SubmittedChatMessage: ($) => submitChatTurn($, $.model.chatDraft, true),
+      AgentChatFinished: ($, { ok, reply, executedActions, runtime, error }) => {
+        if (!ok) {
+          return $.evolve({
+            chatSending: false,
+            chatError: error ?? 'Fond coach could not reply. Try again.',
+          });
+        }
+        const next = $.evolve(
+          Helpers.agentChatReplyPatch($.model, reply, executedActions, runtime),
+        );
+        return Array.isReadonlyArrayNonEmpty(executedActions)
+          ? next.run(LoadFondGroups.make({ spaceId: SPACE_ID }))
+          : next;
+      },
+      ClearedChat: ($) => $.evolve(Helpers.CLEARED_CHAT_PATCH),
+    },
+    view: (h, model) => {
+      const mode = model.sheetMode === 'closed' ? 'menu' : model.sheetMode;
+      const { openShoppingCount, selectedReceiptCount } = Logic.deriveQuickActionsContext(
+        model,
+        h.queries,
+        h.props.activeProfileId,
+      );
+      const body = () => {
+        if (mode === 'track-meal') {
+          return QuickActionsSheets.renderTrackMealSheet(h, model, sheetHandlers);
+        }
+        if (mode === 'add-groceries') {
+          return QuickActionsSheets.renderAddGroceriesSheet(
+            h,
+            model,
+            selectedReceiptCount,
+            sheetHandlers,
+          );
+        }
+        if (mode === 'agent-chat') {
+          const chat = QuickActionsChat.renderAgentChatSheet(
+            h,
+            model,
+            openShoppingCount,
+            sheetHandlers,
+          );
+          return avoidKeyboard ? avoidKeyboard(h, chat) : chat;
+        }
+        return QuickActionsChat.renderQuickActionsMenu(h, openShoppingCount, sheetHandlers);
+      };
+      return NativeDrawer.drawer<NativeMessage, View.Requirements<ReturnType<typeof body>>>(h, {
+        key: 'quick-actions-drawer',
+        open: h.props.open,
+        direction: 'bottom',
+        handleOnly: true,
+        ...(mode === 'menu' ? {} : { snapPoints: [0.95] }),
+        onOpenChange: (open) => (open ? undefined : Types.QuickActionsMessage.ClosedSheet()),
+        view: (d) => h.view.children(d.content()?.children(d.handle(), body())),
+      });
+    },
+  }).pipe(
+    Component.provide(
+      Layer.mergeAll(Commands.QuickActionsCommandsLayer, CapturePhotoCommand.layer),
+    ),
+  );
+}

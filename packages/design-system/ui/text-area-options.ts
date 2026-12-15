@@ -97,8 +97,10 @@ export function textAreaKeyShortcuts(shortcut: TextAreaShortcut) {
     : shortcut.display;
 }
 
-/** What the bare `Textarea` takes: the input options, and `mono` for code. */
+/** What the bare `Textarea` takes: the input options, `mono` for code, and `borderless` for composers. */
 export type TextareaOptions = InputOptions & {
   /** Code, in the mono face, with no spell check, autocorrect or capitals. */
   readonly mono?: boolean | undefined;
+  /** Frameless transparent composer input meant to sit inside an elevated container card. */
+  readonly borderless?: boolean | undefined;
 };

@@ -121,6 +121,14 @@ test('deriveFondViewState separates review items, counts zones, and flags avoide
     },
   ];
 
+  const baseShop = {
+    spaceId: 'general',
+    quantity: '',
+    note: '',
+    addedBy: 'brendan',
+    createdAt: '2026-12-15T12:00:00Z',
+    updatedAt: '2026-12-15T12:00:00Z',
+  };
   const state = PantryState.deriveFondViewState({
     pantryItems: [
       {
@@ -215,6 +223,11 @@ test('deriveFondViewState separates review items, counts zones, and flags avoide
         updatedAt: '2026-12-14T19:00:00Z',
       },
     ] satisfies ReadonlyArray<MealLog>,
+    shoppingItems: [
+      { ...baseShop, id: 's1', name: 'Shaved steak', aisle: 'meat', checked: false },
+      { ...baseShop, id: 's2', name: 'Limes', aisle: 'produce', checked: false },
+      { ...baseShop, id: 's3', name: 'Greek yogurt', aisle: 'dairy', checked: true },
+    ],
     catalog: CatalogTypes.FALLBACK_CATALOG,
     selectedProfileId: '',
     zoneFilter: 'all',
@@ -229,6 +242,10 @@ test('deriveFondViewState separates review items, counts zones, and flags avoide
   expect(state.isHouseholdEmpty).toBe(false);
   expect(state.todayMeals).toHaveLength(2);
   expect(state.todayMacros).toEqual({ kcal: 900, proteinG: 76, carbsG: 93, fatG: 21 });
+  expect(state.uncheckedShoppingCount).toBe(2);
+  expect(state.checkedShoppingCount).toBe(1);
+  expect(state.openShoppingGroups.map((group) => group.aisle)).toEqual(['produce', 'meat']);
+  expect(state.checkedShoppingItems.map((item) => item.name)).toEqual(['Greek yogurt']);
 });
 
 test('FondScreen deletes a logged meal via DeletedMealLog mutation', async () => {

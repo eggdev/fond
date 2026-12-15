@@ -2,10 +2,12 @@ import * as Messages from '@features/fond/model/fond-messages';
 import type {
   FondMessageType,
   FondModelType,
+  PantryTabType,
   PantryZoneFilter,
 } from '@features/fond/model/fond-messages';
 import * as PantryState from '@features/fond/model/pantry-state';
 import type { FondViewState } from '@features/fond/model/pantry-state';
+import * as ShoppingPanel from '@features/fond/native/shopping-panel';
 import * as NativeTokens from '@repo/design-system/ui/native-tokens';
 import * as NativeAlert from '@repo/design-system/ui/native/alert';
 import { badge } from '@repo/design-system/ui/native/badge';
@@ -34,6 +36,10 @@ function parseZoneFilter(value: string): PantryZoneFilter {
     'counter',
   ];
   return valid.find((candidate) => candidate === value) ?? 'all';
+}
+
+function parsePantryTab(value: string): PantryTabType {
+  return value === 'shopping' ? 'shopping' : 'stock';
 }
 
 const LEVEL_BADGE_VARIANT: Readonly<
@@ -193,6 +199,10 @@ function lotSwipeItem(h: NativeFondH, item: PantryItem) {
 export function nativePantryPanel(h: NativeFondH, model: FondModelType, state: FondViewState) {
   const gap = NativeTokens.nativeMetrics.spacing * 3;
   const smallGap = NativeTokens.nativeMetrics.spacing * 2;
+  const tabOptions: ReadonlyArray<readonly [PantryTabType, string]> = [
+    ['stock', `In stock (${state.confirmedItems.length})`],
+    ['shopping', `Shopping list (${state.uncheckedShoppingCount})`],
+  ];
   const zoneOptions: ReadonlyArray<readonly [PantryZoneFilter, string]> = [
     ['all', `All (${state.confirmedItems.length})`],
     ['review', `Review (${state.needsReviewItems.length})`],
@@ -201,6 +211,25 @@ export function nativePantryPanel(h: NativeFondH, model: FondModelType, state: F
     ['pantry', `Pantry (${state.zoneCounts.pantry})`],
     ['counter', `Counter (${state.zoneCounts.counter})`],
   ];
+
+  const tabSwitcher = toggleGroup(h, {
+    key: 'native-pantry-tab',
+    type: 'single',
+    value: model.pantryTab,
+    onValueChange: (value) =>
+      typeof value === 'string' && value.length > 0
+        ? Messages.FondMessage.SelectedPantryTab({ tab: parsePantryTab(value) })
+        : undefined,
+    attrs: { 'aria-label': 'Switch between pantry stock and shopping list' },
+    view: (g) =>
+      g.root().children(tabOptions.map(([id, label]) => g.item(id, { label }).children(label))),
+  });
+
+  if (model.pantryTab === 'shopping') {
+    return h.view
+      .style({ gap })
+      .children(tabSwitcher, ShoppingPanel.nativeShoppingPanel(h, model, state));
+  }
 
   const inventoryBody = () => {
     if (model.zoneFilter === 'review') {
@@ -220,6 +249,7 @@ export function nativePantryPanel(h: NativeFondH, model: FondModelType, state: F
   };
 
   return h.view.style({ gap }).children(
+    tabSwitcher,
     NativeCard.card(h, { size: 'sm' }).children(
       h.view.style({ gap: smallGap }).children(
         Typography.h4(h).children('Add groceries or receipt lines'),

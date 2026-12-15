@@ -198,6 +198,7 @@ describe('fond-vision with mocked Neon runner', () => {
       todayMeals: [],
       todayCheckin: null,
       pantryItems: [],
+      shoppingList: [],
       mealVotes: [],
       recipes: [],
     };
@@ -227,5 +228,98 @@ describe('fond-vision with mocked Neon runner', () => {
     );
     expect(plain.reply).toContain('85g protein');
     expect(plain.actions).toEqual([]);
+  });
+
+  test('runFondAgentTurn sanitizes shopping list actions including shorthand strings and includes live shopping list in prompt', async () => {
+    let seenPrompt = '';
+    NeonAgent.setNeonRunnerForTests((input) => {
+      seenPrompt = input.prompt;
+      return Effect.succeed({
+        text: JSON.stringify({
+          reply:
+            'Added steak and limes to your shopping list, checked off eggs, and cleared done items.',
+          actions: [
+            {
+              kind: 'add_shopping_items',
+              items: [
+                { name: 'Shaved steak', quantity: '1 lb', aisle: 'meat', note: 'ribeye' },
+                '1 lb chicken breast',
+                'limes',
+                'greek yogurt',
+                'sourdough bread',
+                'frozen berries',
+                'olive oil',
+              ],
+            },
+            { kind: 'toggle_shopping_item', name: 'Eggs', checked: true },
+            { kind: 'clear_checked_shopping_items' },
+          ],
+        }),
+        model: 'gemini-4-neon-medium',
+        runtime: 'neon@local',
+      });
+    });
+
+    const result = await Effect.runPromise(
+      FondVision.runFondAgentTurn({
+        messages: [{ role: 'user', content: 'Add steak and limes to the shopping list.' }],
+        context: {
+          date: '2026-12-15',
+          activeProfile: null,
+          profiles: [],
+          todayMeals: [],
+          todayCheckin: null,
+          pantryItems: [],
+          shoppingList: [
+            {
+              id: 'shop-ctx-1',
+              spaceId: 'general',
+              name: 'Eggs',
+              quantity: '1 dozen',
+              aisle: 'dairy',
+              checked: false,
+              note: '',
+              addedBy: 'brendan',
+              createdAt: '2026-12-15T10:00:00.000Z',
+              updatedAt: '2026-12-15T10:00:00.000Z',
+            },
+            {
+              id: 'shop-ctx-2',
+              spaceId: 'general',
+              name: 'Cilantro',
+              quantity: '1 bunch',
+              aisle: 'produce',
+              checked: true,
+              note: '',
+              addedBy: 'brendan',
+              createdAt: '2026-12-15T09:00:00.000Z',
+              updatedAt: '2026-12-15T09:00:00.000Z',
+            },
+          ],
+          mealVotes: [],
+          recipes: [],
+        },
+      }),
+    );
+
+    expect(seenPrompt).toContain('Shopping list to buy (1): 1 dozen Eggs [dairy]');
+    expect(seenPrompt).toContain('Shopping list checked (1): Cilantro');
+    expect(seenPrompt).toContain('add_shopping_items');
+    expect(result.actions).toEqual([
+      {
+        kind: 'add_shopping_items',
+        items: [
+          { name: 'Shaved steak', quantity: '1 lb', aisle: 'meat', note: 'ribeye' },
+          { name: '1 lb chicken breast', quantity: '', aisle: 'meat', note: '' },
+          { name: 'limes', quantity: '', aisle: 'produce', note: '' },
+          { name: 'greek yogurt', quantity: '', aisle: 'dairy', note: '' },
+          { name: 'sourdough bread', quantity: '', aisle: 'bakery', note: '' },
+          { name: 'frozen berries', quantity: '', aisle: 'frozen', note: '' },
+          { name: 'olive oil', quantity: '', aisle: 'pantry', note: '' },
+        ],
+      },
+      { kind: 'toggle_shopping_item', name: 'Eggs', checked: true },
+      { kind: 'clear_checked_shopping_items' },
+    ]);
   });
 });

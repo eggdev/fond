@@ -2398,7 +2398,12 @@
     "@repo/design-system/ui/native/textarea": {
       "module": "packages/design-system/ui/textarea",
       "host": "native",
-      "components": { "textarea": [{ "prop": "mono", "values": [] }] }
+      "components": {
+        "textarea": [
+          { "prop": "mono", "values": [] },
+          { "prop": "borderless", "values": [] }
+        ]
+      }
     },
     "@repo/design-system/ui/native/theme": {
       "module": "packages/design-system/ui/theme",
@@ -4940,7 +4945,12 @@
     "@repo/design-system/ui/web/textarea": {
       "module": "packages/design-system/ui/textarea",
       "host": "web",
-      "components": { "textarea": [{ "prop": "mono", "values": [] }] }
+      "components": {
+        "textarea": [
+          { "prop": "mono", "values": [] },
+          { "prop": "borderless", "values": [] }
+        ]
+      }
     },
     "@repo/design-system/ui/web/thinking-indicator": {
       "module": "packages/design-system/ui/thinking-indicator",

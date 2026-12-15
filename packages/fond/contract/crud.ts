@@ -7,6 +7,7 @@ import type {
   PantryLevel,
   PantryMatchStatus,
   PantryStorage,
+  ShoppingListItem,
 } from '@repo/fond/contract/fond';
 
 export type AddPantryItemInput = {
@@ -57,6 +58,16 @@ export type CastMealVoteInput = Omit<MealVote, 'updatedAt'> & {
 };
 
 export type LogMealInput = Omit<MealLog, 'createdAt' | 'updatedAt'> & {
+  readonly at: string;
+};
+
+export type AddShoppingItemInput = Omit<ShoppingListItem, 'createdAt' | 'updatedAt'> & {
+  readonly at: string;
+};
+
+export type ToggleShoppingItemInput = {
+  readonly id: string;
+  readonly checked: boolean;
   readonly at: string;
 };
 
@@ -211,6 +222,51 @@ export function createdMealLog(existing: MealLog | undefined, input: LogMealInpu
 
 /** Removes the requested meal log and leaves any other meal log untouched. */
 export function deletedMealLog(existing: MealLog | undefined, id: string): MealLog | undefined {
+  if (existing !== undefined && existing.id === id) {
+    return undefined;
+  }
+  return existing;
+}
+
+/** Append-only shopping list item creation; a repeated ID keeps the existing item unchanged. */
+export function createdShoppingItem(
+  existing: ShoppingListItem | undefined,
+  input: AddShoppingItemInput,
+): ShoppingListItem {
+  if (existing !== undefined) {
+    return existing;
+  }
+  return {
+    id: input.id,
+    spaceId: input.spaceId,
+    name: input.name,
+    quantity: input.quantity,
+    aisle: input.aisle,
+    checked: input.checked,
+    note: input.note,
+    addedBy: input.addedBy,
+    createdAt: input.at,
+    updatedAt: input.at,
+  };
+}
+
+/** Updates checked state and timestamp on an existing shopping list item. */
+export function toggledShoppingItem(
+  existing: ShoppingListItem,
+  input: ToggleShoppingItemInput,
+): ShoppingListItem {
+  return {
+    ...existing,
+    checked: input.checked,
+    updatedAt: input.at,
+  };
+}
+
+/** Removes the requested shopping list item and leaves any other item untouched. */
+export function deletedShoppingItem(
+  existing: ShoppingListItem | undefined,
+  id: string,
+): ShoppingListItem | undefined {
   if (existing !== undefined && existing.id === id) {
     return undefined;
   }

@@ -4,6 +4,7 @@ import * as RepoProfile from '@repo/fond/repo/household-profile';
 import * as RepoMealLog from '@repo/fond/repo/meal-log';
 import * as RepoMealVote from '@repo/fond/repo/meal-vote';
 import * as RepoPantry from '@repo/fond/repo/pantry-item';
+import * as RepoShopping from '@repo/fond/repo/shopping-list';
 import * as AgentActions from '@repo/fond/runtime/agent-actions.server';
 import type { ExecutedAction } from '@repo/fond/runtime/agent-actions.server';
 import * as FondFiles from '@repo/fond/runtime/fond-files.server';
@@ -283,20 +284,23 @@ export const fondAgentChatRouteHandler = Routes.defineRoute(
         ? (body.date?.trim() ?? nowIso.slice(0, 10))
         : nowIso.slice(0, 10);
 
-      const [profilesAll, pantryAll, mealsAll, checkinsAll, votesAll, catalog] = yield* Effect.all([
-        RepoProfile.listHouseholdProfiles(db, organizationId),
-        RepoPantry.listPantryItems(db, organizationId),
-        RepoMealLog.listMealLogs(db, organizationId),
-        RepoCheckin.listDailyCheckins(db, organizationId),
-        RepoMealVote.listMealVotes(db, organizationId),
-        FondFiles.loadFondCatalog(),
-      ]);
+      const [profilesAll, pantryAll, mealsAll, checkinsAll, votesAll, shoppingAll, catalog] =
+        yield* Effect.all([
+          RepoProfile.listHouseholdProfiles(db, organizationId),
+          RepoPantry.listPantryItems(db, organizationId),
+          RepoMealLog.listMealLogs(db, organizationId),
+          RepoCheckin.listDailyCheckins(db, organizationId),
+          RepoMealVote.listMealVotes(db, organizationId),
+          RepoShopping.listShoppingItems(db, organizationId, spaceId),
+          FondFiles.loadFondCatalog(),
+        ]);
 
       const profiles = profilesAll.filter((p) => p.spaceId === spaceId).map(RepoProfile.toRecord);
       const pantryItems = pantryAll.filter((p) => p.spaceId === spaceId).map(RepoPantry.toRecord);
       const mealLogs = mealsAll.filter((m) => m.spaceId === spaceId).map(RepoMealLog.toRecord);
       const checkins = checkinsAll.filter((c) => c.spaceId === spaceId).map(RepoCheckin.toRecord);
       const mealVotes = votesAll.filter((v) => v.spaceId === spaceId).map(RepoMealVote.toRecord);
+      const shoppingList = shoppingAll.map(RepoShopping.toRecord);
 
       const activeProfile =
         (body.profileId ? profiles.find((p) => p.id === body.profileId) : undefined) ??
@@ -321,6 +325,7 @@ export const fondAgentChatRouteHandler = Routes.defineRoute(
             todayMeals,
             todayCheckin,
             pantryItems,
+            shoppingList,
             mealVotes,
             recipes: catalog.recipes,
           },

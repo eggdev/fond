@@ -2,6 +2,7 @@ import * as BlueprintServer from '@repo/fond/commands/blueprint.server';
 import * as MealsServer from '@repo/fond/commands/meals.server';
 import * as PantryServer from '@repo/fond/commands/pantry.server';
 import { upsertProfileServer } from '@repo/fond/commands/profiles.server';
+import * as ShoppingServer from '@repo/fond/commands/shopping.server';
 import * as Contract from '@repo/fond/contract/fond';
 import * as AgentRoutes from '@repo/fond/runtime/agent-routes.server';
 import * as FondRoutes from '@repo/fond/runtime/routes.server';
@@ -28,6 +29,9 @@ export const fondServer = ServerPackage.serverPackage(Contract.fondContract, {
     BlueprintServer.castMealVoteServer,
     MealsServer.logMealServer,
     MealsServer.deleteMealLogServer,
+    ShoppingServer.addShoppingItemServer,
+    ShoppingServer.toggleShoppingItemServer,
+    ShoppingServer.removeShoppingItemServer,
   ],
   jobs: [],
   routes: [

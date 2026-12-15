@@ -5,6 +5,7 @@ import type {
   MealSlot,
   MealVote,
   PantryItem,
+  ShoppingListItem,
 } from '@repo/fond/contract/fond';
 import type { FondRecipe } from '@repo/fond/service/catalog';
 
@@ -20,6 +21,7 @@ export type FondAgentContext = {
   readonly todayMeals: ReadonlyArray<MealLog>;
   readonly todayCheckin: DailyCheckin | null;
   readonly pantryItems: ReadonlyArray<PantryItem>;
+  readonly shoppingList: ReadonlyArray<ShoppingListItem>;
   readonly mealVotes: ReadonlyArray<MealVote>;
   readonly recipes: ReadonlyArray<FondRecipe>;
 };
@@ -113,6 +115,22 @@ function summarizeContext(context: FondAgentContext): string {
     .join(', ');
   lines.push(`Pantry (${inStock.length} lots): ${pantrySummary || 'empty'}`);
 
+  const openShopping = context.shoppingList.filter((item) => !item.checked).slice(0, 50);
+  const checkedShopping = context.shoppingList.filter((item) => item.checked).slice(0, 30);
+  const openSummary = openShopping
+    .map((item) => {
+      const qty = item.quantity.trim().length > 0 ? `${item.quantity.trim()} ` : '';
+      const note = item.note.trim().length > 0 ? ` — ${item.note.trim()}` : '';
+      return `${qty}${item.name} [${item.aisle}]${note}`;
+    })
+    .join(', ');
+  lines.push(`Shopping list to buy (${openShopping.length}): ${openSummary || 'empty'}`);
+  if (checkedShopping.length > 0) {
+    lines.push(
+      `Shopping list checked (${checkedShopping.length}): ${checkedShopping.map((i) => i.name).join(', ')}`,
+    );
+  }
+
   if (context.mealVotes.length > 0) {
     const votesSummary = context.mealVotes
       .slice(0, 20)
@@ -141,12 +159,17 @@ export function buildAgentChatPrompt(
 
   return [
     'You are Fond, a warm, concise household kitchen and nutrition coach.',
-    'Use the live household context below to answer accurately and take synced actions when the user asks you to log a meal, add pantry items, check off a habit, or vote on a recipe.',
+    'Use the live household context below to answer accurately and take synced actions when the user asks you to log a meal, add pantry items, manage the household shopping list, check off a habit, or vote on a recipe.',
+    'You DO have a synced household shopping list — never say you do not have a shopping list tool.',
+    'When the user asks to add items to a list, make a grocery list, or put ingredients on the shopping list, ALWAYS emit "add_shopping_items" with clean item names, quantities, and aisle categories (produce, meat, dairy, pantry, frozen, bakery, other) — skipping ingredients already stocked in the pantry unless they specifically ask to buy more.',
     'Return ONLY a single JSON object matching this exact schema:',
     '{"reply":"concise helpful answer","actions":[...]}',
     'Allowed action objects inside "actions" (empty array if no write is needed):',
     '- {"kind":"log_meal","title":"string","mealSlot":"breakfast|lunch|dinner|snack","kcal":integer,"proteinG":integer,"carbsG":integer,"fatG":integer,"notes":"optional string"}',
     '- {"kind":"add_pantry_items","lines":["2 lb chicken breast","greek yogurt"]}',
+    '- {"kind":"add_shopping_items","items":[{"name":"shaved steak","quantity":"1 lb","aisle":"meat","note":"optional note"}]}',
+    '- {"kind":"toggle_shopping_item","name":"item name","checked":true|false}',
+    '- {"kind":"clear_checked_shopping_items"}',
     '- {"kind":"toggle_habit","field":"proteinHit|kcalHit|creatine|workoutDone|zone2Done","value":true|false}',
     '- {"kind":"cast_meal_vote","recipeId":"catalog-recipe-id","vote":"yes|no|craving"}',
     '',
