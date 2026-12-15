@@ -20,3 +20,11 @@ blueprint/data/cache/
 blueprint/data/calendar.ics
 blueprint/data/ballots/
 blueprint/data/checkins.jsonl
+
+# Standalone Expo / React Native app build artifacts and dependencies.
+app/node_modules/
+app/ios/
+app/android/
+app/.expo/
+app/dist/
+app/tmp/
