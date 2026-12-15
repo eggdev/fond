@@ -1,0 +1,92 @@
+{
+  "id": "steak-chimichurri-loaded-potatoes",
+  "name": "Seared steak and chimichurri loaded potatoes",
+  "servings": 4,
+  "minutes": {
+    "active": 20,
+    "total": 40
+  },
+  "meals": [
+    "dinner"
+  ],
+  "cuisine": "argentinian",
+  "protein": "beef",
+  "keeps_days": 3,
+  "equipment": [
+    "oven",
+    "sheet-pan",
+    "stovetop",
+    "skillet"
+  ],
+  "ingredients": [
+    {
+      "item": "flank-steak",
+      "amount": 750,
+      "unit": "g"
+    },
+    {
+      "item": "baby-potatoes",
+      "amount": 900,
+      "unit": "g"
+    },
+    {
+      "item": "greek-yogurt",
+      "amount": 120,
+      "unit": "g"
+    },
+    {
+      "item": "parsley",
+      "amount": 40,
+      "unit": "g"
+    },
+    {
+      "item": "garlic",
+      "amount": 4,
+      "unit": "each"
+    },
+    {
+      "item": "red-wine-vinegar",
+      "amount": 2,
+      "unit": "tbsp"
+    },
+    {
+      "item": "olive-oil",
+      "amount": 3,
+      "unit": "tbsp"
+    },
+    {
+      "item": "scallions",
+      "amount": 3,
+      "unit": "each"
+    },
+    {
+      "item": "oregano",
+      "amount": 1,
+      "unit": "tsp"
+    },
+    {
+      "item": "aleppo-pepper",
+      "amount": 0.5,
+      "unit": "tsp"
+    },
+    {
+      "item": "salt",
+      "amount": 1,
+      "unit": "tsp"
+    },
+    {
+      "item": "black-pepper",
+      "amount": 0.5,
+      "unit": "tsp"
+    }
+  ],
+  "steps": [
+    "Heat the oven to 220 °C (425 °F). Halve or quarter the baby potatoes, toss with 1 tbsp olive oil and half the salt and pepper, and roast on a sheet pan for 28 to 32 minutes until golden and crisp.",
+    "Finely chop the parsley and mince the garlic. Stir together with 1.5 tbsp olive oil, the red wine vinegar, oregano, Aleppo pepper and a pinch of salt to make the chimichurri.",
+    "Pat the flank steak dry and season both sides with the remaining salt and pepper. Heat the last 0.5 tbsp olive oil in a heavy skillet over high heat.",
+    "Sear the steak for 4 to 5 minutes per side for medium-rare, then rest on a cutting board for 5 minutes before slicing thinly against the grain.",
+    "Pile the crispy potatoes onto plates, top with sliced steak, a dollop of Greek yogurt, sliced scallions and plenty of chimichurri."
+  ],
+  "notes": "Sirloin steak works interchangeably with flank steak. Chimichurri keeps well in the fridge for up to 5 days.",
+  "source": "fond"
+}

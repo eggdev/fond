@@ -1,0 +1,93 @@
+{
+  "id": "garlic-butter-shrimp-pasta",
+  "name": "Garlic butter lemon shrimp pasta",
+  "servings": 4,
+  "minutes": {
+    "active": 15,
+    "total": 25
+  },
+  "meals": [
+    "dinner",
+    "lunch"
+  ],
+  "cuisine": "italian",
+  "protein": "shrimp",
+  "keeps_days": 2,
+  "equipment": [
+    "stovetop",
+    "stockpot",
+    "skillet"
+  ],
+  "ingredients": [
+    {
+      "item": "shrimp",
+      "amount": 680,
+      "unit": "g"
+    },
+    {
+      "item": "pasta",
+      "amount": 260,
+      "unit": "g"
+    },
+    {
+      "item": "parmesan",
+      "amount": 45,
+      "unit": "g"
+    },
+    {
+      "item": "spinach",
+      "amount": 140,
+      "unit": "g"
+    },
+    {
+      "item": "butter",
+      "amount": 28,
+      "unit": "g"
+    },
+    {
+      "item": "olive-oil",
+      "amount": 1,
+      "unit": "tbsp"
+    },
+    {
+      "item": "garlic",
+      "amount": 5,
+      "unit": "each"
+    },
+    {
+      "item": "lemon",
+      "amount": 1,
+      "unit": "each"
+    },
+    {
+      "item": "parsley",
+      "amount": 20,
+      "unit": "g"
+    },
+    {
+      "item": "aleppo-pepper",
+      "amount": 0.25,
+      "unit": "tsp"
+    },
+    {
+      "item": "salt",
+      "amount": 0.75,
+      "unit": "tsp"
+    },
+    {
+      "item": "black-pepper",
+      "amount": 0.5,
+      "unit": "tsp"
+    }
+  ],
+  "steps": [
+    "Cook the pasta in well-salted boiling water until al dente, reserving half a cup of pasta water before draining.",
+    "Pat the shrimp dry and season with salt and pepper. Heat the olive oil and half the butter in a large skillet over medium-high heat.",
+    "Sear the shrimp for 2 minutes per side until pink and curled, then transfer to a plate.",
+    "Lower the heat to medium, melt the remaining butter, and cook the minced garlic and Aleppo pepper for 45 seconds until fragrant.",
+    "Add the spinach, lemon zest and juice, drained pasta, parmesan and a splash of pasta water, tossing until glossy and wilted.",
+    "Return the shrimp and any juices to the pan, scatter with chopped parsley, and serve immediately."
+  ],
+  "notes": "Frozen peeled shrimp works great — thaw overnight in the fridge and pat very dry before searing.",
+  "source": "fond"
+}

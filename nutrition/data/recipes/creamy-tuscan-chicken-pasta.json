@@ -1,0 +1,98 @@
+{
+  "id": "creamy-tuscan-chicken-pasta",
+  "name": "Creamy Tuscan chicken pasta",
+  "servings": 4,
+  "minutes": {
+    "active": 20,
+    "total": 30
+  },
+  "meals": [
+    "dinner",
+    "lunch"
+  ],
+  "cuisine": "italian",
+  "protein": "chicken",
+  "keeps_days": 4,
+  "equipment": [
+    "stovetop",
+    "stockpot",
+    "skillet",
+    "blender"
+  ],
+  "ingredients": [
+    {
+      "item": "chicken-breast",
+      "amount": 560,
+      "unit": "g"
+    },
+    {
+      "item": "pasta",
+      "amount": 260,
+      "unit": "g"
+    },
+    {
+      "item": "cottage-cheese",
+      "amount": 280,
+      "unit": "g"
+    },
+    {
+      "item": "parmesan",
+      "amount": 40,
+      "unit": "g"
+    },
+    {
+      "item": "spinach",
+      "amount": 140,
+      "unit": "g"
+    },
+    {
+      "item": "cherry-tomatoes",
+      "amount": 280,
+      "unit": "g"
+    },
+    {
+      "item": "garlic",
+      "amount": 4,
+      "unit": "each"
+    },
+    {
+      "item": "chicken-broth",
+      "amount": 120,
+      "unit": "ml"
+    },
+    {
+      "item": "olive-oil",
+      "amount": 1,
+      "unit": "tbsp"
+    },
+    {
+      "item": "italian-seasoning",
+      "amount": 1.5,
+      "unit": "tsp"
+    },
+    {
+      "item": "smoked-paprika",
+      "amount": 0.5,
+      "unit": "tsp"
+    },
+    {
+      "item": "salt",
+      "amount": 1,
+      "unit": "tsp"
+    },
+    {
+      "item": "black-pepper",
+      "amount": 0.5,
+      "unit": "tsp"
+    }
+  ],
+  "steps": [
+    "Boil the pasta in salted water until al dente, reserving half a cup of pasta cooking water before draining.",
+    "Blend the cottage cheese, grated parmesan, chicken broth and a pinch of black pepper until completely smooth and silky.",
+    "Cut the chicken breast into bite-size pieces and season with the Italian seasoning, smoked paprika, salt and pepper. Sear in the olive oil in a large skillet over medium-high heat for 6 to 7 minutes until browned and cooked through.",
+    "Add the halved cherry tomatoes and minced garlic to the skillet and cook 2 minutes until the tomatoes soften and burst.",
+    "Turn the heat down to low. Stir in the spinach until wilted, then add the drained pasta and blended cottage cheese sauce, tossing gently with splashes of pasta water so the sauce stays glossy and never curdles."
+  ],
+  "notes": "Keep the heat low when adding the blended cottage cheese sauce so it stays velvety. Reheat gently with a splash of water.",
+  "source": "fond"
+}

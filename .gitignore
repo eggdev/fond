@@ -14,3 +14,9 @@ fitness/data/sources/mobility-bundle/frames/
 
 # Screen recordings of built pages.
 *.webm
+
+# Generated runtime cache, live ballots/check-ins, and live calendar output from Blueprint server.
+blueprint/data/cache/
+blueprint/data/calendar.ics
+blueprint/data/ballots/
+blueprint/data/checkins.jsonl

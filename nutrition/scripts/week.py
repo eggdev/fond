@@ -12,13 +12,16 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from catalog import (EPS, MEALS, ROOT, SECTIONS, InputError, Refused, add_nutrition, convert, fmt,  # noqa: E402
-                     friendly, ingredient_amount, missing_equipment, nutrition, number, read_json, recipe_problems,
-                     recipe_serving, profile_problems, refuse_profile, resolve, restricted, singular, zero)
+                     friendly, household_restrictions, ingredient_amount, missing_equipment, nutrition, number,
+                     read_json, recipe_problems, recipe_serving, profile_problems, refuse_profile, resolve,
+                     restricted, singular, zero)
 from pantry import (DRAW_SLACK, add_lot, draw, is_leftover, lot_amount, lot_name, new_lot,  # noqa: E402
                     owned_equipment, parse_date, perishable, place_days, priority, shelf_class, status, use_by)
 
 DEFAULT_TIMES = {"breakfast": "07:30", "lunch": "12:30", "snack": "15:30", "dinner": "18:30"}
-ENTRY_FIELDS = {"date", "meal", "recipe", "cook", "servings", "portion", "why", "leftovers", "items", "out", "name"}
+ENTRY_FIELDS = {"date", "meal", "recipe", "cook", "servings", "portion", "portions", "why",
+                "leftovers", "items", "out", "name", "flex", "autopilot"}
+WEEKDAYS = ("monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday")
 KINDS = ("recipe", "leftovers", "items", "out")
 SECTION_TITLES = {"produce": "Produce", "meat-seafood": "Meat and seafood", "dairy-eggs": "Dairy and eggs",
                   "bakery": "Bakery", "pantry": "Pantry", "spices": "Spices", "frozen": "Frozen"}
@@ -82,6 +85,114 @@ def targets(profile: dict) -> dict:
         c = computed_targets(profile["body"])
         return {"kcal": c["kcal"], "protein": c["protein"], "how": "computed from profile.json body"}
     raise InputError("profile.json has neither targets nor body")
+
+
+def profile_members(profile: dict) -> list:
+    """Household member dicts from profile['members'], or [] for single-person profiles."""
+    members = profile.get("members")
+    if not isinstance(members, list):
+        return []
+    return [m for m in members if isinstance(m, dict) and isinstance(m.get("id"), str) and m["id"].strip()]
+
+
+def owner_member(profile: dict):
+    """The owner member dict (role == 'owner', else first member), or None if no members are configured."""
+    members = profile_members(profile)
+    if not members:
+        return None
+    for m in members:
+        if m.get("role") == "owner":
+            return m
+    return members[0]
+
+
+def autopilot_recipes(profile: dict) -> set:
+    """Recipe ids designated as autopilot (may repeat freely without triggering variety warnings)."""
+    ap = profile.get("autopilot")
+    if isinstance(ap, list):
+        return {r for r in ap if isinstance(r, str)}
+    if isinstance(ap, dict):
+        out = set()
+        for value in ap.values():
+            if isinstance(value, list):
+                out.update(r for r in value if isinstance(r, str))
+            elif isinstance(value, str):
+                out.add(value)
+        return out
+    return set()
+
+
+def flex_budget(profile: dict):
+    """Optional 80/20 flex budget settings dict from profile.json, or None."""
+    fb = profile.get("flex_budget")
+    return fb if isinstance(fb, dict) else None
+
+
+def _pack_target(raw: dict, day_type: str, how: str) -> dict:
+    if not (is_number(raw.get("kcal")) and is_number(raw.get("protein"))):
+        raise InputError(f"targets ({how}) needs kcal and protein numbers")
+    out = {"kcal": raw["kcal"], "protein": raw["protein"], "day_type": day_type, "how": how}
+    for macro in ("carbs", "fat"):
+        if is_number(raw.get(macro)):
+            out[macro] = raw[macro]
+    return out
+
+
+def day_targets(profile: dict, d: date, member_id=None) -> dict:
+    """Macro targets for date `d`, flexing between training_day_targets and rest_day_targets when configured.
+    Returns a dict with kcal, protein, day_type ('training' | 'rest' | 'standard'), how, and optional carbs/fat."""
+    members = profile_members(profile)
+    owner = owner_member(profile)
+    if member_id is not None:
+        member = next((m for m in members if m["id"] == member_id), None)
+        if member is None:
+            raise InputError(f'unknown member "{member_id}" in profile.json')
+    else:
+        member = owner
+
+    raw_days = (member.get("training_days") if member and "training_days" in member
+                else profile.get("training_days"))
+    tdays = {x.lower() for x in raw_days if isinstance(x, str)} if isinstance(raw_days, list) else set()
+    if tdays:
+        day_type = "training" if d.strftime("%A").lower() in tdays else "rest"
+    else:
+        day_type = "standard"
+
+    is_owner_scope = member is None or (owner is not None and member["id"] == owner["id"])
+    key = {"training": "training_day_targets", "rest": "rest_day_targets"}.get(day_type)
+    if key:
+        if member and isinstance(member.get(key), dict):
+            return _pack_target(member[key], day_type, f"{member['id']} {day_type} day")
+        if is_owner_scope and isinstance(profile.get(key), dict):
+            return _pack_target(profile[key], day_type, f"{day_type} day")
+    if member and isinstance(member.get("targets"), dict):
+        return _pack_target(member["targets"], day_type, f"{member['id']} targets")
+    base = targets(profile)
+    return {**base, "day_type": day_type}
+
+
+def entry_member_portions(profile: dict, entry: dict) -> dict:
+    """Portion eaten by each household member for a plan entry."""
+    members = profile_members(profile)
+    if not members:
+        return {}
+    explicit = entry.get("portions")
+    if explicit is not None:
+        return {m["id"]: float(explicit.get(m["id"], 0.0)) for m in members}
+    owner = owner_member(profile)
+    owner_id = owner["id"] if owner else None
+    shared = entry["servings"] > entry["portion"] + EPS
+    out = {}
+    for m in members:
+        mid = m["id"]
+        if mid == owner_id:
+            out[mid] = float(entry["portion"])
+        elif shared:
+            default_p = m.get("portion", 1.0)
+            out[mid] = float(default_p) if is_number(default_p) and default_p > 0 else 1.0
+        else:
+            out[mid] = 0.0
+    return out
 
 
 def meal_time(profile: dict, meal: str) -> str:
@@ -161,6 +272,39 @@ def validate_entry(cat, profile, raw, n, start, end, problems) -> dict:
             bad("field", f"{key} must be a number more than 0")
             value = default
         entry[key] = value
+    for flag in ("flex", "autopilot"):
+        if flag in raw and not isinstance(raw[flag], bool):
+            bad("field", f"{flag} must be true or false")
+            entry[flag] = False
+        else:
+            entry[flag] = bool(raw.get(flag, False))
+    entry["portions"] = None
+    if "portions" in raw:
+        raw_portions = raw["portions"]
+        if not isinstance(raw_portions, dict) or not raw_portions:
+            bad("field", "portions must be an object mapping member ids to positive numbers")
+        else:
+            known_members = {m["id"] for m in profile_members(profile)}
+            parsed_portions = {}
+            for mid, val in raw_portions.items():
+                if not isinstance(mid, str) or not mid.strip():
+                    bad("field", "portions member id must be a non-empty string")
+                    continue
+                if known_members and mid not in known_members:
+                    bad("field", f'unknown member "{mid}" in portions')
+                    continue
+                if not is_number(val) or val <= 0:
+                    bad("field", f"portions.{mid} must be a number more than 0")
+                    continue
+                parsed_portions[mid] = val
+            if parsed_portions and sum(parsed_portions.values()) > entry["servings"] + EPS:
+                bad("field", f"sum of portions ({number(sum(parsed_portions.values()))}) is more than "
+                             f"servings {number(entry['servings'])}")
+            entry["portions"] = parsed_portions
+            if "portion" not in raw:
+                owner = owner_member(profile)
+                if owner:
+                    entry["portion"] = float(parsed_portions.get(owner["id"], 0.0))
     if entry["portion"] > entry["servings"] + EPS:
         bad("field", f"portion {number(entry['portion'])} is more than servings {number(entry['servings'])}")
     entry["why"] = raw.get("why", "")
@@ -285,7 +429,8 @@ def check(cat, profile, pantry, plan, log=(), plan_id=None, equipment=None) -> d
     """Play the plan day by day against the pantry. Meals the log already shows as cooked or eaten for this plan
     (plan_id) took their food out of the pantry already, so they take nothing more. Returns errors, warnings and
     the summary."""
-    res = {"errors": [], "warnings": [], "records": [], "days": [], "grocery": [], "used": [], "left": []}
+    res = {"errors": [], "warnings": [], "records": [], "days": [], "member_days": {}, "weekly": {},
+           "grocery": [], "used": [], "left": []}
     errors = res["errors"]
     header = plan_header(plan, errors)
     if header is None:
@@ -340,7 +485,7 @@ def check(cat, profile, pantry, plan, log=(), plan_id=None, equipment=None) -> d
     entries.sort(key=lambda e: (e["date"], order[e["meal"]]))
     simulate(cat, profile, pantry, res, entries, start, end, shop, order, done_meals(log, plan_id))
     if res["targets"]:
-        day_warnings(res)
+        day_warnings(res, profile)
     variety(cat, profile, res)
     return res
 
@@ -436,7 +581,11 @@ def simulate(cat, profile, pantry, res, entries, start, end, shop, order, done):
         rec = {"date": d, "meal": e["meal"], "ref": e["ref"], "time": meal_time(profile, e["meal"]),
                "kind": e["kind"], "servings": e["servings"], "portion": e["portion"], "why": e["why"],
                "nutrition": zero(), "draws": [], "thaw": [], "ingredients": [], "done": is_done,
-               "recipe": e.get("recipe"), "name": e.get("name")}
+               "recipe": e.get("recipe"), "name": e.get("name"),
+               "flex": e.get("flex", False), "autopilot": e.get("autopilot", False),
+               "portions": e.get("portions")}
+        m_portions = entry_member_portions(profile, e)
+        rec["member_nutrition"] = {mid: zero() for mid in m_portions}
         rec["cook_day"] = cook_day(cat, rec)
         if e["kind"] == "recipe":
             recipe = cat["recipes"][e["recipe"]]
@@ -451,7 +600,9 @@ def simulate(cat, profile, pantry, res, entries, start, end, shop, order, done):
                                            "staple": bool(food.get("staple"))})
                 if not ing.get("optional") and not is_done:
                     take(rec, ing["item"], amount)
-            rec["nutrition"] = {k: v * e["portion"] for k, v in recipe_serving(cat, recipe).items()}
+            per_srv = recipe_serving(cat, recipe)
+            rec["nutrition"] = {k: v * e["portion"] for k, v in per_srv.items()}
+            rec["member_nutrition"] = {mid: {k: v * p for k, v in per_srv.items()} for mid, p in m_portions.items()}
             if e["cook"] > e["servings"] + EPS:
                 keeps = (rec["cook_day"] + timedelta(days=recipe["keeps_days"])).isoformat()
                 real = next((x for x in sim["lots"] if x["id"] == done.get((d, e["meal"]))), None)
@@ -501,16 +652,21 @@ def simulate(cat, profile, pantry, res, entries, start, end, shop, order, done):
                 lot["servings"] = round(lot["servings"] - e["servings"], 4)
             recipe = cat["recipes"][lot["recipe"]]
             rec["recipe"] = lot["recipe"]
-            rec["nutrition"] = {k: v * e["portion"] for k, v in recipe_serving(cat, recipe).items()}
+            per_srv = recipe_serving(cat, recipe)
+            rec["nutrition"] = {k: v * e["portion"] for k, v in per_srv.items()}
+            rec["member_nutrition"] = {mid: {k: v * p for k, v in per_srv.items()} for mid, p in m_portions.items()}
         elif e["kind"] == "items":
+            whole = zero()
             for it in e["items"]:
                 food = cat["foods"][it["item"]]
                 rec["ingredients"].append({**it, "staple": bool(food.get("staple"))})
                 if not it["optional"]:
                     if not is_done:
                         take(rec, it["item"], it["amount"])
-                    add_nutrition(rec["nutrition"], nutrition(cat, it["item"], it["amount"]),
-                                  e["portion"] / e["servings"])
+                    add_nutrition(whole, nutrition(cat, it["item"], it["amount"]))
+            rec["nutrition"] = {k: v * e["portion"] / e["servings"] for k, v in whole.items()}
+            rec["member_nutrition"] = {mid: {k: v * p / e["servings"] for k, v in whole.items()}
+                                       for mid, p in m_portions.items()}
         else:
             rec["out"] = e["out"]
         res["records"].append(rec)
@@ -591,34 +747,90 @@ def grocery_lines(cat, purchases, out, staples_needed) -> list:
     return sorted(lines.values(), key=lambda x: (rank.get(x["section"], len(rank)), x["name"], bool(x["late"])))
 
 
-def day_warnings(res):
-    t = res["targets"]
+def _weekly_summary(day_rows: list) -> dict:
+    tracked = [row for row in day_rows if not row["out"]]
+    base = tracked or day_rows
+    n = len(base) or 1
+    out = {
+        "days": len(day_rows),
+        "tracked_days": len(tracked),
+        "avg_kcal": round(sum(row["kcal"] for row in base) / n, 1),
+        "avg_protein": round(sum(row["protein"] for row in base) / n, 1),
+        "avg_carbs": round(sum(row["carbs"] for row in base) / n, 1),
+        "avg_fat": round(sum(row["fat"] for row in base) / n, 1),
+        "avg_fiber": round(sum(row["fiber"] for row in base) / n, 1),
+    }
+    if base and "target" in base[0]:
+        out["target_avg_kcal"] = round(sum(row["target"]["kcal"] for row in base) / n, 1)
+        out["target_avg_protein"] = round(sum(row["target"]["protein"] for row in base) / n, 1)
+    return out
+
+
+def day_warnings(res, profile=None):
     by_day = defaultdict(list)
     for rec in res["records"]:
         by_day[rec["date"]].append(rec)
+    members = profile_members(profile) if profile else []
+    res["member_days"] = {m["id"]: [] for m in members}
     d = res["start"]
     while d <= res["end"]:
+        recs = by_day[d]
         total = zero()
-        for rec in by_day[d]:
+        for rec in recs:
             add_nutrition(total, rec["nutrition"])
-        out = any(rec["kind"] == "out" for rec in by_day[d])
-        res["days"].append({"date": d, "out": out, **total})
-        if not out:
-            if abs(total["kcal"] - t["kcal"]) > 0.10 * t["kcal"]:
+        out = any(rec["kind"] == "out" for rec in recs)
+        has_flex = any(rec.get("flex") for rec in recs)
+        dt = day_targets(profile, d) if profile else {**res["targets"], "day_type": "standard"}
+        res["days"].append({"date": d, "out": out, "flex": has_flex, "day_type": dt["day_type"],
+                            "target": dt, **total})
+        if not out and not has_flex:
+            if abs(total["kcal"] - dt["kcal"]) > 0.10 * dt["kcal"]:
                 res["warnings"].append(issue("calories", d.isoformat(),
                                              f"{round(total['kcal'])} kcal is outside 10% of the target "
-                                             f"{t['kcal']} ({round(0.9 * t['kcal'])} to {round(1.1 * t['kcal'])})"))
-            if total["protein"] < 0.9 * t["protein"]:
+                                             f"{dt['kcal']} ({round(0.9 * dt['kcal'])} to {round(1.1 * dt['kcal'])})"))
+            if total["protein"] < 0.9 * dt["protein"]:
                 res["warnings"].append(issue("protein", d.isoformat(),
                                              f"{round(total['protein'])} g protein is below 90% of the target "
-                                             f"{t['protein']} g (at least {round(0.9 * t['protein'])} g)"))
+                                             f"{dt['protein']} g (at least {round(0.9 * dt['protein'])} g)"))
+        for m in members:
+            mid = m["id"]
+            mtotal = zero()
+            for rec in recs:
+                mn = (rec.get("member_nutrition") or {}).get(mid)
+                if mn:
+                    add_nutrition(mtotal, mn)
+            mdt = day_targets(profile, d, member_id=mid)
+            res["member_days"][mid].append({"date": d, "out": out, "flex": has_flex,
+                                            "day_type": mdt["day_type"], "target": mdt, **mtotal})
         d += timedelta(days=1)
+
+    flex_used = sum(1 for rec in res["records"] if rec["kind"] == "out" or rec.get("flex"))
+    fb = flex_budget(profile) if profile else None
+    flex_allowed = fb.get("weekly_flex_meals") if fb and is_number(fb.get("weekly_flex_meals")) else None
+    if flex_allowed is not None and flex_used > flex_allowed:
+        res["warnings"].append(issue(
+            "flex",
+            f"{res['start']} to {res['end']}",
+            f"{flex_used} flex/out meals planned, exceeding weekly_flex_meals ({number(flex_allowed)})",
+        ))
+    res["weekly"] = {
+        "owner": _weekly_summary(res["days"]),
+        "members": {mid: _weekly_summary(rows) for mid, rows in res["member_days"].items()},
+        "flex_used": flex_used,
+        "flex_allowed": flex_allowed,
+        "rule": fb.get("rule") if fb else None,
+    }
 
 
 def variety(cat, profile, res):
     """Time and variety warnings over the cooked meals."""
     warnings = res["warnings"]
     cooked = [r for r in res["records"] if r["kind"] == "recipe"]
+    ap_ids = autopilot_recipes(profile)
+
+    def is_autopilot(rec) -> bool:
+        return bool(rec.get("autopilot")) or rec.get("recipe") in ap_ids
+
     for rec in cooked:
         minutes = cat["recipes"][rec["recipe"]]["minutes"]
         spent = minutes["active"] if minutes.get("ahead") else minutes["total"]
@@ -629,12 +841,15 @@ def variety(cat, profile, res):
                                                       f"{rec['meal']} {limit} minutes on {rec['date']:%A}"))
     counts = defaultdict(list)
     for rec in cooked:
-        counts[rec["recipe"]].append(rec["ref"])
+        if not is_autopilot(rec):
+            counts[rec["recipe"]].append(rec["ref"])
     for rid, refs in counts.items():
         if len(refs) > 1:
             warnings.append(issue("variety", refs[1], f"{rid} is cooked {len(refs)} times ({', '.join(refs)})"))
     run = []
     for rec in cooked:
+        if is_autopilot(rec):
+            continue
         cuisine = cat["recipes"][rec["recipe"]]["cuisine"]
         run = run + [rec] if run and cat["recipes"][run[-1]["recipe"]]["cuisine"] == cuisine else [rec]
         if len(run) == 3:
@@ -642,6 +857,8 @@ def variety(cat, profile, res):
                                                          + ", ".join(r["ref"] for r in run)))
     proteins = defaultdict(set)
     for rec in cooked:
+        if is_autopilot(rec):
+            continue
         protein = cat["recipes"][rec["recipe"]]["protein"]
         if protein != "none":
             proteins[protein].add(rec["date"])
@@ -705,15 +922,35 @@ def report_text(res, plan_name="plan") -> str:
     if t:
         out.append(f"Targets per day: {t['kcal']} kcal, {t['protein']} g protein ({t['how']})")
     out.append(f"  {'day':<10} {'kcal':>12} {'protein':>12} {'carbs':>6} {'fat':>5} {'fiber':>6}")
+    has_v2 = bool(res.get("member_days") or (res.get("weekly") or {}).get("flex_allowed") is not None
+                  or any(day.get("day_type", "standard") != "standard" for day in res["days"]))
     for day in res["days"]:
-        if t:
-            kcal = f"{round(day['kcal'])} ({round(100 * day['kcal'] / t['kcal'])}%)"
-            protein = f"{round(day['protein'])} ({round(100 * day['protein'] / t['protein'])}%)"
+        dt = day.get("target") or t
+        if dt:
+            kcal = f"{round(day['kcal'])} ({round(100 * day['kcal'] / dt['kcal'])}%)"
+            protein = f"{round(day['protein'])} ({round(100 * day['protein'] / dt['protein'])}%)"
         else:
             kcal, protein = str(round(day["kcal"])), str(round(day["protein"]))
-        note = "  (a meal out)" if day["out"] else ""
+        notes = []
+        if day.get("day_type", "standard") != "standard":
+            notes.append(f"[{day['day_type']}]")
+        if day["out"]:
+            notes.append("(a meal out)")
+        elif day.get("flex"):
+            notes.append("(flex meal)")
+        note = ("  " + " ".join(notes)) if notes else ""
         out.append(f"  {short_day(day['date']):<10} {kcal:>12} {protein:>12} {round(day['carbs']):>6} "
                    f"{round(day['fat']):>5} {round(day['fiber']):>6}{note}")
+    if has_v2 and res.get("weekly"):
+        weekly = res["weekly"]
+        if weekly.get("members"):
+            out.append("Household weekly averages (tracked days):")
+            for mid, summary in weekly["members"].items():
+                out.append(f"  {mid:<12} {round(summary['avg_kcal'])} kcal/day (target {round(summary['target_avg_kcal'])}), "
+                           f"{round(summary['avg_protein'])} g protein/day (target {round(summary['target_avg_protein'])} g)")
+        if weekly.get("flex_allowed") is not None:
+            rule_txt = f" ({weekly['rule']})" if weekly.get("rule") else ""
+            out.append(f"Flex budget{rule_txt}: {weekly['flex_used']} of {number(weekly['flex_allowed'])} flex/out meals used")
     out.append("Pantry lots the plan uses:")
     for u in res["used"]:
         uses = "; ".join(f"{x['amount']} on {short_day(x['date'])} {x['meal']}" for x in u["uses"])
@@ -864,10 +1101,37 @@ def brief(cat, profile, pantry, log, start: date, days: int = 7, equipment=None,
     out.append("## Targets and rules")
     out.append(f"- Targets per day (the owner only): {t['kcal']} kcal, {t['protein']} g protein ({t['how']}).")
     out.append(f"- People at each meal: {profile.get('people', 1)} (one serving each).")
+    members = profile_members(profile)
+    if members:
+        parts = []
+        for m in members:
+            mt = m.get("targets") or {}
+            tr = m.get("training_day_targets")
+            rs = m.get("rest_day_targets")
+            if isinstance(tr, dict) and isinstance(rs, dict):
+                t_txt = f"training {tr['kcal']} kcal/{tr['protein']}g P, rest {rs['kcal']} kcal/{rs['protein']}g P"
+            elif isinstance(mt, dict) and "kcal" in mt and "protein" in mt:
+                t_txt = f"{mt['kcal']} kcal/{mt['protein']}g P"
+            else:
+                t_txt = f"{t['kcal']} kcal/{t['protein']}g P"
+            p_txt = f", portion {number(m['portion'])}" if is_number(m.get("portion")) else ""
+            parts.append(f"{m.get('name', m['id'])} ({m['id']}{p_txt}: {t_txt})")
+        out.append(f"- Household members: {'; '.join(parts)}.")
+    if isinstance(profile.get("training_days"), list) and profile["training_days"]:
+        tdays = [d.capitalize() for d in profile["training_days"] if isinstance(d, str)]
+        out.append(f"- Training days: {', '.join(tdays)}.")
+    ap = autopilot_recipes(profile)
+    if ap:
+        out.append(f"- Autopilot recipes (repeat freely without variety warnings): {', '.join(sorted(ap))}.")
+    fb = flex_budget(profile)
+    if fb and is_number(fb.get("weekly_flex_meals")):
+        rule_txt = f" ({fb['rule']})" if fb.get("rule") else ""
+        out.append(f"- Flex budget{rule_txt}: up to {number(fb['weekly_flex_meals'])} flex/out meals per week.")
     shop = profile.get("shop") or {}
     out.append(f"- Shop day: {shop.get('day', 'not set')} at {shop.get('time', '10:00')}.")
-    out.append(f"- Avoid: {', '.join(profile.get('avoid') or []) or 'nothing'}. "
-               f"Allergies: {', '.join(profile.get('allergies') or []) or 'none'}. "
+    all_allergies, all_avoid = household_restrictions(profile)
+    out.append(f"- Avoid: {', '.join(all_avoid) or 'nothing'}. "
+               f"Allergies: {', '.join(all_allergies) or 'none'}. "
                f"Heat: {profile.get('heat', 'mild')}.")
     out.append(f"- Cuisines the owner likes: {', '.join(profile.get('cuisines') or []) or 'any'}.")
     keep = profile.get("keep") or {}

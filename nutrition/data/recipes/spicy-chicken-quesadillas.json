@@ -1,0 +1,97 @@
+{
+  "id": "spicy-chicken-quesadillas",
+  "name": "Spicy chicken and black bean quesadillas",
+  "servings": 4,
+  "minutes": {
+    "active": 20,
+    "total": 25
+  },
+  "meals": [
+    "dinner",
+    "lunch"
+  ],
+  "cuisine": "mexican",
+  "protein": "chicken",
+  "keeps_days": 3,
+  "equipment": [
+    "stovetop",
+    "skillet"
+  ],
+  "ingredients": [
+    {
+      "item": "chicken-breast",
+      "amount": 600,
+      "unit": "g"
+    },
+    {
+      "item": "black-beans",
+      "amount": 240,
+      "unit": "g"
+    },
+    {
+      "item": "pepper-jack",
+      "amount": 100,
+      "unit": "g"
+    },
+    {
+      "item": "whole-wheat-tortilla",
+      "amount": 4,
+      "unit": "each"
+    },
+    {
+      "item": "greek-yogurt",
+      "amount": 120,
+      "unit": "g"
+    },
+    {
+      "item": "bell-pepper",
+      "amount": 1,
+      "unit": "each"
+    },
+    {
+      "item": "red-onion",
+      "amount": 0.5,
+      "unit": "each"
+    },
+    {
+      "item": "lime",
+      "amount": 1,
+      "unit": "each"
+    },
+    {
+      "item": "olive-oil",
+      "amount": 1,
+      "unit": "tbsp"
+    },
+    {
+      "item": "chili-powder",
+      "amount": 1.5,
+      "unit": "tsp"
+    },
+    {
+      "item": "cumin",
+      "amount": 1,
+      "unit": "tsp"
+    },
+    {
+      "item": "garlic-powder",
+      "amount": 1,
+      "unit": "tsp"
+    },
+    {
+      "item": "salt",
+      "amount": 0.75,
+      "unit": "tsp"
+    }
+  ],
+  "steps": [
+    "Dice the chicken breast into small cubes and slice the bell pepper and red onion thinly.",
+    "Heat half the olive oil in a large skillet over medium-high heat. Sear the chicken with the chili powder, cumin, garlic powder and salt for 6 to 7 minutes until browned and cooked through.",
+    "Add the bell pepper, onion and drained black beans and cook 3 minutes until softened. Transfer the filling to a bowl and wipe out the skillet.",
+    "Stir the Greek yogurt with the juice of half the lime and a pinch of salt for a quick crema.",
+    "Layer the chicken-bean filling and shredded pepper jack on one half of each whole wheat tortilla and fold over.",
+    "Crisp the quesadillas in the lightly oiled skillet over medium heat for 2 to 3 minutes per side until golden and melted. Slice into wedges and serve with the lime yogurt crema and remaining lime."
+  ],
+  "notes": "Swap pepper jack for cheddar if you want zero heat.",
+  "source": "fond"
+}

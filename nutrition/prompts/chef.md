@@ -33,8 +33,8 @@ one.
 
 ## 2. Read the profile and the brief
 
-1. Read `kitchen/profile.json`: `people`, `targets`, `meals` (times and minutes), `plan_meals`, `avoid`,
-   `allergies`, `heat`, `cuisines`, `keep`.
+1. Read `kitchen/profile.json`: `people`, `targets`, `members`, `training_days`, `autopilot`, `flex_budget`,
+   `meals` (times and minutes), `plan_meals`, `avoid`, `allergies`, `heat`, `cuisines`, `keep`.
 2. Run the brief for the start date and the days:
    ```
    python3 -I scripts/kitchen.py brief --start <start> --days <days>
@@ -54,14 +54,21 @@ Plan every meal of `plan_meals` on every day. Each meal is one of: `recipe`, `le
 
 - **Use the pantry first.** Plan the priority lots before they spoil: a lot that spoils on Wednesday goes into a
   meal on or before Wednesday. Prefer the recipes with the highest score. Plan peak-ripe produce first.
-- **Hit the numbers.** For each day, the owner's portions together give the kcal target ±10% and at least 90% of
-  the protein target. Use `portion` (the owner may eat 1.5 servings) and simple `items` meals (Greek yogurt
-  with fruit, eggs, cottage cheese) and a `snack` to close the gap. Amounts of an `items` meal are for the
-  whole meal; set `servings` to 1 when only the owner eats it. Give every `items` meal a short `name`
-  ("Greek yogurt with berries").
-- **Count servings.** At a shared meal, `servings` = the owner's `portion` + (`people` − 1): with 2 people and a
-  portion of 1.5, servings is 2.5. The leftovers are `cook` − `servings`. A fractional `cook` is fine: a 454 g
-  salmon lot in a recipe that uses 680 g for 4 servings is `cook` 2.67.
+- **Hit the numbers (training vs. rest days).** For each day, check whether it is a training day (`training_days`)
+  or a rest day and match that day's calorie and protein target (±10% kcal, at least 90% protein; protein stays
+  steady while carbs/kcal flex higher on lifting days). Use `portion`, per-member `portions` (e.g.
+  `{"brendan": 1.25, "wife": 0.85}`), simple `items` meals (Greek yogurt with fruit, eggs, cottage cheese) and a
+  `snack` to close the gap. Amounts of an `items` meal are for the whole meal; set `servings` to 1 when only the
+  owner eats it. Give every `items` meal a short `name` ("Greek yogurt with berries").
+- **Count servings for two-person households.** At a shared meal, `servings` must cover the sum of `portions`
+  (when `members` are configured, e.g. `1.25 + 0.85 = 2.1` servings) or `portion` + (`people` − 1). Every shared
+  meal must respect the combined `avoid` and `allergies` of all household members. The leftovers are `cook` −
+  `servings`. A fractional `cook` is fine: a 454 g salmon lot in a recipe that uses 680 g for 4 servings is
+  `cook` 2.67.
+- **Autopilot slots and 80/20 flex meals.** Recipes listed under `autopilot` (or entries marked `"autopilot": true`)
+  are designated daily staples — repeat them freely across the week without triggering variety warnings. Reserve
+  `"flex": true` or `"out"` meals for the weekly `flex_budget` (e.g. up to 2 flex/out meals per week under the
+  80/20 rule); flex days skip daily calorie alarms while keeping weekly averages on track.
 - **Plan leftovers.** Cook extra servings at dinner (`cook` more than `servings`) and eat them at the next day's
   lunch as `leftovers`, within the recipe's `keeps_days`. Do not cook more than the plan eats. The first day's
   lunch has no leftovers yet: use a quick lunch recipe or a named `items` meal.

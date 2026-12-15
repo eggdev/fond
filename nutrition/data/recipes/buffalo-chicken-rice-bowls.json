@@ -1,0 +1,103 @@
+{
+  "id": "buffalo-chicken-rice-bowls",
+  "name": "Buffalo chicken rice bowls with Greek yogurt ranch",
+  "servings": 4,
+  "minutes": {
+    "active": 20,
+    "total": 30
+  },
+  "meals": [
+    "dinner",
+    "lunch"
+  ],
+  "cuisine": "american",
+  "protein": "chicken",
+  "keeps_days": 4,
+  "equipment": [
+    "stovetop",
+    "saucepan",
+    "skillet"
+  ],
+  "ingredients": [
+    {
+      "item": "chicken-breast",
+      "amount": 680,
+      "unit": "g"
+    },
+    {
+      "item": "white-rice",
+      "amount": 1.5,
+      "unit": "cup"
+    },
+    {
+      "item": "greek-yogurt",
+      "amount": 200,
+      "unit": "g"
+    },
+    {
+      "item": "hot-sauce",
+      "amount": 60,
+      "unit": "ml"
+    },
+    {
+      "item": "butter",
+      "amount": 20,
+      "unit": "g"
+    },
+    {
+      "item": "cucumber",
+      "amount": 1,
+      "unit": "each"
+    },
+    {
+      "item": "celery",
+      "amount": 3,
+      "unit": "each"
+    },
+    {
+      "item": "carrot",
+      "amount": 2,
+      "unit": "each"
+    },
+    {
+      "item": "scallions",
+      "amount": 3,
+      "unit": "each"
+    },
+    {
+      "item": "lemon",
+      "amount": 0.5,
+      "unit": "each"
+    },
+    {
+      "item": "garlic-powder",
+      "amount": 1.5,
+      "unit": "tsp"
+    },
+    {
+      "item": "onion-powder",
+      "amount": 1,
+      "unit": "tsp"
+    },
+    {
+      "item": "salt",
+      "amount": 0.75,
+      "unit": "tsp"
+    },
+    {
+      "item": "black-pepper",
+      "amount": 0.5,
+      "unit": "tsp"
+    }
+  ],
+  "steps": [
+    "Rinse the rice, bring to a boil with 2¼ cups (530 ml) water, then cover and simmer on low for 18 minutes. Rest off the heat for 5 minutes.",
+    "Stir the Greek yogurt with half the garlic powder, half the onion powder, the lemon juice, a splash of water and a pinch of salt to make the ranch drizzle.",
+    "Dice the cucumber, slice the celery and scallions thinly, and matchstick or grate the carrots.",
+    "Cut the chicken breast into bite-size chunks and season with the remaining garlic powder, onion powder, salt and pepper. Sear in a large skillet over medium-high heat for 6 to 8 minutes until browned and cooked through.",
+    "Lower the heat, add the butter and hot sauce, and toss for 1 minute until every piece of chicken is glossy and coated.",
+    "Serve the buffalo chicken over warm rice with the crisp cucumber, celery, carrots, scallions and Greek yogurt ranch."
+  ],
+  "notes": "Use mild Frank's RedHot for classic tangy flavor without overwhelming heat.",
+  "source": "fond"
+}

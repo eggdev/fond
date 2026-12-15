@@ -1,8 +1,89 @@
 {
   "people": 2,
   "targets": {
-    "kcal": 2300,
-    "protein": 170
+    "kcal": 2250,
+    "protein": 175
+  },
+  "training_days": [
+    "monday",
+    "tuesday",
+    "thursday",
+    "friday"
+  ],
+  "members": [
+    {
+      "id": "brendan",
+      "name": "Brendan",
+      "role": "owner",
+      "targets": {
+        "kcal": 2250,
+        "protein": 175,
+        "carbs": 215,
+        "fat": 70
+      },
+      "training_day_targets": {
+        "kcal": 2400,
+        "protein": 175,
+        "carbs": 255,
+        "fat": 70
+      },
+      "rest_day_targets": {
+        "kcal": 2100,
+        "protein": 175,
+        "carbs": 180,
+        "fat": 70
+      },
+      "portion": 1.25,
+      "avoid": [
+        "pork"
+      ],
+      "allergies": []
+    },
+    {
+      "id": "wife",
+      "name": "Wife",
+      "role": "partner",
+      "targets": {
+        "kcal": 1700,
+        "protein": 120,
+        "carbs": 175,
+        "fat": 55
+      },
+      "training_day_targets": {
+        "kcal": 1750,
+        "protein": 120,
+        "carbs": 190,
+        "fat": 55
+      },
+      "rest_day_targets": {
+        "kcal": 1650,
+        "protein": 120,
+        "carbs": 165,
+        "fat": 55
+      },
+      "portion": 0.85,
+      "avoid": [
+        "pork"
+      ],
+      "allergies": [],
+      "note": "Edit targets anytime in profile.json or Blueprint UI"
+    }
+  ],
+  "autopilot": {
+    "breakfast": [
+      "greek-yogurt-berry-bowl",
+      "protein-overnight-oats",
+      "cottage-cheese-protein-pancakes"
+    ],
+    "lunch": [
+      "lean-beef-wholemeal-wraps",
+      "turkey-hummus-roll-ups"
+    ]
+  },
+  "flex_budget": {
+    "weekly_flex_meals": 2,
+    "weekly_kcal_buffer": 500,
+    "rule": "80/20"
   },
   "meals": {
     "breakfast": {

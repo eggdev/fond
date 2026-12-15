@@ -1,0 +1,75 @@
+{
+  "id": "cottage-cheese-protein-pancakes",
+  "name": "Cottage cheese oat protein pancakes",
+  "servings": 2,
+  "minutes": {
+    "active": 10,
+    "total": 15
+  },
+  "meals": [
+    "breakfast"
+  ],
+  "cuisine": "american",
+  "protein": "dairy",
+  "keeps_days": 3,
+  "equipment": [
+    "blender",
+    "stovetop",
+    "nonstick-skillet"
+  ],
+  "ingredients": [
+    {
+      "item": "cottage-cheese",
+      "amount": 300,
+      "unit": "g"
+    },
+    {
+      "item": "rolled-oats",
+      "amount": 100,
+      "unit": "g"
+    },
+    {
+      "item": "eggs",
+      "amount": 3,
+      "unit": "each"
+    },
+    {
+      "item": "egg-whites",
+      "amount": 120,
+      "unit": "g"
+    },
+    {
+      "item": "banana",
+      "amount": 1,
+      "unit": "each"
+    },
+    {
+      "item": "blueberries",
+      "amount": 120,
+      "unit": "g"
+    },
+    {
+      "item": "cinnamon",
+      "amount": 1,
+      "unit": "tsp"
+    },
+    {
+      "item": "butter",
+      "amount": 10,
+      "unit": "g"
+    },
+    {
+      "item": "maple-syrup",
+      "amount": 2,
+      "unit": "tbsp"
+    }
+  ],
+  "steps": [
+    "Blend the cottage cheese, rolled oats, eggs, egg whites, half the banana and the cinnamon until completely smooth, about 30 seconds. Let the batter rest 2 minutes to thicken.",
+    "Heat a nonstick skillet over medium-low heat and melt a little of the butter.",
+    "Pour 1/3-cup rounds of batter into the pan and cook 2 to 3 minutes until bubbles set on the surface and the edges look matte, then flip and cook 1 to 2 minutes more.",
+    "Stack the pancakes and top with the remaining sliced banana, fresh blueberries and maple syrup."
+  ],
+  "notes": "No protein powder needed — cottage cheese and egg whites give diner-fluffy pancakes with ~39 g protein per serving.",
+  "source": "fond"
+}

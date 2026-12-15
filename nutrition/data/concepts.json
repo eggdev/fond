@@ -160,14 +160,14 @@
       "name": "bread",
       "aliases": ["loaf of bread"],
       "default": "whole-wheat-bread",
-      "members": ["whole-wheat-bread", "pita"]
+      "members": ["whole-wheat-bread", "pita", "burger-bun"]
     },
     {
       "id": "tortillas",
       "name": "tortillas",
       "aliases": ["tortilla", "wraps"],
       "default": "flour-tortilla",
-      "members": ["flour-tortilla", "corn-tortilla"]
+      "members": ["flour-tortilla", "whole-wheat-tortilla", "corn-tortilla"]
     },
     {
       "id": "rice",

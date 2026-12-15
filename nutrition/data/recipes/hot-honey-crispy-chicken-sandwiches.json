@@ -1,0 +1,103 @@
+{
+  "id": "hot-honey-crispy-chicken-sandwiches",
+  "name": "Hot honey crispy chicken sandwiches",
+  "servings": 4,
+  "minutes": {
+    "active": 15,
+    "total": 30
+  },
+  "meals": [
+    "dinner",
+    "lunch"
+  ],
+  "cuisine": "american",
+  "protein": "chicken",
+  "keeps_days": 3,
+  "equipment": [
+    "oven",
+    "sheet-pan",
+    "mixing-bowl"
+  ],
+  "ingredients": [
+    {
+      "item": "chicken-breast",
+      "amount": 750,
+      "unit": "g"
+    },
+    {
+      "item": "burger-bun",
+      "amount": 4,
+      "unit": "each"
+    },
+    {
+      "item": "breadcrumbs",
+      "amount": 60,
+      "unit": "g"
+    },
+    {
+      "item": "greek-yogurt",
+      "amount": 120,
+      "unit": "g"
+    },
+    {
+      "item": "cabbage",
+      "amount": 200,
+      "unit": "g"
+    },
+    {
+      "item": "pickles",
+      "amount": 60,
+      "unit": "g"
+    },
+    {
+      "item": "honey",
+      "amount": 2,
+      "unit": "tbsp"
+    },
+    {
+      "item": "hot-sauce",
+      "amount": 1,
+      "unit": "tbsp"
+    },
+    {
+      "item": "apple-cider-vinegar",
+      "amount": 1,
+      "unit": "tbsp"
+    },
+    {
+      "item": "olive-oil",
+      "amount": 1,
+      "unit": "tbsp"
+    },
+    {
+      "item": "paprika",
+      "amount": 1.5,
+      "unit": "tsp"
+    },
+    {
+      "item": "garlic-powder",
+      "amount": 1,
+      "unit": "tsp"
+    },
+    {
+      "item": "salt",
+      "amount": 1,
+      "unit": "tsp"
+    },
+    {
+      "item": "black-pepper",
+      "amount": 0.5,
+      "unit": "tsp"
+    }
+  ],
+  "steps": [
+    "Heat the oven to 220 °C (425 °F) and line a sheet pan. Slice the chicken breasts horizontally into 4 even cutlets.",
+    "Mix the breadcrumbs with the paprika, garlic powder, salt, pepper and olive oil in a shallow dish.",
+    "Coat the chicken cutlets thinly with half the Greek yogurt, then press into the seasoned breadcrumbs and set on the sheet pan.",
+    "Bake for 16 to 20 minutes until golden and 74 °C (165 °F) inside. Toast the burger buns on the rack during the last 2 minutes.",
+    "Meanwhile, shred the cabbage thinly and toss with the remaining Greek yogurt, apple cider vinegar and a pinch of salt. Warm the honey and hot sauce together in a small bowl.",
+    "Brush the hot honey glaze over the crispy chicken cutlets and assemble on the toasted buns with pickles and crunchy slaw."
+  ],
+  "notes": "Mildly sweet heat; adjust the hot sauce to taste. An air fryer works in 12 minutes at 200 °C (400 °F).",
+  "source": "fond"
+}

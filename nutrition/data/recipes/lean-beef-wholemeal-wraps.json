@@ -1,0 +1,91 @@
+{
+  "id": "lean-beef-wholemeal-wraps",
+  "name": "Lean beef wholemeal wraps with garlic yogurt",
+  "servings": 2,
+  "minutes": {
+    "active": 10,
+    "total": 10
+  },
+  "meals": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisine": "american",
+  "protein": "beef",
+  "keeps_days": 3,
+  "equipment": [
+    "stovetop",
+    "skillet"
+  ],
+  "ingredients": [
+    {
+      "item": "ground-beef",
+      "amount": 420,
+      "unit": "g"
+    },
+    {
+      "item": "whole-wheat-tortilla",
+      "amount": 2,
+      "unit": "each"
+    },
+    {
+      "item": "greek-yogurt",
+      "amount": 100,
+      "unit": "g"
+    },
+    {
+      "item": "cheddar",
+      "amount": 30,
+      "unit": "g"
+    },
+    {
+      "item": "romaine",
+      "amount": 80,
+      "unit": "g"
+    },
+    {
+      "item": "tomato",
+      "amount": 1,
+      "unit": "each"
+    },
+    {
+      "item": "lemon",
+      "amount": 0.5,
+      "unit": "each"
+    },
+    {
+      "item": "garlic-powder",
+      "amount": 1,
+      "unit": "tsp"
+    },
+    {
+      "item": "smoked-paprika",
+      "amount": 1,
+      "unit": "tsp"
+    },
+    {
+      "item": "cumin",
+      "amount": 0.5,
+      "unit": "tsp"
+    },
+    {
+      "item": "salt",
+      "amount": 0.5,
+      "unit": "tsp"
+    },
+    {
+      "item": "black-pepper",
+      "amount": 0.5,
+      "unit": "tsp"
+    }
+  ],
+  "steps": [
+    "Heat a large skillet over medium-high heat. Add the ground beef, half the garlic powder, the smoked paprika, cumin, salt and pepper, breaking it up and browning for 6 to 7 minutes until cooked through.",
+    "While the beef cooks, stir the Greek yogurt with the remaining garlic powder, a squeeze of lemon juice and a pinch of salt.",
+    "Shred the romaine and dice the tomato.",
+    "Warm the whole wheat tortillas briefly in the skillet or microwave, then spread with the garlic yogurt sauce.",
+    "Top each tortilla with the hot seasoned beef, cheddar, romaine and tomato, then roll up tightly and slice in half."
+  ],
+  "notes": "Designed as a 10-minute autopilot lunch. Store the beef separately from the wraps and greens for meal prep.",
+  "source": "fond"
+}

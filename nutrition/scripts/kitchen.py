@@ -517,6 +517,16 @@ def run_starter(cat, kitchen, args):
     return 0
 
 
+def _fmt_macro_target(t: dict) -> str:
+    base = f"{t['kcal']} kcal, {t['protein']} g protein"
+    extras = []
+    if week.is_number(t.get("carbs")):
+        extras.append(f"{t['carbs']} g carbs")
+    if week.is_number(t.get("fat")):
+        extras.append(f"{t['fat']} g fat")
+    return base + (f", {', '.join(extras)}" if extras else "")
+
+
 def run_targets(cat, kitchen, args):
     profile = pt.load_profile(kitchen)
     t = week.targets(profile)
@@ -535,6 +545,31 @@ def run_targets(cat, kitchen, args):
             f"  protein: 1 g per lb of goal weight ({body.get('goal_weight_lb', body['weight_lb'])} lb) = "
             f"{c['protein']} g",
         ]
+    training_days = profile.get("training_days")
+    if isinstance(training_days, list) and training_days:
+        lines.append("Training days: " + ", ".join(d.capitalize() for d in training_days if isinstance(d, str)))
+    members = week.profile_members(profile)
+    if members:
+        lines.append("Household members:")
+        for m in members:
+            role = f", {m['role']}" if m.get("role") else ""
+            portion = f", default portion {number(m['portion'])}" if week.is_number(m.get("portion")) else ""
+            lines.append(f"  {m.get('name', m['id'])} ({m['id']}{role}{portion}):")
+            if isinstance(m.get("targets"), dict):
+                lines.append(f"    standard: {_fmt_macro_target(m['targets'])}")
+            if isinstance(m.get("training_day_targets"), dict):
+                lines.append(f"    training day: {_fmt_macro_target(m['training_day_targets'])}")
+            if isinstance(m.get("rest_day_targets"), dict):
+                lines.append(f"    rest day: {_fmt_macro_target(m['rest_day_targets'])}")
+    else:
+        if isinstance(profile.get("training_day_targets"), dict):
+            lines.append(f"  training day: {_fmt_macro_target(profile['training_day_targets'])}")
+        if isinstance(profile.get("rest_day_targets"), dict):
+            lines.append(f"  rest day: {_fmt_macro_target(profile['rest_day_targets'])}")
+    fb = week.flex_budget(profile)
+    if fb and week.is_number(fb.get("weekly_flex_meals")):
+        rule_txt = f" ({fb['rule']})" if fb.get("rule") else ""
+        lines.append(f"Flex budget{rule_txt}: up to {number(fb['weekly_flex_meals'])} flex/out meals per week")
     say(lines)
     return 0
 

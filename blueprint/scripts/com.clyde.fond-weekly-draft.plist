@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Template for blueprint/scripts/blueprint.py install-schedule, which fills in the __NAMES__.
+     Auto-drafts next week's meal ballot every Thursday at 17:00 (missed runs start when the Mac wakes).
+     Absolute paths only: launchd starts jobs with a minimal PATH. -->
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>com.clyde.fond-weekly-draft</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>__PYTHON__</string>
+		<string>-I</string>
+		<string>__BLUEPRINT_SCRIPT__</string>
+		<string>draft</string>
+	</array>
+	<key>WorkingDirectory</key>
+	<string>__PROJECT__</string>
+	<key>EnvironmentVariables</key>
+	<dict>
+		<key>PATH</key>
+		<string>__PATH__</string>
+	</dict>
+	<key>StartCalendarInterval</key>
+	<dict>
+		<key>Weekday</key>
+		<integer>4</integer>
+		<key>Hour</key>
+		<integer>17</integer>
+		<key>Minute</key>
+		<integer>0</integer>
+	</dict>
+	<key>StandardOutPath</key>
+	<string>__LOG_DIR__/weekly-draft.log</string>
+	<key>StandardErrorPath</key>
+	<string>__LOG_DIR__/weekly-draft.log</string>
+	<key>ProcessType</key>
+	<string>Background</string>
+	<key>LowPriorityIO</key>
+	<true/>
+</dict>
+</plist>

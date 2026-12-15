@@ -1,0 +1,109 @@
+{
+  "id": "smash-burger-bowls",
+  "name": "Smash burger bowls with crispy potatoes",
+  "servings": 4,
+  "minutes": {
+    "active": 20,
+    "total": 35
+  },
+  "meals": [
+    "dinner",
+    "lunch"
+  ],
+  "cuisine": "american",
+  "protein": "beef",
+  "keeps_days": 4,
+  "equipment": [
+    "oven",
+    "sheet-pan",
+    "stovetop",
+    "skillet"
+  ],
+  "ingredients": [
+    {
+      "item": "ground-beef",
+      "amount": 680,
+      "unit": "g"
+    },
+    {
+      "item": "baby-potatoes",
+      "amount": 680,
+      "unit": "g"
+    },
+    {
+      "item": "greek-yogurt",
+      "amount": 200,
+      "unit": "g"
+    },
+    {
+      "item": "cheddar",
+      "amount": 85,
+      "unit": "g"
+    },
+    {
+      "item": "romaine",
+      "amount": 200,
+      "unit": "g"
+    },
+    {
+      "item": "cherry-tomatoes",
+      "amount": 250,
+      "unit": "g"
+    },
+    {
+      "item": "pickles",
+      "amount": 80,
+      "unit": "g"
+    },
+    {
+      "item": "red-onion",
+      "amount": 0.5,
+      "unit": "each"
+    },
+    {
+      "item": "ketchup",
+      "amount": 3,
+      "unit": "tbsp"
+    },
+    {
+      "item": "dijon",
+      "amount": 1,
+      "unit": "tbsp"
+    },
+    {
+      "item": "olive-oil",
+      "amount": 1,
+      "unit": "tbsp"
+    },
+    {
+      "item": "garlic-powder",
+      "amount": 1,
+      "unit": "tsp"
+    },
+    {
+      "item": "onion-powder",
+      "amount": 1,
+      "unit": "tsp"
+    },
+    {
+      "item": "salt",
+      "amount": 1,
+      "unit": "tsp"
+    },
+    {
+      "item": "black-pepper",
+      "amount": 0.5,
+      "unit": "tsp"
+    }
+  ],
+  "steps": [
+    "Heat the oven to 220 °C (425 °F). Cut the baby potatoes into bite-size chunks, toss with the olive oil, half the garlic powder, half the salt and pepper, and roast on a sheet pan for 25 to 30 minutes until crisp.",
+    "Whisk the Greek yogurt, ketchup, Dijon mustard, a spoonful of finely chopped pickles and a pinch of onion powder to make the tangy burger sauce.",
+    "Heat a large skillet over high heat. Press the ground beef into a thin, even layer, season with the remaining garlic powder, onion powder, salt and pepper, and sear undisturbed for 3 minutes until deeply browned on the bottom.",
+    "Break the beef into crispy chunks and cook 3 more minutes until done. Scatter the cheddar over the hot beef to melt.",
+    "Shred the romaine, halve the cherry tomatoes, finely dice the red onion and slice the remaining pickles.",
+    "Build bowls with the romaine, crispy potatoes, cheesy smash beef, tomatoes, onion and pickles, then drizzle generously with the burger sauce."
+  ],
+  "notes": "Keep the burger sauce and greens chilled separately when packing leftovers.",
+  "source": "fond"
+}

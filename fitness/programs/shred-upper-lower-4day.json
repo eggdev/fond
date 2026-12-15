@@ -1,0 +1,1056 @@
+{
+ "id": "shred-upper-lower-4day",
+ "name": "4-Day Upper/Lower Progressive Overload + Zone 2",
+ "description": "Repeatable 4-day Upper/Lower strength program using dumbbells, kettlebells, and a resistance band, plus two optional 30-minute Zone 2 Peloton rides.",
+ "training_days": [
+  "monday",
+  "tuesday",
+  "thursday",
+  "friday"
+ ],
+ "zone2_days": [
+  "wednesday",
+  "saturday"
+ ],
+ "schedule": {
+  "monday": "upper-a",
+  "tuesday": "lower-a",
+  "wednesday": "zone2-a",
+  "thursday": "upper-b",
+  "friday": "lower-b",
+  "saturday": "zone2-b",
+  "sunday": "rest"
+ },
+ "progression": {
+  "dumbbell-floor-press": {
+   "rep_min": 8,
+   "rep_max": 10,
+   "target_sets": 4,
+   "increment_lb": 5,
+   "default_weight_lb": 25,
+   "unit": "lb",
+   "implement": "two dumbbells"
+  },
+  "dumbbell-bent-over-row": {
+   "rep_min": 8,
+   "rep_max": 10,
+   "target_sets": 4,
+   "increment_lb": 5,
+   "default_weight_lb": 25,
+   "unit": "lb",
+   "implement": "two dumbbells"
+  },
+  "dumbbell-strict-press": {
+   "rep_min": 6,
+   "rep_max": 10,
+   "target_sets": 4,
+   "increment_lb": 5,
+   "default_weight_lb": 20,
+   "unit": "lb",
+   "implement": "two dumbbells"
+  },
+  "single-arm-dumbbell-row": {
+   "rep_min": 8,
+   "rep_max": 12,
+   "target_sets": 4,
+   "increment_lb": 5,
+   "default_weight_lb": 25,
+   "unit": "lb",
+   "implement": "one dumbbell (hinged, free hand on knee)"
+  },
+  "dumbbell-lateral-raise": {
+   "rep_min": 10,
+   "rep_max": 15,
+   "target_sets": 3,
+   "increment_lb": 2.5,
+   "default_weight_lb": 10,
+   "unit": "lb",
+   "implement": "two dumbbells"
+  },
+  "dumbbell-hammer-curl": {
+   "rep_min": 10,
+   "rep_max": 12,
+   "target_sets": 3,
+   "increment_lb": 2.5,
+   "default_weight_lb": 15,
+   "unit": "lb",
+   "implement": "two dumbbells"
+  },
+  "goblet-squat": {
+   "rep_min": 8,
+   "rep_max": 12,
+   "target_sets": 4,
+   "increment_lb": 5,
+   "default_weight_lb": 35,
+   "unit": "lb",
+   "implement": "one kettlebell at chest"
+  },
+  "dumbbell-romanian-deadlift": {
+   "rep_min": 8,
+   "rep_max": 12,
+   "target_sets": 4,
+   "increment_lb": 5,
+   "default_weight_lb": 25,
+   "unit": "lb",
+   "implement": "two dumbbells"
+  },
+  "dumbbell-reverse-lunge": {
+   "rep_min": 8,
+   "rep_max": 10,
+   "target_sets": 3,
+   "increment_lb": 5,
+   "default_weight_lb": 20,
+   "unit": "lb",
+   "implement": "two dumbbells"
+  },
+  "banded-glute-bridge": {
+   "rep_min": 12,
+   "rep_max": 20,
+   "target_sets": 3,
+   "increment_lb": 0,
+   "default_weight_lb": 0,
+   "unit": "lb",
+   "implement": "long band looped doubled above knees"
+  },
+  "dead-bug": {
+   "rep_min": 8,
+   "rep_max": 12,
+   "target_sets": 3,
+   "increment_lb": 0,
+   "default_weight_lb": 0,
+   "unit": "lb",
+   "implement": "bodyweight"
+  },
+  "side-plank": {
+   "rep_min": 30,
+   "rep_max": 45,
+   "target_sets": 3,
+   "increment_lb": 0,
+   "default_weight_lb": 0,
+   "unit": "lb",
+   "implement": "bodyweight (seconds each side)"
+  },
+  "push-up": {
+   "rep_min": 10,
+   "rep_max": 15,
+   "target_sets": 4,
+   "increment_lb": 0,
+   "default_weight_lb": 0,
+   "unit": "lb",
+   "implement": "bodyweight"
+  },
+  "single-arm-press": {
+   "rep_min": 8,
+   "rep_max": 12,
+   "target_sets": 4,
+   "increment_lb": 5,
+   "default_weight_lb": 20,
+   "unit": "lb",
+   "implement": "one dumbbell"
+  },
+  "dumbbell-rear-delt-fly": {
+   "rep_min": 12,
+   "rep_max": 15,
+   "target_sets": 4,
+   "increment_lb": 2.5,
+   "default_weight_lb": 10,
+   "unit": "lb",
+   "implement": "two dumbbells"
+  },
+  "dumbbell-curl": {
+   "rep_min": 10,
+   "rep_max": 15,
+   "target_sets": 4,
+   "increment_lb": 2.5,
+   "default_weight_lb": 15,
+   "unit": "lb",
+   "implement": "two dumbbells"
+  },
+  "dumbbell-overhead-tricep-extension": {
+   "rep_min": 10,
+   "rep_max": 15,
+   "target_sets": 4,
+   "increment_lb": 2.5,
+   "default_weight_lb": 20,
+   "unit": "lb",
+   "implement": "one dumbbell held with both hands"
+  },
+  "kettlebell-deadlift": {
+   "rep_min": 8,
+   "rep_max": 12,
+   "target_sets": 4,
+   "increment_lb": 5,
+   "default_weight_lb": 35,
+   "unit": "lb",
+   "implement": "one kettlebell"
+  },
+  "dumbbell-front-squat": {
+   "rep_min": 8,
+   "rep_max": 12,
+   "target_sets": 4,
+   "increment_lb": 5,
+   "default_weight_lb": 20,
+   "unit": "lb",
+   "implement": "two dumbbells at shoulders"
+  },
+  "goblet-reverse-lunge": {
+   "rep_min": 8,
+   "rep_max": 12,
+   "target_sets": 3,
+   "increment_lb": 5,
+   "default_weight_lb": 25,
+   "unit": "lb",
+   "implement": "one dumbbell at chest"
+  },
+  "suitcase-deadlift": {
+   "rep_min": 8,
+   "rep_max": 12,
+   "target_sets": 3,
+   "increment_lb": 5,
+   "default_weight_lb": 25,
+   "unit": "lb",
+   "implement": "one dumbbell beside foot"
+  },
+  "weighted-sit-up": {
+   "rep_min": 10,
+   "rep_max": 15,
+   "target_sets": 3,
+   "increment_lb": 5,
+   "default_weight_lb": 15,
+   "unit": "lb",
+   "implement": "one dumbbell held tight to chest"
+  },
+  "farmer-hold": {
+   "rep_min": 30,
+   "rep_max": 60,
+   "target_sets": 3,
+   "increment_lb": 5,
+   "default_weight_lb": 35,
+   "unit": "lb",
+   "implement": "two kettlebells"
+  }
+ },
+ "days": {
+  "upper-a": {
+   "id": "upper-a",
+   "name": "Upper A — Strength",
+   "weekday": "monday",
+   "kind": "strength",
+   "optional": false,
+   "plan": {
+    "title": "Upper A — Strength, 40 minutes",
+    "request": {
+     "minutes": 40,
+     "focus": [
+      "upper"
+     ],
+     "style": "upper body progressive overload strength sets",
+     "notes": "Horizontal and vertical press/pull supersets followed by lateral raises and hammer curls."
+    },
+    "blocks": [
+     {
+      "kind": "warm_up",
+      "title": "Upper warm-up",
+      "rounds": 2,
+      "rest_after_s": 30,
+      "items": [
+       {
+        "exercise_id": "jumping-jack",
+        "mode": "work_time",
+        "work_s": 30
+       },
+       {
+        "exercise_id": "banded-pass-through",
+        "mode": "reps",
+        "reps": 10,
+        "equipment_option": 0
+       },
+       {
+        "exercise_id": "banded-pull-apart",
+        "mode": "reps",
+        "reps": 15,
+        "equipment_option": 0
+       },
+       {
+        "exercise_id": "inchworm",
+        "mode": "reps",
+        "reps": 5
+       }
+      ]
+     },
+     {
+      "kind": "strength_sets",
+      "title": "Floor press & bent-over row",
+      "sets": 4,
+      "rest_s": 120,
+      "rest_after_s": 60,
+      "items": [
+       {
+        "exercise_id": "dumbbell-floor-press",
+        "mode": "reps",
+        "reps": 8,
+        "load_note": "two 25 lb dumbbells",
+        "equipment_option": 0
+       },
+       {
+        "exercise_id": "dumbbell-bent-over-row",
+        "mode": "reps",
+        "reps": 8,
+        "load_note": "two 25 lb dumbbells",
+        "equipment_option": 0
+       }
+      ]
+     },
+     {
+      "kind": "strength_sets",
+      "title": "Strict press & single-arm row",
+      "sets": 4,
+      "rest_s": 120,
+      "rest_after_s": 60,
+      "items": [
+       {
+        "exercise_id": "dumbbell-strict-press",
+        "mode": "reps",
+        "reps": 8,
+        "load_note": "two 20 lb dumbbells",
+        "equipment_option": 0
+       },
+       {
+        "exercise_id": "single-arm-dumbbell-row",
+        "mode": "reps",
+        "reps": 10,
+        "load_note": "one 25 lb dumbbell, hinged with free hand on knee",
+        "equipment_option": 1
+       }
+      ]
+     },
+     {
+      "kind": "strength_sets",
+      "title": "Lateral raise & hammer curl",
+      "sets": 3,
+      "rest_s": 75,
+      "rest_after_s": 30,
+      "items": [
+       {
+        "exercise_id": "dumbbell-lateral-raise",
+        "mode": "reps",
+        "reps": 12,
+        "load_note": "two 10 lb dumbbells",
+        "equipment_option": 0
+       },
+       {
+        "exercise_id": "dumbbell-hammer-curl",
+        "mode": "reps",
+        "reps": 10,
+        "load_note": "two 15 lb dumbbells",
+        "equipment_option": 0
+       }
+      ]
+     },
+     {
+      "kind": "cool_down",
+      "title": "Upper cool-down",
+      "items": [
+       {
+        "exercise_id": "cross-body-shoulder-stretch",
+        "mode": "hold",
+        "hold_s": 30
+       },
+       {
+        "exercise_id": "childs-pose",
+        "mode": "hold",
+        "hold_s": 45
+       },
+       {
+        "exercise_id": "downward-facing-dog",
+        "mode": "hold",
+        "hold_s": 30
+       },
+       {
+        "exercise_id": "corpse-pose",
+        "mode": "hold",
+        "hold_s": 60
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "lower-a": {
+   "id": "lower-a",
+   "name": "Lower A — Squat & Hinge Strength",
+   "weekday": "tuesday",
+   "kind": "strength",
+   "optional": false,
+   "plan": {
+    "title": "Lower A — Squat & Hinge Strength, 45 minutes",
+    "request": {
+     "minutes": 45,
+     "focus": [
+      "lower",
+      "core"
+     ],
+     "style": "lower body progressive overload strength sets plus glute/core stability",
+     "notes": "Goblet squats and Romanian deadlifts lead, followed by reverse lunges and a glute/core stability circuit."
+    },
+    "blocks": [
+     {
+      "kind": "warm_up",
+      "title": "Lower warm-up",
+      "rounds": 2,
+      "rest_after_s": 30,
+      "items": [
+       {
+        "exercise_id": "jumping-jack",
+        "mode": "work_time",
+        "work_s": 30
+       },
+       {
+        "exercise_id": "squat",
+        "mode": "reps",
+        "reps": 10
+       },
+       {
+        "exercise_id": "bodyweight-good-mornings",
+        "mode": "reps",
+        "reps": 10
+       },
+       {
+        "exercise_id": "glute-bridge",
+        "mode": "reps",
+        "reps": 12
+       }
+      ]
+     },
+     {
+      "kind": "strength_sets",
+      "title": "Goblet squat",
+      "sets": 4,
+      "rest_s": 120,
+      "rest_after_s": 60,
+      "items": [
+       {
+        "exercise_id": "goblet-squat",
+        "mode": "reps",
+        "reps": 10,
+        "load_note": "one 35 lb kettlebell at chest",
+        "equipment_option": 1
+       }
+      ]
+     },
+     {
+      "kind": "strength_sets",
+      "title": "Dumbbell Romanian deadlift",
+      "sets": 4,
+      "rest_s": 120,
+      "rest_after_s": 60,
+      "items": [
+       {
+        "exercise_id": "dumbbell-romanian-deadlift",
+        "mode": "reps",
+        "reps": 10,
+        "load_note": "two 25 lb dumbbells",
+        "equipment_option": 0
+       }
+      ]
+     },
+     {
+      "kind": "strength_sets",
+      "title": "Dumbbell reverse lunge",
+      "sets": 3,
+      "rest_s": 90,
+      "rest_after_s": 60,
+      "items": [
+       {
+        "exercise_id": "dumbbell-reverse-lunge",
+        "mode": "reps",
+        "reps": 8,
+        "load_note": "two 20 lb dumbbells",
+        "equipment_option": 0
+       }
+      ]
+     },
+     {
+      "kind": "circuit",
+      "title": "Glute & core stability",
+      "rounds": 3,
+      "rest_between_items_s": 15,
+      "rest_between_rounds_s": 60,
+      "rest_after_s": 30,
+      "items": [
+       {
+        "exercise_id": "dead-bug",
+        "mode": "reps",
+        "reps": 8
+       },
+       {
+        "exercise_id": "banded-glute-bridge",
+        "mode": "reps",
+        "reps": 15,
+        "load_note": "long band looped doubled above knees",
+        "equipment_option": 1
+       },
+       {
+        "exercise_id": "side-plank",
+        "mode": "hold",
+        "hold_s": 30
+       }
+      ]
+     },
+     {
+      "kind": "cool_down",
+      "title": "Lower cool-down",
+      "items": [
+       {
+        "exercise_id": "pigeon-pose",
+        "mode": "hold",
+        "hold_s": 45
+       },
+       {
+        "exercise_id": "supine-hamstring-stretch",
+        "mode": "hold",
+        "hold_s": 30
+       },
+       {
+        "exercise_id": "knees-to-chest-pose",
+        "mode": "hold",
+        "hold_s": 40
+       },
+       {
+        "exercise_id": "corpse-pose",
+        "mode": "hold",
+        "hold_s": 60
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "zone2-a": {
+   "id": "zone2-a",
+   "name": "Zone 2 A — Steady Aerobic Ride",
+   "weekday": "wednesday",
+   "kind": "zone2",
+   "optional": true,
+   "plan": {
+    "title": "Zone 2 Steady Aerobic Ride, 30 minutes",
+    "request": {
+     "minutes": 30,
+     "focus": [],
+     "style": "30 minute Peloton Zone 2 steady aerobic ride, low cortisol",
+     "notes": "Optional mid-week Zone 2 ride. Stay seated at a conversational pace (80-90 rpm, resistance 28-40) to build aerobic base without taxing recovery."
+    },
+    "blocks": [
+     {
+      "kind": "ride",
+      "title": "Zone 2 steady aerobic ride",
+      "segments": [
+       {
+        "type": "warm_up",
+        "position": "seated",
+        "cadence_rpm": [
+         80,
+         90
+        ],
+        "resistance": [
+         22,
+         28
+        ],
+        "effort": "easy",
+        "seconds": 300,
+        "name": "Easy warm-up spin",
+        "cue": "Spin easy and let the legs open up. Nasal breathing if comfortable."
+       },
+       {
+        "type": "flat",
+        "position": "seated",
+        "cadence_rpm": [
+         80,
+         90
+        ],
+        "resistance": [
+         28,
+         34
+        ],
+        "effort": "moderate",
+        "seconds": 360,
+        "name": "Zone 2 cruise I",
+        "cue": "Settle into a smooth Zone 2 rhythm. You should be able to speak in full sentences."
+       },
+       {
+        "type": "flat",
+        "position": "seated",
+        "cadence_rpm": [
+         82,
+         90
+        ],
+        "resistance": [
+         30,
+         36
+        ],
+        "effort": "moderate",
+        "seconds": 360,
+        "name": "Zone 2 cruise II",
+        "cue": "Nudge resistance up slightly while keeping the pedal stroke round and quiet."
+       },
+       {
+        "type": "flat",
+        "position": "seated",
+        "cadence_rpm": [
+         80,
+         88
+        ],
+        "resistance": [
+         32,
+         40
+        ],
+        "effort": "moderate",
+        "seconds": 360,
+        "name": "Zone 2 cruise III",
+        "cue": "Hold steady output. Drop resistance 1-2 points if breathing gets strained."
+       },
+       {
+        "type": "flat",
+        "position": "seated",
+        "cadence_rpm": [
+         82,
+         90
+        ],
+        "resistance": [
+         28,
+         35
+        ],
+        "effort": "moderate",
+        "seconds": 240,
+        "name": "Zone 2 smooth finish",
+        "cue": "Ease back a touch and spin smoothly into the cool-down."
+       },
+       {
+        "type": "cool_down",
+        "position": "seated",
+        "cadence_rpm": [
+         75,
+         85
+        ],
+        "resistance": [
+         20,
+         26
+        ],
+        "effort": "easy",
+        "seconds": 180,
+        "name": "Easy cool-down spin",
+        "cue": "Dial resistance down and let your heart rate drift back to resting."
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "upper-b": {
+   "id": "upper-b",
+   "name": "Upper B — Hypertrophy & Arms",
+   "weekday": "thursday",
+   "kind": "strength",
+   "optional": false,
+   "plan": {
+    "title": "Upper B — Hypertrophy & Arms, 42 minutes",
+    "request": {
+     "minutes": 42,
+     "focus": [
+      "upper"
+     ],
+     "style": "upper body hypertrophy supersets and arm work",
+     "notes": "Push-ups and unilateral upper work paired with rear delts, biceps, and triceps."
+    },
+    "blocks": [
+     {
+      "kind": "warm_up",
+      "title": "Upper warm-up",
+      "rounds": 2,
+      "rest_after_s": 30,
+      "items": [
+       {
+        "exercise_id": "jumping-jack",
+        "mode": "work_time",
+        "work_s": 30
+       },
+       {
+        "exercise_id": "banded-pass-through",
+        "mode": "reps",
+        "reps": 10,
+        "equipment_option": 0
+       },
+       {
+        "exercise_id": "banded-pull-apart",
+        "mode": "reps",
+        "reps": 15,
+        "equipment_option": 0
+       },
+       {
+        "exercise_id": "inchworm",
+        "mode": "reps",
+        "reps": 5
+       }
+      ]
+     },
+     {
+      "kind": "strength_sets",
+      "title": "Push-up & single-arm row",
+      "sets": 4,
+      "rest_s": 90,
+      "rest_after_s": 60,
+      "items": [
+       {
+        "exercise_id": "push-up",
+        "mode": "reps",
+        "reps": 12,
+        "load_note": "bodyweight, controlled tempo"
+       },
+       {
+        "exercise_id": "single-arm-dumbbell-row",
+        "mode": "reps",
+        "reps": 10,
+        "load_note": "one 25 lb dumbbell, hinged with free hand on knee",
+        "equipment_option": 1
+       }
+      ]
+     },
+     {
+      "kind": "strength_sets",
+      "title": "Single-arm press & rear delt fly",
+      "sets": 4,
+      "rest_s": 90,
+      "rest_after_s": 60,
+      "items": [
+       {
+        "exercise_id": "single-arm-press",
+        "mode": "reps",
+        "reps": 8,
+        "load_note": "one 20 lb dumbbell",
+        "equipment_option": 0
+       },
+       {
+        "exercise_id": "dumbbell-rear-delt-fly",
+        "mode": "reps",
+        "reps": 12,
+        "load_note": "two 10 lb dumbbells",
+        "equipment_option": 0
+       }
+      ]
+     },
+     {
+      "kind": "strength_sets",
+      "title": "Dumbbell curl & overhead tricep extension",
+      "sets": 4,
+      "rest_s": 75,
+      "rest_after_s": 30,
+      "items": [
+       {
+        "exercise_id": "dumbbell-curl",
+        "mode": "reps",
+        "reps": 12,
+        "load_note": "two 15 lb dumbbells",
+        "equipment_option": 0
+       },
+       {
+        "exercise_id": "dumbbell-overhead-tricep-extension",
+        "mode": "reps",
+        "reps": 12,
+        "load_note": "one 20 lb dumbbell held with both hands",
+        "equipment_option": 0
+       }
+      ]
+     },
+     {
+      "kind": "cool_down",
+      "title": "Upper cool-down",
+      "items": [
+       {
+        "exercise_id": "cross-body-shoulder-stretch",
+        "mode": "hold",
+        "hold_s": 30
+       },
+       {
+        "exercise_id": "childs-pose",
+        "mode": "hold",
+        "hold_s": 45
+       },
+       {
+        "exercise_id": "downward-facing-dog",
+        "mode": "hold",
+        "hold_s": 30
+       },
+       {
+        "exercise_id": "corpse-pose",
+        "mode": "hold",
+        "hold_s": 60
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "lower-b": {
+   "id": "lower-b",
+   "name": "Lower B — Hinge, Unilateral & Core",
+   "weekday": "friday",
+   "kind": "strength",
+   "optional": false,
+   "plan": {
+    "title": "Lower B — Hinge, Unilateral & Core, 45 minutes",
+    "request": {
+     "minutes": 45,
+     "focus": [
+      "lower",
+      "core"
+     ],
+     "style": "lower body hinge and unilateral strength sets with loaded core and grip",
+     "notes": "Kettlebell deadlifts and dumbbell front squats lead, followed by unilateral lunge/hinge work and weighted core/farmer holds."
+    },
+    "blocks": [
+     {
+      "kind": "warm_up",
+      "title": "Lower warm-up",
+      "rounds": 2,
+      "rest_after_s": 30,
+      "items": [
+       {
+        "exercise_id": "jumping-jack",
+        "mode": "work_time",
+        "work_s": 30
+       },
+       {
+        "exercise_id": "squat",
+        "mode": "reps",
+        "reps": 10
+       },
+       {
+        "exercise_id": "bodyweight-good-mornings",
+        "mode": "reps",
+        "reps": 10
+       },
+       {
+        "exercise_id": "glute-bridge",
+        "mode": "reps",
+        "reps": 12
+       }
+      ]
+     },
+     {
+      "kind": "strength_sets",
+      "title": "Kettlebell deadlift",
+      "sets": 4,
+      "rest_s": 120,
+      "rest_after_s": 60,
+      "items": [
+       {
+        "exercise_id": "kettlebell-deadlift",
+        "mode": "reps",
+        "reps": 10,
+        "load_note": "one 35 lb kettlebell",
+        "equipment_option": 0
+       }
+      ]
+     },
+     {
+      "kind": "strength_sets",
+      "title": "Dumbbell front squat",
+      "sets": 4,
+      "rest_s": 120,
+      "rest_after_s": 60,
+      "items": [
+       {
+        "exercise_id": "dumbbell-front-squat",
+        "mode": "reps",
+        "reps": 10,
+        "load_note": "two 20 lb dumbbells at shoulders",
+        "equipment_option": 0
+       }
+      ]
+     },
+     {
+      "kind": "strength_sets",
+      "title": "Goblet reverse lunge & suitcase deadlift",
+      "sets": 3,
+      "rest_s": 90,
+      "rest_after_s": 60,
+      "items": [
+       {
+        "exercise_id": "goblet-reverse-lunge",
+        "mode": "reps",
+        "reps": 8,
+        "load_note": "one 25 lb dumbbell at chest",
+        "equipment_option": 0
+       },
+       {
+        "exercise_id": "suitcase-deadlift",
+        "mode": "reps",
+        "reps": 8,
+        "load_note": "one 25 lb dumbbell beside foot",
+        "equipment_option": 0
+       }
+      ]
+     },
+     {
+      "kind": "strength_sets",
+      "title": "Weighted sit-up & farmer hold",
+      "sets": 3,
+      "rest_s": 75,
+      "rest_after_s": 30,
+      "items": [
+       {
+        "exercise_id": "weighted-sit-up",
+        "mode": "reps",
+        "reps": 12,
+        "load_note": "one 15 lb dumbbell held tight to chest",
+        "equipment_option": 1
+       },
+       {
+        "exercise_id": "farmer-hold",
+        "mode": "hold",
+        "hold_s": 40,
+        "load_note": "two 35 lb kettlebells",
+        "equipment_option": 1
+       }
+      ]
+     },
+     {
+      "kind": "cool_down",
+      "title": "Lower cool-down",
+      "items": [
+       {
+        "exercise_id": "pigeon-pose",
+        "mode": "hold",
+        "hold_s": 45
+       },
+       {
+        "exercise_id": "supine-hamstring-stretch",
+        "mode": "hold",
+        "hold_s": 30
+       },
+       {
+        "exercise_id": "knees-to-chest-pose",
+        "mode": "hold",
+        "hold_s": 40
+       },
+       {
+        "exercise_id": "corpse-pose",
+        "mode": "hold",
+        "hold_s": 60
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "zone2-b": {
+   "id": "zone2-b",
+   "name": "Zone 2 B — Gentle Cadence Climbs",
+   "weekday": "saturday",
+   "kind": "zone2",
+   "optional": true,
+   "plan": {
+    "title": "Zone 2 + Gentle Cadence Climbs, 30 minutes",
+    "request": {
+     "minutes": 30,
+     "focus": [],
+     "style": "30 minute Peloton Zone 2 ride with gentle seated cadence climbs",
+     "notes": "Optional weekend aerobic ride with three gentle seated climbs separated by smooth flat flushes. Keep effort easy to moderate."
+    },
+    "blocks": [
+     {
+      "kind": "ride",
+      "title": "Zone 2 + gentle cadence climbs",
+      "segments": [
+       {
+        "type": "warm_up",
+        "position": "seated",
+        "cadence_rpm": [
+         80,
+         90
+        ],
+        "resistance": [
+         22,
+         28
+        ],
+        "effort": "easy",
+        "seconds": 300,
+        "name": "Easy warm-up spin",
+        "cue": "Spin easy with light resistance and wake up the legs."
+       },
+       {
+        "type": "flat",
+        "position": "seated",
+        "cadence_rpm": [
+         82,
+         92
+        ],
+        "resistance": [
+         30,
+         36
+        ],
+        "effort": "moderate",
+        "seconds": 240,
+        "name": "Aerobic base",
+        "cue": "Settle into steady Zone 2 pace before the first climb."
+       },
+       {
+        "repeat": 3,
+        "segments": [
+         {
+          "type": "climb",
+          "position": "seated",
+          "cadence_rpm": [
+           70,
+           80
+          ],
+          "resistance": [
+           38,
+           44
+          ],
+          "effort": "moderate",
+          "seconds": 180,
+          "name": "Gentle seated climb",
+          "cue": "Add resistance for a steady seated climb. Stay controlled and conversational."
+         },
+         {
+          "type": "flat",
+          "position": "seated",
+          "cadence_rpm": [
+           84,
+           92
+          ],
+          "resistance": [
+           28,
+           34
+          ],
+          "effort": "moderate",
+          "seconds": 180,
+          "name": "Aerobic flush",
+          "cue": "Back off the resistance and spin the legs out smoothly."
+         }
+        ]
+       },
+       {
+        "type": "cool_down",
+        "position": "seated",
+        "cadence_rpm": [
+         75,
+         85
+        ],
+        "resistance": [
+         20,
+         26
+        ],
+        "effort": "easy",
+        "seconds": 180,
+        "name": "Easy cool-down spin",
+        "cue": "Lighten resistance and let your breathing settle."
+       }
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

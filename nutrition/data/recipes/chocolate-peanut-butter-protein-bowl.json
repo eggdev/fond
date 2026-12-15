@@ -1,0 +1,58 @@
+{
+  "id": "chocolate-peanut-butter-protein-bowl",
+  "name": "Chocolate peanut butter Greek yogurt bowl",
+  "servings": 1,
+  "minutes": {
+    "active": 5,
+    "total": 5
+  },
+  "meals": [
+    "snack",
+    "breakfast"
+  ],
+  "cuisine": "american",
+  "protein": "dairy",
+  "keeps_days": 1,
+  "equipment": [
+    "mixing-bowl"
+  ],
+  "ingredients": [
+    {
+      "item": "greek-yogurt",
+      "amount": 200,
+      "unit": "g"
+    },
+    {
+      "item": "protein-powder",
+      "amount": 22,
+      "unit": "g"
+    },
+    {
+      "item": "peanut-butter",
+      "amount": 1,
+      "unit": "tbsp"
+    },
+    {
+      "item": "banana",
+      "amount": 0.5,
+      "unit": "each"
+    },
+    {
+      "item": "strawberries",
+      "amount": 75,
+      "unit": "g"
+    },
+    {
+      "item": "dark-chocolate",
+      "amount": 12,
+      "unit": "g"
+    }
+  ],
+  "steps": [
+    "Whisk the Greek yogurt and whey protein powder together in a bowl until thick, smooth and pudding-like.",
+    "Slice the banana and strawberries and arrange them over the yogurt.",
+    "Drizzle with the peanut butter and scatter the chopped dark chocolate on top."
+  ],
+  "notes": "Tastes like a Reese's cheesecake bowl — works as a high-protein breakfast or sweet evening snack.",
+  "source": "fond"
+}

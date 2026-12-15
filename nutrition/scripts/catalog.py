@@ -391,21 +391,52 @@ def matches_word(food: dict, word: str) -> bool:
     return any(term_matches(food, f) for f in forms) or any(t in food.get("tags", []) for t in tags)
 
 
+def household_restrictions(profile: dict, member_id: str | None = None) -> tuple[list, list]:
+    """(allergies, avoid) combining top-level profile lists with member lists (all members, or one member_id)."""
+    allergies = list(profile.get("allergies") or []) if isinstance(profile.get("allergies"), list) else []
+    avoid = list(profile.get("avoid") or []) if isinstance(profile.get("avoid"), list) else []
+    members = profile.get("members")
+    if isinstance(members, list):
+        for member in members:
+            if not isinstance(member, dict):
+                continue
+            if member_id is not None and member.get("id") != member_id:
+                continue
+            for src, dst in ((member.get("allergies"), allergies), (member.get("avoid"), avoid)):
+                if isinstance(src, list):
+                    for word in src:
+                        if word not in dst:
+                            dst.append(word)
+    return allergies, avoid
+
+
 def profile_problems(cat, profile: dict) -> list:
     """(rule, message) for each allergy or avoid word that names no food and no tag: a word that matches
     nothing would let the food it meant through."""
     problems = []
-    for key, label in (("allergies", "allergy"), ("avoid", "avoid")):
-        words = profile.get(key) or []
-        if not isinstance(words, list) or not all(isinstance(w, str) for w in words):
-            problems.append(("profile", f"profile.json {key} must be a list of words"))
-            continue
-        for word in words:
-            forms, tags = word_terms(word)
-            if any(t in TAGS for t in forms + tags) or any(matches_word(f, word) for f in cat["foods"].values()):
+
+    def check_words(owner: dict, prefix: str, where_prefix: str):
+        for key, label in (("allergies", "allergy"), ("avoid", "avoid")):
+            words = owner.get(key) or []
+            if not isinstance(words, list) or not all(isinstance(w, str) for w in words):
+                problems.append(("profile", f"{where_prefix}{key} must be a list of words"))
                 continue
-            problems.append(("profile", f"{label} word '{word}' matches no food or tag; use a food's name or one "
-                                        f"of: {', '.join(TAGS)}"))
+            for word in words:
+                forms, tags = word_terms(word)
+                if any(t in TAGS for t in forms + tags) or any(matches_word(f, word) for f in cat["foods"].values()):
+                    continue
+                problems.append(("profile", f"{prefix}{label} word '{word}' matches no food or tag; use a food's name "
+                                            f"or one of: {', '.join(TAGS)}"))
+
+    check_words(profile, "", "profile.json ")
+    if "members" in profile and profile["members"] is not None:
+        members = profile["members"]
+        if not isinstance(members, list) or not all(isinstance(m, dict) for m in members):
+            problems.append(("profile", "profile.json members must be a list of objects"))
+        else:
+            for member in members:
+                mid = member.get("id") or member.get("name") or "member"
+                check_words(member, f"member '{mid}' ", f"member '{mid}' ")
     return problems
 
 
@@ -431,10 +462,11 @@ def kcal_problem(food: dict):
     return None
 
 
-def restricted(profile: dict, food: dict):
-    """('allergy' or 'avoid', word) when the profile forbids this food, else None."""
-    for key, label in (("allergies", "allergy"), ("avoid", "avoid")):
-        for word in profile.get(key) or []:
+def restricted(profile: dict, food: dict, member_id: str | None = None):
+    """('allergy' or 'avoid', word) when the profile (or any household member) forbids this food, else None."""
+    allergies, avoid = household_restrictions(profile, member_id=member_id)
+    for label, words in (("allergy", allergies), ("avoid", avoid)):
+        for word in words:
             if matches_word(food, word):
                 return label, word
     return None
