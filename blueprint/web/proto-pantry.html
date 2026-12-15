@@ -1,0 +1,4611 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#f6f4ef" />
+  <title>Fond · Pantry Lab (4-Direction Prototype)</title>
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --surface: #ffffff;
+      --surface-subtle: #f1eee7;
+      --surface-recessed: #eae5dc;
+      --border: rgba(28, 25, 23, 0.09);
+      --border-strong: rgba(28, 25, 23, 0.17);
+
+      --ink: #1c1917;
+      --ink-secondary: #645e58;
+      --ink-muted: #8a837b;
+
+      --accent: #c2522d;
+      --accent-hover: #a74221;
+      --accent-soft: rgba(194, 82, 45, 0.10);
+      --accent-border: rgba(194, 82, 45, 0.28);
+
+      --pine: #1f6f54;
+      --pine-hover: #175942;
+      --pine-soft: rgba(31, 111, 84, 0.10);
+      --pine-border: rgba(31, 111, 84, 0.28);
+
+      --amber: #b45309;
+      --amber-soft: rgba(180, 83, 9, 0.11);
+      --amber-border: rgba(180, 83, 9, 0.30);
+
+      --danger: #b91c1c;
+      --danger-soft: rgba(185, 28, 28, 0.09);
+      --danger-border: rgba(185, 28, 28, 0.26);
+
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 9px;
+      --radius-pill: 999px;
+
+      --shadow-card: 0 1px 2px rgba(28, 25, 23, 0.05), 0 0 0 1px var(--border);
+      --shadow-elevated: 0 10px 28px rgba(28, 25, 23, 0.10), 0 2px 6px rgba(28, 25, 23, 0.05);
+      --shadow-sheet: 0 -10px 34px rgba(28, 25, 23, 0.16);
+
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", system-ui, sans-serif;
+      --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", system-ui, sans-serif;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-spring: cubic-bezier(0.18, 0.9, 0.3, 1.08);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 15px;
+      line-height: 1.45;
+      overflow-x: hidden;
+    }
+
+    body.drawer-open { overflow: hidden; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    input, select, textarea {
+      font-size: 16px; /* Prevents iOS Safari auto-zoom */
+    }
+
+    button, a {
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+
+    button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .num { font-variant-numeric: tabular-nums; }
+    .hidden { display: none !important; }
+
+    /* ============================================================
+       STICKY PROTOTYPE CHROME
+       ============================================================ */
+    .proto-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(246, 244, 239, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding-top: env(safe-area-inset-top);
+    }
+
+    .proto-header-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 10px 14px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .header-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .brand-cluster {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 36px;
+      min-height: 36px;
+      padding: 0 9px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      transition: background 150ms var(--ease-out), border-color 150ms var(--ease-out);
+    }
+
+    .brand-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .sandbox-tag {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: var(--ink-secondary);
+      background: var(--surface-recessed);
+      padding: 2px 7px;
+      border-radius: var(--radius-pill);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .btn-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 38px;
+      padding: 0 12px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 140ms var(--ease-out), background 150ms var(--ease-out), border-color 150ms var(--ease-out);
+    }
+
+    .btn-pill:active { transform: scale(0.97); }
+
+    .btn-cookable {
+      background: var(--pine-soft);
+      border-color: var(--pine-border);
+      color: var(--pine);
+    }
+
+    .btn-cookable .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--pine);
+      flex-shrink: 0;
+    }
+
+    .btn-cookable.bumped {
+      animation: cookBump 420ms var(--ease-spring);
+    }
+
+    @keyframes cookBump {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.07); background: rgba(31, 111, 84, 0.22); }
+      100% { transform: scale(1); }
+    }
+
+    .btn-subtle {
+      background: var(--surface-subtle);
+      border-color: var(--border);
+      color: var(--ink-secondary);
+      font-weight: 500;
+    }
+
+    /* 4-Way Direction Switcher */
+    .dir-switcher {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 4px;
+      background: var(--surface-recessed);
+      padding: 4px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+    }
+
+    .dir-tab {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      min-height: 44px;
+      padding: 6px 10px;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      text-align: left;
+      transition: background 180ms var(--ease-out), color 180ms var(--ease-out), box-shadow 180ms var(--ease-out), transform 120ms var(--ease-out);
+    }
+
+    .dir-tab:active { transform: scale(0.985); }
+
+    .dir-tab[aria-selected="true"] {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--border);
+      box-shadow: 0 1px 3px rgba(28, 25, 23, 0.08);
+    }
+
+    .dir-tab-code {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      line-height: 1.1;
+    }
+
+    .dir-tab[aria-selected="true"] .dir-tab-code {
+      color: var(--accent);
+    }
+
+    .dir-tab-name {
+      font-size: 13px;
+      font-weight: 650;
+      letter-spacing: -0.01em;
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+
+    /* Thesis Strip */
+    .thesis-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 7px 11px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      font-size: 13px;
+      color: var(--ink-secondary);
+    }
+
+    .thesis-bar strong { color: var(--ink); font-weight: 600; }
+
+    .data-source-pill {
+      font-size: 11px;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* ============================================================
+       MAIN WORKSPACE STAGE
+       ============================================================ */
+    .stage {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 16px 14px calc(36px + env(safe-area-inset-bottom));
+    }
+
+    .stage.has-bottom-composer {
+      padding-bottom: calc(154px + env(safe-area-inset-bottom));
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 18px 0 10px;
+    }
+
+    .section-head:first-child { margin-top: 0; }
+
+    .section-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+
+    .section-sub {
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 1px 2px rgba(28, 25, 23, 0.04);
+    }
+
+    /* ============================================================
+       DIRECTION A: KITCHEN WALK
+       ============================================================ */
+    .zone-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .zone-tab {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      min-height: 48px;
+      padding: 8px 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 160ms var(--ease-out);
+    }
+
+    .zone-tab:active { transform: scale(0.98); }
+
+    .zone-tab.active {
+      background: var(--ink);
+      color: #ffffff;
+      border-color: var(--ink);
+      box-shadow: 0 4px 12px rgba(28, 25, 23, 0.14);
+    }
+
+    .zone-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 22px;
+      height: 22px;
+      padding: 0 6px;
+      border-radius: var(--radius-pill);
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--surface-recessed);
+      color: var(--ink);
+    }
+
+    .zone-tab.active .zone-count {
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+    }
+
+    /* Smart Instant Add Bar */
+    .instant-add-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 8px 10px;
+      margin-bottom: 16px;
+      transition: border-color 160ms var(--ease-out), box-shadow 160ms var(--ease-out);
+    }
+
+    .instant-add-wrap:focus-within {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .instant-add-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .instant-add-plus {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 17px;
+      flex-shrink: 0;
+    }
+
+    .instant-add-input {
+      flex: 1;
+      border: 0;
+      background: transparent;
+      padding: 6px 2px;
+      min-height: 36px;
+      outline: none !important;
+      color: var(--ink);
+    }
+
+    .instant-add-input::placeholder { color: var(--ink-muted); }
+
+    .instant-add-clear {
+      min-width: 34px;
+      min-height: 34px;
+      border: 0;
+      background: var(--surface-subtle);
+      color: var(--ink-secondary);
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      font-size: 15px;
+    }
+
+    .disambig-tray {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      animation: fadeSlideIn 180ms var(--ease-out);
+    }
+
+    .disambig-hint {
+      width: 100%;
+      font-size: 12px;
+      color: var(--ink-secondary);
+      margin-bottom: 2px;
+    }
+
+    .disambig-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 38px;
+      padding: 0 12px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-strong);
+      background: var(--surface-subtle);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 120ms var(--ease-out), background 150ms var(--ease-out), border-color 150ms var(--ease-out);
+    }
+
+    .disambig-chip:active { transform: scale(0.97); }
+
+    .disambig-chip.primary {
+      background: var(--pine-soft);
+      border-color: var(--pine-border);
+      color: var(--pine);
+    }
+
+    .disambig-chip.warn {
+      background: var(--amber-soft);
+      border-color: var(--amber-border);
+      color: var(--amber);
+    }
+
+    .disambig-chip small {
+      font-weight: 500;
+      opacity: 0.78;
+      font-size: 11px;
+    }
+
+    /* Active Zone Shelf Cards */
+    .shelf-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 10px;
+    }
+
+    .shelf-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 11px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      transition: border-color 160ms var(--ease-out), transform 140ms var(--ease-out);
+    }
+
+    .shelf-card.just-added {
+      animation: cardPop 340ms var(--ease-spring);
+      border-color: var(--pine-border);
+    }
+
+    @keyframes cardPop {
+      0% { transform: scale(0.96); background: var(--pine-soft); }
+      100% { transform: scale(1); background: var(--surface); }
+    }
+
+    .shelf-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .shelf-item-btn {
+      flex: 1;
+      border: 0;
+      background: transparent;
+      padding: 0;
+      text-align: left;
+      cursor: pointer;
+      min-height: 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .shelf-item-name {
+      font-size: 14px;
+      font-weight: 650;
+      color: var(--ink);
+      line-height: 1.25;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .custom-badge {
+      font-size: 10px;
+      font-weight: 650;
+      padding: 1px 6px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-recessed);
+      color: var(--ink-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .shelf-item-meta {
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .pip-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 2px;
+    }
+
+    .pips {
+      display: inline-flex;
+      gap: 4px;
+    }
+
+    .pip {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--surface-recessed);
+      border: 1px solid rgba(28, 25, 23, 0.12);
+      transition: background 180ms var(--ease-out), transform 180ms var(--ease-spring);
+    }
+
+    .pip.on {
+      background: var(--pine);
+      border-color: var(--pine);
+      transform: scale(1.06);
+    }
+
+    .pip.on.low {
+      background: var(--amber);
+      border-color: var(--amber);
+    }
+
+    .pip-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--pine);
+    }
+
+    .pip-label.low { color: var(--amber); }
+
+    .shelf-card-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding-top: 7px;
+      border-top: 1px solid var(--border);
+    }
+
+    .mini-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      min-height: 34px;
+      padding: 0 10px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--ink-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 140ms var(--ease-out);
+    }
+
+    .mini-pill:active { transform: scale(0.96); }
+
+    .mini-pill.thaw {
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+    }
+
+    .btn-icon-remove {
+      min-width: 34px;
+      min-height: 34px;
+      border-radius: var(--radius-pill);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-muted);
+      font-size: 17px;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Quick-Tap Visual Pantry Grid */
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(144px, 1fr));
+      gap: 8px;
+    }
+
+    .quick-tile {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      min-height: 74px;
+      padding: 10px 11px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      text-align: left;
+      cursor: pointer;
+      transition: transform 140ms var(--ease-spring), background 180ms var(--ease-out), border-color 180ms var(--ease-out);
+    }
+
+    .quick-tile:active { transform: scale(0.96); }
+
+    .quick-tile.stocked {
+      background: var(--pine-soft);
+      border-color: var(--pine-border);
+    }
+
+    .quick-tile.stocked.level-low {
+      background: var(--amber-soft);
+      border-color: var(--amber-border);
+    }
+
+    .quick-tile-title {
+      font-size: 13.5px;
+      font-weight: 650;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .quick-tile.stocked .quick-tile-title {
+      color: #134a37;
+    }
+
+    .quick-tile.stocked.level-low .quick-tile-title {
+      color: #853d06;
+    }
+
+    .quick-tile-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .quick-tile-state {
+      font-size: 11px;
+      font-weight: 650;
+      color: var(--ink-muted);
+    }
+
+    .quick-tile.stocked .quick-tile-state {
+      color: var(--pine);
+    }
+
+    .quick-tile.stocked.level-low .quick-tile-state {
+      color: var(--amber);
+    }
+
+    .tile-bars {
+      display: inline-flex;
+      gap: 2px;
+      align-items: center;
+    }
+
+    .tile-bar {
+      width: 10px;
+      height: 5px;
+      border-radius: 2px;
+      background: rgba(28, 25, 23, 0.10);
+      transition: background 180ms var(--ease-out);
+    }
+
+    .quick-tile.stocked .tile-bar.on { background: var(--pine); }
+    .quick-tile.stocked.level-low .tile-bar.on { background: var(--amber); }
+
+    .empty-shelf {
+      padding: 20px;
+      border-radius: var(--radius-md);
+      border: 1px dashed var(--border-strong);
+      background: var(--surface-subtle);
+      color: var(--ink-secondary);
+      font-size: 13px;
+      text-align: center;
+    }
+
+    /* ============================================================
+       DIRECTION B: RECEIPT STREAM
+       ============================================================ */
+    .tape-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .tape-stats {
+      font-size: 13px;
+      color: var(--ink-secondary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tape-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--pine-soft);
+      color: var(--pine);
+    }
+
+    .tape-badge.warn {
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+
+    .tape-filter-group {
+      display: inline-flex;
+      gap: 4px;
+      background: var(--surface-recessed);
+      padding: 3px;
+      border-radius: var(--radius-pill);
+    }
+
+    .tape-filter-btn {
+      min-height: 32px;
+      padding: 0 11px;
+      border: 0;
+      border-radius: var(--radius-pill);
+      background: transparent;
+      color: var(--ink-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .tape-filter-btn.active {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 1px 2px rgba(28, 25, 23, 0.08);
+    }
+
+    .receipt-stream {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .receipt-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: 0 2px 6px rgba(28, 25, 23, 0.04);
+      animation: fadeSlideIn 220ms var(--ease-out);
+    }
+
+    .receipt-card.undone {
+      opacity: 0.58;
+      background: var(--surface-subtle);
+    }
+
+    .receipt-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 14px;
+      background: var(--surface-subtle);
+      border-bottom: 1px dashed var(--border-strong);
+    }
+
+    .receipt-title-wrap {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .receipt-num {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+    }
+
+    .receipt-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .receipt-time {
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .receipt-undo-btn {
+      border: 0;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      cursor: pointer;
+      min-height: 32px;
+      padding: 0 6px;
+    }
+
+    .receipt-rows {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .receipt-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .receipt-row:last-child { border-bottom: 0; }
+
+    .receipt-row.status-ok {
+      border-left: 3px solid var(--pine);
+    }
+
+    .receipt-row.status-used {
+      border-left: 3px solid var(--ink-muted);
+      background: rgba(28, 25, 23, 0.02);
+    }
+
+    .receipt-row.status-review {
+      border-left: 3px solid var(--amber);
+      background: rgba(180, 83, 9, 0.05);
+      flex-direction: column;
+      align-items: stretch;
+      gap: 8px;
+    }
+
+    .receipt-row.status-removed {
+      opacity: 0.5;
+      text-decoration: line-through;
+    }
+
+    .receipt-row-main {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .row-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--pine);
+      flex-shrink: 0;
+    }
+
+    .receipt-row.status-used .row-dot { background: var(--ink-muted); }
+
+    .receipt-row-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .receipt-row-qty {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    .receipt-row-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .inline-edit-pill {
+      min-height: 32px;
+      padding: 0 10px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--ink-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .inline-edit-pill.lvl-low {
+      background: var(--amber-soft);
+      border-color: var(--amber-border);
+      color: var(--amber);
+    }
+
+    .review-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13.5px;
+    }
+
+    .review-warn-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--amber);
+    }
+
+    .review-guess {
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      margin-top: 2px;
+    }
+
+    .review-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .review-btn {
+      min-height: 38px;
+      padding: 0 12px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .review-btn.keep {
+      background: var(--pine);
+      border-color: var(--pine);
+      color: #ffffff;
+    }
+
+    .review-btn.catalog {
+      background: var(--amber-soft);
+      border-color: var(--amber-border);
+      color: #853d06;
+    }
+
+    .review-btn.drop {
+      color: var(--ink-muted);
+    }
+
+    /* Fixed Bottom Composer Bar */
+    .composer-dock {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 35;
+      background: rgba(246, 244, 239, 0.96);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border-strong);
+      padding: 8px 14px calc(10px + env(safe-area-inset-bottom));
+    }
+
+    .composer-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .prefix-chips {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+    }
+    .prefix-chips::-webkit-scrollbar { display: none; }
+
+    .prefix-chip {
+      min-height: 32px;
+      padding: 0 11px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      font-size: 12px;
+      font-weight: 650;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .prefix-chip.used {
+      color: var(--accent);
+      border-color: var(--accent-border);
+      background: var(--accent-soft);
+    }
+
+    .composer-form {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+    }
+
+    .composer-input {
+      flex: 1;
+      min-height: 44px;
+      max-height: 110px;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      resize: none;
+      line-height: 1.35;
+    }
+
+    .btn-accent {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 650;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 130ms var(--ease-out), background 150ms var(--ease-out);
+    }
+
+    .btn-accent:active { transform: scale(0.97); }
+
+    /* ============================================================
+       DIRECTION C: FUEL GAUGES + LIVE BEHAVIOR TUNER
+       ============================================================ */
+    .tuner-panel {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      margin-bottom: 16px;
+      overflow: hidden;
+    }
+
+    .tuner-toggle {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 46px;
+      padding: 10px 14px;
+      border: 0;
+      background: var(--surface-subtle);
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .tuner-title-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tuner-badge {
+      font-size: 10.5px;
+      font-weight: 750;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .tuner-body {
+      padding: 12px 14px 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .tuner-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .tuner-label {
+      font-size: 12.5px;
+      font-weight: 650;
+      color: var(--ink-secondary);
+    }
+
+    .seg-control {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      background: var(--surface-recessed);
+      padding: 3px;
+      border-radius: 10px;
+    }
+
+    .seg-btn {
+      min-height: 36px;
+      padding: 0 11px;
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .seg-btn.active {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 1px 2px rgba(28, 25, 23, 0.08);
+    }
+
+    .tuner-demo-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .demo-callout {
+      width: 100%;
+      padding: 8px 11px;
+      border-radius: var(--radius-sm);
+      background: var(--pine-soft);
+      border: 1px solid var(--pine-border);
+      color: #134a37;
+      font-size: 12.5px;
+      line-height: 1.4;
+      animation: fadeSlideIn 180ms var(--ease-out);
+    }
+
+    /* Freshness Strip */
+    .freshness-strip {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding-bottom: 6px;
+      margin-bottom: 14px;
+      scrollbar-width: thin;
+    }
+
+    .fresh-card {
+      flex: 0 0 232px;
+      scroll-snap-align: start;
+      background: var(--surface);
+      border: 1px solid var(--amber-border);
+      border-radius: var(--radius-md);
+      padding: 11px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      box-shadow: 0 1px 3px rgba(180, 83, 9, 0.06);
+    }
+
+    .fresh-card.urgent {
+      border-color: var(--accent-border);
+      background: linear-gradient(180deg, rgba(194, 82, 45, 0.05) 0%, #ffffff 48%);
+    }
+
+    .fresh-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .fresh-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    .fresh-clock {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      background: var(--amber-soft);
+      color: var(--amber);
+      white-space: nowrap;
+    }
+
+    .fresh-card.urgent .fresh-clock {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .fresh-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .fresh-btn {
+      min-height: 36px;
+      padding: 0 8px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-subtle);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 650;
+      cursor: pointer;
+    }
+
+    .fresh-btn.freeze {
+      background: var(--pine-soft);
+      border-color: var(--pine-border);
+      color: var(--pine);
+    }
+
+    /* Filter Pills */
+    .filter-strip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 12px;
+      scrollbar-width: none;
+    }
+    .filter-strip::-webkit-scrollbar { display: none; }
+
+    .filter-pill {
+      min-height: 38px;
+      padding: 0 13px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .filter-pill.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #ffffff;
+    }
+
+    /* Gauge Rows */
+    .gauge-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .gauge-list.compact { gap: 6px; }
+
+    .gauge-row {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .gauge-list.compact .gauge-row {
+      padding: 8px 11px;
+      gap: 6px;
+    }
+
+    .gauge-row-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .gauge-item-info {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .gauge-item-name {
+      font-size: 14.5px;
+      font-weight: 650;
+      color: var(--ink);
+    }
+
+    .gauge-list.compact .gauge-item-name { font-size: 13.5px; }
+
+    .gauge-zone-tag {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    .gauge-lot-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .lot-chip {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      color: var(--ink-secondary);
+    }
+
+    .grocery-pill {
+      min-height: 32px;
+      padding: 0 10px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--accent-border);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 650;
+      cursor: pointer;
+    }
+
+    .grocery-pill.added {
+      background: var(--pine-soft);
+      border-color: var(--pine-border);
+      color: var(--pine);
+    }
+
+    /* Interactive 4-Segment Fuel Gauge */
+    .fuel-track {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      height: 44px;
+      border-radius: 10px;
+      background: var(--surface-recessed);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: pan-y;
+      cursor: ew-resize;
+    }
+
+    .gauge-list.compact .fuel-track { height: 36px; }
+
+    .fuel-fill {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      background: var(--pine);
+      opacity: 0.22;
+      transition: width 180ms var(--ease-out), background 180ms var(--ease-out);
+      pointer-events: none;
+    }
+
+    .fuel-track.dragging .fuel-fill { transition: none; }
+    .fuel-track[data-level="1"] .fuel-fill { background: var(--amber); opacity: 0.26; }
+    .fuel-track[data-level="0"] .fuel-fill { background: var(--ink-muted); opacity: 0.14; }
+
+    .fuel-thumb-line {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      width: 4px;
+      border-radius: 4px;
+      background: var(--pine);
+      transform: translateX(-2px);
+      transition: left 180ms var(--ease-out), background 180ms var(--ease-out);
+      pointer-events: none;
+    }
+
+    .fuel-track.dragging .fuel-thumb-line { transition: none; }
+    .fuel-track[data-level="1"] .fuel-thumb-line { background: var(--amber); }
+    .fuel-track[data-level="0"] .fuel-thumb-line { background: var(--ink-muted); }
+
+    .fuel-seg {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 650;
+      color: var(--ink-secondary);
+      border-right: 1px solid rgba(28, 25, 23, 0.06);
+      pointer-events: none;
+    }
+
+    .fuel-seg:last-child { border-right: 0; }
+
+    .fuel-seg.active {
+      color: var(--ink);
+      font-weight: 750;
+    }
+
+    /* ============================================================
+       DIRECTION D: QUICK TRIAGE (CAPTURE + SWIPE DECK)
+       ============================================================ */
+    .capture-hub {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 13px;
+      margin-bottom: 16px;
+    }
+
+    .capture-modes {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .capture-mode-btn {
+      min-height: 44px;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--ink-secondary);
+      font-size: 13px;
+      font-weight: 650;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .capture-mode-btn.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #ffffff;
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 9px;
+    }
+
+    .preset-chip {
+      min-height: 34px;
+      padding: 0 11px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-strong);
+      background: var(--surface-subtle);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .dump-textarea {
+      width: 100%;
+      min-height: 86px;
+      padding: 11px 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--ink);
+      resize: vertical;
+      line-height: 1.45;
+      margin-bottom: 10px;
+    }
+
+    .capture-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .voice-box, .snap-box {
+      padding: 14px;
+      border-radius: var(--radius-md);
+      background: var(--surface-subtle);
+      border: 1px dashed var(--border-strong);
+      margin-bottom: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .voice-status {
+      font-size: 13px;
+      color: var(--ink-secondary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mic-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--ink-muted);
+    }
+
+    .mic-dot.live {
+      background: var(--accent);
+      box-shadow: 0 0 0 5px var(--accent-soft);
+      animation: micPulse 1.1s infinite;
+    }
+
+    @keyframes micPulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.25); opacity: 0.7; }
+    }
+
+    .snap-preview-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .snap-tag {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: var(--radius-pill);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--ink);
+    }
+
+    .snap-tag.uncertain {
+      background: var(--amber-soft);
+      border-color: var(--amber-border);
+      color: var(--amber);
+    }
+
+    /* Auto-filed summary pill */
+    .autofiled-banner {
+      background: var(--pine-soft);
+      border: 1px solid var(--pine-border);
+      border-radius: var(--radius-md);
+      padding: 11px 13px;
+      margin-bottom: 14px;
+      animation: fadeSlideIn 220ms var(--ease-out);
+    }
+
+    .autofiled-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #134a37;
+    }
+
+    .autofiled-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 8px;
+    }
+
+    .autofiled-chip {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.75);
+      color: #134a37;
+      border: 1px solid rgba(31, 111, 84, 0.2);
+    }
+
+    /* Physical Swipe Card Deck */
+    .deck-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .deck-stage {
+      position: relative;
+      min-height: 315px;
+      margin-bottom: 16px;
+      perspective: 900px;
+    }
+
+    .triage-card {
+      position: absolute;
+      inset: 0;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-elevated);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      touch-action: pan-y;
+      user-select: none;
+      -webkit-user-select: none;
+      transition: transform 260ms var(--ease-out), opacity 220ms var(--ease-out);
+      will-change: transform;
+    }
+
+    .triage-card.is-dragging {
+      transition: none;
+      cursor: grabbing;
+    }
+
+    .triage-card.behind-1 {
+      transform: translateY(10px) scale(0.965);
+      opacity: 0.72;
+      pointer-events: none;
+      box-shadow: var(--shadow-card);
+    }
+
+    .triage-card.behind-2 {
+      transform: translateY(20px) scale(0.93);
+      opacity: 0.42;
+      pointer-events: none;
+      box-shadow: none;
+    }
+
+    .triage-card.exit-right {
+      transform: translate3d(130%, 16px, 0) rotate(14deg) !important;
+      opacity: 0 !important;
+      pointer-events: none;
+    }
+
+    .triage-card.exit-left {
+      transform: translate3d(-130%, 16px, 0) rotate(-14deg) !important;
+      opacity: 0 !important;
+      pointer-events: none;
+    }
+
+    .swipe-stamp {
+      position: absolute;
+      top: 14px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    .swipe-stamp.right {
+      right: 16px;
+      color: var(--pine);
+      border: 2px solid var(--pine);
+      background: rgba(255, 255, 255, 0.94);
+    }
+
+    .swipe-stamp.left {
+      left: 16px;
+      color: var(--danger);
+      border: 2px solid var(--danger);
+      background: rgba(255, 255, 255, 0.94);
+    }
+
+    .triage-eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--amber);
+    }
+
+    .triage-wrote {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 750;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin: 2px 0 4px;
+    }
+
+    .triage-reason {
+      font-size: 13px;
+      color: var(--ink-secondary);
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+    }
+
+    .triage-options {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .triage-catalog-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .triage-default-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      min-height: 32px;
+    }
+
+    .triage-default-check input {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--pine);
+    }
+
+    .triage-btn-bar {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+
+    .btn-pine {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--pine);
+      background: var(--pine);
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 650;
+      cursor: pointer;
+    }
+
+    .btn-pine:active { transform: scale(0.98); }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+      background: var(--surface-subtle);
+      color: var(--ink-secondary);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .triage-celebrate {
+      background: var(--pine-soft);
+      border: 1px solid var(--pine-border);
+      border-radius: var(--radius-lg);
+      padding: 18px 16px;
+      text-align: center;
+      margin-bottom: 16px;
+      animation: cardPop 300ms var(--ease-spring);
+    }
+
+    .triage-celebrate h3 {
+      margin: 0 0 4px;
+      font-family: var(--font-display);
+      font-size: 17px;
+      color: #134a37;
+    }
+
+    .triage-celebrate p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--pine);
+    }
+
+    .grouped-kitchen {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 10px;
+    }
+
+    .group-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 11px 12px;
+    }
+
+    .group-card h4 {
+      margin: 0 0 8px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .group-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 13px;
+    }
+
+    .group-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+      color: var(--ink);
+    }
+
+    .group-list li span:last-child {
+      color: var(--ink-muted);
+      font-size: 12px;
+    }
+
+    /* ============================================================
+       COOKABLE RECIPES DRAWER
+       ============================================================ */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(28, 25, 23, 0.36);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 220ms var(--ease-out);
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .drawer-sheet {
+      position: fixed;
+      right: 0;
+      top: 0;
+      bottom: 0;
+      width: min(460px, 100vw);
+      z-index: 65;
+      background: var(--bg);
+      box-shadow: var(--shadow-sheet);
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 280ms var(--ease-out);
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    .drawer-sheet.open { transform: translateX(0); }
+
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 16px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .drawer-head h2 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 17px;
+      letter-spacing: -0.02em;
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 16px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .recipe-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 11px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .recipe-card.ready {
+      border-color: var(--pine-border);
+      background: linear-gradient(180deg, rgba(31, 111, 84, 0.05) 0%, #ffffff 55%);
+    }
+
+    .recipe-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .recipe-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    .recipe-meta {
+      font-size: 12px;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    .recipe-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .ing-chip {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: var(--radius-pill);
+      background: var(--pine-soft);
+      color: var(--pine);
+    }
+
+    .ing-chip.missing {
+      background: var(--surface-subtle);
+      color: var(--ink-secondary);
+      border: 1px dashed var(--border-strong);
+      cursor: pointer;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(20px + env(safe-area-inset-bottom));
+      transform: translateX(-50%) translateY(18px);
+      z-index: 80;
+      background: var(--ink);
+      color: #ffffff;
+      padding: 10px 15px;
+      border-radius: var(--radius-pill);
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 10px 28px rgba(28, 25, 23, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 180ms var(--ease-out), transform 220ms var(--ease-out);
+      max-width: calc(100vw - 28px);
+      text-align: center;
+    }
+
+    .toast.above-composer {
+      bottom: calc(136px + env(safe-area-inset-bottom));
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Hover rules strictly gated behind hover-capable pointers */
+    @media (hover: hover) {
+      .back-link:hover, .btn-pill:hover { background: var(--surface-subtle); }
+      .btn-cookable:hover { background: rgba(31, 111, 84, 0.16); }
+      .btn-accent:hover { background: var(--accent-hover); }
+      .btn-pine:hover { background: var(--pine-hover); }
+      .quick-tile:hover { border-color: var(--border-strong); }
+      .disambig-chip:hover { border-color: var(--ink-secondary); }
+      .btn-icon-remove:hover { background: var(--danger-soft); color: var(--danger); }
+      .mini-pill:hover { border-color: var(--border-strong); }
+      .ing-chip.missing:hover { background: var(--accent-soft); color: var(--accent); border-color: var(--accent-border); }
+    }
+
+    @media (max-width: 640px) {
+      .dir-switcher { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .zone-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .thesis-bar { flex-direction: column; align-items: flex-start; gap: 3px; }
+      .drawer-sheet {
+        top: 10dvh;
+        width: 100vw;
+        border-radius: 18px 18px 0 0;
+        transform: translateY(100%);
+      }
+      .drawer-sheet.open { transform: translateY(0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="proto-header">
+    <div class="proto-header-inner">
+      <div class="header-top-row">
+        <div class="brand-cluster">
+          <a class="back-link" href="/" aria-label="Back to Fond Blueprint">← Fond</a>
+          <div class="brand-title">
+            Pantry Lab
+            <span class="sandbox-tag">Sandbox</span>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button type="button" id="cookableBtn" class="btn-pill btn-cookable num" aria-haspopup="dialog">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span id="cookableBtnText">Unlocks 0 of 38</span>
+          </button>
+          <button type="button" id="sampleHaulBtn" class="btn-pill btn-subtle">Load Sample Haul</button>
+          <button type="button" id="resetSandboxBtn" class="btn-pill btn-subtle">Reset</button>
+        </div>
+      </div>
+
+      <nav class="dir-switcher" role="tablist" aria-label="Pantry prototype directions">
+        <button type="button" class="dir-tab" role="tab" data-dir="A" aria-selected="true">
+          <span class="dir-tab-code">Direction A</span>
+          <span class="dir-tab-name">Kitchen Walk</span>
+        </button>
+        <button type="button" class="dir-tab" role="tab" data-dir="B" aria-selected="false">
+          <span class="dir-tab-code">Direction B</span>
+          <span class="dir-tab-name">Receipt Stream</span>
+        </button>
+        <button type="button" class="dir-tab" role="tab" data-dir="C" aria-selected="false">
+          <span class="dir-tab-code">Direction C</span>
+          <span class="dir-tab-name">Fuel Gauges</span>
+        </button>
+        <button type="button" class="dir-tab" role="tab" data-dir="D" aria-selected="false">
+          <span class="dir-tab-code">Direction D</span>
+          <span class="dir-tab-name">Quick Triage</span>
+        </button>
+      </nav>
+
+      <div class="thesis-bar">
+        <div id="thesisText"></div>
+        <div id="dataSourcePill" class="data-source-pill num">Loading Fond data…</div>
+      </div>
+    </div>
+  </header>
+
+  <main id="stage" class="stage" aria-live="polite"></main>
+
+  <div id="composerDock" class="composer-dock hidden" aria-label="Receipt stream composer">
+    <div class="composer-inner">
+      <div class="prefix-chips">
+        <button type="button" class="prefix-chip" data-prefix="Fridge: ">Fridge:</button>
+        <button type="button" class="prefix-chip" data-prefix="Freezer: ">Freezer:</button>
+        <button type="button" class="prefix-chip" data-prefix="Pantry: ">Pantry:</button>
+        <button type="button" class="prefix-chip" data-prefix="Counter: ">Counter:</button>
+        <button type="button" class="prefix-chip used" data-prefix="Used up: ">Used up:</button>
+      </div>
+      <form id="receiptComposerForm" class="composer-form">
+        <textarea
+          id="receiptInput"
+          class="composer-input"
+          rows="1"
+          placeholder="Freezer: salmon 1 lb, broccoli · or: used up spinach"
+          aria-label="Log kitchen items or used up items"
+        ></textarea>
+        <button type="submit" class="btn-accent">Log →</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Cookable Recipes Drawer -->
+  <div id="drawerBackdrop" class="drawer-backdrop"></div>
+  <aside id="cookableDrawer" class="drawer-sheet" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div class="drawer-head">
+      <div>
+        <h2 id="drawerTitle" class="num">Cookable Fond Recipes</h2>
+        <div id="drawerSub" style="font-size:12px;color:var(--ink-muted);margin-top:2px;"></div>
+      </div>
+      <button type="button" id="closeDrawerBtn" class="btn-pill btn-subtle">Done</button>
+    </div>
+    <div id="drawerBody" class="drawer-body"></div>
+  </aside>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      /* ============================================================
+         CONSTANTS, CATALOG & FALLBACK FOND DATA
+         ============================================================ */
+      const ZONES = ['freezer', 'fridge', 'pantry', 'counter'];
+      const ZONE_LABELS = {
+        freezer: 'Freezer',
+        fridge: 'Fridge',
+        pantry: 'Pantry',
+        counter: 'Counter'
+      };
+
+      const LEVEL_LABELS = {
+        0: 'Out',
+        1: 'Low',
+        2: 'Half',
+        3: '3/4',
+        4: 'Full'
+      };
+
+      const THESIS_COPY = {
+        A: '<strong>Kitchen Walk:</strong> Spatial zone shelves + tap-to-cycle levels — zero typing for 80% of your kitchen.',
+        B: '<strong>Receipt Stream:</strong> Append-only kitchen tape + inline confirm pills — a second add can never overwrite the first.',
+        C: '<strong>Fuel Gauges:</strong> Thumb-draggable level bars + freshness clocks + live repeat-add behavior tuner.',
+        D: '<strong>Quick Triage:</strong> Dump anything once → auto-file certain items + swipe-card deck ONLY for ambiguous matches.'
+      };
+
+      // Standard pantry basics assumed on hand when scoring cookable recipes
+      const PANTRY_BASICS = new Set([
+        'salt', 'black-pepper', 'olive-oil', 'neutral-oil', 'garlic', 'garlic-powder',
+        'onion-powder', 'chili-powder', 'cumin', 'smoked-paprika', 'paprika', 'oregano',
+        'italian-seasoning', 'cinnamon', 'thyme', 'turmeric', 'garam-masala', 'curry-powder',
+        'aleppo-pepper', 'soy-sauce', 'rice-vinegar', 'apple-cider-vinegar', 'red-wine-vinegar',
+        'honey', 'maple-syrup', 'brown-sugar', 'dijon', 'ketchup', 'hot-sauce', 'fish-sauce',
+        'sesame-oil', 'sesame-seeds', 'cornstarch', 'butter', 'chicken-broth'
+      ]);
+
+      // Curated authentic Fond catalog items (matching real Fond recipe slugs!)
+      const CATALOG = [
+        // Freezer
+        { slug: 'chicken-breast', name: 'Chicken breast', fullName: 'chicken breasts, boneless skinless', zone: 'freezer', qty: '1.5 lb', freshDays: 3, frozenDays: 180, perishable: true, aliases: ['chicken breast', 'chicken breasts', 'boneless chicken breast'] },
+        { slug: 'chicken-thigh', name: 'Chicken thighs', fullName: 'chicken thighs, boneless skinless', zone: 'freezer', qty: '1.5 lb', freshDays: 3, frozenDays: 180, perishable: true, aliases: ['chicken thigh', 'chicken thighs'] },
+        { slug: 'ground-turkey', name: 'Ground turkey', fullName: 'ground turkey, 93% lean', zone: 'freezer', qty: '1 lb', freshDays: 2, frozenDays: 120, perishable: true, aliases: ['ground turkey', 'turkey'] },
+        { slug: 'ground-beef', name: 'Ground beef', fullName: 'ground beef, 93% lean', zone: 'freezer', qty: '1.5 lb', freshDays: 2, frozenDays: 120, perishable: true, aliases: ['ground beef', 'lean beef', 'beef'] },
+        { slug: 'flank-steak', name: 'Flank steak', fullName: 'flank steak, raw', zone: 'freezer', qty: '1.5 lb', freshDays: 4, frozenDays: 180, perishable: true, aliases: ['flank steak'] },
+        { slug: 'sirloin-steak', name: 'Sirloin steak', fullName: 'top sirloin steak', zone: 'freezer', qty: '1.5 lb', freshDays: 4, frozenDays: 180, perishable: true, aliases: ['sirloin', 'sirloin steak'] },
+        { slug: 'salmon', name: 'Salmon fillets', fullName: 'salmon fillets, Atlantic', zone: 'freezer', qty: '1 lb', freshDays: 2, frozenDays: 90, perishable: true, aliases: ['salmon', 'salmon fillet', 'salmon fillets'] },
+        { slug: 'shrimp', name: 'Shrimp', fullName: 'shrimp, peeled and deveined', zone: 'freezer', qty: '1 lb', freshDays: 2, frozenDays: 180, perishable: true, aliases: ['shrimp', 'prawns'] },
+        { slug: 'blueberries', name: 'Blueberries', fullName: 'blueberries', zone: 'freezer', qty: '6 oz', freshDays: 6, frozenDays: 240, perishable: true, aliases: ['blueberries', 'blueberry', 'frozen blueberries'] },
+        { slug: 'frozen-sweet-potato-brussels', name: 'Sheet pan veggies', fullName: 'sweet potato & Brussels mix, frozen', zone: 'freezer', qty: '24 oz', freshDays: 5, frozenDays: 240, perishable: false, aliases: ['sheet pan veggies', 'sweet potato brussels', 'frozen sweet potato', 'brussels mix'] },
+        { slug: 'broccoli', name: 'Broccoli', fullName: 'broccoli', zone: 'freezer', qty: '12 oz', freshDays: 5, frozenDays: 240, perishable: true, aliases: ['broccoli', 'frozen broccoli'] },
+        { slug: 'frozen-corn', name: 'Frozen corn', fullName: 'corn kernels, frozen', zone: 'freezer', qty: '12 oz', freshDays: 4, frozenDays: 240, perishable: false, aliases: ['frozen corn', 'corn kernels'] },
+        { slug: 'edamame', name: 'Shelled edamame', fullName: 'shelled edamame, frozen', zone: 'freezer', qty: '12 oz', freshDays: 4, frozenDays: 240, perishable: false, aliases: ['edamame', 'shelled edamame'] },
+
+        // Fridge
+        { slug: 'eggs', name: 'Eggs', fullName: 'eggs, large', zone: 'fridge', qty: '12 ct', freshDays: 21, frozenDays: 0, perishable: true, aliases: ['eggs', 'egg', 'dozen eggs'] },
+        { slug: 'egg-whites', name: 'Liquid egg whites', fullName: 'liquid egg whites', zone: 'fridge', qty: '16 oz', freshDays: 10, frozenDays: 0, perishable: true, aliases: ['egg whites', 'liquid egg whites'] },
+        { slug: 'greek-yogurt', name: 'Greek yogurt', fullName: 'Greek yogurt, plain, nonfat', zone: 'fridge', qty: '32 oz', freshDays: 12, frozenDays: 0, perishable: true, aliases: ['greek yogurt', 'plain greek yogurt', 'nonfat greek yogurt'] },
+        { slug: 'greek-yogurt-2pct', name: 'Greek yogurt 2%', fullName: 'Greek yogurt, plain, 2%', zone: 'fridge', qty: '32 oz', freshDays: 12, frozenDays: 0, perishable: true, aliases: ['greek yogurt 2%', '2% greek yogurt'] },
+        { slug: 'cottage-cheese', name: 'Cottage cheese', fullName: 'cottage cheese, 2%', zone: 'fridge', qty: '16 oz', freshDays: 10, frozenDays: 0, perishable: true, aliases: ['cottage cheese'] },
+        { slug: 'spinach', name: 'Baby spinach', fullName: 'baby spinach', zone: 'fridge', qty: '5 oz', freshDays: 2, frozenDays: 180, perishable: true, aliases: ['spinach', 'baby spinach'] },
+        { slug: 'mixed-greens', name: 'Arugula / Greens', fullName: 'mixed salad greens', zone: 'fridge', qty: '5 oz', freshDays: 3, frozenDays: 0, perishable: true, aliases: ['arugula', 'mixed greens', 'salad greens', 'greens'] },
+        { slug: 'romaine', name: 'Romaine lettuce', fullName: 'romaine lettuce', zone: 'fridge', qty: '1 head', freshDays: 5, frozenDays: 0, perishable: true, aliases: ['romaine', 'romaine lettuce', 'lettuce'] },
+        { slug: 'cheddar', name: 'Cheddar', fullName: 'cheddar cheese', zone: 'fridge', qty: '8 oz', freshDays: 28, frozenDays: 180, perishable: false, aliases: ['cheddar', 'cheddar cheese'] },
+        { slug: 'feta', name: 'Feta', fullName: 'feta cheese, crumbled', zone: 'fridge', qty: '6 oz', freshDays: 14, frozenDays: 0, perishable: true, aliases: ['feta', 'feta cheese'] },
+        { slug: 'parmesan', name: 'Parmesan', fullName: 'parmesan cheese, wedge', zone: 'fridge', qty: '6 oz', freshDays: 45, frozenDays: 180, perishable: false, aliases: ['parmesan', 'parm'] },
+        { slug: 'milk', name: 'Milk 2%', fullName: 'milk, 2%', zone: 'fridge', qty: '64 oz', freshDays: 7, frozenDays: 0, perishable: true, aliases: ['milk', '2% milk'] },
+        { slug: 'lemon', name: 'Lemons', fullName: 'lemons', zone: 'fridge', qty: '4 ct', freshDays: 14, frozenDays: 0, perishable: false, aliases: ['lemon', 'lemons'] },
+        { slug: 'lime', name: 'Limes', fullName: 'limes', zone: 'fridge', qty: '4 ct', freshDays: 14, frozenDays: 0, perishable: false, aliases: ['lime', 'limes'] },
+        { slug: 'bell-pepper', name: 'Bell peppers', fullName: 'red bell pepper', zone: 'fridge', qty: '3 ct', freshDays: 6, frozenDays: 180, perishable: true, aliases: ['bell pepper', 'bell peppers', 'red pepper', 'red bell pepper'] },
+        { slug: 'cucumber', name: 'Cucumber', fullName: 'cucumber', zone: 'fridge', qty: '2 ct', freshDays: 5, frozenDays: 0, perishable: true, aliases: ['cucumber', 'cucumbers'] },
+        { slug: 'scallions', name: 'Scallions', fullName: 'scallions', zone: 'fridge', qty: '1 bunch', freshDays: 5, frozenDays: 0, perishable: true, aliases: ['scallions', 'green onions'] },
+        { slug: 'hummus', name: 'Hummus', fullName: 'hummus', zone: 'fridge', qty: '10 oz', freshDays: 8, frozenDays: 0, perishable: true, aliases: ['hummus'] },
+        { slug: 'deli-turkey', name: 'Deli turkey', fullName: 'sliced deli turkey', zone: 'fridge', qty: '8 oz', freshDays: 4, frozenDays: 60, perishable: true, aliases: ['deli turkey', 'turkey slices'] },
+        { slug: 'strawberries', name: 'Strawberries', fullName: 'strawberries', zone: 'fridge', qty: '16 oz', freshDays: 3, frozenDays: 180, perishable: true, aliases: ['strawberries', 'strawberry'] },
+
+        // Pantry
+        { slug: 'white-rice', name: 'White rice', fullName: 'white rice, long grain', zone: 'pantry', qty: '2 lb', freshDays: 365, frozenDays: 0, perishable: false, aliases: ['white rice', 'jasmine rice', 'basmati rice'] },
+        { slug: 'brown-rice', name: 'Brown rice', fullName: 'brown rice, long grain', zone: 'pantry', qty: '2 lb', freshDays: 180, frozenDays: 0, perishable: false, aliases: ['brown rice'] },
+        { slug: 'quinoa', name: 'Quinoa', fullName: 'quinoa, dry', zone: 'pantry', qty: '1 lb', freshDays: 365, frozenDays: 0, perishable: false, aliases: ['quinoa'] },
+        { slug: 'whole-wheat-tortilla', name: 'Whole-wheat tortillas', fullName: 'whole wheat tortillas, 8 inch', zone: 'pantry', qty: '8 ct', freshDays: 21, frozenDays: 180, perishable: false, aliases: ['whole wheat tortillas', 'whole-wheat tortillas', 'wheat tortillas'] },
+        { slug: 'flour-tortilla', name: 'Flour tortillas', fullName: 'flour tortillas, 8 inch', zone: 'pantry', qty: '10 ct', freshDays: 21, frozenDays: 180, perishable: false, aliases: ['flour tortillas', 'flour tortilla'] },
+        { slug: 'corn-tortilla', name: 'Corn tortillas', fullName: 'corn tortillas, 6 inch', zone: 'pantry', qty: '12 ct', freshDays: 21, frozenDays: 180, perishable: false, aliases: ['corn tortillas', 'corn tortilla'] },
+        { slug: 'rolled-oats', name: 'Rolled oats', fullName: 'rolled oats, dry', zone: 'pantry', qty: '18 oz', freshDays: 365, frozenDays: 0, perishable: false, aliases: ['oats', 'rolled oats', 'oatmeal'] },
+        { slug: 'granola', name: 'Granola', fullName: 'granola', zone: 'pantry', qty: '12 oz', freshDays: 180, frozenDays: 0, perishable: false, aliases: ['granola'] },
+        { slug: 'black-beans', name: 'Black beans', fullName: 'black beans, canned', zone: 'pantry', qty: '2 cans', freshDays: 365, frozenDays: 0, perishable: false, aliases: ['black beans', 'canned black beans'] },
+        { slug: 'chickpeas', name: 'Chickpeas', fullName: 'chickpeas, canned', zone: 'pantry', qty: '2 cans', freshDays: 365, frozenDays: 0, perishable: false, aliases: ['chickpeas', 'garbanzo beans'] },
+        { slug: 'peanut-butter', name: 'Peanut butter', fullName: 'peanut butter, smooth', zone: 'pantry', qty: '16 oz', freshDays: 180, frozenDays: 0, perishable: false, aliases: ['peanut butter', 'pb'] },
+        { slug: 'pasta', name: 'Pasta', fullName: 'pasta, dry', zone: 'pantry', qty: '16 oz', freshDays: 365, frozenDays: 0, perishable: false, aliases: ['pasta', 'penne', 'spaghetti', 'rigatoni'] },
+        { slug: 'almonds', name: 'Almonds', fullName: 'almonds, raw', zone: 'pantry', qty: '8 oz', freshDays: 180, frozenDays: 0, perishable: false, aliases: ['almonds', 'raw almonds'] },
+        { slug: 'protein-powder', name: 'Protein powder', fullName: 'whey protein powder', zone: 'pantry', qty: '2 lb', freshDays: 365, frozenDays: 0, perishable: false, aliases: ['protein powder', 'whey protein'] },
+        { slug: 'chia-seeds', name: 'Chia seeds', fullName: 'chia seeds', zone: 'pantry', qty: '12 oz', freshDays: 365, frozenDays: 0, perishable: false, aliases: ['chia seeds', 'chia'] },
+        { slug: 'salsa', name: 'Salsa', fullName: 'salsa, mild, jarred', zone: 'pantry', qty: '16 oz', freshDays: 30, frozenDays: 0, perishable: false, aliases: ['salsa'] },
+        { slug: 'custom:tortilla-chips', name: 'Tortilla chips', fullName: 'tortilla chips (custom snack)', zone: 'pantry', qty: '1 bag', freshDays: 45, frozenDays: 0, perishable: false, custom: true, aliases: [] },
+        { slug: 'custom:popcorn', name: 'Popcorn', fullName: 'popcorn (custom snack)', zone: 'pantry', qty: '1 bag', freshDays: 60, frozenDays: 0, perishable: false, custom: true, aliases: [] },
+
+        // Counter
+        { slug: 'banana', name: 'Bananas', fullName: 'bananas', zone: 'counter', qty: '5 ct', freshDays: 4, frozenDays: 90, perishable: true, aliases: ['banana', 'bananas'] },
+        { slug: 'avocado', name: 'Avocados', fullName: 'avocados', zone: 'counter', qty: '3 ct', freshDays: 1, frozenDays: 0, perishable: true, aliases: ['avocado', 'avocados'] },
+        { slug: 'tomato', name: 'Tomatoes', fullName: 'tomatoes', zone: 'counter', qty: '4 ct', freshDays: 4, frozenDays: 0, perishable: true, aliases: ['tomato', 'roma tomatoes'] },
+        { slug: 'cherry-tomatoes', name: 'Cherry tomatoes', fullName: 'cherry tomatoes', zone: 'counter', qty: '10 oz', freshDays: 5, frozenDays: 0, perishable: true, aliases: ['cherry tomatoes', 'grape tomatoes'] },
+        { slug: 'baby-potatoes', name: 'Yukon Gold potatoes', fullName: 'baby potatoes (gold or red)', zone: 'counter', qty: '1.5 lb', freshDays: 14, frozenDays: 0, perishable: false, aliases: ['yukon gold potatoes', 'potatoes', 'baby potatoes', 'gold potatoes'] },
+        { slug: 'sweet-potato', name: 'Sweet potatoes', fullName: 'sweet potatoes', zone: 'counter', qty: '2 lb', freshDays: 21, frozenDays: 0, perishable: false, aliases: ['sweet potato', 'sweet potatoes'] },
+        { slug: 'yellow-onion', name: 'Onions', fullName: 'yellow onion', zone: 'counter', qty: '3 ct', freshDays: 21, frozenDays: 0, perishable: false, aliases: ['onion', 'onions', 'yellow onion', 'yellow onions'] },
+        { slug: 'red-onion', name: 'Red onion', fullName: 'red onion', zone: 'counter', qty: '2 ct', freshDays: 21, frozenDays: 0, perishable: false, aliases: ['red onion', 'red onions'] }
+      ];
+
+      const CATALOG_BY_SLUG = Object.fromEntries(CATALOG.map(c => [c.slug, c]));
+
+      // Quick-Tap Visual Grid items per zone (Direction A)
+      const ZONE_QUICK_GRID = {
+        freezer: ['chicken-breast', 'ground-turkey', 'flank-steak', 'salmon', 'shrimp', 'blueberries', 'frozen-sweet-potato-brussels', 'broccoli', 'frozen-corn', 'edamame'],
+        fridge: ['eggs', 'greek-yogurt', 'cottage-cheese', 'spinach', 'mixed-greens', 'cheddar', 'feta', 'milk', 'lemon', 'bell-pepper', 'cucumber', 'romaine'],
+        pantry: ['white-rice', 'whole-wheat-tortilla', 'rolled-oats', 'granola', 'black-beans', 'chickpeas', 'peanut-butter', 'pasta', 'custom:tortilla-chips', 'custom:popcorn', 'flour-tortilla', 'brown-rice'],
+        counter: ['banana', 'avocado', 'tomato', 'cherry-tomatoes', 'baby-potatoes', 'yellow-onion', 'red-onion', 'sweet-potato']
+      };
+
+      // Known ambiguous or fuzzy-trap terms (never silently corrupt!)
+      const AMBIGUOUS_RULES = {
+        'tortilla chips': {
+          kind: 'fuzzy-trap',
+          customName: 'Tortilla chips',
+          customZone: 'pantry',
+          guessedSlug: 'flour-tortilla',
+          guessedLabel: 'Flour tortillas, 8 inch',
+          reason: 'Fuzzy trap (41%): catalog guessed "Flour tortillas, 8 inch" instead of snack chips.',
+          alternatives: ['flour-tortilla', 'corn-tortilla']
+        },
+        'popcorn': {
+          kind: 'fuzzy-trap',
+          customName: 'Popcorn',
+          customZone: 'pantry',
+          guessedSlug: 'frozen-corn',
+          guessedLabel: 'Corn kernels, frozen',
+          reason: 'Low match confidence (34%): catalog only has "Corn kernels, frozen".',
+          alternatives: ['frozen-corn']
+        },
+        'chicken': {
+          kind: 'variant',
+          defaultKey: 'chicken',
+          customName: 'Chicken',
+          customZone: 'freezer',
+          reason: 'Ambiguous cut: Fond recipes distinguish Chicken Breast vs Chicken Thighs.',
+          alternatives: ['chicken-breast', 'chicken-thigh']
+        },
+        'yogurt': {
+          kind: 'variant',
+          defaultKey: 'yogurt',
+          customName: 'Yogurt',
+          customZone: 'fridge',
+          reason: 'Pick your usual yogurt so macro math matches your fridge.',
+          alternatives: ['greek-yogurt', 'greek-yogurt-2pct']
+        },
+        'rice': {
+          kind: 'variant',
+          defaultKey: 'rice',
+          customName: 'Rice',
+          customZone: 'pantry',
+          reason: 'Ambiguous grain: pick White Rice or Brown Rice.',
+          alternatives: ['white-rice', 'brown-rice']
+        },
+        'tortillas': {
+          kind: 'variant',
+          defaultKey: 'tortillas',
+          customName: 'Tortillas',
+          customZone: 'pantry',
+          reason: 'Ambiguous wrap: choose Whole-Wheat, Flour, or Corn tortillas.',
+          alternatives: ['whole-wheat-tortilla', 'flour-tortilla', 'corn-tortilla']
+        },
+        'steak': {
+          kind: 'variant',
+          defaultKey: 'steak',
+          customName: 'Steak',
+          customZone: 'freezer',
+          reason: 'Ambiguous cut: choose Flank Steak or Sirloin Steak.',
+          alternatives: ['flank-steak', 'sirloin-steak']
+        },
+        'tomatoes': {
+          kind: 'variant',
+          defaultKey: 'tomatoes',
+          customName: 'Tomatoes',
+          customZone: 'counter',
+          reason: 'Regular slicing tomatoes or Cherry tomatoes?',
+          alternatives: ['tomato', 'cherry-tomatoes']
+        }
+      };
+
+      // Embedded 12 real Fond recipes for offline/standalone reliability
+      const FALLBACK_RECIPES = [
+        { id: 'sheet-pan-chicken-fajitas', name: 'Sheet-pan chicken fajitas', minutes: 35, protein_g: 51, ingredients: ['chicken-breast', 'bell-pepper', 'yellow-onion', 'lime', 'flour-tortilla', 'greek-yogurt'].map(item => ({ item, optional: false })) },
+        { id: 'greek-yogurt-berry-bowl', name: 'Greek yogurt bowl with berries & almonds', minutes: 5, protein_g: 25, ingredients: ['greek-yogurt', 'blueberries', 'strawberries', 'almonds'].map(item => ({ item, optional: false })) },
+        { id: 'turkey-hummus-roll-ups', name: 'Turkey and hummus roll-ups', minutes: 5, protein_g: 20, ingredients: ['flour-tortilla', 'hummus', 'deli-turkey', 'spinach', 'cucumber'].map(item => ({ item, optional: false })) },
+        { id: 'creamy-tuscan-chicken-pasta', name: 'Creamy Tuscan chicken pasta', minutes: 30, protein_g: 53, ingredients: ['chicken-breast', 'pasta', 'cottage-cheese', 'parmesan', 'spinach', 'cherry-tomatoes'].map(item => ({ item, optional: false })) },
+        { id: 'protein-overnight-oats', name: 'Protein overnight oats with blueberries', minutes: 5, protein_g: 31, ingredients: ['rolled-oats', 'protein-powder', 'chia-seeds', 'milk', 'greek-yogurt', 'blueberries'].map(item => ({ item, optional: false })) },
+        { id: 'spicy-chicken-quesadillas', name: 'Spicy chicken & black bean quesadillas', minutes: 25, protein_g: 53, ingredients: ['chicken-breast', 'black-beans', 'cheddar', 'whole-wheat-tortilla', 'greek-yogurt', 'bell-pepper', 'red-onion', 'lime'].map(item => ({ item, optional: false })) },
+        { id: 'turkey-burrito-bowls', name: 'Turkey burrito bowls', minutes: 50, protein_g: 50, ingredients: ['ground-turkey', 'brown-rice', 'black-beans', 'frozen-corn', 'salsa', 'cheddar', 'romaine', 'lime', 'greek-yogurt'].map(item => ({ item, optional: false })) },
+        { id: 'cottage-cheese-protein-pancakes', name: 'Cottage cheese oat protein pancakes', minutes: 15, protein_g: 39, ingredients: ['cottage-cheese', 'rolled-oats', 'eggs', 'banana', 'blueberries'].map(item => ({ item, optional: false })) },
+        { id: 'chicken-quinoa-greek-bowls', name: 'Greek chicken and quinoa bowls', minutes: 35, protein_g: 50, ingredients: ['chicken-breast', 'quinoa', 'lemon', 'cucumber', 'cherry-tomatoes', 'red-onion', 'feta', 'mixed-greens'].map(item => ({ item, optional: false })) },
+        { id: 'buffalo-chicken-rice-bowls', name: 'Buffalo chicken rice bowls', minutes: 30, protein_g: 50, ingredients: ['chicken-breast', 'white-rice', 'greek-yogurt', 'cucumber', 'scallions', 'lemon'].map(item => ({ item, optional: false })) },
+        { id: 'garlic-shrimp-rice-broccoli', name: 'Garlic butter shrimp with rice & broccoli', minutes: 20, protein_g: 42, ingredients: ['shrimp', 'white-rice', 'broccoli', 'lemon'].map(item => ({ item, optional: false })) },
+        { id: 'eggs-spinach-feta-scramble', name: 'Spinach & feta scrambled eggs with avocado', minutes: 10, protein_g: 28, ingredients: ['eggs', 'spinach', 'feta', 'avocado'].map(item => ({ item, optional: false })) }
+      ];
+
+      // Brendan's authentic 8 baseline pantry lots (fallback if offline)
+      const FALLBACK_BRENDAN_LOTS = [
+        { slug: 'chicken-breast', name: 'Chicken breast', zone: 'freezer', qty: '1.5 lb', level: 4, daysLeft: 180, perishable: true },
+        { slug: 'ground-turkey', name: 'Ground turkey', zone: 'freezer', qty: '1 lb', level: 4, daysLeft: 120, perishable: true },
+        { slug: 'shrimp', name: 'Shrimp', zone: 'freezer', qty: '1 lb', level: 4, daysLeft: 180, perishable: true },
+        { slug: 'blueberries', name: 'Blueberries', zone: 'freezer', qty: '6 oz', level: 3, daysLeft: 240, perishable: true },
+        { slug: 'frozen-sweet-potato-brussels', name: 'Sheet pan veggies', zone: 'freezer', qty: '24 oz', level: 4, daysLeft: 240, perishable: false },
+        { slug: 'granola', name: 'Granola', zone: 'pantry', qty: '12 oz', level: 3, daysLeft: 180, perishable: false },
+        { slug: 'flour-tortilla', name: 'Flour tortillas', zone: 'pantry', qty: '10 ct', level: 4, daysLeft: 21, perishable: false },
+        { slug: 'frozen-corn', name: 'Frozen corn', zone: 'freezer', qty: '12 oz', level: 4, daysLeft: 240, perishable: false }
+      ];
+
+      /* ============================================================
+         SANDBOX STATE
+         ============================================================ */
+      let nextId = 100;
+      const uid = (prefix = 'lot') => `${prefix}_${++nextId}`;
+
+      const state = {
+        dir: 'A',
+        zoneA: 'freezer',
+        addQueryA: '',
+        justAddedId: null,
+
+        recipes: FALLBACK_RECIPES.slice(),
+        liveDataLoaded: false,
+        livePantryBaseline: null,
+
+        // Active sandbox pantry lots
+        lots: [],
+
+        // Direction B: Append-only receipts
+        receipts: [],
+        receiptFilter: 'all',
+
+        // Direction C: Fuel Gauges + Tuner
+        filterC: 'all',
+        tunerOpen: true,
+        repeatStrategy: 'smart', // 'merge' | 'fefo' | 'smart'
+        densityC: 'comfort',     // 'comfort' | 'compact'
+        tunerMessage: '',
+        groceryList: new Set(),
+
+        // Direction D: Quick Triage
+        captureModeD: 'text', // 'text' | 'voice' | 'snap'
+        dumpTextD: 'Chicken breast 1.5 lb, ground turkey 1 lb, shrimp 1 lb, blueberries, sheet pan veggies, granola, tortilla chips, popcorn',
+        voiceListening: false,
+        snapPreview: null,
+        autoFiledBatch: [],
+        triageQueue: [],
+        triageHistory: [],
+        triageCompletedSummary: null,
+        userDefaults: {} // e.g. { chicken: 'chicken-breast' }
+      };
+
+      /* ============================================================
+         HELPERS
+         ============================================================ */
+      function esc(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function titleCase(str) {
+        return String(str || '').trim().replace(/\b\w/g, c => c.toUpperCase());
+      }
+
+      function formatDaysLeft(days, zone) {
+        if (zone === 'freezer') return days >= 30 ? `${Math.round(days / 30)} mo frozen` : `${days}d frozen`;
+        if (days <= 0) return 'Use today';
+        if (days === 1) return 'Peak today';
+        if (days <= 4) return `${days}d left`;
+        if (days <= 30) return `${days}d fresh`;
+        return 'Shelf stable';
+      }
+
+      function dateOffsetLabel(days) {
+        const d = new Date();
+        d.setDate(d.getDate() + days);
+        return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.toggle('above-composer', state.dir === 'B');
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+      }
+
+      function makeLot(slug, overrides = {}) {
+        const cat = CATALOG_BY_SLUG[slug];
+        const zone = overrides.zone || (cat ? cat.zone : 'pantry');
+        const isFrozen = zone === 'freezer';
+        const defaultDays = cat
+          ? (isFrozen ? (cat.frozenDays || 180) : (cat.freshDays || 14))
+          : (isFrozen ? 180 : zone === 'fridge' ? 5 : 30);
+
+        return {
+          id: uid('lot'),
+          slug,
+          name: overrides.name || (cat ? cat.name : titleCase(slug.replace(/^custom:/, '').replace(/-/g, ' '))),
+          zone,
+          qty: overrides.qty || (cat ? cat.qty : '1 pack'),
+          level: overrides.level !== undefined ? overrides.level : 4, // 0=Out, 1=Low, 2=Half, 3=3/4, 4=Full
+          daysLeft: overrides.daysLeft !== undefined ? overrides.daysLeft : defaultDays,
+          perishable: overrides.perishable !== undefined ? overrides.perishable : (cat ? cat.perishable : zone === 'fridge' || zone === 'counter'),
+          custom: overrides.custom !== undefined ? overrides.custom : Boolean((cat && cat.custom) || String(slug).startsWith('custom:')),
+          addedLabel: overrides.addedLabel || 'Today',
+          lotsCount: overrides.lotsCount || 1,
+          subLots: overrides.subLots || [{ qty: overrides.qty || (cat ? cat.qty : '1 pack'), exp: dateOffsetLabel(overrides.daysLeft !== undefined ? overrides.daysLeft : defaultDays) }]
+        };
+      }
+
+      /* ============================================================
+         SMART PARSER & DISAMBIGUATION ENGINE
+         ============================================================ */
+      function parseRawEntry(rawStr, inheritedZone = null) {
+        let text = String(rawStr || '').trim();
+        if (!text) return null;
+
+        // Strip leading bullets or dashes
+        text = text.replace(/^[-*•]\s*/, '').trim();
+
+        // Check consumption command ("used up spinach", "finished milk", "out of eggs")
+        const usedMatch = text.match(/^(?:used\s+up|finished|out\s+of|ran\s+out\s+of|ate(?:\s+the)?)\s*:?\s*(.+)$/i);
+        if (usedMatch) {
+          return { action: 'consume', raw: rawStr, query: usedMatch[1].trim() };
+        }
+
+        // Check inline zone prefix ("Freezer: salmon 1 lb")
+        let zone = inheritedZone;
+        const zonePrefix = text.match(/^(freezer|fridge|pantry|counter)\s*:\s*(.*)$/i);
+        if (zonePrefix) {
+          zone = zonePrefix[1].toLowerCase();
+          text = zonePrefix[2].trim();
+          if (!text) return { action: 'zone-header', zone };
+        }
+
+        // Extract level hints
+        let level = 4;
+        if (/\b(almost\s+out|low|nearly\s+empty|little\s+left)\b/i.test(text)) {
+          level = 1;
+          text = text.replace(/\b(almost\s+out|low|nearly\s+empty|little\s+left)\b/gi, '').trim();
+        } else if (/\b(half|1\/2)\b/i.test(text)) {
+          level = 2;
+          text = text.replace(/\b(half|1\/2)\b/gi, '').trim();
+        } else if (/\b(full)\b/i.test(text)) {
+          level = 4;
+          text = text.replace(/\b(full)\b/gi, '').trim();
+        }
+
+        // Extract quantity (e.g., "1.5 lb", "32 oz", "12 ct", "2 cans", trailing or leading number)
+        let qty = null;
+        const qtyRegex = /\b(\d+(?:\.\d+)?\s*(?:lbs?|oz|g|kg|ct|cans?|bags?|packs?|bunches?|heads?|dozen))\b/i;
+        const qm = text.match(qtyRegex);
+        if (qm) {
+          qty = qm[1].trim();
+          text = text.replace(qm[0], '').trim();
+        } else {
+          const numLead = text.match(/^(\d+(?:\.\d+)?)\s+(.+)$/);
+          const numTrail = text.match(/^(.+?)\s+(\d+(?:\.\d+)?)$/);
+          if (numLead) {
+            qty = `${numLead[1]} ct`;
+            text = numLead[2].trim();
+          } else if (numTrail) {
+            qty = `${numTrail[2]} ct`;
+            text = numTrail[1].trim();
+          }
+        }
+
+        text = text.replace(/\s{2,}/g, ' ').replace(/^[,\s-]+|[,\s-]+$/g, '');
+        if (!text) return null;
+
+        const norm = text.toLowerCase();
+
+        // 1. Check user saved defaults first!
+        if (state.userDefaults[norm]) {
+          const defSlug = state.userDefaults[norm];
+          const cat = CATALOG_BY_SLUG[defSlug];
+          return {
+            action: 'add',
+            raw: rawStr,
+            cleanText: text,
+            confident: true,
+            confidence: 0.99,
+            slug: defSlug,
+            name: cat ? cat.name : titleCase(text),
+            zone: zone || (cat ? cat.zone : 'pantry'),
+            qty: qty || (cat ? cat.qty : '1 pack'),
+            level,
+            custom: Boolean(cat && cat.custom),
+            usedDefault: true
+          };
+        }
+
+        // 2. Check known ambiguous / fuzzy-trap rules
+        if (AMBIGUOUS_RULES[norm]) {
+          const rule = AMBIGUOUS_RULES[norm];
+          return {
+            action: 'add',
+            raw: rawStr,
+            cleanText: text,
+            confident: false,
+            confidence: rule.kind === 'fuzzy-trap' ? 0.38 : 0.62,
+            ambiguousRule: rule,
+            name: rule.customName,
+            zone: zone || rule.customZone,
+            qty: qty || '1 pack',
+            level,
+            custom: rule.kind === 'fuzzy-trap'
+          };
+        }
+
+        // 3. Exact or alias match against catalog
+        for (const item of CATALOG) {
+          if (item.custom) continue;
+          if (item.name.toLowerCase() === norm || item.slug === norm.replace(/\s+/g, '-')) {
+            return {
+              action: 'add',
+              raw: rawStr,
+              cleanText: text,
+              confident: true,
+              confidence: 0.98,
+              slug: item.slug,
+              name: item.name,
+              zone: zone || item.zone,
+              qty: qty || item.qty,
+              level,
+              custom: false
+            };
+          }
+          if (item.aliases && item.aliases.some(a => a === norm)) {
+            return {
+              action: 'add',
+              raw: rawStr,
+              cleanText: text,
+              confident: true,
+              confidence: 0.96,
+              slug: item.slug,
+              name: item.name,
+              zone: zone || item.zone,
+              qty: qty || item.qty,
+              level,
+              custom: false
+            };
+          }
+        }
+
+        // 4. Partial fuzzy check (never silently overwrite — flag for review if it smells like a loose match)
+        const partial = CATALOG.find(item => !item.custom && (
+          norm.includes(item.name.toLowerCase()) ||
+          item.aliases.some(a => norm.includes(a) && a.length >= 5)
+        ));
+        if (partial && norm.length <= partial.name.length + 10) {
+          return {
+            action: 'add',
+            raw: rawStr,
+            cleanText: text,
+            confident: true,
+            confidence: 0.91,
+            slug: partial.slug,
+            name: partial.name,
+            zone: zone || partial.zone,
+            qty: qty || partial.qty,
+            level,
+            custom: false
+          };
+        }
+
+        // 5. Unknown custom item -> pause for gentle confirmation (never force into wrong catalog item!)
+        const customSlug = 'custom:' + norm.replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+        return {
+          action: 'add',
+          raw: rawStr,
+          cleanText: text,
+          confident: false,
+          confidence: 0.50,
+          slug: customSlug,
+          name: titleCase(text),
+          zone: zone || 'pantry',
+          qty: qty || '1 pack',
+          level,
+          custom: true,
+          ambiguousRule: {
+            kind: 'custom-new',
+            customName: titleCase(text),
+            customZone: zone || 'pantry',
+            reason: `Not in Fond catalog — safe to store as a custom item without guessing.`,
+            alternatives: partial ? [partial.slug] : []
+          }
+        };
+      }
+
+      function parseMultiLineText(rawText) {
+        const lines = String(rawText || '').split(/\n+/).map(l => l.trim()).filter(Boolean);
+        let currentZone = null;
+        const parsed = [];
+
+        for (const line of lines) {
+          // Pure zone header line like "Freezer:"
+          const onlyZone = line.match(/^(freezer|fridge|pantry|counter)\s*:\s*$/i);
+          if (onlyZone) {
+            currentZone = onlyZone[1].toLowerCase();
+            continue;
+          }
+          // Zone prefix followed by comma-separated items: "Freezer: salmon 1 lb, broccoli"
+          let working = line;
+          const inlineZone = working.match(/^(freezer|fridge|pantry|counter)\s*:\s*(.+)$/i);
+          if (inlineZone) {
+            currentZone = inlineZone[1].toLowerCase();
+            working = inlineZone[2].trim();
+          }
+
+          // Check if the whole line is a "Used up:" list
+          const usedLine = working.match(/^(?:used\s+up|finished|out\s+of)\s*:\s*(.+)$/i);
+          if (usedLine) {
+            const parts = usedLine[1].split(/[,;]+/).map(p => p.trim()).filter(Boolean);
+            for (const p of parts) {
+              parsed.push({ action: 'consume', raw: `Used up: ${p}`, query: p });
+            }
+            continue;
+          }
+
+          const chunks = working.split(/[,;]+/).map(c => c.trim()).filter(Boolean);
+          for (const chunk of chunks) {
+            const entry = parseRawEntry(chunk, currentZone);
+            if (entry && entry.action !== 'zone-header') {
+              parsed.push(entry);
+            }
+          }
+        }
+        return parsed;
+      }
+
+      /* ============================================================
+         COOKABLE RECIPE ENGINE
+         ============================================================ */
+      function computeRecipeMatches() {
+        const stockedSlugs = new Set(
+          state.lots.filter(l => l.level > 0).map(l => l.slug)
+        );
+
+        const ready = [];
+        const almost = [];
+
+        for (const rec of state.recipes) {
+          const allIngs = Array.isArray(rec.ingredients) ? rec.ingredients : [];
+          const core = allIngs.filter(i => !i.optional && !PANTRY_BASICS.has(i.item));
+          const uniqueCore = [];
+          const seen = new Set();
+          for (const ing of core) {
+            if (!seen.has(ing.item)) {
+              seen.add(ing.item);
+              uniqueCore.push(ing);
+            }
+          }
+          if (uniqueCore.length === 0) continue;
+
+          const matched = [];
+          const missing = [];
+          for (const ing of uniqueCore) {
+            if (stockedSlugs.has(ing.item)) {
+              matched.push(ing.item);
+            } else {
+              missing.push(ing.item);
+            }
+          }
+
+          const entry = {
+            id: rec.id,
+            name: rec.name || rec.title || rec.id,
+            minutes: rec.minutes || rec.minutes_total || 25,
+            protein: Math.round(rec.protein_g || rec.protein || 35),
+            matched,
+            missing,
+            ratio: matched.length / uniqueCore.length
+          };
+
+          if (missing.length === 0) {
+            ready.push(entry);
+          } else if (missing.length <= 2) {
+            almost.push(entry);
+          }
+        }
+
+        ready.sort((a, b) => a.minutes - b.minutes);
+        almost.sort((a, b) => a.missing.length - b.missing.length || b.ratio - a.ratio);
+
+        return { ready, almost, total: state.recipes.length };
+      }
+
+      let lastReadyCount = -1;
+      function updateCookableBadge() {
+        const { ready, total } = computeRecipeMatches();
+        const btn = document.getElementById('cookableBtn');
+        const txt = document.getElementById('cookableBtnText');
+        txt.textContent = `Unlocks ${ready.length} of ${total}`;
+        if (lastReadyCount !== -1 && ready.length !== lastReadyCount) {
+          btn.classList.remove('bumped');
+          void btn.offsetWidth;
+          btn.classList.add('bumped');
+        }
+        lastReadyCount = ready.length;
+      }
+
+      /* ============================================================
+         PANTRY MUTATIONS (SANDBOX-ONLY)
+         ============================================================ */
+      function addOrUpdateLot(slug, opts = {}) {
+        const cat = CATALOG_BY_SLUG[slug];
+        const zone = opts.zone || (cat ? cat.zone : 'pantry');
+        const qty = opts.qty || (cat ? cat.qty : '1 pack');
+        const level = opts.level !== undefined ? opts.level : 4;
+        const name = opts.name || (cat ? cat.name : titleCase(slug.replace(/^custom:/, '').replace(/-/g, ' ')));
+        const custom = opts.custom !== undefined ? opts.custom : Boolean((cat && cat.custom) || slug.startsWith('custom:'));
+
+        const strategy = opts.strategy || 'merge';
+        const existing = state.lots.find(l => l.slug === slug && l.zone === zone && l.level > 0);
+
+        if (existing) {
+          const isFreshPerishable = existing.perishable && existing.zone !== 'pantry';
+          const shouldSplit = strategy === 'fefo' || (strategy === 'smart' && isFreshPerishable);
+
+          if (shouldSplit) {
+            const newDays = opts.daysLeft !== undefined ? opts.daysLeft : (existing.daysLeft + 4);
+            existing.lotsCount = (existing.lotsCount || 1) + 1;
+            existing.subLots = existing.subLots || [{ qty: existing.qty, exp: dateOffsetLabel(existing.daysLeft) }];
+            existing.subLots.push({ qty, exp: dateOffsetLabel(newDays) });
+            existing.level = 4;
+            return { lot: existing, mode: 'split' };
+          } else {
+            existing.level = Math.max(existing.level, level);
+            if (opts.mergeQty) {
+              existing.lotsCount = (existing.lotsCount || 1) + 1;
+              existing.qty = `${existing.lotsCount}× ${qty}`;
+              existing.subLots = [{ qty: existing.qty, exp: dateOffsetLabel(existing.daysLeft) }];
+            }
+            return { lot: existing, mode: 'merged' };
+          }
+        }
+
+        // Revive an Out lot if present in same zone
+        const outLot = state.lots.find(l => l.slug === slug && l.zone === zone && l.level === 0);
+        if (outLot) {
+          outLot.level = level;
+          outLot.qty = qty;
+          outLot.daysLeft = opts.daysLeft !== undefined ? opts.daysLeft : (cat ? (zone === 'freezer' ? (cat.frozenDays || 180) : (cat.freshDays || 14)) : 14);
+          return { lot: outLot, mode: 'restocked' };
+        }
+
+        const created = makeLot(slug, { name, zone, qty, level, custom, daysLeft: opts.daysLeft });
+        state.lots.unshift(created);
+        return { lot: created, mode: 'created' };
+      }
+
+      function removeLot(lotId) {
+        state.lots = state.lots.filter(l => l.id !== lotId);
+      }
+
+      function markConsumedByQuery(query) {
+        const q = String(query || '').toLowerCase().trim();
+        if (!q) return null;
+        const match = state.lots.find(l =>
+          l.level > 0 && (
+            l.name.toLowerCase().includes(q) ||
+            l.slug.replace(/-/g, ' ').includes(q)
+          )
+        );
+        if (match) {
+          match.level = 0;
+          return match;
+        }
+        return null;
+      }
+
+      /* ============================================================
+         SEEDING & RESET (REAL FOND DATA + SAMPLE HAUL)
+         ============================================================ */
+      function buildSeedState() {
+        const baseLots = [];
+
+        // Start from live /api/pantry lots if loaded, else Brendan's 8 baseline lots
+        if (state.livePantryBaseline && state.livePantryBaseline.length > 0) {
+          for (const raw of state.livePantryBaseline) {
+            const slug = raw.item || 'custom:item';
+            const cat = CATALOG_BY_SLUG[slug];
+            const zone = ZONES.includes(raw.storage) ? raw.storage : (cat ? cat.zone : 'pantry');
+            // Skip the 2 famous fuzzy-error lots in initial kitchen so Direction B's amber review pills feel real & live!
+            if (slug === 'flour-tortilla' || slug === 'frozen-corn') continue;
+            baseLots.push(makeLot(slug, {
+              name: cat ? cat.name : titleCase(raw.name || slug),
+              zone,
+              qty: raw.amount_text ? raw.amount_text.replace(/^~/, '') : (cat ? cat.qty : '1 pack'),
+              level: 4,
+              daysLeft: zone === 'freezer' ? 180 : 14,
+              perishable: Boolean(raw.perishable)
+            }));
+          }
+        } else {
+          for (const item of FALLBACK_BRENDAN_LOTS) {
+            if (item.slug === 'flour-tortilla' || item.slug === 'frozen-corn') continue;
+            baseLots.push(makeLot(item.slug, item));
+          }
+        }
+
+        // Add realistic everyday fridge/counter perishables so Kitchen Walk, Receipt Stream, & Cook First strip shine immediately
+        const freshSeeds = [
+          { slug: 'eggs', zone: 'fridge', qty: '12 ct', level: 3, daysLeft: 18, perishable: true },
+          { slug: 'greek-yogurt', zone: 'fridge', qty: '32 oz', level: 3, daysLeft: 9, perishable: true },
+          { slug: 'spinach', zone: 'fridge', qty: '5 oz', level: 2, daysLeft: 2, perishable: true },
+          { slug: 'avocado', zone: 'counter', qty: '2 ct', level: 2, daysLeft: 1, perishable: true },
+          { slug: 'chicken-breast', zone: 'fridge', qty: '1.5 lb', level: 4, daysLeft: 3, perishable: true, name: 'Chicken breast (thawed)' },
+          { slug: 'lemon', zone: 'fridge', qty: '4 ct', level: 4, daysLeft: 12, perishable: false }
+        ];
+
+        for (const fs of freshSeeds) {
+          const already = baseLots.some(l => l.slug === fs.slug && l.zone === fs.zone);
+          if (!already) baseLots.push(makeLot(fs.slug, fs));
+        }
+
+        state.lots = baseLots;
+        state.groceryList = new Set();
+        state.tunerMessage = '';
+        state.autoFiledBatch = [];
+        state.triageQueue = [];
+        state.triageHistory = [];
+        state.triageCompletedSummary = null;
+        state.userDefaults = {};
+        state.snapPreview = null;
+
+        // Pre-seed Direction B with 2 realistic receipts showing append-only model + amber review pills
+        const lotFor = (slug, zone) => state.lots.find(l => l.slug === slug && (!zone || l.zone === zone));
+        state.receipts = [
+          {
+            id: uid('rcpt'),
+            number: 1,
+            title: 'Fridge check',
+            time: 'Today · 8:40 AM',
+            undone: false,
+            rows: [
+              { id: uid('rrow'), status: 'ok', slug: 'eggs', name: 'Eggs', qty: '12 ct', zone: 'fridge', level: 3, lotId: lotFor('eggs')?.id },
+              { id: uid('rrow'), status: 'ok', slug: 'greek-yogurt', name: 'Greek yogurt', qty: '32 oz', zone: 'fridge', level: 3, lotId: lotFor('greek-yogurt')?.id },
+              { id: uid('rrow'), status: 'ok', slug: 'spinach', name: 'Baby spinach', qty: '5 oz', zone: 'fridge', level: 2, lotId: lotFor('spinach')?.id },
+              { id: uid('rrow'), status: 'ok', slug: 'lemon', name: 'Lemons', qty: '4 ct', zone: 'fridge', level: 4, lotId: lotFor('lemon')?.id }
+            ]
+          },
+          {
+            id: uid('rcpt'),
+            number: 2,
+            title: 'Freezer & Pantry haul',
+            time: 'Today · 5:12 PM',
+            undone: false,
+            rows: [
+              { id: uid('rrow'), status: 'ok', slug: 'chicken-breast', name: 'Chicken breast', qty: '1.5 lb', zone: 'freezer', level: 4, lotId: lotFor('chicken-breast', 'freezer')?.id },
+              { id: uid('rrow'), status: 'ok', slug: 'ground-turkey', name: 'Ground turkey', qty: '1 lb', zone: 'freezer', level: 4, lotId: lotFor('ground-turkey')?.id },
+              { id: uid('rrow'), status: 'ok', slug: 'shrimp', name: 'Shrimp', qty: '1 lb', zone: 'freezer', level: 4, lotId: lotFor('shrimp')?.id },
+              { id: uid('rrow'), status: 'ok', slug: 'blueberries', name: 'Blueberries', qty: '6 oz', zone: 'freezer', level: 3, lotId: lotFor('blueberries')?.id },
+              { id: uid('rrow'), status: 'ok', slug: 'frozen-sweet-potato-brussels', name: 'Sheet pan veggies', qty: '24 oz', zone: 'freezer', level: 4, lotId: lotFor('frozen-sweet-potato-brussels')?.id },
+              { id: uid('rrow'), status: 'ok', slug: 'granola', name: 'Granola', qty: '12 oz', zone: 'pantry', level: 3, lotId: lotFor('granola')?.id },
+              {
+                id: uid('rrow'),
+                status: 'review',
+                raw: 'tortilla chips',
+                customName: 'Tortilla chips',
+                customSlug: 'custom:tortilla-chips',
+                customZone: 'pantry',
+                guessedSlug: 'flour-tortilla',
+                guessedLabel: 'Flour tortillas, 8 inch',
+                qty: '1 bag'
+              },
+              {
+                id: uid('rrow'),
+                status: 'review',
+                raw: 'popcorn',
+                customName: 'Popcorn',
+                customSlug: 'custom:popcorn',
+                customZone: 'pantry',
+                guessedSlug: 'frozen-corn',
+                guessedLabel: 'Corn kernels, frozen',
+                qty: '1 bag'
+              }
+            ]
+          }
+        ];
+      }
+
+      function loadSampleHaul() {
+        const haul = [
+          'white-rice', 'broccoli', 'feta', 'cottage-cheese', 'rolled-oats',
+          'banana', 'bell-pepper', 'yellow-onion', 'lime', 'flour-tortilla',
+          'black-beans', 'cheddar', 'whole-wheat-tortilla', 'red-onion',
+          'cucumber', 'scallions', 'pasta', 'parmesan', 'cherry-tomatoes'
+        ];
+        for (const slug of haul) {
+          addOrUpdateLot(slug, { level: 4 });
+        }
+        const { ready, total } = computeRecipeMatches();
+        render();
+        showToast(`Sample haul loaded — unlocks ${ready.length} of ${total} Fond recipes`);
+      }
+
+      /* ============================================================
+         RENDER: DIRECTION A — KITCHEN WALK
+         ============================================================ */
+      function renderDirectionA() {
+        const activeZone = state.zoneA;
+        const zoneCounts = {};
+        for (const z of ZONES) {
+          zoneCounts[z] = state.lots.filter(l => l.zone === z && l.level > 0).length;
+        }
+
+        const shelfItems = state.lots.filter(l => l.zone === activeZone && l.level > 0);
+        const quickSlugs = ZONE_QUICK_GRID[activeZone] || [];
+
+        // Build disambiguation chips if typing in instant add bar
+        let disambigHtml = '';
+        const q = state.addQueryA.trim();
+        if (q.length > 0) {
+          const chips = buildDisambigChipsA(q, activeZone);
+          disambigHtml = `
+            <div class="disambig-tray">
+              <div class="disambig-hint">${esc(chips.hint)}</div>
+              ${chips.options.map(opt => `
+                <button type="button"
+                  class="disambig-chip ${opt.tone || ''}"
+                  data-action="a-pick-chip"
+                  data-slug="${esc(opt.slug)}"
+                  data-name="${esc(opt.name)}"
+                  data-custom="${opt.custom ? '1' : '0'}"
+                  data-zone="${esc(activeZone)}"
+                >
+                  ${esc(opt.label)}
+                  ${opt.sub ? `<small>${esc(opt.sub)}</small>` : ''}
+                </button>
+              `).join('')}
+            </div>
+          `;
+        }
+
+        const nextMoveTarget = (z) => {
+          if (z === 'freezer') return { to: 'fridge', label: 'Thaw → Fridge', cls: 'thaw' };
+          if (z === 'fridge') return { to: 'freezer', label: 'Freeze →', cls: '' };
+          if (z === 'counter') return { to: 'fridge', label: 'Chill → Fridge', cls: '' };
+          return { to: 'fridge', label: '→ Fridge', cls: '' };
+        };
+
+        return `
+          <div class="zone-tabs" role="tablist" aria-label="Kitchen zones">
+            ${ZONES.map(z => `
+              <button type="button" class="zone-tab ${z === activeZone ? 'active' : ''}" data-action="a-zone" data-zone="${z}" aria-selected="${z === activeZone}">
+                <span>${ZONE_LABELS[z]}</span>
+                <span class="zone-count num">${zoneCounts[z]}</span>
+              </button>
+            `).join('')}
+          </div>
+
+          <div class="instant-add-wrap">
+            <div class="instant-add-row">
+              <span class="instant-add-plus" aria-hidden="true">+</span>
+              <input
+                type="text"
+                id="instantAddA"
+                class="instant-add-input"
+                value="${esc(state.addQueryA)}"
+                placeholder="Add anything to ${ZONE_LABELS[activeZone]}… (try &quot;popcorn&quot;, &quot;tortilla chips&quot;, &quot;chicken&quot;)"
+                autocomplete="off"
+              />
+              ${q ? `<button type="button" class="instant-add-clear" data-action="a-clear-query" aria-label="Clear">×</button>` : ''}
+            </div>
+            ${disambigHtml}
+          </div>
+
+          <div class="section-head">
+            <h2 class="section-title">In your ${ZONE_LABELS[activeZone]} <span class="num" style="color:var(--ink-muted);font-weight:600;">(${shelfItems.length})</span></h2>
+            <span class="section-sub">Tap any card to cycle level</span>
+          </div>
+
+          ${shelfItems.length === 0 ? `
+            <div class="empty-shelf">Nothing logged in your ${ZONE_LABELS[activeZone]} yet. Tap tiles below to stock in one tap.</div>
+          ` : `
+            <div class="shelf-grid">
+              ${shelfItems.map(lot => {
+                const mv = nextMoveTarget(lot.zone);
+                const isLow = lot.level === 1;
+                const pips = [1, 2, 3, 4].map(i => `<span class="pip ${i <= lot.level ? 'on' : ''} ${isLow ? 'low' : ''}"></span>`).join('');
+                return `
+                  <article class="shelf-card ${lot.id === state.justAddedId ? 'just-added' : ''}">
+                    <div class="shelf-card-top">
+                      <button type="button" class="shelf-item-btn" data-action="a-cycle-lot" data-id="${esc(lot.id)}" aria-label="Cycle level for ${esc(lot.name)}">
+                        <span class="shelf-item-name">
+                          ${esc(lot.name)}
+                          ${lot.custom ? `<span class="custom-badge">Custom</span>` : ''}
+                        </span>
+                        <span class="shelf-item-meta num">${esc(lot.qty)} · ${esc(formatDaysLeft(lot.daysLeft, lot.zone))}</span>
+                        <span class="pip-row">
+                          <span class="pips" aria-hidden="true">${pips}</span>
+                          <span class="pip-label ${isLow ? 'low' : ''}">${LEVEL_LABELS[lot.level]}</span>
+                        </span>
+                      </button>
+                      <button type="button" class="btn-icon-remove" data-action="a-remove-lot" data-id="${esc(lot.id)}" aria-label="Remove ${esc(lot.name)}">×</button>
+                    </div>
+                    <div class="shelf-card-actions">
+                      <button type="button" class="mini-pill ${mv.cls}" data-action="a-move-lot" data-id="${esc(lot.id)}" data-to="${mv.to}">${mv.label}</button>
+                      <span style="font-size:11.5px;color:var(--ink-muted);">Tap card to cycle</span>
+                    </div>
+                  </article>
+                `;
+              }).join('')}
+            </div>
+          `}
+
+          <div class="section-head">
+            <h2 class="section-title">Tap what you see in your ${ZONE_LABELS[activeZone]}</h2>
+            <span class="section-sub">Tap to stock · tap again: Full → Half → Low → Out</span>
+          </div>
+
+          <div class="quick-grid">
+            ${quickSlugs.map(slug => {
+              const cat = CATALOG_BY_SLUG[slug];
+              if (!cat) return '';
+              const existing = state.lots.find(l => l.slug === slug && l.zone === activeZone && l.level > 0);
+              const lvl = existing ? existing.level : 0;
+              const bars = [1, 2, 3, 4].map(i => `<span class="tile-bar ${i <= lvl ? 'on' : ''}"></span>`).join('');
+              return `
+                <button type="button"
+                  class="quick-tile ${lvl > 0 ? 'stocked' : ''} ${lvl === 1 ? 'level-low' : ''}"
+                  data-action="a-quick-tap"
+                  data-slug="${esc(slug)}"
+                  data-zone="${activeZone}"
+                >
+                  <span class="quick-tile-title">${esc(cat.name)}</span>
+                  <span class="quick-tile-foot">
+                    <span class="quick-tile-state">${lvl > 0 ? LEVEL_LABELS[lvl] : '+ Stock'}</span>
+                    <span class="tile-bars" aria-hidden="true">${bars}</span>
+                  </span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        `;
+      }
+
+      function buildDisambigChipsA(query, zone) {
+        const norm = query.toLowerCase().trim();
+        const rule = AMBIGUOUS_RULES[norm];
+
+        if (rule && rule.kind === 'fuzzy-trap') {
+          const opts = [
+            {
+              slug: `custom:${norm.replace(/[^a-z0-9]+/g, '-')}`,
+              name: rule.customName,
+              label: `✓ Keep as "${rule.customName}"`,
+              sub: 'custom snack',
+              custom: true,
+              tone: 'primary'
+            },
+            ...rule.alternatives.map(s => {
+              const c = CATALOG_BY_SLUG[s];
+              return {
+                slug: s,
+                name: c ? c.name : s,
+                label: c ? c.fullName : s,
+                sub: 'catalog',
+                custom: false,
+                tone: 'warn'
+              };
+            })
+          ];
+          return { hint: `Avoided fuzzy mis-match — pick exact item to add to ${ZONE_LABELS[zone]}:`, options: opts };
+        }
+
+        if (rule && rule.kind === 'variant') {
+          const opts = rule.alternatives.map((s, idx) => {
+            const c = CATALOG_BY_SLUG[s];
+            return {
+              slug: s,
+              name: c ? c.name : s,
+              label: c ? c.name : s,
+              sub: idx === 0 ? 'default' : 'variant',
+              custom: false,
+              tone: idx === 0 ? 'primary' : ''
+            };
+          });
+          return { hint: `Choose exact cut/type for "${query}":`, options: opts };
+        }
+
+        // Prefix/substring search against catalog
+        const matches = CATALOG.filter(c =>
+          c.name.toLowerCase().includes(norm) ||
+          c.fullName.toLowerCase().includes(norm) ||
+          (c.aliases && c.aliases.some(a => a.includes(norm)))
+        ).slice(0, 4);
+
+        const options = matches.map((c, idx) => ({
+          slug: c.slug,
+          name: c.name,
+          label: c.name,
+          sub: c.custom ? 'custom' : ZONE_LABELS[c.zone],
+          custom: Boolean(c.custom),
+          tone: idx === 0 ? 'primary' : ''
+        }));
+
+        const exactAlready = options.some(o => o.name.toLowerCase() === norm);
+        if (!exactAlready) {
+          options.push({
+            slug: `custom:${norm.replace(/[^a-z0-9]+/g, '-')}`,
+            name: titleCase(query),
+            label: `✓ Keep as "${titleCase(query)}"`,
+            sub: 'custom item',
+            custom: true,
+            tone: options.length === 0 ? 'primary' : ''
+          });
+        }
+
+        return { hint: `Tap to immediately add to ${ZONE_LABELS[zone]} (zero preview step):`, options };
+      }
+
+      /* ============================================================
+         RENDER: DIRECTION B — RECEIPT STREAM
+         ============================================================ */
+      function renderDirectionB() {
+        const activeReceipts = state.receipts.filter(r => !r.undone);
+        const pendingReviews = activeReceipts.reduce(
+          (sum, r) => sum + r.rows.filter(row => row.status === 'review').length,
+          0
+        );
+
+        const visibleReceipts = state.receiptFilter === 'review'
+          ? state.receipts.filter(r => !r.undone && r.rows.some(row => row.status === 'review'))
+          : state.receipts;
+
+        return `
+          <div class="tape-header">
+            <div class="tape-stats">
+              <span class="tape-badge num">Append-only · ${activeReceipts.length} receipts · 0 overwrites</span>
+              ${pendingReviews > 0 ? `<span class="tape-badge warn num">⚠ ${pendingReviews} match checks</span>` : `<span class="tape-badge">All matches verified</span>`}
+            </div>
+            <div class="tape-filter-group">
+              <button type="button" class="tape-filter-btn ${state.receiptFilter === 'all' ? 'active' : ''}" data-action="b-filter" data-val="all">All tape</button>
+              <button type="button" class="tape-filter-btn ${state.receiptFilter === 'review' ? 'active' : ''} num" data-action="b-filter" data-val="review">Needs check (${pendingReviews})</button>
+            </div>
+          </div>
+
+          <div class="receipt-stream" id="receiptStream">
+            ${visibleReceipts.length === 0 ? `
+              <div class="empty-shelf">No items waiting for review. Log anything below to append a new receipt.</div>
+            ` : visibleReceipts.map(rcpt => `
+              <section class="receipt-card ${rcpt.undone ? 'undone' : ''}">
+                <header class="receipt-head">
+                  <div class="receipt-title-wrap">
+                    <span class="receipt-num num">Receipt #${rcpt.number}</span>
+                    <span class="receipt-title">${esc(rcpt.title)}</span>
+                    <span class="receipt-time num">${esc(rcpt.time)}</span>
+                  </div>
+                  <button type="button" class="receipt-undo-btn" data-action="b-undo-receipt" data-id="${esc(rcpt.id)}">
+                    ${rcpt.undone ? 'Restore Receipt' : 'Undo Receipt'}
+                  </button>
+                </header>
+                <div class="receipt-rows">
+                  ${rcpt.rows.map(row => renderReceiptRow(rcpt, row)).join('')}
+                </div>
+              </section>
+            `).join('')}
+          </div>
+        `;
+      }
+
+      function renderReceiptRow(rcpt, row) {
+        if (row.status === 'review') {
+          return `
+            <div class="receipt-row status-review">
+              <div class="review-header">
+                <div>
+                  <div class="review-warn-tag">⚠ Check match · you typed &ldquo;${esc(row.raw)}&rdquo;</div>
+                  <div class="review-guess">
+                    ${row.guessedLabel
+                      ? `Catalog guessed <strong>&ldquo;${esc(row.guessedLabel)}&rdquo;</strong> — paused so it won’t corrupt your pantry.`
+                      : `Not in Fond catalog — store safely as a custom item?`}
+                  </div>
+                </div>
+              </div>
+              <div class="review-actions">
+                <button type="button" class="review-btn keep" data-action="b-resolve-review" data-rcpt="${esc(rcpt.id)}" data-row="${esc(row.id)}" data-choice="custom">
+                  Keep as &ldquo;${esc(row.customName)}&rdquo;
+                </button>
+                ${row.guessedSlug ? `
+                  <button type="button" class="review-btn catalog" data-action="b-resolve-review" data-rcpt="${esc(rcpt.id)}" data-row="${esc(row.id)}" data-choice="catalog">
+                    Use ${esc(CATALOG_BY_SLUG[row.guessedSlug]?.name || row.guessedLabel)}
+                  </button>
+                ` : ''}
+                <button type="button" class="review-btn drop" data-action="b-resolve-review" data-rcpt="${esc(rcpt.id)}" data-row="${esc(row.id)}" data-choice="remove">
+                  Remove
+                </button>
+              </div>
+            </div>
+          `;
+        }
+
+        if (row.status === 'removed') {
+          return `
+            <div class="receipt-row status-removed">
+              <div class="receipt-row-main">
+                <span class="receipt-row-name">${esc(row.raw || row.name)}</span>
+                <span class="receipt-row-qty">Removed</span>
+              </div>
+            </div>
+          `;
+        }
+
+        if (row.status === 'used') {
+          return `
+            <div class="receipt-row status-used">
+              <div class="receipt-row-main">
+                <span class="row-dot"></span>
+                <span class="receipt-row-name">${esc(row.name)}</span>
+                <span class="receipt-row-qty">Marked out</span>
+              </div>
+              <span class="inline-edit-pill">Used up</span>
+            </div>
+          `;
+        }
+
+        // Sync live level & zone from sandbox lot if linked
+        const liveLot = row.lotId ? state.lots.find(l => l.id === row.lotId) : null;
+        const zone = liveLot ? liveLot.zone : row.zone;
+        const level = liveLot ? liveLot.level : row.level;
+
+        return `
+          <div class="receipt-row status-ok">
+            <div class="receipt-row-main">
+              <span class="row-dot"></span>
+              <span class="receipt-row-name">${esc(row.name)}</span>
+              ${row.custom ? `<span class="custom-badge">Custom</span>` : ''}
+              <span class="receipt-row-qty num">${esc(row.qty)}</span>
+            </div>
+            <div class="receipt-row-pills">
+              <button type="button" class="inline-edit-pill" data-action="b-cycle-zone" data-rcpt="${esc(rcpt.id)}" data-row="${esc(row.id)}" title="Tap to change storage zone">
+                ${ZONE_LABELS[zone]}
+              </button>
+              <button type="button" class="inline-edit-pill ${level <= 1 ? 'lvl-low' : ''}" data-action="b-cycle-level" data-rcpt="${esc(rcpt.id)}" data-row="${esc(row.id)}" title="Tap to change level">
+                ${LEVEL_LABELS[level]}
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      /* ============================================================
+         RENDER: DIRECTION C — FUEL GAUGES + LIVE BEHAVIOR TUNER
+         ============================================================ */
+      function renderDirectionC() {
+        // Urgent perishables (Fridge/Counter, level > 0, daysLeft <= 5)
+        const urgentLots = state.lots
+          .filter(l => l.level > 0 && l.zone !== 'freezer' && l.zone !== 'pantry' && l.daysLeft <= 5)
+          .sort((a, b) => a.daysLeft - b.daysLeft);
+
+        const lowOutCount = state.lots.filter(l => l.level <= 1).length;
+
+        let filtered = state.lots.slice();
+        if (state.filterC === 'low') {
+          filtered = filtered.filter(l => l.level <= 1);
+        } else if (ZONES.includes(state.filterC)) {
+          filtered = filtered.filter(l => l.zone === state.filterC);
+        }
+
+        // Sort: Fridge & Counter first, then Freezer, then Pantry
+        const zoneRank = { fridge: 0, counter: 1, freezer: 2, pantry: 3 };
+        filtered.sort((a, b) => zoneRank[a.zone] - zoneRank[b.zone] || a.name.localeCompare(b.name));
+
+        return `
+          <section class="tuner-panel">
+            <button type="button" class="tuner-toggle" data-action="c-toggle-tuner" aria-expanded="${state.tunerOpen}">
+              <span class="tuner-title-group">
+                <span class="tuner-badge">Live Tuner</span>
+                <strong style="font-size:13.5px;">Repeat-Add Strategy &amp; Density</strong>
+              </span>
+              <span style="font-size:12px;color:var(--ink-muted);">${state.tunerOpen ? 'Hide ▲' : 'Open ▼'}</span>
+            </button>
+
+            ${state.tunerOpen ? `
+              <div class="tuner-body">
+                <div class="tuner-row">
+                  <span class="tuner-label">Repeat-Add Strategy</span>
+                  <div class="seg-control" role="group" aria-label="Repeat-Add Strategy">
+                    <button type="button" class="seg-btn ${state.repeatStrategy === 'merge' ? 'active' : ''}" data-action="c-strategy" data-val="merge">Merge into existing</button>
+                    <button type="button" class="seg-btn ${state.repeatStrategy === 'fefo' ? 'active' : ''}" data-action="c-strategy" data-val="fefo">Separate dated lots (FEFO)</button>
+                    <button type="button" class="seg-btn ${state.repeatStrategy === 'smart' ? 'active' : ''}" data-action="c-strategy" data-val="smart">Smart (merge staples, separate fresh)</button>
+                  </div>
+                </div>
+
+                <div class="tuner-row">
+                  <span class="tuner-label">View Density</span>
+                  <div class="seg-control" role="group" aria-label="View density">
+                    <button type="button" class="seg-btn ${state.densityC === 'comfort' ? 'active' : ''}" data-action="c-density" data-val="comfort">Comfort (Thumb)</button>
+                    <button type="button" class="seg-btn ${state.densityC === 'compact' ? 'active' : ''}" data-action="c-density" data-val="compact">Compact (Shelf Scan)</button>
+                  </div>
+                </div>
+
+                <div class="tuner-demo-row">
+                  <span class="tuner-label">Test repeat-add live:</span>
+                  <button type="button" class="btn-pill" data-action="c-demo-add" data-slug="chicken-breast" data-zone="fridge" data-qty="1.5 lb">+ Add 1.5 lb Chicken (fresh)</button>
+                  <button type="button" class="btn-pill" data-action="c-demo-add" data-slug="granola" data-zone="pantry" data-qty="12 oz">+ Add 12 oz Granola (staple)</button>
+                  <button type="button" class="btn-pill" data-action="c-demo-add" data-slug="eggs" data-zone="fridge" data-qty="12 ct">+ Add 12 Eggs</button>
+                  ${state.tunerMessage ? `<div class="demo-callout">${esc(state.tunerMessage)}</div>` : ''}
+                </div>
+              </div>
+            ` : ''}
+          </section>
+
+          <div class="section-head">
+            <h2 class="section-title">Cook First · Freshness Clocks</h2>
+            <span class="section-sub num">${urgentLots.length} expiring soon</span>
+          </div>
+
+          ${urgentLots.length === 0 ? `
+            <div class="empty-shelf" style="margin-bottom:14px;">All perishables are safe or frozen — nothing urgent right now.</div>
+          ` : `
+            <div class="freshness-strip">
+              ${urgentLots.map(lot => `
+                <article class="fresh-card ${lot.daysLeft <= 2 ? 'urgent' : ''}">
+                  <div class="fresh-top">
+                    <div>
+                      <div class="fresh-name">${esc(lot.name)}</div>
+                      <div style="font-size:12px;color:var(--ink-muted);margin-top:2px;">${ZONE_LABELS[lot.zone]} · ${esc(lot.qty)}</div>
+                    </div>
+                    <span class="fresh-clock num">${esc(formatDaysLeft(lot.daysLeft, lot.zone))}</span>
+                  </div>
+                  <div class="fresh-actions">
+                    <button type="button" class="fresh-btn freeze" data-action="c-freeze" data-id="${esc(lot.id)}">Freeze (+180d)</button>
+                    <button type="button" class="fresh-btn" data-action="c-use-now" data-id="${esc(lot.id)}">Use Now</button>
+                  </div>
+                </article>
+              `).join('')}
+            </div>
+          `}
+
+          <div class="section-head">
+            <h2 class="section-title">Fuel Gauges <span class="num" style="color:var(--ink-muted);font-weight:600;">(${filtered.length})</span></h2>
+            <span class="section-sub">Tap or slide across any bar · Grocery list: <strong class="num">${state.groceryList.size}</strong></span>
+          </div>
+
+          <div class="filter-strip">
+            <button type="button" class="filter-pill ${state.filterC === 'all' ? 'active' : ''}" data-action="c-filter" data-val="all">All (${state.lots.length})</button>
+            <button type="button" class="filter-pill ${state.filterC === 'fridge' ? 'active' : ''}" data-action="c-filter" data-val="fridge">Fridge</button>
+            <button type="button" class="filter-pill ${state.filterC === 'freezer' ? 'active' : ''}" data-action="c-filter" data-val="freezer">Freezer</button>
+            <button type="button" class="filter-pill ${state.filterC === 'pantry' ? 'active' : ''}" data-action="c-filter" data-val="pantry">Pantry</button>
+            <button type="button" class="filter-pill ${state.filterC === 'counter' ? 'active' : ''}" data-action="c-filter" data-val="counter">Counter</button>
+            <button type="button" class="filter-pill ${state.filterC === 'low' ? 'active' : ''} num" data-action="c-filter" data-val="low">Low / Out (${lowOutCount})</button>
+          </div>
+
+          <div class="gauge-list ${state.densityC === 'compact' ? 'compact' : ''}">
+            ${filtered.length === 0 ? `
+              <div class="empty-shelf">No items in this filter. Drag any gauge to Low or Out to test the Low / Out view.</div>
+            ` : filtered.map(lot => {
+              // Map 0..4 internal level cleanly onto 4 segments: 0=Out, 1=Low, 2=Half, 3=Full
+              const segIdx = lot.level >= 3 ? 3 : lot.level;
+              const fillPct = segIdx === 0 ? 0 : segIdx === 1 ? 33.3 : segIdx === 2 ? 66.6 : 100;
+              const thumbLeft = segIdx === 0 ? 12.5 : segIdx === 1 ? 37.5 : segIdx === 2 ? 62.5 : 87.5;
+              const onGrocery = state.groceryList.has(lot.slug);
+
+              return `
+                <article class="gauge-row">
+                  <div class="gauge-row-head">
+                    <div class="gauge-item-info">
+                      <span class="gauge-item-name">${esc(lot.name)}</span>
+                      <span class="gauge-zone-tag num">${ZONE_LABELS[lot.zone]} · ${esc(lot.qty)} · ${esc(formatDaysLeft(lot.daysLeft, lot.zone))}</span>
+                    </div>
+                    ${segIdx <= 1 ? `
+                      <button type="button" class="grocery-pill ${onGrocery ? 'added' : ''}" data-action="c-grocery" data-slug="${esc(lot.slug)}">
+                        ${onGrocery ? '✓ On Grocery' : '+ Grocery'}
+                      </button>
+                    ` : ''}
+                  </div>
+
+                  ${lot.subLots && lot.subLots.length > 1 ? `
+                    <div class="gauge-lot-chips">
+                      ${lot.subLots.map((sl, i) => `
+                        <span class="lot-chip num">Lot ${i + 1}: ${esc(sl.qty)} · exp ${esc(sl.exp)}</span>
+                      `).join('')}
+                    </div>
+                  ` : ''}
+
+                  <div
+                    class="fuel-track"
+                    role="slider"
+                    tabindex="0"
+                    aria-label="${esc(lot.name)} level"
+                    aria-valuemin="0"
+                    aria-valuemax="3"
+                    aria-valuenow="${segIdx}"
+                    aria-valuetext="${['Out', 'Low', 'Half', 'Full'][segIdx]}"
+                    data-fuel-id="${esc(lot.id)}"
+                    data-level="${segIdx}"
+                  >
+                    <div class="fuel-fill" style="width:${fillPct}%"></div>
+                    <div class="fuel-thumb-line" style="left:${thumbLeft}%"></div>
+                    <span class="fuel-seg ${segIdx === 0 ? 'active' : ''}">Out</span>
+                    <span class="fuel-seg ${segIdx === 1 ? 'active' : ''}">Low</span>
+                    <span class="fuel-seg ${segIdx === 2 ? 'active' : ''}">Half</span>
+                    <span class="fuel-seg ${segIdx === 3 ? 'active' : ''}">Full</span>
+                  </div>
+                </article>
+              `;
+            }).join('')}
+          </div>
+        `;
+      }
+
+      /* ============================================================
+         RENDER: DIRECTION D — QUICK TRIAGE
+         ============================================================ */
+      function renderDirectionD() {
+        const mode = state.captureModeD;
+        const deck = state.triageQueue;
+
+        let captureBody = '';
+        if (mode === 'text') {
+          captureBody = `
+            <div class="preset-row">
+              <button type="button" class="preset-chip" data-action="d-preset" data-preset="brendan">Brendan’s Freezer + Pantry Dump</button>
+              <button type="button" class="preset-chip" data-action="d-preset" data-preset="costco">Costco Haul</button>
+              <button type="button" class="preset-chip" data-action="d-preset" data-preset="fridge">Quick Fridge Audit</button>
+            </div>
+            <textarea
+              id="dumpTextareaD"
+              class="dump-textarea"
+              placeholder="Paste or type anything messy — commas, lines, quantities, snacks…"
+            >${esc(state.dumpTextD)}</textarea>
+          `;
+        } else if (mode === 'voice') {
+          const supported = Boolean(window.SpeechRecognition || window.webkitSpeechRecognition);
+          captureBody = `
+            <div class="voice-box">
+              <div class="voice-status">
+                <span class="mic-dot ${state.voiceListening ? 'live' : ''}"></span>
+                <span>${state.voiceListening ? 'Listening… speak your kitchen items' : (supported ? 'Ready for live browser dictation or instant simulated demo.' : 'Browser speech API unavailable here — try the simulated voice capture below!')}</span>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                ${supported ? `
+                  <button type="button" class="btn-pill" data-action="d-voice-live">
+                    ${state.voiceListening ? 'Stop Mic' : 'Start Live Mic'}
+                  </button>
+                ` : ''}
+                <button type="button" class="btn-pill btn-cookable" data-action="d-voice-sim">Simulate Voice Capture</button>
+              </div>
+              <textarea id="dumpTextareaD" class="dump-textarea" style="margin-bottom:0;" placeholder="Spoken transcript appears here…">${esc(state.dumpTextD)}</textarea>
+            </div>
+          `;
+        } else {
+          captureBody = `
+            <div class="snap-box">
+              <div style="font-size:13px;color:var(--ink-secondary);">Drop a simulated shelf photo to see high-confidence auto-filing + low-confidence triage cards:</div>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                <button type="button" class="btn-pill" data-action="d-snap" data-shelf="freezer">Snap Freezer &amp; Pantry Shelf</button>
+                <button type="button" class="btn-pill" data-action="d-snap" data-shelf="fridge">Snap Fridge Door &amp; Crisper</button>
+              </div>
+              ${state.snapPreview ? `
+                <div class="snap-preview-tags">
+                  ${state.snapPreview.map(t => `<span class="snap-tag ${t.uncertain ? 'uncertain' : ''} num">${esc(t.label)}</span>`).join('')}
+                </div>
+              ` : ''}
+            </div>
+          `;
+        }
+
+        const autoFiledHtml = state.autoFiledBatch.length > 0 ? `
+          <div class="autofiled-banner">
+            <div class="autofiled-head">
+              <span class="num">✓ ${state.autoFiledBatch.length} items auto-filed cleanly (zero clicks needed)</span>
+            </div>
+            <div class="autofiled-chips">
+              ${state.autoFiledBatch.map(it => `<span class="autofiled-chip">${esc(it.name)} · ${ZONE_LABELS[it.zone]}</span>`).join('')}
+            </div>
+          </div>
+        ` : '';
+
+        let deckHtml = '';
+        if (deck.length > 0) {
+          const visibleStack = deck.slice(0, 3);
+          deckHtml = `
+            <div class="deck-header">
+              <div>
+                <strong style="font-size:14px;">Ambiguous Triage Deck</strong>
+                <span class="num" style="font-size:12.5px;color:var(--ink-muted);margin-left:6px;">Card 1 of ${deck.length} · swipe right to keep, left to skip</span>
+              </div>
+              ${state.triageHistory.length > 0 ? `<button type="button" class="receipt-undo-btn" data-action="d-undo">Undo last</button>` : ''}
+            </div>
+            <div class="deck-stage" id="triageDeckStage">
+              ${visibleStack.slice().reverse().map((card, revIdx) => {
+                const depth = visibleStack.length - 1 - revIdx;
+                const depthClass = depth === 0 ? 'top-card' : depth === 1 ? 'behind-1' : 'behind-2';
+                const rule = card.ambiguousRule || {};
+                const alts = rule.alternatives || [];
+                const canRememberDefault = Boolean(rule.defaultKey);
+
+                return `
+                  <article class="triage-card ${depthClass}" data-card-id="${esc(card.id)}" ${depth === 0 ? 'data-draggable="1"' : ''}>
+                    <span class="swipe-stamp right">KEEP CUSTOM</span>
+                    <span class="swipe-stamp left">SKIP</span>
+
+                    <div>
+                      <div class="triage-eyebrow">Paused for 2-second check · ${ZONE_LABELS[card.zone]}</div>
+                      <div class="triage-wrote">&ldquo;${esc(card.raw)}&rdquo;</div>
+                      <div class="triage-reason">${esc(rule.reason || 'Low match confidence — verify before storing.')}</div>
+                    </div>
+
+                    <div class="triage-options">
+                      ${alts.length > 0 ? `
+                        <div>
+                          <div style="font-size:12px;font-weight:650;color:var(--ink-secondary);margin-bottom:6px;">
+                            ${rule.kind === 'variant' ? 'Pick Fond catalog variant:' : 'Or pick catalog match instead:'}
+                          </div>
+                          <div class="triage-catalog-row">
+                            ${alts.map(slug => {
+                              const c = CATALOG_BY_SLUG[slug];
+                              return `
+                                <button type="button" class="btn-pill" data-action="d-pick-catalog" data-card="${esc(card.id)}" data-slug="${esc(slug)}">
+                                  Use ${esc(c ? c.name : slug)}
+                                </button>
+                              `;
+                            }).join('')}
+                          </div>
+                        </div>
+                      ` : ''}
+
+                      ${canRememberDefault ? `
+                        <label class="triage-default-check">
+                          <input type="checkbox" id="rememberDefaultCheck" checked />
+                          <span>Always default <strong>&ldquo;${esc(rule.defaultKey)}&rdquo;</strong> → my choice next time</span>
+                        </label>
+                      ` : ''}
+                    </div>
+
+                    <div class="triage-btn-bar">
+                      <button type="button" class="btn-pine" data-action="d-keep-custom" data-card="${esc(card.id)}">
+                        Keep as &ldquo;${esc(card.name)}&rdquo; (${ZONE_LABELS[card.zone]})
+                      </button>
+                      <button type="button" class="btn-ghost" data-action="d-skip" data-card="${esc(card.id)}">Skip</button>
+                    </div>
+                  </article>
+                `;
+              }).join('')}
+            </div>
+          `;
+        } else if (state.triageCompletedSummary) {
+          deckHtml = `
+            <div class="triage-celebrate">
+              <h3>Kitchen synced!</h3>
+              <p class="num">${state.triageCompletedSummary.added} items added · ${state.triageCompletedSummary.skipped} skipped · 0 overwritten</p>
+            </div>
+          `;
+        }
+
+        // Live grouped kitchen below
+        return `
+          <section class="capture-hub">
+            <div class="capture-modes" role="tablist" aria-label="Capture mode">
+              <button type="button" class="capture-mode-btn ${mode === 'text' ? 'active' : ''}" data-action="d-mode" data-mode="text">Messy Dump</button>
+              <button type="button" class="capture-mode-btn ${mode === 'voice' ? 'active' : ''}" data-action="d-mode" data-mode="voice">Voice Dictation</button>
+              <button type="button" class="capture-mode-btn ${mode === 'snap' ? 'active' : ''}" data-action="d-mode" data-mode="snap">Shelf Snap</button>
+            </div>
+
+            ${captureBody}
+
+            <div class="capture-footer">
+              <span style="font-size:12px;color:var(--ink-muted);">
+                ${Object.keys(state.userDefaults).length > 0
+                  ? `Saved defaults: ${Object.entries(state.userDefaults).map(([k, v]) => `"${k}"→${CATALOG_BY_SLUG[v]?.name || v}`).join(', ')}`
+                  : 'Certain matches auto-file immediately; only uncertain items become cards.'}
+              </span>
+              <button type="button" class="btn-accent" data-action="d-process">Process Capture →</button>
+            </div>
+          </section>
+
+          ${autoFiledHtml}
+          ${deckHtml}
+
+          <div class="section-head">
+            <h2 class="section-title">Live Sandbox Kitchen</h2>
+            <span class="section-sub num">${state.lots.filter(l => l.level > 0).length} stocked across 4 zones</span>
+          </div>
+
+          <div class="grouped-kitchen">
+            ${ZONES.map(z => {
+              const items = state.lots.filter(l => l.zone === z && l.level > 0);
+              return `
+                <div class="group-card">
+                  <h4><span>${ZONE_LABELS[z]}</span><span class="num">${items.length}</span></h4>
+                  ${items.length === 0 ? `<div style="font-size:12.5px;color:var(--ink-muted);">Empty</div>` : `
+                    <ul class="group-list">
+                      ${items.map(it => `
+                        <li>
+                          <span>${esc(it.name)}</span>
+                          <span class="num">${LEVEL_LABELS[it.level]}</span>
+                        </li>
+                      `).join('')}
+                    </ul>
+                  `}
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      }
+
+      /* ============================================================
+         COOKABLE RECIPES DRAWER RENDER
+         ============================================================ */
+      function renderCookableDrawer() {
+        const { ready, almost, total } = computeRecipeMatches();
+        document.getElementById('drawerTitle').textContent = `Unlocks ${ready.length} of ${total} Fond Recipes`;
+        document.getElementById('drawerSub').textContent = `${state.lots.filter(l => l.level > 0).length} items stocked in sandbox (pantry basics assumed)`;
+
+        const body = document.getElementById('drawerBody');
+        const labelForSlug = (slug) => CATALOG_BY_SLUG[slug]?.name || titleCase(slug.replace(/-/g, ' '));
+
+        body.innerHTML = `
+          <div>
+            <div class="section-head" style="margin-top:0;">
+              <h3 class="section-title">Ready to Cook Now <span class="num" style="color:var(--pine);">(${ready.length})</span></h3>
+            </div>
+            ${ready.length === 0 ? `
+              <div class="empty-shelf">Stock a few staples (or tap <strong>Load Sample Haul</strong>) to unlock complete Fond recipes instantly.</div>
+            ` : `
+              <div style="display:flex;flex-direction:column;gap:8px;">
+                ${ready.map(r => `
+                  <article class="recipe-card ready">
+                    <div class="recipe-card-top">
+                      <span class="recipe-title">${esc(r.name)}</span>
+                      <span class="recipe-meta num">${r.minutes}m · ${r.protein}g P</span>
+                    </div>
+                    <div class="recipe-chips">
+                      ${r.matched.map(s => `<span class="ing-chip">✓ ${esc(labelForSlug(s))}</span>`).join('')}
+                    </div>
+                  </article>
+                `).join('')}
+              </div>
+            `}
+          </div>
+
+          <div>
+            <div class="section-head">
+              <h3 class="section-title">1–2 Ingredients Away <span class="num" style="color:var(--ink-muted);">(${almost.length})</span></h3>
+              <span class="section-sub">Tap missing item to stock</span>
+            </div>
+            ${almost.length === 0 ? `
+              <div class="empty-shelf">Stock a protein or vegetable to see near-match recipes here.</div>
+            ` : `
+              <div style="display:flex;flex-direction:column;gap:8px;">
+                ${almost.slice(0, 12).map(r => `
+                  <article class="recipe-card">
+                    <div class="recipe-card-top">
+                      <span class="recipe-title">${esc(r.name)}</span>
+                      <span class="recipe-meta num">${r.minutes}m · ${r.protein}g P</span>
+                    </div>
+                    <div class="recipe-chips">
+                      ${r.matched.map(s => `<span class="ing-chip">✓ ${esc(labelForSlug(s))}</span>`).join('')}
+                      ${r.missing.map(s => `
+                        <button type="button" class="ing-chip missing" data-action="drawer-stock" data-slug="${esc(s)}">
+                          + ${esc(labelForSlug(s))}
+                        </button>
+                      `).join('')}
+                    </div>
+                  </article>
+                `).join('')}
+              </div>
+            `}
+          </div>
+        `;
+      }
+
+      /* ============================================================
+         MASTER RENDER + POINTER INTERACTIONS BINDING
+         ============================================================ */
+      function render() {
+        // Update direction tabs & thesis
+        document.querySelectorAll('.dir-tab').forEach(btn => {
+          btn.setAttribute('aria-selected', btn.dataset.dir === state.dir ? 'true' : 'false');
+        });
+        document.getElementById('thesisText').innerHTML = THESIS_COPY[state.dir];
+        document.getElementById('dataSourcePill').textContent = state.liveDataLoaded
+          ? `Live Fond (${state.recipes.length} recipes)`
+          : `Offline Fallback (${state.recipes.length} recipes)`;
+
+        const stage = document.getElementById('stage');
+        const composerDock = document.getElementById('composerDock');
+
+        composerDock.classList.toggle('hidden', state.dir !== 'B');
+        stage.classList.toggle('has-bottom-composer', state.dir === 'B');
+
+        // Preserve focus & caret if typing inside Direction A instant add bar
+        const activeEl = document.activeElement;
+        const wasTypingA = activeEl && activeEl.id === 'instantAddA';
+        const caretPosA = wasTypingA ? activeEl.selectionStart : null;
+
+        if (state.dir === 'A') stage.innerHTML = renderDirectionA();
+        else if (state.dir === 'B') stage.innerHTML = renderDirectionB();
+        else if (state.dir === 'C') stage.innerHTML = renderDirectionC();
+        else if (state.dir === 'D') stage.innerHTML = renderDirectionD();
+
+        if (wasTypingA) {
+          const inp = document.getElementById('instantAddA');
+          if (inp) {
+            inp.focus();
+            if (caretPosA !== null) inp.setSelectionRange(caretPosA, caretPosA);
+          }
+        }
+
+        if (state.dir === 'C') attachFuelGaugeDrag();
+        if (state.dir === 'D') attachSwipeCardDrag();
+
+        updateCookableBadge();
+        if (document.getElementById('cookableDrawer').classList.contains('open')) {
+          renderCookableDrawer();
+        }
+      }
+
+      /* ============================================================
+         DIRECTION C: SMOOTH POINTER-DRAG FUEL GAUGES
+         ============================================================ */
+      function attachFuelGaugeDrag() {
+        const tracks = document.querySelectorAll('.fuel-track[data-fuel-id]');
+        tracks.forEach(track => {
+          const lotId = track.dataset.fuelId;
+          const segToLevel = [0, 1, 2, 4]; // 0=Out, 1=Low, 2=Half, 3=Full(4)
+          const fillEl = track.querySelector('.fuel-fill');
+          const thumbEl = track.querySelector('.fuel-thumb-line');
+          const segs = track.querySelectorAll('.fuel-seg');
+
+          function computeSeg(clientX) {
+            const rect = track.getBoundingClientRect();
+            const ratio = Math.max(0, Math.min(0.999, (clientX - rect.left) / rect.width));
+            return Math.min(3, Math.floor(ratio * 4));
+          }
+
+          function paintLive(segIdx) {
+            const fillPct = segIdx === 0 ? 0 : segIdx === 1 ? 33.3 : segIdx === 2 ? 66.6 : 100;
+            const thumbLeft = segIdx === 0 ? 12.5 : segIdx === 1 ? 37.5 : segIdx === 2 ? 62.5 : 87.5;
+            track.dataset.level = String(segIdx);
+            fillEl.style.width = `${fillPct}%`;
+            thumbEl.style.left = `${thumbLeft}%`;
+            segs.forEach((s, i) => s.classList.toggle('active', i === segIdx));
+          }
+
+          let activePointer = null;
+          let lastSeg = Number(track.dataset.level);
+
+          track.addEventListener('pointerdown', (e) => {
+            activePointer = e.pointerId;
+            track.setPointerCapture(e.pointerId);
+            track.classList.add('dragging');
+            lastSeg = computeSeg(e.clientX);
+            paintLive(lastSeg);
+          });
+
+          track.addEventListener('pointermove', (e) => {
+            if (activePointer !== e.pointerId) return;
+            const seg = computeSeg(e.clientX);
+            if (seg !== lastSeg) {
+              lastSeg = seg;
+              paintLive(seg);
+            }
+          });
+
+          const finishDrag = (e) => {
+            if (activePointer !== e.pointerId) return;
+            activePointer = null;
+            track.classList.remove('dragging');
+            const lot = state.lots.find(l => l.id === lotId);
+            if (lot) {
+              lot.level = segToLevel[lastSeg];
+              render();
+            }
+          };
+
+          track.addEventListener('pointerup', finishDrag);
+          track.addEventListener('pointercancel', finishDrag);
+
+          track.addEventListener('keydown', (e) => {
+            const cur = Number(track.dataset.level);
+            let next = cur;
+            if (e.key === 'ArrowRight' || e.key === 'ArrowUp') next = Math.min(3, cur + 1);
+            else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') next = Math.max(0, cur - 1);
+            else return;
+            e.preventDefault();
+            const lot = state.lots.find(l => l.id === lotId);
+            if (lot) {
+              lot.level = segToLevel[next];
+              render();
+            }
+          });
+        });
+      }
+
+      /* ============================================================
+         DIRECTION D: PHYSICAL SWIPE CARD PHYSICS
+         ============================================================ */
+      function attachSwipeCardDrag() {
+        const card = document.querySelector('.triage-card[data-draggable="1"]');
+        if (!card) return;
+        const cardId = card.dataset.cardId;
+        const rightStamp = card.querySelector('.swipe-stamp.right');
+        const leftStamp = card.querySelector('.swipe-stamp.left');
+
+        let dragging = false;
+        let startX = 0;
+        let startY = 0;
+        let dx = 0;
+        let dy = 0;
+
+        card.addEventListener('pointerdown', (e) => {
+          if (e.target.closest('button, input, label')) return;
+          dragging = true;
+          startX = e.clientX;
+          startY = e.clientY;
+          dx = 0;
+          dy = 0;
+          card.setPointerCapture(e.pointerId);
+          card.classList.add('is-dragging');
+        });
+
+        card.addEventListener('pointermove', (e) => {
+          if (!dragging) return;
+          dx = e.clientX - startX;
+          dy = e.clientY - startY;
+          const rot = dx * 0.04;
+          card.style.transform = `translate3d(${dx}px, ${dy * 0.18}px, 0) rotate(${rot}deg)`;
+          rightStamp.style.opacity = String(Math.max(0, Math.min(1, dx / 85)));
+          leftStamp.style.opacity = String(Math.max(0, Math.min(1, -dx / 85)));
+        });
+
+        const endSwipe = () => {
+          if (!dragging) return;
+          dragging = false;
+          card.classList.remove('is-dragging');
+
+          if (dx > 88) {
+            card.classList.add('exit-right');
+            setTimeout(() => resolveTriageCard(cardId, 'custom'), 180);
+          } else if (dx < -88) {
+            card.classList.add('exit-left');
+            setTimeout(() => resolveTriageCard(cardId, 'skip'), 180);
+          } else {
+            card.style.transform = '';
+            rightStamp.style.opacity = '0';
+            leftStamp.style.opacity = '0';
+          }
+        };
+
+        card.addEventListener('pointerup', endSwipe);
+        card.addEventListener('pointercancel', endSwipe);
+      }
+
+      function resolveTriageCard(cardId, decision, catalogSlug = null) {
+        const idx = state.triageQueue.findIndex(c => c.id === cardId);
+        if (idx === -1) return;
+        const card = state.triageQueue[idx];
+
+        const rememberEl = document.getElementById('rememberDefaultCheck');
+        const shouldRemember = Boolean(rememberEl && rememberEl.checked && card.ambiguousRule?.defaultKey);
+
+        let addedLotId = null;
+
+        if (decision === 'custom') {
+          const slug = card.slug || `custom:${card.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
+          const res = addOrUpdateLot(slug, { name: card.name, zone: card.zone, qty: card.qty, level: card.level, custom: true });
+          addedLotId = res.lot.id;
+          showToast(`Stored "${card.name}" in ${ZONE_LABELS[card.zone]}`);
+        } else if (decision === 'catalog' && catalogSlug) {
+          const c = CATALOG_BY_SLUG[catalogSlug];
+          const res = addOrUpdateLot(catalogSlug, { zone: c ? c.zone : card.zone, qty: card.qty, level: card.level, custom: false });
+          addedLotId = res.lot.id;
+          if (shouldRemember) {
+            state.userDefaults[card.ambiguousRule.defaultKey] = catalogSlug;
+            showToast(`Added ${c ? c.name : catalogSlug} · saved default for "${card.ambiguousRule.defaultKey}"`);
+          } else {
+            showToast(`Added ${c ? c.name : catalogSlug}`);
+          }
+        } else {
+          showToast(`Skipped "${card.raw}"`);
+        }
+
+        state.triageHistory.push({ card, decision, addedLotId });
+        state.triageQueue.splice(idx, 1);
+
+        if (state.triageQueue.length === 0) {
+          const triageAdded = state.triageHistory.filter(h => h.decision !== 'skip').length;
+          const triageSkipped = state.triageHistory.filter(h => h.decision === 'skip').length;
+          state.triageCompletedSummary = {
+            added: state.autoFiledBatch.length + triageAdded,
+            skipped: triageSkipped
+          };
+        }
+
+        render();
+      }
+
+      function processCaptureD() {
+        const entries = parseMultiLineText(state.dumpTextD);
+        if (entries.length === 0) {
+          showToast('Type or load a preset first');
+          return;
+        }
+
+        const autoFiled = [];
+        const queue = [];
+
+        for (const entry of entries) {
+          if (entry.action === 'consume') {
+            markConsumedByQuery(entry.query);
+            continue;
+          }
+          if (entry.confident) {
+            addOrUpdateLot(entry.slug, { name: entry.name, zone: entry.zone, qty: entry.qty, level: entry.level, custom: entry.custom });
+            autoFiled.push(entry);
+          } else {
+            queue.push({ ...entry, id: uid('card') });
+          }
+        }
+
+        state.autoFiledBatch = autoFiled;
+        state.triageQueue = queue;
+        state.triageHistory = [];
+
+        if (queue.length === 0) {
+          state.triageCompletedSummary = { added: autoFiled.length, skipped: 0 };
+          showToast(`All ${autoFiled.length} items auto-filed cleanly!`);
+        } else {
+          state.triageCompletedSummary = null;
+          showToast(`${autoFiled.length} auto-filed · ${queue.length} paused for quick triage`);
+        }
+
+        render();
+      }
+
+      /* ============================================================
+         GLOBAL EVENT DELEGATION
+         ============================================================ */
+      document.querySelectorAll('.dir-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.dir = btn.dataset.dir;
+          render();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+
+      document.getElementById('sampleHaulBtn').addEventListener('click', loadSampleHaul);
+      document.getElementById('resetSandboxBtn').addEventListener('click', () => {
+        buildSeedState();
+        render();
+        showToast('Sandbox reset to baseline kitchen');
+      });
+
+      // Cookable Drawer open/close
+      function openDrawer() {
+        renderCookableDrawer();
+        document.getElementById('drawerBackdrop').classList.add('open');
+        document.getElementById('cookableDrawer').classList.add('open');
+        document.body.classList.add('drawer-open');
+      }
+      function closeDrawer() {
+        document.getElementById('drawerBackdrop').classList.remove('open');
+        document.getElementById('cookableDrawer').classList.remove('open');
+        document.body.classList.remove('drawer-open');
+      }
+      document.getElementById('cookableBtn').addEventListener('click', openDrawer);
+      document.getElementById('closeDrawerBtn').addEventListener('click', closeDrawer);
+      document.getElementById('drawerBackdrop').addEventListener('click', closeDrawer);
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeDrawer();
+      });
+
+      document.getElementById('drawerBody').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-action="drawer-stock"]');
+        if (!btn) return;
+        const slug = btn.dataset.slug;
+        const res = addOrUpdateLot(slug, { level: 4 });
+        render();
+        showToast(`Stocked ${res.lot.name} in ${ZONE_LABELS[res.lot.zone]}`);
+      });
+
+      // Direction B fixed composer
+      document.querySelectorAll('.prefix-chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+          const inp = document.getElementById('receiptInput');
+          const prefix = chip.dataset.prefix;
+          inp.value = inp.value.trim() ? `${inp.value.trim()}\n${prefix}` : prefix;
+          inp.focus();
+        });
+      });
+
+      document.getElementById('receiptComposerForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const inp = document.getElementById('receiptInput');
+        const raw = inp.value.trim();
+        if (!raw) return;
+
+        const entries = parseMultiLineText(raw);
+        if (entries.length === 0) return;
+
+        const rows = [];
+        let okCount = 0;
+        let reviewCount = 0;
+
+        for (const entry of entries) {
+          if (entry.action === 'consume') {
+            const consumed = markConsumedByQuery(entry.query);
+            rows.push({
+              id: uid('rrow'),
+              status: 'used',
+              name: consumed ? consumed.name : titleCase(entry.query),
+              lotId: consumed?.id
+            });
+            continue;
+          }
+
+          if (entry.confident) {
+            const res = addOrUpdateLot(entry.slug, {
+              name: entry.name,
+              zone: entry.zone,
+              qty: entry.qty,
+              level: entry.level,
+              custom: entry.custom
+            });
+            okCount++;
+            rows.push({
+              id: uid('rrow'),
+              status: 'ok',
+              slug: entry.slug,
+              name: res.lot.name,
+              qty: res.lot.qty,
+              zone: res.lot.zone,
+              level: res.lot.level,
+              custom: res.lot.custom,
+              lotId: res.lot.id
+            });
+          } else {
+            reviewCount++;
+            const rule = entry.ambiguousRule || {};
+            rows.push({
+              id: uid('rrow'),
+              status: 'review',
+              raw: entry.cleanText || entry.raw,
+              customName: entry.name,
+              customSlug: entry.slug || `custom:${entry.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`,
+              customZone: entry.zone,
+              guessedSlug: rule.guessedSlug || (rule.alternatives && rule.alternatives[0]) || null,
+              guessedLabel: rule.guessedLabel || (rule.alternatives && CATALOG_BY_SLUG[rule.alternatives[0]]?.fullName) || null,
+              qty: entry.qty
+            });
+          }
+        }
+
+        const nowLabel = new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+        const title = entries.every(en => en.action === 'consume')
+          ? 'Used up items'
+          : `Kitchen add (${rows.length} ${rows.length === 1 ? 'item' : 'items'})`;
+
+        state.receipts.push({
+          id: uid('rcpt'),
+          number: state.receipts.length + 1,
+          title,
+          time: `Just now · ${nowLabel}`,
+          undone: false,
+          rows
+        });
+
+        inp.value = '';
+        render();
+        window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+        showToast(reviewCount > 0
+          ? `Appended Receipt #${state.receipts.length} (${okCount} added, ${reviewCount} paused for check)`
+          : `Appended Receipt #${state.receipts.length} — previous adds untouched`
+        );
+      });
+
+      // Main Stage click & input delegation
+      const stageEl = document.getElementById('stage');
+
+      stageEl.addEventListener('input', (e) => {
+        if (e.target.id === 'instantAddA') {
+          state.addQueryA = e.target.value;
+          render();
+        } else if (e.target.id === 'dumpTextareaD') {
+          state.dumpTextD = e.target.value;
+        }
+      });
+
+      stageEl.addEventListener('keydown', (e) => {
+        if (e.target.id === 'instantAddA' && e.key === 'Enter') {
+          e.preventDefault();
+          const firstChip = stageEl.querySelector('.disambig-chip');
+          if (firstChip) firstChip.click();
+        }
+      });
+
+      stageEl.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-action]');
+        if (!btn) return;
+        const action = btn.dataset.action;
+
+        /* --- Direction A --- */
+        if (action === 'a-zone') {
+          state.zoneA = btn.dataset.zone;
+          render();
+        } else if (action === 'a-clear-query') {
+          state.addQueryA = '';
+          render();
+        } else if (action === 'a-pick-chip') {
+          const slug = btn.dataset.slug;
+          const name = btn.dataset.name;
+          const zone = btn.dataset.zone;
+          const custom = btn.dataset.custom === '1';
+          const res = addOrUpdateLot(slug, { name, zone, custom, level: 4 });
+          state.justAddedId = res.lot.id;
+          state.addQueryA = '';
+          render();
+          showToast(`Added ${res.lot.name} to ${ZONE_LABELS[zone]}`);
+        } else if (action === 'a-cycle-lot') {
+          const lot = state.lots.find(l => l.id === btn.dataset.id);
+          if (!lot) return;
+          // Cycle 4 -> 3 -> 2 -> 1 -> 4
+          lot.level = lot.level <= 1 ? 4 : lot.level - 1;
+          render();
+        } else if (action === 'a-move-lot') {
+          const lot = state.lots.find(l => l.id === btn.dataset.id);
+          const to = btn.dataset.to;
+          if (!lot || !to) return;
+          lot.zone = to;
+          lot.daysLeft = to === 'freezer' ? 180 : 3;
+          render();
+          showToast(`Moved ${lot.name} → ${ZONE_LABELS[to]}`);
+        } else if (action === 'a-remove-lot') {
+          const lot = state.lots.find(l => l.id === btn.dataset.id);
+          removeLot(btn.dataset.id);
+          render();
+          if (lot) showToast(`Removed ${lot.name}`);
+        } else if (action === 'a-quick-tap') {
+          const slug = btn.dataset.slug;
+          const zone = btn.dataset.zone;
+          const existing = state.lots.find(l => l.slug === slug && l.zone === zone && l.level > 0);
+          if (!existing) {
+            const res = addOrUpdateLot(slug, { zone, level: 4 });
+            state.justAddedId = res.lot.id;
+            showToast(`Stocked ${res.lot.name} in ${ZONE_LABELS[zone]}`);
+          } else if (existing.level >= 3) {
+            existing.level = 2; // Half
+          } else if (existing.level === 2) {
+            existing.level = 1; // Low
+          } else {
+            existing.level = 0; // Out
+            showToast(`Marked ${existing.name} out`);
+          }
+          render();
+        }
+
+        /* --- Direction B --- */
+        else if (action === 'b-filter') {
+          state.receiptFilter = btn.dataset.val;
+          render();
+        } else if (action === 'b-undo-receipt') {
+          const rcpt = state.receipts.find(r => r.id === btn.dataset.id);
+          if (!rcpt) return;
+          rcpt.undone = !rcpt.undone;
+          for (const row of rcpt.rows) {
+            if (!row.lotId) continue;
+            const lot = state.lots.find(l => l.id === row.lotId);
+            if (!lot) continue;
+            if (row.status === 'used') {
+              lot.level = rcpt.undone ? 3 : 0;
+            } else {
+              lot.level = rcpt.undone ? 0 : (row.level || 4);
+            }
+          }
+          render();
+          showToast(rcpt.undone ? `Undid Receipt #${rcpt.number}` : `Restored Receipt #${rcpt.number}`);
+        } else if (action === 'b-resolve-review') {
+          const rcpt = state.receipts.find(r => r.id === btn.dataset.rcpt);
+          const row = rcpt?.rows.find(r => r.id === btn.dataset.row);
+          if (!row) return;
+          const choice = btn.dataset.choice;
+          if (choice === 'custom') {
+            const res = addOrUpdateLot(row.customSlug, { name: row.customName, zone: row.customZone, qty: row.qty, level: 4, custom: true });
+            row.status = 'ok';
+            row.slug = row.customSlug;
+            row.name = row.customName;
+            row.zone = row.customZone;
+            row.level = 4;
+            row.custom = true;
+            row.lotId = res.lot.id;
+            showToast(`Kept as "${row.customName}" in ${ZONE_LABELS[row.customZone]}`);
+          } else if (choice === 'catalog' && row.guessedSlug) {
+            const cat = CATALOG_BY_SLUG[row.guessedSlug];
+            const zone = cat ? cat.zone : row.customZone;
+            const res = addOrUpdateLot(row.guessedSlug, { zone, qty: cat?.qty || row.qty, level: 4, custom: false });
+            row.status = 'ok';
+            row.slug = row.guessedSlug;
+            row.name = res.lot.name;
+            row.zone = res.lot.zone;
+            row.qty = res.lot.qty;
+            row.level = 4;
+            row.custom = false;
+            row.lotId = res.lot.id;
+            showToast(`Matched catalog item: ${res.lot.name}`);
+          } else {
+            row.status = 'removed';
+            showToast(`Removed "${row.raw}"`);
+          }
+          render();
+        } else if (action === 'b-cycle-zone') {
+          const rcpt = state.receipts.find(r => r.id === btn.dataset.rcpt);
+          const row = rcpt?.rows.find(r => r.id === btn.dataset.row);
+          if (!row) return;
+          const liveLot = row.lotId ? state.lots.find(l => l.id === row.lotId) : null;
+          const curZone = liveLot ? liveLot.zone : row.zone;
+          const nextZone = ZONES[(ZONES.indexOf(curZone) + 1) % ZONES.length];
+          row.zone = nextZone;
+          if (liveLot) liveLot.zone = nextZone;
+          render();
+        } else if (action === 'b-cycle-level') {
+          const rcpt = state.receipts.find(r => r.id === btn.dataset.rcpt);
+          const row = rcpt?.rows.find(r => r.id === btn.dataset.row);
+          if (!row) return;
+          const liveLot = row.lotId ? state.lots.find(l => l.id === row.lotId) : null;
+          const cur = liveLot ? liveLot.level : row.level;
+          const next = cur >= 4 ? 2 : cur === 2 ? 1 : 4;
+          row.level = next;
+          if (liveLot) liveLot.level = next;
+          render();
+        }
+
+        /* --- Direction C --- */
+        else if (action === 'c-toggle-tuner') {
+          state.tunerOpen = !state.tunerOpen;
+          render();
+        } else if (action === 'c-strategy') {
+          state.repeatStrategy = btn.dataset.val;
+          state.tunerMessage = '';
+          render();
+        } else if (action === 'c-density') {
+          state.densityC = btn.dataset.val;
+          render();
+        } else if (action === 'c-demo-add') {
+          const slug = btn.dataset.slug;
+          const zone = btn.dataset.zone;
+          const qty = btn.dataset.qty;
+          const res = addOrUpdateLot(slug, { zone, qty, strategy: state.repeatStrategy, mergeQty: true });
+          const stratName = state.repeatStrategy === 'merge' ? 'Merge' : state.repeatStrategy === 'fefo' ? 'FEFO Separate Lots' : 'Smart';
+          if (res.mode === 'split') {
+            state.tunerMessage = `${stratName} mode: Added a separate dated lot for ${res.lot.name} (${res.lot.subLots.length} lots tracked in FEFO order so older pack gets cooked first).`;
+          } else if (res.mode === 'merged') {
+            state.tunerMessage = `${stratName} mode: Merged into existing ${res.lot.name} lot → now ${res.lot.qty} (zero clutter).`;
+          } else {
+            state.tunerMessage = `Added ${res.lot.name} (${qty}) to ${ZONE_LABELS[zone]}. Click again to watch ${stratName} repeat-add behavior!`;
+          }
+          render();
+        } else if (action === 'c-freeze') {
+          const lot = state.lots.find(l => l.id === btn.dataset.id);
+          if (!lot) return;
+          lot.zone = 'freezer';
+          lot.daysLeft = 180;
+          render();
+          showToast(`Froze ${lot.name} (+180d shelf life)`);
+        } else if (action === 'c-use-now') {
+          const lot = state.lots.find(l => l.id === btn.dataset.id);
+          if (!lot) return;
+          lot.level = 0;
+          render();
+          showToast(`Used ${lot.name} — moved to Out`);
+        } else if (action === 'c-filter') {
+          state.filterC = btn.dataset.val;
+          render();
+        } else if (action === 'c-grocery') {
+          const slug = btn.dataset.slug;
+          if (state.groceryList.has(slug)) state.groceryList.delete(slug);
+          else state.groceryList.add(slug);
+          render();
+        }
+
+        /* --- Direction D --- */
+        else if (action === 'd-mode') {
+          state.captureModeD = btn.dataset.mode;
+          render();
+        } else if (action === 'd-preset') {
+          const p = btn.dataset.preset;
+          if (p === 'brendan') {
+            state.dumpTextD = 'Chicken breast 1.5 lb, ground turkey 1 lb, shrimp 1 lb, blueberries, sheet pan veggies, granola, tortilla chips, popcorn';
+          } else if (p === 'costco') {
+            state.dumpTextD = 'chicken 4 lb, salmon fillets, eggs 24, greek yogurt, baby spinach, avocados, rice 5 lb, tortillas';
+          } else {
+            state.dumpTextD = 'eggs half, cottage cheese, feta, cheddar, tomatoes, yogurt, spinach low, milk';
+          }
+          render();
+        } else if (action === 'd-voice-live') {
+          const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+          if (!SR) return;
+          if (state.voiceListening && window._fondRecog) {
+            window._fondRecog.stop();
+            state.voiceListening = false;
+            render();
+            return;
+          }
+          const recog = new SR();
+          window._fondRecog = recog;
+          recog.lang = 'en-US';
+          recog.interimResults = false;
+          state.voiceListening = true;
+          render();
+          recog.onresult = (ev) => {
+            const transcript = Array.from(ev.results).map(r => r[0].transcript).join(', ');
+            state.dumpTextD = transcript;
+            state.voiceListening = false;
+            render();
+            showToast('Captured voice transcript — tap Process Capture');
+          };
+          recog.onerror = () => {
+            state.voiceListening = false;
+            render();
+            showToast('Mic unavailable — try Simulate Voice Capture');
+          };
+          recog.onend = () => {
+            state.voiceListening = false;
+            render();
+          };
+          recog.start();
+        } else if (action === 'd-voice-sim') {
+          const phrases = [
+            'Freezer: chicken breast 2 lb,',
+            'salmon fillets,',
+            'shrimp,',
+            'blueberries,',
+            'Pantry: white rice,',
+            'black beans,',
+            'tortilla chips,',
+            'popcorn'
+          ];
+          state.voiceListening = true;
+          state.dumpTextD = '';
+          render();
+          phrases.forEach((part, idx) => {
+            setTimeout(() => {
+              state.dumpTextD = (state.dumpTextD ? state.dumpTextD + ' ' : '') + part;
+              if (idx === phrases.length - 1) {
+                state.voiceListening = false;
+                showToast('Voice captured — ready to Process Capture');
+              }
+              render();
+            }, (idx + 1) * 160);
+          });
+        } else if (action === 'd-snap') {
+          const shelf = btn.dataset.shelf;
+          if (shelf === 'freezer') {
+            state.snapPreview = [
+              { label: '98% Chicken breast', uncertain: false },
+              { label: '96% Shrimp', uncertain: false },
+              { label: '94% Blueberries', uncertain: false },
+              { label: '92% Granola', uncertain: false },
+              { label: '61% Yellow bag: "tortilla chips"?', uncertain: true },
+              { label: '54% Bag: "popcorn"?', uncertain: true }
+            ];
+            state.dumpTextD = 'chicken breast, shrimp, blueberries, granola, tortilla chips, popcorn';
+          } else {
+            state.snapPreview = [
+              { label: '99% Eggs 12 ct', uncertain: false },
+              { label: '97% Baby spinach', uncertain: false },
+              { label: '95% Cottage cheese', uncertain: false },
+              { label: '64% Tub: "yogurt"?', uncertain: true },
+              { label: '58% Pack: "chicken"?', uncertain: true }
+            ];
+            state.dumpTextD = 'eggs 12, baby spinach, cottage cheese, yogurt, chicken';
+          }
+          render();
+          showToast('Shelf scanned — tap Process Capture');
+        } else if (action === 'd-process') {
+          processCaptureD();
+        } else if (action === 'd-keep-custom') {
+          const cardEl = stageEl.querySelector(`.triage-card[data-card-id="${btn.dataset.card}"]`);
+          if (cardEl) cardEl.classList.add('exit-right');
+          setTimeout(() => resolveTriageCard(btn.dataset.card, 'custom'), 160);
+        } else if (action === 'd-pick-catalog') {
+          const cardEl = stageEl.querySelector(`.triage-card[data-card-id="${btn.dataset.card}"]`);
+          if (cardEl) cardEl.classList.add('exit-right');
+          setTimeout(() => resolveTriageCard(btn.dataset.card, 'catalog', btn.dataset.slug), 160);
+        } else if (action === 'd-skip') {
+          const cardEl = stageEl.querySelector(`.triage-card[data-card-id="${btn.dataset.card}"]`);
+          if (cardEl) cardEl.classList.add('exit-left');
+          setTimeout(() => resolveTriageCard(btn.dataset.card, 'skip'), 160);
+        } else if (action === 'd-undo') {
+          const last = state.triageHistory.pop();
+          if (!last) return;
+          if (last.addedLotId) removeLot(last.addedLotId);
+          state.triageQueue.unshift(last.card);
+          state.triageCompletedSummary = null;
+          render();
+          showToast(`Brought back "${last.card.raw}"`);
+        }
+      });
+
+      /* ============================================================
+         BOOTSTRAP WITH LIVE FOND SERVER DATA (FALLBACK SAFE)
+         ============================================================ */
+      async function bootstrap() {
+        buildSeedState();
+        render();
+
+        try {
+          const [recRes, panRes] = await Promise.all([
+            fetch('/api/recipes', { headers: { Accept: 'application/json' } }).catch(() => null),
+            fetch('/api/pantry', { headers: { Accept: 'application/json' } }).catch(() => null)
+          ]);
+
+          let loadedLive = false;
+
+          if (recRes && recRes.ok) {
+            const recData = await recRes.json();
+            if (Array.isArray(recData.recipes) && recData.recipes.length > 0) {
+              state.recipes = recData.recipes;
+              loadedLive = true;
+            }
+          }
+
+          if (panRes && panRes.ok) {
+            const panData = await panRes.json();
+            if (Array.isArray(panData.lots) && panData.lots.length > 0) {
+              state.livePantryBaseline = panData.lots;
+              loadedLive = true;
+            }
+          }
+
+          if (loadedLive) {
+            state.liveDataLoaded = true;
+            buildSeedState();
+            render();
+          }
+        } catch (_err) {
+          // Graceful offline fallback already rendered
+        }
+      }
+
+      bootstrap();
+    })();
+  </script>
+</body>
+</html>

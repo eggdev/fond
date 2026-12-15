@@ -331,6 +331,18 @@ class BlueprintHandler(BaseHTTPRequestHandler):
                 )
                 return
 
+            if path in ("/proto/pantry", "/proto/pantry/"):
+                proto_file = self.server.web_dir / "proto-pantry.html"
+                if not proto_file.is_file():
+                    self._send_error_json("Pantry prototype not found", status=HTTPStatus.NOT_FOUND)
+                    return
+                self._send_bytes(
+                    proto_file.read_bytes(),
+                    status=HTTPStatus.OK,
+                    content_type="text/html; charset=utf-8",
+                )
+                return
+
             if path.startswith("/api/"):
                 self._send_error_json(f"Unknown API endpoint: {path}", status=HTTPStatus.NOT_FOUND)
                 return
