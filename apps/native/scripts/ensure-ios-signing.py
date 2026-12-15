@@ -25,7 +25,12 @@ import jwt
 def asc_token(api_key: dict) -> str:
     now = int(time.time())
     return jwt.encode(
-        {"iss": api_key["issuer_id"], "iat": now, "exp": now + 600, "aud": "appstoreconnect-v1"},
+        {
+            "iss": api_key["issuer_id"],
+            "iat": now - 30,
+            "exp": now + 600,
+            "aud": "appstoreconnect-v1",
+        },
         api_key["key"],
         algorithm="ES256",
         headers={"kid": api_key["key_id"], "typ": "JWT"},
@@ -36,13 +41,18 @@ def asc_request(token: str, method: str, path: str, payload: dict | None = None)
     url = f"https://api.appstoreconnect.apple.com/v1/{path.lstrip('/')}"
     headers = {"Authorization": f"Bearer {token}", "Content-Type": "application/json"}
     data = json.dumps(payload).encode() if payload is not None else None
-    req = urllib.request.Request(url, data=data, headers=headers, method=method)
-    try:
-        with urllib.request.urlopen(req) as resp:
-            return json.loads(resp.read())
-    except urllib.error.HTTPError as err:
-        detail = err.read().decode("utf-8", "replace")
-        raise RuntimeError(f"ASC {method} {path} failed ({err.code}): {detail}") from None
+    for attempt in range(3):
+        req = urllib.request.Request(url, data=data, headers=headers, method=method)
+        try:
+            with urllib.request.urlopen(req) as resp:
+                return json.loads(resp.read())
+        except urllib.error.HTTPError as err:
+            detail = err.read().decode("utf-8", "replace")
+            if err.code in (401, 429, 500, 502, 503, 504) and attempt < 2:
+                time.sleep(1.5 * (attempt + 1))
+                continue
+            raise RuntimeError(f"ASC {method} {path} failed ({err.code}): {detail}") from None
+    raise RuntimeError(f"ASC {method} {path} failed after retries")
 
 
 def ensure_bundle_id(token: str, bundle_id: str, app_name: str) -> str:
