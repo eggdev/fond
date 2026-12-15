@@ -41,6 +41,7 @@
     },
     "production": {
       "distribution": "store",
+      "credentialsSource": "local",
       "autoIncrement": true,
       "env": {
         "EXPO_PUBLIC_API_ORIGIN": "https://dev-hub.taild8ff28.ts.net:8449",

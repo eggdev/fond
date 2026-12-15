@@ -1,0 +1,150 @@
+#!/usr/bin/env python3
+"""Prepare ephemeral local EAS credentials.json for Apple-ID-free iOS signing.
+
+Uses the App Store Connect API key in ~/.config/apple-signing/appstore-api-key.json
+and the shared iOS Distribution .p12 in ~/.config/apple-signing/ios-distribution-*.json
+to ensure the bundle ID and IOS_APP_STORE provisioning profile exist and download
+a fresh .mobileprovision + write app/credentials.json (gitignored).
+"""
+from __future__ import annotations
+
+import argparse
+import base64
+import json
+import os
+import pathlib
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+
+import jwt
+
+
+def asc_token(api_key: dict) -> str:
+    now = int(time.time())
+    return jwt.encode(
+        {"iss": api_key["issuer_id"], "iat": now, "exp": now + 600, "aud": "appstoreconnect-v1"},
+        api_key["key"],
+        algorithm="ES256",
+        headers={"kid": api_key["key_id"], "typ": "JWT"},
+    )
+
+
+def asc_request(token: str, method: str, path: str, payload: dict | None = None) -> dict:
+    url = f"https://api.appstoreconnect.apple.com/v1/{path.lstrip('/')}"
+    headers = {"Authorization": f"Bearer {token}", "Content-Type": "application/json"}
+    data = json.dumps(payload).encode() if payload is not None else None
+    req = urllib.request.Request(url, data=data, headers=headers, method=method)
+    try:
+        with urllib.request.urlopen(req) as resp:
+            return json.loads(resp.read())
+    except urllib.error.HTTPError as err:
+        detail = err.read().decode("utf-8", "replace")
+        raise RuntimeError(f"ASC {method} {path} failed ({err.code}): {detail}") from None
+
+
+def ensure_bundle_id(token: str, bundle_id: str, app_name: str) -> str:
+    q = urllib.parse.quote(bundle_id)
+    res = asc_request(token, "GET", f"bundleIds?filter[identifier]={q}&limit=10")
+    for item in res.get("data", []):
+        if item["attributes"].get("identifier") == bundle_id:
+            return item["id"]
+    created = asc_request(
+        token,
+        "POST",
+        "bundleIds",
+        {
+            "data": {
+                "type": "bundleIds",
+                "attributes": {"identifier": bundle_id, "name": app_name, "platform": "IOS"},
+            }
+        },
+    )
+    return created["data"]["id"]
+
+
+def ensure_profile(token: str, bundle_resource_id: str, cert_id: str, profile_name: str) -> bytes:
+    q = urllib.parse.quote(profile_name)
+    res = asc_request(token, "GET", f"profiles?filter[name]={q}&include=certificates,bundleId&limit=10")
+    for prof in res.get("data", []):
+        attrs = prof["attributes"]
+        if attrs.get("name") == profile_name and attrs.get("profileState") == "ACTIVE":
+            return base64.b64decode(attrs["profileContent"])
+    created = asc_request(
+        token,
+        "POST",
+        "profiles",
+        {
+            "data": {
+                "type": "profiles",
+                "attributes": {"name": profile_name, "profileType": "IOS_APP_STORE"},
+                "relationships": {
+                    "bundleId": {"data": {"type": "bundleIds", "id": bundle_resource_id}},
+                    "certificates": {"data": [{"type": "certificates", "id": cert_id}]},
+                },
+            }
+        },
+    )
+    return base64.b64decode(created["data"]["attributes"]["profileContent"])
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Prepare local EAS iOS signing credentials via ASC API key.")
+    parser.add_argument("--app-dir", required=True)
+    parser.add_argument("--bundle-id", default="dev.eggdev.fond")
+    parser.add_argument("--app-name", default="Fond")
+    parser.add_argument("--profile-name", default="Fond AppStore")
+    parser.add_argument("--vault-dir", default=str(pathlib.Path.home() / ".config/apple-signing"))
+    parser.add_argument("--cert-id", default="KBD7PR6LR5")
+    args = parser.parse_args()
+
+    vault = pathlib.Path(args.vault_dir)
+    api_key_path = vault / "appstore-api-key.json"
+    cert_meta_path = vault / f"ios-distribution-{args.cert_id}.json"
+    if not api_key_path.is_file():
+        raise SystemExit(f"Missing ASC API key: {api_key_path}")
+    if not cert_meta_path.is_file():
+        raise SystemExit(f"Missing distribution cert metadata: {cert_meta_path}")
+
+    api_key = json.loads(api_key_path.read_text())
+    cert_meta = json.loads(cert_meta_path.read_text())
+    p12_path = pathlib.Path(cert_meta["p12Path"])
+    if not p12_path.is_file():
+        raise SystemExit(f"Missing distribution .p12: {p12_path}")
+
+    token = asc_token(api_key)
+    bundle_res_id = ensure_bundle_id(token, args.bundle_id, args.app_name)
+    profile_bytes = ensure_profile(token, bundle_res_id, cert_meta["certificateId"], args.profile_name)
+
+    app_dir = pathlib.Path(args.app_dir)
+    out_dir = app_dir / "tmp"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    profile_path = out_dir / "fond-appstore.mobileprovision"
+    profile_path.write_bytes(profile_bytes)
+    os.chmod(profile_path, 0o600)
+
+    creds_path = app_dir / "credentials.json"
+    creds_path.write_text(
+        json.dumps(
+            {
+                "ios": {
+                    "provisioningProfilePath": str(profile_path),
+                    "distributionCertificate": {
+                        "path": str(p12_path),
+                        "password": cert_meta["password"],
+                    },
+                }
+            },
+            indent=2,
+        )
+        + "\n"
+    )
+    os.chmod(creds_path, 0o600)
+    print(f"Prepared local signing credentials for {args.bundle_id} (cert {cert_meta['certificateId']}, profile {args.profile_name})")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -12,6 +12,8 @@ OUT_DIR="${APP_DIR}/tmp"
 IPA_PATH="${IPA_PATH:-${OUT_DIR}/fond-${PROFILE}.ipa}"
 if [[ -n "${ASC_API_KEY_PATH:-}" ]]; then
   API_KEY_PATH="${ASC_API_KEY_PATH}"
+elif [[ -f "${HOME}/.config/apple-signing/appstore-api-key.json" ]]; then
+  API_KEY_PATH="${HOME}/.config/apple-signing/appstore-api-key.json"
 elif [[ -f "${HOME}/.config/fond/appstore-api-key.json" ]]; then
   API_KEY_PATH="${HOME}/.config/fond/appstore-api-key.json"
 elif [[ -f "${HOME}/.config/neighborhood/appstore-api-key.json" ]]; then
@@ -37,9 +39,27 @@ Environment overrides:
 EOF
 }
 
+TMP_BIN=""
+
+cleanup_creds() {
+  rm -f "${APP_DIR}/credentials.json"
+  if [[ -n "${TMP_BIN}" && -d "${TMP_BIN}" ]]; then
+    rm -rf "${TMP_BIN}"
+  fi
+}
+
 do_build() {
   mkdir -p "$(dirname "${IPA_PATH}")"
   cd "${APP_DIR}"
+  trap cleanup_creds EXIT
+  # Ensure Xcode's exportArchive resolves Apple's /usr/bin/rsync (not Homebrew rsync 3.x, which rejects -E).
+  TMP_BIN="$(mktemp -d)"
+  ln -s /usr/bin/rsync "${TMP_BIN}/rsync"
+  export PATH="${TMP_BIN}:${PATH}"
+  echo "==> Preparing Apple-ID-free local signing credentials (${APP_IDENTIFIER})"
+  uv run --with pyjwt --with cryptography python3 "${APP_DIR}/scripts/ensure-ios-signing.py" \
+    --app-dir "${APP_DIR}" \
+    --bundle-id "${APP_IDENTIFIER}"
   echo "==> Building ${APP_IDENTIFIER} (${PROFILE}) -> ${IPA_PATH}"
   bun x eas-cli build \
     --platform ios \
@@ -47,6 +67,8 @@ do_build() {
     --local \
     --non-interactive \
     --output "${IPA_PATH}"
+  cleanup_creds
+  trap - EXIT
   echo "==> Built: ${IPA_PATH}"
 }
 
