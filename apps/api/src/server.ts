@@ -93,6 +93,14 @@ const authRoutes = Layer.effectDiscard(
     }
     const auth = maybeAuth.value;
     const sessions = yield* ServiceSessions.Sessions;
+    yield* router.add('GET', '/api/auth/providers', () =>
+      Effect.succeed(
+        HttpServerResponse.jsonUnsafe({
+          appleNative: true,
+          appleWeb: auth.appleWebEnabled,
+        }),
+      ),
+    );
     yield* router.add('GET', '/api/auth/household', (request) =>
       Effect.gen(function* () {
         const resolved = yield* Effect.exit(actors.fromHeaders(request.headers));

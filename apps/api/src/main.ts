@@ -87,12 +87,30 @@ const app = (more: ReadonlyArray<TestPackage>) =>
         // BetterAuth matches the default HTTPS port separately from explicit ports.
         ...(tailnet ? [`https://${tailnet}`, `https://${tailnet}:*`] : []),
       ];
+      const appleClientId = yield* Config.option(Config.String('APPLE_CLIENT_ID'));
+      const appleClientSecret = yield* Config.option(Config.String('APPLE_CLIENT_SECRET'));
+      const appleBundleIdsRaw = yield* Config.option(Config.String('APPLE_APP_BUNDLE_IDS'));
+      const parsedBundleIds = Option.match(appleBundleIdsRaw, {
+        onNone: () => BetterAuth.defaultAppleBundleIds,
+        onSome: (raw) => {
+          const ids = raw
+            .split(',')
+            .map((id) => id.trim())
+            .filter(Boolean);
+          return ids.length > 0 ? ids : BetterAuth.defaultAppleBundleIds;
+        },
+      });
       const authLayer = BetterAuth.AuthBetterAuth({
         databasePath: authDatabasePath(databasePath),
         secret: BetterAuth.resolveAuthSecret(databasePath, Option.getOrUndefined(explicitSecret)),
         baseURL,
         allowLocalhostOrigins: !production,
         ...(trustedOrigins.length > 0 ? { trustedOrigins } : {}),
+        apple: {
+          clientId: Option.getOrUndefined(appleClientId),
+          clientSecret: Option.getOrUndefined(appleClientSecret),
+          appBundleIdentifiers: parsedBundleIds,
+        },
       });
       const actors = (production ? ActorsLive : BetterAuth.ActorsDevWithAuth).pipe(
         Layer.provideMerge(authLayer),

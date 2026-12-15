@@ -12,12 +12,13 @@ import { HttpServer } from 'effect/http';
 
 import { api } from '@/server';
 
-function authTestServer() {
+function authTestServer(apple?: BetterAuth.AuthConfig['apple']) {
   const authLayer = BetterAuth.AuthBetterAuth({
     databasePath: ':memory:',
     secret: BetterAuth.resolveAuthSecret(':memory:'),
     baseURL: 'http://127.0.0.1:4000',
     allowLocalhostOrigins: true,
+    ...(apple ? { apple } : {}),
   });
   const actors = BetterAuth.ActorsBetterAuth(() =>
     Effect.die(new TypesSessionEnded.SessionEnded({ code: TypesSessionEnded.sessionEndedCode })),
@@ -30,7 +31,10 @@ function authTestServer() {
   );
 }
 
-function makeNativeClient(origin: string) {
+function makeNativeClient(
+  origin: string,
+  extra?: Pick<AuthClient.AuthClientNativeOptions, 'isAppleAvailable' | 'requestAppleCredential'>,
+) {
   let storedToken: string | null = null;
   const changes: { email: string | null; token: string | null }[] = [];
   const layer = AuthClient.AuthClientNative({
@@ -43,12 +47,27 @@ function makeNativeClient(origin: string) {
     onAuthChanged: (user, token) => {
       changes.push({ email: user?.email ?? null, token });
     },
+    ...extra,
   });
   return {
     layer,
     getToken: () => storedToken,
     changes,
   };
+}
+
+function makeFakeAppleJwt(sub: string, email: string): string {
+  const header = Buffer.from(JSON.stringify({ alg: 'RS256', typ: 'JWT' })).toString('base64url');
+  const payload = Buffer.from(
+    JSON.stringify({
+      iss: 'https://appleid.apple.com',
+      aud: 'dev.eggdev.fond',
+      sub,
+      email,
+      email_verified: true,
+    }),
+  ).toString('base64url');
+  return `${header}.${payload}.test-signature`;
 }
 
 test('household routes and fond seed require sign-in, and AuthClientNative completes Bearer sign-up and household join', async () => {
@@ -146,5 +165,92 @@ test('household routes and fond seed require sign-in, and AuthClientNative compl
         expect(userB.getToken()).toBeNull();
       }),
     ).pipe(Effect.provide(authTestServer())),
+  );
+});
+
+test('GET /api/auth/providers reports appleNative and appleWeb flags without authentication', async () => {
+  await Effect.runPromise(
+    HttpServer.addressFormattedWith((origin) =>
+      Effect.gen(function* () {
+        const res = yield* Effect.promise(() => fetch(`${origin}/api/auth/providers`));
+        expect(res.status).toBe(200);
+        expect(yield* Effect.promise(() => res.json())).toEqual({
+          appleNative: true,
+          appleWeb: false,
+        });
+      }),
+    ).pipe(Effect.provide(authTestServer())),
+  );
+
+  await Effect.runPromise(
+    HttpServer.addressFormattedWith((origin) =>
+      Effect.gen(function* () {
+        const res = yield* Effect.promise(() => fetch(`${origin}/api/auth/providers`));
+        expect(res.status).toBe(200);
+        expect(yield* Effect.promise(() => res.json())).toEqual({
+          appleNative: true,
+          appleWeb: true,
+        });
+      }),
+    ).pipe(
+      Effect.provide(
+        authTestServer({
+          clientId: 'dev.eggdev.fond.web',
+          clientSecret: 'test-apple-client-secret',
+        }),
+      ),
+    ),
+  );
+});
+
+test('AuthClientNative completes Sign in with Apple idToken flow and handles user cancellation', async () => {
+  await Effect.runPromise(
+    HttpServer.addressFormattedWith((origin) =>
+      Effect.gen(function* () {
+        const appleToken = makeFakeAppleJwt('apple-native-1', 'apple-user@example.com');
+        const native = makeNativeClient(origin, {
+          isAppleAvailable: () => Promise.resolve(true),
+          requestAppleCredential: () =>
+            Promise.resolve({
+              idToken: appleToken,
+              firstName: 'Grace',
+              lastName: 'Hopper',
+              email: 'apple-user@example.com',
+            }),
+        });
+
+        const signedIn = yield* Effect.gen(function* () {
+          const client = yield* UiAuth.AuthClient;
+          expect(yield* client.isAppleAvailable()).toBe(true);
+          const result = yield* client.signInWithApple();
+          expect(result.ok).toBe(true);
+          if (!result.ok) {
+            return null;
+          }
+          expect(result.user.name).toBe('Grace Hopper');
+          expect(result.user.email).toBe('apple-user@example.com');
+          expect(result.user.organizationId.length).toBeGreaterThan(0);
+          return Option.getOrThrow(yield* client.getSession());
+        }).pipe(Effect.provide(native.layer));
+
+        expect(native.getToken()).toBeTruthy();
+        expect(signedIn?.email).toBe('apple-user@example.com');
+
+        const cancelled = makeNativeClient(origin, {
+          isAppleAvailable: () => Promise.resolve(true),
+          requestAppleCredential: () => Promise.resolve(null),
+        });
+        const cancelResult = yield* UiAuth.AuthClient.use((client) =>
+          client.signInWithApple(),
+        ).pipe(Effect.provide(cancelled.layer));
+        expect(cancelResult).toEqual({ ok: false, cancelled: true, message: '' });
+      }),
+    ).pipe(
+      Effect.provide(
+        authTestServer({
+          verifyIdToken: () => Promise.resolve(true),
+        }),
+      ),
+    ),
   );
 });

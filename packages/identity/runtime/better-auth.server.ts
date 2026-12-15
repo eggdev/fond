@@ -3,20 +3,28 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 
 import { devActor } from '@repo/identity/config/dev';
+import * as Household from '@repo/identity/runtime/household.server';
 import { Actors } from '@repo/identity/service/actors';
 import type { RequestHeaders } from '@repo/identity/service/actors';
 import { Auth } from '@repo/identity/service/auth';
 import type { Actor } from '@repo/identity/types/actor';
-import type {
-  HouseholdInfo,
-  HouseholdMember,
-  JoinHouseholdResult,
-} from '@repo/identity/types/auth';
 import { betterAuth } from 'better-auth';
 import { getMigrations } from 'better-auth/db/migration';
 import { bearer } from 'better-auth/plugins/bearer';
-import { Clock, Data, Effect, Layer, Option } from 'effect';
+import { Effect, Layer, Option } from 'effect';
 import { SecureRandom } from 'effect/crypto';
+
+export const defaultAppleBundleIds: ReadonlyArray<string> = [
+  'dev.eggdev.fond',
+  'dev.eggdev.fond.dev',
+];
+
+export type AuthAppleConfig = {
+  readonly clientId?: string | undefined;
+  readonly clientSecret?: string | undefined;
+  readonly appBundleIdentifiers?: ReadonlyArray<string> | undefined;
+  readonly verifyIdToken?: ((token: string, nonce?: string) => Promise<boolean>) | undefined;
+};
 
 export type AuthConfig = {
   /** Path to the SQLite database file, or `':memory:'` for tests. */
@@ -29,6 +37,8 @@ export type AuthConfig = {
   readonly trustedOrigins?: ReadonlyArray<string>;
   /** Allow loopback/localhost origins (for development and local tests only; false in production). */
   readonly allowLocalhostOrigins?: boolean;
+  /** Optional Sign in with Apple settings (native bundle IDs + optional Web OAuth credentials). */
+  readonly apple?: AuthAppleConfig | undefined;
 };
 
 /**
@@ -83,44 +93,13 @@ function readOrganizationId(value: object): string | undefined {
   return typeof field === 'string' && field.length > 0 ? field : undefined;
 }
 
-const INVITE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-
-function generateInviteCode(): string {
-  const bytes = SecureRandom.randomBytesUnsafe(6);
-  let suffix = '';
-  for (const byte of bytes) {
-    suffix += INVITE_ALPHABET[byte & 31] ?? 'A';
+function resolveUserName(name: string | undefined, email: string | undefined): string {
+  const trimmed = name?.trim() ?? '';
+  if (trimmed.length > 0) {
+    return trimmed;
   }
-  return `FOND-${suffix}`;
-}
-
-class InviteCodeGenerationError extends Data.TaggedError('InviteCodeGenerationError')<{
-  readonly organizationId: string;
-}> {}
-
-function ensureInviteCode(
-  sqlite: SqliteDatabase,
-  organizationId: string,
-  now: number,
-): string | undefined {
-  const selectStmt = sqlite.query<{ invite_code: string }, [string]>(
-    'SELECT invite_code FROM household_invite WHERE organization_id = ?',
-  );
-  const existing = selectStmt.get(organizationId);
-  if (existing) {
-    return existing.invite_code;
-  }
-  const insertStmt = sqlite.query<null, [string, string, number]>(
-    'INSERT OR IGNORE INTO household_invite (organization_id, invite_code, created_at) VALUES (?, ?, ?)',
-  );
-  for (let attempt = 0; attempt < 8; attempt += 1) {
-    insertStmt.run(organizationId, generateInviteCode(), now);
-    const inserted = selectStmt.get(organizationId);
-    if (inserted) {
-      return inserted.invite_code;
-    }
-  }
-  return undefined;
+  const localPart = email?.split('@')[0]?.trim() ?? '';
+  return localPart.length > 0 ? localPart : 'Member';
 }
 
 function defaultTrustedOrigins(baseURL?: string, allowLocalhost = true): string[] {
@@ -131,6 +110,27 @@ function defaultTrustedOrigins(baseURL?: string, allowLocalhost = true): string[
     origins.push(new URL(baseURL).origin);
   }
   return origins;
+}
+
+function resolveAppleOptions(apple?: AuthAppleConfig) {
+  const bundleIds =
+    apple?.appBundleIdentifiers && apple.appBundleIdentifiers.length > 0
+      ? [...apple.appBundleIdentifiers]
+      : [...defaultAppleBundleIds];
+  const primaryBundleId = bundleIds[0] ?? 'dev.eggdev.fond';
+  const clientId = apple?.clientId?.trim() || undefined;
+  const clientSecret = apple?.clientSecret?.trim() || undefined;
+  const audience = [...new Set([...bundleIds, ...(clientId ? [clientId] : [])])];
+  return {
+    webEnabled: Boolean(clientId && clientSecret),
+    provider: {
+      clientId: clientId ?? primaryBundleId,
+      clientSecret: clientSecret ?? '',
+      appBundleIdentifier: primaryBundleId,
+      audience,
+      ...(apple?.verifyIdToken ? { verifyIdToken: apple.verifyIdToken } : {}),
+    },
+  };
 }
 
 /**
@@ -157,17 +157,23 @@ export function AuthBetterAuth(config: AuthConfig) {
         (db) => Effect.sync(() => db.close()),
       );
 
+      const appleOptions = resolveAppleOptions(config.apple);
+
       const auth = betterAuth({
         database: sqlite,
         secret: config.secret,
         ...(config.baseURL ? { baseURL: config.baseURL } : {}),
         basePath: '/api/auth',
         trustedOrigins: [
+          'https://appleid.apple.com',
           ...defaultTrustedOrigins(config.baseURL, config.allowLocalhostOrigins ?? true),
           ...(config.trustedOrigins ?? []),
         ],
         emailAndPassword: {
           enabled: true,
+        },
+        socialProviders: {
+          apple: appleOptions.provider,
         },
         plugins: [bearer()],
         user: {
@@ -184,9 +190,11 @@ export function AuthBetterAuth(config: AuthConfig) {
             create: {
               before: (created) => {
                 const organizationId = readOrganizationId(created) ?? SecureRandom.uuidV4Unsafe();
+                const name = resolveUserName(created.name, created.email);
                 return Promise.resolve({
                   data: {
                     ...created,
+                    name,
                     organizationId,
                   },
                 });
@@ -198,15 +206,7 @@ export function AuthBetterAuth(config: AuthConfig) {
 
       const migrations = yield* Effect.tryPromise(() => getMigrations(auth.options));
       yield* Effect.tryPromise(() => migrations.runMigrations());
-      yield* Effect.sync(() => {
-        sqlite.run(`
-          CREATE TABLE IF NOT EXISTS household_invite (
-            organization_id TEXT PRIMARY KEY,
-            invite_code TEXT NOT NULL UNIQUE,
-            created_at INTEGER NOT NULL
-          )
-        `);
-      });
+      yield* Effect.sync(() => Household.initHouseholdTable(sqlite));
 
       const sessionFromHeaders = (headers: RequestHeaders) =>
         Effect.tryPromise(() => auth.api.getSession({ headers: toWebHeaders(headers) })).pipe(
@@ -219,69 +219,12 @@ export function AuthBetterAuth(config: AuthConfig) {
           }),
         );
 
-      const householdInfo = (actor: Actor): Effect.Effect<HouseholdInfo, unknown> =>
-        Effect.gen(function* () {
-          const now = yield* Clock.currentTimeMillis;
-          const inviteCode = yield* Effect.try(() =>
-            ensureInviteCode(sqlite, actor.organizationId, now),
-          );
-          if (inviteCode === undefined) {
-            return yield* new InviteCodeGenerationError({
-              organizationId: actor.organizationId,
-            });
-          }
-          const rows = yield* Effect.try(() =>
-            sqlite
-              .query<HouseholdMember, [string]>(
-                'SELECT id, name, email FROM "user" WHERE organizationId = ? ORDER BY name ASC, email ASC',
-              )
-              .all(actor.organizationId),
-          );
-          return {
-            organizationId: actor.organizationId,
-            inviteCode,
-            members: rows.map((row) => ({
-              id: row.id,
-              name: row.name,
-              email: row.email,
-            })),
-          };
-        });
-
-      const joinHousehold = (
-        userId: string,
-        rawCode: string,
-      ): Effect.Effect<JoinHouseholdResult, unknown> =>
-        Effect.try(() => {
-          const normalized = rawCode.trim().toUpperCase();
-          if (!normalized) {
-            return {
-              ok: false,
-              message: 'Invite code not found. Check the code and try again.',
-            };
-          }
-          const invite = sqlite
-            .query<{ organization_id: string }, [string]>(
-              'SELECT organization_id FROM household_invite WHERE invite_code = ?',
-            )
-            .get(normalized);
-          if (!invite) {
-            return {
-              ok: false,
-              message: 'Invite code not found. Check the code and try again.',
-            };
-          }
-          sqlite
-            .query<null, [string, string]>('UPDATE "user" SET organizationId = ? WHERE id = ?')
-            .run(invite.organization_id, userId);
-          return { ok: true, organizationId: invite.organization_id };
-        });
-
       return Auth.of({
         handleRequest: (request) => Effect.tryPromise(() => auth.handler(request)),
         sessionFromHeaders,
-        householdInfo,
-        joinHousehold,
+        householdInfo: (actor) => Household.readHouseholdInfo(sqlite, actor),
+        joinHousehold: (userId, rawCode) => Household.joinHouseholdByCode(sqlite, userId, rawCode),
+        appleWebEnabled: appleOptions.webEnabled,
       });
     }),
   );

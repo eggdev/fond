@@ -44,6 +44,8 @@ function authLayerFor(user: Option.Option<AuthUser>) {
     signUp: () => Effect.succeed({ ok: false, message: 'Unavailable' }),
     signIn: () => Effect.succeed({ ok: false, message: 'Unavailable' }),
     signOut: () => Effect.void,
+    isAppleAvailable: () => Effect.succeed(false),
+    signInWithApple: () => Effect.succeed({ ok: false, message: 'Unavailable' }),
     getHouseholdInfo: () => Effect.succeed(Option.none()),
     joinHousehold: () => Effect.succeed({ ok: false, message: 'Unavailable' }),
   });

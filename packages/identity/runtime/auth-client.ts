@@ -1,9 +1,8 @@
+import * as AuthHttp from '@repo/identity/runtime/auth-http';
 import type {
+  AppleSignInCredential,
   AuthResult,
   AuthUser,
-  HouseholdInfo,
-  HouseholdMember,
-  JoinHouseholdResult,
   SignInInput,
   SignUpInput,
 } from '@repo/identity/types/auth';
@@ -19,183 +18,9 @@ export type AuthClientNativeOptions = {
   readonly getToken: () => Promise<string | null>;
   readonly setToken: (token: string | null) => Promise<void>;
   readonly onAuthChanged?: (user: AuthUser | null, token: string | null) => void;
+  readonly isAppleAvailable?: (() => Promise<boolean>) | undefined;
+  readonly requestAppleCredential?: (() => Promise<AppleSignInCredential | null>) | undefined;
 };
-
-function isRecord(value: unknown): value is globalThis.Record<string, unknown> {
-  return typeof value === 'object' && value !== null;
-}
-
-function readString(record: globalThis.Record<string, unknown>, key: string): string | undefined {
-  const field = record[key];
-  return typeof field === 'string' ? field : undefined;
-}
-
-function parseUser(value: unknown): AuthUser | undefined {
-  if (!isRecord(value)) {
-    return undefined;
-  }
-  const id = readString(value, 'id');
-  const email = readString(value, 'email');
-  if (!id || !email) {
-    return undefined;
-  }
-  return {
-    id,
-    name: readString(value, 'name') ?? email,
-    email,
-    organizationId: readString(value, 'organizationId') ?? id,
-  };
-}
-
-function parseHouseholdMember(value: unknown): HouseholdMember | undefined {
-  if (!isRecord(value)) {
-    return undefined;
-  }
-  const id = readString(value, 'id');
-  const email = readString(value, 'email');
-  if (!id || !email) {
-    return undefined;
-  }
-  return {
-    id,
-    name: readString(value, 'name') ?? email,
-    email,
-  };
-}
-
-function parseHouseholdInfo(value: unknown): HouseholdInfo | undefined {
-  if (!isRecord(value)) {
-    return undefined;
-  }
-  const organizationId = readString(value, 'organizationId');
-  const inviteCode = readString(value, 'inviteCode');
-  const rawMembers = value['members'];
-  if (!organizationId || !inviteCode || !globalThis.Array.isArray(rawMembers)) {
-    return undefined;
-  }
-  const members: HouseholdMember[] = [];
-  for (const item of rawMembers) {
-    const member = parseHouseholdMember(item);
-    if (member) {
-      members.push(member);
-    }
-  }
-  return { organizationId, inviteCode, members };
-}
-
-function parseErrorMessage(payload: unknown, fallback: string): string {
-  if (isRecord(payload)) {
-    const message = readString(payload, 'message') ?? readString(payload, 'error');
-    if (message && message.length > 0) {
-      return message;
-    }
-  }
-  return fallback;
-}
-
-function extractAuthToken(response: Response, payload: unknown): string | null {
-  const headerToken = response.headers.get('set-auth-token')?.trim();
-  if (headerToken) {
-    return headerToken;
-  }
-  const bodyToken = isRecord(payload) ? readString(payload, 'token')?.trim() : undefined;
-  return bodyToken && bodyToken.length > 0 ? bodyToken : null;
-}
-
-async function readJson(response: Response): Promise<unknown> {
-  try {
-    return await response.json();
-  } catch {
-    return null;
-  }
-}
-
-type PostAuthOutcome =
-  | { readonly ok: true; readonly user: AuthUser; readonly token: string | null }
-  | { readonly ok: false; readonly message: string };
-
-async function postAuth(
-  url: string,
-  body: object,
-  fallback: string,
-  init: RequestInit,
-): Promise<PostAuthOutcome> {
-  try {
-    const response = await fetch(url, {
-      ...init,
-      method: 'POST',
-      headers: { 'content-type': 'application/json', ...init.headers },
-      body: JSON.stringify(body),
-    });
-    const payload = await readJson(response);
-    if (!response.ok) {
-      return { ok: false, message: parseErrorMessage(payload, fallback) };
-    }
-    const user = isRecord(payload) ? parseUser(payload['user']) : undefined;
-    if (!user) {
-      return { ok: false, message: fallback };
-    }
-    return { ok: true, user, token: extractAuthToken(response, payload) };
-  } catch {
-    return { ok: false, message: 'Could not reach the authentication server.' };
-  }
-}
-
-async function fetchHouseholdInfo(
-  url: string,
-  init: RequestInit,
-): Promise<Option.Option<HouseholdInfo>> {
-  try {
-    const response = await fetch(url, { ...init, method: 'GET' });
-    if (!response.ok) {
-      return Option.none();
-    }
-    const info = parseHouseholdInfo(await readJson(response));
-    return info ? Option.some(info) : Option.none();
-  } catch {
-    return Option.none();
-  }
-}
-
-async function postJoinHousehold(
-  url: string,
-  inviteCode: string,
-  init: RequestInit,
-): Promise<JoinHouseholdResult> {
-  try {
-    const response = await fetch(url, {
-      ...init,
-      method: 'POST',
-      headers: { 'content-type': 'application/json', ...init.headers },
-      body: JSON.stringify({ inviteCode }),
-    });
-    const payload = await readJson(response);
-    if (!response.ok) {
-      return {
-        ok: false,
-        message: parseErrorMessage(
-          payload,
-          'Could not join household. Check the invite code and try again.',
-        ),
-      };
-    }
-    const organizationId = isRecord(payload) ? readString(payload, 'organizationId') : undefined;
-    if (!organizationId) {
-      return {
-        ok: false,
-        message: 'Could not join household. Check the invite code and try again.',
-      };
-    }
-    return { ok: true, organizationId };
-  } catch {
-    return { ok: false, message: 'Could not reach the authentication server.' };
-  }
-}
-
-function bearerHeaders(token: string | null): globalThis.Record<string, string> {
-  const trimmed = token?.trim() ?? '';
-  return trimmed.length > 0 ? { authorization: `Bearer ${trimmed}` } : {};
-}
 
 /**
  * Browser `AuthClient` Layer that talks to the same-origin BetterAuth routes
@@ -206,7 +31,7 @@ export function AuthClientWeb(basePath = '/api/auth', options?: AuthClientWebOpt
   const credentialsInit: RequestInit = { credentials: 'include' };
 
   const submit = async (url: string, body: object, fallback: string): Promise<AuthResult> => {
-    const outcome = await postAuth(url, body, fallback, credentialsInit);
+    const outcome = await AuthHttp.postAuth(url, body, fallback, credentialsInit);
     if (!outcome.ok) {
       return outcome;
     }
@@ -225,8 +50,8 @@ export function AuthClientWeb(basePath = '/api/auth', options?: AuthClientWebOpt
           if (!response.ok) {
             return Option.none();
           }
-          const payload = await readJson(response);
-          const user = isRecord(payload) ? parseUser(payload['user']) : undefined;
+          const payload = await AuthHttp.readJson(response);
+          const user = AuthHttp.isRecord(payload) ? AuthHttp.parseUser(payload['user']) : undefined;
           return user ? Option.some(user) : Option.none();
         } catch {
           return Option.none();
@@ -236,6 +61,12 @@ export function AuthClientWeb(basePath = '/api/auth', options?: AuthClientWebOpt
       Effect.promise(() => submit(`${basePath}/sign-up/email`, input, 'Could not create account.')),
     signIn: (input: SignInInput) =>
       Effect.promise(() => submit(`${basePath}/sign-in/email`, input, 'Could not sign in.')),
+    isAppleAvailable: () =>
+      Effect.promise(() => AuthHttp.fetchAppleWebEnabled(`${basePath}/providers`, credentialsInit)),
+    signInWithApple: () =>
+      Effect.promise(() =>
+        AuthHttp.postAppleWebSignIn(`${basePath}/sign-in/social`, credentialsInit),
+      ),
     signOut: () =>
       Effect.promise(async () => {
         try {
@@ -251,10 +82,10 @@ export function AuthClientWeb(basePath = '/api/auth', options?: AuthClientWebOpt
         options?.onAuthChanged?.(null);
       }),
     getHouseholdInfo: () =>
-      Effect.promise(() => fetchHouseholdInfo(`${basePath}/household`, credentialsInit)),
+      Effect.promise(() => AuthHttp.fetchHouseholdInfo(`${basePath}/household`, credentialsInit)),
     joinHousehold: (inviteCode: string) =>
       Effect.promise(() =>
-        postJoinHousehold(`${basePath}/household/join`, inviteCode, credentialsInit),
+        AuthHttp.postJoinHousehold(`${basePath}/household/join`, inviteCode, credentialsInit),
       ),
   });
 }
@@ -268,8 +99,8 @@ export function AuthClientNative(options: AuthClientNativeOptions) {
 
   const submit = async (url: string, body: object, fallback: string): Promise<AuthResult> => {
     const existingToken = await options.getToken();
-    const outcome = await postAuth(url, body, fallback, {
-      headers: bearerHeaders(existingToken),
+    const outcome = await AuthHttp.postAuth(url, body, fallback, {
+      headers: AuthHttp.bearerHeaders(existingToken),
     });
     if (!outcome.ok) {
       return outcome;
@@ -291,13 +122,13 @@ export function AuthClientNative(options: AuthClientNativeOptions) {
           }
           const response = await fetch(`${base}/get-session`, {
             method: 'GET',
-            headers: bearerHeaders(token),
+            headers: AuthHttp.bearerHeaders(token),
           });
           if (!response.ok) {
             return Option.none();
           }
-          const payload = await readJson(response);
-          const user = isRecord(payload) ? parseUser(payload['user']) : undefined;
+          const payload = await AuthHttp.readJson(response);
+          const user = AuthHttp.isRecord(payload) ? AuthHttp.parseUser(payload['user']) : undefined;
           return user ? Option.some(user) : Option.none();
         } catch {
           return Option.none();
@@ -307,6 +138,37 @@ export function AuthClientNative(options: AuthClientNativeOptions) {
       Effect.promise(() => submit(`${base}/sign-up/email`, input, 'Could not create account.')),
     signIn: (input: SignInInput) =>
       Effect.promise(() => submit(`${base}/sign-in/email`, input, 'Could not sign in.')),
+    isAppleAvailable: () =>
+      Effect.promise(async () => {
+        try {
+          return (await options.isAppleAvailable?.()) ?? false;
+        } catch {
+          return false;
+        }
+      }),
+    signInWithApple: () =>
+      Effect.promise(async (): Promise<AuthResult> => {
+        if (!options.requestAppleCredential) {
+          return {
+            ok: false,
+            message: 'Sign in with Apple is not configured on this device.',
+          };
+        }
+        let cred: AppleSignInCredential | null;
+        try {
+          cred = await options.requestAppleCredential();
+        } catch {
+          return { ok: false, message: 'Could not complete Sign in with Apple.' };
+        }
+        if (cred === null) {
+          return { ok: false, cancelled: true, message: '' };
+        }
+        return submit(
+          `${base}/sign-in/social`,
+          AuthHttp.buildAppleIdTokenPayload(cred),
+          'Could not sign in with Apple.',
+        );
+      }),
     signOut: () =>
       Effect.promise(async () => {
         try {
@@ -314,7 +176,7 @@ export function AuthClientNative(options: AuthClientNativeOptions) {
           if (token && token.trim().length > 0) {
             await fetch(`${base}/sign-out`, {
               method: 'POST',
-              headers: { 'content-type': 'application/json', ...bearerHeaders(token) },
+              headers: { 'content-type': 'application/json', ...AuthHttp.bearerHeaders(token) },
               body: '{}',
             });
           }
@@ -330,13 +192,15 @@ export function AuthClientNative(options: AuthClientNativeOptions) {
         if (!token || token.trim().length === 0) {
           return Option.none();
         }
-        return fetchHouseholdInfo(`${base}/household`, { headers: bearerHeaders(token) });
+        return AuthHttp.fetchHouseholdInfo(`${base}/household`, {
+          headers: AuthHttp.bearerHeaders(token),
+        });
       }),
     joinHousehold: (inviteCode: string) =>
       Effect.promise(async () => {
         const token = await options.getToken();
-        return postJoinHousehold(`${base}/household/join`, inviteCode, {
-          headers: bearerHeaders(token),
+        return AuthHttp.postJoinHousehold(`${base}/household/join`, inviteCode, {
+          headers: AuthHttp.bearerHeaders(token),
         });
       }),
   });

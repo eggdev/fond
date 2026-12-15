@@ -72,11 +72,13 @@
             ]
           }
         }
-      ]
+      ],
+      "expo-apple-authentication"
     ],
     "ios": {
       "bundleIdentifier": "dev.eggdev.fond",
-      "buildNumber": "7",
+      "buildNumber": "8",
+      "usesAppleSignIn": true,
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false,
         "NSAppTransportSecurity": {

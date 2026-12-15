@@ -2,7 +2,7 @@ import { expect, test } from 'bun:test';
 
 import * as Auth from '@features/auth/model/auth';
 import { AppRoute } from '@repo/application/ui/routes';
-import type { AuthUser } from '@repo/identity/types/auth';
+import type { AuthResult, AuthUser } from '@repo/identity/types/auth';
 import * as UiAuth from '@repo/identity/ui/auth';
 import { Effect, Layer, Option } from 'effect';
 import { Component, Router } from 'effect/ui';
@@ -21,7 +21,10 @@ const AuthComponent = Component.define(Auth.authScreenDefinition)
   })
   .pipe(Component.provide(Auth.AuthCommandsLayer));
 
-function makeFakeAuthClient() {
+function makeFakeAuthClient(options?: {
+  readonly appleAvailable?: boolean;
+  readonly signInWithApple?: () => AuthResult;
+}) {
   let current: AuthUser | null = null;
   const users = new Map<string, { password: string; user: AuthUser }>();
   return Layer.succeed(UiAuth.AuthClient)({
@@ -44,6 +47,18 @@ function makeFakeAuthClient() {
         }
         current = entry.user;
         return { ok: true, user: entry.user };
+      }),
+    isAppleAvailable: () => Effect.succeed(options?.appleAvailable ?? false),
+    signInWithApple: () =>
+      Effect.sync(() => {
+        const outcome = options?.signInWithApple?.() ?? {
+          ok: false as const,
+          message: 'Sign in with Apple is not configured in this environment.',
+        };
+        if (outcome.ok) {
+          current = outcome.user;
+        }
+        return outcome;
       }),
     signOut: () =>
       Effect.sync(() => {
@@ -150,6 +165,58 @@ test('ToggledMode switches between sign-in and sign-up in place and clears error
         Layer.mergeAll(
           TestHost.layer(),
           makeFakeAuthClient(),
+          Router.memory({ routes: AppRoute, url: '/sign-in' }),
+        ),
+      ),
+    ),
+  );
+});
+
+test('Apple sign-in succeeds and cancellation clears busy with no error', async () => {
+  let shouldCancel = true;
+  const fakeAuth = makeFakeAuthClient({
+    appleAvailable: true,
+    signInWithApple: () =>
+      shouldCancel
+        ? { ok: false, cancelled: true, message: '' }
+        : {
+            ok: true,
+            user: {
+              id: 'u-apple',
+              name: 'Ada Apple',
+              email: 'ada@privaterelay.appleid.com',
+              organizationId: 'org-apple',
+            },
+          },
+  });
+
+  await Effect.runPromise(
+    Effect.scoped(
+      Effect.gen(function* () {
+        const auth = yield* TestHost.mount(AuthComponent, { mode: 'sign-in' });
+        yield* TestHost.settle;
+        expect(auth.model()?.appleAvailable).toBe(true);
+
+        auth.send(Auth.AuthMessage.ClickedAppleSignIn());
+        yield* TestHost.settle;
+        expect(auth.model()?.busy).toBe(false);
+        expect(auth.model()?.maybeError).toEqual(Option.none());
+        expect(auth.model()?.maybeSignedInEmail).toEqual(Option.none());
+
+        shouldCancel = false;
+        auth.send(Auth.AuthMessage.ClickedAppleSignIn());
+        yield* TestHost.settle;
+        expect(auth.model()?.busy).toBe(false);
+        expect(auth.model()?.maybeError).toEqual(Option.none());
+        expect(auth.model()?.maybeSignedInEmail).toEqual(
+          Option.some('ada@privaterelay.appleid.com'),
+        );
+      }),
+    ).pipe(
+      Effect.provide(
+        Layer.mergeAll(
+          TestHost.layer(),
+          fakeAuth,
           Router.memory({ routes: AppRoute, url: '/sign-in' }),
         ),
       ),

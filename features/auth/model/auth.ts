@@ -12,10 +12,15 @@ export const AuthMessage = UiSchema.TaggedEnum({
   TypedPassword: { value: Schema.String },
   ToggledMode: {},
   Submitted: {},
+  ClickedAppleSignIn: {},
   ClickedSignOut: {},
-  LoadedSession: { maybeEmail: Schema.Option(Schema.String) },
+  LoadedSession: {
+    maybeEmail: Schema.Option(Schema.String),
+    appleAvailable: Schema.Boolean,
+  },
   AuthSucceeded: { email: Schema.String },
   AuthFailed: { message: Schema.String },
+  AppleCancelled: {},
   SignedOut: {},
 });
 
@@ -32,6 +37,7 @@ const AuthAction = Schema.Union([
     email: Schema.String,
     password: Schema.String,
   }),
+  Schema.Struct({ kind: Schema.Literal('sign-in-apple') }),
   Schema.Struct({ kind: Schema.Literal('sign-out') }),
 ]);
 
@@ -48,10 +54,15 @@ class RunAuthAction extends Command.Service<RunAuthAction>()('auth/RunAuthAction
           Match.value(action).pipe(
             Match.discriminatorsExhaustive('kind')({
               'load-session': () =>
-                Effect.map(client.getSession(), (maybeSession) =>
-                  AuthMessage.LoadedSession({
-                    maybeEmail: Option.map(maybeSession, (session) => session.email),
-                  }),
+                Effect.all([client.getSession(), client.isAppleAvailable()], {
+                  concurrency: 'unbounded',
+                }).pipe(
+                  Effect.map(([maybeSession, appleAvailable]) =>
+                    AuthMessage.LoadedSession({
+                      maybeEmail: Option.map(maybeSession, (session) => session.email),
+                      appleAvailable,
+                    }),
+                  ),
                 ),
               'sign-up': ({ name, email, password }) =>
                 Effect.map(client.signUp({ name, email, password }), (result) =>
@@ -65,6 +76,16 @@ class RunAuthAction extends Command.Service<RunAuthAction>()('auth/RunAuthAction
                     ? AuthMessage.AuthSucceeded({ email: result.user.email })
                     : AuthMessage.AuthFailed({ message: result.message }),
                 ),
+              'sign-in-apple': () =>
+                Effect.map(client.signInWithApple(), (result) => {
+                  if (result.ok) {
+                    return AuthMessage.AuthSucceeded({ email: result.user.email });
+                  }
+                  if (result.cancelled) {
+                    return AuthMessage.AppleCancelled();
+                  }
+                  return AuthMessage.AuthFailed({ message: result.message });
+                }),
               'sign-out': () => Effect.as(client.signOut(), AuthMessage.SignedOut()),
             }),
           ),
@@ -84,6 +105,7 @@ export const authScreenDefinition = {
     password: Schema.String,
     loadingSession: Schema.Boolean,
     busy: Schema.Boolean,
+    appleAvailable: Schema.Boolean,
     maybeError: Schema.Option(Schema.String),
     maybeSignedInEmail: Schema.Option(Schema.String),
   }),
@@ -101,6 +123,7 @@ export const authScreenLogic = {
       password: '',
       loadingSession: true,
       busy: false,
+      appleAvailable: false,
       maybeError: Option.none(),
       maybeSignedInEmail: Option.none(),
     }).run(RunAuthAction.make({ action: { kind: 'load-session' } })),
@@ -163,6 +186,15 @@ export const authScreenLogic = {
       );
     },
 
+    ClickedAppleSignIn: ($: Update<typeof AuthDef>) => {
+      if ($.model.busy) {
+        return $.model;
+      }
+      return $.evolve({ busy: true, maybeError: Option.none() }).run(
+        RunAuthAction.make({ action: { kind: 'sign-in-apple' } }),
+      );
+    },
+
     ClickedSignOut: ($: Update<typeof AuthDef>) =>
       $.evolve({ busy: true, maybeError: Option.none() }).run(
         RunAuthAction.make({ action: { kind: 'sign-out' } }),
@@ -170,8 +202,8 @@ export const authScreenLogic = {
 
     LoadedSession: (
       $: Update<typeof AuthDef>,
-      { maybeEmail }: typeof AuthMessage.cases.LoadedSession.Type,
-    ) => $.evolve({ loadingSession: false, maybeSignedInEmail: maybeEmail }),
+      { maybeEmail, appleAvailable }: typeof AuthMessage.cases.LoadedSession.Type,
+    ) => $.evolve({ loadingSession: false, maybeSignedInEmail: maybeEmail, appleAvailable }),
 
     AuthSucceeded: (
       $: Update<typeof AuthDef>,
@@ -188,6 +220,8 @@ export const authScreenLogic = {
       $: Update<typeof AuthDef>,
       { message }: typeof AuthMessage.cases.AuthFailed.Type,
     ) => $.evolve({ busy: false, maybeError: Option.some(message) }),
+
+    AppleCancelled: ($: Update<typeof AuthDef>) => $.evolve({ busy: false }),
 
     SignedOut: ($: Update<typeof AuthDef>) =>
       $.evolve({

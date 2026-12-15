@@ -11,6 +11,7 @@ import * as Auth from '@repo/identity/ui/auth';
 import { Deferred, Effect, Layer, Option, Result } from 'effect';
 import { RouterStack } from 'effect/ui';
 
+import * as AppleAuth from '@/lib/apple-auth';
 import * as AuthStore from '@/lib/auth-store';
 import * as Start from '@/lib/start';
 import { App, routed } from '@/src/app';
@@ -49,6 +50,8 @@ const nativeAuthLifecycle = Effect.gen(function* () {
       baseUrl: `${origin}/api/auth`,
       getToken: AuthStore.getAuthToken,
       setToken: AuthStore.setAuthToken,
+      isAppleAvailable: AppleAuth.isAppleSignInAvailable,
+      requestAppleCredential: AppleAuth.requestAppleCredential,
       onAuthChanged: (user, token) => {
         if (user) {
           Deferred.doneUnsafe(signedIn, Effect.succeed(token));

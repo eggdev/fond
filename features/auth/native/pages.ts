@@ -7,6 +7,7 @@ import * as NativeCard from '@repo/design-system/ui/native/card';
 import { field } from '@repo/design-system/ui/native/field';
 import { screen } from '@repo/design-system/ui/native/screen';
 import { scrollArea } from '@repo/design-system/ui/native/scroll-area';
+import { separator } from '@repo/design-system/ui/native/separator';
 import { skeleton } from '@repo/design-system/ui/native/skeleton';
 import { text } from '@repo/design-system/ui/native/text';
 import { textField } from '@repo/design-system/ui/native/text-field';
@@ -129,6 +130,14 @@ export const AuthScreen = Native.component({
                         size: 'sm',
                         description: model.maybeError.value,
                       }),
+                    model.appleAvailable &&
+                      button(h, {
+                        label: 'Continue with Apple',
+                        variant: 'secondary',
+                        disabled: model.busy,
+                        onPress: Auth.AuthMessage.ClickedAppleSignIn(),
+                      }),
+                    model.appleAvailable && separator(h),
                     isSignUp &&
                       field(h, {
                         label: 'Name',

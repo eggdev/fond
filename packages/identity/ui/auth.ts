@@ -19,6 +19,8 @@ export class AuthClient extends Context.Service<
     readonly getSession: () => Effect.Effect<Option.Option<AuthUser>>;
     readonly signUp: (input: SignUpInput) => Effect.Effect<AuthResult>;
     readonly signIn: (input: SignInInput) => Effect.Effect<AuthResult>;
+    readonly isAppleAvailable: () => Effect.Effect<boolean>;
+    readonly signInWithApple: () => Effect.Effect<AuthResult>;
     readonly signOut: () => Effect.Effect<void>;
     readonly getHouseholdInfo: () => Effect.Effect<Option.Option<HouseholdInfo>>;
     readonly joinHousehold: (inviteCode: string) => Effect.Effect<JoinHouseholdResult>;
@@ -32,6 +34,12 @@ export const AuthClientNoop = Layer.succeed(AuthClient)({
     Effect.succeed({ ok: false, message: 'Sign-up is not configured in this environment.' }),
   signIn: () =>
     Effect.succeed({ ok: false, message: 'Sign-in is not configured in this environment.' }),
+  isAppleAvailable: () => Effect.succeed(false),
+  signInWithApple: () =>
+    Effect.succeed({
+      ok: false,
+      message: 'Sign in with Apple is not configured in this environment.',
+    }),
   signOut: () => Effect.void,
   getHouseholdInfo: () => Effect.succeed(Option.none()),
   joinHousehold: () =>

@@ -20,9 +20,17 @@ export type SignInInput = {
   readonly password: string;
 };
 
+export type AppleSignInCredential = {
+  readonly idToken: string;
+  readonly nonce?: string | undefined;
+  readonly firstName?: string | undefined;
+  readonly lastName?: string | undefined;
+  readonly email?: string | undefined;
+};
+
 export type AuthResult =
   | { readonly ok: true; readonly user: AuthUser }
-  | { readonly ok: false; readonly message: string };
+  | { readonly ok: false; readonly message: string; readonly cancelled?: boolean | undefined };
 
 /** One member belonging to the same household organization. */
 export const HouseholdMember = Schema.Struct({

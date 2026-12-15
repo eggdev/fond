@@ -65,6 +65,40 @@ def ensure_bundle_id(token: str, bundle_id: str, app_name: str) -> str:
     return created["data"]["id"]
 
 
+def ensure_apple_sign_in_capability(token: str, bundle_resource_id: str) -> None:
+    res = asc_request(token, "GET", f"bundleIds/{bundle_resource_id}/bundleIdCapabilities?limit=50")
+    for cap in res.get("data", []):
+        if cap.get("attributes", {}).get("capabilityType") == "APPLE_ID_AUTH":
+            return
+    asc_request(
+        token,
+        "POST",
+        "bundleIdCapabilities",
+        {
+            "data": {
+                "type": "bundleIdCapabilities",
+                "attributes": {
+                    "capabilityType": "APPLE_ID_AUTH",
+                    "settings": [
+                        {
+                            "key": "APPLE_ID_AUTH_APP_CONSENT",
+                            "options": [
+                                {
+                                    "key": "PRIMARY_APP_CONSENT",
+                                    "enabled": True,
+                                }
+                            ],
+                        }
+                    ],
+                },
+                "relationships": {
+                    "bundleId": {"data": {"type": "bundleIds", "id": bundle_resource_id}},
+                },
+            }
+        },
+    )
+
+
 def ensure_profile(token: str, bundle_resource_id: str, cert_id: str, profile_name: str) -> bytes:
     q = urllib.parse.quote(profile_name)
     res = asc_request(token, "GET", f"profiles?filter[name]={q}&include=certificates,bundleId&limit=10")
@@ -116,6 +150,7 @@ def main() -> int:
 
     token = asc_token(api_key)
     bundle_res_id = ensure_bundle_id(token, args.bundle_id, args.app_name)
+    ensure_apple_sign_in_capability(token, bundle_res_id)
     profile_bytes = ensure_profile(token, bundle_res_id, cert_meta["certificateId"], args.profile_name)
 
     app_dir = pathlib.Path(args.app_dir)

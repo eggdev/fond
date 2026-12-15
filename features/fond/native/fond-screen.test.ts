@@ -132,6 +132,8 @@ test('the account section displays user and household info, validates invite cod
         currentUser = null;
         currentHousehold = null;
       }),
+    isAppleAvailable: () => Effect.succeed(false),
+    signInWithApple: () => Effect.succeed({ ok: false, message: 'Not configured' }),
     getHouseholdInfo: () => Effect.sync(() => Option.fromNullishOr(currentHousehold)),
     joinHousehold: (inviteCode) =>
       Effect.sync(() => {

@@ -30,7 +30,8 @@ export default function appConfig({ config }: ConfigContext): ExpoConfig {
     ios: {
       ...config.ios,
       bundleIdentifier: development ? 'dev.eggdev.fond.dev' : 'dev.eggdev.fond',
-      buildNumber: config.ios?.buildNumber ?? '7',
+      buildNumber: config.ios?.buildNumber ?? '8',
+      usesAppleSignIn: true,
       infoPlist: {
         ...config.ios?.infoPlist,
         ITSAppUsesNonExemptEncryption: false,

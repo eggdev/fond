@@ -13,6 +13,8 @@ test('Expo runtime configuration embeds the explicit API origin and preserves pr
       config: { name: 'Clutch', slug: 'clutch', extra: { projectSetting: true } },
     });
     expect(config.extra).toEqual({ apiOrigin: 'https://api.example.com', projectSetting: true });
+    expect(config.ios?.usesAppleSignIn).toBe(true);
+    expect(config.ios?.buildNumber).toBe('8');
   } finally {
     if (previous === undefined) {
       delete process.env['EXPO_PUBLIC_API_ORIGIN'];

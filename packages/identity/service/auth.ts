@@ -21,5 +21,6 @@ export class Auth extends Context.Service<
       userId: string,
       inviteCode: string,
     ) => Effect.Effect<JoinHouseholdResult, unknown>;
+    readonly appleWebEnabled: boolean;
   }
 >()('identity/Auth') {}

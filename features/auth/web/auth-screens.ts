@@ -6,6 +6,7 @@ import { button } from '@repo/design-system/ui/web/button';
 import * as WebCard from '@repo/design-system/ui/web/card';
 import { field } from '@repo/design-system/ui/web/field';
 import { input } from '@repo/design-system/ui/web/input';
+import { separator } from '@repo/design-system/ui/web/separator';
 import { text } from '@repo/design-system/ui/web/text';
 import * as Typography from '@repo/design-system/ui/web/typography';
 import { Option } from 'effect';
@@ -111,6 +112,15 @@ export const AuthScreen = Html.component(Auth.authScreenDefinition)
                         size: 'sm',
                         description: model.maybeError.value,
                       }),
+                    model.appleAvailable &&
+                      button(h, {
+                        label: 'Continue with Apple',
+                        variant: 'secondary',
+                        className: 'w-full',
+                        disabled: model.busy,
+                        onPress: Auth.AuthMessage.ClickedAppleSignIn(),
+                      }).attr('type', 'button'),
+                    model.appleAvailable && separator(h),
                     isSignUp &&
                       field(h, {
                         label: 'Name',
