@@ -82,11 +82,14 @@ def _http_request(
     url: str,
     method: str = "GET",
     body: dict[str, Any] | None = None,
+    extra_headers: dict[str, str] | None = None,
 ) -> tuple[int, dict[str, str], bytes]:
     data = json.dumps(body).encode("utf-8") if body is not None else None
     headers = {"Accept": "application/json"}
     if data is not None:
         headers["Content-Type"] = "application/json"
+    if extra_headers:
+        headers.update(extra_headers)
     req = urllib.request.Request(url, data=data, headers=headers, method=method)
     try:
         with urllib.request.urlopen(req, timeout=15) as resp:
@@ -95,8 +98,13 @@ def _http_request(
         return err.code, dict(err.headers.items()), err.read()
 
 
-def _http_json(url: str, method: str = "GET", body: dict[str, Any] | None = None) -> tuple[int, Any]:
-    status, _, raw = _http_request(url, method=method, body=body)
+def _http_json(
+    url: str,
+    method: str = "GET",
+    body: dict[str, Any] | None = None,
+    extra_headers: dict[str, str] | None = None,
+) -> tuple[int, Any]:
+    status, _, raw = _http_request(url, method=method, body=body, extra_headers=extra_headers)
     return status, json.loads(raw.decode("utf-8"))
 
 
@@ -218,7 +226,7 @@ def test_draft_ballot_is_valid_zero_errors(isolated_env: dict[str, Path]):
 
     # Two-person household weekly macros present
     assert "brendan" in ballot["weekly"]["members"]
-    assert "wife" in ballot["weekly"]["members"]
+    assert "partner" in ballot["weekly"]["members"]
     assert ballot["weekly"]["members"]["brendan"]["avg_protein"] >= 160
     assert ballot["weekly"]["flex_used"] == 1
     assert ballot["weekly"]["flex_allowed"] == 2
@@ -240,7 +248,7 @@ def test_draft_ballot_is_valid_zero_errors(isolated_env: dict[str, Path]):
     for d in ballot["days"]:
         assert d["workout"]["day_id"] is not None
         assert "brendan" in d["totals"]
-        assert "wife" in d["totals"]
+        assert "partner" in d["totals"]
         for m in d["meals"]:
             assert len(m["alternatives"]) >= 1
             assert len(m["alternatives"]) <= 6
@@ -264,7 +272,7 @@ def test_vote_ballot_all_actions_preserve_validity(isolated_env: dict[str, Path]
     b1 = bp.vote_ballot(start, "2026-12-21", "dinner", "brendan", "keep", data_dir=ddir)
     mon_din = next(m for m in b1["days"][0]["meals"] if m["meal"] == "dinner")
     assert mon_din["votes"]["brendan"] == "keep"
-    assert mon_din["votes"]["wife"] is None
+    assert mon_din["votes"]["partner"] is None
     assert b1["errors"] == []
 
     # 2. Swap Monday dinner to smash-burger-bowls (keeps 4 days) — must keep Tue leftover lunch valid!
@@ -272,7 +280,7 @@ def test_vote_ballot_all_actions_preserve_validity(isolated_env: dict[str, Path]
         start,
         "2026-12-21",
         "dinner",
-        "wife",
+        "partner",
         "swap",
         recipe_id="smash-burger-bowls",
         data_dir=ddir,
@@ -280,7 +288,7 @@ def test_vote_ballot_all_actions_preserve_validity(isolated_env: dict[str, Path]
     assert b2["errors"] == []
     mon_din2 = next(m for m in b2["days"][0]["meals"] if m["meal"] == "dinner")
     assert mon_din2["recipe"] == "smash-burger-bowls"
-    assert mon_din2["votes"]["wife"] == "keep"
+    assert mon_din2["votes"]["partner"] == "keep"
     assert mon_din2["votes"]["brendan"] is None  # reset so partner reviews swap
     assert mon_din2["cook"] > mon_din2["servings"]  # still cooking extra for Tue lunch!
 
@@ -308,7 +316,7 @@ def test_vote_ballot_all_actions_preserve_validity(isolated_env: dict[str, Path]
         start,
         "2026-12-23",
         "lunch",
-        "wife",
+        "partner",
         "leftovers",
         leftovers_ref=True,
         data_dir=ddir,
@@ -325,7 +333,7 @@ def test_vote_ballot_all_actions_preserve_validity(isolated_env: dict[str, Path]
         "dinner",
         "brendan",
         "portion",
-        portions={"brendan": 1.5, "wife": 0.9},
+        portions={"brendan": 1.5, "partner": 0.9},
         data_dir=ddir,
     )
     assert b5["errors"] == []
@@ -356,7 +364,7 @@ def test_cravings_search_and_apply(isolated_env: dict[str, Path]):
     # Add craving and immediately swap into Thursday dinner
     res = bp.add_craving(
         start=start,
-        member="wife",
+        member="partner",
         text="creamy pasta",
         date_str="2026-12-24",
         meal="dinner",
@@ -501,7 +509,7 @@ def test_http_server_full_roundtrip(live_server):
 
     # Ensure lifts.jsonl mtime is strictly newer than cached HTML for reliable invalidation
     lifts_file = env["fitness"] / "lifts.jsonl"
-    cached_html = env["blueprint"] / "cache" / "player" / "upper-a.html"
+    cached_html = env["blueprint"] / "cache" / "player" / "brendan__shred-upper-lower-4day" / "upper-a.html"
     future_t = max(time.time(), cached_html.stat().st_mtime) + 2.0
     os.utime(lifts_file, (future_t, future_t))
 
@@ -538,7 +546,7 @@ def test_http_server_full_roundtrip(live_server):
         f"{base_url}/api/ballot/2026-12-21/craving",
         method="POST",
         body={
-            "member": "wife",
+            "member": "partner",
             "text": "smash burger",
             "date": "2026-12-22",
             "meal": "dinner",
@@ -622,3 +630,224 @@ def test_http_server_full_roundtrip(live_server):
 
     code, _, _ = _http_request(f"{base_url}/../scripts/server.py")
     assert code in (403, 404)
+
+
+# ---------------------------------------------------------------- first-class profiles
+
+
+def test_legacy_wife_ballot_reconciles_cleanly(isolated_env: dict[str, Path]):
+    ddir = isolated_env["blueprint"]
+    start = "2026-12-21"
+    ballot = bp.draft_ballot(start, data_dir=ddir)
+
+    # Simulate an older saved ballot with legacy "wife" keys in votes, portions, and members
+    ballot["members"] = [
+        {"id": "brendan", "name": "Brendan", "role": "owner", "portion": 1.25},
+        {"id": "wife", "name": "Wife", "role": "partner", "portion": 0.85},
+    ]
+    for day in ballot["days"]:
+        for slot in day["meals"]:
+            slot["votes"] = {"brendan": "keep", "wife": "keep"}
+            if isinstance(slot.get("portions"), dict):
+                slot["portions"] = {"brendan": slot["portions"]["brendan"], "wife": slot["portions"]["partner"]}
+    bp.save_ballot(ballot, data_dir=ddir)
+
+    # Enriching and voting must handle legacy "wife" without crashing or producing week.check errors
+    reloaded = bp.enrich_ballot(bp.load_ballot(start, ddir), data_dir=ddir)
+    assert reloaded["errors"] == []
+    assert [m["id"] for m in reloaded["members"]] == ["brendan", "partner"]
+    mon_din = next(m for m in reloaded["days"][0]["meals"] if m["meal"] == "dinner")
+    assert mon_din["votes"]["partner"] == "keep"
+    assert "wife" not in mon_din["votes"]
+    assert "partner" in mon_din["portions"]
+    assert "wife" not in mon_din["portions"]
+
+
+def test_profiles_crud_nutrition_sync_and_isolation(live_server):
+    base_url, env = live_server
+
+    # 1. HEAD /api/health returns 200 with empty body and updated CORS headers
+    code, hdrs, raw = _http_request(f"{base_url}/api/health", method="HEAD")
+    assert code == 200
+    assert raw == b""
+    assert "X-Fond-Profile" in hdrs.get("Access-Control-Allow-Headers", "")
+    assert "PATCH" in hdrs.get("Access-Control-Allow-Methods", "")
+    assert "DELETE" in hdrs.get("Access-Control-Allow-Methods", "")
+
+    # 2. GET /api/profiles bootstraps Brendan + Partner and lists both fitness programs
+    code, p_list = _http_json(f"{base_url}/api/profiles")
+    assert code == 200
+    assert [p["id"] for p in p_list["profiles"]] == ["brendan", "partner"]
+    assert p_list["profiles"][0]["setup_complete"] is True
+    assert p_list["profiles"][0]["fitness"]["program_id"] == "shred-upper-lower-4day"
+    assert p_list["profiles"][1]["setup_complete"] is False
+    assert p_list["profiles"][1]["fitness"]["program_id"] == "pilates-sculpt-peloton-4day"
+    prog_ids = {p["id"] for p in p_list["programs"]}
+    assert {"shred-upper-lower-4day", "pilates-sculpt-peloton-4day"}.issubset(prog_ids)
+
+    # Draft an active ballot so we can verify profile CRUD updates ballot members dynamically
+    code, ballot0 = _http_json(f"{base_url}/api/ballot?start=2026-12-21")
+    assert code == 200
+    assert [m["id"] for m in ballot0["members"]] == ["brendan", "partner"]
+    assert all("avatar_color" in m and "initials" in m for m in ballot0["members"])
+
+    # 3. PATCH /api/profiles/partner renames to Sarah, sets setup_complete, syncs kitchen/profile.json
+    code, patched = _http_json(
+        f"{base_url}/api/profiles/partner",
+        method="PATCH",
+        body={
+            "name": "Sarah",
+            "avatar_color": "#7c3aed",
+            "training_kcal": 1850,
+            "rest_kcal": 1700,
+            "protein": 130,
+            "avoid": ["pork", "shellfish"],
+        },
+    )
+    assert code == 200
+    assert patched["ok"] is True
+    assert patched["profile"]["name"] == "Sarah"
+    assert patched["profile"]["initials"] == "S"
+    assert patched["profile"]["avatar_color"] == "#7c3aed"
+    assert patched["profile"]["setup_complete"] is True
+
+    kprof = json.loads((env["kitchen"] / "profile.json").read_text(encoding="utf-8"))
+    assert kprof["people"] == 2
+    assert "shellfish" in kprof["avoid"]
+    sarah_k = next(m for m in kprof["members"] if m["id"] == "partner")
+    assert sarah_k["name"] == "Sarah"
+    assert sarah_k["training_day_targets"]["kcal"] == 1850
+    assert sarah_k["training_day_targets"]["protein"] == 130
+
+    # 4. POST /api/profiles adds a 3rd household member -> synced to kitchen & active ballot!
+    code, created = _http_json(
+        f"{base_url}/api/profiles",
+        method="POST",
+        body={
+            "name": "Alex Rivera",
+            "kcal": 2100,
+            "protein": 155,
+            "portion": 1.0,
+            "program_id": "pilates-sculpt-peloton-4day",
+            "steps_daily": 9000,
+            "avoid": "pork",
+        },
+    )
+    assert code == 200
+    assert created["ok"] is True
+    assert created["profile"]["id"] == "alex-rivera"
+    assert created["profile"]["initials"] == "AR"
+    assert len(created["profiles"]) == 3
+
+    kprof3 = json.loads((env["kitchen"] / "profile.json").read_text(encoding="utf-8"))
+    assert kprof3["people"] == 3
+    assert any(m["id"] == "alex-rivera" for m in kprof3["members"])
+
+    # Active ballot now includes alex-rivera in members, totals, and weekly macros
+    code, ballot3 = _http_json(f"{base_url}/api/ballot?start=2026-12-21")
+    assert code == 200
+    assert [m["id"] for m in ballot3["members"]] == ["brendan", "partner", "alex-rivera"]
+    assert "alex-rivera" in ballot3["weekly"]["members"]
+    assert "alex-rivera" in ballot3["days"][0]["totals"]
+
+    # Re-drafting after Sarah added "shellfish" avoid produces 0 errors and zero shellfish recipes
+    code, redrafted = _http_json(
+        f"{base_url}/api/ballot/draft",
+        method="POST",
+        body={"start": "2026-12-21", "force": True},
+    )
+    assert code == 200
+    assert redrafted["errors"] == []
+    assert [m["id"] for m in redrafted["members"]] == ["brendan", "partner", "alex-rivera"]
+    assert all(
+        m.get("protein_source") != "shrimp"
+        for d in redrafted["days"]
+        for m in d["meals"]
+    )
+
+    # 5. Per-profile isolated check-ins (?profile= vs X-Fond-Profile header)
+    code, ci_b = _http_json(
+        f"{base_url}/api/checkins?profile=brendan",
+        method="POST",
+        body={"date": "2026-12-15", "weight_lb": 186.0, "steps": 10000, "creatine": True},
+    )
+    assert code == 200
+    assert ci_b["blueprint"]["profile_id"] == "brendan"
+
+    code, ci_p = _http_json(
+        f"{base_url}/api/checkins",
+        method="POST",
+        body={"date": "2026-12-15", "weight_lb": 131.5, "steps": 9200, "sleep_hours": 8.0},
+        extra_headers={"X-Fond-Profile": "partner"},
+    )
+    assert code == 200
+    assert ci_p["blueprint"]["profile_id"] == "partner"
+    assert ci_p["blueprint"]["today_checkin"]["weight_lb"] == 131.5
+
+    # Verify check-in files are strictly isolated
+    assert (env["blueprint"] / "checkins.jsonl").is_file()
+    assert (env["blueprint"] / "checkins" / "partner.jsonl").is_file()
+
+    code, bp_b = _http_json(f"{base_url}/api/blueprint?date=2026-12-15&profile=brendan")
+    code2, bp_p = _http_json(f"{base_url}/api/blueprint?date=2026-12-15&profile=partner")
+    assert code == 200 and code2 == 200
+    assert bp_b["today_checkin"]["weight_lb"] == 186.0
+    assert bp_p["today_checkin"]["weight_lb"] == 131.5
+    assert bp_b["today_workout"]["day_id"] == "lower-a"
+    assert bp_p["today_workout"]["day_id"] == "pilates-core"
+    assert "brendan" in bp_p["today_targets"] and "partner" in bp_p["today_targets"]
+
+    # 6. Per-profile isolated programs, lift logs, and player HTML
+    code, prog_b = _http_json(f"{base_url}/api/program?profile=brendan")
+    code2, prog_p = _http_json(f"{base_url}/api/program?profile=partner")
+    assert code == 200 and code2 == 200
+    assert prog_b["program_id"] == "shred-upper-lower-4day"
+    assert prog_p["program_id"] == "pilates-sculpt-peloton-4day"
+    assert prog_p["days"][0]["day_id"] == "sculpt-lower"
+    assert prog_p["days"][0]["player_url"] == "/player/sculpt-lower.html?profile=partner&program=pilates-sculpt-peloton-4day"
+    assert prog_p["days"][0]["peloton_url"] == "/player/sculpt-lower.html?profile=partner&program=pilates-sculpt-peloton-4day&mode=peloton"
+
+    code, lift_p = _http_json(
+        f"{base_url}/api/lifts?profile=partner",
+        method="POST",
+        body={"exercise_id": "goblet-squat", "weight_lb": 15, "reps": "15,15,15", "date": "2026-12-15"},
+    )
+    assert code == 200
+    assert lift_p["progression"]["status"] == "ready_to_increase"
+    assert lift_p["progression"]["recommended_weight_lb"] == 20
+    assert (env["fitness"] / "profiles" / "partner" / "lifts.jsonl").is_file()
+
+    # Brendan's goblet-squat must still be untouched ("new", default 35 lb)
+    code, prog_b2 = _http_json(f"{base_url}/api/program?profile=brendan")
+    assert prog_b2["progression"]["goblet-squat"]["status"] == "new"
+    assert prog_b2["progression"]["goblet-squat"]["recommended_weight_lb"] == 35
+
+    # Partner player HTML reflects partner's bumped load (20 lb) and Pilates program!
+    code, _, p_html = _http_request(
+        f"{base_url}/player/sculpt-lower.html?profile=partner&program=pilates-sculpt-peloton-4day"
+    )
+    assert code == 200
+    assert b"one 20 lb dumbbell" in p_html
+
+    # 7. DELETE profile + refuse deleting last remaining profile + 404 on unknown profile
+    code, del_res = _http_json(f"{base_url}/api/profiles/alex-rivera", method="DELETE")
+    assert code == 200
+    assert del_res["ok"] is True
+    assert [p["id"] for p in del_res["profiles"]] == ["brendan", "partner"]
+
+    kprof2 = json.loads((env["kitchen"] / "profile.json").read_text(encoding="utf-8"))
+    assert kprof2["people"] == 2
+
+    code, _ = _http_json(f"{base_url}/api/profiles/partner", method="DELETE")
+    assert code == 200
+    code, err_last = _http_json(f"{base_url}/api/profiles/brendan", method="DELETE")
+    assert code == 400
+    assert "last" in err_last["error"].lower()
+
+    code, _ = _http_json(f"{base_url}/api/blueprint?profile=nonexistent")
+    assert code == 404
+    code, _ = _http_json(f"{base_url}/api/profiles/nonexistent", method="PATCH", body={"name": "X"})
+    assert code == 404
+    code, _ = _http_json(f"{base_url}/api/profiles/nonexistent", method="DELETE")
+    assert code == 404
+

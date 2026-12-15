@@ -40,9 +40,9 @@
       "allergies": []
     },
     {
-      "id": "wife",
-      "name": "Wife",
-      "role": "partner",
+      "id": "partner",
+      "name": "Partner",
+      "role": "member",
       "targets": {
         "kcal": 1700,
         "protein": 120,

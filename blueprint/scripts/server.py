@@ -35,6 +35,7 @@ import program as fitness_program  # noqa: E402
 WEB_DIR = bp.BLUEPRINT_ROOT / "web"
 
 _BALLOT_ROUTE_RE = re.compile(r"^/api/ballot/([0-9]{4}-[0-9]{2}-[0-9]{2})/(vote|craving|finalize|grocery-check)$")
+_PROFILE_ROUTE_RE = re.compile(r"^/api/profiles/([a-zA-Z0-9_-]+)$")
 _PLAYER_ROUTE_RE = re.compile(r"^/player/([a-z0-9-]+)\.html$")
 
 _PLAYER_LOCK = threading.Lock()
@@ -53,21 +54,34 @@ def _parse_intake_lines(body: dict[str, Any]) -> list[str]:
     return raw_lines
 
 
-def _build_or_get_player_html(day_id: str, data_dir: Path, peloton_mode: bool = False) -> str:
-    """Return follow-along workout HTML for `day_id`, rebuilding if lifts.jsonl or program changed."""
-    config = bp.load_config(data_dir)
-    program_id = config.get("program_id", fitness_program.DEFAULT_PROGRAM_ID)
-    prog = fitness_program.load_program(program_id)
+def _build_or_get_player_html(
+    day_id: str,
+    data_dir: Path,
+    peloton_mode: bool = False,
+    profile_id: str | None = None,
+    program_id: str | None = None,
+) -> str:
+    """Return follow-along workout HTML for `(profile_id, program_id, day_id)`, rebuilding on source mtime changes."""
+    prof = bp.resolve_profile(data_dir, profile_id)
+    pid = prof["id"]
+    resolved_prog_id = (
+        str(program_id).strip()
+        if program_id and str(program_id).strip()
+        else (prof.get("fitness", {}).get("program_id") or fitness_program.DEFAULT_PROGRAM_ID)
+    )
+    prog = fitness_program.load_program(resolved_prog_id)
     if day_id not in prog.get("days", {}):
-        raise FileNotFoundError(f"Unknown workout day_id {day_id!r}")
+        raise FileNotFoundError(f"Unknown workout day_id {day_id!r} for program {resolved_prog_id!r}")
 
-    cache_root = data_dir / "cache" / "player"
+    state_dir = bp.profile_fitness_state_dir(data_dir, pid)
+    cache_key = f"{pid}__{prog['id']}"
+    cache_root = data_dir / "cache" / "player" / cache_key
     day_out_dir = cache_root / day_id
     cached_html = cache_root / f"{day_id}.html"
 
-    lifts_file = fitness_program.lifts_path()
+    lifts_file = fitness_program.lifts_path(state_dir)
     prog_file = fitness_program.PROGRAMS_DIR / (
-        program_id if program_id.endswith(".json") else f"{program_id}.json"
+        resolved_prog_id if resolved_prog_id.endswith(".json") else f"{resolved_prog_id}.json"
     )
     source_mtimes = [
         p.stat().st_mtime for p in (lifts_file, prog_file) if p.is_file()
@@ -83,7 +97,8 @@ def _build_or_get_player_html(day_id: str, data_dir: Path, peloton_mode: bool = 
             result = fitness_program.build_day_session(
                 day_id,
                 out_dir=day_out_dir,
-                program_id=program_id,
+                state_dir=state_dir,
+                program_id=resolved_prog_id,
                 peloton_mode=False,
             )
             html_text = Path(result["html_path"]).read_text(encoding="utf-8")
@@ -128,8 +143,25 @@ class BlueprintHandler(BaseHTTPRequestHandler):
 
     def _send_cors_headers(self) -> None:
         self.send_header("Access-Control-Allow-Origin", "*")
-        self.send_header("Access-Control-Allow-Methods", "GET, POST, PUT, PATCH, DELETE, OPTIONS")
-        self.send_header("Access-Control-Allow-Headers", "Content-Type, Authorization, X-Requested-With")
+        self.send_header("Access-Control-Allow-Methods", "GET, POST, PATCH, DELETE, OPTIONS")
+        self.send_header("Access-Control-Allow-Headers", "Content-Type, X-Fond-Profile, Authorization, X-Requested-With")
+
+    def _extract_profile_id(
+        self,
+        qs: dict[str, list[str]],
+        body: dict[str, Any] | None = None,
+    ) -> str | None:
+        q_val = qs.get("profile", [None])[0]
+        if q_val and str(q_val).strip():
+            return str(q_val).strip()
+        if isinstance(body, dict):
+            b_val = body.get("profile_id") or body.get("profile")
+            if b_val and str(b_val).strip():
+                return str(b_val).strip()
+        h_val = self.headers.get("X-Fond-Profile")
+        if h_val and str(h_val).strip():
+            return str(h_val).strip()
+        return None
 
     def _send_bytes(
         self,
@@ -147,7 +179,8 @@ class BlueprintHandler(BaseHTTPRequestHandler):
             for k, v in extra_headers.items():
                 self.send_header(k, v)
         self.end_headers()
-        self.wfile.write(data)
+        if self.command != "HEAD":
+            self.wfile.write(data)
 
     def _send_json(self, payload: Any, status: int = HTTPStatus.OK) -> None:
         raw = (json.dumps(payload, ensure_ascii=False) + "\n").encode("utf-8")
@@ -187,6 +220,9 @@ class BlueprintHandler(BaseHTTPRequestHandler):
         self.send_header("Content-Length", "0")
         self.end_headers()
 
+    def do_HEAD(self) -> None:  # noqa: N802
+        self.do_GET()
+
     def do_GET(self) -> None:  # noqa: N802
         parsed = urlparse(self.path)
         path = unquote(parsed.path)
@@ -207,13 +243,24 @@ class BlueprintHandler(BaseHTTPRequestHandler):
                 )
                 return
 
+            if path == "/api/profiles":
+                self._send_json(
+                    {
+                        "profiles": bp.load_profiles(ddir),
+                        "programs": fitness_program.list_programs(),
+                    }
+                )
+                return
+
             if path == "/api/blueprint":
                 day_arg = qs.get("date", [None])[0]
-                self._send_json(bp.blueprint_summary(data_dir=ddir, today=day_arg))
+                profile_id = self._extract_profile_id(qs)
+                self._send_json(bp.blueprint_summary(data_dir=ddir, today=day_arg, profile_id=profile_id))
                 return
 
             if path == "/api/program":
-                self._send_json(bp.program_payload(data_dir=ddir))
+                profile_id = self._extract_profile_id(qs)
+                self._send_json(bp.program_for_profile(data_dir=ddir, profile_id=profile_id))
                 return
 
             if path == "/api/ballot":
@@ -254,7 +301,8 @@ class BlueprintHandler(BaseHTTPRequestHandler):
 
             if path == "/calendar.ics":
                 start_arg = qs.get("start", [None])[0]
-                ics_text = bp.generate_calendar_ics(data_dir=ddir, start=start_arg)
+                profile_id = self._extract_profile_id(qs)
+                ics_text = bp.generate_calendar_ics(data_dir=ddir, start=start_arg, profile_id=profile_id)
                 self._send_bytes(
                     ics_text.encode("utf-8"),
                     status=HTTPStatus.OK,
@@ -267,7 +315,15 @@ class BlueprintHandler(BaseHTTPRequestHandler):
             if m_player:
                 day_id = m_player.group(1)
                 peloton_mode = qs.get("mode", [""])[0].lower() == "peloton"
-                html_text = _build_or_get_player_html(day_id, ddir, peloton_mode=peloton_mode)
+                profile_id = self._extract_profile_id(qs)
+                program_id = qs.get("program", [None])[0]
+                html_text = _build_or_get_player_html(
+                    day_id,
+                    ddir,
+                    peloton_mode=peloton_mode,
+                    profile_id=profile_id,
+                    program_id=program_id,
+                )
                 self._send_bytes(
                     html_text.encode("utf-8"),
                     status=HTTPStatus.OK,
@@ -280,7 +336,7 @@ class BlueprintHandler(BaseHTTPRequestHandler):
                 return
 
             self._serve_static(path)
-        except FileNotFoundError as exc:
+        except (FileNotFoundError, bp.ProfileNotFoundError) as exc:
             self._send_error_json(str(exc), status=HTTPStatus.NOT_FOUND)
         except (ValueError, KeyError, catalog.InputError, catalog.Refused) as exc:
             self._send_error_json(str(exc), status=HTTPStatus.BAD_REQUEST)
@@ -290,15 +346,42 @@ class BlueprintHandler(BaseHTTPRequestHandler):
     def do_POST(self) -> None:  # noqa: N802
         parsed = urlparse(self.path)
         path = unquote(parsed.path)
+        qs = parse_qs(parsed.query)
         ddir = self.server.data_dir
 
         try:
             body = self._read_json_body()
 
+            if path == "/api/profiles":
+                prof = bp.create_profile(data_dir=ddir, payload=body)
+                self._send_json(
+                    {
+                        "ok": True,
+                        "profile": prof,
+                        "profiles": bp.load_profiles(ddir),
+                    }
+                )
+                return
+
+            m_prof = _PROFILE_ROUTE_RE.match(path)
+            if m_prof:
+                pid = m_prof.group(1)
+                prof = bp.update_profile(data_dir=ddir, profile_id=pid, payload=body)
+                self._send_json(
+                    {
+                        "ok": True,
+                        "profile": prof,
+                        "profiles": bp.load_profiles(ddir),
+                    }
+                )
+                return
+
             if path == "/api/checkins":
                 day_val = body.get("date") or body.get("day")
-                entry = bp.log_checkin(data_dir=ddir, day=day_val, **body)
-                summary = bp.blueprint_summary(data_dir=ddir, today=day_val)
+                profile_id = self._extract_profile_id(qs, body)
+                clean_fields = {k: v for k, v in body.items() if k not in ("profile_id", "profile")}
+                entry = bp.log_checkin(data_dir=ddir, day=day_val, profile_id=profile_id, **clean_fields)
+                summary = bp.blueprint_summary(data_dir=ddir, today=day_val, profile_id=profile_id)
                 self._send_json({"checkin": entry, "blueprint": summary})
                 return
 
@@ -308,8 +391,11 @@ class BlueprintHandler(BaseHTTPRequestHandler):
                 reps = body.get("reps")
                 if exercise_id is None or weight is None or reps is None:
                     raise ValueError("exercise_id, weight_lb, and reps are required")
+                profile_id = self._extract_profile_id(qs, body)
+                prof = bp.resolve_profile(ddir, profile_id)
+                state_dir = bp.profile_fitness_state_dir(ddir, prof["id"])
                 entry = fitness_program.log_lift(
-                    None,
+                    state_dir,
                     str(exercise_id),
                     float(weight),
                     reps,
@@ -317,15 +403,15 @@ class BlueprintHandler(BaseHTTPRequestHandler):
                     rpe=body.get("rpe"),
                     note=body.get("note"),
                 )
-                cfg = bp.load_config(ddir)
-                prog = fitness_program.load_program(cfg.get("program_id", fitness_program.DEFAULT_PROGRAM_ID))
-                lifts = fitness_program.read_lifts()
+                prog_id = prof.get("fitness", {}).get("program_id") or fitness_program.DEFAULT_PROGRAM_ID
+                prog = fitness_program.load_program(prog_id)
+                lifts = fitness_program.read_lifts(state_dir)
                 progression = fitness_program.exercise_progression(prog, lifts, str(exercise_id))
                 self._send_json(
                     {
                         "logged": entry,
                         "progression": progression,
-                        "program": bp.program_payload(data_dir=ddir),
+                        "program": bp.program_for_profile(data_dir=ddir, profile_id=prof["id"]),
                     }
                 )
                 return
@@ -421,7 +507,56 @@ class BlueprintHandler(BaseHTTPRequestHandler):
                 return
 
             self._send_error_json(f"Unknown API endpoint: {path}", status=HTTPStatus.NOT_FOUND)
-        except FileNotFoundError as exc:
+        except (FileNotFoundError, bp.ProfileNotFoundError) as exc:
+            self._send_error_json(str(exc), status=HTTPStatus.NOT_FOUND)
+        except (ValueError, KeyError, catalog.InputError, catalog.Refused) as exc:
+            self._send_error_json(str(exc), status=HTTPStatus.BAD_REQUEST)
+        except Exception as exc:  # pragma: no cover - safety net for HTTP handler
+            self._send_error_json(f"Internal server error: {exc}", status=HTTPStatus.INTERNAL_SERVER_ERROR)
+
+    def do_PATCH(self) -> None:  # noqa: N802
+        parsed = urlparse(self.path)
+        path = unquote(parsed.path)
+        ddir = self.server.data_dir
+
+        try:
+            body = self._read_json_body()
+            m_prof = _PROFILE_ROUTE_RE.match(path)
+            if m_prof:
+                pid = m_prof.group(1)
+                prof = bp.update_profile(data_dir=ddir, profile_id=pid, payload=body)
+                self._send_json(
+                    {
+                        "ok": True,
+                        "profile": prof,
+                        "profiles": bp.load_profiles(ddir),
+                    }
+                )
+                return
+
+            self._send_error_json(f"Unknown API endpoint: {path}", status=HTTPStatus.NOT_FOUND)
+        except (FileNotFoundError, bp.ProfileNotFoundError) as exc:
+            self._send_error_json(str(exc), status=HTTPStatus.NOT_FOUND)
+        except (ValueError, KeyError, catalog.InputError, catalog.Refused) as exc:
+            self._send_error_json(str(exc), status=HTTPStatus.BAD_REQUEST)
+        except Exception as exc:  # pragma: no cover - safety net for HTTP handler
+            self._send_error_json(f"Internal server error: {exc}", status=HTTPStatus.INTERNAL_SERVER_ERROR)
+
+    def do_DELETE(self) -> None:  # noqa: N802
+        parsed = urlparse(self.path)
+        path = unquote(parsed.path)
+        ddir = self.server.data_dir
+
+        try:
+            m_prof = _PROFILE_ROUTE_RE.match(path)
+            if m_prof:
+                pid = m_prof.group(1)
+                remaining = bp.delete_profile(data_dir=ddir, profile_id=pid)
+                self._send_json({"ok": True, "profiles": remaining})
+                return
+
+            self._send_error_json(f"Unknown API endpoint: {path}", status=HTTPStatus.NOT_FOUND)
+        except (FileNotFoundError, bp.ProfileNotFoundError) as exc:
             self._send_error_json(str(exc), status=HTTPStatus.NOT_FOUND)
         except (ValueError, KeyError, catalog.InputError, catalog.Refused) as exc:
             self._send_error_json(str(exc), status=HTTPStatus.BAD_REQUEST)

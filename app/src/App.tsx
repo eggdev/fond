@@ -6,6 +6,8 @@ import * as SplashScreen from "expo-splash-screen";
 import { StatusBar } from "expo-status-bar";
 import { createBlueprintApi, getDefaultApiOrigin } from "./api";
 import { PlayerModal } from "./components/PlayerModal";
+import { ProfileModal } from "./components/ProfileModal";
+import { ProfilePickerScreen } from "./components/ProfilePickerScreen";
 import { RecipeModal } from "./components/RecipeModal";
 import { SettingsModal } from "./components/SettingsModal";
 import { FondMark, TabIcon } from "./components/TabIcon";
@@ -15,21 +17,23 @@ import { TodayScreen } from "./screens/TodayScreen";
 import { TrainScreen } from "./screens/TrainScreen";
 import {
   loadStoredApiOrigin,
-  loadStoredVoter,
+  loadStoredProfileId,
   saveStoredApiOrigin,
-  saveStoredVoter,
+  saveStoredProfileId,
 } from "./storage";
 import { COLORS, RADII, SPACING, TABULAR_NUMS } from "./theme";
 import type {
   Ballot,
   BlueprintSummary,
   PantrySnapshot,
+  Profile,
+  ProfileId,
+  ProgramMeta,
   ProgramPayload,
   Recipe,
   TabId,
-  VoterId,
 } from "./types";
-import { getMembers, getWeekdayFromIso } from "./utils";
+import { cap, getProfileInitials, getWeekdayFromIso } from "./utils";
 
 void SplashScreen.preventAutoHideAsync().catch(() => {});
 
@@ -42,15 +46,62 @@ const TABS: Array<{ id: TabId; label: string }> = [
 
 type ServerStatus = "unknown" | "online" | "offline";
 
+function makeFallbackProfile(profileId: ProfileId): Profile {
+  const displayName = cap(profileId);
+  return {
+    id: profileId,
+    name: displayName,
+    role: "member",
+    avatar_color: COLORS.accent,
+    initials: getProfileInitials(displayName),
+    setup_complete: true,
+    blueprint: {
+      start_date: "",
+      duration_days: 90,
+      phase: "cut",
+      goals: {
+        deficit_kcal_range: [400, 600],
+        weekly_loss_pct_range: [0.5, 1.0],
+        protein_g_per_lb: 1.0,
+        lifts_per_week: 4,
+        zone2_per_week: 2,
+        steps_daily: 9000,
+        steps_stretch: 11000,
+        sleep_hours_range: [7, 9],
+        creatine_g: 5,
+      },
+    },
+    nutrition: {
+      targets: { kcal: 2000, protein: 150 },
+      portion: 1,
+      avoid: [],
+      allergies: [],
+      training_days: [],
+    },
+    fitness: {
+      program_id: "",
+      training_days: [],
+      zone2_days: [],
+    },
+  };
+}
+
 function FondShell() {
   const insets = useSafeAreaInsets();
 
   const [booted, setBooted] = useState(false);
   const [activeTab, setActiveTab] = useState<TabId>("meals");
-  const [activeVoter, setActiveVoter] = useState<VoterId>("brendan");
+  const [activeProfileId, setActiveProfileId] = useState<ProfileId | null>(null);
   const [customOrigin, setCustomOrigin] = useState<string | null>(null);
   const [serverStatus, setServerStatus] = useState<ServerStatus>("unknown");
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [profileModalOpen, setProfileModalOpen] = useState(false);
+
+  // Profiles & programs state
+  const [profiles, setProfiles] = useState<Profile[]>([]);
+  const [programs, setPrograms] = useState<ProgramMeta[]>([]);
+  const [loadingProfiles, setLoadingProfiles] = useState(false);
+  const [profilesError, setProfilesError] = useState<string | null>(null);
 
   // Domain state
   const [blueprint, setBlueprint] = useState<BlueprintSummary | null>(null);
@@ -82,6 +133,9 @@ function FondShell() {
   // Toast
   const [toast, setToast] = useState<{ message: string; isError: boolean } | null>(null);
   const toastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const settingsTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const activeProfileIdRef = useRef<ProfileId | null>(null);
+  activeProfileIdRef.current = activeProfileId;
 
   const defaultOrigin = useMemo(() => getDefaultApiOrigin(), []);
   const apiOrigin = customOrigin || defaultOrigin;
@@ -99,6 +153,7 @@ function FondShell() {
   useEffect(() => {
     return () => {
       if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+      if (settingsTimerRef.current) clearTimeout(settingsTimerRef.current);
     };
   }, []);
 
@@ -106,12 +161,12 @@ function FondShell() {
   useEffect(() => {
     let cancelled = false;
     async function hydrate() {
-      const [storedVoter, storedOrigin] = await Promise.all([
-        loadStoredVoter(),
+      const [storedProfileId, storedOrigin] = await Promise.all([
+        loadStoredProfileId(),
         loadStoredApiOrigin(),
       ]);
       if (cancelled) return;
-      setActiveVoter(storedVoter);
+      setActiveProfileId(storedProfileId);
       setCustomOrigin(storedOrigin);
       setBooted(true);
       void SplashScreen.hideAsync().catch(() => {});
@@ -122,23 +177,55 @@ function FondShell() {
     };
   }, []);
 
+  const fetchProfiles = useCallback(async () => {
+    setLoadingProfiles(true);
+    try {
+      const data = await api.getProfiles();
+      const nextProfiles = Array.isArray(data.profiles) ? data.profiles : [];
+      const nextPrograms = Array.isArray(data.programs) ? data.programs : [];
+      setProfiles(nextProfiles);
+      setPrograms(nextPrograms);
+      setProfilesError(null);
+      setServerStatus("online");
+
+      // If persisted profile no longer exists on server, return to Profile Picker
+      const currentId = activeProfileIdRef.current;
+      if (currentId && nextProfiles.length > 0 && !nextProfiles.some((p) => p.id === currentId)) {
+        setActiveProfileId(null);
+        void saveStoredProfileId(null);
+      }
+
+      return data;
+    } catch (err) {
+      setServerStatus("offline");
+      setProfilesError(err instanceof Error ? err.message : "Could not load profiles");
+      return null;
+    } finally {
+      setLoadingProfiles(false);
+    }
+  }, [api]);
+
   const fetchBlueprint = useCallback(
-    async (silent = false) => {
+    async (profileId: ProfileId, silent = false) => {
       setLoadingToday(true);
       try {
-        const data = await api.getBlueprint();
+        const data = await api.getBlueprint(profileId);
+        if (activeProfileIdRef.current !== profileId) return null;
         setBlueprint(data);
         setTodayError(null);
         setServerStatus("online");
         return data;
       } catch (err) {
+        if (activeProfileIdRef.current !== profileId) return null;
         setServerStatus("offline");
         if (!silent) {
           setTodayError(err instanceof Error ? err.message : "Could not load Blueprint");
         }
         return null;
       } finally {
-        setLoadingToday(false);
+        if (activeProfileIdRef.current === profileId) {
+          setLoadingToday(false);
+        }
       }
     },
     [api]
@@ -161,28 +248,41 @@ function FondShell() {
     }
   }, [api]);
 
-  const fetchProgram = useCallback(async () => {
-    setLoadingTrain(true);
-    try {
-      const data = await api.getProgram();
-      setProgram(data);
-      setTrainError(null);
-      setServerStatus("online");
-      setSelectedTrainDay((prev) => {
-        if (prev || !data.days?.length) return prev;
-        const todayWd = getWeekdayFromIso(blueprint?.today);
-        const match = data.days.find((d) => d.weekday.toLowerCase() === todayWd);
-        return (match || data.days[0]).weekday.toLowerCase();
-      });
-      return data;
-    } catch (err) {
-      setServerStatus("offline");
-      setTrainError(err instanceof Error ? err.message : "Could not load training program");
-      return null;
-    } finally {
-      setLoadingTrain(false);
-    }
-  }, [api, blueprint?.today]);
+  const fetchProgram = useCallback(
+    async (profileId: ProfileId) => {
+      setLoadingTrain(true);
+      try {
+        const data = await api.getProgram(profileId);
+        if (activeProfileIdRef.current !== profileId) return null;
+        setProgram(data);
+        setTrainError(null);
+        setServerStatus("online");
+        setSelectedTrainDay((prev) => {
+          if (
+            prev &&
+            data.days?.some((d) => d.weekday.toLowerCase() === prev.toLowerCase())
+          ) {
+            return prev;
+          }
+          if (!data.days?.length) return null;
+          const todayWd = getWeekdayFromIso(blueprint?.today);
+          const match = data.days.find((d) => d.weekday.toLowerCase() === todayWd);
+          return (match || data.days[0]).weekday.toLowerCase();
+        });
+        return data;
+      } catch (err) {
+        if (activeProfileIdRef.current !== profileId) return null;
+        setServerStatus("offline");
+        setTrainError(err instanceof Error ? err.message : "Could not load training program");
+        return null;
+      } finally {
+        if (activeProfileIdRef.current === profileId) {
+          setLoadingTrain(false);
+        }
+      }
+    },
+    [api, blueprint?.today]
+  );
 
   const fetchRecipes = useCallback(
     async (force = false): Promise<Recipe[]> => {
@@ -228,20 +328,44 @@ function FondShell() {
   // Initial load after hydration (and whenever apiOrigin changes)
   useEffect(() => {
     if (!booted) return;
+    setProfiles([]);
+    setPrograms([]);
+    setProfilesError(null);
     setBallot(null);
     setBlueprint(null);
     setProgram(null);
     setRecipes(null);
     setPantry(null);
+    setSelectedTrainDay(null);
     setMealsError(null);
     setTodayError(null);
     setTrainError(null);
     setKitchenError(null);
     setServerStatus("unknown");
 
+    void fetchProfiles();
     void fetchBallot();
-    void fetchBlueprint(true);
-  }, [booted, apiOrigin, fetchBallot, fetchBlueprint]);
+  }, [booted, apiOrigin, fetchProfiles, fetchBallot]);
+
+  // Re-fetch personal Blueprint & Program whenever activeProfileId or apiOrigin changes
+  useEffect(() => {
+    if (!booted || !activeProfileId) return;
+    setBlueprint(null);
+    setProgram(null);
+    setSelectedTrainDay(null);
+    setTodayError(null);
+    setTrainError(null);
+
+    void fetchBlueprint(activeProfileId, true);
+    void fetchProgram(activeProfileId);
+  }, [booted, apiOrigin, activeProfileId, fetchBlueprint, fetchProgram]);
+
+  const activeProfile = useMemo<Profile | null>(() => {
+    if (!activeProfileId) return null;
+    const found = profiles.find((p) => p.id === activeProfileId);
+    if (found) return found;
+    return makeFallbackProfile(activeProfileId);
+  }, [activeProfileId, profiles]);
 
   // Lazy load on tab switch
   const handleSelectTab = (tab: TabId) => {
@@ -251,10 +375,10 @@ function FondShell() {
     }
     if (tab === "meals" && !ballot) {
       void fetchBallot();
-    } else if (tab === "today") {
-      void fetchBlueprint();
-    } else if (tab === "train" && !program) {
-      void fetchProgram();
+    } else if (tab === "today" && activeProfileId) {
+      void fetchBlueprint(activeProfileId);
+    } else if (tab === "train" && !program && activeProfileId) {
+      void fetchProgram(activeProfileId);
     } else if (tab === "kitchen") {
       if (!recipes || !pantry) {
         void fetchKitchen();
@@ -262,14 +386,69 @@ function FondShell() {
     }
   };
 
-  const handleSelectVoter = (voter: VoterId) => {
-    if (voter === activeVoter) return;
-    void Haptics.selectionAsync();
-    setActiveVoter(voter);
-    void saveStoredVoter(voter);
-    const members = getMembers(ballot, blueprint);
-    const name = members.find((m) => m.id === voter)?.name || voter;
-    showToast(`Voting as ${name}`);
+  const handleSelectProfileFromPicker = (profile: Profile) => {
+    setActiveProfileId(profile.id);
+    void saveStoredProfileId(profile.id);
+    if (!profile.setup_complete) {
+      setProfileModalOpen(true);
+    } else {
+      showToast(`Signed in as ${profile.name}`);
+    }
+  };
+
+  const handleSwitchProfile = (profileId: ProfileId) => {
+    if (profileId === activeProfileId) return;
+    setActiveProfileId(profileId);
+    void saveStoredProfileId(profileId);
+    const target = profiles.find((p) => p.id === profileId);
+    if (target && !target.setup_complete) {
+      setProfileModalOpen(true);
+    }
+    showToast(`Switched to ${target?.name || cap(profileId)}`);
+  };
+
+  const handleProfileSaved = async (updated: Profile, allProfiles: Profile[]) => {
+    setProfiles(allProfiles);
+    showToast("Profile updated");
+    await Promise.all([
+      fetchBlueprint(updated.id, true),
+      fetchProgram(updated.id),
+      fetchBallot(),
+    ]);
+  };
+
+  const handleProfileCreated = (
+    created: Profile,
+    allProfiles: Profile[],
+    switchImmediately = true
+  ) => {
+    setProfiles(allProfiles);
+    void fetchBallot();
+    if (switchImmediately) {
+      setActiveProfileId(created.id);
+      void saveStoredProfileId(created.id);
+      showToast(`Welcome, ${created.name}!`);
+    } else {
+      showToast(`Added ${created.name} to household`);
+    }
+  };
+
+  const handleProfileDeleted = (deletedId: ProfileId, remainingProfiles: Profile[]) => {
+    setProfiles(remainingProfiles);
+    void fetchBallot();
+    if (deletedId === activeProfileId) {
+      const nextId = remainingProfiles[0]?.id ?? null;
+      setActiveProfileId(nextId);
+      void saveStoredProfileId(nextId);
+    }
+  };
+
+  const handleOpenSettingsFromProfile = () => {
+    setProfileModalOpen(false);
+    if (settingsTimerRef.current) clearTimeout(settingsTimerRef.current);
+    settingsTimerRef.current = setTimeout(() => {
+      setSettingsOpen(true);
+    }, 220);
   };
 
   const handleOpenRecipe = async (recipeId: string) => {
@@ -282,13 +461,13 @@ function FondShell() {
   };
 
   const handleAddRecipeToBallot = async (recipeId: string, date: string, meal: string) => {
-    if (!ballot) return;
+    if (!ballot || !activeProfileId) return;
     void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
     try {
       const updated = await api.voteBallot(ballot.start, {
         date,
         meal,
-        member: activeVoter,
+        member: activeProfileId,
         action: "swap",
         recipe: recipeId,
       });
@@ -302,8 +481,8 @@ function FondShell() {
   const handleJumpToTrainDay = (weekday: string) => {
     setSelectedTrainDay(weekday);
     setActiveTab("train");
-    if (!program) {
-      void fetchProgram();
+    if (!program && activeProfileId) {
+      void fetchProgram(activeProfileId);
     }
   };
 
@@ -318,9 +497,9 @@ function FondShell() {
     return recipes.find((r) => r.id === recipeModalId) || null;
   }, [recipeModalId, recipes]);
 
-  const members = useMemo(() => getMembers(ballot, blueprint), [ballot, blueprint]);
   const totalDays =
     blueprint?.config?.duration_days ||
+    activeProfile?.blueprint?.duration_days ||
     (blueprint ? blueprint.day_number + (blueprint.days_remaining || 0) : 90) ||
     90;
   const dayPillText = blueprint?.day_number
@@ -334,119 +513,229 @@ function FondShell() {
       ? COLORS.danger
       : COLORS.amber;
 
+  if (!booted) {
+    return <View style={styles.root} />;
+  }
+
   return (
     <View style={styles.root}>
       <StatusBar style="dark" />
 
-      {/* Top Bar */}
-      <View style={[styles.topBar, { paddingTop: Math.max(insets.top, 12) + 6 }]}>
-        <Pressable
-          onPress={() => setSettingsOpen(true)}
-          accessibilityRole="button"
-          accessibilityLabel="Open server settings"
-          style={({ pressed }) => [styles.brandPress, pressed && { opacity: 0.72 }]}
-        >
-          <FondMark size={30} />
-          <View>
-            <View style={styles.brandTitleRow}>
-              <Text style={styles.brandName}>Fond</Text>
-              <View style={[styles.statusDot, { backgroundColor: statusDotColor }]} />
-            </View>
-            <Text style={[styles.daySub, TABULAR_NUMS]}>{dayPillText}</Text>
-          </View>
-        </Pressable>
+      {!activeProfile ? (
+        <ProfilePickerScreen
+          api={api}
+          profiles={profiles}
+          programs={programs}
+          loading={loadingProfiles}
+          error={profilesError}
+          apiOrigin={apiOrigin}
+          serverStatus={serverStatus}
+          onSelectProfile={handleSelectProfileFromPicker}
+          onProfileCreated={(created, all) => handleProfileCreated(created, all, true)}
+          onRefresh={async () => {
+            await fetchProfiles();
+          }}
+          onOpenSettings={() => setSettingsOpen(true)}
+          onToast={showToast}
+        />
+      ) : (
+        <>
+          {/* Top Bar */}
+          <View style={[styles.topBar, { paddingTop: Math.max(insets.top, 12) + 6 }]}>
+            <Pressable
+              onPress={() => setSettingsOpen(true)}
+              accessibilityRole="button"
+              accessibilityLabel="Open server settings"
+              style={({ pressed }) => [styles.brandPress, pressed && { opacity: 0.72 }]}
+            >
+              <FondMark size={30} />
+              <View>
+                <View style={styles.brandTitleRow}>
+                  <Text style={styles.brandName}>Fond</Text>
+                  <View style={[styles.statusDot, { backgroundColor: statusDotColor }]} />
+                </View>
+                <Text style={[styles.daySub, TABULAR_NUMS]}>{dayPillText}</Text>
+              </View>
+            </Pressable>
 
-        {/* Segmented Brendan | Wife Switcher */}
-        <View style={styles.voterSwitch} accessibilityRole="radiogroup">
-          {members.slice(0, 2).map((m) => {
-            const id = (m.id === "wife" ? "wife" : "brendan") as VoterId;
-            const active = activeVoter === id;
-            return (
-              <Pressable
-                key={m.id}
-                onPress={() => handleSelectVoter(id)}
-                accessibilityRole="radio"
-                accessibilityState={{ checked: active }}
-                style={[styles.voterBtn, active && styles.voterBtnActive]}
+            {/* Personal Profile Avatar Pill */}
+            <Pressable
+              onPress={() => {
+                void Haptics.selectionAsync();
+                setProfileModalOpen(true);
+              }}
+              accessibilityRole="button"
+              accessibilityLabel={`Open profile settings for ${activeProfile.name}`}
+              style={({ pressed }) => [
+                styles.profilePill,
+                pressed && { opacity: 0.78 },
+              ]}
+            >
+              <View
+                style={[
+                  styles.profilePillAvatar,
+                  { backgroundColor: activeProfile.avatar_color || COLORS.accent },
+                ]}
               >
-                <Text style={[styles.voterText, active && styles.voterTextActive]}>
-                  {m.name}
+                <Text style={styles.profilePillInitials}>
+                  {getProfileInitials(activeProfile.name, activeProfile.initials)}
                 </Text>
-              </Pressable>
-            );
-          })}
-        </View>
-      </View>
+              </View>
+              <Text style={styles.profilePillName} numberOfLines={1}>
+                {activeProfile.name}
+              </Text>
+              {!activeProfile.setup_complete ? (
+                <View style={styles.setupDot} />
+              ) : null}
+            </Pressable>
+          </View>
 
-      {/* Main Content */}
-      <View style={styles.body}>
-        {activeTab === "meals" ? (
-          <MealsScreen
+          {/* Main Content */}
+          <View style={styles.body}>
+            {activeTab === "meals" ? (
+              <MealsScreen
+                api={api}
+                apiOrigin={apiOrigin}
+                ballot={ballot}
+                blueprint={blueprint}
+                recipes={recipes}
+                profiles={profiles}
+                activeProfile={activeProfile}
+                loading={loadingMeals}
+                error={mealsError}
+                onBallotChange={setBallot}
+                onRefresh={async () => {
+                  await Promise.all([
+                    fetchBallot(),
+                    fetchProfiles(),
+                    fetchBlueprint(activeProfile.id, true),
+                  ]);
+                }}
+                onEnsureRecipes={() => fetchRecipes(false)}
+                onOpenRecipe={(id) => void handleOpenRecipe(id)}
+                onJumpToTrainDay={handleJumpToTrainDay}
+                onOpenSettings={() => setSettingsOpen(true)}
+                onToast={showToast}
+              />
+            ) : activeTab === "today" ? (
+              <TodayScreen
+                api={api}
+                activeProfile={activeProfile}
+                blueprint={blueprint}
+                loading={loadingToday}
+                error={todayError}
+                onBlueprintChange={setBlueprint}
+                onRefresh={async () => {
+                  await fetchBlueprint(activeProfile.id);
+                }}
+                onJumpToTrainDay={handleJumpToTrainDay}
+                onOpenSettings={() => setSettingsOpen(true)}
+                onToast={showToast}
+              />
+            ) : activeTab === "train" ? (
+              <TrainScreen
+                api={api}
+                activeProfile={activeProfile}
+                programs={programs}
+                program={program}
+                selectedWeekday={selectedTrainDay}
+                loading={loadingTrain}
+                error={trainError}
+                onSelectWeekday={setSelectedTrainDay}
+                onProgramChange={setProgram}
+                onRefresh={async () => {
+                  await fetchProgram(activeProfile.id);
+                }}
+                onOpenPlayer={(dayId, title, pelotonMode) =>
+                  setPlayerState({ dayId, title, pelotonMode })
+                }
+                onOpenProfile={() => setProfileModalOpen(true)}
+                onOpenSettings={() => setSettingsOpen(true)}
+                onToast={showToast}
+              />
+            ) : (
+              <KitchenScreen
+                api={api}
+                recipes={recipes}
+                pantry={pantry}
+                loading={loadingKitchen}
+                error={kitchenError}
+                onPantryChange={setPantry}
+                onRefresh={fetchKitchen}
+                onOpenRecipe={(id) => void handleOpenRecipe(id)}
+                onOpenSettings={() => setSettingsOpen(true)}
+                onToast={showToast}
+              />
+            )}
+          </View>
+
+          {/* Bottom Tab Bar */}
+          <View
+            style={[
+              styles.tabBar,
+              { paddingBottom: Math.max(insets.bottom, 10) },
+            ]}
+          >
+            {TABS.map((t) => {
+              const active = activeTab === t.id;
+              return (
+                <Pressable
+                  key={t.id}
+                  onPress={() => handleSelectTab(t.id)}
+                  accessibilityRole="tab"
+                  accessibilityState={{ selected: active }}
+                  style={({ pressed }) => [styles.tabBtn, pressed && { opacity: 0.72 }]}
+                >
+                  <TabIcon tab={t.id} active={active} />
+                  <Text style={[styles.tabLabel, active && styles.tabLabelActive]}>
+                    {t.label}
+                  </Text>
+                </Pressable>
+              );
+            })}
+          </View>
+
+          {/* Modals for signed-in shell */}
+          <ProfileModal
+            visible={profileModalOpen}
             api={api}
-            apiOrigin={apiOrigin}
+            activeProfile={activeProfile}
+            profiles={profiles}
+            programs={programs}
+            onClose={() => setProfileModalOpen(false)}
+            onProfileSaved={handleProfileSaved}
+            onSwitchProfile={handleSwitchProfile}
+            onProfileCreated={handleProfileCreated}
+            onProfileDeleted={handleProfileDeleted}
+            onOpenPicker={() => {
+              setActiveProfileId(null);
+              void saveStoredProfileId(null);
+            }}
+            onOpenSettings={handleOpenSettingsFromProfile}
+            onToast={showToast}
+          />
+
+          <RecipeModal
+            visible={Boolean(recipeModalId)}
+            recipe={activeRecipe}
+            loading={recipeModalLoading}
             ballot={ballot}
-            blueprint={blueprint}
-            recipes={recipes}
-            activeVoter={activeVoter}
-            loading={loadingMeals}
-            error={mealsError}
-            onBallotChange={setBallot}
-            onRefresh={async () => {
-              await Promise.all([fetchBallot(), fetchBlueprint(true)]);
-            }}
-            onEnsureRecipes={() => fetchRecipes(false)}
-            onOpenRecipe={(id) => void handleOpenRecipe(id)}
-            onJumpToTrainDay={handleJumpToTrainDay}
-            onOpenSettings={() => setSettingsOpen(true)}
-            onToast={showToast}
+            onClose={() => setRecipeModalId(null)}
+            onAddToBallot={handleAddRecipeToBallot}
           />
-        ) : activeTab === "today" ? (
-          <TodayScreen
-            api={api}
-            blueprint={blueprint}
-            loading={loadingToday}
-            error={todayError}
-            onBlueprintChange={setBlueprint}
-            onRefresh={async () => {
-              await fetchBlueprint();
-            }}
-            onJumpToTrainDay={handleJumpToTrainDay}
-            onOpenSettings={() => setSettingsOpen(true)}
-            onToast={showToast}
+
+          <PlayerModal
+            visible={Boolean(playerState)}
+            apiOrigin={apiOrigin}
+            dayId={playerState?.dayId || null}
+            profileId={activeProfile.id}
+            programId={program?.program_id || activeProfile.fitness?.program_id || null}
+            title={playerState?.title}
+            initialPelotonMode={Boolean(playerState?.pelotonMode)}
+            onClose={() => setPlayerState(null)}
           />
-        ) : activeTab === "train" ? (
-          <TrainScreen
-            api={api}
-            program={program}
-            selectedWeekday={selectedTrainDay}
-            loading={loadingTrain}
-            error={trainError}
-            onSelectWeekday={setSelectedTrainDay}
-            onProgramChange={setProgram}
-            onRefresh={async () => {
-              await fetchProgram();
-            }}
-            onOpenPlayer={(dayId, title, pelotonMode) =>
-              setPlayerState({ dayId, title, pelotonMode })
-            }
-            onOpenSettings={() => setSettingsOpen(true)}
-            onToast={showToast}
-          />
-        ) : (
-          <KitchenScreen
-            api={api}
-            recipes={recipes}
-            pantry={pantry}
-            loading={loadingKitchen}
-            error={kitchenError}
-            onPantryChange={setPantry}
-            onRefresh={fetchKitchen}
-            onOpenRecipe={(id) => void handleOpenRecipe(id)}
-            onOpenSettings={() => setSettingsOpen(true)}
-            onToast={showToast}
-          />
-        )}
-      </View>
+        </>
+      )}
 
       {/* Toast */}
       {toast ? (
@@ -454,7 +743,11 @@ function FondShell() {
           pointerEvents="none"
           style={[
             styles.toastWrap,
-            { bottom: Math.max(insets.bottom, 12) + 72 },
+            {
+              bottom: activeProfile
+                ? Math.max(insets.bottom, 12) + 72
+                : Math.max(insets.bottom, 16) + 16,
+            },
           ]}
         >
           <View style={[styles.toastPill, toast.isError && styles.toastPillError]}>
@@ -463,55 +756,12 @@ function FondShell() {
         </View>
       ) : null}
 
-      {/* Bottom Tab Bar */}
-      <View
-        style={[
-          styles.tabBar,
-          { paddingBottom: Math.max(insets.bottom, 10) },
-        ]}
-      >
-        {TABS.map((t) => {
-          const active = activeTab === t.id;
-          return (
-            <Pressable
-              key={t.id}
-              onPress={() => handleSelectTab(t.id)}
-              accessibilityRole="tab"
-              accessibilityState={{ selected: active }}
-              style={({ pressed }) => [styles.tabBtn, pressed && { opacity: 0.72 }]}
-            >
-              <TabIcon tab={t.id} active={active} />
-              <Text style={[styles.tabLabel, active && styles.tabLabelActive]}>
-                {t.label}
-              </Text>
-            </Pressable>
-          );
-        })}
-      </View>
-
-      {/* Modals */}
-      <RecipeModal
-        visible={Boolean(recipeModalId)}
-        recipe={activeRecipe}
-        loading={recipeModalLoading}
-        ballot={ballot}
-        onClose={() => setRecipeModalId(null)}
-        onAddToBallot={handleAddRecipeToBallot}
-      />
-
-      <PlayerModal
-        visible={Boolean(playerState)}
-        apiOrigin={apiOrigin}
-        dayId={playerState?.dayId || null}
-        title={playerState?.title}
-        initialPelotonMode={Boolean(playerState?.pelotonMode)}
-        onClose={() => setPlayerState(null)}
-      />
-
+      {/* Settings Modal (accessible from both Picker and Main Shell) */}
       <SettingsModal
         visible={settingsOpen}
         currentOrigin={apiOrigin}
         isCustomOrigin={Boolean(customOrigin)}
+        serverStatus={serverStatus}
         onClose={() => setSettingsOpen(false)}
         onSaveOrigin={handleSaveOrigin}
       />
@@ -569,31 +819,42 @@ const styles = StyleSheet.create({
     fontWeight: "600",
     color: COLORS.muted,
   },
-  voterSwitch: {
+  profilePill: {
     flexDirection: "row",
-    backgroundColor: COLORS.surface,
+    alignItems: "center",
+    backgroundColor: COLORS.card,
     borderRadius: RADII.pill,
-    padding: 3,
     borderWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: COLORS.borderStrong,
+    paddingLeft: 4,
+    paddingRight: 12,
+    paddingVertical: 4,
+    gap: 8,
+    maxWidth: 170,
   },
-  voterBtn: {
-    minHeight: 32,
-    paddingHorizontal: 12,
-    borderRadius: RADII.pill,
+  profilePillAvatar: {
+    width: 28,
+    height: 28,
+    borderRadius: 14,
     alignItems: "center",
     justifyContent: "center",
   },
-  voterBtnActive: {
-    backgroundColor: COLORS.ink,
-  },
-  voterText: {
-    fontSize: 13,
-    fontWeight: "600",
-    color: COLORS.muted,
-  },
-  voterTextActive: {
+  profilePillInitials: {
     color: COLORS.white,
+    fontSize: 12,
+    fontWeight: "800",
+  },
+  profilePillName: {
+    fontSize: 13.5,
+    fontWeight: "700",
+    color: COLORS.ink,
+    flexShrink: 1,
+  },
+  setupDot: {
+    width: 7,
+    height: 7,
+    borderRadius: 4,
+    backgroundColor: COLORS.amber,
   },
   body: {
     flex: 1,

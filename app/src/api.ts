@@ -9,9 +9,15 @@ import type {
   FinalizeResponse,
   GroceryCheckResponse,
   HealthResponse,
+  LiftPayload,
   LiftResponse,
   PantryIntakeResponse,
   PantrySnapshot,
+  ProfileDeleteResponse,
+  ProfileId,
+  ProfileMutationPayload,
+  ProfileMutationResponse,
+  ProfilesResponse,
   ProgramPayload,
   Recipe,
   RecipesResponse,
@@ -19,6 +25,9 @@ import type {
 
 export const TAILNET_API_ORIGIN = "https://dev-hub.taild8ff28.ts.net:8449";
 export const LOCAL_API_ORIGIN = "http://127.0.0.1:8765";
+
+export const TAILSCALE_UNREACHABLE_HINT =
+  "Cannot reach Fond over Tailscale. Open the Tailscale app on this device and confirm it is connected (if your node key expired, tap Reauthenticate), or update the server URL in Settings.";
 
 export function getDefaultApiOrigin(): string {
   const extra = Constants.expoConfig?.extra as { apiOrigin?: string } | undefined;
@@ -53,17 +62,19 @@ export class ApiError extends Error {
 export interface BlueprintApiClient {
   readonly origin: string;
   health(): Promise<HealthResponse>;
-  getBlueprint(date?: string): Promise<BlueprintSummary>;
+  getProfiles(): Promise<ProfilesResponse>;
+  createProfile(
+    payload: ProfileMutationPayload & { name: string }
+  ): Promise<ProfileMutationResponse>;
+  updateProfile(
+    id: ProfileId,
+    payload: ProfileMutationPayload
+  ): Promise<ProfileMutationResponse>;
+  deleteProfile(id: ProfileId): Promise<ProfileDeleteResponse>;
+  getBlueprint(profileId: ProfileId, date?: string): Promise<BlueprintSummary>;
   postCheckin(payload: CheckinPayload): Promise<BlueprintSummary>;
-  getProgram(): Promise<ProgramPayload>;
-  postLift(payload: {
-    exercise_id: string;
-    weight_lb: number;
-    reps: string;
-    date?: string;
-    rpe?: number;
-    note?: string;
-  }): Promise<LiftResponse>;
+  getProgram(profileId: ProfileId): Promise<ProgramPayload>;
+  postLift(payload: LiftPayload): Promise<LiftResponse>;
   getBallot(start?: string): Promise<Ballot>;
   draftBallot(payload: { start?: string; force: boolean }): Promise<Ballot>;
   voteBallot(start: string, payload: BallotVotePayload): Promise<Ballot>;
@@ -108,7 +119,12 @@ function extractBallot(res: Ballot | { ballot?: Ballot }): Ballot {
 export function createBlueprintApi(rawOrigin: string): BlueprintApiClient {
   const origin = normalizeOrigin(rawOrigin);
 
-  async function request<T>(method: "GET" | "POST", path: string, body?: unknown): Promise<T> {
+  async function request<T>(
+    method: "GET" | "POST" | "PATCH" | "DELETE",
+    path: string,
+    body?: unknown,
+    opts?: { profileId?: string | null }
+  ): Promise<T> {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
     const url = `${origin}${path}`;
@@ -119,6 +135,9 @@ export function createBlueprintApi(rawOrigin: string): BlueprintApiClient {
       };
       if (body !== undefined) {
         headers["Content-Type"] = "application/json";
+      }
+      if (opts?.profileId) {
+        headers["X-Fond-Profile"] = opts.profileId;
       }
 
       const response = await fetch(url, {
@@ -152,7 +171,7 @@ export function createBlueprintApi(rawOrigin: string): BlueprintApiClient {
       }
       const isTailnet = origin.includes(".ts.net");
       const hint = isTailnet
-        ? "Cannot reach Fond over Tailnet. Check that Tailscale is connected on this device and the Blueprint server is running."
+        ? TAILSCALE_UNREACHABLE_HINT
         : `Cannot reach Fond server at ${origin}. Check that the Blueprint server is running or update the server URL in Settings.`;
 
       if (err instanceof Error && err.name === "AbortError") {
@@ -167,19 +186,60 @@ export function createBlueprintApi(rawOrigin: string): BlueprintApiClient {
   return {
     origin,
     health: () => request<HealthResponse>("GET", "/api/health"),
-    getBlueprint: (date?: string) => {
-      const qs = date ? `?date=${encodeURIComponent(date)}` : "";
-      return request<BlueprintSummary>("GET", `/api/blueprint${qs}`);
+    getProfiles: () => request<ProfilesResponse>("GET", "/api/profiles"),
+    createProfile: (payload) =>
+      request<ProfileMutationResponse>("POST", "/api/profiles", payload),
+    updateProfile: (id, payload) =>
+      request<ProfileMutationResponse>(
+        "POST",
+        `/api/profiles/${encodeURIComponent(id)}`,
+        payload,
+        { profileId: id }
+      ),
+    deleteProfile: (id) =>
+      request<ProfileDeleteResponse>(
+        "DELETE",
+        `/api/profiles/${encodeURIComponent(id)}`
+      ),
+    getBlueprint: (profileId: ProfileId, date?: string) => {
+      const search = new URLSearchParams();
+      if (profileId) search.set("profile", profileId);
+      if (date) search.set("date", date);
+      const qs = search.toString();
+      return request<BlueprintSummary>(
+        "GET",
+        `/api/blueprint${qs ? `?${qs}` : ""}`,
+        undefined,
+        { profileId }
+      );
     },
     postCheckin: async (payload: CheckinPayload) => {
-      const res = await request<CheckinResponse | BlueprintSummary>("POST", "/api/checkins", payload);
+      const qs = payload.profile_id
+        ? `?profile=${encodeURIComponent(payload.profile_id)}`
+        : "";
+      const res = await request<CheckinResponse | BlueprintSummary>(
+        "POST",
+        `/api/checkins${qs}`,
+        payload,
+        { profileId: payload.profile_id }
+      );
       if (res && "blueprint" in res && res.blueprint) {
         return res.blueprint;
       }
       return res as BlueprintSummary;
     },
-    getProgram: () => request<ProgramPayload>("GET", "/api/program"),
-    postLift: (payload) => request<LiftResponse>("POST", "/api/lifts", payload),
+    getProgram: (profileId: ProfileId) => {
+      const qs = profileId ? `?profile=${encodeURIComponent(profileId)}` : "";
+      return request<ProgramPayload>("GET", `/api/program${qs}`, undefined, { profileId });
+    },
+    postLift: (payload: LiftPayload) => {
+      const qs = payload.profile_id
+        ? `?profile=${encodeURIComponent(payload.profile_id)}`
+        : "";
+      return request<LiftResponse>("POST", `/api/lifts${qs}`, payload, {
+        profileId: payload.profile_id,
+      });
+    },
     getBallot: (start?: string) => {
       const qs = start ? `?start=${encodeURIComponent(start)}` : "";
       return request<Ballot>("GET", `/api/ballot${qs}`);
@@ -192,12 +252,18 @@ export function createBlueprintApi(rawOrigin: string): BlueprintApiClient {
       const res = await request<Ballot | { ballot?: Ballot }>(
         "POST",
         `/api/ballot/${encodeURIComponent(start)}/vote`,
-        payload
+        payload,
+        { profileId: payload.member }
       );
       return extractBallot(res);
     },
     postCraving: (start, payload) =>
-      request<CravingResponse>("POST", `/api/ballot/${encodeURIComponent(start)}/craving`, payload),
+      request<CravingResponse>(
+        "POST",
+        `/api/ballot/${encodeURIComponent(start)}/craving`,
+        payload,
+        { profileId: payload.member }
+      ),
     finalizeBallot: (start) =>
       request<FinalizeResponse>("POST", `/api/ballot/${encodeURIComponent(start)}/finalize`, {}),
     toggleGroceryCheck: (start, payload) =>

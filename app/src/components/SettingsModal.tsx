@@ -16,12 +16,14 @@ export function SettingsModal({
   visible,
   currentOrigin,
   isCustomOrigin,
+  serverStatus = "unknown",
   onClose,
   onSaveOrigin,
 }: {
   visible: boolean;
   currentOrigin: string;
   isCustomOrigin: boolean;
+  serverStatus?: "unknown" | "online" | "offline";
   onClose: () => void;
   onSaveOrigin: (origin: string | null) => Promise<void>;
 }) {
@@ -95,6 +97,13 @@ export function SettingsModal({
     }
   };
 
+  const liveBadge =
+    serverStatus === "online"
+      ? { label: "Online", tone: "pine" as const }
+      : serverStatus === "offline"
+      ? { label: "Unreachable", tone: "danger" as const }
+      : { label: "Checking", tone: "amber" as const };
+
   return (
     <SheetModal
       visible={visible}
@@ -104,27 +113,36 @@ export function SettingsModal({
     >
       <Card style={styles.card}>
         <View style={styles.rowBetween}>
-          <Text style={KICKER_TEXT}>Active Origin</Text>
-          <Badge
-            label={isCustomOrigin ? "Custom Override" : "Default"}
-            tone={isCustomOrigin ? "amber" : "pine"}
+          <Text style={KICKER_TEXT}>Connection Status</Text>
+          <View style={styles.badgeRow}>
+            <Badge label={liveBadge.label} tone={liveBadge.tone} />
+            <Badge
+              label={isCustomOrigin ? "Custom" : "Default"}
+              tone={isCustomOrigin ? "amber" : "neutral"}
+            />
+          </View>
+        </View>
+
+        <View style={styles.urlSummary}>
+          <Text style={styles.urlSummaryLabel}>Tailnet HTTPS URL</Text>
+          <Text style={styles.urlSummaryValue} selectable>
+            {TAILNET_API_ORIGIN}
+          </Text>
+        </View>
+
+        <View style={styles.field}>
+          <Text style={styles.fieldLabel}>Active Server Origin</Text>
+          <TextInput
+            value={draftOrigin}
+            onChangeText={setDraftOrigin}
+            autoCapitalize="none"
+            autoCorrect={false}
+            keyboardType="url"
+            placeholder={TAILNET_API_ORIGIN}
+            placeholderTextColor={COLORS.mutedLight}
+            style={styles.input}
           />
         </View>
-        <TextInput
-          value={draftOrigin}
-          onChangeText={setDraftOrigin}
-          autoCapitalize="none"
-          autoCorrect={false}
-          keyboardType="url"
-          placeholder={TAILNET_API_ORIGIN}
-          placeholderTextColor={COLORS.mutedLight}
-          style={styles.input}
-        />
-
-        <Text style={styles.hint}>
-          Production uses Tailnet HTTPS. Switch to localhost when running against a local
-          Blueprint server in iOS Simulator.
-        </Text>
 
         <View style={styles.presetRow}>
           <Button
@@ -186,6 +204,15 @@ export function SettingsModal({
           />
         ) : null}
       </Card>
+
+      <Card style={styles.tipCard}>
+        <Text style={[KICKER_TEXT, { color: COLORS.amber }]}>Tailscale Troubleshooting</Text>
+        <Text style={styles.tipBody}>
+          If unreachable on iPhone, open the Tailscale app and check that your device is connected
+          and not expired (tap Reauthenticate if prompted). Switch to Local Simulator only when
+          testing against a local server on your Mac.
+        </Text>
+      </Card>
     </SheetModal>
   );
 }
@@ -198,6 +225,37 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
+    gap: SPACING.sm,
+  },
+  badgeRow: {
+    flexDirection: "row",
+    gap: 6,
+  },
+  urlSummary: {
+    backgroundColor: COLORS.bg,
+    borderRadius: RADII.md,
+    borderWidth: 1,
+    borderColor: COLORS.border,
+    padding: SPACING.md,
+    gap: 2,
+  },
+  urlSummaryLabel: {
+    fontSize: 11.5,
+    fontWeight: "600",
+    color: COLORS.muted,
+  },
+  urlSummaryValue: {
+    fontSize: 13.5,
+    fontWeight: "600",
+    color: COLORS.ink,
+  },
+  field: {
+    gap: 5,
+  },
+  fieldLabel: {
+    fontSize: 12.5,
+    fontWeight: "600",
+    color: COLORS.muted,
   },
   input: {
     minHeight: 46,
@@ -208,11 +266,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     fontSize: 15,
     color: COLORS.ink,
-  },
-  hint: {
-    fontSize: 13,
-    lineHeight: 18,
-    color: COLORS.muted,
   },
   presetRow: {
     flexDirection: "row",
@@ -240,5 +293,15 @@ const styles = StyleSheet.create({
   actions: {
     flexDirection: "row",
     gap: SPACING.sm,
+  },
+  tipCard: {
+    backgroundColor: COLORS.amberSoft,
+    borderColor: COLORS.amberBorder,
+    gap: 6,
+  },
+  tipBody: {
+    fontSize: 13.5,
+    lineHeight: 19,
+    color: COLORS.ink,
   },
 });

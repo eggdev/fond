@@ -121,7 +121,7 @@ _PELOTON_SADDLE_JS = """<script id="peloton-saddle-script">
 
 def default_state_dir(state_dir: Path | str | None = None) -> Path:
     """Resolve the fitness state directory (arg -> FOND_FITNESS_STATE -> fitness/profile)."""
-    if state_dir is not None:
+    if state_dir is not None and str(state_dir).strip():
         return Path(state_dir)
     env = os.environ.get(STATE_ENV_VAR)
     if env:
@@ -129,8 +129,49 @@ def default_state_dir(state_dir: Path | str | None = None) -> Path:
     return ROOT / "profile"
 
 
+def profile_state_dir(
+    profile_id: str | None = None,
+    state_dir: Path | str | None = None,
+    is_owner: bool = False,
+) -> Path:
+    """Resolve per-profile fitness state directory.
+
+    The owner (or None) stays directly in default_state_dir(state_dir) for backwards
+    compatibility (e.g. fitness/profile/lifts.jsonl). Other profiles use
+    <state_dir>/profiles/<profile_id>/lifts.jsonl.
+    """
+    base = default_state_dir(state_dir)
+    if not profile_id or is_owner:
+        return base
+    safe = "".join(ch for ch in str(profile_id).strip().lower() if ch.isalnum() or ch in ("-", "_"))
+    if not safe:
+        raise ValueError(f"Invalid profile_id {profile_id!r}")
+    return base / "profiles" / safe
+
+
 def lifts_path(state_dir: Path | str | None = None) -> Path:
     return default_state_dir(state_dir) / LIFTS_FILENAME
+
+
+def list_programs() -> list[dict[str, Any]]:
+    """Return metadata for all workout programs in fitness/programs/*.json."""
+    if not PROGRAMS_DIR.is_dir():
+        return []
+    out: list[dict[str, Any]] = []
+    for path in sorted(PROGRAMS_DIR.glob("*.json")):
+        data = read_json(path)
+        pid = str(data.get("id") or path.stem)
+        out.append(
+            {
+                "id": pid,
+                "name": str(data.get("name") or pid),
+                "description": str(data.get("description") or ""),
+                "training_days": list(data.get("training_days") or []),
+                "zone2_days": list(data.get("zone2_days") or []),
+            }
+        )
+    out.sort(key=lambda item: (0 if item["id"] == DEFAULT_PROGRAM_ID else 1, item["id"]))
+    return out
 
 
 def _fmt_num(value: float | int) -> str:

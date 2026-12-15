@@ -12,11 +12,12 @@ import * as Haptics from "expo-haptics";
 import type { BlueprintApiClient } from "../api";
 import { Badge, Button, Card, ErrorBanner, ProgressBar } from "../components/Primitives";
 import { COLORS, KICKER_TEXT, RADII, SPACING, TABULAR_NUMS } from "../theme";
-import type { BlueprintSummary, CheckinPayload } from "../types";
+import type { BlueprintSummary, CheckinPayload, Profile } from "../types";
 import { cap, fmtDateShort, fmtInt, fmtNum, formatCutAlert } from "../utils";
 
 export function TodayScreen({
   api,
+  activeProfile,
   blueprint,
   loading,
   error,
@@ -27,6 +28,7 @@ export function TodayScreen({
   onToast,
 }: {
   api: BlueprintApiClient;
+  activeProfile: Profile;
   blueprint: BlueprintSummary | null;
   loading: boolean;
   error: string | null;
@@ -49,7 +51,16 @@ export function TodayScreen({
 
   useEffect(() => {
     const ci = blueprint?.today_checkin;
-    if (!ci) return;
+    if (!ci) {
+      setWeight("");
+      setSleep("");
+      setSteps("");
+      setCreatine(false);
+      setWorkoutDone(false);
+      setZone2Done(false);
+      setNotes("");
+      return;
+    }
     setWeight(ci.weight_lb != null ? String(ci.weight_lb) : "");
     setSleep(ci.sleep_hours != null ? String(ci.sleep_hours) : "");
     setSteps(ci.steps != null ? String(ci.steps) : "");
@@ -57,7 +68,7 @@ export function TodayScreen({
     setWorkoutDone(Boolean(ci.workout_done));
     setZone2Done(Boolean(ci.zone2_done));
     setNotes(ci.notes || "");
-  }, [blueprint?.today, blueprint?.today_checkin]);
+  }, [activeProfile.id, blueprint?.today, blueprint?.today_checkin]);
 
   const handlePullRefresh = async () => {
     setRefreshing(true);
@@ -73,6 +84,7 @@ export function TodayScreen({
     void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
 
     const payload: CheckinPayload = {
+      profile_id: activeProfile.id,
       date: blueprint?.today,
       creatine,
       workout_done: workoutDone,
@@ -134,8 +146,12 @@ export function TodayScreen({
 
   const totalDays =
     blueprint?.config?.duration_days ||
+    activeProfile.blueprint?.duration_days ||
     (blueprint ? blueprint.day_number + (blueprint.days_remaining || 0) : 90) ||
     90;
+  const phaseLabel = cap(blueprint?.config?.phase || activeProfile.blueprint?.phase || "cut");
+  const stepsTarget = activeProfile.blueprint?.goals?.steps_daily || 9000;
+  const creatineGrams = activeProfile.blueprint?.goals?.creatine_g ?? 5;
   const score = blueprint?.today_score || { completed: 0, total: 5, pillars: [] };
   const alerts = blueprint?.cut_safety_alerts || [];
 
@@ -172,23 +188,27 @@ export function TodayScreen({
       {!blueprint ? (
         <Card>
           <Text style={styles.emptyText}>
-            {loading ? "Loading 90-day Blueprint cockpit…" : "Pull down to load Blueprint status."}
+            {loading
+              ? `Loading ${activeProfile.name}'s ${totalDays}-day Blueprint cockpit…`
+              : "Pull down to load Blueprint status."}
           </Text>
         </Card>
       ) : (
         <>
-          {/* 90-Day Hero + 5 Pillars */}
+          {/* Personal Blueprint Hero + 5 Pillars */}
           <Card style={styles.sectionStack}>
             <View style={styles.heroTop}>
               <View style={{ flex: 1, gap: 3 }}>
                 <Text style={KICKER_TEXT}>
-                  90-Day Blueprint · {fmtDateShort(blueprint.today)}
+                  {activeProfile.name}'s {fmtInt(totalDays, "90")}-Day Blueprint ·{" "}
+                  {fmtDateShort(blueprint.today)}
                 </Text>
                 <Text style={[styles.dayCounter, TABULAR_NUMS]}>
                   Day {fmtInt(blueprint.day_number, "1")}{" "}
                   <Text style={styles.dayCounterSub}>of {fmtInt(totalDays, "90")}</Text>
                 </Text>
                 <View style={styles.metaRow}>
+                  <Badge label={phaseLabel} tone="accent" />
                   <Badge label={`${fmtInt(blueprint.days_remaining, "0")} days left`} numeric />
                   {blueprint.today_workout?.title ? (
                     <Pressable
@@ -294,7 +314,7 @@ export function TodayScreen({
                   value={steps}
                   onChangeText={setSteps}
                   keyboardType="number-pad"
-                  placeholder="9000"
+                  placeholder={String(stepsTarget)}
                   placeholderTextColor={COLORS.mutedLight}
                   style={[styles.input, TABULAR_NUMS, { flex: 1 }]}
                 />
@@ -313,7 +333,7 @@ export function TodayScreen({
 
             <View style={styles.toggleRow}>
               <TogglePill
-                label="Creatine 5g"
+                label={creatineGrams > 0 ? `Creatine ${creatineGrams}g` : "Creatine"}
                 active={creatine}
                 onToggle={() => setCreatine((v) => !v)}
               />

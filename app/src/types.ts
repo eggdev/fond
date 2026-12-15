@@ -1,5 +1,89 @@
 export type TabId = "meals" | "today" | "train" | "kitchen";
-export type VoterId = "brendan" | "wife";
+export type ProfileId = string;
+export type ProfilePhase = "cut" | "recomp" | "maintain" | "strength";
+
+export interface Profile {
+  id: string;
+  name: string;
+  role: "owner" | "member";
+  avatar_color: string;
+  initials: string;
+  setup_complete: boolean;
+  blueprint: {
+    start_date: string;
+    duration_days: number;
+    phase: ProfilePhase;
+    goals: {
+      deficit_kcal_range: [number, number];
+      weekly_loss_pct_range: [number, number];
+      protein_g_per_lb: number;
+      lifts_per_week: number;
+      zone2_per_week: number;
+      steps_daily: number;
+      steps_stretch: number;
+      sleep_hours_range: [number, number];
+      creatine_g: number;
+    };
+  };
+  nutrition: {
+    targets: { kcal: number; protein: number; carbs?: number; fat?: number };
+    training_day_targets?: { kcal: number; protein: number; carbs?: number; fat?: number };
+    rest_day_targets?: { kcal: number; protein: number; carbs?: number; fat?: number };
+    portion: number;
+    avoid: string[];
+    allergies: string[];
+    cuisines?: string[];
+    training_days: string[];
+  };
+  fitness: {
+    program_id: string;
+    training_days: string[];
+    zone2_days: string[];
+  };
+}
+
+export interface ProgramMeta {
+  id: string;
+  name: string;
+  description: string;
+  training_days: string[];
+  zone2_days: string[];
+}
+
+export interface ProfilesResponse {
+  profiles: Profile[];
+  programs: ProgramMeta[];
+}
+
+export interface ProfileMutationPayload {
+  name?: string;
+  avatar_color?: string;
+  phase?: ProfilePhase;
+  program_id?: string;
+  kcal?: number;
+  protein?: number;
+  training_kcal?: number;
+  rest_kcal?: number;
+  portion?: number;
+  avoid?: string[];
+  allergies?: string[];
+  steps_daily?: number;
+  sleep_min?: number;
+  sleep_max?: number;
+  creatine_g?: number;
+  setup_complete?: boolean;
+}
+
+export interface ProfileMutationResponse {
+  ok: boolean;
+  profile: Profile;
+  profiles: Profile[];
+}
+
+export interface ProfileDeleteResponse {
+  ok: boolean;
+  profiles: Profile[];
+}
 
 export interface HealthResponse {
   ok: boolean;
@@ -12,7 +96,10 @@ export interface HealthResponse {
 export interface HouseholdMember {
   id: string;
   name: string;
+  initials?: string;
+  avatar_color?: string;
   portion?: number;
+  role?: "owner" | "member" | string;
 }
 
 export interface PillarItem {
@@ -57,6 +144,7 @@ export interface CheckinEntry {
 }
 
 export interface CheckinPayload {
+  profile_id?: string;
   date?: string;
   weight_lb?: number;
   steps?: number;
@@ -88,9 +176,11 @@ export interface TodayWorkoutSummary {
 
 export interface BlueprintSummary {
   today: string;
+  profile_id?: string;
   config?: {
     duration_days?: number;
     program_id?: string;
+    phase?: ProfilePhase;
   };
   day_number: number;
   days_remaining: number;
@@ -144,12 +234,24 @@ export interface ProgramDay {
 }
 
 export interface ProgramPayload {
+  profile_id?: string;
   program_id?: string;
   name?: string;
+  description?: string;
   training_days?: string[];
   zone2_days?: string[];
   cut_safety_alerts?: CutSafetyAlert[];
   days: ProgramDay[];
+}
+
+export interface LiftPayload {
+  profile_id?: string;
+  exercise_id: string;
+  weight_lb: number;
+  reps: string;
+  date?: string;
+  rpe?: number;
+  note?: string;
 }
 
 export interface LiftResponse {

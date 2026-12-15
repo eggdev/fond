@@ -21,15 +21,15 @@ import type {
   BallotMealSlot,
   BlueprintSummary,
   GroceryItem,
+  Profile,
   Recipe,
-  VoterId,
 } from "../types";
 import {
   cap,
   fmtDateShort,
   fmtInt,
   fmtWeekRange,
-  getMealMacrosForVoter,
+  getMealMacrosForProfile,
   getMembers,
   isApprovedVote,
   MEAL_LABELS,
@@ -44,7 +44,8 @@ export function MealsScreen({
   ballot,
   blueprint,
   recipes,
-  activeVoter,
+  profiles,
+  activeProfile,
   loading,
   error,
   onBallotChange,
@@ -60,7 +61,8 @@ export function MealsScreen({
   ballot: Ballot | null;
   blueprint: BlueprintSummary | null;
   recipes: Recipe[] | null;
-  activeVoter: VoterId;
+  profiles: Profile[];
+  activeProfile: Profile;
   loading: boolean;
   error: string | null;
   onBallotChange: (next: Ballot) => void;
@@ -99,7 +101,24 @@ export function MealsScreen({
     };
   }, []);
 
-  const members = useMemo(() => getMembers(ballot, blueprint), [ballot, blueprint]);
+  const activeProfileId = activeProfile.id;
+
+  const members = useMemo(() => {
+    const list = getMembers(ballot, blueprint, profiles);
+    return list.slice().sort((a, b) => {
+      if (a.id === activeProfileId) return -1;
+      if (b.id === activeProfileId) return 1;
+      return 0;
+    });
+  }, [ballot, blueprint, profiles, activeProfileId]);
+
+  const memberNameById = useMemo(() => {
+    const map = new Map<string, string>();
+    for (const m of members) {
+      map.set(m.id, m.name);
+    }
+    return map;
+  }, [members]);
 
   const slotOptions = useMemo(() => {
     const out: Array<{ value: string; label: string; isDinner: boolean; isFlex: boolean }> = [];
@@ -144,7 +163,7 @@ export function MealsScreen({
       const updated = await api.voteBallot(ballot.start, {
         date,
         meal,
-        member: activeVoter,
+        member: activeProfileId,
         action: "keep",
       });
       onBallotChange(updated);
@@ -180,7 +199,7 @@ export function MealsScreen({
       const updated = await api.voteBallot(ballot.start, {
         date: swapTarget.date,
         meal: swapTarget.meal,
-        member: activeVoter,
+        member: activeProfileId,
         ...payload,
       });
       onBallotChange(updated);
@@ -248,7 +267,7 @@ export function MealsScreen({
     setCravingLoading(true);
     try {
       const res = await api.postCraving(ballot.start, {
-        member: activeVoter,
+        member: activeProfileId,
         text: clean,
       });
       if (res.ballot) onBallotChange(res.ballot);
@@ -270,7 +289,7 @@ export function MealsScreen({
     void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
     try {
       const res = await api.postCraving(ballot.start, {
-        member: activeVoter,
+        member: activeProfileId,
         text: cravingQuery.trim() || recipeId,
         date,
         meal,
@@ -442,22 +461,28 @@ export function MealsScreen({
                 </View>
               </View>
 
-              {/* Two-person macro cards */}
+              {/* Household macro cards — active profile first */}
               <View style={styles.macroGrid}>
-                {members.slice(0, 2).map((m) => {
+                {members.map((m) => {
                   const stats = weeklyMembers[m.id] || {};
-                  const isActive = m.id === activeVoter;
+                  const isActive = m.id === activeProfileId;
                   const kcalPct = pct(stats.avg_kcal, stats.target_kcal);
                   const proPct = pct(stats.avg_protein, stats.target_protein);
+                  const avatarColor = m.avatar_color || COLORS.accent;
                   return (
                     <View
                       key={m.id}
                       style={[styles.macroTile, isActive && styles.macroTileActive]}
                     >
                       <View style={styles.rowBetween}>
-                        <Text style={styles.macroName}>{m.name}</Text>
+                        <View style={styles.macroMemberRow}>
+                          <View style={[styles.memberAvatarSm, { backgroundColor: avatarColor }]}>
+                            <Text style={styles.memberAvatarSmText}>{memberShortInitial(m)}</Text>
+                          </View>
+                          <Text style={styles.macroName}>{m.name}</Text>
+                        </View>
                         {isActive ? (
-                          <Badge label="Viewing" tone="accent" />
+                          <Badge label="You" tone="accent" />
                         ) : (
                           <Text style={styles.mutedSm}>Avg / day</Text>
                         )}
@@ -650,12 +675,15 @@ export function MealsScreen({
 
               {pinnedCravings.length > 0 ? (
                 <View style={styles.metaRow}>
-                  {pinnedCravings.slice(-6).map((c, idx) => (
-                    <Badge
-                      key={`${c.text}-${idx}`}
-                      label={`${cap(c.member || "")}: ${c.text}`}
-                    />
-                  ))}
+                  {pinnedCravings.slice(-6).map((c, idx) => {
+                    const who = (c.member && memberNameById.get(c.member)) || cap(c.member || "");
+                    return (
+                      <Badge
+                        key={`${c.text}-${idx}`}
+                        label={who ? `${who}: ${c.text}` : c.text}
+                      />
+                    );
+                  })}
                 </View>
               ) : null}
             </Card>
@@ -663,7 +691,7 @@ export function MealsScreen({
             {/* Mon–Sun Day Cards */}
             {(ballot.days || []).map((day) => {
               const isTraining = day.day_type === "training";
-              const dayTot = day.totals?.[activeVoter];
+              const dayTot = day.totals?.[activeProfileId];
               const dayKcalPct = pct(dayTot?.kcal, dayTot?.target_kcal);
               const wdLower = String(day.weekday || "").toLowerCase();
 
@@ -711,9 +739,9 @@ export function MealsScreen({
                     {(day.meals || []).map((m, idx) => {
                       const slotLabel = MEAL_LABELS[m.meal] || cap(m.meal);
                       const title = m.title || m.out || m.recipe || "Planned meal";
-                      const macros = getMealMacrosForVoter(m, activeVoter);
+                      const macros = getMealMacrosForProfile(m, activeProfileId);
                       const votes = m.votes || {};
-                      const myApproved = isApprovedVote(votes[activeVoter]);
+                      const myApproved = isApprovedVote(votes[activeProfileId]);
                       const isVotingThis = votingKey === `${day.date}|${m.meal}`;
 
                       return (
@@ -727,13 +755,17 @@ export function MealsScreen({
                               <Text style={styles.mealTitle}>{title}</Text>
                             </View>
                             <View style={styles.votePills}>
-                              {members.slice(0, 2).map((mem) => {
+                              {members.map((mem) => {
                                 const ok = isApprovedVote(votes[mem.id]);
+                                const dotColor = mem.avatar_color || COLORS.accent;
                                 return (
                                   <View
                                     key={mem.id}
                                     style={[styles.votePill, ok && styles.votePillApproved]}
                                   >
+                                    <View
+                                      style={[styles.voteDot, { backgroundColor: dotColor }]}
+                                    />
                                     <Text
                                       style={[
                                         styles.votePillText,
@@ -1083,6 +1115,23 @@ const styles = StyleSheet.create({
     fontWeight: "700",
     color: COLORS.ink,
   },
+  macroMemberRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 8,
+  },
+  memberAvatarSm: {
+    width: 24,
+    height: 24,
+    borderRadius: 12,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  memberAvatarSmText: {
+    color: COLORS.white,
+    fontSize: 11,
+    fontWeight: "800",
+  },
   macroStatsPair: {
     flexDirection: "row",
     gap: SPACING.md,
@@ -1270,15 +1319,25 @@ const styles = StyleSheet.create({
   },
   votePills: {
     flexDirection: "row",
+    flexWrap: "wrap",
+    justifyContent: "flex-end",
     gap: 4,
   },
   votePill: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 4,
     paddingHorizontal: 7,
     paddingVertical: 3,
     borderRadius: RADII.pill,
     backgroundColor: COLORS.surface,
     borderWidth: 1,
     borderColor: COLORS.border,
+  },
+  voteDot: {
+    width: 6,
+    height: 6,
+    borderRadius: 3,
   },
   votePillApproved: {
     backgroundColor: COLORS.pineSoft,

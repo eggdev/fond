@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   ActivityIndicator,
   Modal,
@@ -12,6 +12,7 @@ import { useKeepAwake } from "expo-keep-awake";
 import { StatusBar } from "expo-status-bar";
 import * as Haptics from "expo-haptics";
 import { WebView } from "react-native-webview";
+import { TAILSCALE_UNREACHABLE_HINT } from "../api";
 import { COLORS, RADII, SPACING } from "../theme";
 
 function KeepAwakeGuard() {
@@ -23,6 +24,8 @@ export function PlayerModal({
   visible,
   apiOrigin,
   dayId,
+  profileId,
+  programId,
   title,
   initialPelotonMode,
   onClose,
@@ -30,6 +33,8 @@ export function PlayerModal({
   visible: boolean;
   apiOrigin: string;
   dayId: string | null;
+  profileId?: string | null;
+  programId?: string | null;
   title?: string;
   initialPelotonMode: boolean;
   onClose: () => void;
@@ -44,11 +49,17 @@ export function PlayerModal({
     setPelotonMode(initialPelotonMode);
     setErrorMsg(null);
     setLoading(true);
-  }, [initialPelotonMode, dayId, visible]);
+  }, [initialPelotonMode, dayId, profileId, programId, visible]);
 
-  const url = dayId
-    ? `${apiOrigin}/player/${encodeURIComponent(dayId)}.html${pelotonMode ? "?mode=peloton" : ""}`
-    : null;
+  const url = useMemo(() => {
+    if (!dayId) return null;
+    const params = new URLSearchParams();
+    if (profileId) params.set("profile", profileId);
+    if (programId) params.set("program", programId);
+    if (pelotonMode) params.set("mode", "peloton");
+    const qs = params.toString();
+    return `${apiOrigin}/player/${encodeURIComponent(dayId)}.html${qs ? `?${qs}` : ""}`;
+  }, [apiOrigin, dayId, profileId, programId, pelotonMode]);
 
   const togglePeloton = () => {
     void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
@@ -131,10 +142,7 @@ export function PlayerModal({
               onLoadEnd={() => setLoading(false)}
               onError={(e) => {
                 setLoading(false);
-                setErrorMsg(
-                  e.nativeEvent.description ||
-                    "Check your Tailscale connection and verify the Blueprint server is reachable."
-                );
+                setErrorMsg(e.nativeEvent.description || TAILSCALE_UNREACHABLE_HINT);
               }}
               onHttpError={(e) => {
                 if (e.nativeEvent.statusCode >= 400) {

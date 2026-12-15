@@ -55,9 +55,26 @@ PLANS_ENV_VAR = "FOND_PLANS"
 DEFAULT_DATA_DIR = BLUEPRINT_ROOT / "data"
 CHECKINS_FILENAME = "checkins.jsonl"
 CONFIG_FILENAME = "blueprint.json"
+PROFILES_FILENAME = "profiles.json"
 CALENDAR_FILENAME = "calendar.ics"
 LAUNCHD_PATH = "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
 WEEKDAYS = ("monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday")
+AVATAR_PALETTE = (
+    "#c2522d",
+    "#1f6f54",
+    "#2563eb",
+    "#7c3aed",
+    "#b45309",
+    "#be185d",
+    "#0f766e",
+    "#4338ca",
+)
+_HEX_COLOR_RE = re.compile(r"^#[0-9a-fA-F]{6}$")
+DEFAULT_PARTNER_PROGRAM_ID = "pilates-sculpt-peloton-4day"
+
+
+class ProfileNotFoundError(KeyError):
+    """Raised when an explicitly requested profile ID does not exist."""
 
 DEFAULT_CONFIG: dict[str, Any] = {
     "name": "90-Day Shred & Eat-What-We-Want Blueprint",
@@ -221,6 +238,762 @@ def _to_jsonable(obj: Any) -> Any:
     return obj
 
 
+# ---------------------------------------------------------------- first-class household profiles
+
+
+def profiles_path(data_dir: Path | str | None = None) -> Path:
+    return default_data_dir(data_dir) / PROFILES_FILENAME
+
+
+def _compute_initials(name: str) -> str:
+    parts = [p for p in re.split(r"\s+", str(name or "").strip()) if p]
+    if not parts:
+        return "?"
+    if len(parts) >= 2:
+        return (parts[0][0] + parts[1][0]).upper()
+    return parts[0][0].upper()
+
+
+def _slugify_profile_id(name: str, existing_ids: set[str]) -> str:
+    base = re.sub(r"[^a-z0-9]+", "-", str(name or "").strip().lower()).strip("-")
+    if not base:
+        base = "member"
+    candidate = base
+    n = 2
+    while candidate in existing_ids:
+        candidate = f"{base}-{n}"
+        n += 1
+    return candidate
+
+
+def _pick_avatar_color(requested: str | None, used_colors: set[str]) -> str:
+    if requested and isinstance(requested, str) and _HEX_COLOR_RE.match(requested.strip()):
+        return requested.strip().lower()
+    for color in AVATAR_PALETTE:
+        if color.lower() not in used_colors:
+            return color
+    return AVATAR_PALETTE[len(used_colors) % len(AVATAR_PALETTE)]
+
+
+def _parse_word_list(value: Any) -> list[str]:
+    if value is None:
+        return []
+    if isinstance(value, str):
+        raw = [part.strip().lower() for part in value.split(",") if part.strip()]
+    elif isinstance(value, (list, tuple)):
+        raw = [str(item).strip().lower() for item in value if str(item).strip()]
+    else:
+        raise ValueError("avoid and allergies must be a list of words or comma-separated string")
+    return list(dict.fromkeys(raw))
+
+
+def _estimate_carbs_fat(kcal: float, protein: float) -> tuple[int, int]:
+    fat = max(35, round((kcal * 0.28) / 9.0 / 5.0) * 5)
+    rem_kcal = max(0.0, kcal - protein * 4.0 - fat * 9.0)
+    carbs = max(40, round(rem_kcal / 4.0 / 5.0) * 5)
+    return int(carbs), int(fat)
+
+
+def _normalize_macro_dict(
+    raw: dict[str, Any] | None,
+    fallback_kcal: float,
+    fallback_protein: float,
+    fallback_carbs: float | None = None,
+    fallback_fat: float | None = None,
+) -> dict[str, int]:
+    src = raw if isinstance(raw, dict) else {}
+    kcal = int(round(float(src["kcal"]))) if src.get("kcal") is not None else int(round(float(fallback_kcal)))
+    protein = int(round(float(src["protein"]))) if src.get("protein") is not None else int(round(float(fallback_protein)))
+    if kcal < 800 or kcal > 8000:
+        raise ValueError(f"kcal must be between 800 and 8000; got {kcal}")
+    if protein < 20 or protein > 500:
+        raise ValueError(f"protein must be between 20 and 500; got {protein}")
+    est_c, est_f = _estimate_carbs_fat(kcal, protein)
+    carbs = int(round(float(src["carbs"]))) if src.get("carbs") is not None else (
+        int(round(float(fallback_carbs))) if fallback_carbs is not None else est_c
+    )
+    fat = int(round(float(src["fat"]))) if src.get("fat") is not None else (
+        int(round(float(fallback_fat))) if fallback_fat is not None else est_f
+    )
+    return {"kcal": kcal, "protein": protein, "carbs": max(0, carbs), "fat": max(0, fat)}
+
+
+def _program_schedule_days(program_id: str) -> tuple[list[str], list[str]]:
+    prog = fitness_program.load_program(program_id)
+    return list(prog.get("training_days") or []), list(prog.get("zone2_days") or [])
+
+
+def _owner_profile(profiles: list[dict[str, Any]]) -> dict[str, Any]:
+    for prof in profiles:
+        if prof.get("role") == "owner":
+            return prof
+    return profiles[0]
+
+
+def _is_owner_profile(profile: dict[str, Any], profiles: list[dict[str, Any]]) -> bool:
+    return bool(profiles) and _owner_profile(profiles)["id"] == profile["id"]
+
+
+def _profile_to_nutrition_member(prof: dict[str, Any]) -> dict[str, Any]:
+    nut = prof["nutrition"]
+    return {
+        "id": prof["id"],
+        "name": prof["name"],
+        "role": prof.get("role", "member"),
+        "targets": dict(nut["targets"]),
+        "training_day_targets": dict(nut["training_day_targets"]),
+        "rest_day_targets": dict(nut["rest_day_targets"]),
+        "portion": round(float(nut["portion"]), 2),
+        "avoid": list(nut.get("avoid") or []),
+        "allergies": list(nut.get("allergies") or []),
+    }
+
+
+def _build_nutrition_profile_update(
+    profiles: list[dict[str, Any]],
+    existing_kitchen: dict[str, Any],
+) -> dict[str, Any]:
+    updated = copy.deepcopy(existing_kitchen)
+    owner = _owner_profile(profiles)
+    members = [_profile_to_nutrition_member(p) for p in profiles]
+
+    all_avoid: list[str] = []
+    all_allergies: list[str] = []
+    for p in profiles:
+        for w in p["nutrition"].get("avoid") or []:
+            if w not in all_avoid:
+                all_avoid.append(w)
+        for w in p["nutrition"].get("allergies") or []:
+            if w not in all_allergies:
+                all_allergies.append(w)
+
+    updated["people"] = len(profiles)
+    updated["members"] = members
+    updated["avoid"] = all_avoid
+    updated["allergies"] = all_allergies
+    updated["training_days"] = list(owner["fitness"].get("training_days") or ["monday", "tuesday", "thursday", "friday"])
+    owner_t = owner["nutrition"]["targets"]
+    updated["targets"] = {
+        "kcal": int(round(owner_t["kcal"])),
+        "protein": int(round(owner_t["protein"])),
+    }
+    return updated
+
+
+def sync_profiles_to_nutrition(
+    profiles: list[dict[str, Any]],
+    kitchen_dir: Path | str | None = None,
+) -> dict[str, Any]:
+    """Atomically sync household profiles to nutrition/kitchen/profile.json."""
+    kdir = Path(kitchen_dir) if kitchen_dir is not None else pt.kitchen_dir()
+    prof_file = kdir / "profile.json"
+    if prof_file.is_file():
+        existing = json.loads(prof_file.read_text(encoding="utf-8"))
+    else:
+        existing = {}
+    updated = _build_nutrition_profile_update(profiles, existing)
+    write_json_atomic(prof_file, updated)
+    return updated
+
+
+def _validate_nutrition_restrictions(profiles: list[dict[str, Any]], kitchen_dir: Path | str | None = None) -> None:
+    cat = catalog.load()
+    kdir = Path(kitchen_dir) if kitchen_dir is not None else pt.kitchen_dir()
+    existing = json.loads((kdir / "profile.json").read_text(encoding="utf-8")) if (kdir / "profile.json").is_file() else {}
+    candidate = _build_nutrition_profile_update(profiles, existing)
+    problems = catalog.profile_problems(cat, candidate)
+    if problems:
+        raise ValueError("; ".join(msg for _, msg in problems))
+
+
+def _bootstrap_profiles(data_dir: Path) -> list[dict[str, Any]]:
+    config = load_config(data_dir)
+    goals = config.get("goals", {})
+    default_prog_id = config.get("program_id", fitness_program.DEFAULT_PROGRAM_ID)
+    default_t_days, default_z2_days = _program_schedule_days(default_prog_id)
+    try:
+        partner_t_days, partner_z2_days = _program_schedule_days(DEFAULT_PARTNER_PROGRAM_ID)
+        partner_prog_id = DEFAULT_PARTNER_PROGRAM_ID
+    except FileNotFoundError:
+        partner_prog_id = default_prog_id
+        partner_t_days, partner_z2_days = default_t_days, default_z2_days
+
+    kdir = pt.kitchen_dir()
+    kprof_file = kdir / "profile.json"
+    kitchen_prof = json.loads(kprof_file.read_text(encoding="utf-8")) if kprof_file.is_file() else {}
+    kitchen_members = week.profile_members(kitchen_prof) if kitchen_prof else []
+    kitchen_avoid = list(kitchen_prof.get("avoid") or ["pork"])
+    kitchen_allergies = list(kitchen_prof.get("allergies") or [])
+    migrated_legacy_wife = False
+
+    profiles: list[dict[str, Any]] = []
+    used_colors: set[str] = set()
+
+    if kitchen_members:
+        for idx, mem in enumerate(kitchen_members):
+            raw_id = str(mem["id"]).strip()
+            raw_name = str(mem.get("name") or raw_id).strip()
+            is_legacy_wife = raw_id.lower() == "wife"
+            if is_legacy_wife:
+                migrated_legacy_wife = True
+            pid = "partner" if is_legacy_wife else raw_id
+            name = "Partner" if (is_legacy_wife and raw_name.lower() == "wife") else raw_name
+            is_owner = (mem.get("role") == "owner") or (idx == 0 and not any(m.get("role") == "owner" for m in kitchen_members))
+            role = "owner" if is_owner else "member"
+
+            default_color = "#c2522d" if is_owner else ("#1f6f54" if idx == 1 else None)
+            color = _pick_avatar_color(default_color, used_colors)
+            used_colors.add(color.lower())
+
+            base_t = _normalize_macro_dict(
+                mem.get("targets"),
+                fallback_kcal=2250 if is_owner else 1700,
+                fallback_protein=175 if is_owner else 120,
+            )
+            train_t = _normalize_macro_dict(
+                mem.get("training_day_targets"),
+                fallback_kcal=2400 if is_owner else 1750,
+                fallback_protein=base_t["protein"],
+            )
+            rest_t = _normalize_macro_dict(
+                mem.get("rest_day_targets"),
+                fallback_kcal=2100 if is_owner else 1650,
+                fallback_protein=base_t["protein"],
+            )
+            prog_id = default_prog_id if is_owner else partner_prog_id
+            t_days = list(kitchen_prof.get("training_days") or default_t_days) if is_owner else list(partner_t_days)
+            z2_days = list(default_z2_days) if is_owner else list(partner_z2_days)
+
+            profiles.append(
+                {
+                    "id": pid,
+                    "name": name,
+                    "role": role,
+                    "avatar_color": color,
+                    "initials": _compute_initials(name),
+                    "setup_complete": True if is_owner else (pid != "partner" or name.lower() != "partner"),
+                    "blueprint": {
+                        "phase": str(config.get("phase", "cut")),
+                        "start_date": str(config.get("start_date", "2026-12-14")),
+                        "duration_days": int(config.get("duration_days", 90)),
+                        "steps_daily": int(goals.get("steps_daily", 8000)),
+                        "steps_stretch": int(goals.get("steps_stretch", 10000)),
+                        "sleep_hours_range": [
+                            float((goals.get("sleep_hours_range") or [7.0, 9.0])[0]),
+                            float((goals.get("sleep_hours_range") or [7.0, 9.0])[1]),
+                        ],
+                        "creatine_g": int(goals.get("creatine_g", 5)),
+                        "lifts_per_week": int(goals.get("lifts_per_week", len(t_days) or 4)),
+                        "zone2_per_week": int(goals.get("zone2_per_week", len(z2_days) or 2)),
+                    },
+                    "nutrition": {
+                        "portion": round(float(mem.get("portion", 1.25 if is_owner else 0.85)), 2),
+                        "targets": base_t,
+                        "training_day_targets": train_t,
+                        "rest_day_targets": rest_t,
+                        "avoid": list(mem.get("avoid") if mem.get("avoid") is not None else kitchen_avoid),
+                        "allergies": list(mem.get("allergies") if mem.get("allergies") is not None else kitchen_allergies),
+                    },
+                    "fitness": {
+                        "program_id": prog_id,
+                        "training_days": t_days,
+                        "zone2_days": z2_days,
+                    },
+                }
+            )
+    else:
+        profiles = [
+            {
+                "id": "brendan",
+                "name": "Brendan",
+                "role": "owner",
+                "avatar_color": "#c2522d",
+                "initials": "B",
+                "setup_complete": True,
+                "blueprint": {
+                    "phase": str(config.get("phase", "cut")),
+                    "start_date": str(config.get("start_date", "2026-12-14")),
+                    "duration_days": int(config.get("duration_days", 90)),
+                    "steps_daily": int(goals.get("steps_daily", 8000)),
+                    "steps_stretch": int(goals.get("steps_stretch", 10000)),
+                    "sleep_hours_range": [7.0, 9.0],
+                    "creatine_g": int(goals.get("creatine_g", 5)),
+                    "lifts_per_week": 4,
+                    "zone2_per_week": 2,
+                },
+                "nutrition": {
+                    "portion": 1.25,
+                    "targets": {"kcal": 2250, "protein": 175, "carbs": 215, "fat": 70},
+                    "training_day_targets": {"kcal": 2400, "protein": 175, "carbs": 255, "fat": 70},
+                    "rest_day_targets": {"kcal": 2100, "protein": 175, "carbs": 180, "fat": 70},
+                    "avoid": ["pork"],
+                    "allergies": [],
+                },
+                "fitness": {
+                    "program_id": default_prog_id,
+                    "training_days": list(default_t_days),
+                    "zone2_days": list(default_z2_days),
+                },
+            },
+            {
+                "id": "partner",
+                "name": "Partner",
+                "role": "member",
+                "avatar_color": "#1f6f54",
+                "initials": "P",
+                "setup_complete": False,
+                "blueprint": {
+                    "phase": "recomp",
+                    "start_date": str(config.get("start_date", "2026-12-14")),
+                    "duration_days": int(config.get("duration_days", 90)),
+                    "steps_daily": 8000,
+                    "steps_stretch": 10000,
+                    "sleep_hours_range": [7.0, 9.0],
+                    "creatine_g": 5,
+                    "lifts_per_week": 4,
+                    "zone2_per_week": 2,
+                },
+                "nutrition": {
+                    "portion": 0.85,
+                    "targets": {"kcal": 1700, "protein": 120, "carbs": 175, "fat": 55},
+                    "training_day_targets": {"kcal": 1750, "protein": 120, "carbs": 190, "fat": 55},
+                    "rest_day_targets": {"kcal": 1650, "protein": 120, "carbs": 165, "fat": 55},
+                    "avoid": ["pork"],
+                    "allergies": [],
+                },
+                "fitness": {
+                    "program_id": partner_prog_id,
+                    "training_days": list(partner_t_days),
+                    "zone2_days": list(partner_z2_days),
+                },
+            },
+        ]
+
+    save_profiles(profiles, data_dir=data_dir)
+    if migrated_legacy_wife and kprof_file.is_file():
+        sync_profiles_to_nutrition(profiles, kitchen_dir=kdir)
+    return profiles
+
+
+def save_profiles(profiles: list[dict[str, Any]], data_dir: Path | str | None = None) -> Path:
+    path = profiles_path(data_dir)
+    payload = {
+        "version": 1,
+        "updated_at": _utc_now(),
+        "profiles": profiles,
+    }
+    write_json_atomic(path, payload)
+    return path
+
+
+def load_profiles(data_dir: Path | str | None = None) -> list[dict[str, Any]]:
+    ddir = default_data_dir(data_dir)
+    path = profiles_path(ddir)
+    if not path.is_file():
+        return _bootstrap_profiles(ddir)
+    raw = json.loads(path.read_text(encoding="utf-8"))
+    items = raw.get("profiles") if isinstance(raw, dict) else raw
+    if not isinstance(items, list) or not items:
+        return _bootstrap_profiles(ddir)
+    return items
+
+
+def resolve_profile(data_dir: Path | str | None = None, profile_id: str | None = None) -> dict[str, Any]:
+    """Resolve an active household profile by ID (defaulting to owner/first; ProfileNotFoundError if unknown)."""
+    profiles = load_profiles(data_dir)
+    if profile_id is None or not str(profile_id).strip():
+        return _owner_profile(profiles)
+    want = str(profile_id).strip()
+    for prof in profiles:
+        if prof["id"] == want:
+            return prof
+    raise ProfileNotFoundError(f"Unknown profile {want!r}")
+
+
+def profile_fitness_state_dir(data_dir: Path | str | None = None, profile_id: str | None = None) -> Path:
+    ddir = default_data_dir(data_dir)
+    profiles = load_profiles(ddir)
+    prof = resolve_profile(ddir, profile_id)
+    return fitness_program.profile_state_dir(prof["id"], is_owner=_is_owner_profile(prof, profiles))
+
+
+def _profile_member_meta(profiles: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    return [
+        {
+            "id": p["id"],
+            "name": p["name"],
+            "initials": p.get("initials") or _compute_initials(p["name"]),
+            "avatar_color": p.get("avatar_color") or AVATAR_PALETTE[0],
+            "portion": round(float(p["nutrition"]["portion"]), 2),
+            "role": p.get("role", "member"),
+            "setup_complete": bool(p.get("setup_complete", True)),
+        }
+        for p in profiles
+    ]
+
+
+def _profile_day_targets(prof: dict[str, Any], d: date) -> dict[str, Any]:
+    wd = WEEKDAYS[d.weekday()]
+    t_days = set(prof.get("fitness", {}).get("training_days") or [])
+    z2_days = set(prof.get("fitness", {}).get("zone2_days") or [])
+    nut = prof["nutrition"]
+    if wd in t_days and isinstance(nut.get("training_day_targets"), dict):
+        raw = nut["training_day_targets"]
+        day_type = "training"
+        how = f"{prof['id']} training day"
+    elif isinstance(nut.get("rest_day_targets"), dict):
+        raw = nut["rest_day_targets"]
+        day_type = "zone2" if wd in z2_days else "rest"
+        how = f"{prof['id']} rest day"
+    else:
+        raw = nut["targets"]
+        day_type = "standard"
+        how = f"{prof['id']} targets"
+    out = {
+        "kcal": int(round(raw["kcal"])),
+        "protein": int(round(raw["protein"])),
+        "day_type": day_type,
+        "how": how,
+    }
+    for macro in ("carbs", "fat"):
+        if raw.get(macro) is not None:
+            out[macro] = int(round(raw[macro]))
+    return out
+
+
+def _apply_profile_payload(
+    base: dict[str, Any],
+    payload: dict[str, Any],
+    *,
+    is_create: bool,
+    used_colors: set[str],
+) -> dict[str, Any]:
+    prof = copy.deepcopy(base)
+    bp_in = payload.get("blueprint") if isinstance(payload.get("blueprint"), dict) else {}
+    nut_in = payload.get("nutrition") if isinstance(payload.get("nutrition"), dict) else {}
+    fit_in = payload.get("fitness") if isinstance(payload.get("fitness"), dict) else {}
+
+    old_name = prof.get("name", "")
+    if "name" in payload:
+        name = str(payload["name"] or "").strip()
+        if not name:
+            raise ValueError("Profile name cannot be empty")
+        prof["name"] = name
+
+    if "initials" in payload and payload["initials"] is not None:
+        init_clean = str(payload["initials"]).strip().upper()[:2]
+        prof["initials"] = init_clean or _compute_initials(prof["name"])
+    elif is_create or prof["name"] != old_name:
+        prof["initials"] = _compute_initials(prof["name"])
+
+    if "avatar_color" in payload and payload["avatar_color"] is not None:
+        raw_color = str(payload["avatar_color"]).strip()
+        if not _HEX_COLOR_RE.match(raw_color):
+            raise ValueError(f"avatar_color must be a 6-digit hex color like #c2522d; got {raw_color!r}")
+        prof["avatar_color"] = raw_color.lower()
+    elif is_create:
+        prof["avatar_color"] = _pick_avatar_color(None, used_colors)
+
+    if "role" in payload and payload["role"] in ("owner", "member"):
+        prof["role"] = payload["role"]
+
+    if "setup_complete" in payload and payload["setup_complete"] is not None:
+        prof["setup_complete"] = bool(payload["setup_complete"])
+    elif not is_create and "name" in payload and prof["name"] != old_name and prof["name"].lower() != "partner":
+        prof["setup_complete"] = True
+
+    # Blueprint goals
+    bp_sec = prof["blueprint"]
+    for key in ("phase", "start_date"):
+        val = bp_in.get(key) if key in bp_in else payload.get(key)
+        if val is not None:
+            if key == "start_date":
+                _parse_date(val)
+            bp_sec[key] = str(val).strip()
+    for key, lo, hi in (
+        ("duration_days", 7, 365),
+        ("steps_daily", 1000, 50000),
+        ("steps_stretch", 1000, 60000),
+        ("creatine_g", 0, 20),
+        ("lifts_per_week", 0, 7),
+        ("zone2_per_week", 0, 7),
+    ):
+        val = bp_in.get(key) if key in bp_in else payload.get(key)
+        if val is not None:
+            ival = int(val)
+            if not (lo <= ival <= hi):
+                raise ValueError(f"{key} must be between {lo} and {hi}; got {val}")
+            bp_sec[key] = ival
+
+    sleep_range = bp_in.get("sleep_hours_range") if "sleep_hours_range" in bp_in else payload.get("sleep_hours_range")
+    sleep_min = bp_in.get("sleep_min") if "sleep_min" in bp_in else payload.get("sleep_min")
+    sleep_max = bp_in.get("sleep_max") if "sleep_max" in bp_in else payload.get("sleep_max")
+    if isinstance(sleep_range, (list, tuple)) and len(sleep_range) == 2:
+        lo_s, hi_s = round(float(sleep_range[0]), 2), round(float(sleep_range[1]), 2)
+        if not (3.0 <= lo_s <= hi_s <= 14.0):
+            raise ValueError("sleep_hours_range must be within 3.0 to 14.0 hours")
+        bp_sec["sleep_hours_range"] = [lo_s, hi_s]
+    elif sleep_min is not None or sleep_max is not None:
+        cur_lo, cur_hi = bp_sec.get("sleep_hours_range", [7.0, 9.0])
+        lo_s = round(float(sleep_min), 2) if sleep_min is not None else float(cur_lo)
+        hi_s = round(float(sleep_max), 2) if sleep_max is not None else float(cur_hi)
+        if not (3.0 <= lo_s <= hi_s <= 14.0):
+            raise ValueError("sleep_min/sleep_max must be within 3.0 to 14.0 hours with sleep_min <= sleep_max")
+        bp_sec["sleep_hours_range"] = [lo_s, hi_s]
+
+    # Fitness program & schedule
+    fit_sec = prof["fitness"]
+    old_program_id = fit_sec.get("program_id")
+    new_program_id = fit_in.get("program_id") if "program_id" in fit_in else payload.get("program_id")
+    explicit_t_days = "training_days" in fit_in or "training_days" in payload
+    explicit_z2_days = "zone2_days" in fit_in or "zone2_days" in payload
+
+    if new_program_id is not None:
+        pid_str = str(new_program_id).strip()
+        prog_t_days, prog_z2_days = _program_schedule_days(pid_str)
+        fit_sec["program_id"] = pid_str
+        if is_create or pid_str != old_program_id:
+            if not explicit_t_days:
+                fit_sec["training_days"] = prog_t_days
+            if not explicit_z2_days:
+                fit_sec["zone2_days"] = prog_z2_days
+            if "lifts_per_week" not in bp_in and "lifts_per_week" not in payload:
+                bp_sec["lifts_per_week"] = len(fit_sec["training_days"])
+            if "zone2_per_week" not in bp_in and "zone2_per_week" not in payload:
+                bp_sec["zone2_per_week"] = len(fit_sec["zone2_days"])
+
+    if explicit_t_days:
+        raw_td = fit_in.get("training_days") if "training_days" in fit_in else payload.get("training_days")
+        if not isinstance(raw_td, list):
+            raise ValueError("training_days must be a list of weekday names")
+        clean_td = [str(d).strip().lower() for d in raw_td if str(d).strip().lower() in WEEKDAYS]
+        fit_sec["training_days"] = list(dict.fromkeys(clean_td))
+
+    if explicit_z2_days:
+        raw_z2 = fit_in.get("zone2_days") if "zone2_days" in fit_in else payload.get("zone2_days")
+        if not isinstance(raw_z2, list):
+            raise ValueError("zone2_days must be a list of weekday names")
+        clean_z2 = [str(d).strip().lower() for d in raw_z2 if str(d).strip().lower() in WEEKDAYS]
+        fit_sec["zone2_days"] = list(dict.fromkeys(clean_z2))
+
+    # Nutrition targets, portions, avoids, allergies
+    nut_sec = prof["nutrition"]
+    portion_val = nut_in.get("portion") if "portion" in nut_in else payload.get("portion")
+    if portion_val is not None:
+        pval = round(float(portion_val), 2)
+        if pval <= 0 or pval > 5.0:
+            raise ValueError(f"portion must be between 0.1 and 5.0; got {portion_val}")
+        nut_sec["portion"] = pval
+
+    cur_base = nut_sec["targets"]
+    cur_train = nut_sec["training_day_targets"]
+    cur_rest = nut_sec["rest_day_targets"]
+
+    flat_kcal = payload.get("kcal")
+    flat_protein = payload.get("protein")
+    flat_carbs = payload.get("carbs")
+    flat_fat = payload.get("fat")
+    flat_train_kcal = payload.get("training_kcal")
+    flat_train_protein = payload.get("training_protein")
+    flat_rest_kcal = payload.get("rest_kcal")
+    flat_rest_protein = payload.get("rest_protein")
+
+    # Base targets
+    base_raw = dict(nut_in.get("targets") or {})
+    if flat_kcal is not None and "kcal" not in base_raw:
+        base_raw["kcal"] = flat_kcal
+    if flat_protein is not None and "protein" not in base_raw:
+        base_raw["protein"] = flat_protein
+    if flat_carbs is not None and "carbs" not in base_raw:
+        base_raw["carbs"] = flat_carbs
+    if flat_fat is not None and "fat" not in base_raw:
+        base_raw["fat"] = flat_fat
+    if base_raw:
+        nut_sec["targets"] = _normalize_macro_dict(
+            base_raw,
+            fallback_kcal=cur_base["kcal"],
+            fallback_protein=cur_base["protein"],
+        )
+
+    # Training-day targets
+    train_raw = dict(nut_in.get("training_day_targets") or {})
+    if flat_train_kcal is not None and "kcal" not in train_raw:
+        train_raw["kcal"] = flat_train_kcal
+    if flat_train_protein is not None and "protein" not in train_raw:
+        train_raw["protein"] = flat_train_protein
+    elif flat_protein is not None and "protein" not in train_raw:
+        train_raw["protein"] = flat_protein
+    if flat_kcal is not None and not train_raw.get("kcal") and is_create:
+        train_raw["kcal"] = round(float(flat_kcal) + 100)
+    if train_raw:
+        nut_sec["training_day_targets"] = _normalize_macro_dict(
+            train_raw,
+            fallback_kcal=cur_train["kcal"] if not is_create else nut_sec["targets"]["kcal"],
+            fallback_protein=nut_sec["targets"]["protein"],
+        )
+    elif base_raw and is_create:
+        nut_sec["training_day_targets"] = _normalize_macro_dict(
+            {"kcal": nut_sec["targets"]["kcal"] + 100, "protein": nut_sec["targets"]["protein"]},
+            fallback_kcal=nut_sec["targets"]["kcal"] + 100,
+            fallback_protein=nut_sec["targets"]["protein"],
+        )
+
+    # Rest-day targets
+    rest_raw = dict(nut_in.get("rest_day_targets") or {})
+    if flat_rest_kcal is not None and "kcal" not in rest_raw:
+        rest_raw["kcal"] = flat_rest_kcal
+    if flat_rest_protein is not None and "protein" not in rest_raw:
+        rest_raw["protein"] = flat_rest_protein
+    elif flat_protein is not None and "protein" not in rest_raw:
+        rest_raw["protein"] = flat_protein
+    if flat_kcal is not None and not rest_raw.get("kcal") and is_create:
+        rest_raw["kcal"] = max(1200, round(float(flat_kcal) - 100))
+    if rest_raw:
+        nut_sec["rest_day_targets"] = _normalize_macro_dict(
+            rest_raw,
+            fallback_kcal=cur_rest["kcal"] if not is_create else nut_sec["targets"]["kcal"],
+            fallback_protein=nut_sec["targets"]["protein"],
+        )
+    elif base_raw and is_create:
+        nut_sec["rest_day_targets"] = _normalize_macro_dict(
+            {"kcal": max(1200, nut_sec["targets"]["kcal"] - 100), "protein": nut_sec["targets"]["protein"]},
+            fallback_kcal=max(1200, nut_sec["targets"]["kcal"] - 100),
+            fallback_protein=nut_sec["targets"]["protein"],
+        )
+
+    # Keep base targets aligned if only training/rest kcal were edited
+    if not base_raw and (train_raw or rest_raw):
+        avg_k = round((nut_sec["training_day_targets"]["kcal"] + nut_sec["rest_day_targets"]["kcal"]) / 2.0)
+        avg_p = round((nut_sec["training_day_targets"]["protein"] + nut_sec["rest_day_targets"]["protein"]) / 2.0)
+        nut_sec["targets"] = _normalize_macro_dict({"kcal": avg_k, "protein": avg_p}, avg_k, avg_p)
+
+    if "avoid" in nut_in or "avoid" in payload:
+        raw_avoid = nut_in.get("avoid") if "avoid" in nut_in else payload.get("avoid")
+        nut_sec["avoid"] = _parse_word_list(raw_avoid)
+    if "allergies" in nut_in or "allergies" in payload:
+        raw_all = nut_in.get("allergies") if "allergies" in nut_in else payload.get("allergies")
+        nut_sec["allergies"] = _parse_word_list(raw_all)
+
+    return prof
+
+
+def _refresh_active_ballot_after_profile_change(ddir: Path) -> None:
+    active = find_active_ballot(ddir)
+    if active is not None:
+        enriched = enrich_ballot(active, data_dir=ddir)
+        save_ballot(enriched, data_dir=ddir)
+
+
+def create_profile(
+    data_dir: Path | str | None = None,
+    payload: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Create a new household profile, sync nutrition/kitchen/profile.json, and refresh active ballot."""
+    ddir = default_data_dir(data_dir)
+    body = payload if isinstance(payload, dict) else {}
+    raw_name = str(body.get("name") or "").strip()
+    if not raw_name:
+        raise ValueError("name is required to create a profile")
+
+    profiles = load_profiles(ddir)
+    existing_ids = {p["id"] for p in profiles}
+    used_colors = {str(p.get("avatar_color", "")).lower() for p in profiles}
+    config = load_config(ddir)
+
+    req_id = body.get("id")
+    pid = _slugify_profile_id(str(req_id) if req_id else raw_name, existing_ids)
+    default_prog_id = fitness_program.DEFAULT_PROGRAM_ID
+    t_days, z2_days = _program_schedule_days(default_prog_id)
+
+    template: dict[str, Any] = {
+        "id": pid,
+        "name": raw_name,
+        "role": "member",
+        "avatar_color": _pick_avatar_color(None, used_colors),
+        "initials": _compute_initials(raw_name),
+        "setup_complete": True,
+        "blueprint": {
+            "phase": str(config.get("phase", "cut")),
+            "start_date": date.today().isoformat(),
+            "duration_days": int(config.get("duration_days", 90)),
+            "steps_daily": 8000,
+            "steps_stretch": 10000,
+            "sleep_hours_range": [7.0, 9.0],
+            "creatine_g": 5,
+            "lifts_per_week": len(t_days) or 4,
+            "zone2_per_week": len(z2_days) or 2,
+        },
+        "nutrition": {
+            "portion": 1.0,
+            "targets": {"kcal": 2000, "protein": 150, "carbs": 200, "fat": 65},
+            "training_day_targets": {"kcal": 2100, "protein": 150, "carbs": 225, "fat": 65},
+            "rest_day_targets": {"kcal": 1900, "protein": 150, "carbs": 175, "fat": 65},
+            "avoid": [],
+            "allergies": [],
+        },
+        "fitness": {
+            "program_id": default_prog_id,
+            "training_days": t_days,
+            "zone2_days": z2_days,
+        },
+    }
+
+    created = _apply_profile_payload(template, body, is_create=True, used_colors=used_colors)
+    new_list = profiles + [created]
+    _validate_nutrition_restrictions(new_list)
+    save_profiles(new_list, data_dir=ddir)
+    sync_profiles_to_nutrition(new_list)
+    _refresh_active_ballot_after_profile_change(ddir)
+    return created
+
+
+def update_profile(
+    data_dir: Path | str | None = None,
+    profile_id: str = "",
+    payload: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Update an existing household profile, sync nutrition/kitchen/profile.json, and refresh active ballot."""
+    ddir = default_data_dir(data_dir)
+    body = payload if isinstance(payload, dict) else {}
+    profiles = load_profiles(ddir)
+    idx = next((i for i, p in enumerate(profiles) if p["id"] == profile_id), None)
+    if idx is None:
+        raise ProfileNotFoundError(f"Unknown profile {profile_id!r}")
+
+    used_colors = {str(p.get("avatar_color", "")).lower() for i, p in enumerate(profiles) if i != idx}
+    updated = _apply_profile_payload(profiles[idx], body, is_create=False, used_colors=used_colors)
+    new_list = list(profiles)
+    new_list[idx] = updated
+
+    _validate_nutrition_restrictions(new_list)
+    save_profiles(new_list, data_dir=ddir)
+    sync_profiles_to_nutrition(new_list)
+    _refresh_active_ballot_after_profile_change(ddir)
+    return updated
+
+
+def delete_profile(
+    data_dir: Path | str | None = None,
+    profile_id: str = "",
+) -> list[dict[str, Any]]:
+    """Delete a household profile (refuses deleting the last remaining profile)."""
+    ddir = default_data_dir(data_dir)
+    profiles = load_profiles(ddir)
+    if not any(p["id"] == profile_id for p in profiles):
+        raise ProfileNotFoundError(f"Unknown profile {profile_id!r}")
+    if len(profiles) <= 1:
+        raise ValueError("Cannot delete the last remaining household profile")
+
+    remaining = [p for p in profiles if p["id"] != profile_id]
+    if not any(p.get("role") == "owner" for p in remaining):
+        remaining[0]["role"] = "owner"
+
+    save_profiles(remaining, data_dir=ddir)
+    sync_profiles_to_nutrition(remaining)
+    _refresh_active_ballot_after_profile_change(ddir)
+    return remaining
+
+
 # ---------------------------------------------------------------- daily check-ins & weight trend
 
 
@@ -250,13 +1023,20 @@ _CHECKIN_FIELDS = {
 }
 
 
-def checkins_path(data_dir: Path | str | None = None) -> Path:
-    return default_data_dir(data_dir) / CHECKINS_FILENAME
+def checkins_path(data_dir: Path | str | None = None, profile_id: str | None = None) -> Path:
+    ddir = default_data_dir(data_dir)
+    if profile_id is None or not str(profile_id).strip():
+        return ddir / CHECKINS_FILENAME
+    profiles = load_profiles(ddir)
+    prof = resolve_profile(ddir, profile_id)
+    if _is_owner_profile(prof, profiles):
+        return ddir / CHECKINS_FILENAME
+    return ddir / "checkins" / f"{prof['id']}.jsonl"
 
 
-def read_checkins(data_dir: Path | str | None = None) -> list[dict[str, Any]]:
-    """Read checkins.jsonl and merge entries by date (latest fields win per date)."""
-    path = checkins_path(data_dir)
+def read_checkins(data_dir: Path | str | None = None, profile_id: str | None = None) -> list[dict[str, Any]]:
+    """Read checkins jsonl for a profile and merge entries by date (latest fields win per date)."""
+    path = checkins_path(data_dir, profile_id=profile_id)
     if not path.is_file():
         return []
     by_date: dict[str, dict[str, Any]] = {}
@@ -322,13 +1102,14 @@ def _normalize_checkin_fields(fields: dict[str, Any]) -> dict[str, Any]:
 def log_checkin(
     data_dir: Path | str | None = None,
     day: date | str | None = None,
+    profile_id: str | None = None,
     **fields: Any,
 ) -> dict[str, Any]:
-    """Merge partial fields into the latest entry for `day` and atomically append to checkins.jsonl."""
+    """Merge partial fields into the latest entry for `day` and atomically append to checkins jsonl."""
     day_str = _parse_date(day).isoformat()
     updates = _normalize_checkin_fields(fields)
 
-    existing_map = {c["date"]: c for c in read_checkins(data_dir)}
+    existing_map = {c["date"]: c for c in read_checkins(data_dir, profile_id=profile_id)}
     entry: dict[str, Any] = copy.deepcopy(existing_map.get(day_str, {"date": day_str}))
     entry["date"] = day_str
     entry.update(updates)
@@ -336,7 +1117,7 @@ def log_checkin(
         entry["notes"] = entry["note"]
     entry["updated_at"] = _utc_now()
 
-    target = checkins_path(data_dir)
+    target = checkins_path(data_dir, profile_id=profile_id)
     target.parent.mkdir(parents=True, exist_ok=True)
     payload = (json.dumps(entry, ensure_ascii=False) + "\n").encode("utf-8")
 
@@ -493,7 +1274,7 @@ def _compute_today_score(
     sleep_val = today_checkin.get("sleep_hours")
     creatine_val = bool(today_checkin.get("creatine") is True)
     sleep_ok = bool(sleep_val is not None and float(sleep_lo) <= float(sleep_val) <= float(sleep_hi))
-    sleep_creatine_done = sleep_ok and creatine_val
+    sleep_creatine_done = sleep_ok and (creatine_val or not creatine_g)
 
     pillars = [
         {
@@ -558,7 +1339,12 @@ def _exercise_display_name(exercise_id: str) -> str:
     return " ".join(w.capitalize() for w in exercise_id.split("-"))
 
 
-def _workout_for_weekday(program: dict[str, Any], prog_summary: dict[str, Any], weekday: str) -> dict[str, Any]:
+def _workout_for_weekday(
+    program: dict[str, Any],
+    prog_summary: dict[str, Any],
+    weekday: str,
+    profile_id: str | None = None,
+) -> dict[str, Any]:
     slot = program.get("schedule", {}).get(weekday, "rest")
     if slot == "rest" or slot not in program.get("days", {}):
         return {
@@ -579,6 +1365,13 @@ def _workout_for_weekday(program: dict[str, Any], prog_summary: dict[str, Any], 
         for eid in day_info.get("exercises", [])
         if eid in prog_summary["progression"]
     ]
+    prog_id = program["id"]
+    if profile_id:
+        player_url = f"/player/{slot}.html?profile={profile_id}&program={prog_id}"
+        peloton_url = f"/player/{slot}.html?profile={profile_id}&program={prog_id}&mode=peloton"
+    else:
+        player_url = f"/player/{slot}.html"
+        peloton_url = f"/player/{slot}.html?mode=peloton"
     return {
         "day_id": slot,
         "name": day_info["name"],
@@ -588,17 +1381,24 @@ def _workout_for_weekday(program: dict[str, Any], prog_summary: dict[str, Any], 
         "minutes": day_info["minutes"],
         "title": day_info["name"],
         "full_title": day_info["title"],
-        "player_url": f"/player/{slot}.html",
-        "peloton_url": f"/player/{slot}.html?mode=peloton",
+        "player_url": player_url,
+        "peloton_url": peloton_url,
         "exercises": exercises,
     }
 
 
-def program_payload(data_dir: Path | str | None = None) -> dict[str, Any]:
-    """Return the GET /api/program payload with 7-day Mon-Sun array and live progression."""
-    config = load_config(data_dir)
-    prog = fitness_program.load_program(config.get("program_id", fitness_program.DEFAULT_PROGRAM_ID))
-    lifts = fitness_program.read_lifts()
+def program_for_profile(
+    data_dir: Path | str | None = None,
+    profile_id: str | None = None,
+) -> dict[str, Any]:
+    """Return the GET /api/program payload for a specific household profile."""
+    ddir = default_data_dir(data_dir)
+    prof = resolve_profile(ddir, profile_id)
+    pid = prof["id"]
+    program_id = prof.get("fitness", {}).get("program_id") or fitness_program.DEFAULT_PROGRAM_ID
+    prog = fitness_program.load_program(program_id)
+    state_dir = profile_fitness_state_dir(ddir, pid)
+    lifts = fitness_program.read_lifts(state_dir)
     summary = fitness_program.program_status(prog, lifts)
 
     days_array: list[dict[str, Any]] = []
@@ -645,14 +1445,16 @@ def program_payload(data_dir: Path | str | None = None) -> dict[str, Any]:
                 "kind": dinfo["kind"],
                 "minutes": dinfo["minutes"],
                 "optional": bool(dinfo.get("optional", False)),
-                "player_url": f"/player/{slot}.html",
-                "peloton_url": f"/player/{slot}.html?mode=peloton",
+                "player_url": f"/player/{slot}.html?profile={pid}&program={summary['program_id']}",
+                "peloton_url": f"/player/{slot}.html?profile={pid}&program={summary['program_id']}&mode=peloton",
                 "exercises": exercises_out,
             }
         )
 
     return {
+        "profile_id": pid,
         "program_id": summary["program_id"],
+        "available_programs": fitness_program.list_programs(),
         "name": summary["name"],
         "description": summary["description"],
         "schedule": summary["schedule"],
@@ -668,10 +1470,45 @@ def program_payload(data_dir: Path | str | None = None) -> dict[str, Any]:
     }
 
 
-def blueprint_summary(data_dir: Path | str | None = None, today: date | str | None = None) -> dict[str, Any]:
-    """Build the complete GET /api/blueprint dashboard payload."""
+def program_payload(
+    data_dir: Path | str | None = None,
+    profile_id: str | None = None,
+) -> dict[str, Any]:
+    """Backwards-compatible alias for program_for_profile()."""
+    return program_for_profile(data_dir=data_dir, profile_id=profile_id)
+
+
+def blueprint_summary(
+    data_dir: Path | str | None = None,
+    today: date | str | None = None,
+    profile_id: str | None = None,
+) -> dict[str, Any]:
+    """Build the complete per-profile GET /api/blueprint dashboard payload."""
     ddir = default_data_dir(data_dir)
-    config = load_config(ddir)
+    base_config = load_config(ddir)
+    profiles = load_profiles(ddir)
+    active_profile = resolve_profile(ddir, profile_id)
+    pid = active_profile["id"]
+    is_owner = _is_owner_profile(active_profile, profiles)
+
+    prof_bp = active_profile.get("blueprint", {})
+    prof_fit = active_profile.get("fitness", {})
+    config = copy.deepcopy(base_config)
+    config["phase"] = prof_bp.get("phase", config.get("phase", "cut"))
+    config["start_date"] = prof_bp.get("start_date", config.get("start_date", "2026-12-14"))
+    config["duration_days"] = int(prof_bp.get("duration_days", config.get("duration_days", 90)))
+    config["program_id"] = prof_fit.get("program_id", config.get("program_id", fitness_program.DEFAULT_PROGRAM_ID))
+    config["goals"].update(
+        {
+            "steps_daily": int(prof_bp.get("steps_daily", config["goals"]["steps_daily"])),
+            "steps_stretch": int(prof_bp.get("steps_stretch", config["goals"]["steps_stretch"])),
+            "sleep_hours_range": list(prof_bp.get("sleep_hours_range", config["goals"]["sleep_hours_range"])),
+            "creatine_g": int(prof_bp.get("creatine_g", config["goals"]["creatine_g"])),
+            "lifts_per_week": int(prof_bp.get("lifts_per_week", config["goals"]["lifts_per_week"])),
+            "zone2_per_week": int(prof_bp.get("zone2_per_week", config["goals"]["zone2_per_week"])),
+        }
+    )
+
     today_d = _parse_date(today)
     today_str = today_d.isoformat()
     weekday = WEEKDAYS[today_d.weekday()]
@@ -683,27 +1520,25 @@ def blueprint_summary(data_dir: Path | str | None = None, today: date | str | No
     days_remaining = max(0, duration - day_number)
     progress_pct = round(min(100.0, max(0.0, (day_number / max(duration, 1)) * 100.0)), 1)
 
-    checkins = read_checkins(ddir)
+    checkins = read_checkins(ddir, profile_id=pid)
     by_date = {c["date"]: c for c in checkins}
     today_checkin = by_date.get(today_str, {"date": today_str})
     trend = weight_trend(checkins, config, today=today_d)
 
-    prog = fitness_program.load_program(config.get("program_id", fitness_program.DEFAULT_PROGRAM_ID))
-    lifts = fitness_program.read_lifts()
+    prog = fitness_program.load_program(config["program_id"])
+    state_dir = profile_fitness_state_dir(ddir, pid)
+    lifts = fitness_program.read_lifts(state_dir)
     prog_summary = fitness_program.program_status(prog, lifts)
-    today_workout = _workout_for_weekday(prog, prog_summary, weekday)
+    today_workout = _workout_for_weekday(prog, prog_summary, weekday, profile_id=pid)
     logged_today = [e for e in lifts if e.get("date") == today_str]
     today_workout["logged_today"] = logged_today
 
-    nstate = load_nutrition_state()
-    profile = nstate["profile"]
-    owner_target = week.day_targets(profile, today_d)
-    members = week.profile_members(profile)
-    member_targets = {m["id"]: week.day_targets(profile, today_d, member_id=m["id"]) for m in members}
+    today_targets = {p["id"]: _profile_day_targets(p, today_d) for p in profiles}
+    active_target = today_targets[pid]
 
     today_score = _compute_today_score(
         today_checkin=today_checkin,
-        owner_target=owner_target,
+        owner_target=active_target,
         today_workout=today_workout,
         config=config,
         has_lift_today=bool(logged_today),
@@ -741,11 +1576,15 @@ def blueprint_summary(data_dir: Path | str | None = None, today: date | str | No
                 today_meals = day_obj["meals"]
                 break
 
-    day_type = "training" if today_workout["kind"] == "strength" else today_workout["kind"]
-    member_meta, _, _, _, _ = _member_defaults(profile)
+    day_type = "training" if today_workout["kind"] not in ("rest", "zone2") else today_workout["kind"]
+    member_meta = _profile_member_meta(profiles)
+    cal_url = "/calendar.ics" if is_owner else f"/calendar.ics?profile={pid}"
 
     return {
         "config": config,
+        "profile": active_profile,
+        "profile_id": pid,
+        "profiles": profiles,
         "members": member_meta,
         "today": today_str,
         "weekday": weekday,
@@ -760,9 +1599,11 @@ def blueprint_summary(data_dir: Path | str | None = None, today: date | str | No
         "today_score": today_score,
         "today_workout": today_workout,
         "cut_safety_alerts": prog_summary["cut_safety_alerts"],
+        "today_targets": today_targets,
         "targets": {
-            "owner": owner_target,
-            "members": member_targets,
+            "active": active_target,
+            "owner": active_target,
+            "members": today_targets,
         },
         "week_compliance": {
             "lifts_completed": len(workout_dates_7d),
@@ -777,7 +1618,7 @@ def blueprint_summary(data_dir: Path | str | None = None, today: date | str | No
         },
         "active_ballot": active_ballot_meta,
         "today_meals": today_meals,
-        "calendar_url": "/calendar.ics",
+        "calendar_url": cal_url,
     }
 
 
@@ -852,7 +1693,18 @@ def find_active_ballot(data_dir: Path | str | None = None, today: date | str | N
     return load_ballot(target_start, data_dir)
 
 
-def _member_defaults(profile: dict[str, Any]) -> tuple[list[dict[str, Any]], dict[str, float] | None, float, float, str | None]:
+def _member_defaults(
+    profile: dict[str, Any],
+    profiles: list[dict[str, Any]] | None = None,
+) -> tuple[list[dict[str, Any]], dict[str, float] | None, float, float, str | None]:
+    if profiles:
+        owner = _owner_profile(profiles)
+        owner_id = owner["id"]
+        member_meta = _profile_member_meta(profiles)
+        portions = {m["id"]: round(float(m["portion"]), 2) for m in member_meta}
+        servings = round(sum(portions.values()), 2)
+        owner_portion = portions.get(owner_id, 1.0)
+        return member_meta, portions, servings, owner_portion, owner_id
     members = week.profile_members(profile)
     owner = week.owner_member(profile)
     owner_id = owner["id"] if owner else None
@@ -864,14 +1716,77 @@ def _member_defaults(profile: dict[str, Any]) -> tuple[list[dict[str, Any]], dic
             {
                 "id": m["id"],
                 "name": m.get("name", m["id"]),
+                "initials": _compute_initials(m.get("name", m["id"])),
+                "avatar_color": AVATAR_PALETTE[idx % len(AVATAR_PALETTE)],
                 "role": m.get("role", "member"),
                 "portion": portions[m["id"]],
             }
-            for m in members
+            for idx, m in enumerate(members)
         ]
         return member_meta, portions, servings, owner_portion, owner_id
     people = float(profile.get("people", 1))
     return [], None, people, 1.0, None
+
+
+def _ensure_nutrition_synced(profiles: list[dict[str, Any]], nstate: dict[str, Any]) -> dict[str, Any]:
+    """Ensure kitchen profile.json members match profiles.json so week.check uses all active members."""
+    kprof = nstate["profile"]
+    k_ids = [m["id"] for m in week.profile_members(kprof)]
+    p_ids = [p["id"] for p in profiles]
+    if k_ids != p_ids:
+        updated = sync_profiles_to_nutrition(profiles, kitchen_dir=nstate["kitchen_dir"])
+        nstate["profile"] = updated
+    return nstate["profile"]
+
+
+def _reconcile_ballot_members(ballot: dict[str, Any], profiles: list[dict[str, Any]]) -> None:
+    """Reconcile ballot members, slot portions, servings, cook, and votes against active profiles.
+
+    Cleanly migrates legacy 'wife' votes/portions to 'partner' when 'partner' is active,
+    adds newly created household profiles with their default portions, and strips removed
+    member IDs so week.check never fails on stale ballots.
+    """
+    member_meta = _profile_member_meta(profiles)
+    ballot["members"] = member_meta
+    member_ids = [m["id"] for m in member_meta]
+    member_id_set = set(member_ids)
+    portion_defaults = {m["id"]: round(float(m["portion"]), 2) for m in member_meta}
+    owner_id = _owner_profile(profiles)["id"]
+    owner_default = portion_defaults.get(owner_id, 1.0) or 1.0
+    migrate_wife = ("partner" in member_id_set) and ("wife" not in member_id_set)
+
+    for day in ballot.get("days", []):
+        for slot in day.get("meals", []):
+            # Votes reconciliation
+            raw_votes = slot.get("votes") if isinstance(slot.get("votes"), dict) else {}
+            if migrate_wife and "wife" in raw_votes and raw_votes.get("partner") is None:
+                raw_votes["partner"] = raw_votes["wife"]
+            slot["votes"] = {mid: raw_votes.get(mid) for mid in member_ids}
+
+            # Portions reconciliation
+            raw_portions = slot.get("portions")
+            if isinstance(raw_portions, dict) and raw_portions:
+                if migrate_wife and "wife" in raw_portions and "partner" not in raw_portions:
+                    raw_portions["partner"] = raw_portions["wife"]
+                owner_cur = float(raw_portions.get(owner_id, slot.get("portion", owner_default)))
+                ratio = owner_cur / owner_default if owner_default > 0 else 1.0
+                clean_portions: dict[str, float] = {}
+                for mid in member_ids:
+                    val = raw_portions.get(mid)
+                    if val is not None and float(val) > 0:
+                        clean_portions[mid] = round(float(val), 2)
+                    else:
+                        if slot.get("meal") == "snack":
+                            clean_portions[mid] = round(max(0.5, portion_defaults[mid] * ratio), 2)
+                        else:
+                            clean_portions[mid] = portion_defaults[mid]
+                slot["portions"] = clean_portions
+                _recompute_slot_servings(slot, owner_id)
+
+    for day in ballot.get("days", []):
+        for slot in day.get("meals", []):
+            if slot.get("kind") == "leftovers" and slot.get("leftovers"):
+                _sync_source_cook(ballot, slot["leftovers"])
 
 
 def _score_recipes(
@@ -1180,9 +2095,14 @@ def _tune_day_macros(
             rid, mult = best_choice
             snack_portions = None
             if base_portions and owner_id:
-                wife_mult = round(max(0.5, mult * 0.75), 2)
+                owner_base = float(base_portions.get(owner_id, 1.0)) or 1.0
                 snack_portions = {
-                    mid: (mult if mid == owner_id else wife_mult) for mid in base_portions
+                    mid: (
+                        mult
+                        if mid == owner_id
+                        else round(max(0.5, mult * (float(base_portions[mid]) / owner_base)), 2)
+                    )
+                    for mid in base_portions
                 }
                 servings = round(sum(snack_portions.values()), 2)
             else:
@@ -1244,16 +2164,20 @@ def draft_ballot(
         return enrich_ballot(load_ballot(start_str, ddir), data_dir=ddir)
 
     config = load_config(ddir)
+    profiles = load_profiles(ddir)
     nstate = load_nutrition_state()
     cat = nstate["cat"]
-    profile = nstate["profile"]
+    profile = _ensure_nutrition_synced(profiles, nstate)
     pantry_data = nstate["pantry"]
     log = nstate["log"]
     equipment = nstate["equipment"]
 
-    prog = fitness_program.load_program(config.get("program_id", fitness_program.DEFAULT_PROGRAM_ID))
+    owner_prof = _owner_profile(profiles)
+    prog = fitness_program.load_program(
+        owner_prof.get("fitness", {}).get("program_id") or config.get("program_id", fitness_program.DEFAULT_PROGRAM_ID)
+    )
     scored = _score_recipes(cat, profile, pantry_data, log, equipment, start_d, days=7)
-    member_meta, base_portions, base_servings, owner_portion, owner_id = _member_defaults(profile)
+    member_meta, base_portions, base_servings, owner_portion, owner_id = _member_defaults(profile, profiles=profiles)
 
     ap_cfg = profile.get("autopilot") or {}
     ap_breakfasts = [r for r in (ap_cfg.get("breakfast") if isinstance(ap_cfg, dict) else []) if r in scored]
@@ -1536,18 +2460,24 @@ def enrich_ballot(ballot: dict[str, Any], data_dir: Path | str | None = None) ->
     """Recompute live per-member daily/weekly macros, grocery preview, warnings, and workout badges."""
     ddir = default_data_dir(data_dir)
     config = load_config(ddir)
+    profiles = load_profiles(ddir)
     nstate = load_nutrition_state()
     cat = nstate["cat"]
-    profile = nstate["profile"]
+    profile = _ensure_nutrition_synced(profiles, nstate)
     pantry_data = nstate["pantry"]
     log = nstate["log"]
     equipment = nstate["equipment"]
 
+    _reconcile_ballot_members(ballot, profiles)
+
     start_d = _parse_date(ballot["start"])
     scored = _score_recipes(cat, profile, pantry_data, log, equipment, start_d, days=int(ballot.get("days_count", 7)))
     ap_ids = week.autopilot_recipes(profile)
-    prog = fitness_program.load_program(config.get("program_id", fitness_program.DEFAULT_PROGRAM_ID))
-    lifts = fitness_program.read_lifts()
+    owner_prof = _owner_profile(profiles)
+    prog = fitness_program.load_program(
+        owner_prof.get("fitness", {}).get("program_id") or config.get("program_id", fitness_program.DEFAULT_PROGRAM_ID)
+    )
+    lifts = fitness_program.read_lifts(profile_fitness_state_dir(ddir, owner_prof["id"]))
     prog_summary = fitness_program.program_status(prog, lifts)
 
     plan = _ballot_to_plan(ballot, profile)
@@ -1791,14 +2721,20 @@ def vote_ballot(
     """Apply a household member vote or edit to a meal ballot slot and return the live enriched ballot."""
     ddir = default_data_dir(data_dir)
     ballot = load_ballot(start, ddir)
+    profiles = load_profiles(ddir)
     nstate = load_nutrition_state()
     cat = nstate["cat"]
-    profile = nstate["profile"]
+    profile = _ensure_nutrition_synced(profiles, nstate)
+    _reconcile_ballot_members(ballot, profiles)
     start_d = _parse_date(ballot["start"])
     scored = _score_recipes(cat, profile, nstate["pantry"], nstate["log"], nstate["equipment"], start_d)
-    owner = week.owner_member(profile)
-    owner_id = owner["id"] if owner else None
+    owner = _owner_profile(profiles)
+    owner_id = owner["id"]
     ap_all = week.autopilot_recipes(profile)
+
+    member_ids = [m["id"] for m in ballot.get("members", [])] or [member]
+    if member == "wife" and "partner" in member_ids and "wife" not in member_ids:
+        member = "partner"
 
     slot = _find_slot_by_ref(ballot, f"{date_str} {meal}")
     if slot is None:
@@ -1810,7 +2746,6 @@ def vote_ballot(
     elif act == "out":
         act = "flex"
 
-    member_ids = [m["id"] for m in ballot.get("members", [])] or [member]
     votes = slot.setdefault("votes", {mid: None for mid in member_ids})
 
     old_leftovers_ref = slot.get("leftovers") if slot.get("kind") == "leftovers" else None
@@ -1918,10 +2853,11 @@ def vote_ballot(
             raise ValueError("portion action requires a non-empty portions mapping")
         parsed: dict[str, float] = {}
         for mid, val in portions.items():
+            clean_mid = "partner" if (mid == "wife" and "partner" in member_ids and "wife" not in member_ids) else mid
             fval = round(float(val), 2)
             if fval <= 0:
-                raise ValueError(f"portion for {mid} must be > 0")
-            parsed[mid] = fval
+                raise ValueError(f"portion for {clean_mid} must be > 0")
+            parsed[clean_mid] = fval
         slot["portions"] = parsed
         _recompute_slot_servings(slot, owner_id)
         if slot["kind"] == "recipe":
@@ -2162,10 +3098,19 @@ def _build_workout_vevents(
     start_d: date,
     days_count: int,
     config: dict[str, Any],
+    data_dir: Path | str | None = None,
+    profile_id: str | None = None,
 ) -> list[str]:
     """Generate RFC 5545 VEVENT blocks for lifting sessions and optional Zone 2 rides."""
-    prog = fitness_program.load_program(config.get("program_id", fitness_program.DEFAULT_PROGRAM_ID))
-    lifts = fitness_program.read_lifts()
+    if profile_id:
+        prof = resolve_profile(data_dir, profile_id)
+        prog_id = prof.get("fitness", {}).get("program_id") or config.get("program_id", fitness_program.DEFAULT_PROGRAM_ID)
+        state_dir = profile_fitness_state_dir(data_dir, prof["id"])
+    else:
+        prog_id = config.get("program_id", fitness_program.DEFAULT_PROGRAM_ID)
+        state_dir = None
+    prog = fitness_program.load_program(prog_id)
+    lifts = fitness_program.read_lifts(state_dir)
     prog_summary = fitness_program.program_status(prog, lifts)
 
     sched = config.get("schedule", {})
@@ -2191,8 +3136,12 @@ def _build_workout_vevents(
         begin = zone2_at if is_zone2 else workout_at
         end = begin + mins
 
-        player_url = f"{base_url}/player/{day_id}.html"
-        peloton_url = f"{player_url}?mode=peloton"
+        if profile_id:
+            player_url = f"{base_url}/player/{day_id}.html?profile={profile_id}&program={prog['id']}"
+            peloton_url = f"{player_url}&mode=peloton"
+        else:
+            player_url = f"{base_url}/player/{day_id}.html"
+            peloton_url = f"{player_url}?mode=peloton"
 
         if is_zone2:
             summary = f"Optional Zone 2: {day_info['name']} ({mins} min)"
@@ -2235,11 +3184,13 @@ def build_combined_ics(
     meals_ics_text: str,
     days_count: int,
     config: dict[str, Any],
+    data_dir: Path | str | None = None,
+    profile_id: str | None = None,
 ) -> str:
     """Combine meal/prep/thaw/shop VEVENTs with lifting + Zone 2 VEVENTs into one RFC 5545 calendar."""
     start_d = _parse_date(start_str)
     meal_events = _extract_vevents(meals_ics_text)
-    workout_events = _build_workout_vevents(start_d, days_count, config)
+    workout_events = _build_workout_vevents(start_d, days_count, config, data_dir=data_dir, profile_id=profile_id)
 
     header = [
         "BEGIN:VCALENDAR",
@@ -2255,11 +3206,15 @@ def build_combined_ics(
     return "\r\n".join(parts) + "\r\n"
 
 
-def generate_calendar_ics(data_dir: Path | str | None = None, start: str | None = None) -> str:
+def generate_calendar_ics(
+    data_dir: Path | str | None = None,
+    start: str | None = None,
+    profile_id: str | None = None,
+) -> str:
     """Return finalized calendar.ics if present, else auto-generate from the active (or drafted) ballot."""
     ddir = default_data_dir(data_dir)
     cal_path = ddir / CALENDAR_FILENAME
-    if start is None and cal_path.is_file():
+    if start is None and profile_id is None and cal_path.is_file():
         return cal_path.read_bytes().decode("utf-8")
 
     config = load_config(ddir)
@@ -2270,18 +3225,28 @@ def generate_calendar_ics(data_dir: Path | str | None = None, start: str | None 
         if ballot is None:
             ballot = draft_ballot(data_dir=ddir)
 
+    profiles = load_profiles(ddir)
     nstate = load_nutrition_state()
-    plan = _ballot_to_plan(ballot, nstate["profile"])
+    profile = _ensure_nutrition_synced(profiles, nstate)
+    _reconcile_ballot_members(ballot, profiles)
+    plan = _ballot_to_plan(ballot, profile)
     res = week.check(
         nstate["cat"],
-        nstate["profile"],
+        profile,
         nstate["pantry"],
         plan,
         log=nstate["log"],
         equipment=nstate["equipment"],
     )
-    meals_ics = week.ics(nstate["cat"], nstate["profile"], res)
-    return build_combined_ics(ballot["start"], meals_ics, int(ballot.get("days_count", 7)), config)
+    meals_ics = week.ics(nstate["cat"], profile, res)
+    return build_combined_ics(
+        ballot["start"],
+        meals_ics,
+        int(ballot.get("days_count", 7)),
+        config,
+        data_dir=ddir,
+        profile_id=profile_id,
+    )
 
 
 def finalize_ballot(
@@ -2298,9 +3263,12 @@ def finalize_ballot(
         start = active["start"]
     ballot = load_ballot(start, ddir)
     config = load_config(ddir)
+    profiles = load_profiles(ddir)
     nstate = load_nutrition_state()
+    profile = _ensure_nutrition_synced(profiles, nstate)
+    _reconcile_ballot_members(ballot, profiles)
 
-    plan = _ballot_to_plan(ballot, nstate["profile"])
+    plan = _ballot_to_plan(ballot, profile)
     plans_root = resolve_plans_dir(ddir, plans_dir)
     plan_folder = plans_root / ballot["start"]
     plan_folder.mkdir(parents=True, exist_ok=True)
@@ -2555,9 +3523,11 @@ def build_parser() -> argparse.ArgumentParser:
 
     p_status = sub.add_parser("status", help="Show today's 5-pillar cockpit and 90-day progress.")
     p_status.add_argument("--date", dest="today", help="Override today's date (YYYY-MM-DD).")
+    p_status.add_argument("--profile", dest="profile_id", help="Profile ID (default owner).")
     p_status.add_argument("--json", action="store_true", help="Output JSON.")
 
     p_ci = sub.add_parser("checkin", help="Log or update today's daily check-in.")
+    p_ci.add_argument("--profile", dest="profile_id", help="Profile ID (default owner).")
     p_ci.add_argument("--weight", dest="weight_lb", type=float, help="Morning weight in lb.")
     p_ci.add_argument("--steps", type=int, help="Daily steps.")
     p_ci.add_argument("--sleep", dest="sleep_hours", type=float, help="Sleep hours.")
@@ -2592,7 +3562,7 @@ def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     try:
         if args.command == "status":
-            summary = blueprint_summary(today=args.today)
+            summary = blueprint_summary(today=args.today, profile_id=args.profile_id)
             if args.json:
                 print(json.dumps(summary, indent=2, ensure_ascii=False))
             else:
@@ -2602,6 +3572,7 @@ def main(argv: list[str] | None = None) -> int:
         if args.command == "checkin":
             entry = log_checkin(
                 day=args.day,
+                profile_id=args.profile_id,
                 weight_lb=args.weight_lb,
                 steps=args.steps,
                 sleep_hours=args.sleep_hours,

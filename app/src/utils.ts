@@ -5,9 +5,30 @@ import type {
   CutSafetyAlert,
   HouseholdMember,
   MacroValues,
+  Profile,
+  ProfilePhase,
   ProgramExercise,
+  ProgramMeta,
   VoteValue,
 } from "./types";
+
+export const AVATAR_COLORS = [
+  "#c2522d",
+  "#1f6f54",
+  "#2563eb",
+  "#7c3aed",
+  "#b45309",
+  "#be185d",
+] as const;
+
+export const PHASE_OPTIONS: Array<{ id: ProfilePhase; label: string }> = [
+  { id: "cut", label: "Cut" },
+  { id: "recomp", label: "Recomp" },
+  { id: "maintain", label: "Maintain" },
+  { id: "strength", label: "Strength" },
+];
+
+export const PORTION_PRESETS = [0.75, 0.85, 1.0, 1.25] as const;
 
 export const WEEKDAY_NAMES = [
   "sunday",
@@ -103,42 +124,97 @@ export function getWeekdayFromIso(iso: string | null | undefined): string {
   return WEEKDAY_NAMES[new Date(parts[0], parts[1] - 1, parts[2]).getDay()];
 }
 
+export function getProfileInitials(name: string | null | undefined, initials?: string): string {
+  if (initials && initials.trim()) {
+    return initials.trim().slice(0, 2).toUpperCase();
+  }
+  const parts = String(name || "")
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean);
+  if (parts.length === 0) return "?";
+  if (parts.length === 1) return parts[0].charAt(0).toUpperCase();
+  return `${parts[0].charAt(0)}${parts[parts.length - 1].charAt(0)}`.toUpperCase();
+}
+
+export function getProgramName(
+  programId: string | null | undefined,
+  programs: ProgramMeta[]
+): string {
+  if (!programId) return "Training Plan";
+  const match = programs.find((p) => p.id === programId);
+  if (match?.name) return match.name;
+  return programId
+    .split(/[-_]+/)
+    .map((part) => cap(part))
+    .join(" ");
+}
+
 export function getMembers(
   ballot: Ballot | null,
-  blueprint: BlueprintSummary | null
+  blueprint: BlueprintSummary | null,
+  profiles: Profile[] = []
 ): HouseholdMember[] {
-  const raw = ballot?.members || blueprint?.members;
-  if (Array.isArray(raw) && raw.length >= 2) {
-    return raw.map((m) => ({
-      id: m.id || String(m.name || "").toLowerCase(),
-      name: m.name || cap(m.id || "Member"),
-      portion: m.portion ?? 1,
+  const profileMap = new Map<string, Profile>();
+  for (const p of profiles) {
+    profileMap.set(p.id, p);
+  }
+
+  const raw = ballot?.members?.length ? ballot.members : blueprint?.members;
+  if (Array.isArray(raw) && raw.length > 0) {
+    return raw.map((m, idx) => {
+      const id = m.id || String(m.name || "").toLowerCase();
+      const matched = profileMap.get(id);
+      const name = m.name || matched?.name || cap(id || "Member");
+      return {
+        id,
+        name,
+        initials: m.initials || matched?.initials || getProfileInitials(name),
+        avatar_color:
+          m.avatar_color ||
+          matched?.avatar_color ||
+          AVATAR_COLORS[idx % AVATAR_COLORS.length],
+        portion: m.portion ?? matched?.nutrition?.portion ?? 1,
+        role: m.role || matched?.role,
+      };
+    });
+  }
+
+  if (profiles.length > 0) {
+    return profiles.map((p, idx) => ({
+      id: p.id,
+      name: p.name,
+      initials: getProfileInitials(p.name, p.initials),
+      avatar_color: p.avatar_color || AVATAR_COLORS[idx % AVATAR_COLORS.length],
+      portion: p.nutrition?.portion ?? 1,
+      role: p.role,
     }));
   }
-  return [
-    { id: "brendan", name: "Brendan", portion: 1 },
-    { id: "wife", name: "Wife", portion: 0.75 },
-  ];
+
+  return [];
 }
 
 export function memberShortInitial(member: HouseholdMember): string {
+  if (member.initials && member.initials.trim()) {
+    return member.initials.trim().slice(0, 2).toUpperCase();
+  }
   const name = member.name || "";
   return name ? name.charAt(0).toUpperCase() : "?";
 }
 
-export function getMealMacrosForVoter(
+export function getMealMacrosForProfile(
   meal: BallotMealSlot,
-  voterId: string
+  profileId: string
 ): MacroValues | null {
-  if (meal.member_nutrition && meal.member_nutrition[voterId]) {
-    return meal.member_nutrition[voterId];
+  if (meal.member_nutrition && meal.member_nutrition[profileId]) {
+    return meal.member_nutrition[profileId];
   }
   const per = meal.per_serving;
   if (!per || (per.kcal === undefined && per.protein === undefined)) {
     return null;
   }
   const mult =
-    meal.portions && meal.portions[voterId] !== undefined ? Number(meal.portions[voterId]) : 1;
+    meal.portions && meal.portions[profileId] !== undefined ? Number(meal.portions[profileId]) : 1;
   return {
     kcal: Math.round(Number(per.kcal || 0) * mult),
     protein: Math.round(Number(per.protein || 0) * mult),
@@ -176,4 +252,11 @@ export function formatLastReps(lastReps: number[] | string | null | undefined): 
   if (Array.isArray(lastReps) && lastReps.length) return lastReps.join(", ");
   if (typeof lastReps === "string" && lastReps.trim()) return lastReps.trim();
   return "";
+}
+
+export function parseCsvTags(raw: string): string[] {
+  return raw
+    .split(",")
+    .map((s) => s.trim())
+    .filter(Boolean);
 }

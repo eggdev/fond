@@ -255,3 +255,87 @@ def test_cli_end_to_end_with_env_state_dir(tmp_path):
     )
     assert Path(built["html_path"]).is_file()
     assert Path(built["workout_path"]).is_file()
+
+
+def test_list_programs_includes_shred_and_pilates():
+    progs = program.list_programs()
+    ids = [p["id"] for p in progs]
+    assert "shred-upper-lower-4day" in ids
+    assert "pilates-sculpt-peloton-4day" in ids
+    for item in progs:
+        assert set(item.keys()) == {"id", "name", "description", "training_days", "zone2_days"}
+        assert len(item["training_days"]) == 4
+
+
+def test_pilates_program_metadata_and_progression():
+    pilates = program.load_program("pilates-sculpt-peloton-4day")
+    assert pilates["id"] == "pilates-sculpt-peloton-4day"
+    assert pilates["schedule"] == {
+        "monday": "sculpt-lower",
+        "tuesday": "pilates-core",
+        "wednesday": "peloton-endurance",
+        "thursday": "sculpt-upper",
+        "friday": "full-body-flow",
+        "saturday": "peloton-climb",
+        "sunday": "rest",
+    }
+    for day_id, day in pilates["days"].items():
+        if day["kind"] != "strength":
+            continue
+        for block in day["plan"]["blocks"]:
+            if block["kind"] in ("warm_up", "cool_down", "ride"):
+                continue
+            for item in block["items"]:
+                eid = item["exercise_id"]
+                assert eid in pilates["progression"], f"{day_id}: missing progression for {eid}"
+
+
+@pytest.mark.parametrize(
+    "day_id",
+    [
+        "sculpt-lower",
+        "pilates-core",
+        "peloton-endurance",
+        "sculpt-upper",
+        "full-body-flow",
+        "peloton-climb",
+    ],
+)
+def test_pilates_every_day_passes_validate_session_cleanly(fitness_data, day_id):
+    data, counts = fitness_data
+    pilates = program.load_program("pilates-sculpt-peloton-4day")
+    plan = pilates["days"][day_id]["plan"]
+    result = validate_session.check_plan(plan, data, counts)
+    assert result["ok"] is True, f"{day_id} errors: {result['errors']}"
+    assert result["errors"] == []
+    assert result["warnings"] == [], f"{day_id} warnings: {result['warnings']}"
+
+
+def test_pilates_build_and_per_profile_state_dirs(workout_validator, tmp_path):
+    owner_dir = program.profile_state_dir("brendan", state_dir=tmp_path, is_owner=True)
+    partner_dir = program.profile_state_dir("partner", state_dir=tmp_path, is_owner=False)
+    assert owner_dir == tmp_path
+    assert partner_dir == tmp_path / "profiles" / "partner"
+
+    program.log_lift(owner_dir, "goblet-squat", 35, [12, 12, 12, 12], day="2026-04-06")
+    program.log_lift(partner_dir, "goblet-squat", 15, [15, 15, 15], day="2026-04-06")
+
+    assert len(program.read_lifts(owner_dir)) == 1
+    assert len(program.read_lifts(partner_dir)) == 1
+    assert program.read_lifts(owner_dir)[0]["weight_lb"] == 35
+    assert program.read_lifts(partner_dir)[0]["weight_lb"] == 15
+
+    out_dir = tmp_path / "pilates-build"
+    built = program.build_day_session(
+        "sculpt-lower",
+        out_dir=out_dir,
+        state_dir=partner_dir,
+        program_id="pilates-sculpt-peloton-4day",
+        session_date="2026-04-13",
+    )
+    workout = json.loads(Path(built["workout_path"]).read_text())
+    workout_validator.validate(workout)
+    goblet_steps = [s for s in workout["steps"] if s["exercise_id"] == "goblet-squat"]
+    assert len(goblet_steps) == 3
+    assert "one 20 lb dumbbell" in goblet_steps[0]["load"]
+

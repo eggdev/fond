@@ -284,7 +284,7 @@ def test_real_profile_and_cli_targets_and_brief(tmp_path):
     assert "Daily targets: 2250 kcal, 175 g protein" in proc_targets.stdout
     assert "Brendan (brendan, owner" in proc_targets.stdout
     assert "training day: 2400 kcal, 175 g protein" in proc_targets.stdout
-    assert "Wife (wife, partner" in proc_targets.stdout
+    assert "Partner (partner, member" in proc_targets.stdout
     assert "Flex budget (80/20): up to 2 flex/out meals per week" in proc_targets.stdout
 
     proc_brief = subprocess.run(

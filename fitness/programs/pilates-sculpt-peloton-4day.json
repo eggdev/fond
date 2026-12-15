@@ -1,0 +1,1287 @@
+{
+ "id": "pilates-sculpt-peloton-4day",
+ "name": "4-Day Pilates, Sculpt & Peloton",
+ "description": "4-day home Pilates, glute & full-body sculpt program using light dumbbells, kettlebells, resistance bands, and continuous mat flow, plus two optional 30-minute Peloton rides.",
+ "training_days": [
+  "monday",
+  "tuesday",
+  "thursday",
+  "friday"
+ ],
+ "zone2_days": [
+  "wednesday",
+  "saturday"
+ ],
+ "schedule": {
+  "monday": "sculpt-lower",
+  "tuesday": "pilates-core",
+  "wednesday": "peloton-endurance",
+  "thursday": "sculpt-upper",
+  "friday": "full-body-flow",
+  "saturday": "peloton-climb",
+  "sunday": "rest"
+ },
+ "progression": {
+  "goblet-squat": {
+   "rep_min": 10,
+   "rep_max": 15,
+   "target_sets": 3,
+   "increment_lb": 5,
+   "default_weight_lb": 15,
+   "unit": "lb",
+   "implement": "one dumbbell at chest"
+  },
+  "dumbbell-romanian-deadlift": {
+   "rep_min": 10,
+   "rep_max": 12,
+   "target_sets": 3,
+   "increment_lb": 5,
+   "default_weight_lb": 12,
+   "unit": "lb",
+   "implement": "two dumbbells"
+  },
+  "dumbbell-reverse-lunge": {
+   "rep_min": 8,
+   "rep_max": 12,
+   "target_sets": 3,
+   "increment_lb": 2.5,
+   "default_weight_lb": 10,
+   "unit": "lb",
+   "implement": "two dumbbells"
+  },
+  "kettlebell-sumo-deadlift": {
+   "rep_min": 10,
+   "rep_max": 15,
+   "target_sets": 3,
+   "increment_lb": 5,
+   "default_weight_lb": 20,
+   "unit": "lb",
+   "implement": "one kettlebell"
+  },
+  "banded-glute-bridge": {
+   "rep_min": 15,
+   "rep_max": 20,
+   "target_sets": 3,
+   "increment_lb": 0,
+   "default_weight_lb": 0,
+   "unit": "lb",
+   "implement": "long band looped doubled above knees"
+  },
+  "dead-bug": {
+   "rep_min": 8,
+   "rep_max": 12,
+   "target_sets": 3,
+   "increment_lb": 0,
+   "default_weight_lb": 0,
+   "unit": "lb",
+   "implement": "bodyweight"
+  },
+  "donkey-kick": {
+   "rep_min": 12,
+   "rep_max": 20,
+   "target_sets": 3,
+   "increment_lb": 0,
+   "default_weight_lb": 0,
+   "unit": "lb",
+   "implement": "bodyweight"
+  },
+  "side-plank": {
+   "rep_min": 25,
+   "rep_max": 45,
+   "target_sets": 3,
+   "increment_lb": 0,
+   "default_weight_lb": 0,
+   "unit": "lb",
+   "implement": "bodyweight (seconds each side)"
+  },
+  "glute-bridge": {
+   "rep_min": 12,
+   "rep_max": 20,
+   "target_sets": 2,
+   "increment_lb": 0,
+   "default_weight_lb": 0,
+   "unit": "lb",
+   "implement": "bodyweight"
+  },
+  "butterfly-bridge": {
+   "rep_min": 12,
+   "rep_max": 15,
+   "target_sets": 2,
+   "increment_lb": 0,
+   "default_weight_lb": 0,
+   "unit": "lb",
+   "implement": "bodyweight"
+  },
+  "single-leg-glute-bridge": {
+   "rep_min": 10,
+   "rep_max": 15,
+   "target_sets": 2,
+   "increment_lb": 0,
+   "default_weight_lb": 0,
+   "unit": "lb",
+   "implement": "bodyweight"
+  },
+  "bicycle-crunch": {
+   "rep_min": 10,
+   "rep_max": 15,
+   "target_sets": 2,
+   "increment_lb": 0,
+   "default_weight_lb": 0,
+   "unit": "lb",
+   "implement": "bodyweight"
+  },
+  "hollow-hold": {
+   "rep_min": 20,
+   "rep_max": 40,
+   "target_sets": 2,
+   "increment_lb": 0,
+   "default_weight_lb": 0,
+   "unit": "lb",
+   "implement": "bodyweight (seconds)"
+  },
+  "flutter-kick": {
+   "rep_min": 12,
+   "rep_max": 20,
+   "target_sets": 2,
+   "increment_lb": 0,
+   "default_weight_lb": 0,
+   "unit": "lb",
+   "implement": "bodyweight"
+  },
+  "bridge-to-crunch": {
+   "rep_min": 10,
+   "rep_max": 12,
+   "target_sets": 2,
+   "increment_lb": 0,
+   "default_weight_lb": 0,
+   "unit": "lb",
+   "implement": "bodyweight"
+  },
+  "boat-pose": {
+   "rep_min": 20,
+   "rep_max": 40,
+   "target_sets": 2,
+   "increment_lb": 0,
+   "default_weight_lb": 0,
+   "unit": "lb",
+   "implement": "bodyweight (seconds)"
+  },
+  "boat-pose-toe-tap": {
+   "rep_min": 8,
+   "rep_max": 10,
+   "target_sets": 2,
+   "increment_lb": 0,
+   "default_weight_lb": 0,
+   "unit": "lb",
+   "implement": "bodyweight"
+  },
+  "bird-dog": {
+   "rep_min": 8,
+   "rep_max": 12,
+   "target_sets": 2,
+   "increment_lb": 0,
+   "default_weight_lb": 0,
+   "unit": "lb",
+   "implement": "bodyweight"
+  },
+  "bird-dog-crunch": {
+   "rep_min": 8,
+   "rep_max": 12,
+   "target_sets": 2,
+   "increment_lb": 0,
+   "default_weight_lb": 0,
+   "unit": "lb",
+   "implement": "bodyweight"
+  },
+  "bear-plank": {
+   "rep_min": 25,
+   "rep_max": 45,
+   "target_sets": 2,
+   "increment_lb": 0,
+   "default_weight_lb": 0,
+   "unit": "lb",
+   "implement": "bodyweight (seconds)"
+  },
+  "plank-shoulder-tap": {
+   "rep_min": 10,
+   "rep_max": 15,
+   "target_sets": 2,
+   "increment_lb": 0,
+   "default_weight_lb": 0,
+   "unit": "lb",
+   "implement": "bodyweight"
+  },
+  "forearm-plank": {
+   "rep_min": 30,
+   "rep_max": 60,
+   "target_sets": 2,
+   "increment_lb": 0,
+   "default_weight_lb": 0,
+   "unit": "lb",
+   "implement": "bodyweight (seconds)"
+  },
+  "swimming": {
+   "rep_min": 12,
+   "rep_max": 20,
+   "target_sets": 2,
+   "increment_lb": 0,
+   "default_weight_lb": 0,
+   "unit": "lb",
+   "implement": "bodyweight"
+  },
+  "superman": {
+   "rep_min": 10,
+   "rep_max": 16,
+   "target_sets": 2,
+   "increment_lb": 0,
+   "default_weight_lb": 0,
+   "unit": "lb",
+   "implement": "bodyweight"
+  },
+  "dumbbell-arnold-press": {
+   "rep_min": 10,
+   "rep_max": 12,
+   "target_sets": 3,
+   "increment_lb": 2.5,
+   "default_weight_lb": 8,
+   "unit": "lb",
+   "implement": "two dumbbells"
+  },
+  "dumbbell-bent-over-row": {
+   "rep_min": 10,
+   "rep_max": 12,
+   "target_sets": 3,
+   "increment_lb": 2.5,
+   "default_weight_lb": 10,
+   "unit": "lb",
+   "implement": "two dumbbells"
+  },
+  "dumbbell-floor-press": {
+   "rep_min": 10,
+   "rep_max": 12,
+   "target_sets": 3,
+   "increment_lb": 2.5,
+   "default_weight_lb": 10,
+   "unit": "lb",
+   "implement": "two dumbbells"
+  },
+  "single-arm-dumbbell-row": {
+   "rep_min": 10,
+   "rep_max": 12,
+   "target_sets": 3,
+   "increment_lb": 2.5,
+   "default_weight_lb": 12,
+   "unit": "lb",
+   "implement": "one dumbbell (hinged, free hand on knee)"
+  },
+  "dumbbell-lateral-raise": {
+   "rep_min": 12,
+   "rep_max": 15,
+   "target_sets": 3,
+   "increment_lb": 2.5,
+   "default_weight_lb": 5,
+   "unit": "lb",
+   "implement": "two dumbbells"
+  },
+  "dumbbell-curl": {
+   "rep_min": 12,
+   "rep_max": 15,
+   "target_sets": 3,
+   "increment_lb": 2.5,
+   "default_weight_lb": 8,
+   "unit": "lb",
+   "implement": "two dumbbells"
+  },
+  "dumbbell-rear-delt-fly": {
+   "rep_min": 12,
+   "rep_max": 15,
+   "target_sets": 3,
+   "increment_lb": 2.5,
+   "default_weight_lb": 5,
+   "unit": "lb",
+   "implement": "two dumbbells"
+  },
+  "dumbbell-overhead-tricep-extension": {
+   "rep_min": 12,
+   "rep_max": 15,
+   "target_sets": 3,
+   "increment_lb": 2.5,
+   "default_weight_lb": 10,
+   "unit": "lb",
+   "implement": "one dumbbell held with both hands"
+  },
+  "banded-pull-apart": {
+   "rep_min": 15,
+   "rep_max": 25,
+   "target_sets": 3,
+   "increment_lb": 0,
+   "default_weight_lb": 0,
+   "unit": "lb",
+   "implement": "long resistance band"
+  },
+  "dumbbell-tricep-kickback": {
+   "rep_min": 12,
+   "rep_max": 15,
+   "target_sets": 3,
+   "increment_lb": 2.5,
+   "default_weight_lb": 5,
+   "unit": "lb",
+   "implement": "one dumbbell"
+  },
+  "tall-kneeling-dumbbell-press": {
+   "rep_min": 8,
+   "rep_max": 12,
+   "target_sets": 3,
+   "increment_lb": 2.5,
+   "default_weight_lb": 8,
+   "unit": "lb",
+   "implement": "two dumbbells"
+  },
+  "kettlebell-swing": {
+   "rep_min": 12,
+   "rep_max": 20,
+   "target_sets": 3,
+   "increment_lb": 5,
+   "default_weight_lb": 15,
+   "unit": "lb",
+   "implement": "one kettlebell"
+  },
+  "push-up": {
+   "rep_min": 8,
+   "rep_max": 15,
+   "target_sets": 3,
+   "increment_lb": 0,
+   "default_weight_lb": 0,
+   "unit": "lb",
+   "implement": "bodyweight (or knees)"
+  },
+  "russian-twist": {
+   "rep_min": 10,
+   "rep_max": 12,
+   "target_sets": 3,
+   "increment_lb": 0,
+   "default_weight_lb": 0,
+   "unit": "lb",
+   "implement": "bodyweight"
+  },
+  "dumbbell-split-squat": {
+   "rep_min": 8,
+   "rep_max": 12,
+   "target_sets": 3,
+   "increment_lb": 2.5,
+   "default_weight_lb": 10,
+   "unit": "lb",
+   "implement": "two dumbbells"
+  },
+  "mountain-climber": {
+   "rep_min": 12,
+   "rep_max": 20,
+   "target_sets": 3,
+   "increment_lb": 0,
+   "default_weight_lb": 0,
+   "unit": "lb",
+   "implement": "bodyweight"
+  }
+ },
+ "days": {
+  "sculpt-lower": {
+   "id": "sculpt-lower",
+   "name": "Lower Body & Glutes Sculpt",
+   "weekday": "monday",
+   "kind": "strength",
+   "optional": false,
+   "plan": {
+    "title": "Lower Body & Glutes Sculpt, 40 minutes",
+    "request": {
+     "minutes": 40,
+     "focus": [
+      "lower",
+      "core"
+     ],
+     "style": "lower body and glute sculpt strength sets plus banded glute and core circuit",
+     "notes": "Controlled tempo squats, RDLs, and reverse lunges paired with a banded glute and Pilates core sculpt circuit."
+    },
+    "blocks": [
+     {
+      "kind": "warm_up",
+      "title": "Glute & hip activation",
+      "rounds": 2,
+      "rest_after_s": 30,
+      "items": [
+       {
+        "exercise_id": "cat-cow",
+        "mode": "work_time",
+        "work_s": 30
+       },
+       {
+        "exercise_id": "glute-bridge",
+        "mode": "reps",
+        "reps": 12
+       },
+       {
+        "exercise_id": "bodyweight-good-mornings",
+        "mode": "reps",
+        "reps": 10
+       },
+       {
+        "exercise_id": "squat",
+        "mode": "reps",
+        "reps": 10
+       }
+      ]
+     },
+     {
+      "kind": "strength_sets",
+      "title": "Goblet squat & Romanian deadlift",
+      "sets": 3,
+      "rest_s": 90,
+      "rest_after_s": 60,
+      "items": [
+       {
+        "exercise_id": "goblet-squat",
+        "mode": "reps",
+        "reps": 12,
+        "load_note": "one 15 lb dumbbell at chest",
+        "equipment_option": 0
+       },
+       {
+        "exercise_id": "dumbbell-romanian-deadlift",
+        "mode": "reps",
+        "reps": 10,
+        "load_note": "two 12 lb dumbbells",
+        "equipment_option": 0
+       }
+      ]
+     },
+     {
+      "kind": "strength_sets",
+      "title": "Reverse lunge & sumo deadlift",
+      "sets": 3,
+      "rest_s": 90,
+      "rest_after_s": 60,
+      "items": [
+       {
+        "exercise_id": "dumbbell-reverse-lunge",
+        "mode": "reps",
+        "reps": 10,
+        "load_note": "two 10 lb dumbbells",
+        "equipment_option": 0
+       },
+       {
+        "exercise_id": "kettlebell-sumo-deadlift",
+        "mode": "reps",
+        "reps": 12,
+        "load_note": "one 20 lb kettlebell",
+        "equipment_option": 0
+       }
+      ]
+     },
+     {
+      "kind": "circuit",
+      "title": "Glute & Pilates core burnout",
+      "rounds": 3,
+      "rest_between_items_s": 15,
+      "rest_between_rounds_s": 60,
+      "rest_after_s": 30,
+      "items": [
+       {
+        "exercise_id": "banded-glute-bridge",
+        "mode": "reps",
+        "reps": 15,
+        "load_note": "long band looped doubled above knees",
+        "equipment_option": 1
+       },
+       {
+        "exercise_id": "dead-bug",
+        "mode": "reps",
+        "reps": 10
+       },
+       {
+        "exercise_id": "donkey-kick",
+        "mode": "reps",
+        "reps": 14
+       },
+       {
+        "exercise_id": "side-plank",
+        "mode": "hold",
+        "hold_s": 30
+       }
+      ]
+     },
+     {
+      "kind": "cool_down",
+      "title": "Lower body stretch",
+      "items": [
+       {
+        "exercise_id": "pigeon-pose",
+        "mode": "hold",
+        "hold_s": 45
+       },
+       {
+        "exercise_id": "supine-hamstring-stretch",
+        "mode": "hold",
+        "hold_s": 35
+       },
+       {
+        "exercise_id": "knees-to-chest-pose",
+        "mode": "hold",
+        "hold_s": 40
+       },
+       {
+        "exercise_id": "corpse-pose",
+        "mode": "hold",
+        "hold_s": 60
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "pilates-core": {
+   "id": "pilates-core",
+   "name": "Mat Pilates & Core Flow",
+   "weekday": "tuesday",
+   "kind": "strength",
+   "optional": false,
+   "plan": {
+    "title": "Mat Pilates & Core Flow, 30 minutes",
+    "request": {
+     "minutes": 30,
+     "focus": [
+      "core",
+      "lower"
+     ],
+     "style": "continuous mat Pilates core, glute, and posterior-chain flow",
+     "notes": "Two smooth bodyweight mat flow sequences focusing on deep core control, glute activation, spinal mobility, and posture."
+    },
+    "blocks": [
+     {
+      "kind": "warm_up",
+      "title": "Mat breath & spinal warm-up",
+      "rounds": 2,
+      "rest_after_s": 20,
+      "items": [
+       {
+        "exercise_id": "cat-cow",
+        "mode": "work_time",
+        "work_s": 30
+       },
+       {
+        "exercise_id": "bird-dog",
+        "mode": "reps",
+        "reps": 8
+       },
+       {
+        "exercise_id": "glute-bridge",
+        "mode": "reps",
+        "reps": 12
+       },
+       {
+        "exercise_id": "dead-bug",
+        "mode": "reps",
+        "reps": 8
+       }
+      ]
+     },
+     {
+      "kind": "flow",
+      "title": "Supine Pilates core & glute flow",
+      "rest_after_s": 45,
+      "items": [
+       {
+        "exercise_id": "glute-bridge",
+        "mode": "reps",
+        "reps": 15
+       },
+       {
+        "exercise_id": "dead-bug",
+        "mode": "reps",
+        "reps": 10
+       },
+       {
+        "exercise_id": "butterfly-bridge",
+        "mode": "reps",
+        "reps": 15
+       },
+       {
+        "exercise_id": "bicycle-crunch",
+        "mode": "work_time",
+        "work_s": 35
+       },
+       {
+        "exercise_id": "single-leg-glute-bridge",
+        "mode": "reps",
+        "reps": 10
+       },
+       {
+        "exercise_id": "hollow-hold",
+        "mode": "hold",
+        "hold_s": 30
+       },
+       {
+        "exercise_id": "bridge-to-crunch",
+        "mode": "reps",
+        "reps": 12
+       },
+       {
+        "exercise_id": "flutter-kick",
+        "mode": "work_time",
+        "work_s": 30
+       },
+       {
+        "exercise_id": "boat-pose",
+        "mode": "hold",
+        "hold_s": 30
+       },
+       {
+        "exercise_id": "boat-pose-toe-tap",
+        "mode": "reps",
+        "reps": 10
+       }
+      ]
+     },
+     {
+      "kind": "flow",
+      "title": "All-fours, plank & posterior Pilates flow",
+      "rest_after_s": 30,
+      "items": [
+       {
+        "exercise_id": "bird-dog",
+        "mode": "reps",
+        "reps": 10
+       },
+       {
+        "exercise_id": "donkey-kick",
+        "mode": "reps",
+        "reps": 15
+       },
+       {
+        "exercise_id": "bird-dog-crunch",
+        "mode": "reps",
+        "reps": 10
+       },
+       {
+        "exercise_id": "bear-plank",
+        "mode": "hold",
+        "hold_s": 30
+       },
+       {
+        "exercise_id": "plank-shoulder-tap",
+        "mode": "reps",
+        "reps": 12
+       },
+       {
+        "exercise_id": "side-plank",
+        "mode": "hold",
+        "hold_s": 30
+       },
+       {
+        "exercise_id": "forearm-plank",
+        "mode": "hold",
+        "hold_s": 40
+       },
+       {
+        "exercise_id": "swimming",
+        "mode": "work_time",
+        "work_s": 35
+       },
+       {
+        "exercise_id": "superman",
+        "mode": "reps",
+        "reps": 12
+       }
+      ]
+     },
+     {
+      "kind": "cool_down",
+      "title": "Pilates mobility cool-down",
+      "items": [
+       {
+        "exercise_id": "cobra-pose",
+        "mode": "hold",
+        "hold_s": 30
+       },
+       {
+        "exercise_id": "childs-pose",
+        "mode": "hold",
+        "hold_s": 45
+       },
+       {
+        "exercise_id": "supine-spinal-twist",
+        "mode": "hold",
+        "hold_s": 35
+       },
+       {
+        "exercise_id": "corpse-pose",
+        "mode": "hold",
+        "hold_s": 60
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "peloton-endurance": {
+   "id": "peloton-endurance",
+   "name": "Peloton — 30m Zone 2 Endurance",
+   "weekday": "wednesday",
+   "kind": "zone2",
+   "optional": true,
+   "plan": {
+    "title": "Peloton Zone 2 Steady Endurance Ride, 30 minutes",
+    "request": {
+     "minutes": 30,
+     "focus": [],
+     "style": "30 minute Peloton Zone 2 steady aerobic endurance ride",
+     "notes": "Low-impact mid-week Zone 2 ride. Smooth cadence (80-92 rpm, resistance 26-38) at a conversational aerobic pace."
+    },
+    "blocks": [
+     {
+      "kind": "ride",
+      "title": "Peloton Zone 2 steady aerobic ride",
+      "segments": [
+       {
+        "type": "warm_up",
+        "position": "seated",
+        "cadence_rpm": [
+         80,
+         90
+        ],
+        "resistance": [
+         22,
+         28
+        ],
+        "effort": "easy",
+        "seconds": 300,
+        "name": "Easy warm-up spin",
+        "cue": "Spin smoothly with light resistance and let the legs warm up."
+       },
+       {
+        "type": "flat",
+        "position": "seated",
+        "cadence_rpm": [
+         82,
+         92
+        ],
+        "resistance": [
+         26,
+         34
+        ],
+        "effort": "moderate",
+        "seconds": 360,
+        "name": "Endurance cruise I",
+        "cue": "Settle into conversational Zone 2 rhythm with tall posture and relaxed shoulders."
+       },
+       {
+        "type": "flat",
+        "position": "seated",
+        "cadence_rpm": [
+         80,
+         90
+        ],
+        "resistance": [
+         28,
+         36
+        ],
+        "effort": "moderate",
+        "seconds": 360,
+        "name": "Endurance cruise II",
+        "cue": "Add 2 points of resistance while keeping the pedal stroke smooth and even."
+       },
+       {
+        "type": "flat",
+        "position": "seated",
+        "cadence_rpm": [
+         82,
+         90
+        ],
+        "resistance": [
+         30,
+         38
+        ],
+        "effort": "moderate",
+        "seconds": 360,
+        "name": "Endurance cruise III",
+        "cue": "Hold steady aerobic output — ease off 1-2 points if breathing gets strained."
+       },
+       {
+        "type": "flat",
+        "position": "seated",
+        "cadence_rpm": [
+         84,
+         92
+        ],
+        "resistance": [
+         26,
+         34
+        ],
+        "effort": "moderate",
+        "seconds": 240,
+        "name": "Smooth cadence finish",
+        "cue": "Lighten resistance slightly and spin briskly into the cool-down."
+       },
+       {
+        "type": "cool_down",
+        "position": "seated",
+        "cadence_rpm": [
+         75,
+         85
+        ],
+        "resistance": [
+         20,
+         26
+        ],
+        "effort": "easy",
+        "seconds": 180,
+        "name": "Easy cool-down spin",
+        "cue": "Drop resistance low and let heart rate drift back down."
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "sculpt-upper": {
+   "id": "sculpt-upper",
+   "name": "Upper Body Tone & Posture",
+   "weekday": "thursday",
+   "kind": "strength",
+   "optional": false,
+   "plan": {
+    "title": "Upper Body Tone & Posture, 35 minutes",
+    "request": {
+     "minutes": 35,
+     "focus": [
+      "upper"
+     ],
+     "style": "light dumbbell and band upper body tone and posture sculpt",
+     "notes": "Posture-focused rows, Arnold presses, and floor press supersets followed by a light dumbbell and resistance band toning circuit."
+    },
+    "blocks": [
+     {
+      "kind": "warm_up",
+      "title": "Shoulder & posture warm-up",
+      "rounds": 2,
+      "rest_after_s": 30,
+      "items": [
+       {
+        "exercise_id": "arm-circle",
+        "mode": "work_time",
+        "work_s": 30
+       },
+       {
+        "exercise_id": "banded-pass-through",
+        "mode": "reps",
+        "reps": 10,
+        "equipment_option": 0
+       },
+       {
+        "exercise_id": "banded-pull-apart",
+        "mode": "reps",
+        "reps": 15,
+        "equipment_option": 0
+       },
+       {
+        "exercise_id": "inchworm",
+        "mode": "reps",
+        "reps": 5
+       }
+      ]
+     },
+     {
+      "kind": "strength_sets",
+      "title": "Arnold press & bent-over row",
+      "sets": 3,
+      "rest_s": 75,
+      "rest_after_s": 45,
+      "items": [
+       {
+        "exercise_id": "dumbbell-arnold-press",
+        "mode": "reps",
+        "reps": 10,
+        "load_note": "two 8 lb dumbbells",
+        "equipment_option": 0
+       },
+       {
+        "exercise_id": "dumbbell-bent-over-row",
+        "mode": "reps",
+        "reps": 12,
+        "load_note": "two 10 lb dumbbells",
+        "equipment_option": 0
+       }
+      ]
+     },
+     {
+      "kind": "strength_sets",
+      "title": "Floor press & single-arm row",
+      "sets": 3,
+      "rest_s": 75,
+      "rest_after_s": 45,
+      "items": [
+       {
+        "exercise_id": "dumbbell-floor-press",
+        "mode": "reps",
+        "reps": 12,
+        "load_note": "two 10 lb dumbbells",
+        "equipment_option": 0
+       },
+       {
+        "exercise_id": "single-arm-dumbbell-row",
+        "mode": "reps",
+        "reps": 10,
+        "load_note": "one 12 lb dumbbell, hinged with free hand on knee",
+        "equipment_option": 1
+       }
+      ]
+     },
+     {
+      "kind": "circuit",
+      "title": "Arms & upper back sculpt circuit",
+      "rounds": 3,
+      "rest_between_items_s": 15,
+      "rest_between_rounds_s": 60,
+      "rest_after_s": 30,
+      "items": [
+       {
+        "exercise_id": "dumbbell-lateral-raise",
+        "mode": "reps",
+        "reps": 12,
+        "load_note": "two 5 lb dumbbells",
+        "equipment_option": 0
+       },
+       {
+        "exercise_id": "dumbbell-curl",
+        "mode": "reps",
+        "reps": 12,
+        "load_note": "two 8 lb dumbbells",
+        "equipment_option": 0
+       },
+       {
+        "exercise_id": "dumbbell-rear-delt-fly",
+        "mode": "reps",
+        "reps": 12,
+        "load_note": "two 5 lb dumbbells",
+        "equipment_option": 0
+       },
+       {
+        "exercise_id": "dumbbell-overhead-tricep-extension",
+        "mode": "reps",
+        "reps": 12,
+        "load_note": "one 10 lb dumbbell held with both hands",
+        "equipment_option": 0
+       },
+       {
+        "exercise_id": "banded-pull-apart",
+        "mode": "reps",
+        "reps": 15,
+        "load_note": "long resistance band",
+        "equipment_option": 0
+       }
+      ]
+     },
+     {
+      "kind": "cool_down",
+      "title": "Upper posture stretch",
+      "items": [
+       {
+        "exercise_id": "cross-body-shoulder-stretch",
+        "mode": "hold",
+        "hold_s": 30
+       },
+       {
+        "exercise_id": "childs-pose",
+        "mode": "hold",
+        "hold_s": 45
+       },
+       {
+        "exercise_id": "downward-facing-dog",
+        "mode": "hold",
+        "hold_s": 35
+       },
+       {
+        "exercise_id": "corpse-pose",
+        "mode": "hold",
+        "hold_s": 60
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "full-body-flow": {
+   "id": "full-body-flow",
+   "name": "Full-Body Sculpt & Mobility",
+   "weekday": "friday",
+   "kind": "strength",
+   "optional": false,
+   "plan": {
+    "title": "Full-Body Sculpt & Mobility, 35 minutes",
+    "request": {
+     "minutes": 35,
+     "focus": [
+      "full"
+     ],
+     "style": "full-body dumbbell, kettlebell, and bodyweight sculpt circuits plus mobility cool-down",
+     "notes": "Two energetic full-body sculpt circuits alternating lower, upper, and core movements, finished with an extended mobility cool-down."
+    },
+    "blocks": [
+     {
+      "kind": "warm_up",
+      "title": "Full-body dynamic warm-up",
+      "rounds": 2,
+      "rest_after_s": 30,
+      "items": [
+       {
+        "exercise_id": "jumping-jack",
+        "mode": "work_time",
+        "work_s": 30
+       },
+       {
+        "exercise_id": "squat",
+        "mode": "reps",
+        "reps": 10
+       },
+       {
+        "exercise_id": "inchworm",
+        "mode": "reps",
+        "reps": 5
+       },
+       {
+        "exercise_id": "glute-bridge",
+        "mode": "reps",
+        "reps": 12
+       }
+      ]
+     },
+     {
+      "kind": "circuit",
+      "title": "Full-body strength sculpt circuit",
+      "rounds": 3,
+      "rest_between_items_s": 15,
+      "rest_between_rounds_s": 60,
+      "rest_after_s": 60,
+      "items": [
+       {
+        "exercise_id": "goblet-squat",
+        "mode": "reps",
+        "reps": 12,
+        "load_note": "one 15 lb dumbbell at chest",
+        "equipment_option": 0
+       },
+       {
+        "exercise_id": "tall-kneeling-dumbbell-press",
+        "mode": "reps",
+        "reps": 10,
+        "load_note": "two 8 lb dumbbells",
+        "equipment_option": 0
+       },
+       {
+        "exercise_id": "kettlebell-swing",
+        "mode": "reps",
+        "reps": 15,
+        "load_note": "one 15 lb kettlebell",
+        "equipment_option": 0
+       },
+       {
+        "exercise_id": "dead-bug",
+        "mode": "reps",
+        "reps": 10
+       }
+      ]
+     },
+     {
+      "kind": "circuit",
+      "title": "Unilateral tone & core circuit",
+      "rounds": 3,
+      "rest_between_items_s": 15,
+      "rest_between_rounds_s": 60,
+      "rest_after_s": 30,
+      "items": [
+       {
+        "exercise_id": "dumbbell-split-squat",
+        "mode": "reps",
+        "reps": 10,
+        "load_note": "two 10 lb dumbbells",
+        "equipment_option": 0
+       },
+       {
+        "exercise_id": "push-up",
+        "mode": "reps",
+        "reps": 10,
+        "load_note": "bodyweight, controlled tempo"
+       },
+       {
+        "exercise_id": "russian-twist",
+        "mode": "reps",
+        "reps": 12
+       },
+       {
+        "exercise_id": "dumbbell-tricep-kickback",
+        "mode": "reps",
+        "reps": 12,
+        "load_note": "one 5 lb dumbbell",
+        "equipment_option": 0
+       }
+      ]
+     },
+     {
+      "kind": "cool_down",
+      "title": "Full-body mobility stretch",
+      "items": [
+       {
+        "exercise_id": "downward-facing-dog",
+        "mode": "hold",
+        "hold_s": 35
+       },
+       {
+        "exercise_id": "pigeon-pose",
+        "mode": "hold",
+        "hold_s": 45
+       },
+       {
+        "exercise_id": "supine-spinal-twist",
+        "mode": "hold",
+        "hold_s": 35
+       },
+       {
+        "exercise_id": "childs-pose",
+        "mode": "hold",
+        "hold_s": 45
+       },
+       {
+        "exercise_id": "corpse-pose",
+        "mode": "hold",
+        "hold_s": 60
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "peloton-climb": {
+   "id": "peloton-climb",
+   "name": "Peloton — 30m Scenic Climb",
+   "weekday": "saturday",
+   "kind": "zone2",
+   "optional": true,
+   "plan": {
+    "title": "Peloton Moderate Scenic Climb Ride, 30 minutes",
+    "request": {
+     "minutes": 30,
+     "focus": [],
+     "style": "30 minute Peloton moderate scenic climb ride with seated and standing hills",
+     "notes": "Optional weekend scenic climb ride alternating moderate seated climbs, brief standing hills, and smooth flat recoveries."
+    },
+    "blocks": [
+     {
+      "kind": "ride",
+      "title": "Peloton moderate scenic climb",
+      "segments": [
+       {
+        "type": "warm_up",
+        "position": "seated",
+        "cadence_rpm": [
+         80,
+         90
+        ],
+        "resistance": [
+         22,
+         28
+        ],
+        "effort": "easy",
+        "seconds": 300,
+        "name": "Scenic warm-up spin",
+        "cue": "Spin easy and loosen up the hips and calves before the hills."
+       },
+       {
+        "type": "flat",
+        "position": "seated",
+        "cadence_rpm": [
+         82,
+         92
+        ],
+        "resistance": [
+         28,
+         35
+        ],
+        "effort": "moderate",
+        "seconds": 180,
+        "name": "Rolling approach",
+        "cue": "Find your rhythm on the flat approach to the first climb."
+       },
+       {
+        "repeat": 3,
+        "segments": [
+         {
+          "type": "climb",
+          "position": "seated",
+          "cadence_rpm": [
+           68,
+           78
+          ],
+          "resistance": [
+           38,
+           45
+          ],
+          "effort": "moderate",
+          "seconds": 150,
+          "name": "Seated scenic climb",
+          "cue": "Heavy legs, tall torso — drive smoothly through the glutes."
+         },
+         {
+          "type": "climb",
+          "position": "standing",
+          "cadence_rpm": [
+           62,
+           72
+          ],
+          "resistance": [
+           44,
+           52
+          ],
+          "effort": "moderate",
+          "seconds": 60,
+          "name": "Out-of-saddle crest",
+          "cue": "Rise smoothly out of the saddle with light hands on the bars."
+         },
+         {
+          "type": "flat",
+          "position": "seated",
+          "cadence_rpm": [
+           82,
+           92
+          ],
+          "resistance": [
+           26,
+           34
+          ],
+          "effort": "moderate",
+          "seconds": 150,
+          "name": "Valley flush",
+          "cue": "Dial back resistance and spin the legs out easily."
+         }
+        ]
+       },
+       {
+        "type": "cool_down",
+        "position": "seated",
+        "cadence_rpm": [
+         75,
+         85
+        ],
+        "resistance": [
+         20,
+         26
+        ],
+        "effort": "easy",
+        "seconds": 240,
+        "name": "Easy cool-down spin",
+        "cue": "Easy cadence, deep breaths, and let your heart rate come all the way down."
+       }
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

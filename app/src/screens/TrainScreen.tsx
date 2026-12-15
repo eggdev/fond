@@ -12,7 +12,7 @@ import * as Haptics from "expo-haptics";
 import type { BlueprintApiClient } from "../api";
 import { Badge, Button, Card, ErrorBanner, type BadgeTone } from "../components/Primitives";
 import { COLORS, KICKER_TEXT, RADII, SPACING, TABULAR_NUMS } from "../theme";
-import type { ProgramExercise, ProgramPayload } from "../types";
+import type { Profile, ProgramExercise, ProgramMeta, ProgramPayload } from "../types";
 import {
   buildPrefillReps,
   cap,
@@ -21,11 +21,14 @@ import {
   fmtNum,
   formatCutAlert,
   formatLastReps,
+  getProgramName,
   SHORT_DAYS,
 } from "../utils";
 
 export function TrainScreen({
   api,
+  activeProfile,
+  programs,
   program,
   selectedWeekday,
   loading,
@@ -34,10 +37,13 @@ export function TrainScreen({
   onProgramChange,
   onRefresh,
   onOpenPlayer,
+  onOpenProfile,
   onOpenSettings,
   onToast,
 }: {
   api: BlueprintApiClient;
+  activeProfile: Profile;
+  programs: ProgramMeta[];
   program: ProgramPayload | null;
   selectedWeekday: string | null;
   loading: boolean;
@@ -46,6 +52,7 @@ export function TrainScreen({
   onProgramChange: (next: ProgramPayload) => void;
   onRefresh: () => Promise<void>;
   onOpenPlayer: (dayId: string, title: string, pelotonMode: boolean) => void;
+  onOpenProfile: () => void;
   onOpenSettings: () => void;
   onToast: (msg: string, isError?: boolean) => void;
 }) {
@@ -90,6 +97,7 @@ export function TrainScreen({
     void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
     try {
       const res = await api.postLift({
+        profile_id: activeProfile.id,
         exercise_id: exerciseId,
         weight_lb: weight,
         reps: parsedReps.join(","),
@@ -130,11 +138,29 @@ export function TrainScreen({
       {!program ? (
         <Card>
           <Text style={styles.emptyText}>
-            {loading ? "Loading training program…" : "Pull down to load your training week."}
+            {loading
+              ? `Loading ${activeProfile.name}'s training program…`
+              : "Pull down to load your training week."}
           </Text>
         </Card>
       ) : (
         <>
+          {/* Active Program Banner */}
+          <Card tight style={styles.programBanner}>
+            <View style={{ flex: 1, gap: 2 }}>
+              <Text style={KICKER_TEXT}>{activeProfile.name}'s Program</Text>
+              <Text style={styles.programBannerTitle} numberOfLines={2}>
+                {program.name || getProgramName(activeProfile.fitness?.program_id, programs)}
+              </Text>
+            </View>
+            <Button
+              label="Change Program"
+              onPress={onOpenProfile}
+              variant="soft"
+              compact
+            />
+          </Card>
+
           {/* Horizontal 7-Day Selector */}
           <ScrollView
             horizontal
@@ -268,7 +294,7 @@ export function TrainScreen({
                   <Text style={styles.guidanceText}>
                     {String(selectedDay.kind || "").toLowerCase().includes("zone")
                       ? "Hold conversational Zone 2 pace (60–70% max HR, nose-breathing test) on Peloton or incline walk. Log Zone 2 on the Today tab when done."
-                      : "Rest day — hit 8–10k steps, stay on protein target, and sleep 7–9 hours to lock in strength gains."}
+                      : `Rest day — hit ${fmtInt(activeProfile.blueprint?.goals?.steps_daily || 9000)} steps, stay on protein target, and sleep ${activeProfile.blueprint?.goals?.sleep_hours_range?.[0] ?? 7}–${activeProfile.blueprint?.goals?.sleep_hours_range?.[1] ?? 9} hours to lock in gains.`}
                   </Text>
                 </Card>
               )}
@@ -398,6 +424,18 @@ const styles = StyleSheet.create({
   },
   sectionStack: { gap: SPACING.md },
   sectionStackSm: { gap: SPACING.sm + 2 },
+  programBanner: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: SPACING.sm,
+  },
+  programBannerTitle: {
+    fontSize: 16,
+    fontWeight: "700",
+    color: COLORS.ink,
+    letterSpacing: -0.2,
+  },
   dayStrip: {
     gap: 8,
     paddingVertical: 2,

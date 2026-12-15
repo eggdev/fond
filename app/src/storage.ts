@@ -1,24 +1,36 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import type { VoterId } from "./types";
+import type { ProfileId } from "./types";
 
-const VOTER_KEY = "fond_active_voter_v1";
+const PROFILE_KEY = "fond_active_profile_v2";
+const LEGACY_VOTER_KEY = "fond_active_voter_v1";
 const API_ORIGIN_KEY = "fond_api_origin_override_v1";
 
-export async function loadStoredVoter(): Promise<VoterId> {
+export async function loadStoredProfileId(): Promise<ProfileId | null> {
   try {
-    const value = await AsyncStorage.getItem(VOTER_KEY);
-    if (value === "brendan" || value === "wife") {
-      return value;
+    const value = await AsyncStorage.getItem(PROFILE_KEY);
+    if (value && value.trim().length > 0) {
+      return value.trim();
+    }
+
+    // Seamlessly migrate legacy owner selection only; new or other devices go through Profile Picker
+    const legacy = await AsyncStorage.getItem(LEGACY_VOTER_KEY);
+    if (legacy === "brendan") {
+      await AsyncStorage.setItem(PROFILE_KEY, "brendan");
+      return "brendan";
     }
   } catch {
-    // Fall back to default voter when storage is unavailable
+    // Fall back to profile picker when storage is unavailable
   }
-  return "brendan";
+  return null;
 }
 
-export async function saveStoredVoter(voter: VoterId): Promise<void> {
+export async function saveStoredProfileId(profileId: ProfileId | null): Promise<void> {
   try {
-    await AsyncStorage.setItem(VOTER_KEY, voter);
+    if (!profileId || !profileId.trim()) {
+      await AsyncStorage.removeItem(PROFILE_KEY);
+    } else {
+      await AsyncStorage.setItem(PROFILE_KEY, profileId.trim());
+    }
   } catch {
     // Non-fatal persistence error
   }

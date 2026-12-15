@@ -1,7 +1,18 @@
 (() => {
   "use strict";
 
-  const STORAGE_VOTER_KEY = "fond_blueprint_voter";
+  const STORAGE_PROFILE_KEY = "fond_blueprint_profile";
+  const LEGACY_VOTER_KEY = "fond_blueprint_voter";
+  const AVATAR_PALETTE = [
+    "#c2522d",
+    "#1f6f54",
+    "#2563eb",
+    "#7c3aed",
+    "#b45309",
+    "#be185d",
+    "#0f766e",
+    "#4338ca",
+  ];
   const VALID_TABS = ["meals", "today", "train", "kitchen"];
   const WEEKDAY_NAMES = ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"];
   const SHORT_DAYS = {
@@ -22,7 +33,9 @@
 
   const state = {
     activeTab: "meals",
-    activeVoter: loadStoredVoter(),
+    activeProfileId: loadStoredProfileId(),
+    profiles: [],
+    availablePrograms: [],
     blueprint: null,
     ballot: null,
     program: null,
@@ -40,22 +53,32 @@
     sheet: null,
     swapSearch: "",
     flexNote: "",
+    profileDeleteArmedId: null,
     loading: {},
     redraftArmed: false,
   };
 
-  function loadStoredVoter() {
+  function loadStoredProfileId() {
     try {
-      const v = localStorage.getItem(STORAGE_VOTER_KEY);
-      if (v === "brendan" || v === "wife") return v;
+      const saved = localStorage.getItem(STORAGE_PROFILE_KEY) || localStorage.getItem(LEGACY_VOTER_KEY);
+      if (saved && saved.trim()) {
+        const clean = saved.trim();
+        return clean === "wife" ? "partner" : clean;
+      }
     } catch (_) {}
     return "brendan";
   }
 
-  function saveStoredVoter(v) {
+  function saveStoredProfileId(id) {
     try {
-      localStorage.setItem(STORAGE_VOTER_KEY, v);
+      localStorage.setItem(STORAGE_PROFILE_KEY, id);
     } catch (_) {}
+  }
+
+  function withProfileParam(url, profileId = state.activeProfileId) {
+    if (!profileId) return url;
+    const sep = url.includes("?") ? "&" : "?";
+    return `${url}${sep}profile=${encodeURIComponent(profileId)}`;
   }
 
   /* ============================================================
@@ -165,6 +188,9 @@
       method,
       headers: { Accept: "application/json" },
     };
+    if (state.activeProfileId) {
+      opts.headers["X-Fond-Profile"] = state.activeProfileId;
+    }
     if (body !== undefined) {
       opts.headers["Content-Type"] = "application/json";
       opts.body = JSON.stringify(body);
@@ -193,39 +219,73 @@
   }
 
   function getMembers() {
+    if (Array.isArray(state.profiles) && state.profiles.length) {
+      return state.profiles.map((p, idx) => ({
+        id: p.id,
+        name: p.name || cap(p.id),
+        initials: p.initials || memberShortInitial(p),
+        avatar_color: p.avatar_color || AVATAR_PALETTE[idx % AVATAR_PALETTE.length],
+        portion: (p.nutrition && p.nutrition.portion) || 1,
+        role: p.role || "member",
+      }));
+    }
     const raw = (state.ballot && state.ballot.members) || (state.blueprint && state.blueprint.members);
-    if (Array.isArray(raw) && raw.length >= 2) {
-      return raw.map((m) => ({
+    if (Array.isArray(raw) && raw.length) {
+      return raw.map((m, idx) => ({
         id: m.id || String(m.name || "").toLowerCase(),
         name: m.name || cap(m.id || "Member"),
+        initials: m.initials || memberShortInitial(m),
+        avatar_color: m.avatar_color || AVATAR_PALETTE[idx % AVATAR_PALETTE.length],
         portion: m.portion || 1,
+        role: m.role || "member",
       }));
     }
     return [
-      { id: "brendan", name: "Brendan", portion: 1 },
-      { id: "wife", name: "Wife", portion: 0.75 },
+      { id: "brendan", name: "Brendan", initials: "B", avatar_color: "#c2522d", portion: 1.25, role: "owner" },
+      { id: "partner", name: "Partner", initials: "P", avatar_color: "#1f6f54", portion: 0.85, role: "member" },
     ];
   }
 
-  function memberShortInitial(member) {
-    const name = (member && member.name) || "";
-    return name ? name.charAt(0).toUpperCase() : "?";
+  function getActiveProfile() {
+    const list = state.profiles || [];
+    const found = list.find((p) => p.id === state.activeProfileId);
+    if (found) return found;
+    if (state.blueprint && state.blueprint.profile && state.blueprint.profile.id === state.activeProfileId) {
+      return state.blueprint.profile;
+    }
+    return list[0] || null;
   }
 
-  function syncVoterSwitchUI() {
+  function memberShortInitial(member) {
+    if (member && member.initials) return String(member.initials).slice(0, 2).toUpperCase();
+    const name = (member && member.name) || "";
+    const parts = name.trim().split(/\s+/).filter(Boolean);
+    if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
+    return parts[0] ? parts[0][0].toUpperCase() : "?";
+  }
+
+  function ensureValidActiveProfile() {
     const members = getMembers();
-    const wrap = document.getElementById("voter-switch");
-    if (!wrap) return;
-    if (!members.some((m) => m.id === state.activeVoter)) {
-      state.activeVoter = members[0].id;
+    if (!members.length) return;
+    if (!members.some((m) => m.id === state.activeProfileId)) {
+      state.activeProfileId = members[0].id;
+      saveStoredProfileId(state.activeProfileId);
     }
-    wrap.innerHTML = members
-      .slice(0, 2)
-      .map((m) => {
-        const active = m.id === state.activeVoter;
-        return `<button type="button" class="voter-btn${active ? " is-active" : ""}" data-voter="${esc(m.id)}" aria-pressed="${active ? "true" : "false"}">${esc(m.name)}</button>`;
-      })
-      .join("");
+  }
+
+  function syncProfilePillUI() {
+    ensureValidActiveProfile();
+    const members = getMembers();
+    const active = members.find((m) => m.id === state.activeProfileId) || members[0];
+    const avatarEl = document.getElementById("profile-pill-avatar");
+    const nameEl = document.getElementById("profile-pill-name");
+    if (avatarEl && active) {
+      avatarEl.textContent = memberShortInitial(active);
+      avatarEl.style.background = active.avatar_color || "#c2522d";
+    }
+    if (nameEl && active) {
+      nameEl.textContent = active.name;
+    }
   }
 
   function syncTopbarDayPill() {
@@ -244,12 +304,35 @@
      DATA LOADERS
      ============================================================ */
 
+  async function loadProfiles(silent = false) {
+    try {
+      const res = await api("GET", "/api/profiles");
+      if (res && Array.isArray(res.profiles)) {
+        state.profiles = res.profiles;
+      }
+      if (res && Array.isArray(res.programs)) {
+        state.availablePrograms = res.programs;
+      }
+      ensureValidActiveProfile();
+      syncProfilePillUI();
+      return res;
+    } catch (err) {
+      if (!silent) {
+        showToast(`Could not load profiles: ${err.message}`, true);
+      }
+      return null;
+    }
+  }
+
   async function loadBlueprint(silent = false) {
     try {
-      const data = await api("GET", "/api/blueprint");
+      const data = await api("GET", withProfileParam("/api/blueprint"));
       state.blueprint = data;
+      if (data && Array.isArray(data.profiles) && data.profiles.length) {
+        state.profiles = data.profiles;
+      }
       syncTopbarDayPill();
-      syncVoterSwitchUI();
+      syncProfilePillUI();
       if (state.activeTab === "today") renderToday();
       return data;
     } catch (err) {
@@ -264,7 +347,7 @@
     try {
       const data = await api("GET", "/api/ballot");
       state.ballot = data;
-      syncVoterSwitchUI();
+      syncProfilePillUI();
       renderMeals();
       return data;
     } catch (err) {
@@ -279,8 +362,11 @@
 
   async function loadProgram() {
     try {
-      const data = await api("GET", "/api/program");
+      const data = await api("GET", withProfileParam("/api/program"));
       state.program = data;
+      if (data && Array.isArray(data.available_programs) && data.available_programs.length) {
+        state.availablePrograms = data.available_programs;
+      }
       if (!state.selectedTrainDay && data && Array.isArray(data.days) && data.days.length) {
         const todayWd = getWeekdayFromIso(state.blueprint && state.blueprint.today);
         const match = data.days.find((d) => String(d.weekday || "").toLowerCase() === todayWd);
@@ -296,6 +382,32 @@
       }
       return null;
     }
+  }
+
+  async function switchActiveProfile(profileId, opts = {}) {
+    if (!profileId) return;
+    state.activeProfileId = profileId;
+    saveStoredProfileId(profileId);
+    state.selectedTrainDay = null;
+    syncProfilePillUI();
+    if (!opts.keepSheet) closeSheet();
+
+    const active = getMembers().find((m) => m.id === profileId);
+    if (!opts.silent) {
+      showToast(`Switched to ${active ? active.name : profileId}`);
+    }
+
+    // Refresh profile-scoped data in parallel
+    const tasks = [loadBlueprint(true)];
+    if (state.activeTab === "train" || state.program) {
+      tasks.push(loadProgram());
+    }
+    if (state.activeTab === "meals" && state.ballot) {
+      renderMeals();
+    }
+    await Promise.all(tasks);
+    if (state.activeTab === "today") renderToday();
+    if (state.activeTab === "meals" && state.ballot) renderMeals();
   }
 
   async function loadRecipes(force = false) {
@@ -397,7 +509,7 @@
     if (!b) return;
 
     const members = getMembers();
-    const voter = state.activeVoter;
+    const voter = state.activeProfileId;
     const isFinal = b.status === "finalized";
     const groceryList = Array.isArray(b.grocery_preview) ? b.grocery_preview : [];
     const uncheckedGrocery = groceryList.filter((g) => !g.checked).length;
@@ -408,7 +520,6 @@
     const flexAllowed = Number(weekly.flex_allowed || 2);
 
     const macroTilesHtml = members
-      .slice(0, 2)
       .map((m) => {
         const stats = weeklyMembers[m.id] || {};
         const isActive = m.id === voter;
@@ -417,7 +528,10 @@
         return `
           <div class="macro-tile${isActive ? " is-active-voter" : ""}">
             <div class="macro-tile-head">
-              <span class="macro-tile-name">${esc(m.name)}</span>
+              <span class="macro-tile-name" style="display:inline-flex;align-items:center;gap:6px;">
+                <span class="member-dot" style="background:${esc(m.avatar_color || "#c2522d")};" aria-hidden="true"></span>
+                ${esc(m.name)}
+              </span>
               ${isActive ? `<span class="badge badge-accent">Viewing</span>` : `<span class="muted-sm">Avg / day</span>`}
             </div>
             <div class="macro-pair">
@@ -538,10 +652,12 @@
             const myApproved = isApprovedVote(votes[voter]);
 
             const voterPillsHtml = members
-              .slice(0, 2)
               .map((mem) => {
                 const ok = isApprovedVote(votes[mem.id]);
-                return `<span class="vote-pill${ok ? " is-approved" : ""}" title="${esc(mem.name)}: ${ok ? "Approved" : "Pending"}">${esc(memberShortInitial(mem))} ${ok ? "✓" : "·"}</span>`;
+                const styleAttr = ok
+                  ? ` style="border-color:${esc(mem.avatar_color || "#1f6f54")};"`
+                  : "";
+                return `<span class="vote-pill${ok ? " is-approved" : ""}"${styleAttr} title="${esc(mem.name)}: ${ok ? "Approved" : "Pending"}"><span class="member-dot" style="background:${esc(mem.avatar_color || "#c2522d")};width:6px;height:6px;margin-right:3px;" aria-hidden="true"></span>${esc(memberShortInitial(mem))} ${ok ? "✓" : "·"}</span>`;
               })
               .join("");
 
@@ -691,7 +807,7 @@
       const updated = await api("POST", `/api/ballot/${encodeURIComponent(state.ballot.start)}/vote`, {
         date,
         meal,
-        member: state.activeVoter,
+        member: state.activeProfileId,
         action: "keep",
       });
       state.ballot = updated.ballot || updated;
@@ -706,7 +822,7 @@
     if (!state.ballot) return;
     try {
       const updated = await api("POST", `/api/ballot/${encodeURIComponent(state.ballot.start)}/vote`, {
-        member: state.activeVoter,
+        member: state.activeProfileId,
         ...payload,
       });
       state.ballot = updated.ballot || updated;
@@ -774,7 +890,7 @@
     }
     try {
       const res = await api("POST", `/api/ballot/${encodeURIComponent(state.ballot.start)}/craving`, {
-        member: state.activeVoter,
+        member: state.activeProfileId,
         text: clean,
       });
       if (res && res.ballot) state.ballot = res.ballot;
@@ -792,7 +908,7 @@
     const [date, meal] = sel.value.split("|");
     try {
       const res = await api("POST", `/api/ballot/${encodeURIComponent(state.ballot.start)}/craving`, {
-        member: state.activeVoter,
+        member: state.activeProfileId,
         text: state.cravingQuery || recipeId,
         date,
         meal,
@@ -952,12 +1068,17 @@
       `
       : "";
 
+    const activeProf = bp.profile || getActiveProfile();
+    const profName = (activeProf && activeProf.name) || "Blueprint";
+    const profPhase = (bp.config && bp.config.phase) ? cap(bp.config.phase) : "";
+    const creatineG = (bp.config && bp.config.goals && bp.config.goals.creatine_g != null) ? bp.config.goals.creatine_g : 5;
+
     root.innerHTML = `
       <div class="today-grid">
         <section class="card span-full">
           <div class="hero-top">
             <div>
-              <p class="kicker">90-Day Blueprint · ${esc(fmtDateShort(bp.today))}</p>
+              <p class="kicker">${esc(profName)}${profPhase ? ` · ${esc(profPhase)}` : ""} · ${esc(fmtDateShort(bp.today))}</p>
               <h1 class="day-counter num">Day ${fmtInt(bp.day_number, "1")} <span class="muted" style="font-weight:500;font-size:18px;">of ${fmtInt(totalDays, "90")}</span></h1>
               <div class="week-head-meta">
                 <span class="badge num">${fmtInt(bp.days_remaining, "0")} days left</span>
@@ -1007,7 +1128,7 @@
 
             <div class="toggle-pills">
               <button type="button" class="toggle-pill${checkin.creatine ? " is-on" : ""}" data-ci-toggle="creatine" aria-pressed="${checkin.creatine ? "true" : "false"}">
-                ${checkin.creatine ? "✓" : "○"} Creatine 5g
+                ${checkin.creatine ? "✓" : "○"} Creatine ${esc(creatineG)}g
               </button>
               <button type="button" class="toggle-pill${checkin.workout_done ? " is-on" : ""}" data-ci-toggle="workout_done" aria-pressed="${checkin.workout_done ? "true" : "false"}">
                 ${checkin.workout_done ? "✓" : "○"} Workout Done
@@ -1069,6 +1190,7 @@
     if (btn) btn.disabled = true;
 
     const payload = {
+      profile_id: state.activeProfileId,
       date: (state.blueprint && state.blueprint.today) || undefined,
       creatine: form.querySelector('[data-ci-toggle="creatine"]')?.classList.contains("is-on") || false,
       workout_done: form.querySelector('[data-ci-toggle="workout_done"]')?.classList.contains("is-on") || false,
@@ -1086,7 +1208,7 @@
     if (slRaw !== "" && !Number.isNaN(Number(slRaw))) payload.sleep_hours = Number(slRaw);
 
     try {
-      const res = await api("POST", "/api/checkins", payload);
+      const res = await api("POST", withProfileParam("/api/checkins"), payload);
       state.blueprint = (res && res.blueprint) || res;
       syncTopbarDayPill();
       renderToday();
@@ -1171,15 +1293,18 @@
 
     let dayContentHtml = "";
     if (selected) {
-      const playerUrl = selected.player_url || (selected.day_id ? `/player/${encodeURIComponent(selected.day_id)}.html` : "");
-      const pelotonUrl = selected.peloton_url || (playerUrl ? `${playerUrl}?mode=peloton` : "");
+      const fallbackPlayer = selected.day_id
+        ? `/player/${encodeURIComponent(selected.day_id)}.html?profile=${encodeURIComponent(state.activeProfileId)}&program=${encodeURIComponent(prog.program_id || "")}`
+        : "";
+      const playerUrl = selected.player_url || fallbackPlayer;
+      const pelotonUrl = selected.peloton_url || (playerUrl ? `${playerUrl}${playerUrl.includes("?") ? "&" : "?"}mode=peloton` : "");
       const exercises = Array.isArray(selected.exercises) ? selected.exercises : [];
 
       const headerCard = `
         <section class="card">
           <div class="week-head">
             <div>
-              <p class="kicker">${esc(cap(selected.weekday))} · ${esc(cap(String(selected.kind || "session").replace(/_/g, " ")))}</p>
+              <p class="kicker">${esc(prog.name || "Training Program")} · ${esc(cap(selected.weekday))}</p>
               <h1 class="section-title">${esc(selected.title || "Training Day")}</h1>
             </div>
             <div class="day-badges">
@@ -1307,7 +1432,8 @@
 
     if (submitBtn) submitBtn.disabled = true;
     try {
-      const res = await api("POST", "/api/lifts", {
+      const res = await api("POST", withProfileParam("/api/lifts"), {
+        profile_id: state.activeProfileId,
         exercise_id: exerciseId,
         weight_lb: weight,
         reps: parsedReps.join(","),
@@ -1914,6 +2040,277 @@
     openSheet("Plan Checks", "Ballot Notes", html, "warnings");
   }
 
+  function _programNameById(progId) {
+    const match = (state.availablePrograms || []).find((p) => p.id === progId);
+    return (match && match.name) || progId || "Default Program";
+  }
+
+  async function openProfileSheet() {
+    state.profileDeleteArmedId = null;
+    if (!state.profiles.length || !state.availablePrograms.length) {
+      await loadProfiles(true);
+    }
+    const profiles = state.profiles || [];
+    const rowsHtml = profiles
+      .map((p) => {
+        const isActive = p.id === state.activeProfileId;
+        const nut = p.nutrition || {};
+        const targets = nut.targets || {};
+        const fit = p.fitness || {};
+        const needsSetup = p.setup_complete === false;
+        return `
+          <div class="profile-row${isActive ? " is-active" : ""}">
+            <button type="button" class="profile-row-main" data-switch-profile="${esc(p.id)}">
+              <span class="profile-avatar profile-avatar-lg" style="background:${esc(p.avatar_color || "#c2522d")};">${esc(memberShortInitial(p))}</span>
+              <span class="profile-row-copy">
+                <span class="profile-row-name">
+                  ${esc(p.name)}
+                  ${isActive ? `<span class="badge badge-accent">Active</span>` : ""}
+                  ${needsSetup ? `<span class="badge badge-amber">Set Up</span>` : ""}
+                </span>
+                <span class="profile-row-meta num">
+                  ${fmtInt(targets.kcal)} kcal · ${fmtInt(targets.protein)}g P · ${esc(_programNameById(fit.program_id))}
+                </span>
+              </span>
+            </button>
+            <button type="button" class="btn btn-soft" data-edit-profile="${esc(p.id)}" style="min-height:38px;padding:0 12px;font-size:13px;">Edit</button>
+          </div>
+        `;
+      })
+      .join("");
+
+    const html = `
+      <p class="muted-sm" style="margin:0;">
+        Switch profiles to view your own 90-day check-ins, workouts, and calorie targets. Weekly meals and groceries stay shared across the household.
+      </p>
+      <div class="profile-list">${rowsHtml}</div>
+      <button type="button" class="btn btn-primary btn-block" id="btn-add-profile">+ Add Household Member</button>
+    `;
+    openSheet("Household", "Profile & Household", html, "profiles");
+  }
+
+  async function openProfileEditorSheet(profileId = null) {
+    state.profileDeleteArmedId = null;
+    if (!state.availablePrograms.length) {
+      await loadProfiles(true);
+    }
+    const isNew = !profileId;
+    const existing = isNew ? null : (state.profiles || []).find((p) => p.id === profileId);
+    const programs = state.availablePrograms.length
+      ? state.availablePrograms
+      : [
+          { id: "shred-upper-lower-4day", name: "4-Day Upper/Lower Progressive Overload + Zone 2" },
+          { id: "pilates-sculpt-peloton-4day", name: "4-Day Pilates, Sculpt & Peloton" },
+        ];
+
+    const nut = (existing && existing.nutrition) || {};
+    const baseT = nut.targets || {};
+    const trainT = nut.training_day_targets || {};
+    const restT = nut.rest_day_targets || {};
+    const bpSec = (existing && existing.blueprint) || {};
+    const fitSec = (existing && existing.fitness) || {};
+
+    const selectedColor =
+      (existing && existing.avatar_color) ||
+      AVATAR_PALETTE[(state.profiles || []).length % AVATAR_PALETTE.length];
+    const selectedProgram = fitSec.program_id || (isNew ? "pilates-sculpt-peloton-4day" : programs[0].id);
+    const selectedPhase = bpSec.phase || "cut";
+    const canDelete = !isNew && (state.profiles || []).length > 1;
+
+    const swatchesHtml = AVATAR_PALETTE.map(
+      (hex) => `
+        <button
+          type="button"
+          class="color-swatch${hex.toLowerCase() === String(selectedColor).toLowerCase() ? " is-selected" : ""}"
+          data-color-swatch="${esc(hex)}"
+          style="background:${esc(hex)};"
+          aria-label="Color ${esc(hex)}"
+          aria-pressed="${hex.toLowerCase() === String(selectedColor).toLowerCase() ? "true" : "false"}"
+        ></button>
+      `
+    ).join("");
+
+    const html = `
+      <form id="profile-editor-form" data-profile-id="${esc(profileId || "")}" class="stack-sm">
+        <input type="hidden" name="avatar_color" id="pf-color" value="${esc(selectedColor)}">
+
+        <div class="field">
+          <label for="pf-name">Name</label>
+          <input id="pf-name" name="name" class="input" type="text" required placeholder="e.g. Sarah" value="${esc(existing ? existing.name : "")}">
+        </div>
+
+        <div class="field">
+          <label>Avatar Color</label>
+          <div class="color-swatch-row">${swatchesHtml}</div>
+        </div>
+
+        <div class="field">
+          <label for="pf-program">Workout Program</label>
+          <select id="pf-program" name="program_id" class="select">
+            ${programs
+              .map(
+                (prog) =>
+                  `<option value="${esc(prog.id)}"${prog.id === selectedProgram ? " selected" : ""}>${esc(prog.name)}</option>`
+              )
+              .join("")}
+          </select>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="pf-phase">Goal Phase</label>
+            <select id="pf-phase" name="phase" class="select">
+              ${["cut", "recomp", "maintain", "bulk"]
+                .map((ph) => `<option value="${ph}"${ph === selectedPhase ? " selected" : ""}>${cap(ph)}</option>`)
+                .join("")}
+            </select>
+          </div>
+          <div class="field">
+            <label for="pf-portion">Meal Portion (×)</label>
+            <input id="pf-portion" name="portion" class="input num" type="number" step="0.05" min="0.25" max="3" value="${esc(nut.portion ?? 1.0)}">
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="pf-train-kcal">Training Day kcal</label>
+            <input id="pf-train-kcal" name="training_kcal" class="input num" type="number" step="25" min="1000" max="6000" value="${esc(trainT.kcal ?? baseT.kcal ?? 2000)}">
+          </div>
+          <div class="field">
+            <label for="pf-rest-kcal">Rest Day kcal</label>
+            <input id="pf-rest-kcal" name="rest_kcal" class="input num" type="number" step="25" min="1000" max="6000" value="${esc(restT.kcal ?? baseT.kcal ?? 1800)}">
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="pf-protein">Daily Protein (g)</label>
+            <input id="pf-protein" name="protein" class="input num" type="number" step="5" min="40" max="350" value="${esc(baseT.protein ?? 140)}">
+          </div>
+          <div class="field">
+            <label for="pf-steps">Daily Steps Goal</label>
+            <input id="pf-steps" name="steps_daily" class="input num" type="number" step="500" min="2000" max="30000" value="${esc(bpSec.steps_daily ?? 8000)}">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="pf-avoid">Foods to Avoid (comma-separated, e.g. pork, shellfish)</label>
+          <input id="pf-avoid" name="avoid" class="input" type="text" placeholder="pork" value="${esc((nut.avoid || []).join(", "))}">
+        </div>
+
+        <div class="field">
+          <label for="pf-allergies">Allergies (comma-separated, e.g. peanuts, dairy)</label>
+          <input id="pf-allergies" name="allergies" class="input" type="text" placeholder="None" value="${esc((nut.allergies || []).join(", "))}">
+        </div>
+
+        <div style="display:flex;gap:8px;margin-top:6px;">
+          <button type="button" class="btn btn-soft" id="btn-profile-back" style="flex:0 0 auto;">Back</button>
+          <button type="submit" class="btn btn-primary" id="btn-profile-save" style="flex:1;">${isNew ? "Create Profile" : "Save Profile"}</button>
+        </div>
+
+        ${
+          canDelete
+            ? `<button type="button" class="btn btn-danger-soft btn-block" id="btn-profile-delete" data-delete-profile="${esc(profileId)}" style="margin-top:6px;">Remove ${esc(existing.name)} from Household</button>`
+            : ""
+        }
+      </form>
+    `;
+
+    openSheet(
+      isNew ? "New Member" : "Edit Profile",
+      isNew ? "Add Household Member" : `Edit ${existing ? existing.name : profileId}`,
+      html,
+      "profile-editor"
+    );
+  }
+
+  async function handleProfileFormSubmit(form) {
+    const saveBtn = document.getElementById("btn-profile-save");
+    if (saveBtn) saveBtn.disabled = true;
+
+    const existingId = (form.dataset.profileId || "").trim();
+    const fd = new FormData(form);
+    const name = String(fd.get("name") || "").trim();
+    if (!name) {
+      showToast("Name is required", true);
+      if (saveBtn) saveBtn.disabled = false;
+      return;
+    }
+
+    const trainKcal = Number(fd.get("training_kcal"));
+    const restKcal = Number(fd.get("rest_kcal"));
+    const protein = Number(fd.get("protein"));
+    const avgKcal = Math.round((trainKcal + restKcal) / 2);
+
+    const payload = {
+      name,
+      avatar_color: String(fd.get("avatar_color") || AVATAR_PALETTE[0]),
+      program_id: String(fd.get("program_id") || ""),
+      phase: String(fd.get("phase") || "cut"),
+      portion: Number(fd.get("portion") || 1),
+      kcal: avgKcal,
+      protein,
+      training_kcal: trainKcal,
+      rest_kcal: restKcal,
+      steps_daily: Number(fd.get("steps_daily") || 8000),
+      avoid: String(fd.get("avoid") || ""),
+      allergies: String(fd.get("allergies") || ""),
+      setup_complete: true,
+    };
+
+    try {
+      const url = existingId
+        ? `/api/profiles/${encodeURIComponent(existingId)}`
+        : "/api/profiles";
+      const method = existingId ? "PATCH" : "POST";
+      const res = await api(method, url, payload);
+      if (res && Array.isArray(res.profiles)) {
+        state.profiles = res.profiles;
+      }
+      const targetId = (res && res.profile && res.profile.id) || existingId || state.activeProfileId;
+      state.activeProfileId = targetId;
+      saveStoredProfileId(targetId);
+      syncProfilePillUI();
+      closeSheet();
+      showToast(existingId ? "Profile updated" : `Added ${name}`);
+
+      state.selectedTrainDay = null;
+      await Promise.all([loadBlueprint(true), loadBallot(), state.program ? loadProgram() : Promise.resolve()]);
+      if (state.activeTab === "today") renderToday();
+      if (state.activeTab === "train") loadProgram();
+    } catch (err) {
+      showToast(err.message, true);
+    } finally {
+      if (saveBtn) saveBtn.disabled = false;
+    }
+  }
+
+  async function handleDeleteProfile(profileId, btn) {
+    if (state.profileDeleteArmedId !== profileId) {
+      state.profileDeleteArmedId = profileId;
+      if (btn) btn.textContent = "Tap Again to Confirm Removal";
+      return;
+    }
+    state.profileDeleteArmedId = null;
+    if (btn) btn.disabled = true;
+    try {
+      const res = await api("DELETE", `/api/profiles/${encodeURIComponent(profileId)}`);
+      if (res && Array.isArray(res.profiles)) {
+        state.profiles = res.profiles;
+      }
+      ensureValidActiveProfile();
+      syncProfilePillUI();
+      closeSheet();
+      showToast("Profile removed");
+      await Promise.all([loadBlueprint(true), loadBallot(), state.program ? loadProgram() : Promise.resolve()]);
+      if (state.activeTab === "today") renderToday();
+    } catch (err) {
+      showToast(err.message, true);
+    } finally {
+      if (btn) btn.disabled = false;
+    }
+  }
+
   async function copyText(text, okMsg) {
     try {
       if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -1947,13 +2344,50 @@
         return;
       }
 
-      const voterBtn = e.target.closest("[data-voter]");
-      if (voterBtn) {
-        state.activeVoter = voterBtn.dataset.voter;
-        saveStoredVoter(state.activeVoter);
-        syncVoterSwitchUI();
-        if (state.activeTab === "meals") renderMeals();
-        showToast(`Voting as ${voterBtn.textContent.trim()}`);
+      const profilePillBtn = e.target.closest("#profile-pill-btn");
+      if (profilePillBtn) {
+        openProfileSheet();
+        return;
+      }
+
+      const switchProfBtn = e.target.closest("[data-switch-profile]");
+      if (switchProfBtn) {
+        switchActiveProfile(switchProfBtn.dataset.switchProfile);
+        return;
+      }
+
+      const editProfBtn = e.target.closest("[data-edit-profile]");
+      if (editProfBtn) {
+        openProfileEditorSheet(editProfBtn.dataset.editProfile);
+        return;
+      }
+
+      if (e.target.id === "btn-add-profile") {
+        openProfileEditorSheet(null);
+        return;
+      }
+
+      if (e.target.id === "btn-profile-back") {
+        openProfileSheet();
+        return;
+      }
+
+      const swatchBtn = e.target.closest("[data-color-swatch]");
+      if (swatchBtn) {
+        const hex = swatchBtn.dataset.colorSwatch;
+        const hidden = document.getElementById("pf-color");
+        if (hidden) hidden.value = hex;
+        document.querySelectorAll("[data-color-swatch]").forEach((el) => {
+          const sel = el.dataset.colorSwatch === hex;
+          el.classList.toggle("is-selected", sel);
+          el.setAttribute("aria-pressed", sel ? "true" : "false");
+        });
+        return;
+      }
+
+      const deleteProfBtn = e.target.closest("[data-delete-profile]");
+      if (deleteProfBtn) {
+        handleDeleteProfile(deleteProfBtn.dataset.deleteProfile, deleteProfBtn);
         return;
       }
 
@@ -2181,6 +2615,9 @@
       } else if (e.target.id === "pantry-intake-form") {
         e.preventDefault();
         handlePantryIntake(false);
+      } else if (e.target.id === "profile-editor-form") {
+        e.preventDefault();
+        handleProfileFormSubmit(e.target);
       }
     });
 
@@ -2204,10 +2641,11 @@
      BOOT
      ============================================================ */
 
-  function init() {
+  async function init() {
     bindEvents();
     const hashTab = window.location.hash.replace(/^#/, "");
     const initialTab = VALID_TABS.includes(hashTab) ? hashTab : "meals";
+    await loadProfiles(true);
     switchTab(initialTab, { skipHash: true });
 
     // Always fetch blueprint in background so topbar Day X/90 & calendar URL are live immediately
