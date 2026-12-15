@@ -66,7 +66,7 @@ def ensure_bundle_id(token: str, bundle_id: str, app_name: str) -> str:
 
 
 def ensure_apple_sign_in_capability(token: str, bundle_resource_id: str) -> None:
-    res = asc_request(token, "GET", f"bundleIds/{bundle_resource_id}/bundleIdCapabilities?limit=50")
+    res = asc_request(token, "GET", f"bundleIds/{bundle_resource_id}/bundleIdCapabilities")
     for cap in res.get("data", []):
         if cap.get("attributes", {}).get("capabilityType") == "APPLE_ID_AUTH":
             return
