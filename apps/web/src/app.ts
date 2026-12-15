@@ -15,7 +15,7 @@ import { Effect, Layer, Schema } from 'effect';
 import { AsyncResult } from 'effect/reactivity';
 import { Command, Component, Head, Router, UiSchema } from 'effect/ui';
 import { Html, HtmlSubscription } from 'effect/ui/html';
-import { Columns2, LayoutGrid, UtensilsCrossed } from 'lucide';
+import { LayoutGrid, UtensilsCrossed } from 'lucide';
 
 const FondScreen = Component.lazy('FondScreen', async () => {
   const feature = await import('@features/fond/web/fond-screen');
@@ -133,7 +133,6 @@ const AppMessage = UiSchema.TaggedEnum({
   ChangedRoute: { route: AppRoute },
   ClickedFond: {},
   ClickedGallery: {},
-  ClickedPantryProposal: {},
   ClickedReload: {},
   ClickedSignIn: {},
   ClickedSignUp: {},
@@ -151,12 +150,6 @@ export const App = Html.component({
       ChangedRoute: ($, { route }) => $.evolve({ route }),
       ClickedFond: ($) => $.run(OpenFond.make()),
       ClickedGallery: ($) => $.run(Router.push(AppRoute, AppRoute.Gallery()).pipe(Command.asNoop)),
-      ClickedPantryProposal: ($) =>
-        $.run(
-          Router.push(AppRoute, AppRoute.GalleryDemo({ params: { name: 'proposal-pantry' } })).pipe(
-            Command.asNoop,
-          ),
-        ),
       ClickedReload: ($) => $.run(ReloadPage.make()),
       ClickedSignIn: ($) => $.run(OpenAuth.make({ mode: 'sign-in' })),
       ClickedSignUp: ($) => $.run(OpenAuth.make({ mode: 'sign-up' })),
@@ -279,14 +272,6 @@ export const App = Html.component({
                     href: AppRoute.Gallery.href(),
                     onPress: AppMessage.ClickedGallery(),
                   }),
-                  import.meta.env.DEV &&
-                    WebSidebar.sidebarItem(h, {
-                      key: 'nav-pantry-proposal',
-                      icon: Columns2,
-                      label: 'Pantry proposal',
-                      href: '/gallery/proposal-pantry',
-                      onPress: AppMessage.ClickedPantryProposal(),
-                    }),
                 ),
               ),
               WebSidebar.sidebarFooter(h).children(

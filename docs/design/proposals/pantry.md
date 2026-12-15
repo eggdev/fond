@@ -1,14 +1,14 @@
 ---
 title: Pantry screen
-status: proposed
+status: current
 date: 2026-12-15
 issue: ''
-screen: features/fond/web/fond-screen.ts
+screen: features/fond/web/pantry-panel.ts
 prototype: apps/web/src/proposals/pantry.ts
 gallery: /gallery/proposal-pantry
 directions: [today, a, b, c]
-adopted: ''
-decided: ''
+adopted: a
+decided: 2026-12-15
 retired: ''
 ---
 
@@ -61,8 +61,13 @@ Rounds: 1.
 
 ## Decision
 
-Empty while proposed.
+Adopted **A: Receipt stream** on 2026-12-15. Owner reply: “A is fine for the pantry.”
+
+Shipped in `features/fond/web/pantry-panel.ts`, `features/fond/web/pantry-rows.ts`, and `features/fond/native/pantry-panel.ts`; temporary proposal prototype and renders retired.
 
 ## Spec
 
-Empty while proposed. When a direction is adopted, its Spec adds the secondary flows (editing a lot's exact gram weight or expiry date, removing a lot with an `alertDialog` whose confirm is `destructive`, and the `loading: true` button states while writes settle).
+- **Order of content:** Append-only grocery capture card (`textArea` with visible label `"Add groceries or receipt lines"`, tabular count caption, and the view’s single `primary` button `"Add to pantry"`) → unlocked Fond recipes summary card → inline `"Confirm N uncertain matches"` review card (shown whenever `matchStatus === 'needs-review'` lots exist) → horizontal scrollable zone filter `toggleGroup` (`variant: 'pill'`: `All`, `Needs review`, `Freezer`, `Fridge`, `Pantry`, `Counter`) → zone-grouped dense `list` / `listItem` rows (`FREEZER`, `FRIDGE`, `PANTRY`, `COUNTER`).
+- **Capture semantics:** Every submission appends new lots via `fond/add-pantry-item` and never overwrites prior entries. Low-confidence or snack-modifier inputs (`"tortilla chips"`, `"popcorn"`) preserve raw text with `matchStatus: 'needs-review'` and offer concise `Keep custom`, `Use catalog match`, and `Remove` actions with item-specific `accessibleName` values.
+- **Row controls:** Web rows stack vertically at phone widths (`390px`) and align horizontally from `@md`, pairing wrapping titles and `tabular-nums` quantity/level captions with `Full`, `Half`, `Low`, `Out` pill toggles and a remove `iconButton`. Native rows wrap each lot in dual-threshold `swipeRow` (`Low` / `Out` leading, `Full` trailing) with full tap parity.
+- **States:** Loading uses row-shaped `skeleton` placeholders; empty uses `emptyState` with next-step copy; failed adds keep the user’s typed text and show a destructive `alert` (border, icon, text) beneath the composer.

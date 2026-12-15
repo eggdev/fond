@@ -30,18 +30,21 @@ function reviewRow(h: FondH, item: PantryItem) {
         h.div
           .class('flex flex-wrap items-center justify-between gap-2')
           .children(
-            h.span.class('text-label font-medium text-fg').children(`“${item.rawInput}”`),
+            h.span
+              .class('break-words text-label font-medium text-fg')
+              .children(`“${item.rawInput}”`),
             badge(h, { label: 'Needs review', variant: 'warning-light' }),
           ),
         typeof suggestedName === 'string' &&
           h.span
-            .class('text-caption text-fg-muted')
+            .class('break-words text-caption text-fg-muted')
             .children(
               `Closest catalog match: ${suggestedName} (${PantryState.ZONE_LABELS[item.storage]})`,
             ),
         h.div.class('flex flex-wrap items-center gap-2').children(
           button(h, {
-            label: `Keep as ${item.displayName}`,
+            label: 'Keep custom',
+            accessibleName: `Keep custom ${item.displayName}`,
             variant: 'secondary',
             size: 'sm',
             onPress: Messages.FondMessage.KeptCustomPantryItem({ id: item.id }),
@@ -49,7 +52,8 @@ function reviewRow(h: FondH, item: PantryItem) {
           typeof suggestedId === 'string' &&
             typeof suggestedName === 'string' &&
             button(h, {
-              label: `Match ${suggestedName}`,
+              label: 'Use catalog match',
+              accessibleName: `Use catalog match ${suggestedName}`,
               variant: 'outline',
               size: 'sm',
               onPress: Messages.FondMessage.ConfirmedPantryMatch({
@@ -60,6 +64,7 @@ function reviewRow(h: FondH, item: PantryItem) {
             }),
           button(h, {
             label: 'Remove',
+            accessibleName: `Remove ${item.displayName}`,
             variant: 'ghost',
             size: 'sm',
             onPress: Messages.FondMessage.RemovedPantryItem({ id: item.id }),

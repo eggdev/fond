@@ -222,12 +222,6 @@ const NotesListProposal = import.meta.env.DEV
       return loaded.NotesListProposal;
     })
   : undefined;
-const PantryProposal = import.meta.env.DEV
-  ? Component.lazy('PantryProposal', async () => {
-      const loaded = await import('@/src/proposals/pantry');
-      return loaded.PantryProposal;
-    })
-  : undefined;
 const proposalFallback =
   <M>(h: Html.H<M>) =>
   (result: AsyncResult.AsyncResult<unknown, unknown>) =>
@@ -252,9 +246,6 @@ const proposalFallback =
 function proposal<M>(h: Html.H<M>, name: string | undefined) {
   if (NotesListProposal !== undefined && name === 'proposal-notes-list') {
     return NotesListProposal(h, { fallback: proposalFallback(h) });
-  }
-  if (PantryProposal !== undefined && name === 'proposal-pantry') {
-    return PantryProposal(h, { fallback: proposalFallback(h) });
   }
   return null;
 }

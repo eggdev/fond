@@ -87,32 +87,24 @@ function addMemberCard(h: FondH, model: FondModelType) {
 }
 
 function profileBar(h: FondH, model: FondModelType, state: FondViewState) {
-  return h.div.class('flex flex-wrap items-center justify-between gap-2').children(
-    h.div.class('flex flex-wrap items-center gap-2').children(
-      h.span.class('text-caption text-fg-muted').children('Profile'),
-      Array.isReadonlyArrayNonEmpty(state.profiles)
-        ? state.profiles.map((profile) =>
-            button(h, {
-              label: profile.name,
-              variant: profile.id === state.activeProfileId ? 'secondary' : 'outline',
-              size: 'sm',
-              onPress: Messages.FondMessage.SelectedProfile({ profileId: profile.id }),
-            }),
-          )
-        : badge(h, { label: 'Household', variant: 'outline' }),
-      button(h, {
-        label: 'Add member',
-        variant: 'ghost',
-        size: 'sm',
-        icon: UserPlus,
-        onPress: Messages.FondMessage.ToggledAddMember({ open: !model.addingMember }),
-      }),
-    ),
+  return h.div.class('flex flex-wrap items-center gap-2').children(
+    h.span.class('text-caption text-fg-muted').children('Profile'),
+    Array.isReadonlyArrayNonEmpty(state.profiles)
+      ? state.profiles.map((profile) =>
+          button(h, {
+            label: profile.name,
+            variant: profile.id === state.activeProfileId ? 'secondary' : 'outline',
+            size: 'sm',
+            onPress: Messages.FondMessage.SelectedProfile({ profileId: profile.id }),
+          }),
+        )
+      : badge(h, { label: 'Household', variant: 'outline' }),
     button(h, {
-      label: 'Pantry proposal',
+      label: 'Add member',
       variant: 'ghost',
       size: 'sm',
-      element: h.a.attr('href', '/gallery/proposal-pantry'),
+      icon: UserPlus,
+      onPress: Messages.FondMessage.ToggledAddMember({ open: !model.addingMember }),
     }),
   );
 }
