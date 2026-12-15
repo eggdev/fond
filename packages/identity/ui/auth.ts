@@ -1,4 +1,11 @@
-import type { AuthResult, AuthUser, SignInInput, SignUpInput } from '@repo/identity/types/auth';
+import type {
+  AuthResult,
+  AuthUser,
+  HouseholdInfo,
+  JoinHouseholdResult,
+  SignInInput,
+  SignUpInput,
+} from '@repo/identity/types/auth';
 import { Context, Effect, Layer, Option } from 'effect';
 
 /**
@@ -13,6 +20,8 @@ export class AuthClient extends Context.Service<
     readonly signUp: (input: SignUpInput) => Effect.Effect<AuthResult>;
     readonly signIn: (input: SignInInput) => Effect.Effect<AuthResult>;
     readonly signOut: () => Effect.Effect<void>;
+    readonly getHouseholdInfo: () => Effect.Effect<Option.Option<HouseholdInfo>>;
+    readonly joinHousehold: (inviteCode: string) => Effect.Effect<JoinHouseholdResult>;
   }
 >()('identity/AuthClient') {}
 
@@ -24,4 +33,10 @@ export const AuthClientNoop = Layer.succeed(AuthClient)({
   signIn: () =>
     Effect.succeed({ ok: false, message: 'Sign-in is not configured in this environment.' }),
   signOut: () => Effect.void,
+  getHouseholdInfo: () => Effect.succeed(Option.none()),
+  joinHousehold: () =>
+    Effect.succeed({
+      ok: false,
+      message: 'Household invites are not configured in this environment.',
+    }),
 });

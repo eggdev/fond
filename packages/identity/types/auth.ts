@@ -23,3 +23,23 @@ export type SignInInput = {
 export type AuthResult =
   | { readonly ok: true; readonly user: AuthUser }
   | { readonly ok: false; readonly message: string };
+
+/** One member belonging to the same household organization. */
+export const HouseholdMember = Schema.Struct({
+  id: Schema.String,
+  name: Schema.String,
+  email: Schema.String,
+});
+export type HouseholdMember = typeof HouseholdMember.Type;
+
+/** Shared household details: organization id, invite code, and current members. */
+export const HouseholdInfo = Schema.Struct({
+  organizationId: Schema.String,
+  inviteCode: Schema.String,
+  members: Schema.Array(HouseholdMember),
+});
+export type HouseholdInfo = typeof HouseholdInfo.Type;
+
+export type JoinHouseholdResult =
+  | { readonly ok: true; readonly organizationId: string }
+  | { readonly ok: false; readonly message: string };

@@ -35,7 +35,7 @@ export const brandMark = <M>(h: Html.H<M>) =>
     )
     .children(
       h.span.attr('aria-hidden', 'true').class('inline-block size-2.5 rounded-pill bg-accent'),
-      'Clutch',
+      'Fond',
     );
 
 export const authCanvas = <M>(h: Html.H<M>) =>

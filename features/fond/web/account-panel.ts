@@ -1,0 +1,310 @@
+import * as Messages from '@features/fond/model/fond-messages';
+import type { FondMessageType, FondModelType } from '@features/fond/model/fond-messages';
+import type { FondViewState } from '@features/fond/model/pantry-state';
+import * as WebAlert from '@repo/design-system/ui/web/alert';
+import { badge } from '@repo/design-system/ui/web/badge';
+import { button } from '@repo/design-system/ui/web/button';
+import * as WebCard from '@repo/design-system/ui/web/card';
+import { copyButton } from '@repo/design-system/ui/web/copy-button';
+import { field } from '@repo/design-system/ui/web/field';
+import { input } from '@repo/design-system/ui/web/input';
+import * as WebList from '@repo/design-system/ui/web/list';
+import { sectionHeader } from '@repo/design-system/ui/web/section-header';
+import { skeleton } from '@repo/design-system/ui/web/skeleton';
+import * as Typography from '@repo/design-system/ui/web/typography';
+import { Array, Option } from 'effect';
+import type { Html } from 'effect/ui/html';
+import { CheckCircle2, CircleAlert, LogIn, LogOut, UserPlus } from 'lucide';
+
+type FondH = Html.H<FondMessageType>;
+
+function accountStatusCard(h: FondH, model: FondModelType) {
+  const body = () => {
+    if (model.accountLoading) {
+      return h.div
+        .attr('role', 'status')
+        .attr('aria-label', 'Account details')
+        .class('flex flex-col gap-2')
+        .children(skeleton(h, { height: 4, width: 40 }), skeleton(h, { height: 3, width: 56 }));
+    }
+
+    if (Option.isSome(model.accountUser)) {
+      const user = model.accountUser.value;
+      return h.div.class('flex flex-wrap items-center justify-between gap-3').children(
+        h.div
+          .class('flex min-w-0 flex-col gap-0.5')
+          .children(
+            h.span.class('text-label font-medium text-fg').children(user.name),
+            h.span.class('break-all text-caption text-fg-muted').children(user.email),
+          ),
+        button(h, {
+          label: 'Sign out',
+          variant: 'secondary',
+          size: 'sm',
+          icon: LogOut,
+          loading: model.signingOut,
+          loadingLabel: 'Signing out',
+          disabled: model.signingOut,
+          onPress: Messages.FondMessage.ClickedSignOut(),
+        }),
+      );
+    }
+
+    return h.div.class('flex flex-wrap items-center justify-between gap-3').children(
+      h.div
+        .class('flex flex-col gap-1')
+        .children(
+          badge(h, { label: 'Not signed in', variant: 'outline' }),
+          Typography.muted(h).children(
+            'Sign in to sync your pantry, Blueprint and meal ballot across devices.',
+          ),
+        ),
+      button(h, {
+        label: 'Sign in',
+        variant: 'secondary',
+        size: 'sm',
+        icon: LogIn,
+        onPress: Messages.FondMessage.ClickedSignIn(),
+      }),
+    );
+  };
+
+  return WebCard.card(h, { size: 'sm' }).children(
+    h.div.class('flex flex-col gap-3').children(
+      sectionHeader(h, {
+        size: 'sm',
+        title: 'Signed-in account',
+        description: 'Your session controls cloud sync and shared household access.',
+      }),
+      body(),
+    ),
+  );
+}
+
+function householdSharingCard(h: FondH, model: FondModelType) {
+  const sharingDetails = () => {
+    if (model.accountLoading) {
+      return h.div
+        .attr('role', 'status')
+        .attr('aria-label', 'Household sharing details')
+        .class('flex flex-col gap-2')
+        .children(skeleton(h, { height: 5, width: 44 }), skeleton(h, { height: 3, width: 64 }));
+    }
+
+    if (Option.isNone(model.householdInfo)) {
+      return Typography.muted(h).children(
+        'Sign in to view your household invite code and linked accounts.',
+      );
+    }
+
+    const household = model.householdInfo.value;
+    return h.div.class('flex flex-col gap-3').children(
+      h.div
+        .class(
+          'flex flex-wrap items-center justify-between gap-2 rounded-control border border-line bg-press px-3 py-2',
+        )
+        .children(
+          h.div
+            .class('flex flex-col gap-0.5')
+            .children(
+              h.span.class('text-caption text-fg-muted').children('Household invite code'),
+              h.span
+                .class('font-mono text-label font-medium text-fg tabular-nums')
+                .children(household.inviteCode),
+            ),
+          copyButton(h, {
+            key: 'fond-household-invite-copy',
+            value: household.inviteCode,
+            label: 'Copy invite code',
+            labels: { copied: 'Copied invite code' },
+          }),
+        ),
+      Array.isReadonlyArrayNonEmpty(household.members) &&
+        h.div.class('flex flex-col gap-1.5').children(
+          h.span.class('text-caption text-fg-muted').children('Household accounts'),
+          WebList.list(h)
+            .attr('aria-label', 'Household accounts')
+            .children(
+              household.members.map((member) =>
+                WebList.listItem(h)
+                  .key(`household-member-${member.id}`)
+                  .children(
+                    h.div
+                      .class(
+                        'flex min-w-0 flex-1 flex-wrap items-center justify-between gap-2 py-2',
+                      )
+                      .children(
+                        h.span.class('text-label text-fg').children(member.name),
+                        h.span.class('break-all text-caption text-fg-muted').children(member.email),
+                      ),
+                  ),
+              ),
+            ),
+        ),
+    );
+  };
+
+  return WebCard.card(h, { size: 'sm' }).children(
+    h.div.class('flex flex-col gap-4').children(
+      sectionHeader(h, {
+        size: 'sm',
+        title: 'Household sharing',
+        description:
+          'Share your invite code with a partner, or join an existing household to share one kitchen.',
+      }),
+      sharingDetails(),
+      h.form
+        .class('flex flex-col gap-3 border-t border-line pt-3')
+        .on('submit', Messages.FondMessage.SubmittedJoinHousehold(), { preventDefault: true })
+        .children(
+          h.span.class('text-label font-medium text-fg').children('Join another household'),
+          field(h, {
+            htmlFor: 'fond-invite-code',
+            label: 'Invite code',
+            description: 'Enter a FOND-XXXXXX code shared by another household.',
+            children: input(h, { disabled: model.joiningHousehold })
+              .id('fond-invite-code')
+              .attr('type', 'text')
+              .attr('autocomplete', 'off')
+              .attr('placeholder', 'FOND-XXXXXX')
+              .value(model.inviteCodeDraft)
+              .on('input', ({ value }) => Messages.FondMessage.UpdatedInviteCodeDraft({ value })),
+          }),
+          model.joinHouseholdError !== null &&
+            WebAlert.alert(h, {
+              variant: 'destructive',
+              size: 'sm',
+              icon: CircleAlert,
+              title: 'Could not join household',
+              description: model.joinHouseholdError,
+            }),
+          model.joinHouseholdSuccess !== null &&
+            WebAlert.alert(h, {
+              variant: 'default',
+              tone: 'accent',
+              size: 'sm',
+              icon: CheckCircle2,
+              title: 'Household updated',
+              description: model.joinHouseholdSuccess,
+            }),
+          h.div.class('flex justify-end').children(
+            button(h, {
+              label: 'Join household',
+              variant: 'primary',
+              size: 'sm',
+              loading: model.joiningHousehold,
+              loadingLabel: 'Joining',
+              disabled: model.joiningHousehold || model.inviteCodeDraft.trim().length === 0,
+              onPress: Messages.FondMessage.SubmittedJoinHousehold(),
+            }),
+          ),
+        ),
+    ),
+  );
+}
+
+function addMemberForm(h: FondH, model: FondModelType) {
+  return h.div.class('flex flex-col gap-3 border-t border-line pt-3').children(
+    sectionHeader(h, {
+      size: 'sm',
+      title: 'Add household member',
+      description:
+        'Each profile gets its own nutrition targets, daily check-ins, ballot votes and training plan.',
+    }),
+    h.div.class('grid grid-cols-1 gap-3 @md:grid-cols-3').children(
+      field(h, {
+        htmlFor: 'fond-member-name',
+        label: 'Name',
+        error: model.memberFormError ?? undefined,
+        children: input(h)
+          .id('fond-member-name')
+          .attr('type', 'text')
+          .attr('placeholder', 'e.g. Alex')
+          .value(model.newMemberName)
+          .on('input', ({ value }) => Messages.FondMessage.UpdatedNewMemberName({ value })),
+      }),
+      field(h, {
+        htmlFor: 'fond-member-kcal',
+        label: 'Daily calories',
+        children: input(h)
+          .id('fond-member-kcal')
+          .attr('type', 'number')
+          .value(model.newMemberKcal)
+          .on('input', ({ value }) => Messages.FondMessage.UpdatedNewMemberKcal({ value })),
+      }),
+      field(h, {
+        htmlFor: 'fond-member-protein',
+        label: 'Daily protein (g)',
+        children: input(h)
+          .id('fond-member-protein')
+          .attr('type', 'number')
+          .value(model.newMemberProtein)
+          .on('input', ({ value }) => Messages.FondMessage.UpdatedNewMemberProtein({ value })),
+      }),
+    ),
+    h.div.class('flex flex-wrap items-center justify-end gap-2').children(
+      button(h, {
+        label: 'Cancel',
+        variant: 'ghost',
+        size: 'sm',
+        onPress: Messages.FondMessage.ToggledAddMember({ open: false }),
+      }),
+      button(h, {
+        label: 'Save member',
+        variant: 'secondary',
+        size: 'sm',
+        onPress: Messages.FondMessage.SubmittedNewMember(),
+      }),
+    ),
+  );
+}
+
+function householdProfilesCard(h: FondH, model: FondModelType, state: FondViewState) {
+  const { activeProfile } = state;
+  return WebCard.card(h, { size: 'sm' }).children(
+    h.div.class('flex flex-col gap-3').children(
+      sectionHeader(h, {
+        size: 'sm',
+        title: 'Household profiles',
+        description: 'Choose which Blueprint profile is active for Today, Meals and Train.',
+      }),
+      h.div.class('flex flex-wrap items-center gap-2').children(
+        Array.isReadonlyArrayNonEmpty(state.profiles)
+          ? state.profiles.map((profile) =>
+              button(h, {
+                label: profile.name,
+                variant: profile.id === state.activeProfileId ? 'secondary' : 'outline',
+                size: 'sm',
+                onPress: Messages.FondMessage.SelectedProfile({ profileId: profile.id }),
+              }),
+            )
+          : badge(h, { label: 'Household', variant: 'outline' }),
+        button(h, {
+          label: 'Add member',
+          variant: 'ghost',
+          size: 'sm',
+          icon: UserPlus,
+          onPress: Messages.FondMessage.ToggledAddMember({ open: !model.addingMember }),
+        }),
+      ),
+      activeProfile !== null &&
+        h.span
+          .class('text-caption text-fg-muted tabular-nums')
+          .children(
+            `Active: ${activeProfile.name} · ${activeProfile.kcalTarget} kcal · ${activeProfile.proteinTarget} g protein`,
+          ),
+      model.addingMember && addMemberForm(h, model),
+    ),
+  );
+}
+
+export function accountPanel(h: FondH, model: FondModelType, state: FondViewState) {
+  return h.section
+    .attr('aria-label', 'Account and household')
+    .class('flex flex-col gap-4')
+    .children(
+      accountStatusCard(h, model),
+      householdSharingCard(h, model),
+      householdProfilesCard(h, model, state),
+    );
+}

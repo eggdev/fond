@@ -4,6 +4,7 @@ import { accessClient } from '@repo/access/runtime/client';
 import { AppRoute } from '@repo/application/ui/routes';
 import * as Fond from '@repo/fond/contract/fond';
 import { fondClient } from '@repo/fond/runtime/client';
+import * as Auth from '@repo/identity/ui/auth';
 import * as Notes from '@repo/notes/contract/notes';
 import { notesClient } from '@repo/notes/runtime/client';
 import * as Define from '@repo/sync/contract/define';
@@ -29,9 +30,25 @@ const button = (label: string): Locator.Locator =>
     ),
   );
 
-// main.ts mounts the app through `routed`. The mount returns once the root is up, so this proves that the
-// Router still hears Back after that, as the iOS edge swipe needs too: both pop the Router's history.
-test('Back returns from Gallery to Fond home after the mount returns', async () => {
+const tab = (label: string): Locator.Locator =>
+  Locator.make(`tab ${label}`, (root) =>
+    Locator.elements(root).filter(
+      (node) =>
+        node.props?.['accessibilityRole'] === 'tab' && node.props?.['accessibilityLabel'] === label,
+    ),
+  );
+
+const tabBar = Locator.make('primary navigation tabbar', (root) =>
+  Locator.elements(root).filter(
+    (node) =>
+      node.props?.['accessibilityRole'] === 'tablist' &&
+      node.props?.['accessibilityLabel'] === 'Primary navigation',
+  ),
+);
+
+// main.ts mounts the app through `routed`. The mount returns once the root is up, so this proves that
+// bottom tabs replace routes without piling up Back history, and pushing Gallery hides tabs until Back pops.
+test('native bottom tabs switch routes without Back history and Gallery hides tabs until Back returns', async () => {
   const client = Define.clientOf([accessClient, notesClient, fondClient]);
   const pool = Pool.createPool(client.commands, {
     records: client.contracts.flatMap((contract) => contract.records),
@@ -68,19 +85,37 @@ test('Back returns from Gallery to Fond home after the mount returns', async () 
           ),
         );
         const { play, router } = yield* Deferred.await(mounted);
+
         yield* play.expect(button('Back')).toBeAbsent();
-        expect(play.root.all(Locator.text('Fond', { exact: true })).length).toBeGreaterThanOrEqual(
-          1,
-        );
+        yield* play.expect(tabBar).toExist();
+        for (const label of ['Today', 'Pantry', 'Meals', 'Train', 'Account']) {
+          yield* play.expect(tab(label)).toExist();
+        }
+        expect(play.root.all(tab('Today'))[0]?.props?.['accessibilityState']).toEqual({
+          selected: true,
+        });
+
+        yield* play.fire(tab('Pantry'), 'press', {});
+        yield* TestHost.settle;
+        yield* play.expect(button('Back')).toBeAbsent();
+        yield* play.expect(tabBar).toExist();
+        expect(router.location().route._tag).toBe('Pantry');
+        expect(play.root.all(tab('Pantry'))[0]?.props?.['accessibilityState']).toEqual({
+          selected: true,
+        });
+
         yield* router.push(AppRoute.Gallery());
+        yield* TestHost.settle;
         yield* play.expect(Locator.text('Design system gallery', { exact: true })).toExist();
         yield* play.expect(button('Back')).toExist();
+        yield* play.expect(tabBar).toBeAbsent();
+
         yield* play.fire(button('Back'), 'press', {});
         yield* TestHost.settle;
         expect(play.root.all(button('Back'))).toHaveLength(0);
-        expect(play.root.all(Locator.text('Fond', { exact: true })).length).toBeGreaterThanOrEqual(
-          1,
-        );
+        yield* play.expect(tabBar).toExist();
+        expect(router.location().route._tag).toBe('Pantry');
+
         yield* Fiber.interrupt(app);
       }),
     ).pipe(
@@ -90,6 +125,7 @@ test('Back returns from Gallery to Fond home after the mount returns', async () 
           TestDevice.layer('ios'),
           Client.ClientSync.layer(pool),
           UiReportLog.ReportLog.layer(UiReportLog.createReportLog()),
+          Auth.AuthClientNoop,
         ),
       ),
     ),

@@ -198,4 +198,118 @@ describe('AuthBetterAuth', () => {
       rmSync(dir, { recursive: true, force: true });
     }
   });
+
+  it('issues a set-auth-token Bearer header and authenticates Bearer sessions', async () => {
+    const authLayer = makeAuthLayer();
+
+    await Effect.runPromise(
+      Effect.gen(function* () {
+        const auth = yield* Auth;
+
+        const signUpResponse = yield* auth.handleRequest(
+          new Request(`${testOrigin}/api/auth/sign-up/email`, {
+            method: 'POST',
+            headers: {
+              'content-type': 'application/json',
+              origin: testOrigin,
+            },
+            body: JSON.stringify({
+              name: 'Ada Native',
+              email: 'ada-native@example.com',
+              password: 'correct-horse-battery-staple',
+            }),
+          }),
+        );
+        expect(signUpResponse.status).toBe(200);
+        const bearerToken = signUpResponse.headers.get('set-auth-token');
+        expect(typeof bearerToken).toBe('string');
+        expect((bearerToken ?? '').length).toBeGreaterThan(0);
+
+        const actorFromBearer = yield* auth.sessionFromHeaders({
+          authorization: `Bearer ${bearerToken ?? ''}`,
+        });
+        expect(Option.isSome(actorFromBearer)).toBe(true);
+        const actor = Option.getOrThrow(actorFromBearer);
+        expect(actor.userId.length).toBeGreaterThan(0);
+        expect(actor.organizationId.length).toBeGreaterThan(0);
+      }).pipe(Effect.provide(authLayer)),
+    );
+  });
+
+  it('generates a stable household invite code and lets a second user join the shared household', async () => {
+    const authLayer = makeAuthLayer();
+
+    await Effect.runPromise(
+      Effect.gen(function* () {
+        const auth = yield* Auth;
+
+        const firstSignUp = yield* auth.handleRequest(
+          new Request(`${testOrigin}/api/auth/sign-up/email`, {
+            method: 'POST',
+            headers: { 'content-type': 'application/json', origin: testOrigin },
+            body: JSON.stringify({
+              name: 'Alex',
+              email: 'alex@example.com',
+              password: 'correct-horse-battery-staple',
+            }),
+          }),
+        );
+        expect(firstSignUp.status).toBe(200);
+        const firstToken = firstSignUp.headers.get('set-auth-token') ?? '';
+        const firstActor = Option.getOrThrow(
+          yield* auth.sessionFromHeaders({ authorization: `Bearer ${firstToken}` }),
+        );
+
+        const firstInfo = yield* auth.householdInfo(firstActor);
+        expect(firstInfo.organizationId).toBe(firstActor.organizationId);
+        expect(firstInfo.inviteCode).toMatch(/^FOND-[ABCDEFGHJKLMNPQRSTUVWXYZ23456789]{6}$/u);
+        expect(firstInfo.members).toEqual([
+          { id: firstActor.userId, name: 'Alex', email: 'alex@example.com' },
+        ]);
+
+        const repeatInfo = yield* auth.householdInfo(firstActor);
+        expect(repeatInfo.inviteCode).toBe(firstInfo.inviteCode);
+
+        const secondSignUp = yield* auth.handleRequest(
+          new Request(`${testOrigin}/api/auth/sign-up/email`, {
+            method: 'POST',
+            headers: { 'content-type': 'application/json', origin: testOrigin },
+            body: JSON.stringify({
+              name: 'Sam',
+              email: 'sam@example.com',
+              password: 'another-strong-password-123',
+            }),
+          }),
+        );
+        expect(secondSignUp.status).toBe(200);
+        const secondToken = secondSignUp.headers.get('set-auth-token') ?? '';
+        const secondActorBefore = Option.getOrThrow(
+          yield* auth.sessionFromHeaders({ authorization: `Bearer ${secondToken}` }),
+        );
+        expect(secondActorBefore.organizationId).not.toBe(firstActor.organizationId);
+
+        const badJoin = yield* auth.joinHousehold(secondActorBefore.userId, 'FOND-000000');
+        expect(badJoin.ok).toBe(false);
+
+        const joined = yield* auth.joinHousehold(
+          secondActorBefore.userId,
+          `  ${firstInfo.inviteCode.toLowerCase()}  `,
+        );
+        expect(joined).toEqual({ ok: true, organizationId: firstActor.organizationId });
+
+        const secondActorAfter = Option.getOrThrow(
+          yield* auth.sessionFromHeaders({ authorization: `Bearer ${secondToken}` }),
+        );
+        expect(secondActorAfter.organizationId).toBe(firstActor.organizationId);
+
+        const sharedInfo = yield* auth.householdInfo(secondActorAfter);
+        expect(sharedInfo.organizationId).toBe(firstActor.organizationId);
+        expect(sharedInfo.inviteCode).toBe(firstInfo.inviteCode);
+        expect(sharedInfo.members).toEqual([
+          { id: firstActor.userId, name: 'Alex', email: 'alex@example.com' },
+          { id: secondActorAfter.userId, name: 'Sam', email: 'sam@example.com' },
+        ]);
+      }).pipe(Effect.provide(authLayer)),
+    );
+  });
 });

@@ -8,6 +8,7 @@
     "@repo/application": "workspace:*",
     "@repo/design-system": "workspace:*",
     "@repo/fond": "workspace:*",
+    "@repo/identity": "workspace:*",
     "@repo/sync": "workspace:*",
     "effect": "4.2.0",
     "lucide": "0.577.0"

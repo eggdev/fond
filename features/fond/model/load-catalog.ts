@@ -17,6 +17,7 @@ export class LoadCatalog extends Command.Service<LoadCatalog>()('fond/LoadCatalo
         const client = (yield* HttpClient.HttpClient).pipe(HttpClient.filterStatusOk);
         const request = HttpClientRequest.get(FondApiOrigin.apiUrl('/api/fond/catalog')).pipe(
           HttpClientRequest.acceptJson,
+          HttpClientRequest.setHeaders(FondApiOrigin.authHeaders()),
         );
         const response = yield* client.execute(request);
         const payload = yield* response.json;

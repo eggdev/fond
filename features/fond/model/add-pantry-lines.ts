@@ -30,6 +30,7 @@ function parseRemotely(rawText: string) {
     const client = (yield* HttpClient.HttpClient).pipe(HttpClient.filterStatusOk);
     const request = HttpClientRequest.post(FondApiOrigin.apiUrl('/api/fond/pantry/parse')).pipe(
       HttpClientRequest.acceptJson,
+      HttpClientRequest.setHeaders(FondApiOrigin.authHeaders()),
       HttpClientRequest.bodyJsonUnsafe({ text: rawText }),
     );
     const response = yield* client.execute(request);

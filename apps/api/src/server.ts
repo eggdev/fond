@@ -19,7 +19,7 @@ import type { ServerPackage } from '@repo/sync/service/server-package.server';
 import * as ServiceSessions from '@repo/sync/service/sessions';
 import type { SyncGroups } from '@repo/sync/service/sync-groups';
 import type { Wake } from '@repo/sync/service/wake';
-import { Config, Effect, Layer, Option } from 'effect';
+import { Config, Effect, Exit, Layer, Option } from 'effect';
 import { HttpRouter, HttpServerRequest, HttpServerResponse } from 'effect/http';
 import { RpcSerialization } from 'effect/rpc';
 
@@ -64,21 +64,65 @@ const health = Layer.effectDiscard(
   }),
 );
 
+function parseInviteCodeBody(raw: string): string {
+  try {
+    const parsed: unknown = JSON.parse(raw);
+    if (typeof parsed === 'object' && parsed !== null && 'inviteCode' in parsed) {
+      const code = parsed.inviteCode;
+      return typeof code === 'string' ? code : '';
+    }
+    return '';
+  } catch {
+    return '';
+  }
+}
+
 /**
- * Mounts BetterAuth under `/api/auth/*` when `Auth` is provided and the server
- * runs in sign-in mode. A successful sign-out ends every active sync socket of
- * the signed-out user so live connections close with code 4401.
+ * Mounts BetterAuth under `/api/auth/*` and household invite endpoints when
+ * `Auth` is provided and the server runs in sign-in mode. A successful sign-out
+ * or household join ends every active sync socket of that user so live
+ * connections close with code 4401 and reconnect under the updated session.
  */
 const authRoutes = Layer.effectDiscard(
   Effect.gen(function* () {
     const router = yield* HttpRouter.HttpRouter;
     const maybeAuth = yield* Effect.serviceOption(Auth);
-    const { access } = yield* Actors;
-    if (access === 'public' || Option.isNone(maybeAuth)) {
+    const actors = yield* Actors;
+    if (actors.access === 'public' || Option.isNone(maybeAuth)) {
       return;
     }
     const auth = maybeAuth.value;
     const sessions = yield* ServiceSessions.Sessions;
+    yield* router.add('GET', '/api/auth/household', (request) =>
+      Effect.gen(function* () {
+        const resolved = yield* Effect.exit(actors.fromHeaders(request.headers));
+        if (Exit.isFailure(resolved)) {
+          return HttpServerResponse.jsonUnsafe({ error: 'Sign in required.' }, { status: 401 });
+        }
+        const info = yield* auth.householdInfo(resolved.value).pipe(Effect.orDie);
+        return HttpServerResponse.jsonUnsafe(info);
+      }),
+    );
+    yield* router.add('POST', '/api/auth/household/join', (request) =>
+      Effect.gen(function* () {
+        const resolved = yield* Effect.exit(actors.fromHeaders(request.headers));
+        if (Exit.isFailure(resolved)) {
+          return HttpServerResponse.jsonUnsafe(
+            { ok: false, message: 'Sign in required.' },
+            { status: 401 },
+          );
+        }
+        const rawBody = yield* request.text.pipe(Effect.orElseSucceed(() => ''));
+        const inviteCode = parseInviteCodeBody(rawBody);
+        const result = yield* auth
+          .joinHousehold(resolved.value.userId, inviteCode)
+          .pipe(Effect.orDie);
+        if (result.ok) {
+          yield* sessions.end(resolved.value.userId).pipe(Effect.ignore);
+        }
+        return HttpServerResponse.jsonUnsafe(result, { status: result.ok ? 200 : 400 });
+      }),
+    );
     yield* router.add('*', '/api/auth/*', (request) =>
       Effect.gen(function* () {
         const isSignOut =

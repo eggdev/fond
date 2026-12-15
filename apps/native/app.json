@@ -76,7 +76,7 @@
     ],
     "ios": {
       "bundleIdentifier": "dev.eggdev.fond",
-      "buildNumber": "6",
+      "buildNumber": "7",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false,
         "NSAppTransportSecurity": {

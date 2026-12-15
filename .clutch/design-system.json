@@ -2070,7 +2070,7 @@
     "@repo/design-system/ui/native/screen": {
       "module": "packages/design-system/ui/screen",
       "host": "native",
-      "components": { "screen": [] }
+      "components": { "screen": [{ "prop": "insetBottom", "values": [] }] }
     },
     "@repo/design-system/ui/native/scroll-area": {
       "module": "packages/design-system/ui/scroll-area",
@@ -2317,6 +2317,11 @@
       "module": "packages/design-system/ui/switch",
       "host": "native",
       "components": { "switchControl": [] }
+    },
+    "@repo/design-system/ui/native/tab-bar": {
+      "module": "packages/design-system/ui/tab-bar",
+      "host": "native",
+      "components": { "tabBar": [] }
     },
     "@repo/design-system/ui/native/table": {
       "module": "packages/design-system/ui/table",
@@ -4607,7 +4612,7 @@
     "@repo/design-system/ui/web/screen": {
       "module": "packages/design-system/ui/screen",
       "host": "web",
-      "components": { "screen": [] }
+      "components": { "screen": [{ "prop": "insetBottom", "values": [] }] }
     },
     "@repo/design-system/ui/web/scroll-area": {
       "module": "packages/design-system/ui/scroll-area",
@@ -4854,6 +4859,11 @@
       "module": "packages/design-system/ui/switch",
       "host": "web",
       "components": { "switchControl": [] }
+    },
+    "@repo/design-system/ui/web/tab-bar": {
+      "module": "packages/design-system/ui/tab-bar",
+      "host": "web",
+      "components": { "tabBar": [] }
     },
     "@repo/design-system/ui/web/table": {
       "module": "packages/design-system/ui/table",
@@ -5398,6 +5408,9 @@
         "component": "switchControl",
         "instead": ["switchControl with a visible label tied to the row title"]
       }
+    ],
+    "packages/design-system/ui/tab-bar": [
+      { "component": "tabBar", "instead": ["tabs", "sidebar"] }
     ],
     "packages/design-system/ui/table": [{ "component": "table", "instead": [] }],
     "packages/design-system/ui/tabs": [

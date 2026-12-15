@@ -15,7 +15,7 @@ const AuthComponent = Component.define(Auth.authScreenDefinition)
       h.el('div').children(
         Option.getOrElse(
           Option.orElse(model.maybeSignedInEmail, () => model.maybeError),
-          () => h.props.mode,
+          () => model.mode,
         ),
       ),
   })
@@ -48,6 +48,21 @@ function makeFakeAuthClient() {
     signOut: () =>
       Effect.sync(() => {
         current = null;
+      }),
+    getHouseholdInfo: () =>
+      Effect.sync(() =>
+        current
+          ? Option.some({
+              organizationId: current.organizationId,
+              inviteCode: 'FOND-TEST23',
+              members: [{ id: current.id, name: current.name, email: current.email }],
+            })
+          : Option.none(),
+      ),
+    joinHousehold: () =>
+      Effect.succeed({
+        ok: false,
+        message: 'Invite code not found. Check the code and try again.',
       }),
   });
 }
@@ -96,6 +111,46 @@ test('sign-up validates short passwords, registers a user, signs out, and sign-i
           TestHost.layer(),
           makeFakeAuthClient(),
           Router.memory({ routes: AppRoute, url: '/sign-up' }),
+        ),
+      ),
+    ),
+  );
+});
+
+test('ToggledMode switches between sign-in and sign-up in place and clears errors', async () => {
+  await Effect.runPromise(
+    Effect.scoped(
+      Effect.gen(function* () {
+        const auth = yield* TestHost.mount(AuthComponent, { mode: 'sign-in' });
+        yield* TestHost.settle;
+        expect(auth.model()?.mode).toBe('sign-in');
+
+        auth.send(Auth.AuthMessage.Submitted());
+        yield* TestHost.settle;
+        expect(auth.model()?.maybeError).toEqual(Option.some('Enter your email and password.'));
+
+        auth.send(Auth.AuthMessage.ToggledMode());
+        yield* TestHost.settle;
+        expect(auth.model()?.mode).toBe('sign-up');
+        expect(auth.model()?.maybeError).toEqual(Option.none());
+
+        auth.send(Auth.AuthMessage.TypedName({ value: 'Grace' }));
+        auth.send(Auth.AuthMessage.TypedEmail({ value: 'grace@example.test' }));
+        auth.send(Auth.AuthMessage.TypedPassword({ value: 'long-enough-password' }));
+        auth.send(Auth.AuthMessage.Submitted());
+        yield* TestHost.settle;
+        expect(auth.model()?.maybeSignedInEmail).toEqual(Option.some('grace@example.test'));
+
+        auth.send(Auth.AuthMessage.ToggledMode());
+        yield* TestHost.settle;
+        expect(auth.model()?.mode).toBe('sign-in');
+      }),
+    ).pipe(
+      Effect.provide(
+        Layer.mergeAll(
+          TestHost.layer(),
+          makeFakeAuthClient(),
+          Router.memory({ routes: AppRoute, url: '/sign-in' }),
         ),
       ),
     ),

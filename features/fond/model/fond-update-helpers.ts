@@ -1,7 +1,80 @@
 import type { FondMessage, FondModelType } from '@features/fond/model/fond-messages';
 import * as PantryParser from '@features/fond/model/pantry-parser';
 import * as PantryState from '@features/fond/model/pantry-state';
-import type { DailyCheckin, HouseholdProfile } from '@repo/fond/contract/fond';
+import type {
+  DailyCheckin,
+  HouseholdProfile,
+  MealVote,
+  PantryItem,
+} from '@repo/fond/contract/fond';
+import { Option } from 'effect';
+import { AsyncResult } from 'effect/reactivity';
+
+const FALLBACK_TODAY = '2026-12-15';
+const FALLBACK_WEEK_OF = '2026-12-14';
+
+export type FondQuerySnapshot = {
+  readonly pantry: AsyncResult.AsyncResult<ReadonlyArray<PantryItem>, unknown>;
+  readonly profiles: AsyncResult.AsyncResult<ReadonlyArray<HouseholdProfile>, unknown>;
+  readonly checkins: AsyncResult.AsyncResult<ReadonlyArray<DailyCheckin>, unknown>;
+  readonly mealVotes: AsyncResult.AsyncResult<ReadonlyArray<MealVote>, unknown>;
+  readonly clock: AsyncResult.AsyncResult<
+    { readonly todayDate: string; readonly weekOf: string },
+    unknown
+  >;
+  readonly rejection: AsyncResult.AsyncResult<
+    { readonly reason: string } | null | undefined,
+    unknown
+  >;
+};
+
+export function readClock(queries: FondQuerySnapshot) {
+  return AsyncResult.isSuccess(queries.clock)
+    ? queries.clock.value
+    : { todayDate: FALLBACK_TODAY, weekOf: FALLBACK_WEEK_OF };
+}
+
+export function readCheckinSnapshot(
+  queries: FondQuerySnapshot,
+  selectedProfileId: string,
+): CheckinSnapshot {
+  const profiles = AsyncResult.isSuccess(queries.profiles) ? queries.profiles.value : [];
+  const checkins = AsyncResult.isSuccess(queries.checkins) ? queries.checkins.value : [];
+  const { todayDate, weekOf } = readClock(queries);
+  const profileId = PantryState.resolveActiveProfileId(selectedProfileId, profiles);
+  const existing =
+    checkins.find((entry) => entry.profileId === profileId && entry.date === todayDate) ?? null;
+  return { profileId, todayDate, weekOf, existing, profiles };
+}
+
+export function deriveFondContent(model: FondModelType, queries: FondQuerySnapshot) {
+  const pantryItems = AsyncResult.isSuccess(queries.pantry) ? queries.pantry.value : [];
+  const profiles = AsyncResult.isSuccess(queries.profiles) ? queries.profiles.value : [];
+  const checkins = AsyncResult.isSuccess(queries.checkins) ? queries.checkins.value : [];
+  const mealVotes = AsyncResult.isSuccess(queries.mealVotes) ? queries.mealVotes.value : [];
+  const { todayDate, weekOf } = readClock(queries);
+  const maybeRejection = AsyncResult.isSuccess(queries.rejection)
+    ? Option.fromNullishOr(queries.rejection.value)
+    : Option.none();
+  const loadingSync =
+    AsyncResult.isInitial(queries.pantry) || AsyncResult.isInitial(queries.profiles);
+
+  return {
+    loadingSync,
+    maybeRejection,
+    state: PantryState.deriveFondViewState({
+      pantryItems,
+      profiles,
+      checkins,
+      mealVotes,
+      catalog: model.catalog,
+      selectedProfileId: model.activeProfileId,
+      zoneFilter: model.zoneFilter,
+      todayDate,
+      weekOf,
+    }),
+  };
+}
 
 export type CheckinSnapshot = {
   readonly profileId: string;

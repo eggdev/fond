@@ -14,6 +14,7 @@ function postRemoteSeed(spaceId: string) {
     const client = (yield* HttpClient.HttpClient).pipe(HttpClient.filterStatusOk);
     const request = HttpClientRequest.post(FondApiOrigin.apiUrl('/api/fond/seed')).pipe(
       HttpClientRequest.acceptJson,
+      HttpClientRequest.setHeaders(FondApiOrigin.authHeaders()),
       HttpClientRequest.bodyJsonUnsafe({ spaceId }),
     );
     yield* client.execute(request);

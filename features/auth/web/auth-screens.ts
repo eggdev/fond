@@ -16,11 +16,11 @@ export const AuthScreen = Html.component(Auth.authScreenDefinition)
   .make({
     ...Auth.authScreenLogic,
     view: (h, model) => {
-      const isSignUp = h.props.mode === 'sign-up';
-      const title = AuthFrame.authTitle(h.props.mode);
+      const isSignUp = model.mode === 'sign-up';
+      const title = AuthFrame.authTitle(model.mode);
 
       if (model.loadingSession) {
-        return AuthFrame.authLoading(h, h.props.mode);
+        return AuthFrame.authLoading(h, model.mode);
       }
 
       if (Option.isSome(model.maybeSignedInEmail)) {
@@ -101,7 +101,7 @@ export const AuthScreen = Html.component(Auth.authScreenDefinition)
               WebCard.card(h).children(
                 WebCard.cardHeader(h).children(
                   Typography.h1(h).children(title),
-                  WebCard.cardDescription(h).children(AuthFrame.authDescription(h.props.mode)),
+                  WebCard.cardDescription(h).children(AuthFrame.authDescription(model.mode)),
                 ),
                 WebCard.cardContent(h).children(
                   h.div.class('flex flex-col gap-4').children(
@@ -156,7 +156,7 @@ export const AuthScreen = Html.component(Auth.authScreenDefinition)
                 ),
               ),
             ),
-          AuthFrame.authSwitch(h, h.props.mode),
+          AuthFrame.authSwitch(h, model.mode),
         ),
       );
     },

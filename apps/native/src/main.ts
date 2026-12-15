@@ -5,20 +5,103 @@ import * as Client from '@repo/application/ui/client';
 import { showStartFailure } from '@repo/application/ui/native';
 import { AppRoute } from '@repo/application/ui/routes';
 import * as CopyState from '@repo/design-system/ui/copy-state';
-import { Effect, Layer } from 'effect';
+import * as FondApiOrigin from '@repo/fond/ui/api-origin';
+import * as AuthClientRuntime from '@repo/identity/runtime/auth-client';
+import * as Auth from '@repo/identity/ui/auth';
+import { Deferred, Effect, Layer, Option, Result } from 'effect';
 import { RouterStack } from 'effect/ui';
 
-import { application } from '@/lib/start';
+import * as AuthStore from '@/lib/auth-store';
+import * as Start from '@/lib/start';
 import { App, routed } from '@/src/app';
+import { AuthGate } from '@/src/auth-gate';
+
+const resolveOriginWithRetry = Effect.gen(function* () {
+  while (true) {
+    const attempt = yield* Start.resolveApiOrigin.pipe(Effect.result);
+    if (Result.isSuccess(attempt)) {
+      return attempt.success;
+    }
+    yield* Effect.scoped(
+      Effect.gen(function* () {
+        const retry = yield* Deferred.make<null>();
+        yield* showStartFailure(String(attempt.failure), () =>
+          Deferred.doneUnsafe(retry, Effect.succeed(null)),
+        );
+        yield* Deferred.await(retry);
+      }),
+    );
+  }
+});
+
+const nativeAuthLifecycle = Effect.gen(function* () {
+  const origin = yield* resolveOriginWithRetry;
+  FondApiOrigin.setApiOrigin(origin);
+
+  while (true) {
+    const devBypass = yield* Start.hasDevOrganization;
+    const storedToken = yield* Effect.promise(() => AuthStore.getAuthToken());
+
+    const signedIn = yield* Deferred.make<string | null>();
+    const signedOut = yield* Deferred.make<null>();
+
+    const authClientLayer = AuthClientRuntime.AuthClientNative({
+      baseUrl: `${origin}/api/auth`,
+      getToken: AuthStore.getAuthToken,
+      setToken: AuthStore.setAuthToken,
+      onAuthChanged: (user, token) => {
+        if (user) {
+          Deferred.doneUnsafe(signedIn, Effect.succeed(token));
+        } else {
+          Deferred.doneUnsafe(signedOut, Effect.succeed(null));
+        }
+      },
+    });
+
+    let authenticated = devBypass;
+    let activeToken: string | null = storedToken;
+
+    if (!authenticated && storedToken !== null) {
+      const session = yield* Auth.AuthClient.use((client) => client.getSession()).pipe(
+        Effect.provide(authClientLayer),
+      );
+      authenticated = Option.isSome(session);
+      if (!authenticated) {
+        activeToken = null;
+      }
+    }
+
+    if (!authenticated) {
+      FondApiOrigin.setAuthToken(null);
+      activeToken = yield* Effect.scoped(
+        NativeApp.mountEffect(AuthGate, {}).pipe(
+          Effect.provide(authClientLayer),
+          Effect.andThen(Deferred.await(signedIn)),
+        ),
+      );
+    }
+
+    const sessionToken = activeToken ?? (yield* Effect.promise(() => AuthStore.getAuthToken()));
+    FondApiOrigin.setAuthToken(sessionToken);
+
+    yield* Client.clientLifetime(
+      Start.applicationFor(sessionToken),
+      routed(
+        NativeApp.mountEffect(App, RouterStack.props(AppRoute)).pipe(
+          Effect.provide(authClientLayer),
+        ),
+      ),
+      showStartFailure,
+    ).pipe(Effect.raceFirst(Deferred.await(signedOut)));
+
+    if (yield* Deferred.isDone(signedOut)) {
+      FondApiOrigin.setAuthToken(null);
+    }
+  }
+});
 
 NativeApp.register(
-  Layer.effectDiscard(
-    Client.clientLifetime(
-      application,
-      routed(NativeApp.mountEffect(App, RouterStack.props(AppRoute))),
-      showStartFailure,
-    ).pipe(Effect.forever),
-  ).pipe(
+  Layer.effectDiscard(nativeAuthLifecycle).pipe(
     Layer.provide(
       Layer.succeed(CopyState.DeviceClipboard, async (value: string) => {
         const { setStringAsync } = await import('expo-clipboard');

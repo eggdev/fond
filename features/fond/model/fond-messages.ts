@@ -1,10 +1,8 @@
 import * as CatalogTypes from '@features/fond/model/catalog-types';
 import type { FondCatalogPayload } from '@features/fond/model/catalog-types';
-import { Schema } from 'effect';
+import * as AuthTypes from '@repo/identity/types/auth';
+import { Option, Schema } from 'effect';
 import { UiSchema } from 'effect/ui';
-
-export const FondTab = Schema.Literals(['pantry', 'today', 'meals', 'train']);
-export type FondTab = typeof FondTab.Type;
 
 export const PantryZoneFilter = Schema.Literals([
   'all',
@@ -24,7 +22,6 @@ export const CatalogStatusSchema = Schema.Literals(['loading', 'ready', 'error']
 export const FondCatalogSchema = Schema.declare(CatalogTypes.isFondCatalogPayload);
 
 export const FondMessage = UiSchema.TaggedEnum({
-  SelectedTab: { tab: FondTab },
   SelectedProfile: { profileId: Schema.String },
   SelectedZone: { zone: PantryZoneFilter },
   UpdatedCaptureText: { text: Schema.String },
@@ -57,12 +54,22 @@ export const FondMessage = UiSchema.TaggedEnum({
   UpdatedNewMemberProtein: { value: Schema.String },
   UpdatedNewMemberProgram: { value: Schema.String },
   SubmittedNewMember: {},
+  AccountLoaded: {
+    user: Schema.Option(AuthTypes.AuthUser),
+    household: Schema.Option(AuthTypes.HouseholdInfo),
+  },
+  ClickedSignIn: {},
+  ClickedSignOut: {},
+  AccountSignedOut: {},
+  UpdatedInviteCodeDraft: { value: Schema.String },
+  SubmittedJoinHousehold: {},
+  AccountJoinSucceeded: { organizationId: Schema.String },
+  AccountJoinFailed: { error: Schema.String },
 });
 
 export type FondMessageType = typeof FondMessage.Type;
 
 export const FondModel = Schema.Struct({
-  activeTab: FondTab,
   activeProfileId: Schema.String,
   zoneFilter: PantryZoneFilter,
   captureText: Schema.String,
@@ -81,12 +88,19 @@ export const FondModel = Schema.Struct({
   newMemberProtein: Schema.String,
   newMemberProgramId: Schema.String,
   memberFormError: Schema.NullOr(Schema.String),
+  accountLoading: Schema.Boolean,
+  accountUser: Schema.Option(AuthTypes.AuthUser),
+  householdInfo: Schema.Option(AuthTypes.HouseholdInfo),
+  signingOut: Schema.Boolean,
+  inviteCodeDraft: Schema.String,
+  joiningHousehold: Schema.Boolean,
+  joinHouseholdError: Schema.NullOr(Schema.String),
+  joinHouseholdSuccess: Schema.NullOr(Schema.String),
 });
 
 export type FondModelType = typeof FondModel.Type;
 
 export const initialFondModel: FondModelType = {
-  activeTab: 'pantry',
   activeProfileId: '',
   zoneFilter: 'all',
   captureText: '',
@@ -105,4 +119,12 @@ export const initialFondModel: FondModelType = {
   newMemberProtein: '150',
   newMemberProgramId: 'shred-upper-lower-4day',
   memberFormError: null,
+  accountLoading: true,
+  accountUser: Option.none(),
+  householdInfo: Option.none(),
+  signingOut: false,
+  inviteCodeDraft: '',
+  joiningHousehold: false,
+  joinHouseholdError: null,
+  joinHouseholdSuccess: null,
 };

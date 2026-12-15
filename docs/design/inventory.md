@@ -12,7 +12,7 @@ field form heading hover-card icon icon-button input input-group input-otp item 
 loading-state menu menubar mega-menu multi-select native-select navigation-menu notification
 number-input pagination password-input popover progress radio-group records-table filter-table
 screen scroll-area search-input section-header select separator sheet sidebar sidebar-nav
-skeleton slider sonner spinner stat-card status-indicator steps swipe-row switch table tabs tabs-subtle
+skeleton slider sonner spinner stat-card status-indicator steps swipe-row switch tab-bar table tabs tabs-subtle
 code-tabs tag-input text text-area textarea text-field timeline toast toaster toggle
 toggle-group tooltip typography
 ```

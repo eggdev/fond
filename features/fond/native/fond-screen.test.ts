@@ -1,14 +1,17 @@
 import * as Native from '@effect/ui-native/Native';
 import { TestDevice } from '@effect/ui-native/testing';
+import * as Fond from '@features/fond/model/fond';
 import { FondScreen } from '@features/fond/native/fond-screen';
 import * as Theme from '@repo/design-system/ui/native/theme';
 import * as Contract from '@repo/fond/contract/fond';
 import { fondClient } from '@repo/fond/runtime/client';
+import type { AuthUser, HouseholdInfo } from '@repo/identity/types/auth';
+import * as Auth from '@repo/identity/ui/auth';
 import * as Define from '@repo/sync/contract/define';
 import * as Pool from '@repo/sync/runtime/pool';
 import * as PoolState from '@repo/sync/testing/pool-state';
 import * as Client from '@repo/sync/ui/client';
-import { Effect, Layer, Schema } from 'effect';
+import { Effect, Layer, Option, Schema } from 'effect';
 import { Locator, Play, TestHost } from 'effect/ui/testing';
 import { expect, test } from 'vitest';
 
@@ -26,13 +29,19 @@ const buttonByLabel = (label: string): Locator.Locator =>
     ),
   );
 
-const Root = Native.component({ name: 'FondTest', model: Schema.Null, message: Schema.Never }).make(
-  {
-    init: () => null,
-    update: {},
-    view: (h) => Theme.NativeThemeProvider(h, { view: () => FondScreen(h, {}) }),
-  },
-);
+const Root = Native.component({
+  name: 'FondTest',
+  props: Schema.Struct({ section: Schema.optional(Fond.FondSection) }),
+  model: Schema.Null,
+  message: Schema.Never,
+}).make({
+  init: () => null,
+  update: {},
+  view: (h) =>
+    Theme.NativeThemeProvider(h, {
+      view: () => FondScreen(h, h.props.section ? { props: { section: h.props.section } } : {}),
+    }),
+});
 
 function createFondPool() {
   const client = Define.clientOf([fondClient]);
@@ -51,7 +60,7 @@ test('the native screen renders its heading, appends pantry batches, and holds a
   await Effect.runPromise(
     Effect.scoped(
       Effect.gen(function* () {
-        const play = yield* Play.make(Root, {});
+        const play = yield* Play.make(Root, { section: 'pantry' });
         yield* TestHost.settle;
         expect(play.root.all(Locator.text('Fond', { exact: true }))).toHaveLength(1);
 
@@ -86,7 +95,102 @@ test('the native screen renders its heading, appends pantry batches, and holds a
       }),
     ).pipe(
       Effect.provide(
-        Layer.mergeAll(TestHost.layer(), TestDevice.layer('ios'), Client.ClientSync.layer(pool)),
+        Layer.mergeAll(
+          TestHost.layer(),
+          TestDevice.layer('ios'),
+          Client.ClientSync.layer(pool),
+          Auth.AuthClientNoop,
+        ),
+      ),
+    ),
+  );
+});
+
+test('the account section displays user and household info, validates invite codes, and signs out', async () => {
+  const pool = createFondPool();
+  let currentUser: AuthUser | null = {
+    id: 'user-1',
+    name: 'Brendan',
+    email: 'brendan@fond.app',
+    organizationId: 'org-1',
+  };
+  let currentHousehold: HouseholdInfo | null = {
+    organizationId: 'org-1',
+    inviteCode: 'FOND-42ABCD',
+    members: [
+      { id: 'user-1', name: 'Brendan', email: 'brendan@fond.app' },
+      { id: 'user-2', name: 'Partner', email: 'partner@fond.app' },
+    ],
+  };
+
+  const mockAuthLayer = Layer.succeed(Auth.AuthClient)({
+    getSession: () => Effect.sync(() => Option.fromNullishOr(currentUser)),
+    signUp: () => Effect.succeed({ ok: false, message: 'Not configured' }),
+    signIn: () => Effect.succeed({ ok: false, message: 'Not configured' }),
+    signOut: () =>
+      Effect.sync(() => {
+        currentUser = null;
+        currentHousehold = null;
+      }),
+    getHouseholdInfo: () => Effect.sync(() => Option.fromNullishOr(currentHousehold)),
+    joinHousehold: (inviteCode) =>
+      Effect.sync(() => {
+        if (inviteCode === 'FOND-99NEW1') {
+          currentHousehold = {
+            organizationId: 'org-2',
+            inviteCode: 'FOND-99NEW1',
+            members: [{ id: 'user-1', name: 'Brendan', email: 'brendan@fond.app' }],
+          };
+          return { ok: true as const, organizationId: 'org-2' };
+        }
+        return {
+          ok: false as const,
+          message: 'Invite code not found. Check the code and try again.',
+        };
+      }),
+  });
+
+  await Effect.runPromise(
+    Effect.scoped(
+      Effect.gen(function* () {
+        const play = yield* Play.make(Root, { section: 'account' });
+        yield* TestHost.settle;
+
+        expect(play.root.all(Locator.text('Account & household', { exact: true }))).toHaveLength(1);
+        expect(play.root.all(Locator.text('brendan@fond.app', { exact: true }))).toHaveLength(2);
+        expect(play.root.all(Locator.text('FOND-42ABCD', { exact: true }))).toHaveLength(1);
+
+        // Invalid invite code displays destructive error
+        const inviteInput = field('Invite code');
+        yield* play.fire(inviteInput, 'input', { value: 'FOND-BAD000' });
+        yield* play.fire(buttonByLabel('Join household'), 'press', {});
+        yield* TestHost.settle;
+        expect(
+          play.root.all(
+            Locator.text('Invite code not found. Check the code and try again.', { exact: true }),
+          ),
+        ).toHaveLength(1);
+
+        // Valid invite code updates household and shows confirmation
+        yield* play.fire(inviteInput, 'input', { value: 'fond-99new1' });
+        yield* play.fire(buttonByLabel('Join household'), 'press', {});
+        yield* TestHost.settle;
+        expect(play.root.all(Locator.text('FOND-99NEW1', { exact: true }))).toHaveLength(1);
+        expect(play.root.all(Locator.text('Household updated', { exact: true }))).toHaveLength(1);
+
+        // Signing out clears user and shows Not signed in
+        yield* play.fire(buttonByLabel('Sign out'), 'press', {});
+        yield* TestHost.settle;
+        expect(play.root.all(Locator.text('Not signed in', { exact: true }))).toHaveLength(1);
+      }),
+    ).pipe(
+      Effect.provide(
+        Layer.mergeAll(
+          TestHost.layer(),
+          TestDevice.layer('ios'),
+          Client.ClientSync.layer(pool),
+          mockAuthLayer,
+        ),
       ),
     ),
   );

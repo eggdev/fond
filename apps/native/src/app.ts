@@ -9,81 +9,14 @@ import * as NativeTokens from '@repo/design-system/ui/native-tokens';
 import { button } from '@repo/design-system/ui/native/button';
 import { heading } from '@repo/design-system/ui/native/heading';
 import { screen } from '@repo/design-system/ui/native/screen';
-import { text } from '@repo/design-system/ui/native/text';
 import * as Theme from '@repo/design-system/ui/native/theme';
-import * as Typography from '@repo/design-system/ui/native/typography';
-import * as Auth from '@repo/identity/ui/auth';
 import { Reports } from '@repo/sync/ui/reports';
 import { Effect, Schema } from 'effect';
 import { AsyncResult } from 'effect/reactivity';
 import { Command, Component, Router, RouterStack, UiSchema } from 'effect/ui';
 
-import { Gallery, OpenGallery } from '@/src/gallery';
-
-const isDev = typeof __DEV__ !== 'undefined' && __DEV__;
-
-const NavigationMessage = UiSchema.TaggedEnum({ ClickedBack: {}, ClickedGallery: {} });
-class GoBack extends Command.Service<GoBack>()('GoBack', {}) {
-  static readonly layer = this.toLayer(
-    Router.Router.pipe(Effect.map((router) => () => router.back)),
-  );
-}
-/** The app header, in the page's theme. It shows Back while the stack can go back. */
-const Navigation = Native.component({
-  name: 'Navigation',
-  props: Schema.Struct({
-    canGoBack: Schema.Boolean,
-    alert: Schema.optional(Schema.String),
-  }),
-  model: Schema.Null,
-  message: NavigationMessage,
-  reads: Theme.nativeThemeReads,
-})
-  .make({
-    init: () => null,
-    update: {
-      ClickedGallery: ($) => $.run(OpenGallery.make({})),
-      ClickedBack: ($) => $.run(GoBack.make()),
-    },
-    view: (h) =>
-      Theme.header(h).children(
-        h.props.alert !== undefined &&
-          h.view
-            .style({ paddingHorizontal: NativeTokens.nativeMetrics.spacing * 4 })
-            .children(text(h).prop('role', 'alert').children(h.props.alert)),
-        h.view
-          .style({
-            minHeight:
-              NativeTokens.nativeMetrics.controlHeight + NativeTokens.nativeMetrics.spacing * 4,
-            flexDirection: 'row',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            gap: NativeTokens.nativeMetrics.spacing * 3,
-            paddingHorizontal: NativeTokens.nativeMetrics.spacing * 4,
-          })
-          .children(
-            h.props.canGoBack
-              ? button(h, {
-                  label: 'Back',
-                  variant: 'ghost',
-                  size: 'sm',
-                  onPress: NavigationMessage.ClickedBack(),
-                })
-              : Typography.h4(h).children('Fond'),
-            !h.props.canGoBack &&
-              isDev &&
-              button(h, {
-                label: 'Gallery',
-                variant: 'ghost',
-                size: 'sm',
-                onPress: NavigationMessage.ClickedGallery(),
-              }).prop('accessibilityRole', 'link'),
-          ),
-      ),
-  })
-  .pipe(Component.provide(GoBack.layer), Component.provide(OpenGallery.layer));
-
-const NativeAuthScreen = AuthScreen.pipe(Component.provide(Auth.AuthClientNoop));
+import { Gallery } from '@/src/gallery';
+import * as NavigationUi from '@/src/navigation';
 
 const NotFoundMessage = UiSchema.TaggedEnum({ ClickedHome: {} });
 const NotFound = Native.component({
@@ -94,7 +27,7 @@ const NotFound = Native.component({
 }).make({
   init: () => null,
   update: {
-    ClickedHome: ($) => $.run(Router.push(AppRoute, AppRoute.Home()).pipe(Command.asNoop)),
+    ClickedHome: ($) => $.run(Router.replace(AppRoute, AppRoute.Today()).pipe(Command.asNoop)),
   },
   view: (h) =>
     screen(h).children(
@@ -118,6 +51,7 @@ const NotFound = Native.component({
 const Message = UiSchema.TaggedEnum({
   Navigated: { navigation: RouterStack.Navigation(AppRoute) },
 });
+
 export const App = Native.component({
   name: 'App',
   queries: { reports: { query: Reports, args: () => ({}) } },
@@ -135,13 +69,18 @@ export const App = Native.component({
     subscriptions: ({ model }) => [
       RouterStack.subscription(AppRoute, model, (navigation) => Message.Navigated({ navigation })),
     ],
-    view: (h, stack) =>
-      Theme.NativeThemeProvider(h, {
+    view: (h, stack) => {
+      const current = stack.at(-1) ?? stack[0];
+      const activeTab = NavigationUi.activeTabForRoute(current.route);
+
+      return Theme.NativeThemeProvider(h, {
         view: () =>
           h.view.style({ flex: 1 }).children(
-            Navigation(h, {
+            NavigationUi.Navigation(h, {
               props: {
+                title: NavigationUi.routeTitle(current.route),
                 canGoBack: stack.length > 1,
+                isTabRoot: activeTab !== null,
                 ...(AsyncResult.isSuccess(h.queries.reports) &&
                   h.queries.reports.value.length > 0 && {
                     alert: h.queries.reports.value.join(' '),
@@ -154,21 +93,26 @@ export const App = Native.component({
               screen: (s, { route }) =>
                 s.view.style({ flex: 1 }).children(
                   AppRoute.match(route, {
+                    Home: () => FondScreen(s, { key: 'today', props: { section: 'today' } }),
+                    Today: () => FondScreen(s, { key: 'today', props: { section: 'today' } }),
+                    Pantry: () => FondScreen(s, { key: 'pantry', props: { section: 'pantry' } }),
+                    Fond: () => FondScreen(s, { key: 'pantry', props: { section: 'pantry' } }),
+                    Meals: () => FondScreen(s, { key: 'meals', props: { section: 'meals' } }),
+                    Train: () => FondScreen(s, { key: 'train', props: { section: 'train' } }),
+                    Account: () => FondScreen(s, { key: 'account', props: { section: 'account' } }),
                     Gallery: () => Gallery(s, {}),
                     GalleryDemo: ({ params }) => Gallery(s, { props: { name: params.name } }),
-                    Home: () => FondScreen(s, {}),
                     Notes: ({ search }) => Pages.notesPage(s, search.space),
-                    SignIn: () =>
-                      NativeAuthScreen(s, { key: 'sign-in', props: { mode: 'sign-in' } }),
-                    SignUp: () =>
-                      NativeAuthScreen(s, { key: 'sign-up', props: { mode: 'sign-up' } }),
-                    Fond: () => FondScreen(s, {}),
+                    SignIn: () => AuthScreen(s, { key: 'sign-in', props: { mode: 'sign-in' } }),
+                    SignUp: () => AuthScreen(s, { key: 'sign-up', props: { mode: 'sign-up' } }),
                     NotFound: () => NotFound(s, {}),
                   }),
                 ),
             }),
+            activeTab !== null && NavigationUi.AppTabBar(h, { props: { active: activeTab } }),
           ),
-      }),
+      });
+    },
   })
   .pipe(Component.provide(Reports.layer));
 

@@ -10,6 +10,7 @@ export const AuthMessage = UiSchema.TaggedEnum({
   TypedName: { value: Schema.String },
   TypedEmail: { value: Schema.String },
   TypedPassword: { value: Schema.String },
+  ToggledMode: {},
   Submitted: {},
   ClickedSignOut: {},
   LoadedSession: { maybeEmail: Schema.Option(Schema.String) },
@@ -77,6 +78,7 @@ export const authScreenDefinition = {
   name: 'AuthScreen',
   props: Schema.Struct({ mode: AuthMode }),
   model: Schema.Struct({
+    mode: AuthMode,
     name: Schema.String,
     email: Schema.String,
     password: Schema.String,
@@ -93,6 +95,7 @@ const AuthDef = Component.define(authScreenDefinition);
 export const authScreenLogic = {
   init: AuthDef.init(($) =>
     $.set({
+      mode: $.props.mode,
       name: '',
       email: '',
       password: '',
@@ -115,6 +118,12 @@ export const authScreenLogic = {
       { value }: typeof AuthMessage.cases.TypedPassword.Type,
     ) => $.evolve({ password: value, maybeError: Option.none() }),
 
+    ToggledMode: ($: Update<typeof AuthDef>) =>
+      $.evolve({
+        mode: $.model.mode === 'sign-up' ? 'sign-in' : 'sign-up',
+        maybeError: Option.none(),
+      }),
+
     Submitted: ($: Update<typeof AuthDef>) => {
       if ($.model.busy) {
         return $.model;
@@ -123,7 +132,7 @@ export const authScreenLogic = {
       const email = $.model.email.trim();
       const { password } = $.model;
 
-      if ($.props.mode === 'sign-up') {
+      if ($.model.mode === 'sign-up') {
         const name = $.model.name.trim();
 
         if (!name) {

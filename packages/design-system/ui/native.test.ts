@@ -17,6 +17,7 @@ import { select } from '@repo/design-system/ui/native/select';
 import { skeleton as uiSkeleton } from '@repo/design-system/ui/native/skeleton';
 import { spinner } from '@repo/design-system/ui/native/spinner';
 import { switchControl } from '@repo/design-system/ui/native/switch';
+import { tabBar } from '@repo/design-system/ui/native/tab-bar';
 import { tabs } from '@repo/design-system/ui/native/tabs';
 import { text } from '@repo/design-system/ui/native/text';
 import { textArea } from '@repo/design-system/ui/native/text-area';
@@ -25,6 +26,7 @@ import * as Theme from '@repo/design-system/ui/native/theme';
 import { Effect, Layer, Schema } from 'effect';
 import { UiSchema } from 'effect/ui';
 import { Locator, Play, TestHost } from 'effect/ui/testing';
+import { Refrigerator, Sun } from 'lucide';
 import { expect, test } from 'vitest';
 
 const byLabel = (label: string): Locator.Locator =>
@@ -394,6 +396,77 @@ test('native avatar shows fallback after failure and image after successful load
       yield* TestHost.settle;
       expect(play.root.query(fallback)).toBeUndefined();
       expect(play.root.get(image).props?.['accessible']).toBe(true);
+    }).pipe(
+      Effect.scoped,
+      Effect.provide(Layer.mergeAll(TestHost.layer(), TestDevice.layer('ios'))),
+    ),
+  );
+});
+
+const TabBarMessage = UiSchema.TaggedEnum({ Pick: { key: Schema.String } });
+const TabBarSample = Native.component({
+  name: 'NativeTabBarSample',
+  model: Schema.Struct({ active: Schema.String }),
+  message: TabBarMessage,
+  reads: Theme.nativeThemeReads,
+}).make({
+  init: () => ({ active: 'today' }),
+  update: { Pick: ($, { key }) => $.evolve({ active: key }) },
+  view: (h, model) =>
+    h.view.style({ flex: 1 }).children(
+      screen(h, { insetBottom: false }).children(h.text.children(`Tab:${model.active}`)),
+      tabBar(h, {
+        label: 'Fond navigation',
+        items: [
+          {
+            key: 'today',
+            label: 'Today',
+            icon: Sun,
+            active: model.active === 'today',
+            onPress: TabBarMessage.Pick({ key: 'today' }),
+          },
+          {
+            key: 'pantry',
+            label: 'Pantry',
+            icon: Refrigerator,
+            active: model.active === 'pantry',
+            onPress: TabBarMessage.Pick({ key: 'pantry' }),
+          },
+        ],
+      }),
+    ),
+});
+const TabBarRoot = Native.component({
+  name: 'NativeTabBarRoot',
+  model: Schema.Null,
+  message: Schema.Never,
+}).make({
+  init: () => null,
+  update: {},
+  view: (h) => Theme.NativeThemeProvider(h, { view: () => TabBarSample(h, {}) }),
+});
+
+test('native tabBar sets accessibilityState.selected, dispatches onPress, and avoids duplicate SafeArea with screen insetBottom: false', async () => {
+  await Effect.runPromise(
+    Effect.gen(function* () {
+      const play = yield* Play.make(TabBarRoot, {});
+      yield* TestHost.settle;
+      const safeAreas = Locator.elements(play.root.container).filter((n) => n.tag === 'safeArea');
+      expect(safeAreas).toHaveLength(1);
+      expect(safeAreas[0]?.props?.['accessibilityRole']).toBe('tablist');
+      expect(play.root.get(byLabel('Today')).props?.['accessibilityRole']).toBe('tab');
+      expect(play.root.get(byLabel('Today')).props?.['accessibilityState']).toEqual({
+        selected: true,
+      });
+      expect(play.root.get(byLabel('Pantry')).props?.['accessibilityState']).toEqual({
+        selected: false,
+      });
+      yield* play.fire(byLabel('Pantry'), 'press', {});
+      yield* TestHost.settle;
+      expect(play.root.get(byLabel('Pantry')).props?.['accessibilityState']).toEqual({
+        selected: true,
+      });
+      yield* play.expect(Locator.text('Tab:pantry')).toExist();
     }).pipe(
       Effect.scoped,
       Effect.provide(Layer.mergeAll(TestHost.layer(), TestDevice.layer('ios'))),

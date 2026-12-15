@@ -11,6 +11,8 @@ import { randomUUID } from 'expo-crypto';
 import { packages } from '@/lib/packages';
 import * as Server from '@/lib/server';
 
+const isDev = typeof __DEV__ !== 'undefined' && __DEV__;
+
 const connectionReady = Effect.callback<null>((resume) => {
   let task: ReturnType<typeof setTimeout> | undefined;
   const frame = requestAnimationFrame(() => {
@@ -37,29 +39,62 @@ const devSettings = Native.Device.useSync((device) => {
   };
   const organization = text('devOrganization');
   return {
+    organization,
     headers: organization ? { 'x-dev-organization-id': organization } : {},
-    origin: __DEV__ ? text('devApiOrigin') : undefined,
+    origin: isDev ? text('devApiOrigin') : undefined,
   };
 });
 
-/** Native supplies its endpoint, actor headers, entropy and KeyValueStore cache. */
-export const application = Layer.unwrap(
-  devSettings.pipe(
-    Effect.flatMap(({ headers, origin: override }) =>
-      Effect.try({
-        try: () => {
-          const origin: unknown = override ?? Constants.expoConfig?.extra?.['apiOrigin'];
-          const resolvedOrigin = typeof origin === 'string' ? origin : undefined;
-          FondApiOrigin.setApiOrigin(Server.apiOrigin(resolvedOrigin));
-          return Client.ClientApplication.layer(packages, {
-            url: Server.syncUrl(resolvedOrigin),
-            headers,
-            connectionReady,
-            stamps: { newId: randomUUID, now: Pool.deviceStamps.now },
-          }).pipe(Layer.provide(KeyValueStore.layerMemory));
-        },
-        catch: (cause) => new ClientConfigurationError({ cause }),
-      }),
-    ),
+/** Resolves the API origin from `__DEV__` launch arguments or Expo runtime config. */
+export const resolveApiOrigin: Effect.Effect<string, ClientConfigurationError> = devSettings.pipe(
+  Effect.flatMap(({ origin: override }) =>
+    Effect.try({
+      try: () => {
+        const origin: unknown = override ?? Constants.expoConfig?.extra?.['apiOrigin'];
+        return Server.apiOrigin(typeof origin === 'string' ? origin : undefined);
+      },
+      catch: (cause) => new ClientConfigurationError({ cause }),
+    }),
   ),
 );
+
+/** True when a `__DEV__` launch supplies a `devOrganization` override for native journeys. */
+export const hasDevOrganization: Effect.Effect<boolean> = devSettings.pipe(
+  Effect.map(({ organization }) => isDev && organization !== undefined),
+);
+
+/** Builds the sync client application Layer for the given BetterAuth Bearer token. */
+export function applicationFor(token: string | null) {
+  return Layer.unwrap(
+    devSettings.pipe(
+      Effect.flatMap(({ headers: devHeaders, origin: override }) =>
+        Effect.try({
+          try: () => {
+            const origin: unknown = override ?? Constants.expoConfig?.extra?.['apiOrigin'];
+            const resolvedOrigin = Server.apiOrigin(
+              typeof origin === 'string' ? origin : undefined,
+            );
+            const trimmed = token?.trim() ?? '';
+            const authToken = trimmed.length > 0 ? trimmed : null;
+            FondApiOrigin.setApiOrigin(resolvedOrigin);
+            FondApiOrigin.setAuthToken(authToken);
+            const headers: globalThis.Record<string, string> = {
+              ...devHeaders,
+              ...(authToken ? { authorization: `Bearer ${authToken}` } : {}),
+            };
+            return Client.ClientApplication.layer(packages, {
+              url: Server.syncUrl(resolvedOrigin),
+              headers,
+              connectionReady,
+              stamps: { newId: randomUUID, now: Pool.deviceStamps.now },
+            }).pipe(Layer.provide(KeyValueStore.layerMemory));
+          },
+          catch: (cause) => new ClientConfigurationError({ cause }),
+        }),
+      ),
+    ),
+  );
+}
+
+/** Native supplies its endpoint, actor headers, entropy and KeyValueStore cache. */
+export const application = applicationFor(null);

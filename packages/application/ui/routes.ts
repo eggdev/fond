@@ -2,6 +2,11 @@ import { Schema } from 'effect';
 import { Route } from 'effect/ui';
 
 export const AppRoute = Route.union({
+  Today: Route.make('/today'),
+  Pantry: Route.make('/pantry'),
+  Meals: Route.make('/meals'),
+  Train: Route.make('/train'),
+  Account: Route.make('/account'),
   Fond: Route.make('/fond'),
   Home: Route.make('/'),
   Gallery: Route.make('/gallery'),

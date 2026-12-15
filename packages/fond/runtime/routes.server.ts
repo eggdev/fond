@@ -15,19 +15,21 @@ import type { HttpServerRequest } from 'effect/http';
 
 const DEFAULT_ORGANIZATION_ID = 'org-dev';
 
-function resolveOrganizationId(request: HttpServerRequest.HttpServerRequest) {
+function resolveOrganizationId(
+  request: HttpServerRequest.HttpServerRequest,
+): Effect.Effect<Option.Option<string>> {
   return Effect.gen(function* () {
     const maybeActors = yield* Effect.serviceOption(Actors);
     if (Option.isSome(maybeActors) && maybeActors.value.access !== 'public') {
       const resolved = yield* Effect.exit(maybeActors.value.fromHeaders(request.headers));
-      if (Exit.isSuccess(resolved)) {
-        return resolved.value.organizationId;
-      }
+      return Exit.isSuccess(resolved) ? Option.some(resolved.value.organizationId) : Option.none();
     }
     const headerOrg = request.headers['x-dev-organization-id'];
-    return typeof headerOrg === 'string' && headerOrg.trim().length > 0
-      ? headerOrg.trim()
-      : DEFAULT_ORGANIZATION_ID;
+    return Option.some(
+      typeof headerOrg === 'string' && headerOrg.trim().length > 0
+        ? headerOrg.trim()
+        : DEFAULT_ORGANIZATION_ID,
+    );
   });
 }
 
@@ -187,7 +189,11 @@ export const fondSeedRouteHandler = Routes.defineRoute(Contract.fondSeedRoute, (
     if (body === undefined) {
       return HttpServerResponse.text('The body must include spaceId.', { status: 400 });
     }
-    const organizationId = yield* resolveOrganizationId(request);
+    const maybeOrganizationId = yield* resolveOrganizationId(request);
+    if (Option.isNone(maybeOrganizationId)) {
+      return HttpServerResponse.jsonUnsafe({ error: 'Sign in required.' }, { status: 401 });
+    }
+    const organizationId = maybeOrganizationId.value;
     const catalog = yield* FondFiles.loadFondCatalog();
     const nowIso = new Date(yield* Clock.currentTimeMillis).toISOString();
     const counts = { seededPantry: 0, seededProfiles: 0 };
