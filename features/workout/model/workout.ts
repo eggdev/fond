@@ -44,8 +44,13 @@ export const Model = Schema.Struct({
   healthBusy: Schema.Boolean,
   goals: CmdHealthProfile.PersonalGoalsSchema,
   editingGearItem: Schema.NullOr(Schema.String),
+  expandedGearItem: Schema.NullOr(Schema.String),
+  gearCustomWeightInput: Schema.String,
+  gearNoteDraft: Schema.String,
   addGearOpen: Schema.Boolean,
   customGearName: Schema.String,
+  customGearStyle: Schema.String,
+  customGearWeightsInput: Schema.String,
   customGearNote: Schema.String,
   weightSheetOpen: Schema.Boolean,
   weightInput: Schema.String,
@@ -118,10 +123,30 @@ export const Message = UiSchema.TaggedEnum({
     day: Schema.Int,
     currentDays: Schema.Array(Schema.Int),
   },
-  OpenedGearEditor: { item: Schema.String },
+  OpenedGearEditor: {
+    item: Schema.String,
+    detailNote: Schema.optional(Schema.String),
+  },
   ClosedGearEditor: {},
+  ToggledExpandGear: { item: Schema.String },
+  UpdatedGearCustomWeight: { text: Schema.String },
+  SubmittedGearCustomWeight: {
+    item: Schema.String,
+    count: Schema.Int,
+    currentWeights: Schema.Array(Schema.Number),
+    note: Schema.String,
+  },
+  UpdatedGearNoteDraft: { text: Schema.String },
+  SavedGearNoteDraft: {
+    item: Schema.String,
+    count: Schema.Int,
+    weightsJson: Schema.String,
+    style: Schema.String,
+  },
   ToggledAddGear: { open: Schema.Boolean },
   UpdatedCustomGearName: { name: Schema.String },
+  UpdatedCustomGearStyle: { style: Schema.String },
+  UpdatedCustomGearWeights: { text: Schema.String },
   UpdatedCustomGearNote: { note: Schema.String },
   SubmittedCustomGear: {},
   OpenedWeightSheet: {},
@@ -199,8 +224,13 @@ export const workoutLogic = {
       healthBusy: false,
       goals: HealthBridge.DEFAULT_PERSONAL_GOALS,
       editingGearItem: null,
+      expandedGearItem: null,
+      gearCustomWeightInput: '',
+      gearNoteDraft: '',
       addGearOpen: false,
       customGearName: '',
+      customGearStyle: 'Standard',
+      customGearWeightsInput: '',
       customGearNote: '',
       weightSheetOpen: false,
       weightInput: '',
@@ -253,6 +283,8 @@ export const workoutLogic = {
         selectedStepId: null,
         adjustDrawerOpen: false,
         editingGearItem: null,
+        expandedGearItem: null,
+        gearCustomWeightInput: '',
         addGearOpen: false,
         weightSheetOpen: false,
         statusNotice: null,
@@ -516,9 +548,15 @@ export const workoutLogic = {
       }),
 
     UpdatedEquipment: ($: Context, payload: typeof Message.cases.UpdatedEquipment.Type) =>
-      $.evolve({ statusNotice: 'Household gear saved.' }).run(
-        CmdSaveEquipment.SaveEquipmentCommand.make(payload).pipe(Command.asNoop),
-      ),
+      $.evolve({
+        errorMessage: null,
+        ...(payload.count === 0 && $.model.expandedGearItem === payload.item
+          ? { expandedGearItem: null }
+          : {}),
+        ...(payload.count === 0 && $.model.editingGearItem === payload.item
+          ? { editingGearItem: null }
+          : {}),
+      }).run(CmdSaveEquipment.SaveEquipmentCommand.make(payload).pipe(Command.asNoop)),
 
     ClickedHealthActiveDay: ($: Context) => {
       const date = $.model.todayDate || '2026-01-01';
@@ -588,21 +626,98 @@ export const workoutLogic = {
       );
     },
 
-    OpenedGearEditor: ($: Context, { item }: typeof Message.cases.OpenedGearEditor.Type) =>
-      $.evolve({ editingGearItem: item }),
+    OpenedGearEditor: (
+      $: Context,
+      { item, detailNote }: typeof Message.cases.OpenedGearEditor.Type,
+    ) =>
+      $.evolve({
+        editingGearItem: item,
+        gearNoteDraft: detailNote ?? '',
+        gearCustomWeightInput: '',
+        errorMessage: null,
+      }),
 
-    ClosedGearEditor: ($: Context) => $.evolve({ editingGearItem: null }),
+    ClosedGearEditor: ($: Context) =>
+      $.evolve({
+        editingGearItem: null,
+        gearCustomWeightInput: '',
+        errorMessage: null,
+      }),
+
+    ToggledExpandGear: ($: Context, { item }: typeof Message.cases.ToggledExpandGear.Type) =>
+      $.evolve({
+        expandedGearItem: $.model.expandedGearItem === item ? null : item,
+        gearCustomWeightInput: '',
+        errorMessage: null,
+      }),
+
+    UpdatedGearCustomWeight: (
+      $: Context,
+      { text }: typeof Message.cases.UpdatedGearCustomWeight.Type,
+    ) => $.evolve({ gearCustomWeightInput: text, errorMessage: null }),
+
+    SubmittedGearCustomWeight: (
+      $: Context,
+      payload: typeof Message.cases.SubmittedGearCustomWeight.Type,
+    ) => {
+      const parsed = Helpers.parseCustomWeightLb($.model.gearCustomWeightInput);
+      if (parsed === null) {
+        return $.evolve({ errorMessage: 'Enter a valid weight in lb (e.g. 17.5 or 45).' });
+      }
+      const merged = [...new Set([...payload.currentWeights, parsed])].toSorted((a, b) => a - b);
+      return $.evolve({ gearCustomWeightInput: '', errorMessage: null }).run(
+        CmdSaveEquipment.SaveEquipmentCommand.make({
+          item: payload.item,
+          count: Math.max(1, payload.count),
+          weightsJson: JSON.stringify(merged),
+          note: payload.note,
+        }).pipe(Command.asNoop),
+      );
+    },
+
+    UpdatedGearNoteDraft: ($: Context, { text }: typeof Message.cases.UpdatedGearNoteDraft.Type) =>
+      $.evolve({ gearNoteDraft: text }),
+
+    SavedGearNoteDraft: ($: Context, payload: typeof Message.cases.SavedGearNoteDraft.Type) => {
+      const note = Helpers.formatGearNote(payload.style, $.model.gearNoteDraft);
+      return $.evolve({ editingGearItem: null, gearCustomWeightInput: '', errorMessage: null }).run(
+        CmdSaveEquipment.SaveEquipmentCommand.make({
+          item: payload.item,
+          count: payload.count,
+          weightsJson: payload.weightsJson,
+          note,
+        }).pipe(Command.asNoop),
+      );
+    },
 
     ToggledAddGear: ($: Context, { open }: typeof Message.cases.ToggledAddGear.Type) =>
       $.evolve({
         addGearOpen: open,
-        ...(open ? {} : { customGearName: '', customGearNote: '' }),
+        errorMessage: null,
+        ...(open
+          ? {}
+          : {
+              customGearName: '',
+              customGearStyle: 'Standard',
+              customGearWeightsInput: '',
+              customGearNote: '',
+            }),
       }),
 
     UpdatedCustomGearName: (
       $: Context,
       { name }: typeof Message.cases.UpdatedCustomGearName.Type,
-    ) => $.evolve({ customGearName: name }),
+    ) => $.evolve({ customGearName: name, errorMessage: null }),
+
+    UpdatedCustomGearStyle: (
+      $: Context,
+      { style }: typeof Message.cases.UpdatedCustomGearStyle.Type,
+    ) => $.evolve({ customGearStyle: style }),
+
+    UpdatedCustomGearWeights: (
+      $: Context,
+      { text }: typeof Message.cases.UpdatedCustomGearWeights.Type,
+    ) => $.evolve({ customGearWeightsInput: text }),
 
     UpdatedCustomGearNote: (
       $: Context,
@@ -614,18 +729,20 @@ export const workoutLogic = {
       if (slug.length === 0) {
         return $.evolve({ errorMessage: 'Enter a gear name first.' });
       }
-      const note = $.model.customGearNote.trim() || 'Custom household gear';
+      const weights = Helpers.parseWeightListInput($.model.customGearWeightsInput);
+      const note = Helpers.formatGearNote($.model.customGearStyle, $.model.customGearNote);
       return $.evolve({
         addGearOpen: false,
         customGearName: '',
+        customGearStyle: 'Standard',
+        customGearWeightsInput: '',
         customGearNote: '',
         errorMessage: null,
-        statusNotice: `Added ${$.model.customGearName.trim()} to household gear.`,
       }).run(
         CmdSaveEquipment.SaveEquipmentCommand.make({
           item: slug,
           count: 1,
-          weightsJson: '[]',
+          weightsJson: JSON.stringify(weights),
           note,
         }).pipe(Command.asNoop),
       );

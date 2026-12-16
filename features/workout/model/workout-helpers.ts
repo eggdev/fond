@@ -14,77 +14,119 @@ import type {
 import * as WorkoutTypes from '@repo/workout/types/workout';
 import { Option, Schema } from 'effect';
 
+export type GearWeightPreset = {
+  readonly label: string;
+  readonly weightsLb: ReadonlyArray<number>;
+};
+
 export type GearCatalogItem = {
   readonly item: string;
   readonly label: string;
   readonly defaultCount: number;
+  readonly defaultEnabled: boolean;
   readonly defaultWeightsLb: ReadonlyArray<number>;
+  readonly styles: ReadonlyArray<string>;
   readonly defaultNote: string;
+  readonly weightPresets?: ReadonlyArray<GearWeightPreset>;
 };
+
+export const CUSTOM_GEAR_STYLES: ReadonlyArray<string> = [
+  'Standard',
+  'Adjustable',
+  'Weighted',
+  'Cardio',
+];
 
 export const GEAR_CATALOG: ReadonlyArray<GearCatalogItem> = [
   {
     item: 'dumbbell',
     label: 'Dumbbells',
     defaultCount: 2,
+    defaultEnabled: true,
     defaultWeightsLb: [10, 15, 20, 25, 35],
-    defaultNote: 'Adjustable pair',
+    styles: ['Adjustable', 'Hex pairs', 'PowerBlock', 'Bowflex'],
+    defaultNote: 'Adjustable',
+    weightPresets: [
+      { label: '5–25 lb', weightsLb: [5, 10, 15, 20, 25] },
+      { label: '10–35 lb', weightsLb: [10, 15, 20, 25, 35] },
+      { label: '10–50 lb', weightsLb: [10, 15, 20, 25, 30, 35, 40, 45, 50] },
+    ],
   },
   {
     item: 'kettlebell',
     label: 'Kettlebells',
     defaultCount: 1,
+    defaultEnabled: true,
     defaultWeightsLb: [25, 35],
-    defaultNote: 'Cast iron bell',
+    styles: ['Cast iron', 'Competition', 'Adjustable'],
+    defaultNote: 'Cast iron',
+    weightPresets: [
+      { label: '18 / 26 / 35', weightsLb: [18, 26, 35] },
+      { label: '25 / 35 / 45', weightsLb: [25, 35, 45] },
+    ],
   },
   {
     item: 'band',
     label: 'Resistance bands',
     defaultCount: 2,
+    defaultEnabled: true,
     defaultWeightsLb: [],
-    defaultNote: 'Light and medium loops',
-  },
-  {
-    item: 'bench',
-    label: 'Weight bench',
-    defaultCount: 1,
-    defaultWeightsLb: [],
-    defaultNote: 'Flat or incline press and step-ups',
-  },
-  {
-    item: 'pullup_bar',
-    label: 'Pull-up bar',
-    defaultCount: 1,
-    defaultWeightsLb: [],
-    defaultNote: 'Doorway or rack bar for pulls and hangs',
-  },
-  {
-    item: 'jump_rope',
-    label: 'Jump rope',
-    defaultCount: 1,
-    defaultWeightsLb: [],
-    defaultNote: 'Conditioning warm-ups and intervals',
-  },
-  {
-    item: 'foam_roller',
-    label: 'Foam roller & mat',
-    defaultCount: 1,
-    defaultWeightsLb: [],
-    defaultNote: 'Floor mobility and recovery work',
+    styles: ['Mini loops', 'Pull-up bands', 'Tube handles'],
+    defaultNote: 'Mini loops',
   },
   {
     item: 'wall',
     label: 'Wall space',
     defaultCount: 1,
+    defaultEnabled: true,
     defaultWeightsLb: [],
-    defaultNote: 'Open wall for mobility and holds',
+    styles: ['Open wall', 'Mirror wall'],
+    defaultNote: 'Open wall',
   },
   {
     item: 'bike_erg',
     label: 'Peloton Bike',
     defaultCount: 1,
+    defaultEnabled: true,
     defaultWeightsLb: [],
-    defaultNote: 'Synced cadence and resistance targets',
+    styles: ['Bike+', 'Original Bike'],
+    defaultNote: 'Bike+',
+  },
+  {
+    item: 'bench',
+    label: 'Weight bench',
+    defaultCount: 1,
+    defaultEnabled: false,
+    defaultWeightsLb: [],
+    styles: ['Adjustable incline', 'Flat bench', 'Foldable'],
+    defaultNote: 'Adjustable incline',
+  },
+  {
+    item: 'pullup_bar',
+    label: 'Pull-up bar',
+    defaultCount: 1,
+    defaultEnabled: false,
+    defaultWeightsLb: [],
+    styles: ['Doorway', 'Wall-mounted', 'Power rack'],
+    defaultNote: 'Doorway',
+  },
+  {
+    item: 'jump_rope',
+    label: 'Jump rope',
+    defaultCount: 1,
+    defaultEnabled: false,
+    defaultWeightsLb: [],
+    styles: ['Speed rope', 'Weighted', 'Cordless'],
+    defaultNote: 'Speed rope',
+  },
+  {
+    item: 'foam_roller',
+    label: 'Foam roller & mat',
+    defaultCount: 1,
+    defaultEnabled: false,
+    defaultWeightsLb: [],
+    styles: ['Mat + roller', 'Yoga mat', 'High-density roller'],
+    defaultNote: 'Mat + roller',
   },
 ];
 
@@ -110,6 +152,89 @@ export function supportsWeights(item: string, currentWeights: ReadonlyArray<numb
   return item === 'dumbbell' || item === 'kettlebell' || currentWeights.length > 0;
 }
 
+export function parseCustomWeightLb(raw: string): number | null {
+  const cleaned = raw.trim().replaceAll(/[^0-9.]/gu, '');
+  if (cleaned.length === 0) {
+    return null;
+  }
+  const value = Number(cleaned);
+  if (!Number.isFinite(value) || value <= 0 || value > 500) {
+    return null;
+  }
+  return Math.round(value * 10) / 10;
+}
+
+export function parseWeightListInput(raw: string): ReadonlyArray<number> {
+  const parts = raw.split(/[\s,]+/u);
+  const unique = new Set<number>();
+  for (const part of parts) {
+    const parsed = parseCustomWeightLb(part);
+    if (parsed !== null) {
+      unique.add(parsed);
+    }
+  }
+  return [...unique].toSorted((a, b) => a - b);
+}
+
+export function formatWeightRangeSummary(weightsLb: ReadonlyArray<number>): string {
+  if (weightsLb.length === 0) {
+    return 'No weights set';
+  }
+  const sorted = [...weightsLb].toSorted((a, b) => a - b);
+  if (sorted.length <= 3) {
+    return `${sorted.join(', ')} lb`;
+  }
+  const first = sorted[0] ?? 0;
+  const last = sorted.at(-1) ?? first;
+  return `${first}–${last} lb (${sorted.length})`;
+}
+
+export function parseGearStyleAndNote(
+  rawNote: string,
+  styleOptions: ReadonlyArray<string>,
+): { readonly style: string; readonly detail: string } {
+  const trimmed = rawNote.trim();
+  const fallbackStyle = styleOptions[0] ?? 'Standard';
+  if (trimmed.length === 0) {
+    return { style: fallbackStyle, detail: '' };
+  }
+  const [firstPart = '', ...rest] = trimmed.split(' · ');
+  const firstClean = firstPart.trim();
+  const matched = styleOptions.find((opt) => opt.toLowerCase() === firstClean.toLowerCase());
+  if (matched !== undefined) {
+    return { style: matched, detail: rest.join(' · ').trim() };
+  }
+  const prefixMatch = styleOptions.find((opt) =>
+    trimmed.toLowerCase().startsWith(opt.toLowerCase()),
+  );
+  if (prefixMatch !== undefined) {
+    const remainder = trimmed
+      .slice(prefixMatch.length)
+      .replace(/^[\s·,-]+/u, '')
+      .trim();
+    return { style: prefixMatch, detail: remainder };
+  }
+  return { style: fallbackStyle, detail: trimmed };
+}
+
+export function formatGearNote(style: string, detail: string): string {
+  const cleanStyle = style.trim();
+  const cleanDetail = detail.trim();
+  if (cleanStyle.length > 0 && cleanDetail.length > 0) {
+    return `${cleanStyle} · ${cleanDetail}`;
+  }
+  return cleanStyle || cleanDetail;
+}
+
+export function nextGearStyle(currentStyle: string, styleOptions: ReadonlyArray<string>): string {
+  if (styleOptions.length === 0) {
+    return currentStyle;
+  }
+  const index = styleOptions.findIndex((opt) => opt.toLowerCase() === currentStyle.toLowerCase());
+  const nextIndex = index === -1 ? 0 : (index + 1) % styleOptions.length;
+  return styleOptions[nextIndex] ?? styleOptions[0] ?? currentStyle;
+}
+
 export function slugifyGearName(name: string): string {
   const slug = name
     .trim()
@@ -125,7 +250,11 @@ export type GearDisplayEntry = {
   readonly count: number;
   readonly defaultCount: number;
   readonly weightsLb: ReadonlyArray<number>;
+  readonly style: string;
+  readonly styleOptions: ReadonlyArray<string>;
+  readonly detailNote: string;
   readonly note: string;
+  readonly weightPresets: ReadonlyArray<GearWeightPreset>;
   readonly isCustom: boolean;
 };
 
@@ -243,7 +372,7 @@ export const QUICK_ADJUSTMENTS: ReadonlyArray<{
 ];
 
 export const DEFAULT_HOUSEHOLD_EQUIPMENT: HouseholdEquipment = Object.fromEntries(
-  GEAR_CATALOG.map((entry) => [
+  GEAR_CATALOG.filter((entry) => entry.defaultEnabled).map((entry) => [
     entry.item,
     {
       count: entry.defaultCount,
@@ -525,13 +654,19 @@ export function buildGearDisplayList(
   const catalogItems = new Set(GEAR_CATALOG.map((g) => g.item));
   const base: GearDisplayEntry[] = GEAR_CATALOG.map((gear) => {
     const spec = equipmentMap[gear.item];
+    const rawNote = spec?.note ?? gear.defaultNote;
+    const parsed = parseGearStyleAndNote(rawNote, gear.styles);
     return {
       item: gear.item,
       label: gear.label,
       count: spec?.count ?? 0,
       defaultCount: gear.defaultCount,
       weightsLb: spec?.weightsLb ?? gear.defaultWeightsLb,
-      note: spec?.note ?? gear.defaultNote,
+      style: parsed.style,
+      styleOptions: gear.styles,
+      detailNote: parsed.detail,
+      note: formatGearNote(parsed.style, parsed.detail),
+      weightPresets: gear.weightPresets ?? [],
       isCustom: false,
     };
   });
@@ -544,13 +679,18 @@ export function buildGearDisplayList(
       .filter((p) => p.length > 0)
       .map((p) => `${p.slice(0, 1).toUpperCase()}${p.slice(1)}`)
       .join(' ');
+    const parsed = parseGearStyleAndNote(record.note, CUSTOM_GEAR_STYLES);
     base.push({
       item: record.item,
       label: label || record.item,
       count: Math.max(0, record.count),
       defaultCount: 1,
       weightsLb: parseWeightsJson(record.weightsJson),
-      note: record.note.trim() || 'Custom household gear',
+      style: parsed.style,
+      styleOptions: CUSTOM_GEAR_STYLES,
+      detailNote: parsed.detail,
+      note: formatGearNote(parsed.style, parsed.detail),
+      weightPresets: [],
       isCustom: true,
     });
   }

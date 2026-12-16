@@ -193,12 +193,16 @@ test('native Today screen renders empty state, filters exercises, opens detail, 
         yield* play.expect(Locator.text('First Rep')).toExist();
 
         yield* play.fire(control('Gear'), 'press', {});
-        yield* play.expect(Locator.text('Household rack')).toExist();
+        yield* play.expect(Locator.text('In your gym')).toExist();
+        yield* play.expect(Locator.text('Available to add')).toExist();
         yield* play.fire(control('Edit Dumbbells weights'), 'press', {});
-        yield* play.expect(Locator.text('Dumbbells weights')).toExist();
+        yield* play.expect(Locator.text('PowerBlock')).toExist();
+        expect(play.root.all(control('Custom weight (lb)'))).toHaveLength(1);
+        yield* play.fire(control('Edit Dumbbells'), 'press', {});
+        expect(play.root.all(control('Add exact weight (lb)'))).toHaveLength(1);
         yield* play.fire(control('Close'), 'press', {});
         yield* play.fire(control('Add gear'), 'press', {});
-        yield* play.expect(Locator.text('Add household gear')).toExist();
+        yield* play.expect(Locator.text('Add custom gear')).toExist();
         yield* play.fire(control('Close'), 'press', {});
 
         yield* play.fire(control('Settings'), 'press', {});

@@ -197,9 +197,9 @@ function renderWeeklyRhythm<M>(
           return button(h, {
             label: entry.short,
             accessibleName: `${entry.short} ${entry.isScheduled ? 'scheduled' : 'rest'} day`,
-            variant: isActiveDay ? 'secondary' : 'outline',
+            variant: isActiveDay ? 'outline' : 'ghost',
             size: 'sm',
-            ...(entry.isCompleted ? { icon: Check } : {}),
+            ...(isActiveDay ? { icon: Check } : {}),
             onPress: mapMsg(
               Message.ToggledScheduleWeekday({
                 day: entry.day,

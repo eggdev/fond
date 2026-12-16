@@ -15,7 +15,7 @@ import type { ThemedH } from '@repo/design-system/ui/native/theme';
 import * as Typography from '@repo/design-system/ui/native/typography';
 import * as Workspace from '@repo/design-system/ui/native/workspace';
 import * as HealthBridge from '@repo/workout/ui/health-bridge';
-import { Activity, Flame, HeartPulse, Moon, RefreshCw, Scale } from 'lucide';
+import { Activity, Check, Flame, HeartPulse, Moon, RefreshCw, Scale } from 'lucide';
 
 const { Message } = WorkoutModel;
 const { nativeMetrics: m } = NativeTokens;
@@ -286,20 +286,22 @@ function renderGoalsSection<M>(
               Typography.muted(h).children(`${goals.targetSessionMinutes} min`),
             ),
           h.view.style({ flexDirection: 'row', flexWrap: 'wrap', gap: m.spacing * 1.5 }).children(
-            Helpers.SESSION_MINUTE_PRESETS.map((mins) =>
-              button(h, {
+            Helpers.SESSION_MINUTE_PRESETS.map((mins) => {
+              const isSelected = goals.targetSessionMinutes === mins;
+              return button(h, {
                 label: `${mins}m`,
                 accessibleName: `${mins} minute session target`,
-                variant: goals.targetSessionMinutes === mins ? 'secondary' : 'outline',
+                variant: isSelected ? 'outline' : 'ghost',
                 size: 'sm',
+                ...(isSelected ? { icon: Check } : {}),
                 onPress: mapMsg(
                   Message.UpdatedGoals({
                     goals: { ...goals, targetSessionMinutes: mins },
                     notice: `Target workout duration set to ${mins} min.`,
                   }),
                 ),
-              }).key(`mins-${mins}`),
-            ),
+              }).key(`mins-${mins}`);
+            }),
           ),
         ),
         h.view
@@ -321,20 +323,22 @@ function renderGoalsSection<M>(
                 Typography.muted(h).children(goals.dailyStepsGoal.toLocaleString()),
               ),
             h.view.style({ flexDirection: 'row', flexWrap: 'wrap', gap: m.spacing * 1.5 }).children(
-              Helpers.DAILY_STEPS_PRESETS.map((steps) =>
-                button(h, {
+              Helpers.DAILY_STEPS_PRESETS.map((steps) => {
+                const isSelected = goals.dailyStepsGoal === steps;
+                return button(h, {
                   label: `${Math.round(steps / 1000)}k`,
                   accessibleName: `${steps} daily steps goal`,
-                  variant: goals.dailyStepsGoal === steps ? 'secondary' : 'outline',
+                  variant: isSelected ? 'outline' : 'ghost',
                   size: 'sm',
+                  ...(isSelected ? { icon: Check } : {}),
                   onPress: mapMsg(
                     Message.UpdatedGoals({
                       goals: { ...goals, dailyStepsGoal: steps },
                       notice: `Daily steps goal set to ${steps.toLocaleString()}.`,
                     }),
                   ),
-                }).key(`steps-${steps}`),
-              ),
+                }).key(`steps-${steps}`);
+              }),
             ),
           ),
         h.view
@@ -356,20 +360,22 @@ function renderGoalsSection<M>(
                 Typography.muted(h).children(`${goals.dailyActiveKcalGoal} kcal`),
               ),
             h.view.style({ flexDirection: 'row', flexWrap: 'wrap', gap: m.spacing * 1.5 }).children(
-              Helpers.DAILY_KCAL_PRESETS.map((kcal) =>
-                button(h, {
+              Helpers.DAILY_KCAL_PRESETS.map((kcal) => {
+                const isSelected = goals.dailyActiveKcalGoal === kcal;
+                return button(h, {
                   label: `${kcal}`,
                   accessibleName: `${kcal} active kcal goal`,
-                  variant: goals.dailyActiveKcalGoal === kcal ? 'secondary' : 'outline',
+                  variant: isSelected ? 'outline' : 'ghost',
                   size: 'sm',
+                  ...(isSelected ? { icon: Check } : {}),
                   onPress: mapMsg(
                     Message.UpdatedGoals({
                       goals: { ...goals, dailyActiveKcalGoal: kcal },
                       notice: `Active energy goal set to ${kcal} kcal.`,
                     }),
                   ),
-                }).key(`kcal-${kcal}`),
-              ),
+                }).key(`kcal-${kcal}`);
+              }),
             ),
           ),
         h.view
@@ -391,20 +397,22 @@ function renderGoalsSection<M>(
                 Typography.muted(h).children(`${scheduledWeekdays.length} days/wk`),
               ),
             h.view.style({ flexDirection: 'row', flexWrap: 'wrap', gap: m.spacing * 1.5 }).children(
-              Helpers.WEEKDAY_ORDER.map((entry) =>
-                button(h, {
+              Helpers.WEEKDAY_ORDER.map((entry) => {
+                const isSelected = scheduledWeekdays.includes(entry.day);
+                return button(h, {
                   label: entry.short,
                   accessibleName: `Schedule ${entry.short}`,
-                  variant: scheduledWeekdays.includes(entry.day) ? 'secondary' : 'outline',
+                  variant: isSelected ? 'outline' : 'ghost',
                   size: 'sm',
+                  ...(isSelected ? { icon: Check } : {}),
                   onPress: mapMsg(
                     Message.ToggledScheduleWeekday({
                       day: entry.day,
                       currentDays: [...scheduledWeekdays],
                     }),
                   ),
-                }).key(`goal-day-${entry.day}`),
-              ),
+                }).key(`goal-day-${entry.day}`);
+              }),
             ),
           ),
         h.view
@@ -421,8 +429,9 @@ function renderGoalsSection<M>(
             h.view.style({ flexDirection: 'row', gap: m.spacing * 1.5 }).children(
               button(h, {
                 label: 'lb',
-                variant: goals.weightUnit === 'lb' ? 'secondary' : 'outline',
+                variant: goals.weightUnit === 'lb' ? 'outline' : 'ghost',
                 size: 'sm',
+                ...(goals.weightUnit === 'lb' ? { icon: Check } : {}),
                 onPress: mapMsg(
                   Message.UpdatedGoals({
                     goals: { ...goals, weightUnit: 'lb' },
@@ -431,8 +440,9 @@ function renderGoalsSection<M>(
               }),
               button(h, {
                 label: 'kg',
-                variant: goals.weightUnit === 'kg' ? 'secondary' : 'outline',
+                variant: goals.weightUnit === 'kg' ? 'outline' : 'ghost',
                 size: 'sm',
+                ...(goals.weightUnit === 'kg' ? { icon: Check } : {}),
                 onPress: mapMsg(
                   Message.UpdatedGoals({
                     goals: { ...goals, weightUnit: 'kg' },
