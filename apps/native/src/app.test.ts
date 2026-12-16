@@ -3,6 +3,7 @@ import * as Access from '@repo/access/contract/access';
 import { accessClient } from '@repo/access/runtime/client';
 import { AppRoute } from '@repo/application/ui/routes';
 import * as Fond from '@repo/fond/contract/fond';
+import * as PersonalContract from '@repo/fond/contract/personal';
 import { fondClient } from '@repo/fond/runtime/client';
 import * as Auth from '@repo/identity/ui/auth';
 import * as Notes from '@repo/notes/contract/notes';
@@ -76,6 +77,7 @@ test('native bottom tabs switch routes without Back history and Gallery hides ta
       Fond.mealVotesOf.group(Access.generalSpaceId),
       Fond.mealLogsOf.group(Access.generalSpaceId),
       Fond.shoppingListOf.group(Access.generalSpaceId),
+      PersonalContract.mealPlanOf.group(Access.generalSpaceId),
     ],
     meta: {},
     pending: [],

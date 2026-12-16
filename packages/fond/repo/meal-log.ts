@@ -1,3 +1,5 @@
+import * as Crud from '@repo/fond/contract/crud';
+import type { UpdateMealLogInput } from '@repo/fond/contract/crud';
 import * as Contract from '@repo/fond/contract/fond';
 import type { MealLog } from '@repo/fond/contract/fond';
 import * as RepoSchema from '@repo/fond/repo/schema';
@@ -140,6 +142,33 @@ export function insertMealLog(db: SqlDatabase, row: MealLogRow) {
 export function deleteMealLog(db: SqlDatabase, row: MealLogRow) {
   return db`
     DELETE FROM meal_log
+    WHERE id = ${row.id} AND organization_id = ${row.organizationId}
+    RETURNING id, organization_id, space_id, profile_id, date, meal_slot, title,
+              notes, kcal, protein_g, carbs_g, fat_g, source, created_at, updated_at
+  `.pipe(
+    Effect.flatMap(decodeMealLogRows),
+    Effect.map((rows) => rows.map(fromDbRow)),
+    Effect.flatMap(storedRow('meal_log')),
+  );
+}
+
+export function updateMealLog(
+  db: SqlDatabase,
+  row: MealLogRow,
+  input: UpdateMealLogInput,
+  at: Date,
+) {
+  const edited = Crud.updatedMealLog(toRecord(row), { ...input, at: at.toISOString() });
+  return db`
+    UPDATE meal_log
+    SET meal_slot = ${edited.mealSlot},
+        title = ${edited.title},
+        notes = ${edited.notes},
+        kcal = ${edited.kcal},
+        protein_g = ${edited.proteinG},
+        carbs_g = ${edited.carbsG},
+        fat_g = ${edited.fatG},
+        updated_at = ${new Date(edited.updatedAt).getTime()}
     WHERE id = ${row.id} AND organization_id = ${row.organizationId}
     RETURNING id, organization_id, space_id, profile_id, date, meal_slot, title,
               notes, kcal, protein_g, carbs_g, fat_g, source, created_at, updated_at

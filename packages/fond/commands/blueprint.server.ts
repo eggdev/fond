@@ -1,6 +1,7 @@
 import * as Access from '@repo/access/contract/access';
 import * as Crud from '@repo/fond/contract/crud';
 import * as Contract from '@repo/fond/contract/fond';
+import * as PersonalContract from '@repo/fond/contract/personal';
 import * as RepoCheckin from '@repo/fond/repo/daily-checkin';
 import * as RepoMealVote from '@repo/fond/repo/meal-vote';
 import { serverChange } from '@repo/sync/commands/server-change.server';
@@ -47,5 +48,22 @@ export const castMealVoteServer = serverChange(Contract.castMealVote, {
         RepoMealVote.toRow(record, actor.organizationId),
       );
       return [RepoMealVote.toChange(stored)];
+    }),
+});
+
+/** Removes a weekly meal ballot vote and emits a sync tombstone. */
+export const clearMealVoteServer = serverChange(PersonalContract.clearMealVote, {
+  group: (input, { db, actor }) =>
+    RepoMealVote.findMealVote(db, actor.organizationId, input.id).pipe(
+      Effect.map((vote) => (vote ? Access.spaceGroup.of(vote.spaceId) : null)),
+    ),
+  run: (input, { db, actor, refuse }) =>
+    Effect.gen(function* () {
+      const vote = yield* RepoMealVote.findMealVote(db, actor.organizationId, input.id);
+      if (!vote) {
+        return yield* refuse('not-found', 'This meal vote does not exist.');
+      }
+      const removed = yield* RepoMealVote.deleteMealVote(db, vote);
+      return [RepoMealVote.toDeleteChange(removed)];
     }),
 });

@@ -57,6 +57,10 @@ export default function appConfig({ config }: ConfigContext): FondExpoConfig {
       bundleIdentifier: development ? 'dev.eggdev.fond.dev' : 'dev.eggdev.fond',
       buildNumber: config.ios?.buildNumber ?? '12',
       usesAppleSignIn: true,
+      entitlements: {
+        ...config.ios?.entitlements,
+        'com.apple.developer.healthkit': true,
+      },
       infoPlist: {
         ...baseInfoPlist,
         ITSAppUsesNonExemptEncryption: false,
@@ -64,6 +68,10 @@ export default function appConfig({ config }: ConfigContext): FondExpoConfig {
           'Allow Fond to photograph meals and grocery receipts for automatic tracking.',
         NSPhotoLibraryUsageDescription:
           'Allow Fond to pick meal and grocery receipt photos from your library.',
+        NSHealthShareUsageDescription:
+          'Allow Fond to read your private body weight, steps, sleep, hydration, and activity so your daily targets stay current.',
+        NSHealthUpdateUsageDescription:
+          'Allow Fond to save your private logged nutrition, hydration, weigh-ins, and workouts to Apple Health.',
         ...(development ? { NSAppTransportSecurity: devAppTransportSecurity } : {}),
       },
     },

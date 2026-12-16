@@ -32,19 +32,19 @@ const SECTION_META: Readonly<
   },
   today: {
     title: 'Today',
-    subtitle: 'Daily Blueprint targets, habits and biometrics check-in.',
+    subtitle: 'Adaptive calorie budget, private vitals, and daily habits.',
   },
   meals: {
     title: 'Meals',
-    subtitle: 'Weekly meal ballot ranked by what your pantry unlocks right now.',
+    subtitle: 'Weekly dinner plan and recipes matched to your pantry.',
   },
   train: {
     title: 'Train',
-    subtitle: 'Weekly home strength schedule and exercise targets.',
+    subtitle: 'Active training week, progressive sets, and rest timer.',
   },
   account: {
     title: 'Account & household',
-    subtitle: 'Signed-in session, household invite sharing and Blueprint profiles.',
+    subtitle: 'Apple Health sync, theme preferences, and household targets.',
   },
 };
 

@@ -1,3 +1,5 @@
+import * as Crud from '@repo/fond/contract/crud';
+import type { UpdateShoppingItemInput } from '@repo/fond/contract/crud';
 import * as Contract from '@repo/fond/contract/fond';
 import type { ShoppingListItem } from '@repo/fond/contract/fond';
 import * as RepoSchema from '@repo/fond/repo/schema';
@@ -149,6 +151,30 @@ export function updateShoppingItemChecked(
 export function deleteShoppingItem(db: SqlDatabase, row: ShoppingListItemRow) {
   return db`
     DELETE FROM shopping_list_item
+    WHERE id = ${row.id} AND organization_id = ${row.organizationId}
+    RETURNING id, organization_id, space_id, name, quantity, aisle, checked,
+              note, added_by, created_at, updated_at
+  `.pipe(
+    Effect.flatMap(decodeShoppingRows),
+    Effect.map((rows) => rows.map(fromDbRow)),
+    Effect.flatMap(storedRow('shopping_list_item')),
+  );
+}
+
+export function updateShoppingItem(
+  db: SqlDatabase,
+  row: ShoppingListItemRow,
+  input: UpdateShoppingItemInput,
+  at: Date,
+) {
+  const edited = Crud.updatedShoppingItem(toRecord(row), { ...input, at: at.toISOString() });
+  return db`
+    UPDATE shopping_list_item
+    SET name = ${edited.name},
+        quantity = ${edited.quantity},
+        aisle = ${edited.aisle},
+        note = ${edited.note},
+        updated_at = ${new Date(edited.updatedAt).getTime()}
     WHERE id = ${row.id} AND organization_id = ${row.organizationId}
     RETURNING id, organization_id, space_id, name, quantity, aisle, checked,
               note, added_by, created_at, updated_at

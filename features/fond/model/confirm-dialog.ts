@@ -10,7 +10,7 @@ export const ConfirmMessage = UiSchema.TaggedEnum({
   Confirmed: {},
 });
 
-export const ConfirmEvents = UiSchema.TaggedEnum({
+const ConfirmEvents = UiSchema.TaggedEnum({
   Confirmed: {},
 });
 

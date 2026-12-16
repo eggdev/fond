@@ -17,6 +17,12 @@ import type {
   ShoppingAisle,
   ShoppingListItem,
 } from '@repo/fond/contract/fond';
+import type {
+  MealPlanSlot,
+  PersonalDailyVitals,
+  PersonalWorkoutSession,
+} from '@repo/fond/contract/personal';
+import type { WeightUnit } from '@repo/fond/ui/health-bridge';
 import { Array } from 'effect';
 
 export const ZONE_ORDER: ReadonlyArray<PantryStorage> = ['freezer', 'fridge', 'pantry', 'counter'];
@@ -99,9 +105,17 @@ export type FondViewState = {
   readonly activeProfile: HouseholdProfile | null;
   readonly activeProfileId: string;
   readonly todayDate: string;
+  readonly selectedDate: string;
   readonly weekOf: string;
   readonly todayCheckin: DailyCheckin | null;
   readonly todayMeals: ReadonlyArray<MealLog>;
+  readonly allMealLogs: ReadonlyArray<MealLog>;
+  readonly checkins: ReadonlyArray<DailyCheckin>;
+  readonly personalVitals: ReadonlyArray<PersonalDailyVitals>;
+  readonly personalWorkouts: ReadonlyArray<PersonalWorkoutSession>;
+  readonly mealPlanSlots: ReadonlyArray<MealPlanSlot>;
+  readonly userId: string | null;
+  readonly weightUnit: WeightUnit;
   readonly todayMacros: {
     readonly kcal: number;
     readonly proteinG: number;
@@ -204,7 +218,13 @@ export function deriveFondViewState(input: {
   readonly signedInHint?: string | null | undefined;
   readonly zoneFilter: PantryZoneFilter;
   readonly todayDate: string;
+  readonly selectedDate?: string | null | undefined;
   readonly weekOf: string;
+  readonly userId?: string | null | undefined;
+  readonly weightUnit?: WeightUnit | undefined;
+  readonly personalVitals?: ReadonlyArray<PersonalDailyVitals> | undefined;
+  readonly personalWorkouts?: ReadonlyArray<PersonalWorkoutSession> | undefined;
+  readonly mealPlanSlots?: ReadonlyArray<MealPlanSlot> | undefined;
 }): FondViewState {
   const needsReviewItems = input.pantryItems.filter((item) => item.matchStatus === 'needs-review');
   const confirmedItems = input.pantryItems.filter((item) => item.matchStatus !== 'needs-review');
@@ -234,16 +254,17 @@ export function deriveFondViewState(input: {
     input.profiles,
     input.signedInHint,
   );
+  const selectedDate = input.selectedDate || input.todayDate;
   const activeProfile =
     input.profiles.find((profile) => profile.id === activeProfileId) ?? input.profiles[0] ?? null;
 
   const todayCheckin =
     input.checkins.find(
-      (entry) => entry.profileId === activeProfileId && entry.date === input.todayDate,
+      (entry) => entry.profileId === activeProfileId && entry.date === selectedDate,
     ) ?? null;
 
   const todayMeals = input.mealLogs.filter(
-    (meal) => meal.profileId === activeProfileId && meal.date === input.todayDate,
+    (meal) => meal.profileId === activeProfileId && meal.date === selectedDate,
   );
   let kcal = 0;
   let proteinG = 0;
@@ -291,9 +312,17 @@ export function deriveFondViewState(input: {
     activeProfile,
     activeProfileId,
     todayDate: input.todayDate,
+    selectedDate,
     weekOf: input.weekOf,
     todayCheckin,
     todayMeals,
+    allMealLogs: input.mealLogs,
+    checkins: input.checkins,
+    personalVitals: input.personalVitals ?? [],
+    personalWorkouts: input.personalWorkouts ?? [],
+    mealPlanSlots: input.mealPlanSlots ?? [],
+    userId: input.userId ?? null,
+    weightUnit: input.weightUnit ?? 'lb',
     todayMacros,
     weekVotes,
     recipeMatches,

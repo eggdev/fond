@@ -9,6 +9,7 @@ import * as BlueprintPanels from '@features/fond/native/blueprint-panels';
 import * as Confirm from '@features/fond/native/confirm';
 import type { NativeFondH } from '@features/fond/native/confirm';
 import * as NativePantryPanel from '@features/fond/native/pantry-panel';
+import * as NativeTodayPanel from '@features/fond/native/today-panel';
 import * as NativeTokens from '@repo/design-system/ui/native-tokens';
 import * as NativeAlert from '@repo/design-system/ui/native/alert';
 import { button } from '@repo/design-system/ui/native/button';
@@ -80,7 +81,7 @@ function renderNativeSection(
   loading: { readonly loadingSync: boolean; readonly catalogLoading: boolean },
 ) {
   if (section === 'today') {
-    return BlueprintPanels.nativeTodayPanel(h, model, state, loading);
+    return NativeTodayPanel.nativeTodayPanel(h, model, state, loading);
   }
   if (section === 'meals') {
     return BlueprintPanels.nativeMealsPanel(h, state, loading);

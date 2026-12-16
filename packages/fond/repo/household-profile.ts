@@ -103,6 +103,12 @@ export function toChange(row: HouseholdProfileRow) {
   });
 }
 
+export function toDeleteChange(row: HouseholdProfileRow) {
+  return Change.deleteChange(Contract.householdProfileRecord, toRecord(row), {
+    organizationId: row.organizationId,
+  });
+}
+
 export function findHouseholdProfile(db: SqlDatabase, organizationId: string, id: string) {
   return db`
     SELECT id, organization_id, space_id, name, role, initials, color_slot,
@@ -180,6 +186,21 @@ export function upsertHouseholdProfile(db: SqlDatabase, row: HouseholdProfileRow
       avoid_list_json = excluded.avoid_list_json,
       setup_complete = excluded.setup_complete,
       updated_at = excluded.updated_at
+    RETURNING id, organization_id, space_id, name, role, initials, color_slot,
+              phase, kcal_target, protein_target, carbs_target, fat_target,
+              training_kcal_target, rest_kcal_target, steps_daily, program_id,
+              avoid_list_json, setup_complete, created_at, updated_at
+  `.pipe(
+    Effect.flatMap(decodeProfileRows),
+    Effect.map((rows) => rows.map(fromDbRow)),
+    Effect.flatMap(storedRow('household_profile')),
+  );
+}
+
+export function deleteHouseholdProfile(db: SqlDatabase, row: HouseholdProfileRow) {
+  return db`
+    DELETE FROM household_profile
+    WHERE id = ${row.id} AND organization_id = ${row.organizationId}
     RETURNING id, organization_id, space_id, name, role, initials, color_slot,
               phase, kcal_target, protein_target, carbs_target, fat_target,
               training_kcal_target, rest_kcal_target, steps_daily, program_id,

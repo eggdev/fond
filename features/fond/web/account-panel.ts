@@ -1,6 +1,7 @@
 import * as Messages from '@features/fond/model/fond-messages';
 import type { FondMessageType, FondModelType } from '@features/fond/model/fond-messages';
 import type { FondViewState } from '@features/fond/model/pantry-state';
+import * as ProfileEditorDialog from '@features/fond/web/profile-editor-dialog';
 import * as WebAlert from '@repo/design-system/ui/web/alert';
 import { badge } from '@repo/design-system/ui/web/badge';
 import { button } from '@repo/design-system/ui/web/button';
@@ -12,11 +13,23 @@ import * as WebList from '@repo/design-system/ui/web/list';
 import { sectionHeader } from '@repo/design-system/ui/web/section-header';
 import { skeleton } from '@repo/design-system/ui/web/skeleton';
 import * as Typography from '@repo/design-system/ui/web/typography';
+import type { AppearanceMode, WeightUnit } from '@repo/fond/ui/health-bridge';
 import { Array, Option } from 'effect';
 import type { Html } from 'effect/ui/html';
-import { CheckCircle2, CircleAlert, LogIn, LogOut, UserPlus } from 'lucide';
+import { CheckCircle2, CircleAlert, LogIn, LogOut, Pencil, Share2, UserPlus } from 'lucide';
 
 type FondH = Html.H<FondMessageType>;
+
+const APPEARANCE_MODES: ReadonlyArray<readonly [AppearanceMode, string]> = [
+  ['system', 'System'],
+  ['light', 'Light'],
+  ['dark', 'Dark'],
+];
+
+const WEIGHT_UNITS: ReadonlyArray<readonly [WeightUnit, string]> = [
+  ['lb', 'Pounds (lb)'],
+  ['kg', 'Kilograms (kg)'],
+];
 
 function accountStatusCard(h: FondH, model: FondModelType) {
   const body = () => {
@@ -56,7 +69,7 @@ function accountStatusCard(h: FondH, model: FondModelType) {
         .children(
           badge(h, { label: 'Not signed in', variant: 'outline' }),
           Typography.muted(h).children(
-            'Sign in to sync your pantry, Blueprint and meal ballot across devices.',
+            'Sign in to sync your private vitals and shared kitchen across devices.',
           ),
         ),
       button(h, {
@@ -74,9 +87,111 @@ function accountStatusCard(h: FondH, model: FondModelType) {
       sectionHeader(h, {
         size: 'sm',
         title: 'Signed-in account',
-        description: 'Your session controls cloud sync and shared household access.',
+        description: 'Your session separates private health metrics from shared kitchen data.',
       }),
       body(),
+    ),
+  );
+}
+
+function appleHealthCard(h: FondH, model: FondModelType) {
+  let statusBadge = 'Syncs from iPhone app';
+  if (model.healthAvailable) {
+    statusBadge = model.healthAuthorized ? 'Connected on iOS' : 'Ready to connect';
+  }
+
+  return WebCard.card(h, { size: 'sm' }).children(
+    h.div.class('flex flex-col gap-3').children(
+      h.div.class('flex flex-wrap items-center justify-between gap-2').children(
+        sectionHeader(h, {
+          size: 'sm',
+          title: 'Apple Health',
+          description: 'Personal vitals and workouts stay private to your account.',
+        }),
+        badge(h, {
+          label: statusBadge,
+          dot: model.healthAuthorized,
+          variant: model.healthAuthorized ? 'default' : 'outline',
+          size: 'sm',
+        }),
+      ),
+      model.healthAvailable
+        ? h.div.class('flex flex-wrap items-center justify-between gap-2').children(
+            Typography.muted(h).children(
+              model.healthAuthorized
+                ? 'Sync trailing 7 days of weight, steps, sleep, water, HR, and HRV.'
+                : 'Connect Apple Health to read vitals and log meals & workouts.',
+            ),
+            button(h, {
+              label: model.healthAuthorized ? 'Sync last 7 days' : 'Connect Apple Health',
+              variant: 'secondary',
+              size: 'sm',
+              loading: model.syncingHealth,
+              loadingLabel: 'Syncing',
+              onPress: Messages.FondMessage.RequestedHealthSync({
+                requestAccess: !model.healthAuthorized,
+              }),
+            }),
+          )
+        : Typography.muted(h).children(
+            'Open Fond on iPhone to connect Apple Health. Synced vitals appear automatically on your Today screen here.',
+          ),
+      model.healthSyncError !== null &&
+        WebAlert.alert(h, {
+          variant: 'destructive',
+          size: 'sm',
+          icon: CircleAlert,
+          title: 'Health sync issue',
+          description: model.healthSyncError,
+        }),
+      model.healthSyncBanner !== null &&
+        WebAlert.alert(h, {
+          tone: 'accent',
+          size: 'sm',
+          icon: CheckCircle2,
+          title: 'Apple Health synced',
+          description: model.healthSyncBanner,
+        }),
+    ),
+  );
+}
+
+function preferencesCard(h: FondH, model: FondModelType) {
+  return WebCard.card(h, { size: 'sm' }).children(
+    h.div.class('flex flex-col gap-3').children(
+      sectionHeader(h, {
+        size: 'sm',
+        title: 'Preferences',
+        description: 'Choose your appearance theme and weight display unit.',
+      }),
+      h.div.class('flex flex-wrap items-center justify-between gap-2').children(
+        h.span.class('text-label text-fg').children('Appearance'),
+        h.div.class('flex flex-wrap gap-1.5').children(
+          APPEARANCE_MODES.map(([mode, label]) =>
+            button(h, {
+              label,
+              variant: model.appearance === mode ? 'secondary' : 'outline',
+              size: 'sm',
+              onPress: Messages.FondMessage.SelectedAppearance({ mode }),
+            }).attr('aria-pressed', model.appearance === mode ? 'true' : 'false'),
+          ),
+        ),
+      ),
+      h.div
+        .class('flex flex-wrap items-center justify-between gap-2 border-t border-line pt-3')
+        .children(
+          h.span.class('text-label text-fg').children('Weight unit'),
+          h.div.class('flex flex-wrap gap-1.5').children(
+            WEIGHT_UNITS.map(([unit, label]) =>
+              button(h, {
+                label,
+                variant: model.weightUnit === unit ? 'secondary' : 'outline',
+                size: 'sm',
+                onPress: Messages.FondMessage.SelectedWeightUnit({ unit }),
+              }).attr('aria-pressed', model.weightUnit === unit ? 'true' : 'false'),
+            ),
+          ),
+        ),
     ),
   );
 }
@@ -112,13 +227,25 @@ function householdSharingCard(h: FondH, model: FondModelType) {
                 .class('font-mono text-label font-medium text-fg tabular-nums')
                 .children(household.inviteCode),
             ),
-          copyButton(h, {
-            key: 'fond-household-invite-copy',
-            value: household.inviteCode,
-            label: 'Copy invite code',
-            labels: { copied: 'Copied invite code' },
-          }),
+          h.div.class('flex flex-wrap items-center gap-1.5').children(
+            copyButton(h, {
+              key: 'fond-household-invite-copy',
+              value: household.inviteCode,
+              label: 'Copy invite code',
+              labels: { copied: 'Copied invite code' },
+            }),
+            button(h, {
+              label: 'Share',
+              variant: 'secondary',
+              size: 'sm',
+              icon: Share2,
+              onPress: Messages.FondMessage.ClickedShareInvite({
+                inviteCode: household.inviteCode,
+              }),
+            }),
+          ),
         ),
+      model.shareBanner !== null && Typography.muted(h).children(model.shareBanner),
       Array.isReadonlyArrayNonEmpty(household.members) &&
         h.div.class('flex flex-col gap-1.5').children(
           h.span.class('text-caption text-fg-muted').children('Household accounts'),
@@ -149,8 +276,7 @@ function householdSharingCard(h: FondH, model: FondModelType) {
       sectionHeader(h, {
         size: 'sm',
         title: 'Household sharing',
-        description:
-          'Share your invite code with a partner, or join an existing household to share one kitchen.',
+        description: 'Share one kitchen & meal ballot while keeping personal biometrics separate.',
       }),
       sharingDetails(),
       Option.isSome(model.accountUser) &&
@@ -218,7 +344,7 @@ function addMemberForm(h: FondH, model: FondModelType) {
         size: 'sm',
         title: 'Add household member',
         description:
-          'Each profile gets its own nutrition targets, daily check-ins, ballot votes and training plan.',
+          'Each profile gets custom calorie/macro targets, ballot votes and training plan.',
       }),
       h.div.class('grid grid-cols-1 gap-3 @md:grid-cols-3').children(
         field(h, {
@@ -276,7 +402,7 @@ function householdProfilesCard(h: FondH, model: FondModelType, state: FondViewSt
       sectionHeader(h, {
         size: 'sm',
         title: 'Household profiles',
-        description: 'Choose which Blueprint profile is active for Today, Meals and Train.',
+        description: 'Select the active profile or customize nutrition & training targets.',
       }),
       h.div.class('flex flex-wrap items-center gap-2').children(
         Array.isReadonlyArrayNonEmpty(state.profiles)
@@ -289,6 +415,14 @@ function householdProfilesCard(h: FondH, model: FondModelType, state: FondViewSt
               }).attr('aria-pressed', profile.id === state.activeProfileId ? 'true' : 'false'),
             )
           : badge(h, { label: 'Household', variant: 'outline' }),
+        activeProfile !== null &&
+          button(h, {
+            label: 'Edit targets',
+            variant: 'secondary',
+            size: 'sm',
+            icon: Pencil,
+            onPress: Messages.FondMessage.OpenedProfileEditor({ profileId: activeProfile.id }),
+          }),
         button(h, {
           label: 'Add member',
           variant: 'ghost',
@@ -301,7 +435,7 @@ function householdProfilesCard(h: FondH, model: FondModelType, state: FondViewSt
         h.span
           .class('text-caption text-fg-muted tabular-nums')
           .children(
-            `Active: ${activeProfile.name} · ${activeProfile.kcalTarget} kcal · ${activeProfile.proteinTarget} g protein`,
+            `${activeProfile.name} (${activeProfile.phase.toUpperCase()}) · Train ${activeProfile.trainingKcalTarget} · Rest ${activeProfile.restKcalTarget} kcal · ${activeProfile.proteinTarget}g P · ${activeProfile.stepsDaily.toLocaleString('en-US')} steps`,
           ),
       model.addingMember && addMemberForm(h, model),
     ),
@@ -314,7 +448,10 @@ export function accountPanel(h: FondH, model: FondModelType, state: FondViewStat
     .class('flex flex-col gap-4')
     .children(
       accountStatusCard(h, model),
-      householdSharingCard(h, model),
+      appleHealthCard(h, model),
+      preferencesCard(h, model),
       householdProfilesCard(h, model, state),
+      householdSharingCard(h, model),
+      ProfileEditorDialog.profileEditorDialog(h, model, model.profileEditor, state.profiles.length),
     );
 }

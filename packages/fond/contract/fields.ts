@@ -32,6 +32,9 @@ export const aisleField = Fields.oneOf(
 );
 export const shoppingQuantityField = Fields.text({ max: 60 });
 export const shoppingNoteField = Fields.text({ max: 200 });
+export const vitalsSourceField = Fields.oneOf('healthkit', 'manual', 'agent');
+export const dayKeyField = Fields.text({ max: 32, min: 1 });
+export const setsJsonField = Fields.text({ max: 8000 });
 
 export const pantryFields = {
   itemId: itemIdField,
@@ -107,4 +110,43 @@ export const shoppingListItemFields = {
   checked: 'boolean',
   note: shoppingNoteField,
   addedBy: addedByField,
+} as const;
+
+export const personalVitalsFields = {
+  date: dateField,
+  weightLb: 'number?',
+  bodyFatPct: 'number?',
+  steps: 'integer?',
+  activeKcal: 'integer?',
+  restingKcal: 'integer?',
+  sleepHours: 'number?',
+  waterOz: 'number?',
+  restingHrBpm: 'integer?',
+  hrvMs: 'integer?',
+  creatineDone: 'boolean',
+  workoutDone: 'boolean',
+  zone2Done: 'boolean',
+  source: vitalsSourceField,
+  healthSyncedAt: 'string?',
+} as const;
+
+export const personalWorkoutFields = {
+  date: dateField,
+  programId: programIdField,
+  dayKey: dayKeyField,
+  title: displayNameField,
+  durationMinutes: 'integer',
+  activeKcal: 'integer?',
+  setsJson: setsJsonField,
+  completedAt: 'string',
+  exportedToHealth: 'boolean',
+} as const;
+
+export const mealPlanSlotFields = {
+  weekOf: dateField,
+  dayKey: dayKeyField,
+  mealSlot: mealSlotField,
+  recipeId: recipeIdField,
+  servings: 'integer',
+  assignedBy: addedByField,
 } as const;

@@ -121,6 +121,96 @@ public final class FondNativeModule: Module {
       ]
     }
 
+    Function("setAppearance") { (mode: String) in
+      DispatchQueue.main.async {
+        let style: UIUserInterfaceStyle
+        switch mode {
+        case "light":
+          style = .light
+        case "dark":
+          style = .dark
+        default:
+          style = .unspecified
+        }
+        for scene in UIApplication.shared.connectedScenes {
+          if let windowScene = scene as? UIWindowScene {
+            for window in windowScene.windows {
+              window.overrideUserInterfaceStyle = style
+            }
+          }
+        }
+      }
+    }
+
+    AsyncFunction("shareText") { (text: String) -> Bool in
+      await MainActor.run {
+        guard let root = Self.topViewController() else {
+          return false
+        }
+        let activity = UIActivityViewController(activityItems: [text], applicationActivities: nil)
+        if let popover = activity.popoverPresentationController {
+          popover.sourceView = root.view
+          popover.sourceRect = CGRect(
+            x: root.view.bounds.midX,
+            y: root.view.bounds.midY,
+            width: 1,
+            height: 1
+          )
+        }
+        root.present(activity, animated: true)
+        return true
+      }
+    }
+
+    Function("healthStatus") { () -> [String: Any] in
+      if #available(iOS 16.4, *) {
+        return HealthKitBridge.status()
+      }
+      return ["available": false, "status": "unavailable", "authorized": false]
+    }
+
+    AsyncFunction("requestHealthAccess") { () -> [String: Any] in
+      if #available(iOS 16.4, *) {
+        return await HealthKitBridge.requestAccess()
+      }
+      return ["available": false, "status": "unavailable", "authorized": false]
+    }
+
+    AsyncFunction("readHealthWindow") { (days: Int) -> [[String: Any]] in
+      if #available(iOS 16.4, *) {
+        return await HealthKitBridge.readWindow(days: days)
+      }
+      return []
+    }
+
+    AsyncFunction("writeHealthNutrition") { (payload: [String: Any]) -> Bool in
+      if #available(iOS 16.4, *) {
+        return await HealthKitBridge.writeNutrition(payload)
+      }
+      return false
+    }
+
+    AsyncFunction("writeHealthWater") { (fluidOz: Double, dateIso: String?) -> Bool in
+      if #available(iOS 16.4, *) {
+        return await HealthKitBridge.writeWater(fluidOz: fluidOz, dateIso: dateIso)
+      }
+      return false
+    }
+
+    AsyncFunction("writeHealthWeight") { (weightLb: Double, dateIso: String?) -> Bool in
+      if #available(iOS 16.4, *) {
+        return await HealthKitBridge.writeWeight(weightLb: weightLb, dateIso: dateIso)
+      }
+      return false
+    }
+
+    AsyncFunction("writeHealthWorkout") { (payload: [String: Any]) -> Bool in
+      if #available(iOS 16.4, *) {
+        return await HealthKitBridge.writeWorkout(payload)
+      }
+      return false
+    }
+
     View(TabBarView.self) {
       Events("onSelectTab", "onAction")
 
@@ -154,5 +244,13 @@ public final class FondNativeModule: Module {
       }
     }
     return scenes.flatMap(\.windows).first(where: \.isKeyWindow) ?? scenes.flatMap(\.windows).first
+  }
+
+  private static func topViewController() -> UIViewController? {
+    var controller = keyWindow()?.rootViewController
+    while let presented = controller?.presentedViewController {
+      controller = presented
+    }
+    return controller
   }
 }

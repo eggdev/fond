@@ -2,7 +2,7 @@ import { expect, test } from 'bun:test';
 
 import * as BlueprintServer from '@repo/fond/commands/blueprint.server';
 import * as PantryServer from '@repo/fond/commands/pantry.server';
-import { upsertProfileServer } from '@repo/fond/commands/profiles.server';
+import * as ProfileServer from '@repo/fond/commands/profiles.server';
 import * as Contract from '@repo/fond/contract/fond';
 import * as CheckinRepo from '@repo/fond/repo/daily-checkin';
 import * as ProfileRepo from '@repo/fond/repo/household-profile';
@@ -113,7 +113,7 @@ test('server commands persist pantry, profile, checkin, and meal votes with tomb
       );
       const afterDelete = yield* PantryRepo.findPantryItem(db, actor.organizationId, 'lot-a');
 
-      yield* upsertProfileServer.run(
+      yield* ProfileServer.upsertProfileServer.run(
         {
           id: 'brendan',
           spaceId: 'general',

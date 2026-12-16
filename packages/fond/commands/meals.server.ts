@@ -1,6 +1,7 @@
 import * as Access from '@repo/access/contract/access';
 import * as Crud from '@repo/fond/contract/crud';
 import * as Contract from '@repo/fond/contract/fond';
+import * as PersonalContract from '@repo/fond/contract/personal';
 import * as RepoMealLog from '@repo/fond/repo/meal-log';
 import { serverChange } from '@repo/sync/commands/server-change.server';
 import { Clock, Effect } from 'effect';
@@ -44,5 +45,23 @@ export const deleteMealLogServer = serverChange(Contract.deleteMealLog, {
       }
       const removed = yield* RepoMealLog.deleteMealLog(db, meal);
       return [RepoMealLog.toDeleteChange(removed)];
+    }),
+});
+
+/** Edits title, slot, macros, or notes of an existing logged meal. */
+export const updateMealLogServer = serverChange(PersonalContract.updateMealLog, {
+  group: (input, { db, actor }) =>
+    RepoMealLog.findMealLog(db, actor.organizationId, input.id).pipe(
+      Effect.map((meal) => (meal ? Access.spaceGroup.of(meal.spaceId) : null)),
+    ),
+  run: (input, { db, actor, refuse }) =>
+    Effect.gen(function* () {
+      const meal = yield* RepoMealLog.findMealLog(db, actor.organizationId, input.id);
+      if (!meal) {
+        return yield* refuse('not-found', 'This meal log does not exist.');
+      }
+      const now = new Date(yield* Clock.currentTimeMillis);
+      const updated = yield* RepoMealLog.updateMealLog(db, meal, input, now);
+      return [RepoMealLog.toChange(updated)];
     }),
 });

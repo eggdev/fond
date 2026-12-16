@@ -10,6 +10,11 @@ import type {
   PantryItem,
   ShoppingListItem,
 } from '@repo/fond/contract/fond';
+import type {
+  MealPlanSlot,
+  PersonalDailyVitals,
+  PersonalWorkoutSession,
+} from '@repo/fond/contract/personal';
 import { Option } from 'effect';
 import { AsyncResult } from 'effect/reactivity';
 
@@ -20,6 +25,12 @@ export type FondQuerySnapshot = {
   readonly mealVotes: AsyncResult.AsyncResult<ReadonlyArray<MealVote>, unknown>;
   readonly mealLogs: AsyncResult.AsyncResult<ReadonlyArray<MealLog>, unknown>;
   readonly shoppingList: AsyncResult.AsyncResult<ReadonlyArray<ShoppingListItem>, unknown>;
+  readonly personalVitals: AsyncResult.AsyncResult<ReadonlyArray<PersonalDailyVitals>, unknown>;
+  readonly personalWorkouts: AsyncResult.AsyncResult<
+    ReadonlyArray<PersonalWorkoutSession>,
+    unknown
+  >;
+  readonly mealPlan: AsyncResult.AsyncResult<ReadonlyArray<MealPlanSlot>, unknown>;
   readonly clock: AsyncResult.AsyncResult<
     { readonly todayDate: string; readonly weekOf: string },
     unknown
@@ -165,6 +176,13 @@ export function deriveFondContent(model: FondModelType, queries: FondQuerySnapsh
   const mealVotes = AsyncResult.isSuccess(queries.mealVotes) ? queries.mealVotes.value : [];
   const mealLogs = AsyncResult.isSuccess(queries.mealLogs) ? queries.mealLogs.value : [];
   const shoppingItems = readShoppingItems(queries);
+  const personalVitals = AsyncResult.isSuccess(queries.personalVitals)
+    ? queries.personalVitals.value
+    : [];
+  const personalWorkouts = AsyncResult.isSuccess(queries.personalWorkouts)
+    ? queries.personalWorkouts.value
+    : [];
+  const mealPlanSlots = AsyncResult.isSuccess(queries.mealPlan) ? queries.mealPlan.value : [];
   const { todayDate, weekOf } = readClock(queries);
   const maybeRejection = AsyncResult.isSuccess(queries.rejection)
     ? Option.fromNullishOr(queries.rejection.value)
@@ -182,6 +200,12 @@ export function deriveFondContent(model: FondModelType, queries: FondQuerySnapsh
       mealVotes,
       mealLogs,
       shoppingItems,
+      personalVitals,
+      personalWorkouts,
+      mealPlanSlots,
+      userId: Option.isSome(model.accountUser) ? model.accountUser.value.id : null,
+      weightUnit: model.weightUnit,
+      selectedDate: model.selectedDate,
       catalog: model.catalog,
       selectedProfileId: model.activeProfileId,
       signedInHint: readSignedInHint(model),

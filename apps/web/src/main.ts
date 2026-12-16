@@ -3,6 +3,7 @@ import * as Client from '@repo/application/ui/client';
 import '@/global.css';
 import { AppRoute } from '@repo/application/ui/routes';
 import { showStartFailure } from '@repo/application/ui/web';
+import * as Bridge from '@repo/fond/ui/health-bridge';
 import * as AuthClientRuntime from '@repo/identity/runtime/auth-client';
 import * as Define from '@repo/sync/contract/define';
 import * as Pool from '@repo/sync/runtime/pool';
@@ -28,6 +29,11 @@ function isAuthPath(pathname: string): boolean {
 }
 
 registerServiceWorker();
+
+const savedAppearance = Bridge.readSavedAppearance();
+if (savedAppearance !== 'system') {
+  Bridge.applyAppearance(savedAppearance);
+}
 
 const authClientLayer = AuthClientRuntime.AuthClientWeb('/api/auth', {
   onAuthChanged: (user) => {

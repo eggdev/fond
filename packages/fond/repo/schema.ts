@@ -248,3 +248,114 @@ export type ShoppingListItemRow = {
   readonly createdAt: Date;
   readonly updatedAt: Date;
 };
+
+export const VitalsSourceSchema = Schema.Literals(['healthkit', 'manual', 'agent']);
+export type VitalsSource = typeof VitalsSourceSchema.Type;
+
+/** Raw SQLite row shape for `personal_daily_vitals`. */
+export const PersonalDailyVitalsDbRow = Schema.Struct({
+  id: Schema.String,
+  organization_id: Schema.String,
+  user_id: Schema.String,
+  date: Schema.String,
+  weight_lb: Schema.NullOr(Schema.Number),
+  body_fat_pct: Schema.NullOr(Schema.Number),
+  steps: Schema.NullOr(Schema.Number),
+  active_kcal: Schema.NullOr(Schema.Number),
+  resting_kcal: Schema.NullOr(Schema.Number),
+  sleep_hours: Schema.NullOr(Schema.Number),
+  water_oz: Schema.NullOr(Schema.Number),
+  resting_hr_bpm: Schema.NullOr(Schema.Number),
+  hrv_ms: Schema.NullOr(Schema.Number),
+  creatine_done: Schema.Number,
+  workout_done: Schema.Number,
+  zone2_done: Schema.Number,
+  source: VitalsSourceSchema,
+  health_synced_at: Schema.NullOr(Schema.String),
+  updated_at: Schema.Number,
+});
+export type PersonalDailyVitalsDbRow = typeof PersonalDailyVitalsDbRow.Type;
+
+export type PersonalDailyVitalsRow = {
+  readonly id: string;
+  readonly organizationId: string;
+  readonly userId: string;
+  readonly date: string;
+  readonly weightLb: number | null;
+  readonly bodyFatPct: number | null;
+  readonly steps: number | null;
+  readonly activeKcal: number | null;
+  readonly restingKcal: number | null;
+  readonly sleepHours: number | null;
+  readonly waterOz: number | null;
+  readonly restingHrBpm: number | null;
+  readonly hrvMs: number | null;
+  readonly creatineDone: boolean;
+  readonly workoutDone: boolean;
+  readonly zone2Done: boolean;
+  readonly source: VitalsSource;
+  readonly healthSyncedAt: string | null;
+  readonly updatedAt: Date;
+};
+
+/** Raw SQLite row shape for `personal_workout_session`. */
+export const PersonalWorkoutSessionDbRow = Schema.Struct({
+  id: Schema.String,
+  organization_id: Schema.String,
+  user_id: Schema.String,
+  date: Schema.String,
+  program_id: Schema.String,
+  day_key: Schema.String,
+  title: Schema.String,
+  duration_minutes: Schema.Number,
+  active_kcal: Schema.NullOr(Schema.Number),
+  sets_json: Schema.String,
+  completed_at: Schema.String,
+  exported_to_health: Schema.Number,
+  updated_at: Schema.Number,
+});
+export type PersonalWorkoutSessionDbRow = typeof PersonalWorkoutSessionDbRow.Type;
+
+export type PersonalWorkoutSessionRow = {
+  readonly id: string;
+  readonly organizationId: string;
+  readonly userId: string;
+  readonly date: string;
+  readonly programId: string;
+  readonly dayKey: string;
+  readonly title: string;
+  readonly durationMinutes: number;
+  readonly activeKcal: number | null;
+  readonly setsJson: string;
+  readonly completedAt: string;
+  readonly exportedToHealth: boolean;
+  readonly updatedAt: Date;
+};
+
+/** Raw SQLite row shape for `meal_plan_slot`. */
+export const MealPlanSlotDbRow = Schema.Struct({
+  id: Schema.String,
+  organization_id: Schema.String,
+  space_id: Schema.String,
+  week_of: Schema.String,
+  day_key: Schema.String,
+  meal_slot: MealSlotSchema,
+  recipe_id: Schema.String,
+  servings: Schema.Number,
+  assigned_by: Schema.String,
+  updated_at: Schema.Number,
+});
+export type MealPlanSlotDbRow = typeof MealPlanSlotDbRow.Type;
+
+export type MealPlanSlotRow = {
+  readonly id: string;
+  readonly organizationId: string;
+  readonly spaceId: string;
+  readonly weekOf: string;
+  readonly dayKey: string;
+  readonly mealSlot: MealSlot;
+  readonly recipeId: string;
+  readonly servings: number;
+  readonly assignedBy: string;
+  readonly updatedAt: Date;
+};

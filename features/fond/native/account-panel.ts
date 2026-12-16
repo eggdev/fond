@@ -3,6 +3,7 @@ import type { FondModelType } from '@features/fond/model/fond-messages';
 import type { FondViewState } from '@features/fond/model/pantry-state';
 import * as Confirm from '@features/fond/native/confirm';
 import type { NativeFondH } from '@features/fond/native/confirm';
+import * as NativeProfileEditorModal from '@features/fond/native/profile-editor-modal';
 import * as NativeTokens from '@repo/design-system/ui/native-tokens';
 import * as NativeAlert from '@repo/design-system/ui/native/alert';
 import { badge } from '@repo/design-system/ui/native/badge';
@@ -15,8 +16,20 @@ import { skeleton } from '@repo/design-system/ui/native/skeleton';
 import { text } from '@repo/design-system/ui/native/text';
 import { textField } from '@repo/design-system/ui/native/text-field';
 import * as Typography from '@repo/design-system/ui/native/typography';
+import type { AppearanceMode, WeightUnit } from '@repo/fond/ui/health-bridge';
 import { Array, Option } from 'effect';
-import { CheckCircle2, CircleAlert, LogIn, LogOut, UserPlus } from 'lucide';
+import { CheckCircle2, CircleAlert, LogIn, LogOut, Pencil, Share2, UserPlus } from 'lucide';
+
+const APPEARANCE_MODES: ReadonlyArray<readonly [AppearanceMode, string]> = [
+  ['system', 'System'],
+  ['light', 'Light'],
+  ['dark', 'Dark'],
+];
+
+const WEIGHT_UNITS: ReadonlyArray<readonly [WeightUnit, string]> = [
+  ['lb', 'lb'],
+  ['kg', 'kg'],
+];
 
 function nativeAccountStatusCard(h: NativeFondH, model: FondModelType) {
   const gap = NativeTokens.nativeMetrics.spacing * 2;
@@ -54,7 +67,7 @@ function nativeAccountStatusCard(h: NativeFondH, model: FondModelType) {
     return h.view.style({ gap }).children(
       badge(h, { label: 'Not signed in', variant: 'outline' }),
       Typography.muted(h).children(
-        'Sign in to sync your pantry, Blueprint and meal ballot across devices.',
+        'Sign in to sync your private vitals and shared kitchen across devices.',
       ),
       button(h, {
         label: 'Sign in',
@@ -72,10 +85,94 @@ function nativeAccountStatusCard(h: NativeFondH, model: FondModelType) {
       .children(
         Typography.h4(h).children('Signed-in account'),
         Typography.muted(h).children(
-          'Your session controls cloud sync and shared household access.',
+          'Your session separates private health metrics from shared kitchen data.',
         ),
         body(),
       ),
+  );
+}
+
+function nativeAppleHealthCard(h: NativeFondH, model: FondModelType) {
+  const space = NativeTokens.nativeMetrics.spacing;
+  let statusBadge = 'iPhone only';
+  if (model.healthAvailable) {
+    statusBadge = model.healthAuthorized ? 'Connected' : 'Not connected';
+  }
+
+  return NativeCard.card(h, { size: 'sm' }).children(
+    h.view.style({ gap: space * 2 }).children(
+      h.view
+        .style({ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' })
+        .children(
+          Typography.h4(h).children('Apple Health'),
+          badge(h, {
+            label: statusBadge,
+            dot: model.healthAuthorized,
+            variant: model.healthAuthorized ? 'default' : 'outline',
+            size: 'sm',
+          }),
+        ),
+      Typography.muted(h).children('Personal vitals and workouts stay private to your account.'),
+      model.healthAvailable &&
+        button(h, {
+          label: model.healthAuthorized ? 'Sync last 7 days' : 'Connect Apple Health',
+          variant: 'secondary',
+          size: 'sm',
+          loading: model.syncingHealth,
+          loadingLabel: 'Syncing',
+          onPress: Messages.FondMessage.RequestedHealthSync({
+            requestAccess: !model.healthAuthorized,
+          }),
+        }),
+      model.healthSyncError !== null &&
+        NativeAlert.alert(h, {
+          variant: 'destructive',
+          size: 'sm',
+          icon: CircleAlert,
+          title: 'Health sync issue',
+          description: model.healthSyncError,
+        }),
+      model.healthSyncBanner !== null &&
+        NativeAlert.alert(h, {
+          variant: 'default',
+          tone: 'accent',
+          size: 'sm',
+          icon: CheckCircle2,
+          title: 'Apple Health synced',
+          description: model.healthSyncBanner,
+        }),
+    ),
+  );
+}
+
+function nativePreferencesCard(h: NativeFondH, model: FondModelType) {
+  const space = NativeTokens.nativeMetrics.spacing;
+  return NativeCard.card(h, { size: 'sm' }).children(
+    h.view.style({ gap: space * 2 }).children(
+      Typography.h4(h).children('Preferences'),
+      Typography.muted(h).children('Appearance'),
+      h.view.style({ flexDirection: 'row', flexWrap: 'wrap', gap: space * 1.5 }).children(
+        APPEARANCE_MODES.map(([mode, label]) =>
+          button(h, {
+            label,
+            variant: model.appearance === mode ? 'secondary' : 'outline',
+            size: 'sm',
+            onPress: Messages.FondMessage.SelectedAppearance({ mode }),
+          }),
+        ),
+      ),
+      Typography.muted(h).children('Weight unit'),
+      h.view.style({ flexDirection: 'row', flexWrap: 'wrap', gap: space * 1.5 }).children(
+        WEIGHT_UNITS.map(([unit, label]) =>
+          button(h, {
+            label,
+            variant: model.weightUnit === unit ? 'secondary' : 'outline',
+            size: 'sm',
+            onPress: Messages.FondMessage.SelectedWeightUnit({ unit }),
+          }),
+        ),
+      ),
+    ),
   );
 }
 
@@ -112,13 +209,25 @@ function nativeHouseholdSharingCard(h: NativeFondH, model: FondModelType) {
               Typography.muted(h).children('Household invite code'),
               Typography.inlineCode(h).children(household.inviteCode),
             ),
-          copyButton(h, {
-            key: 'native-fond-household-invite-copy',
-            value: household.inviteCode,
-            label: 'Copy invite code',
-            labels: { copied: 'Copied invite code' },
-          }),
+          h.view.style({ flexDirection: 'row', alignItems: 'center', gap }).children(
+            copyButton(h, {
+              key: 'native-fond-household-invite-copy',
+              value: household.inviteCode,
+              label: 'Copy',
+              labels: { copied: 'Copied' },
+            }),
+            button(h, {
+              label: 'Share',
+              variant: 'secondary',
+              size: 'sm',
+              icon: Share2,
+              onPress: Messages.FondMessage.ClickedShareInvite({
+                inviteCode: household.inviteCode,
+              }),
+            }),
+          ),
         ),
+      model.shareBanner !== null && Typography.muted(h).children(model.shareBanner),
       Array.isReadonlyArrayNonEmpty(household.members) &&
         h.view.style({ gap }).children(
           Typography.muted(h).children('Household accounts'),
@@ -147,7 +256,7 @@ function nativeHouseholdSharingCard(h: NativeFondH, model: FondModelType) {
         .children(
           Typography.h4(h).children('Household sharing'),
           Typography.muted(h).children(
-            'Share your invite code with a partner, or join an existing household to share one kitchen.',
+            'Share one kitchen & meal ballot while keeping personal biometrics separate.',
           ),
         ),
       sharingDetails(),
@@ -271,9 +380,7 @@ function nativeHouseholdProfilesCard(h: NativeFondH, model: FondModelType, state
   return NativeCard.card(h, { size: 'sm' }).children(
     h.view.style({ gap }).children(
       Typography.h4(h).children('Household profiles'),
-      Typography.muted(h).children(
-        'Choose which Blueprint profile is active for Today, Meals and Train.',
-      ),
+      Typography.muted(h).children('Select the active profile or customize its daily targets.'),
       h.view.style({ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap }).children(
         Array.isReadonlyArrayNonEmpty(state.profiles)
           ? state.profiles.map((profile) =>
@@ -285,6 +392,14 @@ function nativeHouseholdProfilesCard(h: NativeFondH, model: FondModelType, state
               }),
             )
           : badge(h, { label: 'Household', variant: 'outline' }),
+        activeProfile !== null &&
+          button(h, {
+            label: 'Edit targets',
+            variant: 'secondary',
+            size: 'sm',
+            icon: Pencil,
+            onPress: Messages.FondMessage.OpenedProfileEditor({ profileId: activeProfile.id }),
+          }),
         button(h, {
           label: 'Add member',
           variant: 'ghost',
@@ -295,7 +410,7 @@ function nativeHouseholdProfilesCard(h: NativeFondH, model: FondModelType, state
       ),
       activeProfile !== null &&
         Typography.muted(h).children(
-          `Active: ${activeProfile.name} · ${activeProfile.kcalTarget} kcal · ${activeProfile.proteinTarget} g protein`,
+          `${activeProfile.name} (${activeProfile.phase.toUpperCase()}) · Train ${activeProfile.trainingKcalTarget} · Rest ${activeProfile.restKcalTarget} kcal · ${activeProfile.proteinTarget}g P`,
         ),
       model.addingMember && nativeAddMemberForm(h, model),
     ),
@@ -308,7 +423,15 @@ export function nativeAccountPanel(h: NativeFondH, model: FondModelType, state: 
     .style({ gap })
     .children(
       nativeAccountStatusCard(h, model),
-      nativeHouseholdSharingCard(h, model),
+      nativeAppleHealthCard(h, model),
+      nativePreferencesCard(h, model),
       nativeHouseholdProfilesCard(h, model, state),
+      nativeHouseholdSharingCard(h, model),
+      NativeProfileEditorModal.nativeProfileEditorModal(
+        h,
+        model,
+        model.profileEditor,
+        state.profiles.length,
+      ),
     );
 }

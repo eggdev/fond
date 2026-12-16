@@ -1,5 +1,6 @@
 import * as Access from '@repo/access/contract/access';
 import * as FondFields from '@repo/fond/contract/fields';
+import * as PersonalContract from '@repo/fond/contract/personal';
 import * as ContractCommand from '@repo/sync/contract/command';
 import * as Define from '@repo/sync/contract/define';
 import * as Fields from '@repo/sync/contract/fields';
@@ -380,6 +381,9 @@ export const fondContract = Define.defineContract('fond', {
     mealVoteRecord,
     mealLogRecord,
     shoppingListItemRecord,
+    PersonalContract.personalDailyVitalsRecord,
+    PersonalContract.personalWorkoutSessionRecord,
+    PersonalContract.mealPlanSlotRecord,
   ],
   commands: [
     addPantryItem,
@@ -393,8 +397,26 @@ export const fondContract = Define.defineContract('fond', {
     addShoppingItem,
     toggleShoppingItem,
     removeShoppingItem,
+    PersonalContract.savePersonalVitals,
+    PersonalContract.logPersonalWorkout,
+    PersonalContract.assignMealPlanSlot,
+    PersonalContract.clearMealPlanSlot,
+    PersonalContract.updateMealLog,
+    PersonalContract.clearMealVote,
+    PersonalContract.updateShoppingItem,
+    PersonalContract.deleteProfile,
   ],
-  loads: [pantryOf, profilesOf, checkinsOf, mealVotesOf, mealLogsOf, shoppingListOf],
+  loads: [
+    pantryOf,
+    profilesOf,
+    checkinsOf,
+    mealVotesOf,
+    mealLogsOf,
+    shoppingListOf,
+    PersonalContract.personalVitalsOf,
+    PersonalContract.personalWorkoutsOf,
+    PersonalContract.mealPlanOf,
+  ],
   jobs: [],
   routes: [
     fondCatalogRoute,

@@ -2,13 +2,20 @@ import type {
   DailyCheckin,
   HouseholdProfile,
   MealLog,
+  MealSlot,
   MealVote,
   PantryItem,
   PantryLevel,
   PantryMatchStatus,
   PantryStorage,
+  ShoppingAisle,
   ShoppingListItem,
 } from '@repo/fond/contract/fond';
+import type {
+  MealPlanSlot,
+  PersonalDailyVitals,
+  PersonalWorkoutSession,
+} from '@repo/fond/contract/personal';
 
 export type AddPantryItemInput = {
   readonly id: string;
@@ -68,6 +75,39 @@ export type AddShoppingItemInput = Omit<ShoppingListItem, 'createdAt' | 'updated
 export type ToggleShoppingItemInput = {
   readonly id: string;
   readonly checked: boolean;
+  readonly at: string;
+};
+
+export type SavePersonalVitalsInput = Omit<PersonalDailyVitals, 'updatedAt'> & {
+  readonly at: string;
+};
+
+export type LogPersonalWorkoutInput = Omit<PersonalWorkoutSession, 'updatedAt'> & {
+  readonly at: string;
+};
+
+export type AssignMealPlanSlotInput = Omit<MealPlanSlot, 'updatedAt'> & {
+  readonly at: string;
+};
+
+export type UpdateMealLogInput = {
+  readonly id: string;
+  readonly mealSlot: MealSlot;
+  readonly title: string;
+  readonly notes: string;
+  readonly kcal: number;
+  readonly proteinG: number;
+  readonly carbsG: number;
+  readonly fatG: number;
+  readonly at: string;
+};
+
+export type UpdateShoppingItemInput = {
+  readonly id: string;
+  readonly name: string;
+  readonly quantity: string;
+  readonly aisle: ShoppingAisle;
+  readonly note: string;
   readonly at: string;
 };
 
@@ -271,4 +311,103 @@ export function deletedShoppingItem(
     return undefined;
   }
   return existing;
+}
+
+/** Upserts private daily vitals while locking the record to its owning userId. */
+export function savedPersonalVitals(
+  existing: PersonalDailyVitals | undefined,
+  input: SavePersonalVitalsInput,
+): PersonalDailyVitals {
+  return {
+    id: input.id,
+    userId: existing ? existing.userId : input.userId,
+    date: input.date,
+    weightLb: input.weightLb ?? null,
+    bodyFatPct: input.bodyFatPct ?? null,
+    steps: input.steps ?? null,
+    activeKcal: input.activeKcal ?? null,
+    restingKcal: input.restingKcal ?? null,
+    sleepHours: input.sleepHours ?? null,
+    waterOz: input.waterOz ?? null,
+    restingHrBpm: input.restingHrBpm ?? null,
+    hrvMs: input.hrvMs ?? null,
+    creatineDone: input.creatineDone,
+    workoutDone: input.workoutDone,
+    zone2Done: input.zone2Done,
+    source: input.source,
+    healthSyncedAt: input.healthSyncedAt ?? null,
+    updatedAt: input.at,
+  };
+}
+
+/** Append-only personal workout creation; repeated ID keeps existing workout unchanged. */
+export function createdPersonalWorkout(
+  existing: PersonalWorkoutSession | undefined,
+  input: LogPersonalWorkoutInput,
+): PersonalWorkoutSession {
+  if (existing !== undefined) {
+    return existing;
+  }
+  return {
+    id: input.id,
+    userId: input.userId,
+    date: input.date,
+    programId: input.programId,
+    dayKey: input.dayKey,
+    title: input.title,
+    durationMinutes: input.durationMinutes,
+    activeKcal: input.activeKcal ?? null,
+    setsJson: input.setsJson,
+    completedAt: input.completedAt,
+    exportedToHealth: input.exportedToHealth,
+    updatedAt: input.at,
+  };
+}
+
+/** Upserts a household meal plan slot while preserving spaceId when present. */
+export function assignedMealPlanSlot(
+  existing: MealPlanSlot | undefined,
+  input: AssignMealPlanSlotInput,
+): MealPlanSlot {
+  return {
+    id: input.id,
+    spaceId: existing ? existing.spaceId : input.spaceId,
+    weekOf: input.weekOf,
+    dayKey: input.dayKey,
+    mealSlot: input.mealSlot,
+    recipeId: input.recipeId,
+    servings: input.servings,
+    assignedBy: input.assignedBy,
+    updatedAt: input.at,
+  };
+}
+
+/** Updates editable fields on an existing logged meal. */
+export function updatedMealLog(existing: MealLog, input: UpdateMealLogInput): MealLog {
+  return {
+    ...existing,
+    mealSlot: input.mealSlot,
+    title: input.title,
+    notes: input.notes,
+    kcal: input.kcal,
+    proteinG: input.proteinG,
+    carbsG: input.carbsG,
+    fatG: input.fatG,
+    updatedAt: input.at,
+  };
+}
+
+/** Updates editable fields on an existing shopping list item. */
+export function updatedShoppingItem(
+  existing: ShoppingListItem,
+  input: UpdateShoppingItemInput,
+): ShoppingListItem {
+  return {
+    ...existing,
+    name: input.name,
+    quantity: input.quantity,
+    aisle: input.aisle,
+    note: input.note,
+    updatedAt: input.at,
+  };
 }

@@ -1,5 +1,6 @@
 import * as Messages from '@features/fond/model/fond-messages';
 import * as Contract from '@repo/fond/contract/fond';
+import * as PersonalContract from '@repo/fond/contract/personal';
 import * as Client from '@repo/sync/ui/client';
 import { Effect, Match, Schema } from 'effect';
 import { Command } from 'effect/ui';
@@ -89,6 +90,115 @@ export const FondMutationAction = Schema.Union([
     carbsTarget: Schema.Number,
     fatTarget: Schema.Number,
     programId: Schema.String,
+  }),
+  Schema.Struct({
+    kind: Schema.Literal('upsert-profile-full'),
+    id: Schema.String,
+    spaceId: Schema.String,
+    name: Schema.String,
+    role: Schema.Literals(['owner', 'member']),
+    initials: Schema.String,
+    colorSlot: Schema.Number,
+    phase: Messages.BlueprintPhaseSchema,
+    kcalTarget: Schema.Number,
+    proteinTarget: Schema.Number,
+    carbsTarget: Schema.Number,
+    fatTarget: Schema.Number,
+    trainingKcalTarget: Schema.Number,
+    restKcalTarget: Schema.Number,
+    stepsDaily: Schema.Number,
+    programId: Schema.String,
+    avoidList: Schema.Array(Schema.String),
+    setupComplete: Schema.Boolean,
+  }),
+  Schema.Struct({
+    kind: Schema.Literal('delete-profile'),
+    id: Schema.String,
+  }),
+  Schema.Struct({
+    kind: Schema.Literal('save-personal-vitals'),
+    id: Schema.String,
+    userId: Schema.String,
+    date: Schema.String,
+    weightLb: Schema.NullOr(Schema.Number),
+    bodyFatPct: Schema.NullOr(Schema.Number),
+    steps: Schema.NullOr(Schema.Number),
+    activeKcal: Schema.NullOr(Schema.Number),
+    restingKcal: Schema.NullOr(Schema.Number),
+    sleepHours: Schema.NullOr(Schema.Number),
+    waterOz: Schema.NullOr(Schema.Number),
+    restingHrBpm: Schema.NullOr(Schema.Number),
+    hrvMs: Schema.NullOr(Schema.Number),
+    creatineDone: Schema.Boolean,
+    workoutDone: Schema.Boolean,
+    zone2Done: Schema.Boolean,
+    source: Messages.VitalsSourceSchema,
+    healthSyncedAt: Schema.NullOr(Schema.String),
+  }),
+  Schema.Struct({
+    kind: Schema.Literal('log-meal'),
+    spaceId: Schema.String,
+    profileId: Schema.String,
+    date: Schema.String,
+    mealSlot: Messages.MealSlotSchema,
+    title: Schema.String,
+    notes: Schema.String,
+    kcal: Schema.Number,
+    proteinG: Schema.Number,
+    carbsG: Schema.Number,
+    fatG: Schema.Number,
+    source: Messages.MealSourceSchema,
+  }),
+  Schema.Struct({
+    kind: Schema.Literal('update-meal-log'),
+    id: Schema.String,
+    mealSlot: Messages.MealSlotSchema,
+    title: Schema.String,
+    notes: Schema.String,
+    kcal: Schema.Number,
+    proteinG: Schema.Number,
+    carbsG: Schema.Number,
+    fatG: Schema.Number,
+  }),
+  Schema.Struct({
+    kind: Schema.Literal('clear-vote'),
+    id: Schema.String,
+  }),
+  Schema.Struct({
+    kind: Schema.Literal('assign-meal-plan-slot'),
+    id: Schema.String,
+    spaceId: Schema.String,
+    weekOf: Schema.String,
+    dayKey: Schema.String,
+    mealSlot: Messages.MealSlotSchema,
+    recipeId: Schema.String,
+    servings: Schema.Number,
+    assignedBy: Schema.String,
+  }),
+  Schema.Struct({
+    kind: Schema.Literal('clear-meal-plan-slot'),
+    id: Schema.String,
+  }),
+  Schema.Struct({
+    kind: Schema.Literal('update-shopping-item'),
+    id: Schema.String,
+    name: Schema.String,
+    quantity: Schema.String,
+    aisle: Messages.ShoppingAisleSchema,
+    note: Schema.String,
+  }),
+  Schema.Struct({
+    kind: Schema.Literal('log-personal-workout'),
+    userId: Schema.String,
+    date: Schema.String,
+    programId: Schema.String,
+    dayKey: Schema.String,
+    title: Schema.String,
+    durationMinutes: Schema.Number,
+    activeKcal: Schema.NullOr(Schema.Number),
+    setsJson: Schema.String,
+    completedAt: Schema.String,
+    exportedToHealth: Schema.Boolean,
   }),
 ]);
 
@@ -189,6 +299,36 @@ export class RunFondMutation extends Command.Service<RunFondMutation>()('fond/Ru
                     avoidList: [],
                     setupComplete: true,
                   });
+                },
+                'upsert-profile-full': ({ kind: _kind, ...input }) => {
+                  pool.run(Contract.upsertProfile, input);
+                },
+                'delete-profile': ({ id }) => {
+                  pool.run(PersonalContract.deleteProfile, { id });
+                },
+                'save-personal-vitals': ({ kind: _kind, ...input }) => {
+                  pool.run(PersonalContract.savePersonalVitals, input);
+                },
+                'log-meal': ({ kind: _kind, ...input }) => {
+                  pool.run(Contract.logMeal, input);
+                },
+                'update-meal-log': ({ kind: _kind, ...input }) => {
+                  pool.run(PersonalContract.updateMealLog, input);
+                },
+                'clear-vote': ({ id }) => {
+                  pool.run(PersonalContract.clearMealVote, { id });
+                },
+                'assign-meal-plan-slot': ({ kind: _kind, ...input }) => {
+                  pool.run(PersonalContract.assignMealPlanSlot, input);
+                },
+                'clear-meal-plan-slot': ({ id }) => {
+                  pool.run(PersonalContract.clearMealPlanSlot, { id });
+                },
+                'update-shopping-item': ({ kind: _kind, ...input }) => {
+                  pool.run(PersonalContract.updateShoppingItem, input);
+                },
+                'log-personal-workout': ({ kind: _kind, ...input }) => {
+                  pool.run(PersonalContract.logPersonalWorkout, input);
                 },
               }),
             );

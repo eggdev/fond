@@ -50,6 +50,7 @@ function fondPage<M>(
     readonly section: Navigation.WorkspaceSection;
     readonly onSignIn: M;
     readonly onSelectProfile: (profileId: string) => M;
+    readonly onSelectSection: (section: Navigation.WorkspaceSection) => M;
     readonly initialPantryTab: FondMessages.PantryTabType | null;
     readonly activeProfileId: string | null;
   },
@@ -64,6 +65,7 @@ function fondPage<M>(
     onEmit: {
       RequestedSignIn: () => options.onSignIn,
       SelectedProfile: ({ profileId }) => options.onSelectProfile(profileId),
+      RequestedSection: ({ section }) => options.onSelectSection(section),
     },
     fallback: (result) =>
       AsyncResult.isFailure(result)
@@ -283,6 +285,7 @@ export const App = Html.component({
           section,
           onSignIn,
           onSelectProfile,
+          onSelectSection,
           initialPantryTab: pantryTab,
           activeProfileId,
         });

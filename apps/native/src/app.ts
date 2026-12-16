@@ -108,6 +108,7 @@ const BroadcastProfile = Command.make(
 const FondRouteMessage = UiSchema.TaggedEnum({
   RequestedSignIn: {},
   SelectedProfile: { profileId: Schema.String },
+  RequestedSection: { section: Fond.FondSection },
 });
 
 const FondRouteScreen = Native.component({
@@ -125,6 +126,7 @@ const FondRouteScreen = Native.component({
   update: {
     RequestedSignIn: ($) => $.run(Router.push(AppRoute, AppRoute.SignIn()).pipe(Command.asNoop)),
     SelectedProfile: ($, { profileId }) => $.run(BroadcastProfile.make({ profileId })),
+    RequestedSection: ($, { section }) => $.run(NavigationUi.SwitchTab.make({ tab: section })),
   },
   view: (h) =>
     FondScreen(h, {
@@ -141,6 +143,7 @@ const FondRouteScreen = Native.component({
       onEmit: {
         RequestedSignIn: () => FondRouteMessage.RequestedSignIn(),
         SelectedProfile: ({ profileId }) => FondRouteMessage.SelectedProfile({ profileId }),
+        RequestedSection: ({ section }) => FondRouteMessage.RequestedSection({ section }),
       },
     }),
 });

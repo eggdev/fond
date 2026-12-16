@@ -1,7 +1,9 @@
 import * as BlueprintServer from '@repo/fond/commands/blueprint.server';
+import * as MealPlanServer from '@repo/fond/commands/meal-plan.server';
 import * as MealsServer from '@repo/fond/commands/meals.server';
 import * as PantryServer from '@repo/fond/commands/pantry.server';
-import { upsertProfileServer } from '@repo/fond/commands/profiles.server';
+import * as PersonalHealthServer from '@repo/fond/commands/personal-health.server';
+import * as ProfileServer from '@repo/fond/commands/profiles.server';
 import * as ShoppingServer from '@repo/fond/commands/shopping.server';
 import * as Contract from '@repo/fond/contract/fond';
 import * as AgentRoutes from '@repo/fond/runtime/agent-routes.server';
@@ -24,14 +26,22 @@ export const fondServer = ServerPackage.serverPackage(Contract.fondContract, {
     PantryServer.addPantryItemServer,
     PantryServer.updatePantryItemServer,
     PantryServer.removePantryItemServer,
-    upsertProfileServer,
+    ProfileServer.upsertProfileServer,
+    ProfileServer.deleteProfileServer,
     BlueprintServer.saveCheckinServer,
     BlueprintServer.castMealVoteServer,
+    BlueprintServer.clearMealVoteServer,
     MealsServer.logMealServer,
+    MealsServer.updateMealLogServer,
     MealsServer.deleteMealLogServer,
     ShoppingServer.addShoppingItemServer,
     ShoppingServer.toggleShoppingItemServer,
+    ShoppingServer.updateShoppingItemServer,
     ShoppingServer.removeShoppingItemServer,
+    PersonalHealthServer.savePersonalVitalsServer,
+    PersonalHealthServer.logPersonalWorkoutServer,
+    MealPlanServer.assignMealPlanSlotServer,
+    MealPlanServer.clearMealPlanSlotServer,
   ],
   jobs: [],
   routes: [

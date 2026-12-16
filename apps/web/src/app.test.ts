@@ -3,6 +3,7 @@ import { afterEach, expect, test } from 'bun:test';
 import * as Access from '@repo/access/contract/access';
 import { AppRoute } from '@repo/application/ui/routes';
 import * as Fond from '@repo/fond/contract/fond';
+import * as PersonalContract from '@repo/fond/contract/personal';
 import * as FondApiOrigin from '@repo/fond/ui/api-origin';
 import type { AuthUser } from '@repo/identity/types/auth';
 import * as Auth from '@repo/identity/ui/auth';
@@ -40,6 +41,7 @@ function createLoadedPool(seedShopping = false) {
       Fond.mealVotesOf.group(Access.generalSpaceId),
       Fond.mealLogsOf.group(Access.generalSpaceId),
       Fond.shoppingListOf.group(Access.generalSpaceId),
+      PersonalContract.mealPlanOf.group(Access.generalSpaceId),
     ],
     meta: {},
     pending: [],
@@ -333,7 +335,7 @@ test('switches Pantry between In stock and Shopping list and renders Today logge
       const text = Locator.textOf(play.root.get(byId('main')));
       expect(text).toContain("Today's meals");
       expect(text).toContain('0 / 2250 kcal · 0 / 175g P · 0g C · 0g F');
-      expect(text).toContain('No meals logged yet');
+      expect(text).toContain('No meals logged for this day yet');
     }),
   );
 });

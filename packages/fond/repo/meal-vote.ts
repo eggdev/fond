@@ -53,6 +53,12 @@ export function toChange(row: MealVoteRow) {
   });
 }
 
+export function toDeleteChange(row: MealVoteRow) {
+  return Change.deleteChange(Contract.mealVoteRecord, toRecord(row), {
+    organizationId: row.organizationId,
+  });
+}
+
 export function findMealVote(db: SqlDatabase, organizationId: string, id: string) {
   return db`
     SELECT id, organization_id, space_id, week_of, profile_id, recipe_id, vote, updated_at
@@ -101,6 +107,18 @@ export function upsertMealVote(db: SqlDatabase, row: MealVoteRow) {
       recipe_id = excluded.recipe_id,
       vote = excluded.vote,
       updated_at = excluded.updated_at
+    RETURNING id, organization_id, space_id, week_of, profile_id, recipe_id, vote, updated_at
+  `.pipe(
+    Effect.flatMap(decodeVoteRows),
+    Effect.map((rows) => rows.map(fromDbRow)),
+    Effect.flatMap(storedRow('meal_vote')),
+  );
+}
+
+export function deleteMealVote(db: SqlDatabase, row: MealVoteRow) {
+  return db`
+    DELETE FROM meal_vote
+    WHERE id = ${row.id} AND organization_id = ${row.organizationId}
     RETURNING id, organization_id, space_id, week_of, profile_id, recipe_id, vote, updated_at
   `.pipe(
     Effect.flatMap(decodeVoteRows),

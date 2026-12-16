@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "digest": "b2a6be6eb946b972",
+  "digest": "a0d94631b101b185",
   "since": null,
   "breaks": [],
   "records": [
@@ -123,6 +123,41 @@
       "groups": ["space:{spaceId}"]
     },
     {
+      "name": "MealPlanSlot",
+      "contract": "fond",
+      "fields": {
+        "assignedBy": {
+          "kind": "string",
+          "min": 0,
+          "max": 80
+        },
+        "dayKey": {
+          "kind": "string",
+          "min": 1,
+          "max": 32
+        },
+        "id": "string",
+        "mealSlot": {
+          "kind": "enum",
+          "values": ["breakfast", "dinner", "lunch", "snack"]
+        },
+        "recipeId": {
+          "kind": "string",
+          "min": 1,
+          "max": 120
+        },
+        "servings": "integer",
+        "spaceId": "string",
+        "updatedAt": "string",
+        "weekOf": {
+          "kind": "string",
+          "min": 1,
+          "max": 20
+        }
+      },
+      "groups": ["space:{spaceId}"]
+    },
+    {
       "name": "MealVote",
       "contract": "fond",
       "fields": {
@@ -230,6 +265,77 @@
         "useBy": "string?"
       },
       "groups": ["space:{spaceId}"]
+    },
+    {
+      "name": "PersonalDailyVitals",
+      "contract": "fond",
+      "fields": {
+        "activeKcal": "integer?",
+        "bodyFatPct": "number?",
+        "creatineDone": "boolean",
+        "date": {
+          "kind": "string",
+          "min": 1,
+          "max": 20
+        },
+        "healthSyncedAt": "string?",
+        "hrvMs": "integer?",
+        "id": "string",
+        "restingHrBpm": "integer?",
+        "restingKcal": "integer?",
+        "sleepHours": "number?",
+        "source": {
+          "kind": "enum",
+          "values": ["agent", "healthkit", "manual"]
+        },
+        "steps": "integer?",
+        "updatedAt": "string",
+        "userId": "string",
+        "waterOz": "number?",
+        "weightLb": "number?",
+        "workoutDone": "boolean",
+        "zone2Done": "boolean"
+      },
+      "groups": ["user:{userId}"]
+    },
+    {
+      "name": "PersonalWorkoutSession",
+      "contract": "fond",
+      "fields": {
+        "activeKcal": "integer?",
+        "completedAt": "string",
+        "date": {
+          "kind": "string",
+          "min": 1,
+          "max": 20
+        },
+        "dayKey": {
+          "kind": "string",
+          "min": 1,
+          "max": 32
+        },
+        "durationMinutes": "integer",
+        "exportedToHealth": "boolean",
+        "id": "string",
+        "programId": {
+          "kind": "string",
+          "min": 0,
+          "max": 80
+        },
+        "setsJson": {
+          "kind": "string",
+          "min": 0,
+          "max": 8000
+        },
+        "title": {
+          "kind": "string",
+          "min": 1,
+          "max": 160
+        },
+        "updatedAt": "string",
+        "userId": "string"
+      },
+      "groups": ["user:{userId}"]
     },
     {
       "name": "ShoppingListItem",
@@ -444,6 +550,50 @@
       }
     },
     {
+      "name": "fond/assign-meal-plan-slot",
+      "contract": "fond",
+      "input": {
+        "assignedBy": {
+          "kind": "string",
+          "min": 0,
+          "max": 80
+        },
+        "at": "now",
+        "dayKey": {
+          "kind": "string",
+          "min": 1,
+          "max": 32
+        },
+        "id": "string",
+        "mealSlot": {
+          "kind": "enum",
+          "values": ["breakfast", "dinner", "lunch", "snack"]
+        },
+        "recipeId": {
+          "kind": "string",
+          "min": 1,
+          "max": 120
+        },
+        "servings": "integer",
+        "spaceId": "string",
+        "weekOf": {
+          "kind": "string",
+          "min": 1,
+          "max": 20
+        }
+      },
+      "waits": "local",
+      "access": "group",
+      "permission": null,
+      "refuses": [],
+      "tool": {
+        "does": "changes",
+        "idempotent": true,
+        "closed": true,
+        "says": "Assign a recipe to a weekly household meal plan slot."
+      }
+    },
+    {
       "name": "fond/cast-meal-vote",
       "contract": "fond",
       "input": {
@@ -482,6 +632,42 @@
       }
     },
     {
+      "name": "fond/clear-meal-plan-slot",
+      "contract": "fond",
+      "input": {
+        "at": "now",
+        "id": "string"
+      },
+      "waits": "local",
+      "access": "group",
+      "permission": null,
+      "refuses": [],
+      "tool": {
+        "does": "removes",
+        "idempotent": true,
+        "closed": true,
+        "says": "Clear a weekly household meal plan slot by ID."
+      }
+    },
+    {
+      "name": "fond/clear-meal-vote",
+      "contract": "fond",
+      "input": {
+        "at": "now",
+        "id": "string"
+      },
+      "waits": "local",
+      "access": "group",
+      "permission": null,
+      "refuses": [],
+      "tool": {
+        "does": "removes",
+        "idempotent": true,
+        "closed": true,
+        "says": "Clear a household profile weekly meal vote by ID."
+      }
+    },
+    {
       "name": "fond/delete-meal-log",
       "contract": "fond",
       "input": {
@@ -497,6 +683,24 @@
         "idempotent": true,
         "closed": true,
         "says": "Delete a logged meal by ID."
+      }
+    },
+    {
+      "name": "fond/delete-profile",
+      "contract": "fond",
+      "input": {
+        "at": "now",
+        "id": "string"
+      },
+      "waits": "local",
+      "access": "group",
+      "permission": null,
+      "refuses": [],
+      "tool": {
+        "does": "removes",
+        "idempotent": true,
+        "closed": true,
+        "says": "Remove a non-last household member profile by ID."
       }
     },
     {
@@ -548,6 +752,54 @@
         "idempotent": true,
         "closed": true,
         "says": "Log a meal with calories and macros for a household profile."
+      }
+    },
+    {
+      "name": "fond/log-personal-workout",
+      "contract": "fond",
+      "input": {
+        "activeKcal": "integer?",
+        "at": "now",
+        "completedAt": "string",
+        "date": {
+          "kind": "string",
+          "min": 1,
+          "max": 20
+        },
+        "dayKey": {
+          "kind": "string",
+          "min": 1,
+          "max": 32
+        },
+        "durationMinutes": "integer",
+        "exportedToHealth": "boolean",
+        "id": "new-id",
+        "programId": {
+          "kind": "string",
+          "min": 0,
+          "max": 80
+        },
+        "setsJson": {
+          "kind": "string",
+          "min": 0,
+          "max": 8000
+        },
+        "title": {
+          "kind": "string",
+          "min": 1,
+          "max": 160
+        },
+        "userId": "string"
+      },
+      "waits": "local",
+      "access": "group",
+      "permission": null,
+      "refuses": [],
+      "tool": {
+        "does": "adds",
+        "idempotent": true,
+        "closed": true,
+        "says": "Log a private completed workout session for the signed-in user."
       }
     },
     {
@@ -624,6 +876,47 @@
       }
     },
     {
+      "name": "fond/save-personal-vitals",
+      "contract": "fond",
+      "input": {
+        "activeKcal": "integer?",
+        "at": "now",
+        "bodyFatPct": "number?",
+        "creatineDone": "boolean",
+        "date": {
+          "kind": "string",
+          "min": 1,
+          "max": 20
+        },
+        "healthSyncedAt": "string?",
+        "hrvMs": "integer?",
+        "id": "string",
+        "restingHrBpm": "integer?",
+        "restingKcal": "integer?",
+        "sleepHours": "number?",
+        "source": {
+          "kind": "enum",
+          "values": ["agent", "healthkit", "manual"]
+        },
+        "steps": "integer?",
+        "userId": "string",
+        "waterOz": "number?",
+        "weightLb": "number?",
+        "workoutDone": "boolean",
+        "zone2Done": "boolean"
+      },
+      "waits": "local",
+      "access": "group",
+      "permission": null,
+      "refuses": [],
+      "tool": {
+        "does": "changes",
+        "idempotent": true,
+        "closed": true,
+        "says": "Save or update private daily vitals, hydration, and habits for the signed-in user."
+      }
+    },
+    {
       "name": "fond/toggle-shopping-item",
       "contract": "fond",
       "input": {
@@ -640,6 +933,42 @@
         "idempotent": true,
         "closed": true,
         "says": "Toggle the checked state of an existing shopping list item."
+      }
+    },
+    {
+      "name": "fond/update-meal-log",
+      "contract": "fond",
+      "input": {
+        "at": "now",
+        "carbsG": "integer",
+        "fatG": "integer",
+        "id": "string",
+        "kcal": "integer",
+        "mealSlot": {
+          "kind": "enum",
+          "values": ["breakfast", "dinner", "lunch", "snack"]
+        },
+        "notes": {
+          "kind": "string",
+          "min": 0,
+          "max": 600
+        },
+        "proteinG": "integer",
+        "title": {
+          "kind": "string",
+          "min": 1,
+          "max": 160
+        }
+      },
+      "waits": "local",
+      "access": "group",
+      "permission": null,
+      "refuses": [],
+      "tool": {
+        "does": "changes",
+        "idempotent": true,
+        "closed": true,
+        "says": "Update an existing logged meal entry."
       }
     },
     {
@@ -708,6 +1037,43 @@
         "idempotent": true,
         "closed": true,
         "says": "Update stock level, storage, quantity, or catalog match on an existing pantry lot."
+      }
+    },
+    {
+      "name": "fond/update-shopping-item",
+      "contract": "fond",
+      "input": {
+        "aisle": {
+          "kind": "enum",
+          "values": ["bakery", "dairy", "frozen", "meat", "other", "pantry", "produce"]
+        },
+        "at": "now",
+        "id": "string",
+        "name": {
+          "kind": "string",
+          "min": 1,
+          "max": 160
+        },
+        "note": {
+          "kind": "string",
+          "min": 0,
+          "max": 200
+        },
+        "quantity": {
+          "kind": "string",
+          "min": 0,
+          "max": 60
+        }
+      },
+      "waits": "local",
+      "access": "group",
+      "permission": null,
+      "refuses": [],
+      "tool": {
+        "does": "changes",
+        "idempotent": true,
+        "closed": true,
+        "says": "Update name, quantity, aisle, or note on an existing shopping list item."
       }
     },
     {
@@ -853,6 +1219,16 @@
       }
     },
     {
+      "name": "fond/meal-plan-of-space",
+      "contract": "fond",
+      "record": "MealPlanSlot",
+      "group": "space",
+      "tool": {
+        "says": "List weekly meal plan slots of a household space.",
+        "fields": ["weekOf", "dayKey", "mealSlot", "recipeId", "servings"]
+      }
+    },
+    {
       "name": "fond/meal-votes-of-space",
       "contract": "fond",
       "record": "MealVote",
@@ -870,6 +1246,26 @@
       "tool": {
         "says": "List the pantry items of a household space.",
         "fields": ["displayName", "storage", "level", "matchStatus"]
+      }
+    },
+    {
+      "name": "fond/personal-vitals-of-user",
+      "contract": "fond",
+      "record": "PersonalDailyVitals",
+      "group": "user",
+      "tool": {
+        "says": "List private daily vitals of the signed-in user.",
+        "fields": ["date", "weightLb", "steps", "sleepHours", "waterOz", "workoutDone"]
+      }
+    },
+    {
+      "name": "fond/personal-workouts-of-user",
+      "contract": "fond",
+      "record": "PersonalWorkoutSession",
+      "group": "user",
+      "tool": {
+        "says": "List private completed workout sessions of the signed-in user.",
+        "fields": ["date", "programId", "dayKey", "title", "durationMinutes"]
       }
     },
     {

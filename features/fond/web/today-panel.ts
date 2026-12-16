@@ -1,242 +1,217 @@
 import * as Messages from '@features/fond/model/fond-messages';
 import type { FondMessageType, FondModelType } from '@features/fond/model/fond-messages';
-import * as UpdateHelpers from '@features/fond/model/fond-update-helpers';
 import type { FondViewState } from '@features/fond/model/pantry-state';
-import * as WebAlert from '@repo/design-system/ui/web/alert';
+import * as TodayState from '@features/fond/model/today-state';
+import type {
+  ResolvedDayVitals,
+  TodayTargets,
+  UpNextCardData,
+} from '@features/fond/model/today-state';
+import * as TodayMealDialog from '@features/fond/web/today-meal-dialog';
+import * as TodayVitals from '@features/fond/web/today-vitals';
+import * as TodayVitalsDialog from '@features/fond/web/today-vitals-dialog';
 import { badge } from '@repo/design-system/ui/web/badge';
 import { button } from '@repo/design-system/ui/web/button';
 import * as WebCard from '@repo/design-system/ui/web/card';
-import * as WebCheckbox from '@repo/design-system/ui/web/checkbox';
-import { field } from '@repo/design-system/ui/web/field';
 import { icon } from '@repo/design-system/ui/web/icon';
 import { iconButton } from '@repo/design-system/ui/web/icon-button';
-import { input } from '@repo/design-system/ui/web/input';
 import * as WebList from '@repo/design-system/ui/web/list';
+import { progress } from '@repo/design-system/ui/web/progress';
+import { ringChart } from '@repo/design-system/ui/web/ring-chart';
 import { sectionHeader } from '@repo/design-system/ui/web/section-header';
 import { skeleton } from '@repo/design-system/ui/web/skeleton';
-import { statCard } from '@repo/design-system/ui/web/stat-card';
 import { switchControl } from '@repo/design-system/ui/web/switch';
 import * as Typography from '@repo/design-system/ui/web/typography';
-import type { DailyCheckin, MealLog } from '@repo/fond/contract/fond';
+import type { MealLog } from '@repo/fond/contract/fond';
 import { Array } from 'effect';
 import type { Html } from 'effect/ui/html';
-import { Check, CircleAlert, Dumbbell, Flame, Footprints, Target, Trash2 } from 'lucide';
+import { ArrowRight, Copy, Pencil, Trash2 } from 'lucide';
 
 type FondH = Html.H<FondMessageType>;
-
-type TodayTargets = {
-  readonly kcalTarget: number;
-  readonly trainingKcal: number;
-  readonly restKcal: number;
-  readonly proteinTarget: number;
-  readonly carbsTarget: number;
-  readonly fatTarget: number;
-  readonly stepsTarget: number;
-  readonly phaseLabel: string;
-  readonly avoidSummary: string;
-};
-
-function readTargets(state: FondViewState): TodayTargets {
-  const profile = state.activeProfile;
-  const kcalTarget = profile?.kcalTarget ?? 2250;
-  return {
-    kcalTarget,
-    trainingKcal: profile?.trainingKcalTarget ?? kcalTarget,
-    restKcal: profile?.restKcalTarget ?? kcalTarget,
-    proteinTarget: profile?.proteinTarget ?? 175,
-    carbsTarget: profile?.carbsTarget ?? 215,
-    fatTarget: profile?.fatTarget ?? 70,
-    stepsTarget: profile?.stepsDaily ?? 8000,
-    phaseLabel: profile ? profile.phase.toUpperCase() : 'CUT',
-    avoidSummary: profile?.avoidList.join(', ') || 'No avoids',
-  };
-}
 
 function todayLoadingState(h: FondH) {
   return h.section
     .attr('role', 'status')
-    .attr('aria-label', 'Today Blueprint')
+    .attr('aria-label', 'Today Cockpit')
     .class('flex flex-col gap-4')
     .children(
+      skeleton(h, { height: 12, className: 'w-full' }),
+      skeleton(h, { height: 40, className: 'w-full' }),
       h.div
-        .class('grid grid-cols-1 gap-3 @md:grid-cols-2 @xl:grid-cols-4')
+        .class('grid grid-cols-1 gap-3 @md:grid-cols-2')
         .children(
-          [0, 1, 2, 3].map((index) =>
-            skeleton(h, { height: 24, className: 'w-full' }).key(`today-stat-skel-${index}`),
-          ),
+          skeleton(h, { height: 28, className: 'w-full' }),
+          skeleton(h, { height: 28, className: 'w-full' }),
         ),
-      skeleton(h, { height: 28, className: 'w-full' }),
       skeleton(h, { height: 32, className: 'w-full' }),
     );
 }
 
-function countCompletedHabits(checkin: DailyCheckin | null): number {
-  if (!checkin) {
-    return 0;
-  }
-  return [
-    checkin.proteinHit,
-    checkin.kcalHit,
-    checkin.creatine,
-    checkin.workoutDone,
-    checkin.zone2Done,
-  ].filter(Boolean).length;
+function dateStripCard(h: FondH, state: FondViewState) {
+  const days = TodayState.buildDateStrip(state.todayDate, state.selectedDate);
+  const viewingPast = state.selectedDate !== state.todayDate;
+
+  return h.div.class('flex flex-wrap items-center justify-between gap-2').children(
+    h.div
+      .attr('role', 'group')
+      .attr('aria-label', 'Select date')
+      .class('flex flex-wrap items-center gap-1.5')
+      .children(
+        days.map((day) =>
+          button(h, {
+            label: `${day.shortLabel} ${day.dayNum}`,
+            accessibleName: `Select ${day.date}`,
+            variant: day.isSelected ? 'secondary' : 'ghost',
+            size: 'sm',
+            onPress: Messages.FondMessage.SelectedDate({ date: day.date }),
+          }).attr('aria-pressed', day.isSelected ? 'true' : 'false'),
+        ),
+      ),
+    viewingPast &&
+      button(h, {
+        label: 'Jump to Today',
+        variant: 'outline',
+        size: 'sm',
+        onPress: Messages.FondMessage.SelectedDate({ date: state.todayDate }),
+      }),
+  );
 }
 
-function todayStatsGrid(h: FondH, state: FondViewState, targets: TodayTargets) {
-  const loggedSteps = state.todayCheckin?.steps;
-  const stepsDescription =
-    loggedSteps !== null && loggedSteps !== undefined
-      ? `Logged ${loggedSteps.toLocaleString('en-US')}`
-      : 'Not logged yet';
-  const programLabel = state.activeProgram?.name ?? state.activeProfile?.programId ?? '4-Day Plan';
-
-  return h.div.class('grid grid-cols-1 gap-3 @md:grid-cols-2 @xl:grid-cols-4').children(
-    statCard(h, {
-      label: 'Daily calories',
-      value: `${targets.kcalTarget} kcal`,
-      description: `Train ${targets.trainingKcal} · Rest ${targets.restKcal}`,
-      icon: Flame,
-    }),
-    statCard(h, {
-      label: 'Protein target',
-      value: `${targets.proteinTarget} g`,
-      description: `Carbs ${targets.carbsTarget}g · Fat ${targets.fatTarget}g`,
-      icon: Target,
-    }),
-    statCard(h, {
-      label: 'Daily steps',
-      value: targets.stepsTarget.toLocaleString('en-US'),
-      description: stepsDescription,
-      icon: Footprints,
-    }),
-    statCard(h, {
-      label: 'Program',
-      value: programLabel,
-      description: targets.avoidSummary,
-      icon: Dumbbell,
+function macroProgressRow(h: FondH, label: string, consumed: number, target: number) {
+  return h.div.class('flex flex-col gap-1').children(
+    h.div
+      .class('flex items-baseline justify-between gap-2 text-caption')
+      .children(
+        h.span.class('font-medium text-fg').children(label),
+        h.span.class('text-fg-muted tabular-nums').children(`${consumed} / ${target} g`),
+      ),
+    progress(h, {
+      value: Math.min(consumed, target),
+      max: Math.max(1, target),
+      label: `${label} target progress`,
+      size: 'sm',
     }),
   );
 }
 
-function todayHabitsCard(h: FondH, checkin: DailyCheckin | null, targets: TodayTargets) {
+function heroNutritionCard(h: FondH, state: FondViewState, targets: TodayTargets) {
+  const { kcal, proteinG, carbsG, fatG } = state.todayMacros;
+  const remaining = targets.kcalTarget - kcal;
+  const centerValue = remaining >= 0 ? `${remaining}` : `+${Math.abs(remaining)}`;
+  const centerLabel = remaining >= 0 ? 'kcal left' : 'kcal over';
+  const scheduleBadge = targets.isTrainingDay ? 'Training day target' : 'Rest day target';
+
+  return WebCard.card(h, { size: 'sm' }).children(
+    h.div.class('flex flex-col gap-4 @md:flex-row @md:items-center @md:justify-between').children(
+      h.div.class('flex items-center gap-4').children(
+        ringChart(h, {
+          size: 132,
+          strokeWidth: 12,
+          data: [
+            {
+              label: 'Calories',
+              value: Math.min(kcal, targets.kcalTarget),
+              maxValue: Math.max(1, targets.kcalTarget),
+              color: remaining < 0 ? '#b91c1c' : '#c2410c',
+            },
+          ],
+          center: { value: centerValue, label: centerLabel },
+          ariaLabel: `${centerValue} ${centerLabel} of ${targets.kcalTarget} calorie target`,
+        }),
+        h.div
+          .class('flex flex-col gap-1.5')
+          .children(
+            badge(h, { label: scheduleBadge, variant: 'secondary', size: 'sm' }),
+            h.span
+              .class('text-title font-medium text-fg tabular-nums')
+              .children(`${kcal} / ${targets.kcalTarget} kcal`),
+            h.span
+              .class('text-caption text-fg-muted')
+              .children(`${targets.phaseLabel} phase · Avoid: ${targets.avoidSummary}`),
+          ),
+      ),
+      h.div
+        .class('flex min-w-0 flex-1 flex-col gap-2.5 max-w-sm')
+        .children(
+          macroProgressRow(h, 'Protein', proteinG, targets.proteinTarget),
+          macroProgressRow(h, 'Carbs', carbsG, targets.carbsTarget),
+          macroProgressRow(h, 'Fat', fatG, targets.fatTarget),
+        ),
+    ),
+  );
+}
+
+function upNextCard(h: FondH, nextUp: UpNextCardData) {
+  return WebCard.card(h, { size: 'sm' }).children(
+    h.div.class('flex flex-wrap items-center justify-between gap-3').children(
+      h.div
+        .class('flex min-w-0 flex-1 flex-col gap-1')
+        .children(
+          badge(h, { label: nextUp.badge, variant: 'outline', size: 'sm' }),
+          h.span.class('text-body font-medium text-fg').children(nextUp.title),
+          h.span.class('text-caption text-fg-muted').children(nextUp.detail),
+        ),
+      nextUp.targetSection !== 'today' &&
+        button(h, {
+          label: nextUp.ctaLabel,
+          icon: ArrowRight,
+          variant: 'primary',
+          size: 'sm',
+          onPress: Messages.FondMessage.RequestedSection({ section: nextUp.targetSection }),
+        }),
+    ),
+  );
+}
+
+function todayHabitsCard(
+  h: FondH,
+  state: FondViewState,
+  vitals: ResolvedDayVitals,
+  targets: TodayTargets,
+) {
+  const auto = TodayState.autoHabitStatus(targets, state.todayMacros);
   return WebCard.card(h, { size: 'sm' }).children(
     h.div.class('flex flex-col gap-3').children(
       sectionHeader(h, {
         size: 'sm',
         title: 'Daily habits',
-        description: 'Each toggle saves locally and syncs across your household.',
+        description: 'Auto-calculated nutrition checks plus your daily training & creatine habits.',
       }),
-      h.div.class('grid grid-cols-1 gap-3 @md:grid-cols-2').children(
-        WebCheckbox.checkbox(h, {
-          key: 'habit-protein',
-          label: `Protein target hit (${targets.proteinTarget} g)`,
-          checked: checkin?.proteinHit ?? false,
-          onToggle: (value) =>
-            Messages.FondMessage.ToggledCheckinHabit({ field: 'proteinHit', value }),
+      h.div.class('flex flex-wrap items-center gap-2').children(
+        badge(h, {
+          label: `Protein hit (${targets.proteinTarget} g)`,
+          dot: auto.proteinHit,
+          variant: auto.proteinHit ? 'default' : 'outline',
+          size: 'sm',
         }),
-        WebCheckbox.checkbox(h, {
-          key: 'habit-kcal',
-          label: `Calorie target hit (${targets.kcalTarget} kcal)`,
-          checked: checkin?.kcalHit ?? false,
-          onToggle: (value) =>
-            Messages.FondMessage.ToggledCheckinHabit({ field: 'kcalHit', value }),
+        badge(h, {
+          label: `Calorie window (${targets.kcalTarget} kcal)`,
+          dot: auto.kcalHit,
+          variant: auto.kcalHit ? 'default' : 'outline',
+          size: 'sm',
         }),
+      ),
+      h.div.class('grid grid-cols-1 gap-3 @md:grid-cols-3').children(
         switchControl(h, {
-          label: 'Creatine taken (5 g)',
-          checked: checkin?.creatine ?? false,
+          label: 'Creatine (5 g)',
+          checked: vitals.creatineDone,
           onToggle: (value) =>
             Messages.FondMessage.ToggledCheckinHabit({ field: 'creatine', value }),
         }),
         switchControl(h, {
-          label: 'Strength workout done',
-          checked: checkin?.workoutDone ?? false,
+          label: 'Strength workout',
+          checked: vitals.workoutDone,
           onToggle: (value) =>
             Messages.FondMessage.ToggledCheckinHabit({ field: 'workoutDone', value }),
         }),
         switchControl(h, {
-          label: 'Zone 2 Peloton ride done',
-          checked: checkin?.zone2Done ?? false,
+          label: 'Zone 2 ride',
+          checked: vitals.zone2Done,
           onToggle: (value) =>
             Messages.FondMessage.ToggledCheckinHabit({ field: 'zone2Done', value }),
         }),
       ),
     ),
-  );
-}
-
-function todayBiometricsCard(
-  h: FondH,
-  model: FondModelType,
-  checkin: DailyCheckin | null,
-  stepsTarget: number,
-) {
-  return WebCard.card(h, { size: 'sm' }).children(
-    h.form
-      .class('flex flex-col gap-3')
-      .on('submit', Messages.FondMessage.SavedCheckinForm(), { preventDefault: true })
-      .children(
-        sectionHeader(h, {
-          size: 'sm',
-          title: 'Biometrics & steps',
-          description: 'Log morning weight and daily step count.',
-        }),
-        h.div.class('grid grid-cols-1 gap-3 @md:grid-cols-2').children(
-          field(h, {
-            htmlFor: 'fond-checkin-weight',
-            label: 'Weight (lb)',
-            children: input(h)
-              .id('fond-checkin-weight')
-              .attrs({
-                type: 'number',
-                step: '0.1',
-                min: '0',
-                inputmode: 'decimal',
-                placeholder: 'e.g. 184.2',
-              })
-              .value(UpdateHelpers.formatBiometricsDraft(model.weightDraft, checkin?.weightLb))
-              .on('input', ({ value }) => Messages.FondMessage.UpdatedWeightDraft({ value })),
-          }),
-          field(h, {
-            htmlFor: 'fond-checkin-steps',
-            label: 'Steps today',
-            children: input(h)
-              .id('fond-checkin-steps')
-              .attrs({
-                type: 'number',
-                min: '0',
-                inputmode: 'numeric',
-                placeholder: `e.g. ${stepsTarget}`,
-              })
-              .value(UpdateHelpers.formatBiometricsDraft(model.stepsDraft, checkin?.steps))
-              .on('input', ({ value }) => Messages.FondMessage.UpdatedStepsDraft({ value })),
-          }),
-        ),
-        model.biometricsError !== null &&
-          WebAlert.alert(h, {
-            variant: 'destructive',
-            size: 'sm',
-            icon: CircleAlert,
-            title: 'Could not save check-in',
-            description: model.biometricsError,
-          }),
-        model.biometricsSaved !== null &&
-          WebAlert.alert(h, {
-            tone: 'accent',
-            size: 'sm',
-            icon: Check,
-            title: 'Check-in saved',
-            description: model.biometricsSaved,
-          }),
-        h.div.class('flex justify-end').children(
-          button(h, {
-            label: 'Save check-in',
-            variant: 'primary',
-            type: 'submit',
-            size: 'sm',
-          }),
-        ),
-      ),
   );
 }
 
@@ -247,28 +222,46 @@ function todayMealRow(h: FondH, meal: MealLog) {
       h.div
         .class('flex min-w-0 flex-1 flex-wrap items-center justify-between gap-2 py-2.5')
         .children(
-          h.div
-            .class('flex min-w-0 flex-1 flex-col gap-1')
-            .children(
-              h.div
-                .class('flex flex-wrap items-center gap-2')
-                .children(
-                  h.span.class('truncate text-body font-medium text-fg').children(meal.title),
-                  badge(h, { label: meal.mealSlot, variant: 'secondary', size: 'sm' }),
-                  badge(h, { label: meal.source, variant: 'outline', size: 'sm' }),
-                ),
-              h.span
-                .class('text-caption text-fg-muted tabular-nums')
-                .children(
-                  `${meal.kcal} kcal · ${meal.proteinG}g P · ${meal.carbsG}g C · ${meal.fatG}g F`,
-                ),
+          h.div.class('flex min-w-0 flex-1 flex-col gap-1').children(
+            h.div.class('flex flex-wrap items-center gap-2').children(
+              h.span.class('truncate text-body font-medium text-fg').children(meal.title),
+              badge(h, {
+                label: TodayState.humanMealSlot(meal.mealSlot),
+                variant: 'secondary',
+                size: 'sm',
+              }),
+              badge(h, {
+                label: TodayState.humanMealSource(meal.source),
+                variant: 'outline',
+                size: 'sm',
+              }),
             ),
-          iconButton(h, {
-            variant: 'ghost',
-            size: 'sm',
-            ariaLabel: `Remove ${meal.title}`,
-            onPress: Messages.FondMessage.DeletedMealLog({ id: meal.id }),
-          }).children(icon(h, { icon: Trash2, size: 16 })),
+            h.span
+              .class('text-caption text-fg-muted tabular-nums')
+              .children(
+                `${meal.kcal} kcal · ${meal.proteinG}g P · ${meal.carbsG}g C · ${meal.fatG}g F`,
+              ),
+          ),
+          h.div.class('flex items-center gap-1').children(
+            iconButton(h, {
+              variant: 'ghost',
+              size: 'sm',
+              ariaLabel: `Edit ${meal.title}`,
+              onPress: Messages.FondMessage.OpenedEditMeal({ id: meal.id }),
+            }).children(icon(h, { icon: Pencil, size: 16 })),
+            iconButton(h, {
+              variant: 'ghost',
+              size: 'sm',
+              ariaLabel: `Repeat ${meal.title}`,
+              onPress: Messages.FondMessage.RepeatedMealLog({ id: meal.id }),
+            }).children(icon(h, { icon: Copy, size: 16 })),
+            iconButton(h, {
+              variant: 'ghost',
+              size: 'sm',
+              ariaLabel: `Remove ${meal.title}`,
+              onPress: Messages.FondMessage.DeletedMealLog({ id: meal.id }),
+            }).children(icon(h, { icon: Trash2, size: 16 })),
+          ),
         ),
     );
 }
@@ -286,7 +279,7 @@ function todayMealsCard(h: FondH, state: FondViewState, targets: TodayTargets) {
       }),
       Array.isReadonlyArrayEmpty(state.todayMeals)
         ? Typography.muted(h).children(
-            'No meals logged yet — use Quick actions (+) to snap a meal photo or ask Fond Agent.',
+            'No meals logged for this day yet. Use + Quick actions to log a photo, paste, or recipe.',
           )
         : WebList.list(h).children(...state.todayMeals.map((meal) => todayMealRow(h, meal))),
     ),
@@ -302,32 +295,40 @@ export function todayPanel(
   if (loadingSync) {
     return todayLoadingState(h);
   }
-  const targets = readTargets(state);
-  const completedHabits = countCompletedHabits(state.todayCheckin);
-  const name = state.activeProfile?.name ?? 'Household';
+  const targets = TodayState.resolveDailyTargets(
+    state.activeProfile,
+    state.activeProgram,
+    state.selectedDate,
+  );
+  const vitals = TodayState.resolveDayVitals({
+    userId: state.userId,
+    date: state.selectedDate,
+    personalVitals: state.personalVitals,
+    checkin: state.todayCheckin,
+  });
+  const nextUp = TodayState.resolveUpNextCard({
+    targets,
+    vitals,
+    dayMeals: state.todayMeals,
+    macros: state.todayMacros,
+    mealPlanSlots: state.mealPlanSlots,
+    weekOf: state.weekOf,
+    selectedDate: state.selectedDate,
+    recipeMatches: state.recipeMatches,
+    workouts: state.personalWorkouts,
+  });
 
   return h.section
-    .attr('aria-label', 'Today Blueprint')
+    .attr('aria-label', 'Today Cockpit')
     .class('flex flex-col gap-4')
     .children(
-      h.div.class('flex flex-wrap items-center justify-between gap-2').children(
-        sectionHeader(h, {
-          size: 'sm',
-          title: `${name} · 90-Day Blueprint`,
-          description: `Daily check-in for ${state.todayDate}`,
-        }),
-        h.div
-          .class('flex items-center gap-2')
-          .children(
-            badge(h, { label: targets.phaseLabel, variant: 'secondary' }),
-            h.span
-              .class('text-caption text-fg-muted tabular-nums')
-              .children(`${completedHabits}/5 habits`),
-          ),
-      ),
-      todayStatsGrid(h, state, targets),
+      dateStripCard(h, state),
+      heroNutritionCard(h, state, targets),
+      upNextCard(h, nextUp),
+      TodayVitals.todayVitalsSection(h, model, state, vitals, targets),
+      todayHabitsCard(h, state, vitals, targets),
       todayMealsCard(h, state, targets),
-      todayHabitsCard(h, state.todayCheckin, targets),
-      todayBiometricsCard(h, model, state.todayCheckin, targets.stepsTarget),
+      TodayVitalsDialog.todayVitalsDialog(h, model, state, vitals),
+      TodayMealDialog.todayMealDialog(h, model.mealEditor),
     );
 }

@@ -21,6 +21,9 @@ export const PantryLevelSchema = Schema.Literals(['full', 'mostly', 'half', 'low
 export const MealVoteSchema = Schema.Literals(['yes', 'no', 'craving']);
 export const BlueprintPhaseSchema = Schema.Literals(['cut', 'recomp', 'bulk', 'maintain']);
 export const CatalogStatusSchema = Schema.Literals(['loading', 'ready', 'error']);
+export const AppearanceModeSchema = Schema.Literals(['system', 'light', 'dark']);
+export const WeightUnitSchema = Schema.Literals(['lb', 'kg']);
+export const VitalsSourceSchema = Schema.Literals(['healthkit', 'manual', 'agent']);
 
 export const PantryStorageSchema = Schema.Literals(['freezer', 'fridge', 'pantry', 'counter']);
 export const PantryMatchStatusSchema = Schema.Literals(['verified', 'needs-review', 'custom']);
@@ -80,7 +83,7 @@ export const UndoShoppingPayload = Schema.Struct({
   addedBy: Schema.String,
 });
 
-export const UndoSnapshotSchema = Schema.Union([
+const UndoSnapshotSchema = Schema.Union([
   Schema.Struct({
     kind: Schema.Literal('meal-log'),
     label: Schema.String,
@@ -97,7 +100,6 @@ export const UndoSnapshotSchema = Schema.Union([
     item: UndoShoppingPayload,
   }),
 ]);
-export type UndoSnapshotType = typeof UndoSnapshotSchema.Type;
 
 export const FondCatalogSchema = Schema.declare(CatalogTypes.isFondCatalogPayload);
 
@@ -159,9 +161,85 @@ export const FondMessage = UiSchema.TaggedEnum({
   SubmittedJoinHousehold: {},
   AccountJoinSucceeded: { organizationId: Schema.String },
   AccountJoinFailed: { error: Schema.String },
+  SelectedDate: { date: Schema.String },
+  RequestedSection: { section: Schema.Literals(['today', 'pantry', 'meals', 'train', 'account']) },
+  OpenedVitalsModal: {},
+  ClosedVitalsModal: {},
+  UpdatedVitalsDraft: { field: Schema.Literals(['sleep', 'water']), value: Schema.String },
+  AddedWaterOz: { deltaOz: Schema.Number },
+  RequestedHealthSync: { requestAccess: Schema.Boolean },
+  HealthSyncFinished: {
+    available: Schema.Boolean,
+    authorized: Schema.Boolean,
+    status: Schema.String,
+    syncedDays: Schema.Number,
+    error: Schema.NullOr(Schema.String),
+  },
+  HealthPreferencesApplied: {},
+  SelectedAppearance: { mode: AppearanceModeSchema },
+  SelectedWeightUnit: { unit: WeightUnitSchema },
+  ClickedShareInvite: { inviteCode: Schema.String },
+  ShareInviteFinished: { message: Schema.String },
+  OpenedEditMeal: { id: Schema.String },
+  ClosedEditMeal: {},
+  UpdatedMealSlot: { slot: MealSlotSchema },
+  UpdatedMealDraft: {
+    field: Schema.Literals(['title', 'kcal', 'protein', 'carbs', 'fat', 'notes']),
+    value: Schema.String,
+  },
+  SavedEditMeal: {},
+  RepeatedMealLog: { id: Schema.String },
+  OpenedProfileEditor: { profileId: Schema.String },
+  ClosedProfileEditor: {},
+  UpdatedProfilePhase: { phase: BlueprintPhaseSchema },
+  UpdatedProfileDraft: {
+    field: Schema.Literals([
+      'name',
+      'trainingKcal',
+      'restKcal',
+      'protein',
+      'carbs',
+      'fat',
+      'steps',
+      'programId',
+      'avoids',
+    ]),
+    value: Schema.String,
+  },
+  SavedProfileEditor: {},
+  RemovedProfile: { profileId: Schema.String },
 });
 
 export type FondMessageType = typeof FondMessage.Type;
+
+export const MealEditorDraftSchema = Schema.Struct({
+  id: Schema.String,
+  title: Schema.String,
+  slot: MealSlotSchema,
+  kcal: Schema.String,
+  protein: Schema.String,
+  carbs: Schema.String,
+  fat: Schema.String,
+  notes: Schema.String,
+  error: Schema.NullOr(Schema.String),
+});
+export type MealEditorDraft = typeof MealEditorDraftSchema.Type;
+
+export const ProfileEditorDraftSchema = Schema.Struct({
+  id: Schema.String,
+  name: Schema.String,
+  phase: BlueprintPhaseSchema,
+  trainingKcal: Schema.String,
+  restKcal: Schema.String,
+  protein: Schema.String,
+  carbs: Schema.String,
+  fat: Schema.String,
+  steps: Schema.String,
+  programId: Schema.String,
+  avoids: Schema.String,
+  error: Schema.NullOr(Schema.String),
+});
+export type ProfileEditorDraft = typeof ProfileEditorDraftSchema.Type;
 
 export const FondModel = Schema.Struct({
   activeProfileId: Schema.String,
@@ -201,6 +279,21 @@ export const FondModel = Schema.Struct({
   joinHouseholdSuccess: Schema.NullOr(Schema.String),
   undoBanner: Schema.NullOr(UndoSnapshotSchema),
   dismissedRejection: Schema.NullOr(Schema.String),
+  selectedDate: Schema.NullOr(Schema.String),
+  appearance: AppearanceModeSchema,
+  weightUnit: WeightUnitSchema,
+  healthAvailable: Schema.Boolean,
+  healthAuthorized: Schema.Boolean,
+  healthStatusLabel: Schema.String,
+  syncingHealth: Schema.Boolean,
+  healthSyncBanner: Schema.NullOr(Schema.String),
+  healthSyncError: Schema.NullOr(Schema.String),
+  shareBanner: Schema.NullOr(Schema.String),
+  vitalsModalOpen: Schema.Boolean,
+  vitalsSleepDraft: Schema.NullOr(Schema.String),
+  vitalsWaterDraft: Schema.NullOr(Schema.String),
+  mealEditor: Schema.NullOr(MealEditorDraftSchema),
+  profileEditor: Schema.NullOr(ProfileEditorDraftSchema),
 });
 
 export type FondModelType = typeof FondModel.Type;
@@ -243,4 +336,19 @@ export const initialFondModel: FondModelType = {
   joinHouseholdSuccess: null,
   undoBanner: null,
   dismissedRejection: null,
+  selectedDate: null,
+  appearance: 'system',
+  weightUnit: 'lb',
+  healthAvailable: false,
+  healthAuthorized: false,
+  healthStatusLabel: 'unavailable',
+  syncingHealth: false,
+  healthSyncBanner: null,
+  healthSyncError: null,
+  shareBanner: null,
+  vitalsModalOpen: false,
+  vitalsSleepDraft: null,
+  vitalsWaterDraft: null,
+  mealEditor: null,
+  profileEditor: null,
 };

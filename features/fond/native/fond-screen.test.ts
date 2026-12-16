@@ -251,7 +251,7 @@ test("the today section renders Today's meals empty state, live macro totals, an
         expect(
           play.root.all(
             Locator.text(
-              'No meals logged yet — tap + below to snap a meal photo or ask Fond Agent.',
+              'No meals logged for this day yet. Tap + below to log a photo, paste, or recipe.',
               { exact: true },
             ),
           ),
@@ -275,25 +275,40 @@ test("the today section renders Today's meals empty state, live macro totals, an
         expect(play.root.all(Locator.text('Chicken rice bowl', { exact: true }))).toHaveLength(1);
         expect(
           play.root.all(
-            Locator.text('540 / 2250 kcal · 48 / 175g P · C 52g · F 14g', { exact: true }),
+            Locator.text('540 / 2250 kcal · 48 / 175g P · 52g C · 14g F', { exact: true }),
           ),
         ).toHaveLength(1);
         expect(
           play.root.all(Locator.text('540 kcal · 48g P · 52g C · 14g F', { exact: true })),
         ).toHaveLength(1);
 
-        yield* play.fire(buttonByLabel('Remove Chicken rice bowl'), 'press', {});
+        // Repeat logs a second copy cleanly
+        yield* play.fire(buttonByLabel('Repeat Chicken rice bowl'), 'press', {});
         yield* TestHost.settle;
-        expect(pool.ids(Contract.mealLogRecord)).toHaveLength(0);
-        expect(play.root.all(Locator.text('Chicken rice bowl', { exact: true }))).toHaveLength(0);
+        expect(pool.ids(Contract.mealLogRecord)).toHaveLength(2);
+
+        // Remove the second meal and verify Undo restores it
+        yield* play.fire(
+          Locator.make('first remove Chicken rice bowl', (root) => {
+            const button = Locator.elements(root).find(
+              (node) =>
+                node.props?.['accessibilityRole'] === 'button' &&
+                node.props?.['accessibilityLabel'] === 'Remove Chicken rice bowl',
+            );
+            return button ? [button] : [];
+          }),
+          'press',
+          {},
+        );
+        yield* TestHost.settle;
+        expect(pool.ids(Contract.mealLogRecord)).toHaveLength(1);
         expect(
           play.root.all(Locator.text('Removed "Chicken rice bowl".', { exact: true })),
         ).toHaveLength(1);
 
         yield* play.fire(buttonByLabel('Undo'), 'press', {});
         yield* TestHost.settle;
-        expect(pool.ids(Contract.mealLogRecord)).toHaveLength(1);
-        expect(play.root.all(Locator.text('Chicken rice bowl', { exact: true }))).toHaveLength(1);
+        expect(pool.ids(Contract.mealLogRecord)).toHaveLength(2);
       }),
     ).pipe(
       Effect.provide(

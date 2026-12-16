@@ -2,63 +2,43 @@ import * as AccountCommands from '@features/fond/model/account-commands';
 import { AddPantryLines } from '@features/fond/model/add-pantry-lines';
 import * as AddShopping from '@features/fond/model/add-shopping-lines';
 import { CheckinsQuery } from '@features/fond/model/checkins-query';
+import * as FondDefMod from '@features/fond/model/fond-def';
+import type { FondUpdate } from '@features/fond/model/fond-def';
+import * as ExtraUpdate from '@features/fond/model/fond-extra-update';
 import * as Messages from '@features/fond/model/fond-messages';
 import * as FondMutations from '@features/fond/model/fond-mutations';
 import * as UpdateHelpers from '@features/fond/model/fond-update-helpers';
+import * as HealthCommands from '@features/fond/model/health-commands';
 import { LoadAccountInfo } from '@features/fond/model/load-account-info';
 import { LoadCatalog } from '@features/fond/model/load-catalog';
 import { LoadFondGroups } from '@features/fond/model/load-fond-groups';
 import { MealLogsQuery } from '@features/fond/model/meal-logs-query';
+import { MealPlanQuery } from '@features/fond/model/meal-plan-query';
 import { MealVotesQuery } from '@features/fond/model/meal-votes-query';
 import { MoveCheckedToPantry } from '@features/fond/model/move-checked-to-pantry';
 import { PantryItemsQuery } from '@features/fond/model/pantry-items-query';
+import { PersonalVitalsQuery } from '@features/fond/model/personal-vitals-query';
+import { PersonalWorkoutsQuery } from '@features/fond/model/personal-workouts-query';
 import { ProfilesQuery } from '@features/fond/model/profiles-query';
 import { SeedHousehold } from '@features/fond/model/seed-household';
 import { ShoppingListQuery } from '@features/fond/model/shopping-list-query';
 import * as TodayClock from '@features/fond/model/today-clock-query';
-import * as Access from '@repo/access/contract/access';
-import type { Update } from '@repo/application/ui/update';
+import * as TodayHandlers from '@features/fond/model/today-handlers';
+import * as Bridge from '@repo/fond/ui/health-bridge';
 import { FondQueriesLayer } from '@repo/fond/ui/queries';
 import { LastRejection } from '@repo/sync/ui/last-rejection';
-import { Array, Layer, Schema, Stream } from 'effect';
-import { Component, Subscription, UiSchema } from 'effect/ui';
+import { Array, Layer, Option, Stream } from 'effect';
+import type { Component } from 'effect/ui';
+import { Subscription } from 'effect/ui';
 
-const SPACE_ID = Access.generalSpaceId;
+const { SPACE_ID } = FondDefMod;
 const mutate = (action: typeof FondMutations.FondMutationAction.Type) =>
   FondMutations.RunFondMutation.make({ action });
+const healthCmd = (action: typeof HealthCommands.HealthCommandAction.Type) =>
+  HealthCommands.RunHealthAction.make({ action });
 
-export const FondSection = Schema.Literals(['today', 'pantry', 'meals', 'train', 'account']);
-export type FondSectionType = typeof FondSection.Type;
-
-export const FondEvents = UiSchema.TaggedEnum({
-  RequestedSignIn: {},
-  SelectedProfile: { profileId: Schema.String },
-});
-
-export const fondDefinition = {
-  name: 'FondScreen',
-  props: Schema.Struct({
-    section: Schema.optional(FondSection),
-    initialPantryTab: Schema.optional(Messages.PantryTabSchema),
-    activeProfileId: Schema.optional(Schema.String),
-  }),
-  model: Messages.FondModel,
-  message: Messages.FondMessage,
-  events: FondEvents,
-  queries: {
-    pantry: { query: PantryItemsQuery, args: () => ({ spaceId: SPACE_ID }) },
-    profiles: { query: ProfilesQuery, args: () => ({ spaceId: SPACE_ID }) },
-    checkins: { query: CheckinsQuery, args: () => ({ spaceId: SPACE_ID }) },
-    mealVotes: { query: MealVotesQuery, args: () => ({ spaceId: SPACE_ID }) },
-    mealLogs: { query: MealLogsQuery, args: () => ({ spaceId: SPACE_ID }) },
-    shoppingList: { query: ShoppingListQuery, args: () => ({ spaceId: SPACE_ID }) },
-    clock: { query: TodayClock.TodayClockQuery, args: () => ({}) },
-    rejection: { query: LastRejection, args: () => ({}) },
-  },
-};
-
-const FondDef = Component.define(fondDefinition);
-type FondUpdate = Update<typeof FondDef>;
+export const { FondSection, FondEvents, fondDefinition, FondDef } = FondDefMod;
+export type FondSectionType = FondDefMod.FondSectionType;
 type FondQueries = Component.Helper<typeof FondDef>['queries'];
 type Msg = typeof Messages.FondMessage.cases;
 
@@ -67,16 +47,24 @@ export function fondContent(model: Messages.FondModelType, queries: FondQueries)
 }
 
 export const fondLogic = {
-  init: FondDef.init(($) =>
-    $.set({
+  init: FondDef.init(($) => {
+    const health = Bridge.readHealthStatus();
+    const appearance = Bridge.readSavedAppearance();
+    const weightUnit = Bridge.readSavedWeightUnit();
+    return $.set({
       ...Messages.initialFondModel,
       pantryTab: $.props.initialPantryTab ?? 'stock',
       activeProfileId: $.props.activeProfileId ?? '',
+      appearance,
+      weightUnit,
+      healthAvailable: health.available,
+      healthAuthorized: health.authorized,
+      healthStatusLabel: health.status,
     })
       .run(LoadFondGroups.make({ spaceId: SPACE_ID }))
       .run(LoadCatalog.make({}))
-      .run(LoadAccountInfo.make({})),
-  ),
+      .run(LoadAccountInfo.make({}));
+  }),
 
   subscriptions: FondDef.subscriptions(({ props }) => {
     const tab = props.initialPantryTab;
@@ -249,33 +237,31 @@ export const fondLogic = {
     SeedFinished: ($: FondUpdate, { error }: { readonly error: string | null }) =>
       $.evolve({ seeding: false, seedError: error }),
     ToggledCheckinHabit: ($: FondUpdate, { field, value }: Msg['ToggledCheckinHabit']['Type']) => {
-      const snapshot = UpdateHelpers.readCheckinSnapshot(
-        $.queries,
-        $.model.activeProfileId,
-        UpdateHelpers.readSignedInHint($.model),
-      );
-      return $.run(mutate(UpdateHelpers.buildHabitCheckinAction(SPACE_ID, snapshot, field, value)));
+      const ctx = TodayHandlers.readDayVitalsContext($.model, $.queries);
+      return $.run(mutate(TodayHandlers.buildHabitMutation(SPACE_ID, ctx, field, value)));
     },
     UpdatedWeightDraft: ($: FondUpdate, { value }: { readonly value: string }) =>
       $.evolve({ weightDraft: value, biometricsError: null, biometricsSaved: null }),
     UpdatedStepsDraft: ($: FondUpdate, { value }: { readonly value: string }) =>
       $.evolve({ stepsDraft: value, biometricsError: null, biometricsSaved: null }),
     SavedCheckinForm: ($: FondUpdate) => {
-      const snapshot = UpdateHelpers.readCheckinSnapshot(
-        $.queries,
-        $.model.activeProfileId,
-        UpdateHelpers.readSignedInHint($.model),
-      );
-      const parsed = UpdateHelpers.parseBiometricsSubmission(SPACE_ID, snapshot, $.model);
+      const ctx = TodayHandlers.readDayVitalsContext($.model, $.queries);
+      const parsed = TodayHandlers.validateVitalsModalSubmission(SPACE_ID, $.model, ctx);
       if (!parsed.ok) {
         return $.evolve({ biometricsError: parsed.error, biometricsSaved: null });
       }
-      return $.evolve({
+      const next = $.evolve({
+        vitalsModalOpen: false,
         weightDraft: null,
         stepsDraft: null,
+        vitalsSleepDraft: null,
+        vitalsWaterDraft: null,
         biometricsError: null,
         biometricsSaved: parsed.savedMessage,
       }).run(mutate(parsed.action));
+      return parsed.weightChangedLb !== null && $.model.healthAuthorized
+        ? next.run(healthCmd({ kind: 'write-weight', weightLb: parsed.weightChangedLb }))
+        : next;
     },
     CastMealVote: ($: FondUpdate, { recipeId, vote }: Msg['CastMealVote']['Type']) => {
       const snapshot = UpdateHelpers.readCheckinSnapshot(
@@ -347,8 +333,23 @@ export const fondLogic = {
         .emit(FondEvents.SelectedProfile({ profileId: id }))
         .run(mutate(action));
     },
-    AccountLoaded: ($: FondUpdate, { user, household }: Msg['AccountLoaded']['Type']) =>
-      $.evolve({ accountLoading: false, accountUser: user, householdInfo: household }),
+    AccountLoaded: ($: FondUpdate, { user, household }: Msg['AccountLoaded']['Type']) => {
+      const next = $.evolve({ accountLoading: false, accountUser: user, householdInfo: household });
+      if (Option.isNone(user)) {
+        return next;
+      }
+      const loaded = next.run(LoadFondGroups.make({ spaceId: SPACE_ID, userId: user.value.id }));
+      return $.model.healthAuthorized
+        ? loaded.run(
+            healthCmd({
+              kind: 'sync-health',
+              userId: user.value.id,
+              requestAccess: false,
+              days: 7,
+            }),
+          )
+        : loaded;
+    },
     ClickedSignIn: ($: FondUpdate) => $.emit(FondEvents.RequestedSignIn()),
     ClickedSignOut: ($: FondUpdate) =>
       $.model.signingOut
@@ -384,6 +385,7 @@ export const fondLogic = {
         .run(LoadFondGroups.make({ spaceId: SPACE_ID })),
     AccountJoinFailed: ($: FondUpdate, { error }: { readonly error: string }) =>
       $.evolve({ joiningHousehold: false, joinHouseholdError: error, joinHouseholdSuccess: null }),
+    ...ExtraUpdate.extraFondUpdateHandlers,
   },
 };
 
@@ -395,12 +397,16 @@ export const fondLayers = Layer.mergeAll(
   MealVotesQuery.layer,
   MealLogsQuery.layer,
   ShoppingListQuery.layer,
+  MealPlanQuery.layer,
+  PersonalVitalsQuery.layer,
+  PersonalWorkoutsQuery.layer,
   TodayClock.TodayClockQuery.layer,
   LastRejection.layer,
   LoadCatalog.layer,
   LoadFondGroups.layer,
   LoadAccountInfo.layer,
   AccountCommands.RunAccountAction.layer,
+  HealthCommands.RunHealthAction.layer,
   SeedHousehold.layer,
   AddPantryLines.layer,
   AddShopping.AddShoppingLines.layer,
