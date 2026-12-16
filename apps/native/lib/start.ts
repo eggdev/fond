@@ -1,7 +1,9 @@
 import * as Native from '@effect/ui-native/Native';
 import * as Client from '@repo/application/ui/client';
 import { ClientConfigurationError } from '@repo/application/ui/client-error';
+import { AuthClientWeb } from '@repo/identity/runtime/auth-client';
 import * as Pool from '@repo/sync/runtime/pool';
+import { WorkoutApiWeb } from '@repo/workout/runtime/workout-api';
 import { Effect, Layer } from 'effect';
 import { KeyValueStore } from 'effect/persistence';
 import Constants from 'expo-constants';
@@ -9,6 +11,8 @@ import { randomUUID } from 'expo-crypto';
 
 import { packages } from '@/lib/packages';
 import { syncUrl } from '@/lib/server';
+
+const defaultProductionOrigin = 'https://fond-v2.eggdev.workers.dev';
 
 const connectionReady = Effect.callback<null>((resume) => {
   let task: ReturnType<typeof setTimeout> | undefined;
@@ -41,15 +45,23 @@ const devSettings = Native.Device.useSync((device) => {
   };
 });
 
+function resolveOrigin(override: string | undefined): string {
+  const configured: unknown = override ?? Constants.expoConfig?.extra?.['apiOrigin'];
+  if (typeof configured === 'string' && configured.trim().length > 0) {
+    return configured.trim().replace(/\/+$/u, '');
+  }
+  return defaultProductionOrigin;
+}
+
 /** Native supplies its endpoint, actor headers, entropy and KeyValueStore cache. */
 export const application = Layer.unwrap(
   devSettings.pipe(
     Effect.flatMap(({ headers, origin: override }) =>
       Effect.try({
         try: () => {
-          const origin: unknown = override ?? Constants.expoConfig?.extra?.['apiOrigin'];
+          const origin = resolveOrigin(override);
           return Client.ClientApplication.layer(packages, {
-            url: syncUrl(typeof origin === 'string' ? origin : undefined),
+            url: syncUrl(origin),
             headers,
             connectionReady,
             stamps: { newId: randomUUID, now: Pool.deviceStamps.now },
@@ -58,5 +70,15 @@ export const application = Layer.unwrap(
         catch: (cause) => new ClientConfigurationError({ cause }),
       }),
     ),
+  ),
+);
+
+/** Live HTTP services for workout generation/motions and auth on native. */
+export const nativeHttpServices = Layer.unwrap(
+  devSettings.pipe(
+    Effect.map(({ origin: override }) => {
+      const origin = resolveOrigin(override);
+      return Layer.mergeAll(WorkoutApiWeb(origin), AuthClientWeb(`${origin}/api/auth`));
+    }),
   ),
 );

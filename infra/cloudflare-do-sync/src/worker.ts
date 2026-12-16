@@ -1,0 +1,796 @@
+/**
+ * Production Cloudflare Worker + Durable Object entrypoint for Fond V2.
+ *
+ * Serves:
+ * - `GET /health`
+ * - `GET /api/workout/catalog`, `GET /api/workout/base-poses`, `GET /api/workout/motion/:id`
+ * - `POST /api/workout/generate`, `POST /api/workout/adjust`
+ * - `GET /media/motions/:id` (strictly sanitized from private R2 `fond-data/v2/sanitized/motions/`)
+ * - `/api/auth/*` (lightweight email/password sessions stored in Durable Object SQLite)
+ * - `GET /sync` (Clutch WebSocket RPC sync backed by Durable Object SQLite + Hibernation)
+ * - Static Web UI (`apps/web/dist/client`) via Workers Static Assets (`env.ASSETS`)
+ */
+
+import * as Adjust from '../../../packages/workout/service/adjust.ts';
+import * as AdjustParse from '../../../packages/workout/service/adjust-parse.ts';
+import * as LibraryFilter from '../../../packages/workout/service/library-filter.ts';
+import * as LibraryParse from '../../../packages/workout/service/library-parse.ts';
+import * as Planner from '../../../packages/workout/service/planner.ts';
+import * as Playback from '../../../packages/workout/service/playback.ts';
+import * as WorkoutTypes from '../../../packages/workout/types/workout.ts';
+import type { HouseholdEquipment, WorkoutArchetype } from '../../../packages/workout/types/workout.ts';
+import { Effect, Schema } from 'effect';
+
+import type { DurableObjectStateLike } from './do-sql-storage.ts';
+import { createDoSyncBridge } from './do-sync-runtime.ts';
+import type {
+  CloudflareWebSocket,
+  DoSyncBridge,
+  HibernatedSocketAttachment,
+} from './do-sync-runtime.ts';
+import {
+  INTERNAL_HOUSEHOLD_HEADER,
+  INTERNAL_USER_HEADER,
+  isPrivateR2Key,
+  resolveSanitizedMotionKey,
+} from './household-do.ts';
+import type { HouseholdWorkerEnv } from './household-do.ts';
+import { applyFondDoSchema } from './migrations-sql.ts';
+import { SANITIZED_R2_PREFIX, loadR2FitnessCatalog, loadR2MotionById } from './r2-catalog.ts';
+
+declare const WebSocketPair: {
+  new (): { 0: CloudflareWebSocket; 1: CloudflareWebSocket };
+};
+
+const DEFAULT_HOUSEHOLD_ID = 'household-fond';
+const DEFAULT_USER_ID = 'local-athlete';
+const SESSION_COOKIE_NAME = 'fond_session';
+const SAFE_ID = /^[a-z0-9][a-z0-9_-]{0,127}$/iu;
+
+const isArchetype = Schema.is(WorkoutTypes.WorkoutArchetypeSchema);
+const decodeSessionPlan = Schema.decodeUnknownEffect(WorkoutTypes.SessionPlanSchema);
+
+function corsHeadersFor(request: Request): Record<string, string> {
+  const origin = request.headers.get('origin');
+  const headers: Record<string, string> = {
+    'x-content-type-options': 'nosniff',
+  };
+  if (origin) {
+    headers['access-control-allow-origin'] = origin;
+    headers['access-control-allow-credentials'] = 'true';
+    headers['access-control-allow-methods'] = 'GET, POST, OPTIONS, HEAD';
+    headers['access-control-allow-headers'] =
+      'content-type, authorization, x-dev-user-id, x-dev-organization-id';
+    headers['vary'] = 'Origin';
+  }
+  return headers;
+}
+
+function jsonResponse(
+  request: Request,
+  body: unknown,
+  status = 200,
+  extraHeaders: Record<string, string> = {},
+): Response {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: {
+      'content-type': 'application/json; charset=utf-8',
+      'cache-control': 'no-store',
+      ...corsHeadersFor(request),
+      ...extraHeaders,
+    },
+  });
+}
+
+function parseCookie(header: string | null, name: string): string | undefined {
+  if (!header) {
+    return undefined;
+  }
+  const prefix = `${name}=`;
+  for (const part of header.split(';')) {
+    const trimmed = part.trim();
+    if (trimmed.startsWith(prefix)) {
+      try {
+        return decodeURIComponent(trimmed.slice(prefix.length));
+      } catch {
+        return trimmed.slice(prefix.length);
+      }
+    }
+  }
+  return undefined;
+}
+
+function seedFromDateString(
+  dateStr: string | null | undefined,
+  explicitSeed?: number | null,
+): number {
+  if (typeof explicitSeed === 'number' && Number.isFinite(explicitSeed)) {
+    return Math.max(1, Math.round(Math.abs(explicitSeed)));
+  }
+  if (!dateStr) {
+    return 1;
+  }
+  let hash = 0;
+  for (let i = 0; i < dateStr.length; i++) {
+    hash = Math.trunc(Math.imul(hash, 31) + (dateStr.codePointAt(i) ?? 0));
+  }
+  return Math.max(1, Math.abs(hash));
+}
+
+function extractRecentArchetypes(
+  recentSessions: ReadonlyArray<unknown> | null | undefined,
+): WorkoutArchetype[] {
+  if (!recentSessions) {
+    return [];
+  }
+  const out: WorkoutArchetype[] = [];
+  for (const item of recentSessions) {
+    if (typeof item === 'string' && isArchetype(item)) {
+      out.push(item);
+    } else if (LibraryParse.isRecord(item) && isArchetype(item['archetype'])) {
+      out.push(item['archetype']);
+    }
+  }
+  return out;
+}
+
+function extractRecentExerciseIds(
+  recentSessions: ReadonlyArray<unknown> | null | undefined,
+): string[] {
+  if (!recentSessions) {
+    return [];
+  }
+  const ids: string[] = [];
+  for (const item of recentSessions) {
+    if (!LibraryParse.isRecord(item)) {
+      continue;
+    }
+    const rawIds = item['exerciseIds'];
+    if (globalThis.Array.isArray(rawIds)) {
+      for (const id of rawIds) {
+        if (typeof id === 'string') {
+          ids.push(id);
+        }
+      }
+    }
+  }
+  return ids;
+}
+
+function resolveEquipment(
+  provided: unknown,
+  fallback: HouseholdEquipment,
+): HouseholdEquipment {
+  if (!LibraryParse.isRecord(provided)) {
+    return fallback;
+  }
+  const parsed = LibraryParse.parseHouseholdEquipmentDocument(provided);
+  return Object.keys(parsed).length > 0 ? parsed : fallback;
+}
+
+async function hashPassword(password: string, saltHex?: string): Promise<string> {
+  const saltBytes =
+    saltHex !== undefined
+      ? new Uint8Array(
+          saltHex.match(/.{1,2}/gu)?.map((byte) => Number.parseInt(byte, 16)) ?? [],
+        )
+      : crypto.getRandomValues(new Uint8Array(16));
+  const salt = [...saltBytes].map((b) => b.toString(16).padStart(2, '0')).join('');
+  const key = await crypto.subtle.importKey(
+    'raw',
+    new TextEncoder().encode(password),
+    'PBKDF2',
+    false,
+    ['deriveBits'],
+  );
+  const bits = await crypto.subtle.deriveBits(
+    { name: 'PBKDF2', salt: saltBytes, iterations: 100_000, hash: 'SHA-256' },
+    key,
+    256,
+  );
+  const digest = [...new Uint8Array(bits)].map((b) => b.toString(16).padStart(2, '0')).join('');
+  return `${salt}:${digest}`;
+}
+
+async function verifyPassword(password: string, stored: string): Promise<boolean> {
+  const [salt, expected] = stored.split(':');
+  if (!salt || !expected) {
+    return false;
+  }
+  const candidate = await hashPassword(password, salt);
+  return candidate === stored;
+}
+
+function makeSessionCookie(token: string, maxAgeSeconds: number): string {
+  return `${SESSION_COOKIE_NAME}=${encodeURIComponent(token)}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${maxAgeSeconds}`;
+}
+
+async function handleWorkoutApi(
+  request: Request,
+  pathname: string,
+  env: HouseholdWorkerEnv,
+): Promise<Response | null> {
+  if (pathname === '/api/workout/catalog' && request.method === 'GET') {
+    const catalog = await loadR2FitnessCatalog(env.FOND_DATA);
+    const availableExercises = LibraryFilter.filterAvailableExercises(
+      catalog.library,
+      catalog.defaultEquipment,
+    );
+    return jsonResponse(
+      request,
+      {
+        totalExercises: catalog.library.exercises.length,
+        availableCount: availableExercises.length,
+        exercises: availableExercises,
+        householdEquipment: catalog.defaultEquipment,
+        blockKinds: catalog.blockKinds,
+        positionTransitions: catalog.positionTransitions,
+      },
+      200,
+      { 'cache-control': 'private, max-age=300' },
+    );
+  }
+
+  if (pathname === '/api/workout/base-poses' && request.method === 'GET') {
+    const catalog = await loadR2FitnessCatalog(env.FOND_DATA);
+    return jsonResponse(request, catalog.basePoses, 200, {
+      'cache-control': 'private, max-age=3600',
+    });
+  }
+
+  if (pathname.startsWith('/api/workout/motion/') && (request.method === 'GET' || request.method === 'HEAD')) {
+    const rawSegment = pathname.slice('/api/workout/motion/'.length).replace(/\/+$/u, '');
+    let slug = '';
+    try {
+      slug = decodeURIComponent(rawSegment);
+    } catch {
+      return jsonResponse(
+        request,
+        { error: 'invalid-motion-id', message: 'Invalid URL encoding in motion id.' },
+        400,
+      );
+    }
+    const result = await loadR2MotionById(env.FOND_DATA, slug);
+    if (!result.ok) {
+      return jsonResponse(
+        request,
+        { error: result.error, message: result.message },
+        result.status,
+      );
+    }
+    if (request.method === 'HEAD') {
+      return new Response(null, {
+        status: 200,
+        headers: {
+          'content-type': 'application/json; charset=utf-8',
+          'cache-control': 'private, max-age=3600',
+          ...corsHeadersFor(request),
+        },
+      });
+    }
+    return jsonResponse(request, result.motion, 200, {
+      'cache-control': 'private, max-age=3600',
+    });
+  }
+
+  if (pathname === '/api/workout/generate' && request.method === 'POST') {
+    let body: unknown;
+    try {
+      body = await request.json();
+    } catch {
+      return jsonResponse(
+        request,
+        { error: 'invalid-body', message: 'Invalid JSON request body.' },
+        400,
+      );
+    }
+    if (!LibraryParse.isRecord(body)) {
+      return jsonResponse(
+        request,
+        { error: 'invalid-body', message: 'Request body must be a JSON object.' },
+        400,
+      );
+    }
+
+    const catalog = await loadR2FitnessCatalog(env.FOND_DATA);
+    const equipment = resolveEquipment(body['householdEquipment'], catalog.defaultEquipment);
+    const dateStr = typeof body['date'] === 'string' ? body['date'] : undefined;
+    const explicitSeed = typeof body['seed'] === 'number' ? body['seed'] : undefined;
+    const seed = seedFromDateString(dateStr, explicitSeed);
+    const rawArchetype = body['archetype'];
+    const archetype =
+      typeof rawArchetype === 'string' && isArchetype(rawArchetype) ? rawArchetype : undefined;
+    const rawMinutes = body['minutes'];
+    const targetMinutes =
+      typeof rawMinutes === 'number' && Number.isFinite(rawMinutes) ? rawMinutes : undefined;
+    const recentSessions = globalThis.Array.isArray(body['recentSessions'])
+      ? body['recentSessions']
+      : undefined;
+    const recentArchetypes = globalThis.Array.isArray(body['recentArchetypes'])
+      ? body['recentArchetypes'].filter((a): a is WorkoutArchetype => typeof a === 'string' && isArchetype(a))
+      : extractRecentArchetypes(recentSessions);
+    const recentExerciseIds = globalThis.Array.isArray(body['recentExerciseIds'])
+      ? body['recentExerciseIds'].filter((id): id is string => typeof id === 'string')
+      : extractRecentExerciseIds(recentSessions);
+
+    const generated = await Effect.runPromise(
+      Planner.generateCohesiveSession(catalog.library, equipment, {
+        ...(archetype === undefined ? {} : { archetype }),
+        ...(targetMinutes === undefined ? {} : { targetMinutes }),
+        recentArchetypes,
+        recentExerciseIds,
+        seed,
+      }).pipe(
+        Effect.map((plan) => ({ ok: true as const, plan })),
+        Effect.catchTags({
+          PlanningError: (error) => Effect.succeed({ ok: false as const, message: error.message }),
+          ValidationError: (error) => Effect.succeed({ ok: false as const, message: error.message }),
+        }),
+      ),
+    );
+
+    if (!generated.ok) {
+      return jsonResponse(
+        request,
+        { error: 'generation-failed', message: generated.message },
+        422,
+      );
+    }
+
+    const constraintText =
+      typeof body['constraintText'] === 'string' ? body['constraintText'].trim() : '';
+    if (constraintText.length > 0) {
+      const constraint = AdjustParse.parseConstraintText(constraintText);
+      const adjusted = await Effect.runPromise(
+        Adjust.adjustSessionPlan(generated.plan, catalog.library, equipment, constraint).pipe(
+          Effect.map((res) => ({ ok: true as const, res })),
+          Effect.catchTag('AdjustmentError', (error) =>
+            Effect.succeed({ ok: false as const, message: error.message }),
+          ),
+        ),
+      );
+      if (!adjusted.ok) {
+        return jsonResponse(
+          request,
+          { error: 'adjustment-failed', message: adjusted.message },
+          422,
+        );
+      }
+      const steps = Playback.compilePlaybackSteps(adjusted.res.plan, catalog.library);
+      return jsonResponse(request, {
+        plan: adjusted.res.plan,
+        steps,
+        swaps: adjusted.res.swaps,
+        warnings: adjusted.res.warnings,
+      });
+    }
+
+    const steps = Playback.compilePlaybackSteps(generated.plan, catalog.library);
+    return jsonResponse(request, {
+      plan: generated.plan,
+      steps,
+      swaps: [],
+      warnings: [],
+    });
+  }
+
+  if (pathname === '/api/workout/adjust' && request.method === 'POST') {
+    let body: unknown;
+    try {
+      body = await request.json();
+    } catch {
+      return jsonResponse(
+        request,
+        { error: 'invalid-body', message: 'Invalid JSON request body.' },
+        400,
+      );
+    }
+    if (!LibraryParse.isRecord(body) || typeof body['constraintText'] !== 'string') {
+      return jsonResponse(
+        request,
+        { error: 'invalid-body', message: 'Request body must include plan and constraintText.' },
+        400,
+      );
+    }
+
+    const decodedPlan = await Effect.runPromise(
+      decodeSessionPlan(body['plan']).pipe(
+        Effect.map((plan) => ({ ok: true as const, plan })),
+        Effect.catch((error) =>
+          Effect.succeed({ ok: false as const, message: `Invalid session plan: ${String(error)}` }),
+        ),
+      ),
+    );
+    if (!decodedPlan.ok) {
+      return jsonResponse(request, { error: 'invalid-plan', message: decodedPlan.message }, 400);
+    }
+
+    const catalog = await loadR2FitnessCatalog(env.FOND_DATA);
+    const equipment = resolveEquipment(body['householdEquipment'], catalog.defaultEquipment);
+    const constraint = AdjustParse.parseConstraintText(body['constraintText']);
+
+    const adjusted = await Effect.runPromise(
+      Adjust.adjustSessionPlan(decodedPlan.plan, catalog.library, equipment, constraint).pipe(
+        Effect.map((res) => ({ ok: true as const, res })),
+        Effect.catchTag('AdjustmentError', (error) =>
+          Effect.succeed({ ok: false as const, message: error.message }),
+        ),
+      ),
+    );
+    if (!adjusted.ok) {
+      return jsonResponse(
+        request,
+        { error: 'adjustment-failed', message: adjusted.message },
+        422,
+      );
+    }
+
+    const steps = Playback.compilePlaybackSteps(adjusted.res.plan, catalog.library);
+    return jsonResponse(request, {
+      plan: adjusted.res.plan,
+      steps,
+      swaps: adjusted.res.swaps,
+      warnings: adjusted.res.warnings,
+    });
+  }
+
+  return null;
+}
+
+/**
+ * Per-household Cloudflare Durable Object backed by SQLite (`ctx.storage.sql`)
+ * running the full Clutch sync engine (`EventLog`, `feed`, `Settle`, `SyncGroups`)
+ * over Durable Object WebSocket Hibernation, plus household auth sessions.
+ */
+export class FondHouseholdSyncDO {
+  readonly ctx: DurableObjectStateLike;
+  readonly env: HouseholdWorkerEnv;
+  private bridgePromise: Promise<DoSyncBridge> | undefined;
+
+  constructor(ctx: DurableObjectStateLike, env: HouseholdWorkerEnv) {
+    this.ctx = ctx;
+    this.env = env;
+  }
+
+  private getBridge(): Promise<DoSyncBridge> {
+    if (this.bridgePromise === undefined) {
+      this.bridgePromise = createDoSyncBridge(this.ctx);
+    }
+    return this.bridgePromise;
+  }
+
+  private lookupSession(token: string): { userId: string; organizationId: string; email: string; name: string } | null {
+    applyFondDoSchema(this.ctx.storage.sql);
+    const now = Date.now();
+    const rows = this.ctx.storage.sql
+      .exec<{ user_id: string; organization_id: string; email: string; name: string }>(
+        `SELECT s.user_id, s.organization_id, u.email, u.name
+         FROM fond_auth_sessions s
+         JOIN fond_auth_users u ON u.id = s.user_id
+         WHERE s.token = ? AND s.expires_at > ?
+         LIMIT 1`,
+        token,
+        now,
+      )
+      .toArray();
+    const row = rows[0];
+    if (!row) {
+      return null;
+    }
+    return {
+      userId: row.user_id,
+      organizationId: row.organization_id,
+      email: row.email,
+      name: row.name,
+    };
+  }
+
+  private async handleAuth(request: Request, pathname: string): Promise<Response> {
+    applyFondDoSchema(this.ctx.storage.sql);
+
+    if (pathname === '/api/auth/get-session' && request.method === 'GET') {
+      const token = parseCookie(request.headers.get('cookie'), SESSION_COOKIE_NAME);
+      if (!token) {
+        return jsonResponse(request, { session: null, user: null }, 200);
+      }
+      const found = this.lookupSession(token);
+      if (!found) {
+        return jsonResponse(request, { session: null, user: null }, 200);
+      }
+      return jsonResponse(request, {
+        session: { token: 'active', userId: found.userId },
+        user: {
+          id: found.userId,
+          email: found.email,
+          name: found.name,
+          organizationId: found.organizationId,
+        },
+      });
+    }
+
+    if (pathname === '/api/auth/sign-up/email' && request.method === 'POST') {
+      let body: unknown;
+      try {
+        body = await request.json();
+      } catch {
+        return jsonResponse(request, { message: 'Invalid JSON body.' }, 400);
+      }
+      if (!LibraryParse.isRecord(body)) {
+        return jsonResponse(request, { message: 'Invalid sign-up payload.' }, 400);
+      }
+      const email = typeof body['email'] === 'string' ? body['email'].trim().toLowerCase() : '';
+      const password = typeof body['password'] === 'string' ? body['password'] : '';
+      const name = typeof body['name'] === 'string' && body['name'].trim() ? body['name'].trim() : email;
+      if (!email.includes('@') || password.length < 8) {
+        return jsonResponse(
+          request,
+          { message: 'Enter a valid email and a password of at least 8 characters.' },
+          400,
+        );
+      }
+      const existing = this.ctx.storage.sql
+        .exec<{ id: string }>(`SELECT id FROM fond_auth_users WHERE email = ? LIMIT 1`, email)
+        .toArray();
+      if (existing.length > 0) {
+        return jsonResponse(request, { message: 'An account with this email already exists.' }, 409);
+      }
+      const userId = crypto.randomUUID();
+      const organizationId = DEFAULT_HOUSEHOLD_ID;
+      const passwordHash = await hashPassword(password);
+      const now = Date.now();
+      const token = `${crypto.randomUUID()}-${crypto.randomUUID()}`;
+      const expiresAt = now + 1000 * 60 * 60 * 24 * 30;
+      this.ctx.storage.sql.exec(
+        `INSERT INTO fond_auth_users (id, email, name, organization_id, password_hash, created_at)
+         VALUES (?, ?, ?, ?, ?, ?)`,
+        userId,
+        email,
+        name,
+        organizationId,
+        passwordHash,
+        now,
+      );
+      this.ctx.storage.sql.exec(
+        `INSERT INTO fond_auth_sessions (token, user_id, organization_id, expires_at, created_at)
+         VALUES (?, ?, ?, ?, ?)`,
+        token,
+        userId,
+        organizationId,
+        expiresAt,
+        now,
+      );
+      return jsonResponse(
+        request,
+        { user: { id: userId, email, name, organizationId } },
+        200,
+        { 'set-cookie': makeSessionCookie(token, 60 * 60 * 24 * 30) },
+      );
+    }
+
+    if (pathname === '/api/auth/sign-in/email' && request.method === 'POST') {
+      let body: unknown;
+      try {
+        body = await request.json();
+      } catch {
+        return jsonResponse(request, { message: 'Invalid JSON body.' }, 400);
+      }
+      if (!LibraryParse.isRecord(body)) {
+        return jsonResponse(request, { message: 'Invalid sign-in payload.' }, 400);
+      }
+      const email = typeof body['email'] === 'string' ? body['email'].trim().toLowerCase() : '';
+      const password = typeof body['password'] === 'string' ? body['password'] : '';
+      const rows = this.ctx.storage.sql
+        .exec<{ id: string; email: string; name: string; organization_id: string; password_hash: string }>(
+          `SELECT id, email, name, organization_id, password_hash
+           FROM fond_auth_users WHERE email = ? LIMIT 1`,
+          email,
+        )
+        .toArray();
+      const user = rows[0];
+      if (!user || !(await verifyPassword(password, user.password_hash))) {
+        return jsonResponse(request, { message: 'Invalid email or password.' }, 401);
+      }
+      const now = Date.now();
+      const token = `${crypto.randomUUID()}-${crypto.randomUUID()}`;
+      const expiresAt = now + 1000 * 60 * 60 * 24 * 30;
+      this.ctx.storage.sql.exec(
+        `INSERT INTO fond_auth_sessions (token, user_id, organization_id, expires_at, created_at)
+         VALUES (?, ?, ?, ?, ?)`,
+        token,
+        user.id,
+        user.organization_id,
+        expiresAt,
+        now,
+      );
+      return jsonResponse(
+        request,
+        {
+          user: {
+            id: user.id,
+            email: user.email,
+            name: user.name,
+            organizationId: user.organization_id,
+          },
+        },
+        200,
+        { 'set-cookie': makeSessionCookie(token, 60 * 60 * 24 * 30) },
+      );
+    }
+
+    if (pathname === '/api/auth/sign-out' && request.method === 'POST') {
+      const token = parseCookie(request.headers.get('cookie'), SESSION_COOKIE_NAME);
+      if (token) {
+        this.ctx.storage.sql.exec(`DELETE FROM fond_auth_sessions WHERE token = ?`, token);
+      }
+      return jsonResponse(request, { ok: true }, 200, {
+        'set-cookie': makeSessionCookie('', 0),
+      });
+    }
+
+    return jsonResponse(request, { error: 'not-found', message: 'Auth route not found.' }, 404);
+  }
+
+  async fetch(request: Request): Promise<Response> {
+    const url = new URL(request.url);
+    const { pathname } = url;
+
+    if (pathname.startsWith('/api/auth/')) {
+      return this.handleAuth(request, pathname);
+    }
+
+    if (pathname === '/sync' || pathname.startsWith('/sync/')) {
+      const upgrade = request.headers.get('upgrade')?.toLowerCase();
+      if (upgrade !== 'websocket') {
+        return jsonResponse(request, { error: 'Expected WebSocket upgrade' }, 426);
+      }
+
+      const bridge = await this.getBridge();
+      const householdId = request.headers.get(INTERNAL_HOUSEHOLD_HEADER) ?? DEFAULT_HOUSEHOLD_ID;
+      let userId = request.headers.get(INTERNAL_USER_HEADER) ?? DEFAULT_USER_ID;
+
+      // Prefer a verified session cookie when present.
+      const sessionToken = parseCookie(request.headers.get('cookie'), SESSION_COOKIE_NAME);
+      if (sessionToken) {
+        const session = this.lookupSession(sessionToken);
+        if (session) {
+          userId = session.userId;
+        }
+      }
+
+      const pair = new WebSocketPair();
+      const client = pair[0];
+      const server = pair[1];
+
+      this.ctx.acceptWebSocket?.(server, ['sync']);
+      const clientId = bridge.attachSocket(server, { organizationId: householdId, userId });
+      const attachment: HibernatedSocketAttachment = { clientId, householdId, userId };
+      server.serializeAttachment?.(attachment);
+
+      return new Response(null, {
+        status: 101,
+        webSocket: client,
+      } as ResponseInit);
+    }
+
+    return jsonResponse(request, {
+      ok: true,
+      durableObjectId: this.ctx.id.toString(),
+      householdId: request.headers.get(INTERNAL_HOUSEHOLD_HEADER) ?? DEFAULT_HOUSEHOLD_ID,
+    });
+  }
+
+  async webSocketMessage(ws: CloudflareWebSocket, message: string | ArrayBuffer): Promise<void> {
+    const bridge = await this.getBridge();
+    await bridge.handleMessage(ws, message);
+  }
+
+  async webSocketClose(ws: CloudflareWebSocket): Promise<void> {
+    const bridge = await this.getBridge();
+    await bridge.handleClose(ws);
+  }
+
+  async webSocketError(ws: CloudflareWebSocket): Promise<void> {
+    const bridge = await this.getBridge();
+    await bridge.handleClose(ws);
+  }
+}
+
+function resolveActorFromRequest(request: Request): { householdId: string; userId: string } {
+  const rawOrg = request.headers.get('x-dev-organization-id')?.trim();
+  const rawUser = request.headers.get('x-dev-user-id')?.trim();
+  const householdId = rawOrg && SAFE_ID.test(rawOrg) ? rawOrg : DEFAULT_HOUSEHOLD_ID;
+  const userId = rawUser && SAFE_ID.test(rawUser) ? rawUser : DEFAULT_USER_ID;
+  return { householdId, userId };
+}
+
+function forwardWithVerifiedActor(
+  request: Request,
+  actor: { householdId: string; userId: string },
+): Request {
+  const headers = new Headers(request.headers);
+  for (const name of [...headers.keys()]) {
+    if (name.toLowerCase().startsWith('x-fond-')) {
+      headers.delete(name);
+    }
+  }
+  headers.set(INTERNAL_HOUSEHOLD_HEADER, actor.householdId);
+  headers.set(INTERNAL_USER_HEADER, actor.userId);
+  return new Request(request, { headers });
+}
+
+export default {
+  async fetch(request: Request, env: HouseholdWorkerEnv): Promise<Response> {
+    if (request.method === 'OPTIONS') {
+      return new Response(null, { status: 204, headers: corsHeadersFor(request) });
+    }
+
+    const url = new URL(request.url);
+    const { pathname } = url;
+
+    if (pathname === '/health' && (request.method === 'GET' || request.method === 'HEAD')) {
+      return jsonResponse(request, {
+        ok: true,
+        access: 'sign-in',
+        service: 'fond-v2',
+        version: '2.0.0',
+        runtime: 'cloudflare-workers-do-sqlite',
+      });
+    }
+
+    if (pathname.startsWith('/api/workout/')) {
+      const handled = await handleWorkoutApi(request, pathname, env);
+      if (handled !== null) {
+        return handled;
+      }
+      return jsonResponse(request, { error: 'not-found', message: 'Workout route not found.' }, 404);
+    }
+
+    if (pathname.startsWith('/api/auth/')) {
+      const actor = resolveActorFromRequest(request);
+      const stub = env.HOUSEHOLD_SYNC.get(env.HOUSEHOLD_SYNC.idFromName(actor.householdId));
+      return stub.fetch(forwardWithVerifiedActor(request, actor));
+    }
+
+    if (pathname === '/sync' || pathname.startsWith('/sync/')) {
+      const actor = resolveActorFromRequest(request);
+      const stub = env.HOUSEHOLD_SYNC.get(env.HOUSEHOLD_SYNC.idFromName(actor.householdId));
+      return stub.fetch(forwardWithVerifiedActor(request, actor));
+    }
+
+    if (pathname === '/media' || pathname.startsWith('/media/')) {
+      if (request.method !== 'GET' && request.method !== 'HEAD') {
+        return jsonResponse(request, { error: 'Method Not Allowed' }, 405);
+      }
+      if (isPrivateR2Key(pathname) || pathname.toLowerCase().includes('current/') || pathname.toLowerCase().includes('history/')) {
+        return jsonResponse(request, { error: 'Forbidden' }, 403);
+      }
+      const r2Key = resolveSanitizedMotionKey(request.url, `${SANITIZED_R2_PREFIX}motions/`);
+      if (r2Key === null) {
+        return jsonResponse(request, { error: 'Forbidden' }, 403);
+      }
+      const object = await env.FOND_DATA.get(r2Key);
+      if (object === null) {
+        return jsonResponse(request, { error: 'Not Found' }, 404);
+      }
+      const stripped = LibraryParse.stripSourceKeys(await object.json());
+      if (request.method === 'HEAD') {
+        return new Response(null, {
+          status: 200,
+          headers: {
+            'content-type': 'application/json; charset=utf-8',
+            'cache-control': 'private, max-age=300',
+            etag: object.etag,
+            ...corsHeadersFor(request),
+          },
+        });
+      }
+      return jsonResponse(request, stripped, 200, {
+        'cache-control': 'private, max-age=300',
+        etag: object.etag,
+      });
+    }
+
+    return env.ASSETS.fetch(request);
+  },
+};

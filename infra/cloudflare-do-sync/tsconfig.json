@@ -5,6 +5,10 @@
     "module": "esnext",
     "moduleResolution": "bundler",
     "allowImportingTsExtensions": true,
+    "paths": {
+      "@repo/*": ["../../packages/*"],
+      "@features/*": ["../../features/*"]
+    },
     "typeRoots": ["../../node_modules/@types"],
     "types": ["bun", "node"],
     "strict": true,

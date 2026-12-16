@@ -10,9 +10,7 @@ import { heading } from '@repo/design-system/ui/native/heading';
 import { screen } from '@repo/design-system/ui/native/screen';
 import { text } from '@repo/design-system/ui/native/text';
 import * as Theme from '@repo/design-system/ui/native/theme';
-import * as Auth from '@repo/identity/ui/auth';
 import { Reports } from '@repo/sync/ui/reports';
-import * as WorkoutApi from '@repo/workout/ui/workout-api';
 import { Effect, Schema } from 'effect';
 import { AsyncResult } from 'effect/reactivity';
 import { Command, Component, Router, RouterStack, UiSchema } from 'effect/ui';
@@ -89,9 +87,6 @@ const Navigation = Native.component({
   })
   .pipe(Component.provide(Navigate.layer));
 
-const NativeAuthScreen = AuthScreen.pipe(Component.provide(Auth.AuthClientNoop));
-const NativeWorkoutScreen = WorkoutScreen.pipe(Component.provide(WorkoutApi.WorkoutApiNoop));
-
 const NotFoundMessage = UiSchema.TaggedEnum({ ClickedHome: {} });
 const NotFound = Native.component({
   name: 'NotFound',
@@ -163,12 +158,10 @@ export const App = Native.component({
                   AppRoute.match(route, {
                     Gallery: () => Gallery(s, {}),
                     GalleryDemo: ({ params }) => Gallery(s, { props: { name: params.name } }),
-                    Home: () => NativeWorkoutScreen(s, { props: {} }),
-                    SignIn: () =>
-                      NativeAuthScreen(s, { key: 'sign-in', props: { mode: 'sign-in' } }),
-                    SignUp: () =>
-                      NativeAuthScreen(s, { key: 'sign-up', props: { mode: 'sign-up' } }),
-                    Workout: () => NativeWorkoutScreen(s, { props: {} }),
+                    Home: () => WorkoutScreen(s, { props: {} }),
+                    SignIn: () => AuthScreen(s, { key: 'sign-in', props: { mode: 'sign-in' } }),
+                    SignUp: () => AuthScreen(s, { key: 'sign-up', props: { mode: 'sign-up' } }),
+                    Workout: () => WorkoutScreen(s, { props: {} }),
                     NotFound: () => NotFound(s, {}),
                   }),
                 ),

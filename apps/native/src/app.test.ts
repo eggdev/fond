@@ -1,6 +1,7 @@
 import { TestDevice } from '@effect/ui-native/testing';
 import { accessClient } from '@repo/access/runtime/client';
 import { AppRoute } from '@repo/application/ui/routes';
+import * as Auth from '@repo/identity/ui/auth';
 import * as Define from '@repo/sync/contract/define';
 import * as Pool from '@repo/sync/runtime/pool';
 import * as Client from '@repo/sync/ui/client';
@@ -57,6 +58,7 @@ test('the app opens Home at the root of its stack, with no Back', async () => {
           TestDevice.layer('ios'),
           Client.ClientSync.layer(pool),
           UiReportLog.ReportLog.layer(UiReportLog.createReportLog()),
+          Auth.AuthClientNoop,
           WorkoutApi.WorkoutApiNoop,
         ),
       ),

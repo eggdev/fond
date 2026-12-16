@@ -8,14 +8,16 @@ import * as CopyState from '@repo/design-system/ui/copy-state';
 import { Effect, Layer } from 'effect';
 import { RouterStack } from 'effect/ui';
 
-import { application } from '@/lib/start';
+import { application, nativeHttpServices } from '@/lib/start';
 import { App, routed } from '@/src/app';
 
 NativeApp.register(
   Layer.effectDiscard(
     Client.clientLifetime(
       application,
-      routed(NativeApp.mountEffect(App, RouterStack.props(AppRoute))),
+      routed(NativeApp.mountEffect(App, RouterStack.props(AppRoute))).pipe(
+        Effect.provide(nativeHttpServices),
+      ),
       showStartFailure,
     ).pipe(Effect.forever),
   ).pipe(

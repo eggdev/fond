@@ -5,8 +5,20 @@
     "owner": "beggers23",
     "version": "2.0.0",
     "scheme": "fond",
+    "icon": "./assets/icon.png",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#f6f4ef"
+    },
+    "backgroundColor": "#f6f4ef",
     "userInterfaceStyle": "automatic",
     "platforms": ["ios", "android"],
+    "extra": {
+      "eas": {
+        "projectId": "1c4d0137-f8fe-4000-922a-93ab67585b8b"
+      }
+    },
     "plugins": [
       [
         "expo-font",
@@ -75,6 +87,8 @@
     "ios": {
       "bundleIdentifier": "dev.eggdev.fond",
       "buildNumber": "14",
+      "supportsTablet": true,
+      "usesAppleSignIn": true,
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false,
         "NSHealthShareUsageDescription": "Allow Fond to read your private active energy, steps, and workouts so off-script active days count toward your streak.",
@@ -92,7 +106,11 @@
     },
     "android": {
       "package": "dev.eggdev.fond",
-      "versionCode": 14
+      "versionCode": 14,
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#f6f4ef"
+      }
     },
     "newArchEnabled": true,
     "jsEngine": "hermes"

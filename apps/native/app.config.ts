@@ -1,39 +1,64 @@
 import type { ConfigContext, ExpoConfig } from 'expo/config';
 
+const defaultApiOrigin = 'https://fond-v2.eggdev.workers.dev';
+
+const devAppTransportSecurity = {
+  NSAllowsLocalNetworking: true,
+  NSExceptionDomains: {
+    localhost: {
+      NSIncludesSubdomains: true,
+      NSExceptionAllowsInsecureHTTPLoads: true,
+    },
+  },
+};
+
 /**
- * kickoff: a project sets its own name, slug, scheme and identifiers here,
- * and in app.json, when it starts. The values below are placeholders.
+ * Expo configuration for Fond V2 (`dev.eggdev.fond`, version `2.0.0`, build `14`).
  *
- * app.json lets the iOS app load plain HTTP from `localhost` and its
- * subdomains only. The dev servers have names such as
- * `api.<project>.localhost`, which a device resolves to itself, so the
- * exception reaches no other host.
- *
- * Android has an app ID too, so the native tools can target it. Android is not
- * proven yet: see docs/contributing/setup/native.md#android.
+ * Development builds allow local networking and plain HTTP to `localhost`
+ * subdomains (`api.<project>.localhost`); production builds strip ATS
+ * exceptions so TestFlight and App Store submissions enforce HTTPS-only transport.
  */
 export default function appConfig({ config }: ConfigContext): ExpoConfig {
   const development = process.env['APP_VARIANT'] === 'development';
+  const { NSAppTransportSecurity: _ignoredAts, ...baseInfoPlist } = config.ios?.infoPlist ?? {};
+  const apiOrigin =
+    process.env['FOND_API_ORIGIN'] ?? process.env['EXPO_PUBLIC_API_ORIGIN'] ?? defaultApiOrigin;
 
   return {
     ...config,
     name: development ? 'Fond Dev' : 'Fond',
     slug: 'fond',
-    extra: { ...config.extra, apiOrigin: process.env['EXPO_PUBLIC_API_ORIGIN'] },
-    ...(development ? { scheme: 'fond-dev' } : {}),
+    owner: 'beggers23',
+    scheme: development ? 'fond-dev' : 'fond',
+    icon: './assets/icon.png',
+    backgroundColor: '#f6f4ef',
+    userInterfaceStyle: 'automatic',
+    extra: { ...config.extra, apiOrigin },
     ios: {
       ...config.ios,
       bundleIdentifier: development ? 'dev.eggdev.fond.dev' : 'dev.eggdev.fond',
       buildNumber: config.ios?.buildNumber ?? '14',
+      supportsTablet: true,
+      usesAppleSignIn: true,
       entitlements: {
         ...config.ios?.entitlements,
         'com.apple.developer.healthkit': true,
+      },
+      infoPlist: {
+        ...baseInfoPlist,
+        ITSAppUsesNonExemptEncryption: false,
+        ...(development ? { NSAppTransportSecurity: devAppTransportSecurity } : {}),
       },
     },
     android: {
       ...config.android,
       package: development ? 'dev.eggdev.fond.dev' : 'dev.eggdev.fond',
       versionCode: config.android?.versionCode ?? 14,
+      adaptiveIcon: {
+        foregroundImage: './assets/adaptive-icon.png',
+        backgroundColor: '#f6f4ef',
+      },
     },
   };
 }

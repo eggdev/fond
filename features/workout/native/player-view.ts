@@ -1,6 +1,7 @@
 import * as WorkoutModel from '@features/workout/model/workout';
 import type { DerivedWorkoutView } from '@features/workout/model/workout-derive';
 import * as Helpers from '@features/workout/model/workout-helpers';
+import { nativeMannequinStage } from '@features/workout/native/mannequin-stage';
 import * as NativeTokens from '@repo/design-system/ui/native-tokens';
 import * as NativeAlert from '@repo/design-system/ui/native/alert';
 import { badge } from '@repo/design-system/ui/native/badge';
@@ -229,6 +230,11 @@ export function nativePlayerView<M>(
         model.adjustDrawerOpen &&
           todayWorkout !== null &&
           renderNativeAdjustDrawer(h, model, todayWorkout.id, mapMsg),
+        live.status !== 'completed' &&
+          nativeMannequinStage(h, {
+            step: currentStep,
+            paused: live.status === 'paused',
+          }),
         NativeCard.card(h).children(
           NativeCard.cardHeader(h).children(
             badge(h, {
