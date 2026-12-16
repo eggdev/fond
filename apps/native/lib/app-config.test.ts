@@ -24,7 +24,7 @@ test('Expo runtime configuration embeds the explicit API origin, strips ATS in p
       projectSetting: true,
     });
     expect(prodConfig.ios?.usesAppleSignIn).toBe(true);
-    expect(prodConfig.ios?.buildNumber).toBe('12');
+    expect(prodConfig.ios?.buildNumber).toBe('13');
     expect(prodConfig.ios?.entitlements?.['com.apple.developer.healthkit']).toBe(true);
     expect(typeof prodConfig.ios?.infoPlist?.['NSHealthShareUsageDescription']).toBe('string');
     expect(typeof prodConfig.ios?.infoPlist?.['NSHealthUpdateUsageDescription']).toBe('string');

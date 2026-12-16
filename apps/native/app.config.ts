@@ -55,7 +55,7 @@ export default function appConfig({ config }: ConfigContext): FondExpoConfig {
     ios: {
       ...config.ios,
       bundleIdentifier: development ? 'dev.eggdev.fond.dev' : 'dev.eggdev.fond',
-      buildNumber: config.ios?.buildNumber ?? '12',
+      buildNumber: config.ios?.buildNumber ?? '13',
       usesAppleSignIn: true,
       entitlements: {
         ...config.ios?.entitlements,

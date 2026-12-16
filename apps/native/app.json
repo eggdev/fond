@@ -5,13 +5,13 @@
     "owner": "beggers23",
     "version": "0.1.0",
     "scheme": "fond",
-    "userInterfaceStyle": "dark",
-    "backgroundColor": "#08090a",
+    "userInterfaceStyle": "automatic",
+    "backgroundColor": "#f6f4ef",
     "icon": "./assets/icon.png",
     "splash": {
       "image": "./assets/splash-icon.png",
       "resizeMode": "contain",
-      "backgroundColor": "#08090a"
+      "backgroundColor": "#f6f4ef"
     },
     "platforms": ["ios", "android"],
     "plugins": [
@@ -89,7 +89,7 @@
     ],
     "ios": {
       "bundleIdentifier": "dev.eggdev.fond",
-      "buildNumber": "12",
+      "buildNumber": "13",
       "usesAppleSignIn": true,
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false,
@@ -101,7 +101,7 @@
       "package": "dev.eggdev.fond",
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#08090a"
+        "backgroundColor": "#f6f4ef"
       }
     },
     "extra": {

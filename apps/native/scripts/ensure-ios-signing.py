@@ -45,7 +45,8 @@ def asc_request(token: str, method: str, path: str, payload: dict | None = None)
         req = urllib.request.Request(url, data=data, headers=headers, method=method)
         try:
             with urllib.request.urlopen(req) as resp:
-                return json.loads(resp.read())
+                raw = resp.read()
+                return json.loads(raw) if raw else {}
         except urllib.error.HTTPError as err:
             detail = err.read().decode("utf-8", "replace")
             if err.code in (401, 429, 500, 502, 503, 504) and attempt < 2:
@@ -109,13 +110,45 @@ def ensure_apple_sign_in_capability(token: str, bundle_resource_id: str) -> None
     )
 
 
-def ensure_profile(token: str, bundle_resource_id: str, cert_id: str, profile_name: str) -> bytes:
+def ensure_healthkit_capability(token: str, bundle_resource_id: str) -> bool:
+    res = asc_request(token, "GET", f"bundleIds/{bundle_resource_id}/bundleIdCapabilities")
+    for cap in res.get("data", []):
+        if cap.get("attributes", {}).get("capabilityType") == "HEALTHKIT":
+            return False
+    asc_request(
+        token,
+        "POST",
+        "bundleIdCapabilities",
+        {
+            "data": {
+                "type": "bundleIdCapabilities",
+                "attributes": {"capabilityType": "HEALTHKIT"},
+                "relationships": {
+                    "bundleId": {"data": {"type": "bundleIds", "id": bundle_resource_id}},
+                },
+            }
+        },
+    )
+    return True
+
+
+def ensure_profile(
+    token: str,
+    bundle_resource_id: str,
+    cert_id: str,
+    profile_name: str,
+    force_refresh: bool = False,
+) -> bytes:
     q = urllib.parse.quote(profile_name)
     res = asc_request(token, "GET", f"profiles?filter[name]={q}&include=certificates,bundleId&limit=10")
+    required_entitlements = (b"com.apple.developer.healthkit", b"com.apple.developer.applesignin")
     for prof in res.get("data", []):
         attrs = prof["attributes"]
         if attrs.get("name") == profile_name and attrs.get("profileState") == "ACTIVE":
-            return base64.b64decode(attrs["profileContent"])
+            decoded = base64.b64decode(attrs["profileContent"])
+            if not force_refresh and all(marker in decoded for marker in required_entitlements):
+                return decoded
+        asc_request(token, "DELETE", f"profiles/{prof['id']}")
     created = asc_request(
         token,
         "POST",
@@ -131,7 +164,10 @@ def ensure_profile(token: str, bundle_resource_id: str, cert_id: str, profile_na
             }
         },
     )
-    return base64.b64decode(created["data"]["attributes"]["profileContent"])
+    decoded = base64.b64decode(created["data"]["attributes"]["profileContent"])
+    if b"com.apple.developer.healthkit" not in decoded:
+        raise RuntimeError(f"Generated profile {profile_name} is missing com.apple.developer.healthkit entitlement")
+    return decoded
 
 
 def main() -> int:
@@ -161,7 +197,14 @@ def main() -> int:
     token = asc_token(api_key)
     bundle_res_id = ensure_bundle_id(token, args.bundle_id, args.app_name)
     ensure_apple_sign_in_capability(token, bundle_res_id)
-    profile_bytes = ensure_profile(token, bundle_res_id, cert_meta["certificateId"], args.profile_name)
+    hk_added = ensure_healthkit_capability(token, bundle_res_id)
+    profile_bytes = ensure_profile(
+        token,
+        bundle_res_id,
+        cert_meta["certificateId"],
+        args.profile_name,
+        force_refresh=hk_added,
+    )
 
     app_dir = pathlib.Path(args.app_dir)
     out_dir = app_dir / "tmp"

@@ -3,6 +3,38 @@
     "sources": [
       {
         "type": "file",
+        "filePath": "../../node_modules/expo-apple-authentication/app.plugin.js",
+        "reasons": [
+          "expoConfigPlugins"
+        ],
+        "hash": "53f34b1027874703ef8a4532031537c9797e6fec"
+      },
+      {
+        "type": "file",
+        "filePath": "../../node_modules/expo-apple-authentication/package.json",
+        "reasons": [
+          "expoConfigPlugins"
+        ],
+        "hash": "252a0851424a566b73c5f96f0266b3c2d4ae2831"
+      },
+      {
+        "type": "file",
+        "filePath": "../../node_modules/expo-apple-authentication/plugin/build/withAppleAuth.js",
+        "reasons": [
+          "expoConfigPlugins"
+        ],
+        "hash": "87df4f680a12ac6dd6ef10c4266aad31eb5c4b69"
+      },
+      {
+        "type": "file",
+        "filePath": "../../node_modules/expo-apple-authentication/plugin/build/withAppleAuthIOS.js",
+        "reasons": [
+          "expoConfigPlugins"
+        ],
+        "hash": "0e74f9a172827a09ddaed30a4f1757357e5de64e"
+      },
+      {
+        "type": "file",
         "filePath": "../../node_modules/expo-font/app.plugin.js",
         "reasons": [
           "expoConfigPlugins"
@@ -51,11 +83,35 @@
       },
       {
         "type": "file",
-        "filePath": ".gitignore",
+        "filePath": "../../node_modules/expo-image-picker/app.plugin.js",
         "reasons": [
-          "bareGitIgnore"
+          "expoConfigPlugins"
         ],
-        "hash": "b379fc3aa6334b8a9ab831d8a344bc56eea55b01"
+        "hash": "c073fb427a043a1b45a74e07e25ce9d03f27a0de"
+      },
+      {
+        "type": "file",
+        "filePath": "../../node_modules/expo-image-picker/package.json",
+        "reasons": [
+          "expoConfigPlugins"
+        ],
+        "hash": "7a9af0c5ce41e16f34905b3ab482fef0419f66ab"
+      },
+      {
+        "type": "file",
+        "filePath": "../../node_modules/expo-image-picker/plugin/build/withImagePicker.js",
+        "reasons": [
+          "expoConfigPlugins"
+        ],
+        "hash": "d77bfd5f172b63286c115f4e299c3887b81b4a88"
+      },
+      {
+        "type": "file",
+        "filePath": "eas.json",
+        "reasons": [
+          "easBuild"
+        ],
+        "hash": "446ddeb68e4caa4d8be1f5bd5f2233dfcf734173"
       },
       {
         "type": "file",
@@ -130,6 +186,15 @@
         "hash": "1a809fc47097a2c41aacf491bd6c3652d6f8f073"
       },
       {
+        "type": "file",
+        "filePath": "assets/icon.png",
+        "reasons": [
+          "expoConfigExternalFile"
+        ],
+        "overrideHashKey": "expoConfigExternalFile:contentsOnly",
+        "hash": "0b5b565f8b6472ce10ab0cebe5544256dde11123"
+      },
+      {
         "type": "dir",
         "filePath": "../../node_modules/@effect/ui-native",
         "reasons": [
@@ -161,6 +226,14 @@
           "rncoreAutolinkingIos"
         ],
         "hash": "abcdaad7e276fe26e8d06e8aa89b6e9886dd3678"
+      },
+      {
+        "type": "dir",
+        "filePath": "../../node_modules/expo-apple-authentication/ios",
+        "reasons": [
+          "expoAutolinkingIos"
+        ],
+        "hash": "362d6dbfd86e1daaeda3ac3847279174638ac67f"
       },
       {
         "type": "dir",
@@ -212,6 +285,14 @@
       },
       {
         "type": "dir",
+        "filePath": "../../node_modules/expo-image-picker/ios",
+        "reasons": [
+          "expoAutolinkingIos"
+        ],
+        "hash": "1d402758ccb136b5cdefdcac0190f58292b42b1e"
+      },
+      {
+        "type": "dir",
         "filePath": "../../node_modules/expo-keep-awake/ios",
         "reasons": [
           "expoAutolinkingIos"
@@ -237,6 +318,14 @@
       },
       {
         "type": "dir",
+        "filePath": "../../node_modules/expo-secure-store/ios",
+        "reasons": [
+          "expoAutolinkingIos"
+        ],
+        "hash": "2f2b2eb071fead9c9f5dd82110c06436a1a8b326"
+      },
+      {
+        "type": "dir",
         "filePath": "../../node_modules/react-native-svg",
         "reasons": [
           "rncoreAutolinkingIos"
@@ -244,22 +333,30 @@
         "hash": "bade2bbabffb07545c803fe0e3f0a23614fb502c"
       },
       {
-        "type": "contents",
-        "id": "expoAutolinkingConfig:ios",
-        "contents": "{\"extraDependencies\":[],\"coreFeatures\":[],\"modules\":[{\"packageName\":\"@expo/dom-webview\",\"pods\":[{\"podName\":\"ExpoDomWebView\",\"podspecDir\":\"../../node_modules/@expo/dom-webview/ios\"}],\"swiftModuleNames\":[\"ExpoDomWebView\"],\"modules\":[{\"name\":null,\"class\":\"DomWebViewModule\"}],\"appDelegateSubscribers\":[],\"reactDelegateHandlers\":[],\"debugOnly\":false,\"packageVersion\":\"58.0.2\"},{\"packageName\":\"@expo/log-box\",\"pods\":[{\"podName\":\"ExpoLogBox\",\"podspecDir\":\"../../node_modules/@expo/log-box\"}],\"swiftModuleNames\":[\"ExpoLogBox\"],\"modules\":[],\"appDelegateSubscribers\":[],\"reactDelegateHandlers\":[],\"debugOnly\":false,\"packageVersion\":\"58.0.15\"},{\"packageName\":\"expo\",\"pods\":[{\"podName\":\"Expo\",\"podspecDir\":\"../../node_modules/expo\"}],\"swiftModuleNames\":[\"Expo\"],\"modules\":[{\"name\":null,\"class\":\"ExpoFetchModule\"}],\"appDelegateSubscribers\":[],\"reactDelegateHandlers\":[],\"debugOnly\":false,\"packageVersion\":\"58.1.0\"},{\"packageName\":\"expo-asset\",\"pods\":[{\"podName\":\"ExpoAsset\",\"podspecDir\":\"../../node_modules/expo-asset/ios\"}],\"swiftModuleNames\":[\"ExpoAsset\"],\"modules\":[{\"name\":null,\"class\":\"AssetModule\"}],\"appDelegateSubscribers\":[],\"reactDelegateHandlers\":[],\"debugOnly\":false,\"packageVersion\":\"58.0.21\"},{\"packageName\":\"expo-clipboard\",\"pods\":[{\"podName\":\"ExpoClipboard\",\"podspecDir\":\"../../node_modules/expo-clipboard/ios\"}],\"swiftModuleNames\":[\"ExpoClipboard\"],\"modules\":[{\"name\":null,\"class\":\"ClipboardModule\"}],\"appDelegateSubscribers\":[],\"reactDelegateHandlers\":[],\"debugOnly\":false,\"packageVersion\":\"58.0.4\"},{\"packageName\":\"expo-constants\",\"pods\":[{\"podName\":\"EXConstants\",\"podspecDir\":\"../../node_modules/expo-constants/ios\"}],\"swiftModuleNames\":[\"EXConstants\"],\"modules\":[{\"name\":null,\"class\":\"ConstantsModule\"}],\"appDelegateSubscribers\":[],\"reactDelegateHandlers\":[],\"debugOnly\":false,\"packageVersion\":\"58.0.16\"},{\"packageName\":\"expo-crypto\",\"pods\":[{\"podName\":\"ExpoCrypto\",\"podspecDir\":\"../../node_modules/expo-crypto/ios\"}],\"swiftModuleNames\":[\"ExpoCrypto\"],\"modules\":[{\"name\":null,\"class\":\"CryptoModule\"},{\"name\":null,\"class\":\"AesCryptoModule\"}],\"appDelegateSubscribers\":[],\"reactDelegateHandlers\":[],\"debugOnly\":false,\"packageVersion\":\"58.0.4\"},{\"packageName\":\"expo-file-system\",\"pods\":[{\"podName\":\"ExpoFileSystem\",\"podspecDir\":\"../../node_modules/expo-file-system/ios\"}],\"swiftModuleNames\":[\"ExpoFileSystem\"],\"modules\":[{\"name\":null,\"class\":\"FileSystemModule\"},{\"name\":null,\"class\":\"FileSystemLegacyModule\"}],\"appDelegateSubscribers\":[\"FileSystemBackgroundSessionHandler\"],\"reactDelegateHandlers\":[],\"debugOnly\":false,\"packageVersion\":\"58.0.15\"},{\"packageName\":\"expo-font\",\"pods\":[{\"podName\":\"ExpoFont\",\"podspecDir\":\"../../node_modules/expo-font/ios\"}],\"swiftModuleNames\":[\"ExpoFont\"],\"modules\":[{\"name\":null,\"class\":\"FontLoaderModule\"},{\"name\":null,\"class\":\"FontUtilsModule\"}],\"appDelegateSubscribers\":[],\"reactDelegateHandlers\":[],\"debugOnly\":false,\"packageVersion\":\"58.0.12\"},{\"packageName\":\"expo-keep-awake\",\"pods\":[{\"podName\":\"ExpoKeepAwake\",\"podspecDir\":\"../../node_modules/expo-keep-awake/ios\"}],\"swiftModuleNames\":[\"ExpoKeepAwake\"],\"modules\":[{\"name\":null,\"class\":\"KeepAwakeModule\"}],\"appDelegateSubscribers\":[],\"reactDelegateHandlers\":[],\"debugOnly\":false,\"packageVersion\":\"58.0.4\"},{\"packageName\":\"expo-modules-core\",\"pods\":[{\"podName\":\"ExpoModulesCore\",\"podspecDir\":\"../../node_modules/expo-modules-core\"},{\"podName\":\"ExpoModulesWorklets\",\"podspecDir\":\"../../node_modules/expo-modules-core\"}],\"swiftModuleNames\":[\"ExpoModulesCore\",\"ExpoModulesWorklets\"],\"modules\":[],\"appDelegateSubscribers\":[],\"reactDelegateHandlers\":[],\"debugOnly\":false,\"packageVersion\":\"58.2.0\"},{\"packageName\":\"expo-modules-jsi\",\"pods\":[{\"podName\":\"ExpoModulesJSI\",\"podspecDir\":\"../../node_modules/expo-modules-jsi/apple\"}],\"swiftModuleNames\":[\"ExpoModulesJSI\"],\"modules\":[],\"appDelegateSubscribers\":[],\"reactDelegateHandlers\":[],\"debugOnly\":false,\"packageVersion\":\"58.0.24\"}]}",
+        "type": "dir",
+        "filePath": "modules/fond-native/ios",
         "reasons": [
           "expoAutolinkingIos"
         ],
-        "hash": "be5e749fb2c0b31ebd04ffc8e06ce9fd681567bc"
+        "hash": "d6d64d199ef008d603fc185997abb222b370bd1b"
+      },
+      {
+        "type": "contents",
+        "id": "expoAutolinkingConfig:ios",
+        "contents": "{\"extraDependencies\":[],\"coreFeatures\":[],\"modules\":[{\"packageName\":\"@expo/dom-webview\",\"pods\":[{\"podName\":\"ExpoDomWebView\",\"podspecDir\":\"../../node_modules/@expo/dom-webview/ios\"}],\"swiftModuleNames\":[\"ExpoDomWebView\"],\"modules\":[{\"name\":null,\"class\":\"DomWebViewModule\"}],\"appDelegateSubscribers\":[],\"reactDelegateHandlers\":[],\"debugOnly\":false,\"packageVersion\":\"58.0.2\"},{\"packageName\":\"@expo/log-box\",\"pods\":[{\"podName\":\"ExpoLogBox\",\"podspecDir\":\"../../node_modules/@expo/log-box\"}],\"swiftModuleNames\":[\"ExpoLogBox\"],\"modules\":[],\"appDelegateSubscribers\":[],\"reactDelegateHandlers\":[],\"debugOnly\":false,\"packageVersion\":\"58.0.15\"},{\"packageName\":\"expo\",\"pods\":[{\"podName\":\"Expo\",\"podspecDir\":\"../../node_modules/expo\"}],\"swiftModuleNames\":[\"Expo\"],\"modules\":[{\"name\":null,\"class\":\"ExpoFetchModule\"}],\"appDelegateSubscribers\":[],\"reactDelegateHandlers\":[],\"debugOnly\":false,\"packageVersion\":\"58.1.0\"},{\"packageName\":\"expo-apple-authentication\",\"pods\":[{\"podName\":\"ExpoAppleAuthentication\",\"podspecDir\":\"../../node_modules/expo-apple-authentication/ios\"}],\"swiftModuleNames\":[\"ExpoAppleAuthentication\"],\"modules\":[{\"name\":null,\"class\":\"AppleAuthenticationModule\"}],\"appDelegateSubscribers\":[],\"reactDelegateHandlers\":[],\"debugOnly\":false,\"packageVersion\":\"58.0.3\"},{\"packageName\":\"expo-asset\",\"pods\":[{\"podName\":\"ExpoAsset\",\"podspecDir\":\"../../node_modules/expo-asset/ios\"}],\"swiftModuleNames\":[\"ExpoAsset\"],\"modules\":[{\"name\":null,\"class\":\"AssetModule\"}],\"appDelegateSubscribers\":[],\"reactDelegateHandlers\":[],\"debugOnly\":false,\"packageVersion\":\"58.0.21\"},{\"packageName\":\"expo-clipboard\",\"pods\":[{\"podName\":\"ExpoClipboard\",\"podspecDir\":\"../../node_modules/expo-clipboard/ios\"}],\"swiftModuleNames\":[\"ExpoClipboard\"],\"modules\":[{\"name\":null,\"class\":\"ClipboardModule\"}],\"appDelegateSubscribers\":[],\"reactDelegateHandlers\":[],\"debugOnly\":false,\"packageVersion\":\"58.0.4\"},{\"packageName\":\"expo-constants\",\"pods\":[{\"podName\":\"EXConstants\",\"podspecDir\":\"../../node_modules/expo-constants/ios\"}],\"swiftModuleNames\":[\"EXConstants\"],\"modules\":[{\"name\":null,\"class\":\"ConstantsModule\"}],\"appDelegateSubscribers\":[],\"reactDelegateHandlers\":[],\"debugOnly\":false,\"packageVersion\":\"58.0.16\"},{\"packageName\":\"expo-crypto\",\"pods\":[{\"podName\":\"ExpoCrypto\",\"podspecDir\":\"../../node_modules/expo-crypto/ios\"}],\"swiftModuleNames\":[\"ExpoCrypto\"],\"modules\":[{\"name\":null,\"class\":\"CryptoModule\"},{\"name\":null,\"class\":\"AesCryptoModule\"}],\"appDelegateSubscribers\":[],\"reactDelegateHandlers\":[],\"debugOnly\":false,\"packageVersion\":\"58.0.4\"},{\"packageName\":\"expo-file-system\",\"pods\":[{\"podName\":\"ExpoFileSystem\",\"podspecDir\":\"../../node_modules/expo-file-system/ios\"}],\"swiftModuleNames\":[\"ExpoFileSystem\"],\"modules\":[{\"name\":null,\"class\":\"FileSystemModule\"},{\"name\":null,\"class\":\"FileSystemLegacyModule\"}],\"appDelegateSubscribers\":[\"FileSystemBackgroundSessionHandler\"],\"reactDelegateHandlers\":[],\"debugOnly\":false,\"packageVersion\":\"58.0.15\"},{\"packageName\":\"expo-font\",\"pods\":[{\"podName\":\"ExpoFont\",\"podspecDir\":\"../../node_modules/expo-font/ios\"}],\"swiftModuleNames\":[\"ExpoFont\"],\"modules\":[{\"name\":null,\"class\":\"FontLoaderModule\"},{\"name\":null,\"class\":\"FontUtilsModule\"}],\"appDelegateSubscribers\":[],\"reactDelegateHandlers\":[],\"debugOnly\":false,\"packageVersion\":\"58.0.12\"},{\"packageName\":\"expo-image-picker\",\"pods\":[{\"podName\":\"ExpoImagePicker\",\"podspecDir\":\"../../node_modules/expo-image-picker/ios\"}],\"swiftModuleNames\":[\"ExpoImagePicker\"],\"modules\":[{\"name\":null,\"class\":\"ImagePickerModule\"}],\"appDelegateSubscribers\":[],\"reactDelegateHandlers\":[],\"debugOnly\":false,\"packageVersion\":\"58.0.10\"},{\"packageName\":\"expo-keep-awake\",\"pods\":[{\"podName\":\"ExpoKeepAwake\",\"podspecDir\":\"../../node_modules/expo-keep-awake/ios\"}],\"swiftModuleNames\":[\"ExpoKeepAwake\"],\"modules\":[{\"name\":null,\"class\":\"KeepAwakeModule\"}],\"appDelegateSubscribers\":[],\"reactDelegateHandlers\":[],\"debugOnly\":false,\"packageVersion\":\"58.0.4\"},{\"packageName\":\"expo-modules-core\",\"pods\":[{\"podName\":\"ExpoModulesCore\",\"podspecDir\":\"../../node_modules/expo-modules-core\"},{\"podName\":\"ExpoModulesWorklets\",\"podspecDir\":\"../../node_modules/expo-modules-core\"}],\"swiftModuleNames\":[\"ExpoModulesCore\",\"ExpoModulesWorklets\"],\"modules\":[],\"appDelegateSubscribers\":[],\"reactDelegateHandlers\":[],\"debugOnly\":false,\"packageVersion\":\"58.2.0\"},{\"packageName\":\"expo-modules-jsi\",\"pods\":[{\"podName\":\"ExpoModulesJSI\",\"podspecDir\":\"../../node_modules/expo-modules-jsi/apple\"}],\"swiftModuleNames\":[\"ExpoModulesJSI\"],\"modules\":[],\"appDelegateSubscribers\":[],\"reactDelegateHandlers\":[],\"debugOnly\":false,\"packageVersion\":\"58.0.24\"},{\"packageName\":\"expo-secure-store\",\"pods\":[{\"podName\":\"ExpoSecureStore\",\"podspecDir\":\"../../node_modules/expo-secure-store/ios\"}],\"swiftModuleNames\":[\"ExpoSecureStore\"],\"modules\":[{\"name\":null,\"class\":\"SecureStoreModule\"}],\"appDelegateSubscribers\":[],\"reactDelegateHandlers\":[],\"debugOnly\":false,\"packageVersion\":\"58.0.4\"},{\"packageName\":\"fond-native\",\"exportedPackageName\":\"$local\",\"pods\":[{\"podName\":\"FondNative\",\"podspecDir\":\"modules/fond-native/ios\"}],\"swiftModuleNames\":[\"FondNative\"],\"modules\":[{\"name\":null,\"class\":\"FondNativeModule\"}],\"appDelegateSubscribers\":[],\"reactDelegateHandlers\":[],\"debugOnly\":false,\"packageVersion\":\"0.1.0\"}]}",
+        "reasons": [
+          "expoAutolinkingIos"
+        ],
+        "hash": "9c32f43b6a0f507ed1decd332b8528a21ba4e08a"
       },
       {
         "type": "contents",
         "id": "expoConfig",
-        "contents": "{\"android\":{\"package\":\"dev.clutch.app\"},\"extra\":{},\"ios\":{\"bundleIdentifier\":\"dev.clutch.app\",\"infoPlist\":{\"NSAppTransportSecurity\":{\"NSAllowsLocalNetworking\":true,\"NSExceptionDomains\":{\"localhost\":{\"NSExceptionAllowsInsecureHTTPLoads\":true,\"NSIncludesSubdomains\":true}}}}},\"jsEngine\":\"hermes\",\"name\":\"Clutch\",\"newArchEnabled\":true,\"platforms\":[\"android\",\"ios\"],\"plugins\":[[\"expo-font\",{\"android\":{\"fonts\":[{\"fontDefinitions\":[{\"path\":\"../../packages/design-system/ui/fonts/GeistMono-Bold.ttf\",\"weight\":700},{\"path\":\"../../packages/design-system/ui/fonts/GeistMono-Medium.ttf\",\"weight\":500},{\"path\":\"../../packages/design-system/ui/fonts/GeistMono-Regular.ttf\",\"weight\":400},{\"path\":\"../../packages/design-system/ui/fonts/GeistMono-SemiBold.ttf\",\"weight\":600}],\"fontFamily\":\"Geist Mono\"},{\"fontDefinitions\":[{\"path\":\"../../packages/design-system/ui/fonts/Inter-Bold.ttf\",\"weight\":700},{\"path\":\"../../packages/design-system/ui/fonts/Inter-Medium.ttf\",\"weight\":500},{\"path\":\"../../packages/design-system/ui/fonts/Inter-Regular.ttf\",\"weight\":400},{\"path\":\"../../packages/design-system/ui/fonts/Inter-SemiBold.ttf\",\"weight\":600}],\"fontFamily\":\"Inter\"}]},\"ios\":{\"fonts\":[\"../../packages/design-system/ui/fonts/GeistMono-Bold.ttf\",\"../../packages/design-system/ui/fonts/GeistMono-Medium.ttf\",\"../../packages/design-system/ui/fonts/GeistMono-Regular.ttf\",\"../../packages/design-system/ui/fonts/GeistMono-SemiBold.ttf\",\"../../packages/design-system/ui/fonts/Inter-Bold.ttf\",\"../../packages/design-system/ui/fonts/Inter-Medium.ttf\",\"../../packages/design-system/ui/fonts/Inter-Regular.ttf\",\"../../packages/design-system/ui/fonts/Inter-SemiBold.ttf\"]}}]],\"scheme\":\"clutch\",\"sdkVersion\":\"58.0.0\",\"slug\":\"clutch\",\"userInterfaceStyle\":\"automatic\",\"version\":\"0.1.0\"}",
+        "contents": "{\"android\":{\"adaptiveIcon\":{\"backgroundColor\":\"#f6f4ef\",\"foregroundImage\":\"./assets/adaptive-icon.png\"},\"package\":\"dev.eggdev.fond\",\"permissions\":[\"android.permission.RECORD_AUDIO\"]},\"backgroundColor\":\"#f6f4ef\",\"extra\":{\"apiOrigin\":\"https://dev-hub.taild8ff28.ts.net:8450\",\"eas\":{\"projectId\":\"1c4d0137-f8fe-4000-922a-93ab67585b8b\"}},\"icon\":\"./assets/icon.png\",\"ios\":{\"buildNumber\":\"13\",\"bundleIdentifier\":\"dev.eggdev.fond\",\"entitlements\":{\"com.apple.developer.healthkit\":true},\"infoPlist\":{\"ITSAppUsesNonExemptEncryption\":false,\"NSCameraUsageDescription\":\"Allow Fond to photograph meals and grocery receipts for automatic tracking.\",\"NSHealthShareUsageDescription\":\"Allow Fond to read your private body weight, steps, sleep, hydration, and activity so your daily targets stay current.\",\"NSHealthUpdateUsageDescription\":\"Allow Fond to save your private logged nutrition, hydration, weigh-ins, and workouts to Apple Health.\",\"NSPhotoLibraryUsageDescription\":\"Allow Fond to pick meal and grocery receipt photos from your library.\"},\"usesAppleSignIn\":true},\"jsEngine\":\"hermes\",\"name\":\"Fond\",\"newArchEnabled\":true,\"owner\":\"beggers23\",\"platforms\":[\"android\",\"ios\"],\"plugins\":[\"expo-apple-authentication\",[\"expo-font\",{\"android\":{\"fonts\":[{\"fontDefinitions\":[{\"path\":\"../../packages/design-system/ui/fonts/GeistMono-Bold.ttf\",\"weight\":700},{\"path\":\"../../packages/design-system/ui/fonts/GeistMono-Medium.ttf\",\"weight\":500},{\"path\":\"../../packages/design-system/ui/fonts/GeistMono-Regular.ttf\",\"weight\":400},{\"path\":\"../../packages/design-system/ui/fonts/GeistMono-SemiBold.ttf\",\"weight\":600}],\"fontFamily\":\"Geist Mono\"},{\"fontDefinitions\":[{\"path\":\"../../packages/design-system/ui/fonts/Inter-Bold.ttf\",\"weight\":700},{\"path\":\"../../packages/design-system/ui/fonts/Inter-Medium.ttf\",\"weight\":500},{\"path\":\"../../packages/design-system/ui/fonts/Inter-Regular.ttf\",\"weight\":400},{\"path\":\"../../packages/design-system/ui/fonts/Inter-SemiBold.ttf\",\"weight\":600}],\"fontFamily\":\"Inter\"}]},\"ios\":{\"fonts\":[\"../../packages/design-system/ui/fonts/GeistMono-Bold.ttf\",\"../../packages/design-system/ui/fonts/GeistMono-Medium.ttf\",\"../../packages/design-system/ui/fonts/GeistMono-Regular.ttf\",\"../../packages/design-system/ui/fonts/GeistMono-SemiBold.ttf\",\"../../packages/design-system/ui/fonts/Inter-Bold.ttf\",\"../../packages/design-system/ui/fonts/Inter-Medium.ttf\",\"../../packages/design-system/ui/fonts/Inter-Regular.ttf\",\"../../packages/design-system/ui/fonts/Inter-SemiBold.ttf\"]}}],[\"expo-image-picker\",{\"cameraPermission\":\"Allow Fond to photograph meals and grocery receipts for automatic tracking.\",\"photosPermission\":\"Allow Fond to pick meal and grocery receipt photos from your library.\"}]],\"scheme\":\"fond\",\"sdkVersion\":\"58.0.0\",\"slug\":\"fond\",\"splash\":{\"backgroundColor\":\"#f6f4ef\",\"image\":\"./assets/splash-icon.png\",\"resizeMode\":\"contain\"},\"userInterfaceStyle\":\"automatic\",\"version\":\"0.1.0\"}",
         "reasons": [
           "expoConfig"
         ],
-        "hash": "b9d46888698ae81ebae46e9527261d4de402cde7"
+        "hash": "da408388e4e25273ba64fdf596d38bac6060c679"
       },
       {
         "type": "contents",
@@ -280,10 +377,42 @@
         "hash": "ff2ac25b5e3663fb3e12375ae0241391663123a9"
       }
     ],
-    "hash": "88fe40e382a8218e40757a3cc089c885dc77fd0a"
+    "hash": "f4cf1bf7e1baadc907a8847febacfe52935b81e2"
   },
   "android": {
     "sources": [
+      {
+        "type": "file",
+        "filePath": "../../node_modules/expo-apple-authentication/app.plugin.js",
+        "reasons": [
+          "expoConfigPlugins"
+        ],
+        "hash": "53f34b1027874703ef8a4532031537c9797e6fec"
+      },
+      {
+        "type": "file",
+        "filePath": "../../node_modules/expo-apple-authentication/package.json",
+        "reasons": [
+          "expoConfigPlugins"
+        ],
+        "hash": "252a0851424a566b73c5f96f0266b3c2d4ae2831"
+      },
+      {
+        "type": "file",
+        "filePath": "../../node_modules/expo-apple-authentication/plugin/build/withAppleAuth.js",
+        "reasons": [
+          "expoConfigPlugins"
+        ],
+        "hash": "87df4f680a12ac6dd6ef10c4266aad31eb5c4b69"
+      },
+      {
+        "type": "file",
+        "filePath": "../../node_modules/expo-apple-authentication/plugin/build/withAppleAuthIOS.js",
+        "reasons": [
+          "expoConfigPlugins"
+        ],
+        "hash": "0e74f9a172827a09ddaed30a4f1757357e5de64e"
+      },
       {
         "type": "file",
         "filePath": "../../node_modules/expo-font/app.plugin.js",
@@ -334,11 +463,35 @@
       },
       {
         "type": "file",
-        "filePath": ".gitignore",
+        "filePath": "../../node_modules/expo-image-picker/app.plugin.js",
         "reasons": [
-          "bareGitIgnore"
+          "expoConfigPlugins"
         ],
-        "hash": "b379fc3aa6334b8a9ab831d8a344bc56eea55b01"
+        "hash": "c073fb427a043a1b45a74e07e25ce9d03f27a0de"
+      },
+      {
+        "type": "file",
+        "filePath": "../../node_modules/expo-image-picker/package.json",
+        "reasons": [
+          "expoConfigPlugins"
+        ],
+        "hash": "7a9af0c5ce41e16f34905b3ab482fef0419f66ab"
+      },
+      {
+        "type": "file",
+        "filePath": "../../node_modules/expo-image-picker/plugin/build/withImagePicker.js",
+        "reasons": [
+          "expoConfigPlugins"
+        ],
+        "hash": "d77bfd5f172b63286c115f4e299c3887b81b4a88"
+      },
+      {
+        "type": "file",
+        "filePath": "eas.json",
+        "reasons": [
+          "easBuild"
+        ],
+        "hash": "446ddeb68e4caa4d8be1f5bd5f2233dfcf734173"
       },
       {
         "type": "file",
@@ -411,6 +564,24 @@
         ],
         "overrideHashKey": "expoConfigExternalFile:contentsOnly",
         "hash": "1a809fc47097a2c41aacf491bd6c3652d6f8f073"
+      },
+      {
+        "type": "file",
+        "filePath": "assets/icon.png",
+        "reasons": [
+          "expoConfigExternalFile"
+        ],
+        "overrideHashKey": "expoConfigExternalFile:contentsOnly",
+        "hash": "0b5b565f8b6472ce10ab0cebe5544256dde11123"
+      },
+      {
+        "type": "file",
+        "filePath": "assets/adaptive-icon.png",
+        "reasons": [
+          "expoConfigExternalFile"
+        ],
+        "overrideHashKey": "expoConfigExternalFile:contentsOnly",
+        "hash": "0efc6e3591d3b42eb885a59c5cedce9eb96e47e0"
       },
       {
         "type": "dir",
@@ -495,6 +666,22 @@
       },
       {
         "type": "dir",
+        "filePath": "../../node_modules/expo-image-loader/android",
+        "reasons": [
+          "expoAutolinkingAndroid"
+        ],
+        "hash": "4cc8b216ab161687eb64162f563216493e6c8589"
+      },
+      {
+        "type": "dir",
+        "filePath": "../../node_modules/expo-image-picker/android",
+        "reasons": [
+          "expoAutolinkingAndroid"
+        ],
+        "hash": "0000d3f87d7959b809ebfdb7cbc277a263f18d96"
+      },
+      {
+        "type": "dir",
         "filePath": "../../node_modules/expo-keep-awake/android",
         "reasons": [
           "expoAutolinkingAndroid"
@@ -519,6 +706,14 @@
       },
       {
         "type": "dir",
+        "filePath": "../../node_modules/expo-secure-store/android",
+        "reasons": [
+          "expoAutolinkingAndroid"
+        ],
+        "hash": "260a39b7b5b3ea4e94fa992cacfa29ce9f705004"
+      },
+      {
+        "type": "dir",
         "filePath": "../../node_modules/react-native-svg",
         "reasons": [
           "rncoreAutolinkingAndroid"
@@ -528,20 +723,20 @@
       {
         "type": "contents",
         "id": "expoAutolinkingConfig:android",
-        "contents": "{\"extraDependencies\":[],\"coreFeatures\":[],\"modules\":[{\"packageName\":\"@expo/dom-webview\",\"projects\":[{\"name\":\"expo-dom-webview\",\"sourceDir\":\"../../node_modules/@expo/dom-webview/android\",\"modules\":[{\"classifier\":\"expo.modules.webview.DomWebViewModule\",\"name\":null}],\"services\":[],\"packages\":[]}],\"packageVersion\":\"58.0.2\"},{\"packageName\":\"@expo/log-box\",\"projects\":[{\"name\":\"expo-log-box\",\"sourceDir\":\"../../node_modules/@expo/log-box/android\",\"modules\":[],\"services\":[],\"packages\":[\"expo.modules.logbox.ExpoLogBoxPackage\"]}],\"packageVersion\":\"58.0.15\"},{\"packageName\":\"expo\",\"projects\":[{\"name\":\"expo\",\"sourceDir\":\"../../node_modules/expo/android\",\"modules\":[{\"classifier\":\"expo.modules.fetch.ExpoFetchModule\",\"name\":null}],\"services\":[],\"packages\":[\"expo.modules.ExpoModulesPackage\"]}],\"packageVersion\":\"58.1.0\"},{\"packageName\":\"expo-asset\",\"projects\":[{\"name\":\"expo-asset\",\"sourceDir\":\"../../node_modules/expo-asset/android\",\"modules\":[{\"classifier\":\"expo.modules.asset.AssetModule\",\"name\":null}],\"services\":[],\"packages\":[],\"publication\":{\"groupId\":\"expo.modules.asset\",\"artifactId\":\"expo.modules.asset\",\"repository\":\"local-maven-repo\",\"version\":\"58.0.21\"}}],\"packageVersion\":\"58.0.21\"},{\"packageName\":\"expo-clipboard\",\"projects\":[{\"name\":\"expo-clipboard\",\"sourceDir\":\"../../node_modules/expo-clipboard/android\",\"modules\":[{\"classifier\":\"expo.modules.clipboard.ClipboardModule\",\"name\":null}],\"services\":[],\"packages\":[],\"publication\":{\"groupId\":\"host.exp.exponent\",\"artifactId\":\"expo.modules.clipboard\",\"repository\":\"local-maven-repo\",\"version\":\"58.0.4\"}}],\"packageVersion\":\"58.0.4\"},{\"packageName\":\"expo-constants\",\"projects\":[{\"name\":\"expo-constants\",\"sourceDir\":\"../../node_modules/expo-constants/android\",\"modules\":[{\"classifier\":\"expo.modules.constants.ConstantsModule\",\"name\":null}],\"services\":[\"expo.modules.constants.ConstantsService\"],\"packages\":[]}],\"packageVersion\":\"58.0.16\"},{\"packageName\":\"expo-crypto\",\"projects\":[{\"name\":\"expo-crypto\",\"sourceDir\":\"../../node_modules/expo-crypto/android\",\"modules\":[{\"classifier\":\"expo.modules.crypto.CryptoModule\",\"name\":null},{\"classifier\":\"expo.modules.crypto.aes.AesCryptoModule\",\"name\":null}],\"services\":[],\"packages\":[],\"publication\":{\"groupId\":\"host.exp.exponent\",\"artifactId\":\"expo.modules.crypto\",\"repository\":\"local-maven-repo\",\"version\":\"58.0.4\"}}],\"packageVersion\":\"58.0.4\"},{\"packageName\":\"expo-file-system\",\"projects\":[{\"name\":\"expo-file-system\",\"sourceDir\":\"../../node_modules/expo-file-system/android\",\"modules\":[{\"classifier\":\"expo.modules.filesystem.FileSystemModule\",\"name\":null},{\"classifier\":\"expo.modules.filesystem.legacy.FileSystemLegacyModule\",\"name\":null}],\"services\":[],\"packages\":[],\"publication\":{\"groupId\":\"host.exp.exponent\",\"artifactId\":\"expo.modules.filesystem\",\"repository\":\"local-maven-repo\",\"version\":\"58.0.15\"}}],\"packageVersion\":\"58.0.15\"},{\"packageName\":\"expo-font\",\"projects\":[{\"name\":\"expo-font\",\"sourceDir\":\"../../node_modules/expo-font/android\",\"modules\":[{\"classifier\":\"expo.modules.font.FontLoaderModule\",\"name\":null},{\"classifier\":\"expo.modules.font.FontUtilsModule\",\"name\":null}],\"services\":[],\"packages\":[],\"publication\":{\"groupId\":\"host.exp.exponent\",\"artifactId\":\"expo.modules.font\",\"repository\":\"local-maven-repo\",\"version\":\"58.0.12\"}}],\"packageVersion\":\"58.0.12\"},{\"packageName\":\"expo-keep-awake\",\"projects\":[{\"name\":\"expo-keep-awake\",\"sourceDir\":\"../../node_modules/expo-keep-awake/android\",\"modules\":[{\"classifier\":\"expo.modules.keepawake.KeepAwakeModule\",\"name\":null}],\"services\":[],\"packages\":[],\"publication\":{\"groupId\":\"host.exp.exponent\",\"artifactId\":\"expo.modules.keepawake\",\"repository\":\"local-maven-repo\",\"version\":\"58.0.4\"}}],\"packageVersion\":\"58.0.4\"},{\"packageName\":\"expo-modules-core\",\"projects\":[{\"name\":\"expo-modules-core\",\"sourceDir\":\"../../node_modules/expo-modules-core/android\",\"modules\":[],\"services\":[],\"packages\":[\"expo.modules.adapters.react.ReactAdapterPackage\",\"expo.modules.core.BasePackage\",\"expo.modules.kotlin.edgeToEdge.EdgeToEdgePackage\"]}],\"plugins\":[{\"id\":\"expo-module-gradle-plugin\",\"group\":\"expo.modules\",\"sourceDir\":\"../../node_modules/expo-modules-core/expo-module-gradle-plugin\",\"applyToRootProject\":false}],\"packageVersion\":\"58.2.0\"}]}",
+        "contents": "{\"extraDependencies\":[],\"coreFeatures\":[],\"modules\":[{\"packageName\":\"@expo/dom-webview\",\"projects\":[{\"name\":\"expo-dom-webview\",\"sourceDir\":\"../../node_modules/@expo/dom-webview/android\",\"modules\":[{\"classifier\":\"expo.modules.webview.DomWebViewModule\",\"name\":null}],\"services\":[],\"packages\":[]}],\"packageVersion\":\"58.0.2\"},{\"packageName\":\"@expo/log-box\",\"projects\":[{\"name\":\"expo-log-box\",\"sourceDir\":\"../../node_modules/@expo/log-box/android\",\"modules\":[],\"services\":[],\"packages\":[\"expo.modules.logbox.ExpoLogBoxPackage\"]}],\"packageVersion\":\"58.0.15\"},{\"packageName\":\"expo\",\"projects\":[{\"name\":\"expo\",\"sourceDir\":\"../../node_modules/expo/android\",\"modules\":[{\"classifier\":\"expo.modules.fetch.ExpoFetchModule\",\"name\":null}],\"services\":[],\"packages\":[\"expo.modules.ExpoModulesPackage\"]}],\"packageVersion\":\"58.1.0\"},{\"packageName\":\"expo-asset\",\"projects\":[{\"name\":\"expo-asset\",\"sourceDir\":\"../../node_modules/expo-asset/android\",\"modules\":[{\"classifier\":\"expo.modules.asset.AssetModule\",\"name\":null}],\"services\":[],\"packages\":[],\"publication\":{\"groupId\":\"expo.modules.asset\",\"artifactId\":\"expo.modules.asset\",\"repository\":\"local-maven-repo\",\"version\":\"58.0.21\"}}],\"packageVersion\":\"58.0.21\"},{\"packageName\":\"expo-clipboard\",\"projects\":[{\"name\":\"expo-clipboard\",\"sourceDir\":\"../../node_modules/expo-clipboard/android\",\"modules\":[{\"classifier\":\"expo.modules.clipboard.ClipboardModule\",\"name\":null}],\"services\":[],\"packages\":[],\"publication\":{\"groupId\":\"host.exp.exponent\",\"artifactId\":\"expo.modules.clipboard\",\"repository\":\"local-maven-repo\",\"version\":\"58.0.4\"}}],\"packageVersion\":\"58.0.4\"},{\"packageName\":\"expo-constants\",\"projects\":[{\"name\":\"expo-constants\",\"sourceDir\":\"../../node_modules/expo-constants/android\",\"modules\":[{\"classifier\":\"expo.modules.constants.ConstantsModule\",\"name\":null}],\"services\":[\"expo.modules.constants.ConstantsService\"],\"packages\":[]}],\"packageVersion\":\"58.0.16\"},{\"packageName\":\"expo-crypto\",\"projects\":[{\"name\":\"expo-crypto\",\"sourceDir\":\"../../node_modules/expo-crypto/android\",\"modules\":[{\"classifier\":\"expo.modules.crypto.CryptoModule\",\"name\":null},{\"classifier\":\"expo.modules.crypto.aes.AesCryptoModule\",\"name\":null}],\"services\":[],\"packages\":[],\"publication\":{\"groupId\":\"host.exp.exponent\",\"artifactId\":\"expo.modules.crypto\",\"repository\":\"local-maven-repo\",\"version\":\"58.0.4\"}}],\"packageVersion\":\"58.0.4\"},{\"packageName\":\"expo-file-system\",\"projects\":[{\"name\":\"expo-file-system\",\"sourceDir\":\"../../node_modules/expo-file-system/android\",\"modules\":[{\"classifier\":\"expo.modules.filesystem.FileSystemModule\",\"name\":null},{\"classifier\":\"expo.modules.filesystem.legacy.FileSystemLegacyModule\",\"name\":null}],\"services\":[],\"packages\":[],\"publication\":{\"groupId\":\"host.exp.exponent\",\"artifactId\":\"expo.modules.filesystem\",\"repository\":\"local-maven-repo\",\"version\":\"58.0.15\"}}],\"packageVersion\":\"58.0.15\"},{\"packageName\":\"expo-font\",\"projects\":[{\"name\":\"expo-font\",\"sourceDir\":\"../../node_modules/expo-font/android\",\"modules\":[{\"classifier\":\"expo.modules.font.FontLoaderModule\",\"name\":null},{\"classifier\":\"expo.modules.font.FontUtilsModule\",\"name\":null}],\"services\":[],\"packages\":[],\"publication\":{\"groupId\":\"host.exp.exponent\",\"artifactId\":\"expo.modules.font\",\"repository\":\"local-maven-repo\",\"version\":\"58.0.12\"}}],\"packageVersion\":\"58.0.12\"},{\"packageName\":\"expo-image-loader\",\"projects\":[{\"name\":\"expo-image-loader\",\"sourceDir\":\"../../node_modules/expo-image-loader/android\",\"modules\":[],\"services\":[\"expo.modules.imageloader.ImageLoaderService\"],\"packages\":[],\"publication\":{\"groupId\":\"host.exp.exponent\",\"artifactId\":\"expo.modules.imageloader\",\"repository\":\"local-maven-repo\",\"version\":\"58.0.3\"}}],\"packageVersion\":\"58.0.3\"},{\"packageName\":\"expo-image-picker\",\"projects\":[{\"name\":\"expo-image-picker\",\"sourceDir\":\"../../node_modules/expo-image-picker/android\",\"modules\":[{\"classifier\":\"expo.modules.imagepicker.ImagePickerModule\",\"name\":null}],\"services\":[],\"packages\":[],\"publication\":{\"groupId\":\"host.exp.exponent\",\"artifactId\":\"expo.modules.imagepicker\",\"repository\":\"local-maven-repo\",\"version\":\"58.0.10\"}}],\"packageVersion\":\"58.0.10\"},{\"packageName\":\"expo-keep-awake\",\"projects\":[{\"name\":\"expo-keep-awake\",\"sourceDir\":\"../../node_modules/expo-keep-awake/android\",\"modules\":[{\"classifier\":\"expo.modules.keepawake.KeepAwakeModule\",\"name\":null}],\"services\":[],\"packages\":[],\"publication\":{\"groupId\":\"host.exp.exponent\",\"artifactId\":\"expo.modules.keepawake\",\"repository\":\"local-maven-repo\",\"version\":\"58.0.4\"}}],\"packageVersion\":\"58.0.4\"},{\"packageName\":\"expo-modules-core\",\"projects\":[{\"name\":\"expo-modules-core\",\"sourceDir\":\"../../node_modules/expo-modules-core/android\",\"modules\":[],\"services\":[],\"packages\":[\"expo.modules.adapters.react.ReactAdapterPackage\",\"expo.modules.core.BasePackage\",\"expo.modules.kotlin.edgeToEdge.EdgeToEdgePackage\"]}],\"plugins\":[{\"id\":\"expo-module-gradle-plugin\",\"group\":\"expo.modules\",\"sourceDir\":\"../../node_modules/expo-modules-core/expo-module-gradle-plugin\",\"applyToRootProject\":false}],\"packageVersion\":\"58.2.0\"},{\"packageName\":\"expo-secure-store\",\"projects\":[{\"name\":\"expo-secure-store\",\"sourceDir\":\"../../node_modules/expo-secure-store/android\",\"modules\":[{\"classifier\":\"expo.modules.securestore.SecureStoreModule\",\"name\":null}],\"services\":[],\"packages\":[],\"publication\":{\"groupId\":\"host.exp.exponent\",\"artifactId\":\"expo.modules.securestore\",\"repository\":\"local-maven-repo\",\"version\":\"58.0.4\"}}],\"packageVersion\":\"58.0.4\"}]}",
         "reasons": [
           "expoAutolinkingAndroid"
         ],
-        "hash": "ef1278f79eb1ea4f881a032c2a2d7bfc62c24d62"
+        "hash": "d4b1fe25fbe6f5f1c93e5858637fa1eaa08d1514"
       },
       {
         "type": "contents",
         "id": "expoConfig",
-        "contents": "{\"android\":{\"package\":\"dev.clutch.app\"},\"extra\":{},\"ios\":{\"bundleIdentifier\":\"dev.clutch.app\",\"infoPlist\":{\"NSAppTransportSecurity\":{\"NSAllowsLocalNetworking\":true,\"NSExceptionDomains\":{\"localhost\":{\"NSExceptionAllowsInsecureHTTPLoads\":true,\"NSIncludesSubdomains\":true}}}}},\"jsEngine\":\"hermes\",\"name\":\"Clutch\",\"newArchEnabled\":true,\"platforms\":[\"android\",\"ios\"],\"plugins\":[[\"expo-font\",{\"android\":{\"fonts\":[{\"fontDefinitions\":[{\"path\":\"../../packages/design-system/ui/fonts/GeistMono-Bold.ttf\",\"weight\":700},{\"path\":\"../../packages/design-system/ui/fonts/GeistMono-Medium.ttf\",\"weight\":500},{\"path\":\"../../packages/design-system/ui/fonts/GeistMono-Regular.ttf\",\"weight\":400},{\"path\":\"../../packages/design-system/ui/fonts/GeistMono-SemiBold.ttf\",\"weight\":600}],\"fontFamily\":\"Geist Mono\"},{\"fontDefinitions\":[{\"path\":\"../../packages/design-system/ui/fonts/Inter-Bold.ttf\",\"weight\":700},{\"path\":\"../../packages/design-system/ui/fonts/Inter-Medium.ttf\",\"weight\":500},{\"path\":\"../../packages/design-system/ui/fonts/Inter-Regular.ttf\",\"weight\":400},{\"path\":\"../../packages/design-system/ui/fonts/Inter-SemiBold.ttf\",\"weight\":600}],\"fontFamily\":\"Inter\"}]},\"ios\":{\"fonts\":[\"../../packages/design-system/ui/fonts/GeistMono-Bold.ttf\",\"../../packages/design-system/ui/fonts/GeistMono-Medium.ttf\",\"../../packages/design-system/ui/fonts/GeistMono-Regular.ttf\",\"../../packages/design-system/ui/fonts/GeistMono-SemiBold.ttf\",\"../../packages/design-system/ui/fonts/Inter-Bold.ttf\",\"../../packages/design-system/ui/fonts/Inter-Medium.ttf\",\"../../packages/design-system/ui/fonts/Inter-Regular.ttf\",\"../../packages/design-system/ui/fonts/Inter-SemiBold.ttf\"]}}]],\"scheme\":\"clutch\",\"sdkVersion\":\"58.0.0\",\"slug\":\"clutch\",\"userInterfaceStyle\":\"automatic\",\"version\":\"0.1.0\"}",
+        "contents": "{\"android\":{\"adaptiveIcon\":{\"backgroundColor\":\"#f6f4ef\",\"foregroundImage\":\"./assets/adaptive-icon.png\"},\"package\":\"dev.eggdev.fond\",\"permissions\":[\"android.permission.RECORD_AUDIO\"]},\"backgroundColor\":\"#f6f4ef\",\"extra\":{\"apiOrigin\":\"https://dev-hub.taild8ff28.ts.net:8450\",\"eas\":{\"projectId\":\"1c4d0137-f8fe-4000-922a-93ab67585b8b\"}},\"icon\":\"./assets/icon.png\",\"ios\":{\"buildNumber\":\"13\",\"bundleIdentifier\":\"dev.eggdev.fond\",\"entitlements\":{\"com.apple.developer.healthkit\":true},\"infoPlist\":{\"ITSAppUsesNonExemptEncryption\":false,\"NSCameraUsageDescription\":\"Allow Fond to photograph meals and grocery receipts for automatic tracking.\",\"NSHealthShareUsageDescription\":\"Allow Fond to read your private body weight, steps, sleep, hydration, and activity so your daily targets stay current.\",\"NSHealthUpdateUsageDescription\":\"Allow Fond to save your private logged nutrition, hydration, weigh-ins, and workouts to Apple Health.\",\"NSPhotoLibraryUsageDescription\":\"Allow Fond to pick meal and grocery receipt photos from your library.\"},\"usesAppleSignIn\":true},\"jsEngine\":\"hermes\",\"name\":\"Fond\",\"newArchEnabled\":true,\"owner\":\"beggers23\",\"platforms\":[\"android\",\"ios\"],\"plugins\":[\"expo-apple-authentication\",[\"expo-font\",{\"android\":{\"fonts\":[{\"fontDefinitions\":[{\"path\":\"../../packages/design-system/ui/fonts/GeistMono-Bold.ttf\",\"weight\":700},{\"path\":\"../../packages/design-system/ui/fonts/GeistMono-Medium.ttf\",\"weight\":500},{\"path\":\"../../packages/design-system/ui/fonts/GeistMono-Regular.ttf\",\"weight\":400},{\"path\":\"../../packages/design-system/ui/fonts/GeistMono-SemiBold.ttf\",\"weight\":600}],\"fontFamily\":\"Geist Mono\"},{\"fontDefinitions\":[{\"path\":\"../../packages/design-system/ui/fonts/Inter-Bold.ttf\",\"weight\":700},{\"path\":\"../../packages/design-system/ui/fonts/Inter-Medium.ttf\",\"weight\":500},{\"path\":\"../../packages/design-system/ui/fonts/Inter-Regular.ttf\",\"weight\":400},{\"path\":\"../../packages/design-system/ui/fonts/Inter-SemiBold.ttf\",\"weight\":600}],\"fontFamily\":\"Inter\"}]},\"ios\":{\"fonts\":[\"../../packages/design-system/ui/fonts/GeistMono-Bold.ttf\",\"../../packages/design-system/ui/fonts/GeistMono-Medium.ttf\",\"../../packages/design-system/ui/fonts/GeistMono-Regular.ttf\",\"../../packages/design-system/ui/fonts/GeistMono-SemiBold.ttf\",\"../../packages/design-system/ui/fonts/Inter-Bold.ttf\",\"../../packages/design-system/ui/fonts/Inter-Medium.ttf\",\"../../packages/design-system/ui/fonts/Inter-Regular.ttf\",\"../../packages/design-system/ui/fonts/Inter-SemiBold.ttf\"]}}],[\"expo-image-picker\",{\"cameraPermission\":\"Allow Fond to photograph meals and grocery receipts for automatic tracking.\",\"photosPermission\":\"Allow Fond to pick meal and grocery receipt photos from your library.\"}]],\"scheme\":\"fond\",\"sdkVersion\":\"58.0.0\",\"slug\":\"fond\",\"splash\":{\"backgroundColor\":\"#f6f4ef\",\"image\":\"./assets/splash-icon.png\",\"resizeMode\":\"contain\"},\"userInterfaceStyle\":\"automatic\",\"version\":\"0.1.0\"}",
         "reasons": [
           "expoConfig"
         ],
-        "hash": "b9d46888698ae81ebae46e9527261d4de402cde7"
+        "hash": "da408388e4e25273ba64fdf596d38bac6060c679"
       },
       {
         "type": "contents",
@@ -562,6 +757,6 @@
         "hash": "e7cd12d2dc33017b4153a896eff70d25e90795b3"
       }
     ],
-    "hash": "2a693ee83064dd9f8fb87d68a8c0d60d440181c5"
+    "hash": "67a9cedb9c567e8d877b30a449c3e36ab0bb0f59"
   }
 }
