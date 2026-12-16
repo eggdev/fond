@@ -2,8 +2,10 @@ import * as CmdAdjust from '@features/workout/model/cmd-adjust';
 import * as CmdComplete from '@features/workout/model/cmd-complete';
 import * as CmdGenerate from '@features/workout/model/cmd-generate';
 import * as CmdHealthDay from '@features/workout/model/cmd-health-day';
+import * as CmdHealthProfile from '@features/workout/model/cmd-health-profile';
 import * as CmdLoadContext from '@features/workout/model/cmd-load-context';
 import * as CmdSaveEquipment from '@features/workout/model/cmd-save-equipment';
+import * as CmdSaveSchedule from '@features/workout/model/cmd-save-schedule';
 import * as CmdSyncLive from '@features/workout/model/cmd-sync-live';
 import * as Queries from '@features/workout/model/workout-queries';
 import type { ClientSync } from '@repo/sync/ui/client';
@@ -18,7 +20,9 @@ export const WorkoutSyncLayer: Layer.Layer<
   | CmdSaveEquipment.SaveEquipmentCommand
   | CmdSyncLive.SyncLivePlaybackCommand
   | CmdComplete.CompleteWorkoutCommand
-  | CmdHealthDay.RecordHealthActiveDayCommand,
+  | CmdHealthDay.RecordHealthActiveDayCommand
+  | CmdHealthProfile.HealthProfileCommand
+  | CmdSaveSchedule.SaveScheduleWeekdaysCommand,
   never,
   ClientSync | WorkoutApi
 > = Layer.mergeAll(
@@ -30,4 +34,6 @@ export const WorkoutSyncLayer: Layer.Layer<
   CmdSyncLive.SyncLivePlaybackCommand.layer,
   CmdComplete.CompleteWorkoutCommand.layer,
   CmdHealthDay.RecordHealthActiveDayCommand.layer,
+  CmdHealthProfile.HealthProfileCommand.layer,
+  CmdSaveSchedule.SaveScheduleWeekdaysCommand.layer,
 );

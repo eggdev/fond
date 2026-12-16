@@ -2,19 +2,23 @@ import * as CmdAdjust from '@features/workout/model/cmd-adjust';
 import * as CmdComplete from '@features/workout/model/cmd-complete';
 import * as CmdGenerate from '@features/workout/model/cmd-generate';
 import * as CmdHealthDay from '@features/workout/model/cmd-health-day';
+import * as CmdHealthProfile from '@features/workout/model/cmd-health-profile';
 import * as CmdLoadContext from '@features/workout/model/cmd-load-context';
 import * as CmdSaveEquipment from '@features/workout/model/cmd-save-equipment';
+import * as CmdSaveSchedule from '@features/workout/model/cmd-save-schedule';
 import * as CmdSyncLive from '@features/workout/model/cmd-sync-live';
+import * as Helpers from '@features/workout/model/workout-helpers';
 import * as Queries from '@features/workout/model/workout-queries';
 import * as WorkoutSync from '@features/workout/model/workout-sync';
 import type { Update } from '@repo/application/ui/update';
 import type { LiveWorkoutState } from '@repo/workout/types/workout';
 import * as WorkoutTypes from '@repo/workout/types/workout';
+import * as HealthBridge from '@repo/workout/ui/health-bridge';
 import * as PlaybackReducer from '@repo/workout/ui/playback-reducer';
 import { Option, Schema, Stream } from 'effect';
 import { Command, Component, Subscription, UiSchema } from 'effect/ui';
 
-export const ViewMode = Schema.Literals(['today', 'player', 'gear']);
+export const ViewMode = Schema.Literals(['today', 'player', 'streak', 'gear', 'settings']);
 export type ViewMode = typeof ViewMode.Type;
 
 export const Model = Schema.Struct({
@@ -35,6 +39,17 @@ export const Model = Schema.Struct({
   activeQueuedWorkoutId: Schema.NullOr(Schema.String),
   seedCounter: Schema.Int,
   appliedRemoteUpdatedAt: Schema.NullOr(Schema.String),
+  healthStatus: CmdHealthProfile.HealthAuthStatusSchema,
+  healthDays: Schema.Array(CmdHealthProfile.HealthDaySummarySchema),
+  healthBusy: Schema.Boolean,
+  goals: CmdHealthProfile.PersonalGoalsSchema,
+  editingGearItem: Schema.NullOr(Schema.String),
+  addGearOpen: Schema.Boolean,
+  customGearName: Schema.String,
+  customGearNote: Schema.String,
+  weightSheetOpen: Schema.Boolean,
+  weightInput: Schema.String,
+  targetWeightInput: Schema.String,
 });
 export type WorkoutModelState = typeof Model.Type;
 
@@ -92,6 +107,28 @@ export const Message = UiSchema.TaggedEnum({
   },
   ClickedHealthActiveDay: {},
   RecordedHealthDay: { ok: Schema.Boolean },
+  LoadedHealthProfile: { result: CmdHealthProfile.HealthProfileResultSchema },
+  ClickedLinkHealth: {},
+  ClickedSyncHealth: {},
+  UpdatedGoals: {
+    goals: CmdHealthProfile.PersonalGoalsSchema,
+    notice: Schema.optional(Schema.String),
+  },
+  ToggledScheduleWeekday: {
+    day: Schema.Int,
+    currentDays: Schema.Array(Schema.Int),
+  },
+  OpenedGearEditor: { item: Schema.String },
+  ClosedGearEditor: {},
+  ToggledAddGear: { open: Schema.Boolean },
+  UpdatedCustomGearName: { name: Schema.String },
+  UpdatedCustomGearNote: { note: Schema.String },
+  SubmittedCustomGear: {},
+  OpenedWeightSheet: {},
+  ClosedWeightSheet: {},
+  UpdatedWeightInput: { text: Schema.String },
+  UpdatedTargetWeightInput: { text: Schema.String },
+  SubmittedWeight: {},
 });
 export type WorkoutMessage = typeof Message.Type;
 
@@ -157,6 +194,17 @@ export const workoutLogic = {
       activeQueuedWorkoutId: null,
       seedCounter: 0,
       appliedRemoteUpdatedAt: null,
+      healthStatus: { available: false, authorized: false, status: 'unavailable' },
+      healthDays: [],
+      healthBusy: false,
+      goals: HealthBridge.DEFAULT_PERSONAL_GOALS,
+      editingGearItem: null,
+      addGearOpen: false,
+      customGearName: '',
+      customGearNote: '',
+      weightSheetOpen: false,
+      weightInput: '',
+      targetWeightInput: '',
     }).run(
       CmdLoadContext.LoadWorkoutContextCommand.make(
         $.props.initialDate === undefined ? {} : { overrideDate: $.props.initialDate },
@@ -167,6 +215,9 @@ export const workoutLogic = {
             shouldAutoQueue: res.shouldAutoQueue,
           }),
         ),
+      ),
+      CmdHealthProfile.HealthProfileCommand.make({ action: 'load' }).pipe(
+        Command.map((result) => Message.LoadedHealthProfile({ result })),
       ),
     ),
   ),
@@ -201,6 +252,9 @@ export const workoutLogic = {
         searchOpen: false,
         selectedStepId: null,
         adjustDrawerOpen: false,
+        editingGearItem: null,
+        addGearOpen: false,
+        weightSheetOpen: false,
         statusNotice: null,
         errorMessage: null,
       }).viewTransition(['fond-workout-roll']),
@@ -477,5 +531,177 @@ export const workoutLogic = {
 
     RecordedHealthDay: ($: Context) =>
       $.evolve({ statusNotice: 'Apple Health active day logged to your streak.' }),
+
+    LoadedHealthProfile: ($: Context, { result }: typeof Message.cases.LoadedHealthProfile.Type) =>
+      $.evolve({
+        healthStatus: result.status,
+        healthDays: [...result.days],
+        goals: result.goals,
+        healthBusy: false,
+        ...(result.notice === null ? {} : { statusNotice: result.notice }),
+      }),
+
+    ClickedLinkHealth: ($: Context) => {
+      if ($.model.healthBusy) {
+        return $.model;
+      }
+      return $.evolve({ healthBusy: true, errorMessage: null, statusNotice: null }).run(
+        CmdHealthProfile.HealthProfileCommand.make({ action: 'link' }).pipe(
+          Command.map((result) => Message.LoadedHealthProfile({ result })),
+        ),
+      );
+    },
+
+    ClickedSyncHealth: ($: Context) => {
+      if ($.model.healthBusy) {
+        return $.model;
+      }
+      const date = $.model.todayDate || '2026-01-01';
+      return $.evolve({ healthBusy: true, errorMessage: null, statusNotice: null }).run(
+        CmdHealthProfile.HealthProfileCommand.make({ action: 'sync', date }).pipe(
+          Command.map((result) => Message.LoadedHealthProfile({ result })),
+        ),
+      );
+    },
+
+    UpdatedGoals: ($: Context, { goals, notice }: typeof Message.cases.UpdatedGoals.Type) =>
+      $.evolve({
+        goals,
+        ...(notice === undefined ? {} : { statusNotice: notice }),
+      }).run(
+        CmdHealthProfile.HealthProfileCommand.make({ action: 'save-goals', goals }).pipe(
+          Command.asNoop,
+        ),
+      ),
+
+    ToggledScheduleWeekday: (
+      $: Context,
+      { day, currentDays }: typeof Message.cases.ToggledScheduleWeekday.Type,
+    ) => {
+      const exists = currentDays.includes(day);
+      const next = exists ? currentDays.filter((d) => d !== day) : [...currentDays, day];
+      if (next.length === 0) {
+        return $.evolve({ statusNotice: 'Keep at least one scheduled training day.' });
+      }
+      return $.evolve({ statusNotice: 'Weekly training schedule updated.' }).run(
+        CmdSaveSchedule.SaveScheduleWeekdaysCommand.make({ weekdays: next }).pipe(Command.asNoop),
+      );
+    },
+
+    OpenedGearEditor: ($: Context, { item }: typeof Message.cases.OpenedGearEditor.Type) =>
+      $.evolve({ editingGearItem: item }),
+
+    ClosedGearEditor: ($: Context) => $.evolve({ editingGearItem: null }),
+
+    ToggledAddGear: ($: Context, { open }: typeof Message.cases.ToggledAddGear.Type) =>
+      $.evolve({
+        addGearOpen: open,
+        ...(open ? {} : { customGearName: '', customGearNote: '' }),
+      }),
+
+    UpdatedCustomGearName: (
+      $: Context,
+      { name }: typeof Message.cases.UpdatedCustomGearName.Type,
+    ) => $.evolve({ customGearName: name }),
+
+    UpdatedCustomGearNote: (
+      $: Context,
+      { note }: typeof Message.cases.UpdatedCustomGearNote.Type,
+    ) => $.evolve({ customGearNote: note }),
+
+    SubmittedCustomGear: ($: Context) => {
+      const slug = Helpers.slugifyGearName($.model.customGearName);
+      if (slug.length === 0) {
+        return $.evolve({ errorMessage: 'Enter a gear name first.' });
+      }
+      const note = $.model.customGearNote.trim() || 'Custom household gear';
+      return $.evolve({
+        addGearOpen: false,
+        customGearName: '',
+        customGearNote: '',
+        errorMessage: null,
+        statusNotice: `Added ${$.model.customGearName.trim()} to household gear.`,
+      }).run(
+        CmdSaveEquipment.SaveEquipmentCommand.make({
+          item: slug,
+          count: 1,
+          weightsJson: '[]',
+          note,
+        }).pipe(Command.asNoop),
+      );
+    },
+
+    OpenedWeightSheet: ($: Context) => {
+      const latestHealthWeight = $.model.healthDays
+        .toReversed()
+        .find((day) => day.weightLb !== undefined)?.weightLb;
+      const currentLb = latestHealthWeight ?? $.model.goals.manualWeightLb;
+      const unit = $.model.goals.weightUnit;
+      const currentText =
+        currentLb === null || currentLb === undefined
+          ? ''
+          : String(HealthBridge.convertWeightFromLb(currentLb, unit));
+      const targetText =
+        $.model.goals.targetWeightLb === null
+          ? ''
+          : String(HealthBridge.convertWeightFromLb($.model.goals.targetWeightLb, unit));
+      return $.evolve({
+        weightSheetOpen: true,
+        weightInput: currentText,
+        targetWeightInput: targetText,
+      });
+    },
+
+    ClosedWeightSheet: ($: Context) => $.evolve({ weightSheetOpen: false }),
+
+    UpdatedWeightInput: ($: Context, { text }: typeof Message.cases.UpdatedWeightInput.Type) =>
+      $.evolve({ weightInput: text, errorMessage: null }),
+
+    UpdatedTargetWeightInput: (
+      $: Context,
+      { text }: typeof Message.cases.UpdatedTargetWeightInput.Type,
+    ) => $.evolve({ targetWeightInput: text, errorMessage: null }),
+
+    SubmittedWeight: ($: Context) => {
+      const unit = $.model.goals.weightUnit;
+      const weightLb = HealthBridge.parseWeightInputToLb($.model.weightInput, unit);
+      const targetLb =
+        $.model.targetWeightInput.trim().length > 0
+          ? HealthBridge.parseWeightInputToLb($.model.targetWeightInput, unit)
+          : null;
+      if (weightLb === null && $.model.weightInput.trim().length > 0) {
+        return $.evolve({ errorMessage: `Enter a valid weight in ${unit}.` });
+      }
+      const nextGoals = {
+        ...$.model.goals,
+        targetWeightLb: targetLb,
+      };
+      if (weightLb === null) {
+        return $.evolve({
+          weightSheetOpen: false,
+          goals: nextGoals,
+          errorMessage: null,
+          statusNotice: 'Weight goal updated.',
+        }).run(
+          CmdHealthProfile.HealthProfileCommand.make({
+            action: 'save-goals',
+            goals: nextGoals,
+          }).pipe(Command.asNoop),
+        );
+      }
+      const date = $.model.todayDate || '2026-01-01';
+      return $.evolve({
+        weightSheetOpen: false,
+        goals: nextGoals,
+        errorMessage: null,
+      }).run(
+        CmdHealthProfile.HealthProfileCommand.make({
+          action: 'log-weight',
+          weightLb,
+          date,
+          goals: nextGoals,
+        }).pipe(Command.map((result) => Message.LoadedHealthProfile({ result }))),
+      );
+    },
   },
 };

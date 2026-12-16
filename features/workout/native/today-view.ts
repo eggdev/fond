@@ -3,6 +3,7 @@ import type { DerivedWorkoutView } from '@features/workout/model/workout-derive'
 import * as Helpers from '@features/workout/model/workout-helpers';
 import { nativeAdjustSheet } from '@features/workout/native/adjust-sheet';
 import { nativeMannequinStage } from '@features/workout/native/mannequin-stage';
+import { nativeDestinations } from '@features/workout/native/nav';
 import * as NativeMotion from '@repo/design-system/ui/native-motion';
 import * as NativeTokens from '@repo/design-system/ui/native-tokens';
 import * as NativeAlert from '@repo/design-system/ui/native/alert';
@@ -19,7 +20,6 @@ import type { PlaybackStep } from '@repo/workout/types/workout';
 import {
   ChevronLeft,
   ChevronRight,
-  Dumbbell,
   Flame,
   Play,
   RefreshCw,
@@ -404,20 +404,7 @@ export function nativeTodayView<M>(
   return screen(h).children(
     Workspace.workspace(h, {
       name: 'Fond',
-      destinations: [
-        {
-          label: 'Today',
-          icon: Dumbbell,
-          active: true,
-          onPress: mapMsg(Message.SwitchedView({ mode: 'today' })),
-        },
-        {
-          label: 'Gear & streak',
-          icon: SlidersHorizontal,
-          active: false,
-          onPress: mapMsg(Message.SwitchedView({ mode: 'gear' })),
-        },
-      ],
+      destinations: nativeDestinations('today', mapMsg),
       ...(exerciseSteps.length > 0
         ? {
             search: {

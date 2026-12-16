@@ -187,8 +187,26 @@ test('native Today screen renders empty state, filters exercises, opens detail, 
         yield* play.fire(control('Finish early'), 'press', {});
         yield* play.expect(Locator.text('Workout logged. Streak updated.')).toExist();
 
-        yield* play.fire(control('Gear & streak'), 'press', {});
-        yield* play.expect(Locator.text('Household gear')).toExist();
+        yield* play.fire(control('Streak'), 'press', {});
+        yield* play.expect(Locator.text('Weekly rhythm')).toExist();
+        yield* play.expect(Locator.text('Milestones')).toExist();
+        yield* play.expect(Locator.text('First Rep')).toExist();
+
+        yield* play.fire(control('Gear'), 'press', {});
+        yield* play.expect(Locator.text('Household rack')).toExist();
+        yield* play.fire(control('Edit Dumbbells weights'), 'press', {});
+        yield* play.expect(Locator.text('Dumbbells weights')).toExist();
+        yield* play.fire(control('Close'), 'press', {});
+        yield* play.fire(control('Add gear'), 'press', {});
+        yield* play.expect(Locator.text('Add household gear')).toExist();
+        yield* play.fire(control('Close'), 'press', {});
+
+        yield* play.fire(control('Settings'), 'press', {});
+        yield* play.expect(Locator.text('Apple Health')).toExist();
+        yield* play.expect(Locator.text('Personal metrics')).toExist();
+        yield* play.expect(Locator.text('Goals & preferences')).toExist();
+        yield* play.fire(control('40 minute session target'), 'press', {});
+        yield* play.expect(Locator.text('Target workout duration set to 40 min.')).toExist();
         yield* play.fire(control('Log Apple Health active day'), 'press', {});
         yield* play
           .expect(Locator.text('Apple Health active day logged to your streak.'))

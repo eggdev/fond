@@ -45,6 +45,34 @@ export const GEAR_CATALOG: ReadonlyArray<GearCatalogItem> = [
     defaultNote: 'Light and medium loops',
   },
   {
+    item: 'bench',
+    label: 'Weight bench',
+    defaultCount: 1,
+    defaultWeightsLb: [],
+    defaultNote: 'Flat or incline press and step-ups',
+  },
+  {
+    item: 'pullup_bar',
+    label: 'Pull-up bar',
+    defaultCount: 1,
+    defaultWeightsLb: [],
+    defaultNote: 'Doorway or rack bar for pulls and hangs',
+  },
+  {
+    item: 'jump_rope',
+    label: 'Jump rope',
+    defaultCount: 1,
+    defaultWeightsLb: [],
+    defaultNote: 'Conditioning warm-ups and intervals',
+  },
+  {
+    item: 'foam_roller',
+    label: 'Foam roller & mat',
+    defaultCount: 1,
+    defaultWeightsLb: [],
+    defaultNote: 'Floor mobility and recovery work',
+  },
+  {
     item: 'wall',
     label: 'Wall space',
     defaultCount: 1,
@@ -59,6 +87,150 @@ export const GEAR_CATALOG: ReadonlyArray<GearCatalogItem> = [
     defaultNote: 'Synced cadence and resistance targets',
   },
 ];
+
+export const WEIGHT_INCREMENT_OPTIONS: ReadonlyArray<number> = [
+  5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 60,
+];
+
+export const SESSION_MINUTE_PRESETS: ReadonlyArray<number> = [15, 25, 30, 40, 45];
+export const DAILY_STEPS_PRESETS: ReadonlyArray<number> = [6000, 8000, 10_000, 12_000, 15_000];
+export const DAILY_KCAL_PRESETS: ReadonlyArray<number> = [300, 450, 600, 800];
+
+export const WEEKDAY_ORDER: ReadonlyArray<{ readonly day: number; readonly short: string }> = [
+  { day: 1, short: 'Mon' },
+  { day: 2, short: 'Tue' },
+  { day: 3, short: 'Wed' },
+  { day: 4, short: 'Thu' },
+  { day: 5, short: 'Fri' },
+  { day: 6, short: 'Sat' },
+  { day: 0, short: 'Sun' },
+];
+
+export function supportsWeights(item: string, currentWeights: ReadonlyArray<number>): boolean {
+  return item === 'dumbbell' || item === 'kettlebell' || currentWeights.length > 0;
+}
+
+export function slugifyGearName(name: string): string {
+  const slug = name
+    .trim()
+    .toLowerCase()
+    .replaceAll(/[^a-z0-9]+/gu, '_')
+    .replaceAll(/^_+|_+$/gu, '');
+  return slug.slice(0, 48);
+}
+
+export type GearDisplayEntry = {
+  readonly item: string;
+  readonly label: string;
+  readonly count: number;
+  readonly defaultCount: number;
+  readonly weightsLb: ReadonlyArray<number>;
+  readonly note: string;
+  readonly isCustom: boolean;
+};
+
+export type StreakTier = {
+  readonly name: string;
+  readonly nextName: string | null;
+  readonly nextAt: number | null;
+  readonly remaining: number;
+};
+
+const TIER_THRESHOLDS: ReadonlyArray<{ readonly min: number; readonly name: string }> = [
+  { min: 0, name: 'Spark' },
+  { min: 3, name: 'Steady' },
+  { min: 6, name: 'Locked In' },
+  { min: 12, name: 'Ironclad' },
+  { min: 24, name: 'Unstoppable' },
+];
+
+export function computeStreakTier(consecutive: number): StreakTier {
+  let currentIndex = 0;
+  for (let i = 0; i < TIER_THRESHOLDS.length; i += 1) {
+    const tier = TIER_THRESHOLDS[i];
+    if (tier && consecutive >= tier.min) {
+      currentIndex = i;
+    }
+  }
+  const current = TIER_THRESHOLDS[currentIndex] ?? { min: 0, name: 'Spark' };
+  const next = TIER_THRESHOLDS[currentIndex + 1];
+  return {
+    name: current.name,
+    nextName: next ? next.name : null,
+    nextAt: next ? next.min : null,
+    remaining: next ? Math.max(0, next.min - consecutive) : 0,
+  };
+}
+
+export type WeeklyRhythmDay = {
+  readonly day: number;
+  readonly short: string;
+  readonly dateKey: string;
+  readonly isScheduled: boolean;
+  readonly isCompleted: boolean;
+  readonly isToday: boolean;
+};
+
+export type StreakMilestone = {
+  readonly id: string;
+  readonly title: string;
+  readonly detail: string;
+  readonly earned: boolean;
+  readonly progressLabel: string;
+};
+
+export function buildStreakMilestones(input: {
+  readonly consecutive: number;
+  readonly totalCompleted: number;
+  readonly tokens: number;
+  readonly healthAuthorized: boolean;
+  readonly activeGearCount: number;
+}): ReadonlyArray<StreakMilestone> {
+  return [
+    {
+      id: 'first-rep',
+      title: 'First Rep',
+      detail: 'Complete your first logged workout',
+      earned: input.totalCompleted >= 1,
+      progressLabel: `${Math.min(1, input.totalCompleted)}/1`,
+    },
+    {
+      id: 'hat-trick',
+      title: 'Hat Trick',
+      detail: 'Hit a 3-workout streak and bank a short session',
+      earned: input.consecutive >= 3 || input.tokens >= 1,
+      progressLabel: `${Math.min(3, input.consecutive)}/3`,
+    },
+    {
+      id: 'locked-in',
+      title: 'Locked In',
+      detail: 'String together 6 consecutive scheduled days',
+      earned: input.consecutive >= 6,
+      progressLabel: `${Math.min(6, input.consecutive)}/6`,
+    },
+    {
+      id: 'double-digits',
+      title: 'Double Digits',
+      detail: 'Log 10 total workouts across phone and Peloton',
+      earned: input.totalCompleted >= 10,
+      progressLabel: `${Math.min(10, input.totalCompleted)}/10`,
+    },
+    {
+      id: 'health-linked',
+      title: 'Health Synced',
+      detail: 'Connect Apple Health for recovery and activity',
+      earned: input.healthAuthorized,
+      progressLabel: input.healthAuthorized ? 'Linked' : 'Off',
+    },
+    {
+      id: 'home-gym',
+      title: 'Home Gym',
+      detail: 'Configure 4 or more household gear items',
+      earned: input.activeGearCount >= 4,
+      progressLabel: `${Math.min(4, input.activeGearCount)}/4`,
+    },
+  ];
+}
 
 export const QUICK_ADJUSTMENTS: ReadonlyArray<{
   readonly label: string;
@@ -344,4 +516,71 @@ export function groupStepsByBlock(
     }
   }
   return groups;
+}
+
+export function buildGearDisplayList(
+  records: ReadonlyArray<HouseholdEquipmentRecord>,
+): ReadonlyArray<GearDisplayEntry> {
+  const equipmentMap = equipmentFromRecords(records);
+  const catalogItems = new Set(GEAR_CATALOG.map((g) => g.item));
+  const base: GearDisplayEntry[] = GEAR_CATALOG.map((gear) => {
+    const spec = equipmentMap[gear.item];
+    return {
+      item: gear.item,
+      label: gear.label,
+      count: spec?.count ?? 0,
+      defaultCount: gear.defaultCount,
+      weightsLb: spec?.weightsLb ?? gear.defaultWeightsLb,
+      note: spec?.note ?? gear.defaultNote,
+      isCustom: false,
+    };
+  });
+  for (const record of records) {
+    if (catalogItems.has(record.item)) {
+      continue;
+    }
+    const label = record.item
+      .split('_')
+      .filter((p) => p.length > 0)
+      .map((p) => `${p.slice(0, 1).toUpperCase()}${p.slice(1)}`)
+      .join(' ');
+    base.push({
+      item: record.item,
+      label: label || record.item,
+      count: Math.max(0, record.count),
+      defaultCount: 1,
+      weightsLb: parseWeightsJson(record.weightsJson),
+      note: record.note.trim() || 'Custom household gear',
+      isCustom: true,
+    });
+  }
+  return base;
+}
+
+export function buildWeeklyRhythm(
+  todayDate: string,
+  scheduledWeekdays: ReadonlyArray<number>,
+  completedDatesJson: string | undefined,
+): ReadonlyArray<WeeklyRhythmDay> {
+  const completedSet = new Set(StreakMath.parseCompletedDates(completedDatesJson ?? '[]'));
+  const parts = (todayDate || '2026-04-15').split('-').map(Number);
+  const year = parts[0] || 2026;
+  const month = parts[1] || 1;
+  const dayNum = parts[2] || 1;
+  const anchorMs = Date.UTC(year, month - 1, dayNum);
+  const anchorDay = new Date(anchorMs).getUTCDay();
+  const mondayOffset = anchorDay === 0 ? -6 : 1 - anchorDay;
+  const mondayMs = anchorMs + mondayOffset * 86_400_000;
+
+  return WEEKDAY_ORDER.map((entry, idx) => {
+    const dateKey = dateKeyFromMillis(mondayMs + idx * 86_400_000);
+    return {
+      day: entry.day,
+      short: entry.short,
+      dateKey,
+      isScheduled: scheduledWeekdays.includes(entry.day),
+      isCompleted: completedSet.has(dateKey),
+      isToday: dateKey === todayDate,
+    };
+  });
 }

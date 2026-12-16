@@ -4,6 +4,7 @@ import * as Client from '@repo/sync/ui/client';
 import type { ClientSync } from '@repo/sync/ui/client';
 import * as Contract from '@repo/workout/contract/workout';
 import * as WorkoutTypes from '@repo/workout/types/workout';
+import * as HealthBridge from '@repo/workout/ui/health-bridge';
 import type { Layer } from 'effect';
 import { Clock, Effect, Schema } from 'effect';
 import { Command } from 'effect/ui';
@@ -34,6 +35,19 @@ export class CompleteWorkoutCommand extends Command.Service<CompleteWorkoutComma
           const nowMs = yield* Clock.currentTimeMillis;
           const streakId = snapshot.streak?.id ?? `streak-${snapshot.userId}`;
           const isScheduledDay = Helpers.isScheduledDate(args.date, snapshot.streak);
+          const durationMinutes = Math.max(1, args.durationMinutes);
+          const goals = HealthBridge.readSavedPersonalGoals();
+          const healthStatus = HealthBridge.readHealthStatus();
+          const exportedToHealth =
+            goals.autoExportWorkouts && healthStatus.authorized
+              ? yield* Effect.promise(() =>
+                  HealthBridge.writeHealthWorkoutSession({
+                    title: args.title,
+                    durationMinutes,
+                    completedAtIso: new Date(nowMs).toISOString(),
+                  }),
+                )
+              : false;
 
           pool.run(Contract.completeWorkout, {
             queuedWorkoutId: args.queuedWorkoutId,
@@ -43,10 +57,10 @@ export class CompleteWorkoutCommand extends Command.Service<CompleteWorkoutComma
             date: args.date,
             archetype: args.archetype,
             title: args.title,
-            durationMinutes: Math.max(1, args.durationMinutes),
+            durationMinutes,
             shortened: args.shortened,
             planJson: args.planJson,
-            exportedToHealth: false,
+            exportedToHealth,
             isScheduledDay,
           });
 

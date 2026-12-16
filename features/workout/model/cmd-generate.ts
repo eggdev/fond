@@ -4,6 +4,7 @@ import * as Client from '@repo/sync/ui/client';
 import type { ClientSync } from '@repo/sync/ui/client';
 import * as Contract from '@repo/workout/contract/workout';
 import * as WorkoutTypes from '@repo/workout/types/workout';
+import * as HealthBridge from '@repo/workout/ui/health-bridge';
 import * as WorkoutApi from '@repo/workout/ui/workout-api';
 import type { Layer } from 'effect';
 import { Clock, Effect, Schema } from 'effect';
@@ -50,10 +51,12 @@ export class GenerateWorkoutCommand extends Command.Service<GenerateWorkoutComma
             ? Math.max(1, (nowMs % 100_000) + args.seedOffset)
             : undefined;
 
+          const goals = HealthBridge.readSavedPersonalGoals();
           const response = yield* api.generate({
             date: args.date,
             householdEquipment,
             recentArchetypes,
+            minutes: goals.targetSessionMinutes,
             ...(args.archetype === undefined ? {} : { archetype: args.archetype }),
             ...(args.constraintText === undefined ? {} : { constraintText: args.constraintText }),
             ...(seed === undefined ? {} : { seed }),
