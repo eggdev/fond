@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/schema",
+  "$id": "workflow",
+  "title": "Create a LemmaScript-verified factory workflow",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Workflow name in lowercase kebab case, such as release-gate.",
+      "$default": { "$source": "argv", "index": 0 },
+      "x-prompt": "What is the workflow name (lowercase kebab case)?"
+    },
+    "description": {
+      "type": "string",
+      "description": "One-sentence summary of what the workflow verifies or executes.",
+      "x-prompt": "Briefly describe what this workflow does:"
+    },
+    "execution": {
+      "type": "string",
+      "enum": ["parallel", "sequential"],
+      "default": "parallel",
+      "description": "Run eligible steps in parallel (default) or alphabetically one at a time."
+    },
+    "maxRounds": {
+      "type": "number",
+      "default": 2,
+      "description": "Maximum rework rounds before terminating as failed."
+    },
+    "step": {
+      "type": "string",
+      "default": "run",
+      "description": "Initial step name in lowercase kebab case."
+    },
+    "command": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1,
+      "description": "Command argv, including the executable. Required if no agent is provided."
+    },
+    "agent": {
+      "type": "string",
+      "description": "Optional agent folder name under factory/agents/ for the initial step."
+    }
+  },
+  "required": ["name"]
+}

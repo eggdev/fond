@@ -1,0 +1,54 @@
+import * as <%= className %>Model from '@features/<%= fileName %>/model/<%= fileName %>';
+import { button } from '@repo/design-system/ui/web/button';
+import { emptyState } from '@repo/design-system/ui/web/empty-state';
+import { textField } from '@repo/design-system/ui/web/text-field';
+import * as Typography from '@repo/design-system/ui/web/typography';
+import * as Workspace from '@repo/design-system/ui/web/workspace';
+import { Html } from 'effect/ui/html';
+
+const { Message } = <%= className %>Model;
+
+export const <%= className %>Screen = Html.component(<%= className %>Model.<%= propertyName %>Definition).make({
+  ...<%= className %>Model.<%= propertyName %>Logic,
+  view: (h, model) => {
+    const { records } = h.props;
+    const { rows, selected, empty } = <%= className %>Model.content(records, model);
+    return h.div.children(
+      Workspace.collection(h, {
+        title: '<%= heading %>',
+        count: rows.length,
+        filters: (records.length > 0 || Boolean(model.query)) && [
+          h.div.class('min-w-0 grow').children(
+            textField(h, {
+              label: 'Search <%= title %>',
+              value: model.query,
+              onUpdate: (query) => Message.UpdatedQuery({ query }),
+            }),
+          ),
+          Boolean(model.query) && button(h, {
+              label: 'Clear search',
+              variant: 'ghost',
+              onPress: Message.UpdatedQuery({ query: '' }),
+            }),
+        ],
+        children: rows.length === 0
+          ? emptyState(h, { title: empty })
+          : h.div.attrs({role: 'list', 'aria-label': '<%= heading %>'}).children(rows.map((entry) =>
+              h.div.key(entry.id).attr('role', 'listitem').children(Workspace.row(h, {
+                title: entry.title,
+                meta: h.span.class('truncate').children(entry.description),
+                onOpen: Message.OpenedEntry({ id: entry.id }),
+              })),
+            )),
+      }).attr('aria-hidden', selected ? 'true' : undefined),
+      selected && Workspace.detail(h, {
+        title: '<%= heading %>',
+        onClose: Message.ClosedEntry(),
+        children: h.div.children(
+          Typography.h1(h).children(selected.title),
+          Typography.p(h).children(selected.description),
+        ),
+      }),
+    );
+  },
+});

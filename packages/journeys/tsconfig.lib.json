@@ -1,0 +1,15 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "outDir": "out-tsc/lib",
+    "tsBuildInfoFile": "out-tsc/lib/tsconfig.lib.tsbuildinfo",
+    "types": ["bun"]
+  },
+  "include": ["types/catalog.ts"],
+  "exclude": [],
+  "references": [
+    {
+      "path": "../sync/tsconfig.lib.json"
+    }
+  ]
+}

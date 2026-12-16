@@ -1,0 +1,8 @@
+import { Command, Router } from 'effect/ui';
+import { AppRoute } from '@repo/application/ui/routes';
+import { Effect } from 'effect';
+
+/** The one entry into the <%= title %> feature. Load required data here before navigating. */
+export class Open<%= className %> extends Command.Service<Open<%= className %>>()('<%= propertyName %>/Open<%= className %>', {}) {
+  static readonly layer = this.toLayer(Router.Router.pipe(Effect.map((router) => () => router.push(AppRoute.<%= className %>()))));
+}

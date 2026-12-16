@@ -1,0 +1,10 @@
+{
+  "levels": [1, 10, 50],
+  "requestsPerUser": 10,
+  "timeoutMs": 3000,
+  "paths": ["/api/items", "/api/profile"],
+  "maxP95Ms": 250,
+  "maxReadyMs": 1500,
+  "maxSearchMs": 300,
+  "samples": 5
+}

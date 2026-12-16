@@ -1,0 +1,90 @@
+import * as stylex from '@stylexjs/stylex';
+
+export const select = stylex.create({
+  root: { display: 'flex', flexDirection: 'column', gap: 'var(--spacing)' },
+  label: {
+    fontFamily: 'var(--font-sans)',
+    fontSize: 'var(--text-label)',
+    lineHeight: 'var(--text-label--line-height)',
+    fontWeight: 'var(--font-weight-medium)',
+    color: 'var(--fg)',
+  },
+  trigger: {
+    display: 'inline-flex',
+    height: 'var(--spacing-control)',
+    width: '100%',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 'calc(var(--spacing) * 2)',
+    borderRadius: 'var(--radius-control)',
+    borderStyle: 'solid',
+    borderWidth: 1,
+    borderColor: 'var(--line-strong)',
+    backgroundColor: {
+      default: 'var(--surface)',
+      ':enabled:hover': { default: null, '@media (hover: hover)': 'var(--hover)' },
+      ':disabled': 'var(--disabled)',
+    },
+    paddingInline: 'calc(var(--spacing) * 3)',
+    fontFamily: 'var(--font-sans)',
+    fontSize: 'var(--text-body)',
+    lineHeight: 'var(--text-body--line-height)',
+    color: { default: 'var(--fg)', ':disabled': 'var(--disabled-fg)' },
+    cursor: { default: null, ':disabled': 'not-allowed' },
+    transitionProperty: 'scale, opacity, background-color, border-color',
+    outlineStyle: 'none',
+    boxShadow: { default: null, ':focus-visible': 'var(--elevation-focus)' },
+  },
+  placeholder: { overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' },
+  value: {
+    fontSize: 'var(--text-caption)',
+    lineHeight: 'var(--text-caption--line-height)',
+    color: 'var(--fg-muted)',
+  },
+  positioner: { zIndex: '50', minWidth: '100%' },
+  popup: {
+    marginTop: 'var(--spacing)',
+    overflow: 'hidden',
+    borderRadius: 'var(--radius-surface)',
+    borderStyle: 'solid',
+    borderWidth: 1,
+    borderColor: 'var(--line)',
+    backgroundColor: 'var(--surface-raised)',
+    padding: 'var(--spacing)',
+    boxShadow: 'var(--elevation-raised)',
+  },
+  list: { display: 'flex', flexDirection: 'column', gap: 'calc(var(--spacing) * 0.5)' },
+  option: {
+    display: 'flex',
+    minHeight: 'var(--spacing-control)',
+    cursor: 'pointer',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    borderRadius: 'var(--radius-control)',
+    paddingInline: 'calc(var(--spacing) * 3)',
+    fontFamily: 'var(--font-sans)',
+    fontSize: 'var(--text-body)',
+    lineHeight: 'var(--text-body--line-height)',
+    color: 'var(--fg)',
+    outlineStyle: 'none',
+    boxShadow: { default: null, ':focus-visible': 'var(--elevation-focus)' },
+    backgroundColor: {
+      default: null,
+      ':hover': { default: null, '@media (hover: hover)': 'var(--hover)' },
+    },
+  },
+  selected: { backgroundColor: 'var(--hover)', fontWeight: 'var(--font-weight-medium)' },
+  disabled: { color: 'var(--disabled-fg)', backgroundColor: 'transparent', cursor: 'not-allowed' },
+  check: {
+    fontSize: 'var(--text-caption)',
+    lineHeight: 'var(--text-caption--line-height)',
+    color: 'var(--accent)',
+  },
+});
+
+/** @public */
+export const selectNative = {
+  // Native sets a disabled trigger's text color itself, since its styles cannot change text by state.
+  trigger: { color: 'var(--fg)' },
+  placeholder: { textOverflow: null, whiteSpace: null },
+} as const;

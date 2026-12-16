@@ -1,0 +1,28 @@
+[Unit]
+Description=Sprig: promotes, deploys and releases the commits that local CI verified
+After=network-online.target local-ci.service
+
+[Service]
+Environment=PATH=%h/.local/share/mise/shims:%h/.local/bin:/usr/local/bin:/usr/bin:/bin
+# A dedicated clean clone of the repository. Nothing else works in it.
+WorkingDirectory=%h/.local/share/sprig/clutch
+# Each start runs the promoter code of the verified branch, so a landing that
+# breaks tools/sprig/ takes effect only after it is verified. Before the first
+# promotion, or while the verified commit predates the promoter, it runs
+# origin/main.
+ExecStartPre=/usr/bin/git fetch --quiet --prune origin
+ExecStartPre=/bin/sh -c '/usr/bin/git switch --quiet --detach --force origin/verified && test -f tools/sprig/sprig.ts || /usr/bin/git switch --quiet --detach --force origin/main'
+ExecStartPre=/usr/bin/git clean --quiet -fdx --exclude=node_modules
+ExecStartPre=%h/.local/share/mise/shims/bun install --frozen-lockfile --ignore-scripts
+# watch stops between two ticks after an hour, and the restart picks up a new
+# promoter from the verified branch. A stop never cuts a revert, release or deploy short.
+ExecStart=%h/.local/share/mise/shims/bun tools/sprig/sprig.ts watch --interval 30s --for 1h
+Restart=always
+RestartSec=10
+# systemctl stop sends SIGTERM to watch alone, and watch stops after the running tick.
+KillMode=mixed
+TimeoutStopSec=30min
+Nice=10
+
+[Install]
+WantedBy=default.target

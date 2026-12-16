@@ -1,0 +1,269 @@
+# Initial installation recipe. The receiving project owns the resulting files.
+# Longest matching path selects a rule for the reviewed initial install:
+# managed copies tooling, merge combines supported configuration, seed creates
+# project-owned starter files. No rule grants continuing update ownership.
+# Later upgrades are chosen and implemented manually by the receiving team.
+version: 1
+files:
+  # Shared tooling and agent setup.
+  - path: tools/
+    rule: managed
+  # The accessibility check that each web journey, and the feature journey template, imports.
+  - path: packages/journeys/
+    rule: managed
+  # The shape of component metadata, which tools/check-design-system.ts and the
+  # design lint read. Each project writes its own <name>.meta.ts files.
+  - path: packages/design-system/ui/component-meta.ts
+    rule: managed
+  # The contract vocabulary: how a package declares its records, commands, load functions,
+  # jobs and routes. Effect Schema validates and exports their fields independently
+  # of the sync engine each project owns. The rest of packages/sync belongs to the project.
+  - path: packages/sync/contract/
+    rule: managed
+  # The built-in groups of the project's sync engine. Their prefixes are in each stored
+  # event, so the project owns the file after initial installation adds it.
+  - path: packages/sync/contract/engine-groups.ts
+    rule: seed
+  # The helper that proves a wrong call does not compile. The tests of the journey kit and
+  # of a project's own engine share it, so it ships as one file of the project's sync package.
+  - path: packages/sync/testing/type-errors.ts
+    rule: managed
+  # The proof of the claims of each contract. check-contract fails on a package whose tests
+  # never call it, so it ships with the check, and a project keeps no weaker copy. It runs
+  # on the project's own object pool: packages/sync/runtime/pool.ts and
+  # packages/sync/testing/pool-state.ts belong to the project.
+  - path: packages/sync/testing/claims.ts
+    rule: managed
+  # The valid and invalid inputs that the proof makes from the declared fields.
+  - path: packages/sync/testing/claim-inputs.ts
+    rule: managed
+  # The seeded generator of the proof, so a failing seed runs the same inputs again.
+  - path: packages/sync/testing/seeded.ts
+    rule: managed
+  # The Vite plugin that lists the modules of each built chunk. The first-screen check in
+  # tools/check-bundle.ts reads its list. Each web app adds it to its Vite config.
+  - path: apps/web/lib/chunk-modules.ts
+    rule: managed
+  - path: .agents/skills/
+    rule: managed
+  - path: .claude/skills/
+    rule: managed
+  - path: .agents/hooks/
+    rule: managed
+  - path: .githooks/
+    rule: managed
+  - path: .github/workflows/
+    rule: managed
+  # Renovate's config. Managed, so it arrives with its changeset task.
+  - path: renovate.json
+    rule: managed
+  - path: .github/actionlint.yaml
+    rule: managed
+  # The dev container and the Cursor cloud agent setup. Both run tools/cloud-env.sh.
+  - path: .devcontainer/
+    rule: managed
+  - path: .cursor/environment.json
+    rule: managed
+  # The MCP servers for agents. A project adds its own, so it owns them after install.
+  - path: .mcp.json
+    rule: seed
+  - path: .cursor/mcp.json
+    rule: seed
+  # The initial main ruleset. The team reviews later changes before applying them.
+  # `clutch ruleset --apply` sends it to GitHub. See docs/contributing/capabilities/protected-main.md.
+  - path: .github/rulesets/
+    rule: managed
+  - path: .github/ISSUE_TEMPLATE/
+    rule: managed
+  - path: .github/pull_request_template.md
+    rule: managed
+  # Shared initial configuration. The receiving project owns future changes.
+  - path: .editorconfig
+    rule: managed
+  - path: .oxfmtrc.json
+    rule: managed
+  - path: bunfig.toml
+    rule: managed
+  - path: tsconfig.base.json
+    rule: managed
+  - path: oxlint.config.ts
+    rule: managed
+  - path: stylelint.config.ts
+    rule: managed
+  - path: nx.json
+    rule: managed
+  - path: knip.jsonc
+    rule: managed
+  - path: mise.toml
+    rule: managed
+  - path: .gitleaks.toml
+    rule: managed
+  # LemmaScript's settings for tools/check-proofs.ts and `bun run proof`.
+  - path: lemmascript.json
+    rule: managed
+  # Universal docs. Every other docs page belongs to the project.
+  - path: docs/principles/
+    rule: managed
+  - path: docs/contributing/documentation.md
+    rule: managed
+  - path: docs/contributing/harness-engineering.md
+    rule: managed
+  - path: docs/contributing/import-boundaries.md
+    rule: managed
+  # The core journey catalog. check-journeys and doctor read its names.
+  - path: docs/contributing/journeys/core.md
+    rule: managed
+  - path: docs/
+    rule: seed
+  # Files that both sides edit.
+  # The primitives registry: each installed folder joins the primitive that owns it.
+  - path: docs/contributing/architecture/primitives.yaml
+    rule: merge
+  - path: package.json
+    rule: merge
+  - path: .gitignore
+    rule: merge
+  - path: .gitattributes
+    rule: merge
+  - path: .claude/settings.json
+    rule: merge
+  - path: .codex/hooks.json
+    rule: merge
+  # Files that the project owns after install.
+  - path: AGENTS.md
+    rule: seed
+  - path: DESIGN.md
+    rule: seed
+  # Claude Code reads CLAUDE.md. It imports AGENTS.md, so both agents read one file.
+  - path: CLAUDE.md
+    rule: managed
+  - path: KICKOFF.md
+    rule: seed
+  - path: .github/CODEOWNERS
+    rule: seed
+  - path: SECURITY.md
+    rule: seed
+  # The factory tree: the stage agents, the runner and the models. The project tunes each
+  # prompt, so it owns the tree after initial installation.
+  - path: factory/
+    rule: seed
+  # Risk tiers by path. A project tunes the paths to its own layout.
+  - path: .clutch/risk.yaml
+    rule: seed
+  # How `clutch tickets dispatch` starts each phase. The project tunes its limits and prompts.
+  - path: .clutch/phases.yaml
+    rule: seed
+  # The project's own copy rules: its filler phrases and the internal words users never see.
+  # check-copy adds them to tools/copy-rules.yaml.
+  - path: .clutch/copy-rules.yaml
+    rule: seed
+  # How a project writes changesets. Clutch's own pending changesets stay here.
+  - path: .changeset/README.md
+    rule: seed
+exclude:
+  # Clutch's test of its own reusable doctor workflow.
+  # Clutch's own approved false positives, by commit. A project keeps its own.
+  - .gitleaksignore
+  # Clutch's release history. A project starts its own changelog.
+  - CHANGELOG.md
+  # Each project generates its own verify skill.
+  - .agents/skills/verify/
+  - .claude/skills/verify
+  # The capability registry belongs to Clutch. Projects read the copy in their Clutch checkout.
+  - docs/contributing/capabilities/registry.yaml
+  # Clutch's benchmark suites pin Clutch's own commits, so they cannot run in a project.
+  - factory/benchmarks/
+  - product-benchmarks/
+  # Clutch's proof list names apps/cli/src/workflow/kernel.machine.ts, which a project does not
+  # get. A project lists its own workflow machines. With no list and no machine under
+  # factory/workflows/ or packages/, `bun run proof` and CI skip the proofs.
+  - LemmaScript-files.txt
+  # Tests that compile apps/cli, which only Clutch has, so they cannot pass in a project.
+  - tools/github/project.test.ts
+  - tools/release/binaries.test.ts
+  - tools/release/fresh-project.test.ts
+# Clutch's own records, its process tooling and the owner's state. A project made with
+# `gh repo create --template` copies the whole repository, so kickoff runs
+# tools/kickoff-strip.ts first. The installer copies none of these. The CLI and the verify
+# skill stay: the project's checks run them until kickoff replaces them.
+strip:
+  # Removed.
+  remove:
+    - .clutch/PLAN.md
+    - .clutch/TRACKER.md
+    - CHANGELOG.md
+    - .gitleaksignore
+    # A machine-wide service. A project uses the local CI of its Clutch checkout: see
+    # "Add a repository" in apps/local-ci/README.md.
+    - apps/local-ci/
+    # Clutch's benchmark suites pin Clutch's own commits, so strip removes them while keeping
+    # factory/workflows/, factory/agents/, factory/scorers/, factory/models.yaml and runners.
+    - factory/benchmarks/
+    - product-benchmarks/
+    # It installs from Clutch's release tags, which a template copy does not have.
+    - tools/release/fresh-project.test.ts
+    # Clutch's delivery metrics for eggdev/clutch. `clutch metrics` writes the project's own.
+    - .clutch/metrics-baseline.json
+    # Clutch's capability baseline. `clutch doctor --write-baseline` records the project's own,
+    # and doctor checks no baseline until then. Its test holds the baseline to the template.
+    - .clutch/doctor-baseline.json
+    - apps/cli/src/doctor/seed.test.ts
+    # Tests that hold the template to itself: the installer copies this repository as the
+    # template, which a project is not once kickoff deletes KICKOFF.md, and Clutch's own
+    # clutch.yaml names the project clutch. The install helper serves only these tests.
+    - apps/cli/src/install-template.test.ts
+    - apps/cli/src/install-decisions.test.ts
+    - apps/cli/src/testing/install.ts
+    - apps/cli/src/main.test.ts
+    - apps/cli/src/clutch-config/load.test.ts
+  # Emptied. A folder keeps its README.md, or a .gitkeep when nothing is left. A file stays, empty.
+  empty:
+    # The CLI reads this folder, so it stays.
+    - .clutch/issues/
+    # Doctor detects the friction log by this file.
+    - .clutch/friction.jsonl
+    # Clutch's pending changesets. The project's first release is its own.
+    - .changeset/
+  # Written with generic starter content by `tools/kickoff-strip.ts` (`list.strip.write`) after remove/empty.
+  write:
+    # Template quarantines lose their backing issues when .clutch/issues is reset.
+    tools/flaky-tests.json: |
+      {
+        "description": "Project test quarantines. See docs/contributing/testing.md#flaky-tests.",
+        "tests": [],
+        "removed": []
+      }
+    # Replace Clutch's DGX Spark runner with a clean local runner so every agent's
+    # `runner: spark` reference passes factory check out of the box without Clutch host IDs.
+    factory/runners/spark.yaml: |
+      description: Local development machine. Replace with the machine that runs stage agents.
+      machine: local
+      t3_environment: local
+      workspace: worktree
+  config:
+    # Keys removed from clutch.yaml: Clutch's fleet, its owner handle and its
+    # Sprig landing, which a project turns on at kickoff.
+    drop:
+      - fleet
+      - automerge.owner
+      - sprig
+    # Keys set in clutch.yaml. {name} is the repository name of the origin, and {prefix} is
+    # the ticket prefix made from it: shop gives SHOP, so tickets are SHOP-1000 and on,
+    # and agent branches use pr.branchPrefix (shop/shop-).
+    set:
+      project: '{name}'
+      tickets.prefix: '{prefix}'
+      pr.branchPrefix: '{name}/{prefix_lower}-'
+      worktree.root: '../{name}.worktrees'
+      # Clutch records its delivery metrics in .clutch/metrics-baseline.json. A new project
+      # has none until it merges pull requests.
+      capabilities.factory_observability:
+        status: waived
+        reason: The project records its own delivery metrics once it merges pull requests.
+      # Pre-CI author-session review runs before opening a PR; no host CI agent review is configured.
+      capabilities.ai_review_bot:
+        status: waived
+        reason: Pre-CI author-session review replaces host CI agent-review.
+      capabilities.ai_review_blocking:
+        status: waived
+        reason: Pre-CI author-session review replaces host CI agent-review.

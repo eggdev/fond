@@ -1,0 +1,500 @@
+/*
+ * Shared semantic tokens. Web imports this stylesheet through apps/web/global.css.
+ * tools/design-tokens.ts generates native palette, size and type values from these blocks.
+ * Web sizes use rem; native dimensions use the same 16-point base.
+ *
+ * Each public role in `@theme inline` names its job and says when to use it
+ * (Use:) and, where agents go wrong, what to avoid (Avoid:). Pick a role by its
+ * job, never by its value: line-strong, focus and accent may look similar
+ * but do three jobs, as press and surface-raised do two. tools/theme-roles.test.ts
+ * fails when a color or shadow role has no Use line.
+ *
+ * Avoid: opacity-* for a disabled look, because it drops the text under WCAG AA.
+ * Pass the component's disabled state instead.
+ *
+ * The variables of `:root` hold the values. A group under an `@private <owner>`
+ * comment belongs to that component and is no role: it has no class, the class
+ * lint refuses it outside packages/design-system, and the style lint refuses it
+ * in product code. Render the component instead. tools/theme-roles.ts lists
+ * each with its owner in theme-roles.json.
+ */
+
+/* The colors read the scheme's variable in each class, so a nested scheme works. */
+@theme inline {
+  --*: initial;
+
+  /* Surfaces step from dark to light. Never put a darker surface on a lighter one. */
+  /* The page. Use: under a whole screen, including its collection. */
+  --color-bg: var(--bg);
+  /* The desktop rail. Use: the workspace navigation beside the page. */
+  --color-rail: var(--rail);
+  /* A floating navigation bar. Use: the workspace dock and its search control. */
+  --color-glass: var(--glass);
+  /* A persistent selection. Use: behind the current destination in the workspace. */
+  --color-selected: var(--selected);
+  /* A card, a panel or a list. Use: Card, List and Sidebar set it. */
+  --color-surface: var(--surface);
+  /* A layer that floats above the page. Use: a popover, a menu or a dialog, with
+     shadow-raised and border-line. Not a pressed row: that job is press. */
+  --color-surface-raised: var(--surface-raised);
+  /* A hovered row or control. Use: hover:bg-hover, behind a (hover: hover) query,
+     because a touch screen keeps the last hover. */
+  --color-hover: var(--hover);
+  /* A pressed or current row, and the fill of a field. Use: bg-press on the
+     selected row. Not a floating layer: that job is surface-raised. */
+  --color-press: var(--press);
+  /* The fill of a disabled control: a step over surface and under press and hover,
+     so a disabled control never reads as a pressed or hovered one. Use: a
+     component's disabled state sets it, with text-disabled-fg and border-line.
+     Avoid: opacity-*. */
+  --color-disabled: var(--disabled);
+  /* The modal backdrop. Use: Dialog, Sheet and Drawer set it. */
+  --color-scrim: var(--scrim);
+  /* No fill. Use: to clear a fill that a variant sets. */
+  --color-transparent: transparent;
+
+  /* Headings, body copy and control labels. Use: text-fg. */
+  --color-fg: var(--fg);
+  /* Secondary text: a description, a timestamp, a helper note or a count. Use:
+     text-fg-muted. It keeps WCAG AA on hover, so it may sit on any row. */
+  --color-fg-muted: var(--fg-muted);
+  /* The label of a disabled control: a step under fg-muted, so it reads as off,
+     and still WCAG AA on every surface. Use: a component's disabled state sets it.
+     Avoid: opacity-*, which drops the label under AA. */
+  --color-disabled-fg: var(--disabled-fg);
+  /* An uppercase group label over a list or a sidebar group. Use:
+     text-group-label. Avoid: a hovered row, where it drops under WCAG AA. */
+  --color-group-label: var(--group-label);
+  /* A link, or the label of the current item. Use: text-accent-text. Not
+     text-accent: reserve the fill for selected controls and actions. */
+  --color-accent-text: var(--accent-text);
+  /* Text on a filled accent element. Use: Button sets it on a primary button. */
+  --color-on-accent: var(--on-accent);
+  /* Text inside Card and the insight cards. Use: Card sets it. Product code
+     writes text-fg. */
+  --color-card-fg: var(--card-fg);
+  /* Secondary text of the secondary button and the insight blocks. Use: those
+     components set it. Product code writes text-fg-muted. */
+  --color-secondary-fg: var(--secondary-fg);
+
+  /* A divider, a card edge or a panel edge. Use: border-line, 1px. Avoid: a
+     control's only edge, because it is below the 3:1 of WCAG 1.4.11. */
+  --color-line: var(--line);
+  /* The edge of a selected item. Use: border-line-strong for selection.
+     Avoid: a card or panel edge, where line is enough. */
+  --color-line-strong: var(--line-strong);
+  /* The keyboard focus ring. Use: the component's ring, or shadow-ring-offset.
+     Use focus for a ring even when other roles look similar. */
+  --color-focus: var(--focus);
+
+  /* The primary fill: the brand mark, an active navigation indicator and the
+     one primary action of a screen. Use: Button with variant primary. Never as
+     text: that job is accent-text. */
+  --color-accent: var(--accent);
+  /* A hovered primary fill. Use: Button sets it. */
+  --color-accent-hover: var(--accent-hover);
+  /* A destructive fill, and the border of an invalid field. Use: Button with
+     variant destructive, and Field through aria-invalid. */
+  --color-danger: var(--danger);
+
+  /* An info message. Use: bg-info-tint with text-info-fg; Alert sets both. */
+  --color-info-tint: var(--info-tint);
+  --color-info-fg: var(--info-fg);
+  /* A validation error or a failure. Use: text-error-fg for its text and icon,
+     on bg-error-tint behind a message. It replaces the raw #f87171 of the blocks. */
+  --color-error-tint: var(--error-tint);
+  --color-error-fg: var(--error-fg);
+  /* A success or a confirmation. Use: text-success-fg on bg-success-tint; it
+     replaces the raw #4ade80 of the blocks. Use: success-fill under white text
+     only, through Badge with variant success. */
+  --color-success-fill: var(--success-fill);
+  --color-success-tint: var(--success-tint);
+  --color-success-fg: var(--success-fg);
+  /* A warning. Use: text-warning-fg on bg-warning-tint; it replaces the raw
+     #fbbf24 of the blocks. Use: warning-fill under white text only, through
+     Badge with variant warning. */
+  --color-warning-fill: var(--warning-fill);
+  --color-warning-tint: var(--warning-tint);
+  --color-warning-fg: var(--warning-fg);
+  /* A metric that rose or fell. Use: text-trend-up on bg-trend-up-tint, and
+     text-error-fg on bg-trend-down-tint. */
+  --color-trend-up: var(--trend-up);
+  --color-trend-up-tint: var(--trend-up-tint);
+  --color-trend-down-tint: var(--trend-down-tint);
+  /* A person's presence. Use: StatusIndicator sets them. Product code never
+     writes bg-status-*. */
+  --color-status-online: var(--status-online);
+  --color-status-offline: var(--status-offline);
+  --color-status-away: var(--status-away);
+  --color-status-idle: var(--status-idle);
+
+  /*
+   * Categorical data: one slot for each series or kind, in slot order. Use:
+   * data-N-fill for a mark, a dot, a bar, a tile or a person's tint, and
+   * data-N-ink for a 2px line, a legend glyph, or text and an icon on its own
+   * tint. Give each entity a fixed slot, never one by rank, and fold a tenth
+   * series into "Other". Values and labels stay in fg and fg-muted. Avoid: a
+   * status, which takes the status roles, and the accent.
+   */
+  --color-data-1-fill: var(--data-1-fill);
+  --color-data-1-ink: var(--data-1-ink);
+  --color-data-2-fill: var(--data-2-fill);
+  --color-data-2-ink: var(--data-2-ink);
+  --color-data-3-fill: var(--data-3-fill);
+  --color-data-3-ink: var(--data-3-ink);
+  --color-data-4-fill: var(--data-4-fill);
+  --color-data-4-ink: var(--data-4-ink);
+  --color-data-5-fill: var(--data-5-fill);
+  --color-data-5-ink: var(--data-5-ink);
+  --color-data-6-fill: var(--data-6-fill);
+  --color-data-6-ink: var(--data-6-ink);
+  --color-data-7-fill: var(--data-7-fill);
+  --color-data-7-ink: var(--data-7-ink);
+  --color-data-8-fill: var(--data-8-fill);
+  --color-data-8-ink: var(--data-8-ink);
+  --color-data-9-fill: var(--data-9-fill);
+  --color-data-9-ink: var(--data-9-ink);
+  /* One measure, low to high, in one hue. Use: a heatmap cell, a choropleth
+     region or the steps of a funnel. Avoid: identity, which takes data-N-fill. */
+  --color-data-scale-1: var(--data-scale-1);
+  --color-data-scale-2: var(--data-scale-2);
+  --color-data-scale-3: var(--data-scale-3);
+  --color-data-scale-4: var(--data-scale-4);
+  --color-data-scale-5: var(--data-scale-5);
+  /* An icon on a data fill, such as the glyph of an app tile. Use: an icon or a
+     large glyph. Avoid: small text, under 4.5:1 on data-3, 4, 7 and 8. */
+  --color-on-data: var(--on-data);
+
+  /* The grab handle of Drawer. Use: Drawer sets it. */
+  --color-drawer-handle: var(--drawer-handle);
+  /* A filled star of Rating. Use: Rating sets it. */
+  --color-rating-star: var(--rating-star);
+  /* The translucent wash of the insight cards. Use: InsightCards sets it.
+     Product code writes bg-surface. */
+  --color-panel-tint: var(--panel-tint);
+
+  /* Web only. iOS draws a small shadow as dark arcs at rounded corners. */
+  /* A popover, a menu or a dialog. Use: shadow-raised on bg-surface-raised. */
+  --shadow-raised: var(--elevation-raised);
+  /* A card or a panel. Use: Card sets it. */
+  --shadow-card: var(--elevation-card);
+  /* The lift of each Button variant at rest and on hover. Use: Button sets them. */
+  --shadow-button-primary:
+    0 0 0 0.0625rem color-mix(in oklch, var(--accent) 55%, transparent),
+    0 0.0625rem 0.1875rem rgb(0 0 0 / 40%), inset 0 0.0625rem 0 rgb(255 255 255 / 10%);
+  --shadow-button-primary-hover:
+    0 0 0 0.0625rem color-mix(in oklch, var(--accent) 70%, transparent),
+    0 0.125rem 0.375rem rgb(0 0 0 / 40%), inset 0 0.0625rem 0 rgb(255 255 255 / 12%);
+  --shadow-button-secondary: 0 0.0625rem 0.125rem rgb(0 0 0 / 20%);
+  --shadow-button-secondary-hover: 0 0.0625rem 0.25rem rgb(0 0 0 / 30%);
+  --shadow-button-destructive:
+    0 0 0 0.0625rem rgb(239 68 68 / 40%), 0 0.0625rem 0.1875rem rgb(0 0 0 / 30%);
+  /* The inset well of a field, and its focus glow. Use: Field and Input set them. */
+  --shadow-field: inset 0 0.0625rem 0.125rem rgb(0 0 0 / 20%);
+  --shadow-field-focus:
+    inset 0 0.0625rem 0.125rem rgb(0 0 0 / 10%),
+    0 0 0 0.1875rem color-mix(in oklch, var(--accent) 30%, transparent);
+  /* The bottom edge of a keyboard key. Use: Kbd sets it. */
+  --shadow-key: 0 0.0625rem 0 rgb(0 0 0 / 8%);
+  /* A hairline lift under a small tile, such as an icon tile or a tab. Use: the
+     component sets it. */
+  --shadow-specimen: 0 0.0625rem 0.125rem rgb(0 0 0 / 4%);
+  /* The frame of a color sample. Use: ColorSwatch sets it. */
+  --shadow-swatch:
+    0 0 0 0.0625rem color-mix(in srgb, var(--line) 50%, transparent),
+    0 0.0625rem 0.125rem rgb(0 0 0 / 8%);
+  /* A soft 3px focus glow around a field or a menu item. Use: the component's
+     focus-visible state. */
+  --shadow-focus: var(--elevation-focus);
+  /* A 2px focus ring flush to the edge, where a gap would clip. Use: inside a
+     scroll box or a cell. */
+  --shadow-ring: 0 0 0 0.125rem var(--focus);
+  /* A 2px focus ring with a 2px bg gap: the keyboard ring of every control. Use:
+     :focus-visible. Never outline-none without it. */
+  --shadow-ring-offset: 0 0 0 0.125rem var(--bg), 0 0 0 0.25rem var(--focus);
+}
+
+@theme static {
+  --spacing: 0.25rem;
+  --spacing-hairline: 0.0625rem;
+  --spacing-control: 2.75rem;
+  --spacing-row: 3.25rem;
+
+  --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-sans:
+    'Inter', system-ui, -apple-system, 'Segoe UI', roboto, 'Helvetica Neue', arial, sans-serif;
+  --default-font-family: var(--font-sans);
+
+  /* A count or a meta label. */
+  --text-caption: 0.8125rem;
+  --text-caption--line-height: 1.3846;
+  /* The label of a field or a button, and secondary text. */
+  --text-label: 0.875rem;
+  --text-label--line-height: 1.4286;
+  /* Body text, and the text of a field: 16 px keeps iOS Safari from zooming on focus. */
+  --text-body: 1rem;
+  --text-body--line-height: 1.5;
+  /* The title of a section. */
+  --text-title: 1.25rem;
+  --text-title--line-height: 1.4;
+  /* The title of a screen. */
+  --text-heading: 1.5rem;
+  --text-heading--line-height: 1.25;
+
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+
+  --tracking-card-title: -0.0375rem;
+  --tracking-heading: -0.04em;
+  --tracking-tight: -0.02em;
+  --tracking-badge-small: 0.015625rem;
+  --tracking-sidebar-label: 0.01875rem;
+
+  /* A button or a field. */
+  --radius-control: 0.5rem;
+  /* A card or a list. */
+  --radius-surface: 0.75rem;
+  --radius-pill: 9999px;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --animate-status-ping: status-ping 1s cubic-bezier(0, 0, 0.2, 1) infinite;
+  --animate-spin: spin 1s linear infinite;
+  --animate-skeleton: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --default-transition-duration: var(--speed-quick);
+  --default-transition-timing-function: var(--ease-out);
+
+  /* The viewport width where a screen changes its layout. */
+  --breakpoint-desktop: 64rem;
+  --container-sm: 24rem;
+  --container-md: 28rem;
+  --container-lg: 32rem;
+  --container-xl: 36rem;
+  /* The page at desktop width: a 14rem side column, a gap and a reading column. */
+  --container-4xl: 56rem;
+}
+
+:root {
+  --speed-instant: 0ms;
+  --speed-quick: 120ms;
+  /* A dismissed thing fades out over 150 ms. See docs/principles/compositor-only-motion.md. */
+  --speed-fade-out: 150ms;
+  --speed-regular: 200ms;
+  --speed-drawer: 500ms;
+  --speed-slow: 300ms;
+
+  /* The shared dark palette uses sRGB on both renderers. */
+  --rail: #0c0d10;
+  --bg: #111215;
+  --glass: #202129ef;
+  --selected: #2e303a;
+  --info-tint: #5e6ad233;
+  --info-fg: #cad3ff;
+  /* Keep each status foreground above 4.5:1 on its tint over surface and hover. */
+  --error-tint: #7f1d1d63;
+  --error-fg: #ffc6c0;
+  /* White text on it is 4.66:1, just over WCAG AA. Lighten it and the label fails. */
+  --success-fill: #00855b;
+  --success-tint: #00bc7d24;
+  --success-fg: #83efc3;
+  --drawer-handle: #e2e2e4;
+  --trend-up: #34d399;
+  --trend-up-tint: #10b9811a;
+  --trend-down-tint: #ef44441a;
+  --rating-star: #ffb900;
+  /* White text on it is 4.66:1, just over WCAG AA. Lighten it and the label fails. */
+  --warning-fill: #c05400;
+  --warning-tint: #ff690029;
+  --warning-fg: #ffc7b5;
+  --secondary-fg: #a3a5b1;
+  --panel-tint: #2223284d;
+  --card-fg: #f7f8f8;
+  --surface: #18191e;
+  --surface-raised: #222328;
+  --hover: #202127;
+  --press: #222328;
+  --disabled: #1c1d22;
+  --fg: #f7f8f8;
+  --fg-muted: #a3a5b1;
+  /* Disabled labels still need 4.5:1 on disabled controls and hovered rows. */
+  --disabled-fg: #90929d;
+  --on-accent: #111215;
+  /* A separator only. An interactive edge uses line-strong. */
+  --line: #28292e;
+  --line-strong: #939eff;
+  --focus: #afb5ff;
+  --accent: #a6aeff;
+  --danger: #a62e3a;
+  --accent-text: #afb5ff;
+  --group-label: #a3a5b1;
+  --accent-hover: #bec3ff;
+  --scrim: rgb(0 0 0 / 60%);
+  --status-online: #10b981;
+  --status-offline: #9b9eab66;
+  --status-away: #fb923c;
+  --status-idle: #facc15;
+
+  /* Categorical data, in slot order: sky, amber, rose, violet, emerald, orange,
+     indigo, pink, green. Worst case on bg, surface, surface-raised and hover:
+     each fill clears 3.64:1, over the 3:1 a graphic needs (WCAG 1.4.11); each
+     ink clears 8.29:1, and 7.79:1 on its own fill at 20%, so an ink carries
+     text. Adjacent slots stay apart for color-blind readers (deutan ΔE 10.8),
+     and the first four stay apart as a set (ΔE 11.1), so a scatter of four
+     works. The values are Tailwind's 500 and 300 steps, clipped to sRGB. */
+  --data-1-fill: #00a6f4;
+  --data-1-ink: #74d4ff;
+  --data-2-fill: #fe9a00;
+  --data-2-ink: #ffd230;
+  --data-3-fill: #ff2056;
+  --data-3-ink: #ffa1ad;
+  --data-4-fill: #8e51ff;
+  --data-4-ink: #c4b4ff;
+  --data-5-fill: #00bc7d;
+  --data-5-ink: #5ee9b5;
+  --data-6-fill: #ff6900;
+  --data-6-ink: #ffb86a;
+  --data-7-fill: #615fff;
+  --data-7-ink: #a3b3ff;
+  --data-8-fill: #f6339a;
+  --data-8-ink: #fda5d5;
+  --data-9-fill: #00c950;
+  --data-9-ink: #7bf1a8;
+  /* One hue, lightness rising step by step. Step 1 clears 2.27:1 on surface, so
+     the lowest value still shows; step 5 reaches 11.9:1. */
+  --data-scale-1: #414690;
+  --data-scale-2: #5960bb;
+  --data-scale-3: #717adf;
+  --data-scale-4: #95a0f2;
+  --data-scale-5: #c2cafc;
+  /* Black at 70%: 3.46:1 or more on every data fill, over the 3:1 an icon needs. */
+  --on-data: #000000b3;
+
+  /* @private shadow-raised, shadow-card and shadow-focus: their values. */
+  --elevation-raised: 0 0.0625rem 0.125rem 0 rgb(0 0 0 / 30%);
+  --elevation-card:
+    0 0.0625rem 0.1875rem rgb(0 0 0 / 30%), 0 0 0 0.0625rem rgb(255 255 255 / 3%),
+    inset 0 0.0625rem 0 rgb(255 255 255 / 4%);
+  --elevation-focus: 0 0 0 0.1875rem #5e6ad259;
+
+  /* @private Button: the hovered primary and destructive fills. */
+  --button-primary-hover: color-mix(in oklab, var(--accent) 90%, transparent);
+  --button-danger-hover: color-mix(in oklab, var(--danger) 90%, transparent);
+
+  /* @private IconButton: the hovered destructive fill. */
+  --icon-button-danger-hover: color-mix(in oklab, var(--danger) 85%, transparent);
+
+  /* @private TextField and the fields on it: the hovered and focused edge. */
+  --field-border-hover: color-mix(in oklab, var(--line) 80%, transparent);
+  --field-border-focus: color-mix(in oklab, var(--accent) 60%, transparent);
+
+  /* @private Select, SelectInput, InputGroup and FileInput: the hovered edge of a trigger. */
+  --select-hover-border: color-mix(in oklab, var(--fg) 30%, transparent);
+
+  /* @private InputGroup, InputOTP, TimePicker, InlineEdit, SelectInput and PhoneInput: the edge glow. */
+  --shadow-input-group: 0 1px 2px 0 rgb(0 0 0 / 4%);
+  --shadow-input-group-focus: 0 0 0 3px rgb(0 0 0 / 6%);
+  --shadow-input-group-error: 0 0 0 3px color-mix(in oklch, var(--danger) 12%, transparent);
+
+  /* @private Collapsible and Accordion: the outline of a focused trigger. */
+  --focus-outline: color-mix(in oklab, var(--focus) 50%, transparent);
+
+  /* @private Item: a hovered and a focused row. */
+  --item-hover: color-mix(in oklab, var(--press) 60%, transparent);
+  --item-focus: color-mix(in oklab, var(--press) 80%, transparent);
+
+  /* @private Sidebar and SidebarNav: the wash behind the active item, a hovered
+     quick action and an idle count badge; the hovered add button; the count
+     badge of the current item, the foreground at 70%. */
+  --sidebar-tint: color-mix(in oklab, var(--accent) 10%, transparent);
+  --sidebar-plus-hover: color-mix(in oklab, var(--line) 70%, transparent);
+  --sidebar-dim: color-mix(in oklab, var(--fg) 70%, transparent);
+
+  /* @private DataTable and DataGrid: the head wash, the row hairline and hover,
+     the idle sort glyph and the grid's accent. */
+  --data-head: color-mix(in oklab, var(--hover) 50%, transparent);
+  --data-row-line: color-mix(in oklab, var(--line) 50%, transparent);
+  --data-row-hover: color-mix(in oklab, var(--hover) 30%, transparent);
+  --data-grid-row-hover: color-mix(in oklab, var(--press) 40%, transparent);
+  --data-sort-idle: color-mix(in oklab, var(--fg-muted) 50%, transparent);
+  --data-grid-accent: oklch(0.237 0.008 270);
+
+  /* @private Steps: the ring of the current step. */
+  --shadow-steps-current: 0 0 0 2px var(--fg), 0 0 0 4px var(--accent);
+
+  /* @private OnboardingStepper: the current step, a segment and a dot. */
+  --shadow-onboarding-current: 0 0 0 0.25rem color-mix(in oklab, var(--accent) 15%, transparent);
+  --shadow-onboarding-segment:
+    0 0 0 0.125rem var(--surface), 0 0 0 0.25rem color-mix(in oklab, var(--accent) 20%, transparent);
+  --shadow-onboarding-dot: 0 0 0 0.125rem var(--surface);
+
+  /* @private StatusIndicator, AvatarGroup and Timeline: the bg ring around a dot. */
+  --shadow-status-ring: 0 0 0 0.125rem var(--bg);
+
+  /* @private IconTile: the soft tile tints itself from its own text color. */
+  --icon-tile-soft-bg: color-mix(in oklab, currentcolor 10%, transparent);
+  --icon-tile-soft-line: color-mix(in oklab, currentcolor 20%, transparent);
+  --icon-tile-soft-fill: color-mix(in oklab, currentcolor 5%, transparent);
+  --icon-tile-frame-bg: color-mix(in oklab, var(--surface) 50%, transparent);
+
+  /* @private Drawer: the blur and the wash behind it. Native reads the wash too. */
+  --drawer-blur: 8px;
+  --drawer-scrim: #f7f8f833;
+
+  /* @private Notification: the edge and the fill of each tone. Native reads them too. */
+  --notification-success-line: #34d399;
+  --notification-success-bg: #064e3b;
+  --notification-warning-line: #fbbf24;
+  --notification-warning-bg: #713f12;
+  --notification-error-line: #7d1e1e33;
+  --notification-error-bg: #7c1d1d0d;
+
+  /* @private AppTile of the agent blocks: the hairline inside a tile. */
+  --data-tile-ring: #ffffff1a;
+}
+
+/* Every duration is zero under reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --speed-instant: 0s;
+    --speed-quick: 0s;
+    --speed-fade-out: 0s;
+    --speed-regular: 0s;
+    --speed-drawer: 0s;
+    --speed-slow: 0s;
+    --animate-spin: none;
+    --animate-status-ping: none;
+    --animate-skeleton: none;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/*
+ * The properties a control tweens, by name. A bare `transition` tweens a broad
+ * default list, so any property that changes can start to animate by accident.
+ * See docs/principles/compositor-only-motion.md.
+ */
+@utility transition-control {
+  transition-property: scale, opacity, background-color, border-color;
+}
+@utility transition-field {
+  transition-property: background-color, border-color;
+}
+
+@keyframes status-ping {
+  75%,
+  100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}

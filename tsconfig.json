@@ -1,0 +1,52 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compileOnSave": false,
+  "files": [],
+  "references": [
+    {
+      "path": "./apps/cli"
+    },
+    {
+      "path": "./packages/journeys"
+    },
+    {
+      "path": "./packages/runtime"
+    },
+    {
+      "path": "./packages/design-system"
+    },
+    {
+      "path": "./packages/identity"
+    },
+    {
+      "path": "./features/auth"
+    },
+    {
+      "path": "./features/notes"
+    },
+    {
+      "path": "./packages/notes"
+    },
+    {
+      "path": "./packages/sync"
+    },
+    {
+      "path": "./apps/api"
+    },
+    {
+      "path": "./packages/access"
+    },
+    {
+      "path": "./apps/local-ci"
+    },
+    {
+      "path": "./apps/web"
+    },
+    {
+      "path": "./apps/native"
+    },
+    {
+      "path": "./packages/application"
+    }
+  ]
+}

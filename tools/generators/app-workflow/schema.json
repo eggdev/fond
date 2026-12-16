@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/schema",
+  "$id": "app-workflow",
+  "title": "Add a LemmaScript-verified application workflow to a package",
+  "type": "object",
+  "properties": {
+    "package": {
+      "type": "string",
+      "description": "The package folder name under packages/.",
+      "$default": { "$source": "argv", "index": 0 }
+    },
+    "name": {
+      "type": "string",
+      "description": "The workflow name, in lowercase kebab case, such as approval.",
+      "$default": { "$source": "argv", "index": 1 }
+    }
+  },
+  "required": ["package", "name"]
+}

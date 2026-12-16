@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/schema",
+  "$id": "command",
+  "title": "Add a command to a package",
+  "type": "object",
+  "properties": {
+    "package": {
+      "type": "string",
+      "description": "The package folder name under packages/.",
+      "$default": {
+        "$source": "argv",
+        "index": 0
+      }
+    },
+    "name": {
+      "type": "string",
+      "description": "The command name, in kebab case, such as archive-invoice.",
+      "$default": {
+        "$source": "argv",
+        "index": 1
+      }
+    },
+    "record": {
+      "type": "string",
+      "description": "The record that the command writes, such as invoice. Its record must be declared in the contract."
+    },
+    "waits": {
+      "type": "string",
+      "enum": ["local", "server"],
+      "description": "local: the screen shows the change at once, and the command gets a local change. server: the screen waits for the server."
+    },
+    "access": {
+      "type": "string",
+      "enum": ["organization", "group"],
+      "description": "organization: any actor of the organization may run it. group: the actor must be allowed the sync group of the record it writes."
+    }
+  },
+  "required": ["package", "name", "record", "waits", "access"]
+}

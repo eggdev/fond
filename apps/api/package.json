@@ -1,0 +1,34 @@
+{
+  "name": "api",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@effect/platform-bun": "4.2.0",
+    "@repo/access": "workspace:*",
+    "@repo/identity": "workspace:*",
+    "@repo/notes": "workspace:*",
+    "@repo/sync": "workspace:*",
+    "effect": "4.2.0"
+  },
+  "nx": {
+    "tags": [
+      "platform:server"
+    ],
+    "targets": {
+      "dev": {
+        "executor": "nx:run-commands",
+        "continuous": true,
+        "options": {
+          "command": "env APP_ENV=development bun --watch src/main.ts",
+          "cwd": "apps/api"
+        }
+      },
+      "test": {
+        "executor": "nx:run-commands",
+        "options": {
+          "command": "bun tools/test-budget.ts 60 -- bun test apps/api"
+        }
+      }
+    }
+  }
+}

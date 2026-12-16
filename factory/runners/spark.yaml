@@ -1,0 +1,14 @@
+# The DGX Spark. All development runs here. Each lane gets its own git worktree.
+# The project's setup and check commands are worktree.setup and worktree.check in
+# clutch.yaml, so this file has no setup: the Spark needs nothing before them.
+description: The DGX Spark sandbox for all development.
+machine: spark
+t3_environment: a3789960-af7f-4761-ae81-b7f6fc8968d2
+ssh: agent-dgx
+workspace: worktree
+native_build:
+  strategy: local-mac
+  min_free_gb: 10
+device_host:
+  kind: t3-code
+  min_free_gb: 6

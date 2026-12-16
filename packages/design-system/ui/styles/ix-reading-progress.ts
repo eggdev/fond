@@ -1,0 +1,76 @@
+import {
+  color,
+  font,
+  leading,
+  radius,
+  size,
+  space,
+  text,
+} from '@repo/design-system/ui/tokens.stylex';
+import * as stylex from '@stylexjs/stylex';
+
+export const ixReadingProgress = stylex.create({
+  root: {
+    display: 'flex',
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: space[3],
+    width: '100%',
+    fontFamily: font.sans,
+  },
+  track: {
+    flexGrow: 1,
+    flexShrink: 1,
+    flexBasis: 0,
+    minWidth: 0,
+    borderRadius: radius.control,
+    backgroundColor: color.surfaceRaised,
+    padding: 'calc(var(--spacing) * 0.5)',
+    borderWidth: size.hairline,
+    borderStyle: 'solid',
+    borderColor: color.line,
+  },
+  rail: {
+    position: 'relative',
+    height: 'calc(var(--spacing) * 0.75)',
+    overflow: 'hidden',
+    borderRadius: 'calc(var(--spacing) * 0.5)',
+  },
+  fill: {
+    position: 'absolute',
+    top: 0,
+    bottom: 0,
+    left: 0,
+    width: '100%',
+    borderRadius: 'calc(var(--spacing) * 0.5)',
+    backgroundColor: color.accent,
+  },
+  estimate: {
+    display: 'flex',
+    flexDirection: 'row',
+    alignItems: 'center',
+    flexShrink: 0,
+  },
+  readout: {
+    color: color.fgMuted,
+    fontFamily: font.mono,
+    fontSize: text.caption,
+    lineHeight: leading.caption,
+  },
+  finish: {
+    display: 'flex',
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: space[1],
+    color: color.fg,
+    fontFamily: font.mono,
+    fontSize: text.caption,
+    lineHeight: leading.caption,
+  },
+  finishText: {
+    color: color.fg,
+    fontFamily: font.mono,
+    fontSize: text.caption,
+    lineHeight: leading.caption,
+  },
+});

@@ -1,0 +1,58 @@
+import * as Native from '@effect/ui-native/Native';
+import * as <%= className %>Model from '@features/<%= fileName %>/model/<%= fileName %>';
+import { button } from '@repo/design-system/ui/native/button';
+import { emptyState } from '@repo/design-system/ui/native/empty-state';
+import { screen } from '@repo/design-system/ui/native/screen';
+import { textField } from '@repo/design-system/ui/native/text-field';
+import * as Theme from '@repo/design-system/ui/native/theme';
+import * as Typography from '@repo/design-system/ui/native/typography';
+import * as Workspace from '@repo/design-system/ui/native/workspace';
+
+const { Message } = <%= className %>Model;
+
+export const <%= className %>Screen = Native.component({
+  ...<%= className %>Model.<%= propertyName %>Definition,
+  reads: Theme.nativeThemeReads,
+}).make({
+  ...<%= className %>Model.<%= propertyName %>Logic,
+  view: (h, model) => {
+    const { records } = h.props;
+    const { rows, selected, empty } = <%= className %>Model.content(records, model);
+    return screen(h).children(
+      Workspace.collection(h, {
+        title: '<%= heading %>',
+        count: rows.length,
+        filters: (records.length > 0 || Boolean(model.query)) &&
+          h.view.style({ flexDirection: 'row', alignItems: 'center' }).children(
+            h.view.style({flex: 1}).children(textField(h, {
+              label: 'Search <%= title %>',
+              value: model.query,
+              onUpdate: (query) => Message.UpdatedQuery({ query }),
+            }).prop('autoCorrect', false).prop('returnKeyType', 'search')),
+            Boolean(model.query) && button(h, {
+              label: 'Clear search',
+              variant: 'ghost',
+              onPress: Message.UpdatedQuery({ query: '' }),
+            }),
+          ),
+        children: rows.length === 0
+          ? emptyState(h, { title: empty })
+          : h.scroll.prop('keyboardShouldPersistTaps', 'handled').children(rows.map((entry) =>
+              Workspace.row(h, {
+                title: entry.title,
+                meta: Typography.muted(h).prop('numberOfLines', 1).children(entry.description),
+                onOpen: Message.OpenedEntry({ id: entry.id }),
+              }).key(entry.id),
+            )),
+      }),
+      selected && Workspace.detail(h, {
+        title: '<%= heading %>',
+        onClose: Message.ClosedEntry(),
+        children: h.view.children(
+          Typography.h2(h).children(selected.title),
+          Typography.p(h).children(selected.description),
+        ),
+      }),
+    );
+  },
+});

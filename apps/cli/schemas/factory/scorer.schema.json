@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "scorer.md frontmatter",
+  "description": "A judge that grades the runs of some agents. The folder name is the scorer name. The body of the file is the judge prompt. This schema checks the YAML frontmatter of scorers/<name>/scorer.md.",
+  "type": "object",
+  "properties": {
+    "description": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "One line that says what the scorer grades."
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "agents": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+        "description": "The name of a folder in agents/. A lowercase kebab-case name."
+      },
+      "minItems": 1,
+      "uniqueItems": true,
+      "description": "The agents whose runs the scorer grades."
+    },
+    "judge": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "An id in models.yaml, or the name of the person who grades."
+    },
+    "labels": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:[-_][a-z0-9]+)*$",
+            "description": "The label that the judge returns. Lowercase, with - or _ between words."
+          },
+          "score": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string",
+                "enum": ["Infinity", "-Infinity", "NaN"]
+              }
+            ]
+          },
+          "description": {
+            "type": "string",
+            "pattern": "\\S",
+            "description": "What the label means."
+          }
+        },
+        "required": ["value", "score", "description"],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "maxItems": 20,
+      "description": "The grades that the judge picks from. At least 1 label passes and at least 1 fails."
+    },
+    "passingScore": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "string",
+          "enum": ["Infinity", "-Infinity", "NaN"]
+        }
+      ]
+    },
+    "samplingRate": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100,
+      "description": "The percent of runs that the scorer grades."
+    }
+  },
+  "required": ["agents", "judge", "labels", "passingScore", "samplingRate"],
+  "additionalProperties": false
+}

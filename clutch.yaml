@@ -1,0 +1,173 @@
+# How this repository adopts Clutch. See apps/cli/README.md#clutchyaml.
+schemaVersion: 1
+project: clutch
+template:
+  repo: eggdev/clutch
+# Each capability the template has is adopted. Each gap is waived until the issue
+# that adopts it is done. clutch doctor --check enforces both.
+capabilities:
+  root_agents_md: adopted
+  nested_agent_rules: adopted
+  skills_dir: adopted
+  factory_as_code: adopted
+  friction_log: adopted
+  codeowners: adopted
+  pr_template: adopted
+  git_hooks: adopted
+  canonical_check: adopted
+  dev_bootstrap: adopted
+  project_cli: adopted
+  verification_cli: adopted
+  custom_lint_plugin: adopted
+  suppression_discipline: adopted
+  ratchets: adopted
+  file_size_caps: adopted
+  changed_scope_check: adopted
+  protected_main: adopted
+  secret_scanning: adopted
+  codeql_sast: adopted
+  dep_automation: adopted
+  dep_min_age: adopted
+  ci_security_lint: adopted
+  oidc_ci:
+    {
+      status: waived,
+      reason: 'CI deploys to no cloud provider. The Claude plan token has no OIDC exchange, and the release bot needs its GitHub App key. See docs/contributing/setup/ci-credentials.md.',
+    }
+  security_agent_loop:
+    {
+      status: waived,
+      reason: 'Runs as a T3 scheduled task on the Spark; host schedules are not visible to repository detection.',
+    }
+  worktree_parallel: adopted
+  cloud_agent_vm: adopted
+  mcp_config: adopted
+  ai_review_bot:
+    { status: waived, reason: 'Pre-CI author-session review replaces host CI agent-review.' }
+  ai_review_blocking:
+    { status: waived, reason: 'Pre-CI author-session review replaces host CI agent-review.' }
+  ci_failure_explainer: adopted
+  flaky_quarantine: adopted
+  a11y_checks: adopted
+  flake_hunter:
+    {
+      status: waived,
+      reason: 'Runs as a T3 scheduled task on the Spark; host schedules are not visible to repository detection.',
+    }
+  pr_size_limits: adopted
+  merge_queue:
+    {
+      status: waived,
+      reason: 'GitHub Actions retired; pr merge judges and merges in the session on validate, and the Sprig promoter verifies main after each merge and reverts a break.',
+    }
+  risk_tier_automerge: adopted
+  gardener_bots:
+    {
+      status: waived,
+      reason: 'Runs as a T3 scheduled task on the Spark; host schedules are not visible to repository detection.',
+    }
+  factory_observability: adopted
+  ux_thesis: adopted
+  product_bar: adopted
+  screens_evidence: adopted
+  verification_enforced: adopted
+  copy_check: adopted
+  proposals_gate: adopted
+  design_metadata: adopted
+# bun run pr merge runs the judge in the session and merges as the user.
+automerge:
+  mode: on
+  # Bot PRs that pass the bot rule, and agent PRs whose risk tier is low or
+  # medium: all but the one-way-door hard core in .clutch/risk.yaml.
+  step: medium
+  # The owner's approval of a head lets a PR that waits for them merge. See
+  # .agents/skills/deliver/references/pull-requests.md#approval.
+  owner: eggdev
+# bun run pr land merges a verified change into main and pushes the merge, with no PR.
+# The promoter (tools/sprig/) then verifies main, moves the verified branch, releases and
+# deploys it, and reverts a landing that breaks main. See docs/contributing/delivery.md.
+sprig:
+  # The highest risk tier that `pr land` pushes straight to main: off | low | medium.
+  land: medium
+  # The branch on origin that the promoter moves to the newest verified commit of main.
+  verified: verified
+  # The checks that verify a commit of main. A PR waits only for the required check
+  # (validate); local CI runs these on each push to main, and the promoter reverts the
+  # change that turns one red.
+  main_checks: [validate, journeys, secrets, commits, sast]
+# The static analysis engine that .github/workflows/sast.yml runs. auto runs CodeQL where
+# code scanning takes results and Semgrep elsewhere. This repository runs Semgrep: its checks
+# run on local CI, and CodeQL's upload needs a GitHub Actions run. Kickoff asks each project.
+# See docs/contributing/capabilities/codeql-sast.md.
+sast: semgrep
+# What bun run pr open does with a change that has no passing verify receipt for a flow
+# that the feature map asks for: off, observe or enforce. enforce refuses it, and
+# --unverified "<reason>" opens it with the reason in its record. See docs/contributing/delivery.md.
+verification:
+  gate: enforce
+# What bun run pr merge does with a PR that changes a file a user can see and shows no
+# screens of its head: off, observe or enforce. bun run pr shots captures them, and
+# "Screens: none (<reason>)" answers a change with no visible effect. paths and exclude
+# take globs; the defaults are in tools/github/screens-gate.ts. modes names the
+# appearance modes that snap captures; without it, the theme decides, and this
+# theme has one palette, so the screens are dark only. See
+# .agents/skills/deliver/references/pull-requests.md#screens.
+screens:
+  gate: enforce
+# What bun run pr merge does with a PR that changes a file a user can see and names no
+# direction in its Intent: an adopted design proposal, the proposal itself, or a routine
+# reason. off, observe or enforce. See
+# .agents/skills/deliver/references/pull-requests.md#direction.
+proposals:
+  gate: enforce
+# When clutch labels warns about a large PR, and which generated files it skips.
+pr_size:
+  warn: 300
+  # Files a generator writes, so a regenerated index, baseline or token file
+  # does not count: tools/check-design-system.ts writes the design index and
+  # baseline, and tools/design-tokens.ts writes the theme roles, the native
+  # tokens, the StyleX tokens and the native styles.
+  exclude:
+    - .clutch/design-system.json
+    - .clutch/design-baseline.json
+    - packages/design-system/ui/theme-roles.json
+    - packages/design-system/ui/native-tokens.ts
+    - packages/design-system/ui/tokens.stylex.ts
+    - packages/design-system/ui/native/styles/**
+# clutch tickets ids are <prefix>-<number>, from 1000. See .clutch/README.md#tickets.
+tickets:
+  prefix: CL
+# clutch worktree new --check runs check in the new checkout after the setup.
+worktree:
+  root: ../clutch.worktrees
+  copy: [.env.local]
+  setup: ['mise trust --quiet', 'mise exec -- bun install']
+  check: mise exec -- bun run validate
+# The repositories that the T3 weekly digest task reads each Monday. The local
+# gh user needs read access to each one. See
+# docs/contributing/capabilities/factory-observability.md#weekly-digest.
+fleet:
+  - repo: eggdev/clutch
+    ref: main
+  - repo: eggdev/neighborhood
+    ref: main
+  # epic/refactor until CL-705 moves Bar Savvy to main.
+  - repo: blockmen-group/bar-savvy-web
+    ref: epic/refactor
+# The work that is ready for the factory. C-Suite's GitHub intake starts a lane for an
+# issue with a label in github. tracker names the .clutch/issues states that are ready,
+# for an issue with owner: agent outside later. clutch issues next reads it.
+# .clutch/README.md#ready-for-the-factory names the same values, and
+# clutch factory --check fails when the two disagree.
+factory:
+  intake:
+    github: [factory]
+    linear: []
+    tracker: [todo]
+
+journeys:
+  webApp: apps/web
+
+# First-screen module limit for the web bundle.
+bundle:
+  max_modules: 391

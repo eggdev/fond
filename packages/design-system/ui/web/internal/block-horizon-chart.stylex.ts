@@ -1,0 +1,233 @@
+import { color, font, radius, shadow, space, weight } from '@repo/design-system/ui/tokens.stylex';
+import * as stylex from '@stylexjs/stylex';
+
+/**
+ * The chart's drawing, not spacing: the name column, the bands and the value
+ * column share one grid so each row lines up with the axis above it. A role
+ * would not fit; they change only with the drawing.
+ */
+const geometry = {
+  names: 'calc(var(--spacing) * 37)',
+  values: 'calc(var(--spacing) * 18.25)',
+  tip: 'calc(var(--spacing) * 56)',
+} as const;
+
+export const blockHorizonChartWeb = stylex.create({
+  swatchAbove: { backgroundColor: color.data1Fill },
+  swatchBelow: { backgroundColor: color.data6Fill },
+  headerControls: {
+    display: 'flex',
+    flexWrap: 'wrap',
+    alignItems: 'center',
+    gap: space[3],
+  },
+  controlGroup: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: space[1],
+  },
+  controlLabel: {
+    paddingInline: space[2],
+    fontFamily: font.sans,
+    fontSize: 'calc(var(--spacing) * 3.5)',
+    color: color.fgMuted,
+  },
+  body: {
+    padding: space[5],
+  },
+  legend: {
+    display: 'flex',
+    flexWrap: 'wrap',
+    alignItems: 'center',
+    columnGap: space[6],
+    rowGap: space[1],
+    fontFamily: font.sans,
+    fontSize: 'calc(var(--spacing) * 3)',
+    color: color.fgMuted,
+  },
+  legendSide: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: space[2],
+  },
+  legendSideLabel: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: space[1],
+  },
+  swatchItem: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: 'calc(var(--spacing) * 1.5)',
+  },
+  swatch: {
+    width: space[4],
+    height: 'calc(var(--spacing) * 2.5)',
+    borderRadius: radius.control,
+  },
+  axisRow: {
+    display: 'grid',
+    gridTemplateColumns: `${geometry.names} minmax(0, 1fr) ${geometry.values}`,
+    alignItems: 'end',
+    marginTop: space[4],
+    fontFamily: font.sans,
+    fontSize: 'calc(var(--spacing) * 3)',
+    color: color.fgMuted,
+  },
+  dateTrack: {
+    position: 'relative',
+    height: space[4],
+  },
+  dateLeft: {
+    position: 'absolute',
+    left: 0,
+    top: 0,
+  },
+  dateMid: {
+    position: 'absolute',
+    top: 0,
+    transform: 'translateX(-50%)',
+  },
+  dateRight: {
+    position: 'absolute',
+    right: 0,
+    top: 0,
+  },
+  latestHead: {
+    textAlign: 'right',
+  },
+  rowsGrid: {
+    display: 'grid',
+    gridTemplateColumns: `${geometry.names} minmax(0, 1fr) ${geometry.values}`,
+    marginTop: space[2],
+  },
+  namesCol: {
+    display: 'flex',
+    flexDirection: 'column',
+    gap: 'calc(var(--spacing) * 1)',
+    fontFamily: font.sans,
+    fontSize: 'calc(var(--spacing) * 3.5)',
+    fontWeight: weight.medium,
+    color: color.fg,
+  },
+  nameCell: {
+    display: 'block',
+    height: 'calc(var(--spacing) * 7)',
+    lineHeight: 'calc(var(--spacing) * 7)',
+    minWidth: 0,
+    overflow: 'hidden',
+    textOverflow: 'ellipsis',
+    whiteSpace: 'nowrap',
+  },
+  plot: {
+    position: 'relative',
+    borderRadius: radius.control,
+    outlineStyle: 'none',
+    boxShadow: { default: null, ':focus-visible': 'var(--shadow-ring-offset)' },
+  },
+  stripsCol: {
+    display: 'flex',
+    flexDirection: 'column',
+    gap: 'calc(var(--spacing) * 1)',
+  },
+  stripSvg: {
+    display: 'block',
+    width: '100%',
+    height: 'calc(var(--spacing) * 7)',
+    overflow: 'hidden',
+    borderRadius: radius.control,
+    backgroundColor: color.bg,
+  },
+  crosshair: {
+    position: 'absolute',
+    top: 0,
+    bottom: 0,
+    width: 0,
+    pointerEvents: 'none',
+  },
+  crosshairLine: {
+    position: 'absolute',
+    top: 0,
+    bottom: 0,
+    left: 'calc(var(--spacing) * -0.25)',
+    width: 'calc(var(--spacing) * 0.5)',
+    backgroundColor: color.fg,
+  },
+  crosshairDot: {
+    position: 'absolute',
+    width: space[3],
+    height: space[3],
+    transform: 'translate(-50%, -50%)',
+    borderRadius: radius.pill,
+    borderWidth: 2,
+    borderStyle: 'solid',
+    borderColor: color.data1Ink,
+    backgroundColor: color.bg,
+  },
+  tip: {
+    position: 'absolute',
+    zIndex: 20,
+    width: geometry.tip,
+    transform: 'translateY(-50%)',
+    borderRadius: radius.surface,
+    borderWidth: 1,
+    borderStyle: 'solid',
+    borderColor: color.line,
+    backgroundColor: color.surfaceRaised,
+    color: color.fg,
+    boxShadow: shadow.raised,
+    pointerEvents: 'none',
+    padding: space[3],
+    display: 'flex',
+    flexDirection: 'column',
+    gap: space[2],
+  },
+  tipDate: {
+    margin: 0,
+    fontFamily: font.sans,
+    fontSize: 'calc(var(--spacing) * 3)',
+    color: color.fgMuted,
+  },
+  tipRow: {
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: space[2],
+    fontFamily: font.sans,
+    fontSize: 'calc(var(--spacing) * 3)',
+  },
+  tipLabel: {
+    color: color.fgMuted,
+  },
+  tipValue: {
+    fontWeight: weight.semibold,
+    color: color.fg,
+  },
+  tipFoot: {
+    margin: 0,
+    borderWidth: 0,
+    borderTopWidth: 1,
+    borderStyle: 'solid',
+    borderColor: color.line,
+    paddingTop: space[2],
+    fontFamily: font.sans,
+    fontSize: 'calc(var(--spacing) * 3)',
+    color: color.fgMuted,
+  },
+  latestCol: {
+    display: 'flex',
+    flexDirection: 'column',
+    gap: 'calc(var(--spacing) * 1)',
+    textAlign: 'right',
+    fontFamily: font.sans,
+    fontSize: 'calc(var(--spacing) * 3)',
+    color: color.fgMuted,
+  },
+  latestCell: {
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'flex-end',
+    gap: space[1],
+    height: 'calc(var(--spacing) * 7)',
+  },
+});

@@ -1,0 +1,10 @@
+import * as Contract from '@repo/<%= packageName %>/contract/<%= packageName %>';
+import * as CommandContract from '@repo/sync/contract/command';
+
+/** The local change of `<%= packageName %>/<%= fileName %>`. Say what shows at once. */
+export const <%= propertyName %>Local = CommandContract.localChange(Contract.<%= propertyName %>, (draft, input) => {
+  const current = draft.get(Contract.<%= recordProperty %>Record, input.id);
+  if (current) {
+    draft.put(Contract.<%= recordProperty %>Record, { ...current, updatedAt: input.at });
+  }
+});

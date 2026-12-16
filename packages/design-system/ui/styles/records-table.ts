@@ -1,0 +1,90 @@
+import { color, font, radius, space, text, weight } from '@repo/design-system/ui/tokens.stylex';
+import * as stylex from '@stylexjs/stylex';
+
+export const recordsTable = stylex.create({
+  root: {
+    width: '100%',
+    overflow: 'hidden',
+    borderWidth: 1,
+    borderStyle: 'solid',
+    borderColor: color.line,
+    borderRadius: space[3],
+    backgroundColor: color.surface,
+    color: color.fg,
+    fontFamily: font.sans,
+    fontSize: text.label,
+  },
+  scroller: { width: '100%', overflow: 'auto', maxHeight: 'calc(var(--spacing) * 90)' },
+  table: { width: '100%', minWidth: 'calc(var(--spacing) * 180)', textAlign: 'left' },
+  head: {
+    padding: space[3],
+    backgroundColor: color.surfaceRaised,
+    color: color.fgMuted,
+    fontWeight: weight.medium,
+    borderBottomWidth: 1,
+    borderBottomColor: color.line,
+  },
+  cell: {
+    padding: space[3],
+    borderBottomWidth: 1,
+    borderBottomColor: color.line,
+    fontVariantNumeric: 'tabular-nums',
+  },
+  row: { backgroundColor: color.surface },
+  selected: { backgroundColor: color.press },
+  toolbar: {
+    display: 'flex',
+    flexWrap: 'wrap',
+    alignItems: 'center',
+    gap: space[2],
+    padding: space[3],
+    borderBottomWidth: 1,
+    borderBottomColor: color.line,
+  },
+  control: {
+    minHeight: space[9],
+    paddingInline: space[3],
+    borderWidth: 1,
+    borderStyle: 'solid',
+    borderColor: color.line,
+    borderRadius: space[2],
+    backgroundColor: color.bg,
+    color: color.fg,
+    fontFamily: font.sans,
+  },
+  tags: { flexDirection: 'row', flexWrap: 'wrap', gap: space[1] },
+  tag: {
+    display: 'inline-flex',
+    paddingInline: space[2],
+    borderRadius: space[4],
+    backgroundColor: color.press,
+    color: color.fgMuted,
+  },
+  muted: { color: color.fgMuted },
+  center: { textAlign: 'center' },
+  name: { fontWeight: weight.medium, textAlign: 'left' },
+  search: { flexGrow: 1, minWidth: 0 },
+  skeleton: {
+    width: '100%',
+    height: space[4],
+    borderRadius: radius.control,
+    backgroundColor: color.panelTint,
+  },
+  strong: { color: color.successFg },
+  action: {
+    cursor: 'pointer',
+    minHeight: space[9],
+    paddingInline: space[3],
+    paddingBlock: space[2],
+    borderRadius: space[2],
+    backgroundColor: color.press,
+    color: color.fg,
+    fontWeight: weight.medium,
+  },
+});
+
+/** Native gives the Actions button a 44pt face, as touch needs. @public */
+export const recordsTableNative = {
+  cell: { fontVariantNumeric: null },
+  action: { minHeight: space[11] },
+} as const;

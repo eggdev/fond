@@ -1,0 +1,88 @@
+/* The Tailwind entry of the web, and of the native style compile. See docs/contributing/architecture/styling.md. */
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/preflight.css' layer(base);
+/* Unlayered, so the styles of React Native for Web never win over a class. */
+@import 'tailwindcss/utilities.css';
+/* The token file starts the theme from `--*: initial`, so only its roles exist as classes. */
+@import '../../packages/design-system/ui/theme.css';
+@import '../../packages/design-system/ui/web/internal/workspace.css';
+
+/* The screens live in features/ and their parts in packages/. A class that only they use needs both. */
+@source '../../packages';
+@source '../../features';
+
+@font-face {
+  font-family: Inter;
+  src: url('/fonts/InterVariable.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Geist Mono';
+  src: url('/fonts/GeistMonoVariable.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+/*
+ * Text renders the same on each browser. A phone keeps the type size when it
+ * turns, and a tap shows the pressed state only. Text with no color class
+ * takes `fg`, not the default of the browser.
+ */
+@layer base {
+  html {
+    color-scheme: dark;
+    color: var(--fg);
+    font-synthesis: none;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--fg);
+    outline-offset: 2px;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea,
+  [role='button'] {
+    touch-action: manipulation;
+  }
+
+  button,
+  [role='button'] {
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  input:-webkit-autofill,
+  textarea:-webkit-autofill,
+  select:-webkit-autofill {
+    -webkit-text-fill-color: var(--fg);
+    -webkit-box-shadow: 0 0 0 1000px var(--surface) inset;
+  }
+}
+
+/* Unlayered so touch devices always keep >= 16px on inputs over StyleX rules and avoid iOS Safari auto-zoom. */
+@media (pointer: coarse) {
+  input,
+  textarea,
+  select {
+    font-size: 16px;
+  }
+}

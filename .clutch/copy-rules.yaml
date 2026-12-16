@@ -1,0 +1,12 @@
+# This project's own copy rules. check-copy adds them to tools/copy-rules.yaml.
+# Add filler the team keeps seeing, and internal words that must never reach users.
+# A rule has a `phrase`, a `reason` and a `use_instead`. `whole: true` matches only a
+# string that is the phrase and nothing more. `paths` and `skip` add product source globs.
+# `error_copy.next_actions` adds the steps that error copy may start a sentence with.
+rules:
+  - phrase: object pool
+    reason: It is the sync engine's internal name for local records. A person sees notes, not a pool.
+    use_instead: Name the thing the person sees, such as "your notes".
+  - phrase: sync engine
+    reason: It names how the app works inside, which a person neither sees nor controls.
+    use_instead: Say what the person sees, such as "Saved on this device".

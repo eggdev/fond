@@ -1,0 +1,106 @@
+# Risk tiers by path. `clutch risk` gives each changed file the highest tier
+# whose globs match it, and a change the highest tier of its files. A file that
+# no rule matches gets `unmatched`. A file that matches a rule's `except`
+# does not match that rule. A rule with `lines` matches a file only when one of
+# its added or removed lines matches, in upper or lower case. Auto-merge reads
+# the tier, so this file is part of the merge gate. See apps/cli/README.md#risk.
+#   low:          docs, tests and tracker files.
+#   medium:       everything else: product code, the code and rules of the
+#                 merge gate, decision records and policy docs, agent skills,
+#                 check scripts, lint config and workflows. Auto-merge takes
+#                 low and medium at the step medium.
+#   one-way-door: a change that cannot be paid back later: a credential, who an
+#                 actor is and what it may see, a migration that can lose data,
+#                 a workflow line that gives a grant, and the owner's login in
+#                 clutch.yaml. .github/CODEOWNERS, which tools/codeowners.ts
+#                 writes, names Brendan for the paths. The main ruleset does
+#                 not require a code owner's approval: before a one-way-door
+#                 PR merges, the coordinator asks Brendan. The merge judge
+#                 holds the line rules. It also holds a major change, a
+#                 contract break and a PR that weakens a journey for the owner,
+#                 whatever the tier. See tools/github/auto-merge-rules.ts.
+# Brendan, 2026-11-02: start at 80% of PRs merging with no human, and tighten
+# a path only on evidence. See docs/contributing/decisions/0002-merge-most-prs-with-no-human.md.
+# Brendan, 2026-11-06: proof gates code, and the owner gates the product. A
+# held path leaves the owner when its journeys exist and pass (CL-441). See
+# docs/principles/proof-gates-code.md.
+# Brendan, 2026-11-12: the project asked for him too often, 34 of the last 100
+# PRs. He signs off what cannot be paid back, and pays a problem back after he
+# finds it. See docs/contributing/decisions/0005-the-owner-signs-off-what-cannot-be-paid-back.md.
+schemaVersion: 1
+unmatched: medium
+rules:
+  - tier: one-way-door
+    paths:
+      # Credentials: secret scanning, and the MCP servers that run with an
+      # agent's credentials. See docs/contributing/setup/agent-tools.md.
+      # Kickoff's first pull request deletes Clutch's .gitleaksignore and drops
+      # its owner's login. On the template's starter, `clutch risk` lets those
+      # removals of the strip through: starterRemovals in tools/kickoff-removals.ts.
+      - .gitleaks.toml
+      - .gitleaksignore
+      - .mcp.json
+      - .cursor/mcp.json
+  - tier: one-way-door
+    # Auth and access: who an actor is and what it may see. When each journey
+    # exists on the default branch, proof holds these paths and the owner does not.
+    paths:
+      - '**/auth/**'
+      - packages/access/**
+      - packages/identity/**
+    journeys: [sign-up, sign-in, roles-and-access, account-security]
+  - tier: one-way-door
+    # A migration that can lose data: it drops, empties, deletes or retypes
+    # stored data. Any other migration is medium. A move to a new system, or
+    # a delete in a script, has no line here: the issue names those at
+    # scoping. See docs/contributing/setup/migrations.md. DROP CONSTRAINT,
+    # DEFAULT, NOT NULL and INDEX are exempt: each removes a rule or a lookup
+    # path, and every stored row stays.
+    paths:
+      - '{apps,features,packages}/**/migrations/**'
+    lines:
+      - '\bdrop\s+(table|column|schema|database)\b'
+      - '\balter\s+table\b.*\bdrop\s+(?!constraint\b|default\b|not\s+null\b)'
+      - '\btruncate\b'
+      - '\bupdate\s+\S+\s+set\b'
+      - '\bdelete\s+from\b'
+      - '\balter\s+(column\s+)?\S+\s+(set\s+data\s+)?type\b'
+      - '^\s*drop\s+(?!constraint\b|default\b|not\s+null\b|index\b)'
+  - tier: one-way-door
+    # Credentials and grants in a workflow: a write permission, a secret, an
+    # environment, or a trigger that runs with this repository's secrets. A
+    # line that only reads, such as contents: read, is medium.
+    paths:
+      - .github/workflows/**
+    lines:
+      - '^\s*[a-z-]+:\s*write\b'
+      - '^\s*permissions:\s*write-all\b'
+      - '\bsecrets\.'
+      - '^\s*environment:'
+      - '^\s*(pull_request_target|workflow_run):'
+  - tier: one-way-door
+    # The owner's login in the automerge section of clutch.yaml. Its approval
+    # lifts each hold that waits for the owner, so it says who an actor is. The rest of
+    # the file, such as the step and capabilities, is medium.
+    paths:
+      - clutch.yaml
+    lines:
+      - '^\s+owner:'
+  - tier: one-way-door
+    # Billing: the project's payment and billing code. Empty in the template.
+    # Kickoff names it. See docs/contributing/setup/checks.md#ci.
+    paths: []
+  - tier: one-way-door
+    # Infra, deploy and secrets: the project's deploy config, infrastructure
+    # code and secret handling. Empty in the template. Kickoff names it. See
+    # docs/contributing/setup/checks.md#ci.
+    paths: []
+  - tier: low
+    paths:
+      - docs/**
+      - '**/*.md'
+      - '**/*.test.ts'
+      - '**/*.test.tsx'
+      - .changeset/*.md
+      - .clutch/issues/**
+      - .clutch/TRACKER.md

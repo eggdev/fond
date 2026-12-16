@@ -1,0 +1,272 @@
+# The primitives registry: one list of the parts of this system.
+#
+# Each primitive names the folders it owns (`code`), the pages that explain it
+# (`docs`) and, for a service, the vendors that only it imports (`vendors`).
+# The import policy (tools/lint/import-policy.mjs) reads the vendor owners,
+# the languages and the exceptions from this file. tools/check-primitives.ts
+# checks the file. See docs/contributing/architecture/index.md#modules.
+#
+# This file never records dependencies between primitives. Nx derives them
+# from the imports. Run `mise exec -- bun nx graph` to see them.
+#
+# Fields:
+#   groups:     id, name
+#   primitives: id, group, name, kind (package | feature | app | tool),
+#               summary (one line, at most 120 characters),
+#               code (folder roots; the longest matching root owns a file),
+#               docs (paths), vendors (a package only: vendor, imports)
+#               transactionSafe (a package only: the Context.Service keys that
+#               a server change may use; check-transaction-safe reads it)
+#   languages:  shared languages: imports, where, primitives, packagePaths, files
+#   invariants: id, summary, docs, journey (the id of the journey that
+#               proves it: a file <id>.pw.ts, <id>.maestro.yaml or
+#               <id>.journey.ts in features/<feature>/journeys/. Or
+#               not-written until that journey exists. check-primitives then
+#               asks for the ratchet invariants-without-journey in
+#               .clutch/ratchets.json. It counts the not-written ones, and
+#               the count only goes down.)
+#   exceptions: rule, file, imports, reason. See
+#               docs/contributing/import-boundaries.md#exceptions.
+#
+# Kickoff adds the product primitives, and fills `languages` and `invariants`.
+# Kickoff gives each invariant the journey that proves it.
+#
+# Risk levels. A PR names the highest level that applies. See
+# .agents/skills/pr-recap/SKILL.md.
+#   composes (low):   wires existing primitives together. Their behavior stays.
+#   extends (medium): changes the behavior or the interface of a primitive.
+#   adds (high):      adds, removes or reshapes a primitive. Update this file
+#                     in the same PR.
+
+version: 1
+
+groups:
+  - id: repository
+    name: Repository
+  - id: product
+    name: Product
+
+primitives:
+  - id: application
+    group: product
+    name: Shared application
+    kind: package
+    summary: Shared route schema and scoped Effect application composition over platform adapters.
+    code:
+      - packages/application/
+    docs:
+      - docs/contributing/architecture/application.md
+
+  - id: review-runtime
+    group: repository
+    name: Review runtime
+    kind: tool
+    summary: Central durable review-session queue, lease fencing and cleanup quarantine.
+    code:
+      - packages/runtime/
+    docs:
+      - packages/runtime/README.md
+      - docs/contributing/architecture/review-runtime.md
+
+  - id: repository-tools
+    group: repository
+    name: Repository tools
+    kind: tool
+    summary: The checks, Git hooks, import policy and test helpers that every project shares.
+    code:
+      - tools/
+      - packages/journeys/
+    docs:
+      - docs/contributing/setup/checks.md
+      - docs/contributing/import-boundaries.md
+
+  - id: clutch-cli
+    group: repository
+    name: Clutch CLI
+    kind: app
+    summary: Installs, syncs and checks Clutch in a project, and runs the kickoff stages with an agent.
+    code:
+      - apps/cli/
+    docs:
+      - apps/cli/README.md
+
+  - id: local-ci
+    group: repository
+    name: Local CI
+    kind: app
+    summary: One service for a machine. It runs the CI jobs of watched repositories in containers and posts statuses.
+    code:
+      - apps/local-ci/
+    docs:
+      - apps/local-ci/README.md
+
+  - id: sync
+    group: product
+    name: Sync engine
+    kind: package
+    summary: Live Effect RPC sync store, KeyValueStore warm cache, SQLite event log and outbox jobs.
+    code:
+      - packages/sync/
+    docs:
+      - docs/contributing/architecture/local-first-sync.md
+    vendors:
+      - vendor: SQLite through Bun
+        imports: ^@effect/sql-sqlite-bun(?:/|$)
+    transactionSafe:
+      - sync/Outbox
+
+  - id: identity
+    group: product
+    name: Identity
+    kind: package
+    summary: The actor of each connection, and its organization.
+    code:
+      - packages/identity/
+    docs:
+      - docs/contributing/architecture/request-context.md
+    vendors:
+      - vendor: BetterAuth
+        imports: ^better-auth(?:/|$)
+
+  - id: notes
+    group: product
+    name: Notes
+    kind: package
+    summary: The example package. It shows each section, from types to a Test Layer.
+    code:
+      - packages/notes/
+    docs:
+      - docs/contributing/architecture/index.md
+
+  - id: design-system
+    group: product
+    name: Design system
+    kind: package
+    summary: The token file and the shared components.
+    code:
+      - packages/design-system/
+    docs:
+      - docs/contributing/architecture/styling.md
+
+  - id: auth-feature
+    group: product
+    name: Auth feature
+    kind: feature
+    summary: Sign-up and sign-in screens backed by BetterAuth sessions.
+    code:
+      - features/auth/
+    docs:
+      - docs/contributing/architecture/request-context.md
+
+  - id: notes-feature
+    group: product
+    name: Notes feature
+    kind: feature
+    summary: The notes screen and its gate.
+    code:
+      - features/notes/
+    docs:
+      - docs/principles/one-gate-per-feature.md
+
+  - id: web
+    group: product
+    name: Web app
+    kind: app
+    summary: Effect UI HTML host, typed routing and offline service worker.
+    code:
+      - apps/web/
+    docs:
+      - docs/principles/fast-first-load.md
+
+  - id: native
+    group: product
+    name: Native app
+    kind: app
+    summary: Effect UI Fabric host on Expo, with shared Effect models and device services.
+    code:
+      - apps/native/
+    docs:
+      - docs/contributing/setup/native.md
+
+  - id: api
+    group: product
+    name: API
+    kind: app
+    summary: The Bun server. It runs the sync socket and selects the database driver.
+    code:
+      - apps/api/
+    docs:
+      - docs/contributing/architecture/local-first-sync.md
+
+  - id: access
+    group: product
+    name: Access
+    kind: package
+    summary: 'Who may see what: spaces, memberships and the sync groups of each actor.'
+    code:
+      - packages/access/
+    docs:
+      - packages/access/README.md
+
+languages:
+  - imports: ^(?:one|nativewind|react-native-web|@react-navigation/[^/]+)(?:/|$)
+    where: 'Retired application frameworks are not permitted'
+    files: []
+  - imports: ^react(?:-dom)?(?:/|$)
+    where: 'No application imports; React is only a native platform peer'
+    files: []
+  - imports: ^react-native(?:-web|-css|-safe-area-context|-screens)?(?:/|$)
+    where: 'Native platform integrations only'
+    files:
+      - /apps/native/
+  - imports: ^expo(?:-[a-z-]+)?(?:/|$)
+    where: 'Native platform integrations only'
+    files:
+      - /apps/native/
+  - imports: ^effect/ui/kit(?:/|$)
+    where: '`packages/design-system` only; import shared controls from `@repo/design-system/ui/web/<component>`'
+    primitives:
+      - design-system
+  - imports: ^@effect/ui-native/kit(?:/|$)
+    where: '`packages/design-system` only; import shared controls from `@repo/design-system/ui/native/<component>`'
+    primitives:
+      - design-system
+  - imports: ^effect(?:/|$)
+    where: '`types/`, `config/`, `repo/`, `service/`, `jobs/`, `runtime/`, `testing/`, `.server` files, tests, `packages/sync` Effect application hosts and tooling'
+    primitives:
+      - sync
+    packagePaths:
+      - types/
+      - config/
+      - repo/
+      - service/
+      - jobs/
+      - runtime/
+      - testing/
+      - ui/
+    files:
+      - \.server\.[cm]?[jt]sx?$
+      - \.test\.[cm]?[jt]sx?$
+      - /apps/
+      - /tools/
+      - /features/
+
+invariants: []
+
+exceptions:
+  - rule: aliases-only
+    file: '/apps/web/vite\.config\.ts$'
+    imports: '^\./lib/(?:boot-script|chunk-modules|tsrs-checker)\.ts$'
+    reason: Vite loads its configuration before the application aliases exist.
+  - rule: languages
+    file: '/features/notes/web/notes-screen\.ts$'
+    imports: '^effect/ui/kit$'
+    reason: VirtualList is a screen virtualization primitive rather than a styled control.
+  - rule: languages
+    file: '/features/notes/native/notes-screen\.ts$'
+    imports: '^@effect/ui-native/kit$'
+    reason: VirtualList is a screen virtualization primitive rather than a styled control.
+  - rule: languages
+    file: '/apps/native/src/app\.ts$'
+    imports: '^@effect/ui-native/kit$'
+    reason: Stack, StackSwipe and StackTransition wire the root native navigation container.

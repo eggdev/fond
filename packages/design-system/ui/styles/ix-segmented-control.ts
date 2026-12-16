@@ -1,0 +1,70 @@
+import {
+  color,
+  font,
+  leading,
+  radius,
+  space,
+  text,
+  weight,
+} from '@repo/design-system/ui/tokens.stylex';
+import * as stylex from '@stylexjs/stylex';
+
+export const ixSegmentedControl = stylex.create({
+  root: {
+    display: 'flex',
+    flexDirection: 'row',
+    alignItems: 'center',
+    position: 'relative',
+    borderRadius: radius.control,
+    borderWidth: 1,
+    borderStyle: 'solid',
+    borderColor: color.line,
+    backgroundColor: color.surface,
+    padding: space[1],
+  },
+  track: {
+    display: 'flex',
+    flexDirection: 'row',
+    position: 'relative',
+    width: '100%',
+  },
+  thumb: {
+    position: 'absolute',
+    top: 0,
+    bottom: 0,
+    left: 0,
+    borderRadius: radius.control,
+    backgroundColor: color.accent,
+  },
+  segment: {
+    display: 'flex',
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    flexGrow: 1,
+    flexShrink: 1,
+    minWidth: 0,
+    position: 'relative',
+    zIndex: 1,
+    borderRadius: radius.control,
+    borderWidth: 0,
+    backgroundColor: color.transparent,
+    paddingInline: space[3],
+    paddingBlock: space[2],
+    color: color.fgMuted,
+    fontFamily: font.sans,
+    fontSize: text.caption,
+    fontWeight: weight.medium,
+    lineHeight: leading.caption,
+    textAlign: 'center',
+  },
+  segmentActive: {
+    color: color.onAccent,
+  },
+  segmentActiveNative: {
+    backgroundColor: color.accent,
+  },
+  segmentDisabled: {
+    opacity: 0.45,
+  },
+});

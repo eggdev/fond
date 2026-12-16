@@ -1,0 +1,28 @@
+/**
+ * <%= fileName %>-open: A user opens the <%= title %> screen.
+ * State: draft. Replace the goal and the steps with the feature's real user goal.
+ * Contract: none (UI only)
+ * Actor and platform: the dev actor, web and native
+ * Entry: the `<%= entry %>` route<% if (viaLink) { %>, then the <%= heading %> link<% } %>.
+ * Prerequisites: the dev servers, from `mise exec -- bun run dev`
+ * Isolation and cleanup: it writes nothing
+ * Budget: 30 s
+ *
+ * | User action | Expected observation | Proof |
+ * | --- | --- | --- |
+ * | Open the <%= title %> screen | The collection shows its heading and empty state | visible text and axe checks |
+ *
+ * Driver: `mise exec -- bun run journey <%= fileName %>-open`
+ * Limits: it proves an empty collection. Add a real task when the product has data.
+ */
+import * as Journey from '@repo/journeys/testing/journey';
+import * as Steps from '@repo/journeys/testing/steps';
+
+export const <%= propertyName %>Open = Journey.journey('the <%= title %> screen opens', [
+  Steps.open('<%= entry %>'),<% if (viaLink) { %>
+  Steps.see(Steps.link('<%= heading %>')),
+  Steps.tap(Steps.link('<%= heading %>')),<% } %>
+  Steps.see(Steps.heading('<%= heading %>', 1)),
+  Steps.see(Steps.text('Nothing in <%= heading %> yet')),
+  Steps.webOnly(Steps.accessible('<%= fileName %> screen'), 'axe reads a web page'),
+]);

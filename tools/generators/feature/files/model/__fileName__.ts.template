@@ -1,0 +1,37 @@
+import type { Update } from '@repo/application/ui/update';
+import { Array, Option, Schema } from 'effect';
+import { Component, UiSchema } from 'effect/ui';
+
+// Project the product's live query into these fields. Keep the collection in one place.
+const Entry = Schema.Struct({ id: Schema.String, title: Schema.String, description: Schema.String });
+const Model = Schema.Struct({ query: Schema.String, selectedId: Schema.NullOr(Schema.String) });
+export const Message = UiSchema.TaggedEnum({
+  UpdatedQuery: { query: Schema.String },
+  OpenedEntry: { id: Schema.String },
+  ClosedEntry: {},
+});
+
+export const <%= propertyName %>Definition = {
+  name: '<%= className %>Screen',
+  props: Schema.Struct({ records: Schema.Array(Entry) }),
+  model: Model,
+  message: Message,
+};
+const Definition = Component.define(<%= propertyName %>Definition);
+type Context = Update<typeof Definition>;
+
+export const <%= propertyName %>Logic = {
+  init: Definition.init(() => ({ query: '', selectedId: null })),
+  update: {
+    UpdatedQuery: ($: Context, { query }: typeof Message.cases.UpdatedQuery.Type) => $.evolve({ query }),
+    OpenedEntry: ($: Context, { id }: typeof Message.cases.OpenedEntry.Type) => $.evolve({ selectedId: id }),
+    ClosedEntry: ($: Context) => $.evolve({ selectedId: null }),
+  },
+};
+
+export function content(records: ReadonlyArray<typeof Entry.Type>, model: typeof Model.Type) {
+  const query = model.query.trim().toLowerCase();
+  const rows = query ? Array.filter(records, (entry) => entry.title.toLowerCase().includes(query)) : records;
+  const selected = Array.findFirst(records, (entry) => entry.id === model.selectedId).pipe(Option.getOrUndefined);
+  return { rows, selected, empty: query ? 'No matching entries' : 'Nothing in <%= heading %> yet' };
+}

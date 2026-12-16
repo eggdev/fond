@@ -1,0 +1,18 @@
+{
+  "files": {
+    "features/a/journeys/first-visit.journey.ts": "/**\n * Core: sign-up\n */\n",
+    "features/a/journeys/notes.journey.ts": "test('notes', () => {});\n",
+    "features/b/journeys/open-app.journey.ts": "/**\n * Core: sign-in\n */\n",
+    "features/b/journeys/readme.md": "Core: not-a-journey\n",
+    "features/shared/journeys/shared-open.journey.ts": "/**\n * Core: onboarding\n */\n"
+  },
+  "expected": [
+    "first-visit",
+    "notes",
+    "onboarding",
+    "open-app",
+    "shared-open",
+    "sign-in",
+    "sign-up"
+  ]
+}

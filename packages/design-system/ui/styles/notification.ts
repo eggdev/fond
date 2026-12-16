@@ -1,0 +1,80 @@
+import { color, radius, space, weight } from '@repo/design-system/ui/tokens.stylex';
+import * as stylex from '@stylexjs/stylex';
+
+export const notification = stylex.create({
+  root: {
+    position: 'relative',
+    display: 'flex',
+    flexDirection: 'row',
+    gap: space[3],
+    borderWidth: 1,
+    borderStyle: 'solid',
+    borderColor: color.line,
+    borderRadius: space[3],
+    backgroundColor: color.bg,
+    padding: space[4],
+    boxShadow: 'var(--shadow-specimen)',
+  },
+  success: {
+    borderColor: 'var(--notification-success-line)',
+    backgroundColor: 'var(--notification-success-bg)',
+  },
+  warning: {
+    borderColor: 'var(--notification-warning-line)',
+    backgroundColor: 'var(--notification-warning-bg)',
+  },
+  destructive: {
+    borderColor: 'var(--notification-error-line)',
+    backgroundColor: 'var(--notification-error-bg)',
+  },
+  unread: {
+    position: 'absolute',
+    right: space[3],
+    top: space[3],
+    width: space[2],
+    height: space[2],
+    borderRadius: radius.pill,
+    backgroundColor: color.accent,
+  },
+  icon: {
+    display: 'flex',
+    width: space[8],
+    height: space[8],
+    flexShrink: 0,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: space[2],
+    backgroundColor: color.press,
+    color: color.fgMuted,
+  },
+  content: { display: 'flex', minWidth: 0, flex: 1, flexDirection: 'column', gap: space[1] },
+  title: {
+    margin: 0,
+    color: color.fg,
+    fontSize: 'calc(var(--spacing) * 3.5)',
+    fontWeight: weight.medium,
+    lineHeight: space[5],
+  },
+  description: {
+    margin: 0,
+    color: color.fgMuted,
+    fontSize: 'calc(var(--spacing) * 3.5)',
+    lineHeight: space[5],
+  },
+  onTint: { color: color.fg },
+  action: { marginTop: space[2] },
+  dismiss: {
+    display: 'flex',
+    alignItems: 'center',
+    alignSelf: 'stretch',
+    flexShrink: 0,
+    borderWidth: 0,
+    padding: 0,
+    backgroundColor: color.transparent,
+    color: {
+      default: color.fgMuted,
+      ':hover': { default: null, '@media (hover: hover)': color.fg },
+    },
+    cursor: 'pointer',
+  },
+});

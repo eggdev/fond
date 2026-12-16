@@ -1,0 +1,213 @@
+import { OpenAuth } from '@features/auth/gate';
+import * as Pages from '@features/auth/web/pages';
+import * as WebPages from '@features/notes/web/pages';
+import { AppRoute } from '@repo/application/ui/routes';
+import { appShortcuts } from '@repo/application/ui/shortcuts';
+import * as BrowserExit from '@repo/design-system/ui/browser-exit';
+import * as WebAlert from '@repo/design-system/ui/web/alert';
+import { button } from '@repo/design-system/ui/web/button';
+import { emptyState } from '@repo/design-system/ui/web/empty-state';
+import { screen } from '@repo/design-system/ui/web/screen';
+import { skeleton } from '@repo/design-system/ui/web/skeleton';
+import * as Workspace from '@repo/design-system/ui/web/workspace';
+import { PendingCount } from '@repo/sync/ui/pending-count';
+import { Reports } from '@repo/sync/ui/reports';
+import { Effect, Layer, Schema } from 'effect';
+import { AsyncResult } from 'effect/reactivity';
+import { Command, Component, Head, Router, UiSchema } from 'effect/ui';
+import { Html, HtmlSubscription } from 'effect/ui/html';
+import { Home as HomeIcon, LayoutGrid, LogIn, UserPlus } from 'lucide';
+
+const Gallery = Component.lazy('ComponentGallery', async () => {
+  const { Gallery: loaded } = await import('@/src/gallery');
+  return loaded;
+});
+/** The gallery in its own shape while its code loads: the title, the summary and a grid of cards. */
+const galleryLoading = <M>(h: Html.H<M>) =>
+  h.div
+    .attr('role', 'status')
+    .class('@container flex min-h-dvh flex-col gap-4 p-10')
+    .children(
+      h.span.class('sr-only').children('Loading gallery…'),
+      skeleton(h, { height: 10, width: 80, className: 'max-w-full' }),
+      skeleton(h, { height: 5, width: 144, className: 'max-w-full' }),
+      h.div
+        .class('grid grid-cols-1 gap-4 pt-4 @2xl:grid-cols-2 @5xl:grid-cols-3')
+        .children(
+          [0, 1, 2, 3, 4, 5].map((index) => skeleton(h, { height: 40 }).key(String(index))),
+        ),
+    );
+
+function gallery<M>(h: Html.H<M>, onRetry: M, name?: string) {
+  return Gallery(h, {
+    props: { name },
+    fallback: (result) =>
+      AsyncResult.isFailure(result)
+        ? h.div.class('flex min-h-dvh flex-col items-start gap-3 p-10').children(
+            WebAlert.alert(h, {
+              variant: 'destructive',
+              title: 'Could not load the gallery',
+              className: 'max-w-md',
+            }),
+            button(h, { label: 'Retry', variant: 'secondary', size: 'sm', onPress: onRetry }),
+          )
+        : galleryLoading(h),
+  });
+}
+
+const appName = 'Clutch';
+const destinations: ReadonlyArray<{ label: string; href: string }> = [];
+
+function titleFor(route: typeof AppRoute.Type): string {
+  return AppRoute.match(route, {
+    Gallery: () => `Gallery · ${appName}`,
+    GalleryDemo: ({ params }) => `${params.name} · ${appName}`,
+    Home: () => appName,
+    Notes: () => `Notes · ${appName}`,
+    SignIn: () => `Sign in · ${appName}`,
+    SignUp: () => `Sign up · ${appName}`,
+    NotFound: () => `Page not found · ${appName}`,
+  });
+}
+
+class ReloadPage extends Command.Service<ReloadPage>()('app/ReloadPage', {}) {
+  static readonly layer = this.toLayer(
+    Effect.succeed(() =>
+      Effect.sync(() => {
+        if (typeof window !== 'undefined') {
+          window.location.reload();
+        }
+      }),
+    ),
+  );
+}
+
+const AppMessage = UiSchema.TaggedEnum({
+  ChangedRoute: { route: AppRoute },
+  ClickedReload: {},
+  ClickedSignIn: {},
+  ClickedSignUp: {},
+});
+export const App = Html.component({
+  name: 'App',
+  queries: {
+    reports: { query: Reports, args: () => ({}), restore: false },
+    pending: { query: PendingCount, args: () => ({}), restore: false },
+  },
+  props: Schema.Struct({ route: AppRoute }),
+  model: Schema.Struct({ route: AppRoute }),
+  message: AppMessage,
+})
+  .make({
+    init: ($) => ({ route: $.props.route }),
+    update: {
+      ChangedRoute: ($, { route }) => $.evolve({ route }),
+      ClickedReload: ($) => $.run(ReloadPage.make()),
+      ClickedSignIn: ($) => $.run(OpenAuth.make({ mode: 'sign-in' })),
+      ClickedSignUp: ($) => $.run(OpenAuth.make({ mode: 'sign-up' })),
+    },
+    subscriptions: ({ model }) => [
+      Router.subscription(AppRoute, model.route, (route) => AppMessage.ChangedRoute({ route })),
+      HtmlSubscription.keySequences([
+        {
+          keys: appShortcuts['auth.signIn'].keys,
+          whileTyping: appShortcuts['auth.signIn'].whileTyping,
+          message: AppMessage.ClickedSignIn(),
+        },
+        {
+          keys: appShortcuts['auth.signUp'].keys,
+          whileTyping: appShortcuts['auth.signUp'].whileTyping,
+          message: AppMessage.ClickedSignUp(),
+        },
+      ]),
+    ],
+    head: ({ model }) => [Head.title(titleFor(model.route))],
+    view: (h, { route }) => {
+      const content = AppRoute.match(route, {
+        Gallery: () => gallery(h, AppMessage.ClickedReload()),
+        GalleryDemo: ({ params }) => gallery(h, AppMessage.ClickedReload(), params.name),
+        Home: () => WebPages.notesPage(h, undefined, appName, destinations),
+        Notes: ({ search }) => WebPages.notesPage(h, search.space, appName, destinations),
+        SignIn: () => Pages.signInPage(h),
+        SignUp: () => Pages.signUpPage(h),
+        NotFound: () =>
+          screen(h).children(
+            emptyState(h, {
+              title: 'Page not found',
+              description: 'The link may be outdated or the route does not exist.',
+              action: button(h, {
+                label: 'Go home',
+                variant: 'primary',
+                size: 'sm',
+                element: h.a.attr('href', AppRoute.Home.href()),
+              }),
+            }),
+          ),
+      });
+      const reports = AsyncResult.match(h.queries.reports, {
+        onInitial: () => null,
+        onFailure: () => null,
+        onSuccess: ({ value }) =>
+          value.length > 0
+            ? h.div
+                .class(
+                  'fixed right-4 bottom-24 left-4 z-50 ml-auto max-w-md wrap-anywhere shadow-raised desktop:bottom-4',
+                )
+                .style({ marginBottom: 'env(safe-area-inset-bottom)' })
+                .children(WebAlert.alert(h, { description: value.join(' '), size: 'sm' }))
+            : undefined,
+      });
+      const standalone =
+        route._tag === 'GalleryDemo' || route._tag === 'SignIn' || route._tag === 'SignUp';
+      const ownsWorkspace = route._tag === 'Home' || route._tag === 'Notes';
+      const path = AppRoute.printPath(route);
+      return h.div.class('min-h-dvh bg-bg text-fg').children(
+        route._tag !== 'GalleryDemo' &&
+          h.a
+            .attr('href', standalone ? '#main' : '#workspace-content')
+            .class(
+              'sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-control focus:bg-surface-raised focus:px-3 focus:py-2 focus:text-label focus:text-fg focus:shadow-focus',
+            )
+            .children('Skip to content'),
+        h.div
+          .id('main')
+          .onMount(
+            BrowserExit.pendingWrites({
+              active: AsyncResult.isSuccess(h.queries.pending) && h.queries.pending.value > 0,
+            }),
+          )
+          .children(
+            standalone || ownsWorkspace
+              ? content
+              : Workspace.workspace(h, {
+                  name: appName,
+                  destinations: [
+                    {
+                      label: 'Home',
+                      href: AppRoute.Home.href(),
+                      icon: HomeIcon,
+                      active: path === AppRoute.Home.href(),
+                    },
+                    ...destinations.map((item) => ({ ...item, active: item.href === path })),
+                    {
+                      label: 'Gallery',
+                      href: AppRoute.Gallery.href(),
+                      icon: LayoutGrid,
+                      active: route._tag === 'Gallery',
+                    },
+                    { label: 'Sign in', href: AppRoute.SignIn.href(), icon: LogIn },
+                    { label: 'Sign up', href: AppRoute.SignUp.href(), icon: UserPlus },
+                  ],
+                  content: h.div.children(content),
+                }),
+          ),
+        // Keep the page mounted when an account report arrives after the first paint.
+        reports,
+      );
+    },
+  })
+  .pipe(
+    Component.provide(
+      Layer.mergeAll(PendingCount.layer, Reports.layer, OpenAuth.layer, ReloadPage.layer),
+    ),
+  );

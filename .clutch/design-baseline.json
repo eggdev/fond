@@ -1,0 +1,3224 @@
+{
+  "schemaVersion": 1,
+  "about": "Old design findings by file, rule and text. `bun tools/check-design-system.ts` lowers each count; it never raises one. See docs/contributing/setup/checks.md#design-baseline.",
+  "findings": {
+    "apps/native/src/gallery-ai-visuals.ts": {
+      "repo-components/design-system-only": { "h.text": 4 }
+    },
+    "apps/native/src/gallery-calendar-props.ts": {
+      "repo-components/design-system-only": { "h.text": 5 }
+    },
+    "apps/native/src/gallery-calendar-variants.ts": {
+      "repo-components/design-system-only": { "h.text": 2 }
+    },
+    "apps/native/src/gallery-calendar.ts": {
+      "repo-components/design-system-only": { "h.text": 4 }
+    },
+    "apps/native/src/gallery-carousel.ts": {
+      "repo-components/design-system-only": { "h.text": 3 }
+    },
+    "apps/native/src/gallery-charts-finance.ts": {
+      "repo-components/design-system-only": { "h.text": 3 }
+    },
+    "apps/native/src/gallery-charts-series-b.ts": {
+      "repo-components/design-system-only": { "h.text": 3 }
+    },
+    "apps/native/src/gallery-checks.ts": { "repo-components/design-system-only": { "h.text": 8 } },
+    "apps/native/src/gallery-choice-groups.ts": {
+      "repo-components/design-system-only": { "h.text": 2 }
+    },
+    "apps/native/src/gallery-clipboard.ts": {
+      "repo-components/design-system-only": { "h.text": 1 }
+    },
+    "apps/native/src/gallery-command.ts": { "repo-components/design-system-only": { "h.text": 2 } },
+    "apps/native/src/gallery-copy.ts": { "repo-components/design-system-only": { "h.text": 1 } },
+    "apps/native/src/gallery-disclosures.ts": {
+      "repo-components/design-system-only": { "h.text": 4 }
+    },
+    "apps/native/src/gallery-drawer.ts": { "repo-components/design-system-only": { "h.text": 4 } },
+    "apps/native/src/gallery-fields.ts": { "repo-components/design-system-only": { "h.text": 3 } },
+    "apps/native/src/gallery-form-inputs.ts": {
+      "repo-components/design-system-only": { "h.text": 3 }
+    },
+    "apps/native/src/gallery-input-otp.ts": {
+      "repo-components/design-system-only": { "h.text": 1 }
+    },
+    "apps/native/src/gallery-item.ts": { "repo-components/design-system-only": { "h.text": 1 } },
+    "apps/native/src/gallery-ix-actions.ts": {
+      "repo-components/design-system-only": { "h.text": 4 }
+    },
+    "apps/native/src/gallery-ix-cards.ts": {
+      "repo-components/design-system-only": { "h.text": 4 }
+    },
+    "apps/native/src/gallery-ix-data.ts": { "repo-components/design-system-only": { "h.text": 3 } },
+    "apps/native/src/gallery-ix-disclosure.ts": {
+      "repo-components/design-system-only": { "h.text": 4 }
+    },
+    "apps/native/src/gallery-ix-inputs-b.ts": {
+      "repo-components/design-system-only": { "h.text": 1 }
+    },
+    "apps/native/src/gallery-ix-lists.ts": {
+      "repo-components/design-system-only": { "h.text": 6 }
+    },
+    "apps/native/src/gallery-ix-live.ts": { "repo-components/design-system-only": { "h.text": 3 } },
+    "apps/native/src/gallery-ix-media.ts": {
+      "repo-components/design-system-only": { "h.text": 6 }
+    },
+    "apps/native/src/gallery-ix-nav-overlays.ts": {
+      "repo-components/design-system-only": { "h.text": 7 }
+    },
+    "apps/native/src/gallery-ix-nav-steps.ts": {
+      "repo-components/design-system-only": { "h.text": 1 }
+    },
+    "apps/native/src/gallery-ix-popups.ts": {
+      "repo-components/design-system-only": { "h.text": 6 }
+    },
+    "apps/native/src/gallery-ix-progress.ts": {
+      "repo-components/design-system-only": { "h.text": 2 }
+    },
+    "apps/native/src/gallery-ix-scroll.ts": {
+      "repo-components/design-system-only": { "h.text": 6 }
+    },
+    "apps/native/src/gallery-ix-text.ts": { "repo-components/design-system-only": { "h.text": 1 } },
+    "apps/native/src/gallery-multi-select.ts": {
+      "repo-components/design-system-only": { "h.text": 1 }
+    },
+    "apps/native/src/gallery-native-select.ts": {
+      "repo-components/design-system-only": { "h.text": 1 }
+    },
+    "apps/native/src/gallery-navigation.ts": {
+      "repo-components/design-system-only": { "h.text": 6 }
+    },
+    "apps/native/src/gallery-onboarding.ts": {
+      "repo-components/design-system-only": { "h.text": 3 }
+    },
+    "apps/native/src/gallery-overlays.ts": {
+      "repo-components/design-system-only": { "h.text": 2 }
+    },
+    "apps/native/src/gallery-pagination.ts": {
+      "repo-components/design-system-only": { "h.text": 1 }
+    },
+    "apps/native/src/gallery-popovers.ts": {
+      "repo-components/design-system-only": { "h.text": 12 }
+    },
+    "apps/native/src/gallery-ranges.ts": { "repo-components/design-system-only": { "h.text": 1 } },
+    "apps/native/src/gallery-resizable.ts": {
+      "repo-components/design-system-only": { "h.text": 4 }
+    },
+    "apps/native/src/gallery-scroll-area.ts": {
+      "repo-components/design-system-only": { "h.text": 5 }
+    },
+    "apps/native/src/gallery-select.ts": { "repo-components/design-system-only": { "h.text": 3 } },
+    "apps/native/src/gallery-sonner.ts": { "repo-components/design-system-only": { "h.text": 3 } },
+    "apps/native/src/gallery-specialty-inputs.ts": {
+      "repo-components/design-system-only": { "h.text": 1 }
+    },
+    "apps/native/src/gallery-status-indicator.ts": {
+      "repo-components/design-system-only": { "h.text": 1 }
+    },
+    "apps/native/src/gallery-tabs-variants.ts": {
+      "repo-components/design-system-only": { "h.text": 2 }
+    },
+    "apps/native/src/gallery-tabs.ts": { "repo-components/design-system-only": { "h.text": 1 } },
+    "apps/native/src/gallery-text-effects.ts": {
+      "repo-components/design-system-only": { "h.text": 1 }
+    },
+    "apps/native/src/gallery-thinking-trace.ts": {
+      "repo-components/design-system-only": { "h.text": 1 }
+    },
+    "apps/native/src/gallery-toaster.ts": { "repo-components/design-system-only": { "h.text": 4 } },
+    "apps/native/src/gallery-variants-a.ts": {
+      "repo-components/design-system-only": { "h.text": 3 }
+    },
+    "apps/native/src/gallery-variants-b-cards.ts": {
+      "repo-components/design-system-only": { "h.text": 8 }
+    },
+    "apps/web/src/gallery-advanced-pie.ts": {
+      "repo-classes/no-arbitrary-values": { "text-[0.875rem]": 1 }
+    },
+    "apps/web/src/gallery-calendar-props.ts": {
+      "repo-components/design-system-only": { "h.li": 1, "h.p": 2, "h.ul": 1 }
+    },
+    "apps/web/src/gallery-calendar-variants.ts": {
+      "repo-components/design-system-only": { "h.p": 3 }
+    },
+    "apps/web/src/gallery-calendar.ts": { "repo-components/design-system-only": { "h.p": 4 } },
+    "apps/web/src/gallery-carousel.ts": { "repo-components/design-system-only": { "h.p": 1 } },
+    "apps/web/src/gallery-charts-series-b.ts": {
+      "repo-components/design-system-only": { "h.li": 2, "h.ul": 2 }
+    },
+    "apps/web/src/gallery-checks.ts": { "repo-components/design-system-only": { "h.p": 1 } },
+    "apps/web/src/gallery-choice-groups.ts": {
+      "repo-components/design-system-only": { "h.label": 1, "h.p": 2 }
+    },
+    "apps/web/src/gallery-command.ts": { "repo-components/design-system-only": { "h.p": 1 } },
+    "apps/web/src/gallery-disclosures.ts": { "repo-components/design-system-only": { "h.h4": 1 } },
+    "apps/web/src/gallery-drawer.ts": {
+      "repo-classes/no-arbitrary-values": { "h-[40%]": 1, "rounded-l-[1.25rem]": 1 }
+    },
+    "apps/web/src/gallery-fields.ts": { "repo-components/design-system-only": { "h.p": 1 } },
+    "apps/web/src/gallery-form-inputs.ts": { "repo-components/design-system-only": { "h.p": 3 } },
+    "apps/web/src/gallery-input-otp.ts": { "repo-components/design-system-only": { "h.p": 2 } },
+    "apps/web/src/gallery-ix-actions.ts": { "repo-components/design-system-only": { "h.p": 1 } },
+    "apps/web/src/gallery-ix-data.ts": { "repo-components/design-system-only": { "h.p": 3 } },
+    "apps/web/src/gallery-ix-disclosure.ts": { "repo-components/design-system-only": { "h.p": 5 } },
+    "apps/web/src/gallery-ix-inputs-b.ts": { "repo-components/design-system-only": { "h.p": 1 } },
+    "apps/web/src/gallery-ix-lists.ts": {
+      "repo-components/design-system-only": { "h.h2": 2, "h.li": 1, "h.p": 1, "h.ul": 1 }
+    },
+    "apps/web/src/gallery-ix-live.ts": {
+      "repo-components/design-system-only": { "h.li": 1, "h.p": 2, "h.ul": 1 }
+    },
+    "apps/web/src/gallery-ix-media.ts": { "repo-components/design-system-only": { "h.p": 5 } },
+    "apps/web/src/gallery-ix-nav-overlays.ts": {
+      "repo-components/design-system-only": { "h.p": 3 }
+    },
+    "apps/web/src/gallery-ix-nav-steps.ts": { "repo-components/design-system-only": { "h.p": 5 } },
+    "apps/web/src/gallery-ix-overlays.ts": {
+      "repo-components/design-system-only": { "h.label": 1, "h.p": 5 }
+    },
+    "apps/web/src/gallery-ix-popups.ts": { "repo-components/design-system-only": { "h.p": 8 } },
+    "apps/web/src/gallery-ix-progress.ts": { "repo-components/design-system-only": { "h.p": 1 } },
+    "apps/web/src/gallery-ix-scroll.ts": {
+      "repo-components/design-system-only": { "h.h2": 1, "h.li": 2, "h.p": 2, "h.ul": 2 }
+    },
+    "apps/web/src/gallery-ix-text.ts": { "repo-components/design-system-only": { "h.p": 1 } },
+    "apps/web/src/gallery-multi-select.ts": { "repo-components/design-system-only": { "h.p": 1 } },
+    "apps/web/src/gallery-native-select.ts": { "repo-components/design-system-only": { "h.p": 1 } },
+    "apps/web/src/gallery-navigation.ts": {
+      "repo-components/design-system-only": { "h.li": 2, "h.p": 3, "h.ul": 4 }
+    },
+    "apps/web/src/gallery-onboarding.ts": { "repo-components/design-system-only": { "h.p": 2 } },
+    "apps/web/src/gallery-pagination.ts": { "repo-components/design-system-only": { "h.p": 1 } },
+    "apps/web/src/gallery-popovers.ts": {
+      "repo-components/design-system-only": { "h.h4": 2, "h.label": 1, "h.p": 6 }
+    },
+    "apps/web/src/gallery-ranges.ts": { "repo-components/design-system-only": { "h.p": 1 } },
+    "apps/web/src/gallery-resizable.ts": { "repo-components/design-system-only": { "h.p": 3 } },
+    "apps/web/src/gallery-scroll-area.ts": { "repo-components/design-system-only": { "h.h4": 1 } },
+    "apps/web/src/gallery-select.ts": { "repo-components/design-system-only": { "h.p": 1 } },
+    "apps/web/src/gallery-sonner.ts": { "repo-components/design-system-only": { "h.p": 1 } },
+    "apps/web/src/gallery-specialty-inputs.ts": {
+      "repo-components/design-system-only": { "h.p": 1 }
+    },
+    "apps/web/src/gallery-toaster.ts": { "repo-components/design-system-only": { "h.p": 2 } },
+    "apps/web/src/gallery.ts": {
+      "repo-components/design-system-only": { "h.h1": 1, "h.li": 1, "h.p": 2, "h.ul": 1 }
+    },
+    "packages/application/ui/web.ts": { "repo-components/design-system-only": { "h.p": 1 } },
+    "packages/design-system/ui/block-agent-gallery-data.ts": {
+      "repo-components/no-fixtures": { "'@repo/design-system/fixtures/agent-apps'": 1 }
+    },
+    "packages/design-system/ui/block-agent-gallery-state.ts": {
+      "repo-components/no-fixtures": { "'@repo/design-system/fixtures/agent-apps'": 1 }
+    },
+    "packages/design-system/ui/block-api-keys-data.ts": {
+      "repo-components/no-fixtures": { "'@repo/design-system/fixtures/random'": 1 }
+    },
+    "packages/design-system/ui/native/block-agent-builder.ts": {
+      "repo-components/no-fixtures": { "'@repo/design-system/fixtures/agent-apps'": 1 }
+    },
+    "packages/design-system/ui/native/block-agent-gallery.ts": {
+      "repo-components/no-fixtures": { "'@repo/design-system/fixtures/agent-apps'": 1 }
+    },
+    "packages/design-system/ui/native/block-agent-routines.ts": {
+      "repo-components/no-fixtures": { "'@repo/design-system/fixtures/agent-apps'": 1 }
+    },
+    "packages/design-system/ui/native/internal/block-agent-gallery-panels.ts": {
+      "repo-components/no-fixtures": { "'@repo/design-system/fixtures/agent-apps'": 1 }
+    },
+    "packages/design-system/ui/web/advanced-line-annotation.ts": {
+      "design-system/missing-meta": {
+        "packages/design-system/ui/advanced-line-annotation.meta.ts": 1
+      }
+    },
+    "packages/design-system/ui/web/advanced-line-overlay.ts": {
+      "design-system/missing-meta": { "packages/design-system/ui/advanced-line-overlay.meta.ts": 1 }
+    },
+    "packages/design-system/ui/web/advanced-model-selector.ts": {
+      "design-system/missing-meta": {
+        "packages/design-system/ui/advanced-model-selector.meta.ts": 1
+      }
+    },
+    "packages/design-system/ui/web/advanced-pie-center.ts": {
+      "design-system/missing-meta": { "packages/design-system/ui/advanced-pie-center.meta.ts": 1 }
+    },
+    "packages/design-system/ui/web/agent-chat.ts": {
+      "design-system/missing-meta": { "packages/design-system/ui/agent-chat.meta.ts": 1 }
+    },
+    "packages/design-system/ui/web/ai-agent-input.ts": {
+      "design-system/missing-meta": { "packages/design-system/ui/ai-agent-input.meta.ts": 1 }
+    },
+    "packages/design-system/ui/web/aicss-code-block.ts": {
+      "design-system/missing-meta": { "packages/design-system/ui/aicss-code-block.meta.ts": 1 }
+    },
+    "packages/design-system/ui/web/aicss-data-table.ts": {
+      "design-system/missing-meta": { "packages/design-system/ui/aicss-data-table.meta.ts": 1 }
+    },
+    "packages/design-system/ui/web/aicss-streaming-text.ts": {
+      "design-system/missing-meta": { "packages/design-system/ui/aicss-streaming-text.meta.ts": 1 }
+    },
+    "packages/design-system/ui/web/animated-signature.ts": {
+      "design-system/missing-meta": { "packages/design-system/ui/animated-signature.meta.ts": 1 }
+    },
+    "packages/design-system/ui/web/apple-hello.ts": {
+      "design-system/missing-meta": { "packages/design-system/ui/apple-hello.meta.ts": 1 }
+    },
+    "packages/design-system/ui/web/approval-card.ts": {
+      "design-system/missing-meta": { "packages/design-system/ui/approval-card.meta.ts": 1 }
+    },
+    "packages/design-system/ui/web/block-activity-feed.ts": {
+      "design-system/missing-meta": { "packages/design-system/ui/block-activity-feed.meta.ts": 1 }
+    },
+    "packages/design-system/ui/web/block-agent-approvals.ts": {
+      "design-system/missing-meta": { "packages/design-system/ui/block-agent-approvals.meta.ts": 1 }
+    },
+    "packages/design-system/ui/web/block-agent-builder.ts": {
+      "design-system/missing-meta": { "packages/design-system/ui/block-agent-builder.meta.ts": 1 },
+      "repo-components/no-fixtures": { "'@repo/design-system/fixtures/agent-apps'": 1 }
+    },
+    "packages/design-system/ui/web/block-agent-gallery.ts": {
+      "design-system/missing-meta": { "packages/design-system/ui/block-agent-gallery.meta.ts": 1 },
+      "repo-components/no-fixtures": { "'@repo/design-system/fixtures/agent-apps'": 1 }
+    },
+    "packages/design-system/ui/web/block-agent-memory.ts": {
+      "design-system/missing-meta": { "packages/design-system/ui/block-agent-memory.meta.ts": 1 }
+    },
+    "packages/design-system/ui/web/block-agent-orchestrator.ts": {
+      "design-system/missing-meta": {
+        "packages/design-system/ui/block-agent-orchestrator.meta.ts": 1
+      }
+    },
+    "packages/design-system/ui/web/block-agent-routines.ts": {
+      "design-system/missing-meta": { "packages/design-system/ui/block-agent-routines.meta.ts": 1 },
+      "repo-components/no-fixtures": { "'@repo/design-system/fixtures/agent-apps'": 1 }
+    },
+    "packages/design-system/ui/web/block-agent-run.ts": {
+      "design-system/missing-meta": { "packages/design-system/ui/block-agent-run.meta.ts": 1 }
+    },
+    "packages/design-system/ui/web/block-agent-tasks.ts": {
+      "design-system/missing-meta": { "packages/design-system/ui/block-agent-tasks.meta.ts": 1 }
+    },
+    "packages/design-system/ui/web/block-ai-answer.ts": {
+      "design-system/missing-meta": { "packages/design-system/ui/block-ai-answer.meta.ts": 1 }
+    },
+    "packages/design-system/ui/web/block-ai-chat.ts": {
+      "design-system/missing-meta": { "packages/design-system/ui/block-ai-chat.meta.ts": 1 }
+    },
+    "packages/design-system/ui/web/block-ai-composer.ts": {
+      "design-system/missing-meta": { "packages/design-system/ui/block-ai-composer.meta.ts": 1 }
+    },
+    "packages/design-system/ui/web/block-ai-feature-launch.ts": {
+      "design-system/missing-meta": {
+        "packages/design-system/ui/block-ai-feature-launch.meta.ts": 1
+      }
+    },
+    "packages/design-system/ui/web/block-ai-inline-edit.ts": {
+      "design-system/missing-meta": { "packages/design-system/ui/block-ai-inline-edit.meta.ts": 1 }
+    },
+    "packages/design-system/ui/web/block-ai-insight-card.ts": {
+      "design-system/missing-meta": { "packages/design-system/ui/block-ai-insight-card.meta.ts": 1 }
+    },
+    "packages/design-system/ui/web/block-ai-search-bar.ts": {
+      "design-system/missing-meta": { "packages/design-system/ui/block-ai-search-bar.meta.ts": 1 }
+    },
+    "packages/design-system/ui/web/block-ai-setup-wizard.ts": {
+      "design-system/missing-meta": { "packages/design-system/ui/block-ai-setup-wizard.meta.ts": 1 }
+    },
+    "packages/design-system/ui/web/block-ai-side-panel.ts": {
+      "design-system/missing-meta": { "packages/design-system/ui/block-ai-side-panel.meta.ts": 1 }
+    },
+    "packages/design-system/ui/web/block-api-keys.ts": {
+      "design-system/missing-meta": { "packages/design-system/ui/block-api-keys.meta.ts": 1 }
+    },
+    "packages/design-system/ui/web/block-availability-picker.ts": {
+      "design-system/missing-meta": {
+        "packages/design-system/ui/block-availability-picker.meta.ts": 1
+      }
+    },
+    "packages/design-system/ui/web/block-billing-overview.ts": {
+      "design-system/missing-meta": {
+        "packages/design-system/ui/block-billing-overview.meta.ts": 1
+      }
+    },
+    "packages/design-system/ui/web/block-call-insights.ts": {
+      "design-system/missing-meta": { "packages/design-system/ui/block-call-insights.meta.ts": 1 }
+    },
+    "packages/design-system/ui/web/block-cancel-flow.ts": {
+      "design-system/missing-meta": { "packages/design-system/ui/block-cancel-flow.meta.ts": 1 }
+    },
+    "packages/design-system/ui/web/block-cart-drawer.ts": {
+      "design-system/missing-meta": { "packages/design-system/ui/block-cart-drawer.meta.ts": 1 }
+    },
+    "packages/design-system/ui/web/block-catch-up.ts": {
+      "design-system/missing-meta": { "packages/design-system/ui/block-catch-up.meta.ts": 1 }
+    },
+    "packages/design-system/ui/web/block-checkout-live.ts": {
+      "design-system/missing-meta": { "packages/design-system/ui/block-checkout-live.meta.ts": 1 }
+    },
+    "packages/design-system/ui/web/block-checkout-summary.ts": {
+      "design-system/missing-meta": {
+        "packages/design-system/ui/block-checkout-summary.meta.ts": 1
+      }
+    },
+    "packages/design-system/ui/web/block-credit-topup.ts": {
+      "design-system/missing-meta": { "packages/design-system/ui/block-credit-topup.meta.ts": 1 }
+    },
+    "packages/design-system/ui/web/block-cycle-progress.ts": {
+      "design-system/missing-meta": { "packages/design-system/ui/block-cycle-progress.meta.ts": 1 }
+    },
+    "packages/design-system/ui/web/block-delivery-tracker.ts": {
+      "design-system/missing-meta": {
+        "packages/design-system/ui/block-delivery-tracker.meta.ts": 1
+      }
+    },
+    "packages/design-system/ui/web/block-document-extract.ts": {
+      "design-system/missing-meta": {
+        "packages/design-system/ui/block-document-extract.meta.ts": 1
+      }
+    },
+    "packages/design-system/ui/web/block-domain-verify.ts": {
+      "design-system/missing-meta": { "packages/design-system/ui/block-domain-verify.meta.ts": 1 }
+    },
+    "packages/design-system/ui/web/block-env-variables.ts": {
+      "design-system/missing-meta": { "packages/design-system/ui/block-env-variables.meta.ts": 1 }
+    },
+    "packages/design-system/ui/web/block-eval-suite.ts": {
+      "design-system/missing-meta": { "packages/design-system/ui/block-eval-suite.meta.ts": 1 }
+    },
+    "packages/design-system/ui/web/block-feature-voting.ts": {
+      "design-system/missing-meta": { "packages/design-system/ui/block-feature-voting.meta.ts": 1 }
+    },
+    "packages/design-system/ui/web/block-feedback-board.ts": {
+      "design-system/missing-meta": { "packages/design-system/ui/block-feedback-board.meta.ts": 1 }
+    },
+    "packages/design-system/ui/web/block-gantt-timeline.ts": {
+      "design-system/missing-meta": { "packages/design-system/ui/block-gantt-timeline.meta.ts": 1 }
+    },
+    "packages/design-system/ui/web/block-goal-tracker.ts": {
+      "design-system/missing-meta": { "packages/design-system/ui/block-goal-tracker.meta.ts": 1 }
+    },
+    "packages/design-system/ui/web/block-help-center.ts": {
+      "design-system/missing-meta": { "packages/design-system/ui/block-help-center.meta.ts": 1 }
+    },
+    "packages/design-system/ui/web/block-inbox-triage.ts": {
+      "design-system/missing-meta": { "packages/design-system/ui/block-inbox-triage.meta.ts": 1 }
+    },
+    "packages/design-system/ui/web/block-integrations.ts": {
+      "design-system/missing-meta": { "packages/design-system/ui/block-integrations.meta.ts": 1 }
+    },
+    "packages/design-system/ui/web/block-invite-people.ts": {
+      "design-system/missing-meta": { "packages/design-system/ui/block-invite-people.meta.ts": 1 }
+    },
+    "packages/design-system/ui/web/block-invoice-studio.ts": {
+      "design-system/missing-meta": { "packages/design-system/ui/block-invoice-studio.meta.ts": 1 }
+    },
+    "packages/design-system/ui/web/block-kanban-board.ts": {
+      "design-system/missing-meta": { "packages/design-system/ui/block-kanban-board.meta.ts": 1 }
+    },
+    "packages/design-system/ui/web/block-knowledge-base.ts": {
+      "design-system/missing-meta": { "packages/design-system/ui/block-knowledge-base.meta.ts": 1 }
+    },
+    "packages/design-system/ui/web/block-layout-morph.ts": {
+      "design-system/missing-meta": { "packages/design-system/ui/block-layout-morph.meta.ts": 1 }
+    },
+    "packages/design-system/ui/web/block-mcp-servers.ts": {
+      "design-system/missing-meta": { "packages/design-system/ui/block-mcp-servers.meta.ts": 1 }
+    },
+    "packages/design-system/ui/web/block-media-player.ts": {
+      "design-system/missing-meta": { "packages/design-system/ui/block-media-player.meta.ts": 1 }
+    },
+    "packages/design-system/ui/web/block-multi-step-form.ts": {
+      "design-system/missing-meta": { "packages/design-system/ui/block-multi-step-form.meta.ts": 1 }
+    },
+    "packages/design-system/ui/web/block-onboarding-illustration.ts": {
+      "design-system/missing-meta": {
+        "packages/design-system/ui/block-onboarding-illustration.meta.ts": 1
+      }
+    },
+    "packages/design-system/ui/web/block-onboarding-survey.ts": {
+      "design-system/missing-meta": {
+        "packages/design-system/ui/block-onboarding-survey.meta.ts": 1
+      }
+    },
+    "packages/design-system/ui/web/block-pricing-calculator.ts": {
+      "design-system/missing-meta": {
+        "packages/design-system/ui/block-pricing-calculator.meta.ts": 1
+      }
+    },
+    "packages/design-system/ui/web/block-product-detail.ts": {
+      "design-system/missing-meta": { "packages/design-system/ui/block-product-detail.meta.ts": 1 }
+    },
+    "packages/design-system/ui/web/block-product-listing.ts": {
+      "design-system/missing-meta": { "packages/design-system/ui/block-product-listing.meta.ts": 1 }
+    },
+    "packages/design-system/ui/web/block-profile-page.ts": {
+      "design-system/missing-meta": { "packages/design-system/ui/block-profile-page.meta.ts": 1 }
+    },
+    "packages/design-system/ui/web/block-project-board.ts": {
+      "design-system/missing-meta": { "packages/design-system/ui/block-project-board.meta.ts": 1 }
+    },
+    "packages/design-system/ui/web/block-project-overview.ts": {
+      "design-system/missing-meta": {
+        "packages/design-system/ui/block-project-overview.meta.ts": 1
+      }
+    },
+    "packages/design-system/ui/web/block-prompt-studio.ts": {
+      "design-system/missing-meta": { "packages/design-system/ui/block-prompt-studio.meta.ts": 1 }
+    },
+    "packages/design-system/ui/web/block-release-readiness.ts": {
+      "design-system/missing-meta": {
+        "packages/design-system/ui/block-release-readiness.meta.ts": 1
+      }
+    },
+    "packages/design-system/ui/web/block-research-run.ts": {
+      "design-system/missing-meta": { "packages/design-system/ui/block-research-run.meta.ts": 1 }
+    },
+    "packages/design-system/ui/web/block-roles-permissions.ts": {
+      "design-system/missing-meta": {
+        "packages/design-system/ui/block-roles-permissions.meta.ts": 1
+      }
+    },
+    "packages/design-system/ui/web/block-search-results.ts": {
+      "design-system/missing-meta": { "packages/design-system/ui/block-search-results.meta.ts": 1 }
+    },
+    "packages/design-system/ui/web/block-seat-manager.ts": {
+      "design-system/missing-meta": { "packages/design-system/ui/block-seat-manager.meta.ts": 1 }
+    },
+    "packages/design-system/ui/web/block-seat-map.ts": {
+      "design-system/missing-meta": { "packages/design-system/ui/block-seat-map.meta.ts": 1 }
+    },
+    "packages/design-system/ui/web/block-security-settings.ts": {
+      "design-system/missing-meta": {
+        "packages/design-system/ui/block-security-settings.meta.ts": 1
+      }
+    },
+    "packages/design-system/ui/web/block-selection-toolbar.ts": {
+      "design-system/missing-meta": {
+        "packages/design-system/ui/block-selection-toolbar.meta.ts": 1
+      }
+    },
+    "packages/design-system/ui/web/block-settings-command.ts": {
+      "design-system/missing-meta": {
+        "packages/design-system/ui/block-settings-command.meta.ts": 1
+      }
+    },
+    "packages/design-system/ui/web/block-settings-page.ts": {
+      "design-system/missing-meta": { "packages/design-system/ui/block-settings-page.meta.ts": 1 }
+    },
+    "packages/design-system/ui/web/block-sidebar.ts": {
+      "design-system/missing-meta": { "packages/design-system/ui/block-sidebar.meta.ts": 1 }
+    },
+    "packages/design-system/ui/web/block-smart-scheduler.ts": {
+      "design-system/missing-meta": { "packages/design-system/ui/block-smart-scheduler.meta.ts": 1 }
+    },
+    "packages/design-system/ui/web/block-spend-alert.ts": {
+      "design-system/missing-meta": { "packages/design-system/ui/block-spend-alert.meta.ts": 1 }
+    },
+    "packages/design-system/ui/web/block-support-conversation.ts": {
+      "design-system/missing-meta": {
+        "packages/design-system/ui/block-support-conversation.meta.ts": 1
+      }
+    },
+    "packages/design-system/ui/web/block-support-widget.ts": {
+      "design-system/missing-meta": { "packages/design-system/ui/block-support-widget.meta.ts": 1 }
+    },
+    "packages/design-system/ui/web/block-task-breakdown.ts": {
+      "design-system/missing-meta": { "packages/design-system/ui/block-task-breakdown.meta.ts": 1 }
+    },
+    "packages/design-system/ui/web/block-team-directory.ts": {
+      "design-system/missing-meta": { "packages/design-system/ui/block-team-directory.meta.ts": 1 }
+    },
+    "packages/design-system/ui/web/block-team-members.ts": {
+      "design-system/missing-meta": { "packages/design-system/ui/block-team-members.meta.ts": 1 }
+    },
+    "packages/design-system/ui/web/block-usage-billing.ts": {
+      "design-system/missing-meta": { "packages/design-system/ui/block-usage-billing.meta.ts": 1 }
+    },
+    "packages/design-system/ui/web/block-usage-pricing.ts": {
+      "design-system/missing-meta": { "packages/design-system/ui/block-usage-pricing.meta.ts": 1 }
+    },
+    "packages/design-system/ui/web/block-wallet-card.ts": {
+      "design-system/missing-meta": { "packages/design-system/ui/block-wallet-card.meta.ts": 1 }
+    },
+    "packages/design-system/ui/web/block-webhook-tester.ts": {
+      "design-system/missing-meta": { "packages/design-system/ui/block-webhook-tester.meta.ts": 1 }
+    },
+    "packages/design-system/ui/web/block-webhooks.ts": {
+      "design-system/missing-meta": { "packages/design-system/ui/block-webhooks.meta.ts": 1 }
+    },
+    "packages/design-system/ui/web/block-week-calendar.ts": {
+      "design-system/missing-meta": { "packages/design-system/ui/block-week-calendar.meta.ts": 1 }
+    },
+    "packages/design-system/ui/web/candlestick-chart.ts": {
+      "design-system/missing-meta": { "packages/design-system/ui/candlestick-chart.meta.ts": 1 }
+    },
+    "packages/design-system/ui/web/chart-chrome.ts": {
+      "design-system/missing-meta": { "packages/design-system/ui/chart-chrome.meta.ts": 1 }
+    },
+    "packages/design-system/ui/web/choropleth-chart.ts": {
+      "design-system/missing-meta": { "packages/design-system/ui/choropleth-chart.meta.ts": 1 }
+    },
+    "packages/design-system/ui/web/composed-chart.ts": {
+      "design-system/missing-meta": { "packages/design-system/ui/composed-chart.meta.ts": 1 }
+    },
+    "packages/design-system/ui/web/context-cards.ts": {
+      "design-system/missing-meta": { "packages/design-system/ui/context-cards.meta.ts": 1 }
+    },
+    "packages/design-system/ui/web/cursor.ts": {
+      "design-system/missing-meta": { "packages/design-system/ui/cursor.meta.ts": 1 }
+    },
+    "packages/design-system/ui/web/fine-tune-card.ts": {
+      "design-system/missing-meta": { "packages/design-system/ui/fine-tune-card.meta.ts": 1 }
+    },
+    "packages/design-system/ui/web/funnel-chart.ts": {
+      "design-system/missing-meta": { "packages/design-system/ui/funnel-chart.meta.ts": 1 }
+    },
+    "packages/design-system/ui/web/gauge-chart.ts": {
+      "design-system/missing-meta": { "packages/design-system/ui/gauge-chart.meta.ts": 1 }
+    },
+    "packages/design-system/ui/web/github-stars.ts": {
+      "design-system/missing-meta": { "packages/design-system/ui/github-stars.meta.ts": 1 }
+    },
+    "packages/design-system/ui/web/gooey-dropdown.ts": {
+      "design-system/missing-meta": { "packages/design-system/ui/gooey-dropdown.meta.ts": 1 }
+    },
+    "packages/design-system/ui/web/heatmap-chart.ts": {
+      "design-system/missing-meta": { "packages/design-system/ui/heatmap-chart.meta.ts": 1 }
+    },
+    "packages/design-system/ui/web/holo-sticker.ts": {
+      "design-system/missing-meta": { "packages/design-system/ui/holo-sticker.meta.ts": 1 }
+    },
+    "packages/design-system/ui/web/image-generation.ts": {
+      "design-system/missing-meta": { "packages/design-system/ui/image-generation.meta.ts": 1 }
+    },
+    "packages/design-system/ui/web/inline-citations.ts": {
+      "design-system/missing-meta": { "packages/design-system/ui/inline-citations.meta.ts": 1 }
+    },
+    "packages/design-system/ui/web/insight-cards.ts": {
+      "design-system/missing-meta": { "packages/design-system/ui/insight-cards.meta.ts": 1 }
+    },
+    "packages/design-system/ui/web/internal/advanced-bar-chart.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "barMotion.bar.animationDuration `0s`": 1,
+        "barMotion.pulseRunning.animationDuration `0s`": 1,
+        "barMotion.pulseRunning.animationDuration `calc(var(--speed-slow) * 8)`": 1,
+        "barMotion.skeletonBar.animationDuration `0s`": 1,
+        "barMotion.skeletonBar.animationDuration `calc(var(--speed-slow) * 6)`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/advanced-line-annotation.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "annotationMotion.interactive.:focus-visible.boxShadow `0 0 0 2px var(--focus)`": 1,
+        "annotationMotion.pulseWave.animationDuration `0s`": 1,
+        "annotationMotion.pulseWave.animationDuration `calc(var(--speed-slow) * 5)`": 1,
+        "annotationMotion.sweepBar.animationDuration `0s`": 1,
+        "annotationMotion.sweepBar.animationDuration `calc(var(--speed-slow) * 5)`": 1,
+        "annotationMotion.tooltipAnimated.animationDuration `0s`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/advanced-line-overlay.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "overlayMotion.focusable.:focus-visible.boxShadow `0 0 0 2px var(--focus)`": 1,
+        "overlayMotion.pulse.animationDuration `0s`": 1,
+        "overlayMotion.pulse.animationDuration `calc(var(--speed-slow) * 5)`": 1,
+        "overlayMotion.sweepBeam.animationDuration `0s`": 1,
+        "overlayMotion.sweepBeam.animationDuration `calc(var(--speed-slow) * 5)`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/advanced-pickers.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "advancedPickersWeb.control.boxShadow `0 0 0 0.125rem var(--focus)`": 1,
+        "advancedPickersWeb.control.transitionDuration `0s`": 1,
+        "advancedPickersWeb.field.boxShadow `0 0 0 0.125rem var(--focus)`": 1,
+        "advancedPickersWeb.gooChevron.transitionDuration `0s`": 1,
+        "advancedPickersWeb.gooDrip.transitionDuration `0s`": 1,
+        "advancedPickersWeb.gooMenu.animationDuration `0s`": 1,
+        "advancedPickersWeb.gooOption.transitionDuration `0s`": 1,
+        "advancedPickersWeb.gooTrigger.boxShadow `0 0 0 0.125rem var(--focus)`": 1,
+        "advancedPickersWeb.gooTrigger.transitionDuration `0s`": 1,
+        "advancedPickersWeb.option.transitionDuration `0s`": 1,
+        "advancedPickersWeb.panel.animationDuration `0s`": 1,
+        "advancedPickersWeb.searchFrame.boxShadow `0 0 0 0.125rem var(--focus)`": 1,
+        "advancedPickersWeb.searchFrame.transitionDuration `0s`": 1,
+        "advancedPickersWeb.searchInput.boxShadow `0 0 0 0.125rem var(--focus)`": 1,
+        "advancedPickersWeb.settingOption.boxShadow `0 0 0 0.125rem var(--focus)`": 1,
+        "advancedPickersWeb.settingOption.transitionDuration `0s`": 1,
+        "advancedPickersWeb.srOnly.height `1`": 1,
+        "advancedPickersWeb.srOnly.margin `-1`": 1,
+        "advancedPickersWeb.srOnly.width `1`": 1,
+        "advancedPickersWeb.wpColumn.boxShadow `0 0 0 0.125rem var(--focus)`": 1,
+        "advancedPickersWeb.wpRow.transitionDuration `0s`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/advanced-series.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "seriesMotion.appear.animationDuration `calc(var(--speed-slow) * 4 / 3)`": 1,
+        "seriesMotion.boxFollow.transitionDuration `calc(var(--speed-slow) * 2)`": 1,
+        "seriesMotion.dim.transitionDuration `calc(var(--speed-slow) * 4 / 3)`": 1,
+        "seriesMotion.reveal.animationDuration `calc(var(--speed-slow) * 11 / 3)`": 1,
+        "seriesMotion.tickText.transitionDuration `calc(var(--speed-slow) * 4 / 3)`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/agent-chat.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "agentChatWeb.entryEnter.animationDuration `320ms`": 1,
+        "agentChatWeb.resolving.filter `blur(0.5px)`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/ai-agent-input.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "aiAgentInputWeb.enhancingText.animationDuration `1.6s`": 1,
+        "aiAgentInputWeb.menu.bottom `calc(100% + 0.25rem)`": 1,
+        "aiAgentInputWeb.menuFlyout.left `calc(100% + 0.375rem)`": 1,
+        "aiAgentInputWeb.menuFlyout.top `-0.1875rem`": 1,
+        "aiAgentInputWeb.menuPopover.left `calc(100% + 0.375rem)`": 1,
+        "aiAgentInputWeb.menuPopover.top `-0.1875rem`": 1,
+        "aiAgentInputWeb.slashMenu.bottom `calc(100% + 0.5rem)`": 1,
+        "aiAgentInputWeb.spinner.animationDuration `0.7s`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/aicss-streaming-text.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "aicssStreamingTextWeb.caret.animationDuration `1s`": 1,
+        "aicssStreamingTextWeb.caret.height `1.05em`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/block-activity-feed.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "blockActivityFeedWeb.badgeRing.boxShadow `0 0 0 0.125rem var(--surface)`": 1,
+        "blockActivityFeedWeb.pillRing.boxShadow `0 0 0 0.125rem var(--surface)`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/block-agent-approvals.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "blockAgentApprovalsWeb.detail.boxShadow `oklch`": 1,
+        "blockAgentApprovalsWeb.row.backgroundColor `color-mix(in oklch, var(--hover) 50%, transparent)`": 2,
+        "blockAgentApprovalsWeb.row.boxShadow `inset 0 0 0 2px var(--focus)`": 1,
+        "blockAgentApprovalsWeb.tight.letterSpacing `-0.01em`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/block-agent-builder.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "blockAgentBuilderWeb.modelTrigger.backgroundColor `color-mix(in oklab, var(--bg) 50%, transparent)`": 1,
+        "blockAgentBuilderWeb.title.letterSpacing `-0.01em`": 1,
+        "blockAgentBuilderWeb.trackOff.backgroundColor `color-mix(in oklab, var(--fg-muted) 35%, transparent)`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/block-agent-gallery-panels.ts": {
+      "repo-components/no-fixtures": { "'@repo/design-system/fixtures/agent-apps'": 1 }
+    },
+    "packages/design-system/ui/web/internal/block-agent-gallery.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "blockAgentGalleryWeb.option.backgroundColor `color-mix(in oklab, var(--press) 40%, transparent)`": 1,
+        "blockAgentGalleryWeb.optionOn.borderColor `color-mix(in oklab, var(--fg) 70%, transparent)`": 1,
+        "blockAgentGalleryWeb.radio.borderColor `color-mix(in oklab, var(--fg-muted) 60%, transparent)`": 1,
+        "blockAgentGalleryWeb.search.backgroundColor `color-mix(in oklab, var(--bg) 50%, transparent)`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/block-agent-memory.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "blockAgentMemoryWeb.filterOn.backgroundColor `color-mix(in oklab, var(--press) 60%, transparent)`": 1,
+        "blockAgentMemoryWeb.press.backgroundColor `color-mix(in oklab, var(--press) 60%, transparent)`": 1,
+        "blockAgentMemoryWeb.title.letterSpacing `-0.025em`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/block-agent-orchestrator.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "blockAgentOrchestratorWeb.badgeIdle.color `color-mix(in oklab, var(--fg) 60%, transparent)`": 1,
+        "blockAgentOrchestratorWeb.card.backgroundColor `color-mix(in oklab, var(--press) 25%, transparent)`": 1,
+        "blockAgentOrchestratorWeb.toggle.backgroundColor `color-mix(in oklab, var(--press) 40%, transparent)`": 1,
+        "blockAgentOrchestratorWeb.toggle.boxShadow `inset 0 0 0 0.125rem var(--focus)`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/block-agent-routines.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "blockAgentRoutinesWeb.nameButton.color `color-mix(in oklab, var(--fg) 80%, transparent)`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/block-agent-run.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "blockAgentRunWeb.panel.backgroundColor `color-mix(in oklab, var(--bg) 40%, transparent)`": 1,
+        "blockAgentRunWeb.title.letterSpacing `-0.01em`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/block-agent-tasks.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "blockAgentTasksWeb.stepTodo.color `color-mix(in oklab, var(--fg-muted) 60%, transparent)`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/block-ai-answer.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "blockAiAnswerWeb.cardLit.backgroundColor `color-mix(in oklab, var(--accent) 10%, transparent)`": 1,
+        "blockAiAnswerWeb.stackRing.boxShadow `0 0 0 2px var(--surface)`": 1,
+        "blockAiAnswerWeb.tight.letterSpacing `-0.025em`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/block-ai-chat.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "blockAiChatWeb.editField.borderColor `color-mix(in oklab, var(--accent) 60%, transparent)`": 2,
+        "blockAiChatWeb.log.boxShadow `inset 0 0 0 2px var(--focus)`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/block-ai-composer.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "blockAiComposerWeb.hoverBg.backgroundColor `color-mix(in oklab, var(--press) 60%, transparent)`": 1,
+        "blockAiComposerWeb.option.backgroundColor `color-mix(in oklab, var(--press) 60%, transparent)`": 1,
+        "blockAiComposerWeb.replyBg.backgroundColor `color-mix(in oklab, var(--bg) 50%, transparent)`": 1,
+        "blockAiComposerWeb.tight.letterSpacing `-0.025em`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/block-ai-inline-edit.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "blockAiInlineEditWeb.doc.boxShadow `0 0 0 4px var(--surface), 0 0 0 6px var(--focus)`": 1,
+        "blockAiInlineEditWeb.fieldCard.boxShadow `oklab`": 2,
+        "blockAiInlineEditWeb.underline.textDecorationThickness `2`": 1,
+        "blockAiInlineEditWeb.underline.textUnderlineOffset `4`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/block-ai-insight-card.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "blockAiInsightCardWeb.chart.boxShadow `0 0 0 0.125rem var(--focus)`": 1,
+        "blockAiInsightCardWeb.crosshair.width `1`": 1,
+        "blockAiInsightCardWeb.dot.borderRadius `9999px`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/block-ai-search-bar.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "blockAiSearchBarWeb.answer.backgroundColor `color-mix(in oklab, var(--bg) 60%, transparent)`": 1,
+        "blockAiSearchBarWeb.cite.boxShadow `0 0 0 0.125rem var(--focus)`": 1,
+        "blockAiSearchBarWeb.cite.transform `translateY(-1px)`": 1,
+        "blockAiSearchBarWeb.row.backgroundColor `color-mix(in oklab, var(--press) 50%, transparent)`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/block-ai-setup-wizard.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "blockAiSetupWizardWeb.answerBox.backgroundColor `color-mix(in oklab, var(--bg) 40%, transparent)`": 1,
+        "blockAiSetupWizardWeb.answerBox.boxShadow `0 0 0 0.125rem var(--focus)`": 1,
+        "blockAiSetupWizardWeb.chip.transform `translateY(-2px)`": 1,
+        "blockAiSetupWizardWeb.model.backgroundColor `color-mix(in oklab, var(--bg) 40%, transparent)`": 1,
+        "blockAiSetupWizardWeb.model.boxShadow `0 0 0 0.125rem var(--focus)`": 1,
+        "blockAiSetupWizardWeb.stepButton.boxShadow `0 0 0 0.125rem var(--focus)`": 1,
+        "blockAiSetupWizardWeb.tone.boxShadow `0 0 0 0.125rem var(--focus)`": 1,
+        "blockAiSetupWizardWeb.well.backgroundColor `color-mix(in oklab, var(--bg) 40%, transparent)`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/block-ai-side-panel.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "blockAiSidePanelWeb.article.boxShadow `inset 0 0 0 0.125rem var(--focus)`": 1,
+        "blockAiSidePanelWeb.close.boxShadow `0 0 0 0.125rem var(--focus)`": 1,
+        "blockAiSidePanelWeb.contextClear.boxShadow `0 0 0 0.125rem var(--focus)`": 1,
+        "blockAiSidePanelWeb.field.borderColor `color-mix(in oklab, var(--accent) 60%, transparent)`": 1,
+        "blockAiSidePanelWeb.field.boxShadow `oklab`": 1,
+        "blockAiSidePanelWeb.send.backgroundColor `color-mix(in oklab, var(--accent) 90%, transparent)`": 1,
+        "blockAiSidePanelWeb.send.boxShadow `0 0 0 0.125rem var(--focus)`": 1,
+        "blockAiSidePanelWeb.suggestion.boxShadow `0 0 0 0.125rem var(--focus)`": 1,
+        "blockAiSidePanelWeb.suggestionIdle.backgroundColor `color-mix(in oklab, var(--press) 40%, transparent)`": 2,
+        "blockAiSidePanelWeb.title.letterSpacing `-0.025em`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/block-billing-overview.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "blockBillingOverviewWeb.planOptionHover.backgroundColor `color-mix(in oklab, var(--press) 50%, transparent)`": 1,
+        "blockBillingOverviewWeb.planOptionOn.backgroundColor `color-mix(in oklab, var(--accent) 10%, transparent)`": 1,
+        "blockBillingOverviewWeb.widest.letterSpacing `0.1em`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/block-cancel-flow.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "blockCancelFlowWeb.reasonOn.boxShadow `0 0 0 1px var(--focus)`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/block-catch-up.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "blockCatchUpWeb.avatar.borderRadius `9999px`": 1,
+        "blockCatchUpWeb.avatar.borderWidth `2px`": 1,
+        "blockCatchUpWeb.avatar.fontSize `0.625rem`": 1,
+        "blockCatchUpWeb.avatar.height `1.5rem`": 1,
+        "blockCatchUpWeb.avatar.width `1.5rem`": 1,
+        "blockCatchUpWeb.avatarOverlap.marginLeft `-0.375rem`": 1,
+        "blockCatchUpWeb.body.height `28rem`": 1,
+        "blockCatchUpWeb.caret.height `1.05em`": 1,
+        "blockCatchUpWeb.caret.marginLeft `0.125rem`": 1,
+        "blockCatchUpWeb.caret.width `1px`": 1,
+        "blockCatchUpWeb.footer.borderTopWidth `1px`": 1,
+        "blockCatchUpWeb.footer.minHeight `2.875rem`": 1,
+        "blockCatchUpWeb.footerBtn.fontSize `0.875rem`": 1,
+        "blockCatchUpWeb.footerBtn.height `2rem`": 1,
+        "blockCatchUpWeb.footerStatus.fontSize `0.875rem`": 1,
+        "blockCatchUpWeb.goBtn.fontSize `0.875rem`": 1,
+        "blockCatchUpWeb.goBtn.height `2.25rem`": 1,
+        "blockCatchUpWeb.header.borderBottomWidth `1px`": 1,
+        "blockCatchUpWeb.header.paddingBlock `1.2rem`": 1,
+        "blockCatchUpWeb.introLead.fontSize `0.875rem`": 1,
+        "blockCatchUpWeb.introLead.lineHeight `1.25rem`": 1,
+        "blockCatchUpWeb.introLead.maxWidth `23.5rem`": 1,
+        "blockCatchUpWeb.metaText.fontSize `0.75rem`": 1,
+        "blockCatchUpWeb.metaText.lineHeight `1rem`": 1,
+        "blockCatchUpWeb.rangeBtn.borderRadius `9999px`": 1,
+        "blockCatchUpWeb.rangeBtn.fontSize `0.875rem`": 1,
+        "blockCatchUpWeb.rangeBtn.height `2.25rem`": 1,
+        "blockCatchUpWeb.root.borderRadius `0.75rem`": 1,
+        "blockCatchUpWeb.root.borderWidth `1px`": 1,
+        "blockCatchUpWeb.rowBadge.marginTop `0.125rem`": 1,
+        "blockCatchUpWeb.rowMeta.marginTop `0.375rem`": 1,
+        "blockCatchUpWeb.rowText.fontSize `0.9375rem`": 1,
+        "blockCatchUpWeb.rowText.lineHeight `1.25rem`": 1,
+        "blockCatchUpWeb.rowText.minHeight `1.25rem`": 1,
+        "blockCatchUpWeb.sectionDot.borderRadius `9999px`": 1,
+        "blockCatchUpWeb.sectionDot.height `0.5rem`": 1,
+        "blockCatchUpWeb.sectionDot.width `0.5rem`": 1,
+        "blockCatchUpWeb.sectionHead.fontSize `0.75rem`": 1,
+        "blockCatchUpWeb.stopGlyph.borderRadius `2px`": 1,
+        "blockCatchUpWeb.stopGlyph.height `0.625rem`": 1,
+        "blockCatchUpWeb.stopGlyph.width `0.625rem`": 1,
+        "blockCatchUpWeb.subtitle.fontSize `0.875rem`": 1,
+        "blockCatchUpWeb.subtitle.lineHeight `1.25rem`": 1,
+        "blockCatchUpWeb.subtitle.marginTop `0.125rem`": 1,
+        "blockCatchUpWeb.title.fontSize `0.9375rem`": 1,
+        "blockCatchUpWeb.title.lineHeight `1.25rem`": 1,
+        "blockCatchUpWeb.toolBadge.fontSize `0.75rem`": 1,
+        "blockCatchUpWeb.toolBadge.height `1.75rem`": 1,
+        "blockCatchUpWeb.toolBadge.width `1.75rem`": 1,
+        "blockCatchUpWeb.toolCard.borderWidth `1px`": 1,
+        "blockCatchUpWeb.toolCard.paddingBlock `0.625rem`": 1,
+        "blockCatchUpWeb.toolName.fontSize `0.875rem`": 1,
+        "blockCatchUpWeb.toolName.lineHeight `1.25rem`": 1,
+        "blockCatchUpWeb.toolState.fontSize `0.75rem`": 1,
+        "blockCatchUpWeb.toolState.lineHeight `1rem`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/block-checkout-live-parts.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "blockCheckoutLivePartsWeb.aside.borderWidth `1px`": 1,
+        "blockCheckoutLivePartsWeb.asideTitle.fontSize `1rem`": 1,
+        "blockCheckoutLivePartsWeb.couponAddBtn.fontSize `0.875rem`": 1,
+        "blockCheckoutLivePartsWeb.couponError.fontSize `0.75rem`": 1,
+        "blockCheckoutLivePartsWeb.couponForm.gap `0.375rem`": 1,
+        "blockCheckoutLivePartsWeb.couponRemove.fontSize `0.75rem`": 1,
+        "blockCheckoutLivePartsWeb.couponRemove.height `1.75rem`": 1,
+        "blockCheckoutLivePartsWeb.couponStatus.fontSize `0.875rem`": 1,
+        "blockCheckoutLivePartsWeb.lineAmount.fontSize `0.875rem`": 1,
+        "blockCheckoutLivePartsWeb.lineDetail.fontSize `0.75rem`": 1,
+        "blockCheckoutLivePartsWeb.lineRow.paddingBlock `0.625rem`": 1,
+        "blockCheckoutLivePartsWeb.lineTitle.fontSize `0.875rem`": 1,
+        "blockCheckoutLivePartsWeb.lineTitle.lineHeight `1.25rem`": 1,
+        "blockCheckoutLivePartsWeb.receiptBadge.backgroundColor `color-mix(in oklch, var(--success-fg) 20%, transparent)`": 1,
+        "blockCheckoutLivePartsWeb.receiptBadge.borderRadius `9999px`": 1,
+        "blockCheckoutLivePartsWeb.receiptBadge.height `3rem`": 1,
+        "blockCheckoutLivePartsWeb.receiptBadge.width `3rem`": 1,
+        "blockCheckoutLivePartsWeb.receiptCard.borderWidth `1px`": 1,
+        "blockCheckoutLivePartsWeb.receiptCard.maxWidth `28rem`": 1,
+        "blockCheckoutLivePartsWeb.receiptSub.fontSize `0.875rem`": 1,
+        "blockCheckoutLivePartsWeb.receiptTitle.fontSize `1.125rem`": 1,
+        "blockCheckoutLivePartsWeb.sumRow.fontSize `0.875rem`": 1,
+        "blockCheckoutLivePartsWeb.totalLabel.fontSize `0.875rem`": 1,
+        "blockCheckoutLivePartsWeb.totalValue.fontSize `1.5rem`": 1,
+        "blockCheckoutLivePartsWeb.totalValue.lineHeight `2rem`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/block-checkout-live.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "blockCheckoutLiveWeb.addonBlurb.fontSize `0.75rem`": 1,
+        "blockCheckoutLiveWeb.addonName.fontSize `0.875rem`": 1,
+        "blockCheckoutLiveWeb.addonName.lineHeight `1.25rem`": 1,
+        "blockCheckoutLiveWeb.addonPrice.fontSize `0.875rem`": 1,
+        "blockCheckoutLiveWeb.addonRowBorder.borderTopWidth `1px`": 1,
+        "blockCheckoutLiveWeb.addonsCard.borderWidth `1px`": 1,
+        "blockCheckoutLiveWeb.addonUnit.fontSize `0.75rem`": 1,
+        "blockCheckoutLiveWeb.cardName.fontSize `0.875rem`": 1,
+        "blockCheckoutLiveWeb.cardName.lineHeight `1.25rem`": 1,
+        "blockCheckoutLiveWeb.cardNote.fontSize `0.75rem`": 1,
+        "blockCheckoutLiveWeb.dividerText.fontSize `0.75rem`": 1,
+        "blockCheckoutLiveWeb.dividerText.lineHeight `1rem`": 1,
+        "blockCheckoutLiveWeb.emailError.fontSize `0.75rem`": 1,
+        "blockCheckoutLiveWeb.emailInput.height `2.5rem`": 1,
+        "blockCheckoutLiveWeb.paymentCard.borderWidth `1px`": 1,
+        "blockCheckoutLiveWeb.payTopBtn.height `2.5rem`": 1,
+        "blockCheckoutLiveWeb.periodBtn.borderRadius `9999px`": 1,
+        "blockCheckoutLiveWeb.periodBtn.fontSize `0.875rem`": 1,
+        "blockCheckoutLiveWeb.periodBtn.height `2.25rem`": 1,
+        "blockCheckoutLiveWeb.periodGroup.borderRadius `9999px`": 1,
+        "blockCheckoutLiveWeb.planBlurb.fontSize `0.75rem`": 1,
+        "blockCheckoutLiveWeb.planCard.borderWidth `1px`": 1,
+        "blockCheckoutLiveWeb.planCardOn.backgroundColor `color-mix(in oklch, var(--accent) 10%, transparent)`": 1,
+        "blockCheckoutLiveWeb.planName.fontSize `0.875rem`": 1,
+        "blockCheckoutLiveWeb.planPrice.fontSize `1rem`": 1,
+        "blockCheckoutLiveWeb.planUnit.fontSize `0.75rem`": 1,
+        "blockCheckoutLiveWeb.root.gridTemplateColumns `minmax(0, 1fr) 22rem`": 1,
+        "blockCheckoutLiveWeb.saveTag.fontSize `0.75rem`": 1,
+        "blockCheckoutLiveWeb.seatsCard.borderWidth `1px`": 1,
+        "blockCheckoutLiveWeb.seatsCard.paddingBlock `0.625rem`": 1,
+        "blockCheckoutLiveWeb.seatsInput.borderRadius `9999px`": 1,
+        "blockCheckoutLiveWeb.seatsInput.height `2.25rem`": 1,
+        "blockCheckoutLiveWeb.seatsInput.width `8rem`": 1,
+        "blockCheckoutLiveWeb.seatsLabel.fontSize `0.875rem`": 1,
+        "blockCheckoutLiveWeb.seatsNote.fontSize `0.75rem`": 1,
+        "blockCheckoutLiveWeb.sectionTitle.fontSize `0.875rem`": 1,
+        "blockCheckoutLiveWeb.sectionTitle.lineHeight `1.25rem`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/block-checkout-summary.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "blockCheckoutSummaryWeb.cardName.fontSize `0.875rem`": 1,
+        "blockCheckoutSummaryWeb.cardName.lineHeight `1.25rem`": 1,
+        "blockCheckoutSummaryWeb.cardNote.fontSize `0.75rem`": 1,
+        "blockCheckoutSummaryWeb.cardNote.lineHeight `1rem`": 1,
+        "blockCheckoutSummaryWeb.cardNoteExpired.fontSize `0.75rem`": 1,
+        "blockCheckoutSummaryWeb.cardNoteExpired.lineHeight `1rem`": 1,
+        "blockCheckoutSummaryWeb.cardRow.borderWidth `1px`": 1,
+        "blockCheckoutSummaryWeb.cardRow.paddingBlock `0.625rem`": 1,
+        "blockCheckoutSummaryWeb.cardRowSelected.backgroundColor `color-mix(in oklch, var(--accent) 10%, transparent)`": 1,
+        "blockCheckoutSummaryWeb.encryptNote.fontSize `0.75rem`": 1,
+        "blockCheckoutSummaryWeb.encryptNote.gap `0.375rem`": 1,
+        "blockCheckoutSummaryWeb.encryptNote.lineHeight `1rem`": 1,
+        "blockCheckoutSummaryWeb.payWithLabel.fontSize `0.875rem`": 1,
+        "blockCheckoutSummaryWeb.payWithLabel.lineHeight `1.25rem`": 1,
+        "blockCheckoutSummaryWeb.planAmount.fontSize `0.875rem`": 1,
+        "blockCheckoutSummaryWeb.planAmount.lineHeight `1.5rem`": 1,
+        "blockCheckoutSummaryWeb.planIcon.height `3rem`": 1,
+        "blockCheckoutSummaryWeb.planIcon.width `3rem`": 1,
+        "blockCheckoutSummaryWeb.planName.fontSize `1rem`": 1,
+        "blockCheckoutSummaryWeb.planName.lineHeight `1.5rem`": 1,
+        "blockCheckoutSummaryWeb.planNote.fontSize `0.875rem`": 1,
+        "blockCheckoutSummaryWeb.planNote.lineHeight `1.25rem`": 1,
+        "blockCheckoutSummaryWeb.promoApply.height `2.25rem`": 1,
+        "blockCheckoutSummaryWeb.promoError.fontSize `0.75rem`": 1,
+        "blockCheckoutSummaryWeb.promoError.lineHeight `1rem`": 1,
+        "blockCheckoutSummaryWeb.promoHint.fontSize `0.75rem`": 1,
+        "blockCheckoutSummaryWeb.promoHint.lineHeight `1rem`": 1,
+        "blockCheckoutSummaryWeb.promoInput.fontSize `1rem`": 1,
+        "blockCheckoutSummaryWeb.promoInput.height `2.25rem`": 1,
+        "blockCheckoutSummaryWeb.promoRemove.fontSize `0.75rem`": 1,
+        "blockCheckoutSummaryWeb.promoStatus.fontSize `0.75rem`": 1,
+        "blockCheckoutSummaryWeb.promoStatus.lineHeight `1rem`": 1,
+        "blockCheckoutSummaryWeb.promoStatusText.gap `0.375rem`": 1,
+        "blockCheckoutSummaryWeb.receiptBadge.backgroundColor `color-mix(in oklch, var(--success-fg) 20%, transparent)`": 1,
+        "blockCheckoutSummaryWeb.receiptBadge.borderRadius `9999px`": 1,
+        "blockCheckoutSummaryWeb.receiptBadge.height `3rem`": 1,
+        "blockCheckoutSummaryWeb.receiptBadge.width `3rem`": 1,
+        "blockCheckoutSummaryWeb.receiptRoot.maxWidth `25.5rem`": 1,
+        "blockCheckoutSummaryWeb.receiptSub.fontSize `0.875rem`": 1,
+        "blockCheckoutSummaryWeb.receiptSub.lineHeight `1.25rem`": 1,
+        "blockCheckoutSummaryWeb.receiptTitle.fontSize `1.125rem`": 1,
+        "blockCheckoutSummaryWeb.receiptTitle.letterSpacing `-0.025em`": 1,
+        "blockCheckoutSummaryWeb.receiptTitle.lineHeight `1.75rem`": 1,
+        "blockCheckoutSummaryWeb.root.maxWidth `25.5rem`": 1,
+        "blockCheckoutSummaryWeb.row.fontSize `0.875rem`": 1,
+        "blockCheckoutSummaryWeb.row.lineHeight `1.25rem`": 1,
+        "blockCheckoutSummaryWeb.title.fontSize `1.125rem`": 1,
+        "blockCheckoutSummaryWeb.title.letterSpacing `-0.025em`": 1,
+        "blockCheckoutSummaryWeb.title.lineHeight `1.75rem`": 1,
+        "blockCheckoutSummaryWeb.totalLabel.fontSize `0.875rem`": 1,
+        "blockCheckoutSummaryWeb.totalLabel.lineHeight `1.25rem`": 1,
+        "blockCheckoutSummaryWeb.totalValue.fontSize `1.5rem`": 1,
+        "blockCheckoutSummaryWeb.totalValue.lineHeight `2rem`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/block-credit-topup.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "blockCreditTopupWeb.autoNote.marginTop `-8px`": 1,
+        "blockCreditTopupWeb.balanceBig.letterSpacing `-0.02em`": 1,
+        "blockCreditTopupWeb.balanceBig.lineHeight `1`": 1,
+        "blockCreditTopupWeb.bar.borderRadius `3px`": 1,
+        "blockCreditTopupWeb.bars.gap `6px`": 1,
+        "blockCreditTopupWeb.bars.height `96px`": 1,
+        "blockCreditTopupWeb.cardRow.borderRadius `8px`": 1,
+        "blockCreditTopupWeb.cardRow.borderWidth `1px`": 1,
+        "blockCreditTopupWeb.cardRow.paddingInline `14px`": 1,
+        "blockCreditTopupWeb.legendDot.height `8px`": 1,
+        "blockCreditTopupWeb.legendDot.width `8px`": 1,
+        "blockCreditTopupWeb.legendItem.gap `6px`": 1,
+        "blockCreditTopupWeb.notice.marginTop `-8px`": 1,
+        "blockCreditTopupWeb.packCard.borderRadius `8px`": 1,
+        "blockCreditTopupWeb.packCard.borderWidth `1px`": 1,
+        "blockCreditTopupWeb.packCardSelected.backgroundColor `oklch(0.71 0.14 252 / 0.1)`": 1,
+        "blockCreditTopupWeb.packCardSelected.borderColor `oklch(0.71 0.14 252)`": 1,
+        "blockCreditTopupWeb.panelRow.borderRadius `8px`": 1,
+        "blockCreditTopupWeb.panelRow.borderWidth `1px`": 1,
+        "blockCreditTopupWeb.panelRow.paddingInline `14px`": 1,
+        "blockCreditTopupWeb.shell.borderRadius `16px`": 1,
+        "blockCreditTopupWeb.shell.borderWidth `1px`": 1,
+        "blockCreditTopupWeb.title.letterSpacing `-0.015em`": 1,
+        "blockCreditTopupWeb.totalBig.letterSpacing `-0.02em`": 1,
+        "blockCreditTopupWeb.totalBig.lineHeight `1`": 1,
+        "blockCreditTopupWeb.warnBadge.backgroundColor `oklch(0.84 0.14 90 / 0.15)`": 1,
+        "blockCreditTopupWeb.warnBadge.color `oklch(0.87 0.14 90)`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/block-delivery-tracker.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "blockDeliveryTrackerWeb.bodyGrid.gridTemplateColumns `1fr 17rem`": 1,
+        "blockDeliveryTrackerWeb.etaNum.letterSpacing `-0.025em`": 1,
+        "blockDeliveryTrackerWeb.fill.transitionDuration `500ms`": 1,
+        "blockDeliveryTrackerWeb.marker.transitionDuration `500ms`": 1,
+        "blockDeliveryTrackerWeb.notesGroup.gap `6px`": 1,
+        "blockDeliveryTrackerWeb.title.letterSpacing `-0.025em`": 1,
+        "blockDeliveryTrackerWeb.updateDotLatest.marginTop `6px`": 1,
+        "blockDeliveryTrackerWeb.updateDotOld.height `10px`": 1,
+        "blockDeliveryTrackerWeb.updateDotOld.marginTop `6px`": 1,
+        "blockDeliveryTrackerWeb.updateDotOld.width `10px`": 1,
+        "blockDeliveryTrackerWeb.updateLine.bottom `-12px`": 1,
+        "blockDeliveryTrackerWeb.updateLine.width `1px`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/block-document-extract.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "blockDocumentExtractWeb.codePre.boxShadow `0 0 0 0.125rem var(--focus)`": 1,
+        "blockDocumentExtractWeb.codePre.fontSize `11px`": 1,
+        "blockDocumentExtractWeb.codePre.height `320px`": 1,
+        "blockDocumentExtractWeb.codePre.lineHeight `19.5px`": 1,
+        "blockDocumentExtractWeb.confirmBtn.boxShadow `0 0 0 0.125rem var(--focus)`": 1,
+        "blockDocumentExtractWeb.confirmBtnOn.color `#86efac`": 1,
+        "blockDocumentExtractWeb.confLow.color `#fcd34d`": 1,
+        "blockDocumentExtractWeb.fieldLabel.width `7.5rem`": 1,
+        "blockDocumentExtractWeb.header.height `49px`": 1,
+        "blockDocumentExtractWeb.lineHead.height `41px`": 1,
+        "blockDocumentExtractWeb.lineRow.height `49px`": 1,
+        "blockDocumentExtractWeb.page.fontSize `1em`": 1,
+        "blockDocumentExtractWeb.page.lineHeight `1.65`": 1,
+        "blockDocumentExtractWeb.page.paddingBottom `3em`": 1,
+        "blockDocumentExtractWeb.page.paddingInline `2.75em`": 1,
+        "blockDocumentExtractWeb.page.paddingTop `3.4em`": 1,
+        "blockDocumentExtractWeb.page.width `48.7em`": 1,
+        "blockDocumentExtractWeb.pageAddresses.gap `2.2em`": 1,
+        "blockDocumentExtractWeb.pageAddresses.marginTop `2.6em`": 1,
+        "blockDocumentExtractWeb.pageBrand.gap `0.9em`": 1,
+        "blockDocumentExtractWeb.pageFoot.marginTop `2.6em`": 1,
+        "blockDocumentExtractWeb.pageFoot.maxWidth `34em`": 1,
+        "blockDocumentExtractWeb.pageHeading.fontSize `1.9em`": 1,
+        "blockDocumentExtractWeb.pageHeading.lineHeight `1`": 1,
+        "blockDocumentExtractWeb.pageMark.backgroundColor `rgba(124, 45, 18, 0.5)`": 1,
+        "blockDocumentExtractWeb.pageMark.color `#fb923c`": 1,
+        "blockDocumentExtractWeb.pageMark.fontSize `0.8em`": 1,
+        "blockDocumentExtractWeb.pageMark.height `1.3em`": 1,
+        "blockDocumentExtractWeb.pageMark.width `1.3em`": 1,
+        "blockDocumentExtractWeb.pageMeta.gap `1.5em`": 1,
+        "blockDocumentExtractWeb.pageMeta.marginTop `2.4em`": 1,
+        "blockDocumentExtractWeb.pageSupplier.fontSize `1.2em`": 1,
+        "blockDocumentExtractWeb.pageTable.marginTop `2.4em`": 1,
+        "blockDocumentExtractWeb.pageTd.paddingBlock `0.5em`": 1,
+        "blockDocumentExtractWeb.pageTh.paddingBlock `0.5em`": 1,
+        "blockDocumentExtractWeb.pageTotalFinal.marginTop `0.4em`": 1,
+        "blockDocumentExtractWeb.pageTotalFinal.paddingTop `0.4em`": 1,
+        "blockDocumentExtractWeb.pageTotals.marginTop `1.2em`": 1,
+        "blockDocumentExtractWeb.pageTotals.width `17em`": 1,
+        "blockDocumentExtractWeb.srcReady.textUnderlineOffset `0.3em`": 1,
+        "blockDocumentExtractWeb.srcSpan.borderRadius `2px`": 1,
+        "blockDocumentExtractWeb.valueInput.boxShadow `0 0 0 0.125rem var(--focus)`": 1,
+        "blockDocumentExtractWeb.viewport.boxShadow `0 0 0 0.125rem var(--focus)`": 1,
+        "blockDocumentExtractWeb.viewport.height `304px`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/block-domain-verify.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "blockDomainVerifyWeb.cellName.paddingTop `10px`": 1,
+        "blockDomainVerifyWeb.cellStatus.paddingTop `10px`": 1,
+        "blockDomainVerifyWeb.cellType.paddingTop `10px`": 1,
+        "blockDomainVerifyWeb.globeBox.color `#38bdf8`": 1,
+        "blockDomainVerifyWeb.progressFill.backgroundColor `#4ade80`": 1,
+        "blockDomainVerifyWeb.progressFill.transitionDuration `500ms`": 1,
+        "blockDomainVerifyWeb.progressTrack.width `6rem`": 1,
+        "blockDomainVerifyWeb.subtitle.marginTop `2px`": 1,
+        "blockDomainVerifyWeb.tableHead.gridTemplateColumns `4.5rem 7rem 1fr 8.5rem`": 1,
+        "blockDomainVerifyWeb.tableRow.gridTemplateColumns `4.5rem 7rem 1fr 8.5rem`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/block-env-variables-ui.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "blockEnvVariablesUi.checkbox.backgroundColor `oklch(0.792 0.209 151.711)`": 1,
+        "blockEnvVariablesUi.checkbox.borderColor `color-mix(in srgb, var(--fg-muted) 50%, transparent)`": 1,
+        "blockEnvVariablesUi.lock.color `oklch(0.754 0.058 75)`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/block-env-variables.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "blockEnvVariablesWeb.compareBtn.boxShadow `0 0 0 0.125rem var(--focus)`": 1,
+        "blockEnvVariablesWeb.compareRow.paddingBlock `10px`": 1,
+        "blockEnvVariablesWeb.diffBadge.color `#fbbf24`": 1,
+        "blockEnvVariablesWeb.diffCardHead.paddingBlock `6px`": 1,
+        "blockEnvVariablesWeb.diffLine.paddingBlock `6px`": 1,
+        "blockEnvVariablesWeb.diffNew.backgroundColor `rgba(34, 197, 94, 0.2)`": 1,
+        "blockEnvVariablesWeb.diffOld.backgroundColor `rgba(239, 68, 68, 0.2)`": 1,
+        "blockEnvVariablesWeb.editFieldCol.gap `6px`": 1,
+        "blockEnvVariablesWeb.errorText.color `#f87171`": 1,
+        "blockEnvVariablesWeb.fpChip.paddingBlock `2px`": 1,
+        "blockEnvVariablesWeb.linkBtn.textUnderlineOffset `4px`": 1,
+        "blockEnvVariablesWeb.parsedList.maxHeight `10rem`": 1,
+        "blockEnvVariablesWeb.searchWrap.width `14.5rem`": 1,
+        "blockEnvVariablesWeb.subtitle.marginTop `2px`": 1,
+        "blockEnvVariablesWeb.varIcons.gap `2px`": 1,
+        "blockEnvVariablesWeb.varIcons.width `6rem`": 1,
+        "blockEnvVariablesWeb.varRow.gridTemplateColumns `17.5rem 1fr auto auto`": 1,
+        "blockEnvVariablesWeb.varRow.paddingBlock `14px`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/block-eval-suite.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "blockEvalSuiteWeb.catName.fontSize `15px`": 1,
+        "blockEvalSuiteWeb.catName.width `192px`": 1,
+        "blockEvalSuiteWeb.catRight.width `120px`": 1,
+        "blockEvalSuiteWeb.changeBtn.boxShadow `0 0 0 0.125rem var(--focus)`": 1,
+        "blockEvalSuiteWeb.changeCat.fontSize `13px`": 1,
+        "blockEvalSuiteWeb.changeCat.lineHeight `18px`": 1,
+        "blockEvalSuiteWeb.changeDetail.fontSize `13px`": 1,
+        "blockEvalSuiteWeb.changeDetail.marginLeft `124px`": 1,
+        "blockEvalSuiteWeb.changeDetail.paddingInline `14px`": 1,
+        "blockEvalSuiteWeb.changeKind.fontSize `13px`": 1,
+        "blockEvalSuiteWeb.changeKind.gap `6px`": 1,
+        "blockEvalSuiteWeb.changeKind.width `108px`": 1,
+        "blockEvalSuiteWeb.changesTitle.fontSize `15px`": 1,
+        "blockEvalSuiteWeb.changesWrap.paddingBottom `29px`": 1,
+        "blockEvalSuiteWeb.changesWrap.paddingTop `21px`": 1,
+        "blockEvalSuiteWeb.changeText.fontSize `15px`": 1,
+        "blockEvalSuiteWeb.chipBtn.boxShadow `0 0 0 0.125rem var(--focus)`": 1,
+        "blockEvalSuiteWeb.chipBtn.fontSize `13px`": 1,
+        "blockEvalSuiteWeb.chipBtn.paddingInline `10px`": 1,
+        "blockEvalSuiteWeb.chipsRow.fontSize `13px`": 1,
+        "blockEvalSuiteWeb.chipsRow.marginTop `6px`": 1,
+        "blockEvalSuiteWeb.chipStatic.fontSize `13px`": 1,
+        "blockEvalSuiteWeb.chipStatic.paddingInline `10px`": 1,
+        "blockEvalSuiteWeb.dot.height `10px`": 1,
+        "blockEvalSuiteWeb.dot.width `10px`": 1,
+        "blockEvalSuiteWeb.dotFail.borderColor `#fdba74`": 1,
+        "blockEvalSuiteWeb.dotFail.height `10px`": 1,
+        "blockEvalSuiteWeb.dotFail.width `10px`": 1,
+        "blockEvalSuiteWeb.dotOverlap.marginLeft `-1px`": 1,
+        "blockEvalSuiteWeb.emptyChanges.fontSize `15px`": 1,
+        "blockEvalSuiteWeb.emptyChanges.marginTop `26px`": 1,
+        "blockEvalSuiteWeb.header.paddingBottom `14px`": 1,
+        "blockEvalSuiteWeb.label.fontSize `13px`": 1,
+        "blockEvalSuiteWeb.label.lineHeight `18px`": 1,
+        "blockEvalSuiteWeb.matrixHead.fontSize `13px`": 1,
+        "blockEvalSuiteWeb.matrixWrap.paddingBottom `9px`": 1,
+        "blockEvalSuiteWeb.matrixWrap.paddingTop `17px`": 1,
+        "blockEvalSuiteWeb.menuWidth.width `13rem`": 1,
+        "blockEvalSuiteWeb.metaVal.fontSize `15px`": 1,
+        "blockEvalSuiteWeb.scoreSub.fontSize `13px`": 1,
+        "blockEvalSuiteWeb.scoreSub.lineHeight `18px`": 1,
+        "blockEvalSuiteWeb.scoreVal.letterSpacing `-0.02em`": 1,
+        "blockEvalSuiteWeb.scoreVal.marginTop `3px`": 1,
+        "blockEvalSuiteWeb.sparkLabels.fontSize `13px`": 1,
+        "blockEvalSuiteWeb.sparkLabels.lineHeight `18px`": 1,
+        "blockEvalSuiteWeb.square.borderRadius `4px`": 1,
+        "blockEvalSuiteWeb.square.transitionDuration `200ms`": 1,
+        "blockEvalSuiteWeb.statCell.paddingTop `17px`": 1,
+        "blockEvalSuiteWeb.statCellBorder.paddingTop `17px`": 1,
+        "blockEvalSuiteWeb.statRight.paddingTop `17px`": 1,
+        "blockEvalSuiteWeb.statsGrid.minHeight `137px`": 1,
+        "blockEvalSuiteWeb.title.letterSpacing `-0.01em`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/block-feature-voting.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "blockFeatureVotingWeb.areaBtn.boxShadow `0 0 0 0.125rem var(--focus)`": 1,
+        "blockFeatureVotingWeb.areaDot.borderRadius `3px`": 1,
+        "blockFeatureVotingWeb.areaDot.height `10px`": 1,
+        "blockFeatureVotingWeb.areaDot.width `10px`": 1,
+        "blockFeatureVotingWeb.row.paddingBlock `14px`": 1,
+        "blockFeatureVotingWeb.rowMeta.rowGap `6px`": 1,
+        "blockFeatureVotingWeb.statusPill.gap `6px`": 1,
+        "blockFeatureVotingWeb.statusPill.paddingBlock `2px`": 1,
+        "blockFeatureVotingWeb.voteBtn.boxShadow `0 0 0 0.125rem var(--focus)`": 1,
+        "blockFeatureVotingWeb.voteChevron.transitionDuration `200ms`": 1,
+        "blockFeatureVotingWeb.voteChevronOn.transform `translateY(-2px)`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/block-feedback-board.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "blockFeedbackBoardWeb.areaBtn.boxShadow `0 0 0 0.125rem var(--focus)`": 1,
+        "blockFeedbackBoardWeb.areaDot.borderRadius `3px`": 1,
+        "blockFeedbackBoardWeb.areaDot.height `10px`": 1,
+        "blockFeedbackBoardWeb.areaDot.width `10px`": 1,
+        "blockFeedbackBoardWeb.commentAvatar.fontSize `10px`": 1,
+        "blockFeedbackBoardWeb.commentRow.gap `10px`": 1,
+        "blockFeedbackBoardWeb.field.gap `6px`": 1,
+        "blockFeedbackBoardWeb.filterOption.gap `6px`": 1,
+        "blockFeedbackBoardWeb.rowContent.gap `6px`": 1,
+        "blockFeedbackBoardWeb.rowContent.paddingTop `2px`": 1,
+        "blockFeedbackBoardWeb.rowMain.paddingBlock `14px`": 1,
+        "blockFeedbackBoardWeb.rowMeta.rowGap `6px`": 1,
+        "blockFeedbackBoardWeb.statusPill.gap `6px`": 1,
+        "blockFeedbackBoardWeb.statusPill.paddingBlock `2px`": 1,
+        "blockFeedbackBoardWeb.thread.paddingLeft `4.5rem`": 1,
+        "blockFeedbackBoardWeb.voteBtn.boxShadow `0 0 0 0.125rem var(--focus)`": 1,
+        "blockFeedbackBoardWeb.voteChevron.transitionDuration `200ms`": 1,
+        "blockFeedbackBoardWeb.voteChevronOn.transform `translateY(-2px)`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/block-gantt-timeline.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "blockGanttTimelineWeb.dragTip.paddingInline `6px`": 1,
+        "blockGanttTimelineWeb.dragTip.top `-4px`": 1,
+        "blockGanttTimelineWeb.grid.gridTemplateColumns `14rem minmax(0, 1fr)`": 1,
+        "blockGanttTimelineWeb.grid.gridTemplateColumns `9.5rem minmax(0, 1fr)`": 1,
+        "blockGanttTimelineWeb.groupBarFill.backgroundColor `color-mix(in oklch, var(--fg) 70%, transparent)`": 1,
+        "blockGanttTimelineWeb.groupBarTrack.backgroundColor `color-mix(in oklch, var(--fg-muted) 30%, transparent)`": 1,
+        "blockGanttTimelineWeb.groupBarTrack.top `14px`": 1,
+        "blockGanttTimelineWeb.groupBarTrack.transitionDuration `300ms`": 1,
+        "blockGanttTimelineWeb.groupBtn.boxShadow `inset 0 0 0 2px var(--accent)`": 1,
+        "blockGanttTimelineWeb.groupBtn.gap `6px`": 1,
+        "blockGanttTimelineWeb.namesHead.paddingBottom `6px`": 1,
+        "blockGanttTimelineWeb.rangeLabel.top `6px`": 1,
+        "blockGanttTimelineWeb.taskBar.top `6px`": 1,
+        "blockGanttTimelineWeb.taskBar.transitionDuration `300ms`": 1,
+        "blockGanttTimelineWeb.tickLabel.bottom `6px`": 1,
+        "blockGanttTimelineWeb.timelineWrap.transitionDuration `300ms`": 1,
+        "blockGanttTimelineWeb.todayPill.paddingInline `6px`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/block-goal-tracker.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "blockGoalTrackerWeb.barTrack.backgroundColor `color-mix(in oklch, var(--fg-muted) 20%, transparent)`": 1,
+        "blockGoalTrackerWeb.barTrack.height `6px`": 1,
+        "blockGoalTrackerWeb.card.maxWidth `42rem`": 1,
+        "blockGoalTrackerWeb.chip.paddingBlock `2px`": 1,
+        "blockGoalTrackerWeb.objBtn.boxShadow `inset 0 0 0 2px var(--accent)`": 1,
+        "blockGoalTrackerWeb.quarterLabel.minWidth `5rem`": 1,
+        "blockGoalTrackerWeb.valueInput.width `7rem`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/block-help-center-article.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "blockHelpCenterArticleWeb.articleGrid.gridTemplateColumns `12rem minmax(0, 1fr)`": 1,
+        "blockHelpCenterArticleWeb.sectionBody.lineHeight `1.6`": 1,
+        "blockHelpCenterArticleWeb.tocBtn.boxShadow `0 0 0 0.125rem var(--focus)`": 1,
+        "blockHelpCenterArticleWeb.tocBtn.marginLeft `-1px`": 1,
+        "blockHelpCenterArticleWeb.tocBtn.paddingBlock `6px`": 1,
+        "blockHelpCenterArticleWeb.tocBtnActive.borderColor `#38bdf8`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/block-help-center.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "blockHelpCenterWeb.articleBtn.boxShadow `0 0 0 0.125rem var(--focus)`": 1,
+        "blockHelpCenterWeb.articleBtn.paddingBlock `10px`": 1,
+        "blockHelpCenterWeb.heroTitle.letterSpacing `-0.025em`": 1,
+        "blockHelpCenterWeb.heroTitle.lineHeight `1.15`": 1,
+        "blockHelpCenterWeb.pageTitle.letterSpacing `-0.02em`": 1,
+        "blockHelpCenterWeb.pageTitle.lineHeight `1.25`": 1,
+        "blockHelpCenterWeb.popularLabel.marginBottom `6px`": 1,
+        "blockHelpCenterWeb.searchBarRow.maxWidth `36.5rem`": 1,
+        "blockHelpCenterWeb.shell.height `37.625rem`": 1,
+        "blockHelpCenterWeb.topBar.height `57px`": 1,
+        "blockHelpCenterWeb.topicCard.boxShadow `0 0 0 0.125rem var(--focus)`": 1,
+        "blockHelpCenterWeb.tryRow.marginTop `-4px`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/block-inbox-triage.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "blockInboxTriageWeb.bodyWrap.minHeight `21.5rem`": 1,
+        "blockInboxTriageWeb.detail.paddingLeft `4.25rem`": 1,
+        "blockInboxTriageWeb.footer.paddingBlock `14px`": 1,
+        "blockInboxTriageWeb.rowBtn.boxShadow `0 0 0 0.125rem var(--focus)`": 1,
+        "blockInboxTriageWeb.rowBtn.gridTemplateColumns `0.5rem auto minmax(0, 1fr) auto`": 1,
+        "blockInboxTriageWeb.rowBtn.paddingBlock `10px`": 1,
+        "blockInboxTriageWeb.rowStamp.paddingTop `2px`": 1,
+        "blockInboxTriageWeb.tabBtn.boxShadow `0 0 0 0.125rem var(--focus)`": 1,
+        "blockInboxTriageWeb.tabBtn.gap `6px`": 1,
+        "blockInboxTriageWeb.tabIndicator.backgroundColor `#38bdf8`": 1,
+        "blockInboxTriageWeb.tabIndicator.height `2px`": 1,
+        "blockInboxTriageWeb.unreadDot.backgroundColor `#38bdf8`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/block-integrations.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "blockIntegrationsWeb.clearBtn.boxShadow `0 0 0 0.125rem var(--focus)`": 1,
+        "blockIntegrationsWeb.connectedPill.gap `6px`": 1,
+        "blockIntegrationsWeb.connectedPill.height `22px`": 1,
+        "blockIntegrationsWeb.row.paddingBlock `14px`": 1,
+        "blockIntegrationsWeb.rowLead.gap `14px`": 1,
+        "blockIntegrationsWeb.searchWrap.width `14.5rem`": 1,
+        "blockIntegrationsWeb.settingsPanel.paddingLeft `54px`": 1,
+        "blockIntegrationsWeb.subtitle.marginTop `2px`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/block-invite-people-pending.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "blockInvitePeoplePendingWeb.pendingAvatar.color `#08090a`": 1,
+        "blockInvitePeoplePendingWeb.pendingAvatar.fontSize `10px`": 1,
+        "blockInvitePeoplePendingWeb.revokeBtn.boxShadow `0 0 0 0.125rem var(--focus)`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/block-invite-people.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "blockInvitePeopleWeb.avatarRing.boxShadow `0 0 0 2px var(--surface)`": 1,
+        "blockInvitePeopleWeb.avatarRing.color `#08090a`": 1,
+        "blockInvitePeopleWeb.avatarRing.fontSize `10px`": 1,
+        "blockInvitePeopleWeb.barSegment.transitionDuration `300ms`": 1,
+        "blockInvitePeopleWeb.barTrack.gap `1px`": 1,
+        "blockInvitePeopleWeb.chip.maxWidth `16rem`": 1,
+        "blockInvitePeopleWeb.chipAvatar.color `#08090a`": 1,
+        "blockInvitePeopleWeb.chipAvatar.fontSize `9px`": 1,
+        "blockInvitePeopleWeb.chipRemove.boxShadow `0 0 0 0.125rem var(--focus)`": 1,
+        "blockInvitePeopleWeb.linkButton.boxShadow `0 0 0 0.125rem var(--focus)`": 1,
+        "blockInvitePeopleWeb.linkButton.textUnderlineOffset `4px`": 1,
+        "blockInvitePeopleWeb.listbox.maxHeight `16rem`": 1,
+        "blockInvitePeopleWeb.optionAvatar.color `#08090a`": 1,
+        "blockInvitePeopleWeb.optionAvatar.fontSize `10px`": 1,
+        "blockInvitePeopleWeb.roleTrigger.boxShadow `0 0 0 0.125rem var(--focus)`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/block-invoice-studio.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "blockInvoiceStudioWeb.colAmount.width `5.5rem`": 1,
+        "blockInvoiceStudioWeb.colQty.width `4.5rem`": 1,
+        "blockInvoiceStudioWeb.colRate.width `7.5rem`": 1,
+        "blockInvoiceStudioWeb.fieldQty.width `4.5rem`": 1,
+        "blockInvoiceStudioWeb.invoiceHeading.fontSize `2.25rem`": 1,
+        "blockInvoiceStudioWeb.invoiceHeading.letterSpacing `-0.025em`": 1,
+        "blockInvoiceStudioWeb.invoiceHeading.lineHeight `1`": 1,
+        "blockInvoiceStudioWeb.lineAmount.width `5.5rem`": 1,
+        "blockInvoiceStudioWeb.noteCol.width `18rem`": 1,
+        "blockInvoiceStudioWeb.noteInput.height `5.25rem`": 1,
+        "blockInvoiceStudioWeb.rateWrap.width `7.5rem`": 1,
+        "blockInvoiceStudioWeb.taxAmount.width `4.5rem`": 1,
+        "blockInvoiceStudioWeb.totalDueValue.fontSize `1.5rem`": 1,
+        "blockInvoiceStudioWeb.totalsList.width `18rem`": 1,
+        "blockInvoiceStudioWeb.totalsRow.paddingBlock `6px`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/block-kanban-board.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "blockKanbanBoardWeb.cardLabel.gap `6px`": 1,
+        "blockKanbanBoardWeb.pointsChip.paddingInline `6px`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/block-knowledge-base.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "blockKnowledgeBaseWeb.matchedChip.paddingBlock `2px`": 1,
+        "blockKnowledgeBaseWeb.matchedRow.marginTop `10px`": 1,
+        "blockKnowledgeBaseWeb.passageText.marginTop `10px`": 1,
+        "blockKnowledgeBaseWeb.popoverItem.paddingInline `10px`": 1,
+        "blockKnowledgeBaseWeb.popoverLabel.paddingInline `10px`": 1,
+        "blockKnowledgeBaseWeb.popoverMenu.width `14rem`": 1,
+        "blockKnowledgeBaseWeb.resultCard.paddingBlock `14px`": 1,
+        "blockKnowledgeBaseWeb.resultIdx.paddingTop `1px`": 1,
+        "blockKnowledgeBaseWeb.sourceIcon.marginTop `3px`": 1,
+        "blockKnowledgeBaseWeb.sourceList.paddingTop `3px`": 1,
+        "blockKnowledgeBaseWeb.sourceMeta.lineHeight `18px`": 1,
+        "blockKnowledgeBaseWeb.sourceRight.width `104px`": 1,
+        "blockKnowledgeBaseWeb.sourceRow.paddingBlock `11px`": 1,
+        "blockKnowledgeBaseWeb.stageBars.width `176px`": 1,
+        "blockKnowledgeBaseWeb.undoBar.paddingBlock `10px`": 1,
+        "blockKnowledgeBaseWeb.webInput.maxWidth `386px`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/block-layout-morph.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "blockLayoutMorphWeb.cardFooter.gap `2px`": 1,
+        "blockLayoutMorphWeb.cardItem.transitionDuration `0.38s`": 1,
+        "blockLayoutMorphWeb.dialogInfo.width `18rem`": 1,
+        "blockLayoutMorphWeb.dialogMedia.minHeight `10rem`": 1,
+        "blockLayoutMorphWeb.dialogPriceTile.fontSize `3.75rem`": 1,
+        "blockLayoutMorphWeb.dialogPriceTile.letterSpacing `-0.03em`": 1,
+        "blockLayoutMorphWeb.gallery.transitionDuration `0.45s`": 1,
+        "blockLayoutMorphWeb.priceTile.fontSize `1.875rem`": 1,
+        "blockLayoutMorphWeb.priceTile.letterSpacing `-0.02em`": 1,
+        "blockLayoutMorphWeb.radioBtnActive.boxShadow `0 0 0 1px var(--line)`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/block-login.stylex.ts": {
+      "design-system/stylex-tokens": { "blockLoginWeb.fieldLabel.lineHeight `1`": 1 }
+    },
+    "packages/design-system/ui/web/internal/block-mcp-servers.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "blockMcpServersWeb.busyBar.left `-13px`": 1,
+        "blockMcpServersWeb.busyBar.width `3px`": 1,
+        "blockMcpServersWeb.compactBtn.fontSize `0.8125rem`": 1,
+        "blockMcpServersWeb.detailWrap.paddingTop `2px`": 1,
+        "blockMcpServersWeb.emptyDetail.fontSize `0.8125rem`": 1,
+        "blockMcpServersWeb.list.paddingBottom `10px`": 1,
+        "blockMcpServersWeb.list.paddingTop `6px`": 1,
+        "blockMcpServersWeb.meterBar.gap `2px`": 1,
+        "blockMcpServersWeb.meterBar.height `10px`": 1,
+        "blockMcpServersWeb.meterBar.marginTop `10px`": 1,
+        "blockMcpServersWeb.meterLeft.fontSize `0.8125rem`": 1,
+        "blockMcpServersWeb.meterSeg.borderRadius `2px`": 1,
+        "blockMcpServersWeb.nameInput.fontSize `0.9375rem`": 1,
+        "blockMcpServersWeb.nameInput.maxWidth `386px`": 1,
+        "blockMcpServersWeb.rowName.fontSize `0.9375rem`": 1,
+        "blockMcpServersWeb.rowStats.fontSize `0.8125rem`": 1,
+        "blockMcpServersWeb.rowTrigger.paddingBlock `11px`": 1,
+        "blockMcpServersWeb.rowWrap.marginInline `-12px`": 1,
+        "blockMcpServersWeb.statusLine.fontSize `0.8125rem`": 1,
+        "blockMcpServersWeb.statusLine.gap `6px`": 1,
+        "blockMcpServersWeb.statusLine.lineHeight `18px`": 1,
+        "blockMcpServersWeb.toolDesc.fontSize `0.8125rem`": 1,
+        "blockMcpServersWeb.toolDesc.lineHeight `18px`": 1,
+        "blockMcpServersWeb.toolName.fontSize `0.9375rem`": 1,
+        "blockMcpServersWeb.toolRow.paddingBlock `7px`": 1,
+        "blockMcpServersWeb.toolTokens.fontSize `0.8125rem`": 1,
+        "blockMcpServersWeb.topBand.paddingBottom `17px`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/block-media-player.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "blockMediaPlayerWeb.bodyGrid.gridTemplateColumns `19rem minmax(0, 1fr)`": 1,
+        "blockMediaPlayerWeb.coverBox.maxWidth `15rem`": 1,
+        "blockMediaPlayerWeb.eqBar.width `3px`": 1,
+        "blockMediaPlayerWeb.eqWrap.height `14px`": 1,
+        "blockMediaPlayerWeb.eqWrap.width `14px`": 1,
+        "blockMediaPlayerWeb.hintItem.gap `6px`": 1,
+        "blockMediaPlayerWeb.hintsList.rowGap `6px`": 1,
+        "blockMediaPlayerWeb.keyCap.fontSize `11px`": 1,
+        "blockMediaPlayerWeb.keyCap.paddingInline `5px`": 1,
+        "blockMediaPlayerWeb.seekWrap.gap `6px`": 1,
+        "blockMediaPlayerWeb.trackActiveBar.width `2px`": 1,
+        "blockMediaPlayerWeb.trackGrid.gridTemplateColumns `1.5rem minmax(0, 1fr) auto`": 1,
+        "blockMediaPlayerWeb.trackList.gap `2px`": 1,
+        "blockMediaPlayerWeb.volSlider.width `6rem`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/block-multi-step-form.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "blockMultiStepFormWeb.choiceCard.paddingBlock `10px`": 1,
+        "blockMultiStepFormWeb.connectorFill.backgroundColor `oklch(0.792 0.209 151.7)`": 1,
+        "blockMultiStepFormWeb.connectorTrack.height `2px`": 1,
+        "blockMultiStepFormWeb.errorText.color `oklch(0.704 0.191 22.2)`": 1,
+        "blockMultiStepFormWeb.fieldCol.gap `6px`": 1,
+        "blockMultiStepFormWeb.finishedBadge.backgroundColor `oklch(0.792 0.209 151.7 / 0.15)`": 1,
+        "blockMultiStepFormWeb.finishedBadge.borderColor `oklch(0.792 0.209 151.7)`": 1,
+        "blockMultiStepFormWeb.finishedBadge.color `oklch(0.792 0.209 151.7)`": 1,
+        "blockMultiStepFormWeb.finishedBadge.height `56px`": 1,
+        "blockMultiStepFormWeb.finishedBadge.width `56px`": 1,
+        "blockMultiStepFormWeb.finishedTitle.fontSize `18px`": 1,
+        "blockMultiStepFormWeb.inputHeight.fontSize `16px`": 1,
+        "blockMultiStepFormWeb.shell.maxWidth `672px`": 1,
+        "blockMultiStepFormWeb.stepBtn.gap `6px`": 1,
+        "blockMultiStepFormWeb.stepBtn.paddingBlock `2px`": 1,
+        "blockMultiStepFormWeb.stepCircleDone.backgroundColor `oklch(0.792 0.209 151.7)`": 1,
+        "blockMultiStepFormWeb.stepCircleDone.borderColor `oklch(0.792 0.209 151.7)`": 1,
+        "blockMultiStepFormWeb.stepTitle.fontSize `18px`": 1,
+        "blockMultiStepFormWeb.stepTitle.lineHeight `26px`": 1,
+        "blockMultiStepFormWeb.summaryRow.gridTemplateColumns `120px 1fr auto`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/block-onboarding-illustration.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "blockOnboardingIllustrationWeb.card.maxWidth `28rem`": 1,
+        "blockOnboardingIllustrationWeb.copyInner.gap `6px`": 1,
+        "blockOnboardingIllustrationWeb.copyWrap.minHeight `6rem`": 1,
+        "blockOnboardingIllustrationWeb.dotPill.height `6px`": 1,
+        "blockOnboardingIllustrationWeb.dotPill.width `6px`": 1,
+        "blockOnboardingIllustrationWeb.stage.borderBottomWidth `1px`": 1,
+        "blockOnboardingIllustrationWeb.svg.height `10rem`": 1,
+        "blockOnboardingIllustrationWeb.title.fontSize `1.125rem`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/block-onboarding-survey.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "blockOnboardingSurveyWeb.footer.borderTopWidth `1px`": 1,
+        "blockOnboardingSurveyWeb.header.borderBottomWidth `1px`": 1,
+        "blockOnboardingSurveyWeb.optionBadge.borderWidth `1px`": 1,
+        "blockOnboardingSurveyWeb.optionBadgeSelected.backgroundColor `#60a5fa`": 1,
+        "blockOnboardingSurveyWeb.optionCard.borderWidth `1px`": 1,
+        "blockOnboardingSurveyWeb.optionCardSelected.backgroundColor `rgba(96, 165, 250, 0.1)`": 1,
+        "blockOnboardingSurveyWeb.optionCardSelected.borderColor `#60a5fa`": 1,
+        "blockOnboardingSurveyWeb.progressBar.backgroundColor `#60a5fa`": 1,
+        "blockOnboardingSurveyWeb.progressBar.transitionDuration `500ms`": 1,
+        "blockOnboardingSurveyWeb.progressTrack.height `6px`": 1,
+        "blockOnboardingSurveyWeb.questionTitle.fontSize `1.125rem`": 1,
+        "blockOnboardingSurveyWeb.setupIcon.color `#60a5fa`": 1,
+        "blockOnboardingSurveyWeb.setupTitle.fontSize `1.125rem`": 1,
+        "blockOnboardingSurveyWeb.summaryList.borderWidth `1px`": 1,
+        "blockOnboardingSurveyWeb.taskDot.borderWidth `1px`": 1,
+        "blockOnboardingSurveyWeb.taskDotDone.backgroundColor `#4ade80`": 1,
+        "blockOnboardingSurveyWeb.taskDotDone.borderColor `#4ade80`": 1,
+        "blockOnboardingSurveyWeb.taskList.gap `10px`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/block-pricing-calculator.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "blockPricingCalculatorWeb.featureIcon.marginTop `2px`": 1,
+        "blockPricingCalculatorWeb.planCard.borderWidth `1px`": 1,
+        "blockPricingCalculatorWeb.planCardChosen.borderColor `#60a5fa`": 1,
+        "blockPricingCalculatorWeb.planCardChosen.boxShadow `0 0 0 1px #60a5fa`": 1,
+        "blockPricingCalculatorWeb.priceRow.gap `6px`": 1,
+        "blockPricingCalculatorWeb.priceValue.fontSize `1.875rem`": 1,
+        "blockPricingCalculatorWeb.priceValue.lineHeight `2.25rem`": 1,
+        "blockPricingCalculatorWeb.recommendedBadge.backgroundColor `rgba(59, 130, 246, 0.2)`": 1,
+        "blockPricingCalculatorWeb.recommendedBadge.color `#93c5fd`": 1,
+        "blockPricingCalculatorWeb.toggleIndicator.borderWidth `1.5px`": 1,
+        "blockPricingCalculatorWeb.toggleIndicator.height `14px`": 1,
+        "blockPricingCalculatorWeb.toggleIndicator.width `14px`": 1,
+        "blockPricingCalculatorWeb.toggleIndicatorOn.boxShadow `inset 0 0 0 3px var(--accent)`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/block-product-detail.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "blockProductDetailWeb.barRow.gridTemplateColumns `3.5rem 1fr 2.5rem`": 1,
+        "blockProductDetailWeb.barRow.paddingInline `6px`": 1,
+        "blockProductDetailWeb.finishBtn.padding `2px`": 1,
+        "blockProductDetailWeb.ratingBig.fontSize `36px`": 1,
+        "blockProductDetailWeb.ratingBig.lineHeight `40px`": 1,
+        "blockProductDetailWeb.ratingWrap.gap `6px`": 1,
+        "blockProductDetailWeb.sizeBtn.paddingBlock `10px`": 1,
+        "blockProductDetailWeb.slideCount.paddingBlock `2px`": 1,
+        "blockProductDetailWeb.starsRow.gap `2px`": 1,
+        "blockProductDetailWeb.strip.transitionDuration `300ms`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/block-product-listing.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "blockProductListingWeb.bodyGrid.gridTemplateColumns `14rem minmax(0, 1fr)`": 1,
+        "blockProductListingWeb.dotsRow.gap `6px`": 1,
+        "blockProductListingWeb.productCard.gap `10px`": 1,
+        "blockProductListingWeb.sizeOption.borderRadius `6px`": 1,
+        "blockProductListingWeb.soonBadge.paddingBlock `2px`": 1,
+        "blockProductListingWeb.swatchBtn.padding `2px`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/block-profile-page.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "blockProfilePageWeb.activityDot.marginTop `6px`": 1,
+        "blockProfilePageWeb.avatarWrap.borderWidth `4px`": 1,
+        "blockProfilePageWeb.avatarWrap.fontSize `24px`": 1,
+        "blockProfilePageWeb.avatarWrap.height `80px`": 1,
+        "blockProfilePageWeb.avatarWrap.marginTop `-40px`": 1,
+        "blockProfilePageWeb.avatarWrap.width `80px`": 1,
+        "blockProfilePageWeb.banner.height `112px`": 1,
+        "blockProfilePageWeb.bio.maxWidth `36rem`": 1,
+        "blockProfilePageWeb.fieldWrap.gap `6px`": 1,
+        "blockProfilePageWeb.metaItem.gap `6px`": 1,
+        "blockProfilePageWeb.metaList.rowGap `6px`": 1,
+        "blockProfilePageWeb.starButton.borderRadius `6px`": 1,
+        "blockProfilePageWeb.starButton.gap `6px`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/block-project-board.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "blockProjectBoardWeb.avatarOverlap.marginLeft `-6px`": 1,
+        "blockProjectBoardWeb.moveGroup.gap `2px`": 1,
+        "blockProjectBoardWeb.pillSwitch.padding `2px`": 1,
+        "blockProjectBoardWeb.progressFill.transitionDuration `300ms`": 1,
+        "blockProjectBoardWeb.progressTrack.height `6px`": 1,
+        "blockProjectBoardWeb.stageBadge.paddingInline `6px`": 1,
+        "blockProjectBoardWeb.tagWrap.gap `6px`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/block-project-overview.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "blockProjectOverviewWeb.dot.borderRadius `2px`": 1,
+        "blockProjectOverviewWeb.row.paddingBlock `5px`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/block-prompt-studio.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "blockPromptStudioWeb.badgeChip.borderRadius `9999px`": 1,
+        "blockPromptStudioWeb.badgeChip.fontSize `0.75rem`": 1,
+        "blockPromptStudioWeb.badgeChip.fontWeight `500`": 1,
+        "blockPromptStudioWeb.badgeChip.paddingBlock `0.125rem`": 1,
+        "blockPromptStudioWeb.badgeChip.paddingInline `0.625rem`": 1,
+        "blockPromptStudioWeb.bodyGrid.gridTemplateColumns `minmax(0, 1fr) 289px`": 1,
+        "blockPromptStudioWeb.caret.height `1rem`": 1,
+        "blockPromptStudioWeb.caret.width `0.375rem`": 1,
+        "blockPromptStudioWeb.caseBtn.borderRadius `0.5rem`": 1,
+        "blockPromptStudioWeb.caseBtn.fontSize `0.875rem`": 1,
+        "blockPromptStudioWeb.caseBtn.fontWeight `600`": 1,
+        "blockPromptStudioWeb.caseBtn.height `2rem`": 1,
+        "blockPromptStudioWeb.caseBtn.paddingInline `0.75rem`": 1,
+        "blockPromptStudioWeb.casesGroup.gap `0.25rem`": 1,
+        "blockPromptStudioWeb.casesHeader.gap `0.75rem`": 1,
+        "blockPromptStudioWeb.casesHeader.marginTop `1.25rem`": 1,
+        "blockPromptStudioWeb.diffBody.fontSize `0.8125rem`": 1,
+        "blockPromptStudioWeb.diffBody.lineHeight `1.4375rem`": 1,
+        "blockPromptStudioWeb.diffBox.borderRadius `0.75rem`": 1,
+        "blockPromptStudioWeb.diffBox.marginTop `0.75rem`": 1,
+        "blockPromptStudioWeb.diffBox.padding `0.75rem`": 1,
+        "blockPromptStudioWeb.diffHeading.fontSize `0.75rem`": 1,
+        "blockPromptStudioWeb.diffHeading.marginBottom `0.25rem`": 1,
+        "blockPromptStudioWeb.editorHighlight.borderRadius `0.5rem`": 1,
+        "blockPromptStudioWeb.editorHighlight.fontSize `0.8125rem`": 1,
+        "blockPromptStudioWeb.editorHighlight.lineHeight `1.25rem`": 1,
+        "blockPromptStudioWeb.editorHighlight.paddingBlock `0.625rem`": 1,
+        "blockPromptStudioWeb.editorHighlight.paddingInline `0.75rem`": 1,
+        "blockPromptStudioWeb.editorTextarea.borderRadius `0.5rem`": 1,
+        "blockPromptStudioWeb.editorTextarea.fontSize `0.8125rem`": 1,
+        "blockPromptStudioWeb.editorTextarea.height `110px`": 1,
+        "blockPromptStudioWeb.editorTextarea.lineHeight `1.25rem`": 1,
+        "blockPromptStudioWeb.editorTextarea.paddingBlock `0.625rem`": 1,
+        "blockPromptStudioWeb.editorTextarea.paddingInline `0.75rem`": 1,
+        "blockPromptStudioWeb.editorWrap.marginTop `0.875rem`": 1,
+        "blockPromptStudioWeb.fieldInput.height `2rem`": 1,
+        "blockPromptStudioWeb.fieldLabel.gap `0.25rem`": 1,
+        "blockPromptStudioWeb.fieldName.fontSize `0.75rem`": 1,
+        "blockPromptStudioWeb.fieldsGrid.columnGap `0.75rem`": 1,
+        "blockPromptStudioWeb.fieldsGrid.marginTop `1rem`": 1,
+        "blockPromptStudioWeb.fieldsGrid.rowGap `0.75rem`": 1,
+        "blockPromptStudioWeb.header.gap `1rem`": 1,
+        "blockPromptStudioWeb.header.height `4.125rem`": 1,
+        "blockPromptStudioWeb.header.paddingInline `1.25rem`": 1,
+        "blockPromptStudioWeb.headerLeft.gap `0.75rem`": 1,
+        "blockPromptStudioWeb.helperText.fontSize `0.75rem`": 1,
+        "blockPromptStudioWeb.helperText.marginTop `0.75rem`": 1,
+        "blockPromptStudioWeb.leftPane.paddingBottom `1.25rem`": 1,
+        "blockPromptStudioWeb.leftPane.paddingInline `1.25rem`": 1,
+        "blockPromptStudioWeb.leftPane.paddingTop `1rem`": 1,
+        "blockPromptStudioWeb.modelDot.borderRadius `9999px`": 1,
+        "blockPromptStudioWeb.modelDot.height `0.5rem`": 1,
+        "blockPromptStudioWeb.modelDot.width `0.5rem`": 1,
+        "blockPromptStudioWeb.noteText.fontSize `0.75rem`": 1,
+        "blockPromptStudioWeb.noteText.gap `0.5rem`": 1,
+        "blockPromptStudioWeb.noteText.marginTop `0.75rem`": 1,
+        "blockPromptStudioWeb.prodRow.gap `0.5rem`": 1,
+        "blockPromptStudioWeb.prodRow.marginTop `1rem`": 1,
+        "blockPromptStudioWeb.replyBox.borderRadius `0.75rem`": 1,
+        "blockPromptStudioWeb.replyBox.gap `0.5rem`": 1,
+        "blockPromptStudioWeb.replyBox.marginTop `1rem`": 1,
+        "blockPromptStudioWeb.replyBox.minHeight `127px`": 1,
+        "blockPromptStudioWeb.replyBox.padding `0.75rem`": 1,
+        "blockPromptStudioWeb.replyHeader.fontSize `0.75rem`": 1,
+        "blockPromptStudioWeb.replyHeader.gap `0.75rem`": 1,
+        "blockPromptStudioWeb.replyModel.gap `0.375rem`": 1,
+        "blockPromptStudioWeb.replyText.fontSize `0.9375rem`": 1,
+        "blockPromptStudioWeb.replyText.lineHeight `1.4375rem`": 1,
+        "blockPromptStudioWeb.rightPane.padding `1.25rem`": 1,
+        "blockPromptStudioWeb.runRow.gap `0.75rem`": 1,
+        "blockPromptStudioWeb.runRow.marginTop `1rem`": 1,
+        "blockPromptStudioWeb.sectionTitle.fontSize `0.875rem`": 1,
+        "blockPromptStudioWeb.sectionTitle.fontWeight `500`": 1,
+        "blockPromptStudioWeb.shortcutHint.fontSize `0.75rem`": 1,
+        "blockPromptStudioWeb.shortcutHint.gap `0.375rem`": 1,
+        "blockPromptStudioWeb.tabsControls.gap `0.75rem`": 1,
+        "blockPromptStudioWeb.tabsRow.gap `0.75rem`": 1,
+        "blockPromptStudioWeb.title.fontSize `1rem`": 1,
+        "blockPromptStudioWeb.title.fontWeight `600`": 1,
+        "blockPromptStudioWeb.tokenCount.fontSize `0.75rem`": 1,
+        "blockPromptStudioWeb.tokenCount.gap `0.25rem`": 1,
+        "blockPromptStudioWeb.varChip.borderRadius `0.25rem`": 1,
+        "blockPromptStudioWeb.varMenu.borderRadius `0.75rem`": 1,
+        "blockPromptStudioWeb.varMenu.boxShadow `0 10px 25px rgb(0 0 0 / 0.25)`": 1,
+        "blockPromptStudioWeb.varMenu.gap `0.125rem`": 1,
+        "blockPromptStudioWeb.varMenu.marginTop `0.25rem`": 1,
+        "blockPromptStudioWeb.varMenu.padding `0.25rem`": 1,
+        "blockPromptStudioWeb.varMenu.width `16rem`": 1,
+        "blockPromptStudioWeb.varOption.borderRadius `0.5rem`": 1,
+        "blockPromptStudioWeb.varOption.fontSize `0.75rem`": 1,
+        "blockPromptStudioWeb.varOption.paddingBlock `0.375rem`": 1,
+        "blockPromptStudioWeb.varOption.paddingInline `0.75rem`": 1,
+        "blockPromptStudioWeb.versionBtn.borderRadius `0.5rem`": 1,
+        "blockPromptStudioWeb.versionBtn.columnGap `0.75rem`": 1,
+        "blockPromptStudioWeb.versionBtn.gridTemplateColumns `2rem 1fr auto`": 1,
+        "blockPromptStudioWeb.versionBtn.height `52px`": 1,
+        "blockPromptStudioWeb.versionBtn.paddingInline `0.75rem`": 1,
+        "blockPromptStudioWeb.versionMeta.fontSize `0.75rem`": 1,
+        "blockPromptStudioWeb.versionNum.borderRadius `0.375rem`": 1,
+        "blockPromptStudioWeb.versionNum.fontSize `0.75rem`": 1,
+        "blockPromptStudioWeb.versionNum.fontWeight `600`": 1,
+        "blockPromptStudioWeb.versionNum.height `2rem`": 1,
+        "blockPromptStudioWeb.versionNum.width `2rem`": 1,
+        "blockPromptStudioWeb.versionSaved.fontSize `0.75rem`": 1,
+        "blockPromptStudioWeb.versionsList.gap `0.25rem`": 1,
+        "blockPromptStudioWeb.versionsList.marginTop `0.75rem`": 1,
+        "blockPromptStudioWeb.versionTitle.fontSize `0.875rem`": 1,
+        "blockPromptStudioWeb.versionTitle.fontWeight `600`": 1,
+        "blockPromptStudioWeb.versionTitle.maxWidth `4.6rem`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/block-release-readiness.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "blockReleaseReadinessWeb.actionsRow.gap `0.75rem`": 1,
+        "blockReleaseReadinessWeb.card.maxWidth `36rem`": 1,
+        "blockReleaseReadinessWeb.checkboxWrap.marginTop `0.125rem`": 1,
+        "blockReleaseReadinessWeb.footer.gap `1rem`": 1,
+        "blockReleaseReadinessWeb.footer.paddingBlock `1rem`": 1,
+        "blockReleaseReadinessWeb.footer.paddingInline `1.25rem`": 1,
+        "blockReleaseReadinessWeb.header.gap `0.75rem`": 1,
+        "blockReleaseReadinessWeb.header.paddingBlock `1rem`": 1,
+        "blockReleaseReadinessWeb.header.paddingInline `1.25rem`": 1,
+        "blockReleaseReadinessWeb.hint.fontSize `0.75rem`": 1,
+        "blockReleaseReadinessWeb.hint.gap `0.5rem`": 1,
+        "blockReleaseReadinessWeb.hint.lineHeight `1rem`": 1,
+        "blockReleaseReadinessWeb.initials.borderRadius `9999px`": 1,
+        "blockReleaseReadinessWeb.initials.fontSize `0.6875rem`": 1,
+        "blockReleaseReadinessWeb.initials.fontWeight `600`": 1,
+        "blockReleaseReadinessWeb.initials.height `1.75rem`": 1,
+        "blockReleaseReadinessWeb.initials.width `1.75rem`": 1,
+        "blockReleaseReadinessWeb.initialsStacked.boxShadow `0 0 0 2px var(--surface)`": 1,
+        "blockReleaseReadinessWeb.initialsStacked.marginLeft `-0.375rem`": 1,
+        "blockReleaseReadinessWeb.list.gap `0.125rem`": 1,
+        "blockReleaseReadinessWeb.list.paddingBlock `0.75rem`": 1,
+        "blockReleaseReadinessWeb.list.paddingInline `0.5rem`": 1,
+        "blockReleaseReadinessWeb.notifyRow.fontSize `0.875rem`": 1,
+        "blockReleaseReadinessWeb.notifyRow.gap `1rem`": 1,
+        "blockReleaseReadinessWeb.notifyRow.lineHeight `1.25rem`": 1,
+        "blockReleaseReadinessWeb.notifySub.fontSize `0.75rem`": 1,
+        "blockReleaseReadinessWeb.notifySub.lineHeight `1rem`": 1,
+        "blockReleaseReadinessWeb.notifyTitle.fontWeight `500`": 1,
+        "blockReleaseReadinessWeb.progressBar.height `0.375rem`": 1,
+        "blockReleaseReadinessWeb.progressHeader.fontSize `0.875rem`": 1,
+        "blockReleaseReadinessWeb.progressHeader.gap `0.75rem`": 1,
+        "blockReleaseReadinessWeb.progressHeader.lineHeight `1.25rem`": 1,
+        "blockReleaseReadinessWeb.progressSection.gap `0.5rem`": 1,
+        "blockReleaseReadinessWeb.progressSection.paddingInline `1.25rem`": 1,
+        "blockReleaseReadinessWeb.progressSection.paddingTop `1rem`": 1,
+        "blockReleaseReadinessWeb.progressTitle.fontWeight `500`": 1,
+        "blockReleaseReadinessWeb.rolloutHeader.fontSize `0.875rem`": 1,
+        "blockReleaseReadinessWeb.rolloutHeader.gap `0.75rem`": 1,
+        "blockReleaseReadinessWeb.rolloutHeader.lineHeight `1.25rem`": 1,
+        "blockReleaseReadinessWeb.rolloutStatus.gap `0.5rem`": 1,
+        "blockReleaseReadinessWeb.rolloutStatusDone.fontWeight `500`": 1,
+        "blockReleaseReadinessWeb.rolloutWrap.gap `0.5rem`": 1,
+        "blockReleaseReadinessWeb.rowBody.gap `0.125rem`": 1,
+        "blockReleaseReadinessWeb.rowDetail.fontSize `0.75rem`": 1,
+        "blockReleaseReadinessWeb.rowDetail.lineHeight `1rem`": 1,
+        "blockReleaseReadinessWeb.rowLabel.borderRadius `0.75rem`": 1,
+        "blockReleaseReadinessWeb.rowLabel.gap `0.75rem`": 1,
+        "blockReleaseReadinessWeb.rowLabel.paddingBlock `0.625rem`": 1,
+        "blockReleaseReadinessWeb.rowLabel.paddingInline `0.75rem`": 1,
+        "blockReleaseReadinessWeb.rowTitle.fontSize `0.875rem`": 1,
+        "blockReleaseReadinessWeb.rowTitle.fontWeight `500`": 1,
+        "blockReleaseReadinessWeb.rowTitle.lineHeight `1.25rem`": 1,
+        "blockReleaseReadinessWeb.subtitle.fontSize `0.875rem`": 1,
+        "blockReleaseReadinessWeb.subtitle.lineHeight `1.25rem`": 1,
+        "blockReleaseReadinessWeb.title.fontSize `1rem`": 1,
+        "blockReleaseReadinessWeb.title.fontWeight `600`": 1,
+        "blockReleaseReadinessWeb.title.lineHeight `1.5rem`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/block-reply.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "blockReplyWeb.citeButton.transform `translateY(-0.45em)`": 1,
+        "blockReplyWeb.code.lineHeight `1.65`": 1,
+        "blockReplyWeb.sendOn.backgroundColor `color-mix(in oklab, var(--accent) 35%, transparent)`": 1,
+        "blockReplyWeb.sendOn.color `color-mix(in oklab, var(--on-accent) 60%, transparent)`": 1,
+        "blockReplyWeb.stackRing.boxShadow `0 0 0 2px var(--surface)`": 1,
+        "blockReplyWeb.tight.letterSpacing `-0.02em`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/block-research-run.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "blockResearchRunWeb.actionsRow.gap `0.5rem`": 1,
+        "blockResearchRunWeb.actionsRow.marginTop `1.25rem`": 1,
+        "blockResearchRunWeb.answerSection.marginTop `1.25rem`": 1,
+        "blockResearchRunWeb.answerSection.minHeight `9.75rem`": 1,
+        "blockResearchRunWeb.answerText.fontSize `0.9375rem`": 1,
+        "blockResearchRunWeb.answerText.lineHeight `1.8125rem`": 1,
+        "blockResearchRunWeb.boxInput.height `2.5rem`": 1,
+        "blockResearchRunWeb.boxRow.gap `0.5rem`": 1,
+        "blockResearchRunWeb.boxRow.paddingTop `1.5rem`": 1,
+        "blockResearchRunWeb.card.paddingBottom `1.25rem`": 1,
+        "blockResearchRunWeb.card.paddingInline `1.25rem`": 1,
+        "blockResearchRunWeb.card.paddingTop `1.5rem`": 1,
+        "blockResearchRunWeb.caret.borderRadius `1px`": 1,
+        "blockResearchRunWeb.caret.height `1rem`": 1,
+        "blockResearchRunWeb.caret.width `0.375rem`": 1,
+        "blockResearchRunWeb.chipsRow.gap `0.5rem`": 1,
+        "blockResearchRunWeb.chipsRow.marginTop `1.25rem`": 1,
+        "blockResearchRunWeb.citeChip.borderRadius `9999px`": 1,
+        "blockResearchRunWeb.citeChip.fontSize `0.6875rem`": 1,
+        "blockResearchRunWeb.citeChip.fontWeight `600`": 1,
+        "blockResearchRunWeb.citeChip.height `1.25rem`": 1,
+        "blockResearchRunWeb.citeChip.lineHeight `1`": 1,
+        "blockResearchRunWeb.citeChip.marginInline `0.125rem`": 1,
+        "blockResearchRunWeb.citeChip.width `1.25rem`": 1,
+        "blockResearchRunWeb.question.fontSize `1.125rem`": 1,
+        "blockResearchRunWeb.question.fontWeight `600`": 1,
+        "blockResearchRunWeb.question.lineHeight `1.75rem`": 1,
+        "blockResearchRunWeb.sourceRowBtn.borderRadius `0.5rem`": 1,
+        "blockResearchRunWeb.sourceRowBtn.gap `0.75rem`": 1,
+        "blockResearchRunWeb.sourceRowBtn.paddingBlock `0.5rem`": 1,
+        "blockResearchRunWeb.sourceRowBtn.paddingInline `0.5rem`": 1,
+        "blockResearchRunWeb.sourceRowKind.fontSize `0.75rem`": 1,
+        "blockResearchRunWeb.sourceRowKind.lineHeight `1rem`": 1,
+        "blockResearchRunWeb.sourceRowTitle.fontSize `0.875rem`": 1,
+        "blockResearchRunWeb.sourceRowTitle.lineHeight `1.25rem`": 1,
+        "blockResearchRunWeb.sourcesCountLabel.fontSize `0.875rem`": 1,
+        "blockResearchRunWeb.sourcesCountLabel.lineHeight `1.25rem`": 1,
+        "blockResearchRunWeb.sourcesCountNum.fontSize `1.875rem`": 1,
+        "blockResearchRunWeb.sourcesCountNum.fontWeight `600`": 1,
+        "blockResearchRunWeb.sourcesCountNum.lineHeight `2rem`": 1,
+        "blockResearchRunWeb.sourcesCountRow.gap `0.375rem`": 1,
+        "blockResearchRunWeb.sourcesGrid.columnGap `1.5rem`": 1,
+        "blockResearchRunWeb.sourcesGrid.marginInline `-0.5rem`": 1,
+        "blockResearchRunWeb.sourcesGrid.marginTop `0.5rem`": 1,
+        "blockResearchRunWeb.sourcesHeading.fontSize `0.75rem`": 1,
+        "blockResearchRunWeb.sourcesHeading.lineHeight `1rem`": 1,
+        "blockResearchRunWeb.sourcesPanel.padding `1rem`": 1,
+        "blockResearchRunWeb.sourcesPanel.width `13rem`": 1,
+        "blockResearchRunWeb.sourcesSection.marginTop `1.25rem`": 1,
+        "blockResearchRunWeb.sourcesTiles.gap `0.25rem`": 1,
+        "blockResearchRunWeb.sourcesTiles.marginTop `0.5rem`": 1,
+        "blockResearchRunWeb.sourceTile.borderRadius `5px`": 1,
+        "blockResearchRunWeb.sourceTile.color `#000000b3`": 1,
+        "blockResearchRunWeb.sourceTile.fontSize `0.6875rem`": 1,
+        "blockResearchRunWeb.sourceTile.fontWeight `600`": 1,
+        "blockResearchRunWeb.sourceTile.height `1.25rem`": 1,
+        "blockResearchRunWeb.sourceTile.width `1.25rem`": 1,
+        "blockResearchRunWeb.sourceTileActive.boxShadow `0 0 0 1px var(--fg)`": 1,
+        "blockResearchRunWeb.statusControls.gap `0.5rem`": 1,
+        "blockResearchRunWeb.statusDot.borderRadius `9999px`": 1,
+        "blockResearchRunWeb.statusDot.height `0.5rem`": 1,
+        "blockResearchRunWeb.statusDot.width `0.5rem`": 1,
+        "blockResearchRunWeb.statusDotRunning.backgroundColor `#60a5fa`": 1,
+        "blockResearchRunWeb.statusRow.gap `1rem`": 1,
+        "blockResearchRunWeb.statusRow.marginTop `0.75rem`": 1,
+        "blockResearchRunWeb.statusTextWrap.fontSize `0.875rem`": 1,
+        "blockResearchRunWeb.statusTextWrap.gap `0.5rem`": 1,
+        "blockResearchRunWeb.statusTextWrap.lineHeight `1.25rem`": 1,
+        "blockResearchRunWeb.stepDot.backgroundColor `#60a5fa`": 1,
+        "blockResearchRunWeb.stepDot.borderRadius `9999px`": 1,
+        "blockResearchRunWeb.stepDot.height `0.375rem`": 1,
+        "blockResearchRunWeb.stepDot.width `0.375rem`": 1,
+        "blockResearchRunWeb.stepIcon.borderRadius `9999px`": 1,
+        "blockResearchRunWeb.stepIcon.height `1.25rem`": 1,
+        "blockResearchRunWeb.stepIcon.width `1.25rem`": 1,
+        "blockResearchRunWeb.stepIconDone.backgroundColor `color-mix(in oklch, var(--success-fg) 20%, transparent)`": 1,
+        "blockResearchRunWeb.stepIconDone.borderColor `color-mix(in oklch, var(--success-fg) 30%, transparent)`": 1,
+        "blockResearchRunWeb.stepLabel.fontSize `0.875rem`": 1,
+        "blockResearchRunWeb.stepLabel.lineHeight `1.25rem`": 1,
+        "blockResearchRunWeb.stepMetric.fontSize `0.75rem`": 1,
+        "blockResearchRunWeb.stepMetric.lineHeight `1rem`": 1,
+        "blockResearchRunWeb.stepRow.gap `0.75rem`": 1,
+        "blockResearchRunWeb.stepRow.height `2rem`": 1,
+        "blockResearchRunWeb.stepsBox.borderRadius `0.75rem`": 1,
+        "blockResearchRunWeb.stepsBox.marginTop `1.25rem`": 1,
+        "blockResearchRunWeb.stepsList.padding `1rem`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/block-roles-permissions.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "blockRolesPermissionsWeb.avatarCircle.borderRadius `9999px`": 1,
+        "blockRolesPermissionsWeb.avatarCircle.borderWidth `2px`": 1,
+        "blockRolesPermissionsWeb.avatarCircle.fontSize `10px`": 1,
+        "blockRolesPermissionsWeb.avatarCircle.height `1.75rem`": 1,
+        "blockRolesPermissionsWeb.avatarCircle.width `1.75rem`": 1,
+        "blockRolesPermissionsWeb.avatarExtra.fontSize `0.75rem`": 1,
+        "blockRolesPermissionsWeb.avatarItem.borderRadius `9999px`": 1,
+        "blockRolesPermissionsWeb.avatarItem.boxShadow `0 0 0 2px var(--surface)`": 1,
+        "blockRolesPermissionsWeb.avatarOverlap.marginLeft `-0.5rem`": 1,
+        "blockRolesPermissionsWeb.barText.fontSize `0.875rem`": 1,
+        "blockRolesPermissionsWeb.box.borderRadius `4px`": 1,
+        "blockRolesPermissionsWeb.box.borderWidth `1px`": 1,
+        "blockRolesPermissionsWeb.box.height `1rem`": 1,
+        "blockRolesPermissionsWeb.box.transitionDuration `150ms`": 1,
+        "blockRolesPermissionsWeb.box.width `1rem`": 1,
+        "blockRolesPermissionsWeb.cellBtn.height `2rem`": 1,
+        "blockRolesPermissionsWeb.cellBtn.width `2rem`": 1,
+        "blockRolesPermissionsWeb.chevron.transitionDuration `200ms`": 1,
+        "blockRolesPermissionsWeb.dotChanged.backgroundColor `#fb923c`": 1,
+        "blockRolesPermissionsWeb.dotChanged.borderRadius `9999px`": 1,
+        "blockRolesPermissionsWeb.dotChanged.height `0.375rem`": 1,
+        "blockRolesPermissionsWeb.dotChanged.right `0.25rem`": 1,
+        "blockRolesPermissionsWeb.dotChanged.top `0.25rem`": 1,
+        "blockRolesPermissionsWeb.dotChanged.width `0.375rem`": 1,
+        "blockRolesPermissionsWeb.groupBtn.fontSize `0.875rem`": 1,
+        "blockRolesPermissionsWeb.groupBtn.height `41px`": 1,
+        "blockRolesPermissionsWeb.headerRow.borderBottomWidth `1px`": 1,
+        "blockRolesPermissionsWeb.noticeBar.borderTopWidth `1px`": 1,
+        "blockRolesPermissionsWeb.noticeBar.fontSize `0.875rem`": 1,
+        "blockRolesPermissionsWeb.ownerBadge.fontSize `0.875rem`": 1,
+        "blockRolesPermissionsWeb.peopleCount.fontSize `0.75rem`": 1,
+        "blockRolesPermissionsWeb.permColHead.fontSize `0.75rem`": 1,
+        "blockRolesPermissionsWeb.permColLabel.paddingTop `0.375rem`": 1,
+        "blockRolesPermissionsWeb.permTh.fontSize `0.875rem`": 1,
+        "blockRolesPermissionsWeb.permTh.height `41px`": 1,
+        "blockRolesPermissionsWeb.roleTrigger.fontSize `0.875rem`": 1,
+        "blockRolesPermissionsWeb.roleTrigger.maxWidth `8.5rem`": 1,
+        "blockRolesPermissionsWeb.stickyBar.borderTopWidth `1px`": 1,
+        "blockRolesPermissionsWeb.table.minWidth `40rem`": 1,
+        "blockRolesPermissionsWeb.trRule.borderBottomWidth `1px`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/block-search-results.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "blockSearchResultsWeb.countText.fontSize `0.875rem`": 1,
+        "blockSearchResultsWeb.emptyBox.paddingBlock `4rem`": 1,
+        "blockSearchResultsWeb.emptySub.fontSize `0.875rem`": 1,
+        "blockSearchResultsWeb.emptyTitle.fontSize `0.875rem`": 1,
+        "blockSearchResultsWeb.facetLabel.fontSize `0.875rem`": 1,
+        "blockSearchResultsWeb.facetLabel.minHeight `2.25rem`": 1,
+        "blockSearchResultsWeb.fieldset.gap `2px`": 1,
+        "blockSearchResultsWeb.legend.fontSize `0.75rem`": 1,
+        "blockSearchResultsWeb.mainGrid.gridTemplateColumns `13rem 1fr 19rem`": 1,
+        "blockSearchResultsWeb.mainGrid.gridTemplateColumns `13rem 1fr`": 1,
+        "blockSearchResultsWeb.markHit.borderRadius `2px`": 1,
+        "blockSearchResultsWeb.markHit.paddingInline `2px`": 1,
+        "blockSearchResultsWeb.mutedXs.fontSize `0.75rem`": 1,
+        "blockSearchResultsWeb.openBtn.fontSize `0.875rem`": 1,
+        "blockSearchResultsWeb.openBtn.height `2.25rem`": 1,
+        "blockSearchResultsWeb.previewBody.fontSize `0.875rem`": 1,
+        "blockSearchResultsWeb.previewCol.borderLeftWidth `1px`": 1,
+        "blockSearchResultsWeb.previewCol.borderTopWidth `1px`": 1,
+        "blockSearchResultsWeb.previewKicker.fontSize `0.75rem`": 1,
+        "blockSearchResultsWeb.previewTitle.fontSize `1rem`": 1,
+        "blockSearchResultsWeb.resultBlurb.fontSize `0.875rem`": 1,
+        "blockSearchResultsWeb.resultCopy.gap `2px`": 1,
+        "blockSearchResultsWeb.resultIcon.marginTop `2px`": 1,
+        "blockSearchResultsWeb.resultMeta.fontSize `0.75rem`": 1,
+        "blockSearchResultsWeb.resultTitle.fontSize `0.875rem`": 1,
+        "blockSearchResultsWeb.searchInput.fontSize `1rem`": 1,
+        "blockSearchResultsWeb.searchInput.height `2.5rem`": 1,
+        "blockSearchResultsWeb.sidebar.borderBottomWidth `1px`": 1,
+        "blockSearchResultsWeb.sidebar.borderRightWidth `1px`": 1,
+        "blockSearchResultsWeb.slashKbd.borderRadius `0.25rem`": 1,
+        "blockSearchResultsWeb.slashKbd.borderWidth `1px`": 1,
+        "blockSearchResultsWeb.slashKbd.fontSize `0.75rem`": 1,
+        "blockSearchResultsWeb.slashSlot.width `2.25rem`": 1,
+        "blockSearchResultsWeb.sortGroup.borderRadius `9999px`": 1,
+        "blockSearchResultsWeb.sortItem.borderRadius `9999px`": 1,
+        "blockSearchResultsWeb.sortItem.fontSize `0.875rem`": 1,
+        "blockSearchResultsWeb.sortItem.minHeight `2.25rem`": 1,
+        "blockSearchResultsWeb.suggestionItem.fontSize `0.875rem`": 1,
+        "blockSearchResultsWeb.suggestionItem.lineHeight `1.25rem`": 1,
+        "blockSearchResultsWeb.suggestions.borderWidth `1px`": 1,
+        "blockSearchResultsWeb.suggestions.gap `2px`": 1,
+        "blockSearchResultsWeb.topBar.borderBottomWidth `1px`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/block-seat-manager.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "blockSeatManagerWeb.avatarFallback.color `#ffffff`": 1,
+        "blockSeatManagerWeb.avatarFallback.fontSize `11px`": 1,
+        "blockSeatManagerWeb.avatarOverlap.marginLeft `-0.375rem`": 1,
+        "blockSeatManagerWeb.avatarRoot.boxShadow `0 0 0 2px var(--bg)`": 1,
+        "blockSeatManagerWeb.avatarRoot.height `2rem`": 1,
+        "blockSeatManagerWeb.avatarRoot.width `2rem`": 1,
+        "blockSeatManagerWeb.card.maxWidth `36rem`": 1,
+        "blockSeatManagerWeb.chip.height `1.5rem`": 1,
+        "blockSeatManagerWeb.chip.width `1.125rem`": 1,
+        "blockSeatManagerWeb.chipInvited.backgroundColor `#fb923c`": 1,
+        "blockSeatManagerWeb.chipMember.backgroundColor `#1d4ed8`": 1,
+        "blockSeatManagerWeb.chipOpen.borderWidth `1px`": 1,
+        "blockSeatManagerWeb.dueRow.fontSize `0.875rem`": 1,
+        "blockSeatManagerWeb.dueRow.lineHeight `1.25rem`": 1,
+        "blockSeatManagerWeb.extraCount.fontSize `0.75rem`": 1,
+        "blockSeatManagerWeb.fromRow.fontSize `0.875rem`": 1,
+        "blockSeatManagerWeb.fromRow.lineHeight `1.25rem`": 1,
+        "blockSeatManagerWeb.headerSub.fontSize `0.875rem`": 1,
+        "blockSeatManagerWeb.headerSub.lineHeight `1.25rem`": 1,
+        "blockSeatManagerWeb.headerTitle.fontSize `1.125rem`": 1,
+        "blockSeatManagerWeb.headerTitle.lineHeight `1.75rem`": 1,
+        "blockSeatManagerWeb.inviteBadge.backgroundColor `#fb923c`": 1,
+        "blockSeatManagerWeb.inviteBadge.borderRadius `9999px`": 1,
+        "blockSeatManagerWeb.inviteBadge.color `#ffffff`": 1,
+        "blockSeatManagerWeb.inviteBadge.height `2rem`": 1,
+        "blockSeatManagerWeb.inviteBadge.width `2rem`": 1,
+        "blockSeatManagerWeb.inviteEmail.fontSize `0.875rem`": 1,
+        "blockSeatManagerWeb.inviteEmail.lineHeight `1.25rem`": 1,
+        "blockSeatManagerWeb.invitesTitle.fontSize `0.875rem`": 1,
+        "blockSeatManagerWeb.invitesTitle.lineHeight `1.25rem`": 1,
+        "blockSeatManagerWeb.legendDot.borderRadius `9999px`": 1,
+        "blockSeatManagerWeb.legendDot.height `0.5rem`": 1,
+        "blockSeatManagerWeb.legendDot.width `0.5rem`": 1,
+        "blockSeatManagerWeb.legendRow.fontSize `0.75rem`": 1,
+        "blockSeatManagerWeb.legendRow.lineHeight `1rem`": 1,
+        "blockSeatManagerWeb.noticeText.fontSize `0.75rem`": 1,
+        "blockSeatManagerWeb.noticeText.lineHeight `1rem`": 1,
+        "blockSeatManagerWeb.reviewBox.borderWidth `1px`": 1,
+        "blockSeatManagerWeb.reviewText.fontSize `0.875rem`": 1,
+        "blockSeatManagerWeb.reviewText.lineHeight `1.25rem`": 1,
+        "blockSeatManagerWeb.seatHint.fontSize `0.75rem`": 1,
+        "blockSeatManagerWeb.seatHint.lineHeight `1rem`": 1,
+        "blockSeatManagerWeb.seatInput.fontSize `1rem`": 1,
+        "blockSeatManagerWeb.seatInput.height `2.5rem`": 1,
+        "blockSeatManagerWeb.seatInput.width `8rem`": 1,
+        "blockSeatManagerWeb.seatLabel.fontSize `0.875rem`": 1,
+        "blockSeatManagerWeb.seatLabel.lineHeight `1.25rem`": 1,
+        "blockSeatManagerWeb.usedText.fontSize `0.875rem`": 1,
+        "blockSeatManagerWeb.usedText.lineHeight `1.25rem`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/block-seat-map.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "blockSeatMapWeb.bookBtn.height `2.25rem`": 1,
+        "blockSeatMapWeb.calendarBadge.height `2.75rem`": 1,
+        "blockSeatMapWeb.calendarBadge.width `2.75rem`": 1,
+        "blockSeatMapWeb.emptyCopy.fontSize `0.875rem`": 1,
+        "blockSeatMapWeb.emptyCopy.lineHeight `1.25rem`": 1,
+        "blockSeatMapWeb.emptyCopy.maxWidth `15rem`": 1,
+        "blockSeatMapWeb.headerRow.borderBottomWidth `1px`": 1,
+        "blockSeatMapWeb.holdTimer.fontSize `0.875rem`": 1,
+        "blockSeatMapWeb.holdTimer.lineHeight `1.25rem`": 1,
+        "blockSeatMapWeb.layoutGrid.gridTemplateColumns `1fr 19rem`": 1,
+        "blockSeatMapWeb.legend.fontSize `0.75rem`": 1,
+        "blockSeatMapWeb.legend.lineHeight `1rem`": 1,
+        "blockSeatMapWeb.legendSvg.height `1rem`": 1,
+        "blockSeatMapWeb.legendSvg.width `1rem`": 1,
+        "blockSeatMapWeb.mapBox.borderWidth `1px`": 1,
+        "blockSeatMapWeb.mapCol.borderTopWidth `1px`": 1,
+        "blockSeatMapWeb.panel.borderLeftWidth `1px`": 1,
+        "blockSeatMapWeb.panel.borderTopWidth `1px`": 1,
+        "blockSeatMapWeb.panelTitle.fontSize `0.875rem`": 1,
+        "blockSeatMapWeb.panelTitle.lineHeight `1.25rem`": 1,
+        "blockSeatMapWeb.pickList.borderBottomWidth `1px`": 1,
+        "blockSeatMapWeb.pickRow.fontSize `0.875rem`": 1,
+        "blockSeatMapWeb.pickRow.lineHeight `1.25rem`": 1,
+        "blockSeatMapWeb.pickRowRule.borderTopWidth `1px`": 1,
+        "blockSeatMapWeb.removeBtn.height `1.5rem`": 1,
+        "blockSeatMapWeb.removeBtn.width `1.5rem`": 1,
+        "blockSeatMapWeb.statusText.fontSize `0.875rem`": 1,
+        "blockSeatMapWeb.statusText.lineHeight `1.25rem`": 1,
+        "blockSeatMapWeb.statusText.minHeight `1.25rem`": 1,
+        "blockSeatMapWeb.svgLabel.fontSize `12px`": 1,
+        "blockSeatMapWeb.tierButton.fontSize `0.875rem`": 1,
+        "blockSeatMapWeb.tierDot.borderRadius `9999px`": 1,
+        "blockSeatMapWeb.tierDot.height `0.625rem`": 1,
+        "blockSeatMapWeb.tierDot.width `0.625rem`": 1,
+        "blockSeatMapWeb.tooltipText.fontSize `12px`": 1,
+        "blockSeatMapWeb.totalAmount.fontSize `1.125rem`": 1,
+        "blockSeatMapWeb.totals.fontSize `0.875rem`": 1,
+        "blockSeatMapWeb.totals.lineHeight `1.25rem`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/block-security-settings.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "blockSecuritySettingsWeb.backupGrid.fontSize `0.875rem`": 1,
+        "blockSecuritySettingsWeb.codeInput.fontSize `1rem`": 1,
+        "blockSecuritySettingsWeb.codeInput.letterSpacing `0.1em`": 1,
+        "blockSecuritySettingsWeb.codeInput.width `8rem`": 1,
+        "blockSecuritySettingsWeb.deviceBadgeIcon.height `2.25rem`": 1,
+        "blockSecuritySettingsWeb.deviceBadgeIcon.width `2.25rem`": 1,
+        "blockSecuritySettingsWeb.deviceMeta.fontSize `0.75rem`": 1,
+        "blockSecuritySettingsWeb.deviceMeta.lineHeight `1rem`": 1,
+        "blockSecuritySettingsWeb.deviceRow.paddingBlock `0.9rem`": 1,
+        "blockSecuritySettingsWeb.deviceRule.borderTopWidth `1px`": 1,
+        "blockSecuritySettingsWeb.devicesTitle.fontSize `0.875rem`": 1,
+        "blockSecuritySettingsWeb.devicesTitle.lineHeight `1.25rem`": 1,
+        "blockSecuritySettingsWeb.errorText.fontSize `0.75rem`": 1,
+        "blockSecuritySettingsWeb.errorText.lineHeight `1rem`": 1,
+        "blockSecuritySettingsWeb.fieldLabel.fontSize `0.875rem`": 1,
+        "blockSecuritySettingsWeb.fieldLabel.lineHeight `1.25rem`": 1,
+        "blockSecuritySettingsWeb.formText.fontSize `0.875rem`": 1,
+        "blockSecuritySettingsWeb.formText.lineHeight `1.25rem`": 1,
+        "blockSecuritySettingsWeb.headerCol.gap `0.125rem`": 1,
+        "blockSecuritySettingsWeb.hintText.fontSize `0.75rem`": 1,
+        "blockSecuritySettingsWeb.hintText.lineHeight `1rem`": 1,
+        "blockSecuritySettingsWeb.methodBlurb.fontSize `0.75rem`": 1,
+        "blockSecuritySettingsWeb.methodBlurb.lineHeight `1rem`": 1,
+        "blockSecuritySettingsWeb.methodCard.borderWidth `1px`": 1,
+        "blockSecuritySettingsWeb.methodTitle.fontSize `0.875rem`": 1,
+        "blockSecuritySettingsWeb.methodTitle.lineHeight `1.25rem`": 1,
+        "blockSecuritySettingsWeb.monoInline.fontSize `0.875rem`": 1,
+        "blockSecuritySettingsWeb.passwordForm.borderWidth `1px`": 1,
+        "blockSecuritySettingsWeb.pill.borderRadius `9999px`": 1,
+        "blockSecuritySettingsWeb.pill.fontSize `0.75rem`": 1,
+        "blockSecuritySettingsWeb.pill.lineHeight `1rem`": 1,
+        "blockSecuritySettingsWeb.pill.paddingBlock `0.125rem`": 1,
+        "blockSecuritySettingsWeb.qrFrame.backgroundColor `#ffffff`": 1,
+        "blockSecuritySettingsWeb.qrSvg.height `9rem`": 1,
+        "blockSecuritySettingsWeb.qrSvg.width `9rem`": 1,
+        "blockSecuritySettingsWeb.row.minHeight `4.1rem`": 1,
+        "blockSecuritySettingsWeb.rowBlurb.fontSize `0.875rem`": 1,
+        "blockSecuritySettingsWeb.rowBlurb.lineHeight `1.25rem`": 1,
+        "blockSecuritySettingsWeb.rowIcon.height `2.5rem`": 1,
+        "blockSecuritySettingsWeb.rowIcon.width `2.5rem`": 1,
+        "blockSecuritySettingsWeb.rowTitle.fontSize `0.875rem`": 1,
+        "blockSecuritySettingsWeb.rowTitle.lineHeight `1.25rem`": 1,
+        "blockSecuritySettingsWeb.setupBox.borderWidth `1px`": 1,
+        "blockSecuritySettingsWeb.setupBox.gridTemplateColumns `11.5rem 1fr`": 1,
+        "blockSecuritySettingsWeb.statusRow.fontSize `0.875rem`": 1,
+        "blockSecuritySettingsWeb.statusRow.lineHeight `1.25rem`": 1,
+        "blockSecuritySettingsWeb.stepCircle.borderRadius `9999px`": 1,
+        "blockSecuritySettingsWeb.stepCircle.borderWidth `1px`": 1,
+        "blockSecuritySettingsWeb.stepCircle.fontSize `0.75rem`": 1,
+        "blockSecuritySettingsWeb.stepCircle.height `22px`": 1,
+        "blockSecuritySettingsWeb.stepCircle.width `22px`": 1,
+        "blockSecuritySettingsWeb.stepItem.fontSize `0.875rem`": 1,
+        "blockSecuritySettingsWeb.stepItem.lineHeight `1.25rem`": 1,
+        "blockSecuritySettingsWeb.stepPrompt.fontSize `0.875rem`": 1,
+        "blockSecuritySettingsWeb.stepPrompt.lineHeight `1.25rem`": 1,
+        "blockSecuritySettingsWeb.strengthBar.borderRadius `9999px`": 1,
+        "blockSecuritySettingsWeb.strengthBar.height `0.25rem`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/block-selection-toolbar.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "blockSelectionToolbarWeb.bar.borderRadius `9999px`": 1,
+        "blockSelectionToolbarWeb.bar.borderWidth `1px`": 1,
+        "blockSelectionToolbarWeb.barAction.borderRadius `9999px`": 1,
+        "blockSelectionToolbarWeb.barDivider.width `1px`": 1,
+        "blockSelectionToolbarWeb.chip.borderRadius `9999px`": 1,
+        "blockSelectionToolbarWeb.clearButton.borderRadius `9999px`": 1,
+        "blockSelectionToolbarWeb.header.borderBottomWidth `1px`": 1,
+        "blockSelectionToolbarWeb.selectAllBar.borderBottomWidth `1px`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/block-settings-command.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "blockSettingsCommandWeb.nav.borderRightWidth `1px`": 1,
+        "blockSettingsCommandWeb.nav.width `12.5rem`": 1,
+        "blockSettingsCommandWeb.pane.height `28rem`": 1,
+        "blockSettingsCommandWeb.searchTrigger.borderWidth `1px`": 1,
+        "blockSettingsCommandWeb.segmentItem.borderRadius `9999px`": 1,
+        "blockSettingsCommandWeb.segmentRoot.borderRadius `9999px`": 1,
+        "blockSettingsCommandWeb.slashKbd.borderWidth `1px`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/block-settings-page.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "blockSettingsPageWeb.avatarNone.borderRadius `9999px`": 1,
+        "blockSettingsPageWeb.avatarNone.borderWidth `1px`": 1,
+        "blockSettingsPageWeb.avatarSet.borderRadius `9999px`": 1,
+        "blockSettingsPageWeb.avatarSet.color `#08090a`": 1,
+        "blockSettingsPageWeb.navPane.borderBottomWidth `1px`": 1,
+        "blockSettingsPageWeb.navPane.borderRightWidth `1px`": 1,
+        "blockSettingsPageWeb.saveBar.borderWidth `1px`": 1,
+        "blockSettingsPageWeb.saveBar.maxWidth `32rem`": 1,
+        "blockSettingsPageWeb.savedNotice.borderWidth `1px`": 1,
+        "blockSettingsPageWeb.tabsRoot.gridTemplateColumns `13rem minmax(0, 1fr)`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/block-sidebar-pages.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "blockSidebarPagesWeb.docsGrid.gridTemplateColumns `minmax(0, 1fr) 11rem`": 1,
+        "blockSidebarPagesWeb.mailGrid.gridTemplateColumns `17rem minmax(0, 1fr)`": 1,
+        "blockSidebarPagesWeb.mailList.borderBottomWidth `1px`": 1,
+        "blockSidebarPagesWeb.mailList.borderRightWidth `1px`": 1,
+        "blockSidebarPagesWeb.statsGrid.borderWidth `1px`": 1,
+        "blockSidebarPagesWeb.statsGrid.gap `1px`": 1,
+        "blockSidebarPagesWeb.unreadDot.borderRadius `9999px`": 1,
+        "blockSidebarPagesWeb.visitChip.borderRadius `9999px`": 1,
+        "blockSidebarPagesWeb.visitList.borderWidth `1px`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/block-sidebar.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "blockSidebarWeb.aside.transitionDuration `200ms`": 1,
+        "blockSidebarWeb.aside.width `15rem`": 1,
+        "blockSidebarWeb.asideFolded.width `3.75rem`": 1,
+        "blockSidebarWeb.brandBadge.borderWidth `2px`": 1,
+        "blockSidebarWeb.frame.borderWidth `1px`": 1,
+        "blockSidebarWeb.frame.height `34rem`": 1,
+        "blockSidebarWeb.headerRow.borderBottomWidth `1px`": 1,
+        "blockSidebarWeb.initialsBadge.borderRadius `9999px`": 1,
+        "blockSidebarWeb.initialsBadge.borderWidth `2px`": 1,
+        "blockSidebarWeb.navBadge.borderRadius `9999px`": 1,
+        "blockSidebarWeb.navChildren.borderLeftWidth `1px`": 1,
+        "blockSidebarWeb.navChildren.marginLeft `1.125rem`": 1,
+        "blockSidebarWeb.sheetHeader.borderBottomWidth `1px`": 1,
+        "blockSidebarWeb.sheetPanel.borderRightWidth `1px`": 1,
+        "blockSidebarWeb.topBar.borderBottomWidth `1px`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/block-smart-scheduler.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "blockSmartSchedulerWeb.axis.fontSize `0.75rem`": 1,
+        "blockSmartSchedulerWeb.bestPill.fontSize `0.75rem`": 1,
+        "blockSmartSchedulerWeb.busyBar.borderRadius `3px`": 1,
+        "blockSmartSchedulerWeb.busyBar.bottom `2px`": 1,
+        "blockSmartSchedulerWeb.busyBar.top `2px`": 1,
+        "blockSmartSchedulerWeb.checking.fontSize `0.75rem`": 1,
+        "blockSmartSchedulerWeb.chip.borderWidth `1px`": 1,
+        "blockSmartSchedulerWeb.chip.fontSize `0.75rem`": 1,
+        "blockSmartSchedulerWeb.chipAvatar.borderWidth `2px`": 1,
+        "blockSmartSchedulerWeb.chipAvatar.fontSize `0.75rem`": 1,
+        "blockSmartSchedulerWeb.chipAvatar.fontWeight `600`": 1,
+        "blockSmartSchedulerWeb.chipAvatarOverlap.boxShadow `0 0 0 2px var(--surface)`": 1,
+        "blockSmartSchedulerWeb.chipAvatarOverlap.marginLeft `-0.375rem`": 1,
+        "blockSmartSchedulerWeb.conflict.fontSize `0.75rem`": 1,
+        "blockSmartSchedulerWeb.emptyText.fontSize `0.875rem`": 1,
+        "blockSmartSchedulerWeb.figcaption.fontSize `0.75rem`": 1,
+        "blockSmartSchedulerWeb.form.borderBottomWidth `1px`": 1,
+        "blockSmartSchedulerWeb.guestsRow.fontSize `0.875rem`": 1,
+        "blockSmartSchedulerWeb.inviteCard.borderWidth `1px`": 1,
+        "blockSmartSchedulerWeb.inviteFooter.borderTopWidth `1px`": 1,
+        "blockSmartSchedulerWeb.inviteSlot.fontSize `0.875rem`": 1,
+        "blockSmartSchedulerWeb.lanePerson.fontSize `0.75rem`": 1,
+        "blockSmartSchedulerWeb.linkRow.fontSize `0.875rem`": 1,
+        "blockSmartSchedulerWeb.queryInput.flex `1 1 15rem`": 1,
+        "blockSmartSchedulerWeb.queryInput.fontSize `1rem`": 1,
+        "blockSmartSchedulerWeb.sentStatus.fontSize `0.875rem`": 1,
+        "blockSmartSchedulerWeb.shell.maxWidth `42rem`": 1,
+        "blockSmartSchedulerWeb.slot.borderWidth `1px`": 1,
+        "blockSmartSchedulerWeb.slotReason.fontSize `0.75rem`": 1,
+        "blockSmartSchedulerWeb.slotTitle.fontSize `0.875rem`": 1,
+        "blockSmartSchedulerWeb.slotTitle.fontWeight `500`": 1,
+        "blockSmartSchedulerWeb.titleField.fontSize `0.75rem`": 1,
+        "blockSmartSchedulerWeb.titleInput.fontSize `1rem`": 1,
+        "blockSmartSchedulerWeb.windowBox.borderWidth `2px`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/block-spend-alert.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "blockSpendAlertWeb.barTick.width `1px`": 1,
+        "blockSpendAlertWeb.budgetInput.fontSize `1rem`": 1,
+        "blockSpendAlertWeb.budgetInput.width `6.875rem`": 1,
+        "blockSpendAlertWeb.budgetLabel.fontSize `0.875rem`": 1,
+        "blockSpendAlertWeb.budgetLabel.fontWeight `500`": 1,
+        "blockSpendAlertWeb.handleKnob.borderWidth `2px`": 1,
+        "blockSpendAlertWeb.handleLine.width `2px`": 1,
+        "blockSpendAlertWeb.legend.fontSize `0.75rem`": 1,
+        "blockSpendAlertWeb.legendLine.width `2px`": 1,
+        "blockSpendAlertWeb.previewBody.fontSize `0.875rem`": 1,
+        "blockSpendAlertWeb.previewBox.borderWidth `1px`": 1,
+        "blockSpendAlertWeb.previewTo.fontSize `0.75rem`": 1,
+        "blockSpendAlertWeb.resetHint.fontSize `0.75rem`": 1,
+        "blockSpendAlertWeb.rowDetail.fontSize `0.75rem`": 1,
+        "blockSpendAlertWeb.rowRule.borderBottomWidth `1px`": 1,
+        "blockSpendAlertWeb.rowTitle.fontSize `0.875rem`": 1,
+        "blockSpendAlertWeb.rowTitle.fontWeight `500`": 1,
+        "blockSpendAlertWeb.sectionHeading.fontSize `0.875rem`": 1,
+        "blockSpendAlertWeb.sectionHeading.fontWeight `500`": 1,
+        "blockSpendAlertWeb.statLabel.fontSize `0.875rem`": 1,
+        "blockSpendAlertWeb.statValue.fontSize `1.125rem`": 1,
+        "blockSpendAlertWeb.statValue.fontWeight `600`": 1,
+        "blockSpendAlertWeb.tickLabel.fontSize `0.75rem`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/block-support-conversation.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "blockSupportConversationWeb.avatar.fontSize `0.75rem`": 1,
+        "blockSupportConversationWeb.avatar.fontWeight `600`": 1,
+        "blockSupportConversationWeb.avatarLg.fontSize `0.875rem`": 1,
+        "blockSupportConversationWeb.bubble.fontSize `0.875rem`": 1,
+        "blockSupportConversationWeb.bubbleAgent.borderWidth `1px`": 1,
+        "blockSupportConversationWeb.composer.borderTopWidth `1px`": 1,
+        "blockSupportConversationWeb.dayLine.height `1px`": 1,
+        "blockSupportConversationWeb.daySep.fontSize `0.75rem`": 1,
+        "blockSupportConversationWeb.errorText.fontSize `0.75rem`": 1,
+        "blockSupportConversationWeb.msgImg.maxHeight `12rem`": 1,
+        "blockSupportConversationWeb.noteText.fontSize `0.75rem`": 1,
+        "blockSupportConversationWeb.preview.borderWidth `1px`": 1,
+        "blockSupportConversationWeb.previewName.fontSize `0.875rem`": 1,
+        "blockSupportConversationWeb.previewName.fontWeight `500`": 1,
+        "blockSupportConversationWeb.previewSize.fontSize `0.75rem`": 1,
+        "blockSupportConversationWeb.quickList.borderTopWidth `1px`": 1,
+        "blockSupportConversationWeb.resolvedHint.fontSize `0.75rem`": 1,
+        "blockSupportConversationWeb.scrollArea.boxShadow `inset 0 0 0 2px var(--focus)`": 1,
+        "blockSupportConversationWeb.scrollArea.height `26rem`": 1,
+        "blockSupportConversationWeb.seenLine.fontSize `0.75rem`": 1,
+        "blockSupportConversationWeb.senderLine.fontSize `0.75rem`": 1,
+        "blockSupportConversationWeb.senderName.fontWeight `500`": 1,
+        "blockSupportConversationWeb.textarea.maxHeight `8rem`": 1,
+        "blockSupportConversationWeb.typingBubble.borderWidth `1px`": 1,
+        "blockSupportConversationWeb.typingBubble.fontSize `0.75rem`": 1,
+        "blockSupportConversationWeb.typingDot.animation `pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/block-support-widget.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "blockSupportWidgetWeb.articleFooter.borderTopWidth `1px`": 1,
+        "blockSupportWidgetWeb.articleP.fontSize `0.875rem`": 1,
+        "blockSupportWidgetWeb.articleP.lineHeight `1.5`": 1,
+        "blockSupportWidgetWeb.avatar.fontSize `0.75rem`": 1,
+        "blockSupportWidgetWeb.avatar.fontWeight `600`": 1,
+        "blockSupportWidgetWeb.avatarBadge.bottom `-0.25rem`": 1,
+        "blockSupportWidgetWeb.avatarBadge.boxShadow `0 0 0 2px var(--surface)`": 1,
+        "blockSupportWidgetWeb.avatarBadge.right `-0.25rem`": 1,
+        "blockSupportWidgetWeb.avatarSm.fontSize `0.625rem`": 1,
+        "blockSupportWidgetWeb.bubble.fontSize `0.875rem`": 1,
+        "blockSupportWidgetWeb.bubbleAgent.borderWidth `1px`": 1,
+        "blockSupportWidgetWeb.chatCta.borderTopWidth `1px`": 1,
+        "blockSupportWidgetWeb.chatForm.borderTopWidth `1px`": 1,
+        "blockSupportWidgetWeb.chatInput.fontSize `0.875rem`": 1,
+        "blockSupportWidgetWeb.exportName.fontSize `0.875rem`": 1,
+        "blockSupportWidgetWeb.exportName.fontWeight `500`": 1,
+        "blockSupportWidgetWeb.exportWhen.fontSize `0.75rem`": 1,
+        "blockSupportWidgetWeb.greeting.fontSize `1rem`": 1,
+        "blockSupportWidgetWeb.greeting.fontWeight `600`": 1,
+        "blockSupportWidgetWeb.hitBlurb.fontSize `0.75rem`": 1,
+        "blockSupportWidgetWeb.hitButton.fontWeight `400`": 1,
+        "blockSupportWidgetWeb.hitTitle.fontSize `0.875rem`": 1,
+        "blockSupportWidgetWeb.hitTitle.fontWeight `500`": 1,
+        "blockSupportWidgetWeb.launcherBadge.boxShadow `0 0 0 2px var(--surface)`": 1,
+        "blockSupportWidgetWeb.launcherBadge.fontSize `0.75rem`": 1,
+        "blockSupportWidgetWeb.launcherBadge.fontWeight `500`": 1,
+        "blockSupportWidgetWeb.launcherBadge.right `-0.25rem`": 1,
+        "blockSupportWidgetWeb.launcherBadge.top `-0.25rem`": 1,
+        "blockSupportWidgetWeb.nav.borderBottomWidth `1px`": 1,
+        "blockSupportWidgetWeb.nav.fontSize `0.875rem`": 1,
+        "blockSupportWidgetWeb.navBrand.fontWeight `600`": 1,
+        "blockSupportWidgetWeb.navCurrent.fontWeight `500`": 1,
+        "blockSupportWidgetWeb.panel.borderWidth `1px`": 1,
+        "blockSupportWidgetWeb.panel.bottom `5.125rem`": 1,
+        "blockSupportWidgetWeb.panel.height `min(29.875rem, calc(100% - 6rem))`": 1,
+        "blockSupportWidgetWeb.panel.width `min(21.875rem, calc(100% - 2rem))`": 1,
+        "blockSupportWidgetWeb.panelHeader.borderBottomWidth `1px`": 1,
+        "blockSupportWidgetWeb.panelTitle.fontSize `0.875rem`": 1,
+        "blockSupportWidgetWeb.panelTitle.fontWeight `600`": 1,
+        "blockSupportWidgetWeb.searchInput.fontSize `0.875rem`": 1,
+        "blockSupportWidgetWeb.shell.borderWidth `1px`": 1,
+        "blockSupportWidgetWeb.shell.height `36rem`": 1,
+        "blockSupportWidgetWeb.statusText.fontSize `0.75rem`": 1,
+        "blockSupportWidgetWeb.typingBubble.borderWidth `1px`": 1,
+        "blockSupportWidgetWeb.typingBubble.fontSize `0.75rem`": 1,
+        "blockSupportWidgetWeb.unreadPill.fontSize `0.75rem`": 1,
+        "blockSupportWidgetWeb.unreadPill.fontWeight `500`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/block-task-breakdown.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "blockTaskBreakdownWeb.barFill.transitionDuration `500ms`": 1,
+        "blockTaskBreakdownWeb.card.maxWidth `42rem`": 1,
+        "blockTaskBreakdownWeb.deadlineTick.width `2px`": 1,
+        "blockTaskBreakdownWeb.footer.borderTopWidth `1px`": 1,
+        "blockTaskBreakdownWeb.form.borderBottomWidth `1px`": 1,
+        "blockTaskBreakdownWeb.goalInput.flex `1 1 15rem`": 1,
+        "blockTaskBreakdownWeb.gripBtn.marginTop `2px`": 1,
+        "blockTaskBreakdownWeb.ownerChip.borderWidth `2px`": 1,
+        "blockTaskBreakdownWeb.ownerChip.fontSize `10px`": 1,
+        "blockTaskBreakdownWeb.taskRow.borderWidth `1px`": 1,
+        "blockTaskBreakdownWeb.taskTitle.paddingBottom `2px`": 1,
+        "blockTaskBreakdownWeb.taskTitle.paddingTop `2px`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/block-team-directory.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "blockTeamDirectoryWeb.avatarLarge.color `#08090a`": 1,
+        "blockTeamDirectoryWeb.avatarSmall.color `#08090a`": 1,
+        "blockTeamDirectoryWeb.bio.borderBottomWidth `1px`": 1,
+        "blockTeamDirectoryWeb.dotLarge.borderWidth `2px`": 1,
+        "blockTeamDirectoryWeb.dotSmall.borderWidth `2px`": 1,
+        "blockTeamDirectoryWeb.dotSmall.bottom `-2px`": 1,
+        "blockTeamDirectoryWeb.dotSmall.right `-2px`": 1,
+        "blockTeamDirectoryWeb.facts.gridTemplateColumns `6.5rem minmax(0, 1fr)`": 1,
+        "blockTeamDirectoryWeb.header.borderBottomWidth `1px`": 1,
+        "blockTeamDirectoryWeb.list.gap `2px`": 1,
+        "blockTeamDirectoryWeb.listPane.borderBottomWidth `1px`": 1,
+        "blockTeamDirectoryWeb.listPane.borderRightWidth `1px`": 1,
+        "blockTeamDirectoryWeb.option.paddingBottom `9px`": 1,
+        "blockTeamDirectoryWeb.option.paddingTop `9px`": 1,
+        "blockTeamDirectoryWeb.searchWrap.width `16rem`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/block-team-members.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "blockTeamMembersWeb.avatar.color `#08090a`": 1,
+        "blockTeamMembersWeb.barPart.transitionDuration `300ms`": 1,
+        "blockTeamMembersWeb.chip.borderWidth `1px`": 1,
+        "blockTeamMembersWeb.chip.maxWidth `16rem`": 1,
+        "blockTeamMembersWeb.chipAvatar.color `#08090a`": 1,
+        "blockTeamMembersWeb.chipAvatar.fontSize `9px`": 1,
+        "blockTeamMembersWeb.header.borderBottomWidth `1px`": 1,
+        "blockTeamMembersWeb.pendingAvatar.color `#08090a`": 1,
+        "blockTeamMembersWeb.pendingSection.borderTopWidth `1px`": 1,
+        "blockTeamMembersWeb.section.borderBottomWidth `1px`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/block-usage-billing.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "blockUsageBillingWeb.addBtn.marginLeft `-8px`": 1,
+        "blockUsageBillingWeb.amountInput.boxShadow `0 0 0 0.125rem var(--focus)`": 1,
+        "blockUsageBillingWeb.amountInput.fontSize `1rem`": 1,
+        "blockUsageBillingWeb.amountInput.width `5.75rem`": 1,
+        "blockUsageBillingWeb.channelBtn.gap `6px`": 1,
+        "blockUsageBillingWeb.planDl.rowGap `6px`": 1,
+        "blockUsageBillingWeb.plot.height `320px`": 1,
+        "blockUsageBillingWeb.sectionSub.marginTop `2px`": 1,
+        "blockUsageBillingWeb.split.gridTemplateColumns `minmax(0, 1fr) 19rem`": 1,
+        "blockUsageBillingWeb.subGap.marginTop `2px`": 1,
+        "blockUsageBillingWeb.thresholdLabel.fontSize `11px`": 1,
+        "blockUsageBillingWeb.thresholdLabel.paddingBottom `4px`": 1,
+        "blockUsageBillingWeb.warnBadge.gap `6px`": 1,
+        "blockUsageBillingWeb.warnBadge.paddingBlock `2px`": 1,
+        "blockUsageBillingWeb.xAxis.paddingLeft `50px`": 1,
+        "blockUsageBillingWeb.xAxis.paddingRight `4px`": 1,
+        "blockUsageBillingWeb.yAxis.height `320px`": 1,
+        "blockUsageBillingWeb.yAxis.width `50px`": 1,
+        "blockUsageBillingWeb.yTick.right `10px`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/block-usage-pricing.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "blockUsagePricingWeb.grid.gridTemplateColumns `minmax(0, 1fr) 22rem`": 1,
+        "blockUsagePricingWeb.rule.height `1px`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/block-wallet-card.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "blockWalletCardWeb.axisText.fontSize `11px`": 1,
+        "blockWalletCardWeb.gridLine.strokeWidth `1`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/block-webhook-tester.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "blockWebhookTesterWeb.controlsGrid.columnGap `1rem`": 1,
+        "blockWebhookTesterWeb.controlsGrid.gridTemplateColumns `1fr 10.25rem 16rem`": 1,
+        "blockWebhookTesterWeb.deliveryGrid.columnGap `0.75rem`": 1,
+        "blockWebhookTesterWeb.deliveryGrid.gridTemplateColumns `4.5rem 1fr 6rem 4.5rem 6.5rem`": 1,
+        "blockWebhookTesterWeb.selectTrigger.height `2.25rem`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/block-webhooks.stylex.ts": {
+      "design-system/stylex-tokens": { "blockWebhooksWeb.splitGrid.gap `2rem`": 1 }
+    },
+    "packages/design-system/ui/web/internal/block-week-calendar.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "blockWeekCalendarWeb.agendaDayGrid.columnGap `0.75rem`": 1,
+        "blockWeekCalendarWeb.agendaDayGrid.gridTemplateColumns `10.5rem 1fr`": 1,
+        "blockWeekCalendarWeb.agendaItemGrid.columnGap `0.5rem`": 1,
+        "blockWeekCalendarWeb.agendaItemGrid.gridTemplateColumns `auto 11rem 1fr`": 1,
+        "blockWeekCalendarWeb.agendaScroll.maxHeight `510px`": 1,
+        "blockWeekCalendarWeb.allDayGrid.minHeight `2rem`": 1,
+        "blockWeekCalendarWeb.allDayGrid.paddingBlock `0.25rem`": 1,
+        "blockWeekCalendarWeb.allDayGrid.rowGap `0.25rem`": 1,
+        "blockWeekCalendarWeb.draftOverlay.borderRadius `0.375rem`": 1,
+        "blockWeekCalendarWeb.draftOverlay.fontSize `0.75rem`": 1,
+        "blockWeekCalendarWeb.draftOverlay.left `2px`": 1,
+        "blockWeekCalendarWeb.draftOverlay.paddingBlock `0.125rem`": 1,
+        "blockWeekCalendarWeb.draftOverlay.paddingInline `0.375rem`": 1,
+        "blockWeekCalendarWeb.draftOverlay.right `2px`": 1,
+        "blockWeekCalendarWeb.gridMin.minWidth `40rem`": 1,
+        "blockWeekCalendarWeb.gridScroll.boxShadow `inset 0 0 0 2px var(--focus)`": 1,
+        "blockWeekCalendarWeb.gridScroll.maxHeight `510px`": 1,
+        "blockWeekCalendarWeb.resizeHandle.height `6px`": 1,
+        "blockWeekCalendarWeb.timeGutter.width `3.5rem`": 1,
+        "blockWeekCalendarWeb.timeLabel.fontSize `0.75rem`": 1,
+        "blockWeekCalendarWeb.timeLabel.right `0.5rem`": 1,
+        "blockWeekCalendarWeb.visitSlot.paddingInline `2px`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/calendar-motion.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "calendarMotion.fadeIn.animationDuration `0s`": 1,
+        "calendarMotion.fadeOut.animationDuration `0s`": 1,
+        "calendarMotion.slideInLeft.animationDuration `0s`": 1,
+        "calendarMotion.slideInRight.animationDuration `0s`": 1,
+        "calendarMotion.slideOutLeft.animationDuration `0s`": 1,
+        "calendarMotion.slideOutRight.animationDuration `0s`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/charts-chrome.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "chromeMotion.hidden.height `1`": 1,
+        "chromeMotion.hidden.margin `-1`": 1,
+        "chromeMotion.hidden.width `1`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/charts-finance.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "chartsFinanceWeb.livePulse.animationDuration `0s`": 1,
+        "chartsFinanceWeb.livePulse.animationDuration `calc(var(--speed-slow) * 5)`": 1,
+        "chartsFinanceWeb.reveal.animationDuration `0s`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/charts-matrix.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "chartsMatrixWeb.interactive.:focus-visible.outlineOffset `2`": 1,
+        "chartsMatrixWeb.interactive.:focus-visible.outlineWidth `2`": 1,
+        "chartsMatrixWeb.legendRow.:focus-visible.outlineOffset `2`": 1,
+        "chartsMatrixWeb.legendRow.:focus-visible.outlineWidth `2`": 1,
+        "chartsMatrixWeb.skeletonCell.animationDuration `0s`": 1,
+        "chartsMatrixWeb.skeletonCell.animationDuration `1.6s`": 1,
+        "chartsMatrixWeb.swatch.:focus-visible.outlineOffset `2`": 1,
+        "chartsMatrixWeb.swatch.:focus-visible.outlineWidth `2`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/charts-specialty.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "specialtyWeb.glow.filter `drop-shadow(0 0 6px var(--accent))`": 1,
+        "specialtyWeb.hint.marginTop `8`": 1,
+        "specialtyWeb.hit.:focus-visible.outlineOffset `2`": 1,
+        "specialtyWeb.hit.:focus-visible.outlineWidth `2`": 1,
+        "specialtyWeb.text.fontSize `12`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/command-search-motion.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "fadeIn.clear.animationDuration `0s`": 1,
+        "fadeIn.empty.animationDuration `0s`": 1,
+        "fadeIn.result.animationDuration `0s`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/context-cards.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "contextCardsWeb.cardEnter.animationDuration `400ms`": 1,
+        "contextCardsWeb.headerEnter.animationDuration `400ms`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/cursor.stylex.ts": {
+      "design-system/stylex-tokens": { "cursorWeb.caretBlink.animationDuration `1.2s`": 1 }
+    },
+    "packages/design-system/ui/web/internal/file-diff.stylex.ts": {
+      "design-system/stylex-tokens": { "fileDiffWeb.gutter.width `1`": 1 }
+    },
+    "packages/design-system/ui/web/internal/file-input.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "fileInputWeb.dragging.backgroundColor `color-mix(in oklab, var(--accent) 5%, transparent)`": 1,
+        "fileInputWeb.zone.backgroundColor `color-mix(in oklab, var(--press) 30%, transparent)`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/image-generation.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "imageGenerationWeb.dots.backgroundImage `radial-gradient(circle, var(--fg-muted) 0.0625rem, transparent 0.09375rem)`": 1,
+        "imageGenerationWeb.dots.backgroundSize `0.6875rem 0.6875rem`": 1,
+        "imageGenerationWeb.glow.animationDuration `4.2s, 1.9s`": 1,
+        "imageGenerationWeb.glow.backgroundImage `radial-gradient(circle, var(--accent) 0.075rem, transparent 0.1125rem)`": 1,
+        "imageGenerationWeb.glow.backgroundSize `0.6875rem 0.6875rem`": 1,
+        "imageGenerationWeb.glow.maskImage `radial-gradient(ellipse at center, #000 0%, transparent 60%), radial-gradient(ellipse at center, #000 0%, transparent 62%)`": 1,
+        "imageGenerationWeb.resolution.backdropFilter `blur(0.25rem)`": 1,
+        "imageGenerationWeb.revealScene.animationDuration `0s`": 1,
+        "imageGenerationWeb.revealScene.animationDuration `280ms`": 1,
+        "imageGenerationWeb.shimmerLabel.animationDuration `2.25s`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/inline-citations.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "inlineCitationsWeb.interactive.boxShadow `0 0 0 0.125rem var(--focus)`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/input-otp.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "inputOtpWeb.caret.animationDuration `1.25s`": 1,
+        "inputOtpWeb.input.fontSize `var(--root-height, 16px)`": 1,
+        "inputOtpWeb.input.left `-1px`": 1,
+        "inputOtpWeb.input.letterSpacing `-.5em`": 1,
+        "inputOtpWeb.input.letterSpacing `-.6em`": 1,
+        "inputOtpWeb.input.lineHeight `1`": 1,
+        "inputOtpWeb.input.right `1px`": 1,
+        "inputOtpWeb.pushed.clipPath `inset(0 40px 0 0)`": 1,
+        "inputOtpWeb.pushed.width `calc(100% + 40px)`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/insight-cards.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "insightCardsWeb.entityInline.gap `0.25rem`": 1,
+        "insightCardsWeb.pageEnter.animationDuration `250ms`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/ix-actions.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "ixActionsWeb.faceHidden.transform `translateY(3px)`": 1,
+        "ixActionsWeb.faceSlot.gridColumnStart `1`": 1,
+        "ixActionsWeb.faceSlot.gridRowStart `1`": 1,
+        "ixActionsWeb.heartPop.animationDuration `280ms`": 1,
+        "ixActionsWeb.interactive.boxShadow `0 0 0 0.125rem var(--focus)`": 1,
+        "ixActionsWeb.signatureArea.boxShadow `0 0 0 0.125rem var(--focus)`": 1,
+        "ixActionsWeb.signatureArea.boxShadow `inset 0 0.0625rem 0.125rem rgb(0 0 0 / 20%)`": 1,
+        "ixActionsWeb.sparkParticle.animationDuration `280ms`": 1,
+        "ixActionsWeb.spinnerIcon.animationDuration `0.85s`": 1,
+        "ixActionsWeb.srOnly.height `1`": 1,
+        "ixActionsWeb.srOnly.margin `-1`": 1,
+        "ixActionsWeb.srOnly.width `1`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/ix-cards.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "ixCardsWeb.focusRing.boxShadow `0 0 0 0.125rem var(--focus)`": 1,
+        "ixCardsWeb.pollOptionInteractive.boxShadow `0 0 0 0.125rem var(--focus)`": 1,
+        "ixCardsWeb.pollOptionRevealed.boxShadow `0 0 0 0.125rem var(--focus)`": 1,
+        "ixCardsWeb.srOnly.height `1`": 1,
+        "ixCardsWeb.srOnly.margin `-1`": 1,
+        "ixCardsWeb.srOnly.width `1`": 1,
+        "ixCardsWeb.surfaceButton.boxShadow `0 0 0 0.125rem var(--focus)`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/ix-data.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "ixDataWeb.focusRing.boxShadow `0 0 0 0.125rem var(--focus)`": 1,
+        "ixDataWeb.srOnly.height `1`": 1,
+        "ixDataWeb.srOnly.margin `-1`": 1,
+        "ixDataWeb.srOnly.width `1`": 1,
+        "ixDataWeb.treeItem.boxShadow `0 0 0 0.125rem var(--focus)`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/ix-disclosure.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "ixDisclosureWeb.accordionHeader.boxShadow `0 0 0 0.125rem var(--focus)`": 1,
+        "ixDisclosureWeb.accordionPanelScroll.boxShadow `0 0 0 0.125rem var(--focus)`": 1,
+        "ixDisclosureWeb.bannerDismiss.boxShadow `0 0 0 0.125rem var(--focus)`": 1,
+        "ixDisclosureWeb.bannerToggle.boxShadow `0 0 0 0.125rem var(--focus)`": 1,
+        "ixDisclosureWeb.labelSlot.gridColumnStart `1`": 1,
+        "ixDisclosureWeb.labelSlot.gridRowStart `1`": 1,
+        "ixDisclosureWeb.showMoreRegion.boxShadow `0 0 0 0.125rem var(--focus)`": 1,
+        "ixDisclosureWeb.showMoreToggle.boxShadow `0 0 0 0.125rem var(--focus)`": 1,
+        "ixDisclosureWeb.srOnly.height `1`": 1,
+        "ixDisclosureWeb.srOnly.margin `-1`": 1,
+        "ixDisclosureWeb.srOnly.width `1`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/ix-inputs-a.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "ixInputsAWeb.errorHidden.transform `translateY(-3px)`": 1,
+        "ixInputsAWeb.errorVisible.transform `translateY(0px)`": 1,
+        "ixInputsAWeb.floatingLabel.transform `translateX(0px) translateY(0px) scale(1)`": 1,
+        "ixInputsAWeb.floatingLabelRaised.transform `translateX(-12px) translateY(-32px) scale(0.92)`": 1,
+        "ixInputsAWeb.hintHidden.transform `translateY(3px)`": 1,
+        "ixInputsAWeb.hintVisible.transform `translateY(0px)`": 1,
+        "ixInputsAWeb.iconCell.gridColumnStart `1`": 1,
+        "ixInputsAWeb.iconCell.gridRowStart `1`": 1,
+        "ixInputsAWeb.inputBase.boxShadow `0 0 0 0.125rem var(--focus)`": 1,
+        "ixInputsAWeb.messageLayer.gridColumnStart `1`": 1,
+        "ixInputsAWeb.messageLayer.gridRowStart `1`": 1,
+        "ixInputsAWeb.searchButton.boxShadow `0 0 0 0.125rem var(--focus)`": 1,
+        "ixInputsAWeb.searchInput.boxShadow `0 0 0 0.125rem var(--focus)`": 1,
+        "ixInputsAWeb.srOnly.height `1`": 1,
+        "ixInputsAWeb.srOnly.margin `-1`": 1,
+        "ixInputsAWeb.srOnly.width `1`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/ix-inputs-b.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "ixInputsBWeb.otpCaret.animationDuration `1.06s`": 1,
+        "ixInputsBWeb.otpCell.boxShadow `0 0.0625rem 0.125rem rgb(0 0 0 / 4%)`": 1,
+        "ixInputsBWeb.otpGroupShake.animationDuration `320ms`": 1,
+        "ixInputsBWeb.srOnly.height `1`": 1,
+        "ixInputsBWeb.srOnly.margin `-1`": 1,
+        "ixInputsBWeb.srOnly.width `1`": 1,
+        "ixInputsBWeb.tagChip.boxShadow `0 0.0625rem 0.125rem rgb(0 0 0 / 4%)`": 1,
+        "ixInputsBWeb.tagList.boxShadow `inset 0 0.0625rem 0.125rem rgb(0 0 0 / 10%), 0 0 0 0.1875rem color-mix(in oklch, var(--accent) 30%, transparent)`": 1,
+        "ixInputsBWeb.tagList.boxShadow `inset 0 0.0625rem 0.125rem rgb(0 0 0 / 20%)`": 1,
+        "ixInputsBWeb.tagRemove.boxShadow `0 0 0 0.125rem var(--focus)`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/ix-lists.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "ixListsWeb.actionButton.boxShadow `0 0 0 0.125rem var(--focus)`": 1,
+        "ixListsWeb.loadMoreButton.boxShadow `0 0 0 0.125rem var(--focus)`": 1,
+        "ixListsWeb.reorderRow.boxShadow `0 0 0 0.125rem var(--focus)`": 1,
+        "ixListsWeb.srOnly.height `1`": 1,
+        "ixListsWeb.srOnly.margin `-1`": 1,
+        "ixListsWeb.srOnly.width `1`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/ix-live.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "ixLiveWeb.actionHover.boxShadow `0 0 0 0.125rem var(--focus)`": 1,
+        "ixLiveWeb.actionHover.boxShadow `0 0.0625rem 0.125rem rgb(0 0 0 / 20%)`": 1,
+        "ixLiveWeb.avatarChipInteractive.boxShadow `0 0 0 0.125rem var(--focus)`": 1,
+        "ixLiveWeb.dismissHover.boxShadow `0 0 0 0.125rem var(--focus)`": 1,
+        "ixLiveWeb.focusRing.boxShadow `0 0 0 0.125rem var(--focus)`": 1,
+        "ixLiveWeb.pillButton.boxShadow `0 0 0 0.125rem var(--focus)`": 1,
+        "ixLiveWeb.spinner.animationDuration `850ms`": 1,
+        "ixLiveWeb.srOnly.height `1`": 1,
+        "ixLiveWeb.srOnly.margin `-1`": 1,
+        "ixLiveWeb.srOnly.width `1`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/ix-media.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "ixMediaWeb.blurUpImage.transitionDuration `650ms`": 1,
+        "ixMediaWeb.blurUpLoading.filter `blur(18px) saturate(0.6)`": 1,
+        "ixMediaWeb.blurUpReady.filter `blur(0px) saturate(1)`": 1,
+        "ixMediaWeb.marqueeHit.boxShadow `0 0 0 0.125rem var(--focus)`": 1,
+        "ixMediaWeb.marqueeViewport.boxShadow `0 0 0 0.125rem var(--focus)`": 1,
+        "ixMediaWeb.skeletonBody.gridColumnStart `1`": 1,
+        "ixMediaWeb.skeletonBody.gridRowStart `1`": 1,
+        "ixMediaWeb.skeletonBodyHidden.filter `blur(4px)`": 1,
+        "ixMediaWeb.skeletonBodyVisible.filter `blur(0px)`": 1,
+        "ixMediaWeb.skeletonHidden.filter `blur(3px)`": 1,
+        "ixMediaWeb.skeletonLayer.gridColumnStart `1`": 1,
+        "ixMediaWeb.skeletonLayer.gridRowStart `1`": 1,
+        "ixMediaWeb.skeletonVisible.filter `blur(0px)`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/ix-nav-overlays.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "ixNavOverlaysWeb.contextItem.boxShadow `0 0 0 0.125rem var(--focus)`": 1,
+        "ixNavOverlaysWeb.contextTrigger.boxShadow `0 0 0 0.125rem var(--focus)`": 1,
+        "ixNavOverlaysWeb.paletteInput.boxShadow `0 0 0 0.125rem var(--focus)`": 1,
+        "ixNavOverlaysWeb.srOnly.height `1`": 1,
+        "ixNavOverlaysWeb.srOnly.margin `-1`": 1,
+        "ixNavOverlaysWeb.srOnly.width `1`": 1,
+        "ixNavOverlaysWeb.tabButton.boxShadow `0 0 0 0.125rem var(--focus)`": 1,
+        "ixNavOverlaysWeb.tabPanel.boxShadow `0 0 0 0.125rem var(--focus)`": 1,
+        "ixNavOverlaysWeb.tabsListIndicator.::before.transform `translateX(var(--ix-tab-x, 0px))`": 1,
+        "ixNavOverlaysWeb.tabsListIndicator.::before.width `var(--ix-tab-w, 0px)`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/ix-nav-steps.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "ixNavStepsWeb.paginationButton.boxShadow `0 0 0 0.125rem var(--focus)`": 1,
+        "ixNavStepsWeb.segmentedButton.boxShadow `0 0 0 0.125rem var(--focus)`": 1,
+        "ixNavStepsWeb.wizardAdvanceButton.boxShadow `0 0 0 0.125rem var(--focus)`": 1,
+        "ixNavStepsWeb.wizardBackButton.boxShadow `0 0 0 0.125rem var(--focus)`": 1,
+        "ixNavStepsWeb.wizardPanel.boxShadow `0 0 0 0.125rem var(--focus)`": 1,
+        "ixNavStepsWeb.wizardTileButton.boxShadow `0 0 0 0.125rem var(--focus)`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/ix-overlays.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "ixOverlaysWeb.chromeButtonWeb.boxShadow `0 0 0 0.125rem var(--focus)`": 1,
+        "ixOverlaysWeb.iconButtonWeb.boxShadow `0 0 0 0.125rem var(--focus)`": 1,
+        "ixOverlaysWeb.lightboxStageWeb.boxShadow `0 0 0 0.125rem var(--focus)`": 1,
+        "ixOverlaysWeb.srOnly.height `1`": 1,
+        "ixOverlaysWeb.srOnly.margin `-1`": 1,
+        "ixOverlaysWeb.srOnly.width `1`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/ix-popups.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "ixPopupsWeb.dropdownChevron.transitionDuration `0s`": 1,
+        "ixPopupsWeb.dropdownMenu.animationDuration `0s`": 1,
+        "ixPopupsWeb.dropdownOption.transitionDuration `0s`": 1,
+        "ixPopupsWeb.popoverPanel.animationDuration `0s`": 1,
+        "ixPopupsWeb.srOnly.height `1`": 1,
+        "ixPopupsWeb.srOnly.margin `-1`": 1,
+        "ixPopupsWeb.srOnly.width `1`": 1,
+        "ixPopupsWeb.tooltipEnterBottom.animationDuration `0s`": 1,
+        "ixPopupsWeb.tooltipEnterTop.animationDuration `0s`": 1,
+        "ixPopupsWeb.triggerInteractive.boxShadow `0 0 0 0.125rem var(--focus)`": 1,
+        "ixPopupsWeb.triggerInteractive.transitionDuration `0s`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/ix-progress.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "ixProgressWeb.flashGlyphPop.animationDuration `200ms`": 1,
+        "ixProgressWeb.flashRollDown.animationDuration `240ms`": 1,
+        "ixProgressWeb.flashRollUp.animationDuration `240ms`": 1,
+        "ixProgressWeb.shimmer.animationDuration `1.6s`": 1,
+        "ixProgressWeb.spinner.animationDuration `800ms`": 1,
+        "ixProgressWeb.srOnly.height `1`": 1,
+        "ixProgressWeb.srOnly.margin `-1`": 1,
+        "ixProgressWeb.srOnly.width `1`": 1,
+        "ixProgressWeb.stackSizer.gridColumnStart `1`": 1,
+        "ixProgressWeb.stackSizer.gridRowStart `1`": 1,
+        "ixProgressWeb.stackSlot.gridColumnStart `1`": 1,
+        "ixProgressWeb.stackSlot.gridRowStart `1`": 1,
+        "ixProgressWeb.stepButton.boxShadow `0 0 0 0.125rem var(--focus)`": 1,
+        "ixProgressWeb.sweepMotion.animationDuration `1.25s`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/ix-scroll.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "ixScrollWeb.scrollRegion.boxShadow `0 0 0 0.125rem var(--focus)`": 1,
+        "ixScrollWeb.spyLabelText.gridColumnStart `1`": 1,
+        "ixScrollWeb.spyLabelText.gridRowStart `1`": 1,
+        "ixScrollWeb.spyLabelWidest.gridColumnStart `1`": 1,
+        "ixScrollWeb.spyLabelWidest.gridRowStart `1`": 1,
+        "ixScrollWeb.spyLink.boxShadow `0 0 0 0.125rem var(--focus)`": 1,
+        "ixScrollWeb.srOnly.height `1`": 1,
+        "ixScrollWeb.srOnly.margin `-1`": 1,
+        "ixScrollWeb.srOnly.width `1`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/ix-text.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "ixTextWeb.caretBar.left `1`": 1,
+        "ixTextWeb.caretBlink.animationDuration `1.06s`": 1,
+        "ixTextWeb.caretSlot.height `1.1em`": 1,
+        "ixTextWeb.caretSlot.verticalAlign `-0.22em`": 1,
+        "ixTextWeb.interactive.boxShadow `0 0 0 0.125rem var(--focus)`": 1,
+        "ixTextWeb.labelAbove.transform `translateY(-3px)`": 1,
+        "ixTextWeb.labelBelow.transform `translateY(3px)`": 1,
+        "ixTextWeb.labelSlot.gridColumnStart `1`": 1,
+        "ixTextWeb.labelSlot.gridRowStart `1`": 1,
+        "ixTextWeb.revealAnimate.animationDuration `0.6s`": 1,
+        "ixTextWeb.srOnly.height `1`": 1,
+        "ixTextWeb.srOnly.margin `-1`": 1,
+        "ixTextWeb.srOnly.width `1`": 1,
+        "ixTextWeb.typingDotWave.animationDuration `1.25s`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/liveline.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "livelineWeb.loadingWave.animationDuration `1.6s`": 1,
+        "livelineWeb.pulseDot.animationDuration `1.8s`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/loading-state.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "loadingMotion.d0.animationDelay `0ms`": 1,
+        "loadingMotion.d110.animationDelay `110ms`": 1,
+        "loadingMotion.d180.animationDelay `180ms`": 1,
+        "loadingMotion.d220.animationDelay `220ms`": 1,
+        "loadingMotion.d270.animationDelay `270ms`": 1,
+        "loadingMotion.d330.animationDelay `330ms`": 1,
+        "loadingMotion.d440.animationDelay `440ms`": 1,
+        "loadingMotion.d550.animationDelay `550ms`": 1,
+        "loadingMotion.d660.animationDelay `660ms`": 1,
+        "loadingMotion.d770.animationDelay `770ms`": 1,
+        "loadingMotion.d90.animationDelay `90ms`": 1,
+        "loadingMotion.drive.animationDuration `650ms`": 1,
+        "loadingMotion.orbit.animationDuration `950ms`": 1,
+        "loadingMotion.shimmer.animationDuration `1.4s`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/micro-craft.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "microCraftWeb.holoFace.boxShadow `oklch`": 1,
+        "microCraftWeb.holoSway.animationDuration `7s`": 1,
+        "microCraftWeb.holoTilt.filter `drop-shadow(0 8px 12px color-mix(in oklch, var(--bg) 75%, transparent))`": 1,
+        "microCraftWeb.interactive.outlineOffset `-2`": 1,
+        "microCraftWeb.interactive.outlineWidth `2`": 1,
+        "microCraftWeb.scrollViewport.outlineOffset `-2`": 1,
+        "microCraftWeb.scrollViewport.outlineWidth `2`": 1,
+        "microCraftWeb.slideHandle.boxShadow `0 0 0 0.125rem var(--bg), 0 0 0 0.25rem var(--focus)`": 1,
+        "microCraftWeb.slideShimmer.animationDuration `2.4s`": 1,
+        "microCraftWeb.srOnly.height `1`": 1,
+        "microCraftWeb.srOnly.margin `-1`": 1,
+        "microCraftWeb.srOnly.width `1`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/navigation-menu.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "navigationMenu.chevron.top `1`": 1,
+        "navigationMenu.chevron.transitionDuration `calc(var(--speed-quick) * 4 / 3)`": 1,
+        "navigationMenu.indicatorHidden.animationDuration `0s`": 1,
+        "navigationMenu.indicatorVisible.animationDuration `0s`": 1,
+        "navigationMenu.lit.backgroundColor `color-mix(in oklab, var(--hover) 50%, transparent)`": 3,
+        "navigationMenu.motionFromEnd.animationDuration `0s`": 1,
+        "navigationMenu.motionFromStart.animationDuration `0s`": 1,
+        "navigationMenu.motionToEnd.animationDuration `0s`": 1,
+        "navigationMenu.motionToStart.animationDuration `0s`": 1,
+        "navigationMenu.viewport.height `var(--nm-viewport-height)`": 1,
+        "navigationMenu.viewport.width `var(--nm-viewport-width)`": 1,
+        "navigationMenu.viewportClosed.animationDuration `0s`": 1,
+        "navigationMenu.viewportOpen.animationDuration `0s`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/onboarding-panel.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "onboardingPanel.completion.:focus-visible.outlineOffset `-2`": 1,
+        "onboardingPanel.completion.:focus-visible.outlineWidth `2`": 1,
+        "onboardingPanel.description.lineHeight `1.625`": 1,
+        "onboardingPanel.live.height `1`": 1,
+        "onboardingPanel.live.margin `-1`": 1,
+        "onboardingPanel.live.width `1`": 1,
+        "onboardingPanel.panel.:focus-visible.outlineWidth `2`": 1,
+        "onboardingPanel.stepNav.height `1`": 1,
+        "onboardingPanel.stepNav.margin `-1`": 1,
+        "onboardingPanel.stepNav.marginBottom `-1`": 1,
+        "onboardingPanel.stepNav.width `1`": 1,
+        "onboardingPanel.title.letterSpacing `-0.025em`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/orbs.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "orbsWeb.cell.height `3px`": 1,
+        "orbsWeb.cell.width `3px`": 1,
+        "orbsWeb.cellComet.animationDuration `1.7s`": 1,
+        "orbsWeb.cellWave.animationDuration `1.7s`": 1,
+        "orbsWeb.helixDot.animationDuration `4s`": 1,
+        "orbsWeb.helixDot.height `2px`": 1,
+        "orbsWeb.helixDot.marginLeft `-1px`": 1,
+        "orbsWeb.helixDot.marginTop `-1px`": 1,
+        "orbsWeb.helixDot.opacity `var(--g0o)`": 1,
+        "orbsWeb.helixDot.transform `var(--g0x)`": 1,
+        "orbsWeb.helixDot.width `2px`": 1,
+        "orbsWeb.latticeStage.height `28px`": 1,
+        "orbsWeb.latticeStage.transform `scale(var(--orb-k, 1)) translate(6.5px, 6.5px)`": 1,
+        "orbsWeb.latticeStage.width `28px`": 1,
+        "orbsWeb.lensBloom.animationDuration `4.2s`": 1,
+        "orbsWeb.lensBreathe.animationDuration `3.6s`": 1,
+        "orbsWeb.lensConverge.animationDuration `3.6s`": 1,
+        "orbsWeb.lensFocus.animationDuration `4s`": 1,
+        "orbsWeb.lensHandoff.animationDuration `2.8s`": 1,
+        "orbsWeb.lensRevolve.animationDuration `3.3s`": 1,
+        "orbsWeb.morphDot.animationDuration `4.8s`": 1,
+        "orbsWeb.morphDot.height `3px`": 1,
+        "orbsWeb.morphDot.marginLeft `-1.5px`": 1,
+        "orbsWeb.morphDot.marginTop `-1.5px`": 1,
+        "orbsWeb.morphDot.transform `var(--m-1)`": 1,
+        "orbsWeb.morphDot.width `3px`": 1,
+        "orbsWeb.morphScatter.animationDuration `2.8s`": 1,
+        "orbsWeb.morphTwist.animationDuration `9.6s`": 1,
+        "orbsWeb.morphTwist.transformOrigin `14px 14px`": 1,
+        "orbsWeb.ringChase.animationDuration `1.6s`": 1,
+        "orbsWeb.ringComet.animationDuration `1.8s`": 1,
+        "orbsWeb.ringDot.height `3px`": 1,
+        "orbsWeb.ringDot.marginLeft `-1.5px`": 1,
+        "orbsWeb.ringDot.marginTop `-1.5px`": 1,
+        "orbsWeb.ringDot.transform `var(--orb-rx)`": 1,
+        "orbsWeb.ringDot.width `3px`": 1,
+        "orbsWeb.ringPulse.animationDuration `2s`": 1,
+        "orbsWeb.ringStagger.animationDuration `1.6s`": 1,
+        "orbsWeb.shape.height `7px`": 1,
+        "orbsWeb.shape.marginLeft `-3.5px`": 1,
+        "orbsWeb.shape.marginTop `-3.5px`": 1,
+        "orbsWeb.shape.width `7px`": 1,
+        "orbsWeb.shapeSmall.height `6px`": 1,
+        "orbsWeb.shapeSmall.marginLeft `-3px`": 1,
+        "orbsWeb.shapeSmall.marginTop `-3px`": 1,
+        "orbsWeb.shapeSmall.width `6px`": 1,
+        "orbsWeb.stage.height `28px`": 1,
+        "orbsWeb.stage.width `28px`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/phone-input.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "phoneInputWeb.list.boxShadow `0 0.25rem 1rem 0 rgb(0 0 0 / 8%), 0 0 0 0.0625rem rgb(0 0 0 / 4%)`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/popper-motion.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "motion.closed.animationDuration `0s`": 1,
+        "motion.open.animationDuration `0s`": 1,
+        "motion.slow.animationDuration `0s`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/range-detent.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "rangeDetent.value.gridColumn `1`": 1,
+        "rangeDetent.value.gridRow `1`": 1,
+        "rangeDetent.widest.gridColumn `1`": 1,
+        "rangeDetent.widest.gridRow `1`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/scheduling.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "schedulingWeb.control.boxShadow `0 0 0 0.125rem var(--focus)`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/select.stylex.ts": {
+      "design-system/stylex-tokens": { "selectList.list.minWidth `var(--anchor-width)`": 1 }
+    },
+    "packages/design-system/ui/web/internal/sidebar-nav-motion.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "sidebarNavMotion.pill.height `var(--pill-h, 0px)`": 1,
+        "sidebarNavMotion.pill.transform `translateY(var(--pill-y, 0px))`": 1,
+        "sidebarNavMotion.pill.transitionDuration `calc(var(--speed-regular) * 1.1)`": 1,
+        "sidebarNavMotion.pop.animationDuration `0s`": 1,
+        "sidebarNavMotion.pop.animationDuration `calc(var(--speed-slow) * 5 / 6)`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/sonner-motion.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "sonnerWeb.bar.animationDuration `1.2s`": 1,
+        "sonnerWeb.bar.borderRadius `6`": 1,
+        "sonnerWeb.button.boxShadow `0 0 0 2px rgb(0 0 0 / 40%)`": 1,
+        "sonnerWeb.closeButton.transitionDuration `0s`": 1,
+        "sonnerWeb.closeButton.transitionDuration `100ms, var(--speed-regular), var(--speed-regular)`": 1,
+        "sonnerWeb.toast.boxShadow `0 0 0 2px rgb(0 0 0 / 20%)`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/streaming.stylex.ts": {
+      "design-system/stylex-tokens": { "streamingMotion.cursor.animationDuration `1s`": 1 }
+    },
+    "packages/design-system/ui/web/internal/studio-kit.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "studioKitWeb.reveal.animationDuration `0s`": 1,
+        "studioKitWeb.srOnly.height `1px`": 1,
+        "studioKitWeb.srOnly.margin `-1px`": 1,
+        "studioKitWeb.srOnly.width `1px`": 1,
+        "studioKitWeb.zoneActive.boxShadow `oklch`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/svg-traces.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "svgTracesWeb.closing.transitionDuration `440ms`": 1,
+        "svgTracesWeb.fillLit.transitionDelay `0ms`": 1,
+        "svgTracesWeb.fillLit.transitionDelay `440ms`": 1,
+        "svgTracesWeb.fillLit.transitionDuration `0ms`": 1,
+        "svgTracesWeb.fillLit.transitionDuration `360ms`": 1,
+        "svgTracesWeb.loop.animationDuration `1.2s`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/tabs-motion.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "tabsMotion.bar.::before.transform `translateX(var(--tab-x, 0px))`": 1,
+        "tabsMotion.bar.::before.transitionDuration `calc(var(--speed-slow) * 4 / 3)`": 1,
+        "tabsMotion.bar.::before.width `var(--tab-w, 0px)`": 1,
+        "tabsMotion.panel.transitionDuration `calc(var(--speed-quick) * 4 / 3)`": 1,
+        "tabsMotion.pill.::before.transform `translateX(var(--tab-x, 0px))`": 1,
+        "tabsMotion.pill.::before.transitionDuration `calc(var(--speed-slow) * 4 / 3)`": 1,
+        "tabsMotion.pill.::before.width `var(--tab-w, 0px)`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/task-list.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "taskListWeb.head.boxShadow `0 0 0 0.125rem var(--focus)`": 1,
+        "taskListWeb.item.animationDuration `280ms`": 1,
+        "taskListWeb.pie.height `1rem`": 1,
+        "taskListWeb.pie.width `1rem`": 1,
+        "taskListWeb.pieFill.inset `0.2188rem`": 1,
+        "taskListWeb.shimmer.animationDuration `2.25s`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/task-rows.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "taskRowsWeb.chevron.transitionDuration `0s`": 1,
+        "taskRowsWeb.chevron.transitionDuration `300ms`": 1,
+        "taskRowsWeb.detailItem.animationDuration `0s`": 1,
+        "taskRowsWeb.detailItem.animationDuration `300ms`": 1,
+        "taskRowsWeb.header.boxShadow `0 0 0 0.125rem var(--focus)`": 1,
+        "taskRowsWeb.pop.animationDuration `0s`": 1,
+        "taskRowsWeb.pop.animationDuration `300ms`": 1,
+        "taskRowsWeb.ringSpinner.animationDuration `1s`": 1,
+        "taskRowsWeb.row.animationDuration `0s`": 1,
+        "taskRowsWeb.row.animationDuration `280ms`": 1,
+        "taskRowsWeb.spinIcon.animationDuration `1s`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/text-effects.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "textEffectsWeb.flipLeaving.transform `translateY(0.5rem)`": 1,
+        "textEffectsWeb.flipStaged.transform `translateY(-0.5rem)`": 1,
+        "textEffectsWeb.flipStaged.transitionDuration `0s`": 1,
+        "textEffectsWeb.flipWord.transitionDuration `0s`": 1,
+        "textEffectsWeb.flipWord.transitionDuration `300ms`": 1,
+        "textEffectsWeb.srOnly.height `1px`": 1,
+        "textEffectsWeb.srOnly.margin `-1px`": 1,
+        "textEffectsWeb.srOnly.width `1px`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/thinking-motion.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "motion.chevron.transitionDuration `0.01ms`": 1,
+        "motion.chevron.transitionDuration `280ms`": 1,
+        "motion.labelMuted.color `color-mix(in oklch, var(--fg-muted) 85%, transparent)`": 1,
+        "motion.labelMuted.letterSpacing `-0.005em`": 1,
+        "motion.pulse.animationDuration `1.8s`": 1,
+        "motion.reasoningRoot.animationDuration `280ms`": 1,
+        "motion.sentence.animationDuration `280ms`": 1,
+        "motion.sentence.height `40`": 1,
+        "motion.sentence.lineHeight `20px`": 1,
+        "motion.shimmer.animationDuration `2.25s`": 1,
+        "motion.stream.transitionDuration `0.01ms`": 1,
+        "motion.stream.transitionDuration `280ms`": 1,
+        "motion.viewport.transitionDuration `0.01ms`": 1,
+        "motion.viewport.transitionDuration `280ms`": 1,
+        "motion.wordEnter.animationDuration `240ms`": 1,
+        "motion.wordSlot.gridColumnStart `1`": 1,
+        "motion.wordSlot.gridRowStart `1`": 1,
+        "motion.wordSpacer.gridColumnStart `1`": 1,
+        "motion.wordSpacer.gridRowStart `1`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/thinking-steps.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "thinkingStepsMotion.c0.animationDelay `0ms`": 1,
+        "thinkingStepsMotion.c1.animationDelay `40ms`": 1,
+        "thinkingStepsMotion.c2.animationDelay `80ms`": 1,
+        "thinkingStepsMotion.c3.animationDelay `120ms`": 1,
+        "thinkingStepsMotion.c4.animationDelay `160ms`": 1,
+        "thinkingStepsMotion.chip.animationDuration `160ms`": 1,
+        "thinkingStepsMotion.halo.animationDuration `1.6s`": 1,
+        "thinkingStepsMotion.step.animationDuration `240ms`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/thinking-trace.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "thinkingTraceMotion.r0.animationDelay `0ms`": 1,
+        "thinkingTraceMotion.r1.animationDelay `120ms`": 1,
+        "thinkingTraceMotion.r2.animationDelay `240ms`": 1,
+        "thinkingTraceMotion.r3.animationDelay `360ms`": 1,
+        "thinkingTraceMotion.r4.animationDelay `480ms`": 1,
+        "thinkingTraceMotion.row.animationDuration `320ms`": 1,
+        "thinkingTraceMotion.settle.animationDuration `350ms`": 1,
+        "thinkingTraceMotion.shimmer.animationDuration `1.4s`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/toast-motion.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "toastWeb.action.transitionDuration `0s`": 1,
+        "toastWeb.action.transitionDuration `150ms`": 1,
+        "toastWeb.card.transitionDuration `0s`": 1,
+        "toastWeb.card.transitionDuration `150ms`": 1,
+        "toastWeb.close.transitionDuration `0s`": 1,
+        "toastWeb.close.transitionDuration `150ms`": 1,
+        "toastWeb.closed.--toast-exit-from `0px`": 1,
+        "toastWeb.closed.animationDuration `0s`": 1,
+        "toastWeb.closed.animationDuration `150ms`": 1,
+        "toastWeb.ended.animationDuration `0s`": 1,
+        "toastWeb.ended.animationDuration `150ms`": 1,
+        "toastWeb.hidden.height `1`": 1,
+        "toastWeb.hidden.margin `-1`": 1,
+        "toastWeb.hidden.width `1`": 1,
+        "toastWeb.open.animationDuration `0s`": 1,
+        "toastWeb.open.animationDuration `150ms`": 1,
+        "toastWeb.viewport.bottom `calc(0px + env(safe-area-inset-bottom, 0px))`": 1,
+        "toastWeb.viewport.maxHeight `100dvh`": 1,
+        "toastWeb.viewport.maxWidth `26.25rem`": 1,
+        "toastWeb.viewport.right `calc(0px + env(safe-area-inset-right, 0px))`": 1,
+        "toastWeb.viewport.top `calc(0px + env(safe-area-inset-top, 0px))`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/tool-chips.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "toolChipsWeb.enter.animationDuration `300ms`": 1,
+        "toolChipsWeb.spinning.animationDuration `1s`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/web-search.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "webSearchWeb.shimmer.animationDuration `2.7s`": 1,
+        "webSearchWeb.site.animationDuration `280ms`": 1,
+        "webSearchWeb.spinning.animationDuration `1.2s`": 1
+      }
+    },
+    "packages/design-system/ui/web/internal/workspace-views.stylex.ts": {
+      "design-system/stylex-tokens": {
+        "workspaceViewsWeb.control.transitionDuration `0s`": 1,
+        "workspaceViewsWeb.rowButton.transitionDuration `0s`": 1
+      }
+    },
+    "packages/design-system/ui/web/live-line-chart.ts": {
+      "design-system/missing-meta": { "packages/design-system/ui/live-line-chart.meta.ts": 1 }
+    },
+    "packages/design-system/ui/web/liveline.ts": {
+      "design-system/missing-meta": { "packages/design-system/ui/liveline.meta.ts": 1 }
+    },
+    "packages/design-system/ui/web/logo-trace-loader.ts": {
+      "design-system/missing-meta": { "packages/design-system/ui/logo-trace-loader.meta.ts": 1 }
+    },
+    "packages/design-system/ui/web/magnetic-drop-zone.ts": {
+      "design-system/missing-meta": { "packages/design-system/ui/magnetic-drop-zone.meta.ts": 1 }
+    },
+    "packages/design-system/ui/web/orbs.ts": {
+      "design-system/missing-meta": { "packages/design-system/ui/orbs.meta.ts": 1 }
+    },
+    "packages/design-system/ui/web/pie-chart.ts": {
+      "design-system/missing-meta": { "packages/design-system/ui/pie-chart.meta.ts": 1 }
+    },
+    "packages/design-system/ui/web/radar-chart.ts": {
+      "design-system/missing-meta": { "packages/design-system/ui/radar-chart.meta.ts": 1 }
+    },
+    "packages/design-system/ui/web/radial-chart.ts": {
+      "design-system/missing-meta": { "packages/design-system/ui/radial-chart.meta.ts": 1 }
+    },
+    "packages/design-system/ui/web/recommendation-card.ts": {
+      "design-system/missing-meta": { "packages/design-system/ui/recommendation-card.meta.ts": 1 }
+    },
+    "packages/design-system/ui/web/scatter-chart.ts": {
+      "design-system/missing-meta": { "packages/design-system/ui/scatter-chart.meta.ts": 1 }
+    },
+    "packages/design-system/ui/web/scramble-text.ts": {
+      "design-system/missing-meta": { "packages/design-system/ui/scramble-text.meta.ts": 1 }
+    },
+    "packages/design-system/ui/web/scroll-fade-list.ts": {
+      "design-system/missing-meta": { "packages/design-system/ui/scroll-fade-list.meta.ts": 1 }
+    },
+    "packages/design-system/ui/web/shadcn-chart-showcase.ts": {
+      "design-system/missing-meta": { "packages/design-system/ui/shadcn-chart-showcase.meta.ts": 1 }
+    },
+    "packages/design-system/ui/web/shimmering-text.ts": {
+      "design-system/missing-meta": { "packages/design-system/ui/shimmering-text.meta.ts": 1 }
+    },
+    "packages/design-system/ui/web/slide-to-unlock.ts": {
+      "design-system/missing-meta": { "packages/design-system/ui/slide-to-unlock.meta.ts": 1 }
+    },
+    "packages/design-system/ui/web/sparkline-chart.ts": {
+      "design-system/missing-meta": { "packages/design-system/ui/sparkline-chart.meta.ts": 1 }
+    },
+    "packages/design-system/ui/web/stat-flow-chart.ts": {
+      "design-system/missing-meta": { "packages/design-system/ui/stat-flow-chart.meta.ts": 1 }
+    },
+    "packages/design-system/ui/web/streaming-code.ts": {
+      "design-system/missing-meta": { "packages/design-system/ui/streaming-code.meta.ts": 1 }
+    },
+    "packages/design-system/ui/web/streaming-text.ts": {
+      "design-system/missing-meta": { "packages/design-system/ui/streaming-text.meta.ts": 1 }
+    },
+    "packages/design-system/ui/web/studio-payments-chart.ts": {
+      "design-system/missing-meta": { "packages/design-system/ui/studio-payments-chart.meta.ts": 1 }
+    },
+    "packages/design-system/ui/web/task-list.ts": {
+      "design-system/missing-meta": { "packages/design-system/ui/task-list.meta.ts": 1 }
+    },
+    "packages/design-system/ui/web/task-rows.ts": {
+      "design-system/missing-meta": { "packages/design-system/ui/task-rows.meta.ts": 1 }
+    },
+    "packages/design-system/ui/web/text-flip.ts": {
+      "design-system/missing-meta": { "packages/design-system/ui/text-flip.meta.ts": 1 }
+    },
+    "packages/design-system/ui/web/text-response.ts": {
+      "design-system/missing-meta": { "packages/design-system/ui/text-response.meta.ts": 1 }
+    },
+    "packages/design-system/ui/web/thinking-indicator.ts": {
+      "design-system/missing-meta": { "packages/design-system/ui/thinking-indicator.meta.ts": 1 }
+    },
+    "packages/design-system/ui/web/thinking-reasoning.ts": {
+      "design-system/missing-meta": { "packages/design-system/ui/thinking-reasoning.meta.ts": 1 }
+    },
+    "packages/design-system/ui/web/thinking-state.ts": {
+      "design-system/missing-meta": { "packages/design-system/ui/thinking-state.meta.ts": 1 }
+    },
+    "packages/design-system/ui/web/thinking-steps.ts": {
+      "design-system/missing-meta": { "packages/design-system/ui/thinking-steps.meta.ts": 1 }
+    },
+    "packages/design-system/ui/web/thinking-trace.ts": {
+      "design-system/missing-meta": { "packages/design-system/ui/thinking-trace.meta.ts": 1 }
+    },
+    "packages/design-system/ui/web/tool-chips.ts": {
+      "design-system/missing-meta": { "packages/design-system/ui/tool-chips.meta.ts": 1 }
+    },
+    "packages/design-system/ui/web/web-search.ts": {
+      "design-system/missing-meta": { "packages/design-system/ui/web-search.meta.ts": 1 }
+    },
+    "packages/design-system/ui/web/wheel-picker.ts": {
+      "design-system/missing-meta": { "packages/design-system/ui/wheel-picker.meta.ts": 1 }
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "types": ["bun"],
+    "paths": {
+      "@/*": ["./src/*"],
+      "@tools/*": ["../../tools/*"]
+    }
+  },
+  "include": ["src/**/*.ts", "../../tools/testing/console-guard.ts"]
+}

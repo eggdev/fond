@@ -1,0 +1,68 @@
+# ARM64 ephemeral GitHub Actions JIT runner image for eggdev/clutch.
+# Build from repository root:
+#   docker build -f apps/local-ci/image/Dockerfile.runner -t clutch-runner:current .
+FROM ubuntu:26.04
+
+ARG RUNNER_VERSION=2.338.2
+ARG RUNNER_SHA256=670adb2f268fe21dcbb58b3db0e0aa9d5b3bddfe2c651481336e561ff86de945
+ARG YQ_VERSION=v4.54.3
+ARG YQ_SHA256=89f69310b61b68d1245065a1241d1fc843f7a36cd6103ffd77ad987613bd1b67
+ARG MISE_VERSION=2026.11.12
+ARG MISE_SHA256=52f4a75495bde5571d5d0a45b4d9b5227c2c099b92f9be85328569e67b12c553
+ARG PLAYWRIGHT_VERSION=1.64.1
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+RUN apt-get update \
+  && apt-get install -y --no-install-recommends \
+    ca-certificates curl git git-lfs gnupg jq unzip zip xz-utils zstd sudo \
+    python3 python3-venv build-essential docker.io iptables tini gh nodejs npm \
+    libicu-dev z3 \
+  && rm -rf /var/lib/apt/lists/*
+
+RUN curl -fsSL -o /usr/local/bin/yq \
+    "https://github.com/mikefarah/yq/releases/download/${YQ_VERSION}/yq_linux_arm64" \
+  && echo "${YQ_SHA256}  /usr/local/bin/yq" | sha256sum -c - \
+  && chmod +x /usr/local/bin/yq
+
+RUN npx -y "playwright@${PLAYWRIGHT_VERSION}" install-deps chromium webkit \
+  && rm -rf /var/lib/apt/lists/* /root/.npm
+
+RUN (userdel -r ubuntu 2>/dev/null || true) \
+  && useradd --create-home --uid 1001 --shell /bin/bash --groups docker runner \
+  && echo 'runner ALL=(ALL) NOPASSWD:ALL' > /etc/sudoers.d/runner \
+  && chmod 0440 /etc/sudoers.d/runner
+
+WORKDIR /home/runner/actions-runner
+RUN curl -fsSL -o runner.tar.gz \
+    "https://github.com/actions/runner/releases/download/v${RUNNER_VERSION}/actions-runner-linux-arm64-${RUNNER_VERSION}.tar.gz" \
+  && echo "${RUNNER_SHA256}  runner.tar.gz" | sha256sum -c - \
+  && tar xzf runner.tar.gz \
+  && rm runner.tar.gz \
+  && ./bin/installdependencies.sh \
+  && rm -rf /var/lib/apt/lists/* \
+  && chown -R runner:runner /home/runner
+
+ARG AS_RUNNER="runuser -u runner -- env HOME=/home/runner MISE_YES=1"
+ARG MISE=/home/runner/.local/share/mise/bin/mise
+WORKDIR /home/runner
+
+RUN $AS_RUNNER sh -euc ' \
+  bin=/home/runner/.local/share/mise/bin; release="https://github.com/jdx/mise/releases/download/v$1"; \
+  mkdir -p "$bin"; \
+  curl -fsSL -o "$bin/mise" "$release/mise-v$1-linux-arm64"; \
+  echo "$2  $bin/mise" | sha256sum -c -; \
+  chmod +x "$bin/mise"; \
+  printf "%s" "$1" > "$bin/mise-version"; \
+  curl -fsSL -o "$bin/SHASUMS256-$1.txt" "$release/SHASUMS256.txt"; \
+  curl -fsSL -o "$bin/SHASUMS256-$1.txt.minisig" "$release/SHASUMS256.txt.minisig"' \
+  sh "$MISE_VERSION" "$MISE_SHA256"
+
+COPY --chown=runner:runner mise.toml /tmp/inputs/mise.toml
+RUN cd /tmp/inputs && $AS_RUNNER sh -euc '"$1" trust mise.toml && "$1" install && "$1" ls --current' sh "$MISE"
+
+RUN $AS_RUNNER npx -y "playwright@${PLAYWRIGHT_VERSION}" install chromium webkit \
+  && rm -rf /home/runner/.npm /tmp/inputs
+
+COPY --chmod=0755 apps/local-ci/image/entrypoint-runner.sh /usr/local/bin/entrypoint-runner.sh
+ENTRYPOINT ["/usr/bin/tini", "--", "/usr/local/bin/entrypoint-runner.sh"]

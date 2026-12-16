@@ -1,0 +1,47 @@
+import * as Native from '@effect/ui-native/Native';
+import { TestDevice } from '@effect/ui-native/testing';
+import { <%= className %>Screen } from '@features/<%= fileName %>/native/<%= fileName %>-screen';
+import * as Theme from '@repo/design-system/ui/native/theme';
+import { Effect, Layer, Schema } from 'effect';
+import { Locator, Play, TestHost } from 'effect/ui/testing';
+import { expect, test } from 'vitest';
+
+const records = [
+  { id: 'a', title: 'Morning handoff', description: 'Meet at Pier 7' },
+  { id: 'b', title: 'Closing checklist', description: 'Return the keys' },
+];
+const Root = Native.component({
+  name: '<%= className %>Test',
+  props: Schema.Struct({ populated: Schema.Boolean }),
+  model: Schema.Null,
+  message: Schema.Never,
+}).make({
+  init: () => null,
+  update: {},
+  view: (h) => Theme.NativeThemeProvider(h, {
+    view: () => <%= className %>Screen(h, { props: { records: h.props.populated ? records : [] } }),
+  }),
+});
+const control = (label: string) => Locator.make(label, (root) =>
+  Locator.elements(root).filter((node) => node.props?.['accessibilityLabel'] === label),
+);
+
+test('the native collection renders its empty state and returns from detail to the same search', async () => {
+  await Effect.runPromise(Effect.scoped(Effect.gen(function* () {
+    const empty = yield* Play.make(Root, { populated: false });
+    expect(empty.root.all(Locator.text('<%= heading %>', { exact: true }))).toHaveLength(1);
+    yield* empty.expect(Locator.text('Nothing in <%= heading %> yet')).toExist();
+    const play = yield* Play.make(Root, { populated: true });
+    const search = control('Search <%= title %>');
+    yield* play.fire(search, 'input', { value: 'MORNING' });
+    yield* play.fire(control('Morning handoff'), 'press', {});
+    yield* play.fire(control('Close'), 'press', {});
+    expect(play.root.all(control('Morning handoff'))).toHaveLength(1);
+    expect(play.root.all(control('Closing checklist'))).toHaveLength(0);
+    yield* play.fire(search, 'input', { value: 'missing' });
+    yield* play.expect(Locator.text('No matching entries')).toExist();
+    yield* play.fire(control('Clear search'), 'press', {});
+    expect(play.root.all(control('Morning handoff'))).toHaveLength(1);
+    expect(play.root.all(control('Closing checklist'))).toHaveLength(1);
+  })).pipe(Effect.provide(Layer.merge(TestHost.layer(), TestDevice.layer('ios')))));
+});

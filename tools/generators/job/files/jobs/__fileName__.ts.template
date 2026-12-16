@@ -1,0 +1,12 @@
+import * as Contract from '@repo/<%= packageName %>/contract/<%= packageName %>';
+import * as Jobs from '@repo/sync/service/jobs';
+import { Effect } from 'effect';
+
+/**
+ * The job `<%= packageName %>/<%= fileName %>`. Its name and payload are declared
+ * in the package contract. It runs after the commit that asked for it, so it
+ * may use any service, a vendor service too. The job runner tries a failed job
+ * again, so make `run` safe to repeat. Commit records with `commit`, so each
+ * client of their sync groups gets a delta.
+ */
+export const <%= propertyName %> = Jobs.defineJob(Contract.<%= propertyName %>Job, () => Effect.void);

@@ -1,0 +1,88 @@
+# The filler that check-copy rejects in product copy. See docs/contributing/setup/checks.md.
+# A project adds its own phrases and internal words in .clutch/copy-rules.yaml, with the same
+# fields. Its paths, skips and rules add to these.
+#
+# Each rule has a `phrase`, a `reason` and a `use_instead`, and the check prints all three.
+# A phrase matches whole words in any case. `whole: true` matches only a string that says
+# the phrase and nothing more, such as a bare "Something went wrong.".
+#
+# `error_copy` holds error copy to a next step. A string under an error key, such as `error`,
+# `errorMessage`, `loadError` or `codeError`, passes when one of its sentences starts with one
+# of `next_actions`, such as "The list could not load. Check your connection.". A project adds
+# its own steps in .clutch/copy-rules.yaml under `error_copy.next_actions`.
+
+# Product UI source, as globs from the repository root.
+paths:
+  - apps/{web,*-web,native,*-native}/src/**/*.{ts,tsx}
+  - features/*/web/**/*.{ts,tsx}
+  - features/*/native/**/*.{ts,tsx}
+  - features/*/model/**/*.{ts,tsx}
+  - packages/design-system/ui/**/*.{ts,tsx}
+
+# Never product copy: tests, stories, fixtures, journeys and the design-system gallery.
+skip:
+  - '**/*.test.{ts,tsx}'
+  - '**/*.spec.{ts,tsx}'
+  - '**/*.stories.{ts,tsx}'
+  - '**/fixtures/**'
+  - '**/journeys/**'
+  - '**/gallery.{ts,tsx}'
+  - '**/gallery-*.{ts,tsx}'
+
+rules:
+  - phrase: click here
+    reason: The words say nothing about where the link goes, and a screen reader lists links by their words.
+    use_instead: Name the destination or the action, such as "Open billing".
+  - phrase: click below
+    reason: It points at layout, which changes with the screen size and means nothing to a screen reader.
+    use_instead: Label the control itself with its action.
+  - phrase: tap here
+    reason: The words say nothing about where the control goes.
+    use_instead: Name the destination or the action.
+  - phrase: create one to get started
+    reason: It is filler that restates the button next to it.
+    use_instead: Say what is missing, such as "No notes yet", and let the button name the action.
+  - phrase: to get started
+    reason: It is filler. The control already shows how to start.
+    use_instead: Say what the person gets, or drop the sentence.
+  - phrase: you can change this later
+    reason: It answers a worry the screen did not raise, and adds a line to read.
+    use_instead: Drop it. Show where the setting lives only when a person looks for it.
+  - phrase: oops
+    reason: It makes light of a failure the person has to recover from.
+    use_instead: Say what failed and what to do next.
+  - phrase: something went wrong
+    whole: true
+    reason: It gives no detail, so the person cannot tell what failed or what to do.
+    use_instead: Say what failed and the next step, such as "The note did not save. Try again."
+  - phrase: simply
+    reason: It calls a step easy, which makes a person who finds it hard feel slow, and adds a word to read.
+    use_instead: Drop the word and state the step, such as "Paste the link".
+  - phrase: easily
+    reason: It promises ease the screen has to prove, and adds a word to read.
+    use_instead: Drop the word and state what the person can do.
+
+error_copy:
+  reason: It says what failed but not what to do, so the person has to guess how to recover.
+  use_instead: End with the step that fixes it, such as "The list could not load. Check your connection and try again." or "Enter your email."
+  next_actions:
+    - try
+    - retry
+    - check
+    - refresh
+    - reload
+    - reconnect
+    - sign in
+    - contact
+    - ask
+    - wait
+    - enter
+    - choose
+    - pick
+    - select
+    - use
+    - add
+    - set
+    - edit
+    - remove
+    - open

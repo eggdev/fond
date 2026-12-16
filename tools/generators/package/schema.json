@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/schema",
+  "$id": "package",
+  "title": "Add a package",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "The package name, in kebab case, such as billing.",
+      "$default": {
+        "$source": "argv",
+        "index": 0
+      }
+    },
+    "sections": {
+      "type": "string",
+      "description": "The sections to make, separated by commas, such as contract,repo,runtime. contract or types is required. commands needs contract. repo needs runtime and --record."
+    },
+    "record": {
+      "type": "string",
+      "description": "The first record, in kebab case. It is declared in contract/, and repo/ gets its table. Needs contract. Leave it out for a package that owns no records."
+    },
+    "group": {
+      "type": "string",
+      "description": "The sync group of the first record: org, user, or <kind>:<field> such as space:spaceId. Required with --record."
+    },
+    "summary": {
+      "type": "string",
+      "description": "One line, at most 120 characters, for the primitives registry.",
+      "default": "Say what this package owns."
+    }
+  },
+  "required": ["name", "sections"]
+}

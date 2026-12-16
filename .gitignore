@@ -1,0 +1,44 @@
+# Build output
+dist
+tmp
+out-tsc
+*.tsbuildinfo
+test-output
+
+# Dependencies
+node_modules
+
+# Editors
+.idea
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+
+# System files
+.DS_Store
+
+# Nx
+.nx/cache
+.nx/workspace-data
+.nx/migrate-runs
+.nx/polygraph
+
+# Agents
+.playwright-mcp/
+.claude/worktrees
+.claude/settings.local.json
+
+# Local secrets and test artifacts
+.env.local
+.env.*.local
+playwright-report/
+test-results/
+
+# Python skill helpers
+__pycache__/
+
+# Local review state
+.state/
+
+# Local PGlite data for the API in development.
+.data/
