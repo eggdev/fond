@@ -217,13 +217,20 @@ const UNIT_TO_GRAMS: Readonly<globalThis.Record<string, number>> = {
   each: 80,
 };
 
-/** Estimates per-serving calories and protein grams from ingredient nutrition tables. */
+/** Estimates per-serving calories and macro grams from ingredient nutrition tables. */
 export function estimateRecipeMacros(
   recipe: FondRecipe,
   ingredientMap: ReadonlyMap<string, FondIngredient>,
-): { readonly kcal: number; readonly protein: number } {
+): {
+  readonly kcal: number;
+  readonly protein: number;
+  readonly carbs: number;
+  readonly fat: number;
+} {
   let totalKcal = 0;
   let totalProtein = 0;
+  let totalCarbs = 0;
+  let totalFat = 0;
 
   for (const ing of recipe.ingredients) {
     const found = ingredientMap.get(ing.item);
@@ -233,12 +240,16 @@ export function estimateRecipeMacros(
     const grams = ing.amount * (UNIT_TO_GRAMS[ing.unit.toLowerCase()] ?? 100);
     totalKcal += (found.per_100g.kcal * grams) / 100;
     totalProtein += (found.per_100g.protein * grams) / 100;
+    totalCarbs += (found.per_100g.carbs * grams) / 100;
+    totalFat += (found.per_100g.fat * grams) / 100;
   }
 
   const servings = Math.max(recipe.servings, 1);
   return {
     kcal: Math.round(totalKcal / servings),
     protein: Math.round(totalProtein / servings),
+    carbs: Math.round(totalCarbs / servings),
+    fat: Math.round(totalFat / servings),
   };
 }
 

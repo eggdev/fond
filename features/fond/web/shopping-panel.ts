@@ -18,7 +18,7 @@ import * as WebSidebar from '@repo/design-system/ui/web/sidebar';
 import type { ShoppingListItem } from '@repo/fond/contract/fond';
 import { Array } from 'effect';
 import type { Html } from 'effect/ui/html';
-import { Check, CircleAlert, Plus, ShoppingCart, Trash2 } from 'lucide';
+import { Check, CircleAlert, Pencil, Plus, ShoppingCart, Sparkles, Trash2 } from 'lucide';
 
 type FondH = Html.H<FondMessageType>;
 
@@ -67,12 +67,20 @@ function shoppingRow(h: FondH, item: ShoppingListItem) {
               ),
           ),
         ),
-        iconButton(h, {
-          variant: 'ghost',
-          size: 'sm',
-          ariaLabel: `Remove ${item.name}`,
-          onPress: Messages.FondMessage.RemovedShoppingItem({ id: item.id }),
-        }).children(icon(h, { icon: Trash2, size: 16 })),
+        h.div.class('flex items-center gap-1').children(
+          iconButton(h, {
+            variant: 'ghost',
+            size: 'sm',
+            ariaLabel: `Edit ${item.name}`,
+            onPress: Messages.FondMessage.OpenedShoppingEditor({ id: item.id }),
+          }).children(icon(h, { icon: Pencil, size: 16 })),
+          iconButton(h, {
+            variant: 'ghost',
+            size: 'sm',
+            ariaLabel: `Remove ${item.name}`,
+            onPress: Messages.FondMessage.RemovedShoppingItem({ id: item.id }),
+          }).children(icon(h, { icon: Trash2, size: 16 })),
+        ),
       ),
     );
 }
@@ -170,6 +178,21 @@ export function webShoppingPanel(h: FondH, model: FondModelType, state: FondView
               disabled: model.shoppingDraft.trim().length === 0,
             }),
           ),
+        h.div.class('flex flex-wrap items-center justify-between gap-2').children(
+          h.span
+            .class('text-caption text-fg-muted tabular-nums')
+            .children(
+              `${state.uncheckedShoppingCount} to buy · ${state.checkedShoppingCount} in cart`,
+            ),
+          button(h, {
+            label: 'Fill missing from planned meals',
+            icon: Sparkles,
+            variant: 'outline',
+            size: 'sm',
+            disabled: model.addingShopping,
+            onPress: Messages.FondMessage.AddedPlannedMissingToShopping(),
+          }),
+        ),
         model.shoppingError !== null &&
           WebAlert.alert(h, {
             variant: 'destructive',

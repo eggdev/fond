@@ -9,17 +9,24 @@ import { iconButton } from '@repo/design-system/ui/web/icon-button';
 import * as WebList from '@repo/design-system/ui/web/list';
 import { sectionHeader } from '@repo/design-system/ui/web/section-header';
 import * as WebSidebar from '@repo/design-system/ui/web/sidebar';
-import { toggleGroup } from '@repo/design-system/ui/web/toggle-group';
 import type { PantryItem, PantryLevel, PantryStorage } from '@repo/fond/contract/fond';
 import type { Html } from 'effect/ui/html';
-import { Trash2 } from 'lucide';
+import { Pencil, ShoppingCart, Trash2 } from 'lucide';
 
 type FondH = Html.H<FondMessageType>;
 
-function parsePantryLevel(value: string): PantryLevel {
-  const valid: ReadonlyArray<PantryLevel> = ['full', 'mostly', 'half', 'low', 'out'];
-  return valid.find((candidate) => candidate === value) ?? 'full';
-}
+const LEVEL_VARIANT: Readonly<
+  globalThis.Record<
+    PantryLevel,
+    'success-light' | 'secondary' | 'warning-light' | 'destructive-light'
+  >
+> = {
+  full: 'success-light',
+  mostly: 'success-light',
+  half: 'secondary',
+  low: 'warning-light',
+  out: 'destructive-light',
+};
 
 function reviewRow(h: FondH, item: PantryItem) {
   const { suggestedItemId: suggestedId, suggestedName } = item;
@@ -93,9 +100,8 @@ export function reviewStrip(h: FondH, items: ReadonlyArray<PantryItem>) {
 export function lotRow(h: FondH, item: PantryItem, showZone: boolean) {
   const amount = PantryState.formatLotAmount(item);
   const levelLabel = PantryState.LEVEL_LABELS[item.level];
-  const meta = showZone
-    ? `${amount} · ${PantryState.ZONE_LABELS[item.storage]} · ${levelLabel}`
-    : `${amount} · ${levelLabel}`;
+  const baseMeta = showZone ? `${amount} · ${PantryState.ZONE_LABELS[item.storage]}` : amount;
+  const meta = item.useBy ? `${baseMeta} · Use by ${item.useBy}` : baseMeta;
 
   return WebList.listItem(h)
     .key(`lot-${item.id}`)
@@ -111,34 +117,35 @@ export function lotRow(h: FondH, item: PantryItem, showZone: boolean) {
               h.div
                 .class('flex flex-wrap items-center gap-2')
                 .children(
-                  h.span.class('break-words text-label text-fg').children(item.displayName),
+                  h.span
+                    .class('break-words text-label font-medium text-fg')
+                    .children(item.displayName),
+                  badge(h, { label: levelLabel, variant: LEVEL_VARIANT[item.level] }),
                   item.matchStatus === 'custom' &&
                     badge(h, { label: 'Custom', variant: 'outline' }),
                 ),
               h.span.class('text-caption text-fg-muted tabular-nums').children(meta),
             ),
-          h.div.class('flex flex-wrap items-center gap-2').children(
-            toggleGroup(h, {
-              key: `level-${item.id}`,
-              type: 'single',
-              variant: 'pill',
-              value: PantryState.normalizeLevelPill(item.level),
-              onValueChange: (value) =>
-                typeof value === 'string' && value.length > 0
-                  ? Messages.FondMessage.SetPantryLevel({
-                      id: item.id,
-                      level: parsePantryLevel(value),
-                    })
-                  : undefined,
-              attrs: { 'aria-label': `Level for ${item.displayName}` },
-              view: (g) =>
-                g
-                  .root()
-                  .children(
-                    PantryState.LEVEL_PILLS.map(([id, label]) =>
-                      g.item(id, { label }).children(label),
-                    ),
-                  ),
+          h.div.class('flex flex-wrap items-center gap-1.5').children(
+            button(h, {
+              label: '+ Shop',
+              accessibleName: `Add ${item.displayName} to shopping list`,
+              icon: ShoppingCart,
+              variant: 'outline',
+              size: 'sm',
+              onPress: Messages.FondMessage.QuickAddPantryToShopping({
+                name: item.displayName,
+                unit: item.unit,
+                amount: item.amount,
+              }),
+            }),
+            button(h, {
+              label: 'Edit',
+              accessibleName: `Edit ${item.displayName}`,
+              icon: Pencil,
+              variant: 'ghost',
+              size: 'sm',
+              onPress: Messages.FondMessage.OpenedPantryEditor({ id: item.id }),
             }),
             iconButton(h, {
               variant: 'ghost',

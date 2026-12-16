@@ -11,11 +11,12 @@ import * as NativeCheckbox from '@repo/design-system/ui/native/checkbox';
 import { emptyState } from '@repo/design-system/ui/native/empty-state';
 import { icon as uiIcon } from '@repo/design-system/ui/native/icon';
 import * as NativeList from '@repo/design-system/ui/native/list';
+import { swipeRow } from '@repo/design-system/ui/native/swipe-row';
 import { textField } from '@repo/design-system/ui/native/text-field';
 import * as Typography from '@repo/design-system/ui/native/typography';
 import type { ShoppingListItem } from '@repo/fond/contract/fond';
 import { Array } from 'effect';
-import { CheckCircle2, CircleAlert, ShoppingCart, Trash2 } from 'lucide';
+import { Check, CheckCircle2, CircleAlert, Pencil, ShoppingCart, Sparkles, Trash2 } from 'lucide';
 
 function itemSubtitle(item: ShoppingListItem): string {
   return [item.quantity.trim(), item.note.trim()].filter(Boolean).join(' · ');
@@ -26,43 +27,67 @@ function shoppingItemRow(h: NativeFondH, item: ShoppingListItem, checked: boolea
   const subtitle = itemSubtitle(item);
   const toggleKey = checked ? `shop-checked-${item.id}` : `shop-open-${item.id}`;
 
-  return NativeList.listItem(h)
-    .key(`native-shopping-row-${item.id}`)
-    .children(
-      h.view
-        .style({
-          flex: 1,
-          minWidth: 0,
-          flexDirection: 'row',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          gap: space * 2,
-          paddingVertical: space * 2,
-          ...(checked ? { opacity: 0.65 } : {}),
-        })
-        .children(
-          h.view.style({ flex: 1, minWidth: 0, gap: space * 0.5 }).children(
-            NativeCheckbox.checkbox(h, {
-              key: toggleKey,
-              label: item.name,
-              checked,
-              onToggle: (next) =>
-                Messages.FondMessage.ToggledShoppingItem({ id: item.id, checked: next }),
-            }),
-            subtitle.length > 0 &&
-              h.view
-                .style({ paddingLeft: space * 7 })
-                .children(Typography.muted(h).children(subtitle)),
+  return swipeRow(h, {
+    key: `native-shopping-swipe-${item.id}`,
+    leadingPrimary: {
+      label: checked ? 'Undo' : 'Got it',
+      icon: Check,
+      tone: checked ? 'warning' : 'success',
+      onTrigger: Messages.FondMessage.ToggledShoppingItem({ id: item.id, checked: !checked }),
+    },
+    trailingPrimary: {
+      label: 'Remove',
+      icon: Trash2,
+      tone: 'danger',
+      onTrigger: Messages.FondMessage.RemovedShoppingItem({ id: item.id }),
+    },
+    children: NativeList.listItem(h)
+      .key(`native-shopping-row-${item.id}`)
+      .children(
+        h.view
+          .style({
+            flex: 1,
+            minWidth: 0,
+            flexDirection: 'row',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: space * 2,
+            paddingVertical: space * 2,
+            ...(checked ? { opacity: 0.65 } : {}),
+          })
+          .children(
+            h.view.style({ flex: 1, minWidth: 0, gap: space * 0.5 }).children(
+              NativeCheckbox.checkbox(h, {
+                key: toggleKey,
+                label: item.name,
+                checked,
+                onToggle: (next) =>
+                  Messages.FondMessage.ToggledShoppingItem({ id: item.id, checked: next }),
+              }),
+              subtitle.length > 0 &&
+                h.view
+                  .style({ paddingLeft: space * 7 })
+                  .children(Typography.muted(h).children(subtitle)),
+            ),
+            h.view.style({ flexDirection: 'row', alignItems: 'center', gap: space * 0.5 }).children(
+              button(h, {
+                accessibleName: `Edit ${item.name}`,
+                icon: Pencil,
+                variant: 'ghost',
+                size: 'icon-sm',
+                onPress: Messages.FondMessage.OpenedShoppingEditor({ id: item.id }),
+              }),
+              button(h, {
+                accessibleName: `Remove ${item.name}`,
+                icon: Trash2,
+                variant: 'ghost',
+                size: 'icon-sm',
+                onPress: Messages.FondMessage.RemovedShoppingItem({ id: item.id }),
+              }),
+            ),
           ),
-          button(h, {
-            accessibleName: `Remove ${item.name}`,
-            icon: Trash2,
-            variant: 'ghost',
-            size: 'icon-sm',
-            onPress: Messages.FondMessage.RemovedShoppingItem({ id: item.id }),
-          }),
-        ),
-    );
+      ),
+  });
 }
 
 function aisleGroupSection(h: NativeFondH, group: ShoppingGroup) {
@@ -123,7 +148,7 @@ function checkedCartSection(h: NativeFondH, model: FondModelType, state: FondVie
   );
 }
 
-/** Native Shopping List panel inside Pantry with quick-add, aisle groups, and in-cart pantry transfer. */
+/** Native Shopping List panel inside Pantry with swipe rows, edit sheet, and in-cart pantry transfer. */
 export function nativeShoppingPanel(h: NativeFondH, model: FondModelType, state: FondViewState) {
   const space = NativeTokens.nativeMetrics.spacing;
   const { theme } = h.reads;
@@ -164,6 +189,14 @@ export function nativeShoppingPanel(h: NativeFondH, model: FondModelType, state:
               onPress: Messages.FondMessage.SubmittedShoppingLines(),
             }),
           ),
+        button(h, {
+          label: 'Fill missing from planned meals',
+          icon: Sparkles,
+          variant: 'outline',
+          size: 'sm',
+          disabled: model.addingShopping,
+          onPress: Messages.FondMessage.AddedPlannedMissingToShopping(),
+        }),
         model.shoppingError !== null &&
           NativeAlert.alert(h, {
             variant: 'destructive',

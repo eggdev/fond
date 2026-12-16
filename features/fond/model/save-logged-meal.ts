@@ -1,10 +1,11 @@
 import * as Types from '@features/fond/model/quick-actions-types';
 import * as Contract from '@repo/fond/contract/fond';
+import * as Bridge from '@repo/fond/ui/health-bridge';
 import * as Client from '@repo/sync/ui/client';
 import { Effect, Schema } from 'effect';
 import { Command } from 'effect/ui';
 
-/** Commits a logged meal immediately through ClientSync (`Contract.logMeal`). */
+/** Commits a logged meal immediately through ClientSync and syncs privately to iOS HealthKit when available. */
 export class SaveLoggedMeal extends Command.Service<SaveLoggedMeal>()('fond/SaveLoggedMeal', {
   args: {
     spaceId: Schema.String,
@@ -23,31 +24,44 @@ export class SaveLoggedMeal extends Command.Service<SaveLoggedMeal>()('fond/Save
   mode: 'queue',
 }) {
   static readonly layer = this.toLayer(
-    Effect.map(
-      Client.ClientSync,
-      (pool) => (input) =>
-        Client.runCommand(Contract.logMeal, {
-          spaceId: input.spaceId,
-          profileId: input.profileId,
-          date: input.date,
-          mealSlot: input.mealSlot,
-          title: input.title,
-          notes: input.notes,
-          kcal: Math.max(0, Math.round(input.kcal)),
-          proteinG: Math.max(0, Math.round(input.proteinG)),
-          carbsG: Math.max(0, Math.round(input.carbsG)),
-          fatG: Math.max(0, Math.round(input.fatG)),
-          source: input.source,
-        }).pipe(
-          Effect.provideService(Client.ClientSync, pool),
-          Effect.as(
-            Types.QuickActionsMessage.MealSaveFinished({
-              ok: true,
+    Effect.map(Client.ClientSync, (pool) => (input) => {
+      const kcal = Math.max(0, Math.round(input.kcal));
+      const proteinG = Math.max(0, Math.round(input.proteinG));
+      const carbsG = Math.max(0, Math.round(input.carbsG));
+      const fatG = Math.max(0, Math.round(input.fatG));
+      return Client.runCommand(Contract.logMeal, {
+        spaceId: input.spaceId,
+        profileId: input.profileId,
+        date: input.date,
+        mealSlot: input.mealSlot,
+        title: input.title,
+        notes: input.notes,
+        kcal,
+        proteinG,
+        carbsG,
+        fatG,
+        source: input.source,
+      }).pipe(
+        Effect.provideService(Client.ClientSync, pool),
+        Effect.tap(() =>
+          Effect.promise(() =>
+            Bridge.writeHealthMeal({
               title: input.title,
-              error: null,
+              kcal,
+              proteinG,
+              carbsG,
+              fatG,
             }),
           ),
         ),
-    ),
+        Effect.as(
+          Types.QuickActionsMessage.MealSaveFinished({
+            ok: true,
+            title: input.title,
+            error: null,
+          }),
+        ),
+      );
+    }),
   );
 }

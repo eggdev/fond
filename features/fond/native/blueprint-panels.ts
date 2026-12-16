@@ -1,4 +1,3 @@
-import * as CatalogTypes from '@features/fond/model/catalog-types';
 import * as Messages from '@features/fond/model/fond-messages';
 import * as PantryState from '@features/fond/model/pantry-state';
 import type { FondViewState } from '@features/fond/model/pantry-state';
@@ -40,98 +39,6 @@ function skeletonCards(h: NativeFondH, count: number) {
             ),
         ),
     ),
-  );
-}
-
-export function nativeMealsPanel(h: NativeFondH, state: FondViewState, loading: LoadingFlags) {
-  const gap = NativeTokens.nativeMetrics.spacing * 3;
-  const smallGap = NativeTokens.nativeMetrics.spacing * 2;
-  const activeName = state.activeProfile?.name ?? state.activeProfileId;
-
-  if (loading.loadingSync || loading.catalogLoading) {
-    return skeletonCards(h, 3);
-  }
-
-  return h.view.style({ gap }).children(
-    Typography.h3(h).children(`Meal ballot · Week of ${state.weekOf}`),
-    Confirm.mutedTabular(
-      h,
-      `Voting as ${activeName} · ${state.recipeMatches.length} recipes (${state.readyRecipesCount} ready now)`,
-    ),
-    Array.isReadonlyArrayEmpty(state.recipeMatches)
-      ? emptyState(h, {
-          title: 'No recipes loaded yet',
-          description: 'Reload the Fond catalog to browse recipes and vote for the week.',
-          action: button(h, {
-            label: 'Reload catalog',
-            variant: 'secondary',
-            size: 'sm',
-            onPress: Messages.FondMessage.RequestedCatalogReload(),
-          }),
-        })
-      : NativeList.list(h).children(
-          state.recipeMatches.map((match) => {
-            const { recipe } = match;
-            const macros = CatalogTypes.estimateRecipeMacros(recipe, state.ingredientMap);
-            const avoidHit = PantryState.recipeHasAvoid(
-              recipe,
-              state.activeProfile?.avoidList ?? [],
-            );
-            const myVote =
-              state.weekVotes.find(
-                (vote) => vote.recipeId === recipe.id && vote.profileId === state.activeProfileId,
-              )?.vote ?? null;
-
-            return NativeList.listItem(h)
-              .key(`native-recipe-${recipe.id}`)
-              .children(
-                h.view.style({ flex: 1, minWidth: 0, gap: smallGap }).children(
-                  text(h).children(recipe.name),
-                  Confirm.mutedTabular(
-                    h,
-                    `${macros.protein} g P · ${macros.kcal} kcal · ${recipe.minutes.total} min`,
-                  ),
-                  h.view.style({ flexDirection: 'row', flexWrap: 'wrap', gap: smallGap }).children(
-                    badge(h, {
-                      label: match.readyNow ? 'Ready now' : `${match.missingCount} away`,
-                      variant: match.readyNow ? 'success-light' : 'secondary',
-                    }),
-                    avoidHit !== null &&
-                      badge(h, { label: `Avoid: ${avoidHit}`, variant: 'destructive-light' }),
-                  ),
-                  h.view.style({ flexDirection: 'row', flexWrap: 'wrap', gap: smallGap }).children(
-                    button(h, {
-                      label: 'Vote in',
-                      variant: myVote === 'yes' ? 'secondary' : 'outline',
-                      size: 'sm',
-                      onPress: Messages.FondMessage.CastMealVote({
-                        recipeId: recipe.id,
-                        vote: 'yes',
-                      }),
-                    }),
-                    button(h, {
-                      label: 'Craving',
-                      variant: myVote === 'craving' ? 'secondary' : 'outline',
-                      size: 'sm',
-                      onPress: Messages.FondMessage.CastMealVote({
-                        recipeId: recipe.id,
-                        vote: 'craving',
-                      }),
-                    }),
-                    button(h, {
-                      label: 'Pass',
-                      variant: myVote === 'no' ? 'destructive' : 'ghost',
-                      size: 'sm',
-                      onPress: Messages.FondMessage.CastMealVote({
-                        recipeId: recipe.id,
-                        vote: 'no',
-                      }),
-                    }),
-                  ),
-                ),
-              );
-          }),
-        ),
   );
 }
 

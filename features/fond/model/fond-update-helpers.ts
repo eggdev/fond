@@ -206,6 +206,8 @@ export function deriveFondContent(model: FondModelType, queries: FondQuerySnapsh
       userId: Option.isSome(model.accountUser) ? model.accountUser.value.id : null,
       weightUnit: model.weightUnit,
       selectedDate: model.selectedDate,
+      pantryStockFilter: model.pantryUi.stockFilter,
+      pantrySearch: model.pantryUi.search,
       catalog: model.catalog,
       selectedProfileId: model.activeProfileId,
       signedInHint: readSignedInHint(model),

@@ -23,6 +23,21 @@ export const HealthCommandAction = Schema.Union([
     dateIso: Schema.optional(Schema.String),
   }),
   Schema.Struct({
+    kind: Schema.Literal('write-meal'),
+    title: Schema.String,
+    kcal: Schema.Number,
+    proteinG: Schema.Number,
+    carbsG: Schema.Number,
+    fatG: Schema.Number,
+  }),
+  Schema.Struct({
+    kind: Schema.Literal('write-workout'),
+    title: Schema.String,
+    durationMinutes: Schema.Number,
+    activeKcal: Schema.optional(Schema.Number),
+    completedAtIso: Schema.optional(Schema.String),
+  }),
+  Schema.Struct({
     kind: Schema.Literal('apply-appearance'),
     mode: Messages.AppearanceModeSchema,
   }),
@@ -208,6 +223,31 @@ export class RunHealthAction extends Command.Service<RunHealthAction>()('fond/Ru
             if (action.kind === 'write-weight') {
               yield* Effect.promise(() =>
                 Bridge.writeHealthWeightLb(action.weightLb, action.dateIso),
+              );
+              return Messages.FondMessage.HealthPreferencesApplied();
+            }
+            if (action.kind === 'write-meal') {
+              yield* Effect.promise(() =>
+                Bridge.writeHealthMeal({
+                  title: action.title,
+                  kcal: action.kcal,
+                  proteinG: action.proteinG,
+                  carbsG: action.carbsG,
+                  fatG: action.fatG,
+                }),
+              );
+              return Messages.FondMessage.HealthPreferencesApplied();
+            }
+            if (action.kind === 'write-workout') {
+              yield* Effect.promise(() =>
+                Bridge.writeHealthWorkoutSession({
+                  title: action.title,
+                  durationMinutes: action.durationMinutes,
+                  ...(action.activeKcal === undefined ? {} : { activeKcal: action.activeKcal }),
+                  ...(action.completedAtIso === undefined
+                    ? {}
+                    : { completedAtIso: action.completedAtIso }),
+                }),
               );
               return Messages.FondMessage.HealthPreferencesApplied();
             }

@@ -267,6 +267,43 @@ export function createQuickActionsSheet(presentSheet: PresentSheetWrap) {
               mealError: null,
             })
           : $.model,
+      StartedManualMeal: ($) =>
+        $.evolve({
+          mealError: null,
+          mealSuccess: null,
+          parsedMeal: {
+            title: $.model.mealNote.trim(),
+            mealSlot: $.model.mealSlot,
+            kcal: 0,
+            proteinG: 0,
+            carbsG: 0,
+            fatG: 0,
+            confidence: 1,
+            items: [],
+            notes: '',
+          },
+        }),
+      LoggedRecentMeal: ($, payload) => {
+        if ($.model.mealSaving) {
+          return $.model;
+        }
+        const { activeProfileId, todayDate } = readCtx($);
+        return $.evolve({ mealSaving: true, mealError: null, mealSuccess: null }).run(
+          SaveLoggedMeal.make({
+            spaceId: SPACE_ID,
+            profileId: activeProfileId,
+            date: todayDate,
+            mealSlot: payload.mealSlot,
+            title: payload.title,
+            notes: 'Quick re-logged meal',
+            kcal: payload.kcal,
+            proteinG: payload.proteinG,
+            carbsG: payload.carbsG,
+            fatG: payload.fatG,
+            source: 'manual',
+          }).pipe(Command.map(liftMsg)),
+        );
+      },
       SubmittedSaveMeal: ($) => {
         const meal = $.model.parsedMeal;
         if ($.model.mealSaving || !meal) {
@@ -322,6 +359,18 @@ export function createQuickActionsSheet(presentSheet: PresentSheetWrap) {
           ),
           receiptError: null,
         }),
+      CycledReceiptStorage: ($, { index }) =>
+        $.evolve({
+          parsedReceiptItems: $.model.parsedReceiptItems.map((item, idx) =>
+            idx === index ? { ...item, storage: Helpers.nextReceiptStorage(item.storage) } : item,
+          ),
+          receiptError: null,
+        }),
+      RemovedReceiptItem: ($, { index }) =>
+        $.evolve({
+          parsedReceiptItems: $.model.parsedReceiptItems.filter((_, idx) => idx !== index),
+          receiptError: null,
+        }),
       SubmittedSaveReceipt: ($) => {
         const selected = $.model.parsedReceiptItems.filter((item) => item.selected);
         if ($.model.receiptSaving) {
@@ -332,18 +381,22 @@ export function createQuickActionsSheet(presentSheet: PresentSheetWrap) {
             receiptError: 'Select at least one grocery item to add to your pantry.',
           });
         }
-        const { activeProfileId } = readCtx($);
+        const { activeProfileId, shoppingItems } = readCtx($);
+        const reconcileShoppingIds = Helpers.findMatchingOpenShoppingIds(selected, shoppingItems);
         return $.evolve({ receiptSaving: true, receiptError: null, receiptSuccess: null }).run(
           SaveReceiptGroceries.make({
             spaceId: SPACE_ID,
             addedBy: activeProfileId,
             items: selected,
+            reconcileShoppingIds,
           }).pipe(Command.map(liftMsg)),
         );
       },
-      ReceiptSaveFinished: ($, { ok, savedCount, error }) =>
+      ReceiptSaveFinished: ($, { ok, savedCount, reconciledCount, error }) =>
         ok
-          ? $.evolve(Helpers.receiptSaveSuccessPatch(savedCount)).run(PlaySuccessHaptic.make())
+          ? $.evolve(Helpers.receiptSaveSuccessPatch(savedCount, reconciledCount ?? 0)).run(
+              PlaySuccessHaptic.make(),
+            )
           : $.evolve({
               receiptSaving: false,
               receiptError: error ?? 'Could not add groceries. Try again.',
@@ -370,17 +423,14 @@ export function createQuickActionsSheet(presentSheet: PresentSheetWrap) {
     },
     view: (h, model) => {
       const mode = model.sheetMode === 'closed' ? 'menu' : model.sheetMode;
-      const { openShoppingCount, selectedReceiptCount } = Logic.deriveQuickActionsContext(
-        model,
-        h.queries,
-        h.props.activeProfileId,
-      );
+      const { openShoppingCount, selectedReceiptCount, recentMeals } =
+        Logic.deriveQuickActionsContext(model, h.queries, h.props.activeProfileId);
       const isFullWorkspace =
         h.props.open &&
         (mode === 'agent-chat' || mode === 'track-meal' || mode === 'add-groceries');
       const workspaceBody = () => {
         if (mode === 'track-meal') {
-          return QuickActionsSheets.renderTrackMealSheet(h, model, sheetHandlers);
+          return QuickActionsSheets.renderTrackMealSheet(h, model, recentMeals, sheetHandlers);
         }
         if (mode === 'add-groceries') {
           return QuickActionsSheets.renderAddGroceriesSheet(

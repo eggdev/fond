@@ -15,6 +15,7 @@ import { LoadFondGroups } from '@features/fond/model/load-fond-groups';
 import { MealLogsQuery } from '@features/fond/model/meal-logs-query';
 import { MealPlanQuery } from '@features/fond/model/meal-plan-query';
 import { MealVotesQuery } from '@features/fond/model/meal-votes-query';
+import * as MealsPantryHandlers from '@features/fond/model/meals-pantry-handlers';
 import { MoveCheckedToPantry } from '@features/fond/model/move-checked-to-pantry';
 import { PantryItemsQuery } from '@features/fond/model/pantry-items-query';
 import { PersonalVitalsQuery } from '@features/fond/model/personal-vitals-query';
@@ -46,7 +47,57 @@ export function fondContent(model: Messages.FondModelType, queries: FondQueries)
   return UpdateHelpers.deriveFondContent(model, queries);
 }
 
-export const fondLogic = {
+type FondCommandR =
+  | LoadFondGroups
+  | LoadCatalog
+  | LoadAccountInfo
+  | SeedHousehold
+  | AddPantryLines
+  | AddShopping.AddShoppingLines
+  | MoveCheckedToPantry
+  | FondMutations.RunFondMutation
+  | AccountCommands.RunAccountAction
+  | HealthCommands.RunHealthAction;
+
+type FondEventsType = typeof FondEvents.Type;
+type FondPropsType = typeof FondDefMod.fondDefinition.props.Type;
+
+export type FondLogicType = {
+  readonly init: (
+    $: Component.Init<
+      Messages.FondModelType,
+      Messages.FondMessageType,
+      FondEventsType,
+      FondPropsType
+    >,
+  ) =>
+    | Messages.FondModelType
+    | Component.InitStep<
+        Messages.FondModelType,
+        Messages.FondMessageType,
+        FondEventsType,
+        FondCommandR
+      >;
+  readonly subscriptions: ReturnType<
+    typeof FondDef.subscriptions<Subscription.Subscription<Messages.FondMessageType, never>>
+  >;
+  readonly update: {
+    readonly [K in Messages.FondMessageType['_tag']]: (
+      $: FondUpdate,
+      payload: Extract<Messages.FondMessageType, { readonly _tag: K }>,
+    ) =>
+      | Messages.FondModelType
+      | Component.Step<
+          Messages.FondModelType,
+          Messages.FondMessageType,
+          FondEventsType,
+          FondCommandR,
+          FondQueries
+        >;
+  };
+};
+
+export const fondLogic: FondLogicType = {
   init: FondDef.init(($) => {
     const health = Bridge.readHealthStatus();
     const appearance = Bridge.readSavedAppearance();
@@ -269,6 +320,15 @@ export const fondLogic = {
         $.model.activeProfileId,
         UpdateHelpers.readSignedInHint($.model),
       );
+      const existing = MealsPantryHandlers.findExistingVoteForProfile(
+        $.queries,
+        snapshot.weekOf,
+        snapshot.profileId,
+        recipeId,
+      );
+      if (existing && existing.vote === vote) {
+        return $.run(mutate({ kind: 'clear-vote', id: existing.id }));
+      }
       return $.run(mutate(UpdateHelpers.buildCastVoteAction(SPACE_ID, snapshot, recipeId, vote)));
     },
     DeletedMealLog: ($: FondUpdate, { id }: { readonly id: string }) =>

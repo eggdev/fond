@@ -1,4 +1,5 @@
 import { LoadFondGroups } from '@features/fond/model/load-fond-groups';
+import { MealLogsQuery } from '@features/fond/model/meal-logs-query';
 import { ParseMealPhoto } from '@features/fond/model/parse-meal-photo';
 import { ParseReceiptPhoto } from '@features/fond/model/parse-receipt-photo';
 import { ProfilesQuery } from '@features/fond/model/profiles-query';
@@ -41,6 +42,7 @@ export const quickActionsDefinition = {
   queries: {
     profiles: { query: ProfilesQuery, args: () => ({ spaceId: SPACE_ID }) },
     shoppingList: { query: ShoppingListQuery, args: () => ({ spaceId: SPACE_ID }) },
+    mealLogs: { query: MealLogsQuery, args: () => ({ spaceId: SPACE_ID }) },
     clock: { query: TodayClock.TodayClockQuery, args: () => ({}) },
   },
 };
@@ -177,6 +179,46 @@ export const quickActionsLogic = {
             mealError: null,
           })
         : $.model,
+    StartedManualMeal: ($: QuickActionsUpdate) =>
+      $.evolve({
+        mealError: null,
+        mealSuccess: null,
+        parsedMeal: {
+          title: $.model.mealNote.trim(),
+          mealSlot: $.model.mealSlot,
+          kcal: 0,
+          proteinG: 0,
+          carbsG: 0,
+          fatG: 0,
+          confidence: 1,
+          items: [],
+          notes: '',
+        },
+      }),
+    LoggedRecentMeal: (
+      $: QuickActionsUpdate,
+      payload: typeof Types.QuickActionsMessage.cases.LoggedRecentMeal.Type,
+    ) => {
+      if ($.model.mealSaving) {
+        return $.model;
+      }
+      const { activeProfileId, todayDate } = readCtx($);
+      return $.evolve({ mealSaving: true, mealError: null, mealSuccess: null }).run(
+        SaveLoggedMeal.make({
+          spaceId: SPACE_ID,
+          profileId: activeProfileId,
+          date: todayDate,
+          mealSlot: payload.mealSlot,
+          title: payload.title,
+          notes: 'Quick re-logged meal',
+          kcal: payload.kcal,
+          proteinG: payload.proteinG,
+          carbsG: payload.carbsG,
+          fatG: payload.fatG,
+          source: 'manual',
+        }),
+      );
+    },
     SubmittedSaveMeal: ($: QuickActionsUpdate) => {
       const meal = $.model.parsedMeal;
       if ($.model.mealSaving || !meal) {
@@ -252,6 +294,18 @@ export const quickActionsLogic = {
         ),
         receiptError: null,
       }),
+    CycledReceiptStorage: ($: QuickActionsUpdate, { index }: { readonly index: number }) =>
+      $.evolve({
+        parsedReceiptItems: $.model.parsedReceiptItems.map((item, idx) =>
+          idx === index ? { ...item, storage: Helpers.nextReceiptStorage(item.storage) } : item,
+        ),
+        receiptError: null,
+      }),
+    RemovedReceiptItem: ($: QuickActionsUpdate, { index }: { readonly index: number }) =>
+      $.evolve({
+        parsedReceiptItems: $.model.parsedReceiptItems.filter((_, idx) => idx !== index),
+        receiptError: null,
+      }),
     SubmittedSaveReceipt: ($: QuickActionsUpdate) => {
       if ($.model.receiptSaving) {
         return $.model;
@@ -262,17 +316,28 @@ export const quickActionsLogic = {
           receiptError: 'Select at least one grocery item to add to your pantry.',
         });
       }
-      const { activeProfileId } = readCtx($);
+      const { activeProfileId, shoppingItems } = readCtx($);
+      const reconcileShoppingIds = Helpers.findMatchingOpenShoppingIds(selected, shoppingItems);
       return $.evolve({ receiptSaving: true, receiptError: null, receiptSuccess: null }).run(
-        SaveReceiptGroceries.make({ spaceId: SPACE_ID, addedBy: activeProfileId, items: selected }),
+        SaveReceiptGroceries.make({
+          spaceId: SPACE_ID,
+          addedBy: activeProfileId,
+          items: selected,
+          reconcileShoppingIds,
+        }),
       );
     },
     ReceiptSaveFinished: (
       $: QuickActionsUpdate,
-      { ok, savedCount, error }: typeof Types.QuickActionsMessage.cases.ReceiptSaveFinished.Type,
+      {
+        ok,
+        savedCount,
+        reconciledCount,
+        error,
+      }: typeof Types.QuickActionsMessage.cases.ReceiptSaveFinished.Type,
     ) =>
       ok
-        ? $.evolve(Helpers.receiptSaveSuccessPatch(savedCount))
+        ? $.evolve(Helpers.receiptSaveSuccessPatch(savedCount, reconciledCount ?? 0))
         : $.evolve({
             receiptSaving: false,
             receiptError: error ?? 'Could not add groceries. Try again.',

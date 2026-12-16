@@ -1,7 +1,7 @@
 import * as PantryState from '@features/fond/model/pantry-state';
 import type * as Types from '@features/fond/model/quick-actions-types';
 import * as TodayClock from '@features/fond/model/today-clock-query';
-import type { HouseholdProfile, ShoppingListItem } from '@repo/fond/contract/fond';
+import type { HouseholdProfile, MealLog, ShoppingListItem } from '@repo/fond/contract/fond';
 import { Array } from 'effect';
 import { AsyncResult } from 'effect/reactivity';
 
@@ -26,6 +26,9 @@ export function openedSheetPatch(
 ) {
   return {
     ...(mode === model.sheetMode ? {} : EMPTY_PHOTO),
+    ...(mode === 'track-meal' && model.sheetMode !== 'track-meal'
+      ? { mealSlot: TodayClock.currentDefaultMealSlot() }
+      : {}),
     sheetMode: mode,
     mealError: null,
     mealSuccess: null,
@@ -79,11 +82,101 @@ export const CLEARED_CHAT_PATCH = {
 export type QuickActionsQuerySnapshot = {
   readonly profiles: AsyncResult.AsyncResult<ReadonlyArray<HouseholdProfile>, unknown>;
   readonly shoppingList?: AsyncResult.AsyncResult<ReadonlyArray<ShoppingListItem>, unknown>;
+  readonly mealLogs?: AsyncResult.AsyncResult<ReadonlyArray<MealLog>, unknown>;
   readonly clock: AsyncResult.AsyncResult<
     { readonly todayDate: string; readonly weekOf: string },
     unknown
   >;
 };
+
+export type RecentMealPreset = {
+  readonly title: string;
+  readonly mealSlot: Types.MealSlotType;
+  readonly kcal: number;
+  readonly proteinG: number;
+  readonly carbsG: number;
+  readonly fatG: number;
+};
+
+export function deriveRecentMeals(
+  mealLogs: ReadonlyArray<MealLog>,
+  activeProfileId: string,
+): ReadonlyArray<RecentMealPreset> {
+  const seen = new Set<string>();
+  const preferred = [
+    ...mealLogs.filter((meal) => meal.profileId === activeProfileId),
+    ...mealLogs.filter((meal) => meal.profileId !== activeProfileId),
+  ];
+  const recent: RecentMealPreset[] = [];
+  for (const meal of preferred) {
+    const key = meal.title.trim().toLowerCase();
+    if (!key || seen.has(key)) {
+      continue;
+    }
+    seen.add(key);
+    recent.push({
+      title: meal.title,
+      mealSlot: meal.mealSlot,
+      kcal: meal.kcal,
+      proteinG: meal.proteinG,
+      carbsG: meal.carbsG,
+      fatG: meal.fatG,
+    });
+    if (recent.length >= 4) {
+      break;
+    }
+  }
+  return recent;
+}
+
+const STORAGE_CYCLE: ReadonlyArray<typeof Types.PantryStorageSchema.Type> = [
+  'fridge',
+  'freezer',
+  'pantry',
+  'counter',
+];
+
+export function nextReceiptStorage(
+  current: typeof Types.PantryStorageSchema.Type,
+): typeof Types.PantryStorageSchema.Type {
+  const idx = STORAGE_CYCLE.indexOf(current);
+  return STORAGE_CYCLE[(idx + 1) % STORAGE_CYCLE.length] ?? 'pantry';
+}
+
+export function formatReceiptMatchBadge(status: Types.ParsedReceiptItem['matchStatus']): {
+  readonly label: string;
+  readonly variant: 'success-light' | 'warning-light' | 'outline';
+} {
+  if (status === 'verified') {
+    return { label: 'Catalog match', variant: 'success-light' };
+  }
+  if (status === 'needs-review') {
+    return { label: 'Check match', variant: 'warning-light' };
+  }
+  return { label: 'Custom item', variant: 'outline' };
+}
+
+export function findMatchingOpenShoppingIds(
+  selectedItems: ReadonlyArray<Types.ParsedReceiptItem>,
+  shoppingItems: ReadonlyArray<ShoppingListItem>,
+): ReadonlyArray<string> {
+  const openItems = shoppingItems.filter((item) => !item.checked);
+  const matchedIds: string[] = [];
+  for (const open of openItems) {
+    const target = open.name.trim().toLowerCase();
+    if (target.length < 3) {
+      continue;
+    }
+    const hits = selectedItems.some((item) => {
+      const candidate = item.displayName.trim().toLowerCase();
+      return candidate.length >= 3 && (candidate.includes(target) || target.includes(candidate));
+    });
+    if (hits) {
+      matchedIds.push(open.id);
+    }
+  }
+  return matchedIds;
+}
 
 export function deriveQuickActionsContext(
   model: Types.QuickActionsModelType,
@@ -108,6 +201,11 @@ export function deriveQuickActionsContext(
   const activeProfile =
     profiles.find((profile) => profile.id === activeProfileId) ?? profiles[0] ?? null;
   const selectedReceiptCount = model.parsedReceiptItems.filter((item) => item.selected).length;
+  const mealLogs =
+    queries.mealLogs !== undefined && AsyncResult.isSuccess(queries.mealLogs)
+      ? queries.mealLogs.value
+      : [];
+  const recentMeals = deriveRecentMeals(mealLogs, activeProfileId);
   return {
     profiles,
     activeProfile,
@@ -116,6 +214,7 @@ export function deriveQuickActionsContext(
     selectedReceiptCount,
     shoppingItems,
     openShoppingCount,
+    recentMeals,
   };
 }
 
@@ -132,8 +231,16 @@ export function hasPhotoAttachment(model: Types.QuickActionsModelType): boolean 
   return model.photoBase64 !== null && model.photoBase64.trim().length > 0;
 }
 
-export function formatPantryAddedSummary(savedCount: number): string {
-  return `Added ${savedCount} ${savedCount === 1 ? 'item' : 'items'} to pantry.`;
+export function formatPantryAddedSummary(savedCount: number, reconciledCount = 0): string {
+  const base = `Added ${savedCount} ${savedCount === 1 ? 'item' : 'items'} to pantry.`;
+  if (reconciledCount <= 0) {
+    return base;
+  }
+  const checkedNote =
+    reconciledCount === 1
+      ? 'Checked off 1 matching shopping item.'
+      : `Checked off ${reconciledCount} matching shopping items.`;
+  return `${base} ${checkedNote}`;
 }
 
 export function mealParseSuccessPatch(
@@ -192,7 +299,7 @@ export function receiptParseSuccessPatch(
   };
 }
 
-export function receiptSaveSuccessPatch(savedCount: number) {
+export function receiptSaveSuccessPatch(savedCount: number, reconciledCount = 0) {
   return {
     ...EMPTY_PHOTO,
     receiptSaving: false,
@@ -200,7 +307,7 @@ export function receiptSaveSuccessPatch(savedCount: number) {
     receiptStore: null,
     receiptNote: '',
     receiptError: null,
-    receiptSuccess: formatPantryAddedSummary(savedCount),
+    receiptSuccess: formatPantryAddedSummary(savedCount, reconciledCount),
   };
 }
 

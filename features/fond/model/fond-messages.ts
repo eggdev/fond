@@ -24,6 +24,10 @@ export const CatalogStatusSchema = Schema.Literals(['loading', 'ready', 'error']
 export const AppearanceModeSchema = Schema.Literals(['system', 'light', 'dark']);
 export const WeightUnitSchema = Schema.Literals(['lb', 'kg']);
 export const VitalsSourceSchema = Schema.Literals(['healthkit', 'manual', 'agent']);
+export const MealsFilterSchema = Schema.Literals(['all', 'ready', 'close', 'voted']);
+export type MealsFilterType = typeof MealsFilterSchema.Type;
+export const PantryStockFilterSchema = Schema.Literals(['in-stock', 'low-out', 'all']);
+export type PantryStockFilterType = typeof PantryStockFilterSchema.Type;
 
 export const PantryStorageSchema = Schema.Literals(['freezer', 'fridge', 'pantry', 'counter']);
 export const PantryMatchStatusSchema = Schema.Literals(['verified', 'needs-review', 'custom']);
@@ -208,6 +212,42 @@ export const FondMessage = UiSchema.TaggedEnum({
   },
   SavedProfileEditor: {},
   RemovedProfile: { profileId: Schema.String },
+  UpdatedMealsSearch: { value: Schema.String },
+  SelectedMealsFilter: { filter: MealsFilterSchema },
+  ToggledHideAvoids: {},
+  OpenedRecipeSheet: { recipeId: Schema.String },
+  ClosedRecipeSheet: {},
+  AdjustedRecipeServings: { delta: Schema.Number },
+  AssignedMealPlanDay: {
+    recipeId: Schema.String,
+    dayKey: Schema.String,
+    servings: Schema.Number,
+  },
+  ClearedMealPlanDay: { id: Schema.String },
+  AddedRecipeMissingToShopping: { recipeId: Schema.String, servings: Schema.Number },
+  LoggedCookedRecipe: { recipeId: Schema.String },
+  UpdatedPantrySearch: { value: Schema.String },
+  SelectedPantryStockFilter: { filter: PantryStockFilterSchema },
+  ToggledPantryBulk: {},
+  QuickAddPantryToShopping: { name: Schema.String, unit: Schema.String, amount: Schema.Number },
+  OpenedPantryEditor: { id: Schema.String },
+  ClosedPantryEditor: {},
+  UpdatedPantryEditorField: {
+    field: Schema.Literals(['displayName', 'amount', 'unit', 'useBy']),
+    value: Schema.String,
+  },
+  UpdatedPantryEditorStorage: { storage: PantryStorageSchema },
+  UpdatedPantryEditorLevel: { level: PantryLevelSchema },
+  SavedPantryEditor: {},
+  OpenedShoppingEditor: { id: Schema.String },
+  ClosedShoppingEditor: {},
+  UpdatedShoppingEditorField: {
+    field: Schema.Literals(['name', 'quantity', 'note']),
+    value: Schema.String,
+  },
+  UpdatedShoppingEditorAisle: { aisle: ShoppingAisleSchema },
+  SavedShoppingEditor: {},
+  AddedPlannedMissingToShopping: {},
 });
 
 export type FondMessageType = typeof FondMessage.Type;
@@ -240,6 +280,49 @@ export const ProfileEditorDraftSchema = Schema.Struct({
   error: Schema.NullOr(Schema.String),
 });
 export type ProfileEditorDraft = typeof ProfileEditorDraftSchema.Type;
+
+export const MealsUiSchema = Schema.Struct({
+  search: Schema.String,
+  filter: MealsFilterSchema,
+  hideAvoids: Schema.Boolean,
+  feedback: Schema.NullOr(Schema.String),
+});
+export type MealsUiState = typeof MealsUiSchema.Type;
+
+export const RecipeSheetSchema = Schema.Struct({
+  recipeId: Schema.String,
+  servings: Schema.Number,
+});
+export type RecipeSheetState = typeof RecipeSheetSchema.Type;
+
+export const PantryUiSchema = Schema.Struct({
+  search: Schema.String,
+  stockFilter: PantryStockFilterSchema,
+  bulkOpen: Schema.Boolean,
+});
+export type PantryUiState = typeof PantryUiSchema.Type;
+
+export const PantryEditorDraftSchema = Schema.Struct({
+  id: Schema.String,
+  displayName: Schema.String,
+  amount: Schema.String,
+  unit: Schema.String,
+  storage: PantryStorageSchema,
+  level: PantryLevelSchema,
+  useBy: Schema.String,
+  error: Schema.NullOr(Schema.String),
+});
+export type PantryEditorDraft = typeof PantryEditorDraftSchema.Type;
+
+export const ShoppingEditorDraftSchema = Schema.Struct({
+  id: Schema.String,
+  name: Schema.String,
+  quantity: Schema.String,
+  aisle: ShoppingAisleSchema,
+  note: Schema.String,
+  error: Schema.NullOr(Schema.String),
+});
+export type ShoppingEditorDraft = typeof ShoppingEditorDraftSchema.Type;
 
 export const FondModel = Schema.Struct({
   activeProfileId: Schema.String,
@@ -294,6 +377,11 @@ export const FondModel = Schema.Struct({
   vitalsWaterDraft: Schema.NullOr(Schema.String),
   mealEditor: Schema.NullOr(MealEditorDraftSchema),
   profileEditor: Schema.NullOr(ProfileEditorDraftSchema),
+  mealsUi: MealsUiSchema,
+  recipeSheet: Schema.NullOr(RecipeSheetSchema),
+  pantryUi: PantryUiSchema,
+  pantryEditor: Schema.NullOr(PantryEditorDraftSchema),
+  shoppingEditor: Schema.NullOr(ShoppingEditorDraftSchema),
 });
 
 export type FondModelType = typeof FondModel.Type;
@@ -351,4 +439,9 @@ export const initialFondModel: FondModelType = {
   vitalsWaterDraft: null,
   mealEditor: null,
   profileEditor: null,
+  mealsUi: { search: '', filter: 'all', hideAvoids: true, feedback: null },
+  recipeSheet: null,
+  pantryUi: { search: '', stockFilter: 'in-stock', bulkOpen: false },
+  pantryEditor: null,
+  shoppingEditor: null,
 };

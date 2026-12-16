@@ -1,3 +1,5 @@
+import * as Helpers from '@features/fond/model/quick-actions-helpers';
+import type { RecentMealPreset } from '@features/fond/model/quick-actions-helpers';
 import * as Types from '@features/fond/model/quick-actions-types';
 import type { IconOptions } from '@repo/design-system/ui/options';
 import * as WebAlert from '@repo/design-system/ui/web/alert';
@@ -6,6 +8,8 @@ import { button } from '@repo/design-system/ui/web/button';
 import * as WebCard from '@repo/design-system/ui/web/card';
 import * as WebCheckbox from '@repo/design-system/ui/web/checkbox';
 import { field } from '@repo/design-system/ui/web/field';
+import { icon } from '@repo/design-system/ui/web/icon';
+import { iconButton } from '@repo/design-system/ui/web/icon-button';
 import { input } from '@repo/design-system/ui/web/input';
 import * as WebList from '@repo/design-system/ui/web/list';
 import { switchControl } from '@repo/design-system/ui/web/switch';
@@ -196,9 +200,32 @@ function parsedMealPreviewCard(
 export function renderTrackMealView(
   h: QaH,
   model: Types.QuickActionsModelType,
+  recentMeals: ReadonlyArray<RecentMealPreset>,
   photoButton: QaNode,
 ) {
   return h.div.class('flex flex-col gap-3.5').children(
+    Array.isReadonlyArrayNonEmpty(recentMeals) &&
+      h.div.class('flex flex-col gap-1.5').children(
+        h.span.class('text-caption font-medium text-fg-muted').children('Log a recent meal'),
+        h.div.class('flex flex-wrap gap-1.5').children(
+          recentMeals.map((recent) =>
+            button(h, {
+              label: `${recent.title} · ${recent.proteinG}g P`,
+              variant: 'outline',
+              size: 'sm',
+              disabled: model.mealSaving,
+              onPress: Types.QuickActionsMessage.LoggedRecentMeal({
+                title: recent.title,
+                mealSlot: model.mealSlot,
+                kcal: recent.kcal,
+                proteinG: recent.proteinG,
+                carbsG: recent.carbsG,
+                fatG: recent.fatG,
+              }),
+            }),
+          ),
+        ),
+      ),
     h.form
       .class('flex flex-col gap-3.5')
       .on('submit', Types.QuickActionsMessage.SubmittedMealParse(), { preventDefault: true })
@@ -229,7 +256,14 @@ export function renderTrackMealView(
           checked: model.mealAutoSave,
           onToggle: (enabled) => Types.QuickActionsMessage.ToggledMealAutoSave({ enabled }),
         }),
-        h.div.class('flex justify-end').children(
+        h.div.class('flex flex-wrap items-center justify-end gap-2').children(
+          button(h, {
+            label: 'Enter manually',
+            variant: 'outline',
+            size: 'sm',
+            disabled: model.mealParsing || model.mealSaving,
+            onPress: Types.QuickActionsMessage.StartedManualMeal(),
+          }),
           commitActionButton(h, {
             label: 'Analyze photo',
             icon: Sparkles,
@@ -249,13 +283,6 @@ export function renderTrackMealView(
     ),
     model.parsedMeal !== null && parsedMealPreviewCard(h, model, model.parsedMeal),
   );
-}
-
-function receiptMatchVariant(status: Types.ParsedReceiptItem['matchStatus']) {
-  if (status === 'verified') {
-    return 'success-light' as const;
-  }
-  return status === 'needs-review' ? ('warning-light' as const) : ('outline' as const);
 }
 
 export function renderAddGroceriesView(
@@ -318,8 +345,9 @@ export function renderAddGroceriesView(
                   .children(`${selectedCount}/${model.parsedReceiptItems.length} selected`),
               ),
             WebList.list(h).children(
-              ...model.parsedReceiptItems.map((item, index) =>
-                WebList.listItem(h)
+              ...model.parsedReceiptItems.map((item, index) => {
+                const matchBadge = Helpers.formatReceiptMatchBadge(item.matchStatus);
+                return WebList.listItem(h)
                   .key(`receipt-item-${index}`)
                   .children(
                     h.div
@@ -335,18 +363,30 @@ export function renderAddGroceriesView(
                         }),
                         h.div.class('flex flex-wrap items-center gap-1.5').children(
                           badge(h, {
-                            label: item.matchStatus,
-                            variant: receiptMatchVariant(item.matchStatus),
+                            label: matchBadge.label,
+                            variant: matchBadge.variant,
                             size: 'sm',
                           }),
-                          badge(h, { label: item.storage, variant: 'secondary', size: 'sm' }),
+                          button(h, {
+                            label: item.storage,
+                            accessibleName: `Change storage for ${item.displayName}`,
+                            variant: 'outline',
+                            size: 'sm',
+                            onPress: Types.QuickActionsMessage.CycledReceiptStorage({ index }),
+                          }),
                           h.span
                             .class('text-caption text-fg-muted tabular-nums')
                             .children(`${item.amount} ${item.unit}`),
+                          iconButton(h, {
+                            variant: 'ghost',
+                            size: 'sm',
+                            ariaLabel: `Remove ${item.displayName}`,
+                            onPress: Types.QuickActionsMessage.RemovedReceiptItem({ index }),
+                          }).children(icon(h, { icon: X, size: 14 })),
                         ),
                       ),
-                  ),
-              ),
+                  );
+              }),
             ),
             h.div.class('flex items-center justify-end gap-2').children(
               button(h, {

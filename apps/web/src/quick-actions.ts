@@ -316,6 +316,7 @@ export const WebQuickActions = Html.component({
           return ActionViews.renderTrackMealView(
             h,
             model,
+            ctx.recentMeals,
             photoButtonFor(h, 'track-meal', {
               label: 'Take / upload photo',
               composerMode: false,

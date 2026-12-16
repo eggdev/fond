@@ -5,7 +5,10 @@ import type { FondMessageType, FondModelType } from '@features/fond/model/fond-m
 import type { FondViewState } from '@features/fond/model/pantry-state';
 import * as AccountPanel from '@features/fond/web/account-panel';
 import * as MealsPanel from '@features/fond/web/meals-panel';
+import * as PantryEditorDialog from '@features/fond/web/pantry-editor-dialog';
 import * as PantryPanel from '@features/fond/web/pantry-panel';
+import * as RecipeDetailSheet from '@features/fond/web/recipe-detail-sheet';
+import * as ShoppingEditorDialog from '@features/fond/web/shopping-editor-dialog';
 import * as TodayPanel from '@features/fond/web/today-panel';
 import * as TrainPanel from '@features/fond/web/train-panel';
 import * as WebAlert from '@repo/design-system/ui/web/alert';
@@ -137,7 +140,7 @@ function renderSectionPanel(
     return TodayPanel.todayPanel(h, model, state, loadingSync);
   }
   if (section === 'meals') {
-    return MealsPanel.mealsPanel(h, state, loadingSync || catalogLoading);
+    return MealsPanel.mealsPanel(h, model, state, loadingSync || catalogLoading);
   }
   if (section === 'train') {
     return TrainPanel.trainPanel(h, state, loadingSync || catalogLoading);
@@ -176,7 +179,7 @@ export const FondScreen = Html.component(Fond.fondDefinition)
                     .children(
                       model.pantryTab === 'shopping'
                         ? `${state.uncheckedShoppingCount} to buy · ${state.checkedShoppingCount} in cart`
-                        : `${state.confirmedItems.length} items · ${state.readyRecipesCount} ready`,
+                        : `${state.inStockItems.length} in stock · ${state.readyRecipesCount} ready`,
                     ),
               ),
             showProfilePill &&
@@ -230,6 +233,9 @@ export const FondScreen = Html.component(Fond.fondDefinition)
               ),
             model.undoBanner !== null && undoBar(h, model.undoBanner),
             renderSectionPanel(h, section, model, state, loadingSync),
+            RecipeDetailSheet.webRecipeDetailSheet(h, model, state),
+            PantryEditorDialog.pantryEditorDialog(h, model.pantryEditor),
+            ShoppingEditorDialog.shoppingEditorDialog(h, model.shoppingEditor),
           ),
         );
     },

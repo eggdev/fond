@@ -8,7 +8,11 @@ import * as NativeAccountPanel from '@features/fond/native/account-panel';
 import * as BlueprintPanels from '@features/fond/native/blueprint-panels';
 import * as Confirm from '@features/fond/native/confirm';
 import type { NativeFondH } from '@features/fond/native/confirm';
+import * as NativeMealsPanel from '@features/fond/native/meals-panel';
+import * as NativePantryEditorModal from '@features/fond/native/pantry-editor-modal';
 import * as NativePantryPanel from '@features/fond/native/pantry-panel';
+import * as NativeRecipeDetailSheet from '@features/fond/native/recipe-detail-sheet';
+import * as NativeShoppingEditorModal from '@features/fond/native/shopping-editor-modal';
 import * as NativeTodayPanel from '@features/fond/native/today-panel';
 import * as NativeTokens from '@repo/design-system/ui/native-tokens';
 import * as NativeAlert from '@repo/design-system/ui/native/alert';
@@ -84,7 +88,7 @@ function renderNativeSection(
     return NativeTodayPanel.nativeTodayPanel(h, model, state, loading);
   }
   if (section === 'meals') {
-    return BlueprintPanels.nativeMealsPanel(h, state, loading);
+    return NativeMealsPanel.nativeMealsPanel(h, model, state, loading);
   }
   if (section === 'train') {
     return BlueprintPanels.nativeTrainPanel(h, state, loading);
@@ -92,7 +96,7 @@ function renderNativeSection(
   if (section === 'account') {
     return NativeAccountPanel.nativeAccountPanel(h, model, state);
   }
-  return NativePantryPanel.nativePantryPanel(h, model, state);
+  return NativePantryPanel.nativePantryPanel(h, model, state, loading.loadingSync);
 }
 
 export const FondScreen = Native.component({
@@ -122,7 +126,7 @@ export const FondScreen = Native.component({
                   h,
                   model.pantryTab === 'shopping'
                     ? `${state.uncheckedShoppingCount} to buy · ${state.checkedShoppingCount} in cart`
-                    : `${state.confirmedItems.length} items · ${state.readyRecipesCount} ready`,
+                    : `${state.inStockItems.length} in stock · ${state.readyRecipesCount} ready`,
                 ),
               showProfilePill &&
                 Array.isReadonlyArrayNonEmpty(state.profiles) &&
@@ -194,6 +198,9 @@ export const FondScreen = Native.component({
               renderNativeSection(h, section, model, state, { loadingSync, catalogLoading }),
             ),
           ),
+        NativeRecipeDetailSheet.nativeRecipeDetailSheet(h, model, state),
+        NativePantryEditorModal.nativePantryEditorModal(h, model.pantryEditor),
+        NativeShoppingEditorModal.nativeShoppingEditorModal(h, model.shoppingEditor),
       );
     },
   })

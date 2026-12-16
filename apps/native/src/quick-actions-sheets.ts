@@ -1,3 +1,5 @@
+import * as Helpers from '@features/fond/model/quick-actions-helpers';
+import type { RecentMealPreset } from '@features/fond/model/quick-actions-helpers';
 import * as Types from '@features/fond/model/quick-actions-types';
 import * as NativeTokens from '@repo/design-system/ui/native-tokens';
 import * as NativeAlert from '@repo/design-system/ui/native/alert';
@@ -8,6 +10,7 @@ import * as NativeCheckbox from '@repo/design-system/ui/native/checkbox';
 import { field } from '@repo/design-system/ui/native/field';
 import { icon as uiIcon } from '@repo/design-system/ui/native/icon';
 import { iconButton } from '@repo/design-system/ui/native/icon-button';
+import { ixBlurUpImage } from '@repo/design-system/ui/native/ix-blur-up-image';
 import * as NativeList from '@repo/design-system/ui/native/list';
 import { switchControl } from '@repo/design-system/ui/native/switch';
 import { textField } from '@repo/design-system/ui/native/text-field';
@@ -27,17 +30,6 @@ const MEAL_SLOTS: ReadonlyArray<readonly [Types.MealSlotType, string]> = [
   ['dinner', 'Dinner'],
   ['snack', 'Snack'],
 ];
-
-const MATCH_BADGE: Readonly<
-  globalThis.Record<
-    Types.ParsedReceiptItem['matchStatus'],
-    { readonly label: string; readonly variant: 'success-light' | 'warning-light' | 'outline' }
-  >
-> = {
-  verified: { label: 'Verified', variant: 'success-light' },
-  'needs-review': { label: 'Review', variant: 'warning-light' },
-  custom: { label: 'Custom', variant: 'outline' },
-};
 
 function sheetHeader<M>(h: ThemedH<M>, title: string, actions: QuickActionsHandlers<M>) {
   const space = NativeTokens.nativeMetrics.spacing;
@@ -133,6 +125,14 @@ function photoBar<M>(
         onPress: actions.capturePhoto(target, 'library'),
       }),
     ),
+    model.photoPreviewUri !== null &&
+      ixBlurUpImage(h, {
+        key: `qa-photo-${model.photoLabel ?? target}`,
+        src: model.photoPreviewUri,
+        alt: model.photoLabel ?? 'Selected photo preview',
+        width: NativeTokens.nativeMetrics.spacing * 80,
+        height: NativeTokens.nativeMetrics.spacing * 40,
+      }),
     model.photoBase64 !== null &&
       h.view.style({ flexDirection: 'row', alignItems: 'center', gap }).children(
         badge(h, {
@@ -233,10 +233,11 @@ function parsedMealCard<M>(
   );
 }
 
-/** Track Meal sheet with camera/library capture, photo parsing, and editable macro review. */
+/** Track Meal sheet with 1-tap recents, manual entry, photo capture, and editable macro review. */
 export function renderTrackMealSheet<M>(
   h: ThemedH<M>,
   model: Types.QuickActionsModelType,
+  recentMeals: ReadonlyArray<RecentMealPreset>,
   actions: QuickActionsHandlers<M>,
 ) {
   const space = NativeTokens.nativeMetrics.spacing;
@@ -249,6 +250,30 @@ export function renderTrackMealSheet<M>(
       .style({ flex: 1 })
       .children(
         h.view.style({ padding: space * 4, gap: space * 3 }).children(
+          Array.isReadonlyArrayNonEmpty(recentMeals) &&
+            h.view.style({ gap: space * 1.5 }).children(
+              Typography.muted(h).children('Log a recent meal'),
+              h.view.style({ flexDirection: 'row', flexWrap: 'wrap', gap: space * 1.5 }).children(
+                recentMeals.map((recent) =>
+                  button(h, {
+                    label: `${recent.title} · ${recent.proteinG}g P`,
+                    variant: 'outline',
+                    size: 'sm',
+                    disabled: model.mealSaving,
+                    onPress: actions.send(
+                      Types.QuickActionsMessage.LoggedRecentMeal({
+                        title: recent.title,
+                        mealSlot: model.mealSlot,
+                        kcal: recent.kcal,
+                        proteinG: recent.proteinG,
+                        carbsG: recent.carbsG,
+                        fatG: recent.fatG,
+                      }),
+                    ),
+                  }),
+                ),
+              ),
+            ),
           photoBar(h, model, 'meal', 'Take photo', model.mealParsing, actions),
           h.view.style({ flexDirection: 'row', flexWrap: 'wrap', gap: space * 2 }).children(
             MEAL_SLOTS.map(([slot, label]) =>
@@ -280,16 +305,25 @@ export function renderTrackMealSheet<M>(
             onToggle: (enabled) =>
               actions.send(Types.QuickActionsMessage.ToggledMealAutoSave({ enabled })),
           }),
-          button(h, {
-            label: 'Analyze photo',
-            icon: Sparkles,
-            variant: parseVariant,
-            size: 'sm',
-            loading: model.mealParsing,
-            loadingLabel: 'Analyzing photo…',
-            disabled: model.mealParsing,
-            onPress: actions.send(Types.QuickActionsMessage.SubmittedMealParse()),
-          }),
+          h.view.style({ flexDirection: 'row', flexWrap: 'wrap', gap: space * 2 }).children(
+            button(h, {
+              label: 'Enter manually',
+              variant: 'outline',
+              size: 'sm',
+              disabled: model.mealParsing || model.mealSaving,
+              onPress: actions.send(Types.QuickActionsMessage.StartedManualMeal()),
+            }),
+            button(h, {
+              label: 'Analyze photo',
+              icon: Sparkles,
+              variant: parseVariant,
+              size: 'sm',
+              loading: model.mealParsing,
+              loadingLabel: 'Analyzing photo…',
+              disabled: model.mealParsing,
+              onPress: actions.send(Types.QuickActionsMessage.SubmittedMealParse()),
+            }),
+          ),
           (model.mealError !== null || model.mealSuccess !== null) &&
             statusAlerts(
               h,
@@ -374,7 +408,7 @@ export function renderAddGroceriesSheet<M>(
                   ),
                 NativeList.list(h).children(
                   model.parsedReceiptItems.map((item, index) => {
-                    const status = MATCH_BADGE[item.matchStatus];
+                    const status = Helpers.formatReceiptMatchBadge(item.matchStatus);
                     return NativeList.listItem(h)
                       .key(`qa-receipt-${index}-${item.itemId}`)
                       .children(
@@ -402,9 +436,34 @@ export function renderAddGroceriesSheet<M>(
                                 size: 'sm',
                               }),
                             ),
-                          Typography.muted(h).children(
-                            `${item.amount} ${item.unit} · ${item.storage}`,
-                          ),
+                          h.view
+                            .style({
+                              flexDirection: 'row',
+                              flexWrap: 'wrap',
+                              alignItems: 'center',
+                              gap: space * 1.5,
+                            })
+                            .children(
+                              Typography.muted(h).children(`${item.amount} ${item.unit}`),
+                              button(h, {
+                                label: item.storage,
+                                accessibleName: `Change storage for ${item.displayName}`,
+                                variant: 'outline',
+                                size: 'sm',
+                                onPress: actions.send(
+                                  Types.QuickActionsMessage.CycledReceiptStorage({ index }),
+                                ),
+                              }),
+                              button(h, {
+                                accessibleName: `Remove ${item.displayName}`,
+                                icon: X,
+                                variant: 'ghost',
+                                size: 'icon-sm',
+                                onPress: actions.send(
+                                  Types.QuickActionsMessage.RemovedReceiptItem({ index }),
+                                ),
+                              }),
+                            ),
                         ),
                       );
                   }),

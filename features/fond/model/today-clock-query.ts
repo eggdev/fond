@@ -34,6 +34,25 @@ export function fallbackLocalClock(): LocalClockSnapshot {
   return localClockSnapshot(Clock.Clock.defaultValue().currentTimeMillisUnsafe());
 }
 
+/** Deterministic time-of-day meal slot default from a millisecond timestamp. */
+export function defaultMealSlotAt(ms: number): 'breakfast' | 'lunch' | 'dinner' | 'snack' {
+  const hour = new Date(ms).getHours();
+  if (hour < 11) {
+    return 'breakfast';
+  }
+  if (hour < 15) {
+    return 'lunch';
+  }
+  if (hour < 17) {
+    return 'snack';
+  }
+  return 'dinner';
+}
+
+export function currentDefaultMealSlot(): 'breakfast' | 'lunch' | 'dinner' | 'snack' {
+  return defaultMealSlotAt(Clock.Clock.defaultValue().currentTimeMillisUnsafe());
+}
+
 const readClockSnapshot = Effect.map(Clock.currentTimeMillis, localClockSnapshot);
 
 /**

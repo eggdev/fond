@@ -1,4 +1,5 @@
 import { LoadFondGroups } from '@features/fond/model/load-fond-groups';
+import { MealLogsQuery } from '@features/fond/model/meal-logs-query';
 import { ParseMealPhoto } from '@features/fond/model/parse-meal-photo';
 import { ParseReceiptPhoto } from '@features/fond/model/parse-receipt-photo';
 import { ProfilesQuery } from '@features/fond/model/profiles-query';
@@ -40,6 +41,7 @@ export const QuickActionsCommandsLayer = Layer.mergeAll(
   FondQueriesLayer,
   ProfilesQuery.layer,
   ShoppingListQuery.layer,
+  MealLogsQuery.layer,
   TodayClock.TodayClockQuery.layer,
   LoadFondGroups.layer,
   LoadSignedInHint.layer,

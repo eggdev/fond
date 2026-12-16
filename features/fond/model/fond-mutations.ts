@@ -22,6 +22,16 @@ export const FondMutationAction = Schema.Union([
     level: Messages.PantryLevelSchema,
   }),
   Schema.Struct({
+    kind: Schema.Literal('update-pantry-item'),
+    id: Schema.String,
+    displayName: Schema.String,
+    amount: Schema.Number,
+    unit: Schema.String,
+    storage: Messages.PantryStorageSchema,
+    level: Messages.PantryLevelSchema,
+    useBy: Schema.NullOr(Schema.String),
+  }),
+  Schema.Struct({
     kind: Schema.Literal('remove-pantry'),
     id: Schema.String,
   }),
@@ -235,6 +245,17 @@ export class RunFondMutation extends Command.Service<RunFondMutation>()('fond/Ru
                 },
                 'set-level': ({ id, level }) => {
                   pool.run(Contract.updatePantryItem, { id, level });
+                },
+                'update-pantry-item': ({ kind: _kind, ...input }) => {
+                  pool.run(Contract.updatePantryItem, {
+                    id: input.id,
+                    displayName: input.displayName,
+                    amount: input.amount,
+                    unit: input.unit,
+                    storage: input.storage,
+                    level: input.level,
+                    useBy: input.useBy,
+                  });
                 },
                 'remove-pantry': ({ id }) => {
                   pool.run(Contract.removePantryItem, { id });

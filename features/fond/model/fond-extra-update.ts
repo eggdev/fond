@@ -1,9 +1,12 @@
 import * as AccountHandlers from '@features/fond/model/account-handlers';
+import * as AddShopping from '@features/fond/model/add-shopping-lines';
 import * as FondDefMod from '@features/fond/model/fond-def';
 import type { FondUpdate } from '@features/fond/model/fond-def';
 import type * as Messages from '@features/fond/model/fond-messages';
 import * as FondMutations from '@features/fond/model/fond-mutations';
+import * as UpdateHelpers from '@features/fond/model/fond-update-helpers';
 import * as HealthCommands from '@features/fond/model/health-commands';
+import * as MealsPantryHandlers from '@features/fond/model/meals-pantry-handlers';
 import * as TodayHandlers from '@features/fond/model/today-handlers';
 import { AsyncResult } from 'effect/reactivity';
 
@@ -186,4 +189,258 @@ export const extraFondUpdateHandlers = {
   },
   RemovedProfile: ($: FondUpdate, { profileId }: { readonly profileId: string }) =>
     $.evolve({ profileEditor: null }).run(mutate({ kind: 'delete-profile', id: profileId })),
+
+  UpdatedMealsSearch: ($: FondUpdate, { value }: { readonly value: string }) =>
+    $.evolve({ mealsUi: { ...$.model.mealsUi, search: value, feedback: null } }),
+  SelectedMealsFilter: ($: FondUpdate, { filter }: Msg['SelectedMealsFilter']['Type']) =>
+    $.evolve({ mealsUi: { ...$.model.mealsUi, filter, feedback: null } }),
+  ToggledHideAvoids: ($: FondUpdate) =>
+    $.evolve({
+      mealsUi: { ...$.model.mealsUi, hideAvoids: !$.model.mealsUi.hideAvoids, feedback: null },
+    }),
+  OpenedRecipeSheet: ($: FondUpdate, { recipeId }: { readonly recipeId: string }) => {
+    const recipe = $.model.catalog.recipes.find((entry) => entry.id === recipeId);
+    const servings = Math.max(recipe?.servings ?? 2, 1);
+    return $.evolve({
+      recipeSheet: { recipeId, servings },
+      mealsUi: { ...$.model.mealsUi, feedback: null },
+    });
+  },
+  ClosedRecipeSheet: ($: FondUpdate) => $.evolve({ recipeSheet: null }),
+  AdjustedRecipeServings: ($: FondUpdate, { delta }: { readonly delta: number }) =>
+    $.model.recipeSheet
+      ? $.evolve({
+          recipeSheet: {
+            ...$.model.recipeSheet,
+            servings: Math.max(1, Math.min(12, $.model.recipeSheet.servings + delta)),
+          },
+        })
+      : $.model,
+  AssignedMealPlanDay: (
+    $: FondUpdate,
+    { recipeId, dayKey, servings }: Msg['AssignedMealPlanDay']['Type'],
+  ) => {
+    const snapshot = UpdateHelpers.readCheckinSnapshot(
+      $.queries,
+      $.model.activeProfileId,
+      UpdateHelpers.readSignedInHint($.model),
+    );
+    const recipeName = $.model.catalog.recipes.find((r) => r.id === recipeId)?.name ?? 'Recipe';
+    return $.evolve({
+      mealsUi: { ...$.model.mealsUi, feedback: `Planned ${recipeName} for dinner.` },
+    }).run(
+      mutate({
+        kind: 'assign-meal-plan-slot',
+        id: `${FondDefMod.SPACE_ID}:${snapshot.weekOf}:${dayKey}:dinner`,
+        spaceId: FondDefMod.SPACE_ID,
+        weekOf: snapshot.weekOf,
+        dayKey,
+        mealSlot: 'dinner',
+        recipeId,
+        servings: Math.max(servings, 1),
+        assignedBy: snapshot.profileId,
+      }),
+    );
+  },
+  ClearedMealPlanDay: ($: FondUpdate, { id }: { readonly id: string }) =>
+    $.evolve({ mealsUi: { ...$.model.mealsUi, feedback: 'Removed dinner plan slot.' } }).run(
+      mutate({ kind: 'clear-meal-plan-slot', id }),
+    ),
+  AddedRecipeMissingToShopping: (
+    $: FondUpdate,
+    { recipeId, servings }: Msg['AddedRecipeMissingToShopping']['Type'],
+  ) => {
+    const pantry = AsyncResult.isSuccess($.queries.pantry) ? $.queries.pantry.value : [];
+    const built = MealsPantryHandlers.buildMissingIngredientsRawText(
+      $.model.catalog,
+      pantry,
+      recipeId,
+      servings,
+    );
+    if (!built || !built.rawText) {
+      return $.evolve({
+        mealsUi: {
+          ...$.model.mealsUi,
+          feedback: 'You already have all required ingredients in stock.',
+        },
+      });
+    }
+    const { profileId } = UpdateHelpers.readCheckinSnapshot(
+      $.queries,
+      $.model.activeProfileId,
+      UpdateHelpers.readSignedInHint($.model),
+    );
+    const existingOpenNames = UpdateHelpers.readOpenShoppingNames($.queries);
+    return $.evolve({
+      mealsUi: {
+        ...$.model.mealsUi,
+        feedback: `Added missing ingredients for ${built.recipeName} to Shopping list.`,
+      },
+    }).run(
+      AddShopping.AddShoppingLines.make({
+        spaceId: FondDefMod.SPACE_ID,
+        rawText: built.rawText,
+        addedBy: profileId,
+        existingOpenNames,
+      }),
+    );
+  },
+  LoggedCookedRecipe: ($: FondUpdate, { recipeId }: { readonly recipeId: string }) => {
+    const built = MealsPantryHandlers.buildLoggedCookedRecipe(
+      FondDefMod.SPACE_ID,
+      $.model,
+      $.queries,
+      recipeId,
+    );
+    if (!built) {
+      return $.model;
+    }
+    const next = $.evolve({
+      recipeSheet: null,
+      mealsUi: {
+        ...$.model.mealsUi,
+        feedback: `Logged 1 portion of ${built.recipe.name} (${built.macros.kcal} kcal · ${built.macros.protein}g P) to Today.`,
+      },
+    }).run(mutate(built.action));
+    return $.model.healthAuthorized
+      ? next.run(
+          healthCmd({
+            kind: 'write-meal',
+            title: built.recipe.name,
+            kcal: built.macros.kcal,
+            proteinG: built.macros.protein,
+            carbsG: built.macros.carbs,
+            fatG: built.macros.fat,
+          }),
+        )
+      : next;
+  },
+
+  UpdatedPantrySearch: ($: FondUpdate, { value }: { readonly value: string }) =>
+    $.evolve({ pantryUi: { ...$.model.pantryUi, search: value } }),
+  SelectedPantryStockFilter: (
+    $: FondUpdate,
+    { filter }: Msg['SelectedPantryStockFilter']['Type'],
+  ) => $.evolve({ pantryUi: { ...$.model.pantryUi, stockFilter: filter } }),
+  ToggledPantryBulk: ($: FondUpdate) =>
+    $.evolve({ pantryUi: { ...$.model.pantryUi, bulkOpen: !$.model.pantryUi.bulkOpen } }),
+  QuickAddPantryToShopping: (
+    $: FondUpdate,
+    { name, unit, amount }: Msg['QuickAddPantryToShopping']['Type'],
+  ) => {
+    const { profileId } = UpdateHelpers.readCheckinSnapshot(
+      $.queries,
+      $.model.activeProfileId,
+      UpdateHelpers.readSignedInHint($.model),
+    );
+    const existingOpenNames = UpdateHelpers.readOpenShoppingNames($.queries);
+    const qtyPrefix = amount > 0 && unit ? `${amount} ${unit} ` : '';
+    return $.evolve({ shoppingError: null }).run(
+      AddShopping.AddShoppingLines.make({
+        spaceId: FondDefMod.SPACE_ID,
+        rawText: `${qtyPrefix}${name}`,
+        addedBy: profileId,
+        existingOpenNames,
+      }),
+    );
+  },
+  OpenedPantryEditor: ($: FondUpdate, { id }: { readonly id: string }) => {
+    const draft = MealsPantryHandlers.openPantryEditorDraft($.queries, id);
+    return draft ? $.evolve({ pantryEditor: draft }) : $.model;
+  },
+  ClosedPantryEditor: ($: FondUpdate) => $.evolve({ pantryEditor: null }),
+  UpdatedPantryEditorField: (
+    $: FondUpdate,
+    { field, value }: Msg['UpdatedPantryEditorField']['Type'],
+  ) =>
+    $.model.pantryEditor
+      ? $.evolve({ pantryEditor: { ...$.model.pantryEditor, [field]: value, error: null } })
+      : $.model,
+  UpdatedPantryEditorStorage: (
+    $: FondUpdate,
+    { storage }: Msg['UpdatedPantryEditorStorage']['Type'],
+  ) =>
+    $.model.pantryEditor
+      ? $.evolve({ pantryEditor: { ...$.model.pantryEditor, storage, error: null } })
+      : $.model,
+  UpdatedPantryEditorLevel: ($: FondUpdate, { level }: Msg['UpdatedPantryEditorLevel']['Type']) =>
+    $.model.pantryEditor
+      ? $.evolve({ pantryEditor: { ...$.model.pantryEditor, level, error: null } })
+      : $.model,
+  SavedPantryEditor: ($: FondUpdate) => {
+    const validated = MealsPantryHandlers.validatePantryEditor($.model.pantryEditor);
+    if (!validated) {
+      return $.model;
+    }
+    if (!validated.ok) {
+      return $.model.pantryEditor
+        ? $.evolve({ pantryEditor: { ...$.model.pantryEditor, error: validated.error } })
+        : $.model;
+    }
+    return $.evolve({ pantryEditor: null }).run(mutate(validated.action));
+  },
+
+  OpenedShoppingEditor: ($: FondUpdate, { id }: { readonly id: string }) => {
+    const draft = MealsPantryHandlers.openShoppingEditorDraft($.queries, id);
+    return draft ? $.evolve({ shoppingEditor: draft }) : $.model;
+  },
+  ClosedShoppingEditor: ($: FondUpdate) => $.evolve({ shoppingEditor: null }),
+  UpdatedShoppingEditorField: (
+    $: FondUpdate,
+    { field, value }: Msg['UpdatedShoppingEditorField']['Type'],
+  ) =>
+    $.model.shoppingEditor
+      ? $.evolve({ shoppingEditor: { ...$.model.shoppingEditor, [field]: value, error: null } })
+      : $.model,
+  UpdatedShoppingEditorAisle: (
+    $: FondUpdate,
+    { aisle }: Msg['UpdatedShoppingEditorAisle']['Type'],
+  ) =>
+    $.model.shoppingEditor
+      ? $.evolve({ shoppingEditor: { ...$.model.shoppingEditor, aisle, error: null } })
+      : $.model,
+  SavedShoppingEditor: ($: FondUpdate) => {
+    const validated = MealsPantryHandlers.validateShoppingEditor($.model.shoppingEditor);
+    if (!validated) {
+      return $.model;
+    }
+    if (!validated.ok) {
+      return $.model.shoppingEditor
+        ? $.evolve({ shoppingEditor: { ...$.model.shoppingEditor, error: validated.error } })
+        : $.model;
+    }
+    return $.evolve({ shoppingEditor: null }).run(mutate(validated.action));
+  },
+  AddedPlannedMissingToShopping: ($: FondUpdate) => {
+    const pantry = AsyncResult.isSuccess($.queries.pantry) ? $.queries.pantry.value : [];
+    const mealPlan = AsyncResult.isSuccess($.queries.mealPlan) ? $.queries.mealPlan.value : [];
+    const mealVotes = AsyncResult.isSuccess($.queries.mealVotes) ? $.queries.mealVotes.value : [];
+    const { weekOf, profileId } = UpdateHelpers.readCheckinSnapshot(
+      $.queries,
+      $.model.activeProfileId,
+      UpdateHelpers.readSignedInHint($.model),
+    );
+    const rawText = MealsPantryHandlers.buildPlannedMissingRawText(
+      $.model.catalog,
+      pantry,
+      mealPlan,
+      mealVotes,
+      weekOf,
+    );
+    if (!rawText) {
+      return $.evolve({
+        shoppingError: null,
+        shoppingBanner: 'Assign a dinner or vote on recipes in Meals to pull missing items.',
+      });
+    }
+    const existingOpenNames = UpdateHelpers.readOpenShoppingNames($.queries);
+    return $.evolve({ addingShopping: true, shoppingError: null, shoppingBanner: null }).run(
+      AddShopping.AddShoppingLines.make({
+        spaceId: FondDefMod.SPACE_ID,
+        rawText,
+        addedBy: profileId,
+        existingOpenNames,
+      }),
+    );
+  },
 };
