@@ -1,5 +1,6 @@
 import * as Native from '@effect/ui-native/Native';
 import * as Auth from '@features/auth/model/auth';
+import * as SignedInCard from '@features/auth/native/signed-in-card';
 import * as NativeTokens from '@repo/design-system/ui/native-tokens';
 import * as NativeAlert from '@repo/design-system/ui/native/alert';
 import { button } from '@repo/design-system/ui/native/button';
@@ -9,12 +10,12 @@ import { screen } from '@repo/design-system/ui/native/screen';
 import { scrollArea } from '@repo/design-system/ui/native/scroll-area';
 import { separator } from '@repo/design-system/ui/native/separator';
 import { skeleton } from '@repo/design-system/ui/native/skeleton';
-import { text } from '@repo/design-system/ui/native/text';
 import { textField } from '@repo/design-system/ui/native/text-field';
 import * as Theme from '@repo/design-system/ui/native/theme';
 import * as Typography from '@repo/design-system/ui/native/typography';
 import { Option } from 'effect';
 import { Component } from 'effect/ui';
+import { Eye, EyeOff } from 'lucide';
 
 export const AuthScreen = Native.component({
   ...Auth.authScreenDefinition,
@@ -62,46 +63,11 @@ export const AuthScreen = Native.component({
       }
 
       if (Option.isSome(model.maybeSignedInEmail)) {
-        const signedInEmail = model.maybeSignedInEmail.value;
-        const signOutBusy = model.busyAction === 'sign-out';
-
-        return screen(h).children(
-          scrollArea(h).children(
-            h.view
-              .style({
-                gap: space * 4,
-                padding: space * 5,
-                paddingTop: space * 8,
-              })
-              .children(
-                NativeCard.card(h).children(
-                  NativeCard.cardHeader(h).children(
-                    Typography.h1(h).children('Signed in'),
-                    NativeCard.cardDescription(h).children(
-                      'Your session syncs changes across devices.',
-                    ),
-                  ),
-                  NativeCard.cardContent(h).children(
-                    h.view.style({ gap: space * 4 }).children(
-                      h.view
-                        .style({ gap: space })
-                        .children(
-                          Typography.muted(h).children('Account'),
-                          text(h).children(signedInEmail),
-                        ),
-                      button(h, {
-                        label: 'Sign out',
-                        variant: 'secondary',
-                        disabled: model.busy,
-                        loading: signOutBusy,
-                        loadingLabel: 'Signing out…',
-                        onPress: Auth.AuthMessage.ClickedSignOut(),
-                      }),
-                    ),
-                  ),
-                ),
-              ),
-          ),
+        return SignedInCard.signedInNativeView(
+          h,
+          model.maybeSignedInEmail.value,
+          model.busy,
+          model.busyAction === 'sign-out',
         );
       }
 
@@ -137,7 +103,7 @@ export const AuthScreen = Native.component({
                     model.appleAvailable &&
                       button(h, {
                         label: 'Continue with Apple',
-                        variant: 'secondary',
+                        variant: 'outline',
                         disabled: model.busy,
                         loading: appleBusy,
                         loadingLabel: 'Signing in…',
@@ -184,7 +150,7 @@ export const AuthScreen = Native.component({
                       ...(isSignUp ? { description: 'Use at least 8 characters.' } : {}),
                       children: textField(h, {
                         label: isSignUp ? 'At least 8 characters' : 'Your password',
-                        kind: 'password',
+                        kind: model.showPassword ? 'text' : 'password',
                         value: model.password,
                         disabled: model.busy,
                         autoCorrect: false,
@@ -195,6 +161,15 @@ export const AuthScreen = Native.component({
                         onUpdate: (value) => Auth.AuthMessage.TypedPassword({ value }),
                       }),
                     }),
+                    h.view.style({ alignItems: 'flex-end' }).children(
+                      button(h, {
+                        label: model.showPassword ? 'Hide password' : 'Show password',
+                        icon: model.showPassword ? EyeOff : Eye,
+                        variant: 'ghost',
+                        size: 'sm',
+                        onPress: Auth.AuthMessage.ToggledPasswordVisibility(),
+                      }),
+                    ),
                     button(h, {
                       label: credentialsBusy ? busyLabel : title,
                       variant: 'primary',

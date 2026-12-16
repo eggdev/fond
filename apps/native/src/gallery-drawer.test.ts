@@ -71,7 +71,9 @@ test('native drawer follows a drag and settles to the controlled snap', async ()
         ),
       );
       const viewport = Locator.make('modal viewport', (root) =>
-        Locator.elements(root).filter((el) => el.props?.['accessibilityViewIsModal'] === true),
+        Locator.elements(root).filter(
+          (el) => el.tag === 'view' && el.props?.['pointerEvents'] === 'box-none',
+        ),
       );
       yield* TestHost.settle;
       yield* play.fire(named('Open snap points'), 'press');

@@ -103,6 +103,7 @@
       "paths": [
         "features/notes/**",
         "packages/notes/**",
+        "packages/fond/**",
         "packages/sync/**",
         "apps/web/**",
         "apps/api/**",
@@ -271,6 +272,7 @@
         "packages/sync/**",
         "packages/access/**",
         "packages/notes/**",
+        "packages/fond/**",
         "packages/design-system/**",
         "packages/application/**",
         "packages/journeys/**",
@@ -304,6 +306,7 @@
         "packages/sync/**",
         "packages/access/**",
         "packages/notes/**",
+        "packages/fond/**",
         "packages/design-system/**",
         "packages/application/**",
         "packages/journeys/**",
@@ -373,6 +376,7 @@
       "paths": [
         "features/notes/**",
         "packages/notes/**",
+        "packages/fond/**",
         "packages/sync/**",
         "apps/web/**",
         "apps/api/**",
@@ -408,6 +412,7 @@
       "paths": [
         "features/notes/**",
         "packages/notes/**",
+        "packages/fond/**",
         "packages/sync/**",
         "apps/api/**",
         "packages/access/**",

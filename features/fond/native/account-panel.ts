@@ -151,51 +151,52 @@ function nativeHouseholdSharingCard(h: NativeFondH, model: FondModelType) {
           ),
         ),
       sharingDetails(),
-      h.view.style({ gap }).children(
-        Typography.h4(h).children('Join another household'),
-        field(h, {
-          htmlFor: 'native-fond-invite-code',
-          label: 'Invite code',
-          description: 'Enter a FOND-XXXXXX code shared by another household.',
-          disabled: model.joiningHousehold,
-          children: textField(h, {
-            label: 'FOND-XXXXXX',
-            value: model.inviteCodeDraft,
+      Option.isSome(model.accountUser) &&
+        h.view.style({ gap }).children(
+          Typography.h4(h).children('Join another household'),
+          field(h, {
+            htmlFor: 'native-fond-invite-code',
+            label: 'Invite code',
+            description: 'Enter a FOND-XXXXXX code shared by another household.',
             disabled: model.joiningHousehold,
-            autoCapitalize: 'characters',
-            autoCorrect: false,
-            returnKeyType: 'done',
-            onSubmit: () => Messages.FondMessage.SubmittedJoinHousehold(),
-            onUpdate: (value) => Messages.FondMessage.UpdatedInviteCodeDraft({ value }),
+            children: textField(h, {
+              label: 'FOND-XXXXXX',
+              value: model.inviteCodeDraft,
+              disabled: model.joiningHousehold,
+              autoCapitalize: 'characters',
+              autoCorrect: false,
+              returnKeyType: 'done',
+              onSubmit: () => Messages.FondMessage.SubmittedJoinHousehold(),
+              onUpdate: (value) => Messages.FondMessage.UpdatedInviteCodeDraft({ value }),
+            }),
           }),
-        }),
-        model.joinHouseholdError !== null &&
-          NativeAlert.alert(h, {
-            variant: 'destructive',
+          model.joinHouseholdError !== null &&
+            NativeAlert.alert(h, {
+              variant: 'destructive',
+              size: 'sm',
+              icon: CircleAlert,
+              title: 'Could not join household',
+              description: model.joinHouseholdError,
+            }),
+          model.joinHouseholdSuccess !== null &&
+            NativeAlert.alert(h, {
+              variant: 'default',
+              tone: 'accent',
+              size: 'sm',
+              icon: CheckCircle2,
+              title: 'Household updated',
+              description: model.joinHouseholdSuccess,
+            }),
+          button(h, {
+            label: 'Join household',
+            variant: 'primary',
             size: 'sm',
-            icon: CircleAlert,
-            title: 'Could not join household',
-            description: model.joinHouseholdError,
+            loading: model.joiningHousehold,
+            loadingLabel: 'Joining',
+            disabled: model.joiningHousehold || model.inviteCodeDraft.trim().length === 0,
+            onPress: Messages.FondMessage.SubmittedJoinHousehold(),
           }),
-        model.joinHouseholdSuccess !== null &&
-          NativeAlert.alert(h, {
-            variant: 'default',
-            tone: 'accent',
-            size: 'sm',
-            icon: CheckCircle2,
-            title: 'Household updated',
-            description: model.joinHouseholdSuccess,
-          }),
-        button(h, {
-          label: 'Join household',
-          variant: 'primary',
-          size: 'sm',
-          loading: model.joiningHousehold,
-          loadingLabel: 'Joining',
-          disabled: model.joiningHousehold || model.inviteCodeDraft.trim().length === 0,
-          onPress: Messages.FondMessage.SubmittedJoinHousehold(),
-        }),
-      ),
+        ),
     ),
   );
 }

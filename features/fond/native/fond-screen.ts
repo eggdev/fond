@@ -11,35 +11,65 @@ import type { NativeFondH } from '@features/fond/native/confirm';
 import * as NativePantryPanel from '@features/fond/native/pantry-panel';
 import * as NativeTokens from '@repo/design-system/ui/native-tokens';
 import * as NativeAlert from '@repo/design-system/ui/native/alert';
-import { badge } from '@repo/design-system/ui/native/badge';
 import { button } from '@repo/design-system/ui/native/button';
 import * as NativeCard from '@repo/design-system/ui/native/card';
 import { screen } from '@repo/design-system/ui/native/screen';
+import { text } from '@repo/design-system/ui/native/text';
 import * as Theme from '@repo/design-system/ui/native/theme';
 import * as Typography from '@repo/design-system/ui/native/typography';
 import { Array, Option } from 'effect';
 import { Component } from 'effect/ui';
-import { CircleAlert } from 'lucide';
+import { Check, CircleAlert, RotateCcw, X } from 'lucide';
 
 function compactNativeProfileRow(h: NativeFondH, state: FondViewState) {
-  const gap = NativeTokens.nativeMetrics.spacing * 2;
-  const activeName = state.activeProfile?.name ?? 'Household';
+  const space = NativeTokens.nativeMetrics.spacing;
   return h.view
-    .style({ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap })
+    .style({ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: space * 1.5 })
     .children(
-      badge(h, { label: activeName, variant: 'secondary', dot: true }),
-      state.profiles.length > 1 &&
-        state.profiles
-          .filter((profile) => profile.id !== state.activeProfileId)
-          .map((profile) =>
-            button(h, {
-              label: profile.name,
-              variant: 'ghost',
-              size: 'sm',
-              onPress: Messages.FondMessage.SelectedProfile({ profileId: profile.id }),
-            }),
-          ),
+      state.profiles.map((profile) => {
+        const isActive = profile.id === state.activeProfileId;
+        return button(h, {
+          label: `${profile.initials} · ${profile.name}`,
+          accessibleName: `Switch to ${profile.name}`,
+          icon: isActive ? Check : undefined,
+          variant: isActive ? 'secondary' : 'ghost',
+          size: 'sm',
+          onPress: Messages.FondMessage.SelectedProfile({ profileId: profile.id }),
+        }).prop('accessibilityState', { selected: isActive });
+      }),
     );
+}
+
+function nativeUndoBanner(h: NativeFondH, undo: NonNullable<FondModelType['undoBanner']>) {
+  const space = NativeTokens.nativeMetrics.spacing;
+  return NativeCard.card(h, { size: 'sm' }).children(
+    h.view
+      .style({
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        gap: space * 2,
+      })
+      .children(
+        h.view.style({ flex: 1, minWidth: 0 }).children(text(h).children(undo.label)),
+        h.view.style({ flexDirection: 'row', alignItems: 'center', gap: space }).children(
+          button(h, {
+            label: 'Undo',
+            icon: RotateCcw,
+            variant: 'outline',
+            size: 'sm',
+            onPress: Messages.FondMessage.ClickedUndo(),
+          }),
+          button(h, {
+            accessibleName: 'Dismiss undo',
+            icon: X,
+            variant: 'ghost',
+            size: 'icon-sm',
+            onPress: Messages.FondMessage.DismissedUndo(),
+          }),
+        ),
+      ),
+  );
 }
 
 function renderNativeSection(
@@ -86,12 +116,12 @@ export const FondScreen = Native.component({
           .style({ flex: 1 })
           .children(
             h.view.style({ padding: pad, gap }).children(
-              section !== 'account' &&
+              section === 'pantry' &&
                 Confirm.mutedTabular(
                   h,
-                  section === 'pantry' && model.pantryTab === 'shopping'
+                  model.pantryTab === 'shopping'
                     ? `${state.uncheckedShoppingCount} to buy · ${state.checkedShoppingCount} in cart`
-                    : `${state.pantryItems.length} lots · ${state.recipeMatches.length} recipes`,
+                    : `${state.confirmedItems.length} items · ${state.readyRecipesCount} ready`,
                 ),
               showProfilePill &&
                 Array.isReadonlyArrayNonEmpty(state.profiles) &&
@@ -102,7 +132,7 @@ export const FondScreen = Native.component({
                 NativeCard.card(h, { size: 'sm' }).children(
                   h.view.style({ gap }).children(
                     Typography.p(h).children(
-                      'Load starter pantry lots and household profiles into local-first sync.',
+                      'Load your starter pantry items and household profiles.',
                     ),
                     button(h, {
                       label: 'Import kitchen data',
@@ -141,13 +171,25 @@ export const FondScreen = Native.component({
                   description: model.seedError,
                 }),
               Option.isSome(maybeRejection) &&
-                NativeAlert.alert(h, {
-                  variant: 'destructive',
-                  size: 'sm',
-                  icon: CircleAlert,
-                  title: 'Change could not sync',
-                  description: maybeRejection.value.reason,
-                }),
+                model.dismissedRejection !== maybeRejection.value.reason &&
+                h.view.style({ gap: smallGap }).children(
+                  NativeAlert.alert(h, {
+                    variant: 'destructive',
+                    size: 'sm',
+                    icon: CircleAlert,
+                    title: 'Change could not sync',
+                    description: maybeRejection.value.reason,
+                  }),
+                  button(h, {
+                    label: 'Dismiss alert',
+                    variant: 'ghost',
+                    size: 'sm',
+                    onPress: Messages.FondMessage.DismissedRejection({
+                      reason: maybeRejection.value.reason,
+                    }),
+                  }),
+                ),
+              model.undoBanner !== null && nativeUndoBanner(h, model.undoBanner),
               renderNativeSection(h, section, model, state, { loadingSync, catalogLoading }),
             ),
           ),

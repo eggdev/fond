@@ -9,16 +9,17 @@ import * as PantryPanel from '@features/fond/web/pantry-panel';
 import * as TodayPanel from '@features/fond/web/today-panel';
 import * as TrainPanel from '@features/fond/web/train-panel';
 import * as WebAlert from '@repo/design-system/ui/web/alert';
-import { badge } from '@repo/design-system/ui/web/badge';
 import { button } from '@repo/design-system/ui/web/button';
 import * as WebCard from '@repo/design-system/ui/web/card';
+import { icon as uiIcon } from '@repo/design-system/ui/web/icon';
+import { iconButton } from '@repo/design-system/ui/web/icon-button';
 import { screen } from '@repo/design-system/ui/web/screen';
 import { sectionHeader } from '@repo/design-system/ui/web/section-header';
 import * as Typography from '@repo/design-system/ui/web/typography';
 import { Array, Option } from 'effect';
 import { Component } from 'effect/ui';
 import { Html } from 'effect/ui/html';
-import { CircleAlert, Download } from 'lucide';
+import { CircleAlert, Download, RotateCcw, X } from 'lucide';
 
 type FondH = Html.H<FondMessageType>;
 
@@ -48,21 +49,33 @@ const SECTION_META: Readonly<
 };
 
 function compactProfilePill(h: FondH, state: FondViewState) {
-  const activeName = state.activeProfile?.name ?? 'Household';
-  return h.div.class('flex flex-wrap items-center gap-2').children(
-    badge(h, { label: activeName, variant: 'secondary', dot: true }),
-    state.profiles.length > 1 &&
-      state.profiles
-        .filter((profile) => profile.id !== state.activeProfileId)
-        .map((profile) =>
-          button(h, {
-            label: profile.name,
-            variant: 'ghost',
-            size: 'sm',
-            onPress: Messages.FondMessage.SelectedProfile({ profileId: profile.id }),
-          }),
-        ),
-  );
+  return h.div
+    .attr('role', 'group')
+    .attr('aria-label', 'Switch household member')
+    .class('flex flex-wrap items-center gap-1.5')
+    .children(
+      state.profiles.map((profile) => {
+        const isActive = profile.id === state.activeProfileId;
+        return button(h, {
+          accessibleName: `Switch to ${profile.name}`,
+          variant: isActive ? 'secondary' : 'ghost',
+          size: 'sm',
+          onPress: Messages.FondMessage.SelectedProfile({ profileId: profile.id }),
+        })
+          .attr('aria-pressed', isActive ? 'true' : 'false')
+          .children(
+            h.span
+              .attr('aria-hidden', 'true')
+              .class(
+                isActive
+                  ? 'inline-flex size-5 items-center justify-center rounded-pill bg-accent text-caption font-medium text-on-accent'
+                  : 'inline-flex size-5 items-center justify-center rounded-pill bg-surface-raised text-caption font-medium text-fg-muted',
+              )
+              .children(profile.initials),
+            h.span.children(profile.name),
+          );
+      }),
+    );
 }
 
 function seedCard(h: FondH, model: FondModelType) {
@@ -71,7 +84,7 @@ function seedCard(h: FondH, model: FondModelType) {
       sectionHeader(h, {
         size: 'sm',
         title: 'Import your household kitchen data',
-        description: 'Load your starter pantry and household profiles into local-first sync.',
+        description: 'Load your starter pantry items and household profiles.',
       }),
       button(h, {
         label: 'Import kitchen data',
@@ -84,6 +97,32 @@ function seedCard(h: FondH, model: FondModelType) {
       }),
     ),
   );
+}
+
+function undoBar(h: FondH, undo: NonNullable<FondModelType['undoBanner']>) {
+  return h.div
+    .attr('role', 'status')
+    .class(
+      'flex flex-wrap items-center justify-between gap-2 rounded-control border border-line bg-surface px-3 py-2',
+    )
+    .children(
+      h.span.class('text-label text-fg').children(undo.label),
+      h.div.class('flex items-center gap-1').children(
+        button(h, {
+          label: 'Undo',
+          icon: RotateCcw,
+          variant: 'secondary',
+          size: 'sm',
+          onPress: Messages.FondMessage.ClickedUndo(),
+        }),
+        iconButton(h, {
+          variant: 'ghost',
+          size: 'sm',
+          ariaLabel: 'Dismiss undo',
+          onPress: Messages.FondMessage.DismissedUndo(),
+        }).children(uiIcon(h, { icon: X, size: 16 })),
+      ),
+    );
 }
 
 function renderSectionPanel(
@@ -131,13 +170,13 @@ export const FondScreen = Html.component(Fond.fondDefinition)
                     Typography.h1(h).children(meta.title),
                     Typography.muted(h).children(meta.subtitle),
                   ),
-                section !== 'account' &&
+                section === 'pantry' &&
                   h.span
                     .class('text-caption text-fg-muted tabular-nums')
                     .children(
-                      section === 'pantry' && model.pantryTab === 'shopping'
+                      model.pantryTab === 'shopping'
                         ? `${state.uncheckedShoppingCount} to buy · ${state.checkedShoppingCount} in cart`
-                        : `${state.pantryItems.length} lots · ${state.recipeMatches.length} recipes`,
+                        : `${state.confirmedItems.length} items · ${state.readyRecipesCount} ready`,
                     ),
               ),
             showProfilePill &&
@@ -170,13 +209,26 @@ export const FondScreen = Html.component(Fond.fondDefinition)
                 }),
               ),
             Option.isSome(maybeRejection) &&
-              WebAlert.alert(h, {
-                variant: 'destructive',
-                size: 'sm',
-                icon: CircleAlert,
-                title: 'Change could not sync',
-                description: maybeRejection.value.reason,
-              }),
+              model.dismissedRejection !== maybeRejection.value.reason &&
+              h.div.class('flex items-start justify-between gap-2').children(
+                WebAlert.alert(h, {
+                  variant: 'destructive',
+                  size: 'sm',
+                  icon: CircleAlert,
+                  title: 'Change could not sync',
+                  description: maybeRejection.value.reason,
+                  className: 'min-w-0 flex-1',
+                }),
+                iconButton(h, {
+                  variant: 'ghost',
+                  size: 'sm',
+                  ariaLabel: 'Dismiss sync alert',
+                  onPress: Messages.FondMessage.DismissedRejection({
+                    reason: maybeRejection.value.reason,
+                  }),
+                }).children(uiIcon(h, { icon: X, size: 16 })),
+              ),
+            model.undoBanner !== null && undoBar(h, model.undoBanner),
             renderSectionPanel(h, section, model, state, loadingSync),
           ),
         );

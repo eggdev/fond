@@ -1,5 +1,6 @@
 import { expect, test } from 'bun:test';
 
+import * as NativeTokens from '@repo/design-system/ui/native-tokens';
 import type { RadialChartName } from '@repo/design-system/ui/radial-chart';
 import { radialChart } from '@repo/design-system/ui/web/radial-chart';
 import { Effect, Layer, Schema } from 'effect';
@@ -55,12 +56,13 @@ test('web radial charts draw one track and one bar per row, in the source palett
       }
       const paths = Locator.elements(play.root.container).filter((node) => node.tag === 'path');
       expect(paths).toHaveLength(10);
+      const palette = NativeTokens.nativeTokens.dark;
       expect(paths.flatMap((node) => (node.attrs?.['fill'] ? [node.attrs['fill']] : []))).toEqual([
-        '#00a6f4',
-        '#fe9a00',
-        '#ff2056',
-        '#8e51ff',
-        '#00bc7d',
+        palette.data1Fill,
+        palette.data2Fill,
+        palette.data3Fill,
+        palette.data4Fill,
+        palette.data5Fill,
       ]);
     }),
   );

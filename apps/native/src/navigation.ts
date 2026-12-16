@@ -2,13 +2,24 @@ import * as Native from '@effect/ui-native/Native';
 import { AppRoute } from '@repo/application/ui/routes';
 import * as NativeTokens from '@repo/design-system/ui/native-tokens';
 import { button } from '@repo/design-system/ui/native/button';
+import { icon as uiIcon } from '@repo/design-system/ui/native/icon';
+import { iconButton } from '@repo/design-system/ui/native/icon-button';
 import { tabBar } from '@repo/design-system/ui/native/tab-bar';
 import { text } from '@repo/design-system/ui/native/text';
 import * as Theme from '@repo/design-system/ui/native/theme';
 import * as Typography from '@repo/design-system/ui/native/typography';
 import { Effect, Match, Schema } from 'effect';
 import { Command, Component, Router, UiSchema } from 'effect/ui';
-import { CalendarCheck, Dumbbell, Package, Plus, UserCircle, UtensilsCrossed } from 'lucide';
+import {
+  CalendarCheck,
+  ChevronLeft,
+  Dumbbell,
+  Package,
+  Plus,
+  UserCircle,
+  UtensilsCrossed,
+  X,
+} from 'lucide';
 
 import * as FondNative from '@/lib/fond-native';
 import { OpenGallery } from '@/src/gallery';
@@ -88,6 +99,11 @@ const NavigationMessage = UiSchema.TaggedEnum({
   ClickedBack: {},
   ClickedGallery: {},
   ClickedAccount: {},
+  ClickedDismissAlert: { alert: Schema.String },
+});
+
+const NavigationEvents = UiSchema.TaggedEnum({
+  DismissedAlert: { alert: Schema.String },
 });
 
 /**
@@ -106,6 +122,7 @@ export const Navigation = Native.component({
   }),
   model: Schema.Null,
   message: NavigationMessage,
+  events: NavigationEvents,
   reads: Theme.nativeThemeReads,
 })
   .make({
@@ -114,16 +131,34 @@ export const Navigation = Native.component({
       ClickedGallery: ($) => $.run(OpenGallery.make({})),
       ClickedAccount: ($) => $.run(SwitchTab.make({ tab: 'account' })),
       ClickedBack: ($) => $.run(Router.Back.make().pipe(Command.asNoop)),
+      ClickedDismissAlert: ($, { alert }) => $.emit(NavigationEvents.DismissedAlert({ alert })),
     },
     view: (h) => {
       const showBack = h.props.canGoBack && !h.props.isTabRoot;
       const space = NativeTokens.nativeMetrics.spacing;
+      const alertText = h.props.alert;
 
       return Theme.header(h).children(
-        h.props.alert !== undefined &&
+        alertText !== undefined &&
           h.view
-            .style({ paddingHorizontal: space * 4 })
-            .children(text(h).prop('role', 'alert').children(h.props.alert)),
+            .style({
+              flexDirection: 'row',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: space * 2,
+              paddingHorizontal: space * 4,
+            })
+            .children(
+              h.view
+                .style({ flex: 1, minWidth: 0 })
+                .children(text(h).prop('role', 'alert').children(alertText)),
+              iconButton(h, {
+                variant: 'ghost',
+                size: 'sm',
+                ariaLabel: 'Dismiss alert',
+                onPress: NavigationMessage.ClickedDismissAlert({ alert: alertText }),
+              }).children(uiIcon(h, { icon: X, size: 16, color: h.reads.theme.fgMuted })),
+            ),
         h.view
           .style({
             minHeight: NativeTokens.nativeMetrics.controlHeight + space * 4,
@@ -145,6 +180,7 @@ export const Navigation = Native.component({
                 showBack &&
                   button(h, {
                     label: 'Back',
+                    icon: ChevronLeft,
                     variant: 'ghost',
                     size: 'sm',
                     onPress: NavigationMessage.ClickedBack(),

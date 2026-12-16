@@ -128,7 +128,7 @@ const FondRouteScreen = Native.component({
   },
   view: (h) =>
     FondScreen(h, {
-      key: h.props.section,
+      key: 'fond',
       props: {
         section: h.props.section,
         ...(h.props.initialPantryTab === undefined
@@ -150,6 +150,7 @@ const AppModel = Schema.Struct({
   quickActionsOpen: Schema.Boolean,
   pantryTab: FondMessages.PantryTabSchema,
   activeProfileId: Schema.NullOr(Schema.String),
+  dismissedAlertText: Schema.NullOr(Schema.String),
 });
 
 const Message = UiSchema.TaggedEnum({
@@ -161,6 +162,7 @@ const Message = UiSchema.TaggedEnum({
   RequestedPantry: {},
   RequestedToday: {},
   SelectedProfile: { profileId: Schema.String },
+  DismissedAlert: { alert: Schema.String },
 });
 
 function activeProfileStream() {
@@ -200,6 +202,7 @@ const AppShell = Native.component({
       quickActionsOpen: false,
       pantryTab: 'stock',
       activeProfileId: null,
+      dismissedAlertText: null,
     }),
     update: {
       Navigated: ($, { navigation }) =>
@@ -219,6 +222,7 @@ const AppShell = Native.component({
       RequestedToday: ($) =>
         $.evolve({ quickActionsOpen: false }).run(NavigationUi.SwitchTab.make({ tab: 'today' })),
       SelectedProfile: ($, { profileId }) => $.evolve({ activeProfileId: profileId }),
+      DismissedAlert: ($, { alert }) => $.evolve({ dismissedAlertText: alert }),
     },
     subscriptions: ({ model }) => [
       RouterStack.subscription(AppRoute, model.stack, (navigation) =>
@@ -233,6 +237,15 @@ const AppShell = Native.component({
       const profileProp =
         model.activeProfileId === null ? {} : { activeProfileId: model.activeProfileId };
 
+      const reportText =
+        AsyncResult.isSuccess(h.queries.reports) && h.queries.reports.value.length > 0
+          ? h.queries.reports.value.join(' ')
+          : undefined;
+      const alert =
+        reportText !== undefined && model.dismissedAlertText !== reportText
+          ? reportText
+          : undefined;
+
       return h.view.style({ flex: 1 }).children(
         NavigationUi.Navigation(h, {
           props: {
@@ -240,10 +253,10 @@ const AppShell = Native.component({
             canGoBack: stack.length > 1,
             isTabRoot: activeTab !== null,
             activeTab,
-            ...(AsyncResult.isSuccess(h.queries.reports) &&
-              h.queries.reports.value.length > 0 && {
-                alert: h.queries.reports.value.join(' '),
-              }),
+            ...(alert !== undefined && { alert }),
+          },
+          onEmit: {
+            DismissedAlert: ({ alert: dismissed }) => Message.DismissedAlert({ alert: dismissed }),
           },
         }),
         avoidKeyboard(
@@ -259,17 +272,17 @@ const AppShell = Native.component({
                 AppRoute.match(route, {
                   Home: () =>
                     FondRouteScreen(s, {
-                      key: 'today',
+                      key: 'fond',
                       props: { section: 'today', ...profileProp },
                     }),
                   Today: () =>
                     FondRouteScreen(s, {
-                      key: 'today',
+                      key: 'fond',
                       props: { section: 'today', ...profileProp },
                     }),
                   Pantry: () =>
                     FondRouteScreen(s, {
-                      key: 'pantry',
+                      key: 'fond',
                       props: {
                         section: 'pantry',
                         initialPantryTab: model.pantryTab,
@@ -278,7 +291,7 @@ const AppShell = Native.component({
                     }),
                   Fond: () =>
                     FondRouteScreen(s, {
-                      key: 'pantry',
+                      key: 'fond',
                       props: {
                         section: 'pantry',
                         initialPantryTab: model.pantryTab,
@@ -287,17 +300,17 @@ const AppShell = Native.component({
                     }),
                   Meals: () =>
                     FondRouteScreen(s, {
-                      key: 'meals',
+                      key: 'fond',
                       props: { section: 'meals', ...profileProp },
                     }),
                   Train: () =>
                     FondRouteScreen(s, {
-                      key: 'train',
+                      key: 'fond',
                       props: { section: 'train', ...profileProp },
                     }),
                   Account: () =>
                     FondRouteScreen(s, {
-                      key: 'account',
+                      key: 'fond',
                       props: { section: 'account', ...profileProp },
                     }),
                   Gallery: () => (isDev ? Gallery(s, {}) : NotFound(s, {})),

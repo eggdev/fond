@@ -225,9 +225,6 @@ export function webHeader<M>(h: Html.H<M>, options: ShellNavHandlers<M>) {
                 .class('inline-block size-2 rounded-pill bg-accent'),
               APP_NAME,
             ),
-          h.span
-            .class('hidden truncate text-label font-medium text-fg-muted desktop:inline')
-            .children(sectionFor(options.route)),
         ),
         h.nav
           .attr('aria-label', 'Account')

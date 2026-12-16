@@ -54,16 +54,12 @@ function shoppingItemRow(h: NativeFondH, item: ShoppingListItem, checked: boolea
                 .style({ paddingLeft: space * 7 })
                 .children(Typography.muted(h).children(subtitle)),
           ),
-          Confirm.confirmActionButton(h, {
-            key: `confirm-remove-shopping-${item.id}`,
-            icon: Trash2,
+          button(h, {
             accessibleName: `Remove ${item.name}`,
+            icon: Trash2,
             variant: 'ghost',
             size: 'icon-sm',
-            title: 'Remove shopping item?',
-            description: `Remove ${item.name} from your shopping list?`,
-            confirmLabel: 'Remove',
-            onConfirm: Messages.FondMessage.RemovedShoppingItem({ id: item.id }),
+            onPress: Messages.FondMessage.RemovedShoppingItem({ id: item.id }),
           }),
         ),
     );

@@ -284,11 +284,16 @@ test("the today section renders Today's meals empty state, live macro totals, an
 
         yield* play.fire(buttonByLabel('Remove Chicken rice bowl'), 'press', {});
         yield* TestHost.settle;
-        expect(play.root.all(Locator.text('Remove meal?', { exact: true }))).toHaveLength(1);
-        yield* play.fire(buttonByLabel('Remove'), 'press', {});
-        yield* TestHost.settle;
         expect(pool.ids(Contract.mealLogRecord)).toHaveLength(0);
         expect(play.root.all(Locator.text('Chicken rice bowl', { exact: true }))).toHaveLength(0);
+        expect(
+          play.root.all(Locator.text('Removed "Chicken rice bowl".', { exact: true })),
+        ).toHaveLength(1);
+
+        yield* play.fire(buttonByLabel('Undo'), 'press', {});
+        yield* TestHost.settle;
+        expect(pool.ids(Contract.mealLogRecord)).toHaveLength(1);
+        expect(play.root.all(Locator.text('Chicken rice bowl', { exact: true }))).toHaveLength(1);
       }),
     ).pipe(
       Effect.provide(

@@ -43,10 +43,10 @@ export default function appConfig({ config }: ConfigContext): FondExpoConfig {
     splash: {
       image: './assets/splash-icon.png',
       resizeMode: 'contain',
-      backgroundColor: '#08090a',
+      backgroundColor: '#f6f4ef',
     },
-    backgroundColor: '#08090a',
-    userInterfaceStyle: 'dark',
+    backgroundColor: '#f6f4ef',
+    userInterfaceStyle: 'automatic',
     extra: {
       ...config.extra,
       apiOrigin:

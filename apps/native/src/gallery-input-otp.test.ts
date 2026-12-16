@@ -1,6 +1,7 @@
 import * as Native from '@effect/ui-native/Native';
 import { TestDevice } from '@effect/ui-native/testing';
 import * as GalleryInputOtp from '@repo/application/ui/gallery-input-otp';
+import * as NativeTokens from '@repo/design-system/ui/native-tokens';
 import * as InputOtp from '@repo/design-system/ui/native/input-otp';
 import * as Theme from '@repo/design-system/ui/native/theme';
 import { Effect, Layer, Schema } from 'effect';
@@ -75,7 +76,8 @@ const chars = (slots: ReadonlyArray<Node>) => slots.map((slot) => Locator.textOf
 /** The active slot draws the foreground border, the others the line colour. */
 const activeOf = (slots: ReadonlyArray<Node>) => {
   const colors = slots.map((slot) => slot.props?.['borderColor']);
-  const idle = colors.at(0) === colors.at(-1) ? colors.at(0) : colors.find((c) => c === '#24262b');
+  const { line } = NativeTokens.nativeTokens.light;
+  const idle = colors.at(0) === colors.at(-1) ? colors.at(0) : colors.find((c) => c === line);
   return slots.flatMap((_, index) => (colors[index] === idle ? [] : [index]));
 };
 /** The fake caret is the only child view of a slot; its digit is a text. */

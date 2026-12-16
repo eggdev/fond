@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 
+import * as NativeTokens from '@repo/design-system/ui/native-tokens';
 import * as RadarChart from '@repo/design-system/ui/radar-chart';
 
 describe('radar chart geometry', () => {
@@ -27,11 +28,12 @@ describe('radar chart geometry', () => {
       'May',
       'June',
     ]);
+    const palette = NativeTokens.nativeTokens.dark;
     expect(standard.data[0]?.values).toEqual({ desktop: 186 });
     expect(standard.polygons[0]).toMatchObject({
-      color: '#00a6f4',
+      color: palette.data1Fill,
       fillOpacity: 0.6,
-      stroke: '#00a6f4',
+      stroke: palette.data1Fill,
     });
     expect(
       RadarChart.radarChartGeometry('chart-radar-grid-circle-fill').polygons[0]?.fillOpacity,
@@ -47,8 +49,8 @@ describe('radar chart geometry', () => {
     ]);
     const icons = RadarChart.radarChartGeometry('chart-radar-icons');
     expect(icons.legend).toEqual([
-      { key: 'desktop', label: 'Desktop', color: '#00a6f4', icon: 'ArrowDownFromLine' },
-      { key: 'mobile', label: 'Mobile', color: '#fe9a00', icon: 'ArrowUpFromLine' },
+      { key: 'desktop', label: 'Desktop', color: palette.data1Fill, icon: 'ArrowDownFromLine' },
+      { key: 'mobile', label: 'Mobile', color: palette.data2Fill, icon: 'ArrowUpFromLine' },
     ]);
     expect(icons.polygons.map((item) => item.fillOpacity)).toEqual([0.6, 1]);
     expect(
@@ -152,10 +154,11 @@ describe('radar chart inspection', () => {
   });
 
   test('says what the tooltip shows for each variant', () => {
+    const palette = NativeTokens.nativeTokens.dark;
     expect(RadarChart.radarTooltip(scene, 1)).toMatchObject({
       heading: 'February',
       line: false,
-      rows: [{ key: 'desktop', label: 'Desktop', color: '#00a6f4', value: '305' }],
+      rows: [{ key: 'desktop', label: 'Desktop', color: palette.data1Fill, value: '305' }],
     });
     expect(RadarChart.radarTooltip(scene, 1)?.dots[0]?.x).toBeCloseTo(204.2413, 3);
     expect(RadarChart.radarTooltip(scene, 9)).toBeUndefined();

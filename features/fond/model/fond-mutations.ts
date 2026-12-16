@@ -53,6 +53,18 @@ export const FondMutationAction = Schema.Union([
     id: Schema.String,
   }),
   Schema.Struct({
+    kind: Schema.Literal('restore-meal'),
+    meal: Messages.UndoMealPayload,
+  }),
+  Schema.Struct({
+    kind: Schema.Literal('restore-pantry'),
+    item: Messages.UndoPantryPayload,
+  }),
+  Schema.Struct({
+    kind: Schema.Literal('restore-shopping'),
+    item: Messages.UndoShoppingPayload,
+  }),
+  Schema.Struct({
     kind: Schema.Literal('toggle-shopping'),
     id: Schema.String,
     checked: Schema.Boolean,
@@ -125,6 +137,15 @@ export class RunFondMutation extends Command.Service<RunFondMutation>()('fond/Ru
                 },
                 'delete-meal': ({ id }) => {
                   pool.run(Contract.deleteMealLog, { id });
+                },
+                'restore-meal': ({ meal }) => {
+                  pool.run(Contract.logMeal, meal);
+                },
+                'restore-pantry': ({ item }) => {
+                  pool.run(Contract.addPantryItem, item);
+                },
+                'restore-shopping': ({ item }) => {
+                  pool.run(Contract.addShoppingItem, item);
                 },
                 'toggle-shopping': ({ id, checked }) => {
                   pool.run(Contract.toggleShoppingItem, { id, checked });

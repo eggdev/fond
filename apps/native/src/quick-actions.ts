@@ -204,8 +204,11 @@ function handlePhotoCaptured(
 export function createQuickActionsSheet(presentSheet: PresentSheetWrap) {
   return SheetDef.make({
     init: ($) =>
-      $.set(Types.initialQuickActionsModel).run(LoadFondGroups.make({ spaceId: SPACE_ID })),
+      $.set(Types.initialQuickActionsModel)
+        .run(LoadFondGroups.make({ spaceId: SPACE_ID }))
+        .run(Commands.LoadSignedInHint.make({}).pipe(Command.map(liftMsg))),
     update: {
+      SignedInHintLoaded: ($, { signedInHint }) => $.evolve({ signedInHint }),
       OpenedMenu: ($) => $.evolve(Helpers.OPENED_MENU_PATCH),
       OpenedSheet: ($, { mode }) => $.evolve(Helpers.openedSheetPatch($.model, mode)),
       ClosedSheet: ($) => $.evolve(CLOSED_PATCH).emit(NativeQuickActionsEvents.Closed()),

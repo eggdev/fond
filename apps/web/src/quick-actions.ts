@@ -244,7 +244,9 @@ export const WebQuickActions = Html.component({
 })
   .make({
     init: ($) =>
-      $.set(Types.initialQuickActionsModel).run(LoadFondGroups.make({ spaceId: SPACE_ID })),
+      $.set(Types.initialQuickActionsModel)
+        .run(LoadFondGroups.make({ spaceId: SPACE_ID }))
+        .run(QuickActionsCommands.LoadSignedInHint.make({})),
     update: {
       ...QuickActionsLogic.quickActionsLogic.update,
       SelectedPhoto: ($, payload) => {

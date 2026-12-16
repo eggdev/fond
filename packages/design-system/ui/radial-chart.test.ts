@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 
+import * as NativeTokens from '@repo/design-system/ui/native-tokens';
 import * as RadialChart from '@repo/design-system/ui/radial-chart';
 import * as RadialChartGeometry from '@repo/design-system/ui/radial-chart-geometry';
 import * as RadialSector from '@repo/design-system/ui/radial-sector';
@@ -164,10 +165,11 @@ describe('radial chart geometry', () => {
   });
 
   test('says what the source tooltip says', () => {
+    const palette = NativeTokens.nativeTokens.dark;
     const plain = RadialChartGeometry.radialChartGeometry('chart-radial');
     expect(RadialChartGeometry.radialTooltip(plain, 1)).toEqual({
       heading: '1',
-      rows: [{ key: 'visitors', label: 'Visitors', color: '#fe9a00', value: '200' }],
+      rows: [{ key: 'visitors', label: 'Visitors', color: palette.data2Fill, value: '200' }],
     });
     expect(
       RadialChartGeometry.radialTooltip(
@@ -176,7 +178,7 @@ describe('radial chart geometry', () => {
       ),
     ).toEqual({
       heading: undefined,
-      rows: [{ key: 'visitors', label: 'Chrome', color: '#00a6f4', value: '275' }],
+      rows: [{ key: 'visitors', label: 'Chrome', color: palette.data1Fill, value: '275' }],
     });
     expect(
       RadialChartGeometry.radialTooltip(
@@ -184,8 +186,8 @@ describe('radial chart geometry', () => {
         0,
       )?.rows,
     ).toEqual([
-      { key: 'mobile', label: 'Mobile', color: '#fe9a00', value: '570' },
-      { key: 'desktop', label: 'Desktop', color: '#00a6f4', value: '1,260' },
+      { key: 'mobile', label: 'Mobile', color: palette.data2Fill, value: '570' },
+      { key: 'desktop', label: 'Desktop', color: palette.data1Fill, value: '1,260' },
     ]);
     expect(
       RadialChartGeometry.radialTooltip(

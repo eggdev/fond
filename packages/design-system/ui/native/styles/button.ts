@@ -24,14 +24,14 @@ export const button = (t: NativePalette) =>
     regular: {
       view: {
         paddingHorizontal: NativeTokens.nativeMetrics.spacing * 4,
-        minHeight: NativeTokens.nativeMetrics.spacing * 9,
+        minHeight: NativeTokens.nativeMetrics.spacing * 10,
       },
       text: {},
     },
     sm: {
       view: {
         paddingHorizontal: NativeTokens.nativeMetrics.spacing * 3,
-        minHeight: NativeTokens.nativeMetrics.spacing * 8,
+        minHeight: NativeTokens.nativeMetrics.spacing * 9,
       },
       text: {
         fontSize: NativeTokens.nativeMetrics.textCaption,
@@ -41,7 +41,7 @@ export const button = (t: NativePalette) =>
     lg: {
       view: {
         paddingHorizontal: NativeTokens.nativeMetrics.spacing * 6,
-        minHeight: NativeTokens.nativeMetrics.spacing * 10,
+        minHeight: NativeTokens.nativeMetrics.spacing * 11,
       },
       text: {},
     },

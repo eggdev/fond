@@ -22,6 +22,83 @@ export const MealVoteSchema = Schema.Literals(['yes', 'no', 'craving']);
 export const BlueprintPhaseSchema = Schema.Literals(['cut', 'recomp', 'bulk', 'maintain']);
 export const CatalogStatusSchema = Schema.Literals(['loading', 'ready', 'error']);
 
+export const PantryStorageSchema = Schema.Literals(['freezer', 'fridge', 'pantry', 'counter']);
+export const PantryMatchStatusSchema = Schema.Literals(['verified', 'needs-review', 'custom']);
+export const MealSlotSchema = Schema.Literals(['breakfast', 'lunch', 'dinner', 'snack']);
+export const MealSourceSchema = Schema.Literals(['photo', 'agent', 'manual', 'recipe']);
+export const ShoppingAisleSchema = Schema.Literals([
+  'produce',
+  'meat',
+  'dairy',
+  'pantry',
+  'frozen',
+  'bakery',
+  'other',
+]);
+
+export const UndoMealPayload = Schema.Struct({
+  id: Schema.String,
+  spaceId: Schema.String,
+  profileId: Schema.String,
+  date: Schema.String,
+  mealSlot: MealSlotSchema,
+  title: Schema.String,
+  notes: Schema.String,
+  kcal: Schema.Number,
+  proteinG: Schema.Number,
+  carbsG: Schema.Number,
+  fatG: Schema.Number,
+  source: MealSourceSchema,
+});
+
+export const UndoPantryPayload = Schema.Struct({
+  id: Schema.String,
+  spaceId: Schema.String,
+  itemId: Schema.String,
+  displayName: Schema.String,
+  rawInput: Schema.String,
+  storage: PantryStorageSchema,
+  amount: Schema.Number,
+  unit: Schema.String,
+  level: PantryLevelSchema,
+  matchStatus: PantryMatchStatusSchema,
+  suggestedItemId: Schema.NullOr(Schema.String),
+  suggestedName: Schema.NullOr(Schema.String),
+  confidence: Schema.NullOr(Schema.Number),
+  addedBy: Schema.String,
+  useBy: Schema.NullOr(Schema.String),
+});
+
+export const UndoShoppingPayload = Schema.Struct({
+  id: Schema.String,
+  spaceId: Schema.String,
+  name: Schema.String,
+  quantity: Schema.String,
+  aisle: ShoppingAisleSchema,
+  checked: Schema.Boolean,
+  note: Schema.String,
+  addedBy: Schema.String,
+});
+
+export const UndoSnapshotSchema = Schema.Union([
+  Schema.Struct({
+    kind: Schema.Literal('meal-log'),
+    label: Schema.String,
+    meal: UndoMealPayload,
+  }),
+  Schema.Struct({
+    kind: Schema.Literal('pantry-item'),
+    label: Schema.String,
+    item: UndoPantryPayload,
+  }),
+  Schema.Struct({
+    kind: Schema.Literal('shopping-item'),
+    label: Schema.String,
+    item: UndoShoppingPayload,
+  }),
+]);
+export type UndoSnapshotType = typeof UndoSnapshotSchema.Type;
+
 export const FondCatalogSchema = Schema.declare(CatalogTypes.isFondCatalogPayload);
 
 export const FondMessage = UiSchema.TaggedEnum({
@@ -62,6 +139,9 @@ export const FondMessage = UiSchema.TaggedEnum({
   SavedCheckinForm: {},
   CastMealVote: { recipeId: Schema.String, vote: MealVoteSchema },
   DeletedMealLog: { id: Schema.String },
+  ClickedUndo: {},
+  DismissedUndo: {},
+  DismissedRejection: { reason: Schema.String },
   ToggledAddMember: { open: Schema.Boolean },
   UpdatedNewMemberName: { value: Schema.String },
   UpdatedNewMemberKcal: { value: Schema.String },
@@ -119,6 +199,8 @@ export const FondModel = Schema.Struct({
   joiningHousehold: Schema.Boolean,
   joinHouseholdError: Schema.NullOr(Schema.String),
   joinHouseholdSuccess: Schema.NullOr(Schema.String),
+  undoBanner: Schema.NullOr(UndoSnapshotSchema),
+  dismissedRejection: Schema.NullOr(Schema.String),
 });
 
 export type FondModelType = typeof FondModel.Type;
@@ -159,4 +241,6 @@ export const initialFondModel: FondModelType = {
   joiningHousehold: false,
   joinHouseholdError: null,
   joinHouseholdSuccess: null,
+  undoBanner: null,
+  dismissedRejection: null,
 };

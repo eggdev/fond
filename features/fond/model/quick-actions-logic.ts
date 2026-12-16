@@ -2,6 +2,7 @@ import { LoadFondGroups } from '@features/fond/model/load-fond-groups';
 import { ParseMealPhoto } from '@features/fond/model/parse-meal-photo';
 import { ParseReceiptPhoto } from '@features/fond/model/parse-receipt-photo';
 import { ProfilesQuery } from '@features/fond/model/profiles-query';
+import * as QuickActionsCommands from '@features/fond/model/quick-actions-commands';
 import * as Helpers from '@features/fond/model/quick-actions-helpers';
 import * as Types from '@features/fond/model/quick-actions-types';
 import { SaveLoggedMeal } from '@features/fond/model/save-logged-meal';
@@ -85,10 +86,16 @@ function submitAgentChatTurn($: QuickActionsUpdate, rawText: string) {
 
 export const quickActionsLogic = {
   init: QuickActionsDef.init(($) =>
-    $.set(Types.initialQuickActionsModel).run(LoadFondGroups.make({ spaceId: SPACE_ID })),
+    $.set(Types.initialQuickActionsModel)
+      .run(LoadFondGroups.make({ spaceId: SPACE_ID }))
+      .run(QuickActionsCommands.LoadSignedInHint.make({})),
   ),
 
   update: {
+    SignedInHintLoaded: (
+      $: QuickActionsUpdate,
+      { signedInHint }: typeof Types.QuickActionsMessage.cases.SignedInHintLoaded.Type,
+    ) => $.evolve({ signedInHint }),
     OpenedMenu: ($: QuickActionsUpdate) => $.evolve(Helpers.OPENED_MENU_PATCH),
     OpenedSheet: (
       $: QuickActionsUpdate,

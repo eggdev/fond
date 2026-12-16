@@ -6,7 +6,6 @@ import type {
 } from '@features/fond/model/fond-messages';
 import * as PantryState from '@features/fond/model/pantry-state';
 import type { FondViewState } from '@features/fond/model/pantry-state';
-import * as Confirm from '@features/fond/native/confirm';
 import type { NativeFondH } from '@features/fond/native/confirm';
 import * as ShoppingPanel from '@features/fond/native/shopping-panel';
 import * as NativeTokens from '@repo/design-system/ui/native-tokens';
@@ -23,7 +22,7 @@ import { toggleGroup } from '@repo/design-system/ui/native/toggle-group';
 import * as Typography from '@repo/design-system/ui/native/typography';
 import type { PantryItem, PantryLevel } from '@repo/fond/contract/fond';
 import { Array } from 'effect';
-import { AlertTriangle, Check, CircleAlert, PackageX } from 'lucide';
+import { AlertTriangle, Check, CircleAlert, PackageX, Trash2 } from 'lucide';
 
 function parseZoneFilter(value: string): PantryZoneFilter {
   const valid: ReadonlyArray<PantryZoneFilter> = [
@@ -184,16 +183,12 @@ function lotSwipeItem(h: NativeFondH, item: PantryItem) {
             accessibleName: `Mark ${item.displayName} ${PantryState.LEVEL_LABELS[nextLevel]}`,
             onPress: Messages.FondMessage.SetPantryLevel({ id: item.id, level: nextLevel }),
           }),
-          Confirm.confirmActionButton(h, {
-            key: `confirm-remove-lot-${item.id}`,
-            label: 'Remove',
+          button(h, {
             accessibleName: `Remove ${item.displayName}`,
+            icon: Trash2,
             variant: 'ghost',
-            size: 'sm',
-            title: 'Remove pantry item?',
-            description: `Remove ${item.displayName} from your pantry?`,
-            confirmLabel: 'Remove',
-            onConfirm: Messages.FondMessage.RemovedPantryItem({ id: item.id }),
+            size: 'icon-sm',
+            onPress: Messages.FondMessage.RemovedPantryItem({ id: item.id }),
           }),
         ),
       ),

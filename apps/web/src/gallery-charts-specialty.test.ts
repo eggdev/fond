@@ -259,7 +259,7 @@ const role = (color: string) =>
   ) ?? color;
 
 test('the specialty colors meet WCAG AA against the dark page', () => {
-  const page = '#08090a';
+  const page = NativeTokens.nativeTokens.dark.bg;
   for (const color of [
     ...SpecialtyChartShared.specialtyPalette,
     ...ChoroplethChartOptions.choroplethColors,
@@ -272,7 +272,7 @@ test('the specialty colors meet WCAG AA against the dark page', () => {
     // Text on an arc needs 4.5:1 against the arc.
     expect(wcagContrast(arc.textColor, arc.color)).toBeGreaterThanOrEqual(4.5);
   }
-  expect(SpecialtyChartShared.readableOn('#5e6ad2')).toBe('#ffffff');
+  expect(SpecialtyChartShared.readableOn(NativeTokens.nativeTokens.dark.accent)).toBe('#ffffff');
   expect(SpecialtyChartShared.readableOn('#f2994a')).toBe('#08090a');
   // Labels, ticks and tooltip text read in the muted foreground over the page.
   expect(wcagContrast('#9b9eab', page)).toBeGreaterThanOrEqual(4.5);

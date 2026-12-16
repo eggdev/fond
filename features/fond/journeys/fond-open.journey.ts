@@ -20,6 +20,6 @@ import * as Steps from '@repo/journeys/testing/steps';
 
 export const fondOpen = Journey.journey('the fond screen opens', [
   Steps.open('/fond'),
-  Steps.see(Steps.heading('Fond', 1)),
+  Steps.see(Steps.heading('Pantry', 1)),
   Steps.webOnly(Steps.accessible('fond screen'), 'axe reads a web page'),
 ]);

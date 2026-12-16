@@ -12,6 +12,7 @@ import * as Typography from '@repo/design-system/ui/web/typography';
 import { Option } from 'effect';
 import { Component } from 'effect/ui';
 import { Html, HtmlKeyboard } from 'effect/ui/html';
+import { Eye, EyeOff } from 'lucide';
 
 export const AuthScreen = Html.component(Auth.authScreenDefinition)
   .make({
@@ -116,7 +117,7 @@ export const AuthScreen = Html.component(Auth.authScreenDefinition)
                     model.appleAvailable &&
                       button(h, {
                         label: 'Continue with Apple',
-                        variant: 'secondary',
+                        variant: 'outline',
                         type: 'button',
                         className: 'w-full',
                         disabled: model.busy,
@@ -132,7 +133,7 @@ export const AuthScreen = Html.component(Auth.authScreenDefinition)
                         children: input(h, { disabled: model.busy })
                           .attr('type', 'text')
                           .attr('autocomplete', 'name')
-                          .attr('placeholder', 'Ada Lovelace')
+                          .attr('placeholder', 'Alex Rivera')
                           .value(model.name)
                           .on('input', ({ value }) => Auth.AuthMessage.TypedName({ value })),
                       }),
@@ -145,7 +146,7 @@ export const AuthScreen = Html.component(Auth.authScreenDefinition)
                           autocomplete: 'email',
                           autocapitalize: 'none',
                           spellcheck: 'false',
-                          placeholder: 'name@company.com',
+                          placeholder: 'alex@example.com',
                         })
                         .value(model.email)
                         .on('input', ({ value }) => Auth.AuthMessage.TypedEmail({ value })),
@@ -155,12 +156,23 @@ export const AuthScreen = Html.component(Auth.authScreenDefinition)
                       htmlFor: 'auth-password',
                       ...(isSignUp ? { description: 'Use at least 8 characters.' } : {}),
                       children: input(h, { disabled: model.busy })
-                        .attr('type', 'password')
+                        .id('auth-password')
+                        .attr('type', model.showPassword ? 'text' : 'password')
                         .attr('autocomplete', isSignUp ? 'new-password' : 'current-password')
                         .attr('placeholder', isSignUp ? 'At least 8 characters' : 'Your password')
                         .value(model.password)
                         .on('input', ({ value }) => Auth.AuthMessage.TypedPassword({ value })),
                     }),
+                    h.div.class('flex justify-end').children(
+                      button(h, {
+                        label: model.showPassword ? 'Hide password' : 'Show password',
+                        icon: model.showPassword ? EyeOff : Eye,
+                        variant: 'ghost',
+                        size: 'sm',
+                        type: 'button',
+                        onPress: Auth.AuthMessage.ToggledPasswordVisibility(),
+                      }),
+                    ),
                     button(h, {
                       label: title,
                       variant: 'primary',

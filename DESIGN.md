@@ -1,9 +1,9 @@
 # Design System
 
-Clutch ships a dark, near-black product aesthetic built for dense, technical software craft.
-For productivity tools, keep lists dense and actions close to the work. Let the product’s data and decisions give each detail screen its character.
-Surfaces step quietly from canvas to charcoal panel with hairline borders, crisp foreground text, and Inter plus Geist Mono typography.
-The lavender-blue accent appears only on the brand mark, focus rings, active navigation indicators, and at most one primary CTA per screen.
+Fond ships a warm light-first and warm charcoal dark consumer aesthetic built for fast, trustworthy daily health and kitchen decisions.
+Keep primary views focused on today's remaining actions and live vitals. Reveal density, breakdown details, and editing controls inside sheets and progressive sections.
+Surfaces step cleanly from warm canvas (`bg`) to crisp card (`surface`) and inset well (`surface-raised`), paired with Inter, Geist Mono `tabular-nums`, and persistent semantic metric colors.
+The ember accent (`accent`) highlights the brand mark, active controls, and at most one primary CTA per screen, while basil (`success-fill`) signals completion.
 
 ## Load-bearing rules
 

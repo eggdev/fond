@@ -1,5 +1,6 @@
 import { expect, test } from 'bun:test';
 
+import * as NativeTokens from '@repo/design-system/ui/native-tokens';
 import type { RadarChartName } from '@repo/design-system/ui/radar-chart';
 import { radarChart } from '@repo/design-system/ui/web/radar-chart';
 import { Schema, Effect, Layer } from 'effect';
@@ -34,12 +35,17 @@ test('web radar charts render their SVG plot, month labels, series and icon lege
         for (const text of ['Radar Chart - Icons', 'January', 'June', 'Desktop', 'Mobile']) {
           yield* play.expect(Locator.text(text)).toExist();
         }
+        const palette = NativeTokens.nativeTokens.dark;
         const elements = Locator.elements(play.root.container);
         expect(
-          elements.filter((node) => node.tag === 'path' && node.attrs?.['fill'] === '#00a6f4'),
+          elements.filter(
+            (node) => node.tag === 'path' && node.attrs?.['fill'] === palette.data1Fill,
+          ),
         ).toHaveLength(1);
         expect(
-          elements.some((node) => node.tag === 'path' && node.attrs?.['fill'] === '#fe9a00'),
+          elements.some(
+            (node) => node.tag === 'path' && node.attrs?.['fill'] === palette.data2Fill,
+          ),
         ).toBe(true);
         expect(
           elements.filter((node) => node.tag === 'svg' && node.attrs?.['viewBox'] === '0 0 24 24'),

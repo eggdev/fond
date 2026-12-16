@@ -24,7 +24,7 @@ import { textField } from '@repo/design-system/ui/native/text-field';
 import * as Typography from '@repo/design-system/ui/native/typography';
 import type { DailyCheckin, MealLog } from '@repo/fond/contract/fond';
 import { Array } from 'effect';
-import { CheckCircle2, CircleAlert, Dumbbell, Flame, Footprints, Target } from 'lucide';
+import { CheckCircle2, CircleAlert, Dumbbell, Flame, Footprints, Target, Trash2 } from 'lucide';
 
 type LoadingFlags = {
   readonly loadingSync: boolean;
@@ -198,16 +198,12 @@ function nativeMealRow(h: NativeFondH, meal: MealLog) {
                   `${meal.kcal} kcal · ${meal.proteinG}g P · ${meal.carbsG}g C · ${meal.fatG}g F`,
                 ),
               ),
-            Confirm.confirmActionButton(h, {
-              key: `confirm-remove-meal-${meal.id}`,
-              label: 'Remove',
+            button(h, {
               accessibleName: `Remove ${meal.title}`,
+              icon: Trash2,
               variant: 'ghost',
-              size: 'sm',
-              title: 'Remove meal?',
-              description: `Remove ${meal.title} from today's log?`,
-              confirmLabel: 'Remove',
-              onConfirm: Messages.FondMessage.DeletedMealLog({ id: meal.id }),
+              size: 'icon-sm',
+              onPress: Messages.FondMessage.DeletedMealLog({ id: meal.id }),
             }),
           ),
       ),

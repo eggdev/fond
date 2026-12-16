@@ -2,7 +2,7 @@ import { expect, test } from 'bun:test';
 
 import appConfig from '@/app.config';
 
-test('Expo runtime configuration embeds the explicit API origin, strips ATS in production, and sets dark splash', () => {
+test('Expo runtime configuration embeds the explicit API origin, strips ATS in production, and sets warm light splash', () => {
   const previousOrigin = process.env['EXPO_PUBLIC_API_ORIGIN'];
   const previousVariant = process.env['APP_VARIANT'];
   try {
@@ -29,7 +29,7 @@ test('Expo runtime configuration embeds the explicit API origin, strips ATS in p
     expect(prodConfig.splash).toEqual({
       image: './assets/splash-icon.png',
       resizeMode: 'contain',
-      backgroundColor: '#08090a',
+      backgroundColor: '#f6f4ef',
     });
 
     process.env['APP_VARIANT'] = 'development';

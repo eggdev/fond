@@ -2,13 +2,14 @@ import * as Messages from '@features/fond/model/fond-messages';
 import type { FondMessageType, FondModelType } from '@features/fond/model/fond-messages';
 import * as UpdateHelpers from '@features/fond/model/fond-update-helpers';
 import type { FondViewState } from '@features/fond/model/pantry-state';
-import * as ConfirmAction from '@features/fond/web/confirm-action';
 import * as WebAlert from '@repo/design-system/ui/web/alert';
 import { badge } from '@repo/design-system/ui/web/badge';
 import { button } from '@repo/design-system/ui/web/button';
 import * as WebCard from '@repo/design-system/ui/web/card';
 import * as WebCheckbox from '@repo/design-system/ui/web/checkbox';
 import { field } from '@repo/design-system/ui/web/field';
+import { icon } from '@repo/design-system/ui/web/icon';
+import { iconButton } from '@repo/design-system/ui/web/icon-button';
 import { input } from '@repo/design-system/ui/web/input';
 import * as WebList from '@repo/design-system/ui/web/list';
 import { sectionHeader } from '@repo/design-system/ui/web/section-header';
@@ -19,7 +20,7 @@ import * as Typography from '@repo/design-system/ui/web/typography';
 import type { DailyCheckin, MealLog } from '@repo/fond/contract/fond';
 import { Array } from 'effect';
 import type { Html } from 'effect/ui/html';
-import { Check, CircleAlert, Dumbbell, Flame, Footprints, Target } from 'lucide';
+import { Check, CircleAlert, Dumbbell, Flame, Footprints, Target, Trash2 } from 'lucide';
 
 type FondH = Html.H<FondMessageType>;
 
@@ -262,14 +263,12 @@ function todayMealRow(h: FondH, meal: MealLog) {
                   `${meal.kcal} kcal · ${meal.proteinG}g P · ${meal.carbsG}g C · ${meal.fatG}g F`,
                 ),
             ),
-          ConfirmAction.confirmActionButton(h, {
-            key: `remove-meal-${meal.id}`,
-            label: 'Remove',
-            confirmLabel: 'Remove',
-            accessibleName: `Remove ${meal.title}`,
-            confirmAccessibleName: `Remove ${meal.title} permanently`,
-            onConfirm: Messages.FondMessage.DeletedMealLog({ id: meal.id }),
-          }),
+          iconButton(h, {
+            variant: 'ghost',
+            size: 'sm',
+            ariaLabel: `Remove ${meal.title}`,
+            onPress: Messages.FondMessage.DeletedMealLog({ id: meal.id }),
+          }).children(icon(h, { icon: Trash2, size: 16 })),
         ),
     );
 }

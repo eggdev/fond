@@ -1,6 +1,7 @@
 import { afterEach, expect, test } from 'bun:test';
 
 import * as Commands from '@features/fond/model/quick-actions-commands';
+import * as Helpers from '@features/fond/model/quick-actions-helpers';
 import * as Logic from '@features/fond/model/quick-actions-logic';
 import * as Types from '@features/fond/model/quick-actions-types';
 import * as Contract from '@repo/fond/contract/fond';
@@ -315,4 +316,26 @@ test('sends agent chat message, keeps thread across sheet close, and tracks open
       expect(qa.model()?.chatMessages).toHaveLength(2);
     }),
   );
+});
+
+test('parses decimal macro edits safely and clears parsedMeal after auto-save', () => {
+  expect(Helpers.parseNonNegativeInt('12.5')).toBe(13);
+  expect(Helpers.parseNonNegativeInt('')).toBe(0);
+  const autoSaved = Helpers.mealParseSuccessPatch(
+    {
+      title: 'Protein oats',
+      mealSlot: 'breakfast',
+      kcal: 420,
+      proteinG: 34,
+      carbsG: 50,
+      fatG: 9,
+      confidence: 0.9,
+      items: ['oats'],
+      notes: '',
+    },
+    'meal-123',
+    'dgx-neon',
+  );
+  expect(autoSaved.parsedMeal).toBeNull();
+  expect(autoSaved.mealSuccess).toContain('Protein oats');
 });

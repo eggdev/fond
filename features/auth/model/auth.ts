@@ -1,6 +1,7 @@
+import * as NavigateToday from '@features/auth/model/navigate-today';
 import type { Update } from '@repo/application/ui/update';
 import * as Auth from '@repo/identity/ui/auth';
-import { Effect, Match, Option, Schema } from 'effect';
+import { Effect, Layer, Match, Option, Schema } from 'effect';
 import { Command, Component, UiSchema } from 'effect/ui';
 
 export const AuthMode = Schema.Literals(['sign-in', 'sign-up']);
@@ -13,10 +14,12 @@ export const AuthMessage = UiSchema.TaggedEnum({
   TypedName: { value: Schema.String },
   TypedEmail: { value: Schema.String },
   TypedPassword: { value: Schema.String },
+  ToggledPasswordVisibility: {},
   ToggledMode: {},
   Submitted: {},
   ClickedAppleSignIn: {},
   ClickedSignOut: {},
+  ClickedContinue: {},
   LoadedSession: {
     maybeEmail: Schema.Option(Schema.String),
     appleAvailable: Schema.Boolean,
@@ -96,7 +99,10 @@ class RunAuthAction extends Command.Service<RunAuthAction>()('auth/RunAuthAction
   );
 }
 
-export const AuthCommandsLayer = RunAuthAction.layer;
+export const AuthCommandsLayer = Layer.mergeAll(
+  RunAuthAction.layer,
+  NavigateToday.NavigateToday.layer,
+);
 
 export const authScreenDefinition = {
   name: 'AuthScreen',
@@ -106,6 +112,7 @@ export const authScreenDefinition = {
     name: Schema.String,
     email: Schema.String,
     password: Schema.String,
+    showPassword: Schema.Boolean,
     loadingSession: Schema.Boolean,
     busy: Schema.Boolean,
     busyAction: Schema.NullOr(AuthBusyAction),
@@ -125,6 +132,7 @@ export const authScreenLogic = {
       name: '',
       email: '',
       password: '',
+      showPassword: false,
       loadingSession: true,
       busy: false,
       busyAction: null,
@@ -145,6 +153,9 @@ export const authScreenLogic = {
       $: Update<typeof AuthDef>,
       { value }: typeof AuthMessage.cases.TypedPassword.Type,
     ) => $.evolve({ password: value, maybeError: Option.none() }),
+
+    ToggledPasswordVisibility: ($: Update<typeof AuthDef>) =>
+      $.evolve({ showPassword: !$.model.showPassword }),
 
     ToggledMode: ($: Update<typeof AuthDef>) =>
       $.evolve({
@@ -213,6 +224,8 @@ export const authScreenLogic = {
       );
     },
 
+    ClickedContinue: ($: Update<typeof AuthDef>) => $.run(NavigateToday.NavigateToday.make({})),
+
     LoadedSession: (
       $: Update<typeof AuthDef>,
       { maybeEmail, appleAvailable }: typeof AuthMessage.cases.LoadedSession.Type,
@@ -227,6 +240,7 @@ export const authScreenLogic = {
         busyAction: null,
         maybeError: Option.none(),
         password: '',
+        showPassword: false,
         maybeSignedInEmail: Option.some(email),
       }),
 
@@ -243,6 +257,7 @@ export const authScreenLogic = {
         busyAction: null,
         maybeError: Option.none(),
         password: '',
+        showPassword: false,
         maybeSignedInEmail: Option.none(),
       }),
   },

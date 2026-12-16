@@ -69,6 +69,7 @@ export const QuickActionsMessage = UiSchema.TaggedEnum({
   OpenedSheet: { mode: QuickActionSheetMode },
   ClosedSheet: {},
   TappedAccount: {},
+  SignedInHintLoaded: { signedInHint: Schema.NullOr(Schema.String) },
   TappedOpenShoppingList: {},
   TappedOpenPantry: {},
   TappedOpenToday: {},
@@ -140,6 +141,7 @@ export type QuickActionsMessageType = typeof QuickActionsMessage.Type;
 export const QuickActionsModel = Schema.Struct({
   sheetMode: QuickActionSheetMode,
   selectedProfileId: Schema.String,
+  signedInHint: Schema.NullOr(Schema.String),
 
   photoBase64: Schema.NullOr(Schema.String),
   photoMimeType: Schema.NullOr(Schema.String),
@@ -176,6 +178,7 @@ export type QuickActionsModelType = typeof QuickActionsModel.Type;
 export const initialQuickActionsModel: QuickActionsModelType = {
   sheetMode: 'closed',
   selectedProfileId: '',
+  signedInHint: null,
 
   photoBase64: null,
   photoMimeType: null,

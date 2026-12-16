@@ -151,7 +151,9 @@ export const fondLogic = {
     SetPantryLevel: ($: FondUpdate, { id, level }: Msg['SetPantryLevel']['Type']) =>
       $.run(mutate({ kind: 'set-level', id, level })),
     RemovedPantryItem: ($: FondUpdate, { id }: { readonly id: string }) =>
-      $.run(mutate({ kind: 'remove-pantry', id })),
+      $.evolve({ undoBanner: UpdateHelpers.snapshotPantryForUndo($.queries, id) }).run(
+        mutate({ kind: 'remove-pantry', id }),
+      ),
 
     UpdatedShoppingDraft: ($: FondUpdate, { value }: { readonly value: string }) =>
       $.evolve({ shoppingDraft: value, shoppingError: null, shoppingBanner: null }),
@@ -187,9 +189,11 @@ export const fondLogic = {
         mutate({ kind: 'toggle-shopping', id, checked }),
       ),
     RemovedShoppingItem: ($: FondUpdate, { id }: { readonly id: string }) =>
-      $.evolve({ shoppingError: null, shoppingBanner: null }).run(
-        mutate({ kind: 'remove-shopping', id }),
-      ),
+      $.evolve({
+        shoppingError: null,
+        shoppingBanner: null,
+        undoBanner: UpdateHelpers.snapshotShoppingForUndo($.queries, id),
+      }).run(mutate({ kind: 'remove-shopping', id })),
     ClickedMoveCheckedToPantry: ($: FondUpdate) => {
       if ($.model.movingShopping) {
         return $.model;
@@ -250,9 +254,7 @@ export const fondLogic = {
         $.model.activeProfileId,
         UpdateHelpers.readSignedInHint($.model),
       );
-      return $.run(
-        mutate(UpdateHelpers.buildHabitCheckinAction(SPACE_ID, snapshot, $.model, field, value)),
-      );
+      return $.run(mutate(UpdateHelpers.buildHabitCheckinAction(SPACE_ID, snapshot, field, value)));
     },
     UpdatedWeightDraft: ($: FondUpdate, { value }: { readonly value: string }) =>
       $.evolve({ weightDraft: value, biometricsError: null, biometricsSaved: null }),
@@ -284,7 +286,31 @@ export const fondLogic = {
       return $.run(mutate(UpdateHelpers.buildCastVoteAction(SPACE_ID, snapshot, recipeId, vote)));
     },
     DeletedMealLog: ($: FondUpdate, { id }: { readonly id: string }) =>
-      $.run(mutate({ kind: 'delete-meal', id })),
+      $.evolve({ undoBanner: UpdateHelpers.snapshotMealForUndo($.queries, id) }).run(
+        mutate({ kind: 'delete-meal', id }),
+      ),
+    ClickedUndo: ($: FondUpdate) => {
+      const undo = $.model.undoBanner;
+      if (undo === null) {
+        return $.model;
+      }
+      if (undo.kind === 'meal-log') {
+        return $.evolve({ undoBanner: null }).run(
+          mutate({ kind: 'restore-meal', meal: undo.meal }),
+        );
+      }
+      if (undo.kind === 'pantry-item') {
+        return $.evolve({ undoBanner: null }).run(
+          mutate({ kind: 'restore-pantry', item: undo.item }),
+        );
+      }
+      return $.evolve({ undoBanner: null }).run(
+        mutate({ kind: 'restore-shopping', item: undo.item }),
+      );
+    },
+    DismissedUndo: ($: FondUpdate) => $.evolve({ undoBanner: null }),
+    DismissedRejection: ($: FondUpdate, { reason }: { readonly reason: string }) =>
+      $.evolve({ dismissedRejection: reason }),
     ToggledAddMember: ($: FondUpdate, { open }: { readonly open: boolean }) =>
       $.evolve({ addingMember: open, memberError: null, memberFormError: null }),
     UpdatedNewMemberName: ($: FondUpdate, { value }: { readonly value: string }) =>
@@ -306,12 +332,7 @@ export const fondLogic = {
         $.model.activeProfileId,
         UpdateHelpers.readSignedInHint($.model),
       );
-      const { id, action } = UpdateHelpers.buildNewMemberAction(
-        SPACE_ID,
-        name,
-        $.model,
-        profiles.length,
-      );
+      const { id, action } = UpdateHelpers.buildNewMemberAction(SPACE_ID, name, $.model, profiles);
       return $.evolve({
         addingMember: false,
         activeProfileId: id,

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "digest": "176448cf03261a93",
+  "digest": "b2a6be6eb946b972",
   "since": null,
   "breaks": [],
   "records": [
@@ -75,6 +75,49 @@
         "spaceId": "string",
         "stepsDaily": "integer",
         "trainingKcalTarget": "integer",
+        "updatedAt": "string"
+      },
+      "groups": ["space:{spaceId}"]
+    },
+    {
+      "name": "MealLog",
+      "contract": "fond",
+      "fields": {
+        "carbsG": "integer",
+        "createdAt": "string",
+        "date": {
+          "kind": "string",
+          "min": 1,
+          "max": 20
+        },
+        "fatG": "integer",
+        "id": "string",
+        "kcal": "integer",
+        "mealSlot": {
+          "kind": "enum",
+          "values": ["breakfast", "dinner", "lunch", "snack"]
+        },
+        "notes": {
+          "kind": "string",
+          "min": 0,
+          "max": 600
+        },
+        "profileId": {
+          "kind": "string",
+          "min": 1,
+          "max": 80
+        },
+        "proteinG": "integer",
+        "source": {
+          "kind": "enum",
+          "values": ["agent", "manual", "photo", "recipe"]
+        },
+        "spaceId": "string",
+        "title": {
+          "kind": "string",
+          "min": 1,
+          "max": 160
+        },
         "updatedAt": "string"
       },
       "groups": ["space:{spaceId}"]
@@ -185,6 +228,42 @@
         },
         "updatedAt": "string",
         "useBy": "string?"
+      },
+      "groups": ["space:{spaceId}"]
+    },
+    {
+      "name": "ShoppingListItem",
+      "contract": "fond",
+      "fields": {
+        "addedBy": {
+          "kind": "string",
+          "min": 0,
+          "max": 80
+        },
+        "aisle": {
+          "kind": "enum",
+          "values": ["bakery", "dairy", "frozen", "meat", "other", "pantry", "produce"]
+        },
+        "checked": "boolean",
+        "createdAt": "string",
+        "id": "string",
+        "name": {
+          "kind": "string",
+          "min": 1,
+          "max": 160
+        },
+        "note": {
+          "kind": "string",
+          "min": 0,
+          "max": 200
+        },
+        "quantity": {
+          "kind": "string",
+          "min": 0,
+          "max": 60
+        },
+        "spaceId": "string",
+        "updatedAt": "string"
       },
       "groups": ["space:{spaceId}"]
     },
@@ -321,6 +400,50 @@
       }
     },
     {
+      "name": "fond/add-shopping-item",
+      "contract": "fond",
+      "input": {
+        "addedBy": {
+          "kind": "string",
+          "min": 0,
+          "max": 80
+        },
+        "aisle": {
+          "kind": "enum",
+          "values": ["bakery", "dairy", "frozen", "meat", "other", "pantry", "produce"]
+        },
+        "at": "now",
+        "checked": "boolean",
+        "id": "new-id",
+        "name": {
+          "kind": "string",
+          "min": 1,
+          "max": 160
+        },
+        "note": {
+          "kind": "string",
+          "min": 0,
+          "max": 200
+        },
+        "quantity": {
+          "kind": "string",
+          "min": 0,
+          "max": 60
+        },
+        "spaceId": "string"
+      },
+      "waits": "local",
+      "access": "group",
+      "permission": null,
+      "refuses": [],
+      "tool": {
+        "does": "adds",
+        "idempotent": true,
+        "closed": true,
+        "says": "Append one shopping list item to a household space without overwriting existing items."
+      }
+    },
+    {
       "name": "fond/cast-meal-vote",
       "contract": "fond",
       "input": {
@@ -359,6 +482,75 @@
       }
     },
     {
+      "name": "fond/delete-meal-log",
+      "contract": "fond",
+      "input": {
+        "at": "now",
+        "id": "string"
+      },
+      "waits": "local",
+      "access": "group",
+      "permission": null,
+      "refuses": [],
+      "tool": {
+        "does": "removes",
+        "idempotent": true,
+        "closed": true,
+        "says": "Delete a logged meal by ID."
+      }
+    },
+    {
+      "name": "fond/log-meal",
+      "contract": "fond",
+      "input": {
+        "at": "now",
+        "carbsG": "integer",
+        "date": {
+          "kind": "string",
+          "min": 1,
+          "max": 20
+        },
+        "fatG": "integer",
+        "id": "new-id",
+        "kcal": "integer",
+        "mealSlot": {
+          "kind": "enum",
+          "values": ["breakfast", "dinner", "lunch", "snack"]
+        },
+        "notes": {
+          "kind": "string",
+          "min": 0,
+          "max": 600
+        },
+        "profileId": {
+          "kind": "string",
+          "min": 1,
+          "max": 80
+        },
+        "proteinG": "integer",
+        "source": {
+          "kind": "enum",
+          "values": ["agent", "manual", "photo", "recipe"]
+        },
+        "spaceId": "string",
+        "title": {
+          "kind": "string",
+          "min": 1,
+          "max": 160
+        }
+      },
+      "waits": "local",
+      "access": "group",
+      "permission": null,
+      "refuses": [],
+      "tool": {
+        "does": "adds",
+        "idempotent": true,
+        "closed": true,
+        "says": "Log a meal with calories and macros for a household profile."
+      }
+    },
+    {
       "name": "fond/remove-pantry-item",
       "contract": "fond",
       "input": {
@@ -374,6 +566,24 @@
         "idempotent": true,
         "closed": true,
         "says": "Remove one pantry lot from a household space."
+      }
+    },
+    {
+      "name": "fond/remove-shopping-item",
+      "contract": "fond",
+      "input": {
+        "at": "now",
+        "id": "string"
+      },
+      "waits": "local",
+      "access": "group",
+      "permission": null,
+      "refuses": [],
+      "tool": {
+        "does": "removes",
+        "idempotent": true,
+        "closed": true,
+        "says": "Remove one shopping list item from a household space."
       }
     },
     {
@@ -411,6 +621,25 @@
         "idempotent": true,
         "closed": true,
         "says": "Save a profile daily habit and biometric check-in."
+      }
+    },
+    {
+      "name": "fond/toggle-shopping-item",
+      "contract": "fond",
+      "input": {
+        "at": "now",
+        "checked": "boolean",
+        "id": "string"
+      },
+      "waits": "local",
+      "access": "group",
+      "permission": null,
+      "refuses": [],
+      "tool": {
+        "does": "changes",
+        "idempotent": true,
+        "closed": true,
+        "says": "Toggle the checked state of an existing shopping list item."
       }
     },
     {
@@ -614,6 +843,16 @@
       }
     },
     {
+      "name": "fond/meal-logs-of-space",
+      "contract": "fond",
+      "record": "MealLog",
+      "group": "space",
+      "tool": {
+        "says": "List logged meals of a household space.",
+        "fields": ["profileId", "date", "mealSlot", "title", "kcal", "proteinG"]
+      }
+    },
+    {
       "name": "fond/meal-votes-of-space",
       "contract": "fond",
       "record": "MealVote",
@@ -644,6 +883,16 @@
       }
     },
     {
+      "name": "fond/shopping-list-of-space",
+      "contract": "fond",
+      "record": "ShoppingListItem",
+      "group": "space",
+      "tool": {
+        "says": "List household shopping list items of a space.",
+        "fields": ["name", "quantity", "aisle", "checked"]
+      }
+    },
+    {
       "name": "notes/of-space",
       "contract": "notes",
       "record": "Note",
@@ -665,6 +914,14 @@
   ],
   "routes": [
     {
+      "name": "fond/agent-chat",
+      "contract": "fond",
+      "method": "POST",
+      "path": "/api/fond/agent/chat",
+      "body": "none",
+      "says": "A household member chats with the Gemini 4 Neon kitchen and nutrition coach to answer questions and take synced household actions."
+    },
+    {
       "name": "fond/calendar",
       "contract": "fond",
       "method": "GET",
@@ -681,6 +938,14 @@
       "says": "The Fond web and native clients fetch ingredients, concepts, recipes, programs, and snapshot data."
     },
     {
+      "name": "fond/parse-meal-photo",
+      "contract": "fond",
+      "method": "POST",
+      "path": "/api/fond/photo/meal",
+      "body": "none",
+      "says": "A household member uploads a meal photo or description for Gemini 4 Neon macro estimation and optional logging."
+    },
+    {
       "name": "fond/parse-pantry",
       "contract": "fond",
       "method": "POST",
@@ -693,6 +958,14 @@
         }
       },
       "says": "A household member pastes free-text pantry lines to parse and match against Fond ingredients."
+    },
+    {
+      "name": "fond/parse-receipt-photo",
+      "contract": "fond",
+      "method": "POST",
+      "path": "/api/fond/photo/receipt",
+      "body": "none",
+      "says": "A household member uploads a grocery receipt or haul photo for Gemini 4 Neon extraction and pantry catalog matching."
     },
     {
       "name": "fond/seed",

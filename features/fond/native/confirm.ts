@@ -1,3 +1,6 @@
+import * as Native from '@effect/ui-native/Native';
+import * as ConfirmDialog from '@features/fond/model/confirm-dialog';
+import type { ConfirmIconKind } from '@features/fond/model/confirm-dialog';
 import type { FondMessageType } from '@features/fond/model/fond-messages';
 import * as NativeTokens from '@repo/design-system/ui/native-tokens';
 import * as AlertDialog from '@repo/design-system/ui/native/alert-dialog';
@@ -5,8 +8,10 @@ import { button } from '@repo/design-system/ui/native/button';
 import { icon as uiIcon } from '@repo/design-system/ui/native/icon';
 import { text } from '@repo/design-system/ui/native/text';
 import type { ThemedH } from '@repo/design-system/ui/native/theme';
+import * as Theme from '@repo/design-system/ui/native/theme';
 import * as Typography from '@repo/design-system/ui/native/typography';
 import type { IconOptions } from '@repo/design-system/ui/options';
+import { LogOut, Trash2 } from 'lucide';
 
 export type NativeFondH = ThemedH<FondMessageType>;
 
@@ -16,6 +21,82 @@ const TABULAR_NUMS_STYLE = { fontVariant: ['tabular-nums'] } as const;
 export function mutedTabular<M>(h: ThemedH<M>, content: string) {
   return Typography.muted(h).style(TABULAR_NUMS_STYLE).children(content);
 }
+
+function resolveIconKind(icon: IconOptions['icon'] | undefined): ConfirmIconKind {
+  if (icon === LogOut) {
+    return 'log-out';
+  }
+  return icon === Trash2 ? 'trash' : 'none';
+}
+
+function renderIconByKind(kind: ConfirmIconKind): IconOptions['icon'] | undefined {
+  if (kind === 'log-out') {
+    return LogOut;
+  }
+  return kind === 'trash' ? Trash2 : undefined;
+}
+
+const ConfirmDialogHost = Native.component({
+  ...ConfirmDialog.definition,
+  reads: Theme.nativeThemeReads,
+}).make({
+  ...ConfirmDialog.logic,
+  view: (h, model) => {
+    const s = NativeTokens.nativeMetrics.spacing;
+    const { theme } = h.reads;
+    const { props } = h;
+    const triggerLabel = props.accessibleName ?? props.label ?? props.confirmLabel;
+    const isIconOnly = props.size === 'icon-sm';
+    const triggerIcon = renderIconByKind(props.iconKind);
+
+    return AlertDialog.alertDialog(h, {
+      open: model.open,
+      onOpenChange: (open) => ConfirmDialog.ConfirmMessage.SetOpen({ open }),
+      view: (d) =>
+        h.view.children(
+          d
+            .trigger()
+            .prop('accessibilityLabel', triggerLabel)
+            .prop('hitSlop', { top: 4, bottom: 4, left: 4, right: 4 })
+            .style({
+              flexDirection: 'row',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: s * 1.5,
+              minHeight: NativeTokens.nativeMetrics.controlHeight,
+              minWidth: isIconOnly ? NativeTokens.nativeMetrics.controlHeight : undefined,
+              paddingHorizontal: isIconOnly ? s * 2 : s * 3,
+              borderRadius: NativeTokens.nativeMetrics.radiusControl,
+              ...(props.variant === 'secondary' && {
+                backgroundColor: theme.surfaceRaised,
+                borderWidth: NativeTokens.nativeMetrics.hairline,
+                borderColor: theme.line,
+              }),
+            })
+            .children(
+              triggerIcon !== undefined &&
+                uiIcon(h, { icon: triggerIcon, size: 16, color: theme.fg }),
+              !isIconOnly && props.label !== undefined && text(h).children(props.label),
+            ),
+          d.content()?.children(
+            AlertDialog.alertDialogHeader(h).children(
+              d.title().children(props.title),
+              d.description().children(props.description),
+            ),
+            AlertDialog.alertDialogFooter(h).children(
+              d.cancel().prop('accessibilityLabel', 'Cancel').children(text(h).children('Cancel')),
+              button(h, {
+                label: props.confirmLabel,
+                variant: 'destructive',
+                size: 'sm',
+                onPress: ConfirmDialog.ConfirmMessage.Confirmed(),
+              }),
+            ),
+          ),
+        ),
+    });
+  },
+});
 
 export type ConfirmActionOptions<M> = {
   readonly key: string;
@@ -51,53 +132,20 @@ export function confirmActionButton<M>(h: ThemedH<M>, options: ConfirmActionOpti
     });
   }
 
-  const s = NativeTokens.nativeMetrics.spacing;
-  const { theme } = h.reads;
-  const triggerLabel = options.accessibleName ?? options.label ?? options.confirmLabel;
-  const isIconOnly = options.size === 'icon-sm';
-
-  return AlertDialog.alertDialog(h, {
+  return ConfirmDialogHost(h, {
     key: options.key,
-    view: (d) =>
-      h.view.children(
-        d
-          .trigger()
-          .prop('accessibilityLabel', triggerLabel)
-          .style({
-            flexDirection: 'row',
-            alignItems: 'center',
-            justifyContent: 'center',
-            gap: s * 1.5,
-            minHeight: NativeTokens.nativeMetrics.controlHeight - s * 2,
-            minWidth: isIconOnly ? NativeTokens.nativeMetrics.controlHeight - s * 2 : undefined,
-            paddingHorizontal: isIconOnly ? s * 2 : s * 3,
-            borderRadius: NativeTokens.nativeMetrics.radiusControl,
-            ...(options.variant === 'secondary' && {
-              backgroundColor: theme.surfaceRaised,
-              borderWidth: NativeTokens.nativeMetrics.hairline,
-              borderColor: theme.line,
-            }),
-          })
-          .children(
-            options.icon !== undefined &&
-              uiIcon(h, { icon: options.icon, size: 16, color: theme.fg }),
-            !isIconOnly && options.label !== undefined && text(h).children(options.label),
-          ),
-        d.content()?.children(
-          AlertDialog.alertDialogHeader(h).children(
-            d.title().children(options.title),
-            d.description().children(options.description),
-          ),
-          AlertDialog.alertDialogFooter(h).children(
-            d.cancel().prop('accessibilityLabel', 'Cancel').children(text(h).children('Cancel')),
-            button(h, {
-              label: options.confirmLabel,
-              variant: 'destructive',
-              size: 'sm',
-              onPress: options.onConfirm,
-            }),
-          ),
-        ),
-      ),
+    props: {
+      label: options.label,
+      accessibleName: options.accessibleName,
+      iconKind: resolveIconKind(options.icon),
+      variant: options.variant,
+      size: options.size,
+      title: options.title,
+      description: options.description,
+      confirmLabel: options.confirmLabel,
+    },
+    onEmit: {
+      Confirmed: () => options.onConfirm,
+    },
   });
 }

@@ -247,9 +247,9 @@
   --tracking-sidebar-label: 0.01875rem;
 
   /* A button or a field. */
-  --radius-control: 0.5rem;
+  --radius-control: 0.625rem;
   /* A card or a list. */
-  --radius-surface: 0.75rem;
+  --radius-surface: 1.125rem;
   --radius-pill: 9999px;
 
   --blur-sm: 4px;
@@ -281,120 +281,94 @@
   --speed-drawer: 500ms;
   --speed-slow: 300ms;
 
-  /* The incoming Linear palette is dark in both appearance modes. These sRGB
-     values also work in the native renderer. */
-  --bg: #08090a;
-  --info-tint: #5e6ad233;
-  --info-fg: #cad3ff;
-  /* Each status fg on its own tint over surface: error 10.8:1, success 11.2:1,
-     warning 10.4:1, info 10.6:1. Keep each at 4.5:1 (WCAG AA) on hover too. */
-  --error-tint: #7f1d1d63;
-  --error-fg: #ffc6c0;
-  /* White text on it is 4.66:1, just over WCAG AA. Lighten it and the label fails. */
-  --success-fill: #00855b;
-  --success-tint: #00bc7d24;
-  --success-fg: #83efc3;
-  --drawer-handle: #e2e2e4;
-  --trend-up: #34d399;
-  --trend-up-tint: #10b9811a;
-  --trend-down-tint: #ef44441a;
-  --rating-star: #ffb900;
-  /* White text on it is 4.66:1, just over WCAG AA. Lighten it and the label fails. */
-  --warning-fill: #c05400;
-  --warning-tint: #ff690029;
-  --warning-fg: #ffc7b5;
-  /* 5.59:1 on surface, worst case 4.89:1 on hover (WCAG AA is 4.5:1). Darken it and
-     secondary text on a hovered row fails AA. */
-  --secondary-fg: #898a9a;
-  --panel-tint: #16171b4d;
-  /* 18.2:1 on surface. */
-  --card-fg: #f8fafc;
-  --surface: #0f1011;
-  --surface-raised: #16171b;
-  --hover: #1d1e22;
-  --press: #16171b;
-  /* 1.03:1 over surface and 1.12:1 under hover: lighter than the page, darker than
-     a hovered or pressed control. disabled-fg on it is 5.12:1. */
-  --disabled: #121315;
-  /* 17.9:1 on surface, worst case 15.7:1 on hover. */
-  --fg: #f7f8f8;
-  /* 7.14:1 on surface, worst case 6.24:1 on hover (WCAG AA is 4.5:1). Muted text
-     carries labels and meta, so it keeps AA on every surface. */
-  --fg-muted: #9b9eab;
-  /* 5.25:1 on surface, 5.49:1 on bg, 4.94:1 on press, 5.12:1 on disabled and
-     worst case 4.59:1 on hover (WCAG AA is 4.5:1); fg-muted is 1.36 times its
-     contrast. Lighten it toward fg-muted and disabled stops reading as off;
-     darken it and a disabled label fails AA. */
-  --disabled-fg: #84868f;
-  /* 4.70:1 on accent, just over WCAG AA. The primary button label depends on it. */
+  /* Warm light-first kitchen & health palette. sRGB values work across Web and Native. */
+  --bg: #f6f4ef;
+  --info-tint: #0284c71a;
+  --info-fg: #075985;
+  /* Status fg on its own tint over surface clears WCAG AA (4.5:1) on idle and hover. */
+  --error-tint: #dc26261a;
+  --error-fg: #991b1b;
+  /* White text on it is 5.13:1 (WCAG AA). */
+  --success-fill: #15803d;
+  --success-tint: #15803d1a;
+  --success-fg: #14532d;
+  --drawer-handle: #cbc5ba;
+  --trend-up: #15803d;
+  --trend-up-tint: #15803d1a;
+  --trend-down-tint: #dc26261a;
+  --rating-star: #d97706;
+  /* White text on it is 5.02:1 (WCAG AA). */
+  --warning-fill: #b45309;
+  --warning-tint: #d977061f;
+  --warning-fg: #92400e;
+  /* 7.0:1 on surface, 5.5:1 on hover (WCAG AA). */
+  --secondary-fg: #5c574f;
+  --panel-tint: #f0ece3b3;
+  /* 17.6:1 on surface. */
+  --card-fg: #181715;
+  --surface: #ffffff;
+  --surface-raised: #f0ece3;
+  --hover: #e7e2d8;
+  --press: #ded8cc;
+  --disabled: #ebe7de;
+  /* 17.6:1 on surface, 13.9:1 on hover. */
+  --fg: #181715;
+  /* 8.0:1 on surface, 6.3:1 on hover (WCAG AA). */
+  --fg-muted: #524e48;
+  /* 5.8:1 on surface, 4.8:1 on disabled (WCAG AA). */
+  --disabled-fg: #6b655c;
+  /* 5.07:1 on accent (WCAG AA). */
   --on-accent: #ffffff;
-  /* 1.26:1 on surface: a quiet divider, not a boundary. WCAG 1.4.11 asks 3:1 of a
-     control's only edge, so no control relies on this line alone. Raise it and
-     every card reads as a boxed table. */
-  --line: #24262b;
-  /* 4.05:1 on surface, worst case 3.54:1 on hover. WCAG 1.4.11 asks 3:1 for a
-     selection or focus edge, so darken it and the edge disappears on hover. */
-  --line-strong: #5e6ad2;
-  /* The same ratios as line-strong: 3.54:1 worst case, over the 3:1 a focus ring
-     needs (WCAG 1.4.11). The ring sits on a bg gap, so it reads on every surface. */
-  --focus: #5e6ad2;
-  /* on-accent text on it is 4.70:1. Lighten it and the primary label fails WCAG AA. */
-  --accent: #5e6ad2;
-  /* on-accent text on it is 10.0:1. */
-  --danger: #7f1d1d;
-  /* 5.38:1 on surface, worst case 4.71:1 on hover (WCAG AA is 4.5:1). */
-  --accent-text: #7380e4;
-  /* 5.05:1 on surface, 4.75:1 on surface-raised, but 4.42:1 on hover, under WCAG
-     AA. A group label never sits on a hovered row. */
-  --group-label: #81838e;
-  --accent-hover: #5e6ad2e6;
-  --scrim: #00000099;
-  --status-online: #10b981;
-  --status-offline: #9b9eab66;
-  --status-away: #fb923c;
-  --status-idle: #facc15;
+  /* Quiet hairline divider on white surface. */
+  --line: #e2ddd3;
+  /* Clears 3:1 selection and focus edge on surface and hover (WCAG 1.4.11). */
+  --line-strong: #c2410c;
+  --focus: #c2410c;
+  /* on-accent text on it is 5.07:1 (WCAG AA). */
+  --accent: #c2410c;
+  /* on-accent text on it is 6.47:1 (WCAG AA). */
+  --danger: #b91c1c;
+  /* 7.1:1 on surface, 5.5:1 on hover (WCAG AA). */
+  --accent-text: #9a3412;
+  /* 6.4:1 on surface (WCAG AA). */
+  --group-label: #625c54;
+  --accent-hover: #b33b0a;
+  --scrim: #18171580;
+  --status-online: #15803d;
+  --status-offline: #6b655c66;
+  --status-away: #c2410c;
+  --status-idle: #ca8a04;
 
-  /* Categorical data, in slot order: sky, amber, rose, violet, emerald, orange,
-     indigo, pink, green. Worst case on bg, surface, surface-raised and hover:
-     each fill clears 3.64:1, over the 3:1 a graphic needs (WCAG 1.4.11); each
-     ink clears 8.29:1, and 7.79:1 on its own fill at 20%, so an ink carries
-     text. Adjacent slots stay apart for color-blind readers (deutan ΔE 10.8),
-     and the first four stay apart as a set (ΔE 11.1), so a scatter of four
-     works. The values are Tailwind's 500 and 300 steps, clipped to sRGB. */
-  --data-1-fill: #00a6f4;
-  --data-1-ink: #74d4ff;
-  --data-2-fill: #fe9a00;
-  --data-2-ink: #ffd230;
-  --data-3-fill: #ff2056;
-  --data-3-ink: #ffa1ad;
-  --data-4-fill: #8e51ff;
-  --data-4-ink: #c4b4ff;
-  --data-5-fill: #00bc7d;
-  --data-5-ink: #5ee9b5;
-  --data-6-fill: #ff6900;
-  --data-6-ink: #ffb86a;
-  --data-7-fill: #615fff;
-  --data-7-ink: #a3b3ff;
-  --data-8-fill: #f6339a;
-  --data-8-ink: #fda5d5;
-  --data-9-fill: #00c950;
-  --data-9-ink: #7bf1a8;
-  /* One hue, lightness rising step by step. Step 1 clears 2.27:1 on surface, so
-     the lowest value still shows; step 5 reaches 11.9:1. */
-  --data-scale-1: #414690;
-  --data-scale-2: #5960bb;
-  --data-scale-3: #717adf;
-  --data-scale-4: #95a0f2;
-  --data-scale-5: #c2cafc;
-  /* Black at 70%: 3.46:1 or more on every data fill, over the 3:1 an icon needs. */
-  --on-data: #000000b3;
+  /* Categorical data in slot order: sky, amber, rose, violet, green, ember, blue, pink, teal. */
+  --data-1-fill: #0284c7;
+  --data-1-ink: #075985;
+  --data-2-fill: #d97706;
+  --data-2-ink: #92400e;
+  --data-3-fill: #e11d48;
+  --data-3-ink: #9f1239;
+  --data-4-fill: #7c3aed;
+  --data-4-ink: #5b21b6;
+  --data-5-fill: #15803d;
+  --data-5-ink: #14532d;
+  --data-6-fill: #c2410c;
+  --data-6-ink: #9a3412;
+  --data-7-fill: #2563eb;
+  --data-7-ink: #1e40af;
+  --data-8-fill: #db2777;
+  --data-8-ink: #9d174d;
+  --data-9-fill: #0d9488;
+  --data-9-ink: #115e59;
+  --data-scale-1: #fed7aa;
+  --data-scale-2: #fdba74;
+  --data-scale-3: #fb923c;
+  --data-scale-4: #ea580c;
+  --data-scale-5: #9a3412;
+  --on-data: #ffffff;
 
   /* @private shadow-raised, shadow-card and shadow-focus: their values. */
-  --elevation-raised: 0 0.0625rem 0.125rem 0 rgb(0 0 0 / 30%);
-  --elevation-card:
-    0 0.0625rem 0.1875rem rgb(0 0 0 / 30%), 0 0 0 0.0625rem rgb(255 255 255 / 3%),
-    inset 0 0.0625rem 0 rgb(255 255 255 / 4%);
-  --elevation-focus: 0 0 0 0.1875rem #5e6ad259;
+  --elevation-raised: 0 0.0625rem 0.125rem 0 rgb(24 23 21 / 6%);
+  --elevation-card: 0 0.0625rem 0.1875rem rgb(24 23 21 / 6%), 0 0 0 0.0625rem rgb(24 23 21 / 5%);
+  --elevation-focus: 0 0 0 0.1875rem #c2410c40;
 
   /* @private Button: the hovered primary and destructive fills. */
   --button-primary-hover: color-mix(in oklab, var(--accent) 90%, transparent);
@@ -411,8 +385,8 @@
   --select-hover-border: color-mix(in oklab, var(--fg) 30%, transparent);
 
   /* @private InputGroup, InputOTP, TimePicker, InlineEdit, SelectInput and PhoneInput: the edge glow. */
-  --shadow-input-group: 0 1px 2px 0 rgb(0 0 0 / 4%);
-  --shadow-input-group-focus: 0 0 0 3px rgb(0 0 0 / 6%);
+  --shadow-input-group: 0 1px 2px 0 rgb(24 23 21 / 4%);
+  --shadow-input-group-focus: 0 0 0 3px rgb(24 23 21 / 6%);
   --shadow-input-group-error: 0 0 0 3px color-mix(in oklch, var(--danger) 12%, transparent);
 
   /* @private Collapsible and Accordion: the outline of a focused trigger. */
@@ -436,7 +410,7 @@
   --data-row-hover: color-mix(in oklab, var(--hover) 30%, transparent);
   --data-grid-row-hover: color-mix(in oklab, var(--press) 40%, transparent);
   --data-sort-idle: color-mix(in oklab, var(--fg-muted) 50%, transparent);
-  --data-grid-accent: oklch(0.237 0.008 270);
+  --data-grid-accent: oklch(0.95 0.008 75);
 
   /* @private Steps: the ring of the current step. */
   --shadow-steps-current: 0 0 0 2px var(--fg), 0 0 0 4px var(--accent);
@@ -458,18 +432,191 @@
 
   /* @private Drawer: the blur and the wash behind it. Native reads the wash too. */
   --drawer-blur: 8px;
-  --drawer-scrim: #00000099;
+  --drawer-scrim: #18171566;
 
   /* @private Notification: the edge and the fill of each tone. Native reads them too. */
-  --notification-success-line: #34d399;
-  --notification-success-bg: #064e3b;
-  --notification-warning-line: #fbbf24;
-  --notification-warning-bg: #713f12;
-  --notification-error-line: #7d1e1e33;
-  --notification-error-bg: #7c1d1d0d;
+  --notification-success-line: #15803d;
+  --notification-success-bg: #f0fdf4;
+  --notification-warning-line: #b45309;
+  --notification-warning-bg: #fffbeb;
+  --notification-error-line: #b91c1c;
+  --notification-error-bg: #fef2f2;
 
   /* @private AppTile of the agent blocks: the hairline inside a tile. */
-  --data-tile-ring: #ffffff1a;
+  --data-tile-ring: #1817151a;
+}
+
+/* Warm charcoal dark palette when `.dark`, `data-theme="dark"`, or OS dark applies. */
+:root.dark,
+.dark,
+:root[data-theme='dark'] {
+  --bg: #121110;
+  --info-tint: #0284c733;
+  --info-fg: #bae6fd;
+  --error-tint: #991b1b59;
+  --error-fg: #fecaca;
+  --success-fill: #15803d;
+  --success-tint: #16a34a26;
+  --success-fg: #86efac;
+  --drawer-handle: #d6d0c6;
+  --trend-up: #4ade80;
+  --trend-up-tint: #22c55e1f;
+  --trend-down-tint: #ef44441f;
+  --rating-star: #fbbf24;
+  --warning-fill: #b45309;
+  --warning-tint: #d977062e;
+  --warning-fg: #fde68a;
+  --secondary-fg: #a39b90;
+  --panel-tint: #1b1917cc;
+  --card-fg: #f5f2ec;
+  --surface: #1b1917;
+  --surface-raised: #24211e;
+  --hover: #2d2925;
+  --press: #24211e;
+  --disabled: #1f1d1a;
+  --fg: #f5f2ec;
+  --fg-muted: #b0a99f;
+  --disabled-fg: #8c857b;
+  --on-accent: #ffffff;
+  --line: #302c28;
+  --line-strong: #ea580c;
+  --focus: #fb923c;
+  --accent: #c2410c;
+  --danger: #b91c1c;
+  --accent-text: #fb923c;
+  --group-label: #968f85;
+  --accent-hover: #c2410ce6;
+  --scrim: #00000099;
+  --status-online: #22c55e;
+  --status-offline: #a39b9066;
+  --status-away: #fb923c;
+  --status-idle: #facc15;
+  --data-1-fill: #38bdf8;
+  --data-1-ink: #bae6fd;
+  --data-2-fill: #fbbf24;
+  --data-2-ink: #fde68a;
+  --data-3-fill: #fb7185;
+  --data-3-ink: #fecdd3;
+  --data-4-fill: #a78bfa;
+  --data-4-ink: #ddd6fe;
+  --data-5-fill: #4ade80;
+  --data-5-ink: #bbf7d0;
+  --data-6-fill: #fb923c;
+  --data-6-ink: #fed7aa;
+  --data-7-fill: #60a5fa;
+  --data-7-ink: #bfdbfe;
+  --data-8-fill: #f472b6;
+  --data-8-ink: #fbcfe8;
+  --data-9-fill: #2dd4bf;
+  --data-9-ink: #99f6e4;
+  --data-scale-1: #c2410c;
+  --data-scale-2: #ea580c;
+  --data-scale-3: #fb923c;
+  --data-scale-4: #fdba74;
+  --data-scale-5: #ffedd5;
+  --on-data: #121110cc;
+  --elevation-raised: 0 0.0625rem 0.125rem 0 rgb(0 0 0 / 35%);
+  --elevation-card:
+    0 0.0625rem 0.1875rem rgb(0 0 0 / 35%), 0 0 0 0.0625rem rgb(255 255 255 / 4%),
+    inset 0 0.0625rem 0 rgb(255 255 255 / 5%);
+  --elevation-focus: 0 0 0 0.1875rem #fb923c59;
+  --shadow-input-group: 0 1px 2px 0 rgb(0 0 0 / 4%);
+  --shadow-input-group-focus: 0 0 0 3px rgb(0 0 0 / 6%);
+  --data-grid-accent: oklch(0.24 0.009 65);
+  --drawer-scrim: #00000099;
+  --notification-success-line: #4ade80;
+  --notification-success-bg: #052e16;
+  --notification-warning-line: #fbbf24;
+  --notification-warning-bg: #451a03;
+  --notification-error-line: #f871714d;
+  --notification-error-bg: #450a0a;
+  --data-tile-ring: #f5f2ec1f;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --bg: #121110;
+    --info-tint: #0284c733;
+    --info-fg: #bae6fd;
+    --error-tint: #991b1b59;
+    --error-fg: #fecaca;
+    --success-fill: #15803d;
+    --success-tint: #16a34a26;
+    --success-fg: #86efac;
+    --drawer-handle: #d6d0c6;
+    --trend-up: #4ade80;
+    --trend-up-tint: #22c55e1f;
+    --trend-down-tint: #ef44441f;
+    --rating-star: #fbbf24;
+    --warning-fill: #b45309;
+    --warning-tint: #d977062e;
+    --warning-fg: #fde68a;
+    --secondary-fg: #a39b90;
+    --panel-tint: #1b1917cc;
+    --card-fg: #f5f2ec;
+    --surface: #1b1917;
+    --surface-raised: #24211e;
+    --hover: #2d2925;
+    --press: #24211e;
+    --disabled: #1f1d1a;
+    --fg: #f5f2ec;
+    --fg-muted: #b0a99f;
+    --disabled-fg: #8c857b;
+    --on-accent: #ffffff;
+    --line: #302c28;
+    --line-strong: #ea580c;
+    --focus: #fb923c;
+    --accent: #c2410c;
+    --danger: #b91c1c;
+    --accent-text: #fb923c;
+    --group-label: #968f85;
+    --accent-hover: #c2410ce6;
+    --scrim: #00000099;
+    --status-online: #22c55e;
+    --status-offline: #a39b9066;
+    --status-away: #fb923c;
+    --status-idle: #facc15;
+    --data-1-fill: #38bdf8;
+    --data-1-ink: #bae6fd;
+    --data-2-fill: #fbbf24;
+    --data-2-ink: #fde68a;
+    --data-3-fill: #fb7185;
+    --data-3-ink: #fecdd3;
+    --data-4-fill: #a78bfa;
+    --data-4-ink: #ddd6fe;
+    --data-5-fill: #4ade80;
+    --data-5-ink: #bbf7d0;
+    --data-6-fill: #fb923c;
+    --data-6-ink: #fed7aa;
+    --data-7-fill: #60a5fa;
+    --data-7-ink: #bfdbfe;
+    --data-8-fill: #f472b6;
+    --data-8-ink: #fbcfe8;
+    --data-9-fill: #2dd4bf;
+    --data-9-ink: #99f6e4;
+    --data-scale-1: #c2410c;
+    --data-scale-2: #ea580c;
+    --data-scale-3: #fb923c;
+    --data-scale-4: #fdba74;
+    --data-scale-5: #ffedd5;
+    --on-data: #121110cc;
+    --elevation-raised: 0 0.0625rem 0.125rem 0 rgb(0 0 0 / 35%);
+    --elevation-card:
+      0 0.0625rem 0.1875rem rgb(0 0 0 / 35%), 0 0 0 0.0625rem rgb(255 255 255 / 4%),
+      inset 0 0.0625rem 0 rgb(255 255 255 / 5%);
+    --elevation-focus: 0 0 0 0.1875rem #fb923c59;
+    --shadow-input-group: 0 1px 2px 0 rgb(0 0 0 / 4%);
+    --shadow-input-group-focus: 0 0 0 3px rgb(0 0 0 / 6%);
+    --data-grid-accent: oklch(0.24 0.009 65);
+    --drawer-scrim: #00000099;
+    --notification-success-line: #4ade80;
+    --notification-success-bg: #052e16;
+    --notification-warning-line: #fbbf24;
+    --notification-warning-bg: #451a03;
+    --notification-error-line: #f871714d;
+    --notification-error-bg: #450a0a;
+    --data-tile-ring: #f5f2ec1f;
+  }
 }
 
 /* Every duration is zero under reduced motion. */

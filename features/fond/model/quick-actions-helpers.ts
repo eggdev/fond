@@ -100,7 +100,11 @@ export function deriveQuickActionsContext(
     ? queries.clock.value.todayDate
     : TodayClock.fallbackLocalClock().todayDate;
   const preferred = model.selectedProfileId || propProfileId || '';
-  const activeProfileId = PantryState.resolveActiveProfileId(preferred, profiles);
+  const activeProfileId = PantryState.resolveActiveProfileId(
+    preferred,
+    profiles,
+    model.signedInHint,
+  );
   const activeProfile =
     profiles.find((profile) => profile.id === activeProfileId) ?? profiles[0] ?? null;
   const selectedReceiptCount = model.parsedReceiptItems.filter((item) => item.selected).length;
@@ -116,12 +120,12 @@ export function deriveQuickActionsContext(
 }
 
 export function parseNonNegativeInt(raw: string): number {
-  const digits = raw.replaceAll(/[^0-9]/gu, '');
-  if (!digits) {
+  const trimmed = raw.trim();
+  if (!trimmed) {
     return 0;
   }
-  const value = Math.trunc(Number(digits));
-  return Number.isFinite(value) && value >= 0 ? value : 0;
+  const value = Number(trimmed);
+  return Number.isFinite(value) && value >= 0 ? Math.round(value) : 0;
 }
 
 export function hasPhotoAttachment(model: Types.QuickActionsModelType): boolean {
@@ -137,16 +141,25 @@ export function mealParseSuccessPatch(
   savedMealId: string | null,
   runtime: string | null,
 ) {
+  if (savedMealId !== null) {
+    return {
+      ...EMPTY_PHOTO,
+      mealParsing: false,
+      parsedMeal: null,
+      mealNote: '',
+      mealSlot: meal.mealSlot,
+      mealRuntime: runtime,
+      mealError: null,
+      mealSuccess: `Logged "${meal.title}" (${meal.kcal} kcal · ${meal.proteinG}g protein).`,
+    };
+  }
   return {
     mealParsing: false,
     parsedMeal: meal,
     mealSlot: meal.mealSlot,
     mealRuntime: runtime,
     mealError: null,
-    mealSuccess:
-      savedMealId === null
-        ? null
-        : `Logged "${meal.title}" (${meal.kcal} kcal · ${meal.proteinG}g protein).`,
+    mealSuccess: null,
   };
 }
 

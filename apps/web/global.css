@@ -33,7 +33,8 @@
  */
 @layer base {
   html {
-    color-scheme: dark;
+    color-scheme: light dark;
+    background-color: var(--bg);
     color: var(--fg);
     font-synthesis: none;
     -webkit-font-smoothing: antialiased;
@@ -41,6 +42,14 @@
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
     -webkit-tap-highlight-color: transparent;
+  }
+
+  html[data-theme='light'] {
+    color-scheme: light;
+  }
+
+  html[data-theme='dark'] {
+    color-scheme: dark;
   }
 
   :focus-visible {

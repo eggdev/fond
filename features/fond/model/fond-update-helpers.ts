@@ -90,7 +90,7 @@ export function buildCastVoteAction(
 ) {
   return {
     kind: 'cast-vote' as const,
-    id: `${snapshot.weekOf}:${snapshot.profileId}:${recipeId}`,
+    id: `${spaceId}:${snapshot.weekOf}:${snapshot.profileId}:${recipeId}`,
     spaceId,
     weekOf: snapshot.weekOf,
     profileId: snapshot.profileId,
@@ -250,7 +250,7 @@ function checkinBase(spaceId: string, snapshot: CheckinSnapshot) {
   const { existing } = snapshot;
   return {
     kind: 'save-checkin' as const,
-    id: `${snapshot.profileId}:${snapshot.todayDate}`,
+    id: `${spaceId}:${snapshot.profileId}:${snapshot.todayDate}`,
     spaceId,
     profileId: snapshot.profileId,
     date: snapshot.todayDate,
@@ -266,14 +266,13 @@ function checkinBase(spaceId: string, snapshot: CheckinSnapshot) {
 export function buildHabitCheckinAction(
   spaceId: string,
   snapshot: CheckinSnapshot,
-  model: FondModelType,
   field: (typeof FondMessage.cases.ToggledCheckinHabit.Type)['field'],
   value: boolean,
 ) {
   return {
     ...checkinBase(spaceId, snapshot),
-    weightLb: snapshot.existing?.weightLb ?? parseOptionalNumber(model.weightDraft),
-    steps: snapshot.existing?.steps ?? parseOptionalNumber(model.stepsDraft),
+    weightLb: snapshot.existing?.weightLb ?? null,
+    steps: snapshot.existing?.steps ?? null,
     [field]: value,
   };
 }
@@ -353,13 +352,25 @@ export function validateNewMemberDraft(model: FondModelType): string | null {
   return null;
 }
 
+function uniqueMemberId(name: string, existingIds: ReadonlySet<string>): string {
+  const base = PantryParser.slugify(name) || 'member';
+  if (!existingIds.has(base)) {
+    return base;
+  }
+  let suffix = 2;
+  while (existingIds.has(`${base}-${suffix}`)) {
+    suffix += 1;
+  }
+  return `${base}-${suffix}`;
+}
+
 export function buildNewMemberAction(
   spaceId: string,
   name: string,
   model: FondModelType,
-  profileCount: number,
+  existingProfiles: ReadonlyArray<HouseholdProfile>,
 ) {
-  const id = PantryParser.slugify(name);
+  const id = uniqueMemberId(name, new Set(existingProfiles.map((profile) => profile.id)));
   const kcalTarget = Math.round(parseOptionalNumber(model.newMemberKcal) ?? 2000);
   const proteinTarget = Math.round(parseOptionalNumber(model.newMemberProtein) ?? 150);
   const fatTarget = Math.round((kcalTarget * 0.28) / 9);
@@ -375,12 +386,88 @@ export function buildNewMemberAction(
       spaceId,
       name,
       initials: PantryState.computeInitials(name),
-      colorSlot: profileCount,
+      colorSlot: existingProfiles.length,
       kcalTarget,
       proteinTarget,
       carbsTarget,
       fatTarget,
       programId: model.newMemberProgramId || 'shred-upper-lower-4day',
+    },
+  };
+}
+
+export function snapshotMealForUndo(queries: FondQuerySnapshot, id: string) {
+  const mealLogs = AsyncResult.isSuccess(queries.mealLogs) ? queries.mealLogs.value : [];
+  const meal = mealLogs.find((entry) => entry.id === id);
+  if (!meal) {
+    return null;
+  }
+  return {
+    kind: 'meal-log' as const,
+    label: `Removed "${meal.title}".`,
+    meal: {
+      id: meal.id,
+      spaceId: meal.spaceId,
+      profileId: meal.profileId,
+      date: meal.date,
+      mealSlot: meal.mealSlot,
+      title: meal.title,
+      notes: meal.notes,
+      kcal: meal.kcal,
+      proteinG: meal.proteinG,
+      carbsG: meal.carbsG,
+      fatG: meal.fatG,
+      source: meal.source,
+    },
+  };
+}
+
+export function snapshotPantryForUndo(queries: FondQuerySnapshot, id: string) {
+  const pantryItems = AsyncResult.isSuccess(queries.pantry) ? queries.pantry.value : [];
+  const item = pantryItems.find((entry) => entry.id === id);
+  if (!item) {
+    return null;
+  }
+  return {
+    kind: 'pantry-item' as const,
+    label: `Removed "${item.displayName}".`,
+    item: {
+      id: item.id,
+      spaceId: item.spaceId,
+      itemId: item.itemId,
+      displayName: item.displayName,
+      rawInput: item.rawInput,
+      storage: item.storage,
+      amount: item.amount,
+      unit: item.unit,
+      level: item.level,
+      matchStatus: item.matchStatus,
+      suggestedItemId: item.suggestedItemId ?? null,
+      suggestedName: item.suggestedName ?? null,
+      confidence: item.confidence ?? null,
+      addedBy: item.addedBy,
+      useBy: item.useBy ?? null,
+    },
+  };
+}
+
+export function snapshotShoppingForUndo(queries: FondQuerySnapshot, id: string) {
+  const item = readShoppingItems(queries).find((entry) => entry.id === id);
+  if (!item) {
+    return null;
+  }
+  return {
+    kind: 'shopping-item' as const,
+    label: `Removed "${item.name}".`,
+    item: {
+      id: item.id,
+      spaceId: item.spaceId,
+      name: item.name,
+      quantity: item.quantity,
+      aisle: item.aisle,
+      checked: item.checked,
+      note: item.note,
+      addedBy: item.addedBy,
     },
   };
 }

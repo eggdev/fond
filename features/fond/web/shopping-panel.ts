@@ -10,6 +10,7 @@ import * as WebCheckbox from '@repo/design-system/ui/web/checkbox';
 import { emptyState } from '@repo/design-system/ui/web/empty-state';
 import { field } from '@repo/design-system/ui/web/field';
 import { icon } from '@repo/design-system/ui/web/icon';
+import { iconButton } from '@repo/design-system/ui/web/icon-button';
 import { input } from '@repo/design-system/ui/web/input';
 import { label as formLabel } from '@repo/design-system/ui/web/label';
 import * as WebList from '@repo/design-system/ui/web/list';
@@ -17,7 +18,7 @@ import * as WebSidebar from '@repo/design-system/ui/web/sidebar';
 import type { ShoppingListItem } from '@repo/fond/contract/fond';
 import { Array } from 'effect';
 import type { Html } from 'effect/ui/html';
-import { Check, CircleAlert, Plus, ShoppingCart } from 'lucide';
+import { Check, CircleAlert, Plus, ShoppingCart, Trash2 } from 'lucide';
 
 type FondH = Html.H<FondMessageType>;
 
@@ -66,11 +67,12 @@ function shoppingRow(h: FondH, item: ShoppingListItem) {
               ),
           ),
         ),
-        ConfirmAction.confirmRemoveIcon(h, {
-          key: `remove-shopping-${item.id}`,
-          itemName: item.name,
-          onConfirm: Messages.FondMessage.RemovedShoppingItem({ id: item.id }),
-        }),
+        iconButton(h, {
+          variant: 'ghost',
+          size: 'sm',
+          ariaLabel: `Remove ${item.name}`,
+          onPress: Messages.FondMessage.RemovedShoppingItem({ id: item.id }),
+        }).children(icon(h, { icon: Trash2, size: 16 })),
       ),
     );
 }

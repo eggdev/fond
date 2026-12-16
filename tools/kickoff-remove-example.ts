@@ -92,22 +92,6 @@ function packageListWithout(text: string, file: string) {
   );
 }
 
-/** The native home screen until the first feature takes it over. */
-const nativeHome = `/** The home screen until the first feature takes it over. */
-const Home = Native.component({
-  name: 'Home',
-  model: Schema.Null,
-  message: Schema.Never,
-  reads: Theme.nativeThemeReads,
-}).make({
-  init: () => null,
-  update: {},
-  view: (h) =>
-    screen(h).children(h.view.style({ padding: 32 }).children(heading(h).children('Home'))),
-});
-
-`;
-
 /** Each file the removal edits, and its edit. A file that does not exist is skipped. */
 const edits: Record<string, (text: string, file: string) => string> = {
   // The notes route was the only one with a search schema.
@@ -121,24 +105,32 @@ const edits: Record<string, (text: string, file: string) => string> = {
   'apps/web/lib/packages.ts': packageListWithout,
   'apps/native/lib/packages.ts': packageListWithout,
   'apps/api/src/packages.ts': packageListWithout,
-  'apps/web/src/app.ts': (text, file) =>
-    replaceOnce(
+  'apps/web/src/app.ts': (text, file) => {
+    const withoutLoader = replaceOnce(
       file,
-      dropLine(file, dropLine(file, text, importsExample), /^\s*Notes: \(\{ search \}\) =>/u),
-      /Home: \(\) => (?:[A-Za-z_]\w*\.)?Home\(h, \{\}\),/u,
-      'Home: () => screen(h).children(h.h1.children(appName)),',
-    ),
+      text,
+      /\nconst NotesScreen = import\.meta\.env\.DEV[\s\S]*?: null;\n/u,
+      '\n',
+    );
+    const withoutHelper = replaceOnce(
+      file,
+      withoutLoader,
+      /\nfunction devNotesPage[\s\S]*?\n\}\n/u,
+      '\n',
+    );
+    return replaceOnce(
+      file,
+      withoutHelper,
+      /Notes: \(\{ search \}\) =>[\s\S]*?: notFoundPage\(h\),/u,
+      'Notes: () => notFoundPage(h),',
+    );
+  },
   'apps/native/src/app.ts': (text, file) =>
     replaceOnce(
       file,
-      replaceOnce(
-        file,
-        dropLine(file, dropLine(file, text, importsExample), /^\s*Notes: \(\{ search \}\) =>/u),
-        /Home: \(\) => (?:[A-Za-z_]\w*\.)?Home\(s, \{\}\),/u,
-        'Home: () => Home(s, {}),',
-      ),
-      'const NavigationMessage = UiSchema.TaggedEnum({',
-      `${nativeHome}const NavigationMessage = UiSchema.TaggedEnum({`,
+      dropLine(file, text, importsExample),
+      /Notes: \(\{ search \}\) =>[\s\S]*?: NotFound\(s, \{\}\),/u,
+      'Notes: () => NotFound(s, {}),',
     ),
   'apps/api/src/main.ts': (text, file) =>
     replaceOnce(

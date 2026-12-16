@@ -34,13 +34,11 @@ final class TabBarView: ExpoView, UITabBarControllerDelegate, UITabBarDelegate {
     super.init(appContext: appContext)
     backgroundColor = .clear
     isOpaque = false
-    overrideUserInterfaceStyle = .dark
 
     if #available(iOS 18.0, *) {
       let tabController = UITabBarController()
       tabController.mode = .tabBar
       tabController.delegate = self
-      tabController.overrideUserInterfaceStyle = .dark
       tabController.view.backgroundColor = .clear
       tabController.view.isOpaque = false
       tabController.view.frame = bounds
@@ -50,7 +48,6 @@ final class TabBarView: ExpoView, UITabBarControllerDelegate, UITabBarDelegate {
     } else {
       let bar = UITabBar()
       bar.delegate = self
-      bar.overrideUserInterfaceStyle = .dark
       let appearance = UITabBarAppearance()
       appearance.configureWithDefaultBackground()
       bar.standardAppearance = appearance
@@ -169,10 +166,6 @@ final class TabBarView: ExpoView, UITabBarControllerDelegate, UITabBarDelegate {
           tab.badgeValue = item.badge
         }
       }
-    }
-
-    if #available(iOS 27.0, *) {
-      tabController.prominentTabIdentifier = action != nil ? UISearchTab.identifier : nil
     }
 
     if let selected,

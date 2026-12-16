@@ -33,7 +33,7 @@ const authClientLayer = AuthClientRuntime.AuthClientWeb('/api/auth', {
   onAuthChanged: (user) => {
     if (user) {
       if (isAuthPath(location.pathname)) {
-        location.assign(AppRoute.Pantry.href());
+        location.assign(AppRoute.Today.href());
       } else {
         location.reload();
       }
