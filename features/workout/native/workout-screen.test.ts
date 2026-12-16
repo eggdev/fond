@@ -3,6 +3,7 @@ import { TestDevice } from '@effect/ui-native/testing';
 import * as Helpers from '@features/workout/model/workout-helpers';
 import { WorkoutScreen } from '@features/workout/native/workout-screen';
 import { accessClient } from '@repo/access/runtime/client';
+import { AppRoute } from '@repo/application/ui/routes';
 import * as Theme from '@repo/design-system/ui/native/theme';
 import * as Define from '@repo/sync/contract/define';
 import * as Pool from '@repo/sync/runtime/pool';
@@ -12,6 +13,7 @@ import { workoutClient } from '@repo/workout/runtime/client';
 import type { PlaybackStep, SessionPlan } from '@repo/workout/types/workout';
 import * as WorkoutApi from '@repo/workout/ui/workout-api';
 import { Effect, Layer, Schema } from 'effect';
+import { Router } from 'effect/ui';
 import { Locator, Play, TestHost } from 'effect/ui/testing';
 import { expect, test } from 'vitest';
 
@@ -128,7 +130,7 @@ test('native Today screen renders empty state, filters exercises, opens detail, 
     Effect.scoped(
       Effect.gen(function* () {
         const empty = yield* Play.make(Root, { initialDate: '2026-04-15' });
-        expect(empty.root.all(Locator.text('Today', { exact: true }))).toHaveLength(1);
+        yield* empty.expect(Locator.text('Today', { exact: true })).toExist();
         yield* empty.expect(Locator.text('No workout queued for today')).toExist();
       }),
     ).pipe(
@@ -136,6 +138,7 @@ test('native Today screen renders empty state, filters exercises, opens detail, 
         Layer.mergeAll(
           TestHost.layer(),
           TestDevice.layer('ios'),
+          Router.memory({ routes: AppRoute, url: AppRoute.Home.href() }),
           Client.ClientSync.layer(makePool(false)),
           WorkoutApi.WorkoutApiNoop,
         ),
@@ -149,8 +152,16 @@ test('native Today screen renders empty state, filters exercises, opens detail, 
         const play = yield* Play.make(Root, { initialDate: '2026-04-15' });
         yield* play.expect(Locator.text('Lower Body Strength')).toExist();
 
-        const filter = control('Filter exercises');
-        yield* play.fire(filter, 'input', { value: 'goblet' });
+        // Adjust controls stay tucked inside the native sheet until requested.
+        expect(play.root.all(control('Sore calf'))).toHaveLength(0);
+        yield* play.fire(control('Adjust workout'), 'press', {});
+        yield* play.expect(Locator.text('Quick swaps')).toExist();
+        expect(play.root.all(control('Sore calf'))).toHaveLength(1);
+        yield* play.fire(control('Close'), 'press', {});
+
+        // Search opens on demand from the bottom dock.
+        yield* play.fire(control('Filter exercises'), 'press', {});
+        yield* play.fire(control('Filter exercises'), 'input', { value: 'goblet' });
         yield* play.fire(control('Goblet Squat'), 'press', {});
         yield* play.expect(Locator.text('Drive knees out and keep chest tall')).toExist();
         yield* play.fire(control('Close'), 'press', {});
@@ -158,7 +169,7 @@ test('native Today screen renders empty state, filters exercises, opens detail, 
         expect(play.root.all(control('Goblet Squat'))).toHaveLength(1);
         expect(play.root.all(control('90/90 Get Ups'))).toHaveLength(0);
 
-        yield* play.fire(control('Clear filter'), 'press', {});
+        yield* play.fire(control('Cancel search'), 'press', {});
         expect(play.root.all(control('90/90 Get Ups'))).toHaveLength(1);
 
         yield* play.fire(control('Start workout'), 'press', {});
@@ -180,6 +191,7 @@ test('native Today screen renders empty state, filters exercises, opens detail, 
         Layer.mergeAll(
           TestHost.layer(),
           TestDevice.layer('ios'),
+          Router.memory({ routes: AppRoute, url: AppRoute.Home.href() }),
           Client.ClientSync.layer(makePool(true)),
           WorkoutApi.WorkoutApiNoop,
         ),

@@ -313,3 +313,35 @@ export function parseConstraintsList(json: string): ReadonlyArray<string> {
     return [];
   }
 }
+
+export type ExerciseBlockGroup = {
+  readonly blockId: string;
+  readonly blockTitle: string;
+  readonly blockKind: BlockKind;
+  readonly steps: ReadonlyArray<PlaybackStep>;
+};
+
+export function groupStepsByBlock(
+  steps: ReadonlyArray<PlaybackStep>,
+): ReadonlyArray<ExerciseBlockGroup> {
+  const groups: {
+    blockId: string;
+    blockTitle: string;
+    blockKind: BlockKind;
+    steps: PlaybackStep[];
+  }[] = [];
+  for (const step of steps) {
+    const last = groups.at(-1);
+    if (last && last.blockId === step.blockId) {
+      last.steps.push(step);
+    } else {
+      groups.push({
+        blockId: step.blockId,
+        blockTitle: step.blockTitle,
+        blockKind: step.blockKind,
+        steps: [step],
+      });
+    }
+  }
+  return groups;
+}

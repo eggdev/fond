@@ -3,7 +3,6 @@ import * as StageModel from '@features/workout/model/mannequin-native-model';
 import * as NativeTokens from '@repo/design-system/ui/native-tokens';
 import { badge } from '@repo/design-system/ui/native/badge';
 import { button } from '@repo/design-system/ui/native/button';
-import * as NativeCard from '@repo/design-system/ui/native/card';
 import * as Theme from '@repo/design-system/ui/native/theme';
 import * as Typography from '@repo/design-system/ui/native/typography';
 import type { PlaybackStep } from '@repo/workout/types/workout';
@@ -54,6 +53,7 @@ const NativeMannequinStageComponent = Native.component({
   .make({
     ...StageModel.stageLogic,
     view: (h, model) => {
+      const t = h.reads.theme;
       const entries = StageModel.renderNativeMannequinPaths(
         h.props.clipKey,
         model.loadedKey,
@@ -61,79 +61,82 @@ const NativeMannequinStageComponent = Native.component({
         model.cameraIndex,
       );
 
-      return NativeCard.card(h, { size: 'sm' }).children(
-        NativeCard.cardContent(h, { size: 'sm' }).children(
-          h.view.style({ gap: m.spacing * 2 }).children(
-            h.view
-              .style({
-                flexDirection: 'row',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                gap: m.spacing * 2,
-              })
-              .children(
-                badge(h, {
-                  variant: h.props.isRide ? 'primary' : 'secondary',
-                  label: h.props.isRide ? 'Peloton live demo' : '3D form demo',
+      return h.view
+        .style({
+          backgroundColor: t.surface,
+          borderRadius: m.radiusSurface,
+          borderWidth: m.hairline,
+          borderColor: t.line,
+          overflow: 'hidden',
+        })
+        .children(
+          h.view
+            .style({
+              flexDirection: 'row',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              paddingHorizontal: m.spacing * 3,
+              paddingTop: m.spacing * 2,
+            })
+            .children(
+              badge(h, {
+                variant: h.props.isRide ? 'primary' : 'outline',
+                size: 'sm',
+                label: h.props.isRide ? 'Peloton' : '3D form',
+              }),
+              entries !== null &&
+                button(h, {
+                  label: 'Rotate',
+                  accessibleName: 'Rotate view',
+                  variant: 'ghost',
+                  size: 'sm',
+                  icon: RotateCw,
+                  onPress: StageModel.StageMessage.RotatedCamera(),
                 }),
-                entries !== null &&
-                  button(h, {
-                    label: 'Rotate view',
-                    variant: 'ghost',
-                    size: 'sm',
-                    icon: RotateCw,
-                    onPress: StageModel.StageMessage.RotatedCamera(),
-                  }),
-              ),
-            entries === null
-              ? h.view
-                  .style({
-                    height: m.spacing * 40,
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    backgroundColor: h.reads.theme.surface,
-                    borderRadius: m.radiusSurface,
-                    padding: m.spacing * 4,
-                  })
-                  .children(
-                    Typography.muted(h).children(
-                      h.props.motionId
-                        ? `Preparing 3D form guide for ${h.props.title}…`
-                        : 'Follow spoken cues and form notes below.',
-                    ),
-                  )
-              : h.view
-                  .style({
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    backgroundColor: h.reads.theme.bg,
-                    borderRadius: m.radiusSurface,
-                    paddingVertical: m.spacing * 2,
-                    overflow: 'hidden',
-                  })
-                  .children(
-                    mannequinSvgView
-                      .style({ width: StageModel.STAGE_WIDTH, height: StageModel.STAGE_HEIGHT })
-                      .prop('bbWidth', StageModel.STAGE_WIDTH)
-                      .prop('bbHeight', StageModel.STAGE_HEIGHT)
-                      .prop('accessible', true)
-                      .prop('accessibilityRole', 'image')
-                      .prop('accessibilityLabel', `${h.props.title} 3D movement demonstration`)
-                      .children(
-                        entries.map((entry, idx) =>
-                          mannequinPathView
-                            .key(`p-${idx}`)
-                            .prop('d', entry.d)
-                            .prop('fill', entry.fill)
-                            .prop('stroke', entry.stroke)
-                            .prop('strokeWidth', entry.strokeWidth)
-                            .prop('opacity', entry.opacity),
-                        ),
-                      ),
+            ),
+          entries === null
+            ? h.view
+                .style({
+                  height: m.spacing * 42,
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  paddingHorizontal: m.spacing * 4,
+                })
+                .children(
+                  Typography.muted(h).children(
+                    h.props.motionId
+                      ? `Loading form demo for ${h.props.title}…`
+                      : 'Follow spoken cues and form notes below.',
                   ),
-          ),
-        ),
-      );
+                )
+            : h.view
+                .style({
+                  height: m.spacing * 48,
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  paddingBottom: m.spacing * 2,
+                })
+                .children(
+                  mannequinSvgView
+                    .style({ width: m.spacing * 72, height: m.spacing * 48 })
+                    .prop('bbWidth', m.spacing * 72)
+                    .prop('bbHeight', m.spacing * 48)
+                    .prop('accessible', true)
+                    .prop('accessibilityRole', 'image')
+                    .prop('accessibilityLabel', `${h.props.title} 3D movement demonstration`)
+                    .children(
+                      entries.map((entry, idx) =>
+                        mannequinPathView
+                          .key(`p-${idx}`)
+                          .prop('d', entry.d)
+                          .prop('fill', entry.fill)
+                          .prop('stroke', entry.stroke)
+                          .prop('strokeWidth', entry.strokeWidth)
+                          .prop('opacity', entry.opacity),
+                      ),
+                    ),
+                ),
+        );
     },
   })
   .pipe(Component.provide(StageModel.LoadMannequinClipCommand.layer));
