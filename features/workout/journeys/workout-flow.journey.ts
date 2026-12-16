@@ -1,0 +1,53 @@
+/**
+ * workout-flow: Two devices in the same household sync a live workout session,
+ * complete the workout to advance the streak, and persist an offline Apple
+ * Health active-day log cleanly on reconnect.
+ * State: retained
+ * Contract: none (sync + workout API routes)
+ * Actor and platform: two devices in one household organization, web
+ * Entry: the `/` route on both devices.
+ * Prerequisites: the dev servers, from `mise exec -- bun run dev`
+ * Isolation and cleanup: the journey harness assigns an isolated organization per run.
+ * Budget: 45 s
+ *
+ * | User action | Expected observation | Proof |
+ * | --- | --- | --- |
+ * | Device 1 opens Today and starts the workout | Guided player opens and publishes live playback | visible Skip step button and settled sync |
+ * | Device 2 opens Today | Join live session button appears from household sync | visible Join live session button |
+ * | Device 2 taps Join live session | Device 2 enters the synced guided player | visible Skip step button |
+ * | Device 1 finishes the workout | Returns to Today with updated streak progress | visible Workout logged notice and 1/3 toward next |
+ * | Device 1 goes offline on Gear & streak and logs Apple Health active day | Write succeeds locally and settles on reconnect | visible notice, offline/online, settled |
+ *
+ * Driver: `mise exec -- bun run journey workout-flow`
+ * Limits: web multi-device sync; native device flow is covered separately.
+ */
+import * as Journey from '@repo/journeys/testing/journey';
+import * as Steps from '@repo/journeys/testing/steps';
+
+export const workoutFlow = Journey.journey(
+  'live workout syncs across two household devices, logs streak completion, and recovers after offline edit',
+  [
+    Steps.open('/'),
+    Steps.see(Steps.heading('Today', 1)),
+    Steps.see(Steps.button('Start workout'), { within: 10_000 }),
+    Steps.tap(Steps.button('Start workout')),
+    Steps.see(Steps.button('Skip step')),
+    Steps.settled(),
+    Steps.onSecond(Steps.open('/')),
+    Steps.onSecond(Steps.see(Steps.heading('Today', 1))),
+    Steps.onSecond(Steps.see(Steps.button('Join live session'), { within: 10_000 })),
+    Steps.onSecond(Steps.tap(Steps.button('Join live session'))),
+    Steps.onSecond(Steps.see(Steps.button('Skip step'))),
+    Steps.tap(Steps.button('Finish early')),
+    Steps.see(Steps.text('Workout logged. Streak updated.'), { within: 10_000 }),
+    Steps.see(Steps.text('1/3 toward next')),
+    Steps.settled(),
+    Steps.tap(Steps.button('Gear & streak')),
+    Steps.see(Steps.heading('Gear & streak', 1)),
+    Steps.offline(true),
+    Steps.tap(Steps.button('Log Apple Health active day')),
+    Steps.see(Steps.text('Apple Health active day logged to your streak.')),
+    Steps.offline(false),
+    Steps.settled(),
+  ],
+);

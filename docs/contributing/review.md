@@ -74,7 +74,7 @@ findings are how a weaker check reaches the owner.
 
   Trigger: each pull request. A check, a test, a budget or a lint rule can live in any file.
 
-  Because: [CL-208](../../.clutch/issues/CL-208.md) in #146, and [CL-419](../../.clutch/issues/CL-419.md).
+  Because: [CL-208](https://github.com/eggdev/clutch/blob/main/.clutch/issues/CL-208.md) in #146, and [CL-419](https://github.com/eggdev/clutch/blob/main/.clutch/issues/CL-419.md).
 
 - **A changed guardrail file.** [`tools/guardrail-files.json`](../../tools/guardrail-files.json)
   lists the files that configure a check. Say what the change makes weaker or
@@ -112,7 +112,7 @@ findings are how a weaker check reaches the owner.
 
   Trigger: files except `docs/**`, `**/*.md`, `.clutch/**`, `.changeset/**`.
 
-  Because: [keep agent context lean](../principles/lean-agent-context.md), and [CL-419](../../.clutch/issues/CL-419.md) for the agent review page.
+  Because: [keep agent context lean](../principles/lean-agent-context.md), and [CL-419](https://github.com/eggdev/clutch/blob/main/.clutch/issues/CL-419.md) for the agent review page.
 
 - **A changed native fingerprint with no native change.** The recorded native
   fingerprint decides when a native build runs. Its gate is in `tools/native`.
@@ -144,7 +144,7 @@ findings are how a weaker check reaches the owner.
 
   Trigger: files `apps/**`, `features/**`, `packages/**`, `**/vite.config.*`.
 
-  Because: [CL-542](../../.clutch/issues/CL-542.md) in #271, and [single-page app](../principles/single-page-app.md).
+  Because: [CL-542](https://github.com/eggdev/clutch/blob/main/.clutch/issues/CL-542.md) in #271, and [single-page app](../principles/single-page-app.md).
 
 ## One door for each decision
 
@@ -171,7 +171,7 @@ findings are how a weaker check reaches the owner.
 
   Trigger: files `**/*.tsx`, `**/*.jsx`, `**/*.css`, `**/*.scss`, `**/*.sass`, `**/*.less`, `**/*.html`; files `**/*.ts`, `**/*.js`, `**/*.mjs` with lines `clientWidth`, `innerWidth`, `visualViewport`, `resize`, `matchMedia`, `@media`, `\b(sm|md|lg|xl|2xl):`, `WindowDimensions`, `Dimensions\.get`.
 
-  Because: [CL-541](../../.clutch/issues/CL-541.md) in #269, and [mobile first](../principles/mobile-first.md).
+  Because: [CL-541](https://github.com/eggdev/clutch/blob/main/.clutch/issues/CL-541.md) in #269, and [mobile first](../principles/mobile-first.md).
 
 ## Destructive automation
 
@@ -257,7 +257,7 @@ Each finding below is `blocking`.
 
   Trigger: files `**/*.tsx`, `**/*.jsx`, `**/*.html`; files `**/*.ts`, `**/*.js`, `**/*.mjs` with lines `keydown`, `keyup`, `keypress`, `hotkey`, `shortcut`, `\.key\b`, `(meta|ctrl|alt|shift)Key`, `accesskey`.
 
-  Because: [CL-531](../../.clutch/issues/CL-531.md) in #261, and [keyboard first](../principles/keyboard-first.md).
+  Because: [CL-531](https://github.com/eggdev/clutch/blob/main/.clutch/issues/CL-531.md) in #261, and [keyboard first](../principles/keyboard-first.md).
 
 - **Fix the root bottleneck.** Flag a timeout, a fallback, a degraded mode or
   a cache that hides slowness, unless the same change links an issue for the
@@ -265,7 +265,7 @@ Each finding below is `blocking`.
 
   Trigger: files except `**/*.md` with lines `timeout`, `fallback`, `degrad`, `cache`, `retry`, `stale`, `ttl`, `max-?age`, `backoff`, `deadline`, `debounce`, `throttle`, `memoi`.
 
-  Because: [CL-531](../../.clutch/issues/CL-531.md) in #261, and [fix the root bottleneck](../principles/fix-the-root-bottleneck.md).
+  Because: [CL-531](https://github.com/eggdev/clutch/blob/main/.clutch/issues/CL-531.md) in #261, and [fix the root bottleneck](../principles/fix-the-root-bottleneck.md).
 
 ## Tests
 

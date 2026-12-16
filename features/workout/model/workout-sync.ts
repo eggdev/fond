@@ -1,0 +1,33 @@
+import * as CmdAdjust from '@features/workout/model/cmd-adjust';
+import * as CmdComplete from '@features/workout/model/cmd-complete';
+import * as CmdGenerate from '@features/workout/model/cmd-generate';
+import * as CmdHealthDay from '@features/workout/model/cmd-health-day';
+import * as CmdLoadContext from '@features/workout/model/cmd-load-context';
+import * as CmdSaveEquipment from '@features/workout/model/cmd-save-equipment';
+import * as CmdSyncLive from '@features/workout/model/cmd-sync-live';
+import * as Queries from '@features/workout/model/workout-queries';
+import type { ClientSync } from '@repo/sync/ui/client';
+import type { WorkoutApi } from '@repo/workout/ui/workout-api';
+import { Layer } from 'effect';
+
+export const WorkoutSyncLayer: Layer.Layer<
+  | Queries.WorkoutSnapshotQuery
+  | CmdLoadContext.LoadWorkoutContextCommand
+  | CmdGenerate.GenerateWorkoutCommand
+  | CmdAdjust.AdjustWorkoutCommand
+  | CmdSaveEquipment.SaveEquipmentCommand
+  | CmdSyncLive.SyncLivePlaybackCommand
+  | CmdComplete.CompleteWorkoutCommand
+  | CmdHealthDay.RecordHealthActiveDayCommand,
+  never,
+  ClientSync | WorkoutApi
+> = Layer.mergeAll(
+  Queries.WorkoutSnapshotQuery.layer,
+  CmdLoadContext.LoadWorkoutContextCommand.layer,
+  CmdGenerate.GenerateWorkoutCommand.layer,
+  CmdAdjust.AdjustWorkoutCommand.layer,
+  CmdSaveEquipment.SaveEquipmentCommand.layer,
+  CmdSyncLive.SyncLivePlaybackCommand.layer,
+  CmdComplete.CompleteWorkoutCommand.layer,
+  CmdHealthDay.RecordHealthActiveDayCommand.layer,
+);

@@ -1,6 +1,5 @@
 import { OpenAuth } from '@features/auth/gate';
 import * as Pages from '@features/auth/web/pages';
-import * as WebPages from '@features/notes/web/pages';
 import { AppRoute } from '@repo/application/ui/routes';
 import { appShortcuts } from '@repo/application/ui/shortcuts';
 import * as BrowserExit from '@repo/design-system/ui/browser-exit';
@@ -16,8 +15,12 @@ import { Effect, Layer, Schema } from 'effect';
 import { AsyncResult } from 'effect/reactivity';
 import { Command, Component, Head, Router, UiSchema } from 'effect/ui';
 import { Html, HtmlSubscription } from 'effect/ui/html';
-import { Home as HomeIcon, LayoutGrid, LogIn, UserPlus } from 'lucide';
+import { Dumbbell, LayoutGrid, LogIn, UserPlus } from 'lucide';
 
+const WorkoutScreen = Component.lazy('WorkoutScreen', async () => {
+  const feature = await import('@features/workout/web/workout-screen');
+  return feature.WorkoutScreen;
+});
 const Gallery = Component.lazy('ComponentGallery', async () => {
   const { Gallery: loaded } = await import('@/src/gallery');
   return loaded;
@@ -55,17 +58,36 @@ function gallery<M>(h: Html.H<M>, onRetry: M, name?: string) {
   });
 }
 
-const appName = 'Clutch';
-const destinations: ReadonlyArray<{ label: string; href: string }> = [];
+const workoutLoading = <M>(h: Html.H<M>) =>
+  Workspace.collection(h, {
+    title: 'Today',
+    children: h.div
+      .attr('role', 'status')
+      .class('flex flex-col gap-4 pt-4')
+      .children(
+        h.span.class('sr-only').children('Loading workout…'),
+        skeleton(h, { height: 28 }),
+        skeleton(h, { height: 24 }),
+        skeleton(h, { height: 14 }),
+        skeleton(h, { height: 14 }),
+      ),
+  });
+
+const appName = 'Fond';
+const destinations: ReadonlyArray<{
+  label: string;
+  href: string;
+  icon: typeof Dumbbell;
+}> = [{ label: 'Today', href: AppRoute.Workout.href(), icon: Dumbbell }];
 
 function titleFor(route: typeof AppRoute.Type): string {
   return AppRoute.match(route, {
     Gallery: () => `Gallery · ${appName}`,
     GalleryDemo: ({ params }) => `${params.name} · ${appName}`,
     Home: () => appName,
-    Notes: () => `Notes · ${appName}`,
     SignIn: () => `Sign in · ${appName}`,
     SignUp: () => `Sign up · ${appName}`,
+    Workout: () => `Today · ${appName}`,
     NotFound: () => `Page not found · ${appName}`,
   });
 }
@@ -126,10 +148,10 @@ export const App = Html.component({
       const content = AppRoute.match(route, {
         Gallery: () => gallery(h, AppMessage.ClickedReload()),
         GalleryDemo: ({ params }) => gallery(h, AppMessage.ClickedReload(), params.name),
-        Home: () => WebPages.notesPage(h, undefined, appName, destinations),
-        Notes: ({ search }) => WebPages.notesPage(h, search.space, appName, destinations),
+        Home: () => WorkoutScreen(h, { props: {}, fallback: () => workoutLoading(h) }),
         SignIn: () => Pages.signInPage(h),
         SignUp: () => Pages.signUpPage(h),
+        Workout: () => WorkoutScreen(h, { props: {}, fallback: () => workoutLoading(h) }),
         NotFound: () =>
           screen(h).children(
             emptyState(h, {
@@ -159,8 +181,7 @@ export const App = Html.component({
       });
       const standalone =
         route._tag === 'GalleryDemo' || route._tag === 'SignIn' || route._tag === 'SignUp';
-      const ownsWorkspace = route._tag === 'Home' || route._tag === 'Notes';
-      const path = AppRoute.printPath(route);
+      const path = route._tag === 'Home' ? destinations[0]?.href : AppRoute.printPath(route);
       return h.div.class('min-h-dvh bg-bg text-fg').children(
         route._tag !== 'GalleryDemo' &&
           h.a
@@ -177,17 +198,11 @@ export const App = Html.component({
             }),
           )
           .children(
-            standalone || ownsWorkspace
+            standalone
               ? content
               : Workspace.workspace(h, {
                   name: appName,
                   destinations: [
-                    {
-                      label: 'Home',
-                      href: AppRoute.Home.href(),
-                      icon: HomeIcon,
-                      active: path === AppRoute.Home.href(),
-                    },
                     ...destinations.map((item) => ({ ...item, active: item.href === path })),
                     {
                       label: 'Gallery',

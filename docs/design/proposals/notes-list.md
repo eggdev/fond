@@ -1,6 +1,6 @@
 ---
 title: Notes workspace
-status: current
+status: historical
 date: 2026-12-08
 issue: CL-9004
 screen: features/notes/web/notes-screen.ts
@@ -8,18 +8,18 @@ prototype: apps/web/src/proposals/notes-list.ts
 directions: [today, a, b, c]
 adopted: c
 decided: 2026-12-16
-retired: ''
+retired: 'Kickoff replaced the Notes example.'
 ---
 
 # Notes workspace
 
 ## Decision
 
-The owner chose the final [Relay Study 06](../../../product-benchmarks/relay-06/README.md) as the baseline for future projects.
+The owner chose the final [Relay Study 06](https://github.com/eggdev/clutch/blob/main/product-benchmarks/relay-06/README.md) as the baseline for future projects.
 
 > Okay so yeah that is exactly what we want to use as our benchmark/baseline for the future projects.
 
-[CL-9004](../../../.clutch/issues/CL-9004.md) carries that direction into the working product. C replaces the earlier spaces overview. The owner selected the study directly. No numerical rating was given for this file.
+[CL-9004](https://github.com/eggdev/clutch/blob/main/.clutch/issues/CL-9004.md) carries that direction into the working product. C replaces the earlier spaces overview. The owner selected the study directly. No numerical rating was given for this file.
 
 ## Choose
 
@@ -45,7 +45,7 @@ The [adoption PR](https://github.com/eggdev/clutch/pull/579) preserves the compa
 | C         | Relay has an owner, priority and status for every issue.              | Show note text, real time and space. Keep secondary actions under More.          | Invented fields could mislead a colleague.             |
 | C         | A short pull snaps back and a long one dismisses the reference sheet. | Keep the gesture and protect unsaved input.                                      | The study has no pending local note to lose.           |
 
-Rounds: 1. Inspection of the shipped clients and the selected study. The earlier [CL-599](../../../.clutch/issues/CL-599.md) review concerned different directions. Check the working adaptation against these observations.
+Rounds: 1. Inspection of the shipped clients and the selected study. The earlier [CL-599](https://github.com/eggdev/clutch/blob/main/.clutch/issues/CL-599.md) review concerned different directions. Check the working adaptation against these observations.
 
 ## Spec
 

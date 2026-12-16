@@ -17,6 +17,8 @@
     ".claude/**",
     ".codex/**",
     ".cursor/**",
-    "**/repo/migrations/**"
+    "**/repo/migrations/**",
+    "data/fitness/**",
+    "infra/**"
   ]
 }

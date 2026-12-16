@@ -1,0 +1,163 @@
+{
+ "about": "The owner's equipment, from their own list: dumbbells, kettlebells, bands, a wall and a Peloton bike (confirmed by the owner). The counts and weights of the dumbbells, kettlebells and bands are first assumptions; correct them when known. Not yet confirmed and so counted 0: a chair, a couch, a short loop band (mini_band), a fixed point for a band (anchor), 8 metres of clear floor (open_floor), a place to run (run_route).",
+ "items": {
+  "dumbbell": {
+   "count": 2,
+   "note": "At least one pair. Weights not recorded yet."
+  },
+  "kettlebell": {
+   "count": 2,
+   "note": "More than one. Weights not recorded yet."
+  },
+  "barbell": {
+   "count": 0
+  },
+  "plates": {
+   "count": 0
+  },
+  "plate": {
+   "count": 0
+  },
+  "ez_bar": {
+   "count": 0
+  },
+  "medicine_ball": {
+   "count": 0
+  },
+  "slam_ball": {
+   "count": 0
+  },
+  "sandbag": {
+   "count": 0
+  },
+  "weight_vest": {
+   "count": 0
+  },
+  "any_weight": {
+   "count": 0
+  },
+  "band": {
+   "count": 1,
+   "note": "Long resistance bands. No fixed point to tie a band to is recorded (see anchor)."
+  },
+  "mini_band": {
+   "count": 0
+  },
+  "jump_rope": {
+   "count": 0
+  },
+  "pvc_pipe": {
+   "count": 0
+  },
+  "foam_roller": {
+   "count": 0
+  },
+  "sliders": {
+   "count": 0
+  },
+  "stability_ball": {
+   "count": 0
+  },
+  "abmat": {
+   "count": 0
+  },
+  "yoga_block": {
+   "count": 0
+  },
+  "wedge": {
+   "count": 0
+  },
+  "small_ball": {
+   "count": 0
+  },
+  "bench": {
+   "count": 0
+  },
+  "incline_bench": {
+   "count": 0
+  },
+  "box": {
+   "count": 0
+  },
+  "step": {
+   "count": 0
+  },
+  "chair": {
+   "count": 0
+  },
+  "couch": {
+   "count": 0
+  },
+  "rack": {
+   "count": 0
+  },
+  "pull_up_bar": {
+   "count": 0
+  },
+  "rings": {
+   "count": 0
+  },
+  "dip_bars": {
+   "count": 0
+  },
+  "parallettes": {
+   "count": 0
+  },
+  "climbing_rope": {
+   "count": 0
+  },
+  "pegboard": {
+   "count": 0
+  },
+  "landmine": {
+   "count": 0
+  },
+  "wall": {
+   "count": 1,
+   "note": "A free wall."
+  },
+  "anchor": {
+   "count": 0
+  },
+  "foot_anchor": {
+   "count": 0
+  },
+  "rower": {
+   "count": 0
+  },
+  "bike_erg": {
+   "count": 1,
+   "note": "The owner's Peloton bike (confirmed): cadence in rpm and a resistance control from 0 to 100. Ride blocks give targets on that scale."
+  },
+  "air_bike": {
+   "count": 0
+  },
+  "ski_erg": {
+   "count": 0
+  },
+  "treadmill": {
+   "count": 0
+  },
+  "cable_machine": {
+   "count": 0
+  },
+  "ghd": {
+   "count": 0
+  },
+  "reverse_hyper": {
+   "count": 0
+  },
+  "leg_machine": {
+   "count": 0
+  },
+  "sled": {
+   "count": 0
+  },
+  "run_route": {
+   "count": 0
+  },
+  "open_floor": {
+   "count": 0
+  }
+ }
+}

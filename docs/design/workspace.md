@@ -4,7 +4,7 @@ Someone needs to change a detail in a long list without losing the context
 that tells them which record is right. Start with the most useful line in
 the record. Make the change nearby and leave a clear path back to that line.
 
-The visual reference is [Relay Study 06](../../product-benchmarks/relay-06/README.md).
+The visual reference is [Relay Study 06](https://github.com/eggdev/clutch/blob/main/product-benchmarks/relay-06/README.md).
 Look at the desktop list and phone sheet together. Borrow the reading order,
 density and return behavior. Decide which fields the person actually needs.
 A list of appointments might lead with the time and address, while a reading

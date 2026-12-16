@@ -1,7 +1,6 @@
 import { BunHttpServer } from '@effect/platform-bun';
 import type { Actors } from '@repo/identity/service/actors';
 import * as Actor from '@repo/identity/testing/actor';
-import * as Webhook from '@repo/notes/testing/webhook';
 import * as RuntimeDatabase from '@repo/sync/runtime/database.server';
 import { WakeSqlite } from '@repo/sync/runtime/wake.server';
 import { Database } from '@repo/sync/service/database';
@@ -25,7 +24,6 @@ function testApi<E, R>(
 ) {
   return api(database, [Probe.probeServer]).pipe(
     Layer.provide(actors),
-    Layer.provide(Webhook.WebhookSignatureTest),
     Layer.provideMerge(BunHttpServer.layerTest),
   );
 }

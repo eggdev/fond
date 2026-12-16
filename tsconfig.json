@@ -22,12 +22,6 @@
       "path": "./features/auth"
     },
     {
-      "path": "./features/notes"
-    },
-    {
-      "path": "./packages/notes"
-    },
-    {
       "path": "./packages/sync"
     },
     {
@@ -37,9 +31,6 @@
       "path": "./packages/access"
     },
     {
-      "path": "./apps/local-ci"
-    },
-    {
       "path": "./apps/web"
     },
     {
@@ -47,6 +38,12 @@
     },
     {
       "path": "./packages/application"
+    },
+    {
+      "path": "./packages/workout"
+    },
+    {
+      "path": "./features/workout"
     }
   ]
 }

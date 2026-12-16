@@ -165,4 +165,4 @@ revert, a release or a deploy short.
 ## Related
 
 - [Rollback](./rollback.md)
-- [Local CI](../../../apps/local-ci/README.md)
+- [Local CI](https://github.com/eggdev/clutch/blob/main/apps/local-ci/README.md)

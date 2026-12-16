@@ -6,8 +6,8 @@
     "@effect/platform-bun": "4.2.0",
     "@repo/access": "workspace:*",
     "@repo/identity": "workspace:*",
-    "@repo/notes": "workspace:*",
     "@repo/sync": "workspace:*",
+    "@repo/workout": "workspace:*",
     "effect": "4.2.0"
   },
   "nx": {

@@ -5,7 +5,7 @@
 
 ## Context
 
-Commit `77689fff` ([CL-933](../../../.clutch/issues/CL-933.md)) removed LemmaScript because it imposed a Dafny toolchain to prove trivial CRUD getters while fighting opaque Effect Schema types. At the same time, multi-step agentic delivery pipelines (`plan`, `implement`, `review`) and durable product state machines need formal guarantees that unit tests alone miss: gate completeness on the current revision, bounded rework loops, legal transition graphs and absorbing cancellation.
+Commit `77689fff` ([CL-933](https://github.com/eggdev/clutch/blob/main/.clutch/issues/CL-933.md)) removed LemmaScript because it imposed a Dafny toolchain to prove trivial CRUD getters while fighting opaque Effect Schema types. At the same time, multi-step agentic delivery pipelines (`plan`, `implement`, `review`) and durable product state machines need formal guarantees that unit tests alone miss: gate completeness on the current revision, bounded rework loops, legal transition graphs and absorbing cancellation.
 
 ## Decision
 

@@ -4,6 +4,7 @@ import '@/global.css';
 import { AppRoute } from '@repo/application/ui/routes';
 import { showStartFailure } from '@repo/application/ui/web';
 import { AuthClientWeb } from '@repo/identity/runtime/auth-client';
+import { WorkoutApiWeb } from '@repo/workout/runtime/workout-api';
 import { Effect, Layer } from 'effect';
 import { Router } from 'effect/ui';
 import { BrowserHost, BrowserRouter } from 'effect/ui/html';
@@ -28,6 +29,7 @@ Client.clientLifetime(
     ).pipe(
       Layer.provide(BrowserRouter.layer({ routes: AppRoute })),
       Layer.provide(AuthClientWeb()),
+      Layer.provide(WorkoutApiWeb()),
     ),
   ),
   showStartFailure(element),

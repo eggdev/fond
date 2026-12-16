@@ -1,0 +1,52 @@
+{
+  // Example Cloudflare Workers configuration for Fond v2 (Durable Objects SQLite + R2 + Static Assets).
+  // Copy to `wrangler.jsonc` when deploying and set real secrets via `wrangler secret put`.
+  "$schema": "https://developers.cloudflare.com/workers/wrangler/config-schema.json",
+  "name": "fond-v2",
+  "main": "src/worker.ts",
+  "compatibility_date": "2025-09-01",
+  "compatibility_flags": ["nodejs_compat"],
+
+  // Serve built `apps/web` static bundle from Workers Static Assets while routing
+  // authenticated API, sync WebSocket, and private media paths to the Worker first.
+  "assets": {
+    "directory": "../../apps/web/dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*", "/sync", "/sync/*", "/media/*"]
+  },
+
+  // One SQLite-backed Durable Object instance per authenticated household.
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "HOUSEHOLD_SYNC",
+        "class_name": "HouseholdSyncDO"
+      }
+    ]
+  },
+
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["HouseholdSyncDO"]
+    }
+  ],
+
+  // Private R2 bucket holding sanitized motion JSON assets under `motions/sanitized/`.
+  // Raw/private `sources/*` prefixes are never exposed through the Worker.
+  "r2_buckets": [
+    {
+      "binding": "FOND_DATA",
+      "bucket_name": "fond-data"
+    }
+  ],
+
+  // Non-secret environment variable placeholders.
+  // Configure sensitive secrets (e.g. AUTH_SESSION_SECRET, AUTH_SIGNING_KEY) with `wrangler secret put`.
+  "vars": {
+    "APP_ENV": "production",
+    "SYNC_PUBLIC_ORIGIN": "https://fond.example.com",
+    "MOTION_R2_PREFIX": "motions/sanitized/"
+  }
+}

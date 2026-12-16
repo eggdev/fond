@@ -85,7 +85,7 @@ On native, `routed` in `apps/native/src/app.ts` provides the Router around the
 mount and the wait after it. The Router's Layer lives as long as the effect it
 is provided to, and the mount returns once the root is up. A Router provided to
 the mount alone still pushes. But it hears no history pop, so the header's Back
-and the iOS edge swipe do nothing ([CL-973](../../../.clutch/issues/CL-973.md)).
+and the iOS edge swipe do nothing ([CL-973](https://github.com/eggdev/clutch/blob/main/.clutch/issues/CL-973.md)).
 The header shows Back while the stack can go back, and nothing on Home.
 
 A feature's gate settles its data requirements before navigating.

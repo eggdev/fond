@@ -62,6 +62,8 @@ export default defineConfig({
     '.claude/**',
     '.codex/**',
     '.cursor/**',
+    'data/fitness/**',
+    'infra/**',
   ],
   jsPlugins: [
     // Only the rules turned on below. The rest of the anti-slop preset stays off.
@@ -326,11 +328,6 @@ export default defineConfig({
           'error',
           {
             gates: {
-              '/notes': {
-                gate: 'features/notes/gate.ts',
-                constructors: ['AppRoute.Notes'],
-                routes: ['apps/web/src/app.ts', 'apps/native/src/app.ts'],
-              },
               '/sign-in': {
                 gate: 'features/auth/gate.ts',
                 constructors: ['AppRoute.SignIn'],
@@ -340,6 +337,11 @@ export default defineConfig({
                 gate: 'features/auth/gate.ts',
                 constructors: ['AppRoute.SignUp'],
                 routes: ['apps/web/src/app.ts', 'apps/native/src/app.ts'],
+              },
+              '/workout': {
+                gate: 'features/workout/gate.ts',
+                routes: ['apps/native/src/app.ts', 'apps/web/src/app.ts'],
+                constructors: ['AppRoute.Workout'],
               },
             },
           },

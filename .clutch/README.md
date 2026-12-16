@@ -1,6 +1,6 @@
 # Clutch tracker
 
-This folder is the task tracker for Clutch work. [`PLAN.md`](./PLAN.md) says what each phase means and why the issues sit where they do. It holds one Markdown file per issue in `issues/CL-NNN.md`. `TRACKER.md` is generated from those files on `main`, by each release (`mise exec -- bun run release`). A pull request commits only its own `issues/CL-NNN.md` changes, never `TRACKER.md`, so open PRs never conflict on it.
+This folder is the task tracker for Clutch work. [`PLAN.md`](https://github.com/eggdev/clutch/blob/main/.clutch/PLAN.md) says what each phase means and why the issues sit where they do. It holds one Markdown file per issue in `issues/CL-NNN.md`. `TRACKER.md` is generated from those files on `main`, by each release (`mise exec -- bun run release`). A pull request commits only its own `issues/CL-NNN.md` changes, never `TRACKER.md`, so open PRs never conflict on it.
 
 ## One issue per PR
 

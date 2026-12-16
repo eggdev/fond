@@ -5,7 +5,7 @@
 
 ## Context
 
-The owner chose to stop GitHub Actions execution. [Local CI](../../../apps/local-ci/README.md)
+The owner chose to stop GitHub Actions execution. [Local CI](https://github.com/eggdev/clutch/blob/main/apps/local-ci/README.md)
 already runs workflow job definitions through act and posts commit statuses.
 PR checks alone leave merges to the default branch unchecked.
 

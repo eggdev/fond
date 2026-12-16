@@ -97,127 +97,6 @@
         ]
       ]
     },
-    "notes-sync": {
-      "platform": "web",
-      "role": "the dev actor on two browser contexts, against dev servers that the runner reuses or starts and stops",
-      "paths": [
-        "features/notes/**",
-        "packages/notes/**",
-        "packages/sync/**",
-        "apps/web/**",
-        "apps/api/**",
-        "packages/access/**",
-        "packages/identity/**",
-        "packages/design-system/**",
-        "packages/journeys/**",
-        "tools/journeys/**",
-        "tools/dev.ts",
-        "packages/application/**"
-      ],
-      "ownsStack": true,
-      "timeoutSeconds": 300,
-      "artifactPaths": [
-        "test-results/journeys",
-        "test-results/visual"
-      ],
-      "commands": [
-        [
-          "mise",
-          "exec",
-          "--",
-          "bun",
-          "run",
-          "journey",
-          "notes-sync"
-        ]
-      ]
-    },
-    "notes-sync-native": {
-      "platform": "native",
-      "role": "the dev actor on the opened pool iOS device; fingerprinted build installed before driving",
-      "paths": [
-        "features/notes/**",
-        "packages/notes/**",
-        "packages/sync/**",
-        "apps/api/**",
-        "packages/access/**",
-        "packages/identity/**",
-        "packages/design-system/**",
-        "packages/journeys/**",
-        "tools/journeys/**",
-        "tools/dev.ts",
-        "apps/native/**",
-        "tools/native/**",
-        "packages/application/**"
-      ],
-      "ownsStack": true,
-      "timeoutSeconds": 900,
-      "artifactPaths": [
-        "test-results/journeys/native",
-        "test-results/native"
-      ],
-      "commands": [
-        [
-          "mise",
-          "exec",
-          "--",
-          "bun",
-          "run",
-          "native:build",
-          "--platform",
-          "ios",
-          "--install"
-        ],
-        [
-          "mise",
-          "exec",
-          "--",
-          "bun",
-          "run",
-          "journey",
-          "--native",
-          "ios",
-          "notes-sync"
-        ]
-      ],
-      "requireMedia": true
-    },
-    "notes-sync-native-release": {
-      "platform": "native",
-      "role": "dev actor on opened iOS pool device, committed embedded Release bundle, owned API up and Metro down",
-      "paths": [
-        "features/notes/**",
-        "packages/notes/**",
-        "packages/sync/**",
-        "apps/api/**",
-        "packages/access/**",
-        "packages/identity/**",
-        "packages/design-system/**",
-        "packages/journeys/**",
-        "tools/journeys/**",
-        "tools/dev.ts",
-        "apps/native/**",
-        "tools/native/**",
-        "packages/application/**"
-      ],
-      "ownsStack": true,
-      "timeoutSeconds": 1800,
-      "artifactPaths": [
-        "test-results/journeys/native",
-        "test-results/native"
-      ],
-      "commands": [
-        [
-          "mise",
-          "exec",
-          "--",
-          "bun",
-          "run",
-          "native:verify-release"
-        ]
-      ],
-      "requireMedia": true
-    },
     "health": {
       "platform": "api",
       "role": "visitor requesting the API health route on a disposable HTTP server",
@@ -236,32 +115,6 @@
         ]
       ]
     },
-    "app-open": {
-      "platform": "web",
-      "role": "visitor opening the landing page",
-      "paths": [
-        "apps/web/**",
-        "features/notes/model/home.ts",
-        "features/notes/journeys/app-open.journey.ts"
-      ],
-      "ownsStack": true,
-      "timeoutSeconds": 300,
-      "artifactPaths": [
-        "test-results/journeys",
-        "test-results/visual"
-      ],
-      "commands": [
-        [
-          "mise",
-          "exec",
-          "--",
-          "bun",
-          "run",
-          "journey",
-          "app-open"
-        ]
-      ]
-    },
     "sign-up": {
       "platform": "web",
       "role": "visitor registering a new account through BetterAuth",
@@ -270,12 +123,12 @@
         "packages/identity/**",
         "packages/sync/**",
         "packages/access/**",
-        "packages/notes/**",
         "packages/design-system/**",
         "packages/application/**",
         "packages/journeys/**",
         "apps/web/**",
-        "apps/api/**"
+        "apps/api/**",
+        "packages/workout/**"
       ],
       "ownsStack": true,
       "timeoutSeconds": 300,
@@ -303,12 +156,12 @@
         "packages/identity/**",
         "packages/sync/**",
         "packages/access/**",
-        "packages/notes/**",
         "packages/design-system/**",
         "packages/application/**",
         "packages/journeys/**",
         "apps/web/**",
-        "apps/api/**"
+        "apps/api/**",
+        "packages/workout/**"
       ],
       "ownsStack": true,
       "timeoutSeconds": 300,
@@ -328,62 +181,12 @@
         ]
       ]
     },
-    "app-open-native": {
-      "platform": "native",
-      "role": "visitor opening the landing page on the leased device with a matching installed build",
-      "paths": [
-        "apps/native/**",
-        "features/notes/model/home.ts",
-        "features/notes/journeys/app-open.journey.ts"
-      ],
-      "ownsStack": true,
-      "timeoutSeconds": 300,
-      "artifactPaths": [
-        "test-results/journeys/native"
-      ],
-      "requireMedia": true,
-      "commands": [
-        [
-          "mise",
-          "exec",
-          "--",
-          "bun",
-          "run",
-          "native:build",
-          "--platform",
-          "ios",
-          "--install"
-        ],
-        [
-          "mise",
-          "exec",
-          "--",
-          "bun",
-          "run",
-          "journey",
-          "--native",
-          "ios",
-          "app-open"
-        ]
-      ]
-    },
-    "notes-crud": {
+    "workout-open": {
       "platform": "web",
-      "role": "the dev actor on two browser contexts, against dev servers that the runner reuses or starts and stops",
       "paths": [
-        "features/notes/**",
-        "packages/notes/**",
-        "packages/sync/**",
-        "apps/web/**",
-        "apps/api/**",
-        "packages/access/**",
-        "packages/identity/**",
-        "packages/design-system/**",
-        "packages/journeys/**",
-        "tools/journeys/**",
-        "tools/dev.ts",
-        "packages/application/**"
+        "features/workout/**"
       ],
+      "role": "the dev actor in one browser context, against the dev servers",
       "ownsStack": true,
       "timeoutSeconds": 300,
       "artifactPaths": [
@@ -398,30 +201,43 @@
           "bun",
           "run",
           "journey",
-          "notes-crud"
+          "workout-open"
         ]
       ]
     },
-    "notes-crud-native": {
-      "platform": "native",
-      "role": "the dev actor on the opened pool iOS device; fingerprinted build installed before driving",
+    "workout-flow": {
+      "platform": "web",
       "paths": [
-        "features/notes/**",
-        "packages/notes/**",
-        "packages/sync/**",
-        "apps/api/**",
-        "packages/access/**",
-        "packages/identity/**",
-        "packages/design-system/**",
-        "packages/journeys/**",
-        "tools/journeys/**",
-        "tools/dev.ts",
-        "apps/native/**",
-        "tools/native/**",
-        "packages/application/**"
+        "features/workout/**",
+        "packages/workout/**"
+      ],
+      "role": "two household devices syncing a live workout, logging completion, and recovering after an offline edit",
+      "ownsStack": true,
+      "timeoutSeconds": 300,
+      "artifactPaths": [
+        "test-results/journeys",
+        "test-results/visual"
+      ],
+      "commands": [
+        [
+          "mise",
+          "exec",
+          "--",
+          "bun",
+          "run",
+          "journey",
+          "workout-flow"
+        ]
+      ]
+    },
+    "workout-open-native": {
+      "platform": "native",
+      "role": "the dev actor on the opened pool device",
+      "paths": [
+        "features/workout/**"
       ],
       "ownsStack": true,
-      "timeoutSeconds": 900,
+      "timeoutSeconds": 600,
       "artifactPaths": [
         "test-results/journeys/native",
         "test-results/native"
@@ -447,10 +263,9 @@
           "journey",
           "--native",
           "ios",
-          "notes-crud"
+          "workout-open"
         ]
-      ],
-      "requireMedia": true
+      ]
     }
   }
 }

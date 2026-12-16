@@ -4,7 +4,6 @@ import path from 'node:path';
 import { BunHttpServer, BunRuntime } from '@effect/platform-bun';
 import * as BetterAuth from '@repo/identity/runtime/better-auth.server';
 import { Actors } from '@repo/identity/service/actors';
-import * as WebhookSignature from '@repo/notes/service/webhook-signature';
 import * as Database from '@repo/sync/runtime/database.server';
 import * as TypesSessionEnded from '@repo/sync/types/session-ended';
 import * as Tailnet from '@repo/sync/types/tailnet';
@@ -112,11 +111,7 @@ const http = Layer.unwrap(
  * `more`, so a spawned API can offer a tool that the product packages do not.
  */
 export function launch(more: ReadonlyArray<TestPackage> = []) {
-  BunRuntime.runMain(
-    Layer.launch(
-      app(more).pipe(Layer.provide(WebhookSignature.WebhookSignatureLive), Layer.provide(http)),
-    ),
-  );
+  BunRuntime.runMain(Layer.launch(app(more).pipe(Layer.provide(http))));
 }
 
 if (import.meta.main) {

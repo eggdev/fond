@@ -17,17 +17,23 @@ export default function appConfig({ config }: ConfigContext): ExpoConfig {
 
   return {
     ...config,
-    name: development ? 'Clutch Dev' : 'Clutch',
-    slug: 'clutch',
+    name: development ? 'Fond Dev' : 'Fond',
+    slug: 'fond',
     extra: { ...config.extra, apiOrigin: process.env['EXPO_PUBLIC_API_ORIGIN'] },
-    ...(development ? { scheme: 'clutch-dev' } : {}),
+    ...(development ? { scheme: 'fond-dev' } : {}),
     ios: {
       ...config.ios,
-      bundleIdentifier: development ? 'dev.clutch.app.dev' : 'dev.clutch.app',
+      bundleIdentifier: development ? 'dev.eggdev.fond.dev' : 'dev.eggdev.fond',
+      buildNumber: config.ios?.buildNumber ?? '14',
+      entitlements: {
+        ...config.ios?.entitlements,
+        'com.apple.developer.healthkit': true,
+      },
     },
     android: {
       ...config.android,
-      package: development ? 'dev.clutch.app.dev' : 'dev.clutch.app',
+      package: development ? 'dev.eggdev.fond.dev' : 'dev.eggdev.fond',
+      versionCode: config.android?.versionCode ?? 14,
     },
   };
 }

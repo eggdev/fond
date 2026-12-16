@@ -365,9 +365,9 @@ so the reach rule counts Android and the runner can name the app. Android is
 not proven yet: no Android build exists, and no journey has passed on an
 Android device. These issues hold each blocker, with its steps:
 
-- [CL-946](../../../.clutch/issues/CL-946.md): an Android debug build on the
+- [CL-946](https://github.com/eggdev/clutch/blob/main/.clutch/issues/CL-946.md): an Android debug build on the
   build machine, which also needs free disk space there.
-- [CL-947](../../../.clutch/issues/CL-947.md): the link of an Android emulator
+- [CL-947](https://github.com/eggdev/clutch/blob/main/.clutch/issues/CL-947.md): the link of an Android emulator
   to the dev servers, and the run settings, which `agent-device` passes as
   launch arguments to Apple apps only.
 

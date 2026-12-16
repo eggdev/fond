@@ -1,9 +1,10 @@
 {
   "expo": {
-    "name": "Clutch",
-    "slug": "clutch",
-    "version": "0.1.0",
-    "scheme": "clutch",
+    "name": "Fond",
+    "slug": "fond",
+    "owner": "beggers23",
+    "version": "2.0.0",
+    "scheme": "fond",
     "userInterfaceStyle": "automatic",
     "platforms": ["ios", "android"],
     "plugins": [
@@ -72,8 +73,12 @@
       ]
     ],
     "ios": {
-      "bundleIdentifier": "dev.clutch.app",
+      "bundleIdentifier": "dev.eggdev.fond",
+      "buildNumber": "14",
       "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false,
+        "NSHealthShareUsageDescription": "Allow Fond to read your private active energy, steps, and workouts so off-script active days count toward your streak.",
+        "NSHealthUpdateUsageDescription": "Allow Fond to save your private completed workouts to Apple Health.",
         "NSAppTransportSecurity": {
           "NSAllowsLocalNetworking": true,
           "NSExceptionDomains": {
@@ -86,7 +91,8 @@
       }
     },
     "android": {
-      "package": "dev.clutch.app"
+      "package": "dev.eggdev.fond",
+      "versionCode": 14
     },
     "newArchEnabled": true,
     "jsEngine": "hermes"

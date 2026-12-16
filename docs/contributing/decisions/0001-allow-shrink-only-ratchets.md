@@ -10,7 +10,7 @@ old violations, because a baseline goes stale. A repository that adopts
 Clutch late, such as Bar Savvy, has hundreds of old violations. Fixing them in
 one change is not possible, and turning the rule off lets new violations in.
 Brendan decided that ratchets come back (CL-301).
-[`.clutch/doctor-baseline.json`](../../../.clutch/doctor-baseline.json) and
+[`.clutch/doctor-baseline.json`](https://github.com/eggdev/clutch/blob/main/.clutch/doctor-baseline.json) and
 [`tools/file-size-budgets.json`](../../../tools/file-size-budgets.json) already
 work this way.
 

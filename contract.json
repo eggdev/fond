@@ -1,9 +1,49 @@
 {
   "version": 1,
-  "digest": "ff9f7e8126ffa335",
-  "since": "ff9f7e8126ffa335",
+  "digest": "f5a2bee15fd91ec5",
+  "since": null,
   "breaks": [],
   "records": [
+    {
+      "name": "HouseholdEquipment",
+      "contract": "workout",
+      "fields": {
+        "count": "integer",
+        "id": "string",
+        "item": {
+          "kind": "string",
+          "min": 1,
+          "max": 64
+        },
+        "note": "string",
+        "spaceId": "string",
+        "updatedAt": "string",
+        "weightsJson": "string"
+      },
+      "groups": ["space:{spaceId}"]
+    },
+    {
+      "name": "LivePlayback",
+      "contract": "workout",
+      "fields": {
+        "activeUserId": "string",
+        "controllerDevice": {
+          "kind": "enum",
+          "values": ["peloton", "phone", "tablet", "web"]
+        },
+        "id": "string",
+        "queuedWorkoutId": "string",
+        "spaceId": "string",
+        "stateJson": "string",
+        "status": {
+          "kind": "enum",
+          "values": ["finished", "paused", "playing", "ready"]
+        },
+        "stepIndex": "integer",
+        "updatedAt": "string"
+      },
+      "groups": ["space:{spaceId}"]
+    },
     {
       "name": "Membership",
       "contract": "access",
@@ -16,20 +56,38 @@
       "groups": ["user:{userId}"]
     },
     {
-      "name": "Note",
-      "contract": "notes",
+      "name": "QueuedWorkout",
+      "contract": "workout",
       "fields": {
-        "createdAt": "string",
+        "archetype": {
+          "kind": "enum",
+          "values": [
+            "flow_mobility",
+            "lower_strength",
+            "peloton_ride",
+            "posterior_conditioning",
+            "upper_push_pull"
+          ]
+        },
+        "constraintsJson": "string",
+        "date": "string",
+        "durationMinutes": "integer",
         "id": "string",
-        "spaceId": "string",
+        "planJson": "string",
+        "shortened": "boolean",
+        "status": {
+          "kind": "enum",
+          "values": ["active", "completed", "queued", "skipped"]
+        },
         "title": {
           "kind": "string",
-          "min": 0,
-          "max": 200
+          "min": 1,
+          "max": 140
         },
-        "updatedAt": "string"
+        "updatedAt": "string",
+        "userId": "string"
       },
-      "groups": ["space:{spaceId}"]
+      "groups": ["user:{userId}"]
     },
     {
       "name": "Space",
@@ -47,15 +105,51 @@
       "groups": ["org:{organizationId}"]
     },
     {
-      "name": "SpaceNoteCount",
-      "contract": "notes",
+      "name": "StreakLedger",
+      "contract": "workout",
       "fields": {
+        "completedDatesJson": "string",
+        "consecutiveScheduledCount": "integer",
+        "earnedShortenTokens": "integer",
         "id": "string",
-        "noteCount": "number",
-        "spaceId": "string",
-        "updatedAt": "string"
+        "lastEvaluatedDate": "string?",
+        "scheduledWeekdaysJson": "string",
+        "totalCompleted": "integer",
+        "updatedAt": "string",
+        "userId": "string"
       },
-      "groups": ["space:{spaceId}"]
+      "groups": ["user:{userId}"]
+    },
+    {
+      "name": "WorkoutSession",
+      "contract": "workout",
+      "fields": {
+        "archetype": {
+          "kind": "enum",
+          "values": [
+            "flow_mobility",
+            "lower_strength",
+            "peloton_ride",
+            "posterior_conditioning",
+            "upper_push_pull"
+          ]
+        },
+        "completedAt": "string",
+        "date": "string",
+        "durationMinutes": "integer",
+        "exportedToHealth": "boolean",
+        "id": "string",
+        "planJson": "string",
+        "shortened": "boolean",
+        "title": {
+          "kind": "string",
+          "min": 1,
+          "max": 140
+        },
+        "updatedAt": "string",
+        "userId": "string"
+      },
+      "groups": ["user:{userId}"]
     }
   ],
   "commands": [
@@ -103,58 +197,166 @@
       "tool": "none"
     },
     {
-      "name": "notes/create",
-      "contract": "notes",
+      "name": "workout/complete-workout",
+      "contract": "workout",
       "input": {
+        "archetype": {
+          "kind": "enum",
+          "values": [
+            "flow_mobility",
+            "lower_strength",
+            "peloton_ride",
+            "posterior_conditioning",
+            "upper_push_pull"
+          ]
+        },
         "at": "now",
-        "id": "new-id",
-        "spaceId": "string",
+        "date": "string",
+        "durationMinutes": "integer",
+        "exportedToHealth": "boolean",
+        "isScheduledDay": "boolean",
+        "planJson": "string",
+        "queuedWorkoutId": "string",
+        "sessionId": "string",
+        "shortened": "boolean",
+        "streakId": "string",
         "title": {
           "kind": "string",
-          "min": 0,
-          "max": 200
-        }
+          "min": 1,
+          "max": 140
+        },
+        "userId": "string"
       },
       "waits": "local",
       "access": "group",
       "permission": null,
-      "refuses": [],
+      "refuses": ["already-completed"],
       "tool": {
-        "does": "adds",
+        "does": "changes",
         "idempotent": true,
         "closed": true,
-        "says": "Add a note to a space. Only a member of the space may add one."
+        "says": "Complete a queued workout, log the workout session, and advance the earned-shorten streak ledger."
       }
     },
     {
-      "name": "notes/delete",
-      "contract": "notes",
+      "name": "workout/save-equipment",
+      "contract": "workout",
       "input": {
         "at": "now",
-        "id": "string"
-      },
-      "waits": "local",
-      "access": "group",
-      "permission": null,
-      "refuses": [],
-      "tool": {
-        "does": "removes",
-        "idempotent": true,
-        "closed": true,
-        "says": "Delete a note from a space you may access."
-      }
-    },
-    {
-      "name": "notes/rename",
-      "contract": "notes",
-      "input": {
-        "at": "now",
+        "count": "integer",
         "id": "string",
+        "item": {
+          "kind": "string",
+          "min": 1,
+          "max": 64
+        },
+        "note": "string",
+        "spaceId": "string",
+        "weightsJson": "string"
+      },
+      "waits": "local",
+      "access": "group",
+      "permission": null,
+      "refuses": ["invalid-count"],
+      "tool": {
+        "does": "changes",
+        "idempotent": true,
+        "closed": true,
+        "says": "Save or update a shared household equipment item for a space."
+      }
+    },
+    {
+      "name": "workout/save-queued-workout",
+      "contract": "workout",
+      "input": {
+        "archetype": {
+          "kind": "enum",
+          "values": [
+            "flow_mobility",
+            "lower_strength",
+            "peloton_ride",
+            "posterior_conditioning",
+            "upper_push_pull"
+          ]
+        },
+        "at": "now",
+        "constraintsJson": "string",
+        "date": "string",
+        "durationMinutes": "integer",
+        "id": "string",
+        "planJson": "string",
+        "shortened": "boolean",
+        "status": {
+          "kind": "enum",
+          "values": ["active", "completed", "queued", "skipped"]
+        },
         "title": {
           "kind": "string",
-          "min": 0,
-          "max": 200
-        }
+          "min": 1,
+          "max": 140
+        },
+        "userId": "string"
+      },
+      "waits": "local",
+      "access": "group",
+      "permission": null,
+      "refuses": ["invalid-plan"],
+      "tool": {
+        "does": "changes",
+        "idempotent": true,
+        "closed": true,
+        "says": "Save or update a queued daily workout plan for the signed-in user."
+      }
+    },
+    {
+      "name": "workout/save-streak",
+      "contract": "workout",
+      "input": {
+        "action": {
+          "kind": "enum",
+          "values": ["health-active-day", "redeem-shorten", "sync"]
+        },
+        "actionDate": "string?",
+        "at": "now",
+        "completedDatesJson": "string",
+        "consecutiveScheduledCount": "integer",
+        "earnedShortenTokens": "integer",
+        "id": "string",
+        "lastEvaluatedDate": "string?",
+        "scheduledWeekdaysJson": "string",
+        "totalCompleted": "integer",
+        "userId": "string"
+      },
+      "waits": "local",
+      "access": "group",
+      "permission": null,
+      "refuses": ["no-shorten-tokens"],
+      "tool": {
+        "does": "changes",
+        "idempotent": true,
+        "closed": true,
+        "says": "Save training schedule and streak ledger, redeem an earned shorten token, or record an Apple Health active day."
+      }
+    },
+    {
+      "name": "workout/sync-live-playback",
+      "contract": "workout",
+      "input": {
+        "activeUserId": "string",
+        "at": "now",
+        "controllerDevice": {
+          "kind": "enum",
+          "values": ["peloton", "phone", "tablet", "web"]
+        },
+        "id": "string",
+        "queuedWorkoutId": "string",
+        "spaceId": "string",
+        "stateJson": "string",
+        "status": {
+          "kind": "enum",
+          "values": ["finished", "paused", "playing", "ready"]
+        },
+        "stepIndex": "integer"
       },
       "waits": "local",
       "access": "group",
@@ -164,47 +366,153 @@
         "does": "changes",
         "idempotent": true,
         "closed": true,
-        "says": "Change the title of a note. The last title that the server gets stands."
+        "says": "Sync real-time workout playback state between Phone and Peloton devices in a household space."
       }
     }
   ],
   "loads": [
     {
-      "name": "notes/of-space",
-      "contract": "notes",
-      "record": "Note",
+      "name": "workout/household-equipment-of",
+      "contract": "workout",
+      "record": "HouseholdEquipment",
       "group": "space",
       "tool": {
-        "says": "List the notes of a space, by the ID of the space.",
-        "fields": ["title"]
+        "says": "List shared household gym equipment configured for a space.",
+        "fields": ["id", "spaceId", "item", "count", "weightsJson", "note", "updatedAt"]
       }
-    }
-  ],
-  "jobs": [
+    },
     {
-      "name": "notes/count-notes",
-      "contract": "notes",
-      "payload": {
-        "spaceId": "string"
+      "name": "workout/live-playback-of",
+      "contract": "workout",
+      "record": "LivePlayback",
+      "group": "space",
+      "tool": {
+        "says": "Read the active Phone and Peloton live playback session for a household space.",
+        "fields": [
+          "id",
+          "spaceId",
+          "activeUserId",
+          "queuedWorkoutId",
+          "status",
+          "stepIndex",
+          "controllerDevice",
+          "updatedAt"
+        ]
+      }
+    },
+    {
+      "name": "workout/queued-workouts-of",
+      "contract": "workout",
+      "record": "QueuedWorkout",
+      "group": "user",
+      "tool": {
+        "says": "List queued and active daily workouts for the signed-in user.",
+        "fields": [
+          "id",
+          "userId",
+          "date",
+          "archetype",
+          "title",
+          "durationMinutes",
+          "status",
+          "shortened",
+          "updatedAt"
+        ]
+      }
+    },
+    {
+      "name": "workout/streak-ledger-of",
+      "contract": "workout",
+      "record": "StreakLedger",
+      "group": "user",
+      "tool": {
+        "says": "Read the streak count, scheduled days, and earned shorten tokens for the signed-in user.",
+        "fields": [
+          "id",
+          "userId",
+          "consecutiveScheduledCount",
+          "earnedShortenTokens",
+          "totalCompleted",
+          "scheduledWeekdaysJson",
+          "lastEvaluatedDate",
+          "completedDatesJson"
+        ]
+      }
+    },
+    {
+      "name": "workout/workout-sessions-of",
+      "contract": "workout",
+      "record": "WorkoutSession",
+      "group": "user",
+      "tool": {
+        "says": "List completed workout sessions for the signed-in user.",
+        "fields": [
+          "id",
+          "userId",
+          "date",
+          "archetype",
+          "title",
+          "durationMinutes",
+          "shortened",
+          "completedAt",
+          "exportedToHealth"
+        ]
       }
     }
   ],
+  "jobs": [],
   "routes": [
     {
-      "name": "notes/import-note",
-      "contract": "notes",
+      "name": "workout/adjust",
+      "contract": "workout",
       "method": "POST",
-      "path": "/webhooks/notes",
+      "path": "/api/workout/adjust",
       "body": {
-        "eventId": "string",
-        "organizationId": "string",
-        "title": {
-          "kind": "string",
-          "min": 0,
-          "max": 200
-        }
+        "constraintText": "string",
+        "householdEquipment": "object?",
+        "plan": "object"
       },
-      "says": "An outside system posts one note to import it, signed with the webhook secret."
+      "says": "The workout player adjusts an active or queued plan for soreness, energy, or equipment constraints."
+    },
+    {
+      "name": "workout/base-poses",
+      "contract": "workout",
+      "method": "GET",
+      "path": "/api/workout/base-poses",
+      "body": "none",
+      "says": "The web and native mannequin renderers load the shared skeleton base poses."
+    },
+    {
+      "name": "workout/catalog",
+      "contract": "workout",
+      "method": "GET",
+      "path": "/api/workout/catalog",
+      "body": "none",
+      "says": "The web and native apps load the sanitized exercise catalog, block rules, and position transitions."
+    },
+    {
+      "name": "workout/generate",
+      "contract": "workout",
+      "method": "POST",
+      "path": "/api/workout/generate",
+      "body": {
+        "archetype": "string?",
+        "constraintText": "string?",
+        "date": "string?",
+        "householdEquipment": "object?",
+        "minutes": "number?",
+        "recentSessions": "array?",
+        "seed": "number?"
+      },
+      "says": "The workout planner generates a cohesive session plan and compiled playback steps."
+    },
+    {
+      "name": "workout/motion",
+      "contract": "workout",
+      "method": "GET",
+      "path": "/api/workout/motion/:id",
+      "body": "none",
+      "says": "The web and native mannequin renderers load one exercise motion clip by slug."
     }
   ],
   "workflows": []

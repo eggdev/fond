@@ -42,8 +42,8 @@
         "@effect/platform-bun": "4.2.0",
         "@repo/access": "workspace:*",
         "@repo/identity": "workspace:*",
-        "@repo/notes": "workspace:*",
         "@repo/sync": "workspace:*",
+        "@repo/workout": "workspace:*",
         "effect": "4.2.0",
       },
     },
@@ -59,27 +59,18 @@
         "yaml": "2.9.1",
       },
     },
-    "apps/local-ci": {
-      "name": "@repo/local-ci",
-      "bin": {
-        "local-ci": "src/main.ts",
-      },
-      "dependencies": {
-        "yaml": "2.9.1",
-      },
-    },
     "apps/native": {
       "name": "native",
       "dependencies": {
         "@effect/ui-native": "4.2.0",
         "@features/auth": "workspace:*",
-        "@features/notes": "workspace:*",
+        "@features/workout": "workspace:*",
         "@repo/access": "workspace:*",
         "@repo/application": "workspace:*",
         "@repo/design-system": "workspace:*",
         "@repo/identity": "workspace:*",
-        "@repo/notes": "workspace:*",
         "@repo/sync": "workspace:*",
+        "@repo/workout": "workspace:*",
         "effect": "4.2.0",
         "expo": "58.1.0",
         "expo-clipboard": "58.0.4",
@@ -104,13 +95,13 @@
       "name": "web",
       "dependencies": {
         "@features/auth": "workspace:*",
-        "@features/notes": "workspace:*",
+        "@features/workout": "workspace:*",
         "@repo/access": "workspace:*",
         "@repo/application": "workspace:*",
         "@repo/design-system": "workspace:*",
         "@repo/identity": "workspace:*",
-        "@repo/notes": "workspace:*",
         "@repo/sync": "workspace:*",
+        "@repo/workout": "workspace:*",
         "@stylexjs/stylex": "0.19.2",
         "effect": "4.2.0",
         "lucide": "0.577.0",
@@ -134,15 +125,16 @@
         "@repo/journeys": "workspace:*",
       },
     },
-    "features/notes": {
-      "name": "@features/notes",
+    "features/workout": {
+      "name": "@features/workout",
       "dependencies": {
         "@effect/ui-native": "4.2.0",
         "@repo/access": "workspace:*",
         "@repo/application": "workspace:*",
         "@repo/design-system": "workspace:*",
-        "@repo/notes": "workspace:*",
+        "@repo/identity": "workspace:*",
         "@repo/sync": "workspace:*",
+        "@repo/workout": "workspace:*",
         "effect": "4.2.0",
         "lucide": "0.577.0",
       },
@@ -204,15 +196,6 @@
         "@repo/sync": "workspace:*",
       },
     },
-    "packages/notes": {
-      "name": "@repo/notes",
-      "dependencies": {
-        "@repo/access": "workspace:*",
-        "@repo/identity": "workspace:*",
-        "@repo/sync": "workspace:*",
-        "effect": "4.2.0",
-      },
-    },
     "packages/runtime": {
       "name": "@repo/runtime",
     },
@@ -222,6 +205,16 @@
         "@effect/platform-bun": "4.2.0",
         "@effect/sql-sqlite-bun": "4.2.0",
         "@repo/identity": "workspace:*",
+        "effect": "4.2.0",
+      },
+    },
+    "packages/workout": {
+      "name": "@repo/workout",
+      "dependencies": {
+        "@effect/platform-bun": "4.2.0",
+        "@repo/access": "workspace:*",
+        "@repo/identity": "workspace:*",
+        "@repo/sync": "workspace:*",
         "effect": "4.2.0",
       },
     },
@@ -661,7 +654,7 @@
 
     "@features/auth": ["@features/auth@workspace:features/auth"],
 
-    "@features/notes": ["@features/notes@workspace:features/notes"],
+    "@features/workout": ["@features/workout@workspace:features/workout"],
 
     "@hapi/hoek": ["@hapi/hoek@9.3.0", "", {}, "sha512-/c6rf4UJlmHlC9b5BaNvzAcFv7HZ2QHaV0D4/HNlBdvFnvQq8RI4kYdhyPCl7Xj+oWvTWQ8ujhqS53LIgAe6KQ=="],
 
@@ -1009,13 +1002,11 @@
 
     "@repo/journeys": ["@repo/journeys@workspace:packages/journeys"],
 
-    "@repo/local-ci": ["@repo/local-ci@workspace:apps/local-ci"],
-
-    "@repo/notes": ["@repo/notes@workspace:packages/notes"],
-
     "@repo/runtime": ["@repo/runtime@workspace:packages/runtime"],
 
     "@repo/sync": ["@repo/sync@workspace:packages/sync"],
+
+    "@repo/workout": ["@repo/workout@workspace:packages/workout"],
 
     "@rolldown/binding-android-arm-eabi": ["@rolldown/binding-android-arm-eabi@1.2.15", "", { "os": "android", "cpu": "arm" }, "sha512-aLcgK9gIJ3YRvrrtfSBbRa27F5WrpiTaPulnFpsHPxpUHgFlSgnU4854MHwoRGEBhfRJDWCS2WQ7lIjskE9Olw=="],
 

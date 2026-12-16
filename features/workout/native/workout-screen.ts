@@ -1,0 +1,29 @@
+import * as Native from '@effect/ui-native/Native';
+import * as WorkoutModel from '@features/workout/model/workout';
+import * as WorkoutDerive from '@features/workout/model/workout-derive';
+import { nativeGearView } from '@features/workout/native/gear-view';
+import { nativePlayerView } from '@features/workout/native/player-view';
+import { nativeTodayView } from '@features/workout/native/today-view';
+import * as Theme from '@repo/design-system/ui/native/theme';
+import { Component } from 'effect/ui';
+
+const identityMessage = (msg: WorkoutModel.WorkoutMessage) => msg;
+
+export const WorkoutScreen = Native.component({
+  ...WorkoutModel.workoutDefinition,
+  reads: Theme.nativeThemeReads,
+})
+  .make({
+    ...WorkoutModel.workoutLogic,
+    view: (h, model) => {
+      const derived = WorkoutDerive.deriveWorkoutView(h.queries.sync, model);
+      if (model.viewMode === 'player') {
+        return nativePlayerView(h, model, derived, identityMessage);
+      }
+      if (model.viewMode === 'gear') {
+        return nativeGearView(h, model, derived, identityMessage);
+      }
+      return nativeTodayView(h, model, derived, identityMessage);
+    },
+  })
+  .pipe(Component.provide(WorkoutModel.WorkoutLayer));

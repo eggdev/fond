@@ -90,16 +90,6 @@ primitives:
     docs:
       - apps/cli/README.md
 
-  - id: local-ci
-    group: repository
-    name: Local CI
-    kind: app
-    summary: One service for a machine. It runs the CI jobs of watched repositories in containers and posts statuses.
-    code:
-      - apps/local-ci/
-    docs:
-      - apps/local-ci/README.md
-
   - id: sync
     group: product
     name: Sync engine
@@ -128,16 +118,6 @@ primitives:
       - vendor: BetterAuth
         imports: ^better-auth(?:/|$)
 
-  - id: notes
-    group: product
-    name: Notes
-    kind: package
-    summary: The example package. It shows each section, from types to a Test Layer.
-    code:
-      - packages/notes/
-    docs:
-      - docs/contributing/architecture/index.md
-
   - id: design-system
     group: product
     name: Design system
@@ -157,16 +137,6 @@ primitives:
       - features/auth/
     docs:
       - docs/contributing/architecture/request-context.md
-
-  - id: notes-feature
-    group: product
-    name: Notes feature
-    kind: feature
-    summary: The notes screen and its gate.
-    code:
-      - features/notes/
-    docs:
-      - docs/principles/one-gate-per-feature.md
 
   - id: web
     group: product
@@ -207,6 +177,26 @@ primitives:
       - packages/access/
     docs:
       - packages/access/README.md
+
+  - id: workout
+    group: product
+    name: Workout
+    kind: package
+    summary: Cohesive workouts, household gear, earned-shorten streaks, 3D mannequin, and Phone-Peloton sync.
+    code:
+      - packages/workout/
+    docs:
+      - packages/workout/README.md
+
+  - id: workout-feature
+    group: product
+    name: Workout feature
+    kind: feature
+    summary: The workout screen and its gate.
+    code:
+      - features/workout/
+    docs:
+      - docs/principles/one-gate-per-feature.md
 
 languages:
   - imports: ^(?:one|nativewind|react-native-web|@react-navigation/[^/]+)(?:/|$)
@@ -258,14 +248,6 @@ exceptions:
     file: '/apps/web/vite\.config\.ts$'
     imports: '^\./lib/(?:boot-script|chunk-modules|tsrs-checker)\.ts$'
     reason: Vite loads its configuration before the application aliases exist.
-  - rule: languages
-    file: '/features/notes/web/notes-screen\.ts$'
-    imports: '^effect/ui/kit$'
-    reason: VirtualList is a screen virtualization primitive rather than a styled control.
-  - rule: languages
-    file: '/features/notes/native/notes-screen\.ts$'
-    imports: '^@effect/ui-native/kit$'
-    reason: VirtualList is a screen virtualization primitive rather than a styled control.
   - rule: languages
     file: '/apps/native/src/app\.ts$'
     imports: '^@effect/ui-native/kit$'

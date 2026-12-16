@@ -87,6 +87,7 @@ export default defineConfig(({ command, isPreview }) => {
       proxy: {
         '/sync': { ...proxy, ws: true },
         '/api/auth': proxy,
+        '/api/workout': proxy,
         '/mcp': proxy,
       },
     },

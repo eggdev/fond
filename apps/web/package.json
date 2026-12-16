@@ -8,13 +8,13 @@
   },
   "dependencies": {
     "@features/auth": "workspace:*",
-    "@features/notes": "workspace:*",
+    "@features/workout": "workspace:*",
     "@repo/access": "workspace:*",
     "@repo/application": "workspace:*",
     "@repo/design-system": "workspace:*",
     "@repo/identity": "workspace:*",
-    "@repo/notes": "workspace:*",
     "@repo/sync": "workspace:*",
+    "@repo/workout": "workspace:*",
     "@stylexjs/stylex": "0.19.2",
     "effect": "4.2.0",
     "lucide": "0.577.0"
