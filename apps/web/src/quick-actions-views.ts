@@ -41,7 +41,8 @@ function commitActionButton(
     readonly disabled?: boolean;
     readonly loading: boolean;
     readonly loadingLabel: string;
-    readonly onPress: Types.QuickActionsMessageType;
+    readonly type?: 'button' | 'submit';
+    readonly onPress?: Types.QuickActionsMessageType;
   },
 ) {
   return button(h, {
@@ -49,10 +50,11 @@ function commitActionButton(
     icon: opts.icon,
     variant: opts.primary ? 'primary' : 'secondary',
     size: 'sm',
+    type: opts.type,
     disabled: opts.disabled,
     loading: opts.loading,
     loadingLabel: opts.loadingLabel,
-    onPress: opts.onPress,
+    onPress: opts.type === 'submit' ? undefined : opts.onPress,
   });
 }
 
@@ -82,7 +84,7 @@ function photoUploadSection(
             src: model.photoPreviewUri,
             alt: model.photoLabel ?? 'Selected photo preview',
           })
-          .class('max-h-44 w-full rounded-surface border border-line object-cover'),
+          .class('aspect-video max-h-44 w-full rounded-surface border border-line object-cover'),
         model.photoLabel !== null &&
           h.span.class('truncate text-caption text-fg-muted').children(model.photoLabel),
       ),
@@ -122,73 +124,72 @@ function parsedMealPreviewCard(
   meal: Types.ParsedMealDraft,
 ) {
   return WebCard.card(h, { size: 'sm' }).children(
-    h.div.class('flex flex-col gap-3').children(
-      h.div.class('flex flex-wrap items-center justify-between gap-2').children(
-        h.span.class('text-label font-semibold text-fg').children('Estimated meal'),
-        h.div.class('flex flex-wrap items-center gap-1.5').children(
-          model.mealRuntime !== null &&
-            badge(h, { label: model.mealRuntime, variant: 'outline', size: 'sm' }),
+    h.form
+      .class('flex flex-col gap-3')
+      .on('submit', Types.QuickActionsMessage.SubmittedSaveMeal(), { preventDefault: true })
+      .children(
+        h.div.class('flex flex-wrap items-center justify-between gap-2').children(
+          h.span.class('text-label font-semibold text-fg').children('Estimated meal'),
           badge(h, {
             label: `${Math.round(meal.confidence * 100)}% confidence`,
             variant: 'secondary',
             size: 'sm',
           }),
         ),
-      ),
-      field(h, {
-        htmlFor: 'qa-meal-title',
-        label: 'Meal title',
-        children: input(h)
-          .id('qa-meal-title')
-          .attr('type', 'text')
-          .value(meal.title)
-          .on('input', ({ value }) => Types.QuickActionsMessage.EditedParsedMealTitle({ value })),
-      }),
-      h.div.class('grid grid-cols-2 gap-2.5').children(
-        ...MACRO_FIELDS.map(([macroField, macroLabel]) =>
-          field(h, {
-            htmlFor: `qa-meal-${macroField}`,
-            label: macroLabel,
-            children: input(h, { size: 'sm', className: 'tabular-nums' })
-              .id(`qa-meal-${macroField}`)
-              .attr('type', 'number')
-              .value(String(meal[macroField]))
-              .on('input', ({ value }) =>
-                Types.QuickActionsMessage.EditedParsedMealMacro({ field: macroField, value }),
+        field(h, {
+          htmlFor: 'qa-meal-title',
+          label: 'Meal title',
+          children: input(h)
+            .id('qa-meal-title')
+            .attr('type', 'text')
+            .value(meal.title)
+            .on('input', ({ value }) => Types.QuickActionsMessage.EditedParsedMealTitle({ value })),
+        }),
+        h.div.class('grid grid-cols-2 gap-2.5').children(
+          ...MACRO_FIELDS.map(([macroField, macroLabel]) =>
+            field(h, {
+              htmlFor: `qa-meal-${macroField}`,
+              label: macroLabel,
+              children: input(h, { size: 'sm', className: 'tabular-nums' })
+                .id(`qa-meal-${macroField}`)
+                .attrs({ type: 'number', inputmode: 'numeric', min: '0' })
+                .value(String(meal[macroField]))
+                .on('input', ({ value }) =>
+                  Types.QuickActionsMessage.EditedParsedMealMacro({ field: macroField, value }),
+                ),
+            }),
+          ),
+        ),
+        Array.isReadonlyArrayNonEmpty(meal.items) &&
+          h.div
+            .class('flex flex-wrap gap-1.5')
+            .children(
+              ...meal.items.map((item, index) =>
+                h.span
+                  .key(`meal-item-${index}`)
+                  .children(badge(h, { label: item, variant: 'secondary', size: 'sm' })),
               ),
+            ),
+        meal.notes.trim().length > 0 &&
+          h.span.class('text-caption text-fg-muted').children(meal.notes),
+        h.div.class('flex items-center justify-end gap-2').children(
+          button(h, {
+            label: 'Reset',
+            variant: 'ghost',
+            size: 'sm',
+            disabled: model.mealSaving,
+            onPress: Types.QuickActionsMessage.ResetMealDraft(),
+          }),
+          commitActionButton(h, {
+            label: 'Save meal',
+            icon: Check,
+            primary: true,
+            type: 'submit',
+            loading: model.mealSaving,
+            loadingLabel: 'Saving',
           }),
         ),
       ),
-      Array.isReadonlyArrayNonEmpty(meal.items) &&
-        h.div
-          .class('flex flex-wrap gap-1.5')
-          .children(
-            ...meal.items.map((item, index) =>
-              h.span
-                .key(`meal-item-${index}`)
-                .children(badge(h, { label: item, variant: 'secondary', size: 'sm' })),
-            ),
-          ),
-      meal.notes.trim().length > 0 &&
-        h.span.class('text-caption text-fg-muted').children(meal.notes),
-      h.div.class('flex items-center justify-end gap-2').children(
-        button(h, {
-          label: 'Reset',
-          variant: 'ghost',
-          size: 'sm',
-          disabled: model.mealSaving,
-          onPress: Types.QuickActionsMessage.ResetMealDraft(),
-        }),
-        commitActionButton(h, {
-          label: 'Save meal',
-          icon: Check,
-          primary: true,
-          loading: model.mealSaving,
-          loadingLabel: 'Saving',
-          onPress: Types.QuickActionsMessage.SubmittedSaveMeal(),
-        }),
-      ),
-    ),
   );
 }
 
@@ -198,42 +199,47 @@ export function renderTrackMealView(
   photoButton: QaNode,
 ) {
   return h.div.class('flex flex-col gap-3.5').children(
-    photoUploadSection(h, model, model.mealParsing, photoButton),
-    h.div.class('flex flex-wrap gap-1.5').children(
-      ...MEAL_SLOTS.map(([slot, slotLabel]) =>
-        button(h, {
-          label: slotLabel,
-          variant: model.mealSlot === slot ? 'secondary' : 'ghost',
-          size: 'sm',
-          onPress: Types.QuickActionsMessage.SelectedMealSlot({ mealSlot: slot }),
+    h.form
+      .class('flex flex-col gap-3.5')
+      .on('submit', Types.QuickActionsMessage.SubmittedMealParse(), { preventDefault: true })
+      .children(
+        photoUploadSection(h, model, model.mealParsing, photoButton),
+        h.div.class('flex flex-wrap gap-1.5').children(
+          ...MEAL_SLOTS.map(([slot, slotLabel]) =>
+            button(h, {
+              label: slotLabel,
+              variant: model.mealSlot === slot ? 'secondary' : 'ghost',
+              size: 'sm',
+              onPress: Types.QuickActionsMessage.SelectedMealSlot({ mealSlot: slot }),
+            }).attr('aria-pressed', model.mealSlot === slot ? 'true' : 'false'),
+          ),
+        ),
+        field(h, {
+          htmlFor: 'qa-meal-note',
+          label: 'Note (optional)',
+          children: input(h)
+            .id('qa-meal-note')
+            .attr('type', 'text')
+            .attr('placeholder', 'e.g. grilled chicken bowl with rice and avocado')
+            .value(model.mealNote)
+            .on('input', ({ value }) => Types.QuickActionsMessage.UpdatedMealNote({ value })),
         }),
+        switchControl(h, {
+          label: 'Auto-track photo',
+          checked: model.mealAutoSave,
+          onToggle: (enabled) => Types.QuickActionsMessage.ToggledMealAutoSave({ enabled }),
+        }),
+        h.div.class('flex justify-end').children(
+          commitActionButton(h, {
+            label: 'Analyze photo',
+            icon: Sparkles,
+            primary: model.parsedMeal === null,
+            type: 'submit',
+            loading: model.mealParsing,
+            loadingLabel: 'Analyzing photo...',
+          }),
+        ),
       ),
-    ),
-    field(h, {
-      htmlFor: 'qa-meal-note',
-      label: 'Note (optional)',
-      children: input(h)
-        .id('qa-meal-note')
-        .attr('type', 'text')
-        .attr('placeholder', 'e.g. grilled chicken bowl with rice and avocado')
-        .value(model.mealNote)
-        .on('input', ({ value }) => Types.QuickActionsMessage.UpdatedMealNote({ value })),
-    }),
-    switchControl(h, {
-      label: 'Auto-track photo',
-      checked: model.mealAutoSave,
-      onToggle: (enabled) => Types.QuickActionsMessage.ToggledMealAutoSave({ enabled }),
-    }),
-    h.div.class('flex justify-end').children(
-      commitActionButton(h, {
-        label: 'Parse with Neon',
-        icon: Sparkles,
-        primary: model.parsedMeal === null,
-        loading: model.mealParsing,
-        loadingLabel: 'Estimating',
-        onPress: Types.QuickActionsMessage.SubmittedMealParse(),
-      }),
-    ),
     ...statusAlerts(
       h,
       model.mealError,
@@ -262,27 +268,32 @@ export function renderAddGroceriesView(
   const saveLabel = selectedCount === 1 ? 'Add 1 to pantry' : `Add ${selectedCount} to pantry`;
 
   return h.div.class('flex flex-col gap-3.5').children(
-    photoUploadSection(h, model, model.receiptParsing, photoButton),
-    field(h, {
-      htmlFor: 'qa-receipt-note',
-      label: 'Grocery lines or note (optional)',
-      children: textarea(h)
-        .id('qa-receipt-note')
-        .attr('rows', '3')
-        .attr('placeholder', 'e.g. 2 lb chicken breast, Greek yogurt, jasmine rice')
-        .value(model.receiptNote)
-        .on('input', ({ value }) => Types.QuickActionsMessage.UpdatedReceiptNote({ value })),
-    }),
-    h.div.class('flex justify-end').children(
-      commitActionButton(h, {
-        label: 'Scan groceries',
-        icon: Sparkles,
-        primary: !hasItems,
-        loading: model.receiptParsing,
-        loadingLabel: 'Scanning',
-        onPress: Types.QuickActionsMessage.SubmittedReceiptParse(),
-      }),
-    ),
+    h.form
+      .class('flex flex-col gap-3.5')
+      .on('submit', Types.QuickActionsMessage.SubmittedReceiptParse(), { preventDefault: true })
+      .children(
+        photoUploadSection(h, model, model.receiptParsing, photoButton),
+        field(h, {
+          htmlFor: 'qa-receipt-note',
+          label: 'Grocery lines or note (optional)',
+          children: textarea(h)
+            .id('qa-receipt-note')
+            .attr('rows', '3')
+            .attr('placeholder', 'e.g. 2 lb chicken breast, Greek yogurt, jasmine rice')
+            .value(model.receiptNote)
+            .on('input', ({ value }) => Types.QuickActionsMessage.UpdatedReceiptNote({ value })),
+        }),
+        h.div.class('flex justify-end').children(
+          commitActionButton(h, {
+            label: 'Scan groceries',
+            icon: Sparkles,
+            primary: !hasItems,
+            type: 'submit',
+            loading: model.receiptParsing,
+            loadingLabel: 'Scanning',
+          }),
+        ),
+      ),
     ...statusAlerts(
       h,
       model.receiptError,
@@ -292,71 +303,70 @@ export function renderAddGroceriesView(
     ),
     hasItems &&
       WebCard.card(h, { size: 'sm' }).children(
-        h.div.class('flex flex-col gap-3').children(
-          h.div
-            .class('flex flex-wrap items-center justify-between gap-2')
-            .children(
-              h.span
-                .class('text-label font-semibold text-fg')
-                .children(model.receiptStore ?? 'Detected groceries'),
-              h.div
-                .class('flex items-center gap-1.5')
-                .children(
-                  model.receiptRuntime !== null &&
-                    badge(h, { label: model.receiptRuntime, variant: 'outline', size: 'sm' }),
-                  h.span
-                    .class('text-caption text-fg-muted tabular-nums')
-                    .children(`${selectedCount}/${model.parsedReceiptItems.length} selected`),
-                ),
-            ),
-          WebList.list(h).children(
-            ...model.parsedReceiptItems.map((item, index) =>
-              WebList.listItem(h)
-                .key(`receipt-item-${index}`)
-                .children(
-                  h.div
-                    .class('flex min-w-0 flex-1 flex-wrap items-center justify-between gap-2 py-2')
-                    .children(
-                      WebCheckbox.checkbox(h, {
-                        key: `receipt-check-${index}`,
-                        label: item.displayName,
-                        checked: item.selected,
-                        onToggle: () => Types.QuickActionsMessage.ToggledReceiptItem({ index }),
-                      }),
-                      h.div.class('flex flex-wrap items-center gap-1.5').children(
-                        badge(h, {
-                          label: item.matchStatus,
-                          variant: receiptMatchVariant(item.matchStatus),
-                          size: 'sm',
+        h.form
+          .class('flex flex-col gap-3')
+          .on('submit', Types.QuickActionsMessage.SubmittedSaveReceipt(), { preventDefault: true })
+          .children(
+            h.div
+              .class('flex flex-wrap items-center justify-between gap-2')
+              .children(
+                h.span
+                  .class('text-label font-semibold text-fg')
+                  .children(model.receiptStore ?? 'Detected groceries'),
+                h.span
+                  .class('text-caption text-fg-muted tabular-nums')
+                  .children(`${selectedCount}/${model.parsedReceiptItems.length} selected`),
+              ),
+            WebList.list(h).children(
+              ...model.parsedReceiptItems.map((item, index) =>
+                WebList.listItem(h)
+                  .key(`receipt-item-${index}`)
+                  .children(
+                    h.div
+                      .class(
+                        'flex min-w-0 flex-1 flex-wrap items-center justify-between gap-2 py-2',
+                      )
+                      .children(
+                        WebCheckbox.checkbox(h, {
+                          key: `receipt-check-${index}`,
+                          label: item.displayName,
+                          checked: item.selected,
+                          onToggle: () => Types.QuickActionsMessage.ToggledReceiptItem({ index }),
                         }),
-                        badge(h, { label: item.storage, variant: 'secondary', size: 'sm' }),
-                        h.span
-                          .class('text-caption text-fg-muted tabular-nums')
-                          .children(`${item.amount} ${item.unit}`),
+                        h.div.class('flex flex-wrap items-center gap-1.5').children(
+                          badge(h, {
+                            label: item.matchStatus,
+                            variant: receiptMatchVariant(item.matchStatus),
+                            size: 'sm',
+                          }),
+                          badge(h, { label: item.storage, variant: 'secondary', size: 'sm' }),
+                          h.span
+                            .class('text-caption text-fg-muted tabular-nums')
+                            .children(`${item.amount} ${item.unit}`),
+                        ),
                       ),
-                    ),
-                ),
+                  ),
+              ),
+            ),
+            h.div.class('flex items-center justify-end gap-2').children(
+              button(h, {
+                label: 'Reset',
+                variant: 'ghost',
+                size: 'sm',
+                disabled: model.receiptSaving,
+                onPress: Types.QuickActionsMessage.ResetReceiptDraft(),
+              }),
+              commitActionButton(h, {
+                label: saveLabel,
+                icon: Check,
+                primary: true,
+                type: 'submit',
+                disabled: selectedCount === 0,
+                loading: model.receiptSaving,
+                loadingLabel: 'Adding',
+              }),
             ),
           ),
-          h.div.class('flex items-center justify-end gap-2').children(
-            button(h, {
-              label: 'Reset',
-              variant: 'ghost',
-              size: 'sm',
-              disabled: model.receiptSaving,
-              onPress: Types.QuickActionsMessage.ResetReceiptDraft(),
-            }),
-            commitActionButton(h, {
-              label: saveLabel,
-              icon: Check,
-              primary: true,
-              disabled: selectedCount === 0,
-              loading: model.receiptSaving,
-              loadingLabel: 'Adding',
-              onPress: Types.QuickActionsMessage.SubmittedSaveReceipt(),
-            }),
-          ),
-        ),
       ),
   );
 }

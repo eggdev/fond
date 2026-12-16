@@ -6,6 +6,9 @@ import { Command, Component, UiSchema } from 'effect/ui';
 export const AuthMode = Schema.Literals(['sign-in', 'sign-up']);
 export type AuthMode = typeof AuthMode.Type;
 
+export const AuthBusyAction = Schema.Literals(['credentials', 'apple', 'sign-out']);
+export type AuthBusyAction = typeof AuthBusyAction.Type;
+
 export const AuthMessage = UiSchema.TaggedEnum({
   TypedName: { value: Schema.String },
   TypedEmail: { value: Schema.String },
@@ -105,6 +108,7 @@ export const authScreenDefinition = {
     password: Schema.String,
     loadingSession: Schema.Boolean,
     busy: Schema.Boolean,
+    busyAction: Schema.NullOr(AuthBusyAction),
     appleAvailable: Schema.Boolean,
     maybeError: Schema.Option(Schema.String),
     maybeSignedInEmail: Schema.Option(Schema.String),
@@ -123,6 +127,7 @@ export const authScreenLogic = {
       password: '',
       loadingSession: true,
       busy: false,
+      busyAction: null,
       appleAvailable: false,
       maybeError: Option.none(),
       maybeSignedInEmail: Option.none(),
@@ -172,33 +177,41 @@ export const authScreenLogic = {
           });
         }
 
-        return $.evolve({ busy: true, maybeError: Option.none() }).run(
-          RunAuthAction.make({ action: { kind: 'sign-up', name, email, password } }),
-        );
+        return $.evolve({
+          busy: true,
+          busyAction: 'credentials',
+          maybeError: Option.none(),
+        }).run(RunAuthAction.make({ action: { kind: 'sign-up', name, email, password } }));
       }
 
       if (!email || !password) {
         return $.evolve({ maybeError: Option.some('Enter your email and password.') });
       }
 
-      return $.evolve({ busy: true, maybeError: Option.none() }).run(
-        RunAuthAction.make({ action: { kind: 'sign-in', email, password } }),
-      );
+      return $.evolve({
+        busy: true,
+        busyAction: 'credentials',
+        maybeError: Option.none(),
+      }).run(RunAuthAction.make({ action: { kind: 'sign-in', email, password } }));
     },
 
     ClickedAppleSignIn: ($: Update<typeof AuthDef>) => {
       if ($.model.busy) {
         return $.model;
       }
-      return $.evolve({ busy: true, maybeError: Option.none() }).run(
+      return $.evolve({ busy: true, busyAction: 'apple', maybeError: Option.none() }).run(
         RunAuthAction.make({ action: { kind: 'sign-in-apple' } }),
       );
     },
 
-    ClickedSignOut: ($: Update<typeof AuthDef>) =>
-      $.evolve({ busy: true, maybeError: Option.none() }).run(
+    ClickedSignOut: ($: Update<typeof AuthDef>) => {
+      if ($.model.busy) {
+        return $.model;
+      }
+      return $.evolve({ busy: true, busyAction: 'sign-out', maybeError: Option.none() }).run(
         RunAuthAction.make({ action: { kind: 'sign-out' } }),
-      ),
+      );
+    },
 
     LoadedSession: (
       $: Update<typeof AuthDef>,
@@ -211,6 +224,7 @@ export const authScreenLogic = {
     ) =>
       $.evolve({
         busy: false,
+        busyAction: null,
         maybeError: Option.none(),
         password: '',
         maybeSignedInEmail: Option.some(email),
@@ -219,13 +233,14 @@ export const authScreenLogic = {
     AuthFailed: (
       $: Update<typeof AuthDef>,
       { message }: typeof AuthMessage.cases.AuthFailed.Type,
-    ) => $.evolve({ busy: false, maybeError: Option.some(message) }),
+    ) => $.evolve({ busy: false, busyAction: null, maybeError: Option.some(message) }),
 
-    AppleCancelled: ($: Update<typeof AuthDef>) => $.evolve({ busy: false }),
+    AppleCancelled: ($: Update<typeof AuthDef>) => $.evolve({ busy: false, busyAction: null }),
 
     SignedOut: ($: Update<typeof AuthDef>) =>
       $.evolve({
         busy: false,
+        busyAction: null,
         maybeError: Option.none(),
         password: '',
         maybeSignedInEmail: Option.none(),

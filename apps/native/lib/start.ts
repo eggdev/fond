@@ -37,7 +37,7 @@ const devSettings = Native.Device.useSync((device) => {
     const value: unknown = settings?.[name];
     return typeof value === 'string' && value ? value : undefined;
   };
-  const organization = text('devOrganization');
+  const organization = isDev ? text('devOrganization') : undefined;
   return {
     organization,
     headers: organization ? { 'x-dev-organization-id': organization } : {},

@@ -62,6 +62,7 @@ export const choice = (t: NativePalette) =>
         flexDirection: 'row',
         justifyContent: 'center',
         alignItems: 'center',
+        minHeight: NativeTokens.nativeMetrics.controlHeight,
         borderRadius: NativeTokens.nativeMetrics.spacing * 2,
         paddingHorizontal: NativeTokens.nativeMetrics.spacing * 3,
         paddingVertical: NativeTokens.nativeMetrics.spacing * 1.5,

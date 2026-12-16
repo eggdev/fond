@@ -10,6 +10,7 @@ import { emptyState } from '@repo/design-system/ui/web/empty-state';
 import { icon } from '@repo/design-system/ui/web/icon';
 import * as WebList from '@repo/design-system/ui/web/list';
 import { sectionHeader } from '@repo/design-system/ui/web/section-header';
+import { skeleton } from '@repo/design-system/ui/web/skeleton';
 import type { MealVoteChoice } from '@repo/fond/contract/fond';
 import { Array } from 'effect';
 import type { Html } from 'effect/ui/html';
@@ -75,33 +76,72 @@ function recipeRow(h: FondH, match: RecipeMatch, state: FondViewState) {
         h.div.class('flex flex-wrap items-center gap-1.5').children(
           button(h, {
             label: 'Vote in',
+            accessibleName: `Vote in for ${recipe.name}`,
             variant: myVote === 'yes' ? 'secondary' : 'outline',
             size: 'sm',
             onPress: Messages.FondMessage.CastMealVote({ recipeId: recipe.id, vote: 'yes' }),
-          }),
+          }).attr('aria-pressed', myVote === 'yes' ? 'true' : 'false'),
           button(h, {
             label: 'Craving',
+            accessibleName: `Craving ${recipe.name}`,
             variant: myVote === 'craving' ? 'secondary' : 'outline',
             size: 'sm',
             onPress: Messages.FondMessage.CastMealVote({
               recipeId: recipe.id,
               vote: 'craving',
             }),
-          }),
+          }).attr('aria-pressed', myVote === 'craving' ? 'true' : 'false'),
           button(h, {
             label: 'Pass',
+            accessibleName: `Pass on ${recipe.name}`,
             variant: myVote === 'no' ? 'destructive' : 'ghost',
             size: 'sm',
             onPress: Messages.FondMessage.CastMealVote({ recipeId: recipe.id, vote: 'no' }),
-          }),
+          }).attr('aria-pressed', myVote === 'no' ? 'true' : 'false'),
         ),
       ),
     );
 }
 
-export function mealsPanel(h: FondH, state: FondViewState) {
+function mealsLoadingRows(h: FondH) {
+  return WebList.list(h)
+    .attr('aria-busy', 'true')
+    .attr('aria-label', 'Household meal ballot recipes')
+    .children(
+      ['w-2/3', 'w-1/2', 'w-3/4', 'w-3/5'].map((width) =>
+        WebList.listItem(h)
+          .key(`meals-skel-${width}`)
+          .children(
+            h.div
+              .class('flex flex-1 flex-col gap-2 py-3')
+              .children(
+                skeleton(h, { height: 4, className: width }),
+                skeleton(h, { height: 3, width: 40 }),
+              ),
+          ),
+      ),
+    );
+}
+
+export function mealsPanel(h: FondH, state: FondViewState, loading = false) {
   const total = state.recipeMatches.length;
   const activeName = state.activeProfile?.name ?? state.activeProfileId;
+
+  const listBody = () => {
+    if (loading) {
+      return mealsLoadingRows(h);
+    }
+    if (Array.isReadonlyArrayEmpty(state.recipeMatches)) {
+      return emptyState(h, {
+        icon: icon(h, { icon: Utensils, size: 24 }),
+        title: 'No recipes loaded yet',
+        description: 'Reload the Fond catalog to browse household recipes and cast votes.',
+      });
+    }
+    return WebList.list(h)
+      .attr('aria-label', 'Household meal ballot recipes')
+      .children(state.recipeMatches.map((match) => recipeRow(h, match, state)));
+  };
 
   return h.section
     .attr('aria-label', 'Weekly meal ballot')
@@ -113,18 +153,11 @@ export function mealsPanel(h: FondH, state: FondViewState) {
           title: `Weekly meal ballot · Week of ${state.weekOf}`,
           description: `Voting as ${activeName}. Ranked by what your pantry unlocks right now.`,
         }),
-        h.span
-          .class('text-caption text-fg-muted tabular-nums')
-          .children(`${total} recipes · ${state.readyRecipesCount} ready now`),
+        !loading &&
+          h.span
+            .class('text-caption text-fg-muted tabular-nums')
+            .children(`${total} recipes · ${state.readyRecipesCount} ready now`),
       ),
-      Array.isReadonlyArrayEmpty(state.recipeMatches)
-        ? emptyState(h, {
-            icon: icon(h, { icon: Utensils, size: 24 }),
-            title: 'No recipes loaded yet',
-            description: 'Reload the Fond catalog to browse household recipes and cast votes.',
-          })
-        : WebList.list(h)
-            .attr('aria-label', 'Household meal ballot recipes')
-            .children(state.recipeMatches.map((match) => recipeRow(h, match, state))),
+      listBody(),
     );
 }

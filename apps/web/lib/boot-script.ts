@@ -6,8 +6,6 @@
  *   chunks. The script preloads them from its cache, so the sync engine starts
  *   sooner. A cold visit never preloads them. The build step
  *   `tools/web/service-worker.ts` fills the list.
- * - It puts the `dark` class on <html> for the stored scheme, or for the
- *   scheme of the system, so the page never flashes.
  *
  * It is plain JavaScript in a string, so the build and the browser render the
  * same text. See docs/principles/fast-first-load.md.
@@ -21,9 +19,4 @@ if (navigator.serviceWorker && navigator.serviceWorker.controller) {
     link.href = href;
     document.head.append(link);
   }
-}
-try {
-  const scheme = localStorage.getItem('scheme');
-  const dark = scheme ? scheme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
-  document.documentElement.classList.toggle('dark', dark);
-} catch (error) {}`;
+}`;

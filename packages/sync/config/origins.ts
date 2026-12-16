@@ -8,12 +8,13 @@ import { Config, Option } from 'effect';
 export const syncOrigins = Config.option(Config.String('SYNC_ORIGINS')).pipe(
   Config.map((value) =>
     value.pipe(
-      Option.map((list) =>
-        list
+      Option.flatMap((list) => {
+        const parsed = list
           .split(',')
           .map((origin) => origin.trim())
-          .filter(Boolean),
-      ),
+          .filter(Boolean);
+        return parsed.length > 0 ? Option.some(parsed) : Option.none();
+      }),
     ),
   ),
 );

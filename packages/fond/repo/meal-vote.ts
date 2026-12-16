@@ -65,13 +65,22 @@ export function findMealVote(db: SqlDatabase, organizationId: string, id: string
   );
 }
 
-export function listMealVotes(db: SqlDatabase, organizationId: string) {
-  return db`
-    SELECT id, organization_id, space_id, week_of, profile_id, recipe_id, vote, updated_at
-    FROM meal_vote
-    WHERE organization_id = ${organizationId}
-    ORDER BY week_of DESC, updated_at DESC
-  `.pipe(
+export function listMealVotes(db: SqlDatabase, organizationId: string, spaceId?: string) {
+  const query =
+    spaceId === undefined
+      ? db`
+          SELECT id, organization_id, space_id, week_of, profile_id, recipe_id, vote, updated_at
+          FROM meal_vote
+          WHERE organization_id = ${organizationId}
+          ORDER BY week_of DESC, updated_at DESC
+        `
+      : db`
+          SELECT id, organization_id, space_id, week_of, profile_id, recipe_id, vote, updated_at
+          FROM meal_vote
+          WHERE organization_id = ${organizationId} AND space_id = ${spaceId}
+          ORDER BY week_of DESC, updated_at DESC
+        `;
+  return query.pipe(
     Effect.flatMap(decodeVoteRows),
     Effect.map((rows) => rows.map(fromDbRow)),
   );

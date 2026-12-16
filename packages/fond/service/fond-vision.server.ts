@@ -11,6 +11,20 @@ import * as NeonAgent from '@repo/fond/service/neon-agent.server';
 import type { NeonAgentError, NeonRuntime } from '@repo/fond/service/neon-agent.server';
 import { Effect } from 'effect';
 
+function validateMimeType(
+  mimeType: string | undefined,
+): Effect.Effect<string | undefined, NeonAgentError> {
+  if (mimeType === undefined) {
+    return Effect.sync(() => mimeType);
+  }
+  if (!Sanitize.isAllowedImageMimeType(mimeType)) {
+    return Effect.fail(
+      new NeonAgent.NeonAgentError({ reason: `Unsupported mimeType: ${mimeType}` }),
+    );
+  }
+  return Effect.succeed(mimeType);
+}
+
 export type ParsedMealEstimate = {
   readonly title: string;
   readonly mealSlot: MealSlot;
@@ -110,39 +124,49 @@ export function parseMealWithNeon(input: {
   { readonly meal: ParsedMealEstimate; readonly runtime: NeonRuntime; readonly model: string },
   NeonAgentError
 > {
-  return NeonAgent.runNeonPrompt({
-    prompt: Prompts.buildMealPhotoPrompt(input),
-    imageBase64: input.imageBase64,
-    mimeType: input.mimeType,
-  }).pipe(
-    Effect.map((result) => {
+  return validateMimeType(input.mimeType).pipe(
+    Effect.flatMap((mimeType) =>
+      NeonAgent.runNeonPrompt({
+        prompt: Prompts.buildMealPhotoPrompt(input),
+        imageBase64: input.imageBase64,
+        mimeType,
+      }),
+    ),
+    Effect.flatMap((result) => {
       const obj = extractJsonObject(result.text);
+      if (obj === null) {
+        return Effect.fail(
+          new NeonAgent.NeonAgentError({
+            reason: 'Neon meal estimate response did not contain a valid JSON object.',
+          }),
+        );
+      }
       const fallbackSlot = input.mealSlot ?? 'lunch';
       const fallbackTitle = input.note?.trim().slice(0, 80) || 'Logged meal';
 
-      const rawTitle = obj && typeof obj['title'] === 'string' ? obj['title'].trim() : '';
-      const rawNotes = obj && typeof obj['notes'] === 'string' ? obj['notes'].trim() : '';
-      const rawItems =
-        obj && globalThis.Array.isArray(obj['items'])
-          ? obj['items']
-              .filter((item): item is string => typeof item === 'string')
-              .map((item) => item.trim())
-              .filter((item) => item.length > 0)
-          : [];
+      const rawTitle = typeof obj['title'] === 'string' ? obj['title'].trim() : '';
+      const rawNotes = typeof obj['notes'] === 'string' ? obj['notes'].trim() : '';
+      const rawItems = globalThis.Array.isArray(obj['items'])
+        ? obj['items']
+            .filter((item): item is string => typeof item === 'string')
+            .map((item) => item.trim().slice(0, Sanitize.MAX_ITEM_LINE_LENGTH))
+            .filter((item) => item.length > 0)
+            .slice(0, Sanitize.MAX_ITEMS_PER_ACTION)
+        : [];
 
       const meal: ParsedMealEstimate = {
         title: (rawTitle.length > 0 ? rawTitle : fallbackTitle).slice(0, 160),
-        mealSlot: Sanitize.parseMealSlot(obj?.['mealSlot'], fallbackSlot),
-        kcal: Sanitize.clampNonNegativeInt(obj?.['kcal'], 10_000),
-        proteinG: Sanitize.clampNonNegativeInt(obj?.['proteinG'], 500),
-        carbsG: Sanitize.clampNonNegativeInt(obj?.['carbsG'], 1000),
-        fatG: Sanitize.clampNonNegativeInt(obj?.['fatG'], 500),
-        confidence: Sanitize.clampConfidence(obj?.['confidence'], obj ? 0.75 : 0.3),
+        mealSlot: Sanitize.parseMealSlot(obj['mealSlot'], fallbackSlot),
+        kcal: Sanitize.clampNonNegativeInt(obj['kcal'], 10_000),
+        proteinG: Sanitize.clampNonNegativeInt(obj['proteinG'], 500),
+        carbsG: Sanitize.clampNonNegativeInt(obj['carbsG'], 1000),
+        fatG: Sanitize.clampNonNegativeInt(obj['fatG'], 500),
+        confidence: Sanitize.clampConfidence(obj['confidence'], 0.75),
         items: rawItems,
         notes: rawNotes.slice(0, 600),
       };
 
-      return { meal, runtime: result.runtime, model: result.model };
+      return Effect.succeed({ meal, runtime: result.runtime, model: result.model });
     }),
   );
 }
@@ -205,16 +229,26 @@ export function parseReceiptWithNeon(input: {
   },
   NeonAgentError
 > {
-  return NeonAgent.runNeonPrompt({
-    prompt: Prompts.buildReceiptPhotoPrompt(input.note),
-    imageBase64: input.imageBase64,
-    mimeType: input.mimeType,
-  }).pipe(
-    Effect.map((result) => {
+  return validateMimeType(input.mimeType).pipe(
+    Effect.flatMap((mimeType) =>
+      NeonAgent.runNeonPrompt({
+        prompt: Prompts.buildReceiptPhotoPrompt(input.note),
+        imageBase64: input.imageBase64,
+        mimeType,
+      }),
+    ),
+    Effect.flatMap((result) => {
       const obj = extractJsonObject(result.text);
-      const rawStore = obj && typeof obj['store'] === 'string' ? obj['store'].trim() : '';
+      if (obj === null) {
+        return Effect.fail(
+          new NeonAgent.NeonAgentError({
+            reason: 'Neon receipt response did not contain a valid JSON object.',
+          }),
+        );
+      }
+      const rawStore = typeof obj['store'] === 'string' ? obj['store'].trim() : '';
       const store = rawStore.length > 0 ? rawStore.slice(0, 120) : null;
-      const rawList = obj && globalThis.Array.isArray(obj['items']) ? obj['items'] : [];
+      const rawList = globalThis.Array.isArray(obj['items']) ? obj['items'] : [];
 
       const items: ParsedReceiptItem[] = [];
       for (const entry of rawList) {
@@ -224,7 +258,7 @@ export function parseReceiptWithNeon(input: {
         }
       }
 
-      return { store, items, runtime: result.runtime, model: result.model };
+      return Effect.succeed({ store, items, runtime: result.runtime, model: result.model });
     }),
   );
 }
@@ -236,11 +270,14 @@ export function runFondAgentTurn(input: {
   readonly mimeType?: string | undefined;
   readonly context: FondAgentContext;
 }): Effect.Effect<FondAgentTurnResult, NeonAgentError> {
-  return NeonAgent.runNeonPrompt({
-    prompt: Prompts.buildAgentChatPrompt(input.messages, input.context),
-    imageBase64: input.imageBase64,
-    mimeType: input.mimeType,
-  }).pipe(
+  return validateMimeType(input.mimeType).pipe(
+    Effect.flatMap((mimeType) =>
+      NeonAgent.runNeonPrompt({
+        prompt: Prompts.buildAgentChatPrompt(input.messages, input.context),
+        imageBase64: input.imageBase64,
+        mimeType,
+      }),
+    ),
     Effect.map((result) => {
       const obj = extractJsonObject(result.text);
       const replyText = obj && typeof obj['reply'] === 'string' ? obj['reply'].trim() : '';
@@ -253,16 +290,9 @@ export function runFondAgentTurn(input: {
         };
       }
       const rawActions = globalThis.Array.isArray(obj['actions']) ? obj['actions'] : [];
-      const actions: AgentAction[] = [];
-      for (const rawAction of rawActions) {
-        const sanitized = Sanitize.sanitizeAgentAction(rawAction);
-        if (sanitized !== null) {
-          actions.push(sanitized);
-        }
-      }
       return {
         reply: replyText,
-        actions,
+        actions: Sanitize.sanitizeAgentActions(rawActions),
         runtime: result.runtime,
         model: result.model,
       };

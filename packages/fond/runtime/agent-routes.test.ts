@@ -9,6 +9,7 @@ import * as ShoppingRepo from '@repo/fond/repo/shopping-list';
 import * as AgentRoutes from '@repo/fond/runtime/agent-routes.server';
 import * as NeonAgent from '@repo/fond/service/neon-agent.server';
 import * as TestingFond from '@repo/fond/testing/fond';
+import { ActorsDev } from '@repo/identity/runtime/dev.server';
 import { Actors } from '@repo/identity/service/actors';
 import { Database } from '@repo/sync/service/database';
 import * as EventLog from '@repo/sync/service/event-log';
@@ -20,9 +21,17 @@ afterEach(() => {
 });
 
 const testLayer = () =>
-  EventLog.eventLog([Contract.fondContract]).pipe(Layer.provideMerge(TestingFond.FondTest()));
+  Layer.merge(
+    EventLog.eventLog([Contract.fondContract]).pipe(Layer.provideMerge(TestingFond.FondTest())),
+    ActorsDev,
+  );
 
-function postRequest(url: string, body: unknown, orgId = 'org-agent-test') {
+function postRequest(
+  url: string,
+  body: unknown,
+  orgId = 'org-agent-test',
+  extraHeaders?: globalThis.Record<string, string>,
+) {
   return HttpServerRequest.fromWeb(
     new Request(url, {
       method: 'POST',
@@ -30,31 +39,75 @@ function postRequest(url: string, body: unknown, orgId = 'org-agent-test') {
       headers: {
         'content-type': 'application/json',
         'x-dev-organization-id': orgId,
+        ...extraHeaders,
       },
     }),
   );
 }
 
-test('multimodal routes enforce 401 when Actors requires sign-in and 400 on missing payload', async () => {
+test('multimodal routes enforce 401, 403 cross-space/origin, 400 mimeType/date/limits, and 413 payload caps', async () => {
   const lockedActors = Layer.succeed(Actors, {
     access: 'sign-in',
     fromHeaders: () => Effect.die('missing session'),
   });
-  const layer = Layer.merge(testLayer(), lockedActors);
+  const lockedLayer = Layer.merge(
+    EventLog.eventLog([Contract.fondContract]).pipe(Layer.provideMerge(TestingFond.FondTest())),
+    lockedActors,
+  );
 
   const unauthRes = await Effect.runPromise(
     AgentRoutes.fondParseMealPhotoRouteHandler
       .handle(postRequest('http://api.test/api/fond/photo/meal', { note: 'eggs' }))
-      .pipe(Effect.provide(layer)),
+      .pipe(Effect.provide(lockedLayer)),
   );
   expect(unauthRes.status).toBe(401);
 
-  const badReqRes = await Effect.runPromise(
-    AgentRoutes.fondParseMealPhotoRouteHandler
-      .handle(postRequest('http://api.test/api/fond/photo/meal', {}))
-      .pipe(Effect.provide(testLayer())),
+  const checks = await Effect.runPromise(
+    Effect.all([
+      AgentRoutes.fondParseMealPhotoRouteHandler.handle(
+        postRequest('http://api.test/api/fond/photo/meal', {}),
+      ),
+      AgentRoutes.fondParseMealPhotoRouteHandler.handle(
+        postRequest('http://api.test/api/fond/photo/meal', {
+          imageBase64: 'AAAA',
+          mimeType: 'image/svg+xml',
+        }),
+      ),
+      AgentRoutes.fondParseMealPhotoRouteHandler.handle(
+        postRequest('http://api.test/api/fond/photo/meal', {
+          note: 'eggs',
+          date: '2026-13-40',
+        }),
+      ),
+      AgentRoutes.fondParseMealPhotoRouteHandler.handle(
+        postRequest('http://api.test/api/fond/photo/meal', {
+          spaceId: 'unjoined-space',
+          note: 'eggs',
+          autoSave: true,
+        }),
+      ),
+      AgentRoutes.fondAgentChatRouteHandler.handle(
+        postRequest('http://api.test/api/fond/agent/chat', {
+          spaceId: 'unjoined-space',
+          messages: [{ role: 'user', content: 'hi' }],
+        }),
+      ),
+      AgentRoutes.fondAgentChatRouteHandler.handle(
+        postRequest(
+          'http://api.test/api/fond/agent/chat',
+          { spaceId: 'general', messages: [{ role: 'user', content: 'hi' }] },
+          'org-agent-test',
+          { origin: 'https://evil.example' },
+        ),
+      ),
+      AgentRoutes.fondParseMealPhotoRouteHandler.handle(
+        postRequest('http://api.test/api/fond/photo/meal', { note: 'eggs' }, 'org-agent-test', {
+          'content-length': String(9 * 1024 * 1024),
+        }),
+      ),
+    ]).pipe(Effect.provide(testLayer())),
   );
-  expect(badReqRes.status).toBe(400);
+  expect(checks.map((res) => res.status)).toEqual([400, 400, 400, 403, 403, 403, 413]);
 });
 
 test('POST /api/fond/photo/meal estimates macros and auto-saves synced MealLog when requested', async () => {
@@ -251,7 +304,7 @@ test('POST /api/fond/agent/chat executes log_meal, add_pantry_items, toggle_habi
   });
 });
 
-test('POST /api/fond/agent/chat returns HTTP 502 cleanly on NeonAgentError', async () => {
+test('POST /api/fond/agent/chat returns HTTP 502 with safe generic error on NeonAgentError', async () => {
   NeonAgent.setNeonRunnerForTests(() =>
     Effect.fail(new NeonAgent.NeonAgentError({ reason: 'agy not logged in' })),
   );
@@ -267,7 +320,8 @@ test('POST /api/fond/agent/chat returns HTTP 502 cleanly on NeonAgentError', asy
   );
   expect(res.status).toBe(502);
   const body = (await HttpServerResponse.toWeb(res).json()) as { error: string };
-  expect(body.error).toBe('agy not logged in');
+  expect(body.error).not.toContain('agy not logged in');
+  expect(body.error.length).toBeGreaterThan(0);
 });
 
 test('POST /api/fond/agent/chat executes add_shopping_items with dedup, toggle_shopping_item, and clear_checked_shopping_items', async () => {

@@ -1,4 +1,3 @@
-import * as MarkdownBlocks from '@features/fond/model/markdown-blocks';
 import * as QuickActionsLogic from '@features/fond/model/quick-actions-logic';
 import * as Types from '@features/fond/model/quick-actions-types';
 import type { IconOptions } from '@repo/design-system/ui/options';
@@ -11,7 +10,6 @@ import { icon as uiIcon } from '@repo/design-system/ui/web/icon';
 import { iconButton } from '@repo/design-system/ui/web/icon-button';
 import { spinner } from '@repo/design-system/ui/web/spinner';
 import { textarea } from '@repo/design-system/ui/web/textarea';
-import * as Typography from '@repo/design-system/ui/web/typography';
 import { Array } from 'effect';
 import type { View } from 'effect/ui';
 import type { Html } from 'effect/ui/html';
@@ -29,6 +27,9 @@ import {
   UtensilsCrossed,
   X,
 } from 'lucide';
+
+import * as QuickActionsMarkdown from '@/src/quick-actions-markdown';
+import * as QuickActionsMount from '@/src/quick-actions-mount';
 
 type QaH = Html.H<Types.QuickActionsMessageType>;
 type QaNode = View.Content<Types.QuickActionsMessageType, never>;
@@ -108,7 +109,7 @@ export function renderSheetHeader(h: QaH, options: SheetHeaderOptions) {
             ),
           heading(h, 2).children(isChat ? 'Fond' : MODE_TITLES[mode]),
           isChat
-            ? h.span.class('text-caption text-fg-muted').children('Neon')
+            ? h.span.class('text-caption text-fg-muted').children('Kitchen assistant')
             : badge(h, { label: profileName, variant: 'secondary', size: 'sm' }),
         ),
       h.div.class('flex items-center gap-1.5').children(
@@ -177,7 +178,7 @@ export function renderMenuView(h: QaH, openShoppingCount: number) {
               h.span.class('text-label font-semibold text-fg').children('Ask Fond Agent'),
               h.span
                 .class('truncate text-caption text-fg-muted')
-                .children('Gemini 4 Neon · meals, pantry, shopping & photos'),
+                .children('Kitchen assistant · meals, pantry, shopping & photos'),
             ),
         ),
         button(h, {
@@ -207,43 +208,6 @@ export function renderMenuView(h: QaH, openShoppingCount: number) {
           ),
       ),
     ),
-  );
-}
-
-const renderSpans = (h: QaH, spans: ReadonlyArray<MarkdownBlocks.InlineSpan>, prefix: string) =>
-  spans.map((span, idx) => {
-    const key = `${prefix}-s${idx}`;
-    if (span.code === true) {
-      return Typography.inlineCode(h).key(key).children(span.text);
-    }
-    return span.bold
-      ? h.strong.key(key).class('font-semibold text-fg').children(span.text)
-      : span.text;
-  });
-
-function renderMarkdown(h: QaH, entryId: string, content: string) {
-  return h.div.class('flex flex-col gap-2').children(
-    ...MarkdownBlocks.parseMarkdownBlocks(content).map((block, index) => {
-      const key = `${entryId}-b${index}`;
-      const spans = renderSpans(h, block.spans, key);
-      if (block.kind === 'bullet' || block.kind === 'numbered') {
-        const marker =
-          block.kind === 'bullet'
-            ? h.span.attr('aria-hidden', 'true').class('text-fg-muted').children('•')
-            : h.span.class('shrink-0 text-fg-muted tabular-nums').children(`${block.number}.`);
-        return h.div
-          .key(key)
-          .attr('role', 'listitem')
-          .class('flex items-start gap-2 pl-1 text-body text-fg')
-          .children(marker, h.span.class('min-w-0 flex-1').children(...spans));
-      }
-      return h.div
-        .key(key)
-        .class(
-          block.kind === 'heading' ? 'pt-1 text-label font-semibold text-fg' : 'text-body text-fg',
-        )
-        .children(...spans);
-    }),
   );
 }
 
@@ -332,7 +296,7 @@ function chatEntryView(h: QaH, entry: Types.AgentChatEntry) {
     .key(entry.id)
     .class('flex flex-col gap-2.5')
     .children(
-      renderMarkdown(h, entry.id, entry.content),
+      QuickActionsMarkdown.renderMarkdown(h, entry.id, entry.content),
       Array.isReadonlyArrayNonEmpty(entry.actions) &&
         h.div
           .class('flex flex-col gap-1.5')
@@ -380,10 +344,13 @@ function composerCard(h: QaH, model: Types.QuickActionsModelType, photoButton: Q
           })
           .value(model.chatDraft)
           .on('input', ({ value }) => Types.QuickActionsMessage.UpdatedChatDraft({ value }))
-          .on('keydown', ({ key, shift }) =>
-            key === 'Enter' && !shift
-              ? Types.QuickActionsMessage.SubmittedChatMessage()
-              : undefined,
+          .on(
+            'keydown',
+            ({ key, shift, composing }) =>
+              key === 'Enter' && !shift && !composing
+                ? Types.QuickActionsMessage.SubmittedChatMessage()
+                : undefined,
+            { preventDefault: true },
           ),
         h.div.class('flex items-center justify-between gap-2').children(
           h.div.class('flex items-center gap-2').children(photoButton),
@@ -396,7 +363,7 @@ function composerCard(h: QaH, model: Types.QuickActionsModelType, photoButton: Q
             onPress: Types.QuickActionsMessage.SubmittedChatMessage(),
           }).children(
             model.chatSending
-              ? spinner(h, { size: 'sm', label: 'Sending' })
+              ? spinner(h, { size: 'sm', label: 'Sending' }).attr('aria-hidden', 'true')
               : uiIcon(h, { icon: ArrowUp, size: 16 }),
           ),
         ),
@@ -407,32 +374,39 @@ function composerCard(h: QaH, model: Types.QuickActionsModelType, photoButton: Q
 export function renderAgentChatView(h: QaH, options: AgentChatViewOptions) {
   const { model, photoButton } = options;
   const hasMessages = Array.isReadonlyArrayNonEmpty(model.chatMessages);
+  const scrollTrigger = model.chatMessages.length * 2 + (model.chatSending ? 1 : 0);
   return h.div.class('flex min-h-0 flex-1 flex-col').children(
-    h.div.class('min-h-0 flex-1 overflow-y-auto px-4 py-4').children(
-      h.div.class('flex flex-col gap-4').children(
-        model.chatError !== null &&
-          WebAlert.alert(h, {
-            variant: 'destructive',
-            size: 'sm',
-            icon: CircleAlert,
-            title: 'Could not reach Fond Agent',
-            description: model.chatError,
-          }),
-        hasMessages
-          ? h.div.class('flex flex-col gap-4').children(
-              ...model.chatMessages.map((entry) => chatEntryView(h, entry)),
-              model.chatSending &&
-                h.div
-                  .attr('role', 'status')
-                  .class('flex items-center gap-2 text-caption text-fg-muted')
-                  .children(
-                    spinner(h, { size: 'sm', label: 'Fond is thinking' }),
-                    'Fond is thinking…',
-                  ),
-            )
-          : starterPrompts(h),
+    h.div
+      .class('min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-4')
+      .onMount(QuickActionsMount.stickChatToBottom({ count: scrollTrigger }))
+      .children(
+        h.div.class('flex flex-col gap-4').children(
+          model.chatError !== null &&
+            WebAlert.alert(h, {
+              variant: 'destructive',
+              size: 'sm',
+              icon: CircleAlert,
+              title: 'Could not reach Fond Agent',
+              description: model.chatError,
+            }),
+          hasMessages
+            ? h.div.class('flex flex-col gap-4').children(
+                ...model.chatMessages.map((entry) => chatEntryView(h, entry)),
+                model.chatSending &&
+                  h.div
+                    .attr('role', 'status')
+                    .class('flex items-center gap-2 text-caption text-fg-muted')
+                    .children(
+                      spinner(h, { size: 'sm', label: 'Fond is thinking' }).attr(
+                        'aria-hidden',
+                        'true',
+                      ),
+                      'Fond is thinking…',
+                    ),
+              )
+            : starterPrompts(h),
+        ),
       ),
-    ),
     composerCard(h, model, photoButton),
   );
 }

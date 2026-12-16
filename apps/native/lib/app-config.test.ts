@@ -2,24 +2,62 @@ import { expect, test } from 'bun:test';
 
 import appConfig from '@/app.config';
 
-test('Expo runtime configuration embeds the explicit API origin and preserves project extras', () => {
-  const previous = process.env['EXPO_PUBLIC_API_ORIGIN'];
+test('Expo runtime configuration embeds the explicit API origin, strips ATS in production, and sets dark splash', () => {
+  const previousOrigin = process.env['EXPO_PUBLIC_API_ORIGIN'];
+  const previousVariant = process.env['APP_VARIANT'];
   try {
+    delete process.env['APP_VARIANT'];
     process.env['EXPO_PUBLIC_API_ORIGIN'] = 'https://api.example.com';
-    const config = appConfig({
+    const prodConfig = appConfig({
       projectRoot: '/project',
       staticConfigPath: null,
       packageJsonPath: null,
-      config: { name: 'Clutch', slug: 'clutch', extra: { projectSetting: true } },
+      config: {
+        name: 'Clutch',
+        slug: 'clutch',
+        extra: { projectSetting: true },
+        ios: { infoPlist: { NSAppTransportSecurity: { NSAllowsLocalNetworking: true } } },
+      },
     });
-    expect(config.extra).toEqual({ apiOrigin: 'https://api.example.com', projectSetting: true });
-    expect(config.ios?.usesAppleSignIn).toBe(true);
-    expect(config.ios?.buildNumber).toBe('11');
+    expect(prodConfig.extra).toEqual({
+      apiOrigin: 'https://api.example.com',
+      projectSetting: true,
+    });
+    expect(prodConfig.ios?.usesAppleSignIn).toBe(true);
+    expect(prodConfig.ios?.buildNumber).toBe('12');
+    expect(prodConfig.ios?.infoPlist?.['NSAppTransportSecurity']).toBeUndefined();
+    expect(prodConfig.splash).toEqual({
+      image: './assets/splash-icon.png',
+      resizeMode: 'contain',
+      backgroundColor: '#08090a',
+    });
+
+    process.env['APP_VARIANT'] = 'development';
+    const devConfig = appConfig({
+      projectRoot: '/project',
+      staticConfigPath: null,
+      packageJsonPath: null,
+      config: { name: 'Clutch', slug: 'clutch' },
+    });
+    expect(devConfig.ios?.infoPlist?.['NSAppTransportSecurity']).toEqual({
+      NSAllowsLocalNetworking: true,
+      NSExceptionDomains: {
+        localhost: {
+          NSIncludesSubdomains: true,
+          NSExceptionAllowsInsecureHTTPLoads: true,
+        },
+      },
+    });
   } finally {
-    if (previous === undefined) {
+    if (previousOrigin === undefined) {
       delete process.env['EXPO_PUBLIC_API_ORIGIN'];
     } else {
-      process.env['EXPO_PUBLIC_API_ORIGIN'] = previous;
+      process.env['EXPO_PUBLIC_API_ORIGIN'] = previousOrigin;
+    }
+    if (previousVariant === undefined) {
+      delete process.env['APP_VARIANT'];
+    } else {
+      process.env['APP_VARIANT'] = previousVariant;
     }
   }
 });

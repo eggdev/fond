@@ -19,15 +19,50 @@ import type { ServerPackage } from '@repo/sync/service/server-package.server';
 import * as ServiceSessions from '@repo/sync/service/sessions';
 import type { SyncGroups } from '@repo/sync/service/sync-groups';
 import type { Wake } from '@repo/sync/service/wake';
-import { Config, Effect, Exit, Layer, Option } from 'effect';
+import * as Tailnet from '@repo/sync/types/tailnet';
+import { Clock, Config, Effect, Exit, Layer, Option } from 'effect';
 import { HttpRouter, HttpServerRequest, HttpServerResponse } from 'effect/http';
 import { RpcSerialization } from 'effect/rpc';
 
 import { healthResponse } from '@/health-response';
 import { packages } from '@/packages';
 
+const MAX_REQUEST_BODY_BYTES = 8 * 1024 * 1024;
+const HOUSEHOLD_JOIN_LIMIT = 10;
+const HOUSEHOLD_JOIN_WINDOW_MS = 15 * 60 * 1000;
+const MAX_RATE_LIMIT_KEYS = 10_000;
+const LOOPBACK_HOSTS = new Set(['localhost', '127.0.0.1', '[::1]']);
+
+function parseSyncOrigins(raw: Option.Option<string>): Option.Option<ReadonlyArray<string>> {
+  return Option.flatMap(raw, (list) => {
+    const parsed = list
+      .split(',')
+      .map((item) => item.trim())
+      .filter(Boolean);
+    return parsed.length > 0 ? Option.some(parsed) : Option.none();
+  });
+}
+
+function isOriginAllowed(
+  origin: string,
+  allowed: Option.Option<ReadonlyArray<string>>,
+  tailnet: string | undefined,
+): boolean {
+  if (Tailnet.isTailnetOrigin(origin, tailnet)) {
+    return true;
+  }
+  if (Option.isSome(allowed)) {
+    return allowed.value.includes(origin);
+  }
+  if (!URL.canParse(origin)) {
+    return false;
+  }
+  const { hostname } = new URL(origin);
+  return LOOPBACK_HOSTS.has(hostname) || hostname.endsWith('.localhost');
+}
+
 /** The services that the API gives each server change, job and route of a package, beyond its own. */
-type ApiServices = Database | EventLog | Outbox | SyncGroups;
+type ApiServices = Database | EventLog | Outbox | SyncGroups | Actors;
 
 /**
  * A package that a test adds to the API's own packages. The engine's tests
@@ -77,6 +112,106 @@ function parseInviteCodeBody(raw: string): string {
   }
 }
 
+function isApiPath(rawUrl: string): boolean {
+  const pathname = rawUrl.split('?')[0] ?? rawUrl;
+  return pathname === '/api' || pathname.startsWith('/api/');
+}
+
+function applySecurityHeaders(
+  response: HttpServerResponse.HttpServerResponse,
+  rawUrl: string,
+  production: boolean,
+): HttpServerResponse.HttpServerResponse {
+  const headers: globalThis.Record<string, string> = {
+    'x-content-type-options': 'nosniff',
+    'x-frame-options': 'DENY',
+    'referrer-policy': 'no-referrer',
+  };
+  if (isApiPath(rawUrl)) {
+    headers['cache-control'] = 'no-store';
+  }
+  if (production) {
+    headers['strict-transport-security'] = 'max-age=31536000; includeSubDomains';
+  }
+  return HttpServerResponse.setHeaders(response, headers);
+}
+
+/** Applies response security headers and rejects requests with Content-Length > 8 MB. */
+const securityHeaders = Layer.effectDiscard(
+  Effect.gen(function* () {
+    const router = yield* HttpRouter.HttpRouter;
+    const environment = yield* Config.String('APP_ENV').pipe(
+      Config.withDefault('production'),
+      Effect.orElseSucceed(() => 'production'),
+    );
+    const production = environment !== 'development';
+    yield* router.addGlobalMiddleware((httpEffect) =>
+      Effect.gen(function* () {
+        const request = yield* HttpServerRequest.HttpServerRequest;
+        const contentLength = request.headers['content-length'];
+        const parsedLength = contentLength === undefined ? 0 : Number(contentLength);
+        const response =
+          Number.isFinite(parsedLength) && parsedLength > MAX_REQUEST_BODY_BYTES
+            ? HttpServerResponse.jsonUnsafe({ error: 'Request body too large.' }, { status: 413 })
+            : yield* httpEffect;
+        return applySecurityHeaders(response, request.url, production);
+      }),
+    );
+  }),
+);
+
+function createSlidingWindowLimiter(limit: number, windowMs: number) {
+  const buckets = new Map<string, number[]>();
+  return (key: string, nowMs: number): boolean => {
+    const cutoff = nowMs - windowMs;
+    if (buckets.size >= MAX_RATE_LIMIT_KEYS) {
+      for (const [entryKey, times] of buckets) {
+        const active = times.filter((ts) => ts > cutoff);
+        if (active.length === 0) {
+          buckets.delete(entryKey);
+        } else {
+          buckets.set(entryKey, active);
+        }
+      }
+    }
+    const recent = (buckets.get(key) ?? []).filter((ts) => ts > cutoff);
+    if (recent.length >= limit) {
+      buckets.set(key, recent);
+      return false;
+    }
+    recent.push(nowMs);
+    buckets.set(key, recent);
+    return true;
+  };
+}
+
+function clientIpFromHeaders(
+  headers: Readonly<globalThis.Record<string, string | undefined>>,
+): string | null {
+  const forwarded = headers['x-forwarded-for']?.split(',')[0]?.trim();
+  if (forwarded && forwarded.length > 0) {
+    return forwarded;
+  }
+  const realIp = headers['x-real-ip']?.trim();
+  return realIp && realIp.length > 0 ? realIp : null;
+}
+
+function handleAuthFailure(routeLabel: string) {
+  return <A, R>(effect: Effect.Effect<A, unknown, R>) =>
+    effect.pipe(
+      Effect.catchCause((cause) =>
+        Effect.logError(`Auth route ${routeLabel} failed`, cause).pipe(
+          Effect.as(
+            HttpServerResponse.jsonUnsafe(
+              { error: 'Authentication service error.' },
+              { status: 500 },
+            ),
+          ),
+        ),
+      ),
+    );
+}
+
 /**
  * Mounts BetterAuth under `/api/auth/*` and household invite endpoints when
  * `Auth` is provided and the server runs in sign-in mode. A successful sign-out
@@ -93,6 +228,14 @@ const authRoutes = Layer.effectDiscard(
     }
     const auth = maybeAuth.value;
     const sessions = yield* ServiceSessions.Sessions;
+    const allowedOrigins = parseSyncOrigins(yield* Config.option(Config.String('SYNC_ORIGINS')));
+    const environment = yield* Config.String('APP_ENV').pipe(Config.withDefault('production'));
+    const dnsName = yield* Config.String('DEV_TAILNET_HOST').pipe(Config.withDefault(''));
+    const tailnet = environment === 'development' ? Tailnet.tailnetHost(dnsName) : undefined;
+    const allowJoinAttempt = createSlidingWindowLimiter(
+      HOUSEHOLD_JOIN_LIMIT,
+      HOUSEHOLD_JOIN_WINDOW_MS,
+    );
     yield* router.add('GET', '/api/auth/providers', () =>
       Effect.succeed(
         HttpServerResponse.jsonUnsafe({
@@ -107,12 +250,26 @@ const authRoutes = Layer.effectDiscard(
         if (Exit.isFailure(resolved)) {
           return HttpServerResponse.jsonUnsafe({ error: 'Sign in required.' }, { status: 401 });
         }
-        const info = yield* auth.householdInfo(resolved.value).pipe(Effect.orDie);
+        const info = yield* auth.householdInfo(resolved.value);
         return HttpServerResponse.jsonUnsafe(info);
-      }),
+      }).pipe(handleAuthFailure('GET /api/auth/household')),
     );
     yield* router.add('POST', '/api/auth/household/join', (request) =>
       Effect.gen(function* () {
+        const { origin } = request.headers;
+        if (origin !== undefined && !isOriginAllowed(origin, allowedOrigins, tailnet)) {
+          return HttpServerResponse.jsonUnsafe(
+            { ok: false, message: 'Origin not allowed.' },
+            { status: 403 },
+          );
+        }
+        const contentType = (request.headers['content-type'] ?? '').toLowerCase();
+        if (!contentType.startsWith('application/json')) {
+          return HttpServerResponse.jsonUnsafe(
+            { ok: false, message: 'Content-Type must be application/json.' },
+            { status: 415 },
+          );
+        }
         const resolved = yield* Effect.exit(actors.fromHeaders(request.headers));
         if (Exit.isFailure(resolved)) {
           return HttpServerResponse.jsonUnsafe(
@@ -120,16 +277,30 @@ const authRoutes = Layer.effectDiscard(
             { status: 401 },
           );
         }
+        const nowMs = yield* Clock.currentTimeMillis;
+        const userAllowed = allowJoinAttempt(`user:${resolved.value.userId}`, nowMs);
+        const ip = clientIpFromHeaders(request.headers);
+        const ipAllowed = ip === null ? true : allowJoinAttempt(`ip:${ip}`, nowMs);
+        if (!userAllowed || !ipAllowed) {
+          return HttpServerResponse.jsonUnsafe(
+            { ok: false, message: 'Too many household join attempts. Please try again later.' },
+            { status: 429 },
+          );
+        }
         const rawBody = yield* request.text.pipe(Effect.orElseSucceed(() => ''));
+        if (Buffer.byteLength(rawBody, 'utf-8') > MAX_REQUEST_BODY_BYTES) {
+          return HttpServerResponse.jsonUnsafe(
+            { ok: false, message: 'Request body too large.' },
+            { status: 413 },
+          );
+        }
         const inviteCode = parseInviteCodeBody(rawBody);
-        const result = yield* auth
-          .joinHousehold(resolved.value.userId, inviteCode)
-          .pipe(Effect.orDie);
+        const result = yield* auth.joinHousehold(resolved.value.userId, inviteCode);
         if (result.ok) {
           yield* sessions.end(resolved.value.userId).pipe(Effect.ignore);
         }
         return HttpServerResponse.jsonUnsafe(result, { status: result.ok ? 200 : 400 });
-      }),
+      }).pipe(handleAuthFailure('POST /api/auth/household/join')),
     );
     yield* router.add('*', '/api/auth/*', (request) =>
       Effect.gen(function* () {
@@ -141,12 +312,12 @@ const authRoutes = Layer.effectDiscard(
               .pipe(Effect.orElseSucceed(() => Option.none()))
           : Option.none();
         const webRequest = yield* HttpServerRequest.toWeb(request);
-        const webResponse = yield* auth.handleRequest(webRequest).pipe(Effect.orDie);
+        const webResponse = yield* auth.handleRequest(webRequest);
         if (isSignOut && webResponse.ok && Option.isSome(signingOutActor)) {
           yield* sessions.end(signingOutActor.value.userId).pipe(Effect.ignore);
         }
         return HttpServerResponse.fromWeb(webResponse);
-      }).pipe(Effect.orDie),
+      }).pipe(handleAuthFailure('* /api/auth/*')),
     );
   }),
 );
@@ -186,10 +357,11 @@ export function api<E, R>(
   );
   return HttpRouter.serve(
     Layer.mergeAll(
+      securityHeaders,
       // The services of every server change, so a change of any package fits
       // without a common supertype among them.
       SyncServer<ServicesOf<typeof serverChanges>>(serverChanges, contracts),
-      HttpRoutes<RouteServicesOf<typeof routes>>(routes, contracts),
+      HttpRoutes<RouteServicesOf<typeof routes> | Actors>(routes, contracts),
       authRoutes,
       health,
     ),

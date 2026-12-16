@@ -58,5 +58,14 @@ export const inputCopy = stylex.create({
     boxShadow: { default: 'none', ':focus-visible': 'var(--shadow-ring)' },
     transitionProperty: 'background-color,color',
     transitionDuration: 'var(--speed-quick)',
+    '::after': {
+      content: { default: null, '@media (pointer: coarse)': '""' },
+      position: 'absolute',
+      left: '50%',
+      top: '50%',
+      width: 'max(100%, var(--spacing-control))',
+      height: 'max(100%, var(--spacing-control))',
+      translate: '-50% -50%',
+    },
   },
 });

@@ -67,11 +67,13 @@ export const SpacesPanel = Html.component(Spaces.spacesDefinition)
                   onUpdate: (name) => Spaces.SpacesMessage.UpdatedName({ name }),
                 })
                   .attr('autofocus', '')
-                  .on('keydown', ({ key }) => {
+                  .on('keydown', ({ key, composing }) => {
                     if (key === 'Escape') {
                       return Spaces.SpacesMessage.CancelledNaming();
                     }
-                    return key === 'Enter' ? Spaces.SpacesMessage.SubmittedSpace() : undefined;
+                    return key === 'Enter' && !composing
+                      ? Spaces.SpacesMessage.SubmittedSpace()
+                      : undefined;
                   }),
                 h.div.class('flex justify-end gap-2').children(
                   button(h, {

@@ -3,6 +3,7 @@ import * as stylex from '@stylexjs/stylex';
 export const typography = stylex.create({
   h1: {
     color: 'var(--fg)',
+    fontFamily: 'var(--font-sans)',
     fontSize: 'calc(var(--spacing) * 9)',
     lineHeight: 'calc(var(--spacing) * 10.35)',
     fontWeight: 'var(--font-weight-semibold)',
@@ -11,6 +12,7 @@ export const typography = stylex.create({
   },
   h2: {
     color: 'var(--fg)',
+    fontFamily: 'var(--font-sans)',
     fontSize: 'calc(var(--spacing) * 7.5)',
     lineHeight: 'calc(var(--spacing) * 9)',
     fontWeight: 'var(--font-weight-semibold)',
@@ -20,6 +22,7 @@ export const typography = stylex.create({
   },
   h3: {
     color: 'var(--fg)',
+    fontFamily: 'var(--font-sans)',
     fontSize: 'calc(var(--spacing) * 6)',
     lineHeight: 'calc(var(--spacing) * 7.5)',
     fontWeight: 'var(--font-weight-semibold)',
@@ -28,6 +31,7 @@ export const typography = stylex.create({
   },
   h4: {
     color: 'var(--fg)',
+    fontFamily: 'var(--font-sans)',
     fontSize: 'calc(var(--spacing) * 5)',
     lineHeight: 'calc(var(--spacing) * 6.5)',
     fontWeight: 'var(--font-weight-semibold)',
@@ -36,34 +40,40 @@ export const typography = stylex.create({
   },
   p: {
     color: 'var(--fg)',
+    fontFamily: 'var(--font-sans)',
     fontSize: 'calc(var(--spacing) * 3.5)',
     lineHeight: 'calc(var(--spacing) * 5.6875)',
     marginTop: { default: 'calc(var(--spacing) * 4)', ':first-child': 0 },
   },
   lead: {
     color: 'var(--fg-muted)',
+    fontFamily: 'var(--font-sans)',
     fontSize: 'calc(var(--spacing) * 4)',
     lineHeight: 'calc(var(--spacing) * 6.5)',
   },
   large: {
     color: 'var(--fg)',
+    fontFamily: 'var(--font-sans)',
     fontSize: 'calc(var(--spacing) * 4)',
     lineHeight: 'calc(var(--spacing) * 6)',
     fontWeight: 'var(--font-weight-medium)',
   },
   small: {
     color: 'var(--fg)',
+    fontFamily: 'var(--font-sans)',
     fontSize: 'calc(var(--spacing) * 3)',
-    lineHeight: 'calc(var(--spacing) * 3)',
+    lineHeight: 'calc(var(--spacing) * 4)',
     fontWeight: 'var(--font-weight-medium)',
   },
   muted: {
     color: 'var(--fg-muted)',
+    fontFamily: 'var(--font-sans)',
     fontSize: 'calc(var(--spacing) * 3.5)',
     lineHeight: 'calc(var(--spacing) * 5.6875)',
   },
   blockquote: {
     color: 'var(--fg-muted)',
+    fontFamily: 'var(--font-sans)',
     fontSize: 'calc(var(--spacing) * 3.5)',
     lineHeight: 'calc(var(--spacing) * 5.6875)',
     marginTop: 'calc(var(--spacing) * 6)',

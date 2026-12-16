@@ -156,8 +156,13 @@ function runLocal(
   input: NeonPromptInput,
   model: string,
   timeoutMs: number,
+  dirs = resolveAntigravityDirs(),
 ): Effect.Effect<NeonPromptResult, NeonAgentError> {
-  const dirs = resolveAntigravityDirs();
+  if (!dirs.hasToken) {
+    return Effect.fail(
+      new NeonAgentError({ reason: 'Local Antigravity OAuth token is not configured.' }),
+    );
+  }
   return NeonAcp.runAgyAcpProcess({
     prompt: input.prompt,
     imageBase64: input.imageBase64,
@@ -193,7 +198,11 @@ export function runNeonPrompt(
       if (Exit.isSuccess(sparkExit)) {
         return sparkExit.value;
       }
-      return yield* runLocal(input, model, timeoutMs);
+      const dirs = resolveAntigravityDirs();
+      if (!dirs.hasToken) {
+        return yield* Effect.failCause(sparkExit.cause);
+      }
+      return yield* runLocal(input, model, timeoutMs, dirs);
     });
   }
   return runLocal(input, model, timeoutMs);

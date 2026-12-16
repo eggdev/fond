@@ -254,3 +254,70 @@ test('AuthClientNative completes Sign in with Apple idToken flow and handles use
     ),
   );
 });
+
+test('API sets security headers, enforces Origin/JSON on household join, and rate-limits join attempts', async () => {
+  expect(BetterAuth.productionAppleBundleIds).toEqual(['dev.eggdev.fond']);
+  await Effect.runPromise(
+    HttpServer.addressFormattedWith((origin) =>
+      Effect.gen(function* () {
+        const providersRes = yield* Effect.promise(() => fetch(`${origin}/api/auth/providers`));
+        expect(providersRes.headers.get('x-content-type-options')).toBe('nosniff');
+        expect(providersRes.headers.get('x-frame-options')).toBe('DENY');
+        expect(providersRes.headers.get('referrer-policy')).toBe('no-referrer');
+        expect(providersRes.headers.get('cache-control')).toBe('no-store');
+
+        const user = makeNativeClient(origin);
+        yield* UiAuth.AuthClient.use((client) =>
+          client.signUp({
+            name: 'Rate Tester',
+            email: 'rate-limit@example.com',
+            password: 'correct-horse-battery-staple',
+          }),
+        ).pipe(Effect.provide(user.layer));
+        const token = user.getToken() ?? '';
+
+        const badOrigin = yield* Effect.promise(() =>
+          fetch(`${origin}/api/auth/household/join`, {
+            method: 'POST',
+            headers: {
+              'content-type': 'application/json',
+              origin: 'https://evil.example',
+              authorization: `Bearer ${token}`,
+            },
+            body: JSON.stringify({ inviteCode: 'FOND-ABCDEF' }),
+          }),
+        );
+        expect(badOrigin.status).toBe(403);
+
+        const badContentType = yield* Effect.promise(() =>
+          fetch(`${origin}/api/auth/household/join`, {
+            method: 'POST',
+            headers: {
+              'content-type': 'text/plain',
+              authorization: `Bearer ${token}`,
+            },
+            body: 'inviteCode=FOND-ABCDEF',
+          }),
+        );
+        expect(badContentType.status).toBe(415);
+
+        const statuses: number[] = [];
+        for (let attempt = 0; attempt < 11; attempt += 1) {
+          const res = yield* Effect.promise(() =>
+            fetch(`${origin}/api/auth/household/join`, {
+              method: 'POST',
+              headers: {
+                'content-type': 'application/json',
+                authorization: `Bearer ${token}`,
+              },
+              body: JSON.stringify({ inviteCode: 'FOND-WRONG9' }),
+            }),
+          );
+          statuses.push(res.status);
+        }
+        expect(statuses.slice(0, 10).every((code) => code === 400)).toBe(true);
+        expect(statuses[10]).toBe(429);
+      }),
+    ).pipe(Effect.provide(authTestServer())),
+  );
+});

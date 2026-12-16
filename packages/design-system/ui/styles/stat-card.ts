@@ -53,7 +53,12 @@ export const statCard = stylex.create({
   up: { backgroundColor: 'var(--trend-up-tint)', color: 'var(--trend-up)' },
   down: { backgroundColor: 'var(--trend-down-tint)', color: color.errorFg },
   neutral: { backgroundColor: color.press, color: color.fgMuted },
-  description: { color: color.fgMuted, fontSize: space[3], lineHeight: space[4] },
+  description: {
+    color: color.fgMuted,
+    fontSize: space[3],
+    fontVariantNumeric: 'tabular-nums',
+    lineHeight: space[4],
+  },
   valueSkeleton: {
     width: space[16],
     height: space[8],
@@ -66,6 +71,7 @@ export const statCard = stylex.create({
 export const statCardNative = {
   value: { letterSpacing: 'calc(var(--spacing) * -0.12)', fontVariantNumeric: null },
   change: { fontVariantNumeric: null },
+  description: { fontVariantNumeric: null },
   row: { flexDirection: 'row' },
   details: { flexDirection: 'row' },
 } as const;

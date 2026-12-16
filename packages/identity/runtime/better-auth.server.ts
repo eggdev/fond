@@ -14,10 +14,11 @@ import { bearer } from 'better-auth/plugins/bearer';
 import { Effect, Layer, Option } from 'effect';
 import { SecureRandom } from 'effect/crypto';
 
-export const defaultAppleBundleIds: ReadonlyArray<string> = [
-  'dev.eggdev.fond',
-  'dev.eggdev.fond.dev',
-];
+export const productionAppleBundleIds: ReadonlyArray<string> = ['dev.eggdev.fond'];
+
+export const devAppleBundleIds: ReadonlyArray<string> = ['dev.eggdev.fond', 'dev.eggdev.fond.dev'];
+
+export const defaultAppleBundleIds: ReadonlyArray<string> = productionAppleBundleIds;
 
 export type AuthAppleConfig = {
   readonly clientId?: string | undefined;
@@ -112,11 +113,12 @@ function defaultTrustedOrigins(baseURL?: string, allowLocalhost = true): string[
   return origins;
 }
 
-function resolveAppleOptions(apple?: AuthAppleConfig) {
+function resolveAppleOptions(apple?: AuthAppleConfig, allowLocalhost = true) {
+  const fallbackBundleIds = allowLocalhost ? devAppleBundleIds : productionAppleBundleIds;
   const bundleIds =
     apple?.appBundleIdentifiers && apple.appBundleIdentifiers.length > 0
       ? [...apple.appBundleIdentifiers]
-      : [...defaultAppleBundleIds];
+      : [...fallbackBundleIds];
   const primaryBundleId = bundleIds[0] ?? 'dev.eggdev.fond';
   const clientId = apple?.clientId?.trim() || undefined;
   const clientSecret = apple?.clientSecret?.trim() || undefined;
@@ -157,7 +159,7 @@ export function AuthBetterAuth(config: AuthConfig) {
         (db) => Effect.sync(() => db.close()),
       );
 
-      const appleOptions = resolveAppleOptions(config.apple);
+      const appleOptions = resolveAppleOptions(config.apple, config.allowLocalhostOrigins ?? true);
 
       const auth = betterAuth({
         database: sqlite,

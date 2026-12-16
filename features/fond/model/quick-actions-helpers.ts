@@ -1,10 +1,9 @@
 import * as PantryState from '@features/fond/model/pantry-state';
 import type * as Types from '@features/fond/model/quick-actions-types';
+import * as TodayClock from '@features/fond/model/today-clock-query';
 import type { HouseholdProfile, ShoppingListItem } from '@repo/fond/contract/fond';
 import { Array } from 'effect';
 import { AsyncResult } from 'effect/reactivity';
-
-const FALLBACK_TODAY = '2026-12-15';
 
 export const EMPTY_PHOTO = {
   photoBase64: null,
@@ -99,7 +98,7 @@ export function deriveQuickActionsContext(
   const openShoppingCount = shoppingItems.filter((item) => !item.checked).length;
   const todayDate = AsyncResult.isSuccess(queries.clock)
     ? queries.clock.value.todayDate
-    : FALLBACK_TODAY;
+    : TodayClock.fallbackLocalClock().todayDate;
   const preferred = model.selectedProfileId || propProfileId || '';
   const activeProfileId = PantryState.resolveActiveProfileId(preferred, profiles);
   const activeProfile =

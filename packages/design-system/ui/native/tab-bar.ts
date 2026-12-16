@@ -61,28 +61,55 @@ function hasFondNativeTabBar(): boolean {
   return config !== null && config !== undefined;
 }
 
+/** Standard iOS home-indicator bottom inset when keyWindow safe-area insets are not ready yet on cold start. */
+const FALLBACK_IOS_BOTTOM_INSET = 34;
+const NATIVE_TAB_BAR_BASE_HEIGHT = 49;
+const NATIVE_TAB_BAR_MIN_HEIGHT = 72;
+
+let lastMeasuredBottomInset: number | null = null;
+
+function readRawNativeInsets(): globalThis.Record<string, unknown> | undefined {
+  const modules = getExpoObject()?.['modules'];
+  if (!isRecord(modules)) {
+    return undefined;
+  }
+  const fondNative = modules['FondNative'];
+  if (!isRecord(fondNative)) {
+    return undefined;
+  }
+  const insetsFn = fondNative['insets'];
+  if (typeof insetsFn !== 'function') {
+    return undefined;
+  }
+  const insets: unknown = Reflect.apply(insetsFn, fondNative, []);
+  return isRecord(insets) ? insets : undefined;
+}
+
+function readNonNegativeInset(value: unknown): number | null {
+  return typeof value === 'number' && Number.isFinite(value) && value >= 0 ? value : null;
+}
+
 function readBottomInset(): number {
+  const fallback = lastMeasuredBottomInset ?? FALLBACK_IOS_BOTTOM_INSET;
   try {
-    const modules = getExpoObject()?.['modules'];
-    if (!isRecord(modules)) {
-      return 0;
+    const insets = readRawNativeInsets();
+    if (!insets) {
+      return fallback;
     }
-    const fondNative = modules['FondNative'];
-    if (!isRecord(fondNative)) {
-      return 0;
+    const top = readNonNegativeInset(insets['top']) ?? 0;
+    const bottom = readNonNegativeInset(insets['bottom']);
+    if (bottom === null) {
+      return fallback;
     }
-    const insetsFn = fondNative['insets'];
-    if (typeof insetsFn !== 'function') {
-      return 0;
+    // Before iOS attaches keyWindow on cold start, safeAreaInsets returns all zeros.
+    // Keep the home-indicator fallback until the window reports a real status-bar or bottom inset.
+    if (bottom === 0 && top === 0) {
+      return fallback;
     }
-    const insets: unknown = Reflect.apply(insetsFn, fondNative, []);
-    if (!isRecord(insets)) {
-      return 0;
-    }
-    const { bottom } = insets;
-    return typeof bottom === 'number' && Number.isFinite(bottom) && bottom >= 0 ? bottom : 0;
+    lastMeasuredBottomInset = bottom;
+    return bottom;
   } catch {
-    return 0;
+    return fallback;
   }
 }
 
@@ -157,7 +184,10 @@ function renderNativeLiquidGlassTabBar<M>(
     ...(actionMessage === undefined ? {} : { action: () => actionMessage }),
   };
 
-  const height = Math.max(72, 49 + readBottomInset());
+  const height = Math.max(
+    NATIVE_TAB_BAR_MIN_HEIGHT,
+    NATIVE_TAB_BAR_BASE_HEIGHT + readBottomInset(),
+  );
 
   return View.withFields(nativeTabBarBase, {
     elementProps: {

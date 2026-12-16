@@ -1,4 +1,4 @@
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
 
 import * as FondSchemas from '@repo/fond/runtime/fond-schemas.server';
@@ -11,7 +11,7 @@ import type {
   FondProgram,
   FondRecipe,
 } from '@repo/fond/service/catalog';
-import { Effect, Schema } from 'effect';
+import { Clock, Effect, Schema } from 'effect';
 
 export class FondFileError extends Schema.TaggedError<FondFileError>()('FondFileError', {
   path: Schema.String,
@@ -125,6 +125,56 @@ function readOptionalJsonFile<A>(
   return readJsonFile(filePath, schema);
 }
 
+type CachedCatalog = {
+  readonly root: string;
+  readonly fingerprint: string;
+  readonly payload: FondCatalogPayload;
+};
+
+let catalogCache: CachedCatalog | null = null;
+
+function statStamp(filePath: string): string {
+  if (!existsSync(filePath)) {
+    return `${filePath}:missing`;
+  }
+  const info = statSync(filePath);
+  return `${filePath}:${info.mtimeMs}:${info.size}`;
+}
+
+function directoryStamps(dirPath: string): ReadonlyArray<string> {
+  if (!existsSync(dirPath)) {
+    return [`${dirPath}:missing`];
+  }
+  const dirInfo = statSync(dirPath);
+  const files = readdirSync(dirPath)
+    .filter((name) => name.endsWith('.json'))
+    .toSorted();
+  return [
+    `${dirPath}:${dirInfo.mtimeMs}`,
+    ...files.map((name) => statStamp(path.join(dirPath, name))),
+  ];
+}
+
+function computeCatalogFingerprint(root: string): Effect.Effect<string, FondFileError> {
+  return Effect.try({
+    try: () =>
+      [
+        statStamp(path.join(root, 'nutrition', 'data', 'ingredients.json')),
+        statStamp(path.join(root, 'nutrition', 'data', 'concepts.json')),
+        statStamp(path.join(root, 'nutrition', 'data', 'shelf_life.json')),
+        ...directoryStamps(path.join(root, 'nutrition', 'data', 'recipes')),
+        ...directoryStamps(path.join(root, 'fitness', 'programs')),
+        statStamp(path.join(root, 'nutrition', 'kitchen', 'pantry.json')),
+        statStamp(path.join(root, 'blueprint', 'data', 'profiles.json')),
+      ].join('|'),
+    catch: (cause) =>
+      new FondFileError({
+        path: root,
+        reason: cause instanceof Error ? cause.message : String(cause),
+      }),
+  });
+}
+
 /** Loads Fond's real ingredients, concepts, recipes, programs, shelf life, pantry and profiles snapshots. */
 export function loadFondCatalog(): Effect.Effect<FondCatalogPayload, FondFileError> {
   return Effect.gen(function* () {
@@ -135,6 +185,15 @@ export function loadFondCatalog(): Effect.Effect<FondCatalogPayload, FondFileErr
         reason:
           'Could not locate nutrition/data/ingredients.json from FOND_DATA_ROOT or repo root.',
       });
+    }
+
+    const fingerprint = yield* computeCatalogFingerprint(root);
+    if (
+      catalogCache !== null &&
+      catalogCache.root === root &&
+      catalogCache.fingerprint === fingerprint
+    ) {
+      return catalogCache.payload;
     }
 
     const ingredientsDoc = yield* readJsonFile(
@@ -174,7 +233,7 @@ export function loadFondCatalog(): Effect.Effect<FondCatalogPayload, FondFileErr
     const pantrySnapshot: ReadonlyArray<FondPantrySnapshotLot> = pantryDoc.lots;
     const profilesSnapshot: ReadonlyArray<FondProfileSnapshot> = profilesDoc.profiles;
 
-    return {
+    const payload: FondCatalogPayload = {
       ingredients,
       concepts,
       recipes,
@@ -183,6 +242,8 @@ export function loadFondCatalog(): Effect.Effect<FondCatalogPayload, FondFileErr
       pantrySnapshot,
       profilesSnapshot,
     };
+    catalogCache = { root, fingerprint, payload };
+    return payload;
   });
 }
 
@@ -201,9 +262,21 @@ function formatIcsDate(date: Date): string {
   return `${year}${month}${day}`;
 }
 
-function buildCalendarFromCatalog(catalog: FondCatalogPayload): string {
+function currentWeekMondayUtc(nowMs: number): Date {
+  const now = new Date(nowMs);
+  const utcDay = now.getUTCDay();
+  const daysSinceMonday = utcDay === 0 ? 6 : utcDay - 1;
+  return new Date(
+    Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() - daysSinceMonday),
+  );
+}
+
+function buildCalendarFromCatalog(catalog: FondCatalogPayload, nowMs: number): string {
   const programById = new Map(catalog.programs.map((program) => [program.id, program]));
-  const monday = new Date('2026-12-14T00:00:00.000Z');
+  const monday = currentWeekMondayUtc(nowMs);
+  const sunday = new Date(monday.getTime() + 6 * 86_400_000);
+  const mondayDate = formatIcsDate(monday);
+  const sundayDate = formatIcsDate(sunday);
   const lines: string[] = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
@@ -255,8 +328,8 @@ function buildCalendarFromCatalog(catalog: FondCatalogPayload): string {
   lines.push(
     'BEGIN:VEVENT',
     'UID:fond-weekly-meal-ballot@fond.local',
-    'DTSTAMP:20261214T070000Z',
-    'DTSTART;VALUE=DATE:20261220',
+    `DTSTAMP:${mondayDate}T070000Z`,
+    `DTSTART;VALUE=DATE:${sundayDate}`,
     'RRULE:FREQ=WEEKLY;BYDAY=SU',
     'SUMMARY:Fond: Weekly Meal Ballot & Grocery Prep',
     `DESCRIPTION:${escapeIcsText(`Vote on weekly meals from ${catalog.recipes.length} Fond recipes and review pantry lots.`)}`,
@@ -289,6 +362,7 @@ export function loadFondCalendarIcs(): Effect.Effect<string, FondFileError> {
       });
     }
     const catalog = yield* loadFondCatalog();
-    return buildCalendarFromCatalog(catalog);
+    const nowMs = yield* Clock.currentTimeMillis;
+    return buildCalendarFromCatalog(catalog, nowMs);
   });
 }

@@ -1,12 +1,13 @@
 import { OpenAuth } from '@features/auth/gate';
 import * as Pages from '@features/auth/web/pages';
 import * as FondMessages from '@features/fond/model/fond-messages';
-import * as WebPages from '@features/notes/web/pages';
 import { AppRoute } from '@repo/application/ui/routes';
 import { appShortcuts } from '@repo/application/ui/shortcuts';
 import * as WebAlert from '@repo/design-system/ui/web/alert';
 import { button } from '@repo/design-system/ui/web/button';
 import { emptyState } from '@repo/design-system/ui/web/empty-state';
+import { icon as uiIcon } from '@repo/design-system/ui/web/icon';
+import { iconButton } from '@repo/design-system/ui/web/icon-button';
 import { screen } from '@repo/design-system/ui/web/screen';
 import { skeleton } from '@repo/design-system/ui/web/skeleton';
 import * as AuthTypes from '@repo/identity/types/auth';
@@ -15,6 +16,7 @@ import { Effect, Layer, Option, Schema } from 'effect';
 import { AsyncResult } from 'effect/reactivity';
 import { Command, Component, Head, Router, UiSchema } from 'effect/ui';
 import { Html, HtmlSubscription } from 'effect/ui/html';
+import { X } from 'lucide';
 
 import { LoadSession } from '@/src/load-session';
 import * as Navigation from '@/src/navigation';
@@ -43,18 +45,26 @@ const fondLoading = <M>(h: Html.H<M>) =>
 
 function fondPage<M>(
   h: Html.H<M>,
-  onRetry: M,
-  section: Navigation.WorkspaceSection,
-  onSignIn: M,
-  initialPantryTab: FondMessages.PantryTabType | null,
+  options: {
+    readonly onRetry: M;
+    readonly section: Navigation.WorkspaceSection;
+    readonly onSignIn: M;
+    readonly onSelectProfile: (profileId: string) => M;
+    readonly initialPantryTab: FondMessages.PantryTabType | null;
+    readonly activeProfileId: string | null;
+  },
 ) {
   return FondScreen(h, {
     key: 'fond',
     props: {
-      section,
-      ...(initialPantryTab === null ? {} : { initialPantryTab }),
+      section: options.section,
+      ...(options.initialPantryTab === null ? {} : { initialPantryTab: options.initialPantryTab }),
+      ...(options.activeProfileId === null ? {} : { activeProfileId: options.activeProfileId }),
     },
-    onEmit: { RequestedSignIn: () => onSignIn },
+    onEmit: {
+      RequestedSignIn: () => options.onSignIn,
+      SelectedProfile: ({ profileId }) => options.onSelectProfile(profileId),
+    },
     fallback: (result) =>
       AsyncResult.isFailure(result)
         ? screen(h).children(
@@ -63,16 +73,30 @@ function fondPage<M>(
               title: 'Could not load Fond',
               className: 'max-w-md',
             }),
-            button(h, { label: 'Retry', variant: 'secondary', size: 'sm', onPress: onRetry }),
+            button(h, {
+              label: 'Retry',
+              variant: 'secondary',
+              size: 'sm',
+              onPress: options.onRetry,
+            }),
           )
         : fondLoading(h),
   });
 }
 
-const Gallery = Component.lazy('ComponentGallery', async () => {
-  const { Gallery: loaded } = await import('@/src/gallery');
-  return loaded;
-});
+const Gallery = import.meta.env.DEV
+  ? Component.lazy('ComponentGallery', async () => {
+      const { Gallery: loaded } = await import('@/src/gallery');
+      return loaded;
+    })
+  : null;
+
+const NotesScreen = import.meta.env.DEV
+  ? Component.lazy('NotesScreen', async () => {
+      const feature = await import('@features/notes/web/notes-screen');
+      return feature.NotesScreen;
+    })
+  : null;
 
 /** The gallery in its own shape while its code loads: the title, the summary and a grid of cards. */
 const galleryLoading = <M>(h: Html.H<M>) =>
@@ -84,13 +108,31 @@ const galleryLoading = <M>(h: Html.H<M>) =>
       skeleton(h, { height: 10, width: 80, className: 'max-w-full' }),
       skeleton(h, { height: 5, width: 144, className: 'max-w-full' }),
       h.div
-        .class('grid grid-cols-1 gap-4 pt-4 @2xl:grid-cols-2 @5xl:grid-cols-3')
+        .class('grid grid-cols-1 gap-4 pt-4 @xl:grid-cols-2 @4xl:grid-cols-3')
         .children(
           [0, 1, 2, 3, 4, 5].map((index) => skeleton(h, { height: 40 }).key(String(index))),
         ),
     );
 
+const notFoundPage = <M>(h: Html.H<M>) =>
+  screen(h).children(
+    emptyState(h, {
+      headingLevel: 1,
+      title: 'Page not found',
+      description: 'The link may be outdated or the route does not exist.',
+      action: button(h, {
+        label: 'Go home',
+        variant: 'primary',
+        size: 'sm',
+        element: h.a.attr('href', AppRoute.Home.href()),
+      }),
+    }),
+  );
+
 function gallery<M>(h: Html.H<M>, onRetry: M, name?: string) {
+  if (Gallery === null) {
+    return notFoundPage(h);
+  }
   return Gallery(h, {
     props: { name },
     fallback: (result) =>
@@ -104,6 +146,27 @@ function gallery<M>(h: Html.H<M>, onRetry: M, name?: string) {
             button(h, { label: 'Retry', variant: 'secondary', size: 'sm', onPress: onRetry }),
           )
         : galleryLoading(h),
+  });
+}
+
+function devNotesPage<M>(h: Html.H<M>, space: string | undefined) {
+  if (NotesScreen === null) {
+    return notFoundPage(h);
+  }
+  const spaceId = space?.trim() || 'general';
+  return NotesScreen(h, {
+    key: spaceId,
+    props: { spaceId },
+    fallback: (result) =>
+      AsyncResult.isFailure(result)
+        ? screen(h).children(
+            WebAlert.alert(h, {
+              variant: 'destructive',
+              title: 'Could not load notes',
+              description: 'Reload the app to try again.',
+            }),
+          )
+        : fondLoading(h),
   });
 }
 
@@ -123,7 +186,9 @@ const AppMessage = UiSchema.TaggedEnum({
   ChangedRoute: { route: AppRoute },
   LoadedSession: { user: Schema.Option(AuthTypes.AuthUser) },
   SelectedSection: { section: Navigation.WorkspaceSection },
+  SelectedProfile: { profileId: Schema.String },
   RequestedPantryTab: { tab: FondMessages.PantryTabSchema },
+  DismissedReports: { key: Schema.String },
   ClickedGallery: {},
   ClickedQuickActions: {},
   ClickedReload: {},
@@ -148,6 +213,8 @@ export const App = Html.component({
     user: Schema.Option(AuthTypes.AuthUser),
     quickActionsOpenSeq: Schema.Number,
     pantryTab: Schema.NullOr(FondMessages.PantryTabSchema),
+    activeProfileId: Schema.NullOr(Schema.String),
+    dismissedReportsKey: Schema.NullOr(Schema.String),
   }),
   message: AppMessage,
 })
@@ -158,6 +225,8 @@ export const App = Html.component({
         user: Option.none(),
         quickActionsOpenSeq: 0,
         pantryTab: null,
+        activeProfileId: null,
+        dismissedReportsKey: null,
       }).run(LoadSession.make().pipe(Command.map((user) => AppMessage.LoadedSession({ user })))),
     update: {
       ChangedRoute: ($, { route }) => $.evolve({ route }),
@@ -166,11 +235,16 @@ export const App = Html.component({
         $.evolve({ pantryTab: null }).run(
           Router.push(AppRoute, Navigation.routeForSection(section)).pipe(Command.asNoop),
         ),
+      SelectedProfile: ($, { profileId }) => $.evolve({ activeProfileId: profileId }),
       RequestedPantryTab: ($, { tab }) =>
         $.evolve({ pantryTab: tab }).run(
           Router.push(AppRoute, AppRoute.Pantry()).pipe(Command.asNoop),
         ),
-      ClickedGallery: ($) => $.run(Router.push(AppRoute, AppRoute.Gallery()).pipe(Command.asNoop)),
+      DismissedReports: ($, { key }) => $.evolve({ dismissedReportsKey: key }),
+      ClickedGallery: ($) =>
+        import.meta.env.DEV
+          ? $.run(Router.push(AppRoute, AppRoute.Gallery()).pipe(Command.asNoop))
+          : $.model,
       ClickedQuickActions: ($) =>
         $.evolve({ quickActionsOpenSeq: $.model.quickActionsOpenSeq + 1, pantryTab: null }),
       ClickedReload: ($) => $.run(ReloadPage.make()),
@@ -193,54 +267,70 @@ export const App = Html.component({
       ]),
     ],
     head: ({ model }) => [Head.title(Navigation.titleFor(model.route))],
-    view: (h, { route, user, quickActionsOpenSeq, pantryTab }) => {
+    view: (
+      h,
+      { route, user, quickActionsOpenSeq, pantryTab, activeProfileId, dismissedReportsKey },
+    ) => {
       const onReload = AppMessage.ClickedReload();
       const onSignIn = AppMessage.ClickedSignIn();
       const onOpenQuickActions = AppMessage.ClickedQuickActions();
       const onSelectSection = (section: Navigation.WorkspaceSection) =>
         AppMessage.SelectedSection({ section });
+      const onSelectProfile = (profileId: string) => AppMessage.SelectedProfile({ profileId });
+      const sectionPage = (section: Navigation.WorkspaceSection) =>
+        fondPage(h, {
+          onRetry: onReload,
+          section,
+          onSignIn,
+          onSelectProfile,
+          initialPantryTab: pantryTab,
+          activeProfileId,
+        });
 
       const content = AppRoute.match(route, {
-        Home: () => fondPage(h, onReload, 'today', onSignIn, pantryTab),
-        Today: () => fondPage(h, onReload, 'today', onSignIn, pantryTab),
-        Pantry: () => fondPage(h, onReload, 'pantry', onSignIn, pantryTab),
-        Fond: () => fondPage(h, onReload, 'pantry', onSignIn, pantryTab),
-        Meals: () => fondPage(h, onReload, 'meals', onSignIn, pantryTab),
-        Train: () => fondPage(h, onReload, 'train', onSignIn, pantryTab),
-        Account: () => fondPage(h, onReload, 'account', onSignIn, pantryTab),
-        Gallery: () => gallery(h, onReload),
-        GalleryDemo: ({ params }) => gallery(h, onReload, params.name),
-        Notes: ({ search }) => WebPages.notesPage(h, search.space),
+        Home: () => sectionPage('today'),
+        Today: () => sectionPage('today'),
+        Pantry: () => sectionPage('pantry'),
+        Fond: () => sectionPage('pantry'),
+        Meals: () => sectionPage('meals'),
+        Train: () => sectionPage('train'),
+        Account: () => sectionPage('account'),
+        Gallery: () => (import.meta.env.DEV ? gallery(h, onReload) : notFoundPage(h)),
+        GalleryDemo: ({ params }) =>
+          import.meta.env.DEV ? gallery(h, onReload, params.name) : notFoundPage(h),
+        Notes: ({ search }) =>
+          import.meta.env.DEV ? devNotesPage(h, search.space) : notFoundPage(h),
         SignIn: () => Pages.signInPage(h),
         SignUp: () => Pages.signUpPage(h),
-        NotFound: () =>
-          screen(h).children(
-            emptyState(h, {
-              title: 'Page not found',
-              description: 'The link may be outdated or the route does not exist.',
-              action: button(h, {
-                label: 'Go home',
-                variant: 'primary',
-                size: 'sm',
-                element: h.a.attr('href', AppRoute.Home.href()),
-              }),
-            }),
-          ),
+        NotFound: () => notFoundPage(h),
       });
 
       const reports = AsyncResult.match(h.queries.reports, {
         onInitial: () => null,
         onFailure: () => null,
-        onSuccess: ({ value }) =>
-          value.length > 0
-            ? h.div
-                .attr('role', 'alert')
-                .class(
-                  'fixed right-4 bottom-4 left-4 z-50 ml-auto max-w-md rounded-surface border border-line bg-surface-raised px-4 py-3 text-label text-fg shadow-raised',
-                )
-                .style({ bottom: 'max(1rem, env(safe-area-inset-bottom))' })
-                .children(value.join(' '))
-            : undefined,
+        onSuccess: ({ value }) => {
+          if (value.length === 0) {
+            return null;
+          }
+          const reportKey = value.join('\n');
+          if (dismissedReportsKey === reportKey) {
+            return null;
+          }
+          return h.div
+            .attr('role', 'alert')
+            .class(
+              'fixed right-4 bottom-safe-tab left-4 z-50 ml-auto flex max-w-md items-start justify-between gap-2 rounded-surface border border-line bg-surface-raised px-4 py-3 text-label text-fg shadow-raised desktop:bottom-4',
+            )
+            .children(
+              h.span.class('min-w-0 flex-1').children(value.join(' ')),
+              iconButton(h, {
+                variant: 'ghost',
+                size: 'sm',
+                ariaLabel: 'Dismiss alert',
+                onPress: AppMessage.DismissedReports({ key: reportKey }),
+              }).children(uiIcon(h, { icon: X, size: 16 })),
+            );
+        },
       });
 
       if (Navigation.isStandaloneRoute(route)) {
@@ -249,7 +339,7 @@ export const App = Html.component({
           .children(
             route._tag !== 'GalleryDemo' && skipLink(h),
             reports,
-            h.div.id('main').children(content),
+            h.div.id('main').attr('tabindex', '-1').children(content),
           );
       }
 
@@ -269,12 +359,19 @@ export const App = Html.component({
           .class('flex min-w-0 flex-1 flex-col')
           .children(
             Navigation.webHeader(h, navOptions),
-            h.div.id('main').class('min-w-0 flex-1 pb-20 desktop:pb-0').children(content),
+            h.div
+              .id('main')
+              .attr('tabindex', '-1')
+              .class('min-w-0 flex-1 pb-safe-tab desktop:pb-8')
+              .children(content),
             Navigation.webTabBar(h, route, onSelectSection, onOpenQuickActions),
           ),
         QuickActions.WebQuickActions(h, {
           key: 'quick-actions',
-          props: { openSeq: quickActionsOpenSeq },
+          props: {
+            openSeq: quickActionsOpenSeq,
+            ...(activeProfileId === null ? {} : { activeProfileId }),
+          },
           onEmit: {
             RequestedAccount: () => AppMessage.SelectedSection({ section: 'account' }),
             RequestedShoppingList: () => AppMessage.RequestedPantryTab({ tab: 'shopping' }),

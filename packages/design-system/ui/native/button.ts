@@ -52,7 +52,14 @@ export function button<M>(h: ThemedH<M>, options: ButtonOptions<M, Target<M>> = 
   const disabled = options.loading === true || options.disabled === true;
   const look = ButtonFace.buttonLook(options, variant);
   const { failed } = look;
-  const compact = options.small === true || size === 'sm' || size === 'iconSmall';
+  const hitSlopBySize = {
+    sm: { top: 8, bottom: 8, left: 8, right: 8 },
+    iconSmall: { top: 8, bottom: 8, left: 8, right: 8 },
+    regular: { top: 4, bottom: 4, left: 4, right: 4 },
+    icon: { top: 4, bottom: 4, left: 4, right: 4 },
+    lg: { top: 2, bottom: 2, left: 2, right: 2 },
+  } as const;
+  const hitSlop = options.small === true ? hitSlopBySize.sm : hitSlopBySize[size];
   const target = options.element ?? h.view;
   const { face, shown, resting, onPress } = ButtonFace.buttonState(options);
   const baseControl = (
@@ -70,9 +77,7 @@ export function button<M>(h: ThemedH<M>, options: ButtonOptions<M, Target<M>> = 
     .prop('accessibilityLiveRegion', face.live ? 'polite' : undefined)
     .style(viewStyle(styles, variant, size, look))
     .prop('accessibilityState', { disabled: disabled || resting, busy: options.loading === true });
-  const control = compact
-    ? baseControl.prop('hitSlop', { top: 8, bottom: 8, left: 8, right: 8 })
-    : baseControl;
+  const control = baseControl.prop('hitSlop', hitSlop);
   const textStyle = {
     ...styles.base.text,
     ...styles[variant].text,

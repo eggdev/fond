@@ -6,7 +6,7 @@ import { copy } from '@repo/design-system/ui/native/styles/copy.stylex';
 import * as Theme from '@repo/design-system/ui/native/theme';
 import { Schema } from 'effect';
 import { UiSchema } from 'effect/ui';
-import { Check, Copy } from 'lucide';
+import { Check, CircleAlert, Copy } from 'lucide';
 
 const CopyEvents = UiSchema.TaggedEnum({ Clicked: {} });
 export const NativeCopyControl = Native.component({
@@ -18,6 +18,7 @@ export const NativeCopyControl = Native.component({
     label: Schema.String,
     copyLabel: Schema.String,
     copiedLabel: Schema.String,
+    failedLabel: Schema.optional(Schema.String),
     mode: Schema.Literals(['button', 'input']),
     id: Schema.String,
     writeText: Schema.optional(CopyState.ClipboardWriter),
@@ -29,7 +30,7 @@ export const NativeCopyControl = Native.component({
   events: CopyEvents,
   reads: Theme.nativeThemeReads,
 }).make({
-  init: () => ({ copied: false, generation: 0 }),
+  init: () => ({ copied: false, failed: false, generation: 0 }),
   update: {
     Pressed: ($) =>
       $.props.disabled
@@ -40,18 +41,26 @@ export const NativeCopyControl = Native.component({
               writeText: $.props.writeText,
             }),
           ),
-    Copied: ($) => $.evolve({ copied: true, generation: $.model.generation + 1 }),
-    Failed: ($) => $.model,
+    Copied: ($) => $.evolve({ copied: true, failed: false, generation: $.model.generation + 1 }),
+    Failed: ($) => $.evolve({ copied: false, failed: true, generation: $.model.generation + 1 }),
     Reset: ($, { generation }) =>
-      generation === $.model.generation ? $.evolve({ copied: false }) : $.model,
+      generation === $.model.generation ? $.evolve({ copied: false, failed: false }) : $.model,
   },
   subscriptions: ({ model, props }) => CopyState.copySubscriptions(model, props.timeout),
   view: (h, model) => {
     const styles = copy(h.reads.theme);
     const { copiedLabel, copyLabel: inputCopyLabel } = h.props;
+    const failedLabel = h.props.failedLabel ?? 'Copy failed';
     let copyLabel = h.props.label;
+    let glyph = Copy;
+    let glyphColor = h.reads.theme.fgMuted;
     if (model.copied) {
       copyLabel = copiedLabel;
+      glyph = Check;
+    } else if (model.failed) {
+      copyLabel = failedLabel;
+      glyph = CircleAlert;
+      glyphColor = h.reads.theme.errorFg;
     } else if (h.props.mode === 'input') {
       copyLabel = inputCopyLabel;
     }
@@ -62,11 +71,11 @@ export const NativeCopyControl = Native.component({
       .prop('accessible', true)
       .prop('accessibilityRole', 'button')
       .prop('accessibilityLabel', copyLabel)
+      .prop('accessibilityLiveRegion', model.copied || model.failed ? 'polite' : undefined)
       .prop('accessibilityState', { disabled: h.props.disabled })
+      .prop('hitSlop', { top: 6, right: 6, bottom: 6, left: 6 })
       .style(styles.button.view)
-      .children(
-        icon(h, { icon: model.copied ? Check : Copy, size: 14, color: h.reads.theme.fgMuted }),
-      );
+      .children(icon(h, { icon: glyph, size: 14, color: glyphColor }));
     if (h.props.className !== undefined && h.props.mode === 'button') {
       trigger = trigger.prop('className', h.props.className);
     }

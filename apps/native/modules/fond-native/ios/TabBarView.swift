@@ -176,10 +176,16 @@ final class TabBarView: ExpoView, UITabBarControllerDelegate, UITabBarDelegate {
     }
 
     if let selected,
-      let matching = tabController.tabs.first(where: { !($0 is UISearchTab) && $0.identifier == selected }),
-      tabController.selectedTab !== matching
+      let matching = tabController.tabs.first(where: { !($0 is UISearchTab) && $0.identifier == selected })
     {
-      tabController.selectedTab = matching
+      tabController.tabBar.tintColor = nil
+      if tabController.selectedTab !== matching {
+        tabController.selectedTab = matching
+      }
+    } else {
+      // Non-tab routes such as Account keep the bar mounted without highlighting a stale tab.
+      tabController.tabBar.tintColor =
+        tabController.tabBar.unselectedItemTintColor ?? .secondaryLabel
     }
   }
 
@@ -216,9 +222,11 @@ final class TabBarView: ExpoView, UITabBarControllerDelegate, UITabBarDelegate {
   }
 
   private func syncFallbackSelection(_ bar: UITabBar) {
-    guard let selected, let barItems = bar.items else { return }
-    if let match = barItems.first(where: { fallbackKeys[$0.tag] == selected }) {
+    guard let barItems = bar.items else { return }
+    if let selected, let match = barItems.first(where: { fallbackKeys[$0.tag] == selected }) {
       bar.selectedItem = match
+    } else {
+      bar.selectedItem = nil
     }
   }
 

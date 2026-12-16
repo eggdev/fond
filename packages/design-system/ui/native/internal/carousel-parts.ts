@@ -57,7 +57,8 @@ export function carouselControl<M>(
     variant: options?.variant ?? 'secondary',
     size: options?.size ?? 'icon',
   });
-  const extent = styles[size].view.height ?? 0;
+  const sizeView = styles[size].view;
+  const extent = ('height' in sizeView ? sizeView.height : sizeView.minHeight) ?? 0;
   const tone = styles[variant];
   return h.view
     .style({ ...edge.control.view, ...edge[side].view, marginTop: -extent / 2 })

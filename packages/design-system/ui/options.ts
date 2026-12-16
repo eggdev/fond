@@ -57,7 +57,43 @@ export type ButtonOptions<M, Element = never> = ButtonResult & {
   readonly small?: boolean;
   /** Optional keyboard shortcut hint shown in the button tooltip and `aria-keyshortcuts`. */
   readonly shortcut?: string;
+  /** Native HTML button type (`"button"` by default). */
+  readonly type?: 'button' | 'submit' | 'reset' | undefined;
 };
+
+export type InputKeyboardType =
+  | 'default'
+  | 'number-pad'
+  | 'decimal-pad'
+  | 'numeric'
+  | 'email-address'
+  | 'phone-pad'
+  | 'url'
+  | 'ascii-capable'
+  | 'ascii-capable-number-pad'
+  | 'numbers-and-punctuation'
+  | 'name-phone-pad'
+  | 'twitter'
+  | 'web-search'
+  | 'visible-password';
+
+export type InputReturnKeyType =
+  | 'done'
+  | 'go'
+  | 'next'
+  | 'search'
+  | 'send'
+  | 'none'
+  | 'previous'
+  | 'default'
+  | 'emergency-call'
+  | 'google'
+  | 'join'
+  | 'route'
+  | 'yahoo'
+  | 'continue';
+
+export type InputAutoCapitalize = 'none' | 'sentences' | 'words' | 'characters';
 
 export type TextFieldOptions<M> = {
   readonly label: string;
@@ -66,6 +102,13 @@ export type TextFieldOptions<M> = {
   readonly maxLength?: number;
   readonly kind?: 'text' | 'email' | 'password';
   readonly disabled?: boolean;
+  readonly keyboardType?: InputKeyboardType | undefined;
+  readonly textContentType?: string | undefined;
+  readonly autoComplete?: string | undefined;
+  readonly autoCorrect?: boolean | undefined;
+  readonly autoCapitalize?: InputAutoCapitalize | undefined;
+  readonly returnKeyType?: InputReturnKeyType | undefined;
+  readonly onSubmit?: ((value: string) => M) | undefined;
 };
 
 /** The options of `TextArea`, declared with its count helper in text-area-options.ts. */
@@ -284,7 +327,7 @@ export type EmptyOptions<Content> = SurfacePartOptions & {
   readonly action?: Content | undefined;
   readonly icon?: Content | undefined;
   /** EmptyState: the title is a heading of this level, for a state that stands for a section. Default: a paragraph. */
-  readonly headingLevel?: 2 | 3 | 4 | undefined;
+  readonly headingLevel?: 1 | 2 | 3 | 4 | undefined;
   /** EmptyState: `error` for a load that failed, in the error colors and spoken at once. Default `neutral`. */
   readonly tone?: 'neutral' | 'error' | undefined;
 };
@@ -324,9 +367,16 @@ export function buttonParts(options: Pick<ButtonOptions<never>, 'size' | 'small'
   return { variant, size: sizes[size] };
 }
 
-export type InputOptions = SurfacePartOptions & {
+export type InputOptions<M = never> = SurfacePartOptions & {
   readonly size?: 'default' | 'sm' | undefined;
   readonly disabled?: boolean | undefined;
+  readonly keyboardType?: InputKeyboardType | undefined;
+  readonly textContentType?: string | undefined;
+  readonly autoComplete?: string | undefined;
+  readonly autoCorrect?: boolean | undefined;
+  readonly autoCapitalize?: InputAutoCapitalize | undefined;
+  readonly returnKeyType?: InputReturnKeyType | undefined;
+  readonly onSubmit?: ((value: string) => M) | undefined;
 };
 
 export type IconShape = readonly [

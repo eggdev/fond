@@ -888,6 +888,7 @@
             "prop": "variant",
             "values": ["primary", "secondary", "outline", "destructive", "ghost", "link"]
           },
+          { "prop": "type", "values": ["button", "submit", "reset"] },
           { "prop": "small", "values": [] }
         ]
       }
@@ -1152,7 +1153,7 @@
       "components": {
         "empty": [
           { "prop": "tone", "values": ["neutral", "error"] },
-          { "prop": "headingLevel", "values": ["2", "3", "4"] }
+          { "prop": "headingLevel", "values": ["1", "2", "3", "4"] }
         ]
       }
     },
@@ -1162,7 +1163,7 @@
       "components": {
         "emptyState": [
           { "prop": "tone", "values": ["neutral", "error"] },
-          { "prop": "headingLevel", "values": ["2", "3", "4"] }
+          { "prop": "headingLevel", "values": ["1", "2", "3", "4"] }
         ]
       }
     },
@@ -1346,7 +1347,29 @@
     "@repo/design-system/ui/native/input": {
       "module": "packages/design-system/ui/input",
       "host": "native",
-      "components": { "input": [{ "prop": "size", "values": ["default", "sm"] }] }
+      "components": {
+        "input": [
+          { "prop": "size", "values": ["default", "sm"] },
+          {
+            "prop": "keyboardType",
+            "values": [
+              "default",
+              "number-pad",
+              "decimal-pad",
+              "numeric",
+              "email-address",
+              "phone-pad",
+              "url",
+              "ascii-capable"
+            ]
+          },
+          { "prop": "autoCapitalize", "values": ["none", "sentences", "words", "characters"] },
+          {
+            "prop": "returnKeyType",
+            "values": ["done", "go", "next", "search", "send", "none", "previous", "default"]
+          }
+        ]
+      }
     },
     "@repo/design-system/ui/native/input-copy": {
       "module": "packages/design-system/ui/input-copy",
@@ -2379,7 +2402,29 @@
     "@repo/design-system/ui/native/text-field": {
       "module": "packages/design-system/ui/text-field",
       "host": "native",
-      "components": { "textField": [{ "prop": "kind", "values": ["text", "email", "password"] }] }
+      "components": {
+        "textField": [
+          { "prop": "kind", "values": ["text", "email", "password"] },
+          {
+            "prop": "keyboardType",
+            "values": [
+              "default",
+              "number-pad",
+              "decimal-pad",
+              "numeric",
+              "email-address",
+              "phone-pad",
+              "url",
+              "ascii-capable"
+            ]
+          },
+          { "prop": "autoCapitalize", "values": ["none", "sentences", "words", "characters"] },
+          {
+            "prop": "returnKeyType",
+            "values": ["done", "go", "next", "search", "send", "none", "previous", "default"]
+          }
+        ]
+      }
     },
     "@repo/design-system/ui/native/text-flip": {
       "module": "packages/design-system/ui/text-flip",
@@ -3449,6 +3494,7 @@
             "prop": "variant",
             "values": ["primary", "secondary", "outline", "destructive", "ghost", "link"]
           },
+          { "prop": "type", "values": ["button", "submit", "reset"] },
           { "prop": "small", "values": [] }
         ]
       }
@@ -3713,7 +3759,7 @@
       "components": {
         "empty": [
           { "prop": "tone", "values": ["neutral", "error"] },
-          { "prop": "headingLevel", "values": ["2", "3", "4"] }
+          { "prop": "headingLevel", "values": ["1", "2", "3", "4"] }
         ]
       }
     },
@@ -3723,7 +3769,7 @@
       "components": {
         "emptyState": [
           { "prop": "tone", "values": ["neutral", "error"] },
-          { "prop": "headingLevel", "values": ["2", "3", "4"] }
+          { "prop": "headingLevel", "values": ["1", "2", "3", "4"] }
         ]
       }
     },
@@ -3907,7 +3953,29 @@
     "@repo/design-system/ui/web/input": {
       "module": "packages/design-system/ui/input",
       "host": "web",
-      "components": { "input": [{ "prop": "size", "values": ["default", "sm"] }] }
+      "components": {
+        "input": [
+          { "prop": "size", "values": ["default", "sm"] },
+          {
+            "prop": "keyboardType",
+            "values": [
+              "default",
+              "number-pad",
+              "decimal-pad",
+              "numeric",
+              "email-address",
+              "phone-pad",
+              "url",
+              "ascii-capable"
+            ]
+          },
+          { "prop": "autoCapitalize", "values": ["none", "sentences", "words", "characters"] },
+          {
+            "prop": "returnKeyType",
+            "values": ["done", "go", "next", "search", "send", "none", "previous", "default"]
+          }
+        ]
+      }
     },
     "@repo/design-system/ui/web/input-copy": {
       "module": "packages/design-system/ui/input-copy",
@@ -4926,7 +4994,29 @@
     "@repo/design-system/ui/web/text-field": {
       "module": "packages/design-system/ui/text-field",
       "host": "web",
-      "components": { "textField": [{ "prop": "kind", "values": ["text", "email", "password"] }] }
+      "components": {
+        "textField": [
+          { "prop": "kind", "values": ["text", "email", "password"] },
+          {
+            "prop": "keyboardType",
+            "values": [
+              "default",
+              "number-pad",
+              "decimal-pad",
+              "numeric",
+              "email-address",
+              "phone-pad",
+              "url",
+              "ascii-capable"
+            ]
+          },
+          { "prop": "autoCapitalize", "values": ["none", "sentences", "words", "characters"] },
+          {
+            "prop": "returnKeyType",
+            "values": ["done", "go", "next", "search", "send", "none", "previous", "default"]
+          }
+        ]
+      }
     },
     "@repo/design-system/ui/web/text-flip": {
       "module": "packages/design-system/ui/text-flip",

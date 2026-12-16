@@ -7,6 +7,7 @@ export const copy = (t: NativePalette) =>
   ({
     button: {
       view: {
+        position: 'relative',
         width: NativeTokens.nativeMetrics.spacing * 8,
         height: NativeTokens.nativeMetrics.spacing * 8,
         alignItems: 'center',

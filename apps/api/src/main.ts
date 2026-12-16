@@ -37,6 +37,8 @@ const ActorsPublic: Layer.Layer<Actors> = Layer.succeed(Actors)({
     Effect.die(new TypesSessionEnded.SessionEnded({ code: TypesSessionEnded.sessionEndedCode })),
 });
 
+const MAX_REQUEST_BODY_BYTES = 8 * 1024 * 1024;
+
 /**
  * The composition root of the API. Both development and production run on
  * SQLite (`DATABASE_PATH`, defaulting to `.data/app.sqlite`) for sync and
@@ -72,8 +74,35 @@ const app = (more: ReadonlyArray<TestPackage>) =>
       const explicitBaseURL = yield* Config.option(Config.String('BETTER_AUTH_URL'));
       const portlessURL = yield* Config.option(Config.String('PORTLESS_URL'));
       const port = yield* Config.Port('PORT').pipe(Config.withDefault(4000));
+      const trimmedExplicitSecret = Option.map(explicitSecret, (value) => value.trim());
+      if (Option.isSome(trimmedExplicitSecret) && trimmedExplicitSecret.value.length < 32) {
+        return yield* Effect.fail(
+          new Error('BETTER_AUTH_SECRET must be at least 32 characters when set.'),
+        );
+      }
+      const trimmedExplicitBaseURL = Option.map(explicitBaseURL, (value) => value.trim());
+      if (production) {
+        if (
+          Option.isSome(trimmedExplicitBaseURL) &&
+          !trimmedExplicitBaseURL.value.startsWith('https://')
+        ) {
+          return yield* Effect.fail(
+            new Error('BETTER_AUTH_URL must use https:// when APP_ENV=production.'),
+          );
+        }
+        if (Option.isNone(trimmedExplicitBaseURL)) {
+          yield* Effect.logWarning(
+            'BETTER_AUTH_URL is not set in production; falling back to local HTTP base URL.',
+          );
+        }
+        if (Option.isNone(trimmedExplicitSecret)) {
+          yield* Effect.logWarning(
+            'BETTER_AUTH_SECRET is not set in production; using persisted auth-secret file beside DATABASE_PATH.',
+          );
+        }
+      }
       const baseURL = Option.getOrElse(
-        Option.orElse(explicitBaseURL, () => portlessURL),
+        Option.orElse(trimmedExplicitBaseURL, () => portlessURL),
         () => `http://127.0.0.1:${port}`,
       );
       const syncOrigins = yield* Config.String('SYNC_ORIGINS').pipe(Config.withDefault(''));
@@ -90,19 +119,25 @@ const app = (more: ReadonlyArray<TestPackage>) =>
       const appleClientId = yield* Config.option(Config.String('APPLE_CLIENT_ID'));
       const appleClientSecret = yield* Config.option(Config.String('APPLE_CLIENT_SECRET'));
       const appleBundleIdsRaw = yield* Config.option(Config.String('APPLE_APP_BUNDLE_IDS'));
+      const defaultBundleIds = production
+        ? BetterAuth.productionAppleBundleIds
+        : BetterAuth.devAppleBundleIds;
       const parsedBundleIds = Option.match(appleBundleIdsRaw, {
-        onNone: () => BetterAuth.defaultAppleBundleIds,
+        onNone: () => defaultBundleIds,
         onSome: (raw) => {
           const ids = raw
             .split(',')
             .map((id) => id.trim())
             .filter(Boolean);
-          return ids.length > 0 ? ids : BetterAuth.defaultAppleBundleIds;
+          return ids.length > 0 ? ids : defaultBundleIds;
         },
       });
       const authLayer = BetterAuth.AuthBetterAuth({
         databasePath: authDatabasePath(databasePath),
-        secret: BetterAuth.resolveAuthSecret(databasePath, Option.getOrUndefined(explicitSecret)),
+        secret: BetterAuth.resolveAuthSecret(
+          databasePath,
+          Option.getOrUndefined(trimmedExplicitSecret),
+        ),
         baseURL,
         allowLocalhostOrigins: !production,
         ...(trustedOrigins.length > 0 ? { trustedOrigins } : {}),
@@ -121,7 +156,7 @@ const app = (more: ReadonlyArray<TestPackage>) =>
 
 const http = Layer.unwrap(
   Effect.map(Config.Port('PORT').pipe(Config.withDefault(4000)), (port) =>
-    BunHttpServer.layer({ port }),
+    BunHttpServer.layer({ port, maxRequestBodySize: MAX_REQUEST_BODY_BYTES }),
   ),
 );
 

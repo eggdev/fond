@@ -144,8 +144,9 @@ test('renders desktop sidebar, mobile bottom tabBar, main clearance, and switche
         HtmlLocator.role('navigation', { name: 'Primary navigation' }),
       );
       const main = play.root.get(byId('main'));
-      expect(main.attrs?.['class']).toContain('pb-20');
-      expect(main.attrs?.['class']).toContain('desktop:pb-0');
+      expect(main.attrs?.['tabindex']).toBe('-1');
+      expect(main.attrs?.['class']).toContain('pb-safe-tab');
+      expect(main.attrs?.['class']).toContain('desktop:pb-8');
 
       const tabLinks = linksIn(primaryNav);
       expect(tabLinks.map((node) => node.attrs?.['href'])).toEqual([
@@ -170,7 +171,7 @@ test('renders desktop sidebar, mobile bottom tabBar, main clearance, and switche
         '/meals',
         '/train',
         '/account',
-        '/gallery',
+        ...(import.meta.env['DEV'] ? ['/gallery'] : []),
       ]);
 
       yield* play.fire(primaryTabLink('/pantry'), 'click', plainClick);
@@ -286,8 +287,12 @@ test('opens Quick Actions, renders modern agent composer & markdown receipts, an
         expect(chatText).toContain('Added to your list');
         expect(chatText).not.toContain('**');
         expect(chatText).not.toContain('neon@local');
+        expect(chatText).not.toContain('Gemini 4 Neon');
         expect(Locator.elements(updatedChat).some((node) => node.tag === 'strong')).toBe(true);
         expect(Locator.elements(updatedChat).some((node) => node.tag === 'code')).toBe(true);
+        expect(Locator.elements(updatedChat).some((node) => node.attrs?.['role'] === 'list')).toBe(
+          true,
+        );
 
         yield* play.fire(HtmlLocator.role('button', { name: 'Open list →' }), 'click');
         yield* TestHost.settle;
@@ -331,4 +336,18 @@ test('switches Pantry between In stock and Shopping list and renders Today logge
       expect(text).toContain('No meals logged yet');
     }),
   );
+});
+
+test('gates /gallery and /notes behind DEV and renders NotFound with an h1 heading', async () => {
+  if (import.meta.env['DEV']) {
+    return;
+  }
+  for (const gatedPath of ['/gallery', '/notes', '/does-not-exist']) {
+    await runWithShell(gatedPath, Option.none(), (play) =>
+      Effect.sync(() => {
+        const heading = play.root.get(HtmlLocator.role('heading', { level: 1 }));
+        expect(Locator.textOf(heading)).toContain('Page not found');
+      }),
+    );
+  }
 });

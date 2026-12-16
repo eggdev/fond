@@ -54,3 +54,16 @@ test('development accepts only its own tailnet HTTPS origin at any port', async 
     await from({ APP_ENV: 'development', DEV_TAILNET_HOST: '*.example.ts.net' }),
   ).toBeUndefined();
 });
+
+test('empty or whitespace SYNC_ORIGINS parses as Option.none()', async () => {
+  for (const raw of ['', '   ', ' , , ']) {
+    const parsed = await Effect.runPromise(
+      Origins.syncOrigins.pipe(
+        Effect.provide(
+          ConfigProvider.layer(ConfigProvider.fromEnv({ env: { SYNC_ORIGINS: raw } })),
+        ),
+      ),
+    );
+    expect(Option.isNone(parsed)).toBe(true);
+  }
+});

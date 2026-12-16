@@ -1,12 +1,14 @@
 import * as Types from '@features/fond/model/quick-actions-types';
 import * as NativeTokens from '@repo/design-system/ui/native-tokens';
 import * as NativeAlert from '@repo/design-system/ui/native/alert';
+import * as AlertDialog from '@repo/design-system/ui/native/alert-dialog';
 import { badge } from '@repo/design-system/ui/native/badge';
 import { button } from '@repo/design-system/ui/native/button';
 import { icon as uiIcon } from '@repo/design-system/ui/native/icon';
 import { iconButton } from '@repo/design-system/ui/native/icon-button';
 import { separator } from '@repo/design-system/ui/native/separator';
 import { spinner } from '@repo/design-system/ui/native/spinner';
+import { text } from '@repo/design-system/ui/native/text';
 import { textarea } from '@repo/design-system/ui/native/textarea';
 import type { ThemedH } from '@repo/design-system/ui/native/theme';
 import * as Typography from '@repo/design-system/ui/native/typography';
@@ -38,8 +40,16 @@ function ghostIcon<M>(
   ariaLabel: string,
   onPress: M,
   size = 18,
+  disabled = false,
 ) {
-  return iconButton(h, { variant: 'ghost', size: 'sm', corners: 'circle', ariaLabel, onPress })
+  return iconButton(h, {
+    variant: 'ghost',
+    size: 'sm',
+    corners: 'circle',
+    ariaLabel,
+    disabled,
+    onPress,
+  })
     .prop('hitSlop', HIT_SLOP)
     .children(uiIcon(h, { icon, size, color: h.reads.theme.fgMuted }));
 }
@@ -68,7 +78,7 @@ function renderChatHeader<M>(
         .children(
           ghostIcon(h, ChevronLeft, 'Back', actions.send(Types.QuickActionsMessage.OpenedMenu())),
           Typography.h4(h).children('Fond'),
-          Typography.muted(h).children('· Neon'),
+          Typography.muted(h).children('· Kitchen assistant'),
         ),
       h.view.style({ flexDirection: 'row', alignItems: 'center', gap: s }).children(
         openShoppingCount > 0 &&
@@ -81,12 +91,42 @@ function renderChatHeader<M>(
             onPress: actions.send(Types.QuickActionsMessage.TappedOpenShoppingList()),
           }),
         hasMessages &&
-          ghostIcon(
-            h,
-            SquarePen,
-            'New chat',
-            actions.send(Types.QuickActionsMessage.ClearedChat()),
-          ),
+          AlertDialog.alertDialog(h, {
+            key: 'confirm-new-chat',
+            view: (d) =>
+              h.view.children(
+                d
+                  .trigger()
+                  .prop('accessibilityLabel', 'New chat')
+                  .prop('hitSlop', HIT_SLOP)
+                  .style({
+                    width: NativeTokens.nativeMetrics.controlHeight - s * 2,
+                    height: NativeTokens.nativeMetrics.controlHeight - s * 2,
+                    borderRadius: NativeTokens.nativeMetrics.radiusPill,
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                  })
+                  .children(uiIcon(h, { icon: SquarePen, size: 18, color: h.reads.theme.fgMuted })),
+                d.content()?.children(
+                  AlertDialog.alertDialogHeader(h).children(
+                    d.title().children('Start a new chat?'),
+                    d.description().children('This clears the current conversation.'),
+                  ),
+                  AlertDialog.alertDialogFooter(h).children(
+                    d
+                      .cancel()
+                      .prop('accessibilityLabel', 'Cancel')
+                      .children(text(h).children('Cancel')),
+                    button(h, {
+                      label: 'New chat',
+                      variant: 'destructive',
+                      size: 'sm',
+                      onPress: actions.send(Types.QuickActionsMessage.ClearedChat()),
+                    }),
+                  ),
+                ),
+              ),
+          }),
         ghostIcon(h, X, 'Close', actions.send(Types.QuickActionsMessage.ClosedSheet())),
       ),
     );
@@ -129,7 +169,7 @@ function renderComposerCard<M>(
                 size: 'sm',
                 dot: true,
               }),
-              ghostIcon(h, X, 'Remove attached photo', clearPhoto, 16),
+              ghostIcon(h, X, 'Remove attached photo', clearPhoto, 16, model.chatSending),
             ),
           textarea(h, { disabled: model.chatSending, borderless: true })
             .value(model.chatDraft)
@@ -153,6 +193,7 @@ function renderComposerCard<M>(
                     'Take photo for Fond Agent',
                     actions.capturePhoto('chat', 'camera'),
                     19,
+                    model.chatSending,
                   ),
                   ghostIcon(
                     h,
@@ -160,6 +201,7 @@ function renderComposerCard<M>(
                     'Choose photo for Fond Agent',
                     actions.capturePhoto('chat', 'library'),
                     19,
+                    model.chatSending,
                   ),
                 ),
               iconButton(h, {
@@ -247,24 +289,22 @@ export function renderQuickActionsMenu<M>(
   h: ThemedH<M>,
   openShoppingCount: number,
   actions: QuickActionsHandlers<M>,
+  drawerTitle: ReturnType<ThemedH<M>['text']['attr']>,
 ) {
   const s = NativeTokens.nativeMetrics.spacing;
-  const { theme } = h.reads;
   const open = (mode: Types.QuickActionSheetModeType) =>
     actions.send(Types.QuickActionsMessage.OpenedSheet({ mode }));
   const shoppingLabel =
     openShoppingCount > 0 ? `Shopping list (${openShoppingCount})` : 'Shopping list';
   const tile = (label: string, name: string, shape: IconOptions['icon'], onPress: M) =>
-    h.view.style({ flex: 1, alignItems: 'center', gap: s * 2, paddingVertical: s * 2 }).children(
-      iconButton(h, {
-        variant: 'secondary',
-        size: 'xl',
-        corners: 'circle',
-        ariaLabel: name,
-        onPress,
-      }).children(uiIcon(h, { icon: shape, size: 22, color: theme.fg })),
-      Typography.small(h).children(label),
-    );
+    button(h, {
+      label,
+      accessibleName: name,
+      icon: shape,
+      variant: 'secondary',
+      size: 'lg',
+      onPress,
+    }).style({ flex: 1 });
   const shoppingMsg = actions.send(Types.QuickActionsMessage.TappedOpenShoppingList());
   const accountMsg = actions.send(Types.QuickActionsMessage.TappedAccount());
   return h.view
@@ -273,7 +313,7 @@ export function renderQuickActionsMenu<M>(
       h.view
         .style({ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' })
         .children(
-          Typography.h4(h).children('Quick actions'),
+          drawerTitle.children('Quick actions'),
           ghostIcon(h, X, 'Close', actions.send(Types.QuickActionsMessage.ClosedSheet())),
         ),
       h.view.style({ gap: s }).children(
@@ -284,7 +324,7 @@ export function renderQuickActionsMenu<M>(
           size: 'lg',
           onPress: open('agent-chat'),
         }),
-        Typography.muted(h).children('Neon · meals, pantry, shopping lists & photos'),
+        Typography.muted(h).children('Kitchen assistant · meals, pantry, shopping lists & photos'),
       ),
       separator(h),
       Typography.small(h).children('Quick capture'),

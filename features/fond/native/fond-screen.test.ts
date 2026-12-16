@@ -1,6 +1,7 @@
 import * as Native from '@effect/ui-native/Native';
 import { TestDevice } from '@effect/ui-native/testing';
 import * as Fond from '@features/fond/model/fond';
+import * as TodayClock from '@features/fond/model/today-clock-query';
 import { FondScreen } from '@features/fond/native/fond-screen';
 import * as Access from '@repo/access/contract/access';
 import * as Theme from '@repo/design-system/ui/native/theme';
@@ -74,14 +75,16 @@ function createFondPool() {
   );
 }
 
-test('the native screen renders its heading, appends pantry batches, and holds ambiguous matches for review', async () => {
+test('the native screen appends pantry batches and holds ambiguous matches for review', async () => {
   const pool = createFondPool();
   await Effect.runPromise(
     Effect.scoped(
       Effect.gen(function* () {
         const play = yield* Play.make(Root, { section: 'pantry' });
         yield* TestHost.settle;
-        expect(play.root.all(Locator.text('Fond', { exact: true }))).toHaveLength(1);
+        expect(
+          play.root.all(Locator.text('Add groceries or receipt lines', { exact: true })),
+        ).toHaveLength(1);
 
         const capture = field('Groceries to append');
         yield* play.fire(capture, 'input', { value: 'chicken breast' });
@@ -177,7 +180,7 @@ test('the account section displays user and household info, validates invite cod
         const play = yield* Play.make(Root, { section: 'account' });
         yield* TestHost.settle;
 
-        expect(play.root.all(Locator.text('Account & household', { exact: true }))).toHaveLength(1);
+        expect(play.root.all(Locator.text('Signed-in account', { exact: true }))).toHaveLength(1);
         expect(play.root.all(Locator.text('brendan@fond.app', { exact: true }))).toHaveLength(2);
         expect(play.root.all(Locator.text('FOND-42ABCD', { exact: true }))).toHaveLength(1);
 
@@ -199,8 +202,25 @@ test('the account section displays user and household info, validates invite cod
         expect(play.root.all(Locator.text('FOND-99NEW1', { exact: true }))).toHaveLength(1);
         expect(play.root.all(Locator.text('Household updated', { exact: true }))).toHaveLength(1);
 
-        // Signing out clears user and shows Not signed in
+        // Signing out confirms via alert dialog before clearing the session
         yield* play.fire(buttonByLabel('Sign out'), 'press', {});
+        yield* TestHost.settle;
+        expect(play.root.all(Locator.text('Sign out?', { exact: true }))).toHaveLength(1);
+        const signOutButtons = play.root.all(buttonByLabel('Sign out'));
+        expect(signOutButtons.length).toBeGreaterThanOrEqual(2);
+        yield* play.fire(
+          Locator.make('confirm Sign out', (root) => {
+            const buttons = Locator.elements(root).filter(
+              (node) =>
+                node.props?.['accessibilityRole'] === 'button' &&
+                node.props?.['accessibilityLabel'] === 'Sign out',
+            );
+            const confirmButton = buttons.at(-1);
+            return confirmButton ? [confirmButton] : [];
+          }),
+          'press',
+          {},
+        );
         yield* TestHost.settle;
         expect(play.root.all(Locator.text('Not signed in', { exact: true }))).toHaveLength(1);
       }),
@@ -223,7 +243,7 @@ test("the today section renders Today's meals empty state, live macro totals, an
     Effect.scoped(
       Effect.gen(function* () {
         const nowMs = yield* Clock.currentTimeMillis;
-        const todayDate = new Date(nowMs).toISOString().slice(0, 10);
+        const todayDate = TodayClock.formatLocalYmd(nowMs);
         const play = yield* Play.make(Root, { section: 'today' });
         yield* TestHost.settle;
 
@@ -239,7 +259,7 @@ test("the today section renders Today's meals empty state, live macro totals, an
 
         yield* Client.runCommand(Contract.logMeal, {
           spaceId: Access.generalSpaceId,
-          profileId: 'brendan',
+          profileId: 'member',
           date: todayDate,
           mealSlot: 'lunch',
           title: 'Chicken rice bowl',
@@ -263,6 +283,9 @@ test("the today section renders Today's meals empty state, live macro totals, an
         ).toHaveLength(1);
 
         yield* play.fire(buttonByLabel('Remove Chicken rice bowl'), 'press', {});
+        yield* TestHost.settle;
+        expect(play.root.all(Locator.text('Remove meal?', { exact: true }))).toHaveLength(1);
+        yield* play.fire(buttonByLabel('Remove'), 'press', {});
         yield* TestHost.settle;
         expect(pool.ids(Contract.mealLogRecord)).toHaveLength(0);
         expect(play.root.all(Locator.text('Chicken rice bowl', { exact: true }))).toHaveLength(0);

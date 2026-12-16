@@ -252,6 +252,9 @@
   --radius-surface: 0.75rem;
   --radius-pill: 9999px;
 
+  --blur-sm: 4px;
+  --blur-md: 12px;
+
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --animate-status-ping: status-ping 1s cubic-bezier(0, 0, 0.2, 1) infinite;
   --animate-spin: spin 1s linear infinite;
@@ -345,7 +348,7 @@
      AA. A group label never sits on a hovered row. */
   --group-label: #81838e;
   --accent-hover: #5e6ad2e6;
-  --scrim: rgb(0 0 0 / 60%);
+  --scrim: #00000099;
   --status-online: #10b981;
   --status-offline: #9b9eab66;
   --status-away: #fb923c;
@@ -455,7 +458,7 @@
 
   /* @private Drawer: the blur and the wash behind it. Native reads the wash too. */
   --drawer-blur: 8px;
-  --drawer-scrim: #f7f8f833;
+  --drawer-scrim: #00000099;
 
   /* @private Notification: the edge and the fill of each tone. Native reads them too. */
   --notification-success-line: #34d399;

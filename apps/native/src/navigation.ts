@@ -172,7 +172,7 @@ export const Navigation = Native.component({
                     variant: h.props.activeTab === 'account' ? 'secondary' : 'ghost',
                     size: 'sm',
                     onPress: NavigationMessage.ClickedAccount(),
-                  }),
+                  }).prop('accessibilityState', { selected: h.props.activeTab === 'account' }),
                 ),
           ),
       );

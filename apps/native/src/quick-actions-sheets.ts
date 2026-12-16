@@ -110,6 +110,7 @@ function photoBar<M>(
   model: Types.QuickActionsModelType,
   target: 'meal' | 'receipt',
   cameraLabel: string,
+  disabled: boolean,
   actions: QuickActionsHandlers<M>,
 ) {
   const gap = NativeTokens.nativeMetrics.spacing * 2;
@@ -120,6 +121,7 @@ function photoBar<M>(
         icon: Camera,
         variant: 'secondary',
         size: 'sm',
+        disabled,
         onPress: actions.capturePhoto(target, 'camera'),
       }),
       button(h, {
@@ -127,6 +129,7 @@ function photoBar<M>(
         icon: ImagePlus,
         variant: 'outline',
         size: 'sm',
+        disabled,
         onPress: actions.capturePhoto(target, 'library'),
       }),
     ),
@@ -142,6 +145,7 @@ function photoBar<M>(
           label: 'Clear',
           variant: 'ghost',
           size: 'sm',
+          disabled,
           onPress: actions.send(Types.QuickActionsMessage.ClearedPhoto()),
         }),
       ),
@@ -162,6 +166,7 @@ function parsedMealCard<M>(
         label,
         children: textField(h, {
           label,
+          keyboardType: 'number-pad',
           value: String(value),
           maxLength: 5,
           onUpdate: (next) =>
@@ -175,7 +180,7 @@ function parsedMealCard<M>(
   return NativeCard.card(h, { size: 'sm' }).children(
     h.view.style({ gap }).children(
       h.view.style({ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap }).children(
-        badge(h, { label: 'Gemini 4 Neon', variant: 'secondary', size: 'sm' }),
+        badge(h, { label: 'Kitchen assistant', variant: 'secondary', size: 'sm' }),
         badge(h, {
           label: `${Math.round(parsed.confidence * 100)}% match`,
           variant: 'outline',
@@ -228,7 +233,7 @@ function parsedMealCard<M>(
   );
 }
 
-/** Track Meal sheet with camera/library capture, Neon Vision parsing, and editable macro review. */
+/** Track Meal sheet with camera/library capture, photo parsing, and editable macro review. */
 export function renderTrackMealSheet<M>(
   h: ThemedH<M>,
   model: Types.QuickActionsModelType,
@@ -244,7 +249,7 @@ export function renderTrackMealSheet<M>(
       .style({ flex: 1 })
       .children(
         h.view.style({ padding: space * 4, gap: space * 3 }).children(
-          photoBar(h, model, 'meal', 'Take photo', actions),
+          photoBar(h, model, 'meal', 'Take photo', model.mealParsing, actions),
           h.view.style({ flexDirection: 'row', flexWrap: 'wrap', gap: space * 2 }).children(
             MEAL_SLOTS.map(([slot, label]) =>
               button(h, {
@@ -276,12 +281,12 @@ export function renderTrackMealSheet<M>(
               actions.send(Types.QuickActionsMessage.ToggledMealAutoSave({ enabled })),
           }),
           button(h, {
-            label: 'Parse with Neon',
+            label: 'Analyze photo',
             icon: Sparkles,
             variant: parseVariant,
             size: 'sm',
             loading: model.mealParsing,
-            loadingLabel: 'Analyzing with Neon',
+            loadingLabel: 'Analyzing photo…',
             disabled: model.mealParsing,
             onPress: actions.send(Types.QuickActionsMessage.SubmittedMealParse()),
           }),
@@ -318,7 +323,7 @@ export function renderAddGroceriesSheet<M>(
       .style({ flex: 1 })
       .children(
         h.view.style({ padding: space * 4, gap: space * 3 }).children(
-          photoBar(h, model, 'receipt', 'Snap receipt', actions),
+          photoBar(h, model, 'receipt', 'Snap receipt', model.receiptParsing, actions),
           field(h, {
             htmlFor: 'qa-receipt-note',
             label: 'Grocery list or note',

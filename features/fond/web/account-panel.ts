@@ -153,110 +153,120 @@ function householdSharingCard(h: FondH, model: FondModelType) {
           'Share your invite code with a partner, or join an existing household to share one kitchen.',
       }),
       sharingDetails(),
-      h.form
-        .class('flex flex-col gap-3 border-t border-line pt-3')
-        .on('submit', Messages.FondMessage.SubmittedJoinHousehold(), { preventDefault: true })
-        .children(
-          h.span.class('text-label font-medium text-fg').children('Join another household'),
-          field(h, {
-            htmlFor: 'fond-invite-code',
-            label: 'Invite code',
-            description: 'Enter a FOND-XXXXXX code shared by another household.',
-            children: input(h, { disabled: model.joiningHousehold })
-              .id('fond-invite-code')
-              .attr('type', 'text')
-              .attr('autocomplete', 'off')
-              .attr('placeholder', 'FOND-XXXXXX')
-              .value(model.inviteCodeDraft)
-              .on('input', ({ value }) => Messages.FondMessage.UpdatedInviteCodeDraft({ value })),
-          }),
-          model.joinHouseholdError !== null &&
-            WebAlert.alert(h, {
-              variant: 'destructive',
-              size: 'sm',
-              icon: CircleAlert,
-              title: 'Could not join household',
-              description: model.joinHouseholdError,
+      Option.isSome(model.accountUser) &&
+        h.form
+          .class('flex flex-col gap-3 border-t border-line pt-3')
+          .on('submit', Messages.FondMessage.SubmittedJoinHousehold(), { preventDefault: true })
+          .children(
+            h.span.class('text-label font-medium text-fg').children('Join another household'),
+            field(h, {
+              htmlFor: 'fond-invite-code',
+              label: 'Invite code',
+              description: 'Enter a FOND-XXXXXX code shared by another household.',
+              children: input(h, { disabled: model.joiningHousehold })
+                .id('fond-invite-code')
+                .attrs({
+                  type: 'text',
+                  autocomplete: 'off',
+                  autocapitalize: 'characters',
+                  spellcheck: 'false',
+                  placeholder: 'FOND-XXXXXX',
+                })
+                .value(model.inviteCodeDraft)
+                .on('input', ({ value }) => Messages.FondMessage.UpdatedInviteCodeDraft({ value })),
             }),
-          model.joinHouseholdSuccess !== null &&
-            WebAlert.alert(h, {
-              variant: 'default',
-              tone: 'accent',
-              size: 'sm',
-              icon: CheckCircle2,
-              title: 'Household updated',
-              description: model.joinHouseholdSuccess,
-            }),
-          h.div.class('flex justify-end').children(
-            button(h, {
-              label: 'Join household',
-              variant: 'primary',
-              size: 'sm',
-              loading: model.joiningHousehold,
-              loadingLabel: 'Joining',
-              disabled: model.joiningHousehold || model.inviteCodeDraft.trim().length === 0,
-              onPress: Messages.FondMessage.SubmittedJoinHousehold(),
-            }),
+            model.joinHouseholdError !== null &&
+              WebAlert.alert(h, {
+                variant: 'destructive',
+                size: 'sm',
+                icon: CircleAlert,
+                title: 'Could not join household',
+                description: model.joinHouseholdError,
+              }),
+            model.joinHouseholdSuccess !== null &&
+              WebAlert.alert(h, {
+                variant: 'default',
+                tone: 'accent',
+                size: 'sm',
+                icon: CheckCircle2,
+                title: 'Household updated',
+                description: model.joinHouseholdSuccess,
+              }),
+            h.div.class('flex justify-end').children(
+              button(h, {
+                label: 'Join household',
+                variant: 'primary',
+                type: 'submit',
+                size: 'sm',
+                loading: model.joiningHousehold,
+                loadingLabel: 'Joining',
+                disabled: model.joiningHousehold || model.inviteCodeDraft.trim().length === 0,
+              }),
+            ),
           ),
-        ),
     ),
   );
 }
 
 function addMemberForm(h: FondH, model: FondModelType) {
-  return h.div.class('flex flex-col gap-3 border-t border-line pt-3').children(
-    sectionHeader(h, {
-      size: 'sm',
-      title: 'Add household member',
-      description:
-        'Each profile gets its own nutrition targets, daily check-ins, ballot votes and training plan.',
-    }),
-    h.div.class('grid grid-cols-1 gap-3 @md:grid-cols-3').children(
-      field(h, {
-        htmlFor: 'fond-member-name',
-        label: 'Name',
-        error: model.memberFormError ?? undefined,
-        children: input(h)
-          .id('fond-member-name')
-          .attr('type', 'text')
-          .attr('placeholder', 'e.g. Alex')
-          .value(model.newMemberName)
-          .on('input', ({ value }) => Messages.FondMessage.UpdatedNewMemberName({ value })),
-      }),
-      field(h, {
-        htmlFor: 'fond-member-kcal',
-        label: 'Daily calories',
-        children: input(h)
-          .id('fond-member-kcal')
-          .attr('type', 'number')
-          .value(model.newMemberKcal)
-          .on('input', ({ value }) => Messages.FondMessage.UpdatedNewMemberKcal({ value })),
-      }),
-      field(h, {
-        htmlFor: 'fond-member-protein',
-        label: 'Daily protein (g)',
-        children: input(h)
-          .id('fond-member-protein')
-          .attr('type', 'number')
-          .value(model.newMemberProtein)
-          .on('input', ({ value }) => Messages.FondMessage.UpdatedNewMemberProtein({ value })),
-      }),
-    ),
-    h.div.class('flex flex-wrap items-center justify-end gap-2').children(
-      button(h, {
-        label: 'Cancel',
-        variant: 'ghost',
+  const memberError = model.memberError ?? model.memberFormError;
+  return h.form
+    .class('flex flex-col gap-3 border-t border-line pt-3')
+    .on('submit', Messages.FondMessage.SubmittedNewMember(), { preventDefault: true })
+    .children(
+      sectionHeader(h, {
         size: 'sm',
-        onPress: Messages.FondMessage.ToggledAddMember({ open: false }),
+        title: 'Add household member',
+        description:
+          'Each profile gets its own nutrition targets, daily check-ins, ballot votes and training plan.',
       }),
-      button(h, {
-        label: 'Save member',
-        variant: 'secondary',
-        size: 'sm',
-        onPress: Messages.FondMessage.SubmittedNewMember(),
-      }),
-    ),
-  );
+      h.div.class('grid grid-cols-1 gap-3 @md:grid-cols-3').children(
+        field(h, {
+          htmlFor: 'fond-member-name',
+          label: 'Name',
+          error: memberError ?? undefined,
+          children: input(h)
+            .id('fond-member-name')
+            .attr('type', 'text')
+            .attr('placeholder', 'e.g. Alex')
+            .value(model.newMemberName)
+            .on('input', ({ value }) => Messages.FondMessage.UpdatedNewMemberName({ value })),
+        }),
+        field(h, {
+          htmlFor: 'fond-member-kcal',
+          label: 'Daily calories',
+          children: input(h)
+            .id('fond-member-kcal')
+            .attrs({ type: 'number', inputmode: 'numeric', min: '0' })
+            .value(model.newMemberKcal)
+            .on('input', ({ value }) => Messages.FondMessage.UpdatedNewMemberKcal({ value })),
+        }),
+        field(h, {
+          htmlFor: 'fond-member-protein',
+          label: 'Daily protein (g)',
+          children: input(h)
+            .id('fond-member-protein')
+            .attrs({ type: 'number', inputmode: 'numeric', min: '0' })
+            .value(model.newMemberProtein)
+            .on('input', ({ value }) => Messages.FondMessage.UpdatedNewMemberProtein({ value })),
+        }),
+      ),
+      h.div.class('flex flex-wrap items-center justify-end gap-2').children(
+        button(h, {
+          label: 'Cancel',
+          variant: 'ghost',
+          type: 'button',
+          size: 'sm',
+          onPress: Messages.FondMessage.ToggledAddMember({ open: false }),
+        }),
+        button(h, {
+          label: 'Save member',
+          variant: 'secondary',
+          type: 'submit',
+          size: 'sm',
+        }),
+      ),
+    );
 }
 
 function householdProfilesCard(h: FondH, model: FondModelType, state: FondViewState) {
@@ -276,7 +286,7 @@ function householdProfilesCard(h: FondH, model: FondModelType, state: FondViewSt
                 variant: profile.id === state.activeProfileId ? 'secondary' : 'outline',
                 size: 'sm',
                 onPress: Messages.FondMessage.SelectedProfile({ profileId: profile.id }),
-              }),
+              }).attr('aria-pressed', profile.id === state.activeProfileId ? 'true' : 'false'),
             )
           : badge(h, { label: 'Household', variant: 'outline' }),
         button(h, {

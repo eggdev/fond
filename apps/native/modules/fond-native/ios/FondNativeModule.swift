@@ -68,6 +68,59 @@ public final class FondNativeModule: Module {
       }
     }
 
+    AsyncFunction("resizePhotoBase64") { (uri: String, maxDimension: Double, quality: Double) -> [String: Any]? in
+      let fileURL: URL
+      if let parsed = URL(string: uri), parsed.isFileURL {
+        fileURL = parsed
+      } else {
+        fileURL = URL(fileURLWithPath: uri)
+      }
+      guard let image = UIImage(contentsOfFile: fileURL.path) else {
+        return nil
+      }
+
+      let limit = CGFloat(max(64, maxDimension))
+      let jpegQuality = CGFloat(min(1.0, max(0.1, quality)))
+      let pixelWidth = image.size.width * image.scale
+      let pixelHeight = image.size.height * image.scale
+      let longest = max(pixelWidth, pixelHeight)
+      guard longest > 0 else {
+        return nil
+      }
+
+      let targetSize: CGSize
+      if longest > limit {
+        let scale = limit / longest
+        targetSize = CGSize(
+          width: max(1, (pixelWidth * scale).rounded()),
+          height: max(1, (pixelHeight * scale).rounded())
+        )
+      } else {
+        targetSize = CGSize(
+          width: max(1, pixelWidth.rounded()),
+          height: max(1, pixelHeight.rounded())
+        )
+      }
+
+      let format = UIGraphicsImageRendererFormat()
+      format.scale = 1.0
+      format.opaque = true
+      let renderer = UIGraphicsImageRenderer(size: targetSize, format: format)
+      let rendered = renderer.image { _ in
+        image.draw(in: CGRect(origin: .zero, size: targetSize))
+      }
+      guard let data = rendered.jpegData(compressionQuality: jpegQuality) else {
+        return nil
+      }
+
+      return [
+        "base64": data.base64EncodedString(),
+        "mimeType": "image/jpeg",
+        "width": Int(targetSize.width),
+        "height": Int(targetSize.height)
+      ]
+    }
+
     View(TabBarView.self) {
       Events("onSelectTab", "onAction")
 

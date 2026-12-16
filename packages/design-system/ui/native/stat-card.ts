@@ -33,7 +33,7 @@ export function statCard<M>(h: ThemedH<M>, options: StatCardOptions<M>) {
           onRetry: options.onRetry?.(),
         })
       : h.text
-          .style(s.value.text)
+          .style({ ...s.value.text, fontVariant: ['tabular-nums'] })
           .children(UiStatCardOptions.statCardValue(options.value, options.locale));
   };
   const { change } = options;
@@ -66,12 +66,14 @@ export function statCard<M>(h: ThemedH<M>, options: StatCardOptions<M>) {
               .children(
                 icon(h, { icon: trendIcons[change.trend], size: 12, color: trend.text.color }),
                 h.text
-                  .style({ ...s.change.text, ...trend.text })
+                  .style({ ...s.change.text, ...trend.text, fontVariant: ['tabular-nums'] })
                   .children(UiStatCardOptions.statCardValue(change.value, options.locale)),
               ),
           options.description !== undefined &&
             options.description !== '' &&
-            h.text.style(s.description.text).children(options.description),
+            h.text
+              .style({ ...s.description.text, fontVariant: ['tabular-nums'] })
+              .children(options.description),
         ),
     ),
   );

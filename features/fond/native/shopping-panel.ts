@@ -1,6 +1,8 @@
 import * as Messages from '@features/fond/model/fond-messages';
-import type { FondMessageType, FondModelType } from '@features/fond/model/fond-messages';
+import type { FondModelType } from '@features/fond/model/fond-messages';
 import type { FondViewState, ShoppingGroup } from '@features/fond/model/pantry-state';
+import * as Confirm from '@features/fond/native/confirm';
+import type { NativeFondH } from '@features/fond/native/confirm';
 import * as NativeTokens from '@repo/design-system/ui/native-tokens';
 import * as NativeAlert from '@repo/design-system/ui/native/alert';
 import { button } from '@repo/design-system/ui/native/button';
@@ -10,13 +12,10 @@ import { emptyState } from '@repo/design-system/ui/native/empty-state';
 import { icon as uiIcon } from '@repo/design-system/ui/native/icon';
 import * as NativeList from '@repo/design-system/ui/native/list';
 import { textField } from '@repo/design-system/ui/native/text-field';
-import type { ThemedH } from '@repo/design-system/ui/native/theme';
 import * as Typography from '@repo/design-system/ui/native/typography';
 import type { ShoppingListItem } from '@repo/fond/contract/fond';
 import { Array } from 'effect';
 import { CheckCircle2, CircleAlert, ShoppingCart, Trash2 } from 'lucide';
-
-type NativeFondH = ThemedH<FondMessageType>;
 
 function itemSubtitle(item: ShoppingListItem): string {
   return [item.quantity.trim(), item.note.trim()].filter(Boolean).join(' · ');
@@ -55,12 +54,16 @@ function shoppingItemRow(h: NativeFondH, item: ShoppingListItem, checked: boolea
                 .style({ paddingLeft: space * 7 })
                 .children(Typography.muted(h).children(subtitle)),
           ),
-          button(h, {
+          Confirm.confirmActionButton(h, {
+            key: `confirm-remove-shopping-${item.id}`,
             icon: Trash2,
             accessibleName: `Remove ${item.name}`,
             variant: 'ghost',
             size: 'icon-sm',
-            onPress: Messages.FondMessage.RemovedShoppingItem({ id: item.id }),
+            title: 'Remove shopping item?',
+            description: `Remove ${item.name} from your shopping list?`,
+            confirmLabel: 'Remove',
+            onConfirm: Messages.FondMessage.RemovedShoppingItem({ id: item.id }),
           }),
         ),
     );
@@ -93,11 +96,19 @@ function checkedCartSection(h: NativeFondH, model: FondModelType, state: FondVie
       .children(
         Typography.h4(h).children(`In cart (${state.checkedShoppingCount})`),
         h.view.style({ flexDirection: 'row', alignItems: 'center', gap: space * 2 }).children(
-          button(h, {
+          Confirm.confirmActionButton(h, {
+            key: 'confirm-clear-checked-shopping',
             label: 'Clear checked',
             variant: 'ghost',
             size: 'sm',
-            onPress: Messages.FondMessage.ClickedClearCheckedShopping(),
+            disabled: model.movingShopping,
+            title: 'Clear checked items?',
+            description:
+              state.checkedShoppingCount === 1
+                ? 'Remove 1 checked item from your shopping list?'
+                : `Remove ${state.checkedShoppingCount} checked items from your shopping list?`,
+            confirmLabel: 'Clear checked',
+            onConfirm: Messages.FondMessage.ClickedClearCheckedShopping(),
           }),
           button(h, {
             label: `Move ${state.checkedShoppingCount} to pantry`,
@@ -143,7 +154,8 @@ export function nativeShoppingPanel(h: NativeFondH, model: FondModelType, state:
             gap: space * 2,
           })
           .children(
-            Typography.muted(h).children(
+            Confirm.mutedTabular(
+              h,
               `${state.uncheckedShoppingCount} to buy · ${state.checkedShoppingCount} in cart`,
             ),
             button(h, {

@@ -9,7 +9,7 @@ import * as stylex from '@stylexjs/stylex';
 import type { Html } from 'effect/ui/html';
 
 function titleElement<M>(h: Html.H<M>, className: string | undefined, compact: boolean) {
-  return h.h5.class(
+  return h.p.class(
     stylex.props(alertStyles.title, compact && alertStyles.compactTitle).className,
     className,
   );

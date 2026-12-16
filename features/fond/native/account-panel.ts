@@ -1,6 +1,8 @@
 import * as Messages from '@features/fond/model/fond-messages';
-import type { FondMessageType, FondModelType } from '@features/fond/model/fond-messages';
+import type { FondModelType } from '@features/fond/model/fond-messages';
 import type { FondViewState } from '@features/fond/model/pantry-state';
+import * as Confirm from '@features/fond/native/confirm';
+import type { NativeFondH } from '@features/fond/native/confirm';
 import * as NativeTokens from '@repo/design-system/ui/native-tokens';
 import * as NativeAlert from '@repo/design-system/ui/native/alert';
 import { badge } from '@repo/design-system/ui/native/badge';
@@ -10,13 +12,11 @@ import { copyButton } from '@repo/design-system/ui/native/copy-button';
 import { field } from '@repo/design-system/ui/native/field';
 import * as NativeList from '@repo/design-system/ui/native/list';
 import { skeleton } from '@repo/design-system/ui/native/skeleton';
+import { text } from '@repo/design-system/ui/native/text';
 import { textField } from '@repo/design-system/ui/native/text-field';
-import type { ThemedH } from '@repo/design-system/ui/native/theme';
 import * as Typography from '@repo/design-system/ui/native/typography';
 import { Array, Option } from 'effect';
 import { CheckCircle2, CircleAlert, LogIn, LogOut, UserPlus } from 'lucide';
-
-type NativeFondH = ThemedH<FondMessageType>;
 
 function nativeAccountStatusCard(h: NativeFondH, model: FondModelType) {
   const gap = NativeTokens.nativeMetrics.spacing * 2;
@@ -33,8 +33,9 @@ function nativeAccountStatusCard(h: NativeFondH, model: FondModelType) {
       return h.view.style({ gap }).children(
         h.view
           .style({ gap: NativeTokens.nativeMetrics.spacing })
-          .children(Typography.p(h).children(user.name), Typography.muted(h).children(user.email)),
-        button(h, {
+          .children(text(h).children(user.name), Typography.muted(h).children(user.email)),
+        Confirm.confirmActionButton(h, {
+          key: 'confirm-sign-out',
           label: 'Sign out',
           variant: 'secondary',
           size: 'sm',
@@ -42,7 +43,10 @@ function nativeAccountStatusCard(h: NativeFondH, model: FondModelType) {
           loading: model.signingOut,
           loadingLabel: 'Signing out',
           disabled: model.signingOut,
-          onPress: Messages.FondMessage.ClickedSignOut(),
+          title: 'Sign out?',
+          description: 'You will need to sign in again to sync your household on this device.',
+          confirmLabel: 'Sign out',
+          onConfirm: Messages.FondMessage.ClickedSignOut(),
         }),
       );
     }
@@ -124,9 +128,9 @@ function nativeHouseholdSharingCard(h: NativeFondH, model: FondModelType) {
                 .key(`native-household-member-${member.id}`)
                 .children(
                   h.view
-                    .style({ flex: 1, gap: NativeTokens.nativeMetrics.spacing })
+                    .style({ flex: 1, minWidth: 0, gap: NativeTokens.nativeMetrics.spacing })
                     .children(
-                      Typography.p(h).children(member.name),
+                      text(h).children(member.name),
                       Typography.muted(h).children(member.email),
                     ),
                 ),
@@ -158,8 +162,12 @@ function nativeHouseholdSharingCard(h: NativeFondH, model: FondModelType) {
             label: 'FOND-XXXXXX',
             value: model.inviteCodeDraft,
             disabled: model.joiningHousehold,
+            autoCapitalize: 'characters',
+            autoCorrect: false,
+            returnKeyType: 'done',
+            onSubmit: () => Messages.FondMessage.SubmittedJoinHousehold(),
             onUpdate: (value) => Messages.FondMessage.UpdatedInviteCodeDraft({ value }),
-          }).on('submit', Messages.FondMessage.SubmittedJoinHousehold()),
+          }),
         }),
         model.joinHouseholdError !== null &&
           NativeAlert.alert(h, {
@@ -194,15 +202,25 @@ function nativeHouseholdSharingCard(h: NativeFondH, model: FondModelType) {
 
 function nativeAddMemberForm(h: NativeFondH, model: FondModelType) {
   const gap = NativeTokens.nativeMetrics.spacing * 2;
+  const memberError = model.memberError ?? model.memberFormError;
   return h.view.style({ gap }).children(
     Typography.h4(h).children('Add household member'),
+    memberError !== null &&
+      NativeAlert.alert(h, {
+        variant: 'destructive',
+        size: 'sm',
+        icon: CircleAlert,
+        title: 'Could not save member',
+        description: memberError,
+      }),
     field(h, {
       htmlFor: 'native-fond-member-name',
       label: 'Name',
-      error: model.memberFormError ?? undefined,
       children: textField(h, {
         label: 'Member name',
         value: model.newMemberName,
+        autoCapitalize: 'words',
+        returnKeyType: 'next',
         onUpdate: (value) => Messages.FondMessage.UpdatedNewMemberName({ value }),
       }),
     }),
@@ -211,6 +229,8 @@ function nativeAddMemberForm(h: NativeFondH, model: FondModelType) {
       label: 'Daily calories',
       children: textField(h, {
         label: 'Daily calories',
+        keyboardType: 'number-pad',
+        returnKeyType: 'next',
         value: model.newMemberKcal,
         onUpdate: (value) => Messages.FondMessage.UpdatedNewMemberKcal({ value }),
       }),
@@ -220,6 +240,9 @@ function nativeAddMemberForm(h: NativeFondH, model: FondModelType) {
       label: 'Daily protein (g)',
       children: textField(h, {
         label: 'Daily protein (g)',
+        keyboardType: 'number-pad',
+        returnKeyType: 'done',
+        onSubmit: () => Messages.FondMessage.SubmittedNewMember(),
         value: model.newMemberProtein,
         onUpdate: (value) => Messages.FondMessage.UpdatedNewMemberProtein({ value }),
       }),

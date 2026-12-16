@@ -63,6 +63,7 @@ export const AuthScreen = Native.component({
 
       if (Option.isSome(model.maybeSignedInEmail)) {
         const signedInEmail = model.maybeSignedInEmail.value;
+        const signOutBusy = model.busyAction === 'sign-out';
 
         return screen(h).children(
           scrollArea(h).children(
@@ -92,7 +93,8 @@ export const AuthScreen = Native.component({
                         label: 'Sign out',
                         variant: 'secondary',
                         disabled: model.busy,
-                        loading: model.busy,
+                        loading: signOutBusy,
+                        loadingLabel: 'Signing out…',
                         onPress: Auth.AuthMessage.ClickedSignOut(),
                       }),
                     ),
@@ -103,6 +105,8 @@ export const AuthScreen = Native.component({
         );
       }
 
+      const credentialsBusy = model.busyAction === 'credentials';
+      const appleBusy = model.busyAction === 'apple';
       const busyLabel = isSignUp ? 'Creating account…' : 'Signing in…';
       const toggleLabel = isSignUp
         ? 'Already have an account? Sign in'
@@ -135,6 +139,8 @@ export const AuthScreen = Native.component({
                         label: 'Continue with Apple',
                         variant: 'secondary',
                         disabled: model.busy,
+                        loading: appleBusy,
+                        loadingLabel: 'Signing in…',
                         onPress: Auth.AuthMessage.ClickedAppleSignIn(),
                       }),
                     model.appleAvailable && separator(h),
@@ -144,9 +150,14 @@ export const AuthScreen = Native.component({
                         htmlFor: 'auth-name',
                         disabled: model.busy,
                         children: textField(h, {
-                          label: 'Ada Lovelace',
+                          label: 'Your name',
                           value: model.name,
                           disabled: model.busy,
+                          autoCorrect: false,
+                          autoCapitalize: 'words',
+                          autoComplete: 'name',
+                          textContentType: 'name',
+                          returnKeyType: 'next',
                           onUpdate: (value) => Auth.AuthMessage.TypedName({ value }),
                         }),
                       }),
@@ -155,10 +166,14 @@ export const AuthScreen = Native.component({
                       htmlFor: 'auth-email',
                       disabled: model.busy,
                       children: textField(h, {
-                        label: 'name@company.com',
+                        label: 'you@example.com',
                         kind: 'email',
                         value: model.email,
                         disabled: model.busy,
+                        autoCorrect: false,
+                        autoComplete: 'email',
+                        textContentType: 'emailAddress',
+                        returnKeyType: 'next',
                         onUpdate: (value) => Auth.AuthMessage.TypedEmail({ value }),
                       }),
                     }),
@@ -172,14 +187,19 @@ export const AuthScreen = Native.component({
                         kind: 'password',
                         value: model.password,
                         disabled: model.busy,
+                        autoCorrect: false,
+                        autoComplete: isSignUp ? 'new-password' : 'password',
+                        textContentType: isSignUp ? 'newPassword' : 'password',
+                        returnKeyType: 'done',
+                        onSubmit: () => Auth.AuthMessage.Submitted(),
                         onUpdate: (value) => Auth.AuthMessage.TypedPassword({ value }),
                       }),
                     }),
                     button(h, {
-                      label: model.busy ? busyLabel : title,
+                      label: credentialsBusy ? busyLabel : title,
                       variant: 'primary',
                       disabled: model.busy,
-                      loading: model.busy,
+                      loading: credentialsBusy,
                       onPress: Auth.AuthMessage.Submitted(),
                     }),
                   ),

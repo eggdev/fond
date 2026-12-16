@@ -125,6 +125,16 @@ test('native bottom tabs switch routes without Back history and Gallery hides ta
         expect(router.location().route._tag).toBe('Account');
         yield* play.expect(tabBar).toExist();
 
+        // Account "Sign in" button opens the SignIn route and Back returns cleanly
+        yield* play.fire(button('Sign in'), 'press', {});
+        yield* TestHost.settle;
+        expect(router.location().route._tag).toBe('SignIn');
+        yield* play.expect(tabBar).toBeAbsent();
+        yield* play.fire(button('Back'), 'press', {});
+        yield* TestHost.settle;
+        expect(router.location().route._tag).toBe('Account');
+        yield* play.expect(tabBar).toExist();
+
         // Quick actions + opens the sheet and navigates across modes & Shopping list
         yield* play.fire(button('Quick actions'), 'press', {});
         yield* TestHost.settle;
@@ -137,7 +147,7 @@ test('native bottom tabs switch routes without Back history and Gallery hides ta
         yield* play.fire(button('Track meal'), 'press', {});
         yield* TestHost.settle;
         yield* play.expect(button('Take photo')).toExist();
-        yield* play.expect(button('Parse with Neon')).toExist();
+        yield* play.expect(button('Analyze photo')).toExist();
 
         yield* play.fire(button('Back'), 'press', {});
         yield* TestHost.settle;

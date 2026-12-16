@@ -37,14 +37,22 @@ function buttonClass(
 function target<M>(
   h: Html.H<M>,
   element: Link<M> | undefined,
-  state: { readonly disabled: boolean; readonly resting: boolean; readonly onPress: M | undefined },
+  state: {
+    readonly disabled: boolean;
+    readonly resting: boolean;
+    readonly onPress: M | undefined;
+    readonly type: ButtonOptions<M>['type'];
+  },
 ) {
-  const { disabled, resting, onPress } = state;
+  const { disabled, resting, onPress, type } = state;
   if (!element) {
     // A resting success keeps its focus: the kit marks it aria-disabled, not disabled.
+    // For native submit buttons inside a <form>, let the form's submit handler own submission
+    // so clicking the button or pressing Enter never double-fires onPress.
+    const submitPress = type === 'submit' ? undefined : onPress;
     return UiButton(h, {
-      onPress,
-      props: resting ? { disabled: true, focusableWhenDisabled: true } : { disabled },
+      onPress: submitPress,
+      props: resting ? { disabled: true, focusableWhenDisabled: true, type } : { disabled, type },
     });
   }
   if (disabled) {
@@ -63,7 +71,7 @@ export function button<M>(h: Html.H<M>, options: ButtonOptions<M, Link<M>> = {})
   const { size, variant } = Options.buttonParts(options);
   const disabled = options.loading === true || options.disabled === true;
   const { face, shown, resting, onPress } = ButtonFace.buttonState(options);
-  const element = target(h, options.element, { disabled, resting, onPress });
+  const element = target(h, options.element, { disabled, resting, onPress, type: options.type });
   const look = ButtonFace.buttonLook(options, variant);
   const { failed } = look;
   const styled = element

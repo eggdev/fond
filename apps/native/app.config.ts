@@ -2,16 +2,36 @@ import type { ConfigContext, ExpoConfig } from 'expo/config';
 
 const defaultApiOrigin = 'https://dev-hub.taild8ff28.ts.net:8450';
 
+const devAppTransportSecurity = {
+  NSAllowsLocalNetworking: true,
+  NSExceptionDomains: {
+    localhost: {
+      NSIncludesSubdomains: true,
+      NSExceptionAllowsInsecureHTTPLoads: true,
+    },
+  },
+};
+
+type SplashConfig = {
+  readonly image: string;
+  readonly resizeMode: 'contain' | 'cover';
+  readonly backgroundColor: string;
+};
+
+type FondExpoConfig = ExpoConfig & {
+  readonly splash: SplashConfig;
+};
+
 /**
  * Expo configuration for Fond (`dev.eggdev.fond`).
  *
- * app.json lets the iOS app load plain HTTP from `localhost` and its
- * subdomains only. The dev servers have names such as
- * `api.<project>.localhost`, which a device resolves to itself, so the
- * exception reaches no other host.
+ * Development builds allow local networking and plain HTTP to `localhost`
+ * subdomains (`api.<project>.localhost`); production builds strip ATS
+ * exceptions so App Store submissions enforce HTTPS-only transport.
  */
-export default function appConfig({ config }: ConfigContext): ExpoConfig {
+export default function appConfig({ config }: ConfigContext): FondExpoConfig {
   const development = process.env['APP_VARIANT'] === 'development';
+  const { NSAppTransportSecurity: _ignoredAts, ...baseInfoPlist } = config.ios?.infoPlist ?? {};
 
   return {
     ...config,
@@ -20,6 +40,11 @@ export default function appConfig({ config }: ConfigContext): ExpoConfig {
     owner: 'beggers23',
     scheme: development ? 'fond-dev' : 'fond',
     icon: './assets/icon.png',
+    splash: {
+      image: './assets/splash-icon.png',
+      resizeMode: 'contain',
+      backgroundColor: '#08090a',
+    },
     backgroundColor: '#08090a',
     userInterfaceStyle: 'dark',
     extra: {
@@ -30,15 +55,16 @@ export default function appConfig({ config }: ConfigContext): ExpoConfig {
     ios: {
       ...config.ios,
       bundleIdentifier: development ? 'dev.eggdev.fond.dev' : 'dev.eggdev.fond',
-      buildNumber: config.ios?.buildNumber ?? '11',
+      buildNumber: config.ios?.buildNumber ?? '12',
       usesAppleSignIn: true,
       infoPlist: {
-        ...config.ios?.infoPlist,
+        ...baseInfoPlist,
         ITSAppUsesNonExemptEncryption: false,
         NSCameraUsageDescription:
           'Allow Fond to photograph meals and grocery receipts for automatic tracking.',
         NSPhotoLibraryUsageDescription:
           'Allow Fond to pick meal and grocery receipt photos from your library.',
+        ...(development ? { NSAppTransportSecurity: devAppTransportSecurity } : {}),
       },
     },
     android: {

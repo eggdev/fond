@@ -6,7 +6,7 @@ import * as stylex from '@stylexjs/stylex';
 import type { Html } from 'effect/ui/html';
 
 export function spinner<M>(h: Html.H<M>, options: SpinnerOptions = {}) {
-  return h.div
+  return h.span
     .attr('role', 'status')
     .attr('aria-label', options.label ?? 'Loading')
     .class(

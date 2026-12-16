@@ -10,6 +10,7 @@ import { emptyState } from '@repo/design-system/ui/web/empty-state';
 import { icon } from '@repo/design-system/ui/web/icon';
 import * as WebList from '@repo/design-system/ui/web/list';
 import { sectionHeader } from '@repo/design-system/ui/web/section-header';
+import { skeleton } from '@repo/design-system/ui/web/skeleton';
 import { Array } from 'effect';
 import type { Html } from 'effect/ui/html';
 import { Calendar, Dumbbell } from 'lucide';
@@ -71,7 +72,22 @@ function dayCard(h: FondH, weekday: string, day: FondProgramDay) {
     );
 }
 
-export function trainPanel(h: FondH, state: FondViewState) {
+function trainLoadingGrid(h: FondH) {
+  return h.section
+    .attr('role', 'status')
+    .attr('aria-label', 'Training program')
+    .class('grid grid-cols-1 gap-3 @xl:grid-cols-2')
+    .children(
+      [0, 1, 2, 3].map((index) =>
+        skeleton(h, { height: 40, className: 'w-full' }).key(`train-day-skel-${index}`),
+      ),
+    );
+}
+
+export function trainPanel(h: FondH, state: FondViewState, loading = false) {
+  if (loading) {
+    return trainLoadingGrid(h);
+  }
   const program = state.activeProgram;
   const profileName = state.activeProfile?.name ?? state.activeProfileId;
 

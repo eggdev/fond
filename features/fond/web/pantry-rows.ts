@@ -1,18 +1,16 @@
 import * as Messages from '@features/fond/model/fond-messages';
 import type { FondMessageType } from '@features/fond/model/fond-messages';
 import * as PantryState from '@features/fond/model/pantry-state';
+import * as ConfirmAction from '@features/fond/web/confirm-action';
 import { badge } from '@repo/design-system/ui/web/badge';
 import { button } from '@repo/design-system/ui/web/button';
 import * as WebCard from '@repo/design-system/ui/web/card';
-import { icon } from '@repo/design-system/ui/web/icon';
-import { iconButton } from '@repo/design-system/ui/web/icon-button';
 import * as WebList from '@repo/design-system/ui/web/list';
 import { sectionHeader } from '@repo/design-system/ui/web/section-header';
 import * as WebSidebar from '@repo/design-system/ui/web/sidebar';
 import { toggleGroup } from '@repo/design-system/ui/web/toggle-group';
 import type { PantryItem, PantryLevel, PantryStorage } from '@repo/fond/contract/fond';
 import type { Html } from 'effect/ui/html';
-import { Trash2 } from 'lucide';
 
 type FondH = Html.H<FondMessageType>;
 
@@ -62,12 +60,13 @@ function reviewRow(h: FondH, item: PantryItem) {
                 suggestedName,
               }),
             }),
-          button(h, {
+          ConfirmAction.confirmActionButton(h, {
+            key: `remove-review-${item.id}`,
             label: 'Remove',
+            confirmLabel: 'Remove',
             accessibleName: `Remove ${item.displayName}`,
-            variant: 'ghost',
-            size: 'sm',
-            onPress: Messages.FondMessage.RemovedPantryItem({ id: item.id }),
+            confirmAccessibleName: `Remove ${item.displayName} permanently`,
+            onConfirm: Messages.FondMessage.RemovedPantryItem({ id: item.id }),
           }),
         ),
       ),
@@ -141,12 +140,11 @@ export function lotRow(h: FondH, item: PantryItem, showZone: boolean) {
                     ),
                   ),
             }),
-            iconButton(h, {
-              variant: 'ghost',
-              size: 'sm',
-              ariaLabel: `Remove ${item.displayName}`,
-              onPress: Messages.FondMessage.RemovedPantryItem({ id: item.id }),
-            }).children(icon(h, { icon: Trash2, size: 16 })),
+            ConfirmAction.confirmRemoveIcon(h, {
+              key: `remove-lot-${item.id}`,
+              itemName: item.displayName,
+              onConfirm: Messages.FondMessage.RemovedPantryItem({ id: item.id }),
+            }),
           ),
         ),
     );

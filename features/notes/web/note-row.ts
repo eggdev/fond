@@ -21,11 +21,13 @@ export const NoteRow = EditorDef.make({
       })
         .ref(TitleField)
         .on('blur', NoteEditor.NoteEditorMessage.FinishedEditing())
-        .on('keydown', ({ key }) => {
+        .on('keydown', ({ key, composing }) => {
           if (key === 'Escape') {
             return NoteEditor.NoteEditorMessage.PressedEscape();
           }
-          return key === 'Enter' ? NoteEditor.NoteEditorMessage.FinishedEditing() : undefined;
+          return key === 'Enter' && !composing
+            ? NoteEditor.NoteEditorMessage.FinishedEditing()
+            : undefined;
         }),
       button(h, {
         label: 'Delete',

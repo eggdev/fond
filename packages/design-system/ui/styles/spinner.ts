@@ -2,6 +2,7 @@ import * as stylex from '@stylexjs/stylex';
 
 export const spinner = stylex.create({
   root: {
+    display: 'inline-flex',
     borderRadius: 'var(--radius-pill)',
     borderStyle: 'solid',
     borderColor: 'var(--line)',

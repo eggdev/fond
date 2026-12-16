@@ -1,6 +1,7 @@
 import type { FondMessage, FondModelType } from '@features/fond/model/fond-messages';
 import * as PantryParser from '@features/fond/model/pantry-parser';
 import * as PantryState from '@features/fond/model/pantry-state';
+import * as TodayClock from '@features/fond/model/today-clock-query';
 import type {
   DailyCheckin,
   HouseholdProfile,
@@ -11,9 +12,6 @@ import type {
 } from '@repo/fond/contract/fond';
 import { Option } from 'effect';
 import { AsyncResult } from 'effect/reactivity';
-
-const FALLBACK_TODAY = '2026-12-15';
-const FALLBACK_WEEK_OF = '2026-12-14';
 
 export type FondQuerySnapshot = {
   readonly pantry: AsyncResult.AsyncResult<ReadonlyArray<PantryItem>, unknown>;
@@ -35,17 +33,22 @@ export type FondQuerySnapshot = {
 export function readClock(queries: FondQuerySnapshot) {
   return AsyncResult.isSuccess(queries.clock)
     ? queries.clock.value
-    : { todayDate: FALLBACK_TODAY, weekOf: FALLBACK_WEEK_OF };
+    : TodayClock.fallbackLocalClock();
+}
+
+export function readSignedInHint(model: FondModelType): string | null {
+  return Option.isSome(model.accountUser) ? model.accountUser.value.name : null;
 }
 
 export function readCheckinSnapshot(
   queries: FondQuerySnapshot,
   selectedProfileId: string,
+  signedInHint?: string | null,
 ): CheckinSnapshot {
   const profiles = AsyncResult.isSuccess(queries.profiles) ? queries.profiles.value : [];
   const checkins = AsyncResult.isSuccess(queries.checkins) ? queries.checkins.value : [];
   const { todayDate, weekOf } = readClock(queries);
-  const profileId = PantryState.resolveActiveProfileId(selectedProfileId, profiles);
+  const profileId = PantryState.resolveActiveProfileId(selectedProfileId, profiles, signedInHint);
   const existing =
     checkins.find((entry) => entry.profileId === profileId && entry.date === todayDate) ?? null;
   return { profileId, todayDate, weekOf, existing, profiles };
@@ -181,6 +184,7 @@ export function deriveFondContent(model: FondModelType, queries: FondQuerySnapsh
       shoppingItems,
       catalog: model.catalog,
       selectedProfileId: model.activeProfileId,
+      signedInHint: readSignedInHint(model),
       zoneFilter: model.zoneFilter,
       todayDate,
       weekOf,
@@ -196,13 +200,67 @@ export type CheckinSnapshot = {
   readonly profiles: ReadonlyArray<HouseholdProfile>;
 };
 
-export function parseOptionalNumber(raw: string): number | null {
+export function formatBiometricsDraft(
+  draft: string | null,
+  saved: number | null | undefined,
+): string {
+  if (draft !== null) {
+    return draft;
+  }
+  return saved === null || saved === undefined ? '' : String(saved);
+}
+
+export function parseOptionalNumber(raw: string | null): number | null {
+  if (raw === null) {
+    return null;
+  }
   const trimmed = raw.trim();
   if (!trimmed) {
     return null;
   }
   const value = Number(trimmed);
   return Number.isFinite(value) && value > 0 ? value : null;
+}
+
+type ParsedDraftNumber =
+  | { readonly ok: true; readonly value: number | null }
+  | { readonly ok: false; readonly error: string };
+
+function resolveDraftNumericField(
+  draft: string | null,
+  existing: number | null | undefined,
+  options: { readonly allowZero: boolean; readonly error: string; readonly round?: boolean },
+): ParsedDraftNumber {
+  if (draft === null) {
+    return { ok: true, value: existing ?? null };
+  }
+  const trimmed = draft.trim();
+  if (!trimmed) {
+    return { ok: true, value: null };
+  }
+  const value = Number(trimmed);
+  const valid = Number.isFinite(value) && (options.allowZero ? value >= 0 : value > 0);
+  if (!valid) {
+    return { ok: false, error: options.error };
+  }
+  return { ok: true, value: options.round ? Math.round(value) : value };
+}
+
+function checkinBase(spaceId: string, snapshot: CheckinSnapshot) {
+  const { existing } = snapshot;
+  return {
+    kind: 'save-checkin' as const,
+    id: `${snapshot.profileId}:${snapshot.todayDate}`,
+    spaceId,
+    profileId: snapshot.profileId,
+    date: snapshot.todayDate,
+    proteinHit: existing?.proteinHit ?? false,
+    kcalHit: existing?.kcalHit ?? false,
+    creatine: existing?.creatine ?? false,
+    sleepHours: existing?.sleepHours ?? null,
+    workoutDone: existing?.workoutDone ?? false,
+    zone2Done: existing?.zone2Done ?? false,
+  };
 }
 
 export function buildHabitCheckinAction(
@@ -213,21 +271,57 @@ export function buildHabitCheckinAction(
   value: boolean,
 ) {
   return {
-    kind: 'save-checkin' as const,
-    id: `${snapshot.profileId}:${snapshot.todayDate}`,
-    spaceId,
-    profileId: snapshot.profileId,
-    date: snapshot.todayDate,
+    ...checkinBase(spaceId, snapshot),
     weightLb: snapshot.existing?.weightLb ?? parseOptionalNumber(model.weightDraft),
     steps: snapshot.existing?.steps ?? parseOptionalNumber(model.stepsDraft),
-    sleepHours: snapshot.existing?.sleepHours ?? null,
-    proteinHit: snapshot.existing?.proteinHit ?? false,
-    kcalHit: snapshot.existing?.kcalHit ?? false,
-    creatine: snapshot.existing?.creatine ?? false,
-    workoutDone: snapshot.existing?.workoutDone ?? false,
-    zone2Done: snapshot.existing?.zone2Done ?? false,
     [field]: value,
   };
+}
+
+export function parseBiometricsSubmission(
+  spaceId: string,
+  snapshot: CheckinSnapshot,
+  model: FondModelType,
+) {
+  const weight = resolveDraftNumericField(model.weightDraft, snapshot.existing?.weightLb, {
+    allowZero: false,
+    error: 'Enter a valid weight in pounds greater than 0.',
+  });
+  if (!weight.ok) {
+    return weight;
+  }
+  const steps = resolveDraftNumericField(model.stepsDraft, snapshot.existing?.steps, {
+    allowZero: true,
+    round: true,
+    error: 'Enter a valid step count (0 or more).',
+  });
+  if (!steps.ok) {
+    return steps;
+  }
+  return {
+    ok: true as const,
+    savedMessage: 'Check-in saved.',
+    action: {
+      ...checkinBase(spaceId, snapshot),
+      weightLb: weight.value,
+      steps: steps.value,
+    },
+  };
+}
+
+function resolveSimpleDraftNumber(
+  draft: string | null,
+  fallback: number | null,
+  round: boolean,
+): number | null {
+  if (draft === '') {
+    return null;
+  }
+  const parsed = parseOptionalNumber(draft);
+  if (parsed === null) {
+    return fallback;
+  }
+  return round ? Math.round(parsed) : parsed;
 }
 
 export function buildSavedCheckinAction(
@@ -235,23 +329,28 @@ export function buildSavedCheckinAction(
   snapshot: CheckinSnapshot,
   model: FondModelType,
 ) {
-  const parsedWeight = parseOptionalNumber(model.weightDraft);
-  const parsedSteps = parseOptionalNumber(model.stepsDraft);
   return {
-    kind: 'save-checkin' as const,
-    id: `${snapshot.profileId}:${snapshot.todayDate}`,
-    spaceId,
-    profileId: snapshot.profileId,
-    date: snapshot.todayDate,
-    weightLb: parsedWeight ?? snapshot.existing?.weightLb ?? null,
-    steps: parsedSteps === null ? (snapshot.existing?.steps ?? null) : Math.round(parsedSteps),
-    proteinHit: snapshot.existing?.proteinHit ?? false,
-    kcalHit: snapshot.existing?.kcalHit ?? false,
-    creatine: snapshot.existing?.creatine ?? false,
-    sleepHours: snapshot.existing?.sleepHours ?? null,
-    workoutDone: snapshot.existing?.workoutDone ?? false,
-    zone2Done: snapshot.existing?.zone2Done ?? false,
+    ...checkinBase(spaceId, snapshot),
+    weightLb: resolveSimpleDraftNumber(
+      model.weightDraft,
+      snapshot.existing?.weightLb ?? null,
+      false,
+    ),
+    steps: resolveSimpleDraftNumber(model.stepsDraft, snapshot.existing?.steps ?? null, true),
   };
+}
+
+export function validateNewMemberDraft(model: FondModelType): string | null {
+  if (!model.newMemberName.trim()) {
+    return 'Enter a member name to add a profile.';
+  }
+  if (model.newMemberKcal.trim() && parseOptionalNumber(model.newMemberKcal) === null) {
+    return 'Enter a valid daily calorie target greater than 0.';
+  }
+  if (model.newMemberProtein.trim() && parseOptionalNumber(model.newMemberProtein) === null) {
+    return 'Enter a valid daily protein target greater than 0.';
+  }
+  return null;
 }
 
 export function buildNewMemberAction(

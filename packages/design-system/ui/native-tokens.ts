@@ -7,7 +7,7 @@ export const nativeTokens = {
     hover: '#1d1e22',
     press: '#16171b',
     disabled: '#121315',
-    scrim: 'rgb(0 0 0 / 60%)',
+    scrim: '#00000099',
     fg: '#f7f8f8',
     fgMuted: '#9b9eab',
     disabledFg: '#84868f',
@@ -72,7 +72,7 @@ export const nativeTokens = {
     notificationWarningBg: '#713f12',
     notificationErrorLine: '#7d1e1e33',
     notificationErrorBg: '#7c1d1d0d',
-    drawerScrim: '#f7f8f833',
+    drawerScrim: '#00000099',
   },
   dark: {
     bg: '#08090a',
@@ -81,7 +81,7 @@ export const nativeTokens = {
     hover: '#1d1e22',
     press: '#16171b',
     disabled: '#121315',
-    scrim: 'rgb(0 0 0 / 60%)',
+    scrim: '#00000099',
     fg: '#f7f8f8',
     fgMuted: '#9b9eab',
     disabledFg: '#84868f',
@@ -146,7 +146,7 @@ export const nativeTokens = {
     notificationWarningBg: '#713f12',
     notificationErrorLine: '#7d1e1e33',
     notificationErrorBg: '#7c1d1d0d',
-    drawerScrim: '#f7f8f833',
+    drawerScrim: '#00000099',
   },
 };
 export type NativePalette = typeof nativeTokens.light;

@@ -86,9 +86,9 @@ export const CheckControl = Native.component({
         props: {
           checked,
           disabled,
-          trackColor: { false: colors.press, true: colors.accent },
-          thumbColor: colors.bg,
-          iosBackgroundColor: colors.press,
+          trackColor: { false: colors.line, true: colors.accent },
+          thumbColor: colors.onAccent,
+          iosBackgroundColor: colors.line,
         },
         onToggle: ({ checked: next }) => CheckboxState.CheckMessage.Changed({ checked: next }),
       })
@@ -108,7 +108,10 @@ export const CheckControl = Native.component({
           );
     }
     return Pressable(h, {
-      props: { disabled, pressedStyle: { transform: [{ scale: 0.95 }] } },
+      props: {
+        disabled,
+        ...(colors.reducedMotion ? {} : { pressedStyle: { transform: [{ scale: 0.95 }] } }),
+      },
       onPress: CheckboxState.CheckMessage.Changed({ checked: !checked }),
     })
       .prop('accessible', true)

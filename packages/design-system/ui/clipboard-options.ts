@@ -13,8 +13,10 @@ export type CopyButtonOptions<M = never> = {
   readonly onClick?: () => M | undefined;
   readonly attrs?: Readonly<globalThis.Record<string, string>>;
   readonly writeText?: (value: string) => Promise<unknown>;
-  /** The word spoken and shown after a copy, in English by default: `Copied`. */
-  readonly labels?: { readonly copied?: string | undefined } | undefined;
+  /** The words spoken and shown after a copy or failure, in English by default: `Copied` and `Copy failed`. */
+  readonly labels?:
+    | { readonly copied?: string | undefined; readonly failed?: string | undefined }
+    | undefined;
 };
 export type InputCopyOptions = {
   readonly key: string;

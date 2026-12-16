@@ -1,7 +1,7 @@
 import * as Events from '@repo/sync/repo/events';
 import type { SqlDatabase } from '@repo/sync/service/database';
 import type { Delta } from '@repo/sync/types/protocol';
-import { Deferred, Effect, PubSub, Queue, Schedule } from 'effect';
+import { Deferred, Effect, Exit, Fiber, PubSub, Queue, Schedule } from 'effect';
 import type { Scope } from 'effect';
 
 /** The live deltas of one organization in this process, the wakes that make it read, and its connections. */
@@ -9,6 +9,8 @@ type Reader = {
   readonly hub: PubSub.PubSub<Delta>;
   readonly wakes: Queue.Queue<true>;
   followers: number;
+  waiters: number;
+  fiber: Fiber.Fiber<void, never> | null;
   /** A wake came since the last read began. */
   heard: boolean;
   /** The read that runs now came from the timer alone, with no wake before it. */
@@ -94,6 +96,8 @@ export function liveDeltas(db: SqlDatabase, pageSize: number) {
           hub: yield* PubSub.unbounded<Delta>(),
           wakes: yield* Queue.sliding<true>(1),
           followers: 0,
+          waiters: 0,
+          fiber: null,
           heard: false,
           timed: false,
           start: yield* Deferred.make<number, unknown>(),
@@ -108,7 +112,11 @@ export function liveDeltas(db: SqlDatabase, pageSize: number) {
         const head = Events.headOf(db, organizationId).pipe(
           Effect.tapCause((cause) =>
             Effect.andThen(
-              Effect.sync(() => readers.delete(organizationId)),
+              Effect.sync(() => {
+                if (readers.get(organizationId) === reader) {
+                  readers.delete(organizationId);
+                }
+              }),
               Deferred.failCause(reader.start, cause),
             ),
           ),
@@ -125,7 +133,7 @@ export function liveDeltas(db: SqlDatabase, pageSize: number) {
           reader.timed = !reader.heard;
           reader.heard = false;
         });
-        yield* head.pipe(
+        reader.fiber = yield* head.pipe(
           Effect.tap((last) => {
             mark.last = last;
             return Deferred.succeed(reader.start, last);
@@ -143,6 +151,22 @@ export function liveDeltas(db: SqlDatabase, pageSize: number) {
         return reader;
       });
 
+    const teardownIfIdle = (organizationId: string, reader: Reader) =>
+      Effect.suspend(() => {
+        if (reader.followers > 0 || reader.waiters > 0) {
+          return Effect.void;
+        }
+        if (readers.get(organizationId) === reader) {
+          readers.delete(organizationId);
+        }
+        const stopFiber = reader.fiber ? Fiber.interrupt(reader.fiber) : Effect.void;
+        return stopFiber.pipe(
+          Effect.andThen(Queue.shutdown(reader.wakes)),
+          Effect.andThen(PubSub.shutdown(reader.hub)),
+          Effect.ignore,
+        );
+      });
+
     return {
       /**
        * Every event of the organization after the start of its reader, in
@@ -156,9 +180,26 @@ export function liveDeltas(db: SqlDatabase, pageSize: number) {
       ): Effect.Effect<PubSub.Subscription<Delta>, unknown, Scope.Scope> =>
         Effect.gen(function* () {
           const reader = yield* readerOf(organizationId);
-          yield* Deferred.await(reader.start);
-          reader.followers += 1;
-          yield* Effect.addFinalizer(() => Effect.sync(() => (reader.followers -= 1)));
+          reader.waiters += 1;
+          yield* Deferred.await(reader.start).pipe(
+            Effect.onExit((exit) =>
+              Effect.suspend(() => {
+                if (Exit.isSuccess(exit)) {
+                  reader.followers += 1;
+                  reader.waiters = Math.max(0, reader.waiters - 1);
+                  return Effect.void;
+                }
+                reader.waiters = Math.max(0, reader.waiters - 1);
+                return teardownIfIdle(organizationId, reader);
+              }),
+            ),
+          );
+          yield* Effect.addFinalizer(() =>
+            Effect.suspend(() => {
+              reader.followers = Math.max(0, reader.followers - 1);
+              return teardownIfIdle(organizationId, reader);
+            }),
+          );
           return yield* PubSub.subscribe(reader.hub);
         }),
       /** The log of the organization has new events. Nothing reads when no connection follows it. */

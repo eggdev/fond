@@ -11,6 +11,7 @@ export const spinner = (t: NativePalette) =>
         borderStyle: 'solid',
         borderColor: t.line,
         borderTopColor: t.fg,
+        flexDirection: 'row',
       },
       text: {},
     },

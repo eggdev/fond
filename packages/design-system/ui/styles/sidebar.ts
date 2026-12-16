@@ -19,9 +19,6 @@ export const sidebar = stylex.create({
     height: '100%',
     borderRightWidth: size.hairline,
     backgroundColor: color.bg,
-    transitionProperty: 'width',
-    transitionDuration: 'var(--speed-regular)',
-    transitionTimingFunction: 'var(--ease-out)',
   },
   collapsed: { width: space[16] },
   framed: {

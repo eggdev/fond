@@ -34,7 +34,7 @@ Commands:
 Environment overrides:
   APP_IDENTIFIER          (default: dev.eggdev.fond)
   EAS_PROFILE             (default: production)
-  EXPO_PUBLIC_API_ORIGIN  (default: https://dev-hub.taild8ff28.ts.net:8448)
+  EXPO_PUBLIC_API_ORIGIN  (default: https://dev-hub.taild8ff28.ts.net:8450)
   IPA_PATH                (default: apps/native/tmp/fond-production.ipa)
   ASC_API_KEY_PATH        (default: ~/.appstoreconnect/api_key.json)
 EOF
@@ -60,7 +60,7 @@ do_build() {
   if [[ -n "${EXPO_PUBLIC_API_ORIGIN:-}" ]]; then
     export FOND_API_ORIGIN="${EXPO_PUBLIC_API_ORIGIN}"
   fi
-  export EXPO_PUBLIC_API_ORIGIN="${EXPO_PUBLIC_API_ORIGIN:-https://dev-hub.taild8ff28.ts.net:8448}"
+  export EXPO_PUBLIC_API_ORIGIN="${EXPO_PUBLIC_API_ORIGIN:-https://dev-hub.taild8ff28.ts.net:8450}"
   echo "==> Preparing Apple-ID-free local signing credentials (${APP_IDENTIFIER})"
   uv run --with pyjwt --with cryptography python3 "${APP_DIR}/scripts/ensure-ios-signing.py" \
     --app-dir "${APP_DIR}" \

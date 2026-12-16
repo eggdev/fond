@@ -4,7 +4,23 @@ import { existsSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 
-import { Duration, Effect, Option } from 'effect';
+import { Duration, Effect, Option, Semaphore } from 'effect';
+
+const ALLOWED_SUBPROCESS_ENV_KEYS = ['PATH', 'HOME', 'USER', 'LANG', 'LC_ALL', 'TMPDIR'] as const;
+
+const SIGKILL_ESCALATION_MS = 2000;
+const agyConcurrencySemaphore = Semaphore.makeUnsafe(3);
+
+function buildSubprocessEnv(): NodeJS.ProcessEnv {
+  const env: NodeJS.ProcessEnv = { AGY_ACP_FORCE_FILE_STORAGE: '1' };
+  for (const key of ALLOWED_SUBPROCESS_ENV_KEYS) {
+    const value = process.env[key];
+    if (value !== undefined) {
+      env[key] = value;
+    }
+  }
+  return env;
+}
 
 function resolveAgyBinary(): string {
   const configured = process.env['AGY_BIN']?.trim();
@@ -49,6 +65,9 @@ function writeJsonRpc(
   method: string,
   params: Readonly<globalThis.Record<string, unknown>>,
 ): void {
+  if (proc.stdin.destroyed || !proc.stdin.writable) {
+    return;
+  }
   proc.stdin.write(`${JSON.stringify({ jsonrpc: '2.0', id, method, params })}\n`);
 }
 
@@ -116,7 +135,7 @@ function runHandshake(
           finishFailure(`ACP initialize failed: ${readErrorMessage(msg['error'])}`);
           return;
         }
-        writeJsonRpc(proc, 2, 'session/new', { cwd: process.cwd(), mcpServers: [] });
+        writeJsonRpc(proc, 2, 'session/new', { cwd: os.tmpdir(), mcpServers: [] });
         return;
       }
       if (id === 2) {
@@ -194,6 +213,7 @@ function runHandshake(
 
     proc.stdout.on('data', onStdout);
     proc.stderr.on('data', onStderr);
+    proc.stdin.on('error', onError);
     proc.on('error', onError);
     proc.on('exit', onExit);
 
@@ -202,6 +222,7 @@ function runHandshake(
     return Effect.sync(() => {
       proc.stdout.off('data', onStdout);
       proc.stderr.off('data', onStderr);
+      proc.stdin.off('error', onError);
       proc.off('error', onError);
       proc.off('exit', onExit);
     });
@@ -210,39 +231,51 @@ function runHandshake(
 
 /** Runs one prompt over a scoped `agy acp --stdio` child process and guarantees clean teardown. */
 export function runAgyAcpProcess(input: AcpRunInput): Effect.Effect<string, string> {
-  return Effect.acquireUseRelease(
-    Effect.sync(() =>
-      spawn(
-        resolveAgyBinary(),
-        [
-          'acp',
-          '--stdio',
-          '--gemini-dir',
-          input.geminiDir,
-          '--app-data-dir',
-          input.appDataDir,
-          '--disable-telemetry',
-        ],
-        {
-          stdio: ['pipe', 'pipe', 'pipe'],
-          env: { ...process.env, AGY_ACP_FORCE_FILE_STORAGE: '1' },
-        },
-      ),
-    ),
-    (proc) =>
-      runHandshake(proc, input).pipe(
-        Effect.timeoutOption(Duration.millis(input.timeoutMs)),
-        Effect.flatMap((maybeText) =>
-          Option.isSome(maybeText)
-            ? Effect.succeed(maybeText.value)
-            : Effect.fail(`Gemini 4 Neon timed out after ${input.timeoutMs}ms.`),
+  return agyConcurrencySemaphore.withPermit(
+    Effect.acquireUseRelease(
+      Effect.sync(() =>
+        spawn(
+          resolveAgyBinary(),
+          [
+            'acp',
+            '--stdio',
+            '--gemini-dir',
+            input.geminiDir,
+            '--app-data-dir',
+            input.appDataDir,
+            '--disable-telemetry',
+          ],
+          {
+            cwd: os.tmpdir(),
+            stdio: ['pipe', 'pipe', 'pipe'],
+            env: buildSubprocessEnv(),
+          },
         ),
       ),
-    (proc) =>
-      Effect.sync(() => {
-        if (!proc.killed) {
-          proc.kill('SIGTERM');
-        }
-      }),
+      (proc) =>
+        runHandshake(proc, input).pipe(
+          Effect.timeoutOption(Duration.millis(input.timeoutMs)),
+          Effect.flatMap((maybeText) =>
+            Option.isSome(maybeText)
+              ? Effect.succeed(maybeText.value)
+              : Effect.fail(`Gemini 4 Neon timed out after ${input.timeoutMs}ms.`),
+          ),
+        ),
+      (proc) =>
+        Effect.sync(() => {
+          if (proc.exitCode === null && proc.signalCode === null && !proc.killed) {
+            proc.kill('SIGTERM');
+            const killTimer = setTimeout(() => {
+              if (proc.exitCode === null && proc.signalCode === null) {
+                proc.kill('SIGKILL');
+              }
+            }, SIGKILL_ESCALATION_MS);
+            killTimer.unref();
+            proc.once('exit', () => {
+              clearTimeout(killTimer);
+            });
+          }
+        }),
+    ),
   );
 }

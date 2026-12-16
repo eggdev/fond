@@ -164,28 +164,34 @@ export function drawer<M, R = never>(
                 }),
               )
               .children(
-                SafeArea(h)
+                h.view
                   .style({ flex: 1 })
+                  .prop('accessibilityViewIsModal', options.modal !== false)
                   .children(
-                    p
-                      .viewport(h.view.style({ flex: 1 }))
-                      .prop('accessibilityViewIsModal', options.modal !== false)
+                    options.modal !== false &&
+                      p
+                        .press(
+                          h.view.style({
+                            ...surface.backdrop.view,
+                            ...styles.backdrop.view,
+                            opacity: p.opacity,
+                          }),
+                          false,
+                        )
+                        .prop('accessible', false),
+                    SafeArea(h)
+                      .style({ flex: 1 })
+                      .prop('pointerEvents', 'box-none')
                       .children(
-                        options.modal !== false &&
-                          p
-                            .press(
-                              h.view.style({
-                                ...surface.backdrop.view,
-                                ...styles.backdrop.view,
-                                opacity: p.opacity,
-                              }),
-                              false,
-                            )
-                            .prop('accessible', false),
-                        node.children(
-                          !options.handleOnly &&
-                            h.view.prop('accessible', false).style(styles.grip.view),
-                        ),
+                        p
+                          .viewport(h.view.style({ flex: 1 }))
+                          .prop('pointerEvents', 'box-none')
+                          .children(
+                            node.children(
+                              !options.handleOnly &&
+                                h.view.prop('accessible', false).style(styles.grip.view),
+                            ),
+                          ),
                       ),
                   ),
               ),

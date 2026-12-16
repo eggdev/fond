@@ -236,7 +236,12 @@ export function pantryPanel(
           view: (g) =>
             g
               .root()
-              .children(zoneOptions.map(([id, label]) => g.item(id, { label }).children(label))),
+              .class('w-max')
+              .children(
+                zoneOptions.map(([id, label]) =>
+                  g.item(id, { label }).class('whitespace-nowrap').children(label),
+                ),
+              ),
         }),
       ),
       inventoryBody(),

@@ -105,6 +105,51 @@ export function readWindowSize(): WindowSize {
   }
 }
 
+export type ResizedPhoto = {
+  readonly base64: string;
+  readonly mimeType: string;
+  readonly width: number;
+  readonly height: number;
+};
+
+/**
+ * Downscales a local image file on native iOS before base64 encoding so large
+ * camera photos do not bloat Hermes memory or cellular uploads.
+ */
+export async function resizePhotoBase64(
+  uri: string,
+  maxDimension = 1440,
+  quality = 0.72,
+): Promise<ResizedPhoto | null> {
+  try {
+    const fondNative = getFondNativeModule();
+    const resizeFn = fondNative?.['resizePhotoBase64'];
+    if (typeof resizeFn !== 'function') {
+      return null;
+    }
+    const raw: unknown = await Reflect.apply(resizeFn, fondNative, [uri, maxDimension, quality]);
+    if (!isRecord(raw)) {
+      return null;
+    }
+    const base64 = typeof raw['base64'] === 'string' ? raw['base64'].trim() : '';
+    if (base64.length === 0) {
+      return null;
+    }
+    const mimeType =
+      typeof raw['mimeType'] === 'string' && raw['mimeType'].trim().length > 0
+        ? raw['mimeType'].trim()
+        : 'image/jpeg';
+    return {
+      base64,
+      mimeType,
+      width: finiteNonNegative(raw['width']),
+      height: finiteNonNegative(raw['height']),
+    };
+  } catch {
+    return null;
+  }
+}
+
 /** Triggers a native iOS haptic feedback pulse when `FondNative` is available. */
 export function playHaptic(kind: HapticKind): void {
   try {

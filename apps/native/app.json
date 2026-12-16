@@ -8,6 +8,11 @@
     "userInterfaceStyle": "dark",
     "backgroundColor": "#08090a",
     "icon": "./assets/icon.png",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#08090a"
+    },
     "platforms": ["ios", "android"],
     "plugins": [
       [
@@ -84,21 +89,12 @@
     ],
     "ios": {
       "bundleIdentifier": "dev.eggdev.fond",
-      "buildNumber": "11",
+      "buildNumber": "12",
       "usesAppleSignIn": true,
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false,
         "NSCameraUsageDescription": "Allow Fond to photograph meals and grocery receipts for automatic tracking.",
-        "NSPhotoLibraryUsageDescription": "Allow Fond to pick meal and grocery receipt photos from your library.",
-        "NSAppTransportSecurity": {
-          "NSAllowsLocalNetworking": true,
-          "NSExceptionDomains": {
-            "localhost": {
-              "NSIncludesSubdomains": true,
-              "NSExceptionAllowsInsecureHTTPLoads": true
-            }
-          }
-        }
+        "NSPhotoLibraryUsageDescription": "Allow Fond to pick meal and grocery receipt photos from your library."
       }
     },
     "android": {

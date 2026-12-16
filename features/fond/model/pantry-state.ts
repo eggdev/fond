@@ -126,15 +126,26 @@ export type FondViewState = {
 export function resolveActiveProfileId(
   selectedProfileId: string,
   profiles: ReadonlyArray<HouseholdProfile>,
+  signedInHint?: string | null,
 ): string {
   if (selectedProfileId && profiles.some((profile) => profile.id === selectedProfileId)) {
     return selectedProfileId;
   }
-  const brendan = profiles.find((profile) => profile.id === 'brendan');
-  if (brendan) {
-    return brendan.id;
+  const normalizedHint = signedInHint?.trim().toLowerCase() ?? '';
+  if (normalizedHint) {
+    const matched = profiles.find(
+      (profile) =>
+        profile.id.toLowerCase() === normalizedHint ||
+        profile.name.trim().toLowerCase() === normalizedHint,
+    );
+    if (matched) {
+      return matched.id;
+    }
   }
-  return profiles[0]?.id ?? 'brendan';
+  if (profiles[0]) {
+    return profiles[0].id;
+  }
+  return selectedProfileId || 'member';
 }
 
 export function formatLotAmount(item: PantryItem): string {
@@ -190,6 +201,7 @@ export function deriveFondViewState(input: {
   readonly shoppingItems?: ReadonlyArray<ShoppingListItem>;
   readonly catalog: FondCatalogPayload;
   readonly selectedProfileId: string;
+  readonly signedInHint?: string | null | undefined;
   readonly zoneFilter: PantryZoneFilter;
   readonly todayDate: string;
   readonly weekOf: string;
@@ -217,7 +229,11 @@ export function deriveFondViewState(input: {
     return confirmedItems.filter((item) => item.storage === input.zoneFilter);
   })();
 
-  const activeProfileId = resolveActiveProfileId(input.selectedProfileId, input.profiles);
+  const activeProfileId = resolveActiveProfileId(
+    input.selectedProfileId,
+    input.profiles,
+    input.signedInHint,
+  );
   const activeProfile =
     input.profiles.find((profile) => profile.id === activeProfileId) ?? input.profiles[0] ?? null;
 

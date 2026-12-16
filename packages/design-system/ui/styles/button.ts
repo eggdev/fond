@@ -122,5 +122,8 @@ export const button = stylex.create({
  */
 export const buttonNative = {
   base: { whiteSpace: null, scale: null, filter: null, '::after': null },
+  regular: { height: null, minHeight: space[9] },
+  sm: { height: null, minHeight: space[8] },
+  lg: { height: null, minHeight: space[10] },
   link: { textUnderlineOffset: null },
 } as const;

@@ -9,6 +9,7 @@ export const typography = (t: NativePalette) =>
       view: {},
       text: {
         color: t.fg,
+        fontFamily: NativeTokens.nativeMetrics.fontFamily,
         fontSize: NativeTokens.nativeMetrics.spacing * 9,
         lineHeight: NativeTokens.nativeMetrics.spacing * 10.35,
         fontWeight: '600',
@@ -19,6 +20,7 @@ export const typography = (t: NativePalette) =>
       view: { marginTop: NativeTokens.nativeMetrics.spacing * 10 },
       text: {
         color: t.fg,
+        fontFamily: NativeTokens.nativeMetrics.fontFamily,
         fontSize: NativeTokens.nativeMetrics.spacing * 7.5,
         lineHeight: NativeTokens.nativeMetrics.spacing * 9,
         fontWeight: '600',
@@ -30,6 +32,7 @@ export const typography = (t: NativePalette) =>
       view: {},
       text: {
         color: t.fg,
+        fontFamily: NativeTokens.nativeMetrics.fontFamily,
         fontSize: NativeTokens.nativeMetrics.spacing * 6,
         lineHeight: NativeTokens.nativeMetrics.spacing * 7.5,
         fontWeight: '600',
@@ -40,6 +43,7 @@ export const typography = (t: NativePalette) =>
       view: {},
       text: {
         color: t.fg,
+        fontFamily: NativeTokens.nativeMetrics.fontFamily,
         fontSize: NativeTokens.nativeMetrics.spacing * 5,
         lineHeight: NativeTokens.nativeMetrics.spacing * 6.5,
         fontWeight: '600',
@@ -50,6 +54,7 @@ export const typography = (t: NativePalette) =>
       view: { marginTop: NativeTokens.nativeMetrics.spacing * 4 },
       text: {
         color: t.fg,
+        fontFamily: NativeTokens.nativeMetrics.fontFamily,
         fontSize: NativeTokens.nativeMetrics.spacing * 3.5,
         lineHeight: NativeTokens.nativeMetrics.spacing * 5.6875,
       },
@@ -59,6 +64,7 @@ export const typography = (t: NativePalette) =>
       view: {},
       text: {
         color: t.fgMuted,
+        fontFamily: NativeTokens.nativeMetrics.fontFamily,
         fontSize: NativeTokens.nativeMetrics.spacing * 4,
         lineHeight: NativeTokens.nativeMetrics.spacing * 6.5,
       },
@@ -67,6 +73,7 @@ export const typography = (t: NativePalette) =>
       view: {},
       text: {
         color: t.fg,
+        fontFamily: NativeTokens.nativeMetrics.fontFamily,
         fontSize: NativeTokens.nativeMetrics.spacing * 4,
         lineHeight: NativeTokens.nativeMetrics.spacing * 6,
         fontWeight: '500',
@@ -76,8 +83,9 @@ export const typography = (t: NativePalette) =>
       view: {},
       text: {
         color: t.fg,
+        fontFamily: NativeTokens.nativeMetrics.fontFamily,
         fontSize: NativeTokens.nativeMetrics.spacing * 3,
-        lineHeight: NativeTokens.nativeMetrics.spacing * 3,
+        lineHeight: NativeTokens.nativeMetrics.spacing * 4,
         fontWeight: '500',
       },
     },
@@ -85,6 +93,7 @@ export const typography = (t: NativePalette) =>
       view: {},
       text: {
         color: t.fgMuted,
+        fontFamily: NativeTokens.nativeMetrics.fontFamily,
         fontSize: NativeTokens.nativeMetrics.spacing * 3.5,
         lineHeight: NativeTokens.nativeMetrics.spacing * 5.6875,
       },
@@ -98,6 +107,7 @@ export const typography = (t: NativePalette) =>
       },
       text: {
         color: t.fgMuted,
+        fontFamily: NativeTokens.nativeMetrics.fontFamily,
         fontSize: NativeTokens.nativeMetrics.spacing * 3.5,
         lineHeight: NativeTokens.nativeMetrics.spacing * 5.6875,
         fontStyle: 'italic',

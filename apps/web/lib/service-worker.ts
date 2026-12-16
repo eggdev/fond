@@ -1,5 +1,9 @@
-function register() {
-  void navigator.serviceWorker.register('/sw.js');
+async function register() {
+  try {
+    await navigator.serviceWorker.register('/sw.js');
+  } catch {
+    // Ignore registration failures (e.g. private browsing or restricted contexts).
+  }
 }
 
 /**
@@ -14,8 +18,10 @@ export function registerServiceWorker(): void {
   }
   // The app reads the local database first, so the page can already be loaded.
   if (document.readyState === 'complete') {
-    register();
+    void register();
   } else {
-    addEventListener('load', register);
+    addEventListener('load', () => {
+      void register();
+    });
   }
 }

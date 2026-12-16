@@ -55,6 +55,8 @@ export const choice = stylex.create({
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
+    flexShrink: 0,
+    minHeight: { default: null, '@media (pointer: coarse)': 'var(--spacing-control)' },
     borderRadius: space[2],
     paddingInline: space[3],
     paddingBlock: 'calc(var(--spacing) * 1.5)',

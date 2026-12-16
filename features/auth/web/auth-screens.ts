@@ -64,6 +64,8 @@ export const AuthScreen = Html.component(Auth.authScreenDefinition)
                       className: 'w-full',
                       shortcut: appShortcuts['auth.signOut'].display,
                       disabled: model.busy,
+                      loading: model.busyAction === 'sign-out',
+                      loadingLabel: 'Signing out',
                       onPress: Auth.AuthMessage.ClickedSignOut(),
                     }),
                   ),
@@ -77,8 +79,7 @@ export const AuthScreen = Html.component(Auth.authScreenDefinition)
         );
       }
 
-      const busyLabel = isSignUp ? 'Creating account…' : 'Signing in…';
-      const submitLabel = model.busy ? busyLabel : title;
+      const busyLabel = isSignUp ? 'Creating account' : 'Signing in';
 
       return AuthFrame.authCanvas(h).children(
         h.div.class('flex w-full max-w-md flex-col items-center gap-6').children(
@@ -116,10 +117,13 @@ export const AuthScreen = Html.component(Auth.authScreenDefinition)
                       button(h, {
                         label: 'Continue with Apple',
                         variant: 'secondary',
+                        type: 'button',
                         className: 'w-full',
                         disabled: model.busy,
+                        loading: model.busyAction === 'apple',
+                        loadingLabel: 'Continuing with Apple',
                         onPress: Auth.AuthMessage.ClickedAppleSignIn(),
-                      }).attr('type', 'button'),
+                      }),
                     model.appleAvailable && separator(h),
                     isSignUp &&
                       field(h, {
@@ -136,9 +140,13 @@ export const AuthScreen = Html.component(Auth.authScreenDefinition)
                       label: 'Email',
                       htmlFor: 'auth-email',
                       children: input(h, { disabled: model.busy })
-                        .attr('type', 'email')
-                        .attr('autocomplete', 'email')
-                        .attr('placeholder', 'name@company.com')
+                        .attrs({
+                          type: 'email',
+                          autocomplete: 'email',
+                          autocapitalize: 'none',
+                          spellcheck: 'false',
+                          placeholder: 'name@company.com',
+                        })
                         .value(model.email)
                         .on('input', ({ value }) => Auth.AuthMessage.TypedEmail({ value })),
                     }),
@@ -154,13 +162,14 @@ export const AuthScreen = Html.component(Auth.authScreenDefinition)
                         .on('input', ({ value }) => Auth.AuthMessage.TypedPassword({ value })),
                     }),
                     button(h, {
-                      label: submitLabel,
+                      label: title,
                       variant: 'primary',
+                      type: 'submit',
                       className: 'w-full',
                       shortcut: appShortcuts['auth.submit'].display,
                       disabled: model.busy,
-                      loading: model.busy,
-                      onPress: Auth.AuthMessage.Submitted(),
+                      loading: model.busyAction === 'credentials',
+                      loadingLabel: busyLabel,
                     }),
                   ),
                 ),

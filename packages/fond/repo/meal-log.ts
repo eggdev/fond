@@ -93,14 +93,24 @@ export function findMealLog(db: SqlDatabase, organizationId: string, id: string)
   );
 }
 
-export function listMealLogs(db: SqlDatabase, organizationId: string) {
-  return db`
-    SELECT id, organization_id, space_id, profile_id, date, meal_slot, title,
-           notes, kcal, protein_g, carbs_g, fat_g, source, created_at, updated_at
-    FROM meal_log
-    WHERE organization_id = ${organizationId}
-    ORDER BY date DESC, created_at DESC
-  `.pipe(
+export function listMealLogs(db: SqlDatabase, organizationId: string, spaceId?: string) {
+  const query =
+    spaceId === undefined
+      ? db`
+          SELECT id, organization_id, space_id, profile_id, date, meal_slot, title,
+                 notes, kcal, protein_g, carbs_g, fat_g, source, created_at, updated_at
+          FROM meal_log
+          WHERE organization_id = ${organizationId}
+          ORDER BY date DESC, created_at DESC
+        `
+      : db`
+          SELECT id, organization_id, space_id, profile_id, date, meal_slot, title,
+                 notes, kcal, protein_g, carbs_g, fat_g, source, created_at, updated_at
+          FROM meal_log
+          WHERE organization_id = ${organizationId} AND space_id = ${spaceId}
+          ORDER BY date DESC, created_at DESC
+        `;
+  return query.pipe(
     Effect.flatMap(decodeMealLogRows),
     Effect.map((rows) => rows.map(fromDbRow)),
   );

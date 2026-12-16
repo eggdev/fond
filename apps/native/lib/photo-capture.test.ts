@@ -170,3 +170,62 @@ test('capturePhoto handles missing base64 data and unexpected picker errors', as
     error: 'Camera unavailable on simulator',
   });
 });
+
+test('capturePhoto prefers native downscaled base64 and falls back to asset base64 when unavailable', async () => {
+  const resizeCalls: (readonly [string, number, number])[] = [];
+  const fake = makeFakePicker({
+    launchCameraAsync: () =>
+      Promise.resolve({
+        canceled: false,
+        assets: [
+          {
+            uri: 'file:///tmp/highres.heic',
+            base64: 'ORIGINAL_HUGE_BASE64',
+            mimeType: 'image/heic',
+            width: 4032,
+            height: 3024,
+          },
+        ],
+      }),
+  });
+
+  const resizedAdapter = PhotoCapture.createPhotoCapture({
+    loadImagePicker: fake.loadImagePicker,
+    resizePhotoBase64: (uri, maxDimension, quality) => {
+      resizeCalls.push([uri, maxDimension, quality]);
+      return Promise.resolve({
+        base64: 'SMALL_JPEG_BASE64',
+        mimeType: 'image/jpeg',
+        width: 1440,
+        height: 1080,
+      });
+    },
+  });
+
+  expect(await resizedAdapter.capturePhoto('camera')).toEqual({
+    ok: true,
+    photo: {
+      base64: 'SMALL_JPEG_BASE64',
+      mimeType: 'image/jpeg',
+      uri: 'file:///tmp/highres.heic',
+      width: 1440,
+      height: 1080,
+    },
+  });
+  expect(resizeCalls).toEqual([['file:///tmp/highres.heic', 1440, 0.72]]);
+
+  const fallbackAdapter = PhotoCapture.createPhotoCapture({
+    loadImagePicker: fake.loadImagePicker,
+    resizePhotoBase64: () => Promise.resolve(null),
+  });
+  expect(await fallbackAdapter.capturePhoto('camera')).toEqual({
+    ok: true,
+    photo: {
+      base64: 'ORIGINAL_HUGE_BASE64',
+      mimeType: 'image/heic',
+      uri: 'file:///tmp/highres.heic',
+      width: 4032,
+      height: 3024,
+    },
+  });
+});

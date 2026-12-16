@@ -2,10 +2,19 @@ const KEY = 'fond.auth.token';
 
 let memoryToken: string | null = null;
 
+type SecureStoreOptions = {
+  readonly keychainAccessible: number;
+};
+
 type SecureStoreApi = {
+  readonly AFTER_FIRST_UNLOCK_THIS_DEVICE_ONLY?: number | undefined;
   readonly isAvailableAsync?: () => Promise<boolean>;
   readonly getItemAsync: (key: string) => Promise<string | null>;
-  readonly setItemAsync: (key: string, value: string) => Promise<void>;
+  readonly setItemAsync: (
+    key: string,
+    value: string,
+    options?: SecureStoreOptions,
+  ) => Promise<void>;
   readonly deleteItemAsync: (key: string) => Promise<void>;
 };
 
@@ -64,7 +73,13 @@ export async function setAuthToken(token: string | null): Promise<void> {
     return;
   }
   try {
-    await (normalized === null ? store.deleteItemAsync(KEY) : store.setItemAsync(KEY, normalized));
+    const options: SecureStoreOptions | undefined =
+      store.AFTER_FIRST_UNLOCK_THIS_DEVICE_ONLY === undefined
+        ? undefined
+        : { keychainAccessible: store.AFTER_FIRST_UNLOCK_THIS_DEVICE_ONLY };
+    await (normalized === null
+      ? store.deleteItemAsync(KEY)
+      : store.setItemAsync(KEY, normalized, options));
   } catch {
     // Keep memoryToken when Keychain is unavailable (e.g. locked device or unsigned simulator).
   }

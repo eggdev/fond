@@ -4,7 +4,7 @@ import * as Auth from '@features/auth/model/auth';
 import { AppRoute } from '@repo/application/ui/routes';
 import type { AuthResult, AuthUser } from '@repo/identity/types/auth';
 import * as UiAuth from '@repo/identity/ui/auth';
-import { Effect, Layer, Option } from 'effect';
+import { Deferred, Effect, Layer, Option } from 'effect';
 import { Component, Router } from 'effect/ui';
 import { TestHost } from 'effect/ui/testing';
 
@@ -219,6 +219,62 @@ test('Apple sign-in succeeds and cancellation clears busy with no error', async 
           fakeAuth,
           Router.memory({ routes: AppRoute, url: '/sign-in' }),
         ),
+      ),
+    ),
+  );
+});
+
+test('AuthScreen tracks busyAction per method and guards ClickedSignOut against double-submit', async () => {
+  await Effect.runPromise(
+    Effect.scoped(
+      Effect.gen(function* () {
+        const signOutGate = yield* Deferred.make<boolean>();
+        let signOutCalls = 0;
+        const slowAuth = Layer.succeed(UiAuth.AuthClient)({
+          getSession: () =>
+            Effect.succeed(
+              Option.some({
+                id: 'u-1',
+                name: 'Ada',
+                email: 'ada@example.test',
+                organizationId: 'org-1',
+              }),
+            ),
+          signUp: () => Effect.succeed({ ok: false, message: 'unused' }),
+          signIn: () => Effect.succeed({ ok: false, message: 'unused' }),
+          isAppleAvailable: () => Effect.succeed(false),
+          signInWithApple: () => Effect.succeed({ ok: false, message: 'unused' }),
+          signOut: () =>
+            Effect.sync(() => {
+              signOutCalls += 1;
+            }).pipe(Effect.andThen(Deferred.await(signOutGate)), Effect.asVoid),
+          getHouseholdInfo: () => Effect.succeed(Option.none()),
+          joinHousehold: () => Effect.succeed({ ok: false, message: 'unused' }),
+        });
+
+        const auth = yield* TestHost.mount(AuthComponent, { mode: 'sign-in' }).pipe(
+          Effect.provide(slowAuth),
+        );
+        yield* TestHost.settle;
+        expect(auth.model()?.busy).toBe(false);
+        expect(auth.model()?.busyAction).toBeNull();
+
+        auth.send(Auth.AuthMessage.ClickedSignOut());
+        auth.send(Auth.AuthMessage.ClickedSignOut());
+        yield* TestHost.settle;
+        expect(auth.model()?.busy).toBe(true);
+        expect(auth.model()?.busyAction).toBe('sign-out');
+        expect(signOutCalls).toBe(1);
+
+        yield* Deferred.succeed(signOutGate, true);
+        yield* TestHost.settle;
+        expect(auth.model()?.busy).toBe(false);
+        expect(auth.model()?.busyAction).toBeNull();
+        expect(auth.model()?.maybeSignedInEmail).toEqual(Option.none());
+      }),
+    ).pipe(
+      Effect.provide(
+        Layer.mergeAll(TestHost.layer(), Router.memory({ routes: AppRoute, url: '/sign-in' })),
       ),
     ),
   );

@@ -10,6 +10,7 @@ export const checks = (t: NativePalette) =>
         flexDirection: 'row',
         alignItems: 'center',
         gap: NativeTokens.nativeMetrics.spacing * 2,
+        minHeight: NativeTokens.nativeMetrics.controlHeight,
       },
       text: {
         color: t.fg,

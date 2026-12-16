@@ -78,10 +78,29 @@ function renderMarkdownBlock<M>(
   return text(h).key(blockKey).children(content);
 }
 
+const MARKDOWN_CACHE_LIMIT = 100;
+const markdownBlockCache = new Map<string, ReadonlyArray<MarkdownBlock>>();
+
+function cachedMarkdownBlocks(content: string): ReadonlyArray<MarkdownBlock> {
+  const cached = markdownBlockCache.get(content);
+  if (cached !== undefined) {
+    return cached;
+  }
+  const parsed = MarkdownBlocks.parseMarkdownBlocks(content);
+  if (markdownBlockCache.size >= MARKDOWN_CACHE_LIMIT) {
+    const oldestKey = markdownBlockCache.keys().next().value;
+    if (oldestKey !== undefined) {
+      markdownBlockCache.delete(oldestKey);
+    }
+  }
+  markdownBlockCache.set(content, parsed);
+  return parsed;
+}
+
 /** Renders Markdown assistant replies as crisp native headings, lists, bold spans, and inline code. */
 export function renderMarkdownContent<M>(h: ThemedH<M>, content: string, keyPrefix: string) {
   const s = NativeTokens.nativeMetrics.spacing;
-  const blocks = MarkdownBlocks.parseMarkdownBlocks(content);
+  const blocks = cachedMarkdownBlocks(content);
   if (Array.isReadonlyArrayEmpty(blocks)) {
     return text(h).children(content);
   }

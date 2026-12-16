@@ -1,6 +1,9 @@
 import * as Messages from '@features/fond/model/fond-messages';
 import type { FondMessageType, FondModelType } from '@features/fond/model/fond-messages';
+import * as UpdateHelpers from '@features/fond/model/fond-update-helpers';
 import type { FondViewState } from '@features/fond/model/pantry-state';
+import * as ConfirmAction from '@features/fond/web/confirm-action';
+import * as WebAlert from '@repo/design-system/ui/web/alert';
 import { badge } from '@repo/design-system/ui/web/badge';
 import { button } from '@repo/design-system/ui/web/button';
 import * as WebCard from '@repo/design-system/ui/web/card';
@@ -9,13 +12,14 @@ import { field } from '@repo/design-system/ui/web/field';
 import { input } from '@repo/design-system/ui/web/input';
 import * as WebList from '@repo/design-system/ui/web/list';
 import { sectionHeader } from '@repo/design-system/ui/web/section-header';
+import { skeleton } from '@repo/design-system/ui/web/skeleton';
 import { statCard } from '@repo/design-system/ui/web/stat-card';
 import { switchControl } from '@repo/design-system/ui/web/switch';
 import * as Typography from '@repo/design-system/ui/web/typography';
 import type { DailyCheckin, MealLog } from '@repo/fond/contract/fond';
 import { Array } from 'effect';
 import type { Html } from 'effect/ui/html';
-import { Dumbbell, Flame, Footprints, Target } from 'lucide';
+import { Check, CircleAlert, Dumbbell, Flame, Footprints, Target } from 'lucide';
 
 type FondH = Html.H<FondMessageType>;
 
@@ -47,11 +51,22 @@ function readTargets(state: FondViewState): TodayTargets {
   };
 }
 
-function formatDraftValue(draft: string, saved: number | null | undefined): string {
-  if (draft.length > 0) {
-    return draft;
-  }
-  return saved === null || saved === undefined ? '' : String(saved);
+function todayLoadingState(h: FondH) {
+  return h.section
+    .attr('role', 'status')
+    .attr('aria-label', 'Today Blueprint')
+    .class('flex flex-col gap-4')
+    .children(
+      h.div
+        .class('grid grid-cols-1 gap-3 @md:grid-cols-2 @xl:grid-cols-4')
+        .children(
+          [0, 1, 2, 3].map((index) =>
+            skeleton(h, { height: 24, className: 'w-full' }).key(`today-stat-skel-${index}`),
+          ),
+        ),
+      skeleton(h, { height: 28, className: 'w-full' }),
+      skeleton(h, { height: 32, className: 'w-full' }),
+    );
 }
 
 function countCompletedHabits(checkin: DailyCheckin | null): number {
@@ -156,44 +171,71 @@ function todayBiometricsCard(
   stepsTarget: number,
 ) {
   return WebCard.card(h, { size: 'sm' }).children(
-    h.div.class('flex flex-col gap-3').children(
-      sectionHeader(h, {
-        size: 'sm',
-        title: 'Biometrics & steps',
-        description: 'Log morning weight and daily step count.',
-      }),
-      h.div.class('grid grid-cols-1 gap-3 @md:grid-cols-2').children(
-        field(h, {
-          htmlFor: 'fond-checkin-weight',
-          label: 'Weight (lb)',
-          children: input(h)
-            .id('fond-checkin-weight')
-            .attr('type', 'number')
-            .attr('step', '0.1')
-            .attr('placeholder', 'e.g. 184.2')
-            .value(formatDraftValue(model.weightDraft, checkin?.weightLb))
-            .on('input', ({ value }) => Messages.FondMessage.UpdatedWeightDraft({ value })),
-        }),
-        field(h, {
-          htmlFor: 'fond-checkin-steps',
-          label: 'Steps today',
-          children: input(h)
-            .id('fond-checkin-steps')
-            .attr('type', 'number')
-            .attr('placeholder', `e.g. ${stepsTarget}`)
-            .value(formatDraftValue(model.stepsDraft, checkin?.steps))
-            .on('input', ({ value }) => Messages.FondMessage.UpdatedStepsDraft({ value })),
-        }),
-      ),
-      h.div.class('flex justify-end').children(
-        button(h, {
-          label: 'Save check-in',
-          variant: 'primary',
+    h.form
+      .class('flex flex-col gap-3')
+      .on('submit', Messages.FondMessage.SavedCheckinForm(), { preventDefault: true })
+      .children(
+        sectionHeader(h, {
           size: 'sm',
-          onPress: Messages.FondMessage.SavedCheckinForm(),
+          title: 'Biometrics & steps',
+          description: 'Log morning weight and daily step count.',
         }),
+        h.div.class('grid grid-cols-1 gap-3 @md:grid-cols-2').children(
+          field(h, {
+            htmlFor: 'fond-checkin-weight',
+            label: 'Weight (lb)',
+            children: input(h)
+              .id('fond-checkin-weight')
+              .attrs({
+                type: 'number',
+                step: '0.1',
+                min: '0',
+                inputmode: 'decimal',
+                placeholder: 'e.g. 184.2',
+              })
+              .value(UpdateHelpers.formatBiometricsDraft(model.weightDraft, checkin?.weightLb))
+              .on('input', ({ value }) => Messages.FondMessage.UpdatedWeightDraft({ value })),
+          }),
+          field(h, {
+            htmlFor: 'fond-checkin-steps',
+            label: 'Steps today',
+            children: input(h)
+              .id('fond-checkin-steps')
+              .attrs({
+                type: 'number',
+                min: '0',
+                inputmode: 'numeric',
+                placeholder: `e.g. ${stepsTarget}`,
+              })
+              .value(UpdateHelpers.formatBiometricsDraft(model.stepsDraft, checkin?.steps))
+              .on('input', ({ value }) => Messages.FondMessage.UpdatedStepsDraft({ value })),
+          }),
+        ),
+        model.biometricsError !== null &&
+          WebAlert.alert(h, {
+            variant: 'destructive',
+            size: 'sm',
+            icon: CircleAlert,
+            title: 'Could not save check-in',
+            description: model.biometricsError,
+          }),
+        model.biometricsSaved !== null &&
+          WebAlert.alert(h, {
+            tone: 'accent',
+            size: 'sm',
+            icon: Check,
+            title: 'Check-in saved',
+            description: model.biometricsSaved,
+          }),
+        h.div.class('flex justify-end').children(
+          button(h, {
+            label: 'Save check-in',
+            variant: 'primary',
+            type: 'submit',
+            size: 'sm',
+          }),
+        ),
       ),
-    ),
   );
 }
 
@@ -220,12 +262,13 @@ function todayMealRow(h: FondH, meal: MealLog) {
                   `${meal.kcal} kcal · ${meal.proteinG}g P · ${meal.carbsG}g C · ${meal.fatG}g F`,
                 ),
             ),
-          button(h, {
+          ConfirmAction.confirmActionButton(h, {
+            key: `remove-meal-${meal.id}`,
             label: 'Remove',
+            confirmLabel: 'Remove',
             accessibleName: `Remove ${meal.title}`,
-            variant: 'ghost',
-            size: 'sm',
-            onPress: Messages.FondMessage.DeletedMealLog({ id: meal.id }),
+            confirmAccessibleName: `Remove ${meal.title} permanently`,
+            onConfirm: Messages.FondMessage.DeletedMealLog({ id: meal.id }),
           }),
         ),
     );
@@ -251,7 +294,15 @@ function todayMealsCard(h: FondH, state: FondViewState, targets: TodayTargets) {
   );
 }
 
-export function todayPanel(h: FondH, model: FondModelType, state: FondViewState) {
+export function todayPanel(
+  h: FondH,
+  model: FondModelType,
+  state: FondViewState,
+  loadingSync = false,
+) {
+  if (loadingSync) {
+    return todayLoadingState(h);
+  }
   const targets = readTargets(state);
   const completedHabits = countCompletedHabits(state.todayCheckin);
   const name = state.activeProfile?.name ?? 'Household';

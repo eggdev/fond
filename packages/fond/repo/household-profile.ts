@@ -118,16 +118,28 @@ export function findHouseholdProfile(db: SqlDatabase, organizationId: string, id
   );
 }
 
-export function listHouseholdProfiles(db: SqlDatabase, organizationId: string) {
-  return db`
-    SELECT id, organization_id, space_id, name, role, initials, color_slot,
-           phase, kcal_target, protein_target, carbs_target, fat_target,
-           training_kcal_target, rest_kcal_target, steps_daily, program_id,
-           avoid_list_json, setup_complete, created_at, updated_at
-    FROM household_profile
-    WHERE organization_id = ${organizationId}
-    ORDER BY created_at ASC
-  `.pipe(
+export function listHouseholdProfiles(db: SqlDatabase, organizationId: string, spaceId?: string) {
+  const query =
+    spaceId === undefined
+      ? db`
+          SELECT id, organization_id, space_id, name, role, initials, color_slot,
+                 phase, kcal_target, protein_target, carbs_target, fat_target,
+                 training_kcal_target, rest_kcal_target, steps_daily, program_id,
+                 avoid_list_json, setup_complete, created_at, updated_at
+          FROM household_profile
+          WHERE organization_id = ${organizationId}
+          ORDER BY created_at ASC
+        `
+      : db`
+          SELECT id, organization_id, space_id, name, role, initials, color_slot,
+                 phase, kcal_target, protein_target, carbs_target, fat_target,
+                 training_kcal_target, rest_kcal_target, steps_daily, program_id,
+                 avoid_list_json, setup_complete, created_at, updated_at
+          FROM household_profile
+          WHERE organization_id = ${organizationId} AND space_id = ${spaceId}
+          ORDER BY created_at ASC
+        `;
+  return query.pipe(
     Effect.flatMap(decodeProfileRows),
     Effect.map((rows) => rows.map(fromDbRow)),
   );

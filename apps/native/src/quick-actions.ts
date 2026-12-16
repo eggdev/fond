@@ -389,16 +389,27 @@ export function createQuickActionsSheet(presentSheet: PresentSheetWrap) {
         }
         return QuickActionsChat.renderAgentChatSheet(h, model, openShoppingCount, sheetHandlers);
       };
-      const menuBody = () =>
-        QuickActionsChat.renderQuickActionsMenu(h, openShoppingCount, sheetHandlers);
       return h.view.children(
-        NativeDrawer.drawer<NativeMessage, View.Requirements<ReturnType<typeof menuBody>>>(h, {
+        NativeDrawer.drawer<NativeMessage, View.Requirements<ReturnType<typeof workspaceBody>>>(h, {
           key: 'quick-actions-drawer',
           open: h.props.open && mode === 'menu',
           direction: 'bottom',
           handleOnly: true,
           onOpenChange: (open) => (open ? undefined : Types.QuickActionsMessage.ClosedSheet()),
-          view: (d) => h.view.children(d.content()?.children(d.handle(), menuBody())),
+          view: (d) =>
+            h.view.children(
+              d
+                .content()
+                ?.children(
+                  d.handle(),
+                  QuickActionsChat.renderQuickActionsMenu(
+                    h,
+                    openShoppingCount,
+                    sheetHandlers,
+                    d.title(),
+                  ),
+                ),
+            ),
         }),
         isFullWorkspace &&
           presentSheet(h, Types.QuickActionsMessage.ClosedSheet(), workspaceBody()),

@@ -1,12 +1,13 @@
 import * as Messages from '@features/fond/model/fond-messages';
 import type {
-  FondMessageType,
   FondModelType,
   PantryTabType,
   PantryZoneFilter,
 } from '@features/fond/model/fond-messages';
 import * as PantryState from '@features/fond/model/pantry-state';
 import type { FondViewState } from '@features/fond/model/pantry-state';
+import * as Confirm from '@features/fond/native/confirm';
+import type { NativeFondH } from '@features/fond/native/confirm';
 import * as ShoppingPanel from '@features/fond/native/shopping-panel';
 import * as NativeTokens from '@repo/design-system/ui/native-tokens';
 import * as NativeAlert from '@repo/design-system/ui/native/alert';
@@ -16,15 +17,13 @@ import * as NativeCard from '@repo/design-system/ui/native/card';
 import { emptyState } from '@repo/design-system/ui/native/empty-state';
 import * as NativeList from '@repo/design-system/ui/native/list';
 import { swipeRow } from '@repo/design-system/ui/native/swipe-row';
+import { text } from '@repo/design-system/ui/native/text';
 import { textField } from '@repo/design-system/ui/native/text-field';
-import type { ThemedH } from '@repo/design-system/ui/native/theme';
 import { toggleGroup } from '@repo/design-system/ui/native/toggle-group';
 import * as Typography from '@repo/design-system/ui/native/typography';
 import type { PantryItem, PantryLevel } from '@repo/fond/contract/fond';
 import { Array } from 'effect';
 import { AlertTriangle, Check, CircleAlert, PackageX } from 'lucide';
-
-type NativeFondH = ThemedH<FondMessageType>;
 
 function parseZoneFilter(value: string): PantryZoneFilter {
   const valid: ReadonlyArray<PantryZoneFilter> = [
@@ -81,7 +80,9 @@ function reviewCard(h: NativeFondH, items: ReadonlyArray<PantryItem>) {
                     gap,
                   })
                   .children(
-                    Typography.p(h).children(`“${item.rawInput}”`),
+                    h.view
+                      .style({ flex: 1, minWidth: 0 })
+                      .children(text(h).children(`“${item.rawInput}”`)),
                     badge(h, { label: 'Needs review', variant: 'warning-light' }),
                   ),
                 typeof suggestedName === 'string' &&
@@ -167,7 +168,7 @@ function lotSwipeItem(h: NativeFondH, item: PantryItem) {
             h.view
               .style({ flex: 1, minWidth: 0 })
               .children(
-                Typography.p(h).children(item.displayName),
+                text(h).children(item.displayName),
                 Typography.muted(h).children(`${amount} · ${zone} · ${levelLabel}`),
               ),
             badge(h, {
@@ -183,12 +184,16 @@ function lotSwipeItem(h: NativeFondH, item: PantryItem) {
             accessibleName: `Mark ${item.displayName} ${PantryState.LEVEL_LABELS[nextLevel]}`,
             onPress: Messages.FondMessage.SetPantryLevel({ id: item.id, level: nextLevel }),
           }),
-          button(h, {
+          Confirm.confirmActionButton(h, {
+            key: `confirm-remove-lot-${item.id}`,
             label: 'Remove',
+            accessibleName: `Remove ${item.displayName}`,
             variant: 'ghost',
             size: 'sm',
-            accessibleName: `Remove ${item.displayName}`,
-            onPress: Messages.FondMessage.RemovedPantryItem({ id: item.id }),
+            title: 'Remove pantry item?',
+            description: `Remove ${item.displayName} from your pantry?`,
+            confirmLabel: 'Remove',
+            onConfirm: Messages.FondMessage.RemovedPantryItem({ id: item.id }),
           }),
         ),
       ),
@@ -257,7 +262,7 @@ export function nativePantryPanel(h: NativeFondH, model: FondModelType, state: F
           label: 'Groceries to append',
           value: model.captureText,
           maxLength: 500,
-          onUpdate: (text) => Messages.FondMessage.UpdatedCaptureText({ text }),
+          onUpdate: (value) => Messages.FondMessage.UpdatedCaptureText({ text: value }),
         }).on('submit', Messages.FondMessage.SubmittedPantryLines()),
         h.view
           .style({
@@ -293,19 +298,27 @@ export function nativePantryPanel(h: NativeFondH, model: FondModelType, state: F
     model.zoneFilter !== 'review' &&
       Array.isReadonlyArrayNonEmpty(state.needsReviewItems) &&
       reviewCard(h, state.needsReviewItems),
-    toggleGroup(h, {
-      key: 'native-pantry-zones',
-      type: 'single',
-      variant: 'pill',
-      value: model.zoneFilter,
-      onValueChange: (value) =>
-        typeof value === 'string' && value.length > 0
-          ? Messages.FondMessage.SelectedZone({ zone: parseZoneFilter(value) })
-          : undefined,
-      attrs: { 'aria-label': 'Filter pantry by storage zone' },
-      view: (g) =>
-        g.root().children(zoneOptions.map(([id, label]) => g.item(id, { label }).children(label))),
-    }),
+    h.scroll
+      .horizontal()
+      .prop('showsHorizontalScrollIndicator', false)
+      .prop('keyboardShouldPersistTaps', 'handled')
+      .children(
+        toggleGroup(h, {
+          key: 'native-pantry-zones',
+          type: 'single',
+          variant: 'pill',
+          value: model.zoneFilter,
+          onValueChange: (value) =>
+            typeof value === 'string' && value.length > 0
+              ? Messages.FondMessage.SelectedZone({ zone: parseZoneFilter(value) })
+              : undefined,
+          attrs: { 'aria-label': 'Filter pantry by storage zone' },
+          view: (g) =>
+            g
+              .root()
+              .children(zoneOptions.map(([id, label]) => g.item(id, { label }).children(label))),
+        }),
+      ),
     inventoryBody(),
   );
 }

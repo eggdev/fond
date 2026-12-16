@@ -48,6 +48,20 @@ function findMatchingShoppingItem(
   return partial.find((item) => item.checked !== desiredChecked) ?? partial[0];
 }
 
+function pickSpaceOwned<T extends { readonly spaceId: string }>(
+  scoped: T | undefined,
+  legacy: T | undefined,
+  spaceId: string,
+): T | undefined {
+  if (scoped && scoped.spaceId === spaceId) {
+    return scoped;
+  }
+  if (legacy && legacy.spaceId === spaceId) {
+    return legacy;
+  }
+  return undefined;
+}
+
 /** Executes structured Neon agent actions inside one SQLite sync transaction. */
 export function executeAgentActions(params: {
   readonly db: SqlDatabase;
@@ -136,12 +150,19 @@ export function executeAgentActions(params: {
             }),
           toggle_habit: (act) =>
             Effect.gen(function* () {
-              const checkinId = `${params.profileId}:${params.date}`;
-              const existing = yield* RepoCheckin.findDailyCheckin(
+              const scopedId = `${params.spaceId}:${params.profileId}:${params.date}`;
+              const legacyId = `${params.profileId}:${params.date}`;
+              const scopedExisting = yield* RepoCheckin.findDailyCheckin(
                 params.db,
                 params.organizationId,
-                checkinId,
+                scopedId,
               );
+              const legacyExisting =
+                scopedExisting === undefined
+                  ? yield* RepoCheckin.findDailyCheckin(params.db, params.organizationId, legacyId)
+                  : undefined;
+              const existing = pickSpaceOwned(scopedExisting, legacyExisting, params.spaceId);
+              const checkinId = existing ? existing.id : scopedId;
               const base: Contract.DailyCheckin = existing
                 ? RepoCheckin.toRecord(existing)
                 : {
@@ -161,6 +182,7 @@ export function executeAgentActions(params: {
                   };
               const updated: Contract.DailyCheckin = {
                 ...base,
+                spaceId: params.spaceId,
                 [act.field]: act.value,
                 updatedAt: params.nowIso,
               };
@@ -177,7 +199,19 @@ export function executeAgentActions(params: {
           cast_meal_vote: (act) =>
             Effect.gen(function* () {
               const weekOf = mondayOfWeek(params.date);
-              const voteId = `${weekOf}:${params.profileId}:${act.recipeId}`;
+              const scopedId = `${params.spaceId}:${weekOf}:${params.profileId}:${act.recipeId}`;
+              const legacyId = `${weekOf}:${params.profileId}:${act.recipeId}`;
+              const scopedExisting = yield* RepoMealVote.findMealVote(
+                params.db,
+                params.organizationId,
+                scopedId,
+              );
+              const legacyExisting =
+                scopedExisting === undefined
+                  ? yield* RepoMealVote.findMealVote(params.db, params.organizationId, legacyId)
+                  : undefined;
+              const existingVote = pickSpaceOwned(scopedExisting, legacyExisting, params.spaceId);
+              const voteId = existingVote ? existingVote.id : scopedId;
               const record: Contract.MealVote = {
                 id: voteId,
                 spaceId: params.spaceId,

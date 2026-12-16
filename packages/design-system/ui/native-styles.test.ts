@@ -5,6 +5,8 @@ import type { NativePalette } from '@repo/design-system/ui/native-tokens';
 import { button as uiButton } from '@repo/design-system/ui/native/button';
 import * as NativeList from '@repo/design-system/ui/native/list';
 import { screen } from '@repo/design-system/ui/native/screen';
+import { scrollArea } from '@repo/design-system/ui/native/scroll-area';
+import { switchControl } from '@repo/design-system/ui/native/switch';
 import { textField } from '@repo/design-system/ui/native/text-field';
 import * as Theme from '@repo/design-system/ui/native/theme';
 import type { ButtonVariant } from '@repo/design-system/ui/options';
@@ -128,8 +130,9 @@ const expected = (t: NativePalette) => {
     secureTextEntry: false,
     editable: !disabled,
     maxLength: 200,
+    keyboardAppearance: 'dark',
     placeholderTextColor: disabled ? t.disabledFg : t.fgMuted,
-    height: 36,
+    minHeight: 36,
     minWidth: 0,
     width: '100%',
     paddingHorizontal: 12,
@@ -151,7 +154,7 @@ const expected = (t: NativePalette) => {
         accessibilityRole: 'button',
         accessibilityLabel: label,
         position: 'relative',
-        height: small ? 32 : 36,
+        minHeight: small ? 32 : 36,
         paddingHorizontal: small ? 12 : 16,
         gap: 8,
         borderRadius: 8,
@@ -163,7 +166,9 @@ const expected = (t: NativePalette) => {
           ? { borderWidth: 1, borderColor: t.line, borderStyle: 'solid' }
           : {}),
         ...(disabled ? { borderColor: t.line } : {}),
-        ...(small ? { hitSlop: { top: 8, bottom: 8, left: 8, right: 8 } } : {}),
+        hitSlop: small
+          ? { top: 8, bottom: 8, left: 8, right: 8 }
+          : { top: 4, bottom: 4, left: 4, right: 4 },
         // A disabled button draws the disabled fill and label, never opacity.
         ...(disabled
           ? { accessibilityState: { disabled: true, busy: false } }
@@ -267,5 +272,86 @@ test('native controls keep their style in each palette', async () => {
         expect(drawn()).toStrictEqual(expected(NativeTokens.nativeTokens.dark));
       }),
     ).pipe(Effect.provide(Layer.mergeAll(TestHost.layer(), TestDevice.layer('ios')))),
+  );
+});
+
+const PolishMsg = UiSchema.TaggedEnum({
+  Typed: { value: Schema.String },
+  Submitted: { value: Schema.String },
+  Toggled: { checked: Schema.Boolean },
+});
+
+const NativePolishSample = Native.component({
+  name: 'NativePolishSample',
+  model: Schema.Struct({ value: Schema.String, submitted: Schema.String, checked: Schema.Boolean }),
+  message: PolishMsg,
+  reads: Theme.nativeThemeReads,
+}).make({
+  init: () => ({ value: '', submitted: '', checked: false }),
+  update: {
+    Typed: ($, { value }) => $.evolve({ value }),
+    Submitted: ($, { value }) => $.evolve({ submitted: value }),
+    Toggled: ($, { checked }) => $.evolve({ checked }),
+  },
+  view: (h, model) =>
+    scrollArea(h).children(
+      textField(h, {
+        label: 'Weight',
+        value: model.value,
+        keyboardType: 'decimal-pad',
+        returnKeyType: 'done',
+        autoCorrect: false,
+        onUpdate: (value) => PolishMsg.Typed({ value }),
+        onSubmit: (value) => PolishMsg.Submitted({ value }),
+      }),
+      switchControl(h, {
+        label: 'Protein hit',
+        checked: model.checked,
+        onToggle: (checked) => PolishMsg.Toggled({ checked }),
+      }),
+      h.text.children(`Submitted:${model.submitted}`),
+    ),
+});
+
+const NativePolishRoot = Native.component({
+  name: 'NativePolishRoot',
+  model: Schema.Null,
+  message: Schema.Never,
+}).make({
+  init: () => null,
+  update: {},
+  view: (h) => Theme.NativeThemeProvider(h, { view: () => NativePolishSample(h, {}) }),
+});
+
+test('native input wires keyboard props and submit, scrollArea configures keyboard handling, and switch uses high-contrast colors', async () => {
+  await Effect.runPromise(
+    Effect.gen(function* () {
+      const play = yield* Play.make(NativePolishRoot, {});
+      yield* TestHost.settle;
+
+      const scrollEl = Locator.elements(play.root.container).find((n) => n.tag === 'scroll');
+      expect(scrollEl?.props?.['keyboardShouldPersistTaps']).toBe('handled');
+      expect(scrollEl?.props?.['keyboardDismissMode']).toBe('interactive');
+
+      const inputEl = play.root.get(byLabel('Weight'));
+      expect(inputEl.props?.['keyboardAppearance']).toBe('dark');
+      expect(inputEl.props?.['keyboardType']).toBe('decimal-pad');
+      expect(inputEl.props?.['returnKeyType']).toBe('done');
+      expect(inputEl.props?.['autoCorrect']).toBe(false);
+
+      yield* play.fire(byLabel('Weight'), 'submit', { value: '183.4' });
+      yield* TestHost.settle;
+      yield* play.expect(Locator.text('Submitted:183.4')).toExist();
+
+      const switchEl = play.root.get(byLabel('Protein hit'));
+      expect(switchEl.props?.['thumbColor']).toBe(NativeTokens.nativeTokens.light.onAccent);
+      expect(switchEl.props?.['trackColor']).toEqual({
+        false: NativeTokens.nativeTokens.light.line,
+        true: NativeTokens.nativeTokens.light.accent,
+      });
+    }).pipe(
+      Effect.scoped,
+      Effect.provide(Layer.mergeAll(TestHost.layer(), TestDevice.layer('ios'))),
+    ),
   );
 });

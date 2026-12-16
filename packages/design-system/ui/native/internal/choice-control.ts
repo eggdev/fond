@@ -13,7 +13,8 @@ export const ChoiceControl = Native.component(ChoiceState.choiceSpec).make({
       )
         .prop('accessible', true)
         .prop('accessibilityRole', p.props.mode === 'multiple' ? 'button' : 'radio')
-        .prop('focusable', !disabled),
+        .prop('focusable', !disabled)
+        .prop('hitSlop', { top: 6, right: 6, bottom: 6, left: 6 }),
     ),
   }),
 });

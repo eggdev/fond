@@ -60,8 +60,10 @@ export const NotesScreen = Html.component(Notes.notesDefinition)
                       value: model.title,
                       maxLength: ContractNotes.maxTitleLength,
                       onUpdate: (title) => Notes.NotesMessage.UpdatedTitle({ title }),
-                    }).on('keydown', ({ key }) =>
-                      key === 'Enter' ? Notes.NotesMessage.SubmittedNote() : undefined,
+                    }).on('keydown', ({ key, composing }) =>
+                      key === 'Enter' && !composing
+                        ? Notes.NotesMessage.SubmittedNote()
+                        : undefined,
                     ),
                     button(h, {
                       label: 'Add',

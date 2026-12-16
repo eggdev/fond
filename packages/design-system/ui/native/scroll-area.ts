@@ -15,9 +15,23 @@ export function scrollArea<M>(h: ThemedH<M>, options: ScrollAreaOptions<Native.V
   const orientation = options.orientation ?? 'vertical';
   return h.view.style(styles.content.view).forward((content) => {
     const node = View.build(content, []);
-    const across = orientation === 'vertical' ? node : h.scroll.horizontal().children(node);
+    const across =
+      orientation === 'vertical'
+        ? node
+        : h.scroll
+            .horizontal()
+            .prop('keyboardShouldPersistTaps', 'handled')
+            .prop('keyboardDismissMode', 'interactive')
+            .children(node);
     return h.view
       .style({ ...styles.root.view, ...options.style })
-      .children(orientation === 'horizontal' ? across : h.scroll.children(across));
+      .children(
+        orientation === 'horizontal'
+          ? across
+          : h.scroll
+              .prop('keyboardShouldPersistTaps', 'handled')
+              .prop('keyboardDismissMode', 'interactive')
+              .children(across),
+      );
   });
 }

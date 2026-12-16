@@ -11,10 +11,11 @@ import { icon as uiIcon } from '@repo/design-system/ui/web/icon';
 import { iconButton } from '@repo/design-system/ui/web/icon-button';
 import { Array, Effect, Schema, Stream } from 'effect';
 import { Command, Component, Subscription, UiSchema } from 'effect/ui';
-import { Html } from 'effect/ui/html';
+import { Html, HtmlSubscription } from 'effect/ui/html';
 import { Camera, ImagePlus } from 'lucide';
 
 import * as ChatViews from '@/src/quick-actions-chat';
+import * as QuickActionsMount from '@/src/quick-actions-mount';
 import * as ActionViews from '@/src/quick-actions-views';
 
 const SPACE_ID = Access.generalSpaceId;
@@ -74,7 +75,9 @@ function openBrowserImagePicker(): Promise<PhotoPickOutcomeType> {
     const fileEl = document.createElement('input');
     fileEl.type = 'file';
     fileEl.accept = 'image/*';
-    fileEl.setAttribute('capture', 'environment');
+    fileEl.className = 'sr-only';
+    fileEl.tabIndex = -1;
+    fileEl.setAttribute('aria-hidden', 'true');
     let settled = false;
     const finish = (outcome: PhotoPickOutcomeType) => {
       if (!settled) {
@@ -97,6 +100,7 @@ function openBrowserImagePicker(): Promise<PhotoPickOutcomeType> {
       },
       { once: true },
     );
+    document.body.append(fileEl);
     fileEl.click();
   });
 }
@@ -279,10 +283,17 @@ export const WebQuickActions = Html.component({
         return $.evolve(photoPatch);
       },
     },
-    subscriptions: ({ props }) => [
+    subscriptions: ({ model, props }) => [
       props.openSeq > 0 &&
         Subscription.make('web-quick-actions-open', props.openSeq, () =>
           Stream.make(Types.QuickActionsMessage.OpenedMenu()),
+        ),
+      model.sheetMode !== 'closed' &&
+        HtmlSubscription.onDocument(
+          'keydown',
+          ({ key, composing }) =>
+            key === 'Escape' && !composing ? Types.QuickActionsMessage.ClosedSheet() : undefined,
+          { preventDefault: true },
         ),
     ],
     view: (h, model) => {
@@ -338,10 +349,10 @@ export const WebQuickActions = Html.component({
 
       return h.div
         .class(
-          'fixed inset-0 z-50 flex items-end justify-center bg-bg/70 p-3 backdrop-blur-sm desktop:items-center',
+          'fixed inset-0 z-50 flex items-end justify-center bg-bg/70 p-3 pb-safe-sheet backdrop-blur-sm desktop:items-center desktop:pb-3',
         )
-        .on('keydown', ({ key }) =>
-          key === 'Escape' ? Types.QuickActionsMessage.ClosedSheet() : undefined,
+        .on('keydown', ({ key, composing }) =>
+          key === 'Escape' && !composing ? Types.QuickActionsMessage.ClosedSheet() : undefined,
         )
         .children(
           h.div
@@ -353,7 +364,9 @@ export const WebQuickActions = Html.component({
               role: 'dialog',
               'aria-modal': 'true',
               'aria-label': ChatViews.MODE_TITLES[model.sheetMode],
+              tabindex: '-1',
             })
+            .onMount(QuickActionsMount.quickActionsDialogMount({ mode: model.sheetMode }))
             .class(
               isChat
                 ? 'relative z-10 flex max-h-full w-full max-w-lg flex-col overflow-hidden rounded-surface border border-line bg-surface shadow-raised'
@@ -368,7 +381,9 @@ export const WebQuickActions = Html.component({
               }),
               isChat
                 ? h.div.class('flex min-h-0 flex-1 flex-col overflow-hidden').children(body)
-                : h.div.class('min-h-0 flex-1 overflow-y-auto p-4').children(body),
+                : h.div
+                    .class('min-h-0 flex-1 overflow-y-auto overscroll-contain p-4')
+                    .children(body),
             ),
         );
     },

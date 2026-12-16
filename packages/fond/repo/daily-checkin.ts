@@ -85,15 +85,26 @@ export function findDailyCheckin(db: SqlDatabase, organizationId: string, id: st
   );
 }
 
-export function listDailyCheckins(db: SqlDatabase, organizationId: string) {
-  return db`
-    SELECT id, organization_id, space_id, profile_id, date, weight_lb, steps,
-           protein_hit, kcal_hit, creatine, sleep_hours, workout_done,
-           zone2_done, updated_at
-    FROM daily_checkin
-    WHERE organization_id = ${organizationId}
-    ORDER BY date DESC, updated_at DESC
-  `.pipe(
+export function listDailyCheckins(db: SqlDatabase, organizationId: string, spaceId?: string) {
+  const query =
+    spaceId === undefined
+      ? db`
+          SELECT id, organization_id, space_id, profile_id, date, weight_lb, steps,
+                 protein_hit, kcal_hit, creatine, sleep_hours, workout_done,
+                 zone2_done, updated_at
+          FROM daily_checkin
+          WHERE organization_id = ${organizationId}
+          ORDER BY date DESC, updated_at DESC
+        `
+      : db`
+          SELECT id, organization_id, space_id, profile_id, date, weight_lb, steps,
+                 protein_hit, kcal_hit, creatine, sleep_hours, workout_done,
+                 zone2_done, updated_at
+          FROM daily_checkin
+          WHERE organization_id = ${organizationId} AND space_id = ${spaceId}
+          ORDER BY date DESC, updated_at DESC
+        `;
+  return query.pipe(
     Effect.flatMap(decodeCheckinRows),
     Effect.map((rows) => rows.map(fromDbRow)),
   );

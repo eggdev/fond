@@ -2,6 +2,7 @@ import * as Messages from '@features/fond/model/fond-messages';
 import type { FondMessageType, FondModelType } from '@features/fond/model/fond-messages';
 import * as PantryState from '@features/fond/model/pantry-state';
 import type { FondViewState, ShoppingGroup } from '@features/fond/model/pantry-state';
+import * as ConfirmAction from '@features/fond/web/confirm-action';
 import * as WebAlert from '@repo/design-system/ui/web/alert';
 import { button } from '@repo/design-system/ui/web/button';
 import * as WebCard from '@repo/design-system/ui/web/card';
@@ -9,7 +10,6 @@ import * as WebCheckbox from '@repo/design-system/ui/web/checkbox';
 import { emptyState } from '@repo/design-system/ui/web/empty-state';
 import { field } from '@repo/design-system/ui/web/field';
 import { icon } from '@repo/design-system/ui/web/icon';
-import { iconButton } from '@repo/design-system/ui/web/icon-button';
 import { input } from '@repo/design-system/ui/web/input';
 import { label as formLabel } from '@repo/design-system/ui/web/label';
 import * as WebList from '@repo/design-system/ui/web/list';
@@ -17,7 +17,7 @@ import * as WebSidebar from '@repo/design-system/ui/web/sidebar';
 import type { ShoppingListItem } from '@repo/fond/contract/fond';
 import { Array } from 'effect';
 import type { Html } from 'effect/ui/html';
-import { Check, CircleAlert, Plus, ShoppingCart, Trash2 } from 'lucide';
+import { Check, CircleAlert, Plus, ShoppingCart } from 'lucide';
 
 type FondH = Html.H<FondMessageType>;
 
@@ -66,12 +66,11 @@ function shoppingRow(h: FondH, item: ShoppingListItem) {
               ),
           ),
         ),
-        iconButton(h, {
-          variant: 'ghost',
-          size: 'sm',
-          ariaLabel: `Remove ${item.name}`,
-          onPress: Messages.FondMessage.RemovedShoppingItem({ id: item.id }),
-        }).children(icon(h, { icon: Trash2, size: 16 })),
+        ConfirmAction.confirmRemoveIcon(h, {
+          key: `remove-shopping-${item.id}`,
+          itemName: item.name,
+          onConfirm: Messages.FondMessage.RemovedShoppingItem({ id: item.id }),
+        }),
       ),
     );
 }
@@ -108,12 +107,14 @@ function checkedCartSection(h: FondH, model: FondModelType, state: FondViewState
           loadingLabel: 'Moving',
           onPress: Messages.FondMessage.ClickedMoveCheckedToPantry(),
         }),
-        button(h, {
+        ConfirmAction.confirmActionButton(h, {
+          key: 'clear-checked-shopping',
           label: 'Clear checked',
-          variant: 'ghost',
-          size: 'sm',
+          confirmLabel: 'Clear all',
+          accessibleName: `Clear ${state.checkedShoppingCount} checked items`,
+          confirmAccessibleName: `Clear ${state.checkedShoppingCount} checked items permanently`,
           disabled: model.movingShopping,
-          onPress: Messages.FondMessage.ClickedClearCheckedShopping(),
+          onConfirm: Messages.FondMessage.ClickedClearCheckedShopping(),
         }),
       ),
     ),
@@ -131,36 +132,42 @@ export function webShoppingPanel(h: FondH, model: FondModelType, state: FondView
   return h.div.class('flex flex-col gap-4').children(
     WebCard.card(h, { size: 'sm' }).children(
       h.div.class('flex flex-col gap-3').children(
-        h.div.class('flex items-end gap-2').children(
-          field(h, {
-            htmlFor: 'fond-shopping-add',
-            label: 'Add to shopping list',
-            className: 'min-w-0 flex-1',
-            children: input(h)
-              .id('fond-shopping-add')
-              .attrs({
-                type: 'text',
-                placeholder: 'Add items (e.g. shaved steak, limes, Greek yogurt)',
-              })
-              .value(model.shoppingDraft)
-              .on('input', ({ value }) => Messages.FondMessage.UpdatedShoppingDraft({ value }))
-              .on('keydown', ({ key, shift }) =>
-                key === 'Enter' && !shift
-                  ? Messages.FondMessage.SubmittedShoppingLines()
-                  : undefined,
-              ),
-          }),
-          button(h, {
-            label: 'Add',
-            icon: Plus,
-            variant: addVariant,
-            size: 'sm',
-            loading: model.addingShopping,
-            loadingLabel: 'Adding',
-            disabled: model.shoppingDraft.trim().length === 0,
-            onPress: Messages.FondMessage.SubmittedShoppingLines(),
-          }),
-        ),
+        h.form
+          .class('flex items-end gap-2')
+          .on('submit', Messages.FondMessage.SubmittedShoppingLines(), { preventDefault: true })
+          .children(
+            field(h, {
+              htmlFor: 'fond-shopping-add',
+              label: 'Add to shopping list',
+              className: 'min-w-0 flex-1',
+              children: input(h)
+                .id('fond-shopping-add')
+                .attrs({
+                  type: 'text',
+                  placeholder: 'Add items (e.g. shaved steak, limes, Greek yogurt)',
+                })
+                .value(model.shoppingDraft)
+                .on('input', ({ value }) => Messages.FondMessage.UpdatedShoppingDraft({ value }))
+                .on(
+                  'keydown',
+                  ({ key, shift, composing }) =>
+                    key === 'Enter' && !shift && !composing
+                      ? Messages.FondMessage.SubmittedShoppingLines()
+                      : undefined,
+                  { preventDefault: true },
+                ),
+            }),
+            button(h, {
+              label: 'Add',
+              icon: Plus,
+              variant: addVariant,
+              type: 'submit',
+              size: 'sm',
+              loading: model.addingShopping,
+              loadingLabel: 'Adding',
+              disabled: model.shoppingDraft.trim().length === 0,
+            }),
+          ),
         model.shoppingError !== null &&
           WebAlert.alert(h, {
             variant: 'destructive',

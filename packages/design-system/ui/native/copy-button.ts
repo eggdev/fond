@@ -12,6 +12,7 @@ export const copyButton = <M>(h: ThemedH<M>, options: CopyButtonOptions<M>) =>
       label: options.label ?? 'Copy to clipboard',
       copyLabel: options.label ?? 'Copy to clipboard',
       copiedLabel: options.labels?.copied ?? 'Copied',
+      failedLabel: options.labels?.failed ?? 'Copy failed',
       mode: 'button',
       id: '',
       writeText: options.writeText,

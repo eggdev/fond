@@ -8,12 +8,16 @@ export const CopyMessage = UiSchema.TaggedEnum({
   Failed: {},
   Reset: { generation: Schema.Number },
 });
-export const CopyModel = Schema.Struct({ copied: Schema.Boolean, generation: Schema.Number });
+export const CopyModel = Schema.Struct({
+  copied: Schema.Boolean,
+  failed: Schema.Boolean,
+  generation: Schema.Number,
+});
 export const copySubscriptions = (
-  model: { copied: boolean; generation: number },
+  model: { copied: boolean; failed?: boolean; generation: number },
   timeout: number,
 ) => [
-  model.copied &&
+  (model.copied || model.failed === true) &&
     Subscription.make('copy-reset', model.generation, (generation) =>
       Stream.fromEffect(Effect.sleep(timeout)).pipe(Stream.as(CopyMessage.Reset({ generation }))),
     ),

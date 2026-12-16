@@ -9,8 +9,16 @@ import type {
 import * as Auth from '@repo/identity/ui/auth';
 import { Effect, Layer, Option } from 'effect';
 
+export const SESSION_TIMEOUT_MS = 5000;
+
+export type SessionCheckResult =
+  | { readonly status: 'valid'; readonly user: AuthUser }
+  | { readonly status: 'unauthorized' }
+  | { readonly status: 'offline' };
+
 export type AuthClientWebOptions = {
   readonly onAuthChanged?: (user: AuthUser | null) => void;
+  readonly sessionTimeoutMs?: number | undefined;
 };
 
 export type AuthClientNativeOptions = {
@@ -20,7 +28,89 @@ export type AuthClientNativeOptions = {
   readonly onAuthChanged?: (user: AuthUser | null, token: string | null) => void;
   readonly isAppleAvailable?: (() => Promise<boolean>) | undefined;
   readonly requestAppleCredential?: (() => Promise<AppleSignInCredential | null>) | undefined;
+  readonly sessionTimeoutMs?: number | undefined;
 };
+
+async function fetchWithTimeout(
+  url: string,
+  init: RequestInit,
+  timeoutMs: number,
+): Promise<Response> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => {
+    controller.abort();
+  }, timeoutMs);
+  try {
+    return await fetch(url, { ...init, signal: controller.signal });
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function evaluateSessionResponse(response: Response): Promise<SessionCheckResult> {
+  if (response.status === 401 || response.status === 403) {
+    return { status: 'unauthorized' };
+  }
+  if (!response.ok) {
+    return { status: 'offline' };
+  }
+  const payload = await AuthHttp.readJson(response);
+  const user = AuthHttp.isRecord(payload) ? AuthHttp.parseUser(payload['user']) : undefined;
+  return user ? { status: 'valid', user } : { status: 'unauthorized' };
+}
+
+/**
+ * Checks the browser cookie session with an AbortController timeout, distinguishing
+ * valid sessions, explicit unauthenticated responses, and offline/timeout failures.
+ */
+export function checkSessionWeb(
+  basePath = '/api/auth',
+  options?: Pick<AuthClientWebOptions, 'sessionTimeoutMs'>,
+): Effect.Effect<SessionCheckResult> {
+  const timeoutMs = options?.sessionTimeoutMs ?? SESSION_TIMEOUT_MS;
+  return Effect.promise(async (): Promise<SessionCheckResult> => {
+    try {
+      const response = await fetchWithTimeout(
+        `${basePath}/get-session`,
+        { method: 'GET', credentials: 'include' },
+        timeoutMs,
+      );
+      return await evaluateSessionResponse(response);
+    } catch {
+      return { status: 'offline' };
+    }
+  });
+}
+
+/**
+ * Checks the native Bearer-token session with an AbortController timeout so cold
+ * launch never hangs on poor cellular and offline boots can keep cached data.
+ */
+export function checkSessionNative(
+  options: Pick<AuthClientNativeOptions, 'baseUrl' | 'getToken' | 'sessionTimeoutMs'>,
+): Effect.Effect<SessionCheckResult> {
+  const base = options.baseUrl.replace(/\/$/u, '');
+  const timeoutMs = options.sessionTimeoutMs ?? SESSION_TIMEOUT_MS;
+  return Effect.promise(async (): Promise<SessionCheckResult> => {
+    try {
+      const token = await options.getToken();
+      if (!token || token.trim().length === 0) {
+        return { status: 'unauthorized' };
+      }
+      const response = await fetchWithTimeout(
+        `${base}/get-session`,
+        {
+          method: 'GET',
+          headers: AuthHttp.bearerHeaders(token),
+        },
+        timeoutMs,
+      );
+      return await evaluateSessionResponse(response);
+    } catch {
+      return { status: 'offline' };
+    }
+  });
+}
 
 /**
  * Browser `AuthClient` Layer that talks to the same-origin BetterAuth routes
@@ -41,22 +131,9 @@ export function AuthClientWeb(basePath = '/api/auth', options?: AuthClientWebOpt
 
   return Layer.succeed(Auth.AuthClient)({
     getSession: () =>
-      Effect.promise(async (): Promise<Option.Option<AuthUser>> => {
-        try {
-          const response = await fetch(`${basePath}/get-session`, {
-            method: 'GET',
-            credentials: 'include',
-          });
-          if (!response.ok) {
-            return Option.none();
-          }
-          const payload = await AuthHttp.readJson(response);
-          const user = AuthHttp.isRecord(payload) ? AuthHttp.parseUser(payload['user']) : undefined;
-          return user ? Option.some(user) : Option.none();
-        } catch {
-          return Option.none();
-        }
-      }),
+      Effect.map(checkSessionWeb(basePath, options), (result) =>
+        result.status === 'valid' ? Option.some(result.user) : Option.none(),
+      ),
     signUp: (input: SignUpInput) =>
       Effect.promise(() => submit(`${basePath}/sign-up/email`, input, 'Could not create account.')),
     signIn: (input: SignInInput) =>
@@ -114,26 +191,9 @@ export function AuthClientNative(options: AuthClientNativeOptions) {
 
   return Layer.succeed(Auth.AuthClient)({
     getSession: () =>
-      Effect.promise(async (): Promise<Option.Option<AuthUser>> => {
-        try {
-          const token = await options.getToken();
-          if (!token || token.trim().length === 0) {
-            return Option.none();
-          }
-          const response = await fetch(`${base}/get-session`, {
-            method: 'GET',
-            headers: AuthHttp.bearerHeaders(token),
-          });
-          if (!response.ok) {
-            return Option.none();
-          }
-          const payload = await AuthHttp.readJson(response);
-          const user = AuthHttp.isRecord(payload) ? AuthHttp.parseUser(payload['user']) : undefined;
-          return user ? Option.some(user) : Option.none();
-        } catch {
-          return Option.none();
-        }
-      }),
+      Effect.map(checkSessionNative(options), (result) =>
+        result.status === 'valid' ? Option.some(result.user) : Option.none(),
+      ),
     signUp: (input: SignUpInput) =>
       Effect.promise(() => submit(`${base}/sign-up/email`, input, 'Could not create account.')),
     signIn: (input: SignInInput) =>

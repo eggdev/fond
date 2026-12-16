@@ -133,9 +133,6 @@
     "apps/native/src/gallery-variants-b-cards.ts": {
       "repo-components/design-system-only": { "h.text": 8 }
     },
-    "apps/web/src/app.ts": {
-      "repo-classes/raw-style-values": { "bottom: 'max(1rem, env(safe-area-inset-bottom))'": 1 }
-    },
     "apps/web/src/gallery-advanced-pie.ts": {
       "repo-classes/no-arbitrary-values": { "text-[0.875rem]": 1 }
     },

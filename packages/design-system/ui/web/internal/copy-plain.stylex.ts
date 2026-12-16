@@ -4,6 +4,7 @@ import * as stylex from '@stylexjs/stylex';
 /** The web `plain` copy button: a 28 px square with no border that fills on hover. */
 export const copyPlain = stylex.create({
   button: {
+    position: 'relative',
     display: 'inline-flex',
     flexShrink: 0,
     width: space[7],
@@ -26,5 +27,14 @@ export const copyPlain = stylex.create({
     cursor: 'pointer',
     transitionProperty: 'background-color,color',
     transitionDuration: 'var(--speed-quick)',
+    '::after': {
+      content: { default: null, '@media (pointer: coarse)': '""' },
+      position: 'absolute',
+      left: '50%',
+      top: '50%',
+      width: 'max(100%, var(--spacing-control))',
+      height: 'max(100%, var(--spacing-control))',
+      translate: '-50% -50%',
+    },
   },
 });

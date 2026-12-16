@@ -85,3 +85,15 @@
     font-size: 16px;
   }
 }
+
+@utility pb-safe-tab {
+  padding-bottom: calc(5rem + env(safe-area-inset-bottom));
+}
+
+@utility bottom-safe-tab {
+  bottom: calc(5rem + env(safe-area-inset-bottom));
+}
+
+@utility pb-safe-sheet {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}

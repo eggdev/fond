@@ -3,8 +3,10 @@ import { expect, test } from 'bun:test';
 import * as CatalogTypes from '@features/fond/model/catalog-types';
 import * as Fond from '@features/fond/model/fond';
 import * as Messages from '@features/fond/model/fond-messages';
+import * as UpdateHelpers from '@features/fond/model/fond-update-helpers';
 import * as PantryParser from '@features/fond/model/pantry-parser';
 import * as PantryState from '@features/fond/model/pantry-state';
+import * as TodayClock from '@features/fond/model/today-clock-query';
 import * as Contract from '@repo/fond/contract/fond';
 import type { HouseholdProfile, MealLog, PantryItem } from '@repo/fond/contract/fond';
 import { fondClient } from '@repo/fond/runtime/client';
@@ -292,6 +294,131 @@ test('FondScreen deletes a logged meal via DeletedMealLog mutation', async () =>
         mounted.send(Messages.FondMessage.DeletedMealLog({ id: mealId ?? '' }));
         yield* TestHost.settle;
         expect(pool.ids(Contract.mealLogRecord)).toHaveLength(0);
+      }),
+    ).pipe(
+      Effect.provide(
+        Layer.mergeAll(TestHost.layer(), Client.ClientSync.layer(pool), Auth.AuthClientNoop),
+      ),
+    ),
+  );
+});
+
+test('local calendar helpers compute local YYYY-MM-DD and Monday week key', () => {
+  const wednesdayLate = new Date(2026, 11, 16, 23, 30, 0).getTime();
+  expect(TodayClock.formatLocalYmd(wednesdayLate)).toBe('2026-12-16');
+  expect(TodayClock.localWeekMondayYmd(wednesdayLate)).toBe('2026-12-14');
+
+  const sunday = new Date(2026, 11, 20, 12, 0, 0).getTime();
+  expect(TodayClock.formatLocalYmd(sunday)).toBe('2026-12-20');
+  expect(TodayClock.localWeekMondayYmd(sunday)).toBe('2026-12-14');
+});
+
+test('resolveActiveProfileId picks signed-in member or first profile without hardcoding brendan', () => {
+  const baseProfile = {
+    spaceId: 'general',
+    role: 'member' as const,
+    colorSlot: 0,
+    phase: 'cut' as const,
+    kcalTarget: 2000,
+    proteinTarget: 150,
+    carbsTarget: 200,
+    fatTarget: 65,
+    trainingKcalTarget: 2100,
+    restKcalTarget: 1900,
+    stepsDaily: 8000,
+    programId: 'shred-upper-lower-4day',
+    avoidList: [],
+    setupComplete: true,
+    createdAt: '2026-12-15T00:00:00Z',
+    updatedAt: '2026-12-15T00:00:00Z',
+  };
+  const profiles: ReadonlyArray<HouseholdProfile> = [
+    { ...baseProfile, id: 'maya', name: 'Maya', initials: 'MA' },
+    { ...baseProfile, id: 'alex', name: 'Alex', initials: 'AL' },
+  ];
+
+  expect(PantryState.resolveActiveProfileId('', profiles)).toBe('maya');
+  expect(PantryState.resolveActiveProfileId('', profiles, 'Alex')).toBe('alex');
+  expect(PantryState.resolveActiveProfileId('alex', profiles, 'Maya')).toBe('alex');
+});
+
+test('FondScreen validates biometrics, supports clearing saved weight/steps, and emits SelectedProfile', async () => {
+  const client = Define.clientOf([fondClient]);
+  const pool = Pool.createPool(
+    client.commands,
+    {
+      records: client.contracts.flatMap((contract) => contract.records),
+      commands: client.contracts.flatMap((contract) => contract.commands),
+    },
+    { stamps: PoolState.testStamps() },
+  );
+  pool.run(Contract.upsertProfile, {
+    id: 'maya',
+    spaceId: 'general',
+    name: 'Maya',
+    role: 'member',
+    initials: 'MA',
+    colorSlot: 0,
+    phase: 'cut',
+    kcalTarget: 2000,
+    proteinTarget: 150,
+    carbsTarget: 200,
+    fatTarget: 65,
+    trainingKcalTarget: 2150,
+    restKcalTarget: 1850,
+    stepsDaily: 8500,
+    programId: 'shred-upper-lower-4day',
+    avoidList: [],
+    setupComplete: true,
+  });
+
+  const FondHarness = Component.define(Fond.fondDefinition)
+    .make({
+      ...Fond.fondLogic,
+      view: (h, model) =>
+        h.el('div').children(`${model.activeProfileId}:${model.biometricsError ?? ''}`),
+    })
+    .pipe(Component.provide(Fond.fondLayers));
+
+  await Effect.runPromise(
+    Effect.scoped(
+      Effect.gen(function* () {
+        const mounted = yield* TestHost.mount(FondHarness, {
+          section: 'today',
+          activeProfileId: 'maya',
+        });
+        yield* TestHost.settle;
+        expect(mounted.model()?.activeProfileId).toBe('maya');
+        expect(mounted.model()?.weightDraft).toBeNull();
+        expect(UpdateHelpers.formatBiometricsDraft(null, 184.2)).toBe('184.2');
+        expect(UpdateHelpers.formatBiometricsDraft('', 184.2)).toBe('');
+
+        mounted.send(Messages.FondMessage.UpdatedWeightDraft({ value: '-10' }));
+        mounted.send(Messages.FondMessage.SavedCheckinForm());
+        yield* TestHost.settle;
+        expect(mounted.model()?.biometricsError).toContain('weight');
+        expect(mounted.model()?.biometricsSaved).toBeNull();
+        expect(pool.ids(Contract.dailyCheckinRecord)).toHaveLength(0);
+
+        mounted.send(Messages.FondMessage.UpdatedWeightDraft({ value: '182.5' }));
+        mounted.send(Messages.FondMessage.UpdatedStepsDraft({ value: '9400' }));
+        mounted.send(Messages.FondMessage.SavedCheckinForm());
+        yield* TestHost.settle;
+        expect(mounted.model()?.biometricsError).toBeNull();
+        expect(mounted.model()?.biometricsSaved).toBe('Check-in saved.');
+        expect(mounted.model()?.weightDraft).toBeNull();
+        expect(mounted.model()?.stepsDraft).toBeNull();
+
+        const [checkinId] = pool.ids(Contract.dailyCheckinRecord);
+        expect(pool.get(Contract.dailyCheckinRecord, checkinId ?? '')?.weightLb).toBe(182.5);
+        expect(pool.get(Contract.dailyCheckinRecord, checkinId ?? '')?.steps).toBe(9400);
+
+        // Explicitly clearing weightDraft saves null while leaving untouched steps intact.
+        mounted.send(Messages.FondMessage.UpdatedWeightDraft({ value: '' }));
+        mounted.send(Messages.FondMessage.SavedCheckinForm());
+        yield* TestHost.settle;
+        expect(pool.get(Contract.dailyCheckinRecord, checkinId ?? '')?.weightLb).toBeNull();
+        expect(pool.get(Contract.dailyCheckinRecord, checkinId ?? '')?.steps).toBe(9400);
       }),
     ).pipe(
       Effect.provide(

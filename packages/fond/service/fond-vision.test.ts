@@ -322,4 +322,68 @@ describe('fond-vision with mocked Neon runner', () => {
       { kind: 'clear_checked_shopping_items' },
     ]);
   });
+
+  test('parseMealWithNeon and parseReceiptWithNeon fail with NeonAgentError on non-JSON output and cap turn actions', async () => {
+    NeonAgent.setNeonRunnerForTests(() =>
+      Effect.succeed({
+        text: 'Sorry, I could not understand that image.',
+        model: 'gemini-4-neon-medium',
+        runtime: 'neon@local',
+      }),
+    );
+
+    const mealExit = await Effect.runPromise(
+      Effect.exit(FondVision.parseMealWithNeon({ note: 'lunch' })),
+    );
+    expect(mealExit._tag).toBe('Failure');
+
+    const catalog = await Effect.runPromise(FondFiles.loadFondCatalog());
+    const receiptExit = await Effect.runPromise(
+      Effect.exit(
+        FondVision.parseReceiptWithNeon({
+          note: 'receipt',
+          ingredients: catalog.ingredients,
+          concepts: catalog.concepts,
+        }),
+      ),
+    );
+    expect(receiptExit._tag).toBe('Failure');
+
+    const manyLines = globalThis.Array.from({ length: 40 }, (_, i) => `${'x'.repeat(240)}-${i}`);
+    const manyActions = globalThis.Array.from({ length: 15 }, () => ({
+      kind: 'add_pantry_items',
+      lines: manyLines,
+    }));
+    NeonAgent.setNeonRunnerForTests(() =>
+      Effect.succeed({
+        text: JSON.stringify({ reply: 'Done', actions: manyActions }),
+        model: 'gemini-4-neon-medium',
+        runtime: 'neon@local',
+      }),
+    );
+
+    const capped = await Effect.runPromise(
+      FondVision.runFondAgentTurn({
+        messages: [{ role: 'user', content: 'Add everything' }],
+        context: {
+          date: '2026-12-15',
+          activeProfile: null,
+          profiles: [],
+          todayMeals: [],
+          todayCheckin: null,
+          pantryItems: [],
+          shoppingList: [],
+          mealVotes: [],
+          recipes: [],
+        },
+      }),
+    );
+    expect(capped.actions).toHaveLength(10);
+    const firstAction = capped.actions[0];
+    expect(firstAction?.kind).toBe('add_pantry_items');
+    if (firstAction?.kind === 'add_pantry_items') {
+      expect(firstAction.lines).toHaveLength(30);
+      expect(firstAction.lines[0]?.length).toBe(200);
+    }
+  });
 });

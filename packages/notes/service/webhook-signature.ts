@@ -28,13 +28,27 @@ export function sign(secret: string, body: string) {
   });
 }
 
+function signaturesEqual(expected: string, signature: string): boolean {
+  const encoder = new TextEncoder();
+  const expectedBytes = encoder.encode(expected);
+  const signatureBytes = encoder.encode(signature);
+  if (expectedBytes.length !== signatureBytes.length) {
+    return false;
+  }
+  let diff = 0;
+  for (let index = 0; index < expectedBytes.length; index += 1) {
+    diff |= (expectedBytes[index] ?? 0) ^ (signatureBytes[index] ?? 0);
+  }
+  return diff === 0;
+}
+
 /** The signature check with one secret. A test builds it with a known secret. */
 export function signatureWith(secret: string | undefined) {
   return Layer.succeed(WebhookSignature)({
     verify: (body, signature) =>
       secret === undefined || signature === undefined
         ? Effect.succeed(false)
-        : sign(secret, body).pipe(Effect.map((expected) => expected === signature)),
+        : sign(secret, body).pipe(Effect.map((expected) => signaturesEqual(expected, signature))),
   });
 }
 

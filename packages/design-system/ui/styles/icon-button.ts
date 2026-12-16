@@ -18,6 +18,16 @@ export const iconButton = stylex.create({
     transitionDuration: 'var(--speed-quick)',
     scale: { default: null, ':active': '.96' },
     opacity: 1,
+    // On a touch screen, a hit area at least 44px each way that keeps the drawn size.
+    '::after': {
+      content: { default: null, '@media (pointer: coarse)': '""' },
+      position: 'absolute',
+      left: '50%',
+      top: '50%',
+      width: 'max(100%, var(--spacing-control))',
+      height: 'max(100%, var(--spacing-control))',
+      translate: '-50% -50%',
+    },
   },
   xs: { width: space[7], height: space[7], borderRadius: space[2], fontSize: space[3] },
   sm: {
@@ -73,6 +83,6 @@ export const iconButton = stylex.create({
 
 /** @public */
 export const iconButtonNative = {
-  base: { scale: null },
+  base: { scale: null, '::after': null },
   disabled: { pointerEvents: null },
 } as const;

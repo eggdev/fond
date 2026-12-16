@@ -26,7 +26,7 @@ const SECTION_META: Readonly<
   globalThis.Record<FondSectionType, { readonly title: string; readonly subtitle: string }>
 > = {
   pantry: {
-    title: 'Fond',
+    title: 'Pantry',
     subtitle: 'Household pantry, unlocked recipes and uncertain match review.',
   },
   today: {
@@ -71,8 +71,7 @@ function seedCard(h: FondH, model: FondModelType) {
       sectionHeader(h, {
         size: 'sm',
         title: 'Import your household kitchen data',
-        description:
-          'Load your 8 pantry lots and Brendan & Partner profiles into local-first sync.',
+        description: 'Load your starter pantry and household profiles into local-first sync.',
       }),
       button(h, {
         label: 'Import kitchen data',
@@ -94,14 +93,15 @@ function renderSectionPanel(
   state: FondViewState,
   loadingSync: boolean,
 ) {
+  const catalogLoading = model.catalogStatus === 'loading';
   if (section === 'today') {
-    return TodayPanel.todayPanel(h, model, state);
+    return TodayPanel.todayPanel(h, model, state, loadingSync);
   }
   if (section === 'meals') {
-    return MealsPanel.mealsPanel(h, state);
+    return MealsPanel.mealsPanel(h, state, loadingSync || catalogLoading);
   }
   if (section === 'train') {
-    return TrainPanel.trainPanel(h, state);
+    return TrainPanel.trainPanel(h, state, loadingSync || catalogLoading);
   }
   if (section === 'account') {
     return AccountPanel.accountPanel(h, model, state);

@@ -7,8 +7,7 @@ import { AppRoute } from '@repo/application/ui/routes';
 import * as CopyState from '@repo/design-system/ui/copy-state';
 import * as FondApiOrigin from '@repo/fond/ui/api-origin';
 import * as AuthClientRuntime from '@repo/identity/runtime/auth-client';
-import * as Auth from '@repo/identity/ui/auth';
-import { Deferred, Effect, Layer, Option, Result } from 'effect';
+import { Deferred, Effect, Layer, Result } from 'effect';
 import { RouterStack } from 'effect/ui';
 
 import * as AppleAuth from '@/lib/apple-auth';
@@ -65,12 +64,19 @@ const nativeAuthLifecycle = Effect.gen(function* () {
     let activeToken: string | null = storedToken;
 
     if (!authenticated && storedToken !== null) {
-      const session = yield* Auth.AuthClient.use((client) => client.getSession()).pipe(
-        Effect.provide(authClientLayer),
-      );
-      authenticated = Option.isSome(session);
-      if (!authenticated) {
+      const sessionCheck = yield* AuthClientRuntime.checkSessionNative({
+        baseUrl: `${origin}/api/auth`,
+        getToken: AuthStore.getAuthToken,
+      });
+      if (sessionCheck.status === 'valid') {
+        authenticated = true;
+      } else if (sessionCheck.status === 'unauthorized') {
+        yield* Effect.promise(() => AuthStore.setAuthToken(null));
         activeToken = null;
+        authenticated = false;
+      } else {
+        // Offline or timed out with a cached token: enter local-first app without booting to AuthGate.
+        authenticated = true;
       }
     }
 
@@ -97,8 +103,9 @@ const nativeAuthLifecycle = Effect.gen(function* () {
       showStartFailure,
     ).pipe(Effect.raceFirst(Deferred.await(signedOut)));
 
-    if (yield* Deferred.isDone(signedOut)) {
-      FondApiOrigin.setAuthToken(null);
+    FondApiOrigin.setAuthToken(null);
+    if (!devBypass) {
+      yield* Effect.promise(() => AuthStore.setAuthToken(null));
     }
   }
 });

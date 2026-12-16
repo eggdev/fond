@@ -153,6 +153,7 @@ export function SyncServer<R>(
       // client interrupts. So each pull owns its entry, and its cleanup
       // removes only that entry.
       const requests = new Map<number, Deferred.Deferred<Queue.Queue<LoadRequest>>>();
+      const pendingLoads = new Map<number, number>();
       const requestsOf = (id: number) =>
         Effect.gen(function* () {
           const known = requests.get(id);
@@ -237,16 +238,21 @@ export function SyncServer<R>(
               const granted = syncGroups.groupsFor(actor);
               const allowed = yield* granted.pipe(Effect.orDie);
               const queue = yield* Queue.unbounded<LoadRequest>();
-              // An entry that no pull filled yet holds each `Load` that came first.
-              const waiting = requests.get(client.id);
-              const entry =
-                waiting && !Deferred.isDoneUnsafe(waiting)
-                  ? waiting
-                  : yield* Deferred.make<Queue.Queue<LoadRequest>>();
-              requests.set(client.id, entry);
-              yield* Deferred.succeed(entry, queue);
               const accepted = yield* Queue.unbounded<number>();
-              positions.set(client.id, accepted);
+              // An entry that no pull filled yet holds each `Load` that came first.
+              const entry = yield* Effect.uninterruptible(
+                Effect.gen(function* () {
+                  const waiting = requests.get(client.id);
+                  const current =
+                    waiting && !Deferred.isDoneUnsafe(waiting)
+                      ? waiting
+                      : yield* Deferred.make<Queue.Queue<LoadRequest>>();
+                  requests.set(client.id, current);
+                  yield* Deferred.succeed(current, queue);
+                  positions.set(client.id, accepted);
+                  return current;
+                }),
+              );
               return feed(log, {
                 organizationId: actor.organizationId,
                 userId: actor.userId,
@@ -290,7 +296,23 @@ export function SyncServer<R>(
             if (![...allowed.eager, ...allowed.lazy].includes(group)) {
               return yield* new GroupNotAllowed({ group });
             }
-            const queue = yield* Deferred.await(yield* requestsOf(client.id));
+            const entry = yield* requestsOf(client.id);
+            pendingLoads.set(client.id, (pendingLoads.get(client.id) ?? 0) + 1);
+            const queue = yield* Deferred.await(entry).pipe(
+              Effect.ensuring(
+                Effect.sync(() => {
+                  const remaining = (pendingLoads.get(client.id) ?? 1) - 1;
+                  if (remaining <= 0) {
+                    pendingLoads.delete(client.id);
+                    if (requests.get(client.id) === entry && !Deferred.isDoneUnsafe(entry)) {
+                      requests.delete(client.id);
+                    }
+                  } else {
+                    pendingLoads.set(client.id, remaining);
+                  }
+                }),
+              ),
+            );
             yield* Queue.offer(queue, { group, pages: pages ?? false });
           }),
       };

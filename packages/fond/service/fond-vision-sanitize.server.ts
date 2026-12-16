@@ -5,6 +5,28 @@ import type {
   ShoppingAisle,
 } from '@repo/fond/contract/fond';
 
+export const MAX_ACTIONS_PER_TURN = 10;
+export const MAX_ITEMS_PER_ACTION = 30;
+export const MAX_ITEM_LINE_LENGTH = 200;
+
+export const ALLOWED_IMAGE_MIME_TYPES = [
+  'image/jpeg',
+  'image/png',
+  'image/webp',
+  'image/heic',
+] as const;
+
+export type AllowedImageMimeType = (typeof ALLOWED_IMAGE_MIME_TYPES)[number];
+
+export function isAllowedImageMimeType(value: string): value is AllowedImageMimeType {
+  return (
+    value === 'image/jpeg' ||
+    value === 'image/png' ||
+    value === 'image/webp' ||
+    value === 'image/heic'
+  );
+}
+
 export type HabitField = 'proteinHit' | 'kcalHit' | 'creatine' | 'workoutDone' | 'zone2Done';
 
 export type ShoppingItemDraft = {
@@ -213,8 +235,9 @@ function sanitizeAddPantryItems(
   }
   const lines = raw['lines']
     .filter((line): line is string => typeof line === 'string')
-    .map((line) => line.trim())
-    .filter((line) => line.length > 0);
+    .map((line) => line.trim().slice(0, MAX_ITEM_LINE_LENGTH))
+    .filter((line) => line.length > 0)
+    .slice(0, MAX_ITEMS_PER_ACTION);
   return lines.length > 0 ? { kind: 'add_pantry_items', lines } : null;
 }
 
@@ -226,6 +249,9 @@ function sanitizeAddShoppingItems(
   }
   const items: ShoppingItemDraft[] = [];
   for (const entry of raw['items']) {
+    if (items.length >= MAX_ITEMS_PER_ACTION) {
+      break;
+    }
     const sanitized = sanitizeShoppingItemEntry(entry);
     if (sanitized !== null) {
       items.push(sanitized);
@@ -270,4 +296,20 @@ export function sanitizeAgentAction(raw: unknown): AgentAction | null {
     return { kind: 'clear_checked_shopping_items' };
   }
   return null;
+}
+
+export function sanitizeAgentActions(
+  rawActions: ReadonlyArray<unknown>,
+): ReadonlyArray<AgentAction> {
+  const actions: AgentAction[] = [];
+  for (const rawAction of rawActions) {
+    if (actions.length >= MAX_ACTIONS_PER_TURN) {
+      break;
+    }
+    const sanitized = sanitizeAgentAction(rawAction);
+    if (sanitized !== null) {
+      actions.push(sanitized);
+    }
+  }
+  return actions;
 }

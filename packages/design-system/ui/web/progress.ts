@@ -27,6 +27,6 @@ export function progress<M>(h: Html.H<M>, o: ProgressOptions = {}) {
       h.div
         .class(stylex.props(range.progressFill).className)
         .attrs(attrs)
-        .style({ width: `${percent}%` }),
+        .style({ transform: `scaleX(${percent / 100})` }),
     );
 }

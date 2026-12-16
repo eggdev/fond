@@ -49,9 +49,11 @@ export const range = stylex.create({
     borderRadius: radius.pill,
   },
   progressFill: {
+    width: '100%',
     height: '100%',
     backgroundColor: color.accent,
-    transitionProperty: 'width',
+    transformOrigin: 'left',
+    transitionProperty: 'transform',
     transitionDuration: 'var(--speed-regular)',
     transitionTimingFunction: 'ease-out',
   },
@@ -135,6 +137,7 @@ export const range = stylex.create({
 /** @public */
 export const rangeNative = {
   root: { touchAction: null },
+  progressFill: { width: null, transformOrigin: null },
   detentTrack: { bottom: null },
   star: { appearance: null },
   readOnly: { scale: null },

@@ -57,6 +57,7 @@ export function initHouseholdTable(sqlite: SqliteDatabase): void {
       created_at INTEGER NOT NULL
     )
   `);
+  sqlite.run('CREATE INDEX IF NOT EXISTS user_organization_id_idx ON "user" (organizationId)');
 }
 
 export function readHouseholdInfo(

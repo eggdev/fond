@@ -9,6 +9,7 @@ import * as AgentActions from '@repo/fond/runtime/agent-actions.server';
 import type { ExecutedAction } from '@repo/fond/runtime/agent-actions.server';
 import * as FondFiles from '@repo/fond/runtime/fond-files.server';
 import * as FondRoutes from '@repo/fond/runtime/routes.server';
+import * as Sanitize from '@repo/fond/service/fond-vision-sanitize.server';
 import * as FondVision from '@repo/fond/service/fond-vision.server';
 import type { NeonAgentError } from '@repo/fond/service/neon-agent.server';
 import { Database } from '@repo/sync/service/database';
@@ -19,25 +20,36 @@ import { Clock, Effect, Option, Schema } from 'effect';
 import { SecureRandom } from 'effect/crypto';
 import { HttpServerResponse } from 'effect/http';
 
+const MAX_IMAGE_BASE64_CHARS = 8_000_000;
+const MAX_NOTE_CHARS = 2000;
+const MAX_CHAT_MESSAGES = 50;
+const MAX_MESSAGE_CHARS = 4000;
+const ISO_DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/u;
+const SAFE_NEON_ERROR = 'The nutrition assistant is temporarily unavailable. Please try again.';
+
 const MealSlotSchema = Schema.Literals(['breakfast', 'lunch', 'dinner', 'snack']);
+const ImageMimeTypeSchema = Schema.Literals(Sanitize.ALLOWED_IMAGE_MIME_TYPES);
+const BoundedImageSchema = Schema.String.check(Schema.isMaxLength(MAX_IMAGE_BASE64_CHARS));
+const BoundedNoteSchema = Schema.String.check(Schema.isMaxLength(MAX_NOTE_CHARS));
+const BoundedMessageSchema = Schema.String.check(Schema.isMaxLength(MAX_MESSAGE_CHARS));
 
 const ParseMealPhotoBodySchema = Schema.Struct({
   spaceId: Schema.optionalKey(Schema.String),
   profileId: Schema.optionalKey(Schema.String),
   date: Schema.optionalKey(Schema.String),
   mealSlot: Schema.optionalKey(MealSlotSchema),
-  note: Schema.optionalKey(Schema.String),
-  imageBase64: Schema.optionalKey(Schema.String),
-  mimeType: Schema.optionalKey(Schema.String),
+  note: Schema.optionalKey(BoundedNoteSchema),
+  imageBase64: Schema.optionalKey(BoundedImageSchema),
+  mimeType: Schema.optionalKey(ImageMimeTypeSchema),
   autoSave: Schema.optionalKey(Schema.Boolean),
 });
 
 const ParseReceiptPhotoBodySchema = Schema.Struct({
   spaceId: Schema.optionalKey(Schema.String),
   addedBy: Schema.optionalKey(Schema.String),
-  note: Schema.optionalKey(Schema.String),
-  imageBase64: Schema.optionalKey(Schema.String),
-  mimeType: Schema.optionalKey(Schema.String),
+  note: Schema.optionalKey(BoundedNoteSchema),
+  imageBase64: Schema.optionalKey(BoundedImageSchema),
+  mimeType: Schema.optionalKey(ImageMimeTypeSchema),
   autoSave: Schema.optionalKey(Schema.Boolean),
 });
 
@@ -48,12 +60,34 @@ const AgentChatBodySchema = Schema.Struct({
   messages: Schema.Array(
     Schema.Struct({
       role: Schema.Literals(['user', 'assistant']),
-      content: Schema.String,
+      content: BoundedMessageSchema,
     }),
-  ),
-  imageBase64: Schema.optionalKey(Schema.String),
-  mimeType: Schema.optionalKey(Schema.String),
+  ).check(Schema.isMaxLength(MAX_CHAT_MESSAGES)),
+  imageBase64: Schema.optionalKey(BoundedImageSchema),
+  mimeType: Schema.optionalKey(ImageMimeTypeSchema),
 });
+
+function isValidIsoDate(raw: string): boolean {
+  if (!ISO_DATE_PATTERN.test(raw)) {
+    return false;
+  }
+  const parsed = new Date(`${raw}T00:00:00.000Z`);
+  return !Number.isNaN(parsed.getTime()) && parsed.toISOString().slice(0, 10) === raw;
+}
+
+function resolveValidatedDate(
+  raw: string | undefined,
+  fallbackIsoDate: string,
+): { readonly ok: true; readonly date: string } | { readonly ok: false } {
+  if (raw === undefined) {
+    return { ok: true, date: fallbackIsoDate };
+  }
+  const trimmed = raw.trim();
+  if (!isValidIsoDate(trimmed)) {
+    return { ok: false };
+  }
+  return { ok: true, date: trimmed };
+}
 
 function decodeJsonBody<A>(rawText: string, schema: Schema.Codec<A, unknown>): Option.Option<A> {
   try {
@@ -69,6 +103,7 @@ function hasText(value: string | undefined): boolean {
 }
 
 function captureNeon<A>(
+  routeLabel: string,
   effect: Effect.Effect<A, NeonAgentError>,
 ): Effect.Effect<
   { readonly ok: true; readonly value: A } | { readonly ok: false; readonly error: string }
@@ -76,7 +111,10 @@ function captureNeon<A>(
   return effect.pipe(
     Effect.map((value) => ({ ok: true as const, value })),
     Effect.catchTag('NeonAgentError', (failure) =>
-      Effect.succeed({ ok: false as const, error: failure.reason }),
+      Effect.logWarning(`Neon agent failed on ${routeLabel}`).pipe(
+        Effect.annotateLogs({ route: routeLabel, reason: failure.reason }),
+        Effect.as({ ok: false as const, error: SAFE_NEON_ERROR }),
+      ),
     ),
   );
 }
@@ -85,12 +123,19 @@ export const fondParseMealPhotoRouteHandler = Routes.defineRoute(
   Contract.fondParseMealPhotoRoute,
   (request) =>
     Effect.gen(function* () {
-      const maybeOrg = yield* FondRoutes.resolveOrganizationId(request);
-      if (Option.isNone(maybeOrg)) {
+      const guardFailure = yield* FondRoutes.checkMutatingJsonRequest(request);
+      if (guardFailure !== null) {
+        return guardFailure;
+      }
+      const maybeActor = yield* FondRoutes.resolveActor(request);
+      if (Option.isNone(maybeActor)) {
         return HttpServerResponse.jsonUnsafe({ error: 'Sign in required.' }, { status: 401 });
       }
-      const rawBody = yield* request.text;
-      const decoded = decodeJsonBody(rawBody, ParseMealPhotoBodySchema);
+      const bodyResult = yield* FondRoutes.readBoundedRequestText(request);
+      if (!bodyResult.ok) {
+        return bodyResult.response;
+      }
+      const decoded = decodeJsonBody(bodyResult.text, ParseMealPhotoBodySchema);
       if (Option.isNone(decoded)) {
         return HttpServerResponse.jsonUnsafe(
           { error: 'Invalid meal photo request body.' },
@@ -104,8 +149,25 @@ export const fondParseMealPhotoRouteHandler = Routes.defineRoute(
           { status: 400 },
         );
       }
+      const nowIso = new Date(yield* Clock.currentTimeMillis).toISOString();
+      const validatedDate = resolveValidatedDate(body.date, nowIso.slice(0, 10));
+      if (!validatedDate.ok) {
+        return HttpServerResponse.jsonUnsafe(
+          { error: 'Invalid date format. Expected YYYY-MM-DD.' },
+          { status: 400 },
+        );
+      }
+      const actor = maybeActor.value;
+      const spaceId = body.spaceId?.trim() ?? '';
+      if (spaceId.length > 0) {
+        const denied = yield* FondRoutes.requireSpaceAccess(actor, spaceId);
+        if (denied !== null) {
+          return denied;
+        }
+      }
 
       const parsedResult = yield* captureNeon(
+        '/api/fond/photo/meal',
         FondVision.parseMealWithNeon({
           imageBase64: body.imageBase64,
           mimeType: body.mimeType,
@@ -118,20 +180,15 @@ export const fondParseMealPhotoRouteHandler = Routes.defineRoute(
       }
       const parsed = parsedResult.value;
 
-      const organizationId = maybeOrg.value;
+      const { organizationId } = actor;
       let savedMealId: string | null = null;
-      if (body.autoSave === true && hasText(body.spaceId) && hasText(body.profileId)) {
-        const nowMs = yield* Clock.currentTimeMillis;
-        const nowIso = new Date(nowMs).toISOString();
-        const date = hasText(body.date)
-          ? (body.date?.trim() ?? nowIso.slice(0, 10))
-          : nowIso.slice(0, 10);
+      if (body.autoSave === true && spaceId.length > 0 && hasText(body.profileId)) {
         const mealId = `meal-${SecureRandom.uuidV4Unsafe()}`;
         const record: Contract.MealLog = {
           id: mealId,
-          spaceId: body.spaceId?.trim() ?? '',
+          spaceId,
           profileId: body.profileId?.trim() ?? '',
-          date,
+          date: validatedDate.date,
           mealSlot: parsed.meal.mealSlot,
           title: parsed.meal.title,
           notes: parsed.meal.notes,
@@ -164,12 +221,19 @@ export const fondParseReceiptPhotoRouteHandler = Routes.defineRoute(
   Contract.fondParseReceiptPhotoRoute,
   (request) =>
     Effect.gen(function* () {
-      const maybeOrg = yield* FondRoutes.resolveOrganizationId(request);
-      if (Option.isNone(maybeOrg)) {
+      const guardFailure = yield* FondRoutes.checkMutatingJsonRequest(request);
+      if (guardFailure !== null) {
+        return guardFailure;
+      }
+      const maybeActor = yield* FondRoutes.resolveActor(request);
+      if (Option.isNone(maybeActor)) {
         return HttpServerResponse.jsonUnsafe({ error: 'Sign in required.' }, { status: 401 });
       }
-      const rawBody = yield* request.text;
-      const decoded = decodeJsonBody(rawBody, ParseReceiptPhotoBodySchema);
+      const bodyResult = yield* FondRoutes.readBoundedRequestText(request);
+      if (!bodyResult.ok) {
+        return bodyResult.response;
+      }
+      const decoded = decodeJsonBody(bodyResult.text, ParseReceiptPhotoBodySchema);
       if (Option.isNone(decoded)) {
         return HttpServerResponse.jsonUnsafe(
           { error: 'Invalid receipt photo request body.' },
@@ -183,9 +247,18 @@ export const fondParseReceiptPhotoRouteHandler = Routes.defineRoute(
           { status: 400 },
         );
       }
+      const actor = maybeActor.value;
+      const spaceId = body.spaceId?.trim() ?? '';
+      if (spaceId.length > 0) {
+        const denied = yield* FondRoutes.requireSpaceAccess(actor, spaceId);
+        if (denied !== null) {
+          return denied;
+        }
+      }
 
       const catalog = yield* FondFiles.loadFondCatalog();
       const parsedResult = yield* captureNeon(
+        '/api/fond/photo/receipt',
         FondVision.parseReceiptWithNeon({
           imageBase64: body.imageBase64,
           mimeType: body.mimeType,
@@ -199,11 +272,10 @@ export const fondParseReceiptPhotoRouteHandler = Routes.defineRoute(
       }
       const parsed = parsedResult.value;
 
-      const organizationId = maybeOrg.value;
+      const { organizationId } = actor;
       let savedCount = 0;
-      if (body.autoSave === true && hasText(body.spaceId) && parsed.items.length > 0) {
+      if (body.autoSave === true && spaceId.length > 0 && parsed.items.length > 0) {
         const nowIso = new Date(yield* Clock.currentTimeMillis).toISOString();
-        const spaceId = body.spaceId?.trim() ?? '';
         const addedBy = hasText(body.addedBy) ? (body.addedBy?.trim() ?? 'receipt') : 'receipt';
         const batchKey = `fond:photo-receipt:${SecureRandom.uuidV4Unsafe()}`;
 
@@ -256,12 +328,19 @@ export const fondAgentChatRouteHandler = Routes.defineRoute(
   Contract.fondAgentChatRoute,
   (request) =>
     Effect.gen(function* () {
-      const maybeOrg = yield* FondRoutes.resolveOrganizationId(request);
-      if (Option.isNone(maybeOrg)) {
+      const guardFailure = yield* FondRoutes.checkMutatingJsonRequest(request);
+      if (guardFailure !== null) {
+        return guardFailure;
+      }
+      const maybeActor = yield* FondRoutes.resolveActor(request);
+      if (Option.isNone(maybeActor)) {
         return HttpServerResponse.jsonUnsafe({ error: 'Sign in required.' }, { status: 401 });
       }
-      const rawBody = yield* request.text;
-      const decoded = decodeJsonBody(rawBody, AgentChatBodySchema);
+      const bodyResult = yield* FondRoutes.readBoundedRequestText(request);
+      if (!bodyResult.ok) {
+        return bodyResult.response;
+      }
+      const decoded = decodeJsonBody(bodyResult.text, AgentChatBodySchema);
       if (Option.isNone(decoded)) {
         return HttpServerResponse.jsonUnsafe(
           { error: 'Invalid agent chat request body.' },
@@ -276,31 +355,41 @@ export const fondAgentChatRouteHandler = Routes.defineRoute(
           { status: 400 },
         );
       }
-
-      const organizationId = maybeOrg.value;
-      const db = yield* Database;
       const nowIso = new Date(yield* Clock.currentTimeMillis).toISOString();
-      const date = hasText(body.date)
-        ? (body.date?.trim() ?? nowIso.slice(0, 10))
-        : nowIso.slice(0, 10);
+      const validatedDate = resolveValidatedDate(body.date, nowIso.slice(0, 10));
+      if (!validatedDate.ok) {
+        return HttpServerResponse.jsonUnsafe(
+          { error: 'Invalid date format. Expected YYYY-MM-DD.' },
+          { status: 400 },
+        );
+      }
+      const actor = maybeActor.value;
+      const denied = yield* FondRoutes.requireSpaceAccess(actor, spaceId);
+      if (denied !== null) {
+        return denied;
+      }
 
-      const [profilesAll, pantryAll, mealsAll, checkinsAll, votesAll, shoppingAll, catalog] =
+      const { organizationId } = actor;
+      const { date } = validatedDate;
+      const db = yield* Database;
+
+      const [profilesRows, pantryRows, mealsRows, checkinsRows, votesRows, shoppingRows, catalog] =
         yield* Effect.all([
-          RepoProfile.listHouseholdProfiles(db, organizationId),
-          RepoPantry.listPantryItems(db, organizationId),
-          RepoMealLog.listMealLogs(db, organizationId),
-          RepoCheckin.listDailyCheckins(db, organizationId),
-          RepoMealVote.listMealVotes(db, organizationId),
+          RepoProfile.listHouseholdProfiles(db, organizationId, spaceId),
+          RepoPantry.listPantryItems(db, organizationId, spaceId),
+          RepoMealLog.listMealLogs(db, organizationId, spaceId),
+          RepoCheckin.listDailyCheckins(db, organizationId, spaceId),
+          RepoMealVote.listMealVotes(db, organizationId, spaceId),
           RepoShopping.listShoppingItems(db, organizationId, spaceId),
           FondFiles.loadFondCatalog(),
         ]);
 
-      const profiles = profilesAll.filter((p) => p.spaceId === spaceId).map(RepoProfile.toRecord);
-      const pantryItems = pantryAll.filter((p) => p.spaceId === spaceId).map(RepoPantry.toRecord);
-      const mealLogs = mealsAll.filter((m) => m.spaceId === spaceId).map(RepoMealLog.toRecord);
-      const checkins = checkinsAll.filter((c) => c.spaceId === spaceId).map(RepoCheckin.toRecord);
-      const mealVotes = votesAll.filter((v) => v.spaceId === spaceId).map(RepoMealVote.toRecord);
-      const shoppingList = shoppingAll.map(RepoShopping.toRecord);
+      const profiles = profilesRows.map(RepoProfile.toRecord);
+      const pantryItems = pantryRows.map(RepoPantry.toRecord);
+      const mealLogs = mealsRows.map(RepoMealLog.toRecord);
+      const checkins = checkinsRows.map(RepoCheckin.toRecord);
+      const mealVotes = votesRows.map(RepoMealVote.toRecord);
+      const shoppingList = shoppingRows.map(RepoShopping.toRecord);
 
       const activeProfile =
         (body.profileId ? profiles.find((p) => p.id === body.profileId) : undefined) ??
@@ -314,6 +403,7 @@ export const fondAgentChatRouteHandler = Routes.defineRoute(
         checkins.find((c) => c.date === date && c.profileId === activeProfileId) ?? null;
 
       const turnResult = yield* captureNeon(
+        '/api/fond/agent/chat',
         FondVision.runFondAgentTurn({
           messages: body.messages,
           imageBase64: body.imageBase64,

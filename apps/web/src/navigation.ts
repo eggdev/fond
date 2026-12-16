@@ -2,6 +2,7 @@ import { AppRoute } from '@repo/application/ui/routes';
 import { appShortcuts } from '@repo/application/ui/shortcuts';
 import type { IconOptions } from '@repo/design-system/ui/options';
 import { button } from '@repo/design-system/ui/web/button';
+import { icon as uiIcon } from '@repo/design-system/ui/web/icon';
 import * as WebSidebar from '@repo/design-system/ui/web/sidebar';
 import { tabBar } from '@repo/design-system/ui/web/tab-bar';
 import type { AuthUser } from '@repo/identity/types/auth';
@@ -81,9 +82,10 @@ export function titleFor(route: typeof AppRoute.Type): string {
     Meals: () => `Meals · ${APP_NAME}`,
     Train: () => `Train · ${APP_NAME}`,
     Account: () => `Account · ${APP_NAME}`,
-    Gallery: () => `Gallery · ${APP_NAME}`,
-    GalleryDemo: ({ params }) => `${params.name} · ${APP_NAME}`,
-    Notes: () => `Notes · ${APP_NAME}`,
+    Gallery: () => (import.meta.env.DEV ? `Gallery · ${APP_NAME}` : `Page not found · ${APP_NAME}`),
+    GalleryDemo: ({ params }) =>
+      import.meta.env.DEV ? `${params.name} · ${APP_NAME}` : `Page not found · ${APP_NAME}`,
+    Notes: () => (import.meta.env.DEV ? `Notes · ${APP_NAME}` : `Page not found · ${APP_NAME}`),
     SignIn: () => `Sign in · ${APP_NAME}`,
     SignUp: () => `Sign up · ${APP_NAME}`,
     NotFound: () => `Page not found · ${APP_NAME}`,
@@ -99,9 +101,9 @@ export function sectionFor(route: typeof AppRoute.Type): string {
     Meals: () => 'Meals',
     Train: () => 'Train',
     Account: () => 'Account',
-    Gallery: () => 'Design system gallery',
-    GalleryDemo: ({ params }) => params.name,
-    Notes: () => 'Notes',
+    Gallery: () => (import.meta.env.DEV ? 'Design system gallery' : 'Not found'),
+    GalleryDemo: ({ params }) => (import.meta.env.DEV ? params.name : 'Not found'),
+    Notes: () => (import.meta.env.DEV ? 'Notes' : 'Not found'),
     SignIn: () => 'Sign in',
     SignUp: () => 'Create account',
     NotFound: () => 'Not found',
@@ -109,7 +111,11 @@ export function sectionFor(route: typeof AppRoute.Type): string {
 }
 
 export function isStandaloneRoute(route: typeof AppRoute.Type): boolean {
-  return route._tag === 'GalleryDemo' || route._tag === 'SignIn' || route._tag === 'SignUp';
+  return (
+    (Boolean(import.meta.env.DEV) && route._tag === 'GalleryDemo') ||
+    route._tag === 'SignIn' ||
+    route._tag === 'SignUp'
+  );
 }
 
 function isPlainClick({ button: mouseButton, ctrl, meta, shift, alt }: Html.PointerPayload) {
@@ -167,17 +173,18 @@ export function webSidebar<M>(h: Html.H<M>, options: ShellNavHandlers<M>) {
               }),
             ),
           ),
-          WebSidebar.sidebarGroup(h, { spaced: true }).children(
-            WebSidebar.sidebarGroupLabel(h).children('System'),
-            WebSidebar.sidebarItem(h, {
-              key: 'nav-gallery',
-              icon: LayoutGrid,
-              label: 'Gallery',
-              active: isGallery,
-              href: AppRoute.Gallery.href(),
-              onPress: options.onSelectGallery,
-            }),
-          ),
+          Boolean(import.meta.env.DEV) &&
+            WebSidebar.sidebarGroup(h, { spaced: true }).children(
+              WebSidebar.sidebarGroupLabel(h).children('System'),
+              WebSidebar.sidebarItem(h, {
+                key: 'nav-gallery',
+                icon: LayoutGrid,
+                label: 'Gallery',
+                active: isGallery,
+                href: AppRoute.Gallery.href(),
+                onPress: options.onSelectGallery,
+              }),
+            ),
         ),
         WebSidebar.sidebarFooter(h).children(
           h.span
@@ -197,91 +204,100 @@ export function webHeader<M>(h: Html.H<M>, options: ShellNavHandlers<M>) {
   });
 
   return h.header
-    .class(
-      'sticky top-0 z-20 flex h-14 items-center justify-between gap-4 border-b border-line bg-bg px-4 desktop:px-6',
-    )
+    .class('sticky top-0 z-20 border-b border-line bg-bg px-4 desktop:px-6')
+    .style({ paddingTop: 'env(safe-area-inset-top)' })
     .children(
-      h.div.class('flex min-w-0 items-center gap-3').children(
-        h.a
-          .attr('href', AppRoute.Home.href())
-          .class(
-            'flex items-center gap-2 rounded-control font-sans text-label font-semibold text-fg focus-visible:shadow-focus desktop:hidden',
-          )
-          .on(
-            'click',
-            (click) => (isPlainClick(click) ? options.onSelectSection('today') : undefined),
-            { preventDefault: true },
-          )
+      h.div.class('flex h-14 items-center justify-between gap-3').children(
+        h.div.class('flex min-w-0 items-center gap-3').children(
+          h.a
+            .attr('href', AppRoute.Home.href())
+            .class(
+              'flex shrink-0 items-center gap-2 rounded-control font-sans text-label font-semibold text-fg focus-visible:shadow-focus desktop:hidden',
+            )
+            .on(
+              'click',
+              (click) => (isPlainClick(click) ? options.onSelectSection('today') : undefined),
+              { preventDefault: true },
+            )
+            .children(
+              h.span
+                .attr('aria-hidden', 'true')
+                .class('inline-block size-2 rounded-pill bg-accent'),
+              APP_NAME,
+            ),
+          h.span
+            .class('hidden truncate text-label font-medium text-fg-muted desktop:inline')
+            .children(sectionFor(options.route)),
+        ),
+        h.nav
+          .attr('aria-label', 'Account')
+          .class('flex min-w-0 items-center gap-2')
           .children(
-            h.span.attr('aria-hidden', 'true').class('inline-block size-2 rounded-pill bg-accent'),
-            APP_NAME,
-          ),
-        h.span
-          .class('hidden truncate text-label font-medium text-fg-muted desktop:inline')
-          .children(sectionFor(options.route)),
-      ),
-      h.nav
-        .attr('aria-label', 'Account')
-        .class('flex items-center gap-2')
-        .children(
-          button(h, {
-            label: 'Quick actions',
-            icon: Sparkles,
-            variant: 'secondary',
-            size: 'sm',
-            onPress: options.onOpenQuickActions,
-          }),
-          !isGallery &&
-            button(h, {
-              label: 'Gallery',
-              variant: 'ghost',
-              size: 'sm',
-              className: 'desktop:hidden',
-              element: h.a
-                .attr('href', AppRoute.Gallery.href())
-                .on(
-                  'click',
-                  (click) => (isPlainClick(click) ? options.onSelectGallery : undefined),
-                  {
-                    preventDefault: true,
-                  },
-                ),
-            }),
-          accountLabel === null
-            ? [
-                button(h, {
-                  label: 'Sign in',
-                  variant: 'ghost',
-                  size: 'sm',
-                  shortcut: appShortcuts['auth.signIn'].display,
-                  element: h.a.attr('href', AppRoute.SignIn.href()),
-                }),
-                button(h, {
-                  label: 'Sign up',
-                  variant: 'secondary',
-                  size: 'sm',
-                  shortcut: appShortcuts['auth.signUp'].display,
-                  element: h.a.attr('href', AppRoute.SignUp.href()),
-                }),
-              ]
-            : button(h, {
-                label: accountLabel,
-                variant: activeSection === 'account' ? 'secondary' : 'ghost',
+            h.div.class('hidden desktop:flex').children(
+              button(h, {
+                label: 'Quick actions',
+                icon: Sparkles,
+                variant: 'secondary',
                 size: 'sm',
-                icon: UserCircle,
+                onPress: options.onOpenQuickActions,
+              }),
+            ),
+            Boolean(import.meta.env.DEV) &&
+              !isGallery &&
+              button(h, {
+                label: 'Gallery',
+                variant: 'ghost',
+                size: 'sm',
+                className: 'desktop:hidden',
                 element: h.a
-                  .attrs({
-                    href: AppRoute.Account.href(),
-                    'aria-current': activeSection === 'account' ? 'page' : undefined,
-                  })
+                  .attr('href', AppRoute.Gallery.href())
                   .on(
                     'click',
-                    (click) =>
-                      isPlainClick(click) ? options.onSelectSection('account') : undefined,
-                    { preventDefault: true },
+                    (click) => (isPlainClick(click) ? options.onSelectGallery : undefined),
+                    {
+                      preventDefault: true,
+                    },
                   ),
               }),
-        ),
+            accountLabel === null
+              ? [
+                  button(h, {
+                    label: 'Sign in',
+                    variant: 'ghost',
+                    size: 'sm',
+                    shortcut: appShortcuts['auth.signIn'].display,
+                    element: h.a.attr('href', AppRoute.SignIn.href()),
+                  }),
+                  button(h, {
+                    label: 'Sign up',
+                    variant: 'secondary',
+                    size: 'sm',
+                    shortcut: appShortcuts['auth.signUp'].display,
+                    element: h.a.attr('href', AppRoute.SignUp.href()),
+                  }),
+                ]
+              : button(h, {
+                  accessibleName: accountLabel,
+                  variant: activeSection === 'account' ? 'secondary' : 'ghost',
+                  size: 'sm',
+                  className: 'max-w-36',
+                  element: h.a
+                    .attrs({
+                      href: AppRoute.Account.href(),
+                      'aria-current': activeSection === 'account' ? 'page' : undefined,
+                    })
+                    .on(
+                      'click',
+                      (click) =>
+                        isPlainClick(click) ? options.onSelectSection('account') : undefined,
+                      { preventDefault: true },
+                    ),
+                }).children(
+                  uiIcon(h, { icon: UserCircle, size: 16 }),
+                  h.span.class('min-w-0 truncate').children(accountLabel),
+                ),
+          ),
+      ),
     );
 }
 

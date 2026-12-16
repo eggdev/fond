@@ -102,15 +102,26 @@ export function findPantryItem(db: SqlDatabase, organizationId: string, id: stri
   );
 }
 
-export function listPantryItems(db: SqlDatabase, organizationId: string) {
-  return db`
-    SELECT id, organization_id, space_id, item_id, display_name, raw_input,
-           storage, amount, unit, level, match_status, suggested_item_id,
-           suggested_name, confidence, added_by, use_by, created_at, updated_at
-    FROM pantry_item
-    WHERE organization_id = ${organizationId}
-    ORDER BY created_at DESC
-  `.pipe(
+export function listPantryItems(db: SqlDatabase, organizationId: string, spaceId?: string) {
+  const query =
+    spaceId === undefined
+      ? db`
+          SELECT id, organization_id, space_id, item_id, display_name, raw_input,
+                 storage, amount, unit, level, match_status, suggested_item_id,
+                 suggested_name, confidence, added_by, use_by, created_at, updated_at
+          FROM pantry_item
+          WHERE organization_id = ${organizationId}
+          ORDER BY created_at DESC
+        `
+      : db`
+          SELECT id, organization_id, space_id, item_id, display_name, raw_input,
+                 storage, amount, unit, level, match_status, suggested_item_id,
+                 suggested_name, confidence, added_by, use_by, created_at, updated_at
+          FROM pantry_item
+          WHERE organization_id = ${organizationId} AND space_id = ${spaceId}
+          ORDER BY created_at DESC
+        `;
+  return query.pipe(
     Effect.flatMap(decodePantryRows),
     Effect.map((rows) => rows.map(fromDbRow)),
   );
