@@ -22,6 +22,7 @@ export const Model = Schema.Struct({
   todayDate: Schema.String,
   query: Schema.String,
   searchOpen: Schema.Boolean,
+  previewIndex: Schema.Int,
   selectedStepId: Schema.NullOr(Schema.String),
   constraintText: Schema.String,
   adjustDrawerOpen: Schema.Boolean,
@@ -42,6 +43,7 @@ export const Message = UiSchema.TaggedEnum({
   SwitchedView: { mode: ViewMode },
   UpdatedQuery: { query: Schema.String },
   ToggledSearch: { open: Schema.Boolean },
+  CycledPreview: { delta: Schema.Int, total: Schema.Int },
   OpenedStep: { id: Schema.String },
   ClosedStep: {},
   UpdatedConstraint: { text: Schema.String },
@@ -142,6 +144,7 @@ export const workoutLogic = {
       todayDate: $.props.initialDate ?? '',
       query: '',
       searchOpen: false,
+      previewIndex: 0,
       selectedStepId: null,
       constraintText: '',
       adjustDrawerOpen: false,
@@ -200,13 +203,21 @@ export const workoutLogic = {
         adjustDrawerOpen: false,
         statusNotice: null,
         errorMessage: null,
-      }),
+      }).viewTransition(['fond-workout-roll']),
 
     UpdatedQuery: ($: Context, { query }: typeof Message.cases.UpdatedQuery.Type) =>
       $.evolve({ query }),
 
     ToggledSearch: ($: Context, { open }: typeof Message.cases.ToggledSearch.Type) =>
       $.evolve({ searchOpen: open, ...(open ? {} : { query: '' }) }),
+
+    CycledPreview: ($: Context, { delta, total }: typeof Message.cases.CycledPreview.Type) => {
+      if (total <= 0) {
+        return $.model;
+      }
+      const next = ($.model.previewIndex + delta + total) % total;
+      return $.evolve({ previewIndex: next });
+    },
 
     OpenedStep: ($: Context, { id }: typeof Message.cases.OpenedStep.Type) =>
       $.evolve({ selectedStepId: id }),
@@ -310,7 +321,9 @@ export const workoutLogic = {
           liveState: resumed,
           errorMessage: null,
           statusNotice: null,
-        }).run(makeLiveSyncCommand(queuedWorkoutId, resumed));
+        })
+          .viewTransition(['fond-workout-roll'])
+          .run(makeLiveSyncCommand(queuedWorkoutId, resumed));
       }
       const created = PlaybackReducer.createLiveWorkoutState(queuedWorkoutId, steps);
       const started = PlaybackReducer.reduceLiveWorkoutState(
@@ -326,7 +339,9 @@ export const workoutLogic = {
         selectedStepId: null,
         errorMessage: null,
         statusNotice: null,
-      }).run(makeLiveSyncCommand(queuedWorkoutId, started));
+      })
+        .viewTransition(['fond-workout-roll'])
+        .run(makeLiveSyncCommand(queuedWorkoutId, started));
     },
 
     SyncedFromRemote: (
@@ -344,7 +359,7 @@ export const workoutLogic = {
           liveState: parsed.value,
           appliedRemoteUpdatedAt: updatedAt,
           statusNotice: 'Synced live session from another device.',
-        });
+        }).viewTransition(['fond-workout-roll']);
       } catch {
         return $.model;
       }

@@ -4,8 +4,11 @@ import * as WorkoutDerive from '@features/workout/model/workout-derive';
 import { nativeGearView } from '@features/workout/native/gear-view';
 import { nativePlayerView } from '@features/workout/native/player-view';
 import { nativeTodayView } from '@features/workout/native/today-view';
+import * as NativeMotion from '@repo/design-system/ui/native-motion';
 import * as Theme from '@repo/design-system/ui/native/theme';
 import { Component } from 'effect/ui';
+
+NativeMotion.registerWorkoutRollTransition();
 
 const identityMessage = (msg: WorkoutModel.WorkoutMessage) => msg;
 

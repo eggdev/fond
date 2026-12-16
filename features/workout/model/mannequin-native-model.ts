@@ -272,6 +272,8 @@ export const StageProps = Schema.Struct({
   rideCadenceLo: Schema.Number,
   rideCadenceHi: Schema.Number,
   rideEffort: Schema.String,
+  compact: Schema.optional(Schema.Boolean),
+  badgeLabel: Schema.optional(Schema.String),
 });
 
 export const StageModel = Schema.Struct({
@@ -356,7 +358,11 @@ function stepSideFor(step: PlaybackStep): StageSide {
   return 'both';
 }
 
-export function buildStageProps(step: PlaybackStep, paused: boolean): typeof StageProps.Type {
+export function buildStageProps(
+  step: PlaybackStep,
+  paused: boolean,
+  extras?: { readonly compact?: boolean; readonly badgeLabel?: string },
+): typeof StageProps.Type {
   const isRide = step.rideTarget !== undefined;
   const mode = stepModeFor(step);
   const side = stepSideFor(step);
@@ -384,5 +390,7 @@ export function buildStageProps(step: PlaybackStep, paused: boolean): typeof Sta
     rideCadenceLo,
     rideCadenceHi,
     rideEffort,
+    ...(extras?.compact === undefined ? {} : { compact: extras.compact }),
+    ...(extras?.badgeLabel === undefined ? {} : { badgeLabel: extras.badgeLabel }),
   };
 }

@@ -60,6 +60,9 @@ const NativeMannequinStageComponent = Native.component({
         model.tick,
         model.cameraIndex,
       );
+      const compact = h.props.compact === true;
+      const svgWidth = compact ? m.spacing * 60 : m.spacing * 72;
+      const svgHeight = compact ? m.spacing * 40 : m.spacing * 48;
 
       return h.view
         .style({
@@ -82,7 +85,7 @@ const NativeMannequinStageComponent = Native.component({
               badge(h, {
                 variant: h.props.isRide ? 'primary' : 'outline',
                 size: 'sm',
-                label: h.props.isRide ? 'Peloton' : '3D form',
+                label: h.props.badgeLabel ?? (h.props.isRide ? 'Peloton' : '3D form'),
               }),
               entries !== null &&
                 button(h, {
@@ -97,7 +100,7 @@ const NativeMannequinStageComponent = Native.component({
           entries === null
             ? h.view
                 .style({
-                  height: m.spacing * 42,
+                  height: svgHeight,
                   alignItems: 'center',
                   justifyContent: 'center',
                   paddingHorizontal: m.spacing * 4,
@@ -111,16 +114,16 @@ const NativeMannequinStageComponent = Native.component({
                 )
             : h.view
                 .style({
-                  height: m.spacing * 48,
+                  height: svgHeight,
                   alignItems: 'center',
                   justifyContent: 'center',
                   paddingBottom: m.spacing * 2,
                 })
                 .children(
                   mannequinSvgView
-                    .style({ width: m.spacing * 72, height: m.spacing * 48 })
-                    .prop('bbWidth', m.spacing * 72)
-                    .prop('bbHeight', m.spacing * 48)
+                    .style({ width: svgWidth, height: svgHeight })
+                    .prop('bbWidth', svgWidth)
+                    .prop('bbHeight', svgHeight)
                     .prop('accessible', true)
                     .prop('accessibilityRole', 'image')
                     .prop('accessibilityLabel', `${h.props.title} 3D movement demonstration`)
@@ -146,9 +149,14 @@ export function nativeMannequinStage<M>(
   options: {
     readonly step: PlaybackStep;
     readonly paused: boolean;
+    readonly compact?: boolean;
+    readonly badgeLabel?: string;
   },
 ) {
-  const props = StageModel.buildStageProps(options.step, options.paused);
+  const props = StageModel.buildStageProps(options.step, options.paused, {
+    ...(options.compact === undefined ? {} : { compact: options.compact }),
+    ...(options.badgeLabel === undefined ? {} : { badgeLabel: options.badgeLabel }),
+  });
   return NativeMannequinStageComponent(h, {
     key: props.clipKey,
     props,

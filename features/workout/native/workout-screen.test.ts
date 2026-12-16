@@ -152,10 +152,18 @@ test('native Today screen renders empty state, filters exercises, opens detail, 
         const play = yield* Play.make(Root, { initialDate: '2026-04-15' });
         yield* play.expect(Locator.text('Lower Body Strength')).toExist();
 
-        // Adjust controls stay tucked inside the native sheet until requested.
+        // Live preview animation cycles cleanly across today's movements.
+        yield* play.expect(Locator.text('Preview 1/2')).toExist();
+        yield* play.fire(control('Next preview'), 'press', {});
+        yield* play.expect(Locator.text('Preview 2/2')).toExist();
+        yield* play.fire(control('Previous preview'), 'press', {});
+        yield* play.expect(Locator.text('Preview 1/2')).toExist();
+
+        // Adjust controls (and regenerate) stay tucked inside the native sheet until requested.
         expect(play.root.all(control('Sore calf'))).toHaveLength(0);
         yield* play.fire(control('Adjust workout'), 'press', {});
         yield* play.expect(Locator.text('Quick swaps')).toExist();
+        yield* play.expect(Locator.text('New plan')).toExist();
         expect(play.root.all(control('Sore calf'))).toHaveLength(1);
         yield* play.fire(control('Close'), 'press', {});
 

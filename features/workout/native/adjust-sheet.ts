@@ -7,6 +7,7 @@ import { input } from '@repo/design-system/ui/native/input';
 import type { ThemedH } from '@repo/design-system/ui/native/theme';
 import * as Typography from '@repo/design-system/ui/native/typography';
 import * as Workspace from '@repo/design-system/ui/native/workspace';
+import { RefreshCw } from 'lucide';
 
 const { Message } = WorkoutModel;
 const { nativeMetrics: m } = NativeTokens;
@@ -17,10 +18,11 @@ export function nativeAdjustSheet<M>(
     readonly model: WorkoutModel.WorkoutModelState;
     readonly queuedWorkoutId: string;
     readonly title: string;
+    readonly allowRegenerate?: boolean;
     readonly mapMsg: (msg: WorkoutModel.WorkoutMessage) => M;
   },
 ) {
-  const { model, queuedWorkoutId, title, mapMsg } = options;
+  const { model, queuedWorkoutId, title, allowRegenerate = false, mapMsg } = options;
 
   return Workspace.detail(h, {
     title,
@@ -62,6 +64,25 @@ export function nativeAdjustSheet<M>(
           onPress: mapMsg(Message.ClickedAdjust({ queuedWorkoutId })),
         }),
       ),
+      allowRegenerate &&
+        h.view
+          .style({
+            paddingTop: m.spacing * 3,
+            borderTopWidth: m.hairline,
+            borderTopColor: h.reads.theme.line,
+          })
+          .children(
+            button(h, {
+              label: 'New plan',
+              loadingLabel: 'Building workout…',
+              loading: model.busyAction === 'generating',
+              variant: 'ghost',
+              size: 'sm',
+              icon: RefreshCw,
+              disabled: model.busyAction !== null,
+              onPress: mapMsg(Message.ClickedGenerate({})),
+            }),
+          ),
     ),
   });
 }

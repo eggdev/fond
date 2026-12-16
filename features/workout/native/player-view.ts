@@ -3,6 +3,7 @@ import type { DerivedWorkoutView } from '@features/workout/model/workout-derive'
 import * as Helpers from '@features/workout/model/workout-helpers';
 import { nativeAdjustSheet } from '@features/workout/native/adjust-sheet';
 import { nativeMannequinStage } from '@features/workout/native/mannequin-stage';
+import * as NativeMotion from '@repo/design-system/ui/native-motion';
 import * as NativeTokens from '@repo/design-system/ui/native-tokens';
 import * as NativeAlert from '@repo/design-system/ui/native/alert';
 import { badge } from '@repo/design-system/ui/native/badge';
@@ -105,48 +106,144 @@ function renderTopBar<M>(
   mapMsg: (msg: WorkoutModel.WorkoutMessage) => M,
 ) {
   const t = h.reads.theme;
-  return h.view.style({ gap: m.spacing * 2 }).children(
-    h.view
-      .style({
-        flexDirection: 'row',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        gap: m.spacing * 2,
-      })
-      .children(
-        iconButton(h, {
-          variant: 'ghost',
-          ariaLabel: 'Today',
-          onPress: mapMsg(Message.SwitchedView({ mode: 'today' })),
-        }).children(icon(h, { icon: ArrowLeft, size: m.spacing * 5, color: t.fg })),
-        Typography.muted(h).children(`Step ${stepNum} of ${totalSteps}`),
-        h.view.style({ flexDirection: 'row', alignItems: 'center', gap: m.spacing }).children(
+  return h.view
+    .style({ gap: m.spacing * 2 })
+    .pipe(NativeMotion.easeOutEnter({ reducedMotion: t.reducedMotion, fromY: -10 }))
+    .children(
+      h.view
+        .style({
+          flexDirection: 'row',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          gap: m.spacing * 2,
+        })
+        .children(
           iconButton(h, {
             variant: 'ghost',
-            ariaLabel: model.voiceEnabled ? 'Voice on' : 'Voice off',
-            onPress: mapMsg(Message.ToggledVoice({ enabled: !model.voiceEnabled })),
-          }).children(
-            icon(h, {
-              icon: model.voiceEnabled ? Volume2 : VolumeX,
-              size: m.spacing * 5,
-              color: model.voiceEnabled ? t.fg : t.fgMuted,
+            ariaLabel: 'Today',
+            onPress: mapMsg(Message.SwitchedView({ mode: 'today' })),
+          }).children(icon(h, { icon: ArrowLeft, size: m.spacing * 5, color: t.fg })),
+          Typography.muted(h).children(`Step ${stepNum} of ${totalSteps}`),
+          h.view.style({ flexDirection: 'row', alignItems: 'center', gap: m.spacing }).children(
+            iconButton(h, {
+              variant: 'ghost',
+              ariaLabel: model.voiceEnabled ? 'Voice on' : 'Voice off',
+              onPress: mapMsg(Message.ToggledVoice({ enabled: !model.voiceEnabled })),
+            }).children(
+              icon(h, {
+                icon: model.voiceEnabled ? Volume2 : VolumeX,
+                size: m.spacing * 5,
+                color: model.voiceEnabled ? t.fg : t.fgMuted,
+              }),
+            ),
+            hasTodayWorkout &&
+              iconButton(h, {
+                variant: 'secondary',
+                ariaLabel: 'Adjust',
+                onPress: mapMsg(Message.ToggledAdjustDrawer({ open: true })),
+              }).children(icon(h, { icon: SlidersHorizontal, size: m.spacing * 4.5, color: t.fg })),
+          ),
+        ),
+      progress(h, {
+        value: stepNum,
+        max: totalSteps,
+        size: 'sm',
+        label: `Workout progress: step ${stepNum} of ${totalSteps}`,
+      }),
+    );
+}
+
+function renderPlayerDock<M>(
+  h: ThemedH<M>,
+  live: LiveWorkoutState,
+  nextStep: PlaybackStep | null,
+  primary: ReturnType<typeof resolveNativePrimary>,
+  derived: DerivedWorkoutView,
+  model: WorkoutModel.WorkoutModelState,
+  mapMsg: (msg: WorkoutModel.WorkoutMessage) => M,
+) {
+  const t = h.reads.theme;
+  const { todayWorkout } = derived;
+
+  return h.view
+    .style({ gap: m.spacing * 2.5 })
+    .pipe(
+      NativeMotion.springEnter({
+        reducedMotion: t.reducedMotion,
+        fromY: 16,
+        fromScale: 0.98,
+        fromOpacity: 0.7,
+        stiffness: 350,
+        damping: 28,
+      }),
+    )
+    .children(
+      h.view
+        .style({
+          flexDirection: 'row',
+          alignItems: 'center',
+          gap: m.spacing * 2.5,
+        })
+        .children(
+          iconButton(h, {
+            variant: 'secondary',
+            size: 'lg',
+            ariaLabel: 'Previous',
+            disabled: live.currentStepIndex === 0,
+            onPress: mapMsg(Message.ClickedPreviousStep()),
+          }).children(icon(h, { icon: SkipBack, size: m.spacing * 5, color: t.fg })),
+          h.view.style({ flex: 1 }).children(
+            button(h, {
+              label: primary.label,
+              loadingLabel: primary.loadingLabel,
+              loading: primary.loading,
+              variant: 'primary',
+              size: 'lg',
+              icon: primary.icon,
+              onPress: mapMsg(primary.onPress),
             }),
           ),
-          hasTodayWorkout &&
-            iconButton(h, {
-              variant: 'secondary',
-              ariaLabel: 'Adjust',
-              onPress: mapMsg(Message.ToggledAdjustDrawer({ open: true })),
-            }).children(icon(h, { icon: SlidersHorizontal, size: m.spacing * 4.5, color: t.fg })),
+          iconButton(h, {
+            variant: 'secondary',
+            size: 'lg',
+            ariaLabel: 'Skip step',
+            disabled: live.status === 'completed',
+            onPress: mapMsg(Message.ClickedNextStep()),
+          }).children(icon(h, { icon: SkipForward, size: m.spacing * 5, color: t.fg })),
         ),
-      ),
-    progress(h, {
-      value: stepNum,
-      max: totalSteps,
-      size: 'sm',
-      label: `Workout progress: step ${stepNum} of ${totalSteps}`,
-    }),
-  );
+      h.view
+        .style({
+          flexDirection: 'row',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          gap: m.spacing * 2,
+        })
+        .children(
+          Typography.muted(h)
+            .prop('numberOfLines', 1)
+            .style({ flex: 1 })
+            .children(nextStep ? `Next: ${nextStep.title}` : 'Next: Finish & log'),
+          live.status !== 'completed' &&
+            todayWorkout !== null &&
+            button(h, {
+              label: 'Finish early',
+              variant: 'ghost',
+              size: 'sm',
+              disabled: model.busyAction === 'completing',
+              onPress: mapMsg(
+                Message.ClickedFinishWorkout({
+                  queuedWorkoutId: todayWorkout.id,
+                  date: todayWorkout.date,
+                  archetype: todayWorkout.archetype,
+                  title: todayWorkout.title,
+                  durationMinutes: todayWorkout.durationMinutes,
+                  shortened: todayWorkout.shortened,
+                  planJson: todayWorkout.planJson,
+                }),
+              ),
+            }),
+        ),
+    );
 }
 
 export function nativePlayerView<M>(
@@ -211,16 +308,39 @@ export function nativePlayerView<M>(
             description: model.statusNotice,
           }),
         live.status !== 'completed' &&
-          nativeMannequinStage(h, {
-            step: currentStep,
-            paused: live.status === 'paused',
-          }),
+          h.view
+            .pipe(
+              NativeMotion.springEnter({
+                reducedMotion: t.reducedMotion,
+                fromY: 14,
+                fromScale: 0.94,
+                fromOpacity: 0.85,
+                stiffness: 300,
+                damping: 27,
+                mass: 0.9,
+              }),
+            )
+            .children(
+              nativeMannequinStage(h, {
+                step: currentStep,
+                paused: live.status === 'paused',
+              }),
+            ),
         h.view
+          .key(`step-focus-${currentStep.id}`)
           .style({
             flex: 1,
             justifyContent: 'center',
             gap: m.spacing * 2,
           })
+          .pipe(
+            NativeMotion.springEnter({
+              reducedMotion: t.reducedMotion,
+              fromY: 20,
+              stiffness: 330,
+              damping: 28,
+            }),
+          )
           .children(
             h.view
               .style({
@@ -244,73 +364,7 @@ export function nativePlayerView<M>(
             Typography.h1(h).children(formatNativeCounter(live, currentStep, remainingSec)),
             Typography.muted(h).prop('numberOfLines', 2).children(leadCue),
           ),
-        h.view.style({ gap: m.spacing * 2.5 }).children(
-          h.view
-            .style({
-              flexDirection: 'row',
-              alignItems: 'center',
-              gap: m.spacing * 2.5,
-            })
-            .children(
-              iconButton(h, {
-                variant: 'secondary',
-                size: 'lg',
-                ariaLabel: 'Previous',
-                disabled: live.currentStepIndex === 0,
-                onPress: mapMsg(Message.ClickedPreviousStep()),
-              }).children(icon(h, { icon: SkipBack, size: m.spacing * 5, color: t.fg })),
-              h.view.style({ flex: 1 }).children(
-                button(h, {
-                  label: primary.label,
-                  loadingLabel: primary.loadingLabel,
-                  loading: primary.loading,
-                  variant: 'primary',
-                  size: 'lg',
-                  icon: primary.icon,
-                  onPress: mapMsg(primary.onPress),
-                }),
-              ),
-              iconButton(h, {
-                variant: 'secondary',
-                size: 'lg',
-                ariaLabel: 'Skip step',
-                disabled: live.status === 'completed',
-                onPress: mapMsg(Message.ClickedNextStep()),
-              }).children(icon(h, { icon: SkipForward, size: m.spacing * 5, color: t.fg })),
-            ),
-          h.view
-            .style({
-              flexDirection: 'row',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              gap: m.spacing * 2,
-            })
-            .children(
-              Typography.muted(h)
-                .prop('numberOfLines', 1)
-                .style({ flex: 1 })
-                .children(nextStep ? `Next: ${nextStep.title}` : 'Next: Finish & log'),
-              live.status !== 'completed' &&
-                todayWorkout !== null &&
-                button(h, {
-                  label: 'Finish early',
-                  variant: 'ghost',
-                  size: 'sm',
-                  disabled: model.busyAction === 'completing',
-                  onPress: mapMsg(
-                    Message.ClickedFinishWorkout({
-                      queuedWorkoutId: todayWorkout.id,
-                      date: todayWorkout.date,
-                      archetype: todayWorkout.archetype,
-                      title: todayWorkout.title,
-                      durationMinutes: todayWorkout.durationMinutes,
-                      shortened: todayWorkout.shortened,
-                      planJson: todayWorkout.planJson,
-                    }),
-                  ),
-                }),
-            ),
-        ),
+        renderPlayerDock(h, live, nextStep, primary, derived, model, mapMsg),
       ),
     model.adjustDrawerOpen &&
       todayWorkout !== null &&
