@@ -266,13 +266,13 @@ test('opens Quick Actions, renders modern agent composer & markdown receipts, an
         const menuDialog = play.root.get(HtmlLocator.role('dialog', { name: 'Quick actions' }));
         expect(Locator.textOf(menuDialog)).toContain('Shopping list (1)');
 
-        yield* play.fire(HtmlLocator.role('button', { name: 'Ask Fond Agent' }), 'click');
+        yield* play.fire(HtmlLocator.role('button', { name: 'Ask Fond' }), 'click');
         yield* TestHost.settle;
 
-        const chatDialog = play.root.get(HtmlLocator.role('dialog', { name: 'Fond Agent' }));
+        const chatDialog = play.root.get(HtmlLocator.role('dialog', { name: 'Fond' }));
         expect(Locator.textOf(chatDialog)).toContain('What are we cooking or grabbing?');
         const composer = Locator.elements(chatDialog).find((node) => node.tag === 'textarea');
-        expect(composer?.attrs?.['aria-label']).toBe('Message Fond Agent');
+        expect(composer?.attrs?.['aria-label']).toBe('Message Fond');
 
         yield* play.fire(
           Locator.make('chat composer', (root) =>
@@ -284,7 +284,7 @@ test('opens Quick Actions, renders modern agent composer & markdown receipts, an
         yield* play.fire(HtmlLocator.role('button', { name: 'Send message' }), 'click');
         yield* TestHost.settle;
 
-        const updatedChat = play.root.get(HtmlLocator.role('dialog', { name: 'Fond Agent' }));
+        const updatedChat = play.root.get(HtmlLocator.role('dialog', { name: 'Fond' }));
         const chatText = Locator.textOf(updatedChat);
         expect(chatText).toContain('Added to your list');
         expect(chatText).not.toContain('**');
@@ -325,7 +325,7 @@ test('switches Pantry between In stock and Shopping list and renders Today logge
       const mainAfter = Locator.textOf(play.root.get(byId('main')));
       expect(mainAfter).toContain('Shopping list is empty');
       expect(mainAfter).toContain(
-        "Add items above or ask Fond Agent to build one from this week's meals.",
+        "Add items above or ask Fond to build one from this week's meals.",
       );
     }),
   );

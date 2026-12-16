@@ -1,4 +1,5 @@
 import * as Messages from '@features/fond/model/fond-messages';
+import * as UndoSchemas from '@features/fond/model/fond-undo-schemas';
 import * as Contract from '@repo/fond/contract/fond';
 import * as PersonalContract from '@repo/fond/contract/personal';
 import * as Client from '@repo/sync/ui/client';
@@ -65,15 +66,15 @@ export const FondMutationAction = Schema.Union([
   }),
   Schema.Struct({
     kind: Schema.Literal('restore-meal'),
-    meal: Messages.UndoMealPayload,
+    meal: UndoSchemas.UndoMealPayload,
   }),
   Schema.Struct({
     kind: Schema.Literal('restore-pantry'),
-    item: Messages.UndoPantryPayload,
+    item: UndoSchemas.UndoPantryPayload,
   }),
   Schema.Struct({
     kind: Schema.Literal('restore-shopping'),
-    item: Messages.UndoShoppingPayload,
+    item: UndoSchemas.UndoShoppingPayload,
   }),
   Schema.Struct({
     kind: Schema.Literal('toggle-shopping'),

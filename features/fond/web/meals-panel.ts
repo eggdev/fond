@@ -55,8 +55,8 @@ function weekPlanStrip(h: FondH, state: FondViewState) {
     h.div.class('flex flex-col gap-3').children(
       sectionHeader(h, {
         size: 'sm',
-        title: `This week’s dinner plan · Week of ${state.weekOf}`,
-        description: 'Tap any planned dinner for ingredients & steps, or open a recipe to assign.',
+        title: 'Weekly dinner plan',
+        description: `Week of ${state.weekOf} · Tap any dinner for steps, or open a recipe to assign.`,
       }),
       h.div.class('grid grid-cols-2 gap-2 @md:grid-cols-4').children(
         PantryState.WEEKDAY_ORDER.map((dayKey) => {

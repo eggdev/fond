@@ -39,7 +39,7 @@ export const MODE_TITLES: Readonly<globalThis.Record<Types.QuickActionSheetModeT
   menu: 'Quick actions',
   'track-meal': 'Track meal',
   'add-groceries': 'Add groceries',
-  'agent-chat': 'Fond Agent',
+  'agent-chat': 'Fond',
 };
 
 export type SheetHeaderOptions = {
@@ -91,9 +91,57 @@ const ghostIconBtn = (
     uiIcon(h, { icon: glyph, size: 16 }),
   );
 
+function chatUtilityBar(h: QaH, openShoppingCount: number, hasMessages: boolean) {
+  return h.div
+    .class('flex items-center justify-between gap-1.5 border-b border-line px-3 py-2.5')
+    .children(
+      h.div.class('flex min-w-0 flex-1 items-center gap-1 overflow-x-auto').children(
+        ghostIconBtn(h, ArrowLeft, 'Back to quick actions', Types.QuickActionsMessage.OpenedMenu()),
+        button(h, {
+          label: 'Meal',
+          accessibleName: 'Track meal',
+          variant: 'ghost',
+          size: 'sm',
+          className: 'shrink-0',
+          onPress: openSheetMsg('track-meal'),
+        }),
+        button(h, {
+          label: 'Groceries',
+          accessibleName: 'Add groceries',
+          variant: 'ghost',
+          size: 'sm',
+          className: 'shrink-0',
+          onPress: openSheetMsg('add-groceries'),
+        }),
+        button(h, {
+          label: 'Ask Fond',
+          variant: 'secondary',
+          size: 'sm',
+          className: 'shrink-0',
+          onPress: openSheetMsg('agent-chat'),
+        }),
+      ),
+      h.div.class('flex shrink-0 items-center gap-1').children(
+        openShoppingCount > 0 &&
+          button(h, {
+            label: `Shopping list (${openShoppingCount})`,
+            icon: ShoppingCart,
+            variant: 'secondary',
+            size: 'sm',
+            onPress: Types.QuickActionsMessage.TappedOpenShoppingList(),
+          }),
+        hasMessages &&
+          ghostIconBtn(h, SquarePen, 'New chat', Types.QuickActionsMessage.ClearedChat()),
+        ghostIconBtn(h, X, 'Close quick actions', Types.QuickActionsMessage.ClosedSheet()),
+      ),
+    );
+}
+
 export function renderSheetHeader(h: QaH, options: SheetHeaderOptions) {
   const { mode, profileName, openShoppingCount, hasMessages } = options;
-  const isChat = mode === 'agent-chat';
+  if (mode === 'agent-chat') {
+    return chatUtilityBar(h, openShoppingCount, hasMessages);
+  }
   return h.div
     .class('flex items-center justify-between gap-2 border-b border-line px-4 py-3')
     .children(
@@ -107,26 +155,14 @@ export function renderSheetHeader(h: QaH, options: SheetHeaderOptions) {
               'Back to quick actions',
               Types.QuickActionsMessage.OpenedMenu(),
             ),
-          heading(h, 2).children(isChat ? 'Fond' : MODE_TITLES[mode]),
-          isChat
-            ? h.span.class('text-caption text-fg-muted').children('Kitchen assistant')
-            : badge(h, { label: profileName, variant: 'secondary', size: 'sm' }),
+          heading(h, 2).children(MODE_TITLES[mode]),
+          badge(h, { label: profileName, variant: 'secondary', size: 'sm' }),
         ),
-      h.div.class('flex items-center gap-1.5').children(
-        isChat &&
-          openShoppingCount > 0 &&
-          button(h, {
-            label: `Shopping list (${openShoppingCount})`,
-            icon: ShoppingCart,
-            variant: 'secondary',
-            size: 'sm',
-            onPress: Types.QuickActionsMessage.TappedOpenShoppingList(),
-          }),
-        isChat &&
-          hasMessages &&
-          ghostIconBtn(h, SquarePen, 'New chat', Types.QuickActionsMessage.ClearedChat()),
-        ghostIconBtn(h, X, 'Close quick actions', Types.QuickActionsMessage.ClosedSheet()),
-      ),
+      h.div
+        .class('flex items-center gap-1.5')
+        .children(
+          ghostIconBtn(h, X, 'Close quick actions', Types.QuickActionsMessage.ClosedSheet()),
+        ),
     );
 }
 
@@ -175,14 +211,14 @@ export function renderMenuView(h: QaH, openShoppingCount: number) {
           h.div
             .class('flex min-w-0 flex-col')
             .children(
-              h.span.class('text-label font-semibold text-fg').children('Ask Fond Agent'),
+              h.span.class('text-label font-semibold text-fg').children('Ask Fond'),
               h.span
                 .class('truncate text-caption text-fg-muted')
-                .children('Kitchen assistant · meals, pantry, shopping & photos'),
+                .children('Meals, pantry, shopping & photos'),
             ),
         ),
         button(h, {
-          label: 'Ask Fond Agent',
+          label: 'Ask Fond',
           icon: Sparkles,
           variant: 'secondary',
           size: 'sm',
@@ -339,7 +375,7 @@ function composerCard(h: QaH, model: Types.QuickActionsModelType, photoButton: Q
         textarea(h, { borderless: true, className: 'w-full' })
           .attrs({
             rows: '2',
-            'aria-label': 'Message Fond Agent',
+            'aria-label': 'Message Fond',
             placeholder: 'Ask Fond anything…',
           })
           .value(model.chatDraft)
@@ -386,7 +422,7 @@ export function renderAgentChatView(h: QaH, options: AgentChatViewOptions) {
               variant: 'destructive',
               size: 'sm',
               icon: CircleAlert,
-              title: 'Could not reach Fond Agent',
+              title: 'Could not reach Fond',
               description: model.chatError,
             }),
           hasMessages

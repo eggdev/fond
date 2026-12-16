@@ -20,10 +20,10 @@ const SPACE_ID = Access.generalSpaceId;
 const CLOSED_PATCH = { ...Helpers.EMPTY_PHOTO, sheetMode: 'closed' as const };
 
 export const AGENT_STARTER_PROMPTS: ReadonlyArray<string> = [
-  'Plan tonight and build my shopping list',
-  'What high-protein dinner can we make from our pantry?',
-  'Add shaved steak, chimichurri, slaw mix, and limes to my list',
-  'Log my meal or check off today’s habits',
+  'Plan high-protein dinners this week',
+  'What can I cook from our pantry?',
+  'Show this week’s workouts',
+  'Summarize macros vs. today’s goal',
 ];
 
 export const QuickActionsEvents = UiSchema.TaggedEnum({
@@ -88,7 +88,7 @@ function submitAgentChatTurn($: QuickActionsUpdate, rawText: string) {
 
 export const quickActionsLogic = {
   init: QuickActionsDef.init(($) =>
-    $.set(Types.initialQuickActionsModel)
+    $.set(Helpers.loadInitialChatModel())
       .run(LoadFondGroups.make({ spaceId: SPACE_ID }))
       .run(QuickActionsCommands.LoadSignedInHint.make({})),
   ),
@@ -369,6 +369,6 @@ export const quickActionsLogic = {
         ? next.run(LoadFondGroups.make({ spaceId: SPACE_ID }))
         : next;
     },
-    ClearedChat: ($: QuickActionsUpdate) => $.evolve(Helpers.CLEARED_CHAT_PATCH),
+    ClearedChat: ($: QuickActionsUpdate) => $.evolve(Helpers.clearedChatPatch()),
   },
 };

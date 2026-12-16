@@ -180,7 +180,7 @@ function parsedMealCard<M>(
   return NativeCard.card(h, { size: 'sm' }).children(
     h.view.style({ gap }).children(
       h.view.style({ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap }).children(
-        badge(h, { label: 'Kitchen assistant', variant: 'secondary', size: 'sm' }),
+        badge(h, { label: 'Fond estimate', variant: 'secondary', size: 'sm' }),
         badge(h, {
           label: `${Math.round(parsed.confidence * 100)}% match`,
           variant: 'outline',

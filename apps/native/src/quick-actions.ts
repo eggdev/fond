@@ -11,11 +11,9 @@ import { SaveReceiptGroceries } from '@features/fond/model/save-receipt-grocerie
 import { SendAgentChat } from '@features/fond/model/send-agent-chat';
 import * as Access from '@repo/access/contract/access';
 import type { Update } from '@repo/application/ui/update';
-import * as NativeDrawer from '@repo/design-system/ui/native/drawer';
 import * as Theme from '@repo/design-system/ui/native/theme';
 import { Array, Effect, Layer, Schema } from 'effect';
 import { Command, Component, UiSchema } from 'effect/ui';
-import type { View } from 'effect/ui';
 
 import * as FondNative from '@/lib/fond-native';
 import * as PhotoCapture from '@/lib/photo-capture';
@@ -204,7 +202,7 @@ function handlePhotoCaptured(
 export function createQuickActionsSheet(presentSheet: PresentSheetWrap) {
   return SheetDef.make({
     init: ($) =>
-      $.set(Types.initialQuickActionsModel)
+      $.set(Helpers.loadInitialChatModel())
         .run(LoadFondGroups.make({ spaceId: SPACE_ID }))
         .run(Commands.LoadSignedInHint.make({}).pipe(Command.map(liftMsg))),
     update: {
@@ -419,16 +417,19 @@ export function createQuickActionsSheet(presentSheet: PresentSheetWrap) {
           ? next.run(LoadFondGroups.make({ spaceId: SPACE_ID }))
           : next;
       },
-      ClearedChat: ($) => $.evolve(Helpers.CLEARED_CHAT_PATCH),
+      ClearedChat: ($) => $.evolve(Helpers.clearedChatPatch()),
     },
     view: (h, model) => {
+      if (!h.props.open) {
+        return h.view;
+      }
       const mode = model.sheetMode === 'closed' ? 'menu' : model.sheetMode;
       const { openShoppingCount, selectedReceiptCount, recentMeals } =
         Logic.deriveQuickActionsContext(model, h.queries, h.props.activeProfileId);
-      const isFullWorkspace =
-        h.props.open &&
-        (mode === 'agent-chat' || mode === 'track-meal' || mode === 'add-groceries');
-      const workspaceBody = () => {
+      const sheetBody = () => {
+        if (mode === 'menu') {
+          return QuickActionsChat.renderQuickActionsMenu(h, openShoppingCount, sheetHandlers);
+        }
         if (mode === 'track-meal') {
           return QuickActionsSheets.renderTrackMealSheet(h, model, recentMeals, sheetHandlers);
         }
@@ -442,31 +443,7 @@ export function createQuickActionsSheet(presentSheet: PresentSheetWrap) {
         }
         return QuickActionsChat.renderAgentChatSheet(h, model, openShoppingCount, sheetHandlers);
       };
-      return h.view.children(
-        NativeDrawer.drawer<NativeMessage, View.Requirements<ReturnType<typeof workspaceBody>>>(h, {
-          key: 'quick-actions-drawer',
-          open: h.props.open && mode === 'menu',
-          direction: 'bottom',
-          handleOnly: true,
-          onOpenChange: (open) => (open ? undefined : Types.QuickActionsMessage.ClosedSheet()),
-          view: (d) =>
-            h.view.children(
-              d
-                .content()
-                ?.children(
-                  d.handle(),
-                  QuickActionsChat.renderQuickActionsMenu(
-                    h,
-                    openShoppingCount,
-                    sheetHandlers,
-                    d.title(),
-                  ),
-                ),
-            ),
-        }),
-        isFullWorkspace &&
-          presentSheet(h, Types.QuickActionsMessage.ClosedSheet(), workspaceBody()),
-      );
+      return h.view.children(presentSheet(h, Types.QuickActionsMessage.ClosedSheet(), sheetBody()));
     },
   }).pipe(
     Component.provide(

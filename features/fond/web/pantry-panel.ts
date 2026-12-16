@@ -66,7 +66,10 @@ function loadingRows(h: FondH) {
 
 function unlockedSummary(h: FondH, state: FondViewState) {
   const topReady = state.recipeMatches.filter((m) => m.readyNow || m.almostReady).slice(0, 4);
-  if (Array.isReadonlyArrayEmpty(state.recipeMatches)) {
+  if (
+    Array.isReadonlyArrayEmpty(state.inStockItems) ||
+    Array.isReadonlyArrayEmpty(state.recipeMatches)
+  ) {
     return null;
   }
   const summaryLabel = `${state.readyRecipesCount} ready now · ${state.almostReadyCount} almost ready`;
@@ -281,13 +284,8 @@ export function pantryPanel(
     .children(
       pantryTabSwitcher,
       quickAddCard(h, model, state),
-      useSoonBanner(h, state),
-      unlockedSummary(h, state),
-      model.zoneFilter !== 'review' &&
-        Array.isReadonlyArrayNonEmpty(state.needsReviewItems) &&
-        PantryRows.reviewStrip(h, state.needsReviewItems),
-      h.div.class('flex flex-wrap items-center gap-2').children(
-        input(h, { className: 'min-w-0 flex-1' })
+      h.div.class('flex flex-col gap-2 @md:flex-row @md:items-center').children(
+        input(h, { className: 'w-full min-w-0 @md:flex-1' })
           .id('fond-pantry-search')
           .attrs({
             type: 'search',
@@ -307,28 +305,31 @@ export function pantryPanel(
           ),
         ),
       ),
-      h.div.class('max-w-full overflow-x-auto').children(
-        toggleGroup(h, {
-          key: 'fond-pantry-zones',
-          type: 'single',
-          variant: 'pill',
-          value: model.zoneFilter,
-          onValueChange: (value) =>
-            typeof value === 'string' && value.length > 0
-              ? Messages.FondMessage.SelectedZone({ zone: parseZoneFilter(value) })
-              : undefined,
-          attrs: { 'aria-label': 'Filter pantry by storage zone' },
-          view: (g) =>
-            g
-              .root()
-              .class('w-max')
-              .children(
-                zoneOptions.map(([id, label]) =>
-                  g.item(id, { label }).class('whitespace-nowrap').children(label),
-                ),
+      toggleGroup(h, {
+        key: 'fond-pantry-zones',
+        type: 'single',
+        variant: 'pill',
+        value: model.zoneFilter,
+        onValueChange: (value) =>
+          typeof value === 'string' && value.length > 0
+            ? Messages.FondMessage.SelectedZone({ zone: parseZoneFilter(value) })
+            : undefined,
+        attrs: { 'aria-label': 'Filter pantry by storage zone' },
+        view: (g) =>
+          g
+            .root()
+            .class('max-w-full flex-wrap')
+            .children(
+              zoneOptions.map(([id, label]) =>
+                g.item(id, { label }).class('whitespace-nowrap').children(label),
               ),
-        }),
-      ),
+            ),
+      }),
       inventoryBody(),
+      useSoonBanner(h, state),
+      unlockedSummary(h, state),
+      model.zoneFilter !== 'review' &&
+        Array.isReadonlyArrayNonEmpty(state.needsReviewItems) &&
+        PantryRows.reviewStrip(h, state.needsReviewItems),
     );
 }

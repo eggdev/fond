@@ -1,8 +1,9 @@
 import * as PantryState from '@features/fond/model/pantry-state';
-import type * as Types from '@features/fond/model/quick-actions-types';
+import * as Types from '@features/fond/model/quick-actions-types';
 import * as TodayClock from '@features/fond/model/today-clock-query';
 import type { HouseholdProfile, MealLog, ShoppingListItem } from '@repo/fond/contract/fond';
-import { Array } from 'effect';
+import * as Bridge from '@repo/fond/ui/health-bridge';
+import { Array, Option, Schema } from 'effect';
 import { AsyncResult } from 'effect/reactivity';
 
 export const EMPTY_PHOTO = {
@@ -72,12 +73,42 @@ export const RESET_RECEIPT_DRAFT_PATCH = {
   receiptSuccess: null,
 };
 
-export const CLEARED_CHAT_PATCH = {
+const CLEARED_CHAT_PATCH = {
   ...EMPTY_PHOTO,
   chatMessages: EMPTY_CHAT_MESSAGES,
   chatDraft: '',
   chatError: null,
 };
+
+const MAX_SAVED_CHAT_ENTRIES = 20;
+const SavedChatHistorySchema = Schema.Array(Types.AgentChatEntrySchema);
+
+export function loadInitialChatModel(): Types.QuickActionsModelType {
+  const raw = Bridge.readSavedChatJson();
+  if (!raw) {
+    return Types.initialQuickActionsModel;
+  }
+  try {
+    const parsed: unknown = JSON.parse(raw);
+    const decoded = Schema.decodeUnknownOption(SavedChatHistorySchema)(parsed);
+    if (Option.isNone(decoded)) {
+      return Types.initialQuickActionsModel;
+    }
+    const trimmed = decoded.value.slice(-MAX_SAVED_CHAT_ENTRIES);
+    return {
+      ...Types.initialQuickActionsModel,
+      chatMessages: trimmed,
+      nextChatSeq: trimmed.length + 1,
+    };
+  } catch {
+    return Types.initialQuickActionsModel;
+  }
+}
+
+export function clearedChatPatch() {
+  Bridge.saveChatJson('[]');
+  return CLEARED_CHAT_PATCH;
+}
 
 export type QuickActionsQuerySnapshot = {
   readonly profiles: AsyncResult.AsyncResult<ReadonlyArray<HouseholdProfile>, unknown>;
@@ -375,10 +406,12 @@ export function agentChatReplyPatch(
     actions: executedActions,
     runtime,
   };
+  const nextMessages = [...model.chatMessages, assistantEntry].slice(-MAX_SAVED_CHAT_ENTRIES);
+  Bridge.saveChatJson(JSON.stringify(nextMessages));
   return {
     chatSending: false,
     chatError: null,
-    chatMessages: [...model.chatMessages, assistantEntry],
+    chatMessages: nextMessages,
     nextChatSeq: model.nextChatSeq + 1,
   };
 }

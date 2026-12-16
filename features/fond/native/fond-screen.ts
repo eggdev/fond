@@ -5,7 +5,6 @@ import * as Messages from '@features/fond/model/fond-messages';
 import type { FondModelType } from '@features/fond/model/fond-messages';
 import type { FondViewState } from '@features/fond/model/pantry-state';
 import * as NativeAccountPanel from '@features/fond/native/account-panel';
-import * as BlueprintPanels from '@features/fond/native/blueprint-panels';
 import * as Confirm from '@features/fond/native/confirm';
 import type { NativeFondH } from '@features/fond/native/confirm';
 import * as NativeMealsPanel from '@features/fond/native/meals-panel';
@@ -14,6 +13,7 @@ import * as NativePantryPanel from '@features/fond/native/pantry-panel';
 import * as NativeRecipeDetailSheet from '@features/fond/native/recipe-detail-sheet';
 import * as NativeShoppingEditorModal from '@features/fond/native/shopping-editor-modal';
 import * as NativeTodayPanel from '@features/fond/native/today-panel';
+import * as NativeTrainPanel from '@features/fond/native/train-panel';
 import * as NativeTokens from '@repo/design-system/ui/native-tokens';
 import * as NativeAlert from '@repo/design-system/ui/native/alert';
 import { button } from '@repo/design-system/ui/native/button';
@@ -91,7 +91,7 @@ function renderNativeSection(
     return NativeMealsPanel.nativeMealsPanel(h, model, state, loading);
   }
   if (section === 'train') {
-    return BlueprintPanels.nativeTrainPanel(h, state, loading);
+    return NativeTrainPanel.nativeTrainPanel(h, model, state, loading);
   }
   if (section === 'account') {
     return NativeAccountPanel.nativeAccountPanel(h, model, state);

@@ -54,19 +54,21 @@ function ghostIcon<M>(
     .children(uiIcon(h, { icon, size, color: h.reads.theme.fgMuted }));
 }
 
-function renderChatHeader<M>(
+function renderChatUtilityBar<M>(
   h: ThemedH<M>,
   hasMessages: boolean,
   openShoppingCount: number,
   actions: QuickActionsHandlers<M>,
 ) {
   const s = NativeTokens.nativeMetrics.spacing;
+  const openMode = (mode: Types.QuickActionSheetModeType) =>
+    actions.send(Types.QuickActionsMessage.OpenedSheet({ mode }));
   return h.view
     .style({
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'space-between',
-      gap: s * 2,
+      gap: s * 1.5,
       paddingHorizontal: s * 3,
       paddingVertical: s * 2,
       borderBottomWidth: NativeTokens.nativeMetrics.hairline,
@@ -74,11 +76,29 @@ function renderChatHeader<M>(
     })
     .children(
       h.view
-        .style({ flexDirection: 'row', alignItems: 'center', gap: s * 1.5 })
+        .style({ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: s, flex: 1 })
         .children(
           ghostIcon(h, ChevronLeft, 'Back', actions.send(Types.QuickActionsMessage.OpenedMenu())),
-          Typography.h4(h).children('Fond'),
-          Typography.muted(h).children('· Kitchen assistant'),
+          button(h, {
+            label: 'Meal',
+            accessibleName: 'Track meal',
+            variant: 'ghost',
+            size: 'sm',
+            onPress: openMode('track-meal'),
+          }),
+          button(h, {
+            label: 'Groceries',
+            accessibleName: 'Add groceries',
+            variant: 'ghost',
+            size: 'sm',
+            onPress: openMode('add-groceries'),
+          }),
+          button(h, {
+            label: 'Ask Fond',
+            variant: 'secondary',
+            size: 'sm',
+            onPress: openMode('agent-chat'),
+          }),
         ),
       h.view.style({ flexDirection: 'row', alignItems: 'center', gap: s }).children(
         openShoppingCount > 0 &&
@@ -190,7 +210,7 @@ function renderComposerCard<M>(
                   ghostIcon(
                     h,
                     Camera,
-                    'Take photo for Fond Agent',
+                    'Take photo for Fond',
                     actions.capturePhoto('chat', 'camera'),
                     19,
                     model.chatSending,
@@ -198,7 +218,7 @@ function renderComposerCard<M>(
                   ghostIcon(
                     h,
                     ImagePlus,
-                    'Choose photo for Fond Agent',
+                    'Choose photo for Fond',
                     actions.capturePhoto('chat', 'library'),
                     19,
                     model.chatSending,
@@ -227,7 +247,7 @@ function renderComposerCard<M>(
     );
 }
 
-/** Fond Agent Chat sheet with editorial Markdown prose, tappable receipts, and floating composer. */
+/** Fond chat view with editorial Markdown prose, tappable receipts, and floating composer. */
 export function renderAgentChatSheet<M>(
   h: ThemedH<M>,
   model: Types.QuickActionsModelType,
@@ -239,7 +259,7 @@ export function renderAgentChatSheet<M>(
   const canSend =
     !model.chatSending && (model.chatDraft.trim().length > 0 || model.photoBase64 !== null);
   return h.view.style({ flex: 1 }).children(
-    renderChatHeader(h, hasMessages, openShoppingCount, actions),
+    renderChatUtilityBar(h, hasMessages, openShoppingCount, actions),
     h.scroll
       .prop('keyboardDismissMode', 'interactive')
       .prop('keyboardShouldPersistTaps', 'handled')
@@ -275,7 +295,7 @@ export function renderAgentChatSheet<M>(
                 variant: 'destructive',
                 size: 'sm',
                 icon: CircleAlert,
-                title: 'Could not reach Fond Agent',
+                title: 'Could not reach Fond',
                 description: model.chatError,
               }),
           ),
@@ -284,12 +304,11 @@ export function renderAgentChatSheet<M>(
   );
 }
 
-/** Quick Actions root menu with prominent Ask Fond Agent pill and 2x2 quick capture & list tiles. */
+/** Quick Actions root menu with prominent Ask Fond trigger and 2x2 quick capture & list tiles. */
 export function renderQuickActionsMenu<M>(
   h: ThemedH<M>,
   openShoppingCount: number,
   actions: QuickActionsHandlers<M>,
-  drawerTitle: ReturnType<ThemedH<M>['text']['attr']>,
 ) {
   const s = NativeTokens.nativeMetrics.spacing;
   const open = (mode: Types.QuickActionSheetModeType) =>
@@ -313,18 +332,18 @@ export function renderQuickActionsMenu<M>(
       h.view
         .style({ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' })
         .children(
-          drawerTitle.children('Quick actions'),
+          Typography.h4(h).children('Quick actions'),
           ghostIcon(h, X, 'Close', actions.send(Types.QuickActionsMessage.ClosedSheet())),
         ),
       h.view.style({ gap: s }).children(
         button(h, {
-          label: 'Ask Fond Agent',
+          label: 'Ask Fond',
           icon: Sparkles,
           variant: 'secondary',
           size: 'lg',
           onPress: open('agent-chat'),
         }),
-        Typography.muted(h).children('Kitchen assistant · meals, pantry, shopping lists & photos'),
+        Typography.muted(h).children('Meals, pantry, shopping lists & photos'),
       ),
       separator(h),
       Typography.small(h).children('Quick capture'),

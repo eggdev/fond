@@ -244,7 +244,7 @@ export const WebQuickActions = Html.component({
 })
   .make({
     init: ($) =>
-      $.set(Types.initialQuickActionsModel)
+      $.set(Helpers.loadInitialChatModel())
         .run(LoadFondGroups.make({ spaceId: SPACE_ID }))
         .run(QuickActionsCommands.LoadSignedInHint.make({})),
     update: {

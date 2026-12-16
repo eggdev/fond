@@ -141,7 +141,7 @@ test('native bottom tabs switch routes without Back history and Gallery hides ta
         yield* play.fire(button('Quick actions'), 'press', {});
         yield* TestHost.settle;
         yield* play.expect(Locator.text('Quick actions', { exact: true })).toExist();
-        yield* play.expect(button('Ask Fond Agent')).toExist();
+        yield* play.expect(button('Ask Fond')).toExist();
         yield* play.expect(button('Track meal')).toExist();
         yield* play.expect(button('Add groceries')).toExist();
         yield* play.expect(button('Shopping list')).toExist();
@@ -160,15 +160,15 @@ test('native bottom tabs switch routes without Back history and Gallery hides ta
 
         yield* play.fire(button('Back'), 'press', {});
         yield* TestHost.settle;
-        yield* play.fire(button('Ask Fond Agent'), 'press', {});
+        yield* play.fire(button('Ask Fond'), 'press', {});
         yield* TestHost.settle;
         yield* play.expect(pageSheetModal).toExist();
         yield* play
           .expect(Locator.text('What are we cooking or grabbing?', { exact: true }))
           .toExist();
         yield* play.expect(field('Message Fond')).toExist();
-        yield* play.expect(button('Take photo for Fond Agent')).toExist();
-        yield* play.expect(button('Choose photo for Fond Agent')).toExist();
+        yield* play.expect(button('Take photo for Fond')).toExist();
+        yield* play.expect(button('Choose photo for Fond')).toExist();
         yield* play.expect(button('Close')).toExist();
         expect(play.root.all(button('Send'))[0]?.props?.['accessibilityState']).toEqual({
           disabled: true,

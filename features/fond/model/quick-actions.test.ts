@@ -314,6 +314,14 @@ test('sends agent chat message, keeps thread across sheet close, and tracks open
       yield* TestHost.settle;
       expect(qa.model()?.sheetMode).toBe('closed');
       expect(qa.model()?.chatMessages).toHaveLength(2);
+
+      // Re-opening preserves chat and ClearedChat resets messages + storage cleanly
+      qa.send(Types.QuickActionsMessage.OpenedSheet({ mode: 'agent-chat' }));
+      yield* TestHost.settle;
+      expect(qa.model()?.chatMessages).toHaveLength(2);
+      qa.send(Types.QuickActionsMessage.ClearedChat());
+      yield* TestHost.settle;
+      expect(qa.model()?.chatMessages).toHaveLength(0);
     }),
   );
 });

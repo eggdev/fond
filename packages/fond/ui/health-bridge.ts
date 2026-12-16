@@ -377,3 +377,13 @@ export async function shareOrCopyText(text: string): Promise<ShareTextOutcome> {
   }
   return 'unavailable';
 }
+
+const CHAT_THREAD_STORAGE_KEY = 'fond.chat-thread';
+
+export function readSavedChatJson(): string | null {
+  return readStorage(CHAT_THREAD_STORAGE_KEY);
+}
+
+export function saveChatJson(raw: string): void {
+  writeStorage(CHAT_THREAD_STORAGE_KEY, raw);
+}

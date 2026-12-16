@@ -49,6 +49,41 @@ export const HealthCommandAction = Schema.Union([
     kind: Schema.Literal('share-invite'),
     inviteCode: Schema.String,
   }),
+  Schema.Struct({
+    kind: Schema.Literal('copy-calendar'),
+    url: Schema.String,
+  }),
+  Schema.Struct({
+    kind: Schema.Literal('finish-workout'),
+    userId: Schema.String,
+    date: Schema.String,
+    programId: Schema.String,
+    dayKey: Schema.String,
+    title: Schema.String,
+    durationMinutes: Schema.Number,
+    activeKcal: Schema.NullOr(Schema.Number),
+    setsJson: Schema.String,
+    exportToHealth: Schema.Boolean,
+    vitals: Schema.Struct({
+      id: Schema.String,
+      userId: Schema.String,
+      date: Schema.String,
+      weightLb: Schema.NullOr(Schema.Number),
+      bodyFatPct: Schema.NullOr(Schema.Number),
+      steps: Schema.NullOr(Schema.Number),
+      activeKcal: Schema.NullOr(Schema.Number),
+      restingKcal: Schema.NullOr(Schema.Number),
+      sleepHours: Schema.NullOr(Schema.Number),
+      waterOz: Schema.NullOr(Schema.Number),
+      restingHrBpm: Schema.NullOr(Schema.Number),
+      hrvMs: Schema.NullOr(Schema.Number),
+      creatineDone: Schema.Boolean,
+      workoutDone: Schema.Boolean,
+      zone2Done: Schema.Boolean,
+      source: Messages.VitalsSourceSchema,
+      healthSyncedAt: Schema.NullOr(Schema.String),
+    }),
+  }),
 ]);
 
 type PoolHandle = Effect.Success<typeof Client.ClientSync>;
@@ -138,6 +173,15 @@ function formatShareOutcomeMessage(outcome: Bridge.ShareTextOutcome): string {
     return 'Invite copied to clipboard.';
   }
   return 'Copy the invite code above to share it.';
+}
+
+function formatCalendarCopyMessage(outcome: Bridge.ShareTextOutcome): string {
+  if (outcome === 'shared') {
+    return 'Shared calendar feed link.';
+  }
+  return outcome === 'copied'
+    ? 'Calendar feed URL copied to clipboard.'
+    : 'Copy the calendar URL to subscribe in Apple or Google Calendar.';
 }
 
 async function runSyncHealth(
@@ -260,6 +304,40 @@ export class RunHealthAction extends Command.Service<RunHealthAction>()('fond/Ru
               return Messages.FondMessage.ShareInviteFinished({
                 message: formatShareOutcomeMessage(outcome),
               });
+            }
+            if (action.kind === 'copy-calendar') {
+              const outcome = yield* Effect.promise(() => Bridge.shareOrCopyText(action.url));
+              return Messages.FondMessage.CopyCalendarFinished({
+                message: formatCalendarCopyMessage(outcome),
+              });
+            }
+            if (action.kind === 'finish-workout') {
+              const nowMs = yield* Clock.currentTimeMillis;
+              const completedAt = new Date(nowMs).toISOString();
+              pool.run(PersonalContract.logPersonalWorkout, {
+                userId: action.userId,
+                date: action.date,
+                programId: action.programId,
+                dayKey: action.dayKey,
+                title: action.title,
+                durationMinutes: action.durationMinutes,
+                activeKcal: action.activeKcal,
+                setsJson: action.setsJson,
+                completedAt,
+                exportedToHealth: action.exportToHealth,
+              });
+              pool.run(PersonalContract.savePersonalVitals, action.vitals);
+              if (action.exportToHealth) {
+                yield* Effect.promise(() =>
+                  Bridge.writeHealthWorkoutSession({
+                    title: action.title,
+                    durationMinutes: action.durationMinutes,
+                    ...(action.activeKcal === null ? {} : { activeKcal: action.activeKcal }),
+                    completedAtIso: completedAt,
+                  }),
+                );
+              }
+              return Messages.FondMessage.HealthPreferencesApplied();
             }
             const nowMs = yield* Clock.currentTimeMillis;
             const syncedAt = new Date(nowMs).toISOString();

@@ -7,6 +7,7 @@ import type { FondUpdate } from '@features/fond/model/fond-def';
 import * as ExtraUpdate from '@features/fond/model/fond-extra-update';
 import * as Messages from '@features/fond/model/fond-messages';
 import * as FondMutations from '@features/fond/model/fond-mutations';
+import * as TrainUpdate from '@features/fond/model/fond-train-update';
 import * as UpdateHelpers from '@features/fond/model/fond-update-helpers';
 import * as HealthCommands from '@features/fond/model/health-commands';
 import { LoadAccountInfo } from '@features/fond/model/load-account-info';
@@ -28,7 +29,7 @@ import * as TodayHandlers from '@features/fond/model/today-handlers';
 import * as Bridge from '@repo/fond/ui/health-bridge';
 import { FondQueriesLayer } from '@repo/fond/ui/queries';
 import { LastRejection } from '@repo/sync/ui/last-rejection';
-import { Array, Layer, Option, Stream } from 'effect';
+import { Array, Layer, Option, Schedule, Stream } from 'effect';
 import type { Component } from 'effect/ui';
 import { Subscription } from 'effect/ui';
 
@@ -117,9 +118,13 @@ export const fondLogic: FondLogicType = {
       .run(LoadAccountInfo.make({}));
   }),
 
-  subscriptions: FondDef.subscriptions(({ props }) => {
+  subscriptions: FondDef.subscriptions(({ props, model }) => {
     const tab = props.initialPantryTab;
     const profileId = props.activeProfileId;
+    const restActive =
+      model.workoutRunner !== null &&
+      model.workoutRunner.restRunning &&
+      model.workoutRunner.restSecondsLeft > 0;
     return [
       tab !== undefined &&
         Subscription.make('fond-initial-pantry-tab', tab, () =>
@@ -128,6 +133,12 @@ export const fondLogic: FondLogicType = {
       profileId !== undefined &&
         Subscription.make('fond-active-profile', profileId, () =>
           Stream.make(Messages.FondMessage.SyncedActiveProfile({ profileId })),
+        ),
+      restActive &&
+        Subscription.make('fond-workout-rest-timer', restActive, () =>
+          Stream.fromSchedule(Schedule.spaced('1 second')).pipe(
+            Stream.map(() => Messages.FondMessage.TickedWorkoutRestTimer()),
+          ),
         ),
     ];
   }),
@@ -446,6 +457,7 @@ export const fondLogic: FondLogicType = {
     AccountJoinFailed: ($: FondUpdate, { error }: { readonly error: string }) =>
       $.evolve({ joiningHousehold: false, joinHouseholdError: error, joinHouseholdSuccess: null }),
     ...ExtraUpdate.extraFondUpdateHandlers,
+    ...TrainUpdate.trainFondUpdateHandlers,
   },
 };
 

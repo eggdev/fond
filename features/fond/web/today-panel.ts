@@ -143,9 +143,9 @@ function heroNutritionCard(h: FondH, state: FondViewState, targets: TodayTargets
 
 function upNextCard(h: FondH, nextUp: UpNextCardData) {
   return WebCard.card(h, { size: 'sm' }).children(
-    h.div.class('flex flex-wrap items-center justify-between gap-3').children(
+    h.div.class('flex min-h-14 flex-wrap items-center justify-between gap-3').children(
       h.div
-        .class('flex min-w-0 flex-1 flex-col gap-1')
+        .class('flex min-w-0 flex-1 flex-col items-start gap-1')
         .children(
           badge(h, { label: nextUp.badge, variant: 'outline', size: 'sm' }),
           h.span.class('text-body font-medium text-fg').children(nextUp.title),

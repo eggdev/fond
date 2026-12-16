@@ -216,7 +216,7 @@ export function webShoppingPanel(h: FondH, model: FondModelType, state: FondView
       emptyState(h, {
         icon: icon(h, { icon: ShoppingCart, size: 24 }),
         title: 'Shopping list is empty',
-        description: "Add items above or ask Fond Agent to build one from this week's meals.",
+        description: "Add items above or ask Fond to build one from this week's meals.",
       }),
     hasOpen &&
       h.div

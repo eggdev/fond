@@ -20,7 +20,11 @@ import { X } from 'lucide';
 
 import { LoadSession } from '@/src/load-session';
 import * as Navigation from '@/src/navigation';
-import * as QuickActions from '@/src/quick-actions';
+
+const WebQuickActions = Component.lazy('WebQuickActions', async () => {
+  const loaded = await import('@/src/quick-actions');
+  return loaded.WebQuickActions;
+});
 
 const FondScreen = Component.lazy('FondScreen', async () => {
   const feature = await import('@features/fond/web/fond-screen');
@@ -369,19 +373,21 @@ export const App = Html.component({
               .children(content),
             Navigation.webTabBar(h, route, onSelectSection, onOpenQuickActions),
           ),
-        QuickActions.WebQuickActions(h, {
-          key: 'quick-actions',
-          props: {
-            openSeq: quickActionsOpenSeq,
-            ...(activeProfileId === null ? {} : { activeProfileId }),
-          },
-          onEmit: {
-            RequestedAccount: () => AppMessage.SelectedSection({ section: 'account' }),
-            RequestedShoppingList: () => AppMessage.RequestedPantryTab({ tab: 'shopping' }),
-            RequestedPantry: () => AppMessage.RequestedPantryTab({ tab: 'stock' }),
-            RequestedToday: () => AppMessage.SelectedSection({ section: 'today' }),
-          },
-        }),
+        quickActionsOpenSeq > 0 &&
+          WebQuickActions(h, {
+            key: 'quick-actions',
+            props: {
+              openSeq: quickActionsOpenSeq,
+              ...(activeProfileId === null ? {} : { activeProfileId }),
+            },
+            onEmit: {
+              RequestedAccount: () => AppMessage.SelectedSection({ section: 'account' }),
+              RequestedShoppingList: () => AppMessage.RequestedPantryTab({ tab: 'shopping' }),
+              RequestedPantry: () => AppMessage.RequestedPantryTab({ tab: 'stock' }),
+              RequestedToday: () => AppMessage.SelectedSection({ section: 'today' }),
+            },
+            fallback: () => h.div.attr('hidden', ''),
+          }),
       );
     },
   })

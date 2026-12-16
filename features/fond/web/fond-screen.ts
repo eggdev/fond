@@ -143,7 +143,7 @@ function renderSectionPanel(
     return MealsPanel.mealsPanel(h, model, state, loadingSync || catalogLoading);
   }
   if (section === 'train') {
-    return TrainPanel.trainPanel(h, state, loadingSync || catalogLoading);
+    return TrainPanel.trainPanel(h, model, state, loadingSync || catalogLoading);
   }
   if (section === 'account') {
     return AccountPanel.accountPanel(h, model, state);
@@ -183,9 +183,11 @@ export const FondScreen = Html.component(Fond.fondDefinition)
                     ),
               ),
             showProfilePill &&
-              Array.isReadonlyArrayNonEmpty(state.profiles) &&
-              compactProfilePill(h, state),
-            section !== 'account' && !loadingSync && state.isHouseholdEmpty && seedCard(h, model),
+              h.div
+                .class('flex min-h-9 flex-wrap items-center gap-1.5')
+                .children(
+                  Array.isReadonlyArrayNonEmpty(state.profiles) && compactProfilePill(h, state),
+                ),
             model.seedError !== null &&
               WebAlert.alert(h, {
                 variant: 'destructive',
@@ -233,6 +235,7 @@ export const FondScreen = Html.component(Fond.fondDefinition)
               ),
             model.undoBanner !== null && undoBar(h, model.undoBanner),
             renderSectionPanel(h, section, model, state, loadingSync),
+            section !== 'account' && !loadingSync && state.isHouseholdEmpty && seedCard(h, model),
             RecipeDetailSheet.webRecipeDetailSheet(h, model, state),
             PantryEditorDialog.pantryEditorDialog(h, model.pantryEditor),
             ShoppingEditorDialog.shoppingEditorDialog(h, model.shoppingEditor),

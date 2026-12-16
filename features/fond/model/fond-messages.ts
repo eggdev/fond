@@ -1,5 +1,6 @@
 import * as CatalogTypes from '@features/fond/model/catalog-types';
 import type { FondCatalogPayload } from '@features/fond/model/catalog-types';
+import * as UndoSchemas from '@features/fond/model/fond-undo-schemas';
 import * as AuthTypes from '@repo/identity/types/auth';
 import { Option, Schema } from 'effect';
 import { UiSchema } from 'effect/ui';
@@ -41,68 +42,6 @@ export const ShoppingAisleSchema = Schema.Literals([
   'frozen',
   'bakery',
   'other',
-]);
-
-export const UndoMealPayload = Schema.Struct({
-  id: Schema.String,
-  spaceId: Schema.String,
-  profileId: Schema.String,
-  date: Schema.String,
-  mealSlot: MealSlotSchema,
-  title: Schema.String,
-  notes: Schema.String,
-  kcal: Schema.Number,
-  proteinG: Schema.Number,
-  carbsG: Schema.Number,
-  fatG: Schema.Number,
-  source: MealSourceSchema,
-});
-
-export const UndoPantryPayload = Schema.Struct({
-  id: Schema.String,
-  spaceId: Schema.String,
-  itemId: Schema.String,
-  displayName: Schema.String,
-  rawInput: Schema.String,
-  storage: PantryStorageSchema,
-  amount: Schema.Number,
-  unit: Schema.String,
-  level: PantryLevelSchema,
-  matchStatus: PantryMatchStatusSchema,
-  suggestedItemId: Schema.NullOr(Schema.String),
-  suggestedName: Schema.NullOr(Schema.String),
-  confidence: Schema.NullOr(Schema.Number),
-  addedBy: Schema.String,
-  useBy: Schema.NullOr(Schema.String),
-});
-
-export const UndoShoppingPayload = Schema.Struct({
-  id: Schema.String,
-  spaceId: Schema.String,
-  name: Schema.String,
-  quantity: Schema.String,
-  aisle: ShoppingAisleSchema,
-  checked: Schema.Boolean,
-  note: Schema.String,
-  addedBy: Schema.String,
-});
-
-const UndoSnapshotSchema = Schema.Union([
-  Schema.Struct({
-    kind: Schema.Literal('meal-log'),
-    label: Schema.String,
-    meal: UndoMealPayload,
-  }),
-  Schema.Struct({
-    kind: Schema.Literal('pantry-item'),
-    label: Schema.String,
-    item: UndoPantryPayload,
-  }),
-  Schema.Struct({
-    kind: Schema.Literal('shopping-item'),
-    label: Schema.String,
-    item: UndoShoppingPayload,
-  }),
 ]);
 
 export const FondCatalogSchema = Schema.declare(CatalogTypes.isFondCatalogPayload);
@@ -248,6 +187,21 @@ export const FondMessage = UiSchema.TaggedEnum({
   UpdatedShoppingEditorAisle: { aisle: ShoppingAisleSchema },
   SavedShoppingEditor: {},
   AddedPlannedMissingToShopping: {},
+  StartedWorkout: { dayKey: Schema.String },
+  CancelledWorkout: {},
+  ToggledWorkoutSet: { exIndex: Schema.Number, setIndex: Schema.Number },
+  AdjustedWorkoutSetWeight: {
+    exIndex: Schema.Number,
+    setIndex: Schema.Number,
+    delta: Schema.Number,
+  },
+  AdjustedWorkoutSetReps: { exIndex: Schema.Number, setIndex: Schema.Number, delta: Schema.Number },
+  TickedWorkoutRestTimer: {},
+  AdjustedWorkoutRest: { deltaSeconds: Schema.Number },
+  SkippedWorkoutRest: {},
+  FinishedWorkout: {},
+  CopiedCalendarFeed: { url: Schema.String },
+  CopyCalendarFinished: { message: Schema.String },
 });
 
 export type FondMessageType = typeof FondMessage.Type;
@@ -324,6 +278,32 @@ export const ShoppingEditorDraftSchema = Schema.Struct({
 });
 export type ShoppingEditorDraft = typeof ShoppingEditorDraftSchema.Type;
 
+export const WorkoutSetEntrySchema = Schema.Struct({
+  weight: Schema.String,
+  reps: Schema.String,
+  done: Schema.Boolean,
+});
+
+export const WorkoutExerciseEntrySchema = Schema.Struct({
+  name: Schema.String,
+  targetReps: Schema.String,
+  restSeconds: Schema.Number,
+  sets: Schema.Array(WorkoutSetEntrySchema),
+});
+export type WorkoutExerciseEntry = typeof WorkoutExerciseEntrySchema.Type;
+
+export const WorkoutRunnerSchema = Schema.Struct({
+  programId: Schema.String,
+  dayKey: Schema.String,
+  dayId: Schema.String,
+  title: Schema.String,
+  restSecondsLeft: Schema.Number,
+  restRunning: Schema.Boolean,
+  exercises: Schema.Array(WorkoutExerciseEntrySchema),
+  error: Schema.NullOr(Schema.String),
+});
+export type WorkoutRunnerState = typeof WorkoutRunnerSchema.Type;
+
 export const FondModel = Schema.Struct({
   activeProfileId: Schema.String,
   zoneFilter: PantryZoneFilter,
@@ -360,7 +340,7 @@ export const FondModel = Schema.Struct({
   joiningHousehold: Schema.Boolean,
   joinHouseholdError: Schema.NullOr(Schema.String),
   joinHouseholdSuccess: Schema.NullOr(Schema.String),
-  undoBanner: Schema.NullOr(UndoSnapshotSchema),
+  undoBanner: Schema.NullOr(UndoSchemas.UndoSnapshotSchema),
   dismissedRejection: Schema.NullOr(Schema.String),
   selectedDate: Schema.NullOr(Schema.String),
   appearance: AppearanceModeSchema,
@@ -382,6 +362,8 @@ export const FondModel = Schema.Struct({
   pantryUi: PantryUiSchema,
   pantryEditor: Schema.NullOr(PantryEditorDraftSchema),
   shoppingEditor: Schema.NullOr(ShoppingEditorDraftSchema),
+  workoutRunner: Schema.NullOr(WorkoutRunnerSchema),
+  trainBanner: Schema.NullOr(Schema.String),
 });
 
 export type FondModelType = typeof FondModel.Type;
@@ -444,4 +426,6 @@ export const initialFondModel: FondModelType = {
   pantryUi: { search: '', stockFilter: 'in-stock', bulkOpen: false },
   pantryEditor: null,
   shoppingEditor: null,
+  workoutRunner: null,
+  trainBanner: null,
 };
