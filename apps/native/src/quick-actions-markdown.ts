@@ -6,7 +6,8 @@ import * as NativeTokens from '@repo/design-system/ui/native-tokens';
 import { badge } from '@repo/design-system/ui/native/badge';
 import { button } from '@repo/design-system/ui/native/button';
 import { icon as uiIcon } from '@repo/design-system/ui/native/icon';
-import * as NativeList from '@repo/design-system/ui/native/list';
+import * as NativeItem from '@repo/design-system/ui/native/item';
+import { label } from '@repo/design-system/ui/native/label';
 import { text } from '@repo/design-system/ui/native/text';
 import type { ThemedH } from '@repo/design-system/ui/native/theme';
 import * as Typography from '@repo/design-system/ui/native/typography';
@@ -42,7 +43,7 @@ function renderInlineSpans<M>(h: ThemedH<M>, spans: ReadonlyArray<InlineSpan>, k
       return Typography.inlineCode(h).key(spanKey).children(span.text);
     }
     if (span.bold) {
-      return Typography.large(h).key(spanKey).children(span.text);
+      return label(h).key(spanKey).children(span.text);
     }
     return span.text;
   });
@@ -108,21 +109,29 @@ export function renderStarterPrompts<M>(h: ThemedH<M>, actions: QuickActionsHand
       Typography.h4(h).children('What are we cooking or grabbing?'),
       Typography.muted(h).children('Meals, pantry, shopping lists, and photo tracking.'),
     ),
-    NativeList.list(h).children(
-      Logic.AGENT_STARTER_PROMPTS.map((prompt, index) =>
-        NativeList.listItem(h)
-          .key(`qa-starter-${index}`)
-          .children(
-            button(h, {
-              label: prompt,
-              icon: ArrowUpRight,
-              variant: 'ghost',
-              size: 'sm',
+    h.view
+      .style({
+        backgroundColor: theme.surface,
+        borderRadius: NativeTokens.nativeMetrics.radiusSurface,
+        borderWidth: NativeTokens.nativeMetrics.hairline,
+        borderColor: theme.line,
+        overflow: 'hidden',
+      })
+      .children(
+        NativeItem.itemList(h).children(
+          Logic.AGENT_STARTER_PROMPTS.map((prompt, index) =>
+            NativeItem.item(h, {
+              title: prompt,
+              wrap: true,
+              divider: index < Logic.AGENT_STARTER_PROMPTS.length - 1,
+              trailing: uiIcon(h, { icon: ArrowUpRight, size: 16, color: theme.fgMuted }),
               onPress: actions.send(Types.QuickActionsMessage.TappedStarterPrompt({ prompt })),
-            }).style({ flex: 1 }),
+            })
+              .key(`qa-starter-${index}`)
+              .prop('accessibilityLabel', prompt),
           ),
+        ),
       ),
-    ),
   );
 }
 

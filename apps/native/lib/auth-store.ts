@@ -46,9 +46,13 @@ export async function getAuthToken(): Promise<string | null> {
   if (!store) {
     return memoryToken;
   }
-  const stored = normalizeToken(await store.getItemAsync(KEY));
-  memoryToken = stored;
-  return stored;
+  try {
+    const stored = normalizeToken(await store.getItemAsync(KEY));
+    memoryToken = stored;
+    return stored;
+  } catch {
+    return memoryToken;
+  }
 }
 
 /** Persists or clears the BetterAuth bearer token in Keychain (with an in-memory fallback in tests). */
@@ -59,5 +63,9 @@ export async function setAuthToken(token: string | null): Promise<void> {
   if (!store) {
     return;
   }
-  await (normalized === null ? store.deleteItemAsync(KEY) : store.setItemAsync(KEY, normalized));
+  try {
+    await (normalized === null ? store.deleteItemAsync(KEY) : store.setItemAsync(KEY, normalized));
+  } catch {
+    // Keep memoryToken when Keychain is unavailable (e.g. locked device or unsigned simulator).
+  }
 }

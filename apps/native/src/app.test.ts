@@ -51,6 +51,12 @@ const tabBar = Locator.make('primary navigation tabbar', (root) =>
   ),
 );
 
+const pageSheetModal = Locator.make('pageSheet modal', (root) =>
+  Locator.elements(root).filter(
+    (node) => node.tag === 'modal' && node.props?.['presentationStyle'] === 'pageSheet',
+  ),
+);
+
 // main.ts mounts the app through `routed`. The mount returns once the root is up, so this proves that
 // bottom tabs replace routes without piling up Back history, and pushing Gallery hides tabs until Back pops.
 test('native bottom tabs switch routes without Back history and Gallery hides tabs until Back returns', async () => {
@@ -144,10 +150,14 @@ test('native bottom tabs switch routes without Back history and Gallery hides ta
         yield* TestHost.settle;
         yield* play.fire(button('Ask Fond Agent'), 'press', {});
         yield* TestHost.settle;
+        yield* play.expect(pageSheetModal).toExist();
         yield* play
           .expect(Locator.text('What are we cooking or grabbing?', { exact: true }))
           .toExist();
         yield* play.expect(field('Message Fond')).toExist();
+        yield* play.expect(button('Take photo for Fond Agent')).toExist();
+        yield* play.expect(button('Choose photo for Fond Agent')).toExist();
+        yield* play.expect(button('Close')).toExist();
         expect(play.root.all(button('Send'))[0]?.props?.['accessibilityState']).toEqual({
           disabled: true,
         });

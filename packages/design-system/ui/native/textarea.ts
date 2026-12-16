@@ -13,6 +13,8 @@ export function textarea<M>(h: ThemedH<M>, options: TextareaOptions = {}) {
     .prop('multiline', true)
     .style({ textAlignVertical: 'top' })
     .prop('editable', !options.disabled)
+    .prop('scrollEnabled', borderless ? true : undefined)
+    .prop('keyboardAppearance', 'dark')
     .prop('autoCorrect', mono ? false : undefined)
     .prop('autoCapitalize', mono ? 'none' : undefined)
     .prop(
@@ -29,7 +31,9 @@ export function textarea<M>(h: ThemedH<M>, options: TextareaOptions = {}) {
         backgroundColor: 'transparent',
         paddingHorizontal: 0,
         paddingVertical: 0,
-        minHeight: space * 10,
+        paddingTop: 0,
+        paddingBottom: 0,
+        minHeight: space * 9,
         maxHeight: space * 30,
         fontSize: NativeTokens.nativeMetrics.textBody,
         lineHeight: NativeTokens.nativeMetrics.labelLineHeight,

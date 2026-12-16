@@ -1,4 +1,11 @@
-import { KeyboardAvoidingView, Stack, StackSwipe, StackTransition } from '@effect/ui-native/kit';
+import {
+  KeyboardAvoidingView,
+  Modal,
+  SafeArea,
+  Stack,
+  StackSwipe,
+  StackTransition,
+} from '@effect/ui-native/kit';
 import * as Native from '@effect/ui-native/Native';
 import * as NativeRouter from '@effect/ui-native/NativeRouter';
 import { AuthScreen } from '@features/auth/native/pages';
@@ -20,11 +27,25 @@ import { Gallery } from '@/src/gallery';
 import * as NavigationUi from '@/src/navigation';
 import * as QuickActions from '@/src/quick-actions';
 
-const QuickActionsSheet = QuickActions.createQuickActionsSheet((h, content) =>
-  KeyboardAvoidingView(h, {
-    props: { behavior: 'padding' },
-    view: (avoiding) => avoiding.root(h.view.style({ flex: 1 })).children(content),
-  }),
+const QuickActionsSheet = QuickActions.createQuickActionsSheet((h, onDismiss, content) =>
+  Modal(h, {
+    presentationStyle: 'pageSheet',
+    animationType: h.reads.theme.reducedMotion ? 'none' : 'slide',
+    allowSwipeDismissal: true,
+    onRequestClose: onDismiss,
+  }).children(
+    SafeArea(h)
+      .style({ flex: 1, backgroundColor: h.reads.theme.bg })
+      .children(
+        KeyboardAvoidingView(h, {
+          props: {
+            behavior: 'padding',
+            offset: NativeTokens.nativeMetrics.spacing * 14,
+          },
+          view: (avoiding) => avoiding.root(h.view.style({ flex: 1 })).children(content),
+        }),
+      ),
+  ),
 );
 
 const NotFoundMessage = UiSchema.TaggedEnum({ ClickedHome: {} });

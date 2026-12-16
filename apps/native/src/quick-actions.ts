@@ -97,11 +97,12 @@ const SheetDef = Native.component({
 });
 type SheetUpdate = Update<typeof SheetDef>;
 
-/** Optional keyboard-avoiding wrapper injected from the app shell for agent chat. */
-export type KeyboardAvoidWrap = <M, R>(
-  h: Native.H<M>,
+/** Native pageSheet modal host with safe-area and keyboard avoidance injected from the app shell. */
+export type PresentSheetWrap = <M, R>(
+  h: Theme.ThemedH<M>,
+  onDismiss: M,
   content: Native.NoTextInput<M, R>,
-) => View.Child<M, R>;
+) => Native.NoTextInput<M, R>;
 
 const sheetHandlers: QuickActionsSheets.QuickActionsHandlers<NativeMessage> = {
   send: liftMsg,
@@ -199,8 +200,8 @@ function handlePhotoCaptured(
     : $.evolve({ ...photo, chatError: null });
 }
 
-/** Creates the Quick Actions bottom sheet hosting menu, Track meal, Add groceries, and Fond Agent chat. */
-export function createQuickActionsSheet(avoidKeyboard?: KeyboardAvoidWrap) {
+/** Creates the Quick Actions bottom drawer and native pageSheet workspace host. */
+export function createQuickActionsSheet(presentSheet: PresentSheetWrap) {
   return SheetDef.make({
     init: ($) =>
       $.set(Types.initialQuickActionsModel).run(LoadFondGroups.make({ spaceId: SPACE_ID })),
@@ -371,7 +372,10 @@ export function createQuickActionsSheet(avoidKeyboard?: KeyboardAvoidWrap) {
         h.queries,
         h.props.activeProfileId,
       );
-      const body = () => {
+      const isFullWorkspace =
+        h.props.open &&
+        (mode === 'agent-chat' || mode === 'track-meal' || mode === 'add-groceries');
+      const workspaceBody = () => {
         if (mode === 'track-meal') {
           return QuickActionsSheets.renderTrackMealSheet(h, model, sheetHandlers);
         }
@@ -383,26 +387,22 @@ export function createQuickActionsSheet(avoidKeyboard?: KeyboardAvoidWrap) {
             sheetHandlers,
           );
         }
-        if (mode === 'agent-chat') {
-          const chat = QuickActionsChat.renderAgentChatSheet(
-            h,
-            model,
-            openShoppingCount,
-            sheetHandlers,
-          );
-          return avoidKeyboard ? avoidKeyboard(h, chat) : chat;
-        }
-        return QuickActionsChat.renderQuickActionsMenu(h, openShoppingCount, sheetHandlers);
+        return QuickActionsChat.renderAgentChatSheet(h, model, openShoppingCount, sheetHandlers);
       };
-      return NativeDrawer.drawer<NativeMessage, View.Requirements<ReturnType<typeof body>>>(h, {
-        key: 'quick-actions-drawer',
-        open: h.props.open,
-        direction: 'bottom',
-        handleOnly: true,
-        ...(mode === 'menu' ? {} : { snapPoints: [0.95] }),
-        onOpenChange: (open) => (open ? undefined : Types.QuickActionsMessage.ClosedSheet()),
-        view: (d) => h.view.children(d.content()?.children(d.handle(), body())),
-      });
+      const menuBody = () =>
+        QuickActionsChat.renderQuickActionsMenu(h, openShoppingCount, sheetHandlers);
+      return h.view.children(
+        NativeDrawer.drawer<NativeMessage, View.Requirements<ReturnType<typeof menuBody>>>(h, {
+          key: 'quick-actions-drawer',
+          open: h.props.open && mode === 'menu',
+          direction: 'bottom',
+          handleOnly: true,
+          onOpenChange: (open) => (open ? undefined : Types.QuickActionsMessage.ClosedSheet()),
+          view: (d) => h.view.children(d.content()?.children(d.handle(), menuBody())),
+        }),
+        isFullWorkspace &&
+          presentSheet(h, Types.QuickActionsMessage.ClosedSheet(), workspaceBody()),
+      );
     },
   }).pipe(
     Component.provide(

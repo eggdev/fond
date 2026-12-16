@@ -6,6 +6,8 @@ import { button } from '@repo/design-system/ui/native/button';
 import * as NativeCard from '@repo/design-system/ui/native/card';
 import * as NativeCheckbox from '@repo/design-system/ui/native/checkbox';
 import { field } from '@repo/design-system/ui/native/field';
+import { icon as uiIcon } from '@repo/design-system/ui/native/icon';
+import { iconButton } from '@repo/design-system/ui/native/icon-button';
 import * as NativeList from '@repo/design-system/ui/native/list';
 import { switchControl } from '@repo/design-system/ui/native/switch';
 import { textField } from '@repo/design-system/ui/native/text-field';
@@ -39,33 +41,39 @@ const MATCH_BADGE: Readonly<
 
 function sheetHeader<M>(h: ThemedH<M>, title: string, actions: QuickActionsHandlers<M>) {
   const space = NativeTokens.nativeMetrics.spacing;
+  const slop = space * 1.5;
+  const { theme } = h.reads;
   return h.view
     .style({
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'space-between',
       gap: space * 2,
-      paddingHorizontal: space * 4,
-      paddingVertical: space * 3,
+      paddingHorizontal: space * 3,
+      paddingVertical: space * 2,
       borderBottomWidth: NativeTokens.nativeMetrics.hairline,
-      borderBottomColor: h.reads.theme.line,
+      borderBottomColor: theme.line,
     })
     .children(
-      button(h, {
-        label: 'Back',
-        icon: ChevronLeft,
+      iconButton(h, {
         variant: 'ghost',
         size: 'sm',
+        corners: 'circle',
+        ariaLabel: 'Back',
         onPress: actions.send(Types.QuickActionsMessage.OpenedMenu()),
-      }),
+      })
+        .prop('hitSlop', { top: slop, bottom: slop, left: slop, right: slop })
+        .children(uiIcon(h, { icon: ChevronLeft, size: 18, color: theme.fgMuted })),
       Typography.h4(h).children(title),
-      button(h, {
-        label: 'Close',
-        icon: X,
+      iconButton(h, {
         variant: 'ghost',
         size: 'sm',
+        corners: 'circle',
+        ariaLabel: 'Close',
         onPress: actions.send(Types.QuickActionsMessage.ClosedSheet()),
-      }),
+      })
+        .prop('hitSlop', { top: slop, bottom: slop, left: slop, right: slop })
+        .children(uiIcon(h, { icon: X, size: 18, color: theme.fgMuted })),
     );
 }
 
@@ -167,7 +175,7 @@ function parsedMealCard<M>(
   return NativeCard.card(h, { size: 'sm' }).children(
     h.view.style({ gap }).children(
       h.view.style({ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap }).children(
-        badge(h, { label: model.mealRuntime ?? 'neon', variant: 'secondary', size: 'sm' }),
+        badge(h, { label: 'Gemini 4 Neon', variant: 'secondary', size: 'sm' }),
         badge(h, {
           label: `${Math.round(parsed.confidence * 100)}% match`,
           variant: 'outline',
@@ -231,6 +239,7 @@ export function renderTrackMealSheet<M>(
   return h.view.style({ flex: 1 }).children(
     sheetHeader(h, 'Track meal', actions),
     h.scroll
+      .prop('keyboardDismissMode', 'interactive')
       .prop('keyboardShouldPersistTaps', 'handled')
       .style({ flex: 1 })
       .children(
@@ -304,6 +313,7 @@ export function renderAddGroceriesSheet<M>(
   return h.view.style({ flex: 1 }).children(
     sheetHeader(h, 'Add groceries', actions),
     h.scroll
+      .prop('keyboardDismissMode', 'interactive')
       .prop('keyboardShouldPersistTaps', 'handled')
       .style({ flex: 1 })
       .children(

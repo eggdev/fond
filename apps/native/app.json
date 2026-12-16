@@ -84,7 +84,7 @@
     ],
     "ios": {
       "bundleIdentifier": "dev.eggdev.fond",
-      "buildNumber": "10",
+      "buildNumber": "11",
       "usesAppleSignIn": true,
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false,

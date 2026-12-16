@@ -386,9 +386,7 @@ function composerCard(h: QaH, model: Types.QuickActionsModelType, photoButton: Q
               : undefined,
           ),
         h.div.class('flex items-center justify-between gap-2').children(
-          h.div
-            .class('flex items-center gap-2')
-            .children(photoButton, h.span.class('text-caption text-fg-muted').children('Neon')),
+          h.div.class('flex items-center gap-2').children(photoButton),
           iconButton(h, {
             variant: 'default',
             size: 'sm',

@@ -10,6 +10,7 @@ import { spinner } from '@repo/design-system/ui/native/spinner';
 import { textarea } from '@repo/design-system/ui/native/textarea';
 import type { ThemedH } from '@repo/design-system/ui/native/theme';
 import * as Typography from '@repo/design-system/ui/native/typography';
+import type { IconOptions } from '@repo/design-system/ui/options';
 import { Array } from 'effect';
 import {
   ArrowUp,
@@ -27,6 +28,21 @@ import {
 
 import * as QuickActionsMarkdown from '@/src/quick-actions-markdown';
 import type { QuickActionsHandlers } from '@/src/quick-actions-sheets';
+
+const SLOP = NativeTokens.nativeMetrics.spacing * 1.5;
+const HIT_SLOP = { top: SLOP, bottom: SLOP, left: SLOP, right: SLOP };
+
+function ghostIcon<M>(
+  h: ThemedH<M>,
+  icon: IconOptions['icon'],
+  ariaLabel: string,
+  onPress: M,
+  size = 18,
+) {
+  return iconButton(h, { variant: 'ghost', size: 'sm', corners: 'circle', ariaLabel, onPress })
+    .prop('hitSlop', HIT_SLOP)
+    .children(uiIcon(h, { icon, size, color: h.reads.theme.fgMuted }));
+}
 
 function renderChatHeader<M>(
   h: ThemedH<M>,
@@ -47,17 +63,13 @@ function renderChatHeader<M>(
       borderBottomColor: h.reads.theme.line,
     })
     .children(
-      h.view.style({ flexDirection: 'row', alignItems: 'center', gap: s * 1.5 }).children(
-        button(h, {
-          icon: ChevronLeft,
-          accessibleName: 'Back',
-          variant: 'ghost',
-          size: 'icon-sm',
-          onPress: actions.send(Types.QuickActionsMessage.OpenedMenu()),
-        }),
-        Typography.h4(h).children('Fond'),
-        Typography.muted(h).children('· Neon'),
-      ),
+      h.view
+        .style({ flexDirection: 'row', alignItems: 'center', gap: s * 1.5 })
+        .children(
+          ghostIcon(h, ChevronLeft, 'Back', actions.send(Types.QuickActionsMessage.OpenedMenu())),
+          Typography.h4(h).children('Fond'),
+          Typography.muted(h).children('· Neon'),
+        ),
       h.view.style({ flexDirection: 'row', alignItems: 'center', gap: s }).children(
         openShoppingCount > 0 &&
           button(h, {
@@ -69,20 +81,13 @@ function renderChatHeader<M>(
             onPress: actions.send(Types.QuickActionsMessage.TappedOpenShoppingList()),
           }),
         hasMessages &&
-          button(h, {
-            icon: SquarePen,
-            accessibleName: 'New chat',
-            variant: 'ghost',
-            size: 'icon-sm',
-            onPress: actions.send(Types.QuickActionsMessage.ClearedChat()),
-          }),
-        button(h, {
-          icon: X,
-          accessibleName: 'Close',
-          variant: 'ghost',
-          size: 'icon-sm',
-          onPress: actions.send(Types.QuickActionsMessage.ClosedSheet()),
-        }),
+          ghostIcon(
+            h,
+            SquarePen,
+            'New chat',
+            actions.send(Types.QuickActionsMessage.ClearedChat()),
+          ),
+        ghostIcon(h, X, 'Close', actions.send(Types.QuickActionsMessage.ClosedSheet())),
       ),
     );
 }
@@ -95,13 +100,19 @@ function renderComposerCard<M>(
 ) {
   const s = NativeTokens.nativeMetrics.spacing;
   const { theme } = h.reads;
+  const clearPhoto = actions.send(Types.QuickActionsMessage.ClearedPhoto());
   return h.view
-    .style({ paddingHorizontal: s * 3, paddingTop: s * 2, paddingBottom: s * 2.5 })
+    .style({
+      paddingHorizontal: s * 3,
+      paddingTop: s * 1.5,
+      paddingBottom: s * 2,
+      backgroundColor: theme.bg,
+    })
     .children(
       h.view
         .style({
           backgroundColor: theme.surfaceRaised,
-          borderRadius: s * 5.5,
+          borderRadius: s * 6,
           borderWidth: NativeTokens.nativeMetrics.hairline,
           borderColor: theme.line,
           paddingHorizontal: s * 3.5,
@@ -118,13 +129,7 @@ function renderComposerCard<M>(
                 size: 'sm',
                 dot: true,
               }),
-              button(h, {
-                icon: X,
-                accessibleName: 'Remove attached photo',
-                variant: 'ghost',
-                size: 'icon-sm',
-                onPress: actions.send(Types.QuickActionsMessage.ClearedPhoto()),
-              }),
+              ghostIcon(h, X, 'Remove attached photo', clearPhoto, 16),
             ),
           textarea(h, { disabled: model.chatSending, borderless: true })
             .value(model.chatDraft)
@@ -139,23 +144,24 @@ function renderComposerCard<M>(
           h.view
             .style({ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' })
             .children(
-              h.view.style({ flexDirection: 'row', alignItems: 'center', gap: s }).children(
-                button(h, {
-                  icon: Camera,
-                  accessibleName: 'Take photo for Fond Agent',
-                  variant: 'ghost',
-                  size: 'icon-sm',
-                  onPress: actions.capturePhoto('chat', 'camera'),
-                }),
-                button(h, {
-                  icon: ImagePlus,
-                  accessibleName: 'Choose photo for Fond Agent',
-                  variant: 'ghost',
-                  size: 'icon-sm',
-                  onPress: actions.capturePhoto('chat', 'library'),
-                }),
-                Typography.muted(h).children('Neon'),
-              ),
+              h.view
+                .style({ flexDirection: 'row', alignItems: 'center', gap: s * 1.5 })
+                .children(
+                  ghostIcon(
+                    h,
+                    Camera,
+                    'Take photo for Fond Agent',
+                    actions.capturePhoto('chat', 'camera'),
+                    19,
+                  ),
+                  ghostIcon(
+                    h,
+                    ImagePlus,
+                    'Choose photo for Fond Agent',
+                    actions.capturePhoto('chat', 'library'),
+                    19,
+                  ),
+                ),
               iconButton(h, {
                 variant: canSend ? 'default' : 'secondary',
                 size: 'sm',
@@ -163,15 +169,17 @@ function renderComposerCard<M>(
                 ariaLabel: 'Send',
                 disabled: !canSend,
                 onPress: actions.send(Types.QuickActionsMessage.SubmittedChatMessage()),
-              }).children(
-                model.chatSending
-                  ? spinner(h, { size: 'sm', label: 'Sending' })
-                  : uiIcon(h, {
-                      icon: ArrowUp,
-                      size: 16,
-                      color: canSend ? theme.onAccent : theme.fgMuted,
-                    }),
-              ),
+              })
+                .prop('hitSlop', HIT_SLOP)
+                .children(
+                  model.chatSending
+                    ? spinner(h, { size: 'sm', label: 'Sending' })
+                    : uiIcon(h, {
+                        icon: ArrowUp,
+                        size: 17,
+                        color: canSend ? theme.onAccent : theme.fgMuted,
+                      }),
+                ),
             ),
         ),
     );
@@ -191,31 +199,44 @@ export function renderAgentChatSheet<M>(
   return h.view.style({ flex: 1 }).children(
     renderChatHeader(h, hasMessages, openShoppingCount, actions),
     h.scroll
+      .prop('keyboardDismissMode', 'interactive')
       .prop('keyboardShouldPersistTaps', 'handled')
       .style({ flex: 1 })
       .children(
-        h.view.style({ padding: s * 4, gap: s * 3 }).children(
-          !hasMessages && QuickActionsMarkdown.renderStarterPrompts(h, actions),
-          hasMessages &&
-            model.chatMessages.map((entry) =>
-              QuickActionsMarkdown.renderChatEntry(h, entry, actions),
-            ),
-          model.chatSending &&
-            h.view
-              .style({ flexDirection: 'row', alignItems: 'center', gap: s * 2, paddingVertical: s })
-              .children(
-                spinner(h, { size: 'sm', label: 'Thinking' }),
-                Typography.muted(h).children('Thinking'),
+        h.view
+          .style({
+            paddingHorizontal: s * 4,
+            paddingTop: s * 3,
+            paddingBottom: s * 4,
+            gap: s * 3.5,
+          })
+          .children(
+            !hasMessages && QuickActionsMarkdown.renderStarterPrompts(h, actions),
+            hasMessages &&
+              model.chatMessages.map((entry) =>
+                QuickActionsMarkdown.renderChatEntry(h, entry, actions),
               ),
-          model.chatError !== null &&
-            NativeAlert.alert(h, {
-              variant: 'destructive',
-              size: 'sm',
-              icon: CircleAlert,
-              title: 'Could not reach Fond Agent',
-              description: model.chatError,
-            }),
-        ),
+            model.chatSending &&
+              h.view
+                .style({
+                  flexDirection: 'row',
+                  alignItems: 'center',
+                  gap: s * 2,
+                  paddingVertical: s,
+                })
+                .children(
+                  spinner(h, { size: 'sm', label: 'Thinking' }),
+                  Typography.muted(h).children('Thinking'),
+                ),
+            model.chatError !== null &&
+              NativeAlert.alert(h, {
+                variant: 'destructive',
+                size: 'sm',
+                icon: CircleAlert,
+                title: 'Could not reach Fond Agent',
+                description: model.chatError,
+              }),
+          ),
       ),
     renderComposerCard(h, model, canSend, actions),
   );
@@ -228,71 +249,60 @@ export function renderQuickActionsMenu<M>(
   actions: QuickActionsHandlers<M>,
 ) {
   const s = NativeTokens.nativeMetrics.spacing;
+  const { theme } = h.reads;
   const open = (mode: Types.QuickActionSheetModeType) =>
     actions.send(Types.QuickActionsMessage.OpenedSheet({ mode }));
   const shoppingLabel =
     openShoppingCount > 0 ? `Shopping list (${openShoppingCount})` : 'Shopping list';
-  const tile = (label: string, name: string, shape: typeof Camera, onPress: M) =>
+  const tile = (label: string, name: string, shape: IconOptions['icon'], onPress: M) =>
     h.view.style({ flex: 1, alignItems: 'center', gap: s * 2, paddingVertical: s * 2 }).children(
-      button(h, {
-        icon: shape,
-        accessibleName: name,
+      iconButton(h, {
         variant: 'secondary',
-        size: 'icon',
+        size: 'xl',
+        corners: 'circle',
+        ariaLabel: name,
         onPress,
-      }),
+      }).children(uiIcon(h, { icon: shape, size: 22, color: theme.fg })),
       Typography.small(h).children(label),
     );
-  return h.view.style({ padding: s * 4, gap: s * 4 }).children(
-    h.view
-      .style({ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' })
-      .children(
-        Typography.h4(h).children('Quick actions'),
+  const shoppingMsg = actions.send(Types.QuickActionsMessage.TappedOpenShoppingList());
+  const accountMsg = actions.send(Types.QuickActionsMessage.TappedAccount());
+  return h.view
+    .style({ paddingHorizontal: s * 4, paddingTop: s * 4, paddingBottom: s * 6, gap: s * 4 })
+    .children(
+      h.view
+        .style({ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' })
+        .children(
+          Typography.h4(h).children('Quick actions'),
+          ghostIcon(h, X, 'Close', actions.send(Types.QuickActionsMessage.ClosedSheet())),
+        ),
+      h.view.style({ gap: s }).children(
         button(h, {
-          icon: X,
-          accessibleName: 'Close',
-          variant: 'ghost',
-          size: 'icon-sm',
-          onPress: actions.send(Types.QuickActionsMessage.ClosedSheet()),
+          label: 'Ask Fond Agent',
+          icon: Sparkles,
+          variant: 'secondary',
+          size: 'lg',
+          onPress: open('agent-chat'),
         }),
+        Typography.muted(h).children('Neon · meals, pantry, shopping lists & photos'),
       ),
-    h.view.style({ gap: s }).children(
-      button(h, {
-        label: 'Ask Fond Agent',
-        icon: Sparkles,
-        variant: 'secondary',
-        size: 'lg',
-        onPress: open('agent-chat'),
-      }),
-      Typography.muted(h).children('Neon · meals, pantry, shopping lists & photos'),
-    ),
-    separator(h),
-    Typography.small(h).children('Quick capture'),
-    h.view
-      .style({ gap: s * 2 })
-      .children(
-        h.view
-          .style({ flexDirection: 'row', gap: s * 2 })
-          .children(
-            tile('Track meal', 'Track meal', Camera, open('track-meal')),
-            tile('Add groceries', 'Add groceries', ShoppingBag, open('add-groceries')),
-          ),
-        h.view
-          .style({ flexDirection: 'row', gap: s * 2 })
-          .children(
-            tile(
-              shoppingLabel,
-              'Shopping list',
-              ShoppingCart,
-              actions.send(Types.QuickActionsMessage.TappedOpenShoppingList()),
+      separator(h),
+      Typography.small(h).children('Quick capture'),
+      h.view
+        .style({ gap: s * 2 })
+        .children(
+          h.view
+            .style({ flexDirection: 'row', gap: s * 2 })
+            .children(
+              tile('Track meal', 'Track meal', Camera, open('track-meal')),
+              tile('Add groceries', 'Add groceries', ShoppingBag, open('add-groceries')),
             ),
-            tile(
-              'Account',
-              'Account',
-              UserCircle,
-              actions.send(Types.QuickActionsMessage.TappedAccount()),
+          h.view
+            .style({ flexDirection: 'row', gap: s * 2 })
+            .children(
+              tile(shoppingLabel, 'Shopping list', ShoppingCart, shoppingMsg),
+              tile('Account', 'Account', UserCircle, accountMsg),
             ),
-          ),
-      ),
-  );
+        ),
+    );
 }
