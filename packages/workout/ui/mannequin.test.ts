@@ -2,6 +2,7 @@ import { expect, test } from 'bun:test';
 
 import * as FitnessFiles from '@repo/workout/runtime/fitness-files.server';
 import type { BasePoses, MotionFile } from '@repo/workout/types/mannequin-core';
+import * as MannequinClips from '@repo/workout/ui/mannequin-clips';
 import * as FigureGeometry from '@repo/workout/ui/mannequin-figure-geometry';
 import * as FigureRender from '@repo/workout/ui/mannequin-figure-render';
 import * as RideTrack from '@repo/workout/ui/mannequin-ride-track';
@@ -70,4 +71,50 @@ test('orbit drag rotates a full 360 degrees across stage width and normalizes an
   expect(start - fullSpinRight).toBe(360);
   expect(FigureGeometry.normalizeOrbitYaw(-45)).toBe(315);
   expect(FigureGeometry.normalizeOrbitYaw(405)).toBe(45);
+});
+
+test('clip framing dead zone keeps body and floor fixed across a full leg-kick cycle', async () => {
+  const catalog = await Effect.runPromise(FitnessFiles.loadFitnessCatalog());
+  const motionRaw = await Effect.runPromise(
+    FitnessFiles.loadMotionById('single-leg-bridge-with-leg-kick'),
+  );
+  const basePoses = (catalog.basePoses as { poses: BasePoses }).poses;
+  const motion = motionRaw as MotionFile;
+  const clip = MannequinClips.createClip(motion, basePoses, { mode: 'reps', side: 'both' });
+  const framing = FigureRender.computeClipFraming(clip);
+  const yaw = Skeleton.CAMERA_YAW[clip.camera];
+  const span = clip.spanS || clip.repS || 2;
+
+  let firstFloor: readonly [number, number] | null = null;
+  let firstScale: number | null = null;
+  for (let i = 0; i <= 16; i += 1) {
+    const t = (span * i) / 16;
+    const frame = FigureRender.buildMannequinFrame({
+      pose: clip.poseAt(t),
+      yaw,
+      scene: clip.sceneAt(t),
+      framing,
+      width: 520,
+      height: 390,
+      showFloor: true,
+    });
+    const floorOp = frame.ops.find((op) => op.kind === 'floorLines');
+    expect(floorOp?.kind).toBe('floorLines');
+    if (floorOp?.kind !== 'floorLines') {
+      continue;
+    }
+    const anchor = floorOp.segments[0]?.[0];
+    expect(anchor).toBeDefined();
+    if (!anchor) {
+      continue;
+    }
+    if (firstFloor === null || firstScale === null) {
+      firstFloor = anchor;
+      firstScale = frame.scale;
+    } else {
+      expect(Math.abs(anchor[0] - firstFloor[0])).toBeLessThan(0.01);
+      expect(Math.abs(anchor[1] - firstFloor[1])).toBeLessThan(0.01);
+      expect(Math.abs(frame.scale - firstScale)).toBeLessThan(0.01);
+    }
+  }
 });

@@ -1,8 +1,9 @@
-import type { Pose, PropScene, Vec2 } from '@repo/workout/types/mannequin-core';
+import type { MotionClip, Pose, PropScene, Vec2 } from '@repo/workout/types/mannequin-core';
 import type {
   BodyPart,
   BuildMannequinFrameOptions,
   BuildStillFrameOptions,
+  ClipFraming,
   DrawPropItem,
   MannequinDrawFrame,
   MannequinDrawOp,
@@ -24,6 +25,105 @@ const SEAM_BLEED_PX = 1.5;
 const FACE_MARK_M = 0.022;
 const FRAMING_TOP_M = 0.12;
 const FRAMING_BOTTOM_M = -0.08;
+const FRAMING_SAMPLES = 24;
+const FRAMING_TURNS: ReadonlyArray<number> = [0, 45, 90, 135];
+
+function sampleClipTimes(clip: MotionClip): number[] {
+  const span = clip.spanS || clip.repS || 0;
+  if (span <= 0) {
+    return [0];
+  }
+  const times: number[] = [];
+  for (let i = 0; i <= FRAMING_SAMPLES; i += 1) {
+    times.push((span * i) / FRAMING_SAMPLES);
+  }
+  for (const kt of clip.keyTimes) {
+    if (kt >= 0 && kt <= span) {
+      times.push(kt);
+    }
+  }
+  return times;
+}
+
+/**
+ * Computes a fixed whole-cycle 3D framing envelope for a clip so the body and
+ * floor stay anchored inside a motion dead zone during in-place movements
+ * (such as leg kicks) and spin smoothly around one center during 360° orbit.
+ */
+export function computeClipFraming(clip: MotionClip, pitch = Skeleton.CAMERA_PITCH): ClipFraming {
+  const times = sampleClipTimes(clip);
+  const samples = times.map((t) => ({
+    pose: clip.poseAt(t),
+    scene: clip.sceneAt(t),
+  }));
+
+  let worldMinX = Infinity;
+  let worldMaxX = -Infinity;
+  let worldMinZ = Infinity;
+  let worldMaxZ = -Infinity;
+  for (const sample of samples) {
+    for (const q of FigureGeometry.framePoints(sample.pose, 0, pitch, sample.scene)) {
+      worldMinX = Math.min(worldMinX, q[0]);
+      worldMaxX = Math.max(worldMaxX, q[0]);
+    }
+    for (const q of FigureGeometry.framePoints(sample.pose, 90, pitch, sample.scene)) {
+      const z = -q[0];
+      worldMinZ = Math.min(worldMinZ, z);
+      worldMaxZ = Math.max(worldMaxZ, z);
+    }
+  }
+  const anchorX = Number.isFinite(worldMinX) ? (worldMinX + worldMaxX) / 2 : 0;
+  const anchorZ = Number.isFinite(worldMinZ) ? (worldMinZ + worldMaxZ) / 2 : 0;
+
+  let lo = FRAMING_BOTTOM_M;
+  let hi = 0;
+  let maxSpanX = 0.5;
+  for (const turn of FRAMING_TURNS) {
+    const anchorFloorY = Skeleton.projectPoint([anchorX, 0, anchorZ], turn, pitch)[1];
+    for (const sample of samples) {
+      const pts = FigureGeometry.framePoints(sample.pose, turn, pitch, sample.scene);
+      let minX = Infinity;
+      let maxX = -Infinity;
+      for (const q of pts) {
+        minX = Math.min(minX, q[0]);
+        maxX = Math.max(maxX, q[0]);
+        lo = Math.min(lo, q[1] - anchorFloorY);
+        hi = Math.max(hi, q[1] - anchorFloorY);
+      }
+      if (Number.isFinite(minX)) {
+        maxSpanX = Math.max(maxSpanX, maxX - minX);
+      }
+    }
+  }
+
+  return {
+    anchorX,
+    anchorZ,
+    lo,
+    hi: hi + FRAMING_TOP_M,
+    maxSpanX,
+  };
+}
+
+function applyHorizontalDeadZone(
+  baseCamX: number,
+  deadHalfW: number,
+  poseMinX: number,
+  poseMaxX: number,
+): number {
+  const overflowLeft = baseCamX - deadHalfW - poseMinX;
+  const overflowRight = poseMaxX - (baseCamX + deadHalfW);
+  if (overflowLeft <= 0 && overflowRight <= 0) {
+    return baseCamX;
+  }
+  if (overflowRight > 0 && overflowLeft <= 0) {
+    return baseCamX + overflowRight;
+  }
+  if (overflowLeft > 0 && overflowRight <= 0) {
+    return baseCamX - overflowLeft;
+  }
+  return (poseMinX + poseMaxX) / 2;
+}
 
 function emitCapsuleSeams(
   ops: MannequinDrawOp[],
@@ -140,6 +240,68 @@ function emitPartOps(
   }
 }
 
+function computeFramedFloorTransform(params: {
+  readonly pose: Pose;
+  readonly yaw: number;
+  readonly pitch: number;
+  readonly scene: PropScene | null;
+  readonly w: number;
+  readonly h: number;
+  readonly margin: number;
+  readonly camera: BuildMannequinFrameOptions['camera'];
+  readonly framing: ClipFraming;
+  readonly explicitScale: number | undefined;
+  readonly explicitFloorPx: number | undefined;
+  readonly viewWidthM: number;
+  readonly viewHeightM: number;
+}): { readonly scale: number; readonly toPx: (q: Vec2) => Vec2 } {
+  const {
+    pose,
+    yaw,
+    pitch,
+    scene,
+    w,
+    h,
+    margin,
+    camera,
+    framing,
+    explicitScale,
+    explicitFloorPx,
+    viewWidthM,
+    viewHeightM,
+  } = params;
+  const projectedAnchor = Skeleton.projectPoint([framing.anchorX, 0, framing.anchorZ], yaw, pitch);
+  const baseCamX = camera?.x ?? projectedAnchor[0];
+  const baseFloorY = camera?.floor ?? projectedAnchor[1];
+  const availW = Math.max(1, w * (1 - 2 * margin));
+  const availH = Math.max(1, h * (1 - 2 * margin));
+  const full = Math.min(availW / viewWidthM, availH / viewHeightM);
+  const spanY = Math.max(framing.hi - framing.lo, 0.5);
+  const scale = explicitScale ?? Math.min(full, availW / framing.maxSpanX, availH / spanY);
+  const centre = h * 0.5 + ((framing.hi + framing.lo) / 2) * scale;
+  const floorPx =
+    explicitFloorPx ?? Vec.clamp(centre, h * margin, h * (1 - margin) + FRAMING_BOTTOM_M * scale);
+  const fpts = FigureGeometry.framePoints(pose, yaw, pitch, scene);
+  let poseMinX = Infinity;
+  let poseMaxX = -Infinity;
+  for (const q of fpts) {
+    poseMinX = Math.min(poseMinX, q[0]);
+    poseMaxX = Math.max(poseMaxX, q[0]);
+  }
+  const deadHalfW = availW / (2 * scale);
+  const camX =
+    camera?.x !== undefined || !Number.isFinite(poseMinX)
+      ? baseCamX
+      : applyHorizontalDeadZone(baseCamX, deadHalfW, poseMinX, poseMaxX);
+  return {
+    scale,
+    toPx: ([sx, sy]: Vec2): Vec2 => [
+      w / 2 + (sx - camX) * scale,
+      floorPx - (sy - baseFloorY) * scale,
+    ],
+  };
+}
+
 function computeFrameTransform(params: {
   readonly pose: Pose;
   readonly yaw: number;
@@ -152,6 +314,7 @@ function computeFrameTransform(params: {
   readonly showFloor: boolean;
   readonly margin: number;
   readonly camera: BuildMannequinFrameOptions['camera'];
+  readonly framing: ClipFraming | undefined;
   readonly explicitScale: number | undefined;
   readonly explicitFloorPx: number | undefined;
   readonly viewWidthM: number;
@@ -169,6 +332,7 @@ function computeFrameTransform(params: {
     showFloor,
     margin,
     camera,
+    framing,
     explicitScale,
     explicitFloorPx,
     viewWidthM,
@@ -183,6 +347,24 @@ function computeFrameTransform(params: {
         explicitFloorPx - (sy - camera.floor) * explicitScale,
       ],
     };
+  }
+
+  if (showFloor && framing !== undefined) {
+    return computeFramedFloorTransform({
+      pose,
+      yaw,
+      pitch,
+      scene,
+      w,
+      h,
+      margin,
+      camera,
+      framing,
+      explicitScale,
+      explicitFloorPx,
+      viewWidthM,
+      viewHeightM,
+    });
   }
 
   if (showFloor) {
@@ -241,6 +423,7 @@ export function buildMannequinFrame(options: BuildMannequinFrameOptions): Manneq
     margin = 0.1,
     pitch = Skeleton.CAMERA_PITCH,
     camera,
+    framing,
     scale: explicitScale,
     floorPx: explicitFloorPx,
     viewWidthM = VIEW_WIDTH_M,
@@ -265,6 +448,7 @@ export function buildMannequinFrame(options: BuildMannequinFrameOptions): Manneq
     showFloor,
     margin,
     camera,
+    framing,
     explicitScale,
     explicitFloorPx,
     viewWidthM,

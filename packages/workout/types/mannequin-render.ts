@@ -214,6 +214,14 @@ export type MannequinDrawFrame = {
   ops: MannequinDrawOp[];
 };
 
+export type ClipFraming = {
+  readonly anchorX: number;
+  readonly anchorZ: number;
+  readonly lo: number;
+  readonly hi: number;
+  readonly maxSpanX: number;
+};
+
 export type BuildMannequinFrameOptions = {
   pose: Pose;
   yaw: number;
@@ -225,6 +233,7 @@ export type BuildMannequinFrameOptions = {
   margin?: number | undefined;
   pitch?: number | undefined;
   camera?: { x: number; floor: number } | undefined;
+  framing?: ClipFraming | undefined;
   scale?: number | undefined;
   floorPx?: number | undefined;
   viewWidthM?: number | undefined;

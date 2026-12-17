@@ -6,7 +6,7 @@ import type {
   RideInput,
   StepMode,
 } from '@repo/workout/types/mannequin-core';
-import type { SvgPrimitive } from '@repo/workout/types/mannequin-render';
+import type { ClipFraming, SvgPrimitive } from '@repo/workout/types/mannequin-render';
 import type { PlaybackStep } from '@repo/workout/types/workout';
 import * as MannequinClips from '@repo/workout/ui/mannequin-clips';
 import * as FigureGeometry from '@repo/workout/ui/mannequin-figure-geometry';
@@ -36,7 +36,22 @@ export type MannequinPathEntry = {
 
 type StageSide = 'both' | 'alternating' | 'left' | 'right';
 
-const clipCache = new Map<string, MotionClip>();
+type CachedClip = {
+  readonly clip: MotionClip;
+  readonly framing: ClipFraming;
+};
+
+const clipCache = new Map<string, CachedClip>();
+
+function cacheClip(clipKey: string, clip: MotionClip): void {
+  if (clipCache.size > 48) {
+    const oldest = clipCache.keys().next().value;
+    if (oldest !== undefined) {
+      clipCache.delete(oldest);
+    }
+  }
+  clipCache.set(clipKey, { clip, framing: FigureRender.computeClipFraming(clip) });
+}
 
 function fmt(n: number): string {
   const rounded = Math.round(n * 100) / 100;
@@ -152,17 +167,18 @@ export function renderNativeMannequinPaths(
   if (loadedKey !== clipKey) {
     return null;
   }
-  const clip = clipCache.get(clipKey);
-  if (!clip) {
+  const cached = clipCache.get(clipKey);
+  if (!cached) {
     return null;
   }
   const elapsedS = (tick * FRAME_MS) / 1000;
-  const pose = clip.poseAt(elapsedS);
-  const scene = clip.sceneAt(elapsedS);
+  const pose = cached.clip.poseAt(elapsedS);
+  const scene = cached.clip.sceneAt(elapsedS);
   const frame = FigureRender.buildMannequinFrame({
     pose,
     yaw: yawDeg,
     scene,
+    framing: cached.framing,
     width: STAGE_WIDTH,
     height: STAGE_HEIGHT,
     palette: FigureGeometry.DEFAULT_DARK_PALETTE,
@@ -219,10 +235,7 @@ export class LoadMannequinClipCommand extends Command.Service<LoadMannequinClipC
           generator: 'ride',
           camera: 'three_quarter',
         };
-        clipCache.set(
-          input.clipKey,
-          MannequinClips.createClip(rideMotion, EMPTY_BASE_POSES, { ride }),
-        );
+        cacheClip(input.clipKey, MannequinClips.createClip(rideMotion, EMPTY_BASE_POSES, { ride }));
         return Effect.succeed({ clipKey: input.clipKey, loaded: true });
       }
       if (!api.available || !input.motionId) {
@@ -241,13 +254,7 @@ export class LoadMannequinClipCommand extends Command.Service<LoadMannequinClipC
           side: input.side,
           durationS: input.durationS > 0 ? input.durationS : null,
         });
-        if (clipCache.size > 48) {
-          const oldest = clipCache.keys().next().value;
-          if (oldest !== undefined) {
-            clipCache.delete(oldest);
-          }
-        }
-        clipCache.set(input.clipKey, clip);
+        cacheClip(input.clipKey, clip);
         return { clipKey: input.clipKey, loaded: true };
       });
     }),
@@ -302,11 +309,11 @@ const Definition = Component.define(stageDefinition);
 type Context = Update<typeof Definition>;
 
 function defaultYawForClip(clipKey: string): number {
-  const clip = clipCache.get(clipKey);
-  if (!clip) {
+  const cached = clipCache.get(clipKey);
+  if (!cached) {
     return Skeleton.CAMERA_YAW.three_quarter;
   }
-  return Skeleton.CAMERA_YAW[clip.camera] ?? Skeleton.CAMERA_YAW.three_quarter;
+  return Skeleton.CAMERA_YAW[cached.clip.camera] ?? Skeleton.CAMERA_YAW.three_quarter;
 }
 
 export const stageLogic = {

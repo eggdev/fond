@@ -6,6 +6,7 @@ import type {
   StepMode,
   StepSide,
 } from '@repo/workout/types/mannequin-core';
+import type { ClipFraming } from '@repo/workout/types/mannequin-render';
 import * as MannequinCanvas from '@repo/workout/ui/mannequin-canvas';
 import * as MannequinClips from '@repo/workout/ui/mannequin-clips';
 import * as FigureGeometry from '@repo/workout/ui/mannequin-figure-geometry';
@@ -109,6 +110,7 @@ export const mannequinCanvasMount = Mount.make(
       let currentArgs: MountInput = initialArgs;
       let currentKey = '';
       let activeClip: MotionClip | null = null;
+      let activeFraming: ClipFraming | null = null;
       let yaw = Skeleton.CAMERA_YAW.three_quarter;
       let rafId: number | null = null;
       let startTs: number | null = null;
@@ -143,6 +145,7 @@ export const mannequinCanvasMount = Mount.make(
           pose,
           yaw,
           scene,
+          framing: activeFraming ?? undefined,
           width,
           height,
           palette: FigureGeometry.DEFAULT_DARK_PALETTE,
@@ -201,6 +204,7 @@ export const mannequinCanvasMount = Mount.make(
             return;
           }
           activeClip = clip;
+          activeFraming = clip ? FigureRender.computeClipFraming(clip) : null;
           if (clip) {
             yaw = Skeleton.CAMERA_YAW[clip.camera] ?? Skeleton.CAMERA_YAW.three_quarter;
             startLoop();
