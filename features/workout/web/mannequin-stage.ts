@@ -1,10 +1,12 @@
 import * as MannequinMount from '@features/workout/model/mannequin-mount';
 import { badge } from '@repo/design-system/ui/web/badge';
+import { button } from '@repo/design-system/ui/web/button';
 import * as WebCard from '@repo/design-system/ui/web/card';
 import { spinner } from '@repo/design-system/ui/web/spinner';
 import * as Typography from '@repo/design-system/ui/web/typography';
 import type { PlaybackStep } from '@repo/workout/types/workout';
 import type { Html } from 'effect/ui/html';
+import { Sparkles } from 'lucide';
 
 function stepModeFor(step: PlaybackStep): 'reps' | 'pulse' | 'hold' | 'flow' {
   if (step.blockKind === 'flow') {
@@ -45,9 +47,10 @@ export function mannequinStage<M>(
     readonly paused: boolean;
     readonly compact?: boolean;
     readonly preloadSteps?: ReadonlyArray<PlaybackStep>;
+    readonly onCustomizeCoach?: M;
   },
 ) {
-  const { step, paused, compact = false, preloadSteps = [] } = options;
+  const { step, paused, compact = false, preloadSteps = [], onCustomizeCoach } = options;
   const isRide = step.rideTarget !== undefined;
   const hasVisual = isRide || Boolean(step.motionId);
 
@@ -72,30 +75,64 @@ export function mannequinStage<M>(
   const heightClass = compact ? 'h-60' : 'h-80 @xl:h-112 @3xl:h-128';
 
   return WebCard.card(h, { flat: true, className: 'w-full' }).children(
-    h.div.class('relative flex flex-col gap-2 p-3').children(
-      h.div.class('flex items-center justify-between gap-2').children(
-        badge(h, {
-          variant: isRide ? 'primary' : 'secondary',
-          label: isRide ? 'Peloton live demo' : '3D form demo',
-        }),
-        Typography.small(h).children('Drag to rotate 360°'),
-      ),
-      h.div.class('relative w-full').children(
-        h.canvas
-          .attr('aria-label', `${step.title} movement demonstration`)
-          .class(`block w-full cursor-grab touch-none rounded-control bg-bg ${heightClass}`)
-          .onMount(
-            MannequinMount.mannequinCanvasMount({
-              ...buildWebClipSpec(step),
-              paused,
-              preload: preloadSteps.map(buildWebClipSpec),
-            }),
+    h.div
+      .attr('data-stage-root', 'true')
+      .class('relative flex flex-col gap-2 p-3')
+      .children(
+        h.div.class('flex flex-wrap items-center justify-between gap-2').children(
+          badge(h, {
+            variant: isRide ? 'primary' : 'secondary',
+            label: isRide ? 'Peloton 3D live' : '3D cel coach',
+          }),
+          h.div.class('flex items-center gap-2').children(
+            Typography.small(h).children('Drag to rotate 360°'),
+            onCustomizeCoach !== undefined &&
+              button(h, {
+                label: 'Coach',
+                accessibleName: 'Customize 3D coach',
+                variant: 'ghost',
+                size: 'sm',
+                icon: Sparkles,
+                onPress: onCustomizeCoach,
+              }),
           ),
+        ),
+        h.div.class('relative w-full overflow-hidden rounded-control bg-bg').children(
+          h.canvas
+            .attr('aria-label', `${step.title} movement demonstration`)
+            .class(`block w-full cursor-grab touch-none ${heightClass}`)
+            .onMount(
+              MannequinMount.mannequinCanvasMount({
+                ...buildWebClipSpec(step),
+                paused,
+                preload: preloadSteps.map(buildWebClipSpec),
+              }),
+            ),
+          h.div
+            .attrs({ 'data-stage-spinner': 'true', hidden: 'true' })
+            .class('pointer-events-none absolute inset-0 flex items-center justify-center')
+            .children(spinner(h, { size: 'md', label: `Loading ${step.title}` })),
+        ),
         h.div
-          .attrs({ 'data-stage-spinner': 'true', hidden: 'true' })
-          .class('pointer-events-none absolute inset-0 flex items-center justify-center')
-          .children(spinner(h, { size: 'md', label: `Loading ${step.title}` })),
+          .class('flex flex-col gap-1 px-1')
+          .children(
+            h.div
+              .class('flex items-center justify-between gap-2')
+              .children(
+                h.span
+                  .attr('data-stage-breath-label', 'true')
+                  .class('text-caption font-medium text-body')
+                  .children('Inhale · Control the load'),
+                Typography.small(h).children('Breath pace'),
+              ),
+            h.div
+              .class('h-1.5 w-full overflow-hidden rounded-full bg-surface-raised')
+              .children(
+                h.div
+                  .attr('data-stage-breath-fill', 'true')
+                  .class('h-full w-1/3 rounded-full bg-accent'),
+              ),
+          ),
       ),
-    ),
   );
 }

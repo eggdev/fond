@@ -1,6 +1,7 @@
 import * as WorkoutModel from '@features/workout/model/workout';
 import type { DerivedWorkoutView } from '@features/workout/model/workout-derive';
 import * as Helpers from '@features/workout/model/workout-helpers';
+import { nativeCoachCreatorSheet } from '@features/workout/native/coach-creator-sheet';
 import { nativeWeightSheet } from '@features/workout/native/weight-sheet';
 import * as NativeTokens from '@repo/design-system/ui/native-tokens';
 import * as NativeAlert from '@repo/design-system/ui/native/alert';
@@ -11,8 +12,9 @@ import * as Progress from '@repo/design-system/ui/native/progress';
 import { switchControl } from '@repo/design-system/ui/native/switch';
 import type { ThemedH } from '@repo/design-system/ui/native/theme';
 import * as Typography from '@repo/design-system/ui/native/typography';
+import * as Coach from '@repo/workout/types/coach-character';
 import * as HealthBridge from '@repo/workout/ui/health-bridge';
-import { Activity, Check, Flame, HeartPulse, Moon, RefreshCw, Scale } from 'lucide';
+import { Activity, Check, Flame, HeartPulse, Moon, RefreshCw, Scale, Sparkles } from 'lucide';
 
 const { Message } = WorkoutModel;
 const { nativeMetrics: m } = NativeTokens;
@@ -452,6 +454,54 @@ function renderGoalsSection<M>(
   );
 }
 
+function renderCoachStudioCard<M>(
+  h: ThemedH<M>,
+  model: WorkoutModel.WorkoutModelState,
+  mapMsg: (msg: WorkoutModel.WorkoutMessage) => M,
+) {
+  const t = h.reads.theme;
+  const cfg = model.coachCharacter;
+  const baseLabel = Coach.COACH_MODEL_FILES[cfg.baseModel].label;
+  return h.view
+    .style({
+      backgroundColor: t.surfaceRaised,
+      borderRadius: m.radiusSurface,
+      borderWidth: m.hairline,
+      borderColor: t.line,
+      paddingHorizontal: m.spacing * 4,
+      paddingVertical: m.spacing * 4,
+      gap: m.spacing * 3,
+    })
+    .children(
+      h.view
+        .style({
+          flexDirection: 'row',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          gap: m.spacing * 2,
+        })
+        .children(
+          h.view
+            .style({ flexDirection: 'row', alignItems: 'center', gap: m.spacing * 2 })
+            .children(
+              icon(h, { icon: Sparkles, size: m.spacing * 5, color: t.accent }),
+              Typography.h3(h).children('Fond Coach'),
+            ),
+          badge(h, { variant: 'outline', label: baseLabel }),
+        ),
+      Typography.muted(h).children(
+        `Hair: ${cfg.hairStyle} · Top: ${cfg.topStyle} · Gear: ${cfg.headgear}/${cfg.wristgear}`,
+      ),
+      button(h, {
+        label: 'Customize coach',
+        variant: 'secondary',
+        size: 'sm',
+        icon: Sparkles,
+        onPress: mapMsg(Message.ToggledCoachCreatorSheet({ open: true })),
+      }),
+    );
+}
+
 export function nativeSettingsTab<M>(
   h: ThemedH<M>,
   model: WorkoutModel.WorkoutModelState,
@@ -488,6 +538,7 @@ export function nativeSettingsTab<M>(
                 h.view
                   .style({ flex: 1, gap: m.spacing * 4 })
                   .children(
+                    renderCoachStudioCard(h, model, mapMsg),
                     renderAppleHealthCard(h, model, mapMsg),
                     renderPersonalMetrics(h, model, mapMsg),
                   ),
@@ -498,6 +549,7 @@ export function nativeSettingsTab<M>(
           : h.view
               .style({ gap: m.spacing * 5 })
               .children(
+                renderCoachStudioCard(h, model, mapMsg),
                 renderAppleHealthCard(h, model, mapMsg),
                 renderPersonalMetrics(h, model, mapMsg),
                 renderGoalsSection(h, model, derived, mapMsg),
@@ -507,6 +559,9 @@ export function nativeSettingsTab<M>(
 
   return {
     content,
-    overlays: [model.weightSheetOpen && nativeWeightSheet(h, model, mapMsg)],
+    overlays: [
+      model.weightSheetOpen && nativeWeightSheet(h, model, mapMsg),
+      model.coachCreatorSheetOpen && nativeCoachCreatorSheet(h, model, mapMsg),
+    ],
   };
 }

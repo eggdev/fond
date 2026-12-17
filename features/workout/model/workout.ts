@@ -11,15 +11,23 @@ import * as Helpers from '@features/workout/model/workout-helpers';
 import * as Queries from '@features/workout/model/workout-queries';
 import * as WorkoutSync from '@features/workout/model/workout-sync';
 import type { Update } from '@repo/application/ui/update';
+import * as CoachCharacter from '@repo/workout/types/coach-character';
 import type { LiveWorkoutState } from '@repo/workout/types/workout';
 import * as WorkoutTypes from '@repo/workout/types/workout';
+import * as CoachStorage from '@repo/workout/ui/coach-character-storage';
 import * as HealthBridge from '@repo/workout/ui/health-bridge';
 import * as PlaybackReducer from '@repo/workout/ui/playback-reducer';
 import { Option, Schema, Stream } from 'effect';
 import { Command, Component, Subscription, UiSchema } from 'effect/ui';
 
-export const ViewMode = Schema.Literals(['today', 'player', 'streak', 'gear', 'settings']);
+export const ViewMode = Schema.Literals(['today', 'player', 'streak', 'gear', 'settings', 'coach']);
 export type ViewMode = typeof ViewMode.Type;
+
+export const CoachCreatorTabSchema = Schema.Literals(['body', 'hair', 'outfit', 'gear', 'motion']);
+export type CoachCreatorTab = typeof CoachCreatorTabSchema.Type;
+
+export const CoachPreviewMotionSchema = Schema.Literals(['squat', 'ride', 'plank']);
+export type CoachPreviewMotion = typeof CoachPreviewMotionSchema.Type;
 
 export const AgentChatEntrySchema = Schema.Struct({
   id: Schema.String,
@@ -77,6 +85,10 @@ export const Model = Schema.Struct({
   weightSheetOpen: Schema.Boolean,
   weightInput: Schema.String,
   targetWeightInput: Schema.String,
+  coachCharacter: CoachCharacter.CoachCharacterConfigSchema,
+  coachCreatorTab: CoachCreatorTabSchema,
+  coachPreviewMotion: CoachPreviewMotionSchema,
+  coachCreatorSheetOpen: Schema.Boolean,
 });
 export type WorkoutModelState = typeof Model.Type;
 
@@ -186,6 +198,13 @@ export const Message = UiSchema.TaggedEnum({
   UpdatedWeightInput: { text: Schema.String },
   UpdatedTargetWeightInput: { text: Schema.String },
   SubmittedWeight: {},
+  UpdatedCoachCharacter: {
+    config: CoachCharacter.CoachCharacterConfigSchema,
+    notice: Schema.optional(Schema.String),
+  },
+  SelectedCoachCreatorTab: { tab: CoachCreatorTabSchema },
+  SelectedCoachPreviewMotion: { motion: CoachPreviewMotionSchema },
+  ToggledCoachCreatorSheet: { open: Schema.Boolean },
 });
 export type WorkoutMessage = typeof Message.Type;
 
@@ -271,6 +290,10 @@ export const workoutLogic = {
       weightSheetOpen: false,
       weightInput: '',
       targetWeightInput: '',
+      coachCharacter: CoachStorage.loadCoachCharacter(),
+      coachCreatorTab: 'body',
+      coachPreviewMotion: 'squat',
+      coachCreatorSheetOpen: false,
     }).run(
       CmdLoadContext.LoadWorkoutContextCommand.make(
         $.props.initialDate === undefined ? {} : { overrideDate: $.props.initialDate },
@@ -1040,5 +1063,31 @@ export const workoutLogic = {
         errorMessage: null,
       });
     },
+
+    UpdatedCoachCharacter: (
+      $: Context,
+      { config, notice }: typeof Message.cases.UpdatedCoachCharacter.Type,
+    ) => {
+      const saved = CoachStorage.saveCoachCharacter(config);
+      return $.evolve({
+        coachCharacter: saved,
+        ...(notice === undefined ? {} : { statusNotice: notice }),
+      });
+    },
+
+    SelectedCoachCreatorTab: (
+      $: Context,
+      { tab }: typeof Message.cases.SelectedCoachCreatorTab.Type,
+    ) => $.evolve({ coachCreatorTab: tab }),
+
+    SelectedCoachPreviewMotion: (
+      $: Context,
+      { motion }: typeof Message.cases.SelectedCoachPreviewMotion.Type,
+    ) => $.evolve({ coachPreviewMotion: motion }),
+
+    ToggledCoachCreatorSheet: (
+      $: Context,
+      { open }: typeof Message.cases.ToggledCoachCreatorSheet.Type,
+    ) => $.evolve({ coachCreatorSheetOpen: open }),
   },
 };

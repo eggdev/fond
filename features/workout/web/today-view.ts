@@ -244,6 +244,13 @@ function renderTodayStatusRow<M>(
           onPress: mapMsg(Message.ToggledQuickActions({ open: true })),
         }),
         button(h, {
+          label: 'Coach',
+          variant: 'secondary',
+          size: 'sm',
+          icon: Sparkles,
+          onPress: mapMsg(Message.SwitchedView({ mode: 'coach' })),
+        }),
+        button(h, {
           label: 'Gear & streak',
           variant: 'secondary',
           size: 'sm',
@@ -321,6 +328,7 @@ function renderDesktopPreviewCard<M>(
           step,
           paused: false,
           preloadSteps: Helpers.adjacentPreviewSteps(exerciseSteps, previewIndex),
+          onCustomizeCoach: mapMsg(Message.SwitchedView({ mode: 'coach' })),
         }),
         h.div.class('flex items-center justify-between gap-3').children(
           h.div
