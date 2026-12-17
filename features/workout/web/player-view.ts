@@ -359,7 +359,7 @@ export function playerView<M>(
 
   return h.main
     .class(
-      '@container mx-auto flex w-full max-w-4xl flex-col gap-5 px-4 pt-4 pb-28 @xl:px-6 @xl:pt-6 @4xl:pb-6',
+      '@container mx-auto flex w-full flex-col gap-5 px-4 pt-4 pb-28 @xl:px-6 @xl:pt-6 @4xl:pb-6',
     )
     .children(
       audioCoachRegion(h, {
@@ -390,20 +390,24 @@ export function playerView<M>(
         todayWorkout !== null &&
         renderPlayerAdjustDrawer(h, model, todayWorkout.id, mapMsg),
       h.div
-        .class('grid grid-cols-1 gap-6 @4xl:grid-cols-2 @4xl:items-start')
+        .class('grid grid-cols-1 gap-6 @4xl:grid-cols-12 @4xl:items-start')
         .children(
-          renderPlayerStage(h, currentStep, paused),
-          renderPlayerDetails(
-            h,
-            live,
-            currentStep,
-            nextStep,
-            remainingSec,
-            primary,
-            model,
-            derived,
-            mapMsg,
-          ),
+          h.div.class('@4xl:col-span-7').children(renderPlayerStage(h, currentStep, paused)),
+          h.div
+            .class('@4xl:col-span-5')
+            .children(
+              renderPlayerDetails(
+                h,
+                live,
+                currentStep,
+                nextStep,
+                remainingSec,
+                primary,
+                model,
+                derived,
+                mapMsg,
+              ),
+            ),
         ),
     );
 }

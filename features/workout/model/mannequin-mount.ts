@@ -217,7 +217,12 @@ export const mannequinCanvasMount = Mount.make(
           return;
         }
         drag = { id: event.pointerId, startX: event.clientX, startYaw: yaw };
-        node.setPointerCapture(event.pointerId);
+        node.style.cursor = 'grabbing';
+        try {
+          node.setPointerCapture(event.pointerId);
+        } catch {
+          // Synthetic pointer events in tests may not have an active pointer id.
+        }
       };
       const onPointerMove = (event: PointerEvent) => {
         if (drag === null || drag.id !== event.pointerId) {
@@ -225,13 +230,19 @@ export const mannequinCanvasMount = Mount.make(
         }
         const width = Math.max(120, node.getBoundingClientRect().width || 320);
         yaw = FigureGeometry.orbitYaw(drag.startYaw, event.clientX - drag.startX, width);
-        if (currentArgs.paused || reducedMotionQuery?.matches === true) {
-          drawAt(elapsedS);
-        }
+        drawAt(elapsedS);
       };
       const onPointerUp = (event: PointerEvent) => {
         if (drag?.id === event.pointerId) {
           drag = null;
+          node.style.cursor = 'grab';
+          try {
+            if (node.hasPointerCapture(event.pointerId)) {
+              node.releasePointerCapture(event.pointerId);
+            }
+          } catch {
+            // Ignore capture release errors on synthetic pointer events.
+          }
         }
       };
 

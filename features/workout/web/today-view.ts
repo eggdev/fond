@@ -316,7 +316,7 @@ function renderDesktopPreviewCard<M>(
   return WebCard.card(h, { flat: true, size: 'sm', className: 'w-full' }).children(
     WebCard.cardContent(h, { size: 'sm' }).children(
       h.div.class('flex flex-col gap-3 pt-4').children(
-        mannequinStage(h, { step, paused: false, compact: true }),
+        mannequinStage(h, { step, paused: false }),
         h.div.class('flex items-center justify-between gap-3').children(
           h.div
             .class('min-w-0 flex-1')
@@ -378,7 +378,7 @@ function renderTodayBody<M>(
   }
 
   const leftColumn = h.div
-    .class('flex min-w-0 flex-col gap-5 @4xl:sticky @4xl:top-6')
+    .class('flex min-w-0 flex-col gap-5 @4xl:sticky @4xl:top-6 @4xl:col-span-7')
     .children(
       todayWorkout !== null &&
         WebCard.card(h, { flat: true, size: 'sm', className: 'w-full' }).children(
@@ -416,7 +416,7 @@ function renderTodayBody<M>(
     );
 
   const rightColumn = h.div
-    .class('flex min-w-0 flex-col gap-5')
+    .class('flex min-w-0 flex-col gap-5 @4xl:col-span-5')
     .children(renderTodayList(h, derived, mapMsg));
 
   return h.div.class('flex min-w-0 flex-col gap-5 pt-4').children(
@@ -433,7 +433,7 @@ function renderTodayBody<M>(
         description: model.statusNotice,
       }),
     h.div
-      .class('grid grid-cols-1 items-start gap-6 @4xl:grid-cols-2')
+      .class('grid grid-cols-1 items-start gap-6 @4xl:grid-cols-12')
       .children(leftColumn, rightColumn),
   );
 }

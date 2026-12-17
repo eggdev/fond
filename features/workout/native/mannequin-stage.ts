@@ -1,15 +1,53 @@
 import * as Native from '@effect/ui-native/Native';
 import * as StageModel from '@features/workout/model/mannequin-native-model';
+import * as NativeMotion from '@repo/design-system/ui/native-motion';
 import * as NativeTokens from '@repo/design-system/ui/native-tokens';
 import { badge } from '@repo/design-system/ui/native/badge';
 import { button } from '@repo/design-system/ui/native/button';
 import * as Theme from '@repo/design-system/ui/native/theme';
 import * as Typography from '@repo/design-system/ui/native/typography';
 import type { PlaybackStep } from '@repo/workout/types/workout';
+import * as FigureGeometry from '@repo/workout/ui/mannequin-figure-geometry';
 import { Component } from 'effect/ui';
 import { RotateCw } from 'lucide';
 
 const { nativeMetrics: m } = NativeTokens;
+
+function resolveStageDimensions(
+  theme: {
+    readonly isWide?: boolean;
+    readonly viewportWidth?: number;
+    readonly viewportHeight?: number;
+  },
+  compact: boolean,
+  size: StageModel.StageSize | undefined,
+): { readonly width: number; readonly height: number } {
+  const mode: StageModel.StageSize = size ?? (compact ? 'compact' : 'default');
+  if (theme.isWide === true) {
+    const vw = theme.viewportWidth ?? 1280;
+    const vh = theme.viewportHeight ?? 720;
+    if (mode === 'fullscreen') {
+      const maxWidth = Math.round(vw * 0.56);
+      const maxHeight = Math.round(vh * 0.68);
+      const height = Math.max(m.spacing * 88, Math.min(maxHeight, Math.round(maxWidth * 0.75)));
+      return { width: Math.round(height * (4 / 3)), height };
+    }
+    if (mode === 'hero') {
+      const maxWidth = Math.round(vw * 0.48);
+      const maxHeight = Math.round(vh * 0.56);
+      const height = Math.max(m.spacing * 78, Math.min(maxHeight, Math.round(maxWidth * 0.75)));
+      return { width: Math.round(height * (4 / 3)), height };
+    }
+    if (mode === 'compact') {
+      return { width: m.spacing * 80, height: m.spacing * 60 };
+    }
+    return { width: m.spacing * 96, height: m.spacing * 72 };
+  }
+  if (mode === 'compact') {
+    return { width: m.spacing * 60, height: m.spacing * 40 };
+  }
+  return { width: m.spacing * 72, height: m.spacing * 48 };
+}
 
 function svgBrush<T>(value: T, processColor: (value: T) => unknown) {
   if (value === null || value === undefined || value === 'none') {
@@ -58,11 +96,15 @@ const NativeMannequinStageComponent = Native.component({
         h.props.clipKey,
         model.loadedKey,
         model.tick,
-        model.cameraIndex,
+        model.yawDeg,
       );
-      const compact = h.props.compact === true;
-      const svgWidth = compact ? m.spacing * 60 : m.spacing * 72;
-      const svgHeight = compact ? m.spacing * 40 : m.spacing * 48;
+      const { width: svgWidth, height: svgHeight } = resolveStageDimensions(
+        t,
+        h.props.compact === true,
+        h.props.size,
+      );
+      const angleDeg = FigureGeometry.normalizeOrbitYaw(model.yawDeg);
+      const orbitLabel = model.hasCustomYaw ? `Drag 360° · ${angleDeg}°` : 'Drag 360°';
 
       return h.view
         .style({
@@ -80,6 +122,7 @@ const NativeMannequinStageComponent = Native.component({
               justifyContent: 'space-between',
               paddingHorizontal: m.spacing * 3,
               paddingTop: m.spacing * 2,
+              gap: m.spacing * 2,
             })
             .children(
               badge(h, {
@@ -88,14 +131,23 @@ const NativeMannequinStageComponent = Native.component({
                 label: h.props.badgeLabel ?? (h.props.isRide ? 'Peloton' : '3D form'),
               }),
               entries !== null &&
-                button(h, {
-                  label: 'Rotate',
-                  accessibleName: 'Rotate view',
-                  variant: 'ghost',
-                  size: 'sm',
-                  icon: RotateCw,
-                  onPress: StageModel.StageMessage.RotatedCamera(),
-                }),
+                h.view
+                  .style({
+                    flexDirection: 'row',
+                    alignItems: 'center',
+                    gap: m.spacing * 2,
+                  })
+                  .children(
+                    Typography.muted(h).children(orbitLabel),
+                    button(h, {
+                      label: 'Rotate',
+                      accessibleName: 'Rotate view',
+                      variant: 'ghost',
+                      size: 'sm',
+                      icon: RotateCw,
+                      onPress: StageModel.StageMessage.RotatedCamera(),
+                    }),
+                  ),
             ),
           entries === null
             ? h.view
@@ -112,21 +164,30 @@ const NativeMannequinStageComponent = Native.component({
                       : 'Follow spoken cues and form notes below.',
                   ),
                 )
-            : h.view
+            : NativeMotion.orbitPan(h, {
+                onStart: (g) => StageModel.StageMessage.OrbitStarted({ startDx: g.dx }),
+                onMove: (g) => StageModel.StageMessage.OrbitMoved({ dx: g.dx, width: svgWidth }),
+                onEnd: StageModel.StageMessage.OrbitEnded(),
+                onCancel: StageModel.StageMessage.OrbitEnded(),
+              })
                 .style({
                   height: svgHeight,
                   alignItems: 'center',
                   justifyContent: 'center',
                   paddingBottom: m.spacing * 2,
                 })
+                .prop('accessible', true)
+                .prop('accessibilityRole', 'adjustable')
+                .prop(
+                  'accessibilityLabel',
+                  `${h.props.title} 3D movement demonstration. Drag left or right to rotate 360 degrees.`,
+                )
                 .children(
                   mannequinSvgView
                     .style({ width: svgWidth, height: svgHeight })
                     .prop('bbWidth', svgWidth)
                     .prop('bbHeight', svgHeight)
-                    .prop('accessible', true)
-                    .prop('accessibilityRole', 'image')
-                    .prop('accessibilityLabel', `${h.props.title} 3D movement demonstration`)
+                    .prop('pointerEvents', 'none')
                     .children(
                       entries.map((entry, idx) =>
                         mannequinPathView
@@ -150,11 +211,13 @@ export function nativeMannequinStage<M>(
     readonly step: PlaybackStep;
     readonly paused: boolean;
     readonly compact?: boolean;
+    readonly size?: StageModel.StageSize;
     readonly badgeLabel?: string;
   },
 ) {
   const props = StageModel.buildStageProps(options.step, options.paused, {
     ...(options.compact === undefined ? {} : { compact: options.compact }),
+    ...(options.size === undefined ? {} : { size: options.size }),
     ...(options.badgeLabel === undefined ? {} : { badgeLabel: options.badgeLabel }),
   });
   return NativeMannequinStageComponent(h, {

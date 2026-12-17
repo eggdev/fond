@@ -22,11 +22,9 @@ export const STAGE_HEIGHT = 240;
 const FRAME_MS = 66;
 const EMPTY_BASE_POSES: BasePoses = {};
 
-const CAMERA_ANGLES = [
-  Skeleton.CAMERA_YAW.three_quarter,
-  Skeleton.CAMERA_YAW.side,
-  Skeleton.CAMERA_YAW.front,
-] as const;
+export type StageSize = 'compact' | 'default' | 'hero' | 'fullscreen';
+
+const ROTATE_STEP_DEG = 90;
 
 export type MannequinPathEntry = {
   readonly d: string;
@@ -149,7 +147,7 @@ export function renderNativeMannequinPaths(
   clipKey: string,
   loadedKey: string | null,
   tick: number,
-  cameraIndex: number,
+  yawDeg: number,
 ): ReadonlyArray<MannequinPathEntry> | null {
   if (loadedKey !== clipKey) {
     return null;
@@ -158,14 +156,12 @@ export function renderNativeMannequinPaths(
   if (!clip) {
     return null;
   }
-  const yaw =
-    CAMERA_ANGLES[cameraIndex % CAMERA_ANGLES.length] ?? Skeleton.CAMERA_YAW.three_quarter;
   const elapsedS = (tick * FRAME_MS) / 1000;
   const pose = clip.poseAt(elapsedS);
   const scene = clip.sceneAt(elapsedS);
   const frame = FigureRender.buildMannequinFrame({
     pose,
-    yaw,
+    yaw: yawDeg,
     scene,
     width: STAGE_WIDTH,
     height: STAGE_HEIGHT,
@@ -273,19 +269,26 @@ export const StageProps = Schema.Struct({
   rideCadenceHi: Schema.Number,
   rideEffort: Schema.String,
   compact: Schema.optional(Schema.Boolean),
+  size: Schema.optional(Schema.Literals(['compact', 'default', 'hero', 'fullscreen'])),
   badgeLabel: Schema.optional(Schema.String),
 });
 
 export const StageModel = Schema.Struct({
   loadedKey: Schema.NullOr(Schema.String),
   tick: Schema.Int,
-  cameraIndex: Schema.Int,
+  yawDeg: Schema.Number,
+  dragStartYaw: Schema.NullOr(Schema.Number),
+  dragStartDx: Schema.Number,
+  hasCustomYaw: Schema.Boolean,
 });
 
 export const StageMessage = UiSchema.TaggedEnum({
   ClipLoaded: { clipKey: Schema.String, loaded: Schema.Boolean },
   Ticked: {},
   RotatedCamera: {},
+  OrbitStarted: { startDx: Schema.Number },
+  OrbitMoved: { dx: Schema.Number, width: Schema.Number },
+  OrbitEnded: {},
 });
 
 export const stageDefinition = {
@@ -298,13 +301,26 @@ export const stageDefinition = {
 const Definition = Component.define(stageDefinition);
 type Context = Update<typeof Definition>;
 
+function defaultYawForClip(clipKey: string): number {
+  const clip = clipCache.get(clipKey);
+  if (!clip) {
+    return Skeleton.CAMERA_YAW.three_quarter;
+  }
+  return Skeleton.CAMERA_YAW[clip.camera] ?? Skeleton.CAMERA_YAW.three_quarter;
+}
+
 export const stageLogic = {
   init: Definition.init(($) => {
     const alreadyLoaded = clipCache.has($.props.clipKey);
     const base = $.set({
       loadedKey: alreadyLoaded ? $.props.clipKey : null,
       tick: 0,
-      cameraIndex: 0,
+      yawDeg: alreadyLoaded
+        ? defaultYawForClip($.props.clipKey)
+        : Skeleton.CAMERA_YAW.three_quarter,
+      dragStartYaw: null,
+      dragStartDx: 0,
+      hasCustomYaw: false,
     });
     return alreadyLoaded
       ? base
@@ -334,10 +350,35 @@ export const stageLogic = {
   ]),
   update: {
     ClipLoaded: ($: Context, { clipKey, loaded }: typeof StageMessage.cases.ClipLoaded.Type) =>
-      loaded ? $.evolve({ loadedKey: clipKey, tick: 0 }) : $.model,
+      loaded
+        ? $.evolve({
+            loadedKey: clipKey,
+            tick: 0,
+            yawDeg: $.model.hasCustomYaw ? $.model.yawDeg : defaultYawForClip(clipKey),
+          })
+        : $.model,
     Ticked: ($: Context) => $.evolve({ tick: $.model.tick + 1 }),
     RotatedCamera: ($: Context) =>
-      $.evolve({ cameraIndex: ($.model.cameraIndex + 1) % CAMERA_ANGLES.length }),
+      $.evolve({
+        yawDeg: FigureGeometry.normalizeOrbitYaw($.model.yawDeg + ROTATE_STEP_DEG),
+        dragStartYaw: null,
+        dragStartDx: 0,
+        hasCustomYaw: true,
+      }),
+    OrbitStarted: ($: Context, { startDx }: typeof StageMessage.cases.OrbitStarted.Type) =>
+      $.evolve({
+        dragStartYaw: $.model.yawDeg,
+        dragStartDx: startDx,
+        hasCustomYaw: true,
+      }),
+    OrbitMoved: ($: Context, { dx, width }: typeof StageMessage.cases.OrbitMoved.Type) => {
+      const baseYaw = $.model.dragStartYaw ?? $.model.yawDeg;
+      return $.evolve({
+        yawDeg: FigureGeometry.orbitYaw(baseYaw, dx - $.model.dragStartDx, width),
+        hasCustomYaw: true,
+      });
+    },
+    OrbitEnded: ($: Context) => $.evolve({ dragStartYaw: null, dragStartDx: 0 }),
   },
 };
 
@@ -361,7 +402,11 @@ function stepSideFor(step: PlaybackStep): StageSide {
 export function buildStageProps(
   step: PlaybackStep,
   paused: boolean,
-  extras?: { readonly compact?: boolean; readonly badgeLabel?: string },
+  extras?: {
+    readonly compact?: boolean;
+    readonly size?: StageSize;
+    readonly badgeLabel?: string;
+  },
 ): typeof StageProps.Type {
   const isRide = step.rideTarget !== undefined;
   const mode = stepModeFor(step);
@@ -391,6 +436,7 @@ export function buildStageProps(
     rideCadenceHi,
     rideEffort,
     ...(extras?.compact === undefined ? {} : { compact: extras.compact }),
+    ...(extras?.size === undefined ? {} : { size: extras.size }),
     ...(extras?.badgeLabel === undefined ? {} : { badgeLabel: extras.badgeLabel }),
   };
 }

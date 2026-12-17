@@ -303,6 +303,7 @@ export function nativePlayerView<M>(
         nativeMannequinStage(h, {
           step: currentStep,
           paused: live.status === 'paused',
+          size: isWide ? 'fullscreen' : 'default',
         }),
       );
 
@@ -379,7 +380,7 @@ export function nativePlayerView<M>(
                 gap: m.spacing * 6,
               })
               .children(
-                h.view.style({ flex: 1.15, justifyContent: 'center' }).children(mannequin),
+                h.view.style({ flex: 1.6, justifyContent: 'center' }).children(mannequin),
                 h.view
                   .style({ flex: 1, justifyContent: 'space-between', gap: m.spacing * 4 })
                   .children(stepFocus, playerDock),

@@ -2,6 +2,7 @@ import { expect, test } from 'bun:test';
 
 import * as FitnessFiles from '@repo/workout/runtime/fitness-files.server';
 import type { BasePoses, MotionFile } from '@repo/workout/types/mannequin-core';
+import * as FigureGeometry from '@repo/workout/ui/mannequin-figure-geometry';
 import * as FigureRender from '@repo/workout/ui/mannequin-figure-render';
 import * as RideTrack from '@repo/workout/ui/mannequin-ride-track';
 import * as Skeleton from '@repo/workout/ui/mannequin-skeleton';
@@ -59,4 +60,14 @@ test('peloton ride track drives live RPM continuously and produces valid rider p
 
   const pose = Skeleton.RIDER.pose(track.stateAt(200));
   expect(pose.head[1]).toBeGreaterThan(pose.pelvis[1]);
+});
+
+test('orbit drag rotates a full 360 degrees across stage width and normalizes angles', () => {
+  const start = Skeleton.CAMERA_YAW.three_quarter;
+  const fullSpinLeft = FigureGeometry.orbitYaw(start, -400, 400);
+  expect(fullSpinLeft - start).toBe(360);
+  const fullSpinRight = FigureGeometry.orbitYaw(start, 400, 400);
+  expect(start - fullSpinRight).toBe(360);
+  expect(FigureGeometry.normalizeOrbitYaw(-45)).toBe(315);
+  expect(FigureGeometry.normalizeOrbitYaw(405)).toBe(45);
 });

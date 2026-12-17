@@ -52,7 +52,7 @@ export function mannequinStage<M>(
     );
   }
 
-  const heightClass = compact ? 'h-60' : 'h-72 @xl:h-96';
+  const heightClass = compact ? 'h-60' : 'h-80 @xl:h-112 @3xl:h-128';
 
   return WebCard.card(h, { flat: true, className: 'w-full' }).children(
     h.div.class('relative flex flex-col gap-2 p-3').children(
@@ -61,7 +61,7 @@ export function mannequinStage<M>(
           variant: isRide ? 'primary' : 'secondary',
           label: isRide ? 'Peloton live demo' : '3D form demo',
         }),
-        Typography.small(h).children('Drag to rotate'),
+        Typography.small(h).children('Drag to rotate 360°'),
       ),
       h.canvas
         .attr('aria-label', `${step.title} movement demonstration`)

@@ -30,7 +30,7 @@ const TORSO_SHOULDER_RAISE_M = 0.03;
 const TORSO_DEPTH_BIAS_M = 0.05;
 const FACE_MARK_AT = 0.6;
 const FACE_MARK_FADE: readonly [number, number] = [-0.15, 0.05];
-export const ORBIT_DEG_PER_WIDTH = 180;
+export const ORBIT_DEG_PER_WIDTH = 360;
 const PIECE_M = 0.2;
 const PIECE_MIN_WIDTH_M = 0.03;
 
@@ -89,6 +89,10 @@ function meanZ(list: ReadonlyArray<Vec3>): number {
 
 export function orbitYaw(startDeg: number, dxPx: number, widthPx: number): number {
   return startDeg - (dxPx / Math.max(1, widthPx)) * ORBIT_DEG_PER_WIDTH;
+}
+
+export function normalizeOrbitYaw(yawDeg: number): number {
+  return ((Math.round(yawDeg) % 360) + 360) % 360;
 }
 
 export function bodyParts(

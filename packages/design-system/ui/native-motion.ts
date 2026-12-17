@@ -1,4 +1,7 @@
-import { Animation, LayoutAnimation } from '@effect/ui-native/kit';
+import type { Gesture } from '@effect/ui-native/kit';
+import { Animation, LayoutAnimation, Pan } from '@effect/ui-native/kit';
+import type * as Native from '@effect/ui-native/Native';
+import type * as View from 'effect/ui/View';
 
 const easeOutCubic = (t: number) => 1 - (1 - t) ** 3;
 
@@ -109,5 +112,32 @@ export function easeOutEnter(options: {
   return Animation.style({ opacity: 1, transform: [{ translateY: 0 }] }, timing, {
     opacity: 0,
     transform: [{ translateY: y }],
+  });
+}
+
+/**
+ * Horizontal pan container for smooth 360° touch dragging on 3D stages without
+ * fighting parent vertical scroll containers.
+ */
+export function orbitPan<M>(
+  h: { readonly view: Native.ViewElement<M, never, Native.ViewEvents, 'view'> },
+  options: {
+    readonly onStart?: View.Handler<NoInfer<M>, Gesture> | undefined;
+    readonly onMove?: View.Handler<NoInfer<M>, Gesture> | undefined;
+    readonly onEnd?: View.Handler<NoInfer<M>, Gesture> | undefined;
+    readonly onCancel?: View.Handler<NoInfer<M>, Gesture> | undefined;
+  },
+) {
+  return Pan(h, {
+    props: {
+      axis: 'x',
+      threshold: 4,
+      cancelable: false,
+      blockNative: true,
+    },
+    ...(options.onStart === undefined ? {} : { onStart: options.onStart }),
+    ...(options.onMove === undefined ? {} : { onMove: options.onMove }),
+    ...(options.onEnd === undefined ? {} : { onEnd: options.onEnd }),
+    ...(options.onCancel === undefined ? {} : { onCancel: options.onCancel }),
   });
 }

@@ -83,6 +83,7 @@ function renderPreviewStage<M>(
       step,
       paused: false,
       compact,
+      size: compact ? 'compact' : 'hero',
       badgeLabel: `Preview ${previewIndex + 1}/${totalExercises}`,
     }),
     h.view
@@ -318,17 +319,17 @@ function renderDesktopToday<M>(
     .style({
       flex: 1,
       flexDirection: 'row',
-      paddingHorizontal: m.spacing * 7,
-      paddingTop: m.spacing * 5,
-      paddingBottom: m.spacing * 5,
-      gap: m.spacing * 6,
+      paddingHorizontal: m.spacing * 6,
+      paddingTop: m.spacing * 4,
+      paddingBottom: m.spacing * 4,
+      gap: m.spacing * 5,
     })
     .children(
       h.scroll
         .prop('keyboardShouldPersistTaps', 'handled')
-        .style({ flex: 1.15 })
+        .style({ flex: 1.75 })
         .children(
-          h.view.style({ gap: m.spacing * 4, paddingBottom: m.spacing * 4 }).children(
+          h.view.style({ gap: m.spacing * 3, paddingBottom: m.spacing * 3 }).children(
             h.view
               .style({
                 flexDirection: 'row',
