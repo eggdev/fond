@@ -3,7 +3,7 @@ import type { DerivedWorkoutView } from '@features/workout/model/workout-derive'
 import * as Helpers from '@features/workout/model/workout-helpers';
 import { nativeAddGearSheet } from '@features/workout/native/gear-add-sheet';
 import { nativeGearEditorSheet } from '@features/workout/native/gear-editor-sheet';
-import { nativeDestinations } from '@features/workout/native/nav';
+import * as Nav from '@features/workout/native/nav';
 import * as NativeRack from '@repo/design-system/ui/native-rack';
 import * as NativeTokens from '@repo/design-system/ui/native-tokens';
 import * as NativeAlert from '@repo/design-system/ui/native/alert';
@@ -263,13 +263,22 @@ export function nativeGearView<M>(
       ? null
       : (gearList.find((entry) => entry.item === model.editingGearItem) ?? null);
 
+  const isWide = h.reads.theme.isWide === true;
+  const rackPairs: [Helpers.GearDisplayEntry, Helpers.GearDisplayEntry | undefined][] = [];
+  for (let i = 0; i < activeRacks.length; i += 2) {
+    const left = activeRacks[i];
+    if (left !== undefined) {
+      rackPairs.push([left, activeRacks[i + 1]]);
+    }
+  }
+
   const content = h.scroll
     .prop('keyboardShouldPersistTaps', 'handled')
     .style({ flex: 1 })
     .children(
       h.view
         .style({
-          paddingHorizontal: m.spacing * 5,
+          paddingHorizontal: isWide ? m.spacing * 7 : m.spacing * 5,
           paddingTop: m.spacing * 4,
           paddingBottom: m.spacing * 6,
           gap: m.spacing * 4,
@@ -316,7 +325,23 @@ export function nativeGearView<M>(
                 }),
               })
             : h.view.style({ gap: m.spacing * 3.5 }).children(
-                ...activeRacks.map((gear) => renderPhysicalRackCard(h, gear, mapMsg)),
+                ...(isWide
+                  ? rackPairs.map(([left, right], rowIndex) =>
+                      h.view
+                        .key(`wide-rack-row-${rowIndex}`)
+                        .style({ flexDirection: 'row', gap: m.spacing * 3.5 })
+                        .children(
+                          h.view
+                            .style({ flex: 1 })
+                            .children(renderPhysicalRackCard(h, left, mapMsg)),
+                          right === undefined
+                            ? h.view.style({ flex: 1 })
+                            : h.view
+                                .style({ flex: 1 })
+                                .children(renderPhysicalRackCard(h, right, mapMsg)),
+                        ),
+                    )
+                  : activeRacks.map((gear) => renderPhysicalRackCard(h, gear, mapMsg))),
                 renderActiveAccessories(h, activeAccessories, mapMsg),
                 availableCount > 0 &&
                   button(h, {
@@ -333,7 +358,8 @@ export function nativeGearView<M>(
   return screen(h).children(
     Workspace.workspace(h, {
       name: 'Fond',
-      destinations: nativeDestinations('gear', mapMsg),
+      destinations: Nav.nativeDestinations('gear', mapMsg),
+      quickAction: Nav.nativeQuickAction(model.quickActionsOpen, mapMsg),
       content,
     }),
     editingGear !== null && nativeGearEditorSheet(h, model, editingGear, mapMsg),

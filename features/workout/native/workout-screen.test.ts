@@ -167,8 +167,18 @@ test('native Today screen renders empty state, filters exercises, opens detail, 
         expect(play.root.all(control('Sore calf'))).toHaveLength(1);
         yield* play.fire(control('Close'), 'press', {});
 
-        // Search opens on demand from the bottom dock.
-        yield* play.fire(control('Filter exercises'), 'press', {});
+        // Quick actions orb opens Fond Agent chat & actions consistently from Today.
+        expect(play.root.all(control('Quick actions'))).toHaveLength(1);
+        yield* play.fire(control('Quick actions'), 'press', {});
+        yield* play.expect(Locator.text('Fond Agent')).toExist();
+        yield* play.expect(Locator.text('Track meal')).toExist();
+        yield* play.expect(Locator.text('Add grocery purchase')).toExist();
+        yield* play.expect(Locator.text('Add recipe')).toExist();
+        yield* play.fire(control('Track lunch'), 'press', {});
+        yield* play.expect(Locator.text('Meal logged')).toExist();
+
+        // Triggering Find exercise from Quick Actions opens the inline exercise filter bar.
+        yield* play.fire(control('Find exercise'), 'press', {});
         yield* play.fire(control('Filter exercises'), 'input', { value: 'goblet' });
         yield* play.fire(control('Goblet Squat'), 'press', {});
         yield* play.expect(Locator.text('Drive knees out and keep chest tall')).toExist();
@@ -191,10 +201,12 @@ test('native Today screen renders empty state, filters exercises, opens detail, 
         yield* play.expect(Locator.text('Weekly rhythm')).toExist();
         yield* play.expect(Locator.text('Milestones')).toExist();
         yield* play.expect(Locator.text('First Rep')).toExist();
+        expect(play.root.all(control('Quick actions'))).toHaveLength(1);
 
         yield* play.fire(control('Gear'), 'press', {});
         yield* play.expect(Locator.text('Tap silhouettes to rack')).toExist();
         yield* play.expect(Locator.text('Machines & accessories')).toExist();
+        expect(play.root.all(control('Quick actions'))).toHaveLength(1);
         expect(play.root.all(control('Filter catalog by Weights'))).toHaveLength(0);
         yield* play.fire(control('Dumbbells 5 lb not racked'), 'press', {});
         expect(play.root.all(control('Dumbbells 5 lb racked'))).toHaveLength(1);
@@ -212,6 +224,7 @@ test('native Today screen renders empty state, filters exercises, opens detail, 
         expect(play.root.all(control('Resistance bands Light racked'))).toHaveLength(1);
 
         yield* play.fire(control('Settings'), 'press', {});
+        expect(play.root.all(control('Quick actions'))).toHaveLength(1);
         yield* play.expect(Locator.text('Apple Health')).toExist();
         yield* play.expect(Locator.text('Personal metrics')).toExist();
         yield* play.expect(Locator.text('Goals & preferences')).toExist();

@@ -21,11 +21,32 @@ import { Command, Component, Subscription, UiSchema } from 'effect/ui';
 export const ViewMode = Schema.Literals(['today', 'player', 'streak', 'gear', 'settings']);
 export type ViewMode = typeof ViewMode.Type;
 
+export const AgentChatEntrySchema = Schema.Struct({
+  id: Schema.String,
+  role: Schema.Literals(['user', 'assistant']),
+  text: Schema.String,
+  tag: Schema.NullOr(Schema.String),
+});
+export type AgentChatEntry = typeof AgentChatEntrySchema.Type;
+
+export const QuickActionIdSchema = Schema.Literals([
+  'add_gear',
+  'adjust_workout',
+  'find_exercise',
+  'log_active_day',
+  'track_meal',
+  'add_grocery',
+  'add_recipe',
+]);
+
 export const Model = Schema.Struct({
   viewMode: ViewMode,
   todayDate: Schema.String,
   query: Schema.String,
   searchOpen: Schema.Boolean,
+  quickActionsOpen: Schema.Boolean,
+  agentDraft: Schema.String,
+  agentMessages: Schema.Array(AgentChatEntrySchema),
   previewIndex: Schema.Int,
   selectedStepId: Schema.NullOr(Schema.String),
   constraintText: Schema.String,
@@ -64,6 +85,13 @@ export const Message = UiSchema.TaggedEnum({
   SwitchedView: { mode: ViewMode },
   UpdatedQuery: { query: Schema.String },
   ToggledSearch: { open: Schema.Boolean },
+  ToggledQuickActions: { open: Schema.Boolean },
+  UpdatedAgentDraft: { text: Schema.String },
+  SubmittedAgentPrompt: {
+    prompt: Schema.optional(Schema.String),
+    queuedWorkoutId: Schema.optional(Schema.String),
+  },
+  TriggeredQuickAction: { actionId: QuickActionIdSchema },
   CycledPreview: { delta: Schema.Int, total: Schema.Int },
   OpenedStep: { id: Schema.String },
   ClosedStep: {},
@@ -210,6 +238,9 @@ export const workoutLogic = {
       todayDate: $.props.initialDate ?? '',
       query: '',
       searchOpen: false,
+      quickActionsOpen: false,
+      agentDraft: '',
+      agentMessages: [],
       previewIndex: 0,
       selectedStepId: null,
       constraintText: '',
@@ -367,10 +398,23 @@ export const workoutLogic = {
       { result, silent }: typeof Message.cases.MutationSettled.Type,
     ) => {
       if (!result.ok) {
+        const messageText = result.message ?? 'Could not update workout.';
+        const errorChat = $.model.quickActionsOpen
+          ? [
+              ...$.model.agentMessages,
+              {
+                id: `a-${$.model.agentMessages.length + 1}`,
+                role: 'assistant' as const,
+                text: messageText,
+                tag: 'Error',
+              },
+            ]
+          : [...$.model.agentMessages];
         return $.evolve({
           busyAction: null,
           errorMessage: result.message,
           statusNotice: null,
+          agentMessages: errorChat,
         });
       }
       const nextLive =
@@ -380,6 +424,21 @@ export const workoutLogic = {
               newSteps: result.updatedSteps,
             })
           : $.model.liveState;
+      const summaryBase = result.message ?? 'Workout updated.';
+      const updatedChat = $.model.quickActionsOpen
+        ? [
+            ...$.model.agentMessages,
+            {
+              id: `a-${$.model.agentMessages.length + 1}`,
+              role: 'assistant' as const,
+              text:
+                result.swaps.length > 0
+                  ? `${summaryBase} (${result.swaps.length} ${result.swaps.length === 1 ? 'swap' : 'swaps'} applied)`
+                  : summaryBase,
+              tag: 'Workout updated',
+            },
+          ]
+        : [...$.model.agentMessages];
       return $.evolve({
         busyAction: null,
         errorMessage: null,
@@ -388,6 +447,7 @@ export const workoutLogic = {
         constraintText: '',
         adjustDrawerOpen: false,
         liveState: nextLive,
+        agentMessages: updatedChat,
       });
     },
 
@@ -829,6 +889,147 @@ export const workoutLogic = {
           goals: nextGoals,
         }).pipe(Command.map((result) => Message.LoadedHealthProfile({ result }))),
       );
+    },
+
+    ToggledQuickActions: ($: Context, { open }: typeof Message.cases.ToggledQuickActions.Type) =>
+      $.evolve({ quickActionsOpen: open, errorMessage: null }),
+
+    UpdatedAgentDraft: ($: Context, { text }: typeof Message.cases.UpdatedAgentDraft.Type) =>
+      $.evolve({ agentDraft: text, errorMessage: null }),
+
+    SubmittedAgentPrompt: (
+      $: Context,
+      { prompt, queuedWorkoutId }: typeof Message.cases.SubmittedAgentPrompt.Type,
+    ) => {
+      const text = (prompt ?? $.model.agentDraft).trim();
+      if (text.length === 0) {
+        return $.model;
+      }
+      const nextId = $.model.agentMessages.length + 1;
+      const userEntry: AgentChatEntry = {
+        id: `u-${nextId}`,
+        role: 'user',
+        text,
+        tag: null,
+      };
+      const intent = Helpers.classifyAgentPrompt(text);
+
+      if (intent === 'adjust_workout' && queuedWorkoutId !== undefined) {
+        return $.evolve({
+          agentDraft: '',
+          agentMessages: [...$.model.agentMessages, userEntry],
+          busyAction: 'adjusting',
+          errorMessage: null,
+        }).run(
+          CmdAdjust.AdjustWorkoutCommand.make({
+            queuedWorkoutId,
+            constraintText: text,
+            ...($.model.liveState === null
+              ? {}
+              : { liveStateJson: JSON.stringify($.model.liveState) }),
+          }).pipe(Command.map((result) => Message.MutationSettled({ result }))),
+        );
+      }
+
+      if (intent === 'open_add_gear') {
+        const reply: AgentChatEntry = {
+          id: `a-${nextId + 1}`,
+          role: 'assistant',
+          text: 'Opening your equipment catalog so you can rack it right away.',
+          tag: 'Gear',
+        };
+        return $.evolve({
+          agentDraft: '',
+          agentMessages: [...$.model.agentMessages, userEntry, reply],
+          quickActionsOpen: false,
+          viewMode: 'gear',
+          addGearOpen: true,
+        });
+      }
+
+      const replyMap: globalThis.Record<
+        Exclude<Helpers.AgentPromptIntent, 'open_add_gear'>,
+        { readonly tag: string; readonly text: string }
+      > = {
+        adjust_workout: {
+          tag: 'Coach',
+          text: 'Queue today’s workout on Today first, then tell me any soreness or time limit and I will adjust it live.',
+        },
+        track_meal: {
+          tag: 'Meal logged',
+          text: `Captured "${text}". Nutrition tracking will sync this straight to your daily intake log as we build out the Kitchen module.`,
+        },
+        add_grocery: {
+          tag: 'Grocery captured',
+          text: `Captured "${text}". Grocery & pantry tracking will sync this into your household list.`,
+        },
+        add_recipe: {
+          tag: 'Recipe saved',
+          text: `Captured "${text}". Recipe library will index ingredients and prep steps here next.`,
+        },
+        general: {
+          tag: 'Fond Agent',
+          text: 'Got it. Tell me how you feel to adjust today’s workout, or tap a Quick Action below to add gear, track a meal, log groceries, or save a recipe.',
+        },
+      };
+      const matched = replyMap[intent];
+      const assistantEntry: AgentChatEntry = {
+        id: `a-${nextId + 1}`,
+        role: 'assistant',
+        text: matched.text,
+        tag: matched.tag,
+      };
+      return $.evolve({
+        agentDraft: '',
+        agentMessages: [...$.model.agentMessages, userEntry, assistantEntry],
+      });
+    },
+
+    TriggeredQuickAction: (
+      $: Context,
+      { actionId }: typeof Message.cases.TriggeredQuickAction.Type,
+    ) => {
+      if (actionId === 'add_gear') {
+        return $.evolve({
+          quickActionsOpen: false,
+          viewMode: 'gear',
+          addGearOpen: true,
+          errorMessage: null,
+        });
+      }
+      if (actionId === 'adjust_workout') {
+        return $.evolve({
+          quickActionsOpen: false,
+          viewMode: 'today',
+          adjustDrawerOpen: true,
+          errorMessage: null,
+        });
+      }
+      if (actionId === 'find_exercise') {
+        return $.evolve({
+          quickActionsOpen: false,
+          viewMode: 'today',
+          searchOpen: true,
+          errorMessage: null,
+        });
+      }
+      if (actionId === 'log_active_day') {
+        const date = $.model.todayDate || '2026-01-01';
+        return $.evolve({
+          quickActionsOpen: false,
+          errorMessage: null,
+        }).run(
+          CmdHealthDay.RecordHealthActiveDayCommand.make({ date }).pipe(
+            Command.map((ok) => Message.RecordedHealthDay({ ok })),
+          ),
+        );
+      }
+      const actionDef = Helpers.QUICK_ACTIONS.find((entry) => entry.id === actionId);
+      const seed = actionDef?.promptSeed ?? '';
+      return $.evolve({
+        agentDraft: seed,
+        errorMessage: null,
+      });
     },
   },
 };

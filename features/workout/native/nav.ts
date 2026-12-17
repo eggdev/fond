@@ -1,5 +1,5 @@
 import * as WorkoutModel from '@features/workout/model/workout';
-import { Dumbbell, Flame, Settings, Wrench } from 'lucide';
+import { Dumbbell, Flame, Settings, Sparkles, Wrench } from 'lucide';
 
 const { Message } = WorkoutModel;
 
@@ -35,4 +35,16 @@ export function nativeDestinations<M>(
       onPress: mapMsg(Message.SwitchedView({ mode: 'settings' })),
     },
   ];
+}
+
+export function nativeQuickAction<M>(
+  open: boolean,
+  mapMsg: (msg: WorkoutModel.WorkoutMessage) => M,
+) {
+  return {
+    label: 'Quick actions',
+    icon: Sparkles,
+    active: open,
+    onPress: mapMsg(Message.ToggledQuickActions({ open: !open })),
+  };
 }

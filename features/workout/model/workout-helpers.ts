@@ -56,6 +56,127 @@ export type GearCatalogItem = {
   readonly weightPresets?: ReadonlyArray<GearWeightPreset>;
 };
 
+export type QuickActionId =
+  | 'add_gear'
+  | 'adjust_workout'
+  | 'find_exercise'
+  | 'log_active_day'
+  | 'track_meal'
+  | 'add_grocery'
+  | 'add_recipe';
+
+export type QuickActionItem = {
+  readonly id: QuickActionId;
+  readonly label: string;
+  readonly subtitle: string;
+  readonly group: 'training' | 'household';
+  readonly ready: boolean;
+  readonly promptSeed?: string;
+};
+
+export const QUICK_ACTIONS: ReadonlyArray<QuickActionItem> = [
+  {
+    id: 'add_gear',
+    label: 'Add gear',
+    subtitle: 'Rack weights, bands & machines',
+    group: 'training',
+    ready: true,
+  },
+  {
+    id: 'adjust_workout',
+    label: 'Adjust workout',
+    subtitle: 'Soreness swaps or shorten',
+    group: 'training',
+    ready: true,
+  },
+  {
+    id: 'find_exercise',
+    label: 'Find exercise',
+    subtitle: 'Filter today’s movements',
+    group: 'training',
+    ready: true,
+  },
+  {
+    id: 'log_active_day',
+    label: 'Log active day',
+    subtitle: 'Credit off-script movement',
+    group: 'training',
+    ready: true,
+  },
+  {
+    id: 'track_meal',
+    label: 'Track meal',
+    subtitle: 'Log food with Fond Agent',
+    group: 'household',
+    ready: false,
+    promptSeed: 'Track meal: ',
+  },
+  {
+    id: 'add_grocery',
+    label: 'Add grocery purchase',
+    subtitle: 'Capture pantry & haul items',
+    group: 'household',
+    ready: false,
+    promptSeed: 'Add grocery purchase: ',
+  },
+  {
+    id: 'add_recipe',
+    label: 'Add recipe',
+    subtitle: 'Save a meal for household prep',
+    group: 'household',
+    ready: false,
+    promptSeed: 'Add recipe: ',
+  },
+];
+
+export const AGENT_QUICK_PROMPTS: ReadonlyArray<{
+  readonly label: string;
+  readonly prompt: string;
+}> = [
+  { label: 'Sore calf', prompt: 'My calf is sore' },
+  { label: 'Shorten session', prompt: 'Low energy today, shorten workout' },
+  { label: 'Dumbbells only', prompt: 'Only dumbbells today' },
+  { label: 'Track lunch', prompt: 'Track meal: grilled chicken bowl, 550 kcal' },
+];
+
+export type AgentPromptIntent =
+  | 'adjust_workout'
+  | 'open_add_gear'
+  | 'track_meal'
+  | 'add_grocery'
+  | 'add_recipe'
+  | 'general';
+
+const ADJUST_INTENT_RE =
+  /\b(sore|pain|hurt|tight|ache|swap|replace|shorten|short|low energy|tired|no jumping|quiet|only dumbbells|kettlebell|knee|calf|back|shoulder|wrist|ankle|hip|workout|session)\b/iu;
+const GEAR_INTENT_RE =
+  /\b(add gear|new gear|equipment|rack|barbell|dumbbell|kettlebell|band|bench)\b/iu;
+const MEAL_INTENT_RE =
+  /\b(track meal|log meal|ate |breakfast|lunch|dinner|snack|protein|kcal|calories)\b/iu;
+const GROCERY_INTENT_RE =
+  /\b(grocery|groceries|bought|purchase|costco|trader joe|whole foods|pantry)\b/iu;
+const RECIPE_INTENT_RE = /\b(recipe|cook|ingredients|meal prep)\b/iu;
+
+export function classifyAgentPrompt(raw: string): AgentPromptIntent {
+  const text = raw.trim();
+  if (MEAL_INTENT_RE.test(text)) {
+    return 'track_meal';
+  }
+  if (GROCERY_INTENT_RE.test(text)) {
+    return 'add_grocery';
+  }
+  if (RECIPE_INTENT_RE.test(text)) {
+    return 'add_recipe';
+  }
+  if (ADJUST_INTENT_RE.test(text)) {
+    return 'adjust_workout';
+  }
+  if (GEAR_INTENT_RE.test(text)) {
+    return 'open_add_gear';
+  }
+  return 'general';
+}
+
 export const GEAR_CATEGORY_FILTERS: ReadonlyArray<{
   readonly id: GearCategoryFilter;
   readonly label: string;

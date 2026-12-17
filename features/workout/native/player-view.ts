@@ -275,6 +275,7 @@ export function nativePlayerView<M>(
   }
 
   const t = h.reads.theme;
+  const isWide = t.isWide === true;
   const nextStep = live.steps[live.currentStepIndex + 1] ?? null;
   const remainingSec = Math.max(
     0,
@@ -284,11 +285,73 @@ export function nativePlayerView<M>(
   const primary = resolveNativePrimary(live, currentStep, derived, model);
   const leadCue = currentStep.cues[0] ?? currentStep.audio.introCue;
 
+  const mannequin =
+    live.status !== 'completed' &&
+    h.view
+      .pipe(
+        NativeMotion.springEnter({
+          reducedMotion: t.reducedMotion,
+          fromY: 14,
+          fromScale: 0.94,
+          fromOpacity: 0.85,
+          stiffness: 300,
+          damping: 27,
+          mass: 0.9,
+        }),
+      )
+      .children(
+        nativeMannequinStage(h, {
+          step: currentStep,
+          paused: live.status === 'paused',
+        }),
+      );
+
+  const stepFocus = h.view
+    .key(`step-focus-${currentStep.id}`)
+    .style({
+      flex: 1,
+      justifyContent: 'center',
+      gap: m.spacing * 2,
+    })
+    .pipe(
+      NativeMotion.springEnter({
+        reducedMotion: t.reducedMotion,
+        fromY: 20,
+        stiffness: 330,
+        damping: 28,
+      }),
+    )
+    .children(
+      h.view
+        .style({
+          flexDirection: 'row',
+          alignItems: 'center',
+          gap: m.spacing * 2,
+        })
+        .children(
+          badge(h, {
+            variant: 'outline',
+            size: 'sm',
+            label: Helpers.formatPhaseLabel(currentStep.blockKind),
+          }),
+          Typography.muted(h)
+            .prop('numberOfLines', 1)
+            .children(Helpers.formatStepTarget(currentStep)),
+        ),
+      Typography.h2(h)
+        .prop('numberOfLines', 2)
+        .children(live.status === 'completed' ? 'Workout complete' : currentStep.title),
+      Typography.h1(h).children(formatNativeCounter(live, currentStep, remainingSec)),
+      Typography.muted(h).prop('numberOfLines', 2).children(leadCue),
+    );
+
+  const playerDock = renderPlayerDock(h, live, nextStep, primary, derived, model, mapMsg);
+
   return screen(h).children(
     h.view
       .style({
         flex: 1,
-        paddingHorizontal: m.spacing * 5,
+        paddingHorizontal: isWide ? m.spacing * 7 : m.spacing * 5,
         paddingTop: m.spacing * 2,
         paddingBottom: m.spacing * 4,
         gap: m.spacing * 3,
@@ -307,64 +370,23 @@ export function nativePlayerView<M>(
             size: 'sm',
             description: model.statusNotice,
           }),
-        live.status !== 'completed' &&
-          h.view
-            .pipe(
-              NativeMotion.springEnter({
-                reducedMotion: t.reducedMotion,
-                fromY: 14,
-                fromScale: 0.94,
-                fromOpacity: 0.85,
-                stiffness: 300,
-                damping: 27,
-                mass: 0.9,
-              }),
-            )
-            .children(
-              nativeMannequinStage(h, {
-                step: currentStep,
-                paused: live.status === 'paused',
-              }),
-            ),
-        h.view
-          .key(`step-focus-${currentStep.id}`)
-          .style({
-            flex: 1,
-            justifyContent: 'center',
-            gap: m.spacing * 2,
-          })
-          .pipe(
-            NativeMotion.springEnter({
-              reducedMotion: t.reducedMotion,
-              fromY: 20,
-              stiffness: 330,
-              damping: 28,
-            }),
-          )
-          .children(
-            h.view
+        isWide
+          ? h.view
               .style({
+                flex: 1,
                 flexDirection: 'row',
-                alignItems: 'center',
-                gap: m.spacing * 2,
+                alignItems: 'stretch',
+                gap: m.spacing * 6,
               })
               .children(
-                badge(h, {
-                  variant: 'outline',
-                  size: 'sm',
-                  label: Helpers.formatPhaseLabel(currentStep.blockKind),
-                }),
-                Typography.muted(h)
-                  .prop('numberOfLines', 1)
-                  .children(Helpers.formatStepTarget(currentStep)),
-              ),
-            Typography.h2(h)
-              .prop('numberOfLines', 2)
-              .children(live.status === 'completed' ? 'Workout complete' : currentStep.title),
-            Typography.h1(h).children(formatNativeCounter(live, currentStep, remainingSec)),
-            Typography.muted(h).prop('numberOfLines', 2).children(leadCue),
-          ),
-        renderPlayerDock(h, live, nextStep, primary, derived, model, mapMsg),
+                h.view.style({ flex: 1.15, justifyContent: 'center' }).children(mannequin),
+                h.view
+                  .style({ flex: 1, justifyContent: 'space-between', gap: m.spacing * 4 })
+                  .children(stepFocus, playerDock),
+              )
+          : h.view
+              .style({ flex: 1, gap: m.spacing * 3 })
+              .children(mannequin, stepFocus, playerDock),
       ),
     model.adjustDrawerOpen &&
       todayWorkout !== null &&

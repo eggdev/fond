@@ -92,7 +92,7 @@ export function gearView<M>(
           description:
             'Entered once for everyone in the household. Every daily workout uses this list.',
         }),
-        h.div.class('flex flex-col gap-2').children(
+        h.div.class('grid grid-cols-1 gap-3 @3xl:grid-cols-2').children(
           Helpers.GEAR_CATALOG.map((gear) => {
             const spec = equipmentMap[gear.item];
             const count = spec?.count ?? 0;
@@ -169,7 +169,7 @@ export function gearView<M>(
               title: 'No completed sessions yet',
               description: 'Finish a workout from Today to start your streak.',
             })
-          : h.div.class('flex flex-col gap-2').children(
+          : h.div.class('grid grid-cols-1 gap-3 @3xl:grid-cols-2').children(
               sessions.map((session) =>
                 WebCard.card(h, { flat: true, size: 'sm', className: 'w-full' })
                   .key(session.id)

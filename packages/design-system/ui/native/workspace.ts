@@ -12,7 +12,7 @@ import type {
   WorkspaceOptions,
   WorkspaceSearch,
 } from '@repo/design-system/ui/workspace-options';
-import { Search, X } from 'lucide';
+import { Plus, Search, X } from 'lucide';
 
 const { nativeMetrics: m } = NativeTokens;
 
@@ -61,6 +61,56 @@ function searchBar<M>(h: ThemedH<M>, search: WorkspaceSearch<M>) {
   );
 }
 
+function renderTrailingOrb<M, R>(
+  h: ThemedH<M>,
+  options: WorkspaceOptions<M, Native.NoTextInput<M, R>>,
+) {
+  const t = h.reads.theme;
+  const { search, quickAction } = options;
+  const shell = {
+    alignItems: 'center',
+    minHeight: m.rowHeight,
+    borderWidth: m.hairline,
+    borderColor: t.line,
+    borderRadius: m.radiusPill,
+    backgroundColor: t.glass,
+  } as const;
+
+  if (quickAction !== undefined) {
+    return Pressable(h, {
+      onPress: quickAction.onPress,
+      props: { pressedStyle: { opacity: 0.72 } },
+    })
+      .prop('accessible', true)
+      .prop('accessibilityLabel', quickAction.label)
+      .prop('accessibilityRole', 'button')
+      .prop('accessibilityState', { expanded: quickAction.active === true })
+      .style({
+        ...shell,
+        width: m.rowHeight,
+        justifyContent: 'center',
+        borderColor: quickAction.active ? t.accent : t.line,
+        backgroundColor: quickAction.active ? t.accent : t.surfaceRaised,
+      })
+      .children(
+        icon(h, {
+          icon: quickAction.icon ?? Plus,
+          size: 22,
+          color: quickAction.active ? t.onAccent : t.accentText,
+        }),
+      );
+  }
+  if (search !== undefined) {
+    return Pressable(h, { onPress: search.onOpen, props: { pressedStyle: { opacity: 0.65 } } })
+      .prop('accessible', true)
+      .prop('accessibilityLabel', search.label)
+      .prop('accessibilityRole', 'button')
+      .style({ ...shell, width: m.rowHeight, justifyContent: 'center' })
+      .children(icon(h, { icon: Search, size: 22 }));
+  }
+  return null;
+}
+
 function dock<M, R>(h: ThemedH<M>, options: WorkspaceOptions<M, Native.NoTextInput<M, R>>) {
   const t = h.reads.theme;
   const { search } = options;
@@ -75,6 +125,8 @@ function dock<M, R>(h: ThemedH<M>, options: WorkspaceOptions<M, Native.NoTextInp
   if (search?.open) {
     return searchBar(h, search);
   }
+  const trailingOrb = renderTrailingOrb(h, options);
+
   return h.view.style({ flexDirection: 'row', alignItems: 'center', gap: m.spacing * 2 }).children(
     h.view.style({ ...shell, flex: 1, flexDirection: 'row', padding: m.spacing }).children(
       options.destinations.map(({ label, icon: glyph, active, onPress }) => {
@@ -111,21 +163,156 @@ function dock<M, R>(h: ThemedH<M>, options: WorkspaceOptions<M, Native.NoTextInp
         );
       }),
     ),
-    search !== undefined &&
-      Pressable(h, { onPress: search.onOpen, props: { pressedStyle: { opacity: 0.65 } } })
-        .prop('accessible', true)
-        .prop('accessibilityLabel', search.label)
-        .prop('accessibilityRole', 'button')
-        .style({ ...shell, width: m.rowHeight, justifyContent: 'center' })
-        .children(icon(h, { icon: Search, size: 22 })),
+    trailingOrb,
   );
 }
 
-/** Native destinations send messages. The tab bar becomes a search field above the keyboard. */
+function desktopRail<M, R>(h: ThemedH<M>, options: WorkspaceOptions<M, Native.NoTextInput<M, R>>) {
+  const t = h.reads.theme;
+  const { quickAction } = options;
+  return h.view
+    .style({
+      width: m.spacing * 58,
+      backgroundColor: t.surface,
+      borderRightWidth: m.hairline,
+      borderRightColor: t.line,
+      paddingHorizontal: m.spacing * 3.5,
+      paddingVertical: m.spacing * 5,
+      justifyContent: 'space-between',
+      gap: m.spacing * 4,
+    })
+    .children(
+      h.view.style({ gap: m.spacing * 5 }).children(
+        h.view
+          .style({
+            flexDirection: 'row',
+            alignItems: 'center',
+            gap: m.spacing * 2.5,
+            paddingHorizontal: m.spacing * 2,
+          })
+          .children(
+            h.view.style({
+              width: m.spacing * 6,
+              height: m.spacing * 6,
+              borderRadius: m.radiusPill,
+              borderWidth: m.spacing * 1.4,
+              borderColor: t.accent,
+            }),
+            h.text
+              .prop('accessibilityRole', 'header')
+              .style({
+                color: t.fg,
+                fontFamily: m.fontFamily,
+                fontSize: m.textTitle,
+                lineHeight: m.headingLineHeight,
+                fontWeight: '700',
+                letterSpacing: m.cardTitleTracking,
+              })
+              .children(options.name),
+          ),
+        h.view.style({ gap: m.spacing }).children(
+          options.destinations.map(({ label, icon: glyph, active, onPress }) => {
+            const color = active ? t.fg : t.fgMuted;
+            return (
+              onPress !== undefined &&
+              Pressable(h, { onPress, props: { pressedStyle: { opacity: 0.72 } } })
+                .key(label)
+                .prop('accessible', true)
+                .prop('accessibilityLabel', label)
+                .prop('accessibilityRole', 'tab')
+                .prop('accessibilityState', { selected: active === true })
+                .style({
+                  flexDirection: 'row',
+                  alignItems: 'center',
+                  gap: m.spacing * 3,
+                  minHeight: m.controlHeight + m.spacing,
+                  paddingHorizontal: m.spacing * 3,
+                  borderRadius: m.radiusControl,
+                  ...(active && { backgroundColor: t.selected }),
+                })
+                .children(
+                  glyph && icon(h, { icon: glyph, size: 19, color: active ? t.accentText : color }),
+                  h.text
+                    .prop('numberOfLines', 1)
+                    .style({
+                      color,
+                      fontFamily: m.fontFamily,
+                      fontSize: m.textLabel,
+                      lineHeight: m.labelLineHeight,
+                      fontWeight: active ? '600' : '500',
+                    })
+                    .children(label),
+                )
+            );
+          }),
+        ),
+      ),
+      quickAction !== undefined &&
+        Pressable(h, { onPress: quickAction.onPress, props: { pressedStyle: { opacity: 0.78 } } })
+          .prop('accessible', true)
+          .prop('accessibilityLabel', quickAction.label)
+          .prop('accessibilityRole', 'button')
+          .prop('accessibilityState', { expanded: quickAction.active === true })
+          .style({
+            flexDirection: 'row',
+            alignItems: 'center',
+            justifyContent: 'center',
+            gap: m.spacing * 2,
+            minHeight: m.rowHeight - m.spacing,
+            paddingHorizontal: m.spacing * 3.5,
+            borderRadius: m.radiusPill,
+            backgroundColor: quickAction.active ? t.accent : t.surfaceRaised,
+            borderWidth: m.hairline,
+            borderColor: quickAction.active ? t.accent : t.line,
+          })
+          .children(
+            icon(h, {
+              icon: quickAction.icon ?? Plus,
+              size: 18,
+              color: quickAction.active ? t.onAccent : t.accentText,
+            }),
+            h.text
+              .prop('numberOfLines', 1)
+              .style({
+                color: quickAction.active ? t.onAccent : t.fg,
+                fontFamily: m.fontFamily,
+                fontSize: m.textLabel,
+                lineHeight: m.labelLineHeight,
+                fontWeight: '600',
+              })
+              .children(quickAction.label),
+          ),
+    );
+}
+
+/** Native destinations send messages. Uses a left rail on wide screens and a floating dock on phones. */
 export function workspace<M, R = never>(
   h: ThemedH<M>,
   options: WorkspaceOptions<M, Native.NoTextInput<M, R>>,
 ) {
+  const isWide = h.reads.theme.isWide === true;
+  if (isWide) {
+    return KeyboardAvoidingView(h, {
+      props: { behavior: 'padding', enabled: options.search?.open === true },
+      view: (avoiding) =>
+        avoiding.root(h.view.style({ flex: 1, flexDirection: 'row' })).children(
+          (options.destinations.length > 0 || options.quickAction !== undefined) &&
+            desktopRail(h, options),
+          h.view.style({ flex: 1 }).children(
+            options.search?.open &&
+              h.view
+                .style({
+                  paddingHorizontal: m.spacing * 6,
+                  paddingTop: m.spacing * 4,
+                })
+                .children(searchBar(h, options.search)),
+            h.view.style({ flex: 1 }).children(options.content),
+            options.footer,
+          ),
+        ),
+    });
+  }
+
   return KeyboardAvoidingView(h, {
     props: { behavior: 'padding', enabled: options.search?.open === true },
     view: (avoiding) =>
@@ -134,7 +321,9 @@ export function workspace<M, R = never>(
         .children(
           h.view.style({ flex: 1 }).children(options.content),
           options.footer,
-          (options.destinations.length > 0 || options.search !== undefined) &&
+          (options.destinations.length > 0 ||
+            options.search !== undefined ||
+            options.quickAction !== undefined) &&
             h.view
               .style({ paddingHorizontal: m.spacing * 3, paddingVertical: m.spacing * 2 })
               .children(dock(h, options)),
@@ -321,17 +510,25 @@ export function detail<M, R = never>(
           .prop('keyboardShouldPersistTaps', 'handled')
           .style({ flex: 1 })
           .children(
-            h.view.style({ padding: inset, gap: inset }).children(
-              options.children,
-              options.aside &&
-                h.view
-                  .style({
-                    backgroundColor: t.surfaceRaised,
-                    borderRadius: m.radiusSurface,
-                    paddingHorizontal: m.spacing * 3,
-                  })
-                  .children(options.aside),
-            ),
+            h.view
+              .style({
+                padding: inset,
+                gap: inset,
+                ...(t.isWide === true
+                  ? { width: '100%', maxWidth: m.spacing * 180, alignSelf: 'center' as const }
+                  : {}),
+              })
+              .children(
+                options.children,
+                options.aside &&
+                  h.view
+                    .style({
+                      backgroundColor: t.surfaceRaised,
+                      borderRadius: m.radiusSurface,
+                      paddingHorizontal: m.spacing * 3,
+                    })
+                    .children(options.aside),
+              ),
           ),
         options.menu &&
           h.view

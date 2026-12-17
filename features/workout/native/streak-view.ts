@@ -1,7 +1,7 @@
 import * as WorkoutModel from '@features/workout/model/workout';
 import type { DerivedWorkoutView } from '@features/workout/model/workout-derive';
 import * as Helpers from '@features/workout/model/workout-helpers';
-import { nativeDestinations } from '@features/workout/native/nav';
+import * as Nav from '@features/workout/native/nav';
 import * as NativeMotion from '@repo/design-system/ui/native-motion';
 import * as NativeTokens from '@repo/design-system/ui/native-tokens';
 import * as NativeAlert from '@repo/design-system/ui/native/alert';
@@ -376,10 +376,11 @@ export function nativeStreakView<M>(
     activeGearCount,
   });
 
+  const isWide = h.reads.theme.isWide === true;
   const content = h.scroll.style({ flex: 1 }).children(
     h.view
       .style({
-        paddingHorizontal: m.spacing * 5,
+        paddingHorizontal: isWide ? m.spacing * 7 : m.spacing * 5,
         paddingTop: m.spacing * 4,
         paddingBottom: m.spacing * 6,
         gap: m.spacing * 5,
@@ -392,17 +393,39 @@ export function nativeStreakView<M>(
             size: 'sm',
             description: model.statusNotice,
           }),
-        renderMomentumCard(h, derived, totalMinutes),
-        renderWeeklyRhythm(h, model, derived, mapMsg),
-        renderMilestones(h, milestones),
-        renderSessionHistory(h, derived, mapMsg),
+        isWide
+          ? h.view
+              .style({ flexDirection: 'row', alignItems: 'flex-start', gap: m.spacing * 5 })
+              .children(
+                h.view
+                  .style({ flex: 1, gap: m.spacing * 4 })
+                  .children(
+                    renderMomentumCard(h, derived, totalMinutes),
+                    renderWeeklyRhythm(h, model, derived, mapMsg),
+                  ),
+                h.view
+                  .style({ flex: 1, gap: m.spacing * 4 })
+                  .children(
+                    renderMilestones(h, milestones),
+                    renderSessionHistory(h, derived, mapMsg),
+                  ),
+              )
+          : h.view
+              .style({ gap: m.spacing * 5 })
+              .children(
+                renderMomentumCard(h, derived, totalMinutes),
+                renderWeeklyRhythm(h, model, derived, mapMsg),
+                renderMilestones(h, milestones),
+                renderSessionHistory(h, derived, mapMsg),
+              ),
       ),
   );
 
   return screen(h).children(
     Workspace.workspace(h, {
       name: 'Fond',
-      destinations: nativeDestinations('streak', mapMsg),
+      destinations: Nav.nativeDestinations('streak', mapMsg),
+      quickAction: Nav.nativeQuickAction(model.quickActionsOpen, mapMsg),
       content,
     }),
   );

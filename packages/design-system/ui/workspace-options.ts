@@ -19,6 +19,13 @@ export type WorkspaceSearch<M> = {
   readonly onClose: M;
 };
 
+export type WorkspaceQuickAction<M> = {
+  readonly label: string;
+  readonly icon?: IconOptions['icon'];
+  readonly active?: boolean;
+  readonly onPress: M;
+};
+
 export type WorkspaceOptions<M, Content> = {
   readonly name: string;
   readonly destinations: ReadonlyArray<WorkspaceDestination<M>>;
@@ -27,6 +34,7 @@ export type WorkspaceOptions<M, Content> = {
   readonly page?: number;
   readonly footer?: Content;
   readonly search?: WorkspaceSearch<M> | undefined;
+  readonly quickAction?: WorkspaceQuickAction<M> | undefined;
   readonly content: Content;
 };
 

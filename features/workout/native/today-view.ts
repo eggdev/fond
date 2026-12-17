@@ -3,7 +3,7 @@ import type { DerivedWorkoutView } from '@features/workout/model/workout-derive'
 import * as Helpers from '@features/workout/model/workout-helpers';
 import { nativeAdjustSheet } from '@features/workout/native/adjust-sheet';
 import { nativeMannequinStage } from '@features/workout/native/mannequin-stage';
-import { nativeDestinations } from '@features/workout/native/nav';
+import * as Nav from '@features/workout/native/nav';
 import * as NativeMotion from '@repo/design-system/ui/native-motion';
 import * as NativeTokens from '@repo/design-system/ui/native-tokens';
 import * as NativeAlert from '@repo/design-system/ui/native/alert';
@@ -23,6 +23,7 @@ import {
   Flame,
   Play,
   RefreshCw,
+  Search,
   SlidersHorizontal,
   Sparkles,
 } from 'lucide';
@@ -74,7 +75,8 @@ function renderPreviewStage<M>(
   step: PlaybackStep,
   previewIndex: number,
   totalExercises: number,
-  scrollName: string,
+  scrollName: string | null,
+  compact: boolean,
   mapMsg: (msg: WorkoutModel.WorkoutMessage) => M,
 ) {
   const t = h.reads.theme;
@@ -83,7 +85,7 @@ function renderPreviewStage<M>(
     nativeMannequinStage(h, {
       step,
       paused: false,
-      compact: true,
+      compact,
       badgeLabel: `Preview ${previewIndex + 1}/${totalExercises}`,
     }),
     h.view
@@ -121,6 +123,10 @@ function renderPreviewStage<M>(
       ),
   );
 
+  if (scrollName === null) {
+    return stage;
+  }
+
   return stage.pipe(
     NativeMotion.scrollDepthHeader({
       scrollName,
@@ -133,6 +139,7 @@ function renderHoveringWorkoutCard<M>(
   h: ThemedH<M>,
   model: WorkoutModel.WorkoutModelState,
   derived: DerivedWorkoutView,
+  flush: boolean,
   mapMsg: (msg: WorkoutModel.WorkoutMessage) => M,
 ) {
   const t = h.reads.theme;
@@ -160,8 +167,8 @@ function renderHoveringWorkoutCard<M>(
 
   const card = h.view
     .style({
-      marginHorizontal: m.spacing * 3,
-      marginBottom: m.spacing,
+      marginHorizontal: flush ? 0 : m.spacing * 3,
+      marginBottom: flush ? 0 : m.spacing,
       paddingHorizontal: m.spacing * 3.5,
       paddingVertical: m.spacing * 3,
       borderRadius: m.radiusSurface,
@@ -285,6 +292,162 @@ function renderPhaseSections<M>(
   );
 }
 
+function renderLiveBanner<M>(
+  h: ThemedH<M>,
+  derived: DerivedWorkoutView,
+  mapMsg: (msg: WorkoutModel.WorkoutMessage) => M,
+) {
+  const t = h.reads.theme;
+  const remoteLive = derived.snapshot?.livePlayback ?? null;
+  if (!derived.remoteLiveAvailable || remoteLive === null) {
+    return null;
+  }
+  return h.view
+    .style({
+      backgroundColor: t.surface,
+      borderRadius: m.radiusSurface,
+      borderWidth: m.hairline,
+      borderColor: t.line,
+      paddingHorizontal: m.spacing * 4,
+      paddingVertical: m.spacing * 2.5,
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      gap: m.spacing * 3,
+    })
+    .children(
+      h.view
+        .style({ flex: 1, gap: m.spacing / 2 })
+        .children(
+          Typography.h4(h).children('Live session'),
+          Typography.muted(h).children('Active on another device'),
+        ),
+      button(h, {
+        label: 'Join live session',
+        variant: 'secondary',
+        size: 'sm',
+        icon: Flame,
+        onPress: mapMsg(
+          Message.SyncedFromRemote({
+            queuedWorkoutId: remoteLive.queuedWorkoutId,
+            stateJson: remoteLive.stateJson,
+            updatedAt: remoteLive.updatedAt,
+          }),
+        ),
+      }),
+    );
+}
+
+function renderDesktopToday<M>(
+  h: ThemedH<M>,
+  model: WorkoutModel.WorkoutModelState,
+  derived: DerivedWorkoutView,
+  streakLabel: string,
+  previewStep: PlaybackStep | null,
+  clampedPreviewIndex: number,
+  mapMsg: (msg: WorkoutModel.WorkoutMessage) => M,
+) {
+  const t = h.reads.theme;
+  const { exerciseSteps, streak } = derived;
+  return h.view
+    .style({
+      flex: 1,
+      flexDirection: 'row',
+      paddingHorizontal: m.spacing * 7,
+      paddingTop: m.spacing * 5,
+      paddingBottom: m.spacing * 5,
+      gap: m.spacing * 6,
+    })
+    .children(
+      h.scroll
+        .prop('keyboardShouldPersistTaps', 'handled')
+        .style({ flex: 1.15 })
+        .children(
+          h.view.style({ gap: m.spacing * 4, paddingBottom: m.spacing * 4 }).children(
+            h.view
+              .style({
+                flexDirection: 'row',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                gap: m.spacing * 2,
+              })
+              .children(
+                Typography.h1(h).children('Today'),
+                badge(h, {
+                  variant: streak.tokens > 0 ? 'success-light' : 'outline',
+                  label: streakLabel,
+                }),
+              ),
+            renderLiveBanner(h, derived, mapMsg),
+            model.errorMessage !== null &&
+              NativeAlert.alert(h, {
+                variant: 'destructive',
+                size: 'sm',
+                description: model.errorMessage,
+              }),
+            model.statusNotice !== null &&
+              NativeAlert.alert(h, {
+                tone: 'accent',
+                size: 'sm',
+                description: model.statusNotice,
+              }),
+            previewStep !== null &&
+              renderPreviewStage(
+                h,
+                previewStep,
+                clampedPreviewIndex,
+                exerciseSteps.length,
+                null,
+                false,
+                mapMsg,
+              ),
+            renderHoveringWorkoutCard(h, model, derived, true, mapMsg),
+          ),
+        ),
+      h.view
+        .style({
+          flex: 1,
+          backgroundColor: t.surface,
+          borderRadius: m.radiusSurface,
+          borderWidth: m.hairline,
+          borderColor: t.line,
+          overflow: 'hidden',
+        })
+        .children(
+          h.view
+            .style({
+              flexDirection: 'row',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              paddingHorizontal: m.spacing * 5,
+              paddingVertical: m.spacing * 3.5,
+              borderBottomWidth: m.hairline,
+              borderBottomColor: t.line,
+            })
+            .children(
+              Typography.h3(h).children('Workout outline'),
+              exerciseSteps.length > 0 &&
+                button(h, {
+                  label: 'Filter',
+                  accessibleName: 'Filter exercises',
+                  variant: 'ghost',
+                  size: 'sm',
+                  icon: Search,
+                  onPress: mapMsg(Message.ToggledSearch({ open: true })),
+                }),
+            ),
+          h.scroll
+            .prop('keyboardShouldPersistTaps', 'handled')
+            .style({ flex: 1 })
+            .children(
+              h.view
+                .style({ paddingVertical: m.spacing * 4 })
+                .children(renderPhaseSections(h, model, derived, mapMsg)),
+            ),
+        ),
+    );
+}
+
 export function nativeTodayView<M>(
   h: ThemedH<M>,
   model: WorkoutModel.WorkoutModelState,
@@ -292,8 +455,7 @@ export function nativeTodayView<M>(
   mapMsg: (msg: WorkoutModel.WorkoutMessage) => M,
 ) {
   const t = h.reads.theme;
-  const { todayWorkout, exerciseSteps, selectedStep, streak, snapshot } = derived;
-  const remoteLive = snapshot?.livePlayback ?? null;
+  const { todayWorkout, exerciseSteps, selectedStep, streak } = derived;
   const streakLabel =
     streak.tokens > 0
       ? `${streak.tokens} short ready`
@@ -302,8 +464,9 @@ export function nativeTodayView<M>(
   const clampedPreviewIndex =
     exerciseSteps.length > 0 ? model.previewIndex % exerciseSteps.length : 0;
   const previewStep = exerciseSteps[clampedPreviewIndex] ?? null;
+  const isWide = t.isWide === true;
 
-  const content = h.scroll
+  const mobileContent = h.scroll
     .prop('keyboardShouldPersistTaps', 'handled')
     .prop('scrollEventThrottle', 16)
     .style({ flex: 1 })
@@ -327,42 +490,7 @@ export function nativeTodayView<M>(
             }),
           ),
         h.view.style({ paddingHorizontal: m.spacing * 5, gap: m.spacing * 3 }).children(
-          derived.remoteLiveAvailable &&
-            remoteLive !== null &&
-            h.view
-              .style({
-                backgroundColor: t.surface,
-                borderRadius: m.radiusSurface,
-                borderWidth: m.hairline,
-                borderColor: t.line,
-                paddingHorizontal: m.spacing * 4,
-                paddingVertical: m.spacing * 2.5,
-                flexDirection: 'row',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                gap: m.spacing * 3,
-              })
-              .children(
-                h.view
-                  .style({ flex: 1, gap: m.spacing / 2 })
-                  .children(
-                    Typography.h4(h).children('Live session'),
-                    Typography.muted(h).children('Active on another device'),
-                  ),
-                button(h, {
-                  label: 'Join live session',
-                  variant: 'secondary',
-                  size: 'sm',
-                  icon: Flame,
-                  onPress: mapMsg(
-                    Message.SyncedFromRemote({
-                      queuedWorkoutId: remoteLive.queuedWorkoutId,
-                      stateJson: remoteLive.stateJson,
-                      updatedAt: remoteLive.updatedAt,
-                    }),
-                  ),
-                }),
-              ),
+          renderLiveBanner(h, derived, mapMsg),
           model.errorMessage !== null &&
             NativeAlert.alert(h, {
               variant: 'destructive',
@@ -393,6 +521,7 @@ export function nativeTodayView<M>(
                   clampedPreviewIndex,
                   exerciseSteps.length,
                   scrollName,
+                  true,
                   mapMsg,
                 ),
               ),
@@ -404,7 +533,8 @@ export function nativeTodayView<M>(
   return screen(h).children(
     Workspace.workspace(h, {
       name: 'Fond',
-      destinations: nativeDestinations('today', mapMsg),
+      destinations: Nav.nativeDestinations('today', mapMsg),
+      quickAction: Nav.nativeQuickAction(model.quickActionsOpen, mapMsg),
       ...(exerciseSteps.length > 0
         ? {
             search: {
@@ -417,8 +547,18 @@ export function nativeTodayView<M>(
             },
           }
         : {}),
-      footer: renderHoveringWorkoutCard(h, model, derived, mapMsg),
-      content,
+      ...(isWide ? {} : { footer: renderHoveringWorkoutCard(h, model, derived, false, mapMsg) }),
+      content: isWide
+        ? renderDesktopToday(
+            h,
+            model,
+            derived,
+            streakLabel,
+            previewStep,
+            clampedPreviewIndex,
+            mapMsg,
+          )
+        : mobileContent,
     }),
     model.adjustDrawerOpen &&
       todayWorkout !== null &&

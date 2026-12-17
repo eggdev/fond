@@ -17,6 +17,8 @@ import type { PlaybackStep } from '@repo/workout/types/workout';
 import type { Html } from 'effect/ui/html';
 import {
   CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
   Dumbbell,
   Flame,
   Play,
@@ -235,6 +237,13 @@ function renderTodayStatusRow<M>(
           onPress: mapMsg(Message.ClickedGenerate({})),
         }),
         button(h, {
+          label: 'Quick actions',
+          variant: 'secondary',
+          size: 'sm',
+          icon: Sparkles,
+          onPress: mapMsg(Message.ToggledQuickActions({ open: true })),
+        }),
+        button(h, {
           label: 'Gear & streak',
           variant: 'secondary',
           size: 'sm',
@@ -297,6 +306,51 @@ function renderTodayAdjustForm<M>(
     );
 }
 
+function renderDesktopPreviewCard<M>(
+  h: Html.H<M>,
+  step: PlaybackStep,
+  previewIndex: number,
+  totalExercises: number,
+  mapMsg: (msg: WorkoutModel.WorkoutMessage) => M,
+) {
+  return WebCard.card(h, { flat: true, size: 'sm', className: 'w-full' }).children(
+    WebCard.cardContent(h, { size: 'sm' }).children(
+      h.div.class('flex flex-col gap-3 pt-4').children(
+        mannequinStage(h, { step, paused: false, compact: true }),
+        h.div.class('flex items-center justify-between gap-3').children(
+          h.div
+            .class('min-w-0 flex-1')
+            .children(
+              Typography.h3(h).children(step.title),
+              Typography.muted(h).children(
+                `Preview ${previewIndex + 1}/${totalExercises} · ${Helpers.formatPhaseLabel(step.blockKind)} · ${Helpers.formatStepTarget(step)}`,
+              ),
+            ),
+          totalExercises > 1 &&
+            h.div.class('flex items-center gap-1.5').children(
+              button(h, {
+                label: 'Prev',
+                accessibleName: 'Previous preview',
+                variant: 'secondary',
+                size: 'sm',
+                icon: ChevronLeft,
+                onPress: mapMsg(Message.CycledPreview({ delta: -1, total: totalExercises })),
+              }),
+              button(h, {
+                label: 'Next',
+                accessibleName: 'Next preview',
+                variant: 'secondary',
+                size: 'sm',
+                icon: ChevronRight,
+                onPress: mapMsg(Message.CycledPreview({ delta: 1, total: totalExercises })),
+              }),
+            ),
+        ),
+      ),
+    ),
+  );
+}
+
 function renderTodayBody<M>(
   h: Html.H<M>,
   model: WorkoutModel.WorkoutModelState,
@@ -307,6 +361,9 @@ function renderTodayBody<M>(
   const activeConstraints = todayWorkout
     ? Helpers.parseConstraintsList(todayWorkout.constraintsJson)
     : [];
+  const clampedPreviewIndex =
+    exerciseSteps.length > 0 ? model.previewIndex % exerciseSteps.length : 0;
+  const previewStep = exerciseSteps[clampedPreviewIndex] ?? null;
 
   if (derived.loading || (todayWorkout === null && model.busyAction === 'generating')) {
     return h.div
@@ -320,50 +377,45 @@ function renderTodayBody<M>(
       );
   }
 
-  return h.div.class('flex min-w-0 flex-col gap-5 pt-4').children(
-    todayWorkout !== null &&
-      WebCard.card(h, { flat: true, size: 'sm', className: 'w-full' }).children(
-        WebCard.cardContent(h, { size: 'sm' }).children(
-          h.div
-            .class('flex min-w-0 flex-col gap-3 pt-4')
-            .children(
-              h.div
-                .class('flex min-w-0 flex-wrap items-baseline justify-between gap-2')
-                .children(
-                  Typography.h2(h, { className: 'min-w-0' }).children(todayWorkout.title),
-                  Typography.small(h, { className: 'tabular-nums' }).children(
-                    `${Helpers.formatArchetypeLabel(todayWorkout.archetype)} · ${todayWorkout.durationMinutes} min`,
-                  ),
-                ),
-              h.div
-                .class('flex min-w-0 flex-wrap items-center gap-2')
-                .children(Typography.muted(h).children(`Gear: ${derived.gearSummary}`)),
-              activeConstraints.length > 0 &&
+  const leftColumn = h.div
+    .class('flex min-w-0 flex-col gap-5 @4xl:sticky @4xl:top-6')
+    .children(
+      todayWorkout !== null &&
+        WebCard.card(h, { flat: true, size: 'sm', className: 'w-full' }).children(
+          WebCard.cardContent(h, { size: 'sm' }).children(
+            h.div
+              .class('flex min-w-0 flex-col gap-3 pt-4')
+              .children(
                 h.div
-                  .class('flex flex-wrap items-center gap-2')
+                  .class('flex min-w-0 flex-wrap items-baseline justify-between gap-2')
                   .children(
-                    activeConstraints.map((item, idx) =>
-                      badge(h, { variant: 'outline', size: 'sm', label: item }).key(
-                        `constraint-${idx}`,
-                      ),
+                    Typography.h2(h, { className: 'min-w-0' }).children(todayWorkout.title),
+                    Typography.small(h, { className: 'tabular-nums' }).children(
+                      `${Helpers.formatArchetypeLabel(todayWorkout.archetype)} · ${todayWorkout.durationMinutes} min`,
                     ),
                   ),
-            ),
+                h.div
+                  .class('flex min-w-0 flex-wrap items-center gap-2')
+                  .children(Typography.muted(h).children(`Gear: ${derived.gearSummary}`)),
+                activeConstraints.length > 0 &&
+                  h.div
+                    .class('flex flex-wrap items-center gap-2')
+                    .children(
+                      activeConstraints.map((item, idx) =>
+                        badge(h, { variant: 'outline', size: 'sm', label: item }).key(
+                          `constraint-${idx}`,
+                        ),
+                      ),
+                    ),
+              ),
+          ),
         ),
-      ),
-    model.errorMessage !== null &&
-      WebAlert.alert(h, {
-        variant: 'destructive',
-        size: 'sm',
-        description: model.errorMessage,
-      }),
-    model.statusNotice !== null &&
-      WebAlert.alert(h, {
-        tone: 'accent',
-        size: 'sm',
-        description: model.statusNotice,
-      }),
-    todayWorkout !== null && renderTodayAdjustForm(h, model, todayWorkout.id, mapMsg),
+      previewStep !== null &&
+        renderDesktopPreviewCard(h, previewStep, clampedPreviewIndex, exerciseSteps.length, mapMsg),
+      todayWorkout !== null && renderTodayAdjustForm(h, model, todayWorkout.id, mapMsg),
+    );
+
+  const rightColumn = h.div.class('flex min-w-0 flex-col gap-5').children(
     exerciseSteps.length > 0 &&
       h.div.class('flex min-w-0 items-end gap-2').children(
         h.div.class('min-w-0 grow').children(
@@ -385,6 +437,24 @@ function renderTodayBody<M>(
           }),
       ),
     renderTodayList(h, derived, mapMsg),
+  );
+
+  return h.div.class('flex min-w-0 flex-col gap-5 pt-4').children(
+    model.errorMessage !== null &&
+      WebAlert.alert(h, {
+        variant: 'destructive',
+        size: 'sm',
+        description: model.errorMessage,
+      }),
+    model.statusNotice !== null &&
+      WebAlert.alert(h, {
+        tone: 'accent',
+        size: 'sm',
+        description: model.statusNotice,
+      }),
+    h.div
+      .class('grid grid-cols-1 items-start gap-6 @4xl:grid-cols-2')
+      .children(leftColumn, rightColumn),
   );
 }
 
