@@ -304,6 +304,7 @@ export function nativePlayerView<M>(
           step: currentStep,
           paused: live.status === 'paused',
           size: isWide ? 'fullscreen' : 'default',
+          preloadSteps: Helpers.upcomingPlayerSteps(live.steps, live.currentStepIndex),
         }),
       );
 

@@ -188,9 +188,14 @@ function renderPlayerAdjustDrawer<M>(
   );
 }
 
-function renderPlayerStage<M>(h: Html.H<M>, currentStep: PlaybackStep, paused: boolean) {
+function renderPlayerStage<M>(
+  h: Html.H<M>,
+  currentStep: PlaybackStep,
+  paused: boolean,
+  preloadSteps: ReadonlyArray<PlaybackStep>,
+) {
   return h.div.class('flex flex-col gap-3').children(
-    mannequinStage(h, { step: currentStep, paused }),
+    mannequinStage(h, { step: currentStep, paused, preloadSteps }),
     currentStep.rideTarget !== undefined &&
       h.div.class('flex flex-wrap gap-2').children(
         badge(h, {
@@ -392,7 +397,16 @@ export function playerView<M>(
       h.div
         .class('grid grid-cols-1 gap-6 @4xl:grid-cols-12 @4xl:items-start')
         .children(
-          h.div.class('@4xl:col-span-7').children(renderPlayerStage(h, currentStep, paused)),
+          h.div
+            .class('@4xl:col-span-7')
+            .children(
+              renderPlayerStage(
+                h,
+                currentStep,
+                paused,
+                Helpers.upcomingPlayerSteps(live.steps, live.currentStepIndex),
+              ),
+            ),
           h.div
             .class('@4xl:col-span-5')
             .children(

@@ -209,57 +209,85 @@ const LoadClipArgs = {
   rideEffort: Schema.String,
 };
 
+export const PreloadClipSchema = Schema.Struct(LoadClipArgs);
+type LoadClipInput = typeof PreloadClipSchema.Type;
+
+function loadClipIntoCache(
+  api: typeof WorkoutApi.WorkoutApi.Service,
+  input: LoadClipInput,
+): Effect.Effect<{ readonly clipKey: string; readonly loaded: boolean }> {
+  if (clipCache.has(input.clipKey)) {
+    return Effect.succeed({ clipKey: input.clipKey, loaded: true });
+  }
+  if (input.isRide) {
+    const ride: RideInput = {
+      type: input.rideType || 'flat',
+      position: input.ridePosition || 'seated',
+      cadence_rpm: [input.rideCadenceLo || 80, input.rideCadenceHi || 90],
+      effort: input.rideEffort || 'moderate',
+    };
+    const rideMotion: MotionFile = {
+      exercise_id: 'peloton-ride',
+      cycle_s: 1,
+      loop: 'cycle',
+      generator: 'ride',
+      camera: 'three_quarter',
+    };
+    cacheClip(input.clipKey, MannequinClips.createClip(rideMotion, EMPTY_BASE_POSES, { ride }));
+    return Effect.succeed({ clipKey: input.clipKey, loaded: true });
+  }
+  if (!api.available || !input.motionId) {
+    return Effect.succeed({ clipKey: input.clipKey, loaded: false });
+  }
+  return Effect.gen(function* () {
+    const [basePoses, motion] = yield* Effect.all(
+      [api.getBasePoses(), api.getMotion(input.motionId)],
+      { concurrency: 'unbounded' },
+    );
+    if (!basePoses || !motion) {
+      return { clipKey: input.clipKey, loaded: false };
+    }
+    const clip = MannequinClips.createClip(motion, basePoses, {
+      mode: input.mode,
+      side: input.side,
+      durationS: input.durationS > 0 ? input.durationS : null,
+    });
+    cacheClip(input.clipKey, clip);
+    return { clipKey: input.clipKey, loaded: true };
+  });
+}
+
 export class LoadMannequinClipCommand extends Command.Service<LoadMannequinClipCommand>()(
   'workout/LoadNativeMannequinClip',
   {
-    args: LoadClipArgs,
+    args: {
+      ...LoadClipArgs,
+      preload: Schema.Array(PreloadClipSchema),
+    },
     success: Schema.Struct({ clipKey: Schema.String, loaded: Schema.Boolean }),
   },
 ) {
   static readonly layer = this.toLayer(
-    Effect.map(WorkoutApi.WorkoutApi, (api) => (input) => {
-      if (clipCache.has(input.clipKey)) {
-        return Effect.succeed({ clipKey: input.clipKey, loaded: true });
-      }
-      if (input.isRide) {
-        const ride: RideInput = {
-          type: input.rideType || 'flat',
-          position: input.ridePosition || 'seated',
-          cadence_rpm: [input.rideCadenceLo || 80, input.rideCadenceHi || 90],
-          effort: input.rideEffort || 'moderate',
-        };
-        const rideMotion: MotionFile = {
-          exercise_id: 'peloton-ride',
-          cycle_s: 1,
-          loop: 'cycle',
-          generator: 'ride',
-          camera: 'three_quarter',
-        };
-        cacheClip(input.clipKey, MannequinClips.createClip(rideMotion, EMPTY_BASE_POSES, { ride }));
-        return Effect.succeed({ clipKey: input.clipKey, loaded: true });
-      }
-      if (!api.available || !input.motionId) {
-        return Effect.succeed({ clipKey: input.clipKey, loaded: false });
-      }
-      return Effect.gen(function* () {
-        const [basePoses, motion] = yield* Effect.all(
-          [api.getBasePoses(), api.getMotion(input.motionId)],
-          { concurrency: 'unbounded' },
-        );
-        if (!basePoses || !motion) {
-          return { clipKey: input.clipKey, loaded: false };
-        }
-        const clip = MannequinClips.createClip(motion, basePoses, {
-          mode: input.mode,
-          side: input.side,
-          durationS: input.durationS > 0 ? input.durationS : null,
-        });
-        cacheClip(input.clipKey, clip);
-        return { clipKey: input.clipKey, loaded: true };
-      });
-    }),
+    Effect.map(
+      WorkoutApi.WorkoutApi,
+      (api) => (input) =>
+        Effect.gen(function* () {
+          const result = yield* loadClipIntoCache(api, input);
+          const pending = input.preload.filter((item) => !clipCache.has(item.clipKey));
+          if (pending.length > 0) {
+            yield* Effect.forkDetach(
+              Effect.forEach(pending, (item) => loadClipIntoCache(api, item), {
+                concurrency: 3,
+              }).pipe(Effect.asVoid),
+            );
+          }
+          return result;
+        }),
+    ),
   );
 }
+
+export const stageCommandLayers = LoadMannequinClipCommand.layer;
 
 export const StageProps = Schema.Struct({
   clipKey: Schema.String,
@@ -275,6 +303,7 @@ export const StageProps = Schema.Struct({
   rideCadenceLo: Schema.Number,
   rideCadenceHi: Schema.Number,
   rideEffort: Schema.String,
+  preload: Schema.optional(Schema.Array(PreloadClipSchema)),
   compact: Schema.optional(Schema.Boolean),
   size: Schema.optional(Schema.Literals(['compact', 'default', 'hero', 'fullscreen'])),
   badgeLabel: Schema.optional(Schema.String),
@@ -282,6 +311,7 @@ export const StageProps = Schema.Struct({
 
 export const StageModel = Schema.Struct({
   loadedKey: Schema.NullOr(Schema.String),
+  loadFailed: Schema.Boolean,
   tick: Schema.Int,
   yawDeg: Schema.Number,
   dragStartYaw: Schema.NullOr(Schema.Number),
@@ -319,8 +349,10 @@ function defaultYawForClip(clipKey: string): number {
 export const stageLogic = {
   init: Definition.init(($) => {
     const alreadyLoaded = clipCache.has($.props.clipKey);
+    const preloadItems = ($.props.preload ?? []).filter((item) => !clipCache.has(item.clipKey));
     const base = $.set({
       loadedKey: alreadyLoaded ? $.props.clipKey : null,
+      loadFailed: false,
       tick: 0,
       yawDeg: alreadyLoaded
         ? defaultYawForClip($.props.clipKey)
@@ -329,23 +361,25 @@ export const stageLogic = {
       dragStartDx: 0,
       hasCustomYaw: false,
     });
-    return alreadyLoaded
-      ? base
-      : base.run(
-          LoadMannequinClipCommand.make({
-            clipKey: $.props.clipKey,
-            motionId: $.props.motionId,
-            mode: $.props.mode,
-            side: $.props.side,
-            durationS: $.props.durationS,
-            isRide: $.props.isRide,
-            rideType: $.props.rideType,
-            ridePosition: $.props.ridePosition,
-            rideCadenceLo: $.props.rideCadenceLo,
-            rideCadenceHi: $.props.rideCadenceHi,
-            rideEffort: $.props.rideEffort,
-          }).pipe(Command.map((res) => StageMessage.ClipLoaded(res))),
-        );
+    if (alreadyLoaded && preloadItems.length === 0) {
+      return base;
+    }
+    return base.run(
+      LoadMannequinClipCommand.make({
+        clipKey: $.props.clipKey,
+        motionId: $.props.motionId,
+        mode: $.props.mode,
+        side: $.props.side,
+        durationS: $.props.durationS,
+        isRide: $.props.isRide,
+        rideType: $.props.rideType,
+        ridePosition: $.props.ridePosition,
+        rideCadenceLo: $.props.rideCadenceLo,
+        rideCadenceHi: $.props.rideCadenceHi,
+        rideEffort: $.props.rideEffort,
+        preload: preloadItems,
+      }).pipe(Command.map((res) => StageMessage.ClipLoaded(res))),
+    );
   }),
   subscriptions: Definition.subscriptions(({ props, model }) => [
     !props.paused &&
@@ -356,14 +390,20 @@ export const stageLogic = {
       ),
   ]),
   update: {
-    ClipLoaded: ($: Context, { clipKey, loaded }: typeof StageMessage.cases.ClipLoaded.Type) =>
-      loaded
-        ? $.evolve({
-            loadedKey: clipKey,
-            tick: 0,
-            yawDeg: $.model.hasCustomYaw ? $.model.yawDeg : defaultYawForClip(clipKey),
-          })
-        : $.model,
+    ClipLoaded: ($: Context, { clipKey, loaded }: typeof StageMessage.cases.ClipLoaded.Type) => {
+      if (!loaded) {
+        return $.evolve({ loadFailed: true });
+      }
+      if ($.model.loadedKey === clipKey) {
+        return $.model;
+      }
+      return $.evolve({
+        loadedKey: clipKey,
+        loadFailed: false,
+        tick: 0,
+        yawDeg: $.model.hasCustomYaw ? $.model.yawDeg : defaultYawForClip(clipKey),
+      });
+    },
     Ticked: ($: Context) => $.evolve({ tick: $.model.tick + 1 }),
     RotatedCamera: ($: Context) =>
       $.evolve({
@@ -406,15 +446,7 @@ function stepSideFor(step: PlaybackStep): StageSide {
   return 'both';
 }
 
-export function buildStageProps(
-  step: PlaybackStep,
-  paused: boolean,
-  extras?: {
-    readonly compact?: boolean;
-    readonly size?: StageSize;
-    readonly badgeLabel?: string;
-  },
-): typeof StageProps.Type {
+function buildClipInput(step: PlaybackStep): LoadClipInput {
   const isRide = step.rideTarget !== undefined;
   const mode = stepModeFor(step);
   const side = stepSideFor(step);
@@ -430,18 +462,40 @@ export function buildStageProps(
 
   return {
     clipKey,
-    title: step.title,
     motionId,
     mode,
     side,
     durationS: step.plannedSeconds,
-    paused,
     isRide,
     rideType,
     ridePosition,
     rideCadenceLo,
     rideCadenceHi,
     rideEffort,
+  };
+}
+
+export function buildStageProps(
+  step: PlaybackStep,
+  paused: boolean,
+  extras?: {
+    readonly compact?: boolean;
+    readonly size?: StageSize;
+    readonly badgeLabel?: string;
+    readonly preloadSteps?: ReadonlyArray<PlaybackStep>;
+  },
+): typeof StageProps.Type {
+  const primary = buildClipInput(step);
+  const preload =
+    extras?.preloadSteps && extras.preloadSteps.length > 0
+      ? extras.preloadSteps.map(buildClipInput).filter((item) => item.clipKey !== primary.clipKey)
+      : undefined;
+
+  return {
+    ...primary,
+    title: step.title,
+    paused,
+    ...(preload !== undefined && preload.length > 0 ? { preload } : {}),
     ...(extras?.compact === undefined ? {} : { compact: extras.compact }),
     ...(extras?.size === undefined ? {} : { size: extras.size }),
     ...(extras?.badgeLabel === undefined ? {} : { badgeLabel: extras.badgeLabel }),

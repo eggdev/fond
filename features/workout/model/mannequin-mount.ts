@@ -18,12 +18,11 @@ import { Component, Mount } from 'effect/ui';
 
 const EMPTY_BASE_POSES: BasePoses = {};
 
-export const MannequinMountArgs = {
+const ClipSpecFields = {
   motionId: Schema.String,
   mode: Schema.Literals(['reps', 'pulse', 'hold', 'flow']),
   side: Schema.Literals(['both', 'alternating', 'left', 'right']),
   durationS: Schema.Number,
-  paused: Schema.Boolean,
   isRide: Schema.Boolean,
   rideType: Schema.String,
   ridePosition: Schema.String,
@@ -32,12 +31,19 @@ export const MannequinMountArgs = {
   rideEffort: Schema.String,
 };
 
-type MountInput = {
+const PreloadClipSpecSchema = Schema.Struct(ClipSpecFields);
+
+export const MannequinMountArgs = {
+  ...ClipSpecFields,
+  paused: Schema.Boolean,
+  preload: Schema.Array(PreloadClipSpecSchema),
+};
+
+type ClipSpec = {
   readonly motionId: string;
   readonly mode: StepMode;
   readonly side: StepSide;
   readonly durationS: number;
-  readonly paused: boolean;
   readonly isRide: boolean;
   readonly rideType: string;
   readonly ridePosition: string;
@@ -46,7 +52,31 @@ type MountInput = {
   readonly rideEffort: string;
 };
 
-function clipKeyOf(args: MountInput): string {
+type MountInput = ClipSpec & {
+  readonly paused: boolean;
+  readonly preload: ReadonlyArray<ClipSpec>;
+};
+
+type CachedWebClip = {
+  readonly clip: MotionClip;
+  readonly framing: ClipFraming;
+};
+
+const webClipCache = new Map<string, CachedWebClip>();
+
+function cacheWebClip(key: string, clip: MotionClip): CachedWebClip {
+  if (webClipCache.size > 48) {
+    const oldest = webClipCache.keys().next().value;
+    if (oldest !== undefined) {
+      webClipCache.delete(oldest);
+    }
+  }
+  const entry: CachedWebClip = { clip, framing: FigureRender.computeClipFraming(clip) };
+  webClipCache.set(key, entry);
+  return entry;
+}
+
+function clipKeyOf(args: ClipSpec): string {
   return args.isRide
     ? `ride:${args.rideType}:${args.ridePosition}:${args.rideCadenceLo}:${args.rideCadenceHi}:${args.rideEffort}`
     : `motion:${args.motionId}:${args.mode}:${args.side}:${args.durationS}`;
@@ -54,8 +84,13 @@ function clipKeyOf(args: MountInput): string {
 
 function resolveClip(
   api: typeof WorkoutApi.WorkoutApi.Service,
-  args: MountInput,
-): Effect.Effect<MotionClip | null> {
+  args: ClipSpec,
+): Effect.Effect<CachedWebClip | null> {
+  const key = clipKeyOf(args);
+  const existing = webClipCache.get(key);
+  if (existing !== undefined) {
+    return Effect.succeed(existing);
+  }
   if (args.isRide) {
     const ride: RideInput = {
       type: args.rideType || 'flat',
@@ -70,7 +105,9 @@ function resolveClip(
       generator: 'ride',
       camera: 'three_quarter',
     };
-    return Effect.succeed(MannequinClips.createClip(rideMotion, EMPTY_BASE_POSES, { ride }));
+    return Effect.succeed(
+      cacheWebClip(key, MannequinClips.createClip(rideMotion, EMPTY_BASE_POSES, { ride })),
+    );
   }
   if (!args.motionId) {
     return Effect.succeed(null);
@@ -83,11 +120,14 @@ function resolveClip(
     if (!basePoses || !motion) {
       return null;
     }
-    return MannequinClips.createClip(motion, basePoses, {
-      mode: args.mode,
-      side: args.side,
-      durationS: args.durationS > 0 ? args.durationS : null,
-    });
+    return cacheWebClip(
+      key,
+      MannequinClips.createClip(motion, basePoses, {
+        mode: args.mode,
+        side: args.side,
+        durationS: args.durationS > 0 ? args.durationS : null,
+      }),
+    );
   });
 }
 
@@ -190,28 +230,62 @@ export const mannequinCanvasMount = Mount.make(
         rafId = win.requestAnimationFrame(stepFrame);
       };
 
-      const loadForArgs = (next: MountInput): Effect.Effect<void> =>
+      const setSpinnerVisible = (visible: boolean) => {
+        const spinnerEl = node.parentElement?.querySelector('[data-stage-spinner]');
+        if (spinnerEl) {
+          spinnerEl.toggleAttribute('hidden', !visible);
+        }
+      };
+
+      const preloadUpcoming = (specs: ReadonlyArray<ClipSpec>): Effect.Effect<void> => {
+        const missing = specs.filter((spec) => !webClipCache.has(clipKeyOf(spec)));
+        if (missing.length === 0) {
+          return Effect.void;
+        }
+        return Effect.forEach(missing, (spec) => resolveClip(api, spec), {
+          concurrency: 3,
+        }).pipe(Effect.asVoid);
+      };
+
+      const loadForArgs = (next: MountInput) =>
         Effect.gen(function* () {
           const nextKey = clipKeyOf(next);
           if (nextKey === currentKey && activeClip !== null) {
+            setSpinnerVisible(false);
             startLoop();
+            yield* Effect.forkScoped(preloadUpcoming(next.preload));
             return;
           }
           currentKey = nextKey;
           elapsedS = 0;
-          const clip = yield* resolveClip(api, next);
+          const cached = webClipCache.get(nextKey);
+          if (cached !== undefined) {
+            setSpinnerVisible(false);
+            activeClip = cached.clip;
+            activeFraming = cached.framing;
+            yaw = Skeleton.CAMERA_YAW[cached.clip.camera] ?? Skeleton.CAMERA_YAW.three_quarter;
+            startLoop();
+            yield* Effect.forkScoped(preloadUpcoming(next.preload));
+            return;
+          }
+          stopLoop();
+          ctx.clearRect(0, 0, node.width, node.height);
+          setSpinnerVisible(true);
+          const resolved = yield* resolveClip(api, next);
           if (disposed || clipKeyOf(currentArgs) !== nextKey) {
             return;
           }
-          activeClip = clip;
-          activeFraming = clip ? FigureRender.computeClipFraming(clip) : null;
-          if (clip) {
-            yaw = Skeleton.CAMERA_YAW[clip.camera] ?? Skeleton.CAMERA_YAW.three_quarter;
+          setSpinnerVisible(false);
+          activeClip = resolved?.clip ?? null;
+          activeFraming = resolved?.framing ?? null;
+          if (resolved) {
+            yaw = Skeleton.CAMERA_YAW[resolved.clip.camera] ?? Skeleton.CAMERA_YAW.three_quarter;
             startLoop();
           } else {
             stopLoop();
             ctx.clearRect(0, 0, node.width, node.height);
           }
+          yield* Effect.forkScoped(preloadUpcoming(next.preload));
         });
 
       let drag: { readonly id: number; readonly startX: number; readonly startYaw: number } | null =

@@ -4,6 +4,7 @@ import * as NativeMotion from '@repo/design-system/ui/native-motion';
 import * as NativeTokens from '@repo/design-system/ui/native-tokens';
 import { badge } from '@repo/design-system/ui/native/badge';
 import { button } from '@repo/design-system/ui/native/button';
+import { spinner } from '@repo/design-system/ui/native/spinner';
 import * as Theme from '@repo/design-system/ui/native/theme';
 import * as Typography from '@repo/design-system/ui/native/typography';
 import type { PlaybackStep } from '@repo/workout/types/workout';
@@ -105,6 +106,7 @@ const NativeMannequinStageComponent = Native.component({
       );
       const angleDeg = FigureGeometry.normalizeOrbitYaw(model.yawDeg);
       const orbitLabel = model.hasCustomYaw ? `Drag 360° · ${angleDeg}°` : 'Drag 360°';
+      const hasVisual = h.props.isRide || Boolean(h.props.motionId);
 
       return h.view
         .style({
@@ -158,11 +160,12 @@ const NativeMannequinStageComponent = Native.component({
                   paddingHorizontal: m.spacing * 4,
                 })
                 .children(
-                  Typography.muted(h).children(
-                    h.props.motionId
-                      ? `Loading form demo for ${h.props.title}…`
-                      : 'Follow spoken cues and form notes below.',
-                  ),
+                  hasVisual && !model.loadFailed
+                    ? spinner(h, {
+                        size: t.isWide === true ? 'lg' : 'md',
+                        label: `Loading ${h.props.title}`,
+                      })
+                    : Typography.muted(h).children('Follow spoken cues and form notes below.'),
                 )
             : NativeMotion.orbitPan(h, {
                 onStart: (g) => StageModel.StageMessage.OrbitStarted({ startDx: g.dx }),
@@ -203,7 +206,7 @@ const NativeMannequinStageComponent = Native.component({
         );
     },
   })
-  .pipe(Component.provide(StageModel.LoadMannequinClipCommand.layer));
+  .pipe(Component.provide(StageModel.stageCommandLayers));
 
 export function nativeMannequinStage<M>(
   h: Theme.ThemedH<M>,
@@ -213,12 +216,14 @@ export function nativeMannequinStage<M>(
     readonly compact?: boolean;
     readonly size?: StageModel.StageSize;
     readonly badgeLabel?: string;
+    readonly preloadSteps?: ReadonlyArray<PlaybackStep>;
   },
 ) {
   const props = StageModel.buildStageProps(options.step, options.paused, {
     ...(options.compact === undefined ? {} : { compact: options.compact }),
     ...(options.size === undefined ? {} : { size: options.size }),
     ...(options.badgeLabel === undefined ? {} : { badgeLabel: options.badgeLabel }),
+    ...(options.preloadSteps === undefined ? {} : { preloadSteps: options.preloadSteps }),
   });
   return NativeMannequinStageComponent(h, {
     key: props.clipKey,

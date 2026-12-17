@@ -71,12 +71,13 @@ function renderPreviewStage<M>(
   h: ThemedH<M>,
   step: PlaybackStep,
   previewIndex: number,
-  totalExercises: number,
+  exerciseSteps: ReadonlyArray<PlaybackStep>,
   scrollName: string | null,
   compact: boolean,
   mapMsg: (msg: WorkoutModel.WorkoutMessage) => M,
 ) {
   const t = h.reads.theme;
+  const totalExercises = exerciseSteps.length;
 
   const stage = h.view.style({ gap: m.spacing * 2 }).children(
     nativeMannequinStage(h, {
@@ -85,6 +86,7 @@ function renderPreviewStage<M>(
       compact,
       size: compact ? 'compact' : 'hero',
       badgeLabel: `Preview ${previewIndex + 1}/${totalExercises}`,
+      preloadSteps: Helpers.adjacentPreviewSteps(exerciseSteps, previewIndex),
     }),
     h.view
       .style({
@@ -362,7 +364,7 @@ function renderDesktopToday<M>(
                 h,
                 previewStep,
                 clampedPreviewIndex,
-                exerciseSteps.length,
+                exerciseSteps,
                 null,
                 false,
                 mapMsg,
@@ -479,7 +481,7 @@ export function nativeTodayTab<M>(
                   h,
                   previewStep,
                   clampedPreviewIndex,
-                  exerciseSteps.length,
+                  exerciseSteps,
                   scrollName,
                   true,
                   mapMsg,

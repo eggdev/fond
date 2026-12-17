@@ -1112,3 +1112,48 @@ export function buildWeeklyRhythm(
     };
   });
 }
+
+function hasStepVisual(step: PlaybackStep): boolean {
+  return step.rideTarget !== undefined || Boolean(step.motionId);
+}
+
+export function adjacentPreviewSteps(
+  steps: ReadonlyArray<PlaybackStep>,
+  index: number,
+): ReadonlyArray<PlaybackStep> {
+  if (steps.length <= 1) {
+    return [];
+  }
+  const candidates = [
+    (index + 1) % steps.length,
+    (index + 2) % steps.length,
+    (index - 1 + steps.length) % steps.length,
+  ];
+  const seen = new Set<number>([index]);
+  const out: PlaybackStep[] = [];
+  for (const idx of candidates) {
+    if (seen.has(idx)) {
+      continue;
+    }
+    seen.add(idx);
+    const step = steps[idx];
+    if (step && hasStepVisual(step)) {
+      out.push(step);
+    }
+  }
+  return out;
+}
+
+export function upcomingPlayerSteps(
+  steps: ReadonlyArray<PlaybackStep>,
+  currentIndex: number,
+): ReadonlyArray<PlaybackStep> {
+  const out: PlaybackStep[] = [];
+  for (let i = currentIndex + 1; i < steps.length && out.length < 2; i += 1) {
+    const step = steps[i];
+    if (step && hasStepVisual(step)) {
+      out.push(step);
+    }
+  }
+  return out;
+}

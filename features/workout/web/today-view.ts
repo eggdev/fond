@@ -310,13 +310,18 @@ function renderDesktopPreviewCard<M>(
   h: Html.H<M>,
   step: PlaybackStep,
   previewIndex: number,
-  totalExercises: number,
+  exerciseSteps: ReadonlyArray<PlaybackStep>,
   mapMsg: (msg: WorkoutModel.WorkoutMessage) => M,
 ) {
+  const totalExercises = exerciseSteps.length;
   return WebCard.card(h, { flat: true, size: 'sm', className: 'w-full' }).children(
     WebCard.cardContent(h, { size: 'sm' }).children(
       h.div.class('flex flex-col gap-3 pt-4').children(
-        mannequinStage(h, { step, paused: false }),
+        mannequinStage(h, {
+          step,
+          paused: false,
+          preloadSteps: Helpers.adjacentPreviewSteps(exerciseSteps, previewIndex),
+        }),
         h.div.class('flex items-center justify-between gap-3').children(
           h.div
             .class('min-w-0 flex-1')
@@ -411,7 +416,7 @@ function renderTodayBody<M>(
           ),
         ),
       previewStep !== null &&
-        renderDesktopPreviewCard(h, previewStep, clampedPreviewIndex, exerciseSteps.length, mapMsg),
+        renderDesktopPreviewCard(h, previewStep, clampedPreviewIndex, exerciseSteps, mapMsg),
       todayWorkout !== null && renderTodayAdjustForm(h, model, todayWorkout.id, mapMsg),
     );
 

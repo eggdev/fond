@@ -94,46 +94,66 @@ async function postWorkout(
 }
 
 let cachedBasePoses: BasePoses | null = null;
+let inFlightBasePoses: Promise<BasePoses | null> | null = null;
 const cachedMotions = new Map<string, MotionFile | null>();
+const inFlightMotions = new Map<string, Promise<MotionFile | null>>();
 
-async function fetchBasePoses(url: string): Promise<BasePoses | null> {
+function fetchBasePoses(url: string): Promise<BasePoses | null> {
   if (cachedBasePoses !== null) {
-    return cachedBasePoses;
+    return Promise.resolve(cachedBasePoses);
   }
-  try {
-    const response = await fetch(url, { credentials: 'include' });
-    if (!response.ok) {
+  if (inFlightBasePoses !== null) {
+    return inFlightBasePoses;
+  }
+  inFlightBasePoses = (async () => {
+    try {
+      const response = await fetch(url, { credentials: 'include' });
+      if (!response.ok) {
+        return null;
+      }
+      const raw = await readJson(response);
+      const poses = isRecord(raw) && isBasePoses(raw['poses']) ? raw['poses'] : raw;
+      if (isBasePoses(poses)) {
+        cachedBasePoses = poses;
+        return poses;
+      }
       return null;
+    } catch {
+      return null;
+    } finally {
+      inFlightBasePoses = null;
     }
-    const raw = await readJson(response);
-    const poses = isRecord(raw) && isBasePoses(raw['poses']) ? raw['poses'] : raw;
-    if (isBasePoses(poses)) {
-      cachedBasePoses = poses;
-      return poses;
-    }
-    return null;
-  } catch {
-    return null;
-  }
+  })();
+  return inFlightBasePoses;
 }
 
-async function fetchMotion(url: string, motionId: string): Promise<MotionFile | null> {
+function fetchMotion(url: string, motionId: string): Promise<MotionFile | null> {
   if (cachedMotions.has(motionId)) {
-    return cachedMotions.get(motionId) ?? null;
+    return Promise.resolve(cachedMotions.get(motionId) ?? null);
   }
-  try {
-    const response = await fetch(url, { credentials: 'include' });
-    if (!response.ok) {
-      cachedMotions.set(motionId, null);
+  const existing = inFlightMotions.get(motionId);
+  if (existing !== undefined) {
+    return existing;
+  }
+  const pending = (async () => {
+    try {
+      const response = await fetch(url, { credentials: 'include' });
+      if (!response.ok) {
+        cachedMotions.set(motionId, null);
+        return null;
+      }
+      const raw = await readJson(response);
+      const motion = isMotionFile(raw) ? raw : null;
+      cachedMotions.set(motionId, motion);
+      return motion;
+    } catch {
       return null;
+    } finally {
+      inFlightMotions.delete(motionId);
     }
-    const raw = await readJson(response);
-    const motion = isMotionFile(raw) ? raw : null;
-    cachedMotions.set(motionId, motion);
-    return motion;
-  } catch {
-    return null;
-  }
+  })();
+  inFlightMotions.set(motionId, pending);
+  return pending;
 }
 
 /** Browser/native HTTP implementation of `WorkoutApi` backed by `/api/workout/*`. */
