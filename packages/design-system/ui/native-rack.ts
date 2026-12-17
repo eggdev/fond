@@ -422,6 +422,32 @@ export function styleRail<M>(
     );
 }
 
+/** Renders accessory/catalog tiles in balanced two-column rows without orphan stretching. */
+export function tileGrid<M, T>(
+  h: ThemedH<M>,
+  items: ReadonlyArray<T>,
+  renderItem: (item: T) => ReturnType<typeof accessoryTile<M>>,
+) {
+  const pairs: [T, T | undefined][] = [];
+  for (let i = 0; i < items.length; i += 2) {
+    const left = items[i];
+    if (left !== undefined) {
+      pairs.push([left, items[i + 1]]);
+    }
+  }
+  return h.view.style({ gap: m.spacing * 2.5 }).children(
+    pairs.map(([left, right], rowIndex) =>
+      h.view
+        .key(`grid-row-${rowIndex}`)
+        .style({ flexDirection: 'row', gap: m.spacing * 2.5 })
+        .children(
+          renderItem(left),
+          right === undefined ? h.view.style({ flex: 1 }) : renderItem(right),
+        ),
+    ),
+  );
+}
+
 /** Tactile 2-column spatial tile for accessories, machines, and catalog items. */
 export function accessoryTile<M>(
   h: ThemedH<M>,

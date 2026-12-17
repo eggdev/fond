@@ -65,31 +65,6 @@ function resolveFooterAction(slotUnit: 'lb' | 'tension' | 'inch'): string {
   return 'Details';
 }
 
-function renderTwoColumnGrid<M, T>(
-  h: ThemedH<M>,
-  items: ReadonlyArray<T>,
-  renderItem: (item: T) => ReturnType<typeof NativeRack.accessoryTile<M>>,
-) {
-  const pairs: [T, T | undefined][] = [];
-  for (let i = 0; i < items.length; i += 2) {
-    const left = items[i];
-    if (left !== undefined) {
-      pairs.push([left, items[i + 1]]);
-    }
-  }
-  return h.view.style({ gap: m.spacing * 2.5 }).children(
-    pairs.map(([left, right], rowIndex) =>
-      h.view
-        .key(`grid-row-${rowIndex}`)
-        .style({ flexDirection: 'row', gap: m.spacing * 2.5 })
-        .children(
-          renderItem(left),
-          right === undefined ? h.view.style({ flex: 1 }) : renderItem(right),
-        ),
-    ),
-  );
-}
-
 function renderPhysicalRackCard<M>(
   h: ThemedH<M>,
   gear: Helpers.GearDisplayEntry,
@@ -244,7 +219,7 @@ function renderActiveAccessories<M>(
   }
   return h.view.style({ gap: m.spacing * 2.5 }).children(
     Typography.h3(h).children('Machines & accessories'),
-    renderTwoColumnGrid(h, accessories, (gear) => {
+    NativeRack.tileGrid(h, accessories, (gear) => {
       const nextStyle = Helpers.nextGearStyle(gear.style, gear.styleOptions);
       return NativeRack.accessoryTile(h, {
         key: `acc-${gear.item}`,
@@ -272,52 +247,6 @@ function renderActiveAccessories<M>(
   );
 }
 
-function renderCatalogSection<M>(
-  h: ThemedH<M>,
-  model: WorkoutModel.WorkoutModelState,
-  availableGear: ReadonlyArray<Helpers.GearDisplayEntry>,
-  mapMsg: (msg: WorkoutModel.WorkoutMessage) => M,
-) {
-  if (availableGear.length === 0) {
-    return null;
-  }
-  const filtered =
-    model.gearCategory === 'all'
-      ? availableGear
-      : availableGear.filter((item) => item.category === model.gearCategory);
-
-  return h.view.style({ gap: m.spacing * 3 }).children(
-    Typography.h3(h).children('Add to your gym'),
-    NativeRack.styleRail(h, {
-      items: Helpers.GEAR_CATEGORY_FILTERS.map((cat) => ({
-        label: cat.label,
-        active: model.gearCategory === cat.id,
-        accessibleName: `Filter catalog by ${cat.label}`,
-        onPress: mapMsg(Message.SelectedGearCategory({ category: cat.id })),
-      })),
-    }),
-    filtered.length === 0
-      ? Typography.muted(h).children('Everything in this category is already in your gym.')
-      : renderTwoColumnGrid(h, filtered, (gear) =>
-          NativeRack.accessoryTile(h, {
-            key: `avail-${gear.item}`,
-            title: gear.label,
-            subtitle: `+ Add · ${gear.style}`,
-            active: false,
-            accessibleName: `Add ${gear.label} to gym`,
-            onPress: mapMsg(
-              Message.UpdatedEquipment({
-                item: gear.item,
-                count: Math.max(1, gear.defaultCount),
-                weightsJson: JSON.stringify(gear.weightsLb),
-                note: gear.note,
-              }),
-            ),
-          }),
-        ),
-  );
-}
-
 export function nativeGearView<M>(
   h: ThemedH<M>,
   model: WorkoutModel.WorkoutModelState,
@@ -328,7 +257,7 @@ export function nativeGearView<M>(
   const activeGear = gearList.filter((item) => item.count > 0);
   const activeRacks = activeGear.filter((item) => item.rackSlots.length > 0);
   const activeAccessories = activeGear.filter((item) => item.rackSlots.length === 0);
-  const availableGear = gearList.filter((item) => item.count === 0);
+  const availableCount = gearList.filter((item) => !item.isCustom && item.count === 0).length;
   const editingGear =
     model.editingGearItem === null
       ? null
@@ -377,15 +306,27 @@ export function nativeGearView<M>(
           activeGear.length === 0
             ? emptyState(h, {
                 title: 'Bodyweight only',
-                description: 'Tap any equipment below to rack it in your home gym.',
+                description:
+                  'Open Add gear to rack dumbbells, bands, barbells, or cardio machines.',
+                action: button(h, {
+                  label: 'Add gear',
+                  variant: 'secondary',
+                  icon: Plus,
+                  onPress: mapMsg(Message.ToggledAddGear({ open: true })),
+                }),
               })
-            : h.view
-                .style({ gap: m.spacing * 3.5 })
-                .children(
-                  ...activeRacks.map((gear) => renderPhysicalRackCard(h, gear, mapMsg)),
-                  renderActiveAccessories(h, activeAccessories, mapMsg),
-                ),
-          renderCatalogSection(h, model, availableGear, mapMsg),
+            : h.view.style({ gap: m.spacing * 3.5 }).children(
+                ...activeRacks.map((gear) => renderPhysicalRackCard(h, gear, mapMsg)),
+                renderActiveAccessories(h, activeAccessories, mapMsg),
+                availableCount > 0 &&
+                  button(h, {
+                    label: `Add more equipment (${availableCount} available)`,
+                    accessibleName: 'Browse equipment catalog',
+                    variant: 'outline',
+                    icon: Plus,
+                    onPress: mapMsg(Message.ToggledAddGear({ open: true })),
+                  }),
+              ),
         ),
     );
 
@@ -396,6 +337,6 @@ export function nativeGearView<M>(
       content,
     }),
     editingGear !== null && nativeGearEditorSheet(h, model, editingGear, mapMsg),
-    model.addGearOpen && nativeAddGearSheet(h, model, mapMsg),
+    model.addGearOpen && nativeAddGearSheet(h, model, gearList, mapMsg),
   );
 }
