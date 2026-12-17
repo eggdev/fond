@@ -193,11 +193,16 @@ test('native Today screen renders empty state, filters exercises, opens detail, 
         yield* play.expect(Locator.text('First Rep')).toExist();
 
         yield* play.fire(control('Gear'), 'press', {});
-        yield* play.expect(Locator.text('In your gym')).toExist();
-        yield* play.expect(Locator.text('Available to add')).toExist();
-        yield* play.fire(control('Edit Dumbbells weights'), 'press', {});
-        yield* play.expect(Locator.text('PowerBlock')).toExist();
-        expect(play.root.all(control('Custom weight (lb)'))).toHaveLength(1);
+        yield* play.expect(Locator.text('Tap silhouettes to rack')).toExist();
+        yield* play.expect(Locator.text('Machines & accessories')).toExist();
+        yield* play.expect(Locator.text('Add to your gym')).toExist();
+        yield* play.fire(control('Dumbbells 5 lb not racked'), 'press', {});
+        expect(play.root.all(control('Dumbbells 5 lb racked'))).toHaveLength(1);
+        yield* play.fire(control('Filter catalog by Weights'), 'press', {});
+        yield* play.fire(control('Add Barbell & plates to gym'), 'press', {});
+        expect(play.root.all(control('Barbell & plates 45 lb racked'))).toHaveLength(1);
+        expect(play.root.all(control('Dumbbells 5 lb racked'))).toHaveLength(1);
+        expect(play.root.all(control('Resistance bands Light racked'))).toHaveLength(1);
         yield* play.fire(control('Edit Dumbbells'), 'press', {});
         expect(play.root.all(control('Add exact weight (lb)'))).toHaveLength(1);
         yield* play.fire(control('Close'), 'press', {});

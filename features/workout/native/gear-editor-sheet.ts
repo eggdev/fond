@@ -15,6 +15,39 @@ import { Check, Minus, Plus, Trash2 } from 'lucide';
 const { Message } = WorkoutModel;
 const { nativeMetrics: m } = NativeTokens;
 
+function resolveSlotsTitle(slotUnit: 'lb' | 'tension' | 'inch'): string {
+  if (slotUnit === 'tension') {
+    return 'Band tensions';
+  }
+  if (slotUnit === 'inch') {
+    return 'Box heights';
+  }
+  return 'Weights (lb)';
+}
+
+function buildEditorSlots(gear: Helpers.GearDisplayEntry): ReadonlyArray<Helpers.GearRackSlot> {
+  const base: ReadonlyArray<Helpers.GearRackSlot> =
+    gear.rackSlots.length > 0
+      ? gear.rackSlots
+      : Helpers.WEIGHT_INCREMENT_OPTIONS.map((value) => ({
+          value,
+          label: `${value} lb`,
+          shortLabel: `${value}`,
+        }));
+  const known = new Set(base.map((slot) => slot.value));
+  const extra: Helpers.GearRackSlot[] = [];
+  for (const value of gear.weightsLb) {
+    if (!known.has(value)) {
+      extra.push({
+        value,
+        label: gear.slotUnit === 'inch' ? `${value}"` : `${value} lb`,
+        shortLabel: gear.slotUnit === 'inch' ? `${value}"` : `${value}`,
+      });
+    }
+  }
+  return [...base, ...extra].toSorted((a, b) => a.value - b.value);
+}
+
 function renderWeightSection<M>(
   h: ThemedH<M>,
   model: WorkoutModel.WorkoutModelState,
@@ -23,9 +56,7 @@ function renderWeightSection<M>(
 ) {
   const t = h.reads.theme;
   const selected = new Set(gear.weightsLb);
-  const allWeights = [
-    ...new Set([...Helpers.WEIGHT_INCREMENT_OPTIONS, ...gear.weightsLb]),
-  ].toSorted((a, b) => a - b);
+  const allSlots = buildEditorSlots(gear);
   const toggleWeight = (lb: number) => {
     const next = selected.has(lb)
       ? gear.weightsLb.filter((v) => v !== lb)
@@ -57,8 +88,8 @@ function renderWeightSection<M>(
           gap: m.spacing * 2,
         })
         .children(
-          Typography.h4(h).children('Weights (lb)'),
-          Typography.muted(h).children(Helpers.formatWeightRangeSummary(gear.weightsLb)),
+          Typography.h4(h).children(resolveSlotsTitle(gear.slotUnit)),
+          Typography.muted(h).children(Helpers.formatGearSlotsSummary(gear)),
         ),
       gear.weightPresets.length > 0 &&
         h.view.style({ flexDirection: 'row', flexWrap: 'wrap', gap: m.spacing * 1.5 }).children(
@@ -79,54 +110,56 @@ function renderWeightSection<M>(
           ),
         ),
       h.view.style({ flexDirection: 'row', flexWrap: 'wrap', gap: m.spacing * 1.5 }).children(
-        allWeights.map((lb) => {
-          const isSelected = selected.has(lb);
+        allSlots.map((slot) => {
+          const isSelected = selected.has(slot.value);
+          const chipLabel = gear.slotUnit === 'lb' ? `${slot.value}` : slot.label;
           return button(h, {
-            label: `${lb}`,
-            accessibleName: `${lb} lb ${isSelected ? 'selected' : 'not selected'}`,
+            label: chipLabel,
+            accessibleName: `${slot.label} ${isSelected ? 'selected' : 'not selected'}`,
             variant: isSelected ? 'outline' : 'ghost',
             size: 'sm',
             ...(isSelected ? { icon: Check } : {}),
-            onPress: mapMsg(toggleWeight(lb)),
-          }).key(`sheet-w-${lb}`);
+            onPress: mapMsg(toggleWeight(slot.value)),
+          }).key(`sheet-w-${slot.value}`);
         }),
       ),
-      h.view
-        .style({
-          flexDirection: 'row',
-          alignItems: 'flex-end',
-          gap: m.spacing * 2,
-          paddingTop: m.spacing * 2,
-          borderTopWidth: m.hairline,
-          borderTopColor: t.line,
-        })
-        .children(
-          h.view.style({ flex: 1 }).children(
-            textField(h, {
-              label: 'Add exact weight (lb)',
-              value: model.gearCustomWeightInput,
-              onUpdate: (text) => mapMsg(Message.UpdatedGearCustomWeight({ text })),
-            })
-              .prop('placeholder', 'e.g. 17.5 or 52.5')
-              .prop('keyboardType', 'decimal-pad'),
-          ),
-          button(h, {
-            label: 'Add',
-            accessibleName: `Add custom weight to ${gear.label}`,
-            variant: 'secondary',
-            size: 'sm',
-            icon: Plus,
-            disabled: model.gearCustomWeightInput.trim().length === 0,
-            onPress: mapMsg(
-              Message.SubmittedGearCustomWeight({
-                item: gear.item,
-                count: Math.max(1, gear.count),
-                currentWeights: [...gear.weightsLb],
-                note: gear.note,
-              }),
+      gear.slotUnit === 'lb' &&
+        h.view
+          .style({
+            flexDirection: 'row',
+            alignItems: 'flex-end',
+            gap: m.spacing * 2,
+            paddingTop: m.spacing * 2,
+            borderTopWidth: m.hairline,
+            borderTopColor: t.line,
+          })
+          .children(
+            h.view.style({ flex: 1 }).children(
+              textField(h, {
+                label: 'Add exact weight (lb)',
+                value: model.gearCustomWeightInput,
+                onUpdate: (text) => mapMsg(Message.UpdatedGearCustomWeight({ text })),
+              })
+                .prop('placeholder', 'e.g. 17.5 or 52.5')
+                .prop('keyboardType', 'decimal-pad'),
             ),
-          }),
-        ),
+            button(h, {
+              label: 'Add',
+              accessibleName: `Add custom weight to ${gear.label}`,
+              variant: 'secondary',
+              size: 'sm',
+              icon: Plus,
+              disabled: model.gearCustomWeightInput.trim().length === 0,
+              onPress: mapMsg(
+                Message.SubmittedGearCustomWeight({
+                  item: gear.item,
+                  count: Math.max(1, gear.count),
+                  currentWeights: [...gear.weightsLb],
+                  note: gear.note,
+                }),
+              ),
+            }),
+          ),
     );
 }
 
@@ -139,7 +172,8 @@ export function nativeGearEditorSheet<M>(
   const t = h.reads.theme;
   const enabled = gear.count > 0;
   const weightsJson = JSON.stringify(gear.weightsLb);
-  const showWeights = Helpers.supportsWeights(gear.item, gear.weightsLb);
+  const showWeights =
+    gear.rackSlots.length > 0 || Helpers.supportsWeights(gear.item, gear.weightsLb);
   const inGymTitleId = h.id('gear-in-gym-title');
 
   return Workspace.detail(h, {

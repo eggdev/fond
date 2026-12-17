@@ -14,6 +14,28 @@ import type {
 import * as WorkoutTypes from '@repo/workout/types/workout';
 import { Option, Schema } from 'effect';
 
+export type GearCategory = 'weights' | 'bands' | 'cardio' | 'mobility';
+export type GearCategoryFilter = 'all' | GearCategory;
+
+export type GearRackKind =
+  | 'dumbbell'
+  | 'kettlebell'
+  | 'barbell'
+  | 'band'
+  | 'med_ball'
+  | 'vest'
+  | 'plyo_box'
+  | 'accessory';
+
+export type GearSlotTone = 'accent' | 'emerald' | 'sky' | 'amber' | 'coral';
+
+export type GearRackSlot = {
+  readonly value: number;
+  readonly label: string;
+  readonly shortLabel: string;
+  readonly tone?: GearSlotTone;
+};
+
 export type GearWeightPreset = {
   readonly label: string;
   readonly weightsLb: ReadonlyArray<number>;
@@ -22,6 +44,10 @@ export type GearWeightPreset = {
 export type GearCatalogItem = {
   readonly item: string;
   readonly label: string;
+  readonly category: GearCategory;
+  readonly rackKind: GearRackKind;
+  readonly slotUnit: 'lb' | 'tension' | 'inch';
+  readonly rackSlots: ReadonlyArray<GearRackSlot>;
   readonly defaultCount: number;
   readonly defaultEnabled: boolean;
   readonly defaultWeightsLb: ReadonlyArray<number>;
@@ -30,6 +56,17 @@ export type GearCatalogItem = {
   readonly weightPresets?: ReadonlyArray<GearWeightPreset>;
 };
 
+export const GEAR_CATEGORY_FILTERS: ReadonlyArray<{
+  readonly id: GearCategoryFilter;
+  readonly label: string;
+}> = [
+  { id: 'all', label: 'All' },
+  { id: 'weights', label: 'Weights' },
+  { id: 'bands', label: 'Bands & Body' },
+  { id: 'cardio', label: 'Cardio' },
+  { id: 'mobility', label: 'Mobility' },
+];
+
 export const CUSTOM_GEAR_STYLES: ReadonlyArray<string> = [
   'Standard',
   'Adjustable',
@@ -37,10 +74,46 @@ export const CUSTOM_GEAR_STYLES: ReadonlyArray<string> = [
   'Cardio',
 ];
 
+function lbSlots(values: ReadonlyArray<number>): ReadonlyArray<GearRackSlot> {
+  return values.map((value) => ({
+    value,
+    label: `${value} lb`,
+    shortLabel: `${value}`,
+  }));
+}
+
+export const BAND_TENSION_SLOTS: ReadonlyArray<GearRackSlot> = [
+  { value: 10, label: 'X-Light', shortLabel: 'XS', tone: 'emerald' },
+  { value: 20, label: 'Light', shortLabel: 'L', tone: 'sky' },
+  { value: 35, label: 'Medium', shortLabel: 'M', tone: 'accent' },
+  { value: 50, label: 'Heavy', shortLabel: 'H', tone: 'amber' },
+  { value: 75, label: 'X-Heavy', shortLabel: 'XH', tone: 'coral' },
+];
+
+export const BARBELL_PLATE_SLOTS: ReadonlyArray<GearRackSlot> = [
+  { value: 10, label: '10 lb', shortLabel: '10', tone: 'emerald' },
+  { value: 15, label: '15 lb', shortLabel: '15', tone: 'sky' },
+  { value: 25, label: '25 lb', shortLabel: '25', tone: 'accent' },
+  { value: 35, label: '35 lb', shortLabel: '35', tone: 'amber' },
+  { value: 45, label: '45 lb', shortLabel: '45', tone: 'coral' },
+];
+
+export const PLYO_HEIGHT_SLOTS: ReadonlyArray<GearRackSlot> = [
+  { value: 12, label: '12"', shortLabel: '12"' },
+  { value: 16, label: '16"', shortLabel: '16"' },
+  { value: 20, label: '20"', shortLabel: '20"' },
+  { value: 24, label: '24"', shortLabel: '24"' },
+  { value: 30, label: '30"', shortLabel: '30"' },
+];
+
 export const GEAR_CATALOG: ReadonlyArray<GearCatalogItem> = [
   {
     item: 'dumbbell',
     label: 'Dumbbells',
+    category: 'weights',
+    rackKind: 'dumbbell',
+    slotUnit: 'lb',
+    rackSlots: lbSlots([5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 60]),
     defaultCount: 2,
     defaultEnabled: true,
     defaultWeightsLb: [10, 15, 20, 25, 35],
@@ -55,6 +128,10 @@ export const GEAR_CATALOG: ReadonlyArray<GearCatalogItem> = [
   {
     item: 'kettlebell',
     label: 'Kettlebells',
+    category: 'weights',
+    rackKind: 'kettlebell',
+    slotUnit: 'lb',
+    rackSlots: lbSlots([15, 18, 25, 26, 35, 45, 53]),
     defaultCount: 1,
     defaultEnabled: true,
     defaultWeightsLb: [25, 35],
@@ -68,24 +145,27 @@ export const GEAR_CATALOG: ReadonlyArray<GearCatalogItem> = [
   {
     item: 'band',
     label: 'Resistance bands',
+    category: 'bands',
+    rackKind: 'band',
+    slotUnit: 'tension',
+    rackSlots: BAND_TENSION_SLOTS,
     defaultCount: 2,
     defaultEnabled: true,
-    defaultWeightsLb: [],
-    styles: ['Mini loops', 'Pull-up bands', 'Tube handles'],
+    defaultWeightsLb: [20, 35],
+    styles: ['Mini loops', 'Pull-up bands', 'Tube handles', 'Fabric loops'],
     defaultNote: 'Mini loops',
-  },
-  {
-    item: 'wall',
-    label: 'Wall space',
-    defaultCount: 1,
-    defaultEnabled: true,
-    defaultWeightsLb: [],
-    styles: ['Open wall', 'Mirror wall'],
-    defaultNote: 'Open wall',
+    weightPresets: [
+      { label: 'Light + Med', weightsLb: [20, 35] },
+      { label: 'Full 5-pack', weightsLb: [10, 20, 35, 50, 75] },
+    ],
   },
   {
     item: 'bike_erg',
     label: 'Peloton Bike',
+    category: 'cardio',
+    rackKind: 'accessory',
+    slotUnit: 'lb',
+    rackSlots: [],
     defaultCount: 1,
     defaultEnabled: true,
     defaultWeightsLb: [],
@@ -93,8 +173,68 @@ export const GEAR_CATALOG: ReadonlyArray<GearCatalogItem> = [
     defaultNote: 'Bike+',
   },
   {
+    item: 'wall',
+    label: 'Wall space',
+    category: 'mobility',
+    rackKind: 'accessory',
+    slotUnit: 'lb',
+    rackSlots: [],
+    defaultCount: 1,
+    defaultEnabled: true,
+    defaultWeightsLb: [],
+    styles: ['Open wall', 'Mirror wall'],
+    defaultNote: 'Open wall',
+  },
+  {
+    item: 'barbell',
+    label: 'Barbell & plates',
+    category: 'weights',
+    rackKind: 'barbell',
+    slotUnit: 'lb',
+    rackSlots: BARBELL_PLATE_SLOTS,
+    defaultCount: 1,
+    defaultEnabled: false,
+    defaultWeightsLb: [10, 25, 45],
+    styles: ['45 lb Olympic', '35 lb Women’s', 'EZ curl', 'Trap bar'],
+    defaultNote: '45 lb Olympic',
+    weightPresets: [
+      { label: 'Starter 10–45', weightsLb: [10, 25, 45] },
+      { label: 'Full bumper set', weightsLb: [10, 15, 25, 35, 45] },
+    ],
+  },
+  {
+    item: 'med_ball',
+    label: 'Medicine ball',
+    category: 'weights',
+    rackKind: 'med_ball',
+    slotUnit: 'lb',
+    rackSlots: lbSlots([8, 10, 12, 15, 20, 25, 30]),
+    defaultCount: 1,
+    defaultEnabled: false,
+    defaultWeightsLb: [12, 20],
+    styles: ['Slam ball', 'Wall ball', 'Rubber ball'],
+    defaultNote: 'Slam ball',
+  },
+  {
+    item: 'vest',
+    label: 'Weighted vest',
+    category: 'weights',
+    rackKind: 'vest',
+    slotUnit: 'lb',
+    rackSlots: lbSlots([10, 15, 20, 30, 40]),
+    defaultCount: 1,
+    defaultEnabled: false,
+    defaultWeightsLb: [20],
+    styles: ['Plate vest', 'Ankle weights', 'Ruck pack'],
+    defaultNote: 'Plate vest',
+  },
+  {
     item: 'bench',
     label: 'Weight bench',
+    category: 'bands',
+    rackKind: 'accessory',
+    slotUnit: 'lb',
+    rackSlots: [],
     defaultCount: 1,
     defaultEnabled: false,
     defaultWeightsLb: [],
@@ -104,6 +244,10 @@ export const GEAR_CATALOG: ReadonlyArray<GearCatalogItem> = [
   {
     item: 'pullup_bar',
     label: 'Pull-up bar',
+    category: 'bands',
+    rackKind: 'accessory',
+    slotUnit: 'lb',
+    rackSlots: [],
     defaultCount: 1,
     defaultEnabled: false,
     defaultWeightsLb: [],
@@ -111,8 +255,77 @@ export const GEAR_CATALOG: ReadonlyArray<GearCatalogItem> = [
     defaultNote: 'Doorway',
   },
   {
+    item: 'suspension',
+    label: 'TRX & rings',
+    category: 'bands',
+    rackKind: 'accessory',
+    slotUnit: 'lb',
+    rackSlots: [],
+    defaultCount: 1,
+    defaultEnabled: false,
+    defaultWeightsLb: [],
+    styles: ['TRX straps', 'Wood rings', 'Door anchor'],
+    defaultNote: 'TRX straps',
+  },
+  {
+    item: 'plyo_box',
+    label: 'Plyo box',
+    category: 'bands',
+    rackKind: 'plyo_box',
+    slotUnit: 'inch',
+    rackSlots: PLYO_HEIGHT_SLOTS,
+    defaultCount: 1,
+    defaultEnabled: false,
+    defaultWeightsLb: [16, 20, 24],
+    styles: ['3-in-1 foam', 'Wood plyo', 'Aerobic step'],
+    defaultNote: '3-in-1 foam',
+  },
+  {
+    item: 'sliders',
+    label: 'Ab wheel & sliders',
+    category: 'bands',
+    rackKind: 'accessory',
+    slotUnit: 'lb',
+    rackSlots: [],
+    defaultCount: 1,
+    defaultEnabled: false,
+    defaultWeightsLb: [],
+    styles: ['Ab wheel', 'Core sliders', 'Both'],
+    defaultNote: 'Both',
+  },
+  {
+    item: 'rower',
+    label: 'Rowing machine',
+    category: 'cardio',
+    rackKind: 'accessory',
+    slotUnit: 'lb',
+    rackSlots: [],
+    defaultCount: 1,
+    defaultEnabled: false,
+    defaultWeightsLb: [],
+    styles: ['Concept2', 'WaterRower', 'Magnetic'],
+    defaultNote: 'Concept2',
+  },
+  {
+    item: 'treadmill',
+    label: 'Treadmill',
+    category: 'cardio',
+    rackKind: 'accessory',
+    slotUnit: 'lb',
+    rackSlots: [],
+    defaultCount: 1,
+    defaultEnabled: false,
+    defaultWeightsLb: [],
+    styles: ['Peloton Tread', 'Folding tread', 'Walking pad'],
+    defaultNote: 'Peloton Tread',
+  },
+  {
     item: 'jump_rope',
     label: 'Jump rope',
+    category: 'cardio',
+    rackKind: 'accessory',
+    slotUnit: 'lb',
+    rackSlots: [],
     defaultCount: 1,
     defaultEnabled: false,
     defaultWeightsLb: [],
@@ -122,10 +335,14 @@ export const GEAR_CATALOG: ReadonlyArray<GearCatalogItem> = [
   {
     item: 'foam_roller',
     label: 'Foam roller & mat',
+    category: 'mobility',
+    rackKind: 'accessory',
+    slotUnit: 'lb',
+    rackSlots: [],
     defaultCount: 1,
     defaultEnabled: false,
     defaultWeightsLb: [],
-    styles: ['Mat + roller', 'Yoga mat', 'High-density roller'],
+    styles: ['Mat + roller', 'Yoga mat', 'High-density roller', 'Lacrosse ball'],
     defaultNote: 'Mat + roller',
   },
 ];
@@ -149,7 +366,40 @@ export const WEEKDAY_ORDER: ReadonlyArray<{ readonly day: number; readonly short
 ];
 
 export function supportsWeights(item: string, currentWeights: ReadonlyArray<number>): boolean {
-  return item === 'dumbbell' || item === 'kettlebell' || currentWeights.length > 0;
+  const entry = GEAR_CATALOG.find((g) => g.item === item);
+  if (entry !== undefined) {
+    return entry.rackSlots.length > 0;
+  }
+  return currentWeights.length > 0;
+}
+
+export function formatGearSlotsSummary(gear: GearDisplayEntry): string {
+  if (gear.weightsLb.length === 0) {
+    if (gear.slotUnit === 'tension') {
+      return 'No bands racked';
+    }
+    if (gear.slotUnit === 'inch') {
+      return 'No heights set';
+    }
+    return 'No weights set';
+  }
+  const sorted = [...gear.weightsLb].toSorted((a, b) => a - b);
+  if (gear.slotUnit === 'tension') {
+    const labels = sorted.map((val) => {
+      const slot = gear.rackSlots.find((s) => s.value === val);
+      return slot ? slot.label : `${val} lb`;
+    });
+    return labels.length <= 3 ? labels.join(', ') : `${labels.length} tensions`;
+  }
+  if (gear.slotUnit === 'inch') {
+    return sorted.map((v) => `${v}"`).join(' · ');
+  }
+  if (sorted.length <= 3) {
+    return `${sorted.join(', ')} lb`;
+  }
+  const first = sorted[0] ?? 0;
+  const last = sorted.at(-1) ?? first;
+  return `${first}–${last} lb (${sorted.length})`;
 }
 
 export function parseCustomWeightLb(raw: string): number | null {
@@ -247,6 +497,10 @@ export function slugifyGearName(name: string): string {
 export type GearDisplayEntry = {
   readonly item: string;
   readonly label: string;
+  readonly category: GearCategory;
+  readonly rackKind: GearRackKind;
+  readonly slotUnit: 'lb' | 'tension' | 'inch';
+  readonly rackSlots: ReadonlyArray<GearRackSlot>;
   readonly count: number;
   readonly defaultCount: number;
   readonly weightsLb: ReadonlyArray<number>;
@@ -428,15 +682,19 @@ export function parseWeightsJson(weightsJson: string): ReadonlyArray<number> {
 export function equipmentFromRecords(
   records: ReadonlyArray<HouseholdEquipmentRecord>,
 ): HouseholdEquipment {
-  if (records.length === 0) {
-    return DEFAULT_HOUSEHOLD_EQUIPMENT;
-  }
   const map: globalThis.Record<string, { count: number; weightsLb?: number[]; note?: string }> = {};
+  for (const [key, spec] of Object.entries(DEFAULT_HOUSEHOLD_EQUIPMENT)) {
+    map[key] = {
+      count: spec.count,
+      ...(spec.weightsLb ? { weightsLb: [...spec.weightsLb] } : {}),
+      ...(spec.note ? { note: spec.note } : {}),
+    };
+  }
   for (const record of records) {
     const weights = parseWeightsJson(record.weightsJson);
     map[record.item] = {
       count: Math.max(0, record.count),
-      ...(weights.length > 0 ? { weightsLb: [...weights] } : {}),
+      weightsLb: [...weights],
       ...(record.note.trim().length > 0 ? { note: record.note.trim() } : {}),
     };
   }
@@ -659,6 +917,10 @@ export function buildGearDisplayList(
     return {
       item: gear.item,
       label: gear.label,
+      category: gear.category,
+      rackKind: gear.rackKind,
+      slotUnit: gear.slotUnit,
+      rackSlots: gear.rackSlots,
       count: spec?.count ?? 0,
       defaultCount: gear.defaultCount,
       weightsLb: spec?.weightsLb ?? gear.defaultWeightsLb,
@@ -680,12 +942,17 @@ export function buildGearDisplayList(
       .map((p) => `${p.slice(0, 1).toUpperCase()}${p.slice(1)}`)
       .join(' ');
     const parsed = parseGearStyleAndNote(record.note, CUSTOM_GEAR_STYLES);
+    const weights = parseWeightsJson(record.weightsJson);
     base.push({
       item: record.item,
       label: label || record.item,
+      category: weights.length > 0 ? 'weights' : 'bands',
+      rackKind: weights.length > 0 ? 'dumbbell' : 'accessory',
+      slotUnit: 'lb',
+      rackSlots: weights.length > 0 ? lbSlots([5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 60]) : [],
       count: Math.max(0, record.count),
       defaultCount: 1,
-      weightsLb: parseWeightsJson(record.weightsJson),
+      weightsLb: weights,
       style: parsed.style,
       styleOptions: CUSTOM_GEAR_STYLES,
       detailNote: parsed.detail,

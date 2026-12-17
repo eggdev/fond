@@ -45,6 +45,7 @@ export const Model = Schema.Struct({
   goals: CmdHealthProfile.PersonalGoalsSchema,
   editingGearItem: Schema.NullOr(Schema.String),
   expandedGearItem: Schema.NullOr(Schema.String),
+  gearCategory: Schema.Literals(['all', 'weights', 'bands', 'cardio', 'mobility']),
   gearCustomWeightInput: Schema.String,
   gearNoteDraft: Schema.String,
   addGearOpen: Schema.Boolean,
@@ -129,6 +130,9 @@ export const Message = UiSchema.TaggedEnum({
   },
   ClosedGearEditor: {},
   ToggledExpandGear: { item: Schema.String },
+  SelectedGearCategory: {
+    category: Schema.Literals(['all', 'weights', 'bands', 'cardio', 'mobility']),
+  },
   UpdatedGearCustomWeight: { text: Schema.String },
   SubmittedGearCustomWeight: {
     item: Schema.String,
@@ -225,6 +229,7 @@ export const workoutLogic = {
       goals: HealthBridge.DEFAULT_PERSONAL_GOALS,
       editingGearItem: null,
       expandedGearItem: null,
+      gearCategory: 'all',
       gearCustomWeightInput: '',
       gearNoteDraft: '',
       addGearOpen: false,
@@ -650,6 +655,11 @@ export const workoutLogic = {
         gearCustomWeightInput: '',
         errorMessage: null,
       }),
+
+    SelectedGearCategory: (
+      $: Context,
+      { category }: typeof Message.cases.SelectedGearCategory.Type,
+    ) => $.evolve({ gearCategory: category }),
 
     UpdatedGearCustomWeight: (
       $: Context,
