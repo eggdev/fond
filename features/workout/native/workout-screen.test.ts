@@ -167,7 +167,8 @@ test('native Today screen renders empty state, filters exercises, opens detail, 
         expect(play.root.all(control('Sore calf'))).toHaveLength(1);
         yield* play.fire(control('Close'), 'press', {});
 
-        // Quick actions orb opens Fond Agent chat & actions consistently from Today.
+        // Quick actions orb replaces search consistently across all tabs.
+        expect(play.root.all(control('Filter exercises'))).toHaveLength(0);
         expect(play.root.all(control('Quick actions'))).toHaveLength(1);
         yield* play.fire(control('Quick actions'), 'press', {});
         yield* play.expect(Locator.text('Fond Agent')).toExist();
@@ -176,19 +177,12 @@ test('native Today screen renders empty state, filters exercises, opens detail, 
         yield* play.expect(Locator.text('Add recipe')).toExist();
         yield* play.fire(control('Track lunch'), 'press', {});
         yield* play.expect(Locator.text('Meal logged')).toExist();
+        yield* play.fire(control('Close'), 'press', {});
 
-        // Triggering Find exercise from Quick Actions opens the inline exercise filter bar.
-        yield* play.fire(control('Find exercise'), 'press', {});
-        yield* play.fire(control('Filter exercises'), 'input', { value: 'goblet' });
+        // Exercise rows open step detail directly from Today.
         yield* play.fire(control('Goblet Squat'), 'press', {});
         yield* play.expect(Locator.text('Drive knees out and keep chest tall')).toExist();
         yield* play.fire(control('Close'), 'press', {});
-
-        expect(play.root.all(control('Goblet Squat'))).toHaveLength(1);
-        expect(play.root.all(control('90/90 Get Ups'))).toHaveLength(0);
-
-        yield* play.fire(control('Cancel search'), 'press', {});
-        expect(play.root.all(control('90/90 Get Ups'))).toHaveLength(1);
 
         yield* play.fire(control('Start workout'), 'press', {});
         yield* play.expect(Locator.text('10 reps')).toExist();

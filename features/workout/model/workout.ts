@@ -32,7 +32,7 @@ export type AgentChatEntry = typeof AgentChatEntrySchema.Type;
 export const QuickActionIdSchema = Schema.Literals([
   'add_gear',
   'adjust_workout',
-  'find_exercise',
+  'new_workout',
   'log_active_day',
   'track_meal',
   'add_grocery',
@@ -1005,13 +1005,22 @@ export const workoutLogic = {
           errorMessage: null,
         });
       }
-      if (actionId === 'find_exercise') {
+      if (actionId === 'new_workout') {
+        const nextSeed = $.model.seedCounter + 1;
+        const date = $.model.todayDate || '2026-01-01';
         return $.evolve({
           quickActionsOpen: false,
           viewMode: 'today',
-          searchOpen: true,
+          busyAction: 'generating',
           errorMessage: null,
-        });
+          statusNotice: null,
+          seedCounter: nextSeed,
+        }).run(
+          CmdGenerate.GenerateWorkoutCommand.make({
+            date,
+            seedOffset: nextSeed,
+          }).pipe(Command.map((result) => Message.MutationSettled({ result }))),
+        );
       }
       if (actionId === 'log_active_day') {
         const date = $.model.todayDate || '2026-01-01';

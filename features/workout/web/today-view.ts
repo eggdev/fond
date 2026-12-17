@@ -415,29 +415,9 @@ function renderTodayBody<M>(
       todayWorkout !== null && renderTodayAdjustForm(h, model, todayWorkout.id, mapMsg),
     );
 
-  const rightColumn = h.div.class('flex min-w-0 flex-col gap-5').children(
-    exerciseSteps.length > 0 &&
-      h.div.class('flex min-w-0 items-end gap-2').children(
-        h.div.class('min-w-0 grow').children(
-          field(h, {
-            label: 'Filter exercises',
-            htmlFor: 'today-filter-input',
-            children: input(h)
-              .attr('type', 'text')
-              .attr('placeholder', 'Filter by movement or block')
-              .value(model.query)
-              .on('input', ({ value }) => mapMsg(Message.UpdatedQuery({ query: value }))),
-          }),
-        ),
-        Boolean(model.query) &&
-          button(h, {
-            label: 'Clear filter',
-            variant: 'ghost',
-            onPress: mapMsg(Message.UpdatedQuery({ query: '' })),
-          }),
-      ),
-    renderTodayList(h, derived, mapMsg),
-  );
+  const rightColumn = h.div
+    .class('flex min-w-0 flex-col gap-5')
+    .children(renderTodayList(h, derived, mapMsg));
 
   return h.div.class('flex min-w-0 flex-col gap-5 pt-4').children(
     model.errorMessage !== null &&

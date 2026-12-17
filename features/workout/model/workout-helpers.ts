@@ -59,7 +59,7 @@ export type GearCatalogItem = {
 export type QuickActionId =
   | 'add_gear'
   | 'adjust_workout'
-  | 'find_exercise'
+  | 'new_workout'
   | 'log_active_day'
   | 'track_meal'
   | 'add_grocery'
@@ -90,9 +90,9 @@ export const QUICK_ACTIONS: ReadonlyArray<QuickActionItem> = [
     ready: true,
   },
   {
-    id: 'find_exercise',
-    label: 'Find exercise',
-    subtitle: 'Filter today’s movements',
+    id: 'new_workout',
+    label: 'New session',
+    subtitle: 'Generate a fresh daily plan',
     group: 'training',
     ready: true,
   },

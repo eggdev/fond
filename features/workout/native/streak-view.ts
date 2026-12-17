@@ -1,7 +1,6 @@
 import * as WorkoutModel from '@features/workout/model/workout';
 import type { DerivedWorkoutView } from '@features/workout/model/workout-derive';
 import * as Helpers from '@features/workout/model/workout-helpers';
-import * as Nav from '@features/workout/native/nav';
 import * as NativeMotion from '@repo/design-system/ui/native-motion';
 import * as NativeTokens from '@repo/design-system/ui/native-tokens';
 import * as NativeAlert from '@repo/design-system/ui/native/alert';
@@ -10,10 +9,8 @@ import { button } from '@repo/design-system/ui/native/button';
 import { emptyState } from '@repo/design-system/ui/native/empty-state';
 import { icon } from '@repo/design-system/ui/native/icon';
 import * as Progress from '@repo/design-system/ui/native/progress';
-import { screen } from '@repo/design-system/ui/native/screen';
 import type { ThemedH } from '@repo/design-system/ui/native/theme';
 import * as Typography from '@repo/design-system/ui/native/typography';
-import * as Workspace from '@repo/design-system/ui/native/workspace';
 import { Award, Check, Flame, Sparkles, Trophy, Zap } from 'lucide';
 
 const { Message } = WorkoutModel;
@@ -354,7 +351,7 @@ function renderSessionHistory<M>(
   );
 }
 
-export function nativeStreakView<M>(
+export function nativeStreakTab<M>(
   h: ThemedH<M>,
   model: WorkoutModel.WorkoutModelState,
   derived: DerivedWorkoutView,
@@ -421,12 +418,5 @@ export function nativeStreakView<M>(
       ),
   );
 
-  return screen(h).children(
-    Workspace.workspace(h, {
-      name: 'Fond',
-      destinations: Nav.nativeDestinations('streak', mapMsg),
-      quickAction: Nav.nativeQuickAction(model.quickActionsOpen, mapMsg),
-      content,
-    }),
-  );
+  return { content, overlays: [] };
 }

@@ -3,7 +3,6 @@ import type { DerivedWorkoutView } from '@features/workout/model/workout-derive'
 import * as Helpers from '@features/workout/model/workout-helpers';
 import { nativeAddGearSheet } from '@features/workout/native/gear-add-sheet';
 import { nativeGearEditorSheet } from '@features/workout/native/gear-editor-sheet';
-import * as Nav from '@features/workout/native/nav';
 import * as NativeRack from '@repo/design-system/ui/native-rack';
 import * as NativeTokens from '@repo/design-system/ui/native-tokens';
 import * as NativeAlert from '@repo/design-system/ui/native/alert';
@@ -11,10 +10,8 @@ import { button } from '@repo/design-system/ui/native/button';
 import { emptyState } from '@repo/design-system/ui/native/empty-state';
 import { icon } from '@repo/design-system/ui/native/icon';
 import { iconButton } from '@repo/design-system/ui/native/icon-button';
-import { screen } from '@repo/design-system/ui/native/screen';
 import type { ThemedH } from '@repo/design-system/ui/native/theme';
 import * as Typography from '@repo/design-system/ui/native/typography';
-import * as Workspace from '@repo/design-system/ui/native/workspace';
 import { Plus, SlidersHorizontal } from 'lucide';
 
 const { Message } = WorkoutModel;
@@ -247,7 +244,7 @@ function renderActiveAccessories<M>(
   );
 }
 
-export function nativeGearView<M>(
+export function nativeGearTab<M>(
   h: ThemedH<M>,
   model: WorkoutModel.WorkoutModelState,
   derived: DerivedWorkoutView,
@@ -355,14 +352,11 @@ export function nativeGearView<M>(
         ),
     );
 
-  return screen(h).children(
-    Workspace.workspace(h, {
-      name: 'Fond',
-      destinations: Nav.nativeDestinations('gear', mapMsg),
-      quickAction: Nav.nativeQuickAction(model.quickActionsOpen, mapMsg),
-      content,
-    }),
-    editingGear !== null && nativeGearEditorSheet(h, model, editingGear, mapMsg),
-    model.addGearOpen && nativeAddGearSheet(h, model, gearList, mapMsg),
-  );
+  return {
+    content,
+    overlays: [
+      editingGear !== null && nativeGearEditorSheet(h, model, editingGear, mapMsg),
+      model.addGearOpen && nativeAddGearSheet(h, model, gearList, mapMsg),
+    ],
+  };
 }

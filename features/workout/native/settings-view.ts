@@ -1,7 +1,6 @@
 import * as WorkoutModel from '@features/workout/model/workout';
 import type { DerivedWorkoutView } from '@features/workout/model/workout-derive';
 import * as Helpers from '@features/workout/model/workout-helpers';
-import * as Nav from '@features/workout/native/nav';
 import { nativeWeightSheet } from '@features/workout/native/weight-sheet';
 import * as NativeTokens from '@repo/design-system/ui/native-tokens';
 import * as NativeAlert from '@repo/design-system/ui/native/alert';
@@ -9,11 +8,9 @@ import { badge } from '@repo/design-system/ui/native/badge';
 import { button } from '@repo/design-system/ui/native/button';
 import { icon } from '@repo/design-system/ui/native/icon';
 import * as Progress from '@repo/design-system/ui/native/progress';
-import { screen } from '@repo/design-system/ui/native/screen';
 import { switchControl } from '@repo/design-system/ui/native/switch';
 import type { ThemedH } from '@repo/design-system/ui/native/theme';
 import * as Typography from '@repo/design-system/ui/native/typography';
-import * as Workspace from '@repo/design-system/ui/native/workspace';
 import * as HealthBridge from '@repo/workout/ui/health-bridge';
 import { Activity, Check, Flame, HeartPulse, Moon, RefreshCw, Scale } from 'lucide';
 
@@ -455,7 +452,7 @@ function renderGoalsSection<M>(
   );
 }
 
-export function nativeSettingsView<M>(
+export function nativeSettingsTab<M>(
   h: ThemedH<M>,
   model: WorkoutModel.WorkoutModelState,
   derived: DerivedWorkoutView,
@@ -508,13 +505,8 @@ export function nativeSettingsView<M>(
       ),
   );
 
-  return screen(h).children(
-    Workspace.workspace(h, {
-      name: 'Fond',
-      destinations: Nav.nativeDestinations('settings', mapMsg),
-      quickAction: Nav.nativeQuickAction(model.quickActionsOpen, mapMsg),
-      content,
-    }),
-    model.weightSheetOpen && nativeWeightSheet(h, model, mapMsg),
-  );
+  return {
+    content,
+    overlays: [model.weightSheetOpen && nativeWeightSheet(h, model, mapMsg)],
+  };
 }
