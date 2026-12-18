@@ -1,6 +1,6 @@
 import * as CoachCharacter from '@repo/workout/types/coach-character';
 import type { CoachBaseModel, CoachCharacterConfig } from '@repo/workout/types/coach-character';
-import type { MotionClip, Pose, Vec3 } from '@repo/workout/types/mannequin-core';
+import type { MotionClip, Pose } from '@repo/workout/types/mannequin-core';
 import * as CoachGuides from '@repo/workout/ui/coach-3d-guides';
 import type { StageGuidesHandle } from '@repo/workout/ui/coach-3d-guides';
 import * as CoachParts from '@repo/workout/ui/coach-3d-parts';
@@ -9,12 +9,10 @@ import type {
   ModularAttachmentsHandle,
 } from '@repo/workout/ui/coach-3d-parts';
 import { UniversalHumanoidRetargeter } from '@repo/workout/ui/coach-3d-retarget';
-import type { CanonBone } from '@repo/workout/ui/coach-3d-rig';
 import * as CoachShaders from '@repo/workout/ui/coach-3d-shaders';
 import type { ModularBodyUniforms } from '@repo/workout/ui/coach-3d-shaders';
 import * as Breath from '@repo/workout/ui/mannequin-breath';
 import type { BreathSnapshot, ClipCoachingMeta } from '@repo/workout/ui/mannequin-breath';
-import * as Skeleton from '@repo/workout/ui/mannequin-skeleton';
 import * as Vec from '@repo/workout/ui/mannequin-vec';
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
@@ -22,7 +20,6 @@ import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 
 THREE.Cache.enabled = true;
 
-const toV3 = (v: Vec3) => new THREE.Vector3(v[0], v[1], v[2]);
 const UP_Y = new THREE.Vector3(0, 1, 0);
 
 type LoadedModelInstance = {
@@ -186,7 +183,7 @@ export class Coach3DRenderer {
       const root = gltf.scene;
       const retargeter = new UniversalHumanoidRetargeter(root);
       const inkHex = this.isDark ? 0x0e_10_19 : 0x26_20_28;
-      const outlineMat = CoachShaders.createInkOutlineMaterial(spec.outlineMeters, inkHex);
+      const outlineMat = CoachShaders.createInkOutlineMaterial(spec.outlineMeters, inkHex, true);
       const modularUniforms: ModularBodyUniforms[] = [];
       const skinnedMeshes: THREE.SkinnedMesh[] = [];
 
@@ -200,8 +197,8 @@ export class Coach3DRenderer {
         sm.castShadow = true;
         sm.receiveShadow = true;
         sm.frustumCulled = false;
+        CoachGuides.attachRestPositionAttribute(sm);
         if (spec.modularOutfit) {
-          CoachGuides.attachRestPositionAttribute(sm);
           const bundle = CoachShaders.createModularBodyMaterial(
             this.config,
             retargeter.restHeadCenter,
@@ -255,7 +252,6 @@ export class Coach3DRenderer {
 
   private updateProps(
     retargeter: UniversalHumanoidRetargeter,
-    pose: Pose,
     meta: ClipCoachingMeta,
     crankRad: number,
     sc: number,
@@ -270,22 +266,14 @@ export class Coach3DRenderer {
     if (!meta.hasDumbbells) {
       return;
     }
-    const bodyFwd = toV3(Skeleton.bodyForward(pose)).normalize();
-    const pairs: ReadonlyArray<readonly [THREE.Group, CanonBone, CanonBone]> = [
-      [this.dbL, 'handL', 'foreArmL'],
-      [this.dbR, 'handR', 'foreArmR'],
+    const pairs: ReadonlyArray<readonly [THREE.Group, boolean]> = [
+      [this.dbL, true],
+      [this.dbR, false],
     ];
-    for (const [db, hC, fC] of pairs) {
-      const hp = retargeter.getCanonPos(hC);
-      const ep = retargeter.getCanonPos(fC);
-      const foreDir = hp.clone().sub(ep).normalize();
-      const axis = new THREE.Vector3().crossVectors(foreDir, UP_Y);
-      if (axis.lengthSq() < 1e-4) {
-        axis.set(0, 0, 1);
-      }
-      axis.normalize();
-      db.position.copy(hp).addScaledVector(foreDir, 0.035).addScaledVector(bodyFwd, 0.05);
-      db.quaternion.setFromUnitVectors(UP_Y, axis);
+    for (const [db, isLeft] of pairs) {
+      const palm = retargeter.getPalmFrame(isLeft);
+      db.position.copy(palm.center);
+      db.quaternion.setFromUnitVectors(UP_Y, palm.barAxis);
     }
   }
 
@@ -322,7 +310,7 @@ export class Coach3DRenderer {
       rideTargets,
     );
     this.attachments.updateWorld(retargeter);
-    this.updateProps(retargeter, pose, meta, crankRad, sc);
+    this.updateProps(retargeter, meta, crankRad, sc);
     this.guides.update({
       config: this.config,
       retargeter,

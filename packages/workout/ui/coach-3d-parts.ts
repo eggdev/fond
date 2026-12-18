@@ -112,60 +112,64 @@ export function createModularAttachments(scene: THREE.Scene): ModularAttachments
     const frameMat = trackMat(CoachShaders.createCelMaterial({ color: 0x3b_35_3c }));
     const lensMat = trackMat(CoachShaders.createCelMaterial({ color: 0x26_35_47 }));
 
-    // --- Hairstyles (local head coords: +Y up, +Z forward, origin = head center, radius ~0.105m) ---
+    // --- Hairstyles (local head coords: +Y up, +Z forward, origin = exact skull center, radii ~0.08 x 0.11 x 0.105) ---
     if (config.hairStyle === 'short') {
       const cap = trackGeo(
-        new THREE.SphereGeometry(0.112, 20, 14, 0, Math.PI * 2, 0, Math.PI * 0.62),
+        new THREE.SphereGeometry(0.112, 22, 16, 0, Math.PI * 2, 0, Math.PI * 0.47),
       );
       addOutlinedMesh(headAnchor, cap, hairMat, outlineMat, (m) => {
-        m.position.set(0, 0.014, -0.012);
-        m.rotation.x = -0.35;
+        m.position.set(0, 0.024, -0.014);
+        m.scale.set(0.84, 1.03, 1.04);
+        m.rotation.x = -0.22;
       });
     } else if (config.hairStyle === 'puffs') {
       const cap = trackGeo(
-        new THREE.SphereGeometry(0.111, 20, 14, 0, Math.PI * 2, 0, Math.PI * 0.58),
+        new THREE.SphereGeometry(0.112, 22, 16, 0, Math.PI * 2, 0, Math.PI * 0.47),
       );
       addOutlinedMesh(headAnchor, cap, hairMat, outlineMat, (m) => {
-        m.position.set(0, 0.014, -0.012);
-        m.rotation.x = -0.32;
+        m.position.set(0, 0.024, -0.014);
+        m.scale.set(0.84, 1.03, 1.04);
+        m.rotation.x = -0.22;
       });
-      const puffGeo = trackGeo(new THREE.SphereGeometry(0.068, 16, 12));
+      const puffGeo = trackGeo(new THREE.SphereGeometry(0.062, 16, 12));
       for (const side of [-1, 1]) {
         addOutlinedMesh(headAnchor, puffGeo, hairMat, outlineMat, (m) => {
-          m.position.set(side * 0.112, 0.092, -0.032);
+          m.position.set(side * 0.095, 0.096, -0.026);
         });
       }
     } else if (config.hairStyle === 'ponytail') {
       const cap = trackGeo(
-        new THREE.SphereGeometry(0.112, 20, 14, 0, Math.PI * 2, 0, Math.PI * 0.62),
+        new THREE.SphereGeometry(0.112, 22, 16, 0, Math.PI * 2, 0, Math.PI * 0.47),
       );
       addOutlinedMesh(headAnchor, cap, hairMat, outlineMat, (m) => {
-        m.position.set(0, 0.014, -0.012);
-        m.rotation.x = -0.35;
+        m.position.set(0, 0.024, -0.014);
+        m.scale.set(0.84, 1.03, 1.04);
+        m.rotation.x = -0.22;
       });
-      const tieGeo = trackGeo(new THREE.TorusGeometry(0.03, 0.01, 10, 18));
+      const tieGeo = trackGeo(new THREE.TorusGeometry(0.028, 0.01, 10, 18));
       addOutlinedMesh(headAnchor, tieGeo, accentMat, outlineMat, (m) => {
-        m.position.set(0, 0.035, -0.112);
+        m.position.set(0, 0.04, -0.112);
       });
-      const tailGeo = trackGeo(new THREE.CapsuleGeometry(0.034, 0.11, 8, 14));
+      const tailGeo = trackGeo(new THREE.CapsuleGeometry(0.032, 0.11, 8, 14));
       addOutlinedMesh(headAnchor, tailGeo, hairMat, outlineMat, (m) => {
-        m.position.set(0, -0.025, -0.155);
-        m.rotation.x = 0.55;
+        m.position.set(0, -0.018, -0.154);
+        m.rotation.x = 0.52;
       });
     } else if (config.hairStyle === 'spiky') {
       const cap = trackGeo(
-        new THREE.SphereGeometry(0.109, 18, 12, 0, Math.PI * 2, 0, Math.PI * 0.55),
+        new THREE.SphereGeometry(0.11, 20, 14, 0, Math.PI * 2, 0, Math.PI * 0.45),
       );
       addOutlinedMesh(headAnchor, cap, hairMat, outlineMat, (m) => {
-        m.position.set(0, 0.016, -0.01);
-        m.rotation.x = -0.25;
+        m.position.set(0, 0.026, -0.012);
+        m.scale.set(0.84, 1.03, 1.04);
+        m.rotation.x = -0.18;
       });
-      const coneGeo = trackGeo(new THREE.ConeGeometry(0.036, 0.095, 10));
+      const coneGeo = trackGeo(new THREE.ConeGeometry(0.034, 0.088, 10));
       const spikes: ReadonlyArray<readonly [number, number, number, number, number]> = [
-        [0, 0.125, 0.02, 0.35, 0],
-        [-0.048, 0.115, 0, 0.15, 0.45],
-        [0.048, 0.115, 0, 0.15, -0.45],
-        [0, 0.118, -0.048, -0.35, 0],
+        [0, 0.132, 0.016, 0.32, 0],
+        [-0.042, 0.122, -0.004, 0.15, 0.42],
+        [0.042, 0.122, -0.004, 0.15, -0.42],
+        [0, 0.124, -0.048, -0.32, 0],
       ];
       for (const [x, y, z, rx, rz] of spikes) {
         addOutlinedMesh(headAnchor, coneGeo, hairMat, outlineMat, (m) => {
@@ -175,72 +179,76 @@ export function createModularAttachments(scene: THREE.Scene): ModularAttachments
       }
     } else if (config.hairStyle === 'bob') {
       const dome = trackGeo(
-        new THREE.SphereGeometry(0.122, 22, 16, 0, Math.PI * 2, 0, Math.PI * 0.72),
+        new THREE.SphereGeometry(0.12, 22, 16, 0, Math.PI * 2, 0, Math.PI * 0.56),
       );
       addOutlinedMesh(headAnchor, dome, hairMat, outlineMat, (m) => {
-        m.position.set(0, 0.008, -0.018);
-        m.rotation.x = -0.26;
+        m.position.set(0, 0.02, -0.022);
+        m.scale.set(0.86, 1.02, 1.04);
+        m.rotation.x = -0.24;
       });
     }
 
     // --- Headgear ---
     if (config.headgear === 'sweatband') {
-      const bandGeo = trackGeo(new THREE.TorusGeometry(0.107, 0.014, 10, 26));
+      const bandGeo = trackGeo(new THREE.TorusGeometry(0.103, 0.012, 10, 26));
       addOutlinedMesh(headAnchor, bandGeo, accentMat, outlineMat, (m) => {
-        m.position.set(0, 0.042, 0);
-        m.rotation.x = Math.PI / 2 - 0.18;
+        m.position.set(0, 0.056, -0.002);
+        m.scale.set(0.85, 1.03, 1);
+        m.rotation.x = Math.PI / 2 - 0.14;
       });
     } else if (config.headgear === 'headphones') {
-      const archGeo = trackGeo(new THREE.TorusGeometry(0.128, 0.013, 10, 28, Math.PI));
+      const archGeo = trackGeo(new THREE.TorusGeometry(0.115, 0.012, 10, 28, Math.PI));
       addOutlinedMesh(headAnchor, archGeo, darkMat, outlineMat, (m) => {
-        m.position.set(0, 0.018, 0);
+        m.position.set(0, 0.015, 0);
+        m.scale.set(0.86, 1.12, 1);
       });
-      const cupGeo = trackGeo(new THREE.CylinderGeometry(0.042, 0.042, 0.026, 18));
-      const ringGeo = trackGeo(new THREE.TorusGeometry(0.036, 0.006, 8, 20));
+      const cupGeo = trackGeo(new THREE.CylinderGeometry(0.038, 0.038, 0.024, 18));
+      const ringGeo = trackGeo(new THREE.TorusGeometry(0.033, 0.005, 8, 20));
       for (const side of [-1, 1]) {
         addOutlinedMesh(headAnchor, cupGeo, accentMat, outlineMat, (m) => {
-          m.position.set(side * 0.122, 0.005, 0);
+          m.position.set(side * 0.095, 0.002, 0);
           m.rotation.z = Math.PI / 2;
         });
         addOutlinedMesh(headAnchor, ringGeo, darkMat, outlineMat, (m) => {
-          m.position.set(side * 0.135, 0.005, 0);
+          m.position.set(side * 0.107, 0.002, 0);
           m.rotation.y = Math.PI / 2;
         });
       }
     } else if (config.headgear === 'cap') {
       const crownGeo = trackGeo(
-        new THREE.SphereGeometry(0.116, 20, 14, 0, Math.PI * 2, 0, Math.PI * 0.54),
+        new THREE.SphereGeometry(0.114, 22, 14, 0, Math.PI * 2, 0, Math.PI * 0.52),
       );
       addOutlinedMesh(headAnchor, crownGeo, accentMat, outlineMat, (m) => {
-        m.position.set(0, 0.022, -0.004);
+        m.position.set(0, 0.02, -0.005);
+        m.scale.set(0.86, 1.08, 1.05);
       });
-      const brimGeo = trackGeo(new THREE.BoxGeometry(0.155, 0.012, 0.11));
+      const brimGeo = trackGeo(new THREE.BoxGeometry(0.142, 0.011, 0.105));
       addOutlinedMesh(headAnchor, brimGeo, accentMat, outlineMat, (m) => {
-        m.position.set(0, 0.044, 0.095);
-        m.rotation.x = 0.08;
+        m.position.set(0, 0.048, 0.095);
+        m.rotation.x = 0.06;
       });
     }
 
     // --- Eyewear ---
     if (config.eyewear === 'shades') {
-      const visorGeo = trackGeo(new THREE.BoxGeometry(0.145, 0.038, 0.018));
+      const visorGeo = trackGeo(new THREE.BoxGeometry(0.135, 0.036, 0.018));
       addOutlinedMesh(headAnchor, visorGeo, lensMat, outlineMat, (m) => {
-        m.position.set(0, 0.014, 0.104);
+        m.position.set(0, 0.006, 0.104);
       });
-      const barGeo = trackGeo(new THREE.BoxGeometry(0.154, 0.01, 0.022));
+      const barGeo = trackGeo(new THREE.BoxGeometry(0.142, 0.009, 0.022));
       addOutlinedMesh(headAnchor, barGeo, accentMat, outlineMat, (m) => {
-        m.position.set(0, 0.033, 0.105);
+        m.position.set(0, 0.024, 0.105);
       });
     } else if (config.eyewear === 'round') {
-      const rimGeo = trackGeo(new THREE.TorusGeometry(0.028, 0.005, 8, 20));
+      const rimGeo = trackGeo(new THREE.TorusGeometry(0.026, 0.0048, 8, 20));
       for (const side of [-1, 1]) {
         addOutlinedMesh(headAnchor, rimGeo, frameMat, outlineMat, (m) => {
-          m.position.set(side * 0.036, 0.012, 0.105);
+          m.position.set(side * 0.033, 0.004, 0.104);
         });
       }
-      const bridgeGeo = trackGeo(new THREE.BoxGeometry(0.024, 0.005, 0.006));
+      const bridgeGeo = trackGeo(new THREE.BoxGeometry(0.022, 0.0048, 0.006));
       addOutlinedMesh(headAnchor, bridgeGeo, frameMat, outlineMat, (m) => {
-        m.position.set(0, 0.014, 0.106);
+        m.position.set(0, 0.006, 0.105);
       });
     }
 
@@ -272,17 +280,10 @@ export function createModularAttachments(scene: THREE.Scene): ModularAttachments
       headBone.getWorldQuaternion(_headQ);
       const headRest = retargeter.rest.get('head');
       if (headRest) {
-        // Delta world rotation from rest pose so local +Y stays up & +Z stays forward!
         const deltaQ = _headQ.clone().multiply(headRest.restWorldQ.clone().invert());
-        // Offset from head bone origin to rest head center
-        const restHeadBonePos = new THREE.Vector3();
-        // Estimate vertical offset from neck-to-head-center (~0.095m along up)
-        const offset = new THREE.Vector3(0, retargeter.restHeadRadius * 0.92, 0).applyQuaternion(
-          deltaQ,
-        );
+        const offset = retargeter.restHeadOffset.clone().applyQuaternion(deltaQ);
         headAnchor.position.copy(_headPos).add(offset);
         headAnchor.quaternion.copy(deltaQ);
-        void restHeadBonePos;
       }
     }
 

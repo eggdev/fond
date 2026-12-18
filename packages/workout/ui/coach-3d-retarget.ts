@@ -27,6 +27,7 @@ export class UniversalHumanoidRetargeter {
   readonly totalHeight: number;
   readonly restHeadCenter: THREE.Vector3;
   readonly restHeadRadius: number;
+  readonly restHeadOffset: THREE.Vector3;
   readonly restFwd: THREE.Vector3;
 
   private readonly _q = new THREE.Quaternion();
@@ -83,18 +84,14 @@ export class UniversalHumanoidRetargeter {
     this.scaleRatio = rigLegLen / Math.max(0.4, fondLegLen);
     this.solePad = Math.max(0.03, Math.min(wpLF.y, wpRF.y));
 
-    const headPos = new THREE.Vector3(0, this.totalHeight * 0.89, 0);
+    const headPos = new THREE.Vector3(0, this.totalHeight * 0.86, 0);
     this.bones.get('head')?.getWorldPosition(headPos);
-    const headH = Math.max(0.14, normBox.max.y - normBox.min.y - headPos.y);
-    this.restHeadRadius = headH * 0.48;
-    this.restHeadCenter = new THREE.Vector3(headPos.x, headPos.y + headH * 0.48, headPos.z);
-    const headTopB = this.bones.get('headTop');
-    if (headTopB) {
-      const tp = new THREE.Vector3();
-      headTopB.getWorldPosition(tp);
-      this.restHeadCenter.lerp(tp, 0.2);
-    }
+    const headBounds = CoachRig.measureHeadBounds(sceneRoot, headPos, this.totalHeight);
+    this.restHeadCenter = headBounds.center;
+    this.restHeadRadius = headBounds.radius;
+    this.restHeadOffset = headBounds.offsetFromHeadBone;
 
+    const DOWN = new THREE.Vector3(0, -1, 0);
     const chains: ReadonlyArray<readonly [CanonBone, CanonBone | null, THREE.Vector3]> = [
       ['hips', 'spine', this.restFwd],
       ['spine', 'spine1', this.restFwd],
@@ -105,9 +102,11 @@ export class UniversalHumanoidRetargeter {
       ['shoulderL', 'armL', this.restFwd],
       ['armL', 'foreArmL', restBack],
       ['foreArmL', 'handL', restBack],
+      ['handL', this.bones.has('midL') ? 'midL' : null, DOWN],
       ['shoulderR', 'armR', this.restFwd],
       ['armR', 'foreArmR', restBack],
       ['foreArmR', 'handR', restBack],
+      ['handR', this.bones.has('midR') ? 'midR' : null, DOWN],
       ['upLegL', 'legL', this.restFwd],
       ['legL', 'footL', this.restFwd],
       ['footL', this.bones.has('toeL') ? 'toeL' : null, UP],
@@ -194,6 +193,40 @@ export class UniversalHumanoidRetargeter {
     this.orientBoneByFrame(lowerName, targetWorld.clone().sub(midPos).normalize(), pole);
   }
 
+  private orientHand(
+    handBoneName: CanonBone,
+    handPose: HandGripMode,
+    handY: number,
+    foreDir: THREE.Vector3,
+    chestFwd: THREE.Vector3,
+    sideOut: THREE.Vector3,
+  ): void {
+    if (handPose === 'open' && handY < 0.16) {
+      const flatFwd = new THREE.Vector3(chestFwd.x, 0, chestFwd.z);
+      if (flatFwd.lengthSq() < 1e-4) {
+        flatFwd.set(0, 0, 1);
+      }
+      flatFwd.normalize();
+      this.orientBoneByFrame(handBoneName, flatFwd, new THREE.Vector3(0, -1, 0));
+      return;
+    }
+    if (handPose === 'grip') {
+      const palmIn = sideOut
+        .clone()
+        .negate()
+        .multiplyScalar(0.65)
+        .addScaledVector(chestFwd, 0.5)
+        .normalize();
+      this.orientBoneByFrame(handBoneName, foreDir, palmIn);
+      return;
+    }
+    const handRest = this.rest.get(handBoneName);
+    if (handRest) {
+      handRest.bone.quaternion.copy(handRest.restLocalQ);
+      handRest.bone.updateMatrixWorld(false);
+    }
+  }
+
   applyPose(
     pose: Pose,
     breathFill: number,
@@ -274,8 +307,12 @@ export class UniversalHumanoidRetargeter {
           ? rawBend.normalize().lerp(fallbackPole, 0.25).normalize()
           : fallbackPole;
 
+      const handBoneName: CanonBone = isLeft ? 'handL' : 'handR';
       if (rideTargets) {
-        const barTarget = isLeft ? rideTargets.barL : rideTargets.barR;
+        const barTarget = (isLeft ? rideTargets.barL : rideTargets.barR)
+          .clone()
+          .addScaledVector(chestFwd, -0.036)
+          .add(new THREE.Vector3(0, 0.022, 0));
         const rideElPole = chestFwd
           .clone()
           .multiplyScalar(-0.75)
@@ -288,9 +325,16 @@ export class UniversalHumanoidRetargeter {
           barTarget,
           rideElPole,
         );
+        const gripDir = chestFwd
+          .clone()
+          .multiplyScalar(0.85)
+          .add(new THREE.Vector3(0, -0.52, 0))
+          .normalize();
+        this.orientBoneByFrame(handBoneName, gripDir, new THREE.Vector3(0, -1, 0));
       } else {
         this.orientBoneByFrame(isLeft ? 'armL' : 'armR', upperDir, elPole);
         this.orientBoneByFrame(isLeft ? 'foreArmL' : 'foreArmR', foreDir, elPole);
+        this.orientHand(handBoneName, handPose, ha.y, foreDir, chestFwd, sideOut);
       }
     };
     solveArm(true);
@@ -354,8 +398,10 @@ export class UniversalHumanoidRetargeter {
         ['footR', this.solePad],
         ['toeL', this.solePad * 0.45],
         ['toeR', this.solePad * 0.45],
-        ['handL', 0.045],
-        ['handR', 0.045],
+        ['handL', 0.032],
+        ['handR', 0.032],
+        ['midL', 0.022],
+        ['midR', 0.022],
       ];
       const tmp = new THREE.Vector3();
       for (const [cn, pad] of checks) {
@@ -383,5 +429,51 @@ export class UniversalHumanoidRetargeter {
       b.getWorldPosition(out);
     }
     return out;
+  }
+
+  /** Returns the world center inside the closed palm and the pinky-to-index handle axis. */
+  getPalmFrame(isLeft: boolean): {
+    readonly center: THREE.Vector3;
+    readonly barAxis: THREE.Vector3;
+  } {
+    const wrist = this.getCanonPos(isLeft ? 'handL' : 'handR');
+    const mid = this.bones.has(isLeft ? 'midL' : 'midR')
+      ? this.getCanonPos(isLeft ? 'midL' : 'midR')
+      : wrist.clone().add(new THREE.Vector3(0, 0.05, 0));
+    const idx = this.bones.has(isLeft ? 'idxL' : 'idxR')
+      ? this.getCanonPos(isLeft ? 'idxL' : 'idxR')
+      : null;
+    const pnk = this.bones.has(isLeft ? 'pnkL' : 'pnkR')
+      ? this.getCanonPos(isLeft ? 'pnkL' : 'pnkR')
+      : null;
+
+    const handDir = mid.clone().sub(wrist);
+    const handLen = Math.max(0.03, handDir.length());
+    handDir.divideScalar(handLen);
+
+    let barAxis = new THREE.Vector3(1, 0, 0);
+    if (idx && pnk) {
+      const diff = idx.clone().sub(pnk);
+      if (diff.lengthSq() > 1e-5) {
+        barAxis = diff.normalize();
+      }
+    }
+
+    // Palm inward normal: cross(handDir, barAxis) points out of palm on one side and into palm on the other.
+    const palmIn = new THREE.Vector3().crossVectors(handDir, barAxis);
+    if (!isLeft) {
+      palmIn.negate();
+    }
+    if (palmIn.lengthSq() > 1e-5) {
+      palmIn.normalize();
+    } else {
+      palmIn.set(0, -1, 0);
+    }
+
+    const center = wrist
+      .clone()
+      .addScaledVector(handDir, handLen * 0.72)
+      .addScaledVector(palmIn, 0.022);
+    return { center, barAxis };
   }
 }

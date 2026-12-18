@@ -13,10 +13,16 @@ export type CanonBone =
   | 'armL'
   | 'foreArmL'
   | 'handL'
+  | 'idxL'
+  | 'midL'
+  | 'pnkL'
   | 'shoulderR'
   | 'armR'
   | 'foreArmR'
   | 'handR'
+  | 'idxR'
+  | 'midR'
+  | 'pnkR'
   | 'upLegL'
   | 'legL'
   | 'footL'
@@ -65,10 +71,16 @@ const BONE_ALIASES: globalThis.Record<CanonBone, ReadonlyArray<string>> = {
   armL: ['mixamorigleftarm', 'leftarm', 'upperarm_l'],
   foreArmL: ['mixamorigleftforearm', 'leftforearm', 'lowerarm_l'],
   handL: ['mixamoriglefthand', 'lefthand', 'hand_l'],
+  idxL: ['mixamoriglefthandindex1', 'lefthandindex1', 'index_01_l'],
+  midL: ['mixamoriglefthandmiddle1', 'lefthandmiddle1', 'middle_01_l'],
+  pnkL: ['mixamoriglefthandpinky1', 'lefthandpinky1', 'pinky_01_l'],
   shoulderR: ['mixamorigrightshoulder', 'rightshoulder', 'clavicle_r'],
   armR: ['mixamorigrightarm', 'rightarm', 'upperarm_r'],
   foreArmR: ['mixamorigrightforearm', 'rightforearm', 'lowerarm_r'],
   handR: ['mixamorigrighthand', 'righthand', 'hand_r'],
+  idxR: ['mixamorigrighthandindex1', 'righthandindex1', 'index_01_r'],
+  midR: ['mixamorigrighthandmiddle1', 'righthandmiddle1', 'middle_01_r'],
+  pnkR: ['mixamorigrighthandpinky1', 'righthandpinky1', 'pinky_01_r'],
   upLegL: ['mixamorigleftupleg', 'leftupleg', 'thigh_l'],
   legL: ['mixamorigleftleg', 'leftleg', 'calf_l'],
   footL: ['mixamorigleftfoot', 'leftfoot', 'foot_l'],
@@ -93,10 +105,16 @@ const CANON_BONE_LIST: ReadonlyArray<CanonBone> = [
   'armL',
   'foreArmL',
   'handL',
+  'idxL',
+  'midL',
+  'pnkL',
   'shoulderR',
   'armR',
   'foreArmR',
   'handR',
+  'idxR',
+  'midR',
+  'pnkR',
   'upLegL',
   'legL',
   'footL',
@@ -141,7 +159,8 @@ function fingerCurlSign(
   if (!isThumb) {
     return nonThumbSign;
   }
-  return isLeft ? -thumbMag : thumbMag;
+  // Left thumb curls into palm with +Z rotation; right thumb curls into palm with -Z rotation.
+  return isLeft ? thumbMag : -thumbMag;
 }
 
 export function collectFingers(allBones: ReadonlyArray<THREE.Bone>): ReadonlyArray<FingerEntry> {
@@ -158,7 +177,7 @@ export function collectFingers(allBones: ReadonlyArray<THREE.Bone>): ReadonlyArr
         bone,
         restQ: bone.quaternion.clone(),
         axis: isThumb ? new THREE.Vector3(0, 0, 1) : new THREE.Vector3(1, 0, 0),
-        curlSign: fingerCurlSign(isThumb, mMix[1] === 'left', 1, 0.42),
+        curlSign: fingerCurlSign(isThumb, mMix[1] === 'left', 1, 0.52),
         seg: Number(mMix[3]),
       });
     } else if (mM2m) {
@@ -167,7 +186,7 @@ export function collectFingers(allBones: ReadonlyArray<THREE.Bone>): ReadonlyArr
         bone,
         restQ: bone.quaternion.clone(),
         axis: isThumb ? new THREE.Vector3(0, 0, 1) : new THREE.Vector3(1, 0, 0),
-        curlSign: fingerCurlSign(isThumb, mM2m[3] === 'l', 0.85, 0.4),
+        curlSign: fingerCurlSign(isThumb, mM2m[3] === 'l', 1, 0.56),
         seg: Number(mM2m[2]),
       });
     }
@@ -177,12 +196,12 @@ export function collectFingers(allBones: ReadonlyArray<THREE.Bone>): ReadonlyArr
 
 export function handCurlAmount(handPose: HandGripMode): number {
   if (handPose === 'grip') {
-    return 0.88;
+    return 1.16;
   }
   if (handPose === 'open') {
-    return -0.06;
+    return 0.02;
   }
-  return 0.22;
+  return 0.34;
 }
 
 export function recordRestBone(
@@ -223,4 +242,47 @@ export function recordRestBone(
     restPole: pole,
     childLen,
   });
+}
+
+export function measureHeadBounds(
+  sceneRoot: THREE.Object3D,
+  headBonePos: THREE.Vector3,
+  totalHeight: number,
+): {
+  readonly center: THREE.Vector3;
+  readonly radius: number;
+  readonly offsetFromHeadBone: THREE.Vector3;
+} {
+  const min = new THREE.Vector3(Infinity, Infinity, Infinity);
+  const max = new THREE.Vector3(-Infinity, -Infinity, -Infinity);
+  const v = new THREE.Vector3();
+  let count = 0;
+  sceneRoot.traverse((o) => {
+    if (!(o instanceof THREE.SkinnedMesh)) {
+      return;
+    }
+    o.skeleton?.update();
+    const pos = o.geometry.getAttribute('position');
+    if (!pos) {
+      return;
+    }
+    for (let i = 0; i < pos.count; i += 1) {
+      v.fromBufferAttribute(pos, i);
+      o.applyBoneTransform(i, v);
+      v.applyMatrix4(o.matrixWorld);
+      if (v.y > headBonePos.y + 0.02) {
+        min.min(v);
+        max.max(v);
+        count += 1;
+      }
+    }
+  });
+  if (count < 8) {
+    const center = new THREE.Vector3(headBonePos.x, totalHeight * 0.93, headBonePos.z);
+    return { center, radius: 0.105, offsetFromHeadBone: center.clone().sub(headBonePos) };
+  }
+  const center = min.clone().add(max).multiplyScalar(0.5);
+  const half = max.clone().sub(min).multiplyScalar(0.5);
+  const radius = Math.max(0.085, (half.y + half.z) * 0.5);
+  return { center, radius, offsetFromHeadBone: center.clone().sub(headBonePos) };
 }
