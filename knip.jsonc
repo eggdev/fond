@@ -150,6 +150,24 @@
       ],
       "project": ["**/*.{ts,tsx,mts,cts,js,jsx,mjs,cjs}"],
     },
+    "features/workout": {
+      // Workout feature exposes shared model schemas, helpers, and mount bindings consumed across web, native, and journeys.
+      "entry": ["gate.ts", "model/*.ts", "journeys/*.journey.ts", "**/*.test.{ts,tsx}"],
+      "project": ["**/*.{ts,tsx,mts,cts,js,jsx,mjs,cjs}"],
+    },
+    "packages/workout": {
+      // Workout domain schemas, repos, services, routes, and mannequin/health UI libraries form the package public surface.
+      "entry": [
+        "contract/*.ts",
+        "types/*.ts",
+        "repo/*.ts",
+        "service/*.ts",
+        "runtime/*.ts",
+        "ui/*.ts",
+        "**/*.test.{ts,tsx}",
+      ],
+      "project": ["**/*.{ts,tsx,mts,cts,js,jsx,mjs,cjs}"],
+    },
     "{apps,features,packages}/*": {
       // Bun test runs every test file.
       "entry": ["**/*.test.{ts,tsx}"],

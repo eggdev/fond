@@ -3,7 +3,7 @@
  * checks the earned low-energy guard, adjusts for a sore calf, launches the
  * guided 3D mannequin player, and inspects household gear & streak.
  * State: retained
- * Contract: none (sync + workout API routes)
+ * Contract: QueuedWorkout, HouseholdEquipment
  * Actor and platform: the dev actor, web and native
  * Entry: the `/` route.
  * Prerequisites: the dev servers, from `mise exec -- bun run dev`

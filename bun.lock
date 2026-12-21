@@ -132,7 +132,6 @@
         "@repo/access": "workspace:*",
         "@repo/application": "workspace:*",
         "@repo/design-system": "workspace:*",
-        "@repo/identity": "workspace:*",
         "@repo/sync": "workspace:*",
         "@repo/workout": "workspace:*",
         "effect": "4.2.0",
@@ -213,7 +212,6 @@
       "dependencies": {
         "@effect/platform-bun": "4.2.0",
         "@repo/access": "workspace:*",
-        "@repo/identity": "workspace:*",
         "@repo/sync": "workspace:*",
         "effect": "4.2.0",
       },

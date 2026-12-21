@@ -2398,7 +2398,7 @@
     "@repo/design-system/ui/native/theme": {
       "module": "packages/design-system/ui/theme",
       "host": "native",
-      "components": { "NativeThemeProvider": [], "header": [] }
+      "components": { "NATIVE_WIDE_BREAKPOINT": [], "NativeThemeProvider": [], "header": [] }
     },
     "@repo/design-system/ui/native/thinking-indicator": {
       "module": "packages/design-system/ui/thinking-indicator",

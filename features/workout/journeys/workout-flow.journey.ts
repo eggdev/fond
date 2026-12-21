@@ -3,7 +3,7 @@
  * complete the workout to advance the streak, and persist an offline Apple
  * Health active-day log cleanly on reconnect.
  * State: retained
- * Contract: none (sync + workout API routes)
+ * Contract: QueuedWorkout, HouseholdEquipment
  * Actor and platform: two devices in one household organization, web
  * Entry: the `/` route on both devices.
  * Prerequisites: the dev servers, from `mise exec -- bun run dev`

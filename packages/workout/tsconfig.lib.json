@@ -11,9 +11,6 @@
   "exclude": ["**/*.test.ts", "**/*.test.tsx", "testing/**", "out-tsc/**", "node_modules/**"],
   "references": [
     {
-      "path": "../identity/tsconfig.lib.json"
-    },
-    {
       "path": "../access/tsconfig.lib.json"
     },
     {
