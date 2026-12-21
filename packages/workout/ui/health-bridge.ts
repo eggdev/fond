@@ -1,3 +1,5 @@
+import type { HeartRateSplitModel } from '@repo/workout/types/heart-rate';
+
 export type WeightUnit = 'lb' | 'kg';
 
 export type HealthPermissionState =
@@ -24,6 +26,8 @@ export type HealthDaySummary = {
   readonly waterOz?: number;
   readonly restingHrBpm?: number;
   readonly hrvMs?: number;
+  readonly peakHrBpm?: number;
+  readonly vo2Max?: number;
 };
 
 export type PersonalGoals = {
@@ -35,6 +39,11 @@ export type PersonalGoals = {
   readonly autoExportWorkouts: boolean;
   readonly manualWeightLb: number | null;
   readonly manualWeightDate: string | null;
+  readonly ageYears: number;
+  readonly manualRestingHrBpm: number | null;
+  readonly manualMaxHrBpm: number | null;
+  readonly hrSplitModel: HeartRateSplitModel;
+  readonly hrAutoAdapt: boolean;
 };
 
 export const DEFAULT_PERSONAL_GOALS: PersonalGoals = {
@@ -46,6 +55,11 @@ export const DEFAULT_PERSONAL_GOALS: PersonalGoals = {
   autoExportWorkouts: true,
   manualWeightLb: null,
   manualWeightDate: null,
+  ageYears: 34,
+  manualRestingHrBpm: null,
+  manualMaxHrBpm: null,
+  hrSplitModel: 'hybrid',
+  hrAutoAdapt: true,
 };
 
 const GOALS_STORAGE_KEY = 'fond.v2.personal-goals';
@@ -110,6 +124,8 @@ function normalizeDaySummary(raw: unknown): HealthDaySummary | undefined {
   const waterOz = finiteNumber(raw['waterOz']);
   const restingHrBpm = finiteNumber(raw['restingHrBpm']);
   const hrvMs = finiteNumber(raw['hrvMs']);
+  const peakHrBpm = finiteNumber(raw['peakHrBpm']);
+  const vo2Max = finiteNumber(raw['vo2Max']);
   return {
     date: raw['date'],
     ...(weightLb === undefined ? {} : { weightLb }),
@@ -121,6 +137,8 @@ function normalizeDaySummary(raw: unknown): HealthDaySummary | undefined {
     ...(waterOz === undefined ? {} : { waterOz }),
     ...(restingHrBpm === undefined ? {} : { restingHrBpm: Math.round(restingHrBpm) }),
     ...(hrvMs === undefined ? {} : { hrvMs: Math.round(hrvMs) }),
+    ...(peakHrBpm === undefined ? {} : { peakHrBpm: Math.round(peakHrBpm) }),
+    ...(vo2Max === undefined ? {} : { vo2Max: Math.round(vo2Max * 10) / 10 }),
   };
 }
 
@@ -258,6 +276,21 @@ function parseOptionalWeight(value: unknown): number | null {
   return Math.round(num * 10) / 10;
 }
 
+function parseOptionalInt(value: unknown, min: number, max: number): number | null {
+  const num = finiteNumber(value);
+  if (num === undefined || num < min || num > max) {
+    return null;
+  }
+  return Math.round(num);
+}
+
+function parseSplitModel(value: unknown): HeartRateSplitModel {
+  if (value === 'cardio_first' || value === 'strength_first') {
+    return value;
+  }
+  return 'hybrid';
+}
+
 export function normalizePersonalGoals(raw: unknown): PersonalGoals {
   if (!isRecord(raw)) {
     return DEFAULT_PERSONAL_GOALS;
@@ -292,6 +325,14 @@ export function normalizePersonalGoals(raw: unknown): PersonalGoals {
       typeof raw['manualWeightDate'] === 'string' && raw['manualWeightDate'].length > 0
         ? raw['manualWeightDate']
         : null,
+    ageYears: clampInt(raw['ageYears'], 16, 95, DEFAULT_PERSONAL_GOALS.ageYears),
+    manualRestingHrBpm: parseOptionalInt(raw['manualRestingHrBpm'], 35, 115),
+    manualMaxHrBpm: parseOptionalInt(raw['manualMaxHrBpm'], 130, 225),
+    hrSplitModel: parseSplitModel(raw['hrSplitModel']),
+    hrAutoAdapt:
+      typeof raw['hrAutoAdapt'] === 'boolean'
+        ? raw['hrAutoAdapt']
+        : DEFAULT_PERSONAL_GOALS.hrAutoAdapt,
   };
 }
 

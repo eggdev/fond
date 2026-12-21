@@ -17,8 +17,14 @@ import * as LibraryFilter from '../../../packages/workout/service/library-filter
 import * as LibraryParse from '../../../packages/workout/service/library-parse.ts';
 import * as Planner from '../../../packages/workout/service/planner.ts';
 import * as Playback from '../../../packages/workout/service/playback.ts';
+import * as HeartRateTypes from '../../../packages/workout/types/heart-rate.ts';
+import type { RecentVitalDay } from '../../../packages/workout/types/heart-rate.ts';
 import * as WorkoutTypes from '../../../packages/workout/types/workout.ts';
-import type { HouseholdEquipment, WorkoutArchetype } from '../../../packages/workout/types/workout.ts';
+import type {
+  HouseholdEquipment,
+  RideClassStyle,
+  WorkoutArchetype,
+} from '../../../packages/workout/types/workout.ts';
 import { Effect, Schema } from 'effect';
 
 import type { DurableObjectStateLike } from './do-sql-storage.ts';
@@ -301,6 +307,17 @@ async function handleWorkoutApi(
     const rawArchetype = body['archetype'];
     const archetype =
       typeof rawArchetype === 'string' && isArchetype(rawArchetype) ? rawArchetype : undefined;
+    const rawRideStyle = body['rideStyle'];
+    const isRideStyle = Schema.is(WorkoutTypes.RideClassStyleSchema);
+    const rideStyle: RideClassStyle | undefined =
+      typeof rawRideStyle === 'string' && isRideStyle(rawRideStyle) ? rawRideStyle : undefined;
+    const isHrProfile = Schema.is(HeartRateTypes.HeartRateProfileInputSchema);
+    const rawHrProfile = body['heartRateProfile'];
+    const heartRateProfile = isHrProfile(rawHrProfile) ? rawHrProfile : undefined;
+    const isVitalDay = Schema.is(HeartRateTypes.RecentVitalDaySchema);
+    const recentVitals: RecentVitalDay[] = globalThis.Array.isArray(body['recentVitals'])
+      ? body['recentVitals'].filter((v): v is RecentVitalDay => isVitalDay(v))
+      : [];
     const rawMinutes = body['minutes'];
     const targetMinutes =
       typeof rawMinutes === 'number' && Number.isFinite(rawMinutes) ? rawMinutes : undefined;
@@ -308,17 +325,42 @@ async function handleWorkoutApi(
       ? body['recentSessions']
       : undefined;
     const recentArchetypes = globalThis.Array.isArray(body['recentArchetypes'])
-      ? body['recentArchetypes'].filter((a): a is WorkoutArchetype => typeof a === 'string' && isArchetype(a))
+      ? body['recentArchetypes'].filter(
+          (a): a is WorkoutArchetype => typeof a === 'string' && isArchetype(a),
+        )
       : extractRecentArchetypes(recentSessions);
     const recentExerciseIds = globalThis.Array.isArray(body['recentExerciseIds'])
       ? body['recentExerciseIds'].filter((id): id is string => typeof id === 'string')
       : extractRecentExerciseIds(recentSessions);
+    const recentSessionSummaries = (recentSessions ?? []).flatMap((item) => {
+      if (typeof item === 'string' && isArchetype(item)) {
+        return [{ archetype: item }];
+      }
+      if (LibraryParse.isRecord(item) && isArchetype(item['archetype'])) {
+        const dur = item['durationMinutes'];
+        const tz = item['targetZone'];
+        const rs = item['rideStyle'];
+        return [
+          {
+            archetype: item['archetype'],
+            ...(typeof dur === 'number' && Number.isFinite(dur) ? { durationMinutes: dur } : {}),
+            ...(tz === 1 || tz === 2 || tz === 3 || tz === 4 || tz === 5 ? { targetZone: tz } : {}),
+            ...(typeof rs === 'string' && isRideStyle(rs) ? { rideStyle: rs } : {}),
+          },
+        ];
+      }
+      return [];
+    });
 
     const generated = await Effect.runPromise(
       Planner.generateCohesiveSession(catalog.library, equipment, {
         ...(archetype === undefined ? {} : { archetype }),
+        ...(rideStyle === undefined ? {} : { rideStyle }),
         ...(targetMinutes === undefined ? {} : { targetMinutes }),
+        ...(heartRateProfile === undefined ? {} : { heartRateProfile }),
+        ...(recentVitals.length > 0 ? { recentVitals } : {}),
         recentArchetypes,
+        ...(recentSessionSummaries.length > 0 ? { recentSessionSummaries } : {}),
         recentExerciseIds,
         seed,
       }).pipe(

@@ -194,21 +194,32 @@ function renderPlayerStage<M>(
   paused: boolean,
   preloadSteps: ReadonlyArray<PlaybackStep>,
 ) {
+  const hasHrTarget =
+    currentStep.targetHrZone !== undefined && currentStep.targetHrBpm !== undefined;
   return h.div.class('flex flex-col gap-3').children(
     mannequinStage(h, { step: currentStep, paused, preloadSteps }),
-    currentStep.rideTarget !== undefined &&
+    (hasHrTarget || currentStep.rideTarget !== undefined) &&
       h.div.class('flex flex-wrap gap-2').children(
-        badge(h, {
-          variant: 'primary',
-          label: `Cadence ${currentStep.rideTarget.cadenceRpm[0]}–${currentStep.rideTarget.cadenceRpm[1]} RPM`,
-          className: 'tabular-nums',
-        }),
-        badge(h, {
-          variant: 'secondary',
-          label: `Resistance ${currentStep.rideTarget.resistance[0]}–${currentStep.rideTarget.resistance[1]}`,
-          className: 'tabular-nums',
-        }),
-        badge(h, { variant: 'outline', label: currentStep.rideTarget.position }),
+        hasHrTarget &&
+          badge(h, {
+            variant: currentStep.targetHrZone >= 4 ? 'warning-light' : 'info',
+            label: `Zone ${currentStep.targetHrZone} · ${currentStep.targetHrBpm[0]}-${currentStep.targetHrBpm[1]} bpm`,
+            className: 'tabular-nums',
+          }),
+        currentStep.rideTarget !== undefined &&
+          badge(h, {
+            variant: 'primary',
+            label: `Cadence ${currentStep.rideTarget.cadenceRpm[0]}–${currentStep.rideTarget.cadenceRpm[1]} RPM`,
+            className: 'tabular-nums',
+          }),
+        currentStep.rideTarget !== undefined &&
+          badge(h, {
+            variant: 'secondary',
+            label: `Resistance ${currentStep.rideTarget.resistance[0]}–${currentStep.rideTarget.resistance[1]}`,
+            className: 'tabular-nums',
+          }),
+        currentStep.rideTarget !== undefined &&
+          badge(h, { variant: 'outline', label: currentStep.rideTarget.position }),
       ),
   );
 }

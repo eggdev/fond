@@ -111,13 +111,24 @@ export function buildExerciseAudio(params: {
   };
 }
 
+function formatRideHrCue(seg: RideSegment): string {
+  if (seg.targetHrZone === undefined) {
+    return '';
+  }
+  if (seg.targetHrBpm === undefined) {
+    return ` Heart rate Zone ${seg.targetHrZone}.`;
+  }
+  return ` Heart rate Zone ${seg.targetHrZone}, ${seg.targetHrBpm[0]} to ${seg.targetHrBpm[1]} beats per minute.`;
+}
+
 export function buildRideSegmentAudio(seg: RideSegment): PlaybackStep['audio'] {
   const posText = seg.position === 'standing' ? 'out of the saddle, standing' : 'seated';
   const typeText = seg.type.replaceAll('_', ' ');
   const cadText = `${seg.cadenceRpm[0]} to ${seg.cadenceRpm[1]} cadence`;
   const resText = `resistance ${seg.resistance[0]} to ${seg.resistance[1]}`;
+  const hrText = formatRideHrCue(seg);
   const noteSuffix = seg.note === undefined ? '' : ` ${seg.note}`;
-  const introCue = `${typeText} for ${formatDurationSpoken(seg.seconds)}, ${posText}. Target ${cadText}, ${resText}, ${seg.effort.replaceAll('_', ' ')} effort.${noteSuffix}`;
+  const introCue = `${typeText} for ${formatDurationSpoken(seg.seconds)}, ${posText}. Target ${cadText}, ${resText}, ${seg.effort.replaceAll('_', ' ')} effort.${hrText}${noteSuffix}`;
 
   return {
     introCue,

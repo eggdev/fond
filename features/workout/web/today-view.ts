@@ -1,6 +1,7 @@
 import * as WorkoutModel from '@features/workout/model/workout';
 import type { DerivedWorkoutView } from '@features/workout/model/workout-derive';
 import * as Helpers from '@features/workout/model/workout-helpers';
+import { webHeartRateTodayCard } from '@features/workout/web/hr-today-card';
 import { mannequinStage } from '@features/workout/web/mannequin-stage';
 import * as WebAlert from '@repo/design-system/ui/web/alert';
 import { badge } from '@repo/design-system/ui/web/badge';
@@ -86,26 +87,29 @@ function resolvePrimaryAction(derived: DerivedWorkoutView, model: WorkoutModel.W
 }
 
 function stepDetailContent<M>(h: Html.H<M>, step: PlaybackStep) {
-  return h.div
-    .class('flex flex-col gap-5')
-    .children(
-      mannequinStage(h, { step, paused: false, compact: true }),
-      h.div
-        .class('flex flex-wrap items-center gap-2')
-        .children(
-          badge(h, { variant: 'secondary', label: Helpers.formatPhaseLabel(step.blockKind) }),
-          badge(h, { variant: 'outline', label: Helpers.formatStepTarget(step) }),
-          step.pacing === 'self_paced' && badge(h, { variant: 'info', label: 'Self-paced reps' }),
-        ),
-      h.div
-        .class('flex flex-col gap-2')
-        .children(
-          Typography.h3(h).children('Form cues'),
-          step.cues.length > 0
-            ? step.cues.map((cue, index) => Typography.p(h).key(String(index)).children(cue))
-            : Typography.muted(h).children(step.audio.introCue),
-        ),
-    );
+  return h.div.class('flex flex-col gap-5').children(
+    mannequinStage(h, { step, paused: false, compact: true }),
+    h.div.class('flex flex-wrap items-center gap-2').children(
+      badge(h, { variant: 'secondary', label: Helpers.formatPhaseLabel(step.blockKind) }),
+      badge(h, { variant: 'outline', label: Helpers.formatStepTarget(step) }),
+      step.targetHrZone !== undefined &&
+        step.targetHrBpm !== undefined &&
+        badge(h, {
+          variant: step.targetHrZone >= 4 ? 'warning-light' : 'info',
+          label: `Zone ${step.targetHrZone} · ${step.targetHrBpm[0]}-${step.targetHrBpm[1]} bpm`,
+          className: 'tabular-nums',
+        }),
+      step.pacing === 'self_paced' && badge(h, { variant: 'info', label: 'Self-paced reps' }),
+    ),
+    h.div
+      .class('flex flex-col gap-2')
+      .children(
+        Typography.h3(h).children('Form cues'),
+        step.cues.length > 0
+          ? step.cues.map((cue, index) => Typography.p(h).key(String(index)).children(cue))
+          : Typography.muted(h).children(step.audio.introCue),
+      ),
+  );
 }
 
 function renderTodayList<M>(
@@ -415,6 +419,7 @@ function renderTodayBody<M>(
               ),
           ),
         ),
+      webHeartRateTodayCard(h, model, derived, mapMsg),
       previewStep !== null &&
         renderDesktopPreviewCard(h, previewStep, clampedPreviewIndex, exerciseSteps, mapMsg),
       todayWorkout !== null && renderTodayAdjustForm(h, model, todayWorkout.id, mapMsg),

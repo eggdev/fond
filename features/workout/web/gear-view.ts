@@ -1,6 +1,7 @@
 import * as WorkoutModel from '@features/workout/model/workout';
 import type { DerivedWorkoutView } from '@features/workout/model/workout-derive';
 import * as Helpers from '@features/workout/model/workout-helpers';
+import { webHeartRateSettingsCard } from '@features/workout/web/hr-settings-card';
 import * as WebAlert from '@repo/design-system/ui/web/alert';
 import { badge } from '@repo/design-system/ui/web/badge';
 import { button } from '@repo/design-system/ui/web/button';
@@ -87,6 +88,7 @@ export function gearView<M>(
             ),
           ),
         ),
+        webHeartRateSettingsCard(h, model, derived, mapMsg),
         sectionHeader(h, {
           title: 'Household gear',
           description:

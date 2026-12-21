@@ -4,6 +4,7 @@ import * as PlannerBlocks from '@repo/workout/service/planner-blocks';
 import type { SessionConstraints } from '@repo/workout/service/planner-blocks';
 import * as PlannerRide from '@repo/workout/service/planner-ride';
 import * as PlannerTiming from '@repo/workout/service/planner-timing';
+import type { HeartRateZoneBand } from '@repo/workout/types/heart-rate';
 import { PlanningError } from '@repo/workout/types/planning-error';
 import type {
   CircuitBlock,
@@ -45,6 +46,7 @@ export type ArchetypeContext = {
   readonly pickAnchor: AnchorPicker;
   readonly rng: () => number;
   readonly rideStyle?: RideClassStyle;
+  readonly hrZones?: ReadonlyArray<HeartRateZoneBand>;
 };
 
 function queryCircuitPool(
@@ -114,6 +116,8 @@ export function buildPelotonArchetype(
 ): Effect.Effect<ArchetypeBuildResult, PlanningError> {
   return Effect.gen(function* () {
     const styles: ReadonlyArray<RideClassStyle> = [
+      'zone2_base',
+      'vo2_4x4',
       'intervals',
       'climbs',
       'endurance',
@@ -121,7 +125,9 @@ export function buildPelotonArchetype(
       'recovery',
     ];
     const rideStyle =
-      ctx.rideStyle ?? styles[Math.floor(ctx.rng() * styles.length) % styles.length] ?? 'intervals';
+      ctx.rideStyle ??
+      styles[Math.floor(ctx.rng() * styles.length) % styles.length] ??
+      'zone2_base';
     const coolDownTargetS = PlannerTiming.clampNumber(
       Math.round(ctx.targetSeconds * 0.16),
       180,
@@ -134,11 +140,12 @@ export function buildPelotonArchetype(
       rideStyle,
       rideTargetS,
       ctx.constraints,
+      ctx.hrZones,
     );
     const coolDown = makeCoolDown(ctx, 'peloton_ride', coolDownTargetS);
     return {
       blocks: [rideBlock, coolDown],
-      title: `Peloton ${rideStyle.replaceAll('_', ' ')} & Off-Bike Stretch`,
+      title: `${rideBlock.title} & Off-Bike Stretch`,
       focusAreas: ['quads', 'glutes', 'hamstrings', 'calves'],
     };
   });

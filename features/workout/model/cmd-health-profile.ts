@@ -2,6 +2,7 @@ import * as Queries from '@features/workout/model/workout-queries';
 import * as Client from '@repo/sync/ui/client';
 import type { ClientSync } from '@repo/sync/ui/client';
 import * as Contract from '@repo/workout/contract/workout';
+import * as HeartRateTypes from '@repo/workout/types/heart-rate';
 import * as StreakMath from '@repo/workout/types/streak-math';
 import * as HealthBridge from '@repo/workout/ui/health-bridge';
 import type { Layer } from 'effect';
@@ -33,6 +34,8 @@ export const HealthDaySummarySchema = Schema.Struct({
   waterOz: Schema.optional(Schema.Number),
   restingHrBpm: Schema.optional(Schema.Number),
   hrvMs: Schema.optional(Schema.Number),
+  peakHrBpm: Schema.optional(Schema.Number),
+  vo2Max: Schema.optional(Schema.Number),
 });
 
 export const PersonalGoalsSchema = Schema.Struct({
@@ -44,6 +47,11 @@ export const PersonalGoalsSchema = Schema.Struct({
   autoExportWorkouts: Schema.Boolean,
   manualWeightLb: Schema.NullOr(Schema.Number),
   manualWeightDate: Schema.NullOr(Schema.String),
+  ageYears: Schema.Int,
+  manualRestingHrBpm: Schema.NullOr(Schema.Int),
+  manualMaxHrBpm: Schema.NullOr(Schema.Int),
+  hrSplitModel: HeartRateTypes.HeartRateSplitModelSchema,
+  hrAutoAdapt: Schema.Boolean,
 });
 
 export const HealthProfileResultSchema = Schema.Struct({

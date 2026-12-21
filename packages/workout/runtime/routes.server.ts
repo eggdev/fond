@@ -7,12 +7,21 @@ import * as LibraryFilter from '@repo/workout/service/library-filter';
 import * as LibraryParse from '@repo/workout/service/library-parse';
 import * as Planner from '@repo/workout/service/planner';
 import * as Playback from '@repo/workout/service/playback';
+import * as HeartRateTypes from '@repo/workout/types/heart-rate';
+import type { HeartRateProfileInput, RecentVitalDay } from '@repo/workout/types/heart-rate';
 import * as WorkoutTypes from '@repo/workout/types/workout';
-import type { HouseholdEquipment, WorkoutArchetype } from '@repo/workout/types/workout';
+import type {
+  HouseholdEquipment,
+  RideClassStyle,
+  WorkoutArchetype,
+} from '@repo/workout/types/workout';
 import { Array, Effect, Schema } from 'effect';
 import { HttpServerResponse } from 'effect/http';
 
 const isArchetype = Schema.is(WorkoutTypes.WorkoutArchetypeSchema);
+const isRideStyle = Schema.is(WorkoutTypes.RideClassStyleSchema);
+const isHrProfile = Schema.is(HeartRateTypes.HeartRateProfileInputSchema);
+const isVitalDay = Schema.is(HeartRateTypes.RecentVitalDaySchema);
 const decodeSessionPlan = Schema.decodeUnknownEffect(WorkoutTypes.SessionPlanSchema);
 
 function jsonResponse(body: unknown, status = 200) {
@@ -102,6 +111,98 @@ function extractMotionSlug(url: string): string {
   }
 }
 
+function extractRecentVitals(
+  rawVitals: ReadonlyArray<unknown> | null | undefined,
+): RecentVitalDay[] {
+  if (!rawVitals) {
+    return [];
+  }
+  const out: RecentVitalDay[] = [];
+  for (const item of rawVitals) {
+    if (isVitalDay(item)) {
+      out.push(item);
+    }
+  }
+  return out;
+}
+
+type RecentSessionEntry = {
+  readonly archetype: WorkoutArchetype;
+  readonly durationMinutes?: number;
+  readonly targetZone?: HeartRateTypes.HeartRateZoneNumber;
+  readonly rideStyle?: RideClassStyle;
+};
+
+function extractRecentSummaries(
+  recentSessions: ReadonlyArray<unknown> | null | undefined,
+): RecentSessionEntry[] {
+  if (!recentSessions) {
+    return [];
+  }
+  const out: RecentSessionEntry[] = [];
+  for (const item of recentSessions) {
+    if (typeof item === 'string' && isArchetype(item)) {
+      out.push({ archetype: item });
+    } else if (LibraryParse.isRecord(item) && isArchetype(item['archetype'])) {
+      const dur = item['durationMinutes'];
+      const tz = item['targetZone'];
+      const rs = item['rideStyle'];
+      out.push({
+        archetype: item['archetype'],
+        ...(typeof dur === 'number' && Number.isFinite(dur) ? { durationMinutes: dur } : {}),
+        ...(tz === 1 || tz === 2 || tz === 3 || tz === 4 || tz === 5 ? { targetZone: tz } : {}),
+        ...(typeof rs === 'string' && isRideStyle(rs) ? { rideStyle: rs } : {}),
+      });
+    }
+  }
+  return out;
+}
+
+type GenerateRequestBody = {
+  readonly date?: string | null;
+  readonly householdEquipment?: Readonly<globalThis.Record<string, unknown>> | null;
+  readonly recentSessions?: ReadonlyArray<unknown> | null;
+  readonly archetype?: string | null;
+  readonly rideStyle?: string | null;
+  readonly heartRateProfile?: Readonly<globalThis.Record<string, unknown>> | null;
+  readonly recentVitals?: ReadonlyArray<unknown> | null;
+  readonly minutes?: number | null;
+  readonly seed?: number | null;
+};
+
+function buildGenerateOptions(body: GenerateRequestBody): Planner.GenerateSessionOptions {
+  const seed = seedFromDateString(body.date, body.seed);
+  const archetype =
+    body.archetype !== undefined && body.archetype !== null && isArchetype(body.archetype)
+      ? body.archetype
+      : undefined;
+  const rideStyle =
+    body.rideStyle !== undefined && body.rideStyle !== null && isRideStyle(body.rideStyle)
+      ? body.rideStyle
+      : undefined;
+  const heartRateProfile: HeartRateProfileInput | undefined =
+    body.heartRateProfile !== undefined &&
+    body.heartRateProfile !== null &&
+    isHrProfile(body.heartRateProfile)
+      ? body.heartRateProfile
+      : undefined;
+  const recentVitals = extractRecentVitals(body.recentVitals);
+  const targetMinutes =
+    typeof body.minutes === 'number' && Number.isFinite(body.minutes) ? body.minutes : undefined;
+
+  return {
+    ...(archetype === undefined ? {} : { archetype }),
+    ...(rideStyle === undefined ? {} : { rideStyle }),
+    ...(targetMinutes === undefined ? {} : { targetMinutes }),
+    ...(heartRateProfile === undefined ? {} : { heartRateProfile }),
+    ...(recentVitals.length > 0 ? { recentVitals } : {}),
+    recentArchetypes: extractRecentArchetypes(body.recentSessions),
+    recentSessionSummaries: extractRecentSummaries(body.recentSessions),
+    recentExerciseIds: extractRecentExerciseIds(body.recentSessions),
+    seed,
+  };
+}
+
 export const catalogHandler = Routes.defineRoute(Contract.catalogRoute, () =>
   Effect.gen(function* () {
     const catalog = yield* FitnessFiles.loadFitnessCatalog();
@@ -152,21 +253,13 @@ export const generateHandler = Routes.defineRoute(Contract.generateRoute, (reque
 
     const catalog = yield* FitnessFiles.loadFitnessCatalog();
     const equipment = resolveEquipment(body.householdEquipment, catalog.defaultEquipment);
-    const seed = seedFromDateString(body.date, body.seed);
-    const archetype =
-      body.archetype !== undefined && body.archetype !== null && isArchetype(body.archetype)
-        ? body.archetype
-        : undefined;
-    const targetMinutes =
-      typeof body.minutes === 'number' && Number.isFinite(body.minutes) ? body.minutes : undefined;
+    const generateOptions = buildGenerateOptions(body);
 
-    const generated = yield* Planner.generateCohesiveSession(catalog.library, equipment, {
-      ...(archetype === undefined ? {} : { archetype }),
-      ...(targetMinutes === undefined ? {} : { targetMinutes }),
-      recentArchetypes: extractRecentArchetypes(body.recentSessions),
-      recentExerciseIds: extractRecentExerciseIds(body.recentSessions),
-      seed,
-    }).pipe(
+    const generated = yield* Planner.generateCohesiveSession(
+      catalog.library,
+      equipment,
+      generateOptions,
+    ).pipe(
       Effect.map((plan) => ({ ok: true as const, plan })),
       Effect.catchTags({
         PlanningError: (error) => Effect.succeed({ ok: false as const, message: error.message }),

@@ -1,8 +1,25 @@
 import * as Helpers from '@features/workout/model/workout-helpers';
 import type { WorkoutSyncSnapshot } from '@features/workout/model/workout-queries';
 import type { QueuedWorkout } from '@repo/workout/contract/workout';
+import type {
+  HeartRateProfile,
+  HeartRateZoneBand,
+  ReadinessAssessment,
+  WeeklyZoneBudget,
+} from '@repo/workout/types/heart-rate';
+import * as HeartRate from '@repo/workout/types/heart-rate-math';
+import * as HeartRateScheduler from '@repo/workout/types/heart-rate-scheduler';
 import type { LiveWorkoutState, PlaybackStep, SessionPlan } from '@repo/workout/types/workout';
+import type { PersonalGoals } from '@repo/workout/ui/health-bridge';
 import { AsyncResult } from 'effect/reactivity';
+
+export type DerivedHealthDaySlice = {
+  readonly date: string;
+  readonly restingHrBpm?: number | undefined;
+  readonly hrvMs?: number | undefined;
+  readonly sleepHours?: number | undefined;
+  readonly peakHrBpm?: number | undefined;
+};
 
 export type DerivedWorkoutModelSlice = {
   readonly todayDate: string;
@@ -11,6 +28,8 @@ export type DerivedWorkoutModelSlice = {
   readonly voiceEnabled: boolean;
   readonly liveState: LiveWorkoutState | null;
   readonly appliedRemoteUpdatedAt: string | null;
+  readonly goals: PersonalGoals;
+  readonly healthDays: ReadonlyArray<DerivedHealthDaySlice>;
 };
 
 export type DerivedWorkoutView = {
@@ -26,6 +45,10 @@ export type DerivedWorkoutView = {
   readonly streak: ReturnType<typeof Helpers.streakProgress>;
   readonly remoteLiveAvailable: boolean;
   readonly latestAudioCue: { readonly key: string; readonly text: string } | null;
+  readonly hrProfile: HeartRateProfile;
+  readonly hrZones: ReadonlyArray<HeartRateZoneBand>;
+  readonly hrReadiness: ReadinessAssessment;
+  readonly hrWeeklyBudget: WeeklyZoneBudget;
 };
 
 function hasRemoteLive(
@@ -88,6 +111,34 @@ export function deriveWorkoutView(
     model.liveState?.steps.find((step) => step.id === model.selectedStepId) ??
     null;
 
+  const vitals = model.healthDays.map((day) => ({
+    date: day.date,
+    ...(day.restingHrBpm === undefined ? {} : { restingHrBpm: day.restingHrBpm }),
+    ...(day.hrvMs === undefined ? {} : { hrvMs: day.hrvMs }),
+    ...(day.sleepHours === undefined ? {} : { sleepHours: day.sleepHours }),
+    ...(day.peakHrBpm === undefined ? {} : { peakHrBpm: day.peakHrBpm }),
+  }));
+  const hrProfile = HeartRate.resolveHeartRateProfile(
+    {
+      ageYears: model.goals.ageYears,
+      restingHrBpm: model.goals.manualRestingHrBpm,
+      maxHrBpm: model.goals.manualMaxHrBpm,
+      splitModel: model.goals.hrSplitModel,
+      autoAdapt: model.goals.hrAutoAdapt,
+    },
+    vitals,
+  );
+  const hrZones = HeartRate.computeKarvonenZones(hrProfile);
+  const hrReadiness = HeartRate.assessDailyReadiness(vitals);
+  const recentSummaries = (snapshot?.sessions ?? []).slice(0, 7).map((session) => ({
+    archetype: session.archetype,
+    durationMinutes: session.durationMinutes,
+  }));
+  const hrWeeklyBudget = HeartRateScheduler.summarizeWeeklyZoneBudget(
+    recentSummaries,
+    hrProfile.splitModel,
+  );
+
   return {
     loading: snapshot === null,
     snapshot,
@@ -101,5 +152,9 @@ export function deriveWorkoutView(
     streak: Helpers.streakProgress(snapshot?.streak),
     remoteLiveAvailable: hasRemoteLive(snapshot, model.appliedRemoteUpdatedAt),
     latestAudioCue: readLatestCue(model.voiceEnabled, model.liveState),
+    hrProfile,
+    hrZones,
+    hrReadiness,
+    hrWeeklyBudget,
   };
 }

@@ -1,7 +1,7 @@
 {
   "version": 1,
   "digest": "f5a2bee15fd91ec5",
-  "since": null,
+  "since": "f5a2bee15fd91ec5",
   "breaks": [],
   "records": [
     {
@@ -499,12 +499,15 @@
         "archetype": "string?",
         "constraintText": "string?",
         "date": "string?",
+        "heartRateProfile": "object?",
         "householdEquipment": "object?",
         "minutes": "number?",
         "recentSessions": "array?",
+        "recentVitals": "array?",
+        "rideStyle": "string?",
         "seed": "number?"
       },
-      "says": "The workout planner generates a cohesive session plan and compiled playback steps."
+      "says": "The workout planner generates a cohesive HR-guided session plan and compiled playback steps."
     },
     {
       "name": "workout/motion",

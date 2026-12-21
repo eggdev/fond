@@ -96,7 +96,10 @@ export const Message = UiSchema.TaggedEnum({
   OpenedStep: { id: Schema.String },
   ClosedStep: {},
   UpdatedConstraint: { text: Schema.String },
-  ClickedGenerate: { archetype: Schema.optional(WorkoutTypes.WorkoutArchetypeSchema) },
+  ClickedGenerate: {
+    archetype: Schema.optional(WorkoutTypes.WorkoutArchetypeSchema),
+    rideStyle: Schema.optional(WorkoutTypes.RideClassStyleSchema),
+  },
   ClickedAdjust: {
     queuedWorkoutId: Schema.String,
     prompt: Schema.optional(Schema.String),
@@ -349,7 +352,10 @@ export const workoutLogic = {
     UpdatedConstraint: ($: Context, { text }: typeof Message.cases.UpdatedConstraint.Type) =>
       $.evolve({ constraintText: text, errorMessage: null }),
 
-    ClickedGenerate: ($: Context, { archetype }: typeof Message.cases.ClickedGenerate.Type) => {
+    ClickedGenerate: (
+      $: Context,
+      { archetype, rideStyle }: typeof Message.cases.ClickedGenerate.Type,
+    ) => {
       if ($.model.busyAction !== null) {
         return $.model;
       }
@@ -365,6 +371,7 @@ export const workoutLogic = {
           date,
           seedOffset: nextSeed,
           ...(archetype === undefined ? {} : { archetype }),
+          ...(rideStyle === undefined ? {} : { rideStyle }),
         }).pipe(Command.map((result) => Message.MutationSettled({ result }))),
       );
     },

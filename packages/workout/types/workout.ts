@@ -1,3 +1,4 @@
+import * as HeartRateTypes from '@repo/workout/types/heart-rate';
 import { Schema } from 'effect';
 
 export const HouseholdMemberRoleSchema = Schema.Literals(['owner', 'member', 'child']);
@@ -104,6 +105,8 @@ export const WorkoutArchetypeSchema = Schema.Literals([
 export type WorkoutArchetype = typeof WorkoutArchetypeSchema.Type;
 
 export const RideClassStyleSchema = Schema.Literals([
+  'zone2_base',
+  'vo2_4x4',
   'intervals',
   'climbs',
   'endurance',
@@ -223,6 +226,8 @@ export const RideSegmentSchema = Schema.Struct({
   cadenceRpm: RangeTupleSchema,
   resistance: RangeTupleSchema,
   effort: RideEffortSchema,
+  targetHrZone: Schema.optional(HeartRateTypes.HeartRateZoneNumberSchema),
+  targetHrBpm: Schema.optional(RangeTupleSchema),
   note: Schema.optional(Schema.String),
 });
 export type RideSegment = typeof RideSegmentSchema.Type;
@@ -336,6 +341,7 @@ export const SessionPlanSchema = Schema.Struct({
   estimatedSeconds: Schema.Number,
   focusAreas: Schema.Array(Schema.String),
   blocks: Schema.Array(PlanBlockSchema),
+  hrPrescription: Schema.optional(HeartRateTypes.SessionHeartRatePrescriptionSchema),
   notes: Schema.optional(Schema.Array(Schema.String)),
 });
 export type SessionPlan = typeof SessionPlanSchema.Type;
@@ -435,6 +441,8 @@ export const PlaybackStepSchema = Schema.Struct({
   targetReps: Schema.optional(Schema.Int),
   plannedSeconds: Schema.Number,
   cues: Schema.Array(Schema.String),
+  targetHrZone: Schema.optional(HeartRateTypes.HeartRateZoneNumberSchema),
+  targetHrBpm: Schema.optional(RangeTupleSchema),
   rideTarget: Schema.optional(RideSegmentSchema),
   audio: PlaybackStepAudioSchema,
 });

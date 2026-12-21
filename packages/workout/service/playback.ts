@@ -285,6 +285,76 @@ function audioForDraft(draft: RawDraftStep, nextTitle: string | undefined): Play
   return PlaybackAudio.buildRideSegmentAudio(draft.rideTarget);
 }
 
+function resolveStepHrMetadata(
+  draft: RawDraftStep,
+  rx: SessionPlan['hrPrescription'],
+): {
+  readonly targetHrZone?: PlaybackStep['targetHrZone'];
+  readonly targetHrBpm?: PlaybackStep['targetHrBpm'];
+  readonly extraCues: ReadonlyArray<string>;
+} {
+  const isWarmOrCool =
+    draft.blockKind === 'warm_up' || draft.blockKind === 'cool_down' || draft.isRest === true;
+  const targetHrZone = draft.rideTarget?.targetHrZone ?? (isWarmOrCool ? 1 : rx?.targetZone);
+
+  let targetHrBpm = draft.rideTarget?.targetHrBpm;
+  if (targetHrBpm === undefined && rx !== undefined) {
+    if (isWarmOrCool && rx.recoveryRestCeilingBpm !== undefined) {
+      targetHrBpm = [Math.max(80, rx.recoveryRestCeilingBpm - 28), rx.recoveryRestCeilingBpm];
+    } else if (!isWarmOrCool) {
+      targetHrBpm = [rx.minBpm, rx.maxBpm];
+    }
+  }
+
+  const extraCues =
+    draft.isRest === true &&
+    draft.blockKind === 'strength_sets' &&
+    rx?.recoveryRestCeilingBpm !== undefined
+      ? [`Let heart rate recover below ${rx.recoveryRestCeilingBpm} bpm before the next set.`]
+      : [];
+
+  return {
+    ...(targetHrZone === undefined ? {} : { targetHrZone }),
+    ...(targetHrBpm === undefined ? {} : { targetHrBpm }),
+    extraCues,
+  };
+}
+
+function finalizeDraftStep(
+  draft: RawDraftStep,
+  index: number,
+  nextTitle: string | undefined,
+  rx: SessionPlan['hrPrescription'],
+): PlaybackStep {
+  const audio = audioForDraft(draft, nextTitle);
+  const { targetHrZone, targetHrBpm, extraCues } = resolveStepHrMetadata(draft, rx);
+  return {
+    index,
+    id: draft.id,
+    blockId: draft.blockId,
+    blockKind: draft.blockKind,
+    blockTitle: draft.blockTitle,
+    stepKind: draft.stepKind,
+    pacing: draft.pacing,
+    title: draft.title,
+    exerciseId: draft.exerciseId,
+    motionId: draft.motionId,
+    animationStatus: draft.animationStatus,
+    side: draft.side,
+    ...(draft.round === undefined ? {} : { round: draft.round }),
+    ...(draft.totalRounds === undefined ? {} : { totalRounds: draft.totalRounds }),
+    ...(draft.set === undefined ? {} : { set: draft.set }),
+    ...(draft.totalSets === undefined ? {} : { totalSets: draft.totalSets }),
+    ...(draft.targetReps === undefined ? {} : { targetReps: draft.targetReps }),
+    plannedSeconds: draft.plannedSeconds,
+    cues: extraCues.length > 0 ? [...draft.cues, ...extraCues] : draft.cues,
+    ...(targetHrZone === undefined ? {} : { targetHrZone }),
+    ...(targetHrBpm === undefined ? {} : { targetHrBpm }),
+    ...(draft.rideTarget === undefined ? {} : { rideTarget: draft.rideTarget }),
+    audio,
+  };
+}
+
 export function compilePlaybackSteps(
   plan: SessionPlan,
   library: SanitizedLibrary,
@@ -326,31 +396,7 @@ export function compilePlaybackSteps(
     }
   }
 
-  return drafts.map((draft, index): PlaybackStep => {
-    const nextStep = drafts[index + 1];
-    const audio = audioForDraft(draft, nextStep?.title);
-    return {
-      index,
-      id: draft.id,
-      blockId: draft.blockId,
-      blockKind: draft.blockKind,
-      blockTitle: draft.blockTitle,
-      stepKind: draft.stepKind,
-      pacing: draft.pacing,
-      title: draft.title,
-      exerciseId: draft.exerciseId,
-      motionId: draft.motionId,
-      animationStatus: draft.animationStatus,
-      side: draft.side,
-      ...(draft.round === undefined ? {} : { round: draft.round }),
-      ...(draft.totalRounds === undefined ? {} : { totalRounds: draft.totalRounds }),
-      ...(draft.set === undefined ? {} : { set: draft.set }),
-      ...(draft.totalSets === undefined ? {} : { totalSets: draft.totalSets }),
-      ...(draft.targetReps === undefined ? {} : { targetReps: draft.targetReps }),
-      plannedSeconds: draft.plannedSeconds,
-      cues: draft.cues,
-      ...(draft.rideTarget === undefined ? {} : { rideTarget: draft.rideTarget }),
-      audio,
-    };
-  });
+  return drafts.map((draft, index) =>
+    finalizeDraftStep(draft, index, drafts[index + 1]?.title, plan.hrPrescription),
+  );
 }

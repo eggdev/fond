@@ -327,6 +327,7 @@ export function nativePlayerView<M>(
       h.view
         .style({
           flexDirection: 'row',
+          flexWrap: 'wrap',
           alignItems: 'center',
           gap: m.spacing * 2,
         })
@@ -336,6 +337,13 @@ export function nativePlayerView<M>(
             size: 'sm',
             label: Helpers.formatPhaseLabel(currentStep.blockKind),
           }),
+          currentStep.targetHrZone !== undefined &&
+            currentStep.targetHrBpm !== undefined &&
+            badge(h, {
+              variant: currentStep.targetHrZone >= 4 ? 'warning-light' : 'info',
+              size: 'sm',
+              label: `Zone ${currentStep.targetHrZone} · ${currentStep.targetHrBpm[0]}-${currentStep.targetHrBpm[1]} bpm`,
+            }),
           Typography.muted(h)
             .prop('numberOfLines', 1)
             .children(Helpers.formatStepTarget(currentStep)),

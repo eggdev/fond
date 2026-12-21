@@ -6,6 +6,17 @@ import * as PlannerBlocks from '@repo/workout/service/planner-blocks';
 import type { SessionConstraints } from '@repo/workout/service/planner-blocks';
 import * as PlannerTiming from '@repo/workout/service/planner-timing';
 import * as PlannerValidate from '@repo/workout/service/planner-validate';
+import type {
+  HeartRateProfileInput,
+  RecentVitalDay,
+  SessionHeartRatePrescription,
+} from '@repo/workout/types/heart-rate';
+import * as HeartRate from '@repo/workout/types/heart-rate-math';
+import * as HeartRateScheduler from '@repo/workout/types/heart-rate-scheduler';
+import type {
+  HeartRateSessionRecommendation,
+  RecentSessionSummary,
+} from '@repo/workout/types/heart-rate-scheduler';
 import type { PlanningError } from '@repo/workout/types/planning-error';
 import { ValidationError } from '@repo/workout/types/validation-error';
 import type {
@@ -22,6 +33,7 @@ export type GenerateSessionOptions = {
   readonly archetype?: WorkoutArchetype;
   readonly targetMinutes?: number;
   readonly recentArchetypes?: ReadonlyArray<WorkoutArchetype>;
+  readonly recentSessionSummaries?: ReadonlyArray<RecentSessionSummary>;
   readonly preferredArchetypes?: ReadonlyArray<WorkoutArchetype>;
   readonly recentExerciseIds?: ReadonlyArray<string>;
   readonly seed?: number;
@@ -29,7 +41,60 @@ export type GenerateSessionOptions = {
   readonly avoidAreas?: ReadonlyArray<string>;
   readonly maxImpact?: ImpactLevel;
   readonly maxIntensity?: IntensityLevel;
+  readonly heartRateProfile?: HeartRateProfileInput;
+  readonly recentVitals?: ReadonlyArray<RecentVitalDay>;
 };
+
+function hasStationaryBike(library: SanitizedLibrary, equipment: HouseholdEquipment): boolean {
+  const bikeEx = library.byId.get('bike-erg') ?? library.byId.get('bike');
+  return (
+    bikeEx !== undefined &&
+    LibraryFilter.matchEquipmentOption(bikeEx, equipment, library.countsAs) !== undefined
+  );
+}
+
+function defaultZoneForSession(
+  archetype: WorkoutArchetype,
+  rideStyle: RideClassStyle | undefined,
+): 1 | 2 | 4 {
+  if (archetype === 'flow_mobility' || rideStyle === 'recovery') {
+    return 1;
+  }
+  if (
+    archetype === 'posterior_conditioning' ||
+    rideStyle === 'vo2_4x4' ||
+    rideStyle === 'intervals' ||
+    rideStyle === 'hills_and_sprints'
+  ) {
+    return 4;
+  }
+  return 2;
+}
+
+function prescriptionForOverride(
+  archetype: WorkoutArchetype,
+  rideStyle: RideClassStyle | undefined,
+  rec: HeartRateSessionRecommendation,
+  zones: ReadonlyArray<ReturnType<typeof HeartRate.computeKarvonenZones>[number]>,
+): SessionHeartRatePrescription {
+  if (archetype === rec.archetype && (rideStyle === undefined || rideStyle === rec.rideStyle)) {
+    return rec.prescription;
+  }
+  const zone = defaultZoneForSession(archetype, rideStyle);
+  const band = HeartRate.getZoneBand(zones, zone);
+  const z2 = HeartRate.getZoneBand(zones, 2);
+  return {
+    targetZone: zone,
+    zoneName: band.name,
+    minBpm: band.minBpm,
+    maxBpm: band.maxBpm,
+    readiness: rec.readiness.level,
+    rationale: `${band.shortLabel} (${band.minBpm}-${band.maxBpm} bpm) — ${band.purpose}`,
+    ...(archetype === 'lower_strength' || archetype === 'upper_push_pull'
+      ? { recoveryRestCeilingBpm: z2.maxBpm }
+      : {}),
+  };
+}
 
 function makeAnchorPicker(
   library: SanitizedLibrary,
@@ -68,18 +133,63 @@ function makeAnchorPicker(
   };
 }
 
+function resolveHrPlanInputs(
+  library: SanitizedLibrary,
+  equipment: HouseholdEquipment,
+  options: GenerateSessionOptions,
+) {
+  const hasHrInputs =
+    options.heartRateProfile !== undefined ||
+    (options.recentVitals !== undefined && options.recentVitals.length > 0);
+  const hrProfile = HeartRate.resolveHeartRateProfile(
+    options.heartRateProfile,
+    options.recentVitals,
+  );
+  const hrZones = HeartRate.computeKarvonenZones(hrProfile);
+  const recentSummaries: ReadonlyArray<RecentSessionSummary> =
+    options.recentSessionSummaries ??
+    (options.recentArchetypes ?? []).map((archetype) => ({ archetype }));
+  const hrRec = HeartRateScheduler.recommendHeartRateSession({
+    profile: hrProfile,
+    ...(options.recentVitals === undefined ? {} : { vitals: options.recentVitals }),
+    recentSessions: recentSummaries,
+    hasBike: hasStationaryBike(library, equipment),
+  });
+  const archetype =
+    options.archetype ??
+    (hasHrInputs
+      ? hrRec.archetype
+      : PlannerTiming.chooseNextArchetype(
+          options.recentArchetypes ?? [],
+          options.preferredArchetypes,
+        ));
+  const rideStyle =
+    options.rideStyle ??
+    (hasHrInputs && archetype === 'peloton_ride' ? hrRec.rideStyle : undefined);
+  const applyHrCaps = hasHrInputs && options.archetype === undefined;
+  const maxImpact = options.maxImpact ?? (applyHrCaps ? hrRec.maxImpact : undefined);
+  const maxIntensity = options.maxIntensity ?? (applyHrCaps ? hrRec.maxIntensity : undefined);
+  return {
+    hrZones,
+    hrRec,
+    archetype,
+    rideStyle,
+    constraints: {
+      ...(options.avoidAreas === undefined ? {} : { avoidAreas: options.avoidAreas }),
+      ...(maxImpact === undefined ? {} : { maxImpact }),
+      ...(maxIntensity === undefined ? {} : { maxIntensity }),
+    } satisfies SessionConstraints,
+  };
+}
+
 export function generateCohesiveSession(
   library: SanitizedLibrary,
   equipment: HouseholdEquipment,
   options: GenerateSessionOptions = {},
 ): Effect.Effect<SessionPlan, PlanningError | ValidationError> {
   return Effect.gen(function* () {
-    const archetype =
-      options.archetype ??
-      PlannerTiming.chooseNextArchetype(
-        options.recentArchetypes ?? [],
-        options.preferredArchetypes,
-      );
+    const resolved = resolveHrPlanInputs(library, equipment, options);
+    const { hrZones, hrRec, archetype, rideStyle: effectiveRideStyle, constraints } = resolved;
     const targetMinutes = PlannerTiming.clampNumber(
       Math.round(options.targetMinutes ?? 30),
       12,
@@ -92,11 +202,6 @@ export function generateCohesiveSession(
       options.recentExerciseIds ?? [],
       library,
     );
-    const constraints: SessionConstraints = {
-      ...(options.avoidAreas === undefined ? {} : { avoidAreas: options.avoidAreas }),
-      ...(options.maxImpact === undefined ? {} : { maxImpact: options.maxImpact }),
-      ...(options.maxIntensity === undefined ? {} : { maxIntensity: options.maxIntensity }),
-    };
 
     const ctx: ArchetypeContext = {
       library,
@@ -109,7 +214,8 @@ export function generateCohesiveSession(
       constraints,
       pickAnchor: makeAnchorPicker(library, equipment, usedIds, recentExcluded, seed, constraints),
       rng: PlannerTiming.createSeededRng(seed),
-      ...(options.rideStyle === undefined ? {} : { rideStyle: options.rideStyle }),
+      hrZones,
+      ...(effectiveRideStyle === undefined ? {} : { rideStyle: effectiveRideStyle }),
     };
 
     const built = yield* Match.value(archetype).pipe(
@@ -122,6 +228,7 @@ export function generateCohesiveSession(
     );
 
     const estimatedSeconds = PlannerTiming.estimateSessionSeconds(built.blocks, library, equipment);
+    const hrPrescription = prescriptionForOverride(archetype, effectiveRideStyle, hrRec, hrZones);
     const requestedPlan: SessionPlan = {
       id: `session-${archetype}-s${seed}-${targetMinutes}m`,
       title: built.title,
@@ -130,6 +237,7 @@ export function generateCohesiveSession(
       estimatedSeconds,
       focusAreas: built.focusAreas,
       blocks: built.blocks,
+      hrPrescription,
     };
 
     const report = PlannerValidate.validateSessionPlan(requestedPlan, library, equipment);

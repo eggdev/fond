@@ -24,6 +24,7 @@ export class GenerateWorkoutCommand extends Command.Service<GenerateWorkoutComma
     args: {
       date: Schema.String,
       archetype: Schema.optional(WorkoutTypes.WorkoutArchetypeSchema),
+      rideStyle: Schema.optional(WorkoutTypes.RideClassStyleSchema),
       constraintText: Schema.optional(Schema.String),
       seedOffset: Schema.optional(Schema.Number),
     },
@@ -43,6 +44,10 @@ export class GenerateWorkoutCommand extends Command.Service<GenerateWorkoutComma
         Effect.gen(function* () {
           const snapshot = Queries.readPoolSnapshot(pool);
           const householdEquipment = Helpers.equipmentFromRecords(snapshot.equipment);
+          const recentSessions = snapshot.sessions.slice(0, 7).map((session) => ({
+            archetype: session.archetype,
+            durationMinutes: session.durationMinutes,
+          }));
           const recentArchetypes = snapshot.sessions
             .slice(0, 5)
             .map((session) => session.archetype);
@@ -52,12 +57,35 @@ export class GenerateWorkoutCommand extends Command.Service<GenerateWorkoutComma
             : undefined;
 
           const goals = HealthBridge.readSavedPersonalGoals();
+          const healthStatus = HealthBridge.readHealthStatus();
+          const healthDays = healthStatus.authorized
+            ? yield* Effect.promise(() => HealthBridge.readHealthDailyWindow(8))
+            : [];
+          const recentVitals = healthDays.map((day) => ({
+            date: day.date,
+            ...(day.restingHrBpm === undefined ? {} : { restingHrBpm: day.restingHrBpm }),
+            ...(day.hrvMs === undefined ? {} : { hrvMs: day.hrvMs }),
+            ...(day.sleepHours === undefined ? {} : { sleepHours: day.sleepHours }),
+            ...(day.peakHrBpm === undefined ? {} : { peakHrBpm: day.peakHrBpm }),
+          }));
+          const heartRateProfile = {
+            ageYears: goals.ageYears,
+            restingHrBpm: goals.manualRestingHrBpm,
+            maxHrBpm: goals.manualMaxHrBpm,
+            splitModel: goals.hrSplitModel,
+            autoAdapt: goals.hrAutoAdapt,
+          };
+
           const response = yield* api.generate({
             date: args.date,
             householdEquipment,
             recentArchetypes,
+            recentSessions,
+            heartRateProfile,
+            ...(recentVitals.length > 0 ? { recentVitals } : {}),
             minutes: goals.targetSessionMinutes,
             ...(args.archetype === undefined ? {} : { archetype: args.archetype }),
+            ...(args.rideStyle === undefined ? {} : { rideStyle: args.rideStyle }),
             ...(args.constraintText === undefined ? {} : { constraintText: args.constraintText }),
             ...(seed === undefined ? {} : { seed }),
           });

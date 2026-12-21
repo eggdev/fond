@@ -1,0 +1,310 @@
+import type {
+  HeartRateProfile,
+  HeartRateSplitModel,
+  HeartRateZoneNumber,
+  ReadinessAssessment,
+  RecentVitalDay,
+  SessionHeartRatePrescription,
+  WeeklyZoneBudget,
+} from '@repo/workout/types/heart-rate';
+import * as HeartRate from '@repo/workout/types/heart-rate-math';
+import type {
+  ImpactLevel,
+  IntensityLevel,
+  RideClassStyle,
+  WorkoutArchetype,
+} from '@repo/workout/types/workout';
+
+export type RecentSessionSummary = {
+  readonly archetype: WorkoutArchetype;
+  readonly durationMinutes?: number;
+  readonly targetZone?: HeartRateZoneNumber;
+  readonly rideStyle?: RideClassStyle;
+};
+
+export type HeartRateSessionRecommendation = {
+  readonly archetype: WorkoutArchetype;
+  readonly rideStyle?: RideClassStyle;
+  readonly targetZone: HeartRateZoneNumber;
+  readonly maxIntensity?: IntensityLevel;
+  readonly maxImpact?: ImpactLevel;
+  readonly readiness: ReadinessAssessment;
+  readonly weeklyBudget: WeeklyZoneBudget;
+  readonly prescription: SessionHeartRatePrescription;
+};
+
+function inferSessionZone(session: RecentSessionSummary): HeartRateZoneNumber {
+  if (session.targetZone !== undefined) {
+    return session.targetZone;
+  }
+  if (session.archetype === 'flow_mobility' || session.rideStyle === 'recovery') {
+    return 1;
+  }
+  if (session.archetype === 'peloton_ride') {
+    if (
+      session.rideStyle === 'vo2_4x4' ||
+      session.rideStyle === 'intervals' ||
+      session.rideStyle === 'hills_and_sprints' ||
+      session.rideStyle === 'climbs'
+    ) {
+      return 4;
+    }
+    return 2;
+  }
+  if (session.archetype === 'posterior_conditioning') {
+    return 4;
+  }
+  return 2;
+}
+
+/** Computes the rolling 7-day polarized zone distribution (Z1-Z2 easy vs Z3 vs Z4-Z5 hard). */
+export function summarizeWeeklyZoneBudget(
+  recentSessions: ReadonlyArray<RecentSessionSummary>,
+  splitModel: HeartRateSplitModel = 'hybrid',
+): WeeklyZoneBudget {
+  const window = recentSessions.slice(-7);
+  let easyMinutes = 0;
+  let moderateMinutes = 0;
+  let hardMinutes = 0;
+  let zone2Sessions = 0;
+  let hardCardioSessions = 0;
+  let strengthSessions = 0;
+  let recoverySessions = 0;
+
+  for (const session of window) {
+    const mins = Math.max(10, Math.round(session.durationMinutes ?? 30));
+    const zone = inferSessionZone(session);
+    if (zone <= 2) {
+      easyMinutes += mins;
+    } else if (zone === 3) {
+      moderateMinutes += mins;
+    } else {
+      easyMinutes += Math.round(mins * 0.4);
+      hardMinutes += Math.round(mins * 0.6);
+    }
+
+    if (session.archetype === 'lower_strength' || session.archetype === 'upper_push_pull') {
+      strengthSessions += 1;
+    } else if (session.archetype === 'flow_mobility' || session.rideStyle === 'recovery') {
+      recoverySessions += 1;
+    } else if (zone >= 4) {
+      hardCardioSessions += 1;
+    } else {
+      zone2Sessions += 1;
+    }
+  }
+
+  const totalMinutes = easyMinutes + moderateMinutes + hardMinutes;
+  const easyPct = totalMinutes > 0 ? Math.round((easyMinutes / totalMinutes) * 100) : 80;
+  const hardPct = totalMinutes > 0 ? Math.round((hardMinutes / totalMinutes) * 100) : 0;
+  const targetEasyPct = splitModel === 'cardio_first' ? 80 : 78;
+
+  const summary =
+    totalMinutes === 0
+      ? 'Start your week with Zone 2 aerobic base or balanced strength.'
+      : `${easyPct}% easy (Z1-Z2) · ${hardPct}% hard (Z4-Z5) across ${window.length} recent sessions.`;
+
+  return {
+    easyMinutes,
+    moderateMinutes,
+    hardMinutes,
+    totalMinutes,
+    easyPct,
+    hardPct,
+    targetEasyPct,
+    zone2Sessions,
+    hardCardioSessions,
+    strengthSessions,
+    recoverySessions,
+    summary,
+  };
+}
+
+type SplitTargets = {
+  readonly strength: number;
+  readonly zone2: number;
+  readonly hardCardio: number;
+};
+
+function targetsForSplit(split: HeartRateSplitModel): SplitTargets {
+  if (split === 'cardio_first') {
+    return { strength: 1, zone2: 3, hardCardio: 1 };
+  }
+  if (split === 'strength_first') {
+    return { strength: 3, zone2: 2, hardCardio: 0 };
+  }
+  return { strength: 2, zone2: 2, hardCardio: 1 };
+}
+
+function pickStrengthArchetype(lastArch: WorkoutArchetype | undefined): WorkoutArchetype {
+  return lastArch === 'lower_strength' ? 'upper_push_pull' : 'lower_strength';
+}
+
+function chooseGreenSession(
+  recentSessions: ReadonlyArray<RecentSessionSummary>,
+  budget: WeeklyZoneBudget,
+  splitModel: HeartRateSplitModel,
+  hasBike: boolean,
+): {
+  readonly archetype: WorkoutArchetype;
+  readonly rideStyle?: RideClassStyle;
+  readonly targetZone: HeartRateZoneNumber;
+  readonly rationale: string;
+} {
+  const targets = targetsForSplit(splitModel);
+  const last = recentSessions.at(-1);
+  const lastArch = last?.archetype;
+  const lastZone = last ? inferSessionZone(last) : undefined;
+  const lastWasHardOrLegs =
+    lastArch === 'lower_strength' || (lastZone !== undefined && lastZone >= 4);
+
+  if (hasBike && budget.zone2Sessions < targets.zone2 && lastArch !== 'peloton_ride') {
+    return {
+      archetype: 'peloton_ride',
+      rideStyle: 'zone2_base',
+      targetZone: 2,
+      rationale:
+        'Zone 2 aerobic base builds mitochondrial capacity with near-zero strength interference.',
+    };
+  }
+
+  if (
+    budget.hardCardioSessions < targets.hardCardio &&
+    !lastWasHardOrLegs &&
+    budget.easyPct >= 72
+  ) {
+    return hasBike
+      ? {
+          archetype: 'peloton_ride',
+          rideStyle: 'vo2_4x4',
+          targetZone: 4,
+          rationale:
+            'Weekly high-intensity stimulus (4x4 Z4-Z5 intervals) spaced away from lower-body strength.',
+        }
+      : {
+          archetype: 'posterior_conditioning',
+          targetZone: 4,
+          rationale:
+            'Weekly high-intensity conditioning stimulus spaced away from lower-body strength.',
+        };
+  }
+
+  if (budget.strengthSessions < targets.strength) {
+    return {
+      archetype: pickStrengthArchetype(lastArch),
+      targetZone: 2,
+      rationale:
+        'Balanced strength session paced by HR recovery (start next set once HR dips into Zone 2).',
+    };
+  }
+
+  if (hasBike && lastArch !== 'peloton_ride') {
+    return {
+      archetype: 'peloton_ride',
+      rideStyle: 'zone2_base',
+      targetZone: 2,
+      rationale: 'Weekly strength & hard goals met — adding low-fatigue Zone 2 aerobic volume.',
+    };
+  }
+
+  return {
+    archetype: 'flow_mobility',
+    targetZone: 1,
+    rationale: 'Active Zone 1 mobility keeps your streak moving while aiding recovery.',
+  };
+}
+
+/**
+ * Recommends today's optimal archetype, ride style, and Karvonen HR target zone
+ * using daily HRV/RHR readiness, rolling 7-day 80/20 zone budget, and concurrent-training spacing.
+ */
+export function recommendHeartRateSession(options: {
+  readonly profile: HeartRateProfile;
+  readonly vitals?: ReadonlyArray<RecentVitalDay>;
+  readonly recentSessions?: ReadonlyArray<RecentSessionSummary>;
+  readonly hasBike: boolean;
+}): HeartRateSessionRecommendation {
+  const zones = HeartRate.computeKarvonenZones(options.profile);
+  const readiness = HeartRate.assessDailyReadiness(options.vitals ?? []);
+  const recent = options.recentSessions ?? [];
+  const weeklyBudget = summarizeWeeklyZoneBudget(recent, options.profile.splitModel);
+
+  const z1 = HeartRate.getZoneBand(zones, 1);
+  const z2 = HeartRate.getZoneBand(zones, 2);
+
+  if (options.profile.autoAdapt && readiness.level === 'red') {
+    const archetype: WorkoutArchetype =
+      options.hasBike && recent.at(-1)?.archetype === 'flow_mobility'
+        ? 'peloton_ride'
+        : 'flow_mobility';
+    const rideStyle: RideClassStyle | undefined =
+      archetype === 'peloton_ride' ? 'recovery' : undefined;
+    return {
+      archetype,
+      ...(rideStyle === undefined ? {} : { rideStyle }),
+      targetZone: 1,
+      maxIntensity: 1,
+      maxImpact: 'none',
+      readiness,
+      weeklyBudget,
+      prescription: {
+        targetZone: 1,
+        zoneName: z1.name,
+        minBpm: z1.minBpm,
+        maxBpm: z1.maxBpm,
+        readiness: 'red',
+        rationale: readiness.rationale,
+      },
+    };
+  }
+
+  if (options.profile.autoAdapt && readiness.level === 'amber') {
+    const useZone2Bike = options.hasBike && recent.at(-1)?.archetype !== 'peloton_ride';
+    const archetype: WorkoutArchetype = useZone2Bike ? 'peloton_ride' : 'upper_push_pull';
+    const rideStyle: RideClassStyle | undefined = useZone2Bike ? 'zone2_base' : undefined;
+    return {
+      archetype,
+      ...(rideStyle === undefined ? {} : { rideStyle }),
+      targetZone: 2,
+      maxIntensity: 2,
+      maxImpact: 'low',
+      readiness,
+      weeklyBudget,
+      prescription: {
+        targetZone: 2,
+        zoneName: z2.name,
+        minBpm: z2.minBpm,
+        maxBpm: z2.maxBpm,
+        readiness: 'amber',
+        rationale: readiness.rationale,
+        recoveryRestCeilingBpm: z2.maxBpm,
+      },
+    };
+  }
+
+  const pick = chooseGreenSession(
+    recent,
+    weeklyBudget,
+    options.profile.splitModel,
+    options.hasBike,
+  );
+  const band = HeartRate.getZoneBand(zones, pick.targetZone);
+  return {
+    archetype: pick.archetype,
+    ...(pick.rideStyle === undefined ? {} : { rideStyle: pick.rideStyle }),
+    targetZone: pick.targetZone,
+    readiness,
+    weeklyBudget,
+    prescription: {
+      targetZone: pick.targetZone,
+      zoneName: band.name,
+      minBpm: band.minBpm,
+      maxBpm: band.maxBpm,
+      readiness: readiness.level,
+      rationale: pick.rationale,
+      ...(pick.archetype === 'lower_strength' || pick.archetype === 'upper_push_pull'
+        ? { recoveryRestCeilingBpm: z2.maxBpm }
+        : {}),
+    },
+  };
+}

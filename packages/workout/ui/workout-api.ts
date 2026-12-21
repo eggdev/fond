@@ -1,7 +1,9 @@
+import type { HeartRateProfileInput, RecentVitalDay } from '@repo/workout/types/heart-rate';
 import type { BasePoses, MotionFile } from '@repo/workout/types/mannequin-core';
 import type {
   HouseholdEquipment,
   PlaybackStep,
+  RideClassStyle,
   SessionPlan,
   WorkoutArchetype,
 } from '@repo/workout/types/workout';
@@ -18,9 +20,13 @@ export type WorkoutGenerateRequest = {
   readonly householdEquipment: HouseholdEquipment;
   readonly recentExerciseIds?: ReadonlyArray<string>;
   readonly recentArchetypes?: ReadonlyArray<WorkoutArchetype>;
+  readonly recentSessions?: ReadonlyArray<unknown>;
   readonly archetype?: WorkoutArchetype;
+  readonly rideStyle?: RideClassStyle;
   readonly minutes?: number;
   readonly constraintText?: string;
+  readonly heartRateProfile?: HeartRateProfileInput;
+  readonly recentVitals?: ReadonlyArray<RecentVitalDay>;
   readonly seed?: number;
 };
 

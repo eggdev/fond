@@ -1,6 +1,7 @@
 import * as WorkoutModel from '@features/workout/model/workout';
 import type { DerivedWorkoutView } from '@features/workout/model/workout-derive';
 import * as Helpers from '@features/workout/model/workout-helpers';
+import { nativeHeartRateSettingsCard } from '@features/workout/native/hr-settings-card';
 import { nativeWeightSheet } from '@features/workout/native/weight-sheet';
 import * as NativeTokens from '@repo/design-system/ui/native-tokens';
 import * as NativeAlert from '@repo/design-system/ui/native/alert';
@@ -493,13 +494,17 @@ export function nativeSettingsTab<M>(
                   ),
                 h.view
                   .style({ flex: 1, gap: m.spacing * 4 })
-                  .children(renderGoalsSection(h, model, derived, mapMsg)),
+                  .children(
+                    nativeHeartRateSettingsCard(h, model, derived, mapMsg),
+                    renderGoalsSection(h, model, derived, mapMsg),
+                  ),
               )
           : h.view
               .style({ gap: m.spacing * 5 })
               .children(
                 renderAppleHealthCard(h, model, mapMsg),
                 renderPersonalMetrics(h, model, mapMsg),
+                nativeHeartRateSettingsCard(h, model, derived, mapMsg),
                 renderGoalsSection(h, model, derived, mapMsg),
               ),
       ),

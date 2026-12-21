@@ -102,3 +102,39 @@ test('POST /api/workout/generate and POST /api/workout/adjust handle calf sorene
   expect(shortPayload.plan.title).toContain('Shortened');
   expect(shortPayload.steps.length).toBeGreaterThan(3);
 });
+
+test('POST /api/workout/generate returns Karvonen HR prescription and Zone 2 / 4x4 step targets', async () => {
+  const z2 = await invokeRoute(WorkoutRoutes.generateHandler, '/api/workout/generate', {
+    date: '2026-12-21',
+    archetype: 'peloton_ride',
+    rideStyle: 'zone2_base',
+    minutes: 30,
+    seed: 11,
+    heartRateProfile: { ageYears: 34, restingHrBpm: 54, maxHrBpm: 184, splitModel: 'hybrid' },
+  });
+  expect(z2.status).toBe(200);
+  const z2Json = z2.json as {
+    plan: { hrPrescription?: { targetZone: number; minBpm: number; maxBpm: number } };
+    steps: { title: string; targetHrZone?: number; targetHrBpm?: [number, number] }[];
+  };
+  expect(z2Json.plan.hrPrescription?.targetZone).toBe(2);
+  expect(z2Json.plan.hrPrescription?.minBpm).toBe(132);
+  expect(z2Json.plan.hrPrescription?.maxBpm).toBe(145);
+  expect(z2Json.steps.some((s) => s.targetHrZone === 2 && s.targetHrBpm?.[0] === 132)).toBe(true);
+
+  const vo2 = await invokeRoute(WorkoutRoutes.generateHandler, '/api/workout/generate', {
+    date: '2026-12-21',
+    archetype: 'peloton_ride',
+    rideStyle: 'vo2_4x4',
+    minutes: 35,
+    seed: 11,
+    heartRateProfile: { ageYears: 34, restingHrBpm: 54, maxHrBpm: 184, splitModel: 'hybrid' },
+  });
+  expect(vo2.status).toBe(200);
+  const vo2Json = vo2.json as {
+    plan: { hrPrescription?: { targetZone: number } };
+    steps: { targetHrZone?: number; targetHrBpm?: [number, number] }[];
+  };
+  expect(vo2Json.plan.hrPrescription?.targetZone).toBe(4);
+  expect(vo2Json.steps.some((s) => s.targetHrZone === 5 && s.targetHrBpm?.[1] === 184)).toBe(true);
+});

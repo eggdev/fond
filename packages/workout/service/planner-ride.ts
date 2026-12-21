@@ -1,6 +1,8 @@
 import type { SanitizedLibrary } from '@repo/workout/service/library';
 import * as LibraryFilter from '@repo/workout/service/library-filter';
 import * as PlannerTiming from '@repo/workout/service/planner-timing';
+import type { HeartRateZoneBand } from '@repo/workout/types/heart-rate';
+import * as HeartRate from '@repo/workout/types/heart-rate-math';
 import { PlanningError } from '@repo/workout/types/planning-error';
 import type {
   HouseholdEquipment,
@@ -208,8 +210,69 @@ function buildRecoverySegments(mainBudget: number): RideSegment[] {
   ];
 }
 
+function buildZone2BaseSegments(mainBudget: number): RideSegment[] {
+  const blocks = Math.max(2, Math.min(4, Math.floor(mainBudget / 240)));
+  const blockS = Math.floor(mainBudget / blocks);
+  const remainder = mainBudget - blockS * blocks;
+  const segments: RideSegment[] = [];
+  for (let i = 0; i < blocks; i++) {
+    const isRolling = i % 2 === 1;
+    segments.push({
+      type: isRolling ? 'climb' : 'flat',
+      position: 'seated',
+      seconds: blockS + (i === blocks - 1 ? remainder : 0),
+      cadenceRpm: isRolling ? [76, 86] : [84, 94],
+      resistance: isRolling ? [36, 44] : [30, 38],
+      effort: 'easy',
+      note: isRolling
+        ? 'Zone 2 aerobic base — steady seated climb, stay conversational.'
+        : 'Zone 2 aerobic base — smooth nasal breathing, avoid drifting into Zone 3.',
+    });
+  }
+  return segments;
+}
+
+function buildVo24x4Segments(mainBudget: number): RideSegment[] {
+  // Norwegian 4x4: 3-4 sustained Zone 4-5 intervals with active Zone 1-2 spin recovery.
+  let rounds = 2;
+  if (mainBudget >= 1440) {
+    rounds = 4;
+  } else if (mainBudget >= 960) {
+    rounds = 3;
+  }
+  const workS = Math.min(240, Math.max(150, Math.floor((mainBudget * 0.56) / rounds)));
+  const recS = Math.min(180, Math.max(90, Math.floor((mainBudget - workS * rounds) / rounds)));
+  const segments: RideSegment[] = [];
+  for (let i = 0; i < rounds; i++) {
+    const isStandingFinish = i === rounds - 1;
+    segments.push(
+      {
+        type: 'climb',
+        position: isStandingFinish ? 'standing' : 'seated',
+        seconds: workS,
+        cadenceRpm: isStandingFinish ? [70, 82] : [85, 98],
+        resistance: isStandingFinish ? [48, 58] : [42, 52],
+        effort: 'hard',
+        note: `VO2max interval ${i + 1} of ${rounds} — build steadily into Zone 4-5 and hold.`,
+      },
+      {
+        type: 'recovery',
+        position: 'seated',
+        seconds: recS,
+        cadenceRpm: [74, 86],
+        resistance: [20, 28],
+        effort: 'easy',
+        note: 'Active recovery spin — bring heart rate back down to Zone 1-2 before the next interval.',
+      },
+    );
+  }
+  return segments;
+}
+
 function buildRideMainSegments(style: RideClassStyle, mainBudget: number): RideSegment[] {
   return Match.value(style).pipe(
+    Match.when('zone2_base', (): RideSegment[] => buildZone2BaseSegments(mainBudget)),
+    Match.when('vo2_4x4', (): RideSegment[] => buildVo24x4Segments(mainBudget)),
     Match.when('intervals', (): RideSegment[] => buildIntervalSegments(mainBudget)),
     Match.when('climbs', (): RideSegment[] => buildClimbSegments(mainBudget)),
     Match.when('hills_and_sprints', (): RideSegment[] => buildHillsAndSprintsSegments(mainBudget)),
@@ -219,12 +282,40 @@ function buildRideMainSegments(style: RideClassStyle, mainBudget: number): RideS
   );
 }
 
+function rideTitleForStyle(style: RideClassStyle): string {
+  if (style === 'zone2_base') {
+    return 'Zone 2 Aerobic Base Ride';
+  }
+  if (style === 'vo2_4x4') {
+    return '4x4 VO2max Interval Ride';
+  }
+  return `Peloton ${style.replaceAll('_', ' ')} Ride`;
+}
+
+function annotateSegmentHr(
+  seg: RideSegment,
+  effectiveStyle: RideClassStyle,
+  zones?: ReadonlyArray<HeartRateZoneBand>,
+): RideSegment {
+  const targetHrZone = HeartRate.zoneForRideSegment(seg.type, seg.effort, effectiveStyle);
+  if (!zones || zones.length === 0) {
+    return { ...seg, targetHrZone };
+  }
+  const band = HeartRate.getZoneBand(zones, targetHrZone);
+  return {
+    ...seg,
+    targetHrZone,
+    targetHrBpm: [band.minBpm, band.maxBpm],
+  };
+}
+
 export function buildRideBlock(
   library: SanitizedLibrary,
   equipment: HouseholdEquipment,
   style: RideClassStyle,
   targetRideSeconds: number,
   constraints: { readonly maxIntensity?: IntensityLevel },
+  hrZones?: ReadonlyArray<HeartRateZoneBand>,
 ): Effect.Effect<RideBlock, PlanningError> {
   return Effect.gen(function* () {
     const bikeEx = library.byId.get('bike-erg') ?? library.byId.get('bike');
@@ -245,7 +336,7 @@ export function buildRideBlock(
     const coolDownS = Math.max(120, Math.min(180, Math.round(targetRideSeconds * 0.14)));
     const mainBudget = Math.max(180, targetRideSeconds - warmUpS - coolDownS);
 
-    const segments: RideSegment[] = [
+    const rawSegments: RideSegment[] = [
       {
         type: 'warm_up',
         position: 'seated',
@@ -253,7 +344,7 @@ export function buildRideBlock(
         cadenceRpm: [80, 95],
         resistance: [22, 32],
         effort: 'easy',
-        note: 'Easy spin to warm up the legs and find a smooth pedal stroke.',
+        note: 'Easy spin to warm up the legs and bring heart rate into Zone 1-2.',
       },
       ...buildRideMainSegments(effectiveStyle, mainBudget),
       {
@@ -263,14 +354,15 @@ export function buildRideBlock(
         cadenceRpm: [75, 88],
         resistance: [20, 28],
         effort: 'easy',
-        note: 'Spin easy to lower your heart rate before stepping off the bike.',
+        note: 'Spin easy to lower your heart rate into Zone 1 before stepping off the bike.',
       },
     ];
+    const segments = rawSegments.map((seg) => annotateSegmentHr(seg, effectiveStyle, hrZones));
 
     return {
       id: 'main-ride',
       kind: 'ride',
-      title: `Peloton ${effectiveStyle.replaceAll('_', ' ')} Ride`,
+      title: rideTitleForStyle(effectiveStyle),
       exerciseId: bikeEx.id,
       rideStyle: effectiveStyle,
       segments,

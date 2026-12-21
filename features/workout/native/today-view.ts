@@ -2,6 +2,7 @@ import * as WorkoutModel from '@features/workout/model/workout';
 import type { DerivedWorkoutView } from '@features/workout/model/workout-derive';
 import * as Helpers from '@features/workout/model/workout-helpers';
 import { nativeAdjustSheet } from '@features/workout/native/adjust-sheet';
+import * as HrTodayCard from '@features/workout/native/hr-today-card';
 import { nativeMannequinStage } from '@features/workout/native/mannequin-stage';
 import * as NativeMotion from '@repo/design-system/ui/native-motion';
 import * as NativeTokens from '@repo/design-system/ui/native-tokens';
@@ -370,6 +371,7 @@ function renderDesktopToday<M>(
                 mapMsg,
               ),
             renderHoveringWorkoutCard(h, model, derived, true, mapMsg),
+            HrTodayCard.nativeHeartRateTodayCard(h, model, derived, mapMsg),
           ),
         ),
       h.view
@@ -487,6 +489,7 @@ export function nativeTodayTab<M>(
                   mapMsg,
                 ),
               ),
+          HrTodayCard.nativeHeartRateTodayCard(h, model, derived, mapMsg),
         ),
         renderPhaseSections(h, derived, mapMsg),
       ),
@@ -518,6 +521,7 @@ export function nativeTodayTab<M>(
                 label: Helpers.formatPhaseLabel(selectedStep.blockKind),
               }),
               badge(h, { variant: 'outline', label: Helpers.formatStepTarget(selectedStep) }),
+              HrTodayCard.nativeStepHrBadge(h, selectedStep),
             ),
             nativeMannequinStage(h, { step: selectedStep, paused: false }),
             h.view

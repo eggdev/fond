@@ -350,11 +350,14 @@ export const generateRoute = ContractRoute.route('workout/generate', {
     householdEquipment: 'object?',
     recentSessions: 'array?',
     archetype: 'string?',
+    rideStyle: 'string?',
     minutes: 'number?',
     constraintText: 'string?',
+    heartRateProfile: 'object?',
+    recentVitals: 'array?',
     seed: 'number?',
   },
-  says: 'The workout planner generates a cohesive session plan and compiled playback steps.',
+  says: 'The workout planner generates a cohesive HR-guided session plan and compiled playback steps.',
 });
 
 export const adjustRoute = ContractRoute.route('workout/adjust', {
