@@ -1,6 +1,5 @@
 import * as WorkoutModel from '@features/workout/model/workout';
 import * as WorkoutDerive from '@features/workout/model/workout-derive';
-import { coachCreatorView } from '@features/workout/web/coach-creator-view';
 import { gearView } from '@features/workout/web/gear-view';
 import { playerView } from '@features/workout/web/player-view';
 import { webQuickActionsModal } from '@features/workout/web/quick-actions-modal';
@@ -20,9 +19,6 @@ function renderActiveWebView(
   }
   if (model.viewMode === 'gear') {
     return gearView(h, model, derived, identityMessage);
-  }
-  if (model.viewMode === 'coach') {
-    return coachCreatorView(h, model, identityMessage);
   }
   return todayView(h, model, derived, identityMessage);
 }

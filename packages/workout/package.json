@@ -7,11 +7,7 @@
     "@repo/access": "workspace:*",
     "@repo/identity": "workspace:*",
     "@repo/sync": "workspace:*",
-    "effect": "4.2.0",
-    "three": "^0.187.0"
-  },
-  "devDependencies": {
-    "@types/three": "^0.187.0"
+    "effect": "4.2.0"
   },
   "nx": {
     "tags": [
