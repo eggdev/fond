@@ -1,4 +1,4 @@
-import { existsSync } from 'node:fs';
+import { existsSync, realpathSync } from 'node:fs';
 import path from 'node:path';
 
 import * as Git from '@/git';
@@ -7,6 +7,14 @@ import type { TicketStore } from '@/tickets/store';
 import * as BranchPrefix from '@/worktree/branch-prefix';
 import * as GitBackend from '@/worktree/git-backend';
 import * as Prune from '@/worktree/prune';
+
+function canonicalPath(target: string): string {
+  try {
+    return realpathSync(target);
+  } catch {
+    return path.resolve(target);
+  }
+}
 
 /** What a removal or a kept worktree writes to the dispatch log. */
 type Finished = { kind: 'remove' | 'keep'; ticket: string; phase: string; reason: string };
@@ -64,13 +72,13 @@ export async function removeFinished(input: {
     }
     const at = { ticket: id, phase: 'deploy' };
     const keep = (reason: string) => lines.push({ kind: 'keep', ...at, reason });
-    if (Prune.holds(folder, cwd)) {
+    if (Prune.holds(canonicalPath(folder), canonicalPath(cwd))) {
       keep(`${folder} stays: this command runs inside it.`);
       continue;
     }
     const records = await backend.list();
     const record = records.find(
-      (candidate) => path.resolve(candidate.path) === path.resolve(folder),
+      (candidate) => canonicalPath(candidate.path) === canonicalPath(folder),
     );
     if (!record) {
       keep(`${folder} stays: it is not a worktree of the project.`);

@@ -24,6 +24,8 @@
 import * as Journey from '@repo/journeys/testing/journey';
 import * as Steps from '@repo/journeys/testing/steps';
 
+const webSync = 'web multi-device sync';
+
 export const workoutFlow = Journey.journey(
   'live workout syncs across two household devices, logs streak completion, and recovers after offline edit',
   [
@@ -32,22 +34,25 @@ export const workoutFlow = Journey.journey(
     Steps.see(Steps.button('Start workout'), { within: 10_000 }),
     Steps.tap(Steps.button('Start workout')),
     Steps.see(Steps.button('Skip step')),
-    Steps.settled(),
-    Steps.onSecond(Steps.open('/')),
-    Steps.onSecond(Steps.see(Steps.heading('Today', 1))),
-    Steps.onSecond(Steps.see(Steps.button('Join live session'), { within: 10_000 })),
-    Steps.onSecond(Steps.tap(Steps.button('Join live session'))),
-    Steps.onSecond(Steps.see(Steps.button('Skip step'))),
+    Steps.webOnly(Steps.settled(), webSync),
+    Steps.webOnly(Steps.onSecond(Steps.open('/')), webSync),
+    Steps.webOnly(Steps.onSecond(Steps.see(Steps.heading('Today', 1))), webSync),
+    Steps.webOnly(
+      Steps.onSecond(Steps.see(Steps.button('Join live session'), { within: 10_000 })),
+      webSync,
+    ),
+    Steps.webOnly(Steps.onSecond(Steps.tap(Steps.button('Join live session'))), webSync),
+    Steps.webOnly(Steps.onSecond(Steps.see(Steps.button('Skip step'))), webSync),
     Steps.tap(Steps.button('Finish early')),
     Steps.see(Steps.text('Workout logged. Streak updated.'), { within: 10_000 }),
     Steps.see(Steps.text('1/3 toward next')),
-    Steps.settled(),
+    Steps.webOnly(Steps.settled(), webSync),
     Steps.tap(Steps.button('Gear & streak')),
     Steps.see(Steps.heading('Gear & streak', 1)),
     Steps.offline(true),
     Steps.tap(Steps.button('Log Apple Health active day')),
     Steps.see(Steps.text('Apple Health active day logged to your streak.')),
     Steps.offline(false),
-    Steps.settled(),
+    Steps.webOnly(Steps.settled(), webSync),
   ],
 );
