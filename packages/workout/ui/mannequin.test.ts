@@ -2,6 +2,7 @@ import { expect, test } from 'bun:test';
 
 import * as FitnessFiles from '@repo/workout/runtime/fitness-files.server';
 import type { BasePoses, MotionFile } from '@repo/workout/types/mannequin-core';
+import * as MannequinBreath from '@repo/workout/ui/mannequin-breath';
 import * as MannequinClips from '@repo/workout/ui/mannequin-clips';
 import * as FigureGeometry from '@repo/workout/ui/mannequin-figure-geometry';
 import * as FigureRender from '@repo/workout/ui/mannequin-figure-render';
@@ -9,6 +10,7 @@ import * as RideTrack from '@repo/workout/ui/mannequin-ride-track';
 import * as Skeleton from '@repo/workout/ui/mannequin-skeleton';
 import * as MannequinSvg from '@repo/workout/ui/mannequin-svg';
 import * as Timeline from '@repo/workout/ui/mannequin-timeline';
+import * as Vec from '@repo/workout/ui/mannequin-vec';
 import { Effect } from 'effect';
 
 test('mannequin engine builds a timeline frame and renders valid SVG for a real motion clip', async () => {
@@ -117,4 +119,59 @@ test('clip framing dead zone keeps body and floor fixed across a full leg-kick c
       expect(Math.abs(frame.scale - firstScale)).toBeLessThan(0.01);
     }
   }
+});
+
+test('stabilized IK eliminates knee and elbow pole-flip jumps on downward-dog-to-high-plank', async () => {
+  const catalog = await Effect.runPromise(FitnessFiles.loadFitnessCatalog());
+  const motionRaw = await Effect.runPromise(
+    FitnessFiles.loadMotionById('downward-dog-to-high-plank'),
+  );
+  const basePoses = (catalog.basePoses as { poses: BasePoses }).poses;
+  const clip = MannequinClips.createClip(motionRaw as MotionFile, basePoses, {
+    mode: 'reps',
+    side: 'both',
+  });
+
+  let prev = clip.poseAt(0);
+  let maxKneeStep = 0;
+  let maxElbowStep = 0;
+  for (let ms = 10; ms <= 2000; ms += 10) {
+    const next = clip.poseAt(ms / 1000);
+    maxKneeStep = Math.max(
+      maxKneeStep,
+      Vec.length(Vec.sub(next.knee_l, prev.knee_l)),
+      Vec.length(Vec.sub(next.knee_r, prev.knee_r)),
+    );
+    maxElbowStep = Math.max(
+      maxElbowStep,
+      Vec.length(Vec.sub(next.elbow_l, prev.elbow_l)),
+      Vec.length(Vec.sub(next.elbow_r, prev.elbow_r)),
+    );
+    prev = next;
+  }
+  expect(maxKneeStep).toBeLessThan(0.03);
+  expect(maxElbowStep).toBeLessThan(0.03);
+});
+
+test('breath and coaching analyzer derives grip modes, anchors, and inhale/brace/exhale cycle', async () => {
+  const catalog = await Effect.runPromise(FitnessFiles.loadFitnessCatalog());
+  const squatRaw = await Effect.runPromise(FitnessFiles.loadMotionById('dumbbell-front-squat'));
+  const basePoses = (catalog.basePoses as { poses: BasePoses }).poses;
+  const clip = MannequinClips.createClip(squatRaw as MotionFile, basePoses, {
+    mode: 'reps',
+    side: 'both',
+  });
+
+  const meta = MannequinBreath.analyzeClipCoaching(clip, {
+    isRide: false,
+    motionId: 'dumbbell-front-squat',
+  });
+  expect(meta.hasDumbbells).toBe(true);
+  expect(meta.handPose).toBe('grip');
+  expect(meta.plantedAnchors).toContain('ankle_l');
+
+  const repS = clip.repS || clip.spanS || 2.6;
+  expect(MannequinBreath.sampleBreathState(clip, repS * 0.2, false).phase).toBe('inhale');
+  expect(MannequinBreath.sampleBreathState(clip, repS * 0.5, false).phase).toBe('brace');
+  expect(MannequinBreath.sampleBreathState(clip, repS * 0.8, false).phase).toBe('exhale');
 });

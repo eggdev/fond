@@ -50,10 +50,41 @@ function shiftUp(pose: Pose, dy: number): void {
   }
 }
 
+function smooth01(value: number): number {
+  const s = Vec.clamp(value, 0, 1);
+  return s * s * (3 - 2 * s);
+}
+
+function stableBendPole(
+  a: Pose,
+  b: Pose,
+  [root, middle, end]: readonly [JointName, NonRootJointName, NonRootJointName],
+  isArm: boolean,
+): Vec3 {
+  const bendOf = (p: Pose): Vec3 => {
+    const u = Vec.normalize(Vec.sub(p[end], p[root]));
+    if (!u) {
+      return [0, 0, 0];
+    }
+    const m = Vec.sub(p[middle], p[root]);
+    return Vec.sub(m, Vec.scale(u, Vec.dot(m, u)));
+  };
+  const ba = bendOf(a);
+  const bb = bendOf(b);
+  const better = Vec.length(ba) >= Vec.length(bb) ? ba : bb;
+  const norm = Vec.normalize(better);
+  if (norm && Vec.length(better) > 0.015) {
+    return norm;
+  }
+  const fwd = Skeleton.bodyForward(a);
+  return isArm ? Vec.scale(fwd, -1) : fwd;
+}
+
 function moveLimbEnd(
   pose: Pose,
   [root, middle, end]: readonly [JointName, NonRootJointName, NonRootJointName],
   target: Vec3,
+  refPole?: Vec3,
 ): void {
   const l1 = Skeleton.BONE_LENGTH[middle];
   const l2 = Skeleton.BONE_LENGTH[end];
@@ -64,9 +95,15 @@ function moveLimbEnd(
   }
   const dist = Vec.clamp(Vec.length(toTarget), Math.abs(l1 - l2) + 1e-4, l1 + l2 - 1e-4);
   const bend = Vec.sub(pose[middle], pose[root]);
-  const pole =
-    Vec.normalize(Vec.sub(bend, Vec.scale(u, Vec.dot(bend, u)))) ??
+  const p = Vec.sub(bend, Vec.scale(u, Vec.dot(bend, u)));
+  const pLen = Vec.length(p);
+  const fallback =
+    (refPole ? Vec.normalize(Vec.sub(refPole, Vec.scale(u, Vec.dot(refPole, u)))) : null) ??
     Vec.perpendicularToward(u, Skeleton.bodyForward(pose));
+  const pNorm = pLen > 1e-5 ? Vec.scale(p, 1 / pLen) : fallback;
+  const aligned = Vec.dot(pNorm, fallback) < -0.6 ? fallback : pNorm;
+  const pole =
+    Vec.normalize(Vec.lerpVec(fallback, aligned, smooth01((pLen - 0.002) / 0.018))) ?? fallback;
   const along = (l1 * l1 - l2 * l2 + dist * dist) / (2 * dist);
   const out = Math.sqrt(Math.max(0, l1 * l1 - along * along));
   pose[middle] = Vec.add(Vec.add(pose[root], Vec.scale(u, along)), Vec.scale(pole, out));
@@ -86,17 +123,20 @@ function toeForAnkle(end: PinJoint): 'toe_l' | 'toe_r' | null {
   return null;
 }
 
-function placeLimbEnd(pose: Pose, end: LimbEndJoint, target: Vec3): void {
+function placeLimbEnd(pose: Pose, end: LimbEndJoint, target: Vec3, refA: Pose, refB: Pose): void {
   if (end === 'toe_l' || end === 'toe_r') {
     const ankle: PinJoint = end === 'toe_l' ? 'ankle_l' : 'ankle_r';
     const foot = Vec.sub(pose[end], pose[ankle]);
-    moveLimbEnd(pose, PIN_CHAINS[ankle], Vec.sub(target, foot));
+    const pole = stableBendPole(refA, refB, PIN_CHAINS[ankle], false);
+    moveLimbEnd(pose, PIN_CHAINS[ankle], Vec.sub(target, foot), pole);
     pose[end] = Vec.add(pose[ankle], foot);
     return;
   }
   const toe = toeForAnkle(end);
   const foot = toe ? Vec.sub(pose[toe], pose[end]) : null;
-  moveLimbEnd(pose, PIN_CHAINS[end], target);
+  const isArm = end === 'hand_l' || end === 'hand_r';
+  const pole = stableBendPole(refA, refB, PIN_CHAINS[end], isArm);
+  moveLimbEnd(pose, PIN_CHAINS[end], target, pole);
   if (toe && foot) {
     pose[toe] = Vec.add(pose[end], foot);
   }
@@ -183,7 +223,7 @@ function blendInWorld(a: Pose, b: Pose, w: number, world: PropWorld): Pose {
     const end = planted[i];
     const target = targets[i];
     if (end && target) {
-      placeLimbEnd(out, end, target);
+      placeLimbEnd(out, end, target, a, b);
     }
   }
   for (const end of LIMB_ENDS) {
@@ -192,7 +232,7 @@ function blendInWorld(a: Pose, b: Pose, w: number, world: PropWorld): Pose {
     }
     const below = -Skeleton.clearanceOf(out, end, world);
     if (below > 0) {
-      placeLimbEnd(out, end, Vec.add(out[end], [0, below, 0]));
+      placeLimbEnd(out, end, Vec.add(out[end], [0, below, 0]), a, b);
     }
   }
   const clearance = Skeleton.floorClearance(out, world);
@@ -224,12 +264,12 @@ export function blendOnFloor(
   const out = blendPoses(a, b, w);
   shiftUp(out, lift - lowestClearance(out, planted.length > 0 ? planted : Skeleton.JOINTS));
   for (const end of planted) {
-    placeLimbEnd(out, end, Vec.lerpVec(a[end], b[end], w));
+    placeLimbEnd(out, end, Vec.lerpVec(a[end], b[end], w), a, b);
   }
   for (const end of LIMB_ENDS) {
     const below = Skeleton.CONTACT_RADIUS[end] - out[end][1];
     if (below > 0) {
-      placeLimbEnd(out, end, Vec.add(out[end], [0, below, 0]));
+      placeLimbEnd(out, end, Vec.add(out[end], [0, below, 0]), a, b);
     }
   }
   const clearance = Skeleton.floorClearance(out);
