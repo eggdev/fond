@@ -1,4 +1,5 @@
 import type { Pose, Vec2, Vec3 } from '@repo/workout/types/mannequin-core';
+import type { StageDrawingContext } from '@repo/workout/ui/art-stage-context';
 import type { StageProjection, StageThemeColors } from '@repo/workout/ui/art-stage-env';
 import * as StageFigure from '@repo/workout/ui/art-stage-figure';
 import * as Skeleton from '@repo/workout/ui/mannequin-skeleton';
@@ -56,7 +57,7 @@ function buildTorsoSections(
 }
 
 function traceSmoothRibbonContour(
-  ctx: CanvasRenderingContext2D,
+  ctx: StageDrawingContext,
   sections: ReadonlyArray<SculptSection2D>,
   normal2D: Vec2,
   padPx: number,
@@ -116,7 +117,7 @@ function traceSmoothRibbonContour(
 }
 
 function paintSculptedHead(
-  ctx: CanvasRenderingContext2D,
+  ctx: StageDrawingContext,
   pose: Pose,
   proj: StageProjection,
   colors: StageThemeColors,
@@ -173,7 +174,7 @@ function paintSculptedHead(
 }
 
 export function paintAnatomicalTorsoAndHead(
-  ctx: CanvasRenderingContext2D,
+  ctx: StageDrawingContext,
   pose: Pose,
   yaw: number,
   pitch: number,

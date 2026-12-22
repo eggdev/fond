@@ -1,4 +1,5 @@
 import type { Pose, Vec2 } from '@repo/workout/types/mannequin-core';
+import type { StageDrawingContext } from '@repo/workout/ui/art-stage-context';
 import type { StageProjection, StageThemeColors } from '@repo/workout/ui/art-stage-env';
 
 type LimbTonePalette = {
@@ -25,7 +26,7 @@ function toneForDepth(isNear: boolean, colors: StageThemeColors): LimbTonePalett
 }
 
 export function makeCylinderGrad(
-  ctx: CanvasRenderingContext2D,
+  ctx: StageDrawingContext,
   a: Vec2,
   b: Vec2,
   halfWidthPx: number,
@@ -56,7 +57,7 @@ export function makeCylinderGrad(
 }
 
 export function traceTaperedSegment(
-  ctx: CanvasRenderingContext2D,
+  ctx: StageDrawingContext,
   a: Vec2,
   b: Vec2,
   rA: number,
@@ -99,7 +100,7 @@ export function traceTaperedSegment(
 }
 
 function traceAthleticFoot(
-  ctx: CanvasRenderingContext2D,
+  ctx: StageDrawingContext,
   knee: Vec2,
   ankle: Vec2,
   toe: Vec2,
@@ -162,7 +163,7 @@ function traceAthleticFoot(
  * bisecting the knee or ankle.
  */
 export function paintAnatomicalLeg(
-  ctx: CanvasRenderingContext2D,
+  ctx: StageDrawingContext,
   pose: Pose,
   side: 'l' | 'r',
   isNear: boolean,
@@ -222,7 +223,7 @@ export function paintAnatomicalLeg(
  * seamlessly without wooden-doll elbow seam rings.
  */
 export function paintAnatomicalArm(
-  ctx: CanvasRenderingContext2D,
+  ctx: StageDrawingContext,
   pose: Pose,
   side: 'l' | 'r',
   isNear: boolean,

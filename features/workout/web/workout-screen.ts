@@ -1,3 +1,4 @@
+import * as WorkoutMount from '@features/workout/model/mannequin-mount';
 import * as WorkoutModel from '@features/workout/model/workout';
 import * as WorkoutDerive from '@features/workout/model/workout-derive';
 import { gearView } from '@features/workout/web/gear-view';
@@ -29,7 +30,9 @@ export const WorkoutScreen = Html.component(WorkoutModel.workoutDefinition)
     view: (h, model) => {
       const derived = WorkoutDerive.deriveWorkoutView(h.queries.sync, model);
       return h.div
-        .class('w-full min-w-0')
+        .class('w-full min-w-0 focus:outline-none')
+        .attr('tabindex', '-1')
+        .onMount(WorkoutMount.revealView({ mode: model.viewMode }))
         .children(
           renderActiveWebView(h, model, derived),
           model.quickActionsOpen && webQuickActionsModal(h, model, derived, identityMessage),

@@ -1,5 +1,6 @@
 import type { Vec2 } from '@repo/workout/types/mannequin-core';
 import type { DrawPropItem } from '@repo/workout/types/mannequin-render';
+import type { StageDrawingContext } from '@repo/workout/ui/art-stage-context';
 import type { StageThemeColors } from '@repo/workout/ui/art-stage-env';
 import * as StageFigure from '@repo/workout/ui/art-stage-figure';
 import * as FigureGeometry from '@repo/workout/ui/mannequin-figure-geometry';
@@ -11,7 +12,7 @@ import * as FigureGeometry from '@repo/workout/ui/mannequin-figure-geometry';
  * - Closed held weights get specular 3D spherical/cylindrical lighting.
  */
 export function paintArtPropItem(
-  ctx: CanvasRenderingContext2D,
+  ctx: StageDrawingContext,
   item: DrawPropItem,
   toPx: (q: Vec2) => Vec2,
   scale: number,

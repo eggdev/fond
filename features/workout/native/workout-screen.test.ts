@@ -4,6 +4,7 @@ import * as Helpers from '@features/workout/model/workout-helpers';
 import { WorkoutScreen } from '@features/workout/native/workout-screen';
 import { accessClient } from '@repo/access/runtime/client';
 import { AppRoute } from '@repo/application/ui/routes';
+import * as NativeTokens from '@repo/design-system/ui/native-tokens';
 import * as Theme from '@repo/design-system/ui/native/theme';
 import * as Define from '@repo/sync/contract/define';
 import * as Pool from '@repo/sync/runtime/pool';
@@ -11,6 +12,7 @@ import * as Client from '@repo/sync/ui/client';
 import * as Contract from '@repo/workout/contract/workout';
 import { workoutClient } from '@repo/workout/runtime/client';
 import type { PlaybackStep, SessionPlan } from '@repo/workout/types/workout';
+import * as Playback from '@repo/workout/ui/playback-reducer';
 import * as WorkoutApi from '@repo/workout/ui/workout-api';
 import { Effect, Layer, Schema } from 'effect';
 import { Router } from 'effect/ui';
@@ -82,7 +84,7 @@ const sampleSteps: ReadonlyArray<PlaybackStep> = [
   },
 ];
 
-function makePool(populated: boolean) {
+function makePool(populated: boolean, steps = sampleSteps) {
   const client = Define.clientOf([accessClient, workoutClient]);
   const pool = Pool.createPool(client.commands, {
     records: client.contracts.flatMap((contract) => contract.records),
@@ -99,11 +101,21 @@ function makePool(populated: boolean) {
       durationMinutes: 28,
       status: 'queued',
       shortened: false,
-      planJson: Helpers.encodePlanEnvelope(samplePlan, sampleSteps),
+      planJson: Helpers.encodePlanEnvelope(samplePlan, steps),
       constraintsJson: '[]',
     });
   }
   return pool;
+}
+
+function nativeLayers(pool: ReturnType<typeof makePool>, platform: 'ios' | 'android') {
+  return Layer.mergeAll(
+    TestHost.layer(),
+    TestDevice.layer(platform),
+    Router.memory({ routes: AppRoute, url: AppRoute.Home.href() }),
+    Client.ClientSync.layer(pool),
+    WorkoutApi.WorkoutApiNoop,
+  );
 }
 
 const Root = Native.component({
@@ -125,7 +137,7 @@ const control = (label: string) =>
     Locator.elements(root).filter((node) => node.props?.['accessibilityLabel'] === label),
   );
 
-test('native Today screen renders empty state, filters exercises, opens detail, and runs guided player', async () => {
+test('native Today previews movement targets, opens detail, and runs the guided player', async () => {
   await Effect.runPromise(
     Effect.scoped(
       Effect.gen(function* () {
@@ -133,17 +145,7 @@ test('native Today screen renders empty state, filters exercises, opens detail, 
         yield* empty.expect(Locator.text('Today', { exact: true })).toExist();
         yield* empty.expect(Locator.text('No workout queued for today')).toExist();
       }),
-    ).pipe(
-      Effect.provide(
-        Layer.mergeAll(
-          TestHost.layer(),
-          TestDevice.layer('ios'),
-          Router.memory({ routes: AppRoute, url: AppRoute.Home.href() }),
-          Client.ClientSync.layer(makePool(false)),
-          WorkoutApi.WorkoutApiNoop,
-        ),
-      ),
-    ),
+    ).pipe(Effect.provide(nativeLayers(makePool(false), 'ios'))),
   );
 
   await Effect.runPromise(
@@ -151,15 +153,20 @@ test('native Today screen renders empty state, filters exercises, opens detail, 
       Effect.gen(function* () {
         const play = yield* Play.make(Root, { initialDate: '2026-04-15' });
         yield* play.expect(Locator.text('Lower Body Strength')).toExist();
+        yield* play.expect(Locator.text('Waiting to sync')).toExist();
 
-        // Live preview animation cycles cleanly across today's movements.
+        yield* play.expect(Locator.text('1×10')).toExist();
         yield* play.expect(Locator.text('Preview 1/2')).toExist();
-        yield* play.fire(control('Next preview'), 'press', {});
+        yield* play.fire(control('Preview 2. 90/90 Get Ups'), 'press', {});
         yield* play.expect(Locator.text('Preview 2/2')).toExist();
+        yield* play.expect(Locator.text('0:45')).toExist();
         yield* play.fire(control('Previous preview'), 'press', {});
         yield* play.expect(Locator.text('Preview 1/2')).toExist();
 
-        // Adjust controls (and regenerate) stay tucked inside the native sheet until requested.
+        yield* play.fire(control('Low energy 15m'), 'press', {});
+        yield* play.expect(Locator.text('Earn a short session by completing')).toExist();
+        yield* play.expect(Locator.text('0/3 banked')).toExist();
+
         expect(play.root.all(control('Sore calf'))).toHaveLength(0);
         yield* play.fire(control('Adjust workout'), 'press', {});
         yield* play.expect(Locator.text('Quick swaps')).toExist();
@@ -167,7 +174,6 @@ test('native Today screen renders empty state, filters exercises, opens detail, 
         expect(play.root.all(control('Sore calf'))).toHaveLength(1);
         yield* play.fire(control('Close'), 'press', {});
 
-        // Quick actions orb replaces search consistently across all tabs.
         expect(play.root.all(control('Filter exercises'))).toHaveLength(0);
         expect(play.root.all(control('Quick actions'))).toHaveLength(1);
         yield* play.fire(control('Quick actions'), 'press', {});
@@ -176,18 +182,31 @@ test('native Today screen renders empty state, filters exercises, opens detail, 
         yield* play.expect(Locator.text('Add grocery purchase')).toExist();
         yield* play.expect(Locator.text('Add recipe')).toExist();
         yield* play.fire(control('Track lunch'), 'press', {});
-        yield* play.expect(Locator.text('Meal logged')).toExist();
+        yield* play.expect(Locator.text('Meal draft')).toExist();
         yield* play.fire(control('Close'), 'press', {});
 
-        // Exercise rows open step detail directly from Today.
         yield* play.fire(control('Goblet Squat'), 'press', {});
         yield* play.expect(Locator.text('Drive knees out and keep chest tall')).toExist();
         yield* play.fire(control('Close'), 'press', {});
 
         yield* play.fire(control('Start workout'), 'press', {});
         yield* play.expect(Locator.text('10 reps')).toExist();
+        yield* play.fire(control('Today'), 'press', {});
+        yield* play.fire(control('Streak'), 'press', {});
+        yield* play.fire(control('Quick actions'), 'press', {});
+        expect(play.root.get(control('New session')).props?.['accessibilityState']).toMatchObject({
+          disabled: true,
+        });
+        yield* play.fire(control('Adjust workout'), 'press', {});
+        yield* play.expect(Locator.text('Quick swaps')).toExist();
+        expect(play.root.all(control('New plan'))).toHaveLength(0);
+        yield* play.fire(control('Close'), 'press', {});
+        yield* play.fire(control('Resume workout'), 'press', {});
         yield* play.fire(control('Done · Next'), 'press', {});
         yield* play.expect(Locator.text('90/90 Get Ups')).toExist();
+        yield* play.fire(control('Pause'), 'press', {});
+        yield* play.expect(Locator.text('Paused')).toExist();
+        yield* play.fire(control('Resume'), 'press', {});
         yield* play.fire(control('Finish early'), 'press', {});
         yield* play.expect(Locator.text('Workout logged. Streak updated.')).toExist();
 
@@ -229,47 +248,149 @@ test('native Today screen renders empty state, filters exercises, opens detail, 
           .expect(Locator.text('Apple Health active day logged to your streak.'))
           .toExist();
       }),
-    ).pipe(
-      Effect.provide(
-        Layer.mergeAll(
-          TestHost.layer(),
-          TestDevice.layer('ios'),
-          Router.memory({ routes: AppRoute, url: AppRoute.Home.href() }),
-          Client.ClientSync.layer(makePool(true)),
-          WorkoutApi.WorkoutApiNoop,
-        ),
-      ),
-    ),
+    ).pipe(Effect.provide(nativeLayers(makePool(true), 'ios'))),
   );
 });
 
+test('the Android room stage keeps the chosen preview on resize and starts at the first step', async () => {
+  const first = sampleSteps[0];
+  if (first === undefined) {
+    throw new Error('Missing workout fixture');
+  }
+  const steps = globalThis.Array.from({ length: 8 }, (_, index) => ({
+    ...first,
+    id: `step-${index}`,
+    exerciseId: `exercise-${index}`,
+    title: `Movement ${index + 1}`,
+    index,
+  }));
+  await Effect.runPromise(
+    Effect.scoped(
+      Effect.gen(function* () {
+        const device = yield* TestDevice.TestDevice;
+        device.resize({ width: 1280, height: 720 });
+        device.setColorScheme('dark');
+        const play = yield* Play.make(Root, { initialDate: '2026-04-15' });
+        yield* play.fire(control('Preview 6. Movement 8'), 'press', {});
+        expect(
+          play.root.get(control('Preview 6. Movement 8')).props?.['accessibilityState'],
+        ).toMatchObject({ selected: true });
+        const reading = () => play.root.get(Locator.text('1×10', { exact: true })).props;
+        expect(reading()).toMatchObject({
+          color: NativeTokens.nativeTokens.dark.fg,
+          fontVariant: ['tabular-nums'],
+        });
+        const wideSize = reading()?.['fontSize'];
+        device.setColorScheme('light');
+        device.resize({ width: 390, height: 844 });
+        yield* TestHost.settle;
+        expect(reading()).toMatchObject({ color: NativeTokens.nativeTokens.light.fg });
+        expect(reading()?.['fontSize']).not.toBe(wideSize);
+        yield* play.expect(Locator.text('Preview 6/6')).toExist();
+        yield* play.fire(control('Start workout'), 'press', {});
+        yield* play.expect(Locator.text('Step 1 of 8')).toExist();
+        device.resize({ width: 1280, height: 720 });
+        for (const _ of steps) {
+          yield* play.fire(control('Done · Next'), 'press', {});
+        }
+        yield* play.expect(Locator.text('Workout complete')).toExist();
+        yield* play.fire(control('Today'), 'press', {});
+        yield* play.fire(control('Quick actions'), 'press', {});
+        for (const label of ['New session', 'Adjust workout', 'Sore calf']) {
+          expect(play.root.get(control(label)).props?.['accessibilityState']).toMatchObject({
+            disabled: true,
+          });
+        }
+        yield* play.fire(control('Close'), 'press', {});
+        yield* play.fire(control('Finish & log workout'), 'press', {});
+        yield* play.expect(Locator.text('Workout complete')).toExist();
+      }),
+    ).pipe(Effect.provide(nativeLayers(makePool(true, steps), 'android'))),
+  );
+});
+
+test.each(['queued-2026-04-15', 'other-session'])(
+  'Peloton joins and resumes %s at the shared step',
+  async (queuedWorkoutId) => {
+    const pool = makePool(true);
+    const active = Playback.reduceLiveWorkoutState(
+      Playback.createLiveWorkoutState(queuedWorkoutId, sampleSteps),
+      { type: 'jumpTo', stepIndex: 1 },
+    );
+    pool.run(Contract.syncLivePlayback, {
+      id: 'studio',
+      spaceId: 'room',
+      activeUserId: 'local-athlete',
+      queuedWorkoutId,
+      status: 'paused',
+      stepIndex: 1,
+      controllerDevice: 'peloton',
+      stateJson: JSON.stringify(Playback.reduceLiveWorkoutState(active, { type: 'pause' })),
+    });
+    await Effect.runPromise(
+      Effect.scoped(
+        Effect.gen(function* () {
+          const play = yield* Play.make(Root, { initialDate: '2026-04-15' });
+          if (queuedWorkoutId === 'queued-2026-04-15') {
+            expect(play.root.all(control('Start workout'))).toHaveLength(0);
+          }
+          yield* play.fire(control('Streak'), 'press', {});
+          yield* play.fire(control('Quick actions'), 'press', {});
+          yield* play.fire(control('Ask Fond'), 'input', { value: 'Shorten workout' });
+          for (const label of [
+            'New session',
+            'Adjust workout',
+            'Sore calf',
+            'Send to Fond Agent',
+          ]) {
+            expect(play.root.get(control(label)).props?.['accessibilityState']).toMatchObject({
+              disabled: queuedWorkoutId === 'queued-2026-04-15',
+            });
+          }
+          yield* play.fire(control('Track lunch'), 'press', {});
+          yield* play.expect(Locator.text('Meal draft')).toExist();
+          yield* play.fire(control('Close'), 'press', {});
+          yield* play.fire(control('Today'), 'press', {});
+          yield* play.fire(control('Join live session'), 'press', {});
+          yield* play.expect(Locator.text('Step 2 of 2')).toExist();
+          yield* play.expect(Locator.text('Paused')).toExist();
+          yield* play.fire(control('Today'), 'press', {});
+          yield* play.fire(control('Resume workout'), 'press', {});
+          yield* play.expect(Locator.text('Step 2 of 2')).toExist();
+          if (queuedWorkoutId === 'other-session') {
+            yield* play.fire(control('Skip step'), 'press', {});
+            yield* play.fire(control('Back to Today'), 'press', {});
+            yield* play.expect(control('Start workout')).toExist();
+          }
+        }),
+      ).pipe(Effect.provide(nativeLayers(pool, 'ios'))),
+    );
+  },
+);
+
+function healthPermissions(canWrite: boolean) {
+  const healthStatus = () => ({
+    available: true,
+    authorized: canWrite,
+    status: canWrite ? 'sharingAuthorized' : 'sharingDenied',
+    requested: true,
+    canWriteWorkouts: canWrite,
+    canWriteWeight: canWrite,
+  });
+  return { healthStatus, healthStatusAsync: () => Promise.resolve(healthStatus()) };
+}
+
 test('native Apple Health handles read-only metrics, declined settings recovery, and workout export', async () => {
   const prevExpo: unknown = Reflect.get(globalThis, 'expo');
+  const autoExport = control('Auto-export workouts to Apple Health');
   const exportedWorkouts: unknown[] = [];
   let openedSettings = 0;
 
   try {
-    // 1) Read-only user (write toggles off, read metrics returned) still connects and renders vitals.
     Reflect.set(globalThis, 'expo', {
       modules: {
         FondNative: {
-          healthStatus: () => ({
-            available: true,
-            authorized: false,
-            status: 'sharingDenied',
-            requested: true,
-            canWriteWorkouts: false,
-            canWriteWeight: false,
-          }),
-          healthStatusAsync: () =>
-            Promise.resolve({
-              available: true,
-              authorized: false,
-              status: 'sharingDenied',
-              requested: true,
-              canWriteWorkouts: false,
-              canWriteWeight: false,
-            }),
+          ...healthPermissions(false),
           readHealthWindow: () =>
             Promise.resolve([
               {
@@ -294,43 +415,18 @@ test('native Apple Health handles read-only metrics, declined settings recovery,
           yield* play.expect(Locator.text('HRV 68 ms · RHR 54 bpm · Sleep 7.5h')).toExist();
           yield* play.fire(control('Settings'), 'press', {});
           yield* play.expect(Locator.text('Read-only')).toExist();
+          expect(play.root.all(autoExport)).toHaveLength(0);
+          yield* play.expect(control('Log Apple Health active day')).toExist();
           yield* play.expect(Locator.text('35m Health workout')).toExist();
           yield* play.expect(Locator.text('176.2 lb')).toExist();
         }),
-      ).pipe(
-        Effect.provide(
-          Layer.mergeAll(
-            TestHost.layer(),
-            TestDevice.layer('ios'),
-            Router.memory({ routes: AppRoute, url: AppRoute.Home.href() }),
-            Client.ClientSync.layer(makePool(true)),
-            WorkoutApi.WorkoutApiNoop,
-          ),
-        ),
-      ),
+      ).pipe(Effect.provide(nativeLayers(makePool(true), 'ios'))),
     );
 
-    // 2) Denied with zero data surfaces Open Health Settings + Refresh actions.
     Reflect.set(globalThis, 'expo', {
       modules: {
         FondNative: {
-          healthStatus: () => ({
-            available: true,
-            authorized: false,
-            status: 'sharingDenied',
-            requested: true,
-            canWriteWorkouts: false,
-            canWriteWeight: false,
-          }),
-          healthStatusAsync: () =>
-            Promise.resolve({
-              available: true,
-              authorized: false,
-              status: 'sharingDenied',
-              requested: true,
-              canWriteWorkouts: false,
-              canWriteWeight: false,
-            }),
+          ...healthPermissions(false),
           readHealthWindow: () => Promise.resolve([{ date: '2026-04-15' }]),
           openHealthSettings: () => {
             openedSettings += 1;
@@ -346,6 +442,7 @@ test('native Apple Health handles read-only metrics, declined settings recovery,
           const play = yield* Play.make(Root, { initialDate: '2026-04-15' });
           yield* play.fire(control('Settings'), 'press', {});
           yield* play.expect(Locator.text('Declined')).toExist();
+          expect(play.root.all(autoExport)).toHaveLength(0);
           yield* play.fire(control('Open Health Settings'), 'press', {});
           expect(openedSettings).toBe(1);
           yield* play
@@ -356,40 +453,13 @@ test('native Apple Health handles read-only metrics, declined settings recovery,
             )
             .toExist();
         }),
-      ).pipe(
-        Effect.provide(
-          Layer.mergeAll(
-            TestHost.layer(),
-            TestDevice.layer('ios'),
-            Router.memory({ routes: AppRoute, url: AppRoute.Home.href() }),
-            Client.ClientSync.layer(makePool(true)),
-            WorkoutApi.WorkoutApiNoop,
-          ),
-        ),
-      ),
+      ).pipe(Effect.provide(nativeLayers(makePool(true), 'ios'))),
     );
 
-    // 3) Full authorized bridge exports completed workout with archetype and estimated active kcal.
     Reflect.set(globalThis, 'expo', {
       modules: {
         FondNative: {
-          healthStatus: () => ({
-            available: true,
-            authorized: true,
-            status: 'sharingAuthorized',
-            requested: true,
-            canWriteWorkouts: true,
-            canWriteWeight: true,
-          }),
-          healthStatusAsync: () =>
-            Promise.resolve({
-              available: true,
-              authorized: true,
-              status: 'sharingAuthorized',
-              requested: true,
-              canWriteWorkouts: true,
-              canWriteWeight: true,
-            }),
+          ...healthPermissions(true),
           readHealthWindow: () => Promise.resolve([{ date: '2026-04-15' }]),
           writeHealthWorkout: (payload: unknown) => {
             exportedWorkouts.push(payload);
@@ -406,6 +476,8 @@ test('native Apple Health handles read-only metrics, declined settings recovery,
           yield* play.fire(control('Start workout'), 'press', {});
           yield* play.fire(control('Finish early'), 'press', {});
           yield* play.expect(Locator.text('Workout logged. Streak updated.')).toExist();
+          yield* play.fire(control('Settings'), 'press', {});
+          yield* play.expect(autoExport).toExist();
           expect(exportedWorkouts).toHaveLength(1);
           expect(exportedWorkouts[0]).toMatchObject({
             title: 'Lower Body Strength',
@@ -414,17 +486,7 @@ test('native Apple Health handles read-only metrics, declined settings recovery,
             activeKcal: 168,
           });
         }),
-      ).pipe(
-        Effect.provide(
-          Layer.mergeAll(
-            TestHost.layer(),
-            TestDevice.layer('ios'),
-            Router.memory({ routes: AppRoute, url: AppRoute.Home.href() }),
-            Client.ClientSync.layer(makePool(true)),
-            WorkoutApi.WorkoutApiNoop,
-          ),
-        ),
-      ),
+      ).pipe(Effect.provide(nativeLayers(makePool(true), 'ios'))),
     );
   } finally {
     if (prevExpo === undefined) {

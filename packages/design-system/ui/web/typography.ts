@@ -1,7 +1,18 @@
-import type { SurfacePartOptions } from '@repo/design-system/ui/options';
+import type { MetricOptions, SurfacePartOptions } from '@repo/design-system/ui/options';
 import { typography } from '@repo/design-system/ui/styles/typography';
 import * as stylex from '@stylexjs/stylex';
 import type { Html } from 'effect/ui/html';
+
+/** Tabular figures keep adjacent content still as a timer or count changes. */
+export function metric<M>(h: Html.H<M>, options: MetricOptions = {}) {
+  const sizes = {
+    hero: 'text-hero font-semibold tracking-display text-fg',
+    display: 'text-display font-semibold tracking-display text-fg',
+    body: stylex.props(typography.large).className,
+    muted: stylex.props(typography.muted).className,
+  };
+  return h.span.class(sizes[options.size ?? 'display'], 'tabular-nums', options.className);
+}
 
 export function h1<M>(h: Html.H<M>, options: SurfacePartOptions = {}) {
   return h.h1.class(stylex.props(typography.h1).className, options.className);

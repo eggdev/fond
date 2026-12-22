@@ -1,121 +1,235 @@
-import { Stack, StackSwipe, StackTransition } from '@effect/ui-native/kit';
+import { Animation, Stack, StackSwipe, StackTransition } from '@effect/ui-native/kit';
 import * as Native from '@effect/ui-native/Native';
 import * as NativeRouter from '@effect/ui-native/NativeRouter';
 import { AuthScreen } from '@features/auth/native/pages';
 import { WorkoutScreen } from '@features/workout/native/workout-screen';
+import * as NativeNavigation from '@repo/application/ui/native';
 import { AppRoute } from '@repo/application/ui/routes';
 import * as NativeTokens from '@repo/design-system/ui/native-tokens';
 import { button } from '@repo/design-system/ui/native/button';
 import { heading } from '@repo/design-system/ui/native/heading';
 import { screen } from '@repo/design-system/ui/native/screen';
-import { text } from '@repo/design-system/ui/native/text';
 import * as Theme from '@repo/design-system/ui/native/theme';
+import * as Typography from '@repo/design-system/ui/native/typography';
 import { Reports } from '@repo/sync/ui/reports';
 import { Effect, Schema } from 'effect';
 import { AsyncResult } from 'effect/reactivity';
 import { Command, Component, Router, RouterStack, UiSchema } from 'effect/ui';
+import { ChevronLeft, UserRound } from 'lucide';
 
 import { Gallery } from '@/src/gallery';
 
+const { nativeMetrics: m } = NativeTokens;
+const galleryEnabled = () => typeof __DEV__ !== 'undefined' && __DEV__;
 const destinations: ReadonlyArray<{ label: string; href: string }> = [];
-
-const NavigationMessage = UiSchema.TaggedEnum({
-  ClickedBack: {},
-  ClickedDestination: { href: Schema.String },
-});
-class Navigate extends Command.Service<Navigate>()('Navigate', {
-  args: { href: Schema.optional(Schema.String) },
-}) {
-  static readonly layer = this.toLayer(
-    Router.Router.pipe(
-      Effect.map(
-        (router) =>
-          ({ href }) =>
-            href === undefined ? router.back : router.navigate(href).pipe(Effect.asVoid),
-      ),
-    ),
-  );
-}
-/** The app header, in the page's theme. It shows Back while the stack can go back. */
-const Navigation = Native.component({
-  name: 'Navigation',
-  props: Schema.Struct({
-    canGoBack: Schema.Boolean,
-    alert: Schema.optional(Schema.String),
-  }),
-  model: Schema.Null,
-  message: NavigationMessage,
-  reads: Theme.nativeThemeReads,
-})
-  .make({
-    init: () => null,
-    update: {
-      ClickedDestination: ($, { href }) => $.run(Navigate.make({ href })),
-      ClickedBack: ($) => $.run(Navigate.make({})),
-    },
-    view: (h) =>
-      Theme.header(h).children(
-        h.props.alert !== undefined &&
-          h.view
-            .style({ paddingHorizontal: NativeTokens.nativeMetrics.spacing * 4 })
-            .children(text(h).prop('role', 'alert').children(h.props.alert)),
-        h.props.canGoBack &&
-          button(h, {
-            label: 'Back',
-            variant: 'ghost',
-            onPress: NavigationMessage.ClickedBack(),
-          }).style({
-            alignSelf: 'flex-start',
-          }),
-        !h.props.canGoBack &&
-          destinations.length > 0 &&
-          h.scroll
-            .prop('horizontal', true)
-            .style({ flexGrow: 0 })
-            .children(
-              destinations.map(({ label, href }) =>
-                button(h, {
-                  label,
-                  variant: 'ghost',
-                  onPress: NavigationMessage.ClickedDestination({ href }),
-                })
-                  .prop('accessibilityRole', 'link')
-                  .key(href),
-              ),
-            ),
-      ),
-  })
-  .pipe(Component.provide(Navigate.layer));
 
 const NotFoundMessage = UiSchema.TaggedEnum({ ClickedHome: {} });
 const NotFound = Native.component({
   name: 'NotFound',
+  props: Schema.Struct({ returnToWorkout: Schema.Boolean }),
   model: Schema.Null,
   message: NotFoundMessage,
   reads: Theme.nativeThemeReads,
 }).make({
   init: () => null,
   update: {
-    ClickedHome: ($) => $.run(Router.push(AppRoute, AppRoute.Home()).pipe(Command.asNoop)),
+    ClickedHome: ($) =>
+      $.props.returnToWorkout
+        ? $.run(NativeNavigation.back())
+        : $.run(NativeNavigation.replace(AppRoute.Home())),
   },
   view: (h) =>
     screen(h).children(
-      h.view
-        .style({
-          padding: NativeTokens.nativeMetrics.spacing * 8,
-          gap: NativeTokens.nativeMetrics.spacing * 4,
-          alignItems: 'flex-start',
-        })
+      h.scroll
+        .style({ flex: 1 })
+        .contentContainerStyle({ flexGrow: 1, justifyContent: 'center', padding: m.spacing * 6 })
         .children(
-          heading(h).children('Page not found'),
-          button(h, {
-            label: 'Go home',
-            variant: 'primary',
-            onPress: NotFoundMessage.ClickedHome(),
-          }).prop('accessibilityRole', 'link'),
+          h.view
+            .style({
+              alignSelf: 'center',
+              width: '100%',
+              maxWidth: m.spacing * 112,
+              gap: m.spacing * 4,
+            })
+            .children(
+              heading(h).children('Page not found'),
+              Typography.lead(h).children('This Fond link may be incomplete or out of date.'),
+              button(h, {
+                element: h.view.forward((control) =>
+                  control.prop('accessibilityRole', 'link').style({ minHeight: m.controlHeight }),
+                ),
+                label: h.props.returnToWorkout ? 'Back to workout' : 'Go to Today',
+                variant: 'primary',
+                onPress: NotFoundMessage.ClickedHome(),
+              }),
+            ),
         ),
     ),
 });
+
+const NavigationMessage = UiSchema.TaggedEnum({
+  ClickedBack: {},
+  ClickedAccount: {},
+  ClickedToday: {},
+  ClickedDestination: { href: Schema.String },
+});
+
+class Navigate extends Command.Service<Navigate>()('Navigate', {
+  args: { href: Schema.String },
+}) {
+  static readonly layer = this.toLayer(
+    Router.Router.pipe(
+      Effect.map(
+        (router) =>
+          ({ href }) =>
+            router.navigate(href).pipe(Effect.asVoid),
+      ),
+    ),
+  );
+}
+
+const ShellDef = Native.component({
+  name: 'StudioShell',
+  props: Schema.Struct({
+    stack: RouterStack.Stack(AppRoute),
+    alert: Schema.optional(Schema.String),
+  }),
+  model: Schema.Null,
+  message: NavigationMessage,
+  reads: Theme.nativeThemeReads,
+});
+
+const isWorkout = (route: typeof AppRoute.Type | undefined) =>
+  route?._tag === 'Home' || route?._tag === 'Workout';
+
+const featureLinks = ShellDef.fragment((h) =>
+  h.scroll
+    .prop('horizontal', true)
+    .style({ flexGrow: 0 })
+    .children(
+      destinations.map(({ label, href }) =>
+        button(h, {
+          element: h.view
+            .key(href)
+            .forward((control) =>
+              control.prop('accessibilityRole', 'link').style({ minHeight: m.controlHeight }),
+            ),
+          label,
+          variant: 'ghost',
+          onPress: NavigationMessage.ClickedDestination({ href }),
+        }),
+      ),
+    ),
+);
+
+const studioHeader = ShellDef.fragment((h) => {
+  const { stack, alert } = h.props;
+  const route = stack.at(-1)?.route;
+  const canGoBack = stack.length > 1;
+  const account = route?._tag === 'SignIn' || route?._tag === 'SignUp';
+  const workout = isWorkout(route);
+  const { isWide, scheme } = h.reads.theme;
+  const studio = scheme === 'dark' ? 'Nocturne' : 'Sunlit';
+  return Theme.header(h).children(
+    h.view
+      .style({
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: m.spacing * 2,
+        paddingHorizontal: m.spacing * (isWide ? 6 : 4),
+        paddingVertical: m.spacing,
+      })
+      .children(
+        canGoBack &&
+          button(h, {
+            element: h.view.forward((control) =>
+              control.style({ minHeight: m.controlHeight, paddingHorizontal: m.spacing }),
+            ),
+            label: 'Back',
+            variant: 'ghost',
+            icon: ChevronLeft,
+            onPress: NavigationMessage.ClickedBack(),
+          }),
+        (!canGoBack || account) &&
+          (workout && isWide ? Typography.large(h).children(studio) : Theme.wordmark(h, 'Fond')),
+        h.view.style({ flex: 1 }),
+        workout &&
+          button(h, {
+            element: h.view.forward((control) =>
+              control.prop('accessibilityRole', 'link').style({ minHeight: m.controlHeight }),
+            ),
+            label: 'Account',
+            variant: 'ghost',
+            icon: UserRound,
+            onPress: NavigationMessage.ClickedAccount(),
+          }),
+        account &&
+          !canGoBack &&
+          button(h, {
+            element: h.view.forward((control) =>
+              control.prop('accessibilityRole', 'link').style({ minHeight: m.controlHeight }),
+            ),
+            label: 'Today',
+            variant: 'ghost',
+            onPress: NavigationMessage.ClickedToday(),
+          }),
+        Theme.AppearanceToggle(h, {}),
+      ),
+    !canGoBack && destinations.length > 0 && featureLinks(h),
+    alert !== undefined &&
+      h.scroll
+        .style({ maxHeight: m.rowHeight * 2, flexGrow: 0 })
+        .contentContainerStyle({ paddingHorizontal: m.spacing * 4, paddingBottom: m.spacing * 2 })
+        .children(
+          Typography.muted(h)
+            .prop('accessibilityRole', 'alert')
+            .prop('accessibilityLiveRegion', 'polite')
+            .children(alert),
+        ),
+  );
+});
+
+const Shell = ShellDef.make({
+  init: () => null,
+  update: {
+    ClickedBack: ($) => $.run(NativeNavigation.back()),
+    ClickedDestination: ($, { href }) => $.run(Navigate.make({ href })),
+    ClickedAccount: ($) => $.run(Router.push(AppRoute, AppRoute.SignIn()).pipe(Command.asNoop)),
+    ClickedToday: ($) => $.run(NativeNavigation.replace(AppRoute.Home())),
+  },
+  view: (h) => {
+    const { stack } = h.props;
+    return h.view.style({ flex: 1, backgroundColor: h.reads.theme.bg }).children(
+      studioHeader(h),
+      Stack(h, {
+        entries: stack,
+        transition: StackTransition.slide({
+          swipeBack: StackSwipe.swipeBack(),
+          transition: h.reads.theme.reducedMotion ? Animation.immediate : undefined,
+        }),
+        screen: (s, { route, id }) => {
+          const index = stack.findIndex((entry) => entry.id === id);
+          const returnToWorkout = index > 0 && isWorkout(stack[index - 1]?.route);
+          const notFound = () => NotFound(s, { props: { returnToWorkout } });
+          return s.view.style({ flex: 1 }).children(
+            AppRoute.match(route, {
+              Gallery: () => (galleryEnabled() ? Gallery(s, {}) : notFound()),
+              GalleryDemo: ({ params }) =>
+                galleryEnabled() ? Gallery(s, { props: { name: params.name } }) : notFound(),
+              Home: () => WorkoutScreen(s, { props: {} }),
+              SignIn: () =>
+                AuthScreen(s, { key: 'sign-in', props: { mode: 'sign-in', returnToWorkout } }),
+              SignUp: () =>
+                AuthScreen(s, { key: 'sign-up', props: { mode: 'sign-up', returnToWorkout } }),
+              Workout: () => WorkoutScreen(s, { props: {} }),
+              NotFound: notFound,
+            }),
+          );
+        },
+      }),
+    );
+  },
+}).pipe(Component.provide(Navigate.layer));
 
 const Message = UiSchema.TaggedEnum({
   Navigated: { navigation: RouterStack.Navigation(AppRoute) },
@@ -140,33 +254,15 @@ export const App = Native.component({
     view: (h, stack) =>
       Theme.NativeThemeProvider(h, {
         view: () =>
-          h.view.style({ flex: 1 }).children(
-            Navigation(h, {
-              props: {
-                canGoBack: stack.length > 1,
-                ...(AsyncResult.isSuccess(h.queries.reports) &&
-                  h.queries.reports.value.length > 0 && {
-                    alert: h.queries.reports.value.join(' '),
-                  }),
-              },
-            }),
-            Stack(h, {
-              entries: stack,
-              transition: StackTransition.slide({ swipeBack: StackSwipe.swipeBack() }),
-              screen: (s, { route }) =>
-                s.view.style({ flex: 1 }).children(
-                  AppRoute.match(route, {
-                    Gallery: () => Gallery(s, {}),
-                    GalleryDemo: ({ params }) => Gallery(s, { props: { name: params.name } }),
-                    Home: () => WorkoutScreen(s, { props: {} }),
-                    SignIn: () => AuthScreen(s, { key: 'sign-in', props: { mode: 'sign-in' } }),
-                    SignUp: () => AuthScreen(s, { key: 'sign-up', props: { mode: 'sign-up' } }),
-                    Workout: () => WorkoutScreen(s, { props: {} }),
-                    NotFound: () => NotFound(s, {}),
-                  }),
-                ),
-            }),
-          ),
+          Shell(h, {
+            props: {
+              stack,
+              ...(AsyncResult.isSuccess(h.queries.reports) &&
+                h.queries.reports.value.length > 0 && {
+                  alert: h.queries.reports.value.join(' '),
+                }),
+            },
+          }),
       }),
   })
   .pipe(Component.provide(Reports.layer));

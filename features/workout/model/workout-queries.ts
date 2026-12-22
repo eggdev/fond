@@ -34,15 +34,19 @@ export const WorkoutSyncSnapshotSchema = Schema.Struct({
 export type WorkoutSyncSnapshot = typeof WorkoutSyncSnapshotSchema.Type;
 
 export function readPoolSnapshot(pool: Client.SyncClient): WorkoutSyncSnapshot {
-  const userId = Helpers.parseActorUserId(pool.actorKey());
+  const actor = pool.actorKey();
+  const userId = Helpers.parseActorUserId(actor);
   const spaceIds = pool.ids(Access.spaceRecord, { by: 'name', direction: 'asc' });
-  const spaceId = spaceIds[0] ?? Access.generalSpaceId;
+  // The organization lists every space, including those the athlete cannot load.
+  const spaceId =
+    spaceIds.find((id) => pool.get(Access.membershipRecord, Access.membershipId(id, userId))) ??
+    Access.generalSpaceId;
 
   const queuedIds = pool.ids(Contract.queuedWorkoutRecord, { by: 'date', direction: 'desc' });
   const queuedWorkouts: QueuedWorkout[] = [];
   for (const id of queuedIds) {
     const row = pool.get(Contract.queuedWorkoutRecord, id);
-    if (row) {
+    if (row && row.userId === userId) {
       queuedWorkouts.push(row);
     }
   }
@@ -51,7 +55,7 @@ export function readPoolSnapshot(pool: Client.SyncClient): WorkoutSyncSnapshot {
   const equipment: HouseholdEquipmentRecord[] = [];
   for (const id of equipIds) {
     const row = pool.get(Contract.householdEquipmentRecord, id);
-    if (row) {
+    if (row && row.spaceId === spaceId) {
       equipment.push(row);
     }
   }
@@ -63,7 +67,7 @@ export function readPoolSnapshot(pool: Client.SyncClient): WorkoutSyncSnapshot {
   const sessions: WorkoutSession[] = [];
   for (const id of sessionIds) {
     const row = pool.get(Contract.workoutSessionRecord, id);
-    if (row) {
+    if (row && row.userId === userId) {
       sessions.push(row);
     }
   }
@@ -72,7 +76,7 @@ export function readPoolSnapshot(pool: Client.SyncClient): WorkoutSyncSnapshot {
   let streak: StreakLedgerRecord | null = null;
   for (const id of streakIds) {
     const row = pool.get(Contract.streakLedgerRecord, id);
-    if (row && (row.userId === userId || streak === null)) {
+    if (row?.userId === userId) {
       streak = row;
     }
   }
@@ -81,7 +85,7 @@ export function readPoolSnapshot(pool: Client.SyncClient): WorkoutSyncSnapshot {
   let livePlayback: LivePlayback | null = null;
   for (const id of liveIds) {
     const row = pool.get(Contract.livePlaybackRecord, id);
-    if (row && (row.spaceId === spaceId || livePlayback === null)) {
+    if (row && (row.spaceId === spaceId || !actor)) {
       livePlayback = row;
       break;
     }

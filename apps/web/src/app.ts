@@ -1,5 +1,6 @@
 import { OpenAuth } from '@features/auth/gate';
 import * as Pages from '@features/auth/web/pages';
+import { studioThemeButton } from '@features/workout/web/studio-theme-button';
 import { AppRoute } from '@repo/application/ui/routes';
 import { appShortcuts } from '@repo/application/ui/shortcuts';
 import * as BrowserExit from '@repo/design-system/ui/browser-exit';
@@ -17,14 +18,18 @@ import { Command, Component, Head, Router, UiSchema } from 'effect/ui';
 import { Html, HtmlSubscription } from 'effect/ui/html';
 import { Dumbbell, LayoutGrid, LogIn, UserPlus } from 'lucide';
 
+import { SaveStudio } from '@/lib/studio';
+
 const WorkoutScreen = Component.lazy('WorkoutScreen', async () => {
   const feature = await import('@features/workout/web/workout-screen');
   return feature.WorkoutScreen;
 });
-const Gallery = Component.lazy('ComponentGallery', async () => {
-  const { Gallery: loaded } = await import('@/src/gallery');
-  return loaded;
-});
+const Gallery = import.meta.env.DEV
+  ? Component.lazy('ComponentGallery', async () => {
+      const { Gallery: loaded } = await import('@/src/gallery');
+      return loaded;
+    })
+  : null;
 /** The gallery in its own shape while its code loads: the title, the summary and a grid of cards. */
 const galleryLoading = <M>(h: Html.H<M>) =>
   h.div
@@ -35,13 +40,30 @@ const galleryLoading = <M>(h: Html.H<M>) =>
       skeleton(h, { height: 10, width: 80, className: 'max-w-full' }),
       skeleton(h, { height: 5, width: 144, className: 'max-w-full' }),
       h.div
-        .class('grid grid-cols-1 gap-4 pt-4 @2xl:grid-cols-2 @5xl:grid-cols-3')
+        .class('grid grid-cols-1 gap-4 pt-4 @xl:grid-cols-2 @4xl:grid-cols-3')
         .children(
           [0, 1, 2, 3, 4, 5].map((index) => skeleton(h, { height: 40 }).key(String(index))),
         ),
     );
 
+const notFound = <M>(h: Html.H<M>) =>
+  Workspace.collection(h, {
+    title: 'Page not found',
+    children: emptyState(h, {
+      title: 'This link is unavailable',
+      description: 'Return to Today to find your workout.',
+      action: button(h, {
+        label: 'Go home',
+        variant: 'primary',
+        element: h.a.attr('href', AppRoute.Home.href()),
+      }),
+    }),
+  });
+
 function gallery<M>(h: Html.H<M>, onRetry: M, name?: string) {
+  if (Gallery === null) {
+    return notFound(h);
+  }
   return Gallery(h, {
     props: { name },
     fallback: (result) =>
@@ -77,10 +99,13 @@ const appName = 'Fond';
 const destinations: ReadonlyArray<{
   label: string;
   href: string;
-  icon: typeof Dumbbell;
+  icon?: typeof Dumbbell;
 }> = [{ label: 'Today', href: AppRoute.Workout.href(), icon: Dumbbell }];
 
 function titleFor(route: typeof AppRoute.Type): string {
+  if (Gallery === null && (route._tag === 'Gallery' || route._tag === 'GalleryDemo')) {
+    return `Page not found · ${appName}`;
+  }
   return AppRoute.match(route, {
     Gallery: () => `Gallery · ${appName}`,
     GalleryDemo: ({ params }) => `${params.name} · ${appName}`,
@@ -106,24 +131,48 @@ class ReloadPage extends Command.Service<ReloadPage>()('app/ReloadPage', {}) {
 
 const AppMessage = UiSchema.TaggedEnum({
   ChangedRoute: { route: AppRoute },
+  ChangedStudio: { dark: Schema.Boolean },
   ClickedReload: {},
   ClickedSignIn: {},
   ClickedSignUp: {},
 });
+function workout(h: Html.H<typeof AppMessage.Type>, dark: boolean) {
+  return WorkoutScreen(h, {
+    props: { initialStudioDark: dark },
+    onEmit: { ChangedStudio: (choice) => AppMessage.ChangedStudio(choice) },
+    fallback: (result) =>
+      AsyncResult.isFailure(result)
+        ? screen(h).children(
+            emptyState(h, {
+              tone: 'error',
+              title: 'Could not load your workout',
+              description: 'Check your connection and try again.',
+              action: button(h, {
+                label: 'Retry',
+                variant: 'secondary',
+                onPress: AppMessage.ClickedReload(),
+              }),
+            }),
+          )
+        : workoutLoading(h),
+  });
+}
+
 export const App = Html.component({
   name: 'App',
   queries: {
     reports: { query: Reports, args: () => ({}), restore: false },
     pending: { query: PendingCount, args: () => ({}), restore: false },
   },
-  props: Schema.Struct({ route: AppRoute }),
-  model: Schema.Struct({ route: AppRoute }),
+  props: Schema.Struct({ route: AppRoute, dark: Schema.Boolean }),
+  model: Schema.Struct({ route: AppRoute, dark: Schema.Boolean }),
   message: AppMessage,
 })
   .make({
-    init: ($) => ({ route: $.props.route }),
+    init: ($) => $.props,
     update: {
       ChangedRoute: ($, { route }) => $.evolve({ route }),
+      ChangedStudio: ($, { dark }) => $.evolve({ dark }).run(SaveStudio.make({ dark })),
       ClickedReload: ($) => $.run(ReloadPage.make()),
       ClickedSignIn: ($) => $.run(OpenAuth.make({ mode: 'sign-in' })),
       ClickedSignUp: ($) => $.run(OpenAuth.make({ mode: 'sign-up' })),
@@ -144,27 +193,15 @@ export const App = Html.component({
       ]),
     ],
     head: ({ model }) => [Head.title(titleFor(model.route))],
-    view: (h, { route }) => {
+    view: (h, { route, dark }) => {
       const content = AppRoute.match(route, {
         Gallery: () => gallery(h, AppMessage.ClickedReload()),
         GalleryDemo: ({ params }) => gallery(h, AppMessage.ClickedReload(), params.name),
-        Home: () => WorkoutScreen(h, { props: {}, fallback: () => workoutLoading(h) }),
+        Home: () => workout(h, dark),
         SignIn: () => Pages.signInPage(h),
         SignUp: () => Pages.signUpPage(h),
-        Workout: () => WorkoutScreen(h, { props: {}, fallback: () => workoutLoading(h) }),
-        NotFound: () =>
-          screen(h).children(
-            emptyState(h, {
-              title: 'Page not found',
-              description: 'The link may be outdated or the route does not exist.',
-              action: button(h, {
-                label: 'Go home',
-                variant: 'primary',
-                size: 'sm',
-                element: h.a.attr('href', AppRoute.Home.href()),
-              }),
-            }),
-          ),
+        Workout: () => workout(h, dark),
+        NotFound: () => notFound(h),
       });
       const reports = AsyncResult.match(h.queries.reports, {
         onInitial: () => null,
@@ -173,23 +210,33 @@ export const App = Html.component({
           value.length > 0
             ? h.div
                 .class(
-                  'fixed right-4 bottom-24 left-4 z-50 ml-auto max-w-md wrap-anywhere shadow-raised desktop:bottom-4',
+                  'pointer-events-none fixed right-4 bottom-24 left-4 z-50 ml-auto max-w-md wrap-anywhere shadow-raised desktop:bottom-4',
                 )
                 .style({ marginBottom: 'env(safe-area-inset-bottom)' })
                 .children(WebAlert.alert(h, { description: value.join(' '), size: 'sm' }))
             : undefined,
       });
-      const standalone =
-        route._tag === 'GalleryDemo' || route._tag === 'SignIn' || route._tag === 'SignUp';
+      const demo = Gallery !== null && route._tag === 'GalleryDemo';
+      const account = route._tag === 'SignIn' || route._tag === 'SignUp';
+      const standalone = demo || account;
+      const showTheme =
+        account ||
+        route._tag === 'NotFound' ||
+        (Gallery === null && (route._tag === 'Gallery' || route._tag === 'GalleryDemo'));
       const path = route._tag === 'Home' ? destinations[0]?.href : AppRoute.printPath(route);
       return h.div.class('min-h-dvh bg-bg text-fg').children(
-        route._tag !== 'GalleryDemo' &&
+        !demo &&
           h.a
             .attr('href', standalone ? '#main' : '#workspace-content')
             .class(
               'sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-control focus:bg-surface-raised focus:px-3 focus:py-2 focus:text-label focus:text-fg focus:shadow-focus',
             )
             .children('Skip to content'),
+        showTheme &&
+          h.div
+            .class('absolute right-4 top-4')
+            .style({ marginTop: 'env(safe-area-inset-top)' })
+            .children(studioThemeButton(h, dark, AppMessage.ChangedStudio({ dark: !dark }))),
         h.div
           .id('main')
           .onMount(
@@ -204,12 +251,16 @@ export const App = Html.component({
                   name: appName,
                   destinations: [
                     ...destinations.map((item) => ({ ...item, active: item.href === path })),
-                    {
-                      label: 'Gallery',
-                      href: AppRoute.Gallery.href(),
-                      icon: LayoutGrid,
-                      active: route._tag === 'Gallery',
-                    },
+                    ...(Gallery === null
+                      ? []
+                      : [
+                          {
+                            label: 'Gallery',
+                            href: AppRoute.Gallery.href(),
+                            icon: LayoutGrid,
+                            active: route._tag === 'Gallery',
+                          },
+                        ]),
                     { label: 'Sign in', href: AppRoute.SignIn.href(), icon: LogIn },
                     { label: 'Sign up', href: AppRoute.SignUp.href(), icon: UserPlus },
                   ],
@@ -223,6 +274,12 @@ export const App = Html.component({
   })
   .pipe(
     Component.provide(
-      Layer.mergeAll(PendingCount.layer, Reports.layer, OpenAuth.layer, ReloadPage.layer),
+      Layer.mergeAll(
+        PendingCount.layer,
+        Reports.layer,
+        OpenAuth.layer,
+        ReloadPage.layer,
+        SaveStudio.layer,
+      ),
     ),
   );

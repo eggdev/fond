@@ -73,6 +73,8 @@ class RunAuthAction extends Command.Service<RunAuthAction>()('auth/RunAuthAction
 
 export const AuthCommandsLayer = RunAuthAction.layer;
 
+const AuthField = Schema.Literals(['name', 'email', 'password']);
+
 export const authScreenDefinition = {
   name: 'AuthScreen',
   props: Schema.Struct({ mode: AuthMode }),
@@ -83,6 +85,7 @@ export const authScreenDefinition = {
     loadingSession: Schema.Boolean,
     busy: Schema.Boolean,
     maybeError: Schema.Option(Schema.String),
+    invalidField: Schema.NullOr(AuthField),
     maybeSignedInEmail: Schema.Option(Schema.String),
   }),
   message: AuthMessage,
@@ -99,25 +102,26 @@ export const authScreenLogic = {
       loadingSession: true,
       busy: false,
       maybeError: Option.none(),
+      invalidField: null,
       maybeSignedInEmail: Option.none(),
     }).run(RunAuthAction.make({ action: { kind: 'load-session' } })),
   ),
 
   update: {
     TypedName: ($: Update<typeof AuthDef>, { value }: typeof AuthMessage.cases.TypedName.Type) =>
-      $.evolve({ name: value, maybeError: Option.none() }),
+      $.evolve({ name: value, maybeError: Option.none(), invalidField: null }),
 
     TypedEmail: ($: Update<typeof AuthDef>, { value }: typeof AuthMessage.cases.TypedEmail.Type) =>
-      $.evolve({ email: value, maybeError: Option.none() }),
+      $.evolve({ email: value, maybeError: Option.none(), invalidField: null }),
 
     TypedPassword: (
       $: Update<typeof AuthDef>,
       { value }: typeof AuthMessage.cases.TypedPassword.Type,
-    ) => $.evolve({ password: value, maybeError: Option.none() }),
+    ) => $.evolve({ password: value, maybeError: Option.none(), invalidField: null }),
 
     Submitted: ($: Update<typeof AuthDef>) => {
       if ($.model.busy) {
-        return $.model;
+        return $;
       }
 
       const email = $.model.email.trim();
@@ -127,16 +131,17 @@ export const authScreenLogic = {
         const name = $.model.name.trim();
 
         if (!name) {
-          return $.evolve({ maybeError: Option.some('Enter your name.') });
+          return $.evolve({ maybeError: Option.some('Enter your name.'), invalidField: 'name' });
         }
 
         if (!email) {
-          return $.evolve({ maybeError: Option.some('Enter your email.') });
+          return $.evolve({ maybeError: Option.some('Enter your email.'), invalidField: 'email' });
         }
 
         if (password.length < 8) {
           return $.evolve({
             maybeError: Option.some('Use at least 8 characters for your password.'),
+            invalidField: 'password',
           });
         }
 
@@ -146,7 +151,10 @@ export const authScreenLogic = {
       }
 
       if (!email || !password) {
-        return $.evolve({ maybeError: Option.some('Enter your email and password.') });
+        return $.evolve({
+          maybeError: Option.some('Enter your email and password.'),
+          invalidField: email ? 'password' : 'email',
+        });
       }
 
       return $.evolve({ busy: true, maybeError: Option.none() }).run(
@@ -189,3 +197,19 @@ export const authScreenLogic = {
       }),
   },
 };
+
+export function withValidationFocus(
+  focus: (field: typeof AuthField.Type) => Command.Command<Component.Noop>,
+) {
+  return {
+    ...authScreenLogic,
+    update: {
+      ...authScreenLogic.update,
+      Submitted: ($: Update<typeof AuthDef>) => {
+        const next = authScreenLogic.update.Submitted($);
+        const { invalidField } = next.model;
+        return invalidField === null ? next : next.run(focus(invalidField));
+      },
+    },
+  };
+}

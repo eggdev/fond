@@ -29,21 +29,12 @@ export function buildAgentFallbackConversation(
       tag: 'Coach',
       text: 'Queue today’s workout on Today first, then tell me any soreness or time limit and I will adjust it live.',
     },
-    track_meal: {
-      tag: 'Meal logged',
-      text: `Captured "${text}". Nutrition tracking will sync this straight to your daily intake log as we build out the Kitchen module.`,
-    },
-    add_grocery: {
-      tag: 'Grocery captured',
-      text: `Captured "${text}". Grocery & pantry tracking will sync this into your household list.`,
-    },
-    add_recipe: {
-      tag: 'Recipe saved',
-      text: `Captured "${text}". Recipe library will index ingredients and prep steps here next.`,
-    },
+    track_meal: { tag: 'Meal draft', text: 'This draft stays here until you reload Fond.' },
+    add_grocery: { tag: 'Grocery draft', text: 'This draft stays here until you reload Fond.' },
+    add_recipe: { tag: 'Recipe draft', text: 'This draft stays here until you reload Fond.' },
     general: {
-      tag: 'Fond Agent',
-      text: 'Got it. Tell me how you feel to adjust today’s workout, or tap a Quick Action below to add gear, track a meal, log groceries, or save a recipe.',
+      tag: 'Fond',
+      text: 'Describe a workout change or choose a quick action below.',
     },
   };
   const matched = replyMap[intent];

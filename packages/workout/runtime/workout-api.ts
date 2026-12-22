@@ -95,7 +95,7 @@ async function postWorkout(
 
 let cachedBasePoses: BasePoses | null = null;
 let inFlightBasePoses: Promise<BasePoses | null> | null = null;
-const cachedMotions = new Map<string, MotionFile | null>();
+const cachedMotions = new Map<string, MotionFile>();
 const inFlightMotions = new Map<string, Promise<MotionFile | null>>();
 
 function fetchBasePoses(url: string): Promise<BasePoses | null> {
@@ -128,8 +128,9 @@ function fetchBasePoses(url: string): Promise<BasePoses | null> {
 }
 
 function fetchMotion(url: string, motionId: string): Promise<MotionFile | null> {
-  if (cachedMotions.has(motionId)) {
-    return Promise.resolve(cachedMotions.get(motionId) ?? null);
+  const cached = cachedMotions.get(motionId);
+  if (cached !== undefined) {
+    return Promise.resolve(cached);
   }
   const existing = inFlightMotions.get(motionId);
   if (existing !== undefined) {
@@ -139,13 +140,14 @@ function fetchMotion(url: string, motionId: string): Promise<MotionFile | null> 
     try {
       const response = await fetch(url, { credentials: 'include' });
       if (!response.ok) {
-        cachedMotions.set(motionId, null);
         return null;
       }
       const raw = await readJson(response);
-      const motion = isMotionFile(raw) ? raw : null;
-      cachedMotions.set(motionId, motion);
-      return motion;
+      if (!isMotionFile(raw)) {
+        return null;
+      }
+      cachedMotions.set(motionId, raw);
+      return raw;
     } catch {
       return null;
     } finally {

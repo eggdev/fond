@@ -29,10 +29,6 @@
       "lines": 810,
       "reason": "One oxlint plugin. Its token rules share the theme roles, the private variables, the color and size distance behind each suggestion and the baseline reader, and tools/style-tokens.ts imports its value rules. A plugin cannot import another file of the repository (see layout-policy.mjs)."
     },
-    "features/workout/model/mannequin-native-model.ts": {
-      "lines": 510,
-      "reason": "Native mannequin stage model bundling clip preloading, playback loop, and gesture orbit state."
-    },
     "features/workout/model/workout-helpers.ts": {
       "lines": 1170,
       "reason": "Shared workout formatting, gear catalog definitions, and schedule helpers used across web and native views."
@@ -40,10 +36,6 @@
     "features/workout/model/workout.ts": {
       "lines": 1060,
       "reason": "Primary workout feature state machine, messages, and update handlers."
-    },
-    "features/workout/native/today-view.ts": {
-      "lines": 545,
-      "reason": "Native Today screen combining workout preview, queue, and quick-action sheet."
     },
     "packages/design-system/ui/native-rack.ts": {
       "lines": 540,

@@ -22,8 +22,11 @@ if (navigator.serviceWorker && navigator.serviceWorker.controller) {
     document.head.append(link);
   }
 }
+let dark = matchMedia('(prefers-color-scheme: dark)').matches;
 try {
   const scheme = localStorage.getItem('scheme');
-  const dark = scheme ? scheme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
-  document.documentElement.classList.toggle('dark', dark);
-} catch (error) {}`;
+  if (scheme === 'light' || scheme === 'dark') dark = scheme === 'dark';
+} catch (error) {}
+document.documentElement.classList.toggle('dark', dark);
+document.documentElement.dataset.studioTheme = dark ? 'nocturne' : 'sunlit';
+document.querySelector('meta[name="theme-color"]').content = dark ? '#0e0c0b' : '#f3ede2';`;

@@ -1,15 +1,11 @@
 import * as WorkoutModel from '@features/workout/model/workout';
 import type { DerivedWorkoutView } from '@features/workout/model/workout-derive';
+import * as Studio from '@features/workout/native/studio-layout';
 import * as NativeTokens from '@repo/design-system/ui/native-tokens';
-import { badge } from '@repo/design-system/ui/native/badge';
 import { button } from '@repo/design-system/ui/native/button';
-import { icon } from '@repo/design-system/ui/native/icon';
-import { iconButton } from '@repo/design-system/ui/native/icon-button';
-import { switchControl } from '@repo/design-system/ui/native/switch';
 import type { ThemedH } from '@repo/design-system/ui/native/theme';
 import * as Typography from '@repo/design-system/ui/native/typography';
 import type { HeartRateSplitModel } from '@repo/workout/types/heart-rate';
-import { Check, HeartPulse, Minus, Plus } from 'lucide';
 
 const { Message } = WorkoutModel;
 const { nativeMetrics: m } = NativeTokens;
@@ -20,169 +16,116 @@ const SPLIT_OPTIONS: ReadonlyArray<{ readonly id: HeartRateSplitModel; readonly 
   { id: 'strength_first', label: 'Strength-first' },
 ];
 
+const restingSource = { healthkit: 'Apple Health', manual: 'Manual', default: 'Default' };
+const maxSource = { manual: 'Manual', observed: 'Observed', tanaka: 'Tanaka estimate' };
+
+function zoneRanges<M>(h: ThemedH<M>, derived: DerivedWorkoutView) {
+  return h.view.children(
+    derived.hrZones.map((band) =>
+      Studio.row(h)
+        .key(`native-z-${band.zone}`)
+        .style({
+          paddingVertical: m.spacing * 2.5,
+          borderTopWidth: m.hairline,
+          borderTopColor: h.reads.theme.line,
+        })
+        .children(
+          Typography.large(h).children(band.shortLabel),
+          Typography.metric(h, { size: 'body' }).children(`${band.minBpm}–${band.maxBpm} bpm`),
+        ),
+    ),
+  );
+}
+
 export function nativeHeartRateSettingsCard<M>(
   h: ThemedH<M>,
   model: WorkoutModel.WorkoutModelState,
   derived: DerivedWorkoutView,
   mapMsg: (msg: WorkoutModel.WorkoutMessage) => M,
 ) {
-  const t = h.reads.theme;
   const { goals } = model;
-  const { hrProfile, hrZones } = derived;
-  const effectiveRhr = hrProfile.restingHrBpm;
-  const effectiveMax = hrProfile.maxHrBpm;
+  const { hrProfile } = derived;
 
-  return h.view
-    .style({
-      backgroundColor: t.surface,
-      borderRadius: m.radiusSurface,
-      borderWidth: m.hairline,
-      borderColor: t.line,
-      paddingHorizontal: m.spacing * 4,
-      paddingVertical: m.spacing * 4,
-      gap: m.spacing * 3,
-    })
-    .children(
+  return Studio.panel(h).children(
+    h.view
+      .style({ gap: m.spacing })
+      .children(
+        Typography.h3(h).children('Heart rate zones'),
+        Typography.muted(h).children('Karvonen zones use your resting and maximum heart rates.'),
+      ),
+    Studio.row(h).children(
+      Typography.large(h).children('Age'),
+      Studio.stepper(h, {
+        name: 'age',
+        value: goals.ageYears,
+        min: 16,
+        max: 95,
+        onChange: (ageYears) => mapMsg(Message.UpdatedGoals({ goals: { ...goals, ageYears } })),
+      }),
+    ),
+    Studio.row(h).children(
       h.view
-        .style({ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' })
+        .style({ gap: m.spacing })
         .children(
-          h.view
-            .style({ flexDirection: 'row', alignItems: 'center', gap: m.spacing * 2 })
-            .children(
-              icon(h, { icon: HeartPulse, size: m.spacing * 5, color: t.accent }),
-              Typography.h3(h).children('Heart Rate Zones'),
-            ),
-          badge(h, {
-            variant: 'outline',
-            label: `RHR ${effectiveRhr} · Max ${effectiveMax}`,
+          Typography.large(h).children('Resting HR (bpm)'),
+          Typography.muted(h).children(restingSource[hrProfile.restingHrSource]),
+        ),
+      Studio.stepper(h, {
+        name: 'resting heart rate',
+        value: hrProfile.restingHrBpm,
+        min: 35,
+        max: 115,
+        step: 2,
+        onChange: (manualRestingHrBpm) =>
+          mapMsg(Message.UpdatedGoals({ goals: { ...goals, manualRestingHrBpm } })),
+      }),
+    ),
+    goals.manualRestingHrBpm !== null &&
+      button(h, {
+        label: 'Reset resting heart rate',
+        accessibleName: 'Reset resting heart rate to automatic',
+        element: h.view.style({ minHeight: m.controlHeight }),
+        variant: 'secondary',
+        onPress: mapMsg(
+          Message.UpdatedGoals({
+            goals: { ...goals, manualRestingHrBpm: null },
+            notice: 'Resting heart rate set to automatic.',
           }),
         ),
-      Typography.muted(h).children(
-        `Karvonen % HRR (${hrProfile.restingHrSource} RHR · ${hrProfile.maxHrSource} max HR)`,
-      ),
-      h.view.style({ gap: m.spacing * 2 }).children(
-        h.view
-          .style({ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' })
-          .children(
-            Typography.h4(h).children(`Age: ${goals.ageYears}`),
-            h.view.style({ flexDirection: 'row', gap: m.spacing * 1.5 }).children(
-              iconButton(h, {
-                ariaLabel: 'Decrease age',
-                variant: 'outline',
-                size: 'sm',
-                onPress: mapMsg(
-                  Message.UpdatedGoals({
-                    goals: { ...goals, ageYears: Math.max(16, goals.ageYears - 1) },
-                  }),
-                ),
-              }).children(icon(h, { icon: Minus, size: m.spacing * 4, color: t.fg })),
-              iconButton(h, {
-                ariaLabel: 'Increase age',
-                variant: 'outline',
-                size: 'sm',
-                onPress: mapMsg(
-                  Message.UpdatedGoals({
-                    goals: { ...goals, ageYears: Math.min(95, goals.ageYears + 1) },
-                  }),
-                ),
-              }).children(icon(h, { icon: Plus, size: m.spacing * 4, color: t.fg })),
-            ),
-          ),
-        h.view
-          .style({ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' })
-          .children(
-            Typography.h4(h).children(`Resting HR: ${effectiveRhr} bpm`),
-            h.view
-              .style({ flexDirection: 'row', alignItems: 'center', gap: m.spacing * 1.5 })
-              .children(
-                goals.manualRestingHrBpm !== null &&
-                  button(h, {
-                    label: 'Auto',
-                    accessibleName: 'Reset resting heart rate to Apple Health',
-                    variant: 'ghost',
-                    size: 'sm',
-                    onPress: mapMsg(
-                      Message.UpdatedGoals({
-                        goals: { ...goals, manualRestingHrBpm: null },
-                        notice: 'Resting HR reset to Apple Health baseline.',
-                      }),
-                    ),
-                  }),
-                iconButton(h, {
-                  ariaLabel: 'Decrease resting heart rate',
-                  variant: 'outline',
-                  size: 'sm',
-                  onPress: mapMsg(
-                    Message.UpdatedGoals({
-                      goals: { ...goals, manualRestingHrBpm: Math.max(35, effectiveRhr - 2) },
-                    }),
-                  ),
-                }).children(icon(h, { icon: Minus, size: m.spacing * 4, color: t.fg })),
-                iconButton(h, {
-                  ariaLabel: 'Increase resting heart rate',
-                  variant: 'outline',
-                  size: 'sm',
-                  onPress: mapMsg(
-                    Message.UpdatedGoals({
-                      goals: { ...goals, manualRestingHrBpm: Math.min(115, effectiveRhr + 2) },
-                    }),
-                  ),
-                }).children(icon(h, { icon: Plus, size: m.spacing * 4, color: t.fg })),
-              ),
-          ),
-      ),
-      h.view.style({ gap: m.spacing * 1.5 }).children(
-        Typography.h4(h).children('Weekly HR split'),
-        h.view.style({ flexDirection: 'row', flexWrap: 'wrap', gap: m.spacing * 1.5 }).children(
-          SPLIT_OPTIONS.map((item) => {
-            const selected = goals.hrSplitModel === item.id;
-            return button(h, {
-              label: item.label,
-              variant: selected ? 'outline' : 'ghost',
-              size: 'sm',
-              ...(selected ? { icon: Check } : {}),
-              onPress: mapMsg(
-                Message.UpdatedGoals({
-                  goals: { ...goals, hrSplitModel: item.id },
-                  notice: `Weekly HR balance set to ${item.label}.`,
-                }),
-              ),
-            }).key(`hr-split-${item.id}`);
-          }),
+      }),
+    Studio.row(h).children(
+      h.view
+        .style({ gap: m.spacing })
+        .children(
+          Typography.large(h).children('Maximum HR'),
+          Typography.muted(h).children(maxSource[hrProfile.maxHrSource]),
         ),
-      ),
-      h.view.style({ gap: m.spacing }).children(
-        switchControl(h, {
-          label: 'Auto-adapt from HRV & resting HR',
-          checked: goals.hrAutoAdapt,
-          onToggle: (checked) =>
-            mapMsg(
+      Studio.reading(h).children(`${hrProfile.maxHrBpm} bpm`),
+    ),
+    zoneRanges(h, derived),
+    h.view.style({ gap: m.spacing * 2 }).children(
+      Typography.h4(h).children('Weekly HR split'),
+      Studio.choices(h).children(
+        SPLIT_OPTIONS.map((item) =>
+          Studio.choice(h, {
+            label: item.label,
+            selected: goals.hrSplitModel === item.id,
+            onPress: mapMsg(
               Message.UpdatedGoals({
-                goals: { ...goals, hrAutoAdapt: checked },
+                goals: { ...goals, hrSplitModel: item.id },
+                notice: `Weekly HR balance set to ${item.label}.`,
               }),
             ),
-        }),
-        Typography.muted(h).children(
-          'Dial hard days to Zone 2 or Zone 1 recovery when readiness drops.',
+          }).key(`hr-split-${item.id}`),
         ),
       ),
-      h.view.style({ gap: m.spacing * 1.5 }).children(
-        hrZones.map((band) =>
-          h.view
-            .key(`native-z-${band.zone}`)
-            .style({
-              flexDirection: 'row',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-              paddingVertical: m.spacing * 1.5,
-              borderTopWidth: m.hairline,
-              borderTopColor: t.line,
-            })
-            .children(
-              Typography.h4(h).children(band.shortLabel),
-              Typography.muted(h).children(`${band.minBpm}-${band.maxBpm} bpm`),
-            ),
-        ),
-      ),
-    );
+    ),
+    Studio.switchRow(h, {
+      label: 'Auto-adapt from HRV & resting HR',
+      description: 'Reduce hard days to Zone 2 or Zone 1 when readiness drops.',
+      checked: goals.hrAutoAdapt,
+      onToggle: (checked) =>
+        mapMsg(Message.UpdatedGoals({ goals: { ...goals, hrAutoAdapt: checked } })),
+    }),
+  );
 }

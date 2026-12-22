@@ -51,7 +51,7 @@ export const range = stylex.create({
   progressFill: {
     height: '100%',
     backgroundColor: color.accent,
-    transitionProperty: 'width',
+    transitionProperty: 'transform',
     transitionDuration: 'var(--speed-regular)',
     transitionTimingFunction: 'ease-out',
   },

@@ -582,6 +582,7 @@
   --elevation-card: 0 0.125rem 0.5rem rgb(36 24 12 / 6%), 0 0 0 0.0625rem rgb(36 24 12 / 6%);
 }
 
+:root.dark,
 [data-studio-theme='nocturne'],
 .min-h-dvh:has(.workspace [data-studio-theme='nocturne']) {
   color-scheme: dark;

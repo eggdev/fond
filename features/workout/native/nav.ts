@@ -1,5 +1,5 @@
 import * as WorkoutModel from '@features/workout/model/workout';
-import { Dumbbell, Flame, Settings, Sparkles, Wrench } from 'lucide';
+import { CalendarDays, Dumbbell, Flame, Settings, Sparkles } from 'lucide';
 
 const { Message } = WorkoutModel;
 
@@ -12,7 +12,7 @@ export function nativeDestinations<M>(
   return [
     {
       label: 'Today',
-      icon: Dumbbell,
+      icon: CalendarDays,
       active: active === 'today',
       onPress: mapMsg(Message.SwitchedView({ mode: 'today' })),
     },
@@ -24,7 +24,7 @@ export function nativeDestinations<M>(
     },
     {
       label: 'Gear',
-      icon: Wrench,
+      icon: Dumbbell,
       active: active === 'gear',
       onPress: mapMsg(Message.SwitchedView({ mode: 'gear' })),
     },

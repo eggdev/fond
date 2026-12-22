@@ -55,7 +55,7 @@ function isSymmetricPingpong(clip: MotionClip): boolean {
 
 export function naturalCycleSeconds(clip: MotionClip): number {
   if (clip.ride) {
-    return Math.max(0.6, clip.repS || 1.2);
+    return clip.repS > 0 ? clip.repS : 1.2;
   }
   const raw = Math.max(0.8, clip.repS || clip.spanS || 2.4);
   if (isSymmetricPingpong(clip)) {
@@ -83,6 +83,15 @@ export function remapClipSeconds(
 } {
   const t = Math.max(0, elapsedS);
   const cycleS = naturalCycleSeconds(clip);
+
+  if (clip.ride) {
+    const repProgress = (t % cycleS) / cycleS;
+    return {
+      clipT: t,
+      repProgress,
+      driveFraction: 0.5 - 0.5 * Math.cos(repProgress * Math.PI * 2),
+    };
+  }
 
   if (isSymmetricPingpong(clip)) {
     const u = (t % cycleS) / cycleS;

@@ -4,6 +4,7 @@ import * as NativeTokens from '@repo/design-system/ui/native-tokens';
 import { button } from '@repo/design-system/ui/native/button';
 import { icon } from '@repo/design-system/ui/native/icon';
 import { textField } from '@repo/design-system/ui/native/text-field';
+import * as Theme from '@repo/design-system/ui/native/theme';
 import type { ThemedH } from '@repo/design-system/ui/native/theme';
 import type {
   CollectionOptions,
@@ -170,12 +171,18 @@ function dock<M, R>(h: ThemedH<M>, options: WorkspaceOptions<M, Native.NoTextInp
 function desktopRail<M, R>(h: ThemedH<M>, options: WorkspaceOptions<M, Native.NoTextInput<M, R>>) {
   const t = h.reads.theme;
   const { quickAction } = options;
-  return h.view
+  return h.scroll
+    .prop('keyboardShouldPersistTaps', 'handled')
     .style({
+      flexGrow: 0,
+      flexShrink: 0,
       width: m.spacing * 58,
-      backgroundColor: t.surface,
+      backgroundColor: t.rail,
       borderRightWidth: m.hairline,
       borderRightColor: t.line,
+    })
+    .contentContainerStyle({
+      flexGrow: 1,
       paddingHorizontal: m.spacing * 3.5,
       paddingVertical: m.spacing * 5,
       justifyContent: 'space-between',
@@ -184,32 +191,8 @@ function desktopRail<M, R>(h: ThemedH<M>, options: WorkspaceOptions<M, Native.No
     .children(
       h.view.style({ gap: m.spacing * 5 }).children(
         h.view
-          .style({
-            flexDirection: 'row',
-            alignItems: 'center',
-            gap: m.spacing * 2.5,
-            paddingHorizontal: m.spacing * 2,
-          })
-          .children(
-            h.view.style({
-              width: m.spacing * 6,
-              height: m.spacing * 6,
-              borderRadius: m.radiusPill,
-              borderWidth: m.spacing * 1.4,
-              borderColor: t.accent,
-            }),
-            h.text
-              .prop('accessibilityRole', 'header')
-              .style({
-                color: t.fg,
-                fontFamily: m.fontFamily,
-                fontSize: m.textTitle,
-                lineHeight: m.headingLineHeight,
-                fontWeight: '700',
-                letterSpacing: m.cardTitleTracking,
-              })
-              .children(options.name),
-          ),
+          .style({ paddingHorizontal: m.spacing * 2 })
+          .children(Theme.wordmark(h, options.name)),
         h.view.style({ gap: m.spacing }).children(
           options.destinations.map(({ label, icon: glyph, active, onPress }) => {
             const color = active ? t.fg : t.fgMuted;

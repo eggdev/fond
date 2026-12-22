@@ -975,11 +975,7 @@ export function selectTodayWorkout(
   queuedWorkouts: ReadonlyArray<QueuedWorkout>,
   todayDate: string,
 ): QueuedWorkout | null {
-  const exact = queuedWorkouts.find((item) => item.date === todayDate);
-  if (exact) {
-    return exact;
-  }
-  return queuedWorkouts.find((item) => item.status !== 'completed') ?? queuedWorkouts[0] ?? null;
+  return queuedWorkouts.find((item) => item.date === todayDate) ?? null;
 }
 
 export function parseConstraintsList(json: string): ReadonlyArray<string> {

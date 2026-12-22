@@ -14,6 +14,7 @@ const results = { success: Check, error: CircleAlert } as const;
 
 type Link<M> = ReturnType<Html.H<M>['a']['attr']>;
 type WebButton<M> = ReturnType<Html.H<M>['button']['attr']>;
+
 /** The button's classes: its variant and size, then its states. */
 function buttonClass(
   variant: ReturnType<typeof Options.buttonParts>['variant'],
@@ -37,14 +38,19 @@ function buttonClass(
 function target<M>(
   h: Html.H<M>,
   element: Link<M> | undefined,
-  state: { readonly disabled: boolean; readonly resting: boolean; readonly onPress: M | undefined },
+  state: {
+    readonly disabled: boolean;
+    readonly resting: boolean;
+    readonly onPress: M | undefined;
+    readonly type: 'button' | 'submit' | undefined;
+  },
 ) {
-  const { disabled, resting, onPress } = state;
+  const { disabled, resting, onPress, type } = state;
   if (!element) {
     // A resting success keeps its focus: the kit marks it aria-disabled, not disabled.
     return UiButton(h, {
       onPress,
-      props: resting ? { disabled: true, focusableWhenDisabled: true } : { disabled },
+      props: resting ? { disabled: true, focusableWhenDisabled: true } : { disabled, type },
     });
   }
   if (disabled) {
@@ -57,13 +63,16 @@ function target<M>(
   return onPress === undefined ? element : element.on('click', onPress);
 }
 
-export function button<M>(h: Html.H<M>, options?: ButtonOptions<M>): WebButton<M>;
-export function button<M>(h: Html.H<M>, options: ButtonOptions<M, Link<M>>): WebButton<M> | Link<M>;
-export function button<M>(h: Html.H<M>, options: ButtonOptions<M, Link<M>> = {}) {
+export function button<M>(h: Html.H<M>, options?: ButtonOptions<M, never, 'web'>): WebButton<M>;
+export function button<M>(
+  h: Html.H<M>,
+  options: ButtonOptions<M, Link<M>, 'web'>,
+): WebButton<M> | Link<M>;
+export function button<M>(h: Html.H<M>, options: ButtonOptions<M, Link<M>, 'web'> = {}) {
   const { size, variant } = Options.buttonParts(options);
   const disabled = options.loading === true || options.disabled === true;
   const { face, shown, resting, onPress } = ButtonFace.buttonState(options);
-  const element = target(h, options.element, { disabled, resting, onPress });
+  const element = target(h, options.element, { disabled, resting, onPress, type: options.type });
   const look = ButtonFace.buttonLook(options, variant);
   const { failed } = look;
   const styled = element

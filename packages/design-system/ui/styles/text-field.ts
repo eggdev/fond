@@ -32,11 +32,10 @@ export const textField = stylex.create({
     backgroundColor: { default: color.press, ':disabled': color.disabled },
     cursor: { default: null, ':disabled': 'not-allowed' },
     outlineStyle: 'none',
-    // A control in a `Field` that shows an error keeps its red border on focus and draws no ring, as the source does.
     boxShadow: {
       default: 'var(--shadow-field)',
       ':focus-visible': 'var(--shadow-field-focus)',
-      ':is([data-field-error]):focus-visible': 'none',
+      ':is([data-field-error]):focus-visible': 'var(--shadow-ring-offset)',
     },
     transitionProperty: 'border-color,box-shadow',
     transitionDuration: 'var(--speed-quick)',

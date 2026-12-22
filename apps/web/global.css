@@ -34,7 +34,7 @@
  */
 @layer base {
   html {
-    color-scheme: dark;
+    color-scheme: light dark;
     color: var(--fg);
     font-synthesis: none;
     -webkit-font-smoothing: antialiased;
@@ -68,6 +68,10 @@
   h2,
   h3 {
     text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
   }
 
   input:-webkit-autofill,

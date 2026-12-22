@@ -2,6 +2,7 @@ import * as Queries from '@features/workout/model/workout-queries';
 import * as Client from '@repo/sync/ui/client';
 import type { ClientSync } from '@repo/sync/ui/client';
 import * as Contract from '@repo/workout/contract/workout';
+import type { LiveWorkoutState } from '@repo/workout/types/workout';
 import type { Layer } from 'effect';
 import { Effect, Schema } from 'effect';
 import { Command } from 'effect/ui';
@@ -40,4 +41,27 @@ export class SyncLivePlaybackCommand extends Command.Service<SyncLivePlaybackCom
         }),
     ),
   );
+}
+
+function syncStatusFor(state: LiveWorkoutState): 'ready' | 'playing' | 'paused' | 'finished' {
+  if (state.status === 'completed') {
+    return 'finished';
+  }
+  if (state.status === 'paused') {
+    return 'paused';
+  }
+  if (state.status === 'idle') {
+    return 'ready';
+  }
+  return 'playing';
+}
+
+export function makeLiveSyncCommand(queuedWorkoutId: string, state: LiveWorkoutState) {
+  return SyncLivePlaybackCommand.make({
+    queuedWorkoutId,
+    status: syncStatusFor(state),
+    stepIndex: state.currentStepIndex,
+    stateJson: JSON.stringify(state),
+    controllerDevice: 'web',
+  }).pipe(Command.asNoop);
 }

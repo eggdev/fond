@@ -12,7 +12,6 @@ import * as Helpers from '@features/workout/model/workout-helpers';
 import * as Queries from '@features/workout/model/workout-queries';
 import * as WorkoutSync from '@features/workout/model/workout-sync';
 import type { Update } from '@repo/application/ui/update';
-import type { LiveWorkoutState } from '@repo/workout/types/workout';
 import * as WorkoutTypes from '@repo/workout/types/workout';
 import * as HealthBridge from '@repo/workout/ui/health-bridge';
 import * as PlaybackReducer from '@repo/workout/ui/playback-reducer';
@@ -37,12 +36,14 @@ export const QuickActionIdSchema = Schema.Literals([
 export const Model = Schema.Struct({
   viewMode: ViewMode,
   todayDate: Schema.String,
+  awaitingPlan: Schema.Boolean,
   query: Schema.String,
   searchOpen: Schema.Boolean,
   quickActionsOpen: Schema.Boolean,
   agentDraft: Schema.String,
   agentMessages: Schema.Array(WorkoutAgent.AgentChatEntrySchema),
   previewIndex: Schema.Int,
+  historyPage: Schema.Int,
   studioDark: Schema.Boolean,
   stageSlowMo: Schema.Boolean,
   todayAdjustOpen: Schema.Boolean,
@@ -79,7 +80,7 @@ export const Model = Schema.Struct({
 export type WorkoutModelState = typeof Model.Type;
 
 export const Message = UiSchema.TaggedEnum({
-  LoadedContext: { todayDate: Schema.String, shouldAutoQueue: Schema.Boolean },
+  LoadedContext: CmdLoadContext.LoadedContextResult.fields,
   SwitchedView: { mode: ViewMode },
   UpdatedQuery: { query: Schema.String },
   ToggledSearch: { open: Schema.Boolean },
@@ -92,6 +93,7 @@ export const Message = UiSchema.TaggedEnum({
   TriggeredQuickAction: { actionId: QuickActionIdSchema },
   CycledPreview: { delta: Schema.Int, total: Schema.Int },
   SelectedPreview: { index: Schema.Int },
+  ChangedHistoryPage: { page: Schema.Int },
   ToggledStudioTheme: {},
   ToggledStageSlowMo: {},
   ToggledTodayAdjust: {},
@@ -195,13 +197,17 @@ export const Message = UiSchema.TaggedEnum({
 });
 export type WorkoutMessage = typeof Message.Type;
 
+const WorkoutEvent = UiSchema.TaggedEnum({ ChangedStudio: { dark: Schema.Boolean } });
+
 export const workoutDefinition = {
+  events: WorkoutEvent,
   name: 'WorkoutScreen',
   queries: {
     sync: { query: Queries.WorkoutSnapshotQuery, args: () => ({}), restore: false as const },
   },
   props: Schema.Struct({
     initialDate: Schema.optional(Schema.String),
+    initialStudioDark: Schema.optional(Schema.Boolean),
   }),
   model: Model,
   message: Message,
@@ -210,27 +216,49 @@ export const workoutDefinition = {
 const Definition = Component.define(workoutDefinition);
 type Context = Update<typeof Definition>;
 
-function syncStatusFor(state: LiveWorkoutState): 'ready' | 'playing' | 'paused' | 'finished' {
-  if (state.status === 'completed') {
-    return 'finished';
+function recordActiveDay($: Context) {
+  const date = $.model.todayDate;
+  if (!date) {
+    return $.model;
   }
-  if (state.status === 'paused') {
-    return 'paused';
-  }
-  if (state.status === 'idle') {
-    return 'ready';
-  }
-  return 'playing';
+  return $.evolve({ quickActionsOpen: false, errorMessage: null }).run(
+    CmdHealthDay.RecordHealthActiveDayCommand.make({ date }).pipe(
+      Command.map((ok) => Message.RecordedHealthDay({ ok })),
+    ),
+  );
 }
 
-function makeLiveSyncCommand(queuedWorkoutId: string, state: LiveWorkoutState) {
-  return CmdSyncLive.SyncLivePlaybackCommand.make({
-    queuedWorkoutId,
-    status: syncStatusFor(state),
-    stepIndex: state.currentStepIndex,
-    stateJson: JSON.stringify(state),
-    controllerDevice: 'web',
-  }).pipe(Command.asNoop);
+function generateSession(
+  $: Context,
+  { archetype, rideStyle }: Omit<typeof Message.cases.ClickedGenerate.Type, '_tag'>,
+) {
+  if ($.model.busyAction !== null || !$.model.todayDate) {
+    return $.model;
+  }
+  if ($.model.liveState !== null && $.model.liveState.status !== 'completed') {
+    return $.evolve({
+      quickActionsOpen: false,
+      errorMessage:
+        'A workout is in progress. Open Today and finish it before starting a new session.',
+    });
+  }
+  const nextSeed = $.model.seedCounter + 1;
+  return $.evolve({
+    quickActionsOpen: false,
+    viewMode: 'today',
+    busyAction: 'generating',
+    previewIndex: 0,
+    errorMessage: null,
+    statusNotice: null,
+    seedCounter: nextSeed,
+  }).run(
+    CmdGenerate.GenerateWorkoutCommand.make({
+      date: $.model.todayDate,
+      seedOffset: nextSeed,
+      ...(archetype === undefined ? {} : { archetype }),
+      ...(rideStyle === undefined ? {} : { rideStyle }),
+    }).pipe(Command.map((result) => Message.MutationSettled({ result }))),
+  );
 }
 
 function makeHealthProfileCommand(
@@ -250,13 +278,15 @@ export const workoutLogic = {
     $.set({
       viewMode: 'today',
       todayDate: $.props.initialDate ?? '',
+      awaitingPlan: false,
       query: '',
       searchOpen: false,
       quickActionsOpen: false,
       agentDraft: '',
       agentMessages: [],
       previewIndex: 0,
-      studioDark: false,
+      historyPage: 1,
+      studioDark: $.props.initialStudioDark ?? false,
       stageSlowMo: false,
       todayAdjustOpen: false,
       selectedStepId: null,
@@ -291,14 +321,7 @@ export const workoutLogic = {
     }).run(
       CmdLoadContext.LoadWorkoutContextCommand.make(
         $.props.initialDate === undefined ? {} : { overrideDate: $.props.initialDate },
-      ).pipe(
-        Command.map((res) =>
-          Message.LoadedContext({
-            todayDate: res.todayDate,
-            shouldAutoQueue: res.shouldAutoQueue,
-          }),
-        ),
-      ),
+      ).pipe(Command.map((res) => Message.LoadedContext(res))),
       makeHealthProfileCommand(
         $.props.initialDate === undefined
           ? { action: 'load' }
@@ -319,12 +342,17 @@ export const workoutLogic = {
   update: {
     LoadedContext: (
       $: Context,
-      { todayDate, shouldAutoQueue }: typeof Message.cases.LoadedContext.Type,
+      { todayDate, shouldAutoQueue, awaitingPlan }: typeof Message.cases.LoadedContext.Type,
     ) => {
       if (!shouldAutoQueue || $.model.busyAction !== null) {
-        return $.evolve({ todayDate });
+        return $.evolve({ todayDate, awaitingPlan });
       }
-      return $.evolve({ todayDate, busyAction: 'generating', errorMessage: null }).run(
+      return $.evolve({
+        todayDate,
+        awaitingPlan,
+        busyAction: 'generating',
+        errorMessage: null,
+      }).run(
         CmdGenerate.GenerateWorkoutCommand.make({ date: todayDate }).pipe(
           Command.map((result) => Message.MutationSettled({ result, silent: true })),
         ),
@@ -346,10 +374,8 @@ export const workoutLogic = {
         statusNotice: null,
         errorMessage: null,
       }).viewTransition(['fond-workout-roll']);
-      return mode === 'settings'
-        ? next.run(
-            makeHealthProfileCommand({ action: 'load', date: $.model.todayDate || '2026-01-01' }),
-          )
+      return mode === 'settings' && $.model.todayDate
+        ? next.run(makeHealthProfileCommand({ action: 'load', date: $.model.todayDate }))
         : next;
     },
 
@@ -370,7 +396,13 @@ export const workoutLogic = {
     SelectedPreview: ($: Context, { index }: typeof Message.cases.SelectedPreview.Type) =>
       $.evolve({ previewIndex: Math.max(0, index) }),
 
-    ToggledStudioTheme: ($: Context) => $.evolve({ studioDark: !$.model.studioDark }),
+    ChangedHistoryPage: ($: Context, { page }: typeof Message.cases.ChangedHistoryPage.Type) =>
+      $.evolve({ historyPage: Math.max(1, page) }),
+
+    ToggledStudioTheme: ($: Context) => {
+      const dark = !$.model.studioDark;
+      return $.evolve({ studioDark: dark }).emit(WorkoutEvent.ChangedStudio({ dark }));
+    },
 
     ToggledStageSlowMo: ($: Context) => $.evolve({ stageSlowMo: !$.model.stageSlowMo }),
 
@@ -384,30 +416,7 @@ export const workoutLogic = {
     UpdatedConstraint: ($: Context, { text }: typeof Message.cases.UpdatedConstraint.Type) =>
       $.evolve({ constraintText: text, errorMessage: null }),
 
-    ClickedGenerate: (
-      $: Context,
-      { archetype, rideStyle }: typeof Message.cases.ClickedGenerate.Type,
-    ) => {
-      if ($.model.busyAction !== null) {
-        return $.model;
-      }
-      const nextSeed = $.model.seedCounter + 1;
-      const date = $.model.todayDate || '2026-01-01';
-      return $.evolve({
-        busyAction: 'generating',
-        previewIndex: 0,
-        errorMessage: null,
-        statusNotice: null,
-        seedCounter: nextSeed,
-      }).run(
-        CmdGenerate.GenerateWorkoutCommand.make({
-          date,
-          seedOffset: nextSeed,
-          ...(archetype === undefined ? {} : { archetype }),
-          ...(rideStyle === undefined ? {} : { rideStyle }),
-        }).pipe(Command.map((result) => Message.MutationSettled({ result }))),
-      );
-    },
+    ClickedGenerate: generateSession,
 
     ClickedAdjust: (
       $: Context,
@@ -426,9 +435,7 @@ export const workoutLogic = {
         CmdAdjust.AdjustWorkoutCommand.make({
           queuedWorkoutId,
           constraintText: text,
-          ...($.model.liveState === null
-            ? {}
-            : { liveStateJson: JSON.stringify($.model.liveState) }),
+          ...CmdAdjust.liveInput($.model, queuedWorkoutId),
         }).pipe(Command.map((result) => Message.MutationSettled({ result }))),
       );
     },
@@ -459,7 +466,9 @@ export const workoutLogic = {
         });
       }
       const nextLive =
-        $.model.liveState !== null && result.updatedSteps !== undefined
+        $.model.liveState !== null &&
+        result.updatedSteps !== undefined &&
+        $.model.activeQueuedWorkoutId === result.adjustedWorkoutId
           ? PlaybackReducer.reduceLiveWorkoutState($.model.liveState, {
               type: 'applyLiveSwap',
               newSteps: result.updatedSteps,
@@ -516,7 +525,7 @@ export const workoutLogic = {
           statusNotice: null,
         })
           .viewTransition(['fond-workout-roll'])
-          .run(makeLiveSyncCommand(queuedWorkoutId, resumed));
+          .run(CmdSyncLive.makeLiveSyncCommand(queuedWorkoutId, resumed));
       }
       const created = PlaybackReducer.createLiveWorkoutState(queuedWorkoutId, steps);
       const started = PlaybackReducer.reduceLiveWorkoutState(
@@ -534,7 +543,7 @@ export const workoutLogic = {
         statusNotice: null,
       })
         .viewTransition(['fond-workout-roll'])
-        .run(makeLiveSyncCommand(queuedWorkoutId, started));
+        .run(CmdSyncLive.makeLiveSyncCommand(queuedWorkoutId, started));
     },
 
     SyncedFromRemote: (
@@ -566,7 +575,7 @@ export const workoutLogic = {
         type: $.model.liveState.status === 'paused' ? 'resume' : 'pause',
       });
       return $.evolve({ liveState: next }).run(
-        makeLiveSyncCommand($.model.activeQueuedWorkoutId, next),
+        CmdSyncLive.makeLiveSyncCommand($.model.activeQueuedWorkoutId, next),
       );
     },
 
@@ -578,7 +587,7 @@ export const workoutLogic = {
         type: 'completeRepStep',
       });
       return $.evolve({ liveState: next }).run(
-        makeLiveSyncCommand($.model.activeQueuedWorkoutId, next),
+        CmdSyncLive.makeLiveSyncCommand($.model.activeQueuedWorkoutId, next),
       );
     },
 
@@ -588,7 +597,7 @@ export const workoutLogic = {
       }
       const next = PlaybackReducer.reduceLiveWorkoutState($.model.liveState, { type: 'next' });
       return $.evolve({ liveState: next }).run(
-        makeLiveSyncCommand($.model.activeQueuedWorkoutId, next),
+        CmdSyncLive.makeLiveSyncCommand($.model.activeQueuedWorkoutId, next),
       );
     },
 
@@ -598,7 +607,7 @@ export const workoutLogic = {
       }
       const next = PlaybackReducer.reduceLiveWorkoutState($.model.liveState, { type: 'previous' });
       return $.evolve({ liveState: next }).run(
-        makeLiveSyncCommand($.model.activeQueuedWorkoutId, next),
+        CmdSyncLive.makeLiveSyncCommand($.model.activeQueuedWorkoutId, next),
       );
     },
 
@@ -612,7 +621,7 @@ export const workoutLogic = {
         next.currentStepIndex !== prev.currentStepIndex || next.status !== prev.status;
       if (changedStepOrStatus && $.model.activeQueuedWorkoutId !== null) {
         return $.evolve({ liveState: next }).run(
-          makeLiveSyncCommand($.model.activeQueuedWorkoutId, next),
+          CmdSyncLive.makeLiveSyncCommand($.model.activeQueuedWorkoutId, next),
         );
       }
       return $.evolve({ liveState: next });
@@ -665,14 +674,7 @@ export const workoutLogic = {
           : {}),
       }).run(CmdSaveEquipment.SaveEquipmentCommand.make(payload).pipe(Command.asNoop)),
 
-    ClickedHealthActiveDay: ($: Context) => {
-      const date = $.model.todayDate || '2026-01-01';
-      return $.evolve({ errorMessage: null }).run(
-        CmdHealthDay.RecordHealthActiveDayCommand.make({ date }).pipe(
-          Command.map((ok) => Message.RecordedHealthDay({ ok })),
-        ),
-      );
-    },
+    ClickedHealthActiveDay: recordActiveDay,
 
     RecordedHealthDay: ($: Context) =>
       $.evolve({ statusNotice: 'Apple Health active day logged to your streak.' }),
@@ -687,21 +689,21 @@ export const workoutLogic = {
       }),
 
     ClickedLinkHealth: ($: Context) =>
-      $.model.healthBusy
+      $.model.healthBusy || !$.model.todayDate
         ? $.model
         : $.evolve({ healthBusy: true, errorMessage: null, statusNotice: null }).run(
-            makeHealthProfileCommand({ action: 'link', date: $.model.todayDate || '2026-01-01' }),
+            makeHealthProfileCommand({ action: 'link', date: $.model.todayDate }),
           ),
 
     ClickedSyncHealth: ($: Context) =>
-      $.model.healthBusy
+      $.model.healthBusy || !$.model.todayDate
         ? $.model
         : $.evolve({ healthBusy: true, errorMessage: null, statusNotice: null }).run(
-            makeHealthProfileCommand({ action: 'sync', date: $.model.todayDate || '2026-01-01' }),
+            makeHealthProfileCommand({ action: 'sync', date: $.model.todayDate }),
           ),
 
     ClickedOpenHealthSettings: ($: Context) =>
-      $.model.healthBusy
+      $.model.healthBusy || !$.model.todayDate
         ? $.model
         : $.evolve({ healthBusy: true, errorMessage: null, statusNotice: null }).run(
             makeHealthProfileCommand({ action: 'open-settings' }),
@@ -916,7 +918,10 @@ export const workoutLogic = {
           }).pipe(Command.asNoop),
         );
       }
-      const date = $.model.todayDate || '2026-01-01';
+      const date = $.model.todayDate;
+      if (!date) {
+        return $.evolve({ errorMessage: 'Your workout day is loading. Try again in a moment.' });
+      }
       return $.evolve({
         weightSheetOpen: false,
         goals: nextGoals,
@@ -957,9 +962,7 @@ export const workoutLogic = {
           CmdAdjust.AdjustWorkoutCommand.make({
             queuedWorkoutId,
             constraintText: text,
-            ...($.model.liveState === null
-              ? {}
-              : { liveStateJson: JSON.stringify($.model.liveState) }),
+            ...CmdAdjust.liveInput($.model, queuedWorkoutId),
           }).pipe(Command.map((result) => Message.MutationSettled({ result }))),
         );
       }
@@ -1010,32 +1013,10 @@ export const workoutLogic = {
         });
       }
       if (actionId === 'new_workout') {
-        const nextSeed = $.model.seedCounter + 1;
-        const date = $.model.todayDate || '2026-01-01';
-        return $.evolve({
-          quickActionsOpen: false,
-          viewMode: 'today',
-          busyAction: 'generating',
-          errorMessage: null,
-          statusNotice: null,
-          seedCounter: nextSeed,
-        }).run(
-          CmdGenerate.GenerateWorkoutCommand.make({
-            date,
-            seedOffset: nextSeed,
-          }).pipe(Command.map((result) => Message.MutationSettled({ result }))),
-        );
+        return generateSession($, {});
       }
       if (actionId === 'log_active_day') {
-        const date = $.model.todayDate || '2026-01-01';
-        return $.evolve({
-          quickActionsOpen: false,
-          errorMessage: null,
-        }).run(
-          CmdHealthDay.RecordHealthActiveDayCommand.make({ date }).pipe(
-            Command.map((ok) => Message.RecordedHealthDay({ ok })),
-          ),
-        );
+        return recordActiveDay($);
       }
       const actionDef = Helpers.QUICK_ACTIONS.find((entry) => entry.id === actionId);
       const seed = actionDef?.promptSeed ?? '';

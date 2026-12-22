@@ -10,8 +10,8 @@ export const authTitle = (mode: AuthMode) => (mode === 'sign-up' ? 'Create accou
 
 export const authDescription = (mode: AuthMode) =>
   mode === 'sign-up'
-    ? 'Create an account to sync your workspace across devices.'
-    : 'Sign in with your email and password to continue.';
+    ? 'Keep your workouts and streak in sync across devices.'
+    : 'Sign in to pick up your workout on this device.';
 
 export const authSwitch = <M>(h: Html.H<M>, mode: AuthMode) =>
   h.div.class('flex items-center gap-1 text-caption text-fg-muted').children(
@@ -27,19 +27,38 @@ export const authSwitch = <M>(h: Html.H<M>, mode: AuthMode) =>
     }),
   );
 
-export const brandMark = <M>(h: Html.H<M>) =>
+const brandMark = <M>(h: Html.H<M>) =>
   h.a
     .attr('href', '/')
     .class(
-      'inline-flex items-center gap-2 rounded-control text-label font-semibold text-fg focus-visible:shadow-focus',
+      'inline-flex min-h-control items-center gap-2 self-start rounded-control text-title font-semibold tracking-display text-fg focus-visible:shadow-focus',
     )
     .children(
-      h.span.attr('aria-hidden', 'true').class('inline-block size-2.5 rounded-pill bg-accent'),
-      'Clutch',
+      h.span.attr('aria-hidden', 'true').class('workspace-mark').children(h.span, h.span, h.span),
+      'Fond',
     );
 
 export const authCanvas = <M>(h: Html.H<M>) =>
-  h.main.class('flex min-h-dvh flex-col items-center justify-center bg-bg px-4 py-12');
+  h.main.class('flex min-h-dvh flex-col items-center justify-center bg-bg px-4 text-fg').style({
+    paddingTop: 'calc(16 * var(--spacing) + env(safe-area-inset-top))',
+    paddingBottom: 'calc(12 * var(--spacing) + env(safe-area-inset-bottom))',
+  });
+
+export const authPanel = <M>(h: Html.H<M>) =>
+  h.section.class(
+    'w-full overflow-hidden rounded-surface border border-line bg-surface-raised shadow-card',
+  );
+
+export const authHeader = <M>(h: Html.H<M>, title: string, description: string) =>
+  h.header
+    .class('flex flex-col gap-2 border-b border-line bg-surface px-6 pt-4 pb-6')
+    .children(
+      brandMark(h),
+      Typography.h1(h).children(title),
+      WebCard.cardDescription(h).children(description),
+    );
+
+export const authContent = <M>(h: Html.H<M>) => h.div.class('flex min-w-0 flex-col gap-4 p-6');
 
 // Skeleton matches the loaded card field heights so the column does not shift when the session check settles.
 export const authLoading = <M>(h: Html.H<M>, mode: AuthMode) =>
@@ -49,25 +68,17 @@ export const authLoading = <M>(h: Html.H<M>, mode: AuthMode) =>
       .class('flex w-full max-w-md flex-col items-center gap-6')
       .children(
         h.span.attr('role', 'status').class('sr-only').children('Loading…'),
-        brandMark(h),
-        WebCard.card(h, { className: 'w-full' }).children(
-          WebCard.cardHeader(h).children(
-            Typography.h1(h).children(authTitle(mode)),
-            WebCard.cardDescription(h).children(authDescription(mode)),
-          ),
-          WebCard.cardContent(h).children(
-            h.div
-              .class('flex flex-col gap-4')
-              .children(
-                mode === 'sign-up' && skeleton(h, { height: 14 }),
-                skeleton(h, { height: 14 }),
-                mode === 'sign-up'
-                  ? h.div
-                      .class('flex flex-col gap-2')
-                      .children(skeleton(h, { height: 14 }), skeleton(h, { height: 4, width: 40 }))
-                  : skeleton(h, { height: 14 }),
-                skeleton(h, { height: 9 }),
-              ),
+        authPanel(h).children(
+          authHeader(h, authTitle(mode), authDescription(mode)),
+          authContent(h).children(
+            mode === 'sign-up' && skeleton(h, { height: 14 }),
+            skeleton(h, { height: 14 }),
+            mode === 'sign-up'
+              ? h.div
+                  .class('flex flex-col gap-2')
+                  .children(skeleton(h, { height: 14 }), skeleton(h, { height: 4, width: 40 }))
+              : skeleton(h, { height: 14 }),
+            skeleton(h, { height: 9 }),
           ),
         ),
         authSwitch(h, mode),

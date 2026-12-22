@@ -102,9 +102,18 @@ async function stableShot(page: Page, options: SnapOptions) {
   return previous;
 }
 
-/** Sets the scheme the way the boot script does: the `dark` class on `<html>`. */
+/** Switch the whole scene, including its renderer, without scrolling the page. */
 async function setScheme(page: Page, scheme: Scheme) {
   await page.emulateMedia({ colorScheme: scheme, reducedMotion: 'reduce' });
+  // A studio palette owns both CSS and the animated scene. Use its actual control.
+  const studio = page.locator('[data-studio-switch]').first();
+  if (await studio.count()) {
+    if ((await studio.getAttribute('data-studio-switch')) !== scheme) {
+      await studio.dispatchEvent('click');
+      await expect(studio).toHaveAttribute('data-studio-switch', scheme);
+    }
+    return;
+  }
   // A string runs in the page, which has the DOM that this file's types lack.
   await page.evaluate(
     `document.documentElement.classList.toggle('dark', ${scheme === 'dark'});

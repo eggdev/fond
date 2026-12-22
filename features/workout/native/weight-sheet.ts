@@ -1,11 +1,11 @@
 import * as WorkoutModel from '@features/workout/model/workout';
+import { draftSheet } from '@features/workout/native/presentation/draft-sheet';
+import { studioField } from '@features/workout/native/studio-field';
 import * as NativeTokens from '@repo/design-system/ui/native-tokens';
-import * as NativeAlert from '@repo/design-system/ui/native/alert';
 import { button } from '@repo/design-system/ui/native/button';
-import { textField } from '@repo/design-system/ui/native/text-field';
 import type { ThemedH } from '@repo/design-system/ui/native/theme';
 import * as Typography from '@repo/design-system/ui/native/typography';
-import * as Workspace from '@repo/design-system/ui/native/workspace';
+import * as HealthBridge from '@repo/workout/ui/health-bridge';
 import { Scale } from 'lucide';
 
 const { Message } = WorkoutModel;
@@ -16,41 +16,55 @@ export function nativeWeightSheet<M>(
   model: WorkoutModel.WorkoutModelState,
   mapMsg: (msg: WorkoutModel.WorkoutMessage) => M,
 ) {
-  const unit = model.goals.weightUnit;
-  return Workspace.detail(h, {
+  const { weightUnit: unit } = model.goals;
+  const { healthStatus, weightInput, targetWeightInput } = model;
+  const canExport =
+    healthStatus.canWriteWeight ?? (healthStatus.authorized && !healthStatus.readOnly);
+  // An empty target clears the goal. A mistyped target must never clear it.
+  const invalid = (value: string) =>
+    value.trim() !== '' && HealthBridge.parseWeightInputToLb(value, unit) === null;
+  const invalidWeight = invalid(weightInput);
+  const invalidTarget = invalid(targetWeightInput);
+  const save = invalidWeight || invalidTarget ? undefined : mapMsg(Message.SubmittedWeight());
+
+  return draftSheet(h, {
     title: 'Weight & target goal',
+    draft: [weightInput, targetWeightInput],
     onClose: mapMsg(Message.ClosedWeightSheet()),
-    children: h.view.style({ gap: m.spacing * 4 }).children(
-      model.errorMessage !== null &&
-        NativeAlert.alert(h, {
-          variant: 'destructive',
-          size: 'sm',
-          description: model.errorMessage,
-        }),
-      Typography.muted(h).children(
-        model.healthStatus.authorized
-          ? 'Logged weights save to your personal metrics and sync directly to Apple Health.'
-          : 'Track your current weight and target goal here. Link Apple Health to sync automatically.',
-      ),
-      textField(h, {
+    children: h.view.style({ gap: m.spacing * 5 }).children(
+      studioField(h, {
         label: `Current weight (${unit})`,
-        value: model.weightInput,
+        value: weightInput,
+        decimal: true,
+        placeholder: unit === 'kg' ? 'e.g. 80.5' : 'e.g. 178.0',
+        error: invalidWeight ? `Enter a valid weight in ${unit}.` : null,
         onUpdate: (text) => mapMsg(Message.UpdatedWeightInput({ text })),
-      })
-        .prop('placeholder', unit === 'kg' ? 'e.g. 80.5' : 'e.g. 178.0')
-        .prop('keyboardType', 'decimal-pad'),
-      textField(h, {
+      }),
+      studioField(h, {
         label: `Goal weight (${unit}, optional)`,
-        value: model.targetWeightInput,
+        value: targetWeightInput,
+        decimal: true,
+        placeholder: unit === 'kg' ? 'e.g. 77.0' : 'e.g. 170.0',
+        error: invalidTarget ? `Enter a valid goal in ${unit} or leave it blank.` : null,
         onUpdate: (text) => mapMsg(Message.UpdatedTargetWeightInput({ text })),
-      })
-        .prop('placeholder', unit === 'kg' ? 'e.g. 77.0' : 'e.g. 170.0')
-        .prop('keyboardType', 'decimal-pad'),
+        onSubmit: save,
+      }),
+      model.goals.targetWeightLb !== null &&
+        targetWeightInput.trim() === '' &&
+        Typography.muted(h).children('Saving with a blank goal removes your target.'),
+      Typography.muted(h).children(
+        canExport
+          ? 'Your current weight saves to personal metrics and syncs with Apple Health.'
+          : 'Your weight and goal save to your personal metrics in Fond.',
+      ),
       button(h, {
         label: 'Save weight & goal',
         variant: 'primary',
+        size: 'lg',
+        element: h.view.style({ minHeight: m.rowHeight }),
         icon: Scale,
-        onPress: mapMsg(Message.SubmittedWeight()),
+        disabled: save === undefined,
+        onPress: save,
       }),
     ),
   });

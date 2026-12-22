@@ -1,4 +1,5 @@
 import type { MotionClip, Pose, Vec2, Vec3 } from '@repo/workout/types/mannequin-core';
+import type { StageDrawingContext } from '@repo/workout/ui/art-stage-context';
 import type {
   ArtStageVariant,
   StageProjection,
@@ -43,7 +44,7 @@ function sampleVelocityTrail(
   return out;
 }
 
-function tracePolyline(ctx: CanvasRenderingContext2D, pts: ReadonlyArray<Vec2>): void {
+function tracePolyline(ctx: StageDrawingContext, pts: ReadonlyArray<Vec2>): void {
   ctx.beginPath();
   for (let i = 0; i < pts.length; i += 1) {
     const p = pts[i];
@@ -58,7 +59,7 @@ function tracePolyline(ctx: CanvasRenderingContext2D, pts: ReadonlyArray<Vec2>):
 }
 
 function paintChronoTicks(
-  ctx: CanvasRenderingContext2D,
+  ctx: StageDrawingContext,
   samples: ReadonlyArray<TrailSample>,
   rgb: readonly [number, number, number],
   alphaScale: number,
@@ -109,7 +110,7 @@ function buildRibbonOutline(samples: ReadonlyArray<TrailSample>, maxHalfW: numbe
 }
 
 function paintFocalHalo(
-  ctx: CanvasRenderingContext2D,
+  ctx: StageDrawingContext,
   head: Vec2,
   leadSpeed: number,
   rgb: readonly [number, number, number],
@@ -130,7 +131,7 @@ function paintFocalHalo(
 }
 
 export function paintKineticTrail(
-  ctx: CanvasRenderingContext2D,
+  ctx: StageDrawingContext,
   clip: MotionClip,
   seconds: number,
   proj: StageProjection,
