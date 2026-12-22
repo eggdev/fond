@@ -51,8 +51,9 @@ vec3 shadeMaterialLinear(
     return col;
   }
 
-  float heat = sampleMuscleHeat(pos, uPower, uHingeLoad);
   bool isShoe = abs(matId - MAT_SHOE) < 0.2;
+  float heat = (isShoe || uGhostPass > 0.5) ? 0.0 : sampleMuscleHeat(pos);
+  float heatMask = smoothstep(0.14, 0.88, heat);
 
   if (uSculptStyle == 0) {
     // Sunlit Parian bisque marble (Light) vs Patinated museum satin dark bronze (Dark)
@@ -67,13 +68,25 @@ vec3 shadeMaterialLinear(
     float skyW = 0.45 + 0.55 * nor.y;
     float bounceW = clamp(0.55 - 0.45 * nor.y, 0.0, 1.0) * exp(-max(pos.y, 0.0) * 1.3);
 
-    vec3 col = albedo * (coolFillCol * (0.45 * skyW + 0.55 * fillDiff) + bounceCol * bounceW + keyCol * litDiff) * ao;
+    vec3 lighting = (coolFillCol * (0.45 * skyW + 0.55 * fillDiff) + bounceCol * bounceW + keyCol * litDiff) * ao;
+    vec3 col = albedo * lighting;
 
-    // Refined warm golden-amber edge translucency along active muscle chains (never blotchy pink!)
-    if (!isShoe) {
-      float edgeGlow = pow(1.0 - NdotV, 2.0) * (0.35 + 0.65 * clamp(dot(-nor, keyDir) * 0.5 + 0.5, 0.0, 1.0));
-      vec3 sssWarm = mix(vec3(0.72, 0.24, 0.07), vec3(0.92, 0.30, 0.09), uDarkMode);
-      col += sssWarm * heat * edgeGlow * mix(0.22, 0.42, uDarkMode);
+    // Sculptural active-muscle illumination:
+    // Light Mode transitions ivory porcelain smoothly into warm kiln-fired terracotta-amber glaze;
+    // Dark Mode illuminates patinated bronze from within with molten copper-amber subsurface warmth.
+    if (heatMask > 0.005) {
+      vec3 activeClayLight = vec3(0.76, 0.20, 0.045) * (0.38 + 0.92 * litDiff) * mix(0.55, 1.0, ao);
+      vec3 activeSubsurfaceLight = vec3(0.96, 0.36, 0.075) * pow(heatMask, 1.35) * 0.28;
+      vec3 activeTargetLight = activeClayLight + activeSubsurfaceLight;
+
+      vec3 activeBronzeDark = col + vec3(0.98, 0.28, 0.055) * heatMask * (0.48 + 0.46 * wrapDiff);
+      activeBronzeDark += vec3(1.25, 0.62, 0.16) * pow(heatMask, 1.6) * (0.28 + 0.45 * pow(1.0 - NdotV, 1.6));
+
+      col = mix(
+        mix(col, activeTargetLight, heatMask * 0.68),
+        activeBronzeDark,
+        uDarkMode
+      );
     }
 
     // Dual-lobe satin sheen + crisp ceramic/bronze highlight
@@ -89,45 +102,56 @@ vec3 shadeMaterialLinear(
   }
 
   if (uSculptStyle == 1) {
-    // Smoked-graphite optical crystal (Light) & obsidian-titanium glass (Dark) with glowing myofascial core
-    float coreEnergy = isShoe ? 0.08 : evaluateInternalMyofascialCore(ro, rd, enterT);
+    // Smoked-graphite optical crystal (Light) & obsidian-titanium glass (Dark) with live 12-muscle myofascial core
+    vec2 internalCore = (isShoe || uGhostPass > 0.5)
+      ? vec2(0.06, 0.0)
+      : evaluateInternalMyofascialCore(ro, rd, enterT);
+    float structFilament = internalCore.x;
+    float muscleVol = clamp(max(internalCore.y * 0.78, heatMask * 0.52), 0.0, 0.96);
+
     vec3 shellTint = mix(vec3(0.25, 0.30, 0.38), vec3(0.032, 0.044, 0.068), uDarkMode);
     vec3 refrBg = shadeBackdropLinear(clamp(screenUv + nor.xy * 0.055, 0.0, 1.0));
     vec3 glassBase = mix(refrBg, shellTint, mix(0.74, 0.66, uDarkMode));
 
-    vec3 hotCore = mix(accent, vec3(1.25, 0.88, 0.45), clamp(coreEnergy * 0.55, 0.0, 1.0));
+    vec3 alignCol = mix(vec3(0.55, 0.64, 0.78), vec3(0.28, 0.38, 0.56), uDarkMode);
+    vec3 hotMuscle = mix(accent * 1.02, vec3(1.18, 0.60, 0.14), clamp(muscleVol * 0.72, 0.0, 1.0));
     float spec = pow(NdotH, 118.0) * 1.2;
     vec3 edgeCol = mix(vec3(0.95, 1.0, 1.08), vec3(0.55, 0.72, 1.05), uDarkMode);
 
-    vec3 col = glassBase * (0.48 + 0.58 * wrapDiff) * mix(0.55, 1.0, ao);
-    col += hotCore * coreEnergy * mix(0.92, 1.15, uDarkMode);
-    col += edgeCol * (fresnel * 0.78 + rim * 0.72) + vec3(1.2) * spec;
+    vec3 col = glassBase * (0.46 + 0.56 * wrapDiff) * mix(0.55, 1.0, ao);
+    col += alignCol * structFilament * mix(0.32, 0.44, uDarkMode);
+    col += hotMuscle * muscleVol * mix(0.96, 1.08, uDarkMode);
+    col += edgeCol * (fresnel * 0.76 + rim * 0.70) + vec3(1.2) * spec;
     return col;
   }
 
-  // Style 2: Smooth sculpted mineral stone inlaid with razor-sharp anti-aliased topographic isolines
+  // Style 2: Smooth sculpted mineral stone whose 3D topographic contour isolines ignite over active muscles
   float flowCoord = dot(pos - uJoints[0], uTorsoUp) * 22.0 + dot(pos - uJoints[0], uTorsoFwd) * 6.0;
   float fw = max(fwidth(flowCoord), 0.008);
   float distToIsoline = abs(fract(flowCoord) - 0.5);
-  float isoline = (1.0 - smoothstep(0.0, fw * 1.35, distToIsoline)) * (1.0 - smoothstep(0.32, 0.72, fw));
+  float isoline = (1.0 - smoothstep(0.0, fw * 1.38, distToIsoline)) * (1.0 - smoothstep(0.32, 0.72, fw));
 
-  vec3 stoneLight = isShoe ? vec3(0.22, 0.29, 0.27) : vec3(0.74, 0.83, 0.80);
-  vec3 stoneDark = isShoe ? vec3(0.014, 0.026, 0.023) : vec3(0.036, 0.068, 0.060);
+  vec3 stoneLight = isShoe ? vec3(0.22, 0.29, 0.27) : vec3(0.75, 0.83, 0.80);
+  vec3 stoneDark = isShoe ? vec3(0.014, 0.026, 0.023) : vec3(0.032, 0.058, 0.052);
   if (uWarmAura > 0.5) {
     stoneLight = isShoe ? vec3(0.28, 0.23, 0.18) : vec3(0.86, 0.78, 0.67);
-    stoneDark = isShoe ? vec3(0.028, 0.019, 0.011) : vec3(0.068, 0.044, 0.024);
+    stoneDark = isShoe ? vec3(0.028, 0.019, 0.011) : vec3(0.062, 0.040, 0.022);
   }
   vec3 stoneBase = mix(stoneLight, stoneDark, uDarkMode);
   float underAura = clamp(0.58 - 0.42 * nor.y, 0.0, 1.0) * exp(-max(pos.y, 0.0) * 1.1);
   float stoneSpec = pow(NdotH, 68.0) * (0.35 + 0.65 * selfShad);
 
-  vec3 col = stoneBase * (0.28 + 0.24 * fillDiff + 1.02 * litDiff) * ao;
+  vec3 col = stoneBase * (0.28 + 0.24 * fillDiff + 1.00 * litDiff) * ao;
   if (!isShoe) {
-    vec3 lineCol = mix(accent * 0.92, accent * 1.35, uDarkMode);
-    col = mix(col, lineCol, isoline * mix(0.62, 0.78, uDarkMode));
+    // Dormant zones keep calm subtle contour etchings; active muscle bellies ignite bright isolines + mineral glow
+    vec3 dormantLine = mix(accent * 0.55, accent * 0.72, uDarkMode);
+    vec3 activeLine = mix(accent * 1.25, mix(accent * 1.65, vec3(1.15, 1.05, 0.78), 0.28), uDarkMode);
+    float lineWeight = mix(mix(0.26, 0.34, uDarkMode), 0.96, heatMask);
+    col = mix(col, mix(dormantLine, activeLine, heatMask), isoline * lineWeight);
+    col += accent * heatMask * (mix(0.28, 0.62, uDarkMode) + 0.26 * wrapDiff);
   }
-  col += accent * (underAura * mix(0.26, 0.78, uDarkMode) + heat * 0.22 * pow(1.0 - NdotV, 1.6));
-  col += mix(vec3(1.0), accent * 1.35, 0.62) * (rim * mix(0.46, 0.96, uDarkMode) + fresnel * 0.28 + stoneSpec * 0.48);
+  col += accent * underAura * mix(0.20, 0.58, uDarkMode);
+  col += mix(vec3(1.0), accent * 1.35, 0.62) * (rim * mix(0.44, 0.88, uDarkMode) + fresnel * 0.26 + stoneSpec * 0.46);
   return col;
 }
 

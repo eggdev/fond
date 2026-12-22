@@ -206,24 +206,22 @@ vec4 evaluateVolumetricRibbon(vec3 ro, vec3 rd, float maxRayT) {
   return vec4(hotCore, alpha);
 }
 
-float evaluateInternalMyofascialCore(vec3 ro, vec3 rd, float enterT) {
-  float fiber = 0.0;
-  for (int stepIdx = 1; stepIdx <= 4; stepIdx++) {
-    vec3 sp = ro + rd * (enterT + float(stepIdx) * 0.026);
-    float dSpineAxis = sdCapsule(sp, uJoints[0], uJoints[2], 0.013);
-    float dHipChainL = sdCapsule(sp, uJoints[0], uJoints[10], 0.015);
-    float dHipChainR = sdCapsule(sp, uJoints[0], uJoints[14], 0.015);
-    float dShChainL = sdCapsule(sp, uJoints[1], uJoints[4], 0.012);
-    float dShChainR = sdCapsule(sp, uJoints[1], uJoints[7], 0.012);
-    float dShinL = sdCapsule(sp, uJoints[10], uJoints[11], 0.010);
-    float dShinR = sdCapsule(sp, uJoints[14], uJoints[15], 0.010);
-
+// Returns vec2(structuralSkeletonFilament, activeMuscleVolumeGlow) inside refractive glass body
+vec2 evaluateInternalMyofascialCore(vec3 ro, vec3 rd, float enterT) {
+  float skeletonAcc = 0.0;
+  float muscleAcc = 0.0;
+  for (int stepIdx = 1; stepIdx <= 5; stepIdx++) {
+    vec3 sp = ro + rd * (enterT + float(stepIdx) * 0.022);
+    float dSpineAxis = sdCapsule(sp, uJoints[0], uJoints[2], 0.011);
+    float dShinL = sdCapsule(sp, uJoints[10], uJoints[11], 0.009);
+    float dShinR = sdCapsule(sp, uJoints[14], uJoints[15], 0.009);
     float coreRod = min(dSpineAxis, min(dShinL, dShinR));
-    float activeChain = min(min(dHipChainL, dHipChainR), min(dShChainL, dShChainR));
-    fiber += exp(-max(coreRod, 0.0) * 90.0) * 0.35;
-    fiber += exp(-max(activeChain, 0.0) * 72.0) * (0.32 + 0.50 * max(uHingeLoad, uPower));
+    skeletonAcc += exp(-max(coreRod, 0.0) * 96.0) * 0.24;
+
+    float mHeat = sampleMuscleHeat(sp);
+    muscleAcc += pow(mHeat, 1.25) * 0.34;
   }
-  return clamp(fiber, 0.0, 1.45);
+  return vec2(clamp(skeletonAcc, 0.0, 0.9), clamp(muscleAcc, 0.0, 1.45));
 }
 
 vec3 shadeBackdropLinear(vec2 uv) {

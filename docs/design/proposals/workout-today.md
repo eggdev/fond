@@ -34,9 +34,9 @@ A household member opens Fond in a living room or beside a Peloton to feel ready
 
 ## Directions
 
-- **A: Architectural Studio · Sculpted Porcelain & Obsidian** pairs warm Sunlit travertine Light Mode and Nocturne bronze-obsidian Dark Mode, toggled inline or globally. A WebGL2 3D SDF raymarcher sculpts classical musculature, cast-iron kettlebells with brushed-steel horns, soft studio shadows, floor reflections, and 3D velocity ribbons. Scrubbing movements morphs the athlete over 460 ms alongside a 60 fps phase bar and `0.5× form` slow motion.
-- **B: Spatial Room Stage & Remote · Translucent Myofascial Glass** pairs a 6-foot Room Stage (`chrono` Dark and `chrono-light` Light) with a tactile phone remote. The refractive 3D glass athlete reveals glowing internal posterior-chain fibers and neutral-spine alignment above an anti-aliased 3D radial floor protractor.
-- **C: Adaptive Check-In · Topographic Contour Stone** lights `aura` Dark and `aura-light` Light stages directly from physiological readiness. Zone-2 jade or Short-Pass warm ember floor light illuminates a sculpted mineral athlete inlaid with 3D topographic elevation contour isolines.
+- **A: Architectural Studio · Sculpted Porcelain & Obsidian** pairs warm Sunlit travertine Light Mode and Nocturne bronze-obsidian Dark Mode, toggled inline or globally. A WebGL2 3D SDF raymarcher sculpts classical musculature, cast-iron kettlebells with brushed-steel horns, soft studio shadows, floor reflections, and 3D velocity ribbons. Active 3D muscle bellies (quads, hamstrings, glutes, lats, core, shoulders) illuminate dynamically with a live `Feel:` HUD cue. Scrubbing movements morphs the athlete over 460 ms alongside a 60 fps phase bar and `0.5× form` slow motion.
+- **B: Spatial Room Stage & Remote · Translucent Myofascial Glass** pairs a 6-foot Room Stage (`chrono` Dark and `chrono-light` Light) with a tactile phone remote. Active unilateral and bilateral 3D muscle bundles ignite inside the refractive glass athlete above an anti-aliased 3D radial floor protractor.
+- **C: Adaptive Check-In · Topographic Contour Stone** lights `aura` Dark and `aura-light` Light stages directly from physiological readiness. Topographic 3D contour isolines ignite over active working muscle bellies in Zone-2 jade or Short-Pass warm ember light.
 
 ## Foundations review
 

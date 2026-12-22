@@ -66,6 +66,9 @@ const UNIFORM_NAMES: ReadonlyArray<string> = [
   'uBellAxis[0]',
   'uBodyCenter',
   'uBodyBoundR',
+  'uMuscleLegs',
+  'uMuscleTrunk',
+  'uMuscleUpper',
   'uTrail[0]',
   'uTrailCount',
   'uTrailAlpha',
@@ -277,6 +280,18 @@ function setUniform3f(
   }
 }
 
+function setUniform4Tuple(
+  gl: WebGL2RenderingContext,
+  u: ReadonlyMap<string, WebGLUniformLocation>,
+  name: string,
+  v: readonly [number, number, number, number],
+): void {
+  const loc = u.get(name);
+  if (loc) {
+    gl.uniform4f(loc, v[0], v[1], v[2], v[3]);
+  }
+}
+
 function renderRearGhostPass(
   gl: WebGL2RenderingContext,
   u: ReadonlyMap<string, WebGLUniformLocation>,
@@ -314,6 +329,9 @@ function renderRearGhostPass(
   setUniform1f(gl, u, 'uTanHalfFov', ghostCam.tanHalfFov);
   setUniform1f(gl, u, 'uGhostPass', 1);
   setUniform1f(gl, u, 'uTrailAlpha', 0);
+  setUniform4Tuple(gl, u, 'uMuscleLegs', [0, 0, 0, 0]);
+  setUniform4Tuple(gl, u, 'uMuscleTrunk', [0, 0, 0, 0]);
+  setUniform4Tuple(gl, u, 'uMuscleUpper', [0, 0, 0, 0]);
   uploadPoseAndBounds(gl, u, ghostSample.pose, null);
   gl.drawArrays(gl.TRIANGLES, 0, 3);
   gl.disable(gl.BLEND);
@@ -390,6 +408,9 @@ export function paintWebGlArtStage(options: PaintWebGlStageOptions): MovementPha
   setUniform1f(gl, u, 'uGroundForce', sample.phase.groundForce);
   setUniform1f(gl, u, 'uTime', seconds);
   setUniform1f(gl, u, 'uGhostPass', 0);
+  setUniform4Tuple(gl, u, 'uMuscleLegs', sample.phase.muscles.legs);
+  setUniform4Tuple(gl, u, 'uMuscleTrunk', sample.phase.muscles.trunk);
+  setUniform4Tuple(gl, u, 'uMuscleUpper', sample.phase.muscles.upper);
 
   uploadPoseAndBounds(gl, u, pose, scene);
 

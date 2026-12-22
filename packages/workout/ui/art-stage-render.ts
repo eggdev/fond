@@ -9,6 +9,7 @@ import type {
 import * as StageFigure from '@repo/workout/ui/art-stage-figure';
 import * as StageMotion from '@repo/workout/ui/art-stage-motion';
 import type { MovementPhaseSnapshot } from '@repo/workout/ui/art-stage-motion';
+import type { MuscleActivationProfile } from '@repo/workout/ui/art-stage-muscles';
 import * as StageProps from '@repo/workout/ui/art-stage-props';
 import * as StageTorso from '@repo/workout/ui/art-stage-torso';
 import * as StageTrail from '@repo/workout/ui/art-stage-trail';
@@ -43,24 +44,26 @@ function paintMuscleActivationGlow(
   pose: Pose,
   proj: StageProjection,
   colors: StageThemeColors,
-  power: number,
+  muscles: MuscleActivationProfile,
 ): void {
-  const torsoRise = Math.max(0.05, pose.chest[1] - pose.pelvis[1]);
-  const hingeLoad = Vec.clamp(1 - (torsoRise - 0.18) / 0.28, 0.18, 0.92);
-  const intensity = Vec.clamp(hingeLoad * 0.65 + power * 0.35, 0.2, 0.95);
-  const chains: ReadonlyArray<readonly [Vec3, Vec3]> = [
-    [pose.pelvis, pose.chest],
-    [pose.hip_l, pose.knee_l],
-    [pose.hip_r, pose.knee_r],
+  const segments: ReadonlyArray<readonly [Vec3, Vec3, number]> = [
+    [pose.hip_l, pose.knee_l, Math.max(muscles.legs[0], muscles.legs[2], muscles.trunk[0])],
+    [pose.hip_r, pose.knee_r, Math.max(muscles.legs[1], muscles.legs[3], muscles.trunk[1])],
+    [pose.pelvis, pose.chest, Math.max(muscles.trunk[2], muscles.trunk[3])],
+    [pose.chest, pose.elbow_l, Math.max(muscles.upper[0], muscles.upper[2])],
+    [pose.chest, pose.elbow_r, Math.max(muscles.upper[1], muscles.upper[3])],
   ];
   ctx.save();
   ctx.lineCap = 'round';
-  ctx.globalAlpha = intensity;
   ctx.strokeStyle = colors.muscleGlow;
-  ctx.lineWidth = proj.scale * 0.17;
-  for (const [from3, to3] of chains) {
+  ctx.lineWidth = proj.scale * 0.16;
+  for (const [from3, to3, weight] of segments) {
+    if (weight < 0.18) {
+      continue;
+    }
     const a = proj.worldToPx(from3);
     const b = proj.worldToPx(to3);
+    ctx.globalAlpha = Vec.clamp(weight * 0.92, 0.15, 0.95);
     ctx.beginPath();
     ctx.moveTo(a[0], a[1]);
     ctx.lineTo(b[0], b[1]);
@@ -244,7 +247,7 @@ export function paintArtDirectedStage(options: PaintArtStageOptions): MovementPh
     );
   }
   StageEnv.paintGroundedShadows(ctx, pose, proj, colors, sample.phase.groundForce);
-  paintMuscleActivationGlow(ctx, pose, proj, colors, sample.phase.power);
+  paintMuscleActivationGlow(ctx, pose, proj, colors, sample.phase.muscles);
   StageTrail.paintKineticTrail(
     ctx,
     clip,

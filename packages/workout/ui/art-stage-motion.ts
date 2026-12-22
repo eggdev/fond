@@ -6,6 +6,8 @@ import type {
   Vec3,
 } from '@repo/workout/types/mannequin-core';
 import type { ClipFraming } from '@repo/workout/types/mannequin-render';
+import * as StageMuscles from '@repo/workout/ui/art-stage-muscles';
+import type { MuscleActivationProfile } from '@repo/workout/ui/art-stage-muscles';
 import * as PoseMath from '@repo/workout/ui/mannequin-pose-math';
 import * as PropsShapes from '@repo/workout/ui/mannequin-props-shapes';
 import * as Skeleton from '@repo/workout/ui/mannequin-skeleton';
@@ -17,6 +19,7 @@ export type MovementPhaseSnapshot = {
   readonly breathCue: 'Inhale' | 'Brace' | 'Exhale';
   readonly power: number;
   readonly groundForce: number;
+  readonly muscles: MuscleActivationProfile;
 };
 
 export type RefinedStageSample = {
@@ -179,72 +182,127 @@ function applyLivingBiomechanics(
   return Skeleton.ground(Skeleton.correctBones(out), Math.max(0, lowestBefore));
 }
 
+function clipDescendsToPeak(clip: MotionClip): boolean {
+  const startPose = clip.poseAt(0);
+  const peakPose = clip.poseAt(Math.max(0.1, clip.spanS));
+  return peakPose.pelvis[1] < startPose.pelvis[1] - 0.08;
+}
+
 export function sampleMovementPhase(
   clip: MotionClip,
   repProgress: number,
   power: number,
+  muscles: MuscleActivationProfile,
 ): MovementPhaseSnapshot {
   if (isSymmetricPingpong(clip)) {
+    if (clipDescendsToPeak(clip)) {
+      if (repProgress < 0.12 || repProgress > 0.9) {
+        return {
+          repProgress,
+          phaseLabel: 'Tall stance',
+          breathCue: 'Inhale',
+          power,
+          groundForce: 0.62,
+          muscles,
+        };
+      }
+      if (repProgress < SYMMETRIC_DRIVE_PEAK - 0.05) {
+        return {
+          repProgress,
+          phaseLabel: 'Tempo descent',
+          breathCue: 'Inhale',
+          power,
+          groundForce: 0.84,
+          muscles,
+        };
+      }
+      if (repProgress < SYMMETRIC_DRIVE_PEAK + 0.1) {
+        return {
+          repProgress,
+          phaseLabel: 'Bottom pocket',
+          breathCue: 'Brace',
+          power,
+          groundForce: 0.96,
+          muscles,
+        };
+      }
+      return {
+        repProgress,
+        phaseLabel: 'Concentric drive',
+        breathCue: 'Exhale',
+        power,
+        groundForce: 0.92,
+        muscles,
+      };
+    }
+
     if (repProgress < 0.14 || repProgress > 0.88) {
       return {
         repProgress,
-        phaseLabel: 'Load pocket · Elastic tension',
+        phaseLabel: 'Load pocket',
         breathCue: 'Inhale',
         power,
         groundForce: 0.78,
+        muscles,
       };
     }
     if (repProgress < SYMMETRIC_DRIVE_PEAK - 0.06) {
       return {
         repProgress,
-        phaseLabel: 'Concentric drive · Hip snap',
+        phaseLabel: 'Concentric drive',
         breathCue: 'Exhale',
         power,
         groundForce: 0.96,
+        muscles,
       };
     }
     if (repProgress < SYMMETRIC_DRIVE_PEAK + 0.1) {
       return {
         repProgress,
-        phaseLabel: 'Apex float · Lockout',
+        phaseLabel: 'Apex lockout',
         breathCue: 'Brace',
         power,
         groundForce: 0.42,
+        muscles,
       };
     }
     return {
       repProgress,
-      phaseLabel: 'Eccentric arc · Guide load',
+      phaseLabel: 'Eccentric return',
       breathCue: 'Inhale',
       power,
       groundForce: 0.58,
+      muscles,
     };
   }
 
   if (repProgress < 0.34) {
     return {
       repProgress,
-      phaseLabel: 'Step & open · Lengthen arc',
+      phaseLabel: 'Lengthen & load',
       breathCue: 'Inhale',
       power,
       groundForce: 0.68,
+      muscles,
     };
   }
   if (repProgress < 0.68) {
     return {
       repProgress,
-      phaseLabel: 'End-range reach · Stabilize',
+      phaseLabel: 'Peak contraction',
       breathCue: 'Exhale',
       power,
       groundForce: 0.82,
+      muscles,
     };
   }
   return {
     repProgress,
-    phaseLabel: 'Smooth return · Switch side',
+    phaseLabel: 'Controlled switch',
     breathCue: 'Inhale',
     power,
     groundForce: 0.64,
+    muscles,
   };
 }
 
@@ -315,11 +373,12 @@ export function evaluateRefinedStageSample(clip: MotionClip, elapsedS: number): 
   const focalPrev = resolveKineticFocalPoint(prevPose, clip.sceneAt(prev.clipT), prevPose);
   const speedMps = Vec.length(Vec.sub(focalNow, focalPrev)) / 0.035;
   const power = Vec.clamp(speedMps / 3.4, 0.08, 1);
+  const muscles = StageMuscles.evaluateMuscleActivation(pose, prevPose, scene, 0.035);
 
   return {
     pose,
     scene,
-    phase: sampleMovementPhase(clip, now.repProgress, power),
+    phase: sampleMovementPhase(clip, now.repProgress, power, muscles),
   };
 }
 

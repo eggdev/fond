@@ -336,16 +336,22 @@ export function artDirectedStageCanvas<M>(
         .children(h.div.attr('data-stage-phase-fill', 'true').class('h-full w-full bg-accent')),
       h.div.class('flex items-center justify-between gap-2 bg-surface px-4 py-1.5').children(
         h.div
-          .class('min-w-0 flex-1 truncate text-caption text-fg-muted')
+          .class('flex min-w-0 flex-1 items-center gap-1.5 truncate text-caption text-fg-muted')
           .children(
+            h.span.attr('aria-hidden', 'true').class('size-1.5 shrink-0 rounded-pill bg-accent'),
+            h.span
+              .attr('data-stage-feel-label', 'true')
+              .class('truncate font-medium text-fg')
+              .children('Feel: Glutes & hamstrings'),
+            h.span.class('hidden shrink-0 @lg:inline').children('·'),
             h.span
               .attr('data-stage-phase-label', 'true')
-              .class('text-fg')
-              .children('Concentric drive · Hip snap'),
-            h.span.children(' · '),
+              .class('hidden shrink-0 @lg:inline')
+              .children('Concentric drive'),
+            h.span.class('shrink-0').children('·'),
             h.span
               .attr('data-stage-breath-label', 'true')
-              .class('font-medium text-accent-text')
+              .class('shrink-0 font-medium text-accent-text')
               .children('Exhale'),
           ),
         onToggleSlowMo !== undefined &&

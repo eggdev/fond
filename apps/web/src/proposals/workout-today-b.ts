@@ -41,6 +41,38 @@ function formatActiveSwaps(ids: ReadonlyArray<string>): string {
   return ids.map((id) => REMOTE_SWAPS.find((swap) => swap.id === id)?.label ?? id).join(' · ');
 }
 
+function renderChronoStepScrubber(
+  h: Html.H<typeof Message.Type>,
+  width: Data.ProposalWidth,
+  state: Data.ProposalState,
+  idx: number,
+  steps: ReadonlyArray<(typeof Data.SAMPLE_STEPS)[number]>,
+) {
+  const total = steps.length;
+  return toggleGroup(h, {
+    key: `chrono-scrub-${width}-${state}-${total}`,
+    type: 'single',
+    value: String(idx),
+    attrs: { 'aria-label': 'Jump to workout step' },
+    onValueChange: (val) => Message.ScrubbedStep({ index: parseStepIndex(val, idx) }),
+    view: (g) =>
+      g
+        .root({ className: `grid w-full ${total === 3 ? 'grid-cols-3' : 'grid-cols-5'} gap-1.5` })
+        .children(
+          steps.map((step, sIdx) =>
+            g
+              .item(String(sIdx), {
+                label: `0${sIdx + 1} · ${step.title}`,
+                className:
+                  'min-h-control w-full justify-center font-mono text-caption tabular-nums',
+              })
+              .key(step.id)
+              .children(`0${sIdx + 1}`),
+          ),
+        ),
+  });
+}
+
 function renderChronoRoomStageDesktop(
   h: Html.H<typeof Message.Type>,
   state: Data.ProposalState,
@@ -142,6 +174,7 @@ function renderChronoRoomStageDesktop(
         Typography.h1(h).children(current ? current.title : Data.SAMPLE_WORKOUT.title),
         current !== undefined &&
           Typography.muted(h).children(current.cues[0] ?? current.audio.introCue),
+        renderChronoStepScrubber(h, 'desktop', state, idx, steps),
         model.activeSwaps.length > 0 &&
           badge(h, {
             variant: 'secondary',
@@ -244,28 +277,7 @@ function renderChronoPhoneRemote(
       Data.renderHrZoneCorridorSvg(h),
       Typography.muted(h).children(next ? `Up next · ${next.title}` : 'Up next · Cool-down'),
     ),
-    toggleGroup(h, {
-      key: `chrono-scrub-${state}-${total}`,
-      type: 'single',
-      value: String(idx),
-      attrs: { 'aria-label': 'Jump to workout step' },
-      onValueChange: (val) => Message.ScrubbedStep({ index: parseStepIndex(val, idx) }),
-      view: (g) =>
-        g
-          .root({ className: `grid w-full ${total === 3 ? 'grid-cols-3' : 'grid-cols-5'} gap-1.5` })
-          .children(
-            steps.map((step, sIdx) =>
-              g
-                .item(String(sIdx), {
-                  label: `0${sIdx + 1} · ${step.title}`,
-                  className:
-                    'min-h-control w-full justify-center font-mono text-caption tabular-nums',
-                })
-                .key(step.id)
-                .children(`0${sIdx + 1}`),
-            ),
-          ),
-    }),
+    renderChronoStepScrubber(h, 'phone', state, idx, steps),
     h.div.class('flex items-center gap-2').children(
       button(h, {
         variant: 'secondary',

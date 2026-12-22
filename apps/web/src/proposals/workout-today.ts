@@ -70,29 +70,29 @@ const SECTIONS: ReadonlyArray<SectionSpec> = [
     key: 'a',
     heading: 'A: Architectural Studio · Sculpted Porcelain & Obsidian',
     thesis:
-      'GPU-raymarched classical anatomical sculpture (bisque porcelain in Sunlit Light, satin bronze-obsidian in Nocturne Dark) with subsurface muscle warmth, soft studio shadows, and a scrubbable phase timeline.',
+      'GPU-raymarched classical anatomical sculpture (bisque porcelain in Sunlit Light, satin bronze-obsidian in Nocturne Dark) with live working-muscle illumination, soft studio shadows, and a scrubbable phase timeline.',
     optimizes:
-      'First-class Light and Dark studio warmth, seamless 3D musculature, and unified phone + Room Stage flow.',
+      'First-class Light and Dark studio warmth, live "where to feel it" muscle cues, and unified phone + Room Stage flow.',
     givesUp: 'X-ray internal tendon lines and multi-button HR generator grids.',
     recommendedReason:
-      'Recommended because it pairs first-class Light and Dark studio themes with a museum-grade 3D anatomical sculpture and unified solo + Room Stage controls.',
+      'Recommended because it pairs first-class Light and Dark studio themes with a museum-grade 3D anatomical sculpture, live muscle-engagement illumination, and unified solo + Room Stage controls.',
   },
   {
     key: 'b',
     heading: 'B: Spatial Room Stage & Remote · Translucent Myofascial Glass',
     thesis:
-      'Pair a 6-foot Room Stage rendering a frosted refractive quartz 3D athlete (revealing luminous internal posterior-chain fibers and spine alignment) with a tactile phone remote.',
+      'Pair a 6-foot Room Stage rendering a frosted refractive 3D athlete—igniting active unilateral and bilateral muscle bundles inside the glass as they fire—with a tactile phone remote.',
     optimizes:
-      'Seeing internal neutral-spine and muscle-chain firing across the room with blind thumb control.',
+      'Seeing internal neutral-spine and live working-muscle firing across the room with blind thumb control.',
     givesUp: 'Warm opaque sculptural mass; reads as a technical biomechanical instrument.',
   },
   {
     key: 'c',
     heading: 'C: Adaptive Check-In · Topographic Contour Stone',
     thesis:
-      'Lead with a humane readiness check-in while physiological Zone-2 jade or Short-Pass ember floor light illuminates a sculpted mineral athlete inlaid with 3D topographic contour isolines.',
+      'Lead with a humane readiness check-in while 3D topographic contour isolines ignite over active working muscle bellies in Zone-2 jade or Short-Pass warm ember light.',
     optimizes:
-      'Peripheral HR-zone legibility across 3D elevation contour lines and guilt-free Short-Pass rhythm.',
+      'Peripheral HR-zone and active-muscle legibility across 3D contour lines plus guilt-free Short-Pass rhythm.',
     givesUp:
       'Smooth unlined stone continuity; stylized contour isolines emphasize posture planes over naturalism.',
   },

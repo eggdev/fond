@@ -1,47 +1,29 @@
 import * as StageClips from '@features/workout/model/art-stage-clips';
-import type { CachedArtClip, PreloadSpec } from '@features/workout/model/art-stage-clips';
+import type { CachedArtClip } from '@features/workout/model/art-stage-clips';
 import type { Pose } from '@repo/workout/types/mannequin-core';
 import type { ClipFraming } from '@repo/workout/types/mannequin-render';
-import type { ArtStageVariant } from '@repo/workout/ui/art-stage-env';
 import * as StageMotion from '@repo/workout/ui/art-stage-motion';
 import * as ArtStageRender from '@repo/workout/ui/art-stage-render';
 import * as StageWebGl from '@repo/workout/ui/art-stage-webgl';
 import * as FigureGeometry from '@repo/workout/ui/mannequin-figure-geometry';
 import * as Skeleton from '@repo/workout/ui/mannequin-skeleton';
 import * as WorkoutApi from '@repo/workout/ui/workout-api';
-import { Effect, Schema, Stream } from 'effect';
+import { Effect, Stream } from 'effect';
 import { Component, Mount } from 'effect/ui';
 
-const PreloadItemSchema = Schema.Struct({
-  motionId: Schema.String,
-  mode: Schema.Literals(['reps', 'pulse', 'hold', 'flow']),
-  side: Schema.Literals(['both', 'alternating', 'left', 'right']),
-  durationS: Schema.Number,
-});
+const TRANSITION_DURATION_MS = 460;
 
-export const ArtStageMountArgs = {
-  motionId: Schema.String,
-  ghostMotionId: Schema.String,
-  mode: Schema.Literals(['reps', 'pulse', 'hold', 'flow']),
-  side: Schema.Literals(['both', 'alternating', 'left', 'right']),
-  durationS: Schema.Number,
-  variant: Schema.Literals(['sunlit', 'chrono', 'aura']),
-  darkMode: Schema.Boolean,
-  warmAura: Schema.Boolean,
-  paused: Schema.Boolean,
-  speedMultiplier: Schema.Number,
-  preload: Schema.Array(PreloadItemSchema),
-};
-
-type ArtMountInput = PreloadSpec & {
-  readonly ghostMotionId: string;
-  readonly variant: ArtStageVariant;
-  readonly darkMode: boolean;
-  readonly warmAura: boolean;
-  readonly paused: boolean;
-  readonly speedMultiplier: number;
-  readonly preload: ReadonlyArray<PreloadSpec>;
-};
+function setSlotText(root: Element, attr: string, prev: string, next: string): string {
+  if (prev === next) {
+    return prev;
+  }
+  const el = root.querySelector(attr);
+  if (el) {
+    el.textContent = next;
+    return next;
+  }
+  return prev;
+}
 
 type StageTransitionState = {
   readonly fromPose: Pose;
@@ -52,11 +34,9 @@ type StageTransitionState = {
   readonly durationMs: number;
 };
 
-const TRANSITION_DURATION_MS = 460;
-
 export const artStageCanvasMount = Mount.make(
   'WorkoutArtStageCanvas',
-  { args: ArtStageMountArgs },
+  { args: StageClips.ArtStageMountArgs },
   (node: unknown, initialArgs, changes) =>
     Effect.gen(function* () {
       if (!(node instanceof HTMLCanvasElement)) {
@@ -78,7 +58,7 @@ export const artStageCanvasMount = Mount.make(
       const api = yield* WorkoutApi.WorkoutApi;
 
       let disposed = false;
-      let currentArgs: ArtMountInput = initialArgs;
+      let currentArgs = initialArgs;
       let active: CachedArtClip | null = null;
       let ghost: CachedArtClip | null = null;
       let baseYaw = Skeleton.CAMERA_YAW.three_quarter;
@@ -90,6 +70,7 @@ export const artStageCanvasMount = Mount.make(
       let elapsedS = 0.92;
       let transition: StageTransitionState | null = null;
       let lastPhaseText = '';
+      let lastFeelText = '';
       let lastBreathText = '';
 
       const reducedMotionQuery =
@@ -105,25 +86,29 @@ export const artStageCanvasMount = Mount.make(
         }
       };
 
-      const syncHudTelemetry = (phaseLabel: string, breathCue: string, progress01: number) => {
+      const syncHudTelemetry = (
+        phaseLabel: string,
+        feelLabel: string,
+        breathCue: string,
+        progress01: number,
+      ) => {
         const stageRoot = getStageRoot();
         if (!stageRoot) {
           return;
         }
-        if (phaseLabel !== lastPhaseText) {
-          const phaseEl = stageRoot.querySelector('[data-stage-phase-label]');
-          if (phaseEl) {
-            phaseEl.textContent = phaseLabel;
-            lastPhaseText = phaseLabel;
-          }
-        }
-        if (breathCue !== lastBreathText) {
-          const breathEl = stageRoot.querySelector('[data-stage-breath-label]');
-          if (breathEl) {
-            breathEl.textContent = breathCue;
-            lastBreathText = breathCue;
-          }
-        }
+        lastPhaseText = setSlotText(
+          stageRoot,
+          '[data-stage-phase-label]',
+          lastPhaseText,
+          phaseLabel,
+        );
+        lastFeelText = setSlotText(stageRoot, '[data-stage-feel-label]', lastFeelText, feelLabel);
+        lastBreathText = setSlotText(
+          stageRoot,
+          '[data-stage-breath-label]',
+          lastBreathText,
+          breathCue,
+        );
         const fillEl = stageRoot.querySelector('[data-stage-phase-fill]');
         if (fillEl instanceof HTMLElement) {
           fillEl.style.transformOrigin = 'left center';
@@ -252,7 +237,12 @@ export const artStageCanvasMount = Mount.make(
           );
         node.dataset['stageRenderer'] = glPhase === null ? 'canvas2d' : 'webgl2';
         if (phase !== null) {
-          syncHudTelemetry(phase.phaseLabel, phase.breathCue, phase.repProgress);
+          syncHudTelemetry(
+            phase.phaseLabel,
+            phase.muscles.feelLabel,
+            phase.breathCue,
+            phase.repProgress,
+          );
         }
       };
 
@@ -323,7 +313,7 @@ export const artStageCanvasMount = Mount.make(
         rafId = win.requestAnimationFrame(tick);
       };
 
-      const syncClip = (next: ArtMountInput) =>
+      const syncClip = (next: typeof initialArgs) =>
         Effect.gen(function* () {
           const prevActive = active;
           const prevKey = currentArgs

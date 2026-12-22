@@ -4,7 +4,28 @@ import * as StageMotion from '@repo/workout/ui/art-stage-motion';
 import * as MannequinClips from '@repo/workout/ui/mannequin-clips';
 import * as FigureRender from '@repo/workout/ui/mannequin-figure-render';
 import type * as WorkoutApi from '@repo/workout/ui/workout-api';
-import { Effect } from 'effect';
+import { Effect, Schema } from 'effect';
+
+const PreloadItemSchema = Schema.Struct({
+  motionId: Schema.String,
+  mode: Schema.Literals(['reps', 'pulse', 'hold', 'flow']),
+  side: Schema.Literals(['both', 'alternating', 'left', 'right']),
+  durationS: Schema.Number,
+});
+
+export const ArtStageMountArgs = {
+  motionId: Schema.String,
+  ghostMotionId: Schema.String,
+  mode: Schema.Literals(['reps', 'pulse', 'hold', 'flow']),
+  side: Schema.Literals(['both', 'alternating', 'left', 'right']),
+  durationS: Schema.Number,
+  variant: Schema.Literals(['sunlit', 'chrono', 'aura']),
+  darkMode: Schema.Boolean,
+  warmAura: Schema.Boolean,
+  paused: Schema.Boolean,
+  speedMultiplier: Schema.Number,
+  preload: Schema.Array(PreloadItemSchema),
+};
 
 export type PreloadSpec = {
   readonly motionId: string;

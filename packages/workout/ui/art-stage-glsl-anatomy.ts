@@ -42,6 +42,14 @@ uniform vec4 uBellAxis[2];
 uniform vec3 uBodyCenter;
 uniform float uBodyBoundR;
 
+// 12-channel live biomechanical muscle activation (0..1):
+// uMuscleLegs  = [quadL, quadR, hamL, hamR]
+// uMuscleTrunk = [gluteL, gluteR, erectors, absObliques]
+// uMuscleUpper = [latL, latR, deltArmL, deltArmR]
+uniform vec4 uMuscleLegs;
+uniform vec4 uMuscleTrunk;
+uniform vec4 uMuscleUpper;
+
 float smin(float a, float b, float k) {
   float h = max(k - abs(a - b), 0.0) / k;
   return min(a, b) - h * h * k * 0.25;
@@ -303,16 +311,126 @@ vec2 mapScene(vec3 p) {
   return res;
 }
 
-float sampleMuscleHeat(vec3 p, float power, float hingeLoad) {
-  float dPostL = sdCapsule(p, uJoints[9], mix(uJoints[9], uJoints[10], 0.72), 0.088);
-  float dPostR = sdCapsule(p, uJoints[13], mix(uJoints[13], uJoints[14], 0.72), 0.088);
-  float dGluteSpine = sdCapsule(p, uJoints[0], mix(uJoints[0], uJoints[1], 0.75), 0.118);
-  float dLatArm = min(
-    sdCapsule(p, uJoints[3], uJoints[4], 0.068),
-    sdCapsule(p, uJoints[6], uJoints[7], 0.068)
-  );
-  float postField = exp(-max(min(min(dPostL, dPostR), dGluteSpine), 0.0) * 18.0);
-  float upperField = exp(-max(dLatArm, 0.0) * 20.0);
-  return clamp(postField * (0.35 + 0.65 * hingeLoad) + upperField * power * 0.55, 0.0, 1.0);
+vec3 computeKneeForward(vec3 hip, vec3 kn, vec3 an) {
+  vec3 toHip = normalize(hip - kn + vec3(1e-5));
+  vec3 toAnk = normalize(an - kn + vec3(1e-5));
+  vec3 bisector = toHip + toAnk;
+  float bLen = length(bisector);
+  return bLen > 0.08 ? -bisector / bLen : uTorsoFwd;
+}
+
+// Localized 3D anatomical muscle-engagement field (0..1) with anterior/posterior & left/right separation
+float sampleMuscleHeat(vec3 p) {
+  vec3 pelvis = uJoints[0];
+  vec3 chest = uJoints[1];
+  vec3 shL = uJoints[3];
+  vec3 elL = uJoints[4];
+  vec3 haL = uJoints[5];
+  vec3 shR = uJoints[6];
+  vec3 elR = uJoints[7];
+  vec3 haR = uJoints[8];
+  vec3 hipL = uJoints[9];
+  vec3 knL = uJoints[10];
+  vec3 anL = uJoints[11];
+  vec3 hipR = uJoints[13];
+  vec3 knR = uJoints[14];
+  vec3 anR = uJoints[15];
+
+  vec3 kFwdL = computeKneeForward(hipL, knL, anL);
+  vec3 kFwdR = computeKneeForward(hipR, knR, anR);
+  float L = max(uSpineLen, 0.36);
+
+  float act = 0.0;
+
+  // Anterior Quadriceps (strictly front sweep of left/right thigh)
+  if (uMuscleLegs.x > 0.02) {
+    float dQL = sdCapsule(p, mix(hipL, knL, 0.14) + kFwdL * 0.036, mix(hipL, knL, 0.84) + kFwdL * 0.030, 0.050);
+    act = max(act, uMuscleLegs.x * exp(-max(dQL, 0.0) * 38.0));
+  }
+  if (uMuscleLegs.y > 0.02) {
+    float dQR = sdCapsule(p, mix(hipR, knR, 0.14) + kFwdR * 0.036, mix(hipR, knR, 0.84) + kFwdR * 0.030, 0.050);
+    act = max(act, uMuscleLegs.y * exp(-max(dQR, 0.0) * 38.0));
+  }
+
+  // Posterior Hamstrings (strictly back belly of left/right thigh)
+  if (uMuscleLegs.z > 0.02) {
+    float dHL = sdCapsule(p, mix(hipL, knL, 0.16) - kFwdL * 0.036, mix(hipL, knL, 0.82) - kFwdL * 0.030, 0.048);
+    act = max(act, uMuscleLegs.z * exp(-max(dHL, 0.0) * 38.0));
+  }
+  if (uMuscleLegs.w > 0.02) {
+    float dHR = sdCapsule(p, mix(hipR, knR, 0.16) - kFwdR * 0.036, mix(hipR, knR, 0.82) - kFwdR * 0.030, 0.048);
+    act = max(act, uMuscleLegs.w * exp(-max(dHR, 0.0) * 38.0));
+  }
+
+  // Left & Right Gluteus Maximus / Medius (wraps posterior-lateral hip for hinge & 90/90 visibility)
+  if (uMuscleTrunk.x > 0.02) {
+    vec3 sacL = pelvis - uTorsoRight * 0.074 + uTorsoUp * 0.026 - uTorsoFwd * 0.028;
+    vec3 femL = mix(hipL, knL, 0.18) - uTorsoRight * 0.022 - uTorsoFwd * 0.020;
+    float dGL = sdCapsule(p, sacL, femL, 0.060);
+    act = max(act, uMuscleTrunk.x * exp(-max(dGL, 0.0) * 32.0));
+  }
+  if (uMuscleTrunk.y > 0.02) {
+    vec3 sacR = pelvis + uTorsoRight * 0.074 + uTorsoUp * 0.026 - uTorsoFwd * 0.028;
+    vec3 femR = mix(hipR, knR, 0.18) + uTorsoRight * 0.022 - uTorsoFwd * 0.020;
+    float dGR = sdCapsule(p, sacR, femR, 0.060);
+    act = max(act, uMuscleTrunk.y * exp(-max(dGR, 0.0) * 32.0));
+  }
+
+  // Paired Posterior Spinal Erectors
+  if (uMuscleTrunk.z > 0.02) {
+    vec3 erBaseL = pelvis + uTorsoUp * 0.07 - uTorsoFwd * 0.056 - uTorsoRight * 0.038;
+    vec3 erTopL = pelvis + uTorsoUp * (L * 0.82) - uTorsoFwd * 0.062 - uTorsoRight * 0.042;
+    vec3 erBaseR = pelvis + uTorsoUp * 0.07 - uTorsoFwd * 0.056 + uTorsoRight * 0.038;
+    vec3 erTopR = pelvis + uTorsoUp * (L * 0.82) - uTorsoFwd * 0.062 + uTorsoRight * 0.042;
+    float dEr = min(sdCapsule(p, erBaseL, erTopL, 0.036), sdCapsule(p, erBaseR, erTopR, 0.036));
+    act = max(act, uMuscleTrunk.z * exp(-max(dEr, 0.0) * 38.0));
+  }
+
+  // Anterior Abs & Lateral Obliques
+  if (uMuscleTrunk.w > 0.02) {
+    vec3 abA = pelvis + uTorsoUp * (L * 0.20) + uTorsoFwd * 0.052;
+    vec3 abB = pelvis + uTorsoUp * (L * 0.68) + uTorsoFwd * 0.058;
+    vec3 obLA = pelvis + uTorsoUp * (L * 0.24) - uTorsoRight * 0.088 + uTorsoFwd * 0.012;
+    vec3 obLB = pelvis + uTorsoUp * (L * 0.62) - uTorsoRight * 0.096 + uTorsoFwd * 0.016;
+    vec3 obRA = pelvis + uTorsoUp * (L * 0.24) + uTorsoRight * 0.088 + uTorsoFwd * 0.012;
+    vec3 obRB = pelvis + uTorsoUp * (L * 0.62) + uTorsoRight * 0.096 + uTorsoFwd * 0.016;
+    float dCore = min(
+      sdCapsule(p, abA, abB, 0.052),
+      min(sdCapsule(p, obLA, obLB, 0.036), sdCapsule(p, obRA, obRB, 0.036))
+    );
+    act = max(act, uMuscleTrunk.w * exp(-max(dCore, 0.0) * 36.0));
+  }
+
+  // Left & Right Latissimus Dorsi & Mid-Back Wings
+  if (uMuscleUpper.x > 0.02) {
+    vec3 latAL = mix(pelvis, chest, 0.38) - uTorsoRight * 0.078 - uTorsoFwd * 0.034;
+    vec3 latBL = mix(shL, elL, 0.16) - uTorsoFwd * 0.020;
+    float dLatL = sdCapsule(p, latAL, latBL, 0.048);
+    act = max(act, uMuscleUpper.x * exp(-max(dLatL, 0.0) * 34.0));
+  }
+  if (uMuscleUpper.y > 0.02) {
+    vec3 latAR = mix(pelvis, chest, 0.38) + uTorsoRight * 0.078 - uTorsoFwd * 0.034;
+    vec3 latBR = mix(shR, elR, 0.16) - uTorsoFwd * 0.020;
+    float dLatR = sdCapsule(p, latAR, latBR, 0.048);
+    act = max(act, uMuscleUpper.y * exp(-max(dLatR, 0.0) * 34.0));
+  }
+
+  // Left & Right Deltoid Cap + Active Arm Flexor Belly
+  if (uMuscleUpper.z > 0.02) {
+    float dDeltL = min(
+      sdCapsule(p, shL, mix(shL, elL, 0.44), 0.050),
+      sdCapsule(p, mix(shL, elL, 0.40), mix(elL, haL, 0.42), 0.036)
+    );
+    act = max(act, uMuscleUpper.z * exp(-max(dDeltL, 0.0) * 36.0));
+  }
+  if (uMuscleUpper.w > 0.02) {
+    float dDeltR = min(
+      sdCapsule(p, shR, mix(shR, elR, 0.44), 0.050),
+      sdCapsule(p, mix(shR, elR, 0.40), mix(elR, haR, 0.42), 0.036)
+    );
+    act = max(act, uMuscleUpper.w * exp(-max(dDeltR, 0.0) * 36.0));
+  }
+
+  return clamp(act, 0.0, 1.0);
 }
 `;
