@@ -300,35 +300,3 @@ export type SvgPrimitive =
   | SvgCirclePrimitive
   | SvgPolygonPrimitive
   | SvgPathPrimitive;
-
-export type CanvasGradientLike = {
-  addColorStop: (offset: number, color: string) => void;
-};
-
-export type Canvas2DLike = {
-  lineCap: CanvasLineCap;
-  lineJoin: CanvasLineJoin;
-  lineWidth: number;
-  globalAlpha: number;
-  strokeStyle: string | CanvasGradientLike | CanvasPattern;
-  fillStyle: string | CanvasGradientLike | CanvasPattern;
-  save: () => void;
-  restore: () => void;
-  beginPath: () => void;
-  closePath: () => void;
-  moveTo: (x: number, y: number) => void;
-  lineTo: (x: number, y: number) => void;
-  arc: (x: number, y: number, radius: number, startAngle: number, endAngle: number) => void;
-  stroke: () => void;
-  fill: () => void;
-  clip: () => void;
-  transform: (a: number, b: number, c: number, d: number, e: number, f: number) => void;
-  createRadialGradient: (
-    x0: number,
-    y0: number,
-    r0: number,
-    x1: number,
-    y1: number,
-    r1: number,
-  ) => CanvasGradientLike;
-};

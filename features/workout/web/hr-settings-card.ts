@@ -69,7 +69,7 @@ export function webHeartRateSettingsCard<M>(
                 iconButton(h, {
                   ariaLabel: 'Decrease age',
                   variant: 'outline',
-                  size: 'sm',
+                  size: 'xl',
                   onPress: mapMsg(
                     Message.UpdatedGoals({
                       goals: { ...goals, ageYears: Math.max(16, goals.ageYears - 1) },
@@ -79,7 +79,7 @@ export function webHeartRateSettingsCard<M>(
                 iconButton(h, {
                   ariaLabel: 'Increase age',
                   variant: 'outline',
-                  size: 'sm',
+                  size: 'xl',
                   onPress: mapMsg(
                     Message.UpdatedGoals({
                       goals: { ...goals, ageYears: Math.min(95, goals.ageYears + 1) },
@@ -101,7 +101,7 @@ export function webHeartRateSettingsCard<M>(
                 iconButton(h, {
                   ariaLabel: 'Decrease resting heart rate',
                   variant: 'outline',
-                  size: 'sm',
+                  size: 'xl',
                   onPress: mapMsg(
                     Message.UpdatedGoals({
                       goals: { ...goals, manualRestingHrBpm: Math.max(35, effectiveRhr - 2) },
@@ -111,7 +111,7 @@ export function webHeartRateSettingsCard<M>(
                 iconButton(h, {
                   ariaLabel: 'Increase resting heart rate',
                   variant: 'outline',
-                  size: 'sm',
+                  size: 'xl',
                   onPress: mapMsg(
                     Message.UpdatedGoals({
                       goals: { ...goals, manualRestingHrBpm: Math.min(115, effectiveRhr + 2) },
@@ -133,7 +133,7 @@ export function webHeartRateSettingsCard<M>(
                 iconButton(h, {
                   ariaLabel: 'Decrease max heart rate',
                   variant: 'outline',
-                  size: 'sm',
+                  size: 'xl',
                   onPress: mapMsg(
                     Message.UpdatedGoals({
                       goals: { ...goals, manualMaxHrBpm: Math.max(130, effectiveMax - 2) },
@@ -143,7 +143,7 @@ export function webHeartRateSettingsCard<M>(
                 iconButton(h, {
                   ariaLabel: 'Increase max heart rate',
                   variant: 'outline',
-                  size: 'sm',
+                  size: 'xl',
                   onPress: mapMsg(
                     Message.UpdatedGoals({
                       goals: { ...goals, manualMaxHrBpm: Math.min(225, effectiveMax + 2) },
@@ -155,7 +155,7 @@ export function webHeartRateSettingsCard<M>(
         ),
         h.div.class('flex flex-col gap-2').children(
           Typography.small(h).children('Weekly training balance'),
-          h.div.class('flex flex-wrap gap-2').children(
+          h.div.class('flex flex-wrap gap-x-2 gap-y-3').children(
             SPLIT_MODELS.map((item) => {
               const selected = goals.hrSplitModel === item.id;
               return button(h, {
@@ -169,7 +169,9 @@ export function webHeartRateSettingsCard<M>(
                     notice: `Weekly HR balance set to ${item.label} (${item.detail}).`,
                   }),
                 ),
-              }).key(item.id);
+              })
+                .attr('aria-pressed', selected ? 'true' : 'false')
+                .key(item.id);
             }),
           ),
         ),

@@ -7,6 +7,7 @@ export const checks = (t: NativePalette) =>
   ({
     row: {
       view: {
+        minHeight: NativeTokens.nativeMetrics.spacing * 11,
         flexDirection: 'row',
         alignItems: 'center',
         gap: NativeTokens.nativeMetrics.spacing * 2,

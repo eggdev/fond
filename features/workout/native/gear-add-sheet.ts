@@ -1,13 +1,14 @@
 import * as WorkoutModel from '@features/workout/model/workout';
 import * as Helpers from '@features/workout/model/workout-helpers';
-import * as NativeRack from '@repo/design-system/ui/native-rack';
+import { draftSheet } from '@features/workout/native/presentation/draft-sheet';
+import { studioField } from '@features/workout/native/studio-field';
+import * as Studio from '@features/workout/native/studio-layout';
 import * as NativeTokens from '@repo/design-system/ui/native-tokens';
-import * as NativeAlert from '@repo/design-system/ui/native/alert';
 import { button } from '@repo/design-system/ui/native/button';
-import { textField } from '@repo/design-system/ui/native/text-field';
+import { icon } from '@repo/design-system/ui/native/icon';
+import * as NativeItem from '@repo/design-system/ui/native/item';
 import type { ThemedH } from '@repo/design-system/ui/native/theme';
 import * as Typography from '@repo/design-system/ui/native/typography';
-import * as Workspace from '@repo/design-system/ui/native/workspace';
 import { Check, Plus } from 'lucide';
 
 const { Message } = WorkoutModel;
@@ -18,62 +19,56 @@ function renderCustomGearCard<M>(
   model: WorkoutModel.WorkoutModelState,
   mapMsg: (msg: WorkoutModel.WorkoutMessage) => M,
 ) {
-  const t = h.reads.theme;
-  return h.view
-    .style({
-      backgroundColor: t.surfaceRaised,
-      borderRadius: m.radiusSurface,
-      borderWidth: m.hairline,
-      borderColor: t.line,
-      paddingHorizontal: m.spacing * 4,
-      paddingVertical: m.spacing * 3.5,
-      gap: m.spacing * 3,
-    })
-    .children(
-      h.view
-        .style({ gap: m.spacing / 2 })
-        .children(
-          Typography.h4(h).children('Something else?'),
-          Typography.muted(h).children('Add custom equipment not listed in the catalog.'),
-        ),
-      textField(h, {
-        label: 'Equipment name',
-        value: model.customGearName,
-        onUpdate: (name) => mapMsg(Message.UpdatedCustomGearName({ name })),
-      }).prop('placeholder', 'e.g. Landmine, Sled, Grip trainer'),
-      h.view.style({ gap: m.spacing * 2 }).children(
-        Typography.small(h).children('Style'),
-        h.view.style({ flexDirection: 'row', flexWrap: 'wrap', gap: m.spacing * 1.5 }).children(
-          Helpers.CUSTOM_GEAR_STYLES.map((styleOption) => {
-            const isSelected = model.customGearStyle === styleOption;
-            return button(h, {
-              label: styleOption,
-              variant: isSelected ? 'outline' : 'ghost',
-              size: 'sm',
-              ...(isSelected ? { icon: Check } : {}),
-              onPress: mapMsg(Message.UpdatedCustomGearStyle({ style: styleOption })),
-            }).key(`add-style-${styleOption}`);
-          }),
+  const add =
+    model.customGearName.trim() === '' ? undefined : mapMsg(Message.SubmittedCustomGear());
+  return h.view.style({ gap: m.spacing * 4 }).children(
+    h.view
+      .style({ gap: m.spacing })
+      .children(
+        Typography.h3(h).children('Something else?'),
+        Typography.muted(h).children('Add equipment that isn’t in the catalog.'),
+      ),
+    studioField(h, {
+      label: 'Equipment name',
+      value: model.customGearName,
+      placeholder: 'e.g. Landmine or sled',
+      error: model.errorMessage,
+      onUpdate: (name) => mapMsg(Message.UpdatedCustomGearName({ name })),
+    }),
+    h.view.style({ gap: m.spacing * 2 }).children(
+      Typography.large(h).children('Style'),
+      Studio.choices(h).children(
+        Helpers.CUSTOM_GEAR_STYLES.map((style) =>
+          Studio.choice(h, {
+            label: style,
+            selected: model.customGearStyle === style,
+            onPress: mapMsg(Message.UpdatedCustomGearStyle({ style })),
+          }).key(style),
         ),
       ),
-      textField(h, {
-        label: 'Weights in lb (optional)',
-        value: model.customGearWeightsInput,
-        onUpdate: (text) => mapMsg(Message.UpdatedCustomGearWeights({ text })),
-      }).prop('placeholder', 'e.g. 15, 25, 35'),
-      textField(h, {
-        label: 'Notes (optional)',
-        value: model.customGearNote,
-        onUpdate: (note) => mapMsg(Message.UpdatedCustomGearNote({ note })),
-      }).prop('placeholder', 'e.g. Mounted in garage, heavy sled'),
-      button(h, {
-        label: 'Add custom gear',
-        variant: 'primary',
-        icon: Plus,
-        disabled: model.customGearName.trim().length === 0,
-        onPress: mapMsg(Message.SubmittedCustomGear()),
-      }),
-    );
+    ),
+    studioField(h, {
+      label: 'Weights in lb (optional)',
+      value: model.customGearWeightsInput,
+      placeholder: 'e.g. 15, 25, 35',
+      onUpdate: (text) => mapMsg(Message.UpdatedCustomGearWeights({ text })),
+    }),
+    studioField(h, {
+      label: 'Notes (optional)',
+      value: model.customGearNote,
+      placeholder: 'e.g. Mounted in the garage',
+      onUpdate: (note) => mapMsg(Message.UpdatedCustomGearNote({ note })),
+      onSubmit: add,
+    }),
+    button(h, {
+      label: 'Add custom gear',
+      variant: 'primary',
+      element: h.view.style({ minHeight: m.rowHeight }),
+      icon: Plus,
+      disabled: add === undefined,
+      onPress: add,
+    }),
+  );
 }
 
 export function nativeAddGearSheet<M>(
@@ -82,53 +77,67 @@ export function nativeAddGearSheet<M>(
   gearList: ReadonlyArray<Helpers.GearDisplayEntry>,
   mapMsg: (msg: WorkoutModel.WorkoutMessage) => M,
 ) {
-  const catalogGear = gearList.filter((item) => !item.isCustom);
-  const filtered =
-    model.gearCategory === 'all'
-      ? catalogGear
-      : catalogGear.filter((item) => item.category === model.gearCategory);
-
-  return Workspace.detail(h, {
+  const t = h.reads.theme;
+  const filtered = gearList.filter(
+    (gear) =>
+      !gear.isCustom && (model.gearCategory === 'all' || gear.category === model.gearCategory),
+  );
+  return draftSheet(h, {
     title: 'Add gear',
+    draft: [
+      model.customGearName,
+      model.customGearStyle,
+      model.customGearWeightsInput,
+      model.customGearNote,
+    ],
     onClose: mapMsg(Message.ToggledAddGear({ open: false })),
-    children: h.view.style({ gap: m.spacing * 4, paddingBottom: m.spacing * 6 }).children(
-      model.errorMessage !== null &&
-        NativeAlert.alert(h, {
-          variant: 'destructive',
-          size: 'sm',
-          description: model.errorMessage,
-        }),
-      h.view.style({ gap: m.spacing * 3 }).children(
-        Typography.muted(h).children(
-          'Tap equipment to add or remove it from your gym. Slotted gear gets an interactive rack.',
-        ),
-        NativeRack.styleRail(h, {
-          items: Helpers.GEAR_CATEGORY_FILTERS.map((cat) => ({
-            label: cat.label,
-            active: model.gearCategory === cat.id,
-            accessibleName: `Filter catalog by ${cat.label}`,
-            onPress: mapMsg(Message.SelectedGearCategory({ category: cat.id })),
-          })),
-        }),
-        NativeRack.tileGrid(h, filtered, (gear) => {
-          const inGym = gear.count > 0;
-          return NativeRack.accessoryTile(h, {
-            key: `catalog-${gear.item}`,
-            title: gear.label,
-            subtitle: inGym ? `✓ In gym · ${gear.style}` : `+ Add · ${gear.style}`,
-            active: inGym,
-            accessibleName: inGym ? `Remove ${gear.label} from gym` : `Add ${gear.label} to gym`,
-            onPress: mapMsg(
-              Message.UpdatedEquipment({
-                item: gear.item,
-                count: inGym ? 0 : Math.max(1, gear.defaultCount),
-                weightsJson: JSON.stringify(gear.weightsLb),
-                note: gear.note,
-              }),
-            ),
-          });
-        }),
+    children: h.view.style({ gap: m.spacing * 5, paddingBottom: m.spacing * 4 }).children(
+      Typography.muted(h).children(
+        'Tap an item to add or remove it. Your gym updates immediately.',
       ),
+      Studio.choices(h).children(
+        Helpers.GEAR_CATEGORY_FILTERS.map((category) =>
+          Studio.choice(h, {
+            label: category.label,
+            selected: model.gearCategory === category.id,
+            accessibleName: `Filter catalog by ${category.label}`,
+            onPress: mapMsg(Message.SelectedGearCategory({ category: category.id })),
+          }).key(category.id),
+        ),
+      ),
+      h.view
+        .style({
+          backgroundColor: t.surfaceRaised,
+          borderRadius: m.radiusSurface,
+        })
+        .children(
+          filtered.map((gear, index) => {
+            const inGym = gear.count > 0;
+            const name = inGym ? `Remove ${gear.label} from gym` : `Add ${gear.label} to gym`;
+            return NativeItem.item(h, {
+              element: h.view.prop('accessibilityLabel', name),
+              title: gear.label,
+              wrap: true,
+              divider: index < filtered.length - 1,
+              content: Typography.muted(h).children(inGym ? `In gym · ${gear.style}` : gear.style),
+              trailing: icon(h, {
+                icon: inGym ? Check : Plus,
+                size: m.textTitle,
+                color: inGym ? t.accentText : t.fgMuted,
+              }),
+              onPress: mapMsg(
+                Message.UpdatedEquipment({
+                  item: gear.item,
+                  count: inGym ? 0 : Math.max(1, gear.defaultCount),
+                  weightsJson: JSON.stringify(gear.weightsLb),
+                  note: gear.note,
+                }),
+              ),
+            })
+              .key(gear.item)
+              .prop('accessibilityState', { selected: inGym });
+          }),
+        ),
       renderCustomGearCard(h, model, mapMsg),
     ),
   });

@@ -14,6 +14,7 @@ export const WorkoutMutationResult = Schema.Struct({
   ok: Schema.Boolean,
   message: Schema.NullOr(Schema.String),
   swaps: Schema.Array(Queries.SwapSummarySchema),
+  adjustedWorkoutId: Schema.optional(Schema.String),
   updatedSteps: Schema.optional(Schema.Array(WorkoutTypes.PlaybackStepSchema)),
 });
 export type WorkoutMutationResultType = typeof WorkoutMutationResult.Type;
@@ -42,6 +43,13 @@ export class GenerateWorkoutCommand extends Command.Service<GenerateWorkoutComma
       const api = yield* WorkoutApi.WorkoutApi;
       return (args) =>
         Effect.gen(function* () {
+          if (!pool.actorKey()) {
+            return {
+              ok: false,
+              message: 'Your profile is offline. Reconnect and try again to build a workout.',
+              swaps: [],
+            };
+          }
           const snapshot = Queries.readPoolSnapshot(pool);
           const householdEquipment = Helpers.equipmentFromRecords(snapshot.equipment);
           const recentSessions = snapshot.sessions.slice(0, 7).map((session) => ({
@@ -102,6 +110,16 @@ export class GenerateWorkoutCommand extends Command.Service<GenerateWorkoutComma
           );
           const existing = snapshot.queuedWorkouts.find((item) => item.date === args.date);
           const id = existing?.id ?? `queued-${snapshot.userId}-${args.date}`;
+
+          // Another device can start this workout while generation is in flight.
+          const live = Queries.readPoolSnapshot(pool).livePlayback;
+          if (live?.queuedWorkoutId === id && live.status !== 'finished') {
+            return {
+              ok: false,
+              message: 'This workout is live. Join it from Today before changing the plan.',
+              swaps: [],
+            };
+          }
 
           pool.run(Contract.saveQueuedWorkout, {
             id,

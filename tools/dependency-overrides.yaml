@@ -36,3 +36,9 @@
     property-list parser in plist <5.0.1). Expo's transitive config plugins
     pull in plist 3.x/4.x.
   revisit: Expo config plugins depend on plist 5.0.1 or later.
+
+- package: domutils
+  reason: >-
+    Pins 4.1.2 for GHSA-42h4-gpjh-8xhf. The CSS selector used by react-native-svg
+    still requests 3.x, which has no patched release.
+  revisit: react-native-svg resolves css-select with domutils 4.1.0 or later.

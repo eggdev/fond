@@ -20,9 +20,22 @@ const Row = Html.component({
       button(h, { label: 'Install', accessibleName: 'Install Linear' }),
       button(h, { label: 'Install', accessibleName: 'Install Figma' }),
       button(h, { label: 'Open' }),
+      button(h, { label: 'Save', type: 'submit' }),
       button(h, { label: 'Add', icon: Plus }),
       button(h, { label: 'Saving', icon: Plus, loading: true }),
     ),
+});
+
+test('only a submit button triggers native form submission', async () => {
+  await Effect.runPromise(
+    Effect.gen(function* () {
+      const play = yield* HtmlPlay.make(Row, {});
+      const save = play.root.get(HtmlLocator.role('button', { name: 'Save' }));
+      const open = play.root.get(HtmlLocator.role('button', { name: 'Open' }));
+      expect(save.attrs?.['type']).toBe('submit');
+      expect(open.attrs?.['type']).toBe('button');
+    }).pipe(Effect.scoped, Effect.provide(TestHost.layer())),
+  );
 });
 
 test('repeated web buttons take their own accessible name and keep the visible label', async () => {

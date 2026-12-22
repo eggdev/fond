@@ -24,7 +24,12 @@ Client.clientLifetime(
   Layer.launch(
     BrowserHost.mount(
       App,
-      Router.currentRoute(AppRoute).pipe(Effect.map((route) => ({ route }))),
+      Router.currentRoute(AppRoute).pipe(
+        Effect.map((route) => ({
+          route,
+          dark: document.documentElement.dataset['studioTheme'] === 'nocturne',
+        })),
+      ),
       element,
     ).pipe(
       Layer.provide(BrowserRouter.layer({ routes: AppRoute })),

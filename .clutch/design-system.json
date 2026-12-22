@@ -2398,7 +2398,14 @@
     "@repo/design-system/ui/native/theme": {
       "module": "packages/design-system/ui/theme",
       "host": "native",
-      "components": { "NATIVE_WIDE_BREAKPOINT": [], "NativeThemeProvider": [], "header": [] }
+      "components": {
+        "NATIVE_WIDE_BREAKPOINT": [],
+        "SchemeStorage": [],
+        "NativeThemeProvider": [],
+        "header": [],
+        "wordmark": [],
+        "AppearanceToggle": []
+      }
     },
     "@repo/design-system/ui/native/thinking-indicator": {
       "module": "packages/design-system/ui/thinking-indicator",
@@ -2529,6 +2536,7 @@
       "module": "packages/design-system/ui/typography",
       "host": "native",
       "components": {
+        "metric": [{ "prop": "size", "values": ["hero", "display", "body", "muted"] }],
         "h1": [],
         "h2": [],
         "h3": [],
@@ -5074,6 +5082,7 @@
       "module": "packages/design-system/ui/typography",
       "host": "web",
       "components": {
+        "metric": [{ "prop": "size", "values": ["hero", "display", "body", "muted"] }],
         "h1": [],
         "h2": [],
         "h3": [],

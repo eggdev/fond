@@ -1,7 +1,7 @@
+import * as StudioSteps from '@features/workout/model/studio-steps';
 import * as WorkoutModel from '@features/workout/model/workout';
 import type { DerivedWorkoutView } from '@features/workout/model/workout-derive';
 import * as Helpers from '@features/workout/model/workout-helpers';
-import * as ArtStage from '@features/workout/web/art-stage';
 import { button } from '@repo/design-system/ui/web/button';
 import * as WebCard from '@repo/design-system/ui/web/card';
 import { field } from '@repo/design-system/ui/web/field';
@@ -11,9 +11,11 @@ import * as Typography from '@repo/design-system/ui/web/typography';
 import type { QueuedWorkout } from '@repo/workout/contract/workout';
 import type { PlaybackStep } from '@repo/workout/types/workout';
 import type { Html } from 'effect/ui/html';
-import { Flame, Play, RefreshCw, SlidersHorizontal, Sparkles, Zap } from 'lucide';
+import { Flame, Play, Plus, RefreshCw, Sparkles, Zap } from 'lucide';
 
 const { Message } = WorkoutModel;
+
+const intensityHeights = { 2: 'h-2', 2.5: 'h-2.5', 3.5: 'h-3.5', 5: 'h-5', 6: 'h-6' };
 
 const SHORT_PASS_PROMPT = 'Low energy 15m';
 
@@ -26,10 +28,42 @@ function parseStepIndex(raw: string | ReadonlyArray<string>, fallback: number): 
   return Number.isNaN(parsed) ? fallback : parsed;
 }
 
+export function activePlayback(derived: DerivedWorkoutView, model: WorkoutModel.WorkoutModelState) {
+  const { liveState, activeQueuedWorkoutId } = model;
+  if (!liveState || !activeQueuedWorkoutId) {
+    return null;
+  }
+  if (liveState.status === 'completed') {
+    const workout = derived.snapshot?.queuedWorkouts.find(
+      (item) => item.id === activeQueuedWorkoutId,
+    );
+    if (!workout && !derived.loading) {
+      return null;
+    }
+  }
+  return liveState;
+}
+
 export function resolvePrimaryAction(
   derived: DerivedWorkoutView,
   model: WorkoutModel.WorkoutModelState,
 ) {
+  const active = activePlayback(derived, model);
+  if (active && model.activeQueuedWorkoutId) {
+    const complete = active.status === 'completed';
+    return {
+      label: complete ? 'Review & finish' : 'Resume workout',
+      icon: Play,
+      loading: false,
+      loadingLabel: 'Resuming…',
+      onPress: complete
+        ? Message.SwitchedView({ mode: 'player' })
+        : Message.StartedWorkout({
+            queuedWorkoutId: model.activeQueuedWorkoutId,
+            steps: [...active.steps],
+          }),
+    };
+  }
   const { todayWorkout, steps } = derived;
   if (!todayWorkout) {
     return {
@@ -49,12 +83,8 @@ export function resolvePrimaryAction(
       onPress: Message.ClickedGenerate({}),
     };
   }
-  const hasActive =
-    model.liveState !== null &&
-    model.activeQueuedWorkoutId === todayWorkout.id &&
-    model.liveState.status !== 'completed';
   return {
-    label: hasActive ? 'Resume workout' : 'Start workout',
+    label: 'Start workout',
     loadingLabel: 'Starting…',
     loading: false,
     icon: Play,
@@ -72,53 +102,60 @@ export function renderHeaderActions<M>(
   mapMsg: (msg: WorkoutModel.WorkoutMessage) => M,
 ) {
   const remoteLive = derived.snapshot?.livePlayback ?? null;
-  return h.div.class('ml-auto flex shrink-0 items-center gap-2').children(
-    derived.remoteLiveAvailable &&
-      remoteLive !== null &&
-      button(h, {
-        label: 'Join live session',
-        variant: 'secondary',
-        size: 'sm',
-        icon: Flame,
-        onPress: mapMsg(
-          Message.SyncedFromRemote({
-            queuedWorkoutId: remoteLive.queuedWorkoutId,
-            stateJson: remoteLive.stateJson,
-            updatedAt: remoteLive.updatedAt,
-          }),
-        ),
-      }),
+  const { todayWorkout } = derived;
+  const activeHere = activePlayback(derived, model) !== null;
+  const activeElsewhere =
+    derived.remoteLiveAvailable && remoteLive?.queuedWorkoutId === todayWorkout?.id;
+  return h.div.class('ml-auto flex items-center gap-2').children(
     button(h, {
-      label: 'New session',
+      accessibleName: 'New session',
       loadingLabel: 'Building…',
       loading: model.busyAction === 'generating',
       variant: 'ghost',
-      size: 'sm',
+      size: 'icon',
       icon: RefreshCw,
-      disabled: derived.todayWorkout === null || model.busyAction !== null,
+      disabled: todayWorkout === null || model.busyAction !== null || activeHere || activeElsewhere,
       onPress: mapMsg(Message.ClickedGenerate({})),
-    }),
+    }).attr('title', 'New session'),
     button(h, {
       label: 'Gear & streak',
       variant: 'secondary',
       size: 'sm',
-      icon: SlidersHorizontal,
       onPress: mapMsg(Message.SwitchedView({ mode: 'gear' })),
     }),
+    button(h, {
+      accessibleName: 'Quick actions',
+      variant: 'secondary',
+      size: 'icon',
+      icon: Plus,
+      onPress: mapMsg(Message.ToggledQuickActions({ open: true })),
+    }).attr('aria-haspopup', 'dialog'),
   );
 }
 
-function timelineColsClass(stepCount: number): string {
-  if (stepCount <= 3) {
-    return 'grid-cols-3';
+export function liveSessionAction<M>(
+  h: Html.H<M>,
+  model: WorkoutModel.WorkoutModelState,
+  derived: DerivedWorkoutView,
+  mapMsg: (msg: WorkoutModel.WorkoutMessage) => M,
+) {
+  const remoteLive = derived.snapshot?.livePlayback;
+  if (!derived.remoteLiveAvailable || !remoteLive || activePlayback(derived, model)) {
+    return null;
   }
-  if (stepCount === 4) {
-    return 'grid-cols-4';
-  }
-  if (stepCount === 6) {
-    return 'grid-cols-3 @sm:grid-cols-6';
-  }
-  return 'grid-cols-3 @sm:grid-cols-5';
+  return button(h, {
+    label: 'Join live session',
+    variant: 'secondary',
+    icon: Flame,
+    className: 'w-full @lg:w-auto',
+    onPress: mapMsg(
+      Message.SyncedFromRemote({
+        queuedWorkoutId: remoteLive.queuedWorkoutId,
+        stateJson: remoteLive.stateJson,
+        updatedAt: remoteLive.updatedAt,
+      }),
+    ),
+  });
 }
 
 export function renderPhaseTimelineRibbon<M>(
@@ -131,44 +168,36 @@ export function renderPhaseTimelineRibbon<M>(
   if (arcSteps.length === 0) {
     return null;
   }
-  const colsClass = timelineColsClass(arcSteps.length);
-  return h.div.class('flex flex-col gap-2').children(
-    h.div
-      .class('flex items-center justify-between gap-2')
-      .children(
-        Typography.small(h).children('Scrub session arc'),
-        Typography.muted(h, { className: 'tabular-nums' }).children(
-          `Move ${activeIdx + 1} of ${arcSteps.length}`,
-        ),
-      ),
+  return h.div.class('-mx-2 @sm:mx-0').children(
     toggleGroup(h, {
       key: `today-arc-${queuedWorkoutId}-${arcSteps.length}`,
       type: 'single',
+      spacing: '0',
       value: String(activeIdx),
       attrs: { 'aria-label': 'Scrub workout timeline' },
       onValueChange: (val) =>
         mapMsg(Message.SelectedPreview({ index: parseStepIndex(val, activeIdx) })),
       view: (g) =>
-        g.root({ className: `grid w-full ${colsClass} gap-1.5` }).children(
+        g.root({ className: 'flex w-full @sm:gap-1' }).children(
           arcSteps.map((step, idx) => {
-            const barH = ArtStage.stepIntensityBarClass(step);
-            const shortWord = ArtStage.shortStepWord(step.title);
+            const barH = intensityHeights[StudioSteps.intensityUnits(step)];
             return g
               .item(String(idx), {
                 label: `${idx + 1}. ${step.title}`,
-                className: 'min-h-control w-full justify-center px-1 py-2',
+                attrs: { title: step.title },
+                className: 'min-h-control min-w-0 flex-1 justify-center px-1 py-1',
               })
               .key(step.id)
               .children(
                 h.span
-                  .class('flex flex-col items-center gap-1')
+                  .class('flex h-6 items-center justify-center gap-1.5')
                   .children(
                     h.span
                       .attr('aria-hidden', 'true')
-                      .class(`w-1.5 rounded-pill bg-current ${barH}`),
-                    h.span
-                      .class('max-w-full truncate text-caption tabular-nums')
-                      .children(shortWord),
+                      .class(
+                        `rounded-pill ${idx === activeIdx ? 'w-2.5 bg-accent' : 'w-1.5 bg-current'} ${barH}`,
+                      ),
+                    h.span.class('text-label tabular-nums').children(String(idx + 1)),
                   ),
               );
           }),
@@ -187,11 +216,11 @@ export function renderShortPassBar<M>(
   const { streak } = derived;
   return h.div
     .class(
-      'flex items-center justify-between gap-3 rounded-surface border border-line bg-surface px-3.5 py-2.5',
+      'flex flex-wrap items-center justify-between gap-2 rounded-surface border border-line bg-surface px-2.5 py-2.5 @md:px-3',
     )
     .children(
-      h.div.class('flex min-w-0 flex-col gap-0.5').children(
-        h.div.class('flex items-center gap-2').children(
+      h.div.class('flex min-w-36 flex-1 flex-col gap-1').children(
+        h.div.class('flex flex-wrap items-center gap-2').children(
           Typography.small(h, { className: 'tabular-nums' }).children(
             todayWorkout.shortened ? 'Short pass active' : 'Short passes',
           ),
@@ -211,10 +240,9 @@ export function renderShortPassBar<M>(
             ),
         ),
         h.div
-          .class('flex flex-wrap items-center gap-1.5 text-caption text-fg-muted tabular-nums')
+          .class('flex flex-wrap items-center gap-x-1.5 text-caption text-fg-muted tabular-nums')
           .children(
             h.span.children(`${streak.tokens}/${streak.maxTokens} banked`),
-            h.span.attr('aria-hidden', 'true').children('·'),
             h.span.children(`${streak.towardNext}/${streak.perToken} toward next`),
           ),
       ),
@@ -264,7 +292,7 @@ export function renderStudioAdjustCard<M>(
               .value(model.constraintText)
               .on('input', ({ value }) => mapMsg(Message.UpdatedConstraint({ text: value }))),
           }),
-          h.div.class('flex flex-wrap items-center gap-2').children(
+          h.div.class('flex flex-wrap items-center gap-x-2 gap-y-3').children(
             button(h, {
               label: 'Apply adjustment',
               loadingLabel: 'Adjusting…',
@@ -272,7 +300,7 @@ export function renderStudioAdjustCard<M>(
               variant: 'secondary',
               size: 'sm',
               disabled: model.busyAction !== null || model.constraintText.trim().length === 0,
-              onPress: mapMsg(Message.ClickedAdjust({ queuedWorkoutId })),
+              type: 'submit',
             }),
             swapPresets.map((preset) =>
               button(h, {

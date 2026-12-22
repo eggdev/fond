@@ -3,6 +3,7 @@ import * as stylex from '@stylexjs/stylex';
 
 export const checks = stylex.create({
   row: {
+    minHeight: { default: null, '@media (pointer: coarse)': space[11] },
     display: 'inline-flex',
     flexDirection: 'row',
     alignItems: 'center',

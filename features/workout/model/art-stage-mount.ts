@@ -1,5 +1,6 @@
 import * as StageClips from '@features/workout/model/art-stage-clips';
 import type { CachedArtClip } from '@features/workout/model/art-stage-clips';
+import * as StageCanvas from '@features/workout/model/stage-canvas';
 import type { Pose } from '@repo/workout/types/mannequin-core';
 import type { ClipFraming } from '@repo/workout/types/mannequin-render';
 import * as StageMotion from '@repo/workout/ui/art-stage-motion';
@@ -8,7 +9,7 @@ import * as StageWebGl from '@repo/workout/ui/art-stage-webgl';
 import * as FigureGeometry from '@repo/workout/ui/mannequin-figure-geometry';
 import * as Skeleton from '@repo/workout/ui/mannequin-skeleton';
 import * as WorkoutApi from '@repo/workout/ui/workout-api';
-import { Effect, Stream } from 'effect';
+import { Effect } from 'effect';
 import { Component, Mount } from 'effect/ui';
 
 const TRANSITION_DURATION_MS = 460;
@@ -34,19 +35,23 @@ export const artStageCanvasMount = Mount.make(
       if (!win) {
         return Component.noop;
       }
-      const gl = node.getContext('webgl2', {
+      let gl = node.getContext('webgl2', {
         antialias: true,
         alpha: false,
         powerPreference: 'high-performance',
       });
-      const softwareGl = gl !== null && StageWebGl.isSoftwareWebGl(gl);
-      const ctx2d = gl === null ? node.getContext('2d') : null;
-      if (!gl && !ctx2d) {
-        return Component.noop;
+      const fallback = gl
+        ? node.parentElement?.querySelector<HTMLCanvasElement>('[data-stage-fallback]')
+        : node;
+      // CPU rasterizers can block input for seconds on each ray-marched frame.
+      // Use the projected pose renderer on those devices, including remote desktops.
+      if (gl && StageWebGl.isSoftwareWebGl(gl)) {
+        gl = null;
       }
       const api = yield* WorkoutApi.WorkoutApi;
 
       let disposed = false;
+      let view = { visible: true, reduced: false };
       let currentArgs = initialArgs;
       let active: CachedArtClip | null = null;
       let ghost: CachedArtClip | null = null;
@@ -55,47 +60,20 @@ export const artStageCanvasMount = Mount.make(
       let yawVelocity = 0;
       let parallaxYaw = 0;
       let rafId: number | null = null;
-      let slowTimerId: number | null = null;
       let lastFrameTs: number | null = null;
       let elapsedS = 0.92;
       let transition: StageTransitionState | null = null;
-      let lastTelemetryText = '';
+      const stageRoot = node.closest('[data-art-stage-root]') ?? node.parentElement;
+      const retry = stageRoot?.querySelector<HTMLElement>('[data-stage-retry]');
+      const textEl = stageRoot?.querySelector('[data-stage-telemetry-line]');
+      const fillEl = stageRoot?.querySelector<HTMLElement>('[data-stage-phase-fill]');
 
-      const reducedMotionQuery =
-        typeof win.matchMedia === 'function'
-          ? win.matchMedia('(prefers-reduced-motion: reduce)')
-          : null;
-
-      const getStageRoot = () => node.closest('[data-art-stage-root]') ?? node.parentElement;
-      const setSpinnerVisible = (visible: boolean) => {
-        const spinnerEl = getStageRoot()?.querySelector('[data-stage-spinner]');
-        if (spinnerEl) {
-          spinnerEl.toggleAttribute('hidden', !visible);
+      const syncHudTelemetry = ({ text, progress }: ReturnType<typeof StageCanvas.formReadout>) => {
+        if (textEl && textEl.textContent !== text) {
+          textEl.textContent = text;
         }
-      };
-
-      const syncHudTelemetry = (
-        phaseLabel: string,
-        feelLabel: string,
-        breathCue: string,
-        progress01: number,
-      ) => {
-        const stageRoot = getStageRoot();
-        if (!stageRoot) {
-          return;
-        }
-        const telemetryLine = `${feelLabel} · ${phaseLabel} · ${breathCue}`;
-        if (telemetryLine !== lastTelemetryText) {
-          const textEl = stageRoot.querySelector('[data-stage-telemetry-line]');
-          if (textEl) {
-            textEl.textContent = telemetryLine;
-            lastTelemetryText = telemetryLine;
-          }
-        }
-        const fillEl = stageRoot.querySelector('[data-stage-phase-fill]');
-        if (fillEl instanceof HTMLElement) {
-          fillEl.style.transformOrigin = 'left center';
-          fillEl.style.transform = `scaleX(${Math.max(0.03, Math.min(1, progress01)).toFixed(3)})`;
+        if (fillEl) {
+          fillEl.style.transform = `scaleX(${Math.max(0, Math.min(1, progress)).toFixed(3)})`;
         }
       };
 
@@ -131,29 +109,18 @@ export const artStageCanvasMount = Mount.make(
         return { progress, pose, framing };
       };
 
-      const renderFallback2d = (
-        activeItem: CachedArtClip,
-        framing: ClipFraming | null,
-        seconds: number,
-        yawNow: number,
-        width: number,
-        height: number,
-        dpr: number,
-        transPose: Pose | null,
-        transProgress: number,
-      ) => {
-        if (ctx2d === null) {
-          return null;
+      const drawAt = (seconds: number, nowMs: number) => {
+        if (!active || disposed) {
+          return;
         }
-        ctx2d.save();
-        ctx2d.setTransform(dpr, 0, 0, dpr, 0, 0);
-        ctx2d.clearRect(0, 0, width, height);
-        const phase = ArtStageRender.paintArtDirectedStage({
-          ctx: ctx2d,
-          clip: activeItem.clip,
-          framing,
+        const dpr = Math.min(2, win.devicePixelRatio || 1);
+        const { width, height } = StageCanvas.resize(node, dpr);
+        const trans = resolveTransitionFrame(active, nowMs);
+        const scene = {
+          clip: active.clip,
+          framing: trans.framing,
           seconds,
-          yaw: yawNow,
+          yaw: effectiveYaw(nowMs),
           width,
           height,
           variant: currentArgs.variant,
@@ -161,83 +128,49 @@ export const artStageCanvasMount = Mount.make(
           warmAura: currentArgs.warmAura,
           ghostClip: ghost?.clip ?? null,
           ghostFraming: ghost?.framing ?? null,
-          transitionFromPose: transPose,
-          transitionProgress: transProgress,
-        });
-        ctx2d.restore();
-        return phase;
-      };
-
-      const drawAt = (seconds: number, nowMs: number) => {
-        if (!active || disposed) {
-          return;
+          transitionFromPose: trans.pose,
+          transitionProgress: trans.progress,
+        };
+        let phase =
+          gl && !gl.isContextLost() ? StageWebGl.paintWebGlArtStage({ ...scene, gl, dpr }) : null;
+        if (phase === null) {
+          // A canvas that acquired WebGL cannot switch to a 2D context.
+          gl = null;
+          const ctx = fallback?.getContext('2d');
+          if (!fallback || !ctx) {
+            active = null;
+            StageCanvas.show(node, 'error');
+            return;
+          }
+          if (fallback.width !== node.width || fallback.height !== node.height) {
+            fallback.width = node.width;
+            fallback.height = node.height;
+          }
+          fallback.hidden = false;
+          ctx.save();
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          ctx.clearRect(0, 0, width, height);
+          phase = ArtStageRender.paintArtDirectedStage({
+            ...scene,
+            ctx,
+            localizedMuscles: true,
+            still: view.reduced || currentArgs.paused,
+          });
+          ctx.restore();
         }
-        const rect = node.getBoundingClientRect();
-        const width = Math.max(240, Math.round(rect.width || 360));
-        const height = Math.max(200, Math.round(rect.height || 300));
-        const maxDpr = softwareGl ? 0.65 : 2;
-        const dpr = Math.min(maxDpr, win.devicePixelRatio || 1);
-        const pixelW = Math.round(width * dpr);
-        const pixelH = Math.round(height * dpr);
-        if (node.width !== pixelW || node.height !== pixelH) {
-          node.width = pixelW;
-          node.height = pixelH;
-        }
-
-        const trans = resolveTransitionFrame(active, nowMs);
-        const yawNow = effectiveYaw(nowMs);
-        const glPhase =
-          gl === null
-            ? null
-            : StageWebGl.paintWebGlArtStage({
-                gl,
-                clip: active.clip,
-                framing: trans.framing,
-                seconds,
-                yaw: yawNow,
-                width,
-                height,
-                dpr,
-                variant: currentArgs.variant,
-                darkMode: currentArgs.darkMode,
-                warmAura: currentArgs.warmAura,
-                ghostClip: ghost?.clip ?? null,
-                ghostFraming: ghost?.framing ?? null,
-                transitionFromPose: trans.pose,
-                transitionProgress: trans.progress,
-              });
-        const phase =
-          glPhase ??
-          renderFallback2d(
-            active,
-            trans.framing,
-            seconds,
-            yawNow,
-            width,
-            height,
-            dpr,
-            trans.pose,
-            trans.progress,
-          );
-        node.dataset['stageRenderer'] = glPhase === null ? 'canvas2d' : 'webgl2';
-        if (phase !== null) {
-          syncHudTelemetry(
-            phase.phaseLabel,
-            phase.muscles.feelLabel,
-            phase.breathCue,
-            phase.repProgress,
-          );
-        }
+        node.dataset['stageRenderer'] = gl ? 'webgl2' : 'canvas2d';
+        syncHudTelemetry(
+          StageCanvas.formReadout(active.clip, trans.progress < 1 ? null : phase, {
+            paused: currentArgs.paused,
+            reduced: view.reduced,
+          }),
+        );
       };
 
       const stopLoop = () => {
         if (rafId !== null) {
           win.cancelAnimationFrame(rafId);
           rafId = null;
-        }
-        if (slowTimerId !== null) {
-          win.clearTimeout(slowTimerId);
-          slowTimerId = null;
         }
       };
 
@@ -251,19 +184,17 @@ export const artStageCanvasMount = Mount.make(
 
       const startLoop = () => {
         stopLoop();
-        if (!active || disposed) {
+        if (!active || disposed || !view.visible) {
           return;
         }
         const nowPerf = win.performance.now();
-        if (reducedMotionQuery?.matches === true) {
+        if (view.reduced || currentArgs.paused) {
           transition = null;
-          parallaxYaw = 0;
           yawVelocity = 0;
-          elapsedS = StageClips.heroElapsedFor(active.clip);
-          drawAt(elapsedS, nowPerf);
-          return;
-        }
-        if (currentArgs.paused && transition === null && Math.abs(yawVelocity) < 0.5) {
+          if (view.reduced) {
+            parallaxYaw = 0;
+            elapsedS = StageClips.heroElapsedFor(active.clip);
+          }
           drawAt(elapsedS, nowPerf);
           return;
         }
@@ -273,124 +204,100 @@ export const artStageCanvasMount = Mount.make(
             rafId = null;
             return;
           }
-          const dt =
-            lastFrameTs === null ? 0 : Math.min(0.05, Math.max(0, (ts - lastFrameTs) / 1000));
+          const dt = lastFrameTs === null ? 0 : Math.max(0, (ts - lastFrameTs) / 1000);
           lastFrameTs = ts;
 
-          if (!currentArgs.paused) {
-            const speed = Math.max(0.15, currentArgs.speedMultiplier || 1);
-            elapsedS += dt * speed;
-          }
+          const speed = Math.max(0.15, currentArgs.speedMultiplier || 1);
+          elapsedS += dt * speed;
           if (drag === null && Math.abs(yawVelocity) > 0.2) {
-            userYawOffset += yawVelocity * dt;
-            yawVelocity *= Math.exp(-dt * 5.8);
+            const decay = Math.exp(-dt * 5.8);
+            userYawOffset += (yawVelocity * (1 - decay)) / 5.8;
+            yawVelocity *= decay;
           } else if (drag === null) {
             yawVelocity = 0;
           }
-          if (drag === null && !currentArgs.paused && transition === null) {
+          if (drag === null && transition === null) {
             parallaxYaw = Math.sin(ts * 0.00065) * 3.8;
           }
 
           drawAt(elapsedS, ts);
-          if (currentArgs.paused && transition === null && Math.abs(yawVelocity) <= 0.2) {
-            rafId = null;
-            return;
-          }
-          if (softwareGl && transition === null && drag === null && Math.abs(yawVelocity) <= 0.2) {
-            rafId = null;
-            slowTimerId = win.setTimeout(() => {
-              slowTimerId = null;
-              if (!disposed && active) {
-                rafId = win.requestAnimationFrame(tick);
-              }
-            }, 240);
-            return;
-          }
           rafId = win.requestAnimationFrame(tick);
         };
         drawAt(elapsedS, nowPerf);
         rafId = win.requestAnimationFrame(tick);
       };
 
-      const syncClip = (next: typeof initialArgs) =>
-        Effect.gen(function* () {
-          const prevActive = active;
-          const prevKey = currentArgs
-            ? StageClips.cacheKeyFor(
-                currentArgs.motionId,
-                currentArgs.mode,
-                currentArgs.side,
-                currentArgs.durationS,
-                currentArgs.ride,
-              )
-            : '';
-          const nextKey = StageClips.cacheKeyFor(
-            next.motionId,
-            next.mode,
-            next.side,
-            next.durationS,
-            next.ride,
-          );
-          currentArgs = next;
-
-          const cachedMain = StageClips.getCachedArtClip(nextKey);
-          if (cachedMain === undefined && prevActive === null) {
-            setSpinnerVisible(true);
-          }
-
-          const [loadedMain, loadedGhost] = yield* Effect.all(
-            [
-              StageClips.loadArtClip(
-                api,
-                next.motionId,
-                next.mode,
-                next.side,
-                next.durationS,
-                next.ride,
-              ),
-              StageClips.loadArtClip(api, next.ghostMotionId, 'reps', 'both', 45),
-            ],
-            { concurrency: 2 },
-          );
-          if (disposed || currentArgs.motionId !== next.motionId) {
-            return;
-          }
-          setSpinnerVisible(false);
-
-          const changedMotion = prevActive !== null && prevKey !== nextKey && loadedMain !== null;
-          const nowMs = win.performance.now();
-          if (changedMotion && prevActive && loadedMain && reducedMotionQuery?.matches !== true) {
-            const prevPose = StageMotion.evaluateRefinedStageSample(prevActive.clip, elapsedS).pose;
-            const prevYaw = effectiveYaw(nowMs);
-            const nextBaseYaw =
-              Skeleton.CAMERA_YAW[loadedMain.clip.camera] ?? Skeleton.CAMERA_YAW.three_quarter;
+      const activate = (loaded: CachedArtClip, previous: CachedArtClip | null) => {
+        if (previous !== loaded) {
+          const nextYaw =
+            Skeleton.CAMERA_YAW[loaded.clip.camera] ?? Skeleton.CAMERA_YAW.three_quarter;
+          if (previous && !view.reduced && !currentArgs.paused) {
+            const nowMs = win.performance.now();
             transition = {
-              fromPose: prevPose,
-              fromFraming: prevActive.framing,
-              fromYaw: prevYaw,
-              toYaw: nextBaseYaw,
+              fromPose: StageMotion.evaluateRefinedStageSample(previous.clip, elapsedS).pose,
+              fromFraming: previous.framing,
+              fromYaw: effectiveYaw(nowMs),
+              toYaw: nextYaw,
               startedAtMs: nowMs,
               durationMs: TRANSITION_DURATION_MS,
             };
-            baseYaw = nextBaseYaw;
-            userYawOffset = 0;
-            yawVelocity = 0;
-            parallaxYaw = 0;
-            elapsedS = StageClips.liveStartElapsedFor(loadedMain.clip);
-          } else if ((changedMotion || prevActive === null) && loadedMain !== null) {
-            baseYaw =
-              Skeleton.CAMERA_YAW[loadedMain.clip.camera] ?? Skeleton.CAMERA_YAW.three_quarter;
-            userYawOffset = 0;
-            elapsedS = StageClips.liveStartElapsedFor(loadedMain.clip);
+          } else {
+            transition = null;
+          }
+          baseYaw = nextYaw;
+          userYawOffset = 0;
+          yawVelocity = 0;
+          parallaxYaw = 0;
+          elapsedS = StageClips.liveStartElapsedFor(loaded.clip);
+        }
+        active = loaded;
+        ghost = null;
+        startLoop();
+      };
+
+      const syncClip = (next: typeof initialArgs) =>
+        Effect.gen(function* () {
+          const prevActive = active;
+          const nextKey = StageClips.cacheKeyFor(next);
+          currentArgs = next;
+
+          const retrying = node.ownerDocument.activeElement === retry;
+          const cachedMain = StageClips.getCachedArtClip(nextKey);
+          if (cachedMain === undefined) {
+            stopLoop();
+            active = null;
+            transition = null;
+            StageCanvas.show(node, 'loading');
           }
 
-          active = loadedMain;
-          ghost = loadedGhost;
-          if (loadedMain) {
-            startLoop();
+          const loadedMain = yield* StageClips.loadArtClip(api, next);
+          if (disposed) {
+            return;
           }
+          const restoreFocus =
+            retrying && node.ownerDocument.activeElement === node.ownerDocument.body;
+          if (!loadedMain) {
+            StageCanvas.show(node, 'error');
+            if (restoreFocus) {
+              retry?.focus({ preventScroll: true });
+            }
+            return;
+          }
+          StageCanvas.show(node, 'ready');
+          if (restoreFocus) {
+            node.focus({ preventScroll: true });
+          }
+
+          activate(loadedMain, prevActive);
           if (next.preload.length > 0) {
             yield* Effect.forkScoped(StageClips.preloadSpecs(api, next.preload));
+          }
+          // The next movement is optional. Never delay the active demonstration for it.
+          if (next.ghost) {
+            ghost = yield* StageClips.loadArtClip(api, next.ghost);
+            if (ghost && view.visible && (view.reduced || next.paused)) {
+              drawAt(elapsedS, win.performance.now());
+            }
           }
         });
 
@@ -446,34 +353,30 @@ export const artStageCanvasMount = Mount.make(
           } catch {
             // Ignore synthetic release errors.
           }
-          if (
-            Math.abs(yawVelocity) > 0.5 &&
-            rafId === null &&
-            reducedMotionQuery?.matches !== true
-          ) {
+          if (Math.abs(yawVelocity) > 0.5 && rafId === null && !view.reduced) {
             startLoop();
           }
         }
       };
 
-      const onKeyDown = (event: KeyboardEvent) => {
-        if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') {
-          return;
-        }
-        event.preventDefault();
-        transition = null;
-        yawVelocity = 0;
-        const delta = event.key === 'ArrowLeft' ? -15 : 15;
-        userYawOffset = FigureGeometry.normalizeOrbitYaw(userYawOffset + delta);
-        drawAt(elapsedS, win.performance.now());
-      };
+      const unobserve = StageCanvas.observe(node, {
+        onChange: (state) => {
+          view = state;
+          startLoop();
+        },
+        rotate: (delta) => {
+          transition = null;
+          yawVelocity = 0;
+          userYawOffset = FigureGeometry.normalizeOrbitYaw(userYawOffset + delta);
+          drawAt(elapsedS, win.performance.now());
+        },
+      });
 
       node.addEventListener('pointerdown', onPointerDown);
       node.addEventListener('pointermove', onPointerMove);
       node.addEventListener('pointerup', onPointerUp);
       node.addEventListener('pointercancel', onPointerUp);
-      node.addEventListener('keydown', onKeyDown);
-      reducedMotionQuery?.addEventListener('change', startLoop);
+      node.addEventListener('webglcontextlost', startLoop);
 
       yield* Effect.addFinalizer(() =>
         Effect.sync(() => {
@@ -483,13 +386,12 @@ export const artStageCanvasMount = Mount.make(
           node.removeEventListener('pointermove', onPointerMove);
           node.removeEventListener('pointerup', onPointerUp);
           node.removeEventListener('pointercancel', onPointerUp);
-          node.removeEventListener('keydown', onKeyDown);
-          reducedMotionQuery?.removeEventListener('change', startLoop);
+          node.removeEventListener('webglcontextlost', startLoop);
+          unobserve();
         }),
       );
 
-      yield* syncClip(initialArgs);
-      yield* Effect.forkScoped(Stream.runForEach(changes, (next) => syncClip(next)));
+      yield* StageCanvas.followSelection(retry, changes, syncClip);
 
       return Component.noop;
     }),

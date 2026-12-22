@@ -32,32 +32,43 @@ export type ButtonResult =
       readonly successLabel?: string | undefined;
     };
 
-/** The options of the design-system components. Web and native take the same shape. */
-export type ButtonOptions<M, Element = never> = ButtonResult & {
-  readonly element?: Element | undefined;
-  readonly className?: string | undefined;
-  readonly loading?: boolean | undefined;
-  readonly size?: 'sm' | 'default' | 'lg' | 'icon' | 'icon-sm' | undefined;
-  readonly label?: string | undefined;
-  /**
-   * The name a screen reader speaks, when the visible label alone cannot tell
-   * repeated buttons apart (a row of "Install" buttons). Start it with the
-   * visible label, so speech input still finds the button (WCAG 2.5.3).
-   * Defaults to the label.
-   */
-  readonly accessibleName?: string | undefined;
-  /** A 16px icon drawn before the label, in the label's color. A loading spinner takes its place. */
-  readonly icon?: IconOptions['icon'] | undefined;
-  readonly onPress?: M | undefined;
-  readonly disabled?: boolean | undefined;
-  /** The label while `loading`, such as `Saving…`; a screen reader hears it too. Default: the label. */
-  readonly loadingLabel?: string | undefined;
-  readonly variant?: ButtonVariant;
-  /** A shorter control for a fine pointer. A touch screen keeps the full control height. */
-  readonly small?: boolean;
-  /** Optional keyboard shortcut hint shown in the button tooltip and `aria-keyshortcuts`. */
-  readonly shortcut?: string;
-};
+/** A web form owns its submit action, so a submit button cannot also press or link. */
+type ButtonActivation<Host> = Host extends 'web'
+  ?
+      | { readonly type?: 'button' }
+      | { readonly type: 'submit'; readonly onPress?: never; readonly element?: never }
+  : { readonly type?: never };
+
+export type ButtonOptions<
+  M,
+  Element = never,
+  Host extends 'web' | 'native' = 'native',
+> = ButtonResult &
+  ButtonActivation<Host> & {
+    readonly element?: Element | undefined;
+    readonly className?: string | undefined;
+    readonly loading?: boolean | undefined;
+    readonly size?: 'sm' | 'default' | 'lg' | 'icon' | 'icon-sm' | undefined;
+    readonly label?: string | undefined;
+    /**
+     * The name a screen reader speaks, when the visible label alone cannot tell
+     * repeated buttons apart (a row of "Install" buttons). Start it with the
+     * visible label, so speech input still finds the button (WCAG 2.5.3).
+     * Defaults to the label.
+     */
+    readonly accessibleName?: string | undefined;
+    /** A 16px icon drawn before the label, in the label's color. A loading spinner takes its place. */
+    readonly icon?: IconOptions['icon'] | undefined;
+    readonly onPress?: M | undefined;
+    readonly disabled?: boolean | undefined;
+    /** The label while `loading`, such as `Saving…`; a screen reader hears it too. Default: the label. */
+    readonly loadingLabel?: string | undefined;
+    readonly variant?: ButtonVariant;
+    /** A shorter control for a fine pointer. A touch screen keeps the full control height. */
+    readonly small?: boolean;
+    /** Optional keyboard shortcut hint shown in the button tooltip and `aria-keyshortcuts`. */
+    readonly shortcut?: string;
+  };
 
 export type TextFieldOptions<M> = {
   readonly label: string;
@@ -266,6 +277,10 @@ export function badgeParts(options: BadgeOptions) {
 export type SurfacePartOptions = {
   readonly className?: string | undefined;
   readonly label?: string | undefined;
+};
+
+export type MetricOptions = SurfacePartOptions & {
+  readonly size?: 'hero' | 'display' | 'body' | 'muted';
 };
 
 export type ColorSwatchOptions = SurfacePartOptions & {

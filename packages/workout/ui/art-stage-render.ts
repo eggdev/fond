@@ -1,5 +1,6 @@
 import type { MotionClip, Pose, PropScene, Vec2, Vec3 } from '@repo/workout/types/mannequin-core';
 import type { ClipFraming, DrawPropItem } from '@repo/workout/types/mannequin-render';
+import type { StageDrawingContext } from '@repo/workout/ui/art-stage-context';
 import * as StageEnv from '@repo/workout/ui/art-stage-env';
 import type {
   ArtStageVariant,
@@ -11,6 +12,7 @@ import * as StageMotion from '@repo/workout/ui/art-stage-motion';
 import type { MovementPhaseSnapshot } from '@repo/workout/ui/art-stage-motion';
 import type { MuscleActivationProfile } from '@repo/workout/ui/art-stage-muscles';
 import * as StageProps from '@repo/workout/ui/art-stage-props';
+import * as StageShadows from '@repo/workout/ui/art-stage-shadows';
 import * as StageTorso from '@repo/workout/ui/art-stage-torso';
 import * as StageTrail from '@repo/workout/ui/art-stage-trail';
 import * as PropsProject from '@repo/workout/ui/mannequin-props-project';
@@ -18,7 +20,7 @@ import * as Skeleton from '@repo/workout/ui/mannequin-skeleton';
 import * as Vec from '@repo/workout/ui/mannequin-vec';
 
 export type PaintArtStageOptions = {
-  readonly ctx: CanvasRenderingContext2D;
+  readonly ctx: StageDrawingContext;
   readonly clip: MotionClip;
   readonly framing: ClipFraming | null;
   readonly seconds: number;
@@ -27,6 +29,9 @@ export type PaintArtStageOptions = {
   readonly height: number;
   readonly variant: ArtStageVariant;
   readonly darkMode?: boolean;
+  readonly localizedMuscles?: boolean;
+  readonly still?: boolean;
+  readonly closeFraming?: boolean;
   readonly warmAura?: boolean;
   readonly ghostClip?: MotionClip | null;
   readonly ghostFraming?: ClipFraming | null;
@@ -40,7 +45,7 @@ type DepthDrawable = {
 };
 
 function paintMuscleActivationGlow(
-  ctx: CanvasRenderingContext2D,
+  ctx: StageDrawingContext,
   pose: Pose,
   proj: StageProjection,
   colors: StageThemeColors,
@@ -72,14 +77,50 @@ function paintMuscleActivationGlow(
   ctx.restore();
 }
 
+function paintMuscleBelly(
+  ctx: StageDrawingContext,
+  proj: StageProjection,
+  from: Vec3,
+  to: Vec3,
+  weight: number,
+  width: number,
+  color: string,
+) {
+  if (weight < 0.18) {
+    return;
+  }
+  const a = proj.worldToPx(Vec.lerpVec(from, to, 0.18));
+  const b = proj.worldToPx(Vec.lerpVec(from, to, 0.78));
+  const center = proj.worldToPx(Vec.lerpVec(from, to, 0.43));
+  const radius = Math.max(1, Math.hypot(b[0] - a[0], b[1] - a[1]) * 0.75);
+  const tint = ctx.createRadialGradient(center[0], center[1], 0, center[0], center[1], radius);
+  tint.addColorStop(0, color);
+  tint.addColorStop(1, 'transparent');
+  ctx.save();
+  ctx.globalAlpha *= weight;
+  ctx.fillStyle = tint;
+  StageFigure.traceTaperedSegment(
+    ctx,
+    a,
+    b,
+    width * proj.scale * 0.6,
+    width * proj.scale,
+    width * proj.scale * 0.25,
+    0.44,
+  );
+  ctx.fill();
+  ctx.restore();
+}
+
 function paintSculptedAthlete(
-  ctx: CanvasRenderingContext2D,
+  ctx: StageDrawingContext,
   pose: Pose,
   scene: PropScene | null,
   yaw: number,
   pitch: number,
   proj: StageProjection,
   colors: StageThemeColors,
+  muscles?: MuscleActivationProfile,
 ): void {
   const p = Skeleton.projectPose(pose, yaw, pitch);
   const torsoDepth = (p.pelvis[2] + p.chest[2]) / 2;
@@ -97,30 +138,71 @@ function paintSculptedAthlete(
     StageProps.paintArtPropItem(ctx, prop, proj.toPx, proj.scale, colors);
   }
 
+  const forward = Skeleton.bodyForward(pose);
+  const viewForward = Skeleton.projectPoint(forward, yaw, pitch)[2];
+  const front = Vec.clamp(0.5 + viewForward * 1.5, 0, 1);
+  const accent = (a: Vec3, b: Vec3, weight: number, width: number) =>
+    paintMuscleBelly(ctx, proj, a, b, weight, width, colors.muscleGlow);
   const drawables: DepthDrawable[] = [
-    {
-      depth: legLDepth,
-      draw: () =>
-        StageFigure.paintAnatomicalLeg(ctx, pose, 'l', legLDepth >= torsoDepth, proj, colors),
-    },
-    {
-      depth: legRDepth,
-      draw: () =>
-        StageFigure.paintAnatomicalLeg(ctx, pose, 'r', legRDepth >= torsoDepth, proj, colors),
-    },
-    {
-      depth: armLDepth,
-      draw: () =>
-        StageFigure.paintAnatomicalArm(ctx, pose, 'l', armLDepth >= torsoDepth, proj, colors),
-    },
-    {
-      depth: armRDepth,
-      draw: () =>
-        StageFigure.paintAnatomicalArm(ctx, pose, 'r', armRDepth >= torsoDepth, proj, colors),
-    },
+    ...(['l', 'r'] as const).flatMap((side, index): DepthDrawable[] => {
+      const legDepth = side === 'l' ? legLDepth : legRDepth;
+      const armDepth = side === 'l' ? armLDepth : armRDepth;
+      const hip = pose[`hip_${side}`];
+      const knee = pose[`knee_${side}`];
+      const shoulder = pose[`shoulder_${side}`];
+      const elbow = pose[`elbow_${side}`];
+      return [
+        {
+          depth: legDepth,
+          draw: () => {
+            StageFigure.paintAnatomicalLeg(ctx, pose, side, legDepth >= torsoDepth, proj, colors);
+            if (muscles) {
+              const thigh =
+                (muscles.legs[index] ?? 0) * front + (muscles.legs[index + 2] ?? 0) * (1 - front);
+              accent(hip, knee, thigh, 0.053);
+            }
+          },
+        },
+        {
+          depth: armDepth,
+          draw: () => {
+            StageFigure.paintAnatomicalArm(ctx, pose, side, armDepth >= torsoDepth, proj, colors);
+            if (muscles) {
+              accent(shoulder, elbow, muscles.upper[index + 2] ?? 0, 0.043);
+            }
+          },
+        },
+      ];
+    }),
     {
       depth: torsoDepth,
-      draw: () => StageTorso.paintAnatomicalTorsoAndHead(ctx, pose, yaw, pitch, proj, colors),
+      draw: () => {
+        StageTorso.paintAnatomicalTorsoAndHead(ctx, pose, yaw, pitch, proj, colors);
+        if (muscles) {
+          accent(
+            pose.chest,
+            pose.pelvis,
+            muscles.trunk[3] * front + muscles.trunk[2] * (1 - front),
+            0.072,
+          );
+          for (const [index, side] of (['l', 'r'] as const).entries()) {
+            const hip = pose[`hip_${side}`];
+            const shoulder = pose[`shoulder_${side}`];
+            accent(
+              Vec.lerpVec(shoulder, hip, 0.25),
+              Vec.lerpVec(shoulder, hip, 0.74),
+              (muscles.upper[index] ?? 0) * (1 - front),
+              0.038,
+            );
+            accent(
+              Vec.lerpVec(pose.pelvis, hip, 0.6),
+              Vec.lerpVec(hip, pose[`knee_${side}`], 0.22),
+              (muscles.trunk[index] ?? 0) * (1 - front),
+              0.049,
+            );
+          }
+        }
+      },
     },
     ...heldProps.map((prop): DepthDrawable => ({
       depth: prop.depth,
@@ -135,7 +217,7 @@ function paintSculptedAthlete(
 }
 
 function paintGhostSilhouette(
-  ctx: CanvasRenderingContext2D,
+  ctx: StageDrawingContext,
   ghostClip: MotionClip,
   ghostFraming: ClipFraming | null,
   seconds: number,
@@ -176,7 +258,7 @@ function paintGhostSilhouette(
   };
 
   const ghostFloorCenter = ghostProj.worldToPx([subProj.anchorX, 0, subProj.anchorZ]);
-  StageEnv.paintFootShadow(
+  StageShadows.paintFootShadow(
     ctx,
     ghostFloorCenter,
     subProj.scale * 0.34,
@@ -193,6 +275,17 @@ function paintGhostSilhouette(
   ctx.restore();
 }
 
+function stageColors(
+  variant: ArtStageVariant,
+  darkMode: boolean,
+  warmAura: boolean,
+  closeFraming: boolean,
+) {
+  return closeFraming
+    ? StageEnv.resolveCloseStageColors(darkMode)
+    : StageEnv.resolveThemeColors(variant, warmAura, darkMode);
+}
+
 export function paintArtDirectedStage(options: PaintArtStageOptions): MovementPhaseSnapshot {
   const {
     ctx,
@@ -204,21 +297,44 @@ export function paintArtDirectedStage(options: PaintArtStageOptions): MovementPh
     height,
     variant,
     darkMode = variant !== 'sunlit',
-    warmAura = false,
-    ghostClip = null,
-    ghostFraming = null,
-    transitionFromPose = null,
-    transitionProgress = 1,
-  } = options;
+    warmAura,
+    ghostClip,
+    ghostFraming,
+    transitionFromPose,
+    transitionProgress,
+    localizedMuscles,
+    still,
+    closeFraming,
+  } = {
+    warmAura: false,
+    ghostClip: null,
+    ghostFraming: null,
+    transitionFromPose: null,
+    transitionProgress: 1,
+    localizedMuscles: false,
+    still: false,
+    closeFraming: false,
+    ...options,
+  };
   const pitch = Skeleton.CAMERA_PITCH;
-  const colors = StageEnv.resolveThemeColors(variant, warmAura, darkMode);
+  const colors = stageColors(variant, darkMode, warmAura, closeFraming);
   const sample = StageMotion.evaluateRefinedStageSample(clip, seconds);
   const inTransition = transitionFromPose !== null && transitionProgress < 0.999;
   const pose = inTransition
     ? StageMotion.blendTransitionPose(transitionFromPose, sample.pose, transitionProgress)
     : sample.pose;
   const scene = inTransition && transitionProgress < 0.35 ? null : sample.scene;
-  const proj = StageEnv.buildProjection(pose, scene, framing, yaw, pitch, width, height);
+  const proj = StageEnv.buildProjection(
+    pose,
+    scene,
+    framing,
+    yaw,
+    pitch,
+    width,
+    height,
+    0.085,
+    closeFraming,
+  );
 
   StageEnv.paintBackdropAndFloor(
     ctx,
@@ -231,6 +347,7 @@ export function paintArtDirectedStage(options: PaintArtStageOptions): MovementPh
     seconds,
     sample.phase.groundForce,
     darkMode,
+    closeFraming,
   );
   if (ghostClip !== null && width >= 560) {
     paintGhostSilhouette(
@@ -246,18 +363,31 @@ export function paintArtDirectedStage(options: PaintArtStageOptions): MovementPh
       colors,
     );
   }
-  StageEnv.paintGroundedShadows(ctx, pose, proj, colors, sample.phase.groundForce);
-  paintMuscleActivationGlow(ctx, pose, proj, colors, sample.phase.muscles);
-  StageTrail.paintKineticTrail(
+  StageShadows.paintGroundedShadows(ctx, pose, proj, colors, sample.phase.groundForce);
+  if (!localizedMuscles) {
+    paintMuscleActivationGlow(ctx, pose, proj, colors, sample.phase.muscles);
+  }
+  if (!still) {
+    StageTrail.paintKineticTrail(
+      ctx,
+      clip,
+      seconds,
+      proj,
+      variant,
+      colors,
+      inTransition ? Vec.clamp((transitionProgress - 0.35) / 0.65, 0, 1) : 1,
+    );
+  }
+  paintSculptedAthlete(
     ctx,
-    clip,
-    seconds,
+    pose,
+    scene,
+    yaw,
+    pitch,
     proj,
-    variant,
     colors,
-    inTransition ? Vec.clamp((transitionProgress - 0.35) / 0.65, 0, 1) : 1,
+    localizedMuscles && !inTransition ? sample.phase.muscles : undefined,
   );
-  paintSculptedAthlete(ctx, pose, scene, yaw, pitch, proj, colors);
 
   return sample.phase;
 }

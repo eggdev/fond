@@ -1,5 +1,6 @@
-import type { MotionClip, RideInput, StepMode, StepSide } from '@repo/workout/types/mannequin-core';
+import type { MotionClip, MotionFile } from '@repo/workout/types/mannequin-core';
 import type { ClipFraming } from '@repo/workout/types/mannequin-render';
+import type { PlaybackStep } from '@repo/workout/types/workout';
 import * as StageMotion from '@repo/workout/ui/art-stage-motion';
 import * as MannequinClips from '@repo/workout/ui/mannequin-clips';
 import * as FigureRender from '@repo/workout/ui/mannequin-figure-render';
@@ -16,44 +17,28 @@ const RideSpecSchema = Schema.NullOr(
   }),
 );
 
-const PreloadItemSchema = Schema.Struct({
+const clipFields = {
   motionId: Schema.String,
-  mode: Schema.Literals(['reps', 'pulse', 'hold', 'flow']),
-  side: Schema.Literals(['both', 'alternating', 'left', 'right']),
-  durationS: Schema.Number,
-  ride: Schema.optional(RideSpecSchema),
-});
-
-export const ArtStageMountArgs = {
-  motionId: Schema.String,
-  ghostMotionId: Schema.String,
   mode: Schema.Literals(['reps', 'pulse', 'hold', 'flow']),
   side: Schema.Literals(['both', 'alternating', 'left', 'right']),
   durationS: Schema.Number,
   ride: RideSpecSchema,
+};
+const ClipSpec = Schema.Struct(clipFields);
+type StageClipSpec = typeof ClipSpec.Type;
+
+export const ArtStageMountArgs = {
+  ...clipFields,
+  ghost: Schema.NullOr(ClipSpec),
   variant: Schema.Literals(['sunlit', 'chrono', 'aura']),
   darkMode: Schema.Boolean,
   warmAura: Schema.Boolean,
   paused: Schema.Boolean,
   speedMultiplier: Schema.Number,
-  preload: Schema.Array(PreloadItemSchema),
+  preload: Schema.Array(ClipSpec),
 };
 
-export type StageRideArg = {
-  readonly type: string;
-  readonly position: string;
-  readonly cadenceLo: number;
-  readonly cadenceHi: number;
-  readonly effort: string;
-} | null;
-
-export type PreloadSpec = {
-  readonly motionId: string;
-  readonly mode: StepMode;
-  readonly side: StepSide;
-  readonly durationS: number;
-  readonly ride?: StageRideArg | undefined;
-};
+type StageRideArg = typeof RideSpecSchema.Type;
 
 export type CachedArtClip = {
   readonly clip: MotionClip;
@@ -63,14 +48,48 @@ export type CachedArtClip = {
 const HERO_REP_PROGRESS = 0.26;
 const LIVE_START_REP_PROGRESS = 0.92;
 const artClipCache = new Map<string, CachedArtClip>();
+const rideMotion: MotionFile = {
+  exercise_id: 'peloton-ride',
+  cycle_s: 1,
+  loop: 'cycle',
+  generator: 'ride',
+  camera: 'three_quarter',
+};
 
-export function cacheKeyFor(
-  motionId: string,
-  mode: StepMode,
-  side: StepSide,
-  durationS: number,
-  ride: StageRideArg = null,
-): string {
+function stageModeFor(step: PlaybackStep): 'reps' | 'pulse' | 'hold' | 'flow' {
+  if (step.blockKind === 'flow') {
+    return 'flow';
+  }
+  if (step.blockKind === 'hold_sequence' || step.blockKind === 'cool_down') {
+    return 'hold';
+  }
+  return 'reps';
+}
+
+function stageRideFor(step: PlaybackStep): StageRideArg {
+  if (step.rideTarget === undefined) {
+    return null;
+  }
+  return {
+    type: step.rideTarget.type,
+    position: step.rideTarget.position,
+    cadenceLo: step.rideTarget.cadenceRpm[0],
+    cadenceHi: step.rideTarget.cadenceRpm[1],
+    effort: step.rideTarget.effort,
+  };
+}
+
+export function clipSpec(step: PlaybackStep): StageClipSpec {
+  return {
+    motionId: step.motionId ?? '',
+    mode: stageModeFor(step),
+    side: step.side ?? 'both',
+    durationS: step.plannedSeconds,
+    ride: stageRideFor(step),
+  };
+}
+
+export function cacheKeyFor({ motionId, mode, side, durationS, ride }: StageClipSpec): string {
   const rideKey =
     ride === null
       ? ''
@@ -90,33 +109,45 @@ export function liveStartElapsedFor(clip: MotionClip): number {
   return StageMotion.naturalCycleSeconds(clip) * LIVE_START_REP_PROGRESS;
 }
 
-function toRideInput(ride: StageRideArg): RideInput | null {
-  if (ride === null) {
-    return null;
+function cacheClip(key: string, clip: MotionClip) {
+  if (artClipCache.size >= 48) {
+    const oldest = artClipCache.keys().next().value;
+    if (oldest !== undefined) {
+      artClipCache.delete(oldest);
+    }
   }
-  return {
-    type: ride.type,
-    position: ride.position,
-    cadence_rpm: [ride.cadenceLo, ride.cadenceHi],
-    effort: ride.effort,
-  };
+  const entry = { clip, framing: FigureRender.computeClipFraming(clip) };
+  artClipCache.set(key, entry);
+  return entry;
 }
 
 export function loadArtClip(
   api: typeof WorkoutApi.WorkoutApi.Service,
-  motionId: string,
-  mode: StepMode,
-  side: StepSide,
-  durationS: number,
-  ride: StageRideArg = null,
+  spec: StageClipSpec,
 ): Effect.Effect<CachedArtClip | null> {
-  if (!motionId) {
-    return Effect.succeed(null);
-  }
-  const key = cacheKeyFor(motionId, mode, side, durationS, ride);
+  const { motionId, mode, side, durationS, ride } = spec;
+  const key = cacheKeyFor(spec);
   const existing = artClipCache.get(key);
   if (existing !== undefined) {
     return Effect.succeed(existing);
+  }
+  if (ride) {
+    const clip = MannequinClips.createClip(
+      rideMotion,
+      {},
+      {
+        ride: {
+          type: ride.type,
+          position: ride.position,
+          cadence_rpm: [ride.cadenceLo, ride.cadenceHi],
+          effort: ride.effort,
+        },
+      },
+    );
+    return Effect.succeed(cacheClip(key, clip));
+  }
+  if (!motionId) {
+    return Effect.succeed(null);
   }
   return Effect.gen(function* () {
     const [basePoses, motion] = yield* Effect.all([api.getBasePoses(), api.getMotion(motionId)], {
@@ -129,27 +160,18 @@ export function loadArtClip(
       mode,
       side,
       durationS: durationS > 0 ? durationS : null,
-      ride: toRideInput(ride),
     });
-    const entry: CachedArtClip = {
-      clip,
-      framing: FigureRender.computeClipFraming(clip),
-    };
-    artClipCache.set(key, entry);
-    return entry;
+    return cacheClip(key, clip);
   });
 }
 
 export function preloadSpecs(
   api: typeof WorkoutApi.WorkoutApi.Service,
-  specs: ReadonlyArray<PreloadSpec>,
+  specs: ReadonlyArray<StageClipSpec>,
 ): Effect.Effect<void> {
   return Effect.forEach(
-    specs.filter(
-      (s) =>
-        !artClipCache.has(cacheKeyFor(s.motionId, s.mode, s.side, s.durationS, s.ride ?? null)),
-    ),
-    (s) => loadArtClip(api, s.motionId, s.mode, s.side, s.durationS, s.ride ?? null),
+    specs.filter((spec) => !artClipCache.has(cacheKeyFor(spec))),
+    (spec) => loadArtClip(api, spec),
     { concurrency: 3 },
   ).pipe(Effect.asVoid);
 }

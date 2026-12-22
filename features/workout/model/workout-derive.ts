@@ -23,6 +23,7 @@ export type DerivedHealthDaySlice = {
 
 export type DerivedWorkoutModelSlice = {
   readonly todayDate: string;
+  readonly awaitingPlan: boolean;
   readonly query: string;
   readonly selectedStepId: string | null;
   readonly voiceEnabled: boolean;
@@ -140,7 +141,7 @@ export function deriveWorkoutView(
   );
 
   return {
-    loading: snapshot === null,
+    loading: snapshot === null || (todayWorkout === null && model.awaitingPlan),
     snapshot,
     todayWorkout,
     plan: decoded?.plan ?? null,

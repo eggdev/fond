@@ -1,19 +1,53 @@
 import * as WorkoutModel from '@features/workout/model/workout';
 import type { DerivedWorkoutView } from '@features/workout/model/workout-derive';
 import * as Helpers from '@features/workout/model/workout-helpers';
+import * as StudioControls from '@features/workout/web/today-studio-controls';
 import * as WebAlert from '@repo/design-system/ui/web/alert';
 import { badge } from '@repo/design-system/ui/web/badge';
 import { button } from '@repo/design-system/ui/web/button';
-import * as WebCard from '@repo/design-system/ui/web/card';
 import { field } from '@repo/design-system/ui/web/field';
-import { icon } from '@repo/design-system/ui/web/icon';
 import { input } from '@repo/design-system/ui/web/input';
+import { sectionHeader } from '@repo/design-system/ui/web/section-header';
 import * as Typography from '@repo/design-system/ui/web/typography';
 import * as Workspace from '@repo/design-system/ui/web/workspace';
 import type { Html } from 'effect/ui/html';
-import { Send, Sparkles } from 'lucide';
+import { Send } from 'lucide';
 
 const { Message } = WorkoutModel;
+
+function actionGroup<M>(
+  h: Html.H<M>,
+  group: Helpers.QuickActionItem['group'],
+  disabled: (id: Helpers.QuickActionId) => boolean,
+  mapMsg: (msg: WorkoutModel.WorkoutMessage) => M,
+) {
+  const training = group === 'training';
+  return h.section.class('flex min-w-0 flex-col gap-4').children(
+    sectionHeader(h, {
+      title: training ? 'Training & gym' : 'Kitchen & household',
+      description: training ? undefined : 'These drafts stay in this conversation only.',
+    }),
+    h.div.class('grid grid-cols-1 gap-4 @xl:grid-cols-2').children(
+      Helpers.QUICK_ACTIONS.filter((item) => item.group === group).map((action) => {
+        const description = h.id('action', action.id);
+        return h.div
+          .key(action.id)
+          .class('flex min-w-0 flex-col items-start gap-1')
+          .children(
+            button(h, {
+              label: action.label,
+              variant: training ? 'secondary' : 'outline',
+              disabled: disabled(action.id),
+              onPress: mapMsg(Message.TriggeredQuickAction({ actionId: action.id })),
+            }).attr('aria-describedby', description),
+            Typography.muted(h)
+              .id(description)
+              .children(action.ready ? action.subtitle : 'Start a draft'),
+          );
+      }),
+    ),
+  );
+}
 
 export function webQuickActionsModal<M>(
   h: Html.H<M>,
@@ -22,9 +56,16 @@ export function webQuickActionsModal<M>(
   mapMsg: (msg: WorkoutModel.WorkoutMessage) => M,
 ) {
   const queuedWorkoutId = derived.todayWorkout?.id;
-  const isBusy = model.busyAction === 'adjusting';
-  const trainingActions = Helpers.QUICK_ACTIONS.filter((item) => item.group === 'training');
-  const householdActions = Helpers.QUICK_ACTIONS.filter((item) => item.group === 'household');
+  const busy = model.busyAction !== null;
+  const workoutActive =
+    StudioControls.activePlayback(derived, model) !== null ||
+    (derived.remoteLiveAvailable &&
+      derived.snapshot?.livePlayback?.queuedWorkoutId === queuedWorkoutId);
+  const disabled = (id: Helpers.QuickActionId) =>
+    busy ||
+    (id === 'log_active_day' && !model.todayDate) ||
+    (id === 'adjust_workout' && queuedWorkoutId === undefined) ||
+    (id === 'new_workout' && (workoutActive || !model.todayDate));
 
   const submitPrompt = (prompt?: string) =>
     mapMsg(
@@ -37,121 +78,85 @@ export function webQuickActionsModal<M>(
   return Workspace.detail(h, {
     title: 'Quick actions',
     onClose: mapMsg(Message.ToggledQuickActions({ open: false })),
-    children: h.div.class('flex flex-col gap-6').children(
+    children: h.div.class('@container mx-auto flex max-w-4xl flex-col gap-6 text-fg').children(
       model.errorMessage !== null &&
         WebAlert.alert(h, {
           variant: 'destructive',
           size: 'sm',
           description: model.errorMessage,
         }),
-      WebCard.card(h, { flat: true, className: 'w-full' }).children(
-        WebCard.cardHeader(h).children(
-          h.div.class('flex items-center justify-between gap-2').children(
-            h.div
-              .class('flex items-center gap-2')
-              .children(
-                icon(h, { icon: Sparkles, size: 18 }),
-                Typography.h3(h).children('Fond Agent'),
-              ),
-            badge(h, {
-              variant: isBusy ? 'info' : 'outline',
-              label: isBusy ? 'Adjusting…' : 'Live coach',
-            }),
-          ),
-        ),
-        WebCard.cardContent(h).children(
-          h.div.class('flex flex-col gap-4').children(
-            model.agentMessages.length === 0
-              ? Typography.muted(h).children(
-                  'Ask me to adjust today’s workout, add equipment, or capture meals, grocery purchases, and recipes.',
-                )
-              : h.div.class('flex flex-col gap-2').children(
-                  model.agentMessages.slice(-4).map((entry) =>
-                    h.div
-                      .key(entry.id)
-                      .class(
-                        entry.role === 'user'
-                          ? 'flex flex-col gap-1 rounded-control border border-line bg-selected px-3 py-2'
-                          : 'flex flex-col gap-1 rounded-control border border-line bg-surface px-3 py-2',
-                      )
-                      .children(
-                        entry.tag !== null &&
-                          h.div.children(
-                            badge(h, { variant: 'secondary', size: 'sm', label: entry.tag }),
-                          ),
-                        Typography.p(h).children(entry.text),
+      h.section
+        .class(
+          'flex min-w-0 flex-col gap-4 rounded-surface border border-line bg-surface-raised p-4 shadow-card @xl:p-6',
+        )
+        .children(
+          sectionHeader(h, {
+            title: 'Fond Agent',
+            description: 'Adjust today’s workout or tell Fond what gear you have.',
+          }),
+          h.div
+            .attr('role', 'log')
+            .attr('aria-label', 'Conversation with Fond')
+            .class('flex flex-col gap-2 empty:hidden')
+            .children(
+              model.agentMessages.slice(-4).map((entry) =>
+                h.div
+                  .key(entry.id)
+                  .class(
+                    entry.role === 'user'
+                      ? 'ml-4 flex flex-col gap-1 self-end rounded-control bg-selected px-3 py-2 wrap-anywhere'
+                      : 'mr-4 flex flex-col gap-1 self-start rounded-control bg-surface px-3 py-2 wrap-anywhere',
+                  )
+                  .children(
+                    h.span.class('sr-only').children(entry.role === 'user' ? 'You' : 'Fond'),
+                    entry.tag !== null &&
+                      h.div.children(
+                        badge(h, { variant: 'secondary', size: 'sm', label: entry.tag }),
                       ),
+                    Typography.p(h).children(entry.text),
                   ),
-                ),
-            h.div.class('flex flex-wrap gap-2').children(
-              Helpers.AGENT_QUICK_PROMPTS.map((chip) =>
-                button(h, {
-                  label: chip.label,
-                  variant: 'outline',
-                  size: 'sm',
-                  disabled: isBusy,
-                  onPress: submitPrompt(chip.prompt),
-                }).key(`web-agent-chip-${chip.label}`),
               ),
             ),
-            h.form
-              .class('flex flex-col gap-2 sm:flex-row sm:items-end')
-              .on('submit', submitPrompt(), { preventDefault: true })
-              .children(
-                h.div.class('min-w-0 grow').children(
-                  field(h, {
-                    label: 'Ask Fond',
-                    htmlFor: 'web-agent-input',
-                    children: input(h, { disabled: isBusy })
-                      .attr('type', 'text')
-                      .attr('placeholder', 'Sore calf, track lunch, bought eggs…')
-                      .value(model.agentDraft)
-                      .on('input', ({ value }) =>
-                        mapMsg(Message.UpdatedAgentDraft({ text: value })),
-                      ),
-                  }),
-                ),
-                button(h, {
-                  label: 'Send',
-                  variant: 'primary',
-                  icon: Send,
-                  loading: isBusy,
-                  loadingLabel: 'Sending…',
-                  disabled: isBusy || model.agentDraft.trim().length === 0,
-                  onPress: submitPrompt(),
+          h.div.class('flex flex-wrap gap-x-2 gap-y-3').children(
+            Helpers.AGENT_QUICK_PROMPTS.map((chip) =>
+              button(h, {
+                label: chip.label,
+                variant: 'outline',
+                size: 'sm',
+                disabled: busy,
+                onPress: submitPrompt(chip.prompt),
+              }).key(chip.label),
+            ),
+          ),
+          h.form
+            .class('flex flex-col gap-3 @xl:flex-row @xl:items-end')
+            .on('submit', submitPrompt(), { preventDefault: true })
+            .children(
+              h.div.class('min-w-0 grow').children(
+                field(h, {
+                  label: 'Ask Fond',
+                  htmlFor: 'web-agent-input',
+                  children: input(h, { disabled: busy })
+                    .attr('type', 'text')
+                    .attr('name', 'prompt')
+                    .attr('placeholder', 'I have 15 minutes today')
+                    .value(model.agentDraft)
+                    .on('input', ({ value }) => mapMsg(Message.UpdatedAgentDraft({ text: value }))),
                 }),
               ),
-          ),
+              button(h, {
+                type: 'submit',
+                label: 'Send',
+                variant: 'primary',
+                icon: Send,
+                loading: model.busyAction === 'adjusting',
+                loadingLabel: 'Sending…',
+                disabled: busy || model.agentDraft.trim().length === 0,
+              }),
+            ),
         ),
-      ),
-      h.div.class('flex flex-col gap-3').children(
-        Typography.h3(h).children('Training & gym'),
-        h.div.class('grid grid-cols-1 gap-2 sm:grid-cols-2').children(
-          trainingActions.map((action) =>
-            button(h, {
-              label: `${action.label} · ${action.subtitle}`,
-              accessibleName: action.label,
-              variant: 'secondary',
-              className: 'w-full',
-              onPress: mapMsg(Message.TriggeredQuickAction({ actionId: action.id })),
-            }).key(action.id),
-          ),
-        ),
-      ),
-      h.div.class('flex flex-col gap-3').children(
-        Typography.h3(h).children('Kitchen & household'),
-        h.div.class('grid grid-cols-1 gap-2 sm:grid-cols-2').children(
-          householdActions.map((action) =>
-            button(h, {
-              label: `${action.label} · ${action.subtitle}`,
-              accessibleName: action.label,
-              variant: 'outline',
-              className: 'w-full',
-              onPress: mapMsg(Message.TriggeredQuickAction({ actionId: action.id })),
-            }).key(action.id),
-          ),
-        ),
-      ),
+      actionGroup(h, 'training', disabled, mapMsg),
+      actionGroup(h, 'household', disabled, mapMsg),
     ),
-  });
+  }).attr('data-studio-theme', model.studioDark ? 'nocturne' : 'sunlit');
 }

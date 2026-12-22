@@ -1,142 +1,11 @@
-import type { StageRideArg } from '@features/workout/model/art-stage-clips';
+import * as StageClips from '@features/workout/model/art-stage-clips';
 import * as ArtStageMount from '@features/workout/model/art-stage-mount';
 import { button } from '@repo/design-system/ui/web/button';
 import { spinner } from '@repo/design-system/ui/web/spinner';
+import { text } from '@repo/design-system/ui/web/text';
 import type { PlaybackStep } from '@repo/workout/types/workout';
 import type { Html } from 'effect/ui/html';
 import { Check, Gauge } from 'lucide';
-
-const LEADING_STEP_MODIFIERS = new Set([
-  'alternating',
-  'tempo',
-  'seated',
-  'standing',
-  'supine',
-  'prone',
-  'kneeling',
-  'half-kneeling',
-  'tall-kneeling',
-  'single-leg',
-  'single-arm',
-  'dumbbell',
-  'kettlebell',
-  'barbell',
-  'bodyweight',
-  'banded',
-  'weighted',
-  'incline',
-  'decline',
-  'overhead',
-]);
-
-const MAX_ARC_MOVEMENTS = 6;
-
-function stageModeFor(step: PlaybackStep): 'reps' | 'pulse' | 'hold' | 'flow' {
-  if (step.blockKind === 'flow') {
-    return 'flow';
-  }
-  if (step.blockKind === 'hold_sequence' || step.blockKind === 'cool_down') {
-    return 'hold';
-  }
-  return 'reps';
-}
-
-function stageSideFor(step: PlaybackStep): 'both' | 'alternating' | 'left' | 'right' {
-  if (step.side === 'left' || step.side === 'right' || step.side === 'alternating') {
-    return step.side;
-  }
-  return 'both';
-}
-
-function stageRideFor(step: PlaybackStep): StageRideArg {
-  if (step.rideTarget === undefined) {
-    return null;
-  }
-  return {
-    type: step.rideTarget.type,
-    position: step.rideTarget.position,
-    cadenceLo: step.rideTarget.cadenceRpm[0],
-    cadenceHi: step.rideTarget.cadenceRpm[1],
-    effort: step.rideTarget.effort,
-  };
-}
-
-export function buildSessionArcSteps(
-  exerciseSteps: ReadonlyArray<PlaybackStep>,
-): ReadonlyArray<PlaybackStep> {
-  const seenMovements = new Set<string>();
-  const distinct: PlaybackStep[] = [];
-  for (const step of exerciseSteps) {
-    const identity =
-      step.rideTarget === undefined
-        ? (step.exerciseId ?? step.title)
-        : `ride:${step.rideTarget.type}:${step.rideTarget.position}`;
-    if (seenMovements.has(identity)) {
-      continue;
-    }
-    seenMovements.add(identity);
-    distinct.push(step);
-  }
-  if (distinct.length <= MAX_ARC_MOVEMENTS) {
-    return distinct;
-  }
-  const sampled: PlaybackStep[] = [];
-  for (let slot = 0; slot < MAX_ARC_MOVEMENTS; slot += 1) {
-    const idx = Math.round((slot * (distinct.length - 1)) / (MAX_ARC_MOVEMENTS - 1));
-    const item = distinct[idx];
-    if (item !== undefined) {
-      sampled.push(item);
-    }
-  }
-  return sampled;
-}
-
-export function shortStepWord(title: string): string {
-  const tokens = title
-    .trim()
-    .split(/\s+/u)
-    .filter((word) => word.length > 0);
-  if (tokens.length === 0) {
-    return 'Move';
-  }
-  const first = tokens[0] ?? 'Move';
-  if (/^\d/u.test(first)) {
-    return first;
-  }
-  const trimmed = tokens.filter(
-    (word) => !LEADING_STEP_MODIFIERS.has(word.toLowerCase()) && !word.startsWith('('),
-  );
-  const candidates = trimmed.length > 0 ? trimmed : tokens;
-  const concise = candidates.filter((word) => word.length >= 3 && word.length <= 11);
-  return concise.at(-1) ?? candidates[0] ?? first;
-}
-
-export function stepIntensityBarClass(step: PlaybackStep): string {
-  if (step.blockKind === 'cool_down' || step.blockKind === 'hold_sequence') {
-    return 'h-2';
-  }
-  if (step.blockKind === 'warm_up') {
-    return 'h-2.5';
-  }
-  if (step.blockKind === 'flow') {
-    return 'h-3.5';
-  }
-  if (step.blockKind === 'circuit' || step.blockKind === 'conditioning') {
-    return 'h-5';
-  }
-  return 'h-6';
-}
-
-export function formatHeroMetric(step: PlaybackStep): string {
-  if (step.pacing === 'self_paced' && step.targetReps !== undefined) {
-    const sets = step.totalSets === undefined ? '' : `${step.totalSets}×`;
-    return `${sets}${step.targetReps}`;
-  }
-  const totalSec = Math.max(0, Math.round(step.plannedSeconds));
-  const mins = Math.floor(totalSec / 60);
-  const secs = String(totalSec % 60).padStart(2, '0');
-  return `${mins}:${secs}`;
-}
 
 export function artDirectedStageCanvas<M>(
   h: Html.H<M>,
@@ -164,13 +33,9 @@ export function artDirectedStageCanvas<M>(
     rounded = true,
   } = options;
   const radiusClass = rounded ? 'rounded-surface' : '';
-  const preload = preloadSteps.map((item) => ({
-    motionId: item.motionId ?? '',
-    mode: stageModeFor(item),
-    side: stageSideFor(item),
-    durationS: item.plannedSeconds,
-    ride: stageRideFor(item),
-  }));
+  const preload = preloadSteps
+    .filter((item) => item.id !== step.id && item.id !== nextStep?.id)
+    .map(StageClips.clipSpec);
 
   return h.div
     .attr('data-art-stage-root', 'true')
@@ -188,20 +53,19 @@ export function artDirectedStageCanvas<M>(
           )
           .onMount(
             ArtStageMount.artStageCanvasMount({
-              motionId: step.motionId ?? '',
-              ghostMotionId: nextStep?.motionId ?? '',
-              mode: stageModeFor(step),
-              side: stageSideFor(step),
-              durationS: step.plannedSeconds,
-              ride: stageRideFor(step),
+              ...StageClips.clipSpec(step),
+              ghost: nextStep === null ? null : StageClips.clipSpec(nextStep),
               variant: 'sunlit',
               darkMode,
               warmAura: false,
               paused,
-              speedMultiplier: slowMo ? 0.45 : 1,
+              speedMultiplier: slowMo ? 0.5 : 1,
               preload,
             }),
           ),
+        h.canvas
+          .attrs({ 'data-stage-fallback': 'true', 'aria-hidden': 'true', hidden: 'true' })
+          .class('pointer-events-none absolute inset-0 h-full w-full'),
         h.div
           .attr('aria-hidden', 'true')
           .class(
@@ -211,13 +75,32 @@ export function artDirectedStageCanvas<M>(
           .attrs({ 'data-stage-spinner': 'true', hidden: 'true' })
           .class('pointer-events-none absolute inset-0 flex items-center justify-center')
           .children(spinner(h, { size: 'md', label: `Loading ${step.title}` })),
+        h.div
+          .attrs({ 'data-stage-error': 'true', hidden: 'true' })
+          .class(
+            'absolute inset-0 flex flex-col items-center justify-center gap-3 bg-surface px-5 text-center',
+          )
+          .children(
+            text(h).attr('role', 'status').children('Could not load the movement demonstration.'),
+            button(h, { label: 'Retry demonstration', variant: 'secondary' }).attr(
+              'data-stage-retry',
+              'true',
+            ),
+          ),
       ),
       h.div
         .attr('aria-hidden', 'true')
         .class('h-0.5 w-full overflow-hidden bg-line')
-        .children(h.div.attr('data-stage-phase-fill', 'true').class('h-full w-full bg-accent')),
+        .children(
+          h.div
+            .attr('data-stage-phase-fill', 'true')
+            .class('h-full w-full origin-left bg-accent')
+            .style({ transform: 'scaleX(0)' }),
+        ),
       h.div
-        .class('flex min-h-11 shrink-0 items-center justify-between gap-2 bg-surface px-4 py-1.5')
+        .class(
+          'flex min-h-14 shrink-0 items-center justify-between gap-2 bg-surface px-3 py-1.5 @xl:min-h-11 @xl:px-4',
+        )
         .children(
           h.div
             .class('flex min-w-0 flex-1 items-center gap-2 text-caption text-fg')
@@ -225,15 +108,12 @@ export function artDirectedStageCanvas<M>(
               h.span.attr('aria-hidden', 'true').class('size-1.5 shrink-0 rounded-pill bg-accent'),
               h.span
                 .attr('data-stage-telemetry-line', 'true')
-                .class('truncate font-medium tabular-nums')
-                .children('Feel: Core & posture · Concentric drive · Exhale'),
+                .class('min-h-lh font-medium tabular-nums text-pretty'),
             ),
           onToggleSlowMo !== undefined &&
             h.div
               .class(
-                slowMo
-                  ? 'shrink-0 rounded-control border border-line-strong bg-selected'
-                  : 'shrink-0 rounded-control border border-fg-muted',
+                `shrink-0 rounded-control border motion-reduce:hidden ${slowMo ? 'border-line-strong bg-selected' : 'border-fg-muted'}`,
               )
               .children(
                 button(h, {

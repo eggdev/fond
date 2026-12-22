@@ -3,18 +3,23 @@ import * as AuthFrame from '@features/auth/web/auth-frame';
 import { appShortcuts } from '@repo/application/ui/shortcuts';
 import * as WebAlert from '@repo/design-system/ui/web/alert';
 import { button } from '@repo/design-system/ui/web/button';
-import * as WebCard from '@repo/design-system/ui/web/card';
 import { field } from '@repo/design-system/ui/web/field';
 import { input } from '@repo/design-system/ui/web/input';
 import { text } from '@repo/design-system/ui/web/text';
 import * as Typography from '@repo/design-system/ui/web/typography';
 import { Option } from 'effect';
 import { Component } from 'effect/ui';
-import { Html, HtmlKeyboard } from 'effect/ui/html';
+import { Html, HtmlCommand, HtmlKeyboard } from 'effect/ui/html';
+
+const fields = {
+  name: Html.ref('auth-name', 'input'),
+  email: Html.ref('auth-email', 'input'),
+  password: Html.ref('auth-password', 'input'),
+};
 
 export const AuthScreen = Html.component(Auth.authScreenDefinition)
   .make({
-    ...Auth.authScreenLogic,
+    ...Auth.withValidationFocus((key) => HtmlCommand.focus(fields[key], () => Component.noop)),
     view: (h, model) => {
       const isSignUp = h.props.mode === 'sign-up';
       const title = AuthFrame.authTitle(h.props.mode);
@@ -43,46 +48,43 @@ export const AuthScreen = Html.component(Auth.authScreenDefinition)
               { preventDefault: true },
             )
             .children(
-              AuthFrame.brandMark(h),
-              WebCard.card(h, { className: 'w-full' }).children(
-                WebCard.cardHeader(h).children(
-                  Typography.h1(h).children('Signed in'),
-                  WebCard.cardDescription(h).children('Your session syncs changes across devices.'),
-                ),
-                WebCard.cardContent(h).children(
-                  h.div.class('flex flex-col gap-4').children(
-                    h.div
-                      .class('rounded-control border border-line bg-press px-3 py-2.5')
-                      .children(
-                        Typography.muted(h).children('Account'),
-                        h.div.class('break-all').children(text(h).children(signedInEmail)),
-                      ),
-                    button(h, {
-                      label: 'Sign out',
-                      variant: 'secondary',
-                      className: 'w-full',
-                      shortcut: appShortcuts['auth.signOut'].display,
-                      disabled: model.busy,
-                      onPress: Auth.AuthMessage.ClickedSignOut(),
-                    }),
-                  ),
+              AuthFrame.authPanel(h).children(
+                AuthFrame.authHeader(h, 'Signed in', 'Your workouts sync across devices.'),
+                AuthFrame.authContent(h).children(
+                  h.div
+                    .class('flex flex-col gap-1')
+                    .children(
+                      Typography.muted(h).children('Account'),
+                      h.div.class('break-all').children(text(h).children(signedInEmail)),
+                    ),
+                  button(h, {
+                    label: 'Sign out',
+                    variant: 'secondary',
+                    className: 'w-full',
+                    shortcut: appShortcuts['auth.signOut'].display,
+                    disabled: model.busy,
+                    onPress: Auth.AuthMessage.ClickedSignOut(),
+                  }),
                 ),
               ),
               h.a
                 .attr('href', '/')
-                .class('text-caption text-accent-text hover:underline focus-visible:shadow-focus')
-                .children('Return to workspace'),
+                .class(
+                  'inline-flex items-center text-caption text-accent-text hover:underline focus-visible:shadow-focus pointer-coarse:min-h-control',
+                )
+                .children('Back to Today'),
             ),
         );
       }
 
       const busyLabel = isSignUp ? 'Creating account…' : 'Signing in…';
       const submitLabel = model.busy ? busyLabel : title;
+      const error = Option.getOrUndefined(model.maybeError);
 
       return AuthFrame.authCanvas(h).children(
         h.div.class('flex w-full max-w-md flex-col items-center gap-6').children(
-          AuthFrame.brandMark(h),
           h.form
+            .attr('aria-label', title)
             .class('w-full')
             .on('submit', Auth.AuthMessage.Submitted(), { preventDefault: true })
             .on(
@@ -98,61 +100,66 @@ export const AuthScreen = Html.component(Auth.authScreenDefinition)
               { preventDefault: true },
             )
             .children(
-              WebCard.card(h).children(
-                WebCard.cardHeader(h).children(
-                  Typography.h1(h).children(title),
-                  WebCard.cardDescription(h).children(AuthFrame.authDescription(h.props.mode)),
-                ),
-                WebCard.cardContent(h).children(
-                  h.div.class('flex flex-col gap-4').children(
-                    Option.isSome(model.maybeError) &&
-                      WebAlert.alert(h, {
-                        variant: 'destructive',
-                        size: 'sm',
-                        description: model.maybeError.value,
-                      }),
-                    isSignUp &&
-                      field(h, {
-                        label: 'Name',
-                        htmlFor: 'auth-name',
-                        children: input(h, { disabled: model.busy })
-                          .attr('type', 'text')
-                          .attr('autocomplete', 'name')
-                          .attr('placeholder', 'Ada Lovelace')
-                          .value(model.name)
-                          .on('input', ({ value }) => Auth.AuthMessage.TypedName({ value })),
-                      }),
+              AuthFrame.authPanel(h).children(
+                AuthFrame.authHeader(h, title, AuthFrame.authDescription(h.props.mode)),
+                AuthFrame.authContent(h).children(
+                  error !== undefined &&
+                    model.invalidField === null &&
+                    WebAlert.alert(h, {
+                      variant: 'destructive',
+                      size: 'sm',
+                      description: error,
+                    }),
+                  isSignUp &&
                     field(h, {
-                      label: 'Email',
-                      htmlFor: 'auth-email',
+                      label: 'Name',
+                      htmlFor: 'auth-name',
+                      error: model.invalidField === 'name' ? error : undefined,
                       children: input(h, { disabled: model.busy })
-                        .attr('type', 'email')
-                        .attr('autocomplete', 'email')
-                        .attr('placeholder', 'name@company.com')
-                        .value(model.email)
-                        .on('input', ({ value }) => Auth.AuthMessage.TypedEmail({ value })),
+                        .ref(fields.name)
+                        .attr('name', 'name')
+                        .attr('type', 'text')
+                        .attr('autocomplete', 'name')
+                        .attr('placeholder', 'Ada Lovelace')
+                        .value(model.name)
+                        .on('input', ({ value }) => Auth.AuthMessage.TypedName({ value })),
                     }),
-                    field(h, {
-                      label: 'Password',
-                      htmlFor: 'auth-password',
-                      ...(isSignUp ? { description: 'Use at least 8 characters.' } : {}),
-                      children: input(h, { disabled: model.busy })
-                        .attr('type', 'password')
-                        .attr('autocomplete', isSignUp ? 'new-password' : 'current-password')
-                        .attr('placeholder', isSignUp ? 'At least 8 characters' : 'Your password')
-                        .value(model.password)
-                        .on('input', ({ value }) => Auth.AuthMessage.TypedPassword({ value })),
-                    }),
-                    button(h, {
-                      label: submitLabel,
-                      variant: 'primary',
-                      className: 'w-full',
-                      shortcut: appShortcuts['auth.submit'].display,
-                      disabled: model.busy,
-                      loading: model.busy,
-                      onPress: Auth.AuthMessage.Submitted(),
-                    }),
-                  ),
+                  field(h, {
+                    label: 'Email',
+                    htmlFor: 'auth-email',
+                    error: model.invalidField === 'email' ? error : undefined,
+                    children: input(h, { disabled: model.busy })
+                      .ref(fields.email)
+                      .attr('name', 'email')
+                      .attr('type', 'email')
+                      .attr('autocomplete', 'email')
+                      .attr('placeholder', 'name@company.com')
+                      .value(model.email)
+                      .on('input', ({ value }) => Auth.AuthMessage.TypedEmail({ value })),
+                  }),
+                  field(h, {
+                    label: 'Password',
+                    htmlFor: 'auth-password',
+                    error: model.invalidField === 'password' ? error : undefined,
+                    ...(isSignUp ? { description: 'Use at least 8 characters.' } : {}),
+                    children: input(h, { disabled: model.busy })
+                      .ref(fields.password)
+                      .attr('name', 'password')
+                      .attr('type', 'password')
+                      .attr('autocomplete', isSignUp ? 'new-password' : 'current-password')
+                      .attr('placeholder', isSignUp ? 'At least 8 characters' : 'Your password')
+                      .value(model.password)
+                      .on('input', ({ value }) => Auth.AuthMessage.TypedPassword({ value })),
+                  }),
+                  button(h, {
+                    label: submitLabel,
+                    variant: 'primary',
+                    className: 'w-full',
+                    shortcut: appShortcuts['auth.submit'].display,
+                    disabled: model.busy,
+                    loading: model.busy,
+                    type: 'submit',
+                  }),
                 ),
               ),
             ),

@@ -259,3 +259,21 @@ test('the HTTPS probe keeps the device hostname and uses the public proxy CA ove
     );
   });
 });
+
+test('a simulator on this Mac probes the actual dev servers without opening a tunnel', () => {
+  const runner = fake();
+  const options = {
+    machine: () => ({ ssh: 'local', root: '/builds' }),
+    log: quiet,
+    capture: runner.capture,
+    port: 1355,
+  };
+  expect(DevLink.linkDevServers(servers, options)).toBe(false);
+  expect(runner.calls.map((call) => call[0])).toEqual(['zsh', 'zsh']);
+  expect(runner.calls[1]?.at(-1)).toContain('http://api.clutch.localhost:1355/health');
+  expect(() => DevLink.cutDevLink(servers, options)).toThrow('offline');
+  expect(() => DevLink.linkDevServers(servers, { ...options, port: 11_355 })).toThrow('devicePort');
+  expect(() =>
+    DevLink.linkDevServers(servers, { ...options, capture: fake({ probe: refused }).capture }),
+  ).toThrow('cannot reach');
+});

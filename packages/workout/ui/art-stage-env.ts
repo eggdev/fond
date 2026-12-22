@@ -1,5 +1,7 @@
 import type { Pose, PropScene, Vec2, Vec3 } from '@repo/workout/types/mannequin-core';
 import type { ClipFraming } from '@repo/workout/types/mannequin-render';
+import type { StageDrawingContext } from '@repo/workout/ui/art-stage-context';
+import * as StageShadows from '@repo/workout/ui/art-stage-shadows';
 import * as FigureGeometry from '@repo/workout/ui/mannequin-figure-geometry';
 import * as Skeleton from '@repo/workout/ui/mannequin-skeleton';
 import * as Vec from '@repo/workout/ui/mannequin-vec';
@@ -181,6 +183,95 @@ export function resolveThemeColors(
   return darkMode ? resolveAuraDarkColors(warmAura) : resolveAuraLightColors(warmAura);
 }
 
+export function resolveCloseStageColors(darkMode: boolean): StageThemeColors {
+  const colors = resolveSunlitColors(darkMode);
+  return {
+    ...colors,
+    nearHighlight: darkMode ? '#f1c6a0' : '#fffaf0',
+    nearCore: darkMode ? '#91715a' : '#e5d7c4',
+    nearShadow: darkMode ? '#38231a' : '#ad9277',
+    propHighlight: darkMode ? '#ae9787' : '#837569',
+    propCore: darkMode ? '#504339' : '#544b43',
+    propShadow: darkMode ? '#261d17' : '#302820',
+    rimStroke: darkMode ? 'rgba(231, 177, 129, 0.28)' : 'rgba(69, 48, 31, 0.23)',
+    muscleGlow: darkMode ? 'rgba(255, 139, 77, 0.9)' : 'rgba(192, 65, 31, 0.83)',
+  };
+}
+
+function projectedBounds(points: ReadonlyArray<Vec2>) {
+  let minX = Infinity;
+  let maxX = -Infinity;
+  let minY = Infinity;
+  let maxY = -Infinity;
+  for (const [x, y] of points) {
+    minX = Math.min(minX, x);
+    maxX = Math.max(maxX, x);
+    minY = Math.min(minY, y);
+    maxY = Math.max(maxY, y);
+  }
+  return { minX, maxX, minY, maxY };
+}
+
+type Bounds = ReturnType<typeof projectedBounds>;
+
+function closeStageFit(
+  bounds: Bounds,
+  anchor: Vec3,
+  framing: ClipFraming | null,
+  w: number,
+  h: number,
+  margin: number,
+) {
+  const { minX, maxX, minY, maxY } = bounds;
+  const availW = Math.max(1, w * (1 - 2 * margin));
+  const availH = Math.max(1, h * 0.877);
+  const hi = Math.max(framing?.hi ?? 0, maxY - anchor[1] + 0.14);
+  const lo = Math.min(framing?.lo ?? 0, minY - anchor[1] - 0.1);
+  const spanX = Math.max((framing?.maxSpanX ?? 1.1) + 0.18, maxX - minX + 0.24);
+  const scale = Math.min(availW / spanX, availH / Math.max(hi - lo, 0.55));
+  const floorY = h * 0.055 + availH / 2 + ((hi + lo) / 2) * scale;
+  const deadHalf = availW / (2 * scale);
+  const camX = Vec.clamp(anchor[0], maxX + 0.12 - deadHalf, minX - 0.12 + deadHalf);
+  return { scale, floorY, camX };
+}
+
+function standardStageFit(
+  bounds: Bounds,
+  anchor: Vec3,
+  framing: ClipFraming | null,
+  w: number,
+  h: number,
+  margin: number,
+  scene: PropScene | null,
+) {
+  const isMainStage = margin < 0.11;
+  const topInsetPx = isMainStage ? Math.min(54, h * 0.2) : h * margin;
+  const bottomInsetPx = isMainStage ? Math.min(28, h * 0.1) : h * margin;
+  const availW = Math.max(1, w * (1 - 2 * margin));
+  const availH = Math.max(1, h - topInsetPx - bottomInsetPx);
+  const propHeadroom = scene && scene.props.length > 0 ? 0.16 : 0.04;
+  const hi = (framing?.hi ?? 1.75) + propHeadroom;
+  const lo = framing?.lo ?? -0.08;
+  const spanY = Math.max(hi - lo, 0.55);
+  const scale = Math.min(
+    availW / 2.25,
+    availH / 1.95,
+    availW / (framing?.maxSpanX ?? 1.1),
+    availH / spanY,
+  );
+  const centre = topInsetPx + availH * 0.5 + ((hi + lo) / 2) * scale;
+  const floorY = Vec.clamp(centre, topInsetPx + availH * 0.28, h - bottomInsetPx);
+  const deadHalf = availW / (2 * scale);
+  const { minX, maxX } = bounds;
+  let camX = anchor[0];
+  if (maxX > camX + deadHalf) {
+    camX = maxX - deadHalf;
+  } else if (minX < camX - deadHalf) {
+    camX = minX + deadHalf;
+  }
+  return { scale, floorY, camX };
+}
+
 export function buildProjection(
   pose: Pose,
   scene: PropScene | null,
@@ -190,40 +281,15 @@ export function buildProjection(
   w: number,
   h: number,
   margin = 0.085,
+  closeFraming = false,
 ): StageProjection {
   const anchorX = framing?.anchorX ?? pose.pelvis[0];
   const anchorZ = framing?.anchorZ ?? pose.pelvis[2];
   const projectedAnchor = Skeleton.projectPoint([anchorX, 0, anchorZ], yaw, pitch);
-  const isMainStage = margin < 0.11;
-  const topInsetPx = isMainStage ? Math.min(54, h * 0.2) : h * margin;
-  const bottomInsetPx = isMainStage ? Math.min(28, h * 0.1) : h * margin;
-  const availW = Math.max(1, w * (1 - 2 * margin));
-  const availH = Math.max(1, h - topInsetPx - bottomInsetPx);
-  const maxSpanX = framing?.maxSpanX ?? 1.1;
-  const propHeadroom = scene && scene.props.length > 0 ? 0.16 : 0.04;
-  const hi = (framing?.hi ?? 1.75) + propHeadroom;
-  const lo = framing?.lo ?? -0.08;
-  const spanY = Math.max(hi - lo, 0.55);
-  const scale = Math.min(availW / 2.25, availH / 1.95, availW / maxSpanX, availH / spanY);
-  const usableMidY = topInsetPx + availH * 0.5;
-  const centre = usableMidY + ((hi + lo) / 2) * scale;
-  const floorY = Vec.clamp(centre, topInsetPx + availH * 0.28, h - bottomInsetPx);
-  const fpts = FigureGeometry.framePoints(pose, yaw, pitch, scene);
-  let minX = Infinity;
-  let maxX = -Infinity;
-  for (const q of fpts) {
-    minX = Math.min(minX, q[0]);
-    maxX = Math.max(maxX, q[0]);
-  }
-  const deadHalf = availW / (2 * scale);
-  let camX = projectedAnchor[0];
-  if (Number.isFinite(minX)) {
-    if (maxX > camX + deadHalf) {
-      camX = maxX - deadHalf;
-    } else if (minX < camX - deadHalf) {
-      camX = minX + deadHalf;
-    }
-  }
+  const bounds = projectedBounds(FigureGeometry.framePoints(pose, yaw, pitch, scene));
+  const { scale, floorY, camX } = closeFraming
+    ? closeStageFit(bounds, projectedAnchor, framing, w, h, margin)
+    : standardStageFit(bounds, projectedAnchor, framing, w, h, margin, scene);
   const toPx = ([sx, sy]: Vec2): Vec2 => [
     w / 2 + (sx - camX) * scale,
     floorY - (sy - projectedAnchor[1]) * scale,
@@ -236,7 +302,7 @@ export function buildProjection(
 }
 
 function paintChronoProtractorFloor(
-  ctx: CanvasRenderingContext2D,
+  ctx: StageDrawingContext,
   proj: StageProjection,
   groundForce: number,
 ): void {
@@ -286,7 +352,7 @@ function paintChronoProtractorFloor(
 }
 
 export function paintBackdropAndFloor(
-  ctx: CanvasRenderingContext2D,
+  ctx: StageDrawingContext,
   w: number,
   h: number,
   proj: StageProjection,
@@ -296,6 +362,7 @@ export function paintBackdropAndFloor(
   seconds: number,
   groundForce = 0.65,
   darkMode = variant !== 'sunlit',
+  softStudio = false,
 ): void {
   const horizonY = Vec.clamp(proj.floorY - proj.scale * 0.16, h * 0.48, h * 0.84);
   const bgGrad = ctx.createLinearGradient(0, 0, 0, h);
@@ -306,6 +373,27 @@ export function paintBackdropAndFloor(
   ctx.fillRect(0, 0, w, h);
 
   const floorCenter = proj.worldToPx([proj.anchorX, 0, proj.anchorZ]);
+
+  if (softStudio) {
+    const light = darkMode ? ([228, 135, 84] as const) : ([255, 250, 239] as const);
+    StageShadows.paintFootShadow(
+      ctx,
+      [w * 0.36, h * 0.39],
+      w * 0.78,
+      h * 0.39,
+      light,
+      darkMode ? 0.11 : 0.58,
+    );
+    StageShadows.paintFootShadow(
+      ctx,
+      floorCenter,
+      proj.scale * 0.9,
+      Math.max(1, Math.min(h * 0.24, h - floorCenter[1])),
+      light,
+      darkMode ? 0.12 : 0.42,
+    );
+    return;
+  }
 
   if (variant === 'sunlit') {
     ctx.save();
@@ -403,66 +491,4 @@ export function paintBackdropAndFloor(
     ctx.stroke();
   }
   ctx.restore();
-}
-
-export function paintFootShadow(
-  ctx: CanvasRenderingContext2D,
-  center: Vec2,
-  rx: number,
-  ry: number,
-  rgb: readonly [number, number, number],
-  alpha: number,
-): void {
-  if (alpha <= 0.01) {
-    return;
-  }
-  ctx.save();
-  ctx.translate(center[0], center[1]);
-  ctx.scale(rx, ry);
-  const grad = ctx.createRadialGradient(0, 0, 0, 0, 0, 1);
-  grad.addColorStop(0, `rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, ${alpha})`);
-  grad.addColorStop(0.55, `rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, ${alpha * 0.45})`);
-  grad.addColorStop(1, `rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, 0)`);
-  ctx.fillStyle = grad;
-  ctx.beginPath();
-  ctx.arc(0, 0, 1, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.restore();
-}
-
-export function paintGroundedShadows(
-  ctx: CanvasRenderingContext2D,
-  pose: Pose,
-  proj: StageProjection,
-  colors: StageThemeColors,
-  groundForce = 0.65,
-): void {
-  const comFloor = proj.worldToPx([pose.pelvis[0], 0, pose.pelvis[2]]);
-  paintFootShadow(
-    ctx,
-    comFloor,
-    proj.scale * (0.42 + groundForce * 0.05),
-    proj.scale * 0.13,
-    colors.shadowRgb,
-    0.2 + groundForce * 0.06,
-  );
-  const feet: ReadonlyArray<readonly [Vec3, Vec3]> = [
-    [pose.ankle_l, pose.toe_l],
-    [pose.ankle_r, pose.toe_r],
-  ];
-  for (const [ankle, toe] of feet) {
-    const midX = (ankle[0] + toe[0]) / 2;
-    const midY = Math.min(ankle[1], toe[1]);
-    const midZ = (ankle[2] + toe[2]) / 2;
-    const contact = Vec.clamp(1 - midY / 0.45, 0.12, 1);
-    const pt = proj.worldToPx([midX, 0, midZ]);
-    paintFootShadow(
-      ctx,
-      pt,
-      proj.scale * (0.16 + (1 - contact) * 0.08),
-      proj.scale * 0.056,
-      colors.shadowRgb,
-      (0.34 + groundForce * 0.1) * contact,
-    );
-  }
 }

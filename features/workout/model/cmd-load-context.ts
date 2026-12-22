@@ -5,13 +5,29 @@ import type { ClientSync } from '@repo/sync/ui/client';
 import * as Contract from '@repo/workout/contract/workout';
 import * as WorkoutApi from '@repo/workout/ui/workout-api';
 import type { Layer } from 'effect';
-import { Clock, Effect, Schema } from 'effect';
+import { Clock, Effect, Schema, Stream } from 'effect';
 import { Command } from 'effect/ui';
 
 export const LoadedContextResult = Schema.Struct({
   todayDate: Schema.String,
   shouldAutoQueue: Schema.Boolean,
+  awaitingPlan: Schema.Boolean,
 });
+
+function loadHousehold(pool: Client.SyncClient) {
+  return Effect.gen(function* () {
+    // Equipment and playback share a single lazy space group.
+    const { spaceId } = Queries.readPoolSnapshot(pool);
+    yield* Client.loadGroup(Contract.householdEquipmentOf, spaceId);
+    const snapshot = Queries.readPoolSnapshot(pool);
+    // The actor can arrive before the last page of memberships.
+    if (snapshot.spaceId !== spaceId) {
+      yield* Client.loadGroup(Contract.householdEquipmentOf, snapshot.spaceId);
+      return Queries.readPoolSnapshot(pool);
+    }
+    return snapshot;
+  }).pipe(Effect.provideService(Client.ClientSync, pool));
+}
 
 export class LoadWorkoutContextCommand extends Command.Service<LoadWorkoutContextCommand>()(
   'workout/LoadWorkoutContextCommand',
@@ -19,6 +35,7 @@ export class LoadWorkoutContextCommand extends Command.Service<LoadWorkoutContex
     args: { overrideDate: Schema.optional(Schema.String) },
     success: LoadedContextResult,
     mode: 'queue',
+    stream: true,
   },
 ) {
   static readonly layer: Layer.Layer<
@@ -30,28 +47,43 @@ export class LoadWorkoutContextCommand extends Command.Service<LoadWorkoutContex
       const pool = yield* Client.ClientSync;
       const api = yield* WorkoutApi.WorkoutApi;
       return ({ overrideDate }) =>
-        Effect.gen(function* () {
-          const nowMs = yield* Clock.currentTimeMillis;
-          const todayDate = overrideDate ?? Helpers.dateKeyFromMillis(nowMs);
-          const initial = Queries.readPoolSnapshot(pool);
-          yield* Effect.all(
-            [
-              Client.loadGroup(Contract.queuedWorkoutsOf, initial.userId),
-              Client.loadGroup(Contract.workoutSessionsOf, initial.userId),
-              Client.loadGroup(Contract.streakLedgerOf, initial.userId),
-              Client.loadGroup(Contract.householdEquipmentOf, initial.spaceId),
-              Client.loadGroup(Contract.livePlaybackOf, initial.spaceId),
-            ],
-            { concurrency: 'unbounded' },
-          ).pipe(Effect.provideService(Client.ClientSync, pool));
-
-          const after = Queries.readPoolSnapshot(pool);
-          const hasToday = after.queuedWorkouts.some((item) => item.date === todayDate);
-          return {
-            todayDate,
-            shouldAutoQueue: !hasToday && api.available,
-          };
-        });
+        Stream.unwrap(
+          Effect.gen(function* () {
+            const todayDate =
+              overrideDate ?? Helpers.dateKeyFromMillis(yield* Clock.currentTimeMillis);
+            // Pull sends the actor and their user group automatically. Never request
+            // the offline placeholder's group or generate a plan under that identity.
+            const ready = Client.watchSnapshot(pool.actorKey, pool.onChange).pipe(
+              Stream.filter((actor) => actor.length > 0),
+              Stream.take(1),
+              Stream.mapEffect((actor) =>
+                loadHousehold(pool).pipe(
+                  Effect.map(
+                    ({ queuedWorkouts }) =>
+                      api.available &&
+                      actor === pool.actorKey() &&
+                      !queuedWorkouts.some((item) => item.date === todayDate),
+                  ),
+                ),
+              ),
+              Stream.map((shouldAutoQueue) => ({
+                todayDate,
+                shouldAutoQueue,
+                awaitingPlan: false,
+              })),
+            );
+            // Expose the date and cached workouts immediately. A missing plan isn't
+            // a rest day while the first pull is still loading. Keep listening if offline.
+            const initial = { todayDate, shouldAutoQueue: false, awaitingPlan: api.available };
+            const offline = Stream.fromEffect(
+              Effect.succeed({ ...initial, awaitingPlan: false }).pipe(Effect.delay('3 seconds')),
+            );
+            return Stream.concat(
+              Stream.make(initial),
+              Stream.merge(ready, offline, { haltStrategy: 'left' }),
+            );
+          }),
+        );
     }),
   );
 }

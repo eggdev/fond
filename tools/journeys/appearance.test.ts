@@ -84,6 +84,9 @@ test('a project takes screens.modes first, then its theme, then both', async () 
   expect(Appearance.appearanceModes(await project({}))).toEqual(['light', 'dark']);
 });
 
-test("Clutch's theme is dark in both appearance modes, so it captures one", () => {
-  expect(Appearance.appearanceModes(path.resolve(import.meta.dirname, '../..'))).toEqual(['dark']);
+test('Fond captures both Sunlit and Nocturne', () => {
+  expect(Appearance.appearanceModes(path.resolve(import.meta.dirname, '../..'))).toEqual([
+    'light',
+    'dark',
+  ]);
 });

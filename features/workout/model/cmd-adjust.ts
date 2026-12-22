@@ -13,6 +13,19 @@ import type { Layer } from 'effect';
 import { Effect, Option, Schema } from 'effect';
 import { Command } from 'effect/ui';
 
+/** A household can have a different plan open from the one being edited. */
+export function liveInput(
+  model: {
+    readonly activeQueuedWorkoutId: string | null;
+    readonly liveState: WorkoutTypes.LiveWorkoutState | null;
+  },
+  queuedWorkoutId: string,
+) {
+  return model.activeQueuedWorkoutId === queuedWorkoutId && model.liveState !== null
+    ? { liveStateJson: JSON.stringify(model.liveState) }
+    : {};
+}
+
 function syncSwappedLiveState(
   pool: Client.SyncClient,
   snapshot: Queries.WorkoutSyncSnapshot,
@@ -163,7 +176,13 @@ export class AdjustWorkoutCommand extends Command.Service<AdjustWorkoutCommand>(
               ? `Updated plan (${swaps.length} exercise ${swaps.length === 1 ? 'swap' : 'swaps'}).`
               : `Updated plan for "${trimmed}".`;
 
-          return { ok: true, message: swapText, swaps, updatedSteps: [...steps] };
+          return {
+            ok: true,
+            message: swapText,
+            swaps,
+            adjustedWorkoutId: target.id,
+            updatedSteps: [...steps],
+          };
         });
     }),
   );

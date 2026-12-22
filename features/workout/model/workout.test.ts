@@ -3,6 +3,7 @@ import { expect, test } from 'bun:test';
 import * as WorkoutModel from '@features/workout/model/workout';
 import * as Helpers from '@features/workout/model/workout-helpers';
 import * as WorkoutSync from '@features/workout/model/workout-sync';
+import { WorkoutScreen } from '@features/workout/web/workout-screen';
 import { accessClient } from '@repo/access/runtime/client';
 import * as Define from '@repo/sync/contract/define';
 import * as Pool from '@repo/sync/runtime/pool';
@@ -10,10 +11,12 @@ import * as Client from '@repo/sync/ui/client';
 import * as Contract from '@repo/workout/contract/workout';
 import { workoutClient } from '@repo/workout/runtime/client';
 import type { PlaybackStep, SessionPlan } from '@repo/workout/types/workout';
+import * as Playback from '@repo/workout/ui/playback-reducer';
 import * as WorkoutApi from '@repo/workout/ui/workout-api';
 import { Effect, Layer } from 'effect';
 import { Component } from 'effect/ui';
-import { TestHost } from 'effect/ui/testing';
+import { HtmlLocator, HtmlPlay } from 'effect/ui/html/testing';
+import { Locator, TestHost } from 'effect/ui/testing';
 
 const HeadlessWorkout = Component.define(WorkoutModel.workoutDefinition)
   .make({
@@ -117,7 +120,7 @@ test('low-energy shorten detection catches energy phrases and ignores soreness s
   expect(Helpers.requestsLowEnergyShorten('Only dumbbells')).toBe(false);
 });
 
-test('AdjustWorkoutCommand refuses low-energy shorten with 0 earned tokens without mutating queue', async () => {
+function queuedPool() {
   const pool = createTestPool();
   const originalJson = Helpers.encodePlanEnvelope(samplePlan, sampleSteps);
   pool.run(Contract.saveQueuedWorkout, {
@@ -132,6 +135,123 @@ test('AdjustWorkoutCommand refuses low-energy shorten with 0 earned tokens witho
     planJson: originalJson,
     constraintsJson: '[]',
   });
+  return { pool, originalJson };
+}
+
+const button = (name: string) => HtmlLocator.role('button', { name });
+
+test('Today names every preview and shows the selected target without starting playback', async () => {
+  const { pool } = queuedPool();
+  await Effect.runPromise(
+    Effect.scoped(
+      Effect.gen(function* () {
+        const play = yield* HtmlPlay.make(WorkoutScreen, { initialDate: '2026-04-15' });
+        yield* play.expect(button('New session')).toHaveAttribute('title', 'New session');
+        const next = HtmlLocator.role('radio', { name: '2. Goblet Squat' });
+        yield* play.expect(next).toHaveAttribute('title', 'Goblet Squat');
+        yield* play.click(next);
+        expect(play.root.get(next).attrs?.['aria-checked']).toBe('true');
+        yield* play.expect(Locator.text('Goblet Squat', { exact: true })).toExist();
+        yield* play.expect(Locator.text('10 reps · Set 1/1', { exact: true })).toExist();
+        yield* play.expect(button('Start workout')).toExist();
+      }),
+    ).pipe(
+      Effect.provide(
+        Layer.mergeAll(TestHost.layer(), Client.ClientSync.layer(pool), WorkoutApi.WorkoutApiNoop),
+      ),
+    ),
+  );
+});
+
+test('Today keeps a joined session reachable across midnight until it is logged', async () => {
+  const { pool } = queuedPool();
+  const queuedWorkoutId = 'queued-today';
+  const live = Playback.createLiveWorkoutState(queuedWorkoutId, sampleSteps);
+  pool.run(Contract.syncLivePlayback, {
+    id: 'shared-session',
+    spaceId: 'room',
+    activeUserId: 'local-athlete',
+    queuedWorkoutId,
+    status: 'playing',
+    stepIndex: 1,
+    stateJson: JSON.stringify(
+      Playback.reduceLiveWorkoutState(live, { type: 'jumpTo', stepIndex: 1 }),
+    ),
+    controllerDevice: 'phone',
+  });
+  await Effect.runPromise(
+    Effect.gen(function* () {
+      const play = yield* HtmlPlay.make(WorkoutScreen, { initialDate: '2026-04-16' });
+      yield* play.click(button('Join live session'));
+      yield* play.click(button('Today'));
+      expect(play.root.all(button('Generate workout'))).toHaveLength(0);
+      yield* play.click(button('Resume workout'));
+      yield* play.click(button('Done · Next'));
+      yield* play.click(button('Today'));
+      yield* play.click(button('Review & finish'));
+      yield* play.click(button('Finish & log workout'));
+      yield* play.expect(button('Generate workout')).toExist();
+    }).pipe(
+      Effect.scoped,
+      Effect.provide(
+        Layer.mergeAll(TestHost.layer(), Client.ClientSync.layer(pool), WorkoutApi.WorkoutApiNoop),
+      ),
+    ),
+  );
+});
+
+test('Today protects the active workout on return and announces completion', async () => {
+  const { pool } = queuedPool();
+  await Effect.runPromise(
+    Effect.scoped(
+      Effect.gen(function* () {
+        const play = yield* HtmlPlay.make(WorkoutScreen, { initialDate: '2026-04-15' });
+        yield* play.click(button('Start workout'));
+        yield* play.click(button('Today'));
+        yield* play.expect(button('New session')).toBeDisabled();
+        yield* play.click(button('Resume workout'));
+        yield* play.click(button('Finish early'));
+        yield* play
+          .expect(
+            Locator.inside(
+              HtmlLocator.role('status'),
+              Locator.text('Workout logged. Streak updated.'),
+            ),
+          )
+          .toExist();
+        expect(play.root.get(button('New session')).attrs?.['disabled']).toBeUndefined();
+      }),
+    ).pipe(
+      Effect.provide(
+        Layer.mergeAll(TestHost.layer(), Client.ClientSync.layer(pool), WorkoutApi.WorkoutApiNoop),
+      ),
+    ),
+  );
+});
+
+test('Today has one adjustment submit button and exposes the selected training balance', async () => {
+  const { pool } = queuedPool();
+  await Effect.runPromise(
+    Effect.scoped(
+      Effect.gen(function* () {
+        const play = yield* HtmlPlay.make(WorkoutScreen, { initialDate: '2026-04-15' });
+        yield* play.click(button('Toggle workout adjustments'));
+        yield* play.expect(button('Apply adjustment')).toHaveAttribute('type', 'submit');
+        yield* play.expect(button('Apply adjustment')).toBeDisabled();
+        yield* play.click(button('Gear & streak'));
+        expect(play.root.get(button('Hybrid')).attrs?.['aria-pressed']).toBe('true');
+        expect(play.root.get(button('Cardio-first')).attrs?.['aria-pressed']).toBe('false');
+      }),
+    ).pipe(
+      Effect.provide(
+        Layer.mergeAll(TestHost.layer(), Client.ClientSync.layer(pool), WorkoutApi.WorkoutApiNoop),
+      ),
+    ),
+  );
+});
+
+test('AdjustWorkoutCommand refuses low-energy shorten with 0 earned tokens without mutating queue', async () => {
+  const { pool, originalJson } = queuedPool();
 
   await Effect.runPromise(
     Effect.scoped(
@@ -200,4 +320,37 @@ test('SaveEquipmentCommand and RecordHealthActiveDayCommand update shared gear a
   const streak = streakId ? pool.get(Contract.streakLedgerRecord, streakId) : undefined;
   expect(streak?.consecutiveScheduledCount).toBe(1);
   expect(streak?.totalCompleted).toBe(1);
+});
+
+test('Today leaves past sessions in history and loads the saved studio appearance', async () => {
+  const { pool } = queuedPool();
+  const past = pool.get(Contract.queuedWorkoutRecord, 'queued-today');
+  if (!past) {
+    throw new Error('Missing queued workout');
+  }
+  expect(Helpers.selectTodayWorkout([{ ...past, status: 'completed' }], '2026-04-16')).toBeNull();
+  await Effect.runPromise(
+    Effect.scoped(
+      Effect.gen(function* () {
+        const mounted = yield* TestHost.mount(HeadlessWorkout, {
+          initialDate: '2026-04-15',
+          initialStudioDark: true,
+        });
+        yield* TestHost.settle;
+        expect(mounted.model()?.studioDark).toBe(true);
+        mounted.send(WorkoutModel.Message.ToggledStudioTheme());
+        mounted.send(WorkoutModel.Message.ChangedHistoryPage({ page: 2 }));
+        yield* TestHost.settle;
+        expect(mounted.model()?.studioDark).toBe(false);
+        expect(mounted.model()?.historyPage).toBe(2);
+        mounted.send(WorkoutModel.Message.ChangedHistoryPage({ page: -1 }));
+        yield* TestHost.settle;
+        expect(mounted.model()?.historyPage).toBe(1);
+      }),
+    ).pipe(
+      Effect.provide(
+        Layer.mergeAll(TestHost.layer(), Client.ClientSync.layer(pool), WorkoutApi.WorkoutApiNoop),
+      ),
+    ),
+  );
 });
