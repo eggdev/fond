@@ -280,11 +280,11 @@
       {
         "type": "contents",
         "id": "expoConfig",
-        "contents": "{\"android\":{\"adaptiveIcon\":{\"backgroundColor\":\"#f6f4ef\",\"foregroundImage\":\"./assets/adaptive-icon.png\"},\"package\":\"dev.eggdev.fond\",\"versionCode\":22},\"backgroundColor\":\"#f6f4ef\",\"extra\":{\"apiOrigin\":\"https://fond-v2.eggdev.workers.dev\",\"eas\":{\"projectId\":\"1c4d0137-f8fe-4000-922a-93ab67585b8b\"}},\"icon\":\"./assets/icon.png\",\"ios\":{\"buildNumber\":\"22\",\"bundleIdentifier\":\"dev.eggdev.fond\",\"entitlements\":{\"com.apple.developer.healthkit\":true},\"infoPlist\":{\"ITSAppUsesNonExemptEncryption\":false,\"NSHealthShareUsageDescription\":\"Allow Fond to read your private heart rate, resting heart rate, HRV, VO2 max, sleep, steps, active energy, body measurements, and workouts to calibrate heart-rate zones, daily readiness, and active streak days.\",\"NSHealthUpdateUsageDescription\":\"Allow Fond to save your private completed workouts, active energy, and body weight to Apple Health.\"},\"supportsTablet\":true,\"usesAppleSignIn\":true},\"jsEngine\":\"hermes\",\"name\":\"Fond\",\"newArchEnabled\":true,\"owner\":\"beggers23\",\"platforms\":[\"android\",\"ios\"],\"plugins\":[[\"expo-font\",{\"android\":{\"fonts\":[{\"fontDefinitions\":[{\"path\":\"../../packages/design-system/ui/fonts/GeistMono-Bold.ttf\",\"weight\":700},{\"path\":\"../../packages/design-system/ui/fonts/GeistMono-Medium.ttf\",\"weight\":500},{\"path\":\"../../packages/design-system/ui/fonts/GeistMono-Regular.ttf\",\"weight\":400},{\"path\":\"../../packages/design-system/ui/fonts/GeistMono-SemiBold.ttf\",\"weight\":600}],\"fontFamily\":\"Geist Mono\"},{\"fontDefinitions\":[{\"path\":\"../../packages/design-system/ui/fonts/Inter-Bold.ttf\",\"weight\":700},{\"path\":\"../../packages/design-system/ui/fonts/Inter-Medium.ttf\",\"weight\":500},{\"path\":\"../../packages/design-system/ui/fonts/Inter-Regular.ttf\",\"weight\":400},{\"path\":\"../../packages/design-system/ui/fonts/Inter-SemiBold.ttf\",\"weight\":600}],\"fontFamily\":\"Inter\"}]},\"ios\":{\"fonts\":[\"../../packages/design-system/ui/fonts/GeistMono-Bold.ttf\",\"../../packages/design-system/ui/fonts/GeistMono-Medium.ttf\",\"../../packages/design-system/ui/fonts/GeistMono-Regular.ttf\",\"../../packages/design-system/ui/fonts/GeistMono-SemiBold.ttf\",\"../../packages/design-system/ui/fonts/Inter-Bold.ttf\",\"../../packages/design-system/ui/fonts/Inter-Medium.ttf\",\"../../packages/design-system/ui/fonts/Inter-Regular.ttf\",\"../../packages/design-system/ui/fonts/Inter-SemiBold.ttf\"]}}]],\"scheme\":\"fond\",\"sdkVersion\":\"58.0.0\",\"slug\":\"fond\",\"splash\":{\"backgroundColor\":\"#f6f4ef\",\"image\":\"./assets/splash-icon.png\",\"resizeMode\":\"contain\"},\"userInterfaceStyle\":\"automatic\",\"version\":\"2.0.0\"}",
+        "contents": "{\"android\":{\"adaptiveIcon\":{\"backgroundColor\":\"#f6f4ef\",\"foregroundImage\":\"./assets/adaptive-icon.png\"},\"package\":\"dev.eggdev.fond\",\"versionCode\":23},\"backgroundColor\":\"#f6f4ef\",\"extra\":{\"apiOrigin\":\"https://fond-v2.eggdev.workers.dev\",\"eas\":{\"projectId\":\"1c4d0137-f8fe-4000-922a-93ab67585b8b\"}},\"icon\":\"./assets/icon.png\",\"ios\":{\"buildNumber\":\"23\",\"bundleIdentifier\":\"dev.eggdev.fond\",\"entitlements\":{\"com.apple.developer.healthkit\":true},\"infoPlist\":{\"ITSAppUsesNonExemptEncryption\":false,\"NSHealthShareUsageDescription\":\"Allow Fond to read your private heart rate, resting heart rate, HRV, VO2 max, sleep, steps, active energy, body measurements, and workouts to calibrate heart-rate zones, daily readiness, and active streak days.\",\"NSHealthUpdateUsageDescription\":\"Allow Fond to save your private completed workouts, active energy, and body weight to Apple Health.\"},\"supportsTablet\":true,\"usesAppleSignIn\":true},\"jsEngine\":\"hermes\",\"name\":\"Fond\",\"newArchEnabled\":true,\"owner\":\"beggers23\",\"platforms\":[\"android\",\"ios\"],\"plugins\":[[\"expo-font\",{\"android\":{\"fonts\":[{\"fontDefinitions\":[{\"path\":\"../../packages/design-system/ui/fonts/GeistMono-Bold.ttf\",\"weight\":700},{\"path\":\"../../packages/design-system/ui/fonts/GeistMono-Medium.ttf\",\"weight\":500},{\"path\":\"../../packages/design-system/ui/fonts/GeistMono-Regular.ttf\",\"weight\":400},{\"path\":\"../../packages/design-system/ui/fonts/GeistMono-SemiBold.ttf\",\"weight\":600}],\"fontFamily\":\"Geist Mono\"},{\"fontDefinitions\":[{\"path\":\"../../packages/design-system/ui/fonts/Inter-Bold.ttf\",\"weight\":700},{\"path\":\"../../packages/design-system/ui/fonts/Inter-Medium.ttf\",\"weight\":500},{\"path\":\"../../packages/design-system/ui/fonts/Inter-Regular.ttf\",\"weight\":400},{\"path\":\"../../packages/design-system/ui/fonts/Inter-SemiBold.ttf\",\"weight\":600}],\"fontFamily\":\"Inter\"}]},\"ios\":{\"fonts\":[\"../../packages/design-system/ui/fonts/GeistMono-Bold.ttf\",\"../../packages/design-system/ui/fonts/GeistMono-Medium.ttf\",\"../../packages/design-system/ui/fonts/GeistMono-Regular.ttf\",\"../../packages/design-system/ui/fonts/GeistMono-SemiBold.ttf\",\"../../packages/design-system/ui/fonts/Inter-Bold.ttf\",\"../../packages/design-system/ui/fonts/Inter-Medium.ttf\",\"../../packages/design-system/ui/fonts/Inter-Regular.ttf\",\"../../packages/design-system/ui/fonts/Inter-SemiBold.ttf\"]}}]],\"scheme\":\"fond\",\"sdkVersion\":\"58.0.0\",\"slug\":\"fond\",\"splash\":{\"backgroundColor\":\"#f6f4ef\",\"image\":\"./assets/splash-icon.png\",\"resizeMode\":\"contain\"},\"userInterfaceStyle\":\"automatic\",\"version\":\"2.0.0\"}",
         "reasons": [
           "expoConfig"
         ],
-        "hash": "5c07a3ca86647dba9132841f97b35ee0adda8a44"
+        "hash": "e70870a78e952cda7da91173067b502a660bbc31"
       },
       {
         "type": "contents",
@@ -305,7 +305,7 @@
         "hash": "ff2ac25b5e3663fb3e12375ae0241391663123a9"
       }
     ],
-    "hash": "c3ea0408b13aacaa06a1c076422c609cf91a0bef"
+    "hash": "36713fb9c3cf5b36f4ac64b122dca1355b638015"
   },
   "android": {
     "sources": [
@@ -363,7 +363,15 @@
         "reasons": [
           "bareGitIgnore"
         ],
-        "hash": "b379fc3aa6334b8a9ab831d8a344bc56eea55b01"
+        "hash": "80f7b48133b739d0001a3da21d8d5a3c3b90332d"
+      },
+      {
+        "type": "file",
+        "filePath": "eas.json",
+        "reasons": [
+          "easBuild"
+        ],
+        "hash": "189821109c18097be823f09a05850bcf41f53669"
       },
       {
         "type": "file",
@@ -436,6 +444,24 @@
         ],
         "overrideHashKey": "expoConfigExternalFile:contentsOnly",
         "hash": "1a809fc47097a2c41aacf491bd6c3652d6f8f073"
+      },
+      {
+        "type": "file",
+        "filePath": "assets/icon.png",
+        "reasons": [
+          "expoConfigExternalFile"
+        ],
+        "overrideHashKey": "expoConfigExternalFile:contentsOnly",
+        "hash": "0b5b565f8b6472ce10ab0cebe5544256dde11123"
+      },
+      {
+        "type": "file",
+        "filePath": "assets/adaptive-icon.png",
+        "reasons": [
+          "expoConfigExternalFile"
+        ],
+        "overrideHashKey": "expoConfigExternalFile:contentsOnly",
+        "hash": "0efc6e3591d3b42eb885a59c5cedce9eb96e47e0"
       },
       {
         "type": "dir",
@@ -562,11 +588,11 @@
       {
         "type": "contents",
         "id": "expoConfig",
-        "contents": "{\"android\":{\"package\":\"dev.clutch.app\"},\"extra\":{},\"ios\":{\"bundleIdentifier\":\"dev.clutch.app\",\"infoPlist\":{\"NSAppTransportSecurity\":{\"NSAllowsLocalNetworking\":true,\"NSExceptionDomains\":{\"localhost\":{\"NSExceptionAllowsInsecureHTTPLoads\":true,\"NSIncludesSubdomains\":true}}}}},\"jsEngine\":\"hermes\",\"name\":\"Clutch\",\"newArchEnabled\":true,\"platforms\":[\"android\",\"ios\"],\"plugins\":[[\"expo-font\",{\"android\":{\"fonts\":[{\"fontDefinitions\":[{\"path\":\"../../packages/design-system/ui/fonts/GeistMono-Bold.ttf\",\"weight\":700},{\"path\":\"../../packages/design-system/ui/fonts/GeistMono-Medium.ttf\",\"weight\":500},{\"path\":\"../../packages/design-system/ui/fonts/GeistMono-Regular.ttf\",\"weight\":400},{\"path\":\"../../packages/design-system/ui/fonts/GeistMono-SemiBold.ttf\",\"weight\":600}],\"fontFamily\":\"Geist Mono\"},{\"fontDefinitions\":[{\"path\":\"../../packages/design-system/ui/fonts/Inter-Bold.ttf\",\"weight\":700},{\"path\":\"../../packages/design-system/ui/fonts/Inter-Medium.ttf\",\"weight\":500},{\"path\":\"../../packages/design-system/ui/fonts/Inter-Regular.ttf\",\"weight\":400},{\"path\":\"../../packages/design-system/ui/fonts/Inter-SemiBold.ttf\",\"weight\":600}],\"fontFamily\":\"Inter\"}]},\"ios\":{\"fonts\":[\"../../packages/design-system/ui/fonts/GeistMono-Bold.ttf\",\"../../packages/design-system/ui/fonts/GeistMono-Medium.ttf\",\"../../packages/design-system/ui/fonts/GeistMono-Regular.ttf\",\"../../packages/design-system/ui/fonts/GeistMono-SemiBold.ttf\",\"../../packages/design-system/ui/fonts/Inter-Bold.ttf\",\"../../packages/design-system/ui/fonts/Inter-Medium.ttf\",\"../../packages/design-system/ui/fonts/Inter-Regular.ttf\",\"../../packages/design-system/ui/fonts/Inter-SemiBold.ttf\"]}}]],\"scheme\":\"clutch\",\"sdkVersion\":\"58.0.0\",\"slug\":\"clutch\",\"userInterfaceStyle\":\"automatic\",\"version\":\"0.1.0\"}",
+        "contents": "{\"android\":{\"adaptiveIcon\":{\"backgroundColor\":\"#f6f4ef\",\"foregroundImage\":\"./assets/adaptive-icon.png\"},\"package\":\"dev.eggdev.fond\",\"versionCode\":23},\"backgroundColor\":\"#f6f4ef\",\"extra\":{\"apiOrigin\":\"https://fond-v2.eggdev.workers.dev\",\"eas\":{\"projectId\":\"1c4d0137-f8fe-4000-922a-93ab67585b8b\"}},\"icon\":\"./assets/icon.png\",\"ios\":{\"buildNumber\":\"23\",\"bundleIdentifier\":\"dev.eggdev.fond\",\"entitlements\":{\"com.apple.developer.healthkit\":true},\"infoPlist\":{\"ITSAppUsesNonExemptEncryption\":false,\"NSHealthShareUsageDescription\":\"Allow Fond to read your private heart rate, resting heart rate, HRV, VO2 max, sleep, steps, active energy, body measurements, and workouts to calibrate heart-rate zones, daily readiness, and active streak days.\",\"NSHealthUpdateUsageDescription\":\"Allow Fond to save your private completed workouts, active energy, and body weight to Apple Health.\"},\"supportsTablet\":true,\"usesAppleSignIn\":true},\"jsEngine\":\"hermes\",\"name\":\"Fond\",\"newArchEnabled\":true,\"owner\":\"beggers23\",\"platforms\":[\"android\",\"ios\"],\"plugins\":[[\"expo-font\",{\"android\":{\"fonts\":[{\"fontDefinitions\":[{\"path\":\"../../packages/design-system/ui/fonts/GeistMono-Bold.ttf\",\"weight\":700},{\"path\":\"../../packages/design-system/ui/fonts/GeistMono-Medium.ttf\",\"weight\":500},{\"path\":\"../../packages/design-system/ui/fonts/GeistMono-Regular.ttf\",\"weight\":400},{\"path\":\"../../packages/design-system/ui/fonts/GeistMono-SemiBold.ttf\",\"weight\":600}],\"fontFamily\":\"Geist Mono\"},{\"fontDefinitions\":[{\"path\":\"../../packages/design-system/ui/fonts/Inter-Bold.ttf\",\"weight\":700},{\"path\":\"../../packages/design-system/ui/fonts/Inter-Medium.ttf\",\"weight\":500},{\"path\":\"../../packages/design-system/ui/fonts/Inter-Regular.ttf\",\"weight\":400},{\"path\":\"../../packages/design-system/ui/fonts/Inter-SemiBold.ttf\",\"weight\":600}],\"fontFamily\":\"Inter\"}]},\"ios\":{\"fonts\":[\"../../packages/design-system/ui/fonts/GeistMono-Bold.ttf\",\"../../packages/design-system/ui/fonts/GeistMono-Medium.ttf\",\"../../packages/design-system/ui/fonts/GeistMono-Regular.ttf\",\"../../packages/design-system/ui/fonts/GeistMono-SemiBold.ttf\",\"../../packages/design-system/ui/fonts/Inter-Bold.ttf\",\"../../packages/design-system/ui/fonts/Inter-Medium.ttf\",\"../../packages/design-system/ui/fonts/Inter-Regular.ttf\",\"../../packages/design-system/ui/fonts/Inter-SemiBold.ttf\"]}}]],\"scheme\":\"fond\",\"sdkVersion\":\"58.0.0\",\"slug\":\"fond\",\"splash\":{\"backgroundColor\":\"#f6f4ef\",\"image\":\"./assets/splash-icon.png\",\"resizeMode\":\"contain\"},\"userInterfaceStyle\":\"automatic\",\"version\":\"2.0.0\"}",
         "reasons": [
           "expoConfig"
         ],
-        "hash": "b9d46888698ae81ebae46e9527261d4de402cde7"
+        "hash": "e70870a78e952cda7da91173067b502a660bbc31"
       },
       {
         "type": "contents",
@@ -587,6 +613,6 @@
         "hash": "e7cd12d2dc33017b4153a896eff70d25e90795b3"
       }
     ],
-    "hash": "2a693ee83064dd9f8fb87d68a8c0d60d440181c5"
+    "hash": "3a96cf1d8eb99b8673befec385e1a7b0e10891b4"
   }
 }
