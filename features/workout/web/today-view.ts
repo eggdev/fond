@@ -264,6 +264,7 @@ function renderControlColumn<M>(
 
 function renderBootstrappingSkeleton<M>(h: Html.H<M>) {
   return h.div
+    .key('loading-workout')
     .attrs({ role: 'status', 'aria-label': 'Loading today’s workout' })
     .class(
       'overflow-hidden rounded-surface border border-line bg-surface-raised shadow-card @4xl:grid @4xl:grid-cols-12 @4xl:items-stretch',

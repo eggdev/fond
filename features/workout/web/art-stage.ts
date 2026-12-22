@@ -108,7 +108,7 @@ export function artDirectedStageCanvas<M>(
               h.span.attr('aria-hidden', 'true').class('size-1.5 shrink-0 rounded-pill bg-accent'),
               h.span
                 .attr('data-stage-telemetry-line', 'true')
-                .class('font-medium tabular-nums text-pretty'),
+                .class('min-h-lh font-medium tabular-nums text-pretty'),
             ),
           onToggleSlowMo !== undefined &&
             h.div
