@@ -61,6 +61,7 @@ function groupBaselineSteps(steps: ReadonlyArray<PlaybackStep>): ReadonlyArray<P
 
 function renderBaselineState(
   h: Html.H<typeof Message.Type>,
+  width: Data.ProposalWidth,
   state: Data.ProposalState,
   previewIndex: number,
   draft: string,
@@ -128,7 +129,7 @@ function renderBaselineState(
   const step = Data.SAMPLE_STEPS[idx] ?? Data.SAMPLE_STEPS[0];
   const groups = groupBaselineSteps(Data.SAMPLE_STEPS);
   const refused = state === 'refused';
-  const inputValue = refused ? Data.PROPOSAL_COPY.refusedInput : draft;
+  const inputValue = draft;
 
   return h.div.class('flex flex-col gap-4 p-5').children(
     h.div.class('flex flex-wrap items-center justify-between gap-2').children(
@@ -322,7 +323,7 @@ function renderBaselineState(
             h.div.class('min-w-0 grow').children(
               field(h, {
                 label: "Adjust today's workout",
-                htmlFor: `today-baseline-adjust-${state}`,
+                htmlFor: `today-baseline-adjust-${width}-${state}`,
                 error: refused ? Data.PROPOSAL_COPY.refusedBody : undefined,
                 children: input(h)
                   .attr('aria-invalid', refused ? 'true' : undefined)
@@ -406,7 +407,10 @@ export const TodayBaselineFrame = Html.component({
   }),
   message: Message,
 }).make({
-  init: () => ({ previewIndex: 1, draft: '' }),
+  init: ($) => ({
+    previewIndex: 1,
+    draft: $.props.state === 'refused' ? Data.PROPOSAL_COPY.refusedInput : '',
+  }),
   update: {
     CycledPreview: ($, { delta }) => $.evolve({ previewIndex: $.model.previewIndex + delta }),
     UpdatedDraft: ($, { text }) => $.evolve({ draft: text }),
@@ -415,6 +419,12 @@ export const TodayBaselineFrame = Html.component({
   view: (h, model) =>
     Data.proposalFrame(h, {
       width: h.props.width,
-      children: renderBaselineState(h, h.props.state, model.previewIndex, model.draft),
+      children: renderBaselineState(
+        h,
+        h.props.width,
+        h.props.state,
+        model.previewIndex,
+        model.draft,
+      ),
     }),
 });

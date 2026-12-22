@@ -1,8 +1,14 @@
-import * as MannequinMount from '@features/workout/model/mannequin-mount';
+import * as ArtStageMount from '@features/workout/model/art-stage-mount';
+import { button } from '@repo/design-system/ui/web/button';
+import { emptyState } from '@repo/design-system/ui/web/empty-state';
+import { icon } from '@repo/design-system/ui/web/icon';
+import { skeleton } from '@repo/design-system/ui/web/skeleton';
 import { spinner } from '@repo/design-system/ui/web/spinner';
 import type { PlaybackStep } from '@repo/workout/types/workout';
+import type { ArtStageVariant } from '@repo/workout/ui/art-stage-env';
 import type { View } from 'effect/ui';
 import type { Html } from 'effect/ui/html';
+import { Check, Gauge, Lock, Sparkles } from 'lucide';
 
 export type ProposalWidth = 'phone' | 'desktop';
 export type ProposalState = 'default' | 'empty' | 'loading' | 'error' | 'refused' | 'no-access';
@@ -14,6 +20,8 @@ export const SAMPLE_WORKOUT = {
   durationMinutes: 28,
   gentleMinutes: 20,
   shortPassMinutes: 12,
+  activeLoadLabel: '35 lb kettlebell',
+  liveBpm: 142,
   gearSummary: 'Dumbbells 15–50 lb · Kettlebells 25–45 lb · Peloton Bike',
   streakConsecutive: 11,
   totalCompleted: 142,
@@ -33,6 +41,10 @@ export const SAMPLE_HR = {
   vitals: 'HRV 62/58 ms · RHR 52 bpm · Sleep 7.4h',
   weeklyBudget: 'Zone 2: 95/150 min · VO2max: 1/1 this week',
 } as const;
+
+export const STEP_SHORT_LABELS: ReadonlyArray<string> = ['Lunge', 'Swing', 'Row', 'Squat', '90/90'];
+
+export const STEP_INTENSITY_BARS: ReadonlyArray<string> = ['h-2.5', 'h-6', 'h-5', 'h-4', 'h-2'];
 
 export const SAMPLE_STEPS: ReadonlyArray<PlaybackStep> = [
   {
@@ -79,8 +91,8 @@ export const SAMPLE_STEPS: ReadonlyArray<PlaybackStep> = [
     set: 1,
     totalSets: 3,
     cues: [
-      'Hinge from the hips until forearms brush the inner thighs.',
-      'Snap the glutes tall so the bell floats weightlessly at chest height.',
+      'Hinge deep until forearms brush the inner thighs, then snap tall.',
+      'Let the bell float weightlessly at chest height before guiding the arc back.',
     ],
     audio: {
       introCue: 'Twelve crisp kettlebell swings with the 35 lb bell.',
@@ -97,10 +109,10 @@ export const SAMPLE_STEPS: ReadonlyArray<PlaybackStep> = [
     blockTitle: 'Primary hinge & pull',
     blockKind: 'strength_sets',
     stepKind: 'exercise',
-    exerciseId: 'bent-over-kettlebell-row',
-    motionId: 'bent-over-kettlebell-row',
+    exerciseId: 'kettlebell-gorilla-row',
+    motionId: 'kettlebell-gorilla-row',
     animationStatus: 'done',
-    title: 'Alternating Single-Arm Kettlebell Row with Pause',
+    title: 'Alternating Kettlebell Gorilla Row',
     plannedSeconds: 50,
     pacing: 'self_paced',
     targetReps: 10,
@@ -180,9 +192,9 @@ export const PROPOSAL_COPY = {
   refusedBody:
     'No replacement fits "barbell only, zero knee bend" with your racked gear. Edit your note and try again.',
   refusedRemoteBody:
-    'No replacement fits that constraint with your racked gear. Pick another swap or continue with the current step.',
+    'No replacement fits "Swap calf" with your racked gear. Pick "No jump" or "12m pass", or continue with the current step.',
   refusedStageBody:
-    'No replacement fits that constraint with your racked gear. Pick another swap on your phone remote, switch to solo view, or continue with the current step.',
+    'No replacement fits "Swap calf" with your racked gear. Pick another swap on your phone remote, or continue with the current step.',
   refusedInput: 'Barbell only, zero knee bend',
   noAccessTitle: 'Household gym access ended',
   noAccessBody: 'You no longer have access to this shared space. Sign in again or switch spaces.',
@@ -198,11 +210,32 @@ export function formatStepBrief(step: PlaybackStep): string {
   return `${Math.round(step.plannedSeconds)}s`;
 }
 
+export function formatHeroMetric(step: PlaybackStep): string {
+  if (step.pacing === 'self_paced' && step.targetReps !== undefined) {
+    const sets = step.totalSets === undefined ? '' : `${step.totalSets}×`;
+    return `${sets}${step.targetReps}`;
+  }
+  const totalSec = Math.max(0, Math.round(step.plannedSeconds));
+  const mins = Math.floor(totalSec / 60);
+  const secs = String(totalSec % 60).padStart(2, '0');
+  return `${mins}:${secs}`;
+}
+
+export function formatStepLoad(step: PlaybackStep, compact = false): string {
+  if (step.exerciseId === 'american-kettlebell-swing') {
+    return compact ? '35 lb' : '35 lb kettlebell';
+  }
+  if (step.exerciseId === 'kettlebell-gorilla-row') {
+    return compact ? '30 lb' : '30 lb kettlebells';
+  }
+  return 'Bodyweight';
+}
+
 function stageModeFor(step: PlaybackStep): 'reps' | 'pulse' | 'hold' | 'flow' {
   if (step.blockKind === 'flow') {
     return 'flow';
   }
-  if (step.blockKind === 'hold_sequence' || step.blockKind === 'cool_down') {
+  if (step.blockKind === 'hold_sequence') {
     return 'hold';
   }
   return 'reps';
@@ -215,48 +248,230 @@ function stageSideFor(step: PlaybackStep): 'both' | 'alternating' | 'left' | 'ri
   return 'both';
 }
 
-export function cleanMannequinCanvas<M>(
+const STAGE_PRELOAD_SPECS = SAMPLE_STEPS.map((s) => ({
+  motionId: s.motionId ?? '',
+  mode: stageModeFor(s),
+  side: stageSideFor(s),
+  durationS: s.plannedSeconds,
+}));
+
+export function artDirectedStageCanvas<M>(
   h: Html.H<M>,
-  step: PlaybackStep,
-  heightClass: string,
-  paused = false,
+  options: {
+    readonly step: PlaybackStep;
+    readonly nextStep?: PlaybackStep | null;
+    readonly variant: ArtStageVariant;
+    readonly heightClass: string;
+    readonly warmAura?: boolean;
+    readonly paused?: boolean;
+    readonly slowMo?: boolean;
+    readonly onToggleSlowMo?: M;
+    readonly rounded?: boolean;
+  },
 ) {
-  return h.div.class('relative w-full overflow-hidden rounded-surface bg-surface').children(
-    h.canvas
-      .attr('aria-label', `${step.title} 3D movement demonstration`)
-      .class(`block w-full cursor-grab touch-none bg-bg ${heightClass}`)
-      .onMount(
-        MannequinMount.mannequinCanvasMount({
-          motionId: step.motionId ?? '',
-          mode: stageModeFor(step),
-          side: stageSideFor(step),
-          durationS: step.plannedSeconds,
-          isRide: false,
-          rideType: 'flat',
-          ridePosition: 'seated',
-          rideCadenceLo: 80,
-          rideCadenceHi: 90,
-          rideEffort: 'moderate',
-          paused,
-          preload: [],
-        }),
+  const {
+    step,
+    nextStep = null,
+    variant,
+    heightClass,
+    warmAura = false,
+    paused = false,
+    slowMo = false,
+    onToggleSlowMo,
+    rounded = true,
+  } = options;
+  const radiusClass = rounded ? 'rounded-surface' : '';
+  return h.div
+    .attr('data-art-stage-root', 'true')
+    .class(`flex w-full flex-col overflow-hidden ${radiusClass}`)
+    .children(
+      h.div.class('relative w-full overflow-hidden').children(
+        h.canvas
+          .attrs({
+            role: 'img',
+            tabindex: '0',
+            'aria-label': `${step.title} 3D stage demonstration. Use Left and Right Arrow keys or drag to rotate 360 degrees.`,
+          })
+          .class(
+            `peer block w-full cursor-grab touch-pan-y focus-visible:outline-none ${heightClass}`,
+          )
+          .onMount(
+            ArtStageMount.artStageCanvasMount({
+              motionId: step.motionId ?? '',
+              ghostMotionId: nextStep?.motionId ?? '',
+              mode: stageModeFor(step),
+              side: stageSideFor(step),
+              durationS: step.plannedSeconds,
+              variant,
+              warmAura,
+              paused,
+              speedMultiplier: slowMo ? 0.45 : 1,
+              preload: STAGE_PRELOAD_SPECS,
+            }),
+          ),
+        h.div
+          .attr('aria-hidden', 'true')
+          .class(
+            `pointer-events-none absolute inset-0 peer-focus-visible:inset-ring-2 peer-focus-visible:inset-ring-focus`,
+          ),
+        h.div
+          .attrs({ 'data-stage-spinner': 'true', hidden: 'true' })
+          .class('pointer-events-none absolute inset-0 flex items-center justify-center')
+          .children(spinner(h, { size: 'md', label: `Loading ${step.title}` })),
       ),
-    h.div
-      .attrs({ 'data-stage-spinner': 'true', hidden: 'true' })
-      .class('pointer-events-none absolute inset-0 flex items-center justify-center')
-      .children(spinner(h, { size: 'md', label: `Loading ${step.title}` })),
-  );
+      h.div
+        .attr('aria-hidden', 'true')
+        .class('h-0.5 w-full overflow-hidden bg-line')
+        .children(h.div.attr('data-stage-phase-fill', 'true').class('h-full w-full bg-accent')),
+      h.div.class('flex items-center justify-between gap-2 bg-surface px-4 py-1.5').children(
+        h.div
+          .class('min-w-0 flex-1 truncate text-caption text-fg-muted')
+          .children(
+            h.span
+              .attr('data-stage-phase-label', 'true')
+              .class('text-fg')
+              .children('Concentric drive · Hip snap'),
+            h.span.children(' · '),
+            h.span
+              .attr('data-stage-breath-label', 'true')
+              .class('font-medium text-accent-text')
+              .children('Exhale'),
+          ),
+        onToggleSlowMo !== undefined &&
+          h.div
+            .class(
+              slowMo
+                ? 'shrink-0 rounded-control border border-line-strong bg-selected'
+                : 'shrink-0 rounded-control border border-fg-muted',
+            )
+            .children(
+              button(h, {
+                label: '0.5× form',
+                variant: 'ghost',
+                size: 'sm',
+                icon: slowMo ? Check : Gauge,
+                className: 'tabular-nums',
+                onPress: onToggleSlowMo,
+              }).attr('aria-pressed', slowMo ? 'true' : 'false'),
+            ),
+      ),
+    );
+}
+
+export function renderHrZoneCorridorSvg<M>(h: Html.H<M>) {
+  return h.svg
+    .attrs({
+      viewBox: '0 0 240 52',
+      fill: 'none',
+      'aria-hidden': 'true',
+    })
+    .class('h-13 w-full text-accent-text')
+    .children(
+      h.rect
+        .attrs({ x: '0', y: '14', width: '240', height: '22', rx: '4', fill: 'currentColor' })
+        .class('opacity-15'),
+      h.path.attrs({
+        d: 'M4 42 C 28 38, 44 26, 70 24 C 96 22, 118 28, 146 21 C 172 15, 198 24, 236 19',
+        stroke: 'currentColor',
+        'stroke-width': '2.2',
+        'stroke-linecap': 'round',
+      }),
+      h.circle.attrs({ cx: '236', cy: '19', r: '3.5', fill: 'currentColor' }),
+    );
+}
+
+export function renderStudioStateFallback<M>(
+  h: Html.H<M>,
+  width: ProposalWidth,
+  state: ProposalState,
+  onAction: M,
+) {
+  if (state === 'loading') {
+    if (width === 'desktop') {
+      return h.div
+        .attrs({ role: 'status', 'aria-label': 'Loading today’s workout' })
+        .class('grid grid-cols-12 gap-6 p-6')
+        .children(
+          h.div.class('col-span-8').children(skeleton(h, { height: 132 })),
+          h.div
+            .class('col-span-4 flex flex-col justify-between gap-4')
+            .children(
+              skeleton(h, { height: 12 }),
+              skeleton(h, { height: 32 }),
+              skeleton(h, { height: 20 }),
+              skeleton(h, { height: 14 }),
+            ),
+        );
+    }
+    return h.div
+      .attrs({ role: 'status', 'aria-label': 'Loading today’s workout' })
+      .class('flex flex-col gap-4 p-5')
+      .children(
+        skeleton(h, { height: 12 }),
+        skeleton(h, { height: 44 }),
+        skeleton(h, { height: 14 }),
+        skeleton(h, { height: 12 }),
+      );
+  }
+  if (state === 'empty') {
+    return h.div.class('p-6').children(
+      emptyState(h, {
+        title: PROPOSAL_COPY.emptyTitle,
+        description: PROPOSAL_COPY.emptyBody,
+        action: button(h, {
+          label: 'Build session',
+          variant: 'secondary',
+          size: 'sm',
+          icon: Sparkles,
+          onPress: onAction,
+        }),
+      }),
+    );
+  }
+  if (state === 'error') {
+    return h.div.class('p-6').children(
+      emptyState(h, {
+        tone: 'error',
+        title: PROPOSAL_COPY.loadErrorTitle,
+        description: PROPOSAL_COPY.loadErrorBody,
+        action: button(h, {
+          label: 'Retry loading',
+          variant: 'secondary',
+          size: 'sm',
+          onPress: onAction,
+        }),
+      }),
+    );
+  }
+  if (state === 'no-access') {
+    return h.div.class('p-6').children(
+      emptyState(h, {
+        icon: icon(h, { icon: Lock, size: 24 }),
+        title: PROPOSAL_COPY.noAccessTitle,
+        description: PROPOSAL_COPY.noAccessBody,
+        action: button(h, {
+          label: 'Switch space',
+          variant: 'secondary',
+          size: 'sm',
+          onPress: onAction,
+        }),
+      }),
+    );
+  }
+  return null;
 }
 
 export function proposalFrame<M, R = never>(
   h: Html.H<M>,
   options: {
     readonly width: ProposalWidth;
+    readonly studioTheme?: ArtStageVariant;
     readonly children: View.Input<M, R>;
   },
 ) {
   const widthClass = options.width === 'phone' ? 'w-97.5' : 'w-256';
   return h.div
+    .attr('data-studio-theme', options.studioTheme)
     .class(
       `@container ${widthClass} max-w-full overflow-hidden rounded-surface border border-line bg-bg text-fg shadow-card`,
     )

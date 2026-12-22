@@ -151,6 +151,8 @@ export const text = stylex.defineConsts({
   body: 'var(--text-body)',
   title: 'var(--text-title)',
   heading: 'var(--text-heading)',
+  display: 'var(--text-display)',
+  hero: 'var(--text-hero)',
 });
 /**
  * Every token group stays generated, so a style file can use any of them.
@@ -162,6 +164,8 @@ export const leading = stylex.defineConsts({
   body: 'var(--text-body--line-height)',
   title: 'var(--text-title--line-height)',
   heading: 'var(--text-heading--line-height)',
+  display: 'var(--text-display--line-height)',
+  hero: 'var(--text-hero--line-height)',
 });
 /**
  * Every token group stays generated, so a style file can use any of them.
@@ -187,6 +191,7 @@ export const weight = stylex.defineConsts({
 export const tracking = stylex.defineConsts({
   cardTitle: 'var(--tracking-card-title)',
   heading: 'var(--tracking-heading)',
+  display: 'var(--tracking-display)',
   tight: 'var(--tracking-tight)',
   badgeSmall: 'var(--tracking-badge-small)',
   sidebarLabel: 'var(--tracking-sidebar-label)',

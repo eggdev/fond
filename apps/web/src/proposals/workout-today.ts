@@ -24,35 +24,39 @@ type SectionSpec = {
 const SECTIONS: ReadonlyArray<SectionSpec> = [
   {
     key: 'today',
-    heading: 'Today',
+    heading: 'Today (Dark SaaS starter baseline)',
     thesis:
-      'Competes with itself: four stacked cards, four generator buttons, a debug-boxed 3D preview, and duplicate swap tools bury the decision to start.',
+      'Wears B2B developer tokens (#111215 charcoal, #a6aeff periwinkle buttons, hairline cards) around a grey crash-test dummy on a wireframe grid.',
   },
   {
     key: 'a',
-    heading: 'A: Kinetic Studio',
+    heading: 'A: Sunlit Architectural Studio',
     thesis:
-      'Let the living 3D figure own the viewport on a quiet studio stage, tucking outline and adjustments beside it so Start flows straight into the set.',
-    optimizes: 'Immediate visual form comprehension and a calm, zero-clutter start.',
-    givesUp: 'Upfront HRV telemetry and full outline visibility before expanding.',
+      'Unify Kinetic Studio and Room Stage in warm daylight travertine, a volumetric clay-lit figure with terracotta motion-arc trails, and a scrubbable phase ribbon.',
+    optimizes:
+      'Daylight living-room warmth, instant biomechanical clarity via motion arcs, and tactile timeline scrubbing.',
+    givesUp: 'High-density dark telemetry readouts and separate multi-button HR generators.',
     recommendedReason:
-      'Recommended because Today’s job is starting the session with confidence, and A puts the living movement first while keeping passes and swaps one tap away.',
+      'Recommended because it transforms Fond from a dark SaaS dashboard into a sunlit physical movement studio while unifying solo phone and Room Stage postures.',
   },
   {
     key: 'b',
-    heading: 'B: Spatial Room Stage',
+    heading: 'B: Anodized Chronograph & Tactile Remote',
     thesis:
-      'Split by physical posture: desktop/iPad becomes a 6-foot-readable Room Stage, while phone becomes a one-thumb Tactile Remote paired to it.',
-    optimizes: 'Living-room and Peloton training at distance with sweat-proof one-thumb control.',
-    givesUp: 'Layout parity between devices and browsing the full outline on phone.',
+      'Pair a 6-foot-readable machined titanium Room Stage (3D protractor floor, stroboscopic velocity ticks, HR corridor) with a physical-instrument phone remote.',
+    optimizes:
+      'Across-the-room legibility during Peloton or floor sets and blind-friendly thumb control.',
+    givesUp:
+      'Daylight softness; its high-contrast industrial aesthetic feels athletic and intense.',
   },
   {
     key: 'c',
-    heading: 'C: Kind Companion',
+    heading: 'C: Atmospheric Zone Stage',
     thesis:
-      'Lead with a humane daily check-in and elevate the earned Short-Session Pass into the hero ritual before committing to the session.',
-    optimizes: 'Sustainable daily habit on low-energy or sore days with shared household warmth.',
-    givesUp: 'Immediate full-stage spectacle; the figure sits second to the check-in.',
+      'Let physiological state light the room: Zone-2 jade or Short-Pass warm ember horizon light rim-lights the athlete and pulses floor breath rings.',
+    optimizes:
+      'Peripheral zone awareness from across the room and guilt-free Short-Pass habit sustainability.',
+    givesUp: 'Bright daylight contrast; relies on nocturnal atmospheric glow.',
   },
 ];
 
@@ -121,7 +125,7 @@ function renderSection(h: Html.H<never>, spec: SectionSpec) {
           .children(
             h.figcaption
               .class('text-caption text-fg-muted tabular-nums')
-              .children(`${spec.heading} · Desktop (1024 px)`),
+              .children(`${spec.heading} · Desktop / Room Stage (1024 px)`),
             renderFrame(h, spec.key, 'desktop', 'default'),
           ),
       ),
@@ -158,18 +162,18 @@ export const WorkoutTodayProposal = Html.component({
         h.header
           .class('flex max-w-xl flex-col gap-2')
           .children(
-            Typography.h1(h).children('Workout Today · Design proposal'),
+            Typography.h1(h).children('Workout Today · Art-Directed Stage Proposal'),
             Typography.muted(h).children(
-              'Compare Today against three directions built on the shared design system and live 3D mannequin, at 390 px phone and 1024 px desktop widths.',
+              'Stepping outside starter SaaS tokens: compare Today against three unified Kinetic Studio + Room Stage art directions.',
             ),
           ),
         ...SECTIONS.map((spec) => renderSection(h, spec)),
         h.footer
           .class('flex max-w-xl flex-col gap-2 pb-12')
           .children(
-            Typography.h2(h).children('Which direction: A, B or C?'),
+            Typography.h2(h).children('Which art direction: A, B or C?'),
             Typography.muted(h).children(
-              'Reply with one letter, or combine pieces such as “A, with B’s room stage handoff and C’s short-pass check-in”.',
+              'Reply with a letter, or blend elements such as “A’s sunlit studio for daytime + C’s zone-lit aura at night, with B’s remote”.',
             ),
           ),
       ),
