@@ -66,6 +66,7 @@ const UNIFORM_NAMES: ReadonlyArray<string> = [
   'uBellAxis[0]',
   'uBodyCenter',
   'uBodyBoundR',
+  'uBikeState',
   'uMuscleLegs',
   'uMuscleTrunk',
   'uMuscleUpper',
@@ -75,6 +76,13 @@ const UNIFORM_NAMES: ReadonlyArray<string> = [
 ];
 
 const glProgramCache = new WeakMap<WebGL2RenderingContext, CachedGlProgram | null>();
+
+export function isSoftwareWebGl(gl: WebGL2RenderingContext): boolean {
+  const base = String(gl.getParameter(gl.RENDERER) ?? '');
+  const dbg = gl.getExtension('WEBGL_debug_renderer_info');
+  const unmasked = dbg ? String(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) ?? '') : '';
+  return /swiftshader|llvmpipe|software|basic render/iu.test(`${base} ${unmasked}`);
+}
 
 function compileShader(
   gl: WebGL2RenderingContext,
@@ -156,6 +164,15 @@ function uploadPoseAndBounds(
     minZ = Math.min(minZ, pt[2]);
     maxZ = Math.max(maxZ, pt[2]);
   }
+  const bikeProp = scene?.props.find((item) => item.type === 'stationary_bike');
+  if (bikeProp !== undefined) {
+    minX = Math.min(minX, -0.48);
+    maxX = Math.max(maxX, 0.68);
+    minY = Math.min(minY, 0);
+    maxY = Math.max(maxY, 1.12);
+    minZ = Math.min(minZ, -0.3);
+    maxZ = Math.max(maxZ, 0.3);
+  }
 
   const spineVec = Vec.sub(pose.chest, pose.pelvis);
   const spineLen = Math.max(0.35, Vec.length(spineVec));
@@ -218,6 +235,15 @@ function uploadPoseAndBounds(
   }
   if (bellALoc) {
     gl.uniform4fv(bellALoc, props.axes);
+  }
+  const bikeLoc = u.get('uBikeState');
+  if (bikeLoc) {
+    if (bikeProp === undefined) {
+      gl.uniform4f(bikeLoc, 0, 0, 0, 0);
+    } else {
+      const geom = Skeleton.RIDER.geometry;
+      gl.uniform4f(bikeLoc, geom.saddleX, geom.saddleTop, bikeProp.crank, 1);
+    }
   }
 }
 

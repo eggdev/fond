@@ -228,12 +228,41 @@ function formatFeelCue(
   return `Feel: ${capitalizeFirst(primary.label)} & ${secLabel}`;
 }
 
+function evaluateCyclingActivation(pose: Pose, crank: number): MuscleActivationProfile {
+  const downR = Vec.clamp(0.28 + 0.72 * Math.max(0, Math.sin(crank)), 0, 1);
+  const downL = Vec.clamp(0.28 + 0.72 * Math.max(0, Math.sin(crank + Math.PI)), 0, 1);
+  const sweepR = Vec.clamp(0.18 + 0.52 * Math.max(0, -Math.cos(crank)), 0, 1);
+  const sweepL = Vec.clamp(0.18 + 0.52 * Math.max(0, -Math.cos(crank + Math.PI)), 0, 1);
+  const standingClimb01 = smoothstep(0.92, 1.04, pose.pelvis[1]);
+  const gluteR = Vec.clamp(downR * (0.76 + 0.24 * standingClimb01), 0, 1);
+  const gluteL = Vec.clamp(downL * (0.76 + 0.24 * standingClimb01), 0, 1);
+  const core = Vec.clamp(0.2 + 0.34 * standingClimb01, 0, 1);
+  const legs: readonly [number, number, number, number] = [downL, downR, sweepL, sweepR];
+  const trunk: readonly [number, number, number, number] = [
+    gluteL,
+    gluteR,
+    0.18 + 0.2 * standingClimb01,
+    core,
+  ];
+  const upper: readonly [number, number, number, number] = [0.1, 0.1, 0.08, 0.08];
+  return {
+    legs,
+    trunk,
+    upper,
+    feelLabel: 'Feel: Quads & glutes',
+  };
+}
+
 export function evaluateMuscleActivation(
   pose: Pose,
   prevPose: Pose,
   scene: PropScene | null,
   dtS = 0.035,
 ): MuscleActivationProfile {
+  const bikeProp = scene?.props.find((item) => item.type === 'stationary_bike');
+  if (bikeProp !== undefined) {
+    return evaluateCyclingActivation(pose, bikeProp.crank);
+  }
   const basis = computeTorsoBasis(pose);
   const seated01 = smoothstep(0.34, 0.16, pose.pelvis[1]);
   const standing01 = 1 - seated01;

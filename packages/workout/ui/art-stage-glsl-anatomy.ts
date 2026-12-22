@@ -1,12 +1,5 @@
 /**
  * GLSL 300 es Signed Distance Field (SDF) anatomical athlete & prop sculpture.
- *
- * Joint index mapping in `uJoints[17]`:
- * 0: pelvis, 1: chest, 2: head,
- * 3: shoulder_l, 4: elbow_l, 5: hand_l,
- * 6: shoulder_r, 7: elbow_r, 8: hand_r,
- * 9: hip_l, 10: knee_l, 11: ankle_l, 12: toe_l,
- * 13: hip_r, 14: knee_r, 15: ankle_r, 16: toe_r
  */
 export const GLSL_ANATOMY_SDF = `
 const float MAT_NONE = 0.0;
@@ -41,6 +34,7 @@ uniform vec4 uBellAxis[2];
 
 uniform vec3 uBodyCenter;
 uniform float uBodyBoundR;
+uniform vec4 uBikeState;
 
 // 12-channel live biomechanical muscle activation (0..1):
 // uMuscleLegs  = [quadL, quadR, hamL, hamR]
@@ -89,6 +83,67 @@ float sdEllipsoid(vec3 p, vec3 r) {
   float k0 = length(p / r);
   float k1 = length(p / (r * r));
   return k0 * (k0 - 1.0) / max(k1, 1e-5);
+}
+
+float sdDiscZ(vec3 p, vec3 c, float radius, float halfWidth) {
+  vec3 q = p - c;
+  vec2 d = abs(vec2(length(q.xy), q.z)) - vec2(radius, halfWidth);
+  return min(max(d.x, d.y), 0.0) + length(max(d, 0.0)) - 0.004;
+}
+
+vec2 sdStationaryBike(vec3 p) {
+  if (uBikeState.w < 0.5) {
+    return vec2(1e5, MAT_NONE);
+  }
+  float saddleX = uBikeState.x;
+  float saddleTop = uBikeState.y;
+  float theta = uBikeState.z;
+
+  float dBase = sdCapsule(p, vec3(-0.45, 0.028, 0.0), vec3(0.63, 0.028, 0.0), 0.022);
+  float dFootRear = sdCapsule(p, vec3(-0.45, 0.024, -0.26), vec3(-0.45, 0.024, 0.26), 0.020);
+  float dFootFront = sdCapsule(p, vec3(0.63, 0.024, -0.26), vec3(0.63, 0.024, 0.26), 0.020);
+  float dFrame = smin(dBase, min(dFootRear, dFootFront), 0.014);
+
+  float dStay = sdCapsule(p, vec3(-0.37, 0.04, 0.0), vec3(0.03, 0.36, 0.0), 0.023);
+  float dSeatPost = sdCapsule(
+    p,
+    vec3(0.05, 0.30, 0.0),
+    vec3(saddleX + 0.02, saddleTop - 0.032, 0.0),
+    0.019
+  );
+  float dDownTube = sdCapsule(p, vec3(0.03, 0.36, 0.0), vec3(0.45, 0.62, 0.0), 0.026);
+  float dHeadTube = sdCapsule(p, vec3(0.57, 0.04, 0.0), vec3(0.32, 0.84, 0.0), 0.023);
+  dFrame = smin(dFrame, smin(min(dStay, dSeatPost), min(dDownTube, dHeadTube), 0.020), 0.016);
+
+  float dSaddle = sdTaperedCapsule(
+    p,
+    vec3(saddleX - 0.11, saddleTop - 0.024, 0.0),
+    vec3(saddleX + 0.11, saddleTop - 0.018, 0.0),
+    0.048,
+    0.022
+  );
+  dSaddle = smax(dSaddle, abs(p.y - (saddleTop - 0.022)) - 0.026, 0.008);
+  float dCrankHub = sdDiscZ(p, vec3(0.05, 0.30, 0.0), 0.082, 0.028);
+  float dIron = min(min(dFrame, dSaddle), dCrankHub);
+
+  float dFlywheel = sdDiscZ(p, vec3(0.41, 0.42, 0.0), 0.205, 0.015);
+  float dStem = sdCapsule(p, vec3(0.32, 0.84, 0.0), vec3(0.36, 0.99, 0.0), 0.017);
+  float dBarCross = sdCapsule(p, vec3(0.36, 1.00, -0.20), vec3(0.36, 1.00, 0.20), 0.016);
+  float dHornL = sdCapsule(p, vec3(0.36, 1.00, -0.20), vec3(0.65, 1.08, -0.23), 0.015);
+  float dHornR = sdCapsule(p, vec3(0.36, 1.00, 0.20), vec3(0.65, 1.08, 0.23), 0.015);
+  float dBars = smin(dStem, smin(dBarCross, min(dHornL, dHornR), 0.014), 0.014);
+
+  vec2 pr = vec2(0.05 + 0.17 * sin(theta), 0.30 + 0.17 * cos(theta));
+  vec2 pl = vec2(0.05 - 0.17 * sin(theta), 0.30 - 0.17 * cos(theta));
+  float dCrankR = sdCapsule(p, vec3(0.05, 0.30, 0.075), vec3(pr, 0.075), 0.013);
+  float dCrankL = sdCapsule(p, vec3(0.05, 0.30, -0.075), vec3(pl, -0.075), 0.013);
+  float dPedalR = sdCapsule(p, vec3(pr.x - 0.045, pr.y, 0.075), vec3(pr.x + 0.045, pr.y, 0.135), 0.014);
+  float dPedalL = sdCapsule(p, vec3(pl.x - 0.045, pl.y, -0.075), vec3(pl.x + 0.045, pl.y, -0.135), 0.014);
+  float dSteel = min(min(dFlywheel, dBars), min(min(dCrankR, dCrankL), min(dPedalR, dPedalL)));
+
+  float dKnob = sdCapsule(p, vec3(0.38, 0.65, 0.0), vec3(0.41, 0.72, 0.0), 0.022);
+  vec2 best = dIron < dSteel ? vec2(dIron, MAT_IRON) : vec2(dSteel, MAT_STEEL);
+  return dKnob < best.x ? vec2(dKnob, MAT_BAND) : best;
 }
 
 float sdTorsoAndHead(vec3 p) {
@@ -307,6 +362,10 @@ vec2 mapScene(vec3 p) {
   vec2 prop1 = sdSingleProp(p, uBellCenter[1], uBellHandle[1], uBellAxis[1]);
   if (prop1.x < res.x) {
     res = prop1;
+  }
+  vec2 bike = sdStationaryBike(p);
+  if (bike.x < res.x) {
+    res = bike;
   }
   return res;
 }

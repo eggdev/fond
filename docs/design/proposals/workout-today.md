@@ -1,6 +1,6 @@
 ---
 title: Workout Today art-directed stage
-status: adopted
+status: current
 date: 2026-12-22
 issue: FOND-1000
 screen: features/workout/web/today-view.ts

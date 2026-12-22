@@ -5,17 +5,10 @@ import { separator as uiSeparator } from '@repo/design-system/ui/web/separator';
 import * as WebSidebar from '@repo/design-system/ui/web/sidebar';
 import * as stylex from '@stylexjs/stylex';
 import { Schema } from 'effect';
-import { Component, UiSchema } from 'effect/ui';
+import { UiSchema } from 'effect/ui';
 import { Html } from 'effect/ui/html';
 
 import { gallerySamples } from '@/src/gallery-samples';
-
-const ProposalWorkoutToday = import.meta.env.DEV
-  ? Component.lazy('ProposalWorkoutToday', async () => {
-      const mod = await import('@/src/proposals/workout-today');
-      return mod.WorkoutTodayProposal;
-    })
-  : undefined;
 
 const styles = stylex.create({
   sampleStage: { width: 960, maxWidth: '100%' },
@@ -216,9 +209,6 @@ const demos = {
 const hasDemo = (name: string): name is keyof typeof demos => Object.hasOwn(demos, name);
 
 function gallery<M>(h: Html.H<M>, name?: string) {
-  if (name === 'proposal-workout-today' && ProposalWorkoutToday !== undefined) {
-    return ProposalWorkoutToday(h, { key: name, props: {} });
-  }
   const demo = name && hasDemo(name) ? demos[name] : undefined;
   return h.main.class(stylex.props(styles.stage).className).children(
     name === undefined
