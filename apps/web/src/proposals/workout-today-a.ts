@@ -1,19 +1,17 @@
 import { badge } from '@repo/design-system/ui/web/badge';
 import { button } from '@repo/design-system/ui/web/button';
 import * as WebCard from '@repo/design-system/ui/web/card';
-import { emptyState } from '@repo/design-system/ui/web/empty-state';
 import { field } from '@repo/design-system/ui/web/field';
 import { icon } from '@repo/design-system/ui/web/icon';
 import { input } from '@repo/design-system/ui/web/input';
 import { separator } from '@repo/design-system/ui/web/separator';
-import { skeleton } from '@repo/design-system/ui/web/skeleton';
 import * as StatusIndicator from '@repo/design-system/ui/web/status-indicator';
 import { toggleGroup } from '@repo/design-system/ui/web/toggle-group';
 import * as Typography from '@repo/design-system/ui/web/typography';
 import { Schema } from 'effect';
 import { UiSchema } from 'effect/ui';
 import { Html } from 'effect/ui/html';
-import { Lock, Play, SlidersHorizontal, Sparkles, Tv, Zap } from 'lucide';
+import { Moon, Play, SlidersHorizontal, Sun, Tv, Zap } from 'lucide';
 
 import * as Data from '@/src/proposals/workout-today-data';
 
@@ -22,6 +20,7 @@ const Message = UiSchema.TaggedEnum({
   ToggledAdjust: {},
   ToggledShortPass: {},
   ToggledSlowMo: {},
+  ToggledLocalScheme: { currentDark: Schema.Boolean },
   UpdatedNote: { text: Schema.String },
   Noop: {},
 });
@@ -168,84 +167,214 @@ function renderSunlitAdjustCard(
   );
 }
 
-function renderSunlitStateFallback(
-  h: Html.H<typeof Message.Type>,
-  width: Data.ProposalWidth,
-  state: Data.ProposalState,
-) {
-  if (state === 'loading') {
-    if (width === 'desktop') {
-      return h.div
-        .attrs({ role: 'status', 'aria-label': 'Loading today’s workout' })
-        .class('grid grid-cols-12 gap-6 p-6')
-        .children(
-          h.div.class('col-span-8').children(skeleton(h, { height: 132 })),
+type StepItem = (typeof Data.SAMPLE_STEPS)[number];
+
+type StudioLayoutArgs = {
+  readonly studioTheme: Data.StudioThemeName;
+  readonly isDark: boolean;
+  readonly state: Data.ProposalState;
+  readonly idx: number;
+  readonly steps: ReadonlyArray<StepItem>;
+  readonly current: StepItem | undefined;
+  readonly next: StepItem | null;
+  readonly mins: number;
+  readonly showAdjust: boolean;
+  readonly slowMo: boolean;
+  readonly usingShortPass: boolean;
+  readonly note: string;
+};
+
+function renderPrimaryRow(h: Html.H<typeof Message.Type>, args: StudioLayoutArgs) {
+  return h.div.class('flex items-center gap-2').children(
+    h.div.class('min-w-0 flex-1').children(
+      button(h, {
+        label: args.usingShortPass ? 'Start 12m studio flow' : 'Start studio session',
+        variant: 'primary',
+        icon: Play,
+        className: 'w-full tabular-nums',
+        onPress: Message.Noop(),
+      }),
+    ),
+    button(h, {
+      variant: 'secondary',
+      size: 'icon',
+      icon: args.isDark ? Sun : Moon,
+      accessibleName: args.isDark ? 'Switch to light studio' : 'Switch to dark studio',
+      onPress: Message.ToggledLocalScheme({ currentDark: args.isDark }),
+    }),
+    button(h, {
+      variant: 'secondary',
+      size: 'icon',
+      icon: SlidersHorizontal,
+      accessibleName: 'Adapt today’s workout',
+      onPress: Message.ToggledAdjust(),
+    }).attr('aria-expanded', args.showAdjust ? 'true' : 'false'),
+  );
+}
+
+function renderDirectionADesktop(h: Html.H<typeof Message.Type>, args: StudioLayoutArgs) {
+  return Data.proposalFrame(h, {
+    width: 'desktop',
+    studioTheme: args.studioTheme,
+    children: h.div.class('grid grid-cols-12 items-stretch').children(
+      h.div.class('relative col-span-8 flex flex-col border-r border-line').children(
+        args.current !== undefined &&
+          Data.artDirectedStageCanvas(h, {
+            step: args.current,
+            nextStep: args.next,
+            variant: 'sunlit',
+            darkMode: args.isDark,
+            heightClass: 'h-112',
+            slowMo: args.slowMo,
+            onToggleSlowMo: Message.ToggledSlowMo(),
+            rounded: false,
+          }),
+        h.div
+          .class(
+            'pointer-events-none absolute top-5 right-5 left-5 flex items-center justify-between gap-3',
+          )
+          .children(
+            h.div
+              .class(
+                'flex items-center gap-2 rounded-pill border border-line bg-surface-raised px-3 py-1.5 text-caption text-fg shadow-card',
+              )
+              .children(
+                StatusIndicator.statusIndicator(h, {
+                  status: 'online',
+                  pulse: true,
+                  size: 'sm',
+                }),
+                icon(h, { icon: Tv, size: 14 }),
+                h.span.children(`${Data.SAMPLE_WORKOUT.roomDeviceName} · Room stage`),
+              ),
+            badge(h, {
+              variant: 'info',
+              label: Data.SAMPLE_HR.zoneLabel,
+              className: 'tabular-nums',
+            }),
+          ),
+        args.current !== undefined &&
           h.div
-            .class('col-span-4 flex flex-col justify-between gap-4')
+            .class(
+              'flex items-center justify-between gap-4 border-t border-line bg-surface px-6 py-3.5',
+            )
             .children(
-              skeleton(h, { height: 24 }),
-              skeleton(h, { height: 28 }),
-              skeleton(h, { height: 16 }),
-              skeleton(h, { height: 12 }),
+              h.div
+                .class('min-w-0 flex-1')
+                .children(
+                  h.div
+                    .class('text-caption font-medium text-accent-text tabular-nums')
+                    .children(`0${args.idx + 1} / 0${args.steps.length} · ${args.current.title}`),
+                  Typography.muted(h).children(args.current.cues[0] ?? args.current.audio.introCue),
+                ),
+              args.next !== null &&
+                h.div
+                  .class('shrink-0 text-right')
+                  .children(
+                    h.div.class('text-caption text-fg-muted').children('Rear stage · Up next'),
+                    h.div.class('text-label font-medium text-fg').children(args.next.title),
+                  ),
             ),
-        );
-    }
-    return h.div
-      .attrs({ role: 'status', 'aria-label': 'Loading today’s workout' })
-      .class('flex flex-col gap-4 p-5')
-      .children(
-        skeleton(h, { height: 12 }),
-        skeleton(h, { height: 76 }),
-        skeleton(h, { height: 20 }),
-        skeleton(h, { height: 12 }),
-      );
-  }
-  if (state === 'empty') {
-    return h.div.class('p-6').children(
-      emptyState(h, {
-        title: Data.PROPOSAL_COPY.emptyTitle,
-        description: Data.PROPOSAL_COPY.emptyBody,
-        action: button(h, {
-          label: 'Build session',
-          variant: 'secondary',
-          size: 'sm',
-          icon: Sparkles,
-          onPress: Message.Noop(),
-        }),
-      }),
-    );
-  }
-  if (state === 'error') {
-    return h.div.class('p-6').children(
-      emptyState(h, {
-        tone: 'error',
-        title: Data.PROPOSAL_COPY.loadErrorTitle,
-        description: Data.PROPOSAL_COPY.loadErrorBody,
-        action: button(h, {
-          label: 'Retry loading',
-          variant: 'secondary',
-          size: 'sm',
-          onPress: Message.Noop(),
-        }),
-      }),
-    );
-  }
-  if (state === 'no-access') {
-    return h.div.class('p-6').children(
-      emptyState(h, {
-        icon: icon(h, { icon: Lock, size: 24 }),
-        title: Data.PROPOSAL_COPY.noAccessTitle,
-        description: Data.PROPOSAL_COPY.noAccessBody,
-        action: button(h, {
-          label: 'Switch space',
-          variant: 'secondary',
-          size: 'sm',
-          onPress: Message.Noop(),
-        }),
-      }),
-    );
-  }
-  return null;
+      ),
+      h.div.class('col-span-4 flex flex-col justify-between gap-5 p-6').children(
+        h.div.class('flex flex-col gap-4').children(
+          h.div.class('flex items-center justify-between gap-2').children(
+            badge(h, {
+              variant: 'success-light',
+              label: Data.SAMPLE_HR.readinessLabel,
+            }),
+            Typography.muted(h, { className: 'tabular-nums' }).children(
+              `${args.mins} min · ${Data.SAMPLE_WORKOUT.streakConsecutive}d streak`,
+            ),
+          ),
+          Typography.h1(h).children(Data.SAMPLE_WORKOUT.title),
+          args.current !== undefined &&
+            h.div
+              .class('flex items-baseline justify-between gap-3 pt-1')
+              .children(
+                h.span
+                  .class('text-hero font-semibold tracking-display text-fg tabular-nums')
+                  .children(Data.formatHeroMetric(args.current)),
+                h.span
+                  .class('text-label text-fg-muted tabular-nums')
+                  .children(Data.formatStepLoad(args.current)),
+              ),
+          separator(h),
+          renderPhaseTimelineRibbon(h, 'desktop', args.state, args.idx, args.steps),
+        ),
+        h.div
+          .class('flex flex-col gap-3.5')
+          .children(
+            renderShortPassTokenBar(h, args.usingShortPass),
+            args.showAdjust && renderSunlitAdjustCard(h, 'desktop', args.state, args.note),
+            renderPrimaryRow(h, args),
+          ),
+      ),
+    ),
+  });
+}
+
+function renderDirectionAPhone(h: Html.H<typeof Message.Type>, args: StudioLayoutArgs) {
+  return Data.proposalFrame(h, {
+    width: 'phone',
+    studioTheme: args.studioTheme,
+    children: h.div.class('flex flex-col').children(
+      h.div.class('relative').children(
+        args.current !== undefined &&
+          Data.artDirectedStageCanvas(h, {
+            step: args.current,
+            variant: 'sunlit',
+            darkMode: args.isDark,
+            heightClass: 'h-68',
+            slowMo: args.slowMo,
+            onToggleSlowMo: Message.ToggledSlowMo(),
+            rounded: false,
+          }),
+        h.div
+          .class(
+            'pointer-events-none absolute top-3.5 right-3.5 left-3.5 flex items-center justify-between gap-2',
+          )
+          .children(
+            badge(h, { variant: 'success-light', label: Data.SAMPLE_HR.readinessLabel }),
+            h.div
+              .class(
+                'flex items-center gap-1.5 rounded-pill border border-line bg-surface-raised px-2.5 py-1 text-caption text-fg shadow-card tabular-nums',
+              )
+              .children(
+                icon(h, { icon: Tv, size: 13 }),
+                h.span.children(`${args.mins}m · Stage ready`),
+              ),
+          ),
+      ),
+      h.div
+        .class('flex flex-col gap-4 border-t border-line p-5')
+        .children(
+          h.div
+            .class('flex items-end justify-between gap-3')
+            .children(
+              h.div
+                .class('min-w-0 flex-1')
+                .children(
+                  Typography.h1(h).children(Data.SAMPLE_WORKOUT.title),
+                  args.current !== undefined &&
+                    Typography.muted(h, { className: 'tabular-nums' }).children(
+                      `${args.current.title} · ${Data.formatStepLoad(args.current, true)}`,
+                    ),
+                ),
+              args.current !== undefined &&
+                h.span
+                  .class(
+                    'shrink-0 text-display font-semibold tracking-display text-fg tabular-nums',
+                  )
+                  .children(Data.formatHeroMetric(args.current)),
+            ),
+          renderPhaseTimelineRibbon(h, 'phone', args.state, args.idx, args.steps),
+          renderPrimaryRow(h, args),
+          args.showAdjust && renderSunlitAdjustCard(h, 'phone', args.state, args.note),
+          renderShortPassTokenBar(h, args.usingShortPass),
+        ),
+    ),
+  });
 }
 
 export const DirectionAFrame = Html.component({
@@ -253,21 +382,30 @@ export const DirectionAFrame = Html.component({
   props: Schema.Struct({
     width: Schema.Literals(['phone', 'desktop']),
     state: Schema.Literals(['default', 'empty', 'loading', 'error', 'refused', 'no-access']),
+    scheme: Schema.Literals(['light', 'dark']),
+    presetRevision: Schema.Number,
   }),
   model: Schema.Struct({
     stepIndex: Schema.Number,
     adjustOpen: Schema.Boolean,
     usingShortPass: Schema.Boolean,
     slowMo: Schema.Boolean,
+    localScheme: Schema.NullOr(
+      Schema.Struct({
+        revision: Schema.Number,
+        scheme: Schema.Literals(['light', 'dark']),
+      }),
+    ),
     note: Schema.String,
   }),
   message: Message,
 }).make({
   init: ($) => ({
     stepIndex: 1,
-    adjustOpen: false,
+    adjustOpen: $.props.state === 'refused',
     usingShortPass: false,
     slowMo: false,
+    localScheme: null,
     note: $.props.state === 'refused' ? Data.PROPOSAL_COPY.refusedInput : '',
   }),
   update: {
@@ -275,15 +413,34 @@ export const DirectionAFrame = Html.component({
     ToggledAdjust: ($) => $.evolve({ adjustOpen: !$.model.adjustOpen }),
     ToggledShortPass: ($) => $.evolve({ usingShortPass: !$.model.usingShortPass }),
     ToggledSlowMo: ($) => $.evolve({ slowMo: !$.model.slowMo }),
+    ToggledLocalScheme: ($, { currentDark }) =>
+      $.evolve({
+        localScheme: {
+          revision: $.props.presetRevision,
+          scheme: currentDark ? 'light' : 'dark',
+        },
+      }),
     UpdatedNote: ($, { text }) => $.evolve({ note: text }),
     Noop: ($) => $.model,
   },
   view: (h, model) => {
-    const fallback = renderSunlitStateFallback(h, h.props.width, h.props.state);
+    const activeScheme =
+      model.localScheme?.revision === h.props.presetRevision
+        ? model.localScheme.scheme
+        : h.props.scheme;
+    const isDark = activeScheme === 'dark';
+    const studioTheme: Data.StudioThemeName = isDark ? 'nocturne' : 'sunlit';
+
+    const fallback = Data.renderStudioStateFallback(
+      h,
+      h.props.width,
+      h.props.state,
+      Message.Noop(),
+    );
     if (fallback !== null) {
       return Data.proposalFrame(h, {
         width: h.props.width,
-        studioTheme: 'sunlit',
+        studioTheme,
         children: fallback,
       });
     }
@@ -295,187 +452,25 @@ export const DirectionAFrame = Html.component({
     const mins = model.usingShortPass
       ? Data.SAMPLE_WORKOUT.shortPassMinutes
       : Data.SAMPLE_WORKOUT.durationMinutes;
-    const showAdjust = model.adjustOpen || h.props.state === 'refused';
-    const isDesktop = h.props.width === 'desktop';
+    const showAdjust = model.adjustOpen;
 
-    const primaryRow = h.div.class('flex items-center gap-2').children(
-      h.div.class('min-w-0 flex-1').children(
-        button(h, {
-          label: model.usingShortPass ? 'Start 12m studio flow' : 'Start studio session',
-          variant: 'primary',
-          icon: Play,
-          className: 'w-full tabular-nums',
-          onPress: Message.Noop(),
-        }),
-      ),
-      button(h, {
-        variant: 'secondary',
-        size: 'icon',
-        icon: SlidersHorizontal,
-        accessibleName: 'Adapt today’s workout',
-        onPress: Message.ToggledAdjust(),
-      }).attr('aria-expanded', showAdjust ? 'true' : 'false'),
-    );
+    const layoutArgs: StudioLayoutArgs = {
+      studioTheme,
+      isDark,
+      state: h.props.state,
+      idx,
+      steps,
+      current,
+      next,
+      mins,
+      showAdjust,
+      slowMo: model.slowMo,
+      usingShortPass: model.usingShortPass,
+      note: model.note,
+    };
 
-    if (isDesktop) {
-      return Data.proposalFrame(h, {
-        width: 'desktop',
-        studioTheme: 'sunlit',
-        children: h.div.class('grid grid-cols-12 items-stretch').children(
-          h.div.class('relative col-span-8 flex flex-col border-r border-line').children(
-            current !== undefined &&
-              Data.artDirectedStageCanvas(h, {
-                step: current,
-                nextStep: next,
-                variant: 'sunlit',
-                heightClass: 'h-112',
-                slowMo: model.slowMo,
-                onToggleSlowMo: Message.ToggledSlowMo(),
-                rounded: false,
-              }),
-            h.div
-              .class(
-                'pointer-events-none absolute top-5 right-5 left-5 flex items-center justify-between gap-3',
-              )
-              .children(
-                h.div
-                  .class(
-                    'flex items-center gap-2 rounded-pill border border-line bg-surface-raised px-3 py-1.5 text-caption text-fg shadow-card',
-                  )
-                  .children(
-                    StatusIndicator.statusIndicator(h, {
-                      status: 'online',
-                      pulse: true,
-                      size: 'sm',
-                    }),
-                    icon(h, { icon: Tv, size: 14 }),
-                    h.span.children(`${Data.SAMPLE_WORKOUT.roomDeviceName} · Room stage`),
-                  ),
-                badge(h, {
-                  variant: 'info',
-                  label: Data.SAMPLE_HR.zoneLabel,
-                  className: 'tabular-nums',
-                }),
-              ),
-            current !== undefined &&
-              h.div
-                .class(
-                  'flex items-center justify-between gap-4 border-t border-line bg-surface px-6 py-3.5',
-                )
-                .children(
-                  h.div
-                    .class('min-w-0 flex-1')
-                    .children(
-                      h.div
-                        .class('text-caption font-medium text-accent-text tabular-nums')
-                        .children(`0${idx + 1} / 0${steps.length} · ${current.title}`),
-                      Typography.muted(h).children(current.cues[0] ?? current.audio.introCue),
-                    ),
-                  next !== null &&
-                    h.div
-                      .class('shrink-0 text-right')
-                      .children(
-                        h.div.class('text-caption text-fg-muted').children('Rear stage · Up next'),
-                        h.div.class('text-label font-medium text-fg').children(next.title),
-                      ),
-                ),
-          ),
-          h.div.class('col-span-4 flex flex-col justify-between gap-5 p-6').children(
-            h.div.class('flex flex-col gap-4').children(
-              h.div.class('flex items-center justify-between gap-2').children(
-                badge(h, {
-                  variant: 'success-light',
-                  label: Data.SAMPLE_HR.readinessLabel,
-                }),
-                Typography.muted(h, { className: 'tabular-nums' }).children(
-                  `${mins} min · ${Data.SAMPLE_WORKOUT.streakConsecutive}d streak`,
-                ),
-              ),
-              Typography.h1(h).children(Data.SAMPLE_WORKOUT.title),
-              current !== undefined &&
-                h.div
-                  .class('flex items-baseline justify-between gap-3 pt-1')
-                  .children(
-                    h.span
-                      .class('text-hero font-semibold tracking-display text-fg tabular-nums')
-                      .children(Data.formatHeroMetric(current)),
-                    h.span
-                      .class('text-label text-fg-muted tabular-nums')
-                      .children(Data.formatStepLoad(current)),
-                  ),
-              separator(h),
-              renderPhaseTimelineRibbon(h, 'desktop', h.props.state, idx, steps),
-            ),
-            h.div
-              .class('flex flex-col gap-3.5')
-              .children(
-                renderShortPassTokenBar(h, model.usingShortPass),
-                showAdjust && renderSunlitAdjustCard(h, 'desktop', h.props.state, model.note),
-                primaryRow,
-              ),
-          ),
-        ),
-      });
-    }
-
-    return Data.proposalFrame(h, {
-      width: 'phone',
-      studioTheme: 'sunlit',
-      children: h.div.class('flex flex-col').children(
-        h.div.class('relative').children(
-          current !== undefined &&
-            Data.artDirectedStageCanvas(h, {
-              step: current,
-              variant: 'sunlit',
-              heightClass: 'h-68',
-              slowMo: model.slowMo,
-              onToggleSlowMo: Message.ToggledSlowMo(),
-              rounded: false,
-            }),
-          h.div
-            .class(
-              'pointer-events-none absolute top-3.5 right-3.5 left-3.5 flex items-center justify-between gap-2',
-            )
-            .children(
-              badge(h, { variant: 'success-light', label: Data.SAMPLE_HR.readinessLabel }),
-              h.div
-                .class(
-                  'flex items-center gap-1.5 rounded-pill border border-line bg-surface-raised px-2.5 py-1 text-caption text-fg shadow-card tabular-nums',
-                )
-                .children(
-                  icon(h, { icon: Tv, size: 13 }),
-                  h.span.children(`${mins}m · Stage ready`),
-                ),
-            ),
-        ),
-        h.div
-          .class('flex flex-col gap-4 border-t border-line p-5')
-          .children(
-            h.div
-              .class('flex items-end justify-between gap-3')
-              .children(
-                h.div
-                  .class('min-w-0 flex-1')
-                  .children(
-                    Typography.h1(h).children(Data.SAMPLE_WORKOUT.title),
-                    current !== undefined &&
-                      Typography.muted(h, { className: 'tabular-nums' }).children(
-                        `${current.title} · ${Data.formatStepLoad(current, true)}`,
-                      ),
-                  ),
-                current !== undefined &&
-                  h.span
-                    .class(
-                      'shrink-0 text-display font-semibold tracking-display text-fg tabular-nums',
-                    )
-                    .children(Data.formatHeroMetric(current)),
-              ),
-            renderPhaseTimelineRibbon(h, 'phone', h.props.state, idx, steps),
-            primaryRow,
-            showAdjust && renderSunlitAdjustCard(h, 'phone', h.props.state, model.note),
-            renderShortPassTokenBar(h, model.usingShortPass),
-          ),
-      ),
-    });
+    return h.props.width === 'desktop'
+      ? renderDirectionADesktop(h, layoutArgs)
+      : renderDirectionAPhone(h, layoutArgs);
   },
 });

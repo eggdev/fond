@@ -35,49 +35,116 @@ export type StageProjection = {
   readonly worldToPx: (p: Vec3) => Vec2;
 };
 
-export function resolveThemeColors(variant: ArtStageVariant, warmAura: boolean): StageThemeColors {
-  if (variant === 'sunlit') {
+function resolveSunlitColors(darkMode: boolean): StageThemeColors {
+  if (darkMode) {
     return {
-      skyTop: '#f8f3ea',
-      skyMid: '#eee5d6',
-      floorFill: '#e1d5c2',
-      nearHighlight: '#fffefa',
-      nearCore: '#e7dbc9',
-      nearShadow: '#bba992',
-      farHighlight: '#e4d8c6',
-      farCore: '#cabaa3',
-      farShadow: '#a3937d',
-      rimStroke: 'rgba(54, 40, 28, 0.25)',
+      skyTop: '#0e0c0b',
+      skyMid: '#1d1714',
+      floorFill: '#110e0c',
+      nearHighlight: '#d9b596',
+      nearCore: '#6e523e',
+      nearShadow: '#261b15',
+      farHighlight: '#9e7c62',
+      farCore: '#4a3629',
+      farShadow: '#18120e',
+      rimStroke: 'rgba(242, 129, 92, 0.36)',
       jointDot: null,
-      propHighlight: '#eb7a59',
-      propCore: '#b84322',
-      propShadow: '#631e0b',
-      muscleGlow: 'rgba(196, 72, 35, 0.3)',
-      trailRgb: [184, 67, 34],
-      shadowRgb: [68, 48, 30],
-    };
-  }
-  if (variant === 'chrono') {
-    return {
-      skyTop: '#090a0d',
-      skyMid: '#12161e',
-      floorFill: '#0b0d12',
-      nearHighlight: '#8b97ad',
-      nearCore: '#3e4656',
-      nearShadow: '#191d25',
-      farHighlight: '#555e70',
-      farCore: '#262b36',
-      farShadow: '#12151b',
-      rimStroke: 'rgba(226, 232, 240, 0.36)',
-      jointDot: 'rgba(255, 85, 38, 0.78)',
-      propHighlight: '#ffa387',
-      propCore: '#ff5526',
-      propShadow: '#852006',
-      muscleGlow: 'rgba(255, 85, 38, 0.26)',
-      trailRgb: [255, 85, 38],
+      propHighlight: '#f59b7d',
+      propCore: '#eb6b42',
+      propShadow: '#69230c',
+      muscleGlow: 'rgba(235, 107, 66, 0.32)',
+      trailRgb: [235, 107, 66],
       shadowRgb: [0, 0, 0],
     };
   }
+  return {
+    skyTop: '#f8f3ea',
+    skyMid: '#eee5d6',
+    floorFill: '#e1d5c2',
+    nearHighlight: '#fffefa',
+    nearCore: '#e7dbc9',
+    nearShadow: '#bba992',
+    farHighlight: '#e4d8c6',
+    farCore: '#cabaa3',
+    farShadow: '#a3937d',
+    rimStroke: 'rgba(54, 40, 28, 0.25)',
+    jointDot: null,
+    propHighlight: '#eb7a59',
+    propCore: '#b84322',
+    propShadow: '#631e0b',
+    muscleGlow: 'rgba(196, 72, 35, 0.3)',
+    trailRgb: [184, 67, 34],
+    shadowRgb: [68, 48, 30],
+  };
+}
+
+function resolveChronoColors(darkMode: boolean): StageThemeColors {
+  if (!darkMode) {
+    return {
+      skyTop: '#f1f3f7',
+      skyMid: '#e2e6ef',
+      floorFill: '#d6dce7',
+      nearHighlight: '#9aa5ba',
+      nearCore: '#5c667a',
+      nearShadow: '#343b48',
+      farHighlight: '#7c8699',
+      farCore: '#4b5363',
+      farShadow: '#2a303b',
+      rimStroke: 'rgba(18, 21, 28, 0.24)',
+      jointDot: 'rgba(196, 56, 18, 0.78)',
+      propHighlight: '#eb7856',
+      propCore: '#c43812',
+      propShadow: '#661a05',
+      muscleGlow: 'rgba(196, 56, 18, 0.28)',
+      trailRgb: [196, 56, 18],
+      shadowRgb: [28, 34, 46],
+    };
+  }
+  return {
+    skyTop: '#090a0d',
+    skyMid: '#12161e',
+    floorFill: '#0b0d12',
+    nearHighlight: '#8b97ad',
+    nearCore: '#3e4656',
+    nearShadow: '#191d25',
+    farHighlight: '#555e70',
+    farCore: '#262b36',
+    farShadow: '#12151b',
+    rimStroke: 'rgba(226, 232, 240, 0.36)',
+    jointDot: 'rgba(255, 85, 38, 0.78)',
+    propHighlight: '#ffa387',
+    propCore: '#ff5526',
+    propShadow: '#852006',
+    muscleGlow: 'rgba(255, 85, 38, 0.26)',
+    trailRgb: [255, 85, 38],
+    shadowRgb: [0, 0, 0],
+  };
+}
+
+function resolveAuraLightColors(warmAura: boolean): StageThemeColors {
+  const lightRgb: readonly [number, number, number] = warmAura ? [180, 83, 9] : [13, 112, 86];
+  return {
+    skyTop: warmAura ? '#f5efe4' : '#edf4f1',
+    skyMid: warmAura ? '#e8dcc8' : '#dbe8e3',
+    floorFill: warmAura ? '#dcccb2' : '#cce0d9',
+    nearHighlight: warmAura ? '#fff9ed' : '#f2fbf8',
+    nearCore: warmAura ? '#dfd0b8' : '#bfd8cf',
+    nearShadow: warmAura ? '#a69274' : '#7ea69a',
+    farHighlight: warmAura ? '#d8c8ad' : '#b4cfc6',
+    farCore: warmAura ? '#bba88b' : '#96bab0',
+    farShadow: warmAura ? '#8f7c60' : '#6b9186',
+    rimStroke: warmAura ? 'rgba(154, 74, 6, 0.3)' : 'rgba(13, 112, 86, 0.3)',
+    jointDot: null,
+    propHighlight: warmAura ? '#f59e0b' : '#34d399',
+    propCore: warmAura ? '#9a4a06' : '#0d7056',
+    propShadow: warmAura ? '#5c2b03' : '#064030',
+    muscleGlow: warmAura ? 'rgba(180, 83, 9, 0.26)' : 'rgba(13, 112, 86, 0.24)',
+    trailRgb: lightRgb,
+    shadowRgb: [22, 42, 37],
+  };
+}
+
+function resolveAuraDarkColors(warmAura: boolean): StageThemeColors {
   const auraRgb: readonly [number, number, number] = warmAura ? [245, 158, 11] : [45, 212, 167];
   return {
     skyTop: '#050b0a',
@@ -98,6 +165,20 @@ export function resolveThemeColors(variant: ArtStageVariant, warmAura: boolean):
     trailRgb: auraRgb,
     shadowRgb: [0, 0, 0],
   };
+}
+
+export function resolveThemeColors(
+  variant: ArtStageVariant,
+  warmAura: boolean,
+  darkMode = variant !== 'sunlit',
+): StageThemeColors {
+  if (variant === 'sunlit') {
+    return resolveSunlitColors(darkMode);
+  }
+  if (variant === 'chrono') {
+    return resolveChronoColors(darkMode);
+  }
+  return darkMode ? resolveAuraDarkColors(warmAura) : resolveAuraLightColors(warmAura);
 }
 
 export function buildProjection(
@@ -214,6 +295,7 @@ export function paintBackdropAndFloor(
   colors: StageThemeColors,
   seconds: number,
   groundForce = 0.65,
+  darkMode = variant !== 'sunlit',
 ): void {
   const horizonY = Vec.clamp(proj.floorY - proj.scale * 0.16, h * 0.48, h * 0.84);
   const bgGrad = ctx.createLinearGradient(0, 0, 0, h);
@@ -228,9 +310,9 @@ export function paintBackdropAndFloor(
   if (variant === 'sunlit') {
     ctx.save();
     const beam = ctx.createLinearGradient(w * 0.08, 0, w * 0.76, h * 0.94);
-    beam.addColorStop(0, 'rgba(255, 252, 245, 0.66)');
-    beam.addColorStop(0.64, 'rgba(255, 249, 236, 0.26)');
-    beam.addColorStop(1, 'rgba(255, 249, 236, 0)');
+    beam.addColorStop(0, darkMode ? 'rgba(235, 107, 66, 0.18)' : 'rgba(255, 252, 245, 0.66)');
+    beam.addColorStop(0.64, darkMode ? 'rgba(235, 107, 66, 0.07)' : 'rgba(255, 249, 236, 0.26)');
+    beam.addColorStop(1, 'rgba(0, 0, 0, 0)');
     ctx.fillStyle = beam;
     ctx.beginPath();
     ctx.moveTo(w * 0.02, 0);
@@ -240,7 +322,7 @@ export function paintBackdropAndFloor(
     ctx.closePath();
     ctx.fill();
 
-    ctx.strokeStyle = 'rgba(145, 126, 103, 0.24)';
+    ctx.strokeStyle = darkMode ? 'rgba(235, 215, 195, 0.12)' : 'rgba(145, 126, 103, 0.24)';
     ctx.lineWidth = 1;
     ctx.beginPath();
     ctx.moveTo(0, horizonY);
@@ -255,8 +337,8 @@ export function paintBackdropAndFloor(
       floorCenter[1],
       proj.scale * (1.12 + groundForce * 0.12),
     );
-    pool.addColorStop(0, 'rgba(255, 251, 242, 0.56)');
-    pool.addColorStop(1, 'rgba(255, 251, 242, 0)');
+    pool.addColorStop(0, darkMode ? 'rgba(235, 130, 82, 0.18)' : 'rgba(255, 251, 242, 0.56)');
+    pool.addColorStop(1, 'rgba(0, 0, 0, 0)');
     ctx.fillStyle = pool;
     ctx.fillRect(0, horizonY - 24, w, h - horizonY + 24);
     ctx.restore();

@@ -12,6 +12,14 @@ import { Check, Gauge, Lock, Sparkles } from 'lucide';
 
 export type ProposalWidth = 'phone' | 'desktop';
 export type ProposalState = 'default' | 'empty' | 'loading' | 'error' | 'refused' | 'no-access';
+export type StudioColorScheme = 'light' | 'dark';
+export type StudioThemeName =
+  | 'sunlit'
+  | 'nocturne'
+  | 'chrono'
+  | 'chrono-light'
+  | 'aura'
+  | 'aura-light';
 
 export const SAMPLE_WORKOUT = {
   id: 'proposal-workout-today',
@@ -261,6 +269,7 @@ export function artDirectedStageCanvas<M>(
     readonly step: PlaybackStep;
     readonly nextStep?: PlaybackStep | null;
     readonly variant: ArtStageVariant;
+    readonly darkMode?: boolean;
     readonly heightClass: string;
     readonly warmAura?: boolean;
     readonly paused?: boolean;
@@ -273,6 +282,7 @@ export function artDirectedStageCanvas<M>(
     step,
     nextStep = null,
     variant,
+    darkMode = variant !== 'sunlit',
     heightClass,
     warmAura = false,
     paused = false,
@@ -303,6 +313,7 @@ export function artDirectedStageCanvas<M>(
               side: stageSideFor(step),
               durationS: step.plannedSeconds,
               variant,
+              darkMode,
               warmAura,
               paused,
               speedMultiplier: slowMo ? 0.45 : 1,
@@ -465,7 +476,7 @@ export function proposalFrame<M, R = never>(
   h: Html.H<M>,
   options: {
     readonly width: ProposalWidth;
-    readonly studioTheme?: ArtStageVariant;
+    readonly studioTheme?: StudioThemeName;
     readonly children: View.Input<M, R>;
   },
 ) {

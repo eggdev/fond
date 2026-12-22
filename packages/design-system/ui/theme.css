@@ -516,12 +516,11 @@
   --shadow-button-primary-hover:
     0 0 0 0.0625rem color-mix(in oklch, var(--accent) 70%, transparent),
     0 0.125rem 0.375rem rgb(0 0 0 / 40%), inset 0 0.0625rem 0 rgb(255 255 255 / 12%);
-  --shadow-field-focus:
-    inset 0 0.0625rem 0.125rem rgb(0 0 0 / 10%),
-    0 0 0 0.1875rem color-mix(in oklch, var(--accent) 30%, transparent);
+  --shadow-field-focus: inset 0 0.0625rem 0.125rem rgb(0 0 0 / 10%), 0 0 0 0.125rem var(--focus);
   --shadow-swatch:
     0 0 0 0.0625rem color-mix(in srgb, var(--line) 50%, transparent),
     0 0.0625rem 0.125rem rgb(0 0 0 / 8%);
+  --elevation-focus: 0 0 0 0.125rem var(--focus);
   --shadow-focus: var(--elevation-focus);
   --shadow-ring: 0 0 0 0.125rem var(--focus);
   --shadow-ring-offset: 0 0 0 0.125rem var(--bg), 0 0 0 0.25rem var(--focus);
@@ -529,7 +528,7 @@
   --button-danger-hover: color-mix(in oklab, var(--danger) 90%, transparent);
   --icon-button-danger-hover: color-mix(in oklab, var(--danger) 85%, transparent);
   --field-border-hover: color-mix(in oklab, var(--line) 80%, transparent);
-  --field-border-focus: color-mix(in oklab, var(--accent) 60%, transparent);
+  --field-border-focus: var(--focus);
   --select-hover-border: color-mix(in oklab, var(--fg) 30%, transparent);
   --focus-outline: color-mix(in oklab, var(--focus) 50%, transparent);
   --item-hover: color-mix(in oklab, var(--press) 60%, transparent);
@@ -579,7 +578,133 @@
   --status-idle: #8a5a00;
   --elevation-raised: 0 0.25rem 0.75rem 0 rgb(36 24 12 / 10%);
   --elevation-card: 0 0.125rem 0.5rem rgb(36 24 12 / 6%), 0 0 0 0.0625rem rgb(36 24 12 / 6%);
-  --elevation-focus: 0 0 0 0.1875rem #b8432240;
+}
+
+[data-studio-theme='nocturne'] {
+  color-scheme: dark;
+  --rail: #090807;
+  --bg: #0e0c0b;
+  --glass: #1d1916ef;
+  --selected: #2a231e;
+  --surface: #171412;
+  --surface-raised: #201c19;
+  --panel-tint: #201c1966;
+  --hover: #1e1a17;
+  --press: #27221e;
+  --disabled: #191614;
+  --fg: #f5efe6;
+  --fg-muted: #b5a89a;
+  --disabled-fg: #9c8f81;
+  --card-fg: #f5efe6;
+  --secondary-fg: #d4c8ba;
+  --group-label: #b5a89a;
+  --on-accent: #140d0a;
+  --line: #2d2722;
+  --line-strong: #eb6b42;
+  --focus: #f2815c;
+  --accent: #eb6b42;
+  --accent-hover: #f2815c;
+  --accent-text: #f58c6a;
+  --danger: #e03e2f;
+  --info-tint: #eb6b4224;
+  --info-fg: #ffb399;
+  --success-fill: #057a55;
+  --success-tint: #10b98124;
+  --success-fg: #6ee7b7;
+  --warning-fill: #b45309;
+  --warning-tint: #f59e0b26;
+  --warning-fg: #fcd34d;
+  --error-tint: #b4231833;
+  --error-fg: #fca5a5;
+  --status-online: #34d399;
+}
+
+[data-studio-theme='chrono-light'] {
+  color-scheme: light;
+  --rail: #e3e6ee;
+  --bg: #eef0f4;
+  --glass: #f8f9fcef;
+  --selected: #d5dbe6;
+  --surface: #e3e6ed;
+  --surface-raised: #f8f9fc;
+  --panel-tint: #e3e6ed99;
+  --hover: #dadfe8;
+  --press: #d0d6e1;
+  --disabled: #dfe3ec;
+  --fg: #12151c;
+  --fg-muted: #464d5b;
+  --disabled-fg: #525a69;
+  --card-fg: #12151c;
+  --secondary-fg: #3a404d;
+  --group-label: #464d5b;
+  --on-accent: #ffffff;
+  --line: #c7cdd9;
+  --line-strong: #c43812;
+  --focus: #c43812;
+  --accent: #c43812;
+  --accent-hover: #a82e0d;
+  --accent-text: #ab2f0d;
+  --danger: #b42318;
+  --info-tint: #0284c71c;
+  --info-fg: #075985;
+  --success-fill: #1b6b46;
+  --success-tint: #1b6b461c;
+  --success-fg: #145738;
+  --warning-fill: #9a4a06;
+  --warning-tint: #d9770622;
+  --warning-fg: #7c3a04;
+  --error-tint: #b423181f;
+  --error-fg: #912018;
+  --status-online: #1b6b46;
+  --status-offline: #5a6270;
+  --status-away: #9a4a06;
+  --status-idle: #8a5a00;
+  --elevation-raised: 0 0.25rem 0.75rem 0 rgb(18 21 28 / 10%);
+  --elevation-card: 0 0.125rem 0.5rem rgb(18 21 28 / 6%), 0 0 0 0.0625rem rgb(18 21 28 / 6%);
+}
+
+[data-studio-theme='aura-light'] {
+  color-scheme: light;
+  --rail: #dde9e4;
+  --bg: #ebf2ef;
+  --glass: #f5f9f7ef;
+  --selected: #cfe0da;
+  --surface: #dfeae6;
+  --surface-raised: #f5f9f7;
+  --panel-tint: #dfeae699;
+  --hover: #d5e3de;
+  --press: #cadbd5;
+  --disabled: #dce7e3;
+  --fg: #0e1e1b;
+  --fg-muted: #3c544f;
+  --disabled-fg: #49635d;
+  --card-fg: #0e1e1b;
+  --secondary-fg: #2f4641;
+  --group-label: #3c544f;
+  --on-accent: #f7fdfb;
+  --line: #bfd0ca;
+  --line-strong: #0d7056;
+  --focus: #0d7056;
+  --accent: #0d7056;
+  --accent-hover: #0a5c46;
+  --accent-text: #0a6049;
+  --danger: #b42318;
+  --info-tint: #0d70561c;
+  --info-fg: #0a5844;
+  --success-fill: #0d7056;
+  --success-tint: #0d70561c;
+  --success-fg: #0a5844;
+  --warning-fill: #9a4a06;
+  --warning-tint: #d9770622;
+  --warning-fg: #7c3a04;
+  --error-tint: #b423181f;
+  --error-fg: #912018;
+  --status-online: #0d7056;
+  --status-offline: #4e6660;
+  --status-away: #9a4a06;
+  --status-idle: #8a5a00;
+  --elevation-raised: 0 0.25rem 0.75rem 0 rgb(14 30 27 / 10%);
+  --elevation-card: 0 0.125rem 0.5rem rgb(14 30 27 / 6%), 0 0 0 0.0625rem rgb(14 30 27 / 6%);
 }
 
 [data-studio-theme='chrono'] {
@@ -607,6 +732,7 @@
   --accent: #ff5526;
   --accent-hover: #ff6e45;
   --accent-text: #ff7a54;
+  --danger: #e03e2f;
   --info-tint: #38bdf822;
   --info-fg: #7dd3fc;
   --success-fill: #057a55;
@@ -615,7 +741,8 @@
   --warning-fill: #b45309;
   --warning-tint: #f59e0b26;
   --warning-fg: #fcd34d;
-  --elevation-focus: 0 0 0 0.1875rem #ff552655;
+  --error-tint: #b4231833;
+  --error-fg: #fca5a5;
 }
 
 [data-studio-theme='aura'] {
@@ -643,6 +770,7 @@
   --accent: #2dd4a7;
   --accent-hover: #5eead4;
   --accent-text: #5eead4;
+  --danger: #e03e2f;
   --info-tint: #2dd4a722;
   --info-fg: #6ee7b7;
   --success-fill: #047857;
@@ -651,5 +779,6 @@
   --warning-fill: #b45309;
   --warning-tint: #f59e0b26;
   --warning-fg: #fcd34d;
-  --elevation-focus: 0 0 0 0.1875rem #2dd4a74d;
+  --error-tint: #b4231833;
+  --error-fg: #fca5a5;
 }

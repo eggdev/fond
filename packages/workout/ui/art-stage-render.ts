@@ -25,6 +25,7 @@ export type PaintArtStageOptions = {
   readonly width: number;
   readonly height: number;
   readonly variant: ArtStageVariant;
+  readonly darkMode?: boolean;
   readonly warmAura?: boolean;
   readonly ghostClip?: MotionClip | null;
   readonly ghostFraming?: ClipFraming | null;
@@ -199,6 +200,7 @@ export function paintArtDirectedStage(options: PaintArtStageOptions): MovementPh
     width,
     height,
     variant,
+    darkMode = variant !== 'sunlit',
     warmAura = false,
     ghostClip = null,
     ghostFraming = null,
@@ -206,7 +208,7 @@ export function paintArtDirectedStage(options: PaintArtStageOptions): MovementPh
     transitionProgress = 1,
   } = options;
   const pitch = Skeleton.CAMERA_PITCH;
-  const colors = StageEnv.resolveThemeColors(variant, warmAura);
+  const colors = StageEnv.resolveThemeColors(variant, warmAura, darkMode);
   const sample = StageMotion.evaluateRefinedStageSample(clip, seconds);
   const inTransition = transitionFromPose !== null && transitionProgress < 0.999;
   const pose = inTransition
@@ -225,6 +227,7 @@ export function paintArtDirectedStage(options: PaintArtStageOptions): MovementPh
     colors,
     seconds,
     sample.phase.groundForce,
+    darkMode,
   );
   if (ghostClip !== null && width >= 560) {
     paintGhostSilhouette(

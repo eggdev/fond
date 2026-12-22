@@ -1,11 +1,12 @@
-import type { MotionClip, Pose, StepMode, StepSide } from '@repo/workout/types/mannequin-core';
+import * as StageClips from '@features/workout/model/art-stage-clips';
+import type { CachedArtClip, PreloadSpec } from '@features/workout/model/art-stage-clips';
+import type { Pose } from '@repo/workout/types/mannequin-core';
 import type { ClipFraming } from '@repo/workout/types/mannequin-render';
 import type { ArtStageVariant } from '@repo/workout/ui/art-stage-env';
 import * as StageMotion from '@repo/workout/ui/art-stage-motion';
 import * as ArtStageRender from '@repo/workout/ui/art-stage-render';
-import * as MannequinClips from '@repo/workout/ui/mannequin-clips';
+import * as StageWebGl from '@repo/workout/ui/art-stage-webgl';
 import * as FigureGeometry from '@repo/workout/ui/mannequin-figure-geometry';
-import * as FigureRender from '@repo/workout/ui/mannequin-figure-render';
 import * as Skeleton from '@repo/workout/ui/mannequin-skeleton';
 import * as WorkoutApi from '@repo/workout/ui/workout-api';
 import { Effect, Schema, Stream } from 'effect';
@@ -25,31 +26,21 @@ export const ArtStageMountArgs = {
   side: Schema.Literals(['both', 'alternating', 'left', 'right']),
   durationS: Schema.Number,
   variant: Schema.Literals(['sunlit', 'chrono', 'aura']),
+  darkMode: Schema.Boolean,
   warmAura: Schema.Boolean,
   paused: Schema.Boolean,
   speedMultiplier: Schema.Number,
   preload: Schema.Array(PreloadItemSchema),
 };
 
-type PreloadSpec = {
-  readonly motionId: string;
-  readonly mode: StepMode;
-  readonly side: StepSide;
-  readonly durationS: number;
-};
-
 type ArtMountInput = PreloadSpec & {
   readonly ghostMotionId: string;
   readonly variant: ArtStageVariant;
+  readonly darkMode: boolean;
   readonly warmAura: boolean;
   readonly paused: boolean;
   readonly speedMultiplier: number;
   readonly preload: ReadonlyArray<PreloadSpec>;
-};
-
-type CachedArtClip = {
-  readonly clip: MotionClip;
-  readonly framing: ClipFraming;
 };
 
 type StageTransitionState = {
@@ -61,53 +52,7 @@ type StageTransitionState = {
   readonly durationMs: number;
 };
 
-const artClipCache = new Map<string, CachedArtClip>();
 const TRANSITION_DURATION_MS = 460;
-const HERO_REP_PROGRESS = 0.29;
-
-function cacheKeyFor(motionId: string, mode: StepMode, side: StepSide, durationS: number): string {
-  return `${motionId}:${mode}:${side}:${durationS}`;
-}
-
-function heroElapsedFor(clip: MotionClip): number {
-  return StageMotion.naturalCycleSeconds(clip) * HERO_REP_PROGRESS;
-}
-
-function loadArtClip(
-  api: typeof WorkoutApi.WorkoutApi.Service,
-  motionId: string,
-  mode: StepMode,
-  side: StepSide,
-  durationS: number,
-): Effect.Effect<CachedArtClip | null> {
-  if (!motionId) {
-    return Effect.succeed(null);
-  }
-  const key = cacheKeyFor(motionId, mode, side, durationS);
-  const existing = artClipCache.get(key);
-  if (existing !== undefined) {
-    return Effect.succeed(existing);
-  }
-  return Effect.gen(function* () {
-    const [basePoses, motion] = yield* Effect.all([api.getBasePoses(), api.getMotion(motionId)], {
-      concurrency: 'unbounded',
-    });
-    if (!basePoses || !motion) {
-      return null;
-    }
-    const clip = MannequinClips.createClip(motion, basePoses, {
-      mode,
-      side,
-      durationS: durationS > 0 ? durationS : null,
-    });
-    const entry: CachedArtClip = {
-      clip,
-      framing: FigureRender.computeClipFraming(clip),
-    };
-    artClipCache.set(key, entry);
-    return entry;
-  });
-}
 
 export const artStageCanvasMount = Mount.make(
   'WorkoutArtStageCanvas',
@@ -118,8 +63,16 @@ export const artStageCanvasMount = Mount.make(
         return Component.noop;
       }
       const win = node.ownerDocument.defaultView;
-      const ctx = node.getContext('2d');
-      if (!win || !ctx) {
+      if (!win) {
+        return Component.noop;
+      }
+      const gl = node.getContext('webgl2', {
+        antialias: true,
+        alpha: false,
+        powerPreference: 'high-performance',
+      });
+      const ctx2d = gl === null ? node.getContext('2d') : null;
+      if (!gl && !ctx2d) {
         return Component.noop;
       }
       const api = yield* WorkoutApi.WorkoutApi;
@@ -190,6 +143,63 @@ export const artStageCanvasMount = Mount.make(
         return baseYaw + userYawOffset + parallaxYaw;
       };
 
+      const resolveTransitionFrame = (activeItem: CachedArtClip, nowMs: number) => {
+        if (transition === null) {
+          return { progress: 1, pose: null, framing: activeItem.framing };
+        }
+        const progress = Math.min(
+          1,
+          Math.max(0, (nowMs - transition.startedAtMs) / transition.durationMs),
+        );
+        const pose = transition.fromPose;
+        const framing = StageMotion.lerpFraming(
+          transition.fromFraming,
+          activeItem.framing,
+          progress,
+        );
+        if (progress >= 1) {
+          transition = null;
+        }
+        return { progress, pose, framing };
+      };
+
+      const renderFallback2d = (
+        activeItem: CachedArtClip,
+        framing: ClipFraming | null,
+        seconds: number,
+        yawNow: number,
+        width: number,
+        height: number,
+        dpr: number,
+        transPose: Pose | null,
+        transProgress: number,
+      ) => {
+        if (ctx2d === null) {
+          return null;
+        }
+        ctx2d.save();
+        ctx2d.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx2d.clearRect(0, 0, width, height);
+        const phase = ArtStageRender.paintArtDirectedStage({
+          ctx: ctx2d,
+          clip: activeItem.clip,
+          framing,
+          seconds,
+          yaw: yawNow,
+          width,
+          height,
+          variant: currentArgs.variant,
+          darkMode: currentArgs.darkMode,
+          warmAura: currentArgs.warmAura,
+          ghostClip: ghost?.clip ?? null,
+          ghostFraming: ghost?.framing ?? null,
+          transitionFromPose: transPose,
+          transitionProgress: transProgress,
+        });
+        ctx2d.restore();
+        return phase;
+      };
+
       const drawAt = (seconds: number, nowMs: number) => {
         if (!active || disposed) {
           return;
@@ -205,41 +215,45 @@ export const artStageCanvasMount = Mount.make(
           node.height = pixelH;
         }
 
-        let transProgress = 1;
-        let transPose: Pose | null = null;
-        let framing: ClipFraming | null = active.framing;
-        if (transition !== null) {
-          transProgress = Math.min(
-            1,
-            Math.max(0, (nowMs - transition.startedAtMs) / transition.durationMs),
+        const trans = resolveTransitionFrame(active, nowMs);
+        const yawNow = effectiveYaw(nowMs);
+        const glPhase =
+          gl === null
+            ? null
+            : StageWebGl.paintWebGlArtStage({
+                gl,
+                clip: active.clip,
+                framing: trans.framing,
+                seconds,
+                yaw: yawNow,
+                width,
+                height,
+                dpr,
+                variant: currentArgs.variant,
+                darkMode: currentArgs.darkMode,
+                warmAura: currentArgs.warmAura,
+                ghostClip: ghost?.clip ?? null,
+                ghostFraming: ghost?.framing ?? null,
+                transitionFromPose: trans.pose,
+                transitionProgress: trans.progress,
+              });
+        const phase =
+          glPhase ??
+          renderFallback2d(
+            active,
+            trans.framing,
+            seconds,
+            yawNow,
+            width,
+            height,
+            dpr,
+            trans.pose,
+            trans.progress,
           );
-          transPose = transition.fromPose;
-          framing = StageMotion.lerpFraming(transition.fromFraming, active.framing, transProgress);
-          if (transProgress >= 1) {
-            transition = null;
-          }
+        node.dataset['stageRenderer'] = glPhase === null ? 'canvas2d' : 'webgl2';
+        if (phase !== null) {
+          syncHudTelemetry(phase.phaseLabel, phase.breathCue, phase.repProgress);
         }
-
-        ctx.save();
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        ctx.clearRect(0, 0, width, height);
-        const phase = ArtStageRender.paintArtDirectedStage({
-          ctx,
-          clip: active.clip,
-          framing,
-          seconds,
-          yaw: effectiveYaw(nowMs),
-          width,
-          height,
-          variant: currentArgs.variant,
-          warmAura: currentArgs.warmAura,
-          ghostClip: ghost?.clip ?? null,
-          ghostFraming: ghost?.framing ?? null,
-          transitionFromPose: transPose,
-          transitionProgress: transProgress,
-        });
-        ctx.restore();
-        syncHudTelemetry(phase.phaseLabel, phase.breathCue, phase.repProgress);
       };
 
       const stopLoop = () => {
@@ -266,7 +280,9 @@ export const artStageCanvasMount = Mount.make(
         if (reducedMotionQuery?.matches === true) {
           transition = null;
           parallaxYaw = 0;
-          drawAt(heroElapsedFor(active.clip), nowPerf);
+          yawVelocity = 0;
+          elapsedS = StageClips.heroElapsedFor(active.clip);
+          drawAt(elapsedS, nowPerf);
           return;
         }
         if (currentArgs.paused && transition === null && Math.abs(yawVelocity) < 0.5) {
@@ -307,38 +323,34 @@ export const artStageCanvasMount = Mount.make(
         rafId = win.requestAnimationFrame(tick);
       };
 
-      const preloadSpecs = (specs: ReadonlyArray<PreloadSpec>) =>
-        Effect.forEach(
-          specs.filter(
-            (s) => !artClipCache.has(cacheKeyFor(s.motionId, s.mode, s.side, s.durationS)),
-          ),
-          (s) => loadArtClip(api, s.motionId, s.mode, s.side, s.durationS),
-          { concurrency: 3 },
-        ).pipe(Effect.asVoid);
-
       const syncClip = (next: ArtMountInput) =>
         Effect.gen(function* () {
           const prevActive = active;
           const prevKey = currentArgs
-            ? cacheKeyFor(
+            ? StageClips.cacheKeyFor(
                 currentArgs.motionId,
                 currentArgs.mode,
                 currentArgs.side,
                 currentArgs.durationS,
               )
             : '';
-          const nextKey = cacheKeyFor(next.motionId, next.mode, next.side, next.durationS);
+          const nextKey = StageClips.cacheKeyFor(
+            next.motionId,
+            next.mode,
+            next.side,
+            next.durationS,
+          );
           currentArgs = next;
 
-          const cachedMain = artClipCache.get(nextKey);
+          const cachedMain = StageClips.getCachedArtClip(nextKey);
           if (cachedMain === undefined && prevActive === null) {
             setSpinnerVisible(true);
           }
 
           const [loadedMain, loadedGhost] = yield* Effect.all(
             [
-              loadArtClip(api, next.motionId, next.mode, next.side, next.durationS),
-              loadArtClip(api, next.ghostMotionId, 'reps', 'both', 45),
+              StageClips.loadArtClip(api, next.motionId, next.mode, next.side, next.durationS),
+              StageClips.loadArtClip(api, next.ghostMotionId, 'reps', 'both', 45),
             ],
             { concurrency: 2 },
           );
@@ -366,11 +378,12 @@ export const artStageCanvasMount = Mount.make(
             userYawOffset = 0;
             yawVelocity = 0;
             parallaxYaw = 0;
-            elapsedS = heroElapsedFor(loadedMain.clip);
-          } else if (prevActive === null && loadedMain !== null) {
+            elapsedS = StageClips.liveStartElapsedFor(loadedMain.clip);
+          } else if ((changedMotion || prevActive === null) && loadedMain !== null) {
             baseYaw =
               Skeleton.CAMERA_YAW[loadedMain.clip.camera] ?? Skeleton.CAMERA_YAW.three_quarter;
-            elapsedS = heroElapsedFor(loadedMain.clip);
+            userYawOffset = 0;
+            elapsedS = StageClips.liveStartElapsedFor(loadedMain.clip);
           }
 
           active = loadedMain;
@@ -379,7 +392,7 @@ export const artStageCanvasMount = Mount.make(
             startLoop();
           }
           if (next.preload.length > 0) {
-            yield* Effect.forkScoped(preloadSpecs(next.preload));
+            yield* Effect.forkScoped(StageClips.preloadSpecs(api, next.preload));
           }
         });
 
@@ -435,26 +448,24 @@ export const artStageCanvasMount = Mount.make(
           } catch {
             // Ignore synthetic release errors.
           }
-          if (Math.abs(yawVelocity) > 0.5 && rafId === null) {
+          if (
+            Math.abs(yawVelocity) > 0.5 &&
+            rafId === null &&
+            reducedMotionQuery?.matches !== true
+          ) {
             startLoop();
           }
         }
       };
 
       const onKeyDown = (event: KeyboardEvent) => {
-        if (event.key === 'ArrowLeft') {
-          event.preventDefault();
-          userYawOffset = FigureGeometry.normalizeOrbitYaw(userYawOffset - 15);
-          drawAt(elapsedS, win.performance.now());
-        } else if (event.key === 'ArrowRight') {
-          event.preventDefault();
-          userYawOffset = FigureGeometry.normalizeOrbitYaw(userYawOffset + 15);
-          drawAt(elapsedS, win.performance.now());
+        if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') {
+          return;
         }
-      };
-
-      const onReducedMotionChange = () => {
-        startLoop();
+        event.preventDefault();
+        const delta = event.key === 'ArrowLeft' ? -15 : 15;
+        userYawOffset = FigureGeometry.normalizeOrbitYaw(userYawOffset + delta);
+        drawAt(elapsedS, win.performance.now());
       };
 
       node.addEventListener('pointerdown', onPointerDown);
@@ -462,7 +473,7 @@ export const artStageCanvasMount = Mount.make(
       node.addEventListener('pointerup', onPointerUp);
       node.addEventListener('pointercancel', onPointerUp);
       node.addEventListener('keydown', onKeyDown);
-      reducedMotionQuery?.addEventListener('change', onReducedMotionChange);
+      reducedMotionQuery?.addEventListener('change', startLoop);
 
       yield* Effect.addFinalizer(() =>
         Effect.sync(() => {
@@ -473,7 +484,7 @@ export const artStageCanvasMount = Mount.make(
           node.removeEventListener('pointerup', onPointerUp);
           node.removeEventListener('pointercancel', onPointerUp);
           node.removeEventListener('keydown', onKeyDown);
-          reducedMotionQuery?.removeEventListener('change', onReducedMotionChange);
+          reducedMotionQuery?.removeEventListener('change', startLoop);
         }),
       );
 

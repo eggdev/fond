@@ -44,6 +44,7 @@ function formatActiveSwaps(ids: ReadonlyArray<string>): string {
 function renderChronoRoomStageDesktop(
   h: Html.H<typeof Message.Type>,
   state: Data.ProposalState,
+  isDark: boolean,
   model: {
     readonly stepIndex: number;
     readonly playing: boolean;
@@ -71,6 +72,7 @@ function renderChronoRoomStageDesktop(
           step: current,
           nextStep: next,
           variant: 'chrono',
+          darkMode: isDark,
           heightClass: 'h-116',
           paused: model.stagePaused,
           slowMo: model.slowMo,
@@ -349,6 +351,7 @@ export const DirectionBFrame = Html.component({
   props: Schema.Struct({
     width: Schema.Literals(['phone', 'desktop']),
     state: Schema.Literals(['default', 'empty', 'loading', 'error', 'refused', 'no-access']),
+    scheme: Schema.Literals(['light', 'dark']),
   }),
   model: Schema.Struct({
     stepIndex: Schema.Number,
@@ -397,6 +400,8 @@ export const DirectionBFrame = Html.component({
     Noop: ($) => $.model,
   },
   view: (h, model) => {
+    const isDark = h.props.scheme === 'dark';
+    const studioTheme: Data.StudioThemeName = isDark ? 'chrono' : 'chrono-light';
     const fallback = Data.renderStudioStateFallback(
       h,
       h.props.width,
@@ -406,7 +411,7 @@ export const DirectionBFrame = Html.component({
     if (fallback !== null) {
       return Data.proposalFrame(h, {
         width: h.props.width,
-        studioTheme: 'chrono',
+        studioTheme,
         children: fallback,
       });
     }
@@ -426,9 +431,9 @@ export const DirectionBFrame = Html.component({
     });
     return Data.proposalFrame(h, {
       width: h.props.width,
-      studioTheme: 'chrono',
+      studioTheme,
       children: isDesktop
-        ? renderChronoRoomStageDesktop(h, h.props.state, model, primaryControl)
+        ? renderChronoRoomStageDesktop(h, h.props.state, isDark, model, primaryControl)
         : renderChronoPhoneRemote(h, h.props.state, model, primaryControl),
     });
   },

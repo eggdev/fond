@@ -1,18 +1,16 @@
 import { badge } from '@repo/design-system/ui/web/badge';
 import { button } from '@repo/design-system/ui/web/button';
-import { emptyState } from '@repo/design-system/ui/web/empty-state';
 import { field } from '@repo/design-system/ui/web/field';
 import { icon } from '@repo/design-system/ui/web/icon';
 import { input } from '@repo/design-system/ui/web/input';
 import { progress } from '@repo/design-system/ui/web/progress';
 import { separator } from '@repo/design-system/ui/web/separator';
-import { skeleton } from '@repo/design-system/ui/web/skeleton';
 import { toggleGroup } from '@repo/design-system/ui/web/toggle-group';
 import * as Typography from '@repo/design-system/ui/web/typography';
 import { Schema } from 'effect';
 import { UiSchema } from 'effect/ui';
 import { Html } from 'effect/ui/html';
-import { Heart, Lock, Play, Sparkles, Users, Zap } from 'lucide';
+import { Heart, Play, Users, Zap } from 'lucide';
 
 import * as Data from '@/src/proposals/workout-today-data';
 
@@ -181,91 +179,12 @@ function renderAuraWaveSelector(
   });
 }
 
-function renderAuraFallback(
-  h: Html.H<typeof Message.Type>,
-  width: Data.ProposalWidth,
-  state: Data.ProposalState,
-) {
-  if (state === 'loading') {
-    if (width === 'desktop') {
-      return h.div
-        .attrs({ role: 'status', 'aria-label': 'Loading today’s workout' })
-        .class('grid grid-cols-12 gap-6 p-6')
-        .children(
-          h.div.class('col-span-7').children(skeleton(h, { height: 132 })),
-          h.div
-            .class('col-span-5 flex flex-col justify-between gap-4')
-            .children(
-              skeleton(h, { height: 16 }),
-              skeleton(h, { height: 14 }),
-              skeleton(h, { height: 36 }),
-              skeleton(h, { height: 14 }),
-            ),
-        );
-    }
-    return h.div
-      .attrs({ role: 'status', 'aria-label': 'Loading today’s workout' })
-      .class('flex flex-col gap-4 p-5')
-      .children(
-        skeleton(h, { height: 72 }),
-        skeleton(h, { height: 14 }),
-        skeleton(h, { height: 32 }),
-        skeleton(h, { height: 12 }),
-      );
-  }
-  if (state === 'empty') {
-    return h.div.class('p-6').children(
-      emptyState(h, {
-        title: Data.PROPOSAL_COPY.emptyTitle,
-        description: Data.PROPOSAL_COPY.emptyBody,
-        action: button(h, {
-          label: 'Build light flow',
-          variant: 'secondary',
-          size: 'sm',
-          icon: Sparkles,
-          onPress: Message.Noop(),
-        }),
-      }),
-    );
-  }
-  if (state === 'error') {
-    return h.div.class('p-6').children(
-      emptyState(h, {
-        tone: 'error',
-        title: Data.PROPOSAL_COPY.loadErrorTitle,
-        description: Data.PROPOSAL_COPY.loadErrorBody,
-        action: button(h, {
-          label: 'Retry loading',
-          variant: 'secondary',
-          size: 'sm',
-          onPress: Message.Noop(),
-        }),
-      }),
-    );
-  }
-  if (state === 'no-access') {
-    return h.div.class('p-6').children(
-      emptyState(h, {
-        icon: icon(h, { icon: Lock, size: 24 }),
-        title: Data.PROPOSAL_COPY.noAccessTitle,
-        description: Data.PROPOSAL_COPY.noAccessBody,
-        action: button(h, {
-          label: 'Switch space',
-          variant: 'secondary',
-          size: 'sm',
-          onPress: Message.Noop(),
-        }),
-      }),
-    );
-  }
-  return null;
-}
-
 export const DirectionCFrame = Html.component({
   name: 'DirectionCFrame',
   props: Schema.Struct({
     width: Schema.Literals(['phone', 'desktop']),
     state: Schema.Literals(['default', 'empty', 'loading', 'error', 'refused', 'no-access']),
+    scheme: Schema.Literals(['light', 'dark']),
   }),
   model: Schema.Struct({
     mode: Schema.Literals(['ready', 'gentle', 'short-pass']),
@@ -289,11 +208,18 @@ export const DirectionCFrame = Html.component({
     Noop: ($) => $.model,
   },
   view: (h, model) => {
-    const fallback = renderAuraFallback(h, h.props.width, h.props.state);
+    const isDark = h.props.scheme === 'dark';
+    const studioTheme: Data.StudioThemeName = isDark ? 'aura' : 'aura-light';
+    const fallback = Data.renderStudioStateFallback(
+      h,
+      h.props.width,
+      h.props.state,
+      Message.Noop(),
+    );
     if (fallback !== null) {
       return Data.proposalFrame(h, {
         width: h.props.width,
-        studioTheme: 'aura',
+        studioTheme,
         children: fallback,
       });
     }
@@ -343,6 +269,7 @@ export const DirectionCFrame = Html.component({
           step: leadStep,
           nextStep: isDesktop ? nextStep : null,
           variant: 'aura',
+          darkMode: isDark,
           warmAura: meta.warmAura,
           heightClass: isDesktop ? 'h-100' : 'h-64',
           slowMo: model.slowMo,
@@ -434,7 +361,7 @@ export const DirectionCFrame = Html.component({
     if (isDesktop) {
       return Data.proposalFrame(h, {
         width: 'desktop',
-        studioTheme: 'aura',
+        studioTheme,
         children: h.div
           .class('grid grid-cols-12 items-stretch')
           .children(
@@ -446,7 +373,7 @@ export const DirectionCFrame = Html.component({
 
     return Data.proposalFrame(h, {
       width: 'phone',
-      studioTheme: 'aura',
+      studioTheme,
       children: h.div.class('flex flex-col').children(stagePanel, rightControls),
     });
   },
