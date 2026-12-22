@@ -240,6 +240,12 @@
   /* The title of a screen. */
   --text-heading: 1.5rem;
   --text-heading--line-height: 1.25;
+  /* Sculptural workout numerals and room-stage readouts. */
+  --text-display: 2.25rem;
+  --text-display--line-height: 1.06;
+  /* Across-the-room hero metrics on a stage or remote. */
+  --text-hero: 3.25rem;
+  --text-hero--line-height: 0.98;
 
   --font-weight-normal: 400;
   --font-weight-medium: 500;
@@ -247,6 +253,7 @@
 
   --tracking-card-title: -0.0375rem;
   --tracking-heading: -0.04em;
+  --tracking-display: -0.045em;
   --tracking-tight: -0.02em;
   --tracking-badge-small: 0.015625rem;
   --tracking-sidebar-label: 0.01875rem;
@@ -497,4 +504,117 @@
     transform: scale(2);
     opacity: 0;
   }
+}
+
+/* Art-directed workout themes scoped by data-studio-theme. */
+[data-studio-theme] {
+  --shadow-raised: var(--elevation-raised);
+  --shadow-card: var(--elevation-card);
+  --shadow-button-primary:
+    0 0 0 0.0625rem color-mix(in oklch, var(--accent) 55%, transparent),
+    0 0.0625rem 0.1875rem rgb(0 0 0 / 40%), inset 0 0.0625rem 0 rgb(255 255 255 / 10%);
+  --shadow-button-primary-hover:
+    0 0 0 0.0625rem color-mix(in oklch, var(--accent) 70%, transparent),
+    0 0.125rem 0.375rem rgb(0 0 0 / 40%), inset 0 0.0625rem 0 rgb(255 255 255 / 12%);
+  --shadow-field-focus: inset 0 0.0625rem 0.125rem rgb(0 0 0 / 10%), 0 0 0 0.125rem var(--focus);
+  --shadow-swatch:
+    0 0 0 0.0625rem color-mix(in srgb, var(--line) 50%, transparent),
+    0 0.0625rem 0.125rem rgb(0 0 0 / 8%);
+  --elevation-focus: 0 0 0 0.125rem var(--focus);
+  --shadow-focus: var(--elevation-focus);
+  --shadow-ring: 0 0 0 0.125rem var(--focus);
+  --shadow-ring-offset: 0 0 0 0.125rem var(--bg), 0 0 0 0.25rem var(--focus);
+  --button-primary-hover: var(--accent-hover);
+  --button-danger-hover: color-mix(in oklab, var(--danger) 90%, transparent);
+  --icon-button-danger-hover: color-mix(in oklab, var(--danger) 85%, transparent);
+  --field-border-hover: color-mix(in oklab, var(--line) 80%, transparent);
+  --field-border-focus: var(--focus);
+  --select-hover-border: color-mix(in oklab, var(--fg) 30%, transparent);
+  --focus-outline: color-mix(in oklab, var(--focus) 50%, transparent);
+  --item-hover: color-mix(in oklab, var(--press) 60%, transparent);
+  --item-focus: color-mix(in oklab, var(--press) 80%, transparent);
+  --sidebar-tint: color-mix(in oklab, var(--accent) 10%, transparent);
+}
+
+[data-studio-theme='sunlit'] {
+  color-scheme: light;
+  --rail: #e7dfd1;
+  --bg: #f3ede2;
+  --glass: #faf6efef;
+  --selected: #e3d6c2;
+  --surface: #ebe3d5;
+  --surface-raised: #faf6ef;
+  --panel-tint: #ebe3d599;
+  --hover: #e3d9c8;
+  --press: #dccfb9;
+  --disabled: #e5ddce;
+  --fg: #1c1815;
+  --fg-muted: #52473e;
+  --disabled-fg: #584c42;
+  --card-fg: #1c1815;
+  --secondary-fg: #4a4037;
+  --group-label: #52473e;
+  --on-accent: #fffaf5;
+  --line: #d4c8b6;
+  --line-strong: #b84322;
+  --focus: #b84322;
+  --accent: #b84322;
+  --accent-hover: #9e371a;
+  --accent-text: #963216;
+  --danger: #b42318;
+  --info-tint: #b843221a;
+  --info-fg: #822b13;
+  --success-fill: #1b6b46;
+  --success-tint: #1b6b461c;
+  --success-fg: #145738;
+  --warning-fill: #9a4a06;
+  --warning-tint: #d9770622;
+  --warning-fg: #7c3a04;
+  --error-tint: #b423181f;
+  --error-fg: #912018;
+  --status-online: #1b6b46;
+  --status-offline: #6b5e53;
+  --status-away: #9a4a06;
+  --status-idle: #8a5a00;
+  --elevation-raised: 0 0.25rem 0.75rem 0 rgb(36 24 12 / 10%);
+  --elevation-card: 0 0.125rem 0.5rem rgb(36 24 12 / 6%), 0 0 0 0.0625rem rgb(36 24 12 / 6%);
+}
+
+[data-studio-theme='nocturne'] {
+  color-scheme: dark;
+  --rail: #090807;
+  --bg: #0e0c0b;
+  --glass: #1d1916ef;
+  --selected: #2a231e;
+  --surface: #171412;
+  --surface-raised: #201c19;
+  --panel-tint: #201c1966;
+  --hover: #1e1a17;
+  --press: #27221e;
+  --disabled: #191614;
+  --fg: #f5efe6;
+  --fg-muted: #b5a89a;
+  --disabled-fg: #9c8f81;
+  --card-fg: #f5efe6;
+  --secondary-fg: #d4c8ba;
+  --group-label: #b5a89a;
+  --on-accent: #140d0a;
+  --line: #2d2722;
+  --line-strong: #eb6b42;
+  --focus: #f2815c;
+  --accent: #eb6b42;
+  --accent-hover: #f2815c;
+  --accent-text: #f58c6a;
+  --danger: #e03e2f;
+  --info-tint: #eb6b4224;
+  --info-fg: #ffb399;
+  --success-fill: #057a55;
+  --success-tint: #10b98124;
+  --success-fg: #6ee7b7;
+  --warning-fill: #b45309;
+  --warning-tint: #f59e0b26;
+  --warning-fg: #fcd34d;
+  --error-tint: #b4231833;
+  --error-fg: #fca5a5;
+  --status-online: #34d399;
 }
