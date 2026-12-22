@@ -86,12 +86,12 @@
     ],
     "ios": {
       "bundleIdentifier": "dev.eggdev.fond",
-      "buildNumber": "20",
+      "buildNumber": "21",
       "supportsTablet": true,
       "usesAppleSignIn": true,
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false,
-        "NSHealthShareUsageDescription": "Allow Fond to read your private active energy, steps, and workouts so off-script active days count toward your streak.",
+        "NSHealthShareUsageDescription": "Allow Fond to read your private heart rate, resting heart rate, HRV, VO2 max, sleep, steps, active energy, and workouts to calibrate heart-rate zones, daily readiness, and active streak days.",
         "NSHealthUpdateUsageDescription": "Allow Fond to save your private completed workouts to Apple Health.",
         "NSAppTransportSecurity": {
           "NSAllowsLocalNetworking": true,
@@ -106,7 +106,7 @@
     },
     "android": {
       "package": "dev.eggdev.fond",
-      "versionCode": 20,
+      "versionCode": 21,
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#f6f4ef"
