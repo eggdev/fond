@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.2.0 (2026-12-22)
+
+### Features
+
+- feat(workout): build adopted 3D sculptural studio Today screen
+
 ## 2.1.0 (2026-12-22)
 
 ### Features
