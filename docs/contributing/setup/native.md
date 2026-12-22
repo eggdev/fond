@@ -89,6 +89,10 @@ The setting is the file `~/.config/clutch/build-machine.json`:
 { "ssh": "<host>", "root": "<absolute folder>" }
 ```
 
+On the build Mac itself, set `ssh` to `local` and `devicePort` to the dev
+proxy port. The simulator shares that port. Offline journeys still require
+a separate forwarded device so they can disconnect without stopping the proxy.
+
 `ssh` is the name that `ssh` uses for the Mac. `root` is the folder on the Mac
 that holds the builds. The setting belongs to the machine, so one file serves
 all projects on it. The repository holds no machine name. With no file, the

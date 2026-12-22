@@ -213,7 +213,8 @@ export const sshOptions = [
 ] as const;
 
 /** A command on the build machine. A login shell has Homebrew and mise, as a terminal there has them. */
-export const remote = (to: string, cmd: string) => ['ssh', ...sshOptions, to, `zsh -lc '${cmd}'`];
+export const remote = (to: string, cmd: string) =>
+  to === 'local' ? ['zsh', '-lc', cmd] : ['ssh', ...sshOptions, to, `zsh -lc '${cmd}'`];
 
 /** Builds the head commit on the build machine. The build machine gets a snapshot from Git, so the build has only committed changes. */
 async function makeBuild(request: ResolvedBuild, runner: Runner, ssh: string, folder: string) {

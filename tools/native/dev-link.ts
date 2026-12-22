@@ -167,7 +167,10 @@ export function linkDevServers(servers: ReadonlyArray<DevServer>, options: LinkO
   }
   const { local, device, targets, ssh, capture, ca, pattern } = linkOf(servers, options);
   // pgrep exits 0 when a process of this machine runs the exact forward command.
-  const running = capture(['pgrep', '-f', '--', pattern]).code === 0;
+  if (ssh === 'local' && device !== local) {
+    throw new DeviceHost.DeviceHostError(`Set devicePort to ${local} for a simulator on this Mac.`);
+  }
+  const running = ssh === 'local' || capture(['pgrep', '-f', '--', pattern]).code === 0;
   let linked = false;
   try {
     if (!running) {
@@ -221,6 +224,11 @@ export function cutDevLink(servers: ReadonlyArray<DevServer>, options: LinkOptio
     return;
   }
   const { device: port, targets, ssh, capture, ca, pattern } = linkOf(servers, options);
+  if (ssh === 'local') {
+    throw new DeviceHost.DeviceHostError(
+      'A local simulator shares the dev proxy. Use a forwarded device for an offline step.',
+    );
+  }
   // pkill exits 1 when no process matched, which is the state it makes.
   const cut = capture(['pkill', '-f', '--', pattern]);
   if (cut.code > 1) {
