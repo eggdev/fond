@@ -242,3 +242,195 @@ test('native Today screen renders empty state, filters exercises, opens detail, 
     ),
   );
 });
+
+test('native Apple Health handles read-only metrics, declined settings recovery, and workout export', async () => {
+  const prevExpo: unknown = Reflect.get(globalThis, 'expo');
+  const exportedWorkouts: unknown[] = [];
+  let openedSettings = 0;
+
+  try {
+    // 1) Read-only user (write toggles off, read metrics returned) still connects and renders vitals.
+    Reflect.set(globalThis, 'expo', {
+      modules: {
+        FondNative: {
+          healthStatus: () => ({
+            available: true,
+            authorized: false,
+            status: 'sharingDenied',
+            requested: true,
+            canWriteWorkouts: false,
+            canWriteWeight: false,
+          }),
+          healthStatusAsync: () =>
+            Promise.resolve({
+              available: true,
+              authorized: false,
+              status: 'sharingDenied',
+              requested: true,
+              canWriteWorkouts: false,
+              canWriteWeight: false,
+            }),
+          readHealthWindow: () =>
+            Promise.resolve([
+              {
+                date: '2026-04-15',
+                steps: 9250,
+                activeKcal: 480,
+                weightLb: 176.2,
+                sleepHours: 7.5,
+                restingHrBpm: 54,
+                hrvMs: 68,
+                workoutMinutes: 35,
+              },
+            ]),
+        },
+      },
+    });
+
+    await Effect.runPromise(
+      Effect.scoped(
+        Effect.gen(function* () {
+          const play = yield* Play.make(Root, { initialDate: '2026-04-15' });
+          yield* play.expect(Locator.text('HRV 68 ms · RHR 54 bpm · Sleep 7.5h')).toExist();
+          yield* play.fire(control('Settings'), 'press', {});
+          yield* play.expect(Locator.text('Read-only')).toExist();
+          yield* play.expect(Locator.text('35m Health workout')).toExist();
+          yield* play.expect(Locator.text('176.2 lb')).toExist();
+        }),
+      ).pipe(
+        Effect.provide(
+          Layer.mergeAll(
+            TestHost.layer(),
+            TestDevice.layer('ios'),
+            Router.memory({ routes: AppRoute, url: AppRoute.Home.href() }),
+            Client.ClientSync.layer(makePool(true)),
+            WorkoutApi.WorkoutApiNoop,
+          ),
+        ),
+      ),
+    );
+
+    // 2) Denied with zero data surfaces Open Health Settings + Refresh actions.
+    Reflect.set(globalThis, 'expo', {
+      modules: {
+        FondNative: {
+          healthStatus: () => ({
+            available: true,
+            authorized: false,
+            status: 'sharingDenied',
+            requested: true,
+            canWriteWorkouts: false,
+            canWriteWeight: false,
+          }),
+          healthStatusAsync: () =>
+            Promise.resolve({
+              available: true,
+              authorized: false,
+              status: 'sharingDenied',
+              requested: true,
+              canWriteWorkouts: false,
+              canWriteWeight: false,
+            }),
+          readHealthWindow: () => Promise.resolve([{ date: '2026-04-15' }]),
+          openHealthSettings: () => {
+            openedSettings += 1;
+            return Promise.resolve(true);
+          },
+        },
+      },
+    });
+
+    await Effect.runPromise(
+      Effect.scoped(
+        Effect.gen(function* () {
+          const play = yield* Play.make(Root, { initialDate: '2026-04-15' });
+          yield* play.fire(control('Settings'), 'press', {});
+          yield* play.expect(Locator.text('Declined')).toExist();
+          yield* play.fire(control('Open Health Settings'), 'press', {});
+          expect(openedSettings).toBe(1);
+          yield* play
+            .expect(
+              Locator.text(
+                'Opened iOS Settings. Enable Health access for Fond, then return here and tap Refresh.',
+              ),
+            )
+            .toExist();
+        }),
+      ).pipe(
+        Effect.provide(
+          Layer.mergeAll(
+            TestHost.layer(),
+            TestDevice.layer('ios'),
+            Router.memory({ routes: AppRoute, url: AppRoute.Home.href() }),
+            Client.ClientSync.layer(makePool(true)),
+            WorkoutApi.WorkoutApiNoop,
+          ),
+        ),
+      ),
+    );
+
+    // 3) Full authorized bridge exports completed workout with archetype and estimated active kcal.
+    Reflect.set(globalThis, 'expo', {
+      modules: {
+        FondNative: {
+          healthStatus: () => ({
+            available: true,
+            authorized: true,
+            status: 'sharingAuthorized',
+            requested: true,
+            canWriteWorkouts: true,
+            canWriteWeight: true,
+          }),
+          healthStatusAsync: () =>
+            Promise.resolve({
+              available: true,
+              authorized: true,
+              status: 'sharingAuthorized',
+              requested: true,
+              canWriteWorkouts: true,
+              canWriteWeight: true,
+            }),
+          readHealthWindow: () => Promise.resolve([{ date: '2026-04-15' }]),
+          writeHealthWorkout: (payload: unknown) => {
+            exportedWorkouts.push(payload);
+            return Promise.resolve(true);
+          },
+        },
+      },
+    });
+
+    await Effect.runPromise(
+      Effect.scoped(
+        Effect.gen(function* () {
+          const play = yield* Play.make(Root, { initialDate: '2026-04-15' });
+          yield* play.fire(control('Start workout'), 'press', {});
+          yield* play.fire(control('Finish early'), 'press', {});
+          yield* play.expect(Locator.text('Workout logged. Streak updated.')).toExist();
+          expect(exportedWorkouts).toHaveLength(1);
+          expect(exportedWorkouts[0]).toMatchObject({
+            title: 'Lower Body Strength',
+            archetype: 'lower_strength',
+            durationMinutes: 28,
+            activeKcal: 168,
+          });
+        }),
+      ).pipe(
+        Effect.provide(
+          Layer.mergeAll(
+            TestHost.layer(),
+            TestDevice.layer('ios'),
+            Router.memory({ routes: AppRoute, url: AppRoute.Home.href() }),
+            Client.ClientSync.layer(makePool(true)),
+            WorkoutApi.WorkoutApiNoop,
+          ),
+        ),
+      ),
+    );
+  } finally {
+    if (prevExpo === undefined) {
+      Reflect.deleteProperty(globalThis, 'expo');
+    } else {
+      Reflect.set(globalThis, 'expo', prevExpo);
+    }
+  }
+});

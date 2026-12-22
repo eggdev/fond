@@ -162,9 +162,24 @@ public final class FondNativeModule: Module {
       }
     }
 
+    Function("getStorageItem") { (key: String) -> String? in
+      UserDefaults.standard.string(forKey: "dev.eggdev.fond.storage.\(key)")
+    }
+
+    Function("setStorageItem") { (key: String, value: String) in
+      UserDefaults.standard.set(value, forKey: "dev.eggdev.fond.storage.\(key)")
+    }
+
     Function("healthStatus") { () -> [String: Any] in
       if #available(iOS 16.4, *) {
         return HealthKitBridge.status()
+      }
+      return ["available": false, "status": "unavailable", "authorized": false]
+    }
+
+    AsyncFunction("healthStatusAsync") { () -> [String: Any] in
+      if #available(iOS 16.4, *) {
+        return await HealthKitBridge.statusAsync()
       }
       return ["available": false, "status": "unavailable", "authorized": false]
     }
@@ -176,25 +191,24 @@ public final class FondNativeModule: Module {
       return ["available": false, "status": "unavailable", "authorized": false]
     }
 
+    AsyncFunction("openHealthSettings") { () -> Bool in
+      await MainActor.run {
+        guard let url = URL(string: UIApplication.openSettingsURLString) else {
+          return false
+        }
+        if UIApplication.shared.canOpenURL(url) {
+          UIApplication.shared.open(url)
+          return true
+        }
+        return false
+      }
+    }
+
     AsyncFunction("readHealthWindow") { (days: Int) -> [[String: Any]] in
       if #available(iOS 16.4, *) {
         return await HealthKitBridge.readWindow(days: days)
       }
       return []
-    }
-
-    AsyncFunction("writeHealthNutrition") { (payload: [String: Any]) -> Bool in
-      if #available(iOS 16.4, *) {
-        return await HealthKitBridge.writeNutrition(payload)
-      }
-      return false
-    }
-
-    AsyncFunction("writeHealthWater") { (fluidOz: Double, dateIso: String?) -> Bool in
-      if #available(iOS 16.4, *) {
-        return await HealthKitBridge.writeWater(fluidOz: fluidOz, dateIso: dateIso)
-      }
-      return false
     }
 
     AsyncFunction("writeHealthWeight") { (weightLb: Double, dateIso: String?) -> Bool in

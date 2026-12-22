@@ -20,6 +20,10 @@ export const HealthAuthStatusSchema = Schema.Struct({
   available: Schema.Boolean,
   authorized: Schema.Boolean,
   status: HealthPermissionStateSchema,
+  requested: Schema.optional(Schema.Boolean),
+  canWriteWorkouts: Schema.optional(Schema.Boolean),
+  canWriteWeight: Schema.optional(Schema.Boolean),
+  readOnly: Schema.optional(Schema.Boolean),
   error: Schema.optional(Schema.String),
 });
 
@@ -36,6 +40,7 @@ export const HealthDaySummarySchema = Schema.Struct({
   hrvMs: Schema.optional(Schema.Number),
   peakHrBpm: Schema.optional(Schema.Number),
   vo2Max: Schema.optional(Schema.Number),
+  workoutMinutes: Schema.optional(Schema.Number),
 });
 
 export const PersonalGoalsSchema = Schema.Struct({
@@ -64,12 +69,33 @@ export const HealthProfileResultSchema = Schema.Struct({
 type HealthProfileResult = typeof HealthProfileResultSchema.Type;
 type PersonalGoals = typeof PersonalGoalsSchema.Type;
 
-function formatLinkNotice(status: HealthBridge.HealthAuthStatus): string {
+const HEALTH_WINDOW_DAYS = 14;
+const ACTIVE_WORKOUT_MINUTES_THRESHOLD = 15;
+
+function canQueryHealthKit(status: HealthBridge.HealthAuthStatus): boolean {
+  return status.available && (status.authorized || status.requested === true);
+}
+
+function formatLinkNotice(
+  status: HealthBridge.HealthAuthStatus,
+  days: ReadonlyArray<HealthBridge.HealthDaySummary>,
+): string {
+  if (status.error !== undefined && status.error.length > 0) {
+    return `Apple Health error: ${status.error}`;
+  }
+  if (status.authorized && status.readOnly === true) {
+    return 'Apple Health linked (read-only). Enable Workouts write in iOS Health settings to auto-export sessions.';
+  }
   if (status.authorized) {
-    return 'Apple Health linked. Personal metrics synced.';
+    return HealthBridge.hasHealthMetrics(days)
+      ? 'Apple Health linked. Personal metrics synced.'
+      : 'Apple Health linked. Metrics will appear once recorded in Apple Health.';
   }
   if (status.status === 'sharingDenied') {
-    return 'Apple Health permissions were declined in iOS Health settings.';
+    return 'No Apple Health permissions granted. Open iOS Settings → Health → Data Access & Devices → Fond to enable access.';
+  }
+  if (status.available) {
+    return 'Apple Health permission was not completed. Tap Link Apple Health to try again.';
   }
   return 'Apple Health is unavailable on this device.';
 }
@@ -92,13 +118,56 @@ function recordActiveDay(pool: Client.SyncClient, date: string): void {
   });
 }
 
-async function readCurrentDays(
-  status: HealthBridge.HealthAuthStatus,
-): Promise<HealthBridge.HealthDaySummary[]> {
-  return status.authorized ? [...(await HealthBridge.readHealthDailyWindow(7))] : [];
+function didHitDailyActivityGoal(
+  days: ReadonlyArray<HealthBridge.HealthDaySummary>,
+  goals: PersonalGoals,
+  targetDate: string,
+): boolean {
+  if (targetDate.length === 0) {
+    return false;
+  }
+  const todayMetrics = days.find((entry) => entry.date === targetDate);
+  if (todayMetrics === undefined) {
+    return false;
+  }
+  return (
+    (todayMetrics.steps ?? 0) >= goals.dailyStepsGoal ||
+    (todayMetrics.activeKcal ?? 0) >= goals.dailyActiveKcalGoal ||
+    (todayMetrics.workoutMinutes ?? 0) >= ACTIVE_WORKOUT_MINUTES_THRESHOLD
+  );
 }
 
-async function runLinkAction(goals: PersonalGoals): Promise<HealthProfileResult> {
+async function hydrateStatusAndDays(rawStatus: HealthBridge.HealthAuthStatus): Promise<{
+  readonly status: HealthBridge.HealthAuthStatus;
+  readonly days: HealthBridge.HealthDaySummary[];
+}> {
+  if (!canQueryHealthKit(rawStatus)) {
+    return { status: rawStatus, days: [] };
+  }
+  const days = [...(await HealthBridge.readHealthDailyWindow(HEALTH_WINDOW_DAYS))];
+  if (
+    !rawStatus.authorized &&
+    rawStatus.requested === true &&
+    HealthBridge.hasHealthMetrics(days)
+  ) {
+    return {
+      status: {
+        ...rawStatus,
+        authorized: true,
+        status: 'sharingAuthorized',
+        readOnly: true,
+      },
+      days,
+    };
+  }
+  return { status: rawStatus, days };
+}
+
+async function runLinkAction(
+  pool: Client.SyncClient,
+  goals: PersonalGoals,
+  targetDate: string,
+): Promise<HealthProfileResult> {
   if (!HealthBridge.hasHealthKitBridge()) {
     return {
       status: HealthBridge.readHealthStatus(),
@@ -107,9 +176,12 @@ async function runLinkAction(goals: PersonalGoals): Promise<HealthProfileResult>
       notice: 'Apple Health linking is available on iPhone.',
     };
   }
-  const status = await HealthBridge.requestHealthAuthorization();
-  const days = await readCurrentDays(status);
-  return { status, days, goals, notice: formatLinkNotice(status) };
+  const rawStatus = await HealthBridge.requestHealthAuthorization();
+  const { status, days } = await hydrateStatusAndDays(rawStatus);
+  if (status.authorized && didHitDailyActivityGoal(days, goals, targetDate)) {
+    recordActiveDay(pool, targetDate);
+  }
+  return { status, days, goals, notice: formatLinkNotice(status, days) };
 }
 
 async function runSyncAction(
@@ -117,17 +189,21 @@ async function runSyncAction(
   goals: PersonalGoals,
   targetDate: string,
 ): Promise<HealthProfileResult> {
-  const status = HealthBridge.readHealthStatus();
-  const days = await readCurrentDays(status);
+  const rawStatus = await HealthBridge.readHealthStatusAsync();
+  const { status, days } = await hydrateStatusAndDays(rawStatus);
   if (!status.authorized) {
+    if (status.status === 'sharingDenied') {
+      return {
+        status,
+        days,
+        goals,
+        notice:
+          'Apple Health access is off. Open iOS Settings → Health → Data Access & Devices → Fond to enable it.',
+      };
+    }
     return { status, days, goals, notice: 'Link Apple Health first to pull personal metrics.' };
   }
-  const todayMetrics = days.find((entry) => entry.date === targetDate) ?? days.at(-1);
-  const hitGoal =
-    todayMetrics !== undefined &&
-    ((todayMetrics.steps ?? 0) >= goals.dailyStepsGoal ||
-      (todayMetrics.activeKcal ?? 0) >= goals.dailyActiveKcalGoal);
-  if (hitGoal && targetDate.length > 0) {
+  if (didHitDailyActivityGoal(days, goals, targetDate)) {
     recordActiveDay(pool, targetDate);
     return {
       status,
@@ -136,13 +212,34 @@ async function runSyncAction(
       notice: 'Apple Health synced and today counted toward your streak.',
     };
   }
-  return { status, days, goals, notice: 'Apple Health metrics refreshed.' };
+  return {
+    status,
+    days,
+    goals,
+    notice: HealthBridge.hasHealthMetrics(days)
+      ? 'Apple Health metrics refreshed.'
+      : 'Apple Health connected. No recent readings found in the last 14 days.',
+  };
+}
+
+async function runOpenSettingsAction(goals: PersonalGoals): Promise<HealthProfileResult> {
+  const opened = await HealthBridge.openHealthSettings();
+  const rawStatus = await HealthBridge.readHealthStatusAsync();
+  const { status, days } = await hydrateStatusAndDays(rawStatus);
+  return {
+    status,
+    days,
+    goals,
+    notice: opened
+      ? 'Opened iOS Settings. Enable Health access for Fond, then return here and tap Refresh.'
+      : 'Open iOS Settings → Health → Data Access & Devices → Fond to grant permissions.',
+  };
 }
 
 async function runHealthAction(
   pool: Client.SyncClient,
   args: {
-    readonly action: 'load' | 'link' | 'sync' | 'save-goals' | 'log-weight';
+    readonly action: 'load' | 'link' | 'sync' | 'save-goals' | 'log-weight' | 'open-settings';
     readonly date?: string | undefined;
     readonly goals?: PersonalGoals | undefined;
     readonly weightLb?: number | undefined;
@@ -150,8 +247,9 @@ async function runHealthAction(
 ): Promise<HealthProfileResult> {
   if (args.action === 'save-goals' && args.goals !== undefined) {
     const saved = HealthBridge.savePersonalGoals(args.goals);
-    const status = HealthBridge.readHealthStatus();
-    return { status, days: await readCurrentDays(status), goals: saved, notice: null };
+    const rawStatus = await HealthBridge.readHealthStatusAsync();
+    const { status, days } = await hydrateStatusAndDays(rawStatus);
+    return { status, days, goals: saved, notice: null };
   }
   if (args.action === 'log-weight' && args.weightLb !== undefined) {
     const base = args.goals ?? HealthBridge.readSavedPersonalGoals();
@@ -160,13 +258,15 @@ async function runHealthAction(
       manualWeightLb: args.weightLb,
       manualWeightDate: args.date ?? null,
     });
-    const status = HealthBridge.readHealthStatus();
-    const exported = status.authorized
-      ? await HealthBridge.writeHealthWeightLb(args.weightLb)
+    const rawStatus = await HealthBridge.readHealthStatusAsync();
+    const canWriteWeight = rawStatus.canWriteWeight ?? rawStatus.authorized;
+    const exported = canWriteWeight
+      ? await HealthBridge.writeHealthWeightLb(args.weightLb, args.date)
       : false;
+    const { status, days } = await hydrateStatusAndDays(rawStatus);
     return {
       status,
-      days: await readCurrentDays(status),
+      days,
       goals,
       notice: exported
         ? 'Weight logged and saved to Apple Health.'
@@ -174,12 +274,19 @@ async function runHealthAction(
     };
   }
   const goals = HealthBridge.readSavedPersonalGoals();
+  if (args.action === 'open-settings') {
+    return runOpenSettingsAction(goals);
+  }
   if (args.action === 'link') {
-    return runLinkAction(goals);
+    return runLinkAction(pool, goals, args.date ?? '');
   }
   if (args.action === 'load') {
-    const status = HealthBridge.readHealthStatus();
-    return { status, days: await readCurrentDays(status), goals, notice: null };
+    const rawStatus = await HealthBridge.readHealthStatusAsync();
+    const { status, days } = await hydrateStatusAndDays(rawStatus);
+    if (status.authorized && didHitDailyActivityGoal(days, goals, args.date ?? '')) {
+      recordActiveDay(pool, args.date ?? '');
+    }
+    return { status, days, goals, notice: null };
   }
   return runSyncAction(pool, goals, args.date ?? '');
 }
@@ -188,7 +295,14 @@ export class HealthProfileCommand extends Command.Service<HealthProfileCommand>(
   'workout/HealthProfileCommand',
   {
     args: {
-      action: Schema.Literals(['load', 'link', 'sync', 'save-goals', 'log-weight']),
+      action: Schema.Literals([
+        'load',
+        'link',
+        'sync',
+        'save-goals',
+        'log-weight',
+        'open-settings',
+      ]),
       date: Schema.optional(Schema.String),
       goals: Schema.optional(PersonalGoalsSchema),
       weightLb: Schema.optional(Schema.Number),

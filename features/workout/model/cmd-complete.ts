@@ -9,6 +9,19 @@ import type { Layer } from 'effect';
 import { Clock, Effect, Schema } from 'effect';
 import { Command } from 'effect/ui';
 
+function estimateWorkoutActiveKcal(
+  archetype: WorkoutTypes.WorkoutArchetype,
+  durationMinutes: number,
+): number {
+  if (archetype === 'peloton_ride') {
+    return Math.round(durationMinutes * 9);
+  }
+  if (archetype === 'flow_mobility') {
+    return Math.round(durationMinutes * 3.5);
+  }
+  return Math.round(durationMinutes * 6);
+}
+
 export class CompleteWorkoutCommand extends Command.Service<CompleteWorkoutCommand>()(
   'workout/CompleteWorkoutCommand',
   {
@@ -37,13 +50,17 @@ export class CompleteWorkoutCommand extends Command.Service<CompleteWorkoutComma
           const isScheduledDay = Helpers.isScheduledDate(args.date, snapshot.streak);
           const durationMinutes = Math.max(1, args.durationMinutes);
           const goals = HealthBridge.readSavedPersonalGoals();
-          const healthStatus = HealthBridge.readHealthStatus();
+          const healthStatus = yield* Effect.promise(() => HealthBridge.readHealthStatusAsync());
+          const canExportWorkout = healthStatus.canWriteWorkouts ?? healthStatus.authorized;
+          const estimatedActiveKcal = estimateWorkoutActiveKcal(args.archetype, durationMinutes);
           const exportedToHealth =
-            goals.autoExportWorkouts && healthStatus.authorized
+            goals.autoExportWorkouts && canExportWorkout
               ? yield* Effect.promise(() =>
                   HealthBridge.writeHealthWorkoutSession({
                     title: args.title,
+                    archetype: args.archetype,
                     durationMinutes,
+                    activeKcal: estimatedActiveKcal,
                     completedAtIso: new Date(nowMs).toISOString(),
                   }),
                 )

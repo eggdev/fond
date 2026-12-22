@@ -33,6 +33,21 @@ function readinessVariant(level: DerivedWorkoutView['hrReadiness']['level']) {
   return 'success-light' as const;
 }
 
+function formatVitalsSummary(readiness: DerivedWorkoutView['hrReadiness']): string | null {
+  const parts: string[] = [];
+  if (readiness.hrvMs !== undefined) {
+    const base = readiness.hrvBaselineMs === undefined ? '' : `/${readiness.hrvBaselineMs}`;
+    parts.push(`HRV ${readiness.hrvMs}${base} ms`);
+  }
+  if (readiness.restingHrBpm !== undefined) {
+    parts.push(`RHR ${readiness.restingHrBpm} bpm`);
+  }
+  if (readiness.sleepHours !== undefined) {
+    parts.push(`Sleep ${readiness.sleepHours.toFixed(1)}h`);
+  }
+  return parts.length > 0 ? parts.join(' · ') : null;
+}
+
 export function nativeHeartRateTodayCard<M>(
   h: ThemedH<M>,
   model: WorkoutModel.WorkoutModelState,
@@ -42,6 +57,7 @@ export function nativeHeartRateTodayCard<M>(
   const t = h.reads.theme;
   const { hrReadiness, hrWeeklyBudget, plan } = derived;
   const prescription = plan?.hrPrescription;
+  const vitalsText = formatVitalsSummary(hrReadiness);
   const busy = model.busyAction !== null;
 
   return h.view
@@ -85,6 +101,7 @@ export function nativeHeartRateTodayCard<M>(
       Typography.muted(h).children(
         prescription === undefined ? hrReadiness.rationale : prescription.rationale,
       ),
+      vitalsText !== null && Typography.small(h).children(vitalsText),
       Typography.muted(h).children(hrWeeklyBudget.summary),
       h.view.style({ flexDirection: 'row', flexWrap: 'wrap', gap: m.spacing * 1.5 }).children(
         button(h, {

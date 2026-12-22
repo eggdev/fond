@@ -41,10 +41,6 @@
       "lines": 1060,
       "reason": "Primary workout feature state machine, messages, and update handlers."
     },
-    "features/workout/native/settings-view.ts": {
-      "lines": 520,
-      "reason": "Native Settings tab combining Apple Health connection, personal metrics, and goal editors."
-    },
     "features/workout/native/today-view.ts": {
       "lines": 545,
       "reason": "Native Today screen combining workout preview, queue, and quick-action sheet."

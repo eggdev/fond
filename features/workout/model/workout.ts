@@ -147,6 +147,7 @@ export const Message = UiSchema.TaggedEnum({
   LoadedHealthProfile: { result: CmdHealthProfile.HealthProfileResultSchema },
   ClickedLinkHealth: {},
   ClickedSyncHealth: {},
+  ClickedOpenHealthSettings: {},
   UpdatedGoals: {
     goals: CmdHealthProfile.PersonalGoalsSchema,
     notice: Schema.optional(Schema.String),
@@ -230,6 +231,14 @@ function makeLiveSyncCommand(queuedWorkoutId: string, state: LiveWorkoutState) {
   }).pipe(Command.asNoop);
 }
 
+function makeHealthProfileCommand(
+  args: Parameters<typeof CmdHealthProfile.HealthProfileCommand.make>[0],
+) {
+  return CmdHealthProfile.HealthProfileCommand.make(args).pipe(
+    Command.map((result) => Message.LoadedHealthProfile({ result })),
+  );
+}
+
 const decodeLiveState = Schema.decodeUnknownOption(WorkoutTypes.LiveWorkoutStateSchema);
 
 export const WorkoutLayer = WorkoutSync.WorkoutSyncLayer;
@@ -285,8 +294,10 @@ export const workoutLogic = {
           }),
         ),
       ),
-      CmdHealthProfile.HealthProfileCommand.make({ action: 'load' }).pipe(
-        Command.map((result) => Message.LoadedHealthProfile({ result })),
+      makeHealthProfileCommand(
+        $.props.initialDate === undefined
+          ? { action: 'load' }
+          : { action: 'load', date: $.props.initialDate },
       ),
     ),
   ),
@@ -315,8 +326,8 @@ export const workoutLogic = {
       );
     },
 
-    SwitchedView: ($: Context, { mode }: typeof Message.cases.SwitchedView.Type) =>
-      $.evolve({
+    SwitchedView: ($: Context, { mode }: typeof Message.cases.SwitchedView.Type) => {
+      const next = $.evolve({
         viewMode: mode,
         searchOpen: false,
         selectedStepId: null,
@@ -328,7 +339,13 @@ export const workoutLogic = {
         weightSheetOpen: false,
         statusNotice: null,
         errorMessage: null,
-      }).viewTransition(['fond-workout-roll']),
+      }).viewTransition(['fond-workout-roll']);
+      return mode === 'settings'
+        ? next.run(
+            makeHealthProfileCommand({ action: 'load', date: $.model.todayDate || '2026-01-01' }),
+          )
+        : next;
+    },
 
     UpdatedQuery: ($: Context, { query }: typeof Message.cases.UpdatedQuery.Type) =>
       $.evolve({ query }),
@@ -651,28 +668,26 @@ export const workoutLogic = {
         ...(result.notice === null ? {} : { statusNotice: result.notice }),
       }),
 
-    ClickedLinkHealth: ($: Context) => {
-      if ($.model.healthBusy) {
-        return $.model;
-      }
-      return $.evolve({ healthBusy: true, errorMessage: null, statusNotice: null }).run(
-        CmdHealthProfile.HealthProfileCommand.make({ action: 'link' }).pipe(
-          Command.map((result) => Message.LoadedHealthProfile({ result })),
-        ),
-      );
-    },
+    ClickedLinkHealth: ($: Context) =>
+      $.model.healthBusy
+        ? $.model
+        : $.evolve({ healthBusy: true, errorMessage: null, statusNotice: null }).run(
+            makeHealthProfileCommand({ action: 'link', date: $.model.todayDate || '2026-01-01' }),
+          ),
 
-    ClickedSyncHealth: ($: Context) => {
-      if ($.model.healthBusy) {
-        return $.model;
-      }
-      const date = $.model.todayDate || '2026-01-01';
-      return $.evolve({ healthBusy: true, errorMessage: null, statusNotice: null }).run(
-        CmdHealthProfile.HealthProfileCommand.make({ action: 'sync', date }).pipe(
-          Command.map((result) => Message.LoadedHealthProfile({ result })),
-        ),
-      );
-    },
+    ClickedSyncHealth: ($: Context) =>
+      $.model.healthBusy
+        ? $.model
+        : $.evolve({ healthBusy: true, errorMessage: null, statusNotice: null }).run(
+            makeHealthProfileCommand({ action: 'sync', date: $.model.todayDate || '2026-01-01' }),
+          ),
+
+    ClickedOpenHealthSettings: ($: Context) =>
+      $.model.healthBusy
+        ? $.model
+        : $.evolve({ healthBusy: true, errorMessage: null, statusNotice: null }).run(
+            makeHealthProfileCommand({ action: 'open-settings' }),
+          ),
 
     UpdatedGoals: ($: Context, { goals, notice }: typeof Message.cases.UpdatedGoals.Type) =>
       $.evolve({
@@ -888,14 +903,7 @@ export const workoutLogic = {
         weightSheetOpen: false,
         goals: nextGoals,
         errorMessage: null,
-      }).run(
-        CmdHealthProfile.HealthProfileCommand.make({
-          action: 'log-weight',
-          weightLb,
-          date,
-          goals: nextGoals,
-        }).pipe(Command.map((result) => Message.LoadedHealthProfile({ result }))),
-      );
+      }).run(makeHealthProfileCommand({ action: 'log-weight', weightLb, date, goals: nextGoals }));
     },
 
     ToggledQuickActions: ($: Context, { open }: typeof Message.cases.ToggledQuickActions.Type) =>

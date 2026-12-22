@@ -12,6 +12,10 @@ export type HealthAuthStatus = {
   readonly available: boolean;
   readonly authorized: boolean;
   readonly status: HealthPermissionState;
+  readonly requested?: boolean;
+  readonly canWriteWorkouts?: boolean;
+  readonly canWriteWeight?: boolean;
+  readonly readOnly?: boolean;
   readonly error?: string;
 };
 
@@ -28,6 +32,7 @@ export type HealthDaySummary = {
   readonly hrvMs?: number;
   readonly peakHrBpm?: number;
   readonly vo2Max?: number;
+  readonly workoutMinutes?: number;
 };
 
 export type PersonalGoals = {
@@ -105,10 +110,17 @@ function normalizeStatus(raw: unknown): HealthAuthStatus {
       : 'unavailable';
   const available = raw['available'] === true;
   const authorized = raw['authorized'] === true;
-  const { error } = raw;
-  return typeof error === 'string'
-    ? { available, authorized, status, error }
-    : { available, authorized, status };
+  const { error, requested, canWriteWorkouts, canWriteWeight, readOnly } = raw;
+  return {
+    available,
+    authorized,
+    status,
+    ...(typeof requested === 'boolean' ? { requested } : {}),
+    ...(typeof canWriteWorkouts === 'boolean' ? { canWriteWorkouts } : {}),
+    ...(typeof canWriteWeight === 'boolean' ? { canWriteWeight } : {}),
+    ...(typeof readOnly === 'boolean' ? { readOnly } : {}),
+    ...(typeof error === 'string' && error.length > 0 ? { error } : {}),
+  };
 }
 
 function normalizeDaySummary(raw: unknown): HealthDaySummary | undefined {
@@ -126,6 +138,7 @@ function normalizeDaySummary(raw: unknown): HealthDaySummary | undefined {
   const hrvMs = finiteNumber(raw['hrvMs']);
   const peakHrBpm = finiteNumber(raw['peakHrBpm']);
   const vo2Max = finiteNumber(raw['vo2Max']);
+  const workoutMinutes = finiteNumber(raw['workoutMinutes']);
   return {
     date: raw['date'],
     ...(weightLb === undefined ? {} : { weightLb }),
@@ -139,7 +152,26 @@ function normalizeDaySummary(raw: unknown): HealthDaySummary | undefined {
     ...(hrvMs === undefined ? {} : { hrvMs: Math.round(hrvMs) }),
     ...(peakHrBpm === undefined ? {} : { peakHrBpm: Math.round(peakHrBpm) }),
     ...(vo2Max === undefined ? {} : { vo2Max: Math.round(vo2Max * 10) / 10 }),
+    ...(workoutMinutes === undefined ? {} : { workoutMinutes: Math.round(workoutMinutes) }),
   };
+}
+
+/** True when any day in the window contains at least one HealthKit metric value. */
+export function hasHealthMetrics(days: ReadonlyArray<HealthDaySummary>): boolean {
+  return days.some(
+    (day) =>
+      day.steps !== undefined ||
+      day.activeKcal !== undefined ||
+      day.restingKcal !== undefined ||
+      day.weightLb !== undefined ||
+      day.bodyFatPct !== undefined ||
+      day.sleepHours !== undefined ||
+      day.restingHrBpm !== undefined ||
+      day.hrvMs !== undefined ||
+      day.peakHrBpm !== undefined ||
+      day.vo2Max !== undefined ||
+      day.workoutMinutes !== undefined,
+  );
 }
 
 /** True when running inside native iOS with the FondNative HealthKit bridge loaded. */
@@ -162,6 +194,21 @@ export function readHealthStatus(): HealthAuthStatus {
   }
 }
 
+/** Reads authoritative HealthKit status using iOS request-status query when available. */
+export async function readHealthStatusAsync(): Promise<HealthAuthStatus> {
+  try {
+    const nativeMod = getFondNativeModule();
+    const asyncFn = nativeMod?.['healthStatusAsync'];
+    if (typeof asyncFn === 'function') {
+      const raw: unknown = await Promise.resolve(Reflect.apply(asyncFn, nativeMod, []));
+      return normalizeStatus(raw);
+    }
+    return readHealthStatus();
+  } catch {
+    return readHealthStatus();
+  }
+}
+
 /** Requests Apple Health read and write permissions on iOS. */
 export async function requestHealthAuthorization(): Promise<HealthAuthStatus> {
   try {
@@ -174,6 +221,21 @@ export async function requestHealthAuthorization(): Promise<HealthAuthStatus> {
     return normalizeStatus(raw);
   } catch {
     return unavailableStatus;
+  }
+}
+
+/** Opens iOS Settings for Fond so the user can manage Apple Health permissions. */
+export async function openHealthSettings(): Promise<boolean> {
+  try {
+    const nativeMod = getFondNativeModule();
+    const fn = nativeMod?.['openHealthSettings'];
+    if (typeof fn !== 'function') {
+      return false;
+    }
+    const ok: unknown = await Promise.resolve(Reflect.apply(fn, nativeMod, []));
+    return ok === true;
+  } catch {
+    return false;
   }
 }
 
@@ -218,6 +280,7 @@ export async function writeHealthWeightLb(weightLb: number, dateIso?: string): P
 /** Saves a completed workout session to Apple Health when available. */
 export async function writeHealthWorkoutSession(payload: {
   readonly title: string;
+  readonly archetype?: string;
   readonly durationMinutes: number;
   readonly activeKcal?: number;
   readonly completedAtIso?: string;
@@ -238,23 +301,44 @@ export async function writeHealthWorkoutSession(payload: {
 function readStorage(key: string): string | null {
   try {
     const storage: unknown = Reflect.get(globalThis, 'localStorage');
-    if (!isRecord(storage) || typeof storage['getItem'] !== 'function') {
-      return null;
+    if (isRecord(storage) && typeof storage['getItem'] === 'function') {
+      const val: unknown = Reflect.apply(storage['getItem'], storage, [key]);
+      if (typeof val === 'string') {
+        return val;
+      }
     }
-    const val: unknown = Reflect.apply(storage['getItem'], storage, [key]);
-    return typeof val === 'string' ? val : null;
   } catch {
-    return null;
+    // Fall through to native storage.
   }
+  try {
+    const nativeMod = getFondNativeModule();
+    const fn = nativeMod?.['getStorageItem'];
+    if (typeof fn === 'function') {
+      const val: unknown = Reflect.apply(fn, nativeMod, [key]);
+      return typeof val === 'string' ? val : null;
+    }
+  } catch {
+    // Native storage unavailable.
+  }
+  return null;
 }
 
 function writeStorage(key: string, value: string): void {
   try {
     const storage: unknown = Reflect.get(globalThis, 'localStorage');
-    if (!isRecord(storage) || typeof storage['setItem'] !== 'function') {
+    if (isRecord(storage) && typeof storage['setItem'] === 'function') {
+      Reflect.apply(storage['setItem'], storage, [key, value]);
       return;
     }
-    Reflect.apply(storage['setItem'], storage, [key, value]);
+  } catch {
+    // Fall through to native storage.
+  }
+  try {
+    const nativeMod = getFondNativeModule();
+    const fn = nativeMod?.['setStorageItem'];
+    if (typeof fn === 'function') {
+      Reflect.apply(fn, nativeMod, [key, value]);
+    }
   } catch {
     // Private browsing or memory-only runtime.
   }

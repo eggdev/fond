@@ -92,28 +92,43 @@ export function nativeHeartRateSettingsCard<M>(
           .style({ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' })
           .children(
             Typography.h4(h).children(`Resting HR: ${effectiveRhr} bpm`),
-            h.view.style({ flexDirection: 'row', gap: m.spacing * 1.5 }).children(
-              iconButton(h, {
-                ariaLabel: 'Decrease resting heart rate',
-                variant: 'outline',
-                size: 'sm',
-                onPress: mapMsg(
-                  Message.UpdatedGoals({
-                    goals: { ...goals, manualRestingHrBpm: Math.max(35, effectiveRhr - 2) },
+            h.view
+              .style({ flexDirection: 'row', alignItems: 'center', gap: m.spacing * 1.5 })
+              .children(
+                goals.manualRestingHrBpm !== null &&
+                  button(h, {
+                    label: 'Auto',
+                    accessibleName: 'Reset resting heart rate to Apple Health',
+                    variant: 'ghost',
+                    size: 'sm',
+                    onPress: mapMsg(
+                      Message.UpdatedGoals({
+                        goals: { ...goals, manualRestingHrBpm: null },
+                        notice: 'Resting HR reset to Apple Health baseline.',
+                      }),
+                    ),
                   }),
-                ),
-              }).children(icon(h, { icon: Minus, size: m.spacing * 4, color: t.fg })),
-              iconButton(h, {
-                ariaLabel: 'Increase resting heart rate',
-                variant: 'outline',
-                size: 'sm',
-                onPress: mapMsg(
-                  Message.UpdatedGoals({
-                    goals: { ...goals, manualRestingHrBpm: Math.min(115, effectiveRhr + 2) },
-                  }),
-                ),
-              }).children(icon(h, { icon: Plus, size: m.spacing * 4, color: t.fg })),
-            ),
+                iconButton(h, {
+                  ariaLabel: 'Decrease resting heart rate',
+                  variant: 'outline',
+                  size: 'sm',
+                  onPress: mapMsg(
+                    Message.UpdatedGoals({
+                      goals: { ...goals, manualRestingHrBpm: Math.max(35, effectiveRhr - 2) },
+                    }),
+                  ),
+                }).children(icon(h, { icon: Minus, size: m.spacing * 4, color: t.fg })),
+                iconButton(h, {
+                  ariaLabel: 'Increase resting heart rate',
+                  variant: 'outline',
+                  size: 'sm',
+                  onPress: mapMsg(
+                    Message.UpdatedGoals({
+                      goals: { ...goals, manualRestingHrBpm: Math.min(115, effectiveRhr + 2) },
+                    }),
+                  ),
+                }).children(icon(h, { icon: Plus, size: m.spacing * 4, color: t.fg })),
+              ),
           ),
       ),
       h.view.style({ gap: m.spacing * 1.5 }).children(

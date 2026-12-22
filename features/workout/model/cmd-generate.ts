@@ -57,10 +57,11 @@ export class GenerateWorkoutCommand extends Command.Service<GenerateWorkoutComma
             : undefined;
 
           const goals = HealthBridge.readSavedPersonalGoals();
-          const healthStatus = HealthBridge.readHealthStatus();
-          const healthDays = healthStatus.authorized
-            ? yield* Effect.promise(() => HealthBridge.readHealthDailyWindow(8))
-            : [];
+          const healthStatus = yield* Effect.promise(() => HealthBridge.readHealthStatusAsync());
+          const healthDays =
+            healthStatus.available && (healthStatus.authorized || healthStatus.requested === true)
+              ? yield* Effect.promise(() => HealthBridge.readHealthDailyWindow(8))
+              : [];
           const recentVitals = healthDays.map((day) => ({
             date: day.date,
             ...(day.restingHrBpm === undefined ? {} : { restingHrBpm: day.restingHrBpm }),
