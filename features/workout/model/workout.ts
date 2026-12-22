@@ -7,6 +7,7 @@ import * as CmdLoadContext from '@features/workout/model/cmd-load-context';
 import * as CmdSaveEquipment from '@features/workout/model/cmd-save-equipment';
 import * as CmdSaveSchedule from '@features/workout/model/cmd-save-schedule';
 import * as CmdSyncLive from '@features/workout/model/cmd-sync-live';
+import * as WorkoutAgent from '@features/workout/model/workout-agent';
 import * as Helpers from '@features/workout/model/workout-helpers';
 import * as Queries from '@features/workout/model/workout-queries';
 import * as WorkoutSync from '@features/workout/model/workout-sync';
@@ -21,13 +22,7 @@ import { Command, Component, Subscription, UiSchema } from 'effect/ui';
 export const ViewMode = Schema.Literals(['today', 'player', 'streak', 'gear', 'settings']);
 export type ViewMode = typeof ViewMode.Type;
 
-export const AgentChatEntrySchema = Schema.Struct({
-  id: Schema.String,
-  role: Schema.Literals(['user', 'assistant']),
-  text: Schema.String,
-  tag: Schema.NullOr(Schema.String),
-});
-export type AgentChatEntry = typeof AgentChatEntrySchema.Type;
+export type AgentChatEntry = WorkoutAgent.AgentChatEntry;
 
 export const QuickActionIdSchema = Schema.Literals([
   'add_gear',
@@ -46,8 +41,11 @@ export const Model = Schema.Struct({
   searchOpen: Schema.Boolean,
   quickActionsOpen: Schema.Boolean,
   agentDraft: Schema.String,
-  agentMessages: Schema.Array(AgentChatEntrySchema),
+  agentMessages: Schema.Array(WorkoutAgent.AgentChatEntrySchema),
   previewIndex: Schema.Int,
+  studioDark: Schema.Boolean,
+  stageSlowMo: Schema.Boolean,
+  todayAdjustOpen: Schema.Boolean,
   selectedStepId: Schema.NullOr(Schema.String),
   constraintText: Schema.String,
   adjustDrawerOpen: Schema.Boolean,
@@ -93,6 +91,10 @@ export const Message = UiSchema.TaggedEnum({
   },
   TriggeredQuickAction: { actionId: QuickActionIdSchema },
   CycledPreview: { delta: Schema.Int, total: Schema.Int },
+  SelectedPreview: { index: Schema.Int },
+  ToggledStudioTheme: {},
+  ToggledStageSlowMo: {},
+  ToggledTodayAdjust: {},
   OpenedStep: { id: Schema.String },
   ClosedStep: {},
   UpdatedConstraint: { text: Schema.String },
@@ -254,6 +256,9 @@ export const workoutLogic = {
       agentDraft: '',
       agentMessages: [],
       previewIndex: 0,
+      studioDark: false,
+      stageSlowMo: false,
+      todayAdjustOpen: false,
       selectedStepId: null,
       constraintText: '',
       adjustDrawerOpen: false,
@@ -332,6 +337,7 @@ export const workoutLogic = {
         searchOpen: false,
         selectedStepId: null,
         adjustDrawerOpen: false,
+        todayAdjustOpen: false,
         editingGearItem: null,
         expandedGearItem: null,
         gearCustomWeightInput: '',
@@ -361,6 +367,15 @@ export const workoutLogic = {
       return $.evolve({ previewIndex: next });
     },
 
+    SelectedPreview: ($: Context, { index }: typeof Message.cases.SelectedPreview.Type) =>
+      $.evolve({ previewIndex: Math.max(0, index) }),
+
+    ToggledStudioTheme: ($: Context) => $.evolve({ studioDark: !$.model.studioDark }),
+
+    ToggledStageSlowMo: ($: Context) => $.evolve({ stageSlowMo: !$.model.stageSlowMo }),
+
+    ToggledTodayAdjust: ($: Context) => $.evolve({ todayAdjustOpen: !$.model.todayAdjustOpen }),
+
     OpenedStep: ($: Context, { id }: typeof Message.cases.OpenedStep.Type) =>
       $.evolve({ selectedStepId: id }),
 
@@ -380,6 +395,7 @@ export const workoutLogic = {
       const date = $.model.todayDate || '2026-01-01';
       return $.evolve({
         busyAction: 'generating',
+        previewIndex: 0,
         errorMessage: null,
         statusNotice: null,
         seedCounter: nextSeed,
@@ -439,6 +455,7 @@ export const workoutLogic = {
           errorMessage: result.message,
           statusNotice: null,
           agentMessages: errorChat,
+          ...($.model.viewMode === 'today' ? { todayAdjustOpen: true } : {}),
         });
       }
       const nextLive =
@@ -470,6 +487,7 @@ export const workoutLogic = {
         lastSwaps: [...result.swaps],
         constraintText: '',
         adjustDrawerOpen: false,
+        todayAdjustOpen: false,
         liveState: nextLive,
         agentMessages: updatedChat,
       });
@@ -962,41 +980,11 @@ export const workoutLogic = {
         });
       }
 
-      const replyMap: globalThis.Record<
-        Exclude<Helpers.AgentPromptIntent, 'open_add_gear'>,
-        { readonly tag: string; readonly text: string }
-      > = {
-        adjust_workout: {
-          tag: 'Coach',
-          text: 'Queue today’s workout on Today first, then tell me any soreness or time limit and I will adjust it live.',
-        },
-        track_meal: {
-          tag: 'Meal logged',
-          text: `Captured "${text}". Nutrition tracking will sync this straight to your daily intake log as we build out the Kitchen module.`,
-        },
-        add_grocery: {
-          tag: 'Grocery captured',
-          text: `Captured "${text}". Grocery & pantry tracking will sync this into your household list.`,
-        },
-        add_recipe: {
-          tag: 'Recipe saved',
-          text: `Captured "${text}". Recipe library will index ingredients and prep steps here next.`,
-        },
-        general: {
-          tag: 'Fond Agent',
-          text: 'Got it. Tell me how you feel to adjust today’s workout, or tap a Quick Action below to add gear, track a meal, log groceries, or save a recipe.',
-        },
-      };
-      const matched = replyMap[intent];
-      const assistantEntry: AgentChatEntry = {
-        id: `a-${nextId + 1}`,
-        role: 'assistant',
-        text: matched.text,
-        tag: matched.tag,
-      };
       return $.evolve({
         agentDraft: '',
-        agentMessages: [...$.model.agentMessages, userEntry, assistantEntry],
+        agentMessages: [
+          ...WorkoutAgent.buildAgentFallbackConversation($.model.agentMessages, text, intent),
+        ],
       });
     },
 
@@ -1017,6 +1005,7 @@ export const workoutLogic = {
           quickActionsOpen: false,
           viewMode: 'today',
           adjustDrawerOpen: true,
+          todayAdjustOpen: true,
           errorMessage: null,
         });
       }

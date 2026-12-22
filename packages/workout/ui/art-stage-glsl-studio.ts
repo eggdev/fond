@@ -125,6 +125,13 @@ float calcFloorContactShadow(vec3 floorPos) {
     float bClear1 = max(uBellCenter[1].y - uBellCenter[1].w, 0.0);
     occ = max(occ, exp(-length(floorPos.xz - uBellCenter[1].xz) * 12.0) * exp(-bClear1 * 8.0));
   }
+  if (uBikeState.w > 0.5) {
+    float dRail = length(vec2(max(abs(floorPos.x - 0.09) - 0.54, 0.0), floorPos.z));
+    float dRearFoot = length(vec2(floorPos.x + 0.45, max(abs(floorPos.z) - 0.26, 0.0)));
+    float dFrontFoot = length(vec2(floorPos.x - 0.63, max(abs(floorPos.z) - 0.26, 0.0)));
+    float bikeGround = min(dRail, min(dRearFoot, dFrontFoot));
+    occ = max(occ, exp(-bikeGround * 14.0) * 0.85);
+  }
   return 1.0 - clamp(occ, 0.0, 1.0) * 0.58;
 }
 

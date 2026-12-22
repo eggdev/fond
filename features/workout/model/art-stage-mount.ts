@@ -13,18 +13,6 @@ import { Component, Mount } from 'effect/ui';
 
 const TRANSITION_DURATION_MS = 460;
 
-function setSlotText(root: Element, attr: string, prev: string, next: string): string {
-  if (prev === next) {
-    return prev;
-  }
-  const el = root.querySelector(attr);
-  if (el) {
-    el.textContent = next;
-    return next;
-  }
-  return prev;
-}
-
 type StageTransitionState = {
   readonly fromPose: Pose;
   readonly fromFraming: ClipFraming;
@@ -51,6 +39,7 @@ export const artStageCanvasMount = Mount.make(
         alpha: false,
         powerPreference: 'high-performance',
       });
+      const softwareGl = gl !== null && StageWebGl.isSoftwareWebGl(gl);
       const ctx2d = gl === null ? node.getContext('2d') : null;
       if (!gl && !ctx2d) {
         return Component.noop;
@@ -66,12 +55,11 @@ export const artStageCanvasMount = Mount.make(
       let yawVelocity = 0;
       let parallaxYaw = 0;
       let rafId: number | null = null;
+      let slowTimerId: number | null = null;
       let lastFrameTs: number | null = null;
       let elapsedS = 0.92;
       let transition: StageTransitionState | null = null;
-      let lastPhaseText = '';
-      let lastFeelText = '';
-      let lastBreathText = '';
+      let lastTelemetryText = '';
 
       const reducedMotionQuery =
         typeof win.matchMedia === 'function'
@@ -96,19 +84,14 @@ export const artStageCanvasMount = Mount.make(
         if (!stageRoot) {
           return;
         }
-        lastPhaseText = setSlotText(
-          stageRoot,
-          '[data-stage-phase-label]',
-          lastPhaseText,
-          phaseLabel,
-        );
-        lastFeelText = setSlotText(stageRoot, '[data-stage-feel-label]', lastFeelText, feelLabel);
-        lastBreathText = setSlotText(
-          stageRoot,
-          '[data-stage-breath-label]',
-          lastBreathText,
-          breathCue,
-        );
+        const telemetryLine = `${feelLabel} · ${phaseLabel} · ${breathCue}`;
+        if (telemetryLine !== lastTelemetryText) {
+          const textEl = stageRoot.querySelector('[data-stage-telemetry-line]');
+          if (textEl) {
+            textEl.textContent = telemetryLine;
+            lastTelemetryText = telemetryLine;
+          }
+        }
         const fillEl = stageRoot.querySelector('[data-stage-phase-fill]');
         if (fillEl instanceof HTMLElement) {
           fillEl.style.transformOrigin = 'left center';
@@ -192,7 +175,8 @@ export const artStageCanvasMount = Mount.make(
         const rect = node.getBoundingClientRect();
         const width = Math.max(240, Math.round(rect.width || 360));
         const height = Math.max(200, Math.round(rect.height || 300));
-        const dpr = Math.min(2, win.devicePixelRatio || 1);
+        const maxDpr = softwareGl ? 0.65 : 2;
+        const dpr = Math.min(maxDpr, win.devicePixelRatio || 1);
         const pixelW = Math.round(width * dpr);
         const pixelH = Math.round(height * dpr);
         if (node.width !== pixelW || node.height !== pixelH) {
@@ -251,6 +235,10 @@ export const artStageCanvasMount = Mount.make(
           win.cancelAnimationFrame(rafId);
           rafId = null;
         }
+        if (slowTimerId !== null) {
+          win.clearTimeout(slowTimerId);
+          slowTimerId = null;
+        }
       };
 
       let drag: {
@@ -308,8 +296,19 @@ export const artStageCanvasMount = Mount.make(
             rafId = null;
             return;
           }
+          if (softwareGl && transition === null && drag === null && Math.abs(yawVelocity) <= 0.2) {
+            rafId = null;
+            slowTimerId = win.setTimeout(() => {
+              slowTimerId = null;
+              if (!disposed && active) {
+                rafId = win.requestAnimationFrame(tick);
+              }
+            }, 240);
+            return;
+          }
           rafId = win.requestAnimationFrame(tick);
         };
+        drawAt(elapsedS, nowPerf);
         rafId = win.requestAnimationFrame(tick);
       };
 
@@ -322,6 +321,7 @@ export const artStageCanvasMount = Mount.make(
                 currentArgs.mode,
                 currentArgs.side,
                 currentArgs.durationS,
+                currentArgs.ride,
               )
             : '';
           const nextKey = StageClips.cacheKeyFor(
@@ -329,6 +329,7 @@ export const artStageCanvasMount = Mount.make(
             next.mode,
             next.side,
             next.durationS,
+            next.ride,
           );
           currentArgs = next;
 
@@ -339,7 +340,14 @@ export const artStageCanvasMount = Mount.make(
 
           const [loadedMain, loadedGhost] = yield* Effect.all(
             [
-              StageClips.loadArtClip(api, next.motionId, next.mode, next.side, next.durationS),
+              StageClips.loadArtClip(
+                api,
+                next.motionId,
+                next.mode,
+                next.side,
+                next.durationS,
+                next.ride,
+              ),
               StageClips.loadArtClip(api, next.ghostMotionId, 'reps', 'both', 45),
             ],
             { concurrency: 2 },
@@ -453,6 +461,8 @@ export const artStageCanvasMount = Mount.make(
           return;
         }
         event.preventDefault();
+        transition = null;
+        yawVelocity = 0;
         const delta = event.key === 'ArrowLeft' ? -15 : 15;
         userYawOffset = FigureGeometry.normalizeOrbitYaw(userYawOffset + delta);
         drawAt(elapsedS, win.performance.now());

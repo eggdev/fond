@@ -507,7 +507,8 @@
 }
 
 /* Art-directed workout themes scoped by data-studio-theme. */
-[data-studio-theme] {
+[data-studio-theme],
+.min-h-dvh:has(.workspace [data-studio-theme]) {
   --shadow-raised: var(--elevation-raised);
   --shadow-card: var(--elevation-card);
   --shadow-button-primary:
@@ -536,7 +537,8 @@
   --sidebar-tint: color-mix(in oklab, var(--accent) 10%, transparent);
 }
 
-[data-studio-theme='sunlit'] {
+[data-studio-theme='sunlit'],
+.min-h-dvh:has(.workspace [data-studio-theme='sunlit']) {
   color-scheme: light;
   --rail: #e7dfd1;
   --bg: #f3ede2;
@@ -580,7 +582,8 @@
   --elevation-card: 0 0.125rem 0.5rem rgb(36 24 12 / 6%), 0 0 0 0.0625rem rgb(36 24 12 / 6%);
 }
 
-[data-studio-theme='nocturne'] {
+[data-studio-theme='nocturne'],
+.min-h-dvh:has(.workspace [data-studio-theme='nocturne']) {
   color-scheme: dark;
   --rail: #090807;
   --bg: #0e0c0b;
