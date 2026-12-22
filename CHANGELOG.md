@@ -1,0 +1,14 @@
+# Changelog
+
+## 2.1.0 (2026-12-22)
+
+### Features
+
+- Add Karvonen %HRR heart-rate zones, HRV/resting-HR readiness scoring, rolling 80/20 weekly zone scheduling, Zone 2 Base and Norwegian 4x4 VO2max rides, HealthKit peak HR and VO2max reads, and HR zone controls across web and native views.
+
+### Fixes and maintenance
+
+- Fix Apple Health permissions, read-only sync, workout export, sleep attribution, and native goals persistence.
+- Bump native iOS/Android build to 21, track local Expo HealthKit Swift module sources, and update HealthKit permission copy for heart-rate training.
+- Bump native iOS and Android build number to 22 for Apple Health fixes release.
+- Add Workout Today design proposal with Today baseline and directions A, B, and C.
