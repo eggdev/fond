@@ -1,13 +1,14 @@
 ---
 title: Workout Today art-directed stage
-status: proposed
+status: adopted
 date: 2026-12-22
+issue: FOND-1000
 screen: features/workout/web/today-view.ts
 prototype: apps/web/src/proposals/workout-today.ts
 gallery: /gallery/proposal-workout-today
 directions: [today, a, b, c]
-adopted: ''
-decided: ''
+adopted: a
+decided: 2026-12-22
 retired: ''
 ---
 
@@ -68,4 +69,16 @@ Rounds: 8. The last round returned no finding.
 
 ## Decision
 
+Adopted **A** on 2026-12-22: "A is good" (chosen after adding paired Light and Dark studio modes and live 12-muscle 3D illumination on [PR #42](https://github.com/eggdev/fond/pull/42)). Build ticket: `FOND-1000`.
+
 ## Spec
+
+- **Themes**: Scope the Today screen to `data-studio-theme="sunlit"` in Light Mode and `data-studio-theme="nocturne"` in Dark Mode, with an inline `Sun` or `Moon` toggle button.
+- **3D Stage**: Render the WebGL2 GLSL 300 es 3D SDF sculpture (`artStageCanvasMount`) with Canvas 2D fallback, 360-degree drag and arrow-key orbit, and reduced-motion freeze.
+- **Live Muscle Illumination**: Highlight active 3D muscle bellies (`evaluateMuscleActivation`) in terracotta glaze (Light) or molten copper-amber (Dark), paired with a live `Feel:` HUD cue.
+- **Stage Bar**: Show the 60 fps phase bar, `Feel:` active muscle cue, phase and breath labels, and a `0.5× form` slow-motion toggle (`aria-pressed`).
+- **Desktop Room Stage (1024 px)**: Split 8 columns for the 3D stage (with rear Up Next ghost and cue strip) and 4 columns for controls.
+- **Phone (390 px)**: Stack the 3D stage above the workout title, tabular hero metric (`3×12` or `1:00`), 5-step phase scrubber, and primary action row.
+- **Controls & Preserved Flows**: Keep one primary `Start workout` (or `Resume workout`) button, `Join live session` when household sync is active, and `Gear & streak` navigation.
+- **Short Pass & Swap Disclosure**: Provide the `Short passes` banked dot bar (`Fold to 12m` / `Low energy 15m`) and a collapsible soreness or gear swap `form`.
+- **States**: Render `skeleton` placeholders while loading, `emptyState` cards for rest day, load error, and ended access, and inline `field` refusal recovery on invalid swaps.

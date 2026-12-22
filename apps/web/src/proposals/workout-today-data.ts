@@ -13,13 +13,7 @@ import { Check, Gauge, Lock, Sparkles } from 'lucide';
 export type ProposalWidth = 'phone' | 'desktop';
 export type ProposalState = 'default' | 'empty' | 'loading' | 'error' | 'refused' | 'no-access';
 export type StudioColorScheme = 'light' | 'dark';
-export type StudioThemeName =
-  | 'sunlit'
-  | 'nocturne'
-  | 'chrono'
-  | 'chrono-light'
-  | 'aura'
-  | 'aura-light';
+export type StudioThemeName = 'sunlit' | 'nocturne';
 
 export const SAMPLE_WORKOUT = {
   id: 'proposal-workout-today',
@@ -199,10 +193,6 @@ export const PROPOSAL_COPY = {
   refusedTitle: 'Could not apply swap',
   refusedBody:
     'No replacement fits "barbell only, zero knee bend" with your racked gear. Edit your note and try again.',
-  refusedRemoteBody:
-    'No replacement fits "Swap calf" with your racked gear. Pick "No jump" or "12m pass", or continue with the current step.',
-  refusedStageBody:
-    'No replacement fits "Swap calf" with your racked gear. Pick another swap on your phone remote, or continue with the current step.',
   refusedInput: 'Barbell only, zero knee bend',
   noAccessTitle: 'Household gym access ended',
   noAccessBody: 'You no longer have access to this shared space. Sign in again or switch spaces.',
@@ -372,28 +362,6 @@ export function artDirectedStageCanvas<M>(
               }).attr('aria-pressed', slowMo ? 'true' : 'false'),
             ),
       ),
-    );
-}
-
-export function renderHrZoneCorridorSvg<M>(h: Html.H<M>) {
-  return h.svg
-    .attrs({
-      viewBox: '0 0 240 52',
-      fill: 'none',
-      'aria-hidden': 'true',
-    })
-    .class('h-13 w-full text-accent-text')
-    .children(
-      h.rect
-        .attrs({ x: '0', y: '14', width: '240', height: '22', rx: '4', fill: 'currentColor' })
-        .class('opacity-15'),
-      h.path.attrs({
-        d: 'M4 42 C 28 38, 44 26, 70 24 C 96 22, 118 28, 146 21 C 172 15, 198 24, 236 19',
-        stroke: 'currentColor',
-        'stroke-width': '2.2',
-        'stroke-linecap': 'round',
-      }),
-      h.circle.attrs({ cx: '236', cy: '19', r: '3.5', fill: 'currentColor' }),
     );
 }
 
