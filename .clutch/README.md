@@ -77,3 +77,14 @@ The default phase file has entries for Triage, Planning, Build, Review and Deplo
 the owner. Check a change with `mise exec -- bun run clutch tickets phases --check`.
 [Dispatch tests](../apps/cli/src/tickets/dispatch.test.ts) cover claims,
 limits and failure recovery.
+
+Fond uses Codex for ticket threads and the [factory agents](../factory/agents/)
+they run. If T3 reports success without a readable thread ID, Clutch blocks
+the phase to prevent a duplicate launch. It also holds the ticket if later
+phases need to reuse that thread.
+
+Check T3 for the ticket ID before retrying. If no thread started, use
+`tickets phase <id> <phase> ready` and release any hold from the failed launch.
+To reconnect a running work thread, keep the ticket held, mark that phase
+ready, then run `tickets claim <id> <phase> --as <name> --thread <thread-id>`
+before releasing it.

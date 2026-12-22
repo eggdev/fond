@@ -6,7 +6,7 @@ import path from 'node:path';
 import * as Change from '@/tickets/change';
 import * as Finish from '@/tickets/finish';
 import type { PhaseEntry, PhaseFile } from '@/tickets/phases';
-import type { TicketStore } from '@/tickets/store';
+import type { Phase, TicketStore } from '@/tickets/store';
 import * as BranchPrefix from '@/worktree/branch-prefix';
 
 /** What the driver needs: the store, the phase file and where the project is. */
@@ -59,6 +59,9 @@ async function t3(...args: string[]) {
   }
   return out;
 }
+
+// T3 writes warnings to stdout even in JSON mode.
+const jsonFlags = ['--json', '--log-level', 'error'];
 
 const slug = (title: string) =>
   title
@@ -139,7 +142,7 @@ function workThread(driver: Driver, id: string) {
  * path, or null when the thread has none yet.
  */
 async function linkWorktree(driver: Driver, id: string, thread: string) {
-  const shown = JSON.parse(await t3('thread', 'show', '--json', thread)) as {
+  const shown = JSON.parse(await t3('thread', 'show', ...jsonFlags, thread)) as {
     thread: { worktreePath: string | null };
   };
   const value = shown.thread.worktreePath || null;
@@ -149,14 +152,24 @@ async function linkWorktree(driver: Driver, id: string, thread: string) {
   return value;
 }
 
-/** Starts the thread of a claimed phase, or sends the prompt to the work thread. Returns the thread id. */
+/** A successful start can still return unreadable output. Retrying could start a second thread. */
+function startedThreadId(output: string) {
+  try {
+    const result = JSON.parse(output) as { threadId?: unknown } | null;
+    return typeof result?.threadId === 'string' ? result.threadId.trim() || null : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Starts a claimed phase or sends its prompt to the existing work thread. */
 async function startThread(driver: Driver, row: { id: string; phase: string; title: string }) {
   const entry = entryOf(driver.file, row.phase) as PhaseEntry;
   const prompt = promptOf(driver.file, row.id, row.phase, entry, driver.projectDir);
   const existing = entry.thread === 'work' ? workThread(driver, row.id) : null;
   if (existing) {
     await t3('thread', 'send', existing, prompt);
-    return existing;
+    return { thread: existing, branch: null };
   }
   const model = entry.thread === 'work' ? driver.file.work_thread : entry;
   const branch = BranchPrefix.idBranch(
@@ -167,7 +180,7 @@ async function startThread(driver: Driver, row: { id: string; phase: string; tit
   const out = await t3(
     'thread',
     'start',
-    '--json',
+    ...jsonFlags,
     '--title',
     `${row.id} ${row.phase}: ${row.title}`,
     ...(model.provider && model.model
@@ -177,13 +190,54 @@ async function startThread(driver: Driver, row: { id: string; phase: string; tit
     driver.projectDir,
     prompt,
   );
-  const { threadId } = JSON.parse(out) as { threadId: string };
-  if (entry.thread === 'work') {
-    Change.linkTicket(driver.store, driver.actor, row.id, { kind: 'branch', value: branch });
-    // `start` prints no worktree, so ask the thread for it. A check runs there.
-    await linkWorktree(driver, row.id, threadId);
+  return { thread: startedThreadId(out), branch: entry.thread === 'work' ? branch : null };
+}
+
+/** The agent may have advanced the phase before the start command returns. */
+function recordStart(
+  { store, actor }: Driver,
+  claim: Phase,
+  result: Awaited<ReturnType<typeof startThread>> | { error: string },
+): LogLine {
+  const { id, phase } = claim;
+  const at = { ticket: id, phase };
+  const current = store.phases(id).find((row) => row.phase === phase);
+  if (
+    current?.status !== 'in_progress' ||
+    current.claimedBy !== actor ||
+    current.startedAt !== claim.startedAt ||
+    current.thread !== null
+  ) {
+    return { kind: 'skip', ...at, reason: 'The claim changed during launch.' };
   }
-  return threadId;
+  if ('error' in result) {
+    Change.setPhase(store, actor, id, {
+      phase,
+      status: 'ready',
+      reason: `The thread did not start: ${result.error}`,
+    });
+    return { kind: 'fail', ...at, error: result.error };
+  }
+  const { thread, branch } = result;
+  if (!thread) {
+    const reason = 'T3 reported success without a readable threadId. Check T3 before retrying.';
+    // A running agent can still finish this phase. Later work must reuse its thread.
+    if (branch && !store.ticket(id).hold) {
+      Change.holdTicket(
+        store,
+        actor,
+        id,
+        `${reason} Locate the work thread for ${branch} before release.`,
+      );
+    }
+    Change.setPhase(store, actor, id, { phase, status: 'blocked', reason });
+    return { kind: 'fail', ...at, error: reason };
+  }
+  Change.setThread(store, actor, id, { phase, thread });
+  if (branch) {
+    Change.linkTicket(store, actor, id, { kind: 'branch', value: branch });
+  }
+  return { kind: 'start', ...at, thread };
 }
 
 /** The worktree of a ticket: its link, or else the worktree that its work thread reports now. */
@@ -202,8 +256,8 @@ async function worktreeOf(driver: Driver, id: string) {
  * starts the thread of each ready phase that fits the limits. The claim makes
  * the start safe from several processes at once: a phase that another process
  * claimed first is left to it. A ready phase with no entry in the phase file
- * stays ready. A start that fails sets the phase back to `ready` with the
- * error, so the next dispatch tries again.
+ * stays ready. Retry failed commands, but block a successful start with no
+ * usable thread id so another dispatch cannot duplicate the work.
  */
 export async function dispatch(driver: Driver) {
   const lines: LogLine[] = [];
@@ -220,37 +274,34 @@ export async function dispatch(driver: Driver) {
       continue;
     }
     // The limit check and the claim are one transaction, so two processes cannot both pass a limit.
-    let limit: string | null;
+    let claim: string | Phase;
     try {
-      limit = driver.store.db
+      claim = driver.store.db
         .transaction(() => {
           const passed = limitPassed(driver, entry);
-          if (!passed) {
-            Change.claimPhase(driver.store, driver.actor, row.id, row.phase, null);
+          if (passed) {
+            return passed;
           }
-          return passed;
+          Change.claimPhase(driver.store, driver.actor, row.id, row.phase, null);
+          return driver.store.phase(row.id, row.phase);
         })
         .immediate();
     } catch {
       // Another process claimed the phase first, so it starts the thread.
       continue;
     }
-    if (limit) {
-      lines.push(await log(driver, { kind: 'skip', ...at, reason: `${limit}.` }));
+    if (typeof claim === 'string') {
+      lines.push(await log(driver, { kind: 'skip', ...at, reason: `${claim}.` }));
       continue;
     }
-    try {
-      const thread = await startThread(driver, row);
-      Change.setThread(driver.store, driver.actor, row.id, { phase: row.phase, thread });
-      lines.push(await log(driver, { kind: 'start', ...at, thread }));
-    } catch (error) {
-      const message = error instanceof Error ? error.message : String(error);
-      Change.setPhase(driver.store, driver.actor, row.id, {
-        phase: row.phase,
-        status: 'ready',
-        reason: `The thread did not start: ${message}`,
-      });
-      lines.push(await log(driver, { kind: 'fail', ...at, error: message }));
+    const result = await startThread(driver, row).catch((error: unknown) => ({
+      error: error instanceof Error ? error.message : String(error),
+    }));
+    const line = driver.store.db.transaction(() => recordStart(driver, claim, result)).immediate();
+    lines.push(await log(driver, line));
+    if (line.kind === 'start' && 'branch' in result && result.branch && result.thread) {
+      // Worktree setup can lag behind launch. The phase check asks again when needed.
+      await linkWorktree(driver, row.id, result.thread).catch(() => null);
     }
   }
   return lines;

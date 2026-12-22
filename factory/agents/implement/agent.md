@@ -1,8 +1,8 @@
 ---
 role: implement
 description: Builds one issue on its lane branch and opens its pull request, or fixes the blocking findings of a review.
-harness: claude
-model: claude-opus-5-5
+harness: codex
+model: gpt-6.2-sol
 runner: spark
 reads:
   - AGENTS.md

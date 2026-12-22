@@ -13,10 +13,10 @@ import * as TicketProject from '@/testing/ticket-project';
 const spawnBudget = 30_000;
 
 const triageOwn =
-  '  - { id: triage, thread: own, provider: claudeAgent, model: haiku, prompt: Triage. }\n';
+  '  - { id: triage, thread: own, provider: codex, model: gpt-6-luna, prompt: Triage. }\n';
 
 test(
-  'tickets add starts one thread, and a second dispatch starts none',
+  'tickets add suppresses T3 warnings on stdout and a second dispatch starts no duplicate',
   async () => {
     await using shop = await TicketProject.project(
       TicketProject.phaseFile('{ threads: 6, device: 2 }', triageOwn),
@@ -29,16 +29,18 @@ test(
     });
     const calls = await shop.calls();
     expect(calls).toHaveLength(1);
-    expect(defined(calls[0]).slice(0, 9)).toEqual([
+    expect(defined(calls[0]).slice(0, 11)).toEqual([
       'thread',
       'start',
       '--json',
+      '--log-level',
+      'error',
       '--title',
       'SH-1000 triage: Fix the login',
       '--provider',
-      'claudeAgent',
+      'codex',
       '--model',
-      'haiku',
+      'gpt-6-luna',
     ]);
     expect(defined(calls[0]).at(-1)).toContain('clutch tickets phase SH-1000 triage done');
     expect(await shop.tickets(['dispatch'])).toMatchObject({ code: 0, json: { dispatch: [] } });
@@ -66,7 +68,7 @@ test(
     const calls = await shop.calls();
     expect(calls[0]).toContain('--worktree');
     expect(defined(calls[0]).slice(-4, -1)).toEqual(['--branch', 'shop/sh-1000-first', shop.root]);
-    expect(calls[1]).toEqual(['thread', 'show', '--json', 'thread-1']);
+    expect(calls[1]).toEqual(['thread', 'show', '--json', '--log-level', 'error', 'thread-1']);
 
     const second = await TicketProject.routed(shop, 'Second', 'build');
     expect(TicketProject.status(second.done, 'build')?.status).toBe('ready');
@@ -87,6 +89,46 @@ test(
       'SH-1001 build skip',
       'SH-1001 build start',
     ]);
+  },
+  spawnBudget,
+);
+
+test(
+  'a successful start without a usable thread id blocks automatic retries',
+  async () => {
+    await using shop = await TicketProject.project(
+      TicketProject.phaseFile('{ threads: 6, device: 2 }', triageOwn),
+    );
+    const replies = [
+      '[warning]\n{"threadId":"thread-1"}',
+      '{}',
+      '{"threadId":" "}',
+      '{"threadId":42}',
+    ];
+    for (const reply of replies) {
+      const added = await shop.tickets(['add', 'Fix', '--description', 'x'], {
+        FAKE_T3_START: reply,
+      });
+      const phase = TicketProject.status(added, 'triage');
+      expect(phase).toMatchObject({ status: 'blocked', thread: null });
+      expect(phase?.blockedReason).toContain('threadId');
+    }
+    expect(await shop.tickets(['dispatch'])).toMatchObject({ code: 0, json: { dispatch: [] } });
+    expect(await shop.calls()).toHaveLength(replies.length);
+  },
+  spawnBudget,
+);
+
+test(
+  'a phase completed while T3 starts stays done',
+  async () => {
+    await using shop = await TicketProject.project(
+      TicketProject.phaseFile('{ threads: 6, device: 2 }', triageOwn),
+    );
+    const added = await shop.tickets(['add', 'Fix', '--description', 'x'], { FAKE_T3_FINISH: '1' });
+    expect(TicketProject.status(added, 'triage')?.status).toBe('done');
+    expect(await shop.tickets(['dispatch'])).toMatchObject({ code: 0, json: { dispatch: [] } });
+    expect(await shop.calls()).toHaveLength(1);
   },
   spawnBudget,
 );
@@ -278,12 +320,7 @@ test(
     expect(await shop.tickets(['phases', '--check'])).toMatchObject({ code: 0 });
     const added = await shop.tickets(['add', 'Fix the total', '--description', 'The total is 0.']);
     const [triage] = await shop.calls();
-    expect(defined(triage).slice(5, 9)).toEqual([
-      '--provider',
-      'claudeAgent',
-      '--model',
-      'claude-sonnet-5-5',
-    ]);
+    expect(defined(triage).slice(7, 11)).toEqual(['--provider', 'codex', '--model', 'gpt-6-luna']);
     expect(defined(triage).at(-1)).toContain('`mise exec -- bun run clutch tickets show SH-1000`');
     expect(defined(triage).at(-1)).toContain('hold the ticket');
 
@@ -298,19 +335,19 @@ test(
       thread: 'thread-2',
     });
     const [, build] = await shop.calls();
-    expect(defined(build).slice(9, 13)).toEqual([
+    expect(defined(build).slice(11, 15)).toEqual([
       '--worktree',
       'origin/main',
       '--branch',
       'shop/sh-1000-fix-the-total',
     ]);
-    expect(defined(build).slice(6, 9)).toEqual(['claudeAgent', '--model', 'claude-opus-5-5']);
+    expect(defined(build).slice(8, 11)).toEqual(['codex', '--model', 'gpt-6.2-sol']);
   },
   spawnBudget,
 );
 
 test(
-  'a ticket that triage holds keeps its reason, and no Build thread starts',
+  'a held ticket keeps its reason and starts Planning on Codex only after release',
   async () => {
     await using shop = await TicketProject.project(defaultPhases);
     const added = await shop.tickets(['add', 'Make it better', '--description', 'It is slow.']);
@@ -323,13 +360,41 @@ test(
     expect(TicketProject.status(done, 'planning')?.status).toBe('not_ready');
     const calls = await shop.calls();
     expect(calls.filter((call) => call[1] === 'start')).toHaveLength(1);
+    await shop.tickets(['release', id]);
+    const [, planning] = await shop.calls();
+    expect(defined(planning).slice(7, 11)).toEqual([
+      '--provider',
+      'codex',
+      '--model',
+      'gpt-6.2-sol',
+    ]);
   },
   spawnBudget,
 );
 
 test(
-  'done looks the worktree up again from the work thread, and the check gets CLUTCH_TICKET',
+  'a work thread with no readable id cannot start a second thread when Build finishes',
   async () => {
+    const phases =
+      '  - { id: build, thread: work, prompt: Build. }\n  - { id: review, thread: work, prompt: Review. }\n';
+    await using shop = await TicketProject.project(
+      TicketProject.phaseFile('{ threads: 6, device: 2 }', phases),
+    );
+    const { id, done } = await TicketProject.routed(shop, 'Fix', 'build,review', {
+      FAKE_T3_START: 'invalid',
+    });
+    expect(TicketProject.status(done, 'build')?.status).toBe('blocked');
+    const built = await shop.tickets(['phase', id, 'build', 'done']);
+    expect(built.json.ticket.holdReason).toContain('threadId');
+    expect(TicketProject.status(built, 'review')?.status).toBe('not_ready');
+    expect(await shop.calls()).toHaveLength(1);
+  },
+  spawnBudget,
+);
+
+test.each(['missing', 'invalid'])(
+  'done retries the %s worktree lookup on the same thread and the check gets CLUTCH_TICKET',
+  async (reply) => {
     const build =
       '  - { id: build, thread: work, prompt: Build., check: \'test "$CLUTCH_TICKET" = SH-1000 && test -f here\' }\n';
     await using shop = await TicketProject.project(
@@ -338,12 +403,19 @@ test(
     const later = path.join(shop.home, 'worktree');
     await mkdir(later);
     await writeFile(path.join(later, 'here'), '');
-    // T3 Code has no worktree path yet when the thread starts.
-    const { id, done } = await TicketProject.routed(shop, 'Fix', 'build', { FAKE_WORKTREE: '' });
+    const env = reply === 'missing' ? { FAKE_WORKTREE: '' } : { FAKE_T3_SHOW: 'invalid' };
+    const { id, done } = await TicketProject.routed(shop, 'Fix', 'build', env);
+    expect(TicketProject.status(done, 'build')).toMatchObject({
+      status: 'in_progress',
+      thread: 'thread-1',
+    });
     expect(done.json.ticket.links).toEqual([{ kind: 'branch', value: 'shop/sh-1000-fix' }]);
+    expect(await shop.tickets(['dispatch'])).toMatchObject({ code: 0, json: { dispatch: [] } });
     const built = await shop.tickets(['phase', id, 'build', 'done'], { FAKE_WORKTREE: later });
     expect(built.code).toBe(0);
     expect(built.json.ticket.links.at(-1)).toEqual({ kind: 'worktree', value: later });
+    const calls = await shop.calls();
+    expect(calls.map((call) => call[1])).toEqual(['start', 'show', 'show']);
   },
   spawnBudget,
 );

@@ -16,7 +16,7 @@ const config =
 
 /** A phase file with the limits and the phase entries of one test. */
 export const phaseFile = (limits: string, phases: string) =>
-  `schemaVersion: 1\nlimits: ${limits}\nwork_thread: { provider: claudeAgent, model: opus }\nphases:\n${phases}`;
+  `schemaVersion: 1\nlimits: ${limits}\nwork_thread: { provider: codex, model: gpt-6.2-sol }\nphases:\n${phases}`;
 
 const fakeT3 = (log: string) => `#!${process.execPath}
 const fs = require('node:fs');
@@ -24,8 +24,17 @@ const args = process.argv.slice(2);
 fs.appendFileSync(${JSON.stringify(log)}, JSON.stringify(args) + '\\n');
 if (process.env.FAKE_T3_FAIL) { console.error('The T3 Code server is not running.'); process.exit(1); }
 const count = fs.readFileSync(${JSON.stringify(log)}, 'utf-8').trim().split('\\n').length;
-if (args[1] === 'start') console.log(JSON.stringify({ threadId: 'thread-' + count, projectId: 'p', runId: 'r' }));
-if (args[1] === 'show') console.log(JSON.stringify({ thread: { threadId: args[3], worktreePath: process.env.FAKE_WORKTREE ?? null }, messages: [] }));
+if (args.includes('--json') && args[args.indexOf('--log-level') + 1] !== 'error') {
+  console.log('[18:52:42.779] WARN (#20): Database migration history diverges from this build.');
+}
+if (args[1] === 'start') {
+  if (process.env.FAKE_T3_FINISH) {
+    const done = Bun.spawnSync([process.execPath, ${JSON.stringify(main)}, 'tickets', 'phase', 'SH-1000', 'triage', 'done']);
+    if (done.exitCode !== 0) process.exit(1);
+  }
+  console.log(process.env.FAKE_T3_START ?? JSON.stringify({ threadId: 'thread-' + count, projectId: 'p', runId: 'r' }));
+}
+if (args[1] === 'show') console.log(process.env.FAKE_T3_SHOW ?? JSON.stringify({ thread: { threadId: args.at(-1), worktreePath: process.env.FAKE_WORKTREE ?? null }, messages: [] }));
 if (args[1] === 'send') console.log(JSON.stringify({ delivery: 'queued' }));
 `;
 
