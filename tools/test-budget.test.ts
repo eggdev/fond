@@ -174,11 +174,13 @@ test('over budget, the script warns with the fix hint and the same listing', asy
 });
 
 test('CI reports an over-budget passing suite as a warning annotation', () => {
-  const run = Bun.spawnSync([process.execPath, script, '0.001', '--', process.execPath, '-e', ''], {
+  // An empty expression prints Bun's help and leaves the elapsed time up to process startup.
+  const slow = [process.execPath, '-e', 'Bun.sleepSync(20)'];
+  const run = Bun.spawnSync([process.execPath, script, '0.001', '--', ...slow], {
     env: { ...process.env, GITHUB_ACTIONS: 'true' },
   });
   expect(run.exitCode).toBe(0);
-  expect(run.stdout.toString()).toContain('::warning title=Over the test budget::');
+  expect(run.stdout.toString()).toStartWith('::warning title=Over the test budget::');
 });
 
 test('test failures still fail regardless of the time budget', () => {

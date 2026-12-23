@@ -1,8 +1,8 @@
 ---
 role: verify
 description: Drives the change of one PR in the app on the Spark, and posts mobile and desktop screenshots on the PR.
-harness: claude
-model: claude-opus-5-5
+harness: codex
+model: gpt-6.2-sol
 runner: spark
 reads:
   - .agents/skills/verify/SKILL.md

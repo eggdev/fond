@@ -1,8 +1,8 @@
 ---
 role: spec
 description: Writes the plan for one issue before work starts - its steps, files and acceptance criteria, each with a Verify command.
-harness: claude
-model: claude-opus-5-5
+harness: codex
+model: gpt-6.2-sol
 runner: spark
 reads:
   - docs/contributing/stage-agents.md

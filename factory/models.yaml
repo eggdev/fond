@@ -2,12 +2,9 @@
 # must be an id in this list, with the same harness. See the models.yaml section of
 # https://github.com/eggdev/clutch/blob/main/docs/contributing/architecture/factory-tree.md.
 models:
-  - id: claude-opus-5-5
-    harness: claude
-    where: Anthropic, through Claude Code in T3
-  - id: claude-sonnet-5-5
-    harness: claude
-    where: Anthropic, through Claude Code in T3
+  - id: gpt-6.2-sol
+    harness: codex
+    where: OpenAI, through the Codex CLI in T3
   - id: qwen3.6
     harness: qwen
     where: Spark, Ollama at localhost:11434, OpenAI API

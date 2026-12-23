@@ -6,13 +6,13 @@ limits:
   threads: 6 # work threads that run at once on this machine
   device: 2 # phases that need a device, at once
 work_thread:
-  provider: claudeAgent
-  model: claude-opus-5-5
+  provider: codex
+  model: gpt-6.2-sol
 phases:
   - id: triage
     thread: own # work: the one work thread of the ticket. own: a thread of its own.
-    provider: claudeAgent
-    model: claude-sonnet-5-5
+    provider: codex
+    model: gpt-6-luna
     prompt: |
       Triage the ticket. Change no code, and start no other work.
       Run each `tickets` command below with the Clutch command of the last line of this prompt.
@@ -28,8 +28,8 @@ phases:
     advance: agent # agent | owner
   - id: planning
     thread: own
-    provider: claudeAgent
-    model: claude-opus-5-5
+    provider: codex
+    model: gpt-6.2-sol
     workflow: plan
     prompt: |
       Run the verified `plan` workflow for this ticket to scope requirements, check design/architecture tradeoffs, and write crisp acceptance criteria back to the ticket with `tickets edit <id>`.
