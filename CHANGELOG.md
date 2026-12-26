@@ -1,5 +1,17 @@
 # Changelog
 
+## 2.3.0 (2026-12-26)
+
+### Features
+
+- Bring Sunlit and Nocturne to every Fond screen, with movement previews, muscle cues and guided workouts on web, iOS and Android.
+- Add the Pilates reformer board to household equipment, exercise catalog, 3D mannequin renderer, and a dedicated Pilates board & core workout archetype.
+
+### Fixes and maintenance
+
+- Run Fond ticket work through Codex and prevent duplicate agent launches when T3 returns an unreadable response.
+- Set the iOS and Android build numbers to 23 for the Sunlit and Nocturne release.
+
 ## 2.2.0 (2026-12-22)
 
 ### Features
