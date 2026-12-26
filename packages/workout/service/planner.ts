@@ -4,6 +4,7 @@ import * as PlannerArchetypes from '@repo/workout/service/planner-archetypes';
 import type { AnchorPicker, ArchetypeContext } from '@repo/workout/service/planner-archetypes';
 import * as PlannerBlocks from '@repo/workout/service/planner-blocks';
 import type { SessionConstraints } from '@repo/workout/service/planner-blocks';
+import * as PlannerPilates from '@repo/workout/service/planner-pilates';
 import * as PlannerTiming from '@repo/workout/service/planner-timing';
 import * as PlannerValidate from '@repo/workout/service/planner-validate';
 import type {
@@ -53,6 +54,10 @@ function hasStationaryBike(library: SanitizedLibrary, equipment: HouseholdEquipm
   );
 }
 
+function hasPilatesBoard(library: SanitizedLibrary, equipment: HouseholdEquipment): boolean {
+  return LibraryFilter.effectiveEquipmentCount('pilates_board', equipment, library.countsAs) >= 1;
+}
+
 function defaultZoneForSession(
   archetype: WorkoutArchetype,
   rideStyle: RideClassStyle | undefined,
@@ -90,7 +95,9 @@ function prescriptionForOverride(
     maxBpm: band.maxBpm,
     readiness: rec.readiness.level,
     rationale: `${band.shortLabel} (${band.minBpm}-${band.maxBpm} bpm) — ${band.purpose}`,
-    ...(archetype === 'lower_strength' || archetype === 'upper_push_pull'
+    ...(archetype === 'lower_strength' ||
+    archetype === 'upper_push_pull' ||
+    archetype === 'pilates_core'
       ? { recoveryRestCeilingBpm: z2.maxBpm }
       : {}),
   };
@@ -133,6 +140,26 @@ function makeAnchorPicker(
   };
 }
 
+function resolveSessionArchetype(
+  options: GenerateSessionOptions,
+  hasHrInputs: boolean,
+  hrArchetype: WorkoutArchetype,
+  hasBoard: boolean,
+): WorkoutArchetype {
+  if (options.archetype !== undefined) {
+    return options.archetype;
+  }
+  if (hasHrInputs) {
+    return hrArchetype;
+  }
+  const rotationFallback =
+    options.preferredArchetypes ??
+    (hasBoard
+      ? PlannerTiming.DEFAULT_ARCHETYPE_ROTATION
+      : PlannerTiming.DEFAULT_ARCHETYPE_ROTATION.filter((item) => item !== 'pilates_core'));
+  return PlannerTiming.chooseNextArchetype(options.recentArchetypes ?? [], rotationFallback);
+}
+
 function resolveHrPlanInputs(
   library: SanitizedLibrary,
   equipment: HouseholdEquipment,
@@ -149,20 +176,15 @@ function resolveHrPlanInputs(
   const recentSummaries: ReadonlyArray<RecentSessionSummary> =
     options.recentSessionSummaries ??
     (options.recentArchetypes ?? []).map((archetype) => ({ archetype }));
+  const hasBoard = hasPilatesBoard(library, equipment);
   const hrRec = HeartRateScheduler.recommendHeartRateSession({
     profile: hrProfile,
     ...(options.recentVitals === undefined ? {} : { vitals: options.recentVitals }),
     recentSessions: recentSummaries,
     hasBike: hasStationaryBike(library, equipment),
+    hasPilatesBoard: hasBoard,
   });
-  const archetype =
-    options.archetype ??
-    (hasHrInputs
-      ? hrRec.archetype
-      : PlannerTiming.chooseNextArchetype(
-          options.recentArchetypes ?? [],
-          options.preferredArchetypes,
-        ));
+  const archetype = resolveSessionArchetype(options, hasHrInputs, hrRec.archetype, hasBoard);
   const rideStyle =
     options.rideStyle ??
     (hasHrInputs && archetype === 'peloton_ride' ? hrRec.rideStyle : undefined);
@@ -224,6 +246,7 @@ export function generateCohesiveSession(
       Match.when('lower_strength', () => PlannerArchetypes.buildLowerStrengthArchetype(ctx)),
       Match.when('upper_push_pull', () => PlannerArchetypes.buildUpperPushPullArchetype(ctx)),
       Match.when('posterior_conditioning', () => PlannerArchetypes.buildPosteriorArchetype(ctx)),
+      Match.when('pilates_core', () => PlannerPilates.buildPilatesCoreArchetype(ctx)),
       Match.exhaustive,
     );
 

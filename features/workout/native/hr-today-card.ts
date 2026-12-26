@@ -116,6 +116,18 @@ export function nativeHeartRateTodayCard<M>(
         ),
       }),
       button(h, {
+        label: 'Pilates Board',
+        variant: 'outline',
+        element: h.view.style({ minHeight: m.controlHeight }),
+        icon: Activity,
+        disabled: busy,
+        onPress: mapMsg(
+          Message.ClickedGenerate({
+            archetype: 'pilates_core',
+          }),
+        ),
+      }),
+      button(h, {
         label: 'Auto HR',
         variant: 'secondary',
         element: h.view.style({ minHeight: m.controlHeight }),

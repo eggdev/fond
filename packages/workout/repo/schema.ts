@@ -6,6 +6,7 @@ const WorkoutArchetypeDbSchema = Schema.Literals([
   'flow_mobility',
   'posterior_conditioning',
   'peloton_ride',
+  'pilates_core',
 ]);
 
 const QueuedWorkoutStatusDbSchema = Schema.Literals(['queued', 'active', 'completed', 'skipped']);

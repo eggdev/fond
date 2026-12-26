@@ -50,6 +50,7 @@ export const DEFAULT_EQUIPMENT_COUNTS_AS: EquipmentCountsAs = {
   bench: ['incline_bench'],
   step: ['box', 'bench'],
   foot_anchor: ['couch'],
+  sliders: ['pilates_board'],
 };
 
 export function isRecord(value: unknown): value is globalThis.Record<string, unknown> {

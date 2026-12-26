@@ -37,7 +37,7 @@ test('GET /api/workout/catalog returns sanitized Silver catalog with zero _sourc
     blockKinds: unknown;
     positionTransitions: unknown;
   };
-  expect(payload.totalExercises).toBe(1385);
+  expect(payload.totalExercises).toBe(1405);
   expect(payload.availableCount).toBeGreaterThan(200);
   expect(LibraryParse.findSourceKeyPaths(payload.exercises)).toEqual([]);
 });
@@ -137,4 +137,30 @@ test('POST /api/workout/generate returns Karvonen HR prescription and Zone 2 / 4
   };
   expect(vo2Json.plan.hrPrescription?.targetZone).toBe(4);
   expect(vo2Json.steps.some((s) => s.targetHrZone === 5 && s.targetHrBpm?.[1] === 184)).toBe(true);
+});
+
+test('POST /api/workout/generate builds a pilates_core session and GET /api/workout/motion serves board clips', async () => {
+  const pilates = await invokeRoute(WorkoutRoutes.generateHandler, '/api/workout/generate', {
+    date: '2026-12-26',
+    archetype: 'pilates_core',
+    minutes: 25,
+    seed: 19,
+  });
+  expect(pilates.status).toBe(200);
+  const payload = pilates.json as {
+    plan: { archetype: string; title: string; blocks: { kind: string }[] };
+    steps: { exerciseId: string | null; motionId: string | null }[];
+  };
+  expect(payload.plan.archetype).toBe('pilates_core');
+  expect(payload.plan.title).toContain('Pilates Board');
+  expect(payload.steps.some((s) => s.exerciseId?.startsWith('pilates-board-'))).toBe(true);
+
+  const motion = await invokeRoute(
+    WorkoutRoutes.motionHandler,
+    '/api/workout/motion/pilates-board-kneeling-rollout',
+  );
+  expect(motion.status).toBe(200);
+  expect((motion.json as { exercise_id: string }).exercise_id).toBe(
+    'pilates-board-kneeling-rollout',
+  );
 });

@@ -83,7 +83,11 @@ export function summarizeWeeklyZoneBudget(
       hardMinutes += Math.round(mins * 0.6);
     }
 
-    if (session.archetype === 'lower_strength' || session.archetype === 'upper_push_pull') {
+    if (
+      session.archetype === 'lower_strength' ||
+      session.archetype === 'upper_push_pull' ||
+      session.archetype === 'pilates_core'
+    ) {
       strengthSessions += 1;
     } else if (session.archetype === 'flow_mobility' || session.rideStyle === 'recovery') {
       recoverySessions += 1;
@@ -136,8 +140,17 @@ function targetsForSplit(split: HeartRateSplitModel): SplitTargets {
   return { strength: 2, zone2: 2, hardCardio: 1 };
 }
 
-function pickStrengthArchetype(lastArch: WorkoutArchetype | undefined): WorkoutArchetype {
-  return lastArch === 'lower_strength' ? 'upper_push_pull' : 'lower_strength';
+function pickStrengthArchetype(
+  lastArch: WorkoutArchetype | undefined,
+  hasPilatesBoard: boolean,
+): WorkoutArchetype {
+  if (lastArch === 'lower_strength') {
+    return 'upper_push_pull';
+  }
+  if (hasPilatesBoard && lastArch === 'upper_push_pull') {
+    return 'pilates_core';
+  }
+  return 'lower_strength';
 }
 
 function chooseGreenSession(
@@ -145,6 +158,7 @@ function chooseGreenSession(
   budget: WeeklyZoneBudget,
   splitModel: HeartRateSplitModel,
   hasBike: boolean,
+  hasPilatesBoard: boolean,
 ): {
   readonly archetype: WorkoutArchetype;
   readonly rideStyle?: RideClassStyle;
@@ -190,11 +204,23 @@ function chooseGreenSession(
   }
 
   if (budget.strengthSessions < targets.strength) {
+    const strengthPick = pickStrengthArchetype(lastArch, hasPilatesBoard);
     return {
-      archetype: pickStrengthArchetype(lastArch),
+      archetype: strengthPick,
       targetZone: 2,
       rationale:
-        'Balanced strength session paced by HR recovery (start next set once HR dips into Zone 2).',
+        strengthPick === 'pilates_core'
+          ? 'Low-impact Pilates reformer board session targeting core control, posture, and full-body stability.'
+          : 'Balanced strength session paced by HR recovery (start next set once HR dips into Zone 2).',
+    };
+  }
+
+  if (hasPilatesBoard && lastArch !== 'pilates_core' && (lastArch === 'peloton_ride' || !hasBike)) {
+    return {
+      archetype: 'pilates_core',
+      targetZone: 2,
+      rationale:
+        'Weekly strength & cardio goals met — adding a low-impact Pilates reformer board core session.',
     };
   }
 
@@ -214,6 +240,81 @@ function chooseGreenSession(
   };
 }
 
+function buildRedReadinessSession(
+  recent: ReadonlyArray<RecentSessionSummary>,
+  hasBike: boolean,
+  readiness: ReadinessAssessment,
+  weeklyBudget: WeeklyZoneBudget,
+  z1: ReturnType<typeof HeartRate.getZoneBand>,
+): HeartRateSessionRecommendation {
+  const archetype: WorkoutArchetype =
+    hasBike && recent.at(-1)?.archetype === 'flow_mobility' ? 'peloton_ride' : 'flow_mobility';
+  const rideStyle: RideClassStyle | undefined =
+    archetype === 'peloton_ride' ? 'recovery' : undefined;
+  return {
+    archetype,
+    ...(rideStyle === undefined ? {} : { rideStyle }),
+    targetZone: 1,
+    maxIntensity: 1,
+    maxImpact: 'none',
+    readiness,
+    weeklyBudget,
+    prescription: {
+      targetZone: 1,
+      zoneName: z1.name,
+      minBpm: z1.minBpm,
+      maxBpm: z1.maxBpm,
+      readiness: 'red',
+      rationale: readiness.rationale,
+    },
+  };
+}
+
+function buildAmberReadinessSession(
+  recent: ReadonlyArray<RecentSessionSummary>,
+  hasBike: boolean,
+  hasPilatesBoard: boolean,
+  readiness: ReadinessAssessment,
+  weeklyBudget: WeeklyZoneBudget,
+  z2: ReturnType<typeof HeartRate.getZoneBand>,
+): HeartRateSessionRecommendation {
+  const lastArch = recent.at(-1)?.archetype;
+  const useZone2Bike = hasBike && lastArch !== 'peloton_ride';
+  let archetype: WorkoutArchetype = 'upper_push_pull';
+  if (useZone2Bike) {
+    archetype = 'peloton_ride';
+  } else if (hasPilatesBoard && lastArch !== 'pilates_core') {
+    archetype = 'pilates_core';
+  }
+  const rideStyle: RideClassStyle | undefined = useZone2Bike ? 'zone2_base' : undefined;
+  return {
+    archetype,
+    ...(rideStyle === undefined ? {} : { rideStyle }),
+    targetZone: 2,
+    maxIntensity: 2,
+    maxImpact: 'low',
+    readiness,
+    weeklyBudget,
+    prescription: {
+      targetZone: 2,
+      zoneName: z2.name,
+      minBpm: z2.minBpm,
+      maxBpm: z2.maxBpm,
+      readiness: 'amber',
+      rationale: readiness.rationale,
+      recoveryRestCeilingBpm: z2.maxBpm,
+    },
+  };
+}
+
+function needsRecoveryCeiling(archetype: WorkoutArchetype): boolean {
+  return (
+    archetype === 'lower_strength' ||
+    archetype === 'upper_push_pull' ||
+    archetype === 'pilates_core'
+  );
+}
+
 /**
  * Recommends today's optimal archetype, ride style, and Karvonen HR target zone
  * using daily HRV/RHR readiness, rolling 7-day 80/20 zone budget, and concurrent-training spacing.
@@ -223,7 +324,9 @@ export function recommendHeartRateSession(options: {
   readonly vitals?: ReadonlyArray<RecentVitalDay>;
   readonly recentSessions?: ReadonlyArray<RecentSessionSummary>;
   readonly hasBike: boolean;
+  readonly hasPilatesBoard?: boolean;
 }): HeartRateSessionRecommendation {
+  const hasPilatesBoard = options.hasPilatesBoard === true;
   const zones = HeartRate.computeKarvonenZones(options.profile);
   const readiness = HeartRate.assessDailyReadiness(options.vitals ?? []);
   const recent = options.recentSessions ?? [];
@@ -233,53 +336,18 @@ export function recommendHeartRateSession(options: {
   const z2 = HeartRate.getZoneBand(zones, 2);
 
   if (options.profile.autoAdapt && readiness.level === 'red') {
-    const archetype: WorkoutArchetype =
-      options.hasBike && recent.at(-1)?.archetype === 'flow_mobility'
-        ? 'peloton_ride'
-        : 'flow_mobility';
-    const rideStyle: RideClassStyle | undefined =
-      archetype === 'peloton_ride' ? 'recovery' : undefined;
-    return {
-      archetype,
-      ...(rideStyle === undefined ? {} : { rideStyle }),
-      targetZone: 1,
-      maxIntensity: 1,
-      maxImpact: 'none',
-      readiness,
-      weeklyBudget,
-      prescription: {
-        targetZone: 1,
-        zoneName: z1.name,
-        minBpm: z1.minBpm,
-        maxBpm: z1.maxBpm,
-        readiness: 'red',
-        rationale: readiness.rationale,
-      },
-    };
+    return buildRedReadinessSession(recent, options.hasBike, readiness, weeklyBudget, z1);
   }
 
   if (options.profile.autoAdapt && readiness.level === 'amber') {
-    const useZone2Bike = options.hasBike && recent.at(-1)?.archetype !== 'peloton_ride';
-    const archetype: WorkoutArchetype = useZone2Bike ? 'peloton_ride' : 'upper_push_pull';
-    const rideStyle: RideClassStyle | undefined = useZone2Bike ? 'zone2_base' : undefined;
-    return {
-      archetype,
-      ...(rideStyle === undefined ? {} : { rideStyle }),
-      targetZone: 2,
-      maxIntensity: 2,
-      maxImpact: 'low',
+    return buildAmberReadinessSession(
+      recent,
+      options.hasBike,
+      hasPilatesBoard,
       readiness,
       weeklyBudget,
-      prescription: {
-        targetZone: 2,
-        zoneName: z2.name,
-        minBpm: z2.minBpm,
-        maxBpm: z2.maxBpm,
-        readiness: 'amber',
-        rationale: readiness.rationale,
-        recoveryRestCeilingBpm: z2.maxBpm,
-      },
-    };
+      z2,
+    );
   }
 
   const pick = chooseGreenSession(
@@ -287,6 +355,7 @@ export function recommendHeartRateSession(options: {
     weeklyBudget,
     options.profile.splitModel,
     options.hasBike,
+    hasPilatesBoard,
   );
   const band = HeartRate.getZoneBand(zones, pick.targetZone);
   return {
@@ -302,9 +371,7 @@ export function recommendHeartRateSession(options: {
       maxBpm: band.maxBpm,
       readiness: readiness.level,
       rationale: pick.rationale,
-      ...(pick.archetype === 'lower_strength' || pick.archetype === 'upper_push_pull'
-        ? { recoveryRestCeilingBpm: z2.maxBpm }
-        : {}),
+      ...(needsRecoveryCeiling(pick.archetype) ? { recoveryRestCeilingBpm: z2.maxBpm } : {}),
     },
   };
 }

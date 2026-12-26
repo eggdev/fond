@@ -101,6 +101,7 @@ export const WorkoutArchetypeSchema = Schema.Literals([
   'flow_mobility',
   'posterior_conditioning',
   'peloton_ride',
+  'pilates_core',
 ]);
 export type WorkoutArchetype = typeof WorkoutArchetypeSchema.Type;
 

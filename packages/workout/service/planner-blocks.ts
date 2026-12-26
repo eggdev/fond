@@ -31,6 +31,7 @@ const ARCHETYPE_WARMUP_AREAS: Readonly<globalThis.Record<WorkoutArchetype, Reado
     flow_mobility: ['hips', 'spine', 'shoulders', 'hamstrings', 'core'],
     posterior_conditioning: ['hips', 'hamstrings', 'glutes', 'lower_back', 'spine'],
     peloton_ride: ['hips', 'quads', 'hamstrings', 'calves', 'glutes'],
+    pilates_core: ['core', 'hips', 'spine', 'shoulders', 'hamstrings', 'glutes'],
   };
 
 const ARCHETYPE_REGION_PREF: Readonly<globalThis.Record<WorkoutArchetype, ReadonlyArray<Region>>> =
@@ -40,6 +41,7 @@ const ARCHETYPE_REGION_PREF: Readonly<globalThis.Record<WorkoutArchetype, Readon
     flow_mobility: ['lower', 'core', 'upper', 'full'],
     posterior_conditioning: ['lower', 'core', 'full'],
     peloton_ride: ['lower'],
+    pilates_core: ['core', 'lower', 'upper'],
   };
 
 const POSITION_ARCS: ReadonlyArray<ReadonlyArray<BodyPosition>> = [

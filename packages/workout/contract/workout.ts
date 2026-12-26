@@ -13,6 +13,7 @@ const workoutArchetypeField = Fields.oneOf(
   'flow_mobility',
   'posterior_conditioning',
   'peloton_ride',
+  'pilates_core',
 );
 
 const queuedWorkoutStatusField = Fields.oneOf('queued', 'active', 'completed', 'skipped');

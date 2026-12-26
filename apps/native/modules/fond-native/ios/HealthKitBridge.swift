@@ -382,6 +382,8 @@ enum HealthKitBridge {
       switch archetype {
       case "peloton_ride":
         return .cycling
+      case "pilates_core":
+        return .pilates
       case "flow_mobility":
         return .flexibility
       case "hiit_conditioning", "metcon", "conditioning":
@@ -393,6 +395,9 @@ enum HealthKitBridge {
       }
     }
     let lowered = title.lowercased()
+    if lowered.contains("pilates") || lowered.contains("reformer") {
+      return .pilates
+    }
     if lowered.contains("ride") || lowered.contains("cycl") || lowered.contains("peloton")
       || lowered.contains("spin")
     {
