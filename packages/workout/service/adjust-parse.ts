@@ -169,10 +169,18 @@ function extractEquipmentPrefs(lower: string): {
   if (/\b(?:only|just)\s+(?:resistance\s+)?bands?\b|\bbands?\s+only\b/iu.test(lower)) {
     onlyEquipmentSet.add('band');
   }
+  if (
+    /\b(?:only|just)\s+(?:the\s+)?(?:pilates|reformer)(?:\s+board)?\b|\b(?:pilates|reformer)(?:\s+board)?\s+only\b/iu.test(
+      lower,
+    )
+  ) {
+    onlyEquipmentSet.add('pilates_board');
+  }
   if (/\b(bodyweight\s+only|no\s+equipment|no\s+gear|no\s+weights?)\b/iu.test(lower)) {
     withoutEquipmentSet.add('dumbbell');
     withoutEquipmentSet.add('kettlebell');
     withoutEquipmentSet.add('band');
+    withoutEquipmentSet.add('pilates_board');
     withoutEquipmentSet.add('bike_erg');
     withoutEquipmentSet.add('wall');
   }
@@ -191,6 +199,9 @@ function extractEquipmentPrefs(lower: string): {
   }
   if (/\bno\s+(?:resistance\s+)?bands?\b/iu.test(lower)) {
     withoutEquipmentSet.add('band');
+  }
+  if (/\b(?:no|skip(?:\s+the)?)\s+(?:pilates|reformer)(?:\s+board)?\b/iu.test(lower)) {
+    withoutEquipmentSet.add('pilates_board');
   }
 
   return {

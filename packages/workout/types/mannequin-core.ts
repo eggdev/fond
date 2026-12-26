@@ -174,6 +174,14 @@ export type StationaryBikePropInput = {
   crank?: number | undefined;
   heading?: number | undefined;
 };
+export type PilatesBoardPropInput = {
+  id: string;
+  type: 'pilates_board';
+  at?: Vec2 | undefined;
+  size?: Vec3 | undefined;
+  handles?: boolean | undefined;
+  trackJoint?: JointName | undefined;
+};
 
 export type PropInput =
   | BarbellPropInput
@@ -190,7 +198,8 @@ export type PropInput =
   | RingsPropInput
   | ParallelBarsPropInput
   | WallPropInput
-  | StationaryBikePropInput;
+  | StationaryBikePropInput
+  | PilatesBoardPropInput;
 
 export type BarbellPropSpec = { id: string; type: 'barbell'; length: number; plates: number };
 export type PvcPropSpec = { id: string; type: 'pvc'; length: number; plates: number };
@@ -232,6 +241,14 @@ export type StationaryBikePropSpec = {
   crank: number;
   heading?: number | undefined;
 };
+export type PilatesBoardPropSpec = {
+  id: string;
+  type: 'pilates_board';
+  at: Vec2;
+  size: Vec3;
+  handles: boolean;
+  trackJoint?: JointName | undefined;
+};
 
 export type PropSpec =
   | BarbellPropSpec
@@ -248,7 +265,8 @@ export type PropSpec =
   | RingsPropSpec
   | ParallelBarsPropSpec
   | WallPropSpec
-  | StationaryBikePropSpec;
+  | StationaryBikePropSpec
+  | PilatesBoardPropSpec;
 
 export type ParsedContact = { joint: JointName; prop: string | null };
 export type SupportSurface = {

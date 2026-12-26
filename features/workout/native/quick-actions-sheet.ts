@@ -158,6 +158,7 @@ export function nativeQuickActionsSheet<M>(
       actionList(h, 'training', mapMsg, {
         adjust_workout: busy || !canAdjust,
         new_workout: busy || loading || active,
+        pilates_workout: busy || loading || active,
         log_active_day: model.todayDate === '',
       }),
       actionList(h, 'household', mapMsg),

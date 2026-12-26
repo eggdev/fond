@@ -1,5 +1,6 @@
+import * as GearCatalog from '@features/workout/model/gear-catalog';
 import * as WorkoutModel from '@features/workout/model/workout';
-import * as Helpers from '@features/workout/model/workout-helpers';
+import type * as Helpers from '@features/workout/model/workout-helpers';
 import { draftSheet } from '@features/workout/native/presentation/draft-sheet';
 import { studioField } from '@features/workout/native/studio-field';
 import * as Studio from '@features/workout/native/studio-layout';
@@ -38,7 +39,7 @@ function renderCustomGearCard<M>(
     h.view.style({ gap: m.spacing * 2 }).children(
       Typography.large(h).children('Style'),
       Studio.choices(h).children(
-        Helpers.CUSTOM_GEAR_STYLES.map((style) =>
+        GearCatalog.CUSTOM_GEAR_STYLES.map((style) =>
           Studio.choice(h, {
             label: style,
             selected: model.customGearStyle === style,
@@ -96,7 +97,7 @@ export function nativeAddGearSheet<M>(
         'Tap an item to add or remove it. Your gym updates immediately.',
       ),
       Studio.choices(h).children(
-        Helpers.GEAR_CATEGORY_FILTERS.map((category) =>
+        GearCatalog.GEAR_CATEGORY_FILTERS.map((category) =>
           Studio.choice(h, {
             label: category.label,
             selected: model.gearCategory === category.id,

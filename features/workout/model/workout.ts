@@ -27,6 +27,7 @@ export const QuickActionIdSchema = Schema.Literals([
   'add_gear',
   'adjust_workout',
   'new_workout',
+  'pilates_workout',
   'log_active_day',
   'track_meal',
   'add_grocery',
@@ -1014,6 +1015,9 @@ export const workoutLogic = {
       }
       if (actionId === 'new_workout') {
         return generateSession($, {});
+      }
+      if (actionId === 'pilates_workout') {
+        return generateSession($, { archetype: 'pilates_core' });
       }
       if (actionId === 'log_active_day') {
         return recordActiveDay($);

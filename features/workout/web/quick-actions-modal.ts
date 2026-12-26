@@ -65,7 +65,7 @@ export function webQuickActionsModal<M>(
     busy ||
     (id === 'log_active_day' && !model.todayDate) ||
     (id === 'adjust_workout' && queuedWorkoutId === undefined) ||
-    (id === 'new_workout' && (workoutActive || !model.todayDate));
+    ((id === 'new_workout' || id === 'pilates_workout') && (workoutActive || !model.todayDate));
 
   const submitPrompt = (prompt?: string) =>
     mapMsg(

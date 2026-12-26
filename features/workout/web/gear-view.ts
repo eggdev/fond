@@ -1,3 +1,5 @@
+import * as GearCatalog from '@features/workout/model/gear-catalog';
+import type { GearCatalogItem } from '@features/workout/model/gear-catalog';
 import * as WorkoutModel from '@features/workout/model/workout';
 import type { DerivedWorkoutView } from '@features/workout/model/workout-derive';
 import * as Helpers from '@features/workout/model/workout-helpers';
@@ -92,7 +94,7 @@ function equipmentList<M>(
   mapMsg: (msg: WorkoutModel.WorkoutMessage) => M,
 ) {
   const equipmentMap = Helpers.equipmentFromRecords(derived.snapshot?.equipment ?? []);
-  const gearRow = (gear: Helpers.GearCatalogItem) => {
+  const gearRow = (gear: GearCatalogItem) => {
     const spec = equipmentMap[gear.item];
     const count = spec?.count ?? 0;
     const enabled = count > 0;
@@ -145,7 +147,7 @@ function equipmentList<M>(
           ),
       );
   };
-  const split = Math.ceil(Helpers.GEAR_CATALOG.length / 2);
+  const split = Math.ceil(GearCatalog.GEAR_CATALOG.length / 2);
   return h.section.class('flex min-w-0 flex-col gap-3').children(
     sectionHeader(h, {
       title: 'Household gear',
@@ -155,8 +157,8 @@ function equipmentList<M>(
     h.div
       .class('grid grid-cols-1 items-start gap-3 @4xl:grid-cols-2')
       .children(
-        WebList.list(h).children(Helpers.GEAR_CATALOG.slice(0, split).map(gearRow)),
-        WebList.list(h).children(Helpers.GEAR_CATALOG.slice(split).map(gearRow)),
+        WebList.list(h).children(GearCatalog.GEAR_CATALOG.slice(0, split).map(gearRow)),
+        WebList.list(h).children(GearCatalog.GEAR_CATALOG.slice(split).map(gearRow)),
       ),
   );
 }

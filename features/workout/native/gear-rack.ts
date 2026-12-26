@@ -1,3 +1,4 @@
+import type { GearRackSlot } from '@features/workout/model/gear-catalog';
 import * as WorkoutModel from '@features/workout/model/workout';
 import * as Helpers from '@features/workout/model/workout-helpers';
 import * as Studio from '@features/workout/native/studio-layout';
@@ -5,8 +6,8 @@ import type { ThemedH } from '@repo/design-system/ui/native/theme';
 
 const { Message } = WorkoutModel;
 
-export function rackSlots(gear: Helpers.GearDisplayEntry): ReadonlyArray<Helpers.GearRackSlot> {
-  const base: ReadonlyArray<Helpers.GearRackSlot> =
+export function rackSlots(gear: Helpers.GearDisplayEntry): ReadonlyArray<GearRackSlot> {
+  const base: ReadonlyArray<GearRackSlot> =
     gear.rackSlots.length > 0
       ? gear.rackSlots
       : Helpers.WEIGHT_INCREMENT_OPTIONS.map((value) => ({
@@ -15,7 +16,7 @@ export function rackSlots(gear: Helpers.GearDisplayEntry): ReadonlyArray<Helpers
           shortLabel: `${value}`,
         }));
   const known = new Set(base.map((slot) => slot.value));
-  const extra: Helpers.GearRackSlot[] = [];
+  const extra: GearRackSlot[] = [];
   for (const value of gear.weightsLb) {
     if (!known.has(value)) {
       extra.push({

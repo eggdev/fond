@@ -19,6 +19,9 @@ function estimateWorkoutActiveKcal(
   if (archetype === 'flow_mobility') {
     return Math.round(durationMinutes * 3.5);
   }
+  if (archetype === 'pilates_core') {
+    return Math.round(durationMinutes * 5);
+  }
   return Math.round(durationMinutes * 6);
 }
 

@@ -8,6 +8,7 @@ import type {
   Vec3,
   WorldPropShape,
 } from '@repo/workout/types/mannequin-core';
+import * as PropsBoard from '@repo/workout/ui/mannequin-props-board';
 import * as PropsGeom from '@repo/workout/ui/mannequin-props-geom';
 import * as PropsWorld from '@repo/workout/ui/mannequin-props-world';
 import * as Skeleton from '@repo/workout/ui/mannequin-skeleton';
@@ -418,6 +419,7 @@ function appendPropShapes(ctx: ShapeBuilderCtx, prop: PropSpec, index: number): 
           always: true,
         });
       },
+      pilates_board: (p) => PropsBoard.appendPilatesBoardShapes(shapes, pose, scene, p, index),
     }),
   );
 }

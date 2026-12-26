@@ -7,6 +7,7 @@ import type {
   PropScene,
   PropSpec,
   PropWorld,
+  Vec2,
   Vec3,
 } from '@repo/workout/types/mannequin-core';
 import * as PoseMath from '@repo/workout/ui/mannequin-pose-math';
@@ -17,6 +18,8 @@ import { Match } from 'effect';
 const BOX_SIZE: Vec3 = [0.6, 0.5, 0.75];
 const BENCH_SIZE: Vec3 = [1.2, 0.43, 0.3];
 const STEP_SIZE: Vec3 = [0.8, 0.15, 0.35];
+const PILATES_BOARD_AT: Vec2 = [0, 0];
+const PILATES_BOARD_SIZE: Vec3 = [1.06, 0.04, 0.42];
 
 export const PROP_DEFAULTS = {
   barbell: { length: 2.2, plates: 0.225 },
@@ -34,6 +37,7 @@ export const PROP_DEFAULTS = {
   parallel_bars: { spread: 0.5, length: 0.5 },
   wall: {},
   stationary_bike: { crank: 0 },
+  pilates_board: { at: PILATES_BOARD_AT, size: PILATES_BOARD_SIZE, handles: false },
 } as const;
 
 const STATIC_TYPES = new Set<PropInput['type']>([
@@ -45,6 +49,7 @@ const STATIC_TYPES = new Set<PropInput['type']>([
   'parallel_bars',
   'wall',
   'stationary_bike',
+  'pilates_board',
 ]);
 
 const BAR_RADIUS = 0.02;
@@ -132,6 +137,17 @@ export function propSpec(prop: PropInput): PropSpec {
         crank: p.crank ?? PROP_DEFAULTS.stationary_bike.crank,
         ...(p.heading === undefined ? {} : { heading: p.heading }),
       }),
+      pilates_board: (p): PropSpec => ({
+        id: p.id,
+        type: 'pilates_board',
+        at: [
+          p.at?.[0] ?? PROP_DEFAULTS.pilates_board.at[0],
+          p.at?.[1] ?? PROP_DEFAULTS.pilates_board.at[1],
+        ],
+        size: Vec.cloneVec3(p.size ?? PROP_DEFAULTS.pilates_board.size),
+        handles: p.handles ?? PROP_DEFAULTS.pilates_board.handles,
+        ...(p.trackJoint === undefined ? {} : { trackJoint: p.trackJoint }),
+      }),
     }),
   );
 }
@@ -157,7 +173,7 @@ export function buildWorld(props?: ReadonlyArray<PropInput> | null): PropWorld |
   const world: PropWorld = { surfaces: [], grips: {}, walls: {}, props: {} };
   for (const p of statics) {
     world.props[p.id] = p;
-    if (p.type === 'box' || p.type === 'bench' || p.type === 'step') {
+    if (p.type === 'box' || p.type === 'bench' || p.type === 'step' || p.type === 'pilates_board') {
       const [lx, h, lz] = p.size;
       world.surfaces.push({
         id: p.id,
@@ -323,6 +339,13 @@ export function mirrorProps(props?: ReadonlyArray<PropInput> | null): PropInput[
         plate: (p): PropInput => ({ ...p }),
         wall: (p): PropInput => ({ ...p }),
         stationary_bike: (p): PropInput => ({ ...p }),
+        pilates_board: (p): PropInput => ({
+          ...p,
+          ...(p.at === undefined ? {} : { at: [p.at[0], -p.at[1]] }),
+          ...(p.trackJoint === undefined
+            ? {}
+            : { trackJoint: Skeleton.MIRROR_JOINT[p.trackJoint] }),
+        }),
       }),
     ),
   );

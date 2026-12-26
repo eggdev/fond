@@ -38,11 +38,12 @@
     "calories": [1, 150]
   },
   "equipment_counts_as": {
-    "about": "An item of the profile also counts as these items of an exercise's equipment: any dumbbell, kettlebell or other weight is 'any_weight'; an incline bench lies flat and is a 'bench'; a box or a bench is a 'step'; a couch is a 'foot_anchor'. The counts add up.",
+    "about": "An item of the profile also counts as these items of an exercise's equipment: any dumbbell, kettlebell or other weight is 'any_weight'; an incline bench lies flat and is a 'bench'; a box or a bench is a 'step'; a couch is a 'foot_anchor'; a pilates_board counts as 'sliders'. The counts add up.",
     "any_weight": ["dumbbell", "kettlebell", "plate", "medicine_ball", "slam_ball", "sandbag"],
     "bench": ["incline_bench"],
     "step": ["box", "bench"],
-    "foot_anchor": ["couch"]
+    "foot_anchor": ["couch"],
+    "sliders": ["pilates_board"]
   },
   "warnings": {
     "typical_factor": 2,

@@ -16,6 +16,7 @@ import { Match } from 'effect';
 export const DEFAULT_ARCHETYPE_ROTATION: ReadonlyArray<WorkoutArchetype> = [
   'lower_strength',
   'upper_push_pull',
+  'pilates_core',
   'flow_mobility',
   'posterior_conditioning',
   'peloton_ride',
@@ -24,6 +25,7 @@ export const DEFAULT_ARCHETYPE_ROTATION: ReadonlyArray<WorkoutArchetype> = [
 const ARCHETYPE_FOCUS_GROUP: Readonly<globalThis.Record<WorkoutArchetype, string>> = {
   lower_strength: 'lower',
   upper_push_pull: 'upper',
+  pilates_core: 'core_pilates',
   flow_mobility: 'mobility',
   posterior_conditioning: 'posterior',
   peloton_ride: 'cardio_lower',
