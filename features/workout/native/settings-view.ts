@@ -1,6 +1,8 @@
 import * as WorkoutModel from '@features/workout/model/workout';
 import type { DerivedWorkoutView } from '@features/workout/model/workout-derive';
 import * as Helpers from '@features/workout/model/workout-helpers';
+import { nativeAthImportSheet } from '@features/workout/native/ath-import-sheet';
+import { renderAthPackageCard } from '@features/workout/native/ath-package-card';
 import * as HealthSettingsCard from '@features/workout/native/health-settings-card';
 import { nativeHeartRateSettingsCard } from '@features/workout/native/hr-settings-card';
 import * as StudioControls from '@features/workout/native/studio-controls';
@@ -141,11 +143,12 @@ export function nativeSettingsTab<M>(
     .children(
       Studio.page(h).children(
         Typography.h1(h).children('Settings'),
-        !model.weightSheetOpen && StudioControls.notice(h, model, mapMsg),
+        !model.weightSheetOpen && !model.ath.importOpen && StudioControls.notice(h, model, mapMsg),
         Studio.columns(h).children(
           Studio.column(h).children(
             HealthSettingsCard.renderPersonalMetrics(h, model, mapMsg),
             HealthSettingsCard.renderAppleHealthCard(h, model, mapMsg),
+            renderAthPackageCard(h, model, derived, mapMsg),
           ),
           Studio.column(h).children(
             renderGoalsSection(h, model, derived, mapMsg),
@@ -157,6 +160,9 @@ export function nativeSettingsTab<M>(
 
   return {
     content,
-    overlays: [model.weightSheetOpen && nativeWeightSheet(h, model, mapMsg)],
+    overlays: [
+      model.weightSheetOpen && nativeWeightSheet(h, model, mapMsg),
+      model.ath.importOpen && nativeAthImportSheet(h, model, mapMsg),
+    ],
   };
 }

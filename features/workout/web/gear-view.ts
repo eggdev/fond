@@ -3,6 +3,7 @@ import type { GearCatalogItem } from '@features/workout/model/gear-catalog';
 import * as WorkoutModel from '@features/workout/model/workout';
 import type { DerivedWorkoutView } from '@features/workout/model/workout-derive';
 import * as Helpers from '@features/workout/model/workout-helpers';
+import { webAthPackageCard } from '@features/workout/web/ath-package-card';
 import { webHeartRateSettingsCard } from '@features/workout/web/hr-settings-card';
 import { studioThemeButton } from '@features/workout/web/studio-theme-button';
 import { workoutHistory } from '@features/workout/web/workout-history';
@@ -210,6 +211,7 @@ export function gearView<M>(
                   mapMsg(Message.ClickedHealthActiveDay()),
                 ),
                 webHeartRateSettingsCard(h, model, derived, mapMsg),
+                webAthPackageCard(h, model, derived, mapMsg),
                 equipmentList(h, derived, mapMsg),
                 workoutHistory(h, snapshot?.sessions ?? [], model.historyPage, (page) =>
                   mapMsg(Message.ChangedHistoryPage({ page })),

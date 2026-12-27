@@ -1,4 +1,5 @@
 import * as CmdAdjust from '@features/workout/model/cmd-adjust';
+import * as CmdAthPackage from '@features/workout/model/cmd-ath-package';
 import * as CmdComplete from '@features/workout/model/cmd-complete';
 import * as CmdGenerate from '@features/workout/model/cmd-generate';
 import * as CmdHealthDay from '@features/workout/model/cmd-health-day';
@@ -77,6 +78,7 @@ export const Model = Schema.Struct({
   weightSheetOpen: Schema.Boolean,
   weightInput: Schema.String,
   targetWeightInput: Schema.String,
+  ath: CmdAthPackage.AthUiStateSchema,
 });
 export type WorkoutModelState = typeof Model.Type;
 
@@ -195,6 +197,19 @@ export const Message = UiSchema.TaggedEnum({
   UpdatedWeightInput: { text: Schema.String },
   UpdatedTargetWeightInput: { text: Schema.String },
   SubmittedWeight: {},
+  AthUi: {
+    kind: Schema.Literals([
+      'export',
+      'pick-file',
+      'open-paste',
+      'close-paste',
+      'discard-paste',
+      'draft',
+      'submit-paste',
+    ]),
+    text: Schema.optional(Schema.String),
+  },
+  SettledAthPackage: { result: CmdAthPackage.AthPackageActionResultSchema },
 });
 export type WorkoutMessage = typeof Message.Type;
 
@@ -319,6 +334,7 @@ export const workoutLogic = {
       weightSheetOpen: false,
       weightInput: '',
       targetWeightInput: '',
+      ath: CmdAthPackage.INITIAL_ATH_UI_STATE,
     }).run(
       CmdLoadContext.LoadWorkoutContextCommand.make(
         $.props.initialDate === undefined ? {} : { overrideDate: $.props.initialDate },
@@ -340,625 +356,87 @@ export const workoutLogic = {
       ),
   ]),
 
-  update: {
-    LoadedContext: (
-      $: Context,
-      { todayDate, shouldAutoQueue, awaitingPlan }: typeof Message.cases.LoadedContext.Type,
-    ) => {
-      if (!shouldAutoQueue || $.model.busyAction !== null) {
-        return $.evolve({ todayDate, awaitingPlan });
-      }
-      return $.evolve({
-        todayDate,
-        awaitingPlan,
-        busyAction: 'generating',
-        errorMessage: null,
-      }).run(
-        CmdGenerate.GenerateWorkoutCommand.make({ date: todayDate }).pipe(
-          Command.map((result) => Message.MutationSettled({ result, silent: true })),
-        ),
-      );
-    },
-
-    SwitchedView: ($: Context, { mode }: typeof Message.cases.SwitchedView.Type) => {
-      const next = $.evolve({
-        viewMode: mode,
-        searchOpen: false,
-        selectedStepId: null,
-        adjustDrawerOpen: false,
-        todayAdjustOpen: false,
-        editingGearItem: null,
-        expandedGearItem: null,
-        gearCustomWeightInput: '',
-        addGearOpen: false,
-        weightSheetOpen: false,
-        statusNotice: null,
-        errorMessage: null,
-      }).viewTransition(['fond-workout-roll']);
-      return mode === 'settings' && $.model.todayDate
-        ? next.run(makeHealthProfileCommand({ action: 'load', date: $.model.todayDate }))
-        : next;
-    },
-
-    UpdatedQuery: ($: Context, { query }: typeof Message.cases.UpdatedQuery.Type) =>
-      $.evolve({ query }),
-
-    ToggledSearch: ($: Context, { open }: typeof Message.cases.ToggledSearch.Type) =>
-      $.evolve({ searchOpen: open, ...(open ? {} : { query: '' }) }),
-
-    CycledPreview: ($: Context, { delta, total }: typeof Message.cases.CycledPreview.Type) => {
-      if (total <= 0) {
-        return $.model;
-      }
-      const next = ($.model.previewIndex + delta + total) % total;
-      return $.evolve({ previewIndex: next });
-    },
-
-    SelectedPreview: ($: Context, { index }: typeof Message.cases.SelectedPreview.Type) =>
-      $.evolve({ previewIndex: Math.max(0, index) }),
-
-    ChangedHistoryPage: ($: Context, { page }: typeof Message.cases.ChangedHistoryPage.Type) =>
-      $.evolve({ historyPage: Math.max(1, page) }),
-
-    ToggledStudioTheme: ($: Context) => {
-      const dark = !$.model.studioDark;
-      return $.evolve({ studioDark: dark }).emit(WorkoutEvent.ChangedStudio({ dark }));
-    },
-
-    ToggledStageSlowMo: ($: Context) => $.evolve({ stageSlowMo: !$.model.stageSlowMo }),
-
-    ToggledTodayAdjust: ($: Context) => $.evolve({ todayAdjustOpen: !$.model.todayAdjustOpen }),
-
-    OpenedStep: ($: Context, { id }: typeof Message.cases.OpenedStep.Type) =>
-      $.evolve({ selectedStepId: id }),
-
-    ClosedStep: ($: Context) => $.evolve({ selectedStepId: null }),
-
-    UpdatedConstraint: ($: Context, { text }: typeof Message.cases.UpdatedConstraint.Type) =>
-      $.evolve({ constraintText: text, errorMessage: null }),
-
-    ClickedGenerate: generateSession,
-
-    ClickedAdjust: (
-      $: Context,
-      { queuedWorkoutId, prompt }: typeof Message.cases.ClickedAdjust.Type,
-    ) => {
-      if ($.model.busyAction !== null) {
-        return $.model;
-      }
-      const text = (prompt ?? $.model.constraintText).trim();
-      return $.evolve({
-        constraintText: text,
-        busyAction: 'adjusting',
-        errorMessage: null,
-        statusNotice: null,
-      }).run(
-        CmdAdjust.AdjustWorkoutCommand.make({
-          queuedWorkoutId,
-          constraintText: text,
-          ...CmdAdjust.liveInput($.model, queuedWorkoutId),
-        }).pipe(Command.map((result) => Message.MutationSettled({ result }))),
-      );
-    },
-
-    MutationSettled: (
-      $: Context,
-      { result, silent }: typeof Message.cases.MutationSettled.Type,
-    ) => {
-      if (!result.ok) {
-        const messageText = result.message ?? 'Could not update workout.';
-        const errorChat = $.model.quickActionsOpen
-          ? [
-              ...$.model.agentMessages,
-              {
-                id: `a-${$.model.agentMessages.length + 1}`,
-                role: 'assistant' as const,
-                text: messageText,
-                tag: 'Error',
-              },
-            ]
-          : [...$.model.agentMessages];
-        return $.evolve({
-          busyAction: null,
-          errorMessage: result.message,
-          statusNotice: null,
-          agentMessages: errorChat,
-          ...($.model.viewMode === 'today' ? { todayAdjustOpen: true } : {}),
-        });
-      }
-      const nextLive =
-        $.model.liveState !== null &&
-        result.updatedSteps !== undefined &&
-        $.model.activeQueuedWorkoutId === result.adjustedWorkoutId
-          ? PlaybackReducer.reduceLiveWorkoutState($.model.liveState, {
-              type: 'applyLiveSwap',
-              newSteps: result.updatedSteps,
-            })
-          : $.model.liveState;
-      const summaryBase = result.message ?? 'Workout updated.';
-      const updatedChat = $.model.quickActionsOpen
-        ? [
-            ...$.model.agentMessages,
-            {
-              id: `a-${$.model.agentMessages.length + 1}`,
-              role: 'assistant' as const,
-              text:
-                result.swaps.length > 0
-                  ? `${summaryBase} (${result.swaps.length} ${result.swaps.length === 1 ? 'swap' : 'swaps'} applied)`
-                  : summaryBase,
-              tag: 'Workout updated',
-            },
-          ]
-        : [...$.model.agentMessages];
-      return $.evolve({
-        busyAction: null,
-        errorMessage: null,
-        statusNotice: silent === true ? null : result.message,
-        lastSwaps: [...result.swaps],
-        constraintText: '',
-        adjustDrawerOpen: false,
-        todayAdjustOpen: false,
-        liveState: nextLive,
-        agentMessages: updatedChat,
-      });
-    },
-
-    DismissedAlert: ($: Context) => $.evolve({ errorMessage: null, statusNotice: null }),
-
-    StartedWorkout: (
-      $: Context,
-      { queuedWorkoutId, steps, resumeIndex }: typeof Message.cases.StartedWorkout.Type,
-    ) => {
-      const canResume =
-        $.model.liveState !== null &&
-        $.model.activeQueuedWorkoutId === queuedWorkoutId &&
-        $.model.liveState.status !== 'completed' &&
-        resumeIndex === undefined;
-      if (canResume && $.model.liveState !== null) {
-        const resumed =
-          $.model.liveState.status === 'paused'
-            ? PlaybackReducer.reduceLiveWorkoutState($.model.liveState, { type: 'resume' })
-            : $.model.liveState;
-        return $.evolve({
-          viewMode: 'player',
-          liveState: resumed,
-          errorMessage: null,
-          statusNotice: null,
-        })
-          .viewTransition(['fond-workout-roll'])
-          .run(CmdSyncLive.makeLiveSyncCommand(queuedWorkoutId, resumed));
-      }
-      const created = PlaybackReducer.createLiveWorkoutState(queuedWorkoutId, steps);
-      const started = PlaybackReducer.reduceLiveWorkoutState(
-        created,
-        resumeIndex !== undefined && resumeIndex > 0
-          ? { type: 'jumpTo', stepIndex: resumeIndex }
-          : { type: 'start' },
-      );
-      return $.evolve({
-        viewMode: 'player',
-        activeQueuedWorkoutId: queuedWorkoutId,
-        liveState: started,
-        selectedStepId: null,
-        errorMessage: null,
-        statusNotice: null,
-      })
-        .viewTransition(['fond-workout-roll'])
-        .run(CmdSyncLive.makeLiveSyncCommand(queuedWorkoutId, started));
-    },
-
-    SyncedFromRemote: (
-      $: Context,
-      { queuedWorkoutId, stateJson, updatedAt }: typeof Message.cases.SyncedFromRemote.Type,
-    ) => {
-      try {
-        const parsed = decodeLiveState(JSON.parse(stateJson));
-        if (Option.isNone(parsed)) {
-          return $.model;
+  update: ($: Context, message: WorkoutMessage) =>
+    Message.match(message, {
+      LoadedContext: ({ todayDate, shouldAutoQueue, awaitingPlan }) => {
+        if (!shouldAutoQueue || $.model.busyAction !== null) {
+          return $.evolve({ todayDate, awaitingPlan });
         }
         return $.evolve({
-          viewMode: 'player',
-          activeQueuedWorkoutId: queuedWorkoutId,
-          liveState: parsed.value,
-          appliedRemoteUpdatedAt: updatedAt,
-          statusNotice: 'Synced live session from another device.',
-        }).viewTransition(['fond-workout-roll']);
-      } catch {
-        return $.model;
-      }
-    },
-
-    ToggledPause: ($: Context) => {
-      if ($.model.liveState === null || $.model.activeQueuedWorkoutId === null) {
-        return $.model;
-      }
-      const next = PlaybackReducer.reduceLiveWorkoutState($.model.liveState, {
-        type: $.model.liveState.status === 'paused' ? 'resume' : 'pause',
-      });
-      return $.evolve({ liveState: next }).run(
-        CmdSyncLive.makeLiveSyncCommand($.model.activeQueuedWorkoutId, next),
-      );
-    },
-
-    CompletedRepStep: ($: Context) => {
-      if ($.model.liveState === null || $.model.activeQueuedWorkoutId === null) {
-        return $.model;
-      }
-      const next = PlaybackReducer.reduceLiveWorkoutState($.model.liveState, {
-        type: 'completeRepStep',
-      });
-      return $.evolve({ liveState: next }).run(
-        CmdSyncLive.makeLiveSyncCommand($.model.activeQueuedWorkoutId, next),
-      );
-    },
-
-    ClickedNextStep: ($: Context) => {
-      if ($.model.liveState === null || $.model.activeQueuedWorkoutId === null) {
-        return $.model;
-      }
-      const next = PlaybackReducer.reduceLiveWorkoutState($.model.liveState, { type: 'next' });
-      return $.evolve({ liveState: next }).run(
-        CmdSyncLive.makeLiveSyncCommand($.model.activeQueuedWorkoutId, next),
-      );
-    },
-
-    ClickedPreviousStep: ($: Context) => {
-      if ($.model.liveState === null || $.model.activeQueuedWorkoutId === null) {
-        return $.model;
-      }
-      const next = PlaybackReducer.reduceLiveWorkoutState($.model.liveState, { type: 'previous' });
-      return $.evolve({ liveState: next }).run(
-        CmdSyncLive.makeLiveSyncCommand($.model.activeQueuedWorkoutId, next),
-      );
-    },
-
-    Ticked: ($: Context, { deltaMs }: typeof Message.cases.Ticked.Type) => {
-      if ($.model.liveState === null) {
-        return $.model;
-      }
-      const prev = $.model.liveState;
-      const next = PlaybackReducer.reduceLiveWorkoutState(prev, { type: 'tick', deltaMs });
-      const changedStepOrStatus =
-        next.currentStepIndex !== prev.currentStepIndex || next.status !== prev.status;
-      if (changedStepOrStatus && $.model.activeQueuedWorkoutId !== null) {
-        return $.evolve({ liveState: next }).run(
-          CmdSyncLive.makeLiveSyncCommand($.model.activeQueuedWorkoutId, next),
-        );
-      }
-      return $.evolve({ liveState: next });
-    },
-
-    ToggledVoice: ($: Context, { enabled }: typeof Message.cases.ToggledVoice.Type) =>
-      $.evolve({ voiceEnabled: enabled }),
-
-    ToggledAdjustDrawer: ($: Context, { open }: typeof Message.cases.ToggledAdjustDrawer.Type) =>
-      $.evolve({ adjustDrawerOpen: open }),
-
-    ClickedFinishWorkout: ($: Context, payload: typeof Message.cases.ClickedFinishWorkout.Type) => {
-      if ($.model.busyAction !== null) {
-        return $.model;
-      }
-      return $.evolve({ busyAction: 'completing', errorMessage: null }).run(
-        CmdComplete.CompleteWorkoutCommand.make({
-          queuedWorkoutId: payload.queuedWorkoutId,
-          date: payload.date,
-          archetype: payload.archetype,
-          title: payload.title,
-          durationMinutes: payload.durationMinutes,
-          shortened: payload.shortened,
-          planJson: payload.planJson,
-          ...($.model.liveState === null
-            ? {}
-            : { liveStateJson: JSON.stringify($.model.liveState) }),
-        }).pipe(Command.map((ok) => Message.CompletedSession({ ok }))),
-      );
-    },
-
-    CompletedSession: ($: Context) =>
-      $.evolve({
-        busyAction: null,
-        viewMode: 'today',
-        liveState: null,
-        activeQueuedWorkoutId: null,
-        adjustDrawerOpen: false,
-        statusNotice: 'Workout logged. Streak updated.',
-      }),
-
-    UpdatedEquipment: ($: Context, payload: typeof Message.cases.UpdatedEquipment.Type) =>
-      $.evolve({
-        errorMessage: null,
-        ...(payload.count === 0 && $.model.expandedGearItem === payload.item
-          ? { expandedGearItem: null }
-          : {}),
-        ...(payload.count === 0 && $.model.editingGearItem === payload.item
-          ? { editingGearItem: null }
-          : {}),
-      }).run(CmdSaveEquipment.SaveEquipmentCommand.make(payload).pipe(Command.asNoop)),
-
-    ClickedHealthActiveDay: recordActiveDay,
-
-    RecordedHealthDay: ($: Context) =>
-      $.evolve({ statusNotice: 'Apple Health active day logged to your streak.' }),
-
-    LoadedHealthProfile: ($: Context, { result }: typeof Message.cases.LoadedHealthProfile.Type) =>
-      $.evolve({
-        healthStatus: result.status,
-        healthDays: [...result.days],
-        goals: result.goals,
-        healthBusy: false,
-        ...(result.notice === null ? {} : { statusNotice: result.notice }),
-      }),
-
-    ClickedLinkHealth: ($: Context) =>
-      $.model.healthBusy || !$.model.todayDate
-        ? $.model
-        : $.evolve({ healthBusy: true, errorMessage: null, statusNotice: null }).run(
-            makeHealthProfileCommand({ action: 'link', date: $.model.todayDate }),
-          ),
-
-    ClickedSyncHealth: ($: Context) =>
-      $.model.healthBusy || !$.model.todayDate
-        ? $.model
-        : $.evolve({ healthBusy: true, errorMessage: null, statusNotice: null }).run(
-            makeHealthProfileCommand({ action: 'sync', date: $.model.todayDate }),
-          ),
-
-    ClickedOpenHealthSettings: ($: Context) =>
-      $.model.healthBusy || !$.model.todayDate
-        ? $.model
-        : $.evolve({ healthBusy: true, errorMessage: null, statusNotice: null }).run(
-            makeHealthProfileCommand({ action: 'open-settings' }),
-          ),
-
-    UpdatedGoals: ($: Context, { goals, notice }: typeof Message.cases.UpdatedGoals.Type) =>
-      $.evolve({
-        goals,
-        ...(notice === undefined ? {} : { statusNotice: notice }),
-      }).run(
-        CmdHealthProfile.HealthProfileCommand.make({ action: 'save-goals', goals }).pipe(
-          Command.asNoop,
-        ),
-      ),
-
-    ToggledScheduleWeekday: (
-      $: Context,
-      { day, currentDays }: typeof Message.cases.ToggledScheduleWeekday.Type,
-    ) => {
-      const exists = currentDays.includes(day);
-      const next = exists ? currentDays.filter((d) => d !== day) : [...currentDays, day];
-      if (next.length === 0) {
-        return $.evolve({ statusNotice: 'Keep at least one scheduled training day.' });
-      }
-      return $.evolve({ statusNotice: 'Weekly training schedule updated.' }).run(
-        CmdSaveSchedule.SaveScheduleWeekdaysCommand.make({ weekdays: next }).pipe(Command.asNoop),
-      );
-    },
-
-    OpenedGearEditor: (
-      $: Context,
-      { item, detailNote }: typeof Message.cases.OpenedGearEditor.Type,
-    ) =>
-      $.evolve({
-        editingGearItem: item,
-        gearNoteDraft: detailNote ?? '',
-        gearCustomWeightInput: '',
-        errorMessage: null,
-      }),
-
-    ClosedGearEditor: ($: Context) =>
-      $.evolve({
-        editingGearItem: null,
-        gearCustomWeightInput: '',
-        errorMessage: null,
-      }),
-
-    ToggledExpandGear: ($: Context, { item }: typeof Message.cases.ToggledExpandGear.Type) =>
-      $.evolve({
-        expandedGearItem: $.model.expandedGearItem === item ? null : item,
-        gearCustomWeightInput: '',
-        errorMessage: null,
-      }),
-
-    SelectedGearCategory: (
-      $: Context,
-      { category }: typeof Message.cases.SelectedGearCategory.Type,
-    ) => $.evolve({ gearCategory: category }),
-
-    UpdatedGearCustomWeight: (
-      $: Context,
-      { text }: typeof Message.cases.UpdatedGearCustomWeight.Type,
-    ) => $.evolve({ gearCustomWeightInput: text, errorMessage: null }),
-
-    SubmittedGearCustomWeight: (
-      $: Context,
-      payload: typeof Message.cases.SubmittedGearCustomWeight.Type,
-    ) => {
-      const parsed = Helpers.parseCustomWeightLb($.model.gearCustomWeightInput);
-      if (parsed === null) {
-        return $.evolve({ errorMessage: 'Enter a valid weight in lb (e.g. 17.5 or 45).' });
-      }
-      const merged = [...new Set([...payload.currentWeights, parsed])].toSorted((a, b) => a - b);
-      return $.evolve({ gearCustomWeightInput: '', errorMessage: null }).run(
-        CmdSaveEquipment.SaveEquipmentCommand.make({
-          item: payload.item,
-          count: Math.max(1, payload.count),
-          weightsJson: JSON.stringify(merged),
-          note: payload.note,
-        }).pipe(Command.asNoop),
-      );
-    },
-
-    UpdatedGearNoteDraft: ($: Context, { text }: typeof Message.cases.UpdatedGearNoteDraft.Type) =>
-      $.evolve({ gearNoteDraft: text }),
-
-    SavedGearNoteDraft: ($: Context, payload: typeof Message.cases.SavedGearNoteDraft.Type) => {
-      const note = Helpers.formatGearNote(payload.style, $.model.gearNoteDraft);
-      return $.evolve({ editingGearItem: null, gearCustomWeightInput: '', errorMessage: null }).run(
-        CmdSaveEquipment.SaveEquipmentCommand.make({
-          item: payload.item,
-          count: payload.count,
-          weightsJson: payload.weightsJson,
-          note,
-        }).pipe(Command.asNoop),
-      );
-    },
-
-    ToggledAddGear: ($: Context, { open }: typeof Message.cases.ToggledAddGear.Type) =>
-      $.evolve({
-        addGearOpen: open,
-        errorMessage: null,
-        ...(open
-          ? {}
-          : {
-              customGearName: '',
-              customGearStyle: 'Standard',
-              customGearWeightsInput: '',
-              customGearNote: '',
-            }),
-      }),
-
-    UpdatedCustomGearName: (
-      $: Context,
-      { name }: typeof Message.cases.UpdatedCustomGearName.Type,
-    ) => $.evolve({ customGearName: name, errorMessage: null }),
-
-    UpdatedCustomGearStyle: (
-      $: Context,
-      { style }: typeof Message.cases.UpdatedCustomGearStyle.Type,
-    ) => $.evolve({ customGearStyle: style }),
-
-    UpdatedCustomGearWeights: (
-      $: Context,
-      { text }: typeof Message.cases.UpdatedCustomGearWeights.Type,
-    ) => $.evolve({ customGearWeightsInput: text }),
-
-    UpdatedCustomGearNote: (
-      $: Context,
-      { note }: typeof Message.cases.UpdatedCustomGearNote.Type,
-    ) => $.evolve({ customGearNote: note }),
-
-    SubmittedCustomGear: ($: Context) => {
-      const slug = Helpers.slugifyGearName($.model.customGearName);
-      if (slug.length === 0) {
-        return $.evolve({ errorMessage: 'Enter a gear name first.' });
-      }
-      const weights = Helpers.parseWeightListInput($.model.customGearWeightsInput);
-      const note = Helpers.formatGearNote($.model.customGearStyle, $.model.customGearNote);
-      return $.evolve({
-        addGearOpen: false,
-        customGearName: '',
-        customGearStyle: 'Standard',
-        customGearWeightsInput: '',
-        customGearNote: '',
-        errorMessage: null,
-      }).run(
-        CmdSaveEquipment.SaveEquipmentCommand.make({
-          item: slug,
-          count: 1,
-          weightsJson: JSON.stringify(weights),
-          note,
-        }).pipe(Command.asNoop),
-      );
-    },
-
-    OpenedWeightSheet: ($: Context) => {
-      const latestHealthWeight = $.model.healthDays
-        .toReversed()
-        .find((day) => day.weightLb !== undefined)?.weightLb;
-      const currentLb = latestHealthWeight ?? $.model.goals.manualWeightLb;
-      const unit = $.model.goals.weightUnit;
-      const currentText =
-        currentLb === null || currentLb === undefined
-          ? ''
-          : String(HealthBridge.convertWeightFromLb(currentLb, unit));
-      const targetText =
-        $.model.goals.targetWeightLb === null
-          ? ''
-          : String(HealthBridge.convertWeightFromLb($.model.goals.targetWeightLb, unit));
-      return $.evolve({
-        weightSheetOpen: true,
-        weightInput: currentText,
-        targetWeightInput: targetText,
-      });
-    },
-
-    ClosedWeightSheet: ($: Context) => $.evolve({ weightSheetOpen: false }),
-
-    UpdatedWeightInput: ($: Context, { text }: typeof Message.cases.UpdatedWeightInput.Type) =>
-      $.evolve({ weightInput: text, errorMessage: null }),
-
-    UpdatedTargetWeightInput: (
-      $: Context,
-      { text }: typeof Message.cases.UpdatedTargetWeightInput.Type,
-    ) => $.evolve({ targetWeightInput: text, errorMessage: null }),
-
-    SubmittedWeight: ($: Context) => {
-      const unit = $.model.goals.weightUnit;
-      const weightLb = HealthBridge.parseWeightInputToLb($.model.weightInput, unit);
-      const targetLb =
-        $.model.targetWeightInput.trim().length > 0
-          ? HealthBridge.parseWeightInputToLb($.model.targetWeightInput, unit)
-          : null;
-      if (weightLb === null && $.model.weightInput.trim().length > 0) {
-        return $.evolve({ errorMessage: `Enter a valid weight in ${unit}.` });
-      }
-      const nextGoals = {
-        ...$.model.goals,
-        targetWeightLb: targetLb,
-      };
-      if (weightLb === null) {
-        return $.evolve({
-          weightSheetOpen: false,
-          goals: nextGoals,
+          todayDate,
+          awaitingPlan,
+          busyAction: 'generating',
           errorMessage: null,
-          statusNotice: 'Weight goal updated.',
         }).run(
-          CmdHealthProfile.HealthProfileCommand.make({
-            action: 'save-goals',
-            goals: nextGoals,
-          }).pipe(Command.asNoop),
+          CmdGenerate.GenerateWorkoutCommand.make({ date: todayDate }).pipe(
+            Command.map((result) => Message.MutationSettled({ result, silent: true })),
+          ),
         );
-      }
-      const date = $.model.todayDate;
-      if (!date) {
-        return $.evolve({ errorMessage: 'Your workout day is loading. Try again in a moment.' });
-      }
-      return $.evolve({
-        weightSheetOpen: false,
-        goals: nextGoals,
-        errorMessage: null,
-      }).run(makeHealthProfileCommand({ action: 'log-weight', weightLb, date, goals: nextGoals }));
-    },
+      },
 
-    ToggledQuickActions: ($: Context, { open }: typeof Message.cases.ToggledQuickActions.Type) =>
-      $.evolve({ quickActionsOpen: open, errorMessage: null }),
+      SwitchedView: ({ mode }) => {
+        const next = $.evolve({
+          viewMode: mode,
+          searchOpen: false,
+          selectedStepId: null,
+          adjustDrawerOpen: false,
+          todayAdjustOpen: false,
+          editingGearItem: null,
+          expandedGearItem: null,
+          gearCustomWeightInput: '',
+          addGearOpen: false,
+          weightSheetOpen: false,
+          statusNotice: null,
+          errorMessage: null,
+        }).viewTransition(['fond-workout-roll']);
+        return mode === 'settings' && $.model.todayDate
+          ? next.run(makeHealthProfileCommand({ action: 'load', date: $.model.todayDate }))
+          : next;
+      },
 
-    UpdatedAgentDraft: ($: Context, { text }: typeof Message.cases.UpdatedAgentDraft.Type) =>
-      $.evolve({ agentDraft: text, errorMessage: null }),
+      UpdatedQuery: ({ query }) => $.evolve({ query }),
 
-    SubmittedAgentPrompt: (
-      $: Context,
-      { prompt, queuedWorkoutId }: typeof Message.cases.SubmittedAgentPrompt.Type,
-    ) => {
-      const text = (prompt ?? $.model.agentDraft).trim();
-      if (text.length === 0) {
-        return $.model;
-      }
-      const nextId = $.model.agentMessages.length + 1;
-      const userEntry: AgentChatEntry = {
-        id: `u-${nextId}`,
-        role: 'user',
-        text,
-        tag: null,
-      };
-      const intent = Helpers.classifyAgentPrompt(text);
+      ToggledSearch: ({ open }) => $.evolve({ searchOpen: open, ...(open ? {} : { query: '' }) }),
 
-      if (intent === 'adjust_workout' && queuedWorkoutId !== undefined) {
+      CycledPreview: ({ delta, total }) => {
+        if (total <= 0) {
+          return $.model;
+        }
+        const next = ($.model.previewIndex + delta + total) % total;
+        return $.evolve({ previewIndex: next });
+      },
+
+      SelectedPreview: ({ index }) => $.evolve({ previewIndex: Math.max(0, index) }),
+
+      ChangedHistoryPage: ({ page }) => $.evolve({ historyPage: Math.max(1, page) }),
+
+      ToggledStudioTheme: () => {
+        const dark = !$.model.studioDark;
+        return $.evolve({ studioDark: dark }).emit(WorkoutEvent.ChangedStudio({ dark }));
+      },
+
+      ToggledStageSlowMo: () => $.evolve({ stageSlowMo: !$.model.stageSlowMo }),
+
+      ToggledTodayAdjust: () => $.evolve({ todayAdjustOpen: !$.model.todayAdjustOpen }),
+
+      OpenedStep: ({ id }) => $.evolve({ selectedStepId: id }),
+
+      ClosedStep: () => $.evolve({ selectedStepId: null }),
+
+      UpdatedConstraint: ({ text }) => $.evolve({ constraintText: text, errorMessage: null }),
+
+      ClickedGenerate: (payload) => generateSession($, payload),
+
+      ClickedAdjust: ({ queuedWorkoutId, prompt }) => {
+        if ($.model.busyAction !== null) {
+          return $.model;
+        }
+        const text = (prompt ?? $.model.constraintText).trim();
         return $.evolve({
-          agentDraft: '',
-          agentMessages: [...$.model.agentMessages, userEntry],
+          constraintText: text,
           busyAction: 'adjusting',
           errorMessage: null,
+          statusNotice: null,
         }).run(
           CmdAdjust.AdjustWorkoutCommand.make({
             queuedWorkoutId,
@@ -966,68 +444,568 @@ export const workoutLogic = {
             ...CmdAdjust.liveInput($.model, queuedWorkoutId),
           }).pipe(Command.map((result) => Message.MutationSettled({ result }))),
         );
-      }
+      },
 
-      if (intent === 'open_add_gear') {
-        const reply: AgentChatEntry = {
-          id: `a-${nextId + 1}`,
-          role: 'assistant',
-          text: 'Opening your equipment catalog so you can rack it right away.',
-          tag: 'Gear',
-        };
+      MutationSettled: ({ result, silent }) => {
+        if (!result.ok) {
+          const messageText = result.message ?? 'Could not update workout.';
+          const errorChat = $.model.quickActionsOpen
+            ? [
+                ...$.model.agentMessages,
+                {
+                  id: `a-${$.model.agentMessages.length + 1}`,
+                  role: 'assistant' as const,
+                  text: messageText,
+                  tag: 'Error',
+                },
+              ]
+            : [...$.model.agentMessages];
+          return $.evolve({
+            busyAction: null,
+            errorMessage: result.message,
+            statusNotice: null,
+            agentMessages: errorChat,
+            ...($.model.viewMode === 'today' ? { todayAdjustOpen: true } : {}),
+          });
+        }
+        const nextLive =
+          $.model.liveState !== null &&
+          result.updatedSteps !== undefined &&
+          $.model.activeQueuedWorkoutId === result.adjustedWorkoutId
+            ? PlaybackReducer.reduceLiveWorkoutState($.model.liveState, {
+                type: 'applyLiveSwap',
+                newSteps: result.updatedSteps,
+              })
+            : $.model.liveState;
+        const summaryBase = result.message ?? 'Workout updated.';
+        const updatedChat = $.model.quickActionsOpen
+          ? [
+              ...$.model.agentMessages,
+              {
+                id: `a-${$.model.agentMessages.length + 1}`,
+                role: 'assistant' as const,
+                text:
+                  result.swaps.length > 0
+                    ? `${summaryBase} (${result.swaps.length} ${result.swaps.length === 1 ? 'swap' : 'swaps'} applied)`
+                    : summaryBase,
+                tag: 'Workout updated',
+              },
+            ]
+          : [...$.model.agentMessages];
         return $.evolve({
-          agentDraft: '',
-          agentMessages: [...$.model.agentMessages, userEntry, reply],
-          quickActionsOpen: false,
-          viewMode: 'gear',
-          addGearOpen: true,
-        });
-      }
-
-      return $.evolve({
-        agentDraft: '',
-        agentMessages: [
-          ...WorkoutAgent.buildAgentFallbackConversation($.model.agentMessages, text, intent),
-        ],
-      });
-    },
-
-    TriggeredQuickAction: (
-      $: Context,
-      { actionId }: typeof Message.cases.TriggeredQuickAction.Type,
-    ) => {
-      if (actionId === 'add_gear') {
-        return $.evolve({
-          quickActionsOpen: false,
-          viewMode: 'gear',
-          addGearOpen: true,
+          busyAction: null,
           errorMessage: null,
+          statusNotice: silent === true ? null : result.message,
+          lastSwaps: [...result.swaps],
+          constraintText: '',
+          adjustDrawerOpen: false,
+          todayAdjustOpen: false,
+          liveState: nextLive,
+          agentMessages: updatedChat,
         });
-      }
-      if (actionId === 'adjust_workout') {
+      },
+
+      DismissedAlert: () => $.evolve({ errorMessage: null, statusNotice: null }),
+
+      StartedWorkout: ({ queuedWorkoutId, steps, resumeIndex }) => {
+        const canResume =
+          $.model.liveState !== null &&
+          $.model.activeQueuedWorkoutId === queuedWorkoutId &&
+          $.model.liveState.status !== 'completed' &&
+          resumeIndex === undefined;
+        if (canResume && $.model.liveState !== null) {
+          const resumed =
+            $.model.liveState.status === 'paused'
+              ? PlaybackReducer.reduceLiveWorkoutState($.model.liveState, { type: 'resume' })
+              : $.model.liveState;
+          return $.evolve({
+            viewMode: 'player',
+            liveState: resumed,
+            errorMessage: null,
+            statusNotice: null,
+          })
+            .viewTransition(['fond-workout-roll'])
+            .run(CmdSyncLive.makeLiveSyncCommand(queuedWorkoutId, resumed));
+        }
+        const created = PlaybackReducer.createLiveWorkoutState(queuedWorkoutId, steps);
+        const started = PlaybackReducer.reduceLiveWorkoutState(
+          created,
+          resumeIndex !== undefined && resumeIndex > 0
+            ? { type: 'jumpTo', stepIndex: resumeIndex }
+            : { type: 'start' },
+        );
         return $.evolve({
-          quickActionsOpen: false,
+          viewMode: 'player',
+          activeQueuedWorkoutId: queuedWorkoutId,
+          liveState: started,
+          selectedStepId: null,
+          errorMessage: null,
+          statusNotice: null,
+        })
+          .viewTransition(['fond-workout-roll'])
+          .run(CmdSyncLive.makeLiveSyncCommand(queuedWorkoutId, started));
+      },
+
+      SyncedFromRemote: ({ queuedWorkoutId, stateJson, updatedAt }) => {
+        try {
+          const parsed = decodeLiveState(JSON.parse(stateJson));
+          if (Option.isNone(parsed)) {
+            return $.model;
+          }
+          return $.evolve({
+            viewMode: 'player',
+            activeQueuedWorkoutId: queuedWorkoutId,
+            liveState: parsed.value,
+            appliedRemoteUpdatedAt: updatedAt,
+            statusNotice: 'Synced live session from another device.',
+          }).viewTransition(['fond-workout-roll']);
+        } catch {
+          return $.model;
+        }
+      },
+
+      ToggledPause: () => {
+        if ($.model.liveState === null || $.model.activeQueuedWorkoutId === null) {
+          return $.model;
+        }
+        const next = PlaybackReducer.reduceLiveWorkoutState($.model.liveState, {
+          type: $.model.liveState.status === 'paused' ? 'resume' : 'pause',
+        });
+        return $.evolve({ liveState: next }).run(
+          CmdSyncLive.makeLiveSyncCommand($.model.activeQueuedWorkoutId, next),
+        );
+      },
+
+      CompletedRepStep: () => {
+        if ($.model.liveState === null || $.model.activeQueuedWorkoutId === null) {
+          return $.model;
+        }
+        const next = PlaybackReducer.reduceLiveWorkoutState($.model.liveState, {
+          type: 'completeRepStep',
+        });
+        return $.evolve({ liveState: next }).run(
+          CmdSyncLive.makeLiveSyncCommand($.model.activeQueuedWorkoutId, next),
+        );
+      },
+
+      ClickedNextStep: () => {
+        if ($.model.liveState === null || $.model.activeQueuedWorkoutId === null) {
+          return $.model;
+        }
+        const next = PlaybackReducer.reduceLiveWorkoutState($.model.liveState, { type: 'next' });
+        return $.evolve({ liveState: next }).run(
+          CmdSyncLive.makeLiveSyncCommand($.model.activeQueuedWorkoutId, next),
+        );
+      },
+
+      ClickedPreviousStep: () => {
+        if ($.model.liveState === null || $.model.activeQueuedWorkoutId === null) {
+          return $.model;
+        }
+        const next = PlaybackReducer.reduceLiveWorkoutState($.model.liveState, {
+          type: 'previous',
+        });
+        return $.evolve({ liveState: next }).run(
+          CmdSyncLive.makeLiveSyncCommand($.model.activeQueuedWorkoutId, next),
+        );
+      },
+
+      Ticked: ({ deltaMs }) => {
+        if ($.model.liveState === null) {
+          return $.model;
+        }
+        const prev = $.model.liveState;
+        const next = PlaybackReducer.reduceLiveWorkoutState(prev, { type: 'tick', deltaMs });
+        const changedStepOrStatus =
+          next.currentStepIndex !== prev.currentStepIndex || next.status !== prev.status;
+        if (changedStepOrStatus && $.model.activeQueuedWorkoutId !== null) {
+          return $.evolve({ liveState: next }).run(
+            CmdSyncLive.makeLiveSyncCommand($.model.activeQueuedWorkoutId, next),
+          );
+        }
+        return $.evolve({ liveState: next });
+      },
+
+      ToggledVoice: ({ enabled }) => $.evolve({ voiceEnabled: enabled }),
+
+      ToggledAdjustDrawer: ({ open }) => $.evolve({ adjustDrawerOpen: open }),
+
+      ClickedFinishWorkout: (payload) => {
+        if ($.model.busyAction !== null) {
+          return $.model;
+        }
+        return $.evolve({ busyAction: 'completing', errorMessage: null }).run(
+          CmdComplete.CompleteWorkoutCommand.make({
+            queuedWorkoutId: payload.queuedWorkoutId,
+            date: payload.date,
+            archetype: payload.archetype,
+            title: payload.title,
+            durationMinutes: payload.durationMinutes,
+            shortened: payload.shortened,
+            planJson: payload.planJson,
+            ...($.model.liveState === null
+              ? {}
+              : { liveStateJson: JSON.stringify($.model.liveState) }),
+          }).pipe(Command.map((ok) => Message.CompletedSession({ ok }))),
+        );
+      },
+
+      CompletedSession: () =>
+        $.evolve({
+          busyAction: null,
           viewMode: 'today',
-          adjustDrawerOpen: true,
-          todayAdjustOpen: true,
+          liveState: null,
+          activeQueuedWorkoutId: null,
+          adjustDrawerOpen: false,
+          statusNotice: 'Workout logged. Streak updated.',
+        }),
+
+      UpdatedEquipment: (payload) =>
+        $.evolve({
+          errorMessage: null,
+          ...(payload.count === 0 && $.model.expandedGearItem === payload.item
+            ? { expandedGearItem: null }
+            : {}),
+          ...(payload.count === 0 && $.model.editingGearItem === payload.item
+            ? { editingGearItem: null }
+            : {}),
+        }).run(CmdSaveEquipment.SaveEquipmentCommand.make(payload).pipe(Command.asNoop)),
+
+      ClickedHealthActiveDay: () => recordActiveDay($),
+
+      RecordedHealthDay: () =>
+        $.evolve({ statusNotice: 'Apple Health active day logged to your streak.' }),
+
+      LoadedHealthProfile: ({ result }) =>
+        $.evolve({
+          healthStatus: result.status,
+          healthDays: [...result.days],
+          goals: result.goals,
+          healthBusy: false,
+          ...(result.notice === null ? {} : { statusNotice: result.notice }),
+        }),
+
+      ClickedLinkHealth: () =>
+        $.model.healthBusy || !$.model.todayDate
+          ? $.model
+          : $.evolve({ healthBusy: true, errorMessage: null, statusNotice: null }).run(
+              makeHealthProfileCommand({ action: 'link', date: $.model.todayDate }),
+            ),
+
+      ClickedSyncHealth: () =>
+        $.model.healthBusy || !$.model.todayDate
+          ? $.model
+          : $.evolve({ healthBusy: true, errorMessage: null, statusNotice: null }).run(
+              makeHealthProfileCommand({ action: 'sync', date: $.model.todayDate }),
+            ),
+
+      ClickedOpenHealthSettings: () =>
+        $.model.healthBusy || !$.model.todayDate
+          ? $.model
+          : $.evolve({ healthBusy: true, errorMessage: null, statusNotice: null }).run(
+              makeHealthProfileCommand({ action: 'open-settings' }),
+            ),
+
+      UpdatedGoals: ({ goals, notice }) =>
+        $.evolve({
+          goals,
+          ...(notice === undefined ? {} : { statusNotice: notice }),
+        }).run(
+          CmdHealthProfile.HealthProfileCommand.make({ action: 'save-goals', goals }).pipe(
+            Command.asNoop,
+          ),
+        ),
+
+      ToggledScheduleWeekday: ({ day, currentDays }) => {
+        const exists = currentDays.includes(day);
+        const next = exists ? currentDays.filter((d) => d !== day) : [...currentDays, day];
+        if (next.length === 0) {
+          return $.evolve({ statusNotice: 'Keep at least one scheduled training day.' });
+        }
+        return $.evolve({ statusNotice: 'Weekly training schedule updated.' }).run(
+          CmdSaveSchedule.SaveScheduleWeekdaysCommand.make({ weekdays: next }).pipe(Command.asNoop),
+        );
+      },
+
+      OpenedGearEditor: ({ item, detailNote }) =>
+        $.evolve({
+          editingGearItem: item,
+          gearNoteDraft: detailNote ?? '',
+          gearCustomWeightInput: '',
+          errorMessage: null,
+        }),
+
+      ClosedGearEditor: () =>
+        $.evolve({
+          editingGearItem: null,
+          gearCustomWeightInput: '',
+          errorMessage: null,
+        }),
+
+      ToggledExpandGear: ({ item }) =>
+        $.evolve({
+          expandedGearItem: $.model.expandedGearItem === item ? null : item,
+          gearCustomWeightInput: '',
+          errorMessage: null,
+        }),
+
+      SelectedGearCategory: ({ category }) => $.evolve({ gearCategory: category }),
+
+      UpdatedGearCustomWeight: ({ text }) =>
+        $.evolve({ gearCustomWeightInput: text, errorMessage: null }),
+
+      SubmittedGearCustomWeight: (payload) => {
+        const parsed = Helpers.parseCustomWeightLb($.model.gearCustomWeightInput);
+        if (parsed === null) {
+          return $.evolve({ errorMessage: 'Enter a valid weight in lb (e.g. 17.5 or 45).' });
+        }
+        const merged = [...new Set([...payload.currentWeights, parsed])].toSorted((a, b) => a - b);
+        return $.evolve({ gearCustomWeightInput: '', errorMessage: null }).run(
+          CmdSaveEquipment.SaveEquipmentCommand.make({
+            item: payload.item,
+            count: Math.max(1, payload.count),
+            weightsJson: JSON.stringify(merged),
+            note: payload.note,
+          }).pipe(Command.asNoop),
+        );
+      },
+
+      UpdatedGearNoteDraft: ({ text }) => $.evolve({ gearNoteDraft: text }),
+
+      SavedGearNoteDraft: (payload) => {
+        const note = Helpers.formatGearNote(payload.style, $.model.gearNoteDraft);
+        return $.evolve({
+          editingGearItem: null,
+          gearCustomWeightInput: '',
+          errorMessage: null,
+        }).run(
+          CmdSaveEquipment.SaveEquipmentCommand.make({
+            item: payload.item,
+            count: payload.count,
+            weightsJson: payload.weightsJson,
+            note,
+          }).pipe(Command.asNoop),
+        );
+      },
+
+      ToggledAddGear: ({ open }) =>
+        $.evolve({
+          addGearOpen: open,
+          errorMessage: null,
+          ...(open
+            ? {}
+            : {
+                customGearName: '',
+                customGearStyle: 'Standard',
+                customGearWeightsInput: '',
+                customGearNote: '',
+              }),
+        }),
+      UpdatedCustomGearName: ({ name }) => $.evolve({ customGearName: name, errorMessage: null }),
+      UpdatedCustomGearStyle: ({ style }) => $.evolve({ customGearStyle: style }),
+      UpdatedCustomGearWeights: ({ text }) => $.evolve({ customGearWeightsInput: text }),
+      UpdatedCustomGearNote: ({ note }) => $.evolve({ customGearNote: note }),
+      SubmittedCustomGear: () => {
+        const res = CmdSaveEquipment.resolveCustomGearSubmission({
+          name: $.model.customGearName,
+          style: $.model.customGearStyle,
+          weightsInput: $.model.customGearWeightsInput,
+          note: $.model.customGearNote,
+        });
+        if (!res.ok) {
+          return $.evolve({ errorMessage: res.message });
+        }
+        return $.evolve({
+          addGearOpen: false,
+          customGearName: '',
+          customGearStyle: 'Standard',
+          customGearWeightsInput: '',
+          customGearNote: '',
+          errorMessage: null,
+        }).run(
+          CmdSaveEquipment.SaveEquipmentCommand.make({
+            item: res.item,
+            count: 1,
+            weightsJson: res.weightsJson,
+            note: res.note,
+          }).pipe(Command.asNoop),
+        );
+      },
+
+      OpenedWeightSheet: () =>
+        $.evolve({
+          weightSheetOpen: true,
+          ...CmdHealthProfile.computeWeightSheetDrafts($.model.healthDays, $.model.goals),
+        }),
+
+      ClosedWeightSheet: () => $.evolve({ weightSheetOpen: false }),
+
+      UpdatedWeightInput: ({ text }) => $.evolve({ weightInput: text, errorMessage: null }),
+
+      UpdatedTargetWeightInput: ({ text }) =>
+        $.evolve({ targetWeightInput: text, errorMessage: null }),
+
+      SubmittedWeight: () => {
+        const outcome = CmdHealthProfile.resolveWeightSubmission(
+          $.model.weightInput,
+          $.model.targetWeightInput,
+          $.model.goals,
+        );
+        if (outcome.kind === 'error') {
+          return $.evolve({ errorMessage: outcome.message });
+        }
+        if (outcome.kind === 'goal-only') {
+          return $.evolve({
+            weightSheetOpen: false,
+            goals: outcome.goals,
+            errorMessage: null,
+            statusNotice: 'Weight goal updated.',
+          }).run(
+            CmdHealthProfile.HealthProfileCommand.make({
+              action: 'save-goals',
+              goals: outcome.goals,
+            }).pipe(Command.asNoop),
+          );
+        }
+        const date = $.model.todayDate;
+        if (!date) {
+          return $.evolve({ errorMessage: 'Your workout day is loading. Try again in a moment.' });
+        }
+        return $.evolve({
+          weightSheetOpen: false,
+          goals: outcome.goals,
+          errorMessage: null,
+        }).run(
+          makeHealthProfileCommand({
+            action: 'log-weight',
+            weightLb: outcome.weightLb,
+            date,
+            goals: outcome.goals,
+          }),
+        );
+      },
+
+      ToggledQuickActions: ({ open }) => $.evolve({ quickActionsOpen: open, errorMessage: null }),
+
+      AthUi: ({ kind, text }) => {
+        const cur = $.model.ath;
+        if (kind === 'open-paste' || kind === 'close-paste' || kind === 'discard-paste') {
+          return $.evolve({
+            ath: {
+              ...cur,
+              importOpen: kind === 'open-paste',
+              importError: null,
+              ...(kind === 'discard-paste' ? { importDraft: '' } : {}),
+            },
+          });
+        }
+        if (kind === 'draft') {
+          return $.evolve({ ath: { ...cur, importDraft: text ?? '', importError: null } });
+        }
+        if (cur.busy || (kind === 'submit-paste' && cur.importDraft.trim().length === 0)) {
+          return $.model;
+        }
+        let action: 'export' | 'import-file' | 'import-text' = 'import-text';
+        if (kind === 'export') {
+          action = 'export';
+        } else if (kind === 'pick-file') {
+          action = 'import-file';
+        }
+        return $.evolve({ ath: { ...cur, busy: true, importError: null }, errorMessage: null }).run(
+          CmdAthPackage.AthPackageCommand.make({
+            action,
+            todayDate: $.model.todayDate,
+            ...(action === 'import-text' ? { rawText: cur.importDraft } : {}),
+          }).pipe(Command.map((result) => Message.SettledAthPackage({ result }))),
+        );
+      },
+      SettledAthPackage: ({ result }) => {
+        const shouldOpenPaste =
+          result.error !== null && result.error.startsWith('File picker is unavailable');
+        return $.evolve({
+          ath: {
+            ...$.model.ath,
+            busy: false,
+            ...(result.ok && !result.cancelled ? { importOpen: false, importDraft: '' } : {}),
+            ...(shouldOpenPaste ? { importOpen: true } : {}),
+            importError: result.error,
+          },
+          healthDays: [...result.days],
+          goals: result.goals,
+          ...(result.notice === null ? {} : { statusNotice: result.notice }),
+        });
+      },
+
+      UpdatedAgentDraft: ({ text }) => $.evolve({ agentDraft: text, errorMessage: null }),
+
+      SubmittedAgentPrompt: ({ prompt, queuedWorkoutId }) => {
+        const resolved = WorkoutAgent.resolveAgentPromptSubmission(
+          $.model.agentMessages,
+          prompt ?? $.model.agentDraft,
+          queuedWorkoutId,
+        );
+        if (resolved.kind === 'empty') {
+          return $.model;
+        }
+        if (resolved.kind === 'adjust') {
+          return $.evolve({
+            agentDraft: '',
+            agentMessages: resolved.messages,
+            busyAction: 'adjusting',
+            errorMessage: null,
+          }).run(
+            CmdAdjust.AdjustWorkoutCommand.make({
+              queuedWorkoutId: resolved.queuedWorkoutId,
+              constraintText: resolved.text,
+              ...CmdAdjust.liveInput($.model, resolved.queuedWorkoutId),
+            }).pipe(Command.map((result) => Message.MutationSettled({ result }))),
+          );
+        }
+        if (resolved.kind === 'open_add_gear') {
+          return $.evolve({
+            agentDraft: '',
+            agentMessages: resolved.messages,
+            quickActionsOpen: false,
+            viewMode: 'gear',
+            addGearOpen: true,
+          });
+        }
+        return $.evolve({ agentDraft: '', agentMessages: resolved.messages });
+      },
+
+      TriggeredQuickAction: ({ actionId }) => {
+        if (actionId === 'add_gear') {
+          return $.evolve({
+            quickActionsOpen: false,
+            viewMode: 'gear',
+            addGearOpen: true,
+            errorMessage: null,
+          });
+        }
+        if (actionId === 'adjust_workout') {
+          return $.evolve({
+            quickActionsOpen: false,
+            viewMode: 'today',
+            adjustDrawerOpen: true,
+            todayAdjustOpen: true,
+            errorMessage: null,
+          });
+        }
+        if (actionId === 'new_workout') {
+          return generateSession($, {});
+        }
+        if (actionId === 'pilates_workout') {
+          return generateSession($, { archetype: 'pilates_core' });
+        }
+        if (actionId === 'log_active_day') {
+          return recordActiveDay($);
+        }
+        const actionDef = Helpers.QUICK_ACTIONS.find((entry) => entry.id === actionId);
+        const seed = actionDef?.promptSeed ?? '';
+        return $.evolve({
+          agentDraft: seed,
           errorMessage: null,
         });
-      }
-      if (actionId === 'new_workout') {
-        return generateSession($, {});
-      }
-      if (actionId === 'pilates_workout') {
-        return generateSession($, { archetype: 'pilates_core' });
-      }
-      if (actionId === 'log_active_day') {
-        return recordActiveDay($);
-      }
-      const actionDef = Helpers.QUICK_ACTIONS.find((entry) => entry.id === actionId);
-      const seed = actionDef?.promptSeed ?? '';
-      return $.evolve({
-        agentDraft: seed,
-        errorMessage: null,
-      });
-    },
-  },
+      },
+    }),
 };

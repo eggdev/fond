@@ -3,6 +3,7 @@ import * as Client from '@repo/application/ui/client';
 import { ClientConfigurationError } from '@repo/application/ui/client-error';
 import { AuthClientWeb } from '@repo/identity/runtime/auth-client';
 import * as Pool from '@repo/sync/runtime/pool';
+import { AthPackageIoNative } from '@repo/workout/runtime/ath-native';
 import { WorkoutApiWeb } from '@repo/workout/runtime/workout-api';
 import { Effect, Layer } from 'effect';
 import { KeyValueStore } from 'effect/persistence';
@@ -78,7 +79,11 @@ export const nativeHttpServices = Layer.unwrap(
   devSettings.pipe(
     Effect.map(({ origin: override }) => {
       const origin = resolveOrigin(override);
-      return Layer.mergeAll(WorkoutApiWeb(origin), AuthClientWeb(`${origin}/api/auth`));
+      return Layer.mergeAll(
+        WorkoutApiWeb(origin),
+        AuthClientWeb(`${origin}/api/auth`),
+        AthPackageIoNative,
+      );
     }),
   ),
 );
