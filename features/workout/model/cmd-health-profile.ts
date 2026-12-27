@@ -4,6 +4,7 @@ import type { ClientSync } from '@repo/sync/ui/client';
 import * as Contract from '@repo/workout/contract/workout';
 import * as HeartRateTypes from '@repo/workout/types/heart-rate';
 import * as StreakMath from '@repo/workout/types/streak-math';
+import * as AthVitalsStorage from '@repo/workout/ui/ath-vitals-storage';
 import * as HealthBridge from '@repo/workout/ui/health-bridge';
 import type { Layer } from 'effect';
 import { Effect, Schema } from 'effect';
@@ -37,7 +38,10 @@ export const HealthDaySummarySchema = Schema.Struct({
   sleepHours: Schema.optional(Schema.Number),
   waterOz: Schema.optional(Schema.Number),
   restingHrBpm: Schema.optional(Schema.Number),
+  rhrSourceId: Schema.optional(Schema.String),
   hrvMs: Schema.optional(Schema.Number),
+  hrvStatistic: Schema.optional(HeartRateTypes.HrvStatisticSchema),
+  hrvSourceId: Schema.optional(Schema.String),
   peakHrBpm: Schema.optional(Schema.Number),
   vo2Max: Schema.optional(Schema.Number),
   workoutMinutes: Schema.optional(Schema.Number),
@@ -141,14 +145,16 @@ async function hydrateStatusAndDays(rawStatus: HealthBridge.HealthAuthStatus): P
   readonly status: HealthBridge.HealthAuthStatus;
   readonly days: HealthBridge.HealthDaySummary[];
 }> {
+  const athDays = AthVitalsStorage.readImportedAthVitals();
   if (!canQueryHealthKit(rawStatus)) {
-    return { status: rawStatus, days: [] };
+    return { status: rawStatus, days: AthVitalsStorage.mergeHealthAndAthDays([], athDays) };
   }
-  const days = [...(await HealthBridge.readHealthDailyWindow(HEALTH_WINDOW_DAYS))];
+  const hkDays = await HealthBridge.readHealthDailyWindow(HEALTH_WINDOW_DAYS);
+  const days = AthVitalsStorage.mergeHealthAndAthDays(hkDays, athDays);
   if (
     !rawStatus.authorized &&
     rawStatus.requested === true &&
-    HealthBridge.hasHealthMetrics(days)
+    HealthBridge.hasHealthMetrics(hkDays)
   ) {
     return {
       status: {
@@ -289,6 +295,53 @@ async function runHealthAction(
     return { status, days, goals, notice: null };
   }
   return runSyncAction(pool, goals, args.date ?? '');
+}
+
+export type WeightSubmissionOutcome =
+  | { readonly kind: 'error'; readonly message: string }
+  | { readonly kind: 'goal-only'; readonly goals: PersonalGoals }
+  | { readonly kind: 'log-weight'; readonly goals: PersonalGoals; readonly weightLb: number };
+
+export function computeWeightSheetDrafts(
+  healthDays: ReadonlyArray<HealthBridge.HealthDaySummary>,
+  goals: PersonalGoals,
+): { readonly weightInput: string; readonly targetWeightInput: string } {
+  const latestHealthWeight = healthDays
+    .toReversed()
+    .find((day) => day.weightLb !== undefined)?.weightLb;
+  const currentLb = latestHealthWeight ?? goals.manualWeightLb;
+  const unit = goals.weightUnit;
+  return {
+    weightInput:
+      currentLb === null || currentLb === undefined
+        ? ''
+        : String(HealthBridge.convertWeightFromLb(currentLb, unit)),
+    targetWeightInput:
+      goals.targetWeightLb === null
+        ? ''
+        : String(HealthBridge.convertWeightFromLb(goals.targetWeightLb, unit)),
+  };
+}
+
+export function resolveWeightSubmission(
+  weightInput: string,
+  targetWeightInput: string,
+  goals: PersonalGoals,
+): WeightSubmissionOutcome {
+  const unit = goals.weightUnit;
+  const weightLb = HealthBridge.parseWeightInputToLb(weightInput, unit);
+  const targetLb =
+    targetWeightInput.trim().length > 0
+      ? HealthBridge.parseWeightInputToLb(targetWeightInput, unit)
+      : null;
+  if (weightLb === null && weightInput.trim().length > 0) {
+    return { kind: 'error', message: `Enter a valid weight in ${unit}.` };
+  }
+  const nextGoals = { ...goals, targetWeightLb: targetLb };
+  if (weightLb === null) {
+    return { kind: 'goal-only', goals: nextGoals };
+  }
+  return { kind: 'log-weight', goals: nextGoals, weightLb };
 }
 
 export class HealthProfileCommand extends Command.Service<HealthProfileCommand>()(

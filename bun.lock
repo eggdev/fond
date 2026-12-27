@@ -214,6 +214,7 @@
         "@effect/platform-bun": "4.2.0",
         "@repo/access": "workspace:*",
         "@repo/sync": "workspace:*",
+        "athleticstandard": "3.2.0",
         "effect": "4.2.0",
       },
     },
@@ -1324,6 +1325,8 @@
     "astral-regex": ["astral-regex@2.0.0", "", {}, "sha512-Z7tMw1ytTXt5jqMcOP+OQteU1VuNK9Y02uuJtKQ1Sv69jXQKKg5cibLwGJow8yzZP+eAc18EmLGPal0bp36rvQ=="],
 
     "async-limiter": ["async-limiter@1.0.1", "", {}, "sha512-csOlWGAcRFJaI6m+F2WKdnMKr4HhdhFVBk0H/QbJFMCr+uO2kwohwXQPxw/9OCxp05r5ghVBFSyioixx3gfkNQ=="],
+
+    "athleticstandard": ["athleticstandard@3.2.0", "", { "dependencies": { "zod": "^4.5.2" }, "os": [ "linux", "win32", "darwin", ], "bin": { "ath": "dist/cli.js" } }, "sha512-Ub5pMbJgr0QGRON8IyLo9S+ARWfrKyfXcf+mJXysB2Jz6UlM/RC7jwnWHPXOdS67Nqq/GPnE2p432DvJcVvY9w=="],
 
     "axe-core": ["axe-core@4.14.0", "", {}, "sha512-9WTZxEjsZ7b13TH8JPmbV2z8CHbl80/2hm3XPEG4JgNdQLK81IBRXmSxHfMAOkSqQeRxT/0dwNDz2GOm3zzpcQ=="],
 

@@ -78,10 +78,16 @@ export const SessionHeartRatePrescriptionSchema = Schema.Struct({
 });
 export type SessionHeartRatePrescription = typeof SessionHeartRatePrescriptionSchema.Type;
 
+export const HrvStatisticSchema = Schema.Literals(['rmssd', 'sdnn']);
+export type HrvStatistic = typeof HrvStatisticSchema.Type;
+
 export const RecentVitalDaySchema = Schema.Struct({
   date: Schema.String,
   restingHrBpm: Schema.optional(Schema.Number),
+  rhrSourceId: Schema.optional(Schema.String),
   hrvMs: Schema.optional(Schema.Number),
+  hrvStatistic: Schema.optional(HrvStatisticSchema),
+  hrvSourceId: Schema.optional(Schema.String),
   sleepHours: Schema.optional(Schema.Number),
   peakHrBpm: Schema.optional(Schema.Number),
 });

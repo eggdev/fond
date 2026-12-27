@@ -1,4 +1,4 @@
-import type { HeartRateSplitModel } from '@repo/workout/types/heart-rate';
+import type { HeartRateSplitModel, HrvStatistic } from '@repo/workout/types/heart-rate';
 
 export type WeightUnit = 'lb' | 'kg';
 
@@ -21,18 +21,21 @@ export type HealthAuthStatus = {
 
 export type HealthDaySummary = {
   readonly date: string;
-  readonly weightLb?: number;
-  readonly bodyFatPct?: number;
-  readonly steps?: number;
-  readonly activeKcal?: number;
-  readonly restingKcal?: number;
-  readonly sleepHours?: number;
-  readonly waterOz?: number;
-  readonly restingHrBpm?: number;
-  readonly hrvMs?: number;
-  readonly peakHrBpm?: number;
-  readonly vo2Max?: number;
-  readonly workoutMinutes?: number;
+  readonly weightLb?: number | undefined;
+  readonly bodyFatPct?: number | undefined;
+  readonly steps?: number | undefined;
+  readonly activeKcal?: number | undefined;
+  readonly restingKcal?: number | undefined;
+  readonly sleepHours?: number | undefined;
+  readonly waterOz?: number | undefined;
+  readonly restingHrBpm?: number | undefined;
+  readonly rhrSourceId?: string | undefined;
+  readonly hrvMs?: number | undefined;
+  readonly hrvStatistic?: HrvStatistic | undefined;
+  readonly hrvSourceId?: string | undefined;
+  readonly peakHrBpm?: number | undefined;
+  readonly vo2Max?: number | undefined;
+  readonly workoutMinutes?: number | undefined;
 };
 
 export type PersonalGoals = {
@@ -123,10 +126,17 @@ function normalizeStatus(raw: unknown): HealthAuthStatus {
   };
 }
 
-function normalizeDaySummary(raw: unknown): HealthDaySummary | undefined {
-  if (!isRecord(raw) || typeof raw['date'] !== 'string' || raw['date'].length === 0) {
-    return undefined;
-  }
+function nonEmptyString(value: unknown): string | undefined {
+  return typeof value === 'string' && value.length > 0 ? value : undefined;
+}
+
+function parseHrvStatistic(value: unknown): HrvStatistic | undefined {
+  return value === 'rmssd' || value === 'sdnn' ? value : undefined;
+}
+
+function normalizeActivityFields(
+  raw: globalThis.Record<string, unknown>,
+): Partial<HealthDaySummary> {
   const weightLb = finiteNumber(raw['weightLb']);
   const bodyFatPct = finiteNumber(raw['bodyFatPct']);
   const steps = finiteNumber(raw['steps']);
@@ -134,13 +144,7 @@ function normalizeDaySummary(raw: unknown): HealthDaySummary | undefined {
   const restingKcal = finiteNumber(raw['restingKcal']);
   const sleepHours = finiteNumber(raw['sleepHours']);
   const waterOz = finiteNumber(raw['waterOz']);
-  const restingHrBpm = finiteNumber(raw['restingHrBpm']);
-  const hrvMs = finiteNumber(raw['hrvMs']);
-  const peakHrBpm = finiteNumber(raw['peakHrBpm']);
-  const vo2Max = finiteNumber(raw['vo2Max']);
-  const workoutMinutes = finiteNumber(raw['workoutMinutes']);
   return {
-    date: raw['date'],
     ...(weightLb === undefined ? {} : { weightLb }),
     ...(bodyFatPct === undefined ? {} : { bodyFatPct }),
     ...(steps === undefined ? {} : { steps: Math.round(steps) }),
@@ -148,11 +152,38 @@ function normalizeDaySummary(raw: unknown): HealthDaySummary | undefined {
     ...(restingKcal === undefined ? {} : { restingKcal: Math.round(restingKcal) }),
     ...(sleepHours === undefined ? {} : { sleepHours }),
     ...(waterOz === undefined ? {} : { waterOz }),
+  };
+}
+
+function normalizeVitalFields(raw: globalThis.Record<string, unknown>): Partial<HealthDaySummary> {
+  const restingHrBpm = finiteNumber(raw['restingHrBpm']);
+  const rhrSourceId = nonEmptyString(raw['rhrSourceId']);
+  const hrvMs = finiteNumber(raw['hrvMs']);
+  const hrvStatistic = parseHrvStatistic(raw['hrvStatistic']);
+  const hrvSourceId = nonEmptyString(raw['hrvSourceId']);
+  const peakHrBpm = finiteNumber(raw['peakHrBpm']);
+  const vo2Max = finiteNumber(raw['vo2Max']);
+  const workoutMinutes = finiteNumber(raw['workoutMinutes']);
+  return {
     ...(restingHrBpm === undefined ? {} : { restingHrBpm: Math.round(restingHrBpm) }),
+    ...(rhrSourceId === undefined ? {} : { rhrSourceId }),
     ...(hrvMs === undefined ? {} : { hrvMs: Math.round(hrvMs) }),
+    ...(hrvStatistic === undefined ? {} : { hrvStatistic }),
+    ...(hrvSourceId === undefined ? {} : { hrvSourceId }),
     ...(peakHrBpm === undefined ? {} : { peakHrBpm: Math.round(peakHrBpm) }),
     ...(vo2Max === undefined ? {} : { vo2Max: Math.round(vo2Max * 10) / 10 }),
     ...(workoutMinutes === undefined ? {} : { workoutMinutes: Math.round(workoutMinutes) }),
+  };
+}
+
+export function normalizeHealthDaySummary(raw: unknown): HealthDaySummary | undefined {
+  if (!isRecord(raw) || typeof raw['date'] !== 'string' || raw['date'].length === 0) {
+    return undefined;
+  }
+  return {
+    date: raw['date'],
+    ...normalizeActivityFields(raw),
+    ...normalizeVitalFields(raw),
   };
 }
 
@@ -253,7 +284,7 @@ export async function readHealthDailyWindow(days = 7): Promise<ReadonlyArray<Hea
       return [];
     }
     return raw
-      .map(normalizeDaySummary)
+      .map(normalizeHealthDaySummary)
       .filter((entry): entry is HealthDaySummary => entry !== undefined);
   } catch {
     return [];

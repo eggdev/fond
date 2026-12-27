@@ -273,11 +273,44 @@ function buildReadinessCopy(
   };
 }
 
+function matchesHrvSeries(candidate: RecentVitalDay, latest: RecentVitalDay): boolean {
+  if (
+    latest.hrvStatistic !== undefined &&
+    candidate.hrvStatistic !== undefined &&
+    candidate.hrvStatistic !== latest.hrvStatistic
+  ) {
+    return false;
+  }
+  if (
+    latest.hrvSourceId !== undefined &&
+    candidate.hrvSourceId !== undefined &&
+    candidate.hrvSourceId !== latest.hrvSourceId
+  ) {
+    return false;
+  }
+  if (latest.hrvStatistic !== undefined && candidate.hrvStatistic === undefined) {
+    return false;
+  }
+  if (latest.hrvSourceId !== undefined && candidate.hrvSourceId === undefined) {
+    return false;
+  }
+  return true;
+}
+
+function matchesRhrSeries(candidate: RecentVitalDay, latest: RecentVitalDay): boolean {
+  if (latest.rhrSourceId === undefined) {
+    return true;
+  }
+  return candidate.rhrSourceId === latest.rhrSourceId;
+}
+
 function computeHrvStats(
+  latest: RecentVitalDay,
   latestHrv: number | undefined,
   prior: ReadonlyArray<RecentVitalDay>,
 ): { readonly hrvBaselineMs?: number; readonly hrvZScore?: number } {
   const priorHrv = prior
+    .filter((day) => matchesHrvSeries(day, latest))
     .map((d) => positiveFinite(d.hrvMs))
     .filter((v): v is number => v !== undefined);
   if (latestHrv === undefined || priorHrv.length < 2) {
@@ -293,10 +326,12 @@ function computeHrvStats(
 }
 
 function computeRhrStats(
+  latest: RecentVitalDay,
   latestRhr: number | undefined,
   prior: ReadonlyArray<RecentVitalDay>,
 ): { readonly rhrBaselineBpm?: number; readonly rhrDeltaBpm?: number } {
   const priorRhr = prior
+    .filter((day) => matchesRhrSeries(day, latest))
     .map((d) => positiveFinite(d.restingHrBpm))
     .filter((v): v is number => v !== undefined);
   const base = median(priorRhr);
@@ -310,8 +345,8 @@ function computeRhrStats(
 }
 
 /**
- * Evaluates daily autonomic readiness from a trailing HealthKit window (sorted newest or oldest).
- * Uses ln(HRV) rolling baseline z-score + resting HR delta + sleep duration.
+ * Evaluates daily autonomic readiness from a trailing HealthKit or Athletic Standard window.
+ * Keeps RMSSD vs SDNN and per-source RHR baselines separate so multi-device records never skew Z-scores.
  */
 export function assessDailyReadiness(vitals: ReadonlyArray<RecentVitalDay>): ReadinessAssessment {
   const ordered = vitals.toSorted((a, b) => a.date.localeCompare(b.date));
@@ -330,8 +365,8 @@ export function assessDailyReadiness(vitals: ReadonlyArray<RecentVitalDay>): Rea
   const latestRhr = positiveFinite(latest.restingHrBpm);
   const latestSleep = positiveFinite(latest.sleepHours);
 
-  const { hrvBaselineMs, hrvZScore } = computeHrvStats(latestHrv, prior);
-  const { rhrBaselineBpm, rhrDeltaBpm } = computeRhrStats(latestRhr, prior);
+  const { hrvBaselineMs, hrvZScore } = computeHrvStats(latest, latestHrv, prior);
+  const { rhrBaselineBpm, rhrDeltaBpm } = computeRhrStats(latest, latestRhr, prior);
 
   const level = resolveReadinessLevel(hrvZScore, rhrDeltaBpm, latestSleep);
   const copy = buildReadinessCopy(level, latestHrv, hrvBaselineMs, rhrDeltaBpm, latestSleep);

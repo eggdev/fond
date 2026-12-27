@@ -187,6 +187,9 @@ primitives:
       - packages/workout/
     docs:
       - packages/workout/README.md
+    vendors:
+      - vendor: Athletic Standard
+        imports: ^athleticstandard(?:/|$)
 
   - id: workout-feature
     group: product

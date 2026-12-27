@@ -54,5 +54,15 @@ export const workoutFlow = Journey.journey(
     Steps.see(Steps.text('Apple Health active day logged to your streak.')),
     Steps.offline(false),
     Steps.webOnly(Steps.settled(), webSync),
+    Steps.webOnly(Steps.tap(Steps.button('Export ATH package')), webSync),
+    Steps.webOnly(
+      Steps.see(
+        Steps.text(
+          'Downloaded Athletic Standard 3.2.0 package with 5 records (verified by ATH core).',
+        ),
+        { within: 10_000 },
+      ),
+      webSync,
+    ),
   ],
 );
