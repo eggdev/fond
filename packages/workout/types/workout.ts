@@ -1,3 +1,4 @@
+import * as BikeTelemetry from '@repo/workout/types/bike-telemetry';
 import * as HeartRateTypes from '@repo/workout/types/heart-rate';
 import { Schema } from 'effect';
 
@@ -469,6 +470,7 @@ export const LiveWorkoutStateSchema = Schema.Struct({
   pendingAudioQueue: Schema.Array(AudioCueSchema),
   lastCountdownFired: Schema.NullOr(Schema.Int),
   midpointFired: Schema.Boolean,
+  bikeStats: Schema.optional(BikeTelemetry.BikeRideStatsSchema),
   version: Schema.Int,
 });
 export type LiveWorkoutState = typeof LiveWorkoutStateSchema.Type;

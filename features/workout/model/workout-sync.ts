@@ -5,6 +5,7 @@ import * as CmdGenerate from '@features/workout/model/cmd-generate';
 import * as CmdHealthDay from '@features/workout/model/cmd-health-day';
 import * as CmdHealthProfile from '@features/workout/model/cmd-health-profile';
 import * as CmdLoadContext from '@features/workout/model/cmd-load-context';
+import * as CmdPelotonSensors from '@features/workout/model/cmd-peloton-sensors';
 import * as CmdSaveEquipment from '@features/workout/model/cmd-save-equipment';
 import * as CmdSaveSchedule from '@features/workout/model/cmd-save-schedule';
 import * as CmdSyncLive from '@features/workout/model/cmd-sync-live';
@@ -24,6 +25,7 @@ export const WorkoutSyncLayer: Layer.Layer<
   | CmdAthPackage.AthPackageCommand
   | CmdHealthDay.RecordHealthActiveDayCommand
   | CmdHealthProfile.HealthProfileCommand
+  | CmdPelotonSensors.PelotonSensorCommand
   | CmdSaveSchedule.SaveScheduleWeekdaysCommand,
   never,
   ClientSync | WorkoutApi
@@ -38,5 +40,6 @@ export const WorkoutSyncLayer: Layer.Layer<
   CmdAthPackage.AthPackageCommand.layer,
   CmdHealthDay.RecordHealthActiveDayCommand.layer,
   CmdHealthProfile.HealthProfileCommand.layer,
+  CmdPelotonSensors.PelotonSensorCommand.layer,
   CmdSaveSchedule.SaveScheduleWeekdaysCommand.layer,
 );

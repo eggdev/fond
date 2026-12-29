@@ -1,8 +1,10 @@
 import * as WorkoutModel from '@features/workout/model/workout';
+import * as BikeStats from '@features/workout/model/workout-bike-stats';
 import type { DerivedWorkoutView } from '@features/workout/model/workout-derive';
 import * as Helpers from '@features/workout/model/workout-helpers';
 import { artDirectedStageCanvas } from '@features/workout/web/art-stage';
 import { audioCoachRegion } from '@features/workout/web/audio-coach';
+import * as PelotonDeck from '@features/workout/web/peloton-stats-deck';
 import * as PlayerControls from '@features/workout/web/player-controls';
 import * as WebAlert from '@repo/design-system/ui/web/alert';
 import { badge } from '@repo/design-system/ui/web/badge';
@@ -100,6 +102,9 @@ function renderPlayerStage<M>(
             'hidden min-h-16 items-center border-t border-line px-6 py-3 text-body text-fg @4xl:flex',
           )
           .children(currentStep.cues[0] ?? currentStep.audio.introCue),
+      live.bikeStats !== undefined &&
+        BikeStats.shouldShowBikeStatsDeck(currentStep, live.bikeStats, false) &&
+        PelotonDeck.webPelotonStatsDeck(h, { stats: live.bikeStats, step: currentStep, mapMsg }),
     );
 }
 
@@ -127,6 +132,27 @@ function renderNextStep<M>(
     );
 }
 
+function renderCompletedBody<M>(
+  h: Html.H<M>,
+  live: LiveWorkoutState,
+  currentStep: PlaybackStep,
+  workout: QueuedWorkout | undefined,
+) {
+  const { bikeStats } = live;
+  const showSummary =
+    bikeStats !== undefined && BikeStats.shouldShowBikeStatsDeck(currentStep, bikeStats, true);
+  return h.div
+    .class('flex flex-col gap-3')
+    .children(
+      Typography.muted(h).children(
+        workout
+          ? 'Log your workout to update your streak.'
+          : 'This session is no longer in your queue.',
+      ),
+      showSummary && PelotonDeck.webPelotonRideSummary(h, bikeStats),
+    );
+}
+
 function renderPlayerDetails<M>(
   h: Html.H<M>,
   live: LiveWorkoutState,
@@ -149,11 +175,7 @@ function renderPlayerDetails<M>(
         h.span.class('text-caption font-medium text-accent-text').children(currentStep.blockTitle),
         Typography.h1(h).children(completed ? 'Workout complete' : currentStep.title),
         completed
-          ? Typography.muted(h).children(
-              workout
-                ? 'Log your workout to update your streak.'
-                : 'This session is no longer in your queue.',
-            )
+          ? renderCompletedBody(h, live, currentStep, workout)
           : h.div.class('flex flex-col gap-3').children(
               h.div
                 .class(

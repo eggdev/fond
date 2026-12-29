@@ -3,6 +3,7 @@ import * as Client from '@repo/sync/ui/client';
 import type { ClientSync } from '@repo/sync/ui/client';
 import * as Contract from '@repo/workout/contract/workout';
 import type { LiveWorkoutState } from '@repo/workout/types/workout';
+import * as PelotonBridge from '@repo/workout/ui/peloton-bridge';
 import type { Layer } from 'effect';
 import { Effect, Schema } from 'effect';
 import { Command } from 'effect/ui';
@@ -57,11 +58,12 @@ function syncStatusFor(state: LiveWorkoutState): 'ready' | 'playing' | 'paused' 
 }
 
 export function makeLiveSyncCommand(queuedWorkoutId: string, state: LiveWorkoutState) {
+  const controllerDevice = PelotonBridge.readPelotonSensorStatus().available ? 'peloton' : 'web';
   return SyncLivePlaybackCommand.make({
     queuedWorkoutId,
     status: syncStatusFor(state),
     stepIndex: state.currentStepIndex,
     stateJson: JSON.stringify(state),
-    controllerDevice: 'web',
+    controllerDevice,
   }).pipe(Command.asNoop);
 }

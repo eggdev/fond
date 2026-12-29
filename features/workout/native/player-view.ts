@@ -1,9 +1,11 @@
 import * as WorkoutModel from '@features/workout/model/workout';
+import * as BikeStats from '@features/workout/model/workout-bike-stats';
 import type { DerivedWorkoutView } from '@features/workout/model/workout-derive';
 import * as Helpers from '@features/workout/model/workout-helpers';
 import { nativeAdjustSheet } from '@features/workout/native/adjust-sheet';
 import * as HrTodayCard from '@features/workout/native/hr-today-card';
 import { nativeMannequinStage } from '@features/workout/native/mannequin-stage';
+import * as PelotonDeck from '@features/workout/native/peloton-stats-deck';
 import * as Controls from '@features/workout/native/studio-controls';
 import * as Studio from '@features/workout/native/studio-layout';
 import * as NativeMotion from '@repo/design-system/ui/native-motion';
@@ -240,6 +242,93 @@ function renderStepFocus<M>(
     );
 }
 
+function renderCompletePanel<M>(
+  h: ThemedH<M>,
+  step: PlaybackStep,
+  live: LiveWorkoutState,
+  workout: QueuedWorkout | undefined,
+) {
+  const t = h.reads.theme;
+  const { bikeStats } = live;
+  const showRideSummary =
+    bikeStats !== undefined && BikeStats.shouldShowBikeStatsDeck(step, bikeStats, true);
+  return Studio.panel(h).children(
+    icon(h, { icon: CheckCircle2, size: m.rowHeight, color: t.successFg }),
+    Typography.h1(h).children('Workout complete'),
+    Typography.lead(h).children(
+      workout
+        ? 'Log your workout to update your streak.'
+        : 'This session is no longer in your queue.',
+    ),
+    showRideSummary && PelotonDeck.nativePelotonRideSummary(h, bikeStats),
+  );
+}
+
+function renderPlayerBody<M>(
+  h: ThemedH<M>,
+  model: WorkoutModel.WorkoutModelState,
+  live: LiveWorkoutState,
+  step: PlaybackStep,
+  derived: DerivedWorkoutView,
+  mapMsg: (msg: WorkoutModel.WorkoutMessage) => M,
+) {
+  const t = h.reads.theme;
+  const complete = live.status === 'completed';
+  const workout = Controls.activeWorkout(derived, model);
+  const next = live.steps[live.currentStepIndex + 1] ?? null;
+  const showStage = (step.rideTarget !== undefined || Boolean(step.motionId)) && !complete;
+  const split = t.isWide === true && showStage;
+  const { bikeStats } = live;
+  const stage =
+    showStage &&
+    nativeMannequinStage(h, {
+      step,
+      nextStep: next,
+      paused: live.status === 'paused',
+      size: split ? 'fullscreen' : 'default',
+      slowMo: model.stageSlowMo,
+      onToggleSlowMo: mapMsg(Message.ToggledStageSlowMo()),
+      preloadSteps: Helpers.upcomingPlayerSteps(live.steps, live.currentStepIndex),
+    });
+  const bikeDeck =
+    bikeStats !== undefined &&
+    BikeStats.shouldShowBikeStatsDeck(step, bikeStats, false) &&
+    PelotonDeck.nativePelotonStatsDeck(h, { stats: bikeStats, step, mapMsg });
+  const focus = complete
+    ? renderCompletePanel(h, step, live, workout)
+    : renderStepFocus(h, live, step, derived);
+
+  return h.view
+    .style({ flex: 1, flexDirection: split ? 'row' : 'column', gap: m.spacing * 5 })
+    .children(
+      split &&
+        h.view
+          .style({ flex: 2, gap: m.spacing * 3 })
+          .children(h.view.style({ flex: 1 }).children(stage), bikeDeck),
+      h.view
+        .style({
+          flex: 1,
+          ...(split ? { minWidth: m.spacing * 83 } : {}),
+          gap: m.spacing * 3,
+        })
+        .children(
+          h.scroll
+            .style({ flex: 1 })
+            .children(
+              h.view
+                .style({ gap: m.spacing * 3, paddingBottom: m.spacing * 2 })
+                .children(
+                  Controls.notice(h, model, mapMsg),
+                  !split && stage,
+                  !split && bikeDeck,
+                  focus,
+                ),
+            ),
+          renderPlayerDock(h, model, live, step, next, workout, mapMsg),
+        ),
+    );
+}
+
 export function nativePlayerView<M>(
   h: ThemedH<M>,
   model: WorkoutModel.WorkoutModelState,
@@ -262,35 +351,8 @@ export function nativePlayerView<M>(
     );
   }
   const t = h.reads.theme;
-  const complete = live.status === 'completed';
   const workout = Controls.activeWorkout(derived, model);
-  const next = live.steps[live.currentStepIndex + 1] ?? null;
-  const hasVisual = step.rideTarget !== undefined || Boolean(step.motionId);
-  const showStage = hasVisual && !complete;
-  const split = t.isWide === true && showStage;
-  const canAdjust = workout !== undefined && !complete;
-  const stage =
-    showStage &&
-    nativeMannequinStage(h, {
-      step,
-      nextStep: next,
-      paused: live.status === 'paused',
-      size: split ? 'fullscreen' : 'default',
-      slowMo: model.stageSlowMo,
-      onToggleSlowMo: mapMsg(Message.ToggledStageSlowMo()),
-      preloadSteps: Helpers.upcomingPlayerSteps(live.steps, live.currentStepIndex),
-    });
-  const focus = complete
-    ? Studio.panel(h).children(
-        icon(h, { icon: CheckCircle2, size: m.rowHeight, color: t.successFg }),
-        Typography.h1(h).children('Workout complete'),
-        Typography.lead(h).children(
-          workout
-            ? 'Log your workout to update your streak.'
-            : 'This session is no longer in your queue.',
-        ),
-      )
-    : renderStepFocus(h, live, step, derived);
+  const canAdjust = workout !== undefined && live.status !== 'completed';
   return screen(h).children(
     h.view
       .style({
@@ -302,27 +364,7 @@ export function nativePlayerView<M>(
       })
       .children(
         renderTopBar(h, model, live, canAdjust, mapMsg),
-        h.view
-          .style({ flex: 1, flexDirection: split ? 'row' : 'column', gap: m.spacing * 5 })
-          .children(
-            split && h.view.style({ flex: 2 }).children(stage),
-            h.view
-              .style({
-                flex: 1,
-                ...(split ? { minWidth: m.spacing * 83 } : {}),
-                gap: m.spacing * 3,
-              })
-              .children(
-                h.scroll
-                  .style({ flex: 1 })
-                  .children(
-                    h.view
-                      .style({ gap: m.spacing * 3, paddingBottom: m.spacing * 2 })
-                      .children(Controls.notice(h, model, mapMsg), !split && stage, focus),
-                  ),
-                renderPlayerDock(h, model, live, step, next, workout, mapMsg),
-              ),
-          ),
+        renderPlayerBody(h, model, live, step, derived, mapMsg),
       ),
     model.adjustDrawerOpen &&
       canAdjust &&

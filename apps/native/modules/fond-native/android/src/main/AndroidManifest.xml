@@ -1,0 +1,6 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+  <uses-feature android:name="android.hardware.usb.host" android:required="false" />
+  <uses-permission android:name="org.afferfree.permission.BIKE" />
+  <uses-permission android:name="com.spop.poverlay.permission.AFFERFREE" />
+  <uses-permission android:name="com.spop.poverlay.beta.permission.AFFERFREE" />
+</manifest>
