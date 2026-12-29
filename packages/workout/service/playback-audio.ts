@@ -28,8 +28,12 @@ export type RawDraftStep = {
   readonly totalSets?: number;
   readonly targetReps?: number;
   readonly plannedSeconds: number;
+  readonly prepSeconds?: number;
+  readonly workSeconds?: number;
   readonly cues: ReadonlyArray<string>;
   readonly rideTarget?: RideSegment;
+  readonly prevRideTarget?: RideSegment;
+  readonly nextRideTarget?: RideSegment;
   readonly isRest?: boolean;
 };
 
@@ -79,34 +83,30 @@ export function buildExerciseAudio(params: {
   readonly pacing: PlaybackPacing;
   readonly side: PlaybackSide;
   readonly plannedSeconds: number;
+  readonly prepSeconds?: number;
+  readonly workSeconds?: number;
   readonly targetReps?: number;
   readonly cues: ReadonlyArray<string>;
 }): PlaybackStep['audio'] {
   const firstCue = params.cues[0];
   const secondCue = params.cues[1] ?? firstCue;
+  const spokenSeconds = params.workSeconds ?? params.plannedSeconds;
   const dosePhrase =
     params.pacing === 'self_paced' && params.targetReps !== undefined
       ? `${params.targetReps} reps`
-      : formatDurationSpoken(params.plannedSeconds);
+      : formatDurationSpoken(spokenSeconds);
 
-  const introBase = `${sidePrefixFor(params.side)}${params.name}, ${dosePhrase}.`;
+  const sideSwitchPrefix = params.side === 'right' ? 'Switch sides. ' : '';
+  const introBase = `${sideSwitchPrefix}${sidePrefixFor(params.side)}${params.name}, ${dosePhrase}.`;
   const introCue = firstCue === undefined ? introBase : `${introBase} ${firstCue}`;
 
-  const sideSwitchCue =
-    params.side === 'right' ? `Switch sides. Right side for ${params.name}.` : undefined;
-  const midpointCue = buildMidpointCue(
-    params.name,
-    params.pacing,
-    params.plannedSeconds,
-    secondCue,
-  );
+  const midpointCue = buildMidpointCue(params.name, params.pacing, spokenSeconds, secondCue);
   const countdownCue =
-    params.pacing === 'timed' && params.plannedSeconds >= 10 ? '3, 2, 1.' : undefined;
+    params.pacing === 'timed' && params.plannedSeconds >= 5 ? '3, 2, 1.' : undefined;
 
   return {
     introCue,
     ...(midpointCue === undefined ? {} : { midpointCue }),
-    ...(sideSwitchCue === undefined ? {} : { sideSwitchCue }),
     ...(countdownCue === undefined ? {} : { countdownCue }),
   };
 }
@@ -121,8 +121,22 @@ function formatRideHrCue(seg: RideSegment): string {
   return ` Heart rate Zone ${seg.targetHrZone}, ${seg.targetHrBpm[0]} to ${seg.targetHrBpm[1]} beats per minute.`;
 }
 
-export function buildRideSegmentAudio(seg: RideSegment): PlaybackStep['audio'] {
-  const posText = seg.position === 'standing' ? 'out of the saddle, standing' : 'seated';
+function saddleCalloutFor(seg: RideSegment, prevSeg: RideSegment | undefined): string {
+  if (prevSeg !== undefined && prevSeg.position === 'seated' && seg.position === 'standing') {
+    return 'Up out of the saddle into third position';
+  }
+  if (prevSeg !== undefined && prevSeg.position === 'standing' && seg.position === 'seated') {
+    return 'Back in the saddle';
+  }
+  return seg.position === 'standing' ? 'out of the saddle, standing' : 'seated';
+}
+
+export function buildRideSegmentAudio(
+  seg: RideSegment,
+  prevSeg?: RideSegment,
+  nextSeg?: RideSegment,
+): PlaybackStep['audio'] {
+  const posText = saddleCalloutFor(seg, prevSeg);
   const typeText = seg.type.replaceAll('_', ' ');
   const cadText = `${seg.cadenceRpm[0]} to ${seg.cadenceRpm[1]} cadence`;
   const resText = `resistance ${seg.resistance[0]} to ${seg.resistance[1]}`;
@@ -130,22 +144,35 @@ export function buildRideSegmentAudio(seg: RideSegment): PlaybackStep['audio'] {
   const noteSuffix = seg.note === undefined ? '' : ` ${seg.note}`;
   const introCue = `${typeText} for ${formatDurationSpoken(seg.seconds)}, ${posText}. Target ${cadText}, ${resText}, ${seg.effort.replaceAll('_', ' ')} effort.${hrText}${noteSuffix}`;
 
+  const preTransitionCue =
+    seg.seconds >= 45 && nextSeg !== undefined
+      ? `15 seconds left. Next up: ${nextSeg.position === 'standing' ? 'standing' : 'seated'} ${nextSeg.type.replaceAll('_', ' ')}, ${nextSeg.cadenceRpm[0]} to ${nextSeg.cadenceRpm[1]} cadence, resistance ${nextSeg.resistance[0]} to ${nextSeg.resistance[1]}.`
+      : undefined;
+
   return {
     introCue,
     ...(seg.seconds >= 30
       ? { midpointCue: `Halfway through this ${typeText}. Hold ${cadText}.` }
       : {}),
-    ...(seg.seconds >= 10 ? { countdownCue: '3, 2, 1.' } : {}),
+    ...(preTransitionCue === undefined ? {} : { preTransitionCue }),
+    ...(seg.seconds >= 5 ? { countdownCue: '3, 2, 1.' } : {}),
   };
 }
 
-export function buildRestAudio(seconds: number, nextTitle?: string): PlaybackStep['audio'] {
+export function buildRestAudio(
+  seconds: number,
+  nextTitle?: string,
+  restTitle?: string,
+): PlaybackStep['audio'] {
   const nextSuffix = nextTitle === undefined ? '' : ` Up next: ${nextTitle}.`;
-  const restCue = `Rest for ${formatDurationSpoken(seconds)}.${nextSuffix}`;
+  const restCue =
+    restTitle === 'Unclip & come to the mat'
+      ? `Great ride. Unclip from the pedals and come to the mat for ${formatDurationSpoken(seconds)}.${nextSuffix}`
+      : `Rest for ${formatDurationSpoken(seconds)}.${nextSuffix}`;
   return {
     introCue: restCue,
     restCue,
-    ...(seconds >= 10 ? { countdownCue: '3, 2, 1.' } : {}),
+    ...(seconds >= 5 ? { countdownCue: '3, 2, 1.' } : {}),
   };
 }
 
@@ -211,6 +238,37 @@ function sideLabelTitle(
   return { suffix: '', title: name };
 }
 
+function resolveStepPrepSeconds(
+  pacing: PlaybackPacing,
+  side: PlaybackSide,
+  prepSeconds: number | undefined,
+): number | undefined {
+  if (pacing !== 'timed' || prepSeconds === undefined) {
+    return undefined;
+  }
+  return side === 'right' ? 5 : prepSeconds;
+}
+
+function resolveStepWorkSeconds(
+  expandSidesCount: number,
+  sides: ReturnType<typeof PlannerTiming.resolveItemSides>,
+  mode: PlanItem['mode'],
+  perSideS: number,
+): number {
+  return expandSidesCount === 1 && sides === 'alternating' && mode === 'reps'
+    ? perSideS * 2
+    : perSideS;
+}
+
+function buildStepAnimationFields(exercise: SanitizedExercise) {
+  const fallbackMotionId =
+    exercise.position === 'standing' ? 'standing-toe-touches-with-rotation' : 'easy-pose';
+  return {
+    motionId: exercise.animation.motionId ?? fallbackMotionId,
+    animationStatus: exercise.animation.motionId ? exercise.animation.status : 'approximate',
+  };
+}
+
 export function pushExerciseItemSteps(
   drafts: RawDraftStep[],
   block: PlanBlock,
@@ -225,6 +283,7 @@ export function pushExerciseItemSteps(
     readonly overrideReps?: number;
     readonly overrideWorkS?: number;
     readonly forceTimed?: boolean;
+    readonly prepSeconds?: number;
   },
 ): void {
   const sides = PlannerTiming.resolveItemSides(item, exercise);
@@ -234,9 +293,14 @@ export function pushExerciseItemSteps(
     (item.mode === 'reps' ? (item.reps ?? exercise.typical.reps?.[0] ?? 10) : undefined);
   const expandSides = expandSidesFor(sides);
   const perSideS = perSideSecondsForItem(item, exercise, meta.overrideReps, meta.overrideWorkS);
+  const workSeconds = resolveStepWorkSeconds(expandSides.length, sides, item.mode, perSideS);
+  const anim = buildStepAnimationFields(exercise);
 
   for (const side of expandSides) {
     const { suffix, title } = sideLabelTitle(exercise.name, side);
+    const resolvedPrepSeconds = resolveStepPrepSeconds(pacing, side, meta.prepSeconds);
+    const plannedSeconds =
+      resolvedPrepSeconds === undefined ? workSeconds : workSeconds + resolvedPrepSeconds;
     drafts.push({
       id: `${block.id}-${meta.stepKey}${suffix}`,
       blockId: block.id,
@@ -246,18 +310,17 @@ export function pushExerciseItemSteps(
       pacing,
       title,
       exerciseId: exercise.id,
-      motionId: exercise.animation.motionId,
-      animationStatus: exercise.animation.status,
+      ...anim,
       side,
       ...(meta.round === undefined ? {} : { round: meta.round }),
       ...(meta.totalRounds === undefined ? {} : { totalRounds: meta.totalRounds }),
       ...(meta.set === undefined ? {} : { set: meta.set }),
       ...(meta.totalSets === undefined ? {} : { totalSets: meta.totalSets }),
       ...(repsValue === undefined ? {} : { targetReps: Math.round(repsValue) }),
-      plannedSeconds:
-        expandSides.length === 1 && sides === 'alternating' && item.mode === 'reps'
-          ? perSideS * 2
-          : perSideS,
+      plannedSeconds,
+      ...(resolvedPrepSeconds === undefined
+        ? {}
+        : { prepSeconds: resolvedPrepSeconds, workSeconds }),
       cues: exercise.cues,
     });
   }

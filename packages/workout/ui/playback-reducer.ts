@@ -115,6 +115,71 @@ function enterStep(
   };
 }
 
+function collectTickCues(
+  step: PlaybackStep,
+  state: LiveWorkoutState,
+  nextStepElapsedMs: number,
+  plannedMs: number,
+): {
+  readonly newCues: AudioCue[];
+  readonly midpointFired: boolean;
+  readonly lastCountdownFired: number | null;
+} {
+  const newCues: AudioCue[] = [];
+  let { midpointFired, lastCountdownFired } = state;
+
+  const prepMs = Math.max(0, (step.prepSeconds ?? 0) * 1000);
+  const workMs = Math.max(1000, plannedMs - prepMs);
+  if (
+    !midpointFired &&
+    step.audio.midpointCue !== undefined &&
+    nextStepElapsedMs >= prepMs + workMs / 2 &&
+    nextStepElapsedMs < plannedMs
+  ) {
+    midpointFired = true;
+    newCues.push({
+      kind: 'midpoint',
+      stepId: step.id,
+      text: step.audio.midpointCue,
+      atSecond: Math.round((prepMs + workMs / 2) / 1000),
+    });
+  }
+
+  const remainingAfterAdvance = plannedMs - nextStepElapsedMs;
+  if (
+    step.audio.preTransitionCue !== undefined &&
+    remainingAfterAdvance <= 15_000 &&
+    remainingAfterAdvance > 4000 &&
+    !state.emittedAudioCues.some((cue) => cue.stepId === step.id && cue.kind === 'pre_transition')
+  ) {
+    newCues.push({
+      kind: 'pre_transition',
+      stepId: step.id,
+      text: step.audio.preTransitionCue,
+      atSecond: Math.max(0, step.plannedSeconds - 15),
+    });
+  }
+
+  if (
+    step.audio.countdownCue !== undefined &&
+    remainingAfterAdvance <= 3000 &&
+    remainingAfterAdvance > 0
+  ) {
+    const secLeft = Math.max(1, Math.min(3, Math.ceil(remainingAfterAdvance / 1000)));
+    if (lastCountdownFired === null || secLeft < lastCountdownFired) {
+      lastCountdownFired = secLeft;
+      newCues.push({
+        kind: 'countdown',
+        stepId: step.id,
+        text: String(secLeft),
+        atSecond: Math.max(0, step.plannedSeconds - secLeft),
+      });
+    }
+  }
+
+  return { newCues, midpointFired, lastCountdownFired };
+}
+
 function reduceTick(state: LiveWorkoutState, rawDeltaMs: number): LiveWorkoutState {
   const deltaMs = Math.max(0, rawDeltaMs);
   if (deltaMs === 0 || state.status !== 'running') {
@@ -148,39 +213,12 @@ function reduceTick(state: LiveWorkoutState, rawDeltaMs: number): LiveWorkoutSta
     const nextTotalElapsedMs = currentState.totalElapsedMs + advanceMs;
     remainingMs -= advanceMs;
 
-    const newCues: AudioCue[] = [];
-    let { midpointFired, lastCountdownFired } = currentState;
-
-    if (
-      !midpointFired &&
-      step.audio.midpointCue !== undefined &&
-      nextStepElapsedMs >= plannedMs / 2 &&
-      nextStepElapsedMs < plannedMs
-    ) {
-      midpointFired = true;
-      newCues.push({
-        kind: 'midpoint',
-        stepId: step.id,
-        text: step.audio.midpointCue,
-        atSecond: Math.round(step.plannedSeconds / 2),
-      });
-    }
-
-    const remainingAfterAdvance = plannedMs - nextStepElapsedMs;
-    if (
-      lastCountdownFired === null &&
-      step.audio.countdownCue !== undefined &&
-      remainingAfterAdvance <= 3000 &&
-      remainingAfterAdvance > 0
-    ) {
-      lastCountdownFired = 3;
-      newCues.push({
-        kind: 'countdown',
-        stepId: step.id,
-        text: step.audio.countdownCue,
-        atSecond: Math.max(0, step.plannedSeconds - 3),
-      });
-    }
+    const { newCues, midpointFired, lastCountdownFired } = collectTickCues(
+      step,
+      currentState,
+      nextStepElapsedMs,
+      plannedMs,
+    );
 
     currentState = {
       ...currentState,

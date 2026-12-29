@@ -72,7 +72,7 @@ function readLatestCue(
   if (!voiceEnabled || liveState === null) {
     return null;
   }
-  const lastCue = liveState.emittedAudioCues.at(-1);
+  const lastCue = liveState.emittedAudioCues.findLast((cue) => cue.kind !== 'countdown');
   if (!lastCue) {
     return null;
   }

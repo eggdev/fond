@@ -80,6 +80,20 @@ export function expandRecentExclusions(
   return excluded;
 }
 
+function filterWithAnimatedFallback(
+  library: SanitizedLibrary,
+  equipment: HouseholdEquipment,
+  query: Parameters<typeof LibraryFilter.filterAvailableExercises>[2],
+): ReadonlyArray<SanitizedExercise> {
+  const animated = LibraryFilter.filterAvailableExercises(library, equipment, {
+    ...query,
+    animatedOnly: true,
+  });
+  return animated.length >= 3
+    ? animated
+    : LibraryFilter.filterAvailableExercises(library, equipment, query);
+}
+
 export function buildStretchWarmUp(
   archetype: WorkoutArchetype,
   library: SanitizedLibrary,
@@ -118,7 +132,7 @@ export function buildStretchWarmUp(
     });
   }
   if (candidates.length < 4) {
-    candidates = LibraryFilter.filterAvailableExercises(library, equipment, {
+    candidates = filterWithAnimatedFallback(library, equipment, {
       fits: 'warm_up',
       maxImpact: 'none',
       maxIntensity,
@@ -195,7 +209,7 @@ export function buildMatchedCoolDown(
     });
   }
   if (candidates.length < 3) {
-    candidates = LibraryFilter.filterAvailableExercises(library, equipment, {
+    candidates = filterWithAnimatedFallback(library, equipment, {
       fits: 'cool_down',
       maxImpact: 'none',
       excludeIds: usedIds,

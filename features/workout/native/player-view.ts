@@ -25,13 +25,13 @@ import {
   ArrowLeft,
   Check,
   CheckCircle2,
-  MessageSquare,
-  MessageSquareOff,
   Pause,
   Play,
   SkipBack,
   SkipForward,
   SlidersHorizontal,
+  Volume2,
+  VolumeX,
 } from 'lucide';
 
 const { Message } = WorkoutModel;
@@ -98,13 +98,13 @@ function renderTopBar<M>(
           iconButton(h, {
             variant: model.voiceEnabled ? 'secondary' : 'ghost',
             size: 'xl',
-            ariaLabel: model.voiceEnabled ? 'Coach cues on' : 'Coach cues off',
+            ariaLabel: model.voiceEnabled ? 'Voice coach on' : 'Voice coach off',
             onPress: mapMsg(Message.ToggledVoice({ enabled: !model.voiceEnabled })),
           })
             .prop('accessibilityState', { selected: model.voiceEnabled })
             .children(
               icon(h, {
-                icon: model.voiceEnabled ? MessageSquare : MessageSquareOff,
+                icon: model.voiceEnabled ? Volume2 : VolumeX,
                 size: m.textTitle,
                 color: model.voiceEnabled ? t.fg : t.fgMuted,
               }),
@@ -215,6 +215,15 @@ function renderStepFocus<M>(
 ) {
   const t = h.reads.theme;
   const remaining = Math.max(0, Math.ceil(step.plannedSeconds - live.stepElapsedMs / 1000));
+  const prepMs = Math.max(0, (step.prepSeconds ?? 0) * 1000);
+  const inPrep = prepMs > 0 && live.stepElapsedMs < prepMs && live.status !== 'completed';
+  const prepRemaining = Math.max(1, Math.ceil((prepMs - live.stepElapsedMs) / 1000));
+  const finishingSoon =
+    !inPrep &&
+    live.status === 'running' &&
+    step.pacing === 'timed' &&
+    remaining >= 1 &&
+    remaining <= 3;
   const reps = step.pacing === 'self_paced' ? step.targetReps : undefined;
   const metric =
     reps === undefined
@@ -229,6 +238,9 @@ function renderStepFocus<M>(
     .children(
       Studio.choices(h).children(
         live.status === 'paused' && badge(h, { variant: 'warning-light', label: 'Paused' }),
+        inPrep && badge(h, { variant: 'info', label: `Get into position · ${prepRemaining}s` }),
+        finishingSoon &&
+          badge(h, { variant: 'warning-light', label: `Finishing in ${remaining}s` }),
         badge(h, { variant: 'outline', label: Helpers.formatPhaseLabel(step.blockKind) }),
         HrTodayCard.nativeStepHrBadge(h, step),
       ),
@@ -279,6 +291,7 @@ function renderPlayerBody<M>(
   const showStage = (step.rideTarget !== undefined || Boolean(step.motionId)) && !complete;
   const split = t.isWide === true && showStage;
   const { bikeStats } = live;
+  const liveCadenceRpm = bikeStats?.sensorStatus === 'connected' ? bikeStats.cadenceRpm : null;
   const stage =
     showStage &&
     nativeMannequinStage(h, {
@@ -287,13 +300,20 @@ function renderPlayerBody<M>(
       paused: live.status === 'paused',
       size: split ? 'fullscreen' : 'default',
       slowMo: model.stageSlowMo,
+      liveCadenceRpm,
       onToggleSlowMo: mapMsg(Message.ToggledStageSlowMo()),
       preloadSteps: Helpers.upcomingPlayerSteps(live.steps, live.currentStepIndex),
     });
   const bikeDeck =
     bikeStats !== undefined &&
     BikeStats.shouldShowBikeStatsDeck(step, bikeStats, false) &&
-    PelotonDeck.nativePelotonStatsDeck(h, { stats: bikeStats, step, mapMsg });
+    PelotonDeck.nativePelotonStatsDeck(h, {
+      stats: bikeStats,
+      step,
+      steps: live.steps,
+      currentStepIndex: live.currentStepIndex,
+      mapMsg,
+    });
   const focus = complete
     ? renderCompletePanel(h, step, live, workout)
     : renderStepFocus(h, live, step, derived);

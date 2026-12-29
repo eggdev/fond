@@ -93,3 +93,30 @@ export function resolveAgentPromptSubmission(
     messages: [...buildAgentFallbackConversation(existing, text, intent)],
   };
 }
+
+export function appendMutationChatReply(
+  existing: ReadonlyArray<AgentChatEntry>,
+  quickActionsOpen: boolean,
+  ok: boolean,
+  message: string | null | undefined,
+  swapsCount: number,
+): AgentChatEntry[] {
+  if (!quickActionsOpen) {
+    return [...existing];
+  }
+  const fallback = ok ? 'Workout updated.' : 'Could not update workout.';
+  const base = message ?? fallback;
+  const text =
+    ok && swapsCount > 0
+      ? `${base} (${swapsCount} ${swapsCount === 1 ? 'swap' : 'swaps'} applied)`
+      : base;
+  return [
+    ...existing,
+    {
+      id: `a-${existing.length + 1}`,
+      role: 'assistant',
+      text,
+      tag: ok ? 'Workout updated' : 'Error',
+    },
+  ];
+}

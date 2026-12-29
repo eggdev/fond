@@ -131,7 +131,7 @@ export const CAMERA_YAW: globalThis.Record<CameraPreset, number> = {
 export const PREVIEW_VIEWS = { side: 0, front: 90 } as const;
 export const CAMERA_PITCH = 12;
 
-const BREATH_DEPTH_M = 0.012;
+const BREATH_DEPTH_M = 0.018;
 export const BREATH_PERIOD_S = 4.5;
 export const PIN_TOUCH_M = 0.04;
 
@@ -247,10 +247,14 @@ export function meanJointDistance(a: Pose, b: Pose): number {
 
 export function breathe(pose: Pose, seconds: number): Pose {
   const up = Vec.normalize(Vec.sub(pose.chest, pose.pelvis)) ?? [0, 1, 0];
-  const rise = Vec.scale(up, BREATH_DEPTH_M * Math.sin((2 * Math.PI * seconds) / BREATH_PERIOD_S));
+  const fwd = bodyForward(pose);
+  const wave = Math.sin((2 * Math.PI * seconds) / BREATH_PERIOD_S);
+  const lift = Vec.scale(up, BREATH_DEPTH_M * wave);
+  const expand = Vec.scale(fwd, BREATH_DEPTH_M * 0.45 * wave);
   const raw = copyPose(pose);
+  raw.chest = Vec.add(Vec.add(raw.chest, lift), expand);
   for (const joint of ['shoulder_l', 'shoulder_r', 'head'] as const) {
-    raw[joint] = Vec.add(raw[joint], rise);
+    raw[joint] = Vec.add(Vec.add(raw[joint], lift), Vec.scale(expand, 0.6));
   }
   return correctBones(raw);
 }

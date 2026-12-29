@@ -72,6 +72,31 @@ const rideSteps: ReadonlyArray<PlaybackStep> = [
     },
     audio: { introCue: 'Flat road push for 60 seconds.' },
   },
+  {
+    index: 1,
+    id: 'step-ride-2',
+    blockId: 'ride-1',
+    blockKind: 'ride',
+    blockTitle: 'Peloton Intervals Ride',
+    stepKind: 'ride_segment',
+    pacing: 'timed',
+    title: 'Climb (standing)',
+    exerciseId: 'bike-erg',
+    motionId: null,
+    animationStatus: 'done',
+    side: 'both',
+    plannedSeconds: 45,
+    cues: ['Out of the saddle.'],
+    rideTarget: {
+      type: 'climb',
+      position: 'standing',
+      seconds: 45,
+      cadenceRpm: [66, 74],
+      resistance: [42, 48],
+      effort: 'hard',
+    },
+    audio: { introCue: 'Standing climb.' },
+  },
 ];
 
 function makeRidePool() {
@@ -198,13 +223,19 @@ test('Peloton bike workout prompts USB permission, renders live output/cadence/r
           yield* play.expect(Locator.text('85–95 · In range')).toExist();
           yield* play.expect(Locator.text('35–45 · In range')).toExist();
           yield* play.expect(Locator.text('19.2 mph')).toExist();
+          yield* play.expect(Locator.text('Interval 1 of 2')).toExist();
+          yield* play
+            .expect(Locator.text('Next: Standing climb · 66–74 rpm · Res 42–48'))
+            .toExist();
 
           // Allow two telemetry poll ticks (500 ms each) to integrate output and distance.
           yield* Effect.sleep('1200 millis');
           yield* TestHost.settle;
           yield* play.expect(Locator.text('Avg 185 W · Peak 185 W')).toExist();
 
-          // Skip to completion and verify the Ride stats summary renders and sensors stop.
+          // Skip through segment 2 to completion and verify the Ride stats summary renders and sensors stop.
+          yield* play.fire(control('Skip step'), 'press', {});
+          yield* play.expect(Locator.text('Interval 2 of 2')).toExist();
           yield* play.fire(control('Skip step'), 'press', {});
           yield* play.expect(Locator.text('Workout complete')).toExist();
           yield* play.expect(Locator.text('Ride stats')).toExist();

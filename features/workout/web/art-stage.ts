@@ -19,6 +19,7 @@ export function artDirectedStageCanvas<M>(
     readonly slowMo?: boolean;
     readonly onToggleSlowMo?: M;
     readonly rounded?: boolean;
+    readonly liveCadenceRpm?: number | null;
   },
 ) {
   const {
@@ -31,6 +32,7 @@ export function artDirectedStageCanvas<M>(
     slowMo = false,
     onToggleSlowMo,
     rounded = true,
+    liveCadenceRpm = null,
   } = options;
   const radiusClass = rounded ? 'rounded-surface' : '';
   const preload = preloadSteps
@@ -60,6 +62,7 @@ export function artDirectedStageCanvas<M>(
               warmAura: false,
               paused,
               speedMultiplier: slowMo ? 0.5 : 1,
+              liveCadenceRpm,
               preload,
             }),
           ),

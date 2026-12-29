@@ -35,6 +35,7 @@ export const ArtStageMountArgs = {
   warmAura: Schema.Boolean,
   paused: Schema.Boolean,
   speedMultiplier: Schema.Number,
+  liveCadenceRpm: Schema.optional(Schema.NullOr(Schema.Number)),
   preload: Schema.Array(ClipSpec),
 };
 
@@ -57,11 +58,13 @@ const rideMotion: MotionFile = {
 };
 
 function stageModeFor(step: PlaybackStep): 'reps' | 'pulse' | 'hold' | 'flow' {
-  if (step.blockKind === 'flow') {
+  if (
+    step.blockKind === 'flow' ||
+    step.blockKind === 'cool_down' ||
+    step.blockKind === 'hold_sequence' ||
+    step.blockKind === 'warm_up'
+  ) {
     return 'flow';
-  }
-  if (step.blockKind === 'hold_sequence' || step.blockKind === 'cool_down') {
-    return 'hold';
   }
   return 'reps';
 }
@@ -102,7 +105,8 @@ export function getCachedArtClip(key: string): CachedArtClip | undefined {
 }
 
 export function heroElapsedFor(clip: MotionClip): number {
-  return StageMotion.naturalCycleSeconds(clip) * HERO_REP_PROGRESS;
+  const fraction = clip.playback === 'hold' ? 0.5 : HERO_REP_PROGRESS;
+  return StageMotion.naturalCycleSeconds(clip) * fraction;
 }
 
 export function liveStartElapsedFor(clip: MotionClip): number {

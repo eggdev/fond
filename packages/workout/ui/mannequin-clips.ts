@@ -74,9 +74,26 @@ function generatedClip(
 }
 
 function leftHalf(motion: MotionFile): MotionFile {
-  const keyframes = (motion.keyframes ?? [])
-    .filter((k) => k.t < 0.5)
-    .map((k): Keyframe => ({ ...k, t: k.t * 2 }));
+  const all = motion.keyframes ?? [];
+  const filtered = all.filter((k) => k.t < 0.5);
+  if (filtered.length <= 1 && all.length >= 2) {
+    const first = all[0];
+    const second = all[1];
+    if (first !== undefined && second !== undefined) {
+      return {
+        ...motion,
+        keyframes: [
+          { ...first, t: 0 },
+          { ...second, t: 1 },
+        ],
+        loop: 'pingpong',
+        cycle_s: motion.cycle_s,
+        hold_key: undefined,
+        pulse: undefined,
+      };
+    }
+  }
+  const keyframes = filtered.map((k): Keyframe => ({ ...k, t: k.t * 2 }));
   const inRange = (i: number | undefined): number | undefined =>
     i !== undefined && i < keyframes.length ? i : undefined;
   const pulse = motion.pulse

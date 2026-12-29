@@ -18,13 +18,13 @@ export function formReadout(
   } else if (reduced) {
     cue = 'Still form';
   } else if (hold) {
-    cue = 'Hold · Breathe steadily';
+    cue = 'Settle into pose · Breathe steadily';
   } else if (clip.ride) {
     cue = 'Pedal cycle · Breathe steadily';
   }
   const { feelLabel } = phase.muscles;
   const feel = feelLabel === 'Feel: Postural brace' ? 'No muscle cue' : feelLabel;
-  return { text: `${feel} · ${cue}`, progress: reduced || hold ? 0 : phase.repProgress };
+  return { text: `${feel} · ${cue}`, progress: reduced ? 0 : phase.repProgress };
 }
 
 /** Each new selection interrupts the previous load, including any outstanding retry. */

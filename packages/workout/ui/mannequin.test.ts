@@ -175,3 +175,35 @@ test('breath and coaching analyzer derives grip modes, anchors, and inhale/brace
   expect(MannequinBreath.sampleBreathState(clip, repS * 0.5, false).phase).toBe('brace');
   expect(MannequinBreath.sampleBreathState(clip, repS * 0.8, false).phase).toBe('exhale');
 });
+
+test('hold, once, and two-keyframe bilateral motions animate continuously', async () => {
+  const catalog = await Effect.runPromise(FitnessFiles.loadFitnessCatalog());
+  const basePoses = (catalog.basePoses as { poses: BasePoses }).poses;
+
+  for (const slug of ['lizard-pose', 'hero-pose']) {
+    const raw = (await Effect.runPromise(FitnessFiles.loadMotionById(slug))) as MotionFile;
+    const clip = MannequinClips.createClip(raw, basePoses, { mode: 'flow', side: 'left' });
+    const entry = clip.poseAt(0);
+    const held = clip.poseAt(clip.spanS * 0.5);
+    expect(Skeleton.meanJointDistance(entry, held)).toBeGreaterThan(0.05);
+  }
+
+  const vinyasa = (await Effect.runPromise(FitnessFiles.loadMotionById('vinyasa'))) as MotionFile;
+  const vinyasaClip = MannequinClips.createClip(vinyasa, basePoses, {
+    mode: 'flow',
+    side: 'both',
+  });
+  expect(vinyasaClip.playback).toBe('loop');
+  expect(
+    Skeleton.meanJointDistance(vinyasaClip.poseAt(20), vinyasaClip.poseAt(22.5)),
+  ).toBeGreaterThan(0.05);
+
+  for (const slug of ['downward-walk-outs', 'forward-fold-sways']) {
+    const raw = (await Effect.runPromise(FitnessFiles.loadMotionById(slug))) as MotionFile;
+    const clip = MannequinClips.createClip(raw, basePoses, { mode: 'flow', side: 'left' });
+    expect(clip.playback).toBe('loop');
+    expect(
+      Skeleton.meanJointDistance(clip.poseAt(0), clip.poseAt(clip.spanS * 0.5)),
+    ).toBeGreaterThan(0.03);
+  }
+});
