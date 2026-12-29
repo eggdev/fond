@@ -8,10 +8,12 @@ import { Schema } from 'effect';
 import { UiSchema } from 'effect/ui';
 import { Html } from 'effect/ui/html';
 
+import { galleryLabKineticTaste } from '@/src/gallery-lab-kinetic-taste';
 import { gallerySamples } from '@/src/gallery-samples';
 
 const styles = stylex.create({
   sampleStage: { width: 960, maxWidth: '100%' },
+  sampleStageWide: { width: 1360, maxWidth: '100%' },
   aspectRow: { display: 'flex', width: 480, maxWidth: '100%', alignItems: 'flex-start', gap: 24 },
   wide: { width: 280 },
   square: { width: 140 },
@@ -203,6 +205,7 @@ const SamplePage = Html.component({
 const demos = {
   'aspect-ratio': aspectRatio,
   'button-link': linkButton,
+  'lab-kinetic-taste': galleryLabKineticTaste,
   separator,
   'sidebar-group-label': sidebarLabel,
 };
@@ -253,7 +256,10 @@ function gallery<M>(h: Html.H<M>, name?: string) {
         )
       : h.div
           .attr('id', 'stage')
-          .class(stylex.props(styles.sampleStage).className)
+          .class(
+            stylex.props(name.startsWith('lab-') ? styles.sampleStageWide : styles.sampleStage)
+              .className,
+          )
           .children(demo ? demo(h) : SamplePage(h, { key: name, props: { name } })),
   );
 }

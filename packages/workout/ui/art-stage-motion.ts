@@ -148,6 +148,34 @@ function handsTouchFloor(pose: Pose): boolean {
   );
 }
 
+function pushJointOutOfTorso(
+  pt: Vec3,
+  pelvis: Vec3,
+  spineDir: Vec3,
+  spineLen: number,
+  across: Vec3,
+  forward: Vec3,
+  rLat: number,
+  rFwd: number,
+): Vec3 {
+  const rel = Vec.sub(pt, pelvis);
+  const s = Vec.dot(rel, spineDir);
+  if (s < -0.02 || s > spineLen + 0.03) {
+    return pt;
+  }
+  const lat = Vec.dot(rel, across);
+  const fwd = Vec.dot(rel, forward);
+  const normSq = (lat * lat) / (rLat * rLat) + (fwd * fwd) / (rFwd * rFwd);
+  if (normSq >= 1 || normSq < 1e-6) {
+    return pt;
+  }
+  const scale = 1 / Math.sqrt(normSq);
+  return Vec.add(
+    Vec.add(pelvis, Vec.scale(spineDir, s)),
+    Vec.add(Vec.scale(across, lat * scale), Vec.scale(forward, fwd * scale)),
+  );
+}
+
 function applyLivingBiomechanics(
   primary: Pose,
   lagged: Pose,
@@ -155,30 +183,52 @@ function applyLivingBiomechanics(
   driveFraction: number,
 ): Pose {
   const out = Skeleton.copyPose(primary);
-  const spine = Vec.normalize(Vec.sub(primary.chest, primary.pelvis)) ?? [0, 1, 0];
+  const spineVec = Vec.sub(primary.chest, primary.pelvis);
+  const spineLen = Math.max(0.28, Vec.length(spineVec));
+  const spine = Vec.scale(spineVec, 1 / spineLen);
   const across = Vec.normalize(Vec.sub(primary.shoulder_r, primary.shoulder_l)) ?? [0, 0, 1];
   const forward = Skeleton.bodyForward(primary);
+  const floorHands = handsTouchFloor(primary);
 
-  // Subtle thoracic breath coupled to effort + idle respiration
+  // Subtle thoracic breath coupled to effort + idle respiration (damped on shoulders when hands lock to floor)
   const breathWave = 0.008 * Math.sin(elapsedS * 1.85) + 0.007 * (1 - driveFraction * 0.65);
   const ribLift = Vec.add(Vec.scale(spine, breathWave), Vec.scale(forward, breathWave * 0.45));
-  out.chest = Vec.add(out.chest, ribLift);
-  out.shoulder_l = Vec.add(out.shoulder_l, Vec.add(ribLift, Vec.scale(across, -breathWave * 0.35)));
-  out.shoulder_r = Vec.add(out.shoulder_r, Vec.add(ribLift, Vec.scale(across, breathWave * 0.35)));
-  out.head = Vec.add(out.head, ribLift);
+  const shScale = floorHands ? 0.15 : 1;
+  out.chest = Vec.add(out.chest, Vec.scale(ribLift, shScale));
+  out.shoulder_l = Vec.add(
+    out.shoulder_l,
+    Vec.scale(Vec.add(ribLift, Vec.scale(across, -breathWave * 0.35)), shScale),
+  );
+  out.shoulder_r = Vec.add(
+    out.shoulder_r,
+    Vec.scale(Vec.add(ribLift, Vec.scale(across, breathWave * 0.35)), shScale),
+  );
+  out.head = Vec.add(out.head, Vec.scale(ribLift, shScale));
 
   // Secondary overlapping action (hip snap leads upper extremities by ~55ms) when hands are free
-  if (!handsTouchFloor(primary)) {
+  if (!floorHands) {
     for (const joint of UPPER_FOLLOW_JOINTS) {
       const weight = joint === 'head' ? 0.16 : 0.22;
       out[joint] = Vec.lerpVec(out[joint], lagged[joint], weight);
     }
   }
 
+  // Prevent rowed or interpolated elbows/hands from cutting inside the solid ribcage & abdominal wall
+  if (!floorHands) {
+    for (const [j, rL, rF] of [
+      ['elbow_l', 0.185, 0.115],
+      ['elbow_r', 0.185, 0.115],
+      ['hand_l', 0.188, 0.128],
+      ['hand_r', 0.188, 0.128],
+    ] as const) {
+      out[j] = pushJointOutOfTorso(out[j], out.pelvis, spine, spineLen, across, forward, rL, rF);
+    }
+  }
+
   // Horizon gaze stabilization during standing hip hinges & squats
   const standingHeight = primary.pelvis[1] > 0.38;
   const spineTilt = 1 - Vec.clamp(spine[1], 0, 1);
-  if (standingHeight && spineTilt > 0.08 && !handsTouchFloor(primary)) {
+  if (standingHeight && spineTilt > 0.08 && !floorHands) {
     const neckVec = Vec.sub(out.head, out.chest);
     const horizonBias: Vec3 = [forward[0] * 0.14, 0.22, forward[2] * 0.14];
     const stabilizedDir = Vec.normalize(Vec.lerpVec(neckVec, horizonBias, spineTilt * 0.24));
@@ -203,6 +253,18 @@ export function sampleMovementPhase(
   power: number,
   muscles: MuscleActivationProfile,
 ): MovementPhaseSnapshot {
+  if (clip.ride) {
+    const downPhase = repProgress < 0.25 || (repProgress >= 0.5 && repProgress < 0.75);
+    return {
+      repProgress,
+      phaseLabel: downPhase ? 'Power downstroke' : 'Pedal sweep',
+      breathCue: downPhase ? 'Exhale' : 'Brace',
+      power,
+      groundForce: downPhase ? 0.92 : 0.76,
+      muscles,
+    };
+  }
+
   if (isSymmetricPingpong(clip)) {
     if (clipDescendsToPeak(clip)) {
       if (repProgress < 0.12 || repProgress > 0.9) {
