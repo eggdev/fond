@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.5.0 (2026-12-29)
+
+### Features
+
+- Stream live Peloton bike stats (output, cadence, resistance, total output kJ, distance, speed) during bike workouts and summarize ride stats on completion.
+- Add voice coach cues and 3-second countdown beeps on native and web, get-into-position buffers on flow/warm-up/cool-down steps, spin-class Zone 2 choreography and road profile HUD with live-cadence pedaling, and fixed post-ride/flow 3D animations.
+
 ## 2.4.0 (2026-12-27)
 
 ### Features
