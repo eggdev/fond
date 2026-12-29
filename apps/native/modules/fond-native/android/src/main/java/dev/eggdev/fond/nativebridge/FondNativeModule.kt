@@ -6,6 +6,7 @@ import expo.modules.kotlin.modules.ModuleDefinition
 
 class FondNativeModule : Module() {
   @Volatile private var sensorManager: PelotonSensorManager? = null
+  @Volatile private var coachAudioManager: CoachAudioManager? = null
 
   private fun getOrCreateSensorManager(): PelotonSensorManager? {
     val ctx = appContext.reactContext ?: return null
@@ -13,6 +14,15 @@ class FondNativeModule : Module() {
     if (existing != null) return existing
     return synchronized(this) {
       sensorManager ?: PelotonSensorManager(ctx).also { sensorManager = it }
+    }
+  }
+
+  private fun getOrCreateCoachAudioManager(): CoachAudioManager? {
+    val ctx = appContext.reactContext ?: return null
+    val existing = coachAudioManager
+    if (existing != null) return existing
+    return synchronized(this) {
+      coachAudioManager ?: CoachAudioManager(ctx).also { coachAudioManager = it }
     }
   }
 
@@ -51,9 +61,23 @@ class FondNativeModule : Module() {
       getOrCreateSensorManager()?.status()?.toMap() ?: unavailableMap()
     }
 
+    Function("speakCoachCue") { text: String, interrupt: Boolean ->
+      getOrCreateCoachAudioManager()?.speak(text, interrupt) ?: false
+    }
+
+    Function("playCoachBeep") { kind: String ->
+      getOrCreateCoachAudioManager()?.playBeep(kind) ?: false
+    }
+
+    Function("stopCoachAudio") {
+      coachAudioManager?.stop() ?: true
+    }
+
     OnDestroy {
       sensorManager?.stop()
       sensorManager = null
+      coachAudioManager?.shutdown()
+      coachAudioManager = null
     }
   }
 

@@ -80,15 +80,84 @@ function tile<M>(
     );
 }
 
+function effortBarClass(effort: string): string {
+  if (effort === 'all_out') {
+    return 'h-5';
+  }
+  if (effort === 'hard') {
+    return 'h-4';
+  }
+  if (effort === 'moderate') {
+    return 'h-3';
+  }
+  return 'h-2';
+}
+
+function formatNextSegmentCallout(nextRide: PlaybackStep | undefined): string {
+  const rt = nextRide?.rideTarget;
+  if (!rt) {
+    return 'Final cool-down spin';
+  }
+  const pos = rt.position === 'standing' ? 'Standing' : 'Seated';
+  const type = rt.type.replaceAll('_', ' ');
+  return `Next: ${pos} ${type} · ${rt.cadenceRpm[0]}–${rt.cadenceRpm[1]} rpm · Res ${rt.resistance[0]}–${rt.resistance[1]}`;
+}
+
+function renderWebRideProfileStrip<M>(
+  h: Html.H<M>,
+  steps: ReadonlyArray<PlaybackStep>,
+  currentStepIndex: number,
+) {
+  const rideSteps = steps.filter((item) => item.rideTarget !== undefined);
+  if (rideSteps.length < 2) {
+    return false;
+  }
+  const activePos = rideSteps.findIndex((item) => item.index === currentStepIndex);
+  const currentNum = activePos === -1 ? 1 : activePos + 1;
+  const nextRide = activePos === -1 ? undefined : rideSteps[activePos + 1];
+
+  return h.div
+    .attr('data-testid', 'peloton-road-profile')
+    .class('flex flex-col gap-2 border-t border-line pt-2')
+    .children(
+      h.div
+        .class('flex flex-wrap items-center justify-between gap-2 text-caption tabular-nums')
+        .children(
+          h.span
+            .class('font-medium text-fg')
+            .children(`Interval ${currentNum} of ${rideSteps.length}`),
+          h.span.class('text-fg-muted').children(formatNextSegmentCallout(nextRide)),
+        ),
+      h.div.class('flex h-5 items-end gap-1').children(
+        rideSteps.map((item) => {
+          const isCurrent = item.index === currentStepIndex;
+          const isDone = item.index < currentStepIndex;
+          let bg = 'bg-line';
+          if (isCurrent) {
+            bg = 'bg-accent';
+          } else if (isDone) {
+            bg = 'bg-success-fill';
+          }
+          return h.div
+            .key(item.id)
+            .style({ flexGrow: String(Math.max(1, Math.round((item.plannedSeconds || 30) / 15))) })
+            .class(`rounded-control ${effortBarClass(item.rideTarget?.effort ?? 'easy')} ${bg}`);
+        }),
+      ),
+    );
+}
+
 export function webPelotonStatsDeck<M>(
   h: Html.H<M>,
   options: {
     readonly stats: BikeRideStats;
     readonly step: PlaybackStep;
+    readonly steps?: ReadonlyArray<PlaybackStep>;
+    readonly currentStepIndex?: number;
     readonly mapMsg: (msg: WorkoutModel.WorkoutMessage) => M;
   },
 ) {
-  const { stats, step, mapMsg } = options;
+  const { stats, step, steps = [], currentStepIndex = step.index, mapMsg } = options;
   const live = stats.sensorStatus === 'connected';
   const meta = statusMeta(stats.sensorStatus);
   const cadRange = step.rideTarget?.cadenceRpm;
@@ -163,6 +232,7 @@ export function webPelotonStatsDeck<M>(
             live ? `Speed ${BikeTelemetry.formatSpeedMph(stats.speedMph)} mph` : 'Speed —',
           ),
         ),
+      renderWebRideProfileStrip(h, steps, currentStepIndex),
     );
 }
 

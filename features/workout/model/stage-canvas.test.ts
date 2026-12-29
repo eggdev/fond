@@ -30,8 +30,8 @@ test('rides keep breathing steady across pedal strokes and holds omit rep progre
   });
   expect(second.text).toBe(first.text);
   expect(StageCanvas.formReadout({ playback: 'hold' }, phase, playing)).toEqual({
-    text: 'Feel: Quads & glutes · Hold · Breathe steadily',
-    progress: 0,
+    text: 'Feel: Quads & glutes · Settle into pose · Breathe steadily',
+    progress: 0.4,
   });
 });
 

@@ -64,6 +64,8 @@ function renderPlayerStage<M>(
 ) {
   const paused = live.status === 'paused' || live.status === 'completed';
   const hasVisual = currentStep.rideTarget !== undefined || Boolean(currentStep.motionId);
+  const liveCadenceRpm =
+    live.bikeStats?.sensorStatus === 'connected' ? live.bikeStats.cadenceRpm : null;
   return h.div
     .class(
       'flex min-w-0 flex-col border-b border-line bg-surface @4xl:col-span-8 @4xl:border-r @4xl:border-b-0',
@@ -78,6 +80,7 @@ function renderPlayerStage<M>(
             heightClass: 'min-h-56 @xl:min-h-76 @4xl:min-h-112',
             paused,
             slowMo: model.stageSlowMo,
+            liveCadenceRpm,
             onToggleSlowMo: mapMsg(Message.ToggledStageSlowMo()),
             rounded: false,
           })
@@ -104,7 +107,13 @@ function renderPlayerStage<M>(
           .children(currentStep.cues[0] ?? currentStep.audio.introCue),
       live.bikeStats !== undefined &&
         BikeStats.shouldShowBikeStatsDeck(currentStep, live.bikeStats, false) &&
-        PelotonDeck.webPelotonStatsDeck(h, { stats: live.bikeStats, step: currentStep, mapMsg }),
+        PelotonDeck.webPelotonStatsDeck(h, {
+          stats: live.bikeStats,
+          step: currentStep,
+          steps: live.steps,
+          currentStepIndex: live.currentStepIndex,
+          mapMsg,
+        }),
     );
 }
 
@@ -153,6 +162,41 @@ function renderCompletedBody<M>(
     );
 }
 
+function renderTimingBadges<M>(
+  h: Html.H<M>,
+  live: LiveWorkoutState,
+  currentStep: PlaybackStep,
+  remainingSec: number,
+  completed: boolean,
+) {
+  const prepMs = Math.max(0, (currentStep.prepSeconds ?? 0) * 1000);
+  const inPrep = prepMs > 0 && live.stepElapsedMs < prepMs && !completed;
+  const prepRemaining = Math.max(1, Math.ceil((prepMs - live.stepElapsedMs) / 1000));
+  const finishingSoon =
+    !inPrep &&
+    live.status === 'running' &&
+    currentStep.pacing === 'timed' &&
+    remainingSec >= 1 &&
+    remainingSec <= 3;
+  if (!inPrep && !finishingSoon) {
+    return false;
+  }
+  return h.div.class('flex flex-wrap gap-2').children(
+    inPrep &&
+      badge(h, {
+        variant: 'info',
+        label: `Get into position · ${prepRemaining}s`,
+        className: 'tabular-nums',
+      }),
+    finishingSoon &&
+      badge(h, {
+        variant: 'warning-light',
+        label: `Finishing in ${remainingSec}s`,
+        className: 'tabular-nums',
+      }),
+  );
+}
+
 function renderPlayerDetails<M>(
   h: Html.H<M>,
   live: LiveWorkoutState,
@@ -177,6 +221,7 @@ function renderPlayerDetails<M>(
         completed
           ? renderCompletedBody(h, live, currentStep, workout)
           : h.div.class('flex flex-col gap-3').children(
+              renderTimingBadges(h, live, currentStep, remainingSec, completed),
               h.div
                 .class(
                   'flex flex-wrap items-end gap-x-3 gap-y-1 pt-1 @4xl:flex-col @4xl:items-start',

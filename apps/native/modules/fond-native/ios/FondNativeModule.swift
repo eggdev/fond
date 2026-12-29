@@ -225,6 +225,18 @@ public final class FondNativeModule: Module {
       return false
     }
 
+    Function("speakCoachCue") { (text: String, interrupt: Bool) -> Bool in
+      CoachAudioBridge.shared.speak(text, interrupt: interrupt)
+    }
+
+    Function("playCoachBeep") { (kind: String) -> Bool in
+      CoachAudioBridge.shared.playBeep(kind)
+    }
+
+    Function("stopCoachAudio") { () -> Bool in
+      CoachAudioBridge.shared.stop()
+    }
+
     View(TabBarView.self) {
       Events("onSelectTab", "onAction")
 

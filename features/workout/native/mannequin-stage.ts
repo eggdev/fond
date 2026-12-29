@@ -40,7 +40,7 @@ function formDetail(
     return 'Changing movement…';
   }
   if (frame.hold) {
-    return 'Hold · Breathe steadily';
+    return 'Settle into pose · Breathe steadily';
   }
   if (props.ride !== null) {
     return 'Pedal cycle · Breathe steadily';
@@ -76,6 +76,13 @@ function stagePlaceholder(
           onPress: StageModel.StageMessage.RetryRequested(),
         }),
     );
+}
+
+function progressLabelFor(hold: boolean, isRide: boolean): string {
+  if (hold) {
+    return 'Stretch & breath cycle';
+  }
+  return isRide ? 'Pedal cycle progress' : 'Rep progress';
 }
 
 function stageReadout(
@@ -117,11 +124,10 @@ function stageReadout(
           }),
       ),
       phase &&
-        !frame.hold &&
         !props.reducedMotion &&
         progress(h, {
           size: 'sm',
-          label: isRide ? 'Pedal cycle progress' : 'Rep progress',
+          label: progressLabelFor(frame.hold, isRide),
           value: Math.round(phase.repProgress * 100),
         }),
     );
@@ -239,6 +245,7 @@ export function nativeMannequinStage<M>(
     readonly onToggleSlowMo?: M;
     readonly nextStep?: PlaybackStep | null;
     readonly preloadSteps?: ReadonlyArray<PlaybackStep>;
+    readonly liveCadenceRpm?: number | null;
   },
 ) {
   const props = StageModel.buildStageProps(options.step, options.paused, {

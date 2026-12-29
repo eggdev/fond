@@ -278,3 +278,167 @@ test('web player renders synced Peloton live bike stats when joining a Peloton r
     }).pipe(Effect.scoped, Effect.provide(layer)),
   );
 });
+
+test('web player displays Get into position badge during prepSeconds and road profile for multi-segment rides', async () => {
+  const client = Define.clientOf([accessClient, workoutClient]);
+  const pool = Pool.createPool(client.commands, {
+    records: client.contracts.flatMap((contract) => contract.records),
+    commands: client.contracts.flatMap((contract) => contract.commands),
+  });
+  pool.load({ lastSyncId: 1, tables: {}, groups: [], meta: {}, pending: [] });
+  const { spaceId, userId } = Queries.readPoolSnapshot(pool);
+  const prepSteps: ReadonlyArray<PlaybackStep> = [
+    {
+      index: 0,
+      id: 'cd-lizard',
+      blockId: 'cool-1',
+      blockKind: 'cool_down',
+      blockTitle: 'Off-Bike Stretch Cool-Down',
+      stepKind: 'exercise',
+      pacing: 'timed',
+      title: 'Lizard Pose (Left)',
+      exerciseId: 'lizard-pose',
+      motionId: 'lizard-pose',
+      animationStatus: 'done',
+      side: 'left',
+      plannedSeconds: 40,
+      prepSeconds: 5,
+      workSeconds: 35,
+      cues: ['Sink hips low.'],
+      audio: { introCue: 'Left side: Lizard Pose, 35 seconds.', countdownCue: '3, 2, 1.' },
+    },
+  ];
+  const plan: SessionPlan = {
+    id: 'cd-plan-web',
+    title: 'Post-Ride Stretch',
+    archetype: 'peloton_ride',
+    targetMinutes: 10,
+    estimatedSeconds: 600,
+    focusAreas: ['hips'],
+    blocks: [],
+  };
+  pool.run(Contract.saveQueuedWorkout, {
+    id: 'queue-cd-web',
+    userId,
+    date: today,
+    archetype: 'peloton_ride',
+    title: plan.title,
+    durationMinutes: 10,
+    status: 'queued',
+    shortened: false,
+    planJson: Helpers.encodePlanEnvelope(plan, prepSteps),
+    constraintsJson: '[]',
+  });
+  const layer = Layer.mergeAll(
+    TestHost.layer(),
+    Client.ClientSync.layer(pool),
+    WorkoutApi.WorkoutApiNoop,
+  );
+  await Effect.runPromise(
+    Effect.gen(function* () {
+      const play = yield* HtmlPlay.make(WorkoutScreen, { initialDate: today });
+      yield* play.click(button('Start workout'));
+      yield* play.expect(Locator.text('Get into position ·')).toExist();
+      yield* play.click(button('Voice on'));
+      yield* play.expect(button('Voice off')).toExist();
+    }).pipe(Effect.scoped, Effect.provide(layer)),
+  );
+
+  const rideSteps: ReadonlyArray<PlaybackStep> = [
+    {
+      index: 0,
+      id: 'ride-seg-a',
+      blockId: 'ride-1',
+      blockKind: 'ride',
+      blockTitle: 'Zone 2 Base Ride',
+      stepKind: 'ride_segment',
+      pacing: 'timed',
+      title: 'Flat (seated)',
+      exerciseId: 'bike-erg',
+      motionId: null,
+      animationStatus: 'done',
+      side: 'both',
+      plannedSeconds: 60,
+      cues: ['Smooth circles.'],
+      rideTarget: {
+        type: 'flat',
+        position: 'seated',
+        seconds: 60,
+        cadenceRpm: [86, 94],
+        resistance: [30, 36],
+        effort: 'easy',
+      },
+      audio: { introCue: 'Flat road.' },
+    },
+    {
+      index: 1,
+      id: 'ride-seg-b',
+      blockId: 'ride-1',
+      blockKind: 'ride',
+      blockTitle: 'Zone 2 Base Ride',
+      stepKind: 'ride_segment',
+      pacing: 'timed',
+      title: 'Climb (standing)',
+      exerciseId: 'bike-erg',
+      motionId: null,
+      animationStatus: 'done',
+      side: 'both',
+      plannedSeconds: 50,
+      cues: ['Third position.'],
+      rideTarget: {
+        type: 'climb',
+        position: 'standing',
+        seconds: 50,
+        cadenceRpm: [66, 74],
+        resistance: [42, 48],
+        effort: 'easy',
+      },
+      audio: { introCue: 'Standing climb.' },
+    },
+  ];
+  const started = PlaybackReducer.reduceLiveWorkoutState(
+    PlaybackReducer.createLiveWorkoutState('queue-cd-web', rideSteps),
+    { type: 'start' },
+  );
+  pool.run(Contract.syncLivePlayback, {
+    id: 'shared-ride-profile',
+    spaceId,
+    activeUserId: userId,
+    queuedWorkoutId: 'queue-cd-web',
+    status: 'playing',
+    stepIndex: 0,
+    stateJson: JSON.stringify({
+      ...started,
+      bikeStats: {
+        sensorStatus: 'connected',
+        source: 'bike_plus_usb',
+        cadenceRpm: 88,
+        resistance: 34,
+        outputWatts: 165,
+        speedMph: 18.2,
+        totalOutputKj: 20,
+        distanceMiles: 0.6,
+        avgOutputWatts: 160,
+        peakOutputWatts: 185,
+        avgCadenceRpm: 87,
+        avgResistance: 33,
+        activeSeconds: 120,
+        sampleCount: 240,
+        outputSumWatts: 38_400,
+        cadenceSumRpm: 20_880,
+        resistanceSum: 7920,
+        permissionNeeded: false,
+        error: null,
+      },
+    }),
+    controllerDevice: 'peloton',
+  });
+  await Effect.runPromise(
+    Effect.gen(function* () {
+      const play = yield* HtmlPlay.make(WorkoutScreen, { initialDate: today });
+      yield* play.click(button('Join live session'));
+      expect(Locator.text('Interval 1 of 2').all(play.root.container)).toHaveLength(1);
+      yield* play.expect(Locator.text('Next: Standing climb · 66–74 rpm · Res 42–48')).toExist();
+    }).pipe(Effect.scoped, Effect.provide(layer)),
+  );
+});

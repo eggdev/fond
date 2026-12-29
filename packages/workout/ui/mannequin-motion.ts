@@ -129,6 +129,9 @@ function settle(pose: Pose, key: PreparedKey, world: PropWorld | null): Pose {
     : Skeleton.ground(pose, key.lift, world);
 }
 
+const HOLD_DEMO_CYCLE_S = 6.5;
+const ONCE_WRAP_RESERVE = 0.12;
+
 function choosePlayback(loop: MotionLoop, mode: StepMode): PlaybackMode {
   if (loop === 'hold' || mode === 'hold') {
     return 'hold';
@@ -136,7 +139,10 @@ function choosePlayback(loop: MotionLoop, mode: StepMode): PlaybackMode {
   if (mode === 'pulse') {
     return 'pulse';
   }
-  return loop === 'once' ? 'once' : 'loop';
+  if (loop === 'once') {
+    return mode === 'flow' || mode === 'reps' ? 'loop' : 'once';
+  }
+  return 'loop';
 }
 
 function defaultHoldKey(keys: ReadonlyArray<PreparedKey>, loop: MotionLoop): number {
@@ -172,7 +178,30 @@ function samplePath(
   s: number,
   world: PropWorld | null = null,
 ): Pose {
-  const wraps = loop === 'cycle';
+  const wraps = loop === 'cycle' || loop === 'once';
+  const first = keys[0];
+  const last = keys.at(-1);
+  if (
+    loop === 'once' &&
+    first !== undefined &&
+    last !== undefined &&
+    keys.length > 1 &&
+    Skeleton.meanJointDistance(first.pose, last.pose) > SAME_POSE_M
+  ) {
+    const returnStart = 1 - ONCE_WRAP_RESERVE;
+    if (s >= returnStart) {
+      const w = ease(DEFAULT_EASE, (s - returnStart) / ONCE_WRAP_RESERVE);
+      return PoseMath.blendOnFloor(
+        last.pose,
+        first.pose,
+        w,
+        Vec.lerp(last.lift, first.lift, w),
+        world,
+      );
+    }
+    const scaledS = s / returnStart;
+    return samplePath(keys, 'cycle', scaledS * Math.max(0.01, last.t), world);
+  }
   let i = 0;
   while (i + 1 < keys.length) {
     const next = keys[i + 1];
@@ -181,7 +210,7 @@ function samplePath(
     }
     i += 1;
   }
-  const from = keys[i] ?? keys[0];
+  const from = keys[i] ?? first;
   if (!from) {
     return fallbackStandingPose();
   }
@@ -189,7 +218,7 @@ function samplePath(
   if (isLast && !wraps) {
     return settle(from.pose, from, world);
   }
-  const to = isLast ? (keys[0] ?? from) : (keys[i + 1] ?? from);
+  const to = isLast ? (first ?? from) : (keys[i + 1] ?? from);
   const toT = isLast ? 1 : to.t;
   const denom = Math.max(1e-6, toT - from.t);
   const w = ease(to.ease, (s - from.t) / denom);
@@ -241,14 +270,50 @@ export function transitionPoseAt(plan: TransitionPlan, seconds: number): Pose {
   return last.world ? Skeleton.copyPose(last.to) : Skeleton.ground(last.to);
 }
 
+const HOLD_ENTRY_FALLBACK: globalThis.Record<string, string> = {
+  childs_pose: 'all_fours',
+  downward_dog: 'all_fours',
+  plank: 'all_fours',
+  kneeling: 'all_fours',
+  side_plank: 'plank',
+  prone: 'plank',
+  supine: 'seated',
+  seated: 'seated',
+};
+
+function fallbackEntryBaseName(baseName: string): string {
+  return HOLD_ENTRY_FALLBACK[baseName] ?? 'standing';
+}
+
+function resolveHoldEntryPose(
+  baseName: string,
+  basePoses: BasePoses,
+  held: PreparedKey,
+  world: PropWorld | null,
+  mirrored: boolean,
+): Pose {
+  const pickPose = (name: string): Pose => {
+    const raw = basePose(name, basePoses);
+    return Skeleton.ground(mirrored ? Skeleton.mirrorPose(raw) : raw, 0, world);
+  };
+  for (const name of [
+    baseName,
+    fallbackEntryBaseName(baseName),
+    baseName === 'standing' ? 'chair' : 'standing',
+  ]) {
+    const pose = pickPose(name);
+    if (Skeleton.meanJointDistance(pose, held.pose) >= 0.06) {
+      return pose;
+    }
+  }
+  return held.pose;
+}
+
 function repDurationFor(playback: PlaybackMode, pulseCycle: number, cycle: number): number {
   if (playback === 'hold') {
-    return Skeleton.BREATH_PERIOD_S;
+    return HOLD_DEMO_CYCLE_S;
   }
-  if (playback === 'pulse') {
-    return pulseCycle;
-  }
-  return cycle;
+  return playback === 'pulse' ? pulseCycle : cycle;
 }
 
 function loopProgress(loop: MotionLoop, u: number): number {
@@ -291,6 +356,58 @@ function prepareMotionKeys(
   });
 }
 
+function sampleHoldPose(
+  entryPose: Pose,
+  held: PreparedKey,
+  world: PropWorld | null,
+  t: number,
+): Pose {
+  const u = (((t % HOLD_DEMO_CYCLE_S) + HOLD_DEMO_CYCLE_S) % HOLD_DEMO_CYCLE_S) / HOLD_DEMO_CYCLE_S;
+  if (u < 0.22) {
+    return PoseMath.blendOnFloor(
+      entryPose,
+      held.pose,
+      ease('ease_in_out', u / 0.22),
+      held.lift,
+      world,
+    );
+  }
+  if (u < 0.84) {
+    const breathPhase = (u - 0.22) / 0.62;
+    const sink = 0.9 + 0.1 * (0.5 - 0.5 * Math.cos(breathPhase * Math.PI * 4));
+    return PoseMath.blendOnFloor(
+      entryPose,
+      settle(Skeleton.breathe(held.pose, t), held, world),
+      sink,
+      held.lift,
+      world,
+    );
+  }
+  return PoseMath.blendOnFloor(
+    held.pose,
+    entryPose,
+    ease('ease_in_out', (u - 0.84) / 0.16),
+    held.lift,
+    world,
+  );
+}
+
+function resolvePulseConfig(
+  motion: MotionFile,
+  keys: PreparedKey[],
+  holdIndex: number,
+  held: PreparedKey,
+) {
+  const pulse = motion.pulse ?? {};
+  const pulseIndex = pulse.at_key ?? holdIndex;
+  return {
+    at: keys[pulseIndex] ?? held,
+    toward: keys[pulse.toward_key ?? (pulseIndex === 0 ? 1 : 0)] ?? keys[pulseIndex] ?? held,
+    amplitude: pulse.amplitude ?? PULSE_AMPLITUDE,
+    cycleS: pulse.cycle_s ?? PULSE_CYCLE_S,
+  };
+}
+
 function spanDurationFor(
   playback: PlaybackMode,
   loop: MotionLoop,
@@ -298,7 +415,7 @@ function spanDurationFor(
   cycle: number,
 ): number {
   if (playback === 'hold') {
-    return Skeleton.BREATH_PERIOD_S;
+    return HOLD_DEMO_CYCLE_S;
   }
   if (playback === 'pulse') {
     return pulseCycle;
@@ -330,46 +447,47 @@ export function sideClip(
   const playback = choosePlayback(motion.loop, mode);
   const holdIndex = motion.hold_key ?? defaultHoldKey(keys, motion.loop);
   const held = keys[holdIndex] ?? firstKey;
-  const pulse = motion.pulse ?? {};
-  const pulseIndex = pulse.at_key ?? holdIndex;
-  const pulseAt = keys[pulseIndex] ?? held;
-  const pulseToward = keys[pulse.toward_key ?? (pulseIndex === 0 ? 1 : 0)] ?? pulseAt;
-  const pulseAmplitude = pulse.amplitude ?? PULSE_AMPLITUDE;
-  const pulseCycle = pulse.cycle_s ?? PULSE_CYCLE_S;
+  const pulse = resolvePulseConfig(motion, keys, holdIndex, held);
   const cycle = Math.max(0.1, motion.cycle_s);
+  const rawKey = motion.keyframes?.[holdIndex] ?? motion.keyframes?.[0];
+  const entryPose =
+    playback === 'hold'
+      ? resolveHoldEntryPose(rawKey?.base ?? 'standing', basePoses, held, world, mirrored)
+      : held.pose;
 
   function poseAt(seconds: number): Pose {
     const t = Math.max(0, seconds);
     return Match.value(playback).pipe(
-      Match.when('hold', () => settle(Skeleton.breathe(held.pose, t), held, world)),
-      Match.when('pulse', () => {
-        const w = pulseAmplitude * 0.5 * (1 - Math.cos((2 * Math.PI * t) / pulseCycle));
-        return PoseMath.blendOnFloor(pulseAt.pose, pulseToward.pose, w, pulseAt.lift, world);
-      }),
+      Match.when('hold', () => sampleHoldPose(entryPose, held, world, t)),
+      Match.when('pulse', () =>
+        PoseMath.blendOnFloor(
+          pulse.at.pose,
+          pulse.toward.pose,
+          pulse.amplitude * 0.5 * (1 - Math.cos((2 * Math.PI * t) / pulse.cycleS)),
+          pulse.at.lift,
+          world,
+        ),
+      ),
       Match.when('once', () =>
         t >= cycle
           ? settle(Skeleton.breathe(lastKey.pose, t - cycle), lastKey, world)
           : samplePath(keys, motion.loop, t / cycle, world),
       ),
-      Match.when('loop', () => {
-        const u = (t / cycle) % 1;
-        return samplePath(keys, motion.loop, loopProgress(motion.loop, u), world);
-      }),
+      Match.when('loop', () =>
+        samplePath(keys, motion.loop, loopProgress(motion.loop, (t / cycle) % 1), world),
+      ),
       Match.exhaustive,
     );
   }
-
   const keyed = playback === 'loop' || playback === 'once';
-  const span = spanDurationFor(playback, motion.loop, pulseCycle, cycle);
-  const repS = repDurationFor(playback, pulseCycle, cycle);
-
+  const spanS = spanDurationFor(playback, motion.loop, pulse.cycleS, cycle);
   return {
     playback,
     firstPose: settle(firstKey.pose, firstKey, world),
     world,
-    repS,
-    spanS: span,
-    keyTimes: keyed ? keys.map((k) => k.t * span) : [],
+    repS: repDurationFor(playback, pulse.cycleS, cycle),
+    spanS,
+    keyTimes: keyed ? keys.map((k) => k.t * spanS) : [],
     poseAt,
   };
 }

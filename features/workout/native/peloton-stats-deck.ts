@@ -201,15 +201,100 @@ function renderPrimaryMetricsRow<M>(h: ThemedH<M>, stats: BikeRideStats, step: P
   );
 }
 
+function effortBarHeight(effort: string): number {
+  if (effort === 'all_out') {
+    return m.spacing * 5;
+  }
+  if (effort === 'hard') {
+    return m.spacing * 4;
+  }
+  if (effort === 'moderate') {
+    return m.spacing * 3;
+  }
+  return m.spacing * 2;
+}
+
+function formatNextSegmentCallout(nextRide: PlaybackStep | undefined): string {
+  const rt = nextRide?.rideTarget;
+  if (!rt) {
+    return 'Final cool-down spin';
+  }
+  const pos = rt.position === 'standing' ? 'Standing' : 'Seated';
+  const type = rt.type.replaceAll('_', ' ');
+  return `Next: ${pos} ${type} · ${rt.cadenceRpm[0]}–${rt.cadenceRpm[1]} rpm · Res ${rt.resistance[0]}–${rt.resistance[1]}`;
+}
+
+function renderRideProfileStrip<M>(
+  h: ThemedH<M>,
+  steps: ReadonlyArray<PlaybackStep>,
+  currentStepIndex: number,
+) {
+  const t = h.reads.theme;
+  const rideSteps = steps.filter((item) => item.rideTarget !== undefined);
+  if (rideSteps.length < 2) {
+    return false;
+  }
+  const activePos = rideSteps.findIndex((item) => item.index === currentStepIndex);
+  const currentNum = activePos === -1 ? 1 : activePos + 1;
+  const nextRide = activePos === -1 ? undefined : rideSteps[activePos + 1];
+
+  return h.view
+    .prop('testID', 'peloton-road-profile')
+    .style({
+      gap: m.spacing * 2,
+      borderTopWidth: m.hairline,
+      borderTopColor: t.line,
+      paddingTop: m.spacing * 2.5,
+    })
+    .children(
+      Studio.row(h).children(
+        Typography.metric(h, { size: 'muted' }).children(
+          `Interval ${currentNum} of ${rideSteps.length}`,
+        ),
+        h.view
+          .style({ flex: 1, alignItems: 'flex-end' })
+          .children(
+            Typography.muted(h)
+              .prop('numberOfLines', 1)
+              .children(formatNextSegmentCallout(nextRide)),
+          ),
+      ),
+      h.view
+        .style({
+          flexDirection: 'row',
+          alignItems: 'flex-end',
+          gap: m.spacing,
+          height: m.spacing * 5,
+        })
+        .children(
+          rideSteps.map((item) => {
+            const rt = item.rideTarget;
+            const isCurrent = item.index === currentStepIndex;
+            const isDone = item.index < currentStepIndex;
+            const fillColor = isCurrent ? t.accent : t.line;
+            const resolvedColor = !isCurrent && isDone ? t.successFill : fillColor;
+            return h.view.key(item.id).style({
+              flex: Math.max(1, Math.round((item.plannedSeconds || 30) / 15)),
+              height: effortBarHeight(rt?.effort ?? 'easy'),
+              backgroundColor: resolvedColor,
+              borderRadius: m.spacing,
+            });
+          }),
+        ),
+    );
+}
+
 export function nativePelotonStatsDeck<M>(
   h: ThemedH<M>,
   options: {
     readonly stats: BikeRideStats;
     readonly step: PlaybackStep;
+    readonly steps?: ReadonlyArray<PlaybackStep>;
+    readonly currentStepIndex?: number;
     readonly mapMsg: (msg: WorkoutModel.WorkoutMessage) => M;
   },
 ) {
-  const { stats, step, mapMsg } = options;
+  const { stats, step, steps = [], currentStepIndex = step.index, mapMsg } = options;
   const t = h.reads.theme;
   const live = stats.sensorStatus === 'connected';
   const hasTotals = BikeTelemetry.hasRecordedBikeOutput(stats);
@@ -261,6 +346,7 @@ export function nativePelotonStatsDeck<M>(
           ),
           t.isWide === true && renderSummaryItem(h, 'Avg output', `${stats.avgOutputWatts} W`),
         ),
+      renderRideProfileStrip(h, steps, currentStepIndex),
     );
 }
 

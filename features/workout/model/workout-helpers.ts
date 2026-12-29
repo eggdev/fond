@@ -839,3 +839,85 @@ export function upcomingPlayerSteps(
   }
   return out;
 }
+
+const LINEAR_PREP_BLOCK_KINDS = new Set<BlockKind>([
+  'warm_up',
+  'flow',
+  'hold_sequence',
+  'cool_down',
+]);
+
+function hydratePrepTiming(step: PlaybackStep, index: number) {
+  const isLinearTimed =
+    step.stepKind === 'exercise' &&
+    step.pacing === 'timed' &&
+    LINEAR_PREP_BLOCK_KINDS.has(step.blockKind);
+  if (!isLinearTimed || step.prepSeconds !== undefined) {
+    return {
+      needsPrep: false,
+      prepSeconds: step.prepSeconds,
+      workSeconds: step.workSeconds,
+      plannedSeconds: step.plannedSeconds,
+    };
+  }
+  const prepSeconds = index === 0 || step.side === 'right' ? 5 : 4;
+  const workSeconds = Math.round(step.plannedSeconds);
+  return { needsPrep: true, prepSeconds, workSeconds, plannedSeconds: workSeconds + prepSeconds };
+}
+
+function resolveRidePreTransition(
+  step: PlaybackStep,
+  nextStep: PlaybackStep | undefined,
+  plannedSeconds: number,
+) {
+  const nextRide = nextStep?.rideTarget;
+  const needed =
+    step.rideTarget !== undefined &&
+    nextRide !== undefined &&
+    plannedSeconds >= 45 &&
+    step.audio.preTransitionCue === undefined;
+  if (!needed || nextRide === undefined) {
+    return { needed: false, cue: step.audio.preTransitionCue };
+  }
+  const pos = nextRide.position === 'standing' ? 'standing' : 'seated';
+  const kind = nextRide.type.replaceAll('_', ' ');
+  return {
+    needed: true,
+    cue: `15 seconds left. Next up: ${pos} ${kind}, ${nextRide.cadenceRpm[0]} to ${nextRide.cadenceRpm[1]} cadence, resistance ${nextRide.resistance[0]} to ${nextRide.resistance[1]}.`,
+  };
+}
+
+function hydrateOneStep(
+  step: PlaybackStep,
+  index: number,
+  nextStep: PlaybackStep | undefined,
+): PlaybackStep {
+  const timing = hydratePrepTiming(step, index);
+  const needsCountdown =
+    step.pacing === 'timed' && timing.plannedSeconds >= 5 && step.audio.countdownCue === undefined;
+  const preTransition = resolveRidePreTransition(step, nextStep, timing.plannedSeconds);
+  const needsMotionFallback = step.stepKind === 'exercise' && !step.motionId;
+  if (!timing.needsPrep && !needsCountdown && !preTransition.needed && !needsMotionFallback) {
+    return step;
+  }
+  return {
+    ...step,
+    plannedSeconds: timing.plannedSeconds,
+    ...(timing.prepSeconds === undefined ? {} : { prepSeconds: timing.prepSeconds }),
+    ...(timing.workSeconds === undefined ? {} : { workSeconds: timing.workSeconds }),
+    ...(needsMotionFallback
+      ? { motionId: 'easy-pose', animationStatus: 'approximate' as const }
+      : {}),
+    audio: {
+      ...step.audio,
+      ...(needsCountdown ? { countdownCue: '3, 2, 1.' } : {}),
+      ...(preTransition.cue === undefined ? {} : { preTransitionCue: preTransition.cue }),
+    },
+  };
+}
+
+export function hydratePlaybackSteps(
+  steps: ReadonlyArray<PlaybackStep>,
+): ReadonlyArray<PlaybackStep> {
+  return steps.map((step, index) => hydrateOneStep(step, index, steps[index + 1]));
+}

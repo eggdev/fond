@@ -23,6 +23,32 @@ type StageTransitionState = {
   readonly durationMs: number;
 };
 
+function syncLiveCadence(
+  clip: CachedArtClip['clip'],
+  liveCadenceRpm: number | null | undefined,
+  seconds: number,
+) {
+  if (!clip.ride || !clip.track) {
+    return;
+  }
+  const liveRpm =
+    liveCadenceRpm !== undefined && liveCadenceRpm !== null && liveCadenceRpm > 0
+      ? liveCadenceRpm
+      : null;
+  clip.track.setLiveRpm(liveRpm, seconds);
+}
+
+function shouldRestartLoop(
+  prev: { readonly paused: boolean; readonly darkMode: boolean; readonly speedMultiplier: number },
+  next: { readonly paused: boolean; readonly darkMode: boolean; readonly speedMultiplier: number },
+): boolean {
+  return (
+    prev.paused !== next.paused ||
+    prev.darkMode !== next.darkMode ||
+    prev.speedMultiplier !== next.speedMultiplier
+  );
+}
+
 export const artStageCanvasMount = Mount.make(
   'WorkoutArtStageCanvas',
   { args: StageClips.ArtStageMountArgs },
@@ -115,6 +141,7 @@ export const artStageCanvasMount = Mount.make(
         }
         const dpr = Math.min(2, win.devicePixelRatio || 1);
         const { width, height } = StageCanvas.resize(node, dpr);
+        syncLiveCadence(active.clip, currentArgs.liveCadenceRpm, seconds);
         const trans = resolveTransitionFrame(active, nowMs);
         const scene = {
           clip: active.clip,
@@ -257,9 +284,18 @@ export const artStageCanvasMount = Mount.make(
 
       const syncClip = (next: typeof initialArgs) =>
         Effect.gen(function* () {
+          const prevArgs = currentArgs;
           const prevActive = active;
+          const prevKey = StageClips.cacheKeyFor(prevArgs);
           const nextKey = StageClips.cacheKeyFor(next);
           currentArgs = next;
+
+          if (prevActive !== null && prevKey === nextKey) {
+            if (shouldRestartLoop(prevArgs, next)) {
+              startLoop();
+            }
+            return;
+          }
 
           const retrying = node.ownerDocument.activeElement === retry;
           const cachedMain = StageClips.getCachedArtClip(nextKey);

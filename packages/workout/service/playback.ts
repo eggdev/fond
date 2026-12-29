@@ -15,6 +15,21 @@ import type {
   WarmUpBlock,
 } from '@repo/workout/types/workout';
 
+function linearPrepSeconds(
+  library: SanitizedLibrary,
+  prevEndPos: string | null,
+  currPos: string,
+): number {
+  if (prevEndPos === null) {
+    return 5;
+  }
+  if (prevEndPos === currPos) {
+    return 4;
+  }
+  const transitionS = library.transitions[prevEndPos]?.[currPos]?.seconds ?? 4;
+  return Math.max(5, Math.min(8, Math.round(transitionS) + 3));
+}
+
 function compileRideBlock(
   drafts: RawDraftStep[],
   block: RideBlock,
@@ -26,6 +41,8 @@ function compileRideBlock(
     if (seg === undefined) {
       continue;
     }
+    const prevSeg = sIdx > 0 ? block.segments[sIdx - 1] : undefined;
+    const nextSeg = block.segments[sIdx + 1];
     const segLabel = seg.type.replaceAll('_', ' ');
     drafts.push({
       id: `${block.id}-seg-${sIdx + 1}`,
@@ -42,6 +59,8 @@ function compileRideBlock(
       plannedSeconds: Math.round(seg.seconds),
       cues: seg.note === undefined ? (bikeEx?.cues ?? []) : [seg.note],
       rideTarget: seg,
+      ...(prevSeg === undefined ? {} : { prevRideTarget: prevSeg }),
+      ...(nextSeg === undefined ? {} : { nextRideTarget: nextSeg }),
     });
   }
 }
@@ -52,6 +71,7 @@ function compileWarmUpBlock(
   library: SanitizedLibrary,
 ): void {
   const rounds = block.rounds ?? 1;
+  let prevEndPos: string | null = null;
   for (let r = 1; r <= rounds; r++) {
     for (let i = 0; i < block.items.length; i++) {
       const item = block.items[i];
@@ -64,7 +84,9 @@ function compileWarmUpBlock(
         round: r,
         totalRounds: rounds,
         forceTimed: true,
+        prepSeconds: linearPrepSeconds(library, prevEndPos, ex.position),
       });
+      prevEndPos = ex.endPosition;
     }
   }
 }
@@ -74,6 +96,7 @@ function compileLinearBlock(
   block: FlowBlock | HoldSequenceBlock | CoolDownBlock,
   library: SanitizedLibrary,
 ): void {
+  let prevEndPos: string | null = null;
   for (let i = 0; i < block.items.length; i++) {
     const item = block.items[i];
     const ex = item === undefined ? undefined : library.byId.get(item.exerciseId);
@@ -83,7 +106,9 @@ function compileLinearBlock(
     PlaybackAudio.pushExerciseItemSteps(drafts, block, item, ex, {
       stepKey: `i${i + 1}`,
       forceTimed: true,
+      prepSeconds: linearPrepSeconds(library, prevEndPos, ex.position),
     });
+    prevEndPos = ex.endPosition;
   }
 }
 
@@ -270,7 +295,7 @@ function compileConditioningBlock(
 
 function audioForDraft(draft: RawDraftStep, nextTitle: string | undefined): PlaybackStep['audio'] {
   if (draft.isRest === true) {
-    return PlaybackAudio.buildRestAudio(draft.plannedSeconds, nextTitle);
+    return PlaybackAudio.buildRestAudio(draft.plannedSeconds, nextTitle, draft.title);
   }
   if (draft.rideTarget === undefined) {
     return PlaybackAudio.buildExerciseAudio({
@@ -278,11 +303,17 @@ function audioForDraft(draft: RawDraftStep, nextTitle: string | undefined): Play
       pacing: draft.pacing,
       side: draft.side ?? 'both',
       plannedSeconds: draft.plannedSeconds,
+      ...(draft.prepSeconds === undefined ? {} : { prepSeconds: draft.prepSeconds }),
+      ...(draft.workSeconds === undefined ? {} : { workSeconds: draft.workSeconds }),
       ...(draft.targetReps === undefined ? {} : { targetReps: draft.targetReps }),
       cues: draft.cues,
     });
   }
-  return PlaybackAudio.buildRideSegmentAudio(draft.rideTarget);
+  return PlaybackAudio.buildRideSegmentAudio(
+    draft.rideTarget,
+    draft.prevRideTarget,
+    draft.nextRideTarget,
+  );
 }
 
 function resolveStepHrMetadata(
@@ -347,6 +378,8 @@ function finalizeDraftStep(
     ...(draft.totalSets === undefined ? {} : { totalSets: draft.totalSets }),
     ...(draft.targetReps === undefined ? {} : { targetReps: draft.targetReps }),
     plannedSeconds: draft.plannedSeconds,
+    ...(draft.prepSeconds === undefined ? {} : { prepSeconds: draft.prepSeconds }),
+    ...(draft.workSeconds === undefined ? {} : { workSeconds: draft.workSeconds }),
     cues: extraCues.length > 0 ? [...draft.cues, ...extraCues] : draft.cues,
     ...(targetHrZone === undefined ? {} : { targetHrZone }),
     ...(targetHrBpm === undefined ? {} : { targetHrBpm }),
@@ -391,7 +424,7 @@ export function compilePlaybackSteps(
         block,
         'after-block-rest',
         block.restAfterS,
-        'Block Transition Rest',
+        block.kind === 'ride' ? 'Unclip & come to the mat' : 'Block Transition Rest',
       );
     }
   }

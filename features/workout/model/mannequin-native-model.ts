@@ -32,11 +32,23 @@ export function renderNativeMannequin(
   const previous =
     model.previousKey === null ? undefined : StageClips.getCachedArtClip(model.previousKey);
   const progress = props.reducedMotion ? 1 : Math.min(1, model.transitionMs / TRANSITION_MS);
+  const seconds = props.reducedMotion
+    ? StageClips.heroElapsedFor(current.clip)
+    : model.elapsedMs / 1000;
+  if (current.clip.ride && current.clip.track) {
+    const liveRpm =
+      props.liveCadenceRpm !== undefined &&
+      props.liveCadenceRpm !== null &&
+      props.liveCadenceRpm > 0
+        ? props.liveCadenceRpm
+        : null;
+    current.clip.track.setLiveRpm(liveRpm, seconds);
+  }
   const phase = StageRender.paintArtDirectedStage({
     ctx,
     clip: current.clip,
     framing: StageMotion.lerpFraming(previous?.framing ?? null, current.framing, progress),
-    seconds: props.reducedMotion ? StageClips.heroElapsedFor(current.clip) : model.elapsedMs / 1000,
+    seconds,
     yaw: model.yawDeg,
     width,
     height,
@@ -124,6 +136,7 @@ export const StageProps = Schema.Struct({
   canToggleSlowMo: Schema.Boolean,
   reducedMotion: Schema.Boolean,
   paused: Schema.Boolean,
+  liveCadenceRpm: Schema.optional(Schema.NullOr(Schema.Number)),
   preload: Schema.optional(Schema.Array(PreloadClipSchema)),
   compact: Schema.optional(Schema.Boolean),
   size: Schema.optional(Schema.Literals(['compact', 'default', 'hero', 'fullscreen'])),
@@ -343,6 +356,7 @@ export function buildStageProps(
     readonly size?: StageSize;
     readonly badgeLabel?: string;
     readonly preloadSteps?: ReadonlyArray<PlaybackStep>;
+    readonly liveCadenceRpm?: number | null;
   },
 ): typeof StageProps.Type {
   const primary = buildClipInput(step);
@@ -365,6 +379,7 @@ export function buildStageProps(
     canToggleSlowMo: extras?.canToggleSlowMo ?? false,
     reducedMotion: extras?.reducedMotion ?? false,
     ...(preload.length > 0 ? { preload } : {}),
+    ...(extras?.liveCadenceRpm === undefined ? {} : { liveCadenceRpm: extras.liveCadenceRpm }),
     ...(extras?.compact === undefined ? {} : { compact: extras.compact }),
     ...(extras?.size === undefined ? {} : { size: extras.size }),
     ...(extras?.badgeLabel === undefined ? {} : { badgeLabel: extras.badgeLabel }),

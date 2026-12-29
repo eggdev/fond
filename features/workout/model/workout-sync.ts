@@ -1,5 +1,6 @@
 import * as CmdAdjust from '@features/workout/model/cmd-adjust';
 import * as CmdAthPackage from '@features/workout/model/cmd-ath-package';
+import * as CmdAudioCoach from '@features/workout/model/cmd-audio-coach';
 import * as CmdComplete from '@features/workout/model/cmd-complete';
 import * as CmdGenerate from '@features/workout/model/cmd-generate';
 import * as CmdHealthDay from '@features/workout/model/cmd-health-day';
@@ -25,6 +26,7 @@ export const WorkoutSyncLayer: Layer.Layer<
   | CmdAthPackage.AthPackageCommand
   | CmdHealthDay.RecordHealthActiveDayCommand
   | CmdHealthProfile.HealthProfileCommand
+  | CmdAudioCoach.CoachAudioCommand
   | CmdPelotonSensors.PelotonSensorCommand
   | CmdSaveSchedule.SaveScheduleWeekdaysCommand,
   never,
@@ -40,6 +42,7 @@ export const WorkoutSyncLayer: Layer.Layer<
   CmdAthPackage.AthPackageCommand.layer,
   CmdHealthDay.RecordHealthActiveDayCommand.layer,
   CmdHealthProfile.HealthProfileCommand.layer,
+  CmdAudioCoach.CoachAudioCommand.layer,
   CmdPelotonSensors.PelotonSensorCommand.layer,
   CmdSaveSchedule.SaveScheduleWeekdaysCommand.layer,
 );

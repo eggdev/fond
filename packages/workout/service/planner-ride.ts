@@ -39,7 +39,9 @@ function buildIntervalSegments(mainBudget: number): RideSegment[] {
         cadenceRpm: isStanding ? [65, 80] : [100, 115],
         resistance: isStanding ? [48, 58] : [35, 45],
         effort: 'hard',
-        note: isStanding ? 'Out of the saddle heavy push.' : 'Fast seated interval push.',
+        note: isStanding
+          ? 'Rise into third position and drive heavy through the pedals.'
+          : 'Quick feet, light hips — push the pace on the sprint.',
       },
       {
         type: 'recovery',
@@ -48,7 +50,7 @@ function buildIntervalSegments(mainBudget: number): RideSegment[] {
         cadenceRpm: [75, 88],
         resistance: [22, 30],
         effort: 'easy',
-        note: 'Drop resistance and catch your breath.',
+        note: 'Take the gear off, relax your shoulders, and breathe deep.',
       },
     );
   }
@@ -70,7 +72,7 @@ function buildClimbSegments(mainBudget: number): RideSegment[] {
       cadenceRpm: [65, 78],
       resistance: [42, 52],
       effort: 'moderate',
-      note: 'Seated climb — steady torque through the full stroke.',
+      note: 'Seated climb — drive across the top and pull back through the bottom.',
     },
     {
       type: 'climb',
@@ -79,7 +81,7 @@ function buildClimbSegments(mainBudget: number): RideSegment[] {
       cadenceRpm: [62, 74],
       resistance: [50, 62],
       effort: 'hard',
-      note: 'Rise out of the saddle and drive the hill.',
+      note: 'Up out of the saddle into third position. Shift your hips back over the seat.',
     },
     {
       type: 'recovery',
@@ -88,7 +90,7 @@ function buildClimbSegments(mainBudget: number): RideSegment[] {
       cadenceRpm: [75, 88],
       resistance: [24, 32],
       effort: 'easy',
-      note: 'Recover on the descent.',
+      note: 'Ease the knob back and spin out the legs on the descent.',
     },
     {
       type: 'climb',
@@ -97,7 +99,7 @@ function buildClimbSegments(mainBudget: number): RideSegment[] {
       cadenceRpm: [65, 78],
       resistance: [45, 55],
       effort: 'moderate',
-      note: 'Final seated climb to the summit.',
+      note: 'Final climb to the summit — keep your chest tall and finish strong.',
     },
   ];
 }
@@ -115,7 +117,7 @@ function buildHillsAndSprintsSegments(mainBudget: number): RideSegment[] {
       cadenceRpm: [82, 95],
       resistance: [32, 40],
       effort: 'moderate',
-      note: 'Build cadence on the flat approach.',
+      note: 'Build your rhythm on the flat approach.',
     });
   }
   for (let i = 0; i < blocks; i++) {
@@ -127,7 +129,7 @@ function buildHillsAndSprintsSegments(mainBudget: number): RideSegment[] {
         cadenceRpm: [64, 76],
         resistance: [48, 58],
         effort: 'hard',
-        note: 'Standing climb — heavy legs, light hands.',
+        note: 'Standing climb — heavy legs, light fingertips on the handlebars.',
       },
       {
         type: 'sprint',
@@ -136,7 +138,7 @@ function buildHillsAndSprintsSegments(mainBudget: number): RideSegment[] {
         cadenceRpm: [100, 115],
         resistance: [34, 44],
         effort: 'hard',
-        note: 'Quick seated sprint over the crest.',
+        note: 'Drop into the saddle and snap the cadence over the crest.',
       },
       {
         type: 'recovery',
@@ -145,7 +147,7 @@ function buildHillsAndSprintsSegments(mainBudget: number): RideSegment[] {
         cadenceRpm: [74, 86],
         resistance: [22, 30],
         effort: 'easy',
-        note: 'Easy spin recovery before the next round.',
+        note: 'Easy flush spin. Shake out your hands before the next hill.',
       },
     );
   }
@@ -163,7 +165,7 @@ function buildEnduranceSegments(mainBudget: number): RideSegment[] {
       cadenceRpm: [82, 94],
       resistance: [32, 42],
       effort: 'moderate',
-      note: 'Zone 2 aerobic flat road.',
+      note: 'Find the beat on a steady aerobic flat road.',
     },
     {
       type: 'climb',
@@ -172,7 +174,7 @@ function buildEnduranceSegments(mainBudget: number): RideSegment[] {
       cadenceRpm: [70, 82],
       resistance: [40, 50],
       effort: 'moderate',
-      note: 'Rolling hill — stay seated and conversational.',
+      note: 'Turn the dial up a touch for a rolling hill — stay grounded in the saddle.',
     },
     {
       type: 'flat',
@@ -181,7 +183,7 @@ function buildEnduranceSegments(mainBudget: number): RideSegment[] {
       cadenceRpm: [85, 96],
       resistance: [34, 44],
       effort: 'moderate',
-      note: 'Steady aerobic finish.',
+      note: 'Hold smooth circles all the way to the cool-down.',
     },
   ];
 }
@@ -196,7 +198,7 @@ function buildRecoverySegments(mainBudget: number): RideSegment[] {
       cadenceRpm: [78, 90],
       resistance: [24, 34],
       effort: 'easy',
-      note: 'Light flush ride — keep legs moving smoothly.',
+      note: 'Keep the legs loose and fluid on a light flush road.',
     },
     {
       type: 'recovery',
@@ -205,31 +207,89 @@ function buildRecoverySegments(mainBudget: number): RideSegment[] {
       cadenceRpm: [75, 88],
       resistance: [20, 30],
       effort: 'easy',
-      note: 'Easy spinning flush.',
+      note: 'Soft shoulders, easy breathing — let your heart rate drift down.',
     },
   ];
 }
 
-function buildZone2BaseSegments(mainBudget: number): RideSegment[] {
-  const blocks = Math.max(2, Math.min(4, Math.floor(mainBudget / 240)));
-  const blockS = Math.floor(mainBudget / blocks);
-  const remainder = mainBudget - blockS * blocks;
-  const segments: RideSegment[] = [];
-  for (let i = 0; i < blocks; i++) {
-    const isRolling = i % 2 === 1;
-    segments.push({
-      type: isRolling ? 'climb' : 'flat',
+function makeZone2Track(kind: 0 | 1 | 2 | 3, seconds: number): RideSegment {
+  if (kind === 0) {
+    return {
+      type: 'flat',
       position: 'seated',
-      seconds: blockS + (i === blocks - 1 ? remainder : 0),
-      cadenceRpm: isRolling ? [76, 86] : [84, 94],
-      resistance: isRolling ? [36, 44] : [30, 38],
+      seconds,
+      cadenceRpm: [86, 94],
+      resistance: [30, 36],
       effort: 'easy',
-      note: isRolling
-        ? 'Zone 2 aerobic base — steady seated climb, stay conversational.'
-        : 'Zone 2 aerobic base — smooth nasal breathing, avoid drifting into Zone 3.',
-    });
+      note: 'Settle into the rhythm. Smooth, even circles on the flat road.',
+    };
   }
-  return segments;
+  if (kind === 1) {
+    return {
+      type: 'climb',
+      position: 'seated',
+      seconds,
+      cadenceRpm: [78, 86],
+      resistance: [36, 42],
+      effort: 'easy',
+      note: 'Add a few turns of road. Keep the pedal stroke quiet and conversational.',
+    };
+  }
+  if (kind === 2) {
+    return {
+      type: 'climb',
+      position: 'standing',
+      seconds,
+      cadenceRpm: [66, 74],
+      resistance: [42, 48],
+      effort: 'easy',
+      note: 'Easy saddle-relief climb in third position. Light hands, hips back, loosen the hips.',
+    };
+  }
+  return {
+    type: 'flat',
+    position: 'seated',
+    seconds,
+    cadenceRpm: [90, 98],
+    resistance: [28, 34],
+    effort: 'easy',
+    note: 'Cadence spin-up. Take off a little resistance and let the legs fly smoothly.',
+  };
+}
+
+function buildZone2BaseSegments(mainBudget: number): RideSegment[] {
+  const includeStanding = mainBudget >= 480;
+  const pattern: ReadonlyArray<{ readonly kind: 0 | 1 | 2 | 3; readonly weight: number }> =
+    includeStanding
+      ? [
+          { kind: 0, weight: 120 },
+          { kind: 1, weight: 120 },
+          { kind: 2, weight: 55 },
+          { kind: 3, weight: 95 },
+        ]
+      : [
+          { kind: 0, weight: 110 },
+          { kind: 1, weight: 110 },
+          { kind: 3, weight: 95 },
+        ];
+  const cycleWeight = pattern.reduce((sum, item) => sum + item.weight, 0);
+  const fullCycles = Math.max(1, Math.round(mainBudget / cycleWeight));
+  const rawList: { readonly kind: 0 | 1 | 2 | 3; readonly target: number }[] = [];
+  for (let c = 0; c < fullCycles; c++) {
+    for (const item of pattern) {
+      rawList.push({ kind: item.kind, target: item.weight });
+    }
+  }
+  const totalWeight = rawList.reduce((sum, item) => sum + item.target, 0);
+  let assigned = 0;
+  return rawList.map((entry, idx) => {
+    const isLast = idx === rawList.length - 1;
+    const rawS = isLast
+      ? mainBudget - assigned
+      : Math.max(45, Math.round((entry.target / totalWeight) * mainBudget));
+    assigned += rawS;
+    return makeZone2Track(entry.kind, rawS);
+  });
 }
 
 function buildVo24x4Segments(mainBudget: number): RideSegment[] {
@@ -253,7 +313,9 @@ function buildVo24x4Segments(mainBudget: number): RideSegment[] {
         cadenceRpm: isStandingFinish ? [70, 82] : [85, 98],
         resistance: isStandingFinish ? [48, 58] : [42, 52],
         effort: 'hard',
-        note: `VO2max interval ${i + 1} of ${rounds} — build steadily into Zone 4-5 and hold.`,
+        note: isStandingFinish
+          ? `Final interval ${i + 1} of ${rounds} — rise out of the saddle and leave it on the road.`
+          : `Interval ${i + 1} of ${rounds} — lock in strong rhythm and stay steady to the bell.`,
       },
       {
         type: 'recovery',
@@ -262,7 +324,7 @@ function buildVo24x4Segments(mainBudget: number): RideSegment[] {
         cadenceRpm: [74, 86],
         resistance: [20, 28],
         effort: 'easy',
-        note: 'Active recovery spin — bring heart rate back down to Zone 1-2 before the next interval.',
+        note: 'Active recovery spin — drop the knob, slow your exhale, reset for the next push.',
       },
     );
   }
@@ -366,7 +428,7 @@ export function buildRideBlock(
       exerciseId: bikeEx.id,
       rideStyle: effectiveStyle,
       segments,
-      restAfterS: 20,
+      restAfterS: 30,
     };
   });
 }
