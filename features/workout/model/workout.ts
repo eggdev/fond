@@ -5,14 +5,17 @@ import * as CmdGenerate from '@features/workout/model/cmd-generate';
 import * as CmdHealthDay from '@features/workout/model/cmd-health-day';
 import * as CmdHealthProfile from '@features/workout/model/cmd-health-profile';
 import * as CmdLoadContext from '@features/workout/model/cmd-load-context';
+import * as CmdPelotonSensors from '@features/workout/model/cmd-peloton-sensors';
 import * as CmdSaveEquipment from '@features/workout/model/cmd-save-equipment';
 import * as CmdSaveSchedule from '@features/workout/model/cmd-save-schedule';
 import * as CmdSyncLive from '@features/workout/model/cmd-sync-live';
 import * as WorkoutAgent from '@features/workout/model/workout-agent';
+import * as BikeStats from '@features/workout/model/workout-bike-stats';
 import * as Helpers from '@features/workout/model/workout-helpers';
 import * as Queries from '@features/workout/model/workout-queries';
 import * as WorkoutSync from '@features/workout/model/workout-sync';
 import type { Update } from '@repo/application/ui/update';
+import * as BikeTelemetry from '@repo/workout/types/bike-telemetry';
 import * as WorkoutTypes from '@repo/workout/types/workout';
 import * as HealthBridge from '@repo/workout/ui/health-bridge';
 import * as PlaybackReducer from '@repo/workout/ui/playback-reducer';
@@ -131,6 +134,12 @@ export const Message = UiSchema.TaggedEnum({
   ClickedNextStep: {},
   ClickedPreviousStep: {},
   Ticked: { deltaMs: Schema.Number },
+  PelotonTicked: { deltaMs: Schema.Number },
+  PelotonSampled: {
+    reading: BikeTelemetry.PelotonSensorReadingSchema,
+    deltaMs: Schema.Number,
+  },
+  ClickedConnectBike: {},
   ToggledVoice: { enabled: Schema.Boolean },
   ToggledAdjustDrawer: { open: Schema.Boolean },
   ClickedFinishWorkout: {
@@ -287,6 +296,12 @@ function makeHealthProfileCommand(
 
 const decodeLiveState = Schema.decodeUnknownOption(WorkoutTypes.LiveWorkoutStateSchema);
 
+function makePelotonCommand(action: 'start' | 'poll' | 'request-permission', deltaMs = 0) {
+  return CmdPelotonSensors.PelotonSensorCommand.make({ action }).pipe(
+    Command.map((reading) => Message.PelotonSampled({ reading, deltaMs })),
+  );
+}
+
 export const WorkoutLayer = WorkoutSync.WorkoutSyncLayer;
 
 export const workoutLogic = {
@@ -354,6 +369,13 @@ export const workoutLogic = {
       Subscription.make('workout-player-clock', model.liveState.sessionId, () =>
         Stream.tick('1 second').pipe(Stream.as(Message.Ticked({ deltaMs: 1000 }))),
       ),
+    model.viewMode === 'player' &&
+      BikeStats.isActiveRideWorkout(model.liveState) &&
+      Subscription.make('workout-peloton-telemetry', model.liveState?.sessionId ?? 'ride', () =>
+        Stream.tick(`${BikeStats.PELOTON_POLL_INTERVAL_MS} millis`).pipe(
+          Stream.as(Message.PelotonTicked({ deltaMs: BikeStats.PELOTON_POLL_INTERVAL_MS })),
+        ),
+      ),
   ]),
 
   update: ($: Context, message: WorkoutMessage) =>
@@ -375,6 +397,10 @@ export const workoutLogic = {
       },
 
       SwitchedView: ({ mode }) => {
+        const leavingRide =
+          $.model.viewMode === 'player' &&
+          mode !== 'player' &&
+          BikeStats.hasRideSteps($.model.liveState?.steps ?? []);
         const next = $.evolve({
           viewMode: mode,
           searchOpen: false,
@@ -389,9 +415,13 @@ export const workoutLogic = {
           statusNotice: null,
           errorMessage: null,
         }).viewTransition(['fond-workout-roll']);
-        return mode === 'settings' && $.model.todayDate
-          ? next.run(makeHealthProfileCommand({ action: 'load', date: $.model.todayDate }))
-          : next;
+        const cmds = [
+          ...(leavingRide ? [CmdPelotonSensors.stopPelotonCommand] : []),
+          ...(mode === 'settings' && $.model.todayDate
+            ? [makeHealthProfileCommand({ action: 'load', date: $.model.todayDate })]
+            : []),
+        ];
+        return cmds.length > 0 ? next.run(...cmds) : next;
       },
 
       UpdatedQuery: ({ query }) => $.evolve({ query }),
@@ -508,42 +538,25 @@ export const workoutLogic = {
       DismissedAlert: () => $.evolve({ errorMessage: null, statusNotice: null }),
 
       StartedWorkout: ({ queuedWorkoutId, steps, resumeIndex }) => {
-        const canResume =
-          $.model.liveState !== null &&
-          $.model.activeQueuedWorkoutId === queuedWorkoutId &&
-          $.model.liveState.status !== 'completed' &&
-          resumeIndex === undefined;
-        if (canResume && $.model.liveState !== null) {
-          const resumed =
-            $.model.liveState.status === 'paused'
-              ? PlaybackReducer.reduceLiveWorkoutState($.model.liveState, { type: 'resume' })
-              : $.model.liveState;
-          return $.evolve({
-            viewMode: 'player',
-            liveState: resumed,
-            errorMessage: null,
-            statusNotice: null,
-          })
-            .viewTransition(['fond-workout-roll'])
-            .run(CmdSyncLive.makeLiveSyncCommand(queuedWorkoutId, resumed));
-        }
-        const created = PlaybackReducer.createLiveWorkoutState(queuedWorkoutId, steps);
-        const started = PlaybackReducer.reduceLiveWorkoutState(
-          created,
-          resumeIndex !== undefined && resumeIndex > 0
-            ? { type: 'jumpTo', stepIndex: resumeIndex }
-            : { type: 'start' },
+        const { resumed, liveState } = BikeStats.resolveStartedWorkout(
+          $.model.liveState,
+          $.model.activeQueuedWorkoutId,
+          queuedWorkoutId,
+          steps,
+          resumeIndex,
         );
         return $.evolve({
           viewMode: 'player',
-          activeQueuedWorkoutId: queuedWorkoutId,
-          liveState: started,
-          selectedStepId: null,
+          liveState,
+          ...(resumed ? {} : { activeQueuedWorkoutId: queuedWorkoutId, selectedStepId: null }),
           errorMessage: null,
           statusNotice: null,
         })
           .viewTransition(['fond-workout-roll'])
-          .run(CmdSyncLive.makeLiveSyncCommand(queuedWorkoutId, started));
+          .run(
+            CmdSyncLive.makeLiveSyncCommand(queuedWorkoutId, liveState),
+            ...(BikeStats.hasRideSteps(liveState.steps) ? [makePelotonCommand('start')] : []),
+          );
       },
 
       SyncedFromRemote: ({ queuedWorkoutId, stateJson, updatedAt }) => {
@@ -552,13 +565,16 @@ export const workoutLogic = {
           if (Option.isNone(parsed)) {
             return $.model;
           }
-          return $.evolve({
+          const next = $.evolve({
             viewMode: 'player',
             activeQueuedWorkoutId: queuedWorkoutId,
             liveState: parsed.value,
             appliedRemoteUpdatedAt: updatedAt,
             statusNotice: 'Synced live session from another device.',
           }).viewTransition(['fond-workout-roll']);
+          return BikeStats.isActiveRideWorkout(parsed.value)
+            ? next.run(makePelotonCommand('start'))
+            : next;
         } catch {
           return $.model;
         }
@@ -593,8 +609,10 @@ export const workoutLogic = {
           return $.model;
         }
         const next = PlaybackReducer.reduceLiveWorkoutState($.model.liveState, { type: 'next' });
+        const finishedRide = next.status === 'completed' && BikeStats.hasRideSteps(next.steps);
         return $.evolve({ liveState: next }).run(
           CmdSyncLive.makeLiveSyncCommand($.model.activeQueuedWorkoutId, next),
+          ...(finishedRide ? [CmdPelotonSensors.stopPelotonCommand] : []),
         );
       },
 
@@ -616,15 +634,43 @@ export const workoutLogic = {
         }
         const prev = $.model.liveState;
         const next = PlaybackReducer.reduceLiveWorkoutState(prev, { type: 'tick', deltaMs });
-        const changedStepOrStatus =
+        const changed =
           next.currentStepIndex !== prev.currentStepIndex || next.status !== prev.status;
-        if (changedStepOrStatus && $.model.activeQueuedWorkoutId !== null) {
+        if (changed && $.model.activeQueuedWorkoutId !== null) {
+          const finishedRide = next.status === 'completed' && BikeStats.hasRideSteps(next.steps);
           return $.evolve({ liveState: next }).run(
             CmdSyncLive.makeLiveSyncCommand($.model.activeQueuedWorkoutId, next),
+            ...(finishedRide ? [CmdPelotonSensors.stopPelotonCommand] : []),
           );
         }
         return $.evolve({ liveState: next });
       },
+
+      PelotonTicked: ({ deltaMs }) =>
+        BikeStats.isActiveRideWorkout($.model.liveState)
+          ? $.run(makePelotonCommand('poll', deltaMs))
+          : $.model,
+
+      PelotonSampled: ({ reading, deltaMs }) => {
+        if ($.model.liveState === null) {
+          return $.model;
+        }
+        const { nextLive, shouldSyncRemote } = BikeStats.applyPelotonSample(
+          $.model.liveState,
+          reading,
+          deltaMs,
+        );
+        if (nextLive === $.model.liveState) {
+          return $.model;
+        }
+        return shouldSyncRemote && $.model.activeQueuedWorkoutId !== null
+          ? $.evolve({ liveState: nextLive }).run(
+              CmdSyncLive.makeLiveSyncCommand($.model.activeQueuedWorkoutId, nextLive),
+            )
+          : $.evolve({ liveState: nextLive });
+      },
+
+      ClickedConnectBike: () => $.run(makePelotonCommand('request-permission')),
 
       ToggledVoice: ({ enabled }) => $.evolve({ voiceEnabled: enabled }),
 
@@ -634,19 +680,18 @@ export const workoutLogic = {
         if ($.model.busyAction !== null) {
           return $.model;
         }
+        const recordedActiveKcal = BikeStats.recordedActiveKcalFromLive($.model.liveState);
         return $.evolve({ busyAction: 'completing', errorMessage: null }).run(
           CmdComplete.CompleteWorkoutCommand.make({
-            queuedWorkoutId: payload.queuedWorkoutId,
-            date: payload.date,
-            archetype: payload.archetype,
-            title: payload.title,
-            durationMinutes: payload.durationMinutes,
-            shortened: payload.shortened,
-            planJson: payload.planJson,
+            ...payload,
+            ...(recordedActiveKcal === undefined ? {} : { recordedActiveKcal }),
             ...($.model.liveState === null
               ? {}
               : { liveStateJson: JSON.stringify($.model.liveState) }),
           }).pipe(Command.map((ok) => Message.CompletedSession({ ok }))),
+          ...(BikeStats.hasRideSteps($.model.liveState?.steps ?? [])
+            ? [CmdPelotonSensors.stopPelotonCommand]
+            : []),
         );
       },
 

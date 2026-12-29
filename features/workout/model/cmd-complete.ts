@@ -37,6 +37,7 @@ export class CompleteWorkoutCommand extends Command.Service<CompleteWorkoutComma
       shortened: Schema.Boolean,
       planJson: Schema.String,
       liveStateJson: Schema.optional(Schema.String),
+      recordedActiveKcal: Schema.optional(Schema.Int),
     },
     success: Schema.Boolean,
     mode: 'queue',
@@ -55,7 +56,10 @@ export class CompleteWorkoutCommand extends Command.Service<CompleteWorkoutComma
           const goals = HealthBridge.readSavedPersonalGoals();
           const healthStatus = yield* Effect.promise(() => HealthBridge.readHealthStatusAsync());
           const canExportWorkout = healthStatus.canWriteWorkouts ?? healthStatus.authorized;
-          const estimatedActiveKcal = estimateWorkoutActiveKcal(args.archetype, durationMinutes);
+          const estimatedActiveKcal =
+            args.recordedActiveKcal !== undefined && args.recordedActiveKcal > 0
+              ? args.recordedActiveKcal
+              : estimateWorkoutActiveKcal(args.archetype, durationMinutes);
           const exportedToHealth =
             goals.autoExportWorkouts && canExportWorkout
               ? yield* Effect.promise(() =>
