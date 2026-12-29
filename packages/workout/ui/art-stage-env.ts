@@ -184,17 +184,24 @@ export function resolveThemeColors(
 }
 
 export function resolveCloseStageColors(darkMode: boolean): StageThemeColors {
-  const colors = resolveSunlitColors(darkMode);
   return {
-    ...colors,
-    nearHighlight: darkMode ? '#f1c6a0' : '#fffaf0',
-    nearCore: darkMode ? '#91715a' : '#e5d7c4',
-    nearShadow: darkMode ? '#38231a' : '#ad9277',
-    propHighlight: darkMode ? '#ae9787' : '#837569',
-    propCore: darkMode ? '#504339' : '#544b43',
-    propShadow: darkMode ? '#261d17' : '#302820',
-    rimStroke: darkMode ? 'rgba(231, 177, 129, 0.28)' : 'rgba(69, 48, 31, 0.23)',
-    muscleGlow: darkMode ? 'rgba(255, 139, 77, 0.9)' : 'rgba(192, 65, 31, 0.83)',
+    skyTop: darkMode ? '#12151a' : '#f3f5f8',
+    skyMid: darkMode ? '#191e25' : '#eaedf2',
+    floorFill: darkMode ? '#13171d' : '#e1e5ec',
+    nearHighlight: darkMode ? '#9da5b0' : '#eef1f5',
+    nearCore: darkMode ? '#5b636e' : '#a8b0ba',
+    nearShadow: darkMode ? '#2b3038' : '#6d747e',
+    farHighlight: darkMode ? '#7a828e' : '#d5dae1',
+    farCore: darkMode ? '#434a54' : '#8e96a1',
+    farShadow: darkMode ? '#1d2128' : '#585f68',
+    rimStroke: darkMode ? 'rgba(226, 232, 240, 0.28)' : 'rgba(30, 38, 48, 0.2)',
+    jointDot: null,
+    propHighlight: darkMode ? '#a4acb6' : '#bcc2cb',
+    propCore: darkMode ? '#5c6470' : '#7b828d',
+    propShadow: darkMode ? '#2c313a' : '#494f58',
+    muscleGlow: darkMode ? 'rgba(235, 68, 58, 0.88)' : 'rgba(223, 52, 44, 0.85)',
+    trailRgb: [223, 52, 44],
+    shadowRgb: darkMode ? [0, 0, 0] : [36, 44, 56],
   };
 }
 
@@ -375,31 +382,26 @@ export function paintBackdropAndFloor(
   const floorCenter = proj.worldToPx([proj.anchorX, 0, proj.anchorZ]);
 
   if (softStudio) {
-    const light = darkMode ? ([228, 135, 84] as const) : ([255, 250, 239] as const);
+    const light = darkMode ? ([186, 198, 216] as const) : ([255, 255, 255] as const);
+    const floorRx = proj.scale * 0.9;
+    const floorRy = Math.max(1, Math.min(h * 0.24, h - floorCenter[1]));
     StageShadows.paintFootShadow(
       ctx,
       [w * 0.36, h * 0.39],
       w * 0.78,
       h * 0.39,
       light,
-      darkMode ? 0.11 : 0.58,
+      darkMode ? 0.1 : 0.56,
     );
-    StageShadows.paintFootShadow(
-      ctx,
-      floorCenter,
-      proj.scale * 0.9,
-      Math.max(1, Math.min(h * 0.24, h - floorCenter[1])),
-      light,
-      darkMode ? 0.12 : 0.42,
-    );
+    StageShadows.paintFootShadow(ctx, floorCenter, floorRx, floorRy, light, darkMode ? 0.11 : 0.4);
     return;
   }
 
   if (variant === 'sunlit') {
     ctx.save();
     const beam = ctx.createLinearGradient(w * 0.08, 0, w * 0.76, h * 0.94);
-    beam.addColorStop(0, darkMode ? 'rgba(235, 107, 66, 0.18)' : 'rgba(255, 252, 245, 0.66)');
-    beam.addColorStop(0.64, darkMode ? 'rgba(235, 107, 66, 0.07)' : 'rgba(255, 249, 236, 0.26)');
+    beam.addColorStop(0, darkMode ? 'rgba(186, 198, 216, 0.14)' : 'rgba(255, 255, 255, 0.64)');
+    beam.addColorStop(0.64, darkMode ? 'rgba(186, 198, 216, 0.05)' : 'rgba(244, 247, 250, 0.26)');
     beam.addColorStop(1, 'rgba(0, 0, 0, 0)');
     ctx.fillStyle = beam;
     ctx.beginPath();
@@ -410,22 +412,23 @@ export function paintBackdropAndFloor(
     ctx.closePath();
     ctx.fill();
 
-    ctx.strokeStyle = darkMode ? 'rgba(235, 215, 195, 0.12)' : 'rgba(145, 126, 103, 0.24)';
+    ctx.strokeStyle = darkMode ? 'rgba(205, 214, 226, 0.1)' : 'rgba(148, 158, 172, 0.2)';
     ctx.lineWidth = 1;
     ctx.beginPath();
     ctx.moveTo(0, horizonY);
     ctx.lineTo(w, horizonY);
     ctx.stroke();
 
+    const poolR = proj.scale * (1.12 + groundForce * 0.12);
     const pool = ctx.createRadialGradient(
       floorCenter[0],
       floorCenter[1],
       4,
       floorCenter[0],
       floorCenter[1],
-      proj.scale * (1.12 + groundForce * 0.12),
+      poolR,
     );
-    pool.addColorStop(0, darkMode ? 'rgba(235, 130, 82, 0.18)' : 'rgba(255, 251, 242, 0.56)');
+    pool.addColorStop(0, darkMode ? 'rgba(186, 198, 216, 0.14)' : 'rgba(255, 255, 255, 0.56)');
     pool.addColorStop(1, 'rgba(0, 0, 0, 0)');
     ctx.fillStyle = pool;
     ctx.fillRect(0, horizonY - 24, w, h - horizonY + 24);

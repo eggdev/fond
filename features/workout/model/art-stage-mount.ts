@@ -3,9 +3,13 @@ import type { CachedArtClip } from '@features/workout/model/art-stage-clips';
 import * as StageCanvas from '@features/workout/model/stage-canvas';
 import type { Pose } from '@repo/workout/types/mannequin-core';
 import type { ClipFraming } from '@repo/workout/types/mannequin-render';
+import type { ScreenCalloutLeader } from '@repo/workout/ui/art-stage-mesh-props';
 import * as StageMotion from '@repo/workout/ui/art-stage-motion';
+import * as MuscleMap from '@repo/workout/ui/art-stage-muscle-map';
+import type { MuscleActivationProfile } from '@repo/workout/ui/art-stage-muscles';
 import * as ArtStageRender from '@repo/workout/ui/art-stage-render';
 import * as StageWebGl from '@repo/workout/ui/art-stage-webgl';
+import * as Cut3dConfig from '@repo/workout/ui/kinetic-cut3d-config';
 import * as FigureGeometry from '@repo/workout/ui/mannequin-figure-geometry';
 import * as Skeleton from '@repo/workout/ui/mannequin-skeleton';
 import * as WorkoutApi from '@repo/workout/ui/workout-api';
@@ -64,16 +68,12 @@ export const artStageCanvasMount = Mount.make(
       let gl = node.getContext('webgl2', {
         antialias: true,
         alpha: false,
+        depth: true,
         powerPreference: 'high-performance',
       });
       const fallback = gl
         ? node.parentElement?.querySelector<HTMLCanvasElement>('[data-stage-fallback]')
         : node;
-      // CPU rasterizers can block input for seconds on each ray-marched frame.
-      // Use the projected pose renderer on those devices, including remote desktops.
-      if (gl && StageWebGl.isSoftwareWebGl(gl)) {
-        gl = null;
-      }
       const api = yield* WorkoutApi.WorkoutApi;
 
       let disposed = false;
@@ -93,6 +93,59 @@ export const artStageCanvasMount = Mount.make(
       const retry = stageRoot?.querySelector<HTMLElement>('[data-stage-retry]');
       const textEl = stageRoot?.querySelector('[data-stage-telemetry-line]');
       const fillEl = stageRoot?.querySelector<HTMLElement>('[data-stage-phase-fill]');
+      const calloutWrap = stageRoot?.querySelector<HTMLElement>('[data-stage-callout-wrap]');
+      const calloutLine = stageRoot?.querySelector<SVGPathElement>('[data-stage-callout-line]');
+      const calloutDot = stageRoot?.querySelector<SVGCircleElement>('[data-stage-callout-dot]');
+      const calloutLabel = stageRoot?.querySelector<HTMLElement>('[data-stage-callout-label]');
+      const silPaths = stageRoot
+        ? [...stageRoot.querySelectorAll<SVGPathElement>('[data-stage-muscle-sil]')]
+        : [];
+      const regPaths = stageRoot
+        ? [...stageRoot.querySelectorAll<SVGPathElement>('[data-stage-muscle-region]')]
+        : [];
+
+      const syncStageMuscleMap = (muscles: MuscleActivationProfile, darkMode: boolean) => {
+        if (regPaths.length === 0) {
+          return;
+        }
+        const snap = MuscleMap.evaluateMuscleMap(
+          muscles,
+          Cut3dConfig.HARVESTED_CUT3D_CONFIG.tensionGain,
+        );
+        const silFill = MuscleMap.silhouetteFillColor(darkMode);
+        for (const p of silPaths) {
+          p.setAttribute('fill', silFill);
+        }
+        for (const p of regPaths) {
+          p.setAttribute(
+            'fill',
+            MuscleMap.resolveRegionFillColor(p.dataset['stageMuscleRegion'], snap, darkMode),
+          );
+        }
+      };
+
+      const syncCallout = (leader: ScreenCalloutLeader | null) => {
+        if (!calloutWrap || !calloutLine || !calloutDot || !calloutLabel) {
+          return;
+        }
+        if (!leader) {
+          calloutWrap.hidden = true;
+          return;
+        }
+        calloutWrap.hidden = false;
+        const ax = leader.anchorX.toFixed(1);
+        const ay = leader.anchorY.toFixed(1);
+        const ex = leader.elbowX.toFixed(1);
+        const ey = leader.elbowY.toFixed(1);
+        const endX = leader.endX.toFixed(1);
+        calloutLine.setAttribute('d', `M ${ax} ${ay} L ${ex} ${ey} L ${endX} ${ey}`);
+        calloutDot.setAttribute('cx', ax);
+        calloutDot.setAttribute('cy', ay);
+        if (calloutLabel.textContent !== leader.label) {
+          calloutLabel.textContent = leader.label;
+        }
+        calloutLabel.style.transform = `translate3d(${leader.labelX.toFixed(1)}px, ${leader.labelY.toFixed(1)}px, 0)`;
+      };
 
       const syncHudTelemetry = ({ text, progress }: ReturnType<typeof StageCanvas.formReadout>) => {
         if (textEl && textEl.textContent !== text) {
@@ -159,7 +212,9 @@ export const artStageCanvasMount = Mount.make(
           transitionProgress: trans.progress,
         };
         let phase =
-          gl && !gl.isContextLost() ? StageWebGl.paintWebGlArtStage({ ...scene, gl, dpr }) : null;
+          gl && !gl.isContextLost()
+            ? StageWebGl.paintWebGlArtStage({ ...scene, gl, dpr, onCallout: syncCallout })
+            : null;
         if (phase === null) {
           // A canvas that acquired WebGL cannot switch to a 2D context.
           gl = null;
@@ -182,10 +237,12 @@ export const artStageCanvasMount = Mount.make(
             ctx,
             localizedMuscles: true,
             still: view.reduced || currentArgs.paused,
+            onCallout: syncCallout,
           });
           ctx.restore();
         }
         node.dataset['stageRenderer'] = gl ? 'webgl2' : 'canvas2d';
+        syncStageMuscleMap(phase.muscles, currentArgs.darkMode);
         syncHudTelemetry(
           StageCanvas.formReadout(active.clip, trans.progress < 1 ? null : phase, {
             paused: currentArgs.paused,
@@ -303,6 +360,7 @@ export const artStageCanvasMount = Mount.make(
             stopLoop();
             active = null;
             transition = null;
+            syncCallout(null);
             StageCanvas.show(node, 'loading');
           }
 
@@ -313,6 +371,7 @@ export const artStageCanvasMount = Mount.make(
           const restoreFocus =
             retrying && node.ownerDocument.activeElement === node.ownerDocument.body;
           if (!loadedMain) {
+            syncCallout(null);
             StageCanvas.show(node, 'error');
             if (restoreFocus) {
               retry?.focus({ preventScroll: true });

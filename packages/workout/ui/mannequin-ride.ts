@@ -247,14 +247,14 @@ export function createRider(boneLength: BoneLengthMap): Rider {
       layer: 'back',
     });
     const rearFoot: Vec3 = [cx - 0.42, 0.04, 0];
-    const junction: Vec3 = [cx - 0.02, cy + 0.06, 0];
+    const junction: Vec3 = [cx - 0.02, cy + 0.02, 0];
     const saddleUnder: Vec3 = [seatedPelvis[0] + 0.02, saddleTop - 0.05, 0];
     const headPos: Vec3 = [cx + BAR_BACK[0] - 0.04, BAR_BACK[1] - 0.16, 0];
-    const frontFoot: Vec3 = [cx + 0.52, 0.04, 0];
-    line(rearFoot, junction, 0.06);
-    line([cx, cy, 0], saddleUnder, 0.045);
-    line(junction, [cx + 0.4, 0.62, 0], 0.06);
-    line(frontFoot, headPos, 0.06);
+    line(rearFoot, junction, 0.055);
+    line([cx, cy, 0], saddleUnder, 0.048);
+    line(junction, headPos, 0.058);
+    line([cx + 0.15, 0.48, 0], fly, 0.042);
+    line([cx + 0.1, 0.24, 0], [cx + 0.48, 0.04, 0], 0.042);
     line(
       [seatedPelvis[0] - 0.12, saddleTop - 0.025, 0],
       [seatedPelvis[0] + SADDLE_NOSE_M, saddleTop - 0.02, 0],
@@ -262,18 +262,43 @@ export function createRider(boneLength: BoneLengthMap): Rider {
     );
     const backRight = barPoint(0, 1);
     const backLeft = barPoint(0, -1);
+    const frontRight = barPoint(1, 1);
+    const frontLeft = barPoint(1, -1);
     line(headPos, [backRight[0], backRight[1] - 0.02, 0], 0.045);
     line(backLeft, backRight, 0.035);
     for (const side of [-1, 1] as const) {
       line(barPoint(0, side), barPoint(1, side), 0.035);
     }
-    shapes.push({
-      shape: 'poly',
-      points: bikeCircle([cx, cy, 0.05], 0.09, 16),
-      fill: false,
-      width: 0.02,
-      layer: 'back',
-    });
+    // Closed Peloton front aero loop + cantilevered 16:9 touchscreen monitor silhouette
+    line(frontLeft, [frontLeft[0] + 0.05, frontLeft[1] + 0.04, -0.09], 0.032);
+    line(frontRight, [frontRight[0] + 0.05, frontRight[1] + 0.04, 0.09], 0.032);
+    line(
+      [frontLeft[0] + 0.05, frontLeft[1] + 0.04, -0.09],
+      [frontRight[0] + 0.05, frontRight[1] + 0.04, 0.09],
+      0.032,
+    );
+    line([backRight[0] + 0.2, backRight[1] + 0.058, 0], [0.745, 1.21, 0], 0.034);
+    shapes.push(
+      {
+        shape: 'poly',
+        points: [
+          [0.692, 1.128, -0.21],
+          [0.692, 1.128, 0.21],
+          [0.794, 1.352, 0.21],
+          [0.794, 1.352, -0.21],
+        ],
+        fill: true,
+        width: 0.018,
+        layer: 'back',
+      },
+      {
+        shape: 'poly',
+        points: bikeCircle([cx, cy, 0.05], 0.09, 16),
+        fill: false,
+        width: 0.02,
+        layer: 'back',
+      },
+    );
     const p = pedals(theta);
     const pedalPairs: ReadonlyArray<readonly [1 | -1, Vec3]> = [
       [1, p.r],

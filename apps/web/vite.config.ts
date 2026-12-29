@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { Agent } from 'node:https';
 import { homedir } from 'node:os';
 import path from 'node:path';
@@ -104,6 +104,15 @@ export default defineConfig(({ command, isPreview }) => {
         name: 'clutch:boot-document',
         transformIndexHtml: (html) =>
           html.replace('<!-- boot-script -->', `<script>${bootScript}</script>`),
+      },
+      {
+        name: 'fond:kinetic-taste-lab-save',
+        configureServer(server) {
+          const target = path.join(root, 'apps/web/src/gallery-lab-kinetic-saved.json');
+          server.ws.on('fond:save-kinetic-taste', (data: unknown) => {
+            writeFileSync(target, `${JSON.stringify(data, null, 2)}\n`, 'utf-8');
+          });
+        },
       },
     ],
   };

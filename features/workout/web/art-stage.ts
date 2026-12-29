@@ -4,8 +4,33 @@ import { button } from '@repo/design-system/ui/web/button';
 import { spinner } from '@repo/design-system/ui/web/spinner';
 import { text } from '@repo/design-system/ui/web/text';
 import type { PlaybackStep } from '@repo/workout/types/workout';
+import * as MuscleMap from '@repo/workout/ui/art-stage-muscle-map';
 import type { Html } from 'effect/ui/html';
 import { Check, Gauge } from 'lucide';
+
+function renderMiniMuscleSvg<M>(
+  h: Html.H<M>,
+  regions: ReadonlyArray<MuscleMap.MuscleMapRegionPath>,
+  darkMode: boolean,
+) {
+  const silFill = MuscleMap.silhouetteFillColor(darkMode);
+  const dormFill = MuscleMap.tierFillColor('dormant', darkMode);
+  return h.svg
+    .attrs({ viewBox: '0 0 120 260', 'aria-hidden': 'true' })
+    .class('block h-20 w-9')
+    .children(
+      ...MuscleMap.MUSCLE_MAP_SILHOUETTE_PATHS.map((d, idx) =>
+        h.path.key(`sil-${idx}`).attrs({ d, fill: silFill, 'data-stage-muscle-sil': 'true' }),
+      ),
+      ...regions.map((item, idx) =>
+        h.path.key(`reg-${item.id}-${idx}`).attrs({
+          d: item.d,
+          fill: dormFill,
+          'data-stage-muscle-region': item.id,
+        }),
+      ),
+    );
+}
 
 export function artDirectedStageCanvas<M>(
   h: Html.H<M>,
@@ -69,6 +94,40 @@ export function artDirectedStageCanvas<M>(
         h.canvas
           .attrs({ 'data-stage-fallback': 'true', 'aria-hidden': 'true', hidden: 'true' })
           .class('pointer-events-none absolute inset-0 h-full w-full'),
+        h.div
+          .attrs({ 'data-stage-callout-wrap': 'true', 'aria-hidden': 'true', hidden: 'true' })
+          .class('pointer-events-none absolute inset-0')
+          .children(
+            h.svg
+              .attr('aria-hidden', 'true')
+              .class('h-full w-full')
+              .children(
+                h.path
+                  .attrs({
+                    'data-stage-callout-line': 'true',
+                    fill: 'none',
+                    'stroke-width': '1.25',
+                    'stroke-linecap': 'round',
+                    'stroke-linejoin': 'round',
+                  })
+                  .class('stroke-accent'),
+                h.circle.attrs({ 'data-stage-callout-dot': 'true', r: '3' }).class('fill-accent'),
+              ),
+            h.span
+              .attr('data-stage-callout-label', 'true')
+              .class(
+                'absolute top-0 left-0 rounded-pill border border-line bg-glass px-2 py-0.5 text-caption font-medium text-fg tabular-nums',
+              ),
+          ),
+        h.div
+          .attrs({ 'aria-hidden': 'true' })
+          .class(
+            'pointer-events-none absolute right-3.5 bottom-3 hidden items-center gap-1 rounded-surface border border-line bg-glass px-2 py-1.5 @xl:flex',
+          )
+          .children(
+            renderMiniMuscleSvg(h, MuscleMap.FRONT_MUSCLE_PATHS, darkMode),
+            renderMiniMuscleSvg(h, MuscleMap.BACK_MUSCLE_PATHS, darkMode),
+          ),
         h.div
           .attr('aria-hidden', 'true')
           .class(

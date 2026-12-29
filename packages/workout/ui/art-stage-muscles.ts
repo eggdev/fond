@@ -128,23 +128,27 @@ function measureArm(
 
   const elevAlongSpine = Vec.dot(armVec, basis.up);
   const reachForward = Vec.dot(armVec, basis.fwd);
+  // True overhead elevation requires hands above shoulder level (chest-height swings stay < 0.55)
   const overhead01 = smoothstep(
-    -0.18,
-    0.58,
-    elevAlongSpine + Math.max(0, reachForward) * (1 - trunkTilt01) * 0.38,
+    0.04,
+    0.72,
+    elevAlongSpine + Math.max(0, reachForward) * (1 - trunkTilt01) * 0.22,
   );
 
-  // Posterior elbow drive relative to ribcage + upward concentric pull speed during hinged rows
-  const elbowBehindTorso = Vec.dot(Vec.sub(el, sh), Vec.scale(basis.fwd, -1));
-  const relHandNow = Vec.dot(Vec.sub(ha, sh), Vec.scale(basis.fwd, -1));
-  const relHandPrev = Vec.dot(Vec.sub(prevHa, prevSh), Vec.scale(basis.fwd, -1));
+  // Dorsal + caudal elbow drive past ribcage during hinged rows (Gorilla Row pulls -fwd AND -up toward hip)
+  const rowPullAxis =
+    Vec.normalize(Vec.add(Vec.scale(basis.fwd, -0.72), Vec.scale(basis.up, -0.69))) ??
+    Vec.scale(basis.fwd, -1);
+  const elbowBehindTorso = Vec.dot(Vec.sub(el, sh), rowPullAxis);
+  const relHandNow = Vec.dot(Vec.sub(ha, sh), rowPullAxis);
+  const relHandPrev = Vec.dot(Vec.sub(prevHa, prevSh), rowPullAxis);
   const pullSpeed = Math.max(0, (relHandNow - relHandPrev) / Math.max(0.012, dtS));
 
-  const retract01 = smoothstep(-0.08, 0.16, elbowBehindTorso);
+  const retract01 = smoothstep(-0.02, 0.2, elbowBehindTorso);
   const rowPull01 =
     trunkTilt01 *
     Vec.clamp(
-      retract01 * 0.58 + elbowFlex01 * 0.28 + smoothstep(0.08, 0.9, pullSpeed) * 0.32,
+      retract01 * 0.62 + elbowFlex01 * 0.34 + smoothstep(0.06, 0.85, pullSpeed) * 0.28,
       0,
       1,
     );
@@ -188,6 +192,7 @@ function formatFeelCue(
   trunk: readonly [number, number, number, number],
   upper: readonly [number, number, number, number],
   seated01: number,
+  coreFlexMode: 'none' | 'flex' | 'brace',
 ): string {
   const candidates: RankedMuscleGroup[] = [];
   addPairedOrSideCandidate(candidates, legs[0], legs[1], 'quads', 'quad');
@@ -200,13 +205,21 @@ function formatFeelCue(
   addPairedOrSideCandidate(candidates, upper[0], upper[1], 'lats', 'lat');
   addPairedOrSideCandidate(candidates, upper[2], upper[3], 'shoulders', 'shoulder');
 
-  if (trunk[2] >= 0.26) {
-    candidates.push({ label: 'lower back', score: trunk[2] * 0.92 });
+  if (trunk[2] >= 0.28) {
+    candidates.push({ label: 'lower back', score: trunk[2] * 0.9 });
   }
   if (trunk[3] >= 0.26) {
+    let coreLabel = 'core';
+    if (seated01 > 0.5) {
+      coreLabel = 'obliques';
+    } else if (coreFlexMode === 'flex') {
+      coreLabel = 'flexed core';
+    } else if (coreFlexMode === 'brace') {
+      coreLabel = 'braced core';
+    }
     candidates.push({
-      label: seated01 > 0.5 ? 'obliques' : 'core',
-      score: trunk[3] * 0.94,
+      label: coreLabel,
+      score: trunk[3] * 0.98,
     });
   }
 
@@ -229,19 +242,24 @@ function formatFeelCue(
 }
 
 function evaluateCyclingActivation(pose: Pose, crank: number): MuscleActivationProfile {
-  const downR = Vec.clamp(0.28 + 0.72 * Math.max(0, Math.sin(crank)), 0, 1);
-  const downL = Vec.clamp(0.28 + 0.72 * Math.max(0, Math.sin(crank + Math.PI)), 0, 1);
-  const sweepR = Vec.clamp(0.18 + 0.52 * Math.max(0, -Math.cos(crank)), 0, 1);
-  const sweepL = Vec.clamp(0.18 + 0.52 * Math.max(0, -Math.cos(crank + Math.PI)), 0, 1);
-  const standingClimb01 = smoothstep(0.92, 1.04, pose.pelvis[1]);
-  const gluteR = Vec.clamp(downR * (0.76 + 0.24 * standingClimb01), 0, 1);
-  const gluteL = Vec.clamp(downL * (0.76 + 0.24 * standingClimb01), 0, 1);
-  const core = Vec.clamp(0.2 + 0.34 * standingClimb01, 0, 1);
-  const legs: readonly [number, number, number, number] = [downL, downR, sweepL, sweepR];
+  // Sustained high-tension Peloton quad burn across full revolution, surging to 1.0 on downstroke
+  const waveR = 0.5 + 0.5 * Math.sin(crank);
+  const waveL = 0.5 + 0.5 * Math.sin(crank + Math.PI);
+  const quadR = Vec.clamp(0.64 + 0.36 * waveR ** 0.75, 0, 1);
+  const quadL = Vec.clamp(0.64 + 0.36 * waveL ** 0.75, 0, 1);
+  // Seated pelvis is over the saddle (x ≈ -0.20); standing climb shifts pelvis forward over crank (x ≈ +0.02)
+  const standingClimb01 = smoothstep(-0.14, -0.02, pose.pelvis[0]);
+  const sweepR = Vec.clamp(0.12 + 0.14 * Math.max(0, -Math.cos(crank)), 0, 1);
+  const sweepL = Vec.clamp(0.12 + 0.14 * Math.max(0, -Math.cos(crank + Math.PI)), 0, 1);
+  // Keep seated glutes/hams below vermilion threshold so the quads get crisp isolated burn
+  const gluteR = Vec.clamp(0.18 + 0.1 * waveR + 0.28 * standingClimb01 * waveR, 0, 1);
+  const gluteL = Vec.clamp(0.18 + 0.1 * waveL + 0.28 * standingClimb01 * waveL, 0, 1);
+  const core = Vec.clamp(0.24 + 0.28 * standingClimb01, 0, 1);
+  const legs: readonly [number, number, number, number] = [quadL, quadR, sweepL, sweepR];
   const trunk: readonly [number, number, number, number] = [
     gluteL,
     gluteR,
-    0.18 + 0.2 * standingClimb01,
+    0.16 + 0.18 * standingClimb01,
     core,
   ];
   const upper: readonly [number, number, number, number] = [0.1, 0.1, 0.08, 0.08];
@@ -264,8 +282,9 @@ export function evaluateMuscleActivation(
     return evaluateCyclingActivation(pose, bikeProp.crank);
   }
   const basis = computeTorsoBasis(pose);
-  const seated01 = smoothstep(0.34, 0.16, pose.pelvis[1]);
-  const standing01 = 1 - seated01;
+  const handsPlanted01 = smoothstep(0.13, 0.055, Math.max(pose.hand_l[1], pose.hand_r[1]));
+  const seated01 = (1 - handsPlanted01) * smoothstep(0.34, 0.16, pose.pelvis[1]);
+  const standing01 = (1 - seated01) * (1 - handsPlanted01 * 0.88);
   const trunkTilt01 = smoothstep(0.95, 0.34, basis.up[1]);
   const hasProps = Boolean(scene && scene.props.length > 0);
   const propLoad01 = hasProps ? 1 : 0;
@@ -317,9 +336,25 @@ export function evaluateMuscleActivation(
     1,
   );
 
-  // Glutes: hip-snap extension power (swings) + deep knee/hip drive (squats/lunges) + 90/90 hip rotators
+  // Glutes: hip-snap extension power (swings) + deep knee/hip drive (squats/lunges) + top swing lockout
+  const armForwardFloat01 = Math.max(
+    smoothstep(
+      0.25,
+      0.78,
+      Vec.dot(Vec.normalize(Vec.sub(pose.hand_l, pose.shoulder_l)) ?? [0, -1, 0], basis.fwd),
+    ),
+    smoothstep(
+      0.25,
+      0.78,
+      Vec.dot(Vec.normalize(Vec.sub(pose.hand_r, pose.shoulder_r)) ?? [0, -1, 0], basis.fwd),
+    ),
+  );
   const standLockoutSqueeze =
-    standing01 * propLoad01 * (1 - trunkTilt01) * Math.max(armL.overhead01, armR.overhead01) * 0.58;
+    standing01 *
+    propLoad01 *
+    (1 - trunkTilt01) *
+    Math.max(armL.overhead01, armR.overhead01, armForwardFloat01) *
+    0.82;
   const gluteStandL =
     standing01 *
     legL.footGrounded01 *
@@ -341,49 +376,96 @@ export function evaluateMuscleActivation(
   const gluteL = Vec.clamp(gluteStandL + seated01 * (0.28 + 0.68 * legL.seatedLead01), 0, 1);
   const gluteR = Vec.clamp(gluteStandR + seated01 * (0.28 + 0.68 * legR.seatedLead01), 0, 1);
 
-  // Spinal erectors: cantilevered trunk hinge + hip snap surge
+  // Spinal erectors: cantilevered standing trunk hinge + hip snap surge (damped when unilateral row lat dominates)
   const hipSnapPeak = Math.max(legL.hipSnapRate01, legR.hipSnapRate01);
+  const peakRowPull = Math.max(armL.rowPull01, armR.rowPull01);
   const erectors = Vec.clamp(
-    standing01 * (trunkTilt01 * (0.56 + 0.36 * propLoad01) + hipSnapPeak * 0.48),
+    standing01 *
+      (1 - peakRowPull * 0.36) *
+      (trunkTilt01 * (0.52 + 0.32 * propLoad01) + hipSnapPeak * 0.48),
     0,
     1,
   );
 
-  // Anterior & oblique core: overhead anti-extension brace + rotational pelvis-shoulder twist
+  // Core flexing & bracing: floor plank/pike hip-flexion, front-loaded goblet brace, swing top plank & anti-rotation rows
   const hipSpan = Vec.normalize(Vec.sub(pose.hip_r, pose.hip_l)) ?? basis.right;
   const trunkTwist01 = smoothstep(0.06, 0.42, Math.abs(Vec.dot(hipSpan, basis.fwd)));
   const rowAsym01 = Math.abs(armL.rowPull01 - armR.rowPull01);
   const peakOverhead = Math.max(armL.overhead01, armR.overhead01);
+  const pikeFold01 = handsPlanted01 * smoothstep(0.46, 0.72, pose.pelvis[1]);
+  const plankPikeCore01 = handsPlanted01 * (0.84 + 0.16 * pikeFold01);
+
+  const handMid = Vec.lerpVec(pose.hand_l, pose.hand_r, 0.5);
+  const handGap = Vec.length(Vec.sub(pose.hand_r, pose.hand_l));
+  const frontRack01 =
+    propLoad01 *
+    (1 - handsPlanted01) *
+    smoothstep(0.36, 0.16, handGap) *
+    smoothstep(-0.02, 0.12, Vec.dot(Vec.sub(handMid, pose.chest), basis.fwd)) *
+    smoothstep(-0.18, 0.05, handMid[1] - pose.pelvis[1]);
+  const hasBarbell = Boolean(scene?.props.some((item) => item.type === 'barbell'));
+  const squatDepth01 = smoothstep(20, 78, Math.max(legL.kneeFlexDeg, legR.kneeFlexDeg));
+  const gobletCoreBrace01 = Math.max(
+    frontRack01 * (0.44 + 0.5 * squatDepth01),
+    hasBarbell ? standing01 * (0.24 + 0.22 * squatDepth01) : 0,
+  );
+
+  const swingTopPlank01 =
+    standing01 *
+    propLoad01 *
+    (1 - trunkTilt01) *
+    (1 - frontRack01) *
+    Math.max(smoothstep(0.2, 0.65, peakOverhead), smoothstep(0.42, 0.85, armForwardFloat01)) *
+    0.9;
+  const hingeAntiRotCore01 =
+    standing01 * trunkTilt01 * (0.42 + 0.46 * rowAsym01 + 0.12 * propLoad01);
+
   const absObliques = Vec.clamp(
-    peakOverhead * (0.58 + 0.34 * propLoad01) +
-      trunkTwist01 * 0.78 +
-      rowAsym01 * 0.42 +
-      seated01 * 0.46,
+    Math.max(
+      plankPikeCore01,
+      gobletCoreBrace01,
+      swingTopPlank01,
+      hingeAntiRotCore01,
+      peakOverhead * (0.58 + 0.34 * propLoad01) +
+        trunkTwist01 * 0.78 +
+        rowAsym01 * 0.42 +
+        seated01 * 0.46,
+    ),
     0,
     1,
   );
 
-  // Lats: unilateral/bilateral row pull + loaded swing shoulder-packing
+  // Lats & serratus: unilateral/bilateral row pull + loaded swing packing + plank protraction
   const swingLatPack = standing01 * propLoad01 * (0.28 + 0.36 * peakOverhead + 0.24 * trunkTilt01);
+  const plankSerratus = handsPlanted01 * (0.38 + 0.26 * pikeFold01);
   const latL = Vec.clamp(
-    Math.max(armL.rowPull01 * 1.05, swingLatPack * (1 - armR.rowPull01 * 0.5)),
+    Math.max(armL.rowPull01 * 1.05, swingLatPack * (1 - armR.rowPull01 * 0.5), plankSerratus),
     0,
     1,
   );
   const latR = Vec.clamp(
-    Math.max(armR.rowPull01 * 1.05, swingLatPack * (1 - armL.rowPull01 * 0.5)),
+    Math.max(armR.rowPull01 * 1.05, swingLatPack * (1 - armL.rowPull01 * 0.5), plankSerratus),
     0,
     1,
   );
 
-  // Deltoids & arms: overhead elevation/lockout + row biceps/posterior-delt pull
+  // Deltoids & arms: overhead elevation/lockout + supporting row pull + plank/pike shoulder support
+  const plankDelt = handsPlanted01 * (0.48 + 0.28 * pikeFold01);
   const deltArmL = Vec.clamp(
-    Math.max(armL.overhead01 * (0.76 + 0.22 * propLoad01), armL.rowPull01 * 0.92),
+    Math.max(
+      (1 - handsPlanted01 * 0.36) * armL.overhead01 * (0.76 + 0.22 * propLoad01),
+      armL.rowPull01 * 0.74,
+      plankDelt,
+    ),
     0,
     1,
   );
   const deltArmR = Vec.clamp(
-    Math.max(armR.overhead01 * (0.76 + 0.22 * propLoad01), armR.rowPull01 * 0.92),
+    Math.max(
+      (1 - handsPlanted01 * 0.36) * armR.overhead01 * (0.76 + 0.22 * propLoad01),
+      armR.rowPull01 * 0.74,
+      plankDelt,
+    ),
     0,
     1,
   );
@@ -391,11 +473,17 @@ export function evaluateMuscleActivation(
   const legs: readonly [number, number, number, number] = [quadL, quadR, hamL, hamR];
   const trunk: readonly [number, number, number, number] = [gluteL, gluteR, erectors, absObliques];
   const upper: readonly [number, number, number, number] = [latL, latR, deltArmL, deltArmR];
+  let coreFlexMode: 'none' | 'flex' | 'brace' = 'none';
+  if (plankPikeCore01 >= 0.65) {
+    coreFlexMode = pikeFold01 > 0.25 ? 'flex' : 'brace';
+  } else if (absObliques >= 0.52) {
+    coreFlexMode = 'brace';
+  }
 
   return {
     legs,
     trunk,
     upper,
-    feelLabel: formatFeelCue(legs, trunk, upper, seated01),
+    feelLabel: formatFeelCue(legs, trunk, upper, seated01, coreFlexMode),
   };
 }
