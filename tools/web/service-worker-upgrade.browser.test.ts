@@ -13,6 +13,12 @@ test('a waiting build preserves offline chunks in both old tabs until they close
     fetch(request) {
       const path = new URL(request.url).pathname;
       const headers = { 'Cache-Control': 'no-store' };
+      if (path === '/health') {
+        return Response.json({ ok: true }, { headers });
+      }
+      if (['/sync', '/api/workout/catalog', '/media/motions/squat'].includes(path)) {
+        return new Response('Unauthorized', { headers, status: 401 });
+      }
       if (path === '/sw.js') {
         return new Response(
           ServiceWorker.serviceWorkerSource(
@@ -79,6 +85,13 @@ test('a waiting build preserves offline chunks in both old tabs until they close
     await next.reload();
     expect(await next.evaluate(() => document.body.textContent)).toBe('Build 2');
     expect(await next.evaluate(() => caches.keys())).toEqual(['build-2']);
+    // Direct navigations must reach the Worker even with a warm app shell.
+    for (const path of ['/sync', '/api/workout/catalog', '/media/motions/squat']) {
+      const protectedRoute = await next.goto(new URL(path, server.url).href);
+      expect(protectedRoute?.status()).toBe(401);
+    }
+    const health = await next.goto(new URL('/health', server.url).href);
+    expect(await health?.json()).toEqual({ ok: true });
   } finally {
     await browser.close();
     await server.stop(true);

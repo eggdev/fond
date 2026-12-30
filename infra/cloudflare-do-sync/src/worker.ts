@@ -91,9 +91,10 @@ function jsonResponse(
     status,
     headers: {
       'content-type': 'application/json; charset=utf-8',
-      'cache-control': 'no-store',
       ...corsHeadersFor(request),
       ...extraHeaders,
+      // A private browser cache can outlive logout and bypass the next session check.
+      'cache-control': 'no-store',
     },
   });
 }
@@ -249,16 +250,12 @@ async function handleWorkoutApi(
         blockKinds: catalog.blockKinds,
         positionTransitions: catalog.positionTransitions,
       },
-      200,
-      { 'cache-control': 'private, max-age=300' },
     );
   }
 
   if (pathname === '/api/workout/base-poses' && request.method === 'GET') {
     const catalog = await loadR2FitnessCatalog(env.FOND_DATA);
-    return jsonResponse(request, catalog.basePoses, 200, {
-      'cache-control': 'private, max-age=3600',
-    });
+    return jsonResponse(request, catalog.basePoses);
   }
 
   if (pathname.startsWith('/api/workout/motion/') && (request.method === 'GET' || request.method === 'HEAD')) {
@@ -286,14 +283,12 @@ async function handleWorkoutApi(
         status: 200,
         headers: {
           'content-type': 'application/json; charset=utf-8',
-          'cache-control': 'private, max-age=3600',
+          'cache-control': 'no-store',
           ...corsHeadersFor(request),
         },
       });
     }
-    return jsonResponse(request, result.motion, 200, {
-      'cache-control': 'private, max-age=3600',
-    });
+    return jsonResponse(request, result.motion);
   }
 
   if (pathname === '/api/workout/generate' && request.method === 'POST') {
@@ -899,16 +894,13 @@ export default {
           status: 200,
           headers: {
             'content-type': 'application/json; charset=utf-8',
-            'cache-control': 'private, max-age=300',
+            'cache-control': 'no-store',
             etag: object.etag,
             ...corsHeadersFor(request),
           },
         });
       }
-      return jsonResponse(request, stripped, 200, {
-        'cache-control': 'private, max-age=300',
-        etag: object.etag,
-      });
+      return jsonResponse(request, stripped, 200, { etag: object.etag });
     }
 
     return jsonResponse(request, { error: 'Not Found' }, 404);

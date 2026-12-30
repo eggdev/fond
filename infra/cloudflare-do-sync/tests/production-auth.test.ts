@@ -62,7 +62,11 @@ describe('production Worker household boundary', () => {
     const { send, register, selected } = deployment();
     const { cookie, household } = await register();
     const headers = { cookie };
-    expect((await send('/media/motions/squat', { headers })).status).toBe(200);
+    for (const method of ['GET', 'HEAD']) {
+      const media = await send('/media/motions/squat', { method, headers });
+      expect(media.status).toBe(200);
+      expect(media.headers.get('cache-control')).toBe('no-store');
+    }
     expect((await send('/sync?householdId=' + household, { headers })).status).toBe(426);
     expect(selected.at(-1)).toBe(household);
     expect((await send('/sync', { headers: { cookie: cookie + 'x' } })).status).toBe(401);
