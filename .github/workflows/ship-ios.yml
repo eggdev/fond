@@ -1,0 +1,232 @@
+# Ships and verifies the iOS app after CI deploys a commit of main.
+# Validates the iOS runtime fingerprint, exports deterministic iOS + Android
+# production JS bundles and compiles Maestro native flows on Spark, and—when a
+# macOS release runner (`vars.MACOS_RUNNER`, e.g. `dev-hub`) is configured and
+# no TestFlight build exists for the current runtime fingerprint—builds and
+# uploads a signed IPA to TestFlight serialized under `ios-build`.
+# See docs/contributing/setup/native.md and docs/contributing/setup/releases.md.
+name: Ship iOS
+
+on:
+  workflow_dispatch:
+    inputs:
+      commit:
+        description: The commit to ship. Only bot release and tracker commits may follow it on main.
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+env:
+  CI: 1
+  # A jq test of the compare of the commit with main: true when the commit is
+  # the head of main, or only bot release and tracker commits follow it.
+  LATEST_ON_MAIN: >-
+    .status == "identical" or (.status == "ahead" and .total_commits <= 5 and all(.commits[];
+    .commit.author.email == "41898282+github-actions[bot]@users.noreply.github.com" and
+    (.commit.message | test("^chore\\((release|tracker)\\): "))))
+
+jobs:
+  # Resolves the native runtime fingerprint (`@expo/fingerprint`) and checks
+  # whether `ios-runtime/<runtime>` already has a TestFlight build.
+  decide:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ${{ fromJSON(vars.LINUX_RUNNER || '"ubuntu-24.04"') }}
+    timeout-minutes: 15
+    outputs:
+      ship: ${{ steps.head.outputs.ship }}
+      runtime: ${{ steps.runtime.outputs.runtime }}
+      built: ${{ steps.runtime.outputs.built }}
+      native_changed: ${{ steps.runtime.outputs.native_changed }}
+      macos_configured: ${{ steps.runtime.outputs.macos_configured }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      COMMIT: ${{ inputs.commit }}
+      MACOS_RUNNER_VAR: ${{ vars.MACOS_RUNNER }}
+    steps:
+      - name: Check that the commit is the latest of main
+        id: head
+        run: |
+          if ! printf '%s' "$COMMIT" | grep -Eq '^[0-9a-f]{40}$'; then
+            echo "::error title=Commit::\"$COMMIT\" is not a full commit SHA."
+            exit 1
+          fi
+          if [ "$(gh api "repos/$GITHUB_REPOSITORY/compare/$COMMIT...main" --jq "$LATEST_ON_MAIN")" = true ]; then
+            echo "ship=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "$COMMIT is not the latest commit of main. The run of a later merge ships it." >> "$GITHUB_STEP_SUMMARY"
+            echo "ship=false" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: steps.head.outputs.ship == 'true'
+        with:
+          ref: ${{ inputs.commit }}
+          persist-credentials: false
+          fetch-depth: 2
+      - uses: jdx/mise-action@6be3c7ed4c21d4f76b208d351d95aac273ebb76d # v5.2.4
+        if: steps.head.outputs.ship == 'true'
+        with:
+          cache: ${{ runner.environment != 'self-hosted' }}
+      - run: bun install --frozen-lockfile
+        if: steps.head.outputs.ship == 'true'
+      - name: Resolve and validate the iOS runtime fingerprint
+        id: runtime
+        if: steps.head.outputs.ship == 'true'
+        run: |
+          recorded="$(jq -r '.ios.hash // empty' apps/native/native-fingerprint.json)"
+          runtime="$(cd apps/native && bun -e 'const tool = await import(Bun.resolveSync("@expo/fingerprint", process.cwd())); const fp = await tool.createFingerprintAsync(process.cwd(), { platforms: ["ios"] }); console.log(fp.hash)')"
+          if ! printf '%s' "$runtime" | grep -Eq '^[0-9a-f]{40}$'; then
+            echo "::error title=Runtime version::@expo/fingerprint gave \"$runtime\", not a 40-character SHA."
+            exit 1
+          fi
+          if [ "$runtime" != "$recorded" ]; then
+            echo "::error title=Fingerprint drift::apps/native/native-fingerprint.json records $recorded, but live iOS native inputs hash to $runtime."
+            exit 1
+          fi
+          native_changed=false
+          if git rev-parse --verify --quiet "${COMMIT}^1" >/dev/null; then
+            if git diff --name-only "${COMMIT}^1" "$COMMIT" | grep -Eq '^(package\.json|bun\.lock|patches/|packages/[^/]+/(ios|android)/|apps/native/(ios/|android/|modules/|app\.json|app\.config\.|eas\.json|package\.json|fingerprint\.config\.|native-fingerprint\.json))'; then
+              native_changed=true
+            fi
+          fi
+          macos_configured=false
+          if [ -n "$MACOS_RUNNER_VAR" ] && printf '%s' "$MACOS_RUNNER_VAR" | jq -ce . >/dev/null 2>&1; then
+            macos_configured=true
+          fi
+          if gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/ios-runtime/$runtime" --silent 2>/dev/null; then
+            built=true
+            echo "Runtime $runtime already has a TestFlight build tag." >> "$GITHUB_STEP_SUMMARY"
+          else
+            built=false
+            echo "Runtime $runtime has no TestFlight build tag yet (native_changed=$native_changed, macos_configured=$macos_configured)." >> "$GITHUB_STEP_SUMMARY"
+          fi
+          {
+            echo "runtime=$runtime"
+            echo "built=$built"
+            echo "native_changed=$native_changed"
+            echo "macos_configured=$macos_configured"
+          } >> "$GITHUB_OUTPUT"
+
+  # Deterministic production native JS bundle (iOS + Android) and Maestro flow
+  # verification on Spark so every Ship iOS run executes real native verification.
+  verify:
+    needs: decide
+    if: needs.decide.outputs.ship == 'true'
+    runs-on: ${{ fromJSON(vars.LINUX_RUNNER || '"ubuntu-24.04"') }}
+    timeout-minutes: 15
+    outputs:
+      verified: ${{ steps.bundle.outputs.verified }}
+    env:
+      EXPO_PUBLIC_API_ORIGIN: https://fond.eggdev.workers.dev
+      EXPO_PUBLIC_BUILD_COMMIT: ${{ inputs.commit }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.commit }}
+          persist-credentials: false
+      - uses: jdx/mise-action@6be3c7ed4c21d4f76b208d351d95aac273ebb76d # v5.2.4
+        with:
+          cache: ${{ runner.environment != 'self-hosted' }}
+      - run: bun install --frozen-lockfile
+      - name: Verify iOS + Android production JS bundles and Maestro flows
+        id: bundle
+        run: |
+          bun tools/native/check-native-bundle.ts --require-work --verify-maestro
+          echo "verified=true" >> "$GITHUB_OUTPUT"
+
+  # Serialized local EAS + Fastlane TestFlight build on dev-hub when MACOS_RUNNER
+  # is configured on the repository and this runtime fingerprint has no build yet.
+  build:
+    needs: [decide, verify]
+    if: >-
+      needs.decide.outputs.ship == 'true' &&
+      needs.decide.outputs.built == 'false' &&
+      needs.decide.outputs.macos_configured == 'true'
+    runs-on: ${{ fromJSON(vars.MACOS_RUNNER || '["self-hosted","macOS","ARM64"]') }}
+    timeout-minutes: 120
+    permissions:
+      contents: write
+    concurrency:
+      group: ios-build
+      cancel-in-progress: false
+    outputs:
+      made: ${{ steps.again.outputs.made }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      COMMIT: ${{ inputs.commit }}
+      RUNTIME: ${{ needs.decide.outputs.runtime }}
+      EXPO_PUBLIC_API_ORIGIN: https://fond.eggdev.workers.dev
+      EXPO_PUBLIC_BUILD_COMMIT: ${{ inputs.commit }}
+    steps:
+      - name: Check for a build of this runtime again
+        id: again
+        run: |
+          if gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/ios-runtime/$RUNTIME" --silent 2>/dev/null; then
+            echo "made=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "made=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: steps.again.outputs.made == 'true'
+        with:
+          ref: ${{ inputs.commit }}
+          persist-credentials: false
+      - uses: jdx/mise-action@6be3c7ed4c21d4f76b208d351d95aac273ebb76d # v5.2.4
+        if: steps.again.outputs.made == 'true'
+        with:
+          cache: ${{ runner.environment != 'self-hosted' }}
+      - run: bun install --frozen-lockfile
+        if: steps.again.outputs.made == 'true'
+      - name: Build signed IPA locally
+        if: steps.again.outputs.made == 'true'
+        run: bash apps/native/scripts/testflight-local.sh build
+      - name: Upload IPA to TestFlight
+        if: steps.again.outputs.made == 'true'
+        run: bash apps/native/scripts/testflight-local.sh upload
+      - name: Record the build of this runtime
+        if: steps.again.outputs.made == 'true'
+        run: |
+          gh api -X POST "repos/$GITHUB_REPOSITORY/git/refs" \
+            -f ref="refs/tags/ios-runtime/$RUNTIME" -f sha="$COMMIT" --silent
+          echo "Uploaded runtime $RUNTIME from $COMMIT to TestFlight." >> "$GITHUB_STEP_SUMMARY"
+      - name: Clean temporary IPA artifacts
+        if: always() && steps.again.outputs.made == 'true'
+        run: rm -rf apps/native/tmp
+
+  # Fail-closed Zero-Work Guard: refuses to succeed if `decide` failed, or if
+  # `ship == 'true'` ran without completing deterministic native bundle + Maestro
+  # verification (and TestFlight build when `MACOS_RUNNER` is configured).
+  zero-work-guard:
+    if: always()
+    needs: [decide, verify, build]
+    runs-on: ${{ fromJSON(vars.LINUX_RUNNER || '"ubuntu-24.04"') }}
+    timeout-minutes: 5
+    env:
+      DECIDE_RESULT: ${{ needs.decide.result }}
+      SHIP: ${{ needs.decide.outputs.ship }}
+      BUILT: ${{ needs.decide.outputs.built }}
+      MACOS_CONFIGURED: ${{ needs.decide.outputs.macos_configured }}
+      VERIFY_RESULT: ${{ needs.verify.result }}
+      VERIFIED: ${{ needs.verify.outputs.verified }}
+      BUILD_RESULT: ${{ needs.build.result }}
+    steps:
+      - name: Enforce fail-closed Zero-Work Guard
+        run: |
+          if [ "$DECIDE_RESULT" != "success" ]; then
+            echo "::error title=Zero-Work Guard::decide job did not succeed ($DECIDE_RESULT)."
+            exit 1
+          fi
+          if [ "$SHIP" != "true" ]; then
+            echo "Superseded commit; newer main run owns shipping."
+            exit 0
+          fi
+          if [ "$VERIFY_RESULT" != "success" ] || [ "$VERIFIED" != "true" ]; then
+            echo "::error title=Zero-Work Guard::Native bundle + Maestro verification did not complete ($VERIFY_RESULT, verified=$VERIFIED)."
+            exit 1
+          fi
+          if [ "$MACOS_CONFIGURED" = "true" ] && [ "$BUILT" = "false" ] && [ "$BUILD_RESULT" != "success" ]; then
+            echo "::error title=Zero-Work Guard::macOS TestFlight build failed or did not run ($BUILD_RESULT)."
+            exit 1
+          fi
+          echo "Ship iOS Zero-Work Guard passed."

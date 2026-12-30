@@ -1,14 +1,5 @@
 const child = Bun.spawn(
-  [
-    'bun',
-    'x',
-    '--no-install',
-    'expo',
-    'start',
-    '--dev-client',
-    '--port',
-    process.env.PORT ?? '8081',
-  ],
+  ['bun', 'x', '--no-install', 'expo', 'start', '--port', process.env.PORT ?? '8081'],
   {
     cwd: new URL('..', import.meta.url).pathname,
     env: {

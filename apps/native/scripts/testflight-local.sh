@@ -36,6 +36,8 @@ do_build() {
   TMP_BIN="$(mktemp -d)"
   ln -s /usr/bin/rsync "${TMP_BIN}/rsync"
   export PATH="${TMP_BIN}:${PATH}"
+  export NODE_ENV=production
+  export EAS_BUILD_PROFILE="${PROFILE}"
   export EXPO_PUBLIC_API_ORIGIN="${EXPO_PUBLIC_API_ORIGIN:-https://fond.eggdev.workers.dev}"
   export FOND_API_ORIGIN="${EXPO_PUBLIC_API_ORIGIN}"
   echo "==> Preparing Apple-ID-free local signing credentials (${APP_IDENTIFIER})"

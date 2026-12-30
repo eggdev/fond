@@ -20,6 +20,7 @@
     "check": "bun tools/validate.ts --quick",
     "dev": "bun tools/dev.ts",
     "native:build": "bun tools/native/build.ts",
+    "native:check-bundle": "bun tools/native/check-native-bundle.ts",
     "native:preflight": "bun tools/native/preflight.ts",
     "journey": "bun tools/journeys/run.ts",
     "verify": "bun tools/journeys/verify.ts",
