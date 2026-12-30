@@ -16,6 +16,7 @@
     "docs/contributing/architecture/primitives.yaml",
     "tools/lint/**",
     "tools/check-*.ts",
+    "tools/platform-parity-diff.ts",
     "tools/file-size-budgets.json",
     "tools/dependency-overrides.yaml",
     "tools/copy-rules.yaml",
@@ -133,6 +134,7 @@
     ".clutch/design-system.json": "tools/check-design-system.ts generates it from the components and their metadata, and fails in CI when it differs. It sets no rule of its own: the metadata it copies is a guardrail.",
     "packages/sync/runtime/pool.ts": "Exempted by path in tools/lint/determinism-policy.mjs as the client sync pool clock/id default owner; not read as a rule file.",
     "packages/sync/runtime/tools.server.ts": "Exempted by path in tools/lint/determinism-policy.mjs as the server sync command clock/id default owner; not read as a rule file.",
-    "packages/design-system/ui/theme-roles.json": "tools/design-tokens.ts generates it from theme.css, and check-design-tokens fails when it differs. It sets no rule of its own: theme.css is a guardrail."
+    "packages/design-system/ui/theme-roles.json": "tools/design-tokens.ts generates it from theme.css, and check-design-tokens fails when it differs. It sets no rule of its own: theme.css is a guardrail.",
+    ".git": "check-platform-parity and platform-parity-diff check whether a temp directory is a git repo before running git diff. It sets no rule."
   }
 }

@@ -647,6 +647,13 @@
           "command": "bun tools/check-proofs.ts --manifest-only"
         },
         "cache": false
+      },
+      "check-platform-parity": {
+        "executor": "nx:run-commands",
+        "options": {
+          "command": "bun tools/check-platform-parity.ts"
+        },
+        "cache": false
       }
     }
   }
