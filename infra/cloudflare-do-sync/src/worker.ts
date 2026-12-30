@@ -708,6 +708,7 @@ export class FondHouseholdSyncDO {
       const tag = request.headers.get(SESSION_TAG_HEADER);
       if (tag) {
         for (const socket of this.ctx.getWebSockets?.(tag) ?? []) {
+          await (await this.bridgePromise)?.handleClose(socket);
           socket.close?.(4401, 'Signed out');
         }
       }

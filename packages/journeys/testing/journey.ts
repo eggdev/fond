@@ -296,15 +296,16 @@ export function journey(
     const core = file !== undefined && Measure.coreOf(readFileSync(file, 'utf-8')) !== null;
     const annotation = file === undefined ? [] : [{ type: 'journey-file', description: file }];
     test(title, { annotation }, async ({ page, browser, baseURL }) => {
+      const download = verifyDownload ? page.waitForEvent('download') : undefined;
       const run = runSteps(steps, {
         core,
         first: page,
         browser,
         ...(baseURL === undefined ? {} : { baseURL }),
       });
-      if (verifyDownload) {
-        const [download] = await Promise.all([page.waitForEvent('download'), run]);
-        await verifyDownload(new Uint8Array(readFileSync(await download.path())));
+      if (verifyDownload && download) {
+        const [archive] = await Promise.all([download, run]);
+        await verifyDownload(new Uint8Array(readFileSync(await archive.path())));
       } else {
         await run;
       }

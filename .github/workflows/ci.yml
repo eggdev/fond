@@ -266,6 +266,7 @@ jobs:
           bun tools/journeys/run.ts --all
           bun tools/check-primitives-proof.ts
         env:
+          JOURNEY_WORKERS: '2'
           PORTLESS_STATE_DIR: ${{ runner.temp }}/clutch-portless
       - name: Keep the traces of a failed journey
         if: failure()
