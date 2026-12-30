@@ -22,7 +22,12 @@ test('a waiting build preserves offline chunks in both old tabs until they close
           { headers: { ...headers, 'Content-Type': 'text/javascript' } },
         );
       }
-      if (path === '/' || path === '/index.html') {
+      // Workers Static Assets canonicalizes /index.html to /. A redirected
+      // cached response cannot satisfy a navigation on the next visit.
+      if (path === '/index.html') {
+        return Response.redirect(new URL('/', request.url), 307);
+      }
+      if (path === '/') {
         return new Response(
           `<script>window.buildVersion=${version};navigator.serviceWorker.register('/sw.js')</script>Build ${version}`,
           { headers: { ...headers, 'Content-Type': 'text/html' } },
@@ -41,6 +46,7 @@ test('a waiting build preserves offline chunks in both old tabs until they close
     await one.goto(server.url.href);
     await one.evaluate(() => navigator.serviceWorker.ready);
     await one.reload();
+    expect(await one.evaluate(() => document.body.textContent)).toBe('Build 1');
     const two = await context.newPage();
     await two.goto(server.url.href);
     version = 2;

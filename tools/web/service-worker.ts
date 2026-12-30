@@ -115,7 +115,9 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
   if (event.request.method !== 'GET' || url.origin !== location.origin) return;
-  const key = event.request.mode === 'navigate' ? pageFor(urls, url.pathname) : url.pathname;
+  const page = event.request.mode === 'navigate' ? pageFor(urls, url.pathname) : url.pathname;
+  // Cloudflare redirects /index.html to /. A navigation needs the direct response.
+  const key = page === '/index.html' && urls.includes('/') ? '/' : page;
   if (!urls.includes(key)) return;
   event.respondWith(caches.open(cacheName).then((cache) => cache.match(key)).then((cached) => cached ?? fetch(event.request)));
 });
