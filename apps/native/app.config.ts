@@ -19,11 +19,36 @@ const devAppTransportSecurity = {
  * subdomains (`api.<project>.localhost`); production builds strip ATS
  * exceptions so TestFlight and App Store submissions enforce HTTPS-only transport.
  */
+const localhostOrigin = /^https?:\/\/(?:[^/]+\.)?localhost(?::\d+)?(?:\/|$)/u;
+
+/**
+ * Whether `Info.plist` keeps local networking and `localhost` HTTP exceptions.
+ *
+ * Simulator Debug builds and local Release simulator builds targeting a
+ * `localhost` / `*.localhost` dev origin need ATS exceptions so React Native's
+ * `RCTBundleURLProvider` and local sync sockets can reach Metro and the local
+ * API over HTTP. Production App Store / TestFlight builds strip ATS exceptions
+ * so distributed binaries enforce HTTPS-only transport.
+ */
+function allowsLocalTransport(apiOrigin: string): boolean {
+  if (process.env['EAS_BUILD_PROFILE'] === 'production') {
+    return false;
+  }
+  if (process.env['APP_VARIANT'] === 'development') {
+    return true;
+  }
+  if (process.env['NODE_ENV'] === 'production') {
+    return localhostOrigin.test(apiOrigin);
+  }
+  return true;
+}
+
 export default function appConfig({ config }: ConfigContext): ExpoConfig {
   const development = process.env['APP_VARIANT'] === 'development';
   const { NSAppTransportSecurity: _ignoredAts, ...baseInfoPlist } = config.ios?.infoPlist ?? {};
   const apiOrigin =
     process.env['FOND_API_ORIGIN'] ?? process.env['EXPO_PUBLIC_API_ORIGIN'] ?? defaultApiOrigin;
+  const localTransport = allowsLocalTransport(apiOrigin);
 
   return {
     ...config,
@@ -48,7 +73,7 @@ export default function appConfig({ config }: ConfigContext): ExpoConfig {
       infoPlist: {
         ...baseInfoPlist,
         ITSAppUsesNonExemptEncryption: false,
-        ...(development ? { NSAppTransportSecurity: devAppTransportSecurity } : {}),
+        ...(localTransport ? { NSAppTransportSecurity: devAppTransportSecurity } : {}),
       },
     },
     android: {

@@ -123,6 +123,20 @@ else
     echo "The prebuild of apps/$app wrote no iOS workspace, so there is nothing to build." >&2
     exit 1
   fi
+  # React Native 0.88.1 drops `packagerScheme` (hardcoding `nil` -> `http://`)
+  # in `+[RCTBundleURLProvider jsBundleURLForBundleRoot:packagerHost:packagerScheme:...]`,
+  # breaking HTTPS dev-proxy bundle URLs even after `/status` succeeds.
+  provider="../../node_modules/react-native/React/Base/RCTBundleURLProvider.mm"
+  if [ -f "$provider" ]; then
+    mise exec -- bun -e '
+      const file = process.argv[1];
+      const src = await Bun.file(file).text();
+      const broken = "                     packagerScheme:(NSString *)scheme\n                          enableDev:(BOOL)enableDev\n                 enableMinification:(BOOL)enableMinification\n                    inlineSourceMap:(BOOL)inlineSourceMap\n                        modulesOnly:(BOOL)modulesOnly\n                          runModule:(BOOL)runModule\n{\n  return [self jsBundleURLForBundleRoot:bundleRoot\n                           packagerHost:packagerHost\n                         packagerScheme:nil";
+      if (src.includes(broken)) {
+        await Bun.write(file, src.replace(broken, broken.replace("packagerScheme:nil", "packagerScheme:scheme")));
+      }
+    ' "$provider"
+  fi
   # Sign to Run Locally: an ad hoc signature with no team and no profile. The
   # build links the simulated entitlements into the binary, so the keychain
   # works. An unsigned app has none.

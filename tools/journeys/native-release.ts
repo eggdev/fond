@@ -1,8 +1,10 @@
+import { readFileSync } from 'node:fs';
 import path from 'node:path';
 
 import * as Apps from '@tools/apps';
 import * as Dev from '@tools/dev';
 import * as DevProxy from '@tools/dev-proxy';
+import * as Journeys from '@tools/journeys/journeys';
 import { nativeMain } from '@tools/journeys/native';
 import * as Build from '@tools/native/build';
 import * as BuildMachine from '@tools/native/build-machine';
@@ -14,7 +16,22 @@ export type ReleaseOptions = {
   readonly up?: typeof DevProxy.isUp;
   /** The device port of the build machine. It defaults to the setting. */
   readonly port?: number;
+  /** Explicit native journey ID to run; defaults to the repository's first native journey. */
+  readonly journey?: string;
 };
+
+function defaultReleaseJourney(root: string): string {
+  const first = Journeys.journeys(root).find((item) => {
+    if (item.platform !== 'native') {
+      return false;
+    }
+    const header = Journeys.headerOf(readFileSync(path.join(root, item.file), 'utf-8'));
+    return (
+      Journeys.fieldOf(header, 'Actor and platform')?.toLowerCase().includes('native') ?? false
+    );
+  });
+  return first?.id ?? 'workout-open';
+}
 
 /**
  * Verify an embedded iOS bundle against the owned API with Metro unavailable.
@@ -57,7 +74,7 @@ export async function nativeRelease(root: string, options: ReleaseOptions = {}) 
   if (built !== 0) {
     return built;
   }
-  return run(root, 'ios', { journey: 'notes-sync' });
+  return run(root, 'ios', { journey: options.journey ?? defaultReleaseJourney(root) });
 }
 
 if (import.meta.main) {

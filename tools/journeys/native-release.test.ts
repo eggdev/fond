@@ -30,5 +30,5 @@ test('the release build embeds the API at the device port, and the health check 
   expect(new URL(api ?? '').port).not.toBe('11355');
   const origin = builds[0]?.[builds[0].indexOf('--api-origin') + 1];
   expect(origin).toBe(`${new URL(api ?? '').protocol}//${new URL(api ?? '').hostname}:11355`);
-  expect(runs).toEqual(['notes-sync']);
+  expect(runs).toEqual(['workout-open']);
 });

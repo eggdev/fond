@@ -84,6 +84,15 @@ jobs:
         run: |
           bunx tsc -p infra/cloudflare-do-sync
           bun test ./infra/cloudflare-do-sync/tests/production-auth.test.ts ./infra/cloudflare-do-sync/tests/do-*.test.ts
+      - name: Check native iOS and Android JS bundles
+        env:
+          CHECK_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = "pull_request" ]; then
+            bun tools/native/check-native-bundle.ts --changed --require-work --verify-maestro
+          else
+            bun tools/native/check-native-bundle.ts --require-work --verify-maestro
+          fi
       - name: Check changed seams on Spark
         if: runner.environment == 'self-hosted'
         env:
@@ -389,3 +398,18 @@ jobs:
           done
           echo "::error title=Deploy verification failed::https://fond.eggdev.workers.dev/health did not report SHA $EXPECTED_SHA"
           exit 1
+
+  # After deploy succeeds on main, start Ship iOS for the deployed commit.
+  # See docs/contributing/setup/native.md.
+  ios:
+    needs: [route, deploy]
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ${{ fromJSON(needs.route.outputs.runner) }}
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    steps:
+      - name: Start Ship iOS
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run ship-ios.yml --repo "$GITHUB_REPOSITORY" --ref main -f commit="$GITHUB_SHA"
