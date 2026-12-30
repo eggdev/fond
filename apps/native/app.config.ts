@@ -1,6 +1,6 @@
 import type { ConfigContext, ExpoConfig } from 'expo/config';
 
-const defaultApiOrigin = 'https://fond-v2.eggdev.workers.dev';
+const defaultApiOrigin = 'https://fond.eggdev.workers.dev';
 
 const devAppTransportSecurity = {
   NSAllowsLocalNetworking: true,
@@ -13,7 +13,7 @@ const devAppTransportSecurity = {
 };
 
 /**
- * Expo configuration for Fond V2 (`dev.eggdev.fond`, version `2.0.0`, build `14`).
+ * Expo configuration for Fond (`dev.eggdev.fond`, version `2.0.0`, build `14`).
  *
  * Development builds allow local networking and plain HTTP to `localhost`
  * subdomains (`api.<project>.localhost`); production builds strip ATS

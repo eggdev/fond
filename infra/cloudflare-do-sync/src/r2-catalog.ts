@@ -1,5 +1,5 @@
 /**
- * Strictly sanitized R2 catalog & motion loader for Fond v2 Cloudflare Worker.
+ * Strictly sanitized R2 catalog & motion loader for Fond Cloudflare Worker.
  *
  * Only reads from the dedicated sanitized prefix (`v2/sanitized/`).
  * Private/raw prefixes (`sources/`, `mobility-bundle`, `sugarwod-catalyst`,

@@ -15,9 +15,8 @@ import os
 import pathlib
 import sys
 import time
-import urllib.error
+import http.client
 import urllib.parse
-import urllib.request
 
 import jwt
 
@@ -38,21 +37,24 @@ def asc_token(api_key: dict) -> str:
 
 
 def asc_request(token: str, method: str, path: str, payload: dict | None = None) -> dict:
-    url = f"https://api.appstoreconnect.apple.com/v1/{path.lstrip('/')}"
+    target = f"/v1/{path.lstrip('/')}"
     headers = {"Authorization": f"Bearer {token}", "Content-Type": "application/json"}
     data = json.dumps(payload).encode() if payload is not None else None
     for attempt in range(3):
-        req = urllib.request.Request(url, data=data, headers=headers, method=method)
+        conn = http.client.HTTPSConnection("api.appstoreconnect.apple.com", timeout=30)
         try:
-            with urllib.request.urlopen(req) as resp:
-                raw = resp.read()
-                return json.loads(raw) if raw else {}
-        except urllib.error.HTTPError as err:
-            detail = err.read().decode("utf-8", "replace")
-            if err.code in (401, 429, 500, 502, 503, 504) and attempt < 2:
-                time.sleep(1.5 * (attempt + 1))
-                continue
-            raise RuntimeError(f"ASC {method} {path} failed ({err.code}): {detail}") from None
+            conn.request(method, target, body=data, headers=headers)
+            resp = conn.getresponse()
+            raw = resp.read()
+        finally:
+            conn.close()
+        if 200 <= resp.status < 300:
+            return json.loads(raw) if raw else {}
+        detail = raw.decode("utf-8", "replace")
+        if resp.status in (401, 429, 500, 502, 503, 504) and attempt < 2:
+            time.sleep(1.5 * (attempt + 1))
+            continue
+        raise RuntimeError(f"ASC {method} {path} failed ({resp.status}): {detail}")
     raise RuntimeError(f"ASC {method} {path} failed after retries")
 
 

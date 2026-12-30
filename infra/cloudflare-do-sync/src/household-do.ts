@@ -244,7 +244,7 @@ function forwardRequestWithAuth(request: Request, auth: HouseholdAuthContext): R
 }
 
 /**
- * Builds the Cloudflare Worker `fetch` handler for Fond v2's household-scoped
+ * Builds the Cloudflare Worker `fetch` handler for Fond's household-scoped
  * sync backend, private R2 sanitized motion endpoint, and static asset fallback.
  */
 export function createHouseholdWorkerHandler(

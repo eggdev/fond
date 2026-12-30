@@ -1,5 +1,5 @@
 /**
- * Bundled SQLite DDL statements for Fond v2 inside Cloudflare Durable Objects.
+ * Bundled SQLite DDL statements for Fond inside Cloudflare Durable Objects.
  *
  * Mirrors:
  * - packages/sync/repo/migrations/0001_init.sql

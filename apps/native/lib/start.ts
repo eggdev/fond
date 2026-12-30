@@ -13,7 +13,7 @@ import { randomUUID } from 'expo-crypto';
 import { packages } from '@/lib/packages';
 import { syncUrl } from '@/lib/server';
 
-const defaultProductionOrigin = 'https://fond-v2.eggdev.workers.dev';
+const defaultProductionOrigin = 'https://fond.eggdev.workers.dev';
 
 const connectionReady = Effect.callback<null>((resume) => {
   let task: ReturnType<typeof setTimeout> | undefined;

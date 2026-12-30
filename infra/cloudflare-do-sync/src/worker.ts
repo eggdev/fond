@@ -1,5 +1,5 @@
 /**
- * Production Cloudflare Worker + Durable Object entrypoint for Fond V2.
+ * Production Cloudflare Worker + Durable Object entrypoint for Fond.
  *
  * Serves:
  * - `GET /health`
@@ -771,11 +771,16 @@ export default {
     const { pathname } = url;
 
     if (pathname === '/health' && (request.method === 'GET' || request.method === 'HEAD')) {
+      const revision =
+        typeof env['BUILD_COMMIT'] === 'string' && env['BUILD_COMMIT'].length > 0
+          ? env['BUILD_COMMIT']
+          : undefined;
       return jsonResponse(request, {
         ok: true,
         access: 'sign-in',
-        service: 'fond-v2',
+        service: 'fond',
         version: '2.0.0',
+        ...(revision ? { revision } : {}),
         runtime: 'cloudflare-workers-do-sqlite',
       });
     }
