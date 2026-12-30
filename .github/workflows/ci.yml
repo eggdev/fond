@@ -209,8 +209,12 @@ jobs:
           fi
 
   # Require an execution record on phone, tablet and desktop for every web journey.
-  journeys:
+  journey-tests:
     needs: [route]
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2]
     runs-on: ${{ fromJSON(needs.route.outputs.runner) }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -218,6 +222,7 @@ jobs:
           persist-credentials: false
       - uses: jdx/mise-action@6be3c7ed4c21d4f76b208d351d95aac273ebb76d # v5.2.4
         with:
+          install_args: bun node
           cache: ${{ runner.environment != 'self-hosted' }}
       - name: Cache Bun packages
         if: env.ACT != 'true' && runner.environment != 'self-hosted'
@@ -241,18 +246,10 @@ jobs:
       - name: Install Chromium and WebKit
         env:
           CI_RUNNER: ${{ runner.environment }}
-          PLAYWRIGHT_VERSION: ${{ steps.playwright.outputs.version }}
         run: |
-          # Check the exact revisions in the mounted cache and the libraries in the image.
-          if [ "$CI_RUNNER" = self-hosted ] && node -e '
-            const fs = require("node:fs");
-            const { chromium, webkit } = require("playwright-core");
-            if (require("playwright-core/package.json").version !== process.env.PLAYWRIGHT_VERSION) process.exit(1);
-            for (const browser of [chromium, webkit]) {
-              fs.accessSync(browser.executablePath(), fs.constants.X_OK);
-            }
-          ' && bunx playwright install-deps --dry-run chromium webkit; then
-            # Playwright also checks the headless shell and FFmpeg.
+          # Spark's runner image supplies the OS libraries. Playwright checks
+          # revisions in the mounted browser cache, including the headless shell.
+          if [ "$CI_RUNNER" = self-hosted ]; then
             bunx playwright install chromium webkit
           else
             bunx playwright install --with-deps chromium webkit
@@ -260,19 +257,21 @@ jobs:
       # Each test that needs a real Chromium: the page scripts of the journey kit, the
       # service-worker upgrade test and each local database of the object pool.
       - name: Run the browser tests
+        if: matrix.shard == 2
         run: git ls-files -- 'packages/*.browser.test.ts' 'tools/**/*.browser.test.ts' | sed 's#^#./#' | xargs -r bun test
-      - name: Run every journey and verify invariant coverage
+      - name: Run the assigned journeys and verify invariant coverage
         run: |
           bun tools/journeys/run.ts --all
           bun tools/check-primitives-proof.ts
         env:
+          JOURNEY_SHARD: ${{ matrix.shard }}
           JOURNEY_WORKERS: '2'
           PORTLESS_STATE_DIR: ${{ runner.temp }}/clutch-portless
       - name: Keep the traces of a failed journey
         if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: journey-traces
+          name: journey-traces-${{ matrix.shard }}
           path: test-results/journeys
           if-no-files-found: ignore
       # One JSON file for each journey: layout shift, clicks and keys, axe
@@ -282,21 +281,31 @@ jobs:
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: journey-measures-web
+          name: journey-measures-web-${{ matrix.shard }}
           path: test-results/journeys/measures
           if-no-files-found: error
           retention-days: 14
-      # Each screenshot that `snap` took, at its baseline path. `bun run visual
-      # pull <pr>` copies the changed ones into the baselines. See
+      # Keep changed screenshots at their baseline paths. See
       # docs/contributing/setup/verification.md#screenshots.
       - name: Keep the screenshots
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: visual-screenshots
+          name: visual-screenshots-${{ matrix.shard }}
           path: test-results/visual
           if-no-files-found: ignore
           retention-days: 14
+
+  # One required status for both shards. A failed or skipped matrix must fail it.
+  journeys:
+    if: always()
+    needs: [route, journey-tests]
+    runs-on: ${{ fromJSON(needs.route.outputs.runner || '"ubuntu-24.04"') }}
+    steps:
+      - name: Require all journey shards
+        env:
+          RESULT: ${{ needs.journey-tests.result }}
+        run: test "$RESULT" = success
 
   # Which platforms the change reaches, by the reach rule in
   # tools/journeys/reach.ts. No job runs a native journey for now: an agent
@@ -318,6 +327,7 @@ jobs:
           fetch-depth: 0
       - uses: jdx/mise-action@6be3c7ed4c21d4f76b208d351d95aac273ebb76d # v5.2.4
         with:
+          install_args: bun node
           cache: ${{ runner.environment != 'self-hosted' }}
       - run: bun install --frozen-lockfile
       - name: Compute the reach

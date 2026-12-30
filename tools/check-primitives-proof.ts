@@ -6,16 +6,24 @@ import type { DeviceRun } from '@tools/journeys/measures';
 import * as ImportPolicyMjs from '@tools/lint/import-policy.mjs';
 
 /** Check actual browser attempts, including the feature file that produced them. */
-export function proofProblems(root: string): string[] {
+export function proofProblems(root: string, shard?: string): string[] {
   const invariants: { id: string; journey: string }[] =
     ImportPolicyMjs.readRegistry(root)?.invariants ?? [];
   if (invariants.length === 0) {
     return ['No invariants registered in primitives.yaml.'];
   }
   const web = Journeys.journeys(root).filter((item) => item.platform === 'web');
+  const selected = new Set(Journeys.webShard(web, shard));
+  if (selected.size === 0) {
+    return ['No web journeys selected.'];
+  }
   const errors: string[] = [];
   for (const { id, journey } of invariants) {
     const spec = web.find((item) => item.id === journey);
+    // An unknown spec must fail on both runners.
+    if (spec && !selected.has(spec)) {
+      continue;
+    }
     const file = path.join(root, 'test-results/journeys/measures', `${journey}.json`);
     if (!spec || !existsSync(file)) {
       errors.push(`${id}: missing web spec or measures for ${journey}.`);
@@ -50,11 +58,11 @@ export function proofProblems(root: string): string[] {
 }
 
 if (import.meta.main) {
-  const errors = proofProblems(process.cwd());
+  const errors = proofProblems(process.cwd(), process.env['JOURNEY_SHARD']);
   if (errors.length > 0) {
     console.error(errors.join('\n'));
     process.exitCode = 1;
   } else {
-    console.log('All registered invariants passed on every web device.');
+    console.log('The selected journeys passed their registered invariants on every web device.');
   }
 }

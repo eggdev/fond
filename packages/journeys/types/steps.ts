@@ -59,6 +59,7 @@ export type Step = Common &
     | { readonly do: 'see'; readonly target: Target; readonly within?: number }
     | { readonly do: 'gone'; readonly target: Target }
     | { readonly do: 'offline'; readonly offline: boolean }
+    | { readonly do: 'clock'; readonly paused: boolean }
     | { readonly do: 'advance'; readonly ms: number }
     | {
         readonly do: 'tool';

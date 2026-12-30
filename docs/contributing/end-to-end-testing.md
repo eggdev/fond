@@ -164,7 +164,7 @@ its message.
 
 The measures read the top document only. A click or a layout shift inside an
 iframe, such as a payment or captcha frame, is not counted. A native try has only its result and its time. CI keeps the web files as the
-`journey-measures-web` artifact.
+`journey-measures-web-1` and `journey-measures-web-2` artifacts.
 
 ## Agent and pool
 
@@ -414,8 +414,7 @@ records such as `Note`, commands such as `notes/create`, or loads such as
 prove the behavior.
 
 `journey --all` fails if any feature with web screens lacks a web journey,
-even when another feature has one. A repository without web screens and
-without web journeys passes with an explicit notice that nothing ran.
+even when another feature has one. An empty suite or shard fails the required check.
 Journey discovery supplies registration; `verification.json` can select a
 flow for retained evidence, but does not need to repeat every journey command.
 
@@ -423,10 +422,9 @@ flow for retained evidence, but does not need to repeat every journey command.
 
 A new project or screenshot has no baseline yet. Run the journey locally to
 inspect its shots in `test-results/visual/`. Push the PR. CI compares the
-shots and fails on a missing baseline. It then keeps `visual-screenshots` in the
-local CI logs of the PR's head commit. Run `mise exec -- bun run visual pull <pr>`
-on the machine that runs local CI to unzip those CI shots into
-`features/<feature>/journeys/__screenshots__/`. Inspect each PNG, commit it,
+shots and fails on a missing baseline. Download `visual-screenshots-1` or
+`visual-screenshots-2` from that run and match the images to the corresponding
+`features/<feature>/journeys/__screenshots__/` paths. Inspect each PNG, commit it,
 and push again. CI confirms the baseline. Use this same process for the
 WebKit phone shots when switching engines. Baselines come from CI so the
 rendering environment stays consistent; the first failed comparison is an

@@ -27,3 +27,16 @@ test('all device attempts must match the registered spec', async () => {
   runs[0]?.attempts.pop();
   expect(await check()).toEqual(['paid: pay has no passing attempt on Phone.']);
 });
+
+test('a missing journey cannot disappear between the two CI shards', async () => {
+  const files = {
+    ...spec,
+    'features/pay/journeys/tax.journey.ts': '',
+    [registry]: 'invariants: [{id: paid, journey: missing}]',
+  };
+  for (const shard of ['1', '2']) {
+    expect(await inRepo(files, (root) => proofProblems(root, shard))).toEqual([
+      'paid: missing web spec or measures for missing.',
+    ]);
+  }
+});

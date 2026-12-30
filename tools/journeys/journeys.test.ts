@@ -31,3 +31,16 @@ test('the core outcomes match the outcomes and failure states of the catalog', (
   }
   expect(states).toEqual(Journeys.coreFailureStates);
 });
+
+test('both CI shards together run every web spec exactly once in independent checkouts', () => {
+  const web = ['c', 'b', 'a'].map((id) => ({
+    id,
+    feature: 'example',
+    file: `${id}.journey.ts`,
+    platform: 'web' as const,
+  }));
+  expect(Journeys.webShard(web)).toEqual(web);
+  expect(Journeys.webShard(web, '1').map((item) => item.id)).toEqual(['a', 'c']);
+  expect(Journeys.webShard(web.toReversed(), '2').map((item) => item.id)).toEqual(['b']);
+  expect(() => Journeys.webShard(web, '3')).toThrow('JOURNEY_SHARD');
+});

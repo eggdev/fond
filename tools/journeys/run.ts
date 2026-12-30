@@ -225,9 +225,14 @@ export function collect(root: string, selected: ReadonlyArray<Journey>, dir: str
 }
 
 /** The journeys that `id` selects: one by its ID, or each web journey for `--all` and `--hunt`. */
-function select(all: ReadonlyArray<Journey>, id: string | undefined): Journey[] | string {
+function select(
+  all: ReadonlyArray<Journey>,
+  id: string | undefined,
+  shard?: string,
+): Journey[] | string {
   if (id === '--production' || id === '--hunt' || id === '--all') {
-    return all.filter((item) => item.platform === 'web');
+    const web = all.filter((item) => item.platform === 'web');
+    return id === '--all' ? Journeys.webShard(web, shard) : web;
   }
   const journey = all.find((item) => item.id === id);
   if (journey === undefined) {
@@ -307,7 +312,7 @@ export async function main(
   productionUrl?: string,
   repeat?: number,
 ): Promise<number> {
-  const found = select(Journeys.journeys(root), id);
+  const found = select(Journeys.journeys(root), id, sink.env['JOURNEY_SHARD']);
   if (typeof found === 'string') {
     sink.error(found);
     return 1;

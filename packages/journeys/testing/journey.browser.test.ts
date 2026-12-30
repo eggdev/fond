@@ -58,6 +58,18 @@ test('advance moves the clock of the device past a timer of the page, with no wa
   expect(took).toBeLessThan(15_000);
 }, 30_000);
 
+test('a user can pause browser time around an interaction and resume timers', async () => {
+  const took = await run([
+    Steps.open('/'),
+    Steps.pauseClock(true),
+    Steps.see(Steps.text('Waiting')),
+    Steps.pauseClock(false),
+    Steps.advance(minute),
+    Steps.see(Steps.text('The minute passed')),
+  ]);
+  expect(took).toBeLessThan(15_000);
+}, 30_000);
+
 test('a journey with no clock step runs on real time, so the timer does not fire', async () => {
   let message = '';
   try {
