@@ -364,7 +364,8 @@ jobs:
         if: steps.config.outputs.ready == 'true'
       - name: Build web bundle
         if: steps.config.outputs.ready == 'true'
-        run: bun --cwd apps/web run build:web
+        working-directory: apps/web
+        run: bun run build:web
       - name: Deploy Cloudflare Worker
         if: steps.config.outputs.ready == 'true'
         run: bunx --yes wrangler@4 deploy --config infra/cloudflare-do-sync/wrangler.jsonc --var "BUILD_COMMIT:${GITHUB_SHA}"
