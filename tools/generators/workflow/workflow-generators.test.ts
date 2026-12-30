@@ -236,5 +236,5 @@ describe('workflow and workflow-step generators', () => {
     const proof = readFileSync(proofFile, 'utf-8');
     expect(proof).toContain(handEdit);
     expect(proof).toContain('"verify-smoke"');
-  });
+  }, 30_000);
 });

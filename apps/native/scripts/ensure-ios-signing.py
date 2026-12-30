@@ -15,10 +15,10 @@ import os
 import pathlib
 import sys
 import time
-import http.client
 import urllib.parse
 
 import jwt
+import requests
 
 
 def asc_token(api_key: dict) -> str:
@@ -37,24 +37,16 @@ def asc_token(api_key: dict) -> str:
 
 
 def asc_request(token: str, method: str, path: str, payload: dict | None = None) -> dict:
-    target = f"/v1/{path.lstrip('/')}"
+    url = f"https://api.appstoreconnect.apple.com/v1/{path.lstrip('/')}"
     headers = {"Authorization": f"Bearer {token}", "Content-Type": "application/json"}
-    data = json.dumps(payload).encode() if payload is not None else None
     for attempt in range(3):
-        conn = http.client.HTTPSConnection("api.appstoreconnect.apple.com", timeout=30)
-        try:
-            conn.request(method, target, body=data, headers=headers)
-            resp = conn.getresponse()
-            raw = resp.read()
-        finally:
-            conn.close()
-        if 200 <= resp.status < 300:
-            return json.loads(raw) if raw else {}
-        detail = raw.decode("utf-8", "replace")
-        if resp.status in (401, 429, 500, 502, 503, 504) and attempt < 2:
+        resp = requests.request(method, url, json=payload, headers=headers, timeout=30)
+        if 200 <= resp.status_code < 300:
+            return resp.json() if resp.content else {}
+        if resp.status_code in (401, 429, 500, 502, 503, 504) and attempt < 2:
             time.sleep(1.5 * (attempt + 1))
             continue
-        raise RuntimeError(f"ASC {method} {path} failed ({resp.status}): {detail}")
+        raise RuntimeError(f"ASC {method} {path} failed ({resp.status_code}): {resp.text}")
     raise RuntimeError(f"ASC {method} {path} failed after retries")
 
 

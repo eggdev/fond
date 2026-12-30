@@ -22,6 +22,7 @@ export const signIn = Journey.journey(
   [
     Steps.open('/'),
     Steps.see(Steps.link('Sign up')),
+    Steps.see(Steps.button('Start workout'), { within: 10_000 }),
     Steps.shot('landing'),
     Steps.tap(Steps.link('Sign up')),
     Steps.see(Steps.heading('Create account', 1)),

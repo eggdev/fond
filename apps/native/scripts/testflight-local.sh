@@ -39,7 +39,7 @@ do_build() {
   export EXPO_PUBLIC_API_ORIGIN="${EXPO_PUBLIC_API_ORIGIN:-https://fond.eggdev.workers.dev}"
   export FOND_API_ORIGIN="${EXPO_PUBLIC_API_ORIGIN}"
   echo "==> Preparing Apple-ID-free local signing credentials (${APP_IDENTIFIER})"
-  uv run --with pyjwt --with cryptography python3 "${APP_DIR}/scripts/ensure-ios-signing.py" \
+  uv run --with pyjwt --with cryptography --with requests python3 "${APP_DIR}/scripts/ensure-ios-signing.py" \
     --app-dir "${APP_DIR}" \
     --bundle-id "${APP_IDENTIFIER}"
   echo "==> Building ${APP_IDENTIFIER} (${PROFILE}, api=${EXPO_PUBLIC_API_ORIGIN}) -> ${IPA_PATH}"

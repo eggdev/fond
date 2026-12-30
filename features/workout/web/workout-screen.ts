@@ -34,7 +34,10 @@ export const WorkoutScreen = Html.component(WorkoutModel.workoutDefinition)
         .attr('tabindex', '-1')
         .onMount(WorkoutMount.revealView({ mode: model.viewMode }))
         .children(
-          renderActiveWebView(h, model, derived),
+          h.div
+            .key(model.viewMode)
+            .class('w-full min-w-0')
+            .children(renderActiveWebView(h, model, derived)),
           model.quickActionsOpen && webQuickActionsModal(h, model, derived, identityMessage),
         );
     },
