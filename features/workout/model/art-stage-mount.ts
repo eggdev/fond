@@ -93,10 +93,7 @@ export const artStageCanvasMount = Mount.make(
       const retry = stageRoot?.querySelector<HTMLElement>('[data-stage-retry]');
       const textEl = stageRoot?.querySelector('[data-stage-telemetry-line]');
       const fillEl = stageRoot?.querySelector<HTMLElement>('[data-stage-phase-fill]');
-      const calloutWrap = stageRoot?.querySelector<HTMLElement>('[data-stage-callout-wrap]');
-      const calloutLine = stageRoot?.querySelector<SVGPathElement>('[data-stage-callout-line]');
-      const calloutDot = stageRoot?.querySelector<SVGCircleElement>('[data-stage-callout-dot]');
-      const calloutLabel = stageRoot?.querySelector<HTMLElement>('[data-stage-callout-label]');
+
       const silPaths = stageRoot
         ? [...stageRoot.querySelectorAll<SVGPathElement>('[data-stage-muscle-sil]')]
         : [];
@@ -124,28 +121,8 @@ export const artStageCanvasMount = Mount.make(
         }
       };
 
-      const syncCallout = (leader: ScreenCalloutLeader | null) => {
-        if (!calloutWrap || !calloutLine || !calloutDot || !calloutLabel) {
-          return;
-        }
-        if (!leader) {
-          calloutWrap.hidden = true;
-          return;
-        }
-        calloutWrap.hidden = false;
-        const ax = leader.anchorX.toFixed(1);
-        const ay = leader.anchorY.toFixed(1);
-        const ex = leader.elbowX.toFixed(1);
-        const ey = leader.elbowY.toFixed(1);
-        const endX = leader.endX.toFixed(1);
-        calloutLine.setAttribute('d', `M ${ax} ${ay} L ${ex} ${ey} L ${endX} ${ey}`);
-        calloutDot.setAttribute('cx', ax);
-        calloutDot.setAttribute('cy', ay);
-        if (calloutLabel.textContent !== leader.label) {
-          calloutLabel.textContent = leader.label;
-        }
-        calloutLabel.style.transform = `translate3d(${leader.labelX.toFixed(1)}px, ${leader.labelY.toFixed(1)}px, 0)`;
-      };
+      const syncCallout = (leader: ScreenCalloutLeader | null) =>
+        StageCanvas.syncCalloutLeader(stageRoot, leader);
 
       const syncHudTelemetry = ({ text, progress }: ReturnType<typeof StageCanvas.formReadout>) => {
         if (textEl && textEl.textContent !== text) {
@@ -298,8 +275,7 @@ export const artStageCanvasMount = Mount.make(
             rafId = null;
             return;
           }
-          if (win.matchMedia?.('(prefers-reduced-motion: reduce)').matches === true) {
-            view = { ...view, reduced: true };
+          if (StageCanvas.isReducedMotion(win)) {
             startLoop();
             return;
           }

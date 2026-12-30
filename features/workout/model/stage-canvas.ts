@@ -1,4 +1,5 @@
 import type { MotionClip } from '@repo/workout/types/mannequin-core';
+import type { ScreenCalloutLeader } from '@repo/workout/ui/art-stage-mesh-props';
 import type { MovementPhaseSnapshot } from '@repo/workout/ui/art-stage-motion';
 import type { Effect } from 'effect';
 import { Stream } from 'effect';
@@ -74,6 +75,10 @@ export function resize(node: HTMLCanvasElement, dpr: number) {
   return { width, height };
 }
 
+export function isReducedMotion(win: Window | null | undefined): boolean {
+  return win?.matchMedia?.('(prefers-reduced-motion: reduce)').matches === true;
+}
+
 export function observe(
   node: HTMLCanvasElement,
   {
@@ -120,4 +125,34 @@ export function observe(
     doc.removeEventListener('visibilitychange', restart);
     reduced?.removeEventListener('change', restart);
   };
+}
+
+export function syncCalloutLeader(
+  stageRoot: Element | null | undefined,
+  leader: ScreenCalloutLeader | null,
+) {
+  const wrap = stageRoot?.querySelector<HTMLElement>('[data-stage-callout-wrap]');
+  const line = stageRoot?.querySelector<SVGPathElement>('[data-stage-callout-line]');
+  const dot = stageRoot?.querySelector<SVGCircleElement>('[data-stage-callout-dot]');
+  const label = stageRoot?.querySelector<HTMLElement>('[data-stage-callout-label]');
+  if (!wrap || !line || !dot || !label) {
+    return;
+  }
+  if (!leader) {
+    wrap.hidden = true;
+    return;
+  }
+  wrap.hidden = false;
+  const ax = leader.anchorX.toFixed(1);
+  const ay = leader.anchorY.toFixed(1);
+  const ex = leader.elbowX.toFixed(1);
+  const ey = leader.elbowY.toFixed(1);
+  const endX = leader.endX.toFixed(1);
+  line.setAttribute('d', `M ${ax} ${ay} L ${ex} ${ey} L ${endX} ${ey}`);
+  dot.setAttribute('cx', ax);
+  dot.setAttribute('cy', ay);
+  if (label.textContent !== leader.label) {
+    label.textContent = leader.label;
+  }
+  label.style.transform = `translate3d(${leader.labelX.toFixed(1)}px, ${leader.labelY.toFixed(1)}px, 0)`;
 }
