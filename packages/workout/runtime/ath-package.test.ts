@@ -236,30 +236,44 @@ test('buildAthPackage passes official Rust/WASM validation via both server core 
 
 test('exported Fond package restores cleanly into official ath CLI database and round-trips back', async () => {
   const built = makeSampleExport();
-  const athBin = realpathSync(path.resolve(process.cwd(), 'node_modules/.bin/ath'));
+  const emulate = process.platform === 'linux' && process.arch === 'arm64';
+  const runtime = path.resolve('.state/ath-linux-arm64/usr');
+  const athBin = emulate
+    ? path.join(runtime, 'bin/qemu-x86_64')
+    : realpathSync(path.resolve('node_modules/.bin/ath'));
+  const prefix = emulate
+    ? [
+        '-L',
+        path.join(runtime, 'x86_64-linux-gnu'),
+        path.resolve('node_modules/athleticstandard/native/linux-x64/ath'),
+      ]
+    : [];
   const baseTmp = realpathSync(tmpdir());
   const workDir = mkdtempSync(path.join(baseTmp, 'fond-ath-cli-'));
   chmodSync(workDir, 0o700);
 
   try {
     const pkgOutDir = path.join(workDir, 'pkg-out');
-    execFileSync(athBin, ['init', '--yes', '--empty'], { cwd: workDir, stdio: 'pipe' });
+    execFileSync(athBin, [...prefix, 'init', '--yes', '--empty'], { cwd: workDir, stdio: 'pipe' });
 
     const inFolder = mkdtempSync(path.join(workDir, 'pkg-in-'));
     chmodSync(inFolder, 0o700);
     writeFileSync(path.join(inFolder, 'athlete.ath.json'), built.athleteJsonText);
     writeFileSync(path.join(inFolder, 'export-manifest.json'), built.manifestJsonText);
 
-    const importOut = execFileSync(athBin, ['import', inFolder, '--yes'], {
+    const importOut = execFileSync(athBin, [...prefix, 'import', inFolder, '--yes'], {
       cwd: workDir,
       encoding: 'utf-8',
     });
     expect(importOut).toContain('restored package');
 
-    const checkOut = execFileSync(athBin, ['check'], { cwd: workDir, encoding: 'utf-8' });
+    const checkOut = execFileSync(athBin, [...prefix, 'check'], {
+      cwd: workDir,
+      encoding: 'utf-8',
+    });
     expect(checkOut).toContain('valid Athletic Standard 3.2.0 database');
 
-    execFileSync(athBin, ['export', pkgOutDir], { cwd: workDir, stdio: 'pipe' });
+    execFileSync(athBin, [...prefix, 'export', pkgOutDir], { cwd: workDir, stdio: 'pipe' });
     const reExportedJson = readFileSync(path.join(pkgOutDir, 'athlete.ath.json'), 'utf-8');
     const reImported = await AthImport.parseAthPackageImport(reExportedJson);
     expect(reImported.ok).toBe(true);

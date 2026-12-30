@@ -28,7 +28,7 @@ import type { Platform } from '@tools/native/device-host';
  * A journey runs once on each device, with no retry, so a failed run fails.
  * Each journey writes its measures file.
  * `--all` fails when any feature with web screens lacks a web journey.
- * With no web screens or journeys it passes and says nothing ran. `--native <ios|android>` runs each native journey
+ * An empty selection fails. `--native <ios|android>` runs each native journey
  * on the device that `AGENT_DEVICE` names. `--hunt <count>` is the nightly
  * flake hunt: it runs each web journey `count` times on each device with no
  * retry, and prints the first-run failures of each journey. It passes when
@@ -67,12 +67,12 @@ function noJourneyNotice(sink: Sink) {
   const link = guideLink(sink.env);
   sink.log('No web journey exists yet. Nothing ran.');
   sink.log(
-    `::warning title=No journey ran::No web journey exists yet, so this check tested nothing. Add one at features/<feature>/journeys/<id>.journey.ts. See ${link}`,
+    `::error title=No journey ran::No web journey exists yet, so this check tested nothing. Add one at features/<feature>/journeys/<id>.journey.ts. See ${link}`,
   );
   if (sink.env['GITHUB_STEP_SUMMARY']) {
     appendFileSync(
       sink.env['GITHUB_STEP_SUMMARY'],
-      `**No journey ran.** The journeys check passed with nothing to run. Add a web journey at \`features/<feature>/journeys/<id>.journey.ts\`. See [end-to-end testing](${link}).\n`,
+      `**No journey ran.** The journeys check failed with nothing to run. Add a web journey at \`features/<feature>/journeys/<id>.journey.ts\`. See [end-to-end testing](${link}).\n`,
     );
   }
 }
@@ -338,7 +338,7 @@ export async function main(
   }
   if (selected.length === 0) {
     noJourneyNotice(sink);
-    return 0;
+    return 1;
   }
   const web = webAppOf(root);
   if (typeof web === 'string') {

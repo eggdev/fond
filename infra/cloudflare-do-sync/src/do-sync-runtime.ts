@@ -41,24 +41,14 @@ import type { FromClientEncoded, FromServerEncoded } from 'effect/rpc/RpcMessage
 import type { DurableObjectStateLike, WebSocketLike } from './do-sql-storage.ts';
 import { layerDatabaseFromDo } from './do-sqlite-client.ts';
 import { layerDoWake } from './do-wake.ts';
-import { INTERNAL_HOUSEHOLD_HEADER, INTERNAL_USER_HEADER } from './household-do.ts';
 import { applyFondDoSchema } from './migrations-sql.ts';
 
-export interface HibernatedSocketAttachment {
-  readonly clientId: number;
-  readonly householdId: string;
-  readonly userId: string;
-}
-
-export interface CloudflareWebSocket extends WebSocketLike {
-  serializeAttachment?(value: unknown): void;
-  deserializeAttachment?(): unknown;
-}
+export type CloudflareWebSocket = WebSocketLike;
 
 interface AttachedSocket {
   readonly id: number;
   readonly ws: CloudflareWebSocket;
-  readonly headers: ReadonlyArray<[string, string]>;
+  readonly actor: Actor;
   readonly parser: RpcSerialization.Parser;
 }
 
@@ -79,7 +69,6 @@ export interface DoSyncBridge {
   readonly attachSocket: (
     ws: CloudflareWebSocket,
     actor: Actor,
-    existingClientId?: number,
   ) => number;
   readonly handleMessage: (ws: CloudflareWebSocket, raw: string | ArrayBuffer) => Promise<void>;
   readonly handleClose: (ws: CloudflareWebSocket) => Promise<void>;
@@ -149,12 +138,11 @@ export async function createDoSyncBridge(ctx: DurableObjectStateLike): Promise<D
       const services = yield* Effect.context<Database | SyncGroups>();
       const syncGroups = yield* SyncGroups;
 
-      const actorFromHeaders = (
-        headers: Readonly<globalThis.Record<string, string>>,
-      ): Actor => ({
-        organizationId: headers[INTERNAL_HOUSEHOLD_HEADER] ?? 'household-fond',
-        userId: headers[INTERNAL_USER_HEADER] ?? 'local-athlete',
-      });
+      const actorOf = (id: number): Actor => {
+        const socket = socketsById.get(id);
+        if (!socket) throw new Error('Sync request without an authenticated socket');
+        return socket.actor;
+      };
 
       const requests = new Map<number, Deferred.Deferred<Queue.Queue<LoadRequest>>>();
       const requestsOf = (id: number) =>
@@ -177,7 +165,7 @@ export async function createDoSyncBridge(ctx: DurableObjectStateLike): Promise<D
         );
 
       return {
-        Push: ({ transactions }, { client, headers }) =>
+        Push: ({ transactions }, { client }) =>
           Effect.gen(function* () {
             if (transactions.length > Protocol.transactionsPerPush) {
               return yield* Effect.die(
@@ -186,7 +174,7 @@ export async function createDoSyncBridge(ctx: DurableObjectStateLike): Promise<D
                 ),
               );
             }
-            const actor = actorFromHeaders(headers);
+            const actor = actorOf(client.id);
             const outcomes: Outcome[] = [];
             for (const transaction of transactions) {
               const outcome = yield* pushOne(transaction, actor).pipe(
@@ -209,10 +197,10 @@ export async function createDoSyncBridge(ctx: DurableObjectStateLike): Promise<D
             return outcomes;
           }),
 
-        Pull: ({ lastSyncId, groups, contract, pages }, { client, headers }) =>
+        Pull: ({ lastSyncId, groups, contract, pages }, { client }) =>
           Stream.unwrap(
             Effect.gen(function* () {
-              const actor = actorFromHeaders(headers);
+              const actor = actorOf(client.id);
               if (contract !== undefined && contract !== MANIFEST_DIGEST) {
                 yield* Effect.logInfo('Client connected with older contract digest').pipe(
                   Effect.annotateLogs({ client: contract, server: MANIFEST_DIGEST }),
@@ -269,9 +257,9 @@ export async function createDoSyncBridge(ctx: DurableObjectStateLike): Promise<D
             }),
           ),
 
-        Load: ({ group, pages }, { client, headers }) =>
+        Load: ({ group, pages }, { client }) =>
           Effect.gen(function* () {
-            const actor = actorFromHeaders(headers);
+            const actor = actorOf(client.id);
             const allowed = yield* syncGroups.groupsFor(actor).pipe(Effect.orDie);
             if (![...allowed.eager, ...allowed.lazy].includes(group)) {
               return yield* new GroupNotAllowed({ group });
@@ -307,23 +295,16 @@ export async function createDoSyncBridge(ctx: DurableObjectStateLike): Promise<D
   const attachSocket = (
     ws: CloudflareWebSocket,
     actor: Actor,
-    existingClientId?: number,
   ): number => {
     const known = idBySocket.get(ws);
     if (known !== undefined && socketsById.has(known)) {
       return known;
     }
-    const id = existingClientId ?? nextClientId++;
-    if (id >= nextClientId) {
-      nextClientId = id + 1;
-    }
+    const id = nextClientId++;
     const attached: AttachedSocket = {
       id,
       ws,
-      headers: [
-        [INTERNAL_HOUSEHOLD_HEADER, actor.organizationId],
-        [INTERNAL_USER_HEADER, actor.userId],
-      ],
+      actor,
       parser: serialization.makeUnsafe(),
     };
     socketsById.set(id, attached);
@@ -336,19 +317,6 @@ export async function createDoSyncBridge(ctx: DurableObjectStateLike): Promise<D
     const existingId = idBySocket.get(ws);
     if (existingId !== undefined) {
       return socketsById.get(existingId);
-    }
-    const attachment = ws.deserializeAttachment?.() as Partial<HibernatedSocketAttachment> | null;
-    if (
-      attachment &&
-      typeof attachment.householdId === 'string' &&
-      typeof attachment.userId === 'string'
-    ) {
-      const id = attachSocket(
-        ws,
-        { organizationId: attachment.householdId, userId: attachment.userId },
-        typeof attachment.clientId === 'number' ? attachment.clientId : undefined,
-      );
-      return socketsById.get(id);
     }
     return undefined;
   };
@@ -374,20 +342,7 @@ export async function createDoSyncBridge(ctx: DurableObjectStateLike): Promise<D
     await runtime.runPromise(
       Effect.forEach(
         decoded,
-        (message) => {
-          if (message._tag === 'Request') {
-            const existingHeaders = message.headers ?? [];
-            const mergedHeaders: Array<[string, string]> = [
-              ...attached.headers.map(([k, v]): [string, string] => [k, v]),
-              ...existingHeaders.map(([k, v]): [string, string] => [k, v]),
-            ];
-            return writeRequest(attached.id, {
-              ...message,
-              headers: mergedHeaders,
-            });
-          }
-          return writeRequest(attached.id, message);
-        },
+        (message) => writeRequest(attached.id, message),
         { discard: true },
       ),
     );

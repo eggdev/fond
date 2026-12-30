@@ -148,3 +148,30 @@ test('the babysit-pr skill keeps its contract, its decisions, its caps and its p
   // It reaches every project, so it names no Clutch-only file, issue or PR.
   expect(text).not.toMatch(/\.clutch\/PLAN\.md|\bCL-\d{3}\b|#\d{2,}\b/u);
 });
+
+test('a verification guide may only document the shared executor and four-section features', () => {
+  using files = fixture();
+  const executor = skill(files.root, 'verify');
+  writeFileSync(
+    path.join(executor, 'verification.json'),
+    JSON.stringify({
+      schemaVersion: 1,
+      generatedBy: 'setup-verification',
+      flows: { example: {} },
+    }),
+  );
+  const guide = skill(files.root, 'verify-fond');
+  writeFileSync(path.join(guide, 'SKILL.md'), '.agents/skills/verify/verification.json', {
+    flag: 'a',
+  });
+  const page = path.join(guide, 'example.md');
+  writeFileSync(page, '## Gotchas');
+  expect(checkSkills(files.root)).toHaveLength(1);
+  writeFileSync(
+    page,
+    '## Sub-features\n## How to get to it (user POV)\n## Driving it with verify-fond\n## Gotchas',
+  );
+  expect(checkSkills(files.root)).toEqual([]);
+  writeFileSync(path.join(guide, 'run.sh'), 'exit 0');
+  expect(checkSkills(files.root)).toHaveLength(1);
+});

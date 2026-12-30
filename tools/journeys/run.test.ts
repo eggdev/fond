@@ -53,7 +53,7 @@ function capture(env: Sink['env']) {
   return { sink, lines };
 }
 
-test('with no web journey, --all exits 0 and warns, and the step summary names the guide', async () => {
+test('with no web journey, --all exits 1 and reports an error, and the step summary names the guide', async () => {
   await inRepo(
     {
       'package.json': JSON.stringify({ name: 'shop' }),
@@ -66,12 +66,12 @@ test('with no web journey, --all exits 0 and warns, and the step summary names t
         GITHUB_REPOSITORY: 'eggdev/neighborhood',
         GITHUB_SHA: 'abc123',
       });
-      expect(await Run.main(root, '--all', sink)).toBe(0);
+      expect(await Run.main(root, '--all', sink)).toBe(1);
       const link =
         'https://github.com/eggdev/neighborhood/blob/abc123/docs/contributing/end-to-end-testing.md';
       expect(lines).toEqual([
         'No web journey exists yet. Nothing ran.',
-        `::warning title=No journey ran::No web journey exists yet, so this check tested nothing. Add one at features/<feature>/journeys/<id>.journey.ts. See ${link}`,
+        `::error title=No journey ran::No web journey exists yet, so this check tested nothing. Add one at features/<feature>/journeys/<id>.journey.ts. See ${link}`,
       ]);
       expect(await Bun.file(summary).text()).toContain(
         `Add a web journey at \`features/<feature>/journeys/<id>.journey.ts\`. See [end-to-end testing](${link}).`,

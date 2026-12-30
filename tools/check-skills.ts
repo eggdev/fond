@@ -23,6 +23,36 @@ function checkVerifyConfiguration(folder: string): string[] {
   return [];
 }
 
+// Product guidance may index the shared executor, but cannot ship another
+// executable, config or symlink. Check the feature map as part of discovery.
+function isVerificationGuide(folder: string, source: string): boolean {
+  const executor = path.join(folder, '../verify');
+  if (
+    !source.includes('.agents/skills/verify/verification.json') ||
+    checkVerifyConfiguration(executor).length > 0
+  ) {
+    return false;
+  }
+  const files = readdirSync(folder, { recursive: true, withFileTypes: true });
+  if (files.some((file) => !file.isDirectory() && (!file.isFile() || !file.name.endsWith('.md')))) {
+    return false;
+  }
+  const pages = files.filter((file) => file.isFile() && file.name !== 'SKILL.md');
+  const expected = [
+    '## Sub-features',
+    '## How to get to it (user POV)',
+    '## Driving it with verify-fond',
+    '## Gotchas',
+  ];
+  return (
+    pages.length > 0 &&
+    pages.every((file) => {
+      const page = readFileSync(path.join(file.parentPath, file.name), 'utf-8');
+      return page.match(/^## .+$/gmu)?.join('\n') === expected.join('\n');
+    })
+  );
+}
+
 export function checkSkills(root: string): string[] {
   const directory = path.join(root, '.agents/skills');
   const errors: string[] = [];
@@ -59,7 +89,7 @@ export function checkSkills(root: string): string[] {
     ) {
       errors.push(`${entry.name}: frontmatter must name its directory and describe its trigger`);
     }
-    if (entry.name.startsWith('verify-')) {
+    if (entry.name.startsWith('verify-') && !isVerificationGuide(folder, source)) {
       errors.push(
         `${entry.name}: use the single project-local verify executor from setup-verification`,
       );

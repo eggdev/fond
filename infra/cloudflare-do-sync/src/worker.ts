@@ -18,6 +18,7 @@ import * as LibraryParse from '../../../packages/workout/service/library-parse.t
 import * as Planner from '../../../packages/workout/service/planner.ts';
 import * as Playback from '../../../packages/workout/service/playback.ts';
 import * as HeartRateTypes from '../../../packages/workout/types/heart-rate.ts';
+import type { RecentSessionSummary } from '../../../packages/workout/types/heart-rate-scheduler.ts';
 import type { RecentVitalDay } from '../../../packages/workout/types/heart-rate.ts';
 import * as WorkoutTypes from '../../../packages/workout/types/workout.ts';
 import type {
@@ -32,7 +33,6 @@ import { createDoSyncBridge } from './do-sync-runtime.ts';
 import type {
   CloudflareWebSocket,
   DoSyncBridge,
-  HibernatedSocketAttachment,
 } from './do-sync-runtime.ts';
 import {
   INTERNAL_HOUSEHOLD_HEADER,
@@ -48,9 +48,18 @@ declare const WebSocketPair: {
   new (): { 0: CloudflareWebSocket; 1: CloudflareWebSocket };
 };
 
-const DEFAULT_HOUSEHOLD_ID = 'household-fond';
-const DEFAULT_USER_ID = 'local-athlete';
+// Keep the existing SQLite account directory at its deployed name. It is never
+// selected by a caller and does not grant membership to new accounts.
+const AUTH_DIRECTORY = 'household-fond';
 const SESSION_COOKIE_NAME = 'fond_session';
+const SESSION_TAG_HEADER = 'x-fond-session-tag';
+
+// Legacy registration gave every visitor the directory name. It establishes
+// no shared membership. Keep those rows intact and scope each account to itself.
+function householdOf(userId: string, organizationId: string): string {
+  return organizationId === AUTH_DIRECTORY ? userId : organizationId;
+}
+
 const SAFE_ID = /^[a-z0-9][a-z0-9_-]{0,127}$/iu;
 
 const isArchetype = Schema.is(WorkoutTypes.WorkoutArchetypeSchema);
@@ -61,7 +70,7 @@ function corsHeadersFor(request: Request): Record<string, string> {
   const headers: Record<string, string> = {
     'x-content-type-options': 'nosniff',
   };
-  if (origin) {
+  if (origin === new URL(request.url).origin) {
     headers['access-control-allow-origin'] = origin;
     headers['access-control-allow-credentials'] = 'true';
     headers['access-control-allow-methods'] = 'GET, POST, OPTIONS, HEAD';
@@ -208,6 +217,13 @@ async function verifyPassword(password: string, stored: string): Promise<boolean
   return candidate === stored;
 }
 
+// The opaque bearer secret stays in the HttpOnly cookie. Only its digest is
+// stored, so a session table entry cannot itself be used as a credential.
+async function sessionDigest(token: string): Promise<string> {
+  const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(token));
+  return [...new Uint8Array(bytes)].map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+
 function makeSessionCookie(token: string, maxAgeSeconds: number): string {
   return `${SESSION_COOKIE_NAME}=${encodeURIComponent(token)}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${maxAgeSeconds}`;
 }
@@ -332,7 +348,7 @@ async function handleWorkoutApi(
     const recentExerciseIds = globalThis.Array.isArray(body['recentExerciseIds'])
       ? body['recentExerciseIds'].filter((id): id is string => typeof id === 'string')
       : extractRecentExerciseIds(recentSessions);
-    const recentSessionSummaries = (recentSessions ?? []).flatMap((item) => {
+    const recentSessionSummaries = (recentSessions ?? []).flatMap<RecentSessionSummary>((item) => {
       if (typeof item === 'string' && isArchetype(item)) {
         return [{ archetype: item }];
       }
@@ -509,7 +525,7 @@ export class FondHouseholdSyncDO {
       .exec<{ user_id: string; organization_id: string; email: string; name: string }>(
         `SELECT s.user_id, s.organization_id, u.email, u.name
          FROM fond_auth_sessions s
-         JOIN fond_auth_users u ON u.id = s.user_id
+         JOIN fond_auth_users u ON u.id = s.user_id AND u.organization_id = s.organization_id
          WHERE s.token = ? AND s.expires_at > ?
          LIMIT 1`,
         token,
@@ -522,7 +538,7 @@ export class FondHouseholdSyncDO {
     }
     return {
       userId: row.user_id,
-      organizationId: row.organization_id,
+      organizationId: householdOf(row.user_id, row.organization_id),
       email: row.email,
       name: row.name,
     };
@@ -536,7 +552,7 @@ export class FondHouseholdSyncDO {
       if (!token) {
         return jsonResponse(request, { session: null, user: null }, 200);
       }
-      const found = this.lookupSession(token);
+      const found = this.lookupSession(await sessionDigest(token));
       if (!found) {
         return jsonResponse(request, { session: null, user: null }, 200);
       }
@@ -578,7 +594,7 @@ export class FondHouseholdSyncDO {
         return jsonResponse(request, { message: 'An account with this email already exists.' }, 409);
       }
       const userId = crypto.randomUUID();
-      const organizationId = DEFAULT_HOUSEHOLD_ID;
+      const organizationId = crypto.randomUUID();
       const passwordHash = await hashPassword(password);
       const now = Date.now();
       const token = `${crypto.randomUUID()}-${crypto.randomUUID()}`;
@@ -596,7 +612,7 @@ export class FondHouseholdSyncDO {
       this.ctx.storage.sql.exec(
         `INSERT INTO fond_auth_sessions (token, user_id, organization_id, expires_at, created_at)
          VALUES (?, ?, ?, ?, ?)`,
-        token,
+        await sessionDigest(token),
         userId,
         organizationId,
         expiresAt,
@@ -639,7 +655,7 @@ export class FondHouseholdSyncDO {
       this.ctx.storage.sql.exec(
         `INSERT INTO fond_auth_sessions (token, user_id, organization_id, expires_at, created_at)
          VALUES (?, ?, ?, ?, ?)`,
-        token,
+        await sessionDigest(token),
         user.id,
         user.organization_id,
         expiresAt,
@@ -652,7 +668,7 @@ export class FondHouseholdSyncDO {
             id: user.id,
             email: user.email,
             name: user.name,
-            organizationId: user.organization_id,
+            organizationId: householdOf(user.id, user.organization_id),
           },
         },
         200,
@@ -663,7 +679,17 @@ export class FondHouseholdSyncDO {
     if (pathname === '/api/auth/sign-out' && request.method === 'POST') {
       const token = parseCookie(request.headers.get('cookie'), SESSION_COOKIE_NAME);
       if (token) {
-        this.ctx.storage.sql.exec(`DELETE FROM fond_auth_sessions WHERE token = ?`, token);
+        const digest = await sessionDigest(token);
+        const session = this.lookupSession(digest);
+        this.ctx.storage.sql.exec(`DELETE FROM fond_auth_sessions WHERE token = ?`, digest);
+        if (session) {
+          const namespace = this.env.HOUSEHOLD_SYNC;
+          const household = namespace.get(namespace.idFromName(session.organizationId));
+          await household.fetch(new Request(new URL('/internal/sign-out', request.url), {
+            method: 'POST',
+            headers: { [SESSION_TAG_HEADER]: digest },
+          }));
+        }
       }
       return jsonResponse(request, { ok: true }, 200, {
         'set-cookie': makeSessionCookie('', 0),
@@ -677,6 +703,17 @@ export class FondHouseholdSyncDO {
     const url = new URL(request.url);
     const { pathname } = url;
 
+    // This route is reachable only through the Durable Object binding.
+    if (pathname === '/internal/sign-out' && request.method === 'POST') {
+      const tag = request.headers.get(SESSION_TAG_HEADER);
+      if (tag) {
+        for (const socket of this.ctx.getWebSockets?.(tag) ?? []) {
+          socket.close?.(4401, 'Signed out');
+        }
+      }
+      return new Response(null, { status: 204 });
+    }
+
     if (pathname.startsWith('/api/auth/')) {
       return this.handleAuth(request, pathname);
     }
@@ -687,27 +724,19 @@ export class FondHouseholdSyncDO {
         return jsonResponse(request, { error: 'Expected WebSocket upgrade' }, 426);
       }
 
-      const bridge = await this.getBridge();
-      const householdId = request.headers.get(INTERNAL_HOUSEHOLD_HEADER) ?? DEFAULT_HOUSEHOLD_ID;
-      let userId = request.headers.get(INTERNAL_USER_HEADER) ?? DEFAULT_USER_ID;
-
-      // Prefer a verified session cookie when present.
-      const sessionToken = parseCookie(request.headers.get('cookie'), SESSION_COOKIE_NAME);
-      if (sessionToken) {
-        const session = this.lookupSession(sessionToken);
-        if (session) {
-          userId = session.userId;
-        }
+      const householdId = request.headers.get(INTERNAL_HOUSEHOLD_HEADER);
+      const userId = request.headers.get(INTERNAL_USER_HEADER);
+      if (!householdId || !userId) {
+        return jsonResponse(request, { error: 'Unauthorized' }, 401);
       }
-
+      const bridge = await this.getBridge();
       const pair = new WebSocketPair();
       const client = pair[0];
       const server = pair[1];
 
-      this.ctx.acceptWebSocket?.(server, ['sync']);
-      const clientId = bridge.attachSocket(server, { organizationId: householdId, userId });
-      const attachment: HibernatedSocketAttachment = { clientId, householdId, userId };
-      server.serializeAttachment?.(attachment);
+      const tag = request.headers.get(SESSION_TAG_HEADER);
+      this.ctx.acceptWebSocket?.(server, tag ? ['sync', tag] : ['sync']);
+      bridge.attachSocket(server, { organizationId: householdId, userId });
 
       return new Response(null, {
         status: 101,
@@ -715,11 +744,7 @@ export class FondHouseholdSyncDO {
       } as ResponseInit);
     }
 
-    return jsonResponse(request, {
-      ok: true,
-      durableObjectId: this.ctx.id.toString(),
-      householdId: request.headers.get(INTERNAL_HOUSEHOLD_HEADER) ?? DEFAULT_HOUSEHOLD_ID,
-    });
+    return jsonResponse(request, { error: 'Not Found' }, 404);
   }
 
   async webSocketMessage(ws: CloudflareWebSocket, message: string | ArrayBuffer): Promise<void> {
@@ -738,17 +763,56 @@ export class FondHouseholdSyncDO {
   }
 }
 
-function resolveActorFromRequest(request: Request): { householdId: string; userId: string } {
-  const rawOrg = request.headers.get('x-dev-organization-id')?.trim();
-  const rawUser = request.headers.get('x-dev-user-id')?.trim();
-  const householdId = rawOrg && SAFE_ID.test(rawOrg) ? rawOrg : DEFAULT_HOUSEHOLD_ID;
-  const userId = rawUser && SAFE_ID.test(rawUser) ? rawUser : DEFAULT_USER_ID;
-  return { householdId, userId };
+type Actor = { householdId: string; userId: string; sessionTag?: string };
+
+function hasIdentityOverride(request: Request, url: URL): boolean {
+  const override = /^(?:x[-_]?)?(?:dev|fond)[-_]?(?:user|organization|household|actor|identity)/iu;
+  return [...request.headers.keys()].some((name) => /^(?:x-dev-|x-fond-)/iu.test(name)) ||
+    [...url.searchParams.keys()].some((name) => override.test(name) || /^(userId|actor)$/iu.test(name)) ||
+    (request.headers.get('cookie') ?? '').split(';').some((part) => override.test(part.trim()));
+}
+
+function requestedOtherHousehold(request: Request, url: URL, householdId: string): boolean {
+  const pathId = /^\/(?:sync|api\/households?)\/([^/]+)/u.exec(url.pathname)?.[1];
+  const ids = [pathId, request.headers.get('x-household-id'), request.headers.get('x-organization-id')];
+  for (const [name, value] of url.searchParams) {
+    if (/^(?:household|organization)(?:[-_]?id)?$/iu.test(name)) ids.push(value);
+  }
+  return ids.some((id) => id != null && id !== householdId);
+}
+
+function authDirectory(env: HouseholdWorkerEnv) {
+  return env.HOUSEHOLD_SYNC.get(env.HOUSEHOLD_SYNC.idFromName(AUTH_DIRECTORY));
+}
+
+async function verifiedActor(request: Request, env: HouseholdWorkerEnv): Promise<Actor | null> {
+  const token = parseCookie(request.headers.get('cookie'), SESSION_COOKIE_NAME);
+  if (!token) return null;
+  // Consult the fixed account directory before addressing any tenant object.
+  const session = await authDirectory(env).fetch(new Request(new URL('/api/auth/get-session', request.url), {
+    headers: { cookie: `${SESSION_COOKIE_NAME}=${encodeURIComponent(token)}` },
+  }));
+  if (!session.ok) return null;
+  const body: unknown = await session.json();
+  if (!LibraryParse.isRecord(body) || !LibraryParse.isRecord(body['user'])) return null;
+  const { id, organizationId } = body['user'];
+  if (typeof id !== 'string' || !SAFE_ID.test(id) ||
+      typeof organizationId !== 'string' || !SAFE_ID.test(organizationId)) return null;
+  return { userId: id, householdId: organizationId, sessionTag: await sessionDigest(token) };
+}
+
+function devActor(request: Request): Actor {
+  const org = request.headers.get('x-dev-organization-id')?.trim();
+  const user = request.headers.get('x-dev-user-id')?.trim();
+  return {
+    householdId: org && SAFE_ID.test(org) ? org : 'dev-household',
+    userId: user && SAFE_ID.test(user) ? user : 'local-athlete',
+  };
 }
 
 function forwardWithVerifiedActor(
   request: Request,
-  actor: { householdId: string; userId: string },
+  actor: Actor,
 ): Request {
   const headers = new Headers(request.headers);
   for (const name of [...headers.keys()]) {
@@ -756,6 +820,9 @@ function forwardWithVerifiedActor(
       headers.delete(name);
     }
   }
+  headers.delete('cookie');
+  headers.delete('authorization');
+  if (actor.sessionTag) headers.set(SESSION_TAG_HEADER, actor.sessionTag);
   headers.set(INTERNAL_HOUSEHOLD_HEADER, actor.householdId);
   headers.set(INTERNAL_USER_HEADER, actor.userId);
   return new Request(request, { headers });
@@ -763,26 +830,38 @@ function forwardWithVerifiedActor(
 
 export default {
   async fetch(request: Request, env: HouseholdWorkerEnv): Promise<Response> {
+    const url = new URL(request.url);
+    const { pathname } = url;
+    if (pathname === '/health' && (request.method === 'GET' || request.method === 'HEAD')) {
+      return jsonResponse(request, {
+        ok: true,
+        service: 'fond',
+        sha: env['BUILD_COMMIT'] ?? 'local',
+        environment: env['ENVIRONMENT'] ?? 'unknown',
+      });
+    }
+
+    if (pathname === '/health') return jsonResponse(request, { error: 'Method Not Allowed' }, 405);
+    if (!/^\/(?:api|sync|media)(?:\/|$)/u.test(pathname)) return env.ASSETS.fetch(request);
+    const allowDev = env['ENVIRONMENT'] !== 'production' && env['ALLOW_DEV_IDENTITY'] === 'true';
+    if (!allowDev && hasIdentityOverride(request, url)) {
+      return jsonResponse(request, { error: 'Unauthorized' }, 401);
+    }
+    const origin = request.headers.get('origin');
+    if (!allowDev && origin && origin !== url.origin && origin !== env['SYNC_PUBLIC_ORIGIN']) {
+      return jsonResponse(request, { error: 'Forbidden' }, 403);
+    }
     if (request.method === 'OPTIONS') {
       return new Response(null, { status: 204, headers: corsHeadersFor(request) });
     }
+    if (pathname.startsWith('/api/auth/')) {
+      return authDirectory(env).fetch(request);
+    }
 
-    const url = new URL(request.url);
-    const { pathname } = url;
-
-    if (pathname === '/health' && (request.method === 'GET' || request.method === 'HEAD')) {
-      const revision =
-        typeof env['BUILD_COMMIT'] === 'string' && env['BUILD_COMMIT'].length > 0
-          ? env['BUILD_COMMIT']
-          : undefined;
-      return jsonResponse(request, {
-        ok: true,
-        access: 'sign-in',
-        service: 'fond',
-        version: '2.0.0',
-        ...(revision ? { revision } : {}),
-        runtime: 'cloudflare-workers-do-sqlite',
-      });
+    const actor = allowDev ? devActor(request) : await verifiedActor(request, env);
+    if (!actor) return jsonResponse(request, { error: 'Unauthorized' }, 401);
+    if (requestedOtherHousehold(request, url, actor.householdId)) {
+      return jsonResponse(request, { error: 'Forbidden' }, 403);
     }
 
     if (pathname.startsWith('/api/workout/')) {
@@ -793,14 +872,7 @@ export default {
       return jsonResponse(request, { error: 'not-found', message: 'Workout route not found.' }, 404);
     }
 
-    if (pathname.startsWith('/api/auth/')) {
-      const actor = resolveActorFromRequest(request);
-      const stub = env.HOUSEHOLD_SYNC.get(env.HOUSEHOLD_SYNC.idFromName(actor.householdId));
-      return stub.fetch(forwardWithVerifiedActor(request, actor));
-    }
-
     if (pathname === '/sync' || pathname.startsWith('/sync/')) {
-      const actor = resolveActorFromRequest(request);
       const stub = env.HOUSEHOLD_SYNC.get(env.HOUSEHOLD_SYNC.idFromName(actor.householdId));
       return stub.fetch(forwardWithVerifiedActor(request, actor));
     }
@@ -838,6 +910,6 @@ export default {
       });
     }
 
-    return env.ASSETS.fetch(request);
+    return jsonResponse(request, { error: 'Not Found' }, 404);
   },
 };

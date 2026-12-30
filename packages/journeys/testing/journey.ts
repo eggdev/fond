@@ -284,7 +284,11 @@ export async function runSteps(steps: ReadonlyArray<Step>, devices: Devices): Pr
  * Declares a journey and returns its data. It registers one Playwright test
  * with the journey test kit, unless `JOURNEY_COMPILE` is `1`.
  */
-export function journey(title: string, steps: ReadonlyArray<Step>): JourneyData {
+export function journey(
+  title: string,
+  steps: ReadonlyArray<Step>,
+  verifyDownload?: (bytes: Uint8Array) => Promise<void>,
+): JourneyData {
   if (process.env['JOURNEY_COMPILE'] !== '1') {
     // The test is registered here, so its location is this file. The measures need the journey file, which is the first `.journey.ts` on the stack.
     const stack = new Error('The journey call, for its file.').stack ?? '';
@@ -292,12 +296,18 @@ export function journey(title: string, steps: ReadonlyArray<Step>): JourneyData 
     const core = file !== undefined && Measure.coreOf(readFileSync(file, 'utf-8')) !== null;
     const annotation = file === undefined ? [] : [{ type: 'journey-file', description: file }];
     test(title, { annotation }, async ({ page, browser, baseURL }) => {
-      await runSteps(steps, {
+      const run = runSteps(steps, {
         core,
         first: page,
         browser,
         ...(baseURL === undefined ? {} : { baseURL }),
       });
+      if (verifyDownload) {
+        const [download] = await Promise.all([page.waitForEvent('download'), run]);
+        await verifyDownload(new Uint8Array(readFileSync(await download.path())));
+      } else {
+        await run;
+      }
     });
   }
   return { title, steps };

@@ -1,80 +1,48 @@
 # Project intent
 
-<!-- kickoff: Two or three sentences. What the product does, for whom, and the one core idea that every other decision protects. -->
-
-Read this file before you make a product decision. When other docs or code
-conflict with it, this file states the intent.
-
-## Setup choices
-
-<!-- kickoff: Record the reviewed setup checklist from .agents/skills/kickoff/references/setup-checklist.md: app access, auth and provider, tenancy, capabilities and platforms. Preserve any named provider or deployment constraints. Record scope decisions, not implementation status. Link to owning architecture pages or decision records for details. -->
+Fond helps people who train at home choose a session, follow it on the screen
+they can see. Their history should survive a network outage. Someone midway
+through a set should always know what to do next and how to stop.
 
 ## Owner
 
-<!-- kickoff: The owner's name, and the T3 project where an agent opens a thread to reach them. See docs/principles/proof-gates-code.md#reach-the-owner-in-a-t3-thread. -->
-
-<!-- kickoff: Where work that is not done lives: the issue tracker and its project link. Docs never hold status. -->
+Brendan Eggers maintains [Fond](https://github.com/eggdev/fond).
+Track work in [repository issues](https://github.com/eggdev/fond/issues).
 
 ## Who this is for
 
-<!-- kickoff: A table with one row for each user group: User, Goal. Mark who pays and who is invited. List groups that come later, so nobody designs them out. Then one paragraph on the primary user: market, size, place, currency and required languages. -->
+| User              | Goal                                                                     |
+| ----------------- | ------------------------------------------------------------------------ |
+| Athlete           | Start a useful workout with the time, energy and equipment available.    |
+| Household member  | Share gear and follow live playback from another device.                 |
+| Returning athlete | Resume after an interruption and take a copy of completed sessions away. |
 
-Optimize for:
+## Setup choices
 
-<!-- kickoff: Three to five bullets. Each names a user goal and the quality that serves it. -->
-
-Do not optimize for:
-
-<!-- kickoff: The users and features that the product turns away, with the reason. -->
-
-Later, not now:
-
-<!-- kickoff: Features the owner expects but deferred. One bullet each, with the condition that brings it in when there is one. -->
-
-Do not build these yet, and do not design them out:
-
-<!-- kickoff: For each "later" feature that a shape today could block, the rule that keeps room for it. For example, money as integer minor units plus a currency. -->
-
-- Add no speculative code: no empty tables, no flags for features that do not
-  exist, and no placeholder branches. See
-  [delete what is off the common path](../principles/delete-off-the-common-path.md).
+Web and Expo for iOS and Android share workout decisions. Device adapters own
+permissions and sensor readings. The local Bun API uses BetterAuth. Production
+uses email and password sessions in the Cloudflare Worker. A new account starts
+in its own household. Signing into the same account on two devices gives them
+the same household. A local development actor grants no production access.
 
 ## Hard invariants
 
-A change that breaks one of these breaks the business. The [owner](#owner)
-decides what each one says. A journey proves that each change keeps it. See
-[proof gates code](../principles/proof-gates-code.md), which also lists the
-core journeys that every product has.
-
-<!-- kickoff: A numbered list. Each invariant is one bold sentence that a test can prove, then the detail. Cover: records that never change, actions that need explicit consent, tenant isolation, who sees what, what can always be exported, and what a user never loses. -->
+1. **Only a verified member can use household data.** Verify the session and
+   membership before choosing a sync object. A client cannot grant itself a role
+   or change household through a header or a sync message.
+2. **The athlete controls the session.** Show the proposed adjustment, the
+   current movement and the way back to Today. Respect reduced motion.
+3. **A lost connection must preserve progress.** Keep pending writes local
+   through reconnect. Mark them synced only after the server accepts them.
+4. **History is portable.** A completed workout must survive an Athletic
+   Standard export and import. Keep raw source files private.
+5. **A sensor reading needs evidence.** Ask for device permission. Distinguish
+   manual logs, unavailable data and actual measurements.
 
 ## End-to-end journeys
 
-Each hard invariant has one journey that proves it. The `journey` field of
-each invariant in the [primitives registry](./architecture/primitives.yaml)
-names it. See [test the workflow](../principles/test-the-workflow.md).
-
-<!-- kickoff: A numbered list that matches the invariants. Each journey is one sentence: who acts, what they do, and the assertion. Then write the journey id in the `journey` field of the invariant in docs/contributing/architecture/primitives.yaml. Until the journey file exists, write `journey: not-written`. check-primitives counts those invariants, and the count only goes down. -->
-
-## What not to assume
-
-<!-- kickoff: Bullets for the wrong mental models an agent would bring. Each is a bold false belief, then the truth. -->
-
-- **This is not a prototype.** Once kickoff finishes, this app is the one that
-  ships, and `main` is production. While `KICKOFF.md` exists, this is the
-  starter template with no deployed user database. The conclusion of a spike
-  goes into a [decision record](./decisions/index.md). The code of the spike
-  does not stay in the repository.
-
-## Agent guidance
-
-- Read this file before you add a screen, field, role or flow.
-- Read the [UX thesis](../design/ux.md) before a change that a user can see.
-  It holds the reference product, the job of each screen, the honest states
-  and the copy rules.
-- Name the user. Each feature serves a goal from this page, and its issue states
-  it in `goal:`. If you cannot name one, ask the [owner](#owner) before you build.
-- Check each change against the hard invariants. Prove a change that touches
-  one with its journey. Ask the owner only to change what an invariant says.
-- Use the present tense only for behavior that exists in the repository. Keep
-  roadmap items in "Later, not now".
+The [registry](./architecture/primitives.yaml) connects sign-up, sign-in,
+guided playback and offline export to browser journeys. The production Worker
+suite checks rejection of unauthenticated and cross-household requests.
+Use the [feature map](../../.agents/skills/verify-fond/references/features/README.md)
+to select physical device checks for HealthKit and Peloton.

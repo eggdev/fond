@@ -17,12 +17,15 @@
  * | Device 2 taps Join live session | Device 2 enters the synced guided player | visible Skip step button |
  * | Device 1 finishes the workout | Returns to Today with updated streak progress | visible Workout logged notice and 1/3 toward next |
  * | Device 1 goes offline on Gear & streak and logs Apple Health active day | Write succeeds locally and settles on reconnect | visible notice, offline/online, settled |
+ * | Export ATH package | Downloaded ZIP imports a completed session | manifest, schema and record count |
  *
  * Driver: `mise exec -- bun run journey workout-flow`
  * Limits: web multi-device sync; native device flow is covered separately.
  */
 import * as Journey from '@repo/journeys/testing/journey';
 import * as Steps from '@repo/journeys/testing/steps';
+import * as AthCrypto from '@repo/workout/types/ath-crypto';
+import * as AthImport from '@repo/workout/types/ath-import';
 
 const webSync = 'web multi-device sync';
 
@@ -65,4 +68,26 @@ export const workoutFlow = Journey.journey(
       webSync,
     ),
   ],
+  async (bytes) => {
+    const files = await AthCrypto.extractFilesFromZip(bytes);
+    if (!files?.has('export-manifest.json') || !files.has('athlete.ath.json')) {
+      throw new Error('The downloaded ZIP needs both the ATH manifest and the athlete document.');
+    }
+    const result = await AthImport.parseAthPackageImport(bytes);
+    if (!result.ok) {
+      throw new Error(result.message);
+    }
+    const doc: unknown = JSON.parse(result.athleteJsonText);
+    if (
+      result.formatVersion !== '3.2.0' ||
+      result.sessions.length !== 1 ||
+      !doc ||
+      typeof doc !== 'object' ||
+      !('records' in doc) ||
+      !globalThis.Array.isArray(doc.records) ||
+      doc.records.length !== 5
+    ) {
+      throw new Error('The exported workout did not round-trip through the ATH importer.');
+    }
+  },
 );
