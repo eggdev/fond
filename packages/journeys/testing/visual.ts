@@ -112,12 +112,16 @@ async function setScheme(page: Page, scheme: Scheme) {
       await studio.dispatchEvent('click');
       await expect(studio).toHaveAttribute('data-studio-switch', scheme);
     }
-    return;
+  } else {
+    // A string runs in the page, which has the DOM that this file's types lack.
+    await page.evaluate(
+      `document.documentElement.classList.toggle('dark', ${scheme === 'dark'});
+       document.documentElement.style.colorScheme = '${scheme}';`,
+    );
   }
-  // A string runs in the page, which has the DOM that this file's types lack.
+  // Flush two animation frames so canvas renderers observe reducedMotion before snap.
   await page.evaluate(
-    `document.documentElement.classList.toggle('dark', ${scheme === 'dark'});
-     document.documentElement.style.colorScheme = '${scheme}';`,
+    'new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)))',
   );
 }
 
