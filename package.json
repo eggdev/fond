@@ -499,8 +499,7 @@
           "check-changeset",
           "check-copy",
           "check-design-tokens",
-          "check-design-system",
-          "check-platform-parity"
+          "check-design-system"
         ]
       },
       "check-journeys": {

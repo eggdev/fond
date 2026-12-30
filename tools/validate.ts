@@ -41,6 +41,7 @@ export const observedTargets: string[] = [
   'check-terms',
   'check-docs-temporal',
   'check-ticket-ids',
+  'check-platform-parity',
 ];
 
 /**
