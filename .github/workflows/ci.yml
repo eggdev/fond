@@ -133,6 +133,7 @@ jobs:
           # A PR compares with its target branch. A push to main compares with
           # the commit before the push.
           CHECK_BASE: ${{ github.event_name == 'pull_request' && format('origin/{0}', github.base_ref) || github.event.before }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
           SCOPE_BASE: ${{ github.event.pull_request.base.sha }}
           SCOPE_HEAD: ${{ github.event.pull_request.head.sha }}
         run: |
@@ -156,7 +157,7 @@ jobs:
   # commit merged, or the pushed commit itself.
   commits:
     needs: [route]
-    if: github.event_name == 'push'
+    if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')
     runs-on: ${{ fromJSON(needs.route.outputs.runner) }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -186,7 +187,7 @@ jobs:
   # commit too, but a commit made with --no-verify or on another machine skips it.
   secrets:
     needs: [route]
-    if: github.event_name == 'push'
+    if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')
     runs-on: ${{ fromJSON(needs.route.outputs.runner) }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -215,7 +216,7 @@ jobs:
   # See docs/contributing/end-to-end-testing.md#devices.
   journeys:
     needs: [route]
-    if: github.event_name == 'push'
+    if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')
     runs-on: ${{ fromJSON(needs.route.outputs.runner) }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

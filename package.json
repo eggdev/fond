@@ -499,7 +499,8 @@
           "check-changeset",
           "check-copy",
           "check-design-tokens",
-          "check-design-system"
+          "check-design-system",
+          "check-platform-parity"
         ]
       },
       "check-journeys": {
@@ -645,6 +646,13 @@
         "executor": "nx:run-commands",
         "options": {
           "command": "bun tools/check-proofs.ts --manifest-only"
+        },
+        "cache": false
+      },
+      "check-platform-parity": {
+        "executor": "nx:run-commands",
+        "options": {
+          "command": "bun tools/check-platform-parity.ts"
         },
         "cache": false
       }
