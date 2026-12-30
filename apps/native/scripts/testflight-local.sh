@@ -9,7 +9,7 @@ APP_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 APP_IDENTIFIER="${APP_IDENTIFIER:-dev.eggdev.fond}"
 PROFILE="${EAS_PROFILE:-production}"
 OUT_DIR="${APP_DIR}/tmp"
-IPA_PATH="${IPA_PATH:-${OUT_DIR}/fond-v2-${PROFILE}.ipa}"
+IPA_PATH="${IPA_PATH:-${OUT_DIR}/fond-${PROFILE}.ipa}"
 if [[ -n "${ASC_API_KEY_PATH:-}" ]]; then
   API_KEY_PATH="${ASC_API_KEY_PATH}"
 elif [[ -f "${HOME}/.config/apple-signing/appstore-api-key.json" ]]; then
@@ -36,7 +36,7 @@ do_build() {
   TMP_BIN="$(mktemp -d)"
   ln -s /usr/bin/rsync "${TMP_BIN}/rsync"
   export PATH="${TMP_BIN}:${PATH}"
-  export EXPO_PUBLIC_API_ORIGIN="${EXPO_PUBLIC_API_ORIGIN:-https://fond-v2.eggdev.workers.dev}"
+  export EXPO_PUBLIC_API_ORIGIN="${EXPO_PUBLIC_API_ORIGIN:-https://fond.eggdev.workers.dev}"
   export FOND_API_ORIGIN="${EXPO_PUBLIC_API_ORIGIN}"
   echo "==> Preparing Apple-ID-free local signing credentials (${APP_IDENTIFIER})"
   uv run --with pyjwt --with cryptography python3 "${APP_DIR}/scripts/ensure-ios-signing.py" \

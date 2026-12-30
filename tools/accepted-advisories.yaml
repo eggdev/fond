@@ -32,3 +32,35 @@
     2026-12-27 and is inside bunfig.toml's 3-day minimumReleaseAge cooldown
     until 2026-12-30. Approved by owner for temporary unblock.
   revisit: Pin node-forge >=1.5.0 once its 3-day cooldown expires on 2026-12-30.
+
+- id: GHSA-6jp5-wpxx-g65c
+  package: node-forge
+  reason: >-
+    Pulled in transitively by @expo/cli for local build tooling only (never
+    ships in the app bundle). Patched node-forge 1.5.0 is inside bunfig.toml's
+    3-day minimumReleaseAge cooldown until 2026-12-30T18:29Z.
+  revisit: Pin node-forge >=1.5.0 once its 3-day cooldown expires on 2026-12-30.
+
+- id: GHSA-wh4r-fjr5-fj52
+  package: node-forge
+  reason: >-
+    Pulled in transitively by @expo/cli for local build tooling only (never
+    ships in the app bundle). Patched node-forge 1.5.0 is inside bunfig.toml's
+    3-day minimumReleaseAge cooldown until 2026-12-30T18:29Z.
+  revisit: Pin node-forge >=1.5.0 once its 3-day cooldown expires on 2026-12-30.
+
+- id: GHSA-7v6x-962f-pq9p
+  package: node-forge
+  reason: >-
+    Pulled in transitively by @expo/cli for local build tooling only (never
+    ships in the app bundle). Patched node-forge 1.5.0 is inside bunfig.toml's
+    3-day minimumReleaseAge cooldown until 2026-12-30T18:29Z.
+  revisit: Pin node-forge >=1.5.0 once its 3-day cooldown expires on 2026-12-30.
+
+- id: GHSA-54mv-5qqw-jjmg
+  package: node-forge
+  reason: >-
+    Pulled in transitively by @expo/cli for local build tooling only (never
+    ships in the app bundle). Patched node-forge 1.5.0 is inside bunfig.toml's
+    3-day minimumReleaseAge cooldown until 2026-12-30T18:29Z.
+  revisit: Pin node-forge >=1.5.0 once its 3-day cooldown expires on 2026-12-30.

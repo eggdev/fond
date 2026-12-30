@@ -332,3 +332,55 @@ jobs:
           else
             bun tools/journeys/reach.ts --main
           fi
+
+  # Deploys each green main to Cloudflare Workers (fond) and verifies /health.
+  deploy:
+    needs: [route, validate, journeys, secrets, commits]
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ${{ fromJSON(needs.route.outputs.runner) }}
+    timeout-minutes: 15
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - name: Check Cloudflare deploy credentials
+        id: config
+        run: |
+          if [ -n "$CLOUDFLARE_API_TOKEN" ] && [ -n "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning title=Deploy not configured::CLOUDFLARE_API_TOKEN or CLOUDFLARE_ACCOUNT_ID is missing."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: steps.config.outputs.ready == 'true'
+        with:
+          persist-credentials: false
+      - uses: jdx/mise-action@6be3c7ed4c21d4f76b208d351d95aac273ebb76d # v5.2.4
+        if: steps.config.outputs.ready == 'true'
+        with:
+          cache: ${{ runner.environment != 'self-hosted' }}
+      - run: bun install --frozen-lockfile
+        if: steps.config.outputs.ready == 'true'
+      - name: Build web bundle
+        if: steps.config.outputs.ready == 'true'
+        run: bun --cwd apps/web run build:web
+      - name: Deploy Cloudflare Worker
+        if: steps.config.outputs.ready == 'true'
+        run: bunx --yes wrangler@4 deploy --config infra/cloudflare-do-sync/wrangler.jsonc --var "BUILD_COMMIT:${GITHUB_SHA}"
+      - name: Verify live health
+        if: steps.config.outputs.ready == 'true'
+        env:
+          EXPECTED_SHA: ${{ github.sha }}
+        run: |
+          body=""
+          for _ in 1 2 3 4 5 6 7 8 9 10; do
+            body="$(curl --silent --fail --max-time 10 https://fond.eggdev.workers.dev/health || true)"
+            if [ -n "$body" ] && printf '%s' "$body" | jq -e --arg sha "$EXPECTED_SHA" '.ok == true and .service == "fond" and .revision == $sha' >/dev/null 2>&1; then
+              echo "Verified live deploy: $body"
+              exit 0
+            fi
+            sleep 3
+          done
+          echo "::error title=Deploy verification failed::https://fond.eggdev.workers.dev/health did not report revision $EXPECTED_SHA (last: $body)"
+          exit 1

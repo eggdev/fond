@@ -10,12 +10,19 @@ function fmt(n: number): string {
   return Object.is(rounded, -0) ? '0' : String(rounded);
 }
 
+const XML_ESCAPES: globalThis.Record<string, string> = {
+  '&': '&amp;',
+  '"': '&quot;',
+  '<': '&lt;',
+  '>': '&gt;',
+};
+
 function escapeXml(value: string): string {
-  return value
-    .replaceAll('&', '&amp;')
-    .replaceAll('"', '&quot;')
-    .replaceAll('<', '&lt;')
-    .replaceAll('>', '&gt;');
+  let out = '';
+  for (const ch of value) {
+    out += XML_ESCAPES[ch] ?? ch;
+  }
+  return out;
 }
 
 function seamToSvgPrimitive(op: SeamOp): SvgPrimitive {
