@@ -74,9 +74,6 @@ export default defineConfig(({ command, isPreview }) => {
       },
     },
     server: {
-      // A dropped Vite socket reloads the page during a journey. Only disable
-      // the development channel in CI. The real /sync proxy stays connected.
-      ...(process.env['CI'] === '1' ? { ws: false as const } : {}),
       allowedHosts: [
         ...(process.env['SYNC_ORIGINS'] ?? '')
           .split(',')
@@ -94,8 +91,8 @@ export default defineConfig(({ command, isPreview }) => {
         '/mcp': proxy,
       },
     },
-    // The dev server bundles the StyleX runtime at start. Found later, on the
-    // first page that renders a Button, it would reload the open page.
+    // Prebundle the StyleX runtime and UI kit together. Discovering either on
+    // the first Button would reload the open page during a journey.
     optimizeDeps: { include: ['@stylexjs/stylex', 'effect/ui/kit'] },
     build: { outDir: 'dist/client', manifest: true },
     plugins: [
