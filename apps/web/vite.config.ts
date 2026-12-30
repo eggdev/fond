@@ -91,9 +91,9 @@ export default defineConfig(({ command, isPreview }) => {
         '/mcp': proxy,
       },
     },
-    // The dev server bundles the StyleX runtime at start. Found later, on the
-    // first page that renders a Button, it would reload the open page.
-    optimizeDeps: { include: ['@stylexjs/stylex'] },
+    // Prebundle the StyleX runtime and UI kit together. Discovering either on
+    // the first Button would reload the open page during a journey.
+    optimizeDeps: { include: ['@stylexjs/stylex', 'effect/ui/kit'] },
     build: { outDir: 'dist/client', manifest: true },
     plugins: [
       stylex(stylexOptions),

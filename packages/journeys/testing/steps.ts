@@ -78,6 +78,11 @@ export function offline(value: boolean): Step {
   return { do: 'offline', offline: value };
 }
 
+/** Stops or resumes browser timers while a user controls a timed screen. */
+export function pauseClock(paused: boolean): Step {
+  return { do: 'clock', paused };
+}
+
 /**
  * Moves the clock of the device forward, and fires each timer that comes due.
  * The journey owns the clock, so it never waits for a retry or a delay: it

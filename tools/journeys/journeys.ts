@@ -149,6 +149,20 @@ export function journeys(root: string): Journey[] {
   });
 }
 
+// Each CI runner keeps all three viewports of a spec together. Sort before
+// splitting so independent checkouts agree even on different filesystems.
+export function webShard(web: Journey[], shard?: string): Journey[] {
+  if (shard === undefined) {
+    return web;
+  }
+  if (shard !== '1' && shard !== '2') {
+    throw new Error('JOURNEY_SHARD must be 1 or 2.');
+  }
+  return web
+    .toSorted((a, b) => a.file.localeCompare(b.file, 'en'))
+    .filter((_, index) => index % 2 === Number(shard) - 1);
+}
+
 /** The header lines of a journey, without the comment marks. */
 export function headerOf(source: string): string[] {
   const lines = source.split('\n');

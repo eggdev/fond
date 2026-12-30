@@ -28,7 +28,7 @@ import type { Platform } from '@tools/native/device-host';
  * A journey runs once on each device, with no retry, so a failed run fails.
  * Each journey writes its measures file.
  * `--all` fails when any feature with web screens lacks a web journey.
- * With no web screens or journeys it passes and says nothing ran. `--native <ios|android>` runs each native journey
+ * An empty selection fails. `--native <ios|android>` runs each native journey
  * on the device that `AGENT_DEVICE` names. `--hunt <count>` is the nightly
  * flake hunt: it runs each web journey `count` times on each device with no
  * retry, and prints the first-run failures of each journey. It passes when
@@ -67,12 +67,12 @@ function noJourneyNotice(sink: Sink) {
   const link = guideLink(sink.env);
   sink.log('No web journey exists yet. Nothing ran.');
   sink.log(
-    `::warning title=No journey ran::No web journey exists yet, so this check tested nothing. Add one at features/<feature>/journeys/<id>.journey.ts. See ${link}`,
+    `::error title=No journey ran::No web journey exists yet, so this check tested nothing. Add one at features/<feature>/journeys/<id>.journey.ts. See ${link}`,
   );
   if (sink.env['GITHUB_STEP_SUMMARY']) {
     appendFileSync(
       sink.env['GITHUB_STEP_SUMMARY'],
-      `**No journey ran.** The journeys check passed with nothing to run. Add a web journey at \`features/<feature>/journeys/<id>.journey.ts\`. See [end-to-end testing](${link}).\n`,
+      `**No journey ran.** The journeys check failed with nothing to run. Add a web journey at \`features/<feature>/journeys/<id>.journey.ts\`. See [end-to-end testing](${link}).\n`,
     );
   }
 }
@@ -225,9 +225,14 @@ export function collect(root: string, selected: ReadonlyArray<Journey>, dir: str
 }
 
 /** The journeys that `id` selects: one by its ID, or each web journey for `--all` and `--hunt`. */
-function select(all: ReadonlyArray<Journey>, id: string | undefined): Journey[] | string {
+function select(
+  all: ReadonlyArray<Journey>,
+  id: string | undefined,
+  shard?: string,
+): Journey[] | string {
   if (id === '--production' || id === '--hunt' || id === '--all') {
-    return all.filter((item) => item.platform === 'web');
+    const web = all.filter((item) => item.platform === 'web');
+    return id === '--all' ? Journeys.webShard(web, shard) : web;
   }
   const journey = all.find((item) => item.id === id);
   if (journey === undefined) {
@@ -307,7 +312,7 @@ export async function main(
   productionUrl?: string,
   repeat?: number,
 ): Promise<number> {
-  const found = select(Journeys.journeys(root), id);
+  const found = select(Journeys.journeys(root), id, sink.env['JOURNEY_SHARD']);
   if (typeof found === 'string') {
     sink.error(found);
     return 1;
@@ -338,7 +343,7 @@ export async function main(
   }
   if (selected.length === 0) {
     noJourneyNotice(sink);
-    return 0;
+    return 1;
   }
   const web = webAppOf(root);
   if (typeof web === 'string') {

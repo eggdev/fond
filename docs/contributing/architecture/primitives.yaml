@@ -244,7 +244,23 @@ languages:
       - /tools/
       - /features/
 
-invariants: []
+invariants:
+  - id: account-session
+    summary: Sign-in survives reload and a wrong password grants no session.
+    docs: [docs/contributing/project-intent.md#hard-invariants]
+    journey: sign-in
+  - id: account-registration
+    summary: Weak passwords and duplicate email addresses cannot create accounts.
+    docs: [docs/contributing/project-intent.md#hard-invariants]
+    journey: sign-up
+  - id: guided-workout
+    summary: An athlete can adjust the queued plan and enter guided playback.
+    docs: [docs/contributing/project-intent.md#hard-invariants]
+    journey: workout-open
+  - id: portable-history
+    summary: Two devices can share playback and a completed workout survives reconnect and export.
+    docs: [docs/contributing/project-intent.md#hard-invariants]
+    journey: workout-flow
 
 exceptions:
   - rule: aliases-only

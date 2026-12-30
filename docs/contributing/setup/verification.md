@@ -158,17 +158,15 @@ the PR body; see
 `journeys` check. A screenshot that changes on the same code goes in the
 [flaky-test quarantine](../testing.md#flaky-tests) by its snap name. It then
 warns instead of failing, until its issue fixes it. The job uploads each changed or new shot, at its baseline
-path, as the `visual-screenshots` artifact.
+path, as `visual-screenshots-1` or `visual-screenshots-2` on GitHub Actions.
 
 To change a screen on purpose:
 
 1. Push the change. The `journeys` check fails on the screenshots that moved.
-2. Run `mise exec -- bun run visual pull <pr>` on the machine that runs local
-   CI. Local CI keeps the artifacts of the `journeys` job of each commit in
-   `~/.local/state/local-ci/logs/<owner>__<repo>/<head>/journeys-artifacts/`.
-   The command unzips `visual-screenshots` from the folder of the PR's head
-   commit and writes the changed and new shots into the baselines. With no
-   artifact there yet, it says so: wait for the `journeys` job.
+2. Download the changed screenshot artifacts for that commit. Inspect the paths
+   and copy only the intended PNGs under the matching `__screenshots__` folders.
+   With local CI's combined `visual-screenshots` archive, use
+   `mise exec -- bun run visual pull <pr>`.
 3. Look at each PNG, commit them, and say in the PR body what changed on screen
    and why.
 
