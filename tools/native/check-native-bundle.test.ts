@@ -131,7 +131,7 @@ test('fails closed when native-fingerprint.json drifts from live native inputs',
   });
 });
 
-test('fails closed when exported JS bundle leaks lazy __loadBundleAsync calls or is missing a platform', async () => {
+test('fails closed when exported JS bundle leaks lazy __loadBundleAsync calls or unresolved external modules', async () => {
   await inRepo(baseRepoFiles(), async (root) => {
     const lazyLeak = await CheckNativeBundle.checkNativeBundle({
       root,
@@ -147,5 +147,20 @@ test('fails closed when exported JS bundle leaks lazy __loadBundleAsync calls or
     });
     expect(lazyLeak.problems).toHaveLength(2);
     expect(lazyLeak.problems[0]).toContain('__loadBundleAsync');
+
+    const unresolvedExternal = await CheckNativeBundle.checkNativeBundle({
+      root,
+      requireWork: true,
+      verifyMaestro: false,
+      minBytes: 1024,
+      fingerprintTool: fakeFingerprintTool(validHash),
+      exportBundles: (_, outDir) => {
+        writeHealthyExport(outDir, 'import "@nonexistent-native-pkg/missing";\n');
+        return { exitCode: 0, stderr: '' };
+      },
+      log: () => {},
+    });
+    expect(unresolvedExternal.problems).toHaveLength(2);
+    expect(unresolvedExternal.problems[0]).toContain('unresolved external module');
   });
 });

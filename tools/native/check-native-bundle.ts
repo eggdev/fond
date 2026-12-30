@@ -1,4 +1,4 @@
-import { existsSync, mkdtempSync, readFileSync, rmSync, statSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
@@ -13,26 +13,17 @@ import { toMaestro } from '@tools/journeys/maestro';
 import * as Build from '@tools/native/build';
 import type { FingerprintTool } from '@tools/native/build';
 import type { Platform } from '@tools/native/device-host';
+import * as BundleInspect from '@tools/native/native-bundle-inspect';
+import type { ExportRunner } from '@tools/native/native-bundle-inspect';
 
 /**
- * Deterministic native iOS + Android JS bundle, native fingerprint, and Maestro
- * journey compilation gate with a fail-closed Zero-Work Guard.
- *
- * Runs inside the required PR `validate` job on `spark-ci-pool` and inside
- * `.github/workflows/ship-ios.yml` so a broken native JS bundle, lazy-chunk
- * loader leak, unrecorded native fingerprint change, or broken native Maestro
- * journey can never merge to `main`.
+ * Deterministic `<25s` native iOS + Android JS bundle, native fingerprint, and
+ * Maestro journey compilation gate with a fail-closed Zero-Work Guard.
  */
 
 const platforms: ReadonlyArray<Platform> = ['ios', 'android'];
 const minBundleBytes = 64 * 1024;
 const shaPattern = /^[0-9a-f]{40}$/u;
-
-export type ExportRunner = (
-  appRoot: string,
-  outDir: string,
-  platformsToExport: ReadonlyArray<Platform>,
-) => { readonly exitCode: number; readonly stderr: string };
 
 export type NativeBundleCheckOptions = {
   readonly root: string;
@@ -54,20 +45,11 @@ export type NativeBundleCheckResult = {
   readonly problems: ReadonlyArray<string>;
 };
 
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === 'object' && value !== null && !Array.isArray(value);
-}
-
 function isJourneyData(value: unknown): value is JourneyData {
-  return isRecord(value) && Array.isArray(value['steps']);
+  return BundleInspect.isRecord(value) && Array.isArray(value['steps']);
 }
 
-/**
- * `hermes-compiler` ships `hermesc` for x86_64 Linux and macOS, not ARM64 Linux.
- * On ARM64 Linux (`spark-ci-pool`), pass `--no-bytecode` so Metro + Vite verify
- * the full production JS bundle without invoking an x86_64 ELF binary; on macOS
- * and x86_64 Linux, compile Hermes `.hbc` bytecode as well.
- */
+/** `hermes-compiler` omits ARM64 Linux `hermesc`; full `expo export` needs `--no-bytecode` there. */
 export function needsNoBytecode(
   platformName: string = process.platform,
   arch: string = process.arch,
@@ -75,40 +57,12 @@ export function needsNoBytecode(
   return platformName === 'linux' && arch === 'arm64';
 }
 
-const defaultExportRunner: ExportRunner = (appRoot, outDir, platformsToExport) => {
-  const args = ['x', 'expo', 'export'];
-  for (const platform of platformsToExport) {
-    args.push('--platform', platform);
-  }
-  if (needsNoBytecode()) {
-    args.push('--no-bytecode');
-  }
-  args.push('--output-dir', outDir);
-  const child = Bun.spawnSync([process.execPath, ...args], {
-    cwd: appRoot,
-    env: {
-      ...process.env,
-      CI: '1',
-      NODE_ENV: 'production',
-      EXPO_NO_TELEMETRY: '1',
-      EXPO_NO_TYPESCRIPT_SETUP: '1',
-    },
-    stdout: 'pipe',
-    stderr: 'pipe',
-  });
-  return {
-    exitCode: child.exitCode,
-    stderr: `${child.stdout.toString()}\n${child.stderr.toString()}`.trim(),
-  };
-};
-
 async function checkFingerprints(
   root: string,
   app: string,
   appRoot: string,
   loadTool: (dir: string) => Promise<FingerprintTool>,
 ): Promise<string[]> {
-  const problems: string[] = [];
   const recordPath = path.join(appRoot, Build.recordName);
   const relRecord = path.relative(root, recordPath);
   if (!existsSync(recordPath)) {
@@ -124,16 +78,18 @@ async function checkFingerprints(
       `${relRecord}: invalid JSON (${error instanceof Error ? error.message : String(error)}).`,
     ];
   }
-  if (!isRecord(parsed)) {
+  if (!BundleInspect.isRecord(parsed)) {
     return [`${relRecord}: expected a JSON object keyed by platform.`];
   }
+  const problems: string[] = [];
   const tool = await loadTool(appRoot);
   for (const platform of platforms) {
     if (!Build.appIdOfApp(root, app, platform)) {
       continue;
     }
     const entry = parsed[platform];
-    const recordedHash = isRecord(entry) && typeof entry['hash'] === 'string' ? entry['hash'] : '';
+    const recordedHash =
+      BundleInspect.isRecord(entry) && typeof entry['hash'] === 'string' ? entry['hash'] : '';
     if (!shaPattern.test(recordedHash)) {
       problems.push(
         `${relRecord}: missing 40-char ${platform} fingerprint hash. Run \`mise exec -- bun run native:build --record\`.`,
@@ -150,84 +106,46 @@ async function checkFingerprints(
   return problems;
 }
 
-function inspectExportOutput(
-  app: string,
-  outDir: string,
-  expectedPlatforms: ReadonlyArray<Platform>,
-  minBytes: number,
-): { readonly problems: string[]; readonly bundles: number } {
-  const problems: string[] = [];
-  const metaPath = path.join(outDir, 'metadata.json');
-  if (!existsSync(metaPath)) {
-    return {
-      problems: [`apps/${app}: \`expo export\` wrote no metadata.json in its output directory.`],
-      bundles: 0,
-    };
+function targetsNative(root: string, journey: Journeys.Journey): boolean {
+  const fullPath = path.join(root, journey.file);
+  if (journey.platform !== 'native' || !existsSync(fullPath)) {
+    return false;
   }
-  let raw: unknown;
-  try {
-    raw = JSON.parse(readFileSync(metaPath, 'utf-8'));
-  } catch (error) {
-    return {
-      problems: [
-        `apps/${app}: metadata.json is not valid JSON (${error instanceof Error ? error.message : String(error)}).`,
-      ],
-      bundles: 0,
-    };
-  }
-  if (!isRecord(raw) || raw['bundler'] !== 'metro' || !isRecord(raw['fileMetadata'])) {
-    return {
-      problems: [`apps/${app}: metadata.json is missing Metro fileMetadata.`],
-      bundles: 0,
-    };
-  }
-  const { fileMetadata } = raw;
-  let bundles = 0;
-  for (const platform of expectedPlatforms) {
-    const entry = fileMetadata[platform];
-    const relBundle =
-      isRecord(entry) && typeof entry['bundle'] === 'string' ? entry['bundle'] : undefined;
-    if (!relBundle) {
-      problems.push(`apps/${app}: metadata.json lists no ${platform} bundle.`);
-      continue;
-    }
-    const bundlePath = path.join(outDir, relBundle);
-    if (!existsSync(bundlePath)) {
-      problems.push(`apps/${app}: exported ${platform} bundle ${relBundle} does not exist.`);
-      continue;
-    }
-    const { size } = statSync(bundlePath);
-    if (size < minBytes) {
-      problems.push(
-        `apps/${app}: exported ${platform} bundle ${relBundle} is ${size} bytes, below minimum ${minBytes} bytes.`,
-      );
-      continue;
-    }
-    if (bundlePath.endsWith('.js')) {
-      const content = readFileSync(bundlePath, 'utf-8');
-      if (content.includes('__loadBundleAsync(')) {
-        problems.push(
-          `apps/${app}: exported ${platform} bundle ${relBundle} contains lazy __loadBundleAsync calls, which fail without Expo's runtime loader.`,
-        );
-        continue;
-      }
-    }
-    bundles += 1;
-  }
-  return { problems, bundles };
+  const declared = Journeys.fieldOf(
+    Journeys.headerOf(readFileSync(fullPath, 'utf-8')),
+    'Actor and platform',
+  );
+  return declared ? /\bnative\b/iu.test(declared) : false;
 }
 
-function targetsNative(root: string, journey: Journeys.Journey): boolean {
-  if (journey.platform !== 'native') {
-    return false;
+async function compileOneMaestroFlow(
+  root: string,
+  journey: Journeys.Journey,
+  appId: string,
+  scheme: string | undefined,
+): Promise<string> {
+  if (!Journeys.isDataJourney(journey)) {
+    return readFileSync(path.join(root, journey.file), 'utf-8');
   }
-  const fullPath = path.join(root, journey.file);
-  if (!existsSync(fullPath)) {
-    return false;
+  const previous = process.env['JOURNEY_COMPILE'];
+  process.env['JOURNEY_COMPILE'] = '1';
+  try {
+    const loaded: unknown = await import(path.join(root, journey.file));
+    const candidates = BundleInspect.isRecord(loaded)
+      ? Object.values(loaded).filter(isJourneyData)
+      : [];
+    const [only] = candidates;
+    if (candidates.length !== 1 || !only) {
+      throw new Error(`expected 1 exported journey(), found ${candidates.length}`);
+    }
+    return toMaestro(only, appId, scheme ? { scheme } : {}).flow;
+  } finally {
+    if (previous === undefined) {
+      delete process.env['JOURNEY_COMPILE'];
+    } else {
+      process.env['JOURNEY_COMPILE'] = previous;
+    }
   }
-  const header = Journeys.headerOf(readFileSync(fullPath, 'utf-8'));
-  const declared = Journeys.fieldOf(header, 'Actor and platform');
-  return declared ? /\bnative\b/iu.test(declared) : false;
 }
 
 async function verifyMaestroFlows(
@@ -235,7 +153,6 @@ async function verifyMaestroFlows(
   app: string,
   requireWork: boolean,
 ): Promise<{ readonly problems: string[]; readonly flows: number }> {
-  const problems: string[] = [];
   const nativeJourneys = Journeys.journeys(root).filter((item) => targetsNative(root, item));
   if (nativeJourneys.length === 0) {
     return {
@@ -256,44 +173,23 @@ async function verifyMaestroFlows(
   const rawConfig: unknown = existsSync(appJsonPath)
     ? JSON.parse(readFileSync(appJsonPath, 'utf-8'))
     : undefined;
-  const expoSection = isRecord(rawConfig) && isRecord(rawConfig['expo']) ? rawConfig['expo'] : {};
+  const expoSection =
+    BundleInspect.isRecord(rawConfig) && BundleInspect.isRecord(rawConfig['expo'])
+      ? rawConfig['expo']
+      : {};
   const scheme = typeof expoSection['scheme'] === 'string' ? expoSection['scheme'] : undefined;
 
+  const problems: string[] = [];
   let flows = 0;
   for (const journey of nativeJourneys) {
     try {
-      let yamlText: string;
-      if (Journeys.isDataJourney(journey)) {
-        const previous = process.env['JOURNEY_COMPILE'];
-        process.env['JOURNEY_COMPILE'] = '1';
-        try {
-          const loaded: unknown = await import(path.join(root, journey.file));
-          const candidates = isRecord(loaded) ? Object.values(loaded).filter(isJourneyData) : [];
-          const [only] = candidates;
-          if (candidates.length !== 1 || !only) {
-            problems.push(
-              `${journey.file}: expected 1 exported journey(), found ${candidates.length}.`,
-            );
-            continue;
-          }
-          yamlText = toMaestro(only, appId, scheme ? { scheme } : {}).flow;
-        } finally {
-          if (previous === undefined) {
-            delete process.env['JOURNEY_COMPILE'];
-          } else {
-            process.env['JOURNEY_COMPILE'] = previous;
-          }
-        }
-      } else {
-        yamlText = readFileSync(path.join(root, journey.file), 'utf-8');
-      }
-      const parsedFlow = FlowParts.flowOf(yamlText);
-      const deviceParts = parsedFlow.parts.filter((part) => part.kind === 'device');
+      const yamlText = await compileOneMaestroFlow(root, journey, appId, scheme);
+      const deviceParts = FlowParts.flowOf(yamlText).parts.filter((part) => part.kind === 'device');
       if (deviceParts.length === 0) {
         problems.push(`${journey.file}: compiled Maestro flow has 0 device step parts.`);
-        continue;
+      } else {
+        flows += 1;
       }
-      flows += 1;
     } catch (error) {
       problems.push(
         `${journey.file}: failed Maestro compilation (${error instanceof Error ? error.message : String(error)}).`,
@@ -309,13 +205,6 @@ function shouldSkipForDocsOnly(root: string, base: string | undefined): boolean 
   return files !== null && files.every(PathsMjs.isDocsOnly);
 }
 
-type SingleAppVerification = {
-  readonly verifiedApp: number;
-  readonly verifiedBundles: number;
-  readonly verifiedFlows: number;
-  readonly problems: ReadonlyArray<string>;
-};
-
 async function verifySingleNativeApp(
   app: string,
   context: {
@@ -327,7 +216,7 @@ async function verifySingleNativeApp(
     readonly exportBundles: ExportRunner;
     readonly log: (line: string) => void;
   },
-): Promise<SingleAppVerification> {
+) {
   const appRoot = path.join(context.root, 'apps', app);
   const activePlatforms = platforms.filter((platform) =>
     Boolean(Build.appIdOfApp(context.root, app, platform)),
@@ -342,17 +231,21 @@ async function verifySingleNativeApp(
       ],
     };
   }
-
   const problems = await checkFingerprints(context.root, app, appRoot, context.fingerprintTool);
   let verifiedApp = 0;
   let verifiedBundles = 0;
-
   const outDir = mkdtempSync(path.join(tmpdir(), `fond-native-bundle-${app}-`));
   try {
     const started = performance.now();
     const exported = context.exportBundles(appRoot, outDir, activePlatforms);
     if (exported.exitCode === 0) {
-      const inspected = inspectExportOutput(app, outDir, activePlatforms, context.minBytes);
+      const inspected = BundleInspect.inspectExportOutput(
+        app,
+        appRoot,
+        outDir,
+        activePlatforms,
+        context.minBytes,
+      );
       problems.push(...inspected.problems);
       verifiedBundles += inspected.bundles;
       if (inspected.problems.length === 0 && inspected.bundles === activePlatforms.length) {
@@ -364,20 +257,18 @@ async function verifySingleNativeApp(
       }
     } else {
       problems.push(
-        `apps/${app}: \`expo export\` failed (exit ${exported.exitCode}):\n${exported.stderr}`,
+        `apps/${app}: bundle export failed (exit ${exported.exitCode}):\n${exported.stderr}`,
       );
     }
   } finally {
     rmSync(outDir, { recursive: true, force: true });
   }
-
   let verifiedFlows = 0;
   if (context.verifyMaestro) {
     const maestro = await verifyMaestroFlows(context.root, app, context.requireWork);
     problems.push(...maestro.problems);
     verifiedFlows += maestro.flows;
   }
-
   return { verifiedApp, verifiedBundles, verifiedFlows, problems };
 }
 
@@ -413,7 +304,7 @@ export async function checkNativeBundle(
     verifyMaestro = true,
     minBytes = minBundleBytes,
     fingerprintTool = Build.expoFingerprint,
-    exportBundles = defaultExportRunner,
+    exportBundles = BundleInspect.defaultExportRunner,
     log = console.log,
   } = options;
 
@@ -421,7 +312,6 @@ export async function checkNativeBundle(
     log('Native bundle check: docs-only or empty diff; skipping native bundle export.');
     return { skipped: true, verifiedApps: 0, verifiedBundles: 0, verifiedFlows: 0, problems: [] };
   }
-
   const apps = Apps.nativeApps(root);
   if (apps.length === 0) {
     return {
@@ -439,7 +329,6 @@ export async function checkNativeBundle(
   let verifiedApps = 0;
   let verifiedBundles = 0;
   let verifiedFlows = 0;
-
   for (const app of apps) {
     const one = await verifySingleNativeApp(app, {
       root,
@@ -455,13 +344,11 @@ export async function checkNativeBundle(
     verifiedFlows += one.verifiedFlows;
     problems.push(...one.problems);
   }
-
   if (problems.length === 0) {
     problems.push(
       ...zeroWorkProblems(requireWork, verifyMaestro, verifiedApps, verifiedBundles, verifiedFlows),
     );
   }
-
   return { skipped: false, verifiedApps, verifiedBundles, verifiedFlows, problems };
 }
 
