@@ -266,11 +266,21 @@ export const artStageCanvasMount = Mount.make(
         lastMs: number;
       } | null = null;
 
+      const syncReducedMotion = () => {
+        if (
+          win.matchMedia?.('(prefers-reduced-motion: reduce)').matches === true &&
+          !view.reduced
+        ) {
+          view = { ...view, reduced: true };
+        }
+      };
+
       const startLoop = () => {
         stopLoop();
         if (!active || disposed || !view.visible) {
           return;
         }
+        syncReducedMotion();
         const nowPerf = win.performance.now();
         if (view.reduced || currentArgs.paused) {
           transition = null;
@@ -286,6 +296,11 @@ export const artStageCanvasMount = Mount.make(
         const tick = (ts: number) => {
           if (disposed || !active) {
             rafId = null;
+            return;
+          }
+          if (win.matchMedia?.('(prefers-reduced-motion: reduce)').matches === true) {
+            view = { ...view, reduced: true };
+            startLoop();
             return;
           }
           const dt = lastFrameTs === null ? 0 : Math.max(0, (ts - lastFrameTs) / 1000);
