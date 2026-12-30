@@ -364,7 +364,12 @@ export function checkPlatformParity(
 
 if (import.meta.main) {
   const root = path.resolve(fileURLToPath(new URL('..', import.meta.url)));
-  const problems = checkPlatformParity(root);
+  const prTitle = process.env['PR_TITLE'];
+  const headRef = process.env['GITHUB_HEAD_REF'];
+  const problems = checkPlatformParity(root, undefined, undefined, {
+    ...(prTitle ? { prTitle } : {}),
+    ...(headRef ? { branch: headRef } : {}),
+  });
   if (problems.length > 0) {
     console.error(problems.join('\n'));
     process.exit(1);

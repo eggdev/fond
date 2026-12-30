@@ -52,15 +52,13 @@ function isFeatureChange(
   baseRef: string | null,
   options?: FeatureDiffParityOptions,
 ): boolean {
-  const title = options?.prTitle ?? process.env['PR_TITLE'] ?? '';
+  const title = options?.prTitle ?? '';
   if (featureSubjectPattern.test(title.trim())) {
     return true;
   }
   const hasGit = existsSync(path.join(root, '.git'));
   const branch =
-    options?.branch ??
-    process.env['GITHUB_HEAD_REF'] ??
-    (hasGit ? (runGit(root, 'rev-parse', '--abbrev-ref', 'HEAD') ?? '') : '');
+    options?.branch ?? (hasGit ? (runGit(root, 'rev-parse', '--abbrev-ref', 'HEAD') ?? '') : '');
   if (branch.trim().startsWith('feat/')) {
     return true;
   }
