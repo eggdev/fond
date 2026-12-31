@@ -30,6 +30,7 @@ import type {
 import { Effect, Match } from 'effect';
 
 export type GenerateSessionOptions = {
+  readonly targetDate?: string;
   readonly archetype?: WorkoutArchetype;
   readonly targetMinutes?: number;
   readonly recentArchetypes?: ReadonlyArray<WorkoutArchetype>;
@@ -160,6 +161,19 @@ function resolveSessionArchetype(
   return PlannerTiming.chooseNextArchetype(normalizedArchetypes, rotationFallback);
 }
 
+function resolveNormalizedHistory(options: GenerateSessionOptions) {
+  const rawSummaries: ReadonlyArray<RecentSessionSummary> =
+    options.recentSessionSummaries !== undefined && options.recentSessionSummaries.length > 0
+      ? options.recentSessionSummaries
+      : (options.recentArchetypes ?? []).map((archetype) => ({ archetype }));
+  const recentSummaries = RecentLoad.normalizeRecentSessions(rawSummaries);
+  const normalizedArchetypes =
+    recentSummaries.length > 0
+      ? recentSummaries.map((session) => session.archetype)
+      : (options.recentArchetypes ?? []);
+  return { recentSummaries, normalizedArchetypes };
+}
+
 function resolveHrPlanInputs(
   library: SanitizedLibrary,
   equipment: HouseholdEquipment,
@@ -173,18 +187,14 @@ function resolveHrPlanInputs(
     options.recentVitals,
   );
   const hrZones = HeartRate.computeKarvonenZones(hrProfile);
-  const rawSummaries: ReadonlyArray<RecentSessionSummary> =
-    options.recentSessionSummaries !== undefined && options.recentSessionSummaries.length > 0
-      ? options.recentSessionSummaries
-      : (options.recentArchetypes ?? []).map((archetype) => ({ archetype }));
-  const recentSummaries = RecentLoad.normalizeRecentSessions(rawSummaries);
-  const normalizedArchetypes =
-    recentSummaries.length > 0
-      ? recentSummaries.map((session) => session.archetype)
-      : (options.recentArchetypes ?? []);
+  const { recentSummaries, normalizedArchetypes } = resolveNormalizedHistory(options);
   const hasBoard = hasPilatesBoard(library, equipment);
   const hrRec = HeartRateScheduler.recommendHeartRateSession({
     profile: hrProfile,
+    ...(options.targetDate === undefined ? {} : { targetDate: options.targetDate }),
+    ...(options.heartRateProfile?.scheduledWeekdays === undefined
+      ? {}
+      : { scheduledWeekdays: options.heartRateProfile.scheduledWeekdays }),
     ...(options.recentVitals === undefined ? {} : { vitals: options.recentVitals }),
     recentSessions: recentSummaries,
     hasBike: hasStationaryBike(library, equipment),

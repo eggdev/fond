@@ -4,21 +4,29 @@ import type { QueuedWorkout } from '@repo/workout/contract/workout';
 import type {
   HeartRateProfile,
   HeartRateZoneBand,
+  HrvStatistic,
   ReadinessAssessment,
   WeeklyZoneBudget,
 } from '@repo/workout/types/heart-rate';
 import * as HeartRate from '@repo/workout/types/heart-rate-math';
 import * as HeartRateScheduler from '@repo/workout/types/heart-rate-scheduler';
+import type { RecentSessionSummary } from '@repo/workout/types/recent-load';
 import type { LiveWorkoutState, PlaybackStep, SessionPlan } from '@repo/workout/types/workout';
 import type { PersonalGoals } from '@repo/workout/ui/health-bridge';
+import type { ExternalHealthWorkout } from '@repo/workout/ui/health-workouts';
+import * as HealthWorkouts from '@repo/workout/ui/health-workouts';
 import { AsyncResult } from 'effect/reactivity';
 
 export type DerivedHealthDaySlice = {
   readonly date: string;
   readonly restingHrBpm?: number | undefined;
+  readonly rhrSourceId?: string | undefined;
   readonly hrvMs?: number | undefined;
+  readonly hrvStatistic?: HrvStatistic | undefined;
+  readonly hrvSourceId?: string | undefined;
   readonly sleepHours?: number | undefined;
   readonly peakHrBpm?: number | undefined;
+  readonly workouts?: ReadonlyArray<ExternalHealthWorkout> | undefined;
 };
 
 export type DerivedWorkoutModelSlice = {
@@ -96,6 +104,28 @@ function filterExerciseSteps(
   );
 }
 
+function buildDerivedRecentSessions(
+  snapshot: WorkoutSyncSnapshot | null,
+  healthDays: ReadonlyArray<DerivedHealthDaySlice>,
+): ReadonlyArray<RecentSessionSummary> {
+  const fondSessions: RecentSessionSummary[] = (snapshot?.sessions ?? [])
+    .slice(0, 10)
+    .map((session) => {
+      const plan = Helpers.decodePlanEnvelope(session.planJson)?.plan ?? null;
+      const rideBlock = plan?.blocks.find((block) => block.kind === 'ride');
+      const targetZone = plan?.hrPrescription?.targetZone;
+      return {
+        date: session.date,
+        completedAt: session.completedAt,
+        archetype: session.archetype,
+        durationMinutes: session.durationMinutes,
+        ...(targetZone === undefined ? {} : { targetZone }),
+        ...(rideBlock === undefined ? {} : { rideStyle: rideBlock.rideStyle }),
+      };
+    });
+  return HealthWorkouts.mergeFondAndHealthSessions(fondSessions, healthDays);
+}
+
 export function deriveWorkoutView(
   syncResult: AsyncResult.AsyncResult<WorkoutSyncSnapshot, never>,
   model: DerivedWorkoutModelSlice,
@@ -112,13 +142,7 @@ export function deriveWorkoutView(
     model.liveState?.steps.find((step) => step.id === model.selectedStepId) ??
     null;
 
-  const vitals = model.healthDays.map((day) => ({
-    date: day.date,
-    ...(day.restingHrBpm === undefined ? {} : { restingHrBpm: day.restingHrBpm }),
-    ...(day.hrvMs === undefined ? {} : { hrvMs: day.hrvMs }),
-    ...(day.sleepHours === undefined ? {} : { sleepHours: day.sleepHours }),
-    ...(day.peakHrBpm === undefined ? {} : { peakHrBpm: day.peakHrBpm }),
-  }));
+  const vitals = HealthWorkouts.toRecentVitalDays(model.healthDays);
   const hrProfile = HeartRate.resolveHeartRateProfile(
     {
       ageYears: model.goals.ageYears,
@@ -131,13 +155,11 @@ export function deriveWorkoutView(
   );
   const hrZones = HeartRate.computeKarvonenZones(hrProfile);
   const hrReadiness = HeartRate.assessDailyReadiness(vitals);
-  const recentSummaries = (snapshot?.sessions ?? []).slice(0, 7).map((session) => ({
-    archetype: session.archetype,
-    durationMinutes: session.durationMinutes,
-  }));
+  const recentSummaries = buildDerivedRecentSessions(snapshot, model.healthDays);
   const hrWeeklyBudget = HeartRateScheduler.summarizeWeeklyZoneBudget(
     recentSummaries,
     hrProfile.splitModel,
+    model.todayDate,
   );
 
   return {

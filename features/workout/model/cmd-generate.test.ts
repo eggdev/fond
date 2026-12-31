@@ -1,6 +1,7 @@
 import { expect, test } from 'bun:test';
 
 import * as CmdGenerate from '@features/workout/model/cmd-generate';
+import * as WorkoutDerive from '@features/workout/model/workout-derive';
 import * as Helpers from '@features/workout/model/workout-helpers';
 import * as Queries from '@features/workout/model/workout-queries';
 import { accessClient } from '@repo/access/runtime/client';
@@ -11,6 +12,9 @@ import { workoutClient } from '@repo/workout/runtime/client';
 import * as HeartRate from '@repo/workout/types/heart-rate-math';
 import * as HeartRateScheduler from '@repo/workout/types/heart-rate-scheduler';
 import type { SessionPlan } from '@repo/workout/types/workout';
+import * as AthVitalsStorage from '@repo/workout/ui/ath-vitals-storage';
+import * as HealthBridge from '@repo/workout/ui/health-bridge';
+import { AsyncResult } from 'effect/reactivity';
 
 const bikePlan: SessionPlan = {
   id: 'bike-plan',
@@ -140,4 +144,66 @@ test('buildRecentSessionHistory reverses descending pool history into chronologi
     recentSessions,
   });
   expect(rec.archetype).toBe('upper_push_pull');
+});
+
+test('buildGenerateRequest and deriveWorkoutView forward Apple Health vitals, external workouts, and scheduledWeekdays', () => {
+  const { contracts, commands } = Define.clientOf([accessClient, workoutClient]);
+  const pool = Pool.createPool(commands, contracts);
+  pool.confirmActor({ organizationId: 'studio', userId: 'local-athlete' });
+  pool.run(Contract.saveStreak, {
+    id: 'streak-local-athlete',
+    userId: 'local-athlete',
+    consecutiveScheduledCount: 2,
+    earnedShortenTokens: 0,
+    totalCompleted: 2,
+    scheduledWeekdaysJson: '[1,2,4,5]',
+    lastEvaluatedDate: '2026-12-30',
+    completedDatesJson: '["2026-12-29","2026-12-30"]',
+    action: 'sync',
+  });
+
+  const mergedHealthDays = AthVitalsStorage.mergeHealthAndAthDays(
+    [
+      {
+        date: '2026-12-29',
+        restingHrBpm: 54,
+        rhrSourceId: 'apple-healthkit',
+        hrvMs: 65,
+        hrvStatistic: 'sdnn',
+        hrvSourceId: 'apple-healthkit',
+        workouts: [
+          {
+            activityType: 'cycling',
+            durationMinutes: 30,
+            activeKcal: 240,
+            completedAt: '2026-12-29T13:00:00.000Z',
+          },
+        ],
+      },
+    ],
+    [],
+  );
+
+  const snapshot = Queries.readPoolSnapshot(pool);
+  const request = CmdGenerate.buildGenerateRequest(snapshot, mergedHealthDays, {
+    date: '2026-12-31',
+  });
+  expect(request.heartRateProfile?.scheduledWeekdays).toEqual([1, 2, 4, 5]);
+  expect(request.recentVitals?.[0]?.hrvStatistic).toBe('sdnn');
+  expect(request.recentVitals?.[0]?.hrvSourceId).toBe('apple-healthkit');
+  expect(request.recentArchetypes).toEqual(['peloton_ride']);
+
+  const derived = WorkoutDerive.deriveWorkoutView(AsyncResult.success(snapshot), {
+    todayDate: '2026-12-31',
+    awaitingPlan: false,
+    query: '',
+    selectedStepId: null,
+    voiceEnabled: false,
+    liveState: null,
+    appliedRemoteUpdatedAt: null,
+    goals: HealthBridge.DEFAULT_PERSONAL_GOALS,
+    healthDays: mergedHealthDays,
+  });
+  expect(derived.hrProfile.restingHrBpm).toBe(54);
+  expect(derived.hrWeeklyBudget.zone2Sessions).toBe(1);
 });

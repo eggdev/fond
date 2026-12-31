@@ -195,7 +195,10 @@ function buildGenerateOptions(body: GenerateRequestBody): Planner.GenerateSessio
   const targetMinutes =
     typeof body.minutes === 'number' && Number.isFinite(body.minutes) ? body.minutes : undefined;
 
+  const targetDate = typeof body.date === 'string' && body.date.length > 0 ? body.date : undefined;
+
   return {
+    ...(targetDate === undefined ? {} : { targetDate }),
     ...(archetype === undefined ? {} : { archetype }),
     ...(rideStyle === undefined ? {} : { rideStyle }),
     ...(targetMinutes === undefined ? {} : { targetMinutes }),
