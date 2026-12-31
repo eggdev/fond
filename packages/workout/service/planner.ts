@@ -14,11 +14,10 @@ import type {
 } from '@repo/workout/types/heart-rate';
 import * as HeartRate from '@repo/workout/types/heart-rate-math';
 import * as HeartRateScheduler from '@repo/workout/types/heart-rate-scheduler';
-import type {
-  HeartRateSessionRecommendation,
-  RecentSessionSummary,
-} from '@repo/workout/types/heart-rate-scheduler';
+import type { HeartRateSessionRecommendation } from '@repo/workout/types/heart-rate-scheduler';
 import type { PlanningError } from '@repo/workout/types/planning-error';
+import * as RecentLoad from '@repo/workout/types/recent-load';
+import type { RecentSessionSummary } from '@repo/workout/types/recent-load';
 import { ValidationError } from '@repo/workout/types/validation-error';
 import type {
   HouseholdEquipment,
@@ -145,6 +144,7 @@ function resolveSessionArchetype(
   hasHrInputs: boolean,
   hrArchetype: WorkoutArchetype,
   hasBoard: boolean,
+  normalizedArchetypes: ReadonlyArray<WorkoutArchetype>,
 ): WorkoutArchetype {
   if (options.archetype !== undefined) {
     return options.archetype;
@@ -157,7 +157,7 @@ function resolveSessionArchetype(
     (hasBoard
       ? PlannerTiming.DEFAULT_ARCHETYPE_ROTATION
       : PlannerTiming.DEFAULT_ARCHETYPE_ROTATION.filter((item) => item !== 'pilates_core'));
-  return PlannerTiming.chooseNextArchetype(options.recentArchetypes ?? [], rotationFallback);
+  return PlannerTiming.chooseNextArchetype(normalizedArchetypes, rotationFallback);
 }
 
 function resolveHrPlanInputs(
@@ -173,9 +173,15 @@ function resolveHrPlanInputs(
     options.recentVitals,
   );
   const hrZones = HeartRate.computeKarvonenZones(hrProfile);
-  const recentSummaries: ReadonlyArray<RecentSessionSummary> =
-    options.recentSessionSummaries ??
-    (options.recentArchetypes ?? []).map((archetype) => ({ archetype }));
+  const rawSummaries: ReadonlyArray<RecentSessionSummary> =
+    options.recentSessionSummaries !== undefined && options.recentSessionSummaries.length > 0
+      ? options.recentSessionSummaries
+      : (options.recentArchetypes ?? []).map((archetype) => ({ archetype }));
+  const recentSummaries = RecentLoad.normalizeRecentSessions(rawSummaries);
+  const normalizedArchetypes =
+    recentSummaries.length > 0
+      ? recentSummaries.map((session) => session.archetype)
+      : (options.recentArchetypes ?? []);
   const hasBoard = hasPilatesBoard(library, equipment);
   const hrRec = HeartRateScheduler.recommendHeartRateSession({
     profile: hrProfile,
@@ -184,7 +190,13 @@ function resolveHrPlanInputs(
     hasBike: hasStationaryBike(library, equipment),
     hasPilatesBoard: hasBoard,
   });
-  const archetype = resolveSessionArchetype(options, hasHrInputs, hrRec.archetype, hasBoard);
+  const archetype = resolveSessionArchetype(
+    options,
+    hasHrInputs,
+    hrRec.archetype,
+    hasBoard,
+    normalizedArchetypes,
+  );
   const rideStyle =
     options.rideStyle ??
     (hasHrInputs && archetype === 'peloton_ride' ? hrRec.rideStyle : undefined);

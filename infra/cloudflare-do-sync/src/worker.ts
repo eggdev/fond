@@ -18,7 +18,7 @@ import * as LibraryParse from '../../../packages/workout/service/library-parse.t
 import * as Planner from '../../../packages/workout/service/planner.ts';
 import * as Playback from '../../../packages/workout/service/playback.ts';
 import * as HeartRateTypes from '../../../packages/workout/types/heart-rate.ts';
-import type { RecentSessionSummary } from '../../../packages/workout/types/heart-rate-scheduler.ts';
+import type { RecentSessionSummary } from '../../../packages/workout/types/recent-load.ts';
 import type { RecentVitalDay } from '../../../packages/workout/types/heart-rate.ts';
 import * as WorkoutTypes from '../../../packages/workout/types/workout.ts';
 import type {
@@ -362,9 +362,13 @@ async function handleWorkoutApi(
         const dur = item['durationMinutes'];
         const tz = item['targetZone'];
         const rs = item['rideStyle'];
+        const date = item['date'];
+        const completedAt = item['completedAt'];
         return [
           {
             archetype: item['archetype'],
+            ...(typeof date === 'string' && date.length > 0 ? { date } : {}),
+            ...(typeof completedAt === 'string' && completedAt.length > 0 ? { completedAt } : {}),
             ...(typeof dur === 'number' && Number.isFinite(dur) ? { durationMinutes: dur } : {}),
             ...(tz === 1 || tz === 2 || tz === 3 || tz === 4 || tz === 5 ? { targetZone: tz } : {}),
             ...(typeof rs === 'string' && isRideStyle(rs) ? { rideStyle: rs } : {}),

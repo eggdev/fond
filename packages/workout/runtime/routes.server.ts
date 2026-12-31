@@ -128,6 +128,8 @@ function extractRecentVitals(
 
 type RecentSessionEntry = {
   readonly archetype: WorkoutArchetype;
+  readonly date?: string;
+  readonly completedAt?: string;
   readonly durationMinutes?: number;
   readonly targetZone?: HeartRateTypes.HeartRateZoneNumber;
   readonly rideStyle?: RideClassStyle;
@@ -147,8 +149,11 @@ function extractRecentSummaries(
       const dur = item['durationMinutes'];
       const tz = item['targetZone'];
       const rs = item['rideStyle'];
+      const { date, completedAt } = item;
       out.push({
         archetype: item['archetype'],
+        ...(typeof date === 'string' && date.length > 0 ? { date } : {}),
+        ...(typeof completedAt === 'string' && completedAt.length > 0 ? { completedAt } : {}),
         ...(typeof dur === 'number' && Number.isFinite(dur) ? { durationMinutes: dur } : {}),
         ...(tz === 1 || tz === 2 || tz === 3 || tz === 4 || tz === 5 ? { targetZone: tz } : {}),
         ...(typeof rs === 'string' && isRideStyle(rs) ? { rideStyle: rs } : {}),
