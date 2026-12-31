@@ -16,7 +16,19 @@
     "directory": "../../apps/web/dist/client",
     "binding": "ASSETS",
     "not_found_handling": "single-page-application",
-    "run_worker_first": ["/health", "/api", "/api/*", "/media", "/sync", "/sync/*", "/media/*"]
+    "run_worker_first": [
+      "/",
+      "/workout",
+      "/sign-in",
+      "/sign-up",
+      "/health",
+      "/api",
+      "/api/*",
+      "/media",
+      "/media/*",
+      "/sync",
+      "/sync/*"
+    ]
   },
 
   "durable_objects": {
