@@ -271,7 +271,9 @@ jobs:
           bun tools/check-primitives-proof.ts
         env:
           JOURNEY_SHARD: ${{ matrix.shard }}
-          JOURNEY_WORKERS: '2'
+          # Spark gives each runner 9 GiB. Match Playwright's single-worker
+          # policy below 12 GiB, especially for two-device workout journeys.
+          JOURNEY_WORKERS: ${{ runner.environment == 'self-hosted' && '1' || '2' }}
           PORTLESS_STATE_DIR: ${{ runner.temp }}/clutch-portless
       - name: Keep the traces of a failed journey
         if: failure()
