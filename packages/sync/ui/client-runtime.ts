@@ -15,6 +15,8 @@ export type ClientOptions = {
   readonly connectionReady: Effect.Effect<void>;
   readonly stamps?: Stamps;
   readonly headers?: Readonly<globalThis.Record<string, string>>;
+  /** Optional local reset signal (e.g. profile switch) that cleanly tears down and rebuilds the sync session. */
+  readonly sessionReset?: (trigger: () => void) => () => void;
 };
 
 /**
@@ -52,6 +54,14 @@ export function acquireClient(
     const onSessionEnded = () => {
       Deferred.doneUnsafe(ended, Effect.succeed('ended' as const));
     };
+
+    if (options.sessionReset) {
+      const subscribeReset = options.sessionReset;
+      yield* Effect.acquireRelease(
+        Effect.sync(() => subscribeReset(onSessionEnded)),
+        (unsubscribe) => Effect.sync(unsubscribe),
+      );
+    }
 
     yield* options.connectionReady.pipe(
       Effect.andThen(

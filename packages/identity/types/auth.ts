@@ -9,6 +9,14 @@ export const AuthUser = Schema.Struct({
 });
 export type AuthUser = typeof AuthUser.Type;
 
+/** A profile saved on this device for fast multi-profile switching (e.g. shared Peloton). */
+export const SavedProfile = Schema.Struct({
+  user: AuthUser,
+  hasToken: Schema.Boolean,
+  addedAtMs: Schema.Number,
+});
+export type SavedProfile = typeof SavedProfile.Type;
+
 export type SignUpInput = {
   readonly name: string;
   readonly email: string;

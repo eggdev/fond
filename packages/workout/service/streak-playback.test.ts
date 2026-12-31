@@ -163,3 +163,116 @@ test('Zone 2 ride generates varied spin-class tracks with standing relief, 30s u
     expect(step.audio.countdownCue).toBe('3, 2, 1.');
   }
 });
+
+test('projectLiveWorkoutState catches up running timers across steps without replaying old cues', async () => {
+  const catalog = await Effect.runPromise(FitnessFiles.loadFitnessCatalog());
+  const plan = Effect.runSync(
+    Planner.generateCohesiveSession(catalog.library, catalog.defaultEquipment, {
+      archetype: 'flow_mobility',
+      seed: 11,
+      targetMinutes: 15,
+    }),
+  );
+  const steps = Playback.compilePlaybackSteps(plan, catalog.library);
+  const firstStepMs = (steps[0]?.plannedSeconds ?? 30) * 1000;
+  const started = PlaybackReducer.reduceLiveWorkoutState(
+    PlaybackReducer.createLiveWorkoutState('sync-proj-1', steps),
+    { type: 'start' },
+  );
+  const anchored = { ...started, syncedAtMs: 1_700_000_000_000, originClientId: 'peloton-a' };
+
+  const projected = PlaybackReducer.projectLiveWorkoutState(
+    anchored,
+    undefined,
+    1_700_000_000_000 + firstStepMs + 8000,
+  );
+  expect(projected.currentStepIndex).toBe(1);
+  expect(projected.stepElapsedMs).toBe(8000);
+  expect(projected.pendingAudioQueue).toHaveLength(0);
+
+  // Paused sessions do not advance when projected.
+  const paused = PlaybackReducer.reduceLiveWorkoutState(anchored, { type: 'pause' });
+  const projectedPaused = PlaybackReducer.projectLiveWorkoutState(
+    paused,
+    undefined,
+    1_700_000_060_000,
+  );
+  expect(projectedPaused.status).toBe('paused');
+  expect(projectedPaused.stepElapsedMs).toBe(0);
+});
+
+test('mergeRemoteLiveWorkoutState ignores own echoes, avoids jitter on bike stats, and adopts drift or step changes', async () => {
+  const catalog = await Effect.runPromise(FitnessFiles.loadFitnessCatalog());
+  const plan = Effect.runSync(
+    Planner.generateCohesiveSession(catalog.library, catalog.defaultEquipment, {
+      archetype: 'flow_mobility',
+      seed: 12,
+      targetMinutes: 15,
+    }),
+  );
+  const steps = Playback.compilePlaybackSteps(plan, catalog.library);
+  const started = PlaybackReducer.reduceLiveWorkoutState(
+    PlaybackReducer.createLiveWorkoutState('sync-merge-1', steps),
+    { type: 'start' },
+  );
+  const local = PlaybackReducer.reduceLiveWorkoutState(started, { type: 'tick', deltaMs: 10_000 });
+
+  // Own echo is ignored.
+  const echo = PlaybackReducer.mergeRemoteLiveWorkoutState(
+    local,
+    { ...local, originClientId: 'phone-1', syncedAtMs: 1_700_000_010_000 },
+    { nowMs: 1_700_000_011_000, localClientId: 'phone-1' },
+  );
+  expect(echo.changed).toBe(false);
+
+  // Small drift (1s) with fresh bike telemetry merges bikeStats without resetting local timer.
+  const telemetryUpdate = PlaybackReducer.mergeRemoteLiveWorkoutState(
+    local,
+    {
+      ...local,
+      stepElapsedMs: 9000,
+      syncedAtMs: 1_700_000_010_000,
+      originClientId: 'peloton-1',
+      bikeStats: {
+        sensorStatus: 'connected',
+        source: 'titan-usb',
+        cadenceRpm: 86,
+        resistance: 42,
+        outputWatts: 185,
+        speedMph: 20.1,
+        totalOutputKj: 22.4,
+        distanceMiles: 1.8,
+        avgOutputWatts: 180,
+        peakOutputWatts: 210,
+        avgCadenceRpm: 84,
+        avgResistance: 41,
+        activeSeconds: 20,
+        sampleCount: 40,
+        outputSumWatts: 7200,
+        cadenceSumRpm: 3360,
+        resistanceSum: 1640,
+        permissionNeeded: false,
+        error: null,
+      },
+    },
+    { nowMs: 1_700_000_010_000, localClientId: 'phone-1' },
+  );
+  expect(telemetryUpdate.changed).toBe(true);
+  expect(telemetryUpdate.stepTransitioned).toBe(false);
+  expect(telemetryUpdate.state.stepElapsedMs).toBe(10_000);
+  expect(telemetryUpdate.state.bikeStats?.cadenceRpm).toBe(86);
+
+  // Large drift (> 2.5s) snaps timer to remote clock.
+  const drifted = PlaybackReducer.mergeRemoteLiveWorkoutState(
+    local,
+    {
+      ...local,
+      stepElapsedMs: 20_000,
+      syncedAtMs: 1_700_000_020_000,
+      originClientId: 'peloton-1',
+    },
+    { nowMs: 1_700_000_020_000, localClientId: 'phone-1' },
+  );
+  expect(drifted.changed).toBe(true);
+  expect(drifted.state.stepElapsedMs).toBe(20_000);
+});

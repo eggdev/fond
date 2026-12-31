@@ -1,3 +1,4 @@
+import * as CmdSyncLive from '@features/workout/model/cmd-sync-live';
 import * as Helpers from '@features/workout/model/workout-helpers';
 import * as Queries from '@features/workout/model/workout-queries';
 import * as Client from '@repo/sync/ui/client';
@@ -88,6 +89,11 @@ export class CompleteWorkoutCommand extends Command.Service<CompleteWorkoutComma
             isScheduledDay,
           });
 
+          const finishedStateJson = CmdSyncLive.stampLiveStateJson(
+            args.liveStateJson ?? '{}',
+            nowMs,
+            CmdSyncLive.currentSyncClientId(),
+          );
           pool.run(Contract.syncLivePlayback, {
             id: snapshot.livePlayback?.id ?? `live-${snapshot.spaceId}`,
             spaceId: snapshot.spaceId,
@@ -95,8 +101,8 @@ export class CompleteWorkoutCommand extends Command.Service<CompleteWorkoutComma
             queuedWorkoutId: args.queuedWorkoutId,
             status: 'finished',
             stepIndex: 0,
-            stateJson: args.liveStateJson ?? '{}',
-            controllerDevice: 'web',
+            stateJson: finishedStateJson,
+            controllerDevice: CmdSyncLive.resolveControllerDevice(),
           });
           return true;
         }),

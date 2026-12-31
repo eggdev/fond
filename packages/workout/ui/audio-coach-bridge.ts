@@ -2,6 +2,9 @@ import type { AudioCue } from '@repo/workout/types/workout';
 
 export type CoachBeepKind = 'countdown' | 'transition' | 'complete';
 
+const VOICE_ENABLED_PREF_ID = 'fond.v2.voice-coach-enabled';
+let memoryVoiceEnabled: boolean | null = null;
+
 function isRecord(value: unknown): value is globalThis.Record<string, unknown> {
   return typeof value === 'object' && value !== null;
 }
@@ -17,6 +20,71 @@ function getFondNativeModule(): globalThis.Record<string, unknown> | undefined {
   }
   const { FondNative: fondNative } = modules;
   return isRecord(fondNative) ? fondNative : undefined;
+}
+
+function readPreference(key: string): string | null {
+  try {
+    const storage: unknown = Reflect.get(globalThis, 'localStorage');
+    if (isRecord(storage) && typeof storage['getItem'] === 'function') {
+      const val: unknown = Reflect.apply(storage['getItem'], storage, [key]);
+      if (typeof val === 'string') {
+        return val;
+      }
+    }
+  } catch {
+    // Fall through to native storage.
+  }
+  try {
+    const nativeMod = getFondNativeModule();
+    const fn = nativeMod?.['getStorageItem'];
+    if (typeof fn === 'function') {
+      const val: unknown = Reflect.apply(fn, nativeMod, [key]);
+      return typeof val === 'string' ? val : null;
+    }
+  } catch {
+    // Native storage unavailable.
+  }
+  return null;
+}
+
+function writePreference(key: string, value: string): void {
+  try {
+    const storage: unknown = Reflect.get(globalThis, 'localStorage');
+    if (isRecord(storage) && typeof storage['setItem'] === 'function') {
+      Reflect.apply(storage['setItem'], storage, [key, value]);
+      return;
+    }
+  } catch {
+    // Fall through to native storage.
+  }
+  try {
+    const nativeMod = getFondNativeModule();
+    const fn = nativeMod?.['setStorageItem'];
+    if (typeof fn === 'function') {
+      Reflect.apply(fn, nativeMod, [key, value]);
+    }
+  } catch {
+    // Memory-only runtime.
+  }
+}
+
+export function readVoiceCoachEnabled(): boolean {
+  const stored = readPreference(VOICE_ENABLED_PREF_ID);
+  if (stored === '0' || stored === 'false') {
+    memoryVoiceEnabled = false;
+    return false;
+  }
+  if (stored === '1' || stored === 'true') {
+    memoryVoiceEnabled = true;
+    return true;
+  }
+  return memoryVoiceEnabled ?? true;
+}
+
+export function saveVoiceCoachEnabled(enabled: boolean): boolean {
+  memoryVoiceEnabled = enabled;
+  writePreference(VOICE_ENABLED_PREF_ID, enabled ? '1' : '0');
+  return enabled;
 }
 
 type WebAudioOscillator = {

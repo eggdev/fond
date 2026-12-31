@@ -71,15 +71,14 @@ export const DEFAULT_PERSONAL_GOALS: PersonalGoals = {
 };
 
 const GOALS_STORAGE_KEY = 'fond.v2.personal-goals';
+const ACTIVE_PROFILE_ID_KEY = 'fond.v2.active-profile-id';
 const LB_PER_KG = 2.20462;
-
 const unavailableStatus: HealthAuthStatus = {
   available: false,
   authorized: false,
   status: 'unavailable',
 };
-
-let memoryGoalsFallback: PersonalGoals | null = null;
+const memoryGoalsByKey = new Map<string, PersonalGoals>();
 
 function isRecord(value: unknown): value is globalThis.Record<string, unknown> {
   return typeof value === 'object' && value !== null;
@@ -451,33 +450,37 @@ export function normalizePersonalGoals(raw: unknown): PersonalGoals {
   };
 }
 
-/** Reads saved personal goals and metrics preferences from device storage. */
-export function readSavedPersonalGoals(): PersonalGoals {
-  const raw = readStorage(GOALS_STORAGE_KEY);
-  if (raw !== null) {
-    try {
-      const parsed: unknown = JSON.parse(raw);
-      const normalized = normalizePersonalGoals(parsed);
-      memoryGoalsFallback = normalized;
-      return normalized;
-    } catch {
-      return memoryGoalsFallback ?? DEFAULT_PERSONAL_GOALS;
-    }
-  }
-  return memoryGoalsFallback ?? DEFAULT_PERSONAL_GOALS;
+function activeGoalsStorageKey(): string {
+  const id = readStorage(ACTIVE_PROFILE_ID_KEY)?.trim() ?? '';
+  return id.length > 0 ? `${GOALS_STORAGE_KEY}.${id}` : GOALS_STORAGE_KEY;
 }
 
-/** Persists personal goals and preferences to device storage. */
+export function readSavedPersonalGoals(): PersonalGoals {
+  const key = activeGoalsStorageKey();
+  const raw =
+    readStorage(key) ?? (key === GOALS_STORAGE_KEY ? null : readStorage(GOALS_STORAGE_KEY));
+  if (raw !== null) {
+    try {
+      const normalized = normalizePersonalGoals(JSON.parse(raw));
+      memoryGoalsByKey.set(key, normalized);
+      return normalized;
+    } catch {
+      return memoryGoalsByKey.get(key) ?? DEFAULT_PERSONAL_GOALS;
+    }
+  }
+  return memoryGoalsByKey.get(key) ?? DEFAULT_PERSONAL_GOALS;
+}
+
 export function savePersonalGoals(goals: PersonalGoals): PersonalGoals {
+  const key = activeGoalsStorageKey();
   const normalized = normalizePersonalGoals(goals);
-  memoryGoalsFallback = normalized;
-  writeStorage(GOALS_STORAGE_KEY, JSON.stringify(normalized));
+  memoryGoalsByKey.set(key, normalized);
+  writeStorage(key, JSON.stringify(normalized));
   return normalized;
 }
 
 export function convertWeightFromLb(weightLb: number, unit: WeightUnit): number {
-  const value = unit === 'kg' ? weightLb / LB_PER_KG : weightLb;
-  return Math.round(value * 10) / 10;
+  return Math.round((unit === 'kg' ? weightLb / LB_PER_KG : weightLb) * 10) / 10;
 }
 
 export function formatWeight(weightLb: number, unit: WeightUnit): string {
@@ -485,14 +488,9 @@ export function formatWeight(weightLb: number, unit: WeightUnit): string {
 }
 
 export function parseWeightInputToLb(raw: string, unit: WeightUnit): number | null {
-  const trimmed = raw.trim();
-  if (trimmed.length === 0) {
+  const parsed = Number(raw.trim());
+  if (raw.trim().length === 0 || !Number.isFinite(parsed) || parsed <= 0 || parsed > 1000) {
     return null;
   }
-  const parsed = Number(trimmed);
-  if (!Number.isFinite(parsed) || parsed <= 0 || parsed > 1000) {
-    return null;
-  }
-  const lb = unit === 'kg' ? parsed * LB_PER_KG : parsed;
-  return Math.round(lb * 10) / 10;
+  return Math.round((unit === 'kg' ? parsed * LB_PER_KG : parsed) * 10) / 10;
 }

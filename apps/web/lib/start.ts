@@ -1,5 +1,6 @@
 import * as Client from '@repo/application/ui/client';
 import { ClientConfigurationError } from '@repo/application/ui/client-error';
+import * as ProfileStore from '@repo/identity/runtime/profile-store';
 import * as Cache from '@repo/sync/runtime/cache';
 import { Effect, Layer } from 'effect';
 
@@ -11,9 +12,11 @@ import { syncUrl } from '@/lib/server';
 export const application = Layer.unwrap(
   Effect.try({
     try: () =>
-      Client.ClientApplication.layer(packages, { url: syncUrl(), connectionReady }).pipe(
-        Layer.provide(Cache.webCacheLayer),
-      ),
+      Client.ClientApplication.layer(packages, {
+        url: syncUrl(),
+        connectionReady,
+        sessionReset: ProfileStore.subscribeSessionReset,
+      }).pipe(Layer.provide(Cache.webCacheLayer)),
     catch: (cause) => new ClientConfigurationError({ cause }),
   }),
 );

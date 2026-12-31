@@ -1,5 +1,6 @@
 package dev.eggdev.fond.nativebridge
 
+import android.app.Activity
 import android.content.Context
 import android.media.AudioAttributes
 import android.media.AudioFocusRequest
@@ -7,6 +8,7 @@ import android.media.AudioFormat
 import android.media.AudioManager
 import android.media.AudioTrack
 import android.os.Build
+import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.speech.tts.TextToSpeech
@@ -14,6 +16,7 @@ import android.speech.tts.UtteranceProgressListener
 import java.util.Locale
 import java.util.UUID
 import java.util.concurrent.ConcurrentHashMap
+import java.util.concurrent.atomic.AtomicInteger
 import kotlin.math.PI
 import kotlin.math.exp
 import kotlin.math.sin
@@ -23,6 +26,7 @@ class CoachAudioManager(private val context: Context) {
   private val audioManager = context.getSystemService(Context.AUDIO_SERVICE) as? AudioManager
   private val sampleRate = 44100
   private val toneCache = ConcurrentHashMap<String, ShortArray>()
+  private val activePlaybackCount = AtomicInteger(0)
 
   @Volatile private var tts: TextToSpeech? = null
   @Volatile private var ttsReady = false
@@ -32,17 +36,31 @@ class CoachAudioManager(private val context: Context) {
   @Volatile private var activeFocusRequest: AudioFocusRequest? = null
   @Volatile private var activeTrack: AudioTrack? = null
 
+  // Route both speech and countdown tones through USAGE_MEDIA (STREAM_MUSIC) so
+  // Peloton hardware +/- volume buttons and Bluetooth/speaker sliders control
+  // coach volume directly instead of being stuck on STREAM_SYSTEM.
   private val speechAttributes: AudioAttributes =
     AudioAttributes.Builder()
-      .setUsage(AudioAttributes.USAGE_ASSISTANCE_SONIFICATION)
+      .setUsage(AudioAttributes.USAGE_MEDIA)
       .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
       .build()
 
   private val toneAttributes: AudioAttributes =
     AudioAttributes.Builder()
-      .setUsage(AudioAttributes.USAGE_ASSISTANCE_SONIFICATION)
+      .setUsage(AudioAttributes.USAGE_MEDIA)
       .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
       .build()
+
+  fun bindVolumeControlStream(activity: Activity?) {
+    if (activity == null) return
+    mainHandler.post {
+      try {
+        activity.volumeControlStream = AudioManager.STREAM_MUSIC
+      } catch (_: Throwable) {
+        // Ignore if activity is finishing.
+      }
+    }
+  }
 
   private fun ensureTts() {
     if (shutdownCalled || ttsReady || initializing) return
@@ -65,20 +83,20 @@ class CoachAudioManager(private val context: Context) {
               instance.setOnUtteranceProgressListener(
                 object : UtteranceProgressListener() {
                   override fun onStart(utteranceId: String?) {
-                    requestDuckFocus()
+                    acquireDuckFocus()
                   }
 
                   override fun onDone(utteranceId: String?) {
-                    abandonDuckFocus()
+                    releaseDuckFocus()
                   }
 
                   @Deprecated("Deprecated in Java")
                   override fun onError(utteranceId: String?) {
-                    abandonDuckFocus()
+                    releaseDuckFocus()
                   }
 
                   override fun onError(utteranceId: String?, errorCode: Int) {
-                    abandonDuckFocus()
+                    releaseDuckFocus()
                   }
                 },
               )
@@ -97,11 +115,11 @@ class CoachAudioManager(private val context: Context) {
     }
   }
 
-  private fun requestDuckFocus() {
+  private fun acquireDuckFocus() {
+    activePlaybackCount.incrementAndGet()
     val manager = audioManager ?: return
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-      val existing = activeFocusRequest
-      if (existing != null) return
+      if (activeFocusRequest != null) return
       val req =
         AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK)
           .setAudioAttributes(speechAttributes)
@@ -113,10 +131,29 @@ class CoachAudioManager(private val context: Context) {
       } catch (_: Throwable) {
         activeFocusRequest = null
       }
+    } else {
+      @Suppress("DEPRECATION")
+      try {
+        manager.requestAudioFocus(
+          null,
+          AudioManager.STREAM_MUSIC,
+          AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK,
+        )
+      } catch (_: Throwable) {
+        // Ignore legacy focus request failures.
+      }
     }
   }
 
-  private fun abandonDuckFocus() {
+  private fun releaseDuckFocus(force: Boolean = false) {
+    val remaining =
+      if (force) {
+        activePlaybackCount.set(0)
+        0
+      } else {
+        activePlaybackCount.updateAndGet { count -> if (count > 0) count - 1 else 0 }
+      }
+    if (remaining > 0) return
     val manager = audioManager ?: return
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
       val req = activeFocusRequest ?: return
@@ -126,6 +163,13 @@ class CoachAudioManager(private val context: Context) {
       } catch (_: Throwable) {
         // Ignore focus cleanup errors.
       }
+    } else {
+      @Suppress("DEPRECATION")
+      try {
+        manager.abandonAudioFocus(null)
+      } catch (_: Throwable) {
+        // Ignore legacy focus cleanup errors.
+      }
     }
   }
 
@@ -133,10 +177,16 @@ class CoachAudioManager(private val context: Context) {
     val engine = tts ?: return
     val mode = if (interrupt) TextToSpeech.QUEUE_FLUSH else TextToSpeech.QUEUE_ADD
     val id = UUID.randomUUID().toString()
+    val params =
+      Bundle().apply {
+        putInt(TextToSpeech.Engine.KEY_PARAM_STREAM, AudioManager.STREAM_MUSIC)
+        putFloat(TextToSpeech.Engine.KEY_PARAM_VOLUME, 1.0f)
+      }
     try {
-      engine.speak(text, mode, null, id)
+      engine.setAudioAttributes(speechAttributes)
+      engine.speak(text, mode, params, id)
     } catch (_: Throwable) {
-      abandonDuckFocus()
+      releaseDuckFocus(force = true)
     }
   }
 
@@ -194,19 +244,19 @@ class CoachAudioManager(private val context: Context) {
       when (kind) {
         "transition" ->
           concatSamples(
-            synthesizeNote(660.0, 55, 0.20f),
+            synthesizeNote(660.0, 55, 0.36f),
             silence(20),
-            synthesizeNote(880.0, 75, 0.20f),
+            synthesizeNote(880.0, 75, 0.36f),
           )
         "complete" ->
           concatSamples(
-            synthesizeNote(587.33, 60, 0.22f),
+            synthesizeNote(587.33, 60, 0.38f),
             silence(18),
-            synthesizeNote(739.99, 60, 0.22f),
+            synthesizeNote(739.99, 60, 0.38f),
             silence(18),
-            synthesizeNote(880.0, 90, 0.22f),
+            synthesizeNote(880.0, 90, 0.38f),
           )
-        else -> synthesizeNote(660.0, 75, 0.18f)
+        else -> synthesizeNote(660.0, 75, 0.34f)
       }
     toneCache[kind] = built
     return built
@@ -227,6 +277,7 @@ class CoachAudioManager(private val context: Context) {
             // Ignore stale AudioTrack cleanup errors.
           }
           activeTrack = null
+          releaseDuckFocus()
         }
         val byteSize = samples.size * 2
         val format =
@@ -247,11 +298,13 @@ class CoachAudioManager(private val context: Context) {
           return@post
         }
         track.write(samples, 0, samples.size)
+        acquireDuckFocus()
         activeTrack = track
         track.play()
         mainHandler.postDelayed(
           {
-            if (activeTrack === track) {
+            val wasActive = activeTrack === track
+            if (wasActive) {
               activeTrack = null
             }
             try {
@@ -260,11 +313,14 @@ class CoachAudioManager(private val context: Context) {
             } catch (_: Throwable) {
               // Ignore cleanup errors.
             }
+            if (wasActive) {
+              releaseDuckFocus()
+            }
           },
           durationMs + 80L,
         )
       } catch (_: Throwable) {
-        // Ignore audio output errors on restricted devices.
+        releaseDuckFocus()
       }
     }
     return true
@@ -278,7 +334,6 @@ class CoachAudioManager(private val context: Context) {
       } catch (_: Throwable) {
         // Ignore TTS stop errors.
       }
-      abandonDuckFocus()
       activeTrack?.let { track ->
         activeTrack = null
         try {
@@ -288,6 +343,7 @@ class CoachAudioManager(private val context: Context) {
           // Ignore AudioTrack stop errors.
         }
       }
+      releaseDuckFocus(force = true)
     }
     return true
   }
@@ -304,7 +360,6 @@ class CoachAudioManager(private val context: Context) {
       }
       tts = null
       ttsReady = false
-      abandonDuckFocus()
       activeTrack?.let { track ->
         activeTrack = null
         try {
@@ -314,6 +369,7 @@ class CoachAudioManager(private val context: Context) {
           // Ignore AudioTrack release errors.
         }
       }
+      releaseDuckFocus(force = true)
     }
   }
 }

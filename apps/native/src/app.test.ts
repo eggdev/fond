@@ -51,6 +51,7 @@ function runApp(
     platform: TestDevice.Platform;
     url?: string;
     storage?: ReturnType<typeof appearanceStorage>;
+    authLayer?: Layer.Layer<Auth.AuthClient>;
   },
   exercise: (
     play: AppPlay,
@@ -90,7 +91,7 @@ function runApp(
           Client.ClientSync.layer(pool),
           UiReportLog.ReportLog.layer(UiReportLog.createReportLog()),
           Layer.succeed(Theme.SchemeStorage, options.storage),
-          auth,
+          options.authLayer ?? auth,
           WorkoutApi.WorkoutApiNoop,
         ),
       ),
@@ -315,3 +316,79 @@ test('startup failure keeps retry and the studio switch available without exposi
       Effect.provide(Layer.mergeAll(TestHost.layer(), TestDevice.layer('android'))),
     ),
   ));
+
+test('production auth gate requires sign-in on native and allows switching between Peloton profiles', () => {
+  const brendan = {
+    id: 'u-brendan',
+    name: 'Brendan Eggers',
+    email: 'brendan@example.test',
+    organizationId: 'org-brendan',
+  };
+  const partner = {
+    id: 'u-partner',
+    name: 'Taylor Eggers',
+    email: 'taylor@example.test',
+    organizationId: 'org-taylor',
+  };
+  let current: typeof brendan | null = null;
+  const profiles = new Map([[partner.id, { user: partner, hasToken: true, addedAtMs: 1 }]]);
+  const strictAuth = Layer.succeed(Auth.AuthClient)({
+    getSession: () => Effect.sync(() => (current ? Option.some(current) : Option.none())),
+    getSessionState: () =>
+      Effect.sync(() => ({
+        user: current ? Option.some(current) : Option.none(),
+        authRequired: true,
+      })),
+    signUp: () => Effect.succeed({ ok: true, user: brendan }),
+    signIn: ({ email: inputEmail, password }) =>
+      Effect.sync(() => {
+        if (inputEmail === brendan.email && password === 'long-enough') {
+          current = brendan;
+          profiles.set(brendan.id, { user: brendan, hasToken: true, addedAtMs: 2 });
+          return { ok: true, user: brendan };
+        }
+        return { ok: false, message: 'Invalid email or password.' };
+      }),
+    signOut: () =>
+      Effect.sync(() => {
+        current = null;
+      }),
+    listProfiles: () => Effect.sync(() => [...profiles.values()]),
+    switchProfile: (userId) =>
+      Effect.sync(() => {
+        const found = profiles.get(userId);
+        if (!found) {
+          return { ok: false, message: 'Profile not found.' };
+        }
+        current = found.user;
+        return { ok: true, user: found.user };
+      }),
+    removeProfile: (userId) =>
+      Effect.sync(() => {
+        profiles.delete(userId);
+      }),
+  });
+
+  return runApp({ platform: 'android', authLayer: strictAuth }, (play) =>
+    Effect.gen(function* () {
+      // Unauthenticated user is gated on Sign in and cannot see Today yet.
+      expect(play.root.text()).toContain('Sign in');
+      expect(play.root.all(today)).toHaveLength(0);
+
+      // Sign in as Brendan -> unlocks Today and shows active profile name in header.
+      yield* play.fire(labelled('Email'), 'input', { value: brendan.email });
+      yield* play.fire(labelled('Password'), 'input', { value: 'long-enough' });
+      yield* play.fire(labelled('Sign in'), 'press');
+      yield* play.expect(today).toExist();
+      yield* play.expect(labelled('Brendan')).toExist();
+
+      // Open profile switcher from header and switch to Taylor in one tap.
+      yield* play.fire(labelled('Brendan'), 'press');
+      expect(play.root.text()).toContain('Taylor Eggers');
+      yield* play.fire(labelled('Switch profile'), 'press');
+      expect(play.root.text()).toContain(partner.email);
+      yield* play.fire(labelled('Back to workout'), 'press');
+      yield* play.expect(labelled('Taylor')).toExist();
+    }),
+  );
+});

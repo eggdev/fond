@@ -9,6 +9,7 @@ import { Auth } from '@repo/identity/service/auth';
 import type { Actor } from '@repo/identity/types/actor';
 import { betterAuth } from 'better-auth';
 import { getMigrations } from 'better-auth/db/migration';
+import { bearer } from 'better-auth/plugins';
 import { Effect, Layer, Option } from 'effect';
 import { SecureRandom } from 'effect/crypto';
 
@@ -123,6 +124,7 @@ export function AuthBetterAuth(config: AuthConfig) {
         emailAndPassword: {
           enabled: true,
         },
+        plugins: [bearer()],
         user: {
           additionalFields: {
             organizationId: {
@@ -182,6 +184,7 @@ export function ActorsBetterAuth(onNoSession: () => Effect.Effect<never>) {
       const auth = yield* Auth;
       return Actors.of({
         access: 'sign-in',
+        requiresAuth: true,
         fromHeaders: (headers) =>
           auth.sessionFromHeaders(headers).pipe(
             Effect.orDie,
@@ -208,6 +211,7 @@ export const ActorsDevWithAuth = Layer.effect(Actors)(
     const fallback = yield* devActor;
     return Actors.of({
       access: 'sign-in',
+      requiresAuth: false,
       fromHeaders: (headers) =>
         auth.sessionFromHeaders(headers).pipe(
           Effect.orElseSucceed(() => Option.none<Actor>()),

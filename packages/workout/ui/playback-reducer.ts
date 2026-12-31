@@ -318,3 +318,151 @@ export function reduceLiveWorkoutState(
     }),
   );
 }
+
+const MAX_CLOCK_PROJECTION_MS = 3_600_000;
+const DEFAULT_DRIFT_TOLERANCE_MS = 2500;
+
+/**
+ * Advances a running live workout snapshot from its last sync anchor timestamp
+ * to `nowMs` without re-emitting historical audio cues. Paused, rep-gated,
+ * idle, and completed states are returned unchanged (with cleared audio queue).
+ */
+export function projectLiveWorkoutState(
+  state: LiveWorkoutState,
+  anchorMs: number | undefined,
+  nowMs: number,
+): LiveWorkoutState {
+  const cleanBase: LiveWorkoutState =
+    state.pendingAudioQueue.length === 0 ? state : { ...state, pendingAudioQueue: [] };
+  if (cleanBase.status !== 'running') {
+    return cleanBase;
+  }
+  const resolvedAnchor = cleanBase.syncedAtMs ?? anchorMs;
+  if (
+    resolvedAnchor === undefined ||
+    !Number.isFinite(resolvedAnchor) ||
+    !Number.isFinite(nowMs) ||
+    nowMs <= resolvedAnchor
+  ) {
+    return cleanBase;
+  }
+  const deltaMs = Math.min(
+    MAX_CLOCK_PROJECTION_MS,
+    Math.max(0, Math.round(nowMs - resolvedAnchor)),
+  );
+  if (deltaMs === 0) {
+    return cleanBase;
+  }
+  const advanced = reduceTick(cleanBase, deltaMs);
+  return {
+    ...advanced,
+    pendingAudioQueue: [],
+    syncedAtMs: nowMs,
+  };
+}
+
+function mergeBikeStats(
+  local: LiveWorkoutState['bikeStats'],
+  remote: LiveWorkoutState['bikeStats'],
+): LiveWorkoutState['bikeStats'] {
+  if (remote === undefined) {
+    return local;
+  }
+  if (local === undefined) {
+    return remote;
+  }
+  if (remote.sensorStatus === 'unavailable' && local.sensorStatus !== 'unavailable') {
+    return local;
+  }
+  return remote.sampleCount >= local.sampleCount ? remote : local;
+}
+
+function stepsDiffer(
+  localSteps: ReadonlyArray<PlaybackStep>,
+  remoteSteps: ReadonlyArray<PlaybackStep>,
+): boolean {
+  if (localSteps.length !== remoteSteps.length) {
+    return true;
+  }
+  for (let i = 0; i < localSteps.length; i += 1) {
+    const a = localSteps[i];
+    const b = remoteSteps[i];
+    if (a?.id !== b?.id || a?.plannedSeconds !== b?.plannedSeconds) {
+      return true;
+    }
+  }
+  return false;
+}
+
+export type RemoteMergeResult = {
+  readonly state: LiveWorkoutState;
+  readonly changed: boolean;
+  readonly stepTransitioned: boolean;
+  readonly paused: boolean;
+};
+
+/**
+ * Merges a remote `LiveWorkoutState` update into an active local session:
+ * ignores own echoes, projects running timers to `nowMs`, adopts step/status/plan
+ * transitions immediately, merges fresher Peloton bike telemetry without timer
+ * jitter, and corrects timer drift above `driftToleranceMs`.
+ */
+export function mergeRemoteLiveWorkoutState(
+  local: LiveWorkoutState,
+  remote: LiveWorkoutState,
+  options: {
+    readonly nowMs: number;
+    readonly remoteUpdatedAtMs?: number;
+    readonly localClientId: string;
+    readonly driftToleranceMs?: number;
+  },
+): RemoteMergeResult {
+  if (remote.originClientId !== undefined && remote.originClientId === options.localClientId) {
+    return { state: local, changed: false, stepTransitioned: false, paused: false };
+  }
+  const projected = projectLiveWorkoutState(remote, options.remoteUpdatedAtMs, options.nowMs);
+  const bikeStats = mergeBikeStats(local.bikeStats, projected.bikeStats);
+  const statusChanged = projected.status !== local.status;
+  const stepChanged = projected.currentStepIndex !== local.currentStepIndex;
+  const planChanged = stepsDiffer(local.steps, projected.steps);
+  const driftToleranceMs = options.driftToleranceMs ?? DEFAULT_DRIFT_TOLERANCE_MS;
+  const clockDrifted =
+    projected.status === 'running' &&
+    Math.abs(projected.stepElapsedMs - local.stepElapsedMs) > driftToleranceMs;
+  const nextVersion = Math.max(local.version, projected.version);
+
+  if (!statusChanged && !stepChanged && !planChanged && !clockDrifted) {
+    const bikeChanged = bikeStats !== local.bikeStats;
+    if (!bikeChanged) {
+      return { state: local, changed: false, stepTransitioned: false, paused: false };
+    }
+    return {
+      state: {
+        ...local,
+        ...(bikeStats === undefined ? {} : { bikeStats }),
+        version: nextVersion,
+      },
+      changed: true,
+      stepTransitioned: false,
+      paused: false,
+    };
+  }
+
+  const targetStep = projected.steps[projected.currentStepIndex];
+  const transitionCues: ReadonlyArray<AudioCue> =
+    stepChanged && projected.status !== 'completed' && targetStep !== undefined
+      ? entryCuesForStep(targetStep)
+      : [];
+
+  return {
+    state: {
+      ...projected,
+      ...(bikeStats === undefined ? {} : { bikeStats }),
+      pendingAudioQueue: [...transitionCues],
+      version: nextVersion,
+    },
+    changed: true,
+    stepTransitioned: stepChanged || (statusChanged && projected.status === 'completed'),
+    paused: projected.status === 'paused' && local.status !== 'paused',
+  };
+}

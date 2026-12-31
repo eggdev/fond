@@ -5,11 +5,13 @@ import * as CmdComplete from '@features/workout/model/cmd-complete';
 import * as CmdGenerate from '@features/workout/model/cmd-generate';
 import * as CmdHealthDay from '@features/workout/model/cmd-health-day';
 import * as CmdHealthProfile from '@features/workout/model/cmd-health-profile';
+import * as CmdLiveClock from '@features/workout/model/cmd-live-clock';
 import * as CmdLoadContext from '@features/workout/model/cmd-load-context';
 import * as CmdPelotonSensors from '@features/workout/model/cmd-peloton-sensors';
 import * as CmdSaveEquipment from '@features/workout/model/cmd-save-equipment';
 import * as CmdSaveSchedule from '@features/workout/model/cmd-save-schedule';
 import * as CmdSyncLive from '@features/workout/model/cmd-sync-live';
+import * as CmdWatchLive from '@features/workout/model/cmd-watch-live';
 import * as WorkoutAgent from '@features/workout/model/workout-agent';
 import * as BikeStats from '@features/workout/model/workout-bike-stats';
 import * as Helpers from '@features/workout/model/workout-helpers';
@@ -20,7 +22,7 @@ import * as BikeTelemetry from '@repo/workout/types/bike-telemetry';
 import * as WorkoutTypes from '@repo/workout/types/workout';
 import * as HealthBridge from '@repo/workout/ui/health-bridge';
 import * as PlaybackReducer from '@repo/workout/ui/playback-reducer';
-import { Option, Schema, Stream } from 'effect';
+import { Schema, Stream } from 'effect';
 import { Command, Component, Subscription, UiSchema } from 'effect/ui';
 
 export const ViewMode = Schema.Literals(['today', 'player', 'streak', 'gear', 'settings']);
@@ -130,6 +132,8 @@ export const Message = UiSchema.TaggedEnum({
     stateJson: Schema.String,
     updatedAt: Schema.String,
   },
+  RemoteLiveUpdated: CmdSyncLive.RemoteLiveUpdateSchema.fields,
+  ProjectedJoinClock: CmdSyncLive.LiveClockSampleSchema.fields,
   ToggledPause: {},
   CompletedRepStep: {},
   ClickedNextStep: {},
@@ -295,8 +299,6 @@ function makeHealthProfileCommand(
   );
 }
 
-const decodeLiveState = Schema.decodeUnknownOption(WorkoutTypes.LiveWorkoutStateSchema);
-
 function makePelotonCommand(action: 'start' | 'poll' | 'request-permission', deltaMs = 0) {
   return CmdPelotonSensors.PelotonSensorCommand.make({ action }).pipe(
     Command.map((reading) => Message.PelotonSampled({ reading, deltaMs })),
@@ -306,34 +308,14 @@ function makePelotonCommand(action: 'start' | 'poll' | 'request-permission', del
 function runLiveAction(
   $: Context,
   action: PlaybackReducer.LiveWorkoutAction,
-  opts?: {
-    readonly detect?: boolean;
-    readonly stopAudio?: boolean;
-    readonly stopRide?: boolean;
-    readonly requireId?: boolean;
-  },
+  opts?: Parameters<typeof CmdSyncLive.computeLiveActionStep>[2],
 ) {
-  const { liveState, activeQueuedWorkoutId, voiceEnabled } = $.model;
-  if (liveState === null || (opts?.requireId !== false && activeQueuedWorkoutId === null)) {
+  const res = CmdSyncLive.computeLiveActionStep($.model, action, opts);
+  if (res === null) {
     return $.model;
   }
-  const step = CmdAudioCoach.stepLivePlayback(
-    liveState,
-    action,
-    voiceEnabled,
-    opts?.detect === true,
-  );
-  const next = $.evolve({ liveState: step.liveState });
-  const shouldSync = activeQueuedWorkoutId !== null && (opts?.requireId !== false || step.changed);
-  const trailAudio = opts?.stopAudio === true ? CmdAudioCoach.stopCoachAudioCommand : step.audioCmd;
-  const cmds = [
-    ...(shouldSync ? [CmdSyncLive.makeLiveSyncCommand(activeQueuedWorkoutId, step.liveState)] : []),
-    ...(trailAudio === null ? [] : [trailAudio]),
-    ...(opts?.stopRide === true && step.completed && BikeStats.hasRideSteps(step.liveState.steps)
-      ? [CmdPelotonSensors.stopPelotonCommand]
-      : []),
-  ];
-  return cmds.length > 0 ? next.run(...cmds) : next;
+  const next = $.evolve({ liveState: res.liveState });
+  return res.cmds.length > 0 ? next.run(...res.cmds) : next;
 }
 
 export const WorkoutLayer = WorkoutSync.WorkoutSyncLayer;
@@ -393,6 +375,9 @@ export const workoutLogic = {
           ? { action: 'load' }
           : { action: 'load', date: $.props.initialDate },
       ),
+      CmdWatchLive.WatchLivePlaybackCommand.make({}).pipe(
+        Command.map((update) => Message.RemoteLiveUpdated(update)),
+      ),
     ),
   ),
 
@@ -414,13 +399,15 @@ export const workoutLogic = {
 
   update: ($: Context, message: WorkoutMessage) =>
     Message.match(message, {
-      LoadedContext: ({ todayDate, shouldAutoQueue, awaitingPlan }) => {
+      LoadedContext: ({ todayDate, shouldAutoQueue, awaitingPlan, voiceEnabled }) => {
+        const voicePatch = voiceEnabled === undefined ? {} : { voiceEnabled };
         if (!shouldAutoQueue || $.model.busyAction !== null) {
-          return $.evolve({ todayDate, awaitingPlan });
+          return $.evolve({ todayDate, awaitingPlan, ...voicePatch });
         }
         return $.evolve({
           todayDate,
           awaitingPlan,
+          ...voicePatch,
           busyAction: 'generating',
           errorMessage: null,
         }).run(
@@ -558,7 +545,14 @@ export const workoutLogic = {
             result.swaps.length,
           ),
         });
-        return audio.command ? settled.run(audio.command) : settled;
+        const liveSwapped = audio.liveState !== null && audio.liveState !== $.model.liveState;
+        const cmds = [
+          ...(liveSwapped && $.model.activeQueuedWorkoutId !== null && audio.liveState !== null
+            ? [CmdSyncLive.makeLiveSyncCommand($.model.activeQueuedWorkoutId, audio.liveState)]
+            : []),
+          ...(audio.command ? [audio.command] : []),
+        ];
+        return cmds.length > 0 ? settled.run(...cmds) : settled;
       },
 
       DismissedAlert: () => $.evolve({ errorMessage: null, statusNotice: null }),
@@ -592,24 +586,42 @@ export const workoutLogic = {
       },
 
       SyncedFromRemote: ({ queuedWorkoutId, stateJson, updatedAt }) => {
-        try {
-          const parsed = decodeLiveState(JSON.parse(stateJson));
-          if (Option.isNone(parsed)) {
-            return $.model;
-          }
-          const next = $.evolve({
-            viewMode: 'player',
-            activeQueuedWorkoutId: queuedWorkoutId,
-            liveState: parsed.value,
-            appliedRemoteUpdatedAt: updatedAt,
-            statusNotice: 'Synced live session from another device.',
-          }).viewTransition(['fond-workout-roll']);
-          return BikeStats.isActiveRideWorkout(parsed.value)
-            ? next.run(makePelotonCommand('start'))
-            : next;
-        } catch {
+        const hydrated = CmdSyncLive.hydrateJoinedLiveState(stateJson);
+        if (hydrated === null) {
           return $.model;
         }
+        return $.evolve({
+          viewMode: 'player',
+          activeQueuedWorkoutId: queuedWorkoutId,
+          liveState: hydrated,
+          appliedRemoteUpdatedAt: updatedAt,
+          statusNotice: 'Synced live session from another device.',
+        })
+          .viewTransition(['fond-workout-roll'])
+          .run(
+            CmdLiveClock.ReadLiveClockCommand.make({}).pipe(
+              Command.map((clock) => Message.ProjectedJoinClock(clock)),
+            ),
+            ...(BikeStats.isActiveRideWorkout(hydrated) ? [makePelotonCommand('start')] : []),
+          );
+      },
+
+      ProjectedJoinClock: ({ nowMs }) => {
+        const projected = CmdSyncLive.projectJoinedLiveState(
+          $.model.liveState,
+          $.model.appliedRemoteUpdatedAt,
+          nowMs,
+        );
+        return projected === $.model.liveState ? $.model : $.evolve({ liveState: projected });
+      },
+
+      RemoteLiveUpdated: (update) => {
+        const result = CmdSyncLive.applyRemoteLiveToModel($.model, update);
+        if (result === null) {
+          return $.model;
+        }
+        const next = $.evolve(result.patch);
+        return result.cmds.length > 0 ? next.run(...result.cmds) : next;
       },
 
       ToggledPause: () => {
@@ -627,7 +639,7 @@ export const workoutLogic = {
         runLiveAction(
           $,
           { type: 'tick', deltaMs },
-          { detect: true, stopRide: true, requireId: false },
+          { detect: true, stopRide: true, requireId: false, periodicSync: true },
         ),
 
       PelotonTicked: ({ deltaMs }) =>
@@ -656,10 +668,13 @@ export const workoutLogic = {
 
       ClickedConnectBike: () => $.run(makePelotonCommand('request-permission')),
 
-      ToggledVoice: ({ enabled }) => {
-        const next = $.evolve({ voiceEnabled: enabled });
-        return enabled ? next : next.run(CmdAudioCoach.stopCoachAudioCommand);
-      },
+      ToggledVoice: ({ enabled }) =>
+        $.evolve({ voiceEnabled: enabled }).run(
+          CmdAudioCoach.setVoiceCoachEnabledCommand(
+            enabled,
+            enabled && $.model.viewMode === 'player',
+          ),
+        ),
 
       ToggledAdjustDrawer: ({ open }) => $.evolve({ adjustDrawerOpen: open }),
 

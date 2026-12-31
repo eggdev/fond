@@ -2,6 +2,7 @@ import * as Native from '@effect/ui-native/Native';
 import * as Client from '@repo/application/ui/client';
 import { ClientConfigurationError } from '@repo/application/ui/client-error';
 import { AuthClientWeb } from '@repo/identity/runtime/auth-client';
+import * as ProfileStore from '@repo/identity/runtime/profile-store';
 import * as Pool from '@repo/sync/runtime/pool';
 import { AthPackageIoNative } from '@repo/workout/runtime/ath-native';
 import { WorkoutApiWeb } from '@repo/workout/runtime/workout-api';
@@ -61,10 +62,12 @@ export const application = Layer.unwrap(
       Effect.try({
         try: () => {
           const origin = resolveOrigin(override);
+          const mergedHeaders = { ...headers, ...ProfileStore.getActiveAuthHeaders() };
           return Client.ClientApplication.layer(packages, {
             url: syncUrl(origin),
-            headers,
+            headers: mergedHeaders,
             connectionReady,
+            sessionReset: ProfileStore.subscribeSessionReset,
             stamps: { newId: randomUUID, now: Pool.deviceStamps.now },
           }).pipe(Layer.provide(KeyValueStore.layerMemory));
         },
@@ -80,8 +83,11 @@ export const nativeHttpServices = Layer.unwrap(
     Effect.map(({ origin: override }) => {
       const origin = resolveOrigin(override);
       return Layer.mergeAll(
-        WorkoutApiWeb(origin),
-        AuthClientWeb(`${origin}/api/auth`),
+        WorkoutApiWeb(origin, ProfileStore.getActiveAuthHeaders),
+        AuthClientWeb(`${origin}/api/auth`, {
+          defaultAuthRequired: !__DEV__,
+          restartOnAuthChange: true,
+        }),
         AthPackageIoNative,
       );
     }),
