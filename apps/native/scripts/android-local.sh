@@ -9,7 +9,7 @@ ROOT_DIR="$(cd "${APP_DIR}/../.." && pwd)"
 OUT_DIR="${APP_DIR}/tmp"
 APK_PATH="${APK_PATH:-${OUT_DIR}/fond-peloton.apk}"
 DEFAULT_PELOTON_SERIAL="${PELOTON_ADB_SERIAL:-100.78.134.98:5555}"
-API_ORIGIN="${EXPO_PUBLIC_API_ORIGIN:-https://fond.eggdev.workers.dev}"
+API_ORIGIN="${EXPO_PUBLIC_API_ORIGIN:-https://fond.sh}"
 
 # Ensure Homebrew, mise, and Android SDK tools are on PATH for non-interactive shells.
 export PATH="/opt/homebrew/bin:${HOME}/.local/share/mise/shims:${HOME}/.local/bin:${PATH}"

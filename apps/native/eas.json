@@ -13,7 +13,7 @@
         "buildType": "apk"
       },
       "env": {
-        "EXPO_PUBLIC_API_ORIGIN": "https://fond.eggdev.workers.dev"
+        "EXPO_PUBLIC_API_ORIGIN": "https://fond.sh"
       }
     }
   },

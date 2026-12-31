@@ -146,7 +146,7 @@ const AuthField = Schema.Literals(['name', 'email', 'password']);
 export const authScreenDefinition = {
   name: 'AuthScreen',
   events: AuthEvent,
-  props: Schema.Struct({ mode: AuthMode }),
+  props: Schema.Struct({ mode: AuthMode, todayHref: Schema.optional(Schema.String) }),
   model: Schema.Struct({
     name: Schema.String,
     email: Schema.String,

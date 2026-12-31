@@ -5,7 +5,7 @@
  * State: retained
  * Contract: QueuedWorkout, HouseholdEquipment
  * Actor and platform: the dev actor, web and native
- * Entry: the `/` route.
+ * Entry: the `/workout` route.
  * Prerequisites: the dev servers, from `mise exec -- bun run dev`
  * Isolation and cleanup: leaves today's queued workout startable so parallel viewports never collide.
  * Budget: 45 s
@@ -29,7 +29,7 @@ const axe = 'axe reads a web page';
 export const workoutOpen = Journey.journey(
   'today queues a workout, adjusts for calf soreness, and opens the guided player',
   [
-    Steps.open('/'),
+    Steps.open('/workout'),
     Steps.see(Steps.heading('Today', 1)),
     Steps.see(Steps.button('Start workout'), { within: 10_000 }),
     Steps.webOnly(Steps.accessible('today screen'), axe),

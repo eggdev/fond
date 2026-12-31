@@ -5,7 +5,7 @@
  * State: retained
  * Contract: QueuedWorkout, HouseholdEquipment
  * Actor and platform: two devices in one household organization, web
- * Entry: the `/` route on both devices.
+ * Entry: the `/workout` route on both devices.
  * Prerequisites: the dev servers, from `mise exec -- bun run dev`
  * Isolation and cleanup: the journey harness assigns an isolated organization per run.
  * Budget: 45 s
@@ -32,13 +32,13 @@ const webSync = 'web multi-device sync';
 export const workoutFlow = Journey.journey(
   'live workout syncs across two household devices, logs streak completion, and recovers after offline edit',
   [
-    Steps.open('/'),
+    Steps.open('/workout'),
     Steps.see(Steps.heading('Today', 1)),
     Steps.see(Steps.button('Start workout'), { within: 10_000 }),
     Steps.tap(Steps.button('Start workout')),
     Steps.see(Steps.button('Skip step')),
     Steps.webOnly(Steps.settled(), webSync),
-    Steps.webOnly(Steps.onSecond(Steps.open('/')), webSync),
+    Steps.webOnly(Steps.onSecond(Steps.open('/workout')), webSync),
     Steps.webOnly(Steps.onSecond(Steps.see(Steps.heading('Today', 1))), webSync),
     Steps.webOnly(
       Steps.onSecond(Steps.see(Steps.button('Join live session'), { within: 10_000 })),

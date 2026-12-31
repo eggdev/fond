@@ -1,6 +1,6 @@
 import type { ConfigContext, ExpoConfig } from 'expo/config';
 
-const defaultApiOrigin = 'https://fond.eggdev.workers.dev';
+const defaultApiOrigin = 'https://fond.sh';
 
 const devAppTransportSecurity = {
   NSAllowsLocalNetworking: true,

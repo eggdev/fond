@@ -881,6 +881,9 @@ function forwardWithVerifiedActor(
 export default {
   async fetch(request: Request, env: HouseholdWorkerEnv): Promise<Response> {
     const url = new URL(request.url);
+    if (url.hostname === 'www.fond.sh') {
+      return Response.redirect(`https://fond.sh${url.pathname}${url.search}`, 301);
+    }
     const { pathname } = url;
     if (pathname === '/health' && (request.method === 'GET' || request.method === 'HEAD')) {
       return jsonResponse(request, {

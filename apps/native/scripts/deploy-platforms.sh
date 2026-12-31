@@ -16,7 +16,7 @@ set -euo pipefail
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)"
 NATIVE_HOST="${FOND_NATIVE_HOST:-dev-hub}"
 REMOTE_REPO="${FOND_REMOTE_REPO:-~/dev/fond}"
-PROD_URL="${FOND_PROD_URL:-https://fond.eggdev.workers.dev}"
+PROD_URL="${FOND_PROD_URL:-https://fond.sh}"
 
 is_macos() {
   [[ "$(uname -s)" == "Darwin" ]]
@@ -88,7 +88,7 @@ deploy_ios() {
   if is_macos; then
     bash "${ROOT_DIR}/apps/native/scripts/testflight-local.sh" "${action}"
   else
-    run_on_native_host "cd ${REMOTE_REPO} && git fetch origin && git checkout main && git pull --ff-only && bash apps/native/scripts/testflight-local.sh ${action}"
+    run_on_native_host "export PATH=\"/opt/homebrew/bin:\$HOME/.local/share/mise/shims:\$HOME/.local/bin:\$PATH\"; export MISE_TRUSTED_CONFIG_PATHS=\"/Volumes/Dev/fond:\$HOME/dev/fond\"; cd ${REMOTE_REPO} && git fetch origin && git checkout main && git pull --ff-only && bash apps/native/scripts/testflight-local.sh ${action}"
   fi
 }
 
@@ -99,7 +99,7 @@ deploy_android() {
   if is_macos; then
     bash "${ROOT_DIR}/apps/native/scripts/android-local.sh" "${action}" "${serial}"
   else
-    run_on_native_host "cd ${REMOTE_REPO} && git fetch origin && git checkout main && git pull --ff-only && bash apps/native/scripts/android-local.sh ${action} ${serial}"
+    run_on_native_host "export PATH=\"/opt/homebrew/bin:\$HOME/.local/share/mise/shims:\$HOME/.local/bin:\$PATH\"; export MISE_TRUSTED_CONFIG_PATHS=\"/Volumes/Dev/fond:\$HOME/dev/fond\"; cd ${REMOTE_REPO} && git fetch origin && git checkout main && git pull --ff-only && bash apps/native/scripts/android-local.sh ${action} ${serial}"
   fi
 }
 

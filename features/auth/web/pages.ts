@@ -12,6 +12,7 @@ const AuthScreen = Component.lazy('AuthScreen', async () => {
 });
 
 type AuthPageEvents<M> = {
+  readonly todayHref?: string;
   readonly onAuthenticated?: (user: AuthUser) => M;
   readonly onSignedOut?: () => M;
 };
@@ -19,7 +20,10 @@ type AuthPageEvents<M> = {
 function authPage<M>(h: Html.H<M>, mode: AuthMode, events?: AuthPageEvents<M>) {
   return AuthScreen(h, {
     key: mode,
-    props: { mode },
+    props: {
+      mode,
+      ...(events?.todayHref === undefined ? {} : { todayHref: events.todayHref }),
+    },
     ...(events
       ? {
           onEmit: (event) =>

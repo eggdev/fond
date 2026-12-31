@@ -22,7 +22,8 @@ export const signIn = Journey.journey(
   [
     Steps.open('/'),
     Steps.see(Steps.link('Sign up')),
-    Steps.see(Steps.button('Start workout'), { within: 10_000 }),
+    Steps.see(Steps.heading('Train in sync with your body, not a random queue.', 1)),
+    Steps.webOnly(Steps.accessible('marketing home'), axe),
     Steps.shot('landing'),
     Steps.tap(Steps.link('Sign up')),
     Steps.see(Steps.heading('Create account', 1)),

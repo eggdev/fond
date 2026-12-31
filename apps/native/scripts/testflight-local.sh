@@ -38,7 +38,7 @@ do_build() {
   export PATH="${TMP_BIN}:${PATH}"
   export NODE_ENV=production
   export EAS_BUILD_PROFILE="${PROFILE}"
-  export EXPO_PUBLIC_API_ORIGIN="${EXPO_PUBLIC_API_ORIGIN:-https://fond.eggdev.workers.dev}"
+  export EXPO_PUBLIC_API_ORIGIN="${EXPO_PUBLIC_API_ORIGIN:-https://fond.sh}"
   export FOND_API_ORIGIN="${EXPO_PUBLIC_API_ORIGIN}"
   echo "==> Preparing Apple-ID-free local signing credentials (${APP_IDENTIFIER})"
   uv run --with pyjwt --with cryptography --with requests python3 "${APP_DIR}/scripts/ensure-ios-signing.py" \

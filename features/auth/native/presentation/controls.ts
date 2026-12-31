@@ -67,7 +67,7 @@ export const AuthLink = Native.component({
       const routes = {
         'sign-in': AppRoute.SignIn(),
         'sign-up': AppRoute.SignUp(),
-        today: AppRoute.Home(),
+        today: AppRoute.Workout(),
       };
       return $.run(NativeApp.replace(routes[target]));
     },
