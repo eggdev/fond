@@ -21,6 +21,7 @@ export const commitTypes = [
 
 const header = new RegExp(`^(${commitTypes.join('|')})(\\([\\w./-]+\\))?!?: \\S`, 'u');
 const gitMade = /^(Merge |Revert "|fixup! |squash! |amend! )/u;
+const githubPrSuffix = / \(#\d+\)$/u;
 const maxLength = 72;
 
 /** The problem with a commit message or a PR title, or nothing when it follows the convention. */
@@ -36,8 +37,9 @@ export function conventionalProblem(message: string) {
   if (!header.test(first)) {
     return `"${first}" is not a conventional commit. Start with a type, such as "fix: ..." or "feat(cli): ...". Types: ${commitTypes.join(', ')}. Add "!" before ":" for a breaking change.`;
   }
-  return first.length > maxLength
-    ? `The first line has ${first.length} characters. Keep it to ${maxLength}.`
+  const subject = first.replace(githubPrSuffix, '');
+  return subject.length > maxLength
+    ? `The first line has ${subject.length} characters. Keep it to ${maxLength}.`
     : undefined;
 }
 
