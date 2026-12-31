@@ -1,6 +1,7 @@
 import type { AuthMode } from '@features/auth/model/auth';
 import * as AuthFrame from '@features/auth/web/auth-frame';
 import * as WebAlert from '@repo/design-system/ui/web/alert';
+import type { AuthUser } from '@repo/identity/types/auth';
 import { AsyncResult } from 'effect/reactivity';
 import { Component } from 'effect/ui';
 import type { Html } from 'effect/ui/html';
@@ -10,10 +11,23 @@ const AuthScreen = Component.lazy('AuthScreen', async () => {
   return feature.AuthScreen;
 });
 
-function authPage<M>(h: Html.H<M>, mode: AuthMode) {
+type AuthPageEvents<M> = {
+  readonly onAuthenticated?: (user: AuthUser) => M;
+  readonly onSignedOut?: () => M;
+};
+
+function authPage<M>(h: Html.H<M>, mode: AuthMode, events?: AuthPageEvents<M>) {
   return AuthScreen(h, {
     key: mode,
     props: { mode },
+    ...(events
+      ? {
+          onEmit: (event) =>
+            event._tag === 'Authenticated'
+              ? events.onAuthenticated?.(event.user)
+              : events.onSignedOut?.(),
+        }
+      : {}),
     fallback: (result) =>
       AsyncResult.isFailure(result)
         ? AuthFrame.authCanvas(h).children(
@@ -29,7 +43,9 @@ function authPage<M>(h: Html.H<M>, mode: AuthMode) {
 }
 
 /** The sign-in screen. Its code loads on the first visit. */
-export const signInPage = <M>(h: Html.H<M>) => authPage(h, 'sign-in');
+export const signInPage = <M>(h: Html.H<M>, events?: AuthPageEvents<M>) =>
+  authPage(h, 'sign-in', events);
 
 /** The sign-up screen. Its code loads on the first visit. */
-export const signUpPage = <M>(h: Html.H<M>) => authPage(h, 'sign-up');
+export const signUpPage = <M>(h: Html.H<M>, events?: AuthPageEvents<M>) =>
+  authPage(h, 'sign-up', events);

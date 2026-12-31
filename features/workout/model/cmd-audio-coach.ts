@@ -9,7 +9,9 @@ export class CoachAudioCommand extends Command.Service<CoachAudioCommand>()(
   'workout/CoachAudioCommand',
   {
     args: {
-      action: Schema.Literals(['dispatch', 'stop']),
+      action: Schema.Literals(['dispatch', 'stop', 'set-enabled']),
+      enabled: Schema.optional(Schema.Boolean),
+      playFeedbackBeep: Schema.optional(Schema.Boolean),
       cues: Schema.optional(Schema.Array(WorkoutTypes.AudioCueSchema)),
       stepTransitioned: Schema.optional(Schema.Boolean),
       completed: Schema.optional(Schema.Boolean),
@@ -23,6 +25,16 @@ export class CoachAudioCommand extends Command.Service<CoachAudioCommand>()(
       Effect.sync(() => {
         if (args.action === 'stop') {
           AudioCoachBridge.stopCoachAudio();
+          return;
+        }
+        if (args.action === 'set-enabled') {
+          const enabled = args.enabled !== false;
+          AudioCoachBridge.saveVoiceCoachEnabled(enabled);
+          if (!enabled) {
+            AudioCoachBridge.stopCoachAudio();
+          } else if (args.playFeedbackBeep === true) {
+            AudioCoachBridge.playCoachBeep('countdown');
+          }
           return;
         }
         const cues = args.cues ?? [];
@@ -43,6 +55,14 @@ export class CoachAudioCommand extends Command.Service<CoachAudioCommand>()(
 export const stopCoachAudioCommand = CoachAudioCommand.make({ action: 'stop' }).pipe(
   Command.asNoop,
 );
+
+export function setVoiceCoachEnabledCommand(enabled: boolean, playFeedbackBeep: boolean) {
+  return CoachAudioCommand.make({
+    action: 'set-enabled',
+    enabled,
+    playFeedbackBeep,
+  }).pipe(Command.asNoop);
+}
 
 export function drainAudio(
   voiceEnabled: boolean,

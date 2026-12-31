@@ -61,12 +61,20 @@ class FondNativeModule : Module() {
       getOrCreateSensorManager()?.status()?.toMap() ?: unavailableMap()
     }
 
+    OnActivityEntersForeground {
+      getOrCreateCoachAudioManager()?.bindVolumeControlStream(appContext.currentActivity)
+    }
+
     Function("speakCoachCue") { text: String, interrupt: Boolean ->
-      getOrCreateCoachAudioManager()?.speak(text, interrupt) ?: false
+      val manager = getOrCreateCoachAudioManager()
+      manager?.bindVolumeControlStream(appContext.currentActivity)
+      manager?.speak(text, interrupt) ?: false
     }
 
     Function("playCoachBeep") { kind: String ->
-      getOrCreateCoachAudioManager()?.playBeep(kind) ?: false
+      val manager = getOrCreateCoachAudioManager()
+      manager?.bindVolumeControlStream(appContext.currentActivity)
+      manager?.playBeep(kind) ?: false
     }
 
     Function("stopCoachAudio") {

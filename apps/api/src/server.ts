@@ -64,6 +64,64 @@ const health = Layer.effectDiscard(
   }),
 );
 
+function isRecordObject(value: unknown): value is globalThis.Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !globalThis.Array.isArray(value);
+}
+
+function readBearerToken(headers: Headers): string | undefined {
+  const raw = headers.get('authorization')?.trim();
+  if (!raw || !/^Bearer\s+/iu.test(raw)) {
+    return undefined;
+  }
+  const token = raw.replace(/^Bearer\s+/iu, '').trim();
+  return token.length > 0 ? token : undefined;
+}
+
+function makeBetterAuthCookie(token: string, secure: boolean): string {
+  const name = secure ? '__Secure-better-auth.session_token' : 'better-auth.session_token';
+  const secureFlag = secure ? '; Secure' : '';
+  return `${name}=${encodeURIComponent(token)}; Path=/; HttpOnly; SameSite=Lax${secureFlag}; Max-Age=2592000`;
+}
+
+async function decorateAuthResponse(
+  pathname: string,
+  response: Response,
+  authRequired: boolean,
+): Promise<Response> {
+  if (!response.ok) {
+    return response;
+  }
+  const contentType = response.headers.get('content-type') ?? '';
+  if (!contentType.includes('application/json')) {
+    return response;
+  }
+  let body: unknown;
+  try {
+    body = await response.clone().json();
+  } catch {
+    return response;
+  }
+  const headers = new Headers(response.headers);
+  if (pathname === '/api/auth/get-session') {
+    const nextBody = isRecordObject(body)
+      ? { ...body, authRequired }
+      : { session: null, user: null, authRequired };
+    headers.delete('content-length');
+    return Response.json(nextBody, { status: response.status, headers });
+  }
+  if (pathname === '/api/auth/sign-in/email' || pathname === '/api/auth/sign-up/email') {
+    const bearerToken = response.headers.get('set-auth-token');
+    if (isRecordObject(body) && bearerToken && bearerToken.length > 0) {
+      headers.delete('content-length');
+      return Response.json(
+        { ...body, sessionToken: bearerToken },
+        { status: response.status, headers },
+      );
+    }
+  }
+  return response;
+}
+
 /**
  * Mounts BetterAuth under `/api/auth/*` when `Auth` is provided and the server
  * runs in sign-in mode. A successful sign-out ends every active sync socket of
@@ -73,23 +131,63 @@ const authRoutes = Layer.effectDiscard(
   Effect.gen(function* () {
     const router = yield* HttpRouter.HttpRouter;
     const maybeAuth = yield* Effect.serviceOption(Auth);
-    const { access } = yield* Actors;
+    const { access, requiresAuth } = yield* Actors;
     if (access === 'public' || Option.isNone(maybeAuth)) {
       return;
     }
     const auth = maybeAuth.value;
     const sessions = yield* ServiceSessions.Sessions;
+    const authRequired = requiresAuth === true;
     yield* router.add('*', '/api/auth/*', (request) =>
       Effect.gen(function* () {
-        const isSignOut =
-          request.method === 'POST' && request.url.split('?')[0] === '/api/auth/sign-out';
+        const pathname = request.url.split('?')[0] ?? '';
+        const webRequest = yield* HttpServerRequest.toWeb(request);
+        if (request.method === 'POST' && pathname === '/api/auth/activate-session') {
+          const token = readBearerToken(webRequest.headers);
+          if (!token) {
+            return HttpServerResponse.jsonUnsafe(
+              { message: 'Missing session token.' },
+              { status: 401 },
+            );
+          }
+          const checkReq = new Request(new URL('/api/auth/get-session', webRequest.url).href, {
+            method: 'GET',
+            headers: { authorization: `Bearer ${token}` },
+          });
+          const checkRes = yield* auth.handleRequest(checkReq).pipe(Effect.orDie);
+          const payload = yield* Effect.tryPromise(() => checkRes.json()).pipe(
+            Effect.orElseSucceed(() => null),
+          );
+          if (!checkRes.ok || !isRecordObject(payload) || !isRecordObject(payload['user'])) {
+            return HttpServerResponse.jsonUnsafe(
+              { message: 'Session expired. Sign in again.' },
+              { status: 401 },
+            );
+          }
+          const isHttps = new URL(webRequest.url).protocol === 'https:';
+          return HttpServerResponse.fromWeb(
+            Response.json(
+              { user: payload['user'], sessionToken: token },
+              {
+                status: 200,
+                headers: {
+                  'cache-control': 'no-store',
+                  'set-cookie': makeBetterAuthCookie(token, isHttps),
+                },
+              },
+            ),
+          );
+        }
+        const isSignOut = request.method === 'POST' && pathname === '/api/auth/sign-out';
         const signingOutActor = isSignOut
           ? yield* auth
               .sessionFromHeaders(request.headers)
               .pipe(Effect.orElseSucceed(() => Option.none()))
           : Option.none();
-        const webRequest = yield* HttpServerRequest.toWeb(request);
-        const webResponse = yield* auth.handleRequest(webRequest).pipe(Effect.orDie);
+        const rawResponse = yield* auth.handleRequest(webRequest).pipe(Effect.orDie);
+        const webResponse = yield* Effect.tryPromise(() =>
+          decorateAuthResponse(pathname, rawResponse, authRequired),
+        ).pipe(Effect.orElseSucceed(() => rawResponse));
         if (isSignOut && webResponse.ok && Option.isSome(signingOutActor)) {
           yield* sessions.end(signingOutActor.value.userId).pipe(Effect.ignore);
         }

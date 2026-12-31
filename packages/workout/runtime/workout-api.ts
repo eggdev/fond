@@ -57,15 +57,18 @@ async function readJson(response: Response): Promise<unknown> {
   }
 }
 
+type AuthHeadersProvider = () => Readonly<globalThis.Record<string, string>>;
+
 async function postWorkout(
   url: string,
   payload: unknown,
   fallbackMessage: string,
+  getHeaders?: AuthHeadersProvider,
 ): Promise<Api.WorkoutGenerateResponse> {
   try {
     const response = await fetch(url, {
       method: 'POST',
-      headers: { 'content-type': 'application/json' },
+      headers: { 'content-type': 'application/json', ...getHeaders?.() },
       credentials: 'include',
       body: JSON.stringify(payload),
     });
@@ -98,7 +101,7 @@ let inFlightBasePoses: Promise<BasePoses | null> | null = null;
 const cachedMotions = new Map<string, MotionFile>();
 const inFlightMotions = new Map<string, Promise<MotionFile | null>>();
 
-function fetchBasePoses(url: string): Promise<BasePoses | null> {
+function fetchBasePoses(url: string, getHeaders?: AuthHeadersProvider): Promise<BasePoses | null> {
   if (cachedBasePoses !== null) {
     return Promise.resolve(cachedBasePoses);
   }
@@ -107,7 +110,10 @@ function fetchBasePoses(url: string): Promise<BasePoses | null> {
   }
   inFlightBasePoses = (async () => {
     try {
-      const response = await fetch(url, { credentials: 'include' });
+      const response = await fetch(url, {
+        credentials: 'include',
+        headers: getHeaders?.() ?? {},
+      });
       if (!response.ok) {
         return null;
       }
@@ -127,7 +133,11 @@ function fetchBasePoses(url: string): Promise<BasePoses | null> {
   return inFlightBasePoses;
 }
 
-function fetchMotion(url: string, motionId: string): Promise<MotionFile | null> {
+function fetchMotion(
+  url: string,
+  motionId: string,
+  getHeaders?: AuthHeadersProvider,
+): Promise<MotionFile | null> {
   const cached = cachedMotions.get(motionId);
   if (cached !== undefined) {
     return Promise.resolve(cached);
@@ -138,7 +148,10 @@ function fetchMotion(url: string, motionId: string): Promise<MotionFile | null> 
   }
   const pending = (async () => {
     try {
-      const response = await fetch(url, { credentials: 'include' });
+      const response = await fetch(url, {
+        credentials: 'include',
+        headers: getHeaders?.() ?? {},
+      });
       if (!response.ok) {
         return null;
       }
@@ -159,7 +172,7 @@ function fetchMotion(url: string, motionId: string): Promise<MotionFile | null> 
 }
 
 /** Browser/native HTTP implementation of `WorkoutApi` backed by `/api/workout/*`. */
-export function WorkoutApiWeb(origin?: string) {
+export function WorkoutApiWeb(origin?: string, getHeaders?: AuthHeadersProvider) {
   return Layer.succeed(Api.WorkoutApi)({
     available: true,
     generate: (input) =>
@@ -168,6 +181,7 @@ export function WorkoutApiWeb(origin?: string) {
           urlFor(origin, '/api/workout/generate'),
           input,
           'Could not generate today’s workout. Check your connection and try again.',
+          getHeaders,
         ),
       ),
     adjust: (input) =>
@@ -176,15 +190,17 @@ export function WorkoutApiWeb(origin?: string) {
           urlFor(origin, '/api/workout/adjust'),
           input,
           'Could not adjust today’s workout. Check your connection and try again.',
+          getHeaders,
         ),
       ),
     getBasePoses: () =>
-      Effect.promise(() => fetchBasePoses(urlFor(origin, '/api/workout/base-poses'))),
+      Effect.promise(() => fetchBasePoses(urlFor(origin, '/api/workout/base-poses'), getHeaders)),
     getMotion: (motionId) =>
       Effect.promise(() =>
         fetchMotion(
           urlFor(origin, `/api/workout/motion/${encodeURIComponent(motionId)}`),
           motionId,
+          getHeaders,
         ),
       ),
   });

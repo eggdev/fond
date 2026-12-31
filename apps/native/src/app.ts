@@ -11,8 +11,10 @@ import { heading } from '@repo/design-system/ui/native/heading';
 import { screen } from '@repo/design-system/ui/native/screen';
 import * as Theme from '@repo/design-system/ui/native/theme';
 import * as Typography from '@repo/design-system/ui/native/typography';
+import * as IdentityTypes from '@repo/identity/types/auth';
+import * as SessionCmd from '@repo/identity/ui/session-command';
 import { Reports } from '@repo/sync/ui/reports';
-import { Effect, Schema } from 'effect';
+import { Effect, Layer, Schema } from 'effect';
 import { AsyncResult } from 'effect/reactivity';
 import { Command, Component, Router, RouterStack, UiSchema } from 'effect/ui';
 import { ChevronLeft, UserRound } from 'lucide';
@@ -67,11 +69,18 @@ const NotFound = Native.component({
     ),
 });
 
+const ShellEvent = UiSchema.TaggedEnum({
+  Authenticated: { user: IdentityTypes.AuthUser },
+  SignedOut: {},
+});
+
 const NavigationMessage = UiSchema.TaggedEnum({
   ClickedBack: {},
   ClickedAccount: {},
   ClickedToday: {},
   ClickedDestination: { href: Schema.String },
+  AuthSignedIn: { user: IdentityTypes.AuthUser },
+  AuthSignedOut: {},
 });
 
 class Navigate extends Command.Service<Navigate>()('Navigate', {
@@ -90,9 +99,13 @@ class Navigate extends Command.Service<Navigate>()('Navigate', {
 
 const ShellDef = Native.component({
   name: 'StudioShell',
+  events: ShellEvent,
   props: Schema.Struct({
     stack: RouterStack.Stack(AppRoute),
     alert: Schema.optional(Schema.String),
+    sessionChecked: Schema.Boolean,
+    authRequired: Schema.Boolean,
+    signedInUser: Schema.NullOr(IdentityTypes.AuthUser),
   }),
   model: Schema.Null,
   message: NavigationMessage,
@@ -122,14 +135,65 @@ const featureLinks = ShellDef.fragment((h) =>
     ),
 );
 
+function profileLabel(user: IdentityTypes.AuthUser | null): string {
+  if (!user) {
+    return 'Account';
+  }
+  const first = user.name.trim().split(/\s+/u)[0];
+  return first && first.length > 0 ? first : 'Account';
+}
+
+const headerBrand = ShellDef.fragment((h, showStudio: boolean) =>
+  showStudio
+    ? Typography.large(h).children(h.reads.theme.scheme === 'dark' ? 'Nocturne' : 'Sunlit')
+    : Theme.wordmark(h, 'Fond'),
+);
+
+const headerTrailingAction = ShellDef.fragment(
+  (
+    h,
+    workout: boolean,
+    account: boolean,
+    canGoBack: boolean,
+    gated: boolean,
+    signedInUser: IdentityTypes.AuthUser | null,
+  ) => {
+    if (gated) {
+      return null;
+    }
+    if (workout) {
+      return button(h, {
+        element: h.view.forward((control) =>
+          control.prop('accessibilityRole', 'link').style({ minHeight: m.controlHeight }),
+        ),
+        label: profileLabel(signedInUser),
+        variant: 'ghost',
+        icon: UserRound,
+        onPress: NavigationMessage.ClickedAccount(),
+      });
+    }
+    if (account && !canGoBack) {
+      return button(h, {
+        element: h.view.forward((control) =>
+          control.prop('accessibilityRole', 'link').style({ minHeight: m.controlHeight }),
+        ),
+        label: 'Today',
+        variant: 'ghost',
+        onPress: NavigationMessage.ClickedToday(),
+      });
+    }
+    return null;
+  },
+);
+
 const studioHeader = ShellDef.fragment((h) => {
-  const { stack, alert } = h.props;
+  const { stack, alert, authRequired, signedInUser } = h.props;
   const route = stack.at(-1)?.route;
   const canGoBack = stack.length > 1;
   const account = route?._tag === 'SignIn' || route?._tag === 'SignUp';
   const workout = isWorkout(route);
-  const { isWide, scheme } = h.reads.theme;
-  const studio = scheme === 'dark' ? 'Nocturne' : 'Sunlit';
+  const gated = authRequired && signedInUser === null;
+  const { isWide } = h.reads.theme;
   return Theme.header(h).children(
     h.view
       .style({
@@ -150,32 +214,12 @@ const studioHeader = ShellDef.fragment((h) => {
             icon: ChevronLeft,
             onPress: NavigationMessage.ClickedBack(),
           }),
-        (!canGoBack || account) &&
-          (workout && isWide ? Typography.large(h).children(studio) : Theme.wordmark(h, 'Fond')),
+        (!canGoBack || account) && headerBrand(h, workout && !gated && isWide),
         h.view.style({ flex: 1 }),
-        workout &&
-          button(h, {
-            element: h.view.forward((control) =>
-              control.prop('accessibilityRole', 'link').style({ minHeight: m.controlHeight }),
-            ),
-            label: 'Account',
-            variant: 'ghost',
-            icon: UserRound,
-            onPress: NavigationMessage.ClickedAccount(),
-          }),
-        account &&
-          !canGoBack &&
-          button(h, {
-            element: h.view.forward((control) =>
-              control.prop('accessibilityRole', 'link').style({ minHeight: m.controlHeight }),
-            ),
-            label: 'Today',
-            variant: 'ghost',
-            onPress: NavigationMessage.ClickedToday(),
-          }),
+        headerTrailingAction(h, workout, account, canGoBack, gated, signedInUser),
         Theme.AppearanceToggle(h, {}),
       ),
-    !canGoBack && destinations.length > 0 && featureLinks(h),
+    !canGoBack && !gated && destinations.length > 0 && featureLinks(h),
     alert !== undefined &&
       h.scroll
         .style({ maxHeight: m.rowHeight * 2, flexGrow: 0 })
@@ -196,9 +240,38 @@ const Shell = ShellDef.make({
     ClickedDestination: ($, { href }) => $.run(Navigate.make({ href })),
     ClickedAccount: ($) => $.run(Router.push(AppRoute, AppRoute.SignIn()).pipe(Command.asNoop)),
     ClickedToday: ($) => $.run(NativeNavigation.replace(AppRoute.Home())),
+    AuthSignedIn: ($, { user }) => $.emit(ShellEvent.Authenticated({ user })),
+    AuthSignedOut: ($) => $.emit(ShellEvent.SignedOut()),
   },
   view: (h) => {
-    const { stack } = h.props;
+    const { stack, sessionChecked, authRequired, signedInUser } = h.props;
+    const activeRoute = stack.at(-1)?.route;
+    const isAuthRoute = activeRoute?._tag === 'SignIn' || activeRoute?._tag === 'SignUp';
+    const gated = authRequired && signedInUser === null && (isWorkout(activeRoute) || isAuthRoute);
+    const authEmit = {
+      Authenticated: ({ user }: { readonly user: IdentityTypes.AuthUser }) =>
+        NavigationMessage.AuthSignedIn({ user }),
+      SignedOut: () => NavigationMessage.AuthSignedOut(),
+    };
+    if (gated) {
+      const gateMode = activeRoute?._tag === 'SignUp' ? 'sign-up' : 'sign-in';
+      return h.view.style({ flex: 1, backgroundColor: h.reads.theme.bg }).children(
+        studioHeader(h),
+        sessionChecked
+          ? AuthScreen(h, {
+              key: `auth-gate-${gateMode}`,
+              props: { mode: gateMode, returnToWorkout: false },
+              onEmit: authEmit,
+            })
+          : screen(h).children(
+              h.view
+                .style({ flex: 1, justifyContent: 'center', alignItems: 'center' })
+                .prop('accessible', true)
+                .prop('accessibilityState', { busy: true })
+                .prop('accessibilityLabel', 'Checking account'),
+            ),
+      );
+    }
     return h.view.style({ flex: 1, backgroundColor: h.reads.theme.bg }).children(
       studioHeader(h),
       Stack(h, {
@@ -218,9 +291,15 @@ const Shell = ShellDef.make({
                 galleryEnabled() ? Gallery(s, { props: { name: params.name } }) : notFound(),
               Home: () => WorkoutScreen(s, { props: {} }),
               SignIn: () =>
-                AuthScreen(s, { key: 'sign-in', props: { mode: 'sign-in', returnToWorkout } }),
+                AuthScreen(s, {
+                  key: 'sign-in',
+                  props: { mode: 'sign-in', returnToWorkout },
+                }),
               SignUp: () =>
-                AuthScreen(s, { key: 'sign-up', props: { mode: 'sign-up', returnToWorkout } }),
+                AuthScreen(s, {
+                  key: 'sign-up',
+                  props: { mode: 'sign-up', returnToWorkout },
+                }),
               Workout: () => WorkoutScreen(s, { props: {} }),
               NotFound: notFound,
             }),
@@ -233,6 +312,9 @@ const Shell = ShellDef.make({
 
 const Message = UiSchema.TaggedEnum({
   Navigated: { navigation: RouterStack.Navigation(AppRoute) },
+  CheckedSession: SessionCmd.SessionCheckPayload.fields,
+  Authenticated: { user: IdentityTypes.AuthUser },
+  SignedOut: {},
 });
 export const App = Native.component({
   name: 'App',
@@ -240,32 +322,71 @@ export const App = Native.component({
   props: Schema.Struct({
     stack: RouterStack.Stack(AppRoute),
   }),
-  model: RouterStack.Stack(AppRoute),
+  model: Schema.Struct({
+    stack: RouterStack.Stack(AppRoute),
+    sessionChecked: Schema.Boolean,
+    authRequired: Schema.Boolean,
+    signedInUser: Schema.NullOr(IdentityTypes.AuthUser),
+  }),
   message: Message,
 })
   .make({
-    init: ($) => $.props.stack,
+    init: ($) =>
+      $.set({
+        stack: $.props.stack,
+        sessionChecked: false,
+        authRequired: !galleryEnabled(),
+        signedInUser: null,
+      }).run(
+        SessionCmd.SessionCommand.make({ action: 'check' }).pipe(
+          Command.map((res) => Message.CheckedSession(res)),
+        ),
+      ),
     update: {
-      Navigated: ($, { navigation }) => $.set(RouterStack.follow(AppRoute, $.model, navigation)),
+      Navigated: ($, { navigation }) =>
+        $.evolve({ stack: RouterStack.follow(AppRoute, $.model.stack, navigation) }).run(
+          SessionCmd.SessionCommand.make({ action: 'check' }).pipe(
+            Command.map((res) => Message.CheckedSession(res)),
+          ),
+        ),
+      CheckedSession: ($, { signedInUser, authRequired }) =>
+        $.evolve({ sessionChecked: true, signedInUser, authRequired }),
+      Authenticated: ($, { user }) => {
+        const activeRoute = $.model.stack.at(-1)?.route;
+        const next = $.evolve({ sessionChecked: true, signedInUser: user });
+        return activeRoute?._tag === 'SignIn' || activeRoute?._tag === 'SignUp'
+          ? next.run(NativeNavigation.replace(AppRoute.Home()))
+          : next;
+      },
+      SignedOut: ($) => $.evolve({ signedInUser: null }),
     },
     subscriptions: ({ model }) => [
-      RouterStack.subscription(AppRoute, model, (navigation) => Message.Navigated({ navigation })),
+      RouterStack.subscription(AppRoute, model.stack, (navigation) =>
+        Message.Navigated({ navigation }),
+      ),
     ],
-    view: (h, stack) =>
+    view: (h, model) =>
       Theme.NativeThemeProvider(h, {
         view: () =>
           Shell(h, {
             props: {
-              stack,
+              stack: model.stack,
+              sessionChecked: model.sessionChecked,
+              authRequired: model.authRequired,
+              signedInUser: model.signedInUser,
               ...(AsyncResult.isSuccess(h.queries.reports) &&
                 h.queries.reports.value.length > 0 && {
                   alert: h.queries.reports.value.join(' '),
                 }),
             },
+            onEmit: {
+              Authenticated: ({ user }) => Message.Authenticated({ user }),
+              SignedOut: () => Message.SignedOut(),
+            },
           }),
       }),
   })
-  .pipe(Component.provide(Reports.layer));
+  .pipe(Component.provide(Layer.mergeAll(Reports.layer, SessionCmd.SessionCommand.layer)));
 
 /**
  * Runs `mount` under the app's Router for as long as the app runs.

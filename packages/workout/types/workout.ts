@@ -475,6 +475,8 @@ export const LiveWorkoutStateSchema = Schema.Struct({
   lastCountdownFired: Schema.NullOr(Schema.Int),
   midpointFired: Schema.Boolean,
   bikeStats: Schema.optional(BikeTelemetry.BikeRideStatsSchema),
+  syncedAtMs: Schema.optional(Schema.Number),
+  originClientId: Schema.optional(Schema.String),
   version: Schema.Int,
 });
 export type LiveWorkoutState = typeof LiveWorkoutStateSchema.Type;

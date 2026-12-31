@@ -150,3 +150,55 @@ test('old automatic registration never grants access to the shared directory', a
   expect((await send('/sync', { headers: { cookie } })).status).toBe(426);
   expect(selected.at(-1)).toBe(user.id);
 });
+
+test('multi-profile bearer auth supports independent sessions, profile switching, and isolated sign-out', async () => {
+  const { send, selected } = deployment();
+  const signUpA = await send('/api/auth/sign-up/email', {
+    method: 'POST',
+    body: JSON.stringify({ name: 'Brendan', email: 'brendan@example.test', password: 'password-one-123' }),
+  });
+  expect(signUpA.status).toBe(200);
+  const bodyA = (await signUpA.json()) as { user: { id: string; organizationId: string }; sessionToken: string };
+  expect(bodyA.sessionToken.length).toBeGreaterThan(10);
+
+  const signUpB = await send('/api/auth/sign-up/email', {
+    method: 'POST',
+    body: JSON.stringify({ name: 'Partner', email: 'partner@example.test', password: 'password-two-123' }),
+  });
+  expect(signUpB.status).toBe(200);
+  const bodyB = (await signUpB.json()) as { user: { id: string; organizationId: string }; sessionToken: string };
+  expect(bodyB.sessionToken.length).toBeGreaterThan(10);
+
+  // Unauthenticated get-session reports authRequired: true in production.
+  const anonSession = await send('/api/auth/get-session');
+  expect(await anonSession.json()).toEqual({ session: null, user: null, authRequired: true });
+
+  // Both profiles can authenticate /sync via Authorization: Bearer to their own household DO.
+  expect((await send('/sync', { headers: { authorization: `Bearer ${bodyA.sessionToken}` } })).status).toBe(426);
+  expect(selected.at(-1)).toBe(bodyA.user.organizationId);
+  expect((await send('/sync', { headers: { authorization: `Bearer ${bodyB.sessionToken}` } })).status).toBe(426);
+  expect(selected.at(-1)).toBe(bodyB.user.organizationId);
+
+  // activate-session validates bearer token and sets browser session cookie for switching.
+  const switched = await send('/api/auth/activate-session', {
+    method: 'POST',
+    headers: { authorization: `Bearer ${bodyA.sessionToken}` },
+  });
+  expect(switched.status).toBe(200);
+  expect(switched.headers.get('set-cookie')).toContain('fond_session=');
+  const switchedBody = (await switched.json()) as { user: { id: string } };
+  expect(switchedBody.user.id).toBe(bodyA.user.id);
+
+  // Signing out Profile A revokes ONLY Profile A; Profile B stays valid.
+  const signOutA = await send('/api/auth/sign-out', {
+    method: 'POST',
+    headers: { authorization: `Bearer ${bodyA.sessionToken}` },
+  });
+  expect(signOutA.status).toBe(200);
+  expect((await send('/sync', { headers: { authorization: `Bearer ${bodyA.sessionToken}` } })).status).toBe(401);
+  expect((await send('/api/auth/activate-session', {
+    method: 'POST',
+    headers: { authorization: `Bearer ${bodyA.sessionToken}` },
+  })).status).toBe(401);
+  expect((await send('/sync', { headers: { authorization: `Bearer ${bodyB.sessionToken}` } })).status).toBe(426);
+});

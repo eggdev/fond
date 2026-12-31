@@ -58,3 +58,31 @@ test('AudioCoachBridge delegates speech, countdown/transition/complete beeps, an
     }
   }
 });
+
+test('AudioCoachBridge persists voice coach preference via native storage', () => {
+  const prevExpo: unknown = Reflect.get(globalThis, 'expo');
+  const store = new Map<string, string>();
+  try {
+    Reflect.set(globalThis, 'expo', {
+      modules: {
+        FondNative: {
+          getStorageItem: (key: string) => store.get(key) ?? null,
+          setStorageItem: (key: string, value: string) => {
+            store.set(key, value);
+          },
+        },
+      },
+    });
+    expect(AudioCoachBridge.readVoiceCoachEnabled()).toBe(true);
+    AudioCoachBridge.saveVoiceCoachEnabled(false);
+    expect(AudioCoachBridge.readVoiceCoachEnabled()).toBe(false);
+    AudioCoachBridge.saveVoiceCoachEnabled(true);
+    expect(AudioCoachBridge.readVoiceCoachEnabled()).toBe(true);
+  } finally {
+    if (prevExpo === undefined) {
+      Reflect.deleteProperty(globalThis, 'expo');
+    } else {
+      Reflect.set(globalThis, 'expo', prevExpo);
+    }
+  }
+});

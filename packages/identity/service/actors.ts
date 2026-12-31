@@ -23,6 +23,8 @@ export class Actors extends Context.Service<
   Actors,
   {
     readonly access: Access;
+    /** True when the server rejects unauthenticated connections (production sign-in mode). */
+    readonly requiresAuth?: boolean;
     readonly fromHeaders: (headers: RequestHeaders) => Effect.Effect<Actor>;
   }
 >()('identity/Actors') {}

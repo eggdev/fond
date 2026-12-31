@@ -10,13 +10,15 @@ import { emptyState } from '@repo/design-system/ui/web/empty-state';
 import { screen } from '@repo/design-system/ui/web/screen';
 import { skeleton } from '@repo/design-system/ui/web/skeleton';
 import * as Workspace from '@repo/design-system/ui/web/workspace';
+import * as IdentityTypes from '@repo/identity/types/auth';
+import * as SessionCmd from '@repo/identity/ui/session-command';
 import { PendingCount } from '@repo/sync/ui/pending-count';
 import { Reports } from '@repo/sync/ui/reports';
 import { Effect, Layer, Schema } from 'effect';
 import { AsyncResult } from 'effect/reactivity';
 import { Command, Component, Head, Router, UiSchema } from 'effect/ui';
 import { Html, HtmlSubscription } from 'effect/ui/html';
-import { Dumbbell, LayoutGrid, LogIn, UserPlus } from 'lucide';
+import { Dumbbell, LayoutGrid, LogIn, UserPlus, UserRound } from 'lucide';
 
 import { SaveStudio } from '@/lib/studio';
 
@@ -135,7 +137,38 @@ const AppMessage = UiSchema.TaggedEnum({
   ClickedReload: {},
   ClickedSignIn: {},
   ClickedSignUp: {},
+  CheckedSession: SessionCmd.SessionCheckPayload.fields,
+  Authenticated: { user: IdentityTypes.AuthUser },
+  SignedOut: {},
 });
+
+function workspaceDestinationsFor(
+  route: typeof AppRoute.Type,
+  path: string | undefined,
+  signedInUser: IdentityTypes.AuthUser | null,
+) {
+  const accountLinks =
+    signedInUser === null
+      ? [
+          { label: 'Sign in', href: AppRoute.SignIn.href(), icon: LogIn },
+          { label: 'Sign up', href: AppRoute.SignUp.href(), icon: UserPlus },
+        ]
+      : [{ label: signedInUser.name, href: AppRoute.SignIn.href(), icon: UserRound }];
+  return [
+    ...destinations.map((item) => ({ ...item, active: item.href === path })),
+    ...(Gallery === null
+      ? []
+      : [
+          {
+            label: 'Gallery',
+            href: AppRoute.Gallery.href(),
+            icon: LayoutGrid,
+            active: route._tag === 'Gallery',
+          },
+        ]),
+    ...accountLinks,
+  ];
+}
 function workout(h: Html.H<typeof AppMessage.Type>, dark: boolean) {
   return WorkoutScreen(h, {
     props: { initialStudioDark: dark },
@@ -165,17 +198,44 @@ export const App = Html.component({
     pending: { query: PendingCount, args: () => ({}), restore: false },
   },
   props: Schema.Struct({ route: AppRoute, dark: Schema.Boolean }),
-  model: Schema.Struct({ route: AppRoute, dark: Schema.Boolean }),
+  model: Schema.Struct({
+    route: AppRoute,
+    dark: Schema.Boolean,
+    sessionChecked: Schema.Boolean,
+    authRequired: Schema.Boolean,
+    signedInUser: Schema.NullOr(IdentityTypes.AuthUser),
+  }),
   message: AppMessage,
 })
   .make({
-    init: ($) => $.props,
+    init: ($) =>
+      $.set({
+        route: $.props.route,
+        dark: $.props.dark,
+        sessionChecked: false,
+        authRequired: !import.meta.env.DEV,
+        signedInUser: null,
+      }).run(
+        SessionCmd.SessionCommand.make({ action: 'check' }).pipe(
+          Command.map((res) => AppMessage.CheckedSession(res)),
+        ),
+      ),
     update: {
       ChangedRoute: ($, { route }) => $.evolve({ route }),
       ChangedStudio: ($, { dark }) => $.evolve({ dark }).run(SaveStudio.make({ dark })),
       ClickedReload: ($) => $.run(ReloadPage.make()),
       ClickedSignIn: ($) => $.run(OpenAuth.make({ mode: 'sign-in' })),
       ClickedSignUp: ($) => $.run(OpenAuth.make({ mode: 'sign-up' })),
+      CheckedSession: ($, { signedInUser, authRequired }) =>
+        $.evolve({ sessionChecked: true, signedInUser, authRequired }),
+      Authenticated: ($, { user }) => {
+        const wasGated = $.model.authRequired && $.model.signedInUser === null;
+        const next = $.evolve({ sessionChecked: true, signedInUser: user });
+        return wasGated
+          ? next.run(SessionCmd.SessionCommand.make({ action: 'restart' }).pipe(Command.asNoop))
+          : next;
+      },
+      SignedOut: ($) => $.evolve({ signedInUser: null }),
     },
     subscriptions: ({ model }) => [
       Router.subscription(AppRoute, model.route, (route) => AppMessage.ChangedRoute({ route })),
@@ -193,14 +253,27 @@ export const App = Html.component({
       ]),
     ],
     head: ({ model }) => [Head.title(titleFor(model.route))],
-    view: (h, { route, dark }) => {
+    view: (h, model) => {
+      const { route, dark, sessionChecked, authRequired, signedInUser } = model;
+      const authEvents = {
+        onAuthenticated: (user: IdentityTypes.AuthUser) => AppMessage.Authenticated({ user }),
+        onSignedOut: () => AppMessage.SignedOut(),
+      };
+      const isWorkoutRoute = route._tag === 'Home' || route._tag === 'Workout';
+      const gated = isWorkoutRoute && authRequired && signedInUser === null;
+      const renderWorkoutOrGate = () => {
+        if (!gated) {
+          return workout(h, dark);
+        }
+        return sessionChecked ? Pages.signInPage(h, authEvents) : workoutLoading(h);
+      };
       const content = AppRoute.match(route, {
         Gallery: () => gallery(h, AppMessage.ClickedReload()),
         GalleryDemo: ({ params }) => gallery(h, AppMessage.ClickedReload(), params.name),
-        Home: () => workout(h, dark),
-        SignIn: () => Pages.signInPage(h),
-        SignUp: () => Pages.signUpPage(h),
-        Workout: () => workout(h, dark),
+        Home: renderWorkoutOrGate,
+        SignIn: () => Pages.signInPage(h, authEvents),
+        SignUp: () => Pages.signUpPage(h, authEvents),
+        Workout: renderWorkoutOrGate,
         NotFound: () => notFound(h),
       });
       const reports = AsyncResult.match(h.queries.reports, {
@@ -217,7 +290,8 @@ export const App = Html.component({
             : undefined,
       });
       const demo = Gallery !== null && route._tag === 'GalleryDemo';
-      const account = route._tag === 'SignIn' || route._tag === 'SignUp';
+      const account =
+        route._tag === 'SignIn' || route._tag === 'SignUp' || (gated && sessionChecked);
       const standalone = demo || account;
       const showTheme =
         account ||
@@ -249,21 +323,7 @@ export const App = Html.component({
               ? content
               : Workspace.workspace(h, {
                   name: appName,
-                  destinations: [
-                    ...destinations.map((item) => ({ ...item, active: item.href === path })),
-                    ...(Gallery === null
-                      ? []
-                      : [
-                          {
-                            label: 'Gallery',
-                            href: AppRoute.Gallery.href(),
-                            icon: LayoutGrid,
-                            active: route._tag === 'Gallery',
-                          },
-                        ]),
-                    { label: 'Sign in', href: AppRoute.SignIn.href(), icon: LogIn },
-                    { label: 'Sign up', href: AppRoute.SignUp.href(), icon: UserPlus },
-                  ],
+                  destinations: workspaceDestinationsFor(route, path, signedInUser),
                   content: h.div.children(content),
                 }),
           ),
@@ -279,6 +339,7 @@ export const App = Html.component({
         Reports.layer,
         OpenAuth.layer,
         ReloadPage.layer,
+        SessionCmd.SessionCommand.layer,
         SaveStudio.layer,
       ),
     ),

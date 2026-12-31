@@ -117,6 +117,17 @@ function parseCookie(header: string | null, name: string): string | undefined {
   return undefined;
 }
 
+function extractSessionToken(request: Request): string | undefined {
+  const auth = request.headers.get('authorization')?.trim();
+  if (auth && /^Bearer\s+/iu.test(auth)) {
+    const bearer = auth.replace(/^Bearer\s+/iu, '').trim();
+    if (bearer.length > 0) {
+      return bearer;
+    }
+  }
+  return parseCookie(request.headers.get('cookie'), SESSION_COOKIE_NAME);
+}
+
 function seedFromDateString(
   dateStr: string | null | undefined,
   explicitSeed?: number | null,
@@ -541,15 +552,18 @@ export class FondHouseholdSyncDO {
 
   private async handleAuth(request: Request, pathname: string): Promise<Response> {
     applyFondDoSchema(this.ctx.storage.sql);
+    const authRequired = !(
+      this.env['ENVIRONMENT'] !== 'production' && this.env['ALLOW_DEV_IDENTITY'] === 'true'
+    );
 
     if (pathname === '/api/auth/get-session' && request.method === 'GET') {
-      const token = parseCookie(request.headers.get('cookie'), SESSION_COOKIE_NAME);
+      const token = extractSessionToken(request);
       if (!token) {
-        return jsonResponse(request, { session: null, user: null }, 200);
+        return jsonResponse(request, { session: null, user: null, authRequired }, 200);
       }
       const found = this.lookupSession(await sessionDigest(token));
       if (!found) {
-        return jsonResponse(request, { session: null, user: null }, 200);
+        return jsonResponse(request, { session: null, user: null, authRequired }, 200);
       }
       return jsonResponse(request, {
         session: { token: 'active', userId: found.userId },
@@ -559,7 +573,33 @@ export class FondHouseholdSyncDO {
           name: found.name,
           organizationId: found.organizationId,
         },
+        authRequired,
       });
+    }
+
+    if (pathname === '/api/auth/activate-session' && request.method === 'POST') {
+      const token = extractSessionToken(request);
+      if (!token) {
+        return jsonResponse(request, { message: 'Missing session token.' }, 401);
+      }
+      const found = this.lookupSession(await sessionDigest(token));
+      if (!found) {
+        return jsonResponse(request, { message: 'Session expired. Sign in again.' }, 401);
+      }
+      return jsonResponse(
+        request,
+        {
+          user: {
+            id: found.userId,
+            email: found.email,
+            name: found.name,
+            organizationId: found.organizationId,
+          },
+          sessionToken: token,
+        },
+        200,
+        { 'set-cookie': makeSessionCookie(token, 60 * 60 * 24 * 30) },
+      );
     }
 
     if (pathname === '/api/auth/sign-up/email' && request.method === 'POST') {
@@ -615,7 +655,7 @@ export class FondHouseholdSyncDO {
       );
       return jsonResponse(
         request,
-        { user: { id: userId, email, name, organizationId } },
+        { user: { id: userId, email, name, organizationId }, sessionToken: token },
         200,
         { 'set-cookie': makeSessionCookie(token, 60 * 60 * 24 * 30) },
       );
@@ -665,6 +705,7 @@ export class FondHouseholdSyncDO {
             name: user.name,
             organizationId: householdOf(user.id, user.organization_id),
           },
+          sessionToken: token,
         },
         200,
         { 'set-cookie': makeSessionCookie(token, 60 * 60 * 24 * 30) },
@@ -672,7 +713,8 @@ export class FondHouseholdSyncDO {
     }
 
     if (pathname === '/api/auth/sign-out' && request.method === 'POST') {
-      const token = parseCookie(request.headers.get('cookie'), SESSION_COOKIE_NAME);
+      const token = extractSessionToken(request);
+      const cookieToken = parseCookie(request.headers.get('cookie'), SESSION_COOKIE_NAME);
       if (token) {
         const digest = await sessionDigest(token);
         const session = this.lookupSession(digest);
@@ -686,9 +728,13 @@ export class FondHouseholdSyncDO {
           }));
         }
       }
-      return jsonResponse(request, { ok: true }, 200, {
-        'set-cookie': makeSessionCookie('', 0),
-      });
+      const clearCookie = !cookieToken || cookieToken === token;
+      return jsonResponse(
+        request,
+        { ok: true },
+        200,
+        clearCookie ? { 'set-cookie': makeSessionCookie('', 0) } : {},
+      );
     }
 
     return jsonResponse(request, { error: 'not-found', message: 'Auth route not found.' }, 404);
@@ -782,11 +828,11 @@ function authDirectory(env: HouseholdWorkerEnv) {
 }
 
 async function verifiedActor(request: Request, env: HouseholdWorkerEnv): Promise<Actor | null> {
-  const token = parseCookie(request.headers.get('cookie'), SESSION_COOKIE_NAME);
+  const token = extractSessionToken(request);
   if (!token) return null;
   // Consult the fixed account directory before addressing any tenant object.
   const session = await authDirectory(env).fetch(new Request(new URL('/api/auth/get-session', request.url), {
-    headers: { cookie: `${SESSION_COOKIE_NAME}=${encodeURIComponent(token)}` },
+    headers: { authorization: `Bearer ${token}` },
   }));
   if (!session.ok) return null;
   const body: unknown = await session.json();

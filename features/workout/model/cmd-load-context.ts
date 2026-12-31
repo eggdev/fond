@@ -3,6 +3,7 @@ import * as Queries from '@features/workout/model/workout-queries';
 import * as Client from '@repo/sync/ui/client';
 import type { ClientSync } from '@repo/sync/ui/client';
 import * as Contract from '@repo/workout/contract/workout';
+import * as AudioCoachBridge from '@repo/workout/ui/audio-coach-bridge';
 import * as WorkoutApi from '@repo/workout/ui/workout-api';
 import type { Layer } from 'effect';
 import { Clock, Effect, Schema, Stream } from 'effect';
@@ -12,6 +13,7 @@ export const LoadedContextResult = Schema.Struct({
   todayDate: Schema.String,
   shouldAutoQueue: Schema.Boolean,
   awaitingPlan: Schema.Boolean,
+  voiceEnabled: Schema.optional(Schema.Boolean),
 });
 
 function loadHousehold(pool: Client.SyncClient) {
@@ -72,9 +74,15 @@ export class LoadWorkoutContextCommand extends Command.Service<LoadWorkoutContex
                 awaitingPlan: false,
               })),
             );
+            const voiceEnabled = AudioCoachBridge.readVoiceCoachEnabled();
             // Expose the date and cached workouts immediately. A missing plan isn't
             // a rest day while the first pull is still loading. Keep listening if offline.
-            const initial = { todayDate, shouldAutoQueue: false, awaitingPlan: api.available };
+            const initial = {
+              todayDate,
+              shouldAutoQueue: false,
+              awaitingPlan: api.available,
+              voiceEnabled,
+            };
             const offline = Stream.fromEffect(
               Effect.succeed({ ...initial, awaitingPlan: false }).pipe(Effect.delay('3 seconds')),
             );

@@ -17,7 +17,7 @@ final class CoachAudioBridge: NSObject, AVSpeechSynthesizerDelegate {
   private func activateDuckSession() {
     let session = AVAudioSession.sharedInstance()
     do {
-      try session.setCategory(.ambient, mode: .spokenAudio, options: [.mixWithOthers, .duckOthers])
+      try session.setCategory(.playback, mode: .spokenAudio, options: [.mixWithOthers, .duckOthers])
       try session.setActive(true)
     } catch {
       // Ignore audio session activation errors in restricted environments.
@@ -159,7 +159,7 @@ final class CoachAudioBridge: NSObject, AVSpeechSynthesizerDelegate {
       do {
         self.activateDuckSession()
         let player = try AVAudioPlayer(data: data)
-        player.volume = 0.20
+        player.volume = 0.35
         player.prepareToPlay()
         player.play()
         self.activePlayer = player

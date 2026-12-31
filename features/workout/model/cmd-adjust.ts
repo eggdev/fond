@@ -1,4 +1,5 @@
 import * as CmdGenerate from '@features/workout/model/cmd-generate';
+import * as CmdSyncLive from '@features/workout/model/cmd-sync-live';
 import * as Helpers from '@features/workout/model/workout-helpers';
 import * as Queries from '@features/workout/model/workout-queries';
 import * as Client from '@repo/sync/ui/client';
@@ -10,7 +11,7 @@ import * as WorkoutTypes from '@repo/workout/types/workout';
 import * as PlaybackReducer from '@repo/workout/ui/playback-reducer';
 import * as WorkoutApi from '@repo/workout/ui/workout-api';
 import type { Layer } from 'effect';
-import { Effect, Option, Schema } from 'effect';
+import { Clock, Effect, Option, Schema } from 'effect';
 import { Command } from 'effect/ui';
 
 /** A household can have a different plan open from the one being edited. */
@@ -32,6 +33,7 @@ function syncSwappedLiveState(
   queuedWorkoutId: string,
   steps: ReadonlyArray<PlaybackStep>,
   liveStateJson: string | undefined,
+  nowMs: number,
 ): void {
   if (!liveStateJson) {
     return;
@@ -47,6 +49,11 @@ function syncSwappedLiveState(
       type: 'applyLiveSwap',
       newSteps: steps,
     });
+    const stampedJson = CmdSyncLive.stampLiveStateJson(
+      JSON.stringify(swapped),
+      nowMs,
+      CmdSyncLive.currentSyncClientId(),
+    );
     pool.run(Contract.syncLivePlayback, {
       id: snapshot.livePlayback?.id ?? `live-${snapshot.spaceId}`,
       spaceId: snapshot.spaceId,
@@ -54,8 +61,8 @@ function syncSwappedLiveState(
       queuedWorkoutId,
       status: swapped.status === 'paused' ? 'paused' : 'playing',
       stepIndex: swapped.currentStepIndex,
-      stateJson: JSON.stringify(swapped),
-      controllerDevice: 'web',
+      stateJson: stampedJson,
+      controllerDevice: CmdSyncLive.resolveControllerDevice(),
     });
   } catch {
     // Live sync update is best-effort if the serialized state was stale.
@@ -169,7 +176,8 @@ export class AdjustWorkoutCommand extends Command.Service<AdjustWorkoutCommand>(
             constraintsJson: JSON.stringify([...priorConstraints, trimmed]),
           });
 
-          syncSwappedLiveState(pool, snapshot, target.id, steps, args.liveStateJson);
+          const nowMs = yield* Clock.currentTimeMillis;
+          syncSwappedLiveState(pool, snapshot, target.id, steps, args.liveStateJson, nowMs);
 
           const swapText =
             swaps.length > 0
