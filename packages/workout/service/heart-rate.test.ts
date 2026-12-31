@@ -223,3 +223,121 @@ test('scheduler avoids legs after legs yesterday and bike rides the day prior (e
     'upper_push_pull',
   );
 });
+
+test('science-backed calendar cadence enforces 48h hard/strength buffers, rest-day clearance, and 5-day active deload', () => {
+  const profile = HeartRate.resolveHeartRateProfile({
+    ageYears: 34,
+    restingHrBpm: 54,
+    splitModel: 'hybrid',
+    autoAdapt: true,
+  });
+
+  // 1. 48h buffer after Z4-Z5 VO2max ride blocks both another hard ride and lower_strength the next day.
+  const afterVo2 = HeartRateScheduler.recommendHeartRateSession({
+    profile,
+    targetDate: '2026-12-31',
+    hasBike: true,
+    hasPilatesBoard: true,
+    recentSessions: [
+      {
+        date: '2026-12-30',
+        archetype: 'peloton_ride',
+        rideStyle: 'vo2_4x4',
+        durationMinutes: 30,
+        targetZone: 4,
+      },
+    ],
+  });
+  expect(afterVo2.archetype).toBe('upper_push_pull');
+
+  // 2. Two full rest days clear earlier leg fatigue (72h since legs on Dec 28 -> fresh on Dec 31).
+  const afterRestDays = HeartRateScheduler.recommendHeartRateSession({
+    profile,
+    targetDate: '2026-12-31',
+    hasBike: true,
+    hasPilatesBoard: true,
+    recentSessions: [
+      {
+        date: '2026-12-27',
+        archetype: 'peloton_ride',
+        rideStyle: 'zone2_base',
+        durationMinutes: 30,
+        targetZone: 2,
+      },
+      {
+        date: '2026-12-28',
+        archetype: 'lower_strength',
+        durationMinutes: 30,
+        targetZone: 2,
+      },
+    ],
+  });
+  expect(afterRestDays.archetype).toBe('peloton_ride');
+  expect(afterRestDays.rideStyle).toBe('zone2_base');
+
+  // 3. 48h upper-body buffer prevents repeating upper_push_pull back-to-back.
+  const afterUpper = HeartRateScheduler.recommendHeartRateSession({
+    profile,
+    targetDate: '2026-12-31',
+    hasBike: false,
+    hasPilatesBoard: true,
+    recentSessions: [
+      { date: '2026-12-29', archetype: 'lower_strength', durationMinutes: 30, targetZone: 2 },
+      { date: '2026-12-30', archetype: 'upper_push_pull', durationMinutes: 30, targetZone: 2 },
+    ],
+  });
+  expect(afterUpper.archetype).not.toBe('upper_push_pull');
+
+  // 4. Five consecutive non-recovery training days trigger an active Zone 1 mobility deload day.
+  const fiveStraight = HeartRateScheduler.recommendHeartRateSession({
+    profile,
+    targetDate: '2026-12-31',
+    hasBike: true,
+    hasPilatesBoard: true,
+    recentSessions: [
+      { date: '2026-12-26', archetype: 'lower_strength', durationMinutes: 30, targetZone: 2 },
+      {
+        date: '2026-12-27',
+        archetype: 'peloton_ride',
+        rideStyle: 'zone2_base',
+        durationMinutes: 30,
+        targetZone: 2,
+      },
+      { date: '2026-12-28', archetype: 'upper_push_pull', durationMinutes: 30, targetZone: 2 },
+      {
+        date: '2026-12-29',
+        archetype: 'peloton_ride',
+        rideStyle: 'vo2_4x4',
+        durationMinutes: 30,
+        targetZone: 4,
+      },
+      { date: '2026-12-30', archetype: 'pilates_core', durationMinutes: 30, targetZone: 2 },
+    ],
+  });
+  expect(fiveStraight.archetype).toBe('flow_mobility');
+  expect(fiveStraight.targetZone).toBe(1);
+
+  // 5. Rolling 7-day calendar window ignores stale sessions older than 7 days.
+  const budget = HeartRateScheduler.summarizeWeeklyZoneBudget(
+    [
+      {
+        date: '2026-12-10',
+        archetype: 'peloton_ride',
+        rideStyle: 'vo2_4x4',
+        durationMinutes: 45,
+        targetZone: 4,
+      },
+      {
+        date: '2026-12-29',
+        archetype: 'peloton_ride',
+        rideStyle: 'zone2_base',
+        durationMinutes: 30,
+        targetZone: 2,
+      },
+    ],
+    'hybrid',
+    '2026-12-31',
+  );
+  expect(budget.hardCardioSessions).toBe(0);
+  expect(budget.zone2Sessions).toBe(1);
+});

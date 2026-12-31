@@ -378,8 +378,12 @@ async function handleWorkoutApi(
       return [];
     });
 
+    const targetDate =
+      typeof body['date'] === 'string' && body['date'].length > 0 ? body['date'] : undefined;
+
     const generated = await Effect.runPromise(
       Planner.generateCohesiveSession(catalog.library, equipment, {
+        ...(targetDate === undefined ? {} : { targetDate }),
         ...(archetype === undefined ? {} : { archetype }),
         ...(rideStyle === undefined ? {} : { rideStyle }),
         ...(targetMinutes === undefined ? {} : { targetMinutes }),
