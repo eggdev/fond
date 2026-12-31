@@ -43,3 +43,21 @@ test('the local HTTPS proxy appends the portless CA to Node trust when extra roo
     rmSync(folder, { recursive: true, force: true });
   }
 });
+
+test('prebundles Effect, StyleX, and client runtime entrypoints before the first journey page load', () => {
+  const dev = config({ command: 'serve', mode: 'development' });
+  const included = dev.optimizeDeps?.include ?? [];
+  for (const specifier of [
+    '@stylexjs/stylex',
+    'effect',
+    'effect/reactivity',
+    'effect/rpc',
+    'effect/socket',
+    'effect/ui',
+    'effect/ui/html',
+    'effect/ui/kit',
+    'lucide',
+  ]) {
+    expect(included).toContain(specifier);
+  }
+});

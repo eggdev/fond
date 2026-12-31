@@ -91,9 +91,37 @@ export default defineConfig(({ command, isPreview }) => {
         '/mcp': proxy,
       },
     },
-    // Prebundle the StyleX runtime and UI kit together. Discovering either on
-    // the first Button would reload the open page during a journey.
-    optimizeDeps: { include: ['@stylexjs/stylex', 'effect/ui/kit'] },
+    // Prebundle the StyleX runtime, Effect entrypoints, and client libraries up
+    // front so the first journey navigation never stalls or reloads mid-bundle.
+    optimizeDeps: {
+      include: [
+        '@stylexjs/stylex',
+        'athleticstandard/core',
+        'culori',
+        'd3-shape',
+        'date-fns',
+        'date-fns/locale/en-US',
+        'date-fns/locale/fr',
+        'date-fns/locale/ja',
+        'effect',
+        'effect/Array',
+        'effect/Function',
+        'effect/Order',
+        'effect/crypto',
+        'effect/http',
+        'effect/persistence',
+        'effect/reactivity',
+        'effect/rpc',
+        'effect/rpc/RpcClientError',
+        'effect/socket',
+        'effect/ui',
+        'effect/ui/UiStruct',
+        'effect/ui/View',
+        'effect/ui/html',
+        'effect/ui/kit',
+        'lucide',
+      ],
+    },
     build: { outDir: 'dist/client', manifest: true },
     plugins: [
       stylex(stylexOptions),
