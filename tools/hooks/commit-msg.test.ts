@@ -36,4 +36,10 @@ test('a plain sentence, an unknown type and a long header are refused with the f
   expect(CommitMsg.conventionalProblem(`feat: ${'x'.repeat(80)}`)).toBe(
     'The first line has 86 characters. Keep it to 72.',
   );
+  // GitHub squash merges append " (#NNN)" to a valid <=72-char PR title.
+  expect(
+    CommitMsg.conventionalProblem(
+      'feat(workout): cadence science, Apple Health stats, and platform deploy (#66)',
+    ),
+  ).toBeUndefined();
 });
