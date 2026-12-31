@@ -27,8 +27,8 @@ const ARCHETYPE_FOCUS_GROUP: Readonly<globalThis.Record<WorkoutArchetype, string
   upper_push_pull: 'upper',
   pilates_core: 'core_pilates',
   flow_mobility: 'mobility',
-  posterior_conditioning: 'posterior',
-  peloton_ride: 'cardio_lower',
+  posterior_conditioning: 'lower',
+  peloton_ride: 'lower',
 };
 
 export function clampNumber(value: number, min: number, max: number): number {
@@ -56,19 +56,21 @@ export function chooseNextArchetype(
   if (last === undefined) {
     return firstPool;
   }
-
+  const lastGroup = ARCHETYPE_FOCUS_GROUP[last];
   const lastIndex = pool.indexOf(last);
   if (lastIndex !== -1) {
-    const nextIdx = (lastIndex + 1) % pool.length;
-    const candidate = pool[nextIdx];
-    if (candidate !== undefined && candidate !== last) {
+    const candidate = pool[(lastIndex + 1) % pool.length];
+    if (
+      candidate !== undefined &&
+      candidate !== last &&
+      ARCHETYPE_FOCUS_GROUP[candidate] !== lastGroup
+    ) {
       return candidate;
     }
   }
 
-  const lastGroup = ARCHETYPE_FOCUS_GROUP[last];
   let best = firstPool;
-  let bestRecency = Number.POSITIVE_INFINITY;
+  let bestScore = Number.POSITIVE_INFINITY;
   for (const candidate of pool) {
     if (candidate === last) {
       continue;
@@ -76,8 +78,8 @@ export function chooseNextArchetype(
     const recency = recentArchetypes.lastIndexOf(candidate);
     const groupPenalty = ARCHETYPE_FOCUS_GROUP[candidate] === lastGroup ? 1000 : 0;
     const score = recency + groupPenalty;
-    if (score < bestRecency) {
-      bestRecency = score;
+    if (score < bestScore) {
+      bestScore = score;
       best = candidate;
     }
   }

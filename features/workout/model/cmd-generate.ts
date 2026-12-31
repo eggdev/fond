@@ -3,12 +3,120 @@ import * as Queries from '@features/workout/model/workout-queries';
 import * as Client from '@repo/sync/ui/client';
 import type { ClientSync } from '@repo/sync/ui/client';
 import * as Contract from '@repo/workout/contract/workout';
+import type { RideClassStyle, SessionPlan, WorkoutArchetype } from '@repo/workout/types/workout';
 import * as WorkoutTypes from '@repo/workout/types/workout';
 import * as HealthBridge from '@repo/workout/ui/health-bridge';
 import * as WorkoutApi from '@repo/workout/ui/workout-api';
 import type { Layer } from 'effect';
 import { Clock, Effect, Schema } from 'effect';
 import { Command } from 'effect/ui';
+
+type ChronologicalRecentSession = {
+  readonly date: string;
+  readonly completedAt: string;
+  readonly archetype: WorkoutArchetype;
+  readonly durationMinutes: number;
+  readonly targetZone?: 1 | 2 | 3 | 4 | 5;
+  readonly rideStyle?: RideClassStyle;
+  readonly exerciseIds?: ReadonlyArray<string>;
+};
+
+function extractPlanMetadata(plan: SessionPlan | null): {
+  readonly targetZone?: 1 | 2 | 3 | 4 | 5;
+  readonly rideStyle?: RideClassStyle;
+  readonly exerciseIds: ReadonlyArray<string>;
+} {
+  if (plan === null) {
+    return { exerciseIds: [] };
+  }
+  const exerciseIds = new Set<string>();
+  let rideStyle: RideClassStyle | undefined;
+  for (const block of plan.blocks) {
+    if (block.kind === 'ride') {
+      rideStyle ??= block.rideStyle;
+      exerciseIds.add(block.exerciseId);
+    } else {
+      for (const item of block.items) {
+        exerciseIds.add(item.exerciseId);
+      }
+    }
+  }
+  return {
+    ...(plan.hrPrescription?.targetZone === undefined
+      ? {}
+      : { targetZone: plan.hrPrescription.targetZone }),
+    ...(rideStyle === undefined ? {} : { rideStyle }),
+    exerciseIds: [...exerciseIds],
+  };
+}
+
+/**
+ * Converts descending pool history into chronological (oldest -> newest)
+ * summaries so the scheduler always sees yesterday's session as `.at(-1)`.
+ */
+export function buildRecentSessionHistory(
+  snapshot: Pick<Queries.WorkoutSyncSnapshot, 'sessions' | 'queuedWorkouts'>,
+): {
+  readonly recentSessions: ReadonlyArray<ChronologicalRecentSession>;
+  readonly recentArchetypes: ReadonlyArray<WorkoutArchetype>;
+  readonly recentExerciseIds: ReadonlyArray<string>;
+} {
+  const entries: {
+    readonly date: string;
+    readonly completedAt: string;
+    readonly archetype: WorkoutArchetype;
+    readonly durationMinutes: number;
+    readonly planJson: string;
+  }[] = snapshot.sessions.slice(0, 10).map((session) => ({
+    date: session.date,
+    completedAt: session.completedAt,
+    archetype: session.archetype,
+    durationMinutes: session.durationMinutes,
+    planJson: session.planJson,
+  }));
+
+  const coveredDates = new Set(entries.map((entry) => `${entry.date}:${entry.archetype}`));
+  for (const queued of snapshot.queuedWorkouts) {
+    if (queued.status !== 'completed') {
+      continue;
+    }
+    if (coveredDates.has(`${queued.date}:${queued.archetype}`)) {
+      continue;
+    }
+    entries.push({
+      date: queued.date,
+      completedAt: queued.updatedAt || `${queued.date}T23:59:59.000Z`,
+      archetype: queued.archetype,
+      durationMinutes: queued.durationMinutes,
+      planJson: queued.planJson,
+    });
+  }
+
+  const chronological = entries
+    .toSorted((a, b) => a.date.localeCompare(b.date) || a.completedAt.localeCompare(b.completedAt))
+    .slice(-10);
+
+  const recentSessions: ChronologicalRecentSession[] = chronological.map((entry, idx) => {
+    const envelope = Helpers.decodePlanEnvelope(entry.planJson);
+    const meta = extractPlanMetadata(envelope?.plan ?? null);
+    const includeExercises = idx >= chronological.length - 3 && meta.exerciseIds.length > 0;
+    return {
+      date: entry.date,
+      completedAt: entry.completedAt,
+      archetype: entry.archetype,
+      durationMinutes: entry.durationMinutes,
+      ...(meta.targetZone === undefined ? {} : { targetZone: meta.targetZone }),
+      ...(meta.rideStyle === undefined ? {} : { rideStyle: meta.rideStyle }),
+      ...(includeExercises ? { exerciseIds: meta.exerciseIds } : {}),
+    };
+  });
+
+  const recentExerciseIds = [
+    ...new Set(recentSessions.flatMap((session) => session.exerciseIds ?? [])),
+  ];
+  const recentArchetypes = recentSessions.slice(-7).map((session) => session.archetype);
+  return { recentSessions, recentArchetypes, recentExerciseIds };
+}
 
 export const WorkoutMutationResult = Schema.Struct({
   ok: Schema.Boolean,
@@ -52,13 +160,8 @@ export class GenerateWorkoutCommand extends Command.Service<GenerateWorkoutComma
           }
           const snapshot = Queries.readPoolSnapshot(pool);
           const householdEquipment = Helpers.equipmentFromRecords(snapshot.equipment);
-          const recentSessions = snapshot.sessions.slice(0, 7).map((session) => ({
-            archetype: session.archetype,
-            durationMinutes: session.durationMinutes,
-          }));
-          const recentArchetypes = snapshot.sessions
-            .slice(0, 5)
-            .map((session) => session.archetype);
+          const { recentSessions, recentArchetypes, recentExerciseIds } =
+            buildRecentSessionHistory(snapshot);
           const nowMs = yield* Clock.currentTimeMillis;
           const seed = args.seedOffset
             ? Math.max(1, (nowMs % 100_000) + args.seedOffset)
@@ -90,6 +193,7 @@ export class GenerateWorkoutCommand extends Command.Service<GenerateWorkoutComma
             householdEquipment,
             recentArchetypes,
             recentSessions,
+            ...(recentExerciseIds.length > 0 ? { recentExerciseIds } : {}),
             heartRateProfile,
             ...(recentVitals.length > 0 ? { recentVitals } : {}),
             minutes: goals.targetSessionMinutes,

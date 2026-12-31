@@ -1,5 +1,6 @@
 import { expect, test } from 'bun:test';
 
+import * as PlannerTiming from '@repo/workout/service/planner-timing';
 import * as PlaybackAudio from '@repo/workout/service/playback-audio';
 import * as HeartRate from '@repo/workout/types/heart-rate-math';
 import * as HeartRateScheduler from '@repo/workout/types/heart-rate-scheduler';
@@ -130,4 +131,95 @@ test('zone mapping and ride audio cues include Karvonen Zone and BPM range', () 
   });
   expect(cue.introCue).toContain('Zone 2');
   expect(cue.introCue).toContain('132 to 145');
+});
+
+test('scheduler avoids legs after legs yesterday and bike rides the day prior (even if passed newest-first)', () => {
+  const profile = HeartRate.resolveHeartRateProfile({
+    ageYears: 34,
+    restingHrBpm: 54,
+    splitModel: 'hybrid',
+    autoAdapt: true,
+  });
+
+  // Exact scenario: bike rides on Dec 29, legs on Dec 30 -> Dec 31 must prioritize upper body.
+  const chronological = HeartRateScheduler.recommendHeartRateSession({
+    profile,
+    hasBike: true,
+    hasPilatesBoard: true,
+    recentSessions: [
+      {
+        date: '2026-12-29',
+        completedAt: '2026-12-29T13:00:00.000Z',
+        archetype: 'peloton_ride',
+        rideStyle: 'zone2_base',
+        durationMinutes: 25,
+        targetZone: 2,
+      },
+      {
+        date: '2026-12-29',
+        completedAt: '2026-12-29T18:00:00.000Z',
+        archetype: 'peloton_ride',
+        rideStyle: 'zone2_base',
+        durationMinutes: 20,
+        targetZone: 2,
+      },
+      {
+        date: '2026-12-30',
+        completedAt: '2026-12-30T14:00:00.000Z',
+        archetype: 'lower_strength',
+        durationMinutes: 30,
+        targetZone: 2,
+      },
+    ],
+  });
+  expect(chronological.archetype).toBe('upper_push_pull');
+
+  // Even when an older client submits sessions in descending (newest-first) order, normalizeRecentSessions fixes it.
+  const descendingFromLegacyClient = HeartRateScheduler.recommendHeartRateSession({
+    profile,
+    hasBike: true,
+    hasPilatesBoard: true,
+    recentSessions: [
+      {
+        date: '2026-12-30',
+        completedAt: '2026-12-30T14:00:00.000Z',
+        archetype: 'lower_strength',
+        durationMinutes: 30,
+        targetZone: 2,
+      },
+      {
+        date: '2026-12-29',
+        completedAt: '2026-12-29T18:00:00.000Z',
+        archetype: 'peloton_ride',
+        rideStyle: 'zone2_base',
+        durationMinutes: 20,
+        targetZone: 2,
+      },
+    ],
+  });
+  expect(descendingFromLegacyClient.archetype).toBe('upper_push_pull');
+
+  // Legs two days ago + bike ride yesterday also routes to upper body rather than legs again.
+  const legsThenBike = HeartRateScheduler.recommendHeartRateSession({
+    profile,
+    hasBike: true,
+    hasPilatesBoard: true,
+    recentSessions: [
+      { date: '2026-12-29', archetype: 'lower_strength', durationMinutes: 30, targetZone: 2 },
+      {
+        date: '2026-12-30',
+        archetype: 'peloton_ride',
+        rideStyle: 'zone2_base',
+        durationMinutes: 30,
+        targetZone: 2,
+      },
+    ],
+  });
+  expect(legsThenBike.archetype).toBe('upper_push_pull');
+
+  // Non-HR fallback rotation also avoids wrapping from peloton_ride directly into lower_strength.
+  expect(PlannerTiming.chooseNextArchetype(['peloton_ride'])).toBe('upper_push_pull');
+  expect(PlannerTiming.chooseNextArchetype(['peloton_ride', 'lower_strength'])).toBe(
+    'upper_push_pull',
+  );
 });
