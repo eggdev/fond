@@ -21,6 +21,7 @@ import { Html, HtmlSubscription } from 'effect/ui/html';
 import { Dumbbell, LayoutGrid, LogIn, UserPlus, UserRound } from 'lucide';
 
 import { SaveStudio } from '@/lib/studio';
+import { MarketingHome } from '@/src/marketing-home';
 
 const WorkoutScreen = Component.lazy('WorkoutScreen', async () => {
   const feature = await import('@features/workout/web/workout-screen');
@@ -111,7 +112,7 @@ function titleFor(route: typeof AppRoute.Type): string {
   return AppRoute.match(route, {
     Gallery: () => `Gallery · ${appName}`,
     GalleryDemo: ({ params }) => `${params.name} · ${appName}`,
-    Home: () => appName,
+    Home: () => `${appName} — Science-backed home training`,
     SignIn: () => `Sign in · ${appName}`,
     SignUp: () => `Sign up · ${appName}`,
     Workout: () => `Today · ${appName}`,
@@ -256,10 +257,11 @@ export const App = Html.component({
     view: (h, model) => {
       const { route, dark, sessionChecked, authRequired, signedInUser } = model;
       const authEvents = {
+        todayHref: AppRoute.Workout.href(),
         onAuthenticated: (user: IdentityTypes.AuthUser) => AppMessage.Authenticated({ user }),
         onSignedOut: () => AppMessage.SignedOut(),
       };
-      const isWorkoutRoute = route._tag === 'Home' || route._tag === 'Workout';
+      const isWorkoutRoute = route._tag === 'Workout';
       const gated = isWorkoutRoute && authRequired && signedInUser === null;
       const renderWorkoutOrGate = () => {
         if (!gated) {
@@ -270,7 +272,11 @@ export const App = Html.component({
       const content = AppRoute.match(route, {
         Gallery: () => gallery(h, AppMessage.ClickedReload()),
         GalleryDemo: ({ params }) => gallery(h, AppMessage.ClickedReload(), params.name),
-        Home: renderWorkoutOrGate,
+        Home: () =>
+          MarketingHome(h, {
+            props: { signedInUser, dark, devOpenAllowed: !authRequired },
+            onEmit: { ToggleTheme: () => AppMessage.ChangedStudio({ dark: !dark }) },
+          }),
         SignIn: () => Pages.signInPage(h, authEvents),
         SignUp: () => Pages.signUpPage(h, authEvents),
         Workout: renderWorkoutOrGate,
@@ -290,18 +296,25 @@ export const App = Html.component({
             : undefined,
       });
       const demo = Gallery !== null && route._tag === 'GalleryDemo';
+      const marketing = route._tag === 'Home';
       const account =
         route._tag === 'SignIn' || route._tag === 'SignUp' || (gated && sessionChecked);
-      const standalone = demo || account;
+      const standalone = demo || account || marketing;
       const showTheme =
         account ||
         route._tag === 'NotFound' ||
         (Gallery === null && (route._tag === 'Gallery' || route._tag === 'GalleryDemo'));
-      const path = route._tag === 'Home' ? destinations[0]?.href : AppRoute.printPath(route);
+      const path = AppRoute.printPath(route);
+      let skipTarget = '#workspace-content';
+      if (marketing) {
+        skipTarget = '#marketing-content';
+      } else if (standalone) {
+        skipTarget = '#main';
+      }
       return h.div.class('min-h-dvh bg-bg text-fg').children(
         !demo &&
           h.a
-            .attr('href', standalone ? '#main' : '#workspace-content')
+            .attr('href', skipTarget)
             .class(
               'sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-control focus:bg-surface-raised focus:px-3 focus:py-2 focus:text-label focus:text-fg focus:shadow-focus',
             )

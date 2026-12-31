@@ -74,6 +74,7 @@ function renderSignedInView(
   h: Html.H<typeof Auth.AuthMessage.Type>,
   model: AuthModelState,
   signedInEmail: string,
+  todayHref: string,
 ) {
   const activeUser = Option.getOrUndefined(model.activeUser);
   const error = Option.getOrUndefined(model.maybeError);
@@ -137,7 +138,7 @@ function renderSignedInView(
           ),
         ),
         h.a
-          .attr('href', '/')
+          .attr('href', todayHref)
           .class(
             'inline-flex items-center text-caption text-accent-text hover:underline focus-visible:shadow-focus pointer-coarse:min-h-control',
           )
@@ -272,7 +273,12 @@ export const AuthScreen = Html.component(Auth.authScreenDefinition)
         return AuthFrame.authLoading(h, h.props.mode);
       }
       if (Option.isSome(model.maybeSignedInEmail) && !model.addingProfile) {
-        return renderSignedInView(h, model, model.maybeSignedInEmail.value);
+        return renderSignedInView(
+          h,
+          model,
+          model.maybeSignedInEmail.value,
+          h.props.todayHref ?? '/',
+        );
       }
       return renderAuthFormView(h, model, h.props.mode);
     },

@@ -384,18 +384,20 @@ jobs:
         run: |
           body=""
           for _ in 1 2 3 4 5 6 7 8 9 10; do
-            body="$(curl --silent --fail --max-time 10 https://fond.eggdev.workers.dev/health || true)"
+            body="$(curl --silent --fail --max-time 10 https://fond.sh/health || true)"
             if [ -n "$body" ] && printf '%s' "$body" | jq -e --arg sha "$EXPECTED_SHA" '. == {ok: true, service: "fond", sha: $sha, environment: "production"}' >/dev/null 2>&1; then
-              curl -fsS --max-time 15 -o "$RUNNER_TEMP/index.html" https://fond.eggdev.workers.dev/
+              curl -fsS --max-time 15 -o "$RUNNER_TEMP/index.html" https://fond.sh/
               grep -q 'id="app"' "$RUNNER_TEMP/index.html"
-              status="$(curl -sS --max-time 10 -o /dev/null -w '%{http_code}' -H 'x-dev-user-id: probe' https://fond.eggdev.workers.dev/sync)"
+              redirect_status="$(curl -sS --max-time 10 -o /dev/null -w '%{http_code}' https://www.fond.sh/)"
+              test "$redirect_status" = 301
+              status="$(curl -sS --max-time 10 -o /dev/null -w '%{http_code}' -H 'x-dev-user-id: probe' https://fond.sh/sync)"
               test "$status" = 401
               echo "Verified live deploy: $body"
               exit 0
             fi
             sleep 3
           done
-          echo "::error title=Deploy verification failed::https://fond.eggdev.workers.dev/health did not report SHA $EXPECTED_SHA"
+          echo "::error title=Deploy verification failed::https://fond.sh/health did not report SHA $EXPECTED_SHA"
           exit 1
 
   # After deploy succeeds on main, start Ship iOS for the deployed commit.

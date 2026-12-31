@@ -118,7 +118,7 @@ jobs:
     outputs:
       verified: ${{ steps.bundle.outputs.verified }}
     env:
-      EXPO_PUBLIC_API_ORIGIN: https://fond.eggdev.workers.dev
+      EXPO_PUBLIC_API_ORIGIN: https://fond.sh
       EXPO_PUBLIC_BUILD_COMMIT: ${{ inputs.commit }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -156,7 +156,7 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       COMMIT: ${{ inputs.commit }}
       RUNTIME: ${{ needs.decide.outputs.runtime }}
-      EXPO_PUBLIC_API_ORIGIN: https://fond.eggdev.workers.dev
+      EXPO_PUBLIC_API_ORIGIN: https://fond.sh
       EXPO_PUBLIC_BUILD_COMMIT: ${{ inputs.commit }}
     steps:
       - name: Check for a build of this runtime again

@@ -4,7 +4,7 @@ import type { HouseholdWorkerEnv } from '../src/household-do.ts';
 import worker, { FondHouseholdSyncDO } from '../src/worker.ts';
 import { FakeDurableObjectStorage } from './fake-do-storage.ts';
 
-const origin = 'https://fond.eggdev.workers.dev';
+const origin = 'https://fond.sh';
 const stores = new Map<string, FakeDurableObjectStorage>();
 afterEach(() => {
   for (const storage of stores.values()) storage.close();
@@ -116,6 +116,26 @@ test('health is public and contains only deployment metadata', async () => {
   expect(health.status).toBe(200);
   expect(await health.json()).toEqual({ ok: true, service: 'fond', sha: 'test-sha', environment: 'production' });
   expect(selected).toEqual([]);
+});
+
+test('www.fond.sh redirects permanently to canonical fond.sh preserving path and query', async () => {
+  const env = {
+    ENVIRONMENT: 'production',
+    BUILD_COMMIT: 'test-sha',
+    HOUSEHOLD_SYNC: {
+      idFromName: () => {
+        throw new Error('storage must not be touched on redirect');
+      },
+      get: () => {
+        throw new Error('storage must not be touched on redirect');
+      },
+    },
+    FOND_DATA: { get: async () => null },
+    ASSETS: { fetch: async () => new Response('app') },
+  } as unknown as HouseholdWorkerEnv;
+  const res = await worker.fetch(new Request('https://www.fond.sh/workout?tab=today'), env);
+  expect(res.status).toBe(301);
+  expect(res.headers.get('location')).toBe('https://fond.sh/workout?tab=today');
 });
 
 test('only explicit local opt-in allows development identity', async () => {

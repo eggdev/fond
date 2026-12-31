@@ -7,6 +7,11 @@
   "compatibility_flags": ["nodejs_compat"],
   "workers_dev": true,
 
+  "routes": [
+    { "pattern": "fond.sh", "custom_domain": true },
+    { "pattern": "www.fond.sh", "custom_domain": true }
+  ],
+
   "assets": {
     "directory": "../../apps/web/dist/client",
     "binding": "ASSETS",
@@ -40,7 +45,7 @@
   "vars": {
     "ENVIRONMENT": "production",
     "ALLOW_DEV_IDENTITY": "false",
-    "SYNC_PUBLIC_ORIGIN": "https://fond.eggdev.workers.dev",
+    "SYNC_PUBLIC_ORIGIN": "https://fond.sh",
     "MOTION_R2_PREFIX": "v2/sanitized/motions/"
   }
 }
