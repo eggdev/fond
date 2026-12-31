@@ -93,15 +93,12 @@ jobs:
           else
             bun tools/native/check-native-bundle.ts --require-work --verify-maestro
           fi
-      - name: Check changed seams on Spark
-        if: runner.environment == 'self-hosted'
+      - name: Check changed seams
         env:
           BASE: ${{ github.event.pull_request.base.sha || github.event.before || 'HEAD^' }}
         run: |
-          harness=/home/clydeedgar/models/agent-lab/harness/check_seam_protocol.py
-          if [ -f "$harness" ]; then
-            python3 "$harness" --repo . --base "$BASE"
-          fi
+          python3 tools/test_seam_protocol.py
+          python3 tools/check_seam_protocol.py --repo . --base "$BASE"
       # A project that declined the factory lists no proof, so it installs no Dafny and
       # verifies nothing. tools/check-proofs.ts says the same when it runs.
       - name: Find workflow proofs
@@ -274,7 +271,9 @@ jobs:
           bun tools/check-primitives-proof.ts
         env:
           JOURNEY_SHARD: ${{ matrix.shard }}
-          JOURNEY_WORKERS: '2'
+          # Spark gives each runner 9 GiB. Match Playwright's single-worker
+          # policy below 12 GiB, especially for two-device workout journeys.
+          JOURNEY_WORKERS: ${{ runner.environment == 'self-hosted' && '1' || '2' }}
           PORTLESS_STATE_DIR: ${{ runner.temp }}/clutch-portless
       - name: Keep the traces of a failed journey
         if: failure()
