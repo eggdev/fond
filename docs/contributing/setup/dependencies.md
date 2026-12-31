@@ -13,7 +13,7 @@ upgrade is a reviewed change. These are the template's core pins:
 | `effect`, `@effect/platform-bun`, `@effect/sql-sqlite-bun`, `@effect/ui-native` | 4.2.0   |
 | `better-auth`                                                                   | 1.7.29  |
 | `react` (native peer)                                                           | 19.3.1  |
-| `vite`                                                                          | 8.3.5   |
+| `vite`                                                                          | 8.3.7   |
 | `tailwindcss`, `@tailwindcss/vite`                                              | 4.3.3   |
 
 [Renovate](#renovate) opens the upgrade PRs.

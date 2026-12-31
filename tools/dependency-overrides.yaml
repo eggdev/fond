@@ -22,13 +22,13 @@
 
 - package: minimatch
   reason: >-
-    Pins 11.0.10, above GHSA-3924-r96c-gp9w (proto key bypasses cache-key
+    Pins 11.0.25, above GHSA-3924-r96c-gp9w (proto key bypasses cache-key
     weighting in the shared matcher cache, fixed in 11.0.10),
     GHSA-c859-jr93-m5j4 (minimatch.escape() matches the wrong input, fixed in
     11.0.8) and GHSA-g3hv-75wg-m249 (globparts amplification DoS, fixed in
     11.0.1). The 10.2 line has no fix. Nx, Expo and the ESLint plugins pin
     10.x, so `bun audit fix` cannot move them.
-  revisit: Nx, Expo and ESLint depend on minimatch 11.0.10 or later.
+  revisit: Nx, Expo and ESLint depend on minimatch 11.0.25 or later.
 
 - package: plist
   reason: >-
