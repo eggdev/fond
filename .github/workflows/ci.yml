@@ -93,15 +93,12 @@ jobs:
           else
             bun tools/native/check-native-bundle.ts --require-work --verify-maestro
           fi
-      - name: Check changed seams on Spark
-        if: runner.environment == 'self-hosted'
+      - name: Check changed seams
         env:
           BASE: ${{ github.event.pull_request.base.sha || github.event.before || 'HEAD^' }}
         run: |
-          harness=/home/clydeedgar/models/agent-lab/harness/check_seam_protocol.py
-          if [ -f "$harness" ]; then
-            python3 "$harness" --repo . --base "$BASE"
-          fi
+          python3 tools/test_seam_protocol.py
+          python3 tools/check_seam_protocol.py --repo . --base "$BASE"
       # A project that declined the factory lists no proof, so it installs no Dafny and
       # verifies nothing. tools/check-proofs.ts says the same when it runs.
       - name: Find workflow proofs
