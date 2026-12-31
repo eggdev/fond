@@ -33,6 +33,9 @@ Implemented in [recent-load.ts](../../packages/workout/types/recent-load.ts) and
 | Upper-body recovery buffer               | `>= 48 hours` (`>= 2` days) | Prevents back-to-back `upper_push_pull` days, routing to `pilates_core`, `lower_strength` when fresh, or `flow_mobility`. |
 | Active recovery deload                   | `>= 5` straight days        | After 5 straight non-recovery days, inserts Zone 1 `flow_mobility` to clear fatigue while preserving the streak.          |
 | Rest-day clearance                       | Calendar delta              | Real rest days reset trailing counters and advance recovery timers so 72h-rested legs are fresh again.                    |
+| Scheduled weekly rest days               | User weekday schedule       | Unscheduled weekdays route to Zone 1 active recovery while scaling weekly targets to scheduled frequency.                 |
+| Amber volume and HR scaling              | `maxIntensity <= 2`         | Caps hard rides to Zone 2 base, drops strength sets and rounds by one, and extends rest to 75s for Zone 2 HR recovery.    |
+| Apple Health external workouts           | 14-day HealthKit window     | Imports non-Fond cycling, running, HIIT, and strength workouts plus HRV, RHR, and sleep into the 80/20 and recovery plan. |
 
 ## Reference weekly microcycles
 

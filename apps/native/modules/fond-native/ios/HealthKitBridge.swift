@@ -276,7 +276,7 @@ enum HealthKitBridge {
       calendar: calendar
     )
     async let sleepMap = readSleepDaily(start: windowStart, end: windowEnd, calendar: calendar)
-    async let workoutsMap = readWorkoutMinutesDaily(
+    async let workoutsMap = readWorkoutsDaily(
       start: windowStart,
       end: windowEnd,
       calendar: calendar
@@ -327,8 +327,13 @@ enum HealthKitBridge {
     for (key, value) in sleep where byDateKey[key] != nil {
       byDateKey[key]?["sleepHours"] = (value * 10.0).rounded() / 10.0
     }
-    for (key, value) in workouts where byDateKey[key] != nil {
-      byDateKey[key]?["workoutMinutes"] = Int(value.rounded())
+    for (key, entry) in workouts where byDateKey[key] != nil {
+      if entry.minutes > 0 {
+        byDateKey[key]?["workoutMinutes"] = Int(entry.minutes.rounded())
+      }
+      if !entry.items.isEmpty {
+        byDateKey[key]?["workouts"] = entry.items
+      }
     }
 
     var ordered = dateKeys.compactMap { byDateKey[$0] }
@@ -386,9 +391,9 @@ enum HealthKitBridge {
         return .pilates
       case "flow_mobility":
         return .flexibility
-      case "hiit_conditioning", "metcon", "conditioning":
+      case "hiit_conditioning", "metcon", "conditioning", "posterior_conditioning":
         return .highIntensityIntervalTraining
-      case "upper_strength", "lower_strength", "full_body", "core_strength":
+      case "upper_strength", "upper_push_pull", "lower_strength", "full_body", "core_strength":
         return .traditionalStrengthTraining
       default:
         break
@@ -754,14 +759,35 @@ enum HealthKitBridge {
     }
   }
 
-  private static func readWorkoutMinutesDaily(
+  private static func mapActivityCategory(_ type: HKWorkoutActivityType) -> String {
+    switch type {
+    case .cycling, .handCycling:
+      return "cycling"
+    case .running, .hiking, .stairClimbing, .elliptical:
+      return "running"
+    case .highIntensityIntervalTraining, .crossTraining, .mixedCardio:
+      return "hiit"
+    case .traditionalStrengthTraining, .functionalStrengthTraining:
+      return "strength"
+    case .pilates, .coreTraining:
+      return "pilates"
+    case .yoga, .flexibility, .mindAndBody, .cooldown, .walking:
+      return "mobility"
+    default:
+      return "other"
+    }
+  }
+
+  private static func readWorkoutsDaily(
     start: Date,
     end: Date,
     calendar: Calendar
-  ) async -> [String: Double] {
+  ) async -> [String: (minutes: Double, items: [[String: Any]])] {
     let type = HKObjectType.workoutType()
     let predicate = HKQuery.predicateForSamples(withStart: start, end: end, options: .strictStartDate)
-    let sort = NSSortDescriptor(key: HKSampleSortIdentifierEndDate, ascending: false)
+    let sort = NSSortDescriptor(key: HKSampleSortIdentifierEndDate, ascending: true)
+    let iso = ISO8601DateFormatter()
+    iso.formatOptions = [.withInternetDateTime]
     return await withCheckedContinuation { cont in
       let query = HKSampleQuery(
         sampleType: type,
@@ -769,12 +795,28 @@ enum HealthKitBridge {
         limit: HKObjectQueryNoLimit,
         sortDescriptors: [sort]
       ) { _, samples, _ in
-        var results: [String: Double] = [:]
+        var results: [String: (minutes: Double, items: [[String: Any]])] = [:]
         for workout in (samples as? [HKWorkout]) ?? [] {
           let minutes = workout.duration / 60.0
-          if minutes > 0 {
+          if minutes >= 5.0 {
             let key = dateKey(for: workout.endDate, calendar: calendar)
-            results[key, default: 0.0] += minutes
+            var current = results[key] ?? (minutes: 0.0, items: [])
+            current.minutes += minutes
+            let brand = (workout.metadata?[HKMetadataKeyWorkoutBrandName] as? String) ?? ""
+            var item: [String: Any] = [
+              "activityType": mapActivityCategory(workout.workoutActivityType),
+              "durationMinutes": Int(minutes.rounded()),
+              "completedAt": iso.string(from: workout.endDate),
+              "isFondExport": brand == "Fond",
+            ]
+            if let energyType = HKQuantityType.quantityType(forIdentifier: .activeEnergyBurned),
+               let kcal = workout.statistics(for: energyType)?.sumQuantity()?.doubleValue(for: .kilocalorie()),
+               kcal > 0
+            {
+              item["activeKcal"] = Int(kcal.rounded())
+            }
+            current.items.append(item)
+            results[key] = current
           }
         }
         cont.resume(returning: results)

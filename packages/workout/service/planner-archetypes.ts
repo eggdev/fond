@@ -49,6 +49,10 @@ export type ArchetypeContext = {
   readonly hrZones?: ReadonlyArray<HeartRateZoneBand>;
 };
 
+function isDeloadIntensity(constraints: SessionConstraints): boolean {
+  return constraints.maxIntensity !== undefined && constraints.maxIntensity <= 2;
+}
+
 function queryCircuitPool(
   ctx: ArchetypeContext,
   regions: ReadonlyArray<Region>,
@@ -204,12 +208,14 @@ export function buildLowerStrengthArchetype(
     }
     ctx.usedIds.add(anchor.id);
 
+    const deload = isDeloadIntensity(ctx.constraints);
+    const baseSets = ctx.targetMinutes >= 28 ? 4 : 3;
     const strengthBlock: StrengthSetsBlock = {
       id: 'main-strength',
       kind: 'strength_sets',
       title: preferSquat ? 'Lower Squat Strength Anchor' : 'Lower Hinge Strength Anchor',
-      sets: ctx.targetMinutes >= 28 ? 4 : 3,
-      restS: 60,
+      sets: deload ? Math.max(2, baseSets - 1) : baseSets,
+      restS: deload ? 75 : 60,
       items: [PlannerTiming.buildStrengthItem(anchor, ctx.equipment, ctx.library, 10)],
       restAfterS: 45,
     };
@@ -219,7 +225,7 @@ export function buildLowerStrengthArchetype(
     );
     const circuitPool = queryCircuitPool(ctx, ['lower', 'core']);
 
-    const rounds = circuitBudget >= 600 ? 3 : 2;
+    const rounds = deload || circuitBudget < 600 ? 2 : 3;
     const perItemS = PlannerTiming.clampNumber(
       Math.round((circuitBudget - (rounds - 1) * 60 - rounds * 45) / (rounds * 4)),
       28,
@@ -308,12 +314,14 @@ export function buildUpperPushPullArchetype(
       );
     }
 
+    const deload = isDeloadIntensity(ctx.constraints);
+    const baseSets = ctx.targetMinutes >= 28 ? 3 : 2;
     const strengthBlock: StrengthSetsBlock = {
       id: 'main-strength',
       kind: 'strength_sets',
       title: 'Upper Push / Pull Superset',
-      sets: ctx.targetMinutes >= 28 ? 3 : 2,
-      restS: 60,
+      sets: deload ? Math.max(2, baseSets - 1) : baseSets,
+      restS: deload ? 75 : 60,
       items: anchorItems,
       restAfterS: 45,
     };
@@ -323,7 +331,7 @@ export function buildUpperPushPullArchetype(
     );
     const circuitPool = queryCircuitPool(ctx, ['upper', 'core']);
 
-    const rounds = circuitBudget >= 540 ? 3 : 2;
+    const rounds = deload || circuitBudget < 540 ? 2 : 3;
     const perItemS = PlannerTiming.clampNumber(
       Math.round((circuitBudget - (rounds - 1) * 60 - rounds * 45) / (rounds * 4)),
       25,
@@ -392,12 +400,13 @@ export function buildPosteriorArchetype(
     }
     ctx.usedIds.add(hingeAnchor.id);
 
+    const deload = isDeloadIntensity(ctx.constraints);
     const strengthBlock: StrengthSetsBlock = {
       id: 'main-posterior-strength',
       kind: 'strength_sets',
       title: 'Posterior Chain Hinge Anchor',
-      sets: 3,
-      restS: 60,
+      sets: deload ? 2 : 3,
+      restS: deload ? 75 : 60,
       items: [PlannerTiming.buildStrengthItem(hingeAnchor, ctx.equipment, ctx.library, 10)],
       restAfterS: 45,
     };
@@ -449,12 +458,12 @@ export function buildPosteriorArchetype(
       );
     }
 
-    const workS = 40;
-    const restS = 20;
+    const workS = deload ? 30 : 40;
+    const restS = deload ? 30 : 20;
     const rounds = PlannerTiming.clampNumber(
       Math.round(condBudget / (condItems.length * (workS + restS))),
       2,
-      5,
+      deload ? 2 : 5,
     );
     const conditioningBlock: ConditioningBlock = {
       id: 'main-conditioning',

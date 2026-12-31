@@ -99,5 +99,6 @@ export const HeartRateProfileInputSchema = Schema.Struct({
   maxHrBpm: Schema.optional(Schema.NullOr(Schema.Number)),
   splitModel: Schema.optional(HeartRateSplitModelSchema),
   autoAdapt: Schema.optional(Schema.Boolean),
+  scheduledWeekdays: Schema.optional(Schema.Array(Schema.Int)),
 });
 export type HeartRateProfileInput = typeof HeartRateProfileInputSchema.Type;

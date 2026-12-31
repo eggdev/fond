@@ -5,7 +5,9 @@ import type { ClientSync } from '@repo/sync/ui/client';
 import * as Contract from '@repo/workout/contract/workout';
 import type { RideClassStyle, SessionPlan, WorkoutArchetype } from '@repo/workout/types/workout';
 import * as WorkoutTypes from '@repo/workout/types/workout';
+import * as AthVitalsStorage from '@repo/workout/ui/ath-vitals-storage';
 import * as HealthBridge from '@repo/workout/ui/health-bridge';
+import * as HealthWorkouts from '@repo/workout/ui/health-workouts';
 import * as WorkoutApi from '@repo/workout/ui/workout-api';
 import type { Layer } from 'effect';
 import { Clock, Effect, Schema } from 'effect';
@@ -127,6 +129,63 @@ export const WorkoutMutationResult = Schema.Struct({
 });
 export type WorkoutMutationResultType = typeof WorkoutMutationResult.Type;
 
+async function readMergedHealthDays(): Promise<ReadonlyArray<HealthBridge.HealthDaySummary>> {
+  const healthStatus = await HealthBridge.readHealthStatusAsync();
+  const hkDays =
+    healthStatus.available && (healthStatus.authorized || healthStatus.requested === true)
+      ? await HealthBridge.readHealthDailyWindow(14)
+      : [];
+  return AthVitalsStorage.mergeHealthAndAthDays(hkDays, AthVitalsStorage.readImportedAthVitals());
+}
+
+export function buildGenerateRequest(
+  snapshot: Queries.WorkoutSyncSnapshot,
+  mergedHealthDays: ReadonlyArray<HealthBridge.HealthDaySummary>,
+  args: {
+    readonly date: string;
+    readonly archetype?: WorkoutArchetype | undefined;
+    readonly rideStyle?: RideClassStyle | undefined;
+    readonly constraintText?: string | undefined;
+  },
+  seed?: number,
+): WorkoutApi.WorkoutGenerateRequest {
+  const householdEquipment = Helpers.equipmentFromRecords(snapshot.equipment);
+  const fondHistory = buildRecentSessionHistory(snapshot);
+  const goals = HealthBridge.readSavedPersonalGoals();
+  const recentVitals = HealthWorkouts.toRecentVitalDays(mergedHealthDays);
+  const recentSessions = HealthWorkouts.mergeFondAndHealthSessions(
+    fondHistory.recentSessions,
+    mergedHealthDays,
+  );
+  const recentArchetypes = recentSessions.slice(-7).map((session) => session.archetype);
+  const scheduledWeekdays = snapshot.streak
+    ? [...Helpers.parseScheduledWeekdays(snapshot.streak.scheduledWeekdaysJson)]
+    : undefined;
+  return {
+    date: args.date,
+    householdEquipment,
+    recentArchetypes,
+    recentSessions,
+    ...(fondHistory.recentExerciseIds.length > 0
+      ? { recentExerciseIds: fondHistory.recentExerciseIds }
+      : {}),
+    heartRateProfile: {
+      ageYears: goals.ageYears,
+      restingHrBpm: goals.manualRestingHrBpm,
+      maxHrBpm: goals.manualMaxHrBpm,
+      splitModel: goals.hrSplitModel,
+      autoAdapt: goals.hrAutoAdapt,
+      ...(scheduledWeekdays === undefined ? {} : { scheduledWeekdays }),
+    },
+    ...(recentVitals.length > 0 ? { recentVitals } : {}),
+    minutes: goals.targetSessionMinutes,
+    ...(args.archetype === undefined ? {} : { archetype: args.archetype }),
+    ...(args.rideStyle === undefined ? {} : { rideStyle: args.rideStyle }),
+    ...(args.constraintText === undefined ? {} : { constraintText: args.constraintText }),
+    ...(seed === undefined ? {} : { seed }),
+  };
+}
+
 export class GenerateWorkoutCommand extends Command.Service<GenerateWorkoutCommand>()(
   'workout/GenerateWorkoutCommand',
   {
@@ -159,49 +218,14 @@ export class GenerateWorkoutCommand extends Command.Service<GenerateWorkoutComma
             };
           }
           const snapshot = Queries.readPoolSnapshot(pool);
-          const householdEquipment = Helpers.equipmentFromRecords(snapshot.equipment);
-          const { recentSessions, recentArchetypes, recentExerciseIds } =
-            buildRecentSessionHistory(snapshot);
           const nowMs = yield* Clock.currentTimeMillis;
           const seed = args.seedOffset
             ? Math.max(1, (nowMs % 100_000) + args.seedOffset)
             : undefined;
-
-          const goals = HealthBridge.readSavedPersonalGoals();
-          const healthStatus = yield* Effect.promise(() => HealthBridge.readHealthStatusAsync());
-          const healthDays =
-            healthStatus.available && (healthStatus.authorized || healthStatus.requested === true)
-              ? yield* Effect.promise(() => HealthBridge.readHealthDailyWindow(8))
-              : [];
-          const recentVitals = healthDays.map((day) => ({
-            date: day.date,
-            ...(day.restingHrBpm === undefined ? {} : { restingHrBpm: day.restingHrBpm }),
-            ...(day.hrvMs === undefined ? {} : { hrvMs: day.hrvMs }),
-            ...(day.sleepHours === undefined ? {} : { sleepHours: day.sleepHours }),
-            ...(day.peakHrBpm === undefined ? {} : { peakHrBpm: day.peakHrBpm }),
-          }));
-          const heartRateProfile = {
-            ageYears: goals.ageYears,
-            restingHrBpm: goals.manualRestingHrBpm,
-            maxHrBpm: goals.manualMaxHrBpm,
-            splitModel: goals.hrSplitModel,
-            autoAdapt: goals.hrAutoAdapt,
-          };
-
-          const response = yield* api.generate({
-            date: args.date,
-            householdEquipment,
-            recentArchetypes,
-            recentSessions,
-            ...(recentExerciseIds.length > 0 ? { recentExerciseIds } : {}),
-            heartRateProfile,
-            ...(recentVitals.length > 0 ? { recentVitals } : {}),
-            minutes: goals.targetSessionMinutes,
-            ...(args.archetype === undefined ? {} : { archetype: args.archetype }),
-            ...(args.rideStyle === undefined ? {} : { rideStyle: args.rideStyle }),
-            ...(args.constraintText === undefined ? {} : { constraintText: args.constraintText }),
-            ...(seed === undefined ? {} : { seed }),
-          });
+          const mergedHealthDays = yield* Effect.promise(() => readMergedHealthDays());
+          const response = yield* api.generate(
+            buildGenerateRequest(snapshot, mergedHealthDays, args, seed),
+          );
 
           if (!response.ok) {
             return { ok: false, message: response.message, swaps: [] };

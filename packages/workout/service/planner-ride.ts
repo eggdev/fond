@@ -371,6 +371,25 @@ function annotateSegmentHr(
   };
 }
 
+function resolveEffectiveRideStyle(
+  style: RideClassStyle,
+  maxIntensity?: IntensityLevel,
+): RideClassStyle {
+  if (maxIntensity === 1) {
+    return 'recovery';
+  }
+  if (
+    maxIntensity === 2 &&
+    (style === 'vo2_4x4' ||
+      style === 'intervals' ||
+      style === 'hills_and_sprints' ||
+      style === 'climbs')
+  ) {
+    return 'zone2_base';
+  }
+  return style;
+}
+
 export function buildRideBlock(
   library: SanitizedLibrary,
   equipment: HouseholdEquipment,
@@ -393,7 +412,7 @@ export function buildRideBlock(
       );
     }
 
-    const effectiveStyle: RideClassStyle = constraints.maxIntensity === 1 ? 'recovery' : style;
+    const effectiveStyle = resolveEffectiveRideStyle(style, constraints.maxIntensity);
     const warmUpS = Math.max(180, Math.min(240, Math.round(targetRideSeconds * 0.18)));
     const coolDownS = Math.max(120, Math.min(180, Math.round(targetRideSeconds * 0.14)));
     const mainBudget = Math.max(180, targetRideSeconds - warmUpS - coolDownS);

@@ -344,14 +344,32 @@ function computeRhrStats(
   };
 }
 
+function findLatestMetricDay(
+  ordered: ReadonlyArray<RecentVitalDay>,
+  read: (day: RecentVitalDay) => number | undefined,
+): { readonly day: RecentVitalDay; readonly index: number; readonly value: number } | null {
+  const minIndex = Math.max(0, ordered.length - 2);
+  for (let i = ordered.length - 1; i >= minIndex; i--) {
+    const day = ordered[i];
+    if (!day) {
+      continue;
+    }
+    const value = positiveFinite(read(day));
+    if (value !== undefined) {
+      return { day, index: i, value };
+    }
+  }
+  return null;
+}
+
 /**
  * Evaluates daily autonomic readiness from a trailing HealthKit or Athletic Standard window.
  * Keeps RMSSD vs SDNN and per-source RHR baselines separate so multi-device records never skew Z-scores.
+ * Falls back to yesterday's vital when today's day bucket exists (e.g. steps only) before morning Watch sync.
  */
 export function assessDailyReadiness(vitals: ReadonlyArray<RecentVitalDay>): ReadinessAssessment {
   const ordered = vitals.toSorted((a, b) => a.date.localeCompare(b.date));
-  const latest = ordered.at(-1);
-  if (!latest) {
+  if (ordered.length === 0) {
     return {
       level: 'green',
       label: 'Ready (no vitals yet)',
@@ -360,13 +378,22 @@ export function assessDailyReadiness(vitals: ReadonlyArray<RecentVitalDay>): Rea
     };
   }
 
-  const prior = ordered.slice(0, -1).slice(-7);
-  const latestHrv = positiveFinite(latest.hrvMs);
-  const latestRhr = positiveFinite(latest.restingHrBpm);
-  const latestSleep = positiveFinite(latest.sleepHours);
+  const hrvHit = findLatestMetricDay(ordered, (d) => d.hrvMs);
+  const rhrHit = findLatestMetricDay(ordered, (d) => d.restingHrBpm);
+  const sleepHit = findLatestMetricDay(ordered, (d) => d.sleepHours);
 
-  const { hrvBaselineMs, hrvZScore } = computeHrvStats(latest, latestHrv, prior);
-  const { rhrBaselineBpm, rhrDeltaBpm } = computeRhrStats(latest, latestRhr, prior);
+  const latestHrv = hrvHit?.value;
+  const latestRhr = rhrHit?.value;
+  const latestSleep = sleepHit?.value;
+
+  const { hrvBaselineMs, hrvZScore } =
+    hrvHit === null
+      ? {}
+      : computeHrvStats(hrvHit.day, hrvHit.value, ordered.slice(0, hrvHit.index).slice(-7));
+  const { rhrBaselineBpm, rhrDeltaBpm } =
+    rhrHit === null
+      ? {}
+      : computeRhrStats(rhrHit.day, rhrHit.value, ordered.slice(0, rhrHit.index).slice(-7));
 
   const level = resolveReadinessLevel(hrvZScore, rhrDeltaBpm, latestSleep);
   const copy = buildReadinessCopy(level, latestHrv, hrvBaselineMs, rhrDeltaBpm, latestSleep);

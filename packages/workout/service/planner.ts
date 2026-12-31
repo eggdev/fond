@@ -192,6 +192,9 @@ function resolveHrPlanInputs(
   const hrRec = HeartRateScheduler.recommendHeartRateSession({
     profile: hrProfile,
     ...(options.targetDate === undefined ? {} : { targetDate: options.targetDate }),
+    ...(options.heartRateProfile?.scheduledWeekdays === undefined
+      ? {}
+      : { scheduledWeekdays: options.heartRateProfile.scheduledWeekdays }),
     ...(options.recentVitals === undefined ? {} : { vitals: options.recentVitals }),
     recentSessions: recentSummaries,
     hasBike: hasStationaryBike(library, equipment),

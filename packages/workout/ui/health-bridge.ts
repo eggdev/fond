@@ -1,4 +1,6 @@
 import type { HeartRateSplitModel, HrvStatistic } from '@repo/workout/types/heart-rate';
+import type { ExternalHealthWorkout } from '@repo/workout/ui/health-workouts';
+import * as HealthWorkouts from '@repo/workout/ui/health-workouts';
 
 export type WeightUnit = 'lb' | 'kg';
 
@@ -36,6 +38,7 @@ export type HealthDaySummary = {
   readonly peakHrBpm?: number | undefined;
   readonly vo2Max?: number | undefined;
   readonly workoutMinutes?: number | undefined;
+  readonly workouts?: ReadonlyArray<ExternalHealthWorkout> | undefined;
 };
 
 export type PersonalGoals = {
@@ -129,20 +132,17 @@ function nonEmptyString(value: unknown): string | undefined {
   return typeof value === 'string' && value.length > 0 ? value : undefined;
 }
 
-function parseHrvStatistic(value: unknown): HrvStatistic | undefined {
-  return value === 'rmssd' || value === 'sdnn' ? value : undefined;
-}
-
 function normalizeActivityFields(
   raw: globalThis.Record<string, unknown>,
 ): Partial<HealthDaySummary> {
-  const weightLb = finiteNumber(raw['weightLb']);
-  const bodyFatPct = finiteNumber(raw['bodyFatPct']);
-  const steps = finiteNumber(raw['steps']);
-  const activeKcal = finiteNumber(raw['activeKcal']);
-  const restingKcal = finiteNumber(raw['restingKcal']);
-  const sleepHours = finiteNumber(raw['sleepHours']);
-  const waterOz = finiteNumber(raw['waterOz']);
+  const num = (k: string) => finiteNumber(raw[k]);
+  const weightLb = num('weightLb');
+  const bodyFatPct = num('bodyFatPct');
+  const steps = num('steps');
+  const activeKcal = num('activeKcal');
+  const restingKcal = num('restingKcal');
+  const sleepHours = num('sleepHours');
+  const waterOz = num('waterOz');
   return {
     ...(weightLb === undefined ? {} : { weightLb }),
     ...(bodyFatPct === undefined ? {} : { bodyFatPct }),
@@ -155,14 +155,17 @@ function normalizeActivityFields(
 }
 
 function normalizeVitalFields(raw: globalThis.Record<string, unknown>): Partial<HealthDaySummary> {
-  const restingHrBpm = finiteNumber(raw['restingHrBpm']);
+  const num = (k: string) => finiteNumber(raw[k]);
+  const restingHrBpm = num('restingHrBpm');
   const rhrSourceId = nonEmptyString(raw['rhrSourceId']);
-  const hrvMs = finiteNumber(raw['hrvMs']);
-  const hrvStatistic = parseHrvStatistic(raw['hrvStatistic']);
+  const hrvMs = num('hrvMs');
+  const rawStat = raw['hrvStatistic'];
+  const hrvStatistic: HrvStatistic | undefined =
+    rawStat === 'rmssd' || rawStat === 'sdnn' ? rawStat : undefined;
   const hrvSourceId = nonEmptyString(raw['hrvSourceId']);
-  const peakHrBpm = finiteNumber(raw['peakHrBpm']);
-  const vo2Max = finiteNumber(raw['vo2Max']);
-  const workoutMinutes = finiteNumber(raw['workoutMinutes']);
+  const peakHrBpm = num('peakHrBpm');
+  const vo2Max = num('vo2Max');
+  const workoutMinutes = num('workoutMinutes');
   return {
     ...(restingHrBpm === undefined ? {} : { restingHrBpm: Math.round(restingHrBpm) }),
     ...(rhrSourceId === undefined ? {} : { rhrSourceId }),
@@ -179,10 +182,12 @@ export function normalizeHealthDaySummary(raw: unknown): HealthDaySummary | unde
   if (!isRecord(raw) || typeof raw['date'] !== 'string' || raw['date'].length === 0) {
     return undefined;
   }
+  const workouts = HealthWorkouts.normalizeExternalWorkouts(raw['workouts']);
   return {
     date: raw['date'],
     ...normalizeActivityFields(raw),
     ...normalizeVitalFields(raw),
+    ...(workouts === undefined ? {} : { workouts }),
   };
 }
 
@@ -210,15 +215,23 @@ export function hasHealthKitBridge(): boolean {
   return typeof nativeMod?.['healthStatus'] === 'function';
 }
 
+function invokeNativeAsync(method: string, args: ReadonlyArray<unknown>): Promise<unknown> {
+  const nativeMod = getFondNativeModule();
+  const fn = nativeMod?.[method];
+  if (typeof fn !== 'function') {
+    return Promise.resolve();
+  }
+  return Promise.resolve(Reflect.apply(fn, nativeMod, [...args]));
+}
+
 /** Reads synchronous HealthKit availability and share authorization status. */
 export function readHealthStatus(): HealthAuthStatus {
   try {
     const nativeMod = getFondNativeModule();
     const fn = nativeMod?.['healthStatus'];
-    if (typeof fn !== 'function') {
-      return unavailableStatus;
-    }
-    return normalizeStatus(Reflect.apply(fn, nativeMod, []));
+    return typeof fn === 'function'
+      ? normalizeStatus(Reflect.apply(fn, nativeMod, []))
+      : unavailableStatus;
   } catch {
     return unavailableStatus;
   }
@@ -227,13 +240,8 @@ export function readHealthStatus(): HealthAuthStatus {
 /** Reads authoritative HealthKit status using iOS request-status query when available. */
 export async function readHealthStatusAsync(): Promise<HealthAuthStatus> {
   try {
-    const nativeMod = getFondNativeModule();
-    const asyncFn = nativeMod?.['healthStatusAsync'];
-    if (typeof asyncFn === 'function') {
-      const raw: unknown = await Promise.resolve(Reflect.apply(asyncFn, nativeMod, []));
-      return normalizeStatus(raw);
-    }
-    return readHealthStatus();
+    const raw = await invokeNativeAsync('healthStatusAsync', []);
+    return raw === undefined ? readHealthStatus() : normalizeStatus(raw);
   } catch {
     return readHealthStatus();
   }
@@ -242,13 +250,8 @@ export async function readHealthStatusAsync(): Promise<HealthAuthStatus> {
 /** Requests Apple Health read and write permissions on iOS. */
 export async function requestHealthAuthorization(): Promise<HealthAuthStatus> {
   try {
-    const nativeMod = getFondNativeModule();
-    const fn = nativeMod?.['requestHealthAccess'];
-    if (typeof fn !== 'function') {
-      return unavailableStatus;
-    }
-    const raw: unknown = await Promise.resolve(Reflect.apply(fn, nativeMod, []));
-    return normalizeStatus(raw);
+    const raw = await invokeNativeAsync('requestHealthAccess', []);
+    return raw === undefined ? unavailableStatus : normalizeStatus(raw);
   } catch {
     return unavailableStatus;
   }
@@ -257,13 +260,7 @@ export async function requestHealthAuthorization(): Promise<HealthAuthStatus> {
 /** Opens iOS Settings for Fond so the user can manage Apple Health permissions. */
 export async function openHealthSettings(): Promise<boolean> {
   try {
-    const nativeMod = getFondNativeModule();
-    const fn = nativeMod?.['openHealthSettings'];
-    if (typeof fn !== 'function') {
-      return false;
-    }
-    const ok: unknown = await Promise.resolve(Reflect.apply(fn, nativeMod, []));
-    return ok === true;
+    return (await invokeNativeAsync('openHealthSettings', [])) === true;
   } catch {
     return false;
   }
@@ -272,13 +269,8 @@ export async function openHealthSettings(): Promise<boolean> {
 /** Reads aggregated HealthKit daily vitals for the trailing `days` local dates (1-14). */
 export async function readHealthDailyWindow(days = 7): Promise<ReadonlyArray<HealthDaySummary>> {
   try {
-    const nativeMod = getFondNativeModule();
-    const fn = nativeMod?.['readHealthWindow'];
-    if (typeof fn !== 'function') {
-      return [];
-    }
     const clamped = Math.max(1, Math.min(14, Math.round(days)));
-    const raw: unknown = await Promise.resolve(Reflect.apply(fn, nativeMod, [clamped]));
+    const raw = await invokeNativeAsync('readHealthWindow', [clamped]);
     if (!globalThis.Array.isArray(raw)) {
       return [];
     }
@@ -293,15 +285,7 @@ export async function readHealthDailyWindow(days = 7): Promise<ReadonlyArray<Hea
 /** Saves a body weight measurement (in pounds) to Apple Health when available. */
 export async function writeHealthWeightLb(weightLb: number, dateIso?: string): Promise<boolean> {
   try {
-    const nativeMod = getFondNativeModule();
-    const fn = nativeMod?.['writeHealthWeight'];
-    if (typeof fn !== 'function') {
-      return false;
-    }
-    const ok: unknown = await Promise.resolve(
-      Reflect.apply(fn, nativeMod, [weightLb, dateIso ?? null]),
-    );
-    return ok === true;
+    return (await invokeNativeAsync('writeHealthWeight', [weightLb, dateIso ?? null])) === true;
   } catch {
     return false;
   }
@@ -316,13 +300,7 @@ export async function writeHealthWorkoutSession(payload: {
   readonly completedAtIso?: string;
 }): Promise<boolean> {
   try {
-    const nativeMod = getFondNativeModule();
-    const fn = nativeMod?.['writeHealthWorkout'];
-    if (typeof fn !== 'function') {
-      return false;
-    }
-    const ok: unknown = await Promise.resolve(Reflect.apply(fn, nativeMod, [payload]));
-    return ok === true;
+    return (await invokeNativeAsync('writeHealthWorkout', [payload])) === true;
   } catch {
     return false;
   }

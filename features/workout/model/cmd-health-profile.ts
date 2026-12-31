@@ -28,6 +28,24 @@ export const HealthAuthStatusSchema = Schema.Struct({
   error: Schema.optional(Schema.String),
 });
 
+export const ExternalHealthActivityTypeSchema = Schema.Literals([
+  'cycling',
+  'running',
+  'hiit',
+  'strength',
+  'pilates',
+  'mobility',
+  'other',
+]);
+
+export const ExternalHealthWorkoutSchema = Schema.Struct({
+  activityType: ExternalHealthActivityTypeSchema,
+  durationMinutes: Schema.Number,
+  activeKcal: Schema.optional(Schema.Number),
+  completedAt: Schema.optional(Schema.String),
+  isFondExport: Schema.optional(Schema.Boolean),
+});
+
 export const HealthDaySummarySchema = Schema.Struct({
   date: Schema.String,
   weightLb: Schema.optional(Schema.Number),
@@ -45,6 +63,7 @@ export const HealthDaySummarySchema = Schema.Struct({
   peakHrBpm: Schema.optional(Schema.Number),
   vo2Max: Schema.optional(Schema.Number),
   workoutMinutes: Schema.optional(Schema.Number),
+  workouts: Schema.optional(Schema.Array(ExternalHealthWorkoutSchema)),
 });
 
 export const PersonalGoalsSchema = Schema.Struct({

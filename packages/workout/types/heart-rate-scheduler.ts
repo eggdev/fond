@@ -102,14 +102,31 @@ type SplitTargets = {
   readonly hardCardio: number;
 };
 
-function targetsForSplit(split: HeartRateSplitModel): SplitTargets {
+function targetsForSplit(split: HeartRateSplitModel, scheduledDaysCount?: number): SplitTargets {
+  const compact = scheduledDaysCount !== undefined && scheduledDaysCount <= 3;
+  const medium = scheduledDaysCount === 4;
   if (split === 'cardio_first') {
-    return { strength: 1, zone2: 3, hardCardio: 1 };
+    if (compact) {
+      return { strength: 1, zone2: 1, hardCardio: 1 };
+    }
+    return medium
+      ? { strength: 1, zone2: 2, hardCardio: 1 }
+      : { strength: 1, zone2: 3, hardCardio: 1 };
   }
   if (split === 'strength_first') {
-    return { strength: 3, zone2: 2, hardCardio: 0 };
+    if (compact) {
+      return { strength: 2, zone2: 1, hardCardio: 0 };
+    }
+    return medium
+      ? { strength: 2, zone2: 2, hardCardio: 0 }
+      : { strength: 3, zone2: 2, hardCardio: 0 };
   }
-  return { strength: 2, zone2: 2, hardCardio: 1 };
+  if (compact) {
+    return { strength: 2, zone2: 1, hardCardio: 0 };
+  }
+  return medium
+    ? { strength: 2, zone2: 1, hardCardio: 1 }
+    : { strength: 2, zone2: 2, hardCardio: 1 };
 }
 
 function pickStrengthArchetype(
@@ -187,13 +204,14 @@ function chooseGreenSession(
   hasBike: boolean,
   hasPilatesBoard: boolean,
   targetDate?: string,
+  scheduledDaysCount?: number,
 ): {
   readonly archetype: WorkoutArchetype;
   readonly rideStyle?: RideClassStyle;
   readonly targetZone: HeartRateZoneNumber;
   readonly rationale: string;
 } {
-  const targets = targetsForSplit(splitModel);
+  const targets = targetsForSplit(splitModel, scheduledDaysCount);
   const load = RecentLoad.summarizeRecentLoad(recentSessions, targetDate);
   const { lastArch } = load;
   const hardBlocked = load.lowerWithin48h || load.hardWithin48h || load.legsFatigued;
@@ -345,6 +363,39 @@ function buildAmberReadinessSession(
   };
 }
 
+function buildScheduledRestDaySession(
+  recent: ReadonlyArray<RecentSessionSummary>,
+  hasBike: boolean,
+  readiness: ReadinessAssessment,
+  weeklyBudget: WeeklyZoneBudget,
+  z1: ReturnType<typeof HeartRate.getZoneBand>,
+): HeartRateSessionRecommendation {
+  const archetype: WorkoutArchetype =
+    hasBike && recent.at(-1)?.archetype === 'flow_mobility' ? 'peloton_ride' : 'flow_mobility';
+  const rideStyle: RideClassStyle | undefined =
+    archetype === 'peloton_ride' ? 'recovery' : undefined;
+  return {
+    archetype,
+    ...(rideStyle === undefined ? {} : { rideStyle }),
+    targetZone: 1,
+    maxIntensity: 1,
+    maxImpact: 'none',
+    readiness,
+    weeklyBudget,
+    prescription: {
+      targetZone: 1,
+      zoneName: z1.name,
+      minBpm: z1.minBpm,
+      maxBpm: z1.maxBpm,
+      readiness: readiness.level,
+      rationale:
+        archetype === 'peloton_ride'
+          ? 'Scheduled rest day — easy Zone 1 flush spin supports recovery between training days.'
+          : 'Scheduled rest day — active Zone 1 mobility supports recovery between training days.',
+    },
+  };
+}
+
 function needsRecoveryCeiling(archetype: WorkoutArchetype): boolean {
   return (
     archetype === 'lower_strength' ||
@@ -355,11 +406,13 @@ function needsRecoveryCeiling(archetype: WorkoutArchetype): boolean {
 
 /**
  * Recommends today's optimal archetype, ride style, and Karvonen HR target zone
- * using daily HRV/RHR readiness, rolling 7-day 80/20 zone budget, and concurrent-training spacing.
+ * using daily HRV/RHR readiness, rolling 7-day 80/20 zone budget, weekly rest schedule,
+ * and concurrent-training spacing.
  */
 export function recommendHeartRateSession(options: {
   readonly profile: HeartRateProfile;
   readonly targetDate?: string;
+  readonly scheduledWeekdays?: ReadonlyArray<number>;
   readonly vitals?: ReadonlyArray<RecentVitalDay>;
   readonly recentSessions?: ReadonlyArray<RecentSessionSummary>;
   readonly hasBike: boolean;
@@ -382,6 +435,18 @@ export function recommendHeartRateSession(options: {
     return buildRedReadinessSession(recent, options.hasBike, readiness, weeklyBudget, z1);
   }
 
+  const weekday = RecentLoad.isoWeekdayOf(options.targetDate);
+  const scheduled = options.scheduledWeekdays;
+  if (
+    options.profile.autoAdapt &&
+    weekday !== null &&
+    scheduled !== undefined &&
+    scheduled.length > 0 &&
+    !scheduled.includes(weekday)
+  ) {
+    return buildScheduledRestDaySession(recent, options.hasBike, readiness, weeklyBudget, z1);
+  }
+
   if (options.profile.autoAdapt && readiness.level === 'amber') {
     return buildAmberReadinessSession(
       recent,
@@ -401,6 +466,7 @@ export function recommendHeartRateSession(options: {
     options.hasBike,
     hasPilatesBoard,
     options.targetDate,
+    scheduled && scheduled.length > 0 ? scheduled.length : undefined,
   );
   const band = HeartRate.getZoneBand(zones, pick.targetZone);
   return {

@@ -84,6 +84,12 @@ export function calendarDaysBetween(
   return Math.round((b - a) / MS_PER_DAY);
 }
 
+/** UTC weekday index (0=Sun..6=Sat) for an ISO YYYY-MM-DD date string, or null if invalid. */
+export function isoWeekdayOf(dateKey: string | undefined): number | null {
+  const ms = parseIsoDateUtcMs(dateKey);
+  return ms === null ? null : new Date(ms).getUTCDay();
+}
+
 function sessionTimestampKey(session: RecentSessionSummary): string | null {
   const date = typeof session.date === 'string' && session.date.length > 0 ? session.date : null;
   const completedAt =
